@@ -59,7 +59,8 @@ import kotlin.math.roundToInt
  * The Home Screen dashboard: the transfer balance bar, the connected location
  * with its provider count (the slow internet pill in its place while the
  * connection is slow), the quick connect button and, at the tall size,
- * the client and provider throughput for the last hour. Responsive: the
+ * the client and provider throughput for the last hour, with the unpaid
+ * data provided under the provider's while there is some. Responsive: the
  * launcher picks the largest of the three layouts that fits, as the user
  * resizes.
  */
@@ -126,10 +127,16 @@ internal fun DashboardContent(entry: WidgetEntry) {
                     Spacer(GlanceModifier.height(10.dp))
                     BalanceBar(entry.balance)
                     Spacer(GlanceModifier.height(10.dp))
-                    // the slow internet pill's taller header comes out of the
-                    // charts, so the footer keeps its place
+                    // the slow internet pill's taller header and the unpaid
+                    // data line come out of the charts, so the footer keeps
+                    // its place; the line shows where the charts keep their
+                    // minimum with it
                     val headerGrowth = if (slowInternet != null) PILL_HEADER_GROWTH_DP else 0f
-                    val chartHeight = dashboardChartHeightDp(size.width.value, size.height.value, headerGrowth).dp
+                    val unpaid = entry.tunnel.unpaid?.takeIf {
+                        dashboardTallFitsUnpaidLine(size.height.value, headerGrowth)
+                    }
+                    val growth = headerGrowth + (if (unpaid != null) UNPAID_LINE_GROWTH_DP else 0f)
+                    val chartHeight = dashboardChartHeightDp(size.width.value, size.height.value, growth).dp
                     ThroughputChart(
                         title = context.getString(R.string.widget_client),
                         entry = entry,
@@ -143,6 +150,10 @@ internal fun DashboardContent(entry: WidgetEntry) {
                         provider = true,
                         height = chartHeight,
                     )
+                    if (unpaid != null) {
+                        Spacer(GlanceModifier.height(UNPAID_LINE_SPACE_DP.dp))
+                        UnpaidDataProvidedLine(unpaid)
+                    }
                     Spacer(GlanceModifier.defaultWeight())
                     Text(footerText(context, entry), style = WidgetTheme.faint, maxLines = 1)
                 }
@@ -395,15 +406,55 @@ private fun ThroughputChart(title: String, entry: WidgetEntry, provider: Boolean
 }
 
 /**
- * The tall layout's chart height: the two charts share what the header, the
- * balance bar, the spaces and the footer leave ([headerGrowthDp] more for the
- * slow internet pill's taller header), at least 40dp, and at most half the
- * chart's width, or 90dp where that is less, so a tall narrow widget keeps
- * charts rather than columns. A tablet or an unfolded phone grows them; at
- * 310dp tall and under they are the 90dp or less they always were.
+ * The unpaid data provided line under the provider chart, laid out as the
+ * balance's label row: the words, and the network's unpaid data in the newest
+ * settled SN25 epoch. The words give way before the figure.
  */
-internal fun dashboardChartHeightDp(widthDp: Float, heightDp: Float, headerGrowthDp: Float): Float =
-    ((heightDp - DASHBOARD_TALL_FIXED_DP - headerGrowthDp) / 2f)
+@Composable
+private fun UnpaidDataProvidedLine(unpaid: WidgetUnpaidSnapshot) {
+    val context = LocalContext.current
+    Row(modifier = GlanceModifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+        Text(
+            context.getString(R.string.unpaid_data_provided),
+            modifier = GlanceModifier.defaultWeight(),
+            style = WidgetTheme.caption,
+            maxLines = 1,
+        )
+        Text(unpaidDataProvidedFigure(unpaid), style = WidgetTheme.label, maxLines = 1)
+    }
+}
+
+/** The unpaid data line's figure, as the provider screens format it; the app's widget preview draws it too. */
+internal fun unpaidDataProvidedFigure(unpaid: WidgetUnpaidSnapshot): String = formatByteCountCompact(unpaid.unpaidByteCount)
+
+/** Between the provider chart and the unpaid data line. */
+private const val UNPAID_LINE_SPACE_DP = 4f
+
+/**
+ * The unpaid data line with its space, about: the 11 sp caption's line and
+ * the space above it. The tall layout's charts give it up.
+ */
+private const val UNPAID_LINE_GROWTH_DP = 19f
+
+/**
+ * Whether the tall layout [heightDp] tall has room for the unpaid data line
+ * under [headerGrowthDp] more header: with it the charts keep their minimum,
+ * so the footer is not pushed out.
+ */
+internal fun dashboardTallFitsUnpaidLine(heightDp: Float, headerGrowthDp: Float): Boolean =
+    DASHBOARD_TALL_FIXED_DP + headerGrowthDp + UNPAID_LINE_GROWTH_DP + 2 * DASHBOARD_CHART_MIN_DP <= heightDp
+
+/**
+ * The tall layout's chart height: the two charts share what the header, the
+ * balance bar, the spaces and the footer leave ([growthDp] more for the rows
+ * that come and go: the slow internet pill's taller header and the unpaid
+ * data line), at least 40dp, and at most half the chart's width, or 90dp
+ * where that is less, so a tall narrow widget keeps charts rather than
+ * columns. A tablet or an unfolded phone grows them; at 310dp tall and under
+ * they are the 90dp or less they always were.
+ */
+internal fun dashboardChartHeightDp(widthDp: Float, heightDp: Float, growthDp: Float): Float =
+    ((heightDp - DASHBOARD_TALL_FIXED_DP - growthDp) / 2f)
         .coerceIn(DASHBOARD_CHART_MIN_DP, maxOf(DASHBOARD_CHART_CAP_DP, (widthDp - 2 * WIDGET_PADDING_DP) / 2f))
 
 /** The tall layout's rows other than the charts, with the surface's padding. */

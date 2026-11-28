@@ -152,6 +152,20 @@ data class WidgetContractPeerSnapshot(
     val bitRate: Long get() = send.sumOf { it.bitRate } + receive.sumOf { it.bitRate }
 }
 
+/**
+ * The dashboard's unpaid data provided line: the network's data in the newest
+ * settled SN25 epoch that SN25 did not pay, because a device had no payout
+ * wallet. The sdk decides it from the provider status
+ * (Sdk.widgetUnpaidDataProvidedForProviderStatus), so there is a line only
+ * while there is unpaid data. Data, never an amount.
+ */
+@Serializable
+data class WidgetUnpaidSnapshot(
+    /** The settled epoch the figure is for. */
+    val epoch: Long,
+    val unpaidByteCount: Long,
+)
+
 @Serializable
 data class WidgetTunnelSnapshot(
     /** 2: throughput buckets carry packet counts next to the byte counts. */
@@ -169,6 +183,8 @@ data class WidgetTunnelSnapshot(
     /** Open client contracts by peer, most relevant first (the SDK's row order). */
     val contracts: List<WidgetContractPeerSnapshot> = emptyList(),
     val today: WidgetTodaySnapshot = WidgetTodaySnapshot(),
+    /** The unpaid data provided line, null for none. Account data, like the balance: it shows whatever the tunnel does. */
+    val unpaid: WidgetUnpaidSnapshot? = null,
 ) {
     companion object {
         fun inactive(nowMillis: Long = System.currentTimeMillis()) = WidgetTunnelSnapshot(
