@@ -11,6 +11,7 @@ import com.bringyour.sdk.ConnectedProviderLocationList
 import com.bringyour.sdk.ContractDetailsViewController
 import com.bringyour.sdk.ContractPeerRowList
 import com.bringyour.sdk.DeviceLocal
+import com.bringyour.sdk.GetProviderStatusCallback
 import com.bringyour.sdk.ProviderLocationsViewController
 import com.bringyour.sdk.Sdk
 import com.bringyour.sdk.Sub
@@ -39,8 +40,9 @@ interface WidgetRefresh {
  * connected location, the connected providers in the app's display order,
  * the per-minute throughput folded from the device's cumulative packet
  * counters, the open client contracts by peer, and, on a slow cadence, the
- * transfer balance. Everything is written to a snapshot file and the
- * widgets are asked to re-render, on a throttle.
+ * transfer balance and, while a dashboard is placed, the unpaid data
+ * provided. Everything is written to a snapshot file and the widgets are
+ * asked to re-render, on a throttle.
  *
  * The Apple counterpart is extension/WidgetSnapshotWriter.swift. Two things
  * differ here: the SDK's own view controllers do the provider ordering and
@@ -86,7 +88,18 @@ class WidgetSnapshotWriter(
     private var contractsVc: ContractDetailsViewController? = null
     private var contractRowsSub: Sub? = null
 
-    private var accumulator = WidgetSnapshotStore.loadTunnel(context).let { WidgetThroughputAccumulator(it?.throughput, it?.today) }
+    private var accumulator: WidgetThroughputAccumulator
+    /** The dashboard's unpaid data provided line, null for none. */
+    private var unpaid: WidgetUnpaidSnapshot?
+
+    init {
+        // the last snapshot resumes, so a restart neither flattens the chart
+        // nor drops the unpaid data line until the next read
+        val resumed = WidgetSnapshotStore.loadTunnel(context)
+        accumulator = WidgetThroughputAccumulator(resumed?.throughput, resumed?.today)
+        unpaid = resumed?.unpaid
+    }
+
     private var location: WidgetLocationSnapshot? = null
     private var providers: List<WidgetProviderSnapshot> = emptyList()
     private var contracts: List<WidgetContractPeerSnapshot> = emptyList()
@@ -117,6 +130,7 @@ class WidgetSnapshotWriter(
     private val balanceTick = object : Runnable {
         override fun run() {
             refreshBalance()
+            refreshUnpaid()
             handler.postDelayed(this, BALANCE_INTERVAL_MILLIS)
         }
     }
@@ -134,6 +148,9 @@ class WidgetSnapshotWriter(
             ensureControllers()
             write()
             refresh.reloadAll()
+            // a dashboard just placed shows the unpaid data line without
+            // waiting for the slow cadence
+            refreshUnpaid()
         }
     }
 
@@ -170,6 +187,7 @@ class WidgetSnapshotWriter(
             detach()
             WidgetSnapshotStore.clear(context)
             accumulator = WidgetThroughputAccumulator()
+            unpaid = null
             lastWritten = null
             refresh.reloadAll()
         }
@@ -331,6 +349,8 @@ class WidgetSnapshotWriter(
             if (device == null) return@post
             ensureControllers()
             write()
+            // the dashboard preview draws the unpaid data line as a placed one would
+            if (visible) refreshUnpaid()
         }
     }
     private var previewVisible = false
@@ -445,6 +465,7 @@ class WidgetSnapshotWriter(
             throughput = accumulator.snapshot,
             contracts = contracts,
             today = accumulator.today,
+            unpaid = unpaid,
         )
         val changed = lastWritten?.copy(updatedAtMillis = snapshot.updatedAtMillis) != snapshot
         if (WidgetSnapshotStore.save(context, snapshot)) {
@@ -473,6 +494,30 @@ class WidgetSnapshotWriter(
             // local state
             (context.applicationContext as? com.bringyour.network.MainApplication)
                 ?.showLowDataWarningForBalance(result)
+        })
+    }
+
+    /**
+     * Reads the provider status for the dashboard's unpaid data provided line,
+     * which the sdk decides from the answer. Only while a dashboard, the one
+     * widget with the line, is placed or previewed: the provider status is a
+     * heavier read than the balance. A failed read keeps the last line.
+     */
+    private fun refreshUnpaid() {
+        val device = this.device ?: return
+        val api = device.api ?: return
+        if (!previewVisible && !refresh.hasWidgets(WidgetKinds.DASHBOARD)) return
+        api.getProviderStatus(GetProviderStatusCallback { result, err ->
+            if (err != null || result == null) return@GetProviderStatusCallback
+            val snapshot = Sdk.widgetUnpaidDataProvidedForProviderStatus(result)?.let {
+                WidgetUnpaidSnapshot(epoch = it.epoch, unpaidByteCount = it.unpaidByteCount)
+            }
+            handler.post {
+                if (this.device !== device || snapshot == unpaid) return@post
+                unpaid = snapshot
+                write()
+                refresh.reloadDashboard()
+            }
         })
     }
 

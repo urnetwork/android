@@ -70,6 +70,7 @@ import com.bringyour.network.widgets.providerChartOff
 import com.bringyour.network.widgets.throughputPeakLabel
 import com.bringyour.network.widgets.throughputPoints
 import com.bringyour.network.widgets.subtitle
+import com.bringyour.network.widgets.unpaidDataProvidedFigure
 import com.bringyour.network.widgets.render.BalanceBarRenderer
 import com.bringyour.network.widgets.render.ContractStackRenderer
 import com.bringyour.network.widgets.render.GlobeBitmapRenderer
@@ -371,6 +372,26 @@ private fun DashboardPreview(entry: WidgetEntry) {
     PreviewThroughputChart(entry, provider = false)
     Spacer(modifier = Modifier.height(8.dp))
     PreviewThroughputChart(entry, provider = true)
+
+    // and under it the unpaid data provided line, while there is some
+    entry.tunnel.unpaid?.let { unpaid ->
+        Spacer(modifier = Modifier.height(4.dp))
+        Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+            Text(
+                stringResource(id = R.string.unpaid_data_provided),
+                style = MaterialTheme.typography.bodySmall,
+                color = TextMuted,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.weight(1f)
+            )
+            Text(
+                unpaidDataProvidedFigure(unpaid),
+                style = MaterialTheme.typography.bodySmall,
+                color = TextMuted
+            )
+        }
+    }
 }
 
 /**
