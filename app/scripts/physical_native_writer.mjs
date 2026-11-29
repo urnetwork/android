@@ -219,17 +219,28 @@ export async function runNativeWriter(options, dependencies = {}) {
       });
       // Observation only after reaping: never signal a possibly reused group.
       if (Number.isSafeInteger(ownership.ownerPid) && ownership.ownerPid > 0) {
-        const until = Date.now() + OWNER_JOIN_MS;
-        do {
-          try { process.kill(-ownership.ownerPid, 0); }
+        const probeGroup = dependencies.probeGroup ?? ((pid, signal) => process.kill(pid, signal));
+        const groupJoinNow = dependencies.groupJoinNow ?? (() => performance.now());
+        const groupJoinDelay = dependencies.groupJoinDelay ?? delay;
+        const until = groupJoinNow() + OWNER_JOIN_MS;
+        let unproved = false;
+        while (true) {
+          try { probeGroup(-ownership.ownerPid, 0); }
           catch (error) {
-            if (error.code === "ESRCH") ownership.groupJoined = true;
-            else ownership.failure ??= "owner-group-unproved";
-            break;
+            if (error.code === "ESRCH") {
+              ownership.groupJoined = true;
+              break;
+            }
+            unproved = true;
+            // Darwin can return EPERM while an exiting group's members are
+            // no longer signalable. Keep observing until the group disappears.
+            if (error.code !== "EPERM") break;
           }
-          if (Date.now() >= until) break;
-          await delay(25);
-        } while (true);
+          const remaining = until - groupJoinNow();
+          if (remaining <= 0) break;
+          await groupJoinDelay(Math.min(25, remaining));
+        }
+        if (!ownership.groupJoined && unproved) ownership.failure ??= "owner-group-unproved";
       }
       if (!ownership.groupJoined) ownership.failure ??= "owner-group-not-joined";
     } catch { ownership.failure ??= "owner-launch-failed"; }

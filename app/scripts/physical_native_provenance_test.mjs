@@ -929,12 +929,14 @@ async function writerDescendantAttempt(t, interrupt, forceFixtureCleanup = false
     receipt = JSON.parse(readFileSync(f.paths["writer-receipt"]));
   } finally { await cleanup(); }
   t.diagnostic(`writer exit=${code} eligible=${receipt.eligible} canceled=${interrupt} descendantAlive=${descendantAliveAfterWriter}`);
+  const { ownerClosed, ownerSignal, groupJoined, escalated, failure } = receipt.ownership;
+  const witness = JSON.stringify({ termObserved, ownerClosed, ownerSignal, groupJoined, escalated, failure });
   assert.equal(descendantAliveAfterWriter, false, "NATIVE_WRITER_DESCENDANT_NOT_JOINED");
   assert.equal(code, 2, "a canceled or orphaned build cannot qualify");
   assert.equal(receipt.eligible, false);
-  assert.equal(receipt.ownership.groupJoined, true);
-  assert.equal(receipt.ownership.ownerClosed, true);
-  assert.equal(termObserved, true);
+  assert.equal(groupJoined, true, witness);
+  assert.equal(ownerClosed, true, witness);
+  assert.equal(termObserved, true, witness);
   assert.equal(receipt.ownership.escalated, true, "the held descendant deliberately ignores TERM");
   if (interrupt) assert.equal(receipt.interrupted, true);
   else assert.equal(receipt.ownership.orphaned, true);
@@ -1010,6 +1012,63 @@ test("native writer joins owner exit and IPC disconnect without a close event", 
     } finally {
       child.emit("close", 0, null); // Also releases the exact old close-only control after its semantic failure.
       await pending;
+    }
+  }
+});
+
+test("native writer requires explicit group absence after transient permission error", async t => {
+  const cases = [
+    { name: "transient", errors: ["EPERM", null, "ESRCH"], attempts: 3, elapsed: 50, joined: true, failure: null },
+    { name: "absence-at-deadline", errors: ["EPERM"], errorAtDeadline: "ESRCH", attempts: 201, elapsed: 5000, joined: true, failure: null },
+    { name: "persistent-denial", errors: ["EPERM"], attempts: 201, elapsed: 5000, joined: false, failure: "owner-group-unproved" },
+    { name: "unexpected-error", errors: ["EINVAL"], attempts: 1, elapsed: 0, joined: false, failure: "owner-group-unproved" },
+    { name: "persistent-live", errors: [null], attempts: 201, elapsed: 5000, joined: false, failure: "owner-group-not-joined" },
+  ];
+  for (const c of cases) {
+    const f = writerFixture(t);
+    const child = new EventEmitter();
+    child.pid = 54321;
+    child.connected = true;
+    const sent = [];
+    child.send = (message, callback) => { sent.push(message.action); callback?.(); return true; };
+    let nonce, ownerExited = false, ipcClosed = false, now = 0;
+    const observed = [];
+    const pending = runNativeWriter(writerArgs(f.args.slice(1)), { ...f.dependencies, env: f.env, signals: new EventEmitter(),
+      spawn(_command, args) { nonce = args[2]; return child; },
+      groupJoinNow: () => now,
+      groupJoinDelay: async ms => { now += ms; },
+      probeGroup(pid, signal) {
+        const code = (now === c.elapsed ? c.errorAtDeadline : undefined) ?? c.errors[Math.min(observed.length, c.errors.length - 1)];
+        observed.push({ pid, signal, ownerExited, ipcClosed, published: existsSync(f.paths["writer-receipt"]) });
+        if (code) throw Object.assign(new Error("synthetic group observation"), { code });
+        return true;
+      },
+    });
+    const report = (type, detail = {}) => child.emit("message", { nonce, ownerPid: child.pid, type, ...detail });
+    report("ready");
+    report("started");
+    report("exited", { childExitCode: 0, signal: null });
+    report("complete", { childStarted: true, childExitCode: 0, signal: null });
+    ownerExited = true;
+    child.emit("exit", 0, null);
+    await Promise.resolve();
+    const beforeIpcClose = observed.length;
+    ipcClosed = true;
+    child.connected = false;
+    child.emit("disconnect");
+    const receipt = await pending;
+    const witness = JSON.stringify({ case: c.name, attempts: observed.length, elapsedMs: now, failure: receipt.ownership.failure });
+    assert.equal(beforeIpcClose, 0, witness);
+    assert.deepEqual(sent, ["start", "release"], witness);
+    assert.equal(receipt.ownership.ownerClosed, true, witness);
+    assert.equal(receipt.ownership.complete, true, witness);
+    assert.equal(receipt.ownership.groupJoined, c.joined, witness);
+    assert.equal(receipt.ownership.failure, c.failure, witness);
+    assert.equal(receipt.eligible, c.joined, witness);
+    assert.equal(observed.length, c.attempts, witness);
+    assert.equal(now, c.elapsed, witness);
+    for (const probe of observed) {
+      assert.deepEqual(probe, { pid: -child.pid, signal: 0, ownerExited: true, ipcClosed: true, published: false }, witness);
     }
   }
 });
