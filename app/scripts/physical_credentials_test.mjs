@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
 import { spawn, spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { chmodSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, statSync,
-  symlinkSync, writeFileSync } from "node:fs";
+import { chmodSync, closeSync, existsSync, mkdirSync, mkdtempSync, openSync, readFileSync, readdirSync, rmSync, statSync,
+  symlinkSync, unlinkSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import test from "node:test";
@@ -71,8 +71,26 @@ exec '${join(bin, "stat-real")}' "$@"
     command[command.length - 1] = shellQuote(f.shellPrelude ?? "") + command.at(-1);
     // Match the production adb deadline so host contention does not invent a
     // staging timeout that the real credential transaction would tolerate.
-    return spawnSync(HOST_SHELL, ["-c", hostFdPaths(command.join(" "))],
-      { cwd: app, input, encoding: "utf8", timeout: 10_000, env });
+    const shellArgs = ["-c", hostFdPaths(command.join(" "))];
+    const options = { cwd: app, encoding: "utf8", timeout: 10_000, env };
+    if (input === undefined) return spawnSync(HOST_SHELL, shellArgs, options);
+
+    // The fake transport supplies the same bytes even when an early guard
+    // exits without reading. Unlink the private file before writing any input.
+    const inputPath = join(directory, "stage-stdin");
+    const writer = openSync(inputPath, "wx", 0o600);
+    try {
+      const reader = openSync(inputPath, "r");
+      try {
+        unlinkSync(inputPath);
+        writeFileSync(writer, input);
+        return spawnSync(HOST_SHELL, shellArgs, { ...options, stdio: [reader, "pipe", "pipe"] });
+      } finally {
+        closeSync(reader);
+      }
+    } finally {
+      closeSync(writer);
+    }
   };
   f.deps = { uuid: () => "fixture-token", reader: (key, schema) => {
     keys.push(key);
@@ -1708,6 +1726,37 @@ test("W83rhj remote stage phases distinguish namespace, copy and inspection fail
   }
 });
 
+test("fake stage preserves a joined refusal when the shell leaves stdin unread", t => {
+  const token = "stdin-fixture";
+  const args = ["-s", "fake-device", "shell", "-T", "run-as", "com.bringyour.network", "sh", "-c",
+    shellQuote(credentialScripts(token).stage)];
+  const accepted = fixture(t);
+  const input = Buffer.from("fixture first line\n  fixture second line\t");
+  const written = accepted.adb(args, input);
+  assert.equal(written.status, 0);
+  assert.equal(credentialStageDiagnostic(written).phase, "complete");
+  assert.deepEqual(readFileSync(join(accepted.app, "files", "acceptance", "credentials.pending-" + token)), input);
+
+  const rejected = fixture(t);
+  rejected.shellPrelude = "chmod() { return 18; }\n";
+  // Bypass the stage API's payload cap only at the synthetic transport. An
+  // unread buffer larger than the spawn pipe makes its early closure observable.
+  const result = rejected.adb(args, Buffer.alloc(1024 * 1024, 0x61));
+  const exactMarker = result.stderr === "staging-step directory-mode 18\n";
+  const witness = JSON.stringify({ exitCode: result.status, exactMarker, signaled: result.signal !== null,
+    spawnError: result.error !== undefined, stdinClosed: result.error?.code === "EPIPE" });
+  assert.equal(result.status, 18, witness);
+  assert.equal(exactMarker, true, witness);
+  assert.equal(result.signal, null, witness);
+  assert.equal(result.stdout, "");
+  assert.deepEqual(readdirSync(join(rejected.app, "files", "acceptance")), []);
+  assert.equal(result.error === undefined, true, witness);
+  const diagnostic = credentialStageDiagnostic(result);
+  assert.equal(diagnostic.marker, "verified", witness);
+  assert.equal(diagnostic.phase, "directory-mode");
+  assert.equal(diagnostic.reason, "acceptance-directory-mode-failed");
+});
+
 test("stage diagnostics distinguish run-as and transport failures while absent or contradictory markers remain unattributed", () => {
   const cases = [
     [{ status: 1, stderr: "" }, "staging-failure-unattributed"],
@@ -1728,6 +1777,14 @@ test("stage diagnostics distinguish run-as and transport failures while absent o
     assertNoSecrets(result);
     assert.doesNotMatch(JSON.stringify(result), /message|SIGTERM/);
   }
+  const pipeFailure = credentialStageDiagnostic({ status: 18, error: { code: "EPIPE" },
+    stderr: "staging-step directory-mode 18\n" });
+  assert.equal(pipeFailure.exitCode, 18);
+  assert.equal(pipeFailure.marker, "invalid");
+  assert.equal(pipeFailure.phase, null);
+  assert.equal(pipeFailure.reason, "staging-failure-unattributed");
+  assertNoSecrets(pipeFailure);
+
   const success = credentialStageDiagnostic({ status: 0, stderr: "staging-step complete 0\n" });
   assert.equal(success.reason, "staging-complete");
   assert.equal(success.phase, "complete");

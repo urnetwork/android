@@ -3,7 +3,7 @@ import { createHash } from "node:crypto";
 import { diagnosticIdentity } from "./physical_diagnostic_identity.mjs";
 import { runIoLoopFastBoundary } from "./physical_ioloop_boundary.mjs";
 import { spawn, spawnSync } from "node:child_process";
-import { EventEmitter } from "node:events";
+import { EventEmitter, once } from "node:events";
 import { appendFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
@@ -20,13 +20,37 @@ function retainedPty(args) {
   return process.platform === "darwin" ? ["/usr/bin/script", ["-q", "/dev/null", ...args]]
     : ["script", ["-q", "-e", "-c", args.map(quoted).join(" "), "/dev/null"]];
 }
+// A real PTY runs as a separate process while this test process samples it.
+async function joinFixturePty(pty, args, env) {
+  const child = spawn(pty, args, { env, stdio: ["ignore", "pipe", "pipe"], timeout: 10_000 });
+  let stdout = "", stderr = "";
+  child.stdout.setEncoding("utf8").on("data", chunk => { stdout += chunk; });
+  child.stderr.setEncoding("utf8").on("data", chunk => { stderr += chunk; });
+  const [status, signal] = await once(child, "close");
+  return { status, signal, stdout, stderr };
+}
+
+function fixtureSample(start, end) {
+  return { type: "sample", startTimeUnixMs: start, endTimeUnixMs: end, eligibility: { eligible: true }, telemetryErrors: [] };
+}
+
 function telemetry(path, label, end = 10_000, first = end - 2000) {
   const records = [{ type: "environment", label }];
-  for (let start = first; start < end; start += 1000) records.push({ type: "sample",
-    startTimeUnixMs: start, endTimeUnixMs: Math.min(start + 1000, end),
-    eligibility: { eligible: true }, telemetryErrors: [] });
+  for (let start = first; start < end; start += 1000) records.push(fixtureSample(start, Math.min(start + 1000, end)));
   writeFileSync(path, records.map(JSON.stringify).join("\n") + "\n", { mode: 0o600 });
   return records;
+}
+
+function startFixtureCollector(path, label, wallNow = Date.now, schedule = setInterval) {
+  let previousEnd = wallNow();
+  telemetry(path, label, previousEnd);
+  const timer = schedule(() => {
+    const end = wallNow();
+    if (end <= previousEnd) return;
+    appendFileSync(path, JSON.stringify(fixtureSample(previousEnd, end)) + "\n");
+    previousEnd = end;
+  }, 1000);
+  return () => clearInterval(timer);
 }
 
 function fixture(t) {
@@ -450,13 +474,12 @@ test("script preflight is rechecked after collector/owner setup before the body 
   assert.equal(existsSync(f.options.output), false);
 });
 
-test("real redirected preflight producer round-trips to retained owner-script with the exact cleanup body", t => {
+test("real redirected preflight producer round-trips to retained owner-script with the exact cleanup body", async t => {
   for (const outsideOutput of [false, true]) {
   const f = fixture(t);
   const directory = join(f.directory, f.options.label);
   mkdirSync(directory, { mode: 0o700 });
   f.options.output = outsideOutput ? join(f.directory, `${f.options.label}.workloads.json`) : join(directory, "workloads.json");
-  telemetry(f.options.telemetry, f.options.label, Date.now());
   writeFileSync(join(f.directory, "adb"), `#!${process.execPath}\n` +
     `const a=process.argv.slice(2);if(a[3]==='pidof')process.exitCode=1;\n`, { mode: 0o700 });
   writeFileSync(join(directory, "traffic-workload.sh"), 'set -u\n' +
@@ -489,12 +512,24 @@ test("real redirected preflight producer round-trips to retained owner-script wi
   assert.equal(statSync(reportPath).mode & 0o7777, 0o600);
   const [pty, args] = retainedPty([process.execPath, script, "owner-script", "--serial", f.options.serial, "--label", f.options.label,
     "--output", f.options.output, "--children", "pages,fast-1", "--collector-pid", `${process.pid}`, "--telemetry", f.options.telemetry]);
-  const result = spawnSync(pty, args, { encoding: "utf8", stdio: ["ignore", "pipe", "pipe"], timeout: 10000,
-    env: { ...process.env, PATH: `${f.directory}:${process.env.PATH}`, PRIVATE_DIR: "/wrong-label", RECEIPT: "/wrong-helper", SERIAL: "wrong-serial" } });
-  assert.equal(result.status, 0, `${result.stdout}${result.stderr}`);
+  const stopCollector = startFixtureCollector(f.options.telemetry, f.options.label);
+  t.after(stopCollector);
+  const result = await joinFixturePty(pty, args, { ...process.env, PATH: `${f.directory}:${process.env.PATH}`,
+    PRIVATE_DIR: "/wrong-label", RECEIPT: "/wrong-helper", SERIAL: "wrong-serial" });
+  let cleanupFailure = "";
+  if (result.status !== 0 && existsSync(`${f.options.output}.failed.json`)) {
+    const { ownerId } = JSON.parse(readFileSync(`${f.options.output}.failed.json`));
+    const path = join(`${f.options.output}.owner-${ownerId}`, "cleanup.failed.json");
+    if (existsSync(path)) {
+      const { stage, reason } = JSON.parse(readFileSync(path));
+      cleanupFailure = `cleanup ${stage} ${reason}`;
+    }
+  }
+  assert.equal(result.status, 0, `${result.stdout}${result.stderr}${cleanupFailure}`);
   assert.equal(readFileSync(join(directory, "derived.marker"), "utf8"), "derived");
   assert.equal(requireCompletedWorkloads(f.options.output, f.options.label, f.options.serial).childReceipts.length, 3);
   assert.equal(readFileSync(reportPath, "utf8"), privateReceipt, "owner consumes the original receipt without rewriting it");
+  stopCollector();
   }
 });
 
@@ -530,6 +565,52 @@ test("7V4Dk3 negative preflight publishes a receipt but must stop before owner l
     assert.equal(readFileSync(reportPath, "utf8"), original);
     assert.equal(f.ownerPath, undefined);
     assert.equal(existsSync(f.options.output), false);
+  }
+});
+
+// Run a real cleanup receipt with a synthetic clock and a fake browser process.
+// Six observed one-second intervals keep its original collector current. A
+// stopped sampler must fail the same cleanup after the successful pidof check.
+test("retained cleanup requires continuing samples from the original synthetic collector", async t => {
+  for (const sampling of [false, true]) {
+    const f = fixture(t);
+    let now = 10_000, tick = () => {};
+    f.deps.wallNow = () => now;
+    const stop = startFixtureCollector(f.options.telemetry, f.options.label, f.deps.wallNow, (callback, ms) => {
+      assert.equal(ms, 1000);
+      tick = callback;
+      return null;
+    });
+    t.after(stop);
+    const inode = statSync(f.options.telemetry).ino;
+    const adb = f.deps.adb;
+    f.deps.adb = args => {
+      const result = adb(args);
+      if (args.includes("pidof")) {
+        for (let i = 0; i < 6; i++) {
+          now += 1000;
+          if (sampling) tick();
+        }
+      }
+      return result;
+    };
+    if (sampling) {
+      await f.run();
+      const complete = f.check();
+      assert.deepEqual(complete.childReceipts.map(r => r.name), ["pages", "fast-1", "cleanup"]);
+      assert.equal(complete.childReceipts.at(-1).browserStopped, true);
+      assert.equal(complete.collector.inode, inode);
+      assert.equal(complete.collector.firstSampleHostTimeUnixMs, 8000);
+    } else {
+      await assert.rejects(f.run(), /collector-fresh-sample-required/);
+      const failed = JSON.parse(readFileSync(join(dirname(f.ownerPath), "cleanup.failed.json")));
+      assert.equal(failed.stage, "child-postconditions");
+      assert.equal(failed.reason, "collector-fresh-sample-required");
+      assert.equal(existsSync(join(dirname(f.ownerPath), "cleanup.complete.json")), false);
+      assert.equal(existsSync(f.options.output), false);
+    }
+    assert.equal(statSync(f.options.telemetry).ino, inode);
+    assert.equal(f.calls.length, 2);
   }
 });
 
@@ -602,10 +683,9 @@ test("real nonretained CLI rejects before command/collector access or artifact c
 
 for (const invalidCleanup of [false, true]) test(invalidCleanup
   ? "8vdtZ8 real retained PTY reproduces bad cleanup after four successful children and preserves failed terminals"
-  : "real retained PTY CLI joins actual children and fake browser cleanup without adb/devices", (t) => {
+  : "real retained PTY CLI joins actual children and fake browser cleanup without adb/devices", async t => {
   const f = fixture(t);
   if (invalidCleanup) f.options.children = ["wiki", "fast-1", "fast-2", "fast-3"];
-  telemetry(f.options.telemetry, f.options.label, Date.now());
   writeFileSync(join(f.directory, "adb"), `#!${process.execPath}\n` +
     `const assert=require('node:assert/strict'),a=process.argv.slice(2);assert.deepEqual(a.slice(0,3),['-s','fake-device','shell']);` +
     `assert.equal(a.at(-1),'com.android.chrome');if(a[3]==='pidof')process.exitCode=1;else assert.equal(a[3],'am');\n`, { mode: 0o700 });
@@ -618,9 +698,8 @@ for (const invalidCleanup of [false, true]) test(invalidCleanup
   const [pty, args] = retainedPty([process.execPath, script, "owner", "--serial", f.options.serial, "--label", f.options.label,
     "--output", f.options.output, "--children", f.options.children.join(","), "--collector-pid", `${process.pid}`,
     "--telemetry", f.options.telemetry, "--", process.execPath, ownerScript]);
-  const result = spawnSync(pty, args,
-  { encoding: "utf8", stdio: ["ignore", "pipe", "pipe"], timeout: 10_000,
-    env: { ...process.env, PATH: `${f.directory}:${process.env.PATH}` } });
+  t.after(startFixtureCollector(f.options.telemetry, f.options.label));
+  const result = await joinFixturePty(pty, args, { ...process.env, PATH: `${f.directory}:${process.env.PATH}` });
   assert.equal(result.status, invalidCleanup ? 2 : 0, `${result.stdout}${result.stderr}`);
   if (invalidCleanup) {
     const failed = JSON.parse(readFileSync(`${f.options.output}.failed.json`));
@@ -644,7 +723,8 @@ for (const invalidCleanup of [false, true]) test(invalidCleanup
 });
 
 test("real retained owner interruption never publishes a terminal success receipt", { timeout: 10_000 }, async (t) => {
-  const f = fixture(t); telemetry(f.options.telemetry, f.options.label, Date.now());
+  const f = fixture(t);
+  t.after(startFixtureCollector(f.options.telemetry, f.options.label));
   const [pty, args] = retainedPty([process.execPath, script, "owner", "--serial", f.options.serial, "--label", f.options.label,
     "--output", f.options.output, "--children", "pages", "--collector-pid", `${process.pid}`,
     "--telemetry", f.options.telemetry, "--", process.execPath, "-e", "process.stdout.write('probe-ready\\n');setInterval(()=>{},1000)"]);
@@ -765,8 +845,7 @@ test("native-loop boundary failure or joined failed traffic remains failed witho
 
 
 // Freshness uses the clock after the complete append-only prefix is read.
-const clockRaceSample = (start, end) => ({ type: 'sample', startTimeUnixMs: start, endTimeUnixMs: end, eligibility: { eligible: true }, telemetryErrors: [] });
-function clockRaceFixture(t, records = [clockRaceSample(8000, 9000)]) {
+function clockRaceFixture(t, records = [fixtureSample(8000, 9000)]) {
   const dir = mkdtempSync(join(tmpdir(), 'collector-real-append-'));
   t.after(() => rmSync(dir, { recursive: true, force: true }));
   const path = join(dir, 'telemetry.ndjson');
@@ -780,7 +859,7 @@ function clockRaceFixture(t, records = [clockRaceSample(8000, 9000)]) {
 test('collector clock race: a same-inode append after the initial clock is fresh at the read boundary', t => {
   const f = clockRaceFixture(t); let now = 10000; let appended = false;
   const dependencies = { wallNow: () => now, isLive: () => {
-    if (!appended) { appendFileSync(f.path, JSON.stringify(clockRaceSample(9000, 10001)) + '\n'); now = 10002; appended = true; }
+    if (!appended) { appendFileSync(f.path, JSON.stringify(fixtureSample(9000, 10001)) + '\n'); now = 10002; appended = true; }
     return true;
   } };
   assert.equal(requireLiveCollector(f.collector, 'cell', 8000, dependencies).inode, f.collector.inode);
@@ -788,9 +867,9 @@ test('collector clock race: a same-inode append after the initial clock is fresh
 });
 test('fixed clock observation preserves true future, stale, owner, coverage, restart and regression failures', t => {
   const cases = [
-    { name: 'future', records: [clockRaceSample(8000, 10003)], reason: /fresh-sample-required/ },
-    { name: 'stale', records: [clockRaceSample(2000, 3999)], reason: /fresh-sample-required/ },
-    { name: 'read-stalls-past-freshness', records: [clockRaceSample(8000, 9000)], clock: [10000, 14001], reason: /fresh-sample-required/ },
+    { name: 'future', records: [fixtureSample(8000, 10003)], reason: /fresh-sample-required/ },
+    { name: 'stale', records: [fixtureSample(2000, 3999)], reason: /fresh-sample-required/ },
+    { name: 'read-stalls-past-freshness', records: [fixtureSample(8000, 9000)], clock: [10000, 14001], reason: /fresh-sample-required/ },
     { name: 'dead-owner', live: () => false, reason: /owner-not-live/ },
     { name: 'wrong-label', label: 'foreign', reason: /coverage-incomplete/ },
     { name: 'missing-coverage', start: 7000, reason: /coverage-incomplete/ },
@@ -800,7 +879,7 @@ test('fixed clock observation preserves true future, stale, owner, coverage, res
     { name: 'lost-owner-after-read', live: (() => { let n = 0; return () => ++n === 1; })(), reason: /owner-not-live/ },
   ];
   for (const c of cases) {
-    const f = clockRaceFixture(t, c.records ?? [clockRaceSample(8000, 10001)]); c.change?.(f.collector);
+    const f = clockRaceFixture(t, c.records ?? [fixtureSample(8000, 10001)]); c.change?.(f.collector);
     const clock = [...(c.clock ?? [10000, 10002])];
     assert.throws(() => requireLiveCollector(f.collector, c.label ?? 'cell', c.start ?? 8000,
       { wallNow: () => clock.shift(), isLive: c.live ?? (() => true) }), c.reason, c.name);
@@ -817,7 +896,7 @@ test('collector clock race: real recordChild postconditions retain a joined succ
     hostProcess: pid => ({ status: 0, stdout: `${pid} S 700 700 ttys-fixture Mon Sep 21 10:11:12 2026\n` }),
     wallNow: () => now,
     isLive: pid => {
-      if (pid === 900 && post && !appended) { appendFileSync(f.path, JSON.stringify(clockRaceSample(9000, 10001)) + '\n'); now = 10002; appended = true; }
+      if (pid === 900 && post && !appended) { appendFileSync(f.path, JSON.stringify(fixtureSample(9000, 10001)) + '\n'); now = 10002; appended = true; }
       return pid === 900;
     },
     adb: args => ({ status: args.includes('pidof') ? 1 : 0, stdout: '', stderr: '' }),
