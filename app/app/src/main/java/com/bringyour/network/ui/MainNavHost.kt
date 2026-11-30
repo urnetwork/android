@@ -1261,10 +1261,14 @@ fun IntroNavHost(
     val priceTier by subscriptionBalanceViewModel.priceTier.collectAsState()
     val onboardingOffer by subscriptionBalanceViewModel.onboardingOffer.collectAsState()
     val experiments by subscriptionBalanceViewModel.experiments.collectAsState()
-    val offerHoldout = experiments?.isHoldout(com.bringyour.sdk.Sdk.ExperimentSurfaceOfferInApp) == true
-    // no offer page where the store cannot sell Pro (StorePaywallNotice): the
-    // flow ends as it does for the holdout
-    val noOfferPage = offerHoldout || planViewModel.storePaywall != com.bringyour.sdk.Sdk.StorePaywallSell
+    // the onboarding's welcome offer decision (Sdk.welcomeOfferShows, the plan
+    // step's as well): no offer page for the in-app holdout, nor where the
+    // store cannot sell Pro (StorePaywallNotice), and the flow ends without it
+    val offerVariant = experiments?.variantForSurface(com.bringyour.sdk.Sdk.ExperimentSurfaceOfferInApp) ?: ""
+    val noOfferPage = !com.bringyour.sdk.Sdk.welcomeOfferShows(
+        offerVariant,
+        planViewModel.storePaywall == com.bringyour.sdk.Sdk.StorePaywallSell,
+    )
     val introSteps = remember { IntroStepTimer() }
     val skipToOffer: () -> Unit = {
         val current = introEntry?.destination?.route ?: ""
