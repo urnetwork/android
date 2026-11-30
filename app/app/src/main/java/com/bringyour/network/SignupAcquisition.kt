@@ -18,7 +18,10 @@ import com.bringyour.sdk.Sdk
  */
 object SignupAcquisition {
 
-    /** Keeps the labels of an install referrer; a referrer without any keeps nothing. */
+    /**
+     * Keeps the labels of an install referrer, channel "play" with its utm_*
+     * values; an empty referrer keeps nothing.
+     */
     fun keepInstallReferrer(context: Context, referrer: String?) {
         val encoded = Sdk.parsePlayInstallReferrer(referrer.orEmpty())?.encode().orEmpty()
         if (encoded.isEmpty()) {
