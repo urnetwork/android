@@ -20,11 +20,17 @@ import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavHostController
 import com.bringyour.network.ui.components.UpgradeScreenHeader
+import com.bringyour.network.ui.components.redeemTransferBalanceCode.RedeemTransferBalanceCodeSheet
+import com.bringyour.network.ui.components.rememberFoldSafeSheetState
 import com.bringyour.network.ui.shared.viewmodels.PlanViewModel
 import com.bringyour.network.ui.shared.viewmodels.SubscriptionBalanceViewModel
 import com.bringyour.sdk.Sdk
@@ -44,6 +50,12 @@ fun UpgradeScreen(
     LaunchedEffect(Unit) {
         planViewModel.ensureStoreOffersLoaded()
     }
+
+    // every upgrade entry point opens this screen: where Play cannot sell Pro
+    // (Russia, Iran, Belarus...) the plans give way to StorePaywallNotice
+    val storePaywall = planViewModel.storePaywall
+    var isPresentingRedeemSheet by rememberSaveable { mutableStateOf(false) }
+    val redeemSheetState = rememberFoldSafeSheetState()
 
     Scaffold(
         topBar = {
@@ -81,14 +93,33 @@ fun UpgradeScreen(
 
                 Spacer(modifier = Modifier.height(32.dp))
 
-                SubscriptionOptions(
-                    planViewModel = planViewModel,
-                    subscriptionBalanceViewModel = subscriptionBalanceViewModel,
-                    surface = Sdk.OfferSurfaceAccount,
-                    onStripePaymentSuccess = onStripePaymentSuccess,
-                )
+                if (storePaywall == Sdk.StorePaywallSell) {
+                    SubscriptionOptions(
+                        planViewModel = planViewModel,
+                        subscriptionBalanceViewModel = subscriptionBalanceViewModel,
+                        surface = Sdk.OfferSurfaceAccount,
+                        onStripePaymentSuccess = onStripePaymentSuccess,
+                    )
+                } else {
+                    StorePaywallNotice(
+                        mode = storePaywall,
+                        onRedeemGiftCode = { isPresentingRedeemSheet = true },
+                    )
+                }
                 Spacer(modifier = Modifier.height(16.dp))
             }
+        }
+
+        if (isPresentingRedeemSheet) {
+            RedeemTransferBalanceCodeSheet(
+                sheetState = redeemSheetState,
+                setIsPresenting = { isPresentingRedeemSheet = it },
+                onSuccess = {
+                    // a gift code's year of Pro shows with the next balance read
+                    subscriptionBalanceViewModel.fetchSubscriptionBalance()
+                    navController.popBackStack()
+                },
+            )
         }
     }
 

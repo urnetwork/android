@@ -1487,6 +1487,10 @@
     <string name="step_into_the_internet">इंटरनेट में कदम रखें\nजैसा कि होना चाहिए।</string>
     <string name="step_one">चरण 1</string>
     <string name="step_two">चरण 2</string>
+    <string name="store_paywall_pay_crypto">ur.io पर क्रिप्टो से भुगतान करें</string>
+    <string name="store_paywall_redeem_gift_code">गिफ़्ट कोड रिडीम करें</string>
+    <string name="store_paywall_russia">Google Play रूस में भुगतान नहीं ले सकता।</string>
+    <string name="store_paywall_unavailable">आपके देश में Google Play के ज़रिए Pro उपलब्ध नहीं है।</string>
     <string name="streak">स्ट्रीक</string>
     <string name="strong_anonymization">मजबूत गुमनामीकरण</string>
     <string name="strong_privacy_laws">सख्त निजता कानून</string>

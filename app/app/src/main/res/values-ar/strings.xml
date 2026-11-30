@@ -1487,6 +1487,10 @@
     <string name="step_into_the_internet">"ادخل إلى الإنترنت\n كما يجب أن يكون."</string>
     <string name="step_one">الخطوة 1</string>
     <string name="step_two">الخطوة2</string>
+    <string name="store_paywall_pay_crypto">ادفع بالعملات المشفرة على ur.io</string>
+    <string name="store_paywall_redeem_gift_code">استرداد رمز هدية</string>
+    <string name="store_paywall_russia">لا يستطيع Google Play استلام المدفوعات في روسيا.</string>
+    <string name="store_paywall_unavailable">اشتراك Pro غير متاح عبر Google Play في بلدك.</string>
     <string name="streak">السلسلة</string>
     <string name="strong_anonymization">إخفاء الهوية القوي</string>
     <string name="strong_privacy_laws">قوانين خصوصية صارمة</string>

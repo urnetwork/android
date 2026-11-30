@@ -1487,6 +1487,10 @@
     <string name="step_into_the_internet">Bước vào internet\nnhư nó vốn phải thế.</string>
     <string name="step_one">Bước 1</string>
     <string name="step_two">Bước 2</string>
+    <string name="store_paywall_pay_crypto">Thanh toán bằng tiền mã hóa trên ur.io</string>
+    <string name="store_paywall_redeem_gift_code">Đổi mã quà tặng</string>
+    <string name="store_paywall_russia">Google Play không thể nhận thanh toán tại Nga.</string>
+    <string name="store_paywall_unavailable">Pro không có sẵn qua Google Play ở quốc gia của bạn.</string>
     <string name="streak">Chuỗi</string>
     <string name="strong_anonymization">Ẩn danh mạnh</string>
     <string name="strong_privacy_laws">Luật quyền riêng tư nghiêm ngặt</string>

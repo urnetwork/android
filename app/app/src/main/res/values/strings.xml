@@ -1506,6 +1506,10 @@
     <string name="step_into_the_internet">Step into the internet\nas it should be.</string>
     <string name="step_one">Step 1</string>
     <string name="step_two">Step 2</string>
+    <string name="store_paywall_pay_crypto">Pay with crypto on ur.io</string>
+    <string name="store_paywall_redeem_gift_code">Redeem a gift code</string>
+    <string name="store_paywall_russia">Google Play can\'t take payments in Russia.</string>
+    <string name="store_paywall_unavailable">Pro isn\'t available through Google Play in your country.</string>
     <string name="streak">Streak</string>
     <string name="strong_anonymization">Strong Anonymization</string>
     <string name="strong_privacy_laws">Strong privacy laws</string>

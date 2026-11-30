@@ -1487,6 +1487,10 @@
     <string name="step_into_the_internet">ก้าวเข้าสู่อินเทอร์เน็ต\nอย่างที่ควรจะเป็น</string>
     <string name="step_one">ขั้นตอนที่ 1</string>
     <string name="step_two">ขั้นตอนที่ 2</string>
+    <string name="store_paywall_pay_crypto">ชำระด้วยคริปโตบน ur.io</string>
+    <string name="store_paywall_redeem_gift_code">แลกรหัสของขวัญ</string>
+    <string name="store_paywall_russia">Google Play ไม่สามารถรับชำระเงินในรัสเซียได้</string>
+    <string name="store_paywall_unavailable">Pro ไม่พร้อมให้บริการผ่าน Google Play ในประเทศของคุณ</string>
     <string name="streak">ต่อเนื่อง</string>
     <string name="strong_anonymization">การทำให้ไม่สามารถระบุตัวตนได้แบบเข้มงวด</string>
     <string name="strong_privacy_laws">กฎหมายความเป็นส่วนตัวที่เข้มงวด</string>

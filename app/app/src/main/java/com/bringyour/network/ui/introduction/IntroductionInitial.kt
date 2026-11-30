@@ -40,6 +40,7 @@ import androidx.compose.runtime.collectAsState
 import com.bringyour.network.ui.theme.Black
 import com.bringyour.network.ui.theme.NeueBitLargeTextStyle
 import com.bringyour.network.ui.theme.TextMuted
+import com.bringyour.network.ui.upgrade.StorePaywallNotice
 import com.bringyour.network.ui.upgrade.SubscriptionOptions
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -55,11 +56,17 @@ fun IntroductionInitial(
 
     var isPresentingRedeemTransferBalanceSheet by rememberSaveable { mutableStateOf(false) }
 
+    // where the store cannot sell Pro (the Google Play build in Russia, Iran,
+    // Belarus...) the plans give way to StorePaywallNotice
+    val storePaywall = planViewModel.storePaywall
+    val sells = storePaywall == Sdk.StorePaywallSell
+
     // the welcome offer is issued the moment this plan step renders (idempotent
-    // on the server; never for the in-app holdout), so the card can show it
+    // on the server; never for the in-app holdout, nor where the store cannot
+    // sell), so the card can show it
     val experiments by subscriptionBalanceViewModel.experiments.collectAsState()
-    LaunchedEffect(experiments) {
-        if (experiments != null && !subscriptionBalanceViewModel.isOfferHoldout) {
+    LaunchedEffect(experiments, sells) {
+        if (experiments != null && !subscriptionBalanceViewModel.isOfferHoldout && sells) {
             subscriptionBalanceViewModel.issueOnboardingOffer(Sdk.OfferSurfaceIntroStep)
         }
     }
@@ -102,12 +109,19 @@ fun IntroductionInitial(
                 // room for the plan box's halo and pill, and air between it and the tagline
                 Spacer(modifier = Modifier.height(52.dp))
 
-                SubscriptionOptions(
-                    planViewModel = planViewModel,
-                    subscriptionBalanceViewModel = subscriptionBalanceViewModel,
-                    surface = Sdk.OfferSurfaceIntroStep,
-                    onStripePaymentSuccess = onStripePaymentSuccess,
-                )
+                if (sells) {
+                    SubscriptionOptions(
+                        planViewModel = planViewModel,
+                        subscriptionBalanceViewModel = subscriptionBalanceViewModel,
+                        surface = Sdk.OfferSurfaceIntroStep,
+                        onStripePaymentSuccess = onStripePaymentSuccess,
+                    )
+                } else {
+                    StorePaywallNotice(
+                        mode = storePaywall,
+                        onRedeemGiftCode = { isPresentingRedeemTransferBalanceSheet = true },
+                    )
+                }
             }
 
             /**
@@ -133,16 +147,19 @@ fun IntroductionInitial(
                     )
                 }
 
-                TextButton(
-                    onClick = {
-                        isPresentingRedeemTransferBalanceSheet = true
-                    },
-                    colors = ButtonDefaults.textButtonColors(contentColor = TextMuted)
-                ) {
-                    Text(
-                        stringResource(id = R.string.redeem_balance_code),
-                        style = MaterialTheme.typography.bodyMedium
-                    )
+                // the Russia notice has its own gift code button
+                if (storePaywall != Sdk.StorePaywallRussia) {
+                    TextButton(
+                        onClick = {
+                            isPresentingRedeemTransferBalanceSheet = true
+                        },
+                        colors = ButtonDefaults.textButtonColors(contentColor = TextMuted)
+                    ) {
+                        Text(
+                            stringResource(id = R.string.redeem_balance_code),
+                            style = MaterialTheme.typography.bodyMedium
+                        )
+                    }
                 }
             }
 
