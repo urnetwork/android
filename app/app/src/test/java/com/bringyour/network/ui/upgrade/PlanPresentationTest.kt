@@ -74,6 +74,47 @@ class PlanPresentationTest {
         assertEquals("$4.00", p.offer?.regularYearPrice)
     }
 
+    // On Play the purchase buys the tagged offer at Play's own price for its
+    // first year. The card printed the server's USD figure scaled by the tier's
+    // ratio, which is not what Play charges where the offer's regional price is
+    // not exactly that ratio, and it printed the offer while Play did not list
+    // it, when the purchase buys the plain yearly plan at the regular price.
+
+    @Test
+    fun onPlayTheWelcomeOfferPrintsPlaysOwnFirstYearPrice() {
+        val offer = OfferInput(firstYearUsd = 30.0, percentOff = 25, monthsFree = 3, expiresAtMillis = 1_800_000_000_000L, playOfferTag = "onboarding25")
+        // 30.00 scaled by 44.99 / 40 would print 33.74; Play's offer phase is 33.49
+        val p = PlanPresentations.build(
+            standard, offer, StorePrice(44.99, "EUR"), StorePrice(5.49, "EUR"), Locale.GERMANY, rule,
+            welcomeFromStore = true, storeWelcomeFirstYear = StorePrice(33.49, "EUR"),
+        )
+        val o = p.offer
+        assertNotNull(o)
+        assertEquals(33.49, o!!.firstYearAmount, 0.0)
+        assertTrue(o.firstYearPrice, o.firstYearPrice.contains("33,49"))
+        assertTrue(o.regularYearPrice, o.regularYearPrice.contains("44,99"))
+        assertEquals(33.49, p.firstChargeAmount(PlanType.YEARLY), 0.0)
+    }
+
+    @Test
+    fun onPlayTheWelcomeOfferShowsNothingWhilePlayDoesNotListItsTag() {
+        val offer = OfferInput(firstYearUsd = 30.0, percentOff = 25, monthsFree = 3, expiresAtMillis = 1_800_000_000_000L, playOfferTag = "onboarding25")
+        val p = PlanPresentations.build(
+            standard, offer, StorePrice(39.99, "USD"), StorePrice(4.99, "USD"), Locale.US, rule,
+            welcomeFromStore = true, storeWelcomeFirstYear = null,
+        )
+        assertNull(p.offer)
+        assertEquals(39.99, p.firstChargeAmount(PlanType.YEARLY), 0.0)
+    }
+
+    @Test
+    fun withoutAStoreTheWelcomeOfferKeepsTheServersFigure() {
+        // the Stripe flavors: the server applies the coupon at checkout
+        val offer = OfferInput(firstYearUsd = 30.0, percentOff = 25, monthsFree = 3, expiresAtMillis = 1_800_000_000_000L)
+        val p = PlanPresentations.build(standard, offer, locale = Locale.US, equivalent = rule, storeWelcomeFirstYear = StorePrice(1.0, "USD"))
+        assertEquals("$30.00", p.offer?.firstYearPrice)
+    }
+
     @Test
     fun zeroDecimalCurrenciesKeepWholeAmounts() {
         val p = PlanPresentations.build(standard, null, StorePrice(5900.0, "JPY"), StorePrice(750.0, "JPY"), Locale.JAPAN, rule)

@@ -123,9 +123,10 @@ fun AccountScreen(
     val currentStore by subscriptionBalanceViewModel.currentStore.collectAsState()
     val priceTier by subscriptionBalanceViewModel.priceTier.collectAsState()
     val onboardingOffer by subscriptionBalanceViewModel.onboardingOffer.collectAsState()
-    val accountOffer = androidx.compose.runtime.remember(priceTier, onboardingOffer) {
-        com.bringyour.network.ui.upgrade.PlanPresentations.build(priceTier, onboardingOffer).offer
-    }
+    // the welcome offer as the Get Pro screen sells it: the store's prices (on
+    // Play, Play's own first-year price, only once Play lists the tagged offer).
+    // Built from the tier alone it printed "$30.00" beside Get Pro's "$29.99"
+    val accountOffer = com.bringyour.network.ui.upgrade.rememberPlanPresentation(planViewModel, priceTier, onboardingOffer).offer
     // the win-back offer as the Get Pro screen sells it (on Play, only once
     // Play lists the tagged offer)
     val winbackOffer by subscriptionBalanceViewModel.winbackOffer.collectAsState()

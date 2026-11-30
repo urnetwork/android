@@ -150,6 +150,16 @@ class PlanViewModel @Inject constructor(
         private set
 
     /**
+     * Play's price for the first paid year of each yearly offer that has tags
+     * of its own, by tag (the welcome offer's discounted first year, after its
+     * free phase); empty until the offers load. A tag Play does not list has no
+     * price, and the picker then shows no welcome offer: the purchase would buy
+     * the plain yearly plan at the regular price.
+     */
+    var storeYearlyOfferPrices by mutableStateOf<Map<String, com.bringyour.network.ui.upgrade.StorePrice>>(emptyMap())
+        private set
+
+    /**
      * Play's billing country for this account (the storefront), from
      * `getBillingConfigAsync`; null until it answers. The balance request
      * carries it so the server resolves the price tier from the storefront.
@@ -751,6 +761,7 @@ class PlanViewModel @Inject constructor(
         storeYearlyPrice = null
         storeMonthlyPrice = null
         storeMonthlyOfferPrices = emptyMap()
+        storeYearlyOfferPrices = emptyMap()
         // what Play actually returned for this device and account, so a missing
         // plan can be told apart from a classification bug from a log alone
         Log.i(
@@ -796,6 +807,18 @@ class PlanViewModel @Inject constructor(
             }
         }
         storeMonthlyOfferPrices = tagged
+        // each tagged yearly offer's first paid year: the welcome offer's
+        // discounted first year sits between its free phase and the regular
+        // price, and it is what the purchase of that offer charges
+        val taggedYearly = mutableMapOf<String, com.bringyour.network.ui.upgrade.StorePrice>()
+        planOffers.filter { 360 <= it.periodDays && !it.basePlan }.forEach { planOffer ->
+            val paid = offers[planOffer.index].pricingPhases.pricingPhaseList.firstOrNull { 0L < it.priceAmountMicros }
+                ?: return@forEach
+            for (tag in planOffer.tags) {
+                taggedYearly.putIfAbsent(tag, com.bringyour.network.ui.upgrade.StorePrice(paid.priceAmountMicros / 1_000_000.0, paid.priceCurrencyCode))
+            }
+        }
+        storeYearlyOfferPrices = taggedYearly
     }
 
     /** Asks Play for the account's billing country once per connection; the app sends it as the storefront. */

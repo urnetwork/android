@@ -123,6 +123,8 @@ object PlanPresentations {
      * @param winback the server's `winback_offer` (used only while active)
      * @param winbackStore the store this app sells the monthly plan through (WinbackOfferStore*): the only win-back it shows
      * @param storeWinbackFirstMonth the store's own price for the win-back offer's first month (Play), else null
+     * @param welcomeFromStore the store prices the welcome offer itself (Play): its first year is `storeWelcomeFirstYear`
+     * @param storeWelcomeFirstYear the store's own price for the welcome offer's first year (Play), else null
      */
     fun build(
         tier: PriceTier?,
@@ -133,6 +135,8 @@ object PlanPresentations {
         winback: WinbackOffer? = null,
         winbackStore: String = "",
         storeWinbackFirstMonth: StorePrice? = null,
+        welcomeFromStore: Boolean = false,
+        storeWelcomeFirstYear: StorePrice? = null,
     ): PlanPresentation = build(
         tier = tier?.let { TierInput(it.name ?: "", it.yearlyUsd, it.monthlyUsd, it.currency ?: "") },
         offer = offer?.takeIf { it.isActive }?.let {
@@ -161,6 +165,8 @@ object PlanPresentations {
         },
         winbackStore = winbackStore,
         storeWinbackFirstMonth = storeWinbackFirstMonth,
+        welcomeFromStore = welcomeFromStore,
+        storeWelcomeFirstYear = storeWelcomeFirstYear,
     )
 
     /** The pure builder: plain inputs, an injectable equivalent rule (the SDK's in the app). */
@@ -174,6 +180,8 @@ object PlanPresentations {
         winback: WinbackInput? = null,
         winbackStore: String = "",
         storeWinbackFirstMonth: StorePrice? = null,
+        welcomeFromStore: Boolean = false,
+        storeWelcomeFirstYear: StorePrice? = null,
     ): PlanPresentation {
         val currency = storeYearly?.currency ?: tier?.currency?.takeIf { it.isNotEmpty() } ?: "USD"
         val yearlyAmount = storeYearly?.amount ?: tier?.yearlyUsd?.takeIf { 0.0 < it } ?: FALLBACK_YEARLY_USD
@@ -185,12 +193,21 @@ object PlanPresentations {
         val format = currencyFormat(currency, locale)
 
         val offerPresentation = offer?.let { o ->
-            // the offer's amount is USD for the caller's tier; scale it to the
-            // store's currency by the tier's yearly ratio so the card matches the
-            // headline price the store prints
-            val tierYearly = tier?.yearlyUsd ?: 0.0
-            val ratio = if (0.0 < tierYearly) yearlyAmount / tierYearly else 1.0
-            val firstYear = roundTo(o.firstYearUsd * ratio, digits)
+            val firstYear = if (welcomeFromStore) {
+                // Play's own price for the tagged offer's first year, which the
+                // purchase buys (PlanOffers.yearly): the scaled server figure
+                // printed a price Play does not charge in some regions. While
+                // Play does not list the offer the purchase buys the plain
+                // yearly plan at the regular price, so no offer is shown
+                storeWelcomeFirstYear?.amount ?: return@let null
+            } else {
+                // the offer's amount is USD for the caller's tier; scale it to the
+                // store's currency by the tier's yearly ratio so the card matches the
+                // headline price the store prints
+                val tierYearly = tier?.yearlyUsd ?: 0.0
+                val ratio = if (0.0 < tierYearly) yearlyAmount / tierYearly else 1.0
+                roundTo(o.firstYearUsd * ratio, digits)
+            }
             OfferPresentation(
                 firstYearPrice = format.format(firstYear),
                 regularYearPrice = format.format(yearlyAmount),
