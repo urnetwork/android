@@ -229,6 +229,7 @@
     <string name="checking_payment">Đang kiểm tra thanh toán</string>
     <string name="checking_solana_transactions">Đang kiểm tra giao dịch Solana</string>
     <string name="checking_wallet_address">Đang kiểm tra địa chỉ…</string>
+    <string name="checkout_error_card_declined">Thẻ của bạn đã bị từ chối khi chúng tôi kiểm tra với ngân hàng của bạn, nên thời gian dùng thử miễn phí chưa bắt đầu. Hãy thử thẻ khác.</string>
     <string name="checkout_error_incorrect_cvc">Mã bảo mật (CVC) của thẻ không khớp. Hãy kiểm tra thông tin thẻ rồi thử lại.</string>
     <string name="choose_file">Chọn tệp</string>
     <string name="choose_image_file">Chọn tệp hình ảnh</string>
@@ -762,6 +763,8 @@
     <string name="gift_does_not_renew">Quà tặng. Không tự gia hạn.</string>
     <string name="gift_pro_redeemed">Bạn đã nhận được một năm Pro.</string>
     <string name="gift_pro_redeemed_queued">Năm Pro bạn được tặng sẽ bắt đầu vào %1$s, sau khi kỳ Pro hiện tại của bạn kết thúc.</string>
+    <string name="gift_redeem_error_own_gift">Không thể đổi quà tặng này bằng tài khoản đã mua nó. Hãy tặng cho người khác.</string>
+    <string name="gift_redeem_error_welcome_offer">Không thể đổi quà tặng giảm giá này bằng tài khoản đã nhận ưu đãi chào mừng. Hãy tặng cho người khác.</string>
     <string name="go_back">Quay lại</string>
     <string name="google">Google</string>
     <string name="google_auth_btn_text">Đăng nhập bằng Google</string>
@@ -1015,6 +1018,7 @@
     <string name="no_solana_wallets_found">Không tìm thấy ví Solana nào</string>
     <string name="no_wallets_found_alert_content">Không tìm thấy ví Solana nào được cài đặt trên thiết bị này. Vui lòng cài đặt ví và thử lại.</string>
     <string name="none">Không có</string>
+    <string name="notification_channel_trial_reminders">Nhắc nhở dùng thử</string>
     <string name="notifications_label">Thông báo</string>
     <string name="of_total">trên %1$s</string>
     <string name="off">Tắt</string>
@@ -1054,6 +1058,9 @@
     <string name="pay_with_stripe">Tham gia qua Stripe</string>
     <string name="payment_confirmation_delayed">Việc xác nhận đang lâu hơn dự kiến. Gói của bạn sẽ tự động cập nhật ngay khi được xác nhận — không cần mua lại.</string>
     <string name="payment_confirmation_processing">Chúng tôi đang xác nhận thanh toán của bạn. Gói của bạn sẽ tự động cập nhật — bạn không cần làm gì cả.</string>
+    <string name="payment_failed_pay_with_crypto">Thanh toán bằng tiền mã hóa</string>
+    <string name="payment_failed_retry">Thử thanh toán lại</string>
+    <string name="payment_failed_trial_notice">Thời gian dùng thử miễn phí của bạn đã kết thúc, nhưng khoản thanh toán đầu tiên không thành công. Hãy thử thanh toán lại để giữ Pro.</string>
     <string name="payment_not_completed">Không thể hoàn tất thanh toán của bạn.</string>
     <string name="payment_past_due_notice">Thanh toán UR Pro của bạn không thành công. Hãy cập nhật phương thức thanh toán để giữ Pro.</string>
     <string name="payment_past_due_update_payment">Cập nhật phương thức thanh toán</string>
@@ -1365,6 +1372,8 @@
     <string name="settings_add_quick_tile_description">Kết nối và ngắt kết nối từ bảng Cài đặt nhanh và màn hình khóa.</string>
     <string name="settings_add_widgets">Thêm tiện ích vào Màn hình chính</string>
     <string name="settings_add_widgets_description">Kết nối nhanh, số dư dữ liệu, nhà cung cấp trên quả địa cầu và các hợp đồng hàng đầu của bạn.</string>
+    <string name="settings_trial_reminder">Nhắc nhở dùng thử</string>
+    <string name="settings_trial_reminder_description">Thông báo cho tôi 2 ngày trước khi thời gian dùng thử miễn phí kết thúc</string>
     <string name="share">Chia sẻ</string>
     <string name="share_extenders">Chia sẻ bộ mở rộng</string>
     <string name="share_extenders_hint">Quét mã này bằng một ứng dụng URnetwork khác để chia sẻ các bộ mở rộng này.</string>
@@ -1561,6 +1570,14 @@
     <string name="transport_unavailable_system_constraints">Không khả dụng do ràng buộc hệ thống</string>
     <string name="transport_unused">không dùng</string>
     <string name="transports">Phương thức truyền tải</string>
+    <string name="trial_reminder_body">UR Pro sẽ được gia hạn vào ngày đó. Bạn có thể hủy bất cứ lúc nào trước thời điểm đó.</string>
+    <string name="trial_reminder_body_monthly">Sau đó, UR Pro sẽ được gia hạn với giá %1$s mỗi tháng. Bạn có thể hủy bất cứ lúc nào trước thời điểm đó.</string>
+    <string name="trial_reminder_body_yearly">Sau đó, UR Pro sẽ được gia hạn với giá %1$s mỗi năm. Bạn có thể hủy bất cứ lúc nào trước thời điểm đó.</string>
+    <string name="trial_reminder_title">Thời gian dùng thử miễn phí của bạn kết thúc vào %1$s</string>
+    <string name="trial_status_no_renew">Thời gian dùng thử miễn phí kết thúc vào %1$s. Gói của bạn sẽ không được gia hạn nên bạn sẽ không bị tính phí.</string>
+    <string name="trial_status_renews">Thời gian dùng thử miễn phí kết thúc vào %1$s. Gói của bạn sẽ được gia hạn vào ngày đó.</string>
+    <string name="trial_status_then_monthly">Thời gian dùng thử miễn phí kết thúc vào %1$s. Sau đó là %2$s mỗi tháng.</string>
+    <string name="trial_status_then_yearly">Thời gian dùng thử miễn phí kết thúc vào %1$s. Sau đó là %2$s mỗi năm.</string>
     <string name="try_again">Thử lại</string>
     <string name="try_guest_mode">Thử Chế Độ Khách</string>
     <string name="unclaimed">Chưa nhận</string>

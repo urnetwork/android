@@ -229,6 +229,7 @@
     <string name="checking_payment">Kontrola platby</string>
     <string name="checking_solana_transactions">Kontrola transakcí Solana</string>
     <string name="checking_wallet_address">Kontrola adresy…</string>
+    <string name="checkout_error_card_declined">Vaše karta byla zamítnuta při ověření u vaší banky, takže zkušební období zdarma nezačalo. Zkuste jinou kartu.</string>
     <string name="checkout_error_incorrect_cvc">Bezpečnostní kód vaší karty (CVC) nesouhlasí. Zkontrolujte údaje o kartě a zkuste to znovu.</string>
     <string name="choose_file">Vybrat soubor</string>
     <string name="choose_image_file">Vybrat obrázek</string>
@@ -762,6 +763,8 @@
     <string name="gift_does_not_renew">Dárek. Neobnovuje se.</string>
     <string name="gift_pro_redeemed">Rok Pro je nyní váš.</string>
     <string name="gift_pro_redeemed_queued">Váš darovaný rok Pro začne %1$s, po skončení vašeho současného období Pro.</string>
+    <string name="gift_redeem_error_own_gift">Tento dárek nemůže uplatnit účet, který ho koupil. Předejte ho někomu jinému.</string>
+    <string name="gift_redeem_error_welcome_offer">Tento zlevněný dárek nemůže uplatnit účet, který už získal uvítací nabídku. Předejte ho někomu jinému.</string>
     <string name="go_back">Zpět</string>
     <string name="google">Google</string>
     <string name="google_auth_btn_text">Přihlásit se přes Google</string>
@@ -1015,6 +1018,7 @@
     <string name="no_solana_wallets_found">Nebyly nalezeny žádné peněženky Solana</string>
     <string name="no_wallets_found_alert_content">V tomto zařízení nebyly nalezeny žádné peněženky Solana. Nainstalujte prosím peněženku a zkuste to znovu.</string>
     <string name="none">Žádné</string>
+    <string name="notification_channel_trial_reminders">Připomenutí zkušebního období</string>
     <string name="notifications_label">Oznámení</string>
     <string name="of_total">z %1$s</string>
     <string name="off">Vypnuto</string>
@@ -1054,6 +1058,9 @@
     <string name="pay_with_stripe">Připojit se pomocí Stripe</string>
     <string name="payment_confirmation_delayed">Potvrzení trvá déle, než se čekalo. Váš tarif se aktualizuje automaticky, jakmile bude potvrzen — není třeba kupovat znovu.</string>
     <string name="payment_confirmation_processing">Právě potvrzujeme vaši platbu. Váš tarif se aktualizuje automaticky — nemusíte nic dělat.</string>
+    <string name="payment_failed_pay_with_crypto">Zaplatit kryptoměnou</string>
+    <string name="payment_failed_retry">Zopakovat platbu</string>
+    <string name="payment_failed_trial_notice">Vaše zkušební období zdarma skončilo, ale první platba neproběhla. Zopakujte platbu, abyste si Pro ponechali.</string>
     <string name="payment_not_completed">Platbu se nepodařilo dokončit.</string>
     <string name="payment_past_due_notice">Platba za UR Pro neproběhla. Aktualizujte způsob platby, abyste si Pro ponechali.</string>
     <string name="payment_past_due_update_payment">Aktualizovat způsob platby</string>
@@ -1365,6 +1372,8 @@
     <string name="settings_add_quick_tile_description">Připojujte se a odpojujte z panelu Rychlého nastavení a ze zamykací obrazovky.</string>
     <string name="settings_add_widgets">Přidat widgety na domovskou obrazovku</string>
     <string name="settings_add_widgets_description">Rychlé připojení, zůstatek dat, poskytovatelé na glóbu a vaše hlavní kontrakty.</string>
+    <string name="settings_trial_reminder">Připomenutí zkušebního období</string>
+    <string name="settings_trial_reminder_description">Upozornit mě 2 dny před koncem zkušebního období zdarma</string>
     <string name="share">Sdílet</string>
     <string name="share_extenders">Sdílet extendery</string>
     <string name="share_extenders_hint">Naskenujte tento kód jinou aplikací URnetwork a sdílejte tyto extendery.</string>
@@ -1561,6 +1570,14 @@
     <string name="transport_unavailable_system_constraints">Nedostupné kvůli systémovým omezením</string>
     <string name="transport_unused">nepoužito</string>
     <string name="transports">Transporty</string>
+    <string name="trial_reminder_body">Tehdy se UR Pro obnoví. Do té doby ho můžete kdykoli zrušit.</string>
+    <string name="trial_reminder_body_monthly">Poté se UR Pro obnoví za %1$s měsíčně. Do té doby ho můžete kdykoli zrušit.</string>
+    <string name="trial_reminder_body_yearly">Poté se UR Pro obnoví za %1$s ročně. Do té doby ho můžete kdykoli zrušit.</string>
+    <string name="trial_reminder_title">Vaše zkušební období zdarma končí %1$s</string>
+    <string name="trial_status_no_renew">Zkušební období zdarma končí %1$s. Váš plán se neobnoví, takže vám nebude nic účtováno.</string>
+    <string name="trial_status_renews">Zkušební období zdarma končí %1$s. Váš plán se pak obnoví.</string>
+    <string name="trial_status_then_monthly">Zkušební období zdarma končí %1$s. Poté %2$s měsíčně.</string>
+    <string name="trial_status_then_yearly">Zkušební období zdarma končí %1$s. Poté %2$s ročně.</string>
     <string name="try_again">Zkusit znovu</string>
     <string name="try_guest_mode">Zkuste režim hosta</string>
     <string name="unclaimed">Nevyzvednuto</string>

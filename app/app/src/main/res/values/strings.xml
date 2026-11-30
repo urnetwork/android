@@ -232,6 +232,7 @@
     <string name="checking_payment">Checking payment</string>
     <string name="checking_solana_transactions">Checking for Solana Transactions</string>
     <string name="checking_wallet_address">Checking address…</string>
+    <string name="checkout_error_card_declined">Your card was declined when we checked it with your bank, so the free trial didn\'t start. Try another card.</string>
     <string name="checkout_error_incorrect_cvc">Your card\'s security code (CVC) didn\'t match. Check the card details and try again.</string>
     <string name="choose_file">Choose file</string>
     <string name="choose_image_file">Choose image file</string>
@@ -769,6 +770,8 @@
     <string name="gift_does_not_renew">A gift. It doesn\'t renew.</string>
     <string name="gift_pro_redeemed">A year of Pro is yours.</string>
     <string name="gift_pro_redeemed_queued">Your gift year of Pro starts on %1$s, after your current Pro period.</string>
+    <string name="gift_redeem_error_own_gift">This gift can\'t be redeemed by the account that bought it. Share it with someone else.</string>
+    <string name="gift_redeem_error_welcome_offer">This discounted gift can\'t be redeemed by an account that already got the welcome offer. Share it with someone else.</string>
     <string name="go_back">Go Back</string>
     <string name="google">Google</string>
     <string name="google_auth_btn_text">Log in with Google</string>
@@ -1023,6 +1026,7 @@
     <string name="no_solana_wallets_found">No Solana Wallets Found</string>
     <string name="no_wallets_found_alert_content">No Solana wallets were found installed on this device. Please install a wallet and try again.</string>
     <string name="none">None</string>
+    <string name="notification_channel_trial_reminders">Trial reminders</string>
     <string name="notifications_label">Notifications</string>
     <string name="of_total">of %1$s</string>
     <string name="off">Off</string>
@@ -1069,6 +1073,9 @@
     <string name="pay_with_stripe">Join with Stripe</string>
     <string name="payment_confirmation_delayed">Confirmation is taking longer than expected. Your plan will update automatically once it\'s confirmed — there\'s no need to buy again.</string>
     <string name="payment_confirmation_processing">We\'re confirming your payment now. Your plan will update automatically — you don\'t need to do anything.</string>
+    <string name="payment_failed_pay_with_crypto">Pay with crypto</string>
+    <string name="payment_failed_retry">Retry payment</string>
+    <string name="payment_failed_trial_notice">Your free trial has ended, but the first payment didn\'t go through. Retry the payment to keep Pro.</string>
     <string name="payment_not_completed">Your payment could not be completed.</string>
     <string name="payment_past_due_notice">Your UR Pro payment didn\'t go through. Update your payment method to keep Pro.</string>
     <string name="payment_past_due_update_payment">Update payment method</string>
@@ -1380,6 +1387,8 @@
     <string name="settings_add_quick_tile_description">Connect and disconnect from the Quick Settings panel and the lock screen.</string>
     <string name="settings_add_widgets">Add Home Screen widgets</string>
     <string name="settings_add_widgets_description">Quick connect, transfer balance, providers on the globe and your top contracts.</string>
+    <string name="settings_trial_reminder">Trial reminder</string>
+    <string name="settings_trial_reminder_description">Notify me 2 days before my free trial ends</string>
     <string name="share">Share</string>
     <string name="share_extenders">Share extenders</string>
     <string name="share_extenders_hint">Scan this code with another URnetwork app to share these extenders.</string>
@@ -1580,6 +1589,14 @@
     <string name="transport_unavailable_system_constraints">Unavailable due to system constraints</string>
     <string name="transport_unused">unused</string>
     <string name="transports">Transports</string>
+    <string name="trial_reminder_body">UR Pro renews then. You can cancel anytime before then.</string>
+    <string name="trial_reminder_body_monthly">UR Pro then renews at %1$s per month. You can cancel anytime before then.</string>
+    <string name="trial_reminder_body_yearly">UR Pro then renews at %1$s per year. You can cancel anytime before then.</string>
+    <string name="trial_reminder_title">Your free trial ends %1$s</string>
+    <string name="trial_status_no_renew">Free trial ends %1$s. It won\'t renew, so you won\'t be charged.</string>
+    <string name="trial_status_renews">Free trial ends %1$s. Your plan renews then.</string>
+    <string name="trial_status_then_monthly">Free trial ends %1$s. Then %2$s per month.</string>
+    <string name="trial_status_then_yearly">Free trial ends %1$s. Then %2$s per year.</string>
     <string name="try_again">Try again</string>
     <string name="try_guest_mode">Try Guest Mode</string>
     <string name="unclaimed">Unclaimed</string>

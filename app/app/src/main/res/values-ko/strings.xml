@@ -229,6 +229,7 @@
     <string name="checking_payment">결제 확인 중</string>
     <string name="checking_solana_transactions">Solana 거래 확인 중</string>
     <string name="checking_wallet_address">주소 확인 중…</string>
+    <string name="checkout_error_card_declined">카드 발급사를 통해 카드를 확인하는 중 카드가 거절되어 무료 체험이 시작되지 않았습니다. 다른 카드를 사용해 보세요.</string>
     <string name="checkout_error_incorrect_cvc">카드 보안 코드(CVC)가 일치하지 않습니다. 카드 정보를 확인한 후 다시 시도하세요.</string>
     <string name="choose_file">파일 선택</string>
     <string name="choose_image_file">이미지 파일 선택</string>
@@ -762,6 +763,8 @@
     <string name="gift_does_not_renew">선물입니다. 자동 갱신되지 않습니다.</string>
     <string name="gift_pro_redeemed">이제 Pro를 1년 동안 이용할 수 있습니다.</string>
     <string name="gift_pro_redeemed_queued">선물로 받은 Pro 1년은 현재 Pro 기간이 끝난 후 %1$s에 시작됩니다.</string>
+    <string name="gift_redeem_error_own_gift">이 선물은 구매한 계정에서 사용할 수 없습니다. 다른 사람에게 선물하세요.</string>
+    <string name="gift_redeem_error_welcome_offer">이 할인 선물은 이미 웰컴 오퍼를 받은 계정에서 사용할 수 없습니다. 다른 사람에게 선물하세요.</string>
     <string name="go_back">돌아가기</string>
     <string name="google">Google</string>
     <string name="google_auth_btn_text">Google로 로그인</string>
@@ -1015,6 +1018,7 @@
     <string name="no_solana_wallets_found">Solana 지갑을 찾을 수 없습니다</string>
     <string name="no_wallets_found_alert_content">이 장치에 설치된 Solana 지갑이 없습니다. 지갑을 설치하고 다시 시도하십시오.</string>
     <string name="none">없음</string>
+    <string name="notification_channel_trial_reminders">무료 체험 알림</string>
     <string name="notifications_label">알림</string>
     <string name="of_total">/ %1$s</string>
     <string name="off">꺼짐</string>
@@ -1054,6 +1058,9 @@
     <string name="pay_with_stripe">Stripe로 가입하기</string>
     <string name="payment_confirmation_delayed">확인이 예상보다 오래 걸리고 있습니다. 확인되는 즉시 요금제가 자동으로 업데이트됩니다. 다시 구매할 필요는 없습니다.</string>
     <string name="payment_confirmation_processing">지금 결제를 확인하고 있습니다. 요금제가 자동으로 업데이트되니 아무것도 하지 않으셔도 됩니다.</string>
+    <string name="payment_failed_pay_with_crypto">암호화폐로 결제</string>
+    <string name="payment_failed_retry">결제 다시 시도</string>
+    <string name="payment_failed_trial_notice">무료 체험이 종료되었지만 첫 결제가 처리되지 않았습니다. Pro를 계속 이용하려면 결제를 다시 시도하세요.</string>
     <string name="payment_not_completed">결제를 완료할 수 없습니다.</string>
     <string name="payment_past_due_notice">UR Pro 결제가 처리되지 않았습니다. Pro를 계속 이용하려면 결제 수단을 업데이트하세요.</string>
     <string name="payment_past_due_update_payment">결제 수단 업데이트</string>
@@ -1365,6 +1372,8 @@
     <string name="settings_add_quick_tile_description">빠른 설정 패널과 잠금 화면에서 연결하고 연결을 끊습니다.</string>
     <string name="settings_add_widgets">홈 화면에 위젯 추가</string>
     <string name="settings_add_widgets_description">빠른 연결, 데이터 잔액, 지구본 위의 제공자, 주요 계약.</string>
+    <string name="settings_trial_reminder">무료 체험 알림</string>
+    <string name="settings_trial_reminder_description">무료 체험 종료 2일 전에 알림 받기</string>
     <string name="share">공유</string>
     <string name="share_extenders">익스텐더 공유</string>
     <string name="share_extenders_hint">다른 URnetwork 앱으로 이 코드를 스캔하면 이 익스텐더들을 공유할 수 있습니다.</string>
@@ -1561,6 +1570,14 @@
     <string name="transport_unavailable_system_constraints">시스템 제약으로 사용할 수 없음</string>
     <string name="transport_unused">사용 안 함</string>
     <string name="transports">전송 방식</string>
+    <string name="trial_reminder_body">그때 UR Pro가 갱신됩니다. 그 전에 언제든지 취소할 수 있습니다.</string>
+    <string name="trial_reminder_body_monthly">이후 UR Pro는 월 %1$s에 갱신됩니다. 그 전에 언제든지 취소할 수 있습니다.</string>
+    <string name="trial_reminder_body_yearly">이후 UR Pro는 연 %1$s에 갱신됩니다. 그 전에 언제든지 취소할 수 있습니다.</string>
+    <string name="trial_reminder_title">무료 체험이 %1$s에 종료됩니다</string>
+    <string name="trial_status_no_renew">무료 체험이 %1$s에 종료됩니다. 자동 갱신되지 않으므로 요금이 청구되지 않습니다.</string>
+    <string name="trial_status_renews">무료 체험이 %1$s에 종료됩니다. 그때 플랜이 갱신됩니다.</string>
+    <string name="trial_status_then_monthly">무료 체험이 %1$s에 종료됩니다. 이후 월 %2$s입니다.</string>
+    <string name="trial_status_then_yearly">무료 체험이 %1$s에 종료됩니다. 이후 연 %2$s입니다.</string>
     <string name="try_again">다시 시도</string>
     <string name="try_guest_mode">게스트 모드 시도하기</string>
     <string name="unclaimed">받지 않음</string>

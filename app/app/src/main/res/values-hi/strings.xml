@@ -229,6 +229,7 @@
     <string name="checking_payment">भुगतान की जांच हो रही है</string>
     <string name="checking_solana_transactions">Solana लेन-देन की जांच हो रही है</string>
     <string name="checking_wallet_address">पता जाँचा जा रहा है…</string>
+    <string name="checkout_error_card_declined">जब हमने आपके बैंक से आपके कार्ड की जाँच की, तो उसे अस्वीकार कर दिया गया, इसलिए मुफ़्त ट्रायल शुरू नहीं हुआ। कोई दूसरा कार्ड आज़माएँ।</string>
     <string name="checkout_error_incorrect_cvc">आपके कार्ड का सुरक्षा कोड (CVC) मेल नहीं खाया। कार्ड की जानकारी जाँचें और फिर से कोशिश करें।</string>
     <string name="choose_file">फ़ाइल चुनें</string>
     <string name="choose_image_file">इमेज फ़ाइल चुनें</string>
@@ -762,6 +763,8 @@
     <string name="gift_does_not_renew">एक उपहार। नवीनीकृत नहीं होता।</string>
     <string name="gift_pro_redeemed">Pro का एक साल अब आपका है।</string>
     <string name="gift_pro_redeemed_queued">उपहार में मिला Pro का साल आपकी मौजूदा Pro अवधि खत्म होने के बाद, %1$s से शुरू होगा।</string>
+    <string name="gift_redeem_error_own_gift">जिस खाते से यह उपहार खरीदा गया था, उससे इसे रिडीम नहीं किया जा सकता। इसे किसी और के साथ शेयर करें।</string>
+    <string name="gift_redeem_error_welcome_offer">जिस खाते को पहले ही स्वागत ऑफ़र मिल चुका है, उससे यह छूट वाला उपहार रिडीम नहीं किया जा सकता। इसे किसी और के साथ शेयर करें।</string>
     <string name="go_back">वापस जाएँ</string>
     <string name="google">Google</string>
     <string name="google_auth_btn_text">Google से लॉग इन करें</string>
@@ -1015,6 +1018,7 @@
     <string name="no_solana_wallets_found">कोई Solana वॉलेट नहीं मिला</string>
     <string name="no_wallets_found_alert_content">इस डिवाइस पर कोई Solana वॉलेट इंस्टॉल नहीं मिला. कृपया एक वॉलेट इंस्टॉल करें और फिर से प्रयास करें.</string>
     <string name="none">कोई नहीं</string>
+    <string name="notification_channel_trial_reminders">ट्रायल रिमाइंडर</string>
     <string name="notifications_label">सूचनाएं</string>
     <string name="of_total">%1$s में से</string>
     <string name="off">बंद</string>
@@ -1054,6 +1058,9 @@
     <string name="pay_with_stripe">Stripe के साथ जुड़ें</string>
     <string name="payment_confirmation_delayed">पुष्टि में उम्मीद से ज़्यादा समय लग रहा है। पुष्टि होते ही आपका प्लान अपने-आप अपडेट हो जाएगा — दोबारा खरीदने की ज़रूरत नहीं है।</string>
     <string name="payment_confirmation_processing">हम अभी आपके भुगतान की पुष्टि कर रहे हैं। आपका प्लान अपने-आप अपडेट हो जाएगा — आपको कुछ करने की ज़रूरत नहीं है।</string>
+    <string name="payment_failed_pay_with_crypto">क्रिप्टो से भुगतान करें</string>
+    <string name="payment_failed_retry">भुगतान का पुनः प्रयास करें</string>
+    <string name="payment_failed_trial_notice">आपका मुफ़्त ट्रायल खत्म हो गया है, लेकिन पहला भुगतान पूरा नहीं हो सका। Pro बनाए रखने के लिए फिर से भुगतान करने की कोशिश करें।</string>
     <string name="payment_not_completed">आपका भुगतान पूरा नहीं हो सका।</string>
     <string name="payment_past_due_notice">आपका UR Pro भुगतान पूरा नहीं हो सका। Pro बनाए रखने के लिए अपना भुगतान का तरीका अपडेट करें।</string>
     <string name="payment_past_due_update_payment">भुगतान का तरीका अपडेट करें</string>
@@ -1365,6 +1372,8 @@
     <string name="settings_add_quick_tile_description">क्विक सेटिंग पैनल और लॉक स्क्रीन से कनेक्ट और डिस्कनेक्ट करें।</string>
     <string name="settings_add_widgets">होम स्क्रीन पर विजेट जोड़ें</string>
     <string name="settings_add_widgets_description">क्विक कनेक्ट, डेटा बैलेंस, ग्लोब पर प्रदाता और आपके शीर्ष कॉन्ट्रैक्ट।</string>
+    <string name="settings_trial_reminder">ट्रायल रिमाइंडर</string>
+    <string name="settings_trial_reminder_description">मेरा मुफ़्त ट्रायल खत्म होने से 2 दिन पहले मुझे सूचित करें</string>
     <string name="share">शेयर करें</string>
     <string name="share_extenders">एक्सटेंडर शेयर करें</string>
     <string name="share_extenders_hint">ये एक्सटेंडर शेयर करने के लिए इस कोड को किसी दूसरे URnetwork ऐप से स्कैन करें।</string>
@@ -1561,6 +1570,14 @@
     <string name="transport_unavailable_system_constraints">सिस्टम की सीमाओं के कारण उपलब्ध नहीं</string>
     <string name="transport_unused">अप्रयुक्त</string>
     <string name="transports">ट्रांसपोर्ट</string>
+    <string name="trial_reminder_body">तब UR Pro नवीनीकृत होगा। आप उससे पहले कभी भी रद्द कर सकते हैं।</string>
+    <string name="trial_reminder_body_monthly">उसके बाद UR Pro हर महीने %1$s पर नवीनीकृत होगा। आप उससे पहले कभी भी रद्द कर सकते हैं।</string>
+    <string name="trial_reminder_body_yearly">उसके बाद UR Pro हर साल %1$s पर नवीनीकृत होगा। आप उससे पहले कभी भी रद्द कर सकते हैं।</string>
+    <string name="trial_reminder_title">आपका मुफ़्त ट्रायल %1$s को खत्म होगा</string>
+    <string name="trial_status_no_renew">मुफ़्त ट्रायल %1$s को खत्म होगा। आपकी योजना नवीनीकृत नहीं होगी, इसलिए आपसे कोई शुल्क नहीं लिया जाएगा।</string>
+    <string name="trial_status_renews">मुफ़्त ट्रायल %1$s को खत्म होगा। तब आपकी योजना नवीनीकृत हो जाएगी।</string>
+    <string name="trial_status_then_monthly">मुफ़्त ट्रायल %1$s को खत्म होगा। उसके बाद हर महीने %2$s।</string>
+    <string name="trial_status_then_yearly">मुफ़्त ट्रायल %1$s को खत्म होगा। उसके बाद हर साल %2$s।</string>
     <string name="try_again">पुनः प्रयास करें</string>
     <string name="try_guest_mode">गेस्ट मोड आज़माएँ</string>
     <string name="unclaimed">दावा नहीं किया गया</string>

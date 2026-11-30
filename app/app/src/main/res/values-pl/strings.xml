@@ -229,6 +229,7 @@
     <string name="checking_payment">Sprawdzanie płatności</string>
     <string name="checking_solana_transactions">Sprawdzanie transakcji Solana</string>
     <string name="checking_wallet_address">Sprawdzanie adresu…</string>
+    <string name="checkout_error_card_declined">Twoja karta została odrzucona podczas weryfikacji w Twoim banku, więc bezpłatny okres próbny się nie rozpoczął. Spróbuj użyć innej karty.</string>
     <string name="checkout_error_incorrect_cvc">Kod bezpieczeństwa (CVC) Twojej karty się nie zgadza. Sprawdź dane karty i spróbuj ponownie.</string>
     <string name="choose_file">Wybierz plik</string>
     <string name="choose_image_file">Wybierz plik obrazu</string>
@@ -762,6 +763,8 @@
     <string name="gift_does_not_renew">Podarunek. Nie odnawia się.</string>
     <string name="gift_pro_redeemed">Rok Pro jest teraz twój.</string>
     <string name="gift_pro_redeemed_queued">Twój podarowany rok Pro zacznie się %1$s, po zakończeniu obecnego okresu Pro.</string>
+    <string name="gift_redeem_error_own_gift">Tego podarunku nie można zrealizować na koncie, które go kupiło. Przekaż go komuś innemu.</string>
+    <string name="gift_redeem_error_welcome_offer">Tego przecenionego podarunku nie można zrealizować na koncie, które otrzymało już ofertę powitalną. Przekaż go komuś innemu.</string>
     <string name="go_back">Wróć</string>
     <string name="google">Google</string>
     <string name="google_auth_btn_text">Zaloguj się przez Google</string>
@@ -1015,6 +1018,7 @@
     <string name="no_solana_wallets_found">Nie znaleziono portfeli Solana</string>
     <string name="no_wallets_found_alert_content">Nie znaleziono żadnych portfeli Solana zainstalowanych na tym urządzeniu. Zainstaluj portfel i spróbuj ponownie.</string>
     <string name="none">Brak</string>
+    <string name="notification_channel_trial_reminders">Przypomnienia o okresie próbnym</string>
     <string name="notifications_label">Powiadomienia</string>
     <string name="of_total">z %1$s</string>
     <string name="off">Wyłączone</string>
@@ -1054,6 +1058,9 @@
     <string name="pay_with_stripe">Dołącz za pomocą Stripe</string>
     <string name="payment_confirmation_delayed">Potwierdzenie trwa dłużej niż zwykle. Twój plan zaktualizuje się automatycznie, gdy tylko zostanie potwierdzony — nie musisz kupować ponownie.</string>
     <string name="payment_confirmation_processing">Właśnie potwierdzamy twoją płatność. Twój plan zaktualizuje się automatycznie — nie musisz nic robić.</string>
+    <string name="payment_failed_pay_with_crypto">Zapłać kryptowalutą</string>
+    <string name="payment_failed_retry">Ponów płatność</string>
+    <string name="payment_failed_trial_notice">Twój bezpłatny okres próbny dobiegł końca, ale pierwsza płatność nie powiodła się. Ponów płatność, aby zachować Pro.</string>
     <string name="payment_not_completed">Nie udało się dokończyć płatności.</string>
     <string name="payment_past_due_notice">Płatność za UR Pro nie powiodła się. Zaktualizuj metodę płatności, aby zachować Pro.</string>
     <string name="payment_past_due_update_payment">Zaktualizuj metodę płatności</string>
@@ -1365,6 +1372,8 @@
     <string name="settings_add_quick_tile_description">Łącz się i rozłączaj z panelu Szybkich ustawień i ekranu blokady.</string>
     <string name="settings_add_widgets">Dodaj widżety do ekranu głównego</string>
     <string name="settings_add_widgets_description">Szybkie połączenie, saldo danych, dostawcy na globusie i twoje główne kontrakty.</string>
+    <string name="settings_trial_reminder">Przypomnienie o okresie próbnym</string>
+    <string name="settings_trial_reminder_description">Powiadamiaj mnie 2 dni przed końcem mojego bezpłatnego okresu próbnego</string>
     <string name="share">Udostępnij</string>
     <string name="share_extenders">Udostępnij extendery</string>
     <string name="share_extenders_hint">Zeskanuj ten kod inną aplikacją URnetwork, aby udostępnić te extendery.</string>
@@ -1561,6 +1570,14 @@
     <string name="transport_unavailable_system_constraints">Niedostępny z powodu ograniczeń systemu</string>
     <string name="transport_unused">nieużywane</string>
     <string name="transports">Transporty</string>
+    <string name="trial_reminder_body">Wtedy UR Pro się odnowi. Do tego czasu możesz anulować w dowolnym momencie.</string>
+    <string name="trial_reminder_body_monthly">Potem UR Pro odnowi się w cenie %1$s miesięcznie. Do tego czasu możesz anulować w dowolnym momencie.</string>
+    <string name="trial_reminder_body_yearly">Potem UR Pro odnowi się w cenie %1$s rocznie. Do tego czasu możesz anulować w dowolnym momencie.</string>
+    <string name="trial_reminder_title">Twój bezpłatny okres próbny kończy się %1$s</string>
+    <string name="trial_status_no_renew">Bezpłatny okres próbny kończy się %1$s. Twój plan się nie odnowi, więc nic nie zapłacisz.</string>
+    <string name="trial_status_renews">Bezpłatny okres próbny kończy się %1$s. Wtedy Twój plan się odnowi.</string>
+    <string name="trial_status_then_monthly">Bezpłatny okres próbny kończy się %1$s. Potem %2$s miesięcznie.</string>
+    <string name="trial_status_then_yearly">Bezpłatny okres próbny kończy się %1$s. Potem %2$s rocznie.</string>
     <string name="try_again">Spróbuj ponownie</string>
     <string name="try_guest_mode">Wypróbuj tryb gościa</string>
     <string name="unclaimed">Nieodebrane</string>
