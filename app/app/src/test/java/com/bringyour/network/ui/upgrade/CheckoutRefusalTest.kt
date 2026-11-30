@@ -107,11 +107,24 @@ class CheckoutRefusalTest {
         assertEquals("$screenLine\n$serverWords", refused("INCORRECT_CVC", serverWords))
     }
 
+    // the trial card check's bank authorization (owner 2026-11-30): a trial whose
+    // card the bank declined is refused the same way, by its own store key
+    @Test
+    fun aTrialCardTheBankDeclinedReadsItsLineAlone() {
+        fun refused(code: String, words: String) = CheckoutRefusal.refusedMessage(code, words, screenLine, text)
+
+        val serverWords = "Your card was declined. Try another card."
+        assertEquals("string resource ${R.string.checkout_error_card_declined}", refused("card_declined", serverWords))
+        assertEquals("string resource ${R.string.checkout_error_card_declined}", refused("card_declined", ""))
+        assertEquals("$screenLine\n$serverWords", refused("CARD_DECLINED", serverWords))
+    }
+
     @Test
     fun theLinesAreTheStoreKeysUrIoUses() {
         assertEquals(R.string.site_payment_error_already_subscribed, CheckoutRefusal.lineFor(CheckoutRefusal.ALREADY_SUBSCRIBED))
         assertEquals(R.string.site_payment_error_plan_unavailable, CheckoutRefusal.lineFor(CheckoutRefusal.PLAN_UNAVAILABLE))
         assertEquals(R.string.checkout_error_incorrect_cvc, CheckoutRefusal.lineFor(CheckoutRefusal.INCORRECT_CVC))
+        assertEquals(R.string.checkout_error_card_declined, CheckoutRefusal.lineFor(CheckoutRefusal.CARD_DECLINED))
         assertNull(CheckoutRefusal.lineFor(CheckoutRefusal.INVALID_REQUEST))
         assertNull(CheckoutRefusal.lineFor(CheckoutRefusal.START_FAILED))
         assertNull(CheckoutRefusal.lineFor("guest_sign_in_required"))
@@ -125,5 +138,6 @@ class CheckoutRefusalTest {
         assertEquals("invalid_request", CheckoutRefusal.INVALID_REQUEST)
         assertEquals("start_failed", CheckoutRefusal.START_FAILED)
         assertEquals("incorrect_cvc", CheckoutRefusal.INCORRECT_CVC)
+        assertEquals("card_declined", CheckoutRefusal.CARD_DECLINED)
     }
 }

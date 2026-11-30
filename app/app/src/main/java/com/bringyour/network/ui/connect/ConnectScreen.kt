@@ -130,6 +130,7 @@ import com.bringyour.network.ui.shared.viewmodels.OverlayViewModel
 import com.bringyour.network.ui.shared.viewmodels.Plan
 import com.bringyour.network.ui.shared.viewmodels.PlanViewModel
 import com.bringyour.network.ui.shared.viewmodels.SubscriptionBalanceViewModel
+import com.bringyour.network.ui.upgrade.PaymentPastDueNotice
 import com.bringyour.network.ui.theme.Black
 import com.bringyour.network.ui.theme.SheetBlack
 import com.bringyour.sdk.ContractStatus
@@ -534,6 +535,13 @@ fun ConnectScreen(
                 },
                 postQuantumUnavailableLocationName = connectViewModel.postQuantumUnavailableLocationName,
                 turnOffPostQuantum = { connectViewModel.setPostQuantumEncryption(false) },
+                // a payment that did not go through, under the plan card's plan
+                planNotices = {
+                    PaymentPastDueNotice(
+                        subscriptionBalanceViewModel = subscriptionBalanceViewModel,
+                        openUpgrade = { navController.navigate(Route.Upgrade) },
+                    )
+                },
             )
         }
 
@@ -734,6 +742,13 @@ fun ConnectScreen(
                                 totalReferrals = totalReferrals,
                                 dailyByteCount = dailyByteCount,
                                 onReferralClick = { navController.navigate(Route.Referrals) },
+                                // a payment that did not go through, under the plan
+                                planNotices = {
+                                    PaymentPastDueNotice(
+                                        subscriptionBalanceViewModel = subscriptionBalanceViewModel,
+                                        openUpgrade = { navController.navigate(Route.Upgrade) },
+                                    )
+                                },
                             )
 
                             Spacer(modifier = Modifier.height(8.dp))

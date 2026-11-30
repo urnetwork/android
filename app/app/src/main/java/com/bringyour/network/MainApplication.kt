@@ -510,6 +510,10 @@ class MainApplication : Application() {
     @Inject
     lateinit var hotspotProxyManager: HotspotProxyManager
 
+    // the trial reminder, withdrawn at a sign-out
+    @Inject
+    lateinit var trialReminders: com.bringyour.network.ui.upgrade.TrialReminders
+
     var vpnRequestStart: Boolean = false
         private set
 
@@ -2639,6 +2643,8 @@ class MainApplication : Application() {
             pendingSolanaPayment = pendingSolanaPaymentStore(this),
             bittensorBridgeReturns = BittensorBridgeReturns.shared,
         )
+        // and its trial reminder, scheduled or shown, with the switch back on
+        trialReminders.signedOut()
 
         // the pending product events can only be sent while the jwt is still
         // set; give the queue a bounded moment to drain before it is cleared

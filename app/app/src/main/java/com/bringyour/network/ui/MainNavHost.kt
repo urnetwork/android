@@ -37,6 +37,7 @@ import com.bringyour.network.ui.upgrade.CheckoutRefusal
 import com.bringyour.network.ui.upgrade.CryptoInvoiceHost
 import com.bringyour.network.ui.upgrade.PaymentMethodsScope
 import com.bringyour.network.ui.upgrade.PaymentPastDueNotice
+import com.bringyour.network.ui.upgrade.TrialStatusLine
 import com.bringyour.network.ui.upgrade.rememberPlanMethodSlot
 import com.bringyour.network.ui.upgrade.rememberPlanPurchaser
 import androidx.compose.material3.Text
@@ -465,6 +466,12 @@ private fun MainNavHostContent(
             BittensorKeyScreenRequests.request()
             return@LaunchedEffect
         }
+        if (route == com.bringyour.network.QuickConnectActivity.ROUTE_SUBSCRIPTION) {
+            // the trial reminder, tapped: Settings, where the plan row shows the trial
+            selectTopLevelRoute(TopLevelScaffoldRoutes.ACCOUNT_CONTAINER)
+            navController.navigate(Route.Settings)
+            return@LaunchedEffect
+        }
         // the campaign email links land on Account screens: the widgets page, the
         // Get Pro screen (which shows the welcome offer while it is active), or
         // the feedback screen with the email's rating or reason pre-filled
@@ -780,7 +787,8 @@ private fun MainNavHostContent(
     /**
      * A card purchase the server refused when the app reported it
      * (SubscriptionBalanceViewModel.purchaseRefusal): a yearly trial whose card
-     * failed its CVC check. There is no Pro, and the card was detached, so it is
+     * failed its CVC check, or whose bank declined the card check (CheckoutRefusal
+     * words each). There is no Pro, and the card was detached, so it is
      * never charged. The purchase confirmation has ended, so the "Payment received"
      * notice never follows, and one already up (the refusal came after the
      * confirmation gave up) is closed. Try again opens Get Pro, where the plan
@@ -1807,22 +1815,36 @@ fun MainNavContent(
                     exitTransition = NavigationAnimations.exitTransition(),
                     popEnterTransition = NavigationAnimations.popEnterTransition(),
                     popExitTransition = NavigationAnimations.popExitTransition()
-                ) { SettingsScreen(
-                    navController,
-                    accountViewModel,
-                    planViewModel,
-                    settingsViewModel,
-                    overlayViewModel,
-                    activityResultSender,
-                    earningsViewModel,
-                    isPro = isPro,
-                    currentStore = subscriptionBalanceViewModel.currentStore.collectAsState().value,
-                    planNotices = {
-                        PaymentPastDueNotice(subscriptionBalanceViewModel = subscriptionBalanceViewModel)
-                    },
-                    shownPlan = subscriptionBalanceViewModel.shownPlan.collectAsState().value,
-                    retryPlan = subscriptionBalanceViewModel.refreshSubscriptionBalance,
-                ) }
+                ) {
+                    // the plan row shows the trial: its details are read again
+                    // (SubscriptionStateTracker.Refresh)
+                    LaunchedEffect(Unit) {
+                        subscriptionBalanceViewModel.refreshSubscriptionState()
+                    }
+                    SettingsScreen(
+                        navController,
+                        accountViewModel,
+                        planViewModel,
+                        settingsViewModel,
+                        overlayViewModel,
+                        activityResultSender,
+                        earningsViewModel,
+                        isPro = isPro,
+                        currentStore = subscriptionBalanceViewModel.currentStore.collectAsState().value,
+                        // a payment that did not go through, then the free trial's status
+                        planNotices = {
+                            PaymentPastDueNotice(
+                                subscriptionBalanceViewModel = subscriptionBalanceViewModel,
+                                openUpgrade = { navController.navigate(Route.Upgrade) },
+                            )
+                            TrialStatusLine(subscriptionBalanceViewModel = subscriptionBalanceViewModel)
+                        },
+                        shownPlan = subscriptionBalanceViewModel.shownPlan.collectAsState().value,
+                        retryPlan = subscriptionBalanceViewModel.refreshSubscriptionBalance,
+                        trialReminderEnabled = subscriptionBalanceViewModel.trialReminderEnabled.collectAsState().value,
+                        setTrialReminderEnabled = subscriptionBalanceViewModel::setTrialReminderEnabled,
+                    )
+                }
 
                 composable<Route.Vless>(
                     enterTransition = NavigationAnimations.enterTransition(),

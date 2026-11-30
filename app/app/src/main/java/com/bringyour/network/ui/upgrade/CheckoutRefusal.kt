@@ -43,10 +43,12 @@ object CheckoutRefusal {
     const val INVALID_REQUEST = "invalid_request"
     const val START_FAILED = "start_failed"
 
-    // the refusal of a card purchase's report (StripePurchaseReport): a yearly
-    // trial whose card failed its CVC check gets no Pro, and the card is
-    // detached, so it is never charged
+    // the refusals of a card purchase's report (StripePurchaseReport): a yearly
+    // trial whose card failed its CVC check, or whose bank declined the card
+    // check (a temporary authorization, released at once; owner 2026-11-30),
+    // gets no Pro, and the card is detached, so it is never charged
     const val INCORRECT_CVC = "incorrect_cvc"
+    const val CARD_DECLINED = "card_declined"
 
     /**
      * The translated line for a refusal code, or null when the screen's own
@@ -57,6 +59,7 @@ object CheckoutRefusal {
         ALREADY_SUBSCRIBED -> R.string.site_payment_error_already_subscribed
         PLAN_UNAVAILABLE -> R.string.site_payment_error_plan_unavailable
         INCORRECT_CVC -> R.string.checkout_error_incorrect_cvc
+        CARD_DECLINED -> R.string.checkout_error_card_declined
         else -> null
     }
 
