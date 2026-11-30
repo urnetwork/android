@@ -312,6 +312,21 @@ class SettingsViewModel @Inject constructor(
         accountPreferencesVc?.updateAllowProductUpdates(!currentAllowProductUpdates)
     }
 
+    // in-app re-engagement (MainApplication.reengage); none without the app
+    private val reengage = (context as? com.bringyour.network.MainApplication)?.reengage
+
+    /**
+     * The Connection reminders switch: the sdk keeps it in the signed-in
+     * space's local state, on unless the user turned it off. Every arm of the
+     * reminder test shows it.
+     */
+    val connectionReminders: StateFlow<Boolean> = reengage?.remindersEnabled ?: MutableStateFlow(true)
+
+    /** Turns the reminders on or off; the sdk plans them again. */
+    val toggleConnectionReminders: () -> Unit = {
+        reengage?.setRemindersEnabled(!connectionReminders.value)
+    }
+
     val setProvideControlMode: (ProvideControlMode) -> Unit = { mode ->
         deviceManager.provideControlMode = mode
         this.provideControlMode = mode
@@ -660,6 +675,9 @@ class SettingsViewModel @Inject constructor(
         _allowProvideOnCell.value = deviceManager.provideNetworkMode == ProvideNetworkMode.ALL
 
         version = Sdk.getVersion()
+
+        // the switch as the sdk has it now
+        reengage?.refreshRemindersEnabled()
 
         viewModelScope.launch {
             _releaseNotes.value = withContext(Dispatchers.IO) { ReleaseNotes.loadBundled(context) }

@@ -333,6 +333,12 @@
             <action android:name="android.intent.action.MAIN" />
             <category android:name="android.intent.category.LAUNCHER" />
         </intent>
+        <!-- the system's VPN settings, where the user turns Always-on VPN on:
+             the offer after a connection is made only where they open
+             (ReengageInAppOwner) -->
+        <intent>
+            <action android:name="android.settings.VPN_SETTINGS" />
+        </intent>
     </queries>
 
 </manifest>

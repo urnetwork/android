@@ -76,6 +76,7 @@ import androidx.compose.material3.NavigationDrawerItemDefaults
 import androidx.compose.material3.NavigationRailItemDefaults
 import com.bringyour.network.ui.connect.InsufficientBalanceNoticeEffect
 import com.bringyour.network.ui.connect.LowDataWarningAlert
+import com.bringyour.network.ui.connect.ReengagePrompts
 import com.bringyour.network.ui.connect.upgradeShowsFreeRefresh
 import com.bringyour.network.ui.components.LocalUpgradeWaitForRefresh
 import com.bringyour.network.ui.connect.ConnectDrawerState
@@ -581,6 +582,23 @@ private fun MainNavHostContent(
         }
 
     }
+
+    // in-app re-engagement (ReengageInAppOwner): the welcome-back sheet on the
+    // first start after a long quiet stretch, and the offer of Always-on VPN
+    // after a connection. Never over the intro funnel, or while it may still
+    // come: the pair is read as the scaffold's readiness tag reads it. The
+    // sheet's Connect is the Connect button's
+    ReengagePrompts(
+        mainReady = postLoginMainNavigationReady(
+            isPro = isPro,
+            isGuest = isGuestNetworkForIntro,
+            guestStatusKnown = guestStatusKnownForIntro,
+            allowPrompt = mainNavViewModel.allowDisplayIntroFunnel.value,
+            introDisplayed = mainNavViewModel.displayIntroFunnel.value,
+        ),
+        connect = { connectViewModel.connect(connectViewModel.selectedLocation) },
+        openFeedback = { selectTopLevelRoute(TopLevelScaffoldRoutes.SUPPORT) },
+    )
 
     /**
      * On upgrade success, if in the intro funnel, close flow

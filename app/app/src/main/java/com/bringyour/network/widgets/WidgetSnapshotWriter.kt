@@ -492,8 +492,10 @@ class WidgetSnapshotWriter(
             // little data left: the sdk decides and MainApplication shows it.
             // Here on the callback's thread, as the sdk reads and writes its
             // local state
-            (context.applicationContext as? com.bringyour.network.MainApplication)
-                ?.showLowDataWarningForBalance(result)
+            val application = context.applicationContext as? com.bringyour.network.MainApplication
+            application?.showLowDataWarningForBalance(result)
+            // and the re-engagement test's arm and "what changed" items
+            application?.reengage?.planAnswered(result)
         })
     }
 
