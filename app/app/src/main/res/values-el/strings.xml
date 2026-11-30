@@ -1487,6 +1487,10 @@
     <string name="step_into_the_internet">Μπείτε στο διαδίκτυο\nόπως θα έπρεπε να είναι.</string>
     <string name="step_one">Βήμα 1</string>
     <string name="step_two">Βήμα 2</string>
+    <string name="store_paywall_pay_crypto">Πλήρωσε με κρυπτονομίσματα στο ur.io</string>
+    <string name="store_paywall_redeem_gift_code">Εξαργύρωση κωδικού δώρου</string>
+    <string name="store_paywall_russia">Το Google Play δεν μπορεί να δεχτεί πληρωμές στη Ρωσία.</string>
+    <string name="store_paywall_unavailable">Το Pro δεν είναι διαθέσιμο μέσω του Google Play στη χώρα σου.</string>
     <string name="streak">Σερί</string>
     <string name="strong_anonymization">Ισχυρή ανωνυμοποίηση</string>
     <string name="strong_privacy_laws">Αυστηροί νόμοι για την ιδιωτικότητα</string>

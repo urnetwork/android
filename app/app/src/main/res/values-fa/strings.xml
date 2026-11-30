@@ -1487,6 +1487,10 @@
     <string name="step_into_the_internet">به اینترنتی آن‌گونه که باید باشد\nقدم بگذارید.</string>
     <string name="step_one">مرحلهٔ 1</string>
     <string name="step_two">مرحلهٔ 2</string>
+    <string name="store_paywall_pay_crypto">پرداخت با رمزارز در ur.io</string>
+    <string name="store_paywall_redeem_gift_code">اعمال کد هدیه</string>
+    <string name="store_paywall_russia">Google Play در روسیه نمی‌تواند پرداخت دریافت کند.</string>
+    <string name="store_paywall_unavailable">Pro در کشور شما از طریق Google Play در دسترس نیست.</string>
     <string name="streak">زنجیره</string>
     <string name="strong_anonymization">ناشناس‌سازی قوی</string>
     <string name="strong_privacy_laws">قوانین سخت‌گیرانهٔ حریم خصوصی</string>

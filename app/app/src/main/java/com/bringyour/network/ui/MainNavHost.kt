@@ -1236,10 +1236,13 @@ fun IntroNavHost(
     val onboardingOffer by subscriptionBalanceViewModel.onboardingOffer.collectAsState()
     val experiments by subscriptionBalanceViewModel.experiments.collectAsState()
     val offerHoldout = experiments?.isHoldout(com.bringyour.sdk.Sdk.ExperimentSurfaceOfferInApp) == true
+    // no offer page where the store cannot sell Pro (StorePaywallNotice): the
+    // flow ends as it does for the holdout
+    val noOfferPage = offerHoldout || planViewModel.storePaywall != com.bringyour.sdk.Sdk.StorePaywallSell
     val introSteps = remember { IntroStepTimer() }
     val skipToOffer: () -> Unit = {
         val current = introEntry?.destination?.route ?: ""
-        when (com.bringyour.network.ui.introduction.IntroSkip.decide(current, offerHoldout)) {
+        when (com.bringyour.network.ui.introduction.IntroSkip.decide(current, noOfferPage)) {
             com.bringyour.network.ui.introduction.IntroSkip.Action.DISMISS -> {
                 introSteps.skipped(current)
                 dismiss()
@@ -1326,10 +1329,11 @@ fun IntroNavHost(
             IntroductionQuickConnect(
                 navController = introNavController,
                 dismiss = skipToOffer,
-                // the closing button continues to the offer page; the holdout leaves here
+                // the closing button continues to the offer page; the holdout,
+                // and where the store cannot sell, leave here
                 next = {
                     introSteps.completed(IntroRoute.IntroductionQuickConnect::class.qualifiedName.toString())
-                    if (offerHoldout) dismiss() else introNavController.navigate(IntroRoute.IntroductionOffer)
+                    if (noOfferPage) dismiss() else introNavController.navigate(IntroRoute.IntroductionOffer)
                 }
             )
         }

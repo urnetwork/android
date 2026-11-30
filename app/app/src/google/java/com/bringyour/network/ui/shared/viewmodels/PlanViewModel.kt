@@ -168,6 +168,32 @@ class PlanViewModel @Inject constructor(
         private set
 
     /**
+     * Play answered a billing setup with BILLING_UNAVAILABLE: it cannot bill
+     * this device or account (an old Play Store, a country Play does not sell
+     * in). A setup that succeeds clears it.
+     */
+    var billingUnavailable by mutableStateOf(false)
+        private set
+
+    /**
+     * Play answered the offers query and listed no Pro subscription for this
+     * account: it does not sell Pro here. A query that failed leaves it as it was.
+     */
+    var storeProductUnavailable by mutableStateOf(false)
+        private set
+
+    /**
+     * What the plan surfaces show (StorePaywallNotice): the plans, the Russia
+     * actions, or the info line. Decided by the sdk (Sdk.storePaywallFor) from
+     * Play's own answers and its billing country for the account, never the IP
+     * address. Google waived the Play billing requirement for payments from
+     * users in Russia from 2022-08-02
+     * (https://support.google.com/googleplay/android-developer/answer/11950272).
+     */
+    val storePaywall: String
+        get() = com.bringyour.sdk.Sdk.storePaywallFor(billingUnavailable, storeProductUnavailable, billingCountry ?: "")
+
+    /**
      * The Play tag of the offer the server names for the plan being bought
      * (set by the purchaser from the balance): the welcome offer's for yearly,
      * the win-back offer's for monthly. The purchase prefers the offer carrying
@@ -284,6 +310,7 @@ class PlanViewModel @Inject constructor(
                 Log.i("Upgrade", "billing result ${billingResult.responseCode}")
 
                 if (billingResult.responseCode == BillingResponseCode.OK) {
+                    billingUnavailable = false
                     loadBillingCountry(client)
                     reconcileExistingSubscriptions(client, closeUpgradeUiForRecoveredPurchase) { recoveredPurchase ->
                         if (recoveredPurchase && !continueAfterRecoveredPurchase) {
@@ -292,11 +319,18 @@ class PlanViewModel @Inject constructor(
                             onConnection()
                         }
                     }
-                } else if (purchaseRequested) {
-                    setChangePlanError("Billing setup error: ${billingResult.responseCode} ${billingResult.debugMessage}")
-                    setInProgress(false)
                 } else {
-                    Log.i("PlanViewModel", "background billing setup failed: ${billingResult.responseCode} ${billingResult.debugMessage}")
+                    // Play says it cannot bill here: the plan surfaces show the
+                    // store paywall's line instead of the plans (storePaywall)
+                    if (billingResult.responseCode == BillingResponseCode.BILLING_UNAVAILABLE) {
+                        billingUnavailable = true
+                    }
+                    if (purchaseRequested) {
+                        setChangePlanError("Billing setup error: ${billingResult.responseCode} ${billingResult.debugMessage}")
+                        setInProgress(false)
+                    } else {
+                        Log.i("PlanViewModel", "background billing setup failed: ${billingResult.responseCode} ${billingResult.debugMessage}")
+                    }
                 }
             }
 
@@ -757,8 +791,17 @@ class PlanViewModel @Inject constructor(
                     productDetails.productId == "supporter"
                 }
                 if (productDetails != null) {
+                    storeProductUnavailable = false
                     applyStoreOffers(productDetails)
                     storeOffersLoaded = true
+                    return@launch
+                }
+                if (productDetailsResult.billingResult.responseCode == BillingResponseCode.OK) {
+                    // Play answered and lists no Pro subscription for this
+                    // account: it does not sell it here (storePaywall). Asking
+                    // again would get the same answer.
+                    storeProductUnavailable = true
+                    Log.i("PlanViewModel", "play lists no supporter subscription for this account")
                     return@launch
                 }
                 lastResult = productDetailsResult.billingResult

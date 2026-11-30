@@ -1487,6 +1487,10 @@
     <string name="step_into_the_internet">Olması gerektiği gibi\nbir internete adım atın.</string>
     <string name="step_one">Adım 1</string>
     <string name="step_two">Adım 2</string>
+    <string name="store_paywall_pay_crypto">ur.io\'da kriptoyla öde</string>
+    <string name="store_paywall_redeem_gift_code">Hediye kodu kullan</string>
+    <string name="store_paywall_russia">Google Play, Rusya\'da ödeme alamıyor.</string>
+    <string name="store_paywall_unavailable">Pro, ülkenizde Google Play üzerinden kullanılamıyor.</string>
     <string name="streak">Seri</string>
     <string name="strong_anonymization">Güçlü anonimleştirme</string>
     <string name="strong_privacy_laws">Güçlü gizlilik yasaları</string>

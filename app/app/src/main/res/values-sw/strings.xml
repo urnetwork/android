@@ -1487,6 +1487,10 @@
     <string name="step_into_the_internet">Ingia kwenye mtandao\nkama inavyopaswa kuwa.</string>
     <string name="step_one">Hatua ya 1</string>
     <string name="step_two">Hatua ya 2</string>
+    <string name="store_paywall_pay_crypto">Lipa kwa sarafu za kidijitali kwenye ur.io</string>
+    <string name="store_paywall_redeem_gift_code">Komboa msimbo wa zawadi</string>
+    <string name="store_paywall_russia">Google Play haiwezi kupokea malipo nchini Urusi.</string>
+    <string name="store_paywall_unavailable">Pro haipatikani kupitia Google Play katika nchi yako.</string>
     <string name="streak">Mfululizo</string>
     <string name="strong_anonymization">Ufichaji utambulisho mkubwa</string>
     <string name="strong_privacy_laws">Sheria kali za faragha</string>

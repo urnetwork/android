@@ -1487,6 +1487,10 @@
     <string name="step_into_the_internet">Stap het internet in\nzoals het hoort te zijn.</string>
     <string name="step_one">Stap 1</string>
     <string name="step_two">Stap 2</string>
+    <string name="store_paywall_pay_crypto">Betaal met crypto op ur.io</string>
+    <string name="store_paywall_redeem_gift_code">Cadeaucode inwisselen</string>
+    <string name="store_paywall_russia">Google Play kan in Rusland geen betalingen aannemen.</string>
+    <string name="store_paywall_unavailable">Pro is in jouw land niet beschikbaar via Google Play.</string>
     <string name="streak">Reeks</string>
     <string name="strong_anonymization">Sterke anonimisering</string>
     <string name="strong_privacy_laws">Strenge privacywetgeving</string>

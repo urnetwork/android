@@ -1487,6 +1487,10 @@
     <string name="step_into_the_internet">인터넷에 들어가세요\n원래 그래야 하는 것처럼.</string>
     <string name="step_one">1단계</string>
     <string name="step_two">2단계</string>
+    <string name="store_paywall_pay_crypto">ur.io에서 암호화폐로 결제</string>
+    <string name="store_paywall_redeem_gift_code">선물 코드 사용</string>
+    <string name="store_paywall_russia">Google Play는 러시아에서 결제를 받을 수 없습니다.</string>
+    <string name="store_paywall_unavailable">현재 국가에서는 Google Play를 통해 Pro를 이용할 수 없습니다.</string>
     <string name="streak">연속</string>
     <string name="strong_anonymization">강력한 익명화</string>
     <string name="strong_privacy_laws">엄격한 개인정보 보호법</string>

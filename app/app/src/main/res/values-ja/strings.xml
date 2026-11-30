@@ -1487,6 +1487,10 @@
     <string name="step_into_the_internet">本来あるべきインターネットへ\n踏み出そう。</string>
     <string name="step_one">ステップ1</string>
     <string name="step_two">ステップ2</string>
+    <string name="store_paywall_pay_crypto">ur.io で暗号資産で支払う</string>
+    <string name="store_paywall_redeem_gift_code">ギフトコードを引き換える</string>
+    <string name="store_paywall_russia">Google Play はロシアでの支払いを受け付けられません。</string>
+    <string name="store_paywall_unavailable">お住まいの国では Google Play で Pro をご利用いただけません。</string>
     <string name="streak">連続</string>
     <string name="strong_anonymization">強力な匿名化</string>
     <string name="strong_privacy_laws">厳格なプライバシー法</string>

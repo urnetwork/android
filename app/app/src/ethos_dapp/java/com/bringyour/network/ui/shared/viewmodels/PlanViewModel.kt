@@ -170,6 +170,8 @@ class PlanViewModel @Inject constructor(
     val storeMonthlyOfferPrices: Map<String, com.bringyour.network.ui.upgrade.StorePrice> = emptyMap()
     // no store offers here: the welcome offer's first year is the server's (PlanPresentations.build)
     val storeYearlyOfferPrices: Map<String, com.bringyour.network.ui.upgrade.StorePrice> = emptyMap()
+    // this flavor does not bill through Google Play: its plans always show (StorePaywallNotice is the Play build's)
+    val storePaywall: String = com.bringyour.sdk.Sdk.StorePaywallSell
 
     /** The yearly plan's free trial on Stripe, in days. */
     val freeTrialDays: Int = com.bringyour.network.ui.upgrade.FREE_TRIAL_DAYS

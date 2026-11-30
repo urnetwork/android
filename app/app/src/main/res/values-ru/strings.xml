@@ -1487,6 +1487,10 @@
     <string name="step_into_the_internet">Войдите в интернет\nтаким, каким он должен быть.</string>
     <string name="step_one">Шаг 1</string>
     <string name="step_two">Шаг 2</string>
+    <string name="store_paywall_pay_crypto">Оплатить криптовалютой на ur.io</string>
+    <string name="store_paywall_redeem_gift_code">Активировать подарочный код</string>
+    <string name="store_paywall_russia">Google Play не принимает платежи в России.</string>
+    <string name="store_paywall_unavailable">Pro недоступен через Google Play в вашей стране.</string>
     <string name="streak">Серия</string>
     <string name="strong_anonymization">Усиленная анонимизация</string>
     <string name="strong_privacy_laws">Строгие законы о конфиденциальности</string>

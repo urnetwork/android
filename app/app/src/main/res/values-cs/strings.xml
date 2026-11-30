@@ -1487,6 +1487,10 @@
     <string name="step_into_the_internet">Vstupte do internetu\njaký by měl být.</string>
     <string name="step_one">Krok 1</string>
     <string name="step_two">Krok 2</string>
+    <string name="store_paywall_pay_crypto">Zaplatit kryptoměnou na ur.io</string>
+    <string name="store_paywall_redeem_gift_code">Uplatnit dárkový kód</string>
+    <string name="store_paywall_russia">Google Play v Rusku nemůže přijímat platby.</string>
+    <string name="store_paywall_unavailable">Pro není ve vaší zemi přes Google Play dostupné.</string>
     <string name="streak">Série</string>
     <string name="strong_anonymization">Silná anonymizace</string>
     <string name="strong_privacy_laws">Přísné zákony na ochranu soukromí</string>

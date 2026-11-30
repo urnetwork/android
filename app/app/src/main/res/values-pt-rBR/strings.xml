@@ -1487,6 +1487,10 @@
     <string name="step_into_the_internet">Entre na internet\ncomo ela deveria ser.</string>
     <string name="step_one">Etapa 1</string>
     <string name="step_two">Etapa 2</string>
+    <string name="store_paywall_pay_crypto">Pagar com cripto no ur.io</string>
+    <string name="store_paywall_redeem_gift_code">Resgatar um código de presente</string>
+    <string name="store_paywall_russia">O Google Play não pode aceitar pagamentos na Rússia.</string>
+    <string name="store_paywall_unavailable">O Pro não está disponível pelo Google Play no seu país.</string>
     <string name="streak">Sequência</string>
     <string name="strong_anonymization">Anonimização forte</string>
     <string name="strong_privacy_laws">Leis de privacidade rigorosas</string>
