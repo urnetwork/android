@@ -61,6 +61,7 @@ import com.bringyour.network.LoginActivity
 import com.bringyour.network.LoginClientCompletion
 import com.bringyour.network.MainApplication
 import com.bringyour.network.R
+import com.bringyour.network.SignupAcquisition
 import com.bringyour.network.ui.components.TermsCheckbox
 import com.bringyour.network.ui.components.ProductUpdatesOptOutRow
 import com.bringyour.network.ui.components.URButton
@@ -291,6 +292,11 @@ fun LoginCreateNetwork(
         }
 
         val args = createNetworkArgs(params)
+        // where this install came from, if Play told us (SignupAcquisition),
+        // on every sign-in method this screen creates with
+        SignupAcquisition.pending(context)?.let { acquisition ->
+            args.acquisition = acquisition
+        }
         createNetworkError = null
         inProgress = true
 
