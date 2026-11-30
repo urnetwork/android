@@ -477,7 +477,9 @@ class WidgetSnapshotWriter(
     }
 
     private fun refreshBalance() {
-        val api = device?.api ?: return
+        // the device read from: its balance goes to that device's subscription state alone
+        val readDevice = device ?: return
+        val api = readDevice.api ?: return
         api.subscriptionBalance(SubscriptionBalanceCallback { result, err ->
             if (err != null || result == null) return@SubscriptionBalanceCallback
             publishBalance(
@@ -491,9 +493,12 @@ class WidgetSnapshotWriter(
             )
             // little data left: the sdk decides and MainApplication shows it.
             // Here on the callback's thread, as the sdk reads and writes its
-            // local state
-            (context.applicationContext as? com.bringyour.network.MainApplication)
-                ?.showLowDataWarningForBalance(result)
+            // local state. And the subscription state, which takes every
+            // balance read
+            (context.applicationContext as? com.bringyour.network.MainApplication)?.let { app ->
+                app.showLowDataWarningForBalance(result)
+                app.publishBalanceRead(readDevice, result)
+            }
         })
     }
 

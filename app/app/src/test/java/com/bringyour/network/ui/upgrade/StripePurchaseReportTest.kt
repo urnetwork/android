@@ -62,5 +62,6 @@ class StripePurchaseReportTest {
         assertEquals("credited", Sdk.PurchaseReportStatusCredited)
         assertEquals("already_credited", Sdk.PurchaseReportStatusAlreadyCredited)
         assertEquals(Sdk.PurchaseErrorCodeIncorrectCvc, CheckoutRefusal.INCORRECT_CVC)
+        assertEquals("card_declined", Sdk.PurchaseErrorCodeCardDeclined)
     }
 }

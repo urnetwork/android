@@ -124,9 +124,15 @@ class PaymentPastDueNoticeWiringTest {
         val viewModel = code(src("main/java/com/bringyour/network/ui/shared/viewmodels/SubscriptionBalanceViewModel.kt"))
         // one tracker per signed-in device, told whether this build sells crypto
         assertTrue(viewModel.contains("Sdk.newSubscriptionStateTracker(api, CRYPTO_PAY_SUPPORTED)"))
-        // every balance read goes to the tracker of the device it was read from
-        assertTrue(viewModel.contains("stateTracker?.let { updateStateTrackerBalance(it, result) }"))
-        assertTrue(viewModel.contains("tracker.updateBalance(balance)"))
+        // every balance read goes to the tracker of the device it was read from:
+        // this view model's, and the ones MainApplication reads elsewhere
+        assertTrue(viewModel.contains("updateStateTrackerBalance(device, result)"))
+        assertTrue(viewModel.contains("stateTracker?.updateBalance(balance)"))
+        assertTrue(viewModel.contains("addBalanceReadListener { device, balance -> updateStateTrackerBalance(device, balance) }"))
+        val app = code(src("main/java/com/bringyour/network/MainApplication.kt"))
+        assertTrue(app.contains("publishBalanceRead(readDevice, result)"))
+        val widgets = code(src("main/java/com/bringyour/network/widgets/WidgetSnapshotWriter.kt"))
+        assertTrue(widgets.contains("app.publishBalanceRead(readDevice, result)"))
         // the notice is the tracker's, never the raw balance's
         assertFalse(viewModel.contains("paymentPastDue"))
         assertTrue(viewModel.contains("state?.paymentFailed?.let { paymentFailedSnapshot(it) }"))

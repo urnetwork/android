@@ -118,21 +118,25 @@ class SubscriptionBalanceViewModel @Inject constructor(
      * The payment failed notice and the free trial's status the plan areas
      * show, and the trial reminder: the sdk's SubscriptionStateTracker, one per
      * signed-in device. It is made for the device signed in and closed when
-     * that device goes (a sign-out, or another device). Every balance this view
-     * model reads from the device goes to it, and it reads the trial's details
-     * itself when due. Its changes come back on any thread and are handled on
-     * the main thread, where every field below is read and written.
+     * that device goes (a sign-out, or another device). Every balance the app
+     * reads from the device goes to it: this view model's, and the ones
+     * MainApplication reads elsewhere (addBalanceReadListener). It reads the
+     * trial's details itself when due. Its changes come back on any thread and
+     * are handled on the main thread, where every field below is read and
+     * written.
+     *
+     * The reminder's plan is applied when the tracker is made, on every change,
+     * when the switch changes and when the app resumes. Until the trial is
+     * known (SubscriptionState.TrialKnown: the details are read, or the balance
+     * shows no plan) the plan leaves the reminder as it is, so one applied at
+     * launch never cancels a reminder the details have yet to confirm.
      */
     private var stateTracker: SubscriptionStateTracker? = null
     private var stateTrackerDevice: DeviceLocal? = null
     private var stateTrackerSub: Sub? = null
 
-    // the tracker's state is whole: it changed since the tracker was made, or a
-    // balance without a plan, which needs no details, was handed to it. Before
-    // then a reminder plan cancels a reminder the details have yet to confirm
-    private var stateTrackerKnown = false
-
     private var removeDeviceChangeListener: (() -> Unit)? = null
+    private var removeBalanceReadListener: (() -> Unit)? = null
 
     private val _paymentFailed = MutableStateFlow<PaymentFailedSnapshot?>(null)
 
@@ -162,8 +166,9 @@ class SubscriptionBalanceViewModel @Inject constructor(
     /**
      * Follows the signed-in device: closes the tracker of the one before and
      * makes one for [device], fed the balance read from it so far, or a balance
-     * read now. A device that is no longer the signed-in one (a newer change is
-     * on its way) is passed over. Main thread.
+     * read now, and applies the reminder's plan (the app's launch). A device
+     * that is no longer the signed-in one (a newer change is on its way) is
+     * passed over. Main thread.
      */
     private fun setStateTrackerDevice(device: DeviceLocal?) {
         if (device !== deviceManager.device || device === stateTrackerDevice) {
@@ -185,10 +190,11 @@ class SubscriptionBalanceViewModel @Inject constructor(
         })
         val answer = _balanceAnswer.value
         if (answer != null && balanceAnswerDevice === device) {
-            updateStateTrackerBalance(tracker, answer.result)
+            tracker.updateBalance(answer.result)
         } else {
             fetchSubscriptionBalance()
         }
+        applyTrialReminderPlan()
     }
 
     private fun closeStateTracker() {
@@ -197,20 +203,14 @@ class SubscriptionBalanceViewModel @Inject constructor(
         stateTracker?.close()
         stateTracker = null
         stateTrackerDevice = null
-        stateTrackerKnown = false
         _paymentFailed.value = null
         _trialStatus.value = null
     }
 
-    /** Hands [balance] to [tracker], and plans the reminder when the state needs no details. Main thread. */
-    private fun updateStateTrackerBalance(tracker: SubscriptionStateTracker, balance: SubscriptionBalanceResult) {
-        tracker.updateBalance(balance)
-        if (balance.currentSubscription == null) {
-            // no plan, so no trial: the tracker reads no details for it, and a
-            // tracker made since the trial ended or was refunded does not change
-            // for it, so its reminder is canceled here
-            stateTrackerKnown = true
-            applyTrialReminderPlan()
+    /** A balance read from [device]: to its tracker, when it is the one signed in. Main thread. */
+    private fun updateStateTrackerBalance(device: DeviceLocal?, balance: SubscriptionBalanceResult) {
+        if (device != null && device === stateTrackerDevice) {
+            stateTracker?.updateBalance(balance)
         }
     }
 
@@ -219,7 +219,6 @@ class SubscriptionBalanceViewModel @Inject constructor(
         val state = tracker.state
         _paymentFailed.value = state?.paymentFailed?.let { paymentFailedSnapshot(it) }
         _trialStatus.value = state?.trial?.let { trialStatusSnapshot(it) }
-        stateTrackerKnown = true
         applyTrialReminderPlan()
     }
 
@@ -802,9 +801,7 @@ class SubscriptionBalanceViewModel @Inject constructor(
 
                             // every balance read goes to the subscription state of the
                             // device it was read from (SubscriptionStateTracker.UpdateBalance)
-                            if (device === stateTrackerDevice) {
-                                stateTracker?.let { updateStateTrackerBalance(it, result) }
-                            }
+                            updateStateTrackerBalance(device, result)
 
                             _availableBalanceByteCount.value = result.balanceByteCount
                             pendingBalanceByteCount = result.openTransferByteCount
@@ -1039,6 +1036,10 @@ class SubscriptionBalanceViewModel @Inject constructor(
         removeDeviceChangeListener = deviceManager.addDeviceChangeListener { next ->
             viewModelScope.launch(Dispatchers.Main) { setStateTrackerDevice(next) }
         }
+        // and takes the balances the app reads outside this view model: the
+        // start connect read and the widgets' (on the main thread)
+        removeBalanceReadListener = (appContext.applicationContext as? com.bringyour.network.MainApplication)
+            ?.addBalanceReadListener { device, balance -> updateStateTrackerBalance(device, balance) }
     }
 
     override fun onStart(owner: LifecycleOwner) {
@@ -1050,9 +1051,7 @@ class SubscriptionBalanceViewModel @Inject constructor(
         // back in front, or back from the permission prompt: notifications may
         // have been allowed meanwhile, and a reminder they held back is
         // scheduled now
-        if (stateTrackerKnown) {
-            applyTrialReminderPlan()
-        }
+        applyTrialReminderPlan()
     }
 
     override fun onStop(owner: LifecycleOwner) {
@@ -1064,6 +1063,8 @@ class SubscriptionBalanceViewModel @Inject constructor(
         processLifecycle.removeObserver(this)
         removeDeviceChangeListener?.invoke()
         removeDeviceChangeListener = null
+        removeBalanceReadListener?.invoke()
+        removeBalanceReadListener = null
         closeStateTracker()
         purchaseConfirmation.close()
         foregroundWork.close()

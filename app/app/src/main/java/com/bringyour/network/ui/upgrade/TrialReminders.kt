@@ -34,9 +34,10 @@ import javax.inject.Singleton
  * reminder"): one local notification 2 days before a free trial ends, while
  * the Settings switch is on (on by default), on a channel of its own ("Trial
  * reminders"). The sdk plans it (SubscriptionStateTracker.TrialReminderPlan),
- * and the balance view model hands the plan here: when the state changes, for
- * a balance without a plan, when the switch changes, and when the app comes
- * back to the front. Never a push.
+ * and the balance view model hands the plan here: at the app's launch, when
+ * the state changes, when the switch changes, and when the app comes back to
+ * the front. Until the trial is known (SubscriptionState.TrialKnown) the plan
+ * leaves the reminder as it is. Never a push.
  *
  * - A scheduled reminder is a WorkManager job with an initial delay, one at a
  *   time: inexact, so Doze may hold it a little, and no exact alarm
