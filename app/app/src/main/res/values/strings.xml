@@ -687,6 +687,15 @@
     <string name="email_change_sign_in_required">Sign in again to change your email.</string>
     <string name="email_change_title">Change your email</string>
     <string name="email_change_too_many_tries">Too many wrong codes. Start again.</string>
+    <string name="email_re_highlight_connection_fixes">Steadier connections. The new version of the app fixes many of the drops and reconnects people wrote to us about.</string>
+    <string name="email_re_highlight_connection_region">A Connection region setting for people in mainland China. Choose China, and the app finds our servers through local resolvers when the usual ones are blocked.</string>
+    <string name="email_re_highlight_post_quantum">Post Quantum Encryption is in the app. Turn it on in the connection options on the Connect screen to seal your session between your device and the provider.</string>
+    <string name="email_re_r1_subject">What changed since you last connected</string>
+    <string name="email_re_reason_not_needed">I don\'t need a VPN right now</string>
+    <string name="email_re_reason_other">Something else</string>
+    <string name="email_re_reason_slow">It was too slow</string>
+    <string name="email_re_reason_stopped">It stopped working</string>
+    <string name="email_re_reason_switched">I switched to another VPN</string>
     <string name="email_support_at">Email support at</string>
     <string name="emoji_tag">Emoji tag</string>
     <string name="emoji_tag_counter" translatable="false">%1$d / %2$d</string>
@@ -1026,6 +1035,7 @@
     <string name="no_solana_wallets_found">No Solana Wallets Found</string>
     <string name="no_wallets_found_alert_content">No Solana wallets were found installed on this device. Please install a wallet and try again.</string>
     <string name="none">None</string>
+    <string name="not_now">Not now</string>
     <string name="notification_channel_trial_reminders">Trial reminders</string>
     <string name="notifications_label">Notifications</string>
     <string name="of_total">of %1$s</string>
@@ -1230,6 +1240,21 @@
     <string name="redeem_balance_code">Redeem Balance Code</string>
     <string name="redeem_time">Redeem Time</string>
     <string name="redeemed">Redeemed</string>
+    <string name="reengage_auto_connect_android">Android can keep URnetwork connected, even after a restart. Turn on Always-on VPN for URnetwork in the VPN settings.</string>
+    <string name="reengage_auto_connect_android_action">Open VPN settings</string>
+    <string name="reengage_auto_connect_title">Connect automatically?</string>
+    <string name="reengage_reminder_connection_fixes">Connections on %1$s got more reliable since you last connected.</string>
+    <string name="reengage_reminder_connection_region">The new Connection region setting helps you connect from mainland China.</string>
+    <string name="reengage_reminder_neutral">URnetwork is ready when you need it. One tap connects you.</string>
+    <string name="reengage_reminder_post_quantum">Post Quantum Encryption is ready to use. Turn it on in the connection options on the Connect screen.</string>
+    <string name="reengage_reminders_channel_name">Reminders</string>
+    <string name="reengage_reminders_setting_description">A notification after 14 and 30 days without a connection, then nothing until you connect again.</string>
+    <string name="reengage_reminders_setting_title">Connection reminders</string>
+    <string name="reengage_welcome_back_ready">Your connection is ready. One tap connects you.</string>
+    <string name="reengage_welcome_back_reasons_hint">Optional. One tap is enough.</string>
+    <string name="reengage_welcome_back_reasons_title">Why did you stop?</string>
+    <string name="reengage_welcome_back_thanks">Thanks for telling us.</string>
+    <string name="reengage_welcome_back_title">Welcome back</string>
     <string name="refer_and_earn">Refer and earn</string>
     <string name="refer_friends_code_hint">Share your code. Friends enter it when they sign up.</string>
     <string name="refer_friends_detail">More connections help our community stay anonymous (and help you earn!)</string>

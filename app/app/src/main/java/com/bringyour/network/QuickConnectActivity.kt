@@ -30,7 +30,11 @@ class QuickConnectActivity : Activity() {
          */
         const val ACTION_UNLOCK_TOGGLE = "com.bringyour.network.action.QUICK_UNLOCK_TOGGLE"
 
-        /** Open the app on a screen (a widget tap): extra [EXTRA_ROUTE] names it. */
+        /**
+         * Open the app on a screen (a widget tap, a reminder's tap): extra
+         * [EXTRA_ROUTE] names it, and a connection reminder adds its own
+         * (ReengageReminderNotification.opened).
+         */
         const val ACTION_OPEN = "com.bringyour.network.action.OPEN"
 
         /** The widgets pass the action as an extra (Glance starts activities by component, not intent action). */
@@ -59,6 +63,10 @@ class QuickConnectActivity : Activity() {
             // a widget tap: hand the screen to the app and open it through its
             // normal entry (LoginActivity decides between sign-in and MainActivity)
             app.widgetRoute.value = intent?.getStringExtra(EXTRA_ROUTE) ?: ROUTE_CONNECT
+            // a connection reminder's tap: the sdk records the open
+            ReengageReminderNotification.opened(intent)?.let { opened ->
+                app.reengage.reminderOpened(opened.day, opened.highlight)
+            }
             QuickConnect.launchAppIntent(this)?.let { startActivity(it) }
             finish()
             return

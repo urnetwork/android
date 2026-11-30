@@ -375,6 +375,8 @@ fun SettingsScreen(
         notificationsPermanentlyDenied = settingsViewModel.notificationsPermanentlyDenied,
         trialReminderEnabled = trialReminderEnabled,
         setTrialReminderEnabled = setTrialReminderEnabled,
+        connectionReminders = settingsViewModel.connectionReminders.collectAsState().value,
+        toggleConnectionReminders = settingsViewModel.toggleConnectionReminders,
         allowProductUpdates = settingsViewModel.allowProductUpdates,
         toggleAllowProductUpdates = settingsViewModel.toggleAllowProductUpdates,
         provideControlMode = settingsViewModel.provideControlMode,
@@ -681,6 +683,9 @@ private fun SettingsScreen(
     // the "Trial reminder" switch (TrialReminders), on by default
     trialReminderEnabled: Boolean = true,
     setTrialReminderEnabled: (Boolean) -> Unit = {},
+    // the Connection reminders switch (ReengageInAppOwner), in every arm of their test
+    connectionReminders: Boolean = true,
+    toggleConnectionReminders: () -> Unit = {},
     allowProductUpdates: Boolean,
     toggleAllowProductUpdates: () -> Unit,
     provideControlMode: ProvideControlMode,
@@ -1532,6 +1537,43 @@ private fun SettingsScreen(
                     },
                 )
             }
+
+            // the switch's 48 dp touch target fills the rest
+            Spacer(modifier = Modifier.height(8.dp))
+
+            /**
+             * Connection reminders: a notification after 14 and 30 days
+             * without a connection (ReengageInAppOwner). They need
+             * notifications allowed above, and never ask for them
+             */
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Text(
+                    stringResource(id = R.string.reengage_reminders_setting_title),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = Color.White,
+                    modifier = Modifier
+                        .weight(1f)
+                        .padding(end = 8.dp)
+                )
+
+                URSwitch(
+                    checked = connectionReminders,
+                    toggle = {
+                        toggleConnectionReminders()
+                    },
+                )
+            }
+
+            Text(
+                stringResource(id = R.string.reengage_reminders_setting_description),
+                style = MaterialTheme.typography.bodySmall,
+                color = TextMuted
+            )
 
             Spacer(modifier = Modifier.height(32.dp))
 

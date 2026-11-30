@@ -836,8 +836,10 @@ class SubscriptionBalanceViewModel @Inject constructor(
                     // it, after the balance above. Here on the callback's thread,
                     // as the sdk reads and writes its local state
                     if (err == null && result != null) {
-                        (appContext.applicationContext as? com.bringyour.network.MainApplication)
-                            ?.showLowDataWarningForBalance(result)
+                        val application = appContext.applicationContext as? com.bringyour.network.MainApplication
+                        application?.showLowDataWarningForBalance(result)
+                        // and the re-engagement test's arm and "what changed" items
+                        application?.reengage?.planAnswered(result)
                     }
 
                 })

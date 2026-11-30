@@ -721,6 +721,8 @@ class MainApplication : Application() {
                 showLowDataWarningForBalance(result)
                 // and the subscription state, which takes every balance read
                 publishBalanceRead(readDevice, result)
+                // and the re-engagement test's arm and "what changed" items
+                reengage.planAnswered(result)
             }
         })
     }
@@ -878,6 +880,14 @@ class MainApplication : Application() {
     @Volatile
     var clientEventQueue: com.bringyour.sdk.ClientEventQueue? = null
         private set
+
+    /**
+     * In-app re-engagement (ReengageInAppOwner): the connection reminders,
+     * the welcome-back sheet and the offer of Always-on VPN, every rule the
+     * sdk's. One ReengageInApp per active network space, beside its
+     * product-event queue; it follows the signed-in device's connection.
+     */
+    internal val reengage = ReengageInAppOwner(this)
     private var lastBackgroundedAtMillis = 0L
 //    val vcManager get() = deviceManager.vcManager
     val api get() = networkSpaceManagerProvider.getNetworkSpace()?.api
@@ -1232,6 +1242,9 @@ class MainApplication : Application() {
         // when the app asks, so ask from this process start on, and whenever
         // a sign in or out, the window or the tunnel changes what it says
         QuickConnectTileService.follow(this)
+        // the connection reminders follow the same connection, from wherever
+        // it is made (ReengageInAppOwner)
+        reengage.start()
 
         if (0 < BuildConfig.URNETWORK_MEMORY_PROFILE_RATE_BYTES) {
             // Diagnostic profile AARs are linked with this same startup rate;
@@ -1474,6 +1487,9 @@ class MainApplication : Application() {
                 // app was away (ur.io, the extension, the api): the Pro
                 // features notice reads them again
                 refreshProFeatures()
+                // the connection reminders: the device is recorded connected
+                // now while it is, else they are planned again
+                reengage.foregrounded()
             }
 
             override fun onStop(owner: LifecycleOwner) {
@@ -1667,6 +1683,9 @@ class MainApplication : Application() {
             java.util.Locale.getDefault().toLanguageTag(),
         )
         com.bringyour.network.analytics.ClientEvents.install(this) { clientEventQueue }
+        // in-app re-engagement keeps its state in the same space, and sends
+        // its events on the same queue
+        reengage.networkSpaceChanged(networkSpace, clientEventQueue)
 
         loginVc = Sdk.newLoginViewController(api)
 
@@ -2644,6 +2663,9 @@ class MainApplication : Application() {
     }
 
     private fun logoutInternal() {
+        // no re-engagement call writes into the state the sign-out clears
+        // below, and its prompts end with the sign-in
+        reengage.beginSignOut()
         // signed out, by the user or by the sdk: the account's sign-in notice
         // ends with the sign-in it was about
         accountSignInNotices.clear()
@@ -2700,6 +2722,10 @@ class MainApplication : Application() {
         // note this clears the clientJwt also
         asyncLocalState?.localState?.logout()
         api?.byJwt = null
+
+        // the cleared state has no connection on record: the account's
+        // connection reminders are withdrawn, pending and shown
+        reengage.signedOut()
     }
 
     /**

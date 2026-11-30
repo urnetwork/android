@@ -495,10 +495,11 @@ class WidgetSnapshotWriter(
             // Here on the callback's thread, as the sdk reads and writes its
             // local state. And the subscription state, which takes every
             // balance read
-            (context.applicationContext as? com.bringyour.network.MainApplication)?.let { app ->
-                app.showLowDataWarningForBalance(result)
-                app.publishBalanceRead(readDevice, result)
-            }
+            val application = context.applicationContext as? com.bringyour.network.MainApplication
+            application?.showLowDataWarningForBalance(result)
+            application?.publishBalanceRead(readDevice, result)
+            // and the re-engagement test's arm and "what changed" items
+            application?.reengage?.planAnswered(result)
         })
     }
 
