@@ -10,22 +10,18 @@ import androidx.core.app.NotificationChannelCompat
 import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
 import androidx.core.content.edit
-import androidx.work.CoroutineWorker
 import androidx.work.Data
-import androidx.work.ExistingWorkPolicy
-import androidx.work.OneTimeWorkRequestBuilder
-import androidx.work.WorkManager
-import androidx.work.WorkerParameters
 import androidx.work.workDataOf
+import com.bringyour.network.LocalNotificationScheduler
 import com.bringyour.network.QuickConnectActivity
 import com.bringyour.network.R
 import com.bringyour.network.TAG
+import com.bringyour.sdk.Sdk
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import java.util.TimeZone
-import java.util.concurrent.TimeUnit
 import javax.inject.Inject
 import javax.inject.Singleton
 
@@ -39,10 +35,14 @@ import javax.inject.Singleton
  * the front. Until the trial is known (SubscriptionState.TrialKnown) the plan
  * leaves the reminder as it is. Never a push.
  *
- * - A scheduled reminder is a WorkManager job with an initial delay, one at a
- *   time: inexact, so Doze may hold it a little, and no exact alarm
- *   permission. The job posts only while its reminder is still the one
- *   scheduled last, so a sign-out, the switch or a newer plan withdraws it.
+ * - A scheduled reminder is one family of the app's local notifications
+ *   (LocalNotificationScheduler, which also keeps the re-engagement
+ *   reminders): kind trial.reminder under its one key, so a newer plan
+ *   replaces it and a cancel withdraws it, and the shared worker hands it
+ *   back here when it is due (TrialReminderNotice.deliver). Inexact, so Doze
+ *   may hold it a little, and no exact alarm permission. It posts only while
+ *   its reminder is still the one scheduled last, so a sign-out, the switch
+ *   or a newer plan withdraws it.
  * - The app never asks for the notification permission here. Without it
  *   nothing is scheduled, quietly, and the plan asks again the next time it
  *   is applied, so a permission given later still gets the reminder.
@@ -126,8 +126,9 @@ class TrialReminders @Inject constructor(
 }
 
 /**
- * The reminder's notification: the one WorkManager job that posts it at its
- * time, and the notification itself, tagged with the reminder's id.
+ * The reminder's notification: its place among the app's local notifications
+ * (LocalNotificationScheduler, kind trial.reminder under its one key), and the
+ * notification itself, tagged with the reminder's id.
  */
 internal class TrialReminderNotice(context: Context) : TrialReminderScheduling {
 
@@ -141,24 +142,23 @@ internal class TrialReminderNotice(context: Context) : TrialReminderScheduling {
         if (!allowed(context)) {
             return false
         }
-        val delayMillis = (reminder.fireTimeMillis - System.currentTimeMillis()).coerceAtLeast(0L)
-        WorkManager.getInstance(context).enqueueUniqueWork(
-            WORK_NAME,
-            ExistingWorkPolicy.REPLACE,
-            OneTimeWorkRequestBuilder<TrialReminderWorker>()
-                .setInitialDelay(delayMillis, TimeUnit.MILLISECONDS)
-                .setInputData(TrialReminderWorker.inputDataOf(reminder))
-                .build(),
+        LocalNotificationScheduler.schedule(
+            context,
+            Sdk.TrialReminderNotificationKey,
+            Sdk.LocalNotificationKindTrialReminder,
+            reminder.fireTimeMillis,
+            dataOf(reminder),
         )
         return true
     }
 
     /**
-     * Cancels the job (one at a time: the one scheduled is the reminder kept
-     * last), and the notification [id] if it showed. "" cancels the job alone.
+     * Withdraws the pending reminder (the family's one key: the one pending is
+     * the reminder kept last), and the notification [id] if it showed. ""
+     * withdraws the pending one alone.
      */
     fun withdraw(id: String) {
-        WorkManager.getInstance(context).cancelUniqueWork(WORK_NAME)
+        LocalNotificationScheduler.cancel(context, Sdk.trialReminderKeys())
         if (id.isNotEmpty()) {
             NotificationManagerCompat.from(context).cancel(id, NOTIFICATION_ID)
         }
@@ -166,9 +166,19 @@ internal class TrialReminderNotice(context: Context) : TrialReminderScheduling {
 
     companion object {
         const val CHANNEL_ID = "trial_reminders"
-        const val NOTIFICATION_ID = 7_401
-        private const val WORK_NAME = "trial_reminder"
-        private const val CONTENT_REQUEST_CODE = 7_401
+        // the re-engagement reminder posts 7401 (ReengageReminderNotification)
+        const val NOTIFICATION_ID = 7_402
+        private const val CONTENT_REQUEST_CODE = 7_402
+
+        private const val ID = "trial_reminder_id"
+        private const val FIRE_TIME_MILLIS = "trial_reminder_fire_time_millis"
+        private const val END_TIME_MILLIS = "trial_reminder_end_time_millis"
+        private const val HAS_PRICE = "trial_reminder_has_price"
+        private const val PRICE_AMOUNT_MICROS = "trial_reminder_price_amount_micros"
+        private const val PRICE_CURRENCY = "trial_reminder_price_currency"
+        private const val MESSAGE_KEY = "trial_reminder_message_key"
+        private const val TITLE_KEY = "trial_reminder_title_key"
+        private const val BODY_KEY = "trial_reminder_body_key"
 
         /** Notifications are allowed, for the app and for this channel once it exists. */
         fun allowed(context: Context): Boolean {
@@ -178,6 +188,48 @@ internal class TrialReminderNotice(context: Context) : TrialReminderScheduling {
             }
             val channel = manager.getNotificationChannelCompat(CHANNEL_ID)
             return channel == null || channel.importance != NotificationManagerCompat.IMPORTANCE_NONE
+        }
+
+        /** The reminder as its local notification's data, worded when it posts, in the language of that time. */
+        fun dataOf(reminder: TrialReminderSnapshot): Data = workDataOf(
+            ID to reminder.id,
+            FIRE_TIME_MILLIS to reminder.fireTimeMillis,
+            END_TIME_MILLIS to reminder.trial.endTimeMillis,
+            HAS_PRICE to reminder.trial.hasPrice,
+            PRICE_AMOUNT_MICROS to reminder.trial.priceAmountMicros,
+            PRICE_CURRENCY to reminder.trial.priceCurrency,
+            MESSAGE_KEY to reminder.trial.messageKey,
+            TITLE_KEY to reminder.titleKey,
+            BODY_KEY to reminder.bodyKey,
+        )
+
+        internal fun reminderOf(data: Data): TrialReminderSnapshot? {
+            val id = data.getString(ID)?.takeIf { it.isNotEmpty() } ?: return null
+            return TrialReminderSnapshot(
+                id = id,
+                fireTimeMillis = data.getLong(FIRE_TIME_MILLIS, 0L),
+                trial = TrialStatusSnapshot(
+                    endTimeMillis = data.getLong(END_TIME_MILLIS, 0L),
+                    hasPrice = data.getBoolean(HAS_PRICE, false),
+                    priceAmountMicros = data.getLong(PRICE_AMOUNT_MICROS, 0L),
+                    priceCurrency = data.getString(PRICE_CURRENCY) ?: "",
+                    messageKey = data.getString(MESSAGE_KEY) ?: "",
+                ),
+                titleKey = data.getString(TITLE_KEY) ?: "",
+                bodyKey = data.getString(BODY_KEY) ?: "",
+            )
+        }
+
+        /**
+         * The reminder's local notification, due (LocalNotificationWorker): it
+         * posts only while its reminder is still the one scheduled last, since
+         * a sign-out, the switch or a newer plan withdrew or replaced it.
+         */
+        fun deliver(context: Context, data: Data) {
+            val reminder = reminderOf(data) ?: return
+            if (trialReminderPreferences(context.applicationContext).scheduledReminderId() == reminder.id) {
+                post(context, reminder)
+            }
         }
 
         /** Posts [reminder] now, in the app's language; nothing when notifications are not allowed. */
@@ -218,67 +270,6 @@ internal class TrialReminderNotice(context: Context) : TrialReminderScheduling {
             }.onFailure {
                 Log.i(TAG, "[trial reminder]post: ${it.message}")
             }
-        }
-    }
-}
-
-/**
- * The scheduled reminder, at its time. It posts only while its reminder is
- * still the one scheduled last: a sign-out, the switch or a newer plan since
- * withdrew or replaced it.
- */
-class TrialReminderWorker(
-    context: Context,
-    workerParams: WorkerParameters,
-) : CoroutineWorker(context, workerParams) {
-
-    override suspend fun doWork(): Result {
-        val reminder = reminderOf(inputData) ?: return Result.success()
-        if (trialReminderPreferences(applicationContext).scheduledReminderId() == reminder.id) {
-            TrialReminderNotice.post(applicationContext, reminder)
-        }
-        return Result.success()
-    }
-
-    companion object {
-        private const val ID = "id"
-        private const val FIRE_TIME_MILLIS = "fire_time_millis"
-        private const val END_TIME_MILLIS = "end_time_millis"
-        private const val HAS_PRICE = "has_price"
-        private const val PRICE_AMOUNT_MICROS = "price_amount_micros"
-        private const val PRICE_CURRENCY = "price_currency"
-        private const val MESSAGE_KEY = "message_key"
-        private const val TITLE_KEY = "title_key"
-        private const val BODY_KEY = "body_key"
-
-        /** The job's input: the reminder, worded when it posts, in the language of that time. */
-        fun inputDataOf(reminder: TrialReminderSnapshot): Data = workDataOf(
-            ID to reminder.id,
-            FIRE_TIME_MILLIS to reminder.fireTimeMillis,
-            END_TIME_MILLIS to reminder.trial.endTimeMillis,
-            HAS_PRICE to reminder.trial.hasPrice,
-            PRICE_AMOUNT_MICROS to reminder.trial.priceAmountMicros,
-            PRICE_CURRENCY to reminder.trial.priceCurrency,
-            MESSAGE_KEY to reminder.trial.messageKey,
-            TITLE_KEY to reminder.titleKey,
-            BODY_KEY to reminder.bodyKey,
-        )
-
-        private fun reminderOf(data: Data): TrialReminderSnapshot? {
-            val id = data.getString(ID)?.takeIf { it.isNotEmpty() } ?: return null
-            return TrialReminderSnapshot(
-                id = id,
-                fireTimeMillis = data.getLong(FIRE_TIME_MILLIS, 0L),
-                trial = TrialStatusSnapshot(
-                    endTimeMillis = data.getLong(END_TIME_MILLIS, 0L),
-                    hasPrice = data.getBoolean(HAS_PRICE, false),
-                    priceAmountMicros = data.getLong(PRICE_AMOUNT_MICROS, 0L),
-                    priceCurrency = data.getString(PRICE_CURRENCY) ?: "",
-                    messageKey = data.getString(MESSAGE_KEY) ?: "",
-                ),
-                titleKey = data.getString(TITLE_KEY) ?: "",
-                bodyKey = data.getString(BODY_KEY) ?: "",
-            )
         }
     }
 }

@@ -2,12 +2,14 @@ package com.bringyour.network
 
 import android.content.Context
 import android.util.Log
+import androidx.work.Data
 import androidx.work.ExistingWorkPolicy
 import androidx.work.OneTimeWorkRequestBuilder
 import androidx.work.WorkManager
 import androidx.work.Worker
 import androidx.work.WorkerParameters
 import androidx.work.workDataOf
+import com.bringyour.network.ui.upgrade.TrialReminderNotice
 import com.bringyour.sdk.LocalNotification
 import com.bringyour.sdk.LocalNotificationPlan
 import com.bringyour.sdk.Sdk
@@ -27,6 +29,10 @@ import java.util.concurrent.TimeUnit
  * hands it to its family's code by kind (LocalNotificationWorker), which asks
  * the sdk again, since the sdk re-checks its rules then (a connection since,
  * a switch turned off).
+ *
+ * Two families use it: the re-engagement reminders (ReengageInAppOwner, kind
+ * reengage.reminder) and the trial reminder (TrialReminders, kind
+ * trial.reminder, under its one key), each under keys the other never names.
  *
  * WorkManager's jobs do not run while the app is force-stopped, and run late
  * in Doze; the next plan the app applies schedules them again.
@@ -66,22 +72,44 @@ internal object LocalNotificationScheduler {
                 }
             }
         }
-        val nowMillis = System.currentTimeMillis()
         for (notification in planned) {
-            val request = OneTimeWorkRequestBuilder<LocalNotificationWorker>()
-                .setInitialDelay((notification.fireAtUnixMillis - nowMillis).coerceAtLeast(0L), TimeUnit.MILLISECONDS)
-                .setInputData(
-                    workDataOf(
-                        DATA_KEY to notification.key,
-                        DATA_KIND to notification.kind,
-                        DATA_DAY to notification.day,
-                        DATA_HIGHLIGHT to notification.highlight,
-                    )
-                )
-                .addTag(WORK_TAG)
-                .build()
-            workManager.enqueueUniqueWork(notification.key, ExistingWorkPolicy.REPLACE, request)
+            enqueue(
+                workManager,
+                notification.key,
+                notification.kind,
+                notification.fireAtUnixMillis,
+                workDataOf(
+                    DATA_DAY to notification.day,
+                    DATA_HIGHLIGHT to notification.highlight,
+                ),
+            )
         }
+    }
+
+    /**
+     * Schedules one notification of a family the app plans in Kotlin (the
+     * trial reminder: TrialReminderPlanning applies the sdk's plan), under
+     * [key] as [apply] does, replacing what was pending there. [data] is the
+     * family's own fields; its code reads them back when the work runs. Any
+     * thread.
+     */
+    fun schedule(context: Context, key: String, kind: String, fireAtUnixMillis: Long, data: Data) {
+        enqueue(WorkManager.getInstance(context), key, kind, fireAtUnixMillis, data)
+    }
+
+    private fun enqueue(workManager: WorkManager, key: String, kind: String, fireAtUnixMillis: Long, data: Data) {
+        val request = OneTimeWorkRequestBuilder<LocalNotificationWorker>()
+            .setInitialDelay((fireAtUnixMillis - System.currentTimeMillis()).coerceAtLeast(0L), TimeUnit.MILLISECONDS)
+            .setInputData(
+                Data.Builder()
+                    .putAll(data)
+                    .putString(DATA_KEY, key)
+                    .putString(DATA_KIND, kind)
+                    .build()
+            )
+            .addTag(WORK_TAG)
+            .build()
+        workManager.enqueueUniqueWork(key, ExistingWorkPolicy.REPLACE, request)
     }
 
     /** Withdraws what is pending under each key, for a family cancelled without a plan. Any thread. */
@@ -116,6 +144,7 @@ class LocalNotificationWorker(
                     applicationContext,
                     day = inputData.getLong(LocalNotificationScheduler.DATA_DAY, 0L),
                 )
+                Sdk.LocalNotificationKindTrialReminder -> TrialReminderNotice.deliver(applicationContext, inputData)
             }
         } catch (e: Exception) {
             // a notification that cannot be posted is not retried: the next
