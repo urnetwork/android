@@ -1,19 +1,17 @@
 package com.bringyour.network.ui.upgrade
 
 /**
- * The past-due notice's rules (support review 2026-10-26: Stripe failed
- * renewals): when it shows, and the link its action opens.
+ * The past-due notice's link (support review 2026-10-26: Stripe failed
+ * renewals): the page its "Update payment method" opens.
  *
- * Stripe retries a declined renewal for about two weeks and then cancels the
+ * Stripe retries a declined payment for about two weeks and then cancels the
  * subscription. While it retries, the balance (GET /subscription/balance)
  * carries `payment_past_due`, and the app says so wherever it shows the
- * subscription: "Your UR Pro payment didn't go through. Update your payment
- * method to keep Pro." An account with no email (a wallet or phone sign-in)
- * learns of the failed renewal only here.
- *
- * The notice follows the latest balance alone. It shows exactly while that
- * balance carries the field, with no time rule and no state of the app's own,
- * and an absent field (no failing renewal, or an older server) hides it.
+ * subscription (PaymentPastDueNotice). An account with no email (a wallet or
+ * phone sign-in) learns of the failed payment only there. Whether the notice
+ * shows, and its words, are the sdk's (SubscriptionState.PaymentFailed, owner
+ * 2026-11-30): the latest balance alone, with no time rule and no state of the
+ * app's own.
  *
  * "Update payment method" opens ur.io's Manage Subscription in the browser,
  * signed in with a one-time auth code (POST /auth/code-create), as the Apple
@@ -31,14 +29,6 @@ object PastDueRenewal {
 
     /** ur.io's Manage Subscription, which manages every billing store for the signed-in network. */
     const val MANAGE_SUBSCRIPTION_URL = "https://ur.io/app/subscription"
-
-    /**
-     * Whether a balance answer shows the notice: exactly while it carries
-     * payment_past_due. [paymentPastDue] is the answer's field (the sdk's
-     * SubscriptionBalanceResult.paymentPastDue), null when the field is absent,
-     * and null when there is no answer yet.
-     */
-    fun noticeShows(paymentPastDue: Any?): Boolean = paymentPastDue != null
 
     /**
      * The link "Update payment method" opens: Manage Subscription signed in

@@ -229,6 +229,7 @@
     <string name="checking_payment">Vérification du paiement</string>
     <string name="checking_solana_transactions">Vérification des transactions Solana</string>
     <string name="checking_wallet_address">Vérification de l’adresse…</string>
+    <string name="checkout_error_card_declined">Votre carte a été refusée lors de sa vérification auprès de votre banque, l’essai gratuit n’a donc pas commencé. Essayez une autre carte.</string>
     <string name="checkout_error_incorrect_cvc">Le code de sécurité (CVC) de votre carte ne correspond pas. Vérifiez les informations de la carte et réessayez.</string>
     <string name="choose_file">Choisir un fichier</string>
     <string name="choose_image_file">Choisir un fichier image</string>
@@ -762,6 +763,8 @@
     <string name="gift_does_not_renew">Offert. Ne se renouvelle pas.</string>
     <string name="gift_pro_redeemed">Un an de Pro est à vous.</string>
     <string name="gift_pro_redeemed_queued">Votre année de Pro offerte commence le %1$s, à la fin de votre période Pro en cours.</string>
+    <string name="gift_redeem_error_own_gift">Ce cadeau ne peut pas être utilisé par le compte qui l’a acheté. Offrez-le à quelqu’un d’autre.</string>
+    <string name="gift_redeem_error_welcome_offer">Ce cadeau à prix réduit ne peut pas être utilisé par un compte qui a déjà bénéficié de l’offre de bienvenue. Offrez-le à quelqu’un d’autre.</string>
     <string name="go_back">Revenir</string>
     <string name="google">Google</string>
     <string name="google_auth_btn_text">Connectez-vous avec Google</string>
@@ -1015,6 +1018,7 @@
     <string name="no_solana_wallets_found">Aucun portefeuille Solana trouvé</string>
     <string name="no_wallets_found_alert_content">Aucun portefeuille Solana n\'a été trouvé installé sur cet appareil. Veuillez installer un portefeuille et réessayer.</string>
     <string name="none">Aucun</string>
+    <string name="notification_channel_trial_reminders">Rappels de fin d’essai</string>
     <string name="notifications_label">Notifications</string>
     <string name="of_total">sur %1$s</string>
     <string name="off">Désactivé</string>
@@ -1054,6 +1058,9 @@
     <string name="pay_with_stripe">Rejoindre avec Stripe</string>
     <string name="payment_confirmation_delayed">La confirmation prend plus de temps que prévu. Votre forfait se mettra à jour automatiquement dès sa confirmation — inutile de racheter.</string>
     <string name="payment_confirmation_processing">Nous confirmons votre paiement. Votre forfait se mettra à jour automatiquement — vous n’avez rien à faire.</string>
+    <string name="payment_failed_pay_with_crypto">Payer en cryptomonnaie</string>
+    <string name="payment_failed_retry">Réessayer le paiement</string>
+    <string name="payment_failed_trial_notice">Votre essai gratuit est terminé, mais le premier paiement n’a pas abouti. Réessayez le paiement pour conserver Pro.</string>
     <string name="payment_not_completed">Votre paiement n’a pas pu aboutir.</string>
     <string name="payment_past_due_notice">Votre paiement pour UR Pro n’a pas abouti. Mettez à jour votre moyen de paiement pour conserver Pro.</string>
     <string name="payment_past_due_update_payment">Mettre à jour le moyen de paiement</string>
@@ -1365,6 +1372,8 @@
     <string name="settings_add_quick_tile_description">Connectez-vous et déconnectez-vous depuis le panneau des Réglages rapides et l’écran de verrouillage.</string>
     <string name="settings_add_widgets">Ajouter des widgets à l’écran d’accueil</string>
     <string name="settings_add_widgets_description">Connexion rapide, solde de données, fournisseurs sur le globe et vos principaux contrats.</string>
+    <string name="settings_trial_reminder">Rappel de fin d’essai</string>
+    <string name="settings_trial_reminder_description">M’avertir 2 jours avant la fin de mon essai gratuit</string>
     <string name="share">Partage</string>
     <string name="share_extenders">Partager des extendeurs</string>
     <string name="share_extenders_hint">Scannez ce code avec une autre app URnetwork pour partager ces extendeurs.</string>
@@ -1565,6 +1574,14 @@
     <string name="transport_unavailable_system_constraints">Indisponible en raison de contraintes système</string>
     <string name="transport_unused">inutilisés</string>
     <string name="transports">Transports</string>
+    <string name="trial_reminder_body">UR Pro sera alors renouvelé. Vous pouvez annuler à tout moment d’ici là.</string>
+    <string name="trial_reminder_body_monthly">UR Pro sera ensuite renouvelé à %1$s par mois. Vous pouvez annuler à tout moment d’ici là.</string>
+    <string name="trial_reminder_body_yearly">UR Pro sera ensuite renouvelé à %1$s par an. Vous pouvez annuler à tout moment d’ici là.</string>
+    <string name="trial_reminder_title">Votre essai gratuit se termine le %1$s</string>
+    <string name="trial_status_no_renew">L’essai gratuit se termine le %1$s. Votre plan ne sera pas renouvelé, donc rien ne vous sera facturé.</string>
+    <string name="trial_status_renews">L’essai gratuit se termine le %1$s. Votre plan sera alors renouvelé.</string>
+    <string name="trial_status_then_monthly">L’essai gratuit se termine le %1$s. Ensuite, %2$s par mois.</string>
+    <string name="trial_status_then_yearly">L’essai gratuit se termine le %1$s. Ensuite, %2$s par an.</string>
     <string name="try_again">Réessayer</string>
     <string name="try_guest_mode">Essayer le mode invité</string>
     <string name="unclaimed">Non réclamé</string>

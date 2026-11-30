@@ -36,6 +36,20 @@ sealed class RedeemBalanceCodeFailure {
 
     /** Server answered: unknown/invalid code (or one another network redeemed). */
     object Invalid : RedeemBalanceCodeFailure()
+
+    /**
+     * Server answered: a year from a discounted gift pack, redeemed on the
+     * account that bought the pack (owner 2026-11-30: "No self-redeem of
+     * discounted gifts"). Nothing was used up: the code can go to someone else.
+     */
+    object OwnGift : RedeemBalanceCodeFailure()
+
+    /**
+     * Server answered: a year from a discounted gift pack, redeemed on an
+     * account that already got the welcome offer. Nothing was used up: the
+     * code can go to someone else.
+     */
+    object WelcomeOffer : RedeemBalanceCodeFailure()
 }
 
 /**
@@ -108,13 +122,17 @@ internal fun balanceCodeRedeemedMessage(
 /**
  * The UI result for an SDK BalanceCodeRedeemOutcome* value; null is success.
  * `unknown` (the call failed and the redeemed-code list does not show the code)
- * stays a transport failure: the redeem may still have committed.
+ * stays a transport failure: the redeem may still have committed. A discounted
+ * gift pack's year that the server refused (`own_gift`, `welcome_offer`) gets
+ * its own words, never the invalid code's: the code is good, for someone else.
  */
 internal fun redeemFailureForOutcome(outcome: String): RedeemBalanceCodeFailure? =
     when (outcome) {
         Sdk.BalanceCodeRedeemOutcomeRedeemed -> null
         Sdk.BalanceCodeRedeemOutcomeAlreadyRedeemed -> RedeemBalanceCodeFailure.AlreadyRedeemed
         Sdk.BalanceCodeRedeemOutcomeInvalid -> RedeemBalanceCodeFailure.Invalid
+        Sdk.BalanceCodeRedeemOutcomeOwnGift -> RedeemBalanceCodeFailure.OwnGift
+        Sdk.BalanceCodeRedeemOutcomeWelcomeOffer -> RedeemBalanceCodeFailure.WelcomeOffer
         else -> RedeemBalanceCodeFailure.Transport
     }
 

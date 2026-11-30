@@ -229,6 +229,7 @@
     <string name="checking_payment">Inakagua malipo</string>
     <string name="checking_solana_transactions">Inakagua miamala ya Solana</string>
     <string name="checking_wallet_address">Inakagua anwani…</string>
+    <string name="checkout_error_card_declined">Kadi yako ilikataliwa tulipoikagua na benki yako, kwa hivyo jaribio la bila malipo halikuanza. Jaribu kadi nyingine.</string>
     <string name="checkout_error_incorrect_cvc">Msimbo wa usalama (CVC) wa kadi yako haukulingana. Kagua maelezo ya kadi kisha ujaribu tena.</string>
     <string name="choose_file">Chagua faili</string>
     <string name="choose_image_file">Chagua faili ya picha</string>
@@ -762,6 +763,8 @@
     <string name="gift_does_not_renew">Zawadi. Haisasishwi.</string>
     <string name="gift_pro_redeemed">Mwaka mmoja wa Pro sasa ni wako.</string>
     <string name="gift_pro_redeemed_queued">Mwaka wako wa Pro uliopewa kama zawadi utaanza tarehe %1$s, baada ya kipindi chako cha sasa cha Pro kuisha.</string>
+    <string name="gift_redeem_error_own_gift">Zawadi hii haiwezi kukombolewa na akaunti iliyoinunua. Ishiriki na mtu mwingine.</string>
+    <string name="gift_redeem_error_welcome_offer">Zawadi hii ya punguzo haiwezi kukombolewa na akaunti ambayo tayari imepata ofa ya karibu. Ishiriki na mtu mwingine.</string>
     <string name="go_back">Rudi nyuma</string>
     <string name="google">Google</string>
     <string name="google_auth_btn_text">Ingia ukitumia Google</string>
@@ -1015,6 +1018,7 @@
     <string name="no_solana_wallets_found">Hakuna pochi za Solana zilizopatikana</string>
     <string name="no_wallets_found_alert_content">Hakuna pochi za Solana zilizopatikana zimewekwa kwenye kifaa hiki. Tafadhali sakinisha pochi na ujaribu tena.</string>
     <string name="none">Hakuna</string>
+    <string name="notification_channel_trial_reminders">Vikumbusho vya jaribio la bila malipo</string>
     <string name="notifications_label">Arifa</string>
     <string name="of_total">kati ya %1$s</string>
     <string name="off">Imezimwa</string>
@@ -1054,6 +1058,9 @@
     <string name="pay_with_stripe">Jiunge na Stripe</string>
     <string name="payment_confirmation_delayed">Uthibitishaji unachukua muda mrefu kuliko ilivyotarajiwa. Mpango wako utasasishwa kiotomatiki mara utakapothibitishwa — hakuna haja ya kununua tena.</string>
     <string name="payment_confirmation_processing">Tunathibitisha malipo yako sasa. Mpango wako utasasishwa kiotomatiki — huhitaji kufanya chochote.</string>
+    <string name="payment_failed_pay_with_crypto">Lipa kwa sarafu za kidijitali</string>
+    <string name="payment_failed_retry">Jaribu kulipa tena</string>
+    <string name="payment_failed_trial_notice">Jaribio lako la bila malipo limeisha, lakini malipo ya kwanza hayakufanikiwa. Jaribu kulipa tena ili kuendelea na Pro.</string>
     <string name="payment_not_completed">Malipo yako hayakuweza kukamilishwa.</string>
     <string name="payment_past_due_notice">Malipo yako ya UR Pro hayakufanikiwa. Sasisha njia yako ya malipo ili kuendelea na Pro.</string>
     <string name="payment_past_due_update_payment">Sasisha njia ya malipo</string>
@@ -1365,6 +1372,8 @@
     <string name="settings_add_quick_tile_description">Unganisha na utenganishe kutoka kwenye paneli ya Mipangilio ya Haraka na skrini iliyofungwa.</string>
     <string name="settings_add_widgets">Ongeza wijeti kwenye Skrini ya Kwanza</string>
     <string name="settings_add_widgets_description">Kuunganisha haraka, salio la data, watoa huduma kwenye tufe na mikataba yako mikuu.</string>
+    <string name="settings_trial_reminder">Kikumbusho cha jaribio la bila malipo</string>
+    <string name="settings_trial_reminder_description">Niarifu siku 2 kabla ya jaribio langu la bila malipo kuisha</string>
     <string name="share">Shiriki</string>
     <string name="share_extenders">Shiriki vipanuzi</string>
     <string name="share_extenders_hint">Changanua msimbo huu kwa programu nyingine ya URnetwork ili kushiriki vipanuzi hivi.</string>
@@ -1565,6 +1574,14 @@
     <string name="transport_unavailable_system_constraints">Haupatikani kwa sababu ya vikwazo vya mfumo</string>
     <string name="transport_unused">haitumiki</string>
     <string name="transports">Usafirishaji</string>
+    <string name="trial_reminder_body">UR Pro itasasishwa siku hiyo. Unaweza kughairi wakati wowote kabla ya hapo.</string>
+    <string name="trial_reminder_body_monthly">Kisha UR Pro itasasishwa kwa %1$s kwa mwezi. Unaweza kughairi wakati wowote kabla ya hapo.</string>
+    <string name="trial_reminder_body_yearly">Kisha UR Pro itasasishwa kwa %1$s kwa mwaka. Unaweza kughairi wakati wowote kabla ya hapo.</string>
+    <string name="trial_reminder_title">Jaribio lako la bila malipo linaisha tarehe %1$s</string>
+    <string name="trial_status_no_renew">Jaribio la bila malipo linaisha tarehe %1$s. Mpango wako hautasasishwa, kwa hivyo hutatozwa chochote.</string>
+    <string name="trial_status_renews">Jaribio la bila malipo linaisha tarehe %1$s. Mpango wako utasasishwa siku hiyo.</string>
+    <string name="trial_status_then_monthly">Jaribio la bila malipo linaisha tarehe %1$s. Kisha %2$s kwa mwezi.</string>
+    <string name="trial_status_then_yearly">Jaribio la bila malipo linaisha tarehe %1$s. Kisha %2$s kwa mwaka.</string>
     <string name="try_again">Jaribu tena</string>
     <string name="try_guest_mode">Jaribu Hali ya Mgeni</string>
     <string name="unclaimed">Haijadaiwa</string>

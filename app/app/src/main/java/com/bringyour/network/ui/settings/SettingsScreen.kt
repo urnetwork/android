@@ -171,7 +171,10 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
  * @param earningsViewModel ViewModel managing earnings, rewards, and Seeker token holder status.
  * @param isPro True if the current account holds an active supporter subscription tier.
  * @param currentStore The store of the current subscription, null when there is none.
- * @param planNotices The lines under the plan row (the past-due notice, PaymentPastDueNotice).
+ * @param planNotices The lines under the plan row (the payment failed notice, PaymentPastDueNotice,
+ *   and the free trial's status, TrialStatusLine).
+ * @param trialReminderEnabled The "Trial reminder" switch (TrialReminders), on by default.
+ * @param setTrialReminderEnabled Turns the trial reminder on or off.
  * @param mockLocationViewModel ViewModel managing mock location simulation preferences and status.
  */
 @OptIn(ExperimentalMaterial3Api::class)
@@ -191,6 +194,8 @@ fun SettingsScreen(
     // server answers, never Free; retryPlan reads the balance again
     shownPlan: ShownPlan = if (isPro) ShownPlan.Pro else ShownPlan.Free,
     retryPlan: () -> Unit = {},
+    trialReminderEnabled: Boolean = true,
+    setTrialReminderEnabled: (Boolean) -> Unit = {},
     mockLocationViewModel: MockLocationViewModel = hiltViewModel(),
     logExportViewModel: LogExportViewModel = hiltViewModel(),
 ) {
@@ -368,6 +373,8 @@ fun SettingsScreen(
         notificationsAllowed = notificationsAllowed,
         requestAllowNotifications = settingsViewModel.triggerPermissionRequest,
         notificationsPermanentlyDenied = settingsViewModel.notificationsPermanentlyDenied,
+        trialReminderEnabled = trialReminderEnabled,
+        setTrialReminderEnabled = setTrialReminderEnabled,
         allowProductUpdates = settingsViewModel.allowProductUpdates,
         toggleAllowProductUpdates = settingsViewModel.toggleAllowProductUpdates,
         provideControlMode = settingsViewModel.provideControlMode,
@@ -671,6 +678,9 @@ private fun SettingsScreen(
     notificationsAllowed: Boolean,
     notificationsPermanentlyDenied: Boolean,
     requestAllowNotifications: () -> Unit,
+    // the "Trial reminder" switch (TrialReminders), on by default
+    trialReminderEnabled: Boolean = true,
+    setTrialReminderEnabled: (Boolean) -> Unit = {},
     allowProductUpdates: Boolean,
     toggleAllowProductUpdates: () -> Unit,
     provideControlMode: ProvideControlMode,
@@ -710,7 +720,7 @@ private fun SettingsScreen(
     provideIndicatorRingColor: Color? = null,
     stripePortalUrl: String?,
     currentStore: String? = null,
-    // the lines under the plan row (PaymentPastDueNotice)
+    // the lines under the plan row (PaymentPastDueNotice, TrialStatusLine)
     planNotices: @Composable () -> Unit = {},
     authMethods: List<String>,
     onRemoveAuthMethod: (String) -> Unit,
@@ -1489,6 +1499,40 @@ private fun SettingsScreen(
                 color = TextMuted
             )
 
+            Spacer(modifier = Modifier.height(12.dp))
+
+            // a local notification 2 days before a free trial ends
+            // (TrialReminders): on unless turned off here; without the
+            // notification permission above it is skipped quietly
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Column(modifier = Modifier.weight(1f)) {
+                    Text(
+                        stringResource(id = R.string.settings_trial_reminder),
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = Color.White
+                    )
+                    Text(
+                        stringResource(id = R.string.settings_trial_reminder_description),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = TextMuted
+                    )
+                }
+
+                Spacer(modifier = Modifier.width(16.dp))
+
+                URSwitch(
+                    checked = trialReminderEnabled,
+                    toggle = {
+                        setTrialReminderEnabled(!trialReminderEnabled)
+                    },
+                )
+            }
+
             Spacer(modifier = Modifier.height(32.dp))
 
             // product updates is an account email preference — it flips a flag
@@ -1716,7 +1760,8 @@ private fun SettingsScreen(
             // which account the plan is on (support inbox 6546)
             PlanAccountNameLine(name = planAccountName)
 
-            // a renewal whose payment did not go through, under the manage line
+            // a payment that did not go through, and the free trial's status,
+            // under the manage line
             planNotices()
 
             // the free plan's info icon makes its row 48 dp tall, 14 dp of it

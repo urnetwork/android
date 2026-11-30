@@ -5,21 +5,17 @@ import java.net.URLDecoder
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
-import org.junit.Assert.assertTrue
 import org.junit.Test
 
 /**
- * The past-due notice's rules (PastDueRenewal): it shows exactly while the
- * latest balance carries payment_past_due, with no time or store rule, and
- * "Update payment method" opens ur.io's Manage Subscription with the one-time
- * auth code as one query value (encoded as the Apple apps encode it,
- * manageSubscriptionOnWebURL), or without a code when none could be created,
- * never at a url the server sent. Plain values; no device, network or clock.
+ * The past-due notice's link (PastDueRenewal): "Update payment method" opens
+ * ur.io's Manage Subscription with the one-time auth code as one query value
+ * (encoded as the Apple apps encode it, manageSubscriptionOnWebURL), or
+ * without a code when none could be created, never at a url the server sent.
+ * When the notice shows is the sdk's (SubscriptionState.PaymentFailed). Plain
+ * values; no device, network or clock.
  */
 class PastDueRenewalTest {
-
-    // a balance's payment_past_due as the server sends it (the sdk's PaymentPastDue)
-    private data class WirePaymentPastDue(val store: String, val failTime: String, val updatePaymentUrl: String)
 
     // the query's items, decoded ("+" never appears encoded, see aCodeCannotChangeTheLink)
     private fun queryItems(uri: URI): List<Pair<String, String>> =
@@ -28,38 +24,6 @@ class PastDueRenewalTest {
             val value = item.substringAfter("=", "")
             URLDecoder.decode(name, "UTF-8") to URLDecoder.decode(value, "UTF-8")
         }
-
-    @Test
-    fun aBalanceThatCarriesPaymentPastDueShowsTheNotice() {
-        val pastDue = WirePaymentPastDue(
-            store = "stripe",
-            failTime = "2026-10-26T15:56:00Z",
-            updatePaymentUrl = "https://ur.io/app/subscription",
-        )
-        assertTrue(PastDueRenewal.noticeShows(pastDue))
-    }
-
-    @Test
-    fun theNoticeShowsWhateverTheFailureTimeOrStore() {
-        // no time rule and no store rule: shown for as long as the server sends the field
-        val cases = listOf(
-            WirePaymentPastDue(store = "stripe", failTime = "2020-01-01T00:00:00Z", updatePaymentUrl = "https://ur.io/app/subscription"),
-            WirePaymentPastDue(store = "stripe", failTime = "2099-12-31T23:59:59Z", updatePaymentUrl = "https://ur.io/app/subscription"),
-            WirePaymentPastDue(store = "stripe", failTime = "not a time", updatePaymentUrl = ""),
-            WirePaymentPastDue(store = "", failTime = "", updatePaymentUrl = ""),
-            WirePaymentPastDue(store = "play", failTime = "2026-10-26T15:56:00Z", updatePaymentUrl = ""),
-        )
-        for (pastDue in cases) {
-            assertTrue("$pastDue", PastDueRenewal.noticeShows(pastDue))
-        }
-    }
-
-    @Test
-    fun aBalanceWithoutPaymentPastDueHidesTheNotice() {
-        // no failing renewal, an older server's balance that has no such field,
-        // and no balance yet all read as null (the sdk drops an absent field)
-        assertFalse(PastDueRenewal.noticeShows(null))
-    }
 
     @Test
     fun theLinkOpensManageSubscriptionWithTheCode() {

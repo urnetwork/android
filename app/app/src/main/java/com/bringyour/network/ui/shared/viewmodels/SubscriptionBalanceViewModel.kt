@@ -18,23 +18,37 @@ import com.bringyour.network.ForegroundPollingResume
 import com.bringyour.network.ForegroundPollingSession
 import com.bringyour.network.JwtManager
 import com.bringyour.network.ui.account.GuestAccount
+import com.bringyour.network.ui.upgrade.CRYPTO_PAY_SUPPORTED
 import com.bringyour.network.ui.upgrade.PastDueRenewal
+import com.bringyour.network.ui.upgrade.PaymentFailedSnapshot
 import com.bringyour.network.ui.upgrade.StripePurchaseRefusal
 import com.bringyour.network.ui.upgrade.StripePurchaseReport
+import com.bringyour.network.ui.upgrade.TrialReminderPlanSnapshot
+import com.bringyour.network.ui.upgrade.TrialReminderSnapshot
+import com.bringyour.network.ui.upgrade.TrialReminders
+import com.bringyour.network.ui.upgrade.TrialStatusSnapshot
 import com.bringyour.network.ui.upgrade.planStore
 import com.bringyour.network.TAG
 import com.bringyour.sdk.AuthCodeCreateArgs
+import com.bringyour.sdk.DeviceLocal
 import com.bringyour.sdk.ExperimentAssignmentList
 import com.bringyour.sdk.OnboardingOffer
 import com.bringyour.sdk.OnboardingOfferIssueArgs
+import com.bringyour.sdk.PaymentFailedNotice
 import com.bringyour.sdk.WinbackOffer
 import com.bringyour.sdk.PriceTier
 import com.bringyour.sdk.Sdk
 import com.bringyour.sdk.Api
 import com.bringyour.sdk.PurchaseConfirmationListener
+import com.bringyour.sdk.Sub
 import com.bringyour.sdk.SubscriptionBalanceCallback
 import com.bringyour.sdk.SubscriptionBalanceResult
+import com.bringyour.sdk.SubscriptionStateListener
+import com.bringyour.sdk.SubscriptionStateTracker
+import com.bringyour.sdk.TrialReminderPlan
+import com.bringyour.sdk.TrialStatus
 import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -42,7 +56,6 @@ import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.combine
-import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
@@ -54,6 +67,8 @@ class SubscriptionBalanceViewModel @Inject constructor(
     private val deviceManager: DeviceManager,
     jwtManager: JwtManager,
     @dagger.hilt.android.qualifiers.ApplicationContext private val appContext: android.content.Context,
+    // the trial reminder's switch and notification (TrialReminders)
+    private val trialReminders: TrialReminders,
 ): ViewModel(), DefaultLifecycleObserver {
 
     // the store the plan rows describe (planStore): the current subscription's,
@@ -94,14 +109,133 @@ class SubscriptionBalanceViewModel @Inject constructor(
     private val _balanceAnswer = MutableStateFlow<BalanceAnswer?>(null)
     val balanceAnswer: StateFlow<BalanceAnswer?> = _balanceAnswer.asStateFlow()
 
-    /**
-     * Whether the past-due notice shows (PastDueRenewal): exactly while the
-     * latest balance answer carries payment_past_due, a renewal the store is
-     * still retrying. Absent from an older server, which hides it.
+    // the device the last balance answer was read from
+    private var balanceAnswerDevice: DeviceLocal? = null
+
+    // ----- the subscription state (owner 2026-11-30)
+
+    /*
+     * The payment failed notice and the free trial's status the plan areas
+     * show, and the trial reminder: the sdk's SubscriptionStateTracker, one per
+     * signed-in device. It is made for the device signed in and closed when
+     * that device goes (a sign-out, or another device). Every balance the app
+     * reads from the device goes to it: this view model's, and the ones
+     * MainApplication reads elsewhere (addBalanceReadListener). It reads the
+     * trial's details itself when due. Its changes come back on any thread and
+     * are handled on the main thread, where every field below is read and
+     * written.
+     *
+     * The reminder's plan is applied when the tracker is made, on every change,
+     * when the switch changes and when the app resumes. Until the trial is
+     * known (SubscriptionState.TrialKnown: the details are read, or the balance
+     * shows no plan) the plan leaves the reminder as it is, so one applied at
+     * launch never cancels a reminder the details have yet to confirm.
      */
-    val isPaymentPastDue: StateFlow<Boolean> = _balanceAnswer
-        .map { answer -> PastDueRenewal.noticeShows(answer?.result?.paymentPastDue) }
-        .stateIn(viewModelScope, SharingStarted.Eagerly, false)
+    private var stateTracker: SubscriptionStateTracker? = null
+    private var stateTrackerDevice: DeviceLocal? = null
+    private var stateTrackerSub: Sub? = null
+
+    private var removeDeviceChangeListener: (() -> Unit)? = null
+    private var removeBalanceReadListener: (() -> Unit)? = null
+
+    private val _paymentFailed = MutableStateFlow<PaymentFailedSnapshot?>(null)
+
+    /** The payment failed notice (PaymentPastDueNotice), null for none: the sdk's SubscriptionState.PaymentFailed. */
+    val paymentFailed: StateFlow<PaymentFailedSnapshot?> = _paymentFailed.asStateFlow()
+
+    private val _trialStatus = MutableStateFlow<TrialStatusSnapshot?>(null)
+
+    /** The free trial's status line (TrialStatusLine), null for none: the sdk's SubscriptionState.Trial. */
+    val trialStatus: StateFlow<TrialStatusSnapshot?> = _trialStatus.asStateFlow()
+
+    /** The Settings switch "Trial reminder", on by default. */
+    val trialReminderEnabled: StateFlow<Boolean>
+        get() = trialReminders.enabled
+
+    /** The Settings switch changed: stored, and the reminder planned again at once. */
+    fun setTrialReminderEnabled(enabled: Boolean) {
+        trialReminders.setEnabled(enabled)
+        applyTrialReminderPlan()
+    }
+
+    /** A screen that shows the plan opened (Account, Settings): the trial's details are read again. */
+    fun refreshSubscriptionState() {
+        stateTracker?.refresh()
+    }
+
+    /**
+     * Follows the signed-in device: closes the tracker of the one before and
+     * makes one for [device], fed the balance read from it so far, or a balance
+     * read now, and applies the reminder's plan (the app's launch). A device
+     * that is no longer the signed-in one (a newer change is on its way) is
+     * passed over. Main thread.
+     */
+    private fun setStateTrackerDevice(device: DeviceLocal?) {
+        if (device !== deviceManager.device || device === stateTrackerDevice) {
+            return
+        }
+        closeStateTracker()
+        val api = device?.api ?: return
+        val tracker = Sdk.newSubscriptionStateTracker(api, CRYPTO_PAY_SUPPORTED)
+        stateTracker = tracker
+        stateTrackerDevice = device
+        stateTrackerSub = tracker.addSubscriptionStateListener(SubscriptionStateListener {
+            // on the thread of the call that changed it, or a Go thread:
+            // always handled later, on the main thread
+            viewModelScope.launch(Dispatchers.Main) {
+                if (stateTracker === tracker) {
+                    subscriptionStateChanged(tracker)
+                }
+            }
+        })
+        val answer = _balanceAnswer.value
+        if (answer != null && balanceAnswerDevice === device) {
+            tracker.updateBalance(answer.result)
+        } else {
+            fetchSubscriptionBalance()
+        }
+        applyTrialReminderPlan()
+    }
+
+    private fun closeStateTracker() {
+        stateTrackerSub?.close()
+        stateTrackerSub = null
+        stateTracker?.close()
+        stateTracker = null
+        stateTrackerDevice = null
+        _paymentFailed.value = null
+        _trialStatus.value = null
+    }
+
+    /** A balance read from [device]: to its tracker, when it is the one signed in. Main thread. */
+    private fun updateStateTrackerBalance(device: DeviceLocal?, balance: SubscriptionBalanceResult) {
+        if (device != null && device === stateTrackerDevice) {
+            stateTracker?.updateBalance(balance)
+        }
+    }
+
+    /** The tracker's state changed: the plan areas follow it, and the reminder is planned again. Main thread. */
+    private fun subscriptionStateChanged(tracker: SubscriptionStateTracker) {
+        val state = tracker.state
+        _paymentFailed.value = state?.paymentFailed?.let { paymentFailedSnapshot(it) }
+        _trialStatus.value = state?.trial?.let { trialStatusSnapshot(it) }
+        applyTrialReminderPlan()
+    }
+
+    /**
+     * Applies the sdk's reminder plan for the switch and the reminder scheduled
+     * last (TrialReminders). A tracker whose device has gone plans nothing:
+     * the sign-out withdraws the reminder (TrialReminders.signedOut). Main
+     * thread.
+     */
+    private fun applyTrialReminderPlan() {
+        val tracker = stateTracker ?: return
+        if (stateTrackerDevice !== deviceManager.device) {
+            return
+        }
+        val plan = tracker.trialReminderPlan(trialReminders.enabled.value, trialReminders.scheduledReminderId) ?: return
+        trialReminders.apply(trialReminderPlanSnapshot(plan))
+    }
 
     private val _isOpeningUpdatePayment = MutableStateFlow(false)
 
@@ -345,9 +479,10 @@ class SubscriptionBalanceViewModel @Inject constructor(
 
     /**
      * A card purchase the server refused when it was reported: a yearly trial whose
-     * card failed its CVC check gets no Pro, and the card was detached, so nothing
-     * is charged. MainNavHost shows it with Try again, which opens Get Pro, where the
-     * plan button asks for a new payment sheet. Null when there is none to show.
+     * card failed its CVC check, or whose bank declined the card check (owner
+     * 2026-11-30), gets no Pro, and the card was detached, so nothing is charged.
+     * MainNavHost shows it with Try again, which opens Get Pro, where the plan
+     * button asks for a new payment sheet. Null when there is none to show.
      */
     var purchaseRefusal by mutableStateOf<StripePurchaseRefusal?>(null)
         private set
@@ -575,7 +710,9 @@ class SubscriptionBalanceViewModel @Inject constructor(
              *
              * So bail out cleanly instead of wedging: the caller polls again shortly.
              */
-            val api = deviceManager.device?.api
+            // the device read from: its answer goes to that device's subscription state alone
+            val device = deviceManager.device
+            val api = device?.api
             if (api == null) {
                 _isLoading.value = false
                 isRefreshingSubscriptionBalance = false
@@ -660,6 +797,11 @@ class SubscriptionBalanceViewModel @Inject constructor(
                             _winbackOffer.value = result.winbackOffer
                             result.experiments?.let { _experiments.value = it }
                             _balanceAnswer.value = BalanceAnswer(result)
+                            balanceAnswerDevice = device
+
+                            // every balance read goes to the subscription state of the
+                            // device it was read from (SubscriptionStateTracker.UpdateBalance)
+                            updateStateTrackerBalance(device, result)
 
                             _availableBalanceByteCount.value = result.balanceByteCount
                             pendingBalanceByteCount = result.openTransferByteCount
@@ -889,11 +1031,27 @@ class SubscriptionBalanceViewModel @Inject constructor(
         val foreground = processLifecycle.currentState.isAtLeast(Lifecycle.State.STARTED)
         foregroundWork.setForeground(foreground)
         purchaseConfirmation.setForeground(foreground)
+        // the subscription state follows the signed-in device; the device
+        // changes on any thread and is followed on the main thread
+        removeDeviceChangeListener = deviceManager.addDeviceChangeListener { next ->
+            viewModelScope.launch(Dispatchers.Main) { setStateTrackerDevice(next) }
+        }
+        // and takes the balances the app reads outside this view model: the
+        // start connect read and the widgets' (on the main thread)
+        removeBalanceReadListener = (appContext.applicationContext as? com.bringyour.network.MainApplication)
+            ?.addBalanceReadListener { device, balance -> updateStateTrackerBalance(device, balance) }
     }
 
     override fun onStart(owner: LifecycleOwner) {
         foregroundWork.setForeground(true)
         purchaseConfirmation.setForeground(true)
+    }
+
+    override fun onResume(owner: LifecycleOwner) {
+        // back in front, or back from the permission prompt: notifications may
+        // have been allowed meanwhile, and a reminder they held back is
+        // scheduled now
+        applyTrialReminderPlan()
     }
 
     override fun onStop(owner: LifecycleOwner) {
@@ -903,6 +1061,11 @@ class SubscriptionBalanceViewModel @Inject constructor(
 
     override fun onCleared() {
         processLifecycle.removeObserver(this)
+        removeDeviceChangeListener?.invoke()
+        removeDeviceChangeListener = null
+        removeBalanceReadListener?.invoke()
+        removeBalanceReadListener = null
+        closeStateTracker()
         purchaseConfirmation.close()
         foregroundWork.close()
         stopPolling()
@@ -918,6 +1081,39 @@ class SubscriptionBalanceViewModel @Inject constructor(
  * of the result says.
  */
 class BalanceAnswer(val result: SubscriptionBalanceResult)
+
+/** The sdk's payment failed notice as plain values. */
+private fun paymentFailedSnapshot(notice: PaymentFailedNotice): PaymentFailedSnapshot = PaymentFailedSnapshot(
+    messageKey = notice.messageKey ?: "",
+    retryUrl = notice.retryUrl ?: "",
+    cryptoOffered = notice.cryptoOffered,
+)
+
+/** The sdk's trial status as plain values. */
+private fun trialStatusSnapshot(trial: TrialStatus): TrialStatusSnapshot = TrialStatusSnapshot(
+    endTimeMillis = trial.endTimeMillis,
+    hasPrice = trial.hasPrice,
+    priceAmountMicros = trial.priceAmountMicros,
+    priceCurrency = trial.priceCurrency ?: "",
+    messageKey = trial.messageKey ?: "",
+)
+
+/** The sdk's reminder plan as plain values; a reminder without its trial has nothing to say, so none. */
+private fun trialReminderPlanSnapshot(plan: TrialReminderPlan): TrialReminderPlanSnapshot = TrialReminderPlanSnapshot(
+    action = plan.action ?: "",
+    reminder = plan.reminder?.let { reminder ->
+        reminder.trial?.let { trial ->
+            TrialReminderSnapshot(
+                id = reminder.id ?: "",
+                fireTimeMillis = reminder.fireTimeMillis,
+                trial = trialStatusSnapshot(trial),
+                titleKey = reminder.titleKey ?: "",
+                bodyKey = reminder.bodyKey ?: "",
+            )
+        }
+    },
+    cancelId = plan.cancelId ?: "",
+)
 
 /** PurchaseConfirmation.Source over the SDK's SubscriptionBalanceViewController. */
 private class SdkPurchaseConfirmationSource(

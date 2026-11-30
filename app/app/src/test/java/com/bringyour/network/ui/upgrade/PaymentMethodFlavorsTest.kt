@@ -24,8 +24,10 @@ class PaymentMethodFlavorsTest {
         "rememberPlanMethodSlot",
         "AccountPaymentNotices",
         "SubscriptionManageLine",
-        // the past-due notice's Update payment method (PastDueRenewal): none on Play
+        // the payment failed notice's actions (PaymentPastDueNotice): none on Play
         "rememberUpdatePaymentAction",
+        "rememberRetryPaymentAction",
+        "rememberPayWithCryptoAction",
     )
 
     // what only the crypto source set may name: its copy, its sdk calls and its own types

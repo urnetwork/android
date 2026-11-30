@@ -229,6 +229,7 @@
     <string name="checking_payment">正在检查付款</string>
     <string name="checking_solana_transactions">正在检查 Solana 交易</string>
     <string name="checking_wallet_address">正在检查地址…</string>
+    <string name="checkout_error_card_declined">您的银行卡在我们向您的银行验证时被拒绝，因此免费试用未开始。请换一张卡。</string>
     <string name="checkout_error_incorrect_cvc">您的银行卡安全码（CVC）不匹配。请检查卡片信息后重试。</string>
     <string name="choose_file">选择文件</string>
     <string name="choose_image_file">选择图片文件</string>
@@ -762,6 +763,8 @@
     <string name="gift_does_not_renew">获赠，不会自动续订。</string>
     <string name="gift_pro_redeemed">您已获得一年 Pro。</string>
     <string name="gift_pro_redeemed_queued">您获赠的一年 Pro 将在当前 Pro 期限结束后，于 %1$s 开始。</string>
+    <string name="gift_redeem_error_own_gift">此礼物无法由购买它的账户兑换。请分享给其他人。</string>
+    <string name="gift_redeem_error_welcome_offer">已获得过欢迎优惠的账户无法兑换此折扣礼物。请分享给其他人。</string>
     <string name="go_back">返回</string>
     <string name="google">Google</string>
     <string name="google_auth_btn_text">使用 Google 登录</string>
@@ -1015,6 +1018,7 @@
     <string name="no_solana_wallets_found">未找到 Solana 钱包</string>
     <string name="no_wallets_found_alert_content">在此设备上未找到已安装的 Solana 钱包。请安装一个钱包，然后重试。</string>
     <string name="none">无</string>
+    <string name="notification_channel_trial_reminders">试用提醒</string>
     <string name="notifications_label">通知</string>
     <string name="of_total">/ %1$s</string>
     <string name="off">关</string>
@@ -1054,6 +1058,9 @@
     <string name="pay_with_stripe">使用 Stripe 加入</string>
     <string name="payment_confirmation_delayed">确认时间比预期要长。确认后，您的方案会自动更新，无需再次购买。</string>
     <string name="payment_confirmation_processing">我们正在确认您的付款。您的方案会自动更新，您无需进行任何操作。</string>
+    <string name="payment_failed_pay_with_crypto">使用加密货币支付</string>
+    <string name="payment_failed_retry">重试付款</string>
+    <string name="payment_failed_trial_notice">您的免费试用已结束，但首次付款未成功。请重试付款以保留 Pro。</string>
     <string name="payment_not_completed">无法完成您的付款。</string>
     <string name="payment_past_due_notice">您的 UR Pro 付款未成功。请更新支付方式以保留 Pro。</string>
     <string name="payment_past_due_update_payment">更新支付方式</string>
@@ -1365,6 +1372,8 @@
     <string name="settings_add_quick_tile_description">从快捷设置面板和锁定屏幕连接或断开连接。</string>
     <string name="settings_add_widgets">添加主屏幕小组件</string>
     <string name="settings_add_widgets_description">快速连接、流量余额、地球上的提供商以及您的主要合约。</string>
+    <string name="settings_trial_reminder">试用提醒</string>
+    <string name="settings_trial_reminder_description">在免费试用结束前 2 天通知我</string>
     <string name="share">分享</string>
     <string name="share_extenders">分享扩展器</string>
     <string name="share_extenders_hint">使用另一个 URnetwork 应用扫描此代码，即可分享这些扩展器。</string>
@@ -1565,6 +1574,14 @@
     <string name="transport_unavailable_system_constraints">因系统限制不可用</string>
     <string name="transport_unused">未使用</string>
     <string name="transports">传输方式</string>
+    <string name="trial_reminder_body">届时 UR Pro 将续订。在此之前，您可以随时取消。</string>
+    <string name="trial_reminder_body_monthly">届时 UR Pro 将以每月 %1$s 的价格续订。在此之前，您可以随时取消。</string>
+    <string name="trial_reminder_body_yearly">届时 UR Pro 将以每年 %1$s 的价格续订。在此之前，您可以随时取消。</string>
+    <string name="trial_reminder_title">您的免费试用将于 %1$s 结束</string>
+    <string name="trial_status_no_renew">免费试用将于 %1$s 结束。不会自动续订，因此不会向您收费。</string>
+    <string name="trial_status_renews">免费试用将于 %1$s 结束。届时将自动续订。</string>
+    <string name="trial_status_then_monthly">免费试用将于 %1$s 结束。之后每月 %2$s。</string>
+    <string name="trial_status_then_yearly">免费试用将于 %1$s 结束。之后每年 %2$s。</string>
     <string name="try_again">重试</string>
     <string name="try_guest_mode">尝试访客模式</string>
     <string name="unclaimed">未领取</string>

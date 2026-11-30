@@ -46,6 +46,8 @@ class QuickConnectActivity : Activity() {
         const val ROUTE_UPGRADE = "upgrade"
         /** The payout key's reminder, tapped: Earnings with its Key screen (BittensorKeyReminderNotice). */
         const val ROUTE_EARNINGS_KEY = "earnings_key"
+        /** The trial reminder, tapped: Settings, where the plan row shows the trial (TrialReminderNotice). */
+        const val ROUTE_SUBSCRIPTION = "subscription"
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {

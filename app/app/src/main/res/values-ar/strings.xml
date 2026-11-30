@@ -229,6 +229,7 @@
     <string name="checking_payment">جارٍ التحقق من الدفع</string>
     <string name="checking_solana_transactions">جارٍ التحقق من معاملات Solana</string>
     <string name="checking_wallet_address">جارٍ التحقق من العنوان…</string>
+    <string name="checkout_error_card_declined">تم رفض بطاقتك عندما تحققنا منها لدى البنك الذي تتعامل معه، لذا لم تبدأ التجربة المجانية. جرّب بطاقة أخرى.</string>
     <string name="checkout_error_incorrect_cvc">رمز الأمان لبطاقتك (CVC) غير مطابق. تحقق من بيانات البطاقة وحاول مرة أخرى.</string>
     <string name="choose_file">اختيار ملف</string>
     <string name="choose_image_file">اختيار ملف صورة</string>
@@ -762,6 +763,8 @@
     <string name="gift_does_not_renew">هدية. لا تتجدد.</string>
     <string name="gift_pro_redeemed">أصبح لديك عام من Pro.</string>
     <string name="gift_pro_redeemed_queued">يبدأ عام Pro الذي حصلت عليه هديةً في %1$s، بعد انتهاء فترة Pro الحالية.</string>
+    <string name="gift_redeem_error_own_gift">لا يمكن استرداد هذه الهدية بالحساب الذي اشتراها. شاركها مع شخص آخر.</string>
+    <string name="gift_redeem_error_welcome_offer">لا يمكن استرداد هذه الهدية المخفّضة بحساب حصل بالفعل على عرض الترحيب. شاركها مع شخص آخر.</string>
     <string name="go_back">رجوع</string>
     <string name="google">Google</string>
     <string name="google_auth_btn_text">تسجيل الدخول باستخدام Google</string>
@@ -1015,6 +1018,7 @@
     <string name="no_solana_wallets_found">لم يتم العثور على محافظ Solana</string>
     <string name="no_wallets_found_alert_content">لم يتم العثور على أي محافظ Solana مثبتة على هذا الجهاز. يرجى تثبيت محفظة والمحاولة مرة أخرى.</string>
     <string name="none">لا يوجد</string>
+    <string name="notification_channel_trial_reminders">تذكيرات التجربة المجانية</string>
     <string name="notifications_label">الإشعارات</string>
     <string name="of_total">من %1$s</string>
     <string name="off">إيقاف</string>
@@ -1054,6 +1058,9 @@
     <string name="pay_with_stripe">انضم باستخدام Stripe</string>
     <string name="payment_confirmation_delayed">يستغرق التأكيد وقتًا أطول من المتوقع. سيتم تحديث خطتك تلقائيًا بمجرد تأكيد الدفع — لا داعي للشراء مرة أخرى.</string>
     <string name="payment_confirmation_processing">نحن نؤكد دفعتك الآن. سيتم تحديث خطتك تلقائيًا — لا تحتاج إلى فعل أي شيء.</string>
+    <string name="payment_failed_pay_with_crypto">الدفع بالعملات المشفّرة</string>
+    <string name="payment_failed_retry">إعادة محاولة الدفع</string>
+    <string name="payment_failed_trial_notice">انتهت تجربتك المجانية، لكن الدفعة الأولى لم تنجح. أعد محاولة الدفع للاحتفاظ بـ Pro.</string>
     <string name="payment_not_completed">تعذّر إتمام دفعتك.</string>
     <string name="payment_past_due_notice">لم تنجح عملية الدفع لاشتراك UR Pro. حدّث طريقة الدفع للاحتفاظ بـ Pro.</string>
     <string name="payment_past_due_update_payment">تحديث طريقة الدفع</string>
@@ -1365,6 +1372,8 @@
     <string name="settings_add_quick_tile_description">اتصل واقطع الاتصال من لوحة الإعدادات السريعة وشاشة القفل.</string>
     <string name="settings_add_widgets">إضافة أدوات إلى الشاشة الرئيسية</string>
     <string name="settings_add_widgets_description">الاتصال السريع، ورصيد البيانات، والمزودون على الكرة الأرضية، وأهم عقودك.</string>
+    <string name="settings_trial_reminder">تذكير التجربة المجانية</string>
+    <string name="settings_trial_reminder_description">نبّهني قبل يومين من انتهاء تجربتي المجانية</string>
     <string name="share">شارك</string>
     <string name="share_extenders">مشاركة الموسّعات</string>
     <string name="share_extenders_hint">امسح هذا الرمز باستخدام تطبيق URnetwork آخر لمشاركة هذه الموسّعات.</string>
@@ -1565,6 +1574,14 @@
     <string name="transport_unavailable_system_constraints">غير متاح بسبب قيود النظام</string>
     <string name="transport_unused">غير مستخدمة</string>
     <string name="transports">بروتوكولات النقل</string>
+    <string name="trial_reminder_body">يتجدد UR Pro في ذلك اليوم. يمكنك الإلغاء في أي وقت قبل ذلك.</string>
+    <string name="trial_reminder_body_monthly">بعد ذلك يتجدد UR Pro بسعر %1$s شهريًا. يمكنك الإلغاء في أي وقت قبل ذلك.</string>
+    <string name="trial_reminder_body_yearly">بعد ذلك يتجدد UR Pro بسعر %1$s سنويًا. يمكنك الإلغاء في أي وقت قبل ذلك.</string>
+    <string name="trial_reminder_title">تنتهي تجربتك المجانية في %1$s</string>
+    <string name="trial_status_no_renew">تنتهي التجربة المجانية في %1$s. لن تتجدد خطتك، لذا لن يتم تحصيل أي رسوم منك.</string>
+    <string name="trial_status_renews">تنتهي التجربة المجانية في %1$s. تتجدد خطتك في ذلك اليوم.</string>
+    <string name="trial_status_then_monthly">تنتهي التجربة المجانية في %1$s. بعد ذلك %2$s شهريًا.</string>
+    <string name="trial_status_then_yearly">تنتهي التجربة المجانية في %1$s. بعد ذلك %2$s سنويًا.</string>
     <string name="try_again">حاول مرة أخرى</string>
     <string name="try_guest_mode">جرب وضع الضيف</string>
     <string name="unclaimed">غير مُطالَب به</string>

@@ -23,9 +23,9 @@ import com.bringyour.sdk.VerifyStripeCheckoutCallback
  * still decides what the screens show. A credited answer also runs [onCredited] on
  * the main thread, so a credit that lands after the confirmation gave up shows
  * without waiting for the next background poll. A refused answer runs [onRefused]
- * on the main thread ([outcome]): a yearly trial whose card failed its CVC check
- * gets no Pro, and the balance never says so, so the app ends the confirmation
- * itself and shows why. Nothing is sent without an api or an id (a server that
+ * on the main thread ([outcome]): a yearly trial whose card failed its CVC check,
+ * or whose bank declined the card check, gets no Pro, and the balance never says
+ * so, so the app ends the confirmation itself and shows why. Nothing is sent without an api or an id (a server that
  * answers no subscription id): Stripe's webhook and the server's reconcile credit
  * those, as before.
  */
@@ -87,7 +87,8 @@ object StripePurchaseReport {
 /**
  * A card purchase the server refused when it was reported: its code (one of the
  * server's PurchaseErrorCode* values, [CheckoutRefusal.INCORRECT_CVC] for a yearly
- * trial whose card failed its CVC check, empty from a refusal without one) and its
+ * trial whose card failed its CVC check, [CheckoutRefusal.CARD_DECLINED] for one
+ * whose bank declined the card check, empty from a refusal without one) and its
  * English words, which a code this app has no line for reads
  * ([CheckoutRefusal.refusedMessage]).
  */

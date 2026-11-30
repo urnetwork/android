@@ -2,6 +2,7 @@ package com.bringyour.network.ui.upgrade
 
 import androidx.annotation.StringRes
 import com.bringyour.network.R
+import com.bringyour.sdk.Sdk
 
 /**
  * Why the server did not prepare an inline Stripe purchase
@@ -43,10 +44,14 @@ object CheckoutRefusal {
     const val INVALID_REQUEST = "invalid_request"
     const val START_FAILED = "start_failed"
 
-    // the refusal of a card purchase's report (StripePurchaseReport): a yearly
-    // trial whose card failed its CVC check gets no Pro, and the card is
-    // detached, so it is never charged
+    // the refusals of a card purchase's report (StripePurchaseReport): a yearly
+    // trial whose card failed its CVC check, or whose bank declined the card
+    // check (a temporary authorization, released at once; owner 2026-11-30),
+    // gets no Pro, and the card is detached, so it is never charged
     const val INCORRECT_CVC = "incorrect_cvc"
+    // the sdk's constant, which the compiler inlines, so the unit tests run
+    // without the native sdk
+    const val CARD_DECLINED = Sdk.PurchaseErrorCodeCardDeclined
 
     /**
      * The translated line for a refusal code, or null when the screen's own
@@ -57,6 +62,7 @@ object CheckoutRefusal {
         ALREADY_SUBSCRIBED -> R.string.site_payment_error_already_subscribed
         PLAN_UNAVAILABLE -> R.string.site_payment_error_plan_unavailable
         INCORRECT_CVC -> R.string.checkout_error_incorrect_cvc
+        CARD_DECLINED -> R.string.checkout_error_card_declined
         else -> null
     }
 

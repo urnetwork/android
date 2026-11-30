@@ -229,6 +229,7 @@
     <string name="checking_payment">Zahlung wird überprüft</string>
     <string name="checking_solana_transactions">Überprüfung von Solana-Transaktionen</string>
     <string name="checking_wallet_address">Adresse wird geprüft…</string>
+    <string name="checkout_error_card_declined">Deine Karte wurde abgelehnt, als wir sie bei deiner Bank geprüft haben, daher hat die kostenlose Testphase nicht begonnen. Versuche es mit einer anderen Karte.</string>
     <string name="checkout_error_incorrect_cvc">Der Sicherheitscode (CVC) deiner Karte stimmt nicht. Prüfe die Kartendaten und versuche es erneut.</string>
     <string name="choose_file">Datei auswählen</string>
     <string name="choose_image_file">Bilddatei auswählen</string>
@@ -762,6 +763,8 @@
     <string name="gift_does_not_renew">Ein Geschenk. Verlängert sich nicht.</string>
     <string name="gift_pro_redeemed">Ein Jahr Pro gehört dir.</string>
     <string name="gift_pro_redeemed_queued">Dein geschenktes Pro-Jahr beginnt am %1$s, nach Ablauf deines aktuellen Pro-Zeitraums.</string>
+    <string name="gift_redeem_error_own_gift">Dieses Geschenk kann nicht mit dem Konto eingelöst werden, mit dem es gekauft wurde. Gib es an jemand anderen weiter.</string>
+    <string name="gift_redeem_error_welcome_offer">Dieses vergünstigte Geschenk kann nicht mit einem Konto eingelöst werden, das das Willkommensangebot bereits erhalten hat. Gib es an jemand anderen weiter.</string>
     <string name="go_back">Zurück</string>
     <string name="google">Google</string>
     <string name="google_auth_btn_text">Mit Google anmelden</string>
@@ -1015,6 +1018,7 @@
     <string name="no_solana_wallets_found">Keine Solana Wallets gefunden</string>
     <string name="no_wallets_found_alert_content">Es wurden keine Solana Wallets auf diesem Gerät gefunden. Bitte installiere eine Wallet und versuche es erneut.</string>
     <string name="none">Keine</string>
+    <string name="notification_channel_trial_reminders">Erinnerungen an die Testphase</string>
     <string name="notifications_label">Benachrichtigungen</string>
     <string name="of_total">von %1$s</string>
     <string name="off">Aus</string>
@@ -1054,6 +1058,9 @@
     <string name="pay_with_stripe">Mit Stripe beitreten</string>
     <string name="payment_confirmation_delayed">Die Bestätigung dauert länger als erwartet. Dein Plan wird automatisch aktualisiert, sobald die Zahlung bestätigt ist — du musst nicht noch einmal kaufen.</string>
     <string name="payment_confirmation_processing">Wir bestätigen gerade deine Zahlung. Dein Plan wird automatisch aktualisiert — du musst nichts tun.</string>
+    <string name="payment_failed_pay_with_crypto">Mit Krypto bezahlen</string>
+    <string name="payment_failed_retry">Zahlung wiederholen</string>
+    <string name="payment_failed_trial_notice">Deine kostenlose Testphase ist abgelaufen, aber die erste Zahlung ist fehlgeschlagen. Wiederhole die Zahlung, um Pro zu behalten.</string>
     <string name="payment_not_completed">Deine Zahlung konnte nicht abgeschlossen werden.</string>
     <string name="payment_past_due_notice">Deine Zahlung für UR Pro ist fehlgeschlagen. Aktualisiere deine Zahlungsmethode, um Pro zu behalten.</string>
     <string name="payment_past_due_update_payment">Zahlungsmethode aktualisieren</string>
@@ -1365,6 +1372,8 @@
     <string name="settings_add_quick_tile_description">Verbinde und trenne dich über die Schnelleinstellungen und den Sperrbildschirm.</string>
     <string name="settings_add_widgets">Startbildschirm-Widgets hinzufügen</string>
     <string name="settings_add_widgets_description">Schnellverbindung, Datenguthaben, Anbieter auf dem Globus und deine wichtigsten Verträge.</string>
+    <string name="settings_trial_reminder">Erinnerung an die Testphase</string>
+    <string name="settings_trial_reminder_description">Mich 2 Tage vor Ende meiner kostenlosen Testphase benachrichtigen</string>
     <string name="share">Teile</string>
     <string name="share_extenders">Extender teilen</string>
     <string name="share_extenders_hint">Scanne diesen Code mit einer anderen URnetwork-App, um diese Extender zu teilen.</string>
@@ -1565,6 +1574,14 @@
     <string name="transport_unavailable_system_constraints">Aufgrund von Systembeschränkungen nicht verfügbar</string>
     <string name="transport_unused">ungenutzt</string>
     <string name="transports">Transporte</string>
+    <string name="trial_reminder_body">Dann verlängert sich UR Pro. Bis dahin kannst du jederzeit kündigen.</string>
+    <string name="trial_reminder_body_monthly">Danach verlängert sich UR Pro für %1$s pro Monat. Bis dahin kannst du jederzeit kündigen.</string>
+    <string name="trial_reminder_body_yearly">Danach verlängert sich UR Pro für %1$s pro Jahr. Bis dahin kannst du jederzeit kündigen.</string>
+    <string name="trial_reminder_title">Deine kostenlose Testphase endet am %1$s</string>
+    <string name="trial_status_no_renew">Die kostenlose Testphase endet am %1$s. Dein Plan verlängert sich nicht, daher wird dir nichts berechnet.</string>
+    <string name="trial_status_renews">Die kostenlose Testphase endet am %1$s. Dann verlängert sich dein Plan.</string>
+    <string name="trial_status_then_monthly">Die kostenlose Testphase endet am %1$s. Danach %2$s pro Monat.</string>
+    <string name="trial_status_then_yearly">Die kostenlose Testphase endet am %1$s. Danach %2$s pro Jahr.</string>
     <string name="try_again">Erneut versuchen</string>
     <string name="try_guest_mode">Gastmodus testen</string>
     <string name="unclaimed">Nicht eingelöst</string>

@@ -177,6 +177,8 @@ internal fun ConnectActions(
     // sheet scaffold so it always exceeds the collapsed peek's overhang past
     // the fold marker (the peers line must stay below the fold)
     belowFoldGap: Dp = 24.dp,
+    // the lines under the plan card's plan (PaymentPastDueNotice)
+    planNotices: @Composable () -> Unit = {},
 ) {
 
     // The card's content padding. The fold marker below measures its
@@ -371,6 +373,7 @@ internal fun ConnectActions(
             totalReferrals = totalReferrals,
             dailyByteCount = dailyByteCount,
             onReferralClick = onReferralClick,
+            planNotices = planNotices,
         )
     }
 }
@@ -887,7 +890,10 @@ internal fun ConnectOptions(
     }
 }
 
-/** The plan card at the end of the drawer: the plan, Get Pro, and the usage bar. */
+/**
+ * The plan card at the end of the drawer: the plan, Get Pro, the lines under
+ * the plan ([planNotices]: the payment failed notice), and the usage bar.
+ */
 @Composable
 internal fun ConnectPlanCard(
     navController: NavController,
@@ -906,6 +912,8 @@ internal fun ConnectPlanCard(
     totalReferrals: Long,
     dailyByteCount: Long,
     onReferralClick: () -> Unit,
+    // the lines under the plan (PaymentPastDueNotice)
+    planNotices: @Composable () -> Unit = {},
 ) {
     Column(
         modifier = Modifier
@@ -986,6 +994,8 @@ internal fun ConnectPlanCard(
 
             // which account the plan is on (support inbox 6546)
             PlanAccountNameLine(name = planAccountName)
+
+            planNotices()
         }
 
         Spacer(modifier = Modifier.height(12.dp))

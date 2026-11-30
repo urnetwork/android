@@ -510,6 +510,10 @@ class MainApplication : Application() {
     @Inject
     lateinit var hotspotProxyManager: HotspotProxyManager
 
+    // the trial reminder, withdrawn at a sign-out
+    @Inject
+    lateinit var trialReminders: com.bringyour.network.ui.upgrade.TrialReminders
+
     var vpnRequestStart: Boolean = false
         private set
 
@@ -681,8 +685,10 @@ class MainApplication : Application() {
     private fun fetchStartConnectBalance(onBalance: (com.bringyour.network.widgets.WidgetBalanceSnapshot?) -> Unit) {
         val mainHandler = Handler(Looper.getMainLooper())
         val first = com.bringyour.network.ui.connect.FirstBalance(onBalance)
-        val api = device?.api
-        if (api == null) {
+        // the device read from: its balance goes to that device's subscription state alone
+        val readDevice = device
+        val api = readDevice?.api
+        if (readDevice == null || api == null) {
             mainHandler.post { first.offer(null) }
             return
         }
@@ -713,8 +719,36 @@ class MainApplication : Application() {
             // it reads and writes its local state
             if (err == null && result != null) {
                 showLowDataWarningForBalance(result)
+                // and the subscription state, which takes every balance read
+                publishBalanceRead(readDevice, result)
             }
         })
+    }
+
+    // the balance view models' subscription state takes every balance the app
+    // reads (SubscriptionStateTracker.UpdateBalance): these get the ones read
+    // outside them, with the device each was read from
+    private val balanceReadListeners = java.util.concurrent.CopyOnWriteArrayList<
+        (com.bringyour.sdk.DeviceLocal, com.bringyour.sdk.SubscriptionBalanceResult) -> Unit
+    >()
+
+    /**
+     * Adds a listener for the balances read outside the balance view model:
+     * the start connect read and the widgets' refresh. Called on the main
+     * thread. Returns its removal.
+     */
+    fun addBalanceReadListener(
+        listener: (com.bringyour.sdk.DeviceLocal, com.bringyour.sdk.SubscriptionBalanceResult) -> Unit,
+    ): () -> Unit {
+        balanceReadListeners.add(listener)
+        return { balanceReadListeners.remove(listener) }
+    }
+
+    /** A balance read from [readDevice] outside the balance view model, on any thread: to the listeners, on the main thread. */
+    fun publishBalanceRead(readDevice: com.bringyour.sdk.DeviceLocal, result: com.bringyour.sdk.SubscriptionBalanceResult) {
+        Handler(Looper.getMainLooper()).post {
+            balanceReadListeners.forEach { it(readDevice, result) }
+        }
     }
 
     /** A blocked connect: show the upgrade screen when the app is next in front. */
@@ -2639,6 +2673,8 @@ class MainApplication : Application() {
             pendingSolanaPayment = pendingSolanaPaymentStore(this),
             bittensorBridgeReturns = BittensorBridgeReturns.shared,
         )
+        // and its trial reminder, scheduled or shown, with the switch back on
+        trialReminders.signedOut()
 
         // the pending product events can only be sent while the jwt is still
         // set; give the queue a bounded moment to drain before it is cleared

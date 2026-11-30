@@ -43,6 +43,7 @@ import com.bringyour.network.ui.stats.ExtenderStatusViewModel
 import com.bringyour.network.ui.stats.NetworkPeersViewModel
 import com.bringyour.network.ui.stats.ThroughputViewModel
 import com.bringyour.network.ui.theme.URNetworkTheme
+import com.bringyour.network.ui.upgrade.TrialReminders
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -206,7 +207,7 @@ private class ConnectViewModels(context: Context) : ViewModelStoreOwner {
     val connect = keep(ConnectViewModel(deviceManager, context))
     val overlay = keep(OverlayViewModel())
     val locations = keep(LocationsListViewModel(deviceManager))
-    val subscriptionBalance = keep(SubscriptionBalanceViewModel(deviceManager, jwtManager, context))
+    val subscriptionBalance = keep(SubscriptionBalanceViewModel(deviceManager, jwtManager, context, TrialReminders(context)))
     val plan = keep(flavorPlanViewModel(context, networkSpaceManagerProvider))
     val account = keep(AccountViewModel(deviceManager, networkSpaceManagerProvider))
     val throughput = keep(ThroughputViewModel(deviceManager, ProvidePauseState(context)))

@@ -229,6 +229,7 @@
     <string name="checking_payment">支払いを確認中</string>
     <string name="checking_solana_transactions">Solanaのトランザクションを確認中</string>
     <string name="checking_wallet_address">アドレスを確認しています…</string>
+    <string name="checkout_error_card_declined">ご利用の銀行でカードを確認したところ承認されなかったため、無料トライアルは開始されませんでした。別のカードをお試しください。</string>
     <string name="checkout_error_incorrect_cvc">カードのセキュリティコード（CVC）が一致しませんでした。カード情報を確認して、もう一度お試しください。</string>
     <string name="choose_file">ファイルを選択</string>
     <string name="choose_image_file">画像ファイルを選択</string>
@@ -762,6 +763,8 @@
     <string name="gift_does_not_renew">ギフトです。自動更新はされません。</string>
     <string name="gift_pro_redeemed">Pro 1 年分を受け取りました。</string>
     <string name="gift_pro_redeemed_queued">ギフトの Pro 1 年分は、現在の Pro 期間の終了後、%1$s から始まります。</string>
+    <string name="gift_redeem_error_own_gift">このギフトは、購入したアカウントでは引き換えられません。ほかの方に贈ってください。</string>
+    <string name="gift_redeem_error_welcome_offer">この割引ギフトは、すでにウェルカムオファーを受け取ったアカウントでは引き換えられません。ほかの方に贈ってください。</string>
     <string name="go_back">戻る</string>
     <string name="google">Google</string>
     <string name="google_auth_btn_text">Googleでログイン</string>
@@ -1015,6 +1018,7 @@
     <string name="no_solana_wallets_found">Solanaウォレットが見つかりません</string>
     <string name="no_wallets_found_alert_content">このデバイスにSolanaウォレットがインストールされていません。ウォレットをインストールして、もう一度お試しください。</string>
     <string name="none">なし</string>
+    <string name="notification_channel_trial_reminders">無料トライアルのリマインダー</string>
     <string name="notifications_label">通知</string>
     <string name="of_total">/ %1$s</string>
     <string name="off">オフ</string>
@@ -1054,6 +1058,9 @@
     <string name="pay_with_stripe">Stripeで参加する</string>
     <string name="payment_confirmation_delayed">確認に予想以上の時間がかかっています。確認され次第、プランは自動的に更新されます。もう一度購入する必要はありません。</string>
     <string name="payment_confirmation_processing">お支払いを確認しています。プランは自動的に更新されます。何もする必要はありません。</string>
+    <string name="payment_failed_pay_with_crypto">暗号資産で支払う</string>
+    <string name="payment_failed_retry">お支払いを再試行</string>
+    <string name="payment_failed_trial_notice">無料トライアルは終了しましたが、初回のお支払いが完了しませんでした。Pro を継続するには、お支払いを再試行してください。</string>
     <string name="payment_not_completed">お支払いを完了できませんでした。</string>
     <string name="payment_past_due_notice">UR Pro のお支払いが完了しませんでした。Pro を継続するには、お支払い方法を更新してください。</string>
     <string name="payment_past_due_update_payment">お支払い方法を更新</string>
@@ -1365,6 +1372,8 @@
     <string name="settings_add_quick_tile_description">クイック設定パネルとロック画面から接続・切断できます。</string>
     <string name="settings_add_widgets">ホーム画面にウィジェットを追加</string>
     <string name="settings_add_widgets_description">クイック接続、データ残高、地球儀上のプロバイダー、主要な契約。</string>
+    <string name="settings_trial_reminder">無料トライアルのリマインダー</string>
+    <string name="settings_trial_reminder_description">無料トライアル終了の2日前に通知する</string>
     <string name="share">共有</string>
     <string name="share_extenders">エクステンダーを共有</string>
     <string name="share_extenders_hint">このコードを別の URnetwork アプリでスキャンすると、これらのエクステンダーを共有できます。</string>
@@ -1565,6 +1574,14 @@
     <string name="transport_unavailable_system_constraints">システムの制約により利用できません</string>
     <string name="transport_unused">未使用</string>
     <string name="transports">トランスポート</string>
+    <string name="trial_reminder_body">その時点で UR Pro が更新されます。それまではいつでもキャンセルできます。</string>
+    <string name="trial_reminder_body_monthly">その後、UR Pro は月額 %1$s で更新されます。それまではいつでもキャンセルできます。</string>
+    <string name="trial_reminder_body_yearly">その後、UR Pro は年額 %1$s で更新されます。それまではいつでもキャンセルできます。</string>
+    <string name="trial_reminder_title">無料トライアルは %1$s に終了します</string>
+    <string name="trial_status_no_renew">無料トライアルは %1$s に終了します。自動更新されないため、料金は請求されません。</string>
+    <string name="trial_status_renews">無料トライアルは %1$s に終了します。その時点でプランが更新されます。</string>
+    <string name="trial_status_then_monthly">無料トライアルは %1$s に終了します。その後は月額 %2$s です。</string>
+    <string name="trial_status_then_yearly">無料トライアルは %1$s に終了します。その後は年額 %2$s です。</string>
     <string name="try_again">再試行</string>
     <string name="try_guest_mode">ゲストモードを試す</string>
     <string name="unclaimed">未受け取り</string>

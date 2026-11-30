@@ -229,6 +229,7 @@
     <string name="checking_payment">Έλεγχος πληρωμής</string>
     <string name="checking_solana_transactions">Έλεγχος για συναλλαγές Solana</string>
     <string name="checking_wallet_address">Έλεγχος διεύθυνσης…</string>
+    <string name="checkout_error_card_declined">Η κάρτα σας απορρίφθηκε όταν την ελέγξαμε με την τράπεζά σας, οπότε η δωρεάν δοκιμή δεν ξεκίνησε. Δοκιμάστε άλλη κάρτα.</string>
     <string name="checkout_error_incorrect_cvc">Ο κωδικός ασφαλείας (CVC) της κάρτας σας δεν ταιριάζει. Ελέγξτε τα στοιχεία της κάρτας και δοκιμάστε ξανά.</string>
     <string name="choose_file">Επιλογή αρχείου</string>
     <string name="choose_image_file">Επιλογή αρχείου εικόνας</string>
@@ -762,6 +763,8 @@
     <string name="gift_does_not_renew">Δώρο. Δεν ανανεώνεται.</string>
     <string name="gift_pro_redeemed">Ένα έτος Pro είναι πλέον δικό σας.</string>
     <string name="gift_pro_redeemed_queued">Το έτος Pro που λάβατε δώρο ξεκινά στις %1$s, μετά τη λήξη της τρέχουσας περιόδου Pro σας.</string>
+    <string name="gift_redeem_error_own_gift">Αυτό το δώρο δεν μπορεί να εξαργυρωθεί από τον λογαριασμό που το αγόρασε. Χαρίστε το σε κάποιον άλλο.</string>
+    <string name="gift_redeem_error_welcome_offer">Αυτό το δώρο με έκπτωση δεν μπορεί να εξαργυρωθεί από λογαριασμό που έχει ήδη λάβει την προσφορά καλωσορίσματος. Χαρίστε το σε κάποιον άλλο.</string>
     <string name="go_back">Επιστροφή</string>
     <string name="google">Google</string>
     <string name="google_auth_btn_text">Συνδέσου με Google</string>
@@ -1015,6 +1018,7 @@
     <string name="no_solana_wallets_found">Δεν βρέθηκαν πορτοφόλια Solana</string>
     <string name="no_wallets_found_alert_content">Δεν βρέθηκαν πορτοφόλια Solana εγκατεστημένα σε αυτήν τη συσκευή. Εγκαταστήστε ένα πορτοφόλι και δοκιμάστε ξανά.</string>
     <string name="none">Κανένα</string>
+    <string name="notification_channel_trial_reminders">Υπενθυμίσεις δωρεάν δοκιμής</string>
     <string name="notifications_label">Ειδοποιήσεις</string>
     <string name="of_total">από %1$s</string>
     <string name="off">Ανενεργό</string>
@@ -1054,6 +1058,9 @@
     <string name="pay_with_stripe">Εγγραφείτε με Stripe</string>
     <string name="payment_confirmation_delayed">Η επιβεβαίωση αργεί περισσότερο από το αναμενόμενο. Το πρόγραμμά σας θα ενημερωθεί αυτόματα μόλις επιβεβαιωθεί — δεν χρειάζεται να αγοράσετε ξανά.</string>
     <string name="payment_confirmation_processing">Επιβεβαιώνουμε τώρα την πληρωμή σας. Το πρόγραμμά σας θα ενημερωθεί αυτόματα — δεν χρειάζεται να κάνετε τίποτα.</string>
+    <string name="payment_failed_pay_with_crypto">Πληρωμή με κρυπτονομίσματα</string>
+    <string name="payment_failed_retry">Επανάληψη πληρωμής</string>
+    <string name="payment_failed_trial_notice">Η δωρεάν δοκιμή σας έληξε, αλλά η πρώτη πληρωμή δεν ολοκληρώθηκε. Επαναλάβετε την πληρωμή για να διατηρήσετε το Pro.</string>
     <string name="payment_not_completed">Η πληρωμή σας δεν ήταν δυνατό να ολοκληρωθεί.</string>
     <string name="payment_past_due_notice">Η πληρωμή για το UR Pro δεν ολοκληρώθηκε. Ενημερώστε τον τρόπο πληρωμής σας για να διατηρήσετε το Pro.</string>
     <string name="payment_past_due_update_payment">Ενημέρωση τρόπου πληρωμής</string>
@@ -1365,6 +1372,8 @@
     <string name="settings_add_quick_tile_description">Συνδεθείτε και αποσυνδεθείτε από τον πίνακα Γρήγορων ρυθμίσεων και την οθόνη κλειδώματος.</string>
     <string name="settings_add_widgets">Προσθήκη γραφικών στοιχείων στην αρχική οθόνη</string>
     <string name="settings_add_widgets_description">Γρήγορη σύνδεση, υπόλοιπο δεδομένων, πάροχοι στην υδρόγειο και τα κορυφαία συμβόλαιά σας.</string>
+    <string name="settings_trial_reminder">Υπενθύμιση δωρεάν δοκιμής</string>
+    <string name="settings_trial_reminder_description">Να ειδοποιούμαι 2 ημέρες πριν λήξει η δωρεάν δοκιμή μου</string>
     <string name="share">Κοινή χρήση</string>
     <string name="share_extenders">Κοινοποίηση επεκτατών</string>
     <string name="share_extenders_hint">Σαρώστε αυτόν τον κωδικό με άλλη εφαρμογή URnetwork για να μοιραστείτε αυτούς τους επεκτατές.</string>
@@ -1565,6 +1574,14 @@
     <string name="transport_unavailable_system_constraints">Μη διαθέσιμη λόγω περιορισμών του συστήματος</string>
     <string name="transport_unused">αχρησιμοποίητες</string>
     <string name="transports">Μεταφορές</string>
+    <string name="trial_reminder_body">Τότε το UR Pro ανανεώνεται. Μπορείτε να ακυρώσετε οποιαδήποτε στιγμή πριν από τότε.</string>
+    <string name="trial_reminder_body_monthly">Στη συνέχεια το UR Pro ανανεώνεται με %1$s τον μήνα. Μπορείτε να ακυρώσετε οποιαδήποτε στιγμή πριν από τότε.</string>
+    <string name="trial_reminder_body_yearly">Στη συνέχεια το UR Pro ανανεώνεται με %1$s τον χρόνο. Μπορείτε να ακυρώσετε οποιαδήποτε στιγμή πριν από τότε.</string>
+    <string name="trial_reminder_title">Η δωρεάν δοκιμή σας λήγει στις %1$s</string>
+    <string name="trial_status_no_renew">Η δωρεάν δοκιμή λήγει στις %1$s. Το πρόγραμμά σας δεν θα ανανεωθεί, οπότε δεν θα χρεωθείτε.</string>
+    <string name="trial_status_renews">Η δωρεάν δοκιμή λήγει στις %1$s. Τότε θα ανανεωθεί το πρόγραμμά σας.</string>
+    <string name="trial_status_then_monthly">Η δωρεάν δοκιμή λήγει στις %1$s. Έπειτα %2$s τον μήνα.</string>
+    <string name="trial_status_then_yearly">Η δωρεάν δοκιμή λήγει στις %1$s. Έπειτα %2$s τον χρόνο.</string>
     <string name="try_again">Δοκιμάστε ξανά</string>
     <string name="try_guest_mode">Δοκιμάστε τη λειτουργία επισκέπτη</string>
     <string name="unclaimed">Αδιεκδίκητο</string>
