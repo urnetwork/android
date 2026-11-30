@@ -227,16 +227,29 @@ class PlanViewModel @Inject constructor(
 
             createBillingClientConnection(
                 continueAfterRecoveredPurchase = false,
-                closeUpgradeUiForRecoveredPurchase = true
+                closeUpgradeUiForRecoveredPurchase = true,
+                purchaseRequested = true,
             ) {
                 _requestPlanUpgrade.value = true
             }
         }
     }
 
+    /**
+     * Connects a new billing client. `purchaseRequested`: the user tapped a plan
+     * (upgrade), so a failed setup, or a disconnect while that purchase is in
+     * progress, is theirs to see, with Try again. The other connections run in
+     * the background (at launch, and when the picker reloads the store offers):
+     * they fail quietly, leave the purchase state alone, and the picker keeps
+     * its fallback prices. They used to raise "Payment problem" at app start
+     * wherever Play cannot bill (BILLING_UNAVAILABLE: an old Play Store, a
+     * country Play does not sell in), and its Try again started a purchase
+     * nobody asked for.
+     */
     private fun createBillingClientConnection(
         continueAfterRecoveredPurchase: Boolean = true,
         closeUpgradeUiForRecoveredPurchase: Boolean = false,
+        purchaseRequested: Boolean = false,
         onConnection: () -> Unit
     ) {
         val pul = initPurchasesUpdatedListener()
@@ -269,15 +282,21 @@ class PlanViewModel @Inject constructor(
                             onConnection()
                         }
                     }
-                } else {
+                } else if (purchaseRequested) {
                     setChangePlanError("Billing setup error: ${billingResult.responseCode} ${billingResult.debugMessage}")
                     setInProgress(false)
+                } else {
+                    Log.i("PlanViewModel", "background billing setup failed: ${billingResult.responseCode} ${billingResult.debugMessage}")
                 }
             }
 
             override fun onBillingServiceDisconnected() {
-                setChangePlanError("Billing error: Disconnected")
-                setInProgress(false)
+                if (purchaseRequested && inProgress) {
+                    setChangePlanError("Billing error: Disconnected")
+                    setInProgress(false)
+                } else {
+                    Log.i("PlanViewModel", "billing service disconnected (no purchase in progress)")
+                }
                 client.endConnection()
             }
         })
