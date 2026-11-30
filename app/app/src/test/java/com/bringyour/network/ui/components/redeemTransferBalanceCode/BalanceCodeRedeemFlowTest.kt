@@ -29,6 +29,8 @@ class BalanceCodeRedeemFlowTest {
         val errorMessage: String?,
         val byteCount: Long = 0L,
         val pro: Pro? = null,
+        // the refusal's code (RedeemBalanceCodeError.Code); null for a refusal without one
+        val errorCode: String? = null,
     )
 
     private val secret = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
@@ -51,7 +53,8 @@ class BalanceCodeRedeemFlowTest {
     // a code on the network's redeemed list: its secret as stored, and its kind ("data" or "pro_gift")
     private data class Listed(val secret: String, val kind: String = "data", val endMillis: Long? = null)
 
-    // the sdk's classifier matches the list on the trimmed secret, case aside
+    // the sdk's classifier matches the list on the trimmed secret, case aside,
+    // and words a discounted gift pack's refused year by the refusal's code
     private fun classify(result: Answer?, redeemedCodes: List<Listed>?, secret: String): String {
         if (result != null && result.credited) {
             return "redeemed"
@@ -60,7 +63,11 @@ class BalanceCodeRedeemFlowTest {
             return "already_redeemed"
         }
         if (result?.errorMessage != null) {
-            return "invalid"
+            return when (result.errorCode) {
+                "gift_own_gift" -> "own_gift"
+                "gift_welcome_offer" -> "welcome_offer"
+                else -> "invalid"
+            }
         }
         return "unknown"
     }
@@ -479,5 +486,62 @@ class BalanceCodeRedeemFlowTest {
         assertEquals(RedeemBalanceCodeFailure.AlreadyRedeemed, redeemFailureForOutcome("already_redeemed"))
         assertEquals(RedeemBalanceCodeFailure.Invalid, redeemFailureForOutcome("invalid"))
         assertEquals(RedeemBalanceCodeFailure.Transport, redeemFailureForOutcome("unknown"))
+        assertEquals(RedeemBalanceCodeFailure.OwnGift, redeemFailureForOutcome("own_gift"))
+        assertEquals(RedeemBalanceCodeFailure.WelcomeOffer, redeemFailureForOutcome("welcome_offer"))
+    }
+
+    // A discounted gift pack's year, refused for this account (owner 2026-11-30:
+    // "No self-redeem of discounted gifts"). Nothing was used up, so the words say
+    // the code is for someone else, never that it is invalid.
+
+    @Test
+    fun aDiscountedGiftRedeemedByTheAccountThatBoughtItIsItsOwnGift() {
+        val run = Run(
+            Answer(credited = false, errorMessage = "This gift can't be redeemed by the account that bought it.", errorCode = "gift_own_gift"),
+            transportError = false,
+            redeemedCodes = emptyList(),
+            classify = ::classify,
+        )
+        assertEquals(RedeemBalanceCodeFailure.OwnGift, run.result(secret))
+        assertNull(run.redeemed)
+    }
+
+    @Test
+    fun aDiscountedGiftRedeemedByAnAccountWithTheWelcomeOfferIsRefusedForTheOffer() {
+        val run = Run(
+            Answer(
+                credited = false,
+                errorMessage = "This discounted gift can't be redeemed by an account that already got the welcome offer.",
+                errorCode = "gift_welcome_offer",
+            ),
+            transportError = false,
+            redeemedCodes = emptyList(),
+            classify = ::classify,
+        )
+        assertEquals(RedeemBalanceCodeFailure.WelcomeOffer, run.result(secret))
+        assertNull(run.redeemed)
+    }
+
+    @Test
+    fun aDiscountedGiftRefusalKeepsItsWordsWithoutTheList() {
+        val run = Run(
+            Answer(credited = false, errorMessage = "This gift can't be redeemed by the account that bought it.", errorCode = "gift_own_gift"),
+            transportError = false,
+            redeemedCodes = null,
+            classify = ::classify,
+        )
+        assertEquals(RedeemBalanceCodeFailure.OwnGift, run.result(secret))
+    }
+
+    @Test
+    fun aRefusalWithAnotherCodeStaysInvalid() {
+        // a code this app has no words for reads as the invalid code, as before
+        val run = Run(
+            Answer(credited = false, errorMessage = "Unknown balance code.", errorCode = "code_from_a_newer_server"),
+            transportError = false,
+            redeemedCodes = emptyList(),
+            classify = ::classify,
+        )
+        assertEquals(RedeemBalanceCodeFailure.Invalid, run.result(secret))
     }
 }
