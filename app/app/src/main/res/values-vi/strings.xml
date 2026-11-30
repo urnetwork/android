@@ -1115,6 +1115,16 @@
     <string name="pro_features_upgrade_message">Proxy SOCKS và WireGuard thuộc gói Pro. Hãy nâng cấp để tiếp tục sử dụng.</string>
     <string name="processing_payment">Đang xử lý thanh toán</string>
     <string name="processing_subscription_balance">Đang xử lý số dư đăng ký...</string>
+    <string name="product_updates_email_confirmed">Cập nhật sản phẩm được gửi đến %1$s.</string>
+    <string name="product_updates_email_consent">Chúng tôi sẽ gửi tin tức và mẹo về sản phẩm đến địa chỉ này sau khi bạn xác nhận bằng liên kết chúng tôi gửi. Bạn có thể hủy đăng ký bất cứ lúc nào.</string>
+    <string name="product_updates_email_empty">Nhập địa chỉ email của bạn để bật tính năng này.</string>
+    <string name="product_updates_email_failed">Không lưu được. Hãy kiểm tra kết nối và thử lại.</string>
+    <string name="product_updates_email_pending">Kiểm tra %1$s và nhấn vào liên kết để xác nhận. Chúng tôi sẽ không gửi gì cho đến khi bạn xác nhận.</string>
+    <string name="product_updates_email_rate_limited">Chúng tôi đã gửi vài liên kết rồi. Hãy thử lại sau.</string>
+    <string name="product_updates_email_resend">Gửi lại liên kết</string>
+    <string name="product_updates_prompt_body">Tài khoản của bạn chưa có địa chỉ email. Thêm một địa chỉ trong Cài đặt để nhận tin tức và mẹo về sản phẩm. Không có gì được bật trừ khi bạn chọn.</string>
+    <string name="product_updates_prompt_open">Mở Cài đặt</string>
+    <string name="product_updates_prompt_title">Nhận tin tức sản phẩm qua email?</string>
     <string name="profile">Hồ sơ</string>
     <string name="promoted_locations">Vị trí nổi bật</string>
     <string name="provide_intro_bullet_devices">Cho phép các thiết bị của bạn chia sẻ internet với nhau</string>

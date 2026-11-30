@@ -1115,6 +1115,16 @@
     <string name="pro_features_upgrade_message">Serwery proxy SOCKS i WireGuard są częścią Pro. Przejdź na Pro, aby nadal z nich korzystać.</string>
     <string name="processing_payment">Przetwarzanie płatności</string>
     <string name="processing_subscription_balance">Przetwarzanie salda subskrypcji...</string>
+    <string name="product_updates_email_confirmed">Aktualizacje produktu trafiają na %1$s.</string>
+    <string name="product_updates_email_consent">Będziemy wysyłać nowości i porady o produkcie na ten adres, gdy potwierdzisz go linkiem, który wyślemy. Możesz zrezygnować w każdej chwili.</string>
+    <string name="product_updates_email_empty">Wpisz swój adres e-mail, aby to włączyć.</string>
+    <string name="product_updates_email_failed">Nie udało się zapisać. Sprawdź połączenie i spróbuj ponownie.</string>
+    <string name="product_updates_email_pending">Sprawdź skrzynkę %1$s i kliknij link, aby potwierdzić. Do tego czasu nic nie wyślemy.</string>
+    <string name="product_updates_email_rate_limited">Wysłaliśmy już kilka linków. Spróbuj ponownie później.</string>
+    <string name="product_updates_email_resend">Wyślij link ponownie</string>
+    <string name="product_updates_prompt_body">Twoje konto nie ma adresu e-mail. Dodaj go w Ustawieniach, aby dostawać nowości i porady o produkcie. Nic się nie włączy bez Twojej decyzji.</string>
+    <string name="product_updates_prompt_open">Otwórz Ustawienia</string>
+    <string name="product_updates_prompt_title">Chcesz dostawać nowości o produkcie e-mailem?</string>
     <string name="profile">Profil</string>
     <string name="promoted_locations">Promowane lokalizacje</string>
     <string name="provide_intro_bullet_devices">Pozwól swoim urządzeniom dzielić się internetem</string>

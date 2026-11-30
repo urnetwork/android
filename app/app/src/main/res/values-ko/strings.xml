@@ -1115,6 +1115,16 @@
     <string name="pro_features_upgrade_message">SOCKS 및 WireGuard 프록시는 Pro에 포함된 기능입니다. 계속 사용하려면 업그레이드하세요.</string>
     <string name="processing_payment">결제 처리 중</string>
     <string name="processing_subscription_balance">구독 잔액 처리 중...</string>
+    <string name="product_updates_email_confirmed">제품 업데이트는 %1$s(으)로 보내 드립니다.</string>
+    <string name="product_updates_email_consent">보내 드리는 링크로 이 주소를 확인하면 제품 소식과 팁을 이메일로 보내 드립니다. 언제든지 구독을 해지할 수 있습니다.</string>
+    <string name="product_updates_email_empty">켜려면 이메일 주소를 입력하세요.</string>
+    <string name="product_updates_email_failed">저장하지 못했습니다. 연결을 확인하고 다시 시도하세요.</string>
+    <string name="product_updates_email_pending">%1$s을(를) 확인하고 링크를 눌러 확인을 완료하세요. 그 전에는 아무것도 보내지 않습니다.</string>
+    <string name="product_updates_email_rate_limited">이미 링크를 여러 번 보냈습니다. 나중에 다시 시도하세요.</string>
+    <string name="product_updates_email_resend">링크 다시 보내기</string>
+    <string name="product_updates_prompt_body">계정에 이메일 주소가 없습니다. 설정에서 주소를 추가하면 제품 소식과 팁을 받을 수 있습니다. 직접 선택하지 않으면 아무것도 켜지지 않습니다.</string>
+    <string name="product_updates_prompt_open">설정 열기</string>
+    <string name="product_updates_prompt_title">제품 소식을 이메일로 받으시겠어요?</string>
     <string name="profile">프로필</string>
     <string name="promoted_locations">추천 위치</string>
     <string name="provide_intro_bullet_devices">내 기기끼리 인터넷을 공유하도록 허용</string>

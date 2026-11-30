@@ -1115,6 +1115,16 @@
     <string name="pro_features_upgrade_message">SOCKS और WireGuard प्रॉक्सी Pro का हिस्सा हैं। इन्हें इस्तेमाल करते रहने के लिए अपग्रेड करें।</string>
     <string name="processing_payment">भुगतान संसाधित हो रहा है</string>
     <string name="processing_subscription_balance">सदस्यता बैलेंस संसाधित किया जा रहा है...</string>
+    <string name="product_updates_email_confirmed">प्रोडक्ट अपडेट %1$s पर भेजे जाते हैं।</string>
+    <string name="product_updates_email_consent">हमारे भेजे लिंक से इस पते की पुष्टि करने के बाद हम इस पर प्रोडक्ट की खबरें और टिप्स ईमेल करेंगे। आप कभी भी सदस्यता छोड़ सकते हैं।</string>
+    <string name="product_updates_email_empty">इसे चालू करने के लिए अपना ईमेल पता डालें।</string>
+    <string name="product_updates_email_failed">सेव नहीं हो सका। अपना कनेक्शन जांचें और फिर कोशिश करें।</string>
+    <string name="product_updates_email_pending">%1$s देखें और पुष्टि के लिए लिंक पर टैप करें। तब तक कुछ नहीं भेजा जाएगा।</string>
+    <string name="product_updates_email_rate_limited">हम पहले ही कई लिंक भेज चुके हैं। बाद में फिर कोशिश करें।</string>
+    <string name="product_updates_email_resend">लिंक फिर से भेजें</string>
+    <string name="product_updates_prompt_body">आपके खाते में कोई ईमेल पता नहीं है। प्रोडक्ट की खबरें और टिप्स पाने के लिए सेटिंग में एक पता जोड़ें। आपके चुने बिना कुछ भी चालू नहीं होता।</string>
+    <string name="product_updates_prompt_open">सेटिंग खोलें</string>
+    <string name="product_updates_prompt_title">प्रोडक्ट की खबरें ईमेल पर चाहिए?</string>
     <string name="profile">प्रोफ़ाइल</string>
     <string name="promoted_locations">प्रचारित स्थान</string>
     <string name="provide_intro_bullet_devices">अपने डिवाइस को आपस में इंटरनेट शेयर करने दें</string>

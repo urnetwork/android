@@ -1115,6 +1115,16 @@
     <string name="pro_features_upgrade_message">Прокси SOCKS и WireGuard входят в Pro. Перейдите на Pro, чтобы продолжить ими пользоваться.</string>
     <string name="processing_payment">Обработка платежа</string>
     <string name="processing_subscription_balance">Обработка баланса подписки...</string>
+    <string name="product_updates_email_confirmed">Новости о продукте приходят на %1$s.</string>
+    <string name="product_updates_email_consent">Мы будем присылать новости и советы о продукте на этот адрес, когда вы подтвердите его по ссылке из нашего письма. Отписаться можно в любой момент.</string>
+    <string name="product_updates_email_empty">Введите адрес электронной почты, чтобы включить.</string>
+    <string name="product_updates_email_failed">Не удалось сохранить. Проверьте подключение и попробуйте ещё раз.</string>
+    <string name="product_updates_email_pending">Проверьте %1$s и нажмите на ссылку, чтобы подтвердить. До этого мы ничего не отправим.</string>
+    <string name="product_updates_email_rate_limited">Мы уже отправили несколько ссылок. Попробуйте позже.</string>
+    <string name="product_updates_email_resend">Отправить ссылку ещё раз</string>
+    <string name="product_updates_prompt_body">В вашем аккаунте нет адреса электронной почты. Добавьте его в Настройках, чтобы получать новости и советы о продукте. Ничего не включится без вашего выбора.</string>
+    <string name="product_updates_prompt_open">Открыть Настройки</string>
+    <string name="product_updates_prompt_title">Получать новости о продукте по почте?</string>
     <string name="profile">Профиль</string>
     <string name="promoted_locations">Продвигаемые локации</string>
     <string name="provide_intro_bullet_devices">Разрешите своим устройствам делиться интернетом друг с другом</string>

@@ -1115,6 +1115,16 @@
     <string name="pro_features_upgrade_message">وكلاء SOCKS وWireGuard جزء من Pro. قم بالترقية لمواصلة استخدامها.</string>
     <string name="processing_payment">جارٍ معالجة الدفع</string>
     <string name="processing_subscription_balance">جارٍ معالجة رصيد الاشتراك...</string>
+    <string name="product_updates_email_confirmed">تصل تحديثات المنتج إلى %1$s.</string>
+    <string name="product_updates_email_consent">سنرسل أخبار المنتج ونصائح الاستخدام إلى هذا العنوان بعد أن تؤكده من الرابط الذي نرسله. يمكنك إلغاء الاشتراك في أي وقت.</string>
+    <string name="product_updates_email_empty">أدخل عنوان بريدك الإلكتروني لتفعيل هذا الخيار.</string>
+    <string name="product_updates_email_failed">تعذّر الحفظ. تحقق من اتصالك وحاول مرة أخرى.</string>
+    <string name="product_updates_email_pending">افتح بريد %1$s واضغط على الرابط للتأكيد. لن نرسل أي شيء قبل ذلك.</string>
+    <string name="product_updates_email_rate_limited">أرسلنا عدة روابط بالفعل. حاول مرة أخرى لاحقًا.</string>
+    <string name="product_updates_email_resend">أرسل الرابط مرة أخرى</string>
+    <string name="product_updates_prompt_body">لا يوجد عنوان بريد إلكتروني في حسابك. أضف عنوانًا في الإعدادات لتصلك أخبار المنتج ونصائح الاستخدام. لن يُفعَّل أي شيء ما لم تختره.</string>
+    <string name="product_updates_prompt_open">فتح الإعدادات</string>
+    <string name="product_updates_prompt_title">هل تريد أخبار المنتج عبر البريد الإلكتروني؟</string>
     <string name="profile">الملف الشخصي</string>
     <string name="promoted_locations">المواقع المميزة</string>
     <string name="provide_intro_bullet_devices">اسمح لأجهزتك بمشاركة الإنترنت فيما بينها</string>

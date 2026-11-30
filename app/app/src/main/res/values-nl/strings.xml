@@ -1115,6 +1115,16 @@
     <string name="pro_features_upgrade_message">SOCKS- en WireGuard-proxy\'s horen bij Pro. Upgrade om ze te blijven gebruiken.</string>
     <string name="processing_payment">Betaling wordt verwerkt</string>
     <string name="processing_subscription_balance">Abonnementsaldo wordt verwerkt...</string>
+    <string name="product_updates_email_confirmed">Productupdates gaan naar %1$s.</string>
+    <string name="product_updates_email_consent">We mailen productnieuws en tips naar dit adres zodra je het bevestigt via de link die we je sturen. Je kunt je altijd afmelden.</string>
+    <string name="product_updates_email_empty">Vul je e-mailadres in om dit aan te zetten.</string>
+    <string name="product_updates_email_failed">Opslaan mislukt. Controleer je verbinding en probeer het opnieuw.</string>
+    <string name="product_updates_email_pending">Kijk in %1$s en tik op de link om te bevestigen. Tot dan sturen we niets.</string>
+    <string name="product_updates_email_rate_limited">We hebben al meerdere links gestuurd. Probeer het later opnieuw.</string>
+    <string name="product_updates_email_resend">Link opnieuw sturen</string>
+    <string name="product_updates_prompt_body">Je account heeft geen e-mailadres. Voeg er een toe in Instellingen om productnieuws en tips te ontvangen. Er gaat niets aan tenzij je dat kiest.</string>
+    <string name="product_updates_prompt_open">Instellingen openen</string>
+    <string name="product_updates_prompt_title">Productnieuws per e-mail ontvangen?</string>
     <string name="profile">Profiel</string>
     <string name="promoted_locations">Uitgelichte locaties</string>
     <string name="provide_intro_bullet_devices">Laat je apparaten internet met elkaar delen</string>

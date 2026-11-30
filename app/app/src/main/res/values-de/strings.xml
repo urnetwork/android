@@ -1115,6 +1115,16 @@
     <string name="pro_features_upgrade_message">SOCKS- und WireGuard-Proxys sind Teil von Pro. Führe ein Upgrade durch, um sie weiter zu nutzen.</string>
     <string name="processing_payment">Zahlung wird verarbeitet</string>
     <string name="processing_subscription_balance">Abonnementguthaben wird verarbeitet...</string>
+    <string name="product_updates_email_confirmed">Produkt-Updates gehen an %1$s.</string>
+    <string name="product_updates_email_consent">Wir senden Produktneuigkeiten und Tipps an diese Adresse, sobald du sie über den Link bestätigst, den wir dir schicken. Du kannst dich jederzeit abmelden.</string>
+    <string name="product_updates_email_empty">Gib deine E-Mail-Adresse ein, um das einzuschalten.</string>
+    <string name="product_updates_email_failed">Speichern fehlgeschlagen. Prüfe deine Verbindung und versuch es noch einmal.</string>
+    <string name="product_updates_email_pending">Sieh in %1$s nach und tippe auf den Link, um zu bestätigen. Bis dahin senden wir nichts.</string>
+    <string name="product_updates_email_rate_limited">Wir haben schon mehrere Links gesendet. Versuch es später noch einmal.</string>
+    <string name="product_updates_email_resend">Link erneut senden</string>
+    <string name="product_updates_prompt_body">Dein Konto hat keine E-Mail-Adresse. Füge in den Einstellungen eine hinzu, um Produktneuigkeiten und Tipps zu bekommen. Nichts wird eingeschaltet, wenn du es nicht auswählst.</string>
+    <string name="product_updates_prompt_open">Einstellungen öffnen</string>
+    <string name="product_updates_prompt_title">Produktneuigkeiten per E-Mail?</string>
     <string name="profile">Profil</string>
     <string name="promoted_locations">Beworbene Standorte</string>
     <string name="provide_intro_bullet_devices">Lass deine Geräte ihr Internet untereinander teilen</string>

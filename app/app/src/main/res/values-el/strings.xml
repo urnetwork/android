@@ -1115,6 +1115,16 @@
     <string name="pro_features_upgrade_message">Οι διακομιστές μεσολάβησης SOCKS και WireGuard είναι μέρος του Pro. Αναβαθμίστε για να συνεχίσετε να τους χρησιμοποιείτε.</string>
     <string name="processing_payment">Επεξεργασία πληρωμής</string>
     <string name="processing_subscription_balance">Επεξεργασία υπολοίπου συνδρομής...</string>
+    <string name="product_updates_email_confirmed">Οι ενημερώσεις του προϊόντος στέλνονται στο %1$s.</string>
+    <string name="product_updates_email_consent">Θα στέλνουμε νέα και συμβουλές για το προϊόν σε αυτή τη διεύθυνση μόλις την επιβεβαιώσεις από τον σύνδεσμο που θα σου στείλουμε. Μπορείς να διαγραφείς οποιαδήποτε στιγμή.</string>
+    <string name="product_updates_email_empty">Συμπλήρωσε τη διεύθυνση email σου για να το ενεργοποιήσεις.</string>
+    <string name="product_updates_email_failed">Η αποθήκευση απέτυχε. Έλεγξε τη σύνδεσή σου και δοκίμασε ξανά.</string>
+    <string name="product_updates_email_pending">Έλεγξε το %1$s και πάτησε τον σύνδεσμο για επιβεβαίωση. Δεν στέλνουμε τίποτα μέχρι τότε.</string>
+    <string name="product_updates_email_rate_limited">Έχουμε ήδη στείλει αρκετούς συνδέσμους. Δοκίμασε ξανά αργότερα.</string>
+    <string name="product_updates_email_resend">Αποστολή του συνδέσμου ξανά</string>
+    <string name="product_updates_prompt_body">Ο λογαριασμός σου δεν έχει διεύθυνση email. Πρόσθεσε μία στις Ρυθμίσεις για να λαμβάνεις νέα και συμβουλές για το προϊόν. Τίποτα δεν ενεργοποιείται αν δεν το επιλέξεις.</string>
+    <string name="product_updates_prompt_open">Άνοιγμα Ρυθμίσεων</string>
+    <string name="product_updates_prompt_title">Θέλεις νέα για το προϊόν μέσω email;</string>
     <string name="profile">Προφίλ</string>
     <string name="promoted_locations">Προωθούμενες τοποθεσίες</string>
     <string name="provide_intro_bullet_devices">Επιτρέψτε στις συσκευές σας να μοιράζονται το διαδίκτυο μεταξύ τους</string>

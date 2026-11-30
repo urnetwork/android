@@ -1115,6 +1115,16 @@
     <string name="pro_features_upgrade_message">SOCKS ve WireGuard proxy\'leri Pro\'ya dahildir. Kullanmaya devam etmek için planınızı yükseltin.</string>
     <string name="processing_payment">Ödeme işleniyor</string>
     <string name="processing_subscription_balance">Abonelik bakiyesi işleniyor...</string>
+    <string name="product_updates_email_confirmed">Ürün güncellemeleri %1$s adresine gider.</string>
+    <string name="product_updates_email_consent">Gönderdiğimiz bağlantıyla bu adresi onayladığında ürün haberlerini ve ipuçlarını bu adrese e-postayla göndereceğiz. Aboneliğini istediğin zaman iptal edebilirsin.</string>
+    <string name="product_updates_email_empty">Açmak için e-posta adresini gir.</string>
+    <string name="product_updates_email_failed">Kaydedilemedi. Bağlantını kontrol edip yeniden dene.</string>
+    <string name="product_updates_email_pending">%1$s adresini kontrol et ve onaylamak için bağlantıya dokun. O zamana kadar hiçbir şey gönderilmez.</string>
+    <string name="product_updates_email_rate_limited">Zaten birkaç bağlantı gönderdik. Daha sonra yeniden dene.</string>
+    <string name="product_updates_email_resend">Bağlantıyı yeniden gönder</string>
+    <string name="product_updates_prompt_body">Hesabında e-posta adresi yok. Ürün haberlerini ve ipuçlarını almak için Ayarlar\'dan bir adres ekle. Sen seçmedikçe hiçbir şey açılmaz.</string>
+    <string name="product_updates_prompt_open">Ayarlar\'ı aç</string>
+    <string name="product_updates_prompt_title">Ürün haberlerini e-postayla almak ister misin?</string>
     <string name="profile">Profil</string>
     <string name="promoted_locations">Öne çıkan konumlar</string>
     <string name="provide_intro_bullet_devices">Cihazlarınızın interneti birbiriyle paylaşmasına izin verin</string>

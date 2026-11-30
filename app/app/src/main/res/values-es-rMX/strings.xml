@@ -1115,6 +1115,16 @@
     <string name="pro_features_upgrade_message">Los proxies SOCKS y WireGuard son parte de Pro. Mejora a Pro para seguir usándolos.</string>
     <string name="processing_payment">Procesando el pago</string>
     <string name="processing_subscription_balance">Procesando el saldo de la suscripción...</string>
+    <string name="product_updates_email_confirmed">Las novedades del producto llegan a %1$s.</string>
+    <string name="product_updates_email_consent">Enviaremos novedades y consejos del producto a esta dirección cuando la confirmes con el enlace que te enviaremos. Puedes cancelar la suscripción cuando quieras.</string>
+    <string name="product_updates_email_empty">Escribe tu dirección de correo electrónico para activarlo.</string>
+    <string name="product_updates_email_failed">No se pudo guardar. Revisa tu conexión e inténtalo de nuevo.</string>
+    <string name="product_updates_email_pending">Revisa %1$s y toca el enlace para confirmar. No enviaremos nada hasta entonces.</string>
+    <string name="product_updates_email_rate_limited">Ya enviamos varios enlaces. Inténtalo más tarde.</string>
+    <string name="product_updates_email_resend">Enviar el enlace de nuevo</string>
+    <string name="product_updates_prompt_body">Tu cuenta no tiene dirección de correo electrónico. Agrega una en Ajustes para recibir novedades y consejos del producto. No se activa nada a menos que lo elijas.</string>
+    <string name="product_updates_prompt_open">Abrir Ajustes</string>
+    <string name="product_updates_prompt_title">¿Quieres recibir novedades del producto por correo electrónico?</string>
     <string name="profile">Perfil</string>
     <string name="promoted_locations">Ubicaciones promocionadas</string>
     <string name="provide_intro_bullet_devices">Permite que tus dispositivos compartan internet entre sí</string>

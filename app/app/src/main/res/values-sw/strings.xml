@@ -1115,6 +1115,16 @@
     <string name="pro_features_upgrade_message">Proksi za SOCKS na WireGuard ni sehemu ya Pro. Pandisha daraja ili uendelee kuzitumia.</string>
     <string name="processing_payment">Inashughulikia malipo</string>
     <string name="processing_subscription_balance">Inachakata salio la usajili...</string>
+    <string name="product_updates_email_confirmed">Masasisho ya bidhaa yanatumwa kwa %1$s.</string>
+    <string name="product_updates_email_consent">Tutatuma habari na vidokezo vya bidhaa kwa anwani hii baada ya kuithibitisha kupitia kiungo tutakachokutumia. Unaweza kujiondoa wakati wowote.</string>
+    <string name="product_updates_email_empty">Weka anwani yako ya barua pepe ili kuwasha hili.</string>
+    <string name="product_updates_email_failed">Imeshindwa kuhifadhi. Angalia muunganisho wako na ujaribu tena.</string>
+    <string name="product_updates_email_pending">Angalia %1$s na uguse kiungo ili kuthibitisha. Hakuna kitakachotumwa hadi ufanye hivyo.</string>
+    <string name="product_updates_email_rate_limited">Tumeshatuma viungo kadhaa. Jaribu tena baadaye.</string>
+    <string name="product_updates_email_resend">Tuma kiungo tena</string>
+    <string name="product_updates_prompt_body">Akaunti yako haina anwani ya barua pepe. Ongeza moja kwenye Mipangilio ili upate habari na vidokezo vya bidhaa. Hakuna kitakachowashwa usipokichagua.</string>
+    <string name="product_updates_prompt_open">Fungua Mipangilio</string>
+    <string name="product_updates_prompt_title">Ungependa kupata habari za bidhaa kwa barua pepe?</string>
     <string name="profile">Wasifu</string>
     <string name="promoted_locations">Maeneo Yaliyopendekezwa</string>
     <string name="provide_intro_bullet_devices">Ruhusu vifaa vyako vishiriki intaneti kati yao</string>
