@@ -9,7 +9,6 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.bringyour.network.R
@@ -21,8 +20,8 @@ import com.bringyour.network.ui.upgrade.formatOfferDeadline
 
 /**
  * The welcome offer on the Account plan row while it can still be redeemed
- * (mmm/onboarding/PLAN.md): "3 months of Pro, free · $29.99 for your first
- * year" and the static deadline. Read-only here: the offer was issued by the
+ * (mmm/onboarding/PLAN.md): "25% off your first year · $29.99" and the
+ * static deadline. Read-only here: the offer was issued by the
  * onboarding or the email; a tap opens the Get Pro screen, which sells it.
  */
 @Composable
@@ -37,8 +36,8 @@ fun AccountOfferLine(
     ) {
         Spacer(modifier = Modifier.height(8.dp))
         Text(
-            pluralStringResource(id = R.plurals.offer_months_free_headline, count = offer.monthsFree, offer.monthsFree) + " · " +
-                stringResource(id = R.string.offer_first_year_price, offer.firstYearPrice),
+            stringResource(id = R.string.offer_percent_off_first_year, offer.percentOff) + " · " +
+                offer.firstYearPrice,
             style = MaterialTheme.typography.bodyMedium,
             color = ProGoldLight
         )

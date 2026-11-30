@@ -9,7 +9,6 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.bringyour.network.R
@@ -22,7 +21,7 @@ import com.bringyour.sdk.Sdk
  * The plan picker every plan surface renders: the two [PlanCards], the one
  * primary button, and the terms line under it. When the presentation carries
  * an active welcome offer the yearly card is the offer card and the button
- * reads "Start free trial with 3 months free"; the offer events are emitted
+ * reads "Start free trial with 25% off your first year"; the offer events are emitted
  * here (`offer.screen.shown` once per appearance with the surface,
  * `offer.card.tapped`, `offer.cta.tapped`). A returning subscriber's win-back
  * offer makes the monthly card its offer card, and the terms line under the
@@ -109,7 +108,7 @@ fun PlanPicker(
                         alternative != null ->
                             alternative.label
                         yearlySelected && offer != null && trialOffered ->
-                            pluralStringResource(id = R.plurals.offer_cta_start_trial_months_free, count = offer.monthsFree, offer.monthsFree)
+                            stringResource(id = R.string.offer_cta_start_trial_percent_off, offer.percentOff)
                         yearlySelected && trialOffered ->
                             stringResource(id = R.string.start_free_trial)
                         else ->

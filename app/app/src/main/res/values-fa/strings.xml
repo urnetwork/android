@@ -1019,6 +1019,7 @@
     <string name="of_total">از %1$s</string>
     <string name="off">خاموش</string>
     <string name="offer_available_until">در دسترس تا %1$s</string>
+    <string name="offer_cta_start_trial_percent_off">شروع دورهٔ آزمایشی رایگان با %1$d%% تخفیف برای سال اول</string>
     <string name="offer_first_month_price">%1$s برای ماه اول</string>
     <string name="offer_first_year_price">%1$s برای سال اول</string>
     <string name="offer_percent_off_first_month">%1$d%% تخفیف برای ماه اول</string>
@@ -1750,14 +1751,6 @@
     <plurals name="new_items_count">
         <item quantity="one">%1$d مورد جدید</item>
         <item quantity="other">%1$d مورد جدید</item>
-    </plurals>
-    <plurals name="offer_cta_start_trial_months_free">
-        <item quantity="one">شروع دورهٔ آزمایشی رایگان با %1$d ماه رایگان</item>
-        <item quantity="other">شروع دورهٔ آزمایشی رایگان با %1$d ماه رایگان</item>
-    </plurals>
-    <plurals name="offer_months_free_headline">
-        <item quantity="one">%1$d ماه Pro، رایگان</item>
-        <item quantity="other">%1$d ماه Pro، رایگان</item>
     </plurals>
     <plurals name="offer_terms_first_year">
         <item quantity="one">%1$d روز رایگان، سپس %2$s برای سال اول، و پس از آن سالانه %3$s. هر زمان که بخواهید لغو کنید.</item>
