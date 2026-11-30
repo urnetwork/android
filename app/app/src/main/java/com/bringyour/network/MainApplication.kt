@@ -1645,8 +1645,8 @@ class MainApplication : Application() {
         clientEventQueue = Sdk.newClientEventQueue(
             networkSpace,
             Sdk.EventPlatformAndroid,
-            BuildConfig.VERSION_NAME,
-            java.util.Locale.getDefault().toLanguageTag(),
+            com.bringyour.network.analytics.ClientEvents.appVersion,
+            com.bringyour.network.analytics.ClientEvents.locale,
         )
         com.bringyour.network.analytics.ClientEvents.install(this) { clientEventQueue }
         // in-app re-engagement keeps its state in the same space, and sends

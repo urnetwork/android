@@ -21,6 +21,7 @@ import com.bringyour.network.DeviceManager
 import com.bringyour.network.ForegroundDeviceControllerOwner
 import com.bringyour.network.ProvidePauseState
 import com.bringyour.network.TAG
+import com.bringyour.network.analytics.ClientEvents
 import com.bringyour.network.ui.shared.models.ProvideControlMode
 import com.bringyour.network.ui.shared.models.provideIndicatorDotColorFor
 import com.bringyour.network.ui.shared.models.provideIndicatorRingColorFor
@@ -106,15 +107,30 @@ class SettingsViewModel @Inject constructor(
         notificationsPermanentlyDenied = pd
     }
 
-    var allowProductUpdates by mutableStateOf(false)
+    /**
+     * The account Settings product-updates row (ProductUpdatesRow), as the
+     * sdk's account preferences controller has it: the tick, and for a
+     * network with no email login the address it goes to and the
+     * confirmation's state. The plain tick, off, until the preferences are
+     * read.
+     */
+    var productUpdates by mutableStateOf(ProductUpdatesRowState())
         private set
+
+    /** The last change's refusal (Sdk.ProductUpdatesEmailError*), "" for none. */
+    var productUpdatesError by mutableStateOf("")
+        private set
+
+    /** A change of the row is on its way to the server. */
+    var isUpdatingProductUpdates by mutableStateOf(false)
+        private set
+
+    // the device the row was last read for: another account's row never
+    // shows, even until the first read
+    private var productUpdatesDevice: DeviceLocal? = null
 
     var provideControlMode by mutableStateOf(ProvideControlMode.NEVER)
         private set
-
-    val setAllowProductUpdates: (Boolean) -> Unit = { allow ->
-        allowProductUpdates = allow
-    }
 
     var version by mutableStateOf("")
         private set
@@ -296,20 +312,62 @@ class SettingsViewModel @Inject constructor(
         }
     }
 
-    private fun addAllowProductUpdatesListener(vc: AccountPreferencesViewController) {
-        vc.addAllowProductUpdatesListener {
+    // every answer about the row: a read, a change, or a refusal with the row
+    // as it was. A refusal of the address typed comes at once, on the
+    // caller's thread; the rest on the sdk's
+    private fun addProductUpdatesViewListener(vc: AccountPreferencesViewController) {
+        vc.addProductUpdatesViewListener { view, errorCode ->
+            val state = view?.toRowState() ?: return@addProductUpdatesViewListener
             viewModelScope.launch {
                 if (accountPreferencesVc !== vc) {
                     return@launch
                 }
-                setAllowProductUpdates(vc.allowProductUpdates)
+                productUpdates = state
+                productUpdatesError = errorCode ?: ""
+                isUpdatingProductUpdates = false
             }
         }?.let { subs.add(it) }
     }
 
-    val toggleAllowProductUpdates: () -> Unit = {
-        val currentAllowProductUpdates = allowProductUpdates
-        accountPreferencesVc?.updateAllowProductUpdates(!currentAllowProductUpdates)
+    /**
+     * Turns the tick on with the typed address, or off. The sdk checks the
+     * address, sends it with its consent where the row shows the email field,
+     * and answers through the row's listener, a refusal included. `surface`
+     * is where Settings was opened (Sdk.ProductUpdatesSurface*).
+     */
+    fun updateProductUpdates(checked: Boolean, email: String, surface: String) {
+        val vc = accountPreferencesVc ?: return
+        // the row shown is the last controller's, kept through the background:
+        // the one opened since would send the plain tick, without the address,
+        // until its first read answers, so a tap before then only asks for it
+        if (productUpdates.showsEmail && !vc.productUpdatesView.showsEmail) {
+            vc.refresh()
+            return
+        }
+        isUpdatingProductUpdates = true
+        productUpdatesError = ""
+        vc.updateProductUpdates(checked, email, surface)
+    }
+
+    /**
+     * The pending address's confirmation email again: the tick turned on
+     * again with the address that waits (the server limits how often).
+     */
+    fun resendProductUpdatesConfirmation(surface: String) {
+        updateProductUpdates(true, productUpdates.email, surface)
+    }
+
+    /** The typed address changed: the last one's refusal no longer applies. */
+    fun clearProductUpdatesError() {
+        productUpdatesError = ""
+    }
+
+    /**
+     * Reads the row again whenever Settings shows, and when the app is back
+     * while it does: the address confirms from an email, outside the app.
+     */
+    fun refreshProductUpdates() {
+        accountPreferencesVc?.refresh()
     }
 
     // in-app re-engagement (MainApplication.reengage); none without the app
@@ -714,7 +772,19 @@ class SettingsViewModel @Inject constructor(
     ): AccountPreferencesViewController {
         val vc = device.openAccountPreferencesViewController()
         accountPreferencesVc = vc
-        addAllowProductUpdatesListener(vc)
+        // what a product-updates consent records besides its words: the
+        // platform, version and language the product events report
+        vc.setConsentContext(Sdk.EventPlatformAndroid, ClientEvents.appVersion, ClientEvents.locale)
+        // another account: its row starts as the plain tick until read. The
+        // same account keeps the row it had in the background until the read
+        // that starts the controller answers
+        if (productUpdatesDevice !== device) {
+            productUpdatesDevice = device
+            productUpdates = ProductUpdatesRowState()
+            productUpdatesError = ""
+            isUpdatingProductUpdates = false
+        }
+        addProductUpdatesViewListener(vc)
         addProvideEnabledListener(device, vc)
         addProvidePausedListener(device, vc)
         addProvideShareStatusListener(device, vc)

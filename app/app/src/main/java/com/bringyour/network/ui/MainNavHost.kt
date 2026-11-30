@@ -584,10 +584,12 @@ private fun MainNavHostContent(
     }
 
     // in-app re-engagement (ReengageInAppOwner): the welcome-back sheet on the
-    // first start after a long quiet stretch, and the offer of Always-on VPN
-    // after a connection. Never over the intro funnel, or while it may still
-    // come: the pair is read as the scaffold's readiness tag reads it. The
-    // sheet's Connect is the Connect button's
+    // first start after a long quiet stretch, the offer of Always-on VPN after
+    // a connection, and the one-time product-updates prompt. Never over the
+    // intro funnel, or while it may still come: the pair is read as the
+    // scaffold's readiness tag reads it. The sheet's Connect is the Connect
+    // button's; the prompt's Open Settings opens account Settings at the
+    // product-updates row
     ReengagePrompts(
         mainReady = postLoginMainNavigationReady(
             isPro = isPro,
@@ -598,6 +600,10 @@ private fun MainNavHostContent(
         ),
         connect = { connectViewModel.connect(connectViewModel.selectedLocation) },
         openFeedback = { selectTopLevelRoute(TopLevelScaffoldRoutes.SUPPORT) },
+        openProductUpdatesSettings = {
+            selectTopLevelRoute(TopLevelScaffoldRoutes.ACCOUNT_CONTAINER)
+            navController.navigateToSettingsForProductUpdatesPrompt()
+        },
     )
 
     /**
@@ -1829,22 +1835,31 @@ fun MainNavContent(
                     exitTransition = NavigationAnimations.exitTransition(),
                     popEnterTransition = NavigationAnimations.popEnterTransition(),
                     popExitTransition = NavigationAnimations.popExitTransition()
-                ) { SettingsScreen(
-                    navController,
-                    accountViewModel,
-                    planViewModel,
-                    settingsViewModel,
-                    overlayViewModel,
-                    activityResultSender,
-                    earningsViewModel,
-                    isPro = isPro,
-                    currentStore = subscriptionBalanceViewModel.currentStore.collectAsState().value,
-                    planNotices = {
-                        PaymentPastDueNotice(subscriptionBalanceViewModel = subscriptionBalanceViewModel)
-                    },
-                    shownPlan = subscriptionBalanceViewModel.shownPlan.collectAsState().value,
-                    retryPlan = subscriptionBalanceViewModel.refreshSubscriptionBalance,
-                ) }
+                ) { backStackEntry ->
+                    // opened by the product-updates prompt's Open Settings,
+                    // which may reuse a Settings already on top: a flow, so
+                    // that one sees it too
+                    val productUpdatesOpenedByPrompt by backStackEntry.savedStateHandle
+                        .getStateFlow(SETTINGS_OPENED_BY_PRODUCT_UPDATES_PROMPT, false)
+                        .collectAsState()
+                    SettingsScreen(
+                        navController,
+                        accountViewModel,
+                        planViewModel,
+                        settingsViewModel,
+                        overlayViewModel,
+                        activityResultSender,
+                        earningsViewModel,
+                        isPro = isPro,
+                        currentStore = subscriptionBalanceViewModel.currentStore.collectAsState().value,
+                        planNotices = {
+                            PaymentPastDueNotice(subscriptionBalanceViewModel = subscriptionBalanceViewModel)
+                        },
+                        shownPlan = subscriptionBalanceViewModel.shownPlan.collectAsState().value,
+                        retryPlan = subscriptionBalanceViewModel.refreshSubscriptionBalance,
+                        productUpdatesOpenedByPrompt = productUpdatesOpenedByPrompt,
+                    )
+                }
 
                 composable<Route.Vless>(
                     enterTransition = NavigationAnimations.enterTransition(),
