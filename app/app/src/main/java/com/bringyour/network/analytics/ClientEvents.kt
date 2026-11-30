@@ -3,6 +3,7 @@ package com.bringyour.network.analytics
 import android.content.Context
 import com.bringyour.sdk.ClientEvent
 import com.bringyour.sdk.ClientEventQueue
+import com.bringyour.sdk.PurchaseAttempt
 import com.bringyour.sdk.Sdk
 
 /**
@@ -91,19 +92,74 @@ object ClientEvents {
 
     fun offerDeclined(control: String, elapsedMs: Long) = send(Sdk.newOfferDeclinedEvent(control, elapsedMs))
 
+    // ----- the paywall -----
+
+    /**
+     * `paywall.shown`: a surface that sells Pro was presented, opened from
+     * [entryPoint] (Sdk.PaywallEntryPoint*), about [feature] for a feature gate
+     * (Sdk.PaywallFeature*), with the welcome offer on it or not. Once per
+     * presentation: the caller guards it.
+     */
+    fun paywallShown(entryPoint: String, feature: String, offer: Boolean) =
+        send(Sdk.newPaywallShownEvent(entryPoint, feature, offer))
+
     // ----- purchases -----
 
-    fun purchaseStarted(store: String, product: String, plan: String, trial: Boolean, price: Double, currency: String) =
-        send(Sdk.newPurchaseStartedEvent(store, product, plan, trial, price, currency))
+    /**
+     * The purchase attempt in flight, one at a time in the app: started by
+     * [startPurchase], ended by [endPurchase]. It lives as long as the process,
+     * so a screen recreated mid-purchase (a fold, a rotation) still ends it.
+     */
+    @Volatile
+    private var purchaseAttempt: PurchaseAttempt? = null
 
+    /**
+     * A purchase attempt (the sdk's PurchaseAttempt) for the purchase the user
+     * just committed to: sends its purchase.started, with the attempt's
+     * purchase_id, and first abandons an attempt an earlier purchase left open,
+     * so every start gets exactly one end. The flow keeps the attempt and ends
+     * it with [endPurchase] on every way out.
+     */
+    fun startPurchase(store: String, product: String, plan: String, trial: Boolean, price: Double, currency: String): PurchaseAttempt {
+        val attempt = Sdk.newPurchaseAttempt(store, product, plan, trial, price, currency)
+        val previous = synchronized(this) {
+            val open = purchaseAttempt
+            purchaseAttempt = attempt
+            open
+        }
+        previous?.let { send(it.abandon()) }
+        send(attempt.start())
+        return attempt
+    }
+
+    /** The attempt in flight, for an end observed away from its start; null when none is. */
+    fun currentPurchase(): PurchaseAttempt? = purchaseAttempt
+
+    /**
+     * Sends [attempt]'s end, the one event [end] builds from it (complete,
+     * cancel, fail or abandon; the sdk builds nothing for an attempt already
+     * ended), and forgets the attempt.
+     */
+    fun endPurchase(attempt: PurchaseAttempt?, end: (PurchaseAttempt) -> ClientEvent?) {
+        if (attempt == null) {
+            return
+        }
+        synchronized(this) {
+            if (purchaseAttempt === attempt) {
+                purchaseAttempt = null
+            }
+        }
+        send(end(attempt))
+    }
+
+    /**
+     * A purchase that completed with no attempt in this process: the Solana Pay
+     * wallet an earlier version opened (MainNavHost), and a crypto invoice an
+     * earlier session started (CryptoPayViewModel). Every purchase this process
+     * starts goes through [startPurchase].
+     */
     fun purchaseCompleted(store: String, product: String, plan: String, trial: Boolean, price: Double, currency: String) =
         send(Sdk.newPurchaseCompletedEvent(store, product, plan, trial, price, currency))
-
-    fun purchaseCancelled(store: String, product: String, plan: String, trial: Boolean, price: Double, currency: String) =
-        send(Sdk.newPurchaseCancelledEvent(store, product, plan, trial, price, currency))
-
-    fun purchaseFailed(store: String, product: String, plan: String, trial: Boolean, price: Double, currency: String, errorClass: String) =
-        send(Sdk.newPurchaseFailedEvent(store, product, plan, trial, price, currency, errorClass))
 
     // ----- activation -----
 

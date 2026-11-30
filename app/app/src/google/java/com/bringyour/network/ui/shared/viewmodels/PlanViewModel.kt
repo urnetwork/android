@@ -203,24 +203,18 @@ class PlanViewModel @Inject constructor(
     var preferredOfferTag: String? = null
 
     /**
-     * What the purchase in flight is, for the purchase events: set by the
-     * purchaser when it starts the Play flow, consumed on the result.
+     * Ends the purchase attempt in flight (ClientEvents.startPurchase, from the
+     * purchaser) with the one outcome [end] builds: complete with the purchase
+     * token (sent as its hash, the store_ref that joins the ledger), cancel, or
+     * fail with a short error class. Every way the Play flow ends calls this,
+     * here and in MainActivity.upgradePlan; an attempt already ended builds
+     * nothing, so a second end is harmless.
      */
-    @Volatile
-    var pendingPurchaseEvent: PendingPurchaseEvent? = null
-
-    data class PendingPurchaseEvent(val plan: String, val trial: Boolean, val price: Double, val currency: String)
-
-    private fun emitPurchaseEvent(outcome: String, errorClass: String = "") {
-        val pending = pendingPurchaseEvent ?: return
-        pendingPurchaseEvent = null
-        val product = com.bringyour.network.analytics.ClientEvents.PRODUCT_PLAY_SUPPORTER
-        val store = com.bringyour.sdk.Sdk.EventStorePlay
-        when (outcome) {
-            "completed" -> com.bringyour.network.analytics.ClientEvents.purchaseCompleted(store, product, pending.plan, pending.trial, pending.price, pending.currency)
-            "cancelled" -> com.bringyour.network.analytics.ClientEvents.purchaseCancelled(store, product, pending.plan, pending.trial, pending.price, pending.currency)
-            else -> com.bringyour.network.analytics.ClientEvents.purchaseFailed(store, product, pending.plan, pending.trial, pending.price, pending.currency, errorClass)
-        }
+    fun endPurchase(end: (com.bringyour.sdk.PurchaseAttempt) -> com.bringyour.sdk.ClientEvent?) {
+        com.bringyour.network.analytics.ClientEvents.endPurchase(
+            com.bringyour.network.analytics.ClientEvents.currentPurchase(),
+            end,
+        )
     }
 
     /** The plan the next purchase buys: yearly is the highlighted default, monthly the quiet alternative. */
@@ -326,6 +320,7 @@ class PlanViewModel @Inject constructor(
                         billingUnavailable = true
                     }
                     if (purchaseRequested) {
+                        endPurchase { it.fail("play_setup_${billingResult.responseCode}", "") }
                         setChangePlanError("Billing setup error: ${billingResult.responseCode} ${billingResult.debugMessage}")
                         setInProgress(false)
                     } else {
@@ -336,6 +331,7 @@ class PlanViewModel @Inject constructor(
 
             override fun onBillingServiceDisconnected() {
                 if (purchaseRequested && inProgress) {
+                    endPurchase { it.fail("play_disconnected", "") }
                     setChangePlanError("Billing error: Disconnected")
                     setInProgress(false)
                 } else {
@@ -368,7 +364,7 @@ class PlanViewModel @Inject constructor(
 
             } else if (billingResult.responseCode == BillingResponseCode.USER_CANCELED) {
                 // Handle an error caused by a user cancelling the purchase flow.
-                emitPurchaseEvent("cancelled")
+                endPurchase { it.cancel() }
                 setInProgress(false)
                 Log.i("PlanViewModel", "purchases updated listener USER CANCELED")
             } else {
@@ -376,7 +372,7 @@ class PlanViewModel @Inject constructor(
                 // FIXME  show error message of billing error
 
                 val msg = "Billing error: ${billingResult.responseCode} ${billingResult.debugMessage}"
-                emitPurchaseEvent("failed", "play_${billingResult.responseCode}")
+                endPurchase { it.fail("play_${billingResult.responseCode}", "") }
 
                 setChangePlanError(msg)
                 setInProgress(false)
@@ -569,6 +565,14 @@ class PlanViewModel @Inject constructor(
             val hasPending = purchases.any {
                 it.purchaseState == Purchase.PurchaseState.PENDING
             }
+            if (emitSuccess) {
+                // the purchase the user just made is awaiting approval or payment:
+                // its attempt ends here, naming the token, which joins the ledger
+                // if the purchase completes later
+                purchases.firstOrNull { it.purchaseState == Purchase.PurchaseState.PENDING }?.let { pending ->
+                    endPurchase { it.fail("pending", pending.purchaseToken) }
+                }
+            }
             if (hasPending) {
                 _purchasePendingSequence.update { it + 1L }
                 // the PENDING -> PURCHASED flip can land days later, with the app
@@ -603,11 +607,19 @@ class PlanViewModel @Inject constructor(
         if (unacknowledgedPurchases.isEmpty()) {
             // every purchase reached a terminal answer in an earlier session:
             // celebrate only what the server credited then
-            val credited = purchasedSubscriptions.any {
+            val creditedPurchase = purchasedSubscriptions.firstOrNull {
                 PurchaseReporter.Result(
                     PurchaseReporter.reportedTerminalStatus(context, it.purchaseToken),
                     acknowledged = true
                 ).credited
+            }
+            val credited = creditedPurchase != null
+            if (emitSuccess) {
+                if (creditedPurchase != null) {
+                    endPurchase { it.complete(creditedPurchase.purchaseToken) }
+                } else {
+                    endPurchase { it.fail("not_credited", purchasedSubscriptions.first().purchaseToken) }
+                }
             }
             if (credited) {
                 emitSuccessOrRestored(emitSuccess, emitRestored)
@@ -620,7 +632,11 @@ class PlanViewModel @Inject constructor(
 
         val billingClient = _billingClient.value
         if (billingClient == null) {
-            // the proof is persisted and the worker is armed; nothing is lost
+            // the proof is persisted and the worker is armed; nothing is lost.
+            // Play took the purchase: its attempt completed
+            if (emitSuccess) {
+                endPurchase { it.complete(unacknowledgedPurchases.first().purchaseToken) }
+            }
             setChangePlanError("Billing error: client unavailable")
             if (updateProgress) {
                 setInProgress(false)
@@ -635,6 +651,11 @@ class PlanViewModel @Inject constructor(
             var wrongNetwork = false
             var invalid = false
             var deferred = false
+            // the token of the purchase behind each outcome, for the attempt's end
+            var creditedToken: String? = null
+            var wrongNetworkToken: String? = null
+            var invalidToken: String? = null
+            var deferredToken: String? = null
 
             for (purchase in unacknowledgedPurchases) {
                 val result = PurchaseReporter.reportAndAcknowledge(
@@ -644,14 +665,41 @@ class PlanViewModel @Inject constructor(
                     purchase
                 )
                 when (result.outcome) {
-                    PurchaseReportPolicy.Outcome.Credited -> credited = true
-                    PurchaseReportPolicy.Outcome.WrongNetwork -> wrongNetwork = true
-                    PurchaseReportPolicy.Outcome.Invalid -> invalid = true
+                    PurchaseReportPolicy.Outcome.Credited -> {
+                        credited = true
+                        creditedToken = creditedToken ?: purchase.purchaseToken
+                    }
+                    PurchaseReportPolicy.Outcome.WrongNetwork -> {
+                        wrongNetwork = true
+                        wrongNetworkToken = wrongNetworkToken ?: purchase.purchaseToken
+                    }
+                    PurchaseReportPolicy.Outcome.Invalid -> {
+                        invalid = true
+                        invalidToken = invalidToken ?: purchase.purchaseToken
+                    }
                     PurchaseReportPolicy.Outcome.NotThisNetwork -> Log.i(
                         TAG,
                         "PurchaseReporter: a purchase without an account link is not this network's"
                     )
-                    PurchaseReportPolicy.Outcome.Deferred -> deferred = true
+                    PurchaseReportPolicy.Outcome.Deferred -> {
+                        deferred = true
+                        deferredToken = deferredToken ?: purchase.purchaseToken
+                    }
+                }
+            }
+
+            // the purchase the user just made ends its attempt: Play took it
+            // (credited, or paid with the credit still on its way) or the server
+            // refused it. A purchase without an account link is not this
+            // network's and leaves the attempt open
+            if (emitSuccess) {
+                val completedToken = creditedToken ?: deferredToken
+                val wrongNetworkRef = wrongNetworkToken
+                val invalidRef = invalidToken
+                when {
+                    completedToken != null -> endPurchase { it.complete(completedToken) }
+                    wrongNetworkRef != null -> endPurchase { it.fail("wrong_network", wrongNetworkRef) }
+                    invalidRef != null -> endPurchase { it.fail("invalid", invalidRef) }
                 }
             }
 
@@ -722,7 +770,6 @@ class PlanViewModel @Inject constructor(
 
     private fun emitUpgradeSuccessIfNeeded(emitSuccess: Boolean) {
         if (emitSuccess) {
-            emitPurchaseEvent("completed")
             _upgradeSuccessSequence.update { it + 1L }
             viewModelScope.launch {
                 _onUpgradeSuccess.emit(Unit)
@@ -913,6 +960,8 @@ class PlanViewModel @Inject constructor(
 
     override fun onCleared() {
         _billingClient.value?.endConnection()
+        // the app is closing with a purchase still open: no outcome is coming
+        endPurchase { it.abandon() }
         super.onCleared()
     }
 

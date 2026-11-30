@@ -37,6 +37,7 @@ import com.bringyour.network.ui.shared.viewmodels.SubscriptionBalanceViewModel
 import com.bringyour.sdk.Sdk
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
+import com.bringyour.network.analytics.ClientEvents
 import com.bringyour.network.ui.theme.Black
 import com.bringyour.network.ui.theme.NeueBitLargeTextStyle
 import com.bringyour.network.ui.theme.TextMuted
@@ -71,6 +72,21 @@ fun IntroductionInitial(
         }
     }
     val redeemTransferBalanceSheetState = rememberFoldSafeSheetState()
+
+    // the plan picker is the onboarding's first paywall: paywall.shown once per
+    // presentation (saved, so a recreated step sends none). The welcome offer is
+    // issued as the step renders, so its own exposure is offer.screen.shown
+    var paywallShown by rememberSaveable { mutableStateOf(false) }
+    LaunchedEffect(Unit) {
+        if (!paywallShown) {
+            paywallShown = true
+            ClientEvents.paywallShown(
+                Sdk.PaywallEntryPointOnboardingPlan,
+                "",
+                subscriptionBalanceViewModel.onboardingOffer.value?.isActive == true,
+            )
+        }
+    }
 
     Scaffold(
         topBar = {

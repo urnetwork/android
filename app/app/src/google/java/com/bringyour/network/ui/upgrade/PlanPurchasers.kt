@@ -35,23 +35,22 @@ fun rememberPlanPurchaser(
                 PlanType.MONTHLY -> presentation.winback?.playOfferTag
             }?.takeIf { it.isNotEmpty() }
             planViewModel.setSelectedPlan(plan)
+            // a purchase in flight ignores the tap (upgrade does), and starts no attempt
+            if (planViewModel.inProgress) {
+                return@PlanPurchaser
+            }
             val yearly = plan == PlanType.YEARLY
             // a trial only when the offer the purchase buys has one: Play lists
             // none to an account that already had a trial
             val trial = yearly && 0 < planViewModel.yearlyTrialDays(planViewModel.preferredOfferTag)
-            val price = presentation.firstChargeAmount(plan)
-            planViewModel.pendingPurchaseEvent = PlanViewModel.PendingPurchaseEvent(
-                plan = if (yearly) Sdk.PlanYearly else Sdk.PlanMonthly,
-                trial = trial,
-                price = price,
-                currency = presentation.currency,
-            )
-            ClientEvents.purchaseStarted(
+            // the attempt every outcome of this purchase ends (PlanViewModel,
+            // MainActivity.upgradePlan), with its purchase id
+            ClientEvents.startPurchase(
                 Sdk.EventStorePlay,
                 ClientEvents.PRODUCT_PLAY_SUPPORTER,
                 if (yearly) Sdk.PlanYearly else Sdk.PlanMonthly,
                 trial,
-                price,
+                presentation.firstChargeAmount(plan),
                 presentation.currency,
             )
             planViewModel.upgrade()

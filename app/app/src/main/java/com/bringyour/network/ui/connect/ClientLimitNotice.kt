@@ -23,6 +23,7 @@ import androidx.navigation.NavController
 import com.bringyour.network.MainApplication
 import com.bringyour.network.R
 import com.bringyour.network.ui.Route
+import com.bringyour.network.ui.navigateToUpgrade
 import com.bringyour.network.ui.components.ButtonStyle
 import com.bringyour.network.ui.components.URButton
 import com.bringyour.network.ui.theme.TextMuted
@@ -100,7 +101,7 @@ fun ClientLimitNotice(navController: NavController) {
         ) {
             if (current.offersUpgrade) {
                 URButton(
-                    onClick = { navController.navigate(Route.Upgrade) },
+                    onClick = { navController.navigateToUpgrade(Sdk.PaywallEntryPointFeatureGate, Sdk.PaywallFeatureClientLimit) },
                     style = ButtonStyle.OUTLINE,
                     modifier = Modifier
                         .weight(1f)
