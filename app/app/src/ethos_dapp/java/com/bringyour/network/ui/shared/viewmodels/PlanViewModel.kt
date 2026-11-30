@@ -168,6 +168,8 @@ class PlanViewModel @Inject constructor(
      */
     val winbackStore: String = com.bringyour.sdk.Sdk.WinbackOfferStoreStripe
     val storeMonthlyOfferPrices: Map<String, com.bringyour.network.ui.upgrade.StorePrice> = emptyMap()
+    // no store offers here: the welcome offer's first year is the server's (PlanPresentations.build)
+    val storeYearlyOfferPrices: Map<String, com.bringyour.network.ui.upgrade.StorePrice> = emptyMap()
 
     /** The yearly plan's free trial on Stripe, in days. */
     val freeTrialDays: Int = com.bringyour.network.ui.upgrade.FREE_TRIAL_DAYS
