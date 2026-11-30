@@ -1,6 +1,5 @@
 package com.bringyour.network.ui.upgrade
 
-import android.net.Uri
 import android.webkit.WebView
 import android.widget.Toast
 import androidx.compose.foundation.background
@@ -43,7 +42,10 @@ import com.bringyour.sdk.Sdk
  * view: the server prepares the intent (StripeSheetRequest), the page mounts
  * Stripe's Payment Element on it, and navigates to the `return` url when the
  * purchase is done, which the web view intercepts; the purchase is then reported
- * to the server (StripePurchaseReport). Never an external browser. A trial the
+ * to the server (StripePurchaseReport). Never an external browser. The page's
+ * url is the SDK's (Sdk.buildPaySheetUrl), built from the server's answer, so
+ * the page says above the form what the card is charged and, for the trial,
+ * on which date, in the app's language. A trial the
  * server refuses when it is reported (its card failed the CVC check) ends the
  * confirmation and shows the refusal with Try again (MainNavHost), which opens
  * Get Pro for a new pay page.
@@ -126,20 +128,22 @@ fun rememberPlanPurchaser(
                     return@request
                 }
                 val secret = if (result.intentType == Sdk.StripeIntentTypeSetup) result.setupIntentClientSecret else result.paymentIntentClientSecret
-                if (secret.isNullOrEmpty()) {
+                // the pay page for that intent, with the first charge and (the
+                // trial) its date in the app's language; "" when there is
+                // nothing to confirm
+                val url = if (secret.isNullOrEmpty()) "" else Sdk.buildPaySheetUrl(
+                    result,
+                    planName,
+                    context.resources.configuration.locales[0].toLanguageTag(),
+                )
+                if (url.isNullOrEmpty()) {
                     subscriptionBalanceViewModel.cancelPurchaseConfirmation()
                     planViewModel.setInProgress(false)
                     Toast.makeText(context, notCompleted, Toast.LENGTH_SHORT).show()
                     return@request
                 }
                 payPage = PayPage(
-                    url = Uri.parse(PAY_SHEET_URL).buildUpon()
-                        .appendQueryParameter("cs", secret)
-                        .appendQueryParameter("pk", result.publishableKey)
-                        .appendQueryParameter("plan", planName)
-                        .appendQueryParameter("return", PAY_RETURN_URL)
-                        .build()
-                        .toString(),
+                    url = url,
                     plan = planName,
                     trial = 0 < result.trialDays,
                     price = result.amountFirstPeriodUsd,
@@ -151,7 +155,7 @@ fun rememberPlanPurchaser(
     }
 }
 
-private const val PAY_SHEET_URL = "https://ur.io/app/pay-sheet"
+// the pay page's hand-back (Sdk.PaySheetReturnLink, which the page's url carries)
 private const val PAY_RETURN_URL = "urnetwork://pay/done"
 
 /** The open pay page, for its events and its report (StripePurchaseReport). */
