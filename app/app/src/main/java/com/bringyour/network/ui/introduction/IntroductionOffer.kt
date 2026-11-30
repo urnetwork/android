@@ -22,7 +22,6 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.bringyour.network.R
@@ -130,22 +129,16 @@ fun IntroductionOffer(
                     )
                     Spacer(modifier = Modifier.height(8.dp))
                 }
+                // the headline states the offer itself, 25% off the first year
+                // (it read "3 months of Pro, free", which sounds like a longer trial)
                 Text(
                     if (offer != null) {
-                        pluralStringResource(id = R.plurals.offer_months_free_headline, count = offer.monthsFree, offer.monthsFree)
+                        stringResource(id = R.string.offer_percent_off_first_year, offer.percentOff)
                     } else {
                         stringResource(id = R.string.get_pro)
                     },
                     style = MaterialTheme.typography.headlineLarge
                 )
-                if (offer != null) {
-                    Spacer(modifier = Modifier.height(4.dp))
-                    Text(
-                        stringResource(id = R.string.offer_percent_off_first_year, offer.percentOff),
-                        style = MaterialTheme.typography.bodyLarge,
-                        color = TextMuted
-                    )
-                }
 
                 Spacer(modifier = Modifier.height(24.dp))
 
@@ -189,7 +182,7 @@ fun IntroductionOffer(
                         if (alternative != null) {
                             alternative.label
                         } else if (offer != null && trialOffered) {
-                            pluralStringResource(id = R.plurals.offer_cta_start_trial_months_free, count = offer.monthsFree, offer.monthsFree)
+                            stringResource(id = R.string.offer_cta_start_trial_percent_off, offer.percentOff)
                         } else if (trialOffered) {
                             stringResource(id = R.string.start_free_trial)
                         } else {

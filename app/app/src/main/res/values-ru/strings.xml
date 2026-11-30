@@ -1019,6 +1019,7 @@
     <string name="of_total">из %1$s</string>
     <string name="off">Выкл.</string>
     <string name="offer_available_until">Доступно до %1$s</string>
+    <string name="offer_cta_start_trial_percent_off">Начать пробный период со скидкой %1$d%% на первый год</string>
     <string name="offer_first_month_price">%1$s за первый месяц</string>
     <string name="offer_first_year_price">%1$s за первый год</string>
     <string name="offer_percent_off_first_month">Скидка %1$d%% на первый месяц</string>
@@ -1780,18 +1781,6 @@
         <item quantity="few">%1$d новых</item>
         <item quantity="many">%1$d новых</item>
         <item quantity="other">Новых: %1$d</item>
-    </plurals>
-    <plurals name="offer_cta_start_trial_months_free">
-        <item quantity="one">Начать пробный период с %1$d бесплатным месяцем</item>
-        <item quantity="few">Начать пробный период с %1$d бесплатными месяцами</item>
-        <item quantity="many">Начать пробный период с %1$d бесплатными месяцами</item>
-        <item quantity="other">Начать пробный период с %1$d бесплатными месяцами</item>
-    </plurals>
-    <plurals name="offer_months_free_headline">
-        <item quantity="one">%1$d месяц Pro бесплатно</item>
-        <item quantity="few">%1$d месяца Pro бесплатно</item>
-        <item quantity="many">%1$d месяцев Pro бесплатно</item>
-        <item quantity="other">%1$d месяцев Pro бесплатно</item>
     </plurals>
     <plurals name="offer_terms_first_year">
         <item quantity="one">%1$d день бесплатно, далее %2$s за первый год, затем %3$s/год. Отмена в любой момент.</item>

@@ -1019,6 +1019,7 @@
     <string name="of_total">toplam %1$s</string>
     <string name="off">Kapalı</string>
     <string name="offer_available_until">%1$s tarihine kadar geçerli</string>
+    <string name="offer_cta_start_trial_percent_off">Ücretsiz denemeyi başlat (ilk yılınızda %%%1$d indirim)</string>
     <string name="offer_first_month_price">İlk ayınız için %1$s</string>
     <string name="offer_first_year_price">İlk yılınız için %1$s</string>
     <string name="offer_percent_off_first_month">İlk ayınızda %%%1$d indirim</string>
@@ -1750,14 +1751,6 @@
     <plurals name="new_items_count">
         <item quantity="one">%1$d yeni</item>
         <item quantity="other">%1$d yeni</item>
-    </plurals>
-    <plurals name="offer_cta_start_trial_months_free">
-        <item quantity="one">Ücretsiz denemeyi başlat (%1$d ay ücretsiz)</item>
-        <item quantity="other">Ücretsiz denemeyi başlat (%1$d ay ücretsiz)</item>
-    </plurals>
-    <plurals name="offer_months_free_headline">
-        <item quantity="one">%1$d ay ücretsiz Pro</item>
-        <item quantity="other">%1$d ay ücretsiz Pro</item>
     </plurals>
     <plurals name="offer_terms_first_year">
         <item quantity="one">%1$d gün ücretsiz, ardından ilk yılınız için %2$s, sonrasında %3$s/yıl. İstediğiniz zaman iptal edin.</item>

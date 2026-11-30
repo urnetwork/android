@@ -1019,6 +1019,7 @@
     <string name="of_total">/ %1$s</string>
     <string name="off">オフ</string>
     <string name="offer_available_until">%1$sまで有効</string>
+    <string name="offer_cta_start_trial_percent_off">無料トライアルを開始（初年度%1$d%%オフ）</string>
     <string name="offer_first_month_price">初月 %1$s</string>
     <string name="offer_first_year_price">初年度 %1$s</string>
     <string name="offer_percent_off_first_month">初月%1$d%%オフ</string>
@@ -1735,12 +1736,6 @@
     </plurals>
     <plurals name="new_items_count">
         <item quantity="other">新着%1$d件</item>
-    </plurals>
-    <plurals name="offer_cta_start_trial_months_free">
-        <item quantity="other">無料トライアルを開始（%1$dか月無料付き）</item>
-    </plurals>
-    <plurals name="offer_months_free_headline">
-        <item quantity="other">Proが%1$dか月無料</item>
     </plurals>
     <plurals name="offer_terms_first_year">
         <item quantity="other">%1$d日間無料、初年度 %2$s、その後 %3$s/年。いつでもキャンセル可。</item>

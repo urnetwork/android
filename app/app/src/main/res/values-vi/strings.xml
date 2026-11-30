@@ -1019,6 +1019,7 @@
     <string name="of_total">trên %1$s</string>
     <string name="off">Tắt</string>
     <string name="offer_available_until">Có hiệu lực đến %1$s</string>
+    <string name="offer_cta_start_trial_percent_off">Bắt đầu dùng thử miễn phí, giảm %1$d%% cho năm đầu tiên</string>
     <string name="offer_first_month_price">%1$s cho tháng đầu tiên</string>
     <string name="offer_first_year_price">%1$s cho năm đầu tiên</string>
     <string name="offer_percent_off_first_month">Giảm %1$d%% cho tháng đầu tiên</string>
@@ -1735,12 +1736,6 @@
     </plurals>
     <plurals name="new_items_count">
         <item quantity="other">%1$d mới</item>
-    </plurals>
-    <plurals name="offer_cta_start_trial_months_free">
-        <item quantity="other">Bắt đầu dùng thử miễn phí, tặng %1$d tháng</item>
-    </plurals>
-    <plurals name="offer_months_free_headline">
-        <item quantity="other">%1$d tháng Pro miễn phí</item>
     </plurals>
     <plurals name="offer_terms_first_year">
         <item quantity="other">Miễn phí %1$d ngày, sau đó %2$s cho năm đầu, rồi %3$s/năm. Hủy bất cứ lúc nào.</item>

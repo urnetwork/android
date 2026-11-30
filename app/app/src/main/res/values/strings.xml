@@ -1027,6 +1027,7 @@
     <string name="of_total">of %1$s</string>
     <string name="off">Off</string>
     <string name="offer_available_until">Available until %1$s</string>
+    <string name="offer_cta_start_trial_percent_off">Start free trial with %1$d%% off your first year</string>
     <string name="offer_first_month_price">%1$s for your first month</string>
     <string name="offer_first_year_price">%1$s for your first year</string>
     <string name="offer_percent_off_first_month">%1$d%% off your first month</string>
@@ -1777,14 +1778,6 @@
     <plurals name="new_items_count">
         <item quantity="one">%1$d new</item>
         <item quantity="other">%1$d new</item>
-    </plurals>
-    <plurals name="offer_cta_start_trial_months_free">
-        <item quantity="one">Start free trial with %1$d month free</item>
-        <item quantity="other">Start free trial with %1$d months free</item>
-    </plurals>
-    <plurals name="offer_months_free_headline">
-        <item quantity="one">%1$d month of Pro, free</item>
-        <item quantity="other">%1$d months of Pro, free</item>
     </plurals>
     <plurals name="offer_terms_first_year">
         <item quantity="one">%1$d day free, then %2$s for your first year, then %3$s/year. Cancel anytime.</item>

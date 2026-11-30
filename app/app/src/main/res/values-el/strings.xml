@@ -1019,6 +1019,7 @@
     <string name="of_total">από %1$s</string>
     <string name="off">Ανενεργό</string>
     <string name="offer_available_until">Διαθέσιμο έως %1$s</string>
+    <string name="offer_cta_start_trial_percent_off">Ξεκίνα τη δωρεάν δοκιμή με %1$d%% έκπτωση στον πρώτο χρόνο</string>
     <string name="offer_first_month_price">%1$s για τον πρώτο μήνα</string>
     <string name="offer_first_year_price">%1$s για τον πρώτο χρόνο</string>
     <string name="offer_percent_off_first_month">%1$d%% έκπτωση στον πρώτο μήνα</string>
@@ -1750,14 +1751,6 @@
     <plurals name="new_items_count">
         <item quantity="one">%1$d νέο</item>
         <item quantity="other">%1$d νέα</item>
-    </plurals>
-    <plurals name="offer_cta_start_trial_months_free">
-        <item quantity="one">Ξεκίνα τη δωρεάν δοκιμή με %1$d μήνα δωρεάν</item>
-        <item quantity="other">Ξεκίνα τη δωρεάν δοκιμή με %1$d μήνες δωρεάν</item>
-    </plurals>
-    <plurals name="offer_months_free_headline">
-        <item quantity="one">%1$d μήνας Pro, δωρεάν</item>
-        <item quantity="other">%1$d μήνες Pro, δωρεάν</item>
     </plurals>
     <plurals name="offer_terms_first_year">
         <item quantity="one">%1$d ημέρα δωρεάν, έπειτα %2$s για τον πρώτο χρόνο, έπειτα %3$s/έτος. Ακύρωση οποτεδήποτε.</item>

@@ -1019,6 +1019,7 @@
     <string name="of_total">de %1$s</string>
     <string name="off">Desactivado</string>
     <string name="offer_available_until">Disponible hasta el %1$s</string>
+    <string name="offer_cta_start_trial_percent_off">Empezar la prueba gratis con un %1$d%% de descuento en tu primer año</string>
     <string name="offer_first_month_price">%1$s tu primer mes</string>
     <string name="offer_first_year_price">%1$s tu primer año</string>
     <string name="offer_percent_off_first_month">%1$d%% de descuento en tu primer mes</string>
@@ -1750,14 +1751,6 @@
     <plurals name="new_items_count">
         <item quantity="one">%1$d nuevo</item>
         <item quantity="other">%1$d nuevos</item>
-    </plurals>
-    <plurals name="offer_cta_start_trial_months_free">
-        <item quantity="one">Empezar la prueba gratis con %1$d mes gratis</item>
-        <item quantity="other">Empezar la prueba gratis con %1$d meses gratis</item>
-    </plurals>
-    <plurals name="offer_months_free_headline">
-        <item quantity="one">%1$d mes de Pro, gratis</item>
-        <item quantity="other">%1$d meses de Pro, gratis</item>
     </plurals>
     <plurals name="offer_terms_first_year">
         <item quantity="one">%1$d día gratis, después %2$s tu primer año, después %3$s/año. Cancela cuando quieras.</item>

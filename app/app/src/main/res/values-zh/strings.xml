@@ -1019,6 +1019,7 @@
     <string name="of_total">/ %1$s</string>
     <string name="off">关</string>
     <string name="offer_available_until">有效期至 %1$s</string>
+    <string name="offer_cta_start_trial_percent_off">开始免费试用，首年立减 %1$d%%</string>
     <string name="offer_first_month_price">首月 %1$s</string>
     <string name="offer_first_year_price">首年 %1$s</string>
     <string name="offer_percent_off_first_month">首月立减 %1$d%%</string>
@@ -1735,12 +1736,6 @@
     </plurals>
     <plurals name="new_items_count">
         <item quantity="other">%1$d 个新增</item>
-    </plurals>
-    <plurals name="offer_cta_start_trial_months_free">
-        <item quantity="other">开始免费试用，另享 %1$d 个月免费</item>
-    </plurals>
-    <plurals name="offer_months_free_headline">
-        <item quantity="other">Pro 免费 %1$d 个月</item>
     </plurals>
     <plurals name="offer_terms_first_year">
         <item quantity="other">免费 %1$d 天，首年 %2$s，之后 %3$s/年。可随时取消。</item>
