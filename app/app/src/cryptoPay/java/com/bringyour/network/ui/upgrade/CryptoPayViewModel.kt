@@ -12,6 +12,7 @@ import com.bringyour.sdk.CryptoPaymentStepList
 import com.bringyour.sdk.CryptoPaymentTab
 import com.bringyour.sdk.CryptoPaymentTabList
 import com.bringyour.sdk.DeviceLocal
+import com.bringyour.sdk.PurchaseAttempt
 import com.bringyour.sdk.Sdk
 import com.bringyour.sdk.StringList
 import com.bringyour.sdk.Sub
@@ -63,6 +64,9 @@ class CryptoPayViewModel @Inject constructor(
 
     // the invoice whose payment was reported, so it is reported once
     private var paidIntentId: String? = null
+
+    // the purchase attempt of the invoice this session started (ClientEvents.startPurchase)
+    private var purchaseAttempt: PurchaseAttempt? = null
 
     private val _invoice = MutableStateFlow(CryptoInvoiceSnapshot())
     val invoice: StateFlow<CryptoInvoiceSnapshot> = _invoice.asStateFlow()
@@ -144,8 +148,10 @@ class CryptoPayViewModel @Inject constructor(
         closing.stop()
         owner?.closeViewController(closing)
         // what this view model held of the network's invoice goes with its
-        // device (a sign-out, or another network): the next starts fresh
+        // device (a sign-out, or another network): the next starts fresh, and
+        // the purchase this session started has no outcome to wait for here
         startRequest = null
+        endPurchase { it.abandon() }
         paidIntentId = null
         _invoice.value = CryptoInvoiceSnapshot()
         _sheetVisible.value = false
@@ -218,6 +224,11 @@ class CryptoPayViewModel @Inject constructor(
         // the controller is starting once this returns, and drops any answer
         // for the invoice it held: what it reports from here is this start's
         startRequest = StartRequest(asset, plan)
+        // the purchase attempt this invoice ends; its price is the quote's, once
+        // the server names it
+        purchaseEvent(asset)?.let { (store, product) ->
+            purchaseAttempt = ClientEvents.startPurchase(store, product, CryptoPayment.eventPlan(plan), false, -1.0, USD)
+        }
         _sheetVisible.value = true
         opened.startInvoice(asset, plan, "", storefrontCountry)
         refresh()
@@ -260,9 +271,7 @@ class CryptoPayViewModel @Inject constructor(
             return
         }
         if (current.phase == Sdk.CryptoInvoicePhaseOpen) {
-            purchaseEvent(current.asset)?.let { (store, product) ->
-                ClientEvents.purchaseCancelled(store, product, CryptoPayment.eventPlan(current.plan), false, current.priceUsd, USD)
-            }
+            endPurchase { it.cancel() }
         }
         controller?.dismiss()
         refresh()
@@ -357,6 +366,13 @@ class CryptoPayViewModel @Inject constructor(
      * its year of Pro (the sdk's CryptoPaymentEventProduct, pro_yearly_<ticker>);
      * null for anything that is not a coin.
      */
+    /** Ends this session's purchase attempt with the one outcome [end] builds, once. */
+    private fun endPurchase(end: (PurchaseAttempt) -> com.bringyour.sdk.ClientEvent?) {
+        val attempt = purchaseAttempt ?: return
+        purchaseAttempt = null
+        ClientEvents.endPurchase(attempt, end)
+    }
+
     private fun purchaseEvent(asset: String): Pair<String, String>? {
         val store = eventStore(asset) ?: return null
         val product = Sdk.cryptoPaymentEventProduct(asset)?.takeIf { it.isNotEmpty() } ?: return null
@@ -399,9 +415,8 @@ class CryptoPayViewModel @Inject constructor(
                 Sdk.CryptoInvoicePhaseOpen, Sdk.CryptoInvoicePhasePaid -> {
                     startRequest = null
                     _unavailable.update { it - request.asset }
-                    purchaseEvent(next.asset)?.let { (store, product) ->
-                        ClientEvents.purchaseStarted(store, product, CryptoPayment.eventPlan(next.plan), false, next.priceUsd, USD)
-                    }
+                    // the quote is the price the attempt's end names
+                    purchaseAttempt?.setTerms(false, next.priceUsd, USD)
                 }
                 Sdk.CryptoInvoicePhaseFailed -> {
                     startRequest = null
@@ -409,9 +424,7 @@ class CryptoPayViewModel @Inject constructor(
                     if (refusal == CryptoStartRefusal.Unavailable) {
                         _unavailable.update { it + request.asset }
                     }
-                    purchaseEvent(request.asset)?.let { (store, product) ->
-                        ClientEvents.purchaseFailed(store, product, CryptoPayment.eventPlan(request.plan), false, 0.0, USD, next.errorCode.ifEmpty { START_FAILED })
-                    }
+                    endPurchase { it.fail(next.errorCode.ifEmpty { START_FAILED }, "") }
                     _sheetVisible.value = false
                     refuse(refusal)
                     // back to none, so the next start begins from nothing
@@ -427,8 +440,16 @@ class CryptoPayViewModel @Inject constructor(
 
         if (CryptoPayment.isPaid(next) && next.intentId.isNotEmpty() && next.intentId != paidIntentId) {
             paidIntentId = next.intentId
-            purchaseEvent(next.asset)?.let { (store, product) ->
-                ClientEvents.purchaseCompleted(store, product, CryptoPayment.eventPlan(next.plan), false, next.priceUsd, USD)
+            // a coin's purchase names no store record (the payment's link to the
+            // account is kept 30 days only). An invoice an earlier session started
+            // has no attempt here: it completes without one, as it always did
+            val attempt = purchaseAttempt
+            if (attempt != null) {
+                endPurchase { it.complete("") }
+            } else {
+                purchaseEvent(next.asset)?.let { (store, product) ->
+                    ClientEvents.purchaseCompleted(store, product, CryptoPayment.eventPlan(next.plan), false, next.priceUsd, USD)
+                }
             }
             _sheetVisible.value = false
             _paidSequence.update { it + 1L }

@@ -460,20 +460,33 @@ class SubscriptionBalanceViewModel @Inject constructor(
      * Reports a finished card purchase to the server (StripePurchaseReport), after
      * confirmPurchase, so the confirmation's baseline predates the credit. A credit
      * refreshes the balance at once; a refusal ends the confirmation and shows why
-     * ([purchaseRefusal]), and runs [onRefused] (the purchaser's failed event).
+     * ([purchaseRefusal]). [onAnswered] runs once, on the main thread, with the
+     * refusal, or null for any other end of the report (credited, still pending,
+     * no answer, nothing to report), and the store id the purchase's attempt ends
+     * with (the invoice the answer names, else the subscription id): the purchaser
+     * ends its purchase attempt with them.
      */
-    fun reportCardPurchase(api: Api?, subscriptionId: String?, onRefused: (StripePurchaseRefusal) -> Unit) {
+    fun reportCardPurchase(
+        api: Api?,
+        subscriptionId: String?,
+        onAnswered: (refusal: StripePurchaseRefusal?, storeId: String) -> Unit,
+    ) {
         val id = subscriptionId?.trim().orEmpty()
         reportedCardPurchase = id
         StripePurchaseReport.report(
             api = api,
             subscriptionId = id,
-            onCredited = fetchSubscriptionBalance,
-            onRefused = { refusal ->
-                if (purchaseRefused(id, refusal)) {
-                    onRefused(refusal)
-                }
+            onCredited = { storeId ->
+                fetchSubscriptionBalance()
+                onAnswered(null, storeId)
             },
+            onRefused = { refusal, storeId ->
+                // the refusal shows only for the purchase reported last; it ends
+                // its own purchase's attempt either way
+                purchaseRefused(id, refusal)
+                onAnswered(refusal, storeId)
+            },
+            onOther = { storeId -> onAnswered(null, storeId) },
         )
     }
 

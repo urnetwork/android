@@ -31,31 +31,49 @@ import com.bringyour.sdk.VerifyStripeCheckoutCallback
  */
 object StripePurchaseReport {
 
+    /**
+     * Exactly one of [onCredited], [onRefused] and [onOther] runs, on the main
+     * thread: [onOther] for every end that is neither a credit nor a refusal (a
+     * pending answer, no answer, or nothing to report). Each gets the store id
+     * the purchase's attempt ends with (Sdk.purchaseReportStoreId): the invoice
+     * the answer names, which the server's ledgers key the credit on, else the
+     * subscription id the purchase was reported by.
+     */
     fun report(
         api: Api?,
         subscriptionId: String?,
-        onCredited: () -> Unit,
-        onRefused: (StripePurchaseRefusal) -> Unit,
+        onCredited: (storeId: String) -> Unit,
+        onRefused: (refusal: StripePurchaseRefusal, storeId: String) -> Unit,
+        onOther: (storeId: String) -> Unit = {},
     ) {
+        val main = Handler(Looper.getMainLooper())
         val id = subscriptionId?.trim().orEmpty()
         if (api == null || id.isEmpty()) {
             Log.i(TAG, "card purchase not reported: ${if (api == null) "no api" else "no subscription id"}")
+            main.post { onOther(id) }
             return
         }
         val args = VerifyStripeCheckoutArgs()
         args.subscriptionId = id
         api.reportStripePurchase(args, VerifyStripeCheckoutCallback { result, err ->
             // a Go thread: the refresh and the refusal go to the main thread
+            val storeId = Sdk.purchaseReportStoreId(result, id)
             when {
-                err != null -> Log.i(TAG, "card purchase report: no answer: ${err.message}")
-                result == null -> Log.i(TAG, "card purchase report: empty answer")
+                err != null -> {
+                    Log.i(TAG, "card purchase report: no answer: ${err.message}")
+                    main.post { onOther(storeId) }
+                }
+                result == null -> {
+                    Log.i(TAG, "card purchase report: empty answer")
+                    main.post { onOther(storeId) }
+                }
                 else -> {
                     val refusal = result.error?.let { StripePurchaseRefusal(it.code ?: "", it.message ?: "") }
                     Log.i(TAG, "card purchase report: ${result.status}${refusal?.let { " ${it.errorClass}" } ?: ""}")
                     when (val outcome = outcome(result.status, refusal)) {
-                        is Outcome.Refused -> Handler(Looper.getMainLooper()).post { onRefused(outcome.refusal) }
-                        Outcome.Credited -> Handler(Looper.getMainLooper()).post { onCredited() }
-                        Outcome.None -> Unit
+                        is Outcome.Refused -> main.post { onRefused(outcome.refusal, storeId) }
+                        Outcome.Credited -> main.post { onCredited(storeId) }
+                        Outcome.None -> main.post { onOther(storeId) }
                     }
                 }
             }

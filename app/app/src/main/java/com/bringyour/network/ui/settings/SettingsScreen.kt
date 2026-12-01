@@ -115,6 +115,7 @@ import com.bringyour.network.ui.components.PlanAccountNameLine
 import com.bringyour.sdk.Sdk
 import com.bringyour.network.TAG
 import com.bringyour.network.ui.Route
+import com.bringyour.network.ui.navigateToUpgrade
 import com.bringyour.network.ui.components.ButtonStyle
 import com.bringyour.network.ui.components.URButton
 import com.bringyour.network.ui.shared.models.ProvideControlMode
@@ -1753,7 +1754,7 @@ private fun SettingsScreen(
                                     modifier = Modifier
                                         .fillMaxWidth()
                                         .clickable {
-                                            navController.navigate(Route.Upgrade)
+                                            navController.navigateToUpgrade(Sdk.PaywallEntryPointGetPro)
                                         },
                                     horizontalArrangement = Arrangement.SpaceBetween,
                                     verticalAlignment = Alignment.CenterVertically
@@ -1785,7 +1786,7 @@ private fun SettingsScreen(
                             color = BlueMedium
                         ),
                         modifier = Modifier.clickable {
-                            navController.navigate(Route.Upgrade)
+                            navController.navigateToUpgrade(Sdk.PaywallEntryPointGetPro)
                         }
                     )
                 }
