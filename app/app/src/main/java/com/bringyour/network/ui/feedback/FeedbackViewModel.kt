@@ -40,6 +40,14 @@ class FeedbackViewModel @Inject constructor(
         private set
 
     /**
+     * The answer the email link that opened the form carried (its why=), sent
+     * with the next feedback as its email reason, so the server stores it with
+     * the feedback (the sdk sends only the emails' reason ids, never free
+     * text), and cleared once a feedback is sent. Main thread only.
+     */
+    private var emailReason = ""
+
+    /**
      * A campaign feedback link (ur.io/f/<token>?r=n|why=x) parked its values
      * on the application; resolve the token with the server and pre-fill the
      * rating or reason once, then drop the pending value.
@@ -48,6 +56,9 @@ class FeedbackViewModel @Inject constructor(
         val app = appContext as? com.bringyour.network.MainApplication ?: return
         val prefill = app.pendingFeedbackPrefill.value ?: return
         app.pendingFeedbackPrefill.value = null
+        // the link's own answer: the token's reason below is blank for some
+        // re-engagement answers the landing page already resolved
+        emailReason = prefill.reason
         val api = deviceManager.device?.api ?: return
         api.onboardingFeedbackToken(prefill.token, prefill.rating.toLong(), prefill.reason) { result, err ->
             viewModelScope.launch {
@@ -87,17 +98,26 @@ class FeedbackViewModel @Inject constructor(
         val api = device?.api ?: return@FeedbackSender false
 
         val reason = prefillReason
+        val sentEmailReason = emailReason
         val feedbackArgs = FeedbackSendArgs()
         val needs = FeedbackSendNeeds()
         needs.other = text
         feedbackArgs.starCount = stars.toLong()
         feedbackArgs.needs = needs
+        feedbackArgs.emailReason = sentEmailReason
 
         api.sendFeedback(feedbackArgs) { result, err ->
             if (err != null || result == null) {
                 Log.i(TAG, "error sending feedback: ${err?.message}")
                 done(true)
                 return@sendFeedback
+            }
+
+            // the email's answer went with this feedback; a later one is not the email's
+            viewModelScope.launch {
+                if (emailReason == sentEmailReason) {
+                    emailReason = ""
+                }
             }
 
             com.bringyour.network.analytics.ClientEvents.feedbackSubmitted(
