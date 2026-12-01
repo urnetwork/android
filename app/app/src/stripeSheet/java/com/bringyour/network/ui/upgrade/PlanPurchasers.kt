@@ -90,10 +90,11 @@ fun rememberPlanPurchaser(
                     // refuses a trial whose card failed its CVC check; after
                     // onPurchaseSuccess, so the confirmation's baseline predates the credit.
                     // The report's answer ends the attempt: refused, or else completed,
-                    // with the subscription id the server keeps with the invoices
-                    subscriptionBalanceViewModel.reportCardPurchase(planViewModel.api, inFlight?.subscriptionId) { refusal ->
+                    // with the invoice the answer names (the server's ledgers key the
+                    // credit on it), else the subscription id
+                    subscriptionBalanceViewModel.reportCardPurchase(planViewModel.api, inFlight?.subscriptionId) { refusal, storeId ->
                         ClientEvents.endPurchase(attempt) {
-                            if (refusal != null) it.fail(refusal.errorClass, subscriptionId) else it.complete(subscriptionId)
+                            if (refusal != null) it.fail(refusal.errorClass, storeId) else it.complete(storeId)
                         }
                     }
                 }

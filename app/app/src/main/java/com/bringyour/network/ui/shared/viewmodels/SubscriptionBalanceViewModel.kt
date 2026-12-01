@@ -462,25 +462,31 @@ class SubscriptionBalanceViewModel @Inject constructor(
      * refreshes the balance at once; a refusal ends the confirmation and shows why
      * ([purchaseRefusal]). [onAnswered] runs once, on the main thread, with the
      * refusal, or null for any other end of the report (credited, still pending,
-     * no answer, nothing to report): the purchaser ends its purchase attempt with it.
+     * no answer, nothing to report), and the store id the purchase's attempt ends
+     * with (the invoice the answer names, else the subscription id): the purchaser
+     * ends its purchase attempt with them.
      */
-    fun reportCardPurchase(api: Api?, subscriptionId: String?, onAnswered: (StripePurchaseRefusal?) -> Unit) {
+    fun reportCardPurchase(
+        api: Api?,
+        subscriptionId: String?,
+        onAnswered: (refusal: StripePurchaseRefusal?, storeId: String) -> Unit,
+    ) {
         val id = subscriptionId?.trim().orEmpty()
         reportedCardPurchase = id
         StripePurchaseReport.report(
             api = api,
             subscriptionId = id,
-            onCredited = {
+            onCredited = { storeId ->
                 fetchSubscriptionBalance()
-                onAnswered(null)
+                onAnswered(null, storeId)
             },
-            onRefused = { refusal ->
+            onRefused = { refusal, storeId ->
                 // the refusal shows only for the purchase reported last; it ends
                 // its own purchase's attempt either way
                 purchaseRefused(id, refusal)
-                onAnswered(refusal)
+                onAnswered(refusal, storeId)
             },
-            onOther = { onAnswered(null) },
+            onOther = { storeId -> onAnswered(null, storeId) },
         )
     }
 
