@@ -233,6 +233,9 @@ class LoginActivity : AppCompatActivity() {
                                             Log.i(TAG, "install referrer: referral code")
                                             referralCode = code
                                         }
+                                        // the install's campaign labels, sent with the
+                                        // sign-up (SignupAcquisition)
+                                        SignupAcquisition.keepInstallReferrer(applicationContext, referrer)
                                     } catch (e: Exception) {
                                         // do nothing
                                     }
