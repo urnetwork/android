@@ -30,6 +30,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavHostController
 import com.bringyour.network.R
+import com.bringyour.network.analytics.ClientEvents
 import com.bringyour.network.ui.IntroRoute
 import com.bringyour.network.ui.components.redeemTransferBalanceCode.RedeemTransferBalanceCodeSheet
 import com.bringyour.network.ui.shared.viewmodels.PlanViewModel
@@ -37,7 +38,6 @@ import com.bringyour.network.ui.shared.viewmodels.SubscriptionBalanceViewModel
 import com.bringyour.sdk.Sdk
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
-import com.bringyour.network.analytics.ClientEvents
 import com.bringyour.network.ui.theme.Black
 import com.bringyour.network.ui.theme.NeueBitLargeTextStyle
 import com.bringyour.network.ui.theme.TextMuted
@@ -62,12 +62,25 @@ fun IntroductionInitial(
     val storePaywall = planViewModel.storePaywall
     val sells = storePaywall == Sdk.StorePaywallSell
 
-    // the welcome offer is issued the moment this plan step renders (idempotent
-    // on the server; never for the in-app holdout, nor where the store cannot
-    // sell), so the card can show it
+    // The onboarding's welcome offer decision (Sdk.welcomeOfferShows), once the
+    // plan response has the in-app offer's arm: the offer is issued the moment
+    // this plan step renders (idempotent on the server), so the card can show
+    // it, except for the in-app holdout and where the store cannot sell. The
+    // decision is recorded once per run in every arm, the holdout included
+    // (offer.screen.eligible): the in-app offer experiments read their
+    // exposure from it.
     val experiments by subscriptionBalanceViewModel.experiments.collectAsState()
+    var offerDecisionRecorded by rememberSaveable { mutableStateOf(false) }
     LaunchedEffect(experiments, sells) {
-        if (experiments != null && !subscriptionBalanceViewModel.isOfferHoldout && sells) {
+        if (experiments == null) {
+            return@LaunchedEffect
+        }
+        val (experiment, variant) = subscriptionBalanceViewModel.offerExperiment
+        if (!offerDecisionRecorded) {
+            offerDecisionRecorded = true
+            ClientEvents.offerScreenEligible(Sdk.OfferSurfaceIntroStep, experiment, variant, sells)
+        }
+        if (Sdk.welcomeOfferShows(variant, sells)) {
             subscriptionBalanceViewModel.issueOnboardingOffer(Sdk.OfferSurfaceIntroStep)
         }
     }

@@ -92,6 +92,16 @@ object ClientEvents {
 
     fun offerDeclined(control: String, elapsedMs: Long) = send(Sdk.newOfferDeclinedEvent(control, elapsedMs))
 
+    /**
+     * `offer.screen.eligible`: the onboarding's welcome offer decision
+     * (Sdk.welcomeOfferShows), sent in every arm, the holdout too, so the
+     * in-app offer experiments count the networks that reached it. None when
+     * the offer cannot be shown here in any arm (`available` false); the
+     * server keeps the first per network and surface.
+     */
+    fun offerScreenEligible(surface: String, experiment: String, variant: String, available: Boolean) =
+        send(Sdk.newOfferScreenEligibleEvent(surface, experiment, variant, available))
+
     // ----- the paywall -----
 
     /**
