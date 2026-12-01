@@ -6,8 +6,8 @@ import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.bringyour.hotspot.HotspotProxy
-import com.bringyour.hotspot.HotspotProxyStatus
 import com.bringyour.network.HotspotProxyManager
+import com.bringyour.sdk.HotspotProxyStatus
 import com.bringyour.sdk.Sub
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.Dispatchers
