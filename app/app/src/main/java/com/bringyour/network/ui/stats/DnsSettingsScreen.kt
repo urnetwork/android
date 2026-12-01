@@ -93,7 +93,8 @@ private const val DNS_BLOCKED_COUNT_POLL_MILLIS = 2000L
 /**
  * The device's dns resolver settings (connect ADBLOCK3RD F1, F2): the
  * connection region, then the traffic dns. The traffic dns opens on the
- * selection in force with its status, then the sdk's picks in their order:
+ * selection in force with its status and this device's recent lookups, live
+ * while the screen shows, then the sdk's picks in their order:
  * URnetwork (default), the preset groups, Custom and, when the exit's country
  * has one, its regional recommendation. A pick applies at once, a personal
  * preset once its id is saved, and Custom opens today's editor, whose changes
@@ -106,6 +107,7 @@ fun DnsSettingsScreen(
     navController: NavController,
     dnsSettingsViewModel: DnsSettingsViewModel = hiltViewModel(),
     blockerViewModel: BlockerViewModel = hiltViewModel(),
+    dnsLookupsViewModel: DnsLookupsViewModel = hiltViewModel(),
 ) {
 
     var draft by remember { mutableStateOf<DnsSettingsUi?>(null) }
@@ -276,6 +278,17 @@ fun DnsSettingsScreen(
                         Spacer(modifier = Modifier.height(16.dp))
                     }
                 }
+
+                /**
+                 * This device's recent lookups and their results, as the split
+                 * rules screen lists routing activity
+                 */
+                DnsLookupsSection(
+                    lookups = dnsLookupsViewModel.dnsLookups,
+                    countryName = dnsSettingsViewModel::countryName,
+                )
+
+                Spacer(modifier = Modifier.height(16.dp))
 
                 /**
                  * The picks, in the sdk's order and groups. No pick is

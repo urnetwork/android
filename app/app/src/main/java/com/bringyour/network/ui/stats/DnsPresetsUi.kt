@@ -210,7 +210,8 @@ fun dnsPickSelected(pick: DnsPickUi, selection: DnsSelectionUi?): Boolean {
 /**
  * The string of a localization key id the sdk hands the screens: a group
  * heading, a pick's label or line, a summary, a status or verification line,
- * a personal id note, an error id or a pill. Each id is its string's name.
+ * a personal id note, an error id, a pill, or a lookup's result or source.
+ * Each id is its string's name.
  * Null for an empty id, or one this build does not know, which shows nothing.
  */
 fun dnsKeyResId(keyId: String): Int? = when (keyId) {
@@ -286,6 +287,16 @@ fun dnsKeyResId(keyId: String): Int? = when (keyId) {
     // the pills
     "dns_pill_recommended" -> R.string.dns_pill_recommended
     "dns_pill_defaults" -> R.string.dns_pill_defaults
+    // a lookup's result, and who answered it besides the picks' labels and
+    // the preset names (DescribeDnsLookup)
+    "dns_lookup_no_records" -> R.string.dns_lookup_no_records
+    "dns_lookup_blocked" -> R.string.dns_lookup_blocked
+    "dns_lookup_failed" -> R.string.dns_lookup_failed
+    "dns_lookup_truncated" -> R.string.dns_lookup_truncated
+    "dns_lookup_source_failover" -> R.string.dns_lookup_source_failover
+    "dns_lookup_source_local" -> R.string.dns_lookup_source_local
+    "fast_dns_on_connect" -> R.string.fast_dns_on_connect
+    "dns_builtin_blocker_label" -> R.string.dns_builtin_blocker_label
     else -> null
 }
 
