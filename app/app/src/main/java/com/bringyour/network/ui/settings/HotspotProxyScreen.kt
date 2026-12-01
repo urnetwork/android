@@ -38,7 +38,6 @@ import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.navigation.NavController
-import com.bringyour.hotspot.Hotspot
 import com.bringyour.network.R
 import com.bringyour.network.ui.components.ButtonStyle
 import com.bringyour.network.ui.components.URButton
@@ -49,6 +48,7 @@ import com.bringyour.network.ui.components.tabletReadableColumn
 import com.bringyour.network.ui.theme.Black
 import com.bringyour.network.ui.theme.TextMuted
 import com.bringyour.network.ui.theme.TopBarTitleTextStyle
+import com.bringyour.sdk.Sdk
 
 /**
  * Account > Settings > Hotspot proxy: lets the devices on this phone's Wi-Fi
@@ -149,12 +149,12 @@ private fun HotspotProxyContent(
             Spacer(modifier = Modifier.height(24.dp))
 
             when (status.errorId) {
-                Hotspot.HotspotProxyErrorNoHotspot -> Text(
+                Sdk.HotspotProxyErrorNoHotspot -> Text(
                     stringResource(id = R.string.hotspot_proxy_waiting_for_hotspot),
                     style = MaterialTheme.typography.bodyMedium,
                     color = TextMuted,
                 )
-                Hotspot.HotspotProxyErrorListenFailed -> URInlineErrorText(
+                Sdk.HotspotProxyErrorListenFailed -> URInlineErrorText(
                     stringResource(id = R.string.hotspot_proxy_listen_failed)
                 )
             }
