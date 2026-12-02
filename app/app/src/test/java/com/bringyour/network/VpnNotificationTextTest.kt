@@ -267,9 +267,9 @@ class VpnNotificationTextTest {
             assertTrue(name, block.contains("R.string.$name)") || block.contains("R.string.$name,"))
         }
         assertTrue(block, block.contains("R.plurals.provider_count"))
-        val build = service.substring(
-            service.indexOf("    private fun buildForegroundNotification("),
+        val content = service.substring(
+            service.indexOf("    private fun foregroundNotificationContent()"),
         ).let { it.substring(0, it.indexOf("\n    }\n")) }
-        assertTrue(build, build.contains("vpnNotificationText(presentation, notificationStrings)"))
+        assertTrue(content, content.contains("vpnNotificationContent(presentation, notificationStrings)"))
     }
 }

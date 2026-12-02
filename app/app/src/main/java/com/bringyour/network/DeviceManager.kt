@@ -11,6 +11,7 @@ import com.bringyour.sdk.NetworkSpace
 import com.bringyour.sdk.PerformanceProfile
 import com.bringyour.sdk.Sdk
 import com.bringyour.sdk.Sub
+import java.util.concurrent.Executors
 import javax.inject.Inject
 import javax.inject.Singleton
 
@@ -105,6 +106,9 @@ class DeviceManager @Inject constructor(
     }
 
     private val deviceLock = Any()
+
+    // runs the settings edits that commit to storage, one at a time
+    private val settingsEdits = Executors.newSingleThreadExecutor { Thread(it, "settings-edit") }
 
     // set by the application; fired when the sdk detects the stored auth is
     // no longer valid on the server (e.g. the client was removed) and has
@@ -292,9 +296,13 @@ class DeviceManager @Inject constructor(
      * [deviceLock] serializes an edit with [initDevice] handing the persisted
      * list to a new device, so an edit made while connecting is not lost.
      *
+     * The device and the local state both commit the edit to storage before
+     * they answer: never on the main thread
+     * ([editBlockActionOverridesInBackground]).
+     *
      * @return false when there was nowhere to apply the edit
      */
-    fun editBlockActionOverrides(
+    private fun editBlockActionOverrides(
         live: (DeviceLocal) -> Unit,
         persisted: (BlockActionOverrideList?) -> BlockActionOverrideList?,
     ): Boolean {
@@ -312,6 +320,24 @@ class DeviceManager @Inject constructor(
                     return runCatching { localState.blockActionOverrides = next }.isSuccess
                 }
             }
+        }
+    }
+
+    /**
+     * Applies an overrides edit off the main thread, one at a time in the order
+     * asked for, then runs [done], on the thread the edit ran on. An edit asked
+     * for is applied whatever becomes of the screen it was made on. Play
+     * Android vitals, 60 days to 12-02: the tap that added an app rule waited
+     * for the storage.
+     */
+    fun editBlockActionOverridesInBackground(
+        live: (DeviceLocal) -> Unit,
+        persisted: (BlockActionOverrideList?) -> BlockActionOverrideList?,
+        done: () -> Unit,
+    ) {
+        settingsEdits.execute {
+            editBlockActionOverrides(live, persisted)
+            done()
         }
     }
 

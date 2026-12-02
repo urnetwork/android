@@ -540,11 +540,23 @@ class BlockActionsViewModel @Inject constructor(
 
     /**
      * The mutations below each land in exactly one place, the live device or
-     * the persisted list; see [DeviceManager.editBlockActionOverrides]
+     * the persisted list, off the main thread and in the order made; see
+     * [DeviceManager.editBlockActionOverridesInBackground]
      */
+    private fun editOverrides(
+        live: (DeviceLocal) -> Unit,
+        persisted: (BlockActionOverrideList?) -> BlockActionOverrideList?,
+    ) {
+        deviceManager.editBlockActionOverridesInBackground(live, persisted) {
+            viewModelScope.launch {
+                updateOverrides()
+            }
+        }
+    }
+
     private fun addOverride(override: BlockActionOverride) {
         val id = override.overrideId?.idStr
-        deviceManager.editBlockActionOverrides(
+        editOverrides(
             live = { device -> device.addBlockActionOverride(override) },
             // replaces any override with the same id, as the device does
             persisted = { current ->
@@ -552,11 +564,10 @@ class BlockActionsViewModel @Inject constructor(
                     .also { it.add(override) }
             },
         )
-        updateOverrides()
     }
 
     private fun removeOverride(id: String) {
-        deviceManager.editBlockActionOverrides(
+        editOverrides(
             live = { device ->
                 val list = device.blockActionOverrides
                 val n = list?.len() ?: 0
@@ -574,11 +585,10 @@ class BlockActionsViewModel @Inject constructor(
                 }
             },
         )
-        updateOverrides()
     }
 
     private fun replaceOverrides(transform: (BlockActionOverride) -> BlockActionOverride) {
-        deviceManager.editBlockActionOverrides(
+        editOverrides(
             live = { device ->
                 device.blockActionOverrides?.let { list ->
                     device.setBlockActionOverrides(rebuildOverrides(list, transform))
@@ -586,7 +596,6 @@ class BlockActionsViewModel @Inject constructor(
             },
             persisted = { current -> current?.let { rebuildOverrides(it, transform) } },
         )
-        updateOverrides()
     }
 
     /**

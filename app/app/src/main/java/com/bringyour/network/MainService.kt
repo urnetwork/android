@@ -33,6 +33,7 @@ import com.bringyour.sdk.Sdk
 import com.bringyour.sdk.Sub
 import com.bringyour.sdk.WindowStatus
 import java.net.InetAddress
+import java.util.concurrent.atomic.AtomicReference
 import kotlin.concurrent.thread
 import kotlin.math.roundToInt
 
@@ -175,6 +176,32 @@ import kotlin.math.roundToInt
     private val slowInternetCheck = Runnable { updateSlowInternetNotice() }
     // the slow content's large icons by level, 0 for back to normal, made once
     private val tunnelLargeIcons = arrayOfNulls<Bitmap>(tunnelLevelDepths.size + 1)
+    // what the notification last posted says, main thread only
+    private val notificationPosts by lazy(LazyThreadSafetyMode.NONE) {
+        // the platform's own Application in a restricted process (onCreate)
+        val settings = (application as? MainApplication)?.vpnTunnelTimingSettings ?: VpnTunnelTimingSettings()
+        VpnNotificationPosts(settings.notificationMinIntervalMillis)
+    }
+    // posts a content that waited its turn
+    private val foregroundNotificationUpdate = Runnable { updateForegroundNotification() }
+    // made once: making one is a call to the system too
+    private val contentPendingIntent: PendingIntent by lazy(LazyThreadSafetyMode.NONE) {
+        PendingIntent.getActivity(
+            this,
+            0,
+            Intent(this, MainActivity::class.java),
+            PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
+        )
+    }
+    private val disconnectPendingIntent: PendingIntent by lazy(LazyThreadSafetyMode.NONE) {
+        PendingIntent.getBroadcast(
+            this,
+            1,
+            Intent(this, NotificationDisconnectReceiver::class.java)
+                .setAction(NotificationDisconnectReceiver.ACTION_DISCONNECT),
+            PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
+        )
+    }
 
     // Committed only after Builder.establish() succeeds. A failed seamless
     // handover must remain visibly unapplied so the next listener/recovery
@@ -282,40 +309,64 @@ import kotlin.math.roundToInt
             }
             DirectBootServiceDecision.USE_CREDENTIAL_STATE -> Unit
         }
-        try {
-            // On a cold system-owned VPN launch, MainApplication deliberately
-            // defers gomobile/device restoration until this service has met the
-            // foreground deadline; onCreate then started the sdk's part on its
-            // own thread, and this waits for it and runs the rest. Every later
-            // service path sees an already initialized application and this is
-            // a cheap no-op.
-            app.ensureApplicationStateInitialized()
-        } catch (e: Exception) {
-            Log.e(TAG, "[service] application initialization failed after promotion: ${e.message}", e)
-            app.vpnServiceDidNotStart(this)
-            stop()
-            return START_NOT_STICKY
+        val command = StartCommand(
+            stop = stop,
+            start = start,
+            redelivered = redelivered,
+            systemStart = systemStart,
+            commandCompatible = commandCompatible,
+        )
+        if (app.isApplicationStateReady) {
+            return startCommand(app, command)
         }
+        // On a cold system-owned VPN launch, MainApplication deliberately
+        // defers gomobile/device restoration until this service has met the
+        // foreground deadline; onCreate then started the sdk's part on its own
+        // thread. The command is decided once the state is there, and the main
+        // thread does not wait for it here: on a slow phone that alone passed
+        // the service's deadline (Play Android vitals, 60 days to 12-02).
+        // Until then the start counts as accepted: a process that dies first
+        // has it delivered again, and decides it then.
+        app.whenApplicationStateReady(null) {
+            // stopped, revoked or destroyed meanwhile: there is nothing to start
+            if (!stopping) startCommand(app, command)
+        }
+        return START_REDELIVER_INTENT
+    }
+
+    /** A start command as its intent was delivered. */
+    private class StartCommand(
+        val stop: Boolean,
+        val start: Boolean,
+        val redelivered: Boolean,
+        val systemStart: Boolean,
+        val commandCompatible: Boolean,
+    )
+
+    /** Decides a start command on the restored state and carries it out; what onStartCommand answers. */
+    private fun startCommand(app: MainApplication, command: StartCommand): Int {
+        val systemStart = command.systemStart
         // Read restored SDK state once. A listener can change the device state
         // while Android is delivering this command; the admission decision and
         // its diagnostic must describe the same snapshot.
         val deviceRequiresVpn = app.restoredVpnServiceRequired()
         val decision = decideVpnServiceStart(
             VpnServiceStartFacts(
-                stopRequested = stop,
-                startRequested = start,
+                stopRequested = command.stop,
+                startRequested = command.start,
                 appMarkedActive = app.serviceActive,
                 deviceRequiresVpn = deviceRequiresVpn,
-                redelivered = redelivered,
+                redelivered = command.redelivered,
                 systemStart = systemStart,
-                commandCompatible = commandCompatible,
+                commandCompatible = command.commandCompatible,
             ),
         )
 
         if (decision == VpnServiceStartDecision.STOP) {
             Log.i(
                 TAG,
-                    "[service]reject start stop=$stop start=$start redelivered=$redelivered " +
+                    "[service]reject start stop=${command.stop} start=${command.start} " +
+                    "redelivered=${command.redelivered} " +
                     "systemStart=$systemStart appActive=${app.serviceActive} " +
                     "deviceRequiresVpn=$deviceRequiresVpn",
             )
@@ -433,10 +484,18 @@ import kotlin.math.roundToInt
             updateForegroundNotification()
             reconcilePfd()
         }
+        // Every provider's evaluation is a change of the window's status: a
+        // connecting window reports many a second, and a run was posted for
+        // each, which read the device's configuration and posted the
+        // notification. One pending run takes the newest status.
+        val newestWindowStatus = AtomicReference<WindowStatus>(null)
+        val windowStatusUpdate = CoalescedPost(post = { mainHandler.post(it) }) {
+            val windowStatus = newestWindowStatus.getAndSet(null)
+            if (windowStatus != null && boundDevice === currentDevice) updateWindowStatus(windowStatus)
+        }
         windowStatusChangeSub = currentDevice.addWindowStatusChangeListener { windowStatus ->
-            Handler(mainLooper).post {
-                if (boundDevice === currentDevice) updateWindowStatus(windowStatus)
-            }
+            newestWindowStatus.set(windowStatus)
+            windowStatusUpdate.request()
         }
         currentDevice.windowStatus?.let(::updateWindowStatus)
 
@@ -1337,7 +1396,18 @@ import kotlin.math.roundToInt
             }
         )
 
-        val notification = buildForegroundNotification(message)
+        // before the service reads the device: the app's name and the message
+        val notification = buildForegroundNotification(
+            VpnNotificationContent(
+                text = VpnNotificationText(
+                    title = getString(R.string.app_name),
+                    text = message,
+                    bigText = message,
+                ),
+                slowInternetLevel = null,
+                showDisconnect = false,
+            ),
+        )
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
             ServiceCompat.startForeground(
@@ -1350,17 +1420,31 @@ import kotlin.math.roundToInt
             startForeground(NOTIFICATION_ID, notification)
         }
         foregroundStarted = true
+        notificationPosts.reset()
     }
 
-    /** Update the existing FGS notification without re-running promotion. */
+    /**
+     * Update the existing FGS notification without re-running promotion, when
+     * what it says changed (VpnNotificationPosts).
+     */
     @SuppressLint("NotificationPermission")
     private fun updateForegroundNotification() {
+        mainHandler.removeCallbacks(foregroundNotificationUpdate)
         if (!foregroundStarted || stopping) return
         runCatching {
-            val notificationManager = getSystemService(
-                NOTIFICATION_SERVICE,
-            ) as NotificationManager
-            notificationManager.notify(NOTIFICATION_ID, buildForegroundNotification())
+            val content = foregroundNotificationContent()
+            val nowMillis = SystemClock.elapsedRealtime()
+            when (val delayMillis = notificationPosts.delayMillis(content, nowMillis)) {
+                null -> Unit
+                0L -> {
+                    val notificationManager = getSystemService(
+                        NOTIFICATION_SERVICE,
+                    ) as NotificationManager
+                    notificationManager.notify(NOTIFICATION_ID, buildForegroundNotification(content))
+                    notificationPosts.didPost(content, nowMillis)
+                }
+                else -> mainHandler.postDelayed(foregroundNotificationUpdate, delayMillis)
+            }
         }.onFailure {
             // Notification content is cosmetic after the earliest promotion;
             // never sacrifice a working VPN because an OEM rejected an update.
@@ -1418,69 +1502,49 @@ import kotlin.math.roundToInt
         override val recoveredDetail: String get() = getString(R.string.slow_internet_recovered_detail)
     }
 
-    private fun buildForegroundNotification(messageOverride: String? = null): Notification {
-        val contentPendingIntent: PendingIntent =
-            Intent(this, MainActivity::class.java).let { notificationIntent ->
-                PendingIntent.getActivity(
-                    this,
-                    0,
-                    notificationIntent,
-                    PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
-                )
-            }
+    /** What the notification says now, read from the device and the service's state. Main thread. */
+    private fun foregroundNotificationContent(): VpnNotificationContent {
+        val currentDevice = boundDevice
+        val location = currentDevice?.connectLocation
+        val presentation = vpnNotificationPresentation(
+            connectRequested = currentDevice?.connectEnabled == true,
+            systemAlwaysOn = (application as MainApplication).isSystemAlwaysOnVpnActive(),
+            providerCount = providerCount,
+            minSatisfied = windowMinSatisfied,
+            failed = windowFailed,
+            locationProviderCount = location?.providerCount ?: 0,
+            tunnelStarted = currentDevice?.tunnelStarted == true,
+            locationName = location?.name,
+            city = location?.city,
+            region = location?.region,
+            country = location?.country,
+            bestAvailableLabel = getString(R.string.best_available_provider),
+            slowInternetPhase = slowInternetNotice.phase,
+            transportDelay = slowInternetNotice.delay,
+            // named as the connect screen names it
+            postQuantumUnavailableLocationName = currentDevice?.postQuantumUnavailable?.let { it.location?.name ?: "" },
+        )
+        // short for a Flip's cover screen and the lock screen: the status
+        // first, then the place; the slow content swapped in while slow
+        return vpnNotificationContent(presentation, notificationStrings)
+    }
 
-        val presentation: VpnNotificationPresentation?
-        val content: VpnNotificationText
-        if (messageOverride != null) {
-            // before the service reads the device: the app's name and the message
-            presentation = null
-            content = VpnNotificationText(
-                title = getString(R.string.app_name),
-                text = messageOverride,
-                bigText = messageOverride,
-            )
-        } else {
-            val currentDevice = boundDevice
-            val location = currentDevice?.connectLocation
-            presentation = vpnNotificationPresentation(
-                connectRequested = currentDevice?.connectEnabled == true,
-                systemAlwaysOn = (application as MainApplication).isSystemAlwaysOnVpnActive(),
-                providerCount = providerCount,
-                minSatisfied = windowMinSatisfied,
-                failed = windowFailed,
-                locationProviderCount = location?.providerCount ?: 0,
-                tunnelStarted = currentDevice?.tunnelStarted == true,
-                locationName = location?.name,
-                city = location?.city,
-                region = location?.region,
-                country = location?.country,
-                bestAvailableLabel = getString(R.string.best_available_provider),
-                slowInternetPhase = slowInternetNotice.phase,
-                transportDelay = slowInternetNotice.delay,
-                // named as the connect screen names it
-                postQuantumUnavailableLocationName = currentDevice?.postQuantumUnavailable?.let { it.location?.name ?: "" },
-            )
-            // short for a Flip's cover screen and the lock screen: the status
-            // first, then the place; the slow content swapped in while slow
-            content = vpnNotificationText(presentation, notificationStrings)
-        }
-
+    private fun buildForegroundNotification(content: VpnNotificationContent): Notification {
         // a slow connection swaps the connected content in place: the same
         // notification and channel, and the Disconnect action stays
         var smallIcon = R.drawable.ic_status
         var largeIcon: Bitmap? = null
         var accentColor: Int? = null
-        when (val slowInternet = presentation?.slowInternet) {
-            is SlowInternetPresentation.Slow -> {
+        when (val level = content.slowInternetLevel) {
+            null -> Unit
+            // back to normal
+            0 -> largeIcon = tunnelLargeIcon(0)
+            else -> {
                 // static per level: the status bar cannot animate it
-                smallIcon = tunnelLevelIcon(slowInternet.level)
-                largeIcon = tunnelLargeIcon(slowInternet.level)
+                smallIcon = tunnelLevelIcon(level)
+                largeIcon = tunnelLargeIcon(level)
                 accentColor = Amber.toArgb()
             }
-            SlowInternetPresentation.Recovered -> {
-                largeIcon = tunnelLargeIcon(0)
-            }
-            null -> Unit
         }
 
         val builder = NotificationCompat.Builder(this, NOTIFICATION_CHANNEL_ID)
@@ -1492,24 +1556,14 @@ import kotlin.math.roundToInt
             .setForegroundServiceBehavior(NotificationCompat.FOREGROUND_SERVICE_IMMEDIATE)
             .setSmallIcon(smallIcon)
             .setBadgeIconType(NotificationCompat.BADGE_ICON_NONE)
-            .setContentText(content.text)
-            .setContentTitle(content.title)
+            .setContentText(content.text.text)
+            .setContentTitle(content.text.title)
             .setContentIntent(contentPendingIntent)
-            .setStyle(NotificationCompat.BigTextStyle().bigText(content.bigText))
+            .setStyle(NotificationCompat.BigTextStyle().bigText(content.text.bigText))
         largeIcon?.let { builder.setLargeIcon(it) }
         accentColor?.let { builder.setColor(it) }
 
-        if (messageOverride == null && presentation?.showDisconnect == true) {
-            val disconnectIntent = Intent(
-                this,
-                NotificationDisconnectReceiver::class.java,
-            ).setAction(NotificationDisconnectReceiver.ACTION_DISCONNECT)
-            val disconnectPendingIntent = PendingIntent.getBroadcast(
-                this,
-                1,
-                disconnectIntent,
-                PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
-            )
+        if (content.showDisconnect) {
             builder.addAction(
                 R.drawable.ic_close,
                 getString(R.string.disconnect),
@@ -1531,9 +1585,11 @@ import kotlin.math.roundToInt
 
 
     private fun stopForegroundNotification() {
+        mainHandler.removeCallbacks(foregroundNotificationUpdate)
         if (foregroundStarted) {
             stopForeground(STOP_FOREGROUND_REMOVE)
             foregroundStarted = false
+            notificationPosts.reset()
         }
     }
 

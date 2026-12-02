@@ -1181,6 +1181,10 @@ class MainApplication : Application(), Configuration.Provider {
         }
     }
 
+    /** Whether the application state is ready ([whenApplicationStateReady]). Any thread. */
+    val isApplicationStateReady: Boolean
+        get() = applicationStartup.isReady
+
     /**
      * Runs [block] on the main thread once the application state is ready: at
      * once when it is, and not at all when [owner] is destroyed by then. Starts
@@ -1239,7 +1243,9 @@ class MainApplication : Application(), Configuration.Provider {
             return
         }
         if (isCredentialStorageUnlocked()) {
-            restoreVpnServiceFromSystemEvent(source)
+            // not held for the startup: BOOT_COMPLETED follows, and holds its
+            // broadcast for the same restore (StartReceiver)
+            restoreVpnServiceFromSystemEventWhenReady(source) {}
             return
         }
         enterDirectBootMode(source)
@@ -1287,11 +1293,15 @@ class MainApplication : Application(), Configuration.Provider {
         }
         if (!isCredentialStorageUnlocked()) return
         removeUserUnlockReceiver()
-        ensureApplicationStateInitialized()
-        directBootState.markCredentialRestoreComplete()
-        restoreVpnServiceFromSystemEvent(source)
-        service?.get()?.onDeviceAvailable()
-        Log.i(TAG, "Direct Boot credential restore complete source=$source")
+        // the sdk's part of the startup begins only now, at the unlock, on its
+        // own thread: the main thread does not wait for it (Play Android
+        // vitals, 60 days to 12-02: ANRs under this restore)
+        whenApplicationStateReady(null) {
+            directBootState.markCredentialRestoreComplete()
+            restoreVpnServiceFromSystemEvent(source)
+            service?.get()?.onDeviceAvailable()
+            Log.i(TAG, "Direct Boot credential restore complete source=$source")
+        }
     }
 
     private fun processStartedForVpnService(): Boolean {
