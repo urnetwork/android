@@ -476,6 +476,18 @@ private fun DrawScope.drawTransferChart(
     drawPeakLabel(peakIngressValue, peakIngressTimeMillis, size.height - peakBand / 2f, nowMillis, windowMillis, peakLabelPaint, pointsUp = false)
 }
 
+/**
+ * The center of a peak label [labelWidth] wide at [peakX]: the whole label
+ * (value and direction triangle) stays inside a chart [chartWidth] wide. A
+ * chart narrower than its label, as one is while it is laid out or with large
+ * text, starts the label at its left edge: a range to keep inside would be
+ * empty, which coerceIn throws on.
+ */
+internal fun peakLabelCenterX(peakX: Float, labelWidth: Float, chartWidth: Float): Float {
+    val halfWidth = labelWidth / 2f + 2f
+    return peakX.coerceIn(halfWidth, max(halfWidth, chartWidth - halfWidth))
+}
+
 private fun DrawScope.drawPeakLabel(
     value: Long,
     timeMillis: Long,
@@ -495,9 +507,7 @@ private fun DrawScope.drawPeakLabel(
     val total = textWidth + gap + triangleSize
 
     val rawX = size.width * (1f - (nowMillis - timeMillis).toFloat() / windowMillis.toFloat())
-    // keep the whole label (value + direction triangle) inside the component
-    val halfWidth = total / 2f + 2f
-    val centerX = rawX.coerceIn(halfWidth, size.width - halfWidth)
+    val centerX = peakLabelCenterX(rawX, labelWidth = total, chartWidth = size.width)
     val leftX = centerX - total / 2f
 
     // the paint is center-aligned, so draw the text at its center
