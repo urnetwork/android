@@ -115,6 +115,22 @@
                 android:resource="@xml/file_paths" />
         </provider>
 
+        <!-- WorkManager initializes on demand from MainApplication's
+             Configuration.Provider (workManagerConfiguration), not from the
+             startup provider: a process started before the user unlocks gets
+             no startup initializer, and the provider and an on-demand start
+             must not both initialize it. -->
+        <provider
+            android:name="androidx.startup.InitializationProvider"
+            android:authorities="${applicationId}.androidx-startup"
+            android:exported="false"
+            tools:node="merge">
+            <meta-data
+                android:name="androidx.work.WorkManagerInitializer"
+                android:value="androidx.startup"
+                tools:node="remove" />
+        </provider>
+
         <meta-data
             android:name="asset_statements"
             android:resource="@string/asset_statements" />
