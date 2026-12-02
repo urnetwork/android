@@ -2719,8 +2719,15 @@ class MainApplication : Application() {
             }
         }
 
-        // note this clears the clientJwt also
-        asyncLocalState?.localState?.logout()
+        // note this clears the clientJwt also. The sdk returns an error when a
+        // file of the account's state cannot be removed, which gomobile throws:
+        // the app's own sign-out goes on rather than crashing half done (Play
+        // Android vitals, 60 days to 12-01: LocalState.logout proxyerror)
+        try {
+            asyncLocalState?.localState?.logout()
+        } catch (e: Exception) {
+            Log.e(TAG, "[logout]local state not fully cleared: ${e.message}", e)
+        }
         api?.byJwt = null
 
         // the cleared state has no connection on record: the account's

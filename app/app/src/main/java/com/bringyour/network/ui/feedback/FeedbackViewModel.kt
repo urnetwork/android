@@ -128,10 +128,19 @@ class FeedbackViewModel @Inject constructor(
 
             if (_includeLogs.value) {
                 Log.i(TAG, "feedback id is: ${result.feedbackId.string()}")
-                device.uploadLogs(result.feedbackId.string()) { _, uploadError ->
-                    if (uploadError != null) {
-                        Log.i(TAG, "error uploading logs: ${uploadError.message}")
+                // the sdk returns an error when it cannot start the upload (its
+                // log directory unreadable), which gomobile throws: the feedback
+                // is sent, so the send finishes without its logs (Play Android
+                // vitals, 60 days to 12-01: DeviceLocal.uploadLogs proxyerror)
+                try {
+                    device.uploadLogs(result.feedbackId.string()) { _, uploadError ->
+                        if (uploadError != null) {
+                            Log.i(TAG, "error uploading logs: ${uploadError.message}")
+                        }
+                        done(false)
                     }
+                } catch (e: Exception) {
+                    Log.i(TAG, "could not start uploading logs: ${e.message}")
                     done(false)
                 }
             } else {
