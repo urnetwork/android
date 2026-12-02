@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-import { chmodSync, existsSync, mkdtempSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from "node:fs";
+import { chmodSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { basename, join } from "node:path";
+import { basename, dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import test from "node:test";
 import { credentialParserProvenance, parseArgs, parserOutcome, preflightCredentialParser,
@@ -165,9 +165,26 @@ test("source change during preflight is ineligible even after all synthetic cont
 
 test("passing source-bound contract rejects incomplete, changed and nonprivate receipts", (t) => {
   const f = fixture(t); f.deps.provenance = credentialParserProvenance;
+  // Subprocess probes are fakes, but provenance hashes real files. Supply
+  // private inputs for the Go-run mode without relying on a platform build.
+  f.env.URNETWORK_ROOT = join(f.directory, "source");
+  f.env.PATH = f.directory;
+  const parserRoot = join(f.env.URNETWORK_ROOT, "build/all/acceptance");
+  for (const name of ["cmd/test-config/main.go", "testconfig/config.go", "testconfig/user_pass.go", "go.mod", "go.sum"]) {
+    const path = join(parserRoot, name);
+    mkdirSync(dirname(path), { recursive: true });
+    writeFileSync(path, `synthetic parser provenance input: ${name}\n`, { mode: 0o600 });
+  }
+  writeFileSync(join(f.directory, "go"), "#!/bin/sh\nexit 97\n", { mode: 0o700 });
   const report = preflightCredentialParser(f.options, f.deps);
-  assert.equal(report.eligible, true);
+  assert.equal(report.eligible, true, report.reason);
+  assert.equal(report.provenance.toolVersions.parserMode, "go-run");
   assert.equal(requireCredentialParserPreflight(f.options.output, f.env), true);
+  const parserPath = join(parserRoot, "testconfig/config.go");
+  const originalSource = readFileSync(parserPath);
+  writeFileSync(parserPath, "changed synthetic parser source\n");
+  assert.throws(() => requireCredentialParserPreflight(f.options.output, f.env), /parser-preflight-provenance-changed/);
+  writeFileSync(parserPath, originalSource);
   const save = (value) => writeFileSync(f.options.output, JSON.stringify(value), { mode: 0o600 });
   save({ ...report, checks: report.checks.slice(0, -1) });
   assert.throws(() => requireCredentialParserPreflight(f.options.output, f.env), /complete-parser-preflight-required/);

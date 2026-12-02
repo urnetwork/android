@@ -4,6 +4,7 @@ import { chmodSync, existsSync, mkdirSync, mkdtempSync, readFileSync, realpathSy
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import test from "node:test";
+import { fixtureNodeEnv } from "./physical_fixture_node.mjs";
 import { captureWorkloadScriptPreflight, requireWorkloadScript, workloadScriptSummary } from "./physical_workload_script.mjs";
 
 const body = 'set -u\n# Caller-owned wiki/Fast body goes here.\nnode "$RECEIPT" cleanup --serial "$SERIAL"\n';
@@ -251,7 +252,7 @@ test("runbook creates a fresh 0700 label directory before any redirected output 
     const cli = spawnSync("sh", ["-c", 'umask 077\n' +
       'node "$DIRECTORY_HELPER" create --directory "$PRIVATE_DIR" || exit 2\n' +
       'printf ready >"$PRIVATE_DIR/script-preflight.stdout.json"\n'], { encoding: "utf8", timeout: 3000,
-      env: { ...process.env, PRIVATE_DIR: f.directory,
+      env: { ...fixtureNodeEnv(f.root), PRIVATE_DIR: f.directory,
         DIRECTORY_HELPER: new URL("./physical_artifact_directory.mjs", import.meta.url).pathname } });
     assert.equal(cli.status, fresh ? 0 : 2);
     assert.equal(JSON.parse(cli.stdout).eligible, fresh);
