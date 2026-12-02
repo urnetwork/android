@@ -34,6 +34,7 @@ import androidx.annotation.RequiresApi
 import androidx.lifecycle.DefaultLifecycleObserver
 import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.ProcessLifecycleOwner
+import androidx.work.Configuration
 import androidx.work.WorkManager
 import com.bringyour.network.location.MockLocationController
 import com.bringyour.network.location.MockLocationFeeder
@@ -85,7 +86,7 @@ private class DefaultNetworkTelephonyCallback(
 
 
 @HiltAndroidApp
-class MainApplication : Application() {
+class MainApplication : Application(), Configuration.Provider {
     internal companion object {
         const val VPN_STATE_BURST_COALESCE_MILLIS = 20L
         // distinct from MainService.NOTIFICATION_ID so it outlives the service notification
@@ -1073,6 +1074,28 @@ class MainApplication : Application() {
         memoryTrimRelay.onLowMemory()
     }
 
+    /**
+     * WorkManager initializes from this on its first use, in whatever process
+     * and at whatever point that comes: the manifest removes its startup
+     * initializer. A process the system started before the user unlocked
+     * (the VPN service and the boot receiver are direct boot aware) has no
+     * startup initializer run, and the first WorkManager call after the unlock
+     * threw "WorkManager is not initialized properly" (Play Android vitals, 28
+     * days to 12-01: MainApplication.initializeApplicationState lambdas, ~670
+     * reports from ~330 users). A JobScheduler that refuses a job, or a
+     * WorkManager store that cannot open, is logged rather than thrown:
+     * WorkJobReconcile frees the jobs, and nothing the app schedules is worth
+     * a crash at every launch.
+     */
+    override val workManagerConfiguration: Configuration
+        get() = Configuration.Builder()
+            .setSchedulingExceptionHandler { e ->
+                Log.e(TAG, "[work]scheduling refused: ${e.message}", e)
+            }
+            .setInitializationExceptionHandler { e ->
+                Log.e(TAG, "[work]initialization failed: ${e.message}", e)
+            }
+            .build()
 
     override fun onCreate() {
         // First, before anything below can throw: a crash on any start path,
@@ -1412,9 +1435,10 @@ class MainApplication : Application() {
 
         Handler(mainLooper).post {
             // Older builds installed a 15-minute periodic worker whose body
-            // became empty. Merely leaving it registered still wakes the app
-            // indefinitely, so remove the persisted work during migration.
-            WorkManager.getInstance(this).cancelUniqueWork("background_update")
+            // became empty, many times over (WorkJobReconcile). Merely leaving
+            // it registered still wakes the app indefinitely, and its jobs
+            // filled JobScheduler, so remove the work and the jobs it left.
+            WorkJobReconcile.start(this, WorkManager.getInstance(this))
         }
     }
 
