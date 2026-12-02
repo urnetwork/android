@@ -7,12 +7,12 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 /**
- * The two longest startups of a process the system starts, the VPN service's
- * cold start and the restore at the user's unlock, do not hold the main thread
- * for the sdk's part (Play Android vitals, 60 days to 12-02: "Executing service"
- * ANRs under MainService.onStartCommand, and ANRs under
- * completeDirectBootRestore). Both are Android components, so the wiring is
- * read from the source; ApplicationStartupTest runs the order itself.
+ * The startups of a process the system starts, for the VPN service, a boot
+ * broadcast or the user's unlock, do not hold the main thread for the sdk's
+ * part (Play Android vitals, 60 days to 12-02: "Executing service" ANRs under
+ * MainService.onStartCommand, BOOT_COMPLETED ones under StartReceiver, and ANRs
+ * under completeDirectBootRestore). They are Android components, so the wiring
+ * is read from the source; ApplicationStartupTest runs the order itself.
  */
 class ApplicationStartupWiringTest {
 
@@ -44,6 +44,16 @@ class ApplicationStartupWiringTest {
         // the service begins the startup itself, once it has promoted
         val create = function("MainService.kt", "    override fun onCreate() {")
         assertTrue(create, create.indexOf("promoteToForeground(") < create.indexOf("app.startApplicationState()"))
+    }
+
+    @Test
+    fun noBootBroadcastWaitsOnTheMainThread() {
+        val locked = function("MainApplication.kt", "    fun handleLockedBootCompleted(")
+        assertTrue(locked, locked.contains("restoreVpnServiceFromSystemEventWhenReady(source) {}"))
+        assertFalse(locked, locked.contains("restoreVpnServiceFromSystemEvent(source)"))
+        val receive = function("StartReceiver.kt", "    override fun onReceive(")
+        assertTrue(receive, receive.contains("app.restoreVpnServiceFromSystemEventWhenReady(intent.action) {"))
+        assertFalse(receive, receive.contains("app.restoreVpnServiceFromSystemEvent("))
     }
 
     @Test

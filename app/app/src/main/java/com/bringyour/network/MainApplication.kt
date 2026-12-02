@@ -1243,7 +1243,9 @@ class MainApplication : Application(), Configuration.Provider {
             return
         }
         if (isCredentialStorageUnlocked()) {
-            restoreVpnServiceFromSystemEvent(source)
+            // not held for the startup: BOOT_COMPLETED follows, and holds its
+            // broadcast for the same restore (StartReceiver)
+            restoreVpnServiceFromSystemEventWhenReady(source) {}
             return
         }
         enterDirectBootMode(source)
