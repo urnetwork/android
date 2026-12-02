@@ -131,6 +131,29 @@ class ConnectFailurePolicyTest {
         assertTrue(monitor.observe(true, "CONNECTING", 0, start + 100 + timeout))
     }
 
+    /**
+     * Play Android vitals, 28 days to 12-01: the main thread spun in
+     * ConnectViewModel.scheduleConnectFailureCheck, which re-checks at
+     * timeoutAtMillis. Once the bound had passed with a provider in the window,
+     * the bound stayed in the past and was re-checked at once, and again, forever.
+     */
+    @Test
+    fun monitorDropsTheTimeBoundOnceAnObservationHasReachedIt() {
+        val monitor = ConnectFailureMonitor()
+        monitor.observe(true, "CONNECTING", 0, start)
+        assertEquals(start + timeout, monitor.timeoutAtMillis())
+        // the re-check at the bound finds a provider in the window: no failure
+        assertFalse(monitor.observe(true, "CONNECTING", 1, start + timeout))
+        // nothing is left to re-check at a time: never a bound in the past
+        assertNull(monitor.timeoutAtMillis())
+        // a later event with no provider in the window reports the failure
+        assertTrue(monitor.observe(true, "CONNECTING", 0, start + timeout + 1_000))
+        // a new attempt has its own bound again
+        monitor.observe(true, "DISCONNECTED", 0, start + timeout + 2_000)
+        monitor.observe(true, "CONNECTING", 1, start + timeout + 3_000)
+        assertEquals(start + timeout + 3_000 + timeout, monitor.timeoutAtMillis())
+    }
+
     @Test
     fun monitorExposesThePendingTimeBound() {
         val monitor = ConnectFailureMonitor()
