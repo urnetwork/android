@@ -469,11 +469,11 @@ fun LoginInitial(
     val loginActivity = context as? LoginActivity
 
     val navigateToLoginPassword: (LoginRequest, AuthLoginResult) -> Unit = { _, result ->
-        navController.navigate("login-password/${Uri.encode(result.userAuth)}")
+        navController.navigateAfterSignIn("login-password/${Uri.encode(result.userAuth)}", loginActivity)
     }
 
     val onNewNetwork: (AuthLoginResult) -> Unit = { result ->
-        navController.navigate("create-network/${Uri.encode(result.userAuth)}")
+        navController.navigateAfterSignIn("create-network/${Uri.encode(result.userAuth)}", loginActivity)
     }
 
     // val googleClientId = context.getString(R.string.google_client_id)
@@ -491,7 +491,7 @@ fun LoginInitial(
         authJwt: String?,
         userName: String
             ) -> Unit = { email, authJwt, userName ->
-        navController.navigate("create-network-jwt/google/${Uri.encode(email)}/${Uri.encode(authJwt)}/${Uri.encode(userName)}")
+        navController.navigateAfterSignIn("create-network-jwt/google/${Uri.encode(email)}/${Uri.encode(authJwt)}/${Uri.encode(userName)}", loginActivity)
     }
 
     // Google's account picker through Credential Manager (GoogleIdSignIn.kt),
