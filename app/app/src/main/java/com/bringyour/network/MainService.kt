@@ -206,26 +206,40 @@ import kotlin.math.roundToInt
 
     override fun onCreate() {
         super.onCreate()
+        // In a process the system started in restricted mode, for a full
+        // backup or restore, the application is the platform's own
+        // Application, not MainApplication, and the service has nothing to
+        // run on: it promotes, as it must, and stops. The cast threw here, and
+        // again in the catch below (Play Android vitals, 28 days to 12-01:
+        // MainService.onCreate ClassCastException).
+        val app = application as? MainApplication
         // startForegroundService() gives the service only a few seconds to
         // promote. Do it at the first service lifecycle callback, before SDK
         // admission, device attachment, TUN construction, or OEM scheduling
         // can consume that deadline.
         foregroundPromotionSucceeded = try {
             promoteToForeground("Starting…")
-            (application as MainApplication).vpnServiceDidEnterForeground()
-            true
+            if (app == null) {
+                Log.w(TAG, "[service] no app state in a restricted process: stop")
+                stopSelf()
+                false
+            } else {
+                app.vpnServiceDidEnterForeground()
+                true
+            }
         } catch (e: Exception) {
             Log.e(TAG, "[service] foreground promotion failed: ${e.message}", e)
-            (application as MainApplication).vpnServiceDidNotStart(this)
+            app?.vpnServiceDidNotStart(this)
             stopSelf()
             false
         }
     }
 
     override fun onStartCommand(intent : Intent?, flags: Int, startId : Int): Int {
-        val app = application as MainApplication
+        // no app state in a restricted process (onCreate)
+        val app = application as? MainApplication
 
-        if (!foregroundPromotionSucceeded) {
+        if (app == null || !foregroundPromotionSucceeded) {
             stopSelf(startId)
             return START_NOT_STICKY
         }
