@@ -76,6 +76,10 @@ internal object ReengageReminderNotification {
     fun deliver(context: Context, day: Long) {
         val appContext = context.applicationContext
         val app = appContext as? MainApplication ?: return
+        // a process started for this job restores the spaces after its start
+        // (MainApplication's applicationStartup): wait for it on this worker
+        // thread, and post nothing when it is not ready in time
+        if (!app.awaitApplicationStateReady()) return
         val reminder = app.reengage.takeDueReminder(day, permitted(appContext)) ?: return
         Log.i(TAG, "[reengage]reminder after ${reminder.day} days")
         post(appContext, reminder.day, reminder.highlight ?: "")

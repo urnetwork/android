@@ -38,7 +38,10 @@ internal fun networkCountryCodeFor(isCellular: Boolean, networkCountryIso: Strin
  * Reports the network country of each default network to the sdk, once per
  * change. [readNetworkCountryIso] reads TelephonyManager.networkCountryIso and
  * is called only on cellular; [report] is Sdk.setNetworkCountryCode. Called on
- * the main looper, which is where the default network callback is delivered.
+ * one thread at a time: first on the startup thread, before the network space
+ * manager builds its spaces, then on the main looper, which is where the
+ * default network callback is delivered; the startup orders the two
+ * (MainApplication's applicationStartup).
  */
 internal class NetworkCountryReporter(
     private val readNetworkCountryIso: () -> String?,

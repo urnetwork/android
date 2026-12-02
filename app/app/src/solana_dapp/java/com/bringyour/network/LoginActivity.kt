@@ -72,6 +72,8 @@ import kotlinx.coroutines.launch
 class LoginActivity : AppCompatActivity() {
 
     private var app : MainApplication? = null
+    // whether onCreate's work past the application state has run (createWithApplicationState)
+    private var createdWithApplicationState = false
 
 
 //    private var referrerClient: InstallReferrerClient? = null
@@ -113,13 +115,41 @@ class LoginActivity : AppCompatActivity() {
         // immutable shadow
         val app = app ?: return
 
+        // A process started here restores the saved session after the sdk's
+        // startup (MainApplication's applicationStartup). The window draws its
+        // first frame without waiting for it, and the creation continues once
+        // the state is ready: at once when it already is, as on every start
+        // but a cold one. An instance saved before it continued never handled
+        // its link, so the next one does.
+        val firstCreation = savedInstanceState == null ||
+            savedInstanceState.getBoolean(STATE_CREATION_PENDING, false)
+        app.whenApplicationStateReady(this) {
+            createWithApplicationState(firstCreation)
+        }
+    }
+
+    override fun onSaveInstanceState(outState: Bundle) {
+        super.onSaveInstanceState(outState)
+        outState.putBoolean(STATE_CREATION_PENDING, !createdWithApplicationState)
+    }
+
+    /**
+     * The rest of the creation, once the application state is ready (onCreate).
+     * [firstCreation]: no earlier instance of this activity handled its link.
+     */
+    private fun createWithApplicationState(firstCreation: Boolean) {
+        createdWithApplicationState = true
+
+        // immutable shadow
+        val app = app ?: return
+
         val action: String? = intent?.action
 
         if (Intent.ACTION_VIEW == action) {
             Log.i(TAG, "Intent.ACTION_VIEW == action")
             // a recreated activity already handled its link: running it again
             // would repeat the sign-in (an ur://…?auth_code= hand-off twice)
-            intent?.data?.takeIf { savedInstanceState == null }?.let { u ->
+            intent?.data?.takeIf { firstCreation }?.let { u ->
                 if (isAppleOAuthReturn(u)) {
                     if (app.device != null && ssoOAuthReturnRoute(
                             AppleOAuthSession.attempts(this),
@@ -862,3 +892,6 @@ class LoginActivity : AppCompatActivity() {
 //    }
 
 }
+
+// saved when the instance was saved before its creation continued (LoginActivity.onCreate)
+private const val STATE_CREATION_PENDING = "login_creation_pending"

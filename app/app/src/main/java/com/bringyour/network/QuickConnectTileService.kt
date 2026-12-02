@@ -100,6 +100,8 @@ class QuickConnectTileService : TileService() {
     }
 
     private val mainHandler = Handler(Looper.getMainLooper())
+    // between onStartListening and onStopListening
+    private var listening = false
     private var connectSub: Sub? = null
     // the window and the tunnel, which decide whether the subtitle says
     // connected, and the sdk's no post-quantum exits notice, which takes its
@@ -135,9 +137,21 @@ class QuickConnectTileService : TileService() {
 
     override fun onStartListening() {
         super.onStartListening()
-        // keep the tile live while it listens, mostly after a tap; an active
-        // tile stops listening once it answers a request, and follow keeps
-        // it current between
+        listening = true
+        // a process started for the tile restores the device after the sdk's
+        // startup (MainApplication's applicationStartup): until then the tile
+        // keeps what it showed, and it subscribes once the device is there
+        app.whenApplicationStateReady(null) {
+            if (listening) {
+                listenToDevice()
+            }
+        }
+    }
+
+    // keep the tile live while it listens, mostly after a tap; an active tile
+    // stops listening once it answers a request, and follow keeps it current
+    // between
+    private fun listenToDevice() {
         connectSub?.close()
         connectSub = app.device?.addConnectChangeListener {
             mainHandler.post { render() }
@@ -157,6 +171,7 @@ class QuickConnectTileService : TileService() {
     }
 
     override fun onStopListening() {
+        listening = false
         connectSub?.close()
         connectSub = null
         statusSubs.forEach { it.close() }
@@ -166,6 +181,9 @@ class QuickConnectTileService : TileService() {
 
     override fun onClick() {
         super.onClick()
+        // a tap decides on the device: in a process just started for the tile
+        // it waits for the startup here, as onCreate made it wait before
+        app.awaitApplicationStateReady()
         // locked too: no unlock first (product decision, 2026-09-01)
         toggle()
     }

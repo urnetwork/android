@@ -81,6 +81,10 @@ class MainActivity: AppCompatActivity() {
 
         // immutable shadow
         val app = application as MainApplication
+        // the main screens read the device from here on: a process that starts
+        // here (a task the system restores) waits for the startup, as onCreate
+        // made it wait before (MainApplication's applicationStartup)
+        app.ensureApplicationStateInitialized()
 
         val bundleStore = app.device?.networkSpace?.store?.let { BundleStore.fromString(value = it) }
 

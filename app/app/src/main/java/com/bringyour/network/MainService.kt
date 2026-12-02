@@ -225,6 +225,9 @@ import kotlin.math.roundToInt
                 false
             } else {
                 app.vpnServiceDidEnterForeground()
+                // promoted: the sdk's startup may begin now, on its own thread,
+                // so the start command waits less for it
+                app.startApplicationState()
                 true
             }
         } catch (e: Exception) {
@@ -282,8 +285,10 @@ import kotlin.math.roundToInt
         try {
             // On a cold system-owned VPN launch, MainApplication deliberately
             // defers gomobile/device restoration until this service has met the
-            // foreground deadline. Every later service path sees an already
-            // initialized application and this is a cheap no-op.
+            // foreground deadline; onCreate then started the sdk's part on its
+            // own thread, and this waits for it and runs the rest. Every later
+            // service path sees an already initialized application and this is
+            // a cheap no-op.
             app.ensureApplicationStateInitialized()
         } catch (e: Exception) {
             Log.e(TAG, "[service] application initialization failed after promotion: ${e.message}", e)
