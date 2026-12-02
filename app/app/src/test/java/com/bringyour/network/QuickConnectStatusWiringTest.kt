@@ -38,7 +38,7 @@ class QuickConnectStatusWiringTest {
         assertTrue(render, render.contains("quickConnectStatusText(status)"))
         assertTrue(render, render.contains("val status = QuickConnect.status(app)"))
         assertFalse(render, render.contains("R.string.tile_status_connected"))
-        val listening = between(tile, "    override fun onStartListening() {", "\n    }\n")
+        val listening = between(tile, "    private fun listenToDevice() {", "\n    }\n")
         assertTrue(listening, listening.contains("addWindowStatusChangeListener"))
         assertTrue(listening, listening.contains("addTunnelChangeListener"))
     }
@@ -81,7 +81,7 @@ class QuickConnectStatusWiringTest {
         val follow = between(tile, "        fun follow(app: MainApplication) {", "\n        }\n")
         assertTrue(follow, follow.contains("addPostQuantumUnavailableChangeListener { refresh.changed() }"))
         assertTrue(follow, follow.contains("renderedPostQuantumUnavailable = { renderedPostQuantumUnavailable }"))
-        val listening = between(tile, "    override fun onStartListening() {", "\n    }\n")
+        val listening = between(tile, "    private fun listenToDevice() {", "\n    }\n")
         assertTrue(listening, listening.contains("addPostQuantumUnavailableChangeListener { statusCheck.request() }"))
         val render = between(tile, "    private fun render() {", "\n    }\n")
         assertTrue(render, render.contains("QuickConnect.postQuantumUnavailable(app, status)"))
