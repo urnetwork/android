@@ -309,40 +309,64 @@ import kotlin.math.roundToInt
             }
             DirectBootServiceDecision.USE_CREDENTIAL_STATE -> Unit
         }
-        try {
-            // On a cold system-owned VPN launch, MainApplication deliberately
-            // defers gomobile/device restoration until this service has met the
-            // foreground deadline; onCreate then started the sdk's part on its
-            // own thread, and this waits for it and runs the rest. Every later
-            // service path sees an already initialized application and this is
-            // a cheap no-op.
-            app.ensureApplicationStateInitialized()
-        } catch (e: Exception) {
-            Log.e(TAG, "[service] application initialization failed after promotion: ${e.message}", e)
-            app.vpnServiceDidNotStart(this)
-            stop()
-            return START_NOT_STICKY
+        val command = StartCommand(
+            stop = stop,
+            start = start,
+            redelivered = redelivered,
+            systemStart = systemStart,
+            commandCompatible = commandCompatible,
+        )
+        if (app.isApplicationStateReady) {
+            return startCommand(app, command)
         }
+        // On a cold system-owned VPN launch, MainApplication deliberately
+        // defers gomobile/device restoration until this service has met the
+        // foreground deadline; onCreate then started the sdk's part on its own
+        // thread. The command is decided once the state is there, and the main
+        // thread does not wait for it here: on a slow phone that alone passed
+        // the service's deadline (Play Android vitals, 60 days to 12-02).
+        // Until then the start counts as accepted: a process that dies first
+        // has it delivered again, and decides it then.
+        app.whenApplicationStateReady(null) {
+            // stopped, revoked or destroyed meanwhile: there is nothing to start
+            if (!stopping) startCommand(app, command)
+        }
+        return START_REDELIVER_INTENT
+    }
+
+    /** A start command as its intent was delivered. */
+    private class StartCommand(
+        val stop: Boolean,
+        val start: Boolean,
+        val redelivered: Boolean,
+        val systemStart: Boolean,
+        val commandCompatible: Boolean,
+    )
+
+    /** Decides a start command on the restored state and carries it out; what onStartCommand answers. */
+    private fun startCommand(app: MainApplication, command: StartCommand): Int {
+        val systemStart = command.systemStart
         // Read restored SDK state once. A listener can change the device state
         // while Android is delivering this command; the admission decision and
         // its diagnostic must describe the same snapshot.
         val deviceRequiresVpn = app.restoredVpnServiceRequired()
         val decision = decideVpnServiceStart(
             VpnServiceStartFacts(
-                stopRequested = stop,
-                startRequested = start,
+                stopRequested = command.stop,
+                startRequested = command.start,
                 appMarkedActive = app.serviceActive,
                 deviceRequiresVpn = deviceRequiresVpn,
-                redelivered = redelivered,
+                redelivered = command.redelivered,
                 systemStart = systemStart,
-                commandCompatible = commandCompatible,
+                commandCompatible = command.commandCompatible,
             ),
         )
 
         if (decision == VpnServiceStartDecision.STOP) {
             Log.i(
                 TAG,
-                    "[service]reject start stop=$stop start=$start redelivered=$redelivered " +
+                    "[service]reject start stop=${command.stop} start=${command.start} " +
+                    "redelivered=${command.redelivered} " +
                     "systemStart=$systemStart appActive=${app.serviceActive} " +
                     "deviceRequiresVpn=$deviceRequiresVpn",
             )
