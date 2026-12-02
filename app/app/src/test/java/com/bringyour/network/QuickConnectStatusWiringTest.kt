@@ -57,12 +57,12 @@ class QuickConnectStatusWiringTest {
     @Test
     fun theNotificationSaysTheWindowsAndTheTunnelsStatus() {
         val service = source("MainService.kt")
-        val build = between(service, "    private fun buildForegroundNotification(", "\n    }\n")
-        assertTrue(build, build.contains("minSatisfied = windowMinSatisfied"))
-        assertTrue(build, build.contains("failed = windowFailed"))
-        assertTrue(build, build.contains("tunnelStarted = currentDevice?.tunnelStarted == true"))
+        val content = between(service, "    private fun foregroundNotificationContent()", "\n    }\n")
+        assertTrue(content, content.contains("minSatisfied = windowMinSatisfied"))
+        assertTrue(content, content.contains("failed = windowFailed"))
+        assertTrue(content, content.contains("tunnelStarted = currentDevice?.tunnelStarted == true"))
         // the words for each status are vpnNotificationText's (VpnNotificationTextTest)
-        assertTrue(build, build.contains("vpnNotificationText(presentation, notificationStrings)"))
+        assertTrue(content, content.contains("vpnNotificationContent(presentation, notificationStrings)"))
         val words = between(source("VpnNotificationText.kt"), "internal fun vpnNotificationText(", "\n}\n")
         assertTrue(words, words.contains("VpnNotificationStatus.CONNECT_FAILED ->"))
         assertTrue(words, words.contains("VpnNotificationStatus.TUNNEL_DISCONNECTED ->"))
@@ -102,8 +102,8 @@ class QuickConnectStatusWiringTest {
         assertTrue(changed, changed.contains("QuickConnect.postQuantumUnavailable(app, status)"))
 
         val service = source("MainService.kt")
-        val build = between(service, "    private fun buildForegroundNotification(", "\n    }\n")
-        assertTrue(build, build.contains("postQuantumUnavailableLocationName = currentDevice?.postQuantumUnavailable"))
+        val content = between(service, "    private fun foregroundNotificationContent()", "\n    }\n")
+        assertTrue(content, content.contains("postQuantumUnavailableLocationName = currentDevice?.postQuantumUnavailable"))
         val serviceAttach = between(service, "    private fun attachToCurrentDevice() {", "\n    }\n")
         assertTrue(
             serviceAttach,

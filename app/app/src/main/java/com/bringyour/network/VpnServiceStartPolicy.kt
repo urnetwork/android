@@ -139,9 +139,16 @@ internal data class VpnTunnelTimingSettings(
      * again at once.
      */
     val alwaysOnConnectRetryMillis: Long = 30_000L,
+    /**
+     * The least time between two posts of the VPN notification
+     * (VpnNotificationPosts). The system drops an app's posts past five a
+     * second; 0 posts every change.
+     */
+    val notificationMinIntervalMillis: Long = 500L,
 ) {
     init {
         require(tunnelRetryDelaysMillis.isNotEmpty()) { "tunnelRetryDelaysMillis must not be empty" }
+        require(0 <= notificationMinIntervalMillis) { "notificationMinIntervalMillis must not be negative" }
     }
 }
 
