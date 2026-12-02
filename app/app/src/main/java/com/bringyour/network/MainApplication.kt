@@ -943,12 +943,22 @@ class MainApplication : Application() {
             .onFailure { Log.w(TAG, "whitelist probe failed: ${it.message}") }
     }
 
-    /** Whether the active network carries cellular transport. */
+    /**
+     * Whether the active network carries cellular transport; false when
+     * unknown. Some Android 11 builds refuse ConnectivityManager reads and
+     * registrations with a SecurityException ("Package android does not
+     * belong to <uid>", the platform's own package check), and this runs in
+     * Application.onCreate: Play Android vitals, 28 days to 12-01, had it crash
+     * the app at launch, all on API 30.
+     */
     private fun isActiveNetworkCellular(): Boolean {
         val connectivityManager =
             getSystemService(ConnectivityManager::class.java) ?: return false
-        val network = connectivityManager.activeNetwork ?: return false
-        val capabilities = connectivityManager.getNetworkCapabilities(network) ?: return false
+        val capabilities = runCatching {
+            connectivityManager.activeNetwork?.let { connectivityManager.getNetworkCapabilities(it) }
+        }.onFailure {
+            Log.w(TAG, "active network capabilities unavailable: ${it.message}")
+        }.getOrNull() ?: return false
         return capabilities.hasTransport(NetworkCapabilities.TRANSPORT_CELLULAR)
     }
 
@@ -1867,11 +1877,19 @@ class MainApplication : Application() {
         // Explicit NOT_VPN prevents the tunnel satisfying its own observer.
         val networkRequest = physicalInternetNetworkRequestBuilder().build()
 
-        connectivityManager.registerNetworkCallback(
-            networkRequest,
-            offlineCallback!!,
-            Handler(mainLooper),
-        )
+        // refused on some Android 11 builds (isActiveNetworkCellular): the
+        // device then keeps its offline state, and the next device or space
+        // change registers again
+        runCatching {
+            connectivityManager.registerNetworkCallback(
+                networkRequest,
+                offlineCallback!!,
+                Handler(mainLooper),
+            )
+        }.onFailure {
+            offlineCallback = null
+            Log.w(TAG, "physical network callback unavailable: ${it.message}")
+        }
     }
 
     fun removeOfflineCallback() {
@@ -2059,17 +2077,24 @@ class MainApplication : Application() {
 
         val connectivityManager =
             getSystemService(ConnectivityManager::class.java) as ConnectivityManager
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-            connectivityManager.registerBestMatchingNetworkCallback(
-                physicalDefaultNetworkRequestBuilder().build(),
-                defaultNetworkCallback!!,
-                Handler(mainLooper),
-            )
-        } else {
-            connectivityManager.registerDefaultNetworkCallback(
-                defaultNetworkCallback!!,
-                Handler(mainLooper),
-            )
+        // refused on some Android 11 builds (isActiveNetworkCellular): the
+        // next device or space change registers again
+        runCatching {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+                connectivityManager.registerBestMatchingNetworkCallback(
+                    physicalDefaultNetworkRequestBuilder().build(),
+                    defaultNetworkCallback!!,
+                    Handler(mainLooper),
+                )
+            } else {
+                connectivityManager.registerDefaultNetworkCallback(
+                    defaultNetworkCallback!!,
+                    Handler(mainLooper),
+                )
+            }
+        }.onFailure {
+            defaultNetworkCallback = null
+            Log.w(TAG, "default network callback unavailable: ${it.message}")
         }
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
             defaultNetworkTelephonyCallback = addDefaultNetworkTelephonyCallback(
@@ -2424,11 +2449,18 @@ class MainApplication : Application() {
         // device as a provider on a stale path from the previous configuration.
         provideNetworkAvailable = false
         updateProvidePaused()
-        connectivityManager.registerNetworkCallback(
-            networkRequest,
-            networkCallback!!,
-            Handler(mainLooper),
-        )
+        // refused on some Android 11 builds (isActiveNetworkCellular): providing
+        // stays paused until the next device or setting change registers again
+        runCatching {
+            connectivityManager.registerNetworkCallback(
+                networkRequest,
+                networkCallback!!,
+                Handler(mainLooper),
+            )
+        }.onFailure {
+            networkCallback = null
+            Log.w(TAG, "provider network callback unavailable: ${it.message}")
+        }
     }
 
     fun removeNetworkCallback() {
