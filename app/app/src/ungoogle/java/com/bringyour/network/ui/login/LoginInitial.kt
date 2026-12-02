@@ -455,11 +455,11 @@ fun LoginInitial(
     val loginActivity = context as? LoginActivity
 
     val navigateToLoginPassword: (LoginRequest, AuthLoginResult) -> Unit = { _, result ->
-        navController.navigate("login-password/${Uri.encode(result.userAuth)}")
+        navController.navigateAfterSignIn("login-password/${Uri.encode(result.userAuth)}", loginActivity)
     }
 
     val onNewNetwork: (AuthLoginResult) -> Unit = { result ->
-        navController.navigate("create-network/${Uri.encode(result.userAuth)}")
+        navController.navigateAfterSignIn("create-network/${Uri.encode(result.userAuth)}", loginActivity)
     }
 
     val createNetworkErrorMsg = stringResource(id = R.string.create_network_error)

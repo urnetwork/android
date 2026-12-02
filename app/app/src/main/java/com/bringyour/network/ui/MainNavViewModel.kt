@@ -74,14 +74,23 @@ class MainNavViewModel @Inject constructor(
 
 }
 
+/**
+ * The route a navigation destination's route string names, or null. It reads
+ * Route's subclasses through kotlin-reflect, which can fail to load its own
+ * metadata on a device (Play Android vitals, 60 days to 12-01:
+ * IllegalStateException in Route.fromString): the route is then unknown, as
+ * for a string that names none, rather than a crash.
+ */
+private fun routeFromString(route: String): Route? = runCatching {
+    Route::class.sealedSubclasses.firstOrNull {
+        route.contains(it.qualifiedName.toString())
+    }?.objectInstance
+}.getOrNull()
+
 @Serializable
 sealed class IntroRoute {
     companion object {
-        fun fromString(route: String): Route? {
-            return Route::class.sealedSubclasses.firstOrNull {
-                route.contains(it.qualifiedName.toString())
-            }?.objectInstance
-        }
+        fun fromString(route: String): Route? = routeFromString(route)
     }
 
     @Serializable object IntroductionInitial: Route()
@@ -99,11 +108,7 @@ sealed class Route {
     // this is from https://stackoverflow.com/questions/78489838/unable-to-get-route-object-from-currentbackstackentry-in-compose-navigation-outs
     // in order to compare NavDestination.destination with our routes
     companion object {
-        fun fromString(route: String): Route? {
-            return Route::class.sealedSubclasses.firstOrNull {
-                route.contains(it.qualifiedName.toString())
-            }?.objectInstance
-        }
+        fun fromString(route: String): Route? = routeFromString(route)
     }
 
     @Serializable object ConnectContainer: Route()

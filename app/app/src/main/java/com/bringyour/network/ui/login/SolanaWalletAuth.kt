@@ -107,13 +107,23 @@ suspend fun requestAndSignSolanaChallenge(
     )
     walletAdapter.blockchain = Solana.Mainnet
 
-    val result = walletAdapter.transact(activityResultSender) { authResult ->
-        val account = authResult.accounts.firstOrNull()
-            ?: throw SolanaWalletNoAccountException()
-        signMessagesDetached(
-            arrayOf(messageTemplate.toByteArray(Charsets.UTF_8)),
-            arrayOf(account.publicKey)
-        )
+    // transact hands back a RuntimeException from the block as a failure, but
+    // not the IOException the wallet session throws when the wallet app goes
+    // away mid-request, which crashed the sign-in (Play Android vitals, 60 days
+    // to 12-01: SolanaWalletAuth requestAndSignSolanaChallenge IOException)
+    val result = try {
+        walletAdapter.transact(activityResultSender) { authResult ->
+            val account = authResult.accounts.firstOrNull()
+                ?: throw SolanaWalletNoAccountException()
+            signMessagesDetached(
+                arrayOf(messageTemplate.toByteArray(Charsets.UTF_8)),
+                arrayOf(account.publicKey)
+            )
+        }
+    } catch (e: java.io.IOException) {
+        val failure = Sdk.solanaWalletFailureFor(Sdk.SolanaWalletFailureSourceMobileWalletAdapter, "", "")
+        Log.i(logTag, "Wallet did not sign: ${failure.failure} (wallet session closed): ${e.message}", e)
+        return SolanaChallengeSignResult.WalletFailed(failure)
     }
 
     // `source` and `code` as Sdk.solanaWalletFailureFor reads them; Mobile Wallet
