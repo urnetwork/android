@@ -88,7 +88,7 @@ internal object WorkJobReconcile {
     private fun reconcile(context: Context, workManager: WorkManager): Boolean {
         val jobScheduler = context.getSystemService(JobScheduler::class.java) ?: return false
         val jobSchedulers = mutableListOf(jobScheduler)
-        if (Build.VERSION_CODES.UPSIDE_DOWN_CAKE <= Build.VERSION.SDK_INT) {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
             jobSchedulers.add(jobScheduler.forNamespace(WORK_MANAGER_JOB_NAMESPACE))
         }
         var complete = true
@@ -100,7 +100,7 @@ internal object WorkJobReconcile {
                 continue
             }
             val orphanedJobIds = orphanedWorkJobIds(
-                jobs.map { ScheduledWorkJob(jobId = it.id, workSpecId = it.extras?.getString(EXTRA_WORK_SPEC_ID)) },
+                jobs.map { ScheduledWorkJob(jobId = it.id, workSpecId = it.extras.getString(EXTRA_WORK_SPEC_ID)) },
                 workTracked = { workSpecId -> workTracked(workManager, workSpecId) },
             )
             for (jobId in orphanedJobIds) {
