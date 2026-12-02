@@ -20,7 +20,14 @@ class StartReceiver : BroadcastReceiver() {
                 // vpnRequestStart is transient UI state and is empty after a
                 // process/reboot. The restored SDK desired state is the durable
                 // source of truth.
-                app.restoreVpnServiceFromSystemEvent(intent.action)
+                // In a process started for this broadcast the restore waits for
+                // the startup (MainApplication's applicationStartup) without
+                // holding the main thread; the pending result keeps the
+                // broadcast, and so the process, until it has run.
+                val pendingResult = goAsync()
+                app.restoreVpnServiceFromSystemEventWhenReady(intent.action) {
+                    pendingResult.finish()
+                }
             }
         }
     }

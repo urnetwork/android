@@ -69,6 +69,12 @@ class WidgetEntry(
             if (com.bringyour.network.BuildConfig.DEBUG && java.io.File(context.filesDir, SAMPLE_FLAG).exists()) {
                 return sample(now)
             }
+            // a process started for a widget update restores the device after
+            // its start (MainApplication's applicationStartup): the entry waits
+            // for it rather than read signed out. Glance composes on the main
+            // thread, where this finishes the startup at once, as the process
+            // start did before; elsewhere it waits off the main thread
+            app?.awaitApplicationStateReady()
             // read once: the notice shows only for the status the title says
             val status = app?.let { QuickConnect.status(it) }
                 ?: com.bringyour.network.ui.connect.QuickConnectStatus.NOT_SIGNED_IN

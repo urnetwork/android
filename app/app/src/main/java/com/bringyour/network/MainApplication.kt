@@ -32,6 +32,7 @@ import java.net.URL
 import androidx.core.content.ContextCompat
 import androidx.annotation.RequiresApi
 import androidx.lifecycle.DefaultLifecycleObserver
+import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.ProcessLifecycleOwner
 import androidx.work.Configuration
@@ -56,6 +57,7 @@ import dagger.hilt.android.HiltAndroidApp
 import java.io.File
 import java.lang.ref.WeakReference
 import javax.inject.Inject
+import kotlin.concurrent.thread
 import kotlin.math.min
 import com.bringyour.network.ui.connect.AccountSignInNotices
 import com.bringyour.network.ui.connect.connectRequested
@@ -557,6 +559,36 @@ class MainApplication : Application(), Configuration.Provider {
     private var applicationStateInitialized = false
     private var applicationStateInitializing = false
 
+    /**
+     * The application's startup (ApplicationStartup): the sdk's own startup on
+     * a thread of its own (prepareSdkStartup), then the rest on the main thread
+     * (initializeApplicationState), posted there when the sdk's part ends.
+     * Application.onCreate only starts it, so the component the process was
+     * started for runs first, within its own deadline.
+     *
+     * What may run before the state is ready, and what waits for it:
+     * - Until initializeApplicationState has run, the device and the active
+     *   network space read null and the main thread reads no other sdk state.
+     * - The launcher, LoginActivity, draws its first frame without waiting and
+     *   continues its creation once the state is ready (whenApplicationStateReady).
+     * - What needs the state at once finishes the startup on the main thread
+     *   (ensureApplicationStateInitialized), as onCreate did before:
+     *   MainActivity, QuickConnectActivity, MainService's start command, the
+     *   tile's tap, the notification's disconnect, the unlock restore, a
+     *   sign-out, and a widget's entry (Glance composes on the main thread).
+     * - The boot and package restores and the tile's listening run once the
+     *   state is ready, without holding the main thread.
+     * - A worker thread waits off the main thread (awaitApplicationStateReady).
+     */
+    private val applicationStartup = ApplicationStartup(
+        prepare = { prepareSdkStartup() },
+        runOnStartupThread = { work -> thread(name = "app-startup") { work() } },
+        // the completion, on the main thread. A handler of its own: this runs
+        // on the startup thread, and mainHandler is created on the main thread
+        onPrepared = { Handler(Looper.getMainLooper()).post { ensureApplicationStateInitialized() } },
+    )
+    private val applicationStartupSettings = ApplicationStartupSettings()
+
     // Bound only by the dedicated test runner before onCreate; ordinary app
     // instances retain api alt. Consumed before even persisted spaces load.
     internal val networkSpaceApiAltStartup = NetworkSpaceApiAltStartup()
@@ -989,8 +1021,9 @@ class MainApplication : Application(), Configuration.Provider {
     private fun addNetworkCountryCallback() {
         if (networkCountryCallback != null) return
         val connectivityManager = getSystemService(ConnectivityManager::class.java) ?: return
-        // synchronously: the callback's first delivery is posted, and the
-        // spaces built right after this dial before it lands
+        // synchronously: the callback's first delivery is posted. The
+        // startup reported the country before it built the spaces
+        // (prepareSdkStartup); this reports a change since then
         networkCountryReporter.defaultNetworkChanged(isActiveNetworkCellular())
         val callback = object : ConnectivityManager.NetworkCallback() {
             override fun onCapabilitiesChanged(
@@ -1130,7 +1163,64 @@ class MainApplication : Application(), Configuration.Provider {
             Log.i(TAG, "Deferring cold application initialization until VPN foreground promotion")
             return
         }
-        ensureApplicationStateInitialized()
+        // the sdk's startup on its own thread, the rest posted to the main
+        // thread when it ends: the component this process was started for (a
+        // job, a widget update, the tile, a broadcast) runs first, within its
+        // deadline (applicationStartup)
+        startApplicationState()
+    }
+
+    /**
+     * Starts the application's startup when nothing has: the sdk's part on the
+     * startup thread, then the rest posted to the main thread. Never before the
+     * user unlocks, whose storage the sdk's part opens. Any thread.
+     */
+    fun startApplicationState() {
+        if (isCredentialStorageUnlocked()) {
+            applicationStartup.start()
+        }
+    }
+
+    /**
+     * Runs [block] on the main thread once the application state is ready: at
+     * once when it is, and not at all when [owner] is destroyed by then. Starts
+     * the startup when nothing has. Main thread.
+     */
+    fun whenApplicationStateReady(owner: LifecycleOwner?, block: () -> Unit) {
+        val runUnlessDestroyed = {
+            if (owner?.lifecycle?.currentState != Lifecycle.State.DESTROYED) {
+                block()
+            }
+        }
+        if (applicationStartup.isReady) {
+            runUnlessDestroyed()
+            return
+        }
+        startApplicationState()
+        applicationStartup.whenReady {
+            // after the call that finished the startup, not inside it
+            mainHandler.post { runUnlessDestroyed() }
+        }
+    }
+
+    /**
+     * Waits for the application state on a worker thread, at most
+     * ApplicationStartupSettings.workerReadyTimeoutMillis; whether it is ready.
+     * On the main thread it initializes the state at once instead
+     * (ensureApplicationStateInitialized): a wait there would block the
+     * completion, which runs on the main thread. Before the user unlocks there
+     * is no state to wait for: false at once.
+     */
+    fun awaitApplicationStateReady(): Boolean {
+        if (!isCredentialStorageUnlocked()) {
+            return applicationStateInitialized
+        }
+        if (Looper.myLooper() == mainLooper) {
+            ensureApplicationStateInitialized()
+            return applicationStateInitialized
+        }
+        startApplicationState()
+        return applicationStartup.awaitReady(applicationStartupSettings.workerReadyTimeoutMillis)
     }
 
     /**
@@ -1229,7 +1319,13 @@ class MainApplication : Application(), Configuration.Provider {
         )
     }
 
-    /** Main-looper initialization deferred only for a cold VPN-service start. */
+    /**
+     * Initializes the application state now, for a caller that needs it at
+     * once: waits for the sdk's startup on the startup thread when it is still
+     * running (starting it when nothing has), then runs the rest here. The
+     * startup posts this to the main thread itself when the sdk's part ends, so
+     * every process start reaches it. Main thread.
+     */
     fun ensureApplicationStateInitialized() {
         if (applicationStateInitialized || applicationStateInitializing) return
         check(isCredentialStorageUnlocked()) {
@@ -1240,6 +1336,9 @@ class MainApplication : Application(), Configuration.Provider {
         }
         applicationStateInitializing = true
         try {
+            // the main thread waits here only while the sdk's part still runs,
+            // as it waited for the whole startup in onCreate before
+            applicationStartup.awaitPrepared()
             initializeApplicationState()
             applicationStateInitialized = true
             if (directBootState.credentialRestorePending) {
@@ -1248,37 +1347,21 @@ class MainApplication : Application(), Configuration.Provider {
         } finally {
             applicationStateInitializing = false
         }
+        // after the state is set: what waited for it may read it
+        applicationStartup.markReady()
     }
 
     /**
-     * Initializes core application singletons, SDK memory limits, mock location
-     * controllers, and network space managers once credential storage is unlocked.
+     * The sdk's own startup, on the startup thread (applicationStartup): the
+     * memory profile rate, the log directory (gomobile's load), the earlier
+     * processes' exit reasons, the process memory limit and DNS preset catalog,
+     * the network country, the network space manager and the bundled space.
+     * It reads and writes nothing the main thread reads before
+     * initializeApplicationState: the provider's fields are volatile and the
+     * rest is the sdk's own. It never waits on the main thread, which may be
+     * waiting for it (ensureApplicationStateInitialized).
      */
-    private fun initializeApplicationState() {
-        addTunnelLifecycleObservers()
-
-        // a new provide power mode in settings decides the pause again
-        providePauseState.onPowerModeChange = {
-            Handler(mainLooper).post {
-                updateProvidePaused()
-            }
-        }
-
-        if (widgetSnapshotWriter == null) {
-            widgetSnapshotWriter = com.bringyour.network.widgets.WidgetSnapshotWriter(
-                this,
-                deviceManager,
-                com.bringyour.network.widgets.GlanceWidgetRefresh(this),
-            ).also { it.start() }
-        }
-        // the Quick Settings tile is active: the system shows it again only
-        // when the app asks, so ask from this process start on, and whenever
-        // a sign in or out, the window or the tunnel changes what it says
-        QuickConnectTileService.follow(this)
-        // the connection reminders follow the same connection, from wherever
-        // it is made (ReengageInAppOwner)
-        reengage.start()
-
+    private fun prepareSdkStartup() {
         if (0 < BuildConfig.URNETWORK_MEMORY_PROFILE_RATE_BYTES) {
             // Diagnostic profile AARs are linked with this same startup rate;
             // repeat it here before the workload to make the app/build contract
@@ -1353,22 +1436,12 @@ class MainApplication : Application(), Configuration.Provider {
         // URnetwork's DNS with the notice that the preset is gone.
         Sdk.setDnsPresetsHideAdBlocking(BuildConfig.BRINGYOUR_BUNDLE_DNS_PRESETS_HIDE_AD_BLOCKING)
 
-        // Nothing removes location test providers when a process dies — not a
-        // crash, not force-stop, not uninstall. Start the controller here (not
-        // from the feature UI) so a previous process's leftovers are cleared
-        // even when the user never opens the provider locations sheet.
-        mockLocationController.start()
-        mockLocationFeeder.start()
-
-        // The hotspot proxy follows the device and the tethering state from
-        // here, not from its screen, so a proxy the user turned on resumes
-        // after a restart. It listens only once on and with a hotspot.
-        hotspotProxyManager.start()
-
         // The mobile network's country, before the network space manager
         // builds its spaces: their extender dials front with that country's
-        // spoof list while the extender hint cannot be fetched (P052).
-        addNetworkCountryCallback()
+        // spoof list while the extender hint cannot be fetched (P052). The
+        // callback that follows it registers on the main thread
+        // (addNetworkCountryCallback).
+        networkCountryReporter.defaultNetworkChanged(isActiveNetworkCellular())
 
         networkSpaceApiAltStartup.construct { apiAltEnabled ->
             networkSpaceManagerProvider.init(filesDir.absolutePath, apiAltEnabled)
@@ -1430,6 +1503,57 @@ class MainApplication : Application(), Configuration.Provider {
                     " -> ${bundleIdentity.hostName}/${bundleIdentity.envName}",
             )
         }
+    }
+
+    /**
+     * Initializes core application singletons, mock location controllers and
+     * the device once credential storage is unlocked, on the main thread, after
+     * the sdk's own startup (prepareSdkStartup) has ended.
+     */
+    private fun initializeApplicationState() {
+        addTunnelLifecycleObservers()
+
+        // a new provide power mode in settings decides the pause again
+        providePauseState.onPowerModeChange = {
+            Handler(mainLooper).post {
+                updateProvidePaused()
+            }
+        }
+
+        if (widgetSnapshotWriter == null) {
+            widgetSnapshotWriter = com.bringyour.network.widgets.WidgetSnapshotWriter(
+                this,
+                deviceManager,
+                com.bringyour.network.widgets.GlanceWidgetRefresh(this),
+            ).also { it.start() }
+        }
+        // the Quick Settings tile is active: the system shows it again only
+        // when the app asks, so ask from this process start on, and whenever
+        // a sign in or out, the window or the tunnel changes what it says
+        QuickConnectTileService.follow(this)
+        // the connection reminders follow the same connection, from wherever
+        // it is made (ReengageInAppOwner)
+        reengage.start()
+
+        // Nothing removes location test providers when a process dies — not a
+        // crash, not force-stop, not uninstall. Start the controller here (not
+        // from the feature UI) so a previous process's leftovers are cleared
+        // even when the user never opens the provider locations sheet.
+        mockLocationController.start()
+        mockLocationFeeder.start()
+
+        // The hotspot proxy follows the device and the tethering state from
+        // here, not from its screen, so a proxy the user turned on resumes
+        // after a restart. It listens only once on and with a hotspot.
+        hotspotProxyManager.start()
+
+        // The mobile network's country, followed from here: its first report
+        // came before the network space manager built its spaces
+        // (prepareSdkStartup), and the callback reports it again as it
+        // registers.
+        addNetworkCountryCallback()
+
+        val networkSpaceManager = networkSpaceManagerProvider.getNetworkSpaceManager()
 
         networkSpaceSub = networkSpaceManager?.addActiveNetworkSpaceChangeListener { networkSpace ->
             Handler(mainLooper).post {
@@ -2711,6 +2835,12 @@ class MainApplication : Application(), Configuration.Provider {
     }
 
     fun logout() {
+        // the sign-out acts on the restored session: in a process just
+        // started, the startup restores it first (applicationStartup), so it
+        // cannot come back after the sign-out
+        if (Looper.myLooper() == mainLooper && isCredentialStorageUnlocked()) {
+            ensureApplicationStateInitialized()
+        }
         // the user signed out: the sign-in screen has nothing to explain
         signInNotices.clear()
         loginStartupTracker.loggedOut()
@@ -3952,6 +4082,28 @@ class MainApplication : Application(), Configuration.Provider {
             connectEnabled = current.connectEnabled,
             routeLocal = current.routeLocal,
         )
+    }
+
+    /**
+     * [restoreVpnServiceFromSystemEvent] for a broadcast receiver, without
+     * holding the main thread while the startup runs (applicationStartup): at
+     * once when the state is ready or the storage is locked, else once the
+     * startup has ended, so a VPN service started at the same time promotes in
+     * time. [done] runs after the restore. Main thread.
+     */
+    fun restoreVpnServiceFromSystemEventWhenReady(source: String?, done: () -> Unit) {
+        val restore = {
+            try {
+                restoreVpnServiceFromSystemEvent(source)
+            } finally {
+                done()
+            }
+        }
+        if (!isCredentialStorageUnlocked()) {
+            restore()
+            return
+        }
+        whenApplicationStateReady(null) { restore() }
     }
 
     fun restoreVpnServiceFromSystemEvent(source: String?) {

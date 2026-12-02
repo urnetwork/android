@@ -12,7 +12,11 @@ class NotificationDisconnectReceiver : BroadcastReceiver() {
 
     override fun onReceive(context: Context, intent: Intent) {
         if (intent.action != ACTION_DISCONNECT) return
-        (context.applicationContext as? MainApplication)
-            ?.disconnectVpnConnection("notification")
+        val app = context.applicationContext as? MainApplication ?: return
+        // the disconnect acts on the device: in a process just started for
+        // this tap it waits for the startup here, as onCreate made it wait
+        // before (MainApplication's applicationStartup)
+        app.awaitApplicationStateReady()
+        app.disconnectVpnConnection("notification")
     }
 }
