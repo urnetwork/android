@@ -19,6 +19,7 @@ class SidecarAreaTest {
     private val hostStates = listOf(
         SidecarHostState.Off,
         SidecarHostState.NotSignedIn,
+        SidecarHostState.Paused,
         SidecarHostState.Starting,
         SidecarHostState.Locked,
         SidecarHostState.Unenrolled("expired"),

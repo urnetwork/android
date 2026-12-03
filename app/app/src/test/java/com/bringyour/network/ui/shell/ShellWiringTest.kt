@@ -169,17 +169,23 @@ class ShellWiringTest {
     }
 
     @Test
-    fun theShellCreatesNoSidecarAndBindsItsSeams() {
+    fun theShellReachesTheSdkOnlyThroughTheHostAndBindsItsSeams() {
         val module = source("sidecar/SidecarModule.kt")
-        assertTrue(module.contains("abstract fun bindSidecarHost(host: UnavailableSidecarHost): SidecarHost"))
+        // android-ui-host's host, which opens the sdk's Sidecar behind the gate
+        assertTrue(module.contains("abstract fun bindSidecarHost(host: SdkSidecarHost): SidecarHost"))
+        assertTrue(module.contains("abstract fun bindSidecarSdkAccess(host: SdkSidecarHost): SidecarSdkAccess"))
         assertTrue(module.contains("abstract fun bindStorageBarSource(source: NoStorageBarSource): StorageBarSource"))
-        // nothing of the shell reaches the sdk, so a JVM test loads none of
-        // its gomobile classes
+        // nothing of the shell, or of the host's seams and rules, reaches the
+        // sdk, so a JVM test loads none of its gomobile classes
         for (path in listOf(
             "sidecar/SidecarAppGate.kt",
             "sidecar/SidecarHost.kt",
             "sidecar/UnavailableSidecarHost.kt",
             "sidecar/SidecarModule.kt",
+            "sidecar/SidecarLifecycle.kt",
+            "sidecar/SidecarAnswers.kt",
+            "sidecar/SidecarJson.kt",
+            "sidecar/SidecarStatePresentation.kt",
             "ui/shell/TopLevelTabs.kt",
             "ui/shell/SidecarArea.kt",
             "ui/shell/ComingScreen.kt",

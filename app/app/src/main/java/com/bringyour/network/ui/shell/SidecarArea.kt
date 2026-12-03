@@ -35,15 +35,16 @@ sealed interface AreaUi {
 
 /**
  * An area's screen for the host's state. Coming in every state today, since
- * no area is built over the host yet: Off is a build with no host (the
- * shell's UnavailableSidecarHost), and from Starting to Online the area's
- * screens are still another track's. android-ui-host gives the states before
- * Online their own words for a person (locked, unenrolled and why, offline,
- * revoked, unavailable); each area's track answers Online with its screens.
+ * no area is built over the host yet: Off is a build with no host, Paused
+ * the app in the background, and from Starting to Online the area's screens
+ * are still another track's. The states before Online have their words for a
+ * person (sidecar/SidecarStatePresentation.kt), which each area's track draws
+ * in place of its content, answering Online with its screens.
  */
 fun areaUiFor(area: SidecarArea, host: SidecarHostState): AreaUi = when (host) {
     SidecarHostState.Off,
     SidecarHostState.NotSignedIn,
+    SidecarHostState.Paused,
     SidecarHostState.Starting,
     SidecarHostState.Locked,
     is SidecarHostState.Unenrolled,

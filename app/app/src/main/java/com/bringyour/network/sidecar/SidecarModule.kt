@@ -8,16 +8,19 @@ import dagger.hilt.InstallIn
 import dagger.hilt.components.SingletonComponent
 
 /**
- * The shell's seams and what fills them today. android-ui-host binds its own
- * host in place of UnavailableSidecarHost, and android-ui-storage a bar read
- * from the sdk's Storage() in place of NoStorageBarSource; nothing else
- * changes where the screens read them.
+ * The sidecar seams and what fills them: the host that runs the sdk's
+ * Sidecar (android-ui-host), its accessor for the screens' sdk adapters, and
+ * the migration bar's source, which answers none until android-ui-storage
+ * reads the sdk's Storage(); nothing else changes where the screens read them.
  */
 @Module
 @InstallIn(SingletonComponent::class)
 abstract class SidecarModule {
     @Binds
-    abstract fun bindSidecarHost(host: UnavailableSidecarHost): SidecarHost
+    abstract fun bindSidecarHost(host: SdkSidecarHost): SidecarHost
+
+    @Binds
+    abstract fun bindSidecarSdkAccess(host: SdkSidecarHost): SidecarSdkAccess
 
     @Binds
     abstract fun bindStorageBarSource(source: NoStorageBarSource): StorageBarSource

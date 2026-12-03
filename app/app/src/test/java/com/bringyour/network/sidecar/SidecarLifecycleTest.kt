@@ -1,0 +1,592 @@
+package com.bringyour.network.sidecar
+
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
+import org.junit.Assert.assertSame
+import org.junit.Assert.assertTrue
+import org.junit.Test
+
+/**
+ * The sidecar host's reconcile machine over a fake runtime: when the Sidecar
+ * opens and closes, which instance it opens, what each start hands it, when
+ * it enrolls and unlocks, and where the sidecar role stands, every answer and
+ * event delivered through the posted queue the test runs by hand.
+ */
+class SidecarLifecycleTest {
+
+    private class Device(val name: String)
+
+    private class FakeSession(
+        val account: SidecarAccount<Device>,
+        val listener: SidecarSessionListener,
+        var core: SidecarCoreState,
+    ) : SidecarSession<Device> {
+        var id = ""
+        val calls = mutableListOf<String>()
+        val enrollAnswers = mutableListOf<(SidecarAnswer) -> Unit>()
+        val unlockAnswers = mutableListOf<(SidecarAnswer) -> Unit>()
+        var closed = false
+
+        override fun coreState(): SidecarCoreState = core
+
+        override fun sidecarId(): String = id
+
+        override fun enroll(device: Device, answer: (SidecarAnswer) -> Unit) {
+            calls.add("enroll:${device.name}")
+            enrollAnswers.add(answer)
+        }
+
+        override fun setForwardingDevice(device: Device) {
+            calls.add("forwarding:${device.name}")
+        }
+
+        override fun unlock(answer: (SidecarAnswer) -> Unit) {
+            calls.add("unlock")
+            unlockAnswers.add(answer)
+        }
+
+        override fun checkClock() {
+            calls.add("checkClock")
+        }
+
+        override fun close() {
+            closed = true
+            calls.add("close")
+        }
+    }
+
+    private class Open(
+        val account: SidecarAccount<Device>,
+        val instance: String,
+        val listener: SidecarSessionListener,
+        val answer: (SidecarOpenResult<Device>) -> Unit,
+    )
+
+    private class Records : SidecarEnrollmentRecords {
+        val enrolled = mutableMapOf<String, String>()
+
+        override fun enrolledUnder(networkId: String): String? = enrolled[networkId]
+
+        override fun recordEnrolled(networkId: String, deviceClientId: String) {
+            enrolled[networkId] = deviceClientId
+        }
+    }
+
+    private class Host {
+        val opens = mutableListOf<Open>()
+        val records = Records()
+        val posted = ArrayDeque<() -> Unit>()
+        val events = mutableListOf<SidecarHostEvent>()
+        val sessionChanges = mutableListOf<SidecarSession<Device>?>()
+        val lifecycle = SidecarLifecycle(
+            runtime = object : SidecarRuntime<Device> {
+                override fun open(
+                    account: SidecarAccount<Device>,
+                    instance: String,
+                    listener: SidecarSessionListener,
+                    answer: (SidecarOpenResult<Device>) -> Unit,
+                ) {
+                    opens.add(Open(account, instance, listener, answer))
+                }
+            },
+            records = records,
+            post = { block -> posted.addLast(block) },
+            onEvent = { event -> events.add(event) },
+            onSessionChanged = { session -> sessionChanges.add(session) },
+        )
+
+        fun runPosted() {
+            while (posted.isNotEmpty()) {
+                posted.removeFirst()()
+            }
+        }
+
+        // the last open answered with a session whose core reads core
+        fun answerOpen(core: SidecarCoreState, open: Open = opens.last()): FakeSession {
+            val session = FakeSession(open.account, open.listener, core)
+            open.answer(SidecarOpenResult.Opened(session))
+            runPosted()
+            return session
+        }
+
+        val state: SidecarHostState get() = lifecycle.state.value
+
+        val detail: SidecarHostDetail get() = lifecycle.detail.value
+    }
+
+    private val networkId = "2f0c9a4e-7b1d-4c3a-9e5f-0a1b2c3d4e5f"
+    private val otherNetworkId = "9d8c7b6a-5f4e-4d3c-8b2a-1f0e9d8c7b6a"
+    private val deviceClientId = "11111111-2222-4333-8444-555555555555"
+    private val newDeviceClientId = "66666666-7777-4888-9999-aaaaaaaaaaaa"
+
+    private val unenrolled = SidecarCoreState("unenrolled", "")
+    private val offline = SidecarCoreState("offline", "")
+    private val online = SidecarCoreState("online", "")
+    private val locked = SidecarCoreState("locked", "")
+
+    private fun account(device: Device, network: String = networkId, client: String = deviceClientId) =
+        SidecarAccount(networkId = network, deviceClientId = client, device = device)
+
+    // every input that runs the Sidecar, with the account of device
+    private fun Host.runFor(device: Device, network: String = networkId, client: String = deviceClientId) {
+        lifecycle.setUserUnlocked(true)
+        lifecycle.setGateOpen(true)
+        lifecycle.setAccount(account(device, network, client))
+        lifecycle.setForeground(true)
+    }
+
+    private fun stateEvent(state: String, reason: String = "") = sidecarHostEventOf(
+        kind = SidecarHostEvent.KIND_STATE,
+        generation = 1,
+        values = listOf(SidecarHostEvent.FIELD_STATE to state, SidecarHostEvent.FIELD_REASON to reason),
+    )
+
+    @Test
+    fun theSidecarOpensOnlyWithTheGateASignedInDeviceTheForegroundAndTheUsersUnlock() {
+        val host = Host()
+        val device = Device("phone")
+        assertEquals(SidecarHostState.Off, host.state)
+
+        host.lifecycle.setGateOpen(true)
+        assertEquals(SidecarHostState.NotSignedIn, host.state)
+        host.lifecycle.setAccount(account(device))
+        assertEquals(SidecarHostState.Paused, host.state)
+        host.lifecycle.setForeground(true)
+        // credential storage, where the state directory and the key store's
+        // files are, is closed until the user's first unlock
+        assertEquals(SidecarHostState.Locked, host.state)
+        assertTrue(host.opens.isEmpty())
+
+        host.lifecycle.setUserUnlocked(true)
+        assertEquals(1, host.opens.size)
+        assertEquals(SidecarHostState.Starting, host.state)
+
+        // each input alone closes it
+        val session = host.answerOpen(offline)
+        assertEquals(SidecarHostState.Offline(""), host.state)
+        host.lifecycle.setGateOpen(false)
+        assertTrue(session.closed)
+        assertEquals(SidecarHostState.Off, host.state)
+        assertEquals(listOf(session, null), host.sessionChanges)
+    }
+
+    @Test
+    fun eachNetworkRunsItsOwnInstanceNamedFromItsId() {
+        val host = Host()
+        val device = Device("phone")
+        host.runFor(device)
+        assertEquals("2f0c9a4e7b1d4c3a9e5f0a1b2c3d4e5f", host.opens.single().instance)
+        val first = host.answerOpen(online)
+
+        // a sign-in to another network closes the first one's Sidecar and
+        // opens that network's own instance, never the first one's state
+        host.lifecycle.setAccount(account(Device("phone"), network = otherNetworkId, client = newDeviceClientId))
+        assertTrue(first.closed)
+        assertEquals(2, host.opens.size)
+        assertEquals("9d8c7b6a5f4e4d3c8b2a1f0e9d8c7b6a", host.opens.last().instance)
+        assertEquals(SidecarHostState.Starting, host.state)
+    }
+
+    @Test
+    fun theInstanceIsTheNetworkIdsHexDigitsInTheCoresForm() {
+        assertEquals("2f0c9a4e7b1d4c3a9e5f0a1b2c3d4e5f", sidecarInstanceForNetwork(networkId))
+        assertEquals(
+            "2f0c9a4e7b1d4c3a9e5f0a1b2c3d4e5f",
+            sidecarInstanceForNetwork("2F0C9A4E-7B1D-4C3A-9E5F-0A1B2C3D4E5F"),
+        )
+        // §5.9's form: a lowercase letter or digit, then up to 31 of those and dashes
+        val instance = sidecarInstanceForNetwork(otherNetworkId)!!
+        assertTrue(instance.length <= 32)
+        assertTrue(instance.all { it in 'a'..'z' || it in '0'..'9' || it == '-' })
+        assertFalse(instance.startsWith("-"))
+        // nothing but a UUID as the sdk prints one names an instance
+        for (id in listOf(
+            "",
+            "default",
+            "2f0c9a4e7b1d4c3a9e5f0a1b2c3d4e5f",
+            "2f0c9a4e-7b1d-4c3a-9e5f-0a1b2c3d4e5",
+            "2f0c9a4e-7b1d-4c3a-9e5f-0a1b2c3d4e5g",
+            "../../2f0c9a4e-7b1d-4c3a-9e5f-0a1b2c3d",
+        )) {
+            assertNull(id, sidecarInstanceForNetwork(id))
+        }
+    }
+
+    @Test
+    fun aNetworkIdThatNamesNoInstanceOpensNothing() {
+        val host = Host()
+        host.runFor(Device("phone"), network = "not-a-network-id")
+
+        assertTrue(host.opens.isEmpty())
+        val state = host.state as SidecarHostState.Unavailable
+        assertEquals(SidecarHostState.UNAVAILABLE_OPEN_FAILED, state.code)
+    }
+
+    @Test
+    fun theBackgroundAndASignOutCloseTheSidecarAndKeepItsState() {
+        val host = Host()
+        val device = Device("phone")
+        host.records.enrolled[networkId] = deviceClientId
+        host.runFor(device)
+        val session = host.answerOpen(online)
+
+        host.lifecycle.setForeground(false)
+        assertTrue(session.closed)
+        assertEquals(SidecarHostState.Paused, host.state)
+        // the next foreground opens the same network's instance again
+        host.lifecycle.setForeground(true)
+        assertEquals(2, host.opens.size)
+        assertEquals(host.opens.first().instance, host.opens.last().instance)
+        val reopened = host.answerOpen(online)
+
+        // an account sign-out closes it, and nothing but the close reaches
+        // the session: the sdk has no sign-out of its own (AN-23), so its
+        // state is never wiped unsigned
+        host.lifecycle.setAccount(null)
+        assertTrue(reopened.closed)
+        assertEquals(listOf("forwarding:phone", "checkClock", "close"), reopened.calls)
+        assertEquals(SidecarHostState.NotSignedIn, host.state)
+    }
+
+    @Test
+    fun eachStartHandsTheVpnComponentAndChecksTheClock() {
+        val host = Host()
+        host.records.enrolled[networkId] = deviceClientId
+        host.runFor(Device("phone"))
+        val session = host.answerOpen(online)
+
+        assertEquals(listOf("forwarding:phone", "checkClock"), session.calls)
+        assertEquals(SidecarHostState.Online, host.state)
+    }
+
+    @Test
+    fun aClockChangeChecksTheOpenSessionsClockAndNoClosedOnes() {
+        val host = Host()
+        host.records.enrolled[networkId] = deviceClientId
+        host.runFor(Device("phone"))
+        val session = host.answerOpen(online)
+        session.calls.clear()
+
+        session.listener.onClockChanged()
+        assertTrue(session.calls.isEmpty())
+        host.runPosted()
+        assertEquals(listOf("checkClock"), session.calls)
+
+        host.lifecycle.setForeground(false)
+        session.calls.clear()
+        session.listener.onClockChanged()
+        host.runPosted()
+        assertTrue(session.calls.isEmpty())
+    }
+
+    @Test
+    fun aFreshSidecarEnrollsOnceAndRecordsItsSignIn() {
+        val host = Host()
+        host.runFor(Device("phone"))
+        val session = host.answerOpen(unenrolled)
+
+        assertEquals(listOf("forwarding:phone", "checkClock", "enroll:phone"), session.calls)
+        assertEquals(SidecarHostState.Unenrolled(""), host.state)
+
+        // the core moves before the answer comes: nothing enrolls twice
+        session.core = offline
+        session.listener.onEvent(stateEvent("offline"))
+        host.runPosted()
+        assertEquals(1, session.enrollAnswers.size)
+
+        session.id = "0a0b0c0d-0e0f-4a1b-8c2d-3e4f5a6b7c8d"
+        session.enrollAnswers.single()(SidecarAnswer.Done(session.id))
+        host.runPosted()
+        assertEquals(deviceClientId, host.records.enrolled[networkId])
+        assertEquals(SidecarHostState.Offline(""), host.state)
+        assertEquals(session.id, host.detail.sidecarId)
+
+        session.core = online
+        session.listener.onEvent(stateEvent("online"))
+        host.runPosted()
+        assertEquals(SidecarHostState.Online, host.state)
+        assertEquals(1, session.calls.count { it.startsWith("enroll") })
+    }
+
+    @Test
+    fun anEnrolledSidecarDoesNotEnrollAgainAtItsNextStart() {
+        val host = Host()
+        host.records.enrolled[networkId] = deviceClientId
+        host.runFor(Device("phone"))
+        val session = host.answerOpen(offline)
+
+        assertFalse(session.calls.any { it.startsWith("enroll") })
+    }
+
+    @Test
+    fun aNewSignInRePairsTheSidecarUnderItsDeviceClient() {
+        val host = Host()
+        // enrolled under the device client of an earlier sign-in
+        host.records.enrolled[networkId] = deviceClientId
+        host.runFor(Device("phone"), client = newDeviceClientId)
+        val session = host.answerOpen(online)
+
+        assertEquals(listOf("forwarding:phone", "checkClock", "enroll:phone"), session.calls)
+        session.enrollAnswers.single()(SidecarAnswer.Done("0a0b0c0d-0e0f-4a1b-8c2d-3e4f5a6b7c8d"))
+        host.runPosted()
+        assertEquals(newDeviceClientId, host.records.enrolled[networkId])
+    }
+
+    @Test
+    fun aSessionThePersonEndedEnrollsAgainOnlyAtANewSignIn() {
+        val host = Host()
+        host.records.enrolled[networkId] = deviceClientId
+        host.runFor(Device("phone"))
+        val ended = SidecarCoreState("unenrolled", "session_ended")
+        val session = host.answerOpen(ended)
+
+        assertFalse(session.calls.any { it.startsWith("enroll") })
+        assertEquals(SidecarHostState.Unenrolled("session_ended"), host.state)
+
+        // signed out and in again on this device: a new device client
+        host.lifecycle.setAccount(null)
+        host.lifecycle.setAccount(account(Device("phone"), client = newDeviceClientId))
+        val next = host.answerOpen(ended)
+        assertTrue(next.calls.contains("enroll:phone"))
+    }
+
+    @Test
+    fun aRePairRemediesExpiredRefusedAndParentLostOnceASession() {
+        for (reason in listOf("expired", "refused", "parent_lost")) {
+            val host = Host()
+            host.records.enrolled[networkId] = deviceClientId
+            host.runFor(Device("phone"))
+            val session = host.answerOpen(SidecarCoreState("unenrolled", reason))
+            assertEquals(reason, listOf("enroll:phone"), session.calls.filter { it.startsWith("enroll") })
+
+            // refused: the sdk's message, never a second try in this session
+            session.enrollAnswers.single()(SidecarAnswer.Refused(code = "", message = "api refused the sidecar's client"))
+            host.runPosted()
+            assertEquals(
+                reason,
+                SidecarHostState.Unavailable(SidecarHostState.UNAVAILABLE_ENROLL_REFUSED, "api refused the sidecar's client"),
+                host.state,
+            )
+            session.listener.onEvent(stateEvent("unenrolled", reason))
+            host.runPosted()
+            assertEquals(reason, 1, session.calls.count { it.startsWith("enroll") })
+
+            // the next foreground tries once more
+            host.lifecycle.setForeground(false)
+            host.lifecycle.setForeground(true)
+            val next = host.answerOpen(SidecarCoreState("unenrolled", reason))
+            assertEquals(reason, 1, next.calls.count { it.startsWith("enroll") })
+        }
+    }
+
+    @Test
+    fun anEnrollmentRefusedNotPreviewIsUnavailableForThisNetwork() {
+        val host = Host()
+        host.runFor(Device("phone"))
+        val session = host.answerOpen(unenrolled)
+
+        session.enrollAnswers.single()(
+            SidecarAnswer.Refused(code = "not_preview", message = "This network cannot hold sidecar clients yet."),
+        )
+        host.runPosted()
+
+        assertEquals(
+            SidecarHostState.Unavailable(
+                SidecarHostState.UNAVAILABLE_NOT_PREVIEW,
+                "This network cannot hold sidecar clients yet.",
+            ),
+            host.state,
+        )
+        assertNull(host.records.enrolled[networkId])
+        assertEquals("This network cannot hold sidecar clients yet.", host.detail.message)
+    }
+
+    @Test
+    fun anEnrollmentThatWaitsOnPeopleDidNotEnroll() {
+        val host = Host()
+        host.runFor(Device("phone"))
+        val session = host.answerOpen(unenrolled)
+
+        session.enrollAnswers.single()(SidecarAnswer.ApprovalPending("8c9d0e1f-2a3b-4c5d-8e6f-7a8b9c0d1e2f"))
+        host.runPosted()
+
+        assertNull(host.records.enrolled[networkId])
+        assertEquals(SidecarHostState.UNAVAILABLE_ENROLL_REFUSED, (host.state as SidecarHostState.Unavailable).code)
+    }
+
+    @Test
+    fun aLostKeyStoreARevokedSidecarAndAnUnknownStateNeverEnroll() {
+        for ((core, expected) in listOf(
+            SidecarCoreState("unenrolled", "keystore_lost") to SidecarHostState.Unenrolled("keystore_lost"),
+            SidecarCoreState("unenrolled", "a_newer_reason") to SidecarHostState.Unenrolled("a_newer_reason"),
+            SidecarCoreState("revoked", "signed") to SidecarHostState.Revoked,
+            SidecarCoreState("paused", "") to SidecarHostState.Unavailable(SidecarHostState.UNAVAILABLE_UNKNOWN_STATE),
+        )) {
+            val host = Host()
+            host.runFor(Device("phone"), client = newDeviceClientId)
+            val session = host.answerOpen(core)
+            assertFalse(core.toString(), session.calls.any { it.startsWith("enroll") })
+            assertEquals(core.toString(), expected, host.state)
+        }
+    }
+
+    @Test
+    fun aLockedKeychainGetsOneUnlockAndOneThatStaysLockedReadsKeystoreFailed() {
+        val host = Host()
+        host.runFor(Device("phone"))
+        val session = host.answerOpen(locked)
+
+        assertEquals(listOf("forwarding:phone", "checkClock", "unlock"), session.calls)
+        assertEquals(SidecarHostState.Locked, host.state)
+
+        session.unlockAnswers.single()(SidecarAnswer.Refused(code = "", message = "the key store failed"))
+        host.runPosted()
+        assertEquals(
+            SidecarHostState.Unavailable(SidecarHostState.UNAVAILABLE_KEYSTORE_FAILED, "the key store failed"),
+            host.state,
+        )
+        // a state event asks nothing more of the key store
+        session.listener.onEvent(stateEvent("locked"))
+        host.runPosted()
+        assertEquals(1, session.unlockAnswers.size)
+
+        // the user's next unlock tries again, and an opened keychain moves on
+        host.lifecycle.setUserUnlocked(false)
+        host.lifecycle.setUserUnlocked(true)
+        val reopened = host.answerOpen(locked)
+        assertEquals(1, reopened.unlockAnswers.size)
+        reopened.core = unenrolled
+        reopened.unlockAnswers.single()(SidecarAnswer.Done("unenrolled"))
+        host.runPosted()
+        assertTrue(reopened.calls.contains("enroll:phone"))
+        assertEquals(SidecarHostState.Unenrolled(""), host.state)
+    }
+
+    @Test
+    fun anOpenThatFailsIsUnavailableUntilTheNextForeground() {
+        val host = Host()
+        host.runFor(Device("phone"))
+        host.opens.single().answer(SidecarOpenResult.Failed("a local sidecar's StateDir must be an absolute directory"))
+        host.runPosted()
+
+        assertEquals(
+            SidecarHostState.Unavailable(
+                SidecarHostState.UNAVAILABLE_OPEN_FAILED,
+                "a local sidecar's StateDir must be an absolute directory",
+            ),
+            host.state,
+        )
+        // no loop: nothing opens again until the next foreground
+        host.lifecycle.setGateOpen(true)
+        host.lifecycle.setAccount(account(Device("phone")))
+        assertEquals(1, host.opens.size)
+        host.lifecycle.setForeground(false)
+        host.lifecycle.setForeground(true)
+        assertEquals(2, host.opens.size)
+        assertEquals(SidecarHostState.Starting, host.state)
+    }
+
+    @Test
+    fun anAnswerOrAnEventOfAClosedSessionIsDropped() {
+        val host = Host()
+        host.runFor(Device("phone"))
+        val session = host.answerOpen(unenrolled)
+        val enrolled = session.enrollAnswers.single()
+
+        host.lifecycle.setForeground(false)
+        enrolled(SidecarAnswer.Done("0a0b0c0d-0e0f-4a1b-8c2d-3e4f5a6b7c8d"))
+        session.listener.onEvent(stateEvent("online"))
+        host.runPosted()
+
+        // the answer came after the close: nothing is recorded or shown
+        assertNull(host.records.enrolled[networkId])
+        assertTrue(host.events.isEmpty())
+        assertEquals(SidecarHostState.Paused, host.state)
+
+        // a Sidecar that opens after its session was closed closes at once
+        host.lifecycle.setForeground(true)
+        val late = host.opens.last()
+        host.lifecycle.setForeground(false)
+        val lateSession = host.answerOpen(online, late)
+        assertTrue(lateSession.closed)
+        assertEquals(SidecarHostState.Paused, host.state)
+        assertNull(host.sessionChanges.last())
+    }
+
+    @Test
+    fun eventsReachTheHostAndAStateEventReadsTheStateAgain() {
+        val host = Host()
+        host.records.enrolled[networkId] = deviceClientId
+        host.runFor(Device("phone"))
+        val session = host.answerOpen(offline)
+
+        val approval = sidecarHostEventOf(
+            kind = SidecarHostEvent.KIND_APPROVAL_PENDING,
+            generation = 1,
+            values = listOf(SidecarHostEvent.FIELD_APPROVAL_ID to "8c9d0e1f-2a3b-4c5d-8e6f-7a8b9c0d1e2f"),
+        )
+        session.listener.onEvent(approval)
+        session.core = online
+        session.listener.onEvent(stateEvent("online"))
+        assertTrue(host.events.isEmpty())
+        assertEquals(SidecarHostState.Offline(""), host.state)
+
+        host.runPosted()
+        assertEquals(listOf("approval_pending", "state"), host.events.map { it.kind })
+        assertEquals(
+            "8c9d0e1f-2a3b-4c5d-8e6f-7a8b9c0d1e2f",
+            host.events.first().fields[SidecarHostEvent.FIELD_APPROVAL_ID],
+        )
+        assertEquals(SidecarHostState.Online, host.state)
+        assertEquals("online", host.detail.coreState)
+    }
+
+    @Test
+    fun theSameSignInOnANewDeviceObjectMovesTheVpnComponentWithoutAReopen() {
+        val host = Host()
+        host.records.enrolled[networkId] = deviceClientId
+        host.runFor(Device("phone"))
+        val session = host.answerOpen(online)
+
+        host.lifecycle.setAccount(account(Device("phone-restarted")))
+
+        assertEquals(1, host.opens.size)
+        assertFalse(session.closed)
+        assertEquals("forwarding:phone-restarted", session.calls.last())
+    }
+
+    @Test
+    fun theDetailCarriesTheCoresNamesAndTheSidecarsId() {
+        val host = Host()
+        host.records.enrolled[networkId] = deviceClientId
+        host.runFor(Device("phone"))
+        val session = host.answerOpen(SidecarCoreState("offline", "subprotocol_store_failed"))
+
+        assertEquals(SidecarHostState.Offline("subprotocol_store_failed"), host.state)
+        assertEquals(
+            SidecarHostDetail(coreState = "offline", coreReason = "subprotocol_store_failed"),
+            host.detail,
+        )
+        session.id = "0a0b0c0d-0e0f-4a1b-8c2d-3e4f5a6b7c8d"
+        session.core = online
+        session.listener.onEvent(stateEvent("online"))
+        host.runPosted()
+        assertEquals(SidecarHostDetail(coreState = "online", sidecarId = session.id), host.detail)
+    }
+
+    @Test
+    fun endingTheHostClosesTheSidecarForGood() {
+        val host = Host()
+        host.runFor(Device("phone"))
+        val session = host.answerOpen(online)
+
+        host.lifecycle.end()
+        assertTrue(session.closed)
+        assertEquals(SidecarHostState.Off, host.state)
+        host.lifecycle.setForeground(false)
+        host.lifecycle.setForeground(true)
+        assertEquals(1, host.opens.size)
+        assertSame(null, host.sessionChanges.last())
+    }
+}

@@ -1,0 +1,394 @@
+package com.bringyour.network.sidecar
+
+import android.content.BroadcastReceiver
+import android.content.Context
+import android.content.Intent
+import android.content.IntentFilter
+import android.os.Handler
+import android.os.Looper
+import android.util.Log
+import androidx.core.content.ContextCompat
+import androidx.core.content.edit
+import androidx.lifecycle.DefaultLifecycleObserver
+import androidx.lifecycle.LifecycleOwner
+import androidx.lifecycle.ProcessLifecycleOwner
+import com.bringyour.network.DeviceManager
+import com.bringyour.network.isCredentialStorageUnlocked
+import com.bringyour.sdk.DeviceLocal
+import com.bringyour.sdk.Sdk
+import com.bringyour.sdk.Sidecar
+import com.bringyour.sdk.SidecarKeyStore
+import com.bringyour.sdk.SidecarResult
+import com.bringyour.sdk.Sub
+import dagger.hilt.android.qualifiers.ApplicationContext
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.channels.BufferOverflow
+import kotlinx.coroutines.flow.MutableSharedFlow
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharedFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asSharedFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.launch
+import java.io.File
+import java.util.concurrent.ExecutorService
+import java.util.concurrent.Executors
+import javax.inject.Inject
+import javax.inject.Singleton
+
+private const val TAG = "SdkSidecarHost"
+
+/**
+ * The app's sidecar host (ANDROID-UI.md section 5): [SidecarLifecycle] over
+ * the sdk's Sidecar, bound to the app. It opens `Sdk.newSidecarLocal` for the
+ * signed-in network (its own instance, StateDir noBackupFilesDir/sidecar/<instance>,
+ * components evs, mail, sockets and tls, never bridge, since forwarding is the
+ * VPN component's) only while the sidecar gate is open, a device is signed in,
+ * the process is in the foreground and the user has unlocked the device since
+ * it started, and closes it otherwise, keeping its state (owner decision 197:
+ * the android host class never runs because the VPN runs).
+ *
+ * Its key store is [AndroidSidecarKeyStore]. It hands no presence signer
+ * (another device approves until android-ui-presence) and no push token
+ * (android-ui-push). The open Sidecar goes to the screens' sdk adapters
+ * through [SidecarSdkAccess].
+ *
+ * Made when the application is injected, which can be before the user
+ * unlocks (Direct Boot): nothing of the sdk, the key store or credential
+ * storage is touched until [start], which the application calls on the main
+ * thread once its state is initialized.
+ */
+@Singleton
+class SdkSidecarHost @Inject constructor(
+    @ApplicationContext private val context: Context,
+    private val deviceManager: DeviceManager,
+    private val gate: SidecarAppGate,
+) : SidecarHost, SidecarSdkAccess {
+
+    private val settings = SidecarHostSettings.default()
+
+    private val mainHandler = Handler(Looper.getMainLooper())
+
+    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
+
+    private val eventsFlow = MutableSharedFlow<SidecarHostEvent>(
+        extraBufferCapacity = settings.eventBufferCount,
+        onBufferOverflow = BufferOverflow.DROP_OLDEST,
+    )
+
+    private val sidecarFlow = MutableStateFlow<Sidecar?>(null)
+
+    // opens each Sidecar off the main thread, one at a time
+    private val openExecutor: ExecutorService by lazy {
+        Executors.newSingleThreadExecutor { Thread(it, "sidecar-host") }
+    }
+
+    private val keyStore: SidecarKeyStore by lazy {
+        AndroidSidecarKeyStore(
+            SidecarSecretFiles(
+                directory = { File(context.noBackupFilesDir, AndroidSidecarKeyStore.DIRECTORY_NAME) },
+                cipher = AndroidKeyStoreSecretCipher(AndroidSidecarKeyStore.KEY_ALIAS),
+                userUnlocked = { context.isCredentialStorageUnlocked() },
+            ),
+        )
+    }
+
+    private val lifecycle = SidecarLifecycle(
+        runtime = SdkSidecarRuntime(
+            context = context,
+            keyStore = { keyStore },
+            settings = settings,
+            executor = { openExecutor },
+        ),
+        records = PreferencesSidecarEnrollmentRecords(context),
+        post = { block -> mainHandler.post(block) },
+        onEvent = { event -> eventsFlow.tryEmit(event) },
+        onSessionChanged = { session -> sidecarFlow.value = (session as? SdkSidecarSession)?.sidecar },
+    )
+
+    override val state: StateFlow<SidecarHostState> get() = lifecycle.state
+
+    override val events: SharedFlow<SidecarHostEvent> = eventsFlow.asSharedFlow()
+
+    override val detail: StateFlow<SidecarHostDetail> get() = lifecycle.detail
+
+    override val sidecar: StateFlow<Sidecar?> = sidecarFlow.asStateFlow()
+
+    private var started = false
+
+    // the signed-in device as the device listener last gave it
+    private var device: DeviceLocal? = null
+
+    private var userUnlockReceiver: BroadcastReceiver? = null
+
+    /**
+     * Follows the gate, the signed-in device, the process's foreground and
+     * the user's unlock from now on. Main thread; once.
+     */
+    fun start() {
+        check(Looper.myLooper() == Looper.getMainLooper()) { "the sidecar host starts on the main thread" }
+        if (started) {
+            return
+        }
+        started = true
+
+        followUserUnlock()
+
+        ProcessLifecycleOwner.get().lifecycle.addObserver(object : DefaultLifecycleObserver {
+            override fun onStart(owner: LifecycleOwner) {
+                lifecycle.setForeground(true)
+            }
+
+            override fun onStop(owner: LifecycleOwner) {
+                lifecycle.setForeground(false)
+            }
+        })
+
+        // the device's listeners run on the thread that replaced it
+        deviceManager.addDeviceChangeListener { nextDevice ->
+            mainHandler.post {
+                device = nextDevice
+                updateAccount()
+            }
+        }
+        // a sign-in's jwt can land after its device: the account is read again
+        scope.launch {
+            deviceManager.jwtFlow.collect { updateAccount() }
+        }
+        scope.launch {
+            gate.open.collect { open -> lifecycle.setGateOpen(open) }
+        }
+    }
+
+    // the account the signed-in device carries: its network, as its own local
+    // state's jwt names it, and its client, both read off the one device, so
+    // a network's instance never runs on another network's device
+    private fun updateAccount() {
+        val signedIn = device
+        if (signedIn == null) {
+            lifecycle.setAccount(null)
+            return
+        }
+        val networkId = runCatching {
+            signedIn.networkSpace?.asyncLocalState?.localState?.parseByJwt()?.networkId?.idStr
+        }.getOrNull()
+        val deviceClientId = runCatching { signedIn.clientId?.idStr }.getOrNull()
+        lifecycle.setAccount(
+            if (networkId.isNullOrEmpty() || deviceClientId.isNullOrEmpty()) {
+                null
+            } else {
+                SidecarAccount(networkId = networkId, deviceClientId = deviceClientId, device = signedIn)
+            },
+        )
+    }
+
+    // the application state, and so this start, comes after the user's unlock,
+    // but a start before it waits for ACTION_USER_UNLOCKED
+    private fun followUserUnlock() {
+        if (context.isCredentialStorageUnlocked()) {
+            lifecycle.setUserUnlocked(true)
+            return
+        }
+        val receiver = object : BroadcastReceiver() {
+            override fun onReceive(receiverContext: Context?, intent: Intent?) {
+                if (intent?.action != Intent.ACTION_USER_UNLOCKED) {
+                    return
+                }
+                mainHandler.post {
+                    userUnlockReceiver?.let { runCatching { context.unregisterReceiver(it) } }
+                    userUnlockReceiver = null
+                    lifecycle.setUserUnlocked(context.isCredentialStorageUnlocked())
+                }
+            }
+        }
+        userUnlockReceiver = receiver
+        ContextCompat.registerReceiver(
+            context,
+            receiver,
+            IntentFilter(Intent.ACTION_USER_UNLOCKED),
+            // a protected system broadcast, registered as the application's
+            // own unlock receiver is (MainApplication.addUserUnlockReceiver)
+            ContextCompat.RECEIVER_EXPORTED,
+        )
+        // an unlock between the check and the registration
+        if (context.isCredentialStorageUnlocked()) {
+            lifecycle.setUserUnlocked(true)
+        }
+    }
+}
+
+/** The components an app's Sidecar runs (§18.5): never bridge, which is the VPN component's (§18.4). */
+internal val SIDECAR_APP_COMPONENTS = listOf(
+    Sdk.SidecarComponentEvs,
+    Sdk.SidecarComponentMail,
+    Sdk.SidecarComponentSockets,
+    Sdk.SidecarComponentTls,
+)
+
+/** The directory under noBackupFilesDir that holds each instance's StateDir. */
+internal const val SIDECAR_STATE_DIRECTORY_NAME = "sidecar"
+
+/**
+ * [SidecarRuntime] over the sdk: Sdk.newSidecarLocal on [executor], with
+ * the app's key store and no presence signer, for the device's own network
+ * space (its api and services' urls).
+ */
+internal class SdkSidecarRuntime(
+    private val context: Context,
+    private val keyStore: () -> SidecarKeyStore,
+    private val settings: SidecarHostSettings,
+    private val executor: () -> ExecutorService,
+) : SidecarRuntime<DeviceLocal> {
+    override fun open(
+        account: SidecarAccount<DeviceLocal>,
+        instance: String,
+        listener: SidecarSessionListener,
+        answer: (SidecarOpenResult<DeviceLocal>) -> Unit,
+    ) {
+        try {
+            executor().execute { answer(openNow(account, instance, listener)) }
+        } catch (e: Throwable) {
+            answer(SidecarOpenResult.Failed(e.message ?: e.javaClass.simpleName))
+        }
+    }
+
+    private fun openNow(
+        account: SidecarAccount<DeviceLocal>,
+        instance: String,
+        listener: SidecarSessionListener,
+    ): SidecarOpenResult<DeviceLocal> = try {
+        val networkSpace = checkNotNull(account.device.networkSpace) { "the device holds no network space" }
+        val stateDir = File(File(context.noBackupFilesDir, SIDECAR_STATE_DIRECTORY_NAME), instance)
+        val sidecarSettings = Sdk.defaultSidecarSettings().apply {
+            this.instance = instance
+            this.stateDir = stateDir.absolutePath
+            this.components = Sdk.newStringList().also { list -> SIDECAR_APP_COMPONENTS.forEach(list::add) }
+            this.hostClass = Sdk.SidecarHostClassAndroid
+            this.memoryBudgetByteCount = settings.memoryBudgetByteCount
+        }
+        val sidecar = Sdk.newSidecarLocal(networkSpace, keyStore(), null, sidecarSettings)
+        try {
+            SidecarOpenResult.Opened(SdkSidecarSession(context, sidecar, listener))
+        } catch (e: Throwable) {
+            sidecar.close()
+            throw e
+        }
+    } catch (e: Throwable) {
+        Log.i(TAG, "the sidecar did not open: ${e.message}")
+        SidecarOpenResult.Failed(e.message ?: e.javaClass.simpleName)
+    }
+}
+
+/**
+ * One open sdk Sidecar: its events copied off the gomobile values on the Go
+ * thread they come on, and the clock change (ACTION_TIME_CHANGED) heard
+ * while it is open, as the sdk's sidecar_check_clock.go asks of an Android
+ * app. Its close ends both, then the Sidecar, keeping its state.
+ */
+internal class SdkSidecarSession(
+    private val context: Context,
+    val sidecar: Sidecar,
+    listener: SidecarSessionListener,
+) : SidecarSession<DeviceLocal> {
+    private val eventSub: Sub = sidecar.addEventListener { event ->
+        val hostEvent = event?.let { runCatching { SdkSidecarHostEvents.of(it) }.getOrNull() }
+        if (hostEvent != null) {
+            listener.onEvent(hostEvent)
+        }
+    }
+
+    private val clockReceiver = object : BroadcastReceiver() {
+        override fun onReceive(receiverContext: Context?, intent: Intent?) {
+            if (intent?.action == Intent.ACTION_TIME_CHANGED) {
+                listener.onClockChanged()
+            }
+        }
+    }
+
+    init {
+        ContextCompat.registerReceiver(
+            context,
+            clockReceiver,
+            IntentFilter(Intent.ACTION_TIME_CHANGED),
+            // a protected system broadcast, which only the system sends; the
+            // app registers those exported, since a not-exported receiver can
+            // miss a privileged framework sender on some devices
+            // (MainApplication.addTunnelLifecycleObservers), and the call it
+            // makes only re-arms the core's waits
+            ContextCompat.RECEIVER_EXPORTED,
+        )
+    }
+
+    override fun coreState(): SidecarCoreState =
+        SidecarCoreState(state = sidecar.state.orEmpty(), reason = sidecar.stateReason.orEmpty())
+
+    override fun sidecarId(): String = sidecar.sidecarId?.idStr.orEmpty()
+
+    override fun enroll(device: DeviceLocal, answer: (SidecarAnswer) -> Unit) {
+        sidecar.enrollWithDevice(device) { result, error -> answer(sidecarAnswerOf(result, error)) }
+    }
+
+    override fun setForwardingDevice(device: DeviceLocal) {
+        sidecar.setForwardingDevice(device)
+    }
+
+    override fun unlock(answer: (SidecarAnswer) -> Unit) {
+        sidecar.unlock("") { result, error -> answer(sidecarAnswerOf(result, error)) }
+    }
+
+    override fun checkClock() {
+        sidecar.checkClock()
+    }
+
+    override fun close() {
+        runCatching { context.unregisterReceiver(clockReceiver) }
+        eventSub.close()
+        sidecar.close()
+    }
+}
+
+/** A SidecarResultCallback's answer, its fields copied off the gomobile result. */
+internal fun sidecarAnswerOf(result: SidecarResult?, error: Exception?): SidecarAnswer =
+    if (error != null || result == null) {
+        SidecarAnswers.ofError(error?.message)
+    } else {
+        SidecarAnswers.ofResult(
+            ok = result.ok,
+            value = result.value,
+            code = result.code,
+            message = result.message,
+        )
+    }
+
+/**
+ * The device client each network's sidecar last enrolled under, in the app's
+ * own preferences (credential encrypted storage, read only from the host's
+ * start, after the user's unlock). Not a secret: a client id, which the
+ * device's own token names.
+ */
+private class PreferencesSidecarEnrollmentRecords(
+    private val context: Context,
+) : SidecarEnrollmentRecords {
+    companion object {
+        private const val PREFERENCES = "sidecar_host"
+        private const val ENROLLED_UNDER_PREFIX = "enrolled_under."
+    }
+
+    private val preferences by lazy {
+        context.getSharedPreferences(PREFERENCES, Context.MODE_PRIVATE)
+    }
+
+    override fun enrolledUnder(networkId: String): String? = runCatching {
+        preferences.getString(ENROLLED_UNDER_PREFIX + networkId, null)
+    }.getOrNull()
+
+    override fun recordEnrolled(networkId: String, deviceClientId: String) {
+        runCatching {
+            preferences.edit {
+                putString(ENROLLED_UNDER_PREFIX + networkId, deviceClientId)
+            }
+        }
+    }
+}

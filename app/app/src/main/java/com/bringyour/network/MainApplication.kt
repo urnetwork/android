@@ -517,6 +517,13 @@ class MainApplication : Application(), Configuration.Provider {
     @Inject
     lateinit var trialReminders: com.bringyour.network.ui.upgrade.TrialReminders
 
+    // the sidecar role's host: it opens the sdk's Sidecar only behind the
+    // sidecar gate, for the signed-in network, while the app is in the
+    // foreground (owner decision 197), so with the gate closed it creates
+    // nothing. Started with the application state, after the user's unlock
+    @Inject
+    lateinit var sidecarHost: com.bringyour.network.sidecar.SdkSidecarHost
+
     var vpnRequestStart: Boolean = false
         private set
 
@@ -1556,6 +1563,11 @@ class MainApplication : Application(), Configuration.Provider {
         // here, not from its screen, so a proxy the user turned on resumes
         // after a restart. It listens only once on and with a hotspot.
         hotspotProxyManager.start()
+
+        // The sidecar host follows the gate, the signed-in device and the
+        // process's foreground from here: with the gate closed, the default,
+        // it opens nothing
+        sidecarHost.start()
 
         // The mobile network's country, followed from here: its first report
         // came before the network space manager built its spaces

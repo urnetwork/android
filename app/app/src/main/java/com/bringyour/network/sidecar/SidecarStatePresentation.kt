@@ -1,0 +1,62 @@
+package com.bringyour.network.sidecar
+
+import androidx.annotation.StringRes
+import com.bringyour.network.R
+
+/**
+ * The host's state in words for a person: one line, and the sdk's own
+ * message beneath it where a refusal carried one, shown as the sdk wrote it
+ * (ANDROID-UI.md section 5's refusals). A screen that waits on the sidecar
+ * draws this in place of its content; the Developer screen draws it beside
+ * the core's own names.
+ */
+data class SidecarStateWords(
+    @StringRes val lineId: Int,
+    val message: String = "",
+)
+
+/**
+ * The words for [state]. Every reason the core names has its own line where
+ * a person would do something different; one the app does not know reads as
+ * not set up, or not available, never as working.
+ */
+fun sidecarStateWords(state: SidecarHostState): SidecarStateWords = when (state) {
+    SidecarHostState.Off -> SidecarStateWords(R.string.sidecar_state_off)
+    SidecarHostState.NotSignedIn -> SidecarStateWords(R.string.sidecar_state_not_signed_in)
+    SidecarHostState.Paused -> SidecarStateWords(R.string.sidecar_state_paused)
+    SidecarHostState.Starting -> SidecarStateWords(R.string.sidecar_state_starting)
+    SidecarHostState.Locked -> SidecarStateWords(R.string.sidecar_state_locked)
+    is SidecarHostState.Unenrolled -> SidecarStateWords(
+        when (state.reason) {
+            // before the first enrollment, which the host runs now
+            "" -> R.string.sidecar_state_setting_up
+            // a re-pair remedies these, which the host runs now
+            SidecarHostState.CORE_REASON_EXPIRED,
+            SidecarHostState.CORE_REASON_REFUSED,
+            SidecarHostState.CORE_REASON_PARENT_LOST -> R.string.sidecar_state_signing_in_again
+            // only a new sign-in on this device enrolls it again
+            SidecarHostState.CORE_REASON_SESSION_ENDED -> R.string.sidecar_state_session_ended
+            SidecarHostState.CORE_REASON_KEYSTORE_LOST -> R.string.sidecar_state_keystore_lost
+            else -> R.string.sidecar_state_unenrolled
+        },
+    )
+    is SidecarHostState.Offline -> SidecarStateWords(
+        if (state.reason == SidecarHostState.CORE_REASON_SUBPROTOCOL_STORE_FAILED) {
+            R.string.sidecar_state_store_failed
+        } else {
+            R.string.sidecar_state_offline
+        },
+    )
+    SidecarHostState.Online -> SidecarStateWords(R.string.sidecar_state_online)
+    SidecarHostState.Revoked -> SidecarStateWords(R.string.sidecar_state_revoked)
+    is SidecarHostState.Unavailable -> SidecarStateWords(
+        lineId = when (state.code) {
+            SidecarHostState.UNAVAILABLE_NOT_PREVIEW -> R.string.sidecar_state_not_preview
+            SidecarHostState.UNAVAILABLE_ENROLL_REFUSED -> R.string.sidecar_state_enroll_refused
+            SidecarHostState.UNAVAILABLE_KEYSTORE_FAILED -> R.string.sidecar_state_keystore_failed
+            SidecarHostState.UNAVAILABLE_OPEN_FAILED -> R.string.sidecar_state_open_failed
+            else -> R.string.sidecar_state_unavailable
+        },
+        message = state.message,
+    )
+}

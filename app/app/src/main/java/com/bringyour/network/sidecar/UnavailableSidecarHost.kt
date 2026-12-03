@@ -10,10 +10,10 @@ import javax.inject.Inject
 import javax.inject.Singleton
 
 /**
- * The shell's host: no sidecar runs, so the state is always Off and no event
- * ever comes. It creates no Sidecar and reads nothing. The screens behind the
- * gate draw their coming state from it until android-ui-host binds the host
- * that runs the sdk's Sidecar.
+ * A host that runs no sidecar: the state is always Off, no event ever comes
+ * and there is no detail. It creates no Sidecar and reads nothing. The shell
+ * bound it until android-ui-host bound [SdkSidecarHost]; a test, or a build
+ * that runs no sidecar, can still use it.
  */
 @Singleton
 class UnavailableSidecarHost @Inject constructor() : SidecarHost {
@@ -22,4 +22,7 @@ class UnavailableSidecarHost @Inject constructor() : SidecarHost {
 
     override val events: SharedFlow<SidecarHostEvent> =
         MutableSharedFlow<SidecarHostEvent>().asSharedFlow()
+
+    override val detail: StateFlow<SidecarHostDetail> =
+        MutableStateFlow(SidecarHostDetail()).asStateFlow()
 }

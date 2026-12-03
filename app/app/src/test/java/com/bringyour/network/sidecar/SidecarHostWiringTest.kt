@@ -1,0 +1,96 @@
+package com.bringyour.network.sidecar
+
+import java.io.File
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNotNull
+import org.junit.Assert.assertTrue
+import org.junit.Test
+
+/**
+ * The sdk host as wired into the app, read from the sources where it calls
+ * the sdk, which a JVM test cannot load: the Sidecar it opens (its
+ * components, host class, directories and signer), where the application
+ * starts it, and what it follows. The rules are SidecarLifecycleTest's.
+ */
+class SidecarHostWiringTest {
+    companion object {
+        // gradle runs unit tests with the module directory as the working
+        // directory; the other candidates cover runners that start a level up
+        private fun moduleFile(path: String): File {
+            val file = listOf("", "app/", "app/app/")
+                .map { File(it + path) }
+                .firstOrNull { it.isFile }
+            assertNotNull("$path not found", file)
+            return file!!
+        }
+
+        private const val SOURCE_DIR = "src/main/java/com/bringyour/network"
+
+        private fun source(path: String) = moduleFile("$SOURCE_DIR/$path").readText()
+
+        // the text between two markers, failing when either is missing
+        private fun between(source: String, start: String, end: String): String {
+            val from = source.indexOf(start)
+            assertTrue("missing: $start", 0 <= from)
+            val to = source.indexOf(end, from + start.length)
+            assertTrue("missing after $start: $end", 0 <= to)
+            return source.substring(from, to)
+        }
+    }
+
+    @Test
+    fun theAppsSidecarRunsEvsMailSocketsAndTlsNeverBridge() {
+        // forwarding is the VPN component's (§18.4, owner decision 197)
+        assertEquals(listOf("evs", "mail", "sockets", "tls"), SIDECAR_APP_COMPONENTS)
+        val host = source("sidecar/SdkSidecarHost.kt")
+        assertFalse(host.contains("SidecarComponentBridge"))
+        assertTrue(host.contains("this.components = Sdk.newStringList().also { list -> SIDECAR_APP_COMPONENTS.forEach(list::add) }"))
+    }
+
+    @Test
+    fun theSidecarOpensAsTheAndroidClassInTheNoBackupDirectoryWithNoPresenceSigner() {
+        val open = between(source("sidecar/SdkSidecarHost.kt"), "private fun openNow(", "\n    }\n")
+        // each instance's StateDir under noBackupFilesDir/sidecar, which Auto Backup leaves out
+        assertTrue(open.contains("File(File(context.noBackupFilesDir, SIDECAR_STATE_DIRECTORY_NAME), instance)"))
+        assertTrue(open.contains("this.instance = instance"))
+        assertTrue(open.contains("this.hostClass = Sdk.SidecarHostClassAndroid"))
+        // another device approves until android-ui-presence
+        assertTrue(open.contains("Sdk.newSidecarLocal(networkSpace, keyStore(), null, sidecarSettings)"))
+        assertTrue(open.contains("account.device.networkSpace"))
+        val host = source("sidecar/SdkSidecarHost.kt")
+        assertTrue(host.contains("File(context.noBackupFilesDir, AndroidSidecarKeyStore.DIRECTORY_NAME)"))
+        assertTrue(host.contains("AndroidKeyStoreSecretCipher(AndroidSidecarKeyStore.KEY_ALIAS)"))
+        assertTrue(host.contains("userUnlocked = { context.isCredentialStorageUnlocked() }"))
+    }
+
+    @Test
+    fun theHostFollowsTheGateTheDeviceTheForegroundAndTheUnlock() {
+        val start = between(source("sidecar/SdkSidecarHost.kt"), "    fun start() {", "\n    }\n")
+        assertTrue(start.contains("followUserUnlock()"))
+        assertTrue(start.contains("ProcessLifecycleOwner.get().lifecycle.addObserver("))
+        assertTrue(start.contains("lifecycle.setForeground(true)"))
+        assertTrue(start.contains("lifecycle.setForeground(false)"))
+        assertTrue(start.contains("deviceManager.addDeviceChangeListener"))
+        assertTrue(start.contains("deviceManager.jwtFlow.collect"))
+        assertTrue(start.contains("gate.open.collect { open -> lifecycle.setGateOpen(open) }"))
+    }
+
+    @Test
+    fun aSessionHearsTheClockOnlyWhileItIsOpen() {
+        val session = between(source("sidecar/SdkSidecarHost.kt"), "internal class SdkSidecarSession(", "\n}\n")
+        assertTrue(session.contains("IntentFilter(Intent.ACTION_TIME_CHANGED)"))
+        val close = between(session, "override fun close() {", "\n    }")
+        assertTrue(close.contains("context.unregisterReceiver(clockReceiver)"))
+        assertTrue(close.contains("eventSub.close()"))
+        assertTrue(close.contains("sidecar.close()"))
+    }
+
+    @Test
+    fun theApplicationStartsTheHostWithItsState() {
+        val application = source("MainApplication.kt")
+        assertTrue(application.contains("lateinit var sidecarHost: com.bringyour.network.sidecar.SdkSidecarHost"))
+        val initialize = between(application, "private fun initializeApplicationState() {", "\n    }\n")
+        assertTrue(initialize.contains("sidecarHost.start()"))
+    }
+}
