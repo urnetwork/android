@@ -41,6 +41,7 @@ import com.bringyour.network.ProvidePauseState
 import com.bringyour.network.R
 import com.bringyour.network.ui.Route
 import com.bringyour.network.ui.TopLevelScaffoldRoutes
+import com.bringyour.network.ui.shell.TopLevelTabs
 import com.bringyour.network.ui.account.AccountViewModel
 import com.bringyour.network.ui.components.LocalWindowLayout
 import com.bringyour.network.ui.components.NavigationLayout
@@ -168,7 +169,9 @@ internal fun AppWindow(
                         NavigationLayout.BottomBar -> NavigationSuiteType.NavigationBar
                     },
                     navigationSuiteItems = {
-                        TopLevelScaffoldRoutes.entries.forEach { route ->
+                        // today's four tabs, as the app draws them with the
+                        // sidecar gate closed (TopLevelTabs)
+                        TopLevelTabs.closed.forEach { route ->
                             item(
                                 icon = {
                                     if (route.route == Route.Leaderboard) {

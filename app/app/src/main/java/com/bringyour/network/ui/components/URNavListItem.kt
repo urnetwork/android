@@ -17,7 +17,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.pointer.PointerIcon
 import androidx.compose.ui.input.pointer.pointerHoverIcon
+import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.selected
@@ -42,6 +44,45 @@ fun URNavListItem(
     // a '?' beside the text that explains its term; it opens no screen
     helpTopic: HelpTopic? = null,
 ) {
+    URNavListItemRow(
+        icon = painterResource(id = iconResourceId),
+        text = text,
+        onClick = onClick,
+        actionIcon = actionIcon,
+        selected = selected,
+        helpTopic = helpTopic,
+    )
+}
+
+/** A row whose icon is a Material vector rather than a drawable. */
+@Composable
+fun URNavListItem(
+    icon: ImageVector,
+    text: String,
+    onClick: () -> Unit,
+    actionIcon: ImageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight,
+    selected: Boolean = false,
+    helpTopic: HelpTopic? = null,
+) {
+    URNavListItemRow(
+        icon = rememberVectorPainter(icon),
+        text = text,
+        onClick = onClick,
+        actionIcon = actionIcon,
+        selected = selected,
+        helpTopic = helpTopic,
+    )
+}
+
+@Composable
+private fun URNavListItemRow(
+    icon: Painter,
+    text: String,
+    onClick: () -> Unit,
+    actionIcon: ImageVector,
+    selected: Boolean,
+    helpTopic: HelpTopic?,
+) {
     Row(
         modifier = Modifier.fillMaxWidth()
             .then(
@@ -61,7 +102,7 @@ fun URNavListItem(
     ) {
         Row {
             Icon(
-                painterResource(id = iconResourceId),
+                icon,
                 contentDescription = null,
                 tint = TextMuted
             )

@@ -1,0 +1,168 @@
+package com.bringyour.network.ui.shell
+
+import java.io.File
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNotNull
+import org.junit.Assert.assertTrue
+import org.junit.Test
+
+/**
+ * The five-tab shell as wired into the app, read from the sources: the bar
+ * draws the gate's tab set, the shell's screens are in the graph (Account's
+ * inside its graph, so they open beside its list), what only the shell shows
+ * waits on the gate, the developer switch is a debug build's alone, and the
+ * screenshot frame keeps today's four tabs. The compose tree needs a device,
+ * which these JVM tests do not have; the rules are TopLevelTabsTest's.
+ */
+class ShellWiringTest {
+    companion object {
+        // gradle runs unit tests with the module directory as the working
+        // directory; the other candidates cover runners that start a level up
+        private fun moduleFile(path: String): File {
+            val file = listOf("", "app/", "app/app/")
+                .map { File(it + path) }
+                .firstOrNull { it.isFile }
+            assertNotNull("$path not found", file)
+            return file!!
+        }
+
+        private const val SOURCE_DIR = "src/main/java/com/bringyour/network"
+
+        private fun source(path: String) = moduleFile("$SOURCE_DIR/$path").readText()
+
+        // the text between two markers, failing when either is missing
+        private fun between(source: String, start: String, end: String): String {
+            val from = source.indexOf(start)
+            assertTrue("missing: $start", 0 <= from)
+            val to = source.indexOf(end, from + start.length)
+            assertTrue("missing after $start: $end", 0 <= to)
+            return source.substring(from, to)
+        }
+    }
+
+    @Test
+    fun theBarDrawsTheGatesTabSetWithTitlesOnlyInTheShell() {
+        val host = source("ui/MainNavHost.kt")
+        val items = between(host, "navigationSuiteItems = {", "colors = navItemColors,")
+        assertTrue(items.contains("TopLevelTabs.forGate(sidecarShell).forEach { screen ->"))
+        assertTrue(items.contains("val titled = TopLevelTabs.titled(sidecarShell)"))
+        // a titled tab's icon says nothing more; today's icons keep their names
+        assertTrue(items.contains("contentDescription = if (titled) null else stringResource(id = screen.descriptionId),"))
+        assertTrue(items.contains("label = if (titled) {"))
+        assertFalse(host.contains("TopLevelScaffoldRoutes.entries.forEach"))
+        // the gate is the view model's, read from SidecarAppGate
+        assertTrue(host.contains("val sidecarShell by mainNavViewModel.sidecarShell.collectAsState()"))
+        assertTrue(source("ui/MainNavViewModel.kt").contains("val sidecarShell: StateFlow<Boolean> = sidecarAppGate.open"))
+    }
+
+    @Test
+    fun tabTapsScreensAndLinksGoThroughTheShellsRules() {
+        val host = source("ui/MainNavHost.kt")
+        assertTrue(host.contains("when (val selection = tabSelection(currentTopLevelRoute, screen, currentRoute)) {"))
+        assertTrue(host.contains("tabForDestination(route)?.let { tab ->"))
+        assertTrue(host.contains("openLinkLanding(linkLanding(route, gateOpen = sidecarShell))"))
+        assertTrue(host.contains("val tab = TopLevelTabs.afterGateChange(currentTopLevelRoute, sidecarShell)"))
+        // the welcome-back sheet's Something else opens the survey where the set keeps it
+        assertTrue(host.contains("openFeedback = openFeedbackSurvey,"))
+        val survey = between(host, "val openFeedbackSurvey: () -> Unit = {", "\n    }\n")
+        assertTrue(survey.contains("openLinkLanding(feedbackSurvey(gateOpen = true))"))
+        assertTrue(survey.contains("selectTopLevelRoute(TopLevelScaffoldRoutes.SUPPORT)"))
+    }
+
+    @Test
+    fun theShellsTabsAreInTheGraph() {
+        val host = source("ui/MainNavHost.kt")
+        val burner = between(host, "navigation<Route.BurnerContainer>(", "navigation<Route.BotContainer>(")
+        assertTrue(burner.contains("startDestination = Route.BurnerHome,"))
+        assertTrue(burner.contains("BurnerHomeScreen()"))
+        val bot = between(host, "navigation<Route.BotContainer>(", "composable<Route.SupportConversation>(")
+        assertTrue(bot.contains("startDestination = Route.BotHome,"))
+        assertTrue(bot.contains("BotHomeScreen()"))
+        assertTrue(between(host, "composable<Route.SupportConversation>(", "composable<Route.GuestConversion>").contains("SupportConversationScreen()"))
+    }
+
+    @Test
+    fun accountsNewScreensAreInTheAccountGraphBesideItsList() {
+        val host = source("ui/MainNavHost.kt")
+        val accountGraph = between(host, "navigation<Route.AccountContainer>(", "object NavigationAnimations")
+        // Leaderboard from Account (A2), with the tab's cross-links
+        val leaderboard = between(accountGraph, "composable<Route.AccountLeaderboard>(", "composable<Route.ComputeBalance>(")
+        assertTrue(leaderboard.contains("AccountLeaderboardScreen("))
+        assertTrue(leaderboard.contains("onOpenEarnings = openEarningsTop200,"))
+        assertTrue(leaderboard.contains("onProtocolTabShown = consumeProtocolTabRequest,"))
+        // each area's coming screen with its back button
+        for ((route, area) in listOf(
+            "ComputeBalance" to "COMPUTE_BALANCE",
+            "Team" to "TEAM",
+            "Bridge" to "BRIDGE",
+            "ConnectedApps" to "CONNECTED_APPS",
+            "Storage" to "STORAGE",
+        )) {
+            val destination = between(accountGraph, "composable<Route.$route>(", "}\n")
+            assertTrue(route, accountGraph.contains("composable<Route.$route>("))
+            assertTrue(route, between(accountGraph, "composable<Route.$route>(", "\n                }\n")
+                .contains("SidecarAreaScreen(area = SidecarArea.$area, onBack = { navController.popBackStack() })"))
+            assertTrue(route, destination.isNotEmpty())
+        }
+        // Rate URnetwork: today's survey under Settings (Q-UI-16)
+        val rate = between(accountGraph, "composable<Route.RateUrnetwork>(", "composable<Route.AccountLeaderboard>(")
+        assertTrue(rate.contains("RateUrnetworkScreen("))
+        assertTrue(source("ui/feedback/RateUrnetworkScreen.kt").contains("FeedbackScreen(\n                overlayViewModel = overlayViewModel,"))
+        // the Top 200 tile's cross-link opens Account › Leaderboard in the shell
+        val boardLink = between(host, "openProtocolLeaderboard = {", "},")
+        assertTrue(boardLink.contains("navController.navigate(Route.AccountLeaderboard) {"))
+    }
+
+    @Test
+    fun whatOnlyTheShellShowsWaitsOnTheGate() {
+        val host = source("ui/MainNavHost.kt")
+        // Account's rows (A1)
+        assertTrue(host.contains("sidecarRows = sidecarShell,"))
+        val account = source("ui/account/AccountScreen.kt")
+        assertTrue(between(account, "if (sidecarRows) {", "}").contains("AccountSidecarRows("))
+        // Settings' Rate URnetwork row
+        assertTrue(between(host, "openRateUrnetwork = if (sidecarShell) {", "},").contains("navController.navigate(Route.RateUrnetwork)"))
+        val settings = source("ui/settings/SettingsScreen.kt")
+        assertTrue(between(settings, "if (openRateUrnetwork != null) {", "Spacer(").contains("R.string.settings_rate_urnetwork"))
+        // the migration bar's slot (ST1)
+        assertTrue(between(host, "Column {", "MainNavContent(").contains("if (sidecarShell) {\n                                MigrationBarSlot(bar = migrationBar)"))
+    }
+
+    @Test
+    fun theDeveloperSwitchIsADebugBuildsAlone() {
+        val developer = source("ui/settings/DeveloperScreen.kt")
+        assertTrue(developer.contains("if (BuildConfig.DEBUG) {\n        SidecarShellSetting("))
+        assertTrue(developer.contains("setOn = developerViewModel.setSidecarShell,"))
+        val gate = source("sidecar/SidecarAppGate.kt")
+        assertTrue(gate.contains("developerSwitchAllowed = BuildConfig.DEBUG,"))
+    }
+
+    @Test
+    fun theShellCreatesNoSidecarAndBindsItsSeams() {
+        val module = source("sidecar/SidecarModule.kt")
+        assertTrue(module.contains("abstract fun bindSidecarHost(host: UnavailableSidecarHost): SidecarHost"))
+        assertTrue(module.contains("abstract fun bindStorageBarSource(source: NoStorageBarSource): StorageBarSource"))
+        // nothing of the shell reaches the sdk, so a JVM test loads none of
+        // its gomobile classes
+        for (path in listOf(
+            "sidecar/SidecarAppGate.kt",
+            "sidecar/SidecarHost.kt",
+            "sidecar/UnavailableSidecarHost.kt",
+            "sidecar/SidecarModule.kt",
+            "ui/shell/TopLevelTabs.kt",
+            "ui/shell/SidecarArea.kt",
+            "ui/shell/ComingScreen.kt",
+            "ui/shell/MigrationBarSlot.kt",
+        )) {
+            // any reference to an sdk type or member, imported or qualified
+            assertFalse(path, Regex("""com\.bringyour\.sdk\.\w""").containsMatchIn(source(path)))
+        }
+    }
+
+    @Test
+    fun theScreenshotFrameKeepsTodaysFourTabs() {
+        val frame = moduleFile("src/testPlayDebug/java/com/bringyour/network/screenshots/ScreenshotApp.kt").readText()
+        assertTrue(frame.contains("TopLevelTabs.closed.forEach { route ->"))
+        assertFalse(frame.contains("TopLevelScaffoldRoutes.entries.forEach"))
+    }
+}

@@ -5,6 +5,9 @@ import androidx.lifecycle.ViewModel
 import androidx.navigation.NavController
 import com.bringyour.network.DeviceManager
 import com.bringyour.network.R
+import com.bringyour.network.sidecar.SidecarAppGate
+import com.bringyour.network.ui.shell.MigrationBar
+import com.bringyour.network.ui.shell.StorageBarSource
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -15,7 +18,16 @@ import kotlinx.serialization.Serializable
 @HiltViewModel
 class MainNavViewModel @Inject constructor(
     deviceManager: DeviceManager,
+    sidecarAppGate: SidecarAppGate,
+    storageBarSource: StorageBarSource,
 ): ViewModel() {
+
+    // the five-tab shell while the sidecar gate is open (DESIGN-UI.md Tabs);
+    // closed, today's four tabs exactly (ui/shell/TopLevelTabs.kt)
+    val sidecarShell: StateFlow<Boolean> = sidecarAppGate.open
+
+    // the migration bar (ST1) the shell shows above each tab's content
+    val migrationBar: StateFlow<MigrationBar> = storageBarSource.bar
 
     private val _currentTopLevelRoute = MutableStateFlow(TopLevelScaffoldRoutes.CONNECT_CONTAINER)
     val currentTopLevelRoute: StateFlow<TopLevelScaffoldRoutes> = _currentTopLevelRoute.asStateFlow()
@@ -80,11 +92,17 @@ class MainNavViewModel @Inject constructor(
  * metadata on a device (Play Android vitals, 60 days to 12-01:
  * IllegalStateException in Route.fromString): the route is then unknown, as
  * for a string that names none, rather than a crash.
+ *
+ * A route whose name begins with another's carries both names in its string
+ * (AccountContainer and Account, ConnectedApps and Connect), so the longest
+ * name it carries is the one it names, whatever order reflection lists the
+ * subclasses in.
  */
 private fun routeFromString(route: String): Route? = runCatching {
-    Route::class.sealedSubclasses.firstOrNull {
-        route.contains(it.qualifiedName.toString())
-    }?.objectInstance
+    Route::class.sealedSubclasses
+        .filter { route.contains(it.qualifiedName.toString()) }
+        .maxByOrNull { it.qualifiedName.toString().length }
+        ?.objectInstance
 }.getOrNull()
 
 @Serializable
@@ -162,6 +180,29 @@ sealed class Route {
     @Serializable object Extenders : Route()
     @Serializable object ShareExtenders : Route()
     @Serializable object ImportExtenders : Route()
+
+    // the five-tab shell's, while the sidecar gate is open (DESIGN-UI.md
+    // Tabs): the Burner and Bot tabs' graphs and first screens (B1, T1), and
+    // Support's conversation (S1), which takes the Feedback tab's place
+    @Serializable object BurnerContainer : Route()
+    @Serializable object BurnerHome : Route()
+    @Serializable object BotContainer : Route()
+    @Serializable object BotHome : Route()
+    @Serializable object SupportConversation : Route()
+    // Account -> Leaderboard (A2): the Leaderboard tab's screen, pushed from
+    // Account in the shell and beside its list from medium width (Q-UI-17)
+    @Serializable object AccountLeaderboard : Route()
+    // Account's rows that open an area the sdk does not serve yet (A1), each
+    // its coming screen until the area's track builds it: Compute balance
+    // (T7), Team (TM1), Bridge (BR1), Connected apps (A5), Storage (ST3)
+    @Serializable object ComputeBalance : Route()
+    @Serializable object Team : Route()
+    @Serializable object Bridge : Route()
+    @Serializable object ConnectedApps : Route()
+    @Serializable object Storage : Route()
+    // Account -> Settings -> Rate URnetwork: the feedback survey, which leaves
+    // the tab bar in the shell (Q-UI-16)
+    @Serializable object RateUrnetwork : Route()
 }
 
 // Set on the upgrade destination's saved state when a start connect blocked by
@@ -202,28 +243,38 @@ fun NavController.navigateToUpgradeForBalanceBlock() {
 }
 
 
+/**
+ * The app's tabs. Which of them the bar shows, and in what order, is
+ * ui/shell/TopLevelTabs.kt's: today's four while the sidecar gate is closed,
+ * the five-tab shell's while it is open.
+ */
 enum class TopLevelScaffoldRoutes(
     val selectedIcon: Int,
     val unselectedIcon: Int,
-    // the tab's name for screen readers, since the bar shows only icons
+    // the tab's name: read out for the icon-only bar of today's four tabs,
+    // shown under the icon in the five-tab shell (Q-UI-18)
     @StringRes val descriptionId: Int,
     // how the device tests find the tab; never shown or read out
     val testTag: String,
-    val route: Route
+    val route: Route,
+    // the tab's first screen, which a tap on the selected tab returns to
+    val root: Route = route,
 ) {
     CONNECT_CONTAINER(
         R.drawable.main_nav_globe_filled,
         R.drawable.main_nav_globe,
         R.string.connect,
         "acceptance.nav.connect",
-        route = Route.ConnectContainer
+        route = Route.ConnectContainer,
+        root = Route.Connect,
     ),
     ACCOUNT_CONTAINER(
         R.drawable.main_nav_user_filled,
         R.drawable.main_nav_user,
         R.string.account,
         "acceptance.nav.account",
-        route = Route.AccountContainer
+        route = Route.AccountContainer,
+        root = Route.Account,
     ),
     LEADERBOARD(
         R.drawable.main_nav_user_filled,
@@ -238,5 +289,31 @@ enum class TopLevelScaffoldRoutes(
         R.string.support,
         "acceptance.nav.support",
         route = Route.Support
-    )
+    ),
+    // the five-tab shell's tabs that today's four do not have
+    BURNER_CONTAINER(
+        R.drawable.main_nav_burner_filled,
+        R.drawable.main_nav_burner,
+        R.string.tab_burner,
+        "acceptance.nav.burner",
+        route = Route.BurnerContainer,
+        root = Route.BurnerHome,
+    ),
+    BOT_CONTAINER(
+        R.drawable.main_nav_bot_filled,
+        R.drawable.main_nav_bot,
+        R.string.tab_bot,
+        "acceptance.nav.bot",
+        route = Route.BotContainer,
+        root = Route.BotHome,
+    ),
+    // Support as the conversation with support (S1), where today's Support
+    // tab is the feedback survey
+    SUPPORT_CONVERSATION(
+        R.drawable.main_nav_chat_filled,
+        R.drawable.main_nav_chat,
+        R.string.support,
+        "acceptance.nav.support_conversation",
+        route = Route.SupportConversation,
+    ),
 }

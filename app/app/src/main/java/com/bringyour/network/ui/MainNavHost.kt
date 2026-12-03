@@ -141,6 +141,22 @@ import com.bringyour.network.ui.components.referral.ReferralRoyalToast
 import com.bringyour.network.ui.connect.ConnectScreen
 import com.bringyour.network.ui.connect.ConnectViewModel
 import com.bringyour.network.ui.feedback.FeedbackScreen
+import com.bringyour.network.ui.feedback.RateUrnetworkScreen
+import com.bringyour.network.ui.bot.BotHomeScreen
+import com.bringyour.network.ui.burner.BurnerHomeScreen
+import com.bringyour.network.ui.leaderboard.AccountLeaderboardScreen
+import com.bringyour.network.ui.shell.LinkLanding
+import com.bringyour.network.ui.shell.MigrationBarSlot
+import com.bringyour.network.ui.shell.SidecarArea
+import com.bringyour.network.ui.shell.SidecarAreaScreen
+import com.bringyour.network.ui.shell.TabSelection
+import com.bringyour.network.ui.shell.TopLevelTabs
+import com.bringyour.network.ui.shell.feedbackSurvey
+import com.bringyour.network.ui.shell.linkLanding
+import com.bringyour.network.ui.shell.tabForDestination
+import com.bringyour.network.ui.shell.tabSelection
+import com.bringyour.network.ui.support.SupportConversationScreen
+import androidx.compose.foundation.layout.Column
 import com.bringyour.network.ui.settings.SettingsViewModel
 import com.bringyour.network.ui.shared.viewmodels.OverlayViewModel
 import com.bringyour.network.ui.shared.viewmodels.PlanViewModel
@@ -316,15 +332,23 @@ private fun MainNavHostContent(
     val hasActiveSubscription by subscriptionBalanceViewModel.hasActiveSubscription.collectAsState()
     // the account the purchase overlay names (support inbox 6546)
     val planAccountName by subscriptionBalanceViewModel.planAccountName.collectAsState()
+    // the five-tab shell while the sidecar gate is open, today's four tabs
+    // while it is closed (TopLevelTabs), and the migration bar's slot above
+    // the shell's content (ST1)
+    val sidecarShell by mainNavViewModel.sidecarShell.collectAsState()
+    val migrationBar by mainNavViewModel.migrationBar.collectAsState()
 
     val navItemColors = NavigationSuiteDefaults.itemColors(
         navigationBarItemColors = NavigationBarItemDefaults.colors(
             indicatorColor = Color.Transparent,
-            selectedIconColor = Pink
+            selectedIconColor = Pink,
+            // the shell's titles (Q-UI-18); today's tabs have none
+            selectedTextColor = Pink,
         ),
         navigationRailItemColors = NavigationRailItemDefaults.colors(
             indicatorColor = Color.Transparent,
-            selectedIconColor = Pink
+            selectedIconColor = Pink,
+            selectedTextColor = Pink,
         ),
         navigationDrawerItemColors = NavigationDrawerItemDefaults.colors()
     )
@@ -367,16 +391,11 @@ private fun MainNavHostContent(
         val listener = NavController.OnDestinationChangedListener { _, destination, _ ->
 
             val route = Route.fromString(destination.route ?: "")
-            if (route == Route.Connect && currentTopLevelRoute.route != Route.Connect) {
-                mainNavViewModel.setCurrentTopLevelRoute(TopLevelScaffoldRoutes.CONNECT_CONTAINER)
-            }
-
-            if (route == Route.Support && currentTopLevelRoute.route != Route.Support) {
-                mainNavViewModel.setCurrentTopLevelRoute(TopLevelScaffoldRoutes.SUPPORT)
-            }
-
-            if (route == Route.AccountContainer && currentTopLevelRoute.route != Route.AccountContainer) {
-                mainNavViewModel.setCurrentTopLevelRoute(TopLevelScaffoldRoutes.ACCOUNT_CONTAINER)
+            // a screen reached by back, a link or a cross-link selects its tab
+            tabForDestination(route)?.let { tab ->
+                if (currentTopLevelRoute != tab) {
+                    mainNavViewModel.setCurrentTopLevelRoute(tab)
+                }
             }
 
             mainNavViewModel.setCurrentRoute(Route.fromString(destination.route ?: ""))
@@ -392,48 +411,47 @@ private fun MainNavHostContent(
     /**
      * Select a bottom-bar tab. The bar's own onClick and the dashboard widget both
      * go through here, so a re-tap pops the tab to its root (and collapses the
-     * connect drawer) the same way from either entry.
+     * connect drawer) the same way from either entry. What a tap does is
+     * tabSelection's (ui/shell/TopLevelTabs.kt), for both tab sets.
      */
     val selectTopLevelRoute: (TopLevelScaffoldRoutes) -> Unit = { screen ->
 
-        if (currentTopLevelRoute.route == Route.AccountContainer
-            && screen.route == Route.AccountContainer
-            && currentRoute != Route.Account
-        ) {
-            navController.popBackStack(Route.Account, inclusive = false)
-        } else if (
-            currentTopLevelRoute.route == Route.ConnectContainer
-            && screen.route == Route.ConnectContainer
-        ) {
-
-            if (currentRoute != Route.Connect) {
-                navController.popBackStack(Route.Connect, inclusive = false)
-            } else {
+        when (val selection = tabSelection(currentTopLevelRoute, screen, currentRoute)) {
+            is TabSelection.PopToRoot -> {
+                navController.popBackStack(selection.root, inclusive = false)
+            }
+            TabSelection.CollapseConnectDrawer -> {
                 // already on the connect screen: collapse the drawer
                 scope.launch {
                     connectActionsSheetState.partialExpand()
                 }
             }
-
-        } else {
-
-            navController.navigate(screen.route) {
-                // from https://developer.android.com/develop/ui/compose/navigation#bottom-nav
-                // Pop up to the start destination of the graph to
-                // avoid building up a large stack of destinations
-                // on the back stack as users select items
-                popUpTo(navController.graph.findStartDestination().id) {
-                    saveState = true
+            is TabSelection.Navigate -> {
+                navController.navigate(selection.route) {
+                    // from https://developer.android.com/develop/ui/compose/navigation#bottom-nav
+                    // Pop up to the start destination of the graph to
+                    // avoid building up a large stack of destinations
+                    // on the back stack as users select items
+                    popUpTo(navController.graph.findStartDestination().id) {
+                        saveState = true
+                    }
+                    // Avoid multiple copies of the same destination when
+                    // reselecting the same item
+                    launchSingleTop = true
+                    // Restore state when reselecting a previously selected item
+                    restoreState = true
                 }
-                // Avoid multiple copies of the same destination when
-                // reselecting the same item
-                launchSingleTop = true
-                // Restore state when reselecting a previously selected item
-                restoreState = true
-
             }
         }
         mainNavViewModel.setCurrentTopLevelRoute(screen)
+    }
+
+    // the gate opened or closed: a tab the new set lacks gives way to Connect
+    LaunchedEffect(sidecarShell) {
+        val tab = TopLevelTabs.afterGateChange(currentTopLevelRoute, sidecarShell)
+        if (tab != currentTopLevelRoute) {
+            selectTopLevelRoute(tab)
+        }
     }
 
     /**
@@ -445,57 +463,57 @@ private fun MainNavHostContent(
      */
     val widgetApp = androidx.compose.ui.platform.LocalContext.current.applicationContext as? com.bringyour.network.MainApplication
     val widgetRoute by (widgetApp?.widgetRoute ?: kotlinx.coroutines.flow.MutableStateFlow<String?>(null)).collectAsState()
+
+    // carries out where a link lands (linkLanding, ui/shell/TopLevelTabs.kt)
+    val openLinkLanding: (LinkLanding) -> Unit = { landing ->
+        when (landing) {
+            // the dashboard widget (and the "connect" email link) do exactly what a tap on the Connect tab does
+            LinkLanding.ConnectTab -> selectTopLevelRoute(TopLevelScaffoldRoutes.CONNECT_CONTAINER)
+            LinkLanding.UpgradeForBalanceBlock -> {
+                // a connect blocked by insufficient balance: the upgrade the connect
+                // screen offers in place of Connect
+                selectTopLevelRoute(TopLevelScaffoldRoutes.CONNECT_CONTAINER)
+                navController.navigateToUpgradeForBalanceBlock()
+            }
+            // the payout key's reminder, tapped: Earnings with its Key screen
+            LinkLanding.EarningsKey -> BittensorKeyScreenRequests.request()
+            // the trial reminder (Settings, where the plan row shows the trial)
+            // and the campaign email links to the widgets page and the feedback
+            // survey, with the email's rating or reason pre-filled
+            is LinkLanding.Account -> {
+                selectTopLevelRoute(TopLevelScaffoldRoutes.ACCOUNT_CONTAINER)
+                landing.push.forEach { route -> navController.navigate(route) }
+            }
+            // the Get Pro screen, which shows the welcome offer while it is active
+            LinkLanding.EmailOffer -> {
+                selectTopLevelRoute(TopLevelScaffoldRoutes.ACCOUNT_CONTAINER)
+                navController.navigateToUpgrade(com.bringyour.sdk.Sdk.PaywallEntryPointEmailLink)
+            }
+            is LinkLanding.Connect -> {
+                navController.navigate(TopLevelScaffoldRoutes.CONNECT_CONTAINER.route) {
+                    popUpTo(navController.graph.findStartDestination().id) { saveState = true }
+                    launchSingleTop = true
+                    restoreState = true
+                }
+                mainNavViewModel.setCurrentTopLevelRoute(TopLevelScaffoldRoutes.CONNECT_CONTAINER)
+                landing.push?.let { route -> navController.navigate(route) }
+            }
+        }
+    }
+
     LaunchedEffect(widgetRoute) {
         val route = widgetRoute ?: return@LaunchedEffect
         widgetApp?.widgetRoute?.value = null
-        if (route == com.bringyour.network.QuickConnectActivity.ROUTE_CONNECT ||
-            route == com.bringyour.network.analytics.OnboardingLink.ROUTE_PREFIX + com.bringyour.network.analytics.OnboardingLink.STEP_CONNECT
-        ) {
-            // the dashboard widget (and the "connect" email link) do exactly what a tap on the Connect tab does
-            selectTopLevelRoute(TopLevelScaffoldRoutes.CONNECT_CONTAINER)
-            return@LaunchedEffect
-        }
-        if (route == com.bringyour.network.QuickConnectActivity.ROUTE_UPGRADE) {
-            // a connect blocked by insufficient balance: the upgrade the connect
-            // screen offers in place of Connect
-            selectTopLevelRoute(TopLevelScaffoldRoutes.CONNECT_CONTAINER)
-            navController.navigateToUpgradeForBalanceBlock()
-            return@LaunchedEffect
-        }
-        if (route == com.bringyour.network.QuickConnectActivity.ROUTE_EARNINGS_KEY) {
-            // the payout key's reminder, tapped: Earnings with its Key screen
-            BittensorKeyScreenRequests.request()
-            return@LaunchedEffect
-        }
-        if (route == com.bringyour.network.QuickConnectActivity.ROUTE_SUBSCRIPTION) {
-            // the trial reminder, tapped: Settings, where the plan row shows the trial
-            selectTopLevelRoute(TopLevelScaffoldRoutes.ACCOUNT_CONTAINER)
-            navController.navigate(Route.Settings)
-            return@LaunchedEffect
-        }
-        // the campaign email links land on Account screens: the widgets page, the
-        // Get Pro screen (which shows the welcome offer while it is active), or
-        // the feedback screen with the email's rating or reason pre-filled
-        com.bringyour.network.analytics.OnboardingLink.stepForRoute(route)?.let { step ->
-            selectTopLevelRoute(TopLevelScaffoldRoutes.ACCOUNT_CONTAINER)
-            when (step) {
-                com.bringyour.network.analytics.OnboardingLink.STEP_WIDGETS -> navController.navigate(Route.Widgets)
-                com.bringyour.network.analytics.OnboardingLink.STEP_OFFER -> navController.navigateToUpgrade(com.bringyour.sdk.Sdk.PaywallEntryPointEmailLink)
-                com.bringyour.network.analytics.OnboardingLink.STEP_FEEDBACK -> navController.navigate(Route.Support)
-            }
-            return@LaunchedEffect
-        }
-        navController.navigate(TopLevelScaffoldRoutes.CONNECT_CONTAINER.route) {
-            popUpTo(navController.graph.findStartDestination().id) { saveState = true }
-            launchSingleTop = true
-            restoreState = true
-        }
-        mainNavViewModel.setCurrentTopLevelRoute(TopLevelScaffoldRoutes.CONNECT_CONTAINER)
-        when (route) {
-            com.bringyour.network.QuickConnectActivity.ROUTE_PROVIDER_LOCATIONS ->
-                navController.navigate(Route.ProviderLocations)
-            com.bringyour.network.QuickConnectActivity.ROUTE_CONTRACT_STATS ->
-                navController.navigate(Route.ContractStats(provider = false))
+        openLinkLanding(linkLanding(route, gateOpen = sidecarShell))
+    }
+
+    // the feedback survey: today's Support tab, or Account › Settings › Rate
+    // URnetwork in the five-tab shell (Q-UI-16)
+    val openFeedbackSurvey: () -> Unit = {
+        if (sidecarShell) {
+            openLinkLanding(feedbackSurvey(gateOpen = true))
+        } else {
+            selectTopLevelRoute(TopLevelScaffoldRoutes.SUPPORT)
         }
     }
 
@@ -604,7 +622,7 @@ private fun MainNavHostContent(
             introDisplayed = mainNavViewModel.displayIntroFunnel.value,
         ),
         connect = { connectViewModel.connect(connectViewModel.selectedLocation) },
-        openFeedback = { selectTopLevelRoute(TopLevelScaffoldRoutes.SUPPORT) },
+        openFeedback = openFeedbackSurvey,
     )
 
     /**
@@ -1053,7 +1071,12 @@ private fun MainNavHostContent(
                         layoutType = navSuiteLayoutType,
 
                         navigationSuiteItems = {
-                            TopLevelScaffoldRoutes.entries.forEach { screen ->
+                            // today's four tabs, icons alone, with the gate
+                            // closed; the shell's five with their titles
+                            // (Q-UI-18), which name them, so the icon says
+                            // nothing more
+                            val titled = TopLevelTabs.titled(sidecarShell)
+                            TopLevelTabs.forGate(sidecarShell).forEach { screen ->
                                 item(
                                     icon = {
 
@@ -1068,12 +1091,18 @@ private fun MainNavHostContent(
                                         } else {
                                             Icon(
                                                 painter = painterResource(id = iconRes),
-                                                contentDescription = stringResource(id = screen.descriptionId),
+                                                contentDescription = if (titled) null else stringResource(id = screen.descriptionId),
                                                 modifier = Modifier.testTag(screen.testTag)
                                             )
                                         }
 
                                     },
+                                    label = if (titled) {
+                                        @Composable { Text(stringResource(id = screen.descriptionId)) }
+                                    } else {
+                                        null
+                                    },
+                                    alwaysShowLabel = true,
                                     selected = screen == currentTopLevelRoute,
                                     onClick = { selectTopLevelRoute(screen) },
                                     colors = navItemColors,
@@ -1099,6 +1128,13 @@ private fun MainNavHostContent(
                                 )
                             }
 
+                            Column {
+                            // the migration bar's line above every tab's
+                            // content in the shell (ST1); it takes no room
+                            // while there is no bar
+                            if (sidecarShell) {
+                                MigrationBarSlot(bar = migrationBar)
+                            }
                             MainNavContent(
                                 settingsViewModel = settingsViewModel,
                                 planViewModel = planViewModel,
@@ -1128,11 +1164,21 @@ private fun MainNavHostContent(
                                 // the Top 200 tile's "See the Protocol leaderboard"
                                 openProtocolLeaderboard = {
                                     mainNavViewModel.requestProtocolTab()
-                                    selectTopLevelRoute(TopLevelScaffoldRoutes.LEADERBOARD)
+                                    if (sidecarShell) {
+                                        // in the shell, Account › Leaderboard (A2)
+                                        selectTopLevelRoute(TopLevelScaffoldRoutes.ACCOUNT_CONTAINER)
+                                        navController.navigate(Route.AccountLeaderboard) {
+                                            launchSingleTop = true
+                                        }
+                                    } else {
+                                        selectTopLevelRoute(TopLevelScaffoldRoutes.LEADERBOARD)
+                                    }
                                 },
                                 protocolTabRequested = mainNavViewModel.protocolTabRequested.collectAsState().value,
                                 consumeProtocolTabRequest = mainNavViewModel.consumeProtocolTabRequest,
+                                sidecarShell = sidecarShell,
                             )
+                            }
                         }
                     }
                 }
@@ -1433,6 +1479,9 @@ fun MainNavContent(
     openProtocolLeaderboard: () -> Unit = {},
     protocolTabRequested: Boolean = false,
     consumeProtocolTabRequest: () -> Unit = {},
+    // the five-tab shell (TopLevelTabs): Account's new rows and Settings'
+    // Rate URnetwork show only in it
+    sidecarShell: Boolean = false,
     accountViewModel: AccountViewModel = hiltViewModel<AccountViewModel>(),
     profileViewModel: ProfileViewModel = hiltViewModel<ProfileViewModel>(),
     accountPointsViewModel: AccountPointsViewModel = hiltViewModel<AccountPointsViewModel>(),
@@ -1501,6 +1550,7 @@ fun MainNavContent(
             scrollState = accountScrollState,
             isPresentingRedeemTransferBalanceSheet = accountRedeemSheetOpen,
             setPresentingRedeemTransferBalanceSheet = { accountRedeemSheetOpen = it },
+            sidecarRows = sidecarShell,
         )
     }
 
@@ -1716,6 +1766,37 @@ fun MainNavContent(
                 )
             }
 
+            // the five-tab shell's Burner, Bot and Support tabs (TopLevelTabs).
+            // Always in the graph, so a gate that closes under them never
+            // leaves the back stack on a screen the graph lacks; reached only
+            // from the shell's tab bar
+            navigation<Route.BurnerContainer>(
+                startDestination = Route.BurnerHome,
+                enterTransition = { EnterTransition.None },
+                exitTransition = { ExitTransition.None }
+            ) {
+                composable<Route.BurnerHome> {
+                    BurnerHomeScreen()
+                }
+            }
+
+            navigation<Route.BotContainer>(
+                startDestination = Route.BotHome,
+                enterTransition = { EnterTransition.None },
+                exitTransition = { ExitTransition.None }
+            ) {
+                composable<Route.BotHome> {
+                    BotHomeScreen()
+                }
+            }
+
+            composable<Route.SupportConversation>(
+                enterTransition = { EnterTransition.None },
+                exitTransition = { ExitTransition.None }
+            ) {
+                SupportConversationScreen()
+            }
+
             composable<Route.GuestConversion> {
                 GuestConversionSheet(
                     settingsViewModel = settingsViewModel,
@@ -1883,7 +1964,87 @@ fun MainNavContent(
                         retryPlan = subscriptionBalanceViewModel.refreshSubscriptionBalance,
                         trialReminderEnabled = subscriptionBalanceViewModel.trialReminderEnabled.collectAsState().value,
                         setTrialReminderEnabled = subscriptionBalanceViewModel::setTrialReminderEnabled,
+                        // the feedback survey's place in the shell (Q-UI-16)
+                        openRateUrnetwork = if (sidecarShell) {
+                            { navController.navigate(Route.RateUrnetwork) }
+                        } else {
+                            null
+                        },
                     )
+                }
+
+                // Account -> Settings -> Rate URnetwork: the survey the Support
+                // tab holds while the gate is closed
+                composable<Route.RateUrnetwork>(
+                    enterTransition = NavigationAnimations.enterTransition(),
+                    exitTransition = NavigationAnimations.exitTransition(),
+                    popEnterTransition = NavigationAnimations.popEnterTransition(),
+                    popExitTransition = NavigationAnimations.popExitTransition()
+                ) {
+                    RateUrnetworkScreen(
+                        onBack = { navController.popBackStack() },
+                        overlayViewModel = overlayViewModel,
+                        bundleStore = bundleStore,
+                    )
+                }
+
+                // Account -> Leaderboard (A2) in the shell, beside the list
+                // from medium width (Q-UI-17)
+                composable<Route.AccountLeaderboard>(
+                    enterTransition = NavigationAnimations.enterTransition(),
+                    exitTransition = NavigationAnimations.exitTransition(),
+                    popEnterTransition = NavigationAnimations.popEnterTransition(),
+                    popExitTransition = NavigationAnimations.popExitTransition()
+                ) {
+                    AccountLeaderboardScreen(
+                        onBack = { navController.popBackStack() },
+                        onOpenEarnings = openEarningsTop200,
+                        protocolTabRequested = protocolTabRequested,
+                        onProtocolTabShown = consumeProtocolTabRequest,
+                    )
+                }
+
+                // Account's rows for the areas the sdk does not serve yet (A1):
+                // each opens its coming screen until its track builds it
+                composable<Route.ComputeBalance>(
+                    enterTransition = NavigationAnimations.enterTransition(),
+                    exitTransition = NavigationAnimations.exitTransition(),
+                    popEnterTransition = NavigationAnimations.popEnterTransition(),
+                    popExitTransition = NavigationAnimations.popExitTransition()
+                ) {
+                    SidecarAreaScreen(area = SidecarArea.COMPUTE_BALANCE, onBack = { navController.popBackStack() })
+                }
+                composable<Route.Team>(
+                    enterTransition = NavigationAnimations.enterTransition(),
+                    exitTransition = NavigationAnimations.exitTransition(),
+                    popEnterTransition = NavigationAnimations.popEnterTransition(),
+                    popExitTransition = NavigationAnimations.popExitTransition()
+                ) {
+                    SidecarAreaScreen(area = SidecarArea.TEAM, onBack = { navController.popBackStack() })
+                }
+                composable<Route.Bridge>(
+                    enterTransition = NavigationAnimations.enterTransition(),
+                    exitTransition = NavigationAnimations.exitTransition(),
+                    popEnterTransition = NavigationAnimations.popEnterTransition(),
+                    popExitTransition = NavigationAnimations.popExitTransition()
+                ) {
+                    SidecarAreaScreen(area = SidecarArea.BRIDGE, onBack = { navController.popBackStack() })
+                }
+                composable<Route.ConnectedApps>(
+                    enterTransition = NavigationAnimations.enterTransition(),
+                    exitTransition = NavigationAnimations.exitTransition(),
+                    popEnterTransition = NavigationAnimations.popEnterTransition(),
+                    popExitTransition = NavigationAnimations.popExitTransition()
+                ) {
+                    SidecarAreaScreen(area = SidecarArea.CONNECTED_APPS, onBack = { navController.popBackStack() })
+                }
+                composable<Route.Storage>(
+                    enterTransition = NavigationAnimations.enterTransition(),
+                    exitTransition = NavigationAnimations.exitTransition(),
+                    popEnterTransition = NavigationAnimations.popEnterTransition(),
+                    popExitTransition = NavigationAnimations.popExitTransition()
+                ) {
+                    SidecarAreaScreen(area = SidecarArea.STORAGE, onBack = { navController.popBackStack() })
                 }
 
                 composable<Route.Vless>(

@@ -51,6 +51,7 @@ class LocalizedUiTextTest {
     private val spokenAllowed = emptyMap<String, String>()
 
     private val debugOnly = "shown only in debug builds (BuildConfig.DEBUG): sample data switches for developers"
+    private val debugGate = "shown only in debug builds (BuildConfig.DEBUG): the sidecar gate's developer switch (SidecarAppGate)"
     private val previewData = "sample data for the @Preview; the real license names and texts come from the bundled licenses"
 
     // visible literals that no user reads as English text, as "<path under src>: <literal>"
@@ -60,6 +61,8 @@ class LocalizedUiTextTest {
         "$ui/settings/DeveloperScreen.kt: \"Sample protocol data\"" to debugOnly,
         "$ui/settings/DeveloperScreen.kt: \"Sample gas key unfunded (v\$version)\"" to debugOnly,
         "$ui/settings/DeveloperScreen.kt: \"Sample starts without a wallet\"" to debugOnly,
+        "$ui/settings/DeveloperScreen.kt: \"Sidecar (debug)\"" to debugGate,
+        "$ui/settings/DeveloperScreen.kt: \"Five-tab shell: Burner, Bot and the new Support\"" to debugGate,
         "$ui/settings/LicensesScreen.kt: \"Creative Commons Attribution-ShareAlike 4.0 International\"" to previewData,
         "$ui/settings/LicensesScreen.kt: \"Apache License\\nVersion 2.0, January 2004\\nhttp://www.apache.org/licenses/\"" to previewData,
         "$ui/stats/DnsSettingsScreen.kt: \"https://\"" to "the URL scheme the field expects, typed the same in every language",

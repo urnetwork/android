@@ -197,6 +197,9 @@ fun SettingsScreen(
     retryPlan: () -> Unit = {},
     trialReminderEnabled: Boolean = true,
     setTrialReminderEnabled: (Boolean) -> Unit = {},
+    // opens Rate URnetwork, the feedback survey, in the five-tab shell
+    // (Q-UI-16); null leaves the row out, as today's Support tab holds it
+    openRateUrnetwork: (() -> Unit)? = null,
     mockLocationViewModel: MockLocationViewModel = hiltViewModel(),
     logExportViewModel: LogExportViewModel = hiltViewModel(),
 ) {
@@ -462,6 +465,7 @@ fun SettingsScreen(
         onViewLogs = {
             navController.navigate(Route.LogViewer)
         },
+        openRateUrnetwork = openRateUrnetwork,
     )
 
     if (isPresentingRenameDevice) {
@@ -751,6 +755,9 @@ private fun SettingsScreen(
     exportingLogs: Boolean = false,
     onExportLogs: () -> Unit = {},
     onViewLogs: () -> Unit = {},
+    // the Rate URnetwork row under Stay in touch, in the five-tab shell
+    // alone (Q-UI-16); null leaves it out
+    openRateUrnetwork: (() -> Unit)? = null,
 ) {
 
     val context = LocalContext.current
@@ -1605,6 +1612,31 @@ private fun SettingsScreen(
             // the switch's 48 dp touch target fills the rest; 14 dp stays clear
             // for the touch area of the 20 dp link button below
             Spacer(modifier = Modifier.height(14.dp))
+
+            // the feedback survey, in the five-tab shell, where the Support tab
+            // is the conversation with support (Q-UI-16)
+            if (openRateUrnetwork != null) {
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clickable(onClick = openRateUrnetwork)
+                        .padding(vertical = 6.dp),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Text(
+                        stringResource(id = R.string.settings_rate_urnetwork),
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = Color.White
+                    )
+                    Icon(
+                        Icons.AutoMirrored.Filled.KeyboardArrowRight,
+                        contentDescription = null,
+                    )
+                }
+
+                Spacer(modifier = Modifier.height(18.dp))
+            }
 
             // one row per support contact; the email comes first since Discord is unreachable in some regions
             SupportContact.settingsLinks.forEachIndexed { index, link ->

@@ -116,6 +116,8 @@ fun AccountScreen(
     scrollState: ScrollState = rememberScrollState(),
     isPresentingRedeemTransferBalanceSheet: Boolean,
     setPresentingRedeemTransferBalanceSheet: (Boolean) -> Unit,
+    // the five-tab shell's rows at the top of the list (A1)
+    sidecarRows: Boolean = false,
     postQuantumIdentityViewModel: PostQuantumIdentityViewModel = hiltViewModel(),
 ) {
 
@@ -209,6 +211,7 @@ fun AccountScreen(
                         launchRedeemTransferBalanceCodeSheet = {
                             setPresentingRedeemTransferBalanceSheet(true)
                         },
+                        sidecarRows = sidecarRows,
                         postQuantumIdentityViewModel = postQuantumIdentityViewModel,
                         // a payment that did not go through and the free trial's status
                         // (every flavor), then a crypto payment in progress, a one-time
@@ -289,6 +292,9 @@ fun AccountScreenContent(
     meanReliabilityWeight: Double,
     dailyBalanceBytes: Long,
     launchRedeemTransferBalanceCodeSheet: () -> Unit,
+    // the five-tab shell's rows at the top of the list (A1): Leaderboard,
+    // moved in from the tab bar, and the areas the shell adds
+    sidecarRows: Boolean = false,
     // null in previews, rendering the panel's empty (no key) state
     postQuantumIdentityViewModel: PostQuantumIdentityViewModel? = null,
     // the flavor's lines under the plan (AccountPaymentNotices)
@@ -505,6 +511,13 @@ fun AccountScreenContent(
         }
 
         Spacer(modifier = Modifier.height(16.dp))
+
+        if (sidecarRows) {
+            AccountSidecarRows(
+                navigate = navigate,
+                chosenRoute = chosenRoute,
+            )
+        }
 
         URNavListItem(
             iconResourceId = R.drawable.nav_list_item_user,

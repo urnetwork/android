@@ -10,6 +10,7 @@ import com.bringyour.network.DeviceManager
 import com.bringyour.network.NetworkSpaceManagerProvider
 import com.bringyour.network.clearDiagnosticsLogs
 import com.bringyour.network.R
+import com.bringyour.network.sidecar.SidecarAppGate
 import com.bringyour.network.utils.formatByteCountCompact
 import com.bringyour.sdk.Exit
 import com.bringyour.sdk.ReliabilityMetrics
@@ -20,6 +21,7 @@ import java.io.File
 import java.util.concurrent.TimeUnit
 import javax.inject.Inject
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
@@ -38,7 +40,19 @@ import kotlinx.coroutines.withContext
 class DeveloperViewModel @Inject constructor(
     private val deviceManager: DeviceManager,
     private val networkSpaceManagerProvider: NetworkSpaceManagerProvider,
+    private val sidecarAppGate: SidecarAppGate,
 ) : ViewModel() {
+
+    /**
+     * The sidecar gate's developer switch (debug builds alone): on, the app
+     * shows the five-tab shell (ui/shell/TopLevelTabs.kt). Stored with the
+     * app, and read as off by a release build whatever it stored.
+     */
+    val sidecarShell: StateFlow<Boolean> get() = sidecarAppGate.developerShell
+
+    val setSidecarShell: (Boolean) -> Unit = { on ->
+        sidecarAppGate.setDeveloperShell(on)
+    }
 
     var exits by mutableStateOf<List<Exit>>(listOf())
         private set

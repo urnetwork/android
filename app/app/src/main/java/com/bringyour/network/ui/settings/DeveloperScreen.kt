@@ -173,6 +173,16 @@ private fun DeveloperContent(developerViewModel: DeveloperViewModel) {
         EarningsSampleDataSettings()
     }
 
+    // Debug builds only: the sidecar gate's switch, which shows the five-tab
+    // shell (Connect, Burner, Bot, Support, Account) in place of today's tabs.
+    // A release build has no switch and keeps the gate closed (SidecarAppGate)
+    if (BuildConfig.DEBUG) {
+        SidecarShellSetting(
+            on = developerViewModel.sidecarShell.collectAsState().value,
+            setOn = developerViewModel.setSidecarShell,
+        )
+    }
+
     // Persistent, not a one-shot toast: it has to be on screen at the moment
     // the user reaches for "Export all logs (raw)", which can be many minutes
     // after the level was raised. This pairing is the point -- raising the
@@ -1311,6 +1321,28 @@ private fun DeveloperExitRow(
             DeveloperAction(label = stringResource(id = R.string.dev_stall_exit), onClick = onStall)
             DeveloperAction(label = stringResource(id = R.string.dev_migrate_exit), onClick = onMigrate)
         }
+    }
+}
+
+@Composable
+private fun SidecarShellSetting(
+    on: Boolean,
+    setOn: (Boolean) -> Unit,
+) {
+    Spacer(modifier = Modifier.height(16.dp))
+    URTextInputLabel(text = "Sidecar (debug)")
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(vertical = 8.dp),
+        horizontalArrangement = Arrangement.SpaceBetween,
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Text("Five-tab shell: Burner, Bot and the new Support", style = MaterialTheme.typography.bodyMedium)
+        URSwitch(
+            checked = on,
+            toggle = { setOn(!on) },
+        )
     }
 }
 
