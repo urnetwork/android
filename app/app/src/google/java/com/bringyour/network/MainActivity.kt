@@ -265,6 +265,7 @@ class MainActivity: AppCompatActivity() {
 
         if (networkSpace == null) {
             Log.i(TAG, "network space is null")
+            planViewModel.endPurchase { it.fail("network_not_found", "") }
             planViewModel.setChangePlanError("Network not found.")
             planViewModel.setInProgress(false)
             return
@@ -274,6 +275,7 @@ class MainActivity: AppCompatActivity() {
 
         if (localState == null) {
             Log.i(TAG, "local state is null")
+            planViewModel.endPurchase { it.fail("network_not_found", "") }
             planViewModel.setChangePlanError("Network not found.")
             planViewModel.setInProgress(false)
             return
@@ -283,6 +285,7 @@ class MainActivity: AppCompatActivity() {
             val networkId = if (success) jwt?.networkId else null
             if (networkId == null) {
                 Log.i(TAG, "jwt network id is null")
+                planViewModel.endPurchase { it.fail("network_not_found", "") }
                 planViewModel.setChangePlanError("Network not found.")
                 planViewModel.setInProgress(false)
             } else {
@@ -334,6 +337,7 @@ class MainActivity: AppCompatActivity() {
 
         if (productDetails == null) {
 
+            planViewModel.endPurchase { it.fail("product_not_found", "") }
             planViewModel.setChangePlanError("Product not found.")
             planViewModel.setInProgress(false)
 
@@ -345,6 +349,7 @@ class MainActivity: AppCompatActivity() {
 
         if (offer == null) {
 
+            planViewModel.endPurchase { it.fail("offer_not_found", "") }
             planViewModel.setChangePlanError("Offer not found.")
             planViewModel.setInProgress(false)
 
@@ -377,15 +382,7 @@ class MainActivity: AppCompatActivity() {
         // cannot refuse it (support inbox 7334): billing opens only for a network
         // known not to be a guest. Every launch passes here, a purchase or Try again.
         val endPurchase = { errorClass: String ->
-            planViewModel.pendingPurchaseEvent?.let {
-                planViewModel.pendingPurchaseEvent = null
-                com.bringyour.network.analytics.ClientEvents.purchaseFailed(
-                    com.bringyour.sdk.Sdk.EventStorePlay,
-                    com.bringyour.network.analytics.ClientEvents.PRODUCT_PLAY_SUPPORTER,
-                    it.plan, it.trial, it.price, it.currency,
-                    errorClass,
-                )
-            }
+            planViewModel.endPurchase { it.fail(errorClass, "") }
             planViewModel.setInProgress(false)
         }
         when (GuestAccount.upgradeEntry(
@@ -415,15 +412,7 @@ class MainActivity: AppCompatActivity() {
                 planViewModel.setChangePlanError(
                     "Billing flow error: ${billingResult?.responseCode} ${billingResult?.debugMessage}"
                 )
-                planViewModel.pendingPurchaseEvent?.let {
-                    planViewModel.pendingPurchaseEvent = null
-                    com.bringyour.network.analytics.ClientEvents.purchaseFailed(
-                        com.bringyour.sdk.Sdk.EventStorePlay,
-                        com.bringyour.network.analytics.ClientEvents.PRODUCT_PLAY_SUPPORTER,
-                        it.plan, it.trial, it.price, it.currency,
-                        "play_launch_${billingResult?.responseCode}",
-                    )
-                }
+                planViewModel.endPurchase { it.fail("play_launch_${billingResult?.responseCode}", "") }
                 planViewModel.setInProgress(false)
             }
         }

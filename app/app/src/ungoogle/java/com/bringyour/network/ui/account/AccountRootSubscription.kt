@@ -26,7 +26,8 @@ import androidx.compose.ui.unit.dp
 import androidx.navigation.NavHostController
 import com.bringyour.network.R
 import com.bringyour.network.ShownPlan
-import com.bringyour.network.ui.Route
+import com.bringyour.sdk.Sdk
+import com.bringyour.network.ui.navigateToUpgrade
 import com.bringyour.network.ui.components.LoginMode
 import com.bringyour.network.ui.components.ShownPlanName
 import com.bringyour.network.ui.shared.viewmodels.Plan
@@ -138,7 +139,7 @@ fun AccountRootSubscription(
                             modifier = Modifier
                                 .offset(y = (-8).dp)
                                 .clickable {
-                                    navController.navigate(Route.Upgrade)
+                                    navController.navigateToUpgrade(Sdk.PaywallEntryPointGetPro)
                                 },
                             style = TextStyle(
                                 color = BlueMedium

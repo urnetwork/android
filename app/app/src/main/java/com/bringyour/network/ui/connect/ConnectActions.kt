@@ -53,7 +53,8 @@ import com.bringyour.network.R
 import com.bringyour.network.ShownPlan
 import com.bringyour.network.ui.components.ShownPlanName
 import com.bringyour.network.ui.components.PlanAccountNameLine
-import com.bringyour.network.ui.Route
+import com.bringyour.sdk.Sdk
+import com.bringyour.network.ui.navigateToUpgrade
 import com.bringyour.network.ui.components.ButtonStyle
 import com.bringyour.network.ui.components.outOfBalanceKindText
 import com.bringyour.network.ui.components.URButton
@@ -979,7 +980,7 @@ internal fun ConnectPlanCard(
                     TextButton(onClick = {
                         // the same upgrade flow Account's "Change" opens; this used to
                         // launch the onboarding funnel instead of the plan picker
-                        navController.navigate(Route.Upgrade)
+                        navController.navigateToUpgrade(Sdk.PaywallEntryPointGetPro)
                     }) {
                         Text(
                             stringResource(id = R.string.get_pro),

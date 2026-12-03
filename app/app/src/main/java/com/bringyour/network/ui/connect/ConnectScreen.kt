@@ -119,6 +119,7 @@ import com.bringyour.sdk.Id
 import com.bringyour.sdk.ProviderGridPoint
 import com.bringyour.sdk.Sdk
 import com.bringyour.network.ui.Route
+import com.bringyour.network.ui.navigateToUpgrade
 import com.bringyour.network.ui.account.AccountViewModel
 import com.bringyour.network.ui.components.LoginMode
 import com.bringyour.network.ui.components.PromptSolanaDAppStoreReview
@@ -539,7 +540,7 @@ fun ConnectScreen(
                 planNotices = {
                     PaymentPastDueNotice(
                         subscriptionBalanceViewModel = subscriptionBalanceViewModel,
-                        openUpgrade = { navController.navigate(Route.Upgrade) },
+                        openUpgrade = { navController.navigateToUpgrade(Sdk.PaywallEntryPointPaymentFailed) },
                     )
                 },
             )
@@ -746,7 +747,7 @@ fun ConnectScreen(
                                 planNotices = {
                                     PaymentPastDueNotice(
                                         subscriptionBalanceViewModel = subscriptionBalanceViewModel,
-                                        openUpgrade = { navController.navigate(Route.Upgrade) },
+                                        openUpgrade = { navController.navigateToUpgrade(Sdk.PaywallEntryPointPaymentFailed) },
                                     )
                                 },
                             )

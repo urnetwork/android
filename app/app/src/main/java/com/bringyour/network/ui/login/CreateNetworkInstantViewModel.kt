@@ -7,6 +7,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.bringyour.network.NetworkSpaceManagerProvider
 import com.bringyour.network.LoginRequest
+import com.bringyour.network.SignupAcquisition
 import com.bringyour.network.ui.components.referral.ReferralCodeInputController
 import com.bringyour.network.ui.components.referral.apiReferralCodeChecker
 import com.bringyour.sdk.NetworkCreateArgs
@@ -106,6 +107,10 @@ class CreateNetworkInstantViewModel @Inject constructor(
 
         referralInput.createCode?.let { code ->
             args.referralCode = code
+        }
+        // where this install came from, if Play told us (SignupAcquisition)
+        SignupAcquisition.pending(context)?.let { acquisition ->
+            args.acquisition = acquisition
         }
 
         val completed = AtomicBoolean(false)

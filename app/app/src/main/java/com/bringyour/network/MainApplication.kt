@@ -2721,6 +2721,10 @@ class MainApplication : Application(), Configuration.Provider {
                 LoginStartupStage.NETWORK_SESSION_PERSISTENCE,
                 LoginStartupFailure.NETWORK_SESSION_PERSISTENCE_FAILED,
             )
+        } else {
+            // signed in: the install's sign-up labels were sent with its
+            // network create, or the account existed (SignupAcquisition)
+            SignupAcquisition.clear(this)
         }
         return persisted
     }

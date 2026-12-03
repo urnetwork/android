@@ -169,13 +169,35 @@ sealed class Route {
 // stays an object, so Route.fromString keeps resolving it.
 const val UPGRADE_OPENED_BY_BALANCE_BLOCK = "upgrade_opened_by_balance_block"
 
+// Set on the upgrade destination's saved state by its opener (navigateToUpgrade):
+// where the paywall was opened from (Sdk.PaywallEntryPoint*) and, for a Pro
+// feature gate, the feature (Sdk.PaywallFeature*). The destination marks
+// UPGRADE_PAYWALL_SHOWN once it sent its paywall.shown, so a recreated or
+// returned-to screen does not send another.
+const val UPGRADE_ENTRY_POINT = "upgrade_entry_point"
+const val UPGRADE_FEATURE = "upgrade_feature"
+const val UPGRADE_PAYWALL_SHOWN = "upgrade_paywall_shown"
+
+/**
+ * Opens the upgrade screen from [entryPoint] (Sdk.PaywallEntryPoint*; for
+ * Sdk.PaywallEntryPointFeatureGate, [feature] is the Sdk.PaywallFeature* it is
+ * about), which its paywall.shown names. Every upgrade entry opens it here.
+ */
+fun NavController.navigateToUpgrade(entryPoint: String, feature: String = "") {
+    navigate(Route.Upgrade)
+    currentBackStackEntry?.savedStateHandle?.let { state ->
+        state[UPGRADE_ENTRY_POINT] = entryPoint
+        state[UPGRADE_FEATURE] = feature
+    }
+}
+
 /**
  * Opens the upgrade screen for a start connect blocked by insufficient
  * balance: the screen then leads with when the free data refreshes and offers
- * Wait for refresh. Other upgrade entries navigate to Route.Upgrade directly.
+ * Wait for refresh.
  */
 fun NavController.navigateToUpgradeForBalanceBlock() {
-    navigate(Route.Upgrade)
+    navigateToUpgrade(com.bringyour.sdk.Sdk.PaywallEntryPointOutOfData)
     currentBackStackEntry?.savedStateHandle?.set(UPGRADE_OPENED_BY_BALANCE_BLOCK, true)
 }
 

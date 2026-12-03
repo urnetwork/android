@@ -480,7 +480,7 @@ private fun MainNavHostContent(
             selectTopLevelRoute(TopLevelScaffoldRoutes.ACCOUNT_CONTAINER)
             when (step) {
                 com.bringyour.network.analytics.OnboardingLink.STEP_WIDGETS -> navController.navigate(Route.Widgets)
-                com.bringyour.network.analytics.OnboardingLink.STEP_OFFER -> navController.navigate(Route.Upgrade)
+                com.bringyour.network.analytics.OnboardingLink.STEP_OFFER -> navController.navigateToUpgrade(com.bringyour.sdk.Sdk.PaywallEntryPointEmailLink)
                 com.bringyour.network.analytics.OnboardingLink.STEP_FEEDBACK -> navController.navigate(Route.Support)
             }
             return@LaunchedEffect
@@ -556,7 +556,7 @@ private fun MainNavHostContent(
             isPro = isPro,
             onUpgrade = {
                 if (navController.currentDestination?.hasRoute<Route.Upgrade>() != true) {
-                    navController.navigate(Route.Upgrade)
+                    navController.navigateToUpgrade(com.bringyour.sdk.Sdk.PaywallEntryPointOutOfData)
                 }
             },
         )
@@ -659,7 +659,7 @@ private fun MainNavHostContent(
             }
 
             if (navController.currentDestination?.hasRoute<Route.Upgrade>() != true) {
-                navController.navigate(Route.Upgrade)
+                navController.navigateToUpgrade(com.bringyour.sdk.Sdk.PaywallEntryPointOther)
             }
         }
     }
@@ -833,7 +833,7 @@ private fun MainNavHostContent(
                     onClick = {
                         subscriptionBalanceViewModel.dismissPurchaseRefusal()
                         if (navController.currentDestination?.hasRoute<Route.Upgrade>() != true) {
-                            navController.navigate(Route.Upgrade)
+                            navController.navigateToUpgrade(com.bringyour.sdk.Sdk.PaywallEntryPointPaymentFailed)
                         }
                     }
                 ) {
@@ -1261,10 +1261,14 @@ fun IntroNavHost(
     val priceTier by subscriptionBalanceViewModel.priceTier.collectAsState()
     val onboardingOffer by subscriptionBalanceViewModel.onboardingOffer.collectAsState()
     val experiments by subscriptionBalanceViewModel.experiments.collectAsState()
-    val offerHoldout = experiments?.isHoldout(com.bringyour.sdk.Sdk.ExperimentSurfaceOfferInApp) == true
-    // no offer page where the store cannot sell Pro (StorePaywallNotice): the
-    // flow ends as it does for the holdout
-    val noOfferPage = offerHoldout || planViewModel.storePaywall != com.bringyour.sdk.Sdk.StorePaywallSell
+    // the onboarding's welcome offer decision (Sdk.welcomeOfferShows, the plan
+    // step's as well): no offer page for the in-app holdout, nor where the
+    // store cannot sell Pro (StorePaywallNotice), and the flow ends without it
+    val offerVariant = experiments?.variantForSurface(com.bringyour.sdk.Sdk.ExperimentSurfaceOfferInApp) ?: ""
+    val noOfferPage = !com.bringyour.sdk.Sdk.welcomeOfferShows(
+        offerVariant,
+        planViewModel.storePaywall == com.bringyour.sdk.Sdk.StorePaywallSell,
+    )
     val introSteps = remember { IntroStepTimer() }
     val skipToOffer: () -> Unit = {
         val current = introEntry?.destination?.route ?: ""
@@ -1757,6 +1761,20 @@ fun MainNavContent(
                     }
                     UpgradeEntry.Checkout -> Unit
                 }
+                // the paywall impression, once per entry, from where its opener
+                // said (navigateToUpgrade); only once the plans show, not over
+                // the guest's add-sign-in sheet
+                LaunchedEffect(backStackEntry) {
+                    val state = backStackEntry.savedStateHandle
+                    if (state.get<Boolean>(UPGRADE_PAYWALL_SHOWN) != true) {
+                        state[UPGRADE_PAYWALL_SHOWN] = true
+                        com.bringyour.network.analytics.ClientEvents.paywallShown(
+                            entryPoint = state.get<String>(UPGRADE_ENTRY_POINT) ?: com.bringyour.sdk.Sdk.PaywallEntryPointOther,
+                            feature = state.get<String>(UPGRADE_FEATURE) ?: "",
+                            offer = subscriptionBalanceViewModel.onboardingOffer.value?.isActive == true,
+                        )
+                    }
+                }
                 // opened by a blocked start connect: the header leads with when the
                 // free data refreshes and offers Wait for refresh, which closes it
                 val openedByBalanceBlock =
@@ -1857,7 +1875,7 @@ fun MainNavContent(
                         planNotices = {
                             PaymentPastDueNotice(
                                 subscriptionBalanceViewModel = subscriptionBalanceViewModel,
-                                openUpgrade = { navController.navigate(Route.Upgrade) },
+                                openUpgrade = { navController.navigateToUpgrade(com.bringyour.sdk.Sdk.PaywallEntryPointPaymentFailed) },
                             )
                             TrialStatusLine(subscriptionBalanceViewModel = subscriptionBalanceViewModel)
                         },

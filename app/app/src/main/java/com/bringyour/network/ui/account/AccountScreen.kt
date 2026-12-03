@@ -59,6 +59,7 @@ import com.bringyour.network.R
 import com.bringyour.network.ShownPlan
 import com.bringyour.network.ui.components.SectionLoadError
 import com.bringyour.network.ui.Route
+import com.bringyour.network.ui.navigateToUpgrade
 import com.bringyour.network.ui.components.URNavListItem
 import com.bringyour.network.ui.components.HelpTopic
 import com.bringyour.network.ui.components.AccountSwitcher
@@ -216,12 +217,12 @@ fun AccountScreen(
                         planNotices = {
                             PaymentPastDueNotice(
                                 subscriptionBalanceViewModel = subscriptionBalanceViewModel,
-                                openUpgrade = { navController.navigate(Route.Upgrade) },
+                                openUpgrade = { navController.navigateToUpgrade(Sdk.PaywallEntryPointPaymentFailed) },
                             )
                             TrialStatusLine(subscriptionBalanceViewModel = subscriptionBalanceViewModel)
                             AccountPaymentNotices(
                                 subscriptionBalanceViewModel = subscriptionBalanceViewModel,
-                                openUpgrade = { navController.navigate(Route.Upgrade) },
+                                openUpgrade = { navController.navigateToUpgrade(Sdk.PaywallEntryPointGetPro) },
                             )
                             GiftPlanNotice(subscriptionBalanceViewModel = subscriptionBalanceViewModel)
                         },
@@ -362,12 +363,12 @@ fun AccountScreenContent(
                 if (shownPlan.sellsPro && accountOffer != null) {
                     AccountOfferLine(
                         offer = accountOffer,
-                        openGetPro = { navController.navigate(Route.Upgrade) }
+                        openGetPro = { navController.navigateToUpgrade(Sdk.PaywallEntryPointGetPro) }
                     )
                 } else if (shownPlan.sellsPro && accountWinback != null) {
                     AccountWinbackLine(
                         winback = accountWinback,
-                        openGetPro = { navController.navigate(Route.Upgrade) }
+                        openGetPro = { navController.navigateToUpgrade(Sdk.PaywallEntryPointGetPro) }
                     )
                 }
 

@@ -59,11 +59,13 @@ class PaymentPastDueNoticeWiringTest {
         throw AssertionError("$start does not close")
     }
 
-    // the notice's call in a plan area: the view model, and Get Pro for Pay with crypto
+    // the notice's call in a plan area: the view model, and Get Pro for Pay with
+    // crypto, opened as a failed payment's paywall (its paywall.shown entry point)
     private fun assertNoticeCall(planNotices: String) {
         val notice = block(planNotices, "PaymentPastDueNotice(")
         assertTrue(notice, notice.contains("subscriptionBalanceViewModel = subscriptionBalanceViewModel,"))
-        assertTrue(notice, notice.contains("openUpgrade = { navController.navigate(Route.Upgrade) },"))
+        assertTrue(notice, notice.contains("openUpgrade = { navController.navigateToUpgrade("))
+        assertTrue(notice, notice.contains("Sdk.PaywallEntryPointPaymentFailed) },"))
     }
 
     @Test

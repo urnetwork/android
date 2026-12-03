@@ -69,20 +69,26 @@ fun rememberPlanPurchaser(
             onDone = {
                 payPage = null
                 planViewModel.setInProgress(false)
-                ClientEvents.purchaseCompleted(Sdk.EventStoreStripe, ClientEvents.PRODUCT_STRIPE_PRO, page.plan, page.trial, page.price, page.currency)
+                // the attempt the purchaser started; it outlives a recreated screen
+                val attempt = ClientEvents.currentPurchase()
                 onPurchaseSuccess()
                 // the server credits it now, not when Stripe's webhook arrives, or
                 // refuses a trial whose card failed its CVC check; after
-                // onPurchaseSuccess, so the confirmation's baseline predates the credit
-                subscriptionBalanceViewModel.reportCardPurchase(planViewModel.api, page.subscriptionId) { refusal ->
-                    ClientEvents.purchaseFailed(Sdk.EventStoreStripe, ClientEvents.PRODUCT_STRIPE_PRO, page.plan, page.trial, page.price, page.currency, refusal.errorClass)
+                // onPurchaseSuccess, so the confirmation's baseline predates the credit.
+                // The report's answer ends the attempt: refused, or else completed,
+                // with the invoice the answer names (the server's ledgers key the
+                // credit on it), else the subscription id
+                subscriptionBalanceViewModel.reportCardPurchase(planViewModel.api, page.subscriptionId) { refusal, storeId ->
+                    ClientEvents.endPurchase(attempt) {
+                        if (refusal != null) it.fail(refusal.errorClass, storeId) else it.complete(storeId)
+                    }
                 }
             },
             onDismiss = {
                 payPage = null
                 subscriptionBalanceViewModel.cancelPurchaseConfirmation()
                 planViewModel.setInProgress(false)
-                ClientEvents.purchaseCancelled(Sdk.EventStoreStripe, ClientEvents.PRODUCT_STRIPE_PRO, page.plan, page.trial, page.price, page.currency)
+                ClientEvents.endPurchase(ClientEvents.currentPurchase()) { it.cancel() }
             },
         )
     }
@@ -105,7 +111,9 @@ fun rememberPlanPurchaser(
             subscriptionBalanceViewModel.preparePurchaseConfirmation()
             val yearly = plan == PlanType.YEARLY
             val planName = if (yearly) Sdk.PlanYearly else Sdk.PlanMonthly
-            ClientEvents.purchaseStarted(
+            // the attempt the pay page's hand-back or close, or the preparation's
+            // failure, ends
+            val attempt = ClientEvents.startPurchase(
                 Sdk.EventStoreStripe, ClientEvents.PRODUCT_STRIPE_PRO, planName, yearly,
                 presentation.firstChargeAmount(plan),
                 presentation.currency,
@@ -116,11 +124,11 @@ fun rememberPlanPurchaser(
                     planViewModel.setInProgress(false)
                     if (refusal == PurchaseRefusal.AddSignInMethod) {
                         // a guest network: the add-sign-in sheet instead of the error
-                        ClientEvents.purchaseFailed(Sdk.EventStoreStripe, ClientEvents.PRODUCT_STRIPE_PRO, planName, yearly, 0.0, presentation.currency, GuestAccount.PURCHASE_ERROR_GUEST_SIGN_IN_REQUIRED)
+                        ClientEvents.endPurchase(attempt) { it.fail(GuestAccount.PURCHASE_ERROR_GUEST_SIGN_IN_REQUIRED, "") }
                         subscriptionBalanceViewModel.guestSignInRequired()
                         return@request
                     }
-                    ClientEvents.purchaseFailed(Sdk.EventStoreStripe, ClientEvents.PRODUCT_STRIPE_PRO, planName, yearly, 0.0, presentation.currency, "prepare")
+                    ClientEvents.endPurchase(attempt) { it.fail("prepare", "") }
                     // a refusal the app has a line for reads that line, in the reader's language
                     planViewModel.setChangePlanError(
                         failure?.let { CheckoutRefusal.message(it, notCompleted) { id -> context.getString(id) } } ?: notCompleted
@@ -139,9 +147,13 @@ fun rememberPlanPurchaser(
                 if (url.isNullOrEmpty()) {
                     subscriptionBalanceViewModel.cancelPurchaseConfirmation()
                     planViewModel.setInProgress(false)
+                    ClientEvents.endPurchase(attempt) { it.fail("no_intent", result.subscriptionId.orEmpty()) }
                     Toast.makeText(context, notCompleted, Toast.LENGTH_SHORT).show()
                     return@request
                 }
+                // what the server prepared is what the page charges: the trial and
+                // the first period's price (the offer applied) go on the attempt's end
+                attempt.setTerms(0 < result.trialDays, result.amountFirstPeriodUsd, result.currency.ifEmpty { "USD" })
                 payPage = PayPage(
                     url = url,
                     plan = planName,

@@ -31,6 +31,7 @@ import com.bringyour.network.ui.components.FoldSafeAlertDialog
 import com.bringyour.network.ui.shared.enums.PlanType
 import com.bringyour.network.ui.shared.viewmodels.PlanViewModel
 import com.bringyour.network.ui.shared.viewmodels.SubscriptionBalanceViewModel
+import com.bringyour.sdk.PurchaseAttempt
 import com.bringyour.sdk.Sdk
 import com.stripe.android.PaymentConfiguration
 import com.stripe.android.paymentsheet.PaymentSheet
@@ -78,25 +79,33 @@ fun rememberPlanPurchaser(
             val inFlight = pending[0]
             pending[0] = null
             planViewModel.setInProgress(false)
+            // the attempt the purchase started (a recreated screen lost its
+            // in-flight purchase, not the attempt)
+            val attempt = inFlight?.attempt ?: ClientEvents.currentPurchase()
+            val subscriptionId = inFlight?.subscriptionId.orEmpty()
             when (result) {
                 is PaymentSheetResult.Completed -> {
-                    inFlight?.let { ClientEvents.purchaseCompleted(Sdk.EventStoreStripe, ClientEvents.PRODUCT_STRIPE_PRO, it.plan, it.trial, it.price, it.currency) }
                     onPurchaseSuccess()
                     // the server credits it now, not when Stripe's webhook arrives, or
                     // refuses a trial whose card failed its CVC check; after
-                    // onPurchaseSuccess, so the confirmation's baseline predates the credit
-                    subscriptionBalanceViewModel.reportCardPurchase(planViewModel.api, inFlight?.subscriptionId) { refusal ->
-                        inFlight?.let { ClientEvents.purchaseFailed(Sdk.EventStoreStripe, ClientEvents.PRODUCT_STRIPE_PRO, it.plan, it.trial, it.price, it.currency, refusal.errorClass) }
+                    // onPurchaseSuccess, so the confirmation's baseline predates the credit.
+                    // The report's answer ends the attempt: refused, or else completed,
+                    // with the invoice the answer names (the server's ledgers key the
+                    // credit on it), else the subscription id
+                    subscriptionBalanceViewModel.reportCardPurchase(planViewModel.api, inFlight?.subscriptionId) { refusal, storeId ->
+                        ClientEvents.endPurchase(attempt) {
+                            if (refusal != null) it.fail(refusal.errorClass, storeId) else it.complete(storeId)
+                        }
                     }
                 }
                 is PaymentSheetResult.Canceled -> {
                     subscriptionBalanceViewModel.cancelPurchaseConfirmation()
-                    inFlight?.let { ClientEvents.purchaseCancelled(Sdk.EventStoreStripe, ClientEvents.PRODUCT_STRIPE_PRO, it.plan, it.trial, it.price, it.currency) }
+                    ClientEvents.endPurchase(attempt) { it.cancel() }
                 }
                 is PaymentSheetResult.Failed -> {
                     subscriptionBalanceViewModel.cancelPurchaseConfirmation()
                     Log.e("PlanPurchaser", "payment sheet failed", result.error)
-                    inFlight?.let { ClientEvents.purchaseFailed(Sdk.EventStoreStripe, ClientEvents.PRODUCT_STRIPE_PRO, it.plan, it.trial, it.price, it.currency, "sheet") }
+                    ClientEvents.endPurchase(attempt) { it.fail("sheet", subscriptionId) }
                     planViewModel.setChangePlanError(listOfNotNull(notCompleted, result.error.localizedMessage).joinToString("\n"))
                 }
             }
@@ -122,9 +131,11 @@ fun rememberPlanPurchaser(
         } else if (sheet.paymentIntentClientSecret.isNotEmpty()) {
             paymentSheet.presentWithPaymentIntent(sheet.paymentIntentClientSecret, configuration)
         } else {
+            val inFlight = pending[0]
             pending[0] = null
             subscriptionBalanceViewModel.cancelPurchaseConfirmation()
             planViewModel.setInProgress(false)
+            ClientEvents.endPurchase(inFlight?.attempt) { it.fail("no_intent", inFlight?.subscriptionId.orEmpty()) }
             Toast.makeText(context, notCompleted, Toast.LENGTH_SHORT).show()
         }
     }
@@ -143,7 +154,7 @@ fun rememberPlanPurchaser(
                 pending[0] = null
                 subscriptionBalanceViewModel.cancelPurchaseConfirmation()
                 planViewModel.setInProgress(false)
-                inFlight?.let { ClientEvents.purchaseCancelled(Sdk.EventStoreStripe, ClientEvents.PRODUCT_STRIPE_PRO, it.plan, it.trial, it.price, it.currency) }
+                ClientEvents.endPurchase(inFlight?.attempt ?: ClientEvents.currentPurchase()) { it.cancel() }
             },
         )
     }
@@ -166,7 +177,8 @@ fun rememberPlanPurchaser(
             subscriptionBalanceViewModel.preparePurchaseConfirmation()
             val yearly = plan == PlanType.YEARLY
             val planName = if (yearly) Sdk.PlanYearly else Sdk.PlanMonthly
-            ClientEvents.purchaseStarted(
+            // the attempt the sheet's result, or the preparation's failure, ends
+            val attempt = ClientEvents.startPurchase(
                 Sdk.EventStoreStripe, ClientEvents.PRODUCT_STRIPE_PRO, planName, yearly,
                 presentation.firstChargeAmount(plan),
                 presentation.currency,
@@ -177,23 +189,23 @@ fun rememberPlanPurchaser(
                     planViewModel.setInProgress(false)
                     if (refusal == PurchaseRefusal.AddSignInMethod) {
                         // a guest network: the add-sign-in sheet instead of the error
-                        ClientEvents.purchaseFailed(Sdk.EventStoreStripe, ClientEvents.PRODUCT_STRIPE_PRO, planName, yearly, 0.0, presentation.currency, GuestAccount.PURCHASE_ERROR_GUEST_SIGN_IN_REQUIRED)
+                        ClientEvents.endPurchase(attempt) { it.fail(GuestAccount.PURCHASE_ERROR_GUEST_SIGN_IN_REQUIRED, "") }
                         subscriptionBalanceViewModel.guestSignInRequired()
                         return@request
                     }
-                    ClientEvents.purchaseFailed(Sdk.EventStoreStripe, ClientEvents.PRODUCT_STRIPE_PRO, planName, yearly, 0.0, presentation.currency, "prepare")
+                    ClientEvents.endPurchase(attempt) { it.fail("prepare", "") }
                     // a refusal the app has a line for reads that line, in the reader's language
                     planViewModel.setChangePlanError(
                         failure?.let { CheckoutRefusal.message(it, notCompleted) { id -> context.getString(id) } } ?: notCompleted
                     )
                     return@request
                 }
+                // what the server prepared is what the sheet charges: the trial and
+                // the first period's price (the offer applied) go on the attempt's end
+                attempt.setTerms(0 < result.trialDays, result.amountFirstPeriodUsd, result.currency.ifEmpty { "USD" })
                 pending[0] = PurchaseInFlight(
-                    plan = planName,
-                    trial = 0 < result.trialDays,
-                    price = result.amountFirstPeriodUsd,
-                    currency = result.currency.ifEmpty { "USD" },
                     subscriptionId = result.subscriptionId,
+                    attempt = attempt,
                 )
                 val sheet = PreparedSheet(
                     setupIntentClientSecret = if (result.intentType == Sdk.StripeIntentTypeSetup) result.setupIntentClientSecret else "",
@@ -272,14 +284,11 @@ private fun TrialTermsRow(label: String, detail: String) {
     }
 }
 
-/** The sheet's purchase, for its events and its report (StripePurchaseReport). */
+/** The sheet's purchase, for its report (StripePurchaseReport) and its attempt's end. */
 private class PurchaseInFlight(
-    val plan: String,
-    val trial: Boolean,
-    val price: Double,
-    val currency: String,
     // the server's id for the subscription the sheet pays; "" from an older server
     val subscriptionId: String,
+    val attempt: PurchaseAttempt,
 )
 
 /** What the sheet needs to open, from the server's answer (StripeSheetRequest). */
