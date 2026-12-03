@@ -14,6 +14,7 @@ import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.pointer.PointerIcon
 import androidx.compose.ui.input.pointer.pointerHoverIcon
@@ -51,6 +52,7 @@ fun URNavListItem(
         actionIcon = actionIcon,
         selected = selected,
         helpTopic = helpTopic,
+        value = null,
     )
 }
 
@@ -63,6 +65,9 @@ fun URNavListItem(
     actionIcon: ImageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight,
     selected: Boolean = false,
     helpTopic: HelpTopic? = null,
+    // what the row's screen holds, in short, before the action icon (the
+    // Leaderboard row's projected rank, A1); the text gives it the room left
+    value: (@Composable () -> Unit)? = null,
 ) {
     URNavListItemRow(
         icon = rememberVectorPainter(icon),
@@ -71,6 +76,7 @@ fun URNavListItem(
         actionIcon = actionIcon,
         selected = selected,
         helpTopic = helpTopic,
+        value = value,
     )
 }
 
@@ -82,6 +88,7 @@ private fun URNavListItemRow(
     actionIcon: ImageVector,
     selected: Boolean,
     helpTopic: HelpTopic?,
+    value: (@Composable () -> Unit)?,
 ) {
     Row(
         modifier = Modifier.fillMaxWidth()
@@ -100,7 +107,8 @@ private fun URNavListItemRow(
             .padding(vertical = 12.dp, horizontal = 16.dp),
         horizontalArrangement = Arrangement.SpaceBetween
     ) {
-        Row {
+        // beside a value the text takes the room the value leaves
+        Row(modifier = if (value != null) Modifier.weight(1f) else Modifier) {
             Icon(
                 icon,
                 contentDescription = null,
@@ -122,6 +130,15 @@ private fun URNavListItemRow(
                         }
                     }
                 )
+            }
+        }
+        if (value != null) {
+            Row(
+                modifier = Modifier
+                    .align(Alignment.CenterVertically)
+                    .padding(start = 8.dp, end = 4.dp),
+            ) {
+                value()
             }
         }
         Icon(

@@ -118,7 +118,9 @@ import androidx.navigation.NavGraph.Companion.findStartDestination
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
+import com.bringyour.network.ui.account.AccountLeaderboardRankViewModel
 import com.bringyour.network.ui.account.AccountScreen
+import com.bringyour.network.ui.account.AccountSidecarRowsState
 import com.bringyour.network.ui.settings.DeveloperScreen
 import com.bringyour.network.ui.settings.LicenseDetailScreen
 import com.bringyour.network.ui.settings.LicensesScreen
@@ -1485,6 +1487,9 @@ fun MainNavContent(
     accountViewModel: AccountViewModel = hiltViewModel<AccountViewModel>(),
     profileViewModel: ProfileViewModel = hiltViewModel<ProfileViewModel>(),
     accountPointsViewModel: AccountPointsViewModel = hiltViewModel<AccountPointsViewModel>(),
+    // the shell's Leaderboard row's projected rank (A1); it reads nothing
+    // until the row shows, which it does only in the shell
+    accountLeaderboardRankViewModel: AccountLeaderboardRankViewModel = hiltViewModel<AccountLeaderboardRankViewModel>(),
 ) {
     val isGuestNetwork by subscriptionBalanceViewModel.isGuestNetwork.collectAsState()
     LaunchedEffect(isGuestNetwork) {
@@ -1531,6 +1536,7 @@ fun MainNavContent(
     // a resize keeps its scroll and an open redeem sheet
     val accountScrollState = rememberScrollState()
     var accountRedeemSheetOpen by rememberSaveable { mutableStateOf(false) }
+    val accountLeaderboardRank by accountLeaderboardRankViewModel.rank.collectAsState()
     val accountScreen: @Composable (navigate: (Route) -> Unit) -> Unit = { navigate ->
         AccountScreen(
             navController,
@@ -1550,7 +1556,14 @@ fun MainNavContent(
             scrollState = accountScrollState,
             isPresentingRedeemTransferBalanceSheet = accountRedeemSheetOpen,
             setPresentingRedeemTransferBalanceSheet = { accountRedeemSheetOpen = it },
-            sidecarRows = sidecarShell,
+            sidecarRows = if (sidecarShell) {
+                AccountSidecarRowsState(
+                    leaderboardRank = accountLeaderboardRank,
+                    setShown = accountLeaderboardRankViewModel::setShown,
+                )
+            } else {
+                null
+            },
         )
     }
 

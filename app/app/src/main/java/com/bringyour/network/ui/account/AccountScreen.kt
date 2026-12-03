@@ -116,8 +116,9 @@ fun AccountScreen(
     scrollState: ScrollState = rememberScrollState(),
     isPresentingRedeemTransferBalanceSheet: Boolean,
     setPresentingRedeemTransferBalanceSheet: (Boolean) -> Unit,
-    // the five-tab shell's rows at the top of the list (A1)
-    sidecarRows: Boolean = false,
+    // the five-tab shell's rows at the top of the list (A1); null while the
+    // sidecar gate is closed
+    sidecarRows: AccountSidecarRowsState? = null,
     postQuantumIdentityViewModel: PostQuantumIdentityViewModel = hiltViewModel(),
 ) {
 
@@ -293,8 +294,9 @@ fun AccountScreenContent(
     dailyBalanceBytes: Long,
     launchRedeemTransferBalanceCodeSheet: () -> Unit,
     // the five-tab shell's rows at the top of the list (A1): Leaderboard,
-    // moved in from the tab bar, and the areas the shell adds
-    sidecarRows: Boolean = false,
+    // moved in from the tab bar, and the areas the shell adds; null while
+    // the sidecar gate is closed
+    sidecarRows: AccountSidecarRowsState? = null,
     // null in previews, rendering the panel's empty (no key) state
     postQuantumIdentityViewModel: PostQuantumIdentityViewModel? = null,
     // the flavor's lines under the plan (AccountPaymentNotices)
@@ -512,8 +514,9 @@ fun AccountScreenContent(
 
         Spacer(modifier = Modifier.height(16.dp))
 
-        if (sidecarRows) {
+        if (sidecarRows != null) {
             AccountSidecarRows(
+                rows = sidecarRows,
                 navigate = navigate,
                 chosenRoute = chosenRoute,
             )

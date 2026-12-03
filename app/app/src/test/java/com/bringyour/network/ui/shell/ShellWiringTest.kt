@@ -116,16 +116,34 @@ class ShellWiringTest {
     @Test
     fun whatOnlyTheShellShowsWaitsOnTheGate() {
         val host = source("ui/MainNavHost.kt")
-        // Account's rows (A1)
-        assertTrue(host.contains("sidecarRows = sidecarShell,"))
+        // Account's rows (A1), none while the gate is closed
+        val rows = between(host, "sidecarRows = if (sidecarShell) {", "\n            },")
+        assertTrue(rows.contains("AccountSidecarRowsState("))
+        assertTrue(rows.contains("} else {\n                null"))
         val account = source("ui/account/AccountScreen.kt")
-        assertTrue(between(account, "if (sidecarRows) {", "}").contains("AccountSidecarRows("))
+        assertTrue(between(account, "if (sidecarRows != null) {", "}").contains("AccountSidecarRows("))
         // Settings' Rate URnetwork row
         assertTrue(between(host, "openRateUrnetwork = if (sidecarShell) {", "},").contains("navController.navigate(Route.RateUrnetwork)"))
         val settings = source("ui/settings/SettingsScreen.kt")
         assertTrue(between(settings, "if (openRateUrnetwork != null) {", "Spacer(").contains("R.string.settings_rate_urnetwork"))
         // the migration bar's slot (ST1)
         assertTrue(between(host, "Column {", "MainNavContent(").contains("if (sidecarShell) {\n                                MigrationBarSlot(bar = migrationBar)"))
+    }
+
+    @Test
+    fun accountsLeaderboardRowReadsItsRankOnlyWhileItShows() {
+        val rows = source("ui/account/AccountSidecarRows.kt")
+        val shown = between(rows, "LifecycleStartEffect(Unit) {", "\n    }\n")
+        assertTrue(shown.contains("setShown(true)"))
+        assertTrue(shown.contains("onStopOrDispose { setShown(false) }"))
+        assertTrue(rows.contains("AccountSidecarRow.LEADERBOARD -> leaderboardRankValue(rows.leaderboardRank)"))
+        // the view model follows the device from the row's first appearance,
+        // which only the shell has: closed, the gate leaves it idle
+        val viewModel = source("ui/account/AccountLeaderboardRankViewModel.kt")
+        assertTrue(between(viewModel, "fun setShown(shown: Boolean) {", "\n    }\n")
+            .contains("if (shown && removeDeviceChangeListener == null) {"))
+        assertFalse(viewModel.contains("init {"))
+        assertTrue(source("ui/MainNavHost.kt").contains("setShown = accountLeaderboardRankViewModel::setShown,"))
     }
 
     @Test
@@ -153,6 +171,8 @@ class ShellWiringTest {
             "ui/shell/SidecarArea.kt",
             "ui/shell/ComingScreen.kt",
             "ui/shell/MigrationBarSlot.kt",
+            "ui/account/AccountSidecarRows.kt",
+            "ui/account/AccountLeaderboardRankModel.kt",
         )) {
             // any reference to an sdk type or member, imported or qualified
             assertFalse(path, Regex("""com\.bringyour\.sdk\.\w""").containsMatchIn(source(path)))

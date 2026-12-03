@@ -1,6 +1,8 @@
 package com.bringyour.network.ui.account
 
 import androidx.annotation.StringRes
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Row
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Apps
 import androidx.compose.material.icons.outlined.Groups
@@ -9,12 +11,25 @@ import androidx.compose.material.icons.outlined.Leaderboard
 import androidx.compose.material.icons.outlined.Storage
 import androidx.compose.material.icons.outlined.Toll
 import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.LifecycleStartEffect
 import com.bringyour.network.R
 import com.bringyour.network.ui.Route
+import com.bringyour.network.ui.components.SkeletonGroup
+import com.bringyour.network.ui.components.SkeletonText
 import com.bringyour.network.ui.components.URNavListItem
+import com.bringyour.network.ui.leaderboard.protocolPositionText
+import com.bringyour.network.ui.leaderboard.rememberProtocolText
 import com.bringyour.network.ui.shell.SidecarArea
+import com.bringyour.network.ui.theme.TextMuted
 
 /**
  * The rows the five-tab shell adds at the top of Account's list (A1; the
@@ -38,17 +53,36 @@ enum class AccountSidecarRow(
 }
 
 /**
+ * Account's shell rows while the sidecar gate is open: what they show beside
+ * their titles, and how they say they show.
+ */
+class AccountSidecarRowsState(
+    // the Leaderboard row's projected rank (AccountLeaderboardRankViewModel)
+    val leaderboardRank: LeaderboardRowRank,
+    // the rows appeared or left: each appearance reads the rank again
+    val setShown: (Boolean) -> Unit,
+)
+
+/**
  * The shell's rows, each through [navigate] (beside a detail pane it replaces
  * the chosen screen) and marked when its screen is the one beside the list.
- * No row shows a figure yet: Leaderboard's projected rank, the balance, the
+ * Leaderboard shows the network's projected rank, "#173 projected", as the
+ * Protocol card does; the other rows show no figure yet: the balance, the
  * team's name and the devices' count wait for their tracks, and none is
  * drawn as a placeholder number.
  */
 @Composable
 fun AccountSidecarRows(
+    rows: AccountSidecarRowsState,
     navigate: (Route) -> Unit,
     chosenRoute: Route?,
 ) {
+    // while the list shows with the app started: the background reads nothing
+    val setShown by rememberUpdatedState(rows.setShown)
+    LifecycleStartEffect(Unit) {
+        setShown(true)
+        onStopOrDispose { setShown(false) }
+    }
     AccountSidecarRow.entries.forEach { row ->
         URNavListItem(
             icon = when (row) {
@@ -62,7 +96,55 @@ fun AccountSidecarRows(
             text = stringResource(id = row.titleId),
             onClick = { navigate(row.route) },
             selected = chosenRoute == row.route,
+            value = when (row) {
+                AccountSidecarRow.LEADERBOARD -> leaderboardRankValue(rows.leaderboardRank)
+                else -> null
+            },
         )
         HorizontalDivider()
+    }
+}
+
+/**
+ * The Leaderboard row's value: the placeholder while the first read is on
+ * its way, then the position and "projected" as the Protocol card sets them;
+ * none for a network without a rank or a read that failed with no rank to
+ * keep, since the board itself shows that failure and its retry.
+ */
+private fun leaderboardRankValue(rank: LeaderboardRowRank): (@Composable () -> Unit)? = when (rank) {
+    LeaderboardRowRank.None -> null
+    LeaderboardRowRank.Loading -> {
+        {
+            SkeletonGroup {
+                SkeletonText(
+                    // laid out unseen: the size of a rank in the reader's language
+                    sample = "#000 " + stringResource(id = R.string.leaderboard_protocol_projected),
+                    style = MaterialTheme.typography.bodyMedium,
+                )
+            }
+        }
+    }
+    is LeaderboardRowRank.Projected -> {
+        {
+            val text = rememberProtocolText()
+            // read as one: "#173 projected"
+            Row(
+                modifier = Modifier.semantics(mergeDescendants = true) {},
+                horizontalArrangement = Arrangement.spacedBy(4.dp),
+            ) {
+                Text(
+                    protocolPositionText(rank.position, text),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = TextMuted,
+                    maxLines = 1,
+                )
+                Text(
+                    stringResource(id = R.string.leaderboard_protocol_projected),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = TextMuted,
+                    maxLines = 1,
+                )
+            }
+        }
     }
 }
