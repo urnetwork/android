@@ -81,10 +81,20 @@ class SidecarHostWiringTest {
     fun aSessionHearsTheClockOnlyWhileItIsOpen() {
         val session = between(source("sidecar/SdkSidecarHost.kt"), "internal class SdkSidecarSession(", "\n}\n")
         assertTrue(session.contains("IntentFilter(Intent.ACTION_TIME_CHANGED)"))
-        val close = between(session, "override fun close() {", "\n    }")
+        val close = between(session, "override fun close(closed: () -> Unit) {", "\n    }")
         assertTrue(close.contains("context.unregisterReceiver(clockReceiver)"))
         assertTrue(close.contains("eventSub.close()"))
         assertTrue(close.contains("sidecar.close()"))
+        assertTrue(close.contains("settleClose(closed)"))
+    }
+
+    @Test
+    fun aClosedInstanceOpensAgainOnlyAfterTheSettingsSettle() {
+        // Close does not wait for the core's teardown and no bound call says
+        // when it ends (AN-33): the settle is the settings' delay
+        val host = source("sidecar/SdkSidecarHost.kt")
+        assertTrue(host.contains("settleClose = { settled -> mainHandler.postDelayed(settled, settings.closeSettleMillis) },"))
+        assertEquals(3_000L, SidecarHostSettings.default().closeSettleMillis)
     }
 
     @Test

@@ -2,6 +2,7 @@ package com.bringyour.network.sidecar
 
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertSame
 import org.junit.Assert.assertTrue
@@ -27,6 +28,8 @@ class SidecarLifecycleTest {
         val enrollAnswers = mutableListOf<(SidecarAnswer) -> Unit>()
         val unlockAnswers = mutableListOf<(SidecarAnswer) -> Unit>()
         var closed = false
+        // the close's settled callback, which the test calls as the runtime would
+        var settle: (() -> Unit)? = null
 
         override fun coreState(): SidecarCoreState = core
 
@@ -50,8 +53,9 @@ class SidecarLifecycleTest {
             calls.add("checkClock")
         }
 
-        override fun close() {
-            closed = true
+        override fun close(closed: () -> Unit) {
+            this.closed = true
+            settle = closed
             calls.add("close")
         }
     }
@@ -234,8 +238,11 @@ class SidecarLifecycleTest {
         host.lifecycle.setForeground(false)
         assertTrue(session.closed)
         assertEquals(SidecarHostState.Paused, host.state)
-        // the next foreground opens the same network's instance again
+        // the next foreground opens the same network's instance again, once
+        // the earlier close has settled
         host.lifecycle.setForeground(true)
+        session.settle!!()
+        host.runPosted()
         assertEquals(2, host.opens.size)
         assertEquals(host.opens.first().instance, host.opens.last().instance)
         val reopened = host.answerOpen(online)
@@ -347,6 +354,8 @@ class SidecarLifecycleTest {
         // signed out and in again on this device: a new device client
         host.lifecycle.setAccount(null)
         host.lifecycle.setAccount(account(Device("phone"), client = newDeviceClientId))
+        session.settle!!()
+        host.runPosted()
         val next = host.answerOpen(ended)
         assertTrue(next.calls.contains("enroll:phone"))
     }
@@ -375,6 +384,8 @@ class SidecarLifecycleTest {
             // the next foreground tries once more
             host.lifecycle.setForeground(false)
             host.lifecycle.setForeground(true)
+            session.settle!!()
+            host.runPosted()
             val next = host.answerOpen(SidecarCoreState("unenrolled", reason))
             assertEquals(reason, 1, next.calls.count { it.startsWith("enroll") })
         }
@@ -454,6 +465,8 @@ class SidecarLifecycleTest {
         // the user's next unlock tries again, and an opened keychain moves on
         host.lifecycle.setUserUnlocked(false)
         host.lifecycle.setUserUnlocked(true)
+        session.settle!!()
+        host.runPosted()
         val reopened = host.answerOpen(locked)
         assertEquals(1, reopened.unlockAnswers.size)
         reopened.core = unenrolled
@@ -506,12 +519,91 @@ class SidecarLifecycleTest {
 
         // a Sidecar that opens after its session was closed closes at once
         host.lifecycle.setForeground(true)
+        session.settle!!()
+        host.runPosted()
         val late = host.opens.last()
         host.lifecycle.setForeground(false)
         val lateSession = host.answerOpen(online, late)
         assertTrue(lateSession.closed)
         assertEquals(SidecarHostState.Paused, host.state)
         assertNull(host.sessionChanges.last())
+    }
+
+    @Test
+    fun anInstanceOpensAgainOnlyOnceItsCloseHasSettled() {
+        val host = Host()
+        host.records.enrolled[networkId] = deviceClientId
+        host.runFor(Device("phone"))
+        val session = host.answerOpen(online)
+
+        // Close returns before the core's teardown ends: no second core on
+        // the state directory until the close settles
+        host.lifecycle.setForeground(false)
+        host.lifecycle.setForeground(true)
+        assertEquals(1, host.opens.size)
+        assertEquals(SidecarHostState.Starting, host.state)
+
+        session.settle!!()
+        assertEquals(1, host.opens.size)
+        host.runPosted()
+        assertEquals(2, host.opens.size)
+        host.answerOpen(online)
+        assertEquals(SidecarHostState.Online, host.state)
+    }
+
+    @Test
+    fun anOpenInFlightHoldsItsInstanceAndALateSidecarClosesAndHoldsIt() {
+        val host = Host()
+        host.records.enrolled[networkId] = deviceClientId
+        host.runFor(Device("phone"))
+        val first = host.opens.single()
+
+        // the first open has not answered: the next foreground waits for it
+        host.lifecycle.setForeground(false)
+        host.lifecycle.setForeground(true)
+        assertEquals(1, host.opens.size)
+
+        // it opens after its session was closed: it closes at once, and its
+        // close holds the instance until it settles
+        val late = host.answerOpen(online, first)
+        assertTrue(late.closed)
+        assertEquals(1, host.opens.size)
+        assertEquals(SidecarHostState.Starting, host.state)
+
+        late.settle!!()
+        host.runPosted()
+        assertEquals(2, host.opens.size)
+    }
+
+    @Test
+    fun anOpenThatFailedHoldsNothing() {
+        val host = Host()
+        host.runFor(Device("phone"))
+        val first = host.opens.single()
+        host.lifecycle.setForeground(false)
+        host.lifecycle.setForeground(true)
+        assertEquals(1, host.opens.size)
+
+        first.answer(SidecarOpenResult.Failed("the sdk refused"))
+        host.runPosted()
+        // nothing of the instance is in flight now, so the wanted Sidecar opens
+        assertEquals(2, host.opens.size)
+    }
+
+    @Test
+    fun anotherNetworksInstanceDoesNotWaitForThisOnesClose() {
+        val host = Host()
+        host.records.enrolled[networkId] = deviceClientId
+        host.runFor(Device("phone"))
+        val session = host.answerOpen(online)
+
+        host.lifecycle.setAccount(account(Device("phone"), network = otherNetworkId, client = newDeviceClientId))
+
+        // the first instance's close has not settled, and the other's opens at once
+        assertTrue(session.closed)
+        assertNotNull(session.settle)
+        assertEquals(2, host.opens.size)
+        assertEquals("9d8c7b6a5f4e4d3c8b2a1f0e9d8c7b6a", host.opens.last().instance)
     }
 
     @Test

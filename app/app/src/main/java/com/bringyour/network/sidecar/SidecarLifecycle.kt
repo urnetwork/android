@@ -17,11 +17,19 @@ data class SidecarHostSettings(
     // sidecarEventSettings), and a screen reads GetState's state, not a count
     // of events, so a burst lost here loses nothing a screen draws.
     val eventBufferCount: Int,
+    // How long after a Sidecar's Close the same instance may open again, in
+    // milliseconds: Close returns before the core's teardown ends, its last
+    // sealed writes among it, and no bound call says when it has (CloseAndWait
+    // is Go only, AN-33), so a reopen waits this long rather than run a second
+    // core on one state directory beside the first. 3 s, past a teardown's
+    // usual second; AN-33's answer replaces the wait.
+    val closeSettleMillis: Long,
 ) {
     companion object {
         fun default() = SidecarHostSettings(
             memoryBudgetByteCount = 0,
             eventBufferCount = 64,
+            closeSettleMillis = 3_000,
         )
     }
 }
@@ -92,8 +100,9 @@ interface SidecarSession<D : Any> {
 
     fun checkClock()
 
-    // ends the Sidecar without waiting, keeping its state
-    fun close()
+    // ends the Sidecar without waiting, keeping its state, and calls closed,
+    // on any thread, once another Sidecar of the same instance may open
+    fun close(closed: () -> Unit)
 }
 
 /** What a session tells the host, on any thread. */
@@ -151,6 +160,11 @@ fun sidecarInstanceForNetwork(networkId: String): String? {
  *   directory is in credential encrypted storage). A sign-out closes it and
  *   keeps its state: the core's own logout is not in the sdk (AN-23), so
  *   nothing here wipes it unsigned.
+ * - An instance opens only while nothing else of it is in flight: no open
+ *   not yet answered, and no close not yet settled (the session's closed
+ *   callback), so two cores never run on one state directory. A Sidecar that
+ *   opens after its session was closed is closed at once, and holds the next
+ *   open of its instance until that close settles.
  * - Each network has its own instance ([sidecarInstanceForNetwork]): another
  *   network's sign-in closes this one's and opens its own.
  * - At each open it hands the session its device's VPN component
@@ -199,10 +213,18 @@ class SidecarLifecycle<D : Any>(
     // since closed is told apart and dropped
     private var generation = 0L
 
-    // the account whose Sidecar is opening, open or failed to open; null closed
+    // the account whose Sidecar is wanted: waiting for its instance's close to
+    // settle, opening, open or failed to open; null closed
     private var sessionAccount: SidecarAccount<D>? = null
-    // the open session; null while opening, failed or closed
+    // its instance; null where the network id names none
+    private var sessionInstance: String? = null
+    // the runtime is opening it
+    private var opening = false
+    // the open session; null while waiting, opening, failed or closed
     private var session: SidecarSession<D>? = null
+    // the instances with an open not yet answered or a close not yet settled,
+    // with how many: none opens again until each has ended
+    private val busyInstanceCounts = mutableMapOf<String, Int>()
     // why the last open for sessionAccount failed; it opens again at the next
     // foreground or sign-in, never in a loop
     private var openFailure: String? = null
@@ -284,26 +306,37 @@ class SidecarLifecycle<D : Any>(
         }
         val current = sessionAccount
         if (current == null) {
-            openSession(target)
+            startSession(target)
         } else if (current.device !== target.device) {
             // the same sign-in on a new device object: the VPN component the
             // sidecar hands forwarding's setup to moved with it
             sessionAccount = target
             session?.setForwardingDevice(target.device)
         }
+        openWhenSettled()
         evaluate()
         publish()
     }
 
-    private fun openSession(target: SidecarAccount<D>) {
+    private fun startSession(target: SidecarAccount<D>) {
         generation += 1
-        val openGeneration = generation
         sessionAccount = target
-        val instance = sidecarInstanceForNetwork(target.networkId)
-        if (instance == null) {
+        sessionInstance = sidecarInstanceForNetwork(target.networkId)
+        if (sessionInstance == null) {
             openFailure = "the network id names no sidecar instance"
+        }
+    }
+
+    // opens the wanted Sidecar once nothing else of its instance is in flight
+    private fun openWhenSettled() {
+        val target = sessionAccount ?: return
+        val instance = sessionInstance ?: return
+        if (session != null || opening || openFailure != null || busyInstanceCounts.containsKey(instance)) {
             return
         }
+        opening = true
+        holdInstance(instance)
+        val openGeneration = generation
         val listener = object : SidecarSessionListener {
             override fun onEvent(event: SidecarHostEvent) {
                 post { onSessionEvent(openGeneration, event) }
@@ -314,16 +347,21 @@ class SidecarLifecycle<D : Any>(
             }
         }
         runtime.open(target, instance, listener) { result ->
-            post { onOpened(openGeneration, result) }
+            post { onOpened(openGeneration, instance, result) }
         }
     }
 
-    private fun onOpened(openGeneration: Long, result: SidecarOpenResult<D>) {
+    private fun onOpened(openGeneration: Long, instance: String, result: SidecarOpenResult<D>) {
+        releaseInstance(instance)
         if (openGeneration != generation) {
-            // closed or replaced while it opened: it closes at once, its state kept
-            (result as? SidecarOpenResult.Opened)?.session?.close()
+            // closed or replaced while it opened: it closes at once, its state
+            // kept, and its instance waits for that close to settle too; a
+            // session waiting on the instance opens when nothing holds it
+            (result as? SidecarOpenResult.Opened)?.session?.let { closeSettling(it, instance) }
+            reconcile()
             return
         }
+        opening = false
         when (result) {
             is SidecarOpenResult.Opened -> {
                 val opened = result.session
@@ -456,8 +494,11 @@ class SidecarLifecycle<D : Any>(
         }
         generation += 1
         val opened = session
+        val instance = sessionInstance
         session = null
         sessionAccount = null
+        sessionInstance = null
+        opening = false
         openFailure = null
         coreState = null
         sidecarId = ""
@@ -467,9 +508,33 @@ class SidecarLifecycle<D : Any>(
         unlockAttempted = false
         unlockAnswered = false
         unlockRefusal = null
-        if (opened != null) {
-            opened.close()
+        if (opened != null && instance != null) {
+            closeSettling(opened, instance)
             onSessionChanged(null)
+        }
+    }
+
+    // closes a session of instance, which opens again once the close settles
+    private fun closeSettling(closing: SidecarSession<D>, instance: String) {
+        holdInstance(instance)
+        closing.close { post { onCloseSettled(instance) } }
+    }
+
+    private fun onCloseSettled(instance: String) {
+        releaseInstance(instance)
+        reconcile()
+    }
+
+    private fun holdInstance(instance: String) {
+        busyInstanceCounts[instance] = (busyInstanceCounts[instance] ?: 0) + 1
+    }
+
+    private fun releaseInstance(instance: String) {
+        val count = busyInstanceCounts[instance] ?: return
+        if (count <= 1) {
+            busyInstanceCounts.remove(instance)
+        } else {
+            busyInstanceCounts[instance] = count - 1
         }
     }
 

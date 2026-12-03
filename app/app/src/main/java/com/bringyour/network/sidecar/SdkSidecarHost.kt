@@ -101,6 +101,10 @@ class SdkSidecarHost @Inject constructor(
             keyStore = { keyStore },
             settings = settings,
             executor = { openExecutor },
+            // the sdk's Close does not wait for the core's teardown and no
+            // bound call reports its end (AN-33): the instance opens again
+            // only after the settings' settle
+            settleClose = { settled -> mainHandler.postDelayed(settled, settings.closeSettleMillis) },
         ),
         records = PreferencesSidecarEnrollmentRecords(context),
         post = { block -> mainHandler.post(block) },
@@ -233,13 +237,16 @@ internal const val SIDECAR_STATE_DIRECTORY_NAME = "sidecar"
 /**
  * [SidecarRuntime] over the sdk: Sdk.newSidecarLocal on [executor], with
  * the app's key store and no presence signer, for the device's own network
- * space (its api and services' urls).
+ * space (its api and services' urls). A session's close is settled by
+ * [settleClose], which calls back once another Sidecar of the instance may
+ * open.
  */
 internal class SdkSidecarRuntime(
     private val context: Context,
     private val keyStore: () -> SidecarKeyStore,
     private val settings: SidecarHostSettings,
     private val executor: () -> ExecutorService,
+    private val settleClose: (() -> Unit) -> Unit,
 ) : SidecarRuntime<DeviceLocal> {
     override fun open(
         account: SidecarAccount<DeviceLocal>,
@@ -270,7 +277,7 @@ internal class SdkSidecarRuntime(
         }
         val sidecar = Sdk.newSidecarLocal(networkSpace, keyStore(), null, sidecarSettings)
         try {
-            SidecarOpenResult.Opened(SdkSidecarSession(context, sidecar, listener))
+            SidecarOpenResult.Opened(SdkSidecarSession(context, sidecar, listener, settleClose))
         } catch (e: Throwable) {
             sidecar.close()
             throw e
@@ -285,12 +292,14 @@ internal class SdkSidecarRuntime(
  * One open sdk Sidecar: its events copied off the gomobile values on the Go
  * thread they come on, and the clock change (ACTION_TIME_CHANGED) heard
  * while it is open, as the sdk's sidecar_check_clock.go asks of an Android
- * app. Its close ends both, then the Sidecar, keeping its state.
+ * app. Its close ends both, then the Sidecar, keeping its state, and reports
+ * the close settled through [settleClose].
  */
 internal class SdkSidecarSession(
     private val context: Context,
     val sidecar: Sidecar,
     listener: SidecarSessionListener,
+    private val settleClose: (() -> Unit) -> Unit,
 ) : SidecarSession<DeviceLocal> {
     private val eventSub: Sub = sidecar.addEventListener { event ->
         val hostEvent = event?.let { runCatching { SdkSidecarHostEvents.of(it) }.getOrNull() }
@@ -342,10 +351,11 @@ internal class SdkSidecarSession(
         sidecar.checkClock()
     }
 
-    override fun close() {
+    override fun close(closed: () -> Unit) {
         runCatching { context.unregisterReceiver(clockReceiver) }
         eventSub.close()
         sidecar.close()
+        settleClose(closed)
     }
 }
 
