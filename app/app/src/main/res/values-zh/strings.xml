@@ -273,7 +273,6 @@
     <string name="coming_connected_apps_line">你用 URnetwork 登录过的网站，以及逐个撤销访问权限的方式。</string>
     <string name="coming_soon">即将推出</string>
     <string name="coming_storage_line">你网络的数据存放在哪里，以及如何迁移。</string>
-    <string name="coming_support_line">给 URnetwork 支持团队写信，附上日志，并在这里查看回复。</string>
     <string name="coming_team_line">向团队添加成员和设备，为他们分配角色，并使用你自己的域名和登录方式。</string>
     <string name="commitment_issues">承诺问题？</string>
     <string name="community_edition">社区版</string>
@@ -1585,7 +1584,67 @@
     <string name="suggested_remote_dns_servers">推荐的远程 DNS 服务器</string>
     <string name="suggested_remote_dns_servers_description">适用于已连接国家的推荐项会以该国家的颜色标记。开启后会将其加入远程 DNS 服务器。</string>
     <string name="support">客户支持</string>
+    <string name="support_agents">您的智能体</string>
+    <string name="support_agents_logs">可以附上支持数据包</string>
+    <string name="support_agents_write">可以写信给客户支持</string>
+    <string name="support_attach_bundle">支持数据包</string>
+    <string name="support_attach_bundle_line">应用最近的活动：代码、次数和时间，绝不包含内容</string>
+    <string name="support_attach_bundle_reply">仅可随新消息发送：回复的数据包暂时无法预览</string>
+    <string name="support_attach_device_logs">此手机的日志</string>
+    <string name="support_attach_note">发送前请预览要添加的内容。未勾选的内容不会附上。</string>
+    <string name="support_attach_screenshot">屏幕截图</string>
+    <string name="support_attach_title">添加到消息</string>
+    <string name="support_delete_failed">无法删除 #%1$s</string>
+    <string name="support_delete_text">客户支持会删除其保存的消息、文件和日志副本。您保险库中的记录会保留。</string>
+    <string name="support_delete_title">要删除 #%1$s 吗？</string>
+    <string name="support_empty_line">可以提问、报告问题或附上日志。回复会显示在这里。</string>
+    <string name="support_exposed">可能暴露的内容</string>
+    <string name="support_first_title">发送第一条消息之前</string>
+    <string name="support_image_refused">无法附上屏幕截图</string>
+    <string name="support_item_actions">#%1$s 的操作</string>
+    <string name="support_keep_editing">继续编辑</string>
+    <string name="support_not_open">客户支持尚未开放</string>
+    <string name="support_not_saved">未保存</string>
+    <string name="support_notice_changed">客户支持的告知内容已更改</string>
+    <string name="support_notice_unavailable">目前无法读取客户支持的告知内容，因此无法发送任何内容。</string>
+    <string name="support_notice_version">%1$s，版本 %2$s</string>
+    <string name="support_notify_channel">客户支持的回复</string>
+    <string name="support_notify_reply">URnetwork 客户支持回复了 #%1$s</string>
+    <string name="support_notify_update">URnetwork 客户支持更新了 #%1$s</string>
+    <string name="support_outbox_message">此设备上的一条消息</string>
+    <string name="support_preview">预览</string>
+    <string name="support_private">保持私密的内容</string>
+    <string name="support_read_more">阅读全文</string>
+    <string name="support_refused">您的消息未发送</string>
+    <string name="support_refused_hidden">消息包含隐藏字符，请重新输入。</string>
+    <string name="support_refused_long">消息过长，请缩短。</string>
+    <string name="support_refused_not_found">该条目已不在您的对话中。</string>
+    <string name="support_refused_off">您的网络已关闭发给客户支持的消息。</string>
+    <string name="support_refused_paused">客户支持已暂停接收您网络的消息。</string>
+    <string name="support_refused_queue">等待发送的消息过多，请在部分消息发出后重试。</string>
+    <string name="support_refused_rate">您发送的消息过多，请稍后再试。</string>
+    <string name="support_reply_on">回复 #%1$s</string>
+    <string name="support_secret_text">您的消息似乎包含密码、密钥或验证码。客户支持可以读取您发送的一切内容。</string>
+    <string name="support_secret_title">其中可能包含机密信息</string>
+    <string name="support_send_anyway">仍然发送</string>
+    <string name="support_sent_automatically">自动报告</string>
+    <string name="support_sent_by_agent">由智能体发送</string>
+    <string name="support_sent_by_agent_approved">由智能体发送 · 经您批准</string>
+    <string name="support_status_closed">已关闭</string>
+    <string name="support_status_fixed">已修复</string>
+    <string name="support_status_fixed_in">已在 %1$s 中修复</string>
+    <string name="support_status_fixed_next">已修复，将在下个版本中提供</string>
+    <string name="support_status_in_progress">处理中</string>
+    <string name="support_status_not_planned">暂无计划</string>
+    <string name="support_status_not_sent">未发送</string>
+    <string name="support_status_received">已收到</string>
+    <string name="support_status_sending">正在发送</string>
+    <string name="support_understand">我明白了</string>
+    <string name="support_unreached">无法联系客户支持。现在发送的内容会在此设备上等待。</string>
+    <string name="support_unreadable">无法读取响应。再次发送前请查看对话。</string>
+    <string name="support_urnetwork">URnetwork 客户支持</string>
     <string name="support_us">支持我们构建一种新的网络，它可以给予而不是索取。</string>
+    <string name="support_write">写信给客户支持</string>
     <string name="supporter">Pro</string>
     <string name="switch_account">切换账户</string>
     <string name="switch_account_details">您要断开与 %1$s 的连接并切换账户吗？</string>
@@ -1733,6 +1792,7 @@
     <string name="vless_user_id">用户 ID（UUID）</string>
     <string name="vpn_notification_protected">受保护 · %1$s</string>
     <string name="wait_for_refresh">等待更新</string>
+    <string name="waiting_for_approval">等待批准</string>
     <string name="wallet">钱包</string>
     <string name="wallet_blocked">此钱包无法用于 URnetwork。</string>
     <string name="wallet_connected_to_protocol">已连接到 UR 协议。领取的收益将存入此处。Alpha 从连接后的下一个周期开始累积。</string>
@@ -1882,6 +1942,24 @@
     </plurals>
     <plurals name="split_rule_count">
         <item quantity="other">%1$d 条分流规则</item>
+    </plurals>
+    <plurals name="support_attach_add">
+        <item quantity="other">添加 %1$d 项</item>
+    </plurals>
+    <plurals name="support_bundle_events">
+        <item quantity="other">%1$d 个事件</item>
+    </plurals>
+    <plurals name="support_bundle_omitted">
+        <item quantity="other">已省略 %1$d 个较早的事件</item>
+    </plurals>
+    <plurals name="support_image_limit">
+        <item quantity="other">一条消息最多 %1$d 张屏幕截图</item>
+    </plurals>
+    <plurals name="support_screenshots">
+        <item quantity="other">%1$d 张屏幕截图</item>
+    </plurals>
+    <plurals name="support_unread">
+        <item quantity="other">客户支持的 %1$d 条未读回复</item>
     </plurals>
     <plurals name="total_referral_count">
         <item quantity="other">总推荐数：%1$d</item>

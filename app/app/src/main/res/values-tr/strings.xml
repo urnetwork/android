@@ -273,7 +273,6 @@
     <string name="coming_connected_apps_line">URnetwork ile oturum açtığınız siteler ve her birinin erişimini iptal etme seçeneği.</string>
     <string name="coming_soon">Çok yakında</string>
     <string name="coming_storage_line">Ağınızın verilerinin nerede durduğu ve nasıl taşınacağı.</string>
-    <string name="coming_support_line">URnetwork destek ekibine yazın, günlüklerinizi ekleyin ve yanıtlarını burada okuyun.</string>
     <string name="coming_team_line">Ekibinize kişi ve cihaz ekleyin, onlara roller verin ve kendi alan adınızı ve oturum açma yönteminizi kullanın.</string>
     <string name="commitment_issues">Bağlanma korkusu mu?</string>
     <string name="community_edition">Topluluk sürümü</string>
@@ -1585,7 +1584,67 @@
     <string name="suggested_remote_dns_servers">Önerilen uzak DNS sunucuları</string>
     <string name="suggested_remote_dns_servers_description">Bağlı olduğunuz ülkeye ait öneriler o ülkenin rengiyle işaretlenir. Birini açtığınızda uzak DNS sunucularına eklenir.</string>
     <string name="support">Destek</string>
+    <string name="support_agents">Ajanlarınız</string>
+    <string name="support_agents_logs">Destek paketini ekleyebilir</string>
+    <string name="support_agents_write">Desteğe yazabilir</string>
+    <string name="support_attach_bundle">Destek paketi</string>
+    <string name="support_attach_bundle_line">Uygulamanın son zamanlarda yaptıkları: kodlar, sayılar ve saatler, asla içerik değil</string>
+    <string name="support_attach_bundle_reply">Yalnızca yeni bir mesajla: bir yanıtın paketi henüz önizlenemiyor</string>
+    <string name="support_attach_device_logs">Bu telefonun günlükleri</string>
+    <string name="support_attach_note">Göndermeden önce eklediklerinize bakın. İşaretlemediğiniz hiçbir şey eklenmez.</string>
+    <string name="support_attach_screenshot">Ekran görüntüsü</string>
+    <string name="support_attach_title">Mesajınıza ekleyin</string>
+    <string name="support_delete_failed">#%1$s silinemedi</string>
+    <string name="support_delete_text">Destek; mesajların, dosyaların ve günlüklerin kendi kopyasını siler. Kasanızdaki kayıt kalır.</string>
+    <string name="support_delete_title">#%1$s silinsin mi?</string>
+    <string name="support_empty_line">İstediğinizi sorun, sorun bildirin veya günlük ekleyin. Yanıtlar burada görünür.</string>
+    <string name="support_exposed">Açığa çıkabilecekler</string>
+    <string name="support_first_title">İlk mesajınızdan önce</string>
+    <string name="support_image_refused">Bir ekran görüntüsü eklenemedi</string>
+    <string name="support_item_actions">#%1$s için işlemler</string>
+    <string name="support_keep_editing">Düzenlemeye devam et</string>
+    <string name="support_not_open">Destek henüz açık değil</string>
+    <string name="support_not_saved">Kaydedilmedi</string>
+    <string name="support_notice_changed">Desteğin bildirimi değişti</string>
+    <string name="support_notice_unavailable">Desteğin bildirimi şu anda okunamıyor, bu yüzden hiçbir şey gönderilemiyor.</string>
+    <string name="support_notice_version">%1$s, sürüm %2$s</string>
+    <string name="support_notify_channel">Destek yanıtları</string>
+    <string name="support_notify_reply">URnetwork desteği #%1$s için yanıt verdi</string>
+    <string name="support_notify_update">URnetwork desteği #%1$s kaydını güncelledi</string>
+    <string name="support_outbox_message">Bu cihazdaki bir mesaj</string>
+    <string name="support_preview">Önizleme</string>
+    <string name="support_private">Gizli kalanlar</string>
+    <string name="support_read_more">Devamını oku</string>
+    <string name="support_refused">Mesajınız gönderilmedi</string>
+    <string name="support_refused_hidden">Mesajınız gizli karakterler içeriyor. Onlar olmadan yeniden yazın.</string>
+    <string name="support_refused_long">Mesajınız çok uzun. Kısaltın.</string>
+    <string name="support_refused_not_found">Bu öğe artık konuşmanızda değil.</string>
+    <string name="support_refused_off">Ağınız desteğe mesaj göndermeyi kapattı.</string>
+    <string name="support_refused_paused">Destek, ağınızdan gelen mesajları duraklattı.</string>
+    <string name="support_refused_queue">Gönderilmeyi bekleyen çok fazla mesaj var. Bir kısmı gittikten sonra tekrar deneyin.</string>
+    <string name="support_refused_rate">Çok sayıda mesaj gönderdiniz. Daha sonra tekrar deneyin.</string>
+    <string name="support_reply_on">#%1$s için yanıtla</string>
+    <string name="support_secret_text">Mesajınız bir parola, anahtar veya kod içeriyor gibi görünüyor. Destek, gönderdiğiniz her şeyi okuyabilir.</string>
+    <string name="support_secret_title">Bu, gizli bir bilgi içeriyor olabilir</string>
+    <string name="support_send_anyway">Yine de gönder</string>
+    <string name="support_sent_automatically">otomatik rapor</string>
+    <string name="support_sent_by_agent">ajan tarafından gönderildi</string>
+    <string name="support_sent_by_agent_approved">ajan tarafından gönderildi · sizin onayınızla</string>
+    <string name="support_status_closed">Kapatıldı</string>
+    <string name="support_status_fixed">Düzeltildi</string>
+    <string name="support_status_fixed_in">%1$s sürümünde düzeltildi</string>
+    <string name="support_status_fixed_next">Düzeltildi, sonraki sürümde</string>
+    <string name="support_status_in_progress">Üzerinde çalışılıyor</string>
+    <string name="support_status_not_planned">Planlanmıyor</string>
+    <string name="support_status_not_sent">Gönderilmedi</string>
+    <string name="support_status_received">Alındı</string>
+    <string name="support_status_sending">Gönderiliyor</string>
+    <string name="support_understand">Anladım</string>
+    <string name="support_unreached">Desteğe ulaşılamadı. Şimdi gönderdikleriniz bu cihazda bekler.</string>
+    <string name="support_unreadable">Yanıt okunamadı. Yeniden göndermeden önce konuşmayı kontrol edin.</string>
+    <string name="support_urnetwork">URnetwork desteği</string>
     <string name="support_us">Almak yerine veren yeni tür bir ağ kurmamıza destek olun.</string>
+    <string name="support_write">Desteğe yazın</string>
     <string name="supporter">Pro</string>
     <string name="switch_account">Hesap değiştir</string>
     <string name="switch_account_details">%1$s ağıyla bağlantıyı kesip hesap değiştirmek istiyor musunuz?</string>
@@ -1733,6 +1792,7 @@
     <string name="vless_user_id">Kullanıcı kimliği (UUID)</string>
     <string name="vpn_notification_protected">Korunuyor · %1$s</string>
     <string name="wait_for_refresh">Yenilenmeyi bekle</string>
+    <string name="waiting_for_approval">Onay bekleniyor</string>
     <string name="wallet">Cüzdan</string>
     <string name="wallet_blocked">Bu cüzdan URnetwork ile kullanılamaz.</string>
     <string name="wallet_connected_to_protocol">UR protokolüne bağlı. Talep edilen tutarlar buraya gelir. Alpha, bağlandıktan sonraki dönemden itibaren birikir.</string>
@@ -1913,6 +1973,30 @@
     <plurals name="split_rule_count">
         <item quantity="one">%1$d bölünmüş tünel kuralı</item>
         <item quantity="other">%1$d bölünmüş tünel kuralı</item>
+    </plurals>
+    <plurals name="support_attach_add">
+        <item quantity="one">%1$d öğe ekle</item>
+        <item quantity="other">%1$d öğe ekle</item>
+    </plurals>
+    <plurals name="support_bundle_events">
+        <item quantity="one">%1$d olay</item>
+        <item quantity="other">%1$d olay</item>
+    </plurals>
+    <plurals name="support_bundle_omitted">
+        <item quantity="one">%1$d eski olay dışarıda bırakıldı</item>
+        <item quantity="other">%1$d eski olay dışarıda bırakıldı</item>
+    </plurals>
+    <plurals name="support_image_limit">
+        <item quantity="one">Bir mesajda en fazla %1$d ekran görüntüsü</item>
+        <item quantity="other">Bir mesajda en fazla %1$d ekran görüntüsü</item>
+    </plurals>
+    <plurals name="support_screenshots">
+        <item quantity="one">%1$d ekran görüntüsü</item>
+        <item quantity="other">%1$d ekran görüntüsü</item>
+    </plurals>
+    <plurals name="support_unread">
+        <item quantity="one">Destekten %1$d okunmamış yanıt</item>
+        <item quantity="other">Destekten %1$d okunmamış yanıt</item>
     </plurals>
     <plurals name="total_referral_count">
         <item quantity="one">Toplam davet: %1$d</item>

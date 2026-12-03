@@ -273,7 +273,6 @@
     <string name="coming_connected_apps_line">Die Websites, bei denen du dich mit URnetwork angemeldet hast, mit der Möglichkeit, jede einzeln zu widerrufen.</string>
     <string name="coming_soon">Demnächst</string>
     <string name="coming_storage_line">Wo die Daten deines Netzwerks liegen und wie du sie verschiebst.</string>
-    <string name="coming_support_line">Schreib dem URnetwork-Supportteam, häng deine Logs an und lies hier die Antworten.</string>
     <string name="coming_team_line">Füge deinem Team Personen und Geräte hinzu, gib ihnen Rollen und nutze deine eigene Domain und Anmeldung.</string>
     <string name="commitment_issues">Bindungsprobleme?</string>
     <string name="community_edition">Community Edition</string>
@@ -1585,7 +1584,67 @@
     <string name="suggested_remote_dns_servers">Vorgeschlagene externe DNS-Server</string>
     <string name="suggested_remote_dns_servers_description">Vorschläge für das verbundene Land sind mit dessen Farbe markiert. Wenn du einen aktivierst, wird er zu den externen DNS-Servern hinzugefügt.</string>
     <string name="support">Support</string>
+    <string name="support_agents">Deine Agenten</string>
+    <string name="support_agents_logs">Dürfen das Support-Paket anhängen</string>
+    <string name="support_agents_write">Dürfen dem Support schreiben</string>
+    <string name="support_attach_bundle">Support-Paket</string>
+    <string name="support_attach_bundle_line">Was die App zuletzt getan hat: Codes, Zahlen und Zeiten, nie Inhalte</string>
+    <string name="support_attach_bundle_reply">Nur mit einer neuen Nachricht: Das Paket einer Antwort lässt sich noch nicht vorab ansehen</string>
+    <string name="support_attach_device_logs">Logs dieses Telefons</string>
+    <string name="support_attach_note">Sieh dir an, was du hinzufügst, bevor du es sendest. Nichts wird angehängt, was du nicht ankreuzt.</string>
+    <string name="support_attach_screenshot">Screenshot</string>
+    <string name="support_attach_title">Zur Nachricht hinzufügen</string>
+    <string name="support_delete_failed">#%1$s konnte nicht gelöscht werden</string>
+    <string name="support_delete_text">Der Support löscht seine Kopie der Nachrichten, Dateien und Logs. Der Eintrag in deinem Tresor bleibt.</string>
+    <string name="support_delete_title">#%1$s löschen?</string>
+    <string name="support_empty_line">Stell eine Frage, melde ein Problem oder häng Logs an. Die Antworten erscheinen hier.</string>
+    <string name="support_exposed">Könnte offengelegt werden</string>
+    <string name="support_first_title">Vor deiner ersten Nachricht</string>
+    <string name="support_image_refused">Ein Screenshot konnte nicht angehängt werden</string>
+    <string name="support_item_actions">Aktionen für #%1$s</string>
+    <string name="support_keep_editing">Weiter bearbeiten</string>
+    <string name="support_not_open">Der Support ist noch nicht geöffnet</string>
+    <string name="support_not_saved">Das wurde nicht gespeichert</string>
+    <string name="support_notice_changed">Der Hinweis des Supports hat sich geändert</string>
+    <string name="support_notice_unavailable">Der Hinweis des Supports kann gerade nicht gelesen werden, daher kann nichts gesendet werden.</string>
+    <string name="support_notice_version">%1$s, Version %2$s</string>
+    <string name="support_notify_channel">Antworten des Supports</string>
+    <string name="support_notify_reply">Der URnetwork-Support hat auf #%1$s geantwortet</string>
+    <string name="support_notify_update">Der URnetwork-Support hat #%1$s aktualisiert</string>
+    <string name="support_outbox_message">Eine Nachricht auf diesem Gerät</string>
+    <string name="support_preview">Vorschau</string>
+    <string name="support_private">Privat</string>
+    <string name="support_read_more">Mehr lesen</string>
+    <string name="support_refused">Deine Nachricht wurde nicht gesendet</string>
+    <string name="support_refused_hidden">Deine Nachricht enthält unsichtbare Zeichen. Schreib sie noch einmal ohne sie.</string>
+    <string name="support_refused_long">Deine Nachricht ist zu lang. Kürze sie.</string>
+    <string name="support_refused_not_found">Dieser Eintrag ist nicht mehr in deiner Unterhaltung.</string>
+    <string name="support_refused_off">Dein Netzwerk hat Nachrichten an den Support abgeschaltet.</string>
+    <string name="support_refused_paused">Der Support hat Nachrichten aus deinem Netzwerk pausiert.</string>
+    <string name="support_refused_queue">Zu viele Nachrichten warten auf den Versand. Versuch es noch einmal, wenn einige weg sind.</string>
+    <string name="support_refused_rate">Du hast viele Nachrichten gesendet. Versuch es später noch einmal.</string>
+    <string name="support_reply_on">Auf #%1$s antworten</string>
+    <string name="support_secret_text">Deine Nachricht scheint ein Passwort, einen Schlüssel oder einen Code zu enthalten. Der Support kann alles lesen, was du sendest.</string>
+    <string name="support_secret_title">Das könnte ein Geheimnis enthalten</string>
+    <string name="support_send_anyway">Trotzdem senden</string>
+    <string name="support_sent_automatically">automatischer Bericht</string>
+    <string name="support_sent_by_agent">vom Agenten gesendet</string>
+    <string name="support_sent_by_agent_approved">vom Agenten gesendet · von dir freigegeben</string>
+    <string name="support_status_closed">Abgeschlossen</string>
+    <string name="support_status_fixed">Behoben</string>
+    <string name="support_status_fixed_in">Behoben in %1$s</string>
+    <string name="support_status_fixed_next">Behoben, in der nächsten Version</string>
+    <string name="support_status_in_progress">In Arbeit</string>
+    <string name="support_status_not_planned">Nicht geplant</string>
+    <string name="support_status_not_sent">Nicht gesendet</string>
+    <string name="support_status_received">Eingegangen</string>
+    <string name="support_status_sending">Wird gesendet</string>
+    <string name="support_understand">Verstanden</string>
+    <string name="support_unreached">Der Support ist nicht erreichbar. Was du jetzt sendest, wartet auf diesem Gerät.</string>
+    <string name="support_unreadable">Die Antwort war nicht lesbar. Sieh in der Unterhaltung nach, bevor du noch einmal sendest.</string>
+    <string name="support_urnetwork">URnetwork-Support</string>
     <string name="support_us">Unterstütze uns beim Aufbau eines neuen Netzwerktyps, der gibt, anstatt zu nehmen.</string>
+    <string name="support_write">An den Support schreiben</string>
     <string name="supporter">Pro</string>
     <string name="switch_account">Konto wechseln</string>
     <string name="switch_account_details">Möchtest du die Verbindung zu %1$s trennen und das Konto wechseln?</string>
@@ -1733,6 +1792,7 @@
     <string name="vless_user_id">Benutzer-ID (UUID)</string>
     <string name="vpn_notification_protected">Geschützt · %1$s</string>
     <string name="wait_for_refresh">Auf Erneuerung warten</string>
+    <string name="waiting_for_approval">Warten auf Genehmigung</string>
     <string name="wallet">Wallet</string>
     <string name="wallet_blocked">Diese Wallet kann nicht mit URnetwork verwendet werden.</string>
     <string name="wallet_connected_to_protocol">Mit dem UR-Protokoll verbunden. Einlösungen landen hier. Alpha sammelt sich ab der nächsten Epoche nach dem Verbinden an.</string>
@@ -1913,6 +1973,30 @@
     <plurals name="split_rule_count">
         <item quantity="one">%1$d Split-Regel</item>
         <item quantity="other">%1$d Split-Regeln</item>
+    </plurals>
+    <plurals name="support_attach_add">
+        <item quantity="one">%1$d Element hinzufügen</item>
+        <item quantity="other">%1$d Elemente hinzufügen</item>
+    </plurals>
+    <plurals name="support_bundle_events">
+        <item quantity="one">%1$d Ereignis</item>
+        <item quantity="other">%1$d Ereignisse</item>
+    </plurals>
+    <plurals name="support_bundle_omitted">
+        <item quantity="one">%1$d älteres Ereignis ausgelassen</item>
+        <item quantity="other">%1$d ältere Ereignisse ausgelassen</item>
+    </plurals>
+    <plurals name="support_image_limit">
+        <item quantity="one">Höchstens %1$d Screenshot pro Nachricht</item>
+        <item quantity="other">Höchstens %1$d Screenshots pro Nachricht</item>
+    </plurals>
+    <plurals name="support_screenshots">
+        <item quantity="one">%1$d Screenshot</item>
+        <item quantity="other">%1$d Screenshots</item>
+    </plurals>
+    <plurals name="support_unread">
+        <item quantity="one">%1$d ungelesene Antwort vom Support</item>
+        <item quantity="other">%1$d ungelesene Antworten vom Support</item>
     </plurals>
     <plurals name="total_referral_count">
         <item quantity="one">Gesamtanzahl Empfehlungen: %1$d</item>

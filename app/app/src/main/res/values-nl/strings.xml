@@ -273,7 +273,6 @@
     <string name="coming_connected_apps_line">De sites waarbij je je met URnetwork hebt aangemeld, met de mogelijkheid elk ervan in te trekken.</string>
     <string name="coming_soon">Binnenkort</string>
     <string name="coming_storage_line">Waar de gegevens van je netwerk staan en hoe je ze verplaatst.</string>
-    <string name="coming_support_line">Schrijf naar het supportteam van URnetwork, voeg je logbestanden toe en lees hier de antwoorden.</string>
     <string name="coming_team_line">Voeg mensen en apparaten toe aan je team, geef ze rollen en gebruik je eigen domein en aanmelding.</string>
     <string name="commitment_issues">Problemen met commitment?</string>
     <string name="community_edition">Community-editie</string>
@@ -1585,7 +1584,67 @@
     <string name="suggested_remote_dns_servers">Voorgestelde externe DNS-servers</string>
     <string name="suggested_remote_dns_servers_description">Suggesties voor het verbonden land zijn gemarkeerd met de kleur van dat land. Zet je er een aan, dan wordt die toegevoegd aan de externe DNS-servers.</string>
     <string name="support">Support</string>
+    <string name="support_agents">Je agents</string>
+    <string name="support_agents_logs">Mogen het supportpakket toevoegen</string>
+    <string name="support_agents_write">Mogen naar support schrijven</string>
+    <string name="support_attach_bundle">Supportpakket</string>
+    <string name="support_attach_bundle_line">Wat de app onlangs deed: codes, aantallen en tijden, nooit inhoud</string>
+    <string name="support_attach_bundle_reply">Alleen bij een nieuw bericht: het pakket van een antwoord kun je nog niet vooraf bekijken</string>
+    <string name="support_attach_device_logs">Logbestanden van deze telefoon</string>
+    <string name="support_attach_note">Bekijk wat je toevoegt voordat je het verstuurt. Er gaat niets mee wat je niet aanvinkt.</string>
+    <string name="support_attach_screenshot">Schermafbeelding</string>
+    <string name="support_attach_title">Toevoegen aan je bericht</string>
+    <string name="support_delete_failed">Kan #%1$s niet verwijderen</string>
+    <string name="support_delete_text">Support verwijdert zijn kopie van de berichten, bestanden en logbestanden. De vermelding in je kluis blijft.</string>
+    <string name="support_delete_title">#%1$s verwijderen?</string>
+    <string name="support_empty_line">Stel een vraag, meld een probleem of voeg logbestanden toe. Antwoorden verschijnen hier.</string>
+    <string name="support_exposed">Kan zichtbaar worden</string>
+    <string name="support_first_title">Voor je eerste bericht</string>
+    <string name="support_image_refused">Een schermafbeelding kon niet worden toegevoegd</string>
+    <string name="support_item_actions">Acties voor #%1$s</string>
+    <string name="support_keep_editing">Verder bewerken</string>
+    <string name="support_not_open">Support is nog niet geopend</string>
+    <string name="support_not_saved">Dit is niet opgeslagen</string>
+    <string name="support_notice_changed">De melding van support is gewijzigd</string>
+    <string name="support_notice_unavailable">De melding van support kan nu niet worden gelezen, dus er kan niets worden verzonden.</string>
+    <string name="support_notice_version">%1$s, versie %2$s</string>
+    <string name="support_notify_channel">Antwoorden van support</string>
+    <string name="support_notify_reply">URnetwork-support heeft geantwoord op #%1$s</string>
+    <string name="support_notify_update">URnetwork-support heeft #%1$s bijgewerkt</string>
+    <string name="support_outbox_message">Een bericht op dit apparaat</string>
+    <string name="support_preview">Voorbeeld</string>
+    <string name="support_private">Privé</string>
+    <string name="support_read_more">Meer lezen</string>
+    <string name="support_refused">Je bericht is niet verzonden</string>
+    <string name="support_refused_hidden">Je bericht bevat verborgen tekens. Typ het opnieuw zonder die tekens.</string>
+    <string name="support_refused_long">Je bericht is te lang. Maak het korter.</string>
+    <string name="support_refused_not_found">Dat item staat niet meer in je gesprek.</string>
+    <string name="support_refused_off">Je netwerk heeft berichten naar support uitgeschakeld.</string>
+    <string name="support_refused_paused">Support heeft berichten van je netwerk gepauzeerd.</string>
+    <string name="support_refused_queue">Er wachten te veel berichten op verzending. Probeer het opnieuw als er een paar weg zijn.</string>
+    <string name="support_refused_rate">Je hebt veel berichten verstuurd. Probeer het later opnieuw.</string>
+    <string name="support_reply_on">Antwoorden op #%1$s</string>
+    <string name="support_secret_text">Je bericht lijkt een wachtwoord, sleutel of code te bevatten. Support kan alles lezen wat je verstuurt.</string>
+    <string name="support_secret_title">Dit bevat misschien een geheim</string>
+    <string name="support_send_anyway">Toch verzenden</string>
+    <string name="support_sent_automatically">automatisch rapport</string>
+    <string name="support_sent_by_agent">verzonden door agent</string>
+    <string name="support_sent_by_agent_approved">verzonden door agent · door jou goedgekeurd</string>
+    <string name="support_status_closed">Gesloten</string>
+    <string name="support_status_fixed">Opgelost</string>
+    <string name="support_status_fixed_in">Opgelost in %1$s</string>
+    <string name="support_status_fixed_next">Opgelost, in de volgende versie</string>
+    <string name="support_status_in_progress">In behandeling</string>
+    <string name="support_status_not_planned">Niet gepland</string>
+    <string name="support_status_not_sent">Niet verzonden</string>
+    <string name="support_status_received">Ontvangen</string>
+    <string name="support_status_sending">Wordt verzonden</string>
+    <string name="support_understand">Ik begrijp het</string>
+    <string name="support_unreached">Support is niet bereikbaar. Wat je nu verstuurt, wacht op dit apparaat.</string>
+    <string name="support_unreadable">Het antwoord was niet leesbaar. Bekijk het gesprek voordat je opnieuw verzendt.</string>
+    <string name="support_urnetwork">URnetwork-support</string>
     <string name="support_us">Steun ons bij het bouwen van een nieuw soort netwerk dat geeft in plaats van neemt.</string>
+    <string name="support_write">Schrijf naar support</string>
     <string name="supporter">Pro</string>
     <string name="switch_account">Account wisselen</string>
     <string name="switch_account_details">Wil je de verbinding met %1$s verbreken en van account wisselen?</string>
@@ -1733,6 +1792,7 @@
     <string name="vless_user_id">Gebruikers-ID (UUID)</string>
     <string name="vpn_notification_protected">Beschermd · %1$s</string>
     <string name="wait_for_refresh">Wachten op vernieuwing</string>
+    <string name="waiting_for_approval">Wachten op goedkeuring</string>
     <string name="wallet">Wallet</string>
     <string name="wallet_blocked">Deze wallet kan niet met URnetwork worden gebruikt.</string>
     <string name="wallet_connected_to_protocol">Verbonden met het UR-protocol. Claims komen hier terecht. Alpha bouwt zich op vanaf de epoch na het koppelen.</string>
@@ -1913,6 +1973,30 @@
     <plurals name="split_rule_count">
         <item quantity="one">%1$d splitsregel</item>
         <item quantity="other">%1$d splitsregels</item>
+    </plurals>
+    <plurals name="support_attach_add">
+        <item quantity="one">%1$d item toevoegen</item>
+        <item quantity="other">%1$d items toevoegen</item>
+    </plurals>
+    <plurals name="support_bundle_events">
+        <item quantity="one">%1$d gebeurtenis</item>
+        <item quantity="other">%1$d gebeurtenissen</item>
+    </plurals>
+    <plurals name="support_bundle_omitted">
+        <item quantity="one">%1$d oudere gebeurtenis weggelaten</item>
+        <item quantity="other">%1$d oudere gebeurtenissen weggelaten</item>
+    </plurals>
+    <plurals name="support_image_limit">
+        <item quantity="one">Hoogstens %1$d schermafbeelding per bericht</item>
+        <item quantity="other">Hoogstens %1$d schermafbeeldingen per bericht</item>
+    </plurals>
+    <plurals name="support_screenshots">
+        <item quantity="one">%1$d schermafbeelding</item>
+        <item quantity="other">%1$d schermafbeeldingen</item>
+    </plurals>
+    <plurals name="support_unread">
+        <item quantity="one">%1$d ongelezen antwoord van support</item>
+        <item quantity="other">%1$d ongelezen antwoorden van support</item>
     </plurals>
     <plurals name="total_referral_count">
         <item quantity="one">Totaal aantal verwijzingen: %1$d</item>

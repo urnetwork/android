@@ -273,7 +273,6 @@
     <string name="coming_connected_apps_line">Tovuti ulizoingia kwa kutumia URnetwork, pamoja na njia ya kubatilisha kila moja.</string>
     <string name="coming_soon">Inakuja hivi karibuni</string>
     <string name="coming_storage_line">Mahali data ya mtandao wako inapohifadhiwa, na jinsi ya kuihamisha.</string>
-    <string name="coming_support_line">Andikia timu ya usaidizi ya URnetwork, ambatisha kumbukumbu zako, na usome majibu yao hapa.</string>
     <string name="coming_team_line">Ongeza watu na vifaa kwenye timu yako, wape majukumu, na utumie kikoa chako na njia yako mwenyewe ya kuingia.</string>
     <string name="commitment_issues">Masuala ya kujitolea?</string>
     <string name="community_edition">Toleo la jamii</string>
@@ -1585,7 +1584,67 @@
     <string name="suggested_remote_dns_servers">Seva za DNS za mbali zinazopendekezwa</string>
     <string name="suggested_remote_dns_servers_description">Mapendekezo ya nchi uliyounganishwa nayo yana alama ya rangi yake. Ukiwasha mojawapo, huongezwa kwenye seva za DNS za mbali.</string>
     <string name="support">Usaidizi</string>
+    <string name="support_agents">Mawakala wako</string>
+    <string name="support_agents_logs">Wanaweza kuambatisha kifurushi cha usaidizi</string>
+    <string name="support_agents_write">Wanaweza kuandikia usaidizi</string>
+    <string name="support_attach_bundle">Kifurushi cha usaidizi</string>
+    <string name="support_attach_bundle_line">Programu ilichofanya hivi karibuni: misimbo, idadi na nyakati, kamwe si maudhui</string>
+    <string name="support_attach_bundle_reply">Kwa ujumbe mpya tu: kifurushi cha jibu bado hakiwezi kuonekana kwanza</string>
+    <string name="support_attach_device_logs">Kumbukumbu za simu hii</string>
+    <string name="support_attach_note">Angalia unachoongeza kabla ya kutuma. Hakuna kinachoambatishwa usipokichagua.</string>
+    <string name="support_attach_screenshot">Picha ya skrini</string>
+    <string name="support_attach_title">Ongeza kwenye ujumbe wako</string>
+    <string name="support_delete_failed">Imeshindwa kufuta #%1$s</string>
+    <string name="support_delete_text">Usaidizi unafuta nakala yake ya ujumbe, faili na kumbukumbu. Rekodi iliyo kwenye hazina yako inabaki.</string>
+    <string name="support_delete_title">Ungependa kufuta #%1$s?</string>
+    <string name="support_empty_line">Uliza chochote, ripoti tatizo au ambatisha kumbukumbu. Majibu yanaonekana hapa.</string>
+    <string name="support_exposed">Kinachoweza kufichuka</string>
+    <string name="support_first_title">Kabla ya ujumbe wako wa kwanza</string>
+    <string name="support_image_refused">Picha ya skrini haikuambatishwa</string>
+    <string name="support_item_actions">Vitendo vya #%1$s</string>
+    <string name="support_keep_editing">Endelea kuhariri</string>
+    <string name="support_not_open">Usaidizi bado haujafunguliwa</string>
+    <string name="support_not_saved">Haikuhifadhiwa</string>
+    <string name="support_notice_changed">Taarifa ya usaidizi imebadilika</string>
+    <string name="support_notice_unavailable">Taarifa ya usaidizi haiwezi kusomwa kwa sasa, kwa hiyo hakuna kinachoweza kutumwa.</string>
+    <string name="support_notice_version">%1$s, toleo %2$s</string>
+    <string name="support_notify_channel">Majibu ya usaidizi</string>
+    <string name="support_notify_reply">Usaidizi wa URnetwork umejibu #%1$s</string>
+    <string name="support_notify_update">Usaidizi wa URnetwork umesasisha #%1$s</string>
+    <string name="support_outbox_message">Ujumbe kwenye kifaa hiki</string>
+    <string name="support_preview">Onyesho la kukagua</string>
+    <string name="support_private">Faragha</string>
+    <string name="support_read_more">Soma zaidi</string>
+    <string name="support_refused">Ujumbe wako haukutumwa</string>
+    <string name="support_refused_hidden">Ujumbe wako una herufi zilizofichwa. Uandike tena bila hizo.</string>
+    <string name="support_refused_long">Ujumbe wako ni mrefu mno. Ufupishe.</string>
+    <string name="support_refused_not_found">Kipengee hicho hakipo tena kwenye mazungumzo yako.</string>
+    <string name="support_refused_off">Mtandao wako umezima ujumbe kwa usaidizi.</string>
+    <string name="support_refused_paused">Usaidizi umesitisha ujumbe kutoka mtandao wako.</string>
+    <string name="support_refused_queue">Ujumbe mwingi mno unasubiri kutumwa. Jaribu tena baadhi ukishatumwa.</string>
+    <string name="support_refused_rate">Umetuma ujumbe mwingi. Jaribu tena baadaye.</string>
+    <string name="support_reply_on">Jibu #%1$s</string>
+    <string name="support_secret_text">Ujumbe wako unaonekana kuwa na nenosiri, ufunguo au msimbo. Usaidizi unaweza kusoma kila unachotuma.</string>
+    <string name="support_secret_title">Hii inaweza kuwa na siri</string>
+    <string name="support_send_anyway">Tuma hata hivyo</string>
+    <string name="support_sent_automatically">ripoti ya kiotomatiki</string>
+    <string name="support_sent_by_agent">imetumwa na wakala</string>
+    <string name="support_sent_by_agent_approved">imetumwa na wakala · umeidhinisha</string>
+    <string name="support_status_closed">Imefungwa</string>
+    <string name="support_status_fixed">Imerekebishwa</string>
+    <string name="support_status_fixed_in">Imerekebishwa katika %1$s</string>
+    <string name="support_status_fixed_next">Imerekebishwa, katika toleo lijalo</string>
+    <string name="support_status_in_progress">Inashughulikiwa</string>
+    <string name="support_status_not_planned">Haijapangwa</string>
+    <string name="support_status_not_sent">Haikutumwa</string>
+    <string name="support_status_received">Imepokelewa</string>
+    <string name="support_status_sending">Inatumwa</string>
+    <string name="support_understand">Naelewa</string>
+    <string name="support_unreached">Usaidizi haukufikiwa. Unachotuma sasa kinasubiri kwenye kifaa hiki.</string>
+    <string name="support_unreadable">Jibu halikusomeka. Angalia mazungumzo kabla ya kutuma tena.</string>
+    <string name="support_urnetwork">Usaidizi wa URnetwork</string>
     <string name="support_us">Tuunge mkono katika kujenga aina mpya ya mtandao ambayo hutoa badala ya kuchukua.</string>
+    <string name="support_write">Andikia usaidizi</string>
     <string name="supporter">Pro</string>
     <string name="switch_account">Badilisha Akaunti</string>
     <string name="switch_account_details">Je, unataka kukata muunganisho kutoka %1$s na kubadilisha akaunti?</string>
@@ -1733,6 +1792,7 @@
     <string name="vless_user_id">Kitambulisho cha mtumiaji (UUID)</string>
     <string name="vpn_notification_protected">Imelindwa · %1$s</string>
     <string name="wait_for_refresh">Subiri usasishaji</string>
+    <string name="waiting_for_approval">Inasubiri idhini</string>
     <string name="wallet">Pochi</string>
     <string name="wallet_blocked">Pochi hii haiwezi kutumika na URnetwork.</string>
     <string name="wallet_connected_to_protocol">Imeunganishwa na itifaki ya UR. Madai huingia hapa. Alpha hulimbikizwa kuanzia kipindi kinachofuata baada ya kuunganisha.</string>
@@ -1913,6 +1973,30 @@
     <plurals name="split_rule_count">
         <item quantity="one">%1$d sheria ya mgawanyo</item>
         <item quantity="other">%1$d sheria za mgawanyo</item>
+    </plurals>
+    <plurals name="support_attach_add">
+        <item quantity="one">Ongeza kipengee %1$d</item>
+        <item quantity="other">Ongeza vipengee %1$d</item>
+    </plurals>
+    <plurals name="support_bundle_events">
+        <item quantity="one">Tukio %1$d</item>
+        <item quantity="other">Matukio %1$d</item>
+    </plurals>
+    <plurals name="support_bundle_omitted">
+        <item quantity="one">Tukio %1$d la zamani limeachwa</item>
+        <item quantity="other">Matukio %1$d ya zamani yameachwa</item>
+    </plurals>
+    <plurals name="support_image_limit">
+        <item quantity="one">Picha %1$d ya skrini kwa kila ujumbe, si zaidi</item>
+        <item quantity="other">Picha %1$d za skrini kwa kila ujumbe, si zaidi</item>
+    </plurals>
+    <plurals name="support_screenshots">
+        <item quantity="one">Picha %1$d ya skrini</item>
+        <item quantity="other">Picha %1$d za skrini</item>
+    </plurals>
+    <plurals name="support_unread">
+        <item quantity="one">Jibu %1$d la usaidizi ambalo halijasomwa</item>
+        <item quantity="other">Majibu %1$d ya usaidizi ambayo hayajasomwa</item>
     </plurals>
     <plurals name="total_referral_count">
         <item quantity="one">Jumla ya rufaa: %1$d</item>

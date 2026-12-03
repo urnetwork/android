@@ -273,7 +273,6 @@
     <string name="coming_connected_apps_line">वे साइटें जिनमें आपने URnetwork से साइन इन किया, और हर एक की पहुँच रद्द करने का तरीका।</string>
     <string name="coming_soon">जल्द आ रहा है</string>
     <string name="coming_storage_line">आपके नेटवर्क का डेटा कहाँ रहता है, और उसे कैसे ले जाएँ।</string>
-    <string name="coming_support_line">URnetwork सहायता टीम को लिखें, अपने लॉग्स जोड़ें, और उनके जवाब यहीं पढ़ें।</string>
     <string name="coming_team_line">अपनी टीम में लोग और डिवाइस जोड़ें, उन्हें भूमिकाएँ दें, और अपना डोमेन और साइन-इन इस्तेमाल करें।</string>
     <string name="commitment_issues">प्रतिबद्धता संबंधी समस्याएं?</string>
     <string name="community_edition">कम्युनिटी एडिशन</string>
@@ -1585,7 +1584,67 @@
     <string name="suggested_remote_dns_servers">सुझाए गए रिमोट DNS सर्वर</string>
     <string name="suggested_remote_dns_servers_description">जिस देश से आप कनेक्ट हैं, उसके सुझाव उसी के रंग से चिह्नित होते हैं। किसी को चालू करने पर वह रिमोट DNS सर्वर में जुड़ जाता है।</string>
     <string name="support">सहायता</string>
+    <string name="support_agents">आपके एजेंट</string>
+    <string name="support_agents_logs">सहायता बंडल जोड़ सकते हैं</string>
+    <string name="support_agents_write">सहायता को लिख सकते हैं</string>
+    <string name="support_attach_bundle">सहायता बंडल</string>
+    <string name="support_attach_bundle_line">हाल ही में ऐप ने क्या किया: कोड, गिनती और समय, सामग्री कभी नहीं</string>
+    <string name="support_attach_bundle_reply">सिर्फ़ नए संदेश के साथ: जवाब के बंडल की झलक अभी नहीं देखी जा सकती</string>
+    <string name="support_attach_device_logs">इस फ़ोन के लॉग्स</string>
+    <string name="support_attach_note">भेजने से पहले देख लें कि आप क्या जोड़ रहे हैं। बिना चुने कुछ भी नहीं जुड़ता।</string>
+    <string name="support_attach_screenshot">स्क्रीनशॉट</string>
+    <string name="support_attach_title">अपने संदेश में जोड़ें</string>
+    <string name="support_delete_failed">#%1$s को हटाया नहीं जा सका</string>
+    <string name="support_delete_text">सहायता संदेशों, फ़ाइलों और लॉग्स की अपनी कॉपी हटा देती है। आपकी तिजोरी का रिकॉर्ड बना रहता है।</string>
+    <string name="support_delete_title">#%1$s हटाएँ?</string>
+    <string name="support_empty_line">कुछ भी पूछें, समस्या बताएँ या लॉग्स जोड़ें। जवाब यहीं दिखेंगे।</string>
+    <string name="support_exposed">उजागर हो सकता है</string>
+    <string name="support_first_title">आपके पहले संदेश से पहले</string>
+    <string name="support_image_refused">एक स्क्रीनशॉट नहीं जोड़ा जा सका</string>
+    <string name="support_item_actions">#%1$s के लिए कार्रवाइयाँ</string>
+    <string name="support_keep_editing">संपादन जारी रखें</string>
+    <string name="support_not_open">सहायता अभी शुरू नहीं हुई है</string>
+    <string name="support_not_saved">यह सहेजा नहीं गया</string>
+    <string name="support_notice_changed">सहायता की सूचना बदल गई है</string>
+    <string name="support_notice_unavailable">सहायता की सूचना अभी पढ़ी नहीं जा सकती, इसलिए कुछ भी भेजा नहीं जा सकता।</string>
+    <string name="support_notice_version">%1$s, संस्करण %2$s</string>
+    <string name="support_notify_channel">सहायता के जवाब</string>
+    <string name="support_notify_reply">URnetwork सहायता ने #%1$s पर जवाब दिया</string>
+    <string name="support_notify_update">URnetwork सहायता ने #%1$s को अपडेट किया</string>
+    <string name="support_outbox_message">इस डिवाइस पर एक संदेश</string>
+    <string name="support_preview">झलक</string>
+    <string name="support_private">निजी</string>
+    <string name="support_read_more">और पढ़ें</string>
+    <string name="support_refused">आपका संदेश नहीं भेजा गया</string>
+    <string name="support_refused_hidden">आपके संदेश में छिपे हुए अक्षर हैं। उनके बिना दोबारा लिखें।</string>
+    <string name="support_refused_long">आपका संदेश बहुत लंबा है। इसे छोटा करें।</string>
+    <string name="support_refused_not_found">वह आइटम अब आपकी बातचीत में नहीं है।</string>
+    <string name="support_refused_off">आपके नेटवर्क ने सहायता को संदेश बंद कर दिए हैं।</string>
+    <string name="support_refused_paused">सहायता ने आपके नेटवर्क के संदेश रोक दिए हैं।</string>
+    <string name="support_refused_queue">बहुत सारे संदेश भेजे जाने की प्रतीक्षा में हैं। कुछ के चले जाने पर फिर कोशिश करें।</string>
+    <string name="support_refused_rate">आप बहुत सारे संदेश भेज चुके हैं। बाद में फिर कोशिश करें।</string>
+    <string name="support_reply_on">#%1$s पर जवाब दें</string>
+    <string name="support_secret_text">लगता है आपके संदेश में पासवर्ड, कुंजी या कोड है। आप जो भी भेजते हैं, सहायता उसे पढ़ सकती है।</string>
+    <string name="support_secret_title">इसमें कोई गोपनीय जानकारी हो सकती है</string>
+    <string name="support_send_anyway">फिर भी भेजें</string>
+    <string name="support_sent_automatically">स्वचालित रिपोर्ट</string>
+    <string name="support_sent_by_agent">एजेंट ने भेजा</string>
+    <string name="support_sent_by_agent_approved">एजेंट ने भेजा · आपने मंज़ूरी दी</string>
+    <string name="support_status_closed">बंद</string>
+    <string name="support_status_fixed">ठीक किया गया</string>
+    <string name="support_status_fixed_in">%1$s में ठीक किया गया</string>
+    <string name="support_status_fixed_next">ठीक किया गया, अगले संस्करण में</string>
+    <string name="support_status_in_progress">काम जारी है</string>
+    <string name="support_status_not_planned">योजना में नहीं</string>
+    <string name="support_status_not_sent">नहीं भेजा गया</string>
+    <string name="support_status_received">प्राप्त हुआ</string>
+    <string name="support_status_sending">भेजा जा रहा है</string>
+    <string name="support_understand">मैं समझता/समझती हूँ</string>
+    <string name="support_unreached">सहायता तक पहुँचा नहीं जा सका। अभी भेजा गया संदेश इस डिवाइस पर रुका रहेगा।</string>
+    <string name="support_unreadable">जवाब पढ़ा नहीं जा सका। दोबारा भेजने से पहले बातचीत देख लें।</string>
+    <string name="support_urnetwork">URnetwork सहायता</string>
     <string name="support_us">एक नए प्रकार के नेटवर्क के निर्माण में हमारा समर्थन करें जो लेने के बजाय देता है।</string>
+    <string name="support_write">सहायता को लिखें</string>
     <string name="supporter">Pro</string>
     <string name="switch_account">खाता बदलें</string>
     <string name="switch_account_details">क्या आप %1$s से डिस्कनेक्ट करना और खाते बदलना चाहते हैं?</string>
@@ -1733,6 +1792,7 @@
     <string name="vless_user_id">यूज़र आईडी (UUID)</string>
     <string name="vpn_notification_protected">सुरक्षित · %1$s</string>
     <string name="wait_for_refresh">रीफ़्रेश की प्रतीक्षा करें</string>
+    <string name="waiting_for_approval">अनुमोदन की प्रतीक्षा है</string>
     <string name="wallet">वॉलेट</string>
     <string name="wallet_blocked">इस वॉलेट का इस्तेमाल URnetwork के साथ नहीं किया जा सकता।</string>
     <string name="wallet_connected_to_protocol">UR प्रोटोकॉल से कनेक्टेड। दावे यहीं आते हैं। Alpha कनेक्ट करने के बाद वाले एपोक से जमा होता है।</string>
@@ -1913,6 +1973,30 @@
     <plurals name="split_rule_count">
         <item quantity="one">%1$d स्प्लिट नियम</item>
         <item quantity="other">%1$d स्प्लिट नियम</item>
+    </plurals>
+    <plurals name="support_attach_add">
+        <item quantity="one">%1$d आइटम जोड़ें</item>
+        <item quantity="other">%1$d आइटम जोड़ें</item>
+    </plurals>
+    <plurals name="support_bundle_events">
+        <item quantity="one">%1$d घटना</item>
+        <item quantity="other">%1$d घटनाएँ</item>
+    </plurals>
+    <plurals name="support_bundle_omitted">
+        <item quantity="one">%1$d पुरानी घटना छोड़ी गई</item>
+        <item quantity="other">%1$d पुरानी घटनाएँ छोड़ी गईं</item>
+    </plurals>
+    <plurals name="support_image_limit">
+        <item quantity="one">एक संदेश में ज़्यादा से ज़्यादा %1$d स्क्रीनशॉट</item>
+        <item quantity="other">एक संदेश में ज़्यादा से ज़्यादा %1$d स्क्रीनशॉट</item>
+    </plurals>
+    <plurals name="support_screenshots">
+        <item quantity="one">%1$d स्क्रीनशॉट</item>
+        <item quantity="other">%1$d स्क्रीनशॉट</item>
+    </plurals>
+    <plurals name="support_unread">
+        <item quantity="one">सहायता का %1$d अपठित जवाब</item>
+        <item quantity="other">सहायता के %1$d अपठित जवाब</item>
     </plurals>
     <plurals name="total_referral_count">
         <item quantity="one">कुल रेफ़रल: %1$d</item>

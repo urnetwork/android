@@ -6,11 +6,12 @@ import com.bringyour.network.sidecar.SidecarHostState
 
 /**
  * The parts of the five-tab shell that the sdk does not serve the app yet,
- * each with its name and one line on what it will do. The three tab roots
- * (Burner's B1, Bot's T1, Support's S1) and the five Account rows that open
- * Account › Compute balance (T7), Team (TM1), Bridge (BR1), Connected apps
- * (A5) and Storage (ST3) draw an area's coming state until the area's own
- * track builds its screens over the sdk (.stack/plan/ANDROID-UI.md section 6).
+ * each with its name and one line on what it will do. Two tab roots (Burner's
+ * B1, Bot's T1) and the five Account rows that open Account › Compute balance
+ * (T7), Team (TM1), Bridge (BR1), Connected apps (A5) and Storage (ST3) draw
+ * an area's coming state until the area's own track builds its screens over
+ * the sdk (.stack/plan/ANDROID-UI.md section 6), and then leave this list, as
+ * Support has (ui/support).
  */
 enum class SidecarArea(
     @StringRes val nameId: Int,
@@ -18,7 +19,6 @@ enum class SidecarArea(
 ) {
     BURNER(R.string.tab_burner, R.string.coming_burner_line),
     BOT(R.string.tab_bot, R.string.coming_bot_line),
-    SUPPORT(R.string.support, R.string.coming_support_line),
     COMPUTE_BALANCE(R.string.account_compute_balance, R.string.coming_compute_balance_line),
     TEAM(R.string.account_team, R.string.coming_team_line),
     BRIDGE(R.string.account_bridge, R.string.coming_bridge_line),

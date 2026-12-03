@@ -273,7 +273,6 @@
     <string name="coming_connected_apps_line">URnetwork でサインインしたサイトと、それぞれのアクセスを取り消す方法。</string>
     <string name="coming_soon">近日公開</string>
     <string name="coming_storage_line">ネットワークのデータの保存場所と、その移し方。</string>
-    <string name="coming_support_line">URnetwork サポートチームにメッセージを書き、ログを添付して、返信をここで読めます。</string>
     <string name="coming_team_line">チームに人やデバイスを追加し、ロールを割り当て、独自のドメインとサインインを使えます。</string>
     <string name="commitment_issues">やることを決めかねていますか？</string>
     <string name="community_edition">コミュニティ版</string>
@@ -1585,7 +1584,67 @@
     <string name="suggested_remote_dns_servers">推奨リモートDNSサーバー</string>
     <string name="suggested_remote_dns_servers_description">接続中の国の候補にはその国の色が付いています。オンにするとリモートDNSサーバーに追加されます。</string>
     <string name="support">サポート</string>
+    <string name="support_agents">あなたのエージェント</string>
+    <string name="support_agents_logs">サポート用データを添付できる</string>
+    <string name="support_agents_write">サポートに書き込める</string>
+    <string name="support_attach_bundle">サポート用データ</string>
+    <string name="support_attach_bundle_line">最近のアプリの動作：コード、回数、時刻のみで、内容は含みません</string>
+    <string name="support_attach_bundle_reply">新しいメッセージにのみ付けられます。返信のデータはまだプレビューできません</string>
+    <string name="support_attach_device_logs">この端末のログ</string>
+    <string name="support_attach_note">送信前に追加する内容を確認してください。チェックしたもの以外は添付されません。</string>
+    <string name="support_attach_screenshot">スクリーンショット</string>
+    <string name="support_attach_title">メッセージに追加</string>
+    <string name="support_delete_failed">#%1$s を削除できませんでした</string>
+    <string name="support_delete_text">サポート側のメッセージ、ファイル、ログのコピーが削除されます。あなたの保管庫の記録は残ります。</string>
+    <string name="support_delete_title">#%1$s を削除しますか？</string>
+    <string name="support_empty_line">質問、問題の報告、ログの添付ができます。返信はここに表示されます。</string>
+    <string name="support_exposed">知られる可能性があるもの</string>
+    <string name="support_first_title">最初のメッセージの前に</string>
+    <string name="support_image_refused">スクリーンショットを添付できませんでした</string>
+    <string name="support_item_actions">#%1$s の操作</string>
+    <string name="support_keep_editing">編集に戻る</string>
+    <string name="support_not_open">サポートはまだ利用できません</string>
+    <string name="support_not_saved">保存されませんでした</string>
+    <string name="support_notice_changed">サポートのお知らせが変わりました</string>
+    <string name="support_notice_unavailable">サポートのお知らせを現在読み込めないため、送信できません。</string>
+    <string name="support_notice_version">%1$s、バージョン %2$s</string>
+    <string name="support_notify_channel">サポートからの返信</string>
+    <string name="support_notify_reply">URnetwork サポートが #%1$s に返信しました</string>
+    <string name="support_notify_update">URnetwork サポートが #%1$s を更新しました</string>
+    <string name="support_outbox_message">このデバイス上のメッセージ</string>
+    <string name="support_preview">プレビュー</string>
+    <string name="support_private">非公開のもの</string>
+    <string name="support_read_more">続きを読む</string>
+    <string name="support_refused">メッセージは送信されませんでした</string>
+    <string name="support_refused_hidden">メッセージに見えない文字が含まれています。取り除いて入力し直してください。</string>
+    <string name="support_refused_long">メッセージが長すぎます。短くしてください。</string>
+    <string name="support_refused_not_found">その項目は会話にもうありません。</string>
+    <string name="support_refused_off">あなたのネットワークではサポートへのメッセージがオフになっています。</string>
+    <string name="support_refused_paused">サポートがあなたのネットワークからのメッセージを一時停止しています。</string>
+    <string name="support_refused_queue">送信待ちのメッセージが多すぎます。いくつか送信されてからもう一度お試しください。</string>
+    <string name="support_refused_rate">送信したメッセージが多すぎます。しばらくしてからもう一度お試しください。</string>
+    <string name="support_reply_on">#%1$s に返信</string>
+    <string name="support_secret_text">メッセージにパスワード、鍵、コードが含まれているようです。サポートは送られた内容をすべて読めます。</string>
+    <string name="support_secret_title">秘密の情報が含まれている可能性があります</string>
+    <string name="support_send_anyway">このまま送信</string>
+    <string name="support_sent_automatically">自動レポート</string>
+    <string name="support_sent_by_agent">エージェントが送信</string>
+    <string name="support_sent_by_agent_approved">エージェントが送信・あなたが承認</string>
+    <string name="support_status_closed">完了</string>
+    <string name="support_status_fixed">修正済み</string>
+    <string name="support_status_fixed_in">%1$s で修正済み</string>
+    <string name="support_status_fixed_next">修正済み、次のバージョンで提供</string>
+    <string name="support_status_in_progress">対応中</string>
+    <string name="support_status_not_planned">予定なし</string>
+    <string name="support_status_not_sent">未送信</string>
+    <string name="support_status_received">受付済み</string>
+    <string name="support_status_sending">送信中</string>
+    <string name="support_understand">理解しました</string>
+    <string name="support_unreached">サポートに接続できませんでした。いま送るメッセージはこのデバイスで待機します。</string>
+    <string name="support_unreadable">応答を読み取れませんでした。もう一度送る前に会話を確認してください。</string>
+    <string name="support_urnetwork">URnetwork サポート</string>
     <string name="support_us">奪うのではなく与える新しい種類のネットワークの構築を支援してください。</string>
+    <string name="support_write">サポートに書く</string>
     <string name="supporter">Pro</string>
     <string name="switch_account">アカウントを切り替える</string>
     <string name="switch_account_details">%1$s から切断してアカウントを切り替えますか？</string>
@@ -1733,6 +1792,7 @@
     <string name="vless_user_id">ユーザー ID（UUID）</string>
     <string name="vpn_notification_protected">保護中 · %1$s</string>
     <string name="wait_for_refresh">更新を待つ</string>
+    <string name="waiting_for_approval">承認待ち</string>
     <string name="wallet">ウォレット</string>
     <string name="wallet_blocked">このウォレットは URnetwork では使用できません。</string>
     <string name="wallet_connected_to_protocol">UR プロトコルに接続済みです。受け取りはここに届きます。Alpha は接続後の次のエポックから貯まります。</string>
@@ -1882,6 +1942,24 @@
     </plurals>
     <plurals name="split_rule_count">
         <item quantity="other">%1$d件の分割ルール</item>
+    </plurals>
+    <plurals name="support_attach_add">
+        <item quantity="other">%1$d 件を追加</item>
+    </plurals>
+    <plurals name="support_bundle_events">
+        <item quantity="other">イベント %1$d 件</item>
+    </plurals>
+    <plurals name="support_bundle_omitted">
+        <item quantity="other">古いイベント %1$d 件は省かれました</item>
+    </plurals>
+    <plurals name="support_image_limit">
+        <item quantity="other">1件のメッセージに付けられるスクリーンショットは %1$d 枚までです</item>
+    </plurals>
+    <plurals name="support_screenshots">
+        <item quantity="other">スクリーンショット %1$d 枚</item>
+    </plurals>
+    <plurals name="support_unread">
+        <item quantity="other">サポートからの未読の返信 %1$d 件</item>
     </plurals>
     <plurals name="total_referral_count">
         <item quantity="other">紹介合計: %1$d</item>

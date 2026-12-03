@@ -276,7 +276,6 @@
     <string name="coming_connected_apps_line">The sites you signed in to with URnetwork, with a way to revoke each one.</string>
     <string name="coming_soon">Coming soon</string>
     <string name="coming_storage_line">Where your network\'s data lives, and how to move it.</string>
-    <string name="coming_support_line">Write to the URnetwork support team, attach your logs, and read their replies here.</string>
     <string name="coming_team_line">Add people and devices to your team, give them roles, and use your own domain and sign-in.</string>
     <string name="commitment_issues">Commitment issues?</string>
     <string name="community_edition">Community Edition</string>
@@ -1604,7 +1603,67 @@
     <string name="suggested_remote_dns_servers">Suggested remote DNS servers</string>
     <string name="suggested_remote_dns_servers_description">Suggestions for the connected country are marked with its color. Turning one on adds it to the remote DNS servers.</string>
     <string name="support">Support</string>
+    <string name="support_agents">Your agents</string>
+    <string name="support_agents_logs">Can attach the support bundle</string>
+    <string name="support_agents_write">Can write to support</string>
+    <string name="support_attach_bundle">Support bundle</string>
+    <string name="support_attach_bundle_line">What the app did lately: codes, counts and times, never content</string>
+    <string name="support_attach_bundle_reply">Goes only with a new message: a reply’s bundle can’t be previewed yet</string>
+    <string name="support_attach_device_logs">This phone’s logs</string>
+    <string name="support_attach_note">Preview what you add before you send it. Nothing is attached unless you check it.</string>
+    <string name="support_attach_screenshot">Screenshot</string>
+    <string name="support_attach_title">Add to your message</string>
+    <string name="support_delete_failed">Couldn’t delete #%1$s</string>
+    <string name="support_delete_text">Support deletes its copy of the messages, files and logs. The record in your vault stays.</string>
+    <string name="support_delete_title">Delete #%1$s?</string>
+    <string name="support_empty_line">Ask anything, report a problem or attach logs. Replies show up here.</string>
+    <string name="support_exposed">Could be exposed</string>
+    <string name="support_first_title">Before your first message</string>
+    <string name="support_image_refused">A screenshot couldn’t be attached</string>
+    <string name="support_item_actions">Actions for #%1$s</string>
+    <string name="support_keep_editing">Keep editing</string>
+    <string name="support_not_open">Support isn’t open yet</string>
+    <string name="support_not_saved">That wasn’t saved</string>
+    <string name="support_notice_changed">Support’s notice has changed</string>
+    <string name="support_notice_unavailable">Support’s notice can’t be read right now, so nothing can be sent.</string>
+    <string name="support_notice_version">%1$s, version %2$s</string>
+    <string name="support_notify_channel">Support replies</string>
+    <string name="support_notify_reply">URnetwork support replied on #%1$s</string>
+    <string name="support_notify_update">URnetwork support updated #%1$s</string>
+    <string name="support_outbox_message">A message on this device</string>
+    <string name="support_preview">Preview</string>
+    <string name="support_private">Private</string>
+    <string name="support_read_more">Read more</string>
+    <string name="support_refused">Your message wasn’t sent</string>
+    <string name="support_refused_hidden">Your message holds hidden characters. Type it again without them.</string>
+    <string name="support_refused_long">Your message is too long. Make it shorter.</string>
+    <string name="support_refused_not_found">That item is no longer in your conversation.</string>
+    <string name="support_refused_off">Your network has turned off messages to support.</string>
+    <string name="support_refused_paused">Support has paused messages from your network.</string>
+    <string name="support_refused_queue">Too many messages are waiting to be sent. Try again once some have gone.</string>
+    <string name="support_refused_rate">You’ve sent a lot of messages. Try again later.</string>
+    <string name="support_reply_on">Reply on #%1$s</string>
+    <string name="support_secret_text">Your message looks like it holds a password, key or code. Support can read everything you send.</string>
+    <string name="support_secret_title">This may hold a secret</string>
+    <string name="support_send_anyway">Send anyway</string>
+    <string name="support_sent_automatically">automatic report</string>
+    <string name="support_sent_by_agent">sent by agent</string>
+    <string name="support_sent_by_agent_approved">sent by agent · approved by you</string>
+    <string name="support_status_closed">Closed</string>
+    <string name="support_status_fixed">Fixed</string>
+    <string name="support_status_fixed_in">Fixed in %1$s</string>
+    <string name="support_status_fixed_next">Fixed, in the next version</string>
+    <string name="support_status_in_progress">In progress</string>
+    <string name="support_status_not_planned">Not planned</string>
+    <string name="support_status_not_sent">Not sent</string>
+    <string name="support_status_received">Received</string>
+    <string name="support_status_sending">Sending</string>
+    <string name="support_understand">I understand</string>
+    <string name="support_unreached">Couldn’t reach support. What you send now waits on this device.</string>
+    <string name="support_unreadable">The answer couldn’t be read. Check the conversation before you send again.</string>
+    <string name="support_urnetwork">URnetwork support</string>
     <string name="support_us">Support us in building a new kind of network that gives instead of takes.</string>
+    <string name="support_write">Write to support</string>
     <string name="supporter">Pro</string>
     <string name="switch_account">Switch Account</string>
     <string name="switch_account_details">Do you want to disconnect from %1$s and switch accounts?</string>
@@ -1762,6 +1821,7 @@
     <string name="vless_user_id">User ID (UUID)</string>
     <string name="vpn_notification_protected">Protected · %1$s</string>
     <string name="wait_for_refresh">Wait for refresh</string>
+    <string name="waiting_for_approval">Waiting for approval</string>
     <string name="wallet">Wallet</string>
     <string name="wallet_blocked">This wallet can\'t be used with URnetwork.</string>
     <string name="wallet_connected_to_protocol">Connected to the UR protocol. Claims land here. Alpha accrues from the next epoch after connecting.</string>
@@ -1942,6 +2002,30 @@
     <plurals name="split_rule_count">
         <item quantity="one">%1$d split rule</item>
         <item quantity="other">%1$d split rules</item>
+    </plurals>
+    <plurals name="support_attach_add">
+        <item quantity="one">Add %1$d item</item>
+        <item quantity="other">Add %1$d items</item>
+    </plurals>
+    <plurals name="support_bundle_events">
+        <item quantity="one">%1$d event</item>
+        <item quantity="other">%1$d events</item>
+    </plurals>
+    <plurals name="support_bundle_omitted">
+        <item quantity="one">%1$d older event left out</item>
+        <item quantity="other">%1$d older events left out</item>
+    </plurals>
+    <plurals name="support_image_limit">
+        <item quantity="one">At most %1$d screenshot in one message</item>
+        <item quantity="other">At most %1$d screenshots in one message</item>
+    </plurals>
+    <plurals name="support_screenshots">
+        <item quantity="one">%1$d screenshot</item>
+        <item quantity="other">%1$d screenshots</item>
+    </plurals>
+    <plurals name="support_unread">
+        <item quantity="one">%1$d unread reply from support</item>
+        <item quantity="other">%1$d unread replies from support</item>
     </plurals>
     <plurals name="total_referral_count">
         <item quantity="one">Total referrals: %1$d</item>

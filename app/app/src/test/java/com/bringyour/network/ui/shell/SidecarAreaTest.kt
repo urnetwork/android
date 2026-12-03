@@ -46,7 +46,15 @@ class SidecarAreaTest {
         // the tab roots are named as their tabs are
         assertEquals(R.string.tab_burner, SidecarArea.BURNER.nameId)
         assertEquals(R.string.tab_bot, SidecarArea.BOT.nameId)
-        assertEquals(R.string.support, SidecarArea.SUPPORT.nameId)
+    }
+
+    @Test
+    fun supportIsBuiltAndNoLongerAnAreaToCome() {
+        // its tab draws the conversation, in every state of the host (ui/support)
+        assertEquals(
+            listOf("BURNER", "BOT", "COMPUTE_BALANCE", "TEAM", "BRIDGE", "CONNECTED_APPS", "STORAGE"),
+            SidecarArea.entries.map { it.name },
+        )
     }
 
     @Test

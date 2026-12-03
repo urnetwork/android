@@ -273,7 +273,6 @@
     <string name="coming_connected_apps_line">Các trang bạn đã đăng nhập bằng URnetwork, cùng cách thu hồi quyền của từng trang.</string>
     <string name="coming_soon">Sắp ra mắt</string>
     <string name="coming_storage_line">Dữ liệu mạng của bạn được lưu ở đâu, và cách di chuyển chúng.</string>
-    <string name="coming_support_line">Nhắn cho đội hỗ trợ URnetwork, đính kèm nhật ký của bạn và đọc phản hồi ngay tại đây.</string>
     <string name="coming_team_line">Thêm người và thiết bị vào nhóm, gán vai trò cho họ, và dùng tên miền cùng cách đăng nhập của riêng bạn.</string>
     <string name="commitment_issues">Còn phân vân?</string>
     <string name="community_edition">Phiên bản cộng đồng</string>
@@ -1585,7 +1584,67 @@
     <string name="suggested_remote_dns_servers">Máy chủ DNS từ xa được đề xuất</string>
     <string name="suggested_remote_dns_servers_description">Đề xuất cho quốc gia đang kết nối được đánh dấu bằng màu của quốc gia đó. Bật một đề xuất sẽ thêm nó vào máy chủ DNS từ xa.</string>
     <string name="support">Hỗ trợ</string>
+    <string name="support_agents">Các tác tử của bạn</string>
+    <string name="support_agents_logs">Có thể đính kèm gói hỗ trợ</string>
+    <string name="support_agents_write">Có thể viết cho bộ phận hỗ trợ</string>
+    <string name="support_attach_bundle">Gói hỗ trợ</string>
+    <string name="support_attach_bundle_line">Những gì ứng dụng đã làm gần đây: mã, số lượng và thời gian, không bao giờ có nội dung</string>
+    <string name="support_attach_bundle_reply">Chỉ kèm tin nhắn mới: chưa thể xem trước gói của một câu trả lời</string>
+    <string name="support_attach_device_logs">Nhật ký của điện thoại này</string>
+    <string name="support_attach_note">Xem trước những gì bạn thêm trước khi gửi. Không có gì được đính kèm nếu bạn không chọn.</string>
+    <string name="support_attach_screenshot">Ảnh chụp màn hình</string>
+    <string name="support_attach_title">Thêm vào tin nhắn của bạn</string>
+    <string name="support_delete_failed">Không thể xóa #%1$s</string>
+    <string name="support_delete_text">Bộ phận hỗ trợ xóa bản sao tin nhắn, tệp và nhật ký của họ. Bản ghi trong két của bạn vẫn còn.</string>
+    <string name="support_delete_title">Xóa #%1$s?</string>
+    <string name="support_empty_line">Hỏi bất cứ điều gì, báo lỗi hoặc đính kèm nhật ký. Phản hồi sẽ hiện ở đây.</string>
+    <string name="support_exposed">Có thể bị lộ</string>
+    <string name="support_first_title">Trước tin nhắn đầu tiên của bạn</string>
+    <string name="support_image_refused">Không thể đính kèm ảnh chụp màn hình</string>
+    <string name="support_item_actions">Thao tác cho #%1$s</string>
+    <string name="support_keep_editing">Tiếp tục chỉnh sửa</string>
+    <string name="support_not_open">Hỗ trợ chưa mở</string>
+    <string name="support_not_saved">Chưa được lưu</string>
+    <string name="support_notice_changed">Thông báo của bộ phận hỗ trợ đã thay đổi</string>
+    <string name="support_notice_unavailable">Hiện không thể đọc thông báo của bộ phận hỗ trợ nên không thể gửi gì.</string>
+    <string name="support_notice_version">%1$s, phiên bản %2$s</string>
+    <string name="support_notify_channel">Phản hồi từ bộ phận hỗ trợ</string>
+    <string name="support_notify_reply">Hỗ trợ URnetwork đã trả lời #%1$s</string>
+    <string name="support_notify_update">Hỗ trợ URnetwork đã cập nhật #%1$s</string>
+    <string name="support_outbox_message">Một tin nhắn trên thiết bị này</string>
+    <string name="support_preview">Xem trước</string>
+    <string name="support_private">Riêng tư</string>
+    <string name="support_read_more">Đọc thêm</string>
+    <string name="support_refused">Tin nhắn của bạn chưa được gửi</string>
+    <string name="support_refused_hidden">Tin nhắn chứa ký tự ẩn. Hãy gõ lại mà không có chúng.</string>
+    <string name="support_refused_long">Tin nhắn quá dài. Hãy rút ngắn lại.</string>
+    <string name="support_refused_not_found">Mục đó không còn trong cuộc trò chuyện của bạn.</string>
+    <string name="support_refused_off">Mạng của bạn đã tắt tin nhắn tới bộ phận hỗ trợ.</string>
+    <string name="support_refused_paused">Bộ phận hỗ trợ đã tạm dừng tin nhắn từ mạng của bạn.</string>
+    <string name="support_refused_queue">Có quá nhiều tin nhắn đang chờ gửi. Hãy thử lại khi một số tin đã được gửi.</string>
+    <string name="support_refused_rate">Bạn đã gửi nhiều tin nhắn. Hãy thử lại sau.</string>
+    <string name="support_reply_on">Trả lời #%1$s</string>
+    <string name="support_secret_text">Có vẻ tin nhắn của bạn chứa mật khẩu, khóa hoặc mã. Bộ phận hỗ trợ có thể đọc mọi thứ bạn gửi.</string>
+    <string name="support_secret_title">Nội dung này có thể chứa bí mật</string>
+    <string name="support_send_anyway">Vẫn gửi</string>
+    <string name="support_sent_automatically">báo cáo tự động</string>
+    <string name="support_sent_by_agent">do tác tử gửi</string>
+    <string name="support_sent_by_agent_approved">do tác tử gửi · bạn đã duyệt</string>
+    <string name="support_status_closed">Đã đóng</string>
+    <string name="support_status_fixed">Đã sửa</string>
+    <string name="support_status_fixed_in">Đã sửa trong %1$s</string>
+    <string name="support_status_fixed_next">Đã sửa, trong phiên bản tiếp theo</string>
+    <string name="support_status_in_progress">Đang xử lý</string>
+    <string name="support_status_not_planned">Không có kế hoạch</string>
+    <string name="support_status_not_sent">Chưa gửi được</string>
+    <string name="support_status_received">Đã nhận</string>
+    <string name="support_status_sending">Đang gửi</string>
+    <string name="support_understand">Tôi hiểu</string>
+    <string name="support_unreached">Không thể kết nối với bộ phận hỗ trợ. Nội dung bạn gửi lúc này sẽ chờ trên thiết bị này.</string>
+    <string name="support_unreadable">Không đọc được phản hồi. Hãy kiểm tra cuộc trò chuyện trước khi gửi lại.</string>
+    <string name="support_urnetwork">Hỗ trợ URnetwork</string>
     <string name="support_us">Hãy hỗ trợ chúng tôi xây dựng một mạng lưới mới, biết cho đi thay vì nhận lại.</string>
+    <string name="support_write">Viết cho bộ phận hỗ trợ</string>
     <string name="supporter">Pro</string>
     <string name="switch_account">Chuyển tài khoản</string>
     <string name="switch_account_details">Bạn có muốn ngắt kết nối khỏi %1$s và chuyển tài khoản?</string>
@@ -1733,6 +1792,7 @@
     <string name="vless_user_id">ID người dùng (UUID)</string>
     <string name="vpn_notification_protected">Được bảo vệ · %1$s</string>
     <string name="wait_for_refresh">Chờ làm mới</string>
+    <string name="waiting_for_approval">Đang chờ phê duyệt</string>
     <string name="wallet">Ví</string>
     <string name="wallet_blocked">Ví này không thể dùng với URnetwork.</string>
     <string name="wallet_connected_to_protocol">Đã kết nối với giao thức UR. Các khoản nhận sẽ về đây. Alpha được tích lũy từ epoch sau khi kết nối.</string>
@@ -1882,6 +1942,24 @@
     </plurals>
     <plurals name="split_rule_count">
         <item quantity="other">%1$d quy tắc phân tách</item>
+    </plurals>
+    <plurals name="support_attach_add">
+        <item quantity="other">Thêm %1$d mục</item>
+    </plurals>
+    <plurals name="support_bundle_events">
+        <item quantity="other">%1$d sự kiện</item>
+    </plurals>
+    <plurals name="support_bundle_omitted">
+        <item quantity="other">Đã bỏ qua %1$d sự kiện cũ hơn</item>
+    </plurals>
+    <plurals name="support_image_limit">
+        <item quantity="other">Tối đa %1$d ảnh chụp màn hình trong một tin nhắn</item>
+    </plurals>
+    <plurals name="support_screenshots">
+        <item quantity="other">%1$d ảnh chụp màn hình</item>
+    </plurals>
+    <plurals name="support_unread">
+        <item quantity="other">%1$d phản hồi chưa đọc từ bộ phận hỗ trợ</item>
     </plurals>
     <plurals name="total_referral_count">
         <item quantity="other">Tổng số giới thiệu: %1$d</item>

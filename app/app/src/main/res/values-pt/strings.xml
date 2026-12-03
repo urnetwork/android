@@ -273,7 +273,6 @@
     <string name="coming_connected_apps_line">Os sites em que iniciou sessão com o URnetwork, com a opção de revogar cada um.</string>
     <string name="coming_soon">Em breve</string>
     <string name="coming_storage_line">Onde ficam os dados da sua rede e como os mover.</string>
-    <string name="coming_support_line">Escreva à equipa de suporte do URnetwork, anexe os seus logs e leia aqui as respostas.</string>
     <string name="coming_team_line">Adicione pessoas e dispositivos à sua equipa, atribua funções e use o seu próprio domínio e início de sessão.</string>
     <string name="commitment_issues">Problemas de compromisso?</string>
     <string name="community_edition">Edição comunitária</string>
@@ -1585,7 +1584,67 @@
     <string name="suggested_remote_dns_servers">Servidores DNS remotos sugeridos</string>
     <string name="suggested_remote_dns_servers_description">As sugestões para o país a que está ligado são marcadas com a respetiva cor. Ao ativar uma, esta é adicionada aos servidores DNS remotos.</string>
     <string name="support">Suporte</string>
+    <string name="support_agents">Os seus agentes</string>
+    <string name="support_agents_logs">Podem anexar o pacote de suporte</string>
+    <string name="support_agents_write">Podem escrever ao suporte</string>
+    <string name="support_attach_bundle">Pacote de suporte</string>
+    <string name="support_attach_bundle_line">O que a app fez recentemente: códigos, contagens e horas, nunca conteúdo</string>
+    <string name="support_attach_bundle_reply">Só com uma mensagem nova: ainda não é possível pré-visualizar o pacote de uma resposta</string>
+    <string name="support_attach_device_logs">Logs deste telemóvel</string>
+    <string name="support_attach_note">Veja o que adiciona antes de enviar. Nada é anexado sem que o assinale.</string>
+    <string name="support_attach_screenshot">Captura de ecrã</string>
+    <string name="support_attach_title">Adicionar à mensagem</string>
+    <string name="support_delete_failed">Não foi possível eliminar #%1$s</string>
+    <string name="support_delete_text">O suporte elimina a sua cópia das mensagens, ficheiros e logs. O registo no seu cofre mantém-se.</string>
+    <string name="support_delete_title">Eliminar #%1$s?</string>
+    <string name="support_empty_line">Pergunte o que quiser, comunique um problema ou anexe logs. As respostas aparecem aqui.</string>
+    <string name="support_exposed">Pode ficar exposto</string>
+    <string name="support_first_title">Antes da sua primeira mensagem</string>
+    <string name="support_image_refused">Não foi possível anexar uma captura de ecrã</string>
+    <string name="support_item_actions">Ações de #%1$s</string>
+    <string name="support_keep_editing">Continuar a editar</string>
+    <string name="support_not_open">O suporte ainda não está aberto</string>
+    <string name="support_not_saved">Não foi guardado</string>
+    <string name="support_notice_changed">O aviso do suporte mudou</string>
+    <string name="support_notice_unavailable">De momento não é possível ler o aviso do suporte, por isso não se pode enviar nada.</string>
+    <string name="support_notice_version">%1$s, versão %2$s</string>
+    <string name="support_notify_channel">Respostas do suporte</string>
+    <string name="support_notify_reply">O suporte do URnetwork respondeu em #%1$s</string>
+    <string name="support_notify_update">O suporte do URnetwork atualizou #%1$s</string>
+    <string name="support_outbox_message">Uma mensagem neste dispositivo</string>
+    <string name="support_preview">Pré-visualizar</string>
+    <string name="support_private">Privado</string>
+    <string name="support_read_more">Ler mais</string>
+    <string name="support_refused">A sua mensagem não foi enviada</string>
+    <string name="support_refused_hidden">A sua mensagem contém caracteres ocultos. Escreva-a de novo sem eles.</string>
+    <string name="support_refused_long">A sua mensagem é demasiado longa. Encurte-a.</string>
+    <string name="support_refused_not_found">Esse item já não está na sua conversa.</string>
+    <string name="support_refused_off">A sua rede desativou as mensagens para o suporte.</string>
+    <string name="support_refused_paused">O suporte suspendeu as mensagens da sua rede.</string>
+    <string name="support_refused_queue">Há demasiadas mensagens à espera de envio. Tente novamente quando algumas tiverem seguido.</string>
+    <string name="support_refused_rate">Enviou muitas mensagens. Tente novamente mais tarde.</string>
+    <string name="support_reply_on">Responder em #%1$s</string>
+    <string name="support_secret_text">A sua mensagem parece conter uma palavra-passe, uma chave ou um código. O suporte pode ler tudo o que enviar.</string>
+    <string name="support_secret_title">Isto pode conter um segredo</string>
+    <string name="support_send_anyway">Enviar mesmo assim</string>
+    <string name="support_sent_automatically">relatório automático</string>
+    <string name="support_sent_by_agent">enviado por um agente</string>
+    <string name="support_sent_by_agent_approved">enviado por um agente · aprovado por si</string>
+    <string name="support_status_closed">Fechado</string>
+    <string name="support_status_fixed">Corrigido</string>
+    <string name="support_status_fixed_in">Corrigido na %1$s</string>
+    <string name="support_status_fixed_next">Corrigido, na próxima versão</string>
+    <string name="support_status_in_progress">Em curso</string>
+    <string name="support_status_not_planned">Não planeado</string>
+    <string name="support_status_not_sent">Não enviado</string>
+    <string name="support_status_received">Recebido</string>
+    <string name="support_status_sending">A enviar</string>
+    <string name="support_understand">Compreendo</string>
+    <string name="support_unreached">Não foi possível contactar o suporte. O que enviar agora espera neste dispositivo.</string>
+    <string name="support_unreadable">Não foi possível ler a resposta. Veja a conversa antes de enviar de novo.</string>
+    <string name="support_urnetwork">Suporte do URnetwork</string>
     <string name="support_us">Apoie-nos na construção de um novo tipo de rede que dá em vez de receber.</string>
+    <string name="support_write">Escrever ao suporte</string>
     <string name="supporter">Pro</string>
     <string name="switch_account">Trocar de conta</string>
     <string name="switch_account_details">Você quer se desconectar de %1$s e trocar de conta?</string>
@@ -1733,6 +1792,7 @@
     <string name="vless_user_id">ID de utilizador (UUID)</string>
     <string name="vpn_notification_protected">Protegido · %1$s</string>
     <string name="wait_for_refresh">Aguardar a renovação</string>
+    <string name="waiting_for_approval">A aguardar aprovação</string>
     <string name="wallet">Carteira</string>
     <string name="wallet_blocked">Esta carteira não pode ser usada com a URnetwork.</string>
     <string name="wallet_connected_to_protocol">Ligada ao protocolo UR. As reivindicações chegam aqui. O Alpha acumula a partir da época seguinte à ligação.</string>
@@ -1913,6 +1973,30 @@
     <plurals name="split_rule_count">
         <item quantity="one">%1$d regra de divisão</item>
         <item quantity="other">%1$d regras de divisão</item>
+    </plurals>
+    <plurals name="support_attach_add">
+        <item quantity="one">Adicionar %1$d item</item>
+        <item quantity="other">Adicionar %1$d itens</item>
+    </plurals>
+    <plurals name="support_bundle_events">
+        <item quantity="one">%1$d evento</item>
+        <item quantity="other">%1$d eventos</item>
+    </plurals>
+    <plurals name="support_bundle_omitted">
+        <item quantity="one">%1$d evento mais antigo omitido</item>
+        <item quantity="other">%1$d eventos mais antigos omitidos</item>
+    </plurals>
+    <plurals name="support_image_limit">
+        <item quantity="one">No máximo %1$d captura de ecrã por mensagem</item>
+        <item quantity="other">No máximo %1$d capturas de ecrã por mensagem</item>
+    </plurals>
+    <plurals name="support_screenshots">
+        <item quantity="one">%1$d captura de ecrã</item>
+        <item quantity="other">%1$d capturas de ecrã</item>
+    </plurals>
+    <plurals name="support_unread">
+        <item quantity="one">%1$d resposta do suporte por ler</item>
+        <item quantity="other">%1$d respostas do suporte por ler</item>
     </plurals>
     <plurals name="total_referral_count">
         <item quantity="one">Total de referências: %1$d</item>

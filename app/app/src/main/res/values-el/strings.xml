@@ -273,7 +273,6 @@
     <string name="coming_connected_apps_line">Οι ιστότοποι στους οποίους συνδεθήκατε με το URnetwork, με δυνατότητα ανάκλησης για τον καθένα.</string>
     <string name="coming_soon">Έρχεται σύντομα</string>
     <string name="coming_storage_line">Πού βρίσκονται τα δεδομένα του δικτύου σας και πώς να τα μετακινήσετε.</string>
-    <string name="coming_support_line">Γράψτε στην ομάδα υποστήριξης του URnetwork, επισυνάψτε τα αρχεία καταγραφής σας και διαβάστε εδώ τις απαντήσεις της.</string>
     <string name="coming_team_line">Προσθέστε άτομα και συσκευές στην ομάδα σας, δώστε τους ρόλους και χρησιμοποιήστε τον δικό σας τομέα και τη δική σας σύνδεση.</string>
     <string name="commitment_issues">Προβλήματα δέσμευσης;</string>
     <string name="community_edition">Έκδοση κοινότητας</string>
@@ -1585,7 +1584,67 @@
     <string name="suggested_remote_dns_servers">Προτεινόμενοι απομακρυσμένοι διακομιστές DNS</string>
     <string name="suggested_remote_dns_servers_description">Οι προτάσεις για τη συνδεδεμένη χώρα επισημαίνονται με το χρώμα της. Αν ενεργοποιήσετε μία, προστίθεται στους απομακρυσμένους διακομιστές DNS.</string>
     <string name="support">Υποστήριξη</string>
+    <string name="support_agents">Οι πράκτορές σας</string>
+    <string name="support_agents_logs">Μπορούν να επισυνάπτουν το πακέτο υποστήριξης</string>
+    <string name="support_agents_write">Μπορούν να γράφουν στην υποστήριξη</string>
+    <string name="support_attach_bundle">Πακέτο υποστήριξης</string>
+    <string name="support_attach_bundle_line">Τι έκανε πρόσφατα η εφαρμογή: κωδικοί, αριθμοί και ώρες, ποτέ περιεχόμενο</string>
+    <string name="support_attach_bundle_reply">Μόνο με νέο μήνυμα: το πακέτο μιας απάντησης δεν μπορεί ακόμη να προβληθεί πρώτα</string>
+    <string name="support_attach_device_logs">Αρχεία καταγραφής αυτού του τηλεφώνου</string>
+    <string name="support_attach_note">Δείτε τι προσθέτετε πριν το στείλετε. Τίποτα δεν επισυνάπτεται αν δεν το επιλέξετε.</string>
+    <string name="support_attach_screenshot">Στιγμιότυπο οθόνης</string>
+    <string name="support_attach_title">Προσθήκη στο μήνυμά σας</string>
+    <string name="support_delete_failed">Δεν ήταν δυνατή η διαγραφή του #%1$s</string>
+    <string name="support_delete_text">Η υποστήριξη διαγράφει το αντίγραφό της από τα μηνύματα, τα αρχεία και τις καταγραφές. Η εγγραφή στο θησαυροφυλάκιό σας παραμένει.</string>
+    <string name="support_delete_title">Διαγραφή του #%1$s;</string>
+    <string name="support_empty_line">Ρωτήστε ό,τι θέλετε, αναφέρετε ένα πρόβλημα ή επισυνάψτε αρχεία καταγραφής. Οι απαντήσεις εμφανίζονται εδώ.</string>
+    <string name="support_exposed">Θα μπορούσε να εκτεθεί</string>
+    <string name="support_first_title">Πριν από το πρώτο σας μήνυμα</string>
+    <string name="support_image_refused">Δεν ήταν δυνατή η επισύναψη ενός στιγμιότυπου</string>
+    <string name="support_item_actions">Ενέργειες για #%1$s</string>
+    <string name="support_keep_editing">Συνέχεια επεξεργασίας</string>
+    <string name="support_not_open">Η υποστήριξη δεν έχει ανοίξει ακόμη</string>
+    <string name="support_not_saved">Δεν αποθηκεύτηκε</string>
+    <string name="support_notice_changed">Η ενημέρωση της υποστήριξης άλλαξε</string>
+    <string name="support_notice_unavailable">Η ενημέρωση της υποστήριξης δεν διαβάζεται αυτή τη στιγμή, οπότε δεν μπορεί να σταλεί τίποτα.</string>
+    <string name="support_notice_version">%1$s, έκδοση %2$s</string>
+    <string name="support_notify_channel">Απαντήσεις υποστήριξης</string>
+    <string name="support_notify_reply">Η υποστήριξη του URnetwork απάντησε στο #%1$s</string>
+    <string name="support_notify_update">Η υποστήριξη του URnetwork ενημέρωσε το #%1$s</string>
+    <string name="support_outbox_message">Ένα μήνυμα σε αυτή τη συσκευή</string>
+    <string name="support_preview">Προεπισκόπηση</string>
+    <string name="support_private">Ιδιωτικό</string>
+    <string name="support_read_more">Διαβάστε περισσότερα</string>
+    <string name="support_refused">Το μήνυμά σας δεν στάλθηκε</string>
+    <string name="support_refused_hidden">Το μήνυμά σας περιέχει κρυφούς χαρακτήρες. Γράψτε το ξανά χωρίς αυτούς.</string>
+    <string name="support_refused_long">Το μήνυμά σας είναι πολύ μεγάλο. Συντομεύστε το.</string>
+    <string name="support_refused_not_found">Αυτό το στοιχείο δεν υπάρχει πια στη συνομιλία σας.</string>
+    <string name="support_refused_off">Το δίκτυό σας έχει απενεργοποιήσει τα μηνύματα προς την υποστήριξη.</string>
+    <string name="support_refused_paused">Η υποστήριξη έχει θέσει σε παύση τα μηνύματα από το δίκτυό σας.</string>
+    <string name="support_refused_queue">Πάρα πολλά μηνύματα περιμένουν να σταλούν. Δοκιμάστε ξανά όταν φύγουν μερικά.</string>
+    <string name="support_refused_rate">Στείλατε πολλά μηνύματα. Δοκιμάστε ξανά αργότερα.</string>
+    <string name="support_reply_on">Απάντηση στο #%1$s</string>
+    <string name="support_secret_text">Το μήνυμά σας φαίνεται να περιέχει κωδικό πρόσβασης, κλειδί ή κωδικό. Η υποστήριξη μπορεί να διαβάσει ό,τι στέλνετε.</string>
+    <string name="support_secret_title">Ίσως περιέχει κάτι απόρρητο</string>
+    <string name="support_send_anyway">Αποστολή ούτως ή άλλως</string>
+    <string name="support_sent_automatically">αυτόματη αναφορά</string>
+    <string name="support_sent_by_agent">στάλθηκε από πράκτορα</string>
+    <string name="support_sent_by_agent_approved">στάλθηκε από πράκτορα · εγκρίθηκε από εσάς</string>
+    <string name="support_status_closed">Έκλεισε</string>
+    <string name="support_status_fixed">Διορθώθηκε</string>
+    <string name="support_status_fixed_in">Διορθώθηκε στην %1$s</string>
+    <string name="support_status_fixed_next">Διορθώθηκε, στην επόμενη έκδοση</string>
+    <string name="support_status_in_progress">Σε εξέλιξη</string>
+    <string name="support_status_not_planned">Δεν προγραμματίζεται</string>
+    <string name="support_status_not_sent">Δεν στάλθηκε</string>
+    <string name="support_status_received">Ελήφθη</string>
+    <string name="support_status_sending">Αποστέλλεται</string>
+    <string name="support_understand">Κατανοώ</string>
+    <string name="support_unreached">Δεν ήταν δυνατή η σύνδεση με την υποστήριξη. Ό,τι στείλετε τώρα περιμένει σε αυτή τη συσκευή.</string>
+    <string name="support_unreadable">Η απάντηση δεν διαβάστηκε. Ελέγξτε τη συνομιλία πριν στείλετε ξανά.</string>
+    <string name="support_urnetwork">Υποστήριξη URnetwork</string>
     <string name="support_us">Υποστηρίξτε μας στην οικοδόμηση ενός νέου τύπου δικτύου που δίνει αντί να παίρνει.</string>
+    <string name="support_write">Γράψτε στην υποστήριξη</string>
     <string name="supporter">Pro</string>
     <string name="switch_account">Αλλαγή λογαριασμού</string>
     <string name="switch_account_details">Θέλετε να αποσυνδεθείτε από το %1$s και να αλλάξετε λογαριασμούς;</string>
@@ -1733,6 +1792,7 @@
     <string name="vless_user_id">Αναγνωριστικό χρήστη (UUID)</string>
     <string name="vpn_notification_protected">Προστατευμένο · %1$s</string>
     <string name="wait_for_refresh">Αναμονή για ανανέωση</string>
+    <string name="waiting_for_approval">Αναμονή έγκρισης</string>
     <string name="wallet">Πορτοφόλι</string>
     <string name="wallet_blocked">Αυτό το πορτοφόλι δεν μπορεί να χρησιμοποιηθεί με το URnetwork.</string>
     <string name="wallet_connected_to_protocol">Συνδέθηκε στο πρωτόκολλο UR. Οι διεκδικήσεις καταλήγουν εδώ. Το Alpha συσσωρεύεται από την εποχή μετά τη σύνδεση.</string>
@@ -1913,6 +1973,30 @@
     <plurals name="split_rule_count">
         <item quantity="one">%1$d κανόνας διαχωρισμού</item>
         <item quantity="other">%1$d κανόνες διαχωρισμού</item>
+    </plurals>
+    <plurals name="support_attach_add">
+        <item quantity="one">Προσθήκη %1$d στοιχείου</item>
+        <item quantity="other">Προσθήκη %1$d στοιχείων</item>
+    </plurals>
+    <plurals name="support_bundle_events">
+        <item quantity="one">%1$d συμβάν</item>
+        <item quantity="other">%1$d συμβάντα</item>
+    </plurals>
+    <plurals name="support_bundle_omitted">
+        <item quantity="one">%1$d παλαιότερο συμβάν παραλείφθηκε</item>
+        <item quantity="other">%1$d παλαιότερα συμβάντα παραλείφθηκαν</item>
+    </plurals>
+    <plurals name="support_image_limit">
+        <item quantity="one">Το πολύ %1$d στιγμιότυπο οθόνης ανά μήνυμα</item>
+        <item quantity="other">Το πολύ %1$d στιγμιότυπα οθόνης ανά μήνυμα</item>
+    </plurals>
+    <plurals name="support_screenshots">
+        <item quantity="one">%1$d στιγμιότυπο οθόνης</item>
+        <item quantity="other">%1$d στιγμιότυπα οθόνης</item>
+    </plurals>
+    <plurals name="support_unread">
+        <item quantity="one">%1$d μη αναγνωσμένη απάντηση από την υποστήριξη</item>
+        <item quantity="other">%1$d μη αναγνωσμένες απαντήσεις από την υποστήριξη</item>
     </plurals>
     <plurals name="total_referral_count">
         <item quantity="one">Συνολικές παραπομπές: %1$d</item>

@@ -273,7 +273,6 @@
     <string name="coming_connected_apps_line">URnetwork로 로그인한 사이트와 각 사이트의 접근을 취소하는 방법.</string>
     <string name="coming_soon">곧 제공 예정</string>
     <string name="coming_storage_line">네트워크 데이터가 어디에 있는지, 그리고 어떻게 옮기는지.</string>
-    <string name="coming_support_line">URnetwork 지원팀에 메시지를 보내고, 로그를 첨부하고, 답장을 여기서 읽으세요.</string>
     <string name="coming_team_line">팀에 사람과 기기를 추가하고, 역할을 부여하고, 자체 도메인과 로그인을 사용하세요.</string>
     <string name="commitment_issues">결정하기 어려우신가요?</string>
     <string name="community_edition">커뮤니티 에디션</string>
@@ -1585,7 +1584,67 @@
     <string name="suggested_remote_dns_servers">추천 원격 DNS 서버</string>
     <string name="suggested_remote_dns_servers_description">연결된 국가의 추천 항목은 해당 국가의 색상으로 표시됩니다. 켜면 원격 DNS 서버에 추가됩니다.</string>
     <string name="support">고객 지원</string>
+    <string name="support_agents">내 에이전트</string>
+    <string name="support_agents_logs">지원 번들을 첨부할 수 있음</string>
+    <string name="support_agents_write">고객 지원에 메시지를 쓸 수 있음</string>
+    <string name="support_attach_bundle">지원 번들</string>
+    <string name="support_attach_bundle_line">최근 앱이 한 일: 코드, 횟수, 시간만 담고 내용은 담지 않습니다</string>
+    <string name="support_attach_bundle_reply">새 메시지에만 추가할 수 있습니다. 답장의 번들은 아직 미리 볼 수 없습니다</string>
+    <string name="support_attach_device_logs">이 휴대전화의 로그</string>
+    <string name="support_attach_note">보내기 전에 추가할 내용을 미리 확인하세요. 선택하지 않은 것은 첨부되지 않습니다.</string>
+    <string name="support_attach_screenshot">스크린샷</string>
+    <string name="support_attach_title">메시지에 추가</string>
+    <string name="support_delete_failed">#%1$s을(를) 삭제할 수 없습니다</string>
+    <string name="support_delete_text">고객 지원이 보관한 메시지, 파일, 로그 사본이 삭제됩니다. 내 보관함의 기록은 남습니다.</string>
+    <string name="support_delete_title">#%1$s을(를) 삭제할까요?</string>
+    <string name="support_empty_line">무엇이든 물어보거나, 문제를 알리거나, 로그를 첨부하세요. 답장은 여기에 표시됩니다.</string>
+    <string name="support_exposed">노출될 수 있는 것</string>
+    <string name="support_first_title">첫 메시지를 보내기 전에</string>
+    <string name="support_image_refused">스크린샷을 첨부할 수 없습니다</string>
+    <string name="support_item_actions">#%1$s 작업</string>
+    <string name="support_keep_editing">계속 수정</string>
+    <string name="support_not_open">고객 지원이 아직 열리지 않았습니다</string>
+    <string name="support_not_saved">저장되지 않았습니다</string>
+    <string name="support_notice_changed">고객 지원 안내가 변경되었습니다</string>
+    <string name="support_notice_unavailable">지금은 고객 지원 안내를 읽을 수 없어 아무것도 보낼 수 없습니다.</string>
+    <string name="support_notice_version">%1$s, 버전 %2$s</string>
+    <string name="support_notify_channel">고객 지원 답장</string>
+    <string name="support_notify_reply">URnetwork 고객 지원이 #%1$s에 답장했습니다</string>
+    <string name="support_notify_update">URnetwork 고객 지원이 #%1$s을(를) 업데이트했습니다</string>
+    <string name="support_outbox_message">이 기기에 있는 메시지</string>
+    <string name="support_preview">미리 보기</string>
+    <string name="support_private">비공개</string>
+    <string name="support_read_more">더 읽기</string>
+    <string name="support_refused">메시지를 보내지 못했습니다</string>
+    <string name="support_refused_hidden">메시지에 숨은 문자가 있습니다. 숨은 문자 없이 다시 입력하세요.</string>
+    <string name="support_refused_long">메시지가 너무 깁니다. 줄여 주세요.</string>
+    <string name="support_refused_not_found">해당 항목이 대화에 더 이상 없습니다.</string>
+    <string name="support_refused_off">네트워크에서 고객 지원 메시지를 껐습니다.</string>
+    <string name="support_refused_paused">고객 지원이 이 네트워크의 메시지를 일시 중지했습니다.</string>
+    <string name="support_refused_queue">전송 대기 중인 메시지가 너무 많습니다. 일부가 전송된 후 다시 시도하세요.</string>
+    <string name="support_refused_rate">메시지를 많이 보냈습니다. 나중에 다시 시도하세요.</string>
+    <string name="support_reply_on">#%1$s에 답장</string>
+    <string name="support_secret_text">메시지에 비밀번호, 키 또는 코드가 들어 있는 것 같습니다. 고객 지원은 보내는 내용을 모두 읽을 수 있습니다.</string>
+    <string name="support_secret_title">비밀 정보가 들어 있을 수 있습니다</string>
+    <string name="support_send_anyway">그래도 보내기</string>
+    <string name="support_sent_automatically">자동 보고</string>
+    <string name="support_sent_by_agent">에이전트가 보냄</string>
+    <string name="support_sent_by_agent_approved">에이전트가 보냄 · 사용자가 승인함</string>
+    <string name="support_status_closed">종료됨</string>
+    <string name="support_status_fixed">해결됨</string>
+    <string name="support_status_fixed_in">%1$s에서 해결됨</string>
+    <string name="support_status_fixed_next">해결됨, 다음 버전에 포함</string>
+    <string name="support_status_in_progress">처리 중</string>
+    <string name="support_status_not_planned">계획 없음</string>
+    <string name="support_status_not_sent">보내지 못함</string>
+    <string name="support_status_received">접수됨</string>
+    <string name="support_status_sending">보내는 중</string>
+    <string name="support_understand">이해했습니다</string>
+    <string name="support_unreached">고객 지원에 연결할 수 없습니다. 지금 보내는 메시지는 이 기기에서 대기합니다.</string>
+    <string name="support_unreadable">응답을 읽을 수 없습니다. 다시 보내기 전에 대화를 확인하세요.</string>
+    <string name="support_urnetwork">URnetwork 고객 지원</string>
     <string name="support_us">취하지 않고 제공하는 새로운 종류의 네트워크를 구축하는 데 도움을 주세요.</string>
+    <string name="support_write">고객 지원에 메시지 쓰기</string>
     <string name="supporter">Pro</string>
     <string name="switch_account">계정 전환</string>
     <string name="switch_account_details">%1$s에서 연결을 끊고 계정을 전환하시겠습니까?</string>
@@ -1733,6 +1792,7 @@
     <string name="vless_user_id">사용자 ID(UUID)</string>
     <string name="vpn_notification_protected">보호됨 · %1$s</string>
     <string name="wait_for_refresh">갱신 기다리기</string>
+    <string name="waiting_for_approval">승인 대기 중</string>
     <string name="wallet">지갑</string>
     <string name="wallet_blocked">이 지갑은 URnetwork에서 사용할 수 없습니다.</string>
     <string name="wallet_connected_to_protocol">UR 프로토콜에 연결되었습니다. 받은 보상은 여기로 들어옵니다. Alpha는 연결 후 다음 에포크부터 쌓입니다.</string>
@@ -1882,6 +1942,24 @@
     </plurals>
     <plurals name="split_rule_count">
         <item quantity="other">분할 규칙 %1$d개</item>
+    </plurals>
+    <plurals name="support_attach_add">
+        <item quantity="other">%1$d개 추가</item>
+    </plurals>
+    <plurals name="support_bundle_events">
+        <item quantity="other">이벤트 %1$d개</item>
+    </plurals>
+    <plurals name="support_bundle_omitted">
+        <item quantity="other">오래된 이벤트 %1$d개 제외됨</item>
+    </plurals>
+    <plurals name="support_image_limit">
+        <item quantity="other">메시지 하나에 스크린샷을 최대 %1$d장까지 넣을 수 있습니다</item>
+    </plurals>
+    <plurals name="support_screenshots">
+        <item quantity="other">스크린샷 %1$d장</item>
+    </plurals>
+    <plurals name="support_unread">
+        <item quantity="other">고객 지원의 읽지 않은 답장 %1$d개</item>
     </plurals>
     <plurals name="total_referral_count">
         <item quantity="other">총 추천 수: %1$d</item>

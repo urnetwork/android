@@ -1179,6 +1179,7 @@ private fun MainNavHostContent(
                                 protocolTabRequested = mainNavViewModel.protocolTabRequested.collectAsState().value,
                                 consumeProtocolTabRequest = mainNavViewModel.consumeProtocolTabRequest,
                                 sidecarShell = sidecarShell,
+                                openFeedbackSurvey = openFeedbackSurvey,
                             )
                             }
                         }
@@ -1484,6 +1485,8 @@ fun MainNavContent(
     // the five-tab shell (TopLevelTabs): Account's new rows and Settings'
     // Rate URnetwork show only in it
     sidecarShell: Boolean = false,
+    // the feedback survey, which reaches support while its conversation is not open
+    openFeedbackSurvey: () -> Unit = {},
     accountViewModel: AccountViewModel = hiltViewModel<AccountViewModel>(),
     profileViewModel: ProfileViewModel = hiltViewModel<ProfileViewModel>(),
     accountPointsViewModel: AccountPointsViewModel = hiltViewModel<AccountPointsViewModel>(),
@@ -1807,7 +1810,7 @@ fun MainNavContent(
                 enterTransition = { EnterTransition.None },
                 exitTransition = { ExitTransition.None }
             ) {
-                SupportConversationScreen()
+                SupportConversationScreen(openFeedback = openFeedbackSurvey)
             }
 
             composable<Route.GuestConversion> {

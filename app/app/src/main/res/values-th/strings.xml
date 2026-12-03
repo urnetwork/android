@@ -273,7 +273,6 @@
     <string name="coming_connected_apps_line">เว็บไซต์ที่คุณลงชื่อเข้าใช้ด้วย URnetwork พร้อมวิธีเพิกถอนสิทธิ์ของแต่ละเว็บไซต์</string>
     <string name="coming_soon">เร็วๆ นี้</string>
     <string name="coming_storage_line">ข้อมูลของเครือข่ายคุณเก็บไว้ที่ไหน และย้ายข้อมูลอย่างไร</string>
-    <string name="coming_support_line">เขียนถึงทีมสนับสนุนของ URnetwork แนบล็อกของคุณ และอ่านคำตอบได้ที่นี่</string>
     <string name="coming_team_line">เพิ่มคนและอุปกรณ์เข้าทีม กำหนดบทบาทให้ และใช้โดเมนและการลงชื่อเข้าใช้ของคุณเอง</string>
     <string name="commitment_issues">ยังตัดสินใจไม่ได้ใช่ไหม?</string>
     <string name="community_edition">ฉบับชุมชน</string>
@@ -1585,7 +1584,67 @@
     <string name="suggested_remote_dns_servers">เซิร์ฟเวอร์ DNS ระยะไกลที่แนะนำ</string>
     <string name="suggested_remote_dns_servers_description">คำแนะนำสำหรับประเทศที่เชื่อมต่ออยู่จะทำเครื่องหมายด้วยสีของประเทศนั้น เมื่อเปิดใช้งานรายการใด รายการนั้นจะถูกเพิ่มเข้าไปในเซิร์ฟเวอร์ DNS ระยะไกล</string>
     <string name="support">ฝ่ายสนับสนุน</string>
+    <string name="support_agents">เอเจนต์ของคุณ</string>
+    <string name="support_agents_logs">แนบชุดข้อมูลสำหรับฝ่ายสนับสนุนได้</string>
+    <string name="support_agents_write">เขียนถึงฝ่ายสนับสนุนได้</string>
+    <string name="support_attach_bundle">ชุดข้อมูลสำหรับฝ่ายสนับสนุน</string>
+    <string name="support_attach_bundle_line">สิ่งที่แอปทำเมื่อเร็ว ๆ นี้: รหัส จำนวน และเวลา ไม่มีเนื้อหา</string>
+    <string name="support_attach_bundle_reply">ใช้ได้กับข้อความใหม่เท่านั้น ยังดูตัวอย่างชุดข้อมูลของการตอบกลับไม่ได้</string>
+    <string name="support_attach_device_logs">ล็อกของโทรศัพท์เครื่องนี้</string>
+    <string name="support_attach_note">ดูตัวอย่างสิ่งที่เพิ่มก่อนส่ง จะไม่มีการแนบสิ่งใดเว้นแต่คุณเลือก</string>
+    <string name="support_attach_screenshot">ภาพหน้าจอ</string>
+    <string name="support_attach_title">เพิ่มในข้อความของคุณ</string>
+    <string name="support_delete_failed">ลบ #%1$s ไม่สำเร็จ</string>
+    <string name="support_delete_text">ฝ่ายสนับสนุนจะลบสำเนาข้อความ ไฟล์ และล็อกของตน บันทึกในห้องนิรภัยของคุณยังคงอยู่</string>
+    <string name="support_delete_title">ลบ #%1$s หรือไม่</string>
+    <string name="support_empty_line">ถามได้ทุกเรื่อง แจ้งปัญหา หรือแนบล็อก คำตอบจะแสดงที่นี่</string>
+    <string name="support_exposed">สิ่งที่อาจถูกเปิดเผย</string>
+    <string name="support_first_title">ก่อนข้อความแรกของคุณ</string>
+    <string name="support_image_refused">แนบภาพหน้าจอไม่สำเร็จ</string>
+    <string name="support_item_actions">การดำเนินการสำหรับ #%1$s</string>
+    <string name="support_keep_editing">แก้ไขต่อ</string>
+    <string name="support_not_open">ฝ่ายสนับสนุนยังไม่เปิดให้บริการ</string>
+    <string name="support_not_saved">ไม่ได้บันทึก</string>
+    <string name="support_notice_changed">ประกาศของฝ่ายสนับสนุนเปลี่ยนไปแล้ว</string>
+    <string name="support_notice_unavailable">อ่านประกาศของฝ่ายสนับสนุนไม่ได้ในขณะนี้ จึงส่งอะไรไม่ได้</string>
+    <string name="support_notice_version">%1$s เวอร์ชัน %2$s</string>
+    <string name="support_notify_channel">การตอบกลับจากฝ่ายสนับสนุน</string>
+    <string name="support_notify_reply">ฝ่ายสนับสนุน URnetwork ตอบกลับใน #%1$s</string>
+    <string name="support_notify_update">ฝ่ายสนับสนุน URnetwork อัปเดต #%1$s</string>
+    <string name="support_outbox_message">ข้อความในอุปกรณ์นี้</string>
+    <string name="support_preview">ดูตัวอย่าง</string>
+    <string name="support_private">เป็นส่วนตัว</string>
+    <string name="support_read_more">อ่านเพิ่มเติม</string>
+    <string name="support_refused">ข้อความของคุณไม่ได้ถูกส่ง</string>
+    <string name="support_refused_hidden">ข้อความมีอักขระที่ซ่อนอยู่ โปรดพิมพ์ใหม่โดยไม่มีอักขระเหล่านั้น</string>
+    <string name="support_refused_long">ข้อความยาวเกินไป โปรดทำให้สั้นลง</string>
+    <string name="support_refused_not_found">รายการนั้นไม่อยู่ในการสนทนาของคุณแล้ว</string>
+    <string name="support_refused_off">เครือข่ายของคุณปิดการส่งข้อความถึงฝ่ายสนับสนุน</string>
+    <string name="support_refused_paused">ฝ่ายสนับสนุนระงับข้อความจากเครือข่ายของคุณชั่วคราว</string>
+    <string name="support_refused_queue">มีข้อความรอส่งมากเกินไป ลองอีกครั้งเมื่อบางข้อความส่งไปแล้ว</string>
+    <string name="support_refused_rate">คุณส่งข้อความไปมากแล้ว ลองอีกครั้งในภายหลัง</string>
+    <string name="support_reply_on">ตอบกลับใน #%1$s</string>
+    <string name="support_secret_text">ข้อความของคุณดูเหมือนมีรหัสผ่าน คีย์ หรือรหัส ฝ่ายสนับสนุนอ่านทุกอย่างที่คุณส่งได้</string>
+    <string name="support_secret_title">ข้อความนี้อาจมีข้อมูลลับ</string>
+    <string name="support_send_anyway">ส่งต่อไป</string>
+    <string name="support_sent_automatically">รายงานอัตโนมัติ</string>
+    <string name="support_sent_by_agent">ส่งโดยเอเจนต์</string>
+    <string name="support_sent_by_agent_approved">ส่งโดยเอเจนต์ · คุณอนุมัติ</string>
+    <string name="support_status_closed">ปิดแล้ว</string>
+    <string name="support_status_fixed">แก้ไขแล้ว</string>
+    <string name="support_status_fixed_in">แก้ไขแล้วใน %1$s</string>
+    <string name="support_status_fixed_next">แก้ไขแล้ว ในเวอร์ชันถัดไป</string>
+    <string name="support_status_in_progress">กำลังดำเนินการ</string>
+    <string name="support_status_not_planned">ไม่มีแผน</string>
+    <string name="support_status_not_sent">ส่งไม่สำเร็จ</string>
+    <string name="support_status_received">ได้รับแล้ว</string>
+    <string name="support_status_sending">กำลังส่ง</string>
+    <string name="support_understand">เข้าใจแล้ว</string>
+    <string name="support_unreached">ติดต่อฝ่ายสนับสนุนไม่ได้ ข้อความที่ส่งตอนนี้จะรออยู่ในอุปกรณ์นี้</string>
+    <string name="support_unreadable">อ่านคำตอบไม่ได้ โปรดตรวจดูการสนทนาก่อนส่งอีกครั้ง</string>
+    <string name="support_urnetwork">ฝ่ายสนับสนุน URnetwork</string>
     <string name="support_us">สนับสนุนพวกเราเพื่อสร้างเครือข่ายที่ให้มากกว่ารับกัน</string>
+    <string name="support_write">เขียนถึงฝ่ายสนับสนุน</string>
     <string name="supporter">Pro</string>
     <string name="switch_account">สลับบัญชี</string>
     <string name="switch_account_details">คุณต้องการยกเลิกเชื่อมต่อกับ %1$s และสลับบัญชีหรือไม่?</string>
@@ -1733,6 +1792,7 @@
     <string name="vless_user_id">รหัสผู้ใช้ (UUID)</string>
     <string name="vpn_notification_protected">ได้รับการป้องกัน · %1$s</string>
     <string name="wait_for_refresh">รอการรีเฟรช</string>
+    <string name="waiting_for_approval">รอการอนุมัติ</string>
     <string name="wallet">กระเป๋า</string>
     <string name="wallet_blocked">ใช้กระเป๋าเงินนี้กับ URnetwork ไม่ได้</string>
     <string name="wallet_connected_to_protocol">เชื่อมต่อกับโปรโตคอล UR แล้ว รายการที่รับจะเข้ามาที่นี่ Alpha เริ่มสะสมตั้งแต่อีพอคถัดจากที่เชื่อมต่อ</string>
@@ -1882,6 +1942,24 @@
     </plurals>
     <plurals name="split_rule_count">
         <item quantity="other">กฎแยกเส้นทาง %1$d ข้อ</item>
+    </plurals>
+    <plurals name="support_attach_add">
+        <item quantity="other">เพิ่ม %1$d รายการ</item>
+    </plurals>
+    <plurals name="support_bundle_events">
+        <item quantity="other">%1$d เหตุการณ์</item>
+    </plurals>
+    <plurals name="support_bundle_omitted">
+        <item quantity="other">เว้นเหตุการณ์เก่า %1$d รายการ</item>
+    </plurals>
+    <plurals name="support_image_limit">
+        <item quantity="other">แนบภาพหน้าจอได้ไม่เกิน %1$d ภาพต่อข้อความ</item>
+    </plurals>
+    <plurals name="support_screenshots">
+        <item quantity="other">ภาพหน้าจอ %1$d ภาพ</item>
+    </plurals>
+    <plurals name="support_unread">
+        <item quantity="other">การตอบกลับจากฝ่ายสนับสนุนที่ยังไม่ได้อ่าน %1$d รายการ</item>
     </plurals>
     <plurals name="total_referral_count">
         <item quantity="other">จำนวนการแนะนำทั้งหมด: %1$d</item>
