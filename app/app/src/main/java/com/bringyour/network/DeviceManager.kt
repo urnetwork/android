@@ -1,15 +1,19 @@
 package com.bringyour.network
 
 import android.util.Log
+import com.bringyour.network.sidecar.AndroidDeviceForwarding
+import com.bringyour.network.sidecar.DeviceForwardingParts
 import com.bringyour.network.ui.shared.models.ProvideControlMode
 import com.bringyour.network.ui.shared.models.ProvideNetworkMode
 import com.bringyour.sdk.BlockActionOverrideList
 import com.bringyour.sdk.DeviceLocal
+import com.bringyour.sdk.DeviceLocalKeyMaterial
 import com.bringyour.sdk.DnsResolverSettings
 import com.bringyour.sdk.LocalState
 import com.bringyour.sdk.NetworkSpace
 import com.bringyour.sdk.PerformanceProfile
 import com.bringyour.sdk.Sdk
+import com.bringyour.sdk.SidecarForwardKeyStore
 import com.bringyour.sdk.Sub
 import java.util.concurrent.Executors
 import javax.inject.Inject
@@ -77,6 +81,10 @@ internal fun enableDeviceAutoSave(
 class DeviceManager @Inject constructor(
     private val jwtManager: JwtManager,
     private val networkSpaceManagerProvider: NetworkSpaceManagerProvider,
+    // the parts forwarding needs, which each device is built with while the
+    // sidecar gate is open. A test's manager has none, and builds every device
+    // as it does with the gate closed
+    private val deviceForwarding: AndroidDeviceForwarding? = null,
 ) {
 
     companion object {
@@ -435,7 +443,22 @@ class DeviceManager @Inject constructor(
         val creation = createDeviceWithStoredKey(
             storedKey = keyMaterial,
             create = { retainedKeyMaterial ->
-                if (retainedKeyMaterial == null) {
+                // null while the sidecar gate is closed: the device is then
+                // built as it was before forwarding. Throws when the gate is
+                // open and the parts cannot be made: no device is built then,
+                // rather than one without them
+                val forwarding = deviceForwarding?.forNextDevice()
+                if (forwarding != null) {
+                    createDeviceLocalWithForwarding(
+                        networkSpace = networkSpace,
+                        byClientJwt = byClientJwt,
+                        deviceDescription = deviceDescription,
+                        deviceSpec = deviceSpec,
+                        instanceId = instanceId,
+                        retainedKeyMaterial = retainedKeyMaterial,
+                        forwarding = forwarding,
+                    )
+                } else if (retainedKeyMaterial == null) {
                     createDeviceLocalWithDefaults(
                         networkSpace = networkSpace,
                         byClientJwt = byClientJwt,
@@ -641,6 +664,49 @@ class DeviceManager @Inject constructor(
                 DEVICE_MEMORY_TARGET_BYTE_COUNT
             )
         }.getOrNull()
+    }
+
+    /**
+     * The device the app builds while the sidecar gate is open. It is the same
+     * device as with the gate closed (the same memory target, no rpc, the
+     * stored identity where there is one), and it also holds the VPN
+     * component's forwarding key store and state directory (§18.6's Setup), so
+     * the sidecar role can set forwarding up on it.
+     *
+     * One difference: no bound call makes settings for a memory target, as
+     * newDeviceLocalWithMemoryTarget does inside the sdk. The target is set on
+     * the Android defaults, and the sdk sizes the device from it as it builds
+     * one, but its provider client keeps three smaller limits (AN-34).
+     *
+     * The sdk's own switch for forwarding (EnableBridge) stays off, its
+     * default. Until a release turns it on, the sdk forwards nothing and uses
+     * neither the store nor the directory.
+     */
+    private fun createDeviceLocalWithForwarding(
+        networkSpace: NetworkSpace,
+        byClientJwt: String,
+        deviceDescription: String,
+        deviceSpec: String,
+        instanceId: com.bringyour.sdk.Id,
+        retainedKeyMaterial: DeviceLocalKeyMaterial?,
+        forwarding: DeviceForwardingParts<SidecarForwardKeyStore>,
+    ): DeviceLocal? {
+        val settings = Sdk.defaultDeviceLocalSettings().apply {
+            memoryTargetByteCount = DEVICE_MEMORY_TARGET_BYTE_COUNT
+            enableRpc = false
+            keyMaterial = retainedKeyMaterial
+            forwardStateDir = forwarding.stateDirectoryPath
+        }
+        return Sdk.newDeviceLocalWithForwardKeyStore(
+            networkSpace,
+            byClientJwt,
+            deviceDescription,
+            deviceSpec,
+            getAppVersion(),
+            instanceId,
+            settings,
+            forwarding.keyStore,
+        )
     }
 
     private fun addLocalStateChangeSubscriptionsLocked(localState: LocalState, device: DeviceLocal) {

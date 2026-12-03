@@ -14,7 +14,9 @@ import org.junit.Test
 import java.io.File
 
 /**
- * Which devices are built for forwarding, and with what, over a fake gate.
+ * Which devices are built for forwarding, and with what, over a fake gate; and
+ * how DeviceManager builds them, read from the source where it calls the sdk,
+ * which a JVM test cannot load.
  */
 class DeviceForwardingTest {
     companion object {
@@ -40,6 +42,16 @@ class DeviceForwardingTest {
             assertTrue("missing after $start: $end", 0 <= to)
             return source.substring(from, to)
         }
+
+        // the text with each run of spaces and line ends as one space, so a
+        // call reads the same however its arguments are laid out
+        private fun flat(source: String) = source.replace(Regex("\\s+"), " ")
+
+        // the text without the lines that are comments
+        private fun withoutComments(source: String) =
+            source.lines()
+                .filterNot { line -> listOf("//", "/*", "*").any { line.trimStart().startsWith(it) } }
+                .joinToString("\n")
     }
 
     // a stand-in for the sdk's SidecarForwardKeyStore
@@ -154,6 +166,94 @@ class DeviceForwardingTest {
                 assertEquals(0, built)
             }
         }
+    }
+
+    @Test
+    fun theDeviceManagerBuildsForForwardingOnlyWhereTheGateGivesParts() {
+        val manager = source("DeviceManager.kt")
+        val create = between(manager, "            create = { retainedKeyMaterial ->", "\n            },\n")
+        // the gate is asked once, inside the creation, before anything is built
+        assertEquals(1, Regex(Regex.escape("forNextDevice()")).findAll(manager).count())
+        assertTrue(create, create.contains("val forwarding = deviceForwarding?.forNextDevice()"))
+        val asked = create.indexOf("forNextDevice()")
+        val branch = create.indexOf("if (forwarding != null) {")
+        val built = create.indexOf("createDeviceLocalWithForwarding(")
+        val elseToday = create.indexOf("} else if (retainedKeyMaterial == null) {")
+        val todayNew = create.indexOf("createDeviceLocalWithDefaults(")
+        val todayStored = create.indexOf("Sdk.newDeviceLocalWithMemoryTarget(")
+        assertTrue(
+            create,
+            0 <= asked && asked < branch && branch < built && built < elseToday && elseToday < todayNew && todayNew < todayStored,
+        )
+        // nothing catches a failure and builds another way
+        assertFalse(create, create.contains("runCatching"))
+        assertFalse(create, create.contains("catch"))
+    }
+
+    @Test
+    fun aClosedGatesDeviceIsBuiltAsBeforeForwarding() {
+        val manager = withoutComments(source("DeviceManager.kt"))
+        // the two calls the app made before forwarding, one with the stored
+        // identity and one with none, each on the app's memory target
+        val create = between(manager, "            create = { retainedKeyMaterial ->", "\n            },\n")
+        assertTrue(
+            flat(create),
+            flat(create).contains(
+                "Sdk.newDeviceLocalWithMemoryTarget( networkSpace, byClientJwt, deviceDescription, deviceSpec, " +
+                    "getAppVersion(), instanceId, false, retainedKeyMaterial, DEVICE_MEMORY_TARGET_BYTE_COUNT, )",
+            ),
+        )
+        val defaults = between(manager, "    private fun createDeviceLocalWithDefaults(", "\n    }\n")
+        assertTrue(
+            flat(defaults),
+            flat(defaults).contains(
+                "Sdk.newDeviceLocalWithMemoryTarget( networkSpace, byClientJwt, deviceDescription, deviceSpec, " +
+                    "getAppVersion(), instanceId, false, null, DEVICE_MEMORY_TARGET_BYTE_COUNT )",
+            ),
+        )
+        assertEquals(2, Regex(Regex.escape("Sdk.newDeviceLocalWithMemoryTarget(")).findAll(manager).count())
+    }
+
+    @Test
+    fun anOpenGatesDeviceHoldsTheForwardingKeyStoreAndDirectory() {
+        val manager = withoutComments(source("DeviceManager.kt"))
+        val build = between(manager, "    private fun createDeviceLocalWithForwarding(", "\n    }\n")
+        // on the app's memory target, with no rpc and the stored identity
+        assertTrue(
+            flat(build),
+            flat(build).contains(
+                "val settings = Sdk.defaultDeviceLocalSettings().apply { " +
+                    "memoryTargetByteCount = DEVICE_MEMORY_TARGET_BYTE_COUNT " +
+                    "enableRpc = false " +
+                    "keyMaterial = retainedKeyMaterial " +
+                    "forwardStateDir = forwarding.stateDirectoryPath }",
+            ),
+        )
+        assertTrue(
+            flat(build),
+            flat(build).contains(
+                "return Sdk.newDeviceLocalWithForwardKeyStore( networkSpace, byClientJwt, deviceDescription, deviceSpec, " +
+                    "getAppVersion(), instanceId, settings, forwarding.keyStore, )",
+            ),
+        )
+        assertEquals(1, Regex(Regex.escape("Sdk.newDeviceLocalWithForwardKeyStore(")).findAll(manager).count())
+    }
+
+    @Test
+    fun theAppNeverSetsTheSdksOwnSwitchesForForwarding() {
+        // EnableBridge, EnableBridgeHosting and EnableBridgeEgress: gomobile
+        // binds their setters though the sdk means them for a release alone
+        // (AN-37). Until a release opens them, no source of any flavor names one
+        val sourceSets = moduleFile("src/main/AndroidManifest.xml").parentFile!!.parentFile!!
+            .listFiles { file -> file.isDirectory && !file.name.startsWith("test") && !file.name.startsWith("androidTest") }
+            .orEmpty()
+        val sources = sourceSets
+            .flatMap { sourceSet -> sourceSet.walkTopDown().filter { it.extension == "kt" || it.extension == "java" } }
+        assertTrue("${sources.size} sources", 100 < sources.size)
+        val naming = sources
+            .filter { withoutComments(it.readText()).contains("enableBridge", ignoreCase = true) }
+            .map { it.name }
+        assertEquals(emptyList<String>(), naming)
     }
 
     @Test
