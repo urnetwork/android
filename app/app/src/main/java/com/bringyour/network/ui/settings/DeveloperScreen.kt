@@ -45,6 +45,9 @@ import androidx.navigation.NavController
 import com.bringyour.network.R
 import com.bringyour.network.BuildConfig
 import com.bringyour.network.ui.wallet.EarningsDebugFlags
+import com.bringyour.network.sidecar.SidecarHostDetail
+import com.bringyour.network.sidecar.SidecarHostState
+import com.bringyour.network.sidecar.sidecarStateWords
 import androidx.compose.runtime.collectAsState
 import com.bringyour.network.ui.components.URSwitch
 import com.bringyour.network.ui.components.URTextInputLabel
@@ -55,6 +58,8 @@ import com.bringyour.network.ui.theme.RedDark
 import com.bringyour.network.ui.theme.TextDanger
 import com.bringyour.network.ui.theme.TextMuted
 import com.bringyour.network.ui.theme.TopBarTitleTextStyle
+import com.bringyour.network.ui.theme.URNetworkTheme
+import androidx.compose.ui.tooling.preview.Preview
 import com.bringyour.network.utils.formatByteCountCompact
 import com.bringyour.sdk.Exit
 import kotlinx.coroutines.delay
@@ -174,12 +179,19 @@ private fun DeveloperContent(developerViewModel: DeveloperViewModel) {
     }
 
     // Debug builds only: the sidecar gate's switch, which shows the five-tab
-    // shell (Connect, Burner, Bot, Support, Account) in place of today's tabs.
-    // A release build has no switch and keeps the gate closed (SidecarAppGate)
+    // shell (Connect, Burner, Bot, Support, Account) in place of today's tabs,
+    // and the sidecar's line beneath it: its state in a person's words, the
+    // core's own state and reason, and this sidecar's id. A release build has
+    // no switch and keeps the gate closed (SidecarAppGate), so it runs no
+    // sidecar to show
     if (BuildConfig.DEBUG) {
         SidecarShellSetting(
             on = developerViewModel.sidecarShell.collectAsState().value,
             setOn = developerViewModel.setSidecarShell,
+        )
+        SidecarHostLine(
+            state = developerViewModel.sidecarHostState.collectAsState().value,
+            detail = developerViewModel.sidecarHostDetail.collectAsState().value,
         )
     }
 
@@ -1330,7 +1342,7 @@ private fun SidecarShellSetting(
     setOn: (Boolean) -> Unit,
 ) {
     Spacer(modifier = Modifier.height(16.dp))
-    URTextInputLabel(text = "Sidecar (debug)")
+    URTextInputLabel(text = stringResource(id = R.string.dev_sidecar_debug))
     Row(
         modifier = Modifier
             .fillMaxWidth()
@@ -1338,10 +1350,97 @@ private fun SidecarShellSetting(
         horizontalArrangement = Arrangement.SpaceBetween,
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Text("Five-tab shell: Burner, Bot and the new Support", style = MaterialTheme.typography.bodyMedium)
+        Text(stringResource(id = R.string.dev_sidecar_shell), style = MaterialTheme.typography.bodyMedium)
         URSwitch(
             checked = on,
             toggle = { setOn(!on) },
+        )
+    }
+}
+
+/**
+ * The sidecar's line: its state in a person's words (SidecarStatePresentation),
+ * the sdk's message where a refusal carried one, shown as the sdk wrote it,
+ * then the core's own state and reason as GetState and GetStateReason name
+ * them, and this sidecar's id once it has one.
+ */
+@Composable
+private fun SidecarHostLine(
+    state: SidecarHostState,
+    detail: SidecarHostDetail,
+) {
+    val words = sidecarStateWords(state)
+    Column(modifier = Modifier.padding(bottom = 8.dp)) {
+        Text(stringResource(id = words.lineId), style = MaterialTheme.typography.bodyMedium)
+        val message = words.message.ifEmpty { detail.message }
+        if (message.isNotEmpty()) {
+            Text(message, style = MaterialTheme.typography.bodySmall, color = TextMuted)
+        }
+        if (detail.coreState.isNotEmpty()) {
+            Text(
+                stringResource(id = R.string.dev_sidecar_core_state, detail.coreState),
+                style = MaterialTheme.typography.bodySmall,
+                color = TextMuted,
+            )
+        }
+        if (detail.coreReason.isNotEmpty()) {
+            Text(
+                stringResource(id = R.string.dev_sidecar_core_reason, detail.coreReason),
+                style = MaterialTheme.typography.bodySmall,
+                color = TextMuted,
+            )
+        }
+        Text(
+            if (detail.sidecarId.isNotEmpty()) {
+                stringResource(id = R.string.dev_sidecar_id, detail.sidecarId)
+            } else {
+                stringResource(id = R.string.dev_sidecar_no_id)
+            },
+            style = MaterialTheme.typography.bodySmall,
+            color = TextMuted,
+        )
+    }
+}
+
+@Preview
+@Composable
+private fun SidecarHostLineOnlinePreview() {
+    URNetworkTheme {
+        SidecarHostLine(
+            state = SidecarHostState.Online,
+            detail = SidecarHostDetail(coreState = "online", sidecarId = "0a0b0c0d-0e0f-4a1b-8c2d-3e4f5a6b7c8d"),
+        )
+    }
+}
+
+@Preview
+@Composable
+private fun SidecarHostLineNotPreviewPreview() {
+    URNetworkTheme {
+        SidecarHostLine(
+            state = SidecarHostState.Unavailable(
+                SidecarHostState.UNAVAILABLE_NOT_PREVIEW,
+                "This network cannot hold sidecar clients yet.",
+            ),
+            detail = SidecarHostDetail(
+                coreState = "unenrolled",
+                message = "This network cannot hold sidecar clients yet.",
+            ),
+        )
+    }
+}
+
+@Preview
+@Composable
+private fun SidecarHostLineSessionEndedPreview() {
+    URNetworkTheme {
+        SidecarHostLine(
+            state = SidecarHostState.Unenrolled(SidecarHostState.CORE_REASON_SESSION_ENDED),
+            detail = SidecarHostDetail(
+                coreState = "unenrolled",
+                coreReason = "session_ended",
+                sidecarId = "0a0b0c0d-0e0f-4a1b-8c2d-3e4f5a6b7c8d",
+            ),
         )
     }
 }

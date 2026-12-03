@@ -11,6 +11,9 @@ import com.bringyour.network.NetworkSpaceManagerProvider
 import com.bringyour.network.clearDiagnosticsLogs
 import com.bringyour.network.R
 import com.bringyour.network.sidecar.SidecarAppGate
+import com.bringyour.network.sidecar.SidecarHost
+import com.bringyour.network.sidecar.SidecarHostDetail
+import com.bringyour.network.sidecar.SidecarHostState
 import com.bringyour.network.utils.formatByteCountCompact
 import com.bringyour.sdk.Exit
 import com.bringyour.sdk.ReliabilityMetrics
@@ -41,6 +44,7 @@ class DeveloperViewModel @Inject constructor(
     private val deviceManager: DeviceManager,
     private val networkSpaceManagerProvider: NetworkSpaceManagerProvider,
     private val sidecarAppGate: SidecarAppGate,
+    private val sidecarHost: SidecarHost,
 ) : ViewModel() {
 
     /**
@@ -53,6 +57,15 @@ class DeveloperViewModel @Inject constructor(
     val setSidecarShell: (Boolean) -> Unit = { on ->
         sidecarAppGate.setDeveloperShell(on)
     }
+
+    /**
+     * Where the sidecar role stands (sidecar/SdkSidecarHost.kt), drawn in a
+     * person's words on the Developer screen's sidecar line.
+     */
+    val sidecarHostState: StateFlow<SidecarHostState> get() = sidecarHost.state
+
+    /** The core's own state and reason, this sidecar's id and the last refusal's message, beneath it. */
+    val sidecarHostDetail: StateFlow<SidecarHostDetail> get() = sidecarHost.detail
 
     var exits by mutableStateOf<List<Exit>>(listOf())
         private set

@@ -11,7 +11,8 @@ import org.junit.Test
  * The sdk host as wired into the app, read from the sources where it calls
  * the sdk, which a JVM test cannot load: the Sidecar it opens (its
  * components, host class, directories and signer), where the application
- * starts it, and what it follows. The rules are SidecarLifecycleTest's.
+ * starts it, what it follows, and the Developer screen's sidecar line. The
+ * rules are SidecarLifecycleTest's.
  */
 class SidecarHostWiringTest {
     companion object {
@@ -92,5 +93,17 @@ class SidecarHostWiringTest {
         assertTrue(application.contains("lateinit var sidecarHost: com.bringyour.network.sidecar.SdkSidecarHost"))
         val initialize = between(application, "private fun initializeApplicationState() {", "\n    }\n")
         assertTrue(initialize.contains("sidecarHost.start()"))
+    }
+
+    @Test
+    fun theDevelopersSidecarLineIsADebugBuildsBesideTheSwitch() {
+        val developer = source("ui/settings/DeveloperScreen.kt")
+        val debug = between(developer, "if (BuildConfig.DEBUG) {\n        SidecarShellSetting(", "\n    }\n")
+        assertTrue(debug.contains("SidecarHostLine("))
+        assertTrue(debug.contains("state = developerViewModel.sidecarHostState.collectAsState().value,"))
+        assertTrue(debug.contains("detail = developerViewModel.sidecarHostDetail.collectAsState().value,"))
+        // its labels are the store's, not English literals
+        assertFalse(developer.contains("\"Sidecar (debug)\""))
+        assertTrue(developer.contains("R.string.dev_sidecar_debug"))
     }
 }
