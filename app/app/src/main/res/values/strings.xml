@@ -4,10 +4,15 @@
     <string name="a_seedphrase_lets_you_recover_your_account">A seedphrase lets you recover your account if you lose access.</string>
     <string name="a_seedphrase_lets_you_recover_your_account_2">A seedphrase lets you recover your account if you lose access. Store it safely.</string>
     <string name="account">Account</string>
+    <string name="account_bridge">Bridge</string>
     <string name="account_code_expired">That code expired or was already used. Ask for a new one.</string>
     <string name="account_code_invalid">That code is wrong. Check it and try again.</string>
     <string name="account_code_send_failed">The code could not be sent. Please try again.</string>
+    <string name="account_compute_balance">Compute balance</string>
+    <string name="account_connected_apps">Connected apps</string>
     <string name="account_isn_t_ready_for_purchases">Your account isn\'t ready for purchases. Please restart the app and try again.</string>
+    <string name="account_storage">Storage</string>
+    <string name="account_team">Team</string>
     <string name="account_too_many_tries">Too many tries. Please try again later.</string>
     <string name="active_extenders">Active extenders</string>
     <string name="activity">Activity</string>
@@ -264,6 +269,15 @@
     <string name="close">Close</string>
     <string name="code">Code</string>
     <string name="collapsed">Collapsed</string>
+    <string name="coming_bot_line">A private AI that runs local models or models in secure enclaves, with every agent\'s work in view.</string>
+    <string name="coming_bridge_line">Every device on your network, its addresses, and every way to reach what it offers.</string>
+    <string name="coming_burner_line">Fully encrypted, searchable email whose mail server runs on your own device, with a fresh address and password for every site.</string>
+    <string name="coming_compute_balance_line">Your compute balance, and where it was spent in the last 30 days and all time.</string>
+    <string name="coming_connected_apps_line">The sites you signed in to with URnetwork, with a way to revoke each one.</string>
+    <string name="coming_soon">Coming soon</string>
+    <string name="coming_storage_line">Where your network\'s data lives, and how to move it.</string>
+    <string name="coming_support_line">Write to the URnetwork support team, attach your logs, and read their replies here.</string>
+    <string name="coming_team_line">Add people and devices to your team, give them roles, and use your own domain and sign-in.</string>
     <string name="commitment_issues">Commitment issues?</string>
     <string name="community_edition">Community Edition</string>
     <string name="community_edition_details">Get free access to the community edition.</string>
@@ -1424,6 +1438,7 @@
     <string name="settings_add_quick_tile_description">Connect and disconnect from the Quick Settings panel and the lock screen.</string>
     <string name="settings_add_widgets">Add Home Screen widgets</string>
     <string name="settings_add_widgets_description">Quick connect, transfer balance, providers on the globe and your top contracts.</string>
+    <string name="settings_rate_urnetwork">Rate URnetwork</string>
     <string name="settings_trial_reminder">Trial reminder</string>
     <string name="settings_trial_reminder_description">Notify me 2 days before my free trial ends</string>
     <string name="share">Share</string>
@@ -1570,6 +1585,8 @@
     <string name="switch_account_details">Do you want to disconnect from %1$s and switch accounts?</string>
     <string name="sync_device_location_with_oldest_provider">Sync device location with oldest provider</string>
     <string name="sync_device_location_with_provider">Sync device location with provider</string>
+    <string name="tab_bot" translatable="false">Bot</string>
+    <string name="tab_burner" translatable="false">Burner</string>
     <string name="tao_amount_linux">%1$s TAO</string>
     <string name="tap_to_connect">Tap to connect</string>
     <string name="tap_to_refetch">Tap to try and fetch location.</string>
