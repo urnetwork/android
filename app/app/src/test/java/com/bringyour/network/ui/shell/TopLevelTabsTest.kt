@@ -170,6 +170,14 @@ class TopLevelTabsTest {
     }
 
     @Test
+    fun aSupportReplysNotificationOpensTheConversationsTabWhereThereIsOne() {
+        assertEquals(LinkLanding.SupportTab, linkLanding(QuickConnectActivity.ROUTE_SUPPORT, gateOpen = true))
+        // one still shown after the gate closed: the conversation's tab is
+        // gone, and today's Support tab is the survey, not the conversation
+        assertEquals(LinkLanding.ConnectTab, linkLanding(QuickConnectActivity.ROUTE_SUPPORT, gateOpen = false))
+    }
+
+    @Test
     fun theFeedbackLinkOpensTheSurveyWhereEachSetKeepsIt() {
         val feedback = OnboardingLink.ROUTE_PREFIX + OnboardingLink.STEP_FEEDBACK
         // today: from Account, the Support tab's survey

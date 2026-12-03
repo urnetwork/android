@@ -158,6 +158,8 @@ import com.bringyour.network.ui.shell.linkLanding
 import com.bringyour.network.ui.shell.tabForDestination
 import com.bringyour.network.ui.shell.tabSelection
 import com.bringyour.network.ui.support.SupportConversationScreen
+import com.bringyour.network.ui.support.SupportNoticesViewModel
+import com.bringyour.network.ui.support.SupportTabBadge
 import androidx.compose.foundation.layout.Column
 import com.bringyour.network.ui.settings.SettingsViewModel
 import com.bringyour.network.ui.shared.viewmodels.OverlayViewModel
@@ -319,6 +321,7 @@ private fun MainNavHostContent(
     locationsListViewModel: LocationsListViewModel = hiltViewModel<LocationsListViewModel>(),
     networkReliabilityViewModel: NetworkReliabilityViewModel = hiltViewModel<NetworkReliabilityViewModel>(),
     solanaPaymentViewModel: SolanaPaymentViewModel = hiltViewModel<SolanaPaymentViewModel>(),
+    supportNoticesViewModel: SupportNoticesViewModel = hiltViewModel<SupportNoticesViewModel>(),
 ) {
 
     val currentTopLevelRoute by mainNavViewModel.currentTopLevelRoute.collectAsState()
@@ -339,6 +342,9 @@ private fun MainNavHostContent(
     // the shell's content (ST1)
     val sidecarShell by mainNavViewModel.sidecarShell.collectAsState()
     val migrationBar by mainNavViewModel.migrationBar.collectAsState()
+    // support's unread replies, the Support tab's badge in the shell; it also
+    // posts their notifications while the conversation is off screen
+    val supportUnread by supportNoticesViewModel.unread.collectAsState()
 
     val navItemColors = NavigationSuiteDefaults.itemColors(
         navigationBarItemColors = NavigationBarItemDefaults.colors(
@@ -486,6 +492,8 @@ private fun MainNavHostContent(
                 selectTopLevelRoute(TopLevelScaffoldRoutes.ACCOUNT_CONTAINER)
                 landing.push.forEach { route -> navController.navigate(route) }
             }
+            // a support reply's notification: the conversation's tab
+            LinkLanding.SupportTab -> selectTopLevelRoute(TopLevelScaffoldRoutes.SUPPORT_CONVERSATION)
             // the Get Pro screen, which shows the welcome offer while it is active
             LinkLanding.EmailOffer -> {
                 selectTopLevelRoute(TopLevelScaffoldRoutes.ACCOUNT_CONTAINER)
@@ -1105,6 +1113,13 @@ private fun MainNavHostContent(
                                         null
                                     },
                                     alwaysShowLabel = true,
+                                    // support's unread replies, in the shell alone:
+                                    // today's Support tab is the survey
+                                    badge = if (screen == TopLevelScaffoldRoutes.SUPPORT_CONVERSATION && 0 < supportUnread) {
+                                        @Composable { SupportTabBadge(unread = supportUnread) }
+                                    } else {
+                                        null
+                                    },
                                     selected = screen == currentTopLevelRoute,
                                     onClick = { selectTopLevelRoute(screen) },
                                     colors = navItemColors,

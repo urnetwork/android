@@ -112,15 +112,21 @@ sealed interface LinkLanding {
     // the Account tab, then Get Pro as the campaign email's link opens it
     data object EmailOffer : LinkLanding
 
+    // the shell's Support tab, at the conversation (S1)
+    data object SupportTab : LinkLanding
+
     // the Connect tab as it was left, then this screen if any
     data class Connect(val push: Route?) : LinkLanding
 }
 
 /**
  * Where [route] (MainApplication.widgetRoute: QuickConnectActivity's routes
- * and OnboardingLink's) lands. The same under both tab sets but for the
+ * and OnboardingLink's) lands. The same under both tab sets but for two. The
  * feedback email's link: the survey is the Support tab with the gate closed,
- * and Account › Settings › Rate URnetwork with it open (Q-UI-16).
+ * and Account › Settings › Rate URnetwork with it open (Q-UI-16). And a
+ * support reply's notification, which only the shell posts: one still shown
+ * after the gate closed lands on Connect, since the conversation's tab is
+ * gone.
  */
 fun linkLanding(route: String, gateOpen: Boolean): LinkLanding {
     if (route == QuickConnectActivity.ROUTE_CONNECT ||
@@ -137,6 +143,9 @@ fun linkLanding(route: String, gateOpen: Boolean): LinkLanding {
     if (route == QuickConnectActivity.ROUTE_SUBSCRIPTION) {
         // the trial reminder: Settings, where the plan row shows the trial
         return LinkLanding.Account(listOf(Route.Settings))
+    }
+    if (route == QuickConnectActivity.ROUTE_SUPPORT) {
+        return if (gateOpen) LinkLanding.SupportTab else LinkLanding.ConnectTab
     }
     val step = OnboardingLink.stepForRoute(route)
     if (step != null) {
