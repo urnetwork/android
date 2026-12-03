@@ -52,6 +52,17 @@ fun navigationLayoutFor(widthDp: Float, heightDp: Float, tabletop: Boolean): Nav
 fun isMediumWidthOrWider(widthDp: Float): Boolean =
     widthDp >= WindowSizeClass.WIDTH_DP_MEDIUM_LOWER_BOUND
 
+/**
+ * Whether a screen with a list-detail layout of its own takes it in a pane
+ * [paneWidthDp] wide beside another screen's list: by the pane's width, as
+ * a screen with the window to itself goes by the window's. Account ›
+ * Leaderboard opens beside Account's list from medium width in the five-tab
+ * shell (DESIGN-UI.md Q-UI-17), so in a medium window, whose detail pane is
+ * narrow, the board keeps its phone layout, "Your network" above the
+ * ranking, and splits again only in a pane of medium width.
+ */
+fun paneListDetail(paneWidthDp: Float): Boolean = isMediumWidthOrWider(paneWidthDp)
+
 /** How the connect screen arranges the connect graphic and the drawer's statistics. */
 enum class ConnectArrangement {
     /** Compact width: the phone layout, the connect graphic above the drawer. */

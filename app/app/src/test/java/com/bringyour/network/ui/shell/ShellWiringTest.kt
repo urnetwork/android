@@ -147,6 +147,19 @@ class ShellWiringTest {
     }
 
     @Test
+    fun accountsLeaderboardGoesByItsPaneAndLeavesItsTitleToTheTopBar() {
+        val screen = source("ui/leaderboard/AccountLeaderboardScreen.kt")
+        val board = between(screen, "BoxWithConstraints(", "\n        }\n")
+        assertTrue(board.contains("listDetail = paneListDetail(maxWidth.value),"))
+        assertTrue(board.contains("showTitle = false,"))
+        // the Leaderboard tab keeps the window's rule and its title
+        val leaderboard = source("ui/leaderboard/LeaderboardScreen.kt")
+        assertTrue(leaderboard.contains("listDetail: Boolean = LocalWindowLayout.current.isMediumWidthOrWider,"))
+        assertTrue(leaderboard.contains("showTitle: Boolean = true,"))
+        assertFalse(leaderboard.contains("val listDetail = windowLayout.isMediumWidthOrWider"))
+    }
+
+    @Test
     fun theDeveloperSwitchIsADebugBuildsAlone() {
         val developer = source("ui/settings/DeveloperScreen.kt")
         assertTrue(developer.contains("if (BuildConfig.DEBUG) {\n        SidecarShellSetting("))

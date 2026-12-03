@@ -93,6 +93,11 @@ private const val LEADERBOARD_TAB_PROTOCOL = 2
  * "Claim on Earnings". `protocolTabRequested` (Earnings' "See the Protocol
  * leaderboard") shows the Protocol tab at its top, once: `onProtocolTabShown`
  * consumes the request.
+ *
+ * As the Leaderboard tab it splits by the window. Pushed from Account in the
+ * five-tab shell (AccountLeaderboardScreen), it sits in a pane beside
+ * Account's list from medium width, so that screen passes [listDetail] for
+ * its pane and [showTitle] false, its top bar holding the title.
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -101,6 +106,11 @@ fun LeaderboardScreen(
     onOpenEarnings: () -> Unit = {},
     protocolTabRequested: Boolean = false,
     onProtocolTabShown: () -> Unit = {},
+    // the list-detail layout: the ranking with "Your network" beside it
+    // instead of above the list; the tab's from medium width
+    listDetail: Boolean = LocalWindowLayout.current.isMediumWidthOrWider,
+    // the board's title above its tabs, where no top bar holds it
+    showTitle: Boolean = true,
 ) {
 
     val refreshState = rememberPullToRefreshState()
@@ -126,10 +136,9 @@ fun LeaderboardScreen(
     var showEmojiSheet by rememberSaveable { mutableStateOf(false) }
     val scope = rememberCoroutineScope()
 
-    // medium width and up is a list-detail layout: the ranking with its tabs
-    // at the start, "Your network" beside it instead of above the list
+    // the list-detail layout puts the ranking with its tabs at the start,
+    // "Your network" beside it instead of above the list, split at a fold
     val windowLayout = LocalWindowLayout.current
-    val listDetail = windowLayout.isMediumWidthOrWider
     var paneRowInWindow by remember { mutableStateOf(Rect.Zero) }
     val density = LocalDensity.current
     val listOnLeft = LocalLayoutDirection.current == LayoutDirection.Ltr
@@ -185,6 +194,7 @@ fun LeaderboardScreen(
 
                 LeaderboardTabs(
                     selectedTab = selectedTab,
+                    showTitle = showTitle,
                     onTabTap = { tab ->
                         val changed = tab != selectedTab
                         selectedTab = tab
@@ -403,6 +413,8 @@ private fun YourNetworkPane(
 @Composable
 private fun LeaderboardTabs(
     selectedTab: Int,
+    // the board's title above the tabs; a top bar may hold it instead
+    showTitle: Boolean,
     onTabTap: (Int) -> Unit,
 ) {
     val tabs = listOf(
@@ -414,12 +426,14 @@ private fun LeaderboardTabs(
     Column(
         modifier = Modifier.padding(start = 16.dp, top = 16.dp, end = 16.dp),
     ) {
-        Text(
-            stringResource(id = R.string.leaderboard),
-            style = MaterialTheme.typography.headlineSmall,
-        )
+        if (showTitle) {
+            Text(
+                stringResource(id = R.string.leaderboard),
+                style = MaterialTheme.typography.headlineSmall,
+            )
 
-        Spacer(modifier = Modifier.height(16.dp))
+            Spacer(modifier = Modifier.height(16.dp))
+        }
 
         SingleChoiceSegmentedButtonRow(
             modifier = Modifier.fillMaxWidth()
