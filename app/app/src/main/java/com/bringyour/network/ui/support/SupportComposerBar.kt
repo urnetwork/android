@@ -81,6 +81,10 @@ internal fun SupportComposerBar(
     actions: SupportActions,
 ) {
     val composer = ui.composer
+    // the keyboard comes once for each time the model asks, and never because
+    // the screen was made again. Kept here rather than in the field, which is
+    // made only as the composer opens, after the model asked
+    var focusTaken by rememberSaveable { mutableIntStateOf(composerFocus) }
     if (composer is SupportComposer.Hidden) {
         return
     }
@@ -151,7 +155,8 @@ internal fun SupportComposerBar(
                         draft = draft,
                         setDraft = actions::editDraft,
                         enabled = !ui.sending,
-                        composerFocus = composerFocus,
+                        takesFocus = composerFocus != focusTaken,
+                        onFocusTaken = { focusTaken = composerFocus },
                     )
                 }
             }
@@ -359,17 +364,15 @@ private fun SupportTextField(
     draft: String,
     setDraft: (String) -> Unit,
     enabled: Boolean,
-    composerFocus: Int,
+    takesFocus: Boolean,
+    onFocusTaken: () -> Unit,
 ) {
     val focusRequester = remember { FocusRequester() }
     val focusManager = LocalFocusManager.current
-    // the keyboard comes once for each time the model asks, and never because
-    // the screen was made again
-    var focused by rememberSaveable { mutableIntStateOf(composerFocus) }
-    LaunchedEffect(composerFocus) {
-        if (composerFocus != focused) {
-            focused = composerFocus
+    LaunchedEffect(takesFocus) {
+        if (takesFocus) {
             runCatching { focusRequester.requestFocus() }
+            onFocusTaken()
         }
     }
     BasicTextField(

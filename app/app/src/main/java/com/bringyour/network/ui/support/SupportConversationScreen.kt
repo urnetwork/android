@@ -358,13 +358,15 @@ private fun SupportThread(
     val newestFirst = remember(rows) { rows.asReversed() }
     val listState = rememberLazyListState()
     // rows come in under the newest one: where it was in view, the new newest
-    // is brought into view, and a person reading further up is left there
-    val newestKey = newestFirst.firstOrNull()?.key
+    // is brought into view, and a person reading further up is left there,
+    // unless it is the message they just sent
+    val newest = newestFirst.firstOrNull()
+    val newestKey = newest?.key
     val shownNewest = remember { arrayOf(newestKey) }
     SideEffect {
         if (shownNewest[0] != newestKey) {
             shownNewest[0] = newestKey
-            if (listState.firstVisibleItemIndex == 0) {
+            if (newest is SupportRow.Outbox || listState.firstVisibleItemIndex == 0) {
                 listState.requestScrollToItem(0)
             }
         }

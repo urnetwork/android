@@ -121,6 +121,17 @@ class SupportWiringTest {
     }
 
     @Test
+    fun theKeyboardTheModelAsksForIsKeptWhileTheFieldIsNotThereYet() {
+        // the field is made as the composer opens, after the model asked: a
+        // count kept in it would start at the new one and take no keyboard
+        val bar = source("ui/support/SupportComposerBar.kt")
+        val opening = between(bar, "internal fun SupportComposerBar(", "if (composer is SupportComposer.Hidden) {")
+        assertTrue(opening.contains("var focusTaken by rememberSaveable { mutableIntStateOf(composerFocus) }"))
+        assertTrue(bar.contains("takesFocus = composerFocus != focusTaken,"))
+        assertFalse(between(bar, "private fun SupportTextField(", "\n}\n").contains("rememberSaveable"))
+    }
+
+    @Test
     fun repliesArePlainTextWithNothingInThemToPress() {
         for (file in supportFiles) {
             val text = file.readText()
