@@ -3,6 +3,7 @@ package com.bringyour.network.ui.burner.search
 import android.os.Build
 import android.text.InputFilter
 import android.text.InputType
+import android.text.format.Formatter
 import android.view.View
 import android.view.inputmethod.EditorInfo
 import android.view.inputmethod.InputMethodManager
@@ -209,7 +210,7 @@ private fun BurnerSearchContent(
                     }
                 }
                 if (ui.progress.waiting != BurnerSearchWaiting.NONE) {
-                    item("waiting") { BurnerSearchWait(ui.progress.waiting, onMetered, onRetry) }
+                    item("waiting") { BurnerSearchWait(ui.progress, onMetered, onRetry) }
                 }
                 items(ui.categories, key = { "category:$it" }) { label ->
                     DropdownMenuItem(
@@ -441,12 +442,17 @@ private fun BurnerSearchResult(row: BurnerSearchRow, settings: BurnerSearchSetti
 }
 
 @Composable
-private fun BurnerSearchWait(waiting: BurnerSearchWaiting, onMetered: () -> Unit, onRetry: () -> Unit) {
-    when (waiting) {
+private fun BurnerSearchWait(progress: BurnerSearchProgress, onMetered: () -> Unit, onRetry: () -> Unit) {
+    when (progress.waiting) {
         BurnerSearchWaiting.METERED -> BurnerSearchAction(
             stringResource(R.string.burner_search_metered),
             stringResource(R.string.burner_search_download),
             onMetered,
+            detail = if (progress.fetchByteCount > 0) {
+                Formatter.formatShortFileSize(LocalContext.current, progress.fetchByteCount)
+            } else {
+                ""
+            },
         )
         BurnerSearchWaiting.OFFLINE -> BurnerSearchAction(
             stringResource(R.string.sidecar_state_offline),
@@ -459,9 +465,12 @@ private fun BurnerSearchWait(waiting: BurnerSearchWaiting, onMetered: () -> Unit
 }
 
 @Composable
-private fun BurnerSearchAction(line: String, button: String, act: () -> Unit) {
+private fun BurnerSearchAction(line: String, button: String, act: () -> Unit, detail: String = "") {
     Column {
         BurnerNoteLine(line, color = Amber)
+        if (detail.isNotEmpty()) {
+            BurnerNoteLine(detail, color = TextMuted)
+        }
         TextButton(onClick = act) { Text(button) }
     }
 }
