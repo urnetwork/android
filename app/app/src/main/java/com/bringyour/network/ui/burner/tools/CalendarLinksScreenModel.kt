@@ -6,6 +6,7 @@ import androidx.compose.runtime.setValue
 import com.bringyour.network.sidecar.SidecarHostState
 import com.bringyour.network.sidecar.sidecarSurfaceRuns
 import com.bringyour.network.sidecar.sidecarSurfaceShows
+import java.util.concurrent.atomic.AtomicBoolean
 
 internal sealed interface CalendarLinksRead {
     data class Loaded(val rows: List<CalendarLinkRow>) : CalendarLinksRead
@@ -16,8 +17,20 @@ internal sealed interface CalendarLinksRead {
 /** One controller belongs to one open Sidecar and authenticated sign-in. */
 internal interface CalendarLinksController {
     val current: Boolean
+    val runnable: Boolean
 
-    fun read(answer: (CalendarLinksRead) -> Unit)
+    fun read(request: CalendarLinksRequest, answer: (CalendarLinksRead) -> Unit)
+}
+
+/** Retiring a request stops a queued native read and drops a reply already in flight. */
+internal class CalendarLinksRequest {
+    private val running = AtomicBoolean(true)
+
+    val active: Boolean get() = running.get()
+
+    fun cancel() {
+        running.set(false)
+    }
 }
 
 internal sealed interface CalendarLinksStatus {
@@ -42,7 +55,7 @@ internal class CalendarLinksScreenModel(private val post: (() -> Unit) -> Unit) 
     private var host: SidecarHostState = SidecarHostState.Off
     private var controller: CalendarLinksController? = null
     private var visible = false
-    private var pending: Any? = null
+    private var pending: CalendarLinksRequest? = null
     private var rows: List<CalendarLinkRow> = emptyList()
     private var lastRead: CalendarLinksStatus = CalendarLinksStatus.Host(SidecarHostState.Starting)
     private var scrollVersion = 0L
@@ -53,12 +66,12 @@ internal class CalendarLinksScreenModel(private val post: (() -> Unit) -> Unit) 
         this.host = host
         if (controller !== current) {
             controller = current
-            pending = null
+            cancelRead()
             rows = emptyList()
             lastRead = CalendarLinksStatus.Host(SidecarHostState.Starting)
             scrollVersion += 1
         }
-        if (!sidecarSurfaceRuns(host)) pending = null
+        if (!sidecarSurfaceRuns(host)) cancelRead()
         if (changed) read()
         else render()
     }
@@ -71,27 +84,36 @@ internal class CalendarLinksScreenModel(private val post: (() -> Unit) -> Unit) 
 
     fun hide() {
         visible = false
-        pending = null
+        cancelRead()
         render()
     }
 
     fun retry() = read()
 
+    private fun cancelRead() {
+        pending?.cancel()
+        pending = null
+    }
+
     private fun read() {
         val source = controller
-        if (!visible || !sidecarSurfaceRuns(host) || source?.current != true || pending != null) {
+        if (!visible || !sidecarSurfaceRuns(host) || source?.runnable != true || pending != null) {
             render()
             return
         }
-        val request = Any()
+        val request = CalendarLinksRequest()
         pending = request
         render()
-        source.read { answer ->
+        source.read(request) { answer ->
             post {
                 if (pending !== request) return@post
-                pending = null
+                cancelRead()
                 if (!source.current) {
                     setSource(host, null)
+                    return@post
+                }
+                if (!source.runnable) {
+                    render()
                     return@post
                 }
                 when (answer) {
@@ -112,7 +134,7 @@ internal class CalendarLinksScreenModel(private val post: (() -> Unit) -> Unit) 
     }
 
     private fun render() {
-        val active = visible && sidecarSurfaceRuns(host) && controller?.current == true
+        val active = visible && sidecarSurfaceRuns(host) && controller?.runnable == true
         val status = when {
             !visible || !sidecarSurfaceRuns(host) -> CalendarLinksStatus.Host(host)
             !active -> CalendarLinksStatus.Host(SidecarHostState.NotSignedIn)

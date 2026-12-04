@@ -29,6 +29,7 @@ private data class CalendarLinkFields(
     val label: String,
     val form: String,
     val calendar: String,
+    val egress: String,
     val host: String? = null,
     val writable: Boolean,
     @SerialName("default") val isDefault: Boolean,
@@ -64,8 +65,13 @@ private fun decodeCalendarLinkRows(answer: JsonArray): CalendarLinksRead {
             return CalendarLinksRead.Failed
         }
         val label = fields.label
-        if (!calendarLinkLabel.matches(label) || !validCalendarLinkForm(fields.form)) return CalendarLinksRead.Failed
-        val calendar = burnerLine(fields.calendar).takeIf { it.isNotEmpty() && !it.equals(label, ignoreCase = true) }
+        val calendarName = burnerLine(fields.calendar)
+        if (!calendarLinkLabel.matches(label) || calendarName.isBlank() || !validCalendarLinkForm(fields.form) ||
+            (fields.egress != "auto" && fields.egress != "direct") || (fields.form == "ics" && fields.writable)
+        ) {
+            return CalendarLinksRead.Failed
+        }
+        val calendar = calendarName.takeUnless { it.equals(label, ignoreCase = true) }
         val host = safeCalendarLinkHost(fields.host)?.takeUnless {
             it.equals(label, ignoreCase = true) || it.equals(calendar, ignoreCase = true)
         }

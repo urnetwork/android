@@ -3,17 +3,19 @@ package com.bringyour.network.ui.burner.tools
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.bringyour.network.sidecar.SidecarHost
+import com.bringyour.network.sidecar.SidecarHostState
+import com.bringyour.network.sidecar.SidecarMemberEnrollment
 import com.bringyour.network.sidecar.SidecarSdkAccess
-import com.bringyour.network.sidecar.SidecarSignInBinding
-import com.bringyour.network.sidecar.sidecarSurfaceForgets
 import com.bringyour.network.sidecar.sidecarSurfaceRuns
-import com.bringyour.sdk.Api
 import com.bringyour.sdk.Sidecar
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.channels.Channel
+import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 @HiltViewModel
 class CalendarLinksViewModel @Inject constructor(
@@ -22,43 +24,73 @@ class CalendarLinksViewModel @Inject constructor(
 ) : ViewModel() {
     internal val model = CalendarLinksScreenModel(post = { block -> viewModelScope.launch { block() } })
     private var controller: SdkCalendarLinksController? = null
+    private val reads = Channel<() -> Unit>(Channel.CONFLATED)
 
     init {
+        viewModelScope.launch(Dispatchers.IO) {
+            for (read in reads) read()
+        }
         viewModelScope.launch {
-            combine(host.state, access.sidecar, access.teamSignInChanges) { _, _, _ -> Unit }
-                .collect { syncSource() }
+            combine(host.state, access.sidecar, access.teamSignInChanges, access.memberEnrollmentChanges) { _, _, _, _ -> Unit }
+                .collectLatest { syncSource() }
         }
     }
 
-    private fun syncSource() {
+    override fun onCleared() {
+        model.hide()
+        reads.close()
+    }
+
+    private suspend fun syncSource() {
         val sidecar = access.sidecar.value
-        controller = if (sidecar == null) null else {
-            controller?.takeIf { it.sidecar === sidecar && it.current }
-                ?: access.teamSignIn(sidecar)?.let { SdkCalendarLinksController(sidecar, it) }
+        val currentHost = host.state.value
+        val retained = controller?.takeIf { it.sidecar === sidecar && it.current }
+        if (retained != null || sidecar == null || !sidecarSurfaceRuns(currentHost)) {
+            controller = retained
+            model.setSource(currentHost, retained)
+            return
         }
-        model.setSource(host.state.value, controller)
+
+        val unavailable = if (access.teamSignIn(sidecar)?.current == true) {
+            SidecarHostState.Unavailable(SidecarHostState.UNAVAILABLE_UNKNOWN_STATE)
+        } else {
+            SidecarHostState.NotSignedIn
+        }
+        controller = null
+        model.setSource(unavailable, null)
+        val enrollment = withContext(Dispatchers.IO) { access.memberEnrollment(sidecar) }
+        if (access.sidecar.value !== sidecar || host.state.value != currentHost || enrollment?.current != true) return
+        val source = SdkCalendarLinksController(sidecar, enrollment)
+        controller = source
+        model.setSource(currentHost, source)
     }
 
     private inner class SdkCalendarLinksController(
         val sidecar: Sidecar,
-        private val signIn: SidecarSignInBinding<Api>,
+        private val enrollment: SidecarMemberEnrollment,
     ) : CalendarLinksController {
         override val current: Boolean
-            get() = access.sidecar.value === sidecar && signIn.current && !sidecarSurfaceForgets(host.state.value)
+            get() = access.sidecar.value === sidecar && enrollment.current
 
-        override fun read(answer: (CalendarLinksRead) -> Unit) {
-            viewModelScope.launch(Dispatchers.IO) {
-                if (!current || !sidecarSurfaceRuns(host.state.value)) {
-                    answer(CalendarLinksRead.Failed)
-                    return@launch
+        override val runnable: Boolean get() = current && sidecarSurfaceRuns(host.state.value)
+
+        override fun read(request: CalendarLinksRequest, answer: (CalendarLinksRead) -> Unit) {
+            reads.trySend(runRead@{
+                if (!request.active) return@runRead
+                if (!runnable || !enrollment.verifiedForRead()) {
+                    answer(CalendarLinksRead.Refused)
+                    return@runRead
                 }
+                if (!request.active) return@runRead
                 val result = try {
-                    decodeCalendarLinks(sidecar.calendar().links())
+                    decodeCalendarLinks(sidecar.calendar().linksForMember(enrollment.expectedMemberId))
                 } catch (_: Exception) {
                     CalendarLinksRead.Failed
                 }
-                answer(if (current && sidecarSurfaceRuns(host.state.value)) result else CalendarLinksRead.Failed)
-            }
+                if (request.active) {
+                    answer(if (runnable && enrollment.verifiedForRead()) result else CalendarLinksRead.Refused)
+                }
+            })
         }
     }
 }

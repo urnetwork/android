@@ -55,6 +55,9 @@ class CalendarLinksJsonTest {
             listContaining(personal.replace("\"default\":true", "\"default\":\"true\"")),
             listContaining(personal.replace("\"label\":\"personal\"", "\"label\":123")),
             listContaining(personal.replace("\"calendar\":\"Personal\",", "")),
+            listContaining(personal.replace("\"calendar\":\"Personal\"", "\"calendar\":\"\"")),
+            listContaining(personal.replace(",\"egress\":\"auto\"", "")),
+            listContaining(holidays.replace("\"writable\":false", "\"writable\":true")),
             "[$personal,$personal]",
         )
         invalid.forEach { assertEquals(CalendarLinksRead.Failed, decodeCalendarLinks(it)) }

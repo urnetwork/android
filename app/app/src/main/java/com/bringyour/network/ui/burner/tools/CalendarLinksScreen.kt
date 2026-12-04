@@ -5,6 +5,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -27,8 +28,10 @@ import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.key
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.ProgressBarRangeInfo
@@ -38,6 +41,8 @@ import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.progressBarRangeInfo
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import com.bringyour.network.R
@@ -77,64 +82,92 @@ internal fun CalendarLinksScreen(viewModel: CalendarLinksViewModel, onBack: () -
     ) { padding ->
         val showingRows = ui.rows.isNotEmpty()
         val status = ui.status
-        LazyColumn(
-            modifier = Modifier.padding(padding).tabletReadableColumn().fillMaxSize()
-                .then(if (showingRows && status == CalendarLinksStatus.Loading) {
-                    Modifier.semantics {
-                        stateDescription = loading
-                        progressBarRangeInfo = ProgressBarRangeInfo.Indeterminate
-                        liveRegion = LiveRegionMode.Polite
-                    }
-                } else Modifier),
-            state = if (showingRows) listScroll else statusScroll,
-            contentPadding = PaddingValues(16.dp),
-            verticalArrangement = Arrangement.spacedBy(12.dp),
-        ) {
-            itemsIndexed(ui.rows, key = { _, row -> row.repoId }) { index, row ->
-                CalendarLinkCard(reserveStatusSpace = index == 0) {
-                    Text(row.label, style = MaterialTheme.typography.titleMedium)
-                    row.calendar?.let { Text(it, style = MaterialTheme.typography.bodyMedium) }
-                    row.host?.let { CalendarLinkDetail(it) }
-                    CalendarLinkDetail(
-                        stringResource(id = if (row.writable) R.string.calendar_links_writable else R.string.calendar_links_read_only),
-                    )
-                    if (row.isDefault) CalendarLinkDetail(stringResource(id = R.string.calendar_links_default))
-                }
+        Column(Modifier.padding(padding).tabletReadableColumn().fillMaxSize()) {
+            if (showingRows && status == CalendarLinksStatus.Failed) {
+                CalendarLinksRefreshFailure(onRetry = model::retry)
             }
-            when (status) {
-                is CalendarLinksStatus.Host -> item {
-                    val words = sidecarStateWords(status.state)
-                    CalendarLinksMessage(stringResource(id = words.lineId), detail = words.message)
+            LazyColumn(
+                modifier = Modifier.weight(1f).fillMaxWidth()
+                    .then(if (showingRows && status == CalendarLinksStatus.Loading) {
+                        Modifier.semantics {
+                            stateDescription = loading
+                            progressBarRangeInfo = ProgressBarRangeInfo.Indeterminate
+                            liveRegion = LiveRegionMode.Polite
+                        }
+                    } else Modifier),
+                state = if (showingRows) listScroll else statusScroll,
+                contentPadding = PaddingValues(16.dp),
+                verticalArrangement = Arrangement.spacedBy(12.dp),
+            ) {
+                itemsIndexed(ui.rows, key = { _, row -> row.repoId }) { index, row ->
+                    CalendarLinkCard(reserveStatusSpace = index == 0) {
+                        CalendarLinkValue(row.label, MaterialTheme.typography.titleMedium)
+                        row.calendar?.let { CalendarLinkValue(it, MaterialTheme.typography.bodyMedium) }
+                        row.host?.let {
+                            CalendarLinkValue(it, MaterialTheme.typography.bodySmall, MaterialTheme.colorScheme.onSurfaceVariant)
+                        }
+                        CalendarLinkDetail(calendarLinkCapability(row.writable))
+                        if (row.isDefault) CalendarLinkDetail(stringResource(id = R.string.calendar_links_default))
+                    }
                 }
-                CalendarLinksStatus.Loading -> {
-                    if (!showingRows) item {
-                        CalendarLinkCard(
-                            modifier = Modifier.clearAndSetSemantics {
-                                contentDescription = loading
-                                progressBarRangeInfo = ProgressBarRangeInfo.Indeterminate
-                                liveRegion = LiveRegionMode.Polite
-                            },
-                            reserveStatusSpace = true,
-                        ) {
-                            SkeletonText(stringResource(id = R.string.calendar_links_title), MaterialTheme.typography.titleMedium)
-                            SkeletonText(stringResource(id = R.string.calendar_links_read_only), MaterialTheme.typography.bodySmall)
+                when (status) {
+                    is CalendarLinksStatus.Host -> item {
+                        val words = sidecarStateWords(status.state)
+                        CalendarLinksMessage(stringResource(id = words.lineId), detail = words.message)
+                    }
+                    CalendarLinksStatus.Loading -> {
+                        if (!showingRows) item {
+                            CalendarLinkCard(
+                                modifier = Modifier.clearAndSetSemantics {
+                                    contentDescription = loading
+                                    progressBarRangeInfo = ProgressBarRangeInfo.Indeterminate
+                                    liveRegion = LiveRegionMode.Polite
+                                },
+                                reserveStatusSpace = true,
+                            ) {
+                                val label = stringResource(id = R.string.calendar_links_title)
+                                SkeletonText(label, MaterialTheme.typography.titleMedium)
+                                SkeletonText(label, MaterialTheme.typography.bodyMedium)
+                                SkeletonText(label, MaterialTheme.typography.bodySmall)
+                                SkeletonText(calendarLinkCapability(writable = false), MaterialTheme.typography.bodySmall)
+                                SkeletonText(stringResource(id = R.string.calendar_links_default), MaterialTheme.typography.bodySmall)
+                            }
+                        }
+                    }
+                    CalendarLinksStatus.Loaded -> {
+                        if (!showingRows) item { CalendarLinksMessage(stringResource(id = R.string.calendar_links_empty)) }
+                    }
+                    CalendarLinksStatus.Refused -> item {
+                        CalendarLinksMessage(stringResource(id = R.string.calendar_links_refused))
+                    }
+                    CalendarLinksStatus.Failed -> {
+                        if (!showingRows) item {
+                            CalendarLinksMessage(
+                                stringResource(id = R.string.calendar_links_failed),
+                                retry = model::retry,
+                            )
                         }
                     }
                 }
-                CalendarLinksStatus.Loaded -> {
-                    if (!showingRows) item { CalendarLinksMessage(stringResource(id = R.string.calendar_links_empty)) }
-                }
-                CalendarLinksStatus.Refused -> item {
-                    CalendarLinksMessage(stringResource(id = R.string.calendar_links_refused))
-                }
-                CalendarLinksStatus.Failed -> item {
-                    CalendarLinksMessage(
-                        stringResource(id = R.string.calendar_links_failed),
-                        retry = model::retry,
-                        primaryRetry = !showingRows,
-                    )
-                }
             }
+        }
+    }
+}
+
+@Composable
+private fun CalendarLinksRefreshFailure(onRetry: () -> Unit) {
+    Row(
+        modifier = Modifier.fillMaxWidth().padding(start = 16.dp, top = 8.dp, end = 16.dp),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Text(
+            stringResource(id = R.string.calendar_links_failed),
+            modifier = Modifier.weight(1f).semantics { liveRegion = LiveRegionMode.Polite },
+            style = MaterialTheme.typography.bodyMedium,
+        )
+        TextButton(onClick = onRetry, modifier = Modifier.focusRing(shape = MaterialTheme.shapes.medium)) {
+            Text(stringResource(id = R.string.retry))
         }
     }
 }
@@ -151,18 +184,7 @@ private fun CalendarLinkCard(
         color = MaterialTheme.colorScheme.surfaceVariant,
     ) {
         Box(Modifier.fillMaxWidth().padding(16.dp)) {
-            // The first slot holds either the first link or the retry, at the current locale and font scale.
-            if (reserveStatusSpace) {
-                Column(
-                    Modifier.fillMaxWidth().alpha(0f).clearAndSetSemantics {},
-                    verticalArrangement = Arrangement.spacedBy(4.dp),
-                ) {
-                    Text(stringResource(id = R.string.calendar_links_failed), style = MaterialTheme.typography.titleMedium)
-                    Button(onClick = {}, modifier = Modifier.fillMaxWidth(), enabled = false) {
-                        Text(stringResource(id = R.string.retry))
-                    }
-                }
-            }
+            if (reserveStatusSpace) CalendarLinkFirstSlotSize()
             Column(
                 Modifier.fillMaxWidth(),
                 verticalArrangement = Arrangement.spacedBy(4.dp),
@@ -177,9 +199,8 @@ private fun CalendarLinksMessage(
     label: String,
     detail: String = "",
     retry: (() -> Unit)? = null,
-    primaryRetry: Boolean = false,
 ) {
-    CalendarLinkCard(reserveStatusSpace = retry == null || primaryRetry) {
+    CalendarLinkCard(reserveStatusSpace = true) {
         Text(
             label,
             style = MaterialTheme.typography.titleMedium,
@@ -188,16 +209,59 @@ private fun CalendarLinksMessage(
         BurnerSdkMessage(detail)
         if (retry != null) {
             val modifier = Modifier.fillMaxWidth().focusRing(shape = MaterialTheme.shapes.medium)
-            if (primaryRetry) {
-                Button(onClick = retry, modifier = modifier) { Text(stringResource(id = R.string.retry)) }
-            } else {
-                TextButton(onClick = retry, modifier = modifier) {
-                    Text(stringResource(id = R.string.retry))
-                }
+            Button(onClick = retry, modifier = modifier) { Text(stringResource(id = R.string.retry)) }
+        }
+    }
+}
+
+/** The first slot shares the full link and message measurements at the current width and font scale. */
+@Composable
+private fun CalendarLinkFirstSlotSize() {
+    Box(Modifier.fillMaxWidth().alpha(0f).clearAndSetSemantics {}) {
+        Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            CalendarLinkValue("", MaterialTheme.typography.titleMedium, reserve = true)
+            CalendarLinkValue("", MaterialTheme.typography.bodyMedium, reserve = true)
+            CalendarLinkValue("", MaterialTheme.typography.bodySmall, reserve = true)
+            Box {
+                CalendarLinkDetail(calendarLinkCapability(writable = false))
+                CalendarLinkDetail(calendarLinkCapability(writable = true))
+            }
+            CalendarLinkDetail(stringResource(id = R.string.calendar_links_default))
+        }
+        Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            Box {
+                val title = MaterialTheme.typography.titleMedium
+                Text(stringResource(id = R.string.calendar_links_empty), style = title)
+                Text(stringResource(id = R.string.calendar_links_refused), style = title)
+                Text(stringResource(id = R.string.calendar_links_failed), style = title)
+            }
+            Button(onClick = {}, modifier = Modifier.fillMaxWidth(), enabled = false) {
+                Text(stringResource(id = R.string.retry))
             }
         }
     }
 }
+
+@Composable
+private fun CalendarLinkValue(
+    text: String,
+    style: TextStyle,
+    color: Color = Color.Unspecified,
+    reserve: Boolean = false,
+) {
+    Text(
+        text,
+        style = style,
+        color = color,
+        minLines = if (reserve) 2 else 1,
+        maxLines = 2,
+        overflow = TextOverflow.Ellipsis,
+    )
+}
+
+@Composable
+private fun calendarLinkCapability(writable: Boolean): String =
+    stringResource(id = if (writable) R.string.calendar_links_writable else R.string.calendar_links_read_only)
 
 @Composable
 private fun CalendarLinkDetail(text: String) {

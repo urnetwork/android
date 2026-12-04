@@ -1009,27 +1009,6 @@ private fun SettingsScreen(
                 )
             }
 
-            if (openCalendarLinks != null) {
-                Row(
-                    modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).focusRing()
-                        .clickable(role = Role.Button, onClick = openCalendarLinks)
-                        .padding(vertical = 6.dp),
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    Text(
-                        stringResource(id = R.string.calendar_links_title),
-                        style = MaterialTheme.typography.bodyMedium,
-                        modifier = Modifier.weight(1f),
-                    )
-                    Icon(
-                        Icons.AutoMirrored.Filled.KeyboardArrowRight,
-                        contentDescription = null,
-                        tint = TextMuted,
-                    )
-                }
-            }
-
             Spacer(modifier = Modifier.height(32.dp))
 
             /**
@@ -1078,6 +1057,27 @@ private fun SettingsScreen(
              * The app's language (Android 13 and later)
              */
             AppLanguageSettingsRow()
+
+            if (openCalendarLinks != null) {
+                Row(
+                    modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).focusRing()
+                        .clickable(role = Role.Button, onClick = openCalendarLinks)
+                        .padding(vertical = 6.dp),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Text(
+                        stringResource(id = R.string.calendar_links_title),
+                        style = MaterialTheme.typography.bodyMedium,
+                        modifier = Modifier.weight(1f),
+                    )
+                    Icon(
+                        Icons.AutoMirrored.Filled.KeyboardArrowRight,
+                        contentDescription = null,
+                        tint = TextMuted,
+                    )
+                }
+            }
 
             Spacer(modifier = Modifier.height(32.dp))
 

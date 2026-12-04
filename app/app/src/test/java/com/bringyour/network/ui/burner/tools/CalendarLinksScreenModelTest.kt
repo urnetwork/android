@@ -1,8 +1,15 @@
 package com.bringyour.network.ui.burner.tools
 
+import com.bringyour.network.sidecar.SidecarCommittedEnrollment
+import com.bringyour.network.sidecar.SidecarHostEvent
 import com.bringyour.network.sidecar.SidecarHostState
+import com.bringyour.network.sidecar.SidecarRunningEnrollment
+import com.bringyour.network.sidecar.sidecarRunningEnrollmentAfter
+import com.bringyour.network.sidecar.verifiedSidecarMemberGeneration
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotEquals
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
@@ -53,8 +60,10 @@ class CalendarLinksScreenModelTest {
         fixture.answer(former, CalendarLinksRead.Loaded(listOf(link)))
         val formerScroll = model.ui.scrollVersion
         model.retry()
+        val retiredRequest = former.requests.single().request
 
         model.setSource(SidecarHostState.Online, replacement)
+        assertFalse(retiredRequest.active)
         assertNotEquals(formerScroll, model.ui.scrollVersion)
         assertTrue(model.ui.rows.isEmpty())
         fixture.answer(former, CalendarLinksRead.Loaded(listOf(link)))
@@ -91,8 +100,10 @@ class CalendarLinksScreenModelTest {
         val source = Source()
         model.setSource(SidecarHostState.Online, source)
         model.show()
+        val dismissed = source.requests.single().request
 
         model.hide()
+        assertFalse(dismissed.active)
         fixture.answer(source, CalendarLinksRead.Loaded(listOf(link)))
         assertTrue(model.ui.rows.isEmpty())
         model.show()
@@ -114,21 +125,92 @@ class CalendarLinksScreenModelTest {
         assertNotEquals(scrollVersion, model.ui.scrollVersion)
     }
 
+    @Test
+    fun oneHandleWaitsForTheNewParentsRunningGenerationAndDropsTheFormerRead() {
+        val fixture = Fixture()
+        val model = fixture.model
+        val online = SidecarHostState.CORE_STATE_ONLINE
+        val offline = SidecarHostState.CORE_STATE_OFFLINE
+        val opened = SidecarCommittedEnrollment(1, true, "former-parent", 1)
+        var committed = opened
+        var running: SidecarRunningEnrollment? = null
+
+        fun verified(parent: String): Long? =
+            verifiedSidecarMemberGeneration(parent, opened, committed, running, online)
+
+        assertEquals(1L, verified("former-parent"))
+        val former = Source()
+        model.setSource(SidecarHostState.Online, former)
+        model.show()
+
+        assertNull(verified("current-parent"))
+        model.setSource(SidecarHostState.Online, null)
+        committed = SidecarCommittedEnrollment(1, true, "current-parent", 2)
+        assertNull(verified("current-parent"))
+        running = sidecarRunningEnrollmentAfter(running, stateEvent(1, online))
+        assertNull(verified("current-parent"))
+        assertTrue(model.ui.rows.isEmpty())
+
+        running = sidecarRunningEnrollmentAfter(running, stateEvent(2, offline))
+        assertEquals(2L, verified("current-parent"))
+        running = sidecarRunningEnrollmentAfter(running, stateEvent(1, online))
+        assertEquals(2L, verified("current-parent"))
+        assertNull(verified("former-parent"))
+        val current = Source()
+        model.setSource(SidecarHostState.Online, current)
+
+        fixture.answer(former, CalendarLinksRead.Loaded(listOf(link)))
+        assertEquals(CalendarLinksStatus.Loading, model.ui.status)
+        assertTrue(model.ui.rows.isEmpty())
+        val currentLink = link.copy(label = "current")
+        fixture.answer(current, CalendarLinksRead.Loaded(listOf(currentLink)))
+        assertEquals(listOf(currentLink), model.ui.rows)
+
+        running = sidecarRunningEnrollmentAfter(running, stateEvent(2, SidecarHostState.CORE_STATE_REVOKED))
+        assertNull(verified("current-parent"))
+    }
+
+    @Test
+    fun readDeliveryChecksTheLiveHostBeforeItsPublishedStateChangeArrives() {
+        val fixture = Fixture()
+        val model = fixture.model
+        val source = Source()
+        model.setSource(SidecarHostState.Online, source)
+        model.show()
+        fixture.answer(source, CalendarLinksRead.Loaded(listOf(link)))
+        model.retry()
+
+        source.hostRunning = false
+        fixture.answer(source, CalendarLinksRead.Loaded(listOf(link)))
+        assertTrue(model.ui.rows.isEmpty())
+        model.setSource(SidecarHostState.Paused, source)
+        assertEquals(CalendarLinksStatus.Host(SidecarHostState.Paused), model.ui.status)
+    }
+
+    private fun stateEvent(generation: Long, state: String): SidecarHostEvent = SidecarHostEvent(
+        SidecarHostEvent.KIND_STATE, mapOf(SidecarHostEvent.FIELD_STATE to state), generation,
+    )
+
     private class Fixture {
         private val posts = ArrayDeque<() -> Unit>()
         val model = CalendarLinksScreenModel(post = { posts.addLast(it) })
 
         fun answer(source: Source, answer: CalendarLinksRead) {
-            source.requests.removeFirst()(answer)
+            source.requests.removeFirst().answer(answer)
             while (posts.isNotEmpty()) posts.removeFirst()()
         }
     }
 
-    private class Source(override var current: Boolean = true) : CalendarLinksController {
-        val requests = ArrayDeque<(CalendarLinksRead) -> Unit>()
+    private class PendingRead(val request: CalendarLinksRequest, val answer: (CalendarLinksRead) -> Unit)
 
-        override fun read(answer: (CalendarLinksRead) -> Unit) {
-            requests.addLast(answer)
+    private class Source(override var current: Boolean = true) : CalendarLinksController {
+        val requests = ArrayDeque<PendingRead>()
+        var hostRunning = true
+
+        override val runnable: Boolean get() = current && hostRunning
+
+        override fun read(request: CalendarLinksRequest, answer: (CalendarLinksRead) -> Unit) {
+            requests.addLast(PendingRead(request, answer))
         }
     }
 

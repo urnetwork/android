@@ -24,6 +24,7 @@ import com.bringyour.sdk.Sub
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.channels.BufferOverflow
 import kotlinx.coroutines.flow.Flow
@@ -33,6 +34,10 @@ import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.flatMapLatest
+import kotlinx.coroutines.flow.flowOf
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import java.io.File
 import java.util.concurrent.ExecutorService
@@ -143,6 +148,48 @@ class SdkSidecarHost @Inject constructor(
             api = { it.api },
         )
     }
+
+    @OptIn(ExperimentalCoroutinesApi::class)
+    override val memberEnrollmentChanges: Flow<Unit> =
+        appSession.flatMapLatest { opened ->
+            opened?.runningEnrollment?.map { Unit } ?: flowOf(Unit)
+        }
+
+    override fun memberEnrollment(sidecar: Sidecar): SidecarMemberEnrollment? {
+        val opened = appSession.value?.takeIf { it.sidecar === sidecar } ?: return null
+        val signIn = teamSignIn(sidecar) ?: return null
+        if (!signIn.current) return null
+        val claim = appMemberClaim(opened) ?: return null
+        val generation = opened.verifiedMemberGeneration() ?: return null
+        return SidecarMemberEnrollment(
+            expectedMemberId = claim.memberId ?: claim.userId,
+            isCurrent = {
+                signIn.current && opened.verifiedMemberGeneration() == generation
+            },
+            sameCredentialMember = { appMemberClaim(opened) == claim },
+        ).takeIf { it.current }
+    }
+
+    private fun appMemberClaim(opened: SdkSidecarSession): SidecarAppMemberClaim? = runCatching {
+        val snapshot = opened.device.networkSpace?.asyncLocalState?.localState?.authStateSnapshot ?: return null
+        if (snapshot.accountSignInRequired) return null
+        val credential = snapshot.parseByJwt() ?: return null
+        val network = credential.networkId?.idStr?.takeIf { it == opened.networkId } ?: return null
+        val user = credential.userId?.idStr?.takeIf(::isSidecarMemberId) ?: return null
+        val member = credential.memberId
+        val memberId = if (member == null) {
+            if (!sidecarPersonalMemberClaim(snapshot.byJwt)) return null
+            null
+        } else {
+            member.idStr?.takeIf(::isSidecarMemberId) ?: return null
+        }
+        SidecarAppMemberClaim(network, user, memberId)
+    }.getOrNull()
+
+    private fun isSidecarMemberId(value: String): Boolean =
+        value.isNotEmpty() && value != "00000000-0000-0000-0000-000000000000"
+
+    private data class SidecarAppMemberClaim(val networkId: String, val userId: String, val memberId: String?)
 
     internal fun setTeamSignIn(device: DeviceLocal?) = teamSignIns.set(device)
 
@@ -333,7 +380,12 @@ internal class SdkSidecarRuntime(
         }
         val sidecar = Sdk.newSidecarLocal(networkSpace, keyStore(), null, sidecarSettings)
         try {
-            SidecarOpenResult.Opened(SdkSidecarSession(context, sidecar, listener, settleClose, account.device))
+            SidecarOpenResult.Opened(
+                SdkSidecarSession(
+                    context, sidecar, listener, settleClose, account.device, account.networkId,
+                    account.deviceClientId.takeIf { kind == SidecarSessionKind.APP },
+                ),
+            )
         } catch (e: Throwable) {
             sidecar.close()
             throw e
@@ -357,13 +409,36 @@ internal class SdkSidecarSession(
     listener: SidecarSessionListener,
     private val settleClose: (() -> Unit) -> Unit,
     val device: DeviceLocal,
+    val networkId: String,
+    private val parentClientId: String?,
 ) : SidecarSession<DeviceLocal> {
+    private val runningEnrollmentFlow = MutableStateFlow<SidecarRunningEnrollment?>(null)
+    val runningEnrollment: StateFlow<SidecarRunningEnrollment?> = runningEnrollmentFlow.asStateFlow()
+
     private val eventSub: Sub = sidecar.addEventListener { event ->
         val hostEvent = event?.let { runCatching { SdkSidecarHostEvents.of(it) }.getOrNull() }
         if (hostEvent != null) {
+            if (parentClientId != null && hostEvent.kind == SidecarHostEvent.KIND_STATE) {
+                runningEnrollmentFlow.update { sidecarRunningEnrollmentAfter(it, hostEvent) }
+            }
             listener.onEvent(hostEvent)
         }
     }
+    private val openedEnrollment = parentClientId?.let { committedEnrollment() }
+
+    fun verifiedMemberGeneration(): Long? {
+        val parent = parentClientId ?: return null
+        return verifiedSidecarMemberGeneration(
+            parentClientId = parent,
+            opened = openedEnrollment,
+            committed = committedEnrollment(),
+            observed = runningEnrollmentFlow.value,
+            currentState = runCatching { sidecar.state.orEmpty() }.getOrDefault(""),
+        )
+    }
+
+    private fun committedEnrollment(): SidecarCommittedEnrollment? =
+        runCatching { readSidecarCommittedEnrollment(sidecar.enrollment) }.getOrNull()
 
     private val clockReceiver = object : BroadcastReceiver() {
         override fun onReceive(receiverContext: Context?, intent: Intent?) {
