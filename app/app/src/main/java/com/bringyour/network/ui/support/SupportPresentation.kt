@@ -5,6 +5,9 @@ import com.bringyour.network.R
 import com.bringyour.network.sidecar.SidecarHostState
 import com.bringyour.network.sidecar.SidecarStateWords
 import com.bringyour.network.sidecar.sidecarStateWords
+import com.bringyour.network.sidecar.sidecarSurfaceForgets
+import com.bringyour.network.sidecar.sidecarSurfaceRuns
+import com.bringyour.network.sidecar.sidecarSurfaceShows
 import java.time.Instant
 import java.time.ZoneId
 
@@ -162,30 +165,17 @@ internal data class SupportSentText(val text: String)
  * [host]: where support runs, and over a background, so the screen does not
  * go blank on the way back. Every other state hides it.
  */
-internal fun supportShows(host: SidecarHostState): Boolean = when (host) {
-    SidecarHostState.Online,
-    is SidecarHostState.Offline,
-    SidecarHostState.Paused,
-    SidecarHostState.Starting -> true
-    else -> false
-}
+internal fun supportShows(host: SidecarHostState): Boolean = sidecarSurfaceShows(host)
 
 /** Whether support's calls can run: the sidecar is set up, online or off. */
-internal fun supportRuns(host: SidecarHostState): Boolean =
-    host == SidecarHostState.Online || host is SidecarHostState.Offline
+internal fun supportRuns(host: SidecarHostState): Boolean = sidecarSurfaceRuns(host)
 
 /**
  * Whether the person whose conversation this is has left the device: a
  * sign-out, a removal from the network, the gate closed. What the screen
  * holds of them, the draft among it, goes.
  */
-internal fun supportForgets(host: SidecarHostState): Boolean = when (host) {
-    SidecarHostState.Off,
-    SidecarHostState.NotSignedIn,
-    SidecarHostState.Revoked -> true
-    is SidecarHostState.Unenrolled -> host.reason == SidecarHostState.CORE_REASON_SESSION_ENDED
-    else -> false
-}
+internal fun supportForgets(host: SidecarHostState): Boolean = sidecarSurfaceForgets(host)
 
 /** What fills the tab for [facts], whose conversation is [rows]. */
 internal fun supportBody(facts: SupportFacts, rows: List<SupportRow>): SupportBody {

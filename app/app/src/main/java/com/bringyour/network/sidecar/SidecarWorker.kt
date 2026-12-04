@@ -1,13 +1,14 @@
-package com.bringyour.network.ui.support
+package com.bringyour.network.sidecar
 
 import com.bringyour.sdk.Sub
 import java.util.concurrent.ExecutorService
 
 /**
- * The sdk subscriptions a controller holds. A subscription that could not be
- * made is left out, and one made after the close is closed at once.
+ * The sdk subscriptions a screen's controller holds. A subscription that
+ * could not be made is left out, and one made after the close is closed at
+ * once.
  */
-internal class SupportSubs {
+internal class SidecarSubs {
     private val subs = mutableListOf<Sub>()
     private var closed = false
 

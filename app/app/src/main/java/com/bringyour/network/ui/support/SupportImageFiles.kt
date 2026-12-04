@@ -6,6 +6,7 @@ import android.graphics.BitmapFactory
 import android.graphics.ImageDecoder
 import android.net.Uri
 import android.os.Build
+import com.bringyour.network.sidecar.executeOrDrop
 import java.io.ByteArrayOutputStream
 import java.util.concurrent.ExecutorService
 import kotlin.math.max

@@ -5,6 +5,8 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.bringyour.network.sidecar.SidecarHost
 import com.bringyour.network.sidecar.SidecarSdkAccess
+import com.bringyour.network.sidecar.SidecarSubs
+import com.bringyour.network.sidecar.executeOrDrop
 import com.bringyour.sdk.Sidecar
 import com.bringyour.sdk.SidecarSupportListener
 import com.bringyour.sdk.SidecarSupportNotificationListener
@@ -64,7 +66,7 @@ private class SdkSupportNoticesController(
     private val worker: ExecutorService,
     private val listener: SupportNoticesListener,
 ) : SupportNoticesController {
-    private val subs = SupportSubs()
+    private val subs = SidecarSubs()
 
     override val owner: String = runCatching { sidecar.sidecarId?.idStr }.getOrNull().orEmpty()
 

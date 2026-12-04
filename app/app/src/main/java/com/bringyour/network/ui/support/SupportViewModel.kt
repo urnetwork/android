@@ -7,6 +7,8 @@ import com.bringyour.network.sidecar.SidecarAnswer
 import com.bringyour.network.sidecar.SidecarAnswers
 import com.bringyour.network.sidecar.SidecarHost
 import com.bringyour.network.sidecar.SidecarSdkAccess
+import com.bringyour.network.sidecar.SidecarSubs
+import com.bringyour.network.sidecar.executeOrDrop
 import com.bringyour.network.sidecar.sidecarAnswerOf
 import com.bringyour.sdk.Sidecar
 import com.bringyour.sdk.SidecarDisclosuresListener
@@ -149,7 +151,7 @@ private class SdkSupportController(
     private val languageTag: () -> String,
     listener: SupportControllerListener,
 ) : SupportController {
-    private val subs = SupportSubs()
+    private val subs = SidecarSubs()
 
     override val owner: String = runCatching { sidecar.sidecarId?.idStr }.getOrNull().orEmpty()
 

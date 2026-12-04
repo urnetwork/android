@@ -45,11 +45,11 @@ class SupportWiringTest {
     }
 
     @Test
-    fun onlyTheTwoViewModelsAndTheirSubscriptionsReachTheSdk() {
+    fun onlyTheTwoViewModelsReachTheSdk() {
         val reaching = supportFiles
             .filter { Regex("""com\.bringyour\.sdk\.\w""").containsMatchIn(it.readText()) }
             .map { it.name }
-        assertEquals(listOf("SupportNoticesViewModel.kt", "SupportViewModel.kt", "SupportWorker.kt"), reaching)
+        assertEquals(listOf("SupportNoticesViewModel.kt", "SupportViewModel.kt"), reaching)
     }
 
     @Test
