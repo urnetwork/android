@@ -28,6 +28,8 @@
     <string name="allowed">Dozwolone</string>
     <string name="allowed_blocked_counts">Dozwolone: %1$d · Zablokowane: %2$d</string>
     <string name="always">Zawsze</string>
+    <string name="always_use_extenders">Zawsze używaj extenderów</string>
+    <string name="always_use_extenders_help">Łącz się tylko przez extendery, nigdy bezpośrednio.</string>
     <string name="amount">Kwota</string>
     <string name="anonymous">Anonimowy</string>
     <string name="api_error_contact">Jeśli problem nadal występuje, skontaktuj się z nami pod adresem %1$s lub dołącz do naszego %2$s, aby uzyskać bezpośrednie wsparcie.</string>
@@ -1028,6 +1030,7 @@
     <string name="no_compatible_wallet_app_found">Nie znaleziono zgodnej aplikacji portfela na tym urządzeniu.</string>
     <string name="no_ethos_wallet_found">Nie znaleziono portfela EthOs</string>
     <string name="no_excluded_exit_locations">Brak wykluczonych lokalizacji. Wyszukaj kraj, region lub miasto, aby je wykluczyć.</string>
+    <string name="no_extender_reachable">Brak osiągalnego extendera</string>
     <string name="no_locations_found">Nie znaleziono lokalizacji</string>
     <string name="no_locations_found_detail">Przepraszamy, nie mogliśmy znaleźć żadnych lokalizacji powiązanych z %1$s.</string>
     <string name="no_log_files_found">Nie znaleziono pliku dziennika</string>

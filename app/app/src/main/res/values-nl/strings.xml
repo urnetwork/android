@@ -28,6 +28,8 @@
     <string name="allowed">Toegestaan</string>
     <string name="allowed_blocked_counts">%1$d toegestaan · %2$d geblokkeerd</string>
     <string name="always">Altijd</string>
+    <string name="always_use_extenders">Altijd extenders gebruiken</string>
+    <string name="always_use_extenders_help">Alleen via extenders verbinden, nooit rechtstreeks.</string>
     <string name="amount">Bedrag</string>
     <string name="anonymous">Anoniem</string>
     <string name="api_error_contact">Als het probleem blijft bestaan, neem dan contact met ons op via %1$s of sluit je aan bij onze %2$s voor directe ondersteuning.</string>
@@ -1028,6 +1030,7 @@
     <string name="no_compatible_wallet_app_found">Geen compatibele wallet-app gevonden op dit apparaat.</string>
     <string name="no_ethos_wallet_found">Geen EthOs-wallet gevonden</string>
     <string name="no_excluded_exit_locations">Nog geen uitgesloten locaties. Zoek een land, regio of stad om die uit te sluiten.</string>
+    <string name="no_extender_reachable">Geen extender bereikbaar</string>
     <string name="no_locations_found">Geen locaties gevonden</string>
     <string name="no_locations_found_detail">Helaas, we hebben geen locaties gevonden gerelateerd aan %1$s.</string>
     <string name="no_log_files_found">Geen logbestand gevonden</string>

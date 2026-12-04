@@ -28,6 +28,8 @@
     <string name="allowed">허용</string>
     <string name="allowed_blocked_counts">허용 %1$d · 차단 %2$d</string>
     <string name="always">항상</string>
+    <string name="always_use_extenders">항상 익스텐더 사용</string>
+    <string name="always_use_extenders_help">익스텐더를 통해서만 연결하고 직접 연결하지 않습니다.</string>
     <string name="amount">금액</string>
     <string name="anonymous">익명</string>
     <string name="api_error_contact">문제가 계속되면 %1$s로 문의하거나 직접 지원을 위해 저희 %2$s에 참여하세요.</string>
@@ -1028,6 +1030,7 @@
     <string name="no_compatible_wallet_app_found">이 기기에서 호환되는 지갑 앱을 찾을 수 없습니다.</string>
     <string name="no_ethos_wallet_found">EthOs 지갑을 찾을 수 없습니다</string>
     <string name="no_excluded_exit_locations">아직 제외된 위치가 없습니다. 제외할 국가, 지역 또는 도시를 검색하세요.</string>
+    <string name="no_extender_reachable">연결할 수 있는 익스텐더 없음</string>
     <string name="no_locations_found">위치를 찾을 수 없습니다</string>
     <string name="no_locations_found_detail">죄송합니다. %1$s 관련 위치를 찾을 수 없습니다.</string>
     <string name="no_log_files_found">로그 파일을 찾을 수 없습니다</string>

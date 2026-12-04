@@ -28,6 +28,8 @@
     <string name="allowed">İzin verildi</string>
     <string name="allowed_blocked_counts">%1$d izin verilen · %2$d engellenen</string>
     <string name="always">Her zaman</string>
+    <string name="always_use_extenders">Her zaman genişleticileri kullan</string>
+    <string name="always_use_extenders_help">Yalnızca genişleticiler üzerinden bağlan, asla doğrudan bağlanma.</string>
     <string name="amount">Miktar</string>
     <string name="anonymous">Anonim</string>
     <string name="api_error_contact">Sorun devam ederse %1$s adresinden bizimle iletişime geçin veya doğrudan destek için %2$s topluluğumuza katılın.</string>
@@ -1028,6 +1030,7 @@
     <string name="no_compatible_wallet_app_found">Bu cihazda uyumlu bir cüzdan uygulaması bulunamadı.</string>
     <string name="no_ethos_wallet_found">EthOs cüzdanı bulunamadı</string>
     <string name="no_excluded_exit_locations">Henüz hariç tutulan konum yok. Hariç tutmak için bir ülke, bölge veya şehir arayın.</string>
+    <string name="no_extender_reachable">Erişilebilir genişletici yok</string>
     <string name="no_locations_found">Konum bulunamadı</string>
     <string name="no_locations_found_detail">Üzgünüz, %1$s ile ilgili hiçbir konum bulamadık.</string>
     <string name="no_log_files_found">Günlük dosyası bulunamadı</string>

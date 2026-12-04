@@ -28,6 +28,8 @@
     <string name="allowed">مسموح</string>
     <string name="allowed_blocked_counts">%1$d مسموح · %2$d محظور</string>
     <string name="always">دائمًا</string>
+    <string name="always_use_extenders">استخدام الموسّعات دائمًا</string>
+    <string name="always_use_extenders_help">الاتصال عبر الموسّعات فقط، وليس مباشرةً أبدًا.</string>
     <string name="amount">المبلغ</string>
     <string name="anonymous">مجهول</string>
     <string name="api_error_contact">إذا استمرت المشكلة، تواصل معنا على %1$s أو انضم إلى %2$s الخاص بنا للحصول على دعم مباشر.</string>
@@ -1028,6 +1030,7 @@
     <string name="no_compatible_wallet_app_found">لم يتم العثور على تطبيق محفظة متوافق على هذا الجهاز.</string>
     <string name="no_ethos_wallet_found">لم يتم العثور على محفظة EthOs</string>
     <string name="no_excluded_exit_locations">لا توجد مواقع مستبعدة بعد. ابحث عن بلد أو منطقة أو مدينة لاستبعادها.</string>
+    <string name="no_extender_reachable">لا يمكن الوصول إلى أي موسّع</string>
     <string name="no_locations_found">لم يتم العثور على مواقع</string>
     <string name="no_locations_found_detail">عذرًا، تعذر علينا العثور على أي مواقع ذات صلة بـ %1$s.</string>
     <string name="no_log_files_found">لم يتم العثور على ملف السجل</string>

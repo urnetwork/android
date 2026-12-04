@@ -28,6 +28,8 @@
     <string name="allowed">Permitidos</string>
     <string name="allowed_blocked_counts">%1$d permitidos · %2$d bloqueados</string>
     <string name="always">Sempre</string>
+    <string name="always_use_extenders">Usar sempre extensores</string>
+    <string name="always_use_extenders_help">Ligar apenas através de extensores, nunca diretamente.</string>
     <string name="amount">Quantia</string>
     <string name="anonymous">Anónimo</string>
     <string name="api_error_contact">Se o problema persistir, contacte-nos em %1$s ou junte-se ao nosso %2$s para suporte direto.</string>
@@ -1028,6 +1030,7 @@
     <string name="no_compatible_wallet_app_found">Nenhuma aplicação de carteira compatível encontrada neste dispositivo.</string>
     <string name="no_ethos_wallet_found">Nenhuma carteira EthOs encontrada</string>
     <string name="no_excluded_exit_locations">Nenhum local excluído ainda. Pesquise um país, região ou cidade para excluí-lo.</string>
+    <string name="no_extender_reachable">Nenhum extensor acessível</string>
     <string name="no_locations_found">Nenhum local encontrado</string>
     <string name="no_locations_found_detail">Desculpe, não conseguimos encontrar nenhum local relacionado a %1$s.</string>
     <string name="no_log_files_found">Nenhum ficheiro de log encontrado</string>

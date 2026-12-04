@@ -28,6 +28,8 @@
     <string name="allowed">Allowed</string>
     <string name="allowed_blocked_counts">%1$d allowed · %2$d blocked</string>
     <string name="always">Always</string>
+    <string name="always_use_extenders">Always use extenders</string>
+    <string name="always_use_extenders_help">Connect only through extenders, never directly.</string>
     <string name="amount">Amount</string>
     <string name="anonymous">Anonymous</string>
     <string name="api_error_contact">If the problem persists, contact us at %1$s or join our %2$s for direct support.</string>
@@ -1036,6 +1038,7 @@
     <string name="no_compatible_wallet_app_found">No compatible wallet app found on this device.</string>
     <string name="no_ethos_wallet_found">No EthOs wallet found</string>
     <string name="no_excluded_exit_locations">No excluded locations yet. Search for a country, region or city to exclude it.</string>
+    <string name="no_extender_reachable">No extender reachable</string>
     <string name="no_locations_found">No locations found</string>
     <string name="no_locations_found_detail">Sorry, we couldn\'t find any locations related to %1$s.</string>
     <string name="no_log_files_found">No log file found</string>

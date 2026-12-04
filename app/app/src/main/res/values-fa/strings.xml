@@ -28,6 +28,8 @@
     <string name="allowed">مجاز</string>
     <string name="allowed_blocked_counts">%1$d مجاز · %2$d مسدود</string>
     <string name="always">همیشه</string>
+    <string name="always_use_extenders">همیشه از گسترش‌دهنده‌ها استفاده شود</string>
+    <string name="always_use_extenders_help">فقط از طریق گسترش‌دهنده‌ها متصل شوید، هرگز مستقیم.</string>
     <string name="amount">مبلغ</string>
     <string name="anonymous">ناشناس</string>
     <string name="api_error_contact">اگر مشکل ادامه داشت، از طریق %1$s با ما تماس بگیرید یا برای پشتیبانی مستقیم به %2$s ما بپیوندید.</string>
@@ -1028,6 +1030,7 @@
     <string name="no_compatible_wallet_app_found">هیچ برنامهٔ کیف پول سازگاری روی این دستگاه یافت نشد.</string>
     <string name="no_ethos_wallet_found">هیچ کیف پول EthOs یافت نشد</string>
     <string name="no_excluded_exit_locations">هنوز مکانی مستثنا نشده است. برای مستثنا کردن، یک کشور، منطقه یا شهر را جست‌وجو کنید.</string>
+    <string name="no_extender_reachable">هیچ گسترش‌دهنده‌ای در دسترس نیست</string>
     <string name="no_locations_found">هیچ مکانی یافت نشد</string>
     <string name="no_locations_found_detail">متأسفیم، هیچ مکانی مرتبط با %1$s پیدا نکردیم.</string>
     <string name="no_log_files_found">هیچ فایل لاگی یافت نشد</string>
