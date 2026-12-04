@@ -38,6 +38,8 @@ internal data class BurnerComposeFacts(
     val host: SidecarHostState,
     // a controller is open, so the message can be checked and sent
     val open: Boolean,
+    // the sidecar says whose it is. A message of nobody's is neither sent nor kept
+    val owned: Boolean,
     // the sdk has no mail yet, and the screen still waits for it
     val waitsForMail: Boolean,
     val place: BurnerComposePlace,
@@ -299,7 +301,7 @@ internal fun burnerComposeView(
         },
         maybeSent = facts.send?.maybeSent == true && !sending,
         sending = sending,
-        canSend = facts.open && !sending && burnerDraft(form, settings) != null,
+        canSend = facts.open && facts.owned && !sending && burnerDraft(form, settings) != null,
         canDiscard = !sending && (facts.written || facts.send != null),
         leavesFiles = facts.kind == BurnerComposeKind.FORWARD && facts.message?.attachments.orEmpty().isNotEmpty(),
     )

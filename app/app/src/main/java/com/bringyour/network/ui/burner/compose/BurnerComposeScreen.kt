@@ -88,8 +88,8 @@ import com.bringyour.network.ui.theme.URNetworkTheme
  * became of it at each.
  *
  * What the sdk does not offer yet is a row or a line that says it is coming,
- * with no control: attachments, and an answer from a category's address
- * (AN-71).
+ * with no control: attachments (AN-78), and an answer from a category's
+ * address (AN-71).
  */
 @Composable
 internal fun BurnerComposeScreen(

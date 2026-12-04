@@ -650,6 +650,20 @@ class BurnerComposeScreenModelTest {
     }
 
     @Test
+    fun aSidecarThatDoesNotSayWhoseItIsSendsNothing() {
+        val model = model()
+        model.setPlace(BurnerComposePlace.New(""))
+        open(model, owner = "")
+        answerBook()
+        model.typeRecipients(BurnerRecipientField.TO, "someone@plain.example,")
+        assertFalse(view(model).canSend)
+        model.send()
+        assertEquals(0, sent.size)
+        model.close()
+        assertEquals(BurnerSendsUi(), sends.ui)
+    }
+
+    @Test
     fun aScreenThatIsGoneHoldsAndHearsNothing() {
         val model = written()
         model.send()

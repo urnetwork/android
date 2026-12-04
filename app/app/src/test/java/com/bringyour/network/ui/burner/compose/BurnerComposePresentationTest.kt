@@ -67,6 +67,7 @@ class BurnerComposePresentationTest {
     private fun facts(
         host: SidecarHostState = SidecarHostState.Online,
         open: Boolean = true,
+        owned: Boolean = true,
         waitsForMail: Boolean = false,
         place: BurnerComposePlace = BurnerComposePlace.New(""),
         kind: BurnerComposeKind = BurnerComposeKind.NEW,
@@ -81,7 +82,7 @@ class BurnerComposePresentationTest {
         check: BurnerCheckState = BurnerCheckState(),
         send: BurnerSend? = null,
     ) = BurnerComposeFacts(
-        host, open, waitsForMail, place, kind, book, bookFailure, message, messageFailure, started, form, written, textFull, check, send,
+        host, open, owned, waitsForMail, place, kind, book, bookFailure, message, messageFailure, started, form, written, textFull, check, send,
     )
 
     private fun body(facts: BurnerComposeFacts) = burnerComposeBody(facts, settings)
@@ -234,6 +235,7 @@ class BurnerComposePresentationTest {
         assertTrue(view(facts(textFull = true)).textFull)
         assertFalse(view(facts(form = form.copy(from = ""))).canSend)
         assertFalse(view(facts(open = false)).canSend)
+        assertFalse(view(facts(owned = false)).canSend)
         assertFalse(view(facts(written = false)).canDiscard)
     }
 

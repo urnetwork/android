@@ -473,6 +473,7 @@ internal class BurnerComposeScreenModel<S : Any>(
         val facts = BurnerComposeFacts(
             host = session.host,
             open = session.controller != null,
+            owned = session.owner.isNotEmpty(),
             waitsForMail = session.waitsForMail(messageFailure ?: bookFailure ?: checkFailure),
             place = held ?: BurnerComposePlace.New(from = ""),
             kind = kind,

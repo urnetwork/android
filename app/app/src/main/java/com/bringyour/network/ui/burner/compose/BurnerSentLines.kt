@@ -61,7 +61,11 @@ import java.util.Locale
 
 private val addressDirection = TextStyle(textDirection = TextDirection.Ltr)
 
-/** What became of a message that went out: the message itself in a few lines, then each domain's outcome. */
+/**
+ * What became of a message that went out: the message itself in a few lines,
+ * then each domain's outcome. One held back for its mail server has no way to
+ * be let through: the sdk has no call for that (AN-80).
+ */
 @Composable
 internal fun BurnerSentLines(view: BurnerSentView, retry: () -> Unit) {
     Column(
