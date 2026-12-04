@@ -127,7 +127,7 @@ class QuickConnectStatusWiringTest {
         assertTrue(follow, follow.contains("rendered = { renderedStatus }"))
         val render = between(tile, "    private fun render() {", "\n    }\n")
         assertTrue(render, render.contains("renderedStatus = status"))
-        val initialize = between(source("MainApplication.kt"), "    private fun initializeApplicationState() {", "\n    }\n")
+        val initialize = between(source("MainApplication.kt"), "    private fun initializeApplicationState(", "\n    }\n")
         assertTrue(initialize, initialize.contains("QuickConnectTileService.follow(this)"))
     }
 

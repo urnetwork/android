@@ -133,14 +133,16 @@ class SessionsWiringTest {
     fun everyApiReportsTheDeviceTypeAndVersionBeforeItsRequests() {
         val application = source("MainApplication.kt")
         assertEquals("android", MainApplication.CLIENT_INFO_DEVICE_TYPE)
-        val update = between(application, "private fun updateActiveNetworkSpace(networkSpace: NetworkSpace) {", "\n    }\n")
+        val update = between(application, "private fun updateActiveNetworkSpace(networkSpace: NetworkSpace, restored: () -> Unit) {", "\n    }\n")
         val clientInfo = update.indexOf(
             "networkSpace.api?.setClientInfo(Sdk.newClientInfoWithDistribution(CLIENT_INFO_DEVICE_TYPE, BuildConfig.VERSION_NAME, BuildConfig.BRINGYOUR_BUNDLE_DISTRIBUTION))"
         )
         assertTrue("updateActiveNetworkSpace sets no client info", 0 <= clientInfo)
         // after the space (and so its api) is active, before anything sends
         assertTrue(update.indexOf("networkSpaceManagerProvider.setNetworkSpace(networkSpace)") < clientInfo)
-        for (request in listOf("Sdk.newClientEventQueue(", "Sdk.newLoginViewController(api)", "initDevice(byClientJwt)")) {
+        // the saved session's device, restored off the main thread after it
+        // (restoreSavedSession), sends on the same api
+        for (request in listOf("Sdk.newClientEventQueue(", "Sdk.newLoginViewController(api)", "restoreSavedSession(networkSpace, restored)")) {
             val at = update.indexOf(request)
             assertTrue("missing: $request", 0 <= at)
             assertTrue("$request comes before the client info", clientInfo < at)

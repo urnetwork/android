@@ -57,7 +57,19 @@ class QuickConnectActivity : Activity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         val app = applicationContext as MainApplication
-        app.ensureApplicationStateInitialized()
+        // the request acts on the device: in a process just started for it,
+        // it runs once the startup has restored the device, without holding
+        // the main thread (MainApplication's applicationStartup); nothing
+        // shows meanwhile
+        app.whenApplicationStateReady(null) {
+            if (!isDestroyed) {
+                handleRequest(app)
+            }
+        }
+    }
+
+    /** Applies the request this activity was started for, then finishes. */
+    private fun handleRequest(app: MainApplication) {
         val action = intent?.action ?: intent?.getStringExtra(EXTRA_ACTION)
         if (action == ACTION_OPEN) {
             // a widget tap: hand the screen to the app and open it through its

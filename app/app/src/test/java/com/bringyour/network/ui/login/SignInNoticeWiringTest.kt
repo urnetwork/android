@@ -75,10 +75,12 @@ class SignInNoticeWiringTest {
     fun theAppsOwnSignOutAndANewSignInDropTheNotice() {
         val application = source("MainApplication.kt")
         assertTrue(between(application, "    fun logout() {", "\n    }\n").contains("signInNotices.clear()"))
+        // a new sign-in, once its device is ready, and a restored one
+        assertTrue(between(application, "    private fun deviceInitialized() {", "\n    }\n").contains("signInNotices.clear()"))
         val initDevice = between(application, "private fun initDevice(byClientJwt: String): DeviceInitResult {", "\n    }\n")
         val ready = initDevice.indexOf("if (deviceInitResult !is DeviceInitResult.Ready) {")
-        val clear = initDevice.indexOf("signInNotices.clear()")
-        assertTrue(initDevice, 0 <= ready && ready < clear)
+        val initialized = initDevice.indexOf("deviceInitialized()")
+        assertTrue(initDevice, 0 <= ready && ready < initialized)
 
         // the app's own sign-outs go through logout() and leave no notice; the
         // account deletion's through logout(signedOutDevice), which signs out

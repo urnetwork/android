@@ -84,16 +84,20 @@ class SignInScreenWiringTest {
             // created, as in a task the system restores in a new process: once
             // the saved session is restored, before any of the screen is built
             val create = between(activity, "    override fun onCreate(savedInstanceState: Bundle?) {", "\n    }\n")
-            val ready = create.indexOf("app.ensureApplicationStateInitialized()")
-            val created = create.indexOf(HAND_OVER)
-            val content = create.indexOf("setContent {")
-            assertTrue("$path onCreate", 0 <= ready && ready < created && created < content)
+            assertTrue("$path onCreate", create.contains("app.whenApplicationStateReady(this) {\n            createWithApplicationState(app)\n"))
+            val ready = between(activity, "    private fun createWithApplicationState(app: MainApplication) {", "\n    }\n")
+            val created = ready.indexOf(HAND_OVER)
+            val content = ready.indexOf("setContent {")
+            assertTrue("$path creation", 0 <= created && created < content)
             // started again after a sign-out in the background: before the
-            // VPN start the screen would ask for
+            // VPN start the screen would ask for; and only once the saved
+            // session is restored, which a screen started before then waits for
             val start = between(activity, "    override fun onStart() {", "\n    }\n")
-            val started = start.indexOf(HAND_OVER)
-            val vpnStart = start.indexOf("app.vpnRequestStart")
-            assertTrue("$path onStart", 0 <= started && started < vpnStart)
+            assertTrue("$path onStart", start.contains("if (createdWithApplicationState) {\n            startWithApplicationState("))
+            val started = between(activity, "    private fun startWithApplicationState(app: MainApplication) {", "\n    }\n")
+            val handedOver = started.indexOf(HAND_OVER)
+            val vpnStart = started.indexOf("app.vpnRequestStart")
+            assertTrue("$path start", 0 <= handedOver && handedOver < vpnStart)
         }
     }
 }

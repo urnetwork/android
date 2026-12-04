@@ -86,6 +86,8 @@ class DashboardWidget : GlanceAppWidget() {
     override suspend fun provideGlance(context: Context, id: GlanceId) {
         // the entry is read in the composition, again on each reload: an
         // update while this session runs recomposes it without running this
+        // the restored device, not signed out (WidgetEntry.awaitApplicationState)
+        WidgetEntry.awaitApplicationState(context)
         provideContent { DashboardContent(rememberWidgetEntry(context, WidgetKinds.DASHBOARD)) }
     }
 }

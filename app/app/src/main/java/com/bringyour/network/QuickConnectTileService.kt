@@ -182,10 +182,12 @@ class QuickConnectTileService : TileService() {
     override fun onClick() {
         super.onClick()
         // a tap decides on the device: in a process just started for the tile
-        // it waits for the startup here, as onCreate made it wait before
-        app.awaitApplicationStateReady()
-        // locked too: no unlock first (product decision, 2026-09-01)
-        toggle()
+        // it toggles once the startup has restored the device, without holding
+        // the main thread (MainApplication's applicationStartup). Locked too:
+        // no unlock first (product decision, 2026-09-01)
+        app.whenApplicationStateReady(null) {
+            toggle()
+        }
     }
 
     private fun toggle() {
