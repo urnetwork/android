@@ -76,8 +76,9 @@ internal fun interface BurnerSendsWatcher {
  *
  * Each send is asked of the sdk once, for a press of the person's. One that
  * waits for approval has sent nothing, and the very same message asked again
- * after the approval goes out, so it is kept as it is. Where the sdk cannot
- * say whether a message went, it is never called not sent.
+ * after the approval goes out, so it is kept as it is. The person asks again
+ * until the core sends an approved message by itself (QD-1750, AN-75). Where
+ * the sdk cannot say whether a message went, it is never called not sent.
  *
  * What became of a message is read as it is sent, as the sdk's mail_send
  * event names it, and as the Sidecar opens again, since a background hears no

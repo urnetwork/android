@@ -410,6 +410,27 @@ class BurnerComposeScreenModelTest {
     }
 
     @Test
+    fun aMessageOnItsWayIsNotCheckedAndOneThatCameBackIs() {
+        val model = written()
+        // the typing has not rested yet as the person sends it
+        model.send()
+        runTimers()
+        assertEquals(0, controller.checks.size)
+        answerSend(SidecarAnswer.Refused("MAIL_INVALID", "synthetic"))
+        assertEquals(1, controller.checks.size)
+        answerCheck(tooLarge())
+        assertEquals(1, view(model).lines.size)
+        // one on its way as the message is sent answers nobody
+        model.editText("other")
+        runTimers()
+        model.send()
+        answerCheck()
+        answerSend(SidecarAnswer.Refused("MAIL_INVALID", "synthetic"))
+        assertEquals(1, controller.checks.size)
+        assertEquals("other", controller.checks.single().first.text)
+    }
+
+    @Test
     fun whatIsStillBeingTypedGoesToo() {
         val model = written()
         model.typeRecipients(BurnerRecipientField.BCC, "b@chunking.example")

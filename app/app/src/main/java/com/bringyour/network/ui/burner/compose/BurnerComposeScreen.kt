@@ -505,6 +505,7 @@ internal object PreviewBurnerComposeActions : BurnerComposeActions {
 
 // synthetic, as the sdk's own tests have it
 internal fun previewComposeView(
+    words: String = "Still on for the market?",
     lines: List<BurnerCheckLine> = listOf(),
     result: BurnerSendResult? = null,
     maybeSent: Boolean = false,
@@ -516,7 +517,7 @@ internal fun previewComposeView(
         from = "sam@net.example",
         to = BurnerRecipients(entered = listOf("someone@plain.example") + badAddresses),
         subject = "Saturday plans",
-        text = "Still on for the market?",
+        text = words,
     ),
     froms = listOf("sam@net.example", "admin@net.example"),
     locked = locked,

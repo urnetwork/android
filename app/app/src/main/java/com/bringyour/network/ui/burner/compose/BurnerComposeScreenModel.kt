@@ -198,6 +198,7 @@ internal class BurnerComposeScreenModel<S : Any>(
             if (id.isNotEmpty()) {
                 sendId = id
             }
+            followLock()
         }
         render()
     }
@@ -363,12 +364,17 @@ internal class BurnerComposeScreenModel<S : Any>(
         if (session.closed) {
             return
         }
+        followLock()
+        render()
+    }
+
+    // a message that is sent or waits is not checked; one that can be changed again is
+    private fun followLock() {
         val isLocked = locked()
         if (isLocked != wasLocked) {
             wasLocked = isLocked
             askCheck(0)
         }
-        render()
     }
 
     // asks for a check of the message as it is, once the typing rests
