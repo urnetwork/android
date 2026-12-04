@@ -53,9 +53,9 @@ sealed interface BurnerRoute {
     @Serializable
     data object Indexer : BurnerRoute
 
-    // a new message
+    // a new message, from an inbox's address or "" for none
     @Serializable
-    data object Compose : BurnerRoute
+    data class Compose(val from: String = "") : BurnerRoute
 
     // an answer to a message, by its id
     @Serializable
@@ -64,6 +64,14 @@ sealed interface BurnerRoute {
     // a message passed on, by its id
     @Serializable
     data class Forward(val id: String) : BurnerRoute
+
+    // what was written and not sent, and what is on its way
+    @Serializable
+    data object Outbox : BurnerRoute
+
+    // one of those, by its id in the Outbox
+    @Serializable
+    data class Kept(val id: String) : BurnerRoute
 }
 
 /** A Burner screen that is not built yet: its name and one line on what it will do. */
@@ -74,17 +82,15 @@ internal data class BurnerComing(
 
 /**
  * What each screen will be, until its track builds it and its line here goes
- * (.stack/plan/ANDROID-UI.md section 6, L6 to L10). Null for one that is built.
+ * (.stack/plan/ANDROID-UI.md section 6, L7 to L10). Null for one that is built.
  */
 internal fun burnerComing(route: BurnerRoute): BurnerComing? = when (route) {
     BurnerRoute.AllInboxes, is BurnerRoute.Inbox, is BurnerRoute.Message -> null
+    is BurnerRoute.Compose, is BurnerRoute.Reply, is BurnerRoute.Forward, BurnerRoute.Outbox, is BurnerRoute.Kept -> null
     is BurnerRoute.Search -> BurnerComing(R.string.burner_search_title, R.string.burner_coming_search_line)
     is BurnerRoute.Category -> BurnerComing(R.string.burner_category, R.string.burner_coming_category_line)
     BurnerRoute.NewCategory -> BurnerComing(R.string.burner_new_category, R.string.burner_coming_new_category_line)
     BurnerRoute.NewGroup -> BurnerComing(R.string.burner_new_group, R.string.burner_coming_new_group_line)
     is BurnerRoute.Group -> BurnerComing(R.string.burner_group, R.string.burner_coming_group_line)
     BurnerRoute.Indexer -> BurnerComing(R.string.burner_indexer, R.string.burner_coming_indexer_line)
-    BurnerRoute.Compose -> BurnerComing(R.string.burner_new_message, R.string.burner_coming_compose_line)
-    is BurnerRoute.Reply -> BurnerComing(R.string.burner_reply, R.string.burner_coming_compose_line)
-    is BurnerRoute.Forward -> BurnerComing(R.string.burner_forward, R.string.burner_coming_compose_line)
 }

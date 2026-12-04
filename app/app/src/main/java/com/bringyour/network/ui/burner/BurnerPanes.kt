@@ -139,6 +139,7 @@ private fun NavBackStackEntry.burnerRoute(): BurnerRoute? = when {
     destination.hasRoute<BurnerRoute.Inbox>() -> toRoute<BurnerRoute.Inbox>()
     destination.hasRoute<BurnerRoute.Group>() -> toRoute<BurnerRoute.Group>()
     destination.hasRoute<BurnerRoute.Category>() -> toRoute<BurnerRoute.Category>()
+    destination.hasRoute<BurnerRoute.Outbox>() -> BurnerRoute.Outbox
     else -> null
 }
 
@@ -217,7 +218,7 @@ internal fun RowScope.BurnerStartPanes(
  */
 internal fun NavController.openFromBurnerHome(route: BurnerRoute) {
     navigate(route) {
-        if (route != BurnerRoute.Compose) {
+        if (route !is BurnerRoute.Compose) {
             popUpTo(Route.BurnerHome) { inclusive = false }
         }
         launchSingleTop = true

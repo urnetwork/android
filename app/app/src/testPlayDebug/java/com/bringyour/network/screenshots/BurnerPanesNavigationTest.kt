@@ -56,6 +56,7 @@ class BurnerPanesNavigationTest : ScreenshotTest() {
                             composable<BurnerRoute.Message> { Box {} }
                             composable<BurnerRoute.Category> { Box {} }
                             composable<BurnerRoute.Compose> { Box {} }
+                            composable<BurnerRoute.Outbox> { Box {} }
                             composable<BurnerRoute.Reply> { Box {} }
                         }
                     }
@@ -124,9 +125,14 @@ class BurnerPanesNavigationTest : ScreenshotTest() {
         go { popBackStack<BurnerRoute.Message>(inclusive = true) }
         assertEquals(listOf("BurnerHome", "Inbox"), stack())
         // a new message from the home returns to what was open
-        go { openFromBurnerHome(BurnerRoute.Compose) }
+        go { openFromBurnerHome(BurnerRoute.Compose("sam@net.example")) }
         assertEquals(listOf("BurnerHome", "Inbox", "Compose"), stack())
-        go { popBackStack() }
+        go { popBackStack<BurnerRoute.Compose>(inclusive = true) }
+        assertPanes(both, BurnerRoute.Inbox("sam@net.example"), "", sam)
+        // the Outbox is a choice like any other row of the home's
+        go { openFromBurnerHome(BurnerRoute.Outbox) }
+        assertEquals(listOf("BurnerHome", "Outbox"), stack())
+        assertPanes(listOf(BurnerPane.HOME), BurnerRoute.Outbox, "", null)
         go { openFromBurnerHome(BurnerRoute.Category("otter-4821")) }
         assertPanes(listOf(BurnerPane.HOME), BurnerRoute.Category("otter-4821"), "", null)
         go { popBackStack(Route.BurnerHome, inclusive = false) }

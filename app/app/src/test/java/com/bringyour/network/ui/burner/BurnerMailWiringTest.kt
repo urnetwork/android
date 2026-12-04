@@ -127,7 +127,7 @@ class BurnerMailWiringTest {
         for (way in listOf(
             "onClick = { open(BurnerRoute.Message(row.id)) }",
             "open(BurnerRoute.Search(if (place is BurnerMailPlace.Inbox) place.address else \"\"))",
-            "open(BurnerRoute.Compose)",
+            "open(BurnerRoute.Compose(from = (ui.place as? BurnerMailPlace.Inbox)?.address.orEmpty()))",
             "openTrash = { actions.setFolder(BurnerFolder.TRASH) }",
         )) {
             assertTrue(way, list.contains(way))

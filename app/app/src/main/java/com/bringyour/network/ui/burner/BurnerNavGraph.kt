@@ -12,6 +12,9 @@ import androidx.navigation.compose.composable
 import androidx.navigation.toRoute
 import com.bringyour.network.ui.NavigationAnimations
 import com.bringyour.network.ui.Route
+import com.bringyour.network.ui.burner.compose.BurnerComposePlace
+import com.bringyour.network.ui.burner.compose.BurnerComposeScreen
+import com.bringyour.network.ui.burner.compose.BurnerOutboxScreen
 
 /**
  * Burner's screens, inside the Burner tab's graph (Route.BurnerContainer):
@@ -50,9 +53,25 @@ internal fun NavGraphBuilder.burnerScreens(
     burnerComingScreen<BurnerRoute.NewGroup>(navController)
     burnerComingScreen<BurnerRoute.Group>(navController)
     burnerComingScreen<BurnerRoute.Indexer>(navController)
-    burnerComingScreen<BurnerRoute.Compose>(navController)
-    burnerComingScreen<BurnerRoute.Reply>(navController)
-    burnerComingScreen<BurnerRoute.Forward>(navController)
+    burnerScreen<BurnerRoute.Compose> { entry ->
+        BurnerWritingPlace<BurnerRoute.Compose>(navController, BurnerComposePlace.New(entry.toRoute<BurnerRoute.Compose>().from))
+    }
+    burnerScreen<BurnerRoute.Reply> { entry ->
+        BurnerWritingPlace<BurnerRoute.Reply>(navController, BurnerComposePlace.Reply(entry.toRoute<BurnerRoute.Reply>().id))
+    }
+    burnerScreen<BurnerRoute.Forward> { entry ->
+        BurnerWritingPlace<BurnerRoute.Forward>(navController, BurnerComposePlace.Forward(entry.toRoute<BurnerRoute.Forward>().id))
+    }
+    burnerScreen<BurnerRoute.Kept> { entry ->
+        BurnerWritingPlace<BurnerRoute.Kept>(navController, BurnerComposePlace.Kept(entry.toRoute<BurnerRoute.Kept>().id))
+    }
+    burnerScreen<BurnerRoute.Outbox> {
+        BurnerOutboxScreen(
+            viewModel = hiltViewModel(),
+            onBack = { navController.popBackStack<BurnerRoute.Outbox>(inclusive = true) },
+            open = { id -> navController.navigate(BurnerRoute.Kept(id)) { launchSingleTop = true } },
+        )
+    }
 }
 
 /** A list of mail (B3, B4, B20), unless a pane at the start draws it. */
@@ -94,6 +113,17 @@ private fun BurnerMessagePlace(navController: NavController, id: String) {
         onBack = { navController.popBackStack<BurnerRoute.Message>(inclusive = true) },
         show = { next -> navController.openFromBurnerList(BurnerRoute.Message(next)) },
         open = { route -> navController.navigate(route) { launchSingleTop = true } },
+    )
+}
+
+/** A message being written, and what became of it once it went. */
+@Composable
+private inline fun <reified T : BurnerRoute> BurnerWritingPlace(navController: NavController, place: BurnerComposePlace) {
+    BurnerComposeScreen(
+        place = place,
+        viewModel = hiltViewModel(),
+        // a second tap on its way out takes no other screen with it
+        onBack = { navController.popBackStack<T>(inclusive = true) },
     )
 }
 

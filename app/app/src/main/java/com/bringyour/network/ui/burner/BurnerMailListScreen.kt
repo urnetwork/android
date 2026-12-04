@@ -158,7 +158,12 @@ internal fun BurnerMailListContent(
                         if (ui.place is BurnerMailPlace.Inbox) {
                             BurnerMailMenu(openTrash = { actions.setFolder(BurnerFolder.TRASH) })
                         }
-                        IconButton(onClick = { open(BurnerRoute.Compose) }) {
+                        // from the inbox the person is in
+                        IconButton(
+                            onClick = {
+                                open(BurnerRoute.Compose(from = (ui.place as? BurnerMailPlace.Inbox)?.address.orEmpty()))
+                            },
+                        ) {
                             Icon(
                                 Icons.Outlined.Edit,
                                 contentDescription = stringResource(id = R.string.burner_new_message),

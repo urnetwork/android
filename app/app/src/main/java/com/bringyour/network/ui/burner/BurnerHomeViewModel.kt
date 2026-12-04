@@ -6,6 +6,9 @@ import com.bringyour.network.sidecar.SidecarAnswer
 import com.bringyour.network.sidecar.SidecarHost
 import com.bringyour.network.sidecar.SidecarSdkAccess
 import com.bringyour.network.sidecar.executeOrDrop
+import com.bringyour.network.ui.burner.compose.BurnerOutboxLine
+import com.bringyour.network.ui.burner.compose.BurnerSends
+import com.bringyour.network.ui.burner.compose.burnerOutboxLine
 import com.bringyour.sdk.Sidecar
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.launch
@@ -26,6 +29,7 @@ import javax.inject.Inject
 class BurnerHomeViewModel @Inject constructor(
     host: SidecarHost,
     access: SidecarSdkAccess,
+    burnerSends: BurnerSends,
 ) : ViewModel() {
 
     internal val settings = BurnerHomeSettings.default()
@@ -41,6 +45,11 @@ class BurnerHomeViewModel @Inject constructor(
     )
 
     internal val ui: BurnerHomeUi get() = model.ui
+
+    private val sends = burnerSends.model
+
+    // what the person wrote and is not done with, null for nothing
+    internal val outbox: BurnerOutboxLine? get() = burnerOutboxLine(sends.ui)
 
     internal val actions: BurnerHomeActions = object : BurnerHomeActions {
         override fun retry() = model.retry()

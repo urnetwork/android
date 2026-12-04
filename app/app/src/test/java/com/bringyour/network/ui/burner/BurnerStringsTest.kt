@@ -114,8 +114,14 @@ class BurnerStringsTest {
     @Test
     fun theTranslationsKeepTheProductsName() {
         for ((name, catalog) in catalogs) {
-            for (id in listOf("burner_indexer_none", "burner_indexer_receives", "burner_fill_passwords", "burner_inbox_name")) {
+            for (id in listOf(
+                "burner_indexer_none", "burner_indexer_receives", "burner_fill_passwords", "burner_inbox_name",
+                "burner_outcome_unknown", "burner_inside_unsure",
+            )) {
                 assertTrue("$name $id", catalog.strings.getValue(id).contains("Burner"))
+            }
+            for (id in listOf("burner_outcome_tls", "burner_outcome_readable")) {
+                assertTrue("$name $id", catalog.strings.getValue(id).contains("URnetwork"))
             }
         }
     }

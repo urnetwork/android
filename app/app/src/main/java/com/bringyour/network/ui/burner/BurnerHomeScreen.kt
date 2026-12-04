@@ -89,6 +89,8 @@ import com.bringyour.network.R
 import com.bringyour.network.sidecar.SidecarHostState
 import com.bringyour.network.sidecar.SidecarStateWords
 import com.bringyour.network.sidecar.sidecarStateWords
+import com.bringyour.network.ui.burner.compose.BurnerOutboxHomeRow
+import com.bringyour.network.ui.burner.compose.BurnerOutboxLine
 import com.bringyour.network.ui.components.ButtonStyle
 import com.bringyour.network.ui.components.SectionLoadError
 import com.bringyour.network.ui.components.SkeletonBar
@@ -143,6 +145,7 @@ internal fun BurnerHomeScreen(
         actions = viewModel.actions,
         open = open,
         chosen = chosen,
+        outbox = viewModel.outbox,
     )
 }
 
@@ -154,6 +157,8 @@ private fun BurnerHomeContent(
     actions: BurnerHomeActions,
     open: (BurnerRoute) -> Unit,
     chosen: BurnerRoute? = null,
+    // what the person wrote and is not done with, null for nothing
+    outbox: BurnerOutboxLine? = null,
 ) {
     val home = (ui.body as? BurnerBody.Home)?.home
     Scaffold(
@@ -169,7 +174,7 @@ private fun BurnerHomeContent(
                 },
                 actions = {
                     if (home != null && home.canWrite) {
-                        IconButton(onClick = { open(BurnerRoute.Compose) }) {
+                        IconButton(onClick = { open(BurnerRoute.Compose()) }) {
                             Icon(
                                 Icons.Outlined.Edit,
                                 contentDescription = stringResource(id = R.string.burner_new_message),
@@ -210,6 +215,7 @@ private fun BurnerHomeContent(
                     actions = actions,
                     open = open,
                     chosen = chosen,
+                    outbox = outbox,
                 )
             }
         }
@@ -345,6 +351,7 @@ private fun BurnerHomeList(
     actions: BurnerHomeActions,
     open: (BurnerRoute) -> Unit,
     chosen: BurnerRoute?,
+    outbox: BurnerOutboxLine?,
 ) {
     val anyCode = home.categories is BurnerSection.Rows && home.categories.rows.any { it.codes.isNotEmpty() }
     // the codes' countdown; it stands still while there is none
@@ -368,6 +375,17 @@ private fun BurnerHomeList(
                 BurnerSearchRow(
                     hint = stringResource(id = R.string.burner_search_hint),
                     onClick = { open(BurnerRoute.Search()) },
+                )
+            }
+        }
+
+        // a message that waits for the person comes before their mail
+        if (outbox != null) {
+            item(key = "outbox") {
+                BurnerOutboxHomeRow(
+                    line = outbox,
+                    chosen = chosen == BurnerRoute.Outbox,
+                    onClick = { open(BurnerRoute.Outbox) },
                 )
             }
         }

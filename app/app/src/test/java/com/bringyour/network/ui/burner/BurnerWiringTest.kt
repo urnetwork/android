@@ -80,7 +80,7 @@ class BurnerWiringTest {
         assertTrue(between(adapter, "override fun indexers(", "\n    }\n").contains("worker.executeOrDrop {"))
         // every call through the adapter's base runs on the worker too
         val sdk = source("ui/burner/BurnerSdk.kt")
-        for (helper in listOf("fun <T> read(", "fun act(", "fun close(")) {
+        for (helper in listOf("fun <T> read(", "fun act(", "fun ask(", "fun close(")) {
             assertTrue(helper, between(sdk, helper, "\n    }\n").contains("worker.executeOrDrop {"))
         }
         // a listener of the sdk's never throws back across the binding
@@ -169,14 +169,14 @@ class BurnerWiringTest {
             "open(BurnerRoute.NewGroup)",
             "open(BurnerRoute.NewCategory)",
             "open(BurnerRoute.Indexer)",
-            "open(BurnerRoute.Compose)",
+            "open(BurnerRoute.Compose())",
         )) {
             assertTrue(way, screen.contains(way))
         }
         // and every screen is in the graph, the ones not built yet as coming
         val graph = source("ui/burner/BurnerNavGraph.kt")
         assertTrue(graph.contains("composable<Route.BurnerHome> {"))
-        val built = listOf("AllInboxes", "Inbox", "Message")
+        val built = listOf("AllInboxes", "Inbox", "Message", "Compose", "Reply", "Forward", "Outbox", "Kept")
         for (route in BurnerRoute::class.sealedSubclasses.mapNotNull { it.simpleName }) {
             val screen = if (route in built) "burnerScreen<BurnerRoute.$route> {" else "burnerComingScreen<BurnerRoute.$route>(navController)"
             assertTrue(route, graph.contains(screen))

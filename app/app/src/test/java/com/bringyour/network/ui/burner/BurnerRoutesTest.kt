@@ -28,9 +28,11 @@ class BurnerRoutesTest {
         BurnerRoute.NewGroup,
         BurnerRoute.Group("family@net.example"),
         BurnerRoute.Indexer,
-        BurnerRoute.Compose,
+        BurnerRoute.Compose("sam@net.example"),
         BurnerRoute.Reply("202611/4d010000-0000-0000-0000-000000000000"),
         BurnerRoute.Forward("202611/4d010000-0000-0000-0000-000000000000"),
+        BurnerRoute.Outbox,
+        BurnerRoute.Kept("4d010000-0000-0000-0000-000000000000"),
     )
 
     @Test
@@ -47,22 +49,25 @@ class BurnerRoutesTest {
                 R.string.burner_new_group,
                 R.string.burner_group,
                 R.string.burner_indexer,
-                R.string.burner_new_message,
-                R.string.burner_reply,
-                R.string.burner_forward,
+                // and so are writing a message, in its three ways, and the Outbox
+                null,
+                null,
+                null,
+                null,
+                null,
             ),
             routes.map { burnerComing(it)?.titleId },
         )
-        // an answer and a message passed on will be written as a new one is;
-        // every other line is its own
+        // every line is its own
         val lines = routes.mapNotNull { burnerComing(it)?.lineId }
-        assertEquals(1, lines.takeLast(3).toSet().size)
-        assertEquals(lines.size - 2, lines.toSet().size)
+        assertEquals(6, lines.size)
+        assertEquals(lines.size, lines.toSet().size)
     }
 
     @Test
-    fun aSearchIsOfEverythingUnlessItNamesAnInbox() {
+    fun aSearchIsOfEverythingAndAMessageFromNoAddressUnlessTheyNameAnInbox() {
         assertEquals("", BurnerRoute.Search().address)
+        assertEquals("", BurnerRoute.Compose().from)
     }
 
     @Test
