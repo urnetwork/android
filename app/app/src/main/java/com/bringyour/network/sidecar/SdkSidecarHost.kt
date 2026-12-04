@@ -158,13 +158,14 @@ class SdkSidecarHost @Inject constructor(
     override fun memberEnrollment(sidecar: Sidecar): SidecarMemberEnrollment? {
         val opened = appSession.value?.takeIf { it.sidecar === sidecar } ?: return null
         val signIn = teamSignIn(sidecar) ?: return null
-        if (!signIn.current) return null
+        val appApi = signIn.api() ?: return null
         val claim = appMemberClaim(opened) ?: return null
         val generation = opened.verifiedMemberGeneration() ?: return null
         return SidecarMemberEnrollment(
             expectedMemberId = claim.memberId ?: claim.userId,
             isCurrent = {
-                signIn.current && opened.verifiedMemberGeneration() == generation
+                signIn.current && opened.verifiedMemberGeneration() == generation &&
+                    runCatching { !appApi.hasAccountSignInNotice() }.getOrDefault(false)
             },
             sameCredentialMember = { appMemberClaim(opened) == claim },
         ).takeIf { it.current }
@@ -178,11 +179,11 @@ class SdkSidecarHost @Inject constructor(
         val user = credential.userId?.idStr?.takeIf(::isSidecarMemberId) ?: return null
         val member = credential.memberId
         val memberId = if (member == null) {
-            if (!sidecarPersonalMemberClaim(snapshot.byJwt)) return null
             null
         } else {
             member.idStr?.takeIf(::isSidecarMemberId) ?: return null
         }
+        if (!sidecarCredentialMatchesMember(snapshot.byJwt, memberId)) return null
         SidecarAppMemberClaim(network, user, memberId)
     }.getOrNull()
 

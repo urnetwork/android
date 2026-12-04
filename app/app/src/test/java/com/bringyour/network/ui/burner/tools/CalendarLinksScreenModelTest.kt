@@ -66,6 +66,7 @@ class CalendarLinksScreenModelTest {
         assertFalse(retiredRequest.active)
         assertNotEquals(formerScroll, model.ui.scrollVersion)
         assertTrue(model.ui.rows.isEmpty())
+        former.accountSignInNotice = true
         fixture.answer(former, CalendarLinksRead.Loaded(listOf(link)))
         assertEquals(CalendarLinksStatus.Loading, model.ui.status)
         assertTrue(model.ui.rows.isEmpty())
@@ -85,12 +86,31 @@ class CalendarLinksScreenModelTest {
         fixture.answer(source, CalendarLinksRead.Loaded(listOf(link)))
         model.retry()
 
-        source.current = false
+        source.signInCurrent = false
         fixture.answer(source, CalendarLinksRead.Loaded(listOf(link)))
         assertEquals(CalendarLinksStatus.Host(SidecarHostState.NotSignedIn), model.ui.status)
         assertTrue(model.ui.rows.isEmpty())
         model.retry()
         assertTrue(source.requests.isEmpty())
+    }
+
+    @Test
+    fun aQueuedReplyCannotPublishAfterNativeAccountSignInBecomesRequired() {
+        val fixture = Fixture()
+        val model = fixture.model
+        val source = Source()
+        model.setSource(SidecarHostState.Online, source)
+        model.show()
+        fixture.answer(source, CalendarLinksRead.Loaded(listOf(link)))
+        model.retry()
+        source.requests.removeFirst().answer(CalendarLinksRead.Loaded(listOf(link.copy(label = "late"))))
+
+        source.accountSignInNotice = true
+        assertTrue(source.signInCurrent)
+        assertEquals(CalendarLinksStatus.Loading, model.ui.status)
+        fixture.posted()
+        assertEquals(CalendarLinksStatus.Host(SidecarHostState.NotSignedIn), model.ui.status)
+        assertTrue(model.ui.rows.isEmpty())
     }
 
     @Test
@@ -197,16 +217,23 @@ class CalendarLinksScreenModelTest {
 
         fun answer(source: Source, answer: CalendarLinksRead) {
             source.requests.removeFirst().answer(answer)
+            posted()
+        }
+
+        fun posted() {
             while (posts.isNotEmpty()) posts.removeFirst()()
         }
     }
 
     private class PendingRead(val request: CalendarLinksRequest, val answer: (CalendarLinksRead) -> Unit)
 
-    private class Source(override var current: Boolean = true) : CalendarLinksController {
+    private class Source : CalendarLinksController {
         val requests = ArrayDeque<PendingRead>()
         var hostRunning = true
+        var signInCurrent = true
+        var accountSignInNotice = false
 
+        override val current: Boolean get() = signInCurrent && !accountSignInNotice
         override val runnable: Boolean get() = current && hostRunning
 
         override fun read(request: CalendarLinksRequest, answer: (CalendarLinksRead) -> Unit) {

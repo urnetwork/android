@@ -1,5 +1,6 @@
 package com.bringyour.network.ui.burner.tools
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -31,6 +32,7 @@ import androidx.compose.runtime.key
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
@@ -40,7 +42,6 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.progressBarRangeInfo
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -50,8 +51,10 @@ import com.bringyour.network.sidecar.sidecarStateWords
 import com.bringyour.network.ui.burner.BurnerSdkMessage
 import com.bringyour.network.ui.components.SkeletonText
 import com.bringyour.network.ui.components.focusRing
+import com.bringyour.network.ui.components.skeletonShimmer
 import com.bringyour.network.ui.components.tabletReadableColumn
 import com.bringyour.network.ui.theme.Black
+import com.bringyour.network.ui.theme.MainBorderBase
 import com.bringyour.network.ui.theme.TopBarTitleTextStyle
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -83,18 +86,14 @@ internal fun CalendarLinksScreen(viewModel: CalendarLinksViewModel, onBack: () -
         val showingRows = ui.rows.isNotEmpty()
         val status = ui.status
         Column(Modifier.padding(padding).tabletReadableColumn().fillMaxSize()) {
-            if (showingRows && status == CalendarLinksStatus.Failed) {
-                CalendarLinksRefreshFailure(onRetry = model::retry)
+            if (showingRows && (status == CalendarLinksStatus.Loading || status == CalendarLinksStatus.Failed)) {
+                CalendarLinksRefreshStatus(
+                    loading = status == CalendarLinksStatus.Loading,
+                    onRetry = model::retry,
+                )
             }
             LazyColumn(
-                modifier = Modifier.weight(1f).fillMaxWidth()
-                    .then(if (showingRows && status == CalendarLinksStatus.Loading) {
-                        Modifier.semantics {
-                            stateDescription = loading
-                            progressBarRangeInfo = ProgressBarRangeInfo.Indeterminate
-                            liveRegion = LiveRegionMode.Polite
-                        }
-                    } else Modifier),
+                modifier = Modifier.weight(1f).fillMaxWidth(),
                 state = if (showingRows) listScroll else statusScroll,
                 contentPadding = PaddingValues(16.dp),
                 verticalArrangement = Arrangement.spacedBy(12.dp),
@@ -155,19 +154,33 @@ internal fun CalendarLinksScreen(viewModel: CalendarLinksViewModel, onBack: () -
 }
 
 @Composable
-private fun CalendarLinksRefreshFailure(onRetry: () -> Unit) {
-    Row(
-        modifier = Modifier.fillMaxWidth().padding(start = 16.dp, top = 8.dp, end = 16.dp),
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        Text(
-            stringResource(id = R.string.calendar_links_failed),
-            modifier = Modifier.weight(1f).semantics { liveRegion = LiveRegionMode.Polite },
-            style = MaterialTheme.typography.bodyMedium,
-        )
-        TextButton(onClick = onRetry, modifier = Modifier.focusRing(shape = MaterialTheme.shapes.medium)) {
-            Text(stringResource(id = R.string.retry))
+private fun CalendarLinksRefreshStatus(loading: Boolean, onRetry: () -> Unit) {
+    val loadingDescription = stringResource(id = R.string.calendar_links_loading)
+    val statusModifier = if (loading) {
+        Modifier.clearAndSetSemantics {
+            contentDescription = loadingDescription
+            progressBarRangeInfo = ProgressBarRangeInfo.Indeterminate
+            liveRegion = LiveRegionMode.Polite
+        }
+    } else Modifier
+    val shape = MaterialTheme.shapes.medium
+    Box(Modifier.fillMaxWidth().padding(start = 16.dp, top = 8.dp, end = 16.dp).then(statusModifier)) {
+        Row(
+            modifier = Modifier.fillMaxWidth().alpha(if (loading) 0f else 1f),
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Text(
+                stringResource(id = R.string.calendar_links_failed),
+                modifier = Modifier.weight(1f).semantics { liveRegion = LiveRegionMode.Polite },
+                style = MaterialTheme.typography.bodyMedium,
+            )
+            TextButton(onClick = onRetry, enabled = !loading, modifier = Modifier.focusRing(shape = shape)) {
+                Text(stringResource(id = R.string.retry))
+            }
+        }
+        if (loading) {
+            Box(Modifier.matchParentSize().clip(shape).background(MainBorderBase).skeletonShimmer())
         }
     }
 }

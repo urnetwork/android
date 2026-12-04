@@ -18,6 +18,7 @@ import kotlinx.serialization.encoding.decodeStructure
 import kotlinx.serialization.encoding.encodeStructure
 import kotlinx.serialization.json.JsonElement
 import kotlinx.serialization.json.JsonNull
+import kotlinx.serialization.json.JsonPrimitive
 
 /**
  * The sdk's Sidecar the host holds open, for the screens' sdk adapters (the
@@ -67,37 +68,47 @@ internal data class SidecarCommittedEnrollment(
     val generation: Long,
 )
 
-/** The typed sign-in parser also returns null for an invalid member string. Only absence or JSON null is personal. */
-internal fun sidecarPersonalMemberClaim(jwt: String): Boolean {
+/** Rejects malformed or duplicate member claims in the same snapshot as the typed app credential. */
+internal fun sidecarCredentialMatchesMember(jwt: String, memberId: String?): Boolean {
     val segments = jwt.split('.', limit = 4)
     if (segments.size != 3 || segments.any { it.isEmpty() }) return false
     return runCatching {
         val decoded = Base64.getUrlDecoder().decode(segments[1])
-        SidecarJson.decodeFromString(SidecarPersonalClaim, decoded.decodeToString(throwOnInvalidSequence = true))
-        true
+        try {
+            val claim = SidecarJson.decodeFromString(SidecarMemberClaim, decoded.decodeToString(throwOnInvalidSequence = true))
+            claim == memberId
+        } finally {
+            decoded.fill(0)
+        }
     }.getOrDefault(false)
 }
 
-private object SidecarPersonalClaim : KSerializer<Unit> {
-    override val descriptor = buildClassSerialDescriptor("SidecarPersonalClaim") {
+private object SidecarMemberClaim : KSerializer<String?> {
+    override val descriptor = buildClassSerialDescriptor("SidecarMemberClaim") {
         element("member_id", JsonElement.serializer().descriptor, isOptional = true)
     }
 
-    override fun deserialize(decoder: Decoder) = decoder.decodeStructure(descriptor) {
+    override fun deserialize(decoder: Decoder): String? = decoder.decodeStructure(descriptor) {
+        var memberId: String? = null
         var seenMember = false
         var field = decodeElementIndex(descriptor)
         while (field != CompositeDecoder.DECODE_DONE) {
-            if (field != 0 || seenMember ||
-                decodeSerializableElement(descriptor, field, JsonElement.serializer()) != JsonNull
-            ) {
-                throw SerializationException("invalid personal member claim")
+            if (field != 0 || seenMember) throw SerializationException("invalid member claim")
+            val value = decodeSerializableElement(descriptor, field, JsonElement.serializer())
+            memberId = when {
+                value == JsonNull -> null
+                value is JsonPrimitive && value.isString -> value.content
+                else -> throw SerializationException("invalid member claim")
             }
             seenMember = true
             field = decodeElementIndex(descriptor)
         }
+        memberId
     }
 
-    override fun serialize(encoder: Encoder, value: Unit) = encoder.encodeStructure(descriptor) {}
+    override fun serialize(encoder: Encoder, value: String?) = encoder.encodeStructure(descriptor) {
+        if (value != null) encodeSerializableElement(descriptor, 0, JsonElement.serializer(), JsonPrimitive(value))
+    }
 }
 
 internal fun readSidecarCommittedEnrollment(json: String): SidecarCommittedEnrollment? =

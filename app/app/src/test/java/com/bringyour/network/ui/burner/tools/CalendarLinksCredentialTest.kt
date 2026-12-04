@@ -1,6 +1,6 @@
 package com.bringyour.network.ui.burner.tools
 
-import com.bringyour.network.sidecar.sidecarPersonalMemberClaim
+import com.bringyour.network.sidecar.sidecarCredentialMatchesMember
 import java.util.Base64
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -9,8 +9,8 @@ import org.junit.Test
 class CalendarLinksCredentialTest {
     @Test
     fun anAbsentOrNullMemberClaimAllowsTheEstablishedPersonalOwnerFallback() {
-        assertTrue(sidecarPersonalMemberClaim(token("""{"network_id":"fixture"}""")))
-        assertTrue(sidecarPersonalMemberClaim(token("""{"member_id":null}""")))
+        assertTrue(sidecarCredentialMatchesMember(token("""{"network_id":"fixture"}"""), null))
+        assertTrue(sidecarCredentialMatchesMember(token("""{"member_id":null}"""), null))
     }
 
     @Test
@@ -27,9 +27,20 @@ class CalendarLinksCredentialTest {
             """{"member_id":""",
             "[]",
         )
-        bad.forEach { assertFalse(sidecarPersonalMemberClaim(token(it))) }
-        assertFalse(sidecarPersonalMemberClaim("e30.@.c2ln"))
-        assertFalse(sidecarPersonalMemberClaim("e30.e30.c2ln."))
+        bad.forEach { assertFalse(sidecarCredentialMatchesMember(token(it), null)) }
+        assertFalse(sidecarCredentialMatchesMember("e30.@.c2ln", null))
+        assertFalse(sidecarCredentialMatchesMember("e30.e30.c2ln.", null))
+    }
+
+    @Test
+    fun aTeamClaimMustAppearExactlyOnceAndMatchTheTypedMember() {
+        val expected = "10000000-0000-4000-8000-000000000001"
+        val former = "10000000-0000-4000-8000-000000000002"
+        assertTrue(sidecarCredentialMatchesMember(token("""{"member_id":"$expected"}"""), expected))
+        assertFalse(sidecarCredentialMatchesMember(token("""{"member_id":"$former"}"""), expected))
+        assertFalse(sidecarCredentialMatchesMember(token("""{"member_id":null,"member_id":"$expected"}"""), expected))
+        assertFalse(sidecarCredentialMatchesMember(token("""{"member_id":"$former","member_id":"$expected"}"""), expected))
+        assertFalse(sidecarCredentialMatchesMember(token("""{}"""), expected))
     }
 
     private fun token(payload: String): String {
