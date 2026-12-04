@@ -44,9 +44,14 @@ class SidecarHostWiringTest {
     fun theAppsSidecarRunsEvsMailSocketsAndTlsNeverBridge() {
         // forwarding is the VPN component's (§18.4, owner decision 197)
         assertEquals(listOf("evs", "mail", "sockets", "tls"), SIDECAR_APP_COMPONENTS)
+        assertEquals(SIDECAR_APP_COMPONENTS, sidecarComponents(SidecarSessionKind.APP))
+        // a search window runs search and the mail it reads, and nothing
+        // listens or is served in the background (§18.7)
+        assertEquals(listOf("evs", "mail"), SIDECAR_WINDOW_COMPONENTS)
+        assertEquals(SIDECAR_WINDOW_COMPONENTS, sidecarComponents(SidecarSessionKind.SEARCH_WINDOW))
         val host = source("sidecar/SdkSidecarHost.kt")
         assertFalse(host.contains("SidecarComponentBridge"))
-        assertTrue(host.contains("this.components = Sdk.newStringList().also { list -> SIDECAR_APP_COMPONENTS.forEach(list::add) }"))
+        assertTrue(host.contains("this.components = Sdk.newStringList().also { list -> sidecarComponents(kind).forEach(list::add) }"))
     }
 
     @Test

@@ -48,7 +48,9 @@ private const val TAG = "SdkSidecarHost"
  * VPN component's) only while the sidecar gate is open, a device is signed in,
  * the process is in the foreground and the user has unlocked the device since
  * it started, and closes it otherwise, keeping its state (owner decision 197:
- * the android host class never runs because the VPN runs).
+ * the android host class never runs because the VPN runs). In the background
+ * only a search window the OS granted opens it, with evs and mail alone
+ * ([setSearchWindow]), and hands it to [windowSidecar].
  *
  * Its key store is [AndroidSidecarKeyStore]. It hands no presence signer
  * (another device approves until android-ui-presence) and no push token
@@ -80,6 +82,8 @@ class SdkSidecarHost @Inject constructor(
 
     private val sidecarFlow = MutableStateFlow<Sidecar?>(null)
 
+    private val windowSidecarFlow = MutableStateFlow<Sidecar?>(null)
+
     // opens each Sidecar off the main thread, one at a time
     private val openExecutor: ExecutorService by lazy {
         Executors.newSingleThreadExecutor { Thread(it, "sidecar-host") }
@@ -110,6 +114,7 @@ class SdkSidecarHost @Inject constructor(
         post = { block -> mainHandler.post(block) },
         onEvent = { event -> eventsFlow.tryEmit(event) },
         onSessionChanged = { session -> sidecarFlow.value = (session as? SdkSidecarSession)?.sidecar },
+        onWindowSessionChanged = { session -> windowSidecarFlow.value = (session as? SdkSidecarSession)?.sidecar },
     )
 
     override val state: StateFlow<SidecarHostState> get() = lifecycle.state
@@ -119,6 +124,12 @@ class SdkSidecarHost @Inject constructor(
     override val detail: StateFlow<SidecarHostDetail> get() = lifecycle.detail
 
     override val sidecar: StateFlow<Sidecar?> = sidecarFlow.asStateFlow()
+
+    /**
+     * The Sidecar a search window holds open in the background, or null while
+     * none does: SidecarSearchHost's alone, never a screen's.
+     */
+    internal val windowSidecar: StateFlow<Sidecar?> = windowSidecarFlow.asStateFlow()
 
     private var started = false
 
@@ -165,6 +176,9 @@ class SdkSidecarHost @Inject constructor(
             gate.open.collect { open -> lifecycle.setGateOpen(open) }
         }
     }
+
+    /** A search window the OS granted opened, or ended (§18.7). Main thread. */
+    internal fun setSearchWindow(open: Boolean) = lifecycle.setSearchWindow(open)
 
     // the account the signed-in device carries: its network, as its own local
     // state's jwt names it, and its client, both read off the one device, so
@@ -231,6 +245,23 @@ internal val SIDECAR_APP_COMPONENTS = listOf(
     Sdk.SidecarComponentTls,
 )
 
+/**
+ * A search window reads repos and mail flags through these components (§18.7).
+ * The SDK attaches mail's ingest and group workers with its search view.
+ * Without sockets, the core refuses SMTP registration. The window has no TLS
+ * service or daemon entry points for IMAP and submission.
+ */
+internal val SIDECAR_WINDOW_COMPONENTS = listOf(
+    Sdk.SidecarComponentEvs,
+    Sdk.SidecarComponentMail,
+)
+
+/** The components of a Sidecar open for [kind]. */
+internal fun sidecarComponents(kind: SidecarSessionKind): List<String> = when (kind) {
+    SidecarSessionKind.APP -> SIDECAR_APP_COMPONENTS
+    SidecarSessionKind.SEARCH_WINDOW -> SIDECAR_WINDOW_COMPONENTS
+}
+
 /** The directory under noBackupFilesDir that holds each instance's StateDir. */
 internal const val SIDECAR_STATE_DIRECTORY_NAME = "sidecar"
 
@@ -251,11 +282,12 @@ internal class SdkSidecarRuntime(
     override fun open(
         account: SidecarAccount<DeviceLocal>,
         instance: String,
+        kind: SidecarSessionKind,
         listener: SidecarSessionListener,
         answer: (SidecarOpenResult<DeviceLocal>) -> Unit,
     ) {
         try {
-            executor().execute { answer(openNow(account, instance, listener)) }
+            executor().execute { answer(openNow(account, instance, kind, listener)) }
         } catch (e: Throwable) {
             answer(SidecarOpenResult.Failed(e.message ?: e.javaClass.simpleName))
         }
@@ -264,6 +296,7 @@ internal class SdkSidecarRuntime(
     private fun openNow(
         account: SidecarAccount<DeviceLocal>,
         instance: String,
+        kind: SidecarSessionKind,
         listener: SidecarSessionListener,
     ): SidecarOpenResult<DeviceLocal> = try {
         val networkSpace = checkNotNull(account.device.networkSpace) { "the device holds no network space" }
@@ -271,7 +304,7 @@ internal class SdkSidecarRuntime(
         val sidecarSettings = Sdk.defaultSidecarSettings().apply {
             this.instance = instance
             this.stateDir = stateDir.absolutePath
-            this.components = Sdk.newStringList().also { list -> SIDECAR_APP_COMPONENTS.forEach(list::add) }
+            this.components = Sdk.newStringList().also { list -> sidecarComponents(kind).forEach(list::add) }
             this.hostClass = Sdk.SidecarHostClassAndroid
             this.memoryBudgetByteCount = settings.memoryBudgetByteCount
         }

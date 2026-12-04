@@ -524,6 +524,12 @@ class MainApplication : Application(), Configuration.Provider {
     @Inject
     lateinit var sidecarHost: com.bringyour.network.sidecar.SdkSidecarHost
 
+    // tells the open Sidecar's search whether the app is in the foreground and
+    // what network and power the phone has, and runs search's background
+    // windows; with the gate closed it does nothing
+    @Inject
+    lateinit var sidecarSearchHost: com.bringyour.network.sidecar.SidecarSearchHost
+
     var vpnRequestStart: Boolean = false
         private set
 
@@ -1568,6 +1574,8 @@ class MainApplication : Application(), Configuration.Provider {
         // process's foreground from here: with the gate closed, the default,
         // it opens nothing
         sidecarHost.start()
+        // after the host, so it reports a background before the host closes the Sidecar
+        sidecarSearchHost.start()
 
         // The mobile network's country, followed from here: its first report
         // came before the network space manager built its spaces

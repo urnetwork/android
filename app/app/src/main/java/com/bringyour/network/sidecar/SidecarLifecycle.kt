@@ -52,6 +52,16 @@ class SidecarAccount<D : Any>(
         other != null && networkId == other.networkId && deviceClientId == other.deviceClientId
 }
 
+/** What an open Sidecar runs, by why it is open. */
+enum class SidecarSessionKind {
+    // the app is open: everything the app's Sidecar runs
+    APP,
+
+    // an OS-granted search window, with the app in the background (§18.7):
+    // search, with the mail component it needs to read mail's flags
+    SEARCH_WINDOW,
+}
+
 /** The core's state and reason as GetState and GetStateReason name them. */
 data class SidecarCoreState(
     val state: String,
@@ -61,14 +71,15 @@ data class SidecarCoreState(
 /** What opens one network's Sidecar: the sdk's NewSidecarLocal in the app, a fake in the JVM tests. */
 interface SidecarRuntime<D : Any> {
     /**
-     * Opens [account]'s Sidecar as [instance], off the main thread, and
-     * answers once, on any thread: its session, or why it did not open.
-     * [listener] hears the session's events from the first it can. Never
-     * throws.
+     * Opens [account]'s Sidecar as [instance], running what [kind] names, off
+     * the main thread, and answers once, on any thread: its session, or why it
+     * did not open. [listener] hears the session's events from the first it
+     * can. Never throws.
      */
     fun open(
         account: SidecarAccount<D>,
         instance: String,
+        kind: SidecarSessionKind,
         listener: SidecarSessionListener,
         answer: (SidecarOpenResult<D>) -> Unit,
     )
@@ -160,6 +171,15 @@ fun sidecarInstanceForNetwork(networkId: String): String? {
  *   directory is in credential encrypted storage). A sign-out closes it and
  *   keeps its state: the core's own logout is not in the sdk (AN-23), so
  *   nothing here wipes it unsigned.
+ * - In the background one thing opens it: a search window the OS granted
+ *   ([setSearchWindow]; §18.7, and owner decision 197's "OS-granted windows"),
+ *   for as long as the window lasts. Such a Sidecar attaches evs and mail
+ *   ([SidecarSessionKind.SEARCH_WINDOW]). No screen sees it:
+ *   the state stays paused, its events go nowhere, and it goes to
+ *   [onWindowSessionChanged]. It opens only where this sign-in's sidecar is
+ *   enrolled, and neither enrolls, unlocks nor hands over the VPN component,
+ *   which are the open app's. The app coming to the foreground closes it and
+ *   opens its own, as any other close and open.
  * - An instance opens only while nothing else of it is in flight: no open
  *   not yet answered, and no close not yet settled (the session's closed
  *   callback), so two cores never run on one state directory. A Sidecar that
@@ -191,8 +211,10 @@ class SidecarLifecycle<D : Any>(
     private val post: (() -> Unit) -> Unit,
     // each event of the open session, on the main thread
     private val onEvent: (SidecarHostEvent) -> Unit,
-    // the open session as it changes: opened, or none
+    // the app's open session as it changes: opened, or none
     private val onSessionChanged: (SidecarSession<D>?) -> Unit,
+    // a search window's open session as it changes: opened, or none
+    private val onWindowSessionChanged: (SidecarSession<D>?) -> Unit = {},
 ) {
     private val stateFlow = MutableStateFlow<SidecarHostState>(SidecarHostState.Off)
     private val detailFlow = MutableStateFlow(SidecarHostDetail())
@@ -206,6 +228,8 @@ class SidecarLifecycle<D : Any>(
     private var account: SidecarAccount<D>? = null
     private var foreground = false
     private var userUnlocked = false
+    // the OS granted a search window
+    private var searchWindow = false
     // the host itself ended: nothing opens again
     private var ended = false
 
@@ -218,6 +242,8 @@ class SidecarLifecycle<D : Any>(
     private var sessionAccount: SidecarAccount<D>? = null
     // its instance; null where the network id names none
     private var sessionInstance: String? = null
+    // what it runs
+    private var sessionKind = SidecarSessionKind.APP
     // the runtime is opening it
     private var opening = false
     // the open session; null while waiting, opening, failed or closed
@@ -288,6 +314,15 @@ class SidecarLifecycle<D : Any>(
         reconcile()
     }
 
+    /** Whether a search window the OS granted is open. In the foreground it changes nothing. */
+    fun setSearchWindow(open: Boolean) {
+        if (searchWindow == open) {
+            return
+        }
+        searchWindow = open
+        reconcile()
+    }
+
     /** Ends the host: the Sidecar closes, keeping its state, and nothing opens again. */
     fun end() {
         ended = true
@@ -296,31 +331,46 @@ class SidecarLifecycle<D : Any>(
 
     private fun reconcile() {
         val target = account
-        if (ended || !gateOpen || target == null || !foreground || !userUnlocked) {
+        val kind = target?.let { wantedKind(it) }
+        if (target == null || kind == null) {
             closeSession()
             publish()
             return
         }
-        if (sessionAccount?.isSameSignIn(target) == false) {
+        val running = sessionAccount
+        if (running != null && (!running.isSameSignIn(target) || sessionKind != kind)) {
             closeSession()
         }
         val current = sessionAccount
         if (current == null) {
-            startSession(target)
+            startSession(target, kind)
         } else if (current.device !== target.device) {
             // the same sign-in on a new device object: the VPN component the
             // sidecar hands forwarding's setup to moved with it
             sessionAccount = target
-            session?.setForwardingDevice(target.device)
+            if (kind == SidecarSessionKind.APP) {
+                session?.setForwardingDevice(target.device)
+            }
         }
         openWhenSettled()
         evaluate()
         publish()
     }
 
-    private fun startSession(target: SidecarAccount<D>) {
+    // what the Sidecar is to run now, null for closed
+    private fun wantedKind(target: SidecarAccount<D>): SidecarSessionKind? = when {
+        ended || !gateOpen || !userUnlocked -> null
+        foreground -> SidecarSessionKind.APP
+        // a window is no time to enroll: there is nothing to search before
+        searchWindow && records.enrolledUnder(target.networkId) == target.deviceClientId ->
+            SidecarSessionKind.SEARCH_WINDOW
+        else -> null
+    }
+
+    private fun startSession(target: SidecarAccount<D>, kind: SidecarSessionKind) {
         generation += 1
         sessionAccount = target
+        sessionKind = kind
         sessionInstance = sidecarInstanceForNetwork(target.networkId)
         if (sessionInstance == null) {
             openFailure = "the network id names no sidecar instance"
@@ -346,7 +396,7 @@ class SidecarLifecycle<D : Any>(
                 post { onSessionClockChanged(openGeneration) }
             }
         }
-        runtime.open(target, instance, listener) { result ->
+        runtime.open(target, instance, sessionKind, listener) { result ->
             post { onOpened(openGeneration, instance, result) }
         }
     }
@@ -366,10 +416,15 @@ class SidecarLifecycle<D : Any>(
             is SidecarOpenResult.Opened -> {
                 val opened = result.session
                 session = opened
-                onSessionChanged(opened)
-                sessionAccount?.let { opened.setForwardingDevice(it.device) }
-                opened.checkClock()
-                readState()
+                when (sessionKind) {
+                    SidecarSessionKind.APP -> {
+                        onSessionChanged(opened)
+                        sessionAccount?.let { opened.setForwardingDevice(it.device) }
+                        opened.checkClock()
+                        readState()
+                    }
+                    SidecarSessionKind.SEARCH_WINDOW -> onWindowSessionChanged(opened)
+                }
             }
             is SidecarOpenResult.Failed -> openFailure = result.message
         }
@@ -377,7 +432,8 @@ class SidecarLifecycle<D : Any>(
     }
 
     private fun onSessionEvent(eventGeneration: Long, event: SidecarHostEvent) {
-        if (eventGeneration != generation) {
+        // a window's events are for no screen
+        if (eventGeneration != generation || sessionKind != SidecarSessionKind.APP) {
             return
         }
         onEvent(event)
@@ -388,7 +444,7 @@ class SidecarLifecycle<D : Any>(
     }
 
     private fun onSessionClockChanged(eventGeneration: Long) {
-        if (eventGeneration != generation) {
+        if (eventGeneration != generation || sessionKind != SidecarSessionKind.APP) {
             return
         }
         session?.checkClock()
@@ -412,7 +468,7 @@ class SidecarLifecycle<D : Any>(
 
     // starts the enrollment or the unlock the core's state asks for
     private fun evaluate() {
-        val opened = session ?: return
+        val opened = session?.takeIf { sessionKind == SidecarSessionKind.APP } ?: return
         val target = sessionAccount ?: return
         val core = coreState ?: return
         val answerGeneration = generation
@@ -495,6 +551,7 @@ class SidecarLifecycle<D : Any>(
         generation += 1
         val opened = session
         val instance = sessionInstance
+        val kind = sessionKind
         session = null
         sessionAccount = null
         sessionInstance = null
@@ -510,7 +567,10 @@ class SidecarLifecycle<D : Any>(
         unlockRefusal = null
         if (opened != null && instance != null) {
             closeSettling(opened, instance)
-            onSessionChanged(null)
+            when (kind) {
+                SidecarSessionKind.APP -> onSessionChanged(null)
+                SidecarSessionKind.SEARCH_WINDOW -> onWindowSessionChanged(null)
+            }
         }
     }
 

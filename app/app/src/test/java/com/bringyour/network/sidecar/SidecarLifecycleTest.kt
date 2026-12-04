@@ -63,6 +63,7 @@ class SidecarLifecycleTest {
     private class Open(
         val account: SidecarAccount<Device>,
         val instance: String,
+        val kind: SidecarSessionKind,
         val listener: SidecarSessionListener,
         val answer: (SidecarOpenResult<Device>) -> Unit,
     )
@@ -83,21 +84,24 @@ class SidecarLifecycleTest {
         val posted = ArrayDeque<() -> Unit>()
         val events = mutableListOf<SidecarHostEvent>()
         val sessionChanges = mutableListOf<SidecarSession<Device>?>()
+        val windowChanges = mutableListOf<SidecarSession<Device>?>()
         val lifecycle = SidecarLifecycle(
             runtime = object : SidecarRuntime<Device> {
                 override fun open(
                     account: SidecarAccount<Device>,
                     instance: String,
+                    kind: SidecarSessionKind,
                     listener: SidecarSessionListener,
                     answer: (SidecarOpenResult<Device>) -> Unit,
                 ) {
-                    opens.add(Open(account, instance, listener, answer))
+                    opens.add(Open(account, instance, kind, listener, answer))
                 }
             },
             records = records,
             post = { block -> posted.addLast(block) },
             onEvent = { event -> events.add(event) },
             onSessionChanged = { session -> sessionChanges.add(session) },
+            onWindowSessionChanged = { session -> windowChanges.add(session) },
         )
 
         fun runPosted() {
@@ -680,5 +684,125 @@ class SidecarLifecycleTest {
         host.lifecycle.setForeground(true)
         assertEquals(1, host.opens.size)
         assertSame(null, host.sessionChanges.last())
+    }
+
+    // ---- a search window the OS granted (§18.7)
+
+    // a phone whose sidecar this sign-in enrolled, in the background
+    private fun Host.enrolledInTheBackground(device: Device) {
+        records.enrolled[networkId] = deviceClientId
+        lifecycle.setUserUnlocked(true)
+        lifecycle.setGateOpen(true)
+        lifecycle.setAccount(account(device))
+    }
+
+    @Test
+    fun aSearchWindowOpensASmallSidecarInTheBackgroundThatNoScreenSees() {
+        val host = Host()
+        host.enrolledInTheBackground(Device("phone"))
+        assertTrue(host.opens.isEmpty())
+
+        host.lifecycle.setSearchWindow(true)
+        val open = host.opens.single()
+        assertEquals(SidecarSessionKind.SEARCH_WINDOW, open.kind)
+        assertEquals("2f0c9a4e7b1d4c3a9e5f0a1b2c3d4e5f", open.instance)
+        val session = host.answerOpen(online)
+
+        // only the window hears of it, and the person's state stays paused
+        assertEquals(listOf<SidecarSession<Device>?>(session), host.windowChanges)
+        assertTrue(host.sessionChanges.isEmpty())
+        assertEquals(SidecarHostState.Paused, host.state)
+        // it is not handed the VPN component, enrolled, unlocked or told of the clock
+        assertTrue(session.calls.isEmpty())
+        // and its events go to no screen
+        session.listener.onEvent(stateEvent("offline"))
+        session.listener.onClockChanged()
+        host.runPosted()
+        assertTrue(host.events.isEmpty())
+        assertTrue(session.calls.isEmpty())
+
+        // the window's end closes it, keeping its state
+        host.lifecycle.setSearchWindow(false)
+        assertTrue(session.closed)
+        assertEquals(listOf(session, null), host.windowChanges)
+        assertEquals(listOf("close"), session.calls)
+    }
+
+    @Test
+    fun aWindowOpensNothingForASidecarThisSignInDidNotEnroll() {
+        val host = Host()
+        host.enrolledInTheBackground(Device("phone"))
+        // never enrolled
+        host.records.enrolled.clear()
+        host.lifecycle.setSearchWindow(true)
+        assertTrue(host.opens.isEmpty())
+        // enrolled under an earlier sign-in's device client
+        host.records.enrolled[networkId] = newDeviceClientId
+        host.lifecycle.setSearchWindow(false)
+        host.lifecycle.setSearchWindow(true)
+        assertTrue(host.opens.isEmpty())
+        // and nothing with the gate closed
+        host.records.enrolled[networkId] = deviceClientId
+        host.lifecycle.setGateOpen(false)
+        host.lifecycle.setSearchWindow(false)
+        host.lifecycle.setSearchWindow(true)
+        assertTrue(host.opens.isEmpty())
+        assertEquals(SidecarHostState.Off, host.state)
+    }
+
+    @Test
+    fun inTheForegroundAWindowChangesNothing() {
+        val host = Host()
+        host.records.enrolled[networkId] = deviceClientId
+        host.runFor(Device("phone"))
+        val session = host.answerOpen(online)
+        host.lifecycle.setSearchWindow(true)
+        host.lifecycle.setSearchWindow(false)
+        assertEquals(1, host.opens.size)
+        assertEquals(SidecarSessionKind.APP, host.opens.single().kind)
+        assertFalse(session.closed)
+        assertTrue(host.windowChanges.isEmpty())
+        assertEquals(SidecarHostState.Online, host.state)
+    }
+
+    @Test
+    fun theAppComingToTheForegroundClosesTheWindowsSidecarAndOpensItsOwnOnceThatSettles() {
+        val host = Host()
+        host.enrolledInTheBackground(Device("phone"))
+        host.lifecycle.setSearchWindow(true)
+        val window = host.answerOpen(online)
+
+        host.lifecycle.setForeground(true)
+        assertTrue(window.closed)
+        assertEquals(listOf(window, null), host.windowChanges)
+        // two cores never run on one state directory
+        assertEquals(1, host.opens.size)
+        assertEquals(SidecarHostState.Starting, host.state)
+        window.settle!!()
+        host.runPosted()
+        assertEquals(SidecarSessionKind.APP, host.opens.last().kind)
+        val app = host.answerOpen(online)
+        assertEquals(listOf<SidecarSession<Device>?>(app), host.sessionChanges)
+        assertEquals(listOf("forwarding:phone", "checkClock"), app.calls)
+
+        // back in the background with the window still open, the window's
+        // own Sidecar opens again once the app's has settled
+        host.lifecycle.setForeground(false)
+        assertTrue(app.closed)
+        assertEquals(listOf(app, null), host.sessionChanges)
+        app.settle!!()
+        host.runPosted()
+        assertEquals(SidecarSessionKind.SEARCH_WINDOW, host.opens.last().kind)
+    }
+
+    @Test
+    fun aWindowsSidecarThatOpensAfterTheWindowEndedClosesAtOnce() {
+        val host = Host()
+        host.enrolledInTheBackground(Device("phone"))
+        host.lifecycle.setSearchWindow(true)
+        host.lifecycle.setSearchWindow(false)
+        val late = host.answerOpen(online)
+        assertTrue(late.closed)
+        assertTrue(host.windowChanges.isEmpty())
     }
 }
