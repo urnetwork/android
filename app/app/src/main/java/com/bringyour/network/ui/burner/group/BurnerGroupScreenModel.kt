@@ -152,7 +152,7 @@ internal class BurnerGroupScreenModel<S : Any>(
         },
         take = { result ->
             val read = (result as? BurnerRead.Ok)?.value
-            if (session.visible && read?.group == currentGroup()?.target()) preview = read?.value
+            if (ready() && read?.group == currentGroup()?.target()) preview = read?.value
         },
     )
 
@@ -341,6 +341,7 @@ internal class BurnerGroupScreenModel<S : Any>(
                 val group = currentGroup()
                 if (previous?.target() != group?.target()) {
                     preview = null
+                    previewReads.drop()
                     clearGroupActions()
                 } else if (previous?.manages == true && group?.manages != true) {
                     clearGroupActions()
@@ -526,14 +527,22 @@ internal class BurnerGroupScreenModel<S : Any>(
         stopCheck()
         deleteTarget = null
         preview = null
+        if (place is GroupPlace.Detail) clearBook()
+    }
+
+    private fun clearBook() {
+        book = null
+        directory = null
+        bookFailure = null
+        bookReads.drop()
+        previewReads.drop()
+        directoryReads.drop()
     }
 
     private fun forgetScreen() {
         pauseScreen()
         actionVersion += 1
-        book = null
-        directory = null
-        bookFailure = null
+        clearBook()
         form = GroupForm()
         selected = emptySet()
         selectedMe = false

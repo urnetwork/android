@@ -217,6 +217,97 @@ class BurnerMailListScreenModelTest {
     }
 
     @Test
+    fun reopeningAGroupInboxIgnoresBookAndMailFromItsPreviousAppearance() {
+        val group = book.groups.single()
+        val model = shown(BurnerMailPlace.Inbox(group.address, fromGroup = true, groupRepoId = group.repoId))
+        controller.books.removeFirst()(BurnerRead.Ok(book))
+        runPosted()
+        val groupMail = mail("1", group.address).copy(repoId = group.repoId)
+        answerList(BurnerMailPage(listOf(groupMail), "c1", false))
+        model.loadMore()
+        val formerPage = controller.lists.removeFirst().second
+        controller.listener.onBookChanged()
+        runPosted()
+        val formerBook = controller.books.removeFirst()
+
+        model.setVisible(false)
+        controller.listener.onBookChanged()
+        runPosted()
+        assertTrue(controller.books.isEmpty())
+        assertNull(model.mail("1"))
+        model.setVisible(true)
+        val freshBook = controller.books.removeFirst()
+        assertEquals(BurnerMailBody.Loading, model.ui.body)
+        assertTrue(controller.lists.isEmpty())
+        formerBook(BurnerRead.Ok(book))
+        formerPage(BurnerRead.Ok(BurnerMailPage(listOf(groupMail), "", false)))
+        runPosted()
+        assertEquals(BurnerMailBody.Loading, model.ui.body)
+        assertNull(model.mail("1"))
+        assertTrue(controller.lists.isEmpty())
+
+        freshBook(BurnerRead.Ok(book.copy(groups = listOf(group.copy(repoId = "replacement")))))
+        runPosted()
+        assertEquals(BurnerMailBody.GroupUnavailable, model.ui.body)
+        model.notSpam("1")
+        assertTrue(changes.ui.underway.isEmpty())
+        assertTrue(controller.lists.isEmpty())
+    }
+
+    @Test
+    fun aReopenedControllerReadsAGroupFromTheTopOnlyAfterFreshBookEvidence() {
+        val group = book.groups.single()
+        val model = shown(BurnerMailPlace.Inbox(group.address, fromGroup = true, groupRepoId = group.repoId))
+        controller.books.removeFirst()(BurnerRead.Ok(book))
+        runPosted()
+        val groupMail = mail("1", group.address).copy(repoId = group.repoId)
+        answerList(BurnerMailPage(listOf(groupMail), "c1", false))
+        val firstController = controller
+
+        model.setSidecar(null)
+        assertTrue(firstController.closed)
+        assertNull(model.mail("1"))
+        model.setSidecar(FakeSidecar("a"))
+        assertEquals(BurnerMailBody.Loading, model.ui.body)
+        assertTrue(controller.lists.isEmpty())
+        controller.books.removeFirst()(BurnerRead.Ok(book))
+        runPosted()
+
+        assertEquals("", answerList(BurnerMailPage(listOf(groupMail), "fresh", false)).cursor)
+        assertEquals(listOf(1), ids(model))
+        model.loadMore()
+        assertEquals("fresh", controller.lists.single().first.cursor)
+    }
+
+    @Test
+    fun aForeignHeadRefreshKeepsItsCursorEvenAfterTheGroupHadReachedTheEnd() {
+        val group = book.groups.single()
+        val model = shown(BurnerMailPlace.Inbox(group.address, fromGroup = true, groupRepoId = group.repoId))
+        controller.books.removeFirst()(BurnerRead.Ok(book))
+        runPosted()
+        val held = mail("3", group.address).copy(repoId = group.repoId)
+        answerList(BurnerMailPage(listOf(held), "", false))
+        assertEquals(BurnerMore.End, more(model))
+
+        controller.listener.onInboxChanged()
+        runPosted()
+        val foreign = mail("4", group.address).copy(repoId = "former", timeMillis = now)
+        val unknown = mail("1", group.address)
+        assertEquals("", answerList(BurnerMailPage(listOf(foreign, unknown), "fresh continuation", false)).cursor)
+        assertEquals(listOf(3), ids(model))
+        assertEquals(BurnerMore.Ready, more(model))
+
+        model.loadMore()
+        val newer = mail("2", group.address).copy(repoId = group.repoId)
+        assertEquals(
+            "fresh continuation",
+            answerList(BurnerMailPage(listOf(newer, held), "", false)).cursor,
+        )
+        assertEquals(listOf(2, 3), ids(model))
+        assertEquals(BurnerMore.End, more(model))
+    }
+
+    @Test
     fun aGroupInboxWithoutARepoDoesNotFallBackToAnAddressOnlyRead() {
         val model = shown(BurnerMailPlace.Inbox(book.groups.single().address, fromGroup = true))
         controller.books.removeFirst()(BurnerRead.Ok(book))

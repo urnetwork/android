@@ -32,6 +32,7 @@ internal data class BurnerMailUi(
  * as far as the list goes up to a bound. What the person scrolled to past
  * that stays, so the list never jumps. Older mail comes a page at a time as
  * the list nears its end.
+ * A group Inbox needs a fresh Book match each time it opens.
  *
  * A change the person makes shows at once. An answer that was on its way when
  * the change ended may be from before it, so it is dropped and asked for
@@ -73,7 +74,7 @@ internal class BurnerMailListScreenModel<S : Any>(
         screen = object : BurnerSessionScreen {
             override fun refresh() = this@BurnerMailListScreenModel.refresh()
 
-            override fun pause() = dropReads()
+            override fun pause() = this@BurnerMailListScreenModel.pause()
 
             override fun forget() = this@BurnerMailListScreenModel.forget()
 
@@ -140,7 +141,10 @@ internal class BurnerMailListScreenModel<S : Any>(
         }
         placed = true
         place = next
+        val needsGroupBook = groupPlace() != null
+        if (needsGroupBook) clearGroupBook()
         startOver()
+        if (needsGroupBook) bookReads.read()
     }
 
     /** One of the inbox's folders. The one that shows goes back to its top. */
@@ -221,6 +225,21 @@ internal class BurnerMailListScreenModel<S : Any>(
     private fun scoped(page: BurnerMailPage): BurnerMailPage =
         groupPlace()?.let { page.forGroup(it.address, it.groupRepoId) } ?: page
 
+    private fun pause() {
+        if (groupPlace() == null) {
+            dropReads()
+        } else {
+            clearGroupBook()
+            dropList()
+            starts += 1
+        }
+    }
+
+    private fun clearGroupBook() {
+        book = null
+        bookReads.drop()
+    }
+
     // another list: nothing of the one before shows in it
     private fun startOver() {
         dropList()
@@ -295,17 +314,22 @@ internal class BurnerMailListScreenModel<S : Any>(
                 session.mailFound()
                 failure = null
                 val page = scoped(answer.value)
-                val read = burnerReread(held.orEmpty(), nextCursor, page)
+                val before = held.orEmpty()
+                val read = burnerReread(before, nextCursor, page)
+                val last = page.mail.lastOrNull()?.id
+                // The newest page can end before it reaches any of the held group rows.
+                val followFresh = groupPlace() != null && page.nextCursor.isNotEmpty() &&
+                    before.isNotEmpty() && before.none { it.id == last }
                 val whole = read.nextCursor == page.nextCursor
                 unreadable = page.unreadable || (unreadable && !whole)
                 held = read.mail
-                nextCursor = read.nextCursor
-                if (whole) {
+                nextCursor = if (followFresh) page.nextCursor else read.nextCursor
+                if (whole || followFresh) {
                     emptyPages = if (page.mail.isEmpty()) 1 else 0
                 }
                 // an older page on its way follows the list as it was
                 list += 1
-                more = moreOf(read.nextCursor)
+                more = moreOf(nextCursor)
             }
             is BurnerRead.Failed -> {
                 // the list read last stays, with the line that it is stale
@@ -340,7 +364,11 @@ internal class BurnerMailListScreenModel<S : Any>(
             is BurnerRead.Ok -> {
                 val page = scoped(answer.value)
                 val before = held.orEmpty()
-                held = (before + page.mail).distinctBy { it.id }
+                val merged = (before + page.mail).distinctBy { it.id }
+                // A resumed head range can reach mail newer than the rows already held.
+                held = if (groupPlace() == null) merged else merged.sortedWith(
+                    compareByDescending<BurnerMail> { it.timeMillis }.thenByDescending { it.id },
+                )
                 unreadable = unreadable || page.unreadable
                 // a page that brought nothing new counts as empty, so a cursor
                 // that goes nowhere never reads on without end

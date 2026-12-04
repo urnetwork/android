@@ -256,7 +256,7 @@ internal class BurnerSession<S : Any, C : BurnerSource>(
         private val ask: (opened: C, answer: (BurnerRead<T>) -> Unit) -> Unit,
         private val take: (BurnerRead<T>) -> Unit,
     ) {
-        private var reading = false
+        private var reading: Any? = null
         private var again = false
 
         fun read() {
@@ -264,13 +264,15 @@ internal class BurnerSession<S : Any, C : BurnerSource>(
             if (controller == null || !visible) {
                 return
             }
-            if (reading) {
+            if (reading != null) {
                 again = true
                 return
             }
-            reading = true
+            val requested = Any()
+            reading = requested
             call(ask) { answer ->
-                reading = false
+                if (reading !== requested) return@call
+                reading = null
                 take(answer)
                 screen.answered()
                 if (again) {
@@ -280,9 +282,9 @@ internal class BurnerSession<S : Any, C : BurnerSource>(
             }
         }
 
-        /** The controller closed: what is under way answers an earlier one. */
+        /** Discards the in-flight answer and permits a fresh request. */
         fun drop() {
-            reading = false
+            reading = null
             again = false
         }
     }

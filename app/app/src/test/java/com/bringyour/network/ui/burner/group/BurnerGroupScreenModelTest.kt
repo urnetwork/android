@@ -213,6 +213,40 @@ class BurnerGroupScreenModelTest {
     }
 
     @Test
+    fun reopeningAGroupDetailIgnoresOldBookAndPreviewUntilTheFreshGroupIsKnown() {
+        val fixture = Fixture(GroupPlace.Detail(address))
+        val old = fixture.controller.previews.removeFirst()
+        fixture.controller.bookChanged()
+        fixture.posted()
+        val formerBook = fixture.controller.books.removeFirst()
+
+        fixture.model.hide()
+        fixture.model.show(GroupPlace.Detail(address))
+        fixture.controller.inboxChanged()
+        fixture.posted()
+        assertTrue(fixture.controller.previews.isEmpty())
+        assertTrue(fixture.model.ui.loading)
+
+        formerBook(BurnerRead.Ok(snapshot()))
+        old.answer(BurnerRead.Ok(GroupPreview(null, listOf(GroupPreviewMessage("old", "Guest", "Former group", true)))))
+        fixture.posted()
+        assertNull(fixture.model.ui.group)
+        assertNull(fixture.model.ui.preview)
+        assertTrue(fixture.controller.previews.isEmpty())
+
+        val replacement = group.copy(repoId = "replacement")
+        fixture.answerBook(snapshot(listOf(replacement)))
+        assertEquals(replacement, fixture.model.ui.group)
+        assertNull(fixture.model.ui.preview)
+        val current = fixture.controller.previews.single()
+        assertEquals(replacement.target(), current.target)
+        val latest = GroupPreview(null, listOf(GroupPreviewMessage("new", "Guest", "Current group", true)))
+        current.answer(BurnerRead.Ok(latest))
+        fixture.posted()
+        assertEquals(latest, fixture.model.ui.preview)
+    }
+
+    @Test
     fun aReplacementGroupRequiresNewSelectionsAndDropsAnOldAddReceipt() {
         val fixture = Fixture(GroupPlace.AddPeople(address))
         fixture.model.togglePerson(peer)
