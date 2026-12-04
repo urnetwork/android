@@ -6,9 +6,15 @@ package com.bringyour.network
  * so a connection that dips for a few seconds does not flap the shade. The
  * notice appears only once the level has been above 0 for 30 s of the last
  * 60 s, then stays at least 60 s, and "Internet back to normal" shows for
- * 3 s before the normal content returns. Pure, fed from MainService on the
- * main thread with the monotonic clock, and unit tested
- * (SlowInternetNoticePolicyTest).
+ * 3 s before the normal content returns. It says slow or fallback by what
+ * most of the slow time in those 60 s was, not by the last reading, as on
+ * iPhone (TransportDelayActivityPolicy).
+ *
+ * Nothing is measured while the phone sleeps, so that time counts as normal
+ * (connect/DELAY.md D4). The driver says how long it was (PhoneSleep).
+ *
+ * Pure, fed from MainService on the main thread with the monotonic clock, and
+ * unit tested (SlowInternetNoticePolicyTest).
  */
 
 /** The notice looks back this far for slow time. */
@@ -40,25 +46,32 @@ internal enum class SlowInternetNoticePhase {
     RECOVERED,
 }
 
-/** A time the level was above 0, from [startMillis] to [endMillis]. */
-internal data class SlowInternetSpan(val startMillis: Long, val endMillis: Long)
+/**
+ * A time the level was above 0, from [startMillis] to [endMillis], on the
+ * fallback connection from start to end, or not at all.
+ */
+internal data class SlowInternetSpan(val startMillis: Long, val endMillis: Long, val fallback: Boolean)
 
 /**
  * The dwell's state after an observation ([observe]). Times are the
- * monotonic clock's (SystemClock.elapsedRealtime), so they count sleep.
+ * monotonic clock's (SystemClock.elapsedRealtime), so they count sleep; slow
+ * time does not ([observe]).
  */
 internal data class SlowInternetNotice(
     val phase: SlowInternetNoticePhase = SlowInternetNoticePhase.NONE,
     /** When [phase] began. */
     val phaseSinceMillis: Long = 0L,
     /**
-     * What the slow content shows: the latest slow reading. It stays while
-     * the notice outlasts the slow level, so the minimum stay shows the
-     * numbers it was slow with, not zeros.
+     * What the slow content shows: the latest slow reading, with slow or
+     * fallback by the whole window ([saysFallback]). It stays while the notice
+     * outlasts the slow level, so the minimum stay shows the numbers it was
+     * slow with, not zeros.
      */
     val delay: TransportDelayUi = TransportDelayUi.None,
     /** When the current slow time began, null while the level is 0. */
     val slowSinceMillis: Long? = null,
+    /** Whether the last slow reading was on the fallback, as the current slow time is. */
+    val slowFallback: Boolean = false,
     /** The slow times that ended within the window, oldest first. */
     val slowSpans: List<SlowInternetSpan> = emptyList(),
 )
@@ -71,11 +84,16 @@ internal data class SlowInternetNotice(
  * appears when the slow time in the window reaches the threshold, ends its
  * minimum stay with "back to normal" once the level is 0, and comes back
  * whenever the slow time is over the threshold again.
+ *
+ * The phone slept [sleptMillis] of the time since the last observation. The
+ * level was normal then, and from the wake on it is what it was before, until
+ * this reading.
  */
 internal fun SlowInternetNotice.observe(
     delay: TransportDelayUi,
     active: Boolean,
     nowMillis: Long,
+    sleptMillis: Long = 0L,
 ): SlowInternetNotice {
     if (!active) {
         return SlowInternetNotice(phaseSinceMillis = nowMillis)
@@ -84,19 +102,36 @@ internal fun SlowInternetNotice.observe(
     val windowStartMillis = nowMillis - SLOW_INTERNET_NOTICE_WINDOW_MILLIS
     var spans = slowSpans.filter { windowStartMillis < it.endMillis }
     var since = slowSinceMillis
-    if (slow && since == null) {
-        since = nowMillis
-    } else if (!slow && since != null) {
-        if (since < nowMillis) {
-            spans = spans + SlowInternetSpan(since, nowMillis)
+    // the current slow time ended at [endMillis]
+    fun endSlowTime(endMillis: Long) {
+        since?.let {
+            if (it < endMillis) {
+                spans = spans + SlowInternetSpan(it, endMillis, slowFallback)
+            }
         }
         since = null
     }
-    val observed = copy(
-        delay = if (slow) delay else this.delay,
+    if (0L < sleptMillis && since != null) {
+        endSlowTime(nowMillis - sleptMillis)
+        since = nowMillis
+    }
+    // a slow time also ends when the reading moves to or from the fallback
+    if (!slow || delay.fallback != slowFallback) {
+        endSlowTime(nowMillis)
+    }
+    if (slow && since == null) {
+        since = nowMillis
+    }
+    val history = copy(
         slowSinceMillis = since,
+        slowFallback = if (slow) delay.fallback else slowFallback,
         slowSpans = spans,
     )
+    val observed = if (slow) {
+        history.copy(delay = delay.copy(fallback = history.saysFallback(nowMillis)))
+    } else {
+        history
+    }
     val entered = slow &&
         SLOW_INTERNET_NOTICE_ENTER_MILLIS <= observed.slowMillisAt(nowMillis)
     return when (phase) {
@@ -170,12 +205,28 @@ internal fun SlowInternetNotice.nextCheckAtMillis(nowMillis: Long): Long? {
 }
 
 /** The slow time within the window that ends at [atMillis], the current slow time running until then. */
-internal fun SlowInternetNotice.slowMillisAt(atMillis: Long): Long {
+internal fun SlowInternetNotice.slowMillisAt(atMillis: Long): Long =
+    slowMillisAt(atMillis, fallback = false) + slowMillisAt(atMillis, fallback = true)
+
+/** The part of it that was on the fallback connection (`true`), or that was not (`false`). */
+internal fun SlowInternetNotice.slowMillisAt(atMillis: Long, fallback: Boolean): Long {
     val windowStartMillis = atMillis - SLOW_INTERNET_NOTICE_WINDOW_MILLIS
     fun overlap(startMillis: Long, endMillis: Long): Long =
         (minOf(endMillis, atMillis) - maxOf(startMillis, windowStartMillis)).coerceAtLeast(0L)
-    val ended = slowSpans.sumOf { overlap(it.startMillis, it.endMillis) }
-    return ended + (slowSinceMillis?.let { overlap(it, atMillis) } ?: 0L)
+    val ended = slowSpans.filter { it.fallback == fallback }.sumOf { overlap(it.startMillis, it.endMillis) }
+    val current = slowSinceMillis?.takeIf { slowFallback == fallback }?.let { overlap(it, atMillis) }
+    return ended + (current ?: 0L)
+}
+
+/**
+ * Whether to say fallback rather than slow at [atMillis]: most of the slow
+ * time in the window was on the fallback connection. A few readings of the
+ * other kind do not change it. With equal times the last reading decides.
+ */
+internal fun SlowInternetNotice.saysFallback(atMillis: Long): Boolean {
+    val fallbackMillis = slowMillisAt(atMillis, fallback = true)
+    val otherMillis = slowMillisAt(atMillis, fallback = false)
+    return if (fallbackMillis == otherMillis) slowFallback else otherMillis < fallbackMillis
 }
 
 /**
@@ -216,3 +267,30 @@ private fun SlowInternetNotice.enterAtMillis(nowMillis: Long): Long? {
     // past the last edge nothing slides out: the slow time grows at the clock's rate
     return atMillis + (SLOW_INTERNET_NOTICE_ENTER_MILLIS - slowMillis).coerceAtLeast(0L)
 }
+
+/**
+ * How long the phone slept between observations. Android has two monotonic
+ * clocks: one keeps counting while the phone sleeps
+ * (SystemClock.elapsedRealtime), the other stops (SystemClock.uptimeMillis).
+ * What the first gains on the second is sleep. Setting the phone's time does
+ * not look like sleep. Main thread only.
+ */
+internal class PhoneSleep(elapsedRealtimeMillis: Long, uptimeMillis: Long) {
+    // the sleep returned so far, of all the sleep since the boot
+    private var takenMillis = elapsedRealtimeMillis - uptimeMillis
+
+    /** The sleep not returned yet. */
+    fun take(elapsedRealtimeMillis: Long, uptimeMillis: Long): Long {
+        val sleptMillis = elapsedRealtimeMillis - uptimeMillis - takenMillis
+        // a shorter sleep waits for the next time: the two clocks are read one
+        // after the other, a moment apart
+        if (sleptMillis < PHONE_SLEEP_MIN_MILLIS) {
+            return 0L
+        }
+        takenMillis += sleptMillis
+        return sleptMillis
+    }
+}
+
+/** The shortest sleep PhoneSleep returns. */
+internal const val PHONE_SLEEP_MIN_MILLIS = 1_000L

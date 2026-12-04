@@ -171,6 +171,8 @@ import kotlin.math.roundToInt
     private var postQuantumUnavailableSub: Sub? = null
     // the slow internet dwell (SlowInternetNoticePolicy), main thread only
     private var slowInternetNotice = SlowInternetNotice()
+    // the phone's sleep between its observations, which is not slow time
+    private val phoneSleep = PhoneSleep(SystemClock.elapsedRealtime(), SystemClock.uptimeMillis())
     // observes the dwell again when it can change with no new report, or its
     // numbers are due a refresh
     private val slowInternetCheck = Runnable { updateSlowInternetNotice() }
@@ -444,6 +446,9 @@ import kotlin.math.roundToInt
         val app = application as MainApplication
         val currentDevice = app.device ?: return
         if (boundDevice === currentDevice) {
+            // the dwell's timer stands still while the phone sleeps: a check
+            // that came due then runs as it wakes (requestTunnelReconcile)
+            updateSlowInternetNotice(notify = false)
             updateForegroundNotification()
             reconcilePfd()
             return
@@ -1465,6 +1470,7 @@ import kotlin.math.roundToInt
             delay = transportDelayUi(device?.transportDelay),
             active = device?.connectEnabled == true,
             nowMillis = nowMillis,
+            sleptMillis = phoneSleep.take(nowMillis, SystemClock.uptimeMillis()),
         )
         slowInternetNotice = next
         // the dashboard widget's pill follows the slow content; the writer

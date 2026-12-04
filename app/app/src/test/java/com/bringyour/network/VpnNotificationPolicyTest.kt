@@ -238,23 +238,23 @@ class VpnNotificationPolicyTest {
         assertEquals(1, (result.slowInternet as SlowInternetPresentation.Slow).level)
     }
 
-    @Test
-    fun theServiceFoldsTransportDelayReportsIntoOneUpdate() {
-        // the listener fires on the sdk's thread and nothing else throttles
-        // the notification (apple/DELAY.md §7.2): each report requests one
-        // coalesced main thread read, as the tile's status listeners do
+    private fun serviceFunction(signature: String): String {
         val file = listOf("", "app/", "app/app/")
             .map { File(it + "src/main/java/com/bringyour/network/MainService.kt") }
             .firstOrNull { it.isFile }
         assertNotNull(file)
         val source = file!!.readText()
-        fun function(signature: String): String {
-            val from = source.indexOf(signature)
-            assertTrue(signature, 0 <= from)
-            return source.substring(from, source.indexOf("\n    }\n", from))
-        }
+        val from = source.indexOf(signature)
+        assertTrue(signature, 0 <= from)
+        return source.substring(from, source.indexOf("\n    }\n", from))
+    }
 
-        val attach = function("    private fun attachToCurrentDevice() {")
+    @Test
+    fun theServiceFoldsTransportDelayReportsIntoOneUpdate() {
+        // the listener fires on the sdk's thread and nothing else throttles
+        // the notification (apple/DELAY.md §7.2): each report requests one
+        // coalesced main thread read, as the tile's status listeners do
+        val attach = serviceFunction("    private fun attachToCurrentDevice() {")
         assertTrue(attach, attach.contains("CoalescedPost(post = { mainHandler.post(it) })"))
         assertTrue(attach, attach.contains("addTransportDelayChangeListener { transportDelayUpdate.request() }"))
         // the listener does not report the current value: it is read once registered
@@ -263,9 +263,26 @@ class VpnNotificationPolicyTest {
             attach.indexOf("addTransportDelayChangeListener") < attach.lastIndexOf("updateSlowInternetNotice(notify = false)"),
         )
 
-        val detach = function("    private fun detachDeviceBindings(closePacketFlow: Boolean) {")
+        val detach = serviceFunction("    private fun detachDeviceBindings(closePacketFlow: Boolean) {")
         assertTrue(detach, detach.contains("transportDelaySub?.close()"))
         assertTrue(detach, detach.contains("mainHandler.removeCallbacks(slowInternetCheck)"))
         assertTrue(detach, detach.contains("slowInternetNotice = SlowInternetNotice()"))
+    }
+
+    @Test
+    fun theServiceTellsTheDwellOfThePhonesSleepAndObservesItAsThePhoneWakes() {
+        // the dwell takes the sleep out of slow time (SlowInternetNoticePolicyTest)
+        val update = serviceFunction("    private fun updateSlowInternetNotice(notify: Boolean = true) {")
+        assertTrue(update, update.contains("sleptMillis = phoneSleep.take(nowMillis, SystemClock.uptimeMillis())"))
+
+        // its timer stands still in a sleep, so the wake's reconcile observes
+        // it: a notice whose minimum ran out meanwhile does not stay
+        val bound = serviceFunction("    private fun attachToCurrentDevice() {")
+            .substringAfter("if (boundDevice === currentDevice) {")
+            .substringBefore("return")
+        val observe = bound.indexOf("updateSlowInternetNotice(notify = false)")
+        assertTrue(bound, 0 <= observe && observe < bound.indexOf("updateForegroundNotification()"))
+        val wake = serviceFunction("    fun requestTunnelReconcile(reason: String) {")
+        assertTrue(wake, wake.contains("attachToCurrentDevice()"))
     }
 }
