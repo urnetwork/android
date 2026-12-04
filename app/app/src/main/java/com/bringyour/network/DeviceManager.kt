@@ -249,6 +249,15 @@ class DeviceManager @Inject constructor(
             }
         }
 
+    // always use extenders (sdk EXTENDER-ALWAYS.md): the device saves it in its
+    // own preferences and loads it at its start, so there is nothing to keep
+    // here, and with no device there is nothing to tell
+    var alwaysUseExtenders: Boolean
+        get() = synchronized(deviceLock) { device?.alwaysUseExtenders ?: false }
+        set(it) = synchronized(deviceLock) {
+            device?.alwaysUseExtenders = it
+        }
+
     var performanceProfile: PerformanceProfile?
         get() = synchronized(deviceLock) {
             device?.performanceProfile ?: asyncLocalState?.localState?.performanceProfile

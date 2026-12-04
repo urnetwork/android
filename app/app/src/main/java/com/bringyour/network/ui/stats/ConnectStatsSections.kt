@@ -129,14 +129,18 @@ fun ConnectStatsSections(
 
         /**
          * The extenders carrying this client right now, the usable reserve
-         * behind them and the gossip network's state, under the families.
-         * Nothing to show until a space runs an extender network. Tapping it
-         * does nothing.
+         * behind them and the gossip network's state, under the families,
+         * with the always use extenders switch. Nothing to show until a space
+         * runs an extender network, unless the switch is on. Tapping the
+         * rows does nothing.
          */
         val extenderPanel = extenderStatusViewModel.panel
-        if (extenderPanel.present) {
+        val alwaysUseExtenders = extenderStatusViewModel.alwaysUseExtenders
+        if (alwaysUseExtenders.sectionShown(extenderPanel.present)) {
             ExtenderPanel(
                 panel = extenderPanel,
+                alwaysUseExtenders = alwaysUseExtenders,
+                setAlwaysUseExtenders = extenderStatusViewModel.setAlwaysUseExtenders,
                 modifier = Modifier.blocksCardTap(),
             )
 

@@ -8,8 +8,10 @@ import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.key
@@ -19,12 +21,16 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.bringyour.network.R
+import com.bringyour.network.ui.components.URSwitch
 import com.bringyour.network.ui.connect.EXTENDER_RING_STROKE_DP
 import com.bringyour.network.ui.connect.extenderColorArgb
 import com.bringyour.network.ui.theme.Green
@@ -37,7 +43,9 @@ import com.bringyour.network.ui.theme.Yellow
  * family status row: one hollow ring per extender carrying a live connection
  * right now, the active-of-reserve count, and the gossip network's state with
  * the rate of records and revocations it applied in the trailing minute.
- * Tapping does nothing yet.
+ * Tapping the rows does nothing yet. Under them, the always use extenders
+ * switch with its help line, and while no extender is reachable with it on,
+ * a line that says so (sdk EXTENDER-ALWAYS.md).
  */
 
 // the drawn diameter of one panel ring. The widget's dots follow the grid
@@ -113,6 +121,11 @@ data class ExtenderPanelUi(
     val reserveCount: Int = 0,
     val gossipState: String = "",
     val eventCountLastMinute: Int = 0,
+    // the always use extenders setting the device has in force
+    val alwaysUseExtenders: Boolean = false,
+    // the setting is on and the device's last full attempt reached no
+    // extender; it clears at the first extender connection
+    val noExtenderReachable: Boolean = false,
 ) {
     /**
      * The rings, left to right: one per extender carrying at least one live
@@ -133,6 +146,9 @@ data class ExtenderPanelUi(
 @Composable
 fun ExtenderPanel(
     panel: ExtenderPanelUi,
+    // the always use extenders switch under the rows (AlwaysUseExtenders.kt)
+    alwaysUseExtenders: AlwaysUseExtendersUi,
+    setAlwaysUseExtenders: (Boolean) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val labelStyle = TextStyle(fontSize = 11.sp, fontWeight = FontWeight.Medium)
@@ -226,6 +242,53 @@ fun ExtenderPanel(
                 ),
                 style = labelStyle,
                 color = TextMuted,
+            )
+        }
+
+        /**
+         * Always use extenders: while it is on the device connects only
+         * through extenders, never directly. Styled like the connect
+         * options' switch rows, with the help line under the label.
+         */
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Column(
+                modifier = Modifier
+                    .weight(1f)
+                    // the switch's touch target adds 6 dp of its own
+                    .padding(end = 6.dp)
+            ) {
+                Text(
+                    stringResource(id = R.string.always_use_extenders),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = Color.White,
+                )
+                Text(
+                    stringResource(id = R.string.always_use_extenders_help),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = TextMuted,
+                )
+            }
+
+            URSwitch(
+                checked = alwaysUseExtenders.on,
+                toggle = { setAlwaysUseExtenders(!alwaysUseExtenders.on) },
+            )
+        }
+
+        /**
+         * While the switch is on and no extender answers, nothing connects:
+         * the line says why, in the color of a disconnected gossip network.
+         */
+        if (alwaysUseExtenders.noExtenderReachableShown(panel.noExtenderReachable)) {
+            Text(
+                stringResource(id = R.string.no_extender_reachable),
+                style = labelStyle,
+                color = ExtenderGossipUi.DISCONNECTED.dotColor(),
+                modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
             )
         }
     }
