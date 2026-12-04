@@ -39,13 +39,6 @@ data class AlwaysUseExtendersUi(
     }
 
     /**
-     * Whether the extender section shows: with any extender network, and
-     * whenever the switch is on, even with no extender known, so the reason
-     * nothing connects and the way to turn it off are always on screen.
-     */
-    fun sectionShown(extendersPresent: Boolean): Boolean = extendersPresent || on
-
-    /**
      * Whether "No extender reachable" shows: the status says so and the
      * switch is on. A switch just turned off drops the line at once, before
      * the next status.

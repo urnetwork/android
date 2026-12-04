@@ -137,9 +137,6 @@ data class ExtenderPanelUi(
     val gossip: ExtenderGossipUi
         get() = ExtenderGossipUi.fromSdk(gossipState)
 
-    /** Whether there is anything at all to show, i.e. any extender network. */
-    val present: Boolean
-        get() = extenders.isNotEmpty() || 0 < reserveCount || 0 < activeCount
 }
 
 @OptIn(ExperimentalLayoutApi::class)

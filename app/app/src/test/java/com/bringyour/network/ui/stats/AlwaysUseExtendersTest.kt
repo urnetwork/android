@@ -10,9 +10,10 @@ import java.io.File
 /**
  * The always use extenders switch of the connect drawer's extender section
  * (sdk EXTENDER-ALWAYS.md): what it shows as the device's answer, taps and
- * statuses arrive, when the section and the "No extender reachable" line
- * show, and, read from the source since the drawer needs a device, that the
- * view model and the drawer use those rules.
+ * statuses arrive, when the "No extender reachable" line shows, and, read
+ * from the source since the drawer needs a device, that the view model and
+ * the drawer use those rules and that the section and its switch show with
+ * no extender found (owner, 2026-12-04).
  */
 class AlwaysUseExtendersTest {
 
@@ -68,15 +69,6 @@ class AlwaysUseExtendersTest {
     }
 
     @Test
-    fun theSectionShowsWithExtendersOrWithTheSwitchOn() {
-        assertFalse(AlwaysUseExtendersUi().sectionShown(extendersPresent = false))
-        assertTrue(AlwaysUseExtendersUi().sectionShown(extendersPresent = true))
-        // no extender known at all: the switch keeps the section, so the user
-        // sees why nothing connects and can turn it off
-        assertTrue(AlwaysUseExtendersUi().seeded(true).sectionShown(extendersPresent = false))
-    }
-
-    @Test
     fun noExtenderReachableShowsOnlyWithTheSwitchOn() {
         assertTrue(AlwaysUseExtendersUi().seeded(true).noExtenderReachableShown(true))
         assertFalse(AlwaysUseExtendersUi().seeded(true).noExtenderReachableShown(false))
@@ -126,11 +118,23 @@ class AlwaysUseExtendersTest {
     }
 
     @Test
-    fun theDrawerShowsTheSectionByTheSwitchsRule() {
+    fun theSwitchShowsWithZeroExtenders() {
+        // the client statistics card draws the extender section between the
+        // families and the blocked plot whatever the status, with no
+        // condition on an extender network or on the switch
         val sections = source("ui/stats/ConnectStatsSections.kt")
-        assertTrue(sections.contains("alwaysUseExtenders.sectionShown(extenderPanel.present)"))
-        assertTrue(sections.contains("setAlwaysUseExtenders = extenderStatusViewModel.setAlwaysUseExtenders"))
+        val card = between(sections, "IpFamilyStatusRow(", "route = ThroughputRoute.BLOCK")
+        assertTrue(card, card.contains("ExtenderPanel("))
+        assertFalse(card, card.contains("if ("))
+        assertFalse(card, card.contains("present"))
+        assertTrue(card, card.contains("setAlwaysUseExtenders = extenderStatusViewModel.setAlwaysUseExtenders"))
+        // and the panel draws the switch row first, under no condition: with
+        // zero extenders it shows 0 of 0, the gossip network and the switch
         val panel = source("ui/stats/ExtenderPanel.kt")
+        val body = between(panel, "fun ExtenderPanel(", "fun ExtenderRing(")
+        val beforeSwitch = body.substring(0, body.indexOf("URSwitch("))
+        assertTrue(body, body.contains("URSwitch("))
+        assertFalse(beforeSwitch, beforeSwitch.contains("if ("))
         assertTrue(panel.contains("R.string.always_use_extenders)"))
         assertTrue(panel.contains("R.string.always_use_extenders_help"))
         assertTrue(panel.contains("R.string.no_extender_reachable"))
