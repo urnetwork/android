@@ -39,11 +39,11 @@ class BurnerRoutesTest {
     fun everyScreenHasItsNameAndItsLineUntilItIsBuilt() {
         assertEquals(
             listOf(
-                // the lists of mail and a message are built
+                // the lists of mail, a message and search are built
                 null,
                 null,
                 null,
-                R.string.burner_search_title,
+                null,
                 R.string.burner_category,
                 R.string.burner_new_category,
                 R.string.burner_new_group,
@@ -60,7 +60,7 @@ class BurnerRoutesTest {
         )
         // every line is its own
         val lines = routes.mapNotNull { burnerComing(it)?.lineId }
-        assertEquals(6, lines.size)
+        assertEquals(5, lines.size)
         assertEquals(lines.size, lines.toSet().size)
     }
 

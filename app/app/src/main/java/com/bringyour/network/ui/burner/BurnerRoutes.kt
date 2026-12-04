@@ -85,9 +85,8 @@ internal data class BurnerComing(
  * (.stack/plan/ANDROID-UI.md section 6, L7 to L10). Null for one that is built.
  */
 internal fun burnerComing(route: BurnerRoute): BurnerComing? = when (route) {
-    BurnerRoute.AllInboxes, is BurnerRoute.Inbox, is BurnerRoute.Message -> null
+    BurnerRoute.AllInboxes, is BurnerRoute.Inbox, is BurnerRoute.Message, is BurnerRoute.Search -> null
     is BurnerRoute.Compose, is BurnerRoute.Reply, is BurnerRoute.Forward, BurnerRoute.Outbox, is BurnerRoute.Kept -> null
-    is BurnerRoute.Search -> BurnerComing(R.string.burner_search_title, R.string.burner_coming_search_line)
     is BurnerRoute.Category -> BurnerComing(R.string.burner_category, R.string.burner_coming_category_line)
     BurnerRoute.NewCategory -> BurnerComing(R.string.burner_new_category, R.string.burner_coming_new_category_line)
     BurnerRoute.NewGroup -> BurnerComing(R.string.burner_new_group, R.string.burner_coming_new_group_line)

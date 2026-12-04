@@ -15,6 +15,7 @@ import com.bringyour.network.ui.Route
 import com.bringyour.network.ui.burner.compose.BurnerComposePlace
 import com.bringyour.network.ui.burner.compose.BurnerComposeScreen
 import com.bringyour.network.ui.burner.compose.BurnerOutboxScreen
+import com.bringyour.network.ui.burner.search.BurnerSearchScreen
 
 /**
  * Burner's screens, inside the Burner tab's graph (Route.BurnerContainer):
@@ -47,7 +48,14 @@ internal fun NavGraphBuilder.burnerScreens(
     burnerScreen<BurnerRoute.Message> { entry ->
         BurnerMessagePlace(navController, entry.toRoute<BurnerRoute.Message>().id)
     }
-    burnerComingScreen<BurnerRoute.Search>(navController)
+    burnerScreen<BurnerRoute.Search> { entry ->
+        BurnerSearchScreen(
+            address = entry.toRoute<BurnerRoute.Search>().address,
+            viewModel = hiltViewModel(),
+            onCancel = { navController.popBackStack<BurnerRoute.Search>(inclusive = true) },
+            open = { route -> navController.navigate(route) { launchSingleTop = true } },
+        )
+    }
     burnerComingScreen<BurnerRoute.Category>(navController)
     burnerComingScreen<BurnerRoute.NewCategory>(navController)
     burnerComingScreen<BurnerRoute.NewGroup>(navController)
