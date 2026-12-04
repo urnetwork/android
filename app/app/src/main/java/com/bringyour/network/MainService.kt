@@ -1099,6 +1099,11 @@ import kotlin.math.roundToInt
         appliedPinnedAppIds = null
         deviceOfflineSub?.close()
         deviceOfflineSub = null
+        if (windowStallReason.isNotEmpty()) {
+            // the window is gone, and its can't-reach prompt with it. Only after
+            // a report: no sdk object is loaded before first unlock
+            CantReachPrompt.shared.reportStall(windowStallReason, "")
+        }
         windowStatusChangeSub?.close()
         windowStatusChangeSub = null
         windowStallReason = ""
