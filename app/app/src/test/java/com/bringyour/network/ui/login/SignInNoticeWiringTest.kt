@@ -62,11 +62,11 @@ class SignInNoticeWiringTest {
         val post = handler.indexOf("Handler(mainLooper).post {")
         val logout = handler.indexOf("logoutInternal()")
         val notice = handler.indexOf("signInNotices.authLoggedOut(cause)")
-        val signIn = handler.indexOf("startActivity(intent)")
+        // the sign-in screen's start, which the system may refuse (SignInScreenWiringTest)
+        val signIn = handler.indexOf("openSignInScreen()")
         assertTrue(handler, 0 <= post && post < logout && logout < notice && notice < signIn)
         // the generic logout is as before
         assertTrue(handler.contains("loginStartupTracker.authLoggedOut()"))
-        assertTrue(handler.contains("Intent(applicationContext, LoginActivity::class.java)"))
         // only the sdk's logout leaves a notice
         assertEquals(1, Regex(Regex.escape("signInNotices.authLoggedOut(")).findAll(application).count())
     }
