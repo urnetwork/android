@@ -2989,6 +2989,8 @@ class MainApplication : Application(), Configuration.Provider {
 //        byDevice?.close()
 //        byDevice = null
         deviceManager.clearDevice()
+        // the sign-in ends: its out-of-balance notice goes with the device
+        insufficientBalanceDeviceChanged()
 
         loginVc?.close()
         loginVc = null
@@ -3105,6 +3107,8 @@ class MainApplication : Application(), Configuration.Provider {
                 QuickConnectTileService.requestUpdate(this)
                 // the client limit prompt and its notice follow the request
                 evaluateClientLimit()
+                // and the out-of-balance notice: its own Disconnect ends it
+                insufficientBalanceDeviceChanged()
             }
         }
 
@@ -3112,6 +3116,7 @@ class MainApplication : Application(), Configuration.Provider {
         tunnelChangeSub = device?.addTunnelChangeListener { tunnelStarted ->
             Handler(mainLooper).post {
                 updateTunnelStarted()
+                insufficientBalanceDeviceChanged()
 
                 if (!tunnelStarted) {
                     // the tunnel stopped. Sync with state
@@ -3123,6 +3128,7 @@ class MainApplication : Application(), Configuration.Provider {
         contractStatusChangeSub = device?.addContractStatusChangeListener {
             Handler(mainLooper).post {
                 updateContractStatus()
+                insufficientBalanceDeviceChanged()
             }
         }
         // the platform's client limit hold, from the device in this process:
@@ -3572,7 +3578,8 @@ class MainApplication : Application(), Configuration.Provider {
     /**
      * Process-wide so the notice is posted once per out of balance episode even
      * across activity recreation. Fed on the main thread by
-     * InsufficientBalanceNoticeEffect.
+     * InsufficientBalanceNoticeEffect while the app is in front, and by the
+     * device at any time ([insufficientBalanceDeviceChanged]).
      */
     internal val dataLimitGate by lazy(LazyThreadSafetyMode.NONE) {
         com.bringyour.network.ui.connect.DataLimitGate()
@@ -3599,6 +3606,20 @@ class MainApplication : Application(), Configuration.Provider {
                     }
                 }
             }
+        )
+    }
+
+    /**
+     * The device's contract status, connection request or tunnel changed, or the
+     * device is gone: a notice that is no longer true goes, whether or not the ui
+     * runs. Main thread.
+     */
+    private fun insufficientBalanceDeviceChanged() {
+        val current = device
+        insufficientBalanceMonitor.deviceChanged(
+            insufficientBalance = current?.contractStatus?.insufficientBalance == true,
+            connectRequested = current?.connectEnabled == true,
+            tunnelStarted = current?.tunnelStarted == true,
         )
     }
 
