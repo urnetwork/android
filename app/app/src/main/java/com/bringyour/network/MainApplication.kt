@@ -287,6 +287,20 @@ class MainApplication : Application(), Configuration.Provider {
     // updatePerformanceDegraded / addThermalStatusListener)
     private var thermalDegraded = false
     private var dataSaverDegraded = false
+    private val dataSaverState = DataSaverState(
+        readRestriction = {
+            when (getSystemService(ConnectivityManager::class.java).restrictBackgroundStatus) {
+                ConnectivityManager.RESTRICT_BACKGROUND_STATUS_ENABLED ->
+                    BackgroundDataRestriction.ENABLED
+                ConnectivityManager.RESTRICT_BACKGROUND_STATUS_WHITELISTED ->
+                    BackgroundDataRestriction.ALLOWLISTED
+                else -> BackgroundDataRestriction.DISABLED
+            }
+        },
+        readActiveNetworkMetered = {
+            getSystemService(ConnectivityManager::class.java).isActiveNetworkMetered
+        },
+    )
     private var defaultNetworkDegraded = false
     // the physical default's own NOT_METERED (see addDefaultNetworkCallback);
     // null while no physical default is tracked
@@ -2162,7 +2176,8 @@ class MainApplication : Application(), Configuration.Provider {
                     Log.i(TAG, "network default changed to $network")
                     requestTransportRecovery(reason)
                 }
-                updateDataSaverDegraded()
+                // Data Saver with its meteredness: onCapabilitiesChanged,
+                // which the platform reports right after this
             }
 
             override fun onLinkPropertiesChanged(network: Network, linkProperties: LinkProperties) {
@@ -2362,25 +2377,8 @@ class MainApplication : Application(), Configuration.Provider {
     }
 
     private fun updateDataSaverDegraded() {
-        val connectivityManager = getSystemService(ConnectivityManager::class.java)
         val next = runCatching {
-            val restriction = when (connectivityManager.restrictBackgroundStatus) {
-                ConnectivityManager.RESTRICT_BACKGROUND_STATUS_ENABLED ->
-                    BackgroundDataRestriction.ENABLED
-                ConnectivityManager.RESTRICT_BACKGROUND_STATUS_WHITELISTED ->
-                    BackgroundDataRestriction.ALLOWLISTED
-                else -> BackgroundDataRestriction.DISABLED
-            }
-            dataSaverDegradesPerformance(
-                // The physical default's own capabilities: this app's active
-                // network is its VPN while the ESCAPE tunnel covers it, and the
-                // VPN declares itself unmetered. With no tracked physical
-                // default (offline, or before its first callback) ask the
-                // platform as before.
-                activeNetworkMetered = defaultNetworkMetered
-                    ?: connectivityManager.isActiveNetworkMetered,
-                restriction = restriction,
-            )
+            dataSaverState.degraded(defaultNetworkMetered)
         }.onFailure {
             Log.i(TAG, "unable to read Data Saver policy: ${it.message}")
         }.getOrNull() ?: return
@@ -2395,6 +2393,7 @@ class MainApplication : Application(), Configuration.Provider {
         networkPolicyReceiver = object : BroadcastReceiver() {
             override fun onReceive(context: Context?, intent: Intent?) {
                 if (intent?.action == ConnectivityManager.ACTION_RESTRICT_BACKGROUND_CHANGED) {
+                    dataSaverState.restrictionChanged()
                     updateDataSaverDegraded()
                 }
             }
@@ -2407,6 +2406,8 @@ class MainApplication : Application(), Configuration.Provider {
             // receivers. It is a protected system policy signal.
             ContextCompat.RECEIVER_EXPORTED,
         )
+        // it may have changed while nothing listened
+        dataSaverState.restrictionChanged()
         updateDataSaverDegraded()
     }
 
