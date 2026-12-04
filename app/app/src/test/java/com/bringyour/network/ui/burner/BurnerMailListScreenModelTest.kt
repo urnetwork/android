@@ -281,30 +281,37 @@ class BurnerMailListScreenModelTest {
 
     @Test
     fun aForeignHeadRefreshKeepsItsCursorEvenAfterTheGroupHadReachedTheEnd() {
-        val group = book.groups.single()
-        val model = shown(BurnerMailPlace.Inbox(group.address, fromGroup = true, groupRepoId = group.repoId))
-        controller.books.removeFirst()(BurnerRead.Ok(book))
-        runPosted()
-        val held = mail("3", group.address).copy(repoId = group.repoId)
-        answerList(BurnerMailPage(listOf(held), "", false))
-        assertEquals(BurnerMore.End, more(model))
+        for (missingRepo in listOf(false, true)) {
+            val group = book.groups.single()
+            val model = shown(BurnerMailPlace.Inbox(group.address, fromGroup = true, groupRepoId = group.repoId))
+            controller.books.removeFirst()(BurnerRead.Ok(book))
+            runPosted()
+            val held = mail("3", group.address).copy(repoId = group.repoId)
+            val removed = mail("5", group.address).copy(repoId = group.repoId)
+            answerList(BurnerMailPage(listOf(held, removed), "", false))
+            assertEquals(BurnerMore.End, more(model))
 
-        controller.listener.onInboxChanged()
-        runPosted()
-        val foreign = mail("4", group.address).copy(repoId = "former", timeMillis = now)
-        val unknown = mail("1", group.address)
-        assertEquals("", answerList(BurnerMailPage(listOf(foreign, unknown), "fresh continuation", false)).cursor)
-        assertEquals(listOf(3), ids(model))
-        assertEquals(BurnerMore.Ready, more(model))
+            controller.listener.onInboxChanged()
+            runPosted()
+            val foreign = mail("4", group.address).copy(repoId = "former", timeMillis = now)
+            val next = mail("1", group.address).copy(repoId = if (missingRepo) "" else "former")
+            assertEquals("", answerList(BurnerMailPage(listOf(foreign, next), "fresh continuation", false)).cursor)
+            assertEquals(listOf(3, 5), ids(model))
+            assertEquals(BurnerMore.Ready, more(model))
 
-        model.loadMore()
-        val newer = mail("2", group.address).copy(repoId = group.repoId)
-        assertEquals(
-            "fresh continuation",
-            answerList(BurnerMailPage(listOf(newer, held), "", false)).cursor,
-        )
-        assertEquals(listOf(2, 3), ids(model))
-        assertEquals(BurnerMore.End, more(model))
+            model.loadMore()
+            val newer = mail("2", group.address).copy(repoId = group.repoId)
+            val bridge = BurnerMailPage(listOf(newer, held.copy(seen = true)), "verified bridge", false)
+            assertEquals("fresh continuation", answerList(bridge).cursor)
+            assertEquals(listOf(2, 3, 5), ids(model))
+            assertEquals(true, model.mail("3")?.seen)
+            model.loadMore()
+            assertEquals("verified bridge", answerList(BurnerMailPage(emptyList(), "", false)).cursor)
+            assertEquals(if (missingRepo) listOf(2, 3, 5) else listOf(2, 3), ids(model))
+            assertEquals(missingRepo, list(model).unreadable)
+            assertEquals(BurnerMore.End, more(model))
+            model.close()
+        }
     }
 
     @Test

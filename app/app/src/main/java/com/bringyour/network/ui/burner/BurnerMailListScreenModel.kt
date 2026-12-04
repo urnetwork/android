@@ -103,6 +103,7 @@ internal class BurnerMailListScreenModel<S : Any>(
     private var failure: BurnerFailure? = null
     private var more: BurnerMore = BurnerMore.End
     private var emptyPages = 0
+    private var groupTraversal: GroupTraversal? = null
 
     // counts each list, and each time it was read again: an answer for an
     // earlier one is dropped
@@ -256,6 +257,7 @@ internal class BurnerMailListScreenModel<S : Any>(
         failure = null
         more = BurnerMore.End
         emptyPages = 0
+        groupTraversal = null
     }
 
     // what is on its way answers nobody: it is another list now, the screen
@@ -315,17 +317,23 @@ internal class BurnerMailListScreenModel<S : Any>(
                 failure = null
                 val page = scoped(answer.value)
                 val before = held.orEmpty()
-                val read = burnerReread(before, nextCursor, page)
                 val last = page.mail.lastOrNull()?.id
                 // The newest page can end before it reaches any of the held group rows.
-                val followFresh = groupPlace() != null && page.nextCursor.isNotEmpty() &&
-                    before.isNotEmpty() && before.none { it.id == last }
-                val whole = read.nextCursor == page.nextCursor
-                unreadable = page.unreadable || (unreadable && !whole)
-                held = read.mail
-                nextCursor = if (followFresh) page.nextCursor else read.nextCursor
-                if (whole || followFresh) {
-                    emptyPages = if (page.mail.isEmpty()) 1 else 0
+                val hasGap = page.nextCursor.isNotEmpty() && before.none { it.id == last }
+                if (groupPlace() != null && before.isNotEmpty() && (hasGap || page.unreadable || groupTraversal != null)) {
+                    val traversal = GroupTraversal()
+                    groupTraversal = traversal
+                    emptyPages = if (mergeGroupPage(page, traversal)) 0 else 1
+                } else {
+                    groupTraversal = null
+                    val read = burnerReread(before, nextCursor, page)
+                    val whole = read.nextCursor == page.nextCursor
+                    unreadable = page.unreadable || (unreadable && !whole)
+                    held = read.mail
+                    nextCursor = read.nextCursor
+                    if (whole) {
+                        emptyPages = if (page.mail.isEmpty()) 1 else 0
+                    }
                 }
                 // an older page on its way follows the list as it was
                 list += 1
@@ -363,21 +371,43 @@ internal class BurnerMailListScreenModel<S : Any>(
         when (answer) {
             is BurnerRead.Ok -> {
                 val page = scoped(answer.value)
-                val before = held.orEmpty()
-                val merged = (before + page.mail).distinctBy { it.id }
-                // A resumed head range can reach mail newer than the rows already held.
-                held = if (groupPlace() == null) merged else merged.sortedWith(
-                    compareByDescending<BurnerMail> { it.timeMillis }.thenByDescending { it.id },
-                )
-                unreadable = unreadable || page.unreadable
-                // a page that brought nothing new counts as empty, so a cursor
-                // that goes nowhere never reads on without end
-                emptyPages = if (held?.size == before.size) emptyPages + 1 else 0
-                nextCursor = page.nextCursor
-                more = moreOf(page.nextCursor)
+                val traversal = groupTraversal
+                val advanced = if (traversal != null) {
+                    mergeGroupPage(page, traversal)
+                } else {
+                    val before = held.orEmpty()
+                    val merged = (before + page.mail).distinctBy { it.id }
+                    held = merged
+                    unreadable = unreadable || page.unreadable
+                    nextCursor = page.nextCursor
+                    merged.size != before.size
+                }
+                emptyPages = if (advanced) 0 else emptyPages + 1
+                more = moreOf(nextCursor)
             }
             is BurnerRead.Failed -> more = BurnerMore.Failed(answer.failure.message)
         }
+    }
+
+    private class GroupTraversal {
+        val ids = mutableSetOf<String>()
+        var unreadable = false
+    }
+
+    private fun mergeGroupPage(page: BurnerMailPage, traversal: GroupTraversal): Boolean {
+        val advanced = traversal.ids.addAll(page.mail.map { it.id })
+        traversal.unreadable = traversal.unreadable || page.unreadable
+        val atEnd = page.nextCursor.isEmpty()
+        val verified = atEnd && !traversal.unreadable
+        // Fresh rows replace cached ones. Until the traversal is verified, rows outside it can still be shown.
+        held = (page.mail + held.orEmpty())
+            .distinctBy { it.id }
+            .filter { !verified || it.id in traversal.ids }
+            .sortedWith(compareByDescending<BurnerMail> { it.timeMillis }.thenByDescending { it.id })
+        unreadable = !verified && (unreadable || traversal.unreadable)
+        nextCursor = page.nextCursor
+        if (atEnd) groupTraversal = null
+        return advanced
     }
 
     private fun moreOf(cursor: String): BurnerMore = when {

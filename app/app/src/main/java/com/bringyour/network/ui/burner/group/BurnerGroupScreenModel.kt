@@ -98,6 +98,8 @@ internal class BurnerGroupScreenModel<S : Any>(
     private var createdLocalPart: String? = null
     private var deleted = false
     private var deleteTarget: GroupTarget? = null
+    // A hidden detail drops its Book. Same-owner mutations keep the identity that admitted them.
+    private var actionAuthority: GroupAuthority? = null
     private var busy = false
     private var actionVersion = 0L
     private var inviting = false
@@ -334,18 +336,11 @@ internal class BurnerGroupScreenModel<S : Any>(
         when (response) {
             is BurnerRead.Ok -> {
                 session.mailFound()
-                val previous = currentGroup()
                 bookFailure = response.value.unavailable[BurnerBookPart.GROUPS]
                 book = if (bookFailure == null) response.value
                 else response.value.copy(groups = book?.groups.orEmpty())
                 val group = currentGroup()
-                if (previous?.target() != group?.target()) {
-                    preview = null
-                    previewReads.drop()
-                    clearGroupActions()
-                } else if (previous?.manages == true && group?.manages != true) {
-                    clearGroupActions()
-                }
+                if (bookFailure == null) verifyActionAuthority(group)
                 if (place == GroupPlace.New && !selectedMe && peopleFailure() == null) {
                     selected = response.value.people.filter { it.me && it.memberId.isNotEmpty() }.map { it.memberId }.toSet()
                     selectedMe = true
@@ -365,6 +360,21 @@ internal class BurnerGroupScreenModel<S : Any>(
             }
         }
         checkInviteAuthority()
+    }
+
+    private fun verifyActionAuthority(group: BurnerGroup?) {
+        val previous = actionAuthority
+        val current = group?.let { GroupAuthority(it.target(), it.manages) }
+        actionAuthority = current
+        if (previous?.target != current?.target) {
+            preview = null
+            previewReads.drop()
+            clearGroupActions()
+            if (current != null) deleted = false
+        } else if (previous?.manages == true && current?.manages != true) {
+            clearGroupActions()
+            deleted = false
+        }
     }
 
     private fun change(action: GroupAction) {
@@ -542,6 +552,7 @@ internal class BurnerGroupScreenModel<S : Any>(
     private fun forgetScreen() {
         pauseScreen()
         actionVersion += 1
+        actionAuthority = null
         clearBook()
         form = GroupForm()
         selected = emptySet()
@@ -560,6 +571,7 @@ internal class BurnerGroupScreenModel<S : Any>(
         val people = if (show) candidates().map { personRow(it.memberId, it.addresses, it.me) } else emptyList()
         val filter = query.trim()
         val zone = book?.let(::burnerZone).orEmpty()
+        val showActionReceipt = place !is GroupPlace.Detail || (show && book != null && bookFailure == null)
         ui = GroupUi(
             host = session.host,
             loading = show && session.controller != null && (waiting || (bookFailure == null && book == null)),
@@ -579,10 +591,10 @@ internal class BurnerGroupScreenModel<S : Any>(
             query = query,
             directory = directory.takeIf { show },
             preview = preview.takeIf { group != null },
-            result = result,
+            result = result.takeIf { showActionReceipt },
             created = createdLocalPart != null,
             createdAddress = book?.groups?.firstOrNull { it.localPart == createdLocalPart }?.address.orEmpty(),
-            deleted = deleted,
+            deleted = deleted && showActionReceipt,
             confirmingDelete = deleteTarget != null,
             busy = busy,
             canCreate = canCreate(),
@@ -597,4 +609,6 @@ internal class BurnerGroupScreenModel<S : Any>(
     }
 
     private data class PreviewRead(val group: GroupTarget?, val value: GroupPreview?)
+
+    private data class GroupAuthority(val target: GroupTarget, val manages: Boolean)
 }

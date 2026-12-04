@@ -247,6 +247,101 @@ class BurnerGroupScreenModelTest {
     }
 
     @Test
+    fun reopeningTheSameManagedGroupKeepsItsPendingRemoveAndOriginalReceipt() {
+        val managed = group.copy(members = group.members + peerRow)
+        val fixture = Fixture(GroupPlace.Detail(address), snapshot(listOf(managed)))
+        fixture.model.remove(peer, group.repoId)
+        val pending = fixture.controller.changes.removeFirst()
+
+        fixture.model.hide()
+        fixture.model.show(GroupPlace.Detail(address))
+        assertFalse(fixture.model.ui.canManage)
+        fixture.answerBook(snapshot(listOf(managed)))
+        assertTrue(fixture.model.ui.busy)
+        fixture.model.remove(peer, group.repoId)
+        assertTrue(fixture.controller.changes.isEmpty())
+
+        val refusal = SidecarAnswer.Refused("MAIL_REFUSED", "synthetic")
+        pending.answer(GroupResult(refusal))
+        fixture.posted()
+        assertEquals(refusal, fixture.model.ui.result?.outcome)
+        assertFalse(fixture.model.ui.busy)
+    }
+
+    @Test
+    fun reopeningAReplacementCannotShowTheFormerGroupsDeleteReceipt() {
+        for (replyBeforeBook in listOf(false, true)) {
+            val fixture = Fixture(GroupPlace.Detail(address))
+            fixture.model.askDelete()
+            fixture.model.delete()
+            val pending = fixture.controller.changes.removeFirst()
+
+            fixture.model.hide()
+            val deletion = GroupResult(SidecarAnswer.Done(""))
+            if (replyBeforeBook) {
+                pending.answer(deletion)
+                fixture.posted()
+                assertFalse(fixture.model.ui.deleted)
+                assertNull(fixture.model.ui.result)
+            }
+            fixture.model.show(GroupPlace.Detail(address))
+            assertFalse(fixture.model.ui.deleted)
+            assertNull(fixture.model.ui.result)
+
+            val replacement = group.copy(repoId = "replacement")
+            fixture.answerBook(snapshot(listOf(replacement)))
+            if (!replyBeforeBook) {
+                pending.answer(deletion)
+                fixture.posted()
+            }
+            assertEquals(replacement, fixture.model.ui.group)
+            assertFalse(fixture.model.ui.deleted)
+            assertNull(fixture.model.ui.result)
+            assertTrue(fixture.model.ui.canManage)
+            assertEquals(replacement.target(), fixture.controller.previews.last().target)
+        }
+    }
+
+    @Test
+    fun aDeleteThatCompletedWhileHiddenShowsSuccessAfterBookConfirmsItsGroupIsGone() {
+        val fixture = Fixture(GroupPlace.Detail(address))
+        fixture.model.askDelete()
+        fixture.model.delete()
+        val pending = fixture.controller.changes.removeFirst()
+
+        fixture.model.hide()
+        pending.answer(GroupResult(SidecarAnswer.Done("")))
+        fixture.posted()
+        fixture.model.show(GroupPlace.Detail(address))
+        assertFalse(fixture.model.ui.deleted)
+
+        fixture.answerBook(snapshot(emptyList()))
+        assertTrue(fixture.model.ui.deleted)
+        assertNull(fixture.model.ui.group)
+        assertNull(fixture.model.ui.preview)
+    }
+
+    @Test
+    fun reopeningTheSameGroupWithoutManagementDropsTheFormerCompletion() {
+        val fixture = Fixture(GroupPlace.Detail(address))
+        fixture.model.askDelete()
+        fixture.model.delete()
+        val pending = fixture.controller.changes.removeFirst()
+
+        fixture.model.hide()
+        pending.answer(GroupResult(SidecarAnswer.Done("")))
+        fixture.posted()
+        fixture.model.show(GroupPlace.Detail(address))
+        val readOnly = group.copy(manages = false)
+        fixture.answerBook(snapshot(listOf(readOnly)))
+
+        assertEquals(readOnly, fixture.model.ui.group)
+        assertFalse(fixture.model.ui.deleted)
+        assertFalse(fixture.model.ui.canManage)
+        assertEquals(readOnly.target(), fixture.controller.previews.last().target)
+    }
+
+    @Test
     fun aReplacementGroupRequiresNewSelectionsAndDropsAnOldAddReceipt() {
         val fixture = Fixture(GroupPlace.AddPeople(address))
         fixture.model.togglePerson(peer)
