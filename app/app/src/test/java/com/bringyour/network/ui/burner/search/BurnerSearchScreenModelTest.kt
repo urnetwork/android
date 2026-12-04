@@ -218,7 +218,7 @@ class BurnerSearchScreenModelTest {
             progress = BurnerSearchProgress(remote = BurnerRemoteState.NOTICE, remoteBy = outside),
         )
         assertEquals(GROUP_ADDRESS, fixture.model.ui.notice?.group)
-        fixture.model.answerNotice(true)
+        fixture.model.answerNotice(checkNotNull(fixture.model.ui.notice), true)
         assertEquals(listOf(outside.memberId to true), fixture.controller.acknowledgments)
     }
 
@@ -234,10 +234,35 @@ class BurnerSearchScreenModelTest {
             done = true,
         )
         assertNull(fixture.model.ui.notice?.group)
-        fixture.model.answerNotice(true)
+        val shown = checkNotNull(fixture.model.ui.notice)
+        fixture.model.answerNotice(shown, true)
         assertTrue(fixture.controller.acknowledgments.isEmpty())
-        fixture.model.answerNotice(false)
+        fixture.model.answerNotice(shown, false)
         assertEquals(listOf(outside.memberId to false), fixture.controller.acknowledgments)
+    }
+
+    @Test
+    fun aNoticeAnswerCannotAuthorizeAnotherSearchOrMember() {
+        val fixture = Fixture()
+        fixture.ready(address = GROUP_ADDRESS)
+        fixture.enter()
+        fixture.model.searchOlder()
+        val first = indexer("first", BurnerIndexerState.ONLINE).copy(own = false, member = "Riley")
+        val second = first.copy(name = "second", memberId = "second-member")
+        val search = fixture.controller.searches.last()
+        search.deliver(progress = BurnerSearchProgress(remote = BurnerRemoteState.NOTICE, remoteBy = first))
+        val shown = checkNotNull(fixture.model.ui.notice)
+        search.deliver(progress = BurnerSearchProgress(remote = BurnerRemoteState.NOTICE, remoteBy = second))
+        fixture.model.answerNotice(shown, true)
+        assertTrue(fixture.controller.acknowledgments.isEmpty())
+
+        fixture.enter("another term")
+        fixture.model.searchOlder()
+        fixture.controller.searches.last().deliver(
+            progress = BurnerSearchProgress(remote = BurnerRemoteState.NOTICE, remoteBy = first),
+        )
+        fixture.model.answerNotice(shown, true)
+        assertTrue(fixture.controller.acknowledgments.isEmpty())
     }
 
     @Test

@@ -123,7 +123,7 @@ private fun BurnerSearchContent(
     onMore: () -> Unit,
     onRetry: () -> Unit,
     onMetered: () -> Unit,
-    onNotice: (Boolean) -> Unit,
+    onNotice: (BurnerSearchNotice, Boolean) -> Unit,
     open: (BurnerRoute) -> Unit,
 ) {
     Box(Modifier.fillMaxSize().imePadding(), contentAlignment = Alignment.TopCenter) {
@@ -198,7 +198,11 @@ private fun BurnerSearchContent(
                     }
                 }
                 if (ui.notice != null) {
-                    item("notice") { BurnerIndexerNotice(ui.notice, ui.answeringNotice, ui.noticeFailed, onNotice) }
+                    item("notice") {
+                        BurnerIndexerNotice(ui.notice, ui.answeringNotice, ui.noticeFailed) { allow ->
+                            onNotice(ui.notice, allow)
+                        }
+                    }
                 } else if (ui.progress.remote == BurnerRemoteState.NOTICE) {
                     item("notice") {
                         BurnerNoteLine(stringResource(R.string.burner_search_notice_unavailable), color = Amber)
@@ -521,7 +525,7 @@ private fun BurnerSearchPreview() {
             onMore = {},
             onRetry = {},
             onMetered = {},
-            onNotice = {},
+            onNotice = { _, _ -> },
             open = {},
         )
     }

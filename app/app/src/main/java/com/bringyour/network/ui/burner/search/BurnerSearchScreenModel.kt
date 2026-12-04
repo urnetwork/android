@@ -31,7 +31,7 @@ internal data class BurnerSearchRow(
     override fun toString(): String = "BurnerSearchRow"
 }
 
-internal data class BurnerSearchNotice(val indexer: BurnerSearchIndexer, val group: String?)
+internal data class BurnerSearchNotice(val indexer: BurnerSearchIndexer, val group: String?, val searchToken: Any)
 
 internal data class BurnerSearchUi(
     val host: SidecarHostState = SidecarHostState.Off,
@@ -109,6 +109,7 @@ internal class BurnerSearchScreenModel<S : Any>(
         val repoIds: List<String>,
         val namedGroup: String?,
     ) {
+        val token = Any()
         var run: BurnerSearchRun? = null
         val earlier = linkedMapOf<Pair<String, String>, BurnerSearchRow>()
         var page: List<BurnerSearchRow> = emptyList()
@@ -211,10 +212,10 @@ internal class BurnerSearchScreenModel<S : Any>(
         run.more()
     }
 
-    fun answerNotice(allow: Boolean) {
+    fun answerNotice(shown: BurnerSearchNotice, allow: Boolean) {
         val search = active ?: return
         val notice = notice(search) ?: return
-        if (search.answeringNotice || (allow && notice.group == null)) {
+        if (shown != notice || search.answeringNotice || (allow && notice.group == null)) {
             return
         }
         search.answeringNotice = true
@@ -476,7 +477,7 @@ internal class BurnerSearchScreenModel<S : Any>(
             return null
         }
         val group = search.namedGroup?.takeIf { indexer.name.isNotBlank() && indexer.member.isNotBlank() }
-        return BurnerSearchNotice(indexer, group)
+        return BurnerSearchNotice(indexer, group, search.token)
     }
 
     override fun render() {
