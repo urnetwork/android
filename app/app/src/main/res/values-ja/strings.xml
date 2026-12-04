@@ -273,7 +273,6 @@
     <string name="burner_check_too_large">%1$s がお使いのデバイスから受け付けるのは %2$s までのメッセージで、このメッセージは %3$s です。%1$s には小さいメッセージを送ってください。ほかの宛先には影響しません。</string>
     <string name="burner_choose_from">アドレスを選択</string>
     <string name="burner_code">コード</string>
-    <string name="burner_coming_category_line">サイト、パスワード、ワンタイムコード、メモ、メールをまとめて見られます。</string>
     <string name="burner_coming_category_reply">カテゴリ自身のアドレスから返信できます。</string>
     <string name="burner_coming_group_line">グループのメンバーと共有の受信トレイを見られます。</string>
     <string name="burner_coming_indexer_line">インデクサーの状態と設定方法を確認できます。</string>

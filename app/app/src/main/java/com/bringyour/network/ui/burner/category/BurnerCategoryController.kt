@@ -2,13 +2,28 @@ package com.bringyour.network.ui.burner.category
 
 import com.bringyour.network.sidecar.SidecarAnswer
 import com.bringyour.network.ui.burner.BurnerBook
+import com.bringyour.network.ui.burner.BurnerCount
+import com.bringyour.network.ui.burner.BurnerHomeSettings
 import com.bringyour.network.ui.burner.BurnerRead
 import com.bringyour.network.ui.burner.BurnerSource
 
 internal interface BurnerCategoryController : BurnerSource {
     fun book(answer: (BurnerRead<BurnerBook>) -> Unit)
+    fun preview(label: String, limit: Int, answer: (BurnerRead<CategoryPreview>) -> Unit)
     fun secret(entryId: String, field: CategoryField, sinceMillis: Long, answer: (BurnerRead<CategorySecret?>) -> Unit)
     fun write(change: CategoryChange, answer: (CategoryWrite) -> Unit)
+}
+
+internal data class CategorySettings(val home: BurnerHomeSettings, val inboxPreviewCount: Int) {
+    companion object {
+        fun default() = CategorySettings(home = BurnerHomeSettings.default(), inboxPreviewCount = 3)
+    }
+}
+
+internal data class CategoryPreview(val unread: BurnerCount?, val latest: List<CategoryMessage>)
+
+internal data class CategoryMessage(val id: String, val sender: String, val subject: String, val unread: Boolean) {
+    override fun toString(): String = "CategoryMessage"
 }
 
 internal enum class CategoryField { PASSWORD, NOTES, CODE }

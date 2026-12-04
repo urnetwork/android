@@ -273,7 +273,6 @@
     <string name="burner_check_too_large">%1$s, cihazlarınızdan yalnızca %2$s boyutuna kadar iletileri kabul ediyor; bu ileti %3$s. %1$s adresine daha küçük bir ileti gönderin; diğer alıcılarınız etkilenmez.</string>
     <string name="burner_choose_from">Bir adres seçin</string>
     <string name="burner_code">Kod</string>
-    <string name="burner_coming_category_line">Siteleri, parolaları, tek kullanımlık kodları, notları ve e-postaları.</string>
     <string name="burner_coming_category_reply">Bir kategorinin kendi adresinden yanıtlama.</string>
     <string name="burner_coming_group_line">Kişileri ve ortak gelen kutuları.</string>
     <string name="burner_coming_indexer_line">Dizinleyicinizin ne yaptığı ve nasıl kurulacağı.</string>

@@ -273,7 +273,6 @@
     <string name="burner_check_too_large">%1$s přijímá z vašich zařízení zprávy jen do %2$s a tato má %3$s. Pošlete na %1$s menší zprávu; ostatních příjemců se to netýká.</string>
     <string name="burner_choose_from">Vyberte adresu</string>
     <string name="burner_code">Kód</string>
-    <string name="burner_coming_category_line">Její weby, hesla, jednorázové kódy, poznámky a pošta.</string>
     <string name="burner_coming_category_reply">Odpovídání z vlastní adresy kategorie.</string>
     <string name="burner_coming_group_line">Její lidé a společná schránka.</string>
     <string name="burner_coming_indexer_line">Co váš indexer dělá a jak ho nastavit.</string>

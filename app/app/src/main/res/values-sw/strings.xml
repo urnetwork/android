@@ -273,7 +273,6 @@
     <string name="burner_check_too_large">%1$s hupokea kutoka vifaa vyako ujumbe wa hadi %2$s tu, na huu ni %3$s. Tuma %1$s ujumbe mdogo zaidi; wapokeaji wako wengine hawaathiriki.</string>
     <string name="burner_choose_from">Chagua anwani</string>
     <string name="burner_code">Msimbo</string>
-    <string name="burner_coming_category_line">Tovuti, manenosiri, misimbo ya mara moja, madokezo na barua zake.</string>
     <string name="burner_coming_category_reply">Kujibu kutoka anwani ya aina yenyewe.</string>
     <string name="burner_coming_group_line">Watu wake na kikasha chao cha pamoja.</string>
     <string name="burner_coming_indexer_line">Kiindeksi chako kinafanya nini, na jinsi ya kukiweka.</string>

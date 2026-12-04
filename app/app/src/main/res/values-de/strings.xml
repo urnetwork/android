@@ -273,7 +273,6 @@
     <string name="burner_check_too_large">%1$s nimmt von deinen Geräten nur Nachrichten bis %2$s an, und diese hat %3$s. Schick %1$s eine kleinere Nachricht; deine anderen Empfänger sind nicht betroffen.</string>
     <string name="burner_choose_from">Adresse auswählen</string>
     <string name="burner_code">Code</string>
-    <string name="burner_coming_category_line">Ihre Websites, Passwörter, Einmalcodes, Notizen und E-Mails.</string>
     <string name="burner_coming_category_reply">Antworten von der eigenen Adresse einer Kategorie.</string>
     <string name="burner_coming_group_line">Ihre Personen und ihr gemeinsamer Posteingang.</string>
     <string name="burner_coming_indexer_line">Was dein Indexer gerade macht und wie du einen einrichtest.</string>

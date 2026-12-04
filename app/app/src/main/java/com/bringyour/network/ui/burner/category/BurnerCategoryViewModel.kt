@@ -7,12 +7,18 @@ import com.bringyour.network.sidecar.SidecarHost
 import com.bringyour.network.sidecar.SidecarSdkAccess
 import com.bringyour.network.ui.burner.BurnerBook
 import com.bringyour.network.ui.burner.BurnerHears
-import com.bringyour.network.ui.burner.BurnerHomeSettings
+import com.bringyour.network.ui.burner.BurnerFolder
 import com.bringyour.network.ui.burner.BurnerJson
+import com.bringyour.network.ui.burner.BurnerListRequest
+import com.bringyour.network.ui.burner.BurnerMailJson
 import com.bringyour.network.ui.burner.BurnerMailListener
+import com.bringyour.network.ui.burner.BurnerMailSettings
 import com.bringyour.network.ui.burner.BurnerRead
 import com.bringyour.network.ui.burner.SdkBurnerMail
+import com.bringyour.network.ui.burner.burnerCount
+import com.bringyour.network.ui.burner.burnerLine
 import com.bringyour.network.ui.burner.burnerSchedule
+import com.bringyour.network.ui.burner.burnerSender
 import com.bringyour.sdk.Sidecar
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.launch
@@ -26,14 +32,15 @@ class BurnerCategoryViewModel @Inject constructor(
     access: SidecarSdkAccess,
 ) : ViewModel() {
     private val worker = Executors.newSingleThreadExecutor { Thread(it, "burner-category") }
-    internal val settings = BurnerHomeSettings.default()
+    internal val settings = CategorySettings.default()
     internal val model = BurnerCategoryScreenModel<Sidecar>(
-        openController = { sidecar, changed -> SdkCategoryController(sidecar, worker, changed) },
+        openController = { sidecar, bookChanged, inboxChanged ->
+            SdkCategoryController(sidecar, worker, bookChanged, inboxChanged)
+        },
         post = { block -> viewModelScope.launch { block() } },
         schedule = burnerSchedule(viewModelScope),
         nowMillis = System::currentTimeMillis,
         settings = settings,
-        sessionSettings = settings.session,
     )
 
     init {
@@ -51,22 +58,47 @@ class BurnerCategoryViewModel @Inject constructor(
 private class SdkCategoryController(
     sidecar: Sidecar,
     worker: ExecutorService,
-    changed: () -> Unit,
+    bookChanged: () -> Unit,
+    inboxChanged: () -> Unit,
 ) : BurnerCategoryController {
     private val sdk = SdkBurnerMail(
         sidecar,
         worker,
         object : BurnerMailListener {
-            override fun onBookChanged() = changed()
+            override fun onBookChanged() = bookChanged()
             override fun onInboxChanged() = Unit
         },
         setOf(BurnerHears.BOOK),
     )
+    private val inboxSdk = SdkBurnerMail(
+        sidecar,
+        worker,
+        object : BurnerMailListener {
+            override fun onBookChanged() = Unit
+            override fun onInboxChanged() = inboxChanged()
+        },
+        setOf(BurnerHears.INBOX),
+    )
+    private val mailSettings = BurnerMailSettings.default()
 
     override val owner: String get() = sdk.owner
 
     override fun book(answer: (BurnerRead<BurnerBook>) -> Unit) =
         sdk.read(answer) { BurnerJson.book(it.book().state()) }
+
+    override fun preview(label: String, limit: Int, answer: (BurnerRead<CategoryPreview>) -> Unit) =
+        inboxSdk.read(answer) { mail ->
+            val inbox = mail.inbox()
+            val request = BurnerListRequest(BurnerFolder.INBOX, "", "", limit, label)
+            val page = BurnerMailJson.page(inbox.list(BurnerMailJson.listRequest(request)))
+            if (page is BurnerRead.Failed) return@read page
+            val unread = runCatching { BurnerJson.unread(inbox.state()) as? BurnerRead.Ok }.getOrNull()?.value
+            val count = unread?.let { burnerCount(it.categories[label] ?: 0, it.complete, mailSettings.home) }
+            val latest = (page as BurnerRead.Ok).value.mail.filter { it.burnerLabel == label }.map {
+                CategoryMessage(it.id, burnerSender(it.from, mailSettings).shown, burnerLine(it.subject), unread = !it.seen)
+            }
+            BurnerRead.Ok(CategoryPreview(count, latest))
+        }
 
     override fun secret(
         entryId: String,
@@ -109,5 +141,8 @@ private class SdkCategoryController(
         }
     }
 
-    override fun close() = sdk.close()
+    override fun close() {
+        sdk.close()
+        inboxSdk.close()
+    }
 }

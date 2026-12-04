@@ -273,7 +273,6 @@
     <string name="burner_check_too_large">%1$s só aceita dos seus dispositivos mensagens de até %2$s, e esta tem %3$s. Envie a %1$s uma mensagem menor; os outros destinatários não são afetados.</string>
     <string name="burner_choose_from">Escolha um endereço</string>
     <string name="burner_code">Código</string>
-    <string name="burner_coming_category_line">Seus sites, senhas, códigos de uso único, anotações e e-mails.</string>
     <string name="burner_coming_category_reply">Responder pelo endereço da própria categoria.</string>
     <string name="burner_coming_group_line">As pessoas do grupo e a caixa compartilhada.</string>
     <string name="burner_coming_indexer_line">O que seu indexador está fazendo e como configurar um.</string>

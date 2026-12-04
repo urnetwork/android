@@ -273,7 +273,6 @@
     <string name="burner_check_too_large">%1$s은(는) 내 기기에서 %2$s까지의 메시지만 받는데, 이 메시지는 %3$s입니다. %1$s에는 더 작은 메시지를 보내세요. 다른 받는사람에게는 영향이 없습니다.</string>
     <string name="burner_choose_from">주소 선택</string>
     <string name="burner_code">코드</string>
-    <string name="burner_coming_category_line">사이트, 비밀번호, 일회용 코드, 메모, 메일을 보여 줍니다.</string>
     <string name="burner_coming_category_reply">카테고리의 자체 주소에서 답장하기.</string>
     <string name="burner_coming_group_line">그룹의 사람들과 공유 받은편지함을 보여 줍니다.</string>
     <string name="burner_coming_indexer_line">인덱서의 상태와 설정 방법을 보여 줍니다.</string>

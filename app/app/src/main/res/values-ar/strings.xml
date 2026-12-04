@@ -273,7 +273,6 @@
     <string name="burner_check_too_large">يقبل %1$s من أجهزتك رسائل لا تتجاوز %2$s، وحجم هذه الرسالة %3$s. أرسل إلى %1$s رسالة أصغر؛ لا يتأثر المستلمون الآخرون.</string>
     <string name="burner_choose_from">اختر عنوانًا</string>
     <string name="burner_code">رمز</string>
-    <string name="burner_coming_category_line">مواقعها وكلمات مرورها ورموزها لمرة واحدة وملاحظاتها وبريدها.</string>
     <string name="burner_coming_category_reply">الرد من عنوان الفئة نفسه.</string>
     <string name="burner_coming_group_line">أشخاصها وصندوق الوارد المشترك بينهم.</string>
     <string name="burner_coming_indexer_line">ما يفعله المُفهرِس وكيفية إعداد واحد.</string>

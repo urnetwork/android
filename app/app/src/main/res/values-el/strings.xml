@@ -273,7 +273,6 @@
     <string name="burner_check_too_large">Το %1$s δέχεται από τις συσκευές σας μηνύματα μόνο έως %2$s, και αυτό είναι %3$s. Στείλτε στο %1$s μικρότερο μήνυμα· οι άλλοι παραλήπτες δεν επηρεάζονται.</string>
     <string name="burner_choose_from">Επιλέξτε διεύθυνση</string>
     <string name="burner_code">Κωδικός</string>
-    <string name="burner_coming_category_line">Οι ιστότοποι, οι κωδικοί πρόσβασης, οι κωδικοί μίας χρήσης, οι σημειώσεις και η αλληλογραφία της.</string>
     <string name="burner_coming_category_reply">Απάντηση από τη διεύθυνση της ίδιας της κατηγορίας.</string>
     <string name="burner_coming_group_line">Τα άτομά της και τα κοινά εισερχόμενά τους.</string>
     <string name="burner_coming_indexer_line">Τι κάνει ο ευρετηριαστής σας και πώς να ρυθμίσετε έναν.</string>

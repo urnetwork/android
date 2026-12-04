@@ -273,7 +273,6 @@
     <string name="burner_check_too_large">%1$s принимает с ваших устройств письма только до %2$s, а это — %3$s. Отправьте на %1$s письмо поменьше; других получателей это не касается.</string>
     <string name="burner_choose_from">Выберите адрес</string>
     <string name="burner_code">Код</string>
-    <string name="burner_coming_category_line">Её сайты, пароли, одноразовые коды, заметки и почта.</string>
     <string name="burner_coming_category_reply">Ответ с собственного адреса категории.</string>
     <string name="burner_coming_group_line">Её участники и их общий ящик.</string>
     <string name="burner_coming_indexer_line">Что делает ваш индексатор и как его настроить.</string>

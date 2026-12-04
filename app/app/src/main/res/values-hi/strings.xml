@@ -273,7 +273,6 @@
     <string name="burner_check_too_large">%1$s आपके डिवाइसों से केवल %2$s तक के संदेश लेता है, और यह %3$s का है। %1$s को छोटा संदेश भेजें; आपके दूसरे प्राप्तकर्ताओं पर असर नहीं पड़ेगा।</string>
     <string name="burner_choose_from">कोई पता चुनें</string>
     <string name="burner_code">कोड</string>
-    <string name="burner_coming_category_line">इसकी साइटें, पासवर्ड, वन-टाइम कोड, नोट्स और मेल।</string>
     <string name="burner_coming_category_reply">श्रेणी के अपने पते से जवाब देना।</string>
     <string name="burner_coming_group_line">इसके लोग और उनका साझा इनबॉक्स।</string>
     <string name="burner_coming_indexer_line">आपका इंडेक्सर क्या कर रहा है, और इसे कैसे सेट करें।</string>

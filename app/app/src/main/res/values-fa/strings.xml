@@ -273,7 +273,6 @@
     <string name="burner_check_too_large">%1$s از دستگاه‌های شما فقط پیام‌های تا %2$s را می‌پذیرد و این یکی %3$s است. برای %1$s پیام کوچک‌تری بفرستید؛ این بر گیرندگان دیگر اثری ندارد.</string>
     <string name="burner_choose_from">یک نشانی انتخاب کنید</string>
     <string name="burner_code">کد</string>
-    <string name="burner_coming_category_line">سایت‌ها، گذرواژه‌ها، کدهای یک‌بارمصرف، یادداشت‌ها و ایمیل‌هایش.</string>
     <string name="burner_coming_category_reply">پاسخ دادن از نشانی خود دسته.</string>
     <string name="burner_coming_group_line">افراد آن و صندوق ورودی مشترکشان.</string>
     <string name="burner_coming_indexer_line">نمایه‌ساز شما چه می‌کند و چطور یکی راه‌اندازی کنید.</string>

@@ -6,6 +6,7 @@ import com.bringyour.network.ui.burner.BurnerBook
 import com.bringyour.network.ui.burner.BurnerBookPart
 import com.bringyour.network.ui.burner.BurnerCategory
 import com.bringyour.network.ui.burner.BurnerCategoryState
+import com.bringyour.network.ui.burner.BurnerCount
 import com.bringyour.network.ui.burner.BurnerCoverage
 import com.bringyour.network.ui.burner.BurnerFailure
 import com.bringyour.network.ui.burner.BurnerRead
@@ -219,6 +220,26 @@ class BurnerCategoryScreenModelTest {
         assertNull(patch.notes)
     }
 
+    @Test
+    fun theCategoryPreviewUsesOnlyItsLabelAndRefreshesWhenTheInboxChanges() {
+        val fixture = Fixture()
+        val first = fixture.owner.previews.removeFirst()
+        assertEquals(label, first.label)
+        assertEquals(CategorySettings.default().inboxPreviewCount, first.limit)
+        val preview = CategoryPreview(BurnerCount(2, false), listOf(CategoryMessage("message", "Sender", "Subject", true)))
+        first.reply(BurnerRead.Ok(preview))
+        fixture.posted()
+        assertEquals(preview, fixture.model.ui.preview)
+        fixture.owner.inboxChanged()
+        fixture.posted()
+        val refresh = fixture.owner.previews.removeFirst()
+        assertEquals(label, refresh.label)
+        fixture.model.hide()
+        refresh.reply(BurnerRead.Ok(preview))
+        fixture.posted()
+        assertNull(fixture.model.ui.preview)
+    }
+
     private class Fixture(
         place: CategoryPlace = detail,
         initialBook: BurnerBook = snapshot(),
@@ -230,7 +251,9 @@ class BurnerCategoryScreenModelTest {
         val owner: FakeController
             get() = controllers.values.last()
         val model = BurnerCategoryScreenModel<String>(
-            openController = { id, changed -> FakeController(id, changed).also { controllers[id] = it } },
+            openController = { id, changed, inboxChanged ->
+                FakeController(id, changed, inboxChanged).also { controllers[id] = it }
+            },
             post = { queue.addLast(it) },
             schedule = { delay, run ->
                 val timer = Later(delay, run)
@@ -264,14 +287,23 @@ class BurnerCategoryScreenModelTest {
 
     private class ReadSecret(val target: CategorySelection, val reply: (BurnerRead<CategorySecret?>) -> Unit)
     private class Write(val change: CategoryChange, val reply: (CategoryWrite) -> Unit)
+    private class Preview(val label: String, val limit: Int, val reply: (BurnerRead<CategoryPreview>) -> Unit)
 
-    private class FakeController(override val owner: String, val changed: () -> Unit) : BurnerCategoryController {
+    private class FakeController(
+        override val owner: String,
+        val changed: () -> Unit,
+        val inboxChanged: () -> Unit,
+    ) : BurnerCategoryController {
         val books = ArrayDeque<(BurnerRead<BurnerBook>) -> Unit>()
+        val previews = ArrayDeque<Preview>()
         val secrets = ArrayDeque<ReadSecret>()
         val writes = ArrayDeque<Write>()
         var closed = false
 
         override fun book(answer: (BurnerRead<BurnerBook>) -> Unit) = books.addLast(answer)
+
+        override fun preview(label: String, limit: Int, answer: (BurnerRead<CategoryPreview>) -> Unit) =
+            previews.addLast(Preview(label, limit, answer))
 
         override fun secret(
             entryId: String,

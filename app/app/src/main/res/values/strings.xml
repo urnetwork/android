@@ -276,7 +276,6 @@
     <string name="burner_check_too_large">%1$s accepts messages only up to %2$s from your devices, and this one is %3$s. Send %1$s a smaller message; your other recipients aren’t affected.</string>
     <string name="burner_choose_from">Choose an address</string>
     <string name="burner_code">Code</string>
-    <string name="burner_coming_category_line">Its sites, passwords, one-time codes, notes and mail.</string>
     <string name="burner_coming_category_reply">Replying from a category’s own address.</string>
     <string name="burner_coming_group_line">Its people and their shared inbox.</string>
     <string name="burner_coming_indexer_line">What your indexer is doing, and how to set one up.</string>

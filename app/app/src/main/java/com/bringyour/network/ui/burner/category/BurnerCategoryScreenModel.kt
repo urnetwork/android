@@ -11,7 +11,6 @@ import com.bringyour.network.ui.burner.BurnerBookPart
 import com.bringyour.network.ui.burner.BurnerCategory
 import com.bringyour.network.ui.burner.BurnerCategoryState
 import com.bringyour.network.ui.burner.BurnerFailure
-import com.bringyour.network.ui.burner.BurnerHomeSettings
 import com.bringyour.network.ui.burner.BurnerRead
 import com.bringyour.network.ui.burner.BurnerSchedule
 import com.bringyour.network.ui.burner.BurnerSession
@@ -51,6 +50,7 @@ internal data class CategoryUi(
     val vaultFailure: BurnerFailure? = null,
     val categories: List<BurnerCategory> = emptyList(),
     val category: BurnerCategory? = null,
+    val preview: CategoryPreview? = null,
     val creationSite: String = "",
     val coverageCopy: String = "",
     val draft: CategoryDraft? = null,
@@ -69,12 +69,12 @@ internal data class CategoryUi(
 }
 
 internal class BurnerCategoryScreenModel<S : Any>(
-    openController: (S, changed: () -> Unit) -> BurnerCategoryController,
+    openController: (S, bookChanged: () -> Unit, inboxChanged: () -> Unit) -> BurnerCategoryController,
     post: (() -> Unit) -> Unit,
     private val schedule: BurnerSchedule,
     private val nowMillis: () -> Long,
-    private val settings: BurnerHomeSettings = BurnerHomeSettings.default(),
-    sessionSettings: BurnerSessionSettings = BurnerSessionSettings.default(),
+    private val settings: CategorySettings = CategorySettings.default(),
+    sessionSettings: BurnerSessionSettings = settings.home.session,
 ) {
     var ui by mutableStateOf(CategoryUi())
         private set
@@ -82,6 +82,7 @@ internal class BurnerCategoryScreenModel<S : Any>(
     private var place: CategoryPlace = CategoryPlace.New
     private var book: BurnerBook? = null
     private var bookFailure: BurnerFailure? = null
+    private var preview: CategoryPreview? = null
     private var creationSite = ""
     private var draft: CategoryDraft? = null
     private var selected: CategorySelection? = null
@@ -98,7 +99,7 @@ internal class BurnerCategoryScreenModel<S : Any>(
 
     private val session: BurnerSession<S, BurnerCategoryController> = BurnerSession(
         openController = { sidecar: S, turn ->
-            openController(sidecar) { turn { bookChanged() } }
+            openController(sidecar, { turn { bookChanged() } }, { turn { refreshPreview() } })
         },
         post = post,
         schedule = schedule,
@@ -114,6 +115,27 @@ internal class BurnerCategoryScreenModel<S : Any>(
     private val bookReads = session.reads(
         ask = BurnerCategoryController::book,
         take = ::takeBook,
+    )
+
+    private val previewReads = session.reads<PreviewRead>(
+        ask = { opened, take ->
+            val place = place as? CategoryPlace.Detail
+            if (place == null || category() == null) {
+                take(BurnerRead.Ok(PreviewRead("", null)))
+            } else {
+                opened.preview(place.label, settings.inboxPreviewCount) { received ->
+                    take(BurnerRead.Ok(PreviewRead(place.label, (received as? BurnerRead.Ok)?.value)))
+                }
+            }
+        },
+        take = { received ->
+            val read = (received as? BurnerRead.Ok)?.value
+            if (read != null && session.visible && place == CategoryPlace.Detail(read.label) &&
+                category()?.label == read.label
+            ) {
+                preview = read.preview
+            }
+        },
     )
 
     fun setHost(host: SidecarHostState) = session.setHost(host)
@@ -244,6 +266,10 @@ internal class BurnerCategoryScreenModel<S : Any>(
         bookReads.read()
     }
 
+    private fun refreshPreview() {
+        if (ready() && place is CategoryPlace.Detail && category() != null) previewReads.read()
+    }
+
     private fun takeBook(result: BurnerRead<BurnerBook>) {
         if (!session.visible) return
         when (result) {
@@ -264,9 +290,12 @@ internal class BurnerCategoryScreenModel<S : Any>(
                     }
                 }
                 if (selected?.let { site(it.entryId) } == null) hideSecret()
+                if (category() == null || bookFailure != null) preview = null
+                refreshPreview()
             }
             is BurnerRead.Failed -> {
                 bookFailure = result.failure
+                preview = null
                 hideSecret()
                 session.waitForMail(result.failure)
             }
@@ -281,7 +310,7 @@ internal class BurnerCategoryScreenModel<S : Any>(
         val now = nowMillis()
         val asked = session.call(
             ask = { controller, take ->
-                controller.secret(target.entryId, target.field, (now - settings.mailCodeLiveMillis).coerceAtLeast(0), take)
+                controller.secret(target.entryId, target.field, (now - settings.home.mailCodeLiveMillis).coerceAtLeast(0), take)
             },
             take = { result: BurnerRead<CategorySecret?> ->
                 if (read == secretRead && session.visible && ready() && site(target.entryId) != null) {
@@ -306,7 +335,7 @@ internal class BurnerCategoryScreenModel<S : Any>(
         } else if (target.field == CategoryField.CODE) {
             val now = nowMillis()
             secret = value?.takeIf { now < it.expiresMillis }
-            val wait = secret?.let { it.expiresMillis - now } ?: settings.codeRetryMillis
+            val wait = secret?.let { it.expiresMillis - now } ?: settings.home.codeRetryMillis
             codeTimer = schedule(wait) {
                 if (session.visible && ready() && selected == target) readSecret(target, forDraft = false)
             }
@@ -413,6 +442,7 @@ internal class BurnerCategoryScreenModel<S : Any>(
         clearReveal()
         draft = null
         confirmingBurn = false
+        preview = null
     }
 
     private fun forgetBook() {
@@ -437,6 +467,7 @@ internal class BurnerCategoryScreenModel<S : Any>(
             vaultFailure = book?.unavailable?.get(BurnerBookPart.VAULT),
             categories = if (show && bookFailure == null) book?.categories.orEmpty() else emptyList(),
             category = if (show && bookFailure == null) category() else null,
+            preview = if (show && bookFailure == null) preview else null,
             creationSite = creationSite,
             coverageCopy = if (show) book?.coverageCopy.orEmpty() else "",
             draft = draft,
@@ -452,4 +483,6 @@ internal class BurnerCategoryScreenModel<S : Any>(
             created = created,
         )
     }
+
+    private data class PreviewRead(val label: String, val preview: CategoryPreview?)
 }

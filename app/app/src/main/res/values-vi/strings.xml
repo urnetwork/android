@@ -273,7 +273,6 @@
     <string name="burner_check_too_large">%1$s chỉ nhận thư tối đa %2$s từ thiết bị của bạn, còn thư này là %3$s. Hãy gửi cho %1$s một thư nhỏ hơn; những người nhận khác không bị ảnh hưởng.</string>
     <string name="burner_choose_from">Chọn một địa chỉ</string>
     <string name="burner_code">Mã</string>
-    <string name="burner_coming_category_line">Các trang web, mật khẩu, mã dùng một lần, ghi chú và thư của danh mục.</string>
     <string name="burner_coming_category_reply">Trả lời từ chính địa chỉ của danh mục.</string>
     <string name="burner_coming_group_line">Những người trong nhóm và hộp thư chung của họ.</string>
     <string name="burner_coming_indexer_line">Trình lập chỉ mục của bạn đang làm gì và cách thiết lập.</string>

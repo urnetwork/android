@@ -24,6 +24,7 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowLeft
+import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
@@ -55,7 +56,10 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.core.widget.doAfterTextChanged
@@ -69,6 +73,7 @@ import com.bringyour.network.sidecar.sidecarSurfaceShows
 import com.bringyour.network.ui.burner.BurnerCategory
 import com.bringyour.network.ui.burner.BurnerCategoryState
 import com.bringyour.network.ui.burner.BurnerCentered
+import com.bringyour.network.ui.burner.BurnerCountPill
 import com.bringyour.network.ui.burner.BurnerFailure
 import com.bringyour.network.ui.burner.BurnerHostLines
 import com.bringyour.network.ui.burner.BurnerRoute
@@ -96,7 +101,7 @@ internal fun BurnerCategoryScreen(
 ) {
     val model = viewModel.model
     val ui = model.ui
-    val copiedMillis = viewModel.settings.copiedShownMillis
+    val copiedMillis = viewModel.settings.home.copiedShownMillis
     val leave = {
         model.hide()
         onBack()
@@ -234,8 +239,48 @@ private fun LazyListScope.categoryDetail(
         CategorySiteCard(category, site, ui, model, copiedMillis, open)
     }
     item {
-        Button(onClick = { open(BurnerRoute.CategoryInbox(category.label)) }) {
-            Text(stringResource(id = R.string.burner_folder_inbox))
+        Surface(
+            onClick = { open(BurnerRoute.CategoryInbox(category.label)) },
+            shape = MaterialTheme.shapes.medium,
+            color = MainTintedBackgroundBase,
+        ) {
+            Row(
+                modifier = Modifier.fillMaxWidth().padding(16.dp),
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Text(
+                    stringResource(id = R.string.burner_folder_inbox),
+                    style = MaterialTheme.typography.titleMedium,
+                    modifier = Modifier.weight(1f),
+                )
+                ui.preview?.unread?.let { BurnerCountPill(it) }
+                Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, contentDescription = null)
+            }
+        }
+    }
+    items(ui.preview?.latest.orEmpty(), key = { it.id }) { row ->
+        val unread = stringResource(id = R.string.burner_unread_mark)
+        Surface(
+            onClick = { open(BurnerRoute.Message(row.id)) },
+            modifier = if (row.unread) Modifier.semantics { stateDescription = unread } else Modifier,
+            shape = MaterialTheme.shapes.medium,
+            color = MainTintedBackgroundBase,
+        ) {
+            Column(Modifier.fillMaxWidth().padding(16.dp)) {
+                Text(
+                    row.sender.ifEmpty { stringResource(id = R.string.burner_no_sender) },
+                    fontWeight = if (row.unread) FontWeight.SemiBold else FontWeight.Normal,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
+                Text(
+                    row.subject.ifEmpty { stringResource(id = R.string.burner_no_subject) },
+                    color = TextMuted,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
+            }
         }
     }
     if (active) {
@@ -365,7 +410,10 @@ private fun LazyListScope.categoryNew(
         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
             if (created == null) {
                 Text(stringResource(id = R.string.burner_coming_new_category_line), color = TextMuted)
-                CategoryInput(stringResource(id = R.string.burner_category_site), ui.creationSite, model::editCreationSite)
+                CategoryInput(
+                    stringResource(id = R.string.burner_category_site), ui.creationSite, model::editCreationSite,
+                    enabled = ui.ready && !ui.busy,
+                )
                 if (ui.coverageCopy.isNotBlank()) BurnerSdkMessage(ui.coverageCopy)
                 ui.vaultFailure?.let { CategoryFailure(it) }
                 Button(onClick = model::create, enabled = ui.canCreate) {
@@ -438,6 +486,7 @@ private fun CategoryLoginForm(
         return
     }
     val adding = place.entryId.isEmpty()
+    val editing = ui.ready && !ui.busy
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
         if (adding) {
             Text(categoryTitle(category), style = MaterialTheme.typography.titleMedium)
@@ -451,12 +500,15 @@ private fun CategoryLoginForm(
                         selected = draft.address == address,
                         onClick = { model.editDraft { it.copy(address = address) } },
                         label = { Text(burnerLine(address)) },
+                        enabled = editing,
                     )
                 }
             }
-            CategoryInput(stringResource(id = R.string.burner_category_site), draft.site, { value ->
-                model.editDraft { it.copy(site = value) }
-            })
+            CategoryInput(
+                stringResource(id = R.string.burner_category_site), draft.site,
+                { value -> model.editDraft { it.copy(site = value) } },
+                enabled = editing,
+            )
         } else if (draft.site.isNotBlank()) {
             Text(burnerLine(draft.site), style = MaterialTheme.typography.titleMedium)
         }
@@ -464,12 +516,14 @@ private fun CategoryLoginForm(
             stringResource(id = R.string.hotspot_proxy_username),
             draft.username,
             { value -> model.editDraft { it.copy(username = value) } },
+            enabled = editing,
         )
         CategoryInput(
             stringResource(id = R.string.password_label),
             draft.password,
             { value -> model.editDraft { it.copy(password = value) } },
             password = true,
+            enabled = editing,
         )
         if (!adding) Text(stringResource(id = R.string.burner_category_password_keep), color = TextMuted)
         if (draft.notes != null) {
@@ -478,6 +532,7 @@ private fun CategoryLoginForm(
                 draft.notes,
                 { value -> model.editDraft { it.copy(notes = value) } },
                 multiline = true,
+                enabled = editing,
             )
         } else {
             TextButton(onClick = model::openDraftNotes, enabled = !ui.busy && !ui.secretLoading) {
@@ -579,6 +634,7 @@ private fun CategoryInput(
     label: String,
     value: String,
     edit: (String) -> Unit,
+    enabled: Boolean,
     password: Boolean = false,
     multiline: Boolean = false,
 ) {
@@ -612,6 +668,7 @@ private fun CategoryInput(
             }
         },
         update = { field ->
+            field.isEnabled = enabled
             field.hint = label
             field.contentDescription = label
             if (field.text.toString() != value) {

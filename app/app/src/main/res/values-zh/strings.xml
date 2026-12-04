@@ -273,7 +273,6 @@
     <string name="burner_check_too_large">%1$s 只接受来自你设备的不超过 %2$s 的邮件，而这封为 %3$s。请给 %1$s 发送小一些的邮件；其他收件人不受影响。</string>
     <string name="burner_choose_from">选择地址</string>
     <string name="burner_code">验证码</string>
-    <string name="burner_coming_category_line">该类别的网站、密码、一次性验证码、备注和邮件。</string>
     <string name="burner_coming_category_reply">从类别自己的地址回复。</string>
     <string name="burner_coming_group_line">群组成员及其共用收件箱。</string>
     <string name="burner_coming_indexer_line">索引器的运行情况，以及如何设置。</string>

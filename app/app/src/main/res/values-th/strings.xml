@@ -273,7 +273,6 @@
     <string name="burner_check_too_large">%1$s รับข้อความจากอุปกรณ์ของคุณได้ไม่เกิน %2$s และข้อความนี้มีขนาด %3$s ส่งข้อความที่เล็กลงให้ %1$s ผู้รับคนอื่นไม่ได้รับผลกระทบ</string>
     <string name="burner_choose_from">เลือกที่อยู่</string>
     <string name="burner_code">รหัส</string>
-    <string name="burner_coming_category_line">เว็บไซต์ รหัสผ่าน รหัสใช้ครั้งเดียว บันทึก และอีเมลของหมวดหมู่นี้</string>
     <string name="burner_coming_category_reply">การตอบกลับจากที่อยู่ของหมวดหมู่เอง</string>
     <string name="burner_coming_group_line">คนในกลุ่มและกล่องจดหมายที่ใช้ร่วมกัน</string>
     <string name="burner_coming_indexer_line">สิ่งที่ตัวทำดัชนีของคุณกำลังทำ และวิธีตั้งค่า</string>

@@ -273,7 +273,6 @@
     <string name="burner_check_too_large">%1$s przyjmuje z Twoich urządzeń wiadomości tylko do %2$s, a ta ma %3$s. Wyślij do %1$s mniejszą wiadomość; nie dotyczy to pozostałych odbiorców.</string>
     <string name="burner_choose_from">Wybierz adres</string>
     <string name="burner_code">Kod</string>
-    <string name="burner_coming_category_line">Jej witryny, hasła, kody jednorazowe, notatki i poczta.</string>
     <string name="burner_coming_category_reply">Odpowiadanie z własnego adresu kategorii.</string>
     <string name="burner_coming_group_line">Jej osoby i wspólna skrzynka.</string>
     <string name="burner_coming_indexer_line">Co robi Twój indekser i jak go skonfigurować.</string>
