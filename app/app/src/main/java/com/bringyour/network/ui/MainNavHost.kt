@@ -145,7 +145,7 @@ import com.bringyour.network.ui.connect.ConnectViewModel
 import com.bringyour.network.ui.feedback.FeedbackScreen
 import com.bringyour.network.ui.feedback.RateUrnetworkScreen
 import com.bringyour.network.ui.bot.BotHomeScreen
-import com.bringyour.network.ui.burner.BurnerHomeScreen
+import com.bringyour.network.ui.burner.burnerScreens
 import com.bringyour.network.ui.leaderboard.AccountLeaderboardScreen
 import com.bringyour.network.ui.shell.LinkLanding
 import com.bringyour.network.ui.shell.MigrationBarSlot
@@ -1555,6 +1555,8 @@ fun MainNavContent(
     val accountScrollState = rememberScrollState()
     var accountRedeemSheetOpen by rememberSaveable { mutableStateOf(false) }
     val accountLeaderboardRank by accountLeaderboardRankViewModel.rank.collectAsState()
+    // the profile's name, which Burner fills in as the person's address (B2)
+    val networkUser by accountViewModel.networkUser.collectAsState()
     val accountScreen: @Composable (navigate: (Route) -> Unit) -> Unit = { navigate ->
         AccountScreen(
             navController,
@@ -1806,9 +1808,11 @@ fun MainNavContent(
                 enterTransition = { EnterTransition.None },
                 exitTransition = { ExitTransition.None }
             ) {
-                composable<Route.BurnerHome> {
-                    BurnerHomeScreen()
-                }
+                // the home and every screen it opens (ui/burner/BurnerNavGraph.kt)
+                burnerScreens(
+                    navController = navController,
+                    profileName = networkUser?.userName.orEmpty(),
+                )
             }
 
             navigation<Route.BotContainer>(

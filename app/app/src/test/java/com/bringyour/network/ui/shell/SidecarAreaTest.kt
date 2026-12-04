@@ -43,16 +43,16 @@ class SidecarAreaTest {
         val areas = SidecarArea.entries
         assertEquals(areas.size, areas.map { it.nameId }.toSet().size)
         assertEquals(areas.size, areas.map { it.lineId }.toSet().size)
-        // the tab roots are named as their tabs are
-        assertEquals(R.string.tab_burner, SidecarArea.BURNER.nameId)
+        // the tab root is named as its tab is
         assertEquals(R.string.tab_bot, SidecarArea.BOT.nameId)
     }
 
     @Test
-    fun supportIsBuiltAndNoLongerAnAreaToCome() {
-        // its tab draws the conversation, in every state of the host (ui/support)
+    fun supportAndBurnerAreBuiltAndNoLongerAreasToCome() {
+        // their tabs draw their own screens, in every state of the host
+        // (ui/support, ui/burner)
         assertEquals(
-            listOf("BURNER", "BOT", "COMPUTE_BALANCE", "TEAM", "BRIDGE", "CONNECTED_APPS", "STORAGE"),
+            listOf("BOT", "COMPUTE_BALANCE", "TEAM", "BRIDGE", "CONNECTED_APPS", "STORAGE"),
             SidecarArea.entries.map { it.name },
         )
     }

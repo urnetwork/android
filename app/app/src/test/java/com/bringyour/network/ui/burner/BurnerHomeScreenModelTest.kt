@@ -1,0 +1,808 @@
+package com.bringyour.network.ui.burner
+
+import com.bringyour.network.sidecar.SidecarAnswer
+import com.bringyour.network.sidecar.SidecarHostState
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNotNull
+import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
+import org.junit.Test
+
+/**
+ * The state machine behind BurnerHomeViewModel (B1, B2, B9) over a fake
+ * controller: when it opens and whose mail it holds, reading only while the
+ * screen shows and one read of a kind at a time, the sdk's mail that attaches
+ * late, the codes and their ends, the first address, another inbox, and the
+ * races between answers, backgrounds and sign-ins.
+ *
+ * Every answer is held until the test gives it, what the model posts runs
+ * only when the test runs it, and time is the test's own.
+ */
+class BurnerHomeScreenModelTest {
+
+    private val events = mutableListOf<String>()
+    private val posted = ArrayDeque<() -> Unit>()
+    private val controllers = mutableListOf<FakeController>()
+    private val timers = mutableListOf<Timer>()
+    private var now = 1_796_083_200_000L
+
+    private val settings = BurnerHomeSettings.default()
+
+    private class Timer(val at: Long, val block: () -> Unit) {
+        var cancelled = false
+        var ran = false
+        val waits: Boolean get() = !cancelled && !ran
+    }
+
+    /** One open Sidecar's mail, its calls held until the test answers them. */
+    private inner class FakeController(
+        val name: String,
+        override val owner: String,
+        val listener: BurnerHomeListener,
+    ) : BurnerHomeController {
+        val books = ArrayDeque<(BurnerRead<BurnerBook>) -> Unit>()
+        val unreads = ArrayDeque<(BurnerRead<BurnerUnread>) -> Unit>()
+        val statuses = ArrayDeque<(BurnerRead<BurnerMailStatus>) -> Unit>()
+        val indexerLists = ArrayDeque<(BurnerRead<List<BurnerIndexer>>) -> Unit>()
+        val codeLists = ArrayDeque<Pair<Long, (BurnerRead<List<BurnerCode>>) -> Unit>>()
+        val checks = ArrayDeque<Pair<String, (BurnerRead<BurnerAddressCheck>) -> Unit>>()
+        val creates = ArrayDeque<Pair<String, (SidecarAnswer) -> Unit>>()
+        var closed = false
+
+        override fun book(answer: (BurnerRead<BurnerBook>) -> Unit) {
+            events.add("$name:book")
+            books.addLast(answer)
+        }
+
+        override fun unread(answer: (BurnerRead<BurnerUnread>) -> Unit) {
+            events.add("$name:unread")
+            unreads.addLast(answer)
+        }
+
+        override fun status(answer: (BurnerRead<BurnerMailStatus>) -> Unit) {
+            events.add("$name:status")
+            statuses.addLast(answer)
+        }
+
+        override fun indexers(answer: (BurnerRead<List<BurnerIndexer>>) -> Unit) {
+            events.add("$name:indexers")
+            indexerLists.addLast(answer)
+        }
+
+        override fun codes(sinceMillis: Long, answer: (BurnerRead<List<BurnerCode>>) -> Unit) {
+            events.add("$name:codes")
+            codeLists.addLast(sinceMillis to answer)
+        }
+
+        override fun checkAddress(localPart: String, answer: (BurnerRead<BurnerAddressCheck>) -> Unit) {
+            events.add("$name:check:$localPart")
+            checks.addLast(localPart to answer)
+        }
+
+        override fun createAddress(localPart: String, answer: (SidecarAnswer) -> Unit) {
+            events.add("$name:create:$localPart")
+            creates.addLast(localPart to answer)
+        }
+
+        override fun close() {
+            closed = true
+            events.add("$name:close")
+        }
+    }
+
+    // a Sidecar, by the name of the sign-in it belongs to
+    private class FakeSidecar(val owner: String)
+
+    private fun model() = BurnerHomeScreenModel<FakeSidecar>(
+        openController = { sidecar, listener ->
+            val name = "${sidecar.owner}#${controllers.size + 1}"
+            events.add("$name:open")
+            FakeController(name, sidecar.owner, listener).also { controllers.add(it) }
+        },
+        post = { posted.addLast(it) },
+        schedule = { delayMillis, block ->
+            val timer = Timer(now + delayMillis, block)
+            timers.add(timer)
+            BurnerTimer { timer.cancelled = true }
+        },
+        nowMillis = { now },
+        settings = settings,
+    )
+
+    private fun runPosted() {
+        while (posted.isNotEmpty()) {
+            posted.removeFirst()()
+        }
+    }
+
+    /** Moves the clock, running each timer as its time comes. */
+    private fun advance(millis: Long) {
+        val end = now + millis
+        while (true) {
+            val next = timers.filter { it.waits && it.at <= end }.minByOrNull { it.at } ?: break
+            now = maxOf(now, next.at)
+            next.ran = true
+            next.block()
+            runPosted()
+        }
+        now = end
+    }
+
+    private val controller: FakeController get() = controllers.last()
+
+    private val admin = BurnerAddress("admin@net.example", BurnerAddressKind.ADMIN, known = true, mine = true)
+    private val sam = BurnerAddress("sam@net.example", BurnerAddressKind.ID, known = true, mine = true)
+    private val site = BurnerSite("21", "", "shop.example", listOf(), hasPassword = true, hasNotes = false, hasCode = true, burned = false)
+    private val shop = BurnerCategory(
+        "otter-4821", "otter-4821.net.example", listOf("shop@otter-4821.net.example"), BurnerCategoryState.LIVE, listOf(site),
+    )
+
+    private fun book(vararg addresses: BurnerAddress = arrayOf(admin, sam)) = BurnerBook(
+        coverage = BurnerCoverage.FOREGROUND_ONLY, coverageCopy = "", addresses = addresses.toList(), groups = listOf(),
+        categories = listOf(shop), people = listOf(BurnerPerson("01", "owner", me = true)), unavailable = mapOf(),
+    )
+
+    private val counts = BurnerUnread(mapOf("sam@net.example" to 5), mapOf(), 5, complete = true, newestMillis = 0)
+    private val mailStatus = BurnerMailStatus(
+        enabled = true, storageFull = false, receiverProblem = "", mailIndexer = false, mailIndexerKnown = true,
+    )
+
+    private fun code(expiresIn: Long, value: String = "418207") =
+        BurnerCode(value, fromLogin = true, entryId = "21", address = "", timeMillis = now, expiresMillis = now + expiresIn)
+
+    private fun answerBook(book: BurnerBook = book()) {
+        controller.books.removeFirst()(BurnerRead.Ok(book))
+        runPosted()
+    }
+
+    private fun answerUnread(unread: BurnerUnread = counts) {
+        controller.unreads.removeFirst()(BurnerRead.Ok(unread))
+        runPosted()
+    }
+
+    private fun answerStatus(status: BurnerMailStatus = mailStatus) {
+        controller.statuses.removeFirst()(BurnerRead.Ok(status))
+        runPosted()
+    }
+
+    private fun answerIndexers(vararg indexers: BurnerIndexer) {
+        controller.indexerLists.removeFirst()(BurnerRead.Ok(indexers.toList()))
+        runPosted()
+    }
+
+    private fun answerCodes(vararg codes: BurnerCode): Long {
+        val (since, answer) = controller.codeLists.removeFirst()
+        answer(BurnerRead.Ok(codes.toList()))
+        runPosted()
+        return since
+    }
+
+    private fun answerCheck(available: Boolean = true, reason: String = "") {
+        val (name, answer) = controller.checks.removeFirst()
+        answer(BurnerRead.Ok(BurnerAddressCheck("$name@net.example", available, reason)))
+        runPosted()
+    }
+
+    private fun answerCreate(answer: SidecarAnswer) {
+        controller.creates.removeFirst().second(answer)
+        runPosted()
+    }
+
+    private val noMail = BurnerFailure(BurnerFailure.CODE_NO_MAIL, "")
+
+    private fun failAll(failure: BurnerFailure) {
+        controller.books.removeFirst()(BurnerRead.Failed(failure))
+        controller.unreads.removeFirst()(BurnerRead.Failed(failure))
+        controller.statuses.removeFirst()(BurnerRead.Failed(failure))
+        controller.codeLists.removeFirst().second(BurnerRead.Failed(failure))
+        controller.indexerLists.removeFirstOrNull()?.invoke(BurnerRead.Ok(listOf()))
+        runPosted()
+    }
+
+    private val reads = listOf("book", "unread", "status", "indexers", "codes")
+
+    private fun readsOf(name: String) = reads.map { "$name:$it" }
+
+    /** The first reads of a screen that shows on an open Sidecar, all held. */
+    private fun shown(owner: String = "a"): BurnerHomeScreenModel<FakeSidecar> {
+        val model = model()
+        model.setVisible(true)
+        model.setHost(SidecarHostState.Online)
+        model.setSidecar(FakeSidecar(owner))
+        return model
+    }
+
+    /** A screen that shows with everything read, [codes] among it. */
+    private fun openModel(vararg codes: BurnerCode, book: BurnerBook = book()): BurnerHomeScreenModel<FakeSidecar> {
+        val model = shown()
+        answerBook(book)
+        answerUnread()
+        answerStatus()
+        answerIndexers()
+        answerCodes(*codes)
+        events.clear()
+        return model
+    }
+
+    /** A screen that shows B2: admin@ alone, the name checked as free. */
+    private fun firstModel(): BurnerHomeScreenModel<FakeSidecar> {
+        val model = openModel(book = book(admin))
+        model.editName("sam")
+        advance(settings.checkDelayMillis)
+        answerCheck()
+        events.clear()
+        return model
+    }
+
+    private fun home(model: BurnerHomeScreenModel<FakeSidecar>) = (model.ui.body as BurnerBody.Home).home
+
+    private fun chips(model: BurnerHomeScreenModel<FakeSidecar>) =
+        (home(model).categories as BurnerSection.Rows).rows.flatMap { it.codes }
+
+    // ---- opening, and whose mail it is
+
+    @Test
+    fun itOpensOnlyWhereTheSidecarRunsAndReadsOnlyWhileTheScreenShows() {
+        val model = model()
+        model.setSidecar(FakeSidecar("a"))
+        for (state in listOf(
+            SidecarHostState.Off, SidecarHostState.NotSignedIn, SidecarHostState.Paused, SidecarHostState.Starting,
+            SidecarHostState.Locked, SidecarHostState.Unenrolled(""), SidecarHostState.Revoked,
+            SidecarHostState.Unavailable("not_preview"),
+        )) {
+            model.setHost(state)
+            assertTrue("$state", model.ui.body is BurnerBody.Host)
+        }
+        assertEquals(listOf<String>(), events)
+
+        // hidden, it opens and reads nothing
+        model.setHost(SidecarHostState.Online)
+        assertEquals(listOf("a#1:open"), events)
+        controller.listener.onBookChanged()
+        controller.listener.onInboxChanged()
+        runPosted()
+        assertEquals(listOf("a#1:open"), events)
+
+        model.setVisible(true)
+        assertEquals(listOf("a#1:open") + readsOf("a#1"), events)
+        assertEquals(BurnerBody.Loading, model.ui.body)
+    }
+
+    @Test
+    fun theHomeFillsInAsEachReadAnswers() {
+        val model = shown()
+        answerBook()
+        assertEquals(listOf(null, null, null), (home(model).inboxes as BurnerSection.Rows).rows.map { it.unread })
+        assertEquals(BurnerIndexerLine.Loading, home(model).indexer)
+        answerUnread()
+        assertEquals(listOf(5, 5, 0), (home(model).inboxes as BurnerSection.Rows).rows.map { it.unread?.number })
+        answerStatus()
+        assertTrue(home(model).indexer is BurnerIndexerLine.None)
+        // the codes of the last minutes alone are asked for
+        assertEquals(now - settings.mailCodeLiveMillis, answerCodes(code(20_000)))
+        assertEquals(listOf("418 207"), chips(model).map { it.text })
+        assertTrue(model.ui.open)
+        assertNull(model.ui.banner)
+    }
+
+    @Test
+    fun eachAppearanceReadsAgainAndAHiddenScreenReadsNothing() {
+        val model = openModel()
+        model.setVisible(false)
+        controller.listener.onBookChanged()
+        controller.listener.onInboxChanged()
+        runPosted()
+        advance(10 * settings.statusRefreshMillis)
+        assertEquals(listOf<String>(), events)
+        // the home still holds what it showed
+        assertTrue(model.ui.body is BurnerBody.Home)
+        model.setVisible(true)
+        assertEquals(readsOf("a#1"), events)
+    }
+
+    @Test
+    fun changesReadWhatChangedOneReadAtATime() {
+        openModel()
+        repeat(3) { controller.listener.onBookChanged() }
+        runPosted()
+        // the three cost one read of each, and one more after it
+        assertEquals(listOf("a#1:book", "a#1:status", "a#1:indexers", "a#1:codes"), events)
+        events.clear()
+        answerBook()
+        answerCodes()
+        assertEquals(listOf("a#1:book", "a#1:codes"), events)
+        answerBook()
+        events.clear()
+        repeat(2) { controller.listener.onInboxChanged() }
+        runPosted()
+        // new mail: the counts, and the codes, whose read is under way
+        assertEquals(listOf("a#1:unread"), events)
+    }
+
+    @Test
+    fun theIndexersLineIsReadAgainEachMinute() {
+        val model = openModel()
+        advance(settings.statusRefreshMillis)
+        assertEquals(listOf("a#1:status", "a#1:indexers"), events)
+        answerStatus(mailStatus.copy(mailIndexer = true))
+        answerIndexers(BurnerIndexer("nas", BurnerIndexerState.ONLINE))
+        assertEquals(BurnerIndexerLine.Receives(BurnerIndexerState.ONLINE, "nas", 0), home(model).indexer)
+        events.clear()
+        advance(settings.statusRefreshMillis)
+        assertEquals(listOf("a#1:status", "a#1:indexers"), events)
+    }
+
+    @Test
+    fun aValueAlreadyReadStaysThroughAFailedReadOfIt() {
+        val model = openModel()
+        controller.listener.onInboxChanged()
+        runPosted()
+        controller.unreads.removeFirst()(BurnerRead.Failed(BurnerFailure("MAIL_UNAVAILABLE", "x")))
+        runPosted()
+        assertEquals(5, (home(model).inboxes as BurnerSection.Rows).rows[0].unread?.number)
+        // the book's own says the home is stale, and the next read that works ends it
+        controller.listener.onBookChanged()
+        runPosted()
+        controller.books.removeFirst()(BurnerRead.Failed(BurnerFailure("MAIL_UNAVAILABLE", "x")))
+        runPosted()
+        assertEquals(BurnerBanner.Stale("x"), model.ui.banner)
+        assertTrue(model.ui.body is BurnerBody.Home)
+        events.clear()
+        model.retry()
+        assertTrue("a#1:book" in events)
+        answerBook()
+        assertNull(model.ui.banner)
+    }
+
+    @Test
+    fun aBackgroundKeepsTheHomeAndWhatIsTypedAndDropsTheCodes() {
+        val model = openModel(code(20_000), book = book(admin))
+        model.editName("sam")
+        advance(settings.checkDelayMillis)
+        answerCheck()
+        assertEquals(1, chips(model).size)
+        model.setSidecar(null)
+        model.setHost(SidecarHostState.Paused)
+        assertTrue(controllers[0].closed)
+        assertFalse(model.ui.open)
+        assertTrue(model.ui.banner is BurnerBanner.Host)
+        assertEquals("sam", home(model).create?.text)
+        assertEquals(listOf<BurnerCodeChip>(), chips(model))
+        // nothing can be made meanwhile, and no timer is left
+        events.clear()
+        model.createAddress()
+        model.openNewInbox()
+        assertEquals(listOf<String>(), events)
+        assertEquals(listOf<Timer>(), timers.filter { it.waits })
+
+        // the same person's Sidecar, opened again
+        model.setHost(SidecarHostState.Starting)
+        model.setSidecar(FakeSidecar("a"))
+        model.setHost(SidecarHostState.Online)
+        assertEquals(listOf("a#2:open") + readsOf("a#2"), events)
+        assertEquals("sam", home(model).create?.text)
+        assertNull(model.ui.banner)
+    }
+
+    @Test
+    fun anAnswerOfAClosedSidecarIsDropped() {
+        val model = shown()
+        val old = controller
+        model.setSidecar(null)
+        old.books.removeFirst()(BurnerRead.Ok(book()))
+        old.unreads.removeFirst()(BurnerRead.Ok(counts))
+        old.codeLists.removeFirst().second(BurnerRead.Ok(listOf(code(20_000))))
+        old.listener.onBookChanged()
+        runPosted()
+        assertEquals(BurnerBody.Loading, model.ui.body)
+    }
+
+    @Test
+    fun anotherPersonsSidecarFindsNothingOfTheFirst() {
+        val model = firstModel()
+        model.setSidecar(null)
+        model.setSidecar(FakeSidecar("b"))
+        assertEquals(BurnerBody.Loading, model.ui.body)
+        answerBook(book(admin))
+        assertEquals("", home(model).create?.text)
+        assertEquals(listOf<BurnerCodeChip>(), chips(model))
+        // nor does one whose id cannot be told
+        model.editName("mine")
+        model.setSidecar(null)
+        model.setSidecar(FakeSidecar(""))
+        model.setSidecar(null)
+        model.setSidecar(FakeSidecar(""))
+        assertEquals(BurnerBody.Loading, model.ui.body)
+    }
+
+    @Test
+    fun aSignOutARemovalAndAnEndedSessionDropWhatIsHeld() {
+        for (left in listOf(
+            SidecarHostState.NotSignedIn, SidecarHostState.Off, SidecarHostState.Revoked,
+            SidecarHostState.Unenrolled("session_ended"),
+        )) {
+            controllers.clear()
+            val model = firstModel()
+            model.setSidecar(null)
+            model.setHost(left)
+            assertTrue("$left", model.ui.body is BurnerBody.Host)
+            // and nothing of it comes back with the next sign-in of the same id
+            model.setHost(SidecarHostState.Online)
+            model.setSidecar(FakeSidecar("a"))
+            assertEquals("$left", BurnerBody.Loading, model.ui.body)
+            answerBook(book(admin))
+            assertEquals("$left", "", home(model).create?.text)
+        }
+    }
+
+    @Test
+    fun aClosedScreenOpensAndHoldsNothingMore() {
+        val model = openModel(code(20_000))
+        model.close()
+        assertTrue(controller.closed)
+        assertEquals(BurnerHomeUi(), model.ui)
+        assertEquals(listOf<Timer>(), timers.filter { it.waits })
+        events.clear()
+        model.setSidecar(FakeSidecar("b"))
+        model.setVisible(true)
+        model.setProfileName("Sam")
+        model.retry()
+        model.close()
+        assertEquals(listOf<String>(), events)
+        assertEquals(BurnerHomeUi(), model.ui)
+    }
+
+    // ---- the sdk's mail that attaches late
+
+    @Test
+    fun aSidecarWithNoMailYetIsAskedAgainThenSaysMailIsNotReady() {
+        val model = shown()
+        repeat(settings.mailRetryMaxCount) {
+            failAll(noMail)
+            if (it < settings.mailRetryMaxCount - 1) {
+                assertEquals("$it", BurnerBody.Loading, model.ui.body)
+            }
+            events.clear()
+            advance(settings.mailRetryMillis)
+            assertEquals("$it", readsOf("a#1").toSet(), events.toSet())
+        }
+        failAll(noMail)
+        assertEquals(BurnerBody.NotReady, model.ui.body)
+        events.clear()
+        advance(settings.mailRetryMillis)
+        assertEquals(listOf<String>(), events)
+        // it is still asked, each minute
+        advance(settings.statusRefreshMillis)
+        assertEquals(readsOf("a#1").toSet(), events.toSet())
+        failAll(noMail)
+        // and as often again once the person asks
+        events.clear()
+        model.retry()
+        assertEquals(BurnerBody.Loading, model.ui.body)
+        answerBook()
+        assertTrue(model.ui.body is BurnerBody.Home)
+    }
+
+    @Test
+    fun mailThatAttachesIsReadWhole() {
+        val model = shown()
+        failAll(noMail)
+        advance(settings.mailRetryMillis)
+        answerBook()
+        answerUnread()
+        answerStatus()
+        answerIndexers()
+        assertEquals(5, (home(model).inboxes as BurnerSection.Rows).rows[0].unread?.number)
+        assertTrue(home(model).indexer is BurnerIndexerLine.None)
+        // no failure from before is kept as one
+        assertNull(model.ui.banner)
+    }
+
+    @Test
+    fun aHiddenScreenDoesNotWaitForMail() {
+        val model = shown()
+        failAll(noMail)
+        model.setVisible(false)
+        assertEquals(listOf<Timer>(), timers.filter { it.waits })
+        events.clear()
+        advance(60 * settings.mailRetryMillis)
+        assertEquals(listOf<String>(), events)
+    }
+
+    // ---- the codes
+
+    @Test
+    fun theCodesAreReadAgainAsTheFirstEndsAndOnePastItsEndIsGoneAtOnce() {
+        val model = openModel(code(20_000), code(5_000, "092551"))
+        assertEquals(listOf("418 207", "092 551"), chips(model).map { it.text })
+        advance(4_999)
+        assertEquals(listOf<String>(), events)
+        advance(1)
+        assertEquals(listOf("a#1:codes"), events)
+        // before the answer, the one that ended is gone
+        assertEquals(listOf("418 207"), chips(model).map { it.text })
+        answerCodes(code(15_000), code(30_000, "551092"))
+        assertEquals(listOf("418 207", "551 092"), chips(model).map { it.text })
+        events.clear()
+        advance(15_000)
+        assertEquals(listOf("a#1:codes"), events)
+    }
+
+    @Test
+    fun noLiveCodeSchedulesNothingAndNewMailReadsThem() {
+        openModel()
+        advance(30_000)
+        assertEquals(listOf<String>(), events)
+        controller.listener.onInboxChanged()
+        runPosted()
+        assertEquals(listOf("a#1:unread", "a#1:codes"), events)
+    }
+
+    @Test
+    fun aMessagesCodeEndsAWhileAfterItCame() {
+        val mail = BurnerCode("092551", fromLogin = false, entryId = "", address = "shop@otter-4821.net.example", timeMillis = now - 60_000, expiresMillis = 0)
+        val model = openModel(mail)
+        assertEquals(listOf("092 551"), chips(model).map { it.text })
+        advance(settings.mailCodeLiveMillis - 60_000)
+        assertEquals(listOf<BurnerCodeChip>(), chips(model))
+        assertTrue("a#1:codes" in events)
+    }
+
+    @Test
+    fun aClockThatDisagreesNeverMakesItReadWithoutRest() {
+        openModel(code(1))
+        advance(999)
+        assertEquals(listOf<String>(), events)
+        advance(1)
+        assertEquals(listOf("a#1:codes"), events)
+    }
+
+    @Test
+    fun codesThatCouldNotBeReadAreGoneAndAskedAgainLater() {
+        val model = openModel(code(5_000))
+        advance(5_000)
+        controller.codeLists.removeFirst().second(BurnerRead.Failed(BurnerFailure("MAIL_UNAVAILABLE", "x")))
+        runPosted()
+        assertEquals(listOf<BurnerCodeChip>(), chips(model))
+        events.clear()
+        advance(settings.codeRetryMillis - 1)
+        assertEquals(listOf<String>(), events)
+        advance(1)
+        assertEquals(listOf("a#1:codes"), events)
+    }
+
+    @Test
+    fun aHiddenScreenHoldsNoCodeNotEvenOneOnItsWay() {
+        val model = openModel(code(20_000))
+        controller.listener.onInboxChanged()
+        runPosted()
+        model.setVisible(false)
+        assertEquals(listOf<BurnerCodeChip>(), chips(model))
+        answerCodes(code(20_000))
+        assertEquals(listOf<BurnerCodeChip>(), chips(model))
+        assertEquals(listOf<Timer>(), timers.filter { it.waits })
+    }
+
+    // ---- B2, the person's own address
+
+    @Test
+    fun theProfilesNameIsFilledInAndCheckedOnceTheBookSaysThereIsNone() {
+        val model = shown()
+        model.setProfileName("Sam")
+        assertEquals(listOf<String>(), events.filter { ":check:" in it })
+        answerBook(book(admin))
+        assertEquals("sam", home(model).create?.text)
+        assertEquals("@net.example", home(model).create?.suffix)
+        advance(settings.checkDelayMillis)
+        answerCheck()
+        assertEquals(BurnerCheck.Available, home(model).create?.check)
+        // a name that comes later does not replace it
+        model.setProfileName("Samantha")
+        assertEquals("sam", home(model).create?.text)
+    }
+
+    @Test
+    fun aProfileNameThatComesLateIsFilledInUnlessThePersonTyped() {
+        val late = openModel(book = book(admin))
+        late.setProfileName("Sam")
+        assertEquals("sam", home(late).create?.text)
+
+        controllers.clear()
+        val typed = openModel(book = book(admin))
+        typed.editName("boss")
+        typed.setProfileName("Sam")
+        assertEquals("boss", home(typed).create?.text)
+
+        // with an address already there is nothing to fill in, or to check
+        controllers.clear()
+        timers.clear()
+        val had = openModel()
+        had.setProfileName("Sam")
+        assertNull(home(had).create)
+        advance(settings.checkDelayMillis)
+        assertEquals(listOf<String>(), events.filter { ":check:" in it })
+    }
+
+    @Test
+    fun anAddressMadeTakesTheCardsPlaceOnceTheBookListsIt() {
+        val model = firstModel()
+        model.createAddress()
+        assertEquals(listOf("a#1:create:sam"), events)
+        assertEquals(true, home(model).create?.creating)
+        events.clear()
+        answerCreate(SidecarAnswer.Done(""))
+        // the card waits for the book, so it never shows empty between
+        assertEquals(listOf("a#1:book"), events)
+        assertEquals("sam", home(model).create?.text)
+        assertEquals(true, home(model).create?.creating)
+        answerBook()
+        assertNull(home(model).create)
+        assertTrue(home(model).canAddInbox)
+    }
+
+    @Test
+    fun aRefusalKeepsTheCardAndReadsTheBookAgain() {
+        val model = firstModel()
+        model.createAddress()
+        events.clear()
+        answerCreate(SidecarAnswer.Refused("MAIL_REFUSED", "why"))
+        assertEquals("sam", home(model).create?.text)
+        assertTrue(home(model).create?.result is BurnerCreateResult.Refused)
+        // an answer that was lost can still have made it
+        assertEquals(listOf("a#1:book"), events)
+        answerBook(book(admin))
+        assertEquals("sam", home(model).create?.text)
+        answerless(model)
+    }
+
+    // nothing is asked by itself after a refusal
+    private fun answerless(model: BurnerHomeScreenModel<FakeSidecar>) {
+        events.clear()
+        advance(settings.statusRefreshMillis - 1)
+        assertEquals(listOf<String>(), events.filter { ":create:" in it || ":check:" in it })
+        assertTrue(model.ui.body is BurnerBody.Home)
+    }
+
+    @Test
+    fun aCreateThatWaitsForApprovalIsAskedAgainByThePersonAlone() {
+        val model = firstModel()
+        model.createAddress()
+        answerCreate(SidecarAnswer.ApprovalPending("01"))
+        assertEquals(BurnerCreateResult.Waiting, home(model).create?.result)
+        answerBook(book(admin))
+        events.clear()
+        // not by a change, an appearance or the clock
+        controller.listener.onBookChanged()
+        runPosted()
+        model.setVisible(false)
+        model.setVisible(true)
+        advance(settings.statusRefreshMillis)
+        assertEquals(listOf<String>(), events.filter { ":create:" in it })
+        assertEquals(BurnerCreateResult.Waiting, home(model).create?.result)
+        model.createAddress()
+        assertEquals(listOf("a#1:create:sam"), events.filter { ":create:" in it })
+    }
+
+    @Test
+    fun aCreateAnsweredAfterABackgroundStillSaysWhatBecameOfIt() {
+        val model = firstModel()
+        model.createAddress()
+        val (_, answer) = controller.creates.removeFirst()
+        model.setSidecar(null)
+        model.setHost(SidecarHostState.Paused)
+        answer(SidecarAnswer.Refused("MAIL_UNAVAILABLE", "the sidecar closed"))
+        runPosted()
+        assertEquals(false, home(model).create?.creating)
+        assertTrue(home(model).create?.result is BurnerCreateResult.Refused)
+    }
+
+    @Test
+    fun aCreateOfAnotherPersonSaysNothingHere() {
+        val model = firstModel()
+        model.createAddress()
+        val (_, answer) = controller.creates.removeFirst()
+        model.setSidecar(null)
+        model.setSidecar(FakeSidecar("b"))
+        answerBook(book(admin))
+        answer(SidecarAnswer.Refused("MAIL_REFUSED", "a's"))
+        runPosted()
+        assertNull(home(model).create?.result)
+    }
+
+    @Test
+    fun aNameWhoseCheckWasLostInABackgroundIsCheckedAgain() {
+        val model = openModel(book = book(admin))
+        model.editName("sam")
+        advance(settings.checkDelayMillis)
+        val (_, lost) = controller.checks.removeFirst()
+        model.setSidecar(null)
+        model.setSidecar(FakeSidecar("a"))
+        lost(BurnerRead.Ok(BurnerAddressCheck("sam@net.example", available = true, reason = "")))
+        runPosted()
+        assertEquals(BurnerCheck.Checking, home(model).create?.check)
+        answerCheck(available = false, reason = "taken")
+        assertTrue(home(model).create?.check is BurnerCheck.Refused)
+    }
+
+    // ---- B9, another inbox
+
+    @Test
+    fun theSheetMakesAnInboxAndClosesOnceItIsMade() {
+        val model = openModel()
+        model.openNewInbox()
+        assertEquals(BurnerAddressForm(suffix = "@net.example"), model.ui.newInbox)
+        model.editNewInbox("Receipts")
+        assertEquals("receipts", model.ui.newInbox?.text)
+        advance(settings.checkDelayMillis)
+        answerCheck()
+        model.createInbox()
+        assertEquals(true, model.ui.newInbox?.creating)
+        events.clear()
+        answerCreate(SidecarAnswer.Done(""))
+        assertNull(model.ui.newInbox)
+        assertEquals(listOf("a#1:book"), events)
+        // the next one starts empty
+        answerBook()
+        model.openNewInbox()
+        assertEquals("", model.ui.newInbox?.text)
+    }
+
+    @Test
+    fun theSheetKeepsARefusalAndAWaitAndDropsThemWhenClosed() {
+        val model = openModel()
+        model.openNewInbox()
+        model.editNewInbox("receipts")
+        advance(settings.checkDelayMillis)
+        answerCheck()
+        model.createInbox()
+        answerCreate(SidecarAnswer.ApprovalPending("01"))
+        assertEquals(BurnerCreateResult.Waiting, model.ui.newInbox?.result)
+        model.dismissNewInbox()
+        assertNull(model.ui.newInbox)
+        model.openNewInbox()
+        assertNull(model.ui.newInbox?.result)
+        assertEquals("", model.ui.newInbox?.text)
+    }
+
+    @Test
+    fun aSheetClosedOverACreateTakesNoAnswerAndTheListStillFollowsTheBook() {
+        val model = openModel()
+        model.openNewInbox()
+        model.editNewInbox("receipts")
+        advance(settings.checkDelayMillis)
+        answerCheck()
+        model.createInbox()
+        model.dismissNewInbox()
+        model.openNewInbox()
+        answerCreate(SidecarAnswer.Done(""))
+        // the new sheet is the person's: it is not closed over them
+        assertNotNull(model.ui.newInbox)
+        // the book says it changed, as it does for any change
+        events.clear()
+        controller.listener.onBookChanged()
+        runPosted()
+        assertTrue("a#1:book" in events)
+    }
+
+    @Test
+    fun theSheetIsOfferedOnlyOnceThereIsAnAddressAndAControllerToMakeOne() {
+        val first = openModel(book = book(admin))
+        first.openNewInbox()
+        assertNull(first.ui.newInbox)
+
+        controllers.clear()
+        val model = openModel()
+        model.openNewInbox()
+        model.editNewInbox("receipts")
+        // a background keeps the sheet and what is typed
+        model.setSidecar(null)
+        model.setHost(SidecarHostState.Paused)
+        assertEquals("receipts", model.ui.newInbox?.text)
+        model.createInbox()
+        assertEquals(false, model.ui.newInbox?.creating)
+        // a sign-out does not
+        model.setHost(SidecarHostState.NotSignedIn)
+        assertNull(model.ui.newInbox)
+    }
+}

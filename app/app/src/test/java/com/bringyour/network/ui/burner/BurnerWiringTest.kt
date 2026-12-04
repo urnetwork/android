@@ -1,0 +1,208 @@
+package com.bringyour.network.ui.burner
+
+import java.io.File
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNotNull
+import org.junit.Assert.assertTrue
+import org.junit.Test
+
+/**
+ * The Burner tab as wired into the app, read from the sources where it calls
+ * the sdk or draws, which a JVM test cannot run: what each call is and where
+ * it runs, that the sdk is read only while the home shows, that a code is
+ * never logged, saved or copied in the open, where each row leads, and that
+ * what the sdk does not offer has nothing to press. The rules are
+ * BurnerHomeScreenModelTest's, BurnerAddressFormTest's and
+ * BurnerPresentationTest's.
+ */
+class BurnerWiringTest {
+    companion object {
+        // gradle runs unit tests with the module directory as the working
+        // directory; the other candidates cover runners that start a level up
+        private fun moduleFile(path: String): File {
+            val file = listOf("", "app/", "app/app/")
+                .map { File(it + path) }
+                .firstOrNull { it.exists() }
+            assertNotNull("$path not found", file)
+            return file!!
+        }
+
+        private const val SOURCE_DIR = "src/main/java/com/bringyour/network"
+
+        private fun source(path: String) = moduleFile("$SOURCE_DIR/$path").readText()
+
+        private val burnerFiles: List<File>
+            get() = moduleFile("$SOURCE_DIR/ui/burner").listFiles()!!.filter { it.extension == "kt" }.sortedBy { it.name }
+
+        // the text between two markers, failing when either is missing
+        private fun between(source: String, start: String, end: String): String {
+            val from = source.indexOf(start)
+            assertTrue("missing: $start", 0 <= from)
+            val to = source.indexOf(end, from + start.length)
+            assertTrue("missing after $start: $end", 0 <= to)
+            return source.substring(from, to)
+        }
+    }
+
+    @Test
+    fun onlyTheViewModelReachesTheSdk() {
+        val reaching = burnerFiles
+            .filter { Regex("""com\.bringyour\.sdk\.\w""").containsMatchIn(it.readText()) }
+            .map { it.name }
+        assertEquals(listOf("BurnerHomeViewModel.kt"), reaching)
+    }
+
+    @Test
+    fun theSdkIsReadAndCodesAreHeldOnlyWhileTheHomeShows() {
+        val screen = source("ui/burner/BurnerHomeScreen.kt")
+        val effect = between(screen, "LifecycleStartEffect(viewModel) {", "\n    }\n")
+        assertTrue(effect.contains("viewModel.setVisible(true)"))
+        assertTrue(effect.contains("onStopOrDispose { viewModel.setVisible(false) }"))
+    }
+
+    @Test
+    fun eachCallIsTheSdksOnAWorkerThread() {
+        val viewModel = source("ui/burner/BurnerHomeViewModel.kt")
+        val adapter = viewModel.substring(viewModel.indexOf("private class SdkBurnerHomeController("))
+        for (call in listOf(
+            "read(answer) { mail -> BurnerJson.book(mail.book().state()) }",
+            "read(answer) { mail -> BurnerJson.unread(mail.inbox().state()) }",
+            "read(answer) { mail -> BurnerJson.status(mail.inbox().status()) }",
+            "read(answer) { mail -> BurnerJson.codes(mail.book().codes(sinceMillis)) }",
+            "read(answer) { mail -> BurnerJson.check(mail.book().checkAddress(localPart)) }",
+            "SidecarAnswers.ofJson(mail.book().createAddress(BurnerJson.createAddressRequest(localPart)))",
+            "sidecar.search?.indexers",
+        )) {
+            assertTrue(call, adapter.contains(call))
+        }
+        for (helper in listOf("override fun indexers(", "override fun createAddress(", "override fun close(", "private fun <T> read(")) {
+            assertTrue(helper, between(adapter, helper, "\n    }\n").contains("worker.executeOrDrop {"))
+        }
+        // a listener of the sdk's never throws back across the binding
+        assertTrue(adapter.contains("SidecarMailBookListener { runCatching { listener.onBookChanged() } },"))
+        assertTrue(adapter.contains("SidecarMailInboxListener { runCatching { listener.onInboxChanged() } },"))
+        // the one act is the person's
+        for (act in listOf("deleteAddress", "createGroup", "createCategory", "burnCategory", "pauseCategory", "putEntry", "deleteEntry", "removeGroupMember", ".flag(")) {
+            assertFalse(act, adapter.contains(act))
+        }
+        // no login's password is read here
+        assertFalse(adapter.contains(".entry("))
+    }
+
+    @Test
+    fun mailThatIsNotThereIsNoMailAndItsListenersStartOnce() {
+        val viewModel = source("ui/burner/BurnerHomeViewModel.kt")
+        val read = between(viewModel, "private fun <T> read(", "\n    }\n")
+        assertTrue(read.contains("BurnerRead.Failed(BurnerFailure(BurnerFailure.CODE_NO_MAIL, \"\"))"))
+        val mail = between(viewModel, "private fun mail(): SidecarMail? {", "\n    }\n")
+        assertTrue(mail.contains("val mail = sidecar.mail ?: return null"))
+        assertTrue(mail.contains("if (listening.compareAndSet(false, true)) {"))
+        // making an address with no mail is refused, never taken for done
+        val create = between(viewModel, "override fun createAddress(localPart", "\n    }\n")
+        assertTrue(create.contains("SidecarAnswer.Refused(code = BurnerFailure.CODE_UNAVAILABLE, message = \"\")"))
+    }
+
+    @Test
+    fun anAddressIsMadeByThePersonsTwoButtonsAlone() {
+        val callers = burnerFiles.filter { it.readText().contains(".createAddress(") }.map { it.name }
+        // the adapter's call of the sdk, the model's of the controller, and
+        // the actions' of the model
+        assertEquals(listOf("BurnerHomeScreenModel.kt", "BurnerHomeViewModel.kt"), callers)
+        val fields = source("ui/burner/BurnerAddressFields.kt")
+        assertEquals(1, Regex("""actions::createAddress""").findAll(fields).count())
+        assertEquals(1, Regex("""actions::createInbox""").findAll(fields).count())
+        // the button, and the keyboard's Done, both only where it may be made
+        val drawn = between(fields, "private fun BurnerAddressFields(", "\n}\n")
+        assertTrue(drawn.contains("enabled = form.canCreate && open,"))
+        assertTrue(drawn.contains("onDone = { if (form.canCreate && open) create() },"))
+        assertEquals(3, Regex("""\bcreate\b(?!\w)""").findAll(drawn.replace("onCreate", "")).count())
+    }
+
+    @Test
+    fun nothingOfTheMailIsLoggedOrSaved() {
+        for (file in burnerFiles) {
+            val text = file.readText()
+            assertEquals(file.name, listOf<String>(), Regex("""Log\.\w+\(|println\(|Timber""").findAll(text).map { it.value }.toList())
+            for (store in listOf("SavedStateHandle", "getSharedPreferences", "openFileOutput", "DataStore")) {
+                assertFalse("${file.name} $store", text.contains(store))
+            }
+        }
+        // what a screen keeps through a rotation is whether a list is open
+        val saved = burnerFiles.flatMap { Regex("""rememberSaveable[^\n]*""").findAll(it.readText()).map { match -> match.value } }
+            .filter { it != "rememberSaveable" }
+        assertEquals(listOf("rememberSaveable { mutableStateOf(false) }"), saved)
+    }
+
+    @Test
+    fun aCodeIsCopiedMarkedSensitiveAndNeverDrawnPastItsEnd() {
+        val screen = source("ui/burner/BurnerHomeScreen.kt")
+        val clip = between(screen, "private fun sensitiveCodeClip(", "\n}\n")
+        assertTrue(clip.contains("putBoolean(ClipDescription.EXTRA_IS_SENSITIVE, true)"))
+        assertEquals(1, Regex("""newPlainText""").findAll(screen).count())
+        assertTrue(screen.contains("clipboard.setClipEntry(sensitiveCodeClip(clipLabel, chip.code).toClipEntry())"))
+        val chip = between(screen, "private fun BurnerCodeChipItem(", "\n}\n")
+        assertTrue(chip.contains("if (0 < chip.endMillis && chip.endMillis <= now) {\n        return\n    }"))
+    }
+
+    @Test
+    fun eachRowOpensItsScreen() {
+        val screen = source("ui/burner/BurnerHomeScreen.kt")
+        for (way in listOf(
+            "open(if (row.kind == BurnerInboxKind.ALL) BurnerRoute.AllInboxes else BurnerRoute.Inbox(row.address))",
+            "open(BurnerRoute.Group(row.address))",
+            "open(BurnerRoute.Category(row.label))",
+            "open(BurnerRoute.Search)",
+            "open(BurnerRoute.NewGroup)",
+            "open(BurnerRoute.NewCategory)",
+            "open(BurnerRoute.Indexer)",
+            "open(BurnerRoute.Compose)",
+        )) {
+            assertTrue(way, screen.contains(way))
+        }
+        // and every screen is in the graph, the ones not built yet as coming
+        val graph = source("ui/burner/BurnerNavGraph.kt")
+        assertTrue(graph.contains("composable<Route.BurnerHome> {"))
+        for (route in BurnerRoute::class.sealedSubclasses.map { it.simpleName }) {
+            assertTrue("$route", graph.contains("burnerComingScreen<BurnerRoute.$route>(navController)"))
+        }
+        val host = source("ui/MainNavHost.kt")
+        val burner = between(host, "navigation<Route.BurnerContainer>(", "navigation<Route.BotContainer>(")
+        assertTrue(burner.contains("burnerScreens("))
+        assertTrue(burner.contains("profileName = networkUser?.userName.orEmpty(),"))
+    }
+
+    @Test
+    fun whatTheSdkDoesNotOfferYetIsARowWithNothingToPress() {
+        val fields = source("ui/burner/BurnerAddressFields.kt")
+        val row = between(fields, "internal fun BurnerComingRow(", "\n}\n")
+        assertTrue(row.contains("R.string.coming_soon"))
+        for (control in listOf("clickable", "onClick", "Switch", "Checkbox", "toggleable", "enabled = false", "TextField")) {
+            assertFalse(control, row.contains(control))
+        }
+        // B9's name, All inboxes and notifications (AN-11)
+        for (id in listOf("burner_inbox_name", "burner_inbox_in_all", "burner_inbox_notify")) {
+            assertTrue(id, fields.contains("BurnerComingRow(titleId = R.string.$id)"))
+        }
+        // the password manager (AN-8), another device's mail and the sync
+        // status (AN-16)
+        val screen = source("ui/burner/BurnerHomeScreen.kt")
+        for (id in listOf("burner_fill_passwords", "burner_other_devices", "burner_sync_status")) {
+            assertTrue(id, screen.contains("BurnerComingRow(titleId = R.string.$id)"))
+        }
+        val coming = between(source("ui/burner/BurnerComingScreen.kt"), "internal fun BurnerComingScreen(", "\n}\n")
+        assertEquals(1, Regex("""onClick""").findAll(coming).count())
+        assertTrue(coming.contains("IconButton(onClick = onBack)"))
+    }
+
+    @Test
+    fun theSettingsAreTheOneSourceOfItsNumbers() {
+        // QD-702: a limit, a time or a count is a field of the settings
+        for (name in listOf("BurnerHomeScreenModel.kt", "BurnerAddressForm.kt", "BurnerPresentation.kt", "BurnerJson.kt", "BurnerHomeViewModel.kt")) {
+            val numbers = Regex("""(?<![\w.%"])\d{2,}(?:_\d+)*L?(?![\w"])""")
+                .findAll(source("ui/burner/$name").lines().filterNot { it.trim().startsWith("//") || it.trim().startsWith("*") }.joinToString("\n"))
+                .map { it.value }.toList()
+            assertEquals(name, listOf<String>(), numbers)
+        }
+    }
+}

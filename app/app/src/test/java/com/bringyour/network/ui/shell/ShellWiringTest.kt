@@ -74,7 +74,8 @@ class ShellWiringTest {
         val host = source("ui/MainNavHost.kt")
         val burner = between(host, "navigation<Route.BurnerContainer>(", "navigation<Route.BotContainer>(")
         assertTrue(burner.contains("startDestination = Route.BurnerHome,"))
-        assertTrue(burner.contains("BurnerHomeScreen()"))
+        // the home and the screens it opens (BurnerWiringTest)
+        assertTrue(burner.contains("burnerScreens("))
         val bot = between(host, "navigation<Route.BotContainer>(", "composable<Route.SupportConversation>(")
         assertTrue(bot.contains("startDestination = Route.BotHome,"))
         assertTrue(bot.contains("BotHomeScreen()"))
@@ -187,6 +188,7 @@ class ShellWiringTest {
             "sidecar/SidecarAnswers.kt",
             "sidecar/SidecarJson.kt",
             "sidecar/SidecarStatePresentation.kt",
+            "sidecar/SidecarSurface.kt",
             "ui/shell/TopLevelTabs.kt",
             "ui/shell/SidecarArea.kt",
             "ui/shell/ComingScreen.kt",

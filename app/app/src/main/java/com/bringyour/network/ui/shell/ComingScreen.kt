@@ -130,7 +130,7 @@ fun ComingScreen(
 @Composable
 private fun ComingTabRootPreview() {
     URNetworkTheme {
-        ComingScreen(area = SidecarArea.BURNER)
+        ComingScreen(area = SidecarArea.BOT)
     }
 }
 
