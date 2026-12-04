@@ -30,7 +30,9 @@ import javax.inject.Inject
  *
  * The switch is seeded from the device when the subscription opens, then
  * follows each status (AlwaysUseExtendersUi). A tap goes to the device, which
- * saves the setting and applies it at once.
+ * saves the setting and applies it at once. It is always available: with no
+ * device yet it shows and writes the account's saved setting, which the next
+ * device starts with (DeviceManager.alwaysUseExtenders).
  */
 @HiltViewModel
 class ExtenderStatusViewModel @Inject constructor(
@@ -54,6 +56,8 @@ class ExtenderStatusViewModel @Inject constructor(
         private set
 
     init {
+        // the device's setting, or with no device yet the saved one
+        alwaysUseExtenders = alwaysUseExtenders.seeded(deviceManager.alwaysUseExtenders)
         processLifecycle.addObserver(this)
         subscriptionOwner.setForeground(
             processLifecycle.currentState.isAtLeast(Lifecycle.State.STARTED)
@@ -63,7 +67,9 @@ class ExtenderStatusViewModel @Inject constructor(
         removeDeviceChangeListener = deviceManager.addDeviceChangeListener { device ->
             viewModelScope.launch {
                 panel = ExtenderPanelUi()
-                alwaysUseExtenders = AlwaysUseExtendersUi()
+                // the new device's setting, or with none the saved one; the
+                // subscription seeds from the device again as it opens
+                alwaysUseExtenders = AlwaysUseExtendersUi().seeded(deviceManager.alwaysUseExtenders)
                 subscriptionOwner.setDevice(device)
             }
         }

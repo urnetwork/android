@@ -111,10 +111,37 @@ class AlwaysUseExtendersTest {
     }
 
     @Test
-    fun theDeviceManagerTellsTheDevice() {
+    fun withNoDeviceTheSettingIsSavedForTheNextDevice() {
+        // with a device the device takes it; with none the account's saved
+        // setting does, under deviceLock, as the getter reads it
         val manager = source("DeviceManager.kt")
         val setting = between(manager, "var alwaysUseExtenders: Boolean", "\n\n")
-        assertTrue(setting, setting.contains("device?.alwaysUseExtenders = it"))
+        assertTrue(setting, setting.contains("device?.alwaysUseExtenders ?: asyncLocalState?.localState?.alwaysUseExtenders ?: false"))
+        val write = between(setting, "set(it) = synchronized(deviceLock) {", "\n        }")
+        val onDevice = write.indexOf("liveDevice.alwaysUseExtenders = it")
+        val saved = write.indexOf("localState.setAlwaysUseExtenders(it)")
+        assertTrue(write, 0 <= onDevice && onDevice < saved)
+        assertTrue(write, write.contains("if (liveDevice != null) {"))
+        // and the saved setting reaches the next device: it is built on the
+        // same network space, and its configuration, under deviceLock as the
+        // write is, loads the saved preferences after the device is set, so a
+        // write with no device lands before that load or on the device after
+        assertTrue(manager.contains("val asyncLocalState get() = networkSpace?.asyncLocalState"))
+        assertTrue(manager.contains("createDeviceLocalWithDefaults(\n                        networkSpace = networkSpace,"))
+        val configure = between(manager, "configure = {", "addLocalStateChangeSubscriptionsLocked(localState, newDevice)")
+        val locked = configure.indexOf("synchronized(deviceLock) {")
+        val set = configure.indexOf("device = newDevice")
+        val load = configure.indexOf("newDevice.load()")
+        assertTrue(configure, 0 <= locked && locked < set && set < load)
+    }
+
+    @Test
+    fun theViewModelShowsTheSavedSettingWithNoDevice() {
+        val viewModel = source("ui/stats/ExtenderStatusViewModel.kt")
+        val init = between(viewModel, "    init {", "\n    }")
+        assertTrue(init, init.contains("alwaysUseExtenders = alwaysUseExtenders.seeded(deviceManager.alwaysUseExtenders)"))
+        val change = between(viewModel, "deviceManager.addDeviceChangeListener { device ->", "subscriptionOwner.setDevice(device)")
+        assertTrue(change, change.contains("alwaysUseExtenders = AlwaysUseExtendersUi().seeded(deviceManager.alwaysUseExtenders)"))
     }
 
     @Test
