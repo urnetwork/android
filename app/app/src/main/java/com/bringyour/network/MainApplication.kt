@@ -2776,6 +2776,10 @@ class MainApplication : Application(), Configuration.Provider {
             abandonedLoginClientId(completion, device?.clientId?.toString())?.let {
                 removeAbandonedLoginClient(request.api, it)
             }
+            if (completion is LoginClientCompletion.Ready) {
+                // signed in: URnetwork was reached, and any can't-reach prompt is over
+                com.bringyour.network.ui.connection_region.CantReachPrompt.shared.dismiss()
+            }
             callback(completion)
         }
     }
@@ -3587,6 +3591,8 @@ class MainApplication : Application(), Configuration.Provider {
     }
 
     internal val insufficientBalanceMonitor by lazy(LazyThreadSafetyMode.NONE) {
+        // the sdk decides whether a notice that goes up alerts
+        val sdkQuietTime = Sdk.newInsufficientBalanceNoticeQuietTime()
         com.bringyour.network.ui.connect.InsufficientBalanceMonitor(
             object : com.bringyour.network.ui.connect.InsufficientBalanceSession {
                 override fun disconnect() {
@@ -3596,8 +3602,9 @@ class MainApplication : Application(), Configuration.Provider {
                 override fun postNotice(
                     dataLimit: Boolean,
                     traffic: com.bringyour.network.ui.connect.RefusedTraffic,
+                    alerts: Boolean,
                 ) {
-                    postInsufficientBalanceNotice(dataLimit, traffic)
+                    postInsufficientBalanceNotice(dataLimit, traffic, alerts)
                 }
 
                 override fun cancelNotice() {
@@ -3606,7 +3613,14 @@ class MainApplication : Application(), Configuration.Provider {
                             .cancel(INSUFFICIENT_BALANCE_NOTIFICATION_ID)
                     }
                 }
-            }
+            },
+            object : com.bringyour.network.ui.connect.NoticeQuietTime {
+                override fun post(): Boolean = sdkQuietTime.post()
+
+                override fun remove() {
+                    sdkQuietTime.remove()
+                }
+            },
         )
     }
 
@@ -3627,12 +3641,14 @@ class MainApplication : Application(), Configuration.Provider {
     /**
      * Tells the user the account is out of balance or at a data limit, and what
      * the traffic is doing, with a disconnect action. Without notification permission the
-     * in-app alert still explains it.
+     * in-app alert still explains it. With [alerts] false it shows silently: a
+     * correction, or a notice back soon after the last one went away.
      */
     @android.annotation.SuppressLint("NotificationPermission")
     private fun postInsufficientBalanceNotice(
         dataLimit: Boolean,
         traffic: com.bringyour.network.ui.connect.RefusedTraffic,
+        alerts: Boolean,
     ) {
         runCatching {
             val notificationManager =
@@ -3679,6 +3695,8 @@ class MainApplication : Application(), Configuration.Provider {
                 .setAutoCancel(true)
                 // a correction goes into the notice in place, without alerting again
                 .setOnlyAlertOnce(true)
+                // even if the user raised the channel's importance
+                .setSilent(!alerts)
             if (!systemAlwaysOnVpn) {
                 builder.addAction(R.drawable.ic_close, getString(R.string.disconnect), disconnectIntent)
             }

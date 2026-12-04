@@ -425,8 +425,23 @@ internal fun upgradeShowsFreeRefresh(
  */
 internal interface InsufficientBalanceSession {
     fun disconnect()
-    fun postNotice(dataLimit: Boolean, traffic: RefusedTraffic)
+
+    /** Posts the notice, or replaces the one showing. With [alerts] false it shows without alerting. */
+    fun postNotice(dataLimit: Boolean, traffic: RefusedTraffic, alerts: Boolean)
     fun cancelNotice()
+}
+
+/**
+ * The sdk's quiet time for the notice (InsufficientBalanceNoticeQuietTime): a
+ * notice back within 10 minutes of the last one going away shows without
+ * alerting, and each day's new run out still alerts.
+ */
+internal interface NoticeQuietTime {
+    /** A notice goes up where none shows: true when it alerts. */
+    fun post(): Boolean
+
+    /** The notice that showed went away. */
+    fun remove()
 }
 
 /**
@@ -439,6 +454,10 @@ internal interface InsufficientBalanceSession {
  * or went away). It is removed when the episode ends or the user disconnects. A
  * disconnect does not re-arm it within the episode.
  *
+ * A notice that goes up where none shows alerts as the sdk's [quietTime] says:
+ * one back soon after the last one went away shows without alerting. A
+ * correction in place never alerts.
+ *
  * The plan and the balance poll only exist in the ui, so only [update] posts an
  * episode's notice. The ui runs while the app is in front; what the device says
  * reaches the notice at any time ([deviceChanged]). Not thread safe; feed it from
@@ -446,6 +465,7 @@ internal interface InsufficientBalanceSession {
  */
 internal class InsufficientBalanceMonitor(
     private val session: InsufficientBalanceSession,
+    private val quietTime: NoticeQuietTime,
 ) {
     private var noticePosted = false
     private var noticeShown = false
@@ -514,16 +534,19 @@ internal class InsufficientBalanceMonitor(
     }
 
     private fun postNotice(dataLimit: Boolean, traffic: RefusedTraffic) {
+        // only a notice that goes up asks: a correction never alerts
+        val alerts = !noticeShown && quietTime.post()
         noticePosted = true
         noticeShown = true
         noticeWithdrawn = false
         noticeSaid = dataLimit to traffic
-        session.postNotice(dataLimit, traffic)
+        session.postNotice(dataLimit, traffic, alerts)
     }
 
     private fun hideNotice() {
         if (noticeShown) {
             noticeShown = false
+            quietTime.remove()
             session.cancelNotice()
         }
     }

@@ -164,7 +164,14 @@ fun isUrnetworkUnreachable(
  * The window reports with the app closed too, and the prompt shows when the app
  * is next in front. So a prompt the window raised goes once the window says
  * something else: the app opened hours later does not say what was over long
- * before. Safe for concurrent use.
+ * before.
+ *
+ * Any prompt goes once URnetwork was reached, as on Windows and Apple
+ * (ConnectionRegion.h PromptEnd, CantReachPromptState.swift): a sign-in landed
+ * ([dismiss]), or the connection turned connected with its window's diagnosis
+ * not the platform being unreachable ([noteConnection]). A prompt a failed call
+ * raised stayed up over a working connection until it was closed by hand. Its
+ * region shortcut is part of it, and goes with it. Safe for concurrent use.
  */
 class CantReachPrompt(
     private val cantReachText: (String) -> Boolean = ::sdkIsCantReachError,
@@ -175,6 +182,9 @@ class CantReachPrompt(
 
     // the window's diagnosis that alone raised the prompt, null while none did
     private var raisedByStallReason: String? = null
+
+    // connected, with the window's diagnosis not the platform being unreachable
+    private var reached = false
 
     /**
      * Shows the prompt when `err` is a network-level failure. True when shown.
@@ -212,6 +222,25 @@ class CantReachPrompt(
         return shown
     }
 
+    /**
+     * A signed-in connect's connection and its window's diagnosis, as they are
+     * now. The prompt goes when the connection turns connected with the
+     * diagnosis not the platform being unreachable: URnetwork was reached.
+     */
+    fun noteConnection(connected: Boolean, stallReason: String) {
+        // the sdk is asked only when connected: no sdk object is loaded before
+        // first unlock, when the service reports no connection
+        val reachedNow = connected && !cantReachOnStall("", stallReason)
+        synchronized(this) {
+            val wasReached = reached
+            reached = reachedNow
+            if (reachedNow && !wasReached) {
+                dismiss()
+            }
+        }
+    }
+
+    /** The user closed it, or a sign-in landed. */
     fun dismiss() {
         synchronized(this) {
             raisedByStallReason = null

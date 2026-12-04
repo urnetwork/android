@@ -936,6 +936,9 @@ class SubscriptionBalanceViewModel @Inject constructor(
         pollingSession.start(maxDurationMs)
         if (processLifecycle.currentState.isAtLeast(Lifecycle.State.STARTED)) {
             resumePollingJob()
+        } else {
+            // the time limit counts only time in the foreground
+            pollingSession.pause()
         }
     }
 
