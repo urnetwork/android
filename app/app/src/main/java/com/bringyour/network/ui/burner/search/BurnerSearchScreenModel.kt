@@ -506,7 +506,7 @@ internal class BurnerSearchScreenModel<S : Any>(
         val rows = candidates.mapNotNull { row ->
             val landing = landings?.get(row.hit.repoId to row.id)?.landed
             val matchesScope = when (val searchedScope = search?.scope) {
-                is BurnerSearchScope.Inbox -> search?.namedGroup != null ||
+                is BurnerSearchScope.Inbox -> search.namedGroup != null ||
                     landing?.address.equals(searchedScope.address, ignoreCase = true)
                 is BurnerSearchScope.Category -> landing?.burnerLabel.equals(searchedScope.label, ignoreCase = true)
                 else -> true
