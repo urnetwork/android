@@ -8,6 +8,8 @@ import com.bringyour.network.sidecar.SidecarSdkAccess
 import com.bringyour.network.sidecar.executeOrDrop
 import com.bringyour.network.sidecar.sidecarAnswerOf
 import com.bringyour.network.ui.burner.BurnerFailure
+import com.bringyour.network.ui.burner.BurnerHears
+import com.bringyour.network.ui.burner.BurnerMailListener
 import com.bringyour.network.ui.burner.BurnerRead
 import com.bringyour.network.ui.burner.SdkBurnerMail
 import com.bringyour.network.ui.burner.burnerSchedule
@@ -37,7 +39,7 @@ internal class BurnerSearchViewModel @Inject constructor(
     private val search = Executors.newSingleThreadExecutor { Thread(it, "burner-search") }
 
     internal val model = BurnerSearchScreenModel<Sidecar>(
-        openController = { SdkBurnerSearchController(it, metadata, search) },
+        openController = { sidecar, bookChanged -> SdkBurnerSearchController(sidecar, metadata, search, bookChanged) },
         post = { block -> viewModelScope.launch { block() } },
         schedule = burnerSchedule(viewModelScope),
         nowMillis = System::currentTimeMillis,
@@ -62,8 +64,17 @@ private class SdkBurnerSearchController(
     private val sidecar: Sidecar,
     private val metadata: ExecutorService,
     private val searchWorker: ExecutorService,
+    bookChanged: () -> Unit,
 ) : BurnerSearchController {
-    private val mail = SdkBurnerMail(sidecar, metadata, listener = null)
+    private val mail = SdkBurnerMail(
+        sidecar,
+        metadata,
+        object : BurnerMailListener {
+            override fun onBookChanged() = bookChanged()
+            override fun onInboxChanged() = Unit
+        },
+        setOf(BurnerHears.BOOK),
+    )
     override val owner: String get() = mail.owner
 
     override fun book(answer: (BurnerRead<BurnerSearchBook>) -> Unit) =

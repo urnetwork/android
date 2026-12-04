@@ -143,7 +143,7 @@ class BurnerGroupScreenModelTest {
         fixture.model.remove(me, group.repoId)
         assertTrue(fixture.controller.changes.isEmpty())
         val read = fixture.controller.previews.removeFirst()
-        assertEquals(address, read.address)
+        assertEquals(group.target(), read.target)
         val preview = GroupPreview(BurnerCount(2, false), listOf(GroupPreviewMessage("message", "Guest", "Hello", true)))
         read.answer(BurnerRead.Ok(preview))
         fixture.posted()
@@ -404,7 +404,7 @@ class BurnerGroupScreenModelTest {
 
     private class Check(val localPart: String, val answer: (BurnerRead<BurnerAddressCheck>) -> Unit)
     private class Change(val action: GroupAction, val answer: (GroupResult) -> Unit)
-    private class Preview(val address: String, val answer: (BurnerRead<GroupPreview>) -> Unit)
+    private class Preview(val target: GroupTarget, val answer: (BurnerRead<GroupPreview>) -> Unit)
 
     private class Fake(
         override val owner: String,
@@ -433,7 +433,7 @@ class BurnerGroupScreenModelTest {
             answer: (BurnerRead<GroupDirectory>) -> Unit,
         ) = directories.addLast(answer)
 
-        override fun preview(address: String, answer: (BurnerRead<GroupPreview>) -> Unit) = previews.addLast(Preview(address, answer))
+        override fun preview(target: GroupTarget, answer: (BurnerRead<GroupPreview>) -> Unit) = previews.addLast(Preview(target, answer))
 
         override fun close() = Unit
     }

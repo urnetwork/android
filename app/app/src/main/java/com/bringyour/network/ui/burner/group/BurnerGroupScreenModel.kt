@@ -145,7 +145,7 @@ internal class BurnerGroupScreenModel<S : Any>(
             if (target == null) {
                 answer(BurnerRead.Ok(PreviewRead(null, null)))
             } else {
-                controller.preview(target.address) { read ->
+                controller.preview(target) { read ->
                     answer(BurnerRead.Ok(PreviewRead(target, (read as? BurnerRead.Ok)?.value)))
                 }
             }

@@ -23,7 +23,7 @@ sealed interface BurnerRoute {
 
     // B4 and B20, one inbox by its address
     @Serializable
-    data class Inbox(val address: String, val fromGroup: Boolean = false) : BurnerRoute
+    data class Inbox(val address: String, val fromGroup: Boolean = false, val groupRepoId: String = "") : BurnerRoute
 
     // B12, a message by its id
     @Serializable
@@ -31,7 +31,7 @@ sealed interface BurnerRoute {
 
     // B5, of one inbox by its address, or of everything with ""
     @Serializable
-    data class Search(val address: String = "", val category: String = "") : BurnerRoute
+    data class Search(val address: String = "", val category: String = "", val groupRepoId: String = "") : BurnerRoute
 
     // B6, a category by its label
     @Serializable

@@ -6,6 +6,7 @@ import com.bringyour.network.ui.TopLevelScaffoldRoutes
 import com.bringyour.network.ui.shell.TabSelection
 import com.bringyour.network.ui.shell.tabForDestination
 import com.bringyour.network.ui.shell.tabSelection
+import kotlinx.serialization.json.Json
 import kotlinx.serialization.serializer
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
@@ -77,6 +78,18 @@ class BurnerRoutesTest {
         assertEquals("", BurnerRoute.Search().address)
         assertEquals("", BurnerRoute.Search().category)
         assertEquals("", BurnerRoute.Compose().from)
+    }
+
+    @Test
+    fun groupInboxAndSearchKeepTheirRepoThroughSavedNavigation() {
+        val inbox = BurnerRoute.Inbox("family@net.example", fromGroup = true, groupRepoId = "family-repo")
+        val search = BurnerRoute.Search(address = inbox.address, groupRepoId = inbox.groupRepoId)
+        val savedInbox = Json.encodeToString(BurnerRoute.Inbox.serializer(), inbox)
+        val savedSearch = Json.encodeToString(BurnerRoute.Search.serializer(), search)
+        assertEquals(inbox, Json.decodeFromString<BurnerRoute.Inbox>(savedInbox))
+        assertEquals(search, Json.decodeFromString<BurnerRoute.Search>(savedSearch))
+        val personal = Json.decodeFromString<BurnerRoute.Inbox>("""{"address":"sam@net.example"}""")
+        assertEquals(BurnerRoute.Inbox("sam@net.example"), personal)
     }
 
     @Test

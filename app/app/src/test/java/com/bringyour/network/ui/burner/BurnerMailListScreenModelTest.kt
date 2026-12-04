@@ -111,7 +111,8 @@ class BurnerMailListScreenModelTest {
             BurnerAddress("sam@net.example", BurnerAddressKind.ID, known = true, mine = true),
         ),
         groups = listOf(
-            BurnerGroup("family@net.example", "family", known = true, manages = true, members = listOf(BurnerMember("01", me = true, listOf()))),
+            BurnerGroup("family@net.example", "family", known = true, manages = true,
+                members = listOf(BurnerMember("01", me = true, listOf())), repoId = "family-repo"),
         ),
         categories = listOf(), people = listOf(BurnerPerson("01", "owner", me = true)), unavailable = mapOf(),
     )
@@ -160,6 +161,70 @@ class BurnerMailListScreenModelTest {
     private fun ids(model: BurnerMailListScreenModel<*>) = list(model).rows.map { it.id.toInt() }
 
     private fun more(model: BurnerMailListScreenModel<*>) = list(model).more
+
+    @Test
+    fun groupInboxPagesFollowTheNativeCursorAndKeepOnlyThePinnedRepo() {
+        val group = book.groups.single()
+        val model = shown(BurnerMailPlace.Inbox(group.address, fromGroup = true, groupRepoId = group.repoId))
+        assertTrue(controller.lists.isEmpty())
+        assertTrue(controller.unreads.isEmpty())
+        controller.books.removeFirst()(BurnerRead.Ok(book))
+        runPosted()
+
+        val mixed = listOf(
+            mail("1", group.address).copy(repoId = "former-repo"),
+            mail("2", group.address).copy(repoId = group.repoId),
+            mail("3", group.address),
+        )
+        assertEquals(group.address, answerList(BurnerMailPage(mixed, "c3", false)).address)
+        assertEquals(listOf(2), ids(model))
+        assertTrue(list(model).unreadable)
+        assertNull(model.ui.title.unread)
+
+        model.loadMore()
+        assertEquals("c3", answerList(BurnerMailPage(listOf(mail("4", group.address).copy(repoId = "former-repo")), "c4", false)).cursor)
+        assertEquals(listOf(2), ids(model))
+        assertEquals(BurnerMore.Ready, more(model))
+        model.loadMore()
+        val older = listOf(mail("5", group.address).copy(repoId = group.repoId), mail("6").copy(repoId = group.repoId))
+        assertEquals("c4", answerList(BurnerMailPage(older, "", false)).cursor)
+        assertEquals(listOf(2, 5), ids(model))
+        assertEquals(BurnerMore.End, more(model))
+    }
+
+    @Test
+    fun replacingTheGroupDropsItsInboxAndIgnoresAnOlderPageAlreadyOnItsWay() {
+        val group = book.groups.single()
+        val model = shown(BurnerMailPlace.Inbox(group.address, fromGroup = true, groupRepoId = group.repoId))
+        controller.books.removeFirst()(BurnerRead.Ok(book))
+        runPosted()
+        answerList(BurnerMailPage(listOf(mail("1", group.address).copy(repoId = group.repoId)), "c1", false))
+        model.loadMore()
+        val pending = controller.lists.removeFirst().second
+
+        controller.listener.onBookChanged()
+        runPosted()
+        controller.books.removeFirst()(BurnerRead.Ok(book.copy(groups = listOf(group.copy(repoId = "replacement")))))
+        runPosted()
+        assertEquals(BurnerMailBody.GroupUnavailable, model.ui.body)
+        assertNull(model.mail("1"))
+        pending(BurnerRead.Ok(BurnerMailPage(listOf(mail("2", group.address).copy(repoId = group.repoId)), "", false)))
+        runPosted()
+        assertEquals(BurnerMailBody.GroupUnavailable, model.ui.body)
+        assertNull(model.mail("2"))
+        model.loadMore()
+        assertTrue(controller.lists.isEmpty())
+    }
+
+    @Test
+    fun aGroupInboxWithoutARepoDoesNotFallBackToAnAddressOnlyRead() {
+        val model = shown(BurnerMailPlace.Inbox(book.groups.single().address, fromGroup = true))
+        controller.books.removeFirst()(BurnerRead.Ok(book))
+        runPosted()
+        assertEquals(BurnerMailBody.GroupUnavailable, model.ui.body)
+        assertTrue(controller.lists.isEmpty())
+        assertNull(model.ui.title.unread)
+    }
 
     // ---- when it reads, and what
 

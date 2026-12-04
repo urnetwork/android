@@ -13,19 +13,14 @@ import com.bringyour.network.ui.burner.BurnerAddressCheck
 import com.bringyour.network.ui.burner.BurnerBook
 import com.bringyour.network.ui.burner.BurnerBookPart
 import com.bringyour.network.ui.burner.BurnerFailure
-import com.bringyour.network.ui.burner.BurnerFolder
 import com.bringyour.network.ui.burner.BurnerHears
 import com.bringyour.network.ui.burner.BurnerJson
-import com.bringyour.network.ui.burner.BurnerListRequest
 import com.bringyour.network.ui.burner.BurnerMailJson
 import com.bringyour.network.ui.burner.BurnerMailListener
 import com.bringyour.network.ui.burner.BurnerMailSettings
 import com.bringyour.network.ui.burner.BurnerRead
 import com.bringyour.network.ui.burner.SdkBurnerMail
-import com.bringyour.network.ui.burner.burnerCount
-import com.bringyour.network.ui.burner.burnerLine
 import com.bringyour.network.ui.burner.burnerSchedule
-import com.bringyour.network.ui.burner.burnerSender
 import com.bringyour.sdk.Api
 import com.bringyour.sdk.Sidecar
 import com.bringyour.sdk.SidecarTeam
@@ -34,7 +29,6 @@ import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.launch
 import java.util.concurrent.ExecutorService
 import java.util.concurrent.Executors
-import java.util.Locale
 import javax.inject.Inject
 
 @HiltViewModel
@@ -140,20 +134,12 @@ private class SdkGroupController(
         }
     }
 
-    override fun preview(address: String, answer: (BurnerRead<GroupPreview>) -> Unit) =
+    override fun preview(target: GroupTarget, answer: (BurnerRead<GroupPreview>) -> Unit) =
         inbox.read(answer) { mail ->
             val controller = mail.inbox()
-            val request = BurnerListRequest(BurnerFolder.INBOX, address, "", settings.previewLimit)
-            val page = BurnerMailJson.page(controller.list(BurnerMailJson.listRequest(request)))
-            if (page is BurnerRead.Failed) return@read page
-            val unread = runCatching { BurnerJson.unread(controller.state()) as? BurnerRead.Ok }.getOrNull()?.value
-            val count = unread?.let {
-                burnerCount(it.addresses[address.lowercase(Locale.ROOT)] ?: 0, it.complete, settings.home)
+            readGroupPreview(target, settings, mailSettings) { request ->
+                BurnerMailJson.page(controller.list(BurnerMailJson.listRequest(request)))
             }
-            val recent = (page as BurnerRead.Ok).value.mail.filter { it.address.equals(address, ignoreCase = true) }.map {
-                GroupPreviewMessage(it.id, burnerSender(it.from, mailSettings).shown, burnerLine(it.subject), !it.seen)
-            }
-            BurnerRead.Ok(GroupPreview(count, recent))
         }
 
     override fun change(action: GroupAction, answer: (GroupResult) -> Unit) {

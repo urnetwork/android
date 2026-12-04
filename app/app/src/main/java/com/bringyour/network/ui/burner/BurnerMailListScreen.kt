@@ -196,6 +196,10 @@ internal fun BurnerMailListContent(
                         Text(stringResource(id = R.string.try_again))
                     }
                 }
+                BurnerMailBody.GroupUnavailable -> BurnerCentered {
+                    BurnerCenteredLine(stringResource(id = R.string.burner_group_unavailable))
+                    TextButton(onClick = actions::retry) { Text(stringResource(id = R.string.retry)) }
+                }
                 is BurnerMailBody.MailOff -> BurnerMailOff(message = body.message)
                 is BurnerMailBody.Failed -> {
                     BurnerMailPicker(ui = ui, actions = actions)
@@ -405,7 +409,7 @@ private fun BurnerMailRows(
                 onClick = {
                     open(when (place) {
                         BurnerMailPlace.AllInboxes -> BurnerRoute.Search()
-                        is BurnerMailPlace.Inbox -> BurnerRoute.Search(address = place.address)
+                        is BurnerMailPlace.Inbox -> BurnerRoute.Search(address = place.address, groupRepoId = place.groupRepoId)
                         is BurnerMailPlace.Category -> BurnerRoute.Search(category = place.label)
                     })
                 },

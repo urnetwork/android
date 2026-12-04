@@ -78,11 +78,13 @@ class BurnerMailJsonTest {
                 verdict = BurnerVerdict.NONE,
                 label = BurnerLabel.VALIDATED,
                 code = "482913",
+                repoId = "0b000000-0000-0000-0000-000000000000",
             ),
             mail(one),
         )
         val group = mail(member)
         assertEquals("family@net.example", group.address)
+        assertEquals("0b000000-0000-0000-0000-000000000000", group.repoId)
         assertEquals("I'll do the pies.", group.snippet)
         assertEquals(3, group.attachmentCount)
         assertEquals(listOf(true, true, true), listOf(group.seen, group.flagged, group.archived))
@@ -91,6 +93,18 @@ class BurnerMailJsonTest {
         val category = mail(burner)
         assertEquals("otter-4821", category.burnerLabel)
         assertEquals(BurnerLabel.OPPORTUNISTIC, category.label)
+    }
+
+    @Test
+    fun aGroupPageKeepsItsCursorAndDoesNotGuessAMissingRepo() {
+        val repo = "0b000000-0000-0000-0000-000000000000"
+        val previous = member.replace(repo, "1b000000-0000-0000-0000-000000000000")
+        val unknown = member.replace(""""repo_id":"$repo",""", "")
+        val read = value(BurnerMailJson.page(page(one, previous, unknown, member, end = ""","next_cursor":"older","unreadable":0}""")))
+        val scoped = read.forGroup("FAMILY@net.example", repo)
+        assertEquals(listOf(mail(member)), scoped.mail)
+        assertEquals("older", scoped.nextCursor)
+        assertTrue(scoped.unreadable)
     }
 
     @Test

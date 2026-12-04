@@ -26,7 +26,14 @@ internal sealed interface BurnerMailPlace {
     data object AllInboxes : BurnerMailPlace
 
     // B4 and B20: one inbox, with its folders
-    data class Inbox(val address: String, val fromGroup: Boolean = false) : BurnerMailPlace
+    data class Inbox(val address: String, val fromGroup: Boolean = false, val groupRepoId: String = "") : BurnerMailPlace {
+        val groupScoped: Boolean get() = fromGroup || groupRepoId.isNotEmpty()
+
+        fun matchesGroup(book: BurnerBook): Boolean = groupRepoId.isNotBlank() &&
+            BurnerBookPart.GROUPS !in book.unavailable && book.groups.any {
+                it.address.equals(address, ignoreCase = true) && it.repoId.equals(groupRepoId, ignoreCase = true)
+            }
+    }
 
     // B14: every address under the category's burner label
     data class Category(val label: String) : BurnerMailPlace
@@ -82,6 +89,8 @@ internal sealed interface BurnerMailBody {
     // this device's mail did not start; the sdk gives no reason
     data object NotReady : BurnerMailBody
 
+    data object GroupUnavailable : BurnerMailBody
+
     // the list could not be read; the sdk's message
     data class Failed(val message: String) : BurnerMailBody
 
@@ -100,7 +109,7 @@ internal data class BurnerMailList(
     val rows: List<BurnerMailRow> get() = sections.flatMap { it.rows }
 
     // nothing here, and nothing more to look for
-    val empty: Boolean get() = sections.isEmpty() && more == BurnerMore.End
+    val empty: Boolean get() = sections.isEmpty() && more == BurnerMore.End && !unreadable
 }
 
 /** The mail of one day, or of one stretch of days. */
@@ -182,6 +191,12 @@ internal fun burnerMailBody(facts: BurnerMailFacts, settings: BurnerMailSettings
     if (!sidecarSurfaceShows(facts.host)) {
         return words
     }
+    val inbox = facts.place as? BurnerMailPlace.Inbox
+    if (inbox?.groupScoped == true &&
+        (inbox.groupRepoId.isBlank() || facts.book?.let { !inbox.matchesGroup(it) } == true)
+    ) {
+        return BurnerMailBody.GroupUnavailable
+    }
     val mail = facts.mail
         ?: return when {
             !facts.open && facts.host != SidecarHostState.Online -> words
@@ -228,6 +243,7 @@ internal fun burnerMailTitle(facts: BurnerMailFacts, settings: BurnerMailSetting
     val count = when {
         // the counts are the Inbox folder's
         facts.folder != BurnerFolder.INBOX -> null
+        (facts.place as? BurnerMailPlace.Inbox)?.groupScoped == true -> null
         address.isNotEmpty() -> burnerAddressCount(address, facts.unread, settings.home)
         else -> unread?.let { burnerCount(it.inboxes, it.complete, settings.home) }
     }

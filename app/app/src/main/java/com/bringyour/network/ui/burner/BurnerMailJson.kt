@@ -111,6 +111,7 @@ internal object BurnerMailJson {
                 else -> BurnerLabel.UNKNOWN
             },
             code = json.code,
+            repoId = json.repoId.orEmpty(),
         )
     }
 
@@ -136,6 +137,7 @@ private class ReadJson(
 @Serializable
 private class MailJson(
     val id: String = "",
+    @SerialName("repo_id") val repoId: String? = null,
     val address: String = "",
     @SerialName("burner_label") val burnerLabel: String = "",
     @SerialName("time_millis") val timeMillis: Long = 0,

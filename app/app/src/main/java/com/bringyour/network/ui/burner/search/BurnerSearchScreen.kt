@@ -88,10 +88,11 @@ internal fun BurnerSearchScreen(
     onCancel: () -> Unit,
     open: (BurnerRoute) -> Unit,
     category: String = "",
+    groupRepoId: String = "",
 ) {
     val model = viewModel.model
-    LifecycleStartEffect(viewModel, address, category) {
-        model.show(address, category)
+    LifecycleStartEffect(viewModel, address, category to groupRepoId) {
+        model.show(address, category, groupRepoId)
         onStopOrDispose { model.hide() }
     }
     BurnerSearchContent(
@@ -188,6 +189,11 @@ private fun BurnerSearchContent(
                         )
                     }
                 }
+                if (ui.groupUnavailable) {
+                    item("group-unavailable") {
+                        BurnerNoteLine(stringResource(R.string.burner_group_unavailable), color = TextMuted)
+                    }
+                }
                 if (ui.offlineIndexer != null && ui.text.isNotBlank()) {
                     item("indexer") {
                         val name = burnerLine(ui.offlineIndexer)
@@ -226,7 +232,7 @@ private fun BurnerSearchContent(
                 items(unmatchedBy, key = { "unmatched:$it" }) { name ->
                     BurnerNoteLine(stringResource(R.string.burner_search_unmatched_by, burnerLine(name)), color = TextMuted)
                 }
-                if (ui.scopeLimited) {
+                if (ui.scopeLimited && !ui.groupUnavailable) {
                     item("limit") { BurnerNoteLine(stringResource(R.string.burner_search_scope_limited), color = TextMuted) }
                 }
                 if (ui.done && matches.isEmpty() && ui.categories.isEmpty() && ui.progress.code == BurnerSearchCode.NONE &&

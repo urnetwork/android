@@ -339,12 +339,60 @@ class BurnerSearchScreenModelTest {
         assertEquals(BurnerSearchScope.Category("otter-4821"), fixture.model.ui.scope)
     }
 
+    @Test
+    fun aPinnedGroupSearchOmitsHitsFromAnotherRepoAtTheSameAddress() {
+        val fixture = Fixture()
+        fixture.ready(
+            address = GROUP_ADDRESS,
+            groupRepoId = GROUP_REPO,
+            landings = listOf(
+                BurnerLanding(id(1), GROUP_REPO, BurnerLanded(GROUP_ADDRESS, ""), group = true, timeMillis = NOW),
+                BurnerLanding(id(2), "former", BurnerLanded(GROUP_ADDRESS, ""), group = true, timeMillis = NOW),
+            ),
+        )
+        val asked = fixture.enter()
+        assertEquals(listOf(GROUP_REPO), asked.query.repoIds)
+        asked.deliver(hit(1, GROUP_REPO), hit(2, "former"))
+        assertEquals(listOf(id(1)), fixture.model.ui.rows.map { it.id })
+    }
+
+    @Test
+    fun aGroupSearchDoesNotFollowAReplacementAtTheSameAddress() {
+        val replacement = "replacement"
+        val updated = book.copy(
+            book = book.book.copy(groups = book.book.groups.map { it.copy(repoId = replacement) }),
+            groupRepos = mapOf(GROUP_ADDRESS to replacement),
+        )
+        val alreadyChanged = Fixture()
+        alreadyChanged.open(GROUP_ADDRESS, groupRepoId = GROUP_REPO)
+        alreadyChanged.controller.answerBookAndLandings(snapshot = updated)
+        alreadyChanged.model.setText("invoice")
+        alreadyChanged.runTyping()
+        assertTrue(alreadyChanged.controller.searches.isEmpty())
+        assertTrue(alreadyChanged.model.ui.groupUnavailable)
+
+        val fixture = Fixture()
+        fixture.ready(GROUP_ADDRESS, groupRepoId = GROUP_REPO)
+        val old = fixture.enter()
+        old.deliver(hit(1, GROUP_REPO))
+        assertEquals(listOf(id(1)), fixture.model.ui.rows.map { it.id })
+
+        fixture.controller.bookChanged()
+        assertTrue(old.cancelled)
+        assertTrue(fixture.model.ui.rows.isEmpty())
+        fixture.controller.answerBookAndLandings(snapshot = updated)
+        old.deliver(hit(2, GROUP_REPO), hit(3, replacement))
+        assertEquals(1, fixture.controller.searches.size)
+        assertTrue(fixture.model.ui.groupUnavailable)
+        assertTrue(fixture.model.ui.rows.isEmpty())
+    }
+
     private class Fixture(resultMaxCount: Int = 500) {
         val controller = FakeController()
         private val settings = BurnerSearchSettings.default().copy(pageCount = 2, resultMaxCount = resultMaxCount)
         private val timers = mutableListOf<Timer>()
         val model = BurnerSearchScreenModel<FakeController>(
-            openController = { it },
+            openController = { opened, bookChanged -> opened.also { it.bookChanged = bookChanged } },
             post = { it() },
             schedule = { delay, block ->
                 val timer = Timer(delay, block)
@@ -355,14 +403,14 @@ class BurnerSearchScreenModelTest {
             settings = settings,
         )
 
-        fun open(address: String = "") {
-            model.show(address)
+        fun open(address: String = "", groupRepoId: String = "") {
+            model.show(address, groupRepoId = groupRepoId)
             model.setHost(SidecarHostState.Online)
             model.setSidecar(controller)
         }
 
-        fun ready(address: String = "", landings: List<BurnerLanding> = recentLandings) {
-            open(address)
+        fun ready(address: String = "", landings: List<BurnerLanding> = recentLandings, groupRepoId: String = "") {
+            open(address, groupRepoId)
             controller.answerBookAndLandings(landings)
         }
 
@@ -398,6 +446,7 @@ class BurnerSearchScreenModelTest {
 
     private class FakeController : BurnerSearchController {
         override val owner = "owner"
+        lateinit var bookChanged: () -> Unit
         val bookRequests = ArrayDeque<(BurnerRead<BurnerSearchBook>) -> Unit>()
         val landingRequests = ArrayDeque<LandingRequest>()
         val searches = mutableListOf<Asked>()
@@ -422,8 +471,12 @@ class BurnerSearchScreenModelTest {
 
         override fun close() = Unit
 
-        fun answerBookAndLandings(landings: List<BurnerLanding> = recentLandings, unreadable: Boolean = false) {
-            bookRequests.removeFirst()(BurnerRead.Ok(book))
+        fun answerBookAndLandings(
+            landings: List<BurnerLanding> = recentLandings,
+            unreadable: Boolean = false,
+            snapshot: BurnerSearchBook = book,
+        ) {
+            bookRequests.removeFirst()(BurnerRead.Ok(snapshot))
             val request = landingRequests.removeFirst()
             assertEquals("", request.cursor)
             request.answer(BurnerRead.Ok(BurnerLandingPage(landings, nextCursor = "", unreadable = unreadable)))

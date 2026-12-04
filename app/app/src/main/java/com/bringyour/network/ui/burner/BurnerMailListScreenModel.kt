@@ -61,7 +61,7 @@ internal class BurnerMailListScreenModel<S : Any>(
                     override fun onBookChanged() = turn { bookReads.read() }
 
                     override fun onInboxChanged() = turn {
-                        unreadReads.read()
+                        readUnread()
                         readNewest()
                     }
                 },
@@ -206,9 +206,20 @@ internal class BurnerMailListScreenModel<S : Any>(
 
     private fun refresh() {
         bookReads.read()
-        unreadReads.read()
+        readUnread()
         readNewest()
     }
+
+    private fun groupPlace(): BurnerMailPlace.Inbox? = (place as? BurnerMailPlace.Inbox)?.takeIf { it.groupScoped }
+
+    private fun canReadPlace(): Boolean = groupPlace()?.let { group -> book?.let(group::matchesGroup) == true } ?: true
+
+    private fun readUnread() {
+        if (groupPlace() == null) unreadReads.read()
+    }
+
+    private fun scoped(page: BurnerMailPage): BurnerMailPage =
+        groupPlace()?.let { page.forGroup(it.address, it.groupRepoId) } ?: page
 
     // another list: nothing of the one before shows in it
     private fun startOver() {
@@ -250,7 +261,7 @@ internal class BurnerMailListScreenModel<S : Any>(
 
     // the newest mail of the list, as far as the list goes up to a bound
     private fun readNewest() {
-        if (!placed || session.controller == null || !session.visible) {
+        if (!placed || session.controller == null || !session.visible || !canReadPlace()) {
             return
         }
         if (readingNewest) {
@@ -283,7 +294,7 @@ internal class BurnerMailListScreenModel<S : Any>(
             is BurnerRead.Ok -> {
                 session.mailFound()
                 failure = null
-                val page = answer.value
+                val page = scoped(answer.value)
                 val read = burnerReread(held.orEmpty(), nextCursor, page)
                 val whole = read.nextCursor == page.nextCursor
                 unreadable = page.unreadable || (unreadable && !whole)
@@ -307,6 +318,7 @@ internal class BurnerMailListScreenModel<S : Any>(
     private fun readMore() {
         val before = more
         val cursor = nextCursor
+        if (!canReadPlace() || cursor.isEmpty()) return
         val asked = list
         more = BurnerMore.Loading
         val started = session.call<BurnerRead<BurnerMailPage>>(
@@ -326,7 +338,7 @@ internal class BurnerMailListScreenModel<S : Any>(
     private fun onMore(answer: BurnerRead<BurnerMailPage>) {
         when (answer) {
             is BurnerRead.Ok -> {
-                val page = answer.value
+                val page = scoped(answer.value)
                 val before = held.orEmpty()
                 held = (before + page.mail).distinctBy { it.id }
                 unreadable = unreadable || page.unreadable
@@ -347,6 +359,24 @@ internal class BurnerMailListScreenModel<S : Any>(
     }
 
     private fun onBook(answer: BurnerRead<BurnerBook>) {
+        if (groupPlace() != null) {
+            val previouslyAllowed = canReadPlace()
+            book = (answer as? BurnerRead.Ok)?.value
+            when {
+                !canReadPlace() -> {
+                    dropList()
+                    if (answer is BurnerRead.Failed) {
+                        failure = answer.failure
+                        session.waitForMail(answer.failure)
+                    }
+                }
+                !previouslyAllowed -> {
+                    failure = null
+                    readNewest()
+                }
+            }
+            return
+        }
         if (answer !is BurnerRead.Ok) {
             return
         }
@@ -367,7 +397,7 @@ internal class BurnerMailListScreenModel<S : Any>(
         } else {
             readNewest()
         }
-        unreadReads.read()
+        readUnread()
         render()
     }
 

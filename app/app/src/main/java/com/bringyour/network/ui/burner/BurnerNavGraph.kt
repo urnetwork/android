@@ -48,7 +48,7 @@ internal fun NavGraphBuilder.burnerScreens(
     burnerScreen<BurnerRoute.AllInboxes> { BurnerMailListPlace(navController, BurnerMailPlace.AllInboxes) }
     burnerScreen<BurnerRoute.Inbox> { entry ->
         val route = entry.toRoute<BurnerRoute.Inbox>()
-        BurnerMailListPlace(navController, BurnerMailPlace.Inbox(route.address, route.fromGroup))
+        BurnerMailListPlace(navController, BurnerMailPlace.Inbox(route.address, route.fromGroup, route.groupRepoId))
     }
     burnerScreen<BurnerRoute.CategoryInbox> { entry ->
         BurnerMailListPlace(navController, BurnerMailPlace.Category(entry.toRoute<BurnerRoute.CategoryInbox>().label))
@@ -61,6 +61,7 @@ internal fun NavGraphBuilder.burnerScreens(
         BurnerSearchScreen(
             address = place.address,
             category = place.category,
+            groupRepoId = place.groupRepoId,
             viewModel = hiltViewModel(),
             onCancel = { navController.popBackStack<BurnerRoute.Search>(inclusive = true) },
             open = { route -> navController.navigate(route) { launchSingleTop = true } },

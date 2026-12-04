@@ -127,7 +127,7 @@ class BurnerMailWiringTest {
         for (way in listOf(
             "onClick = { open(BurnerRoute.Message(row.id)) }",
             "BurnerMailPlace.AllInboxes -> BurnerRoute.Search()",
-            "is BurnerMailPlace.Inbox -> BurnerRoute.Search(address = place.address)",
+            "is BurnerMailPlace.Inbox -> BurnerRoute.Search(address = place.address, groupRepoId = place.groupRepoId)",
             "is BurnerMailPlace.Category -> BurnerRoute.Search(category = place.label)",
             "open(BurnerRoute.Compose(from = (ui.place as? BurnerMailPlace.Inbox)?.address.orEmpty()))",
             "openTrash = { actions.setFolder(BurnerFolder.TRASH) }",
@@ -145,10 +145,13 @@ class BurnerMailWiringTest {
             assertTrue(way, message.contains(way))
         }
         val graph = source("ui/burner/BurnerNavGraph.kt")
+        assertTrue(graph.contains("BurnerMailPlace.Inbox(route.address, route.fromGroup, route.groupRepoId)"))
+        assertTrue(graph.contains("groupRepoId = place.groupRepoId,"))
         assertTrue(graph.contains("onBack = { navController.popBackStack<BurnerRoute.Message>(inclusive = true) }"))
         assertTrue(graph.contains("show = { next -> navController.openFromBurnerList(BurnerRoute.Message(next)) }"))
         // a message takes the place of the one that is open
         val panes = source("ui/burner/BurnerPanes.kt")
+        assertTrue(panes.contains("BurnerMailPlace.Inbox(it.address, it.fromGroup, it.groupRepoId)"))
         val open = between(panes, "internal fun NavController.openFromBurnerList(", "\n}\n")
         assertTrue(open.contains("popUpTo<BurnerRoute.Message> { inclusive = true }"))
         assertTrue(graph.contains("onBack = { navController.closeBurnerList(place) }"))

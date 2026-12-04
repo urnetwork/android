@@ -53,6 +53,15 @@ internal data class BurnerMailPage(
     val unreadable: Boolean,
 )
 
+/** Filters a native address page without changing its traversal cursor. */
+internal fun BurnerMailPage.forGroup(address: String, repoId: String): BurnerMailPage {
+    val landedHere = mail.filter { it.address.equals(address, ignoreCase = true) }
+    return copy(
+        mail = landedHere.filter { repoId.isNotBlank() && it.repoId.equals(repoId, ignoreCase = true) },
+        unreadable = unreadable || landedHere.any { it.repoId.isBlank() },
+    )
+}
+
 /** What the receiver says of how a message came (§15.5). */
 internal enum class BurnerLabel {
     VALIDATED,
@@ -122,6 +131,8 @@ internal data class BurnerMail(
     val label: BurnerLabel,
     // a sign-in code the receiver found in it, "" for none
     val code: String,
+    // the repo that holds this row, "" where it was not given
+    val repoId: String = "",
 ) {
     override fun toString(): String = "BurnerMail"
 }

@@ -4,10 +4,20 @@ import com.bringyour.network.sidecar.SidecarAnswer
 import com.bringyour.network.ui.burner.BurnerAddressCheck
 import com.bringyour.network.ui.burner.BurnerBook
 import com.bringyour.network.ui.burner.BurnerCount
+import com.bringyour.network.ui.burner.BurnerFailure
+import com.bringyour.network.ui.burner.BurnerFolder
 import com.bringyour.network.ui.burner.BurnerGroup
 import com.bringyour.network.ui.burner.BurnerHomeSettings
+import com.bringyour.network.ui.burner.BurnerListRequest
+import com.bringyour.network.ui.burner.BurnerMail
+import com.bringyour.network.ui.burner.BurnerMailPage
+import com.bringyour.network.ui.burner.BurnerMailSettings
 import com.bringyour.network.ui.burner.BurnerRead
 import com.bringyour.network.ui.burner.BurnerSource
+import com.bringyour.network.ui.burner.burnerCount
+import com.bringyour.network.ui.burner.burnerLine
+import com.bringyour.network.ui.burner.burnerSender
+import com.bringyour.network.ui.burner.forGroup
 
 internal interface BurnerGroupController : BurnerSource {
     val teamSignInCurrent: Boolean
@@ -15,7 +25,7 @@ internal interface BurnerGroupController : BurnerSource {
     fun book(answer: (BurnerRead<BurnerBook>) -> Unit)
     fun check(localPart: String, answer: (BurnerRead<BurnerAddressCheck>) -> Unit)
     fun directory(expectedMemberId: String, memberIds: Set<String>, answer: (BurnerRead<GroupDirectory>) -> Unit)
-    fun preview(address: String, answer: (BurnerRead<GroupPreview>) -> Unit)
+    fun preview(target: GroupTarget, answer: (BurnerRead<GroupPreview>) -> Unit)
     fun change(action: GroupAction, answer: (GroupResult) -> Unit)
 }
 
@@ -23,9 +33,10 @@ internal data class GroupSettings(
     val home: BurnerHomeSettings,
     val teamPageLimit: Int,
     val previewLimit: Int,
+    val previewPageLimit: Int,
 ) {
     companion object {
-        fun default() = GroupSettings(BurnerHomeSettings.default(), teamPageLimit = 4, previewLimit = 3)
+        fun default() = GroupSettings(BurnerHomeSettings.default(), teamPageLimit = 4, previewLimit = 3, previewPageLimit = 4)
     }
 }
 
@@ -108,4 +119,40 @@ internal data class GroupPreview(val unread: BurnerCount?, val latest: List<Grou
 
 internal data class GroupPreviewMessage(val id: String, val sender: String, val subject: String, val unread: Boolean) {
     override fun toString(): String = "GroupPreviewMessage"
+}
+
+/** Collects the latest verified rows, and counts unread mail only if the scoped list is complete. */
+internal fun readGroupPreview(
+    target: GroupTarget,
+    settings: GroupSettings,
+    mailSettings: BurnerMailSettings,
+    readPage: (BurnerListRequest) -> BurnerRead<BurnerMailPage>,
+): BurnerRead<GroupPreview> {
+    if (target.repoId.isBlank()) return BurnerRead.Failed(BurnerFailure(BurnerFailure.CODE_UNAVAILABLE, ""))
+    val recent = linkedMapOf<String, BurnerMail>()
+    var cursor = ""
+    var complete = false
+    var unreadable = false
+    for (pageIndex in 0 until settings.previewPageLimit) {
+        val request = BurnerListRequest(BurnerFolder.INBOX, target.address, cursor, settings.previewLimit)
+        val page = when (val read = readPage(request)) {
+            is BurnerRead.Ok -> read.value.forGroup(target.address, target.repoId)
+            is BurnerRead.Failed -> if (recent.isEmpty()) return read else break
+        }
+        page.mail.forEach { recent.putIfAbsent(it.id, it) }
+        unreadable = unreadable || page.unreadable
+        val next = page.nextCursor
+        complete = next.isEmpty()
+        if (complete || next == cursor || recent.size >= settings.previewLimit) break
+        cursor = next
+    }
+    val unread = if (complete && !unreadable) {
+        burnerCount(recent.values.count { !it.seen }, complete = true, settings = settings.home)
+    } else {
+        null
+    }
+    val latest = recent.values.take(settings.previewLimit).map {
+        GroupPreviewMessage(it.id, burnerSender(it.from, mailSettings).shown, burnerLine(it.subject), !it.seen)
+    }
+    return BurnerRead.Ok(GroupPreview(unread, latest))
 }

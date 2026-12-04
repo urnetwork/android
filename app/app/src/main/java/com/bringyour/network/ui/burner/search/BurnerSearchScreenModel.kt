@@ -17,7 +17,7 @@ import java.util.concurrent.TimeUnit
 
 internal sealed interface BurnerSearchScope {
     data object All : BurnerSearchScope
-    data class Inbox(val address: String) : BurnerSearchScope
+    data class Inbox(val address: String, val groupRepoId: String = "") : BurnerSearchScope
     data class Category(val label: String) : BurnerSearchScope
 }
 
@@ -49,6 +49,7 @@ internal data class BurnerSearchUi(
     val canSearchOlder: Boolean = false,
     val older: Boolean = false,
     val scopeLimited: Boolean = false,
+    val groupUnavailable: Boolean = false,
     val sourcesUnavailable: Boolean = false,
     val offlineIndexer: String? = null,
     val progress: BurnerSearchProgress = BurnerSearchProgress(),
@@ -62,14 +63,14 @@ internal data class BurnerSearchUi(
 
 /** B5, with ephemeral input and a single active page stream. Main-thread confined. */
 internal class BurnerSearchScreenModel<S : Any>(
-    openController: (S) -> BurnerSearchController,
+    openController: (sidecar: S, bookChanged: () -> Unit) -> BurnerSearchController,
     private val post: (() -> Unit) -> Unit,
     private val schedule: BurnerSchedule,
     private val nowMillis: () -> Long,
     val settings: BurnerSearchSettings,
 ) : BurnerSessionScreen {
     private val session = BurnerSession<S, BurnerSearchController>(
-        openController = { sidecar, _ -> openController(sidecar) },
+        openController = { sidecar, turn -> openController(sidecar) { turn { onBookChanged() } } },
         post = post,
         schedule = schedule,
         settings = settings.mail.home.session,
@@ -84,6 +85,7 @@ internal class BurnerSearchScreenModel<S : Any>(
     private var time = BurnerSearchTime.ANY
     private var text = ""
     private var readingBook: Any? = null
+    private var bookAgain = false
     private var loading: ScopeRead? = null
     private var source: ScopeRead? = null
     private var sourceFailed = false
@@ -132,10 +134,10 @@ internal class BurnerSearchScreenModel<S : Any>(
 
     fun setSidecar(sidecar: S?) = session.setSidecar(sidecar)
 
-    fun show(address: String, category: String = "") {
+    fun show(address: String, category: String = "", groupRepoId: String = "") {
         val place = when {
             category.isNotEmpty() -> BurnerSearchScope.Category(category)
-            address.isNotEmpty() -> BurnerSearchScope.Inbox(address)
+            address.isNotEmpty() -> BurnerSearchScope.Inbox(address, groupRepoId)
             else -> BurnerSearchScope.All
         }
         if (place != initialScope) {
@@ -260,9 +262,14 @@ internal class BurnerSearchScreenModel<S : Any>(
         readingBook = requested
         val asked = session.call(
             ask = { opened, answer -> opened.book(answer) },
-            take = { result ->
+            take = answer@{ result ->
                 if (readingBook === requested && session.visible) {
                     readingBook = null
+                    if (bookAgain) {
+                        bookAgain = false
+                        refresh()
+                        return@answer
+                    }
                     when (result) {
                         is BurnerRead.Ok -> {
                             session.mailFound()
@@ -287,11 +294,23 @@ internal class BurnerSearchScreenModel<S : Any>(
         }
     }
 
+    private fun onBookChanged() {
+        val inbox = scope as? BurnerSearchScope.Inbox
+        if (!session.visible || inbox == null || inbox.groupRepoId.isBlank()) return
+        cancelSearch()
+        source = null
+        loading = null
+        sourceFailed = false
+        if (readingBook == null) refresh() else bookAgain = true
+        render()
+    }
+
     override fun pause() {
         cancelSearch()
         indexerTimer?.cancel()
         indexerTimer = null
         readingBook = null
+        bookAgain = false
         loading = null
         source = null
         sourceFailed = false
@@ -445,7 +464,12 @@ internal class BurnerSearchScreenModel<S : Any>(
         render()
     }
 
-    private data class ScopeContext(val repoIds: List<String>, val namedGroup: String?, val limited: Boolean)
+    private data class ScopeContext(
+        val repoIds: List<String>,
+        val namedGroup: String?,
+        val limited: Boolean,
+        val groupUnavailable: Boolean = false,
+    )
 
     private fun context(): ScopeContext? {
         val read = source ?: return null
@@ -459,12 +483,22 @@ internal class BurnerSearchScreenModel<S : Any>(
             )
             is BurnerSearchScope.Inbox -> {
                 val group = eligibleGroups.entries.firstOrNull { it.key.equals(chosen.address, ignoreCase = true) }
-                val isMine = read.book.book.addresses.any { it.mine && it.address.equals(chosen.address, ignoreCase = true) }
-                ScopeContext(
-                    repoIds = listOfNotNull(group?.value ?: personalRepo.takeIf { isMine }),
-                    namedGroup = group?.key,
-                    limited = group == null && (personalRepo == null || read.incomplete || read.unreadable || older),
-                )
+                if (chosen.groupRepoId.isNotBlank()) {
+                    if (group != null && group.value.equals(chosen.groupRepoId, ignoreCase = true) &&
+                        BurnerBookPart.GROUPS !in read.book.book.unavailable
+                    ) {
+                        ScopeContext(listOf(group.value), group.key, limited = false)
+                    } else {
+                        ScopeContext(emptyList(), null, limited = true, groupUnavailable = true)
+                    }
+                } else {
+                    val isMine = read.book.book.addresses.any { it.mine && it.address.equals(chosen.address, ignoreCase = true) }
+                    ScopeContext(
+                        repoIds = listOfNotNull(group?.value ?: personalRepo.takeIf { isMine }),
+                        namedGroup = group?.key,
+                        limited = group == null && (personalRepo == null || read.incomplete || read.unreadable || older),
+                    )
+                }
             }
             is BurnerSearchScope.Category -> ScopeContext(
                 repoIds = listOfNotNull(personalRepo),
@@ -533,13 +567,15 @@ internal class BurnerSearchScreenModel<S : Any>(
         val hasNextPage = search?.run != null && search.fullPage && !search.done &&
             progress.waiting == BurnerSearchWaiting.NONE && progress.remote != BurnerRemoteState.NOTICE
         val sourceUnavailable = showing && (sourceFailed || (session.controller != null && session.owner.isBlank()))
+        val selectedInbox = scope as? BurnerSearchScope.Inbox
+        val otherInboxes = book?.addresses.orEmpty().filter { it.mine }.map { BurnerSearchScope.Inbox(it.address) } +
+            source?.eligibleGroups.orEmpty().map { (address, repoId) -> BurnerSearchScope.Inbox(address, repoId) }
         ui = BurnerSearchUi(
             host = session.host,
             text = text.takeIf { showing }.orEmpty(),
             scope = scope,
             scopes = (listOf(BurnerSearchScope.All, scope) +
-                book?.addresses.orEmpty().filter { it.mine }.map { BurnerSearchScope.Inbox(it.address) } +
-                book?.groups.orEmpty().filter { it.members.any { member -> member.me } }.map { BurnerSearchScope.Inbox(it.address) } +
+                otherInboxes.filterNot { it.address.equals(selectedInbox?.address, ignoreCase = true) } +
                 book?.categories.orEmpty().map { BurnerSearchScope.Category(it.label) }).distinct(),
             time = time,
             categories = if (hasText && scope == BurnerSearchScope.All) {
@@ -551,7 +587,8 @@ internal class BurnerSearchScreenModel<S : Any>(
                 emptyList()
             },
             rows = rows.takeIf { showing }.orEmpty().takeLast(settings.resultMaxCount),
-            searching = hasText && (typing != null || (!sourceUnavailable && (source == null || (loading != null && search == null))) ||
+            searching = hasText && mapping?.groupUnavailable != true &&
+                (typing != null || (!sourceUnavailable && (source == null || (loading != null && search == null))) ||
                 search?.waitingForPage == true),
             done = search?.done == true,
             more = hasNextPage,
@@ -559,6 +596,7 @@ internal class BurnerSearchScreenModel<S : Any>(
             older = older,
             scopeLimited = hasText && (mapping?.limited == true || mapping?.repoIds?.isEmpty() == true ||
                 missingLanding || progress.uncovered > 0),
+            groupUnavailable = showing && mapping?.groupUnavailable == true,
             sourcesUnavailable = sourceUnavailable,
             offlineIndexer = if (progress.fallback == BurnerFallback.OFFLINE || progress.fallback == BurnerFallback.UNREACHABLE) {
                 progress.remoteBy?.name?.takeIf { it.isNotBlank() } ?: offline.orEmpty()

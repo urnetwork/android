@@ -130,7 +130,7 @@ internal fun rememberBurnerPanes(navController: NavController): BurnerPanes {
 internal fun NavBackStackEntry.burnerPlace(): BurnerMailPlace? = when {
     destination.hasRoute<BurnerRoute.AllInboxes>() -> BurnerMailPlace.AllInboxes
     destination.hasRoute<BurnerRoute.Inbox>() ->
-        toRoute<BurnerRoute.Inbox>().let { BurnerMailPlace.Inbox(it.address, it.fromGroup) }
+        toRoute<BurnerRoute.Inbox>().let { BurnerMailPlace.Inbox(it.address, it.fromGroup, it.groupRepoId) }
     destination.hasRoute<BurnerRoute.CategoryInbox>() ->
         BurnerMailPlace.Category(toRoute<BurnerRoute.CategoryInbox>().label)
     else -> null

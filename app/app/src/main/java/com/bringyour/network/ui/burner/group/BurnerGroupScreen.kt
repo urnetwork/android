@@ -283,7 +283,8 @@ private fun LazyListScope.groupDetails(
     }
     item {
         Surface(
-            onClick = { open(BurnerRoute.Inbox(group.address, fromGroup = true)) },
+            onClick = { open(BurnerRoute.Inbox(group.address, fromGroup = true, groupRepoId = group.repoId)) },
+            enabled = group.repoId.isNotBlank(),
             shape = MaterialTheme.shapes.medium,
             color = MaterialTheme.colorScheme.surfaceVariant,
         ) {

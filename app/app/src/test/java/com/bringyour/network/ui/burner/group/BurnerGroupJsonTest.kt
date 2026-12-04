@@ -3,7 +3,10 @@ package com.bringyour.network.ui.burner.group
 import com.bringyour.network.sidecar.SidecarAnswer
 import com.bringyour.network.sidecar.SidecarAnswers
 import com.bringyour.network.sidecar.SidecarJson
+import com.bringyour.network.ui.burner.BurnerCount
 import com.bringyour.network.ui.burner.BurnerFailure
+import com.bringyour.network.ui.burner.BurnerMailJson
+import com.bringyour.network.ui.burner.BurnerMailSettings
 import com.bringyour.network.ui.burner.BurnerRead
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -81,6 +84,39 @@ class BurnerGroupJsonTest {
         val missing = BurnerGroupJson.result(action, """{"ok":true,"invite_id":"$member"}""")
         assertNull(missing.invitation)
         assertEquals(SidecarAnswers.CODE_MALFORMED_ANSWER, (missing.outcome as SidecarAnswer.Refused).code)
+    }
+
+    @Test
+    fun theGroupPreviewSkipsFormerRowsAndCountsOnlyWithCompleteRepoEvidence() {
+        for (missingRepo in listOf(false, true)) {
+            val settings = GroupSettings.default()
+            val old = """{"id":"old","repo_id":"former","address":"${group.address}","subject":"Former","seen":false,"spam":false}"""
+            val unknown = """{"id":"unknown","address":"${group.address}","subject":"Unknown","seen":false,"spam":false}"""
+            val first = listOfNotNull(old, unknown.takeIf { missingRepo }).joinToString(",")
+            val current = """{"id":"current","repo_id":"${group.repoId}","address":"${group.address}","from":"Dana","subject":"Current","seen":false,"spam":false}"""
+            val other = """{"id":"other","repo_id":"${group.repoId}","address":"other@net.example","subject":"Other","seen":false,"spam":false}"""
+            val cursors = mutableListOf<String>()
+            val read = readGroupPreview(group, settings, BurnerMailSettings.default()) { request ->
+                assertEquals(group.address, request.address)
+                cursors += request.cursor
+                val json = if (request.cursor.isEmpty()) {
+                    """{"ok":true,"messages":[$first],"next_cursor":"older","unreadable":0}"""
+                } else {
+                    """{"ok":true,"messages":[$current,$other],"unreadable":0}"""
+                }
+                BurnerMailJson.page(json)
+            }
+            assertEquals(listOf("", "older"), cursors)
+            assertEquals(
+                BurnerRead.Ok(
+                    GroupPreview(
+                        unread = if (missingRepo) null else BurnerCount(1, false),
+                        latest = listOf(GroupPreviewMessage("current", "Dana", "Current", true)),
+                    ),
+                ),
+                read,
+            )
+        }
     }
 
     private fun assertJson(expected: String, actual: String) {
