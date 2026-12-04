@@ -455,8 +455,8 @@ class SidecarSearchHostTest {
         assertTrue(conditions.contains("physicalDefaultNetworkRequestBuilder().build(),"))
         assertTrue(conditions.contains("registerBestMatchingNetworkCallback("))
         assertTrue(conditions.contains("NetworkCapabilities.NET_CAPABILITY_NOT_METERED"))
-        assertTrue(conditions.contains("context.getSystemService(BatteryManager::class.java).isCharging"))
-        assertTrue(conditions.contains("context.getSystemService(PowerManager::class.java).isPowerSaveMode"))
+        assertTrue(conditions.contains("context.getSystemService(BatteryManager::class.java)?.isCharging"))
+        assertTrue(conditions.contains("context.getSystemService(PowerManager::class.java)?.isPowerSaveMode"))
         for (action in listOf(
             "BatteryManager.ACTION_CHARGING", "BatteryManager.ACTION_DISCHARGING", "Intent.ACTION_POWER_CONNECTED",
             "Intent.ACTION_POWER_DISCONNECTED", "PowerManager.ACTION_POWER_SAVE_MODE_CHANGED",

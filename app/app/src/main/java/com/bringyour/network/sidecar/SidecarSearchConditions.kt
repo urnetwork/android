@@ -107,7 +107,7 @@ internal class AndroidSearchConditions(
         }
         callback = networkCallback
         runCatching {
-            val connectivity = context.getSystemService(ConnectivityManager::class.java)
+            val connectivity = checkNotNull(context.getSystemService(ConnectivityManager::class.java))
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
                 connectivity.registerBestMatchingNetworkCallback(
                     physicalDefaultNetworkRequestBuilder().build(),
@@ -149,7 +149,7 @@ internal class AndroidSearchConditions(
 
     override fun stop() {
         callback?.let { registered ->
-            runCatching { context.getSystemService(ConnectivityManager::class.java).unregisterNetworkCallback(registered) }
+            runCatching { context.getSystemService(ConnectivityManager::class.java)?.unregisterNetworkCallback(registered) }
         }
         callback = null
         receiver?.let { registered -> runCatching { context.unregisterReceiver(registered) } }
@@ -164,9 +164,9 @@ internal class AndroidSearchConditions(
         val now = SidecarSearchConditions(
             unmetered = tracker.value,
             charging = receiver != null &&
-                runCatching { context.getSystemService(BatteryManager::class.java).isCharging }.getOrDefault(false),
+                runCatching { context.getSystemService(BatteryManager::class.java)?.isCharging }.getOrNull() == true,
             lowPower = receiver == null ||
-                runCatching { context.getSystemService(PowerManager::class.java).isPowerSaveMode }.getOrDefault(true),
+                runCatching { context.getSystemService(PowerManager::class.java)?.isPowerSaveMode }.getOrNull() != false,
         )
         if (now != told) {
             told = now
