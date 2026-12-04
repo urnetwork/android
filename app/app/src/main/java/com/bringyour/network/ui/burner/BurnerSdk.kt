@@ -71,6 +71,26 @@ internal class SdkBurnerMail(
         }
     }
 
+    /**
+     * A call the sdk answers through a callback of its own, on a thread of
+     * its own. With no mail yet it is refused as no mail, and nothing was
+     * asked.
+     */
+    fun ask(refuse: (BurnerFailure) -> Unit, call: (SidecarMail) -> Unit) {
+        worker.executeOrDrop {
+            try {
+                val mail = mail()
+                if (mail == null) {
+                    refuse(BurnerFailure(BurnerFailure.CODE_NO_MAIL, ""))
+                } else {
+                    call(mail)
+                }
+            } catch (e: Throwable) {
+                refuse(failed(e).failure)
+            }
+        }
+    }
+
     fun failed(e: Throwable): BurnerRead.Failed =
         BurnerRead.Failed(BurnerFailure(SidecarAnswers.CODE_ERROR, e.message.orEmpty()))
 
