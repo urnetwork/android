@@ -220,8 +220,8 @@ private fun GroupLoadLayout(place: GroupPlace, previewLimit: Int, shimmer: Boole
                 }
             }
             is GroupPlace.Detail -> GroupPlaceholder(shimmer) {
-                Row(Modifier.heightIn(min = 48.dp), verticalAlignment = Alignment.CenterVertically) {
-                    Text(stringResource(id = R.string.burner_address_label), style = MaterialTheme.typography.titleMedium)
+                GroupAddressHeader(place.address) {
+                    GroupCopyButton(copied = false, enabled = false, copy = {})
                 }
             }
             is GroupPlace.AddPeople -> GroupPlaceholder(shimmer) { Text(burnerLine(place.address)) }
@@ -289,7 +289,9 @@ private fun LazyListScope.newGroup(
                     Text(stringResource(id = R.string.burner_group_open))
                 }
             } else {
-                TextButton(onClick = model::retry) { Text(stringResource(id = R.string.retry)) }
+                Button(onClick = model::retry, modifier = Modifier.fillMaxWidth()) {
+                    Text(stringResource(id = R.string.retry))
+                }
             }
         }
         item { GroupResultLines(ui, showInvitation = false) }
@@ -362,12 +364,8 @@ private fun LazyListScope.groupDetails(
     }
     item {
         val copier = rememberBurnerCopier(group.address, copiedMillis, R.string.burner_address_label)
-        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-            Text(
-                burnerLine(group.address), modifier = Modifier.weight(1f),
-                style = MaterialTheme.typography.titleMedium, fontFamily = FontFamily.Monospace,
-            )
-            GroupCopyButton(copier.copied, copier.copy)
+        GroupAddressHeader(group.address) {
+            GroupCopyButton(copier.copied, copy = copier.copy)
         }
     }
     item { PeopleHeading() }
@@ -428,6 +426,17 @@ private fun LazyListScope.groupDetails(
                 Text(stringResource(id = R.string.burner_group_delete), color = MaterialTheme.colorScheme.error)
             }
         }
+    }
+}
+
+@Composable
+private fun GroupAddressHeader(address: String, copyButton: @Composable () -> Unit) {
+    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+        Text(
+            burnerLine(address), modifier = Modifier.weight(1f),
+            style = MaterialTheme.typography.titleMedium, fontFamily = FontFamily.Monospace,
+        )
+        copyButton()
     }
 }
 
@@ -560,8 +569,8 @@ private fun GroupReadFailure(
 }
 
 @Composable
-private fun GroupCopyButton(copied: Boolean, copy: () -> Unit) {
-    TextButton(onClick = copy) {
+private fun GroupCopyButton(copied: Boolean, enabled: Boolean = true, copy: () -> Unit) {
+    TextButton(onClick = copy, enabled = enabled) {
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
             Icon(Icons.Filled.ContentCopy, contentDescription = null)
             Text(stringResource(id = if (copied) R.string.copied else R.string.copy))
@@ -623,13 +632,15 @@ private fun LazyListScope.peoplePicker(ui: GroupUi, model: BurnerGroupScreenMode
             PersonName(person, Modifier.weight(1f))
         }
     }
-    item {
-        val directory = ui.directory
-        if (ui.canInvite || directory?.canInvite == true) {
+    val directory = ui.directory
+    if (ui.canInvite || directory?.canInvite == true) {
+        item {
             TextButton(onClick = model::askInvite, enabled = ui.canInvite) {
                 Text(stringResource(id = R.string.burner_group_invite))
             }
-        } else if (directory?.signedIn == true && !directory.team) {
+        }
+    } else if (directory?.signedIn == true && !directory.team) {
+        item {
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 Text(stringResource(id = R.string.burner_group_invite), Modifier.weight(1f))
                 Text(stringResource(id = R.string.coming_soon), color = MaterialTheme.colorScheme.onSurfaceVariant)

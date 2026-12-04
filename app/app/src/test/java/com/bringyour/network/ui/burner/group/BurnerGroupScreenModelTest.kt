@@ -216,36 +216,51 @@ class BurnerGroupScreenModelTest {
 
     @Test
     fun bookFailurePreservesTheScrollAnchorUntilTheAuthorizedTargetChanges() {
-        val fixture = Fixture(GroupPlace.Detail(address))
-        val model = fixture.model
-        val version = model.ui.bodyScrollVersion
         val failure = BurnerFailure(BurnerFailure.CODE_UNAVAILABLE, "")
+        val replies = listOf<BurnerRead<BurnerBook>>(
+            BurnerRead.Failed(failure),
+            BurnerRead.Ok(snapshot(emptyList()).copy(unavailable = mapOf(BurnerBookPart.GROUPS to failure))),
+        )
+        for (reply in replies) {
+            val fixture = Fixture(GroupPlace.Detail(address))
+            val model = fixture.model
+            val version = model.ui.bodyScrollVersion
+            model.askDelete()
+            assertTrue(model.ui.confirmingDelete)
 
-        fixture.controller.bookChanged()
-        fixture.posted()
-        fixture.controller.books.removeFirst()(BurnerRead.Failed(failure))
-        fixture.posted()
-        assertEquals(failure, model.ui.failure)
-        assertEquals(version, model.ui.bodyScrollVersion)
-        assertNull(model.ui.group)
-        assertFalse(model.ui.canManage)
+            fixture.controller.bookChanged()
+            fixture.posted()
+            fixture.controller.books.removeFirst()(reply)
+            fixture.posted()
+            assertEquals(failure, model.ui.failure)
+            assertEquals(version, model.ui.bodyScrollVersion)
+            assertNull(model.ui.group)
+            assertFalse(model.ui.canManage)
+            assertFalse(model.ui.confirmingDelete)
 
-        model.retry()
-        fixture.answerBook(snapshot())
-        assertEquals(group, model.ui.group)
-        assertEquals(version, model.ui.bodyScrollVersion)
+            model.retry()
+            fixture.answerBook(snapshot())
+            assertEquals(group, model.ui.group)
+            assertEquals(version, model.ui.bodyScrollVersion)
+            assertFalse(model.ui.confirmingDelete)
+            model.delete()
+            assertTrue(fixture.controller.changes.isEmpty())
+            model.askDelete()
+            assertTrue(model.ui.confirmingDelete)
+            model.cancelDelete()
 
-        val replacement = group.copy(repoId = "replacement")
-        fixture.controller.bookChanged()
-        fixture.posted()
-        fixture.answerBook(snapshot(listOf(replacement)))
-        assertEquals(replacement, model.ui.group)
-        val replacementVersion = model.ui.bodyScrollVersion
-        assertNotEquals(version, replacementVersion)
+            val replacement = group.copy(repoId = "replacement")
+            fixture.controller.bookChanged()
+            fixture.posted()
+            fixture.answerBook(snapshot(listOf(replacement)))
+            assertEquals(replacement, model.ui.group)
+            val replacementVersion = model.ui.bodyScrollVersion
+            assertNotEquals(version, replacementVersion)
 
-        model.setSidecar("another-owner")
-        assertNull(model.ui.group)
-        assertNotEquals(replacementVersion, model.ui.bodyScrollVersion)
+            model.setSidecar("another-owner")
+            assertNull(model.ui.group)
+            assertNotEquals(replacementVersion, model.ui.bodyScrollVersion)
+        }
     }
 
     @Test

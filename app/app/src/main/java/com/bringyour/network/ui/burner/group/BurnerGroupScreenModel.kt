@@ -373,6 +373,7 @@ internal class BurnerGroupScreenModel<S : Any>(
                 session.waitForMail(response.failure)
             }
         }
+        if (bookFailure != null) deleteTarget = null
         checkInviteAuthority()
     }
 
