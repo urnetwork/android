@@ -3713,15 +3713,26 @@ class MainApplication : Application(), Configuration.Provider {
      * connect fetch and the widget writer's refresh. The sdk decides, once per
      * threshold per balance period, and remembers it in the signed-in space's
      * local state, so nothing here holds a warning back; signed out it returns
-     * none. Call off the main thread: the sdk reads and writes that state.
+     * none. The warning that showed is over as soon as new data arrives (the
+     * sdk's one rule, Sdk.lowDataWarningEndedForBalance, owner 2026-12-04):
+     * its alert and its notification go then. Call off the main thread: the
+     * sdk reads and writes that state.
      */
     fun showLowDataWarningForBalance(result: com.bringyour.sdk.SubscriptionBalanceResult) {
         val signedInDevice = device ?: return
-        val warning = Sdk.lowDataWarningForBalance(deviceManager.asyncLocalState?.localState, result) ?: return
+        val localState = deviceManager.asyncLocalState?.localState
+        val warning = Sdk.lowDataWarningForBalance(localState, result)
+        // asked after the warning: a warning this balance returned is not over
+        val ended = warning == null && Sdk.lowDataWarningEndedForBalance(localState, result)
+        if (warning == null && !ended) return
         mainHandler.post {
             // a warning for a sign-in that has ended since says nothing
             if (device === signedInDevice) {
-                showLowDataWarning(warning)
+                if (warning != null) {
+                    showLowDataWarning(warning)
+                } else {
+                    dismissLowDataWarning()
+                }
             }
         }
     }
@@ -3741,8 +3752,8 @@ class MainApplication : Application(), Configuration.Provider {
     }
 
     /**
-     * The user closed the alert, or signed out: the alert and the warning's
-     * notification are gone. Main thread.
+     * The user closed the alert, signed out, or new data arrived: the alert and
+     * the warning's notification are gone. Main thread.
      */
     fun dismissLowDataWarning() {
         lowDataWarning.value = null
