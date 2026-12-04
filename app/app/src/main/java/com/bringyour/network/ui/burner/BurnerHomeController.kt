@@ -12,11 +12,7 @@ import com.bringyour.network.sidecar.SidecarAnswer
  * Nothing here names a `com.bringyour.sdk` type, so a JVM test drives the
  * screen over a fake.
  */
-internal interface BurnerHomeController {
-    // this sidecar's id: whose mail it is. Another id is another sign-in's,
-    // and nothing of one may show in the other
-    val owner: String
-
+internal interface BurnerHomeController : BurnerSource {
     // the addresses, groups and categories
     fun book(answer: (BurnerRead<BurnerBook>) -> Unit)
 
@@ -38,13 +34,10 @@ internal interface BurnerHomeController {
     // makes it: the person's act, and an outward action another device may
     // have to approve. Asked again once approved, it goes through
     fun createAddress(localPart: String, answer: (SidecarAnswer) -> Unit)
-
-    // ends its listeners; a call already made still answers
-    fun close()
 }
 
 /** What an open controller tells its screen, on any thread. */
-internal interface BurnerHomeListener {
+internal interface BurnerMailListener {
     // the book changed (Book().AddListener)
     fun onBookChanged()
 

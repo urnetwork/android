@@ -4,8 +4,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import com.bringyour.network.sidecar.SidecarHostState
-import com.bringyour.network.sidecar.sidecarSurfaceForgets
-import com.bringyour.network.sidecar.sidecarSurfaceRuns
 
 /** Burner's home, as the person sees it. */
 internal data class BurnerHomeUi(
@@ -23,22 +21,19 @@ internal data class BurnerHomeUi(
  * [BurnerHomeViewModel] binds it to the host, the open Sidecar, the screen and
  * the person's profile name.
  *
- * A controller is open while the sidecar runs and belongs to one person's
- * sidecar: another one's id, a sign-out or a removal drops what is held of
- * the first, typed names among it. A background keeps it, codes aside.
- *
- * It reads only while the screen shows: everything at each appearance, the
- * book and the counts as the sdk says they changed, the indexer's line each
- * minute, one read of a kind at a time. The sdk does not say when its mail
- * attaches (AN-51), so a Sidecar with none yet is asked again a few times.
+ * [BurnerSession] holds the sdk's mail for it: whose it is, when it may be
+ * read and what a sign-out drops, typed names among it. It reads everything
+ * at each appearance, the book and the counts as the sdk says they changed,
+ * the indexer's line each minute, one read of a kind at a time. A background
+ * keeps what it holds, codes aside.
  *
  * One-time codes are held only while the screen shows. Each read schedules
  * the next for when the first live code ends, since the sdk's state does not
  * change with them, and a code past its end is never drawn.
  */
 internal class BurnerHomeScreenModel<S : Any>(
-    private val openController: (sidecar: S, listener: BurnerHomeListener) -> BurnerHomeController,
-    private val post: (() -> Unit) -> Unit,
+    openController: (sidecar: S, listener: BurnerMailListener) -> BurnerHomeController,
+    post: (() -> Unit) -> Unit,
     private val schedule: BurnerSchedule,
     private val nowMillis: () -> Long,
     private val settings: BurnerHomeSettings,
@@ -46,18 +41,38 @@ internal class BurnerHomeScreenModel<S : Any>(
     var ui by mutableStateOf(BurnerHomeUi())
         private set
 
-    private var host: SidecarHostState = SidecarHostState.Off
-    private var sidecar: S? = null
-    private var visible = false
-    // the screen is gone: nothing opens again
-    private var closed = false
+    private val session: BurnerSession<S, BurnerHomeController> = BurnerSession(
+        openController = { sidecar, turn ->
+            openController(
+                sidecar,
+                object : BurnerMailListener {
+                    override fun onBookChanged() = turn { onChanged() }
 
-    private var controller: BurnerHomeController? = null
-    private var openSidecar: S? = null
-    // counts up at each open and close: an answer of an earlier one is dropped
-    private var generation = 0L
-    // whose mail is held: the sidecar's id
-    private var owner = ""
+                    override fun onInboxChanged() = turn { onMail() }
+                },
+            )
+        },
+        post = post,
+        schedule = schedule,
+        settings = settings.session,
+        screen = object : BurnerSessionScreen {
+            override fun refresh() = this@BurnerHomeScreenModel.refresh()
+
+            override fun pause() {
+                dropCodes()
+                stopTimers()
+            }
+
+            override fun forget() = this@BurnerHomeScreenModel.forget()
+
+            override fun render() = this@BurnerHomeScreenModel.render()
+
+            override fun answered() {
+                suggestName()
+                render()
+            }
+        },
+    )
 
     private var book: BurnerBook? = null
     private var bookFailure: BurnerFailure? = null
@@ -66,23 +81,20 @@ internal class BurnerHomeScreenModel<S : Any>(
     private var indexers: BurnerLoad<List<BurnerIndexer>> = BurnerLoad.Loading
     private var codes: List<BurnerCode> = listOf()
 
-    private var mailTries = 0
-    private var mailTimer: BurnerTimer? = null
     private var statusTimer: BurnerTimer? = null
     private var codeTimer: BurnerTimer? = null
 
     private var profileName = ""
     private var newInboxOpen = false
 
-    private val bookReads = Reads<BurnerBook>({ opened, answer -> opened.book(answer) }, ::onBook)
-    private val unreadReads = Reads<BurnerUnread>({ opened, answer -> opened.unread(answer) }, ::onUnread)
-    private val statusReads = Reads<BurnerMailStatus>({ opened, answer -> opened.status(answer) }, ::onStatus)
-    private val indexerReads = Reads<List<BurnerIndexer>>({ opened, answer -> opened.indexers(answer) }, ::onIndexers)
-    private val codeReads = Reads<List<BurnerCode>>(
+    private val bookReads = session.reads<BurnerBook>({ opened, answer -> opened.book(answer) }, ::onBook)
+    private val unreadReads = session.reads<BurnerUnread>({ opened, answer -> opened.unread(answer) }, ::onUnread)
+    private val statusReads = session.reads<BurnerMailStatus>({ opened, answer -> opened.status(answer) }, ::onStatus)
+    private val indexerReads = session.reads<List<BurnerIndexer>>({ opened, answer -> opened.indexers(answer) }, ::onIndexers)
+    private val codeReads = session.reads<List<BurnerCode>>(
         { opened, answer -> opened.codes((nowMillis() - settings.mailCodeLiveMillis).coerceAtLeast(0), answer) },
         ::onCodes,
     )
-    private val allReads = listOf(bookReads, unreadReads, statusReads, indexerReads, codeReads)
 
     // B2's card and B9's sheet
     private val ownAddress = form(onAnswered = { readBook() })
@@ -95,35 +107,17 @@ internal class BurnerHomeScreenModel<S : Any>(
     })
 
     /** Where the sidecar host stands. */
-    fun setHost(next: SidecarHostState) {
-        host = next
-        reconcile()
-    }
+    fun setHost(next: SidecarHostState) = session.setHost(next)
 
     /** The open Sidecar, or null while none is. */
-    fun setSidecar(next: S?) {
-        sidecar = next
-        reconcile()
-    }
+    fun setSidecar(next: S?) = session.setSidecar(next)
 
     /** Whether the screen shows. Hidden reads nothing and holds no code; each appearance reads again. */
-    fun setVisible(next: Boolean) {
-        if (closed || visible == next) {
-            return
-        }
-        visible = next
-        if (next) {
-            refresh()
-        } else {
-            dropCodes()
-            stopTimers()
-            render()
-        }
-    }
+    fun setVisible(next: Boolean) = session.setVisible(next)
 
     /** The profile's name, which fills B2's form in until the person types. */
     fun setProfileName(next: String) {
-        if (closed || profileName == next) {
+        if (session.closed || profileName == next) {
             return
         }
         profileName = next
@@ -131,11 +125,7 @@ internal class BurnerHomeScreenModel<S : Any>(
     }
 
     /** Try again: reads everything again, and waits for the sdk's mail again. */
-    fun retry() {
-        mailTries = 0
-        refresh()
-        render()
-    }
+    fun retry() = session.retry()
 
     /** The person types the name of their own address (B2). */
     fun editName(text: String) = ownAddress.edit(text)
@@ -149,7 +139,7 @@ internal class BurnerHomeScreenModel<S : Any>(
     /** Add inbox: opens B9's sheet. */
     fun openNewInbox() {
         val home = (ui.body as? BurnerBody.Home)?.home ?: return
-        if (controller == null || newInboxOpen || !home.canAddInbox) {
+        if (session.controller == null || newInboxOpen || !home.canAddInbox) {
             return
         }
         newInboxOpen = true
@@ -172,69 +162,13 @@ internal class BurnerHomeScreenModel<S : Any>(
 
     /** The screen is gone: closes the controller, after which nothing updates. */
     fun close() {
-        if (closed) {
-            return
-        }
-        closed = true
-        visible = false
-        closeController()
-        stopTimers()
-        forget("")
+        session.close()
         // nothing of the person stays in what the screen last drew
         ui = BurnerHomeUi()
     }
 
-    // opens, closes or keeps the controller for where the host stands
-    private fun reconcile() {
-        if (closed) {
-            return
-        }
-        val wanted = if (sidecarSurfaceRuns(host)) sidecar else null
-        if (wanted !== openSidecar) {
-            closeController()
-            if (wanted != null) {
-                open(wanted)
-            }
-        }
-        if (sidecarSurfaceForgets(host)) {
-            forget("")
-        }
-        render()
-    }
-
-    private fun open(next: S) {
-        generation += 1
-        val opened = generation
-        val listener = object : BurnerHomeListener {
-            override fun onBookChanged() = post { if (opened == generation) onChanged() }
-
-            override fun onInboxChanged() = post { if (opened == generation) onMail() }
-        }
-        val nextController = openController(next, listener)
-        controller = nextController
-        openSidecar = next
-        mailTries = 0
-        // a sidecar without an id could be anyone's
-        if (nextController.owner.isEmpty() || nextController.owner != owner) {
-            forget(nextController.owner)
-        }
-        refresh()
-    }
-
-    private fun closeController() {
-        val opened = controller ?: return
-        controller = null
-        openSidecar = null
-        generation += 1
-        allReads.forEach { it.drop() }
-        dropCodes()
-        stopTimers()
-        opened.close()
-    }
-
-    // drops all that is held of the person, and holds [nextOwner]'s from now
-    private fun forget(nextOwner: String) {
-        owner = nextOwner
+    // drops all that is held of the person
+    private fun forget() {
         book = null
         bookFailure = null
         unread = BurnerLoad.Loading
@@ -282,7 +216,7 @@ internal class BurnerHomeScreenModel<S : Any>(
             is BurnerRead.Ok -> {
                 book = answer.value
                 bookFailure = null
-                mailTries = 0
+                session.mailFound()
                 val suffix = burnerZone(answer.value).let { if (it.isEmpty()) "" else "@$it" }
                 ownAddress.setSuffix(suffix)
                 newInbox.setSuffix(suffix)
@@ -291,24 +225,8 @@ internal class BurnerHomeScreenModel<S : Any>(
             is BurnerRead.Failed -> {
                 // the last book read stays, with the line that it is stale
                 bookFailure = answer.failure
-                if (answer.failure.code == BurnerFailure.CODE_NO_MAIL) {
-                    waitForMail()
-                }
+                session.waitForMail(answer.failure)
             }
-        }
-    }
-
-    // the sdk's mail attaches a moment after the Sidecar opens, and nothing
-    // says when (AN-51)
-    private fun waitForMail() {
-        if (!visible || settings.mailRetryMaxCount <= mailTries) {
-            return
-        }
-        mailTries += 1
-        mailTimer?.cancel()
-        mailTimer = schedule(settings.mailRetryMillis) {
-            mailTimer = null
-            refresh()
         }
     }
 
@@ -318,7 +236,7 @@ internal class BurnerHomeScreenModel<S : Any>(
 
     private fun onStatus(answer: BurnerRead<BurnerMailStatus>) {
         status = loadOf(answer, status)
-        if (visible) {
+        if (session.visible) {
             statusTimer?.cancel()
             statusTimer = schedule(settings.statusRefreshMillis) {
                 statusTimer = null
@@ -333,7 +251,7 @@ internal class BurnerHomeScreenModel<S : Any>(
 
     private fun onCodes(answer: BurnerRead<List<BurnerCode>>) {
         // an answer that comes after the screen hid is not kept
-        if (!visible) {
+        if (!session.visible) {
             return
         }
         val wait = when (answer) {
@@ -366,7 +284,7 @@ internal class BurnerHomeScreenModel<S : Any>(
         is BurnerRead.Failed -> when {
             held is BurnerLoad.Read -> held
             // still attaching: nothing has failed yet
-            answer.failure.code == BurnerFailure.CODE_NO_MAIL && mailTries < settings.mailRetryMaxCount -> held
+            session.waitsForMail(answer.failure) -> held
             else -> BurnerLoad.Failed(answer.failure)
         }
     }
@@ -378,8 +296,6 @@ internal class BurnerHomeScreenModel<S : Any>(
     }
 
     private fun stopTimers() {
-        mailTimer?.cancel()
-        mailTimer = null
         statusTimer?.cancel()
         statusTimer = null
         codeTimer?.cancel()
@@ -404,37 +320,23 @@ internal class BurnerHomeScreenModel<S : Any>(
         settings = settings,
         schedule = schedule,
         check = { name, answer ->
-            val opened = controller
-            if (opened == null || !visible) {
-                false
-            } else {
-                val asked = generation
-                opened.checkAddress(name) { post { if (asked == generation) answer(it) } }
-                true
-            }
+            session.visible && session.call({ opened, checked -> opened.checkAddress(name, checked) }, answer)
         },
         create = { name, answer ->
-            val opened = controller
-            if (opened == null) {
-                false
-            } else {
-                val creator = owner
-                // a background between closes the controller, and the answer
-                // still says what became of the address
-                opened.createAddress(name) { post { if (!closed && creator == owner) answer(it) } }
-                true
-            }
+            // a background between closes the controller, and the answer
+            // still says what became of the address
+            session.act({ opened, created -> opened.createAddress(name, created) }, answer)
         },
         onAnswered = onAnswered,
         onChanged = { render() },
     )
 
     private fun facts() = BurnerFacts(
-        host = host,
-        open = controller != null,
+        host = session.host,
+        open = session.controller != null,
         book = book,
         bookFailure = bookFailure,
-        waitsForMail = bookFailure?.code == BurnerFailure.CODE_NO_MAIL && mailTries < settings.mailRetryMaxCount,
+        waitsForMail = session.waitsForMail(bookFailure),
         unread = unread,
         status = status,
         indexers = indexers,
@@ -444,7 +346,7 @@ internal class BurnerHomeScreenModel<S : Any>(
     )
 
     private fun render() {
-        if (closed) {
+        if (session.closed) {
             return
         }
         val facts = facts()
@@ -455,48 +357,5 @@ internal class BurnerHomeScreenModel<S : Any>(
             banner = burnerBanner(facts, body),
             newInbox = if (newInboxOpen) newInbox.form else null,
         )
-    }
-
-    /** One kind of read: at most one at a time, and one more after it where it was asked meanwhile. */
-    private inner class Reads<T>(
-        private val call: (opened: BurnerHomeController, answer: (BurnerRead<T>) -> Unit) -> Unit,
-        private val take: (BurnerRead<T>) -> Unit,
-    ) {
-        private var reading = false
-        private var again = false
-
-        fun read() {
-            val opened = controller ?: return
-            // a hidden screen reads nothing: its next appearance does
-            if (!visible) {
-                return
-            }
-            if (reading) {
-                again = true
-                return
-            }
-            reading = true
-            val asked = generation
-            call(opened) { answer ->
-                post {
-                    if (asked == generation) {
-                        reading = false
-                        take(answer)
-                        suggestName()
-                        render()
-                        if (again) {
-                            again = false
-                            read()
-                        }
-                    }
-                }
-            }
-        }
-
-        /** The controller closed: what is under way answers an earlier generation. */
-        fun drop() {
-            reading = false
-            again = false
-        }
     }
 }

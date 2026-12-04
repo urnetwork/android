@@ -39,7 +39,7 @@ class BurnerHomeScreenModelTest {
     private inner class FakeController(
         val name: String,
         override val owner: String,
-        val listener: BurnerHomeListener,
+        val listener: BurnerMailListener,
     ) : BurnerHomeController {
         val books = ArrayDeque<(BurnerRead<BurnerBook>) -> Unit>()
         val unreads = ArrayDeque<(BurnerRead<BurnerUnread>) -> Unit>()
@@ -458,19 +458,19 @@ class BurnerHomeScreenModelTest {
     @Test
     fun aSidecarWithNoMailYetIsAskedAgainThenSaysMailIsNotReady() {
         val model = shown()
-        repeat(settings.mailRetryMaxCount) {
+        repeat(settings.session.mailRetryMaxCount) {
             failAll(noMail)
-            if (it < settings.mailRetryMaxCount - 1) {
+            if (it < settings.session.mailRetryMaxCount - 1) {
                 assertEquals("$it", BurnerBody.Loading, model.ui.body)
             }
             events.clear()
-            advance(settings.mailRetryMillis)
+            advance(settings.session.mailRetryMillis)
             assertEquals("$it", readsOf("a#1").toSet(), events.toSet())
         }
         failAll(noMail)
         assertEquals(BurnerBody.NotReady, model.ui.body)
         events.clear()
-        advance(settings.mailRetryMillis)
+        advance(settings.session.mailRetryMillis)
         assertEquals(listOf<String>(), events)
         // it is still asked, each minute
         advance(settings.statusRefreshMillis)
@@ -488,7 +488,7 @@ class BurnerHomeScreenModelTest {
     fun mailThatAttachesIsReadWhole() {
         val model = shown()
         failAll(noMail)
-        advance(settings.mailRetryMillis)
+        advance(settings.session.mailRetryMillis)
         answerBook()
         answerUnread()
         answerStatus()
@@ -506,7 +506,7 @@ class BurnerHomeScreenModelTest {
         model.setVisible(false)
         assertEquals(listOf<Timer>(), timers.filter { it.waits })
         events.clear()
-        advance(60 * settings.mailRetryMillis)
+        advance(60 * settings.session.mailRetryMillis)
         assertEquals(listOf<String>(), events)
     }
 

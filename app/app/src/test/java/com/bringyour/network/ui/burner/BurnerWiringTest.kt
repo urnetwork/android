@@ -50,7 +50,7 @@ class BurnerWiringTest {
         val reaching = burnerFiles
             .filter { Regex("""com\.bringyour\.sdk\.\w""").containsMatchIn(it.readText()) }
             .map { it.name }
-        assertEquals(listOf("BurnerHomeViewModel.kt"), reaching)
+        assertEquals(listOf("BurnerHomeViewModel.kt", "BurnerSdk.kt"), reaching)
     }
 
     @Test
@@ -66,22 +66,26 @@ class BurnerWiringTest {
         val viewModel = source("ui/burner/BurnerHomeViewModel.kt")
         val adapter = viewModel.substring(viewModel.indexOf("private class SdkBurnerHomeController("))
         for (call in listOf(
-            "read(answer) { mail -> BurnerJson.book(mail.book().state()) }",
-            "read(answer) { mail -> BurnerJson.unread(mail.inbox().state()) }",
-            "read(answer) { mail -> BurnerJson.status(mail.inbox().status()) }",
-            "read(answer) { mail -> BurnerJson.codes(mail.book().codes(sinceMillis)) }",
-            "read(answer) { mail -> BurnerJson.check(mail.book().checkAddress(localPart)) }",
-            "SidecarAnswers.ofJson(mail.book().createAddress(BurnerJson.createAddressRequest(localPart)))",
+            "sdk.read(answer) { mail -> BurnerJson.book(mail.book().state()) }",
+            "sdk.read(answer) { mail -> BurnerJson.unread(mail.inbox().state()) }",
+            "sdk.read(answer) { mail -> BurnerJson.status(mail.inbox().status()) }",
+            "sdk.read(answer) { mail -> BurnerJson.codes(mail.book().codes(sinceMillis)) }",
+            "sdk.read(answer) { mail -> BurnerJson.check(mail.book().checkAddress(localPart)) }",
+            "sdk.act(answer) { mail -> mail.book().createAddress(BurnerJson.createAddressRequest(localPart)) }",
+            "override fun close() = sdk.close()",
             "sidecar.search?.indexers",
         )) {
             assertTrue(call, adapter.contains(call))
         }
-        for (helper in listOf("override fun indexers(", "override fun createAddress(", "override fun close(", "private fun <T> read(")) {
-            assertTrue(helper, between(adapter, helper, "\n    }\n").contains("worker.executeOrDrop {"))
+        assertTrue(between(adapter, "override fun indexers(", "\n    }\n").contains("worker.executeOrDrop {"))
+        // every call through the adapter's base runs on the worker too
+        val sdk = source("ui/burner/BurnerSdk.kt")
+        for (helper in listOf("fun <T> read(", "fun act(", "fun close(")) {
+            assertTrue(helper, between(sdk, helper, "\n    }\n").contains("worker.executeOrDrop {"))
         }
         // a listener of the sdk's never throws back across the binding
-        assertTrue(adapter.contains("SidecarMailBookListener { runCatching { listener.onBookChanged() } },"))
-        assertTrue(adapter.contains("SidecarMailInboxListener { runCatching { listener.onInboxChanged() } },"))
+        assertTrue(sdk.contains("SidecarMailBookListener { runCatching { told.onBookChanged() } },"))
+        assertTrue(sdk.contains("SidecarMailInboxListener { runCatching { told.onInboxChanged() } },"))
         // the one act is the person's
         for (act in listOf("deleteAddress", "createGroup", "createCategory", "burnCategory", "pauseCategory", "putEntry", "deleteEntry", "removeGroupMember", ".flag(")) {
             assertFalse(act, adapter.contains(act))
@@ -92,15 +96,15 @@ class BurnerWiringTest {
 
     @Test
     fun mailThatIsNotThereIsNoMailAndItsListenersStartOnce() {
-        val viewModel = source("ui/burner/BurnerHomeViewModel.kt")
-        val read = between(viewModel, "private fun <T> read(", "\n    }\n")
+        val sdk = source("ui/burner/BurnerSdk.kt")
+        val read = between(sdk, "fun <T> read(", "\n    }\n")
         assertTrue(read.contains("BurnerRead.Failed(BurnerFailure(BurnerFailure.CODE_NO_MAIL, \"\"))"))
-        val mail = between(viewModel, "private fun mail(): SidecarMail? {", "\n    }\n")
+        val mail = between(sdk, "private fun mail(): SidecarMail? {", "\n    }\n")
         assertTrue(mail.contains("val mail = sidecar.mail ?: return null"))
         assertTrue(mail.contains("if (listening.compareAndSet(false, true)) {"))
-        // making an address with no mail is refused, never taken for done
-        val create = between(viewModel, "override fun createAddress(localPart", "\n    }\n")
-        assertTrue(create.contains("SidecarAnswer.Refused(code = BurnerFailure.CODE_UNAVAILABLE, message = \"\")"))
+        // something the person does with no mail there is refused, never taken for done
+        val act = between(sdk, "fun act(", "\n    }\n")
+        assertTrue(act.contains("SidecarAnswer.Refused(code = BurnerFailure.CODE_UNAVAILABLE, message = \"\")"))
     }
 
     @Test

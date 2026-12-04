@@ -5,16 +5,13 @@ package com.bringyour.network.ui.burner
  * defaults are [default]'s alone.
  */
 data class BurnerHomeSettings(
+    // how the screen holds the sdk's mail
+    val session: BurnerSessionSettings,
     // how long typing rests before a name is checked: 400 ms, about a check a
     // word, since each check reads the network's addresses
     val checkDelayMillis: Long,
     // the longest name before the @ the app suggests: 64, the sdk's own bound
     val localPartMaxCharCount: Int,
-    // the sdk's mail attaches a moment after the Sidecar opens, and no call
-    // says when (AN-51): tried again each second, 10 times, before the screen
-    // says mail is not ready
-    val mailRetryMillis: Long,
-    val mailRetryMaxCount: Int,
     // how often the indexer's line is read again while the screen shows,
     // since the sdk tells no change of it (AN-54): each minute
     val statusRefreshMillis: Long,
@@ -41,10 +38,9 @@ data class BurnerHomeSettings(
 ) {
     companion object {
         fun default() = BurnerHomeSettings(
+            session = BurnerSessionSettings.default(),
             checkDelayMillis = 400,
             localPartMaxCharCount = 64,
-            mailRetryMillis = 1_000,
-            mailRetryMaxCount = 10,
             statusRefreshMillis = 60_000,
             mailCodeLiveMillis = 10 * 60_000,
             codeRereadMinMillis = 1_000,

@@ -3,21 +3,14 @@ package com.bringyour.network.ui.burner
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.bringyour.network.sidecar.SidecarAnswer
-import com.bringyour.network.sidecar.SidecarAnswers
 import com.bringyour.network.sidecar.SidecarHost
 import com.bringyour.network.sidecar.SidecarSdkAccess
-import com.bringyour.network.sidecar.SidecarSubs
 import com.bringyour.network.sidecar.executeOrDrop
 import com.bringyour.sdk.Sidecar
-import com.bringyour.sdk.SidecarMail
-import com.bringyour.sdk.SidecarMailBookListener
-import com.bringyour.sdk.SidecarMailInboxListener
 import dagger.hilt.android.lifecycle.HiltViewModel
-import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import java.util.concurrent.ExecutorService
 import java.util.concurrent.Executors
-import java.util.concurrent.atomic.AtomicBoolean
 import javax.inject.Inject
 
 /**
@@ -42,13 +35,7 @@ class BurnerHomeViewModel @Inject constructor(
     private val model = BurnerHomeScreenModel<Sidecar>(
         openController = { sidecar, listener -> SdkBurnerHomeController(sidecar, worker, listener) },
         post = { block -> viewModelScope.launch { block() } },
-        schedule = { delayMillis, block ->
-            val job = viewModelScope.launch {
-                delay(delayMillis)
-                block()
-            }
-            BurnerTimer { job.cancel() }
-        },
+        schedule = burnerSchedule(viewModelScope),
         nowMillis = System::currentTimeMillis,
         settings = settings,
     )
@@ -99,38 +86,30 @@ internal interface BurnerHomeActions {
     fun dismissNewInbox()
 }
 
-/**
- * [BurnerHomeController] over the sdk's Mail and Search, its calls on
- * [worker]. Mail is nil until the sdk attaches it, and tells nobody when, so
- * each call asks for it and the first that finds it starts the listeners. An
- * exception of the sdk's is the call's refusal, with its message as the sdk
- * wrote it; a listener never throws back across the binding, which would end
- * the process. Nothing of an address, a code or an error is logged.
- */
+/** [BurnerHomeController] over the sdk's Mail and Search, its calls on [worker]. */
 private class SdkBurnerHomeController(
     private val sidecar: Sidecar,
     private val worker: ExecutorService,
-    private val listener: BurnerHomeListener,
+    listener: BurnerMailListener,
 ) : BurnerHomeController {
-    private val subs = SidecarSubs()
-    private val listening = AtomicBoolean()
+    private val sdk = SdkBurnerMail(sidecar, worker, listener)
 
-    override val owner: String = runCatching { sidecar.sidecarId?.idStr }.getOrNull().orEmpty()
+    override val owner: String get() = sdk.owner
 
     override fun book(answer: (BurnerRead<BurnerBook>) -> Unit) =
-        read(answer) { mail -> BurnerJson.book(mail.book().state()) }
+        sdk.read(answer) { mail -> BurnerJson.book(mail.book().state()) }
 
     override fun unread(answer: (BurnerRead<BurnerUnread>) -> Unit) =
-        read(answer) { mail -> BurnerJson.unread(mail.inbox().state()) }
+        sdk.read(answer) { mail -> BurnerJson.unread(mail.inbox().state()) }
 
     override fun status(answer: (BurnerRead<BurnerMailStatus>) -> Unit) =
-        read(answer) { mail -> BurnerJson.status(mail.inbox().status()) }
+        sdk.read(answer) { mail -> BurnerJson.status(mail.inbox().status()) }
 
     override fun codes(sinceMillis: Long, answer: (BurnerRead<List<BurnerCode>>) -> Unit) =
-        read(answer) { mail -> BurnerJson.codes(mail.book().codes(sinceMillis)) }
+        sdk.read(answer) { mail -> BurnerJson.codes(mail.book().codes(sinceMillis)) }
 
     override fun checkAddress(localPart: String, answer: (BurnerRead<BurnerAddressCheck>) -> Unit) =
-        read(answer) { mail -> BurnerJson.check(mail.book().checkAddress(localPart)) }
+        sdk.read(answer) { mail -> BurnerJson.check(mail.book().checkAddress(localPart)) }
 
     // search is nil where the device runs none, which lists no indexer
     override fun indexers(answer: (BurnerRead<List<BurnerIndexer>>) -> Unit) {
@@ -144,67 +123,14 @@ private class SdkBurnerHomeController(
                         },
                     )
                 } catch (e: Throwable) {
-                    failed(e)
+                    sdk.failed(e)
                 },
             )
         }
     }
 
-    override fun createAddress(localPart: String, answer: (SidecarAnswer) -> Unit) {
-        worker.executeOrDrop {
-            answer(
-                try {
-                    val mail = mail()
-                    if (mail == null) {
-                        SidecarAnswer.Refused(code = BurnerFailure.CODE_UNAVAILABLE, message = "")
-                    } else {
-                        SidecarAnswers.ofJson(mail.book().createAddress(BurnerJson.createAddressRequest(localPart)))
-                    }
-                } catch (e: Throwable) {
-                    SidecarAnswers.ofError(e.message)
-                },
-            )
-        }
-    }
+    override fun createAddress(localPart: String, answer: (SidecarAnswer) -> Unit) =
+        sdk.act(answer) { mail -> mail.book().createAddress(BurnerJson.createAddressRequest(localPart)) }
 
-    override fun close() {
-        worker.executeOrDrop { subs.close() }
-    }
-
-    private fun mail(): SidecarMail? {
-        val mail = sidecar.mail ?: return null
-        if (listening.compareAndSet(false, true)) {
-            subs.add {
-                mail.book().addListener(
-                    SidecarMailBookListener { runCatching { listener.onBookChanged() } },
-                )
-            }
-            subs.add {
-                mail.inbox().addListener(
-                    SidecarMailInboxListener { runCatching { listener.onInboxChanged() } },
-                )
-            }
-        }
-        return mail
-    }
-
-    private fun <T> read(answer: (BurnerRead<T>) -> Unit, call: (SidecarMail) -> BurnerRead<T>) {
-        worker.executeOrDrop {
-            answer(
-                try {
-                    val mail = mail()
-                    if (mail == null) {
-                        BurnerRead.Failed(BurnerFailure(BurnerFailure.CODE_NO_MAIL, ""))
-                    } else {
-                        call(mail)
-                    }
-                } catch (e: Throwable) {
-                    failed(e)
-                },
-            )
-        }
-    }
-
-    private fun failed(e: Throwable): BurnerRead.Failed =
-        BurnerRead.Failed(BurnerFailure(SidecarAnswers.CODE_ERROR, e.message.orEmpty()))
+    override fun close() = sdk.close()
 }
