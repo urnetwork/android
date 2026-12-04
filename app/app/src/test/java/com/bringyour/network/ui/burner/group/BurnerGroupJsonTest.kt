@@ -3,6 +3,8 @@ package com.bringyour.network.ui.burner.group
 import com.bringyour.network.sidecar.SidecarAnswer
 import com.bringyour.network.sidecar.SidecarAnswers
 import com.bringyour.network.sidecar.SidecarJson
+import com.bringyour.network.ui.burner.BurnerFailure
+import com.bringyour.network.ui.burner.BurnerRead
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
@@ -47,15 +49,24 @@ class BurnerGroupJsonTest {
     }
 
     @Test
-    fun directoryMatchesMemberIdsAndOnlyTeamOwnersAndAdminsCanInvite() {
-        // sidecar_team_actions.go, SidecarTeam.Members and SidecarTeam.Invite.
-        val state = """{"signed_in":true,"team":true,"role":"admin","members":[{"member_id":"$member","user_id":"account","email":"guest@example.test","role":"member"}]}"""
+    fun onlyMemberBoundPagesSupplyNamesAndOnlyTeamOwnersAndAdminsCanInvite() {
+        val entry = """{"member_id":"$member","user_id":"account","email":"guest@example.test","role":"member"}"""
+        val state = """{"signed_in":true,"team":true,"role":"admin","member_id":"$refused","members":[$entry]}"""
         val directory = BurnerGroupJson.directory(state)
         assertTrue(directory.canInvite)
-        assertEquals(setOf(member), directory.people.keys)
-        assertEquals("guest@example.test", directory.people[member]?.email)
+        assertTrue(directory.belongsTo(refused))
+        assertFalse(directory.belongsTo(member))
+        assertTrue(directory.people.isEmpty())
         assertFalse(directory.copy(role = "network_admin").canInvite)
         assertFalse(directory.copy(team = false).canInvite)
+        assertEquals(
+            BurnerRead.Ok(GroupMemberPage(listOf(GroupTeamMember(member, "", "guest@example.test")), more = true)),
+            BurnerGroupJson.members("""{"ok":true,"members":[$entry],"more":true}"""),
+        )
+        assertEquals(
+            BurnerRead.Failed(BurnerFailure("wrong_member", "")),
+            BurnerGroupJson.members("""{"ok":false,"code":"wrong_member","members":[$entry]}"""),
+        )
         assertJson("""{"after":"$member"}""", BurnerGroupJson.teamPage(member))
     }
 

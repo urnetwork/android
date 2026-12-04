@@ -3,6 +3,8 @@ package com.bringyour.network.ui.burner.group
 import com.bringyour.network.sidecar.SidecarAnswer
 import com.bringyour.network.sidecar.SidecarAnswers
 import com.bringyour.network.sidecar.SidecarJson
+import com.bringyour.network.ui.burner.BurnerFailure
+import com.bringyour.network.ui.burner.BurnerRead
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.decodeFromString
@@ -39,13 +41,14 @@ internal object BurnerGroupJson {
 
     fun directory(json: String): GroupDirectory {
         val state = SidecarJson.decodeFromString<TeamState>(json)
-        return GroupDirectory(state.team, state.signedIn, state.role, state.members.byId(), state.memberId)
+        return GroupDirectory(state.team, state.signedIn, state.role, emptyMap(), state.memberId)
     }
 
-    fun members(json: String): Pair<List<GroupTeamMember>, Boolean>? = runCatching {
+    fun members(json: String): BurnerRead<GroupMemberPage> = runCatching {
         val page = SidecarJson.decodeFromString<TeamMembers>(json)
-        if (page.ok) page.members.byId().values.toList() to page.more else null
-    }.getOrNull()
+        if (page.ok) BurnerRead.Ok(GroupMemberPage(page.members.byId().values.toList(), page.more))
+        else BurnerRead.Failed(BurnerFailure(page.code, ""))
+    }.getOrElse { BurnerRead.Failed(BurnerFailure(SidecarAnswers.CODE_MALFORMED_ANSWER, "")) }
 
     fun result(action: GroupAction, json: String): GroupResult = runCatching {
         val wire = SidecarJson.decodeFromString<ActionReply>(json)
@@ -81,11 +84,15 @@ private class TeamState(
     @SerialName("signed_in") val signedIn: Boolean,
     @SerialName("member_id") val memberId: String = "",
     val role: String = "",
-    val members: List<TeamMember> = emptyList(),
 )
 
 @Serializable
-private class TeamMembers(val ok: Boolean, val members: List<TeamMember> = emptyList(), val more: Boolean = false)
+private class TeamMembers(
+    val ok: Boolean,
+    val members: List<TeamMember> = emptyList(),
+    val more: Boolean = false,
+    val code: String = "",
+)
 
 @Serializable
 private class TeamMember(

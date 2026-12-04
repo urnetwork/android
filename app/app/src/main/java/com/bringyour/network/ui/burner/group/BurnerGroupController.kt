@@ -59,6 +59,8 @@ internal data class GroupDirectory(
 
 internal data class GroupTeamMember(val id: String, val displayName: String, val email: String)
 
+internal data class GroupMemberPage(val members: List<GroupTeamMember>, val more: Boolean)
+
 internal data class GroupMemberResult(val memberId: String, val answer: SidecarAnswer)
 
 internal class GroupInvitation(val code: String, val expiresMillis: Long) {
