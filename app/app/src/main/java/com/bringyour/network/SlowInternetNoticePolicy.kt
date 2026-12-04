@@ -80,7 +80,10 @@ internal data class SlowInternetNotice(
  * The next state for a reading of the device's transport delay at
  * [nowMillis]. [active] is whether a connection is requested: without one the
  * notice and its history start over, so the next connection is judged on its
- * own. A reading changes the phase only at the dwell's edges: the notice
+ * own. So they do while the phone has no network
+ * ([TransportDelayUi.noNetwork]): there is no connection to call slow, and
+ * the notice goes at once, with no "back to normal". A reading changes the
+ * phase only at the dwell's edges: the notice
  * appears when the slow time in the window reaches the threshold, ends its
  * minimum stay with "back to normal" once the level is 0, and comes back
  * whenever the slow time is over the threshold again.
@@ -95,7 +98,7 @@ internal fun SlowInternetNotice.observe(
     nowMillis: Long,
     sleptMillis: Long = 0L,
 ): SlowInternetNotice {
-    if (!active) {
+    if (!active || delay.noNetwork) {
         return SlowInternetNotice(phaseSinceMillis = nowMillis)
     }
     val slow = delay.slow

@@ -173,6 +173,26 @@ class SlowInternetNoticePolicyTest {
         assertEquals(70.0, next.nextCheckAtSeconds(40))
     }
 
+    // Airplane mode or a dead zone while the notice shows: with no network
+    // there is no connection to call slow (owner, 2026-12-04). The notice goes
+    // at once, with no "back to normal", and the slow time before does not
+    // count when the network comes back.
+    @Test
+    fun noNetworkEndsTheNoticeAtOnce() {
+        val shown = observed(0 to slow, 30 to slow)
+        assertEquals(SlowInternetNoticePhase.SLOW, shown.phase)
+        val offline = shown.at(31, slow.copy(noNetwork = true))
+        assertEquals(SlowInternetNoticePhase.NONE, offline.phase)
+        assertNull(offline.slowReading)
+        assertNull(offline.slowSinceMillis)
+        assertTrue(offline.slowSpans.isEmpty())
+        assertTrue(slowInternetNoticeChanged(shown, offline))
+        // back on a slow network: judged on its own, 30 s from now
+        val back = offline.at(40, slow)
+        assertEquals(SlowInternetNoticePhase.NONE, back.phase)
+        assertEquals(70.0, back.nextCheckAtSeconds(40))
+    }
+
     @Test
     fun whileShownTheNumbersAreReadAgainEveryThirtySeconds() {
         val shown = observed(0 to slow, 30 to slow)

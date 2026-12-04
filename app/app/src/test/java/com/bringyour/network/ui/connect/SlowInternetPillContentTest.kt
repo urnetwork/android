@@ -180,6 +180,19 @@ class SlowInternetPillContentTest {
         assertNull(next(recovered, normal, hidden = true))
     }
 
+    // Airplane mode or a dead zone: with no network there is no connection to
+    // call slow (owner, 2026-12-04). The pill goes at once, as when the
+    // reading goes away, and says nothing about being back to normal.
+    @Test
+    fun noNetworkTakesThePillAway() {
+        val shown = SlowInternetPillContent(slow)
+        assertNull(next(shown, slow.copy(noNetwork = true)))
+        assertNull(next(shown, normal.copy(noNetwork = true)))
+        assertNull(next(null, slow.copy(noNetwork = true)))
+        // the network back and still slow: the slow content again
+        assertEquals(SlowInternetPillContent(slow), next(null, slow))
+    }
+
     // nothing shown, a normal reading shows nothing: no recovered state
     // without a slow spell on screen (the pill appearing, one that left, or a
     // return to the screen: its stop forgets what the pill showed)

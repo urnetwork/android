@@ -69,8 +69,9 @@ internal data class SlowInternetPillContent(
          * - on a return to normal from the slow content, the recovered
          *   state, which then holds;
          * - null, the pill leaving, when the reading goes away (not
-         *   [available]: no connection is requested) or something more
-         *   severe has the top of the screen ([hidden]). Neither is a
+         *   [available]: no connection is requested; or the phone has no
+         *   network, [TransportDelayUi.noNetwork]) or something more severe
+         *   has the top of the screen ([hidden]). None of these is a
          *   recovery.
          */
         fun next(
@@ -79,7 +80,7 @@ internal data class SlowInternetPillContent(
             available: Boolean,
             hidden: Boolean,
         ): SlowInternetPillContent? {
-            if (hidden || !available) {
+            if (hidden || !available || delay.noNetwork) {
                 return null
             }
             if (delay.slow) {
