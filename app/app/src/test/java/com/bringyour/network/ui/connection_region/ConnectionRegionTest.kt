@@ -195,6 +195,65 @@ class ConnectionRegionTest {
         )
     }
 
+    private fun stallPrompt() = CantReachPrompt(
+        cantReachText = { it.contains("no such host") },
+        cantReachOnStall = { previous, current -> current == "platform-unreachable" && previous != current },
+    )
+
+    // MainService reports with the app closed. The prompt stayed up until the
+    // user closed it, so an outage of the night before showed over a connection
+    // that worked when the app was opened.
+    @Test
+    fun aStallsPromptGoesOnceTheWindowSaysSomethingElse() {
+        val prompt = stallPrompt()
+        prompt.reportStall("evaluating", "platform-unreachable")
+        assertTrue(prompt.visible.value)
+        // still so
+        prompt.reportStall("platform-unreachable", "platform-unreachable")
+        assertTrue(prompt.visible.value)
+        assertFalse(prompt.reportStall("platform-unreachable", "evaluating"))
+        assertFalse(prompt.visible.value)
+        // the next turn raises it again
+        assertTrue(prompt.reportStall("evaluating", "platform-unreachable"))
+        assertTrue(prompt.visible.value)
+        // the connection ended
+        prompt.reportStall("platform-unreachable", "")
+        assertFalse(prompt.visible.value)
+    }
+
+    @Test
+    fun anApiFailuresPromptOutlastsTheWindowsDiagnosis() {
+        // raised by the failure alone
+        val failed = stallPrompt()
+        failed.report(Exception("no such host"))
+        failed.reportStall("", "evaluating")
+        assertTrue(failed.visible.value)
+        // by the failure, then the window
+        failed.reportStall("evaluating", "platform-unreachable")
+        failed.reportStall("platform-unreachable", "evaluating")
+        assertTrue(failed.visible.value)
+
+        // by the window, then the failure
+        val both = stallPrompt()
+        both.reportStall("evaluating", "platform-unreachable")
+        both.report(Exception("no such host"))
+        both.reportStall("platform-unreachable", "evaluating")
+        assertTrue(both.visible.value)
+    }
+
+    @Test
+    fun aClosedPromptStaysClosed() {
+        val prompt = stallPrompt()
+        prompt.reportStall("evaluating", "platform-unreachable")
+        prompt.dismiss()
+        prompt.reportStall("platform-unreachable", "platform-unreachable")
+        assertFalse(prompt.visible.value)
+        // and does not take down a failure's after it
+        prompt.report(Exception("no such host"))
+        prompt.reportStall("platform-unreachable", "evaluating")
+        assertTrue(prompt.visible.value)
+    }
+
     @Test
     fun theWindowStatusListenerReportsEveryDiagnosisToThePrompt() {
         val file = listOf("", "app/", "app/app/")
@@ -208,8 +267,12 @@ class ConnectionRegionTest {
         )
         assertTrue(update, update.contains("CantReachPrompt.shared.reportStall(windowStallReason, stallReason)"))
         assertTrue(update, update.contains("windowStallReason = stallReason"))
-        // a new device starts from no diagnosis
+        // a new device starts from no diagnosis, and the last one's prompt goes
         assertTrue(source.contains("windowStatusChangeSub = null\n        windowStallReason = \"\""))
+        val detach = source.substring(
+            source.indexOf("    private fun detachDeviceBindings(closePacketFlow: Boolean) {"),
+        ).substringBefore("windowStallReason = \"\"")
+        assertTrue(detach, detach.contains("CantReachPrompt.shared.reportStall(windowStallReason, \"\")"))
     }
 
     @Test

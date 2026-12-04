@@ -437,7 +437,11 @@ internal interface InsufficientBalanceSession {
  * and a connection is requested (a supporter plan or a balance poll at entry
  * defers it), and replaced in place if that stops being true (the tunnel came up,
  * or went away). It is removed when the episode ends or the user disconnects. A
- * disconnect does not re-arm it within the episode. Not thread safe; feed it from
+ * disconnect does not re-arm it within the episode.
+ *
+ * The plan and the balance poll only exist in the ui, so only [update] posts an
+ * episode's notice. The ui runs while the app is in front; what the device says
+ * reaches the notice at any time ([deviceChanged]). Not thread safe; feed it from
  * one thread.
  */
 internal class InsufficientBalanceMonitor(
@@ -446,6 +450,9 @@ internal class InsufficientBalanceMonitor(
     private var noticePosted = false
     private var noticeShown = false
     private var noticeSaid: Pair<Boolean, RefusedTraffic>? = null
+
+    // the balance came back with the notice up: a refusal brings it back
+    private var noticeWithdrawn = false
 
     fun update(
         insufficientBalance: Boolean,
@@ -457,10 +464,12 @@ internal class InsufficientBalanceMonitor(
     ) {
         if (!insufficientBalance) {
             noticePosted = false
+            noticeWithdrawn = false
             hideNotice()
             return
         }
         if (!connectRequested) {
+            noticeWithdrawn = false
             hideNotice()
             return
         }
@@ -470,13 +479,46 @@ internal class InsufficientBalanceMonitor(
             return
         }
         val traffic = refusedTraffic(connectRequested = true, tunnelStarted = tunnelStarted)
-        val said = dataLimit to traffic
-        if (!noticePosted || (noticeShown && said != noticeSaid)) {
-            noticePosted = true
-            noticeShown = true
-            noticeSaid = said
-            session.postNotice(dataLimit, traffic)
+        if (!noticePosted || (noticeShown && (dataLimit to traffic) != noticeSaid)) {
+            postNotice(dataLimit, traffic)
         }
+    }
+
+    /**
+     * The device's contract status, connection request or tunnel changed,
+     * whether or not the ui runs. It never posts an episode's first notice, which
+     * needs the plan. A notice that shows goes once the balance is back or the
+     * connection ends (its own Disconnect, with the app closed), comes back with
+     * a refusal after the balance came back, and says what the traffic is doing
+     * now.
+     */
+    fun deviceChanged(insufficientBalance: Boolean, connectRequested: Boolean, tunnelStarted: Boolean) {
+        if (!insufficientBalance) {
+            noticePosted = false
+        }
+        if (!connectRequested) {
+            noticeWithdrawn = false
+            hideNotice()
+            return
+        }
+        if (!insufficientBalance) {
+            noticeWithdrawn = noticeWithdrawn || noticeShown
+            hideNotice()
+            return
+        }
+        val dataLimit = noticeSaid?.first ?: return
+        val traffic = refusedTraffic(connectRequested = true, tunnelStarted = tunnelStarted)
+        if (noticeWithdrawn || (noticeShown && (dataLimit to traffic) != noticeSaid)) {
+            postNotice(dataLimit, traffic)
+        }
+    }
+
+    private fun postNotice(dataLimit: Boolean, traffic: RefusedTraffic) {
+        noticePosted = true
+        noticeShown = true
+        noticeWithdrawn = false
+        noticeSaid = dataLimit to traffic
+        session.postNotice(dataLimit, traffic)
     }
 
     private fun hideNotice() {

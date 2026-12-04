@@ -235,6 +235,100 @@ class InsufficientBalancePolicyTest {
         assertEquals(listOf("post", "cancel"), session.events)
     }
 
+    // The ui feeds the monitor only while the app is in front. The notice was up
+    // after its own Disconnect, after the balance came back, and after a sign out,
+    // until the app was opened.
+    @Test
+    fun theNoticesOwnDisconnectTakesItAwayWithTheAppClosed() {
+        val session = RecordingSession()
+        val monitor = InsufficientBalanceMonitor(session)
+        monitor.observe()
+        monitor.deviceChanged(insufficientBalance = true, connectRequested = false, tunnelStarted = true)
+        assertEquals(listOf("post", "cancel"), session.events)
+        // the sdk clears the contract status with the connection, and a sign out
+        // ends both: nothing more to take away
+        monitor.deviceChanged(insufficientBalance = false, connectRequested = false, tunnelStarted = false)
+        assertEquals(listOf("post", "cancel"), session.events)
+    }
+
+    @Test
+    fun theNoticeGoesOnceTheBalanceIsBackWithTheAppClosed() {
+        val session = RecordingSession()
+        val monitor = InsufficientBalanceMonitor(session)
+        monitor.observe()
+        monitor.deviceChanged(insufficientBalance = false, connectRequested = true, tunnelStarted = true)
+        assertEquals(listOf("post", "cancel"), session.events)
+        // out again: it comes back, once
+        monitor.deviceChanged(insufficientBalance = true, connectRequested = true, tunnelStarted = true)
+        monitor.deviceChanged(insufficientBalance = true, connectRequested = true, tunnelStarted = true)
+        assertEquals(listOf("post", "cancel", "post"), session.events)
+        // and the ui, back in front, does not post it again
+        monitor.observe()
+        assertEquals(listOf("post", "cancel", "post"), session.events)
+    }
+
+    @Test
+    fun theNoticeSaysWhatTheTrafficDoesWithTheAppClosed() {
+        val session = RecordingSession()
+        val monitor = InsufficientBalanceMonitor(session)
+        monitor.observe(dataLimit = true, currentPlan = Plan.Supporter)
+        monitor.deviceChanged(insufficientBalance = true, connectRequested = true, tunnelStarted = false)
+        monitor.deviceChanged(insufficientBalance = true, connectRequested = true, tunnelStarted = false)
+        monitor.deviceChanged(insufficientBalance = true, connectRequested = true, tunnelStarted = true)
+        assertEquals(
+            listOf(true to RefusedTraffic.HELD, true to RefusedTraffic.NOT_PROTECTED, true to RefusedTraffic.HELD),
+            session.said,
+        )
+    }
+
+    @Test
+    fun theDeviceAloneNeverPostsAnEpisodesFirstNotice() {
+        val session = RecordingSession()
+        val monitor = InsufficientBalanceMonitor(session)
+        monitor.deviceChanged(insufficientBalance = true, connectRequested = true, tunnelStarted = true)
+        assertEquals(emptyList<String>(), session.events)
+        // nor one after a disconnect, which does not re-arm it
+        monitor.observe()
+        monitor.deviceChanged(insufficientBalance = true, connectRequested = false, tunnelStarted = true)
+        monitor.deviceChanged(insufficientBalance = true, connectRequested = true, tunnelStarted = true)
+        assertEquals(listOf("post", "cancel"), session.events)
+    }
+
+    @Test
+    fun theUisEndOfTheEpisodeEndsIt() {
+        val session = RecordingSession()
+        val monitor = InsufficientBalanceMonitor(session)
+        monitor.observe()
+        monitor.deviceChanged(insufficientBalance = false, connectRequested = true, tunnelStarted = true)
+        monitor.observe(insufficientBalance = false)
+        // the next refusal is a new episode, whose first notice is the ui's
+        monitor.deviceChanged(insufficientBalance = true, connectRequested = true, tunnelStarted = true)
+        assertEquals(listOf("post", "cancel"), session.events)
+        monitor.observe()
+        assertEquals(listOf("post", "cancel", "post"), session.events)
+    }
+
+    @Test
+    fun theAppTellsTheMonitorOfEveryDeviceChange() {
+        val application = mainSource("MainApplication.kt")
+        fun block(start: String, end: String): String {
+            val from = application.indexOf(start)
+            assertTrue(start, 0 <= from)
+            return application.substring(from, application.indexOf(end, from))
+        }
+        for (listener in listOf(
+            "deviceConnectSub = device?.addConnectChangeListener {",
+            "tunnelChangeSub = device?.addTunnelChangeListener {",
+            "contractStatusChangeSub = device?.addContractStatusChangeListener {",
+        )) {
+            assertTrue(listener, block(listener, "\n        }\n").contains("insufficientBalanceDeviceChanged()"))
+        }
+        // and once the device is gone, at a sign out
+        val stop = block("    fun stop() {", "\n    }\n")
+        val cleared = stop.indexOf("deviceManager.clearDevice()")
+        assertTrue(stop, 0 <= cleared && cleared < stop.indexOf("insufficientBalanceDeviceChanged()"))
+    }
+
     @Test
     fun captureKeptWhileOutOfBalanceUntilUserDisconnects() {
         // out of balance there is no live exit, but connect stays requested

@@ -160,6 +160,11 @@ fun isUrnetworkUnreachable(
  * report failures, and a signed-in connect reports its window's diagnosis; the
  * prompt opens the connection region picker. It never changes the region
  * itself. The rules are the sdk's (`cantReachText`, `cantReachOnStall`).
+ *
+ * The window reports with the app closed too, and the prompt shows when the app
+ * is next in front. So a prompt the window raised goes once the window says
+ * something else: the app opened hours later does not say what was over long
+ * before. Safe for concurrent use.
  */
 class CantReachPrompt(
     private val cantReachText: (String) -> Boolean = ::sdkIsCantReachError,
@@ -168,6 +173,9 @@ class CantReachPrompt(
     private val visibleState = MutableStateFlow(false)
     val visible: StateFlow<Boolean> = visibleState.asStateFlow()
 
+    // the window's diagnosis that alone raised the prompt, null while none did
+    private var raisedByStallReason: String? = null
+
     /**
      * Shows the prompt when `err` is a network-level failure. True when shown.
      */
@@ -175,26 +183,40 @@ class CantReachPrompt(
         if (!isUrnetworkUnreachable(err, cantReachText)) {
             return false
         }
-        visibleState.value = true
+        synchronized(this) {
+            raisedByStallReason = null
+            visibleState.value = true
+        }
         return true
     }
 
     /**
      * A signed-in connect's window report: shows the prompt when its
      * diagnosis has just turned to the platform being unreachable, once per
-     * turn, as Windows does. `previousStallReason` is the diagnosis of the
-     * report before. True when shown.
+     * turn, as Windows does, and takes away the one it raised when its
+     * diagnosis turns to anything else. `previousStallReason` is the diagnosis
+     * of the report before. True when shown.
      */
     fun reportStall(previousStallReason: String, stallReason: String): Boolean {
-        if (!cantReachOnStall(previousStallReason, stallReason)) {
-            return false
+        val shown = cantReachOnStall(previousStallReason, stallReason)
+        synchronized(this) {
+            if (shown) {
+                if (!visibleState.value) {
+                    raisedByStallReason = stallReason
+                }
+                visibleState.value = true
+            } else if (raisedByStallReason != null && raisedByStallReason != stallReason) {
+                dismiss()
+            }
         }
-        visibleState.value = true
-        return true
+        return shown
     }
 
     fun dismiss() {
-        visibleState.value = false
+        synchronized(this) {
+            raisedByStallReason = null
+            visibleState.value = false
+        }
     }
 
     companion object {
