@@ -3,6 +3,7 @@ package com.bringyour.network.widgets
 import android.content.Context
 import android.os.Handler
 import android.os.HandlerThread
+import android.os.SystemClock
 import android.util.Log
 import com.bringyour.network.DeviceManager
 import com.bringyour.network.TransportDelayUi
@@ -112,7 +113,7 @@ class WidgetSnapshotWriter(
     private var dashboardPostQuantumUnavailable: String? = null
     private var lastWritten: WidgetTunnelSnapshot? = null
     private var contractRefreshPending = false
-    private var lastContractRefreshAt = 0L
+    private var lastContractRefreshAt: Long? = null
 
     private val routineReload = WidgetReloadThrottle(handler, ROUTINE_RELOAD_INTERVAL_MILLIS) { refresh.reloadAll() }
     private val providerReload = WidgetReloadThrottle(handler, PROVIDER_RELOAD_INTERVAL_MILLIS) { refresh.reloadProviderGlobe() }
@@ -425,18 +426,16 @@ class WidgetSnapshotWriter(
 
     private fun scheduleContractRefresh() {
         if (contractRefreshPending) return
-        val elapsed = System.currentTimeMillis() - lastContractRefreshAt
-        val delay = (CONTRACT_REFRESH_INTERVAL_MILLIS - elapsed).coerceAtLeast(0)
         contractRefreshPending = true
         handler.postDelayed({
             contractRefreshPending = false
             refreshContracts()
-        }, delay)
+        }, widgetWaitMillis(lastContractRefreshAt, SystemClock.elapsedRealtime(), CONTRACT_REFRESH_INTERVAL_MILLIS))
     }
 
     private fun refreshContracts() {
         val vc = contractsVc ?: return
-        lastContractRefreshAt = System.currentTimeMillis()
+        lastContractRefreshAt = SystemClock.elapsedRealtime()
         val snapshot = contractSnapshots(vc.contractRows)
         val membershipChanged = membership(snapshot) != membership(contracts)
         contracts = snapshot
@@ -620,22 +619,22 @@ class WidgetReloadThrottle(
     private val intervalMillis: Long,
     private val reload: () -> Unit,
 ) {
-    private var lastReloadAt = 0L
+    private var lastReloadAt: Long? = null
     private var pending: Runnable? = null
 
     fun request(urgent: Boolean = false) {
-        val now = System.currentTimeMillis()
-        if (urgent || intervalMillis <= now - lastReloadAt) {
-            fire(now)
+        val waitMillis = widgetWaitMillis(lastReloadAt, SystemClock.elapsedRealtime(), intervalMillis)
+        if (urgent || waitMillis == 0L) {
+            fire()
             return
         }
         if (pending != null) return
         val runnable = Runnable {
             pending = null
-            fire(System.currentTimeMillis())
+            fire()
         }
         pending = runnable
-        handler.postDelayed(runnable, intervalMillis - (now - lastReloadAt))
+        handler.postDelayed(runnable, waitMillis)
     }
 
     fun cancel() {
@@ -643,9 +642,18 @@ class WidgetReloadThrottle(
         pending = null
     }
 
-    private fun fire(now: Long) {
+    private fun fire() {
         cancel()
-        lastReloadAt = now
+        lastReloadAt = SystemClock.elapsedRealtime()
         reload()
     }
 }
+
+/**
+ * How long a widget step that runs at most once per [intervalMillis] waits, 0
+ * for none. [lastAtMillis] is when it last ran, null before the first. Never
+ * longer than the interval, whatever the clock did: on the phone's time, a
+ * clock set back an hour held the widgets for that hour.
+ */
+internal fun widgetWaitMillis(lastAtMillis: Long?, nowMillis: Long, intervalMillis: Long): Long =
+    if (lastAtMillis == null) 0L else (lastAtMillis + intervalMillis - nowMillis).coerceIn(0L, intervalMillis)
