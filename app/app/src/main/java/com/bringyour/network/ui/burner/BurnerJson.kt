@@ -55,6 +55,7 @@ internal object BurnerJson {
                                 addresses = member.addresses.orEmpty(),
                             )
                         },
+                        repoId = group.repoId,
                     )
                 },
             categories = requireNotNull(state.categories) { "a book without its categories" }
@@ -217,6 +218,7 @@ private class AddressJson(
 private class GroupJson(
     val address: String = "",
     @SerialName("local_part") val localPart: String = "",
+    @SerialName("repo_id") val repoId: String = "",
     val known: Boolean = false,
     val manages: Boolean = false,
     val members: List<MemberJson>? = null,

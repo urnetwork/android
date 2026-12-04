@@ -155,6 +155,7 @@ class BurnerMailWiringTest {
         assertTrue(panes.contains("{ navController.closeBurnerList(place) }"))
         val close = between(panes, "internal fun NavController.closeBurnerList(", "\n}\n")
         assertTrue(close.contains("popBackStack<BurnerRoute.CategoryInbox>(inclusive = true)"))
+        assertTrue(close.contains("place is BurnerMailPlace.Inbox && place.fromGroup -> popBackStack<BurnerRoute.Inbox>(inclusive = true)"))
     }
 
     @Test

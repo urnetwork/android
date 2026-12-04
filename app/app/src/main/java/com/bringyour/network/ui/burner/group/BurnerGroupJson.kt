@@ -1,0 +1,112 @@
+package com.bringyour.network.ui.burner.group
+
+import com.bringyour.network.sidecar.SidecarAnswer
+import com.bringyour.network.sidecar.SidecarAnswers
+import com.bringyour.network.sidecar.SidecarJson
+import kotlinx.serialization.SerialName
+import kotlinx.serialization.Serializable
+import kotlinx.serialization.decodeFromString
+import kotlinx.serialization.json.add
+import kotlinx.serialization.json.buildJsonObject
+import kotlinx.serialization.json.put
+import kotlinx.serialization.json.putJsonArray
+
+internal object BurnerGroupJson {
+    fun request(action: GroupAction): String = buildJsonObject {
+        when (action) {
+            is GroupAction.Create -> {
+                put("local_part", action.localPart)
+                put("display_name", action.displayName)
+                put("private", action.isPrivate)
+                putJsonArray("member_ids") { action.memberIds.forEach { add(it) } }
+            }
+            is GroupAction.Add -> {
+                put("group", action.localPart)
+                putJsonArray("member_ids") { action.memberIds.forEach { add(it) } }
+            }
+            is GroupAction.Remove -> {
+                put("group", action.localPart)
+                put("member_id", action.memberId)
+            }
+            is GroupAction.Delete -> put("local_part", action.localPart)
+            is GroupAction.Invite -> put("email", action.email)
+        }
+    }.toString()
+
+    fun teamPage(after: String): String = buildJsonObject {
+        if (after.isNotEmpty()) put("after", after)
+    }.toString()
+
+    fun directory(json: String): GroupDirectory {
+        val state = SidecarJson.decodeFromString<TeamState>(json)
+        return GroupDirectory(state.team, state.signedIn, state.role, state.members.byId())
+    }
+
+    fun members(json: String): Pair<List<GroupTeamMember>, Boolean>? = runCatching {
+        val page = SidecarJson.decodeFromString<TeamMembers>(json)
+        if (page.ok) page.members.byId().values.toList() to page.more else null
+    }.getOrNull()
+
+    fun result(action: GroupAction, json: String): GroupResult = runCatching {
+        val wire = SidecarJson.decodeFromString<ActionReply>(json)
+        val answer = SidecarAnswers.ofJson(json)
+        val outcome = if (answer is SidecarAnswer.Done) SidecarAnswer.Done("") else answer
+        val invitation = if (action is GroupAction.Invite && wire.ok) {
+            require(wire.invite.isNotBlank())
+            GroupInvitation(wire.invite, wire.expireMillis)
+        } else {
+            null
+        }
+        GroupResult(
+            outcome = outcome,
+            added = wire.added,
+            failed = wire.failed.map {
+                val refusal = if (it.approvalId.isNotEmpty()) SidecarAnswer.ApprovalPending(it.approvalId)
+                else SidecarAnswer.Refused(it.code, it.message)
+                GroupMemberResult(it.memberId, refusal)
+            },
+            invitation = invitation,
+        )
+    }.getOrElse {
+        GroupResult(SidecarAnswer.Refused(SidecarAnswers.CODE_MALFORMED_ANSWER, ""))
+    }
+}
+
+private fun List<TeamMember>.byId(): Map<String, GroupTeamMember> =
+    filter { it.memberId.isNotEmpty() }.associate { it.memberId to GroupTeamMember(it.memberId, it.displayName, it.email) }
+
+@Serializable
+private class TeamState(
+    val team: Boolean,
+    @SerialName("signed_in") val signedIn: Boolean,
+    val role: String = "",
+    val members: List<TeamMember> = emptyList(),
+)
+
+@Serializable
+private class TeamMembers(val ok: Boolean, val members: List<TeamMember> = emptyList(), val more: Boolean = false)
+
+@Serializable
+private class TeamMember(
+    @SerialName("member_id") val memberId: String,
+    // The present SDK exposes email. A future display name can fill this field.
+    @SerialName("display_name") val displayName: String = "",
+    val email: String = "",
+)
+
+@Serializable
+private class ActionReply(
+    val ok: Boolean,
+    val added: List<String> = emptyList(),
+    val failed: List<MemberFailure> = emptyList(),
+    val invite: String = "",
+    @SerialName("expire_millis") val expireMillis: Long = 0,
+)
+
+@Serializable
+private class MemberFailure(
+    @SerialName("member_id") val memberId: String,
+    val code: String = "",
+    val message: String = "",
+    @SerialName("approval_id") val approvalId: String = "",
+)

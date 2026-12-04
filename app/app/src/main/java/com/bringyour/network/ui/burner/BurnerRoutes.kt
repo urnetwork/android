@@ -23,7 +23,7 @@ sealed interface BurnerRoute {
 
     // B4 and B20, one inbox by its address
     @Serializable
-    data class Inbox(val address: String) : BurnerRoute
+    data class Inbox(val address: String, val fromGroup: Boolean = false) : BurnerRoute
 
     // B12, a message by its id
     @Serializable
@@ -56,6 +56,10 @@ sealed interface BurnerRoute {
     // B16, a group by its address
     @Serializable
     data class Group(val address: String) : BurnerRoute
+
+    // B17, people to add to the current group
+    @Serializable
+    data class GroupPeople(val address: String) : BurnerRoute
 
     // B10 and B11
     @Serializable
@@ -96,7 +100,6 @@ internal fun burnerComing(route: BurnerRoute): BurnerComing? = when (route) {
     BurnerRoute.AllInboxes, is BurnerRoute.Inbox, is BurnerRoute.Message, is BurnerRoute.Search -> null
     is BurnerRoute.Compose, is BurnerRoute.Reply, is BurnerRoute.Forward, BurnerRoute.Outbox, is BurnerRoute.Kept -> null
     is BurnerRoute.Category, is BurnerRoute.CategoryInbox, is BurnerRoute.CategoryLogin, BurnerRoute.NewCategory -> null
-    BurnerRoute.NewGroup -> BurnerComing(R.string.burner_new_group, R.string.burner_coming_new_group_line)
-    is BurnerRoute.Group -> BurnerComing(R.string.burner_group, R.string.burner_coming_group_line)
+    BurnerRoute.NewGroup, is BurnerRoute.Group, is BurnerRoute.GroupPeople -> null
     BurnerRoute.Indexer -> BurnerComing(R.string.burner_indexer, R.string.burner_coming_indexer_line)
 }

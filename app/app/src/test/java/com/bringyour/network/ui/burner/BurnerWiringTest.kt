@@ -178,10 +178,12 @@ class BurnerWiringTest {
         assertTrue(graph.contains("composable<Route.BurnerHome> {"))
         val built = listOf("AllInboxes", "Inbox", "CategoryInbox", "Message", "Search", "Compose", "Reply", "Forward", "Outbox", "Kept")
         val categories = listOf("Category", "NewCategory", "CategoryLogin")
+        val groups = listOf("Group", "NewGroup", "GroupPeople")
         for (route in BurnerRoute::class.sealedSubclasses.mapNotNull { it.simpleName }) {
             val screen = when (route) {
                 in built -> "burnerScreen<BurnerRoute.$route> {"
                 in categories -> "burnerCategoryScreen<BurnerRoute.$route>(navController) {"
+                in groups -> "burnerGroupScreen<BurnerRoute.$route>(navController) {"
                 else -> "burnerComingScreen<BurnerRoute.$route>(navController)"
             }
             assertTrue(route, graph.contains(screen))

@@ -1,0 +1,77 @@
+package com.bringyour.network.ui.burner.group
+
+import com.bringyour.network.sidecar.SidecarAnswer
+import com.bringyour.network.sidecar.SidecarAnswers
+import com.bringyour.network.sidecar.SidecarJson
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
+import org.junit.Test
+
+class BurnerGroupJsonTest {
+    private val member = "02000000-0000-0000-0000-000000000000"
+    private val refused = "09000000-0000-0000-0000-000000000000"
+
+    @Test
+    fun createsAGroupWithTheChosenMemberIdsAndKeepsThePartialReceipt() {
+        // sdk/sidecar_mail_book_test.go, TestMailBookGroupActions.
+        val action = GroupAction.Create("cabin", "Cabin trip", false, listOf(member, refused))
+        assertJson(
+            """{"local_part":"cabin","display_name":"Cabin trip","private":false,"member_ids":["$member","$refused"]}""",
+            BurnerGroupJson.request(action),
+        )
+        val answer = BurnerGroupJson.result(
+            action,
+            """{"ok":true,"added":["$member"],"failed":[{"member_id":"$refused","code":"MAIL_REFUSED","message":"group full"}]}""",
+        )
+        assertEquals(SidecarAnswer.Done(""), answer.outcome)
+        assertEquals(listOf(member), answer.added)
+        assertEquals(listOf(GroupMemberResult(refused, SidecarAnswer.Refused("MAIL_REFUSED", "group full"))), answer.failed)
+    }
+
+    @Test
+    fun aFailedMemberKeepsTheirApprovalAndOtherSuccessfulMembers() {
+        val action = GroupAction.Add("cabin", listOf(member, refused))
+        assertJson("""{"group":"cabin","member_ids":["$member","$refused"]}""", BurnerGroupJson.request(action))
+        val answer = BurnerGroupJson.result(
+            action,
+            """{"ok":false,"added":["$member"],"failed":[{"member_id":"$refused","approval_id":"held"}]}""",
+        )
+        assertTrue(answer.outcome is SidecarAnswer.Refused)
+        assertEquals(listOf(member), answer.added)
+        assertEquals(listOf(GroupMemberResult(refused, SidecarAnswer.ApprovalPending("held"))), answer.failed)
+        assertJson("""{"group":"cabin","member_id":"$member"}""", BurnerGroupJson.request(GroupAction.Remove("cabin", member)))
+        assertJson("""{"local_part":"cabin"}""", BurnerGroupJson.request(GroupAction.Delete("cabin")))
+    }
+
+    @Test
+    fun directoryMatchesMemberIdsAndOnlyTeamOwnersAndAdminsCanInvite() {
+        // sidecar_team_actions.go, SidecarTeam.Members and SidecarTeam.Invite.
+        val state = """{"signed_in":true,"team":true,"role":"admin","members":[{"member_id":"$member","user_id":"account","email":"guest@example.test","role":"member"}]}"""
+        val directory = BurnerGroupJson.directory(state)
+        assertTrue(directory.canInvite)
+        assertEquals(setOf(member), directory.people.keys)
+        assertEquals("guest@example.test", directory.people[member]?.email)
+        assertFalse(directory.copy(role = "network_admin").canInvite)
+        assertFalse(directory.copy(team = false).canInvite)
+        assertJson("""{"after":"$member"}""", BurnerGroupJson.teamPage(member))
+    }
+
+    @Test
+    fun anInviteIsOnlyInThePrivateReceipt() {
+        val action = GroupAction.Invite("guest@example.test")
+        val result = BurnerGroupJson.result(action, """{"ok":true,"invite":"test-code","expire_millis":2000,"fragment":false}""")
+        assertEquals("test-code", result.invitation?.code)
+        assertEquals(2000L, result.invitation?.expiresMillis)
+        assertFalse(result.toString().contains("test-code"))
+        assertEquals(SidecarAnswer.Done(""), result.outcome)
+        val missing = BurnerGroupJson.result(action, """{"ok":true,"invite_id":"$member"}""")
+        assertNull(missing.invitation)
+        assertEquals(SidecarAnswers.CODE_MALFORMED_ANSWER, (missing.outcome as SidecarAnswer.Refused).code)
+    }
+
+    private fun assertJson(expected: String, actual: String) {
+        assertEquals(SidecarJson.parseToJsonElement(expected), SidecarJson.parseToJsonElement(actual))
+    }
+}

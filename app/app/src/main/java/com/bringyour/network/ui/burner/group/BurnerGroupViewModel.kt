@@ -1,0 +1,204 @@
+package com.bringyour.network.ui.burner.group
+
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import com.bringyour.network.sidecar.SidecarAnswer
+import com.bringyour.network.sidecar.SidecarAnswers
+import com.bringyour.network.sidecar.SidecarHost
+import com.bringyour.network.sidecar.SidecarSdkAccess
+import com.bringyour.network.sidecar.SidecarSubs
+import com.bringyour.network.sidecar.executeOrDrop
+import com.bringyour.network.ui.burner.BurnerAddressCheck
+import com.bringyour.network.ui.burner.BurnerBook
+import com.bringyour.network.ui.burner.BurnerFailure
+import com.bringyour.network.ui.burner.BurnerFolder
+import com.bringyour.network.ui.burner.BurnerHears
+import com.bringyour.network.ui.burner.BurnerJson
+import com.bringyour.network.ui.burner.BurnerListRequest
+import com.bringyour.network.ui.burner.BurnerMailJson
+import com.bringyour.network.ui.burner.BurnerMailListener
+import com.bringyour.network.ui.burner.BurnerMailSettings
+import com.bringyour.network.ui.burner.BurnerRead
+import com.bringyour.network.ui.burner.SdkBurnerMail
+import com.bringyour.network.ui.burner.burnerCount
+import com.bringyour.network.ui.burner.burnerLine
+import com.bringyour.network.ui.burner.burnerSchedule
+import com.bringyour.network.ui.burner.burnerSender
+import com.bringyour.sdk.Api
+import com.bringyour.sdk.Sidecar
+import com.bringyour.sdk.SidecarTeam
+import com.bringyour.sdk.SidecarTeamListener
+import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.launch
+import java.util.concurrent.ExecutorService
+import java.util.concurrent.Executors
+import java.util.Locale
+import javax.inject.Inject
+
+@HiltViewModel
+class BurnerGroupViewModel @Inject constructor(
+    host: SidecarHost,
+    access: SidecarSdkAccess,
+) : ViewModel() {
+    private val mailWorker = Executors.newSingleThreadExecutor { Thread(it, "burner-groups-mail") }
+    private val teamWorker = Executors.newSingleThreadExecutor { Thread(it, "burner-groups-team") }
+    internal val settings = GroupSettings.default()
+    internal val model = BurnerGroupScreenModel<Sidecar>(
+        openController = { sidecar, bookChanged, inboxChanged, teamChanged ->
+            SdkGroupController(
+                sidecar, { access.apiFor(sidecar) }, mailWorker, teamWorker, settings,
+                bookChanged, inboxChanged, teamChanged,
+            )
+        },
+        post = { block -> viewModelScope.launch { block() } },
+        schedule = burnerSchedule(viewModelScope),
+        nowMillis = System::currentTimeMillis,
+        settings = settings,
+    )
+
+    init {
+        viewModelScope.launch { host.state.collect { model.setHost(it) } }
+        viewModelScope.launch { access.sidecar.collect { model.setSidecar(it) } }
+    }
+
+    override fun onCleared() {
+        model.close()
+        mailWorker.shutdown()
+        teamWorker.shutdown()
+        super.onCleared()
+    }
+}
+
+private class SdkGroupController(
+    private val sidecar: Sidecar,
+    private val api: () -> Api?,
+    mailWorker: ExecutorService,
+    private val teamWorker: ExecutorService,
+    private val settings: GroupSettings,
+    bookChanged: () -> Unit,
+    inboxChanged: () -> Unit,
+    private val teamChanged: () -> Unit,
+) : BurnerGroupController {
+    private val mail = SdkBurnerMail(
+        sidecar,
+        mailWorker,
+        object : BurnerMailListener {
+            override fun onBookChanged() = bookChanged()
+            override fun onInboxChanged() = Unit
+        },
+        setOf(BurnerHears.BOOK),
+    )
+    private val inbox = SdkBurnerMail(
+        sidecar,
+        mailWorker,
+        object : BurnerMailListener {
+            override fun onBookChanged() = Unit
+            override fun onInboxChanged() = inboxChanged()
+        },
+        setOf(BurnerHears.INBOX),
+    )
+    private val mailSettings = BurnerMailSettings.default()
+    private val teamSubs = SidecarSubs()
+    private var team: SidecarTeam? = null
+
+    override val owner: String get() = mail.owner
+
+    override fun book(answer: (BurnerRead<BurnerBook>) -> Unit) =
+        mail.read(answer) { BurnerJson.book(it.book().state()) }
+
+    override fun check(localPart: String, answer: (BurnerRead<BurnerAddressCheck>) -> Unit) =
+        mail.read(answer) { BurnerJson.check(it.book().checkAddress(localPart)) }
+
+    override fun directory(memberIds: Set<String>, answer: (BurnerRead<GroupDirectory>) -> Unit) {
+        teamWorker.executeOrDrop {
+            val result = runCatching {
+                val controller = teamForSession() ?: return@executeOrDrop answer(BurnerRead.Failed(unavailable()))
+                val state = BurnerGroupJson.directory(controller.state())
+                if (!state.team || memberIds.isEmpty()) {
+                    BurnerRead.Ok(state.copy(people = emptyMap()))
+                } else {
+                    val people = state.people.toMutableMap()
+                    var cursor = ""
+                    for (page in 0 until settings.teamPageLimit) {
+                        val (members, more) = BurnerGroupJson.members(controller.members(BurnerGroupJson.teamPage(cursor))) ?: break
+                        members.associateByTo(people) { it.id }
+                        val next = members.lastOrNull()?.id.orEmpty()
+                        if (!more || next.isEmpty() || next == cursor || people.keys.containsAll(memberIds)) break
+                        cursor = next
+                    }
+                    BurnerRead.Ok(state.copy(people = people.filterKeys { it in memberIds }))
+                }
+            }.getOrElse { BurnerRead.Failed(unavailable()) }
+            answer(result)
+        }
+    }
+
+    private fun teamForSession(): SidecarTeam? {
+        val networkApi = api() ?: return null
+        return team ?: sidecar.team().also { opened ->
+            opened.setApi(networkApi)
+            teamSubs.add { opened.addListener(SidecarTeamListener { runCatching { teamChanged() } }) }
+            team = opened
+        }
+    }
+
+    override fun preview(address: String, answer: (BurnerRead<GroupPreview>) -> Unit) =
+        inbox.read(answer) { mail ->
+            val controller = mail.inbox()
+            val request = BurnerListRequest(BurnerFolder.INBOX, address, "", settings.previewLimit)
+            val page = BurnerMailJson.page(controller.list(BurnerMailJson.listRequest(request)))
+            if (page is BurnerRead.Failed) return@read page
+            val unread = runCatching { BurnerJson.unread(controller.state()) as? BurnerRead.Ok }.getOrNull()?.value
+            val count = unread?.let {
+                burnerCount(it.addresses[address.lowercase(Locale.ROOT)] ?: 0, it.complete, settings.home)
+            }
+            val recent = (page as BurnerRead.Ok).value.mail.filter { it.address.equals(address, ignoreCase = true) }.map {
+                GroupPreviewMessage(it.id, burnerSender(it.from, mailSettings).shown, burnerLine(it.subject), !it.seen)
+            }
+            BurnerRead.Ok(GroupPreview(count, recent))
+        }
+
+    override fun change(action: GroupAction, answer: (GroupResult) -> Unit) {
+        if (action is GroupAction.Invite) {
+            teamWorker.executeOrDrop {
+                val result = runCatching {
+                    val controller = teamForSession() ?: return@executeOrDrop answer(refused(unavailable()))
+                    if (!BurnerGroupJson.directory(controller.state()).canInvite) {
+                        refused(BurnerFailure("role", ""))
+                    } else {
+                        BurnerGroupJson.result(action, controller.invite(BurnerGroupJson.request(action)))
+                    }
+                }.getOrElse { refused(BurnerFailure(SidecarAnswers.CODE_ERROR, "")) }
+                answer(result)
+            }
+            return
+        }
+        mail.ask(refuse = { answer(refused(it)) }) { opened ->
+            val book = opened.book()
+            val request = BurnerGroupJson.request(action)
+            val response = when (action) {
+                is GroupAction.Create -> book.createGroup(request)
+                is GroupAction.Add -> book.addGroupMembers(request)
+                is GroupAction.Remove -> book.removeGroupMember(request)
+                is GroupAction.Delete -> book.deleteAddress(request)
+                is GroupAction.Invite -> error("team invite is not a mail action")
+            }
+            answer(BurnerGroupJson.result(action, response))
+        }
+    }
+
+    override fun close() {
+        mail.close()
+        inbox.close()
+        teamWorker.executeOrDrop { teamSubs.close() }
+    }
+
+    private fun refused(failure: BurnerFailure) = GroupResult(
+        SidecarAnswer.Refused(
+            failure.code,
+            failure.message.takeUnless { failure.code == SidecarAnswers.CODE_ERROR }.orEmpty(),
+        ),
+    )
+
+    private fun unavailable() = BurnerFailure(BurnerFailure.CODE_UNAVAILABLE, "")
+}

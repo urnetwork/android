@@ -29,6 +29,7 @@ class BurnerRoutesTest {
         BurnerRoute.NewCategory,
         BurnerRoute.NewGroup,
         BurnerRoute.Group("family@net.example"),
+        BurnerRoute.GroupPeople("family@net.example"),
         BurnerRoute.Indexer,
         BurnerRoute.Compose("sam@net.example"),
         BurnerRoute.Reply("202611/4d010000-0000-0000-0000-000000000000"),
@@ -51,8 +52,10 @@ class BurnerRoutesTest {
                 null,
                 null,
                 null,
-                R.string.burner_new_group,
-                R.string.burner_group,
+                // group creation, group details and adding people are built
+                null,
+                null,
+                null,
                 R.string.burner_indexer,
                 // and so are writing a message, in its three ways, and the Outbox
                 null,
@@ -65,7 +68,7 @@ class BurnerRoutesTest {
         )
         // every line is its own
         val lines = routes.mapNotNull { burnerComing(it)?.lineId }
-        assertEquals(3, lines.size)
+        assertEquals(1, lines.size)
         assertEquals(lines.size, lines.toSet().size)
     }
 

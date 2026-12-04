@@ -1,0 +1,251 @@
+package com.bringyour.network.ui.burner.group
+
+import com.bringyour.network.sidecar.SidecarAnswer
+import com.bringyour.network.sidecar.SidecarHostState
+import com.bringyour.network.ui.burner.BurnerAddressCheck
+import com.bringyour.network.ui.burner.BurnerBook
+import com.bringyour.network.ui.burner.BurnerCount
+import com.bringyour.network.ui.burner.BurnerCoverage
+import com.bringyour.network.ui.burner.BurnerGroup
+import com.bringyour.network.ui.burner.BurnerMember
+import com.bringyour.network.ui.burner.BurnerPerson
+import com.bringyour.network.ui.burner.BurnerRead
+import com.bringyour.network.ui.burner.BurnerTimer
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
+import org.junit.Test
+
+class BurnerGroupScreenModelTest {
+    @Test
+    fun onlyTheCurrentCheckedAddressCanCreateTheGroup() {
+        val fixture = Fixture(GroupPlace.New)
+        val model = fixture.model
+        model.editLocalPart(" Ca Bin ")
+        fixture.timers.removeFirst().run()
+        val stale = fixture.controller.checks.removeFirst()
+        assertEquals("cabin", stale.localPart)
+        model.editLocalPart("trip")
+        stale.answer(BurnerRead.Ok(BurnerAddressCheck("cabin@net.test", true, "")))
+        fixture.posted()
+        assertFalse(model.ui.canCreate)
+        fixture.timers.removeFirst().run()
+        fixture.controller.checks.removeFirst().answer(BurnerRead.Ok(BurnerAddressCheck("trip@net.test", true, "")))
+        fixture.posted()
+        model.editDisplayName("Cabin trip")
+        model.editPrivate(true)
+        model.togglePerson(peer)
+        model.togglePerson("outside the book")
+        model.create()
+        model.create()
+        val call = fixture.controller.changes.single()
+        assertEquals(GroupAction.Create("trip", "Cabin trip", true, listOf(me, peer)), call.action)
+        call.answer(GroupResult(SidecarAnswer.ApprovalPending("approval")))
+        fixture.posted()
+        assertFalse(model.ui.created)
+        assertEquals("", model.ui.createdAddress)
+        assertEquals(1, fixture.controller.changes.size)
+        model.create()
+        fixture.controller.changes.removeLast().answer(GroupResult(SidecarAnswer.Done(""), added = listOf(me, peer)))
+        fixture.posted()
+        assertTrue(model.ui.created)
+        assertEquals("", model.ui.createdAddress)
+        fixture.answerBook(snapshot(listOf(group.copy(address = "trip@net.test", localPart = "trip"))))
+        assertEquals("trip@net.test", model.ui.createdAddress)
+    }
+
+    @Test
+    fun alreadyAddedAndUnknownPeopleCannotBeSentBackToTheSdk() {
+        val fixture = Fixture(GroupPlace.AddPeople(address))
+        assertEquals(listOf(peer, third), fixture.model.ui.candidates.map { it.id })
+        fixture.model.togglePerson(me)
+        fixture.model.togglePerson("unknown")
+        assertFalse(fixture.model.ui.canAdd)
+        fixture.model.togglePerson(peer)
+        fixture.model.togglePerson(third)
+        fixture.model.addSelected()
+        val request = fixture.controller.changes.removeFirst()
+        assertEquals(GroupAction.Add("cabin", listOf(peer, third)), request.action)
+        val refused = SidecarAnswer.Refused("MAIL_REFUSED", "group full")
+        request.answer(GroupResult(refused, added = listOf(peer), failed = listOf(GroupMemberResult(third, refused))))
+        fixture.posted()
+        assertEquals(setOf(third), fixture.model.ui.selected)
+        assertEquals(third, fixture.model.ui.result?.failed?.single()?.memberId)
+    }
+
+    @Test
+    fun replacingAGroupsRepoCancelsConfirmationAndTheOldRemoveAction() {
+        val fixture = Fixture(GroupPlace.Detail(address), snapshot(listOf(group.copy(members = group.members + peerRow))))
+        fixture.model.askDelete()
+        assertTrue(fixture.model.ui.confirmingDelete)
+        val replaced = group.copy(repoId = "new repo", members = group.members + peerRow)
+        fixture.controller.bookChanged()
+        fixture.posted()
+        fixture.answerBook(snapshot(listOf(replaced)))
+        fixture.model.delete()
+        fixture.model.remove(peer, group.repoId)
+        assertTrue(fixture.controller.changes.isEmpty())
+        fixture.model.askDelete()
+        fixture.model.delete()
+        assertEquals(GroupAction.Delete("cabin"), fixture.controller.changes.single().action)
+    }
+
+    @Test
+    fun theManagersRemoveUsesTheExactBookMemberAndLocalPart() {
+        val managed = group.copy(members = group.members + peerRow)
+        val fixture = Fixture(GroupPlace.Detail(address), snapshot(listOf(managed)))
+        fixture.model.remove("unknown", group.repoId)
+        fixture.model.remove(me, group.repoId)
+        assertTrue(fixture.controller.changes.isEmpty())
+        fixture.model.remove(peer, group.repoId)
+        assertEquals(GroupAction.Remove("cabin", peer), fixture.controller.changes.single().action)
+    }
+
+    @Test
+    fun readOnlyGroupsKeepTheirScopedPreviewAndCannotBeChanged() {
+        val fixture = Fixture(GroupPlace.Detail(address), snapshot(listOf(group.copy(manages = false))))
+        fixture.model.askDelete()
+        fixture.model.delete()
+        fixture.model.remove(me, group.repoId)
+        assertTrue(fixture.controller.changes.isEmpty())
+        val read = fixture.controller.previews.removeFirst()
+        assertEquals(address, read.address)
+        val preview = GroupPreview(BurnerCount(2, false), listOf(GroupPreviewMessage("message", "Guest", "Hello", true)))
+        read.answer(BurnerRead.Ok(preview))
+        fixture.posted()
+        assertEquals(preview, fixture.model.ui.preview)
+        fixture.controller.inboxChanged()
+        fixture.posted()
+        val late = fixture.controller.previews.removeFirst()
+        fixture.model.hide()
+        late.answer(BurnerRead.Ok(preview))
+        fixture.posted()
+        assertNull(fixture.model.ui.preview)
+    }
+
+    @Test
+    fun inviteCodeIsShownOnlyForAnExplicitAuthorizedActionAndClearsOnHide() {
+        val fixture = Fixture(GroupPlace.AddPeople(address))
+        fixture.answerDirectory(GroupDirectory(false, true, "owner", emptyMap()))
+        fixture.model.askInvite()
+        assertFalse(fixture.model.ui.inviting)
+        fixture.controller.teamChanged()
+        fixture.posted()
+        fixture.answerDirectory(GroupDirectory(true, true, "owner", emptyMap()))
+        fixture.model.askInvite()
+        fixture.model.editInviteEmail("guest@example.test")
+        fixture.model.sendInvite()
+        val first = fixture.controller.changes.removeFirst()
+        assertEquals("guest@example.test", (first.action as GroupAction.Invite).email)
+        val invite = GroupInvitation("test-invitation", 3000)
+        first.answer(GroupResult(SidecarAnswer.Done(""), invitation = invite))
+        fixture.posted()
+        assertEquals(invite, fixture.model.ui.invitation)
+        assertTrue(fixture.model.mayCopy(invite))
+        fixture.model.hide()
+        assertNull(fixture.model.ui.invitation)
+        assertFalse(fixture.model.mayCopy(invite))
+        fixture.model.show(GroupPlace.AddPeople(address))
+        fixture.model.askInvite()
+        fixture.model.editInviteEmail("another@example.test")
+        fixture.model.sendInvite()
+        val late = fixture.controller.changes.removeFirst()
+        fixture.model.hide()
+        late.answer(GroupResult(SidecarAnswer.Done(""), invitation = invite))
+        fixture.posted()
+        assertNull(fixture.model.ui.invitation)
+    }
+
+    private class Fixture(place: GroupPlace, initial: BurnerBook = snapshot()) {
+        private val posts = ArrayDeque<() -> Unit>()
+        val timers = ArrayDeque<Later>()
+        lateinit var controller: Fake
+            private set
+        val model = BurnerGroupScreenModel<String>(
+            openController = { owner, book, inbox, team -> Fake(owner, book, inbox, team).also { controller = it } },
+            post = { posts.addLast(it) },
+            schedule = { _, block ->
+                val timer = Later(block)
+                timers.addLast(timer)
+                BurnerTimer { timer.cancelled = true }
+            },
+            nowMillis = { 1000 },
+        )
+
+        init {
+            model.setHost(SidecarHostState.Online)
+            model.setSidecar("owner")
+            model.show(place)
+            answerBook(initial)
+        }
+
+        fun answerBook(book: BurnerBook) {
+            controller.books.removeFirst()(BurnerRead.Ok(book))
+            posted()
+        }
+
+        fun answerDirectory(directory: GroupDirectory) {
+            controller.directories.removeFirst()(BurnerRead.Ok(directory))
+            posted()
+        }
+
+        fun posted() {
+            while (posts.isNotEmpty()) posts.removeFirst()()
+        }
+    }
+
+    private class Later(private val block: () -> Unit) {
+        var cancelled = false
+        fun run() { if (!cancelled) block() }
+    }
+
+    private class Check(val localPart: String, val answer: (BurnerRead<BurnerAddressCheck>) -> Unit)
+    private class Change(val action: GroupAction, val answer: (GroupResult) -> Unit)
+    private class Preview(val address: String, val answer: (BurnerRead<GroupPreview>) -> Unit)
+
+    private class Fake(
+        override val owner: String,
+        val bookChanged: () -> Unit,
+        val inboxChanged: () -> Unit,
+        val teamChanged: () -> Unit,
+    ) : BurnerGroupController {
+        val books = ArrayDeque<(BurnerRead<BurnerBook>) -> Unit>()
+        val checks = ArrayDeque<Check>()
+        val changes = ArrayDeque<Change>()
+        val directories = ArrayDeque<(BurnerRead<GroupDirectory>) -> Unit>()
+        val previews = ArrayDeque<Preview>()
+
+        override fun book(answer: (BurnerRead<BurnerBook>) -> Unit) = books.addLast(answer)
+
+        override fun check(localPart: String, answer: (BurnerRead<BurnerAddressCheck>) -> Unit) =
+            checks.addLast(Check(localPart, answer))
+
+        override fun change(action: GroupAction, answer: (GroupResult) -> Unit) = changes.addLast(Change(action, answer))
+
+        override fun directory(memberIds: Set<String>, answer: (BurnerRead<GroupDirectory>) -> Unit) = directories.addLast(answer)
+
+        override fun preview(address: String, answer: (BurnerRead<GroupPreview>) -> Unit) = previews.addLast(Preview(address, answer))
+
+        override fun close() = Unit
+    }
+
+    private companion object {
+        const val address = "cabin@net.test"
+        const val me = "me"
+        const val peer = "peer"
+        const val third = "third"
+        val peerRow = BurnerMember(peer, false, listOf("peer@net.test"))
+        val group = BurnerGroup(address, "cabin", true, true, listOf(BurnerMember(me, true, emptyList())), "repo")
+
+        fun snapshot(groups: List<BurnerGroup> = listOf(group)) = BurnerBook(
+            BurnerCoverage.INDEXER, "", emptyList(), groups, emptyList(),
+            listOf(
+                BurnerPerson(me, "owner", true, listOf("me@net.test")),
+                BurnerPerson(peer, "member", false, peerRow.addresses),
+                BurnerPerson(third, "member", false, listOf("third@net.test")),
+            ),
+            emptyMap(),
+        )
+    }
+}

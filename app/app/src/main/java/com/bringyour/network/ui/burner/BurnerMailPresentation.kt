@@ -26,7 +26,7 @@ internal sealed interface BurnerMailPlace {
     data object AllInboxes : BurnerMailPlace
 
     // B4 and B20: one inbox, with its folders
-    data class Inbox(val address: String) : BurnerMailPlace
+    data class Inbox(val address: String, val fromGroup: Boolean = false) : BurnerMailPlace
 
     // B14: every address under the category's burner label
     data class Category(val label: String) : BurnerMailPlace

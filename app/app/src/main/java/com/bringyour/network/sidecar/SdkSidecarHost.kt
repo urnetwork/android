@@ -14,6 +14,7 @@ import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.ProcessLifecycleOwner
 import com.bringyour.network.DeviceManager
 import com.bringyour.network.isCredentialStorageUnlocked
+import com.bringyour.sdk.Api
 import com.bringyour.sdk.DeviceLocal
 import com.bringyour.sdk.Sdk
 import com.bringyour.sdk.Sidecar
@@ -81,6 +82,7 @@ class SdkSidecarHost @Inject constructor(
     )
 
     private val sidecarFlow = MutableStateFlow<Sidecar?>(null)
+    private val appSession = MutableStateFlow<SdkSidecarSession?>(null)
 
     private val windowSidecarFlow = MutableStateFlow<Sidecar?>(null)
 
@@ -113,7 +115,11 @@ class SdkSidecarHost @Inject constructor(
         records = PreferencesSidecarEnrollmentRecords(context),
         post = { block -> mainHandler.post(block) },
         onEvent = { event -> eventsFlow.tryEmit(event) },
-        onSessionChanged = { session -> sidecarFlow.value = (session as? SdkSidecarSession)?.sidecar },
+        onSessionChanged = { session ->
+            val opened = session as? SdkSidecarSession
+            appSession.value = opened
+            sidecarFlow.value = opened?.sidecar
+        },
         onWindowSessionChanged = { session -> windowSidecarFlow.value = (session as? SdkSidecarSession)?.sidecar },
     )
 
@@ -124,6 +130,9 @@ class SdkSidecarHost @Inject constructor(
     override val detail: StateFlow<SidecarHostDetail> get() = lifecycle.detail
 
     override val sidecar: StateFlow<Sidecar?> = sidecarFlow.asStateFlow()
+
+    override fun apiFor(sidecar: Sidecar): Api? =
+        appSession.value?.takeIf { it.sidecar === sidecar }?.networkApi()
 
     /**
      * The Sidecar a search window holds open in the background, or null while
@@ -310,7 +319,7 @@ internal class SdkSidecarRuntime(
         }
         val sidecar = Sdk.newSidecarLocal(networkSpace, keyStore(), null, sidecarSettings)
         try {
-            SidecarOpenResult.Opened(SdkSidecarSession(context, sidecar, listener, settleClose))
+            SidecarOpenResult.Opened(SdkSidecarSession(context, sidecar, listener, settleClose) { account.device.api })
         } catch (e: Throwable) {
             sidecar.close()
             throw e
@@ -333,6 +342,7 @@ internal class SdkSidecarSession(
     val sidecar: Sidecar,
     listener: SidecarSessionListener,
     private val settleClose: (() -> Unit) -> Unit,
+    val networkApi: () -> Api?,
 ) : SidecarSession<DeviceLocal> {
     private val eventSub: Sub = sidecar.addEventListener { event ->
         val hostEvent = event?.let { runCatching { SdkSidecarHostEvents.of(it) }.getOrNull() }

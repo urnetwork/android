@@ -367,7 +367,7 @@ private fun BurnerNameField(
 
 /** What the sdk says of the name, in a line whose room is always there. */
 @Composable
-private fun BurnerCheckLine(check: BurnerCheck, onCheckAgain: () -> Unit) {
+internal fun BurnerCheckLine(check: BurnerCheck, onCheckAgain: () -> Unit) {
     Row(
         modifier = Modifier
             .fillMaxWidth()

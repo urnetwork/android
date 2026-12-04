@@ -1,5 +1,6 @@
 package com.bringyour.network.sidecar
 
+import com.bringyour.sdk.Api
 import com.bringyour.sdk.Sidecar
 import kotlinx.coroutines.flow.StateFlow
 
@@ -17,4 +18,7 @@ import kotlinx.coroutines.flow.StateFlow
 interface SidecarSdkAccess {
     // the open Sidecar of the signed-in network, or null while none is open
     val sidecar: StateFlow<Sidecar?>
+
+    /** The signed-in device's API for the exact app session that owns [sidecar]. */
+    fun apiFor(sidecar: Sidecar): Api?
 }

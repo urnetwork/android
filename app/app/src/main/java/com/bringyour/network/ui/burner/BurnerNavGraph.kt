@@ -18,6 +18,8 @@ import com.bringyour.network.ui.burner.compose.BurnerOutboxScreen
 import com.bringyour.network.ui.burner.search.BurnerSearchScreen
 import com.bringyour.network.ui.burner.category.BurnerCategoryScreen
 import com.bringyour.network.ui.burner.category.CategoryPlace
+import com.bringyour.network.ui.burner.group.BurnerGroupScreen
+import com.bringyour.network.ui.burner.group.GroupPlace
 
 /**
  * Burner's screens, inside the Burner tab's graph (Route.BurnerContainer):
@@ -45,7 +47,8 @@ internal fun NavGraphBuilder.burnerScreens(
     }
     burnerScreen<BurnerRoute.AllInboxes> { BurnerMailListPlace(navController, BurnerMailPlace.AllInboxes) }
     burnerScreen<BurnerRoute.Inbox> { entry ->
-        BurnerMailListPlace(navController, BurnerMailPlace.Inbox(entry.toRoute<BurnerRoute.Inbox>().address))
+        val route = entry.toRoute<BurnerRoute.Inbox>()
+        BurnerMailListPlace(navController, BurnerMailPlace.Inbox(route.address, route.fromGroup))
     }
     burnerScreen<BurnerRoute.CategoryInbox> { entry ->
         BurnerMailListPlace(navController, BurnerMailPlace.Category(entry.toRoute<BurnerRoute.CategoryInbox>().label))
@@ -66,8 +69,9 @@ internal fun NavGraphBuilder.burnerScreens(
     burnerCategoryScreen<BurnerRoute.Category>(navController) { CategoryPlace.Detail(it.label) }
     burnerCategoryScreen<BurnerRoute.NewCategory>(navController) { CategoryPlace.New }
     burnerCategoryScreen<BurnerRoute.CategoryLogin>(navController) { CategoryPlace.Login(it.label, it.entryId) }
-    burnerComingScreen<BurnerRoute.NewGroup>(navController)
-    burnerComingScreen<BurnerRoute.Group>(navController)
+    burnerGroupScreen<BurnerRoute.NewGroup>(navController) { GroupPlace.New }
+    burnerGroupScreen<BurnerRoute.Group>(navController) { GroupPlace.Detail(it.address) }
+    burnerGroupScreen<BurnerRoute.GroupPeople>(navController) { GroupPlace.AddPeople(it.address) }
     burnerComingScreen<BurnerRoute.Indexer>(navController)
     burnerScreen<BurnerRoute.Compose> { entry ->
         BurnerWritingPlace<BurnerRoute.Compose>(navController, BurnerComposePlace.New(entry.toRoute<BurnerRoute.Compose>().from))
@@ -100,6 +104,28 @@ private inline fun <reified T : BurnerRoute> NavGraphBuilder.burnerCategoryScree
             viewModel = hiltViewModel(),
             onBack = { navController.popBackStack<T>(inclusive = true) },
             open = { route -> navController.navigate(route) { launchSingleTop = true } },
+        )
+    }
+}
+
+private inline fun <reified T : BurnerRoute> NavGraphBuilder.burnerGroupScreen(
+    navController: NavController,
+    crossinline place: (T) -> GroupPlace,
+) {
+    burnerScreen<T> { entry ->
+        val current = place(entry.toRoute<T>())
+        BurnerGroupScreen(
+            place = current,
+            viewModel = hiltViewModel(),
+            onBack = { navController.popBackStack<T>(inclusive = true) },
+            open = { route ->
+                navController.navigate(route) {
+                    if (current == GroupPlace.New && route is BurnerRoute.Group) {
+                        popUpTo<BurnerRoute.NewGroup> { inclusive = true }
+                    }
+                    launchSingleTop = true
+                }
+            },
         )
     }
 }

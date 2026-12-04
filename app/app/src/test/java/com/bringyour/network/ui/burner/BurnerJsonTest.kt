@@ -53,6 +53,7 @@ class BurnerJsonTest {
                         BurnerMember("01000000-0000-0000-0000-000000000000", me = true, listOf("admin@net.example", "sam@net.example")),
                         BurnerMember("02000000-0000-0000-0000-000000000000", me = false, listOf("dana@net.example")),
                     ),
+                    repoId = "0f000000-0000-0000-0000-000000000000",
                 ),
             ),
             state.groups,

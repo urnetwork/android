@@ -111,6 +111,7 @@ internal data class BurnerGroup(
     // this device may add and remove its people
     val manages: Boolean,
     val members: List<BurnerMember>,
+    val repoId: String = "",
 )
 
 internal data class BurnerMember(

@@ -129,7 +129,8 @@ internal fun rememberBurnerPanes(navController: NavController): BurnerPanes {
 /** The list of mail a place in the back stack shows, null for any other screen. */
 internal fun NavBackStackEntry.burnerPlace(): BurnerMailPlace? = when {
     destination.hasRoute<BurnerRoute.AllInboxes>() -> BurnerMailPlace.AllInboxes
-    destination.hasRoute<BurnerRoute.Inbox>() -> BurnerMailPlace.Inbox(toRoute<BurnerRoute.Inbox>().address)
+    destination.hasRoute<BurnerRoute.Inbox>() ->
+        toRoute<BurnerRoute.Inbox>().let { BurnerMailPlace.Inbox(it.address, it.fromGroup) }
     destination.hasRoute<BurnerRoute.CategoryInbox>() ->
         BurnerMailPlace.Category(toRoute<BurnerRoute.CategoryInbox>().label)
     else -> null
@@ -138,8 +139,10 @@ internal fun NavBackStackEntry.burnerPlace(): BurnerMailPlace? = when {
 // what a row of the home opened, null for a screen no row does
 private fun NavBackStackEntry.burnerRoute(): BurnerRoute? = when {
     destination.hasRoute<BurnerRoute.AllInboxes>() -> BurnerRoute.AllInboxes
-    destination.hasRoute<BurnerRoute.Inbox>() -> toRoute<BurnerRoute.Inbox>()
+    destination.hasRoute<BurnerRoute.Inbox>() ->
+        toRoute<BurnerRoute.Inbox>().let { if (it.fromGroup) BurnerRoute.Group(it.address) else it }
     destination.hasRoute<BurnerRoute.Group>() -> toRoute<BurnerRoute.Group>()
+    destination.hasRoute<BurnerRoute.GroupPeople>() -> BurnerRoute.Group(toRoute<BurnerRoute.GroupPeople>().address)
     destination.hasRoute<BurnerRoute.Category>() -> toRoute<BurnerRoute.Category>()
     destination.hasRoute<BurnerRoute.CategoryInbox>() -> BurnerRoute.Category(toRoute<BurnerRoute.CategoryInbox>().label)
     destination.hasRoute<BurnerRoute.CategoryLogin>() -> BurnerRoute.Category(toRoute<BurnerRoute.CategoryLogin>().label)
@@ -199,7 +202,9 @@ internal fun RowScope.BurnerStartPanes(
                             place = place,
                             viewModel = rememberEntryViewModel(entry),
                             chosen = panes.message,
-                            onBack = if (BurnerPane.HOME in panes.start && place !is BurnerMailPlace.Category) {
+                            onBack = if (BurnerPane.HOME in panes.start && place !is BurnerMailPlace.Category &&
+                                (place as? BurnerMailPlace.Inbox)?.fromGroup != true
+                            ) {
                                 null
                             } else {
                                 { navController.closeBurnerList(place) }
@@ -244,10 +249,10 @@ internal fun NavController.openFromBurnerList(route: BurnerRoute) {
 
 /** The list's parent, whether the list is a pane or a destination of its own. */
 internal fun NavController.closeBurnerList(place: BurnerMailPlace) {
-    if (place is BurnerMailPlace.Category) {
-        popBackStack<BurnerRoute.CategoryInbox>(inclusive = true)
-    } else {
-        popBackStack(Route.BurnerHome, inclusive = false)
+    when {
+        place is BurnerMailPlace.Category -> popBackStack<BurnerRoute.CategoryInbox>(inclusive = true)
+        place is BurnerMailPlace.Inbox && place.fromGroup -> popBackStack<BurnerRoute.Inbox>(inclusive = true)
+        else -> popBackStack(Route.BurnerHome, inclusive = false)
     }
 }
 
