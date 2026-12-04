@@ -45,8 +45,8 @@ internal object WorkJobReconcile {
     /**
      * Cancels the leftover work at once, and once WorkManager has done that,
      * the leftover jobs on a thread of their own, unless this install already
-     * reconciled. Never throws. Main thread, after the application state is
-     * initialized.
+     * reconciled. Never throws. Any thread: the startup's, never the main
+     * thread (MainApplication.startWorkManager).
      */
     fun start(context: Context, workManager: WorkManager) {
         val appContext = context.applicationContext

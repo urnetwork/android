@@ -58,8 +58,13 @@ import dagger.hilt.android.HiltAndroidApp
 import java.io.File
 import java.lang.ref.WeakReference
 import javax.inject.Inject
+import java.util.concurrent.Executors
 import kotlin.concurrent.thread
+import kotlin.coroutines.resume
 import kotlin.math.min
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.suspendCancellableCoroutine
+import kotlinx.coroutines.withContext
 import com.bringyour.network.ui.connect.AccountSignInNotices
 import com.bringyour.network.ui.connect.connectRequested
 import com.bringyour.network.ui.connect.runOnDevice
@@ -576,23 +581,29 @@ class MainApplication : Application(), Configuration.Provider {
 
     /**
      * The application's startup (ApplicationStartup): the sdk's own startup on
-     * a thread of its own (prepareSdkStartup), then the rest on the main thread
-     * (initializeApplicationState), posted there when the sdk's part ends.
+     * a thread of its own (prepareSdkStartup), then the rest posted to the main
+     * thread when the sdk's part ends (completeApplicationState): the app's
+     * listeners and the active network space there, the saved session's device
+     * built and configured on the device thread and published back on the main
+     * thread (restoreSavedSession). WorkManager's first getInstance runs on a
+     * thread of its own once the state is ready (startWorkManager).
      * Application.onCreate only starts it, so the component the process was
-     * started for runs first, within its own deadline.
+     * started for runs first, within its own deadline, and the main thread
+     * never waits for any of it.
      *
      * What may run before the state is ready, and what waits for it:
-     * - Until initializeApplicationState has run, the device and the active
-     *   network space read null and the main thread reads no other sdk state.
-     * - The launcher, LoginActivity, draws its first frame without waiting and
-     *   continues its creation once the state is ready (whenApplicationStateReady).
-     * - What needs the state at once finishes the startup on the main thread
-     *   (ensureApplicationStateInitialized), as onCreate did before:
-     *   MainActivity, QuickConnectActivity, MainService's start command, the
-     *   tile's tap, the notification's disconnect, the unlock restore, a
-     *   sign-out, and a widget's entry (Glance composes on the main thread).
-     * - The boot and package restores and the tile's listening run once the
-     *   state is ready, without holding the main thread.
+     * - Until the saved session's device is published, the device and its
+     *   settings read as signed out (DeviceManager's getters never wait), and
+     *   until initializeApplicationState has run, so does the active network
+     *   space.
+     * - Every screen draws its first frame without waiting and continues its
+     *   creation once the state is ready (whenApplicationStateReady):
+     *   LoginActivity, the launcher, MainActivity, a task the system restores,
+     *   and QuickConnectActivity.
+     * - What acts on the device runs once the state is ready, without holding
+     *   the main thread: MainService's start command, the tile's tap and its
+     *   listening, the notification's disconnect, the boot, package and unlock
+     *   restores, a sign-out, and a widget's entry (awaitApplicationState).
      * - A worker thread waits off the main thread (awaitApplicationStateReady).
      */
     private val applicationStartup = ApplicationStartup(
@@ -600,9 +611,24 @@ class MainApplication : Application(), Configuration.Provider {
         runOnStartupThread = { work -> thread(name = "app-startup") { work() } },
         // the completion, on the main thread. A handler of its own: this runs
         // on the startup thread, and mainHandler is created on the main thread
-        onPrepared = { Handler(Looper.getMainLooper()).post { ensureApplicationStateInitialized() } },
+        onPrepared = { Handler(Looper.getMainLooper()).post { completeApplicationState() } },
     )
     private val applicationStartupSettings = ApplicationStartupSettings()
+
+    /**
+     * The saved sessions' devices, built and configured off the main thread
+     * and published on it (DeviceRestore, restoreSavedSession): the startup's,
+     * and a network space change's. One device thread, so restores run one at
+     * a time, in the order they began.
+     */
+    private val deviceRestoreExecutor by lazy {
+        Executors.newSingleThreadExecutor { Thread(it, "device-restore") }
+    }
+    private val deviceRestore = DeviceRestore(
+        runOnDeviceThread = { work -> deviceRestoreExecutor.execute(work) },
+        // a handler of its own: this runs on the device thread
+        runOnMainThread = { work -> Handler(Looper.getMainLooper()).post(work) },
+    )
 
     // Bound only by the dedicated test runner before onCreate; ordinary app
     // instances retain api alt. Consumed before even persisted spaces load.
@@ -1225,21 +1251,36 @@ class MainApplication : Application(), Configuration.Provider {
     /**
      * Waits for the application state on a worker thread, at most
      * ApplicationStartupSettings.workerReadyTimeoutMillis; whether it is ready.
-     * On the main thread it initializes the state at once instead
-     * (ensureApplicationStateInitialized): a wait there would block the
-     * completion, which runs on the main thread. Before the user unlocks there
-     * is no state to wait for: false at once.
+     * The main thread never waits: it reads whether the state is ready, and
+     * runs what needs it once it is (whenApplicationStateReady); a wait there
+     * would block the completion, which runs on the main thread. Before the
+     * user unlocks there is no state to wait for: false at once.
      */
     fun awaitApplicationStateReady(): Boolean {
         if (!isCredentialStorageUnlocked()) {
             return applicationStateInitialized
         }
-        if (Looper.myLooper() == mainLooper) {
-            ensureApplicationStateInitialized()
-            return applicationStateInitialized
-        }
         startApplicationState()
+        if (Looper.myLooper() == mainLooper) {
+            return applicationStartup.isReady
+        }
         return applicationStartup.awaitReady(applicationStartupSettings.workerReadyTimeoutMillis)
+    }
+
+    /**
+     * Suspends until the application state is ready, holding no thread; at
+     * once before the user unlocks, when there is no state to wait for. Starts
+     * the startup when nothing has. Any dispatcher.
+     */
+    suspend fun awaitApplicationState() {
+        if (!isCredentialStorageUnlocked() || applicationStartup.isReady) {
+            return
+        }
+        withContext(Dispatchers.Main) {
+            suspendCancellableCoroutine { continuation ->
+                whenApplicationStateReady(null) { continuation.resume(Unit) }
+            }
+        }
     }
 
     /**
@@ -1345,13 +1386,15 @@ class MainApplication : Application(), Configuration.Provider {
     }
 
     /**
-     * Initializes the application state now, for a caller that needs it at
-     * once: waits for the sdk's startup on the startup thread when it is still
-     * running (starting it when nothing has), then runs the rest here. The
-     * startup posts this to the main thread itself when the sdk's part ends, so
-     * every process start reaches it. Main thread.
+     * The startup's completion, posted to the main thread once the sdk's part
+     * has ended on the startup thread (applicationStartup): the app's
+     * listeners and the active network space here, then the saved session's
+     * device, built off the main thread and published here
+     * (restoreSavedSession). The state is ready once that has ended. Nothing
+     * here waits for another thread: every process start reaches this through
+     * the startup's own post. Main thread.
      */
-    fun ensureApplicationStateInitialized() {
+    private fun completeApplicationState() {
         if (applicationStateInitialized || applicationStateInitializing) return
         check(isCredentialStorageUnlocked()) {
             "Credential encrypted application state is unavailable during Direct Boot"
@@ -1359,21 +1402,48 @@ class MainApplication : Application(), Configuration.Provider {
         check(android.os.Looper.myLooper() == mainLooper) {
             "Application state must be initialized on the main looper"
         }
+        // a failed sdk startup ends the process here, as it ended
+        // Application.onCreate before
+        applicationStartup.prepareFailure?.let { throw it }
         applicationStateInitializing = true
         try {
-            // the main thread waits here only while the sdk's part still runs,
-            // as it waited for the whole startup in onCreate before
-            applicationStartup.awaitPrepared()
-            initializeApplicationState()
-            applicationStateInitialized = true
-            if (directBootState.credentialRestorePending) {
-                directBootState.markCredentialRestoreComplete()
+            initializeApplicationState {
+                applicationStateInitializing = false
+                applicationStateInitialized = true
+                if (directBootState.credentialRestorePending) {
+                    directBootState.markCredentialRestoreComplete()
+                }
+                // after the state is set: what waited for it may read it
+                applicationStartup.markReady()
+                // WorkManager's start, after the state as before, never on
+                // the main thread
+                thread(name = "work-start") { startWorkManager() }
             }
-        } finally {
+        } catch (e: Throwable) {
             applicationStateInitializing = false
+            throw e
         }
-        // after the state is set: what waited for it may read it
-        applicationStartup.markReady()
+    }
+
+    /**
+     * WorkManager's first getInstance, which opens its database (and loads
+     * kotlin-reflect for it), and the reconcile of the work older builds left
+     * (WorkJobReconcile): on a thread of its own once the application state is
+     * ready, so its workers find the state as before, and never on the main
+     * thread (Play Android vitals, 60 days to 12-04: ANRs under WorkManager's
+     * initialization on the main thread). A later call from the main thread
+     * finds it initialized. Never throws.
+     */
+    private fun startWorkManager() {
+        runCatching {
+            // Older builds installed a 15-minute periodic worker whose body
+            // became empty, many times over (WorkJobReconcile). Merely leaving
+            // it registered still wakes the app indefinitely, and its jobs
+            // filled JobScheduler, so remove the work and the jobs it left.
+            WorkJobReconcile.start(this, WorkManager.getInstance(this))
+        }.onFailure {
+            Log.e(TAG, "[work]could not start WorkManager: ${it.message}", it)
+        }
     }
 
     /**
@@ -1383,8 +1453,7 @@ class MainApplication : Application(), Configuration.Provider {
      * the network country, the network space manager and the bundled space.
      * It reads and writes nothing the main thread reads before
      * initializeApplicationState: the provider's fields are volatile and the
-     * rest is the sdk's own. It never waits on the main thread, which may be
-     * waiting for it (ensureApplicationStateInitialized).
+     * rest is the sdk's own. It never waits on the main thread.
      */
     private fun prepareSdkStartup() {
         if (0 < BuildConfig.URNETWORK_MEMORY_PROFILE_RATE_BYTES) {
@@ -1532,10 +1601,13 @@ class MainApplication : Application(), Configuration.Provider {
 
     /**
      * Initializes core application singletons, mock location controllers and
-     * the device once credential storage is unlocked, on the main thread, after
-     * the sdk's own startup (prepareSdkStartup) has ended.
+     * the active network space once credential storage is unlocked, on the
+     * main thread, after the sdk's own startup (prepareSdkStartup) has ended;
+     * then restores the space's saved session, whose device is built off the
+     * main thread (restoreSavedSession). [initialized] runs on the main thread
+     * once that has ended.
      */
-    private fun initializeApplicationState() {
+    private fun initializeApplicationState(initialized: () -> Unit) {
         addTunnelLifecycleObservers()
 
         // a new provide power mode in settings decides the pause again
@@ -1582,20 +1654,22 @@ class MainApplication : Application(), Configuration.Provider {
 
         networkSpaceSub = networkSpaceManager?.addActiveNetworkSpaceChangeListener { networkSpace ->
             Handler(mainLooper).post {
-                if (!applySelectedNetworkSpace(networkSpace)) return@post
-
-                openSignInScreen()
+                // the sign-in screen once the space's saved session is restored
+                applySelectedNetworkSpace(networkSpace) {
+                    openSignInScreen()
+                }
             }
         }
 
-        networkSpaceManager?.activeNetworkSpace?.let { applySelectedNetworkSpace(it) }
-
-        Handler(mainLooper).post {
-            // Older builds installed a 15-minute periodic worker whose body
-            // became empty, many times over (WorkJobReconcile). Merely leaving
-            // it registered still wakes the app indefinitely, and its jobs
-            // filled JobScheduler, so remove the work and the jobs it left.
-            WorkJobReconcile.start(this, WorkManager.getInstance(this))
+        // the active space's saved session: the state is ready once its device
+        // is published and no other restore runs (another space's, begun
+        // meanwhile), or at once when there is no space to apply
+        val activeNetworkSpace = networkSpaceManager?.activeNetworkSpace
+        val applied = activeNetworkSpace != null && applySelectedNetworkSpace(activeNetworkSpace) {
+            deviceRestore.whenIdle(initialized)
+        }
+        if (!applied) {
+            initialized()
         }
     }
 
@@ -1811,12 +1885,18 @@ class MainApplication : Application(), Configuration.Provider {
     }
 
 
-    private fun applySelectedNetworkSpace(networkSpace: NetworkSpace): Boolean {
+    /**
+     * Makes [networkSpace] the app's space, when it is the selected one and
+     * not the app's already, and restores its saved session; [restored] runs
+     * on the main thread once that has ended. Whether it applied the space:
+     * [restored] runs only then. Main thread.
+     */
+    private fun applySelectedNetworkSpace(networkSpace: NetworkSpace, restored: () -> Unit): Boolean {
         val selected = networkSpaceManagerProvider.getNetworkSpaceManager()?.activeNetworkSpace ?: return false
         if (!networkSpace.same(selected)) return false
         val current = networkSpaceManagerProvider.getNetworkSpace()
         if (current != null && networkSpace.same(current)) return false
-        updateActiveNetworkSpace(networkSpace)
+        updateActiveNetworkSpace(networkSpace, restored)
         return true
     }
 
@@ -1834,7 +1914,7 @@ class MainApplication : Application(), Configuration.Provider {
         return languages
     }
 
-    private fun updateActiveNetworkSpace(networkSpace: NetworkSpace) {
+    private fun updateActiveNetworkSpace(networkSpace: NetworkSpace, restored: () -> Unit) {
         // Retire held password/client replies before teardown can deliver one.
         loginStartupTracker.loggedOut()
         activeLoginRequest = null
@@ -1870,36 +1950,84 @@ class MainApplication : Application(), Configuration.Provider {
 
         loginVc = Sdk.newLoginViewController(api)
 
-        asyncLocalState?.localState?.let { localState ->
-            // Legacy getters hide read failures as empty credentials. Observe
-            // one checked generation before deciding whether startup can proceed.
-            val auth = runCatching { localState.authStateSnapshot }.getOrNull() ?: return@let
-            val byClientJwt = auth.byClientJwt
-            // A device whose account sign-in the server rejected while it
-            // stayed signed in (the sdk's AccountSignInRequired) keeps only its
-            // client token, until the next sign-in or sign-out: it starts on
-            // it, and the sdk reports the account sign-in notice again.
-            val accountSignInRequired = runCatching { auth.accountSignInRequired }.getOrDefault(false)
-            if (byClientJwt.isNullOrEmpty() ||
-                (!accountSignInRequired && runCatching { auth.parseByJwt() }.getOrNull() == null)
-            ) {
-                return@let
-            }
+        // the space's saved session, its device built off the main thread:
+        // after the client info, as the device's requests go out on this api
+        restoreSavedSession(networkSpace, restored)
+    }
 
-            val deviceInitResult = try {
-                initDevice(byClientJwt)
-            } catch (_: Throwable) {
-                runCatching { deviceManager.clearDevice() }
-                DeviceInitResult.Failed(DeviceInitFailure.DEVICE_LOCAL_CONFIGURATION_FAILED)
-            }
-            if (deviceInitResult !is DeviceInitResult.Ready) {
-                // Storage, construction and configuration failures do not revoke
-                // a saved session. Explicit logout and SDK rejection own cleanup.
-                Log.w(TAG, "Saved session device initialization did not complete")
-            }
+    /**
+     * Restores [networkSpace]'s saved session, when it has one: its device is
+     * built and configured on the device thread (deviceRestore,
+     * DeviceManager.buildDevice) and published here with its listeners
+     * (deviceInitialized), unless the session ended meanwhile (a sign-out, a
+     * sign-in or another network space), when it is closed instead. Play
+     * Android vitals, 60 days to 12-04: the device's creation and its
+     * preference setters were most of the startup's ANRs once the sdk's part
+     * had moved off the main thread (A3c). [restored] runs on the main thread
+     * once the device is published or discarded, or there is none. Main
+     * thread, after stop().
+     */
+    private fun restoreSavedSession(networkSpace: NetworkSpace, restored: () -> Unit) {
+        val sessionOwner = authSessionOwner
+        val deviceGeneration = deviceManager.deviceGeneration
+        bindDeviceSessionHandlers()
+        deviceRestore.start(
+            build = {
+                savedSessionClientJwt(networkSpace)?.let { byClientJwt ->
+                    try {
+                        deviceManager.buildDevice(
+                            networkSpace,
+                            byClientJwt,
+                            deviceDescription,
+                            deviceSpec,
+                            deviceGeneration,
+                        )
+                    } catch (_: Throwable) {
+                        DeviceBuild.Failed(DeviceInitFailure.DEVICE_LOCAL_CONFIGURATION_FAILED, deviceGeneration)
+                    }
+                }
+            },
+            isCurrent = { authSessionOwner === sessionOwner },
+            publish = publish@{ build ->
+                build ?: return@publish true
+                when (deviceManager.publishDevice(build)) {
+                    DeviceInitResult.Ready -> deviceInitialized()
+                    // Storage, construction and configuration failures do not
+                    // revoke a saved session. Explicit logout and SDK
+                    // rejection own cleanup.
+                    is DeviceInitResult.Failed -> Log.w(TAG, "Saved session device initialization did not complete")
+                    // the device changed since the restore began: discarded
+                    null -> return@publish false
+                }
+                true
+            },
+            discard = { build -> build?.let { deviceManager.discardDevice(it) } },
+            done = restored,
+        )
+    }
+
+    /**
+     * The client token of [networkSpace]'s saved session, or null when it has
+     * none to restore. Its local state reads files: on the device thread
+     * (restoreSavedSession).
+     */
+    private fun savedSessionClientJwt(networkSpace: NetworkSpace): String? {
+        val localState = networkSpace.asyncLocalState?.localState ?: return null
+        // Legacy getters hide read failures as empty credentials. Observe
+        // one checked generation before deciding whether startup can proceed.
+        val auth = runCatching { localState.authStateSnapshot }.getOrNull() ?: return null
+        val byClientJwt = auth.byClientJwt
+        // A device whose account sign-in the server rejected while it
+        // stayed signed in (the sdk's AccountSignInRequired) keeps only its
+        // client token, until the next sign-in or sign-out: it starts on
+        // it, and the sdk reports the account sign-in notice again.
+        val accountSignInRequired = runCatching { auth.accountSignInRequired }.getOrDefault(false)
+        if (byClientJwt.isNullOrEmpty() ||
+            (!accountSignInRequired && runCatching { auth.parseByJwt() }.getOrNull() == null)
+        ) {
+            return null
         }
-
-
+        return byClientJwt
     }
 
 
@@ -2856,10 +2984,11 @@ class MainApplication : Application(), Configuration.Provider {
 
     fun logout() {
         // the sign-out acts on the restored session: in a process just
-        // started, the startup restores it first (applicationStartup), so it
-        // cannot come back after the sign-out
-        if (Looper.myLooper() == mainLooper && isCredentialStorageUnlocked()) {
-            ensureApplicationStateInitialized()
+        // started, it runs once the startup has restored it
+        // (applicationStartup), so it cannot come back after the sign-out
+        if (Looper.myLooper() == mainLooper && isCredentialStorageUnlocked() && !applicationStartup.isReady) {
+            whenApplicationStateReady(null) { logout() }
+            return
         }
         // the user signed out: the sign-in screen has nothing to explain
         signInNotices.clear()
@@ -3043,7 +3172,34 @@ class MainApplication : Application(), Configuration.Provider {
     }
 
 
+    /**
+     * Creates the signed-in device and makes it the device, on this thread:
+     * the sign-in's (startClientSession, main thread). The startup's restore
+     * builds its device off the main thread instead (restoreSavedSession).
+     */
     private fun initDevice(byClientJwt: String): DeviceInitResult {
+        bindDeviceSessionHandlers()
+        val deviceInitResult = deviceManager.initDevice(
+            networkSpaceManagerProvider.getNetworkSpace(),
+            byClientJwt,
+            deviceDescription,
+            deviceSpec
+        )
+        if (deviceInitResult !is DeviceInitResult.Ready) {
+            return deviceInitResult
+        }
+        deviceInitialized()
+        return DeviceInitResult.Ready
+    }
+
+    /**
+     * The handlers of the sdk's sign-outs for the devices created from here
+     * on, bound to the current sign-in (authSessionOwner): a late one for a
+     * device since replaced or signed out says nothing. Each waits for a
+     * device still in its restore to be published (deviceRestore.whenIdle).
+     * Main thread, before the device is created.
+     */
+    private fun bindDeviceSessionHandlers() {
         // the sdk fires this when the jwt refresh finds the client no longer
         // exists on the server (e.g. the client was removed): the sdk has
         // already cleared its local auth state; log the user out and return
@@ -3058,14 +3214,17 @@ class MainApplication : Application(), Configuration.Provider {
         val logoutOwner = authSessionOwner
         deviceManager.onAuthLogout = { signedOutDevice, cause ->
             Handler(mainLooper).post {
-                if (authSessionOwner !== logoutOwner || device !== signedOutDevice) {
-                    return@post
+                // a device still in its restore is published first
+                deviceRestore.whenIdle {
+                    if (authSessionOwner !== logoutOwner || device !== signedOutDevice) {
+                        return@whenIdle
+                    }
+                    loginStartupTracker.authLoggedOut()
+                    activeLoginRequest = null
+                    logoutInternal()
+                    signInNotices.authLoggedOut(cause)
+                    openSignInScreen()
                 }
-                loginStartupTracker.authLoggedOut()
-                activeLoginRequest = null
-                logoutInternal()
-                signInNotices.authLoggedOut(cause)
-                openSignInScreen()
             }
         }
         // the account's sign-in ended while this device stays signed in (the
@@ -3074,21 +3233,23 @@ class MainApplication : Application(), Configuration.Provider {
         // one for a device since replaced or signed out says nothing
         deviceManager.onAccountSignInRequired = { signedInDevice, cause ->
             Handler(mainLooper).post {
-                if (authSessionOwner !== logoutOwner || device !== signedInDevice) {
-                    return@post
+                // a device still in its restore is published first
+                deviceRestore.whenIdle {
+                    if (authSessionOwner !== logoutOwner || device !== signedInDevice) {
+                        return@whenIdle
+                    }
+                    accountSignInNotices.accountSignInRequired(cause)
                 }
-                accountSignInNotices.accountSignInRequired(cause)
             }
         }
-        val deviceInitResult = deviceManager.initDevice(
-            networkSpaceManagerProvider.getNetworkSpace(),
-            byClientJwt,
-            deviceDescription,
-            deviceSpec
-        )
-        if (deviceInitResult !is DeviceInitResult.Ready) {
-            return deviceInitResult
-        }
+    }
+
+    /**
+     * The app's side of a new device, once it is the device: its listeners,
+     * the network callbacks and the state they drive, the sign-in's notices.
+     * Main thread, the sign-in's and a restore's.
+     */
+    private fun deviceInitialized() {
         // signed in: an earlier sign-out's notice no longer applies, nor an
         // earlier account sign-in's
         signInNotices.clear()
@@ -3209,8 +3370,6 @@ class MainApplication : Application(), Configuration.Provider {
         openProFeatures()
         service?.get()?.onDeviceAvailable()
         updateVpnService()
-
-        return DeviceInitResult.Ready
     }
 
     private fun DeviceInitFailure.asLoginStartupFailure(): LoginStartupFailure = when (this) {
@@ -4219,7 +4378,12 @@ class MainApplication : Application(), Configuration.Provider {
             enterDirectBootMode(source)
             return
         }
-        ensureApplicationStateInitialized()
+        // it acts on the restored device: once the startup has restored it,
+        // without holding the main thread (applicationStartup)
+        if (!applicationStartup.isReady) {
+            whenApplicationStateReady(null) { restoreVpnServiceFromSystemEvent(source) }
+            return
+        }
         directBootState.markCredentialRestoreComplete()
         if (restoredVpnServiceRequired()) {
             Log.i(TAG, "restoring VPN service after system event=$source")

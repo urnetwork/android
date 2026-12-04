@@ -18,27 +18,30 @@ internal class ApplicationStartupSettings(
 /**
  * The order of the application's startup, kept free of Android types so it is
  * unit testable on the JVM (ApplicationStartupTest). MainApplication runs it in
- * two steps:
+ * steps, and the main thread waits for none of them:
  *
  * 1. [prepare], the sdk's own startup, once, on a startup thread of its own:
  *    gomobile's load, the log directory, the process memory limit, the network
  *    space manager and the bundled space. It touches no state the main thread
  *    reads before step 2 has run.
- * 2. the completion, on the main thread once [prepare] has ended
- *    (MainApplication.ensureApplicationStateInitialized): the device, its
- *    callbacks and the app's listeners. [markReady] ends it.
+ * 2. the completion, posted to the main thread by [onPrepared]
+ *    (MainApplication.completeApplicationState): the app's listeners and the
+ *    active network space, then the saved session's device, built and
+ *    configured off the main thread and published on it (DeviceRestore).
+ *    [markReady] ends it, and WorkManager then starts on a thread of its own.
  *
- * The main thread waits for [prepare] only where a caller needs the state at
- * once ([awaitPrepared]), as it waited for the whole startup in
- * Application.onCreate before. Play Android vitals, 28 days to 12-01: ANRs
- * under initializeApplicationState in Application.onCreate, many in processes
- * started for a WorkManager job, a widget update, the Quick Settings tile or a
- * broadcast, whose own deadline the startup used up.
+ * What needs the state runs once it is ready: on the main thread through
+ * [whenReady], on a worker thread after [awaitReady]. Play Android vitals, 28
+ * days to 12-01: ANRs under initializeApplicationState in
+ * Application.onCreate, many in processes started for a WorkManager job, a
+ * widget update, the Quick Settings tile or a broadcast, whose own deadline
+ * the startup used up; and 60 days to 12-04: ANRs under the device's creation
+ * and configuration, which the completion still ran on the main thread, and
+ * under the main thread's wait for [prepare].
  *
- * [onPrepared] runs on the startup thread after [prepare], failed or not:
- * MainApplication posts the completion to the main thread from it. A failed
- * [prepare] is rethrown to every [awaitPrepared], as the startup's exceptions
- * reached Application.onCreate before.
+ * A failed [prepare] is the completion's to rethrow on the main thread
+ * ([prepareFailure]), as the startup's exceptions reached Application.onCreate
+ * before; [onPrepared] runs after it, failed or not.
  */
 internal class ApplicationStartup(
     private val prepare: () -> Unit,
@@ -47,8 +50,6 @@ internal class ApplicationStartup(
 ) {
     private val started = AtomicBoolean(false)
     private val preparedLatch = CountDownLatch(1)
-    @Volatile
-    private var prepareFailure: Throwable? = null
 
     private val readyLatch = CountDownLatch(1)
     // main thread only
@@ -75,15 +76,10 @@ internal class ApplicationStartup(
     val isPrepared: Boolean
         get() = preparedLatch.count == 0L
 
-    /**
-     * Waits on this thread until [prepare] has ended, starting it when nothing
-     * has, and rethrows its failure.
-     */
-    fun awaitPrepared() {
-        start()
-        preparedLatch.await()
-        prepareFailure?.let { throw it }
-    }
+    /** What [prepare] threw, once it has ended; else null. Any thread. */
+    @Volatile
+    var prepareFailure: Throwable? = null
+        private set
 
     /** Whether the completion has ended ([markReady]). Any thread. */
     val isReady: Boolean

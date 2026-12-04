@@ -113,7 +113,7 @@ class AlwaysUseExtendersTest {
     @Test
     fun withNoDeviceTheSettingIsSavedForTheNextDevice() {
         // with a device the device takes it; with none the account's saved
-        // setting does, under deviceLock, as the getter reads it
+        // setting does, under deviceLock; the getter reads it as it is
         val manager = source("DeviceManager.kt")
         val setting = between(manager, "var alwaysUseExtenders: Boolean", "\n\n")
         assertTrue(setting, setting.contains("device?.alwaysUseExtenders ?: asyncLocalState?.localState?.alwaysUseExtenders ?: false"))
@@ -122,17 +122,26 @@ class AlwaysUseExtendersTest {
         val saved = write.indexOf("localState.setAlwaysUseExtenders(it)")
         assertTrue(write, 0 <= onDevice && onDevice < saved)
         assertTrue(write, write.contains("if (liveDevice != null) {"))
+        // the device a write goes to is the device, or a restore's device
+        // configured and waiting for its publication on the main thread
+        assertTrue(write, write.contains("val liveDevice = writableDeviceLocked()"))
+        assertTrue(manager.contains("private fun writableDeviceLocked(): DeviceLocal? = device ?: builtDevice"))
         // and the saved setting reaches the next device: it is built on the
         // same network space, and its configuration, under deviceLock as the
-        // write is, loads the saved preferences after the device is set, so a
-        // write with no device lands before that load or on the device after
+        // write is, loads the saved preferences before the device is set (the
+        // sign-in's) or waits for its publication (a restore's), so a write
+        // with no device lands before that load or on the device after
         assertTrue(manager.contains("val asyncLocalState get() = networkSpace?.asyncLocalState"))
         assertTrue(manager.contains("createDeviceLocalWithDefaults(\n                        networkSpace = networkSpace,"))
-        val configure = between(manager, "configure = {", "addLocalStateChangeSubscriptionsLocked(localState, newDevice)")
+        val configure = between(manager, "configure = {", "addLocalStateChangeSubscriptionsLocked(localState, newDevice")
         val locked = configure.indexOf("synchronized(deviceLock) {")
-        val set = configure.indexOf("device = newDevice")
         val load = configure.indexOf("newDevice.load()")
-        assertTrue(configure, 0 <= locked && locked < set && set < load)
+        assertTrue(configure, 0 <= locked && locked < load)
+        assertFalse(configure, configure.contains("device = newDevice"))
+        val signIn = between(manager, "    fun initDevice(", "\n    }\n")
+        assertTrue(signIn, signIn.indexOf("device = null") < signIn.indexOf("publishDeviceLocked(newDevice, configure())"))
+        val restore = between(manager, "    internal fun buildDevice(", "\n    }\n")
+        assertTrue(restore, restore.indexOf("val subs = configure()") < restore.indexOf("builtDevice = newDevice"))
     }
 
     @Test
