@@ -66,7 +66,9 @@ data class DnsLookupUi(
  * DnsLookupViewController is open on the current device while the app is in
  * the foreground, until the screen's view model is cleared, and its updates
  * are coalesced into one rebuild per burst on the main thread. The controller
- * keeps the block action controller's window, so the two lists age alike.
+ * keeps the block action controller's window, so the two lists age alike. While
+ * the list is away from its top ([setAtTop]) the controller holds it still and
+ * counts the newer lookups.
  *
  * The lookups stay in memory: nothing here logs, saves or sends them.
  */
@@ -92,10 +94,19 @@ class DnsLookupsViewModel @Inject constructor(
     // its row rather than read it again through the sdk
     private var rowsById = mapOf<String, DnsLookupUi>()
 
+    // whether the screen's list is at its top, kept for the next controller: each
+    // one starts at the top
+    private var atTop = true
+
     /**
-     * newest first
+     * newest first, without the pending ones
      */
     var dnsLookups by mutableStateOf<List<DnsLookupUi>>(listOf())
+        private set
+
+    // how many lookups came while the list is away from its top, and wait behind
+    // its "N new" pill; 0 at the top
+    var pendingCount by mutableStateOf(0)
         private set
 
     init {
@@ -121,7 +132,21 @@ class DnsLookupsViewModel @Inject constructor(
     private fun setupDevice(device: DeviceLocal?) {
         rowsById = mapOf()
         dnsLookups = listOf()
+        pendingCount = 0
         controllerOwner.setDevice(device)
+    }
+
+    /**
+     * Reports whether the screen's list is at the top of its lookups. What the
+     * list shows changes with it, so it is read again at once.
+     */
+    fun setAtTop(atTop: Boolean) {
+        if (this.atTop == atTop) {
+            return
+        }
+        this.atTop = atTop
+        dnsLookupVc?.setAtTop(atTop)
+        updateDnsLookups()
     }
 
     private fun openLiveUpdates(device: DeviceLocal): DnsLookupViewController {
@@ -137,6 +162,8 @@ class DnsLookupsViewModel @Inject constructor(
                 updateDnsLookups()
             }
         })
+        // the app came back or the device changed, and the list may be scrolled
+        vc.setAtTop(atTop)
         vc.start()
         updateDnsLookups()
         return vc
@@ -172,6 +199,7 @@ class DnsLookupsViewModel @Inject constructor(
         rowsById = rows.associateBy { it.id }
         // the controller's list is oldest first
         dnsLookups = rows.reversed()
+        pendingCount = vc.pendingCount().toInt()
     }
 
     private fun toUi(id: String, lookup: DnsLookup): DnsLookupUi {

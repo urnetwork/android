@@ -152,6 +152,7 @@ fun DnsSettingsScreen(
     val customVisible = customOpen || selection?.kind == DNS_PICK_KIND_CUSTOM
 
     val scope = rememberCoroutineScope()
+    val pageScroll = rememberScrollState()
     val pickerBringIntoView = remember { BringIntoViewRequester() }
     val customBringIntoView = remember { BringIntoViewRequester() }
 
@@ -217,7 +218,7 @@ fun DnsSettingsScreen(
                 modifier = Modifier
                     .weight(1f)
                     .tabletReadableColumn()
-                    .verticalScroll(rememberScrollState())
+                    .verticalScroll(pageScroll)
                     .padding(horizontal = 16.dp)
             ) {
 
@@ -285,6 +286,9 @@ fun DnsSettingsScreen(
                  */
                 DnsLookupsSection(
                     lookups = dnsLookupsViewModel.dnsLookups,
+                    pendingCount = dnsLookupsViewModel.pendingCount,
+                    setAtTop = dnsLookupsViewModel::setAtTop,
+                    pageScroll = pageScroll,
                     countryName = dnsSettingsViewModel::countryName,
                 )
 
