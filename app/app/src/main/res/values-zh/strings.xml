@@ -480,6 +480,14 @@
     <string name="burner_waiting_line">尚未发送任何内容。在那台设备上批准后，请重新发送。</string>
     <string name="burner_write">写邮件</string>
     <string name="burner_yesterday">昨天</string>
+    <string name="calendar_links_default">默认日历</string>
+    <string name="calendar_links_empty">没有已关联的日历</string>
+    <string name="calendar_links_failed">无法加载日历</string>
+    <string name="calendar_links_loading">正在加载日历</string>
+    <string name="calendar_links_read_only">只读</string>
+    <string name="calendar_links_refused">此设备无法读取日历链接</string>
+    <string name="calendar_links_title">日历</string>
+    <string name="calendar_links_writable">可读取和添加活动</string>
     <string name="camera_permission_needed">需要相机权限才能扫码。</string>
     <string name="cancel">取消</string>
     <string name="cant_reach_urnetwork_choose_region">无法连接 URnetwork — 请选择你的连接位置</string>

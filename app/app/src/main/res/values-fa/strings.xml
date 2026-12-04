@@ -480,6 +480,14 @@
     <string name="burner_waiting_line">هنوز چیزی فرستاده نشده است. پس از تأیید آنجا، دوباره بفرستید.</string>
     <string name="burner_write">پیام خود را بنویسید</string>
     <string name="burner_yesterday">دیروز</string>
+    <string name="calendar_links_default">تقویم پیش‌فرض</string>
+    <string name="calendar_links_empty">هیچ تقویمی پیوند داده نشده است</string>
+    <string name="calendar_links_failed">بارگیری تقویم‌ها ممکن نبود</string>
+    <string name="calendar_links_loading">در حال بارگیری تقویم‌ها</string>
+    <string name="calendar_links_read_only">فقط خواندنی</string>
+    <string name="calendar_links_refused">این دستگاه نمی‌تواند پیوندهای تقویم را بخواند</string>
+    <string name="calendar_links_title">تقویم‌ها</string>
+    <string name="calendar_links_writable">امکان خواندن و افزودن رویدادها</string>
     <string name="camera_permission_needed">برای اسکن کد، دسترسی به دوربین لازم است.</string>
     <string name="cancel">لغو</string>
     <string name="cant_reach_urnetwork_choose_region">دسترسی به URnetwork ممکن نیست — انتخاب کنید از کجا متصل می‌شوید</string>

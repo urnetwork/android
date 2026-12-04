@@ -480,6 +480,14 @@
     <string name="burner_waiting_line">Er is nog niets verzonden. Verzend het opnieuw nadat je het daar hebt goedgekeurd.</string>
     <string name="burner_write">Schrijf je bericht</string>
     <string name="burner_yesterday">Gisteren</string>
+    <string name="calendar_links_default">Standaardagenda</string>
+    <string name="calendar_links_empty">Geen gekoppelde agenda’s</string>
+    <string name="calendar_links_failed">De agenda’s konden niet worden geladen</string>
+    <string name="calendar_links_loading">Agenda’s laden</string>
+    <string name="calendar_links_read_only">Alleen lezen</string>
+    <string name="calendar_links_refused">Dit apparaat kan agendakoppelingen niet lezen</string>
+    <string name="calendar_links_title">Agenda’s</string>
+    <string name="calendar_links_writable">Kan afspraken lezen en toevoegen</string>
     <string name="camera_permission_needed">Cameratoegang is nodig om een code te scannen.</string>
     <string name="cancel">Annuleren</string>
     <string name="cant_reach_urnetwork_choose_region">URnetwork is niet bereikbaar — kies waarvandaan je verbindt</string>

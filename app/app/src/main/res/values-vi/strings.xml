@@ -480,6 +480,14 @@
     <string name="burner_waiting_line">Chưa có gì được gửi. Sau khi phê duyệt ở đó, hãy gửi lại.</string>
     <string name="burner_write">Viết thư của bạn</string>
     <string name="burner_yesterday">Hôm qua</string>
+    <string name="calendar_links_default">Lịch mặc định</string>
+    <string name="calendar_links_empty">Không có lịch được liên kết</string>
+    <string name="calendar_links_failed">Không tải được lịch</string>
+    <string name="calendar_links_loading">Đang tải lịch</string>
+    <string name="calendar_links_read_only">Chỉ đọc</string>
+    <string name="calendar_links_refused">Thiết bị này không thể đọc liên kết lịch</string>
+    <string name="calendar_links_title">Lịch</string>
+    <string name="calendar_links_writable">Có thể đọc và thêm sự kiện</string>
     <string name="camera_permission_needed">Cần quyền truy cập camera để quét mã.</string>
     <string name="cancel">Hủy</string>
     <string name="cant_reach_urnetwork_choose_region">Không thể kết nối URnetwork — hãy chọn nơi bạn đang kết nối</string>

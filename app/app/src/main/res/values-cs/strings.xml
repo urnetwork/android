@@ -480,6 +480,14 @@
     <string name="burner_waiting_line">Zatím se nic neodeslalo. Až to tam schválíte, odešlete zprávu znovu.</string>
     <string name="burner_write">Napište zprávu</string>
     <string name="burner_yesterday">Včera</string>
+    <string name="calendar_links_default">Výchozí kalendář</string>
+    <string name="calendar_links_empty">Žádné propojené kalendáře</string>
+    <string name="calendar_links_failed">Kalendáře se nepodařilo načíst</string>
+    <string name="calendar_links_loading">Načítají se kalendáře</string>
+    <string name="calendar_links_read_only">Pouze pro čtení</string>
+    <string name="calendar_links_refused">Toto zařízení nemůže číst odkazy na kalendáře</string>
+    <string name="calendar_links_title">Kalendáře</string>
+    <string name="calendar_links_writable">Umožňuje číst a přidávat události</string>
     <string name="camera_permission_needed">Ke skenování kódu je potřeba přístup ke kameře.</string>
     <string name="cancel">Zrušit</string>
     <string name="cant_reach_urnetwork_choose_region">URnetwork je nedostupný — vyberte, odkud se připojujete</string>

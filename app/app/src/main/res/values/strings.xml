@@ -483,6 +483,14 @@
     <string name="burner_waiting_line">Nothing was sent yet. After you approve it there, send it again.</string>
     <string name="burner_write">Write your message</string>
     <string name="burner_yesterday">Yesterday</string>
+    <string name="calendar_links_default">Default calendar</string>
+    <string name="calendar_links_empty">No linked calendars</string>
+    <string name="calendar_links_failed">Couldn’t load calendars</string>
+    <string name="calendar_links_loading">Loading calendars</string>
+    <string name="calendar_links_read_only">Read only</string>
+    <string name="calendar_links_refused">This device can’t read calendar links</string>
+    <string name="calendar_links_title">Calendars</string>
+    <string name="calendar_links_writable">Reads and adds events</string>
     <string name="camera_permission_needed">Camera access is needed to scan a code.</string>
     <string name="cancel">Cancel</string>
     <string name="cant_reach_urnetwork_choose_region">Can\'t reach URnetwork — choose where you\'re connecting from</string>

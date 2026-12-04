@@ -480,6 +480,14 @@
     <string name="burner_waiting_line">Δεν στάλθηκε τίποτα ακόμη. Αφού το εγκρίνετε εκεί, στείλτε το ξανά.</string>
     <string name="burner_write">Γράψτε το μήνυμά σας</string>
     <string name="burner_yesterday">Χθες</string>
+    <string name="calendar_links_default">Προεπιλεγμένο ημερολόγιο</string>
+    <string name="calendar_links_empty">Δεν υπάρχουν συνδεδεμένα ημερολόγια</string>
+    <string name="calendar_links_failed">Δεν ήταν δυνατή η φόρτωση των ημερολογίων</string>
+    <string name="calendar_links_loading">Φόρτωση ημερολογίων</string>
+    <string name="calendar_links_read_only">Μόνο για ανάγνωση</string>
+    <string name="calendar_links_refused">Αυτή η συσκευή δεν μπορεί να διαβάσει συνδέσμους ημερολογίων</string>
+    <string name="calendar_links_title">Ημερολόγια</string>
+    <string name="calendar_links_writable">Επιτρέπει ανάγνωση και προσθήκη συμβάντων</string>
     <string name="camera_permission_needed">Απαιτείται πρόσβαση στην κάμερα για τη σάρωση κωδικού.</string>
     <string name="cancel">Ακύρωση</string>
     <string name="cant_reach_urnetwork_choose_region">Δεν είναι δυνατή η πρόσβαση στο URnetwork — επιλέξτε από πού συνδέεστε</string>

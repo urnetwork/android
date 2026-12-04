@@ -480,6 +480,14 @@
     <string name="burner_waiting_line">لم يُرسل شيء بعد. بعد الموافقة هناك، أعد الإرسال.</string>
     <string name="burner_write">اكتب رسالتك</string>
     <string name="burner_yesterday">أمس</string>
+    <string name="calendar_links_default">التقويم الافتراضي</string>
+    <string name="calendar_links_empty">لا توجد تقويمات مرتبطة</string>
+    <string name="calendar_links_failed">تعذّر تحميل التقويمات</string>
+    <string name="calendar_links_loading">جارٍ تحميل التقويمات</string>
+    <string name="calendar_links_read_only">للقراءة فقط</string>
+    <string name="calendar_links_refused">لا يمكن لهذا الجهاز قراءة روابط التقويمات</string>
+    <string name="calendar_links_title">التقويمات</string>
+    <string name="calendar_links_writable">يتيح قراءة الأحداث وإضافتها</string>
     <string name="camera_permission_needed">يلزم الوصول إلى الكاميرا لمسح الرمز.</string>
     <string name="cancel">ألغِ</string>
     <string name="cant_reach_urnetwork_choose_region">تعذّر الوصول إلى URnetwork — اختر المكان الذي تتصل منه</string>

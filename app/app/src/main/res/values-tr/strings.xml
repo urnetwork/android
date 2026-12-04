@@ -480,6 +480,14 @@
     <string name="burner_waiting_line">Henüz bir şey gönderilmedi. Orada onayladıktan sonra yeniden gönderin.</string>
     <string name="burner_write">İletinizi yazın</string>
     <string name="burner_yesterday">Dün</string>
+    <string name="calendar_links_default">Varsayılan takvim</string>
+    <string name="calendar_links_empty">Bağlı takvim yok</string>
+    <string name="calendar_links_failed">Takvimler yüklenemedi</string>
+    <string name="calendar_links_loading">Takvimler yükleniyor</string>
+    <string name="calendar_links_read_only">Salt okunur</string>
+    <string name="calendar_links_refused">Bu cihaz takvim bağlantılarını okuyamıyor</string>
+    <string name="calendar_links_title">Takvimler</string>
+    <string name="calendar_links_writable">Etkinlikleri okuyabilir ve ekleyebilir</string>
     <string name="camera_permission_needed">Kod taramak için kamera erişimi gerekiyor.</string>
     <string name="cancel">İptal</string>
     <string name="cant_reach_urnetwork_choose_region">URnetwork\'e ulaşılamıyor — nereden bağlandığınızı seçin</string>

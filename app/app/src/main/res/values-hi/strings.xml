@@ -480,6 +480,14 @@
     <string name="burner_waiting_line">अभी कुछ नहीं भेजा गया। वहाँ मंज़ूरी देने के बाद इसे फिर से भेजें।</string>
     <string name="burner_write">अपना संदेश लिखें</string>
     <string name="burner_yesterday">कल</string>
+    <string name="calendar_links_default">डिफ़ॉल्ट कैलेंडर</string>
+    <string name="calendar_links_empty">कोई कैलेंडर लिंक नहीं है</string>
+    <string name="calendar_links_failed">कैलेंडर लोड नहीं हो सके</string>
+    <string name="calendar_links_loading">कैलेंडर लोड हो रहे हैं</string>
+    <string name="calendar_links_read_only">सिर्फ़ पढ़ने के लिए</string>
+    <string name="calendar_links_refused">यह डिवाइस कैलेंडर लिंक नहीं पढ़ सकता</string>
+    <string name="calendar_links_title">कैलेंडर</string>
+    <string name="calendar_links_writable">इवेंट पढ़ और जोड़ सकते हैं</string>
     <string name="camera_permission_needed">कोड स्कैन करने के लिए कैमरा एक्सेस ज़रूरी है।</string>
     <string name="cancel">रद्द करें</string>
     <string name="cant_reach_urnetwork_choose_region">URnetwork तक नहीं पहुँच सके — चुनें कि आप कहाँ से कनेक्ट कर रहे हैं</string>

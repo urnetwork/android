@@ -480,6 +480,14 @@
     <string name="burner_waiting_line">아직 아무것도 보내지 않았습니다. 그 기기에서 승인한 뒤 다시 보내세요.</string>
     <string name="burner_write">메시지를 입력하세요</string>
     <string name="burner_yesterday">어제</string>
+    <string name="calendar_links_default">기본 캘린더</string>
+    <string name="calendar_links_empty">연결된 캘린더 없음</string>
+    <string name="calendar_links_failed">캘린더를 불러올 수 없음</string>
+    <string name="calendar_links_loading">캘린더 불러오는 중</string>
+    <string name="calendar_links_read_only">읽기 전용</string>
+    <string name="calendar_links_refused">이 기기에서는 캘린더 링크를 읽을 수 없습니다</string>
+    <string name="calendar_links_title">캘린더</string>
+    <string name="calendar_links_writable">일정 읽기 및 추가 가능</string>
     <string name="camera_permission_needed">코드를 스캔하려면 카메라 접근 권한이 필요합니다.</string>
     <string name="cancel">취소</string>
     <string name="cant_reach_urnetwork_choose_region">URnetwork에 연결할 수 없습니다 — 연결 위치를 선택하세요</string>

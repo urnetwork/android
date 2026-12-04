@@ -480,6 +480,14 @@
     <string name="burner_waiting_line">Пока ничего не отправлено. Одобрите там и отправьте снова.</string>
     <string name="burner_write">Напишите письмо</string>
     <string name="burner_yesterday">Вчера</string>
+    <string name="calendar_links_default">Календарь по умолчанию</string>
+    <string name="calendar_links_empty">Нет связанных календарей</string>
+    <string name="calendar_links_failed">Не удалось загрузить календари</string>
+    <string name="calendar_links_loading">Загрузка календарей</string>
+    <string name="calendar_links_read_only">Только чтение</string>
+    <string name="calendar_links_refused">Это устройство не может читать ссылки на календари</string>
+    <string name="calendar_links_title">Календари</string>
+    <string name="calendar_links_writable">Чтение и добавление событий</string>
     <string name="camera_permission_needed">Для сканирования кода нужен доступ к камере.</string>
     <string name="cancel">Отмена</string>
     <string name="cant_reach_urnetwork_choose_region">Не удаётся связаться с URnetwork — выберите, откуда вы подключаетесь</string>

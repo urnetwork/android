@@ -480,6 +480,14 @@
     <string name="burner_waiting_line">Hakuna kilichotumwa bado. Ukishaidhinisha huko, tuma tena.</string>
     <string name="burner_write">Andika ujumbe wako</string>
     <string name="burner_yesterday">Jana</string>
+    <string name="calendar_links_default">Kalenda chaguomsingi</string>
+    <string name="calendar_links_empty">Hakuna kalenda zilizounganishwa</string>
+    <string name="calendar_links_failed">Imeshindwa kupakia kalenda</string>
+    <string name="calendar_links_loading">Inapakia kalenda</string>
+    <string name="calendar_links_read_only">Kusoma tu</string>
+    <string name="calendar_links_refused">Kifaa hiki hakiwezi kusoma viungo vya kalenda</string>
+    <string name="calendar_links_title">Kalenda</string>
+    <string name="calendar_links_writable">Inaruhusu kusoma na kuongeza matukio</string>
     <string name="camera_permission_needed">Ruhusa ya kamera inahitajika ili kuchanganua msimbo.</string>
     <string name="cancel">Ghairi</string>
     <string name="cant_reach_urnetwork_choose_region">Haiwezi kufikia URnetwork — chagua unakounganisha kutoka wapi</string>

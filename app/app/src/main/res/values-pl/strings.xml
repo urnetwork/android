@@ -480,6 +480,14 @@
     <string name="burner_waiting_line">Nic jeszcze nie wysłano. Po zatwierdzeniu tam wyślij ponownie.</string>
     <string name="burner_write">Napisz wiadomość</string>
     <string name="burner_yesterday">Wczoraj</string>
+    <string name="calendar_links_default">Kalendarz domyślny</string>
+    <string name="calendar_links_empty">Brak połączonych kalendarzy</string>
+    <string name="calendar_links_failed">Nie udało się wczytać kalendarzy</string>
+    <string name="calendar_links_loading">Wczytywanie kalendarzy</string>
+    <string name="calendar_links_read_only">Tylko do odczytu</string>
+    <string name="calendar_links_refused">To urządzenie nie może odczytać linków do kalendarzy</string>
+    <string name="calendar_links_title">Kalendarze</string>
+    <string name="calendar_links_writable">Umożliwia odczyt i dodawanie wydarzeń</string>
     <string name="camera_permission_needed">Do zeskanowania kodu potrzebny jest dostęp do aparatu.</string>
     <string name="cancel">Anuluj</string>
     <string name="cant_reach_urnetwork_choose_region">Nie można połączyć się z URnetwork — wybierz, skąd się łączysz</string>

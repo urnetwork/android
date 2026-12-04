@@ -480,6 +480,14 @@
     <string name="burner_waiting_line">まだ何も送信されていません。そのデバイスで承認してから、もう一度送信してください。</string>
     <string name="burner_write">メッセージを入力</string>
     <string name="burner_yesterday">昨日</string>
+    <string name="calendar_links_default">デフォルトのカレンダー</string>
+    <string name="calendar_links_empty">リンク済みのカレンダーはありません</string>
+    <string name="calendar_links_failed">カレンダーを読み込めませんでした</string>
+    <string name="calendar_links_loading">カレンダーを読み込み中</string>
+    <string name="calendar_links_read_only">読み取り専用</string>
+    <string name="calendar_links_refused">このデバイスはカレンダーのリンクを読み取れません</string>
+    <string name="calendar_links_title">カレンダー</string>
+    <string name="calendar_links_writable">予定の読み取りと追加が可能</string>
     <string name="camera_permission_needed">コードをスキャンするにはカメラへのアクセスが必要です。</string>
     <string name="cancel">キャンセル</string>
     <string name="cant_reach_urnetwork_choose_region">URnetworkに接続できません — 接続元を選んでください</string>

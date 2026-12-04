@@ -480,6 +480,14 @@
     <string name="burner_waiting_line">Nada foi enviado ainda. Depois de aprovar lá, envie novamente.</string>
     <string name="burner_write">Escreva sua mensagem</string>
     <string name="burner_yesterday">Ontem</string>
+    <string name="calendar_links_default">Calendário padrão</string>
+    <string name="calendar_links_empty">Nenhum calendário vinculado</string>
+    <string name="calendar_links_failed">Não foi possível carregar os calendários</string>
+    <string name="calendar_links_loading">Carregando calendários</string>
+    <string name="calendar_links_read_only">Somente leitura</string>
+    <string name="calendar_links_refused">Este dispositivo não consegue ler links de calendários</string>
+    <string name="calendar_links_title">Calendários</string>
+    <string name="calendar_links_writable">Permite ler e adicionar eventos</string>
     <string name="camera_permission_needed">É necessário acesso à câmera para escanear um código.</string>
     <string name="cancel">Cancelar</string>
     <string name="cant_reach_urnetwork_choose_region">Não foi possível acessar a URnetwork — escolha de onde você está conectando</string>

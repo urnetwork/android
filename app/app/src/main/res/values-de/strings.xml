@@ -480,6 +480,14 @@
     <string name="burner_waiting_line">Es wurde noch nichts gesendet. Sende erneut, sobald du es dort freigegeben hast.</string>
     <string name="burner_write">Schreib deine Nachricht</string>
     <string name="burner_yesterday">Gestern</string>
+    <string name="calendar_links_default">Standardkalender</string>
+    <string name="calendar_links_empty">Keine verknüpften Kalender</string>
+    <string name="calendar_links_failed">Kalender konnten nicht geladen werden</string>
+    <string name="calendar_links_loading">Kalender werden geladen</string>
+    <string name="calendar_links_read_only">Schreibgeschützt</string>
+    <string name="calendar_links_refused">Dieses Gerät kann Kalenderverknüpfungen nicht lesen</string>
+    <string name="calendar_links_title">Kalender</string>
+    <string name="calendar_links_writable">Kann Termine lesen und hinzufügen</string>
     <string name="camera_permission_needed">Zum Scannen eines Codes wird Zugriff auf die Kamera benötigt.</string>
     <string name="cancel">Brich ab</string>
     <string name="cant_reach_urnetwork_choose_region">URnetwork nicht erreichbar – wähle, von wo du dich verbindest</string>
