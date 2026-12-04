@@ -31,11 +31,19 @@ sealed interface BurnerRoute {
 
     // B5, of one inbox by its address, or of everything with ""
     @Serializable
-    data class Search(val address: String = "") : BurnerRoute
+    data class Search(val address: String = "", val category: String = "") : BurnerRoute
 
     // B6, a category by its label
     @Serializable
     data class Category(val label: String) : BurnerRoute
+
+    // B14, every message under one burner's label
+    @Serializable
+    data class CategoryInbox(val label: String) : BurnerRoute
+
+    // B6 and B8, edit a login or add one when there is no entry id
+    @Serializable
+    data class CategoryLogin(val label: String, val entryId: String = "") : BurnerRoute
 
     // B8's new category, inside the app
     @Serializable
@@ -87,8 +95,7 @@ internal data class BurnerComing(
 internal fun burnerComing(route: BurnerRoute): BurnerComing? = when (route) {
     BurnerRoute.AllInboxes, is BurnerRoute.Inbox, is BurnerRoute.Message, is BurnerRoute.Search -> null
     is BurnerRoute.Compose, is BurnerRoute.Reply, is BurnerRoute.Forward, BurnerRoute.Outbox, is BurnerRoute.Kept -> null
-    is BurnerRoute.Category -> BurnerComing(R.string.burner_category, R.string.burner_coming_category_line)
-    BurnerRoute.NewCategory -> BurnerComing(R.string.burner_new_category, R.string.burner_coming_new_category_line)
+    is BurnerRoute.Category, is BurnerRoute.CategoryInbox, is BurnerRoute.CategoryLogin, BurnerRoute.NewCategory -> null
     BurnerRoute.NewGroup -> BurnerComing(R.string.burner_new_group, R.string.burner_coming_new_group_line)
     is BurnerRoute.Group -> BurnerComing(R.string.burner_group, R.string.burner_coming_group_line)
     BurnerRoute.Indexer -> BurnerComing(R.string.burner_indexer, R.string.burner_coming_indexer_line)

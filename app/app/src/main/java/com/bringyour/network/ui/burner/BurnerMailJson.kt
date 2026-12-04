@@ -52,10 +52,10 @@ internal object BurnerMailJson {
     /** Inbox().List's request. Its fields are the sdk's, which refuses one it does not know. */
     fun listRequest(request: BurnerListRequest): String = buildJsonObject {
         put("folder", request.folder.word)
-        if (request.address.isEmpty()) {
-            put("inboxes", true)
-        } else {
-            putJsonArray("addresses") { add(request.address) }
+        when {
+            request.burnerLabel != null -> putJsonArray("burner_labels") { add(request.burnerLabel) }
+            request.address.isNotEmpty() -> putJsonArray("addresses") { add(request.address) }
+            else -> put("inboxes", true)
         }
         if (request.cursor.isNotEmpty()) {
             put("cursor", request.cursor)

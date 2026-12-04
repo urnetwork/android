@@ -47,10 +47,10 @@ internal class BurnerCopier(val copied: Boolean, val copy: () -> Unit)
 
 /** Copies [code], marked sensitive, and says so for [shownMillis]. */
 @Composable
-internal fun rememberBurnerCopier(code: String, shownMillis: Long): BurnerCopier {
+internal fun rememberBurnerCopier(code: String, shownMillis: Long, labelId: Int = R.string.burner_code): BurnerCopier {
     val clipboard = LocalClipboard.current
     val scope = rememberCoroutineScope()
-    val clipLabel = stringResource(id = R.string.burner_code)
+    val clipLabel = stringResource(id = labelId)
     var copies by remember(code) { mutableLongStateOf(0L) }
     var copied by remember(code) { mutableStateOf(false) }
     LaunchedEffect(copies) {

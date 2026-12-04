@@ -80,8 +80,10 @@ internal object BurnerJson {
                                 hasNotes = site.hasNotes,
                                 hasCode = site.hasTotp,
                                 burned = site.state == "burned",
+                                username = site.username,
                             )
                         },
+                        createdMillis = category.createdMillis,
                     )
                 },
             people = requireNotNull(state.people) { "a book without its people" }.map { person ->
@@ -234,6 +236,7 @@ private class CategoryJson(
     val addresses: List<String>? = null,
     val state: String = "",
     val sites: List<SiteJson>? = null,
+    @SerialName("created_millis") val createdMillis: Long = 0,
 )
 
 @Serializable
@@ -241,6 +244,7 @@ private class SiteJson(
     @SerialName("entry_id") val entryId: String = "",
     val address: String = "",
     val title: String = "",
+    val username: String = "",
     val urls: List<String>? = null,
     @SerialName("has_password") val hasPassword: Boolean = false,
     @SerialName("has_notes") val hasNotes: Boolean = false,

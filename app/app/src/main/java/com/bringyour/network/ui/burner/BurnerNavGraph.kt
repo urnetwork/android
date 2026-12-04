@@ -16,6 +16,8 @@ import com.bringyour.network.ui.burner.compose.BurnerComposePlace
 import com.bringyour.network.ui.burner.compose.BurnerComposeScreen
 import com.bringyour.network.ui.burner.compose.BurnerOutboxScreen
 import com.bringyour.network.ui.burner.search.BurnerSearchScreen
+import com.bringyour.network.ui.burner.category.BurnerCategoryScreen
+import com.bringyour.network.ui.burner.category.CategoryPlace
 
 /**
  * Burner's screens, inside the Burner tab's graph (Route.BurnerContainer):
@@ -45,19 +47,25 @@ internal fun NavGraphBuilder.burnerScreens(
     burnerScreen<BurnerRoute.Inbox> { entry ->
         BurnerMailListPlace(navController, BurnerMailPlace.Inbox(entry.toRoute<BurnerRoute.Inbox>().address))
     }
+    burnerScreen<BurnerRoute.CategoryInbox> { entry ->
+        BurnerMailListPlace(navController, BurnerMailPlace.Category(entry.toRoute<BurnerRoute.CategoryInbox>().label))
+    }
     burnerScreen<BurnerRoute.Message> { entry ->
         BurnerMessagePlace(navController, entry.toRoute<BurnerRoute.Message>().id)
     }
     burnerScreen<BurnerRoute.Search> { entry ->
+        val place = entry.toRoute<BurnerRoute.Search>()
         BurnerSearchScreen(
-            address = entry.toRoute<BurnerRoute.Search>().address,
+            address = place.address,
+            category = place.category,
             viewModel = hiltViewModel(),
             onCancel = { navController.popBackStack<BurnerRoute.Search>(inclusive = true) },
             open = { route -> navController.navigate(route) { launchSingleTop = true } },
         )
     }
-    burnerComingScreen<BurnerRoute.Category>(navController)
-    burnerComingScreen<BurnerRoute.NewCategory>(navController)
+    burnerCategoryScreen<BurnerRoute.Category>(navController) { CategoryPlace.Detail(it.label) }
+    burnerCategoryScreen<BurnerRoute.NewCategory>(navController) { CategoryPlace.New }
+    burnerCategoryScreen<BurnerRoute.CategoryLogin>(navController) { CategoryPlace.Login(it.label, it.entryId) }
     burnerComingScreen<BurnerRoute.NewGroup>(navController)
     burnerComingScreen<BurnerRoute.Group>(navController)
     burnerComingScreen<BurnerRoute.Indexer>(navController)
@@ -82,6 +90,20 @@ internal fun NavGraphBuilder.burnerScreens(
     }
 }
 
+private inline fun <reified T : BurnerRoute> NavGraphBuilder.burnerCategoryScreen(
+    navController: NavController,
+    crossinline place: (T) -> CategoryPlace,
+) {
+    burnerScreen<T> { entry ->
+        BurnerCategoryScreen(
+            place = place(entry.toRoute<T>()),
+            viewModel = hiltViewModel(),
+            onBack = { navController.popBackStack<T>(inclusive = true) },
+            open = { route -> navController.navigate(route) { launchSingleTop = true } },
+        )
+    }
+}
+
 /** A list of mail (B3, B4, B20), unless a pane at the start draws it. */
 @Composable
 private fun BurnerMailListPlace(navController: NavController, place: BurnerMailPlace) {
@@ -92,7 +114,13 @@ private fun BurnerMailListPlace(navController: NavController, place: BurnerMailP
             place = place,
             viewModel = hiltViewModel(),
             chosen = "",
-            onBack = { navController.popBackStack(Route.BurnerHome, inclusive = false) },
+            onBack = {
+                if (place is BurnerMailPlace.Category) {
+                    navController.popBackStack<BurnerRoute.CategoryInbox>(inclusive = true)
+                } else {
+                    navController.popBackStack(Route.BurnerHome, inclusive = false)
+                }
+            },
             open = { route -> navController.openFromBurnerList(route) },
         )
     }

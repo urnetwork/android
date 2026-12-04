@@ -376,6 +376,7 @@ internal class BurnerMailListScreenModel<S : Any>(
         address = burnerMailAddress(place, chip),
         cursor = cursor,
         limit = limit,
+        burnerLabel = (place as? BurnerMailPlace.Category)?.label,
     )
 
     // what the list shows: the changes on their way as if they were done

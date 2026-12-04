@@ -27,6 +27,9 @@ internal sealed interface BurnerMailPlace {
 
     // B4 and B20: one inbox, with its folders
     data class Inbox(val address: String) : BurnerMailPlace
+
+    // B14: every address under the category's burner label
+    data class Category(val label: String) : BurnerMailPlace
 }
 
 /** What a list's screen knows. */
@@ -207,6 +210,19 @@ internal fun burnerMailBanner(facts: BurnerMailFacts, body: BurnerMailBody): Bur
 
 /** What the list's screen is called. */
 internal fun burnerMailTitle(facts: BurnerMailFacts, settings: BurnerMailSettings): BurnerMailTitle {
+    val category = facts.place as? BurnerMailPlace.Category
+    if (category != null) {
+        val listed = facts.book?.categories?.firstOrNull { it.label == category.label }
+        val unread = (facts.unread as? BurnerLoad.Read)?.value
+        return BurnerMailTitle(
+            name = listed?.sites?.firstOrNull()?.let(::burnerSiteName)?.ifEmpty { category.label } ?: category.label,
+            kind = null,
+            unread = unread?.takeIf { facts.folder == BurnerFolder.INBOX }?.let {
+                burnerCount(it.categories[category.label] ?: 0, it.complete, settings.home)
+            },
+            receives = listed?.state != BurnerCategoryState.PAUSED && listed?.state != BurnerCategoryState.BURNED,
+        )
+    }
     val address = burnerMailAddress(facts.place, facts.chip)
     val unread = (facts.unread as? BurnerLoad.Read)?.value
     val count = when {
@@ -251,6 +267,7 @@ internal fun burnerMailChips(facts: BurnerMailFacts, settings: BurnerMailSetting
 internal fun burnerMailAddress(place: BurnerMailPlace, chip: String): String = when (place) {
     BurnerMailPlace.AllInboxes -> chip
     is BurnerMailPlace.Inbox -> place.address
+    is BurnerMailPlace.Category -> ""
 }
 
 /** An address as its inbox is called: "sam@" under the network's own domain, whole under any other. */

@@ -332,6 +332,13 @@ class BurnerSearchScreenModelTest {
         assertNull(burnerMessageIdOfPath(path(1).replace("m/", "other/")))
     }
 
+    @Test
+    fun searchFromACategoryInboxStartsInThatCategory() {
+        val fixture = Fixture()
+        fixture.model.show(address = "", category = "otter-4821")
+        assertEquals(BurnerSearchScope.Category("otter-4821"), fixture.model.ui.scope)
+    }
+
     private class Fixture(resultMaxCount: Int = 500) {
         val controller = FakeController()
         private val settings = BurnerSearchSettings.default().copy(pageCount = 2, resultMaxCount = resultMaxCount)

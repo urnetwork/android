@@ -87,10 +87,11 @@ internal fun BurnerSearchScreen(
     viewModel: BurnerSearchViewModel,
     onCancel: () -> Unit,
     open: (BurnerRoute) -> Unit,
+    category: String = "",
 ) {
     val model = viewModel.model
-    LifecycleStartEffect(viewModel, address) {
-        model.show(address)
+    LifecycleStartEffect(viewModel, address, category) {
+        model.show(address, category)
         onStopOrDispose { model.hide() }
     }
     BurnerSearchContent(

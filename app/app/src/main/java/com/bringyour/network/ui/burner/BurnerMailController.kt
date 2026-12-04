@@ -41,6 +41,7 @@ internal data class BurnerListRequest(
     // where an earlier page ended, "" for the newest
     val cursor: String,
     val limit: Int,
+    val burnerLabel: String? = null,
 )
 
 /** List. */

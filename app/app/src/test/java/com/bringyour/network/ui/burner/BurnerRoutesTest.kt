@@ -24,6 +24,8 @@ class BurnerRoutesTest {
         BurnerRoute.Message("202611/4d010000-0000-0000-0000-000000000000"),
         BurnerRoute.Search("sam@net.example"),
         BurnerRoute.Category("otter-4821"),
+        BurnerRoute.CategoryInbox("otter-4821"),
+        BurnerRoute.CategoryLogin("otter-4821"),
         BurnerRoute.NewCategory,
         BurnerRoute.NewGroup,
         BurnerRoute.Group("family@net.example"),
@@ -44,8 +46,11 @@ class BurnerRoutesTest {
                 null,
                 null,
                 null,
-                R.string.burner_category,
-                R.string.burner_new_category,
+                // the category, its inbox and the two login flows are built
+                null,
+                null,
+                null,
+                null,
                 R.string.burner_new_group,
                 R.string.burner_group,
                 R.string.burner_indexer,
@@ -60,13 +65,14 @@ class BurnerRoutesTest {
         )
         // every line is its own
         val lines = routes.mapNotNull { burnerComing(it)?.lineId }
-        assertEquals(5, lines.size)
+        assertEquals(3, lines.size)
         assertEquals(lines.size, lines.toSet().size)
     }
 
     @Test
     fun aSearchIsOfEverythingAndAMessageFromNoAddressUnlessTheyNameAnInbox() {
         assertEquals("", BurnerRoute.Search().address)
+        assertEquals("", BurnerRoute.Search().category)
         assertEquals("", BurnerRoute.Compose().from)
     }
 

@@ -155,19 +155,21 @@ internal fun BurnerMailListContent(
                 },
                 actions = {
                     if (ui.body is BurnerMailBody.Mail) {
-                        if (ui.place is BurnerMailPlace.Inbox) {
+                        if (ui.place != BurnerMailPlace.AllInboxes) {
                             BurnerMailMenu(openTrash = { actions.setFolder(BurnerFolder.TRASH) })
                         }
-                        // from the inbox the person is in
-                        IconButton(
-                            onClick = {
-                                open(BurnerRoute.Compose(from = (ui.place as? BurnerMailPlace.Inbox)?.address.orEmpty()))
-                            },
-                        ) {
-                            Icon(
-                                Icons.Outlined.Edit,
-                                contentDescription = stringResource(id = R.string.burner_new_message),
-                            )
+                        // Category sending waits for the SDK's category reply path (AN-71).
+                        if (ui.place !is BurnerMailPlace.Category) {
+                            IconButton(
+                                onClick = {
+                                    open(BurnerRoute.Compose(from = (ui.place as? BurnerMailPlace.Inbox)?.address.orEmpty()))
+                                },
+                            ) {
+                                Icon(
+                                    Icons.Outlined.Edit,
+                                    contentDescription = stringResource(id = R.string.burner_new_message),
+                                )
+                            }
                         }
                     }
                 },
@@ -302,7 +304,7 @@ internal fun burnerFolderWord(folder: BurnerFolder): Int = when (folder) {
 /** The folders of one inbox (B4), or the addresses All inboxes can be narrowed to (B3). */
 @Composable
 private fun BurnerMailPicker(ui: BurnerMailUi, actions: BurnerMailActions) {
-    if (ui.place is BurnerMailPlace.Inbox) {
+    if (ui.place != BurnerMailPlace.AllInboxes) {
         // the trash stands with them while it shows
         val folders = BurnerFolder.entries.filter { it != BurnerFolder.TRASH || ui.folder == BurnerFolder.TRASH }
         SecondaryScrollableTabRow(
@@ -395,15 +397,32 @@ private fun BurnerMailRows(
         item(key = "search") {
             val place = ui.place
             BurnerSearchRow(
-                hint = if (place is BurnerMailPlace.Inbox) {
+                hint = if (place != BurnerMailPlace.AllInboxes) {
                     stringResource(id = R.string.burner_search_one, leftToRight(ui.title.name))
                 } else {
                     stringResource(id = R.string.burner_search_all)
                 },
                 onClick = {
-                    open(BurnerRoute.Search(if (place is BurnerMailPlace.Inbox) place.address else ""))
+                    open(when (place) {
+                        BurnerMailPlace.AllInboxes -> BurnerRoute.Search()
+                        is BurnerMailPlace.Inbox -> BurnerRoute.Search(address = place.address)
+                        is BurnerMailPlace.Category -> BurnerRoute.Search(category = place.label)
+                    })
                 },
             )
+        }
+        if (ui.place is BurnerMailPlace.Category) {
+            item(key = "earlier-addresses") {
+                Row(Modifier.fillMaxWidth().padding(top = 12.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Text(
+                        stringResource(id = R.string.burner_category_earlier_addresses),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = TextMuted,
+                        modifier = Modifier.weight(1f),
+                    )
+                    Text(stringResource(id = R.string.coming_soon), style = MaterialTheme.typography.bodySmall, color = TextMuted)
+                }
+            }
         }
         if (list.empty) {
             item(key = "empty") {

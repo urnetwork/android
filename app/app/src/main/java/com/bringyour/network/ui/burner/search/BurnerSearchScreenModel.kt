@@ -132,8 +132,12 @@ internal class BurnerSearchScreenModel<S : Any>(
 
     fun setSidecar(sidecar: S?) = session.setSidecar(sidecar)
 
-    fun show(address: String) {
-        val place = if (address.isEmpty()) BurnerSearchScope.All else BurnerSearchScope.Inbox(address)
+    fun show(address: String, category: String = "") {
+        val place = when {
+            category.isNotEmpty() -> BurnerSearchScope.Category(category)
+            address.isNotEmpty() -> BurnerSearchScope.Inbox(address)
+            else -> BurnerSearchScope.All
+        }
         if (place != initialScope) {
             initialScope = place
             setScope(place)

@@ -129,6 +129,7 @@ internal data class BurnerCategory(
     val addresses: List<String>,
     val state: BurnerCategoryState,
     val sites: List<BurnerSite>,
+    val createdMillis: Long = 0,
 )
 
 /** One login, without its secrets. */
@@ -141,6 +142,7 @@ internal data class BurnerSite(
     val hasNotes: Boolean,
     val hasCode: Boolean,
     val burned: Boolean,
+    val username: String = "",
 )
 
 internal data class BurnerPerson(
