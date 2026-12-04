@@ -151,13 +151,57 @@ class BurnerSearchScreenModelTest {
         val older = fixture.controller.searches.last()
         assertTrue(older.query.older)
         assertFalse(older.query.allowMetered)
-        older.deliver(progress = BurnerSearchProgress(waiting = BurnerSearchWaiting.METERED))
+        older.deliver(progress = metered(30_000_000))
         assertFalse(fixture.model.ui.searching)
-        fixture.model.permitMetered()
+        fixture.model.permitMetered(checkNotNull(fixture.model.ui.pendingDownload))
         assertTrue(fixture.controller.searches.last().query.allowMetered)
         val edited = fixture.enter("another term")
         assertFalse(edited.query.older)
         assertFalse(edited.query.allowMetered)
+    }
+
+    @Test
+    fun meteredConsentRequiresTheShownTransferSizeAndSearch() {
+        val fixture = Fixture()
+        fixture.ready()
+        fixture.enter()
+        fixture.model.searchOlder()
+        val older = fixture.controller.searches.last()
+        older.deliver(progress = metered(30_000_000))
+        val shown = checkNotNull(fixture.model.ui.pendingDownload)
+        older.deliver(progress = metered(70_000_000))
+        fixture.model.permitMetered(shown)
+        assertTrue(older === fixture.controller.searches.last())
+
+        fixture.enter("other terms")
+        fixture.model.searchOlder()
+        val next = fixture.controller.searches.last()
+        next.deliver(progress = metered(30_000_000))
+        fixture.model.permitMetered(shown)
+        assertTrue(next === fixture.controller.searches.last())
+        fixture.model.permitMetered(checkNotNull(fixture.model.ui.pendingDownload))
+        assertTrue(fixture.controller.searches.last().query.allowMetered)
+    }
+
+    @Test
+    fun newlyDiscoveredReposDoNotInheritMeteredConsent() {
+        val fixture = Fixture()
+        fixture.open()
+        fixture.controller.bookRequests.removeFirst()(BurnerRead.Ok(book))
+        fixture.controller.landingRequests.removeFirst().answer(BurnerRead.Ok(BurnerLandingPage(emptyList(), "next")))
+        fixture.enter()
+        fixture.model.searchOlder()
+        fixture.controller.searches.last().deliver(progress = metered(30_000_000))
+        fixture.model.permitMetered(checkNotNull(fixture.model.ui.pendingDownload))
+        val permitted = fixture.controller.searches.last().query
+        assertEquals(listOf(GROUP_REPO), permitted.repoIds)
+        assertTrue(permitted.allowMetered)
+
+        fixture.controller.landingRequests.removeFirst().answer(BurnerRead.Ok(BurnerLandingPage(recentLandings, "")))
+        val expanded = fixture.controller.searches.last().query
+        assertEquals(listOf(PERSONAL_REPO, GROUP_REPO), expanded.repoIds)
+        assertTrue(expanded.older)
+        assertFalse(expanded.allowMetered)
     }
 
     @Test
@@ -425,5 +469,7 @@ class BurnerSearchScreenModelTest {
 
         fun indexer(name: String, state: BurnerIndexerState) =
             BurnerSearchIndexer(name, "member", "Taylor", own = true, state, acknowledged = false)
+
+        fun metered(bytes: Long) = BurnerSearchProgress(fetchByteCount = bytes, waiting = BurnerSearchWaiting.METERED)
     }
 }

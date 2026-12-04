@@ -33,6 +33,8 @@ internal data class BurnerSearchRow(
 
 internal data class BurnerSearchNotice(val indexer: BurnerSearchIndexer, val group: String?, val searchToken: Any)
 
+internal data class BurnerSearchDownload(val fetchByteCount: Long, val searchToken: Any)
+
 internal data class BurnerSearchUi(
     val host: SidecarHostState = SidecarHostState.Off,
     val text: String = "",
@@ -50,6 +52,7 @@ internal data class BurnerSearchUi(
     val sourcesUnavailable: Boolean = false,
     val offlineIndexer: String? = null,
     val progress: BurnerSearchProgress = BurnerSearchProgress(),
+    val pendingDownload: BurnerSearchDownload? = null,
     val notice: BurnerSearchNotice? = null,
     val answeringNotice: Boolean = false,
     val noticeFailed: Boolean = false,
@@ -89,7 +92,6 @@ internal class BurnerSearchScreenModel<S : Any>(
     private var indexerTimer: BurnerTimer? = null
     private var active: ActiveSearch? = null
     private var older = false
-    private var allowMetered = false
 
     private class ScopeRead(val book: BurnerSearchBook, val oldestMillis: Long) {
         val landings = linkedMapOf<Pair<String, String>, BurnerLanding>()
@@ -186,10 +188,9 @@ internal class BurnerSearchScreenModel<S : Any>(
         }
     }
 
-    fun permitMetered() {
-        if (active?.progress?.waiting == BurnerSearchWaiting.METERED && older) {
-            allowMetered = true
-            startSearch()
+    fun permitMetered(shown: BurnerSearchDownload) {
+        if (older && active?.let(::pendingDownload) == shown) {
+            startSearch(allowMetered = true)
         }
     }
 
@@ -293,7 +294,6 @@ internal class BurnerSearchScreenModel<S : Any>(
         indexers = null
         text = ""
         older = false
-        allowMetered = false
     }
 
     override fun forget() {
@@ -359,7 +359,6 @@ internal class BurnerSearchScreenModel<S : Any>(
     private fun restart(afterTyping: Boolean = false) {
         cancelSearch()
         older = false
-        allowMetered = false
         if (afterTyping && text.isNotBlank()) {
             typing = schedule(settings.typingRestMillis) {
                 typing = null
@@ -379,7 +378,7 @@ internal class BurnerSearchScreenModel<S : Any>(
         old?.run?.cancel()
     }
 
-    private fun startSearch() {
+    private fun startSearch(allowMetered: Boolean = false) {
         cancelSearch()
         val opened = session.controller
         val mapping = context()
@@ -480,6 +479,15 @@ internal class BurnerSearchScreenModel<S : Any>(
         return BurnerSearchNotice(indexer, group, search.token)
     }
 
+    private fun pendingDownload(search: ActiveSearch): BurnerSearchDownload? {
+        val progress = search.progress
+        return if (progress.waiting == BurnerSearchWaiting.METERED && progress.fetchByteCount > 0) {
+            BurnerSearchDownload(progress.fetchByteCount, search.token)
+        } else {
+            null
+        }
+    }
+
     override fun render() {
         val search = active
         val book = source?.book?.book
@@ -554,6 +562,7 @@ internal class BurnerSearchScreenModel<S : Any>(
                 offline
             },
             progress = progress,
+            pendingDownload = search?.let(::pendingDownload),
             notice = search?.let(::notice),
             answeringNotice = search?.answeringNotice == true,
             noticeFailed = search?.noticeFailed == true,

@@ -123,7 +123,7 @@ private fun BurnerSearchContent(
     onOlder: () -> Unit,
     onMore: () -> Unit,
     onRetry: () -> Unit,
-    onMetered: () -> Unit,
+    onMetered: (BurnerSearchDownload) -> Unit,
     onNotice: (BurnerSearchNotice, Boolean) -> Unit,
     open: (BurnerRoute) -> Unit,
 ) {
@@ -210,7 +210,7 @@ private fun BurnerSearchContent(
                     }
                 }
                 if (ui.progress.waiting != BurnerSearchWaiting.NONE) {
-                    item("waiting") { BurnerSearchWait(ui.progress, onMetered, onRetry) }
+                    item("waiting") { BurnerSearchWait(ui.progress.waiting, ui.pendingDownload, onMetered, onRetry) }
                 }
                 items(ui.categories, key = { "category:$it" }) { label ->
                     DropdownMenuItem(
@@ -442,17 +442,18 @@ private fun BurnerSearchResult(row: BurnerSearchRow, settings: BurnerSearchSetti
 }
 
 @Composable
-private fun BurnerSearchWait(progress: BurnerSearchProgress, onMetered: () -> Unit, onRetry: () -> Unit) {
-    when (progress.waiting) {
+private fun BurnerSearchWait(
+    waiting: BurnerSearchWaiting,
+    download: BurnerSearchDownload?,
+    onMetered: (BurnerSearchDownload) -> Unit,
+    onRetry: () -> Unit,
+) {
+    when (waiting) {
         BurnerSearchWaiting.METERED -> BurnerSearchAction(
             stringResource(R.string.burner_search_metered),
-            stringResource(R.string.burner_search_download),
-            onMetered,
-            detail = if (progress.fetchByteCount > 0) {
-                Formatter.formatShortFileSize(LocalContext.current, progress.fetchByteCount)
-            } else {
-                ""
-            },
+            stringResource(if (download == null) R.string.retry else R.string.burner_search_download),
+            act = if (download == null) onRetry else { { onMetered(download) } },
+            detail = download?.let { Formatter.formatShortFileSize(LocalContext.current, it.fetchByteCount) }.orEmpty(),
         )
         BurnerSearchWaiting.OFFLINE -> BurnerSearchAction(
             stringResource(R.string.sidecar_state_offline),
