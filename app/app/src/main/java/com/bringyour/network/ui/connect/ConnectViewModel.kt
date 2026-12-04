@@ -719,13 +719,6 @@ internal constructor(
 
     val addTunnelListener: () -> Unit = {
         val device = viewControllerDevice
-        val tunnelStarted = device?.tunnelStarted
-
-        if (tunnelStarted == true) {
-            this.tunnelConnected = true
-            updateDisplayReconnectTunnel()
-        }
-
         val sub =
                 device?.addTunnelChangeListener { tunnelConnected ->
                     viewModelScope.launch {
@@ -735,14 +728,12 @@ internal constructor(
                         }
                     }
                 }
-
-        // unwrap sub
-        if (sub == null) {
-            this.tunnelConnected = false
-            updateDisplayReconnectTunnel()
-        } else {
-            this.subs.add(sub)
-        }
+        sub?.let { subs.add(it) }
+        // the listener reports changes only: read the current value once it is
+        // registered, up or down. The tunnel can have gone down while the app
+        // was away, when nothing listens
+        this.tunnelConnected = device?.tunnelStarted == true
+        updateDisplayReconnectTunnel()
     }
 
     val updateDisplayReconnectTunnel: () -> Unit = {

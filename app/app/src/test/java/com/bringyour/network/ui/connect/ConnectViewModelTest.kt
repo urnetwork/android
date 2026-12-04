@@ -162,16 +162,19 @@ class ConnectViewModelTest {
     }
 
     /**
-     * The sdk's device: every controller it opened, in order, and its
-     * transport delay, which its listener reports only when the test does.
+     * The sdk's device: every controller it opened, in order, its tunnel, and
+     * its transport delay, which its listener reports only when the test does.
      */
     private class FakeDevice : ConnectDevice {
         val controllers = mutableListOf<FakeController>()
 
+        /** The status a controller it opens has from the start. */
+        var openedStatus = "DISCONNECTED"
+
         override val identity: Any get() = this
 
         override val connectEnabled = false
-        override val tunnelStarted = false
+        override var tunnelStarted = false
         override val contractStatus: ContractStatus? = null
         override val connectLocation: ConnectLocation? = null
         override var transportDelay = TransportDelayUi.None
@@ -193,7 +196,10 @@ class ConnectViewModelTest {
         }
 
         override fun openConnectViewController(): ConnectController =
-            FakeController().also { controllers.add(it) }
+            FakeController().also {
+                it.connectionStatus = openedStatus
+                controllers.add(it)
+            }
 
         override fun closeViewController(controller: ConnectController) {
             (controller as FakeController).closed = true
@@ -624,6 +630,36 @@ class ConnectViewModelTest {
         assertEquals(listOf("connectBestAvailable"), previousController.commands)
         assertEquals(emptyList<String>(), next.controllers.single().commands)
         assertEquals(ConnectStatus.DISCONNECTED, harness.displayed)
+    }
+
+    // The tunnel listener closes in the background. The screen kept the tunnel
+    // up from before, so a tunnel lost meanwhile read as connected on return,
+    // with no Reconnect, and the out-of-balance notice said it held the traffic.
+    @Test
+    fun aTunnelLostWhileTheAppWasAwayShowsReconnectOnReturn() {
+        val harness = Harness()
+        val device = FakeDevice()
+        device.tunnelStarted = true
+        device.openedStatus = "CONNECTED"
+        harness.foreground()
+        harness.publish(device)
+        assertTrue(harness.viewModel.tunnelConnected)
+        assertFalse(harness.viewModel.displayReconnectTunnel)
+
+        harness.background()
+        harness.queue.runAll()
+        device.tunnelStarted = false
+        harness.foreground()
+        assertFalse(harness.viewModel.tunnelConnected)
+        assertTrue(harness.viewModel.displayReconnectTunnel)
+
+        // and one that came up meanwhile shows no Reconnect
+        harness.background()
+        harness.queue.runAll()
+        device.tunnelStarted = true
+        harness.foreground()
+        assertTrue(harness.viewModel.tunnelConnected)
+        assertFalse(harness.viewModel.displayReconnectTunnel)
     }
 
     private val slow = TransportDelayUi(downQuality = 0.5, downQueueDelayMillis = 640, downBitsPerSecond = 48_000)
