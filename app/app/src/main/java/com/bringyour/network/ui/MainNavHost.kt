@@ -147,6 +147,8 @@ import com.bringyour.network.ui.feedback.RateUrnetworkScreen
 import com.bringyour.network.ui.bot.BotHomeScreen
 import com.bringyour.network.ui.burner.BurnerStartPanes
 import com.bringyour.network.ui.burner.burnerScreens
+import com.bringyour.network.ui.burner.tools.CalendarLinksScreen
+import com.bringyour.network.ui.burner.tools.CalendarLinksViewModel
 import com.bringyour.network.ui.leaderboard.AccountLeaderboardScreen
 import com.bringyour.network.ui.shell.LinkLanding
 import com.bringyour.network.ui.shell.MigrationBarSlot
@@ -2014,7 +2016,27 @@ fun MainNavContent(
                         } else {
                             null
                         },
+                        openCalendarLinks = if (sidecarShell) {
+                            { navController.navigate(Route.CalendarLinks) }
+                        } else {
+                            null
+                        },
                     )
+                }
+                composable<Route.CalendarLinks>(
+                    enterTransition = NavigationAnimations.enterTransition(),
+                    exitTransition = NavigationAnimations.exitTransition(),
+                    popEnterTransition = NavigationAnimations.popEnterTransition(),
+                    popExitTransition = NavigationAnimations.popExitTransition(),
+                ) {
+                    if (sidecarShell) {
+                        CalendarLinksScreen(
+                            viewModel = hiltViewModel<CalendarLinksViewModel>(),
+                            onBack = { navController.popBackStack() },
+                        )
+                    } else {
+                        LaunchedEffect(navController) { navController.popBackStack() }
+                    }
                 }
 
                 // Account -> Settings -> Rate URnetwork: the survey the Support

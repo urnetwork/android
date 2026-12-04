@@ -150,6 +150,7 @@ import com.bringyour.network.ui.components.ProvideCellPicker
 import com.bringyour.network.ui.components.ProvideControlModePicker
 import com.bringyour.network.ui.components.ProvidePowerModePicker
 import com.bringyour.network.ui.components.ProvideShareLimitsPicker
+import com.bringyour.network.ui.components.focusRing
 import com.bringyour.sdk.ProvideShareLimits
 import com.bringyour.sdk.ProvideShareStatus
 import com.bringyour.network.location.MockLocationStatus
@@ -200,6 +201,7 @@ fun SettingsScreen(
     // opens Rate URnetwork, the feedback survey, in the five-tab shell
     // (Q-UI-16); null leaves the row out, as today's Support tab holds it
     openRateUrnetwork: (() -> Unit)? = null,
+    openCalendarLinks: (() -> Unit)? = null,
     mockLocationViewModel: MockLocationViewModel = hiltViewModel(),
     logExportViewModel: LogExportViewModel = hiltViewModel(),
 ) {
@@ -466,6 +468,7 @@ fun SettingsScreen(
             navController.navigate(Route.LogViewer)
         },
         openRateUrnetwork = openRateUrnetwork,
+        openCalendarLinks = openCalendarLinks,
     )
 
     if (isPresentingRenameDevice) {
@@ -758,6 +761,7 @@ private fun SettingsScreen(
     // the Rate URnetwork row under Stay in touch, in the five-tab shell
     // alone (Q-UI-16); null leaves it out
     openRateUrnetwork: (() -> Unit)? = null,
+    openCalendarLinks: (() -> Unit)? = null,
 ) {
 
     val context = LocalContext.current
@@ -1003,6 +1007,27 @@ private fun SettingsScreen(
                     stringResource(id = R.string.add_sign_in_method),
                     color = BlueMedium
                 )
+            }
+
+            if (openCalendarLinks != null) {
+                Row(
+                    modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).focusRing()
+                        .clickable(role = Role.Button, onClick = openCalendarLinks)
+                        .padding(vertical = 6.dp),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Text(
+                        stringResource(id = R.string.calendar_links_title),
+                        style = MaterialTheme.typography.bodyMedium,
+                        modifier = Modifier.weight(1f),
+                    )
+                    Icon(
+                        Icons.AutoMirrored.Filled.KeyboardArrowRight,
+                        contentDescription = null,
+                        tint = TextMuted,
+                    )
+                }
             }
 
             Spacer(modifier = Modifier.height(32.dp))
