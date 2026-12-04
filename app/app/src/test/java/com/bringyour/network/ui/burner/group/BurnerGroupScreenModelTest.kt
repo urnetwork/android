@@ -158,6 +158,59 @@ class BurnerGroupScreenModelTest {
     }
 
     @Test
+    fun previewFailureAndRetryStayWithTheSelectedRepository() {
+        val fixture = Fixture(GroupPlace.Detail(address))
+        val model = fixture.model
+        val failure = BurnerFailure(BurnerFailure.CODE_UNAVAILABLE, "")
+
+        assertTrue(model.ui.previewLoading)
+        fixture.controller.previews.removeFirst().answer(BurnerRead.Failed(failure))
+        fixture.posted()
+        assertFalse(model.ui.previewLoading)
+        assertEquals(failure, model.ui.previewFailure)
+        assertNull(model.ui.preview)
+
+        model.retry()
+        fixture.answerBook(snapshot())
+        assertTrue(model.ui.previewLoading)
+        assertNull(model.ui.previewFailure)
+
+        fixture.controller.inboxChanged()
+        fixture.posted()
+        fixture.controller.previews.removeFirst().answer(BurnerRead.Failed(failure))
+        fixture.posted()
+        assertTrue(model.ui.previewLoading)
+        assertNull(model.ui.previewFailure)
+
+        val unknown = GroupPreview(null, emptyList())
+        fixture.controller.previews.removeFirst().answer(BurnerRead.Ok(unknown))
+        fixture.posted()
+        assertEquals(unknown, model.ui.preview)
+
+        fixture.controller.inboxChanged()
+        fixture.posted()
+        val former = fixture.controller.previews.removeFirst()
+        fixture.controller.bookChanged()
+        fixture.posted()
+        val replacement = group.copy(repoId = "replacement")
+        fixture.answerBook(snapshot(listOf(replacement)))
+        former.answer(BurnerRead.Failed(failure))
+        fixture.posted()
+        assertTrue(model.ui.previewLoading)
+        assertNull(model.ui.previewFailure)
+        assertNull(model.ui.preview)
+
+        val current = fixture.controller.previews.removeFirst()
+        assertEquals(replacement.target(), current.target)
+        val empty = GroupPreview(BurnerCount(0, false), emptyList())
+        current.answer(BurnerRead.Ok(empty))
+        fixture.posted()
+        assertFalse(model.ui.previewLoading)
+        assertNull(model.ui.previewFailure)
+        assertEquals(empty, model.ui.preview)
+    }
+
+    @Test
     fun inviteCodeIsShownOnlyForAnExplicitAuthorizedActionAndClearsOnHide() {
         val fixture = Fixture(GroupPlace.AddPeople(address))
         fixture.answerDirectory(GroupDirectory(false, true, "owner", emptyMap()))

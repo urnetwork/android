@@ -53,6 +53,8 @@ internal data class GroupUi(
     val query: String = "",
     val directory: GroupDirectory? = null,
     val preview: GroupPreview? = null,
+    val previewLoading: Boolean = false,
+    val previewFailure: BurnerFailure? = null,
     val result: GroupResult? = null,
     val created: Boolean = false,
     val createdAddress: String = "",
@@ -85,6 +87,8 @@ internal class BurnerGroupScreenModel<S : Any>(
     private var book: BurnerBook? = null
     private var directory: GroupDirectory? = null
     private var preview: GroupPreview? = null
+    private var previewLoading = false
+    private var previewFailure: BurnerFailure? = null
     private var bookFailure: BurnerFailure? = null
     private var form = GroupForm()
     private var selected = emptySet<String>()
@@ -145,17 +149,24 @@ internal class BurnerGroupScreenModel<S : Any>(
     private val previewReads = session.reads<PreviewRead>(
         ask = { controller, answer ->
             val target = currentGroup()?.target()
-            if (target == null) {
+            if (target == null || !ready() || deleted) {
                 answer(BurnerRead.Ok(PreviewRead(null, null)))
             } else {
+                previewLoading = true
+                previewFailure = null
+                renderUi()
                 controller.preview(target) { read ->
-                    answer(BurnerRead.Ok(PreviewRead(target, (read as? BurnerRead.Ok)?.value)))
+                    answer(BurnerRead.Ok(PreviewRead(target, read)))
                 }
             }
         },
         take = { result ->
             val read = (result as? BurnerRead.Ok)?.value
-            if (ready() && read?.group == currentGroup()?.target()) preview = read?.value
+            if (read?.group != null && ready() && read.group == currentGroup()?.target()) {
+                previewLoading = false
+                preview = (read.value as? BurnerRead.Ok)?.value
+                previewFailure = (read.value as? BurnerRead.Failed)?.failure
+            }
         },
     )
 
@@ -350,13 +361,13 @@ internal class BurnerGroupScreenModel<S : Any>(
                     selected = selected.intersect(candidates().map { it.memberId }.toSet())
                 }
                 if (deleteTarget != group?.target()) deleteTarget = null
-                if (group == null || bookFailure != null) preview = null
+                if (group == null || bookFailure != null) clearPreview()
                 refreshDirectory()
                 refreshPreview()
             }
             is BurnerRead.Failed -> {
                 bookFailure = response.failure
-                preview = null
+                clearPreview()
                 session.waitForMail(response.failure)
             }
         }
@@ -373,7 +384,7 @@ internal class BurnerGroupScreenModel<S : Any>(
         }
         actionAuthority = current
         if (previous?.target != current?.target) {
-            preview = null
+            clearPreview()
             previewReads.drop()
             clearGroupActions()
             if (current != null) deleted = false
@@ -546,8 +557,14 @@ internal class BurnerGroupScreenModel<S : Any>(
         clearInvitation()
         stopCheck()
         deleteTarget = null
-        preview = null
+        clearPreview()
         if (place is GroupPlace.Detail) clearBook()
+    }
+
+    private fun clearPreview() {
+        preview = null
+        previewLoading = false
+        previewFailure = null
     }
 
     private fun clearBook() {
@@ -602,6 +619,8 @@ internal class BurnerGroupScreenModel<S : Any>(
             query = query,
             directory = directory.takeIf { show },
             preview = preview.takeIf { group != null },
+            previewLoading = group != null && previewLoading,
+            previewFailure = previewFailure.takeIf { group != null },
             result = result.takeIf { showActionReceipt },
             created = createdLocalPart != null,
             createdAddress = book?.groups?.firstOrNull { it.localPart == createdLocalPart }?.address.orEmpty(),
@@ -619,7 +638,7 @@ internal class BurnerGroupScreenModel<S : Any>(
         )
     }
 
-    private data class PreviewRead(val group: GroupTarget?, val value: GroupPreview?)
+    private data class PreviewRead(val group: GroupTarget?, val value: BurnerRead<GroupPreview>?)
 
     private data class GroupAuthority(val target: GroupTarget, val manages: Boolean)
 }

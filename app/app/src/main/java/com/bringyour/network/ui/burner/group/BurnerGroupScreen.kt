@@ -1,24 +1,29 @@
 package com.bringyour.network.ui.burner.group
 
-import androidx.compose.foundation.selection.toggleable
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowLeft
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
-import androidx.compose.material3.AlertDialog
+import androidx.compose.material.icons.filled.ContentCopy
 import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -34,8 +39,12 @@ import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.key
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.Role
@@ -59,8 +68,8 @@ import com.bringyour.network.sidecar.SidecarAnswers
 import com.bringyour.network.sidecar.SidecarHostState
 import com.bringyour.network.sidecar.sidecarStateWords
 import com.bringyour.network.sidecar.sidecarSurfaceShows
-import com.bringyour.network.ui.burner.BurnerCentered
 import com.bringyour.network.ui.burner.BurnerCheckLine
+import com.bringyour.network.ui.burner.BurnerCount
 import com.bringyour.network.ui.burner.BurnerCountPill
 import com.bringyour.network.ui.burner.BurnerFailure
 import com.bringyour.network.ui.burner.BurnerHostLines
@@ -68,7 +77,13 @@ import com.bringyour.network.ui.burner.BurnerRoute
 import com.bringyour.network.ui.burner.BurnerSdkMessage
 import com.bringyour.network.ui.burner.burnerLine
 import com.bringyour.network.ui.burner.rememberBurnerCopier
+import com.bringyour.network.ui.components.FoldSafeAlertDialog
+import com.bringyour.network.ui.components.SkeletonGroup
+import com.bringyour.network.ui.components.skeletonShimmer
+import com.bringyour.network.ui.components.tabletReadableColumn
 import com.bringyour.network.ui.theme.Black
+import com.bringyour.network.ui.theme.MainBorderBase
+import com.bringyour.network.ui.theme.Red
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -81,6 +96,7 @@ internal fun BurnerGroupScreen(
     val model = viewModel.model
     val ui = model.ui
     val copiedMillis = viewModel.settings.home.copiedShownMillis
+    val previewLimit = viewModel.settings.previewLimit
     val leave = {
         model.hide()
         onBack()
@@ -112,17 +128,15 @@ internal fun BurnerGroupScreen(
             )
         },
     ) { padding ->
-        Column(Modifier.fillMaxSize().padding(padding)) {
+        Column(Modifier.padding(padding).tabletReadableColumn().fillMaxSize()) {
             val failure = ui.failure
-            when {
-                !sidecarSurfaceShows(ui.host) -> BurnerHostLines(sidecarStateWords(ui.host))
-                ui.loading && !ui.created && !ui.deleted -> BurnerCentered { CircularProgressIndicator() }
-                failure != null && !ui.created && !ui.deleted -> BurnerCentered {
-                    GroupFailure(failure)
-                    TextButton(onClick = model::retry) { Text(stringResource(id = R.string.retry)) }
-                }
-                !ui.ready && !ui.created && !ui.deleted -> BurnerHostLines(sidecarStateWords(ui.host))
-                else -> LazyColumn(
+            val showingReceipt = ui.created || ui.deleted
+            val unavailable = !sidecarSurfaceShows(ui.host) ||
+                (!ui.ready && !ui.loading && failure == null && !showingReceipt)
+            if (unavailable) {
+                BurnerHostLines(sidecarStateWords(ui.host))
+            } else {
+                LazyColumn(
                     modifier = Modifier.fillMaxSize(),
                     contentPadding = PaddingValues(16.dp),
                     verticalArrangement = Arrangement.spacedBy(12.dp),
@@ -133,23 +147,30 @@ internal fun BurnerGroupScreen(
                             Text(stringResource(id = words.lineId), color = MaterialTheme.colorScheme.onSurfaceVariant)
                         }
                     }
-                    when (place) {
-                        GroupPlace.New -> newGroup(ui, model, open)
-                        is GroupPlace.Detail -> groupDetails(ui, model, copiedMillis, open, leave)
-                        is GroupPlace.AddPeople -> addPeople(ui, model, leave)
+                    if (!showingReceipt && (ui.loading || failure != null)) {
+                        item { GroupLoadRegion(place, failure.takeUnless { ui.loading }, previewLimit, model::retry) }
+                    } else {
+                        when (place) {
+                            GroupPlace.New -> newGroup(ui, model, open)
+                            is GroupPlace.Detail -> groupDetails(ui, model, copiedMillis, previewLimit, open, leave)
+                            is GroupPlace.AddPeople -> addPeople(ui, model, leave)
+                        }
                     }
                 }
             }
         }
     }
     if (ui.confirmingDelete) {
-        AlertDialog(
+        FoldSafeAlertDialog(
             onDismissRequest = model::cancelDelete,
             title = { Text(stringResource(id = R.string.burner_group_delete)) },
             text = { Text(stringResource(id = R.string.burner_group_delete_line)) },
             confirmButton = {
-                TextButton(onClick = model::delete) {
-                    Text(stringResource(id = R.string.burner_group_delete), color = MaterialTheme.colorScheme.error)
+                Button(
+                    onClick = model::delete,
+                    colors = ButtonDefaults.buttonColors(containerColor = Red, contentColor = Black),
+                ) {
+                    Text(stringResource(id = R.string.burner_group_delete))
                 }
             },
             dismissButton = {
@@ -159,6 +180,86 @@ internal fun BurnerGroupScreen(
     }
     if (ui.inviting || ui.invitation != null) {
         InviteDialog(ui, model, copiedMillis)
+    }
+}
+
+@Composable
+private fun GroupLoadRegion(place: GroupPlace, failure: BurnerFailure?, previewLimit: Int, retry: () -> Unit) {
+    Box(Modifier.fillMaxWidth()) {
+        if (failure == null) {
+            SkeletonGroup(Modifier.fillMaxWidth()) {
+                GroupLoadLayout(place, previewLimit, shimmer = true)
+            }
+        } else {
+            GroupLoadLayout(place, previewLimit, shimmer = false)
+            GroupReadFailure(failure, retry, Modifier.matchParentSize())
+        }
+    }
+}
+
+@Composable
+private fun GroupLoadLayout(place: GroupPlace, previewLimit: Int, shimmer: Boolean) {
+    Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        when (place) {
+            GroupPlace.New -> Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                GroupPlaceholder(shimmer) { Text(stringResource(id = R.string.burner_group_new_line)) }
+                GroupFieldPlaceholder(R.string.burner_address_label, shimmer)
+                GroupFieldPlaceholder(R.string.burner_inbox_name, shimmer)
+                GroupPlaceholder(shimmer) {
+                    Row(Modifier.heightIn(min = 48.dp), verticalAlignment = Alignment.CenterVertically) {
+                        Text(stringResource(id = R.string.burner_group_private))
+                    }
+                }
+            }
+            is GroupPlace.Detail -> GroupPlaceholder(shimmer) {
+                Row(Modifier.heightIn(min = 48.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Text(stringResource(id = R.string.burner_address_label), style = MaterialTheme.typography.titleMedium)
+                }
+            }
+            is GroupPlace.AddPeople -> GroupPlaceholder(shimmer) { Text(burnerLine(place.address)) }
+        }
+        GroupPlaceholder(shimmer) { PeopleHeading() }
+        if (place is GroupPlace.Detail) {
+            GroupPlaceholder(shimmer) { GroupInboxHeading(unread = null) }
+            GroupPreviewPlaceholders(previewLimit, shimmer)
+        } else {
+            GroupFieldPlaceholder(R.string.burner_search_title, shimmer)
+            val action = if (place == GroupPlace.New) R.string.burner_group_create else R.string.burner_group_add_people
+            GroupPlaceholder(shimmer) {
+                Button(onClick = {}, modifier = Modifier.fillMaxWidth(), enabled = false) {
+                    Text(stringResource(id = action))
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun GroupFieldPlaceholder(label: Int, shimmer: Boolean) {
+    GroupPlaceholder(shimmer, shape = MaterialTheme.shapes.extraSmall) {
+        OutlinedTextField(
+            value = "",
+            onValueChange = {},
+            label = { Text(stringResource(id = label)) },
+            modifier = Modifier.fillMaxWidth(),
+            singleLine = true,
+            enabled = false,
+        )
+    }
+}
+
+/** Measures the row at the current width and font scale, reserving its space for the body or its failure. */
+@Composable
+private fun GroupPlaceholder(
+    shimmer: Boolean,
+    shape: Shape = MaterialTheme.shapes.medium,
+    content: @Composable () -> Unit,
+) {
+    Box(Modifier.fillMaxWidth()) {
+        Box(Modifier.alpha(0f).clearAndSetSemantics {}) { content() }
+        if (shimmer) {
+            Box(Modifier.matchParentSize().clip(shape).background(MainBorderBase).skeletonShimmer())
+        }
     }
 }
 
@@ -172,7 +273,7 @@ private fun LazyListScope.newGroup(
             Text(stringResource(id = R.string.burner_group_created), style = MaterialTheme.typography.titleMedium)
             if (ui.createdAddress.isNotEmpty()) {
                 Text(burnerLine(ui.createdAddress), color = MaterialTheme.colorScheme.onSurfaceVariant)
-                Button(onClick = { open(BurnerRoute.Group(ui.createdAddress)) }) {
+                Button(onClick = { open(BurnerRoute.Group(ui.createdAddress)) }, modifier = Modifier.fillMaxWidth()) {
                     Text(stringResource(id = R.string.burner_group_open))
                 }
             } else {
@@ -205,7 +306,7 @@ private fun LazyListScope.newGroup(
                 enabled = enabled,
             )
             Row(
-                Modifier.fillMaxWidth().toggleable(
+                Modifier.fillMaxWidth().heightIn(min = 48.dp).toggleable(
                     value = ui.form.isPrivate,
                     enabled = enabled,
                     role = Role.Switch,
@@ -220,7 +321,7 @@ private fun LazyListScope.newGroup(
     }
     peoplePicker(ui, model)
     item {
-        Button(onClick = model::create, enabled = ui.canCreate) {
+        Button(onClick = model::create, modifier = Modifier.fillMaxWidth(), enabled = ui.canCreate) {
             Text(stringResource(id = if (ui.result?.outcome is SidecarAnswer.ApprovalPending) R.string.retry else R.string.burner_group_create))
         }
         GroupResultLines(ui, showInvitation = false)
@@ -231,13 +332,14 @@ private fun LazyListScope.groupDetails(
     ui: GroupUi,
     model: BurnerGroupScreenModel<*>,
     copiedMillis: Long,
+    previewLimit: Int,
     open: (BurnerRoute) -> Unit,
     leave: () -> Unit,
 ) {
     if (ui.deleted) {
         item {
             Text(stringResource(id = R.string.burner_group_deleted), style = MaterialTheme.typography.titleMedium)
-            Button(onClick = leave) { Text(stringResource(id = R.string.done)) }
+            Button(onClick = leave, modifier = Modifier.fillMaxWidth()) { Text(stringResource(id = R.string.done)) }
         }
         return
     }
@@ -253,9 +355,7 @@ private fun LazyListScope.groupDetails(
                 burnerLine(group.address), modifier = Modifier.weight(1f),
                 style = MaterialTheme.typography.titleMedium, fontFamily = FontFamily.Monospace,
             )
-            TextButton(onClick = copier.copy) {
-                Text(stringResource(id = if (copier.copied) R.string.copied else R.string.copy))
-            }
+            GroupCopyButton(copier.copied, copier.copy)
         }
     }
     item { PeopleHeading() }
@@ -276,7 +376,11 @@ private fun LazyListScope.groupDetails(
     }
     if (group.manages) {
         item {
-            Button(onClick = { open(BurnerRoute.GroupPeople(group.address)) }, enabled = ui.canManage) {
+            Button(
+                onClick = { open(BurnerRoute.GroupPeople(group.address)) },
+                modifier = Modifier.fillMaxWidth(),
+                enabled = ui.canManage,
+            ) {
                 Text(stringResource(id = R.string.burner_group_add_people))
             }
         }
@@ -288,51 +392,130 @@ private fun LazyListScope.groupDetails(
             shape = MaterialTheme.shapes.medium,
             color = MaterialTheme.colorScheme.surfaceVariant,
         ) {
-            Row(
-                Modifier.fillMaxWidth().padding(16.dp),
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Text(
-                    stringResource(id = R.string.burner_folder_inbox),
-                    style = MaterialTheme.typography.titleMedium,
-                    modifier = Modifier.weight(1f),
-                )
-                ui.preview?.unread?.let { BurnerCountPill(it) }
-                Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, contentDescription = null)
-            }
+            GroupInboxHeading(ui.preview?.unread)
         }
     }
-    items(ui.preview?.latest.orEmpty(), key = { it.id }) { row ->
-        val unread = stringResource(id = R.string.burner_unread_mark)
-        Surface(
-            onClick = { open(BurnerRoute.Message(row.id)) },
-            modifier = if (row.unread) Modifier.semantics { stateDescription = unread } else Modifier,
-            shape = MaterialTheme.shapes.medium,
-            color = MaterialTheme.colorScheme.surfaceVariant,
-        ) {
-            Column(Modifier.fillMaxWidth().padding(12.dp)) {
-                Text(
-                    row.sender.ifEmpty { stringResource(id = R.string.burner_no_sender) },
-                    fontWeight = if (row.unread) FontWeight.SemiBold else FontWeight.Normal,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                )
-                Text(
-                    row.subject.ifEmpty { stringResource(id = R.string.burner_no_subject) },
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-            }
-        }
-    }
+    item { GroupInboxPreview(ui, previewLimit, model::retry, open) }
     item { GroupResultLines(ui, showInvitation = false) }
     if (group.manages) {
         item {
             TextButton(onClick = model::askDelete, enabled = ui.canManage) {
                 Text(stringResource(id = R.string.burner_group_delete), color = MaterialTheme.colorScheme.error)
             }
+        }
+    }
+}
+
+@Composable
+private fun GroupInboxHeading(unread: BurnerCount?) {
+    Row(
+        Modifier.fillMaxWidth().padding(16.dp),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Text(
+            stringResource(id = R.string.burner_folder_inbox),
+            style = MaterialTheme.typography.titleMedium,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+            modifier = Modifier.weight(1f),
+        )
+        unread?.let { BurnerCountPill(it) }
+        Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, contentDescription = null)
+    }
+}
+
+@Composable
+private fun GroupInboxPreview(ui: GroupUi, limit: Int, retry: () -> Unit, open: (BurnerRoute) -> Unit) {
+    val preview = ui.preview
+    val failure = ui.previewFailure
+    val incomplete = preview != null && preview.latest.isEmpty() && preview.unread == null
+    Box(Modifier.fillMaxWidth()) {
+        if (ui.previewLoading && preview == null && failure == null) {
+            SkeletonGroup(Modifier.fillMaxWidth()) { GroupPreviewPlaceholders(limit, shimmer = true) }
+        } else {
+            GroupPreviewPlaceholders(limit, shimmer = false)
+            when {
+                failure != null || incomplete -> GroupReadFailure(failure, retry, Modifier.matchParentSize())
+                preview == null -> Unit
+                preview.latest.isNotEmpty() -> Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                    for (row in preview.latest) {
+                        key(row.id) { GroupInboxMessage(row) { open(BurnerRoute.Message(row.id)) } }
+                    }
+                }
+                else -> Text(
+                    stringResource(id = R.string.burner_no_mail),
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun GroupPreviewPlaceholders(limit: Int, shimmer: Boolean) {
+    Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        repeat(limit) {
+            GroupPlaceholder(shimmer) {
+                GroupInboxMessageLines(
+                    sender = stringResource(id = R.string.burner_no_sender),
+                    subject = stringResource(id = R.string.burner_no_subject),
+                    unread = true,
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun GroupInboxMessage(row: GroupPreviewMessage, open: () -> Unit) {
+    val unread = stringResource(id = R.string.burner_unread_mark)
+    Surface(
+        onClick = open,
+        modifier = if (row.unread) Modifier.semantics { stateDescription = unread } else Modifier,
+        shape = MaterialTheme.shapes.medium,
+        color = MaterialTheme.colorScheme.surfaceVariant,
+    ) {
+        GroupInboxMessageLines(row.sender, row.subject, row.unread)
+    }
+}
+
+@Composable
+private fun GroupInboxMessageLines(sender: String, subject: String, unread: Boolean) {
+    Column(Modifier.fillMaxWidth().padding(12.dp)) {
+        Text(
+            sender.ifEmpty { stringResource(id = R.string.burner_no_sender) },
+            fontWeight = if (unread) FontWeight.SemiBold else FontWeight.Normal,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+        )
+        Text(
+            subject.ifEmpty { stringResource(id = R.string.burner_no_subject) },
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+    }
+}
+
+@Composable
+private fun GroupReadFailure(failure: BurnerFailure?, retry: () -> Unit, modifier: Modifier) {
+    Column(
+        modifier.fillMaxWidth().verticalScroll(rememberScrollState())
+            .semantics { liveRegion = LiveRegionMode.Polite },
+    ) {
+        if (failure == null) Text(stringResource(id = R.string.burner_unavailable))
+        else GroupFailure(failure)
+        TextButton(onClick = retry) { Text(stringResource(id = R.string.retry)) }
+    }
+}
+
+@Composable
+private fun GroupCopyButton(copied: Boolean, copy: () -> Unit) {
+    TextButton(onClick = copy) {
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+            Icon(Icons.Filled.ContentCopy, contentDescription = null)
+            Text(stringResource(id = if (copied) R.string.copied else R.string.copy))
         }
     }
 }
@@ -347,9 +530,9 @@ private fun LazyListScope.addPeople(ui: GroupUi, model: BurnerGroupScreenModel<*
     peoplePicker(ui, model)
     item {
         if (ui.result?.outcome is SidecarAnswer.Done && ui.result.added.isNotEmpty()) {
-            Button(onClick = leave) { Text(stringResource(id = R.string.done)) }
+            Button(onClick = leave, modifier = Modifier.fillMaxWidth()) { Text(stringResource(id = R.string.done)) }
         } else {
-            Button(onClick = model::addSelected, enabled = ui.canAdd) {
+            Button(onClick = model::addSelected, modifier = Modifier.fillMaxWidth(), enabled = ui.canAdd) {
                 Text(stringResource(id = R.string.burner_group_add_people))
             }
         }
@@ -379,7 +562,7 @@ private fun LazyListScope.peoplePicker(ui: GroupUi, model: BurnerGroupScreenMode
         val chosen = person.id in ui.selected
         val enabled = ui.ready && !ui.busy
         Row(
-            modifier = Modifier.fillMaxWidth().toggleable(
+            modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).toggleable(
                 value = chosen,
                 enabled = enabled,
                 role = Role.Checkbox,
@@ -473,14 +656,17 @@ private fun GroupFailure(failure: BurnerFailure) {
 @Composable
 private fun InviteDialog(ui: GroupUi, model: BurnerGroupScreenModel<*>, copiedMillis: Long) {
     val invitation = ui.invitation
-    AlertDialog(
+    FoldSafeAlertDialog(
         onDismissRequest = model::dismissInvitation,
         properties = DialogProperties(securePolicy = SecureFlagPolicy.SecureOn),
         title = {
             Text(stringResource(id = if (invitation == null) R.string.burner_group_invite else R.string.burner_group_invite_code))
         },
         text = {
-            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Column(
+                modifier = Modifier.verticalScroll(rememberScrollState()),
+                verticalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
                 Text(stringResource(id = R.string.burner_group_invite_line))
                 if (invitation == null) {
                     OutlinedTextField(
@@ -495,19 +681,17 @@ private fun InviteDialog(ui: GroupUi, model: BurnerGroupScreenModel<*>, copiedMi
                 } else {
                     val copier = rememberBurnerCopier(invitation.code, copiedMillis, R.string.burner_group_invite_code)
                     Text(invitation.code, fontFamily = FontFamily.Monospace)
-                    TextButton(onClick = { if (model.mayCopy(invitation)) copier.copy() }) {
-                        Text(stringResource(id = if (copier.copied) R.string.copied else R.string.copy))
-                    }
+                    GroupCopyButton(copier.copied) { if (model.mayCopy(invitation)) copier.copy() }
                 }
             }
         },
         confirmButton = {
             if (invitation == null) {
-                TextButton(onClick = model::sendInvite, enabled = ui.maySendInvitation) {
+                Button(onClick = model::sendInvite, enabled = ui.maySendInvitation) {
                     Text(stringResource(id = R.string.burner_group_create_invite))
                 }
             } else {
-                TextButton(onClick = model::dismissInvitation) { Text(stringResource(id = R.string.done)) }
+                Button(onClick = model::dismissInvitation) { Text(stringResource(id = R.string.done)) }
             }
         },
         dismissButton = {
