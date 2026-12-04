@@ -2133,6 +2133,8 @@ class MainApplication : Application(), Configuration.Provider {
             upstreamBandwidthKbps = defaultNetworkBandwidthBucket(
                 capabilities.linkUpstreamBandwidthKbps,
             ),
+            validated = capabilities.hasCapability(NetworkCapabilities.NET_CAPABILITY_VALIDATED),
+            metered = !capabilities.hasCapability(NetworkCapabilities.NET_CAPABILITY_NOT_METERED),
         )
     }
 
