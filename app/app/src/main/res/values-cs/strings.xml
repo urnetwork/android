@@ -326,6 +326,7 @@
     <string name="burner_group_partial">Některé lidi se nepodařilo přidat.</string>
     <string name="burner_group_people_heading">Lidé</string>
     <string name="burner_group_private">Soukromá skupina</string>
+    <string name="burner_group_remove_person_accessibility">Odebrat %1$s ze skupiny</string>
     <string name="burner_group_unavailable">Skupina není dostupná.</string>
     <string name="burner_group_write_unknown">Změnu se nepodařilo potvrdit.</string>
     <string name="burner_group_you">vy</string>

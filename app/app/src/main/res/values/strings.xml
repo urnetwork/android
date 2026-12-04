@@ -329,6 +329,7 @@
     <string name="burner_group_partial">Some people couldn’t be added.</string>
     <string name="burner_group_people_heading">People</string>
     <string name="burner_group_private">Private group</string>
+    <string name="burner_group_remove_person_accessibility">Remove %1$s from the group</string>
     <string name="burner_group_unavailable">Group isn’t available.</string>
     <string name="burner_group_write_unknown">Couldn’t confirm the change.</string>
     <string name="burner_group_you">you</string>

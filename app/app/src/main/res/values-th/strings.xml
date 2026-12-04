@@ -326,6 +326,7 @@
     <string name="burner_group_partial">เพิ่มบางคนไม่ได้</string>
     <string name="burner_group_people_heading">สมาชิก</string>
     <string name="burner_group_private">กลุ่มส่วนตัว</string>
+    <string name="burner_group_remove_person_accessibility">นำ %1$s ออกจากกลุ่ม</string>
     <string name="burner_group_unavailable">ไม่สามารถใช้กลุ่มนี้ได้</string>
     <string name="burner_group_write_unknown">ยืนยันการเปลี่ยนแปลงไม่ได้</string>
     <string name="burner_group_you">คุณ</string>

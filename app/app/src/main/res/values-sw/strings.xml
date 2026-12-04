@@ -326,6 +326,7 @@
     <string name="burner_group_partial">Baadhi ya watu hawakuweza kuongezwa.</string>
     <string name="burner_group_people_heading">Watu</string>
     <string name="burner_group_private">Kikundi cha faragha</string>
+    <string name="burner_group_remove_person_accessibility">Ondoa %1$s kwenye kikundi</string>
     <string name="burner_group_unavailable">Kikundi hakipatikani.</string>
     <string name="burner_group_write_unknown">Imeshindikana kuthibitisha mabadiliko.</string>
     <string name="burner_group_you">wewe</string>

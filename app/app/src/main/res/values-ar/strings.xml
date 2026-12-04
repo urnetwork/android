@@ -326,6 +326,7 @@
     <string name="burner_group_partial">تعذرت إضافة بعض الأشخاص.</string>
     <string name="burner_group_people_heading">الأشخاص</string>
     <string name="burner_group_private">مجموعة خاصة</string>
+    <string name="burner_group_remove_person_accessibility">إزالة %1$s من المجموعة</string>
     <string name="burner_group_unavailable">المجموعة غير متاحة.</string>
     <string name="burner_group_write_unknown">تعذر تأكيد التغيير.</string>
     <string name="burner_group_you">أنت</string>

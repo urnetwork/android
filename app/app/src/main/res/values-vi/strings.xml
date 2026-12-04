@@ -326,6 +326,7 @@
     <string name="burner_group_partial">Không thể thêm một số người.</string>
     <string name="burner_group_people_heading">Thành viên</string>
     <string name="burner_group_private">Nhóm riêng tư</string>
+    <string name="burner_group_remove_person_accessibility">Xóa %1$s khỏi nhóm</string>
     <string name="burner_group_unavailable">Không thể dùng nhóm này.</string>
     <string name="burner_group_write_unknown">Không thể xác nhận thay đổi.</string>
     <string name="burner_group_you">bạn</string>

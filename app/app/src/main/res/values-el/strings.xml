@@ -326,6 +326,7 @@
     <string name="burner_group_partial">Δεν ήταν δυνατή η προσθήκη ορισμένων ατόμων.</string>
     <string name="burner_group_people_heading">Άτομα</string>
     <string name="burner_group_private">Ιδιωτική ομάδα</string>
+    <string name="burner_group_remove_person_accessibility">Αφαίρεση του μέλους %1$s από την ομάδα</string>
     <string name="burner_group_unavailable">Η ομάδα δεν είναι διαθέσιμη.</string>
     <string name="burner_group_write_unknown">Δεν ήταν δυνατή η επιβεβαίωση της αλλαγής.</string>
     <string name="burner_group_you">εσείς</string>

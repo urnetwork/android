@@ -326,6 +326,7 @@
     <string name="burner_group_partial">Sommige personen konden niet worden toegevoegd.</string>
     <string name="burner_group_people_heading">Personen</string>
     <string name="burner_group_private">Privégroep</string>
+    <string name="burner_group_remove_person_accessibility">%1$s uit de groep verwijderen</string>
     <string name="burner_group_unavailable">De groep is niet beschikbaar.</string>
     <string name="burner_group_write_unknown">De wijziging kon niet worden bevestigd.</string>
     <string name="burner_group_you">jij</string>

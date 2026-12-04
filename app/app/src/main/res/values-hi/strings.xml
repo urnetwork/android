@@ -326,6 +326,7 @@
     <string name="burner_group_partial">कुछ लोगों को नहीं जोड़ा जा सका।</string>
     <string name="burner_group_people_heading">लोग</string>
     <string name="burner_group_private">निजी समूह</string>
+    <string name="burner_group_remove_person_accessibility">%1$s को समूह से हटाएँ</string>
     <string name="burner_group_unavailable">समूह उपलब्ध नहीं है।</string>
     <string name="burner_group_write_unknown">बदलाव की पुष्टि नहीं हो सकी।</string>
     <string name="burner_group_you">आप</string>

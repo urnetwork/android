@@ -326,6 +326,7 @@
     <string name="burner_group_partial">无法添加部分成员。</string>
     <string name="burner_group_people_heading">成员</string>
     <string name="burner_group_private">私密群组</string>
+    <string name="burner_group_remove_person_accessibility">将%1$s移出群组</string>
     <string name="burner_group_unavailable">群组不可用。</string>
     <string name="burner_group_write_unknown">无法确认更改。</string>
     <string name="burner_group_you">你</string>

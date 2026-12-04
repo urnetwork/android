@@ -326,6 +326,7 @@
     <string name="burner_group_partial">No se pudo añadir a algunas personas.</string>
     <string name="burner_group_people_heading">Personas</string>
     <string name="burner_group_private">Grupo privado</string>
+    <string name="burner_group_remove_person_accessibility">Quitar a %1$s del grupo</string>
     <string name="burner_group_unavailable">El grupo no está disponible.</string>
     <string name="burner_group_write_unknown">No se pudo confirmar el cambio.</string>
     <string name="burner_group_you">tú</string>

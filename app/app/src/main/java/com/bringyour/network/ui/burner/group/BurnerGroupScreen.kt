@@ -267,9 +267,9 @@ private fun LazyListScope.groupDetails(
             PersonName(person, Modifier.weight(1f))
             if (group.manages && !person.me) {
                 val action = stringResource(id = R.string.remove)
-                val target = personTitle(person)
+                val description = stringResource(R.string.burner_group_remove_person_accessibility, personTitle(person))
                 TextButton(onClick = { model.remove(person.id, group.repoId) }, enabled = ui.canManage) {
-                    Text(action, Modifier.clearAndSetSemantics { contentDescription = "$action, $target" })
+                    Text(action, Modifier.clearAndSetSemantics { contentDescription = description })
                 }
             }
         }
