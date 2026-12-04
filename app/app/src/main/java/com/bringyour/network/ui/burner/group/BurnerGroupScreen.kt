@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowLeft
@@ -31,7 +32,6 @@ import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
-import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -204,9 +204,17 @@ private fun LazyListScope.newGroup(
                 singleLine = true,
                 enabled = enabled,
             )
-            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+            Row(
+                Modifier.fillMaxWidth().toggleable(
+                    value = ui.form.isPrivate,
+                    enabled = enabled,
+                    role = Role.Switch,
+                    onValueChange = model::editPrivate,
+                ),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
                 Text(stringResource(id = R.string.burner_group_private), modifier = Modifier.weight(1f))
-                Switch(checked = ui.form.isPrivate, onCheckedChange = model::editPrivate, enabled = enabled)
+                Switch(checked = ui.form.isPrivate, onCheckedChange = null, enabled = enabled)
             }
         }
     }
@@ -458,7 +466,7 @@ private fun GroupAnswer(answer: SidecarAnswer) {
 @Composable
 private fun GroupFailure(failure: BurnerFailure) {
     if (failure.message.isNotEmpty()) BurnerSdkMessage(failure.message)
-    else Text(stringResource(id = R.string.burner_unavailable))
+    else Text(stringResource(id = if (failure.code == "group_changed") R.string.burner_group_unavailable else R.string.burner_unavailable))
 }
 
 @Composable

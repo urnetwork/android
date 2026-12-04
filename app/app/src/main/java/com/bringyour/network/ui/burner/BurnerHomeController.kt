@@ -151,6 +151,7 @@ internal data class BurnerPerson(
     // owner, admin, network_admin, it_admin, billing_admin, auditor or member
     val role: String,
     val me: Boolean,
+    val addresses: List<String> = emptyList(),
 ) {
     // who may set an indexer up, and whose inbox admin@ is (Q-UI-5, Q-UI-8)
     val ownerOrAdmin: Boolean get() = role == ROLE_OWNER || role == ROLE_ADMIN

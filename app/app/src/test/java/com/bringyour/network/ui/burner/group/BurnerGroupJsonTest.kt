@@ -12,6 +12,7 @@ import org.junit.Test
 class BurnerGroupJsonTest {
     private val member = "02000000-0000-0000-0000-000000000000"
     private val refused = "09000000-0000-0000-0000-000000000000"
+    private val group = GroupTarget("cabin@net.example", "cabin", "group repo")
 
     @Test
     fun createsAGroupWithTheChosenMemberIdsAndKeepsThePartialReceipt() {
@@ -32,7 +33,7 @@ class BurnerGroupJsonTest {
 
     @Test
     fun aFailedMemberKeepsTheirApprovalAndOtherSuccessfulMembers() {
-        val action = GroupAction.Add("cabin", listOf(member, refused))
+        val action = GroupAction.Add(group, listOf(member, refused))
         assertJson("""{"group":"cabin","member_ids":["$member","$refused"]}""", BurnerGroupJson.request(action))
         val answer = BurnerGroupJson.result(
             action,
@@ -41,8 +42,8 @@ class BurnerGroupJsonTest {
         assertTrue(answer.outcome is SidecarAnswer.Refused)
         assertEquals(listOf(member), answer.added)
         assertEquals(listOf(GroupMemberResult(refused, SidecarAnswer.ApprovalPending("held"))), answer.failed)
-        assertJson("""{"group":"cabin","member_id":"$member"}""", BurnerGroupJson.request(GroupAction.Remove("cabin", member)))
-        assertJson("""{"local_part":"cabin"}""", BurnerGroupJson.request(GroupAction.Delete("cabin")))
+        assertJson("""{"group":"cabin","member_id":"$member"}""", BurnerGroupJson.request(GroupAction.Remove(group, member)))
+        assertJson("""{"local_part":"cabin"}""", BurnerGroupJson.request(GroupAction.Delete(group)))
     }
 
     @Test
@@ -60,7 +61,7 @@ class BurnerGroupJsonTest {
 
     @Test
     fun anInviteIsOnlyInThePrivateReceipt() {
-        val action = GroupAction.Invite("guest@example.test")
+        val action = GroupAction.Invite("owner-id", "guest@example.test")
         val result = BurnerGroupJson.result(action, """{"ok":true,"invite":"test-code","expire_millis":2000,"fragment":false}""")
         assertEquals("test-code", result.invitation?.code)
         assertEquals(2000L, result.invitation?.expiresMillis)

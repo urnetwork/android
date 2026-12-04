@@ -97,10 +97,11 @@ internal class BurnerGroupScreenModel<S : Any>(
     private var result: GroupResult? = null
     private var createdLocalPart: String? = null
     private var deleted = false
-    private var deleteTarget: GroupIdentity? = null
+    private var deleteTarget: GroupTarget? = null
     private var busy = false
     private var actionVersion = 0L
     private var inviting = false
+    private var sendingInvite = false
     private var inviteEmail = ""
     private var invitation: GroupInvitation? = null
     private var inviteVersion = 0L
@@ -127,15 +128,20 @@ internal class BurnerGroupScreenModel<S : Any>(
     private val directoryReads = session.reads<GroupDirectory>(
         ask = { controller, answer ->
             val ids = book?.people.orEmpty().map { it.memberId } + currentGroup()?.members.orEmpty().map { it.memberId }
-            controller.directory(ids.filter(String::isNotEmpty).toSet(), answer)
+            controller.directory(myMemberId(), ids.filter(String::isNotEmpty).toSet(), answer)
         },
         take = { result ->
-            if (session.visible) directory = (result as? BurnerRead.Ok)?.value
+            if (session.visible) {
+                val loaded = (result as? BurnerRead.Ok)?.value
+                directory = loaded?.takeIf { session.controller?.teamSignInCurrent == true }
+                    ?.let { if (it.belongsTo(myMemberId())) it else it.copy(people = emptyMap()) }
+                checkInviteAuthority()
+            }
         },
     )
     private val previewReads = session.reads<PreviewRead>(
         ask = { controller, answer ->
-            val target = currentGroup()?.identity()
+            val target = currentGroup()?.target()
             if (target == null) {
                 answer(BurnerRead.Ok(PreviewRead(null, null)))
             } else {
@@ -146,13 +152,21 @@ internal class BurnerGroupScreenModel<S : Any>(
         },
         take = { result ->
             val read = (result as? BurnerRead.Ok)?.value
-            if (session.visible && read?.group == currentGroup()?.identity()) preview = read?.value
+            if (session.visible && read?.group == currentGroup()?.target()) preview = read?.value
         },
     )
 
     fun setHost(host: SidecarHostState) = session.setHost(host)
 
     fun setSidecar(sidecar: S?) = session.setSidecar(sidecar)
+
+    fun teamSignInChanged() {
+        if (session.controller?.teamSignInCurrent != true) {
+            directory = null
+            checkInviteAuthority()
+            renderUi()
+        }
+    }
 
     fun show(next: GroupPlace) {
         val changed = place != next
@@ -247,7 +261,7 @@ internal class BurnerGroupScreenModel<S : Any>(
     fun addSelected() {
         val group = currentGroup() ?: return
         if (!canAdd()) return
-        change(GroupAction.Add(group.localPart, selected.toList()))
+        change(GroupAction.Add(group.target(), selected.toList()))
     }
 
     fun remove(memberId: String, expectedRepo: String) {
@@ -255,12 +269,12 @@ internal class BurnerGroupScreenModel<S : Any>(
         if (place !is GroupPlace.Detail || !canManage(group) || group.repoId != expectedRepo ||
             group.members.none { it.memberId == memberId && !it.me }
         ) return
-        change(GroupAction.Remove(group.localPart, memberId))
+        change(GroupAction.Remove(group.target(), memberId))
     }
 
     fun askDelete() {
         if (place !is GroupPlace.Detail) return
-        deleteTarget = currentGroup()?.takeIf(::canManage)?.identity()
+        deleteTarget = currentGroup()?.takeIf(::canManage)?.target()
         renderUi()
     }
 
@@ -271,9 +285,9 @@ internal class BurnerGroupScreenModel<S : Any>(
 
     fun delete() {
         val group = currentGroup() ?: return
-        if (deleteTarget != group.identity() || !canManage(group)) return
+        if (deleteTarget != group.target() || !canManage(group)) return
         deleteTarget = null
-        change(GroupAction.Delete(group.localPart))
+        change(GroupAction.Delete(group.target()))
     }
 
     fun askInvite() {
@@ -292,7 +306,7 @@ internal class BurnerGroupScreenModel<S : Any>(
 
     fun sendInvite() {
         if (!maySendInvitation()) return
-        change(GroupAction.Invite(inviteEmail.trim()))
+        change(GroupAction.Invite(myMemberId(), inviteEmail.trim()))
     }
 
     fun dismissInvitation() {
@@ -301,7 +315,7 @@ internal class BurnerGroupScreenModel<S : Any>(
     }
 
     fun mayCopy(value: GroupInvitation): Boolean =
-        ready() && invitation === value && (value.expiresMillis == 0L || nowMillis() < value.expiresMillis)
+        inviteAuthorized() && invitation === value && (value.expiresMillis == 0L || nowMillis() < value.expiresMillis)
 
     private fun refreshBook() {
         bookReads.read()
@@ -320,15 +334,26 @@ internal class BurnerGroupScreenModel<S : Any>(
         when (response) {
             is BurnerRead.Ok -> {
                 session.mailFound()
-                book = response.value
+                val previous = currentGroup()
                 bookFailure = response.value.unavailable[BurnerBookPart.GROUPS]
+                book = if (bookFailure == null) response.value
+                else response.value.copy(groups = book?.groups.orEmpty())
+                val group = currentGroup()
+                if (previous?.target() != group?.target()) {
+                    preview = null
+                    clearGroupActions()
+                } else if (previous?.manages == true && group?.manages != true) {
+                    clearGroupActions()
+                }
                 if (place == GroupPlace.New && !selectedMe && peopleFailure() == null) {
                     selected = response.value.people.filter { it.me && it.memberId.isNotEmpty() }.map { it.memberId }.toSet()
                     selectedMe = true
                 }
-                selected = selected.intersect(candidates().map { it.memberId }.toSet())
-                if (deleteTarget != currentGroup()?.identity()) deleteTarget = null
-                if (currentGroup() == null) preview = null
+                if (peopleFailure() == null) {
+                    selected = selected.intersect(candidates().map { it.memberId }.toSet())
+                }
+                if (deleteTarget != group?.target()) deleteTarget = null
+                if (group == null || bookFailure != null) preview = null
                 refreshDirectory()
                 refreshPreview()
             }
@@ -338,6 +363,7 @@ internal class BurnerGroupScreenModel<S : Any>(
                 session.waitForMail(response.failure)
             }
         }
+        checkInviteAuthority()
     }
 
     private fun change(action: GroupAction) {
@@ -345,6 +371,7 @@ internal class BurnerGroupScreenModel<S : Any>(
         val at = ++actionVersion
         val inviteAt = inviteVersion
         busy = true
+        sendingInvite = action is GroupAction.Invite
         result = null
         val asked = session.act(
             ask = { controller, answer -> controller.change(action, answer) },
@@ -352,17 +379,22 @@ internal class BurnerGroupScreenModel<S : Any>(
                 if (at == actionVersion) {
                     actionVersion += 1
                     busy = false
-                    result = reply.copy(invitation = null)
-                    selected = selected - reply.added.toSet()
-                    if (reply.outcome is SidecarAnswer.Done) when (action) {
-                        is GroupAction.Create -> createdLocalPart = action.localPart
-                        is GroupAction.Delete -> deleted = true
-                        is GroupAction.Invite -> if (session.visible && inviteAt == inviteVersion) {
-                            invitation = reply.invitation
-                            inviting = false
-                            inviteEmail = ""
+                    sendingInvite = false
+                    val currentInvite = action !is GroupAction.Invite ||
+                        (inviteAt == inviteVersion && inviteAuthorized() && myMemberId() == action.memberId)
+                    if (currentInvite) {
+                        result = reply.copy(invitation = null)
+                        selected = selected - reply.added.toSet()
+                        if (reply.outcome is SidecarAnswer.Done) when (action) {
+                            is GroupAction.Create -> createdLocalPart = action.localPart
+                            is GroupAction.Delete -> deleted = true
+                            is GroupAction.Invite -> {
+                                invitation = reply.invitation
+                                inviting = false
+                                inviteEmail = ""
+                            }
+                            else -> Unit
                         }
-                        else -> Unit
                     }
                     if (action is GroupAction.Create && (reply.outcome as? SidecarAnswer.Refused)?.code == BurnerFailure.CODE_TAKEN) {
                         check = BurnerCheck.Refused(com.bringyour.network.R.string.burner_check_taken)
@@ -372,11 +404,17 @@ internal class BurnerGroupScreenModel<S : Any>(
                 }
             },
         )
-        if (!asked) busy = false
+        if (!asked) {
+            busy = false
+            sendingInvite = false
+        }
         renderUi()
     }
 
     private fun peopleFailure() = book?.unavailable?.get(BurnerBookPart.PEOPLE)
+
+    private fun myMemberId(): String =
+        book?.people?.singleOrNull { it.me }?.memberId.orEmpty().takeIf { peopleFailure() == null }.orEmpty()
 
     private fun candidates(): List<BurnerPerson> {
         if (peopleFailure() != null || place is GroupPlace.Detail) return emptyList()
@@ -385,7 +423,8 @@ internal class BurnerGroupScreenModel<S : Any>(
     }
 
     private fun personRow(id: String, addresses: List<String>, me: Boolean): GroupPersonRow {
-        val team = directory?.people?.get(id)
+        val team = directory?.takeIf { it.belongsTo(myMemberId()) && session.controller?.teamSignInCurrent == true }
+            ?.people?.get(id)
         val address = addresses.firstOrNull { it.isNotBlank() }.orEmpty()
         return GroupPersonRow(id, team?.displayName.orEmpty().ifEmpty { team?.email.orEmpty() }, address, me)
     }
@@ -393,8 +432,10 @@ internal class BurnerGroupScreenModel<S : Any>(
     private fun ready(): Boolean = session.visible && session.controller != null && session.owner.isNotEmpty() &&
         book != null && bookFailure == null
 
-    private fun canManage(group: BurnerGroup): Boolean = ready() && !busy && !deleted &&
+    private fun manages(group: BurnerGroup): Boolean = ready() && !deleted &&
         group.manages && group.localPart.isNotBlank() && group.repoId.isNotBlank()
+
+    private fun canManage(group: BurnerGroup): Boolean = !busy && manages(group)
 
     private fun canEditNew(): Boolean = place == GroupPlace.New && ready() && !busy && createdLocalPart == null
 
@@ -404,15 +445,26 @@ internal class BurnerGroupScreenModel<S : Any>(
         is GroupPlace.Detail -> false
     }
 
-    private fun selectionsKnown() = candidates().map { it.memberId }.containsAll(selected)
+    private fun selectionsKnown() =
+        peopleFailure() == null && candidates().map { it.memberId }.containsAll(selected)
 
     private fun canCreate(): Boolean = canEditNew() && check == BurnerCheck.Available && selectionsKnown()
 
     private fun canAdd(): Boolean =
         place is GroupPlace.AddPeople && canChoose() && selected.isNotEmpty() && selectionsKnown()
 
-    private fun canInvite(): Boolean =
-        canChoose() && directory?.canInvite == true
+    private fun inviteAuthorized(): Boolean {
+        if (!ready() || session.controller?.teamSignInCurrent != true) return false
+        val team = directory ?: return false
+        if (!team.canInvite || !team.belongsTo(myMemberId())) return false
+        return when (place) {
+            GroupPlace.New -> createdLocalPart == null
+            is GroupPlace.AddPeople -> currentGroup()?.let(::manages) == true
+            is GroupPlace.Detail -> false
+        }
+    }
+
+    private fun canInvite(): Boolean = !busy && inviteAuthorized()
 
     private fun maySendInvitation(): Boolean {
         val text = inviteEmail.trim()
@@ -440,9 +492,28 @@ internal class BurnerGroupScreenModel<S : Any>(
 
     private fun clearInvitation() {
         inviteVersion += 1
+        if (sendingInvite) {
+            sendingInvite = false
+            actionVersion += 1
+            busy = false
+        }
         inviting = false
         inviteEmail = ""
         invitation = null
+    }
+
+    private fun checkInviteAuthority() {
+        if ((inviting || invitation != null) && !inviteAuthorized()) clearInvitation()
+    }
+
+    private fun clearGroupActions() {
+        clearInvitation()
+        actionVersion += 1
+        selected = emptySet()
+        query = ""
+        deleteTarget = null
+        result = null
+        busy = false
     }
 
     private fun pauseScreen() {
@@ -483,7 +554,8 @@ internal class BurnerGroupScreenModel<S : Any>(
             peopleFailure = peopleFailure(),
             group = group,
             candidates = people.filter {
-                filter.isEmpty() || it.name.contains(filter, ignoreCase = true) || it.address.contains(filter, ignoreCase = true)
+                filter.isEmpty() || it.name.contains(filter, ignoreCase = true) ||
+                    it.address.contains(filter, ignoreCase = true) || it.id.contains(filter, ignoreCase = true)
             },
             members = group?.members.orEmpty().map { personRow(it.memberId, it.addresses, it.me) },
             selected = selected,
@@ -510,9 +582,5 @@ internal class BurnerGroupScreenModel<S : Any>(
         )
     }
 
-    private data class PreviewRead(val group: GroupIdentity?, val value: GroupPreview?)
-
-    private data class GroupIdentity(val address: String, val localPart: String, val repoId: String)
-
-    private fun BurnerGroup.identity() = GroupIdentity(address, localPart, repoId)
+    private data class PreviewRead(val group: GroupTarget?, val value: GroupPreview?)
 }

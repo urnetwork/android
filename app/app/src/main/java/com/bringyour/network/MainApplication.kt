@@ -2730,6 +2730,7 @@ class MainApplication : Application(), Configuration.Provider {
             // Credential acceptance supersedes the old device even when a
             // subsequent settings/API update fails. A rejected write does not.
             authSessionOwner = Any()
+            sidecarHost.setTeamSignIn(null)
             localState.canPromptIntroFunnel = newNetwork
             currentApi.byJwt = byJwt
         }.isSuccess
@@ -2838,6 +2839,7 @@ class MainApplication : Application(), Configuration.Provider {
             )
         }
         authSessionOwner = Any()
+        sidecarHost.setTeamSignIn(null)
         loginStartupTracker.pending(attemptId, LoginStartupStage.DEVICE_LOCAL_INITIALIZATION)
         val deviceInitResult = try {
             initDevice(byClientJwt)
@@ -2962,6 +2964,7 @@ class MainApplication : Application(), Configuration.Provider {
     fun stop() {
         // Closing a subscription cannot retract work already on the main queue.
         authSessionOwner = Any()
+        sidecarHost.setTeamSignIn(null)
         // Invalidate a reconcile already queued by a listener before tearing
         // down the device; it must not restart the service after logout.
         vpnServiceUpdateGeneration += 1
@@ -3025,6 +3028,7 @@ class MainApplication : Application(), Configuration.Provider {
         // the sdk's logout begins: no connect of the signed-out device is
         // admitted from here, before the logout below is posted
         deviceManager.onLogoutStarted = { signedOutDevice ->
+            sidecarHost.endTeamSignIn(signedOutDevice)
             connectCommands.signOutStarted(signedOutDevice)
         }
         val logoutOwner = authSessionOwner
@@ -3051,6 +3055,7 @@ class MainApplication : Application(), Configuration.Provider {
                 if (authSessionOwner !== logoutOwner || device !== signedInDevice) {
                     return@post
                 }
+                sidecarHost.endTeamSignIn(signedInDevice)
                 accountSignInNotices.accountSignInRequired(cause)
             }
         }
@@ -3063,6 +3068,7 @@ class MainApplication : Application(), Configuration.Provider {
         if (deviceInitResult !is DeviceInitResult.Ready) {
             return deviceInitResult
         }
+        sidecarHost.setTeamSignIn(device)
         // signed in: an earlier sign-out's notice no longer applies, nor an
         // earlier account sign-in's
         signInNotices.clear()

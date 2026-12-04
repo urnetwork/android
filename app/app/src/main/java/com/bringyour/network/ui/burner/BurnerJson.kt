@@ -88,7 +88,10 @@ internal object BurnerJson {
                     )
                 },
             people = requireNotNull(state.people) { "a book without its people" }.map { person ->
-                BurnerPerson(memberId = person.memberId, role = person.role, me = person.me)
+                BurnerPerson(
+                    memberId = person.memberId, role = person.role, me = person.me,
+                    addresses = person.addresses.orEmpty(),
+                )
             },
             unavailable = state.unavailable.orEmpty().mapNotNull { missing ->
                 BurnerBookPart.entries.firstOrNull { it.word == missing.part }
@@ -259,6 +262,7 @@ private class PersonJson(
     @SerialName("member_id") val memberId: String = "",
     val role: String = "",
     val me: Boolean = false,
+    val addresses: List<String>? = null,
 )
 
 @Serializable

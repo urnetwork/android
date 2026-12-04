@@ -6,10 +6,12 @@ import com.bringyour.network.sidecar.SidecarAnswer
 import com.bringyour.network.sidecar.SidecarAnswers
 import com.bringyour.network.sidecar.SidecarHost
 import com.bringyour.network.sidecar.SidecarSdkAccess
+import com.bringyour.network.sidecar.SidecarSignInBinding
 import com.bringyour.network.sidecar.SidecarSubs
 import com.bringyour.network.sidecar.executeOrDrop
 import com.bringyour.network.ui.burner.BurnerAddressCheck
 import com.bringyour.network.ui.burner.BurnerBook
+import com.bringyour.network.ui.burner.BurnerBookPart
 import com.bringyour.network.ui.burner.BurnerFailure
 import com.bringyour.network.ui.burner.BurnerFolder
 import com.bringyour.network.ui.burner.BurnerHears
@@ -46,7 +48,7 @@ class BurnerGroupViewModel @Inject constructor(
     internal val model = BurnerGroupScreenModel<Sidecar>(
         openController = { sidecar, bookChanged, inboxChanged, teamChanged ->
             SdkGroupController(
-                sidecar, { access.apiFor(sidecar) }, mailWorker, teamWorker, settings,
+                sidecar, access.teamSignIn(sidecar), mailWorker, teamWorker, settings,
                 bookChanged, inboxChanged, teamChanged,
             )
         },
@@ -59,6 +61,7 @@ class BurnerGroupViewModel @Inject constructor(
     init {
         viewModelScope.launch { host.state.collect { model.setHost(it) } }
         viewModelScope.launch { access.sidecar.collect { model.setSidecar(it) } }
+        viewModelScope.launch { access.teamSignInChanges.collect { model.teamSignInChanged() } }
     }
 
     override fun onCleared() {
@@ -71,7 +74,7 @@ class BurnerGroupViewModel @Inject constructor(
 
 private class SdkGroupController(
     private val sidecar: Sidecar,
-    private val api: () -> Api?,
+    private val signIn: SidecarSignInBinding<Api>?,
     mailWorker: ExecutorService,
     private val teamWorker: ExecutorService,
     private val settings: GroupSettings,
@@ -102,6 +105,7 @@ private class SdkGroupController(
     private var team: SidecarTeam? = null
 
     override val owner: String get() = mail.owner
+    override val teamSignInCurrent: Boolean get() = signIn?.current == true
 
     override fun book(answer: (BurnerRead<BurnerBook>) -> Unit) =
         mail.read(answer) { BurnerJson.book(it.book().state()) }
@@ -109,32 +113,19 @@ private class SdkGroupController(
     override fun check(localPart: String, answer: (BurnerRead<BurnerAddressCheck>) -> Unit) =
         mail.read(answer) { BurnerJson.check(it.book().checkAddress(localPart)) }
 
-    override fun directory(memberIds: Set<String>, answer: (BurnerRead<GroupDirectory>) -> Unit) {
+    override fun directory(expectedMemberId: String, memberIds: Set<String>, answer: (BurnerRead<GroupDirectory>) -> Unit) {
         teamWorker.executeOrDrop {
             val result = runCatching {
                 val controller = teamForSession() ?: return@executeOrDrop answer(BurnerRead.Failed(unavailable()))
                 val state = BurnerGroupJson.directory(controller.state())
-                if (!state.team || memberIds.isEmpty()) {
-                    BurnerRead.Ok(state.copy(people = emptyMap()))
-                } else {
-                    val people = state.people.toMutableMap()
-                    var cursor = ""
-                    for (page in 0 until settings.teamPageLimit) {
-                        val (members, more) = BurnerGroupJson.members(controller.members(BurnerGroupJson.teamPage(cursor))) ?: break
-                        members.associateByTo(people) { it.id }
-                        val next = members.lastOrNull()?.id.orEmpty()
-                        if (!more || next.isEmpty() || next == cursor || people.keys.containsAll(memberIds)) break
-                        cursor = next
-                    }
-                    BurnerRead.Ok(state.copy(people = people.filterKeys { it in memberIds }))
-                }
+                BurnerRead.Ok(state.copy(role = "", people = emptyMap()))
             }.getOrElse { BurnerRead.Failed(unavailable()) }
-            answer(result)
+            answer(if (teamSignInCurrent) result else BurnerRead.Failed(unavailable()))
         }
     }
 
     private fun teamForSession(): SidecarTeam? {
-        val networkApi = api() ?: return null
+        val networkApi = signIn?.api() ?: return null
         return team ?: sidecar.team().also { opened ->
             opened.setApi(networkApi)
             teamSubs.add { opened.addListener(SidecarTeamListener { runCatching { teamChanged() } }) }
@@ -160,21 +151,21 @@ private class SdkGroupController(
 
     override fun change(action: GroupAction, answer: (GroupResult) -> Unit) {
         if (action is GroupAction.Invite) {
-            teamWorker.executeOrDrop {
-                val result = runCatching {
-                    val controller = teamForSession() ?: return@executeOrDrop answer(refused(unavailable()))
-                    if (!BurnerGroupJson.directory(controller.state()).canInvite) {
-                        refused(BurnerFailure("role", ""))
-                    } else {
-                        BurnerGroupJson.result(action, controller.invite(BurnerGroupJson.request(action)))
-                    }
-                }.getOrElse { refused(BurnerFailure(SidecarAnswers.CODE_ERROR, "")) }
-                answer(result)
-            }
+            // AN-86: hold the action closed until the member-bound SDK is composed.
+            answer(refused(unavailable()))
             return
         }
         mail.ask(refuse = { answer(refused(it)) }) { opened ->
             val book = opened.book()
+            if (action is GroupAction.Existing) {
+                val current = (BurnerJson.book(book.state()) as? BurnerRead.Ok)?.value
+                if (current == null || BurnerBookPart.GROUPS in current.unavailable ||
+                    current.groups.none { it.manages && it.target() == action.target }
+                ) {
+                    answer(refused(BurnerFailure("group_changed", "")))
+                    return@ask
+                }
+            }
             val request = BurnerGroupJson.request(action)
             val response = when (action) {
                 is GroupAction.Create -> book.createGroup(request)

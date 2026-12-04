@@ -26,6 +26,7 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.channels.BufferOverflow
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharedFlow
@@ -83,6 +84,7 @@ class SdkSidecarHost @Inject constructor(
 
     private val sidecarFlow = MutableStateFlow<Sidecar?>(null)
     private val appSession = MutableStateFlow<SdkSidecarSession?>(null)
+    private val teamSignIns = SidecarSignIns<DeviceLocal>()
 
     private val windowSidecarFlow = MutableStateFlow<Sidecar?>(null)
 
@@ -131,8 +133,20 @@ class SdkSidecarHost @Inject constructor(
 
     override val sidecar: StateFlow<Sidecar?> = sidecarFlow.asStateFlow()
 
-    override fun apiFor(sidecar: Sidecar): Api? =
-        appSession.value?.takeIf { it.sidecar === sidecar }?.networkApi()
+    override val teamSignInChanges: Flow<Unit> get() = teamSignIns.changes
+
+    override fun teamSignIn(sidecar: Sidecar): SidecarSignInBinding<Api>? {
+        val opened = appSession.value?.takeIf { it.sidecar === sidecar } ?: return null
+        return teamSignIns.bind(
+            device = opened.device,
+            stillOpen = { appSession.value === opened && deviceManager.device === opened.device },
+            api = { it.api },
+        )
+    }
+
+    internal fun setTeamSignIn(device: DeviceLocal?) = teamSignIns.set(device)
+
+    internal fun endTeamSignIn(device: DeviceLocal) = teamSignIns.end(device)
 
     /**
      * The Sidecar a search window holds open in the background, or null while
@@ -319,7 +333,7 @@ internal class SdkSidecarRuntime(
         }
         val sidecar = Sdk.newSidecarLocal(networkSpace, keyStore(), null, sidecarSettings)
         try {
-            SidecarOpenResult.Opened(SdkSidecarSession(context, sidecar, listener, settleClose) { account.device.api })
+            SidecarOpenResult.Opened(SdkSidecarSession(context, sidecar, listener, settleClose, account.device))
         } catch (e: Throwable) {
             sidecar.close()
             throw e
@@ -342,7 +356,7 @@ internal class SdkSidecarSession(
     val sidecar: Sidecar,
     listener: SidecarSessionListener,
     private val settleClose: (() -> Unit) -> Unit,
-    val networkApi: () -> Api?,
+    val device: DeviceLocal,
 ) : SidecarSession<DeviceLocal> {
     private val eventSub: Sub = sidecar.addEventListener { event ->
         val hostEvent = event?.let { runCatching { SdkSidecarHostEvents.of(it) }.getOrNull() }

@@ -21,14 +21,14 @@ internal object BurnerGroupJson {
                 putJsonArray("member_ids") { action.memberIds.forEach { add(it) } }
             }
             is GroupAction.Add -> {
-                put("group", action.localPart)
+                put("group", action.target.localPart)
                 putJsonArray("member_ids") { action.memberIds.forEach { add(it) } }
             }
             is GroupAction.Remove -> {
-                put("group", action.localPart)
+                put("group", action.target.localPart)
                 put("member_id", action.memberId)
             }
-            is GroupAction.Delete -> put("local_part", action.localPart)
+            is GroupAction.Delete -> put("local_part", action.target.localPart)
             is GroupAction.Invite -> put("email", action.email)
         }
     }.toString()
@@ -39,7 +39,7 @@ internal object BurnerGroupJson {
 
     fun directory(json: String): GroupDirectory {
         val state = SidecarJson.decodeFromString<TeamState>(json)
-        return GroupDirectory(state.team, state.signedIn, state.role, state.members.byId())
+        return GroupDirectory(state.team, state.signedIn, state.role, state.members.byId(), state.memberId)
     }
 
     fun members(json: String): Pair<List<GroupTeamMember>, Boolean>? = runCatching {
@@ -79,6 +79,7 @@ private fun List<TeamMember>.byId(): Map<String, GroupTeamMember> =
 private class TeamState(
     val team: Boolean,
     @SerialName("signed_in") val signedIn: Boolean,
+    @SerialName("member_id") val memberId: String = "",
     val role: String = "",
     val members: List<TeamMember> = emptyList(),
 )

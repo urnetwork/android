@@ -4,14 +4,17 @@ import com.bringyour.network.sidecar.SidecarAnswer
 import com.bringyour.network.ui.burner.BurnerAddressCheck
 import com.bringyour.network.ui.burner.BurnerBook
 import com.bringyour.network.ui.burner.BurnerCount
+import com.bringyour.network.ui.burner.BurnerGroup
 import com.bringyour.network.ui.burner.BurnerHomeSettings
 import com.bringyour.network.ui.burner.BurnerRead
 import com.bringyour.network.ui.burner.BurnerSource
 
 internal interface BurnerGroupController : BurnerSource {
+    val teamSignInCurrent: Boolean
+
     fun book(answer: (BurnerRead<BurnerBook>) -> Unit)
     fun check(localPart: String, answer: (BurnerRead<BurnerAddressCheck>) -> Unit)
-    fun directory(memberIds: Set<String>, answer: (BurnerRead<GroupDirectory>) -> Unit)
+    fun directory(expectedMemberId: String, memberIds: Set<String>, answer: (BurnerRead<GroupDirectory>) -> Unit)
     fun preview(address: String, answer: (BurnerRead<GroupPreview>) -> Unit)
     fun change(action: GroupAction, answer: (GroupResult) -> Unit)
 }
@@ -28,19 +31,30 @@ internal data class GroupSettings(
 
 internal sealed interface GroupAction {
     data class Create(val localPart: String, val displayName: String, val isPrivate: Boolean, val memberIds: List<String>) : GroupAction
-    data class Add(val localPart: String, val memberIds: List<String>) : GroupAction
-    data class Remove(val localPart: String, val memberId: String) : GroupAction
-    data class Delete(val localPart: String) : GroupAction
-    class Invite(val email: String) : GroupAction
+    sealed interface Existing : GroupAction {
+        val target: GroupTarget
+    }
+    data class Add(override val target: GroupTarget, val memberIds: List<String>) : Existing
+    data class Remove(override val target: GroupTarget, val memberId: String) : Existing
+    data class Delete(override val target: GroupTarget) : Existing
+    class Invite(val memberId: String, val email: String) : GroupAction
 }
+
+internal data class GroupTarget(val address: String, val localPart: String, val repoId: String)
+
+internal fun BurnerGroup.target() = GroupTarget(address, localPart, repoId)
 
 internal data class GroupDirectory(
     val team: Boolean,
     val signedIn: Boolean,
     val role: String,
     val people: Map<String, GroupTeamMember>,
+    val memberId: String = "",
 ) {
     val canInvite: Boolean get() = signedIn && team && (role == "owner" || role == "admin")
+
+    fun belongsTo(expectedMemberId: String): Boolean = signedIn && team &&
+        expectedMemberId.isNotEmpty() && memberId == expectedMemberId
 }
 
 internal data class GroupTeamMember(val id: String, val displayName: String, val email: String)

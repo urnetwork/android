@@ -83,8 +83,14 @@ class BurnerJsonTest {
         )
         assertEquals(
             listOf(
-                BurnerPerson("01000000-0000-0000-0000-000000000000", "owner", me = true),
-                BurnerPerson("02000000-0000-0000-0000-000000000000", "member", me = false),
+                BurnerPerson(
+                    "01000000-0000-0000-0000-000000000000", "owner", me = true,
+                    addresses = listOf("admin@net.example", "sam@net.example"),
+                ),
+                BurnerPerson(
+                    "02000000-0000-0000-0000-000000000000", "member", me = false,
+                    addresses = listOf("dana@net.example"),
+                ),
             ),
             state.people,
         )
