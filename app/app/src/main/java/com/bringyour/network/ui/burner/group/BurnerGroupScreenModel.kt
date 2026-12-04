@@ -385,6 +385,11 @@ internal class BurnerGroupScreenModel<S : Any>(
                     if (currentInvite) {
                         result = reply.copy(invitation = null)
                         selected = selected - reply.added.toSet()
+                        val refusal = reply.outcome as? SidecarAnswer.Refused
+                        if (action is GroupAction.Invite && refusal != null && refusal.code in teamAuthorityRefusals) {
+                            directory = null
+                            clearInvitation()
+                        }
                         if (reply.outcome is SidecarAnswer.Done) when (action) {
                             is GroupAction.Create -> createdLocalPart = action.localPart
                             is GroupAction.Delete -> deleted = true

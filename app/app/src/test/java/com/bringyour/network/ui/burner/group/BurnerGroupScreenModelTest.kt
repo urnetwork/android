@@ -294,6 +294,59 @@ class BurnerGroupScreenModelTest {
     }
 
     @Test
+    fun aLaterTeamPageRoleRefusalDropsEarlierNamesAndRevokesTheDisplayedInvite() {
+        val fixture = Fixture(GroupPlace.AddPeople(address))
+        val named = GroupTeamMember(peer, "A peer", "")
+        val cached = GroupDirectory(true, true, "owner", mapOf(peer to named), memberId = me)
+        fixture.answerDirectory(cached)
+        assertEquals("A peer", fixture.model.ui.candidates.first { it.id == peer }.name)
+        fixture.model.askInvite()
+        fixture.model.editInviteEmail("guest@example.test")
+        fixture.model.sendInvite()
+        val invitation = GroupInvitation("one-time code", 3000)
+        fixture.controller.changes.removeFirst().answer(GroupResult(SidecarAnswer.Done(""), invitation = invitation))
+        fixture.posted()
+        assertTrue(fixture.model.mayCopy(invitation))
+
+        val cursors = mutableListOf<String>()
+        val denied = BurnerRead.Failed(BurnerFailure("role", ""))
+        val directory = readGroupDirectory(cached, me, setOf(peer, third), GroupSettings.default().teamPageLimit) { after ->
+            cursors.add(after)
+            if (after.isEmpty()) BurnerRead.Ok(GroupMemberPage(listOf(named), more = true)) else denied
+        }
+        assertEquals(listOf("", peer), cursors)
+        assertEquals(denied, directory)
+        fixture.controller.teamChanged()
+        fixture.posted()
+        fixture.answerDirectory(directory)
+        assertNull(fixture.model.ui.directory)
+        assertNull(fixture.model.ui.invitation)
+        assertFalse(fixture.model.ui.canInvite)
+        assertFalse(fixture.model.mayCopy(invitation))
+        assertEquals("", fixture.model.ui.candidates.first { it.id == peer }.name)
+    }
+
+    @Test
+    fun anExplicitInviteAuthorityRefusalClosesTheFormAndDropsCachedDirectory() {
+        for (code in listOf("role", "wrong_member")) {
+            val fixture = Fixture(GroupPlace.AddPeople(address))
+            val names = mapOf(peer to GroupTeamMember(peer, "A peer", ""))
+            fixture.answerDirectory(GroupDirectory(true, true, "owner", names, memberId = me))
+            fixture.model.askInvite()
+            fixture.model.editInviteEmail("guest@example.test")
+            fixture.model.sendInvite()
+            val refusal = SidecarAnswer.Refused(code, "")
+            fixture.controller.changes.removeFirst().answer(GroupResult(refusal))
+            fixture.posted()
+            assertNull(fixture.model.ui.directory)
+            assertFalse(fixture.model.ui.inviting)
+            assertFalse(fixture.model.ui.canInvite)
+            assertEquals(refusal, fixture.model.ui.result?.outcome)
+            assertEquals("", fixture.model.ui.candidates.first { it.id == peer }.name)
+        }
+    }
+
+    @Test
     fun pickerSearchCanFindAMemberByTheIdShownWhenTheyHaveNoAddress() {
         val initial = snapshot().let { book ->
             book.copy(people = book.people.map { if (it.memberId == third) it.copy(addresses = emptyList()) else it })
@@ -332,8 +385,10 @@ class BurnerGroupScreenModelTest {
             posted()
         }
 
-        fun answerDirectory(directory: GroupDirectory) {
-            controller.directories.removeFirst()(BurnerRead.Ok(directory))
+        fun answerDirectory(directory: GroupDirectory) = answerDirectory(BurnerRead.Ok(directory))
+
+        fun answerDirectory(directory: BurnerRead<GroupDirectory>) {
+            controller.directories.removeFirst()(directory)
             posted()
         }
 

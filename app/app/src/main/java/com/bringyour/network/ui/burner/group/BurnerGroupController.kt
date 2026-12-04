@@ -61,6 +61,36 @@ internal data class GroupTeamMember(val id: String, val displayName: String, val
 
 internal data class GroupMemberPage(val members: List<GroupTeamMember>, val more: Boolean)
 
+internal val teamAuthorityRefusals =
+    setOf("closed", "credential", "role", "session_changed", "signed_out", "wrong_member", "wrong_network")
+
+internal fun readGroupDirectory(
+    state: GroupDirectory,
+    expectedMemberId: String,
+    memberIds: Set<String>,
+    pageLimit: Int,
+    readPage: (after: String) -> BurnerRead<GroupMemberPage>,
+): BurnerRead<GroupDirectory> {
+    if (!state.belongsTo(expectedMemberId) || memberIds.isEmpty()) return BurnerRead.Ok(state.copy(people = emptyMap()))
+
+    val people = mutableMapOf<String, GroupTeamMember>()
+    var cursor = ""
+    for (pageIndex in 0 until pageLimit) {
+        val page = when (val read = readPage(cursor)) {
+            is BurnerRead.Ok -> read.value
+            is BurnerRead.Failed -> {
+                if (read.failure.code in teamAuthorityRefusals) return read
+                break
+            }
+        }
+        page.members.filter { it.id in memberIds }.associateByTo(people) { it.id }
+        val next = page.members.lastOrNull()?.id.orEmpty()
+        if (!page.more || next.isEmpty() || next == cursor || people.size == memberIds.size) break
+        cursor = next
+    }
+    return BurnerRead.Ok(state.copy(people = people))
+}
+
 internal data class GroupMemberResult(val memberId: String, val answer: SidecarAnswer)
 
 internal class GroupInvitation(val code: String, val expiresMillis: Long) {

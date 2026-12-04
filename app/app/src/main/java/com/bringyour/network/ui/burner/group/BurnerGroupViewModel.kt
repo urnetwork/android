@@ -118,27 +118,14 @@ private class SdkGroupController(
             val result = runCatching {
                 val controller = teamForSession() ?: return@runCatching BurnerRead.Failed(unavailable())
                 val state = BurnerGroupJson.directory(controller.state())
-                if (!state.belongsTo(expectedMemberId) || memberIds.isEmpty()) return@runCatching BurnerRead.Ok(state)
-
                 // Only member-bound pages supply labels. State carries the cached role and identity.
-                val people = mutableMapOf<String, GroupTeamMember>()
-                var cursor = ""
-                for (pageIndex in 0 until settings.teamPageLimit) {
-                    if (!teamSignInCurrent) return@runCatching BurnerRead.Failed(unavailable())
-                    val response = controller.membersForMember(expectedMemberId, BurnerGroupJson.teamPage(cursor))
-                    val page = when (val read = BurnerGroupJson.members(response)) {
-                        is BurnerRead.Ok -> read.value
-                        is BurnerRead.Failed -> {
-                            if (read.failure.code in teamSignInRefusals) return@runCatching read
-                            break
-                        }
+                readGroupDirectory(state, expectedMemberId, memberIds, settings.teamPageLimit) { after ->
+                    if (teamSignInCurrent) {
+                        BurnerGroupJson.members(controller.membersForMember(expectedMemberId, BurnerGroupJson.teamPage(after)))
+                    } else {
+                        BurnerRead.Failed(BurnerFailure("session_changed", ""))
                     }
-                    page.members.filter { it.id in memberIds }.associateByTo(people) { it.id }
-                    val next = page.members.lastOrNull()?.id.orEmpty()
-                    if (!page.more || next.isEmpty() || next == cursor || people.size == memberIds.size) break
-                    cursor = next
                 }
-                BurnerRead.Ok(state.copy(people = people))
             }.getOrElse { BurnerRead.Failed(unavailable()) }
             answer(if (teamSignInCurrent) result else BurnerRead.Failed(unavailable()))
         }
@@ -216,10 +203,15 @@ private class SdkGroupController(
     }
 
     private fun inviteFailure(controller: SidecarTeam, expectedMemberId: String): BurnerFailure? {
-        if (!teamSignInCurrent) return unavailable()
+        if (!teamSignInCurrent) return BurnerFailure("session_changed", "")
         val state = BurnerGroupJson.directory(controller.state())
-        if (!state.belongsTo(expectedMemberId)) return unavailable()
-        return if (state.canInvite) null else BurnerFailure("role", "")
+        val code = when {
+            !state.signedIn -> "signed_out"
+            !state.belongsTo(expectedMemberId) -> "wrong_member"
+            !state.canInvite -> "role"
+            else -> return null
+        }
+        return BurnerFailure(code, "")
     }
 
     private fun refused(failure: BurnerFailure) = GroupResult(
@@ -231,5 +223,3 @@ private class SdkGroupController(
 
     private fun unavailable() = BurnerFailure(BurnerFailure.CODE_UNAVAILABLE, "")
 }
-
-private val teamSignInRefusals = setOf("closed", "credential", "session_changed", "signed_out", "wrong_member", "wrong_network")
