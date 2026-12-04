@@ -1,0 +1,99 @@
+package com.bringyour.network
+
+import java.io.File
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNotNull
+import org.junit.Assert.assertTrue
+import org.junit.Test
+
+/**
+ * The sign-in screen's starts as wired into the app, read from the sources:
+ * the application and the activities need a device, which these JVM tests do
+ * not have; the behavior is SignInScreenTest's. The application starts the
+ * sign-in screen only through SignInScreen.start, which takes the system's
+ * refusal for an answer (Play Android vitals, 2026-12-02: the sdk's
+ * sign-out started it bare, and ActivityNotFoundException crashed the
+ * process), and the main screen of every flavor hands over to the sign-in
+ * screen when it shows with no signed-in device, so a start the system
+ * dropped or refused still leaves the user at the sign-in screen when they
+ * open the app.
+ */
+class SignInScreenWiringTest {
+    companion object {
+        // gradle runs unit tests with the module directory as the working
+        // directory; the other candidates cover runners that start a level up
+        private fun moduleFile(path: String): File {
+            val file = listOf("", "app/", "app/app/")
+                .map { File(it + path) }
+                .firstOrNull { it.isFile }
+            assertNotNull("$path not found", file)
+            return file!!
+        }
+
+        private fun application() =
+            moduleFile("src/main/java/com/bringyour/network/MainApplication.kt").readText()
+
+        // the text between two markers, failing when either is missing
+        private fun between(source: String, start: String, end: String): String {
+            val from = source.indexOf(start)
+            assertTrue("missing: $start", 0 <= from)
+            val to = source.indexOf(end, from + start.length)
+            assertTrue("missing after $start: $end", 0 <= to)
+            return source.substring(from, to)
+        }
+
+        // the main screen of every flavor (play, github, solana_dapp, ethos_dapp)
+        private val MAIN_ACTIVITIES = listOf("google", "ungoogle", "solana_dapp", "ethos_dapp")
+            .map { "src/$it/java/com/bringyour/network/MainActivity.kt" }
+
+        private const val HAND_OVER = "        if (app.leaveMainScreenIfSignedOut(this)) {\n            return\n        }\n"
+    }
+
+    @Test
+    fun theApplicationStartsTheSignInScreenOnlyThroughTheGuard() {
+        val application = application()
+        // the sdk's sign-out, after its notice, and a network space change
+        val signOut = between(application, "deviceManager.onAuthLogout = { signedOutDevice, cause ->", "\n        }\n")
+        assertTrue(signOut, signOut.contains("openSignInScreen()"))
+        val spaceChange = between(application, "addActiveNetworkSpaceChangeListener { networkSpace ->", "\n        }\n")
+        assertTrue(spaceChange, spaceChange.contains("openSignInScreen()"))
+
+        val open = between(application, "    private fun openSignInScreen() {", "\n    }\n")
+        assertTrue(open, open.contains("SignInScreen.start(applicationContext, intent, ::signInScreenRefused)"))
+        // the root of the app's task, cleared of the signed-out main screen
+        for (flag in listOf(
+            "Intent.FLAG_ACTIVITY_NEW_TASK",
+            "Intent.FLAG_ACTIVITY_CLEAR_TASK",
+            "Intent.FLAG_ACTIVITY_TASK_ON_HOME",
+        )) {
+            assertTrue(flag, open.contains(flag))
+        }
+        // and no start of an activity in the application escapes the guard
+        assertFalse(application.contains("startActivity("))
+    }
+
+    @Test
+    fun everyFlavorsMainScreenHandsOverToTheSignInScreenWhenSignedOut() {
+        val leave = between(application(), "    fun leaveMainScreenIfSignedOut(activity: Activity): Boolean {", "\n    }\n")
+        // LoginActivity's own rule: the main screen with a device, else the sign-in screen
+        assertTrue(leave, leave.contains("signedIn = device != null"))
+        assertTrue(leave, leave.contains("signInIntent = { Intent(activity, LoginActivity::class.java) }"))
+
+        for (path in MAIN_ACTIVITIES) {
+            val activity = moduleFile(path).readText()
+            // created, as in a task the system restores in a new process: once
+            // the saved session is restored, before any of the screen is built
+            val create = between(activity, "    override fun onCreate(savedInstanceState: Bundle?) {", "\n    }\n")
+            val ready = create.indexOf("app.ensureApplicationStateInitialized()")
+            val created = create.indexOf(HAND_OVER)
+            val content = create.indexOf("setContent {")
+            assertTrue("$path onCreate", 0 <= ready && ready < created && created < content)
+            // started again after a sign-out in the background: before the
+            // VPN start the screen would ask for
+            val start = between(activity, "    override fun onStart() {", "\n    }\n")
+            val started = start.indexOf(HAND_OVER)
+            val vpnStart = start.indexOf("app.vpnRequestStart")
+            assertTrue("$path onStart", 0 <= started && started < vpnStart)
+        }
+    }
+}

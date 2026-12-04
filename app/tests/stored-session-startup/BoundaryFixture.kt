@@ -213,6 +213,8 @@ internal class MainApplicationFixture(val store: LocalState) {
     fun stop() { deviceManager.clearDevice() }
     fun clearBalanceRecovery() {}
     fun startActivity(intent: Intent) {}
+    // the sign-in screen's start since the guard (SignInScreen); startActivity serves a preimage
+    fun openSignInScreen() {}
 
     private fun initDevice(jwt: String): DeviceInitResult {
         installAuthLogoutListeners()

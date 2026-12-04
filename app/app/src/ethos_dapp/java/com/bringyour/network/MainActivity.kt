@@ -85,6 +85,11 @@ class MainActivity: AppCompatActivity() {
         // here (a task the system restores) waits for the startup, as onCreate
         // made it wait before (MainApplication's applicationStartup)
         app.ensureApplicationStateInitialized()
+        // no signed-in device, as in a task the system restores after a
+        // sign-out: the sign-in screen instead (SignInScreen)
+        if (app.leaveMainScreenIfSignedOut(this)) {
+            return
+        }
 
         val bundleStore = app.device?.networkSpace?.store?.let { BundleStore.fromString(value = it) }
 
@@ -177,6 +182,13 @@ class MainActivity: AppCompatActivity() {
         super.onStart()
 
         val app = application as MainApplication
+
+        // signed out while this screen was away, when the system dropped or
+        // refused the sign-out's own start of the sign-in screen
+        // (SignInScreen): the sign-in screen now
+        if (app.leaveMainScreenIfSignedOut(this)) {
+            return
+        }
 
         // do this once at start
         lifecycleScope.launch {

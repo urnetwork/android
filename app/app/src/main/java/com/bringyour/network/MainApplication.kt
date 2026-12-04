@@ -1,6 +1,7 @@
 package com.bringyour.network
 
 import android.annotation.SuppressLint
+import android.app.Activity
 import android.app.ActivityManager
 import android.app.Application
 import android.content.Intent
@@ -1583,9 +1584,7 @@ class MainApplication : Application(), Configuration.Provider {
             Handler(mainLooper).post {
                 if (!applySelectedNetworkSpace(networkSpace)) return@post
 
-                val intent = Intent(applicationContext, LoginActivity::class.java)
-                intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK.or(Intent.FLAG_ACTIVITY_TASK_ON_HOME))
-                startActivity(intent)
+                openSignInScreen()
             }
         }
 
@@ -2943,6 +2942,46 @@ class MainApplication : Application(), Configuration.Provider {
     }
 
     /**
+     * The sign-in screen, from the application: after the sdk's sign-out, and
+     * after a network space change on the sign-in screen. It starts as the
+     * root of the app's task, which it clears: the signed-out main screen (or
+     * the other space's sign-in screen) goes, as the app's own sign-outs
+     * finish the screen they start from. The system may drop or refuse this
+     * start (SignInScreen); the main screen then hands over to the sign-in
+     * screen when the user opens the app ([leaveMainScreenIfSignedOut]). Main
+     * thread.
+     */
+    private fun openSignInScreen() {
+        val intent = Intent(applicationContext, LoginActivity::class.java)
+        intent.setFlags(
+            Intent.FLAG_ACTIVITY_NEW_TASK
+                .or(Intent.FLAG_ACTIVITY_CLEAR_TASK)
+                .or(Intent.FLAG_ACTIVITY_TASK_ON_HOME)
+        )
+        SignInScreen.start(applicationContext, intent, ::signInScreenRefused)
+    }
+
+    /**
+     * For the main screen [activity], where it is created and each time it
+     * starts: with no signed-in device it starts the sign-in screen and
+     * finishes, and the caller returns at once (true)
+     * (SignInScreen.leaveSignedOutMainScreen). Main thread.
+     */
+    fun leaveMainScreenIfSignedOut(activity: Activity): Boolean {
+        return SignInScreen.leaveSignedOutMainScreen(
+            activity,
+            signedIn = device != null,
+            signInIntent = { Intent(activity, LoginActivity::class.java) },
+            refused = ::signInScreenRefused,
+        )
+    }
+
+    /** The system's refusal of a start of the sign-in screen, logged: nothing retries it. */
+    private fun signInScreenRefused(error: RuntimeException) {
+        Log.w(TAG, "[signin]the system refused the sign-in screen's start: $error")
+    }
+
+    /**
      * Tears down the active device, stops the VPN service, unregisters hardware/network
      * callbacks, and resets transient connection and contract state.
      */
@@ -3026,9 +3065,7 @@ class MainApplication : Application(), Configuration.Provider {
                 activeLoginRequest = null
                 logoutInternal()
                 signInNotices.authLoggedOut(cause)
-                val intent = Intent(applicationContext, LoginActivity::class.java)
-                intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK.or(Intent.FLAG_ACTIVITY_TASK_ON_HOME))
-                startActivity(intent)
+                openSignInScreen()
             }
         }
         // the account's sign-in ended while this device stays signed in (the
