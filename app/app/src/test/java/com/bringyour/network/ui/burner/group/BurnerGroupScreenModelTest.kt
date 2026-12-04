@@ -287,6 +287,12 @@ class BurnerGroupScreenModelTest {
             fixture.model.show(GroupPlace.Detail(address))
             assertFalse(fixture.model.ui.deleted)
             assertNull(fixture.model.ui.result)
+            if (!replyBeforeBook) {
+                fixture.answerBook(snapshot(emptyList()))
+                assertTrue(fixture.model.ui.busy)
+                fixture.controller.bookChanged()
+                fixture.posted()
+            }
 
             val replacement = group.copy(repoId = "replacement")
             fixture.answerBook(snapshot(listOf(replacement)))
@@ -319,6 +325,28 @@ class BurnerGroupScreenModelTest {
         assertTrue(fixture.model.ui.deleted)
         assertNull(fixture.model.ui.group)
         assertNull(fixture.model.ui.preview)
+    }
+
+    @Test
+    fun aPendingDeleteStillShowsSuccessWhenBookConfirmsTheAbsenceBeforeItsReply() {
+        val fixture = Fixture(GroupPlace.Detail(address))
+        fixture.model.askDelete()
+        fixture.model.delete()
+        val pending = fixture.controller.changes.removeFirst()
+
+        fixture.model.hide()
+        fixture.model.show(GroupPlace.Detail(address))
+        fixture.answerBook(snapshot(emptyList()))
+        assertTrue(fixture.model.ui.busy)
+        assertFalse(fixture.model.ui.deleted)
+        assertNull(fixture.model.ui.preview)
+
+        pending.answer(GroupResult(SidecarAnswer.Done("")))
+        fixture.posted()
+        assertFalse(fixture.model.ui.busy)
+        assertTrue(fixture.model.ui.deleted)
+        fixture.answerBook(snapshot(emptyList()))
+        assertTrue(fixture.model.ui.deleted)
     }
 
     @Test

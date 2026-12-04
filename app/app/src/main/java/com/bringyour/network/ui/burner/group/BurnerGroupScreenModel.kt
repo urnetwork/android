@@ -98,6 +98,7 @@ internal class BurnerGroupScreenModel<S : Any>(
     private var createdLocalPart: String? = null
     private var deleted = false
     private var deleteTarget: GroupTarget? = null
+    private var pendingDelete: GroupTarget? = null
     // A hidden detail drops its Book. Same-owner mutations keep the identity that admitted them.
     private var actionAuthority: GroupAuthority? = null
     private var busy = false
@@ -365,6 +366,11 @@ internal class BurnerGroupScreenModel<S : Any>(
     private fun verifyActionAuthority(group: BurnerGroup?) {
         val previous = actionAuthority
         val current = group?.let { GroupAuthority(it.target(), it.manages) }
+        // Book may observe the removal before our matching Delete has answered.
+        if (current == null && pendingDelete != null && pendingDelete == previous?.target) {
+            previewReads.drop()
+            return
+        }
         actionAuthority = current
         if (previous?.target != current?.target) {
             preview = null
@@ -382,6 +388,7 @@ internal class BurnerGroupScreenModel<S : Any>(
         val at = ++actionVersion
         val inviteAt = inviteVersion
         busy = true
+        pendingDelete = (action as? GroupAction.Delete)?.target
         sendingInvite = action is GroupAction.Invite
         result = null
         val asked = session.act(
@@ -390,6 +397,7 @@ internal class BurnerGroupScreenModel<S : Any>(
                 if (at == actionVersion) {
                     actionVersion += 1
                     busy = false
+                    pendingDelete = null
                     sendingInvite = false
                     val currentInvite = action !is GroupAction.Invite ||
                         (inviteAt == inviteVersion && inviteAuthorized() && myMemberId() == action.memberId)
@@ -422,6 +430,7 @@ internal class BurnerGroupScreenModel<S : Any>(
         )
         if (!asked) {
             busy = false
+            pendingDelete = null
             sendingInvite = false
         }
         renderUi()
@@ -528,6 +537,7 @@ internal class BurnerGroupScreenModel<S : Any>(
         selected = emptySet()
         query = ""
         deleteTarget = null
+        pendingDelete = null
         result = null
         busy = false
     }
@@ -561,6 +571,7 @@ internal class BurnerGroupScreenModel<S : Any>(
         result = null
         createdLocalPart = null
         deleted = false
+        pendingDelete = null
         busy = false
     }
 
