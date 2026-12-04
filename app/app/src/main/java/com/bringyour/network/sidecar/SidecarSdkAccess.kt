@@ -5,6 +5,7 @@ import com.bringyour.sdk.Sidecar
 import java.util.Base64
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.serialization.ExperimentalSerializationApi
 import kotlinx.serialization.KSerializer
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
@@ -68,46 +69,56 @@ internal data class SidecarCommittedEnrollment(
     val generation: Long,
 )
 
-/** Rejects malformed or duplicate member claims in the same snapshot as the typed app credential. */
-internal fun sidecarCredentialMatchesMember(jwt: String, memberId: String?): Boolean {
+internal data class SidecarCredentialScope(val networkId: String, val userId: String, val memberId: String?)
+
+/** Rejects malformed or duplicate scope claims in the same snapshot as the typed app credential. */
+internal fun sidecarCredentialMatchesScope(jwt: String, expected: SidecarCredentialScope): Boolean {
     val segments = jwt.split('.', limit = 4)
     if (segments.size != 3 || segments.any { it.isEmpty() }) return false
     return runCatching {
         val decoded = Base64.getUrlDecoder().decode(segments[1])
         try {
-            val claim = SidecarJson.decodeFromString(SidecarMemberClaim, decoded.decodeToString(throwOnInvalidSequence = true))
-            claim == memberId
+            val scope = SidecarJson.decodeFromString(SidecarScopeClaims, decoded.decodeToString(throwOnInvalidSequence = true))
+            scope == expected
         } finally {
             decoded.fill(0)
         }
     }.getOrDefault(false)
 }
 
-private object SidecarMemberClaim : KSerializer<String?> {
-    override val descriptor = buildClassSerialDescriptor("SidecarMemberClaim") {
+@OptIn(ExperimentalSerializationApi::class)
+private object SidecarScopeClaims : KSerializer<SidecarCredentialScope> {
+    override val descriptor = buildClassSerialDescriptor("SidecarScopeClaims") {
+        element("network_id", JsonElement.serializer().descriptor)
+        element("user_id", JsonElement.serializer().descriptor)
         element("member_id", JsonElement.serializer().descriptor, isOptional = true)
     }
 
-    override fun deserialize(decoder: Decoder): String? = decoder.decodeStructure(descriptor) {
-        var memberId: String? = null
-        var seenMember = false
+    override fun deserialize(decoder: Decoder): SidecarCredentialScope = decoder.decodeStructure(descriptor) {
+        val claims = mutableMapOf<String, String?>()
         var field = decodeElementIndex(descriptor)
         while (field != CompositeDecoder.DECODE_DONE) {
-            if (field != 0 || seenMember) throw SerializationException("invalid member claim")
+            val name = descriptor.getElementName(field)
+            if (claims.containsKey(name)) throw SerializationException("duplicate scope claim")
             val value = decodeSerializableElement(descriptor, field, JsonElement.serializer())
-            memberId = when {
-                value == JsonNull -> null
+            claims[name] = when {
+                value == JsonNull && name == "member_id" -> null
                 value is JsonPrimitive && value.isString -> value.content
-                else -> throw SerializationException("invalid member claim")
+                else -> throw SerializationException("invalid scope claim")
             }
-            seenMember = true
             field = decodeElementIndex(descriptor)
         }
-        memberId
+        SidecarCredentialScope(
+            networkId = claims["network_id"] ?: throw SerializationException("missing network claim"),
+            userId = claims["user_id"] ?: throw SerializationException("missing user claim"),
+            memberId = claims["member_id"],
+        )
     }
 
-    override fun serialize(encoder: Encoder, value: String?) = encoder.encodeStructure(descriptor) {
-        if (value != null) encodeSerializableElement(descriptor, 0, JsonElement.serializer(), JsonPrimitive(value))
+    override fun serialize(encoder: Encoder, value: SidecarCredentialScope) = encoder.encodeStructure(descriptor) {
+        encodeSerializableElement(descriptor, 0, JsonElement.serializer(), JsonPrimitive(value.networkId))
+        encodeSerializableElement(descriptor, 1, JsonElement.serializer(), JsonPrimitive(value.userId))
+        value.memberId?.let { encodeSerializableElement(descriptor, 2, JsonElement.serializer(), JsonPrimitive(it)) }
     }
 }
 

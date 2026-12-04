@@ -171,7 +171,7 @@ class SdkSidecarHost @Inject constructor(
         ).takeIf { it.current }
     }
 
-    private fun appMemberClaim(opened: SdkSidecarSession): SidecarAppMemberClaim? = runCatching {
+    private fun appMemberClaim(opened: SdkSidecarSession): SidecarCredentialScope? = runCatching {
         val snapshot = opened.device.networkSpace?.asyncLocalState?.localState?.authStateSnapshot ?: return null
         if (snapshot.accountSignInRequired) return null
         val credential = snapshot.parseByJwt() ?: return null
@@ -183,14 +183,12 @@ class SdkSidecarHost @Inject constructor(
         } else {
             member.idStr?.takeIf(::isSidecarMemberId) ?: return null
         }
-        if (!sidecarCredentialMatchesMember(snapshot.byJwt, memberId)) return null
-        SidecarAppMemberClaim(network, user, memberId)
+        val scope = SidecarCredentialScope(network, user, memberId)
+        scope.takeIf { sidecarCredentialMatchesScope(snapshot.byJwt, it) }
     }.getOrNull()
 
     private fun isSidecarMemberId(value: String): Boolean =
         value.isNotEmpty() && value != "00000000-0000-0000-0000-000000000000"
-
-    private data class SidecarAppMemberClaim(val networkId: String, val userId: String, val memberId: String?)
 
     internal fun setTeamSignIn(device: DeviceLocal?) = teamSignIns.set(device)
 
