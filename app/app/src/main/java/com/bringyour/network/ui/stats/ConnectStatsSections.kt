@@ -129,19 +129,20 @@ fun ConnectStatsSections(
 
         /**
          * The extenders carrying this client right now, the usable reserve
-         * behind them and the gossip network's state, under the families.
-         * Nothing to show until a space runs an extender network. Tapping it
-         * does nothing.
+         * behind them and the gossip network's state, under the families,
+         * with the always use extenders switch. Always shown, as on the other
+         * platforms: with no extender found it reads 0 of 0 and a
+         * disconnected gossip network, and the switch is there to turn on
+         * (owner, 2026-12-04). Tapping the rows does nothing.
          */
-        val extenderPanel = extenderStatusViewModel.panel
-        if (extenderPanel.present) {
-            ExtenderPanel(
-                panel = extenderPanel,
-                modifier = Modifier.blocksCardTap(),
-            )
+        ExtenderPanel(
+            panel = extenderStatusViewModel.panel,
+            alwaysUseExtenders = extenderStatusViewModel.alwaysUseExtenders,
+            setAlwaysUseExtenders = extenderStatusViewModel.setAlwaysUseExtenders,
+            modifier = Modifier.blocksCardTap(),
+        )
 
-            Spacer(modifier = Modifier.height(12.dp))
-        }
+        Spacer(modifier = Modifier.height(12.dp))
 
         /**
          * Tapping the blocked plot does nothing: it is not part of the

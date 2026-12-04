@@ -28,6 +28,8 @@
     <string name="allowed">Imeruhusiwa</string>
     <string name="allowed_blocked_counts">%1$d zimeruhusiwa · %2$d zimezuiwa</string>
     <string name="always">Daima</string>
+    <string name="always_use_extenders">Tumia vipanuzi kila wakati</string>
+    <string name="always_use_extenders_help">Unganisha kupitia vipanuzi pekee, kamwe si moja kwa moja.</string>
     <string name="amount">Kiasi</string>
     <string name="anonymous">Bila jina</string>
     <string name="api_error_contact">Ikiwa tatizo litaendelea, wasiliana nasi kupitia %1$s au jiunge na %2$s yetu kwa msaada wa moja kwa moja.</string>
@@ -1028,6 +1030,7 @@
     <string name="no_compatible_wallet_app_found">Hakuna programu ya pochi inayooana iliyopatikana kwenye kifaa hiki.</string>
     <string name="no_ethos_wallet_found">Hakuna pochi ya EthOs iliyopatikana</string>
     <string name="no_excluded_exit_locations">Bado hakuna maeneo yaliyoondolewa. Tafuta nchi, eneo au jiji ili kuliondoa.</string>
+    <string name="no_extender_reachable">Hakuna kipanuzi kinachofikika</string>
     <string name="no_locations_found">Hakuna maeneo yaliyopatikana</string>
     <string name="no_locations_found_detail">Samahani, hatukuweza kupata maeneo yoyote yanayohusiana na %1$s.</string>
     <string name="no_log_files_found">Hakuna faili la logi lililopatikana</string>

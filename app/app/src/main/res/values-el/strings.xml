@@ -28,6 +28,8 @@
     <string name="allowed">Επιτρεπόμενα</string>
     <string name="allowed_blocked_counts">%1$d επιτρεπόμενα · %2$d αποκλεισμένα</string>
     <string name="always">Πάντα</string>
+    <string name="always_use_extenders">Πάντα χρήση επεκτατών</string>
+    <string name="always_use_extenders_help">Σύνδεση μόνο μέσω επεκτατών, ποτέ απευθείας.</string>
     <string name="amount">Ποσό</string>
     <string name="anonymous">Ανώνυμο</string>
     <string name="api_error_contact">Αν το πρόβλημα παραμένει, επικοινωνήστε μαζί μας στο %1$s ή μπείτε στο %2$s μας για άμεση υποστήριξη.</string>
@@ -1028,6 +1030,7 @@
     <string name="no_compatible_wallet_app_found">Δεν βρέθηκε συμβατή εφαρμογή πορτοφολιού σε αυτή τη συσκευή.</string>
     <string name="no_ethos_wallet_found">Δεν βρέθηκε πορτοφόλι EthOs</string>
     <string name="no_excluded_exit_locations">Δεν υπάρχουν ακόμη εξαιρεμένες τοποθεσίες. Αναζητήστε μια χώρα, περιοχή ή πόλη για να την εξαιρέσετε.</string>
+    <string name="no_extender_reachable">Κανένας επεκτατής δεν είναι προσβάσιμος</string>
     <string name="no_locations_found">Δεν βρέθηκαν τοποθεσίες</string>
     <string name="no_locations_found_detail">Λυπούμαστε, δεν μπορέσαμε να βρούμε τοποθεσίες που σχετίζονται με %1$s.</string>
     <string name="no_log_files_found">Δεν βρέθηκε αρχείο καταγραφής</string>

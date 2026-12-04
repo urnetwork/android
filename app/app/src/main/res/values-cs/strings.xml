@@ -28,6 +28,8 @@
     <string name="allowed">Povoleno</string>
     <string name="allowed_blocked_counts">Povoleno: %1$d · Blokováno: %2$d</string>
     <string name="always">Vždy</string>
+    <string name="always_use_extenders">Vždy používat extendery</string>
+    <string name="always_use_extenders_help">Připojovat se jen přes extendery, nikdy přímo.</string>
     <string name="amount">Částka</string>
     <string name="anonymous">Anonymní</string>
     <string name="api_error_contact">Pokud problém přetrvává, kontaktujte nás na %1$s nebo se připojte k našemu %2$s pro přímou podporu.</string>
@@ -1028,6 +1030,7 @@
     <string name="no_compatible_wallet_app_found">Na tomto zařízení nebyla nalezena žádná kompatibilní aplikace peněženky.</string>
     <string name="no_ethos_wallet_found">Peněženka EthOs nebyla nalezena</string>
     <string name="no_excluded_exit_locations">Zatím žádná vyloučená místa. Vyhledejte zemi, region nebo město, které chcete vyloučit.</string>
+    <string name="no_extender_reachable">Žádný extender není dostupný</string>
     <string name="no_locations_found">Nebyly nalezeny žádné lokality</string>
     <string name="no_locations_found_detail">Je nám líto, ale nenašli jsme žádná místa související s %1$s.</string>
     <string name="no_log_files_found">Soubor protokolu nebyl nalezen</string>

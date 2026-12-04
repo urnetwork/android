@@ -249,6 +249,28 @@ class DeviceManager @Inject constructor(
             }
         }
 
+    // always use extenders (sdk EXTENDER-ALWAYS.md): the device's, which it
+    // saves in its own preferences and loads at its start. The switch is always
+    // available (owner, 2026-12-04): with no device yet it is the account's
+    // saved setting (LocalState), which the next device starts with. Under
+    // deviceLock, which a new device's configuration holds through its load,
+    // so a write with no device is saved before that load reads it, or goes to
+    // the device after
+    var alwaysUseExtenders: Boolean
+        get() = synchronized(deviceLock) {
+            device?.alwaysUseExtenders ?: asyncLocalState?.localState?.alwaysUseExtenders ?: false
+        }
+        set(it) = synchronized(deviceLock) {
+            val liveDevice = device
+            if (liveDevice != null) {
+                liveDevice.alwaysUseExtenders = it
+            } else {
+                asyncLocalState?.localState?.let { localState ->
+                    runCatching { localState.setAlwaysUseExtenders(it) }
+                }
+            }
+        }
+
     var performanceProfile: PerformanceProfile?
         get() = synchronized(deviceLock) {
             device?.performanceProfile ?: asyncLocalState?.localState?.performanceProfile

@@ -28,6 +28,8 @@
     <string name="allowed">Разрешено</string>
     <string name="allowed_blocked_counts">%1$d разрешено · %2$d заблокировано</string>
     <string name="always">Всегда</string>
+    <string name="always_use_extenders">Всегда использовать экстендеры</string>
+    <string name="always_use_extenders_help">Подключаться только через экстендеры, никогда напрямую.</string>
     <string name="amount">Сумма</string>
     <string name="anonymous">Анонимно</string>
     <string name="api_error_contact">Если проблема сохраняется, свяжитесь с нами по адресу %1$s или присоединяйтесь к нашему %2$s для получения прямой поддержки.</string>
@@ -1028,6 +1030,7 @@
     <string name="no_compatible_wallet_app_found">На этом устройстве не найдено совместимое приложение кошелька.</string>
     <string name="no_ethos_wallet_found">Кошелек EthOs не найден</string>
     <string name="no_excluded_exit_locations">Исключённых мест пока нет. Найдите страну, регион или город, чтобы исключить их.</string>
+    <string name="no_extender_reachable">Нет доступных экстендеров</string>
     <string name="no_locations_found">Локации не найдены</string>
     <string name="no_locations_found_detail">К сожалению, нам не удалось найти локации, связанные с %1$s.</string>
     <string name="no_log_files_found">Файл логов не найден</string>

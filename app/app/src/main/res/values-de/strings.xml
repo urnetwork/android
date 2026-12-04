@@ -28,6 +28,8 @@
     <string name="allowed">Erlaubt</string>
     <string name="allowed_blocked_counts">%1$d erlaubt · %2$d blockiert</string>
     <string name="always">Immer</string>
+    <string name="always_use_extenders">Immer Extender verwenden</string>
+    <string name="always_use_extenders_help">Nur über Extender verbinden, nie direkt.</string>
     <string name="amount">Betrag</string>
     <string name="anonymous">Anonym</string>
     <string name="api_error_contact">Wenn das Problem weiterhin besteht, kontaktiere uns unter %1$s oder tritt unserem %2$s für direkten Support bei.</string>
@@ -1028,6 +1030,7 @@
     <string name="no_compatible_wallet_app_found">Auf diesem Gerät wurde keine kompatible Wallet-App gefunden.</string>
     <string name="no_ethos_wallet_found">Keine EthOs-Wallet gefunden</string>
     <string name="no_excluded_exit_locations">Noch keine ausgeschlossenen Orte. Suche nach einem Land, einer Region oder einer Stadt, um sie auszuschließen.</string>
+    <string name="no_extender_reachable">Kein Extender erreichbar</string>
     <string name="no_locations_found">Keine Standorte gefunden</string>
     <string name="no_locations_found_detail">Leider konnten wir keine Standorte finden, die mit %1$s in Verbindung stehen.</string>
     <string name="no_log_files_found">Keine Protokolldatei gefunden</string>

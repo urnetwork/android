@@ -28,6 +28,8 @@
     <string name="allowed">अनुमत</string>
     <string name="allowed_blocked_counts">%1$d अनुमत · %2$d अवरुद्ध</string>
     <string name="always">हमेशा</string>
+    <string name="always_use_extenders">हमेशा एक्सटेंडर का उपयोग करें</string>
+    <string name="always_use_extenders_help">केवल एक्सटेंडर के ज़रिए कनेक्ट करें, कभी सीधे नहीं।</string>
     <string name="amount">राशि</string>
     <string name="anonymous">अनाम</string>
     <string name="api_error_contact">यदि समस्या बनी रहती है, तो %1$s पर हमसे संपर्क करें या सीधे समर्थन के लिए हमारे %2$s से जुड़ें।</string>
@@ -1028,6 +1030,7 @@
     <string name="no_compatible_wallet_app_found">इस डिवाइस पर कोई संगत वॉलेट ऐप नहीं मिला।</string>
     <string name="no_ethos_wallet_found">कोई EthOs वॉलेट नहीं मिला</string>
     <string name="no_excluded_exit_locations">अभी कोई स्थान बाहर नहीं रखा गया है। किसी देश, क्षेत्र या शहर को बाहर रखने के लिए उसे खोजें।</string>
+    <string name="no_extender_reachable">कोई एक्सटेंडर पहुँच में नहीं है</string>
     <string name="no_locations_found">कोई स्थान नहीं मिला</string>
     <string name="no_locations_found_detail">क्षमा करें, हमें %1$s से संबंधित कोई स्थान नहीं मिला.</string>
     <string name="no_log_files_found">कोई लॉग फ़ाइल नहीं मिली</string>

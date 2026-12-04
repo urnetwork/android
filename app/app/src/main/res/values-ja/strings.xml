@@ -28,6 +28,8 @@
     <string name="allowed">許可</string>
     <string name="allowed_blocked_counts">許可 %1$d · ブロック %2$d</string>
     <string name="always">常に</string>
+    <string name="always_use_extenders">常にエクステンダーを使用</string>
+    <string name="always_use_extenders_help">エクステンダー経由でのみ接続し、直接は接続しません。</string>
     <string name="amount">金額</string>
     <string name="anonymous">匿名</string>
     <string name="api_error_contact">問題が解決しない場合は、%1$s までご連絡いただくか、直接サポートのために私たちの %2$s にご参加ください。</string>
@@ -1028,6 +1030,7 @@
     <string name="no_compatible_wallet_app_found">このデバイスに対応するウォレットアプリが見つかりません。</string>
     <string name="no_ethos_wallet_found">EthOs ウォレットが見つかりません</string>
     <string name="no_excluded_exit_locations">除外した場所はまだありません。除外する国、地域、都市を検索してください。</string>
+    <string name="no_extender_reachable">到達できるエクステンダーがありません</string>
     <string name="no_locations_found">場所が見つかりません</string>
     <string name="no_locations_found_detail">申し訳ありませんが、%1$sに関連する場所が見つかりませんでした。</string>
     <string name="no_log_files_found">ログファイルが見つかりません</string>

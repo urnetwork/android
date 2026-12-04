@@ -28,6 +28,8 @@
     <string name="allowed">已允许</string>
     <string name="allowed_blocked_counts">%1$d 已允许 · %2$d 已拦截</string>
     <string name="always">始终</string>
+    <string name="always_use_extenders">始终使用扩展器</string>
+    <string name="always_use_extenders_help">仅通过扩展器连接，绝不直接连接。</string>
     <string name="amount">金额</string>
     <string name="anonymous">匿名</string>
     <string name="api_error_contact">如果问题仍然存在，请通过 %1$s 联系我们，或加入我们的 %2$s 获取直接支持。</string>
@@ -1028,6 +1030,7 @@
     <string name="no_compatible_wallet_app_found">此设备上未找到兼容的钱包应用。</string>
     <string name="no_ethos_wallet_found">未找到 EthOs 钱包</string>
     <string name="no_excluded_exit_locations">还没有排除的位置。搜索国家、地区或城市即可排除。</string>
+    <string name="no_extender_reachable">无法连接任何扩展器</string>
     <string name="no_locations_found">未找到任何位置</string>
     <string name="no_locations_found_detail">抱歉，我们找不到与 %1$s 相关的任何位置。</string>
     <string name="no_log_files_found">未找到日志文件</string>

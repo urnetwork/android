@@ -28,6 +28,8 @@
     <string name="allowed">อนุญาต</string>
     <string name="allowed_blocked_counts">อนุญาต %1$d · บล็อก %2$d</string>
     <string name="always">ตลอดเวลา</string>
+    <string name="always_use_extenders">ใช้ตัวขยายเสมอ</string>
+    <string name="always_use_extenders_help">เชื่อมต่อผ่านตัวขยายเท่านั้น ไม่เชื่อมต่อโดยตรง</string>
     <string name="amount">ยอด</string>
     <string name="anonymous">ไม่ระบุชื่อ</string>
     <string name="api_error_contact">หากปัญหายังคงอยู่ กรุณาติดต่อเราที่ %1$s หรือเข้าร่วม %2$s ของเราเพื่อรับการสนับสนุนโดยตรง</string>
@@ -1028,6 +1030,7 @@
     <string name="no_compatible_wallet_app_found">ไม่พบแอปกระเป๋าที่รองรับบนอุปกรณ์นี้</string>
     <string name="no_ethos_wallet_found">ไม่พบกระเป๋า EthOs</string>
     <string name="no_excluded_exit_locations">ยังไม่มีตำแหน่งที่ยกเว้น ค้นหาประเทศ ภูมิภาค หรือเมืองเพื่อยกเว้น</string>
+    <string name="no_extender_reachable">ไม่มีตัวขยายที่เข้าถึงได้</string>
     <string name="no_locations_found">ไม่พบที่อยู่ดังกล่าว</string>
     <string name="no_locations_found_detail">ขออภัยด้วย เราไม่พบที่อยู่ใดๆที่เกี่ยวข้องกับ %1$s เลย</string>
     <string name="no_log_files_found">ไม่พบไฟล์บันทึก</string>

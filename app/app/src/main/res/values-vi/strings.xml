@@ -28,6 +28,8 @@
     <string name="allowed">Được phép</string>
     <string name="allowed_blocked_counts">%1$d được phép · %2$d bị chặn</string>
     <string name="always">Luôn luôn</string>
+    <string name="always_use_extenders">Luôn dùng bộ mở rộng</string>
+    <string name="always_use_extenders_help">Chỉ kết nối qua bộ mở rộng, không bao giờ kết nối trực tiếp.</string>
     <string name="amount">Số tiền</string>
     <string name="anonymous">Ẩn danh</string>
     <string name="api_error_contact">Nếu vấn đề vẫn tiếp diễn, hãy liên hệ với chúng tôi tại %1$s hoặc tham gia %2$s của chúng tôi để được hỗ trợ trực tiếp.</string>
@@ -1028,6 +1030,7 @@
     <string name="no_compatible_wallet_app_found">Không tìm thấy ứng dụng ví tương thích trên thiết bị này.</string>
     <string name="no_ethos_wallet_found">Không tìm thấy ví EthOs</string>
     <string name="no_excluded_exit_locations">Chưa có vị trí nào bị loại trừ. Tìm một quốc gia, khu vực hoặc thành phố để loại trừ.</string>
+    <string name="no_extender_reachable">Không thể kết nối tới bộ mở rộng nào</string>
     <string name="no_locations_found">Không tìm thấy vị trí nào</string>
     <string name="no_locations_found_detail">Rất tiếc, chúng tôi không tìm thấy vị trí nào liên quan đến %1$s.</string>
     <string name="no_log_files_found">Không tìm thấy tệp nhật ký</string>

@@ -20,12 +20,19 @@ import javax.inject.Inject
 
 /**
  * Publishes the device's extender status for the connect drawer's extender
- * panel (EXTENDER.md K4, K5).
+ * panel (EXTENDER.md K4, K5), and its always use extenders switch (sdk
+ * EXTENDER-ALWAYS.md).
  *
  * The status is read from the device, not the space: it describes the
  * directory whose dials the panel draws, which on other platforms lives in a
  * separate process. The sdk coalesces the change listener to one callback a
  * second, so there is no polling here and no further throttling.
+ *
+ * The switch is seeded from the device when the subscription opens, then
+ * follows each status (AlwaysUseExtendersUi). A tap goes to the device, which
+ * saves the setting and applies it at once. It is always available: with no
+ * device yet it shows and writes the account's saved setting, which the next
+ * device starts with (DeviceManager.alwaysUseExtenders).
  */
 @HiltViewModel
 class ExtenderStatusViewModel @Inject constructor(
@@ -45,7 +52,12 @@ class ExtenderStatusViewModel @Inject constructor(
     var panel by mutableStateOf(ExtenderPanelUi())
         private set
 
+    var alwaysUseExtenders by mutableStateOf(AlwaysUseExtendersUi())
+        private set
+
     init {
+        // the device's setting, or with no device yet the saved one
+        alwaysUseExtenders = alwaysUseExtenders.seeded(deviceManager.alwaysUseExtenders)
         processLifecycle.addObserver(this)
         subscriptionOwner.setForeground(
             processLifecycle.currentState.isAtLeast(Lifecycle.State.STARTED)
@@ -55,6 +67,9 @@ class ExtenderStatusViewModel @Inject constructor(
         removeDeviceChangeListener = deviceManager.addDeviceChangeListener { device ->
             viewModelScope.launch {
                 panel = ExtenderPanelUi()
+                // the new device's setting, or with none the saved one; the
+                // subscription seeds from the device again as it opens
+                alwaysUseExtenders = AlwaysUseExtendersUi().seeded(deviceManager.alwaysUseExtenders)
                 subscriptionOwner.setDevice(device)
             }
         }
@@ -70,6 +85,14 @@ class ExtenderStatusViewModel @Inject constructor(
 
     private fun openDeviceSubscription(device: DeviceLocal) {
         subscribedDevice = device
+        // the switch's first value is the device's own answer, before any
+        // status (AlwaysUseExtendersUi)
+        val deviceAlwaysUseExtenders = device.alwaysUseExtenders
+        viewModelScope.launch {
+            if (subscribedDevice === device) {
+                alwaysUseExtenders = alwaysUseExtenders.seeded(deviceAlwaysUseExtenders)
+            }
+        }
         subs.add(
             device.addExtenderStatusChangeListener { status ->
                 // the sdk hands over a proxy of a value it already replaced;
@@ -77,7 +100,7 @@ class ExtenderStatusViewModel @Inject constructor(
                 val next = extenderPanelUi(status)
                 viewModelScope.launch {
                     if (subscribedDevice === device) {
-                        panel = next
+                        applyStatus(next)
                     }
                 }
             }
@@ -97,9 +120,19 @@ class ExtenderStatusViewModel @Inject constructor(
         val next = extenderPanelUi(device.extenderStatus)
         viewModelScope.launch {
             if (subscribedDevice === device) {
-                panel = next
+                applyStatus(next)
             }
         }
+    }
+
+    private fun applyStatus(next: ExtenderPanelUi) {
+        panel = next
+        alwaysUseExtenders = alwaysUseExtenders.withStatus(next.alwaysUseExtenders)
+    }
+
+    val setAlwaysUseExtenders: (Boolean) -> Unit = { on ->
+        alwaysUseExtenders = alwaysUseExtenders.tapped(on)
+        deviceManager.alwaysUseExtenders = on
     }
 
     override fun onCleared() {
@@ -138,5 +171,7 @@ private fun extenderPanelUi(status: ExtenderStatus?): ExtenderPanelUi {
         reserveCount = status.reserveCount.toInt(),
         gossipState = status.gossipState,
         eventCountLastMinute = status.eventCountLastMinute.toInt(),
+        alwaysUseExtenders = status.alwaysUseExtenders,
+        noExtenderReachable = status.noExtenderReachable,
     )
 }
