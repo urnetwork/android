@@ -241,6 +241,74 @@ class ConnectionRegionTest {
         assertTrue(both.visible.value)
     }
 
+    // A prompt a failed call raised stayed up over a working connection until it
+    // was closed by hand. It goes once the connection turns connected, as on
+    // Windows and Apple, unless the window says the platform is unreachable.
+    @Test
+    fun aFailuresPromptGoesOnceTheConnectionConnects() {
+        val prompt = stallPrompt()
+        prompt.report(Exception("no such host"))
+        prompt.noteConnection(connected = false, stallReason = "")
+        assertTrue(prompt.visible.value)
+        // connected, but the platform unreachable: URnetwork was not reached
+        prompt.noteConnection(connected = true, stallReason = "platform-unreachable")
+        assertTrue(prompt.visible.value)
+        prompt.noteConnection(connected = true, stallReason = "")
+        assertFalse(prompt.visible.value)
+        // a failure while still connected shows until the next connect
+        prompt.report(Exception("no such host"))
+        prompt.noteConnection(connected = true, stallReason = "")
+        assertTrue(prompt.visible.value)
+        prompt.noteConnection(connected = false, stallReason = "")
+        prompt.noteConnection(connected = true, stallReason = "")
+        assertFalse(prompt.visible.value)
+    }
+
+    // The service reports no connection before first unlock, when no sdk object
+    // is loaded: that report asks the sdk nothing.
+    @Test
+    fun noConnectionAsksTheSdkNothing() {
+        val prompt = CantReachPrompt(
+            cantReachText = { false },
+            cantReachOnStall = { _, _ -> throw AssertionError("asked the sdk") },
+        )
+        prompt.noteConnection(connected = false, stallReason = "")
+        assertFalse(prompt.visible.value)
+    }
+
+    // The service tells the prompt about the connection, and a sign-in that
+    // lands closes it.
+    @Test
+    fun theConnectionAndASignInEndThePrompt() {
+        fun source(path: String): String {
+            val file = listOf("", "app/", "app/app/")
+                .map { java.io.File(it + "src/main/java/com/bringyour/network/$path") }
+                .firstOrNull { it.isFile }
+            assertTrue("$path not found", file != null)
+            return file!!.readText()
+        }
+        val service = source("MainService.kt")
+        val update = service.substring(
+            service.indexOf("fun updateWindowStatus(windowStatus: WindowStatus) {"),
+            service.indexOf("windowStatusChangeSub = currentDevice.addWindowStatusChangeListener"),
+        )
+        assertTrue(update, update.contains("connected = 0 < providerCount\n            // connected: URnetwork was reached, and any can't-reach prompt is over\n            CantReachPrompt.shared.noteConnection(connected, stallReason)"))
+        val detach = service.substring(
+            service.indexOf("    private fun detachDeviceBindings(closePacketFlow: Boolean) {"),
+        ).substringBefore("windowStallReason = \"\"")
+        assertTrue(detach, detach.contains("CantReachPrompt.shared.noteConnection(false, \"\")"))
+
+        val application = source("MainApplication.kt")
+        val from = application.indexOf("internal fun authenticateLoginClient(")
+        assertTrue(0 <= from)
+        val authenticate = application.substring(from, application.indexOf("\n    }\n", from))
+        assertTrue(
+            authenticate,
+            authenticate.contains("if (completion is LoginClientCompletion.Ready) {") &&
+                authenticate.contains("CantReachPrompt.shared.dismiss()"),
+        )
+    }
+
     @Test
     fun aClosedPromptStaysClosed() {
         val prompt = stallPrompt()

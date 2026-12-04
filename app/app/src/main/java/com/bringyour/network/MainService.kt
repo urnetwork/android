@@ -486,6 +486,8 @@ import kotlin.math.roundToInt
             CantReachPrompt.shared.reportStall(windowStallReason, stallReason)
             windowStallReason = stallReason
             connected = 0 < providerCount
+            // connected: URnetwork was reached, and any can't-reach prompt is over
+            CantReachPrompt.shared.noteConnection(connected, stallReason)
             updateForegroundNotification()
             reconcilePfd()
         }
@@ -1104,6 +1106,8 @@ import kotlin.math.roundToInt
             // a report: no sdk object is loaded before first unlock
             CantReachPrompt.shared.reportStall(windowStallReason, "")
         }
+        // not connected: the next connection that connects ends a prompt again
+        CantReachPrompt.shared.noteConnection(false, "")
         windowStatusChangeSub?.close()
         windowStatusChangeSub = null
         windowStallReason = ""

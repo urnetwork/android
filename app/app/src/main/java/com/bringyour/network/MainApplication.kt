@@ -2776,6 +2776,10 @@ class MainApplication : Application(), Configuration.Provider {
             abandonedLoginClientId(completion, device?.clientId?.toString())?.let {
                 removeAbandonedLoginClient(request.api, it)
             }
+            if (completion is LoginClientCompletion.Ready) {
+                // signed in: URnetwork was reached, and any can't-reach prompt is over
+                com.bringyour.network.ui.connection_region.CantReachPrompt.shared.dismiss()
+            }
             callback(completion)
         }
     }
