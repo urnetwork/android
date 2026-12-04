@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
@@ -14,6 +15,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.text.KeyboardOptions
@@ -68,6 +70,7 @@ import com.bringyour.network.sidecar.SidecarAnswers
 import com.bringyour.network.sidecar.SidecarHostState
 import com.bringyour.network.sidecar.sidecarStateWords
 import com.bringyour.network.sidecar.sidecarSurfaceShows
+import com.bringyour.network.ui.burner.BurnerCheck
 import com.bringyour.network.ui.burner.BurnerCheckLine
 import com.bringyour.network.ui.burner.BurnerCount
 import com.bringyour.network.ui.burner.BurnerCountPill
@@ -97,6 +100,8 @@ internal fun BurnerGroupScreen(
     val ui = model.ui
     val copiedMillis = viewModel.settings.home.copiedShownMillis
     val previewLimit = viewModel.settings.previewLimit
+    val bodyScroll = key(viewModel, place, ui.bodyScrollVersion) { rememberLazyListState() }
+    val loadScroll = key(viewModel, place) { rememberLazyListState() }
     val leave = {
         model.hide()
         onBack()
@@ -131,6 +136,7 @@ internal fun BurnerGroupScreen(
         Column(Modifier.padding(padding).tabletReadableColumn().fillMaxSize()) {
             val failure = ui.failure
             val showingReceipt = ui.created || ui.deleted
+            val showingLoadRegion = !showingReceipt && (ui.loading || failure != null)
             val unavailable = !sidecarSurfaceShows(ui.host) ||
                 (!ui.ready && !ui.loading && failure == null && !showingReceipt)
             if (unavailable) {
@@ -138,6 +144,7 @@ internal fun BurnerGroupScreen(
             } else {
                 LazyColumn(
                     modifier = Modifier.fillMaxSize(),
+                    state = if (showingLoadRegion) loadScroll else bodyScroll,
                     contentPadding = PaddingValues(16.dp),
                     verticalArrangement = Arrangement.spacedBy(12.dp),
                 ) {
@@ -147,7 +154,7 @@ internal fun BurnerGroupScreen(
                             Text(stringResource(id = words.lineId), color = MaterialTheme.colorScheme.onSurfaceVariant)
                         }
                     }
-                    if (!showingReceipt && (ui.loading || failure != null)) {
+                    if (showingLoadRegion) {
                         item { GroupLoadRegion(place, failure.takeUnless { ui.loading }, previewLimit, model::retry) }
                     } else {
                         when (place) {
@@ -192,7 +199,7 @@ private fun GroupLoadRegion(place: GroupPlace, failure: BurnerFailure?, previewL
             }
         } else {
             GroupLoadLayout(place, previewLimit, shimmer = false)
-            GroupReadFailure(failure, retry, Modifier.matchParentSize())
+            GroupReadFailure(failure, retry, Modifier.matchParentSize(), primaryRetry = true)
         }
     }
 }
@@ -204,6 +211,7 @@ private fun GroupLoadLayout(place: GroupPlace, previewLimit: Int, shimmer: Boole
             GroupPlace.New -> Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 GroupPlaceholder(shimmer) { Text(stringResource(id = R.string.burner_group_new_line)) }
                 GroupFieldPlaceholder(R.string.burner_address_label, shimmer)
+                GroupPlaceholder(shimmer) { BurnerCheckLine(BurnerCheck.None, onCheckAgain = {}) }
                 GroupFieldPlaceholder(R.string.burner_inbox_name, shimmer)
                 GroupPlaceholder(shimmer) {
                     Row(Modifier.heightIn(min = 48.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -218,12 +226,16 @@ private fun GroupLoadLayout(place: GroupPlace, previewLimit: Int, shimmer: Boole
             }
             is GroupPlace.AddPeople -> GroupPlaceholder(shimmer) { Text(burnerLine(place.address)) }
         }
-        GroupPlaceholder(shimmer) { PeopleHeading() }
         if (place is GroupPlace.Detail) {
+            GroupPlaceholder(shimmer) { PeopleHeading() }
+            GroupPlaceholder(shimmer) { GroupMemberRow { GroupNobody() } }
             GroupPlaceholder(shimmer) { GroupInboxHeading(unread = null) }
             GroupPreviewPlaceholders(previewLimit, shimmer)
         } else {
-            GroupFieldPlaceholder(R.string.burner_search_title, shimmer)
+            Column {
+                GroupPlaceholder(shimmer) { PeopleHeading() }
+                GroupFieldPlaceholder(R.string.burner_search_title, shimmer)
+            }
             val action = if (place == GroupPlace.New) R.string.burner_group_create else R.string.burner_group_add_people
             GroupPlaceholder(shimmer) {
                 Button(onClick = {}, modifier = Modifier.fillMaxWidth(), enabled = false) {
@@ -360,10 +372,10 @@ private fun LazyListScope.groupDetails(
     }
     item { PeopleHeading() }
     if (ui.members.isEmpty()) {
-        item { Text(stringResource(id = R.string.burner_group_nobody), color = MaterialTheme.colorScheme.onSurfaceVariant) }
+        item { GroupMemberRow { GroupNobody() } }
     }
     items(ui.members, key = { it.id }) { person ->
-        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+        GroupMemberRow {
             PersonName(person, Modifier.weight(1f))
             if (group.manages && !person.me) {
                 val action = stringResource(id = R.string.remove)
@@ -386,13 +398,26 @@ private fun LazyListScope.groupDetails(
         }
     }
     item {
-        Surface(
-            onClick = { open(BurnerRoute.Inbox(group.address, fromGroup = true, groupRepoId = group.repoId)) },
-            enabled = group.repoId.isNotBlank(),
-            shape = MaterialTheme.shapes.medium,
-            color = MaterialTheme.colorScheme.surfaceVariant,
-        ) {
-            GroupInboxHeading(ui.preview?.unread)
+        val openInbox = { open(BurnerRoute.Inbox(group.address, fromGroup = true, groupRepoId = group.repoId)) }
+        val canOpenInbox = group.repoId.isNotBlank()
+        if (!group.manages && canOpenInbox) {
+            Button(
+                onClick = openInbox,
+                modifier = Modifier.fillMaxWidth(),
+                shape = MaterialTheme.shapes.medium,
+                contentPadding = PaddingValues(0.dp),
+            ) {
+                GroupInboxHeading(ui.preview?.unread)
+            }
+        } else {
+            Surface(
+                onClick = openInbox,
+                enabled = canOpenInbox,
+                shape = MaterialTheme.shapes.medium,
+                color = MaterialTheme.colorScheme.surfaceVariant,
+            ) {
+                GroupInboxHeading(ui.preview?.unread)
+            }
         }
     }
     item { GroupInboxPreview(ui, previewLimit, model::retry, open) }
@@ -404,6 +429,20 @@ private fun LazyListScope.groupDetails(
             }
         }
     }
+}
+
+@Composable
+private fun GroupMemberRow(content: @Composable RowScope.() -> Unit) {
+    Row(
+        modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        content = content,
+    )
+}
+
+@Composable
+private fun GroupNobody() {
+    Text(stringResource(id = R.string.burner_group_nobody), color = MaterialTheme.colorScheme.onSurfaceVariant)
 }
 
 @Composable
@@ -431,7 +470,7 @@ private fun GroupInboxPreview(ui: GroupUi, limit: Int, retry: () -> Unit, open: 
     val failure = ui.previewFailure
     val incomplete = preview != null && preview.latest.isEmpty() && preview.unread == null
     Box(Modifier.fillMaxWidth()) {
-        if (ui.previewLoading && preview == null && failure == null) {
+        if (ui.previewLoading && (preview == null || incomplete)) {
             SkeletonGroup(Modifier.fillMaxWidth()) { GroupPreviewPlaceholders(limit, shimmer = true) }
         } else {
             GroupPreviewPlaceholders(limit, shimmer = false)
@@ -499,14 +538,24 @@ private fun GroupInboxMessageLines(sender: String, subject: String, unread: Bool
 }
 
 @Composable
-private fun GroupReadFailure(failure: BurnerFailure?, retry: () -> Unit, modifier: Modifier) {
+private fun GroupReadFailure(
+    failure: BurnerFailure?,
+    retry: () -> Unit,
+    modifier: Modifier,
+    primaryRetry: Boolean = false,
+) {
     Column(
         modifier.fillMaxWidth().verticalScroll(rememberScrollState())
             .semantics { liveRegion = LiveRegionMode.Polite },
     ) {
         if (failure == null) Text(stringResource(id = R.string.burner_unavailable))
         else GroupFailure(failure)
-        TextButton(onClick = retry) { Text(stringResource(id = R.string.retry)) }
+        val label = stringResource(id = R.string.retry)
+        if (primaryRetry) {
+            Button(onClick = retry, modifier = Modifier.fillMaxWidth()) { Text(label) }
+        } else {
+            TextButton(onClick = retry) { Text(label) }
+        }
     }
 }
 
@@ -656,6 +705,7 @@ private fun GroupFailure(failure: BurnerFailure) {
 @Composable
 private fun InviteDialog(ui: GroupUi, model: BurnerGroupScreenModel<*>, copiedMillis: Long) {
     val invitation = ui.invitation
+    val bodyScroll = rememberScrollState()
     FoldSafeAlertDialog(
         onDismissRequest = model::dismissInvitation,
         properties = DialogProperties(securePolicy = SecureFlagPolicy.SecureOn),
@@ -664,7 +714,7 @@ private fun InviteDialog(ui: GroupUi, model: BurnerGroupScreenModel<*>, copiedMi
         },
         text = {
             Column(
-                modifier = Modifier.verticalScroll(rememberScrollState()),
+                modifier = Modifier.verticalScroll(bodyScroll),
                 verticalArrangement = Arrangement.spacedBy(8.dp),
             ) {
                 Text(stringResource(id = R.string.burner_group_invite_line))

@@ -44,6 +44,7 @@ internal data class GroupUi(
     val failure: BurnerFailure? = null,
     val peopleFailure: BurnerFailure? = null,
     val group: BurnerGroup? = null,
+    val bodyScrollVersion: Long = 0,
     val candidates: List<GroupPersonRow> = emptyList(),
     val members: List<GroupPersonRow> = emptyList(),
     val selected: Set<String> = emptySet(),
@@ -84,6 +85,7 @@ internal class BurnerGroupScreenModel<S : Any>(
         private set
 
     private var place: GroupPlace = GroupPlace.New
+    private var bodyScrollVersion = 0L
     private var book: BurnerBook? = null
     private var directory: GroupDirectory? = null
     private var preview: GroupPreview? = null
@@ -384,6 +386,7 @@ internal class BurnerGroupScreenModel<S : Any>(
         }
         actionAuthority = current
         if (previous?.target != current?.target) {
+            bodyScrollVersion += 1
             clearPreview()
             previewReads.drop()
             clearGroupActions()
@@ -578,6 +581,7 @@ internal class BurnerGroupScreenModel<S : Any>(
 
     private fun forgetScreen() {
         pauseScreen()
+        bodyScrollVersion += 1
         actionVersion += 1
         actionAuthority = null
         clearBook()
@@ -607,6 +611,7 @@ internal class BurnerGroupScreenModel<S : Any>(
             failure = bookFailure?.takeUnless { waiting },
             peopleFailure = peopleFailure(),
             group = group,
+            bodyScrollVersion = bodyScrollVersion,
             candidates = people.filter {
                 filter.isEmpty() || it.name.contains(filter, ignoreCase = true) ||
                     it.address.contains(filter, ignoreCase = true) || it.id.contains(filter, ignoreCase = true)

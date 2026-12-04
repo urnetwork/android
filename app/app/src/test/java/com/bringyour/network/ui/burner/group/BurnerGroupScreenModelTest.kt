@@ -15,6 +15,7 @@ import com.bringyour.network.ui.burner.BurnerRead
 import com.bringyour.network.ui.burner.BurnerTimer
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNotEquals
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -185,10 +186,13 @@ class BurnerGroupScreenModelTest {
         val unknown = GroupPreview(null, emptyList())
         fixture.controller.previews.removeFirst().answer(BurnerRead.Ok(unknown))
         fixture.posted()
+        assertFalse(model.ui.previewLoading)
         assertEquals(unknown, model.ui.preview)
 
         fixture.controller.inboxChanged()
         fixture.posted()
+        assertTrue(model.ui.previewLoading)
+        assertEquals(unknown, model.ui.preview)
         val former = fixture.controller.previews.removeFirst()
         fixture.controller.bookChanged()
         fixture.posted()
@@ -208,6 +212,40 @@ class BurnerGroupScreenModelTest {
         assertFalse(model.ui.previewLoading)
         assertNull(model.ui.previewFailure)
         assertEquals(empty, model.ui.preview)
+    }
+
+    @Test
+    fun bookFailurePreservesTheScrollAnchorUntilTheAuthorizedTargetChanges() {
+        val fixture = Fixture(GroupPlace.Detail(address))
+        val model = fixture.model
+        val version = model.ui.bodyScrollVersion
+        val failure = BurnerFailure(BurnerFailure.CODE_UNAVAILABLE, "")
+
+        fixture.controller.bookChanged()
+        fixture.posted()
+        fixture.controller.books.removeFirst()(BurnerRead.Failed(failure))
+        fixture.posted()
+        assertEquals(failure, model.ui.failure)
+        assertEquals(version, model.ui.bodyScrollVersion)
+        assertNull(model.ui.group)
+        assertFalse(model.ui.canManage)
+
+        model.retry()
+        fixture.answerBook(snapshot())
+        assertEquals(group, model.ui.group)
+        assertEquals(version, model.ui.bodyScrollVersion)
+
+        val replacement = group.copy(repoId = "replacement")
+        fixture.controller.bookChanged()
+        fixture.posted()
+        fixture.answerBook(snapshot(listOf(replacement)))
+        assertEquals(replacement, model.ui.group)
+        val replacementVersion = model.ui.bodyScrollVersion
+        assertNotEquals(version, replacementVersion)
+
+        model.setSidecar("another-owner")
+        assertNull(model.ui.group)
+        assertNotEquals(replacementVersion, model.ui.bodyScrollVersion)
     }
 
     @Test
