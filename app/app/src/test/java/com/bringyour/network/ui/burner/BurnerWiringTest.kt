@@ -50,7 +50,7 @@ class BurnerWiringTest {
         val reaching = burnerFiles
             .filter { Regex("""com\.bringyour\.sdk\.\w""").containsMatchIn(it.readText()) }
             .map { it.name }
-        assertEquals(listOf("BurnerHomeViewModel.kt", "BurnerSdk.kt"), reaching)
+        assertEquals(listOf("BurnerHomeViewModel.kt", "BurnerMailViewModels.kt", "BurnerSdk.kt"), reaching)
     }
 
     @Test
@@ -132,19 +132,27 @@ class BurnerWiringTest {
                 assertFalse("${file.name} $store", text.contains(store))
             }
         }
-        // what a screen keeps through a rotation is whether a list is open
+        // what a screen keeps through a rotation is whether a part of it is open
         val saved = burnerFiles.flatMap { Regex("""rememberSaveable[^\n]*""").findAll(it.readText()).map { match -> match.value } }
             .filter { it != "rememberSaveable" }
-        assertEquals(listOf("rememberSaveable { mutableStateOf(false) }"), saved)
+        assertEquals(listOf("rememberSaveable { mutableStateOf(false) }"), saved.distinct())
     }
 
     @Test
     fun aCodeIsCopiedMarkedSensitiveAndNeverDrawnPastItsEnd() {
-        val screen = source("ui/burner/BurnerHomeScreen.kt")
-        val clip = between(screen, "private fun sensitiveCodeClip(", "\n}\n")
+        val copier = source("ui/burner/BurnerCopyChip.kt")
+        val clip = between(copier, "private fun sensitiveCodeClip(", "\n}\n")
         assertTrue(clip.contains("putBoolean(ClipDescription.EXTRA_IS_SENSITIVE, true)"))
-        assertEquals(1, Regex("""newPlainText""").findAll(screen).count())
-        assertTrue(screen.contains("clipboard.setClipEntry(sensitiveCodeClip(clipLabel, chip.code).toClipEntry())"))
+        assertEquals(1, Regex("""newPlainText""").findAll(copier).count())
+        assertTrue(copier.contains("clipboard.setClipEntry(sensitiveCodeClip(clipLabel, code).toClipEntry())"))
+        // no other way puts anything on the clipboard but a link the person
+        // asked to copy
+        assertEquals(
+            listOf("BurnerCopyChip.kt", "BurnerMessageScreen.kt"),
+            burnerFiles.filter { it.readText().contains("setClipEntry") }.map { it.name },
+        )
+        assertTrue(source("ui/burner/BurnerMessageScreen.kt").contains("newPlainText(\"\", link.url)"))
+        val screen = source("ui/burner/BurnerHomeScreen.kt")
         val chip = between(screen, "private fun BurnerCodeChipItem(", "\n}\n")
         assertTrue(chip.contains("if (0 < chip.endMillis && chip.endMillis <= now) {\n        return\n    }"))
     }
@@ -153,10 +161,11 @@ class BurnerWiringTest {
     fun eachRowOpensItsScreen() {
         val screen = source("ui/burner/BurnerHomeScreen.kt")
         for (way in listOf(
-            "open(if (row.kind == BurnerInboxKind.ALL) BurnerRoute.AllInboxes else BurnerRoute.Inbox(row.address))",
+            "val route = if (row.kind == BurnerInboxKind.ALL) BurnerRoute.AllInboxes else BurnerRoute.Inbox(row.address)",
+            "open(route)",
             "open(BurnerRoute.Group(row.address))",
             "open(BurnerRoute.Category(row.label))",
-            "open(BurnerRoute.Search)",
+            "open(BurnerRoute.Search())",
             "open(BurnerRoute.NewGroup)",
             "open(BurnerRoute.NewCategory)",
             "open(BurnerRoute.Indexer)",
@@ -167,8 +176,10 @@ class BurnerWiringTest {
         // and every screen is in the graph, the ones not built yet as coming
         val graph = source("ui/burner/BurnerNavGraph.kt")
         assertTrue(graph.contains("composable<Route.BurnerHome> {"))
-        for (route in BurnerRoute::class.sealedSubclasses.map { it.simpleName }) {
-            assertTrue("$route", graph.contains("burnerComingScreen<BurnerRoute.$route>(navController)"))
+        val built = listOf("AllInboxes", "Inbox", "Message")
+        for (route in BurnerRoute::class.sealedSubclasses.mapNotNull { it.simpleName }) {
+            val screen = if (route in built) "burnerScreen<BurnerRoute.$route> {" else "burnerComingScreen<BurnerRoute.$route>(navController)"
+            assertTrue(route, graph.contains(screen))
         }
         val host = source("ui/MainNavHost.kt")
         val burner = between(host, "navigation<Route.BurnerContainer>(", "navigation<Route.BotContainer>(")
@@ -202,9 +213,15 @@ class BurnerWiringTest {
     @Test
     fun theSettingsAreTheOneSourceOfItsNumbers() {
         // QD-702: a limit, a time or a count is a field of the settings
-        for (name in listOf("BurnerHomeScreenModel.kt", "BurnerAddressForm.kt", "BurnerPresentation.kt", "BurnerJson.kt", "BurnerHomeViewModel.kt")) {
+        for (name in listOf(
+            "BurnerHomeScreenModel.kt", "BurnerAddressForm.kt", "BurnerPresentation.kt", "BurnerJson.kt",
+            "BurnerHomeViewModel.kt", "BurnerSdk.kt", "BurnerMailController.kt", "BurnerMailJson.kt", "BurnerMailPresentation.kt",
+            "BurnerMessagePresentation.kt", "BurnerMailListScreenModel.kt", "BurnerMessageScreenModel.kt", "BurnerChangesModel.kt",
+            "BurnerMailViewModels.kt",
+        )) {
+
             val numbers = Regex("""(?<![\w.%"])\d{2,}(?:_\d+)*L?(?![\w"])""")
-                .findAll(source("ui/burner/$name").lines().filterNot { it.trim().startsWith("//") || it.trim().startsWith("*") }.joinToString("\n"))
+                .findAll(source("ui/burner/$name").lines().filterNot { line -> listOf("//", "/*", "*").any { line.trim().startsWith(it) } }.joinToString("\n"))
                 .map { it.value }.toList()
             assertEquals(name, listOf<String>(), numbers)
         }

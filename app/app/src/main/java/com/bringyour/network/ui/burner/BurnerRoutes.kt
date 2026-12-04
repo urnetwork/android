@@ -11,8 +11,9 @@ import kotlinx.serialization.Serializable
  * touching the app's navigation. Route.fromString knows none of them, which
  * the tab bar reads as a screen pushed on the selected tab.
  *
- * An address or a label in a route goes in the navigation's saved state, on
- * the device alone; no code or password ever does.
+ * An address, a label or a message's id in a route goes in the navigation's
+ * saved state, on the device alone; no code, password or text of a message
+ * ever does.
  */
 @Serializable
 sealed interface BurnerRoute {
@@ -20,13 +21,17 @@ sealed interface BurnerRoute {
     @Serializable
     data object AllInboxes : BurnerRoute
 
-    // B4, one inbox by its address
+    // B4 and B20, one inbox by its address
     @Serializable
     data class Inbox(val address: String) : BurnerRoute
 
-    // B5
+    // B12, a message by its id
     @Serializable
-    data object Search : BurnerRoute
+    data class Message(val id: String) : BurnerRoute
+
+    // B5, of one inbox by its address, or of everything with ""
+    @Serializable
+    data class Search(val address: String = "") : BurnerRoute
 
     // B6, a category by its label
     @Serializable
@@ -51,6 +56,14 @@ sealed interface BurnerRoute {
     // a new message
     @Serializable
     data object Compose : BurnerRoute
+
+    // an answer to a message, by its id
+    @Serializable
+    data class Reply(val id: String) : BurnerRoute
+
+    // a message passed on, by its id
+    @Serializable
+    data class Forward(val id: String) : BurnerRoute
 }
 
 /** A Burner screen that is not built yet: its name and one line on what it will do. */
@@ -61,16 +74,17 @@ internal data class BurnerComing(
 
 /**
  * What each screen will be, until its track builds it and its line here goes
- * (.stack/plan/ANDROID-UI.md section 6, L5 to L10).
+ * (.stack/plan/ANDROID-UI.md section 6, L6 to L10). Null for one that is built.
  */
-internal fun burnerComing(route: BurnerRoute): BurnerComing = when (route) {
-    BurnerRoute.AllInboxes -> BurnerComing(R.string.burner_all_inboxes, R.string.burner_coming_mail_line)
-    is BurnerRoute.Inbox -> BurnerComing(R.string.burner_inbox, R.string.burner_coming_mail_line)
-    BurnerRoute.Search -> BurnerComing(R.string.burner_search_title, R.string.burner_coming_search_line)
+internal fun burnerComing(route: BurnerRoute): BurnerComing? = when (route) {
+    BurnerRoute.AllInboxes, is BurnerRoute.Inbox, is BurnerRoute.Message -> null
+    is BurnerRoute.Search -> BurnerComing(R.string.burner_search_title, R.string.burner_coming_search_line)
     is BurnerRoute.Category -> BurnerComing(R.string.burner_category, R.string.burner_coming_category_line)
     BurnerRoute.NewCategory -> BurnerComing(R.string.burner_new_category, R.string.burner_coming_new_category_line)
     BurnerRoute.NewGroup -> BurnerComing(R.string.burner_new_group, R.string.burner_coming_new_group_line)
     is BurnerRoute.Group -> BurnerComing(R.string.burner_group, R.string.burner_coming_group_line)
     BurnerRoute.Indexer -> BurnerComing(R.string.burner_indexer, R.string.burner_coming_indexer_line)
     BurnerRoute.Compose -> BurnerComing(R.string.burner_new_message, R.string.burner_coming_compose_line)
+    is BurnerRoute.Reply -> BurnerComing(R.string.burner_reply, R.string.burner_coming_compose_line)
+    is BurnerRoute.Forward -> BurnerComing(R.string.burner_forward, R.string.burner_coming_compose_line)
 }

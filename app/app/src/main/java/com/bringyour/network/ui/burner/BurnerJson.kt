@@ -163,7 +163,7 @@ internal object BurnerJson {
     }.toString()
 
     // an answer whose refusal is {"ok": false, "code", "message"}
-    private fun <T> answer(json: String, decode: () -> T): BurnerRead<T> =
+    internal fun <T> answer(json: String, decode: () -> T): BurnerRead<T> =
         when (val answer = SidecarAnswers.ofJson(json)) {
             is SidecarAnswer.Done -> read(decode)
             is SidecarAnswer.Refused -> BurnerRead.Failed(BurnerFailure(answer.code, answer.message))

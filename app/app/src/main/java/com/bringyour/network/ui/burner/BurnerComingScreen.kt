@@ -44,9 +44,10 @@ internal fun BurnerComingScreen(
     route: BurnerRoute,
     onBack: () -> Unit,
 ) {
-    val coming = burnerComing(route)
+    // a screen that is built draws itself
+    val coming = burnerComing(route) ?: return
     val subject = when (route) {
-        is BurnerRoute.Inbox -> route.address
+        is BurnerRoute.Search -> route.address
         is BurnerRoute.Group -> route.address
         is BurnerRoute.Category -> route.label
         else -> ""
@@ -103,9 +104,9 @@ internal fun BurnerComingScreen(
 
 @Preview
 @Composable
-private fun BurnerComingInboxPreview() {
+private fun BurnerComingGroupPreview() {
     URNetworkTheme {
-        BurnerComingScreen(route = BurnerRoute.Inbox("sam@net.example"), onBack = {})
+        BurnerComingScreen(route = BurnerRoute.Group("family@net.example"), onBack = {})
     }
 }
 
@@ -113,6 +114,6 @@ private fun BurnerComingInboxPreview() {
 @Composable
 private fun BurnerComingSearchPreview() {
     URNetworkTheme {
-        BurnerComingScreen(route = BurnerRoute.Search, onBack = {})
+        BurnerComingScreen(route = BurnerRoute.Search("sam@net.example"), onBack = {})
     }
 }

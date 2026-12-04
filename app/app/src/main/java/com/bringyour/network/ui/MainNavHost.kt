@@ -145,6 +145,7 @@ import com.bringyour.network.ui.connect.ConnectViewModel
 import com.bringyour.network.ui.feedback.FeedbackScreen
 import com.bringyour.network.ui.feedback.RateUrnetworkScreen
 import com.bringyour.network.ui.bot.BotHomeScreen
+import com.bringyour.network.ui.burner.BurnerStartPanes
 import com.bringyour.network.ui.burner.burnerScreens
 import com.bringyour.network.ui.leaderboard.AccountLeaderboardScreen
 import com.bringyour.network.ui.shell.LinkLanding
@@ -1627,6 +1628,14 @@ fun MainNavContent(
                 color = MainBorderBase
             )
         }
+
+        // Burner's home, and its open list of mail, beside the screen they open
+        BurnerStartPanes(
+            navController = navController,
+            profileName = networkUser?.userName.orEmpty(),
+            rowWidthDp = paneRowWidth,
+            sideWidth = accountListWidth,
+        )
 
         NavHost(
             navController = navController,

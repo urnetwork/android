@@ -21,21 +21,26 @@ class BurnerRoutesTest {
     private val routes = listOf(
         BurnerRoute.AllInboxes,
         BurnerRoute.Inbox("sam@net.example"),
-        BurnerRoute.Search,
+        BurnerRoute.Message("202611/4d010000-0000-0000-0000-000000000000"),
+        BurnerRoute.Search("sam@net.example"),
         BurnerRoute.Category("otter-4821"),
         BurnerRoute.NewCategory,
         BurnerRoute.NewGroup,
         BurnerRoute.Group("family@net.example"),
         BurnerRoute.Indexer,
         BurnerRoute.Compose,
+        BurnerRoute.Reply("202611/4d010000-0000-0000-0000-000000000000"),
+        BurnerRoute.Forward("202611/4d010000-0000-0000-0000-000000000000"),
     )
 
     @Test
     fun everyScreenHasItsNameAndItsLineUntilItIsBuilt() {
         assertEquals(
             listOf(
-                R.string.burner_all_inboxes,
-                R.string.burner_inbox,
+                // the lists of mail and a message are built
+                null,
+                null,
+                null,
                 R.string.burner_search_title,
                 R.string.burner_category,
                 R.string.burner_new_category,
@@ -43,13 +48,21 @@ class BurnerRoutesTest {
                 R.string.burner_group,
                 R.string.burner_indexer,
                 R.string.burner_new_message,
+                R.string.burner_reply,
+                R.string.burner_forward,
             ),
-            routes.map { burnerComing(it).titleId },
+            routes.map { burnerComing(it)?.titleId },
         )
-        // the two lists of mail will do the same; every other line is its own
-        val lines = routes.map { burnerComing(it).lineId }
-        assertEquals(lines[0], lines[1])
-        assertEquals(routes.size - 1, lines.toSet().size)
+        // an answer and a message passed on will be written as a new one is;
+        // every other line is its own
+        val lines = routes.mapNotNull { burnerComing(it)?.lineId }
+        assertEquals(1, lines.takeLast(3).toSet().size)
+        assertEquals(lines.size - 2, lines.toSet().size)
+    }
+
+    @Test
+    fun aSearchIsOfEverythingUnlessItNamesAnInbox() {
+        assertEquals("", BurnerRoute.Search().address)
     }
 
     @Test

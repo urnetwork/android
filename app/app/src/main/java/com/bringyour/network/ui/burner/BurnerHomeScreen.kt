@@ -1,9 +1,5 @@
 package com.bringyour.network.ui.burner
 
-import android.annotation.SuppressLint
-import android.content.ClipData
-import android.content.ClipDescription
-import android.os.PersistableBundle
 import android.text.BidiFormatter
 import android.text.TextDirectionHeuristics
 import android.text.format.DateUtils
@@ -42,7 +38,6 @@ import androidx.compose.material.icons.outlined.Group
 import androidx.compose.material.icons.outlined.Inbox
 import androidx.compose.material.icons.outlined.Key
 import androidx.compose.material.icons.outlined.MailOutline
-import androidx.compose.material.icons.outlined.Schedule
 import androidx.compose.material.icons.outlined.Search
 import androidx.compose.material.icons.outlined.Shield
 import androidx.compose.material.icons.outlined.SmartToy
@@ -61,11 +56,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.State
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -73,15 +66,14 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.platform.LocalClipboard
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalLayoutDirection
-import androidx.compose.ui.platform.toClipEntry
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontFamily
@@ -118,7 +110,6 @@ import com.bringyour.network.ui.theme.TextMuted
 import com.bringyour.network.ui.theme.TopBarTitleTextStyle
 import com.bringyour.network.ui.theme.URNetworkTheme
 import kotlinx.coroutines.delay
-import kotlinx.coroutines.launch
 
 /**
  * The Burner tab's first screen: B1, the person's inboxes, groups and
@@ -137,6 +128,8 @@ internal fun BurnerHomeScreen(
     profileName: String,
     open: (BurnerRoute) -> Unit,
     viewModel: BurnerHomeViewModel = hiltViewModel(),
+    // what is open beside the home in a wide window, null for nothing
+    chosen: BurnerRoute? = null,
 ) {
     // the sdk is read, and codes are held, only while the home shows
     LifecycleStartEffect(viewModel) {
@@ -149,6 +142,7 @@ internal fun BurnerHomeScreen(
         settings = viewModel.settings,
         actions = viewModel.actions,
         open = open,
+        chosen = chosen,
     )
 }
 
@@ -159,6 +153,7 @@ private fun BurnerHomeContent(
     settings: BurnerHomeSettings,
     actions: BurnerHomeActions,
     open: (BurnerRoute) -> Unit,
+    chosen: BurnerRoute? = null,
 ) {
     val home = (ui.body as? BurnerBody.Home)?.home
     Scaffold(
@@ -214,6 +209,7 @@ private fun BurnerHomeContent(
                     settings = settings,
                     actions = actions,
                     open = open,
+                    chosen = chosen,
                 )
             }
         }
@@ -226,7 +222,7 @@ private fun BurnerHomeContent(
 
 /** Why the home below is not current, in one line. */
 @Composable
-private fun BurnerBannerLine(banner: BurnerBanner, retry: () -> Unit) {
+internal fun BurnerBannerLine(banner: BurnerBanner, retry: () -> Unit) {
     val line = when (banner) {
         is BurnerBanner.Host -> stringResource(id = banner.words.lineId)
         is BurnerBanner.Stale -> stringResource(id = R.string.load_failed)
@@ -245,7 +241,7 @@ private fun BurnerBannerLine(banner: BurnerBanner, retry: () -> Unit) {
         Column(modifier = Modifier.weight(1f).padding(vertical = 4.dp)) {
             Text(line, style = MaterialTheme.typography.bodySmall, color = Amber)
             if (message.isNotEmpty()) {
-                Text(message, style = MaterialTheme.typography.bodySmall, color = TextMuted)
+                Text(message, style = MaterialTheme.typography.bodySmall.merge(contentDirection), color = TextMuted)
             }
         }
         // the host comes back by itself
@@ -259,7 +255,7 @@ private fun BurnerBannerLine(banner: BurnerBanner, retry: () -> Unit) {
 
 /** The host's words in place of the home. */
 @Composable
-private fun BurnerHostLines(words: SidecarStateWords) {
+internal fun BurnerHostLines(words: SidecarStateWords) {
     BurnerCentered {
         BurnerCenteredLine(stringResource(id = words.lineId))
         BurnerSdkMessage(words.message)
@@ -268,7 +264,7 @@ private fun BurnerHostLines(words: SidecarStateWords) {
 
 /** The network has no mail: what the sdk said, and that the app cannot turn it on yet (AN-52). */
 @Composable
-private fun BurnerMailOff(message: String) {
+internal fun BurnerMailOff(message: String) {
     BurnerCentered {
         Text(
             stringResource(id = R.string.burner_mail_off),
@@ -284,7 +280,7 @@ private fun BurnerMailOff(message: String) {
 }
 
 @Composable
-private fun BurnerCenteredLine(text: String) {
+internal fun BurnerCenteredLine(text: String) {
     Text(
         text,
         style = MaterialTheme.typography.bodyLarge,
@@ -295,12 +291,12 @@ private fun BurnerCenteredLine(text: String) {
 
 /** The sdk's own message for a person, as it wrote it. */
 @Composable
-private fun BurnerSdkMessage(message: String) {
+internal fun BurnerSdkMessage(message: String) {
     if (message.isNotEmpty()) {
         Spacer(modifier = Modifier.height(8.dp))
         Text(
             message,
-            style = MaterialTheme.typography.bodySmall,
+            style = MaterialTheme.typography.bodySmall.merge(contentDirection),
             color = TextMuted,
             textAlign = TextAlign.Center,
         )
@@ -308,7 +304,7 @@ private fun BurnerSdkMessage(message: String) {
 }
 
 @Composable
-private fun BurnerCentered(content: @Composable () -> Unit) {
+internal fun BurnerCentered(content: @Composable () -> Unit) {
     Column(
         modifier = Modifier
             .fillMaxSize()
@@ -348,6 +344,7 @@ private fun BurnerHomeList(
     settings: BurnerHomeSettings,
     actions: BurnerHomeActions,
     open: (BurnerRoute) -> Unit,
+    chosen: BurnerRoute?,
 ) {
     val anyCode = home.categories is BurnerSection.Rows && home.categories.rows.any { it.codes.isNotEmpty() }
     // the codes' countdown; it stands still while there is none
@@ -368,7 +365,10 @@ private fun BurnerHomeList(
         // before the first address there is nothing to search
         if (home.create == null) {
             item(key = "search") {
-                BurnerSearchRow(onClick = { open(BurnerRoute.Search) })
+                BurnerSearchRow(
+                    hint = stringResource(id = R.string.burner_search_hint),
+                    onClick = { open(BurnerRoute.Search()) },
+                )
             }
         }
 
@@ -380,7 +380,7 @@ private fun BurnerHomeList(
             )
         }
         section(home.inboxes, "inboxes", retry = actions::retry, keyOf = { "inbox:${it.kind}:${it.address}" }) { row ->
-            BurnerInboxRowItem(row = row, open = open)
+            BurnerInboxRowItem(row = row, open = open, chosen = chosen)
         }
         home.create?.let { form ->
             item(key = "create") {
@@ -405,7 +405,7 @@ private fun BurnerHomeList(
                 }
             }
             section(home.groups, "groups", retry = actions::retry, keyOf = { "group:${it.address}" }) { row ->
-                BurnerGroupRowItem(row = row, open = open)
+                BurnerGroupRowItem(row = row, open = open, chosen = chosen)
             }
         }
 
@@ -429,7 +429,7 @@ private fun BurnerHomeList(
             }
         }
         section(home.categories, "categories", retry = actions::retry, keyOf = { "category:${it.label}" }) { row ->
-            BurnerCategoryRowItem(row = row, settings = settings, clock = codeClock, open = open)
+            BurnerCategoryRowItem(row = row, settings = settings, clock = codeClock, open = open, chosen = chosen)
         }
         if (home.burned.isNotEmpty()) {
             item(key = "burned-title") {
@@ -446,7 +446,7 @@ private fun BurnerHomeList(
                     retry = actions::retry,
                     keyOf = { "burned:${it.label}" },
                 ) { row ->
-                    BurnerCategoryRowItem(row = row, settings = settings, clock = codeClock, open = open)
+                    BurnerCategoryRowItem(row = row, settings = settings, clock = codeClock, open = open, chosen = chosen)
                 }
             }
         }
@@ -551,7 +551,7 @@ private fun BurnerSectionTitle(
 
 /** A line between the sections, in the sdk's words too where it has some. */
 @Composable
-private fun BurnerNoteLine(text: String, color: Color, message: String = "") {
+internal fun BurnerNoteLine(text: String, color: Color, message: String = "") {
     Column(modifier = Modifier.padding(horizontal = 4.dp, vertical = 8.dp)) {
         Text(text, style = MaterialTheme.typography.bodySmall, color = color)
         if (message.isNotEmpty()) {
@@ -683,7 +683,7 @@ private fun BurnerIndexerDetail(text: String) {
 
 /** Opens search (B5). Nothing is typed here. */
 @Composable
-private fun BurnerSearchRow(onClick: () -> Unit) {
+internal fun BurnerSearchRow(hint: String, onClick: () -> Unit) {
     Row(
         modifier = Modifier
             .padding(top = 12.dp)
@@ -698,15 +698,18 @@ private fun BurnerSearchRow(onClick: () -> Unit) {
     ) {
         Icon(Icons.Outlined.Search, contentDescription = null, tint = TextMuted, modifier = Modifier.size(20.dp))
         Text(
-            stringResource(id = R.string.burner_search_hint),
+            hint,
             style = MaterialTheme.typography.bodyMedium,
             color = TextMuted,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
         )
     }
 }
 
 @Composable
-private fun BurnerInboxRowItem(row: BurnerInboxRow, open: (BurnerRoute) -> Unit) {
+private fun BurnerInboxRowItem(row: BurnerInboxRow, open: (BurnerRoute) -> Unit, chosen: BurnerRoute?) {
+    val route = if (row.kind == BurnerInboxKind.ALL) BurnerRoute.AllInboxes else BurnerRoute.Inbox(row.address)
     val icon = when (row.kind) {
         BurnerInboxKind.ALL -> Icons.Outlined.AllInbox
         BurnerInboxKind.MAIN -> Icons.Outlined.MailOutline
@@ -726,10 +729,9 @@ private fun BurnerInboxRowItem(row: BurnerInboxRow, open: (BurnerRoute) -> Unit)
     }
     BurnerRow(
         icon = icon,
-        onClick = {
-            open(if (row.kind == BurnerInboxKind.ALL) BurnerRoute.AllInboxes else BurnerRoute.Inbox(row.address))
-        },
+        onClick = { open(route) },
         count = row.unread,
+        selected = chosen == route,
     ) {
         if (row.kind == BurnerInboxKind.ALL) {
             Text(stringResource(id = R.string.burner_all_inboxes), style = MaterialTheme.typography.bodyLarge)
@@ -751,11 +753,12 @@ private fun BurnerInboxRowItem(row: BurnerInboxRow, open: (BurnerRoute) -> Unit)
 }
 
 @Composable
-private fun BurnerGroupRowItem(row: BurnerGroupRow, open: (BurnerRoute) -> Unit) {
+private fun BurnerGroupRowItem(row: BurnerGroupRow, open: (BurnerRoute) -> Unit, chosen: BurnerRoute?) {
     BurnerRow(
         icon = Icons.Outlined.Group,
         onClick = { open(BurnerRoute.Group(row.address)) },
         count = row.unread,
+        selected = chosen == BurnerRoute.Group(row.address),
     ) {
         BurnerAddressText(row.address)
         Text(
@@ -795,6 +798,7 @@ private fun BurnerCategoryRowItem(
     settings: BurnerHomeSettings,
     clock: State<Long>,
     open: (BurnerRoute) -> Unit,
+    chosen: BurnerRoute?,
 ) {
     BurnerRow(
         icon = Icons.Outlined.Key,
@@ -802,6 +806,7 @@ private fun BurnerCategoryRowItem(
         // a category with nothing unread says so by having no count
         count = row.unread?.takeIf { it.some },
         alignment = Alignment.Top,
+        selected = chosen == BurnerRoute.Category(row.label),
     ) {
         if (row.sites.isEmpty()) {
             BurnerAddressText(row.label)
@@ -885,80 +890,28 @@ private fun BurnerCodeChipItem(chip: BurnerCodeChip, settings: BurnerHomeSetting
     if (0 < chip.endMillis && chip.endMillis <= now) {
         return
     }
-    val clipboard = LocalClipboard.current
-    val scope = rememberCoroutineScope()
-    val clipLabel = stringResource(id = R.string.burner_code)
-    var copies by remember(chip.code) { mutableLongStateOf(0L) }
-    var copied by remember(chip.code) { mutableStateOf(false) }
-    LaunchedEffect(copies) {
-        if (0 < copies) {
-            copied = true
-            delay(settings.copiedShownMillis)
-            copied = false
-        }
-    }
-    Row(
-        modifier = Modifier
-            .clip(RoundedCornerShape(50))
-            .background(BlueMedium.copy(alpha = 0.16f))
-            .clickable(role = Role.Button, onClickLabel = stringResource(id = R.string.burner_copy_code)) {
-                scope.launch {
-                    clipboard.setClipEntry(sensitiveCodeClip(clipLabel, chip.code).toClipEntry())
-                    copies += 1
-                }
+    BurnerCopyChip(
+        text = chip.text,
+        code = chip.code,
+        shownMillis = settings.copiedShownMillis,
+        site = chip.site,
+        lead = {
+            if (chip.startMillis in 1 until chip.endMillis) {
+                CircularProgressIndicator(
+                    progress = {
+                        ((chip.endMillis - now).toFloat() / (chip.endMillis - chip.startMillis)).coerceIn(0f, 1f)
+                    },
+                    modifier = Modifier.size(13.dp),
+                    color = BlueMedium,
+                    trackColor = TextFaint,
+                    strokeWidth = 2.dp,
+                )
+            } else {
+                BurnerCodeClock()
             }
-            .padding(horizontal = 8.dp, vertical = 4.dp),
-        horizontalArrangement = Arrangement.spacedBy(5.dp),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        if (chip.startMillis in 1 until chip.endMillis) {
-            CircularProgressIndicator(
-                progress = {
-                    ((chip.endMillis - now).toFloat() / (chip.endMillis - chip.startMillis)).coerceIn(0f, 1f)
-                },
-                modifier = Modifier.size(13.dp),
-                color = BlueMedium,
-                trackColor = TextFaint,
-                strokeWidth = 2.dp,
-            )
-        } else {
-            Icon(
-                Icons.Outlined.Schedule,
-                contentDescription = null,
-                tint = BlueMedium,
-                modifier = Modifier.size(13.dp),
-            )
-        }
-        if (copied) {
-            Text(stringResource(id = R.string.copied), style = MaterialTheme.typography.labelMedium, color = OffWhite)
-        } else {
-            if (chip.site.isNotEmpty()) {
-                Text(chip.site, style = MaterialTheme.typography.labelMedium, color = TextMuted, maxLines = 1)
-            }
-            Text(
-                chip.text,
-                style = MaterialTheme.typography.labelMedium.merge(
-                    TextStyle(fontFamily = FontFamily.Monospace, textDirection = TextDirection.Ltr),
-                ),
-                color = OffWhite,
-                maxLines = 1,
-            )
-        }
-    }
+        },
+    )
 }
-
-/**
- * The code as clipboard content marked sensitive: android 13 and later show
- * no preview of it, and keyboards that offer the clipboard leave it out. The
- * extra is a plain string, which keyboards on earlier versions read too.
- */
-@SuppressLint("InlinedApi")
-private fun sensitiveCodeClip(label: String, code: String): ClipData =
-    ClipData.newPlainText(label, code).apply {
-        description.extras = PersistableBundle().apply {
-            putBoolean(ClipDescription.EXTRA_IS_SENSITIVE, true)
-        }
-    }
 
 /** No category yet: what one is, and the way to make the first. */
 @Composable
@@ -1017,7 +970,7 @@ internal fun leftToRight(text: String): String =
 
 /** An address as a row's first line: left to right in every language. */
 @Composable
-private fun BurnerAddressText(address: String) {
+internal fun BurnerAddressText(address: String) {
     Text(
         address,
         style = MaterialTheme.typography.bodyLarge.merge(TextStyle(textDirection = TextDirection.Ltr)),
@@ -1033,11 +986,14 @@ private fun BurnerRow(
     onClick: () -> Unit,
     count: BurnerCount?,
     alignment: Alignment.Vertical = Alignment.CenterVertically,
+    // its screen is open beside the list, in a wide window
+    selected: Boolean = false,
     lines: @Composable () -> Unit,
 ) {
     Row(
         modifier = Modifier
             .fillMaxWidth()
+            .then(if (selected) Modifier.background(Pink.copy(alpha = 0.12f)).semantics { this.selected = true } else Modifier)
             .clickable(role = Role.Button, onClick = onClick)
             .heightIn(min = 56.dp)
             .padding(horizontal = 14.dp, vertical = 12.dp),
@@ -1061,7 +1017,7 @@ private fun BurnerRow(
 }
 
 @Composable
-private fun BurnerCountPill(count: BurnerCount) {
+internal fun BurnerCountPill(count: BurnerCount) {
     val description = pluralStringResource(id = R.plurals.burner_unread, count = count.number, count.number)
     Text(
         burnerCountText(count, LocalConfiguration.current.locales[0]),
@@ -1080,7 +1036,7 @@ private fun BurnerCountPill(count: BurnerCount) {
 
 /** The time now, told again every [everyMillis] while [runs]. */
 @Composable
-private fun rememberClock(everyMillis: Long, runs: Boolean): State<Long> =
+internal fun rememberClock(everyMillis: Long, runs: Boolean): State<Long> =
     produceState(initialValue = System.currentTimeMillis(), everyMillis, runs) {
         value = System.currentTimeMillis()
         while (runs) {

@@ -260,9 +260,7 @@ internal fun burnerMailOff(book: BurnerBook, status: BurnerLoad<BurnerMailStatus
 
 /** B1, or B2 while the person has no address of their own. */
 internal fun burnerHome(facts: BurnerFacts, book: BurnerBook, settings: BurnerHomeSettings): BurnerHome {
-    // whose each address is comes from the people: without them nothing is
-    // known to be the person's, and nothing is asked of them
-    val notMine = book.unavailable[BurnerBookPart.ADDRESSES] ?: book.unavailable[BurnerBookPart.PEOPLE]
+    val notMine = burnerNotMine(book)
     val own = book.addresses.filter { it.mine && it.kind == BurnerAddressKind.ID }
     val first = notMine == null && own.isEmpty()
     val (burned, live) = book.categories.partition { it.state == BurnerCategoryState.BURNED }
@@ -296,6 +294,14 @@ internal fun burnerHome(facts: BurnerFacts, book: BurnerBook, settings: BurnerHo
         },
     )
 }
+
+/**
+ * Why none of the book's addresses is known to be the person's, null where
+ * they are: whose each address is comes from the people, and without them
+ * nothing is asked of the person.
+ */
+internal fun burnerNotMine(book: BurnerBook): BurnerFailure? =
+    book.unavailable[BurnerBookPart.ADDRESSES] ?: book.unavailable[BurnerBookPart.PEOPLE]
 
 /**
  * The person's inboxes: all of them together, their main one, the others,
@@ -495,7 +501,8 @@ internal fun burnerCount(count: Int, complete: Boolean, settings: BurnerHomeSett
 internal fun burnerCountText(count: BurnerCount, locale: Locale): String =
     NumberFormat.getIntegerInstance(locale).format(count.number) + if (count.more) "+" else ""
 
-private fun burnerAddressCount(
+/** The unread mail of one address, null where the counts are not known. */
+internal fun burnerAddressCount(
     address: String,
     unread: BurnerLoad<BurnerUnread>,
     settings: BurnerHomeSettings,
