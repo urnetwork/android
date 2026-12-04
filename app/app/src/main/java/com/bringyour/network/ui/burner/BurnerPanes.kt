@@ -193,17 +193,20 @@ internal fun RowScope.BurnerStartPanes(
                         viewModel = rememberEntryViewModel(entry),
                         chosen = panes.chosen,
                     )
-                    BurnerPane.LIST -> BurnerMailListScreen(
-                        place = entry.burnerPlace() ?: BurnerMailPlace.AllInboxes,
-                        viewModel = rememberEntryViewModel(entry),
-                        chosen = panes.message,
-                        onBack = if (BurnerPane.HOME in panes.start) {
-                            null
-                        } else {
-                            { navController.popBackStack(Route.BurnerHome, inclusive = false) }
-                        },
-                        open = { route -> navController.openFromBurnerList(route) },
-                    )
+                    BurnerPane.LIST -> {
+                        val place = entry.burnerPlace() ?: BurnerMailPlace.AllInboxes
+                        BurnerMailListScreen(
+                            place = place,
+                            viewModel = rememberEntryViewModel(entry),
+                            chosen = panes.message,
+                            onBack = if (BurnerPane.HOME in panes.start && place !is BurnerMailPlace.Category) {
+                                null
+                            } else {
+                                { navController.closeBurnerList(place) }
+                            },
+                            open = { route -> navController.openFromBurnerList(route) },
+                        )
+                    }
                 }
             }
             VerticalDivider(
@@ -236,6 +239,15 @@ internal fun NavController.openFromBurnerList(route: BurnerRoute) {
             popUpTo<BurnerRoute.Message> { inclusive = true }
         }
         launchSingleTop = true
+    }
+}
+
+/** The list's parent, whether the list is a pane or a destination of its own. */
+internal fun NavController.closeBurnerList(place: BurnerMailPlace) {
+    if (place is BurnerMailPlace.Category) {
+        popBackStack<BurnerRoute.CategoryInbox>(inclusive = true)
+    } else {
+        popBackStack(Route.BurnerHome, inclusive = false)
     }
 }
 

@@ -194,6 +194,31 @@ class BurnerCategoryScreenModelTest {
         assertTrue(fixture.owner.writes.isEmpty())
     }
 
+    @Test
+    fun aPasswordOnlySaveKeepsUntouchedFieldsAfterTheBookChanges() {
+        val fixture = Fixture(place = CategoryPlace.Login(label, site.entryId))
+        fixture.model.openDraftNotes()
+        fixture.owner.secrets.removeFirst().reply(BurnerRead.Ok(CategorySecret("notes when opened")))
+        fixture.posted()
+        assertFalse(fixture.model.ui.canSave)
+
+        val changed = snapshot().let { book ->
+            book.copy(categories = book.categories.map { category ->
+                category.copy(sites = listOf(site.copy(username = "changed on another device")))
+            })
+        }
+        fixture.owner.changed()
+        fixture.posted()
+        fixture.book(changed)
+        assertFalse(fixture.model.ui.canSave)
+        fixture.model.editDraft { it.copy(password = "new password") }
+        fixture.model.save()
+        val patch = fixture.owner.writes.single().change as CategoryChange.Login
+        assertEquals("new password", patch.password)
+        assertNull(patch.username)
+        assertNull(patch.notes)
+    }
+
     private class Fixture(
         place: CategoryPlace = detail,
         initialBook: BurnerBook = snapshot(),
@@ -205,7 +230,7 @@ class BurnerCategoryScreenModelTest {
         val owner: FakeController
             get() = controllers.values.last()
         val model = BurnerCategoryScreenModel<String>(
-            openController = { id, _ -> FakeController(id).also { controllers[id] = it } },
+            openController = { id, changed -> FakeController(id, changed).also { controllers[id] = it } },
             post = { queue.addLast(it) },
             schedule = { delay, run ->
                 val timer = Later(delay, run)
@@ -240,7 +265,7 @@ class BurnerCategoryScreenModelTest {
     private class ReadSecret(val target: CategorySelection, val reply: (BurnerRead<CategorySecret?>) -> Unit)
     private class Write(val change: CategoryChange, val reply: (CategoryWrite) -> Unit)
 
-    private class FakeController(override val owner: String) : BurnerCategoryController {
+    private class FakeController(override val owner: String, val changed: () -> Unit) : BurnerCategoryController {
         val books = ArrayDeque<(BurnerRead<BurnerBook>) -> Unit>()
         val secrets = ArrayDeque<ReadSecret>()
         val writes = ArrayDeque<Write>()

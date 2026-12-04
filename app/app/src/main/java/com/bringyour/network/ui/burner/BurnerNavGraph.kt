@@ -114,13 +114,7 @@ private fun BurnerMailListPlace(navController: NavController, place: BurnerMailP
             place = place,
             viewModel = hiltViewModel(),
             chosen = "",
-            onBack = {
-                if (place is BurnerMailPlace.Category) {
-                    navController.popBackStack<BurnerRoute.CategoryInbox>(inclusive = true)
-                } else {
-                    navController.popBackStack(Route.BurnerHome, inclusive = false)
-                }
-            },
+            onBack = { navController.closeBurnerList(place) },
             open = { route -> navController.openFromBurnerList(route) },
         )
     }

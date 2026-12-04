@@ -32,7 +32,12 @@ internal data class CategoryDraft(
     val username: String = "",
     val password: String = "",
     val notes: String? = null,
+    val originalUsername: String = username,
+    val originalNotes: String? = notes,
 ) {
+    val changedUsername: String? get() = username.takeUnless { it == originalUsername }
+    val changedNotes: String? get() = notes.takeUnless { it == originalNotes }
+
     override fun toString(): String = "CategoryDraft"
 }
 
@@ -91,7 +96,7 @@ internal class BurnerCategoryScreenModel<S : Any>(
     private var answer: SidecarAnswer? = null
     private var created: CategoryCreated? = null
 
-    private val session = BurnerSession(
+    private val session: BurnerSession<S, BurnerCategoryController> = BurnerSession(
         openController = { sidecar: S, turn ->
             openController(sidecar) { turn { bookChanged() } }
         },
@@ -208,7 +213,7 @@ internal class BurnerCategoryScreenModel<S : Any>(
         if (site?.hasNotes == true) {
             readSecret(CategorySelection(site.entryId, CategoryField.NOTES), forDraft = true)
         } else {
-            editDraft { it.copy(notes = "") }
+            editDraft { it.copy(notes = "", originalNotes = "") }
         }
     }
 
@@ -222,9 +227,9 @@ internal class BurnerCategoryScreenModel<S : Any>(
                 entryId = existing?.entryId,
                 address = current.address.takeIf { existing == null },
                 site = current.site.trim().takeIf { existing == null },
-                username = current.username.takeUnless { it == existing?.username || (existing == null && it.isEmpty()) },
+                username = current.changedUsername,
                 password = current.password.takeIf { it.isNotEmpty() },
-                notes = current.notes,
+                notes = current.changedNotes,
             ),
         )
     }
@@ -235,7 +240,9 @@ internal class BurnerCategoryScreenModel<S : Any>(
         refreshBook()
     }
 
-    private fun refreshBook() = bookReads.read()
+    private fun refreshBook() {
+        bookReads.read()
+    }
 
     private fun takeBook(result: BurnerRead<BurnerBook>) {
         if (!session.visible) return
@@ -293,7 +300,8 @@ internal class BurnerCategoryScreenModel<S : Any>(
 
     private fun takeSecret(target: CategorySelection, value: CategorySecret?, forDraft: Boolean) {
         if (forDraft) {
-            draft = draft?.copy(notes = value?.text.orEmpty())
+            val notes = value?.text.orEmpty()
+            draft = draft?.copy(notes = notes, originalNotes = notes)
             clearReveal()
         } else if (target.field == CategoryField.CODE) {
             val now = nowMillis()
@@ -381,8 +389,8 @@ internal class BurnerCategoryScreenModel<S : Any>(
             return canManage(category) && current.address.isNotBlank() && current.address in category.addresses &&
                 validSite(current.site) && current.password.isNotEmpty()
         }
-        val existing = site(login.entryId) ?: return false
-        return current.username != existing.username || current.password.isNotEmpty() || current.notes != null
+        if (site(login.entryId) == null) return false
+        return current.changedUsername != null || current.password.isNotEmpty() || current.changedNotes != null
     }
 
     private fun validSite(site: String): Boolean = site.isNotBlank() && site.none { it == '\r' || it == '\n' || it == '\u0000' }

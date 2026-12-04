@@ -50,6 +50,8 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
@@ -264,11 +266,12 @@ private fun CategorySiteCard(
     copiedMillis: Long,
     open: (BurnerRoute) -> Unit,
 ) {
+    val siteName = burnerLine(burnerSiteName(site).ifEmpty { site.address })
     CategoryCard {
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f)) {
                 Text(
-                    burnerLine(burnerSiteName(site).ifEmpty { site.address }),
+                    siteName,
                     style = MaterialTheme.typography.titleMedium,
                     modifier = Modifier.semantics { heading() },
                 )
@@ -282,7 +285,7 @@ private fun CategorySiteCard(
                     onClick = { open(BurnerRoute.CategoryLogin(category.label, site.entryId)) },
                     enabled = ui.ready && !ui.busy,
                 ) {
-                    Text(stringResource(id = R.string.burner_category_edit_login))
+                    CategoryActionText(stringResource(id = R.string.burner_category_edit_login), site = siteName)
                 }
             }
         }
@@ -313,10 +316,12 @@ private fun CategoryReveal(
 ) {
     val selected = ui.selected == CategorySelection(site.entryId, field)
     val value = ui.secret?.takeIf { selected }
+    val siteName = burnerLine(burnerSiteName(site).ifEmpty { site.address })
+    val label = stringResource(id = labelId)
     Column {
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
             Text(
-                stringResource(id = labelId),
+                label,
                 modifier = Modifier.weight(1f),
                 style = MaterialTheme.typography.labelLarge,
             )
@@ -329,7 +334,7 @@ private fun CategoryReveal(
                 onClick = { model.reveal(site.entryId, field) },
                 enabled = ui.ready && !ui.busy && ui.vaultFailure == null,
             ) {
-                Text(stringResource(id = action))
+                CategoryActionText(stringResource(id = action), field = label, site = siteName)
             }
         }
         when {
@@ -342,6 +347,7 @@ private fun CategoryReveal(
                 copiedMillis,
                 canCopy = { model.mayCopy(value) },
                 monospace = field != CategoryField.NOTES,
+                site = siteName,
             )
             else -> Text(stringResource(id = R.string.burner_category_secret_unavailable), color = TextMuted)
         }
@@ -510,6 +516,7 @@ private fun CategoryCopyRow(
     copiedMillis: Long,
     canCopy: () -> Boolean = { true },
     monospace: Boolean = true,
+    site: String = "",
 ) {
     val copier = rememberBurnerCopier(value, copiedMillis, labelId)
     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
@@ -520,9 +527,19 @@ private fun CategoryCopyRow(
             style = MaterialTheme.typography.bodyMedium,
         )
         TextButton(onClick = { if (canCopy()) copier.copy() }) {
-            Text(stringResource(id = if (copier.copied) R.string.copied else R.string.copy))
+            CategoryActionText(
+                stringResource(id = if (copier.copied) R.string.copied else R.string.copy),
+                field = stringResource(id = labelId),
+                site = site,
+            )
         }
     }
+}
+
+@Composable
+private fun CategoryActionText(action: String, field: String = "", site: String = "") {
+    val spoken = listOf(action, field, site).filter(String::isNotEmpty).joinToString(", ")
+    Text(action, Modifier.clearAndSetSemantics { contentDescription = spoken })
 }
 
 @Composable
