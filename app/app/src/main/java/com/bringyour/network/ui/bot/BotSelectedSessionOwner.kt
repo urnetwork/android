@@ -24,19 +24,15 @@ import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.decodeFromString
 
-internal sealed interface BotSessionChoice {
-    val agent: String
-
-    /** The id returned by the original T1 New action. */
-    data class NewAgent(override val agent: String) : BotSessionChoice
+internal sealed interface BotSessionIntent {
+    data object NewAgent : BotSessionIntent
 
     /** The exact row selected by the person in the original local session. */
-    data class Existing(val pair: BotWorkPair) : BotSessionChoice {
-        override val agent: String get() = pair.agent
-    }
+    data class Existing(val pair: BotWorkPair) : BotSessionIntent
 }
 
-internal class BotSelectedSession internal constructor(
+/** The rows read by the injectable reader carry no original-owner authority. */
+internal class BotSessionCandidate(
     val pair: BotWorkPair,
     val name: String?,
     val model: String?,
@@ -45,19 +41,19 @@ internal class BotSelectedSession internal constructor(
 )
 
 /** The issuing gate compares a request by identity. */
-internal class BotSelectionRequest internal constructor()
+internal class BotSelectionRequest internal constructor(internal val intent: BotSessionIntent)
 
-/** Owns one original session lifetime. Its read and authority callbacks stay fixed for that lifetime. */
-internal class BotSessionSelectionGate(
+/** Resolves explicit requests through one reader and publishes candidate rows. */
+internal class BotSessionSelectionReader(
     private val scope: CoroutineScope,
     private val authorityCurrent: () -> Boolean,
-    private val verifiedForRead: () -> Boolean,
+    private val verifiedOnWorker: () -> Boolean,
     private val agents: suspend () -> String,
     private val io: CoroutineDispatcher,
     private val main: CoroutineDispatcher,
 ) : AutoCloseable {
     private val lock = Any()
-    private val selectedFlow = MutableStateFlow<BotSelectedSession?>(null)
+    private val selectedFlow = MutableStateFlow<BotSessionCandidate?>(null)
     val selected = selectedFlow.asStateFlow()
     private val retiredFlow = MutableStateFlow(false)
     val retired = retiredFlow.asStateFlow()
@@ -77,13 +73,9 @@ internal class BotSessionSelectionGate(
     }
 
     /** Called at explicit selection dispatch. Its completion carries this same request. */
-    fun beginSelection(): BotSelectionRequest? {
-        if (!synchronized(lock) { canSelect() }) return null
-        if (!currentAuthority()) {
-            close()
-            return null
-        }
-        val next = BotSelectionRequest()
+    fun beginSelection(intent: BotSessionIntent): BotSelectionRequest? {
+        if (intent is BotSessionIntent.Existing && !intent.pair.valid()) return null
+        val next = BotSelectionRequest(intent)
         val obsolete = synchronized(lock) {
             if (!canSelect()) return null
             val previous = detachReader()
@@ -92,15 +84,29 @@ internal class BotSessionSelectionGate(
             previous
         }
         obsolete?.cancel()
-        return next
+        if (!currentAuthority()) {
+            close()
+            return null
+        }
+        // Hiding or replacing the selection can detach this dispatch during the authority check.
+        return next.takeIf(::isPending)
     }
 
-    /** Resolves the original action result using this gate's held reader. */
-    fun completeSelection(captured: BotSelectionRequest, choice: BotSessionChoice): Job? {
+    /** The callback of this New command carries its returned agent ID and original request. */
+    fun completeNewSelection(captured: BotSelectionRequest, returnedAgent: String): Job? {
+        if (captured.intent != BotSessionIntent.NewAgent) return null
+        return completeSelection(captured, returnedAgent, expectedPair = null)
+    }
+
+    fun completeExistingSelection(captured: BotSelectionRequest): Job? {
+        val pair = (captured.intent as? BotSessionIntent.Existing)?.pair ?: return null
+        return completeSelection(captured, pair.agent, expectedPair = pair)
+    }
+
+    private fun completeSelection(captured: BotSelectionRequest, agent: String, expectedPair: BotWorkPair?): Job? {
         val reading = scope.launch(main, start = CoroutineStart.LAZY) {
-            val result = withContext(io) { read(captured, choice) }
+            val result = withContext(io) { read(captured, agent, expectedPair) }
             if (!isPending(captured)) return@launch
-            val confirmed = result?.takeIf { verifiedRead() }
             if (!currentAuthority()) {
                 close()
                 return@launch
@@ -108,7 +114,7 @@ internal class BotSessionSelectionGate(
             synchronized(lock) {
                 if (!pending(captured)) return@synchronized
                 detachReader()
-                selectedFlow.value = confirmed
+                selectedFlow.value = result
             }
         }
         val admitted = synchronized(lock) {
@@ -125,19 +131,23 @@ internal class BotSessionSelectionGate(
         return reading
     }
 
-    /** A covering child may still hold this selection under the same verified owner. */
-    fun holds(session: BotSelectedSession): Boolean =
-        stillSelected(session) && verifiedRead() && stillSelected(session)
+    /** A covering child may keep the same published row while the original owner remains current. */
+    fun isCurrent(row: BotSessionCandidate): Boolean =
+        stillSelected(row) && currentAuthority() && stillSelected(row)
 
-    private fun stillSelected(session: BotSelectedSession): Boolean = synchronized(lock) {
-        !retiredFlow.value && selectedFlow.value === session
+    private fun stillSelected(row: BotSessionCandidate): Boolean = synchronized(lock) {
+        !retiredFlow.value && selectedFlow.value === row
     }
 
-    private suspend fun read(captured: BotSelectionRequest, choice: BotSessionChoice): BotSelectedSession? {
-        if (!choice.valid() || !isPending(captured) || !verifiedRead() || !isPending(captured)) return null
+    private suspend fun read(
+        captured: BotSelectionRequest,
+        agent: String,
+        expectedPair: BotWorkPair?,
+    ): BotSessionCandidate? {
+        if (!canonicalAgentId(agent) || !isPending(captured) || !verifiedRead() || !isPending(captured)) return null
         return try {
             val raw = agents()
-            if (!isPending(captured) || !verifiedRead()) null else selectedSessionFromAgents(choice, raw)
+            if (!isPending(captured) || !verifiedRead()) null else selectedSessionFromAgents(agent, expectedPair, raw)
         } catch (cancelled: CancellationException) {
             throw cancelled
         } catch (_: Exception) {
@@ -146,7 +156,7 @@ internal class BotSessionSelectionGate(
     }
 
     private fun currentAuthority(): Boolean = scope.isActive && runCatching(authorityCurrent).getOrDefault(false)
-    private fun verifiedRead(): Boolean = currentAuthority() && runCatching(verifiedForRead).getOrDefault(false)
+    private fun verifiedRead(): Boolean = currentAuthority() && runCatching(verifiedOnWorker).getOrDefault(false)
 
     private fun canSelect(): Boolean = scope.isActive && visible && !retiredFlow.value
 
@@ -177,13 +187,10 @@ internal class BotSessionSelectionGate(
     }
 }
 
-private fun BotSessionChoice.valid(): Boolean = when (this) {
-    is BotSessionChoice.Existing -> pair.valid()
-    is BotSessionChoice.NewAgent -> runCatching {
-        val id = UUID.fromString(agent)
-        id.toString() == agent && (id.mostSignificantBits != 0L || id.leastSignificantBits != 0L)
-    }.getOrDefault(false)
-}
+private fun canonicalAgentId(agent: String): Boolean = runCatching {
+    val id = UUID.fromString(agent)
+    id.toString() == agent && (id.mostSignificantBits != 0L || id.leastSignificantBits != 0L)
+}.getOrDefault(false)
 
 @Serializable
 private data class LocalHarnessAgentRow(
@@ -195,65 +202,89 @@ private data class LocalHarnessAgentRow(
     @SerialName("context_window") val contextWindow: Long? = null,
 )
 
-private fun selectedSessionFromAgents(choice: BotSessionChoice, raw: String): BotSelectedSession? {
+private fun selectedSessionFromAgents(agent: String, expectedPair: BotWorkPair?, raw: String): BotSessionCandidate? {
     val rows = SidecarJson.decodeFromString<List<LocalHarnessAgentRow>>(raw)
-    val row = rows.singleOrNull { it.agent.equals(choice.agent, ignoreCase = true) } ?: return null
+    val row = rows.singleOrNull { it.agent.equals(agent, ignoreCase = true) } ?: return null
     val pair = BotWorkPair(row.agent, row.run ?: return null)
-    if (!pair.valid() || (choice is BotSessionChoice.Existing && choice.pair != pair)) return null
-    return BotSelectedSession(
+    if (!pair.valid() || (expectedPair != null && expectedPair != pair)) return null
+    return BotSessionCandidate(
         pair, row.name, row.model,
         row.contextTokens?.takeIf { it >= 0 },
         row.contextWindow?.takeIf { it > 0 },
     )
 }
 
-/** The future original T1 acquisition issues this holder together in its own lifetime. */
-private class HeldLocalBotHarness(
+/** The future original T1 acquisition will mint this with the handles and lifetime it owns. */
+private class HeldLocalBotHarness private constructor(
     val sidecar: Sidecar,
     val harness: SidecarHarness,
+    val host: SidecarHost,
+    val access: SidecarSdkAccess,
+    val scope: CoroutineScope,
     val current: () -> Boolean,
 )
 
-/** The live binder stays private until T1 can supply the original, already-held local Harness. */
-private suspend fun bindOriginalBotSession(
-    held: HeldLocalBotHarness,
-    host: SidecarHost,
-    access: SidecarSdkAccess,
-    scope: CoroutineScope,
-): BotSessionSelectionGate? = withContext(Dispatchers.IO) {
-    fun original() = scope.isActive && runCatching(held.current).getOrDefault(false) &&
-        access.sidecar.value === held.sidecar && sidecarSurfaceRuns(host.state.value)
+/** The original Harness and admitted reader are bound before a selected capability can exist. */
+private class OriginalBotSessionOwner private constructor(
+    val held: HeldLocalBotHarness,
+    val requests: BotSessionSelectionReader,
+) : AutoCloseable {
+    val selection: Selection? get() = Selection.currentFrom(this)
 
-    if (!original()) return@withContext null
-    val account = access.teamSignIn(held.sidecar) ?: return@withContext null
-    val enrollment = access.memberEnrollment(held.sidecar) ?: return@withContext null
-    val api = account.api() ?: return@withContext null
+    override fun close() = requests.close()
 
-    fun current() = original() && account.current && enrollment.current && original()
-    fun verified() = current() && enrollment.verifiedForRead() && current()
+    class Selection private constructor(val owner: OriginalBotSessionOwner, val row: BotSessionCandidate) {
+        val current: Boolean get() = owner.requests.isCurrent(row)
 
-    if (!verified()) return@withContext null
-    val gate = BotSessionSelectionGate(
-        scope, ::current, ::verified, { held.harness.agents() },
-        io = Dispatchers.IO, main = Dispatchers.Main.immediate,
-    )
-    val notice = runCatching { api.addAccountSignInRequiredListener { gate.close() } }.getOrNull()
-    if (notice == null) {
-        gate.close()
-        return@withContext null
-    }
-    scope.launch(Dispatchers.IO, start = CoroutineStart.UNDISPATCHED) {
-        try {
-            combine(host.state, access.sidecar, access.teamSignInChanges, access.memberEnrollmentChanges, gate.retired) {
-                    _, _, _, _, _ -> Unit
-            }.first { gate.retired.value || !verified() }
-        } finally {
-            gate.close()
-            runCatching { notice.close() }
+        companion object {
+            fun currentFrom(owner: OriginalBotSessionOwner): Selection? {
+                val row = owner.requests.selected.value?.takeIf(owner.requests::isCurrent) ?: return null
+                return Selection(owner, row)
+            }
         }
     }
-    gate.takeIf { !it.retired.value && verified() } ?: run {
-        gate.close()
-        null
+
+    companion object {
+        suspend fun bind(held: HeldLocalBotHarness): OriginalBotSessionOwner? = withContext(Dispatchers.IO) {
+            val scope = held.scope
+            val access = held.access
+            val host = held.host
+            fun original() = scope.isActive && runCatching(held.current).getOrDefault(false) &&
+                access.sidecar.value === held.sidecar && sidecarSurfaceRuns(host.state.value)
+
+            if (!original()) return@withContext null
+            val account = access.teamSignIn(held.sidecar) ?: return@withContext null
+            val enrollment = access.memberEnrollment(held.sidecar) ?: return@withContext null
+            val api = account.api() ?: return@withContext null
+
+            fun current() = original() && account.current && enrollment.current && original()
+            fun verifiedOnWorker() = current() && enrollment.verifiedForRead() && current()
+
+            if (!verifiedOnWorker()) return@withContext null
+            val reader = BotSessionSelectionReader(
+                scope, ::current, ::verifiedOnWorker, { held.harness.agents() },
+                io = Dispatchers.IO, main = Dispatchers.Main.immediate,
+            )
+            val notice = runCatching { api.addAccountSignInRequiredListener { reader.close() } }.getOrNull()
+            if (notice == null) {
+                reader.close()
+                return@withContext null
+            }
+            scope.launch(Dispatchers.IO, start = CoroutineStart.UNDISPATCHED) {
+                try {
+                    combine(host.state, access.sidecar, access.teamSignInChanges, access.memberEnrollmentChanges, reader.retired) {
+                            _, _, _, _, _ -> Unit
+                    }.first { reader.retired.value || !verifiedOnWorker() }
+                } finally {
+                    reader.close()
+                    runCatching { notice.close() }
+                }
+            }
+            if (reader.retired.value || !verifiedOnWorker()) {
+                reader.close()
+                return@withContext null
+            }
+            OriginalBotSessionOwner(held, reader)
+        }
     }
 }
