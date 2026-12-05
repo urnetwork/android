@@ -60,13 +60,17 @@ internal data class BotWorkLabels(
     val unavailable: String,
     val finalStateUnavailable: String,
     val openPlan: String,
-    val progress: (BotWorkProgress) -> String,
+    val visibleProgress: (BotWorkIndicatorText) -> String,
+    val spokenProgress: (BotWorkIndicatorText) -> String,
     val activity: (BotWorkActivity) -> String,
     val needsYou: (Int) -> String,
     val change: (BotWorkChangeCounts) -> String,
     val stepState: (BotWorkStepState) -> String,
     val stepCounts: (BotWorkStep) -> String?,
 )
+
+/** One projection with the optional active batch from its own report. */
+internal data class BotWorkIndicatorText(val progress: BotWorkProgress, val activeBatch: BotWorkStep?)
 
 internal data class BotWorkLayout(
     val tiers: BotWorkTierSettings = BotWorkTierSettings(),
@@ -100,6 +104,7 @@ internal fun BotWorkInline(
     val column = modifier.tabletReadableColumn().fillMaxWidth()
     val semantics = if (state == BotWorkUi.Loading) Modifier.clearAndSetSemantics {
         contentDescription = labels.loading
+        progressBarRangeInfo = ProgressBarRangeInfo.Indeterminate
     } else Modifier
     Column(column.then(semantics)) { BotWorkInlineRows(state, labels, layout) }
 }
@@ -113,23 +118,24 @@ private fun BotWorkInlineRows(state: BotWorkUi, labels: BotWorkLabels, layout: B
         else -> null
     }
     val activity = snapshot?.activity.takeIf { state is BotWorkUi.Current }
-    val progress = snapshot?.progress
+    val progress = snapshot?.progress?.let { reported ->
+        reported.copy(timeLeftSeconds = reported.timeLeftSeconds?.takeIf {
+            reported.ended == null && state is BotWorkUi.Current &&
+                (reported.kind == BotWorkKind.Steps || reported.kind == BotWorkKind.Count) &&
+                !(activity?.displayBusy == BotWorkBusy.Waiting && (activity?.needsYou ?: 0) > 0)
+        })
+    }
+    val indicator = progress?.let { BotWorkIndicatorText(it, snapshot?.activeBatch()) }
     val finalUnavailable = state is BotWorkUi.Closed && !state.finalStateAvailable
     val summary = when {
-        state == BotWorkUi.Failed -> labels.unavailable
-        finalUnavailable && progress?.ended == null -> labels.finalStateUnavailable
-        progress != null -> labels.progress(progress.copy(
-            timeLeftSeconds = progress.timeLeftSeconds?.takeIf {
-                progress.ended == null && state is BotWorkUi.Current &&
-                    (progress.kind == BotWorkKind.Steps || progress.kind == BotWorkKind.Count) &&
-                    !(activity?.displayBusy == BotWorkBusy.Waiting && (activity?.needsYou ?: 0) > 0)
-            },
-        ))
+        indicator != null -> labels.visibleProgress(indicator)
+        finalUnavailable -> labels.finalStateUnavailable
+        state == BotWorkUi.Failed || (state is BotWorkUi.Current && activity == null) -> labels.unavailable
         else -> null
     }
-    val activityText = if (finalUnavailable && progress?.ended != null) labels.finalStateUnavailable else activity?.let(labels.activity)
+    val activityText = if (finalUnavailable && progress != null) labels.finalStateUnavailable else activity?.let(labels.activity)
     val attention = activity?.needsYou?.takeIf { it > 0 }?.let(labels.needsYou)
-    val spokenProgress = summary.takeIf { progress != null }
+    val spokenProgress = indicator?.let(labels.spokenProgress)
     Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(layout.spacing)) {
         if (loading) SkeletonLine(layout.trackHeight) else BotWorkTrack(snapshot, spokenProgress, layout)
         BotWorkLine(summary, layout.summaryLines, loading, describeText = spokenProgress == null)
@@ -182,8 +188,11 @@ private fun BotWorkTrack(snapshot: BotWorkSnapshot?, spoken: String?, layout: Bo
     val steps = snapshot?.work?.takeIf {
         fraction != null && it.hasCompleteSteps() && it.steps.size in 1..layout.tiers.smallPlanSteps
     }?.steps
-    val progressSemantics = if (fraction == null && spoken == null) Modifier else Modifier.semantics {
-        if (fraction != null) progressBarRangeInfo = ProgressBarRangeInfo(fraction, 0f..1f)
+    val progressSemantics = if (fraction == null && !striped && spoken == null) Modifier else Modifier.semantics {
+        when {
+            striped -> progressBarRangeInfo = ProgressBarRangeInfo.Indeterminate
+            fraction != null -> progressBarRangeInfo = ProgressBarRangeInfo(fraction, 0f..1f)
+        }
         if (spoken != null) stateDescription = spoken
     }
     Canvas(Modifier.fillMaxWidth().height(layout.trackHeight)
@@ -208,30 +217,22 @@ private fun BotWorkTrack(snapshot: BotWorkSnapshot?, spoken: String?, layout: Bo
             steps.forEachIndexed { index, step ->
                 val start = (width + gap) * index
                 fill(colors.surfaceVariant, start, width)
-                val stepFraction = step.filledShare()
+                val stepFraction = step.filledShare
                 val failed = if (step.state == BotWorkStepState.Failed) 1f else step.items?.let {
-                    ratio(it.counts?.failed, it.total)
+                    botWorkShare(it.counts?.failed, it.total)
                 } ?: 0f
                 val failedShare = failed.coerceAtMost(stepFraction)
                 fill(colors.primary, start, width * (stepFraction - failedShare))
                 fill(colors.error, start + width * (stepFraction - failedShare), width * failedShare)
             }
         } else if (fraction != null && progress != null) {
-            val failed = ratio(progress.failed, progress.total).coerceAtMost(fraction)
+            val failed = botWorkShare(progress.failed, progress.total).coerceAtMost(fraction)
             fill(colors.surfaceVariant, 0f, size.width)
             fill(colors.primary, 0f, size.width * (fraction - failed))
             fill(colors.error, size.width * (fraction - failed), size.width * failed)
         }
     }
 }
-
-private fun BotWorkStep.filledShare(): Float = when (state) {
-    BotWorkStepState.Done, BotWorkStepState.Failed, BotWorkStepState.Skipped -> 1f
-    else -> if (items != null) ratio(items.counts?.finished, items.total) else ratio(count?.done, count?.total)
-}
-
-private fun ratio(part: Long?, total: Long?): Float =
-    if (part != null && total != null && part >= 0 && total > 0) (part.toDouble() / total).coerceAtMost(1.0).toFloat() else 0f
 
 @Composable
 private fun BotWorkDot(busy: BotWorkBusy, layout: BotWorkLayout) {
@@ -286,7 +287,7 @@ internal fun BotWorkChangeCard(
             card.steps.forEachIndexed { index, step ->
                 if (index > 0) HorizontalDivider(color = colors.outlineVariant)
                 Column(Modifier.fillMaxWidth().padding(vertical = layout.rowPadding), verticalArrangement = Arrangement.spacedBy(layout.spacing)) {
-                    step.title?.let { Text(it, style = MaterialTheme.typography.bodyMedium) }
+                    step.title?.let { Text(it, style = MaterialTheme.typography.bodyMedium, maxLines = 1, overflow = TextOverflow.Ellipsis) }
                     Text(
                         labels.stepState(step.state),
                         style = MaterialTheme.typography.bodySmall,

@@ -26,7 +26,7 @@ class BotWorkPresenterTest {
               "work":{
                 "goal":"Review private items","revision":17,"goal_revision":9,
                 "steps":[{"id":"review","title":"Review repos","state":"doing",
-                  "items":{"known":3,"total":5,"counts":{"done":1,"failed":1,"skipped":0,"blocked":1},
+                  "items":{"known":3,"total":5,"counts":{"done":1,"failed":1,"blocked":1},
                     "problem_items":[{"name":"Private detail left below this surface"}]} }]
               },
               "progress":{"kind":"count","done":1,"failed":1,"skipped":0,"open":3,"total":5,"fraction":0.4},
@@ -47,6 +47,28 @@ class BotWorkPresenterTest {
         assertEquals(BotWorkBusy.Working, current.activity?.displayBusy)
         assertEquals(1, current.activity?.needsYou)
         assertEquals(1, source.subscriptions)
+    }
+
+    @Test
+    fun sparseNativeItemTalliesFillTheActualPartialShareAndKeepAbsentCountsUnknown() {
+        val parsed = decodeBotWorkMessage(
+            """
+            {"agent":"${pair.agent}","run":"${pair.run}","revision":4,"progress_revision":7,
+              "work":{"goal":"Synthetic batch","revision":4,"goal_revision":1,"steps":[
+                {"id":"batch","title":"Synthetic active batch","state":"doing",
+                  "items":{"known":8,"total":10,"counts":{"done":7,"failed":1}}},
+                {"id":"later","title":"Synthetic later batch","state":"todo","items":{"total":10}}
+              ]},"progress":{"kind":"steps","done":0,"failed":0,"skipped":0,"open":2,"total":2,"fraction":0.4}}
+            """.trimIndent(),
+        ) as BotWorkMessage.Snapshot
+        val work = requireNotNull(parsed.value.work)
+        val active = requireNotNull(parsed.value.activeBatch())
+        assertEquals("batch", active.id)
+        assertEquals(8L, active.items?.counts?.finished)
+        assertEquals(0L, active.items?.counts?.skipped)
+        assertEquals(0.8f, active.filledShare, 0.0001f)
+        assertNull(work.steps[1].items?.counts)
+        assertNull(parsed.value.progress?.unit)
     }
 
     @Test
@@ -93,6 +115,50 @@ class BotWorkPresenterTest {
         source.snapshot(withoutActivity)
         drain()
         assertNull(current().activity)
+    }
+
+    @Test
+    fun equalCursorOptionalSampleLossClearsItsOldCountsWithoutAdmittingOlderTimedData() {
+        val source = begin()
+        val old = noWorkWire(4, """{"kind":"none","open":3,"sampled_at":"2026-11-30T12:01:00Z"}""",
+            """{"busy":"working","needs_you":1}""")
+        val absent = noWorkWire(4)
+        val older = noWorkWire(4, """{"kind":"none","open":9,"sampled_at":"2026-11-30T12:00:00Z"}""")
+        source.send(decodeBotWorkMessage(old))
+        drain()
+        assertEquals(3L, current().progress?.open)
+        assertEquals(1, current().activity?.needsYou)
+
+        source.send(decodeBotWorkMessage(absent))
+        source.send(decodeBotWorkMessage(older))
+        drain()
+        assertNull(current().progress)
+        assertNull(current().activity)
+
+        val newer = noWorkWire(4, """{"kind":"none","open":0,"sampled_at":"2026-11-30T12:02:00Z"}""")
+        source.send(decodeBotWorkMessage(newer))
+        source.send(decodeBotWorkMessage(absent))
+        posts.removeLast().invoke()
+        drain()
+        assertNull(current().progress)
+    }
+
+    @Test
+    fun mailboxDeliversNewestPendingSnapshotBeforeTheWireCloseWhileTheDrainIsStalled() {
+        val inbox = BotWorkInbox(pair)
+        inbox.offer(noWorkWire(4, """{"kind":"none","open":3}"""))
+        inbox.offer(noWorkWire(7, """{"kind":"none","open":1}"""))
+        inbox.offer(noWorkWire(6, """{"kind":"none","open":9}"""))
+        inbox.offer(closedWire())
+        inbox.offer(noWorkWire(8, """{"kind":"none","open":9}"""))
+
+        val messages = inbox.drain()
+        assertEquals(2, messages.size)
+        assertEquals(7uL, (messages[0] as BotWorkMessage.Snapshot).value.revision)
+        assertEquals(1L, (messages[0] as BotWorkMessage.Snapshot).value.progress?.open)
+        assertEquals(BotWorkMessage.Closed(pair, false), messages[1])
+        assertTrue(inbox.drain().isEmpty())
+        inbox.close()
     }
 
     @Test
@@ -166,19 +232,19 @@ class BotWorkPresenterTest {
     }
 
     @Test
-    fun aSynchronousCloseReleasesTheSubscriptionWhenItReturns() {
+    fun aSynchronousRefusalReleasesTheSubscriptionWhenItReturns() {
         val immediate = BotWorkPresenter { it() }
         var closes = 0
         val source = object : BotWorkSource {
             override val pair = this@BotWorkPresenterTest.pair
             override fun current(): Boolean = true
             override fun subscribe(deliver: (BotWorkMessage) -> Unit): AutoCloseable {
-                deliver(BotWorkMessage.Closed(pair, finalStateAvailable = false))
+                deliver(BotWorkMessage.Refused)
                 return AutoCloseable { closes++ }
             }
         }
         immediate.bind(source)
-        assertEquals(BotWorkUi.Closed(null, false), immediate.state)
+        assertSame(BotWorkUi.Hidden, immediate.state)
         assertEquals(1, closes)
     }
 
@@ -187,16 +253,51 @@ class BotWorkPresenterTest {
         val source = begin()
         val reported = snapshot()
         source.snapshot(reported)
-        source.send(decodeBotWorkMessage(
-            """{"agent":"${pair.agent}","run":"${pair.run}","closed":true,"final_state_available":false}""",
-        ))
+        source.send(decodeBotWorkMessage(closedWire()))
         drain()
         val closed = presenter.state as BotWorkUi.Closed
         assertFalse(closed.finalStateAvailable)
         assertNull(closed.last?.activity)
         assertNull(closed.last?.progress?.ended)
         assertEquals(reported.progress, closed.last?.progress)
+        assertEquals(0, source.closes)
+        presenter.close()
         assertEquals(1, source.closes)
+    }
+
+    @Test
+    fun closedPrivateViewStillClearsOnSignOutMemberForegroundAndSelectionWithdrawal() {
+        val withdrawals: List<(FakeSource) -> Unit> = listOf(
+            { it.credentialEpoch++ },
+            { it.memberGeneration++ },
+            { it.foreground = false },
+            { it.selectedPair = helper },
+        )
+        for (withdraw in withdrawals) {
+            val source = begin()
+            source.snapshot(snapshot())
+            source.send(decodeBotWorkMessage(closedWire()))
+            drain()
+            assertEquals("Synthetic goal", (presenter.state as BotWorkUi.Closed).last?.work?.goal)
+            assertEquals(0, source.closes)
+
+            withdraw(source)
+            source.signalAuthorityChange()
+            drain()
+            assertSame(BotWorkUi.Hidden, presenter.state)
+            assertEquals(1, source.closes)
+        }
+    }
+
+    @Test
+    fun sidecarAndHarnessAreNeverMixedAcrossOwnerSnapshotsWithTheSamePair() {
+        data class Held(val pair: BotWorkPair, val sidecar: Any, val harness: Any)
+        val first = Held(pair, Any(), Any())
+        val differentHarness = first.copy(harness = Any())
+        val differentSidecar = first.copy(sidecar = Any())
+        assertTrue(botWorkOwnerMatches(first, first, first.sidecar, first.sidecar))
+        assertFalse(botWorkOwnerMatches(first, differentHarness, first.sidecar, first.sidecar))
+        assertFalse(botWorkOwnerMatches(first, first, first.sidecar, differentSidecar.sidecar))
     }
 
     @Test
@@ -264,6 +365,15 @@ class BotWorkPresenterTest {
 
     private fun current(): BotWorkSnapshot = (presenter.state as BotWorkUi.Current).snapshot
 
+    private fun closedWire(): String =
+        """{"agent":"${pair.agent}","run":"${pair.run}","closed":true,"final_state_available":false}"""
+
+    private fun noWorkWire(revision: Int, progress: String? = null, activity: String? = null): String {
+        val numbers = progress?.let { ",\"progress\":$it" }.orEmpty()
+        val busy = activity?.let { ",\"activity\":$it" }.orEmpty()
+        return """{"agent":"${pair.agent}","run":"${pair.run}","revision":$revision,"progress_revision":1,"work":null$numbers$busy}"""
+    }
+
     private fun snapshot(
         revision: ULong = 2uL,
         progressRevision: ULong = 1uL,
@@ -280,11 +390,15 @@ class BotWorkPresenterTest {
 
     private class FakeSource(override val pair: BotWorkPair) : BotWorkSource {
         var authorized = true
+        var credentialEpoch = 1
+        var memberGeneration = 1
+        var foreground = true
+        var selectedPair = pair
         var subscriptions = 0
         var closes = 0
         private var listener: ((BotWorkMessage) -> Unit)? = null
 
-        override fun current(): Boolean = authorized
+        override fun current(): Boolean = authorized && credentialEpoch == 1 && memberGeneration == 1 && foreground && selectedPair == pair
 
         override fun subscribe(deliver: (BotWorkMessage) -> Unit): AutoCloseable {
             subscriptions++
@@ -293,6 +407,9 @@ class BotWorkPresenterTest {
         }
 
         fun snapshot(snapshot: BotWorkSnapshot) = send(BotWorkMessage.Snapshot(snapshot))
+        fun signalAuthorityChange() {
+            if (!current()) send(BotWorkMessage.Refused)
+        }
         fun send(message: BotWorkMessage) = checkNotNull(listener).invoke(message)
     }
 }

@@ -6,6 +6,9 @@ import androidx.compose.runtime.setValue
 import com.bringyour.network.sidecar.SidecarJson
 import java.time.Instant
 import java.util.UUID
+import java.util.concurrent.atomic.AtomicLong
+import kotlinx.coroutines.channels.Channel
+import kotlinx.coroutines.channels.ReceiveChannel
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.JsonObject
@@ -19,6 +22,10 @@ internal data class BotWorkPair(val agent: String, val run: String) {
         } == true
     }
 }
+
+/** The owner and open Sidecar must still be the objects captured together at selection. */
+internal fun botWorkOwnerMatches(owner: Any, selected: Any?, sidecar: Any, openSidecar: Any?): Boolean =
+    owner === selected && sidecar === openSidecar
 
 @Serializable
 internal enum class BotWorkStepState {
@@ -93,11 +100,12 @@ internal data class BotWorkBatch(
 
 @Serializable
 internal data class BotWorkItemStates(
-    val done: Long? = null,
-    val failed: Long? = null,
-    val skipped: Long? = null,
-    val blocked: Long? = null,
+    val done: Long = 0,
+    val failed: Long = 0,
+    val skipped: Long = 0,
+    val blocked: Long = 0,
 ) {
+    // In a supplied native count object a zero tally is omitted. The entire object can also be absent.
     val finished: Long? get() = reportedFinished(done, failed, skipped)
 }
 
@@ -116,7 +124,12 @@ internal data class BotWorkStep(
     val note: String? = null,
     val count: BotWorkBatch? = null,
     val items: BotWorkItems? = null,
-)
+) {
+    val filledShare: Float get() = when (state) {
+        BotWorkStepState.Done, BotWorkStepState.Failed, BotWorkStepState.Skipped -> 1f
+        else -> if (items != null) botWorkShare(items.counts?.finished, items.total) else botWorkShare(count?.done, count?.total)
+    }
+}
 
 @Serializable
 internal data class BotWorkReport(
@@ -142,12 +155,35 @@ internal data class BotWorkSnapshot(
 ) {
     val pair: BotWorkPair get() = BotWorkPair(agent, run)
 
-    fun compareVersion(previous: BotWorkSnapshot): Int {
-        val report = revision.compareTo(previous.revision)
-        if (report != 0) return report
-        val numbers = progressRevision.compareTo(previous.progressRevision)
-        if (numbers != 0) return numbers
-        return compareValues(progress?.sampledAt?.toWorkInstant(), previous.progress?.sampledAt?.toWorkInstant())
+    /** A mixed plan can name one active batch from the same snapshot. */
+    fun activeBatch(): BotWorkStep? {
+        val plan = work?.takeIf { progress?.kind == BotWorkKind.Steps && it.hasCompleteSteps() } ?: return null
+        return plan.steps.singleOrNull { step ->
+            step.state == BotWorkStepState.Doing &&
+                ((step.count?.done != null && (step.count.total ?: 0) > 0) ||
+                    (step.items?.counts != null && (step.items.total ?: 0) > 0))
+        }
+    }
+}
+
+/** An untimed observation can clear an optional sample without resetting the timed high-water mark. */
+private class BotWorkVersions {
+    private var cursor: Pair<ULong, ULong>? = null
+    private var sampledAt: Instant? = null
+
+    fun accept(snapshot: BotWorkSnapshot): Boolean {
+        val previous = cursor
+        val order = if (previous == null) 1 else {
+            val report = snapshot.revision.compareTo(previous.first)
+            if (report != 0) report else snapshot.progressRevision.compareTo(previous.second)
+        }
+        if (order < 0) return false
+        val sample = snapshot.progress?.sampledAt?.toWorkInstant()
+        val previousSample = sampledAt
+        if (order == 0 && sample != null && previousSample != null && sample < previousSample) return false
+        cursor = snapshot.revision to snapshot.progressRevision
+        if (order > 0 || sample != null) sampledAt = sample
+        return true
     }
 }
 
@@ -186,8 +222,58 @@ internal fun decodeBotWorkMessage(raw: String): BotWorkMessage = runCatching {
         return@runCatching BotWorkMessage.Failed
     }
     val progress = snapshot.progress?.takeIf { (work == null) == (it.kind == BotWorkKind.NoGoal) }
+    if (progress?.sampledAt?.let { it.toWorkInstant() == null } == true) return@runCatching BotWorkMessage.Failed
     BotWorkMessage.Snapshot(snapshot.copy(progress = progress))
 }.getOrDefault(BotWorkMessage.Failed)
+
+/** Retains the newest ordinary snapshot and the following terminal envelope independently. */
+internal class BotWorkInbox(private val pair: BotWorkPair) : AutoCloseable {
+    private val wake = Channel<Unit>(Channel.CONFLATED)
+    val ready: ReceiveChannel<Unit> get() = wake
+    private val versions = BotWorkVersions()
+    private var latest: BotWorkMessage.Snapshot? = null
+    private var terminal: BotWorkMessage? = null
+    private var ended = false
+
+    fun offer(raw: String) {
+        val update = decodeBotWorkMessage(raw)
+        synchronized(this) {
+            if (ended) return
+            when (update) {
+                is BotWorkMessage.Snapshot -> {
+                    if (update.value.pair != pair || !versions.accept(update.value)) return
+                    latest = update
+                }
+                is BotWorkMessage.Closed -> {
+                    if (update.pair != pair) return
+                    terminal = update
+                    ended = true
+                }
+                BotWorkMessage.Failed, BotWorkMessage.Refused -> {
+                    terminal = update
+                    ended = true
+                }
+            }
+        }
+        wake.trySend(Unit)
+    }
+
+    fun drain(): List<BotWorkMessage> = synchronized(this) {
+        listOfNotNull(latest, terminal).also {
+            latest = null
+            terminal = null
+        }
+    }
+
+    override fun close() {
+        synchronized(this) {
+            ended = true
+            latest = null
+            terminal = null
+        }
+        wake.cancel()
+    }
+}
 
 private fun String.toWorkInstant(): Instant? = runCatching { Instant.parse(this) }.getOrNull()
 
@@ -196,6 +282,9 @@ private fun reportedFinished(done: Long?, failed: Long?, skipped: Long?): Long? 
     if (Long.MAX_VALUE - done < failed || Long.MAX_VALUE - done - failed < skipped) return null
     return done + failed + skipped
 }
+
+internal fun botWorkShare(part: Long?, total: Long?): Float =
+    if (part != null && total != null && part >= 0 && total > 0) (part.toDouble() / total).coerceAtMost(1.0).toFloat() else 0f
 
 /** A single observation of an exact local pair in its original host and session lifetime. */
 internal interface BotWorkSource {
@@ -219,6 +308,10 @@ internal class BotWorkPresenter(private val post: (() -> Unit) -> Unit) {
 
     private class Observation(val source: BotWorkSource) {
         var subscription: AutoCloseable? = null
+        var workClosed = false
+        val versions = BotWorkVersions()
+        val received = AtomicLong()
+        var lastPublished = 0L
     }
 
     private var observation: Observation? = null
@@ -232,9 +325,12 @@ internal class BotWorkPresenter(private val post: (() -> Unit) -> Unit) {
         observation = next
         state = BotWorkUi.Loading
         val subscription = try {
-            source.subscribe { report -> post { publish(next, report) } }
+            source.subscribe { report ->
+                val order = next.received.incrementAndGet()
+                post { publish(next, report, order) }
+            }
         } catch (_: Exception) {
-            publish(next, BotWorkMessage.Failed)
+            publish(next, BotWorkMessage.Failed, next.received.incrementAndGet())
             return
         }
         if (observation === next) next.subscription = subscription else runCatching { subscription.close() }
@@ -242,24 +338,29 @@ internal class BotWorkPresenter(private val post: (() -> Unit) -> Unit) {
 
     fun close() = release(BotWorkUi.Hidden)
 
-    private fun publish(next: Observation, report: BotWorkMessage) {
+    private fun publish(next: Observation, report: BotWorkMessage, order: Long) {
         if (observation !== next) return
         if (!next.source.stillCurrent()) {
             release(BotWorkUi.Hidden)
             return
         }
+        if (order <= next.lastPublished) return
         val previous = (state as? BotWorkUi.Current)?.snapshot
         when (report) {
             is BotWorkMessage.Snapshot -> {
+                if (next.workClosed) return
                 val snapshot = report.value
-                if (snapshot.pair != next.source.pair || (previous != null && snapshot.compareVersion(previous) < 0)) return
+                if (snapshot.pair != next.source.pair || !next.versions.accept(snapshot)) return
                 val samePlan = previous != null && previous.revision == snapshot.revision &&
                     previous.progressRevision == snapshot.progressRevision
+                next.lastPublished = order
                 state = BotWorkUi.Current(if (samePlan) snapshot.copy(work = previous?.work) else snapshot)
             }
-            is BotWorkMessage.Closed -> if (report.pair == next.source.pair) {
+            is BotWorkMessage.Closed -> if (!next.workClosed && report.pair == next.source.pair) {
                 val last = previous?.copy(activity = null)
-                release(BotWorkUi.Closed(last, report.finalStateAvailable && last?.progress?.ended != null))
+                next.workClosed = true
+                next.lastPublished = order
+                state = BotWorkUi.Closed(last, report.finalStateAvailable && last?.progress?.ended != null)
             }
             BotWorkMessage.Refused -> release(BotWorkUi.Hidden)
             BotWorkMessage.Failed -> release(BotWorkUi.Failed)
