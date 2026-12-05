@@ -550,8 +550,9 @@ class MainApplication : Application(), Configuration.Provider {
     // Coalesce them on the main looper and make the service start idempotent.
     private var vpnServiceUpdatePosted: Boolean = false
     private var vpnServiceUpdateGeneration: Long = 0
-    @Volatile
-    private var systemAlwaysOnVpn: Boolean = false
+    // the system's Always-on VPN as the app acts on it (systemAlwaysOnState)
+    private val systemAlwaysOnVpn: Boolean
+        get() = systemAlwaysOnState.active
     private var alwaysOnConnectRequestedDevice: DeviceLocal? = null
 
     var vpnRequestStartListener: (() -> Unit)? = null
@@ -582,6 +583,15 @@ class MainApplication : Application(), Configuration.Provider {
 
     // a start's prepare is in flight: another start waits for its answer
     private var vpnStartPreparePending = false
+
+    // the user's answer to Android's VPN connection request: after a decline,
+    // the app's own starts do not ask again (vpnPermissionDeclined)
+    private val vpnConsentRequests = VpnConsentRequests()
+
+    // whether the system's Always-on VPN is this app's: Android tells the app
+    // nothing when it is turned off in Settings, so it is asked again, on the
+    // VPN start queue, before the app acts on it (confirmSystemAlwaysOnVpn)
+    private val systemAlwaysOnState = VpnAlwaysOnState(vpnStartQueue)
     // Timing lives on these settings, with the shipped values as defaults;
     // nothing in the recovery or tunnel path reads a timing constant.
     private val tunnelRecoveryPolicy = TunnelRecoveryPolicy(TunnelRecoverySettings())
@@ -1753,6 +1763,8 @@ class MainApplication : Application(), Configuration.Provider {
         processLifecycleObserver = object : DefaultLifecycleObserver {
             override fun onStart(owner: LifecycleOwner) {
                 requestWakeHealthAudit("process-foreground")
+                // back from Settings, where Always-on may have been turned off
+                confirmSystemAlwaysOnVpn()
                 // a return after a long pause is a new app session for the
                 // product events (the queue stamps the session on each event)
                 val backgroundedAt = lastBackgroundedAtMillis
@@ -3538,6 +3550,15 @@ class MainApplication : Application(), Configuration.Provider {
                 }
                 VpnServiceLaunchDecision.REQUEST_VPN_PERMISSION -> {
                     cancelVpnStartRetry(resetFailureCount = false)
+                    // declined, and no connect requested since: the app's own
+                    // start does not ask again (vpnPermissionDeclined)
+                    val connectRequested = device?.let {
+                        connectCommands.connectRequested(com.bringyour.network.ui.connect.SdkConnectDevice(it))
+                    } == true
+                    if (!vpnConsentRequests.ask(connectRequested)) {
+                        Log.i(TAG, "VPN permission declined: not asking again until a connect is requested")
+                        return
+                    }
                     vpnRequestStart = true
                     vpnRequestStartListener?.invoke()
                 }
@@ -3576,6 +3597,36 @@ class MainApplication : Application(), Configuration.Provider {
         } catch (e: Exception) {
             vpnStartPrepareFailed(e)
         }
+    }
+
+    /**
+     * The user declined Android's VPN connection request: MainActivity's
+     * consent launcher answered other than OK. The connect it was asked for
+     * is cleared, as the user's Disconnect, so the connect screen shows
+     * Disconnected with Connect, and the app's own starts do not ask again;
+     * the next connect the user requests does (VpnConsentRequests). Before,
+     * the decline was ignored: the connect stayed requested with no VPN, and
+     * vpnRequestStart stayed set, so the screen's next start asked again
+     * (device checks vpn-consent).
+     */
+    fun vpnPermissionDeclined() {
+        if (android.os.Looper.myLooper() != mainLooper) {
+            mainHandler.post { vpnPermissionDeclined() }
+            return
+        }
+        vpnConsentRequests.declined()
+        vpnRequestStart = false
+        cancelVpnStartRetry()
+        val current = device ?: return
+        val connectDevice = com.bringyour.network.ui.connect.SdkConnectDevice(current)
+        if (connectCommands.connectRequested(connectDevice)) {
+            // a held connection is not reconnected either
+            clearBalanceRecovery()
+            Log.i(TAG, "Disconnecting after the VPN connection request was declined")
+            // on the connect command queue, after the commands made before it
+            connectCommands.runOnDevice(connectDevice, connect = false)
+        }
+        updateVpnService()
     }
 
     private fun vpnStartPrepareFailed(e: Throwable) {
@@ -3769,7 +3820,7 @@ class MainApplication : Application(), Configuration.Provider {
         cancelVpnStartRetry()
         service = WeakReference(startedService)
         serviceActive = true
-        systemAlwaysOnVpn = systemAlwaysOnVpn || systemAlwaysOn
+        systemAlwaysOnState.started(systemAlwaysOn)
         vpnStartPending = false
         vpnRequestStart = false
         ensureAlwaysOnConnected()
@@ -3784,7 +3835,7 @@ class MainApplication : Application(), Configuration.Provider {
         cancelVpnStartRetry()
         service = WeakReference(startedService)
         serviceActive = true
-        systemAlwaysOnVpn = true
+        systemAlwaysOnState.started(systemAlwaysOn = true)
         vpnStartPending = false
         vpnRequestStart = false
         directBootState.markCredentialRestorePending()
@@ -3804,7 +3855,15 @@ class MainApplication : Application(), Configuration.Provider {
             return
         }
         if (systemAlwaysOnVpn) {
-            Log.i(TAG, "Ignoring VPN disconnect from $source while system Always-on is active")
+            // Always-on may have been turned off in Settings since the service
+            // started: asked of Android first (confirmSystemAlwaysOnVpn)
+            confirmSystemAlwaysOnVpn { alwaysOn ->
+                if (alwaysOn) {
+                    Log.i(TAG, "Ignoring VPN disconnect from $source while system Always-on is active")
+                } else {
+                    disconnectVpnConnection(source)
+                }
+            }
             return
         }
         val current = device ?: return
@@ -4391,16 +4450,51 @@ class MainApplication : Application(), Configuration.Provider {
         }
         if (alwaysOnConnectRequestedDevice === current) return
         alwaysOnConnectRequestedDevice = current
-        // on the connect command queue, to the saved location (read there),
-        // else the best available provider; a failure is logged there, and
-        // the retry below asks again while the device is not connected
-        connectCommands.runOnDevice(com.bringyour.network.ui.connect.SdkConnectDevice(current), connect = true)
-        Handler(mainLooper).postDelayed({
-            if (systemAlwaysOnVpn && device === current && !current.connectEnabled) {
-                alwaysOnConnectRequestedDevice = null
-                ensureAlwaysOnConnected()
+        // Always-on may have been turned off in Settings since the service
+        // started, and a Disconnect then is the user's own: asked of Android
+        // first, off the main thread; only while Always-on is still this
+        // app's does the app connect again as its reconnect
+        confirmSystemAlwaysOnVpn { alwaysOn ->
+            if (!alwaysOn || device !== current || current.connectEnabled) {
+                if (alwaysOnConnectRequestedDevice === current) alwaysOnConnectRequestedDevice = null
+                return@confirmSystemAlwaysOnVpn
             }
-        }, vpnTunnelTimingSettings.alwaysOnConnectRetryMillis)
+            // on the connect command queue, to the saved location (read
+            // there), else the best available provider; a failure is logged
+            // there, and the retry below asks again while the device is not
+            // connected
+            connectCommands.runOnDevice(com.bringyour.network.ui.connect.SdkConnectDevice(current), connect = true)
+            Handler(mainLooper).postDelayed({
+                if (systemAlwaysOnVpn && device === current && !current.connectEnabled) {
+                    alwaysOnConnectRequestedDevice = null
+                    ensureAlwaysOnConnected()
+                }
+            }, vpnTunnelTimingSettings.alwaysOnConnectRetryMillis)
+        }
+    }
+
+    /**
+     * Asks Android whether the system's Always-on VPN is still this app's,
+     * off the main thread on the VPN start queue (VpnAlwaysOnState), and
+     * gives [then] the answer on the main thread. Android tells the app
+     * nothing when Always-on is turned off in Settings, and the service keeps
+     * running: the flag stayed set until the service stopped, so a Disconnect
+     * connected again as Always-on's reconnect (device checks always-on).
+     * Found off, it is cleared here, the connection is the app's own again,
+     * and the service follows: no guard, and the notification's Disconnect.
+     */
+    private fun confirmSystemAlwaysOnVpn(then: (Boolean) -> Unit = {}) {
+        val wasOn = systemAlwaysOnVpn
+        val running = service?.get()
+        systemAlwaysOnState.confirm(askAndroid = { running?.systemAlwaysOnNow() }) { alwaysOn ->
+            if (wasOn && !alwaysOn) {
+                Log.i(TAG, "system Always-on was turned off: the connection is the app's own again")
+                alwaysOnConnectRequestedDevice = null
+                service?.get()?.requestTunnelReconcile("always-on-off")
+                updateVpnService()
+            }
+            then(alwaysOn)
+        }
     }
 
     fun restoredVpnServiceRequired(): Boolean {
@@ -4511,7 +4605,7 @@ class MainApplication : Application(), Configuration.Provider {
         service = null
         cancelVpnStartAdoptionWatchdog()
         serviceActive = false
-        systemAlwaysOnVpn = false
+        systemAlwaysOnState.stopped()
         alwaysOnConnectRequestedDevice = null
         vpnStartPending = false
         vpnRequestStart = restartRequired

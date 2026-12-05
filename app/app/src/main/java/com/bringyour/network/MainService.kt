@@ -981,6 +981,15 @@ import kotlin.math.roundToInt
         return true
     }
 
+    /**
+     * Whether Android has this app as its Always-on VPN now: VpnService.isAlwaysOn,
+     * a binder call, which MainApplication asks on the VPN start queue
+     * (VpnAlwaysOnState). Null below API 29, where Android does not say, and
+     * when the call fails. Any thread.
+     */
+    fun systemAlwaysOnNow(): Boolean? =
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) runCatching { isAlwaysOn }.getOrNull() else null
+
     /** Keep the OS-owned VPN alive while MainApplication replaces/logs out its device. */
     fun retainAlwaysOnWithoutDevice(): Boolean {
         if (android.os.Looper.myLooper() != mainLooper) {
