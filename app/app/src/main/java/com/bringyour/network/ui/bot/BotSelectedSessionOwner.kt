@@ -74,8 +74,8 @@ internal class BotSessionSelectionReader(
 
     /** Called at explicit selection dispatch. Its completion carries this same request. */
     fun beginSelection(intent: BotSessionIntent): BotSelectionRequest? {
-        if (intent is BotSessionIntent.Existing && !intent.pair.valid()) return null
-        val next = BotSelectionRequest(intent)
+        val valid = intent !is BotSessionIntent.Existing || intent.pair.valid()
+        val next = if (valid) BotSelectionRequest(intent) else null
         val obsolete = synchronized(lock) {
             if (!canSelect()) return null
             val previous = detachReader()
@@ -84,6 +84,7 @@ internal class BotSessionSelectionReader(
             previous
         }
         obsolete?.cancel()
+        if (next == null) return null
         if (!currentAuthority()) {
             close()
             return null

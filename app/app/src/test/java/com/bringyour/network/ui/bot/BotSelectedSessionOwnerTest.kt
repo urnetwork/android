@@ -85,6 +85,32 @@ class BotSelectedSessionOwnerTest {
     }
 
     @Test
+    fun anInvalidExistingChoiceClearsThePreviousSelectionAndDiscardsAHeldReply() = Fixture("[$idle]").use { f ->
+        val invalid = BotSessionIntent.Existing(BotWorkPair(agent, "invalid run"))
+        val published = checkNotNull(f.selectNew(agent))
+        assertNull(f.gate.beginSelection(invalid))
+        assertNull(f.gate.selected.value)
+        assertFalse(f.gate.isCurrent(published))
+        assertEquals(1, f.reads)
+
+        val earlier = checkNotNull(f.gate.beginSelection(BotSessionIntent.Existing(exact)))
+        val heldReply = checkNotNull(f.gate.completeExistingSelection(earlier))
+        f.main.runNext()
+        f.worker.runNext()
+        assertTrue(f.main.hasPending)
+        assertEquals(2, f.reads)
+
+        assertNull(f.gate.beginSelection(invalid))
+        f.drain()
+        assertTrue(heldReply.isCancelled)
+        assertNull(f.gate.selected.value)
+        assertNull(f.gate.completeExistingSelection(earlier))
+        assertEquals(2, f.reads)
+        assertEquals(exact, f.selectExisting(exact)?.pair)
+        assertEquals(3, f.reads)
+    }
+
+    @Test
     fun malformedMissingAndAmbiguousRowsDoNotSelectAnything() {
         val badDuplicate = """{"agent":"$agent","run":"not an id"}"""
         val otherRunForSameAgent = """{"agent":"$agent","run":"$otherRun"}"""
