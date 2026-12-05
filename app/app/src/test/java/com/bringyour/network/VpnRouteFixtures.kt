@@ -7,52 +7,20 @@ import java.net.InetAddress
 /**
  * The sdk's four route lists (tunnel_local_routes.go) as the VPN builder
  * receives them, and a route-arithmetic oracle, for the JVM tests: the gomobile
- * library does not load on the JVM. VpnRoutesTest keeps these in step with
- * the sdk, in the sdk's order: the excluded lists against the sibling sdk's
- * source, the capture lists as the exact complement of the excluded lists in
- * address order. The sdk's cross-platform contract test reads these four lists
- * too, so they stay `val <name> = listOf(...)` of string literals.
+ * library does not load on the JVM. The lists are the app's compiled copy of
+ * the sdk's lists (VpnLocalRoutes), which the Always-on guard installs and
+ * which VpnRoutesTest holds to the sibling sdk in the sdk's order, so the tests
+ * feed the capturing modes exactly what the sdk's getters return.
  */
 internal object VpnRouteFixtures {
 
-    val excludedRoutesIpv4 = listOf(
-        "10.0.0.0/8",
-        "172.16.0.0/12",
-        "192.168.0.0/16",
-        "100.64.0.0/10",
-        "169.254.0.0/16",
-        "224.0.0.0/4",
-        "255.255.255.255/32",
-    )
+    val excludedRoutesIpv4: List<String> = VpnLocalRoutes.excludedRoutesIpv4
 
-    val excludedRoutesIpv6 = listOf(
-        "fe80::/10",
-        "fc00::/7",
-        "ff00::/8",
-    )
+    val excludedRoutesIpv6: List<String> = VpnLocalRoutes.excludedRoutesIpv6
 
-    val captureRoutesIpv4 = listOf(
-        "0.0.0.0/5", "8.0.0.0/7", "11.0.0.0/8", "12.0.0.0/6", "16.0.0.0/4", "32.0.0.0/3",
-        "64.0.0.0/3", "96.0.0.0/6", "100.0.0.0/10", "100.128.0.0/9", "101.0.0.0/8",
-        "102.0.0.0/7", "104.0.0.0/5", "112.0.0.0/4", "128.0.0.0/3", "160.0.0.0/5",
-        "168.0.0.0/8", "169.0.0.0/9", "169.128.0.0/10", "169.192.0.0/11", "169.224.0.0/12",
-        "169.240.0.0/13", "169.248.0.0/14", "169.252.0.0/15", "169.255.0.0/16", "170.0.0.0/7",
-        "172.0.0.0/12", "172.32.0.0/11", "172.64.0.0/10", "172.128.0.0/9", "173.0.0.0/8",
-        "174.0.0.0/7", "176.0.0.0/4", "192.0.0.0/9", "192.128.0.0/11", "192.160.0.0/13",
-        "192.169.0.0/16", "192.170.0.0/15", "192.172.0.0/14", "192.176.0.0/12", "192.192.0.0/10",
-        "193.0.0.0/8", "194.0.0.0/7", "196.0.0.0/6", "200.0.0.0/5", "208.0.0.0/4",
-        "240.0.0.0/5", "248.0.0.0/6", "252.0.0.0/7", "254.0.0.0/8", "255.0.0.0/9",
-        "255.128.0.0/10", "255.192.0.0/11", "255.224.0.0/12", "255.240.0.0/13", "255.248.0.0/14",
-        "255.252.0.0/15", "255.254.0.0/16", "255.255.0.0/17", "255.255.128.0/18",
-        "255.255.192.0/19", "255.255.224.0/20", "255.255.240.0/21", "255.255.248.0/22",
-        "255.255.252.0/23", "255.255.254.0/24", "255.255.255.0/25", "255.255.255.128/26",
-        "255.255.255.192/27", "255.255.255.224/28", "255.255.255.240/29",
-        "255.255.255.248/30", "255.255.255.252/31", "255.255.255.254/32",
-    )
+    val captureRoutesIpv4: List<String> = VpnLocalRoutes.captureRoutesIpv4
 
-    val captureRoutesIpv6 = listOf(
-        "::/1", "8000::/2", "c000::/3", "e000::/4", "f000::/5", "f800::/6", "fe00::/9", "fec0::/10",
-    )
+    val captureRoutesIpv6: List<String> = VpnLocalRoutes.captureRoutesIpv6
 
     /** Whether `address` (a numeric literal of either family) is inside `route`. */
     fun contains(route: VpnRoute, address: String): Boolean {

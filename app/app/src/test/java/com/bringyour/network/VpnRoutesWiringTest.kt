@@ -13,17 +13,21 @@ import org.junit.Test
  * configureVpnTunnel the sdk's route lists (Sdk.getTunnelExcludedRoutesIpv4,
  * Sdk.getTunnelCaptureRoutesIpv4 and Sdk.getTunnelCaptureRoutesIpv6, from the
  * sdk's one list of local destinations, tunnel_local_routes.go) and the
- * device's API level, establishAlwaysOnGuard runs configureVpnAlwaysOnGuard,
- * and the adapter forwards each call to the real builder unchanged. So what
- * VpnTunnelBuilderTest runs is what the service installs. Before the sdk's
- * list the service carried its own route table, which excluded only the three
- * private IPv4 networks and sent link-local, multicast and broadcast into the
- * tunnel.
+ * device's API level; establishAlwaysOnGuard runs configureVpnAlwaysOnGuard
+ * with the compiled copy of those lists (VpnLocalRoutes), since the guard runs
+ * where the sdk may not load; and the adapter forwards each call to the real
+ * builder unchanged. So what VpnTunnelBuilderTest runs is what the service
+ * installs. Before the sdk's list the service carried its own route table,
+ * which excluded only the three private IPv4 networks and sent link-local,
+ * multicast and broadcast into the tunnel.
  */
 class VpnRoutesWiringTest {
     companion object {
         private const val MAIN_SERVICE = "src/main/java/com/bringyour/network/MainService.kt"
         private const val TUNNEL_BUILDER = "src/main/java/com/bringyour/network/VpnTunnelBuilder.kt"
+        private const val LOCAL_ROUTES = "src/main/java/com/bringyour/network/VpnLocalRoutes.kt"
+        private const val VPN_ROUTES = "src/main/java/com/bringyour/network/VpnRoutes.kt"
+        private const val MAIN_SOURCES = "src/main/java"
 
         // gradle runs unit tests with the module directory as the working
         // directory; the other candidates cover runners that start higher up
@@ -35,13 +39,23 @@ class VpnRoutesWiringTest {
             return file!!
         }
 
-        /** The source without comments, each whitespace run one space. */
-        private fun normalized(path: String): String =
-            moduleFile(path).readText()
-                .replace(Regex("""/\*.*?\*/""", RegexOption.DOT_MATCHES_ALL), " ")
+        private fun moduleDirectory(path: String): File {
+            val directory = listOf("", "app/", "app/app/")
+                .map { File(it + path) }
+                .firstOrNull { it.isDirectory }
+            assertNotNull("$path not found", directory)
+            return directory!!
+        }
+
+        /** Source text without comments, each whitespace run one space. */
+        private fun normalizedText(text: String): String =
+            text.replace(Regex("""/\*.*?\*/""", RegexOption.DOT_MATCHES_ALL), " ")
                 .lines()
                 .joinToString(" ") { line -> line.replace(Regex("""(^|\s)//.*$"""), "") }
                 .replace(Regex("""\s+"""), " ")
+
+        /** The module file at `path`, normalized. */
+        private fun normalized(path: String): String = normalizedText(moduleFile(path).readText())
 
         /** The brace-matched block that opens at `open`, braces in strings ignored. */
         private fun block(source: String, open: Int): String {
@@ -108,20 +122,30 @@ class VpnRoutesWiringTest {
         }
     }
 
-    /** The guard builds through configureVpnAlwaysOnGuard and reads nothing from the sdk. */
+    /**
+     * The guard builds through configureVpnAlwaysOnGuard with the compiled
+     * copy of the sdk's lists, and nothing on its path touches the sdk: it
+     * also runs before first unlock, where no sdk object may be loaded.
+     */
     @Test
-    fun theAlwaysOnGuardConfiguresTheBuilderThroughTheSeam() {
+    fun theAlwaysOnGuardConfiguresTheBuilderThroughTheSeamWithoutTheSdk() {
         val guard = body(normalized(MAIN_SERVICE), "private fun establishAlwaysOnGuard(")
         assertTrue(
             guard.contains(
                 "configureVpnAlwaysOnGuard( builder = VpnServiceTunnelBuilder(builder), " +
-                    "apiLevel = Build.VERSION.SDK_INT, packageName = packageName, )"
+                    "apiLevel = Build.VERSION.SDK_INT, packageName = packageName, " +
+                    "routes = VpnLocalRoutes.routeLists, )"
             )
         )
         assertTrue(guard.indexOf("configureVpnAlwaysOnGuard(") < guard.indexOf("builder.establish()"))
         assertFalse(guard.contains("Sdk."))
-        val configureGuard = body(normalized(TUNNEL_BUILDER), "internal fun configureVpnAlwaysOnGuard(")
-        assertFalse(configureGuard.contains("Sdk."))
+        // the guard's path: its configuration, the route parser and the
+        // compiled copy, none of which reads the sdk
+        for (path in listOf(TUNNEL_BUILDER, VPN_ROUTES, LOCAL_ROUTES)) {
+            val source = normalized(path)
+            assertFalse("$path reads the sdk", source.contains("Sdk."))
+            assertFalse("$path imports the sdk", source.contains("import com.bringyour.sdk"))
+        }
     }
 
     /** Each adapter method forwards its own call to the real builder, unchanged. */
@@ -156,22 +180,29 @@ class VpnRoutesWiringTest {
     }
 
     /**
-     * No literal route table is left: in the builder configuration every route
-     * is the sdk's, the API 33+ default route, or the guard's two default
-     * routes; MainService and VpnRoutes.kt install none.
+     * The routes come only from the sdk's lists: the capturing modes and the
+     * guard install them through one per-API route function, whose only
+     * literal is the API 33+ default route; MainService and VpnRoutes.kt
+     * install none; and the only route literals in the app are the compiled
+     * copy of the sdk's lists (VpnLocalRoutes.kt), which VpnRoutesTest holds
+     * to the sdk.
      */
     @Test
-    fun noRouteTableIsLeftOutsideTheSdk() {
+    fun theRoutesComeOnlyFromTheSdksLists() {
         val tunnelBuilder = normalized(TUNNEL_BUILDER)
         val configureTunnel = body(tunnelBuilder, "internal fun configureVpnTunnel(")
+        val configureGuard = body(tunnelBuilder, "internal fun configureVpnAlwaysOnGuard(")
+        for ((name, configure) in listOf("configureVpnTunnel" to configureTunnel, "configureVpnAlwaysOnGuard" to configureGuard)) {
+            assertEquals(name, listOf("builder, apiLevel, routes"), calls(configure, "addVpnRoutes"))
+            assertFalse(name, configure.contains("builder.addRoute("))
+            assertFalse(name, configure.contains("builder.excludeRoute("))
+        }
+        val addRoutes = body(tunnelBuilder, "private fun addVpnRoutes(")
         assertEquals(
             listOf("\"0.0.0.0\", 0", "route.inetAddress(), route.prefixLength", "route.inetAddress(), route.prefixLength"),
-            calls(configureTunnel, "builder.addRoute"),
+            calls(addRoutes, "builder.addRoute"),
         )
-        assertEquals(listOf("route.inetAddress(), route.prefixLength"), calls(configureTunnel, "builder.excludeRoute"))
-        val configureGuard = body(tunnelBuilder, "internal fun configureVpnAlwaysOnGuard(")
-        assertEquals(listOf("\"0.0.0.0\", 0", "\"::\", 0"), calls(configureGuard, "builder.addRoute"))
-        assertFalse(configureGuard.contains("excludeRoute"))
+        assertEquals(listOf("route.inetAddress(), route.prefixLength"), calls(addRoutes, "builder.excludeRoute"))
         assertFalse(tunnelBuilder.contains("InetAddress.getByName("))
         assertFalse(tunnelBuilder.contains("vpnSubmitIpv6Routes"))
         val mainService = normalized(MAIN_SERVICE)
@@ -181,8 +212,15 @@ class VpnRoutesWiringTest {
         )
         assertFalse(outsideAdapter.contains(".addRoute("))
         assertFalse(outsideAdapter.contains(".excludeRoute("))
-        val vpnRoutes = normalized("src/main/java/com/bringyour/network/VpnRoutes.kt")
-        assertFalse(Regex(""""\d{1,3}(\.\d{1,3}){3}"""").containsMatchIn(vpnRoutes))
+        val routeLiteral = Regex(""""(\d{1,3}(\.\d{1,3}){3}|[0-9a-fA-F]*:[0-9a-fA-F:]*)/\d{1,3}"""")
+        val sources = moduleDirectory(MAIN_SOURCES).walkTopDown()
+            .filter { it.isFile && (it.name.endsWith(".kt") || it.name.endsWith(".java")) }
+            .toList()
+        assertTrue("no main sources", sources.isNotEmpty())
+        val withRouteLiterals = sources
+            .filter { routeLiteral.containsMatchIn(normalizedText(it.readText())) }
+            .map { it.name }
+        assertEquals(listOf("VpnLocalRoutes.kt"), withRouteLiterals)
     }
 
     /** Escape modes add no route and no DNS: both live only in the capturing branch. */
@@ -191,7 +229,7 @@ class VpnRoutesWiringTest {
         val configureTunnel = body(normalized(TUNNEL_BUILDER), "internal fun configureVpnTunnel(")
         val capturing = body(configureTunnel, "if (!isEscape)")
         val outside = configureTunnel.replace(capturing, "")
-        for (call in listOf("builder.addRoute(", "builder.excludeRoute(", "builder.addDnsServer(")) {
+        for (call in listOf("addVpnRoutes(", "builder.addDnsServer(")) {
             assertFalse("`$call` outside the capturing branch", outside.contains(call))
             assertTrue("`$call` missing from the capturing branch", capturing.contains(call))
         }

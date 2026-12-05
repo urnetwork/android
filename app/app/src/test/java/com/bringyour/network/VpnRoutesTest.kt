@@ -15,9 +15,10 @@ import org.junit.Test
 
 /**
  * The sdk's route lists as Android receives them: VpnRoutes.kt parses the
- * sdk's "address/length" prefixes strictly, and the JVM fixtures
- * (VpnRouteFixtures) are the sdk's lists, in the sdk's order. What the builder
- * does with them in every mode is VpnTunnelBuilderTest.
+ * sdk's "address/length" prefixes strictly, and the app's compiled copy of
+ * the lists (VpnLocalRoutes, also the JVM fixtures) is the sdk's lists, in the
+ * sdk's order. What the builder does with them in every mode is
+ * VpnTunnelBuilderTest.
  */
 class VpnRoutesTest {
 
@@ -102,14 +103,15 @@ class VpnRoutesTest {
     }
 
     /**
-     * The fixtures are the sdk's four lists, in the sdk's order, read from the
-     * sibling sdk checkout (or URNETWORK_SDK_SOURCE): the excluded lists as the
-     * sdk spells them, the capture lists as the complement of the sdk's
-     * excluded lists in address order, as the sdk computes them. Skipped
-     * without an sdk checkout.
+     * The compiled copy of the sdk's lists (VpnLocalRoutes, which the Always-on
+     * guard installs and the JVM tests feed every mode) is the sdk's four
+     * lists, in the sdk's order, read from the sibling sdk checkout (or
+     * URNETWORK_SDK_SOURCE): the excluded lists as the sdk spells them, the
+     * capture lists as the complement of the sdk's excluded lists in address
+     * order, as the sdk computes them. Skipped without an sdk checkout.
      */
     @Test
-    fun theFixturesAreTheSdksLists() {
+    fun theCompiledCopyIsTheSdksLists() {
         val source = VpnRouteFixtures.sdkRoutesSource()
         assumeTrue("no sdk tunnel_local_routes.go beside this repository (set URNETWORK_SDK_SOURCE)", source != null)
         val text = source!!.readText()
@@ -124,15 +126,28 @@ class VpnRoutesTest {
         }
         val sdkExcludedIpv4 = sdkList("tunnelExcludedRoutesIpv4")
         val sdkExcludedIpv6 = sdkList("tunnelExcludedRoutesIpv6")
-        assertEquals(sdkExcludedIpv4, VpnRouteFixtures.excludedRoutesIpv4)
-        assertEquals(sdkExcludedIpv6, VpnRouteFixtures.excludedRoutesIpv6)
+        assertEquals(sdkExcludedIpv4, VpnLocalRoutes.excludedRoutesIpv4)
+        assertEquals(sdkExcludedIpv6, VpnLocalRoutes.excludedRoutesIpv6)
         assertEquals(
             VpnRouteFixtures.complement(VpnRoute("0.0.0.0", 0), vpnRoutes(sdkExcludedIpv4)),
-            vpnRoutes(VpnRouteFixtures.captureRoutesIpv4).map { VpnRouteFixtures.canonical(it) },
+            vpnRoutes(VpnLocalRoutes.captureRoutesIpv4).map { VpnRouteFixtures.canonical(it) },
         )
         assertEquals(
             VpnRouteFixtures.complement(VpnRoute("::", 0), vpnRoutes(sdkExcludedIpv6)),
-            vpnRoutes(VpnRouteFixtures.captureRoutesIpv6).map { VpnRouteFixtures.canonical(it) },
+            vpnRoutes(VpnLocalRoutes.captureRoutesIpv6).map { VpnRouteFixtures.canonical(it) },
+        )
+    }
+
+    /** The guard's route lists are the compiled copy's own lists. */
+    @Test
+    fun theCompiledCopysRouteListsAreItsLists() {
+        assertEquals(
+            VpnTunnelRouteLists(
+                excludedRoutesIpv4 = VpnLocalRoutes.excludedRoutesIpv4,
+                captureRoutesIpv4 = VpnLocalRoutes.captureRoutesIpv4,
+                captureRoutesIpv6 = VpnLocalRoutes.captureRoutesIpv6,
+            ),
+            VpnLocalRoutes.routeLists,
         )
     }
 }
