@@ -2103,10 +2103,14 @@ fun MainNavContent(
                     popEnterTransition = NavigationAnimations.popEnterTransition(),
                     popExitTransition = NavigationAnimations.popExitTransition()
                 ) {
-                    ConnectedAppsScreen(
-                        viewModel = hiltViewModel(),
-                        onBack = { navController.popBackStack() },
-                    )
+                    if (sidecarShell) {
+                        ConnectedAppsScreen(
+                            viewModel = hiltViewModel(),
+                            onBack = { navController.popBackStack() },
+                        )
+                    } else {
+                        LaunchedEffect(navController) { navController.popBackStack() }
+                    }
                 }
                 composable<Route.Storage>(
                     enterTransition = NavigationAnimations.enterTransition(),

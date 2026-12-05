@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -32,11 +33,16 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
+import androidx.compose.runtime.produceState
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.ProgressBarRangeInfo
@@ -46,7 +52,12 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.progressBarRangeInfo
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.text
+import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.style.TextDirection
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import com.bringyour.network.R
@@ -56,13 +67,16 @@ import com.bringyour.network.ui.components.focusRing
 import com.bringyour.network.ui.components.tabletReadableColumn
 import com.bringyour.network.ui.theme.Black
 import com.bringyour.network.ui.theme.TopBarTitleTextStyle
+import java.time.YearMonth
 import java.time.format.DateTimeFormatter
+import kotlinx.coroutines.delay
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 internal fun ConnectedAppsScreen(viewModel: ConnectedAppsViewModel, onBack: () -> Unit) {
-    val state = viewModel.state
-    val listScroll = key(viewModel, viewModel.scrollVersion) { rememberLazyListState() }
+    val model = viewModel.model
+    val state = model.state
+    val listScroll = key(viewModel, model.scrollVersion) { rememberLazyListState() }
     val statusScroll = rememberLazyListState()
     LifecycleResumeEffect(viewModel) {
         viewModel.show()
@@ -94,6 +108,17 @@ internal fun ConnectedAppsScreen(viewModel: ConnectedAppsViewModel, onBack: () -
         },
     ) { padding ->
         val sites = (state as? ConnectedAppsState.Loaded)?.sites.orEmpty()
+        val nowMillis by produceState(System.currentTimeMillis(), sites) {
+            value = System.currentTimeMillis()
+            val expiries = sites.mapNotNull { site ->
+                site.charge?.takeIf { !site.acceptsCharge && it.activeAt(value) }
+                    ?.expiresAtMillis
+            }.distinct().sorted()
+            for (expiry in expiries) {
+                delay((expiry - System.currentTimeMillis()).coerceAtLeast(0L))
+                value = System.currentTimeMillis()
+            }
+        }
         LazyColumn(
             modifier = Modifier.padding(padding).tabletReadableColumn().fillMaxSize(),
             state = if (sites.isNotEmpty()) listScroll else statusScroll,
@@ -102,7 +127,7 @@ internal fun ConnectedAppsScreen(viewModel: ConnectedAppsViewModel, onBack: () -
         ) {
             if (sites.isNotEmpty()) {
                 itemsIndexed(sites, key = { _, site -> site.origin }) { index, site ->
-                    ConnectedAppCard(first = index == 0) { ConnectedAppDetails(site) }
+                    ConnectedAppCard(first = index == 0) { ConnectedAppDetails(site, nowMillis) }
                 }
             } else {
                 item {
@@ -120,50 +145,106 @@ internal fun ConnectedAppsScreen(viewModel: ConnectedAppsViewModel, onBack: () -
 }
 
 @Composable
-private fun ConnectedAppDetails(site: ConnectedAppSite) {
+private fun ConnectedAppDetails(site: ConnectedAppSite?, nowMillis: Long = 0L, loading: Boolean = false) {
     val context = LocalContext.current
     val locale = LocalConfiguration.current.locales[0]
-    Text(
-        site.authority,
-        modifier = Modifier.semantics { heading() },
-        style = MaterialTheme.typography.titleMedium.copy(textDirection = TextDirection.Ltr),
-    )
-    site.signInMillis?.let { millis ->
+    val measuring = site == null
+    val host = site?.host ?: "shop.example"
+    val port = if (measuring) ":8443" else site?.port?.takeUnless { it == 443 }?.let { ":$it" }
+    val title = MaterialTheme.typography.titleMedium.copy(textDirection = TextDirection.Ltr)
+    val headingModifier = if (site == null) Modifier else Modifier.clearAndSetSemantics {
+        heading()
+        text = AnnotatedString(site.authority)
+    }
+    CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
+        Row(modifier = headingModifier) {
+            ConnectedAppText(host, title, loading, measuring, lines = 2, modifier = Modifier.weight(1f, fill = false))
+            port?.let { ConnectedAppText(it, title, loading) }
+        }
+    }
+
+    val signIn = if (measuring) 0L else site?.signInMillis
+    signIn?.let { millis ->
         val date = DateUtils.formatDateTime(
             context,
             millis,
             DateUtils.FORMAT_SHOW_DATE or DateUtils.FORMAT_SHOW_TIME or DateUtils.FORMAT_SHOW_YEAR,
         )
-        Text(stringResource(R.string.sessions_signed_in, date), style = MaterialTheme.typography.bodyMedium)
+        ConnectedAppText(
+            stringResource(R.string.sessions_signed_in, date),
+            MaterialTheme.typography.bodyMedium,
+            loading,
+            measuring,
+            lines = 2,
+        )
     }
-    site.clientId?.takeIf { it.isNotBlank() }?.let { client ->
+
+    val detail = MaterialTheme.typography.bodySmall.copy(color = MaterialTheme.colorScheme.onSurfaceVariant)
+    val client = if (measuring) "00000000-0000-0000-0000-000000000000" else site?.clientId?.toString()
+    client?.let {
         Column {
-            ConnectedAppDetail(stringResource(R.string.client_id))
-            Text(
-                client,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                style = MaterialTheme.typography.bodySmall.copy(textDirection = TextDirection.Ltr),
+            ConnectedAppText(stringResource(R.string.client_id), detail, loading)
+            ConnectedAppText(
+                it,
+                detail.copy(textDirection = TextDirection.Ltr),
+                loading,
+                measuring,
+                lines = 2,
             )
         }
     }
-    if (site.chargeRefreshing) {
-        ConnectedAppDetail(stringResource(R.string.connected_apps_charge_refreshing))
-    } else {
-        if (site.acceptsCharge) ConnectedAppDetail(stringResource(R.string.connected_apps_charge_choice))
-        val charge = site.charge
-        val month = charge?.month
-        if (charge != null && month != null) {
-            val pattern = DateFormat.getBestDateTimePattern(locale, "yMMMM")
-            val monthLabel = month.atDay(1).format(DateTimeFormatter.ofPattern(pattern, locale))
-            val bytes = Formatter.formatShortFileSize(context, charge.bytes)
-            ConnectedAppDetail(stringResource(R.string.connected_apps_month_usage, bytes, monthLabel))
+
+    val usageMonth = if (measuring) YearMonth.of(2000, 12) else site?.charge?.month
+    val usageBytes = if (measuring) 0L else site?.charge?.bytes
+    val showPayment = measuring || site?.showsPaymentDisclosure(nowMillis) == true
+    val refreshing = site?.chargeRefreshing == true
+    if (refreshing || showPayment || usageMonth != null) Box {
+        if (refreshing || (measuring && !loading)) {
+            ConnectedAppText(stringResource(R.string.connected_apps_charge_refreshing), detail, loading)
+        }
+        if (!refreshing) {
+            Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                if (showPayment) ConnectedAppText(stringResource(R.string.connected_apps_charge_choice), detail, loading)
+                if (usageMonth != null && usageBytes != null) {
+                    val formatter = remember(locale) {
+                        DateTimeFormatter.ofPattern(DateFormat.getBestDateTimePattern(locale, "yMMMM"), locale)
+                    }
+                    val month = usageMonth.atDay(1).format(formatter)
+                    val bytes = Formatter.formatShortFileSize(context, usageBytes)
+                    ConnectedAppText(
+                        stringResource(R.string.connected_apps_month_usage, bytes, month),
+                        detail,
+                        loading,
+                        measuring,
+                        lines = 2,
+                    )
+                }
+            }
         }
     }
 }
 
 @Composable
-private fun ConnectedAppDetail(text: String) {
-    Text(text, color = MaterialTheme.colorScheme.onSurfaceVariant, style = MaterialTheme.typography.bodySmall)
+private fun ConnectedAppText(
+    text: String,
+    style: TextStyle,
+    loading: Boolean,
+    reserveLines: Boolean = false,
+    lines: Int = Int.MAX_VALUE,
+    modifier: Modifier = Modifier,
+) {
+    if (loading) {
+        SkeletonText(text, style, modifier)
+    } else {
+        Text(
+            text = text,
+            style = style,
+            modifier = modifier,
+            minLines = if (reserveLines) lines else 1,
+            maxLines = lines,
+            overflow = TextOverflow.Ellipsis,
+        )
+    }
 }
 
 @Composable
@@ -199,7 +280,7 @@ private fun ConnectedAppsLoading() {
             liveRegion = LiveRegionMode.Polite
         },
     ) {
-        ConnectedAppPlaceholder(loading = true)
+        ConnectedAppDetails(site = null, loading = true)
     }
 }
 
@@ -231,7 +312,7 @@ private fun ConnectedAppsRetry(onClick: () -> Unit, enabled: Boolean = true) {
 private fun ConnectedAppsFirstSlot() {
     Box(Modifier.fillMaxWidth().alpha(0f).clearAndSetSemantics {}) {
         Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-            ConnectedAppPlaceholder(loading = false)
+            ConnectedAppDetails(site = null)
         }
         Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(4.dp)) {
             Box {
@@ -241,23 +322,5 @@ private fun ConnectedAppsFirstSlot() {
             }
             ConnectedAppsRetry(onClick = {}, enabled = false)
         }
-    }
-}
-
-@Composable
-private fun ConnectedAppPlaceholder(loading: Boolean) {
-    val title = stringResource(R.string.account_connected_apps)
-    val client = stringResource(R.string.client_id)
-    val charge = stringResource(R.string.connected_apps_charge_choice)
-    if (loading) {
-        SkeletonText(title, MaterialTheme.typography.titleMedium)
-        SkeletonText(title, MaterialTheme.typography.bodyMedium)
-        SkeletonText(client, MaterialTheme.typography.bodySmall)
-        SkeletonText(charge, MaterialTheme.typography.bodySmall)
-    } else {
-        Text(title, style = MaterialTheme.typography.titleMedium)
-        Text(title, style = MaterialTheme.typography.bodyMedium)
-        ConnectedAppDetail(client)
-        ConnectedAppDetail(charge)
     }
 }

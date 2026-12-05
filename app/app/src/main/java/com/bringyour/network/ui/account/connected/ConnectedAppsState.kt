@@ -2,10 +2,14 @@ package com.bringyour.network.ui.account.connected
 
 import com.bringyour.network.sidecar.SidecarHostState
 import com.bringyour.network.sidecar.SidecarJson
+import com.bringyour.network.utils.SplitRuleHostInput
 import java.time.LocalDate
 import java.time.YearMonth
+import java.util.UUID
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+import kotlinx.serialization.json.JsonElement
+import kotlinx.serialization.json.JsonPrimitive
 
 internal sealed interface ConnectedAppsState {
     data class Host(val state: SidecarHostState) : ConnectedAppsState
@@ -35,20 +39,31 @@ internal data class ConnectedAppSite(
     val port: Int,
     @SerialName("first_sign_in_ms") val firstSignInMillis: Long? = null,
     @SerialName("last_sign_in_ms") val lastSignInMillis: Long? = null,
-    @SerialName("client_id") val clientId: String? = null,
+    @SerialName("client_id") private val reportedClientId: JsonElement? = null,
     @SerialName("accept_charge") val acceptsCharge: Boolean,
-    val charge: ConnectedAppCharge? = null,
+    @SerialName("charge") private val reportedCharge: ConnectedAppCharge? = null,
     @SerialName("charge_refreshing") val chargeRefreshing: Boolean = false,
 ) {
     val authority: String get() = origin.removePrefix("https://")
     val signInMillis: Long? get() = lastSignInMillis ?: firstSignInMillis
+    val charge: ConnectedAppCharge? get() = reportedCharge.takeUnless { chargeRefreshing }
+    val clientId: UUID? get() {
+        val text = (reportedClientId as? JsonPrimitive)?.takeIf { it.isString }?.content ?: return null
+        if (text.length != 36) return null
+        return runCatching { UUID.fromString(text) }.getOrNull()
+            ?.takeIf { it.toString() == text && it != UUID(0, 0) }
+    }
+
+    fun showsPaymentDisclosure(nowMillis: Long): Boolean =
+        !chargeRefreshing && (acceptsCharge || charge?.activeAt(nowMillis) == true)
 
     fun valid(): Boolean {
-        val hostname = if (':' in host && !host.startsWith('[')) "[$host]" else host
-        val expected = if (port == 443) hostname else "$hostname:$port"
-        return host.isNotBlank() && port in 1..65535 &&
-            host.none { it.isWhitespace() || it.isISOControl() || it in "/?#@" } &&
-            origin == "https://$expected"
+        if (!SplitRuleHostInput.isValidName(host) || host.substringAfterLast('.').all { it in '0'..'9' }) {
+            return false
+        }
+        // TLS edge origins are DNS names. The canonical client ID omits the default HTTPS port.
+        val authority = if (port == 443) host else "$host:$port"
+        return port in 1..65535 && origin == "https://$authority"
     }
 }
 
@@ -56,7 +71,11 @@ internal data class ConnectedAppSite(
 internal data class ConnectedAppCharge(
     @SerialName("month_start") private val monthStart: String,
     @SerialName("month_byte_count") val bytes: Long,
+    @SerialName("expire_ms") val expiresAtMillis: Long,
+    val revoked: Boolean,
 ) {
+    fun activeAt(nowMillis: Long): Boolean = !revoked && nowMillis < expiresAtMillis
+
     val month: YearMonth? get() = runCatching {
         val date = LocalDate.parse(monthStart)
         require(date.dayOfMonth == 1 && bytes >= 0)
@@ -80,9 +99,13 @@ internal fun decodeConnectedApps(json: String): ConnectedAppsState {
         return ConnectedAppsState.Loading
     }
     val origins = mutableSetOf<String>()
-    if (!snapshot.signedIn || (snapshot.sites.isEmpty() && snapshot.unavailable.isNotEmpty()) ||
-        snapshot.sites.any { !it.valid() || !origins.add(it.origin) || (it.charge != null && it.charge.month == null) }
-    ) {
+    if (!snapshot.signedIn || (snapshot.sites.isEmpty() && snapshot.unavailable.isNotEmpty())) {
+        return ConnectedAppsState.Failed
+    }
+    if (snapshot.sites.any { site ->
+        val charge = site.charge
+        !site.valid() || !origins.add(site.origin) || (charge != null && charge.month == null)
+    }) {
         return ConnectedAppsState.Failed
     }
     return ConnectedAppsState.Loaded(snapshot.sites)

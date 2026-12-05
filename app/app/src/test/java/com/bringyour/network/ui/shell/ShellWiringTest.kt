@@ -106,8 +106,10 @@ class ShellWiringTest {
             assertTrue(route, destination.isNotEmpty())
         }
         val connectedApps = between(accountGraph, "composable<Route.ConnectedApps>(", "composable<Route.Storage>(")
-        assertTrue(connectedApps.contains("ConnectedAppsScreen("))
-        assertTrue(connectedApps.contains("onBack = { navController.popBackStack() }"))
+        val openConnectedApps = between(connectedApps, "if (sidecarShell) {", "} else {")
+        assertTrue(openConnectedApps.contains("ConnectedAppsScreen("))
+        assertTrue(openConnectedApps.contains("onBack = { navController.popBackStack() }"))
+        assertTrue(connectedApps.contains("LaunchedEffect(navController) { navController.popBackStack() }"))
         // Rate URnetwork: today's survey under Settings (Q-UI-16)
         val rate = between(accountGraph, "composable<Route.RateUrnetwork>(", "composable<Route.AccountLeaderboard>(")
         assertTrue(rate.contains("RateUrnetworkScreen("))

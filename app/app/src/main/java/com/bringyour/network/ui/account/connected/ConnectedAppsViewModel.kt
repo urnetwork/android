@@ -1,8 +1,5 @@
 package com.bringyour.network.ui.account.connected
 
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.bringyour.network.sidecar.SidecarHost
@@ -34,10 +31,7 @@ class ConnectedAppsViewModel @Inject constructor(
     private val host: SidecarHost,
     private val access: SidecarSdkAccess,
 ) : ViewModel() {
-    internal var state: ConnectedAppsState by mutableStateOf(ConnectedAppsState.Host(host.state.value))
-        private set
-    internal var scrollVersion by mutableStateOf(0L)
-        private set
+    internal val model = ConnectedAppsScreenModel(host.state.value, ::unavailableHost)
 
     private var visible = false
     private var session: ConnectedAppsSession? = null
@@ -47,7 +41,7 @@ class ConnectedAppsViewModel @Inject constructor(
         viewModelScope.launch {
             combine(host.state, access.sidecar, access.teamSignInChanges, access.memberEnrollmentChanges) { _, _, _, _ -> Unit }
                 .collect {
-                    scrollVersion += 1
+                    model.resetScroll()
                     bind()
                 }
         }
@@ -77,21 +71,21 @@ class ConnectedAppsViewModel @Inject constructor(
         session = null
         val currentHost = host.state.value
         val sidecar = access.sidecar.value
-        state = ConnectedAppsState.Host(currentHost)
+        model.replace(null, ConnectedAppsState.Host(currentHost))
         if (!visible || !sidecarSurfaceRuns(currentHost)) return
         if (sidecar == null) {
-            state = unavailableHost()
+            model.replace(null, unavailableHost())
             return
         }
         val signIn = access.teamSignIn(sidecar)
         if (signIn?.current != true) {
-            state = ConnectedAppsState.Host(SidecarHostState.NotSignedIn)
+            model.replace(null, ConnectedAppsState.Host(SidecarHostState.NotSignedIn))
             return
         }
         val next = ConnectedAppsSession(sidecar, signIn) {
             access.sidecar.value === sidecar && sidecarSurfaceRuns(host.state.value)
         }
-        state = ConnectedAppsState.Loading
+        model.replace(next, ConnectedAppsState.Loading)
         session = next
         observer = viewModelScope.launch { observe(next) }
     }
@@ -107,44 +101,36 @@ class ConnectedAppsViewModel @Inject constructor(
                 enrollment != null && current.open(enrollment)
             }
             if (!admitted) {
-                publish(current, unavailableHost())
+                model.publish(current, unavailableHost())
                 return
             }
             for (signal in current.changed) {
                 val read = withContext(Dispatchers.IO) { current.read() }
-                if (!publish(current, read)) break
+                if (!model.publish(current, read)) break
             }
         } catch (cancelled: CancellationException) {
             throw cancelled
         } catch (_: Exception) {
-            publish(current, ConnectedAppsState.Failed)
+            model.publish(current, ConnectedAppsState.Failed)
         } finally {
             if (session === current) session = null
+            model.release(current)
             withContext(NonCancellable + Dispatchers.IO) { current.close() }
-        }
-    }
-
-    private fun publish(current: ConnectedAppsSession, read: ConnectedAppsState): Boolean {
-        if (!visible || session !== current) return false
-        if (!current.authorizedHost) {
-            state = unavailableHost()
-            return false
-        }
-        state = read
-        return when (read) {
-            is ConnectedAppsState.Host, ConnectedAppsState.WrongNetwork -> false
-            else -> true
         }
     }
 
     private fun unavailableHost(): ConnectedAppsState.Host {
         val current = host.state.value
+        if (!sidecarSurfaceRuns(current)) return ConnectedAppsState.Host(current)
         val sidecar = access.sidecar.value
-        return ConnectedAppsState.Host(when {
-            !sidecarSurfaceRuns(current) -> current
-            sidecar != null && access.teamSignIn(sidecar)?.current != true -> SidecarHostState.NotSignedIn
-            else -> connectedAppsUnavailable.state
-        })
+        if (sidecar != null) {
+            val signIn = access.teamSignIn(sidecar)
+            val accountNotice = runCatching { signIn?.api()?.hasAccountSignInNotice() == true }.getOrDefault(false)
+            if (signIn?.current != true || accountNotice) {
+                return ConnectedAppsState.Host(SidecarHostState.NotSignedIn)
+            }
+        }
+        return connectedAppsUnavailable
     }
 }
 
@@ -153,15 +139,19 @@ private class ConnectedAppsSession(
     val sidecar: Sidecar,
     private val signIn: SidecarSignInBinding<Api>,
     private val sameHost: () -> Boolean,
-) {
+) : ConnectedAppsScope {
     val changed = Channel<Unit>(Channel.CONFLATED)
     private val refreshRequested = AtomicBoolean()
     private var apps: SidecarConnectedApps? = null
     private var subscription: Sub? = null
-    private var enrollment: SidecarMemberEnrollment? = null
+    @Volatile private var enrollment: SidecarMemberEnrollment? = null
 
     @Volatile private var retired = false
-    val authorizedHost: Boolean get() = !retired && signIn.current && sameHost()
+    private val authorizedHost: Boolean get() = !retired && signIn.current && sameHost()
+
+    // The worker checks the credential's member. At publication, recheck the same binding's
+    // running generation and account sign-in notice before a queued reply can change the screen.
+    override fun current(): Boolean = authorizedHost && enrollment?.current == true && authorizedHost
 
     private fun verified(): Boolean = authorizedHost && enrollment?.verifiedForRead() == true && authorizedHost
 
