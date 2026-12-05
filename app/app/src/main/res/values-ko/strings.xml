@@ -347,6 +347,7 @@
     <string name="burner_indexer_last_mail">최근 메일 %1$s</string>
     <string name="burner_indexer_no_receiver">인덱서가 없고, 이 네트워크의 메일을 받는 기기도 없습니다</string>
     <string name="burner_indexer_none">인덱서 없음: Burner가 열려 있을 때만 메일이 도착합니다</string>
+    <string name="burner_indexer_not_set_up">설정된 메일 인덱서가 없습니다</string>
     <string name="burner_indexer_online">인덱서 온라인</string>
     <string name="burner_indexer_receives">Burner가 닫혀 있어도 메일을 받습니다</string>
     <string name="burner_indexer_set_up">설정</string>

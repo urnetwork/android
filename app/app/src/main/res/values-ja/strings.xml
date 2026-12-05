@@ -347,6 +347,7 @@
     <string name="burner_indexer_last_mail">最新のメール: %1$s</string>
     <string name="burner_indexer_no_receiver">インデクサーがなく、このネットワークのメールを受信するものもありません</string>
     <string name="burner_indexer_none">インデクサーなし: メールが届くのは Burner を開いている間だけです</string>
+    <string name="burner_indexer_not_set_up">メールインデクサーが設定されていません</string>
     <string name="burner_indexer_online">インデクサーはオンラインです</string>
     <string name="burner_indexer_receives">Burner を閉じている間もメールを受信します</string>
     <string name="burner_indexer_set_up">設定</string>

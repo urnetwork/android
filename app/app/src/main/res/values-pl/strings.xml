@@ -347,6 +347,7 @@
     <string name="burner_indexer_last_mail">Ostatnia poczta %1$s</string>
     <string name="burner_indexer_no_receiver">Brak indeksera i nic nie odbiera poczty tej sieci</string>
     <string name="burner_indexer_none">Brak indeksera: poczta przychodzi tylko wtedy, gdy Burner jest otwarty</string>
+    <string name="burner_indexer_not_set_up">Nie skonfigurowano indeksera poczty</string>
     <string name="burner_indexer_online">Indekser online</string>
     <string name="burner_indexer_receives">Odbiera pocztę, gdy Burner jest zamknięty</string>
     <string name="burner_indexer_set_up">Skonfiguruj</string>

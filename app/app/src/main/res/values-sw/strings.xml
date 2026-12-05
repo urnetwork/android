@@ -347,6 +347,7 @@
     <string name="burner_indexer_last_mail">Barua ya mwisho %1$s</string>
     <string name="burner_indexer_no_receiver">Hakuna kiindeksi, na hakuna kinachopokea barua pepe za mtandao huu</string>
     <string name="burner_indexer_none">Hakuna kiindeksi: barua pepe hufika tu Burner ikiwa wazi</string>
+    <string name="burner_indexer_not_set_up">Hakuna kiindeksi cha barua pepe kilichowekwa</string>
     <string name="burner_indexer_online">Kiindeksi kipo mtandaoni</string>
     <string name="burner_indexer_receives">Hupokea barua pepe Burner ikiwa imefungwa</string>
     <string name="burner_indexer_set_up">Weka</string>

@@ -347,6 +347,7 @@
     <string name="burner_indexer_last_mail">पिछला मेल %1$s</string>
     <string name="burner_indexer_no_receiver">कोई इंडेक्सर नहीं है, और इस नेटवर्क का मेल कोई नहीं ले रहा</string>
     <string name="burner_indexer_none">कोई इंडेक्सर नहीं: मेल तभी आता है जब Burner खुला हो</string>
+    <string name="burner_indexer_not_set_up">कोई मेल इंडेक्सर सेट नहीं है</string>
     <string name="burner_indexer_online">इंडेक्सर ऑनलाइन है</string>
     <string name="burner_indexer_receives">Burner बंद होने पर भी मेल लेता है</string>
     <string name="burner_indexer_set_up">सेट करें</string>

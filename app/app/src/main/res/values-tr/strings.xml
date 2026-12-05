@@ -347,6 +347,7 @@
     <string name="burner_indexer_last_mail">Son e-posta %1$s</string>
     <string name="burner_indexer_no_receiver">Dizinleyici yok ve bu ağın e-postasını alan bir şey yok</string>
     <string name="burner_indexer_none">Dizinleyici yok: e-posta yalnızca Burner açıkken gelir</string>
+    <string name="burner_indexer_not_set_up">Hiçbir posta dizinleyicisi kurulmamış</string>
     <string name="burner_indexer_online">Dizinleyici çevrimiçi</string>
     <string name="burner_indexer_receives">Burner kapalıyken e-posta alır</string>
     <string name="burner_indexer_set_up">Kur</string>

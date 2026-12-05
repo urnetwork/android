@@ -347,6 +347,7 @@
     <string name="burner_indexer_last_mail">อีเมลล่าสุด %1$s</string>
     <string name="burner_indexer_no_receiver">ไม่มีตัวทำดัชนี และไม่มีอุปกรณ์ใดรับอีเมลของเครือข่ายนี้</string>
     <string name="burner_indexer_none">ไม่มีตัวทำดัชนี: อีเมลจะเข้ามาเฉพาะตอนเปิด Burner</string>
+    <string name="burner_indexer_not_set_up">ไม่มีตัวทำดัชนีอีเมลที่ตั้งค่าไว้</string>
     <string name="burner_indexer_online">ตัวทำดัชนีออนไลน์อยู่</string>
     <string name="burner_indexer_receives">รับอีเมลได้แม้ปิด Burner อยู่</string>
     <string name="burner_indexer_set_up">ตั้งค่า</string>

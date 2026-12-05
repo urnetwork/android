@@ -347,6 +347,7 @@
     <string name="burner_indexer_last_mail">Poslední pošta %1$s</string>
     <string name="burner_indexer_no_receiver">Žádný indexer a poštu této sítě nic nepřijímá</string>
     <string name="burner_indexer_none">Žádný indexer: pošta chodí jen tehdy, když je Burner otevřený</string>
+    <string name="burner_indexer_not_set_up">Není nastavený žádný indexer pošty</string>
     <string name="burner_indexer_online">Indexer je online</string>
     <string name="burner_indexer_receives">Přijímá poštu, i když je Burner zavřený</string>
     <string name="burner_indexer_set_up">Nastavit</string>

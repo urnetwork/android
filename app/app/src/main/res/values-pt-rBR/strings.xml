@@ -347,6 +347,7 @@
     <string name="burner_indexer_last_mail">Último e-mail %1$s</string>
     <string name="burner_indexer_no_receiver">Sem indexador, e nada recebe os e-mails desta rede</string>
     <string name="burner_indexer_none">Sem indexador: os e-mails só chegam enquanto o Burner está aberto</string>
+    <string name="burner_indexer_not_set_up">Nenhum indexador de e-mail está configurado</string>
     <string name="burner_indexer_online">Indexador online</string>
     <string name="burner_indexer_receives">Recebe e-mails enquanto o Burner está fechado</string>
     <string name="burner_indexer_set_up">Configurar</string>

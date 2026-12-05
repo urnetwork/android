@@ -347,6 +347,7 @@
     <string name="burner_indexer_last_mail">最近一封邮件：%1$s</string>
     <string name="burner_indexer_no_receiver">没有索引器，也没有设备接收此网络的邮件</string>
     <string name="burner_indexer_none">没有索引器：只有打开 Burner 时才能收到邮件</string>
+    <string name="burner_indexer_not_set_up">未设置邮件索引器</string>
     <string name="burner_indexer_online">索引器在线</string>
     <string name="burner_indexer_receives">Burner 关闭时也会接收邮件</string>
     <string name="burner_indexer_set_up">设置</string>

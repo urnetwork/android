@@ -347,6 +347,7 @@
     <string name="burner_indexer_last_mail">Τελευταίο μήνυμα %1$s</string>
     <string name="burner_indexer_no_receiver">Χωρίς ευρετηριαστή, και τίποτα δεν λαμβάνει την αλληλογραφία αυτού του δικτύου</string>
     <string name="burner_indexer_none">Χωρίς ευρετηριαστή: η αλληλογραφία φτάνει μόνο όσο το Burner είναι ανοιχτό</string>
+    <string name="burner_indexer_not_set_up">Δεν έχει ρυθμιστεί ευρετηριαστής αλληλογραφίας</string>
     <string name="burner_indexer_online">Ευρετηριαστής σε σύνδεση</string>
     <string name="burner_indexer_receives">Λαμβάνει αλληλογραφία όσο το Burner είναι κλειστό</string>
     <string name="burner_indexer_set_up">Ρύθμιση</string>
