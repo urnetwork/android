@@ -60,12 +60,22 @@ class MainActivity: AppCompatActivity() {
 
     private fun prepareVpnService() {
         val app = application as MainApplication
-        val intent = VpnService.prepare(this)
-        if (intent != null) {
-            vpnLauncher?.launch(intent)
-        } else {
-//            onActivityResult(ActivityResult(RESULT_OK, null))
-            app.startVpnService()
+        // VpnService.prepare is a binder call that can wait seconds on a busy
+        // system server: asked off the main thread on the VPN start queue
+        // (VpnStartQueue), its consent intent comes back on the main thread
+        app.vpnStartQueue.submit(work = { VpnService.prepare(this) }) { answer ->
+            // stopped meanwhile: the next start asks again (vpnRequestStart)
+            if (!lifecycle.currentState.isAtLeast(Lifecycle.State.STARTED)) return@submit
+            answer.onSuccess { intent ->
+                if (intent != null) {
+                    vpnLauncher?.launch(intent)
+                } else {
+//                    onActivityResult(ActivityResult(RESULT_OK, null))
+                    app.startVpnService()
+                }
+            }.onFailure { e ->
+                Log.e(TAG, "VPN prepare failed: ${e.message}", e)
+            }
         }
     }
 
