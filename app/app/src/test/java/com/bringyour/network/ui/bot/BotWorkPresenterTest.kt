@@ -1,0 +1,298 @@
+package com.bringyour.network.ui.bot
+
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
+import org.junit.Assert.assertSame
+import org.junit.Assert.assertTrue
+import org.junit.Test
+
+class BotWorkPresenterTest {
+    private val pair = BotWorkPair(
+        agent = "12345678-1234-1234-1234-123456789abc",
+        run = "12345678-1234-1234-1234-123456789abd",
+    )
+    private val helper = pair.copy(agent = "12345678-1234-1234-1234-123456789abe")
+    private val posts = ArrayDeque<() -> Unit>()
+    private val presenter = BotWorkPresenter(posts::addLast)
+
+    @Test
+    fun recoveredSnapshotIsTheCurrentBaselineWithNativeItemCounts() {
+        val source = begin()
+        val decoded = decodeBotWorkMessage(
+            """
+            {
+              "agent":"${pair.agent}","run":"${pair.run}","revision":17,"progress_revision":3,
+              "work":{
+                "goal":"Review private items","revision":17,"goal_revision":9,
+                "steps":[{"id":"review","title":"Review repos","state":"doing",
+                  "items":{"known":3,"total":5,"counts":{"done":1,"failed":1,"skipped":0,"blocked":1},
+                    "problem_items":[{"name":"Private detail left below this surface"}]} }]
+              },
+              "progress":{"kind":"count","done":1,"failed":1,"skipped":0,"open":3,"total":5,"fraction":0.4},
+              "activity":{"busy":"working","needs_you":1}
+            }
+            """.trimIndent(),
+        )
+        source.send(decoded)
+        assertSame(BotWorkUi.Loading, presenter.state)
+        drain()
+
+        val current = current()
+        assertEquals(17uL, current.revision)
+        assertEquals("Review private items", current.work?.goal)
+        assertEquals(3L, current.work?.steps?.single()?.items?.known)
+        assertEquals(2L, current.progress?.finished)
+        assertEquals(1L, current.progress?.failed)
+        assertEquals(BotWorkBusy.Working, current.activity?.displayBusy)
+        assertEquals(1, current.activity?.needsYou)
+        assertEquals(1, source.subscriptions)
+    }
+
+    @Test
+    fun coalescedReportsAndClearReplaceCurrentStateWithoutInventingHistory() {
+        val source = begin()
+        source.snapshot(snapshot(revision = 4uL, goal = "Previous synthetic goal"))
+        drain()
+        source.snapshot(snapshot(revision = 7uL, goal = "Current synthetic goal"))
+        source.snapshot(snapshot(revision = 5uL, goal = "Late intervening goal"))
+        drain()
+        assertEquals("Current synthetic goal", current().work?.goal)
+        assertEquals(7uL, current().revision)
+
+        val clear = snapshot(revision = 8uL).copy(work = null, progress = BotWorkProgress(BotWorkKind.NoGoal, open = 0), activity = null)
+        source.snapshot(clear)
+        drain()
+        assertNull(current().work)
+        assertNull(current().activity)
+        assertEquals(BotWorkKind.NoGoal, current().progress?.kind)
+        assertEquals(0L, current().progress?.open)
+    }
+
+    @Test
+    fun progressRevisionThenSampleTimeOrderUpdatesWhileActivityCanChangeAtTheSameVersion() {
+        val source = begin()
+        val first = snapshot(progressRevision = 2uL, sample = "2026-11-30T12:01:00Z", eta = 600)
+        source.snapshot(first)
+        source.snapshot(first.copy(progressRevision = 1uL, progress = first.progress?.copy(timeLeftSeconds = 1)))
+        source.snapshot(first.copy(progress = first.progress?.copy(sampledAt = "2026-11-30T12:00:00Z", timeLeftSeconds = 1)))
+        drain()
+        assertEquals(600L, current().progress?.timeLeftSeconds)
+
+        val newer = first.copy(progress = first.progress?.copy(sampledAt = "2026-11-30T12:02:00Z", timeLeftSeconds = 300))
+        source.snapshot(newer)
+        val waiting = newer.copy(activity = BotWorkActivity(BotWorkBusy.Waiting, needsYou = 1))
+        source.snapshot(waiting)
+        source.snapshot(waiting)
+        drain()
+        assertEquals(300L, current().progress?.timeLeftSeconds)
+        assertEquals(BotWorkBusy.Waiting, current().activity?.displayBusy)
+        assertEquals(1, current().activity?.needsYou)
+
+        val withoutActivity = waiting.copy(activity = null)
+        source.snapshot(withoutActivity)
+        drain()
+        assertNull(current().activity)
+    }
+
+    @Test
+    fun itemCountOnlyRevisionRefreshesTheExistingStepWithoutChangingItsReport() {
+        val source = begin()
+        val first = snapshot(progressRevision = 2uL)
+        val step = BotWorkStep("review", "Review synthetic items", BotWorkStepState.Doing,
+            items = BotWorkItems(known = 3, total = 5, counts = BotWorkItemStates(done = 1, failed = 1, skipped = 0)))
+        val report = requireNotNull(first.work).copy(steps = listOf(step))
+        source.snapshot(first.copy(work = report))
+        val counted = step.copy(items = BotWorkItems(known = 4, total = 5, counts = BotWorkItemStates(done = 2, failed = 1, skipped = 0)))
+        source.snapshot(first.copy(progressRevision = 3uL, work = report.copy(steps = listOf(counted))))
+        drain()
+        assertEquals(first.revision, current().revision)
+        assertEquals(3uL, current().progressRevision)
+        assertEquals(3L, current().work?.steps?.single()?.items?.counts?.finished)
+    }
+
+    @Test
+    fun exactPairFiltersAnotherAgentAndAnotherRun() {
+        val source = begin()
+        source.snapshot(snapshot())
+        drain()
+        source.snapshot(snapshot(revision = 99uL, goal = "Helper report").copy(agent = helper.agent))
+        source.snapshot(snapshot(revision = 100uL, goal = "Other run").copy(run = helper.agent))
+        source.send(BotWorkMessage.Closed(helper, finalStateAvailable = false))
+        drain()
+        assertEquals("Synthetic goal", current().work?.goal)
+        assertEquals(pair, current().pair)
+        assertEquals(0, source.closes)
+    }
+
+    @Test
+    fun unsignedOrDeniedSelectionNeverLeavesAWorkPlaceholderOrPrivateData() {
+        val denied = FakeSource(pair).apply { authorized = false }
+        presenter.bind(denied)
+        assertSame(BotWorkUi.Hidden, presenter.state)
+        assertEquals(0, denied.subscriptions)
+
+        val source = begin()
+        source.snapshot(snapshot())
+        drain()
+        source.send(BotWorkMessage.Refused)
+        drain()
+        assertSame(BotWorkUi.Hidden, presenter.state)
+        assertEquals(1, source.closes)
+    }
+
+    @Test
+    fun queuedPublicationRechecksOriginalLifetimeAndIgnoresLateCallbacksAfterReopen() {
+        val first = begin()
+        first.snapshot(snapshot())
+        drain()
+        first.snapshot(snapshot(revision = 8uL, goal = "Queued before retirement"))
+        first.authorized = false
+        drain()
+        assertSame(BotWorkUi.Hidden, presenter.state)
+        assertEquals(1, first.closes)
+
+        val replacement = begin()
+        first.snapshot(snapshot(revision = 20uL, goal = "Retired run reply"))
+        replacement.snapshot(snapshot(revision = 1uL, goal = "Fresh observer baseline"))
+        drain()
+        assertEquals("Fresh observer baseline", current().work?.goal)
+        assertEquals(1uL, current().revision)
+        presenter.close()
+        replacement.snapshot(snapshot(revision = 30uL))
+        drain()
+        assertSame(BotWorkUi.Hidden, presenter.state)
+        assertEquals(1, replacement.closes)
+    }
+
+    @Test
+    fun aSynchronousCloseReleasesTheSubscriptionWhenItReturns() {
+        val immediate = BotWorkPresenter { it() }
+        var closes = 0
+        val source = object : BotWorkSource {
+            override val pair = this@BotWorkPresenterTest.pair
+            override fun current(): Boolean = true
+            override fun subscribe(deliver: (BotWorkMessage) -> Unit): AutoCloseable {
+                deliver(BotWorkMessage.Closed(pair, finalStateAvailable = false))
+                return AutoCloseable { closes++ }
+            }
+        }
+        immediate.bind(source)
+        assertEquals(BotWorkUi.Closed(null, false), immediate.state)
+        assertEquals(1, closes)
+    }
+
+    @Test
+    fun closeWithoutFinalResultRetiresActivityAndRetainsOnlyTheObservedProgress() {
+        val source = begin()
+        val reported = snapshot()
+        source.snapshot(reported)
+        source.send(decodeBotWorkMessage(
+            """{"agent":"${pair.agent}","run":"${pair.run}","closed":true,"final_state_available":false}""",
+        ))
+        drain()
+        val closed = presenter.state as BotWorkUi.Closed
+        assertFalse(closed.finalStateAvailable)
+        assertNull(closed.last?.activity)
+        assertNull(closed.last?.progress?.ended)
+        assertEquals(reported.progress, closed.last?.progress)
+        assertEquals(1, source.closes)
+    }
+
+    @Test
+    fun missingProgressAndActualZeroStayDistinctAndMalformedSnapshotStopsLoading() {
+        val missing = decodeBotWorkMessage(
+            """{"agent":"${pair.agent}","run":"${pair.run}","revision":0,"progress_revision":0,"work":null}""",
+        ) as BotWorkMessage.Snapshot
+        val zero = decodeBotWorkMessage(
+            """{"agent":"${pair.agent}","run":"${pair.run}","revision":0,"progress_revision":0,"work":null,"progress":{"kind":"none","open":0,"total":0}}""",
+        ) as BotWorkMessage.Snapshot
+        assertNull(missing.value.progress)
+        assertEquals(0L, zero.value.progress?.open)
+        assertEquals(0L, zero.value.progress?.total)
+        assertNull(zero.value.progress?.finished)
+
+        val source = begin()
+        source.send(decodeBotWorkMessage("""{"agent":"${pair.agent}","run":"${pair.run}","revision":1,"progress_revision":0}"""))
+        drain()
+        assertSame(BotWorkUi.Failed, presenter.state)
+        assertEquals(1, source.closes)
+    }
+
+    @Test
+    fun authoritativeChangesUseWholeSmallPlanOrOnlyNamedLargePlanRowsAndExactTarget() {
+        val view = snapshot()
+        val ref = BotWorkPlanRef(pair, goalRevision = 1uL, reportRevision = view.revision)
+        val delta = BotWorkAcceptedChange(ref, ref, setOf("step-2", "step-4"), BotWorkChangeCounts(done = 2, added = 1))
+        fun plan(size: Int): BotWorkSnapshot {
+            val steps = List(size) { index -> BotWorkStep("step-$index", "Step $index", BotWorkStepState.Todo) }
+            return view.copy(work = view.work?.copy(steps = steps))
+        }
+        val checklist = requireNotNull(projectBotWorkChange(plan(12), delta))
+        val changed = requireNotNull(projectBotWorkChange(plan(13), delta))
+        assertEquals(12, checklist.steps.size)
+        assertEquals(listOf("step-2", "step-4"), changed.steps.map { it.id })
+        assertEquals(ref, changed.target)
+        assertEquals(delta.counts, changed.counts)
+        assertNull(projectBotWorkChange(plan(13), delta.copy(target = ref.copy(reportRevision = 1uL))))
+        assertNull(projectBotWorkChange(plan(13), delta.copy(target = ref.copy(pair = helper))))
+        assertNull(projectBotWorkChange(plan(13), delta.copy(changedStepIds = setOf("unstated"))))
+        assertNull(projectBotWorkChange(plan(101), delta))
+        val partial = plan(13).let { it.copy(work = it.work?.copy(truncated = true)) }
+        assertNull(projectBotWorkChange(partial, delta))
+    }
+
+    @Test
+    fun selectedGoalKeepsItsAuthoritativeTerminalResultWithoutASyntheticFinishOnClose() {
+        val source = begin()
+        val view = snapshot().let { it.copy(progress = it.progress?.copy(ended = BotWorkEnd.Stopped, fraction = 0.25)) }
+        source.snapshot(view)
+        source.send(BotWorkMessage.Closed(pair, finalStateAvailable = false))
+        drain()
+        val closed = presenter.state as BotWorkUi.Closed
+        assertFalse(closed.finalStateAvailable)
+        assertEquals(BotWorkEnd.Stopped, closed.last?.progress?.ended)
+        assertEquals(0.25, closed.last?.progress?.fraction)
+        assertTrue(closed.last?.activity == null)
+    }
+
+    private fun begin(): FakeSource = FakeSource(pair).also(presenter::bind)
+
+    private fun drain() {
+        while (posts.isNotEmpty()) posts.removeFirst().invoke()
+    }
+
+    private fun current(): BotWorkSnapshot = (presenter.state as BotWorkUi.Current).snapshot
+
+    private fun snapshot(
+        revision: ULong = 2uL,
+        progressRevision: ULong = 1uL,
+        sample: String? = null,
+        eta: Long? = null,
+        goal: String = "Synthetic goal",
+    ): BotWorkSnapshot = BotWorkSnapshot(
+        pair.agent, pair.run, revision, progressRevision,
+        work = BotWorkReport(goal, 1uL, revision, emptyList()),
+        progress = BotWorkProgress(BotWorkKind.Steps, done = 1, failed = 0, skipped = 0, total = 2,
+            fraction = 0.5, timeLeftSeconds = eta, sampledAt = sample),
+        activity = BotWorkActivity(BotWorkBusy.Working, needsYou = 0),
+    )
+
+    private class FakeSource(override val pair: BotWorkPair) : BotWorkSource {
+        var authorized = true
+        var subscriptions = 0
+        var closes = 0
+        private var listener: ((BotWorkMessage) -> Unit)? = null
+
+        override fun current(): Boolean = authorized
+
+        override fun subscribe(deliver: (BotWorkMessage) -> Unit): AutoCloseable {
+            subscriptions++
+            listener = deliver
+            return AutoCloseable { closes++ }
+        }
+
+        fun snapshot(snapshot: BotWorkSnapshot) = send(BotWorkMessage.Snapshot(snapshot))
+        fun send(message: BotWorkMessage) = checkNotNull(listener).invoke(message)
+    }
+}
