@@ -26,6 +26,7 @@ import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.pressKey
 import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.unit.Density
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.test.ext.junit.runners.AndroidJUnit4
@@ -92,12 +93,12 @@ class BotWorkContentTest {
         compose.onAllNodes(hasContentDescription("Loading work")).assertCountEquals(1)
         compose.onAllNodes(SemanticsMatcher.expectValue(SemanticsProperties.ProgressBarRangeInfo, ProgressBarRangeInfo.Indeterminate))
             .assertCountEquals(1)
-        val reserved = compose.onNodeWithTag("work-frame").getUnclippedBoundsInRoot().height
+        val reserved = workFrameHeight()
 
         val report = snapshot(12)
         compose.runOnIdle { status.value = BotWorkUi.Current(report) }
         compose.mainClock.advanceTimeByFrame()
-        assertEquals(reserved, compose.onNodeWithTag("work-frame").getUnclippedBoundsInRoot().height)
+        assertEquals(reserved, workFrameHeight())
         compose.onNode(SemanticsMatcher.expectValue(
             SemanticsProperties.StateDescription,
             "4 of 12 steps finished, 1 failed, 8 of 10 items finished",
@@ -113,18 +114,18 @@ class BotWorkContentTest {
             status.value = BotWorkUi.Current(report.copy(progress = BotWorkProgress(BotWorkKind.OpenEnded, open = 5, done24h = 31), activity = null))
         }
         compose.mainClock.advanceTimeByFrame()
-        assertEquals(reserved, compose.onNodeWithTag("work-frame").getUnclippedBoundsInRoot().height)
+        assertEquals(reserved, workFrameHeight())
         compose.onNode(SemanticsMatcher.expectValue(SemanticsProperties.ProgressBarRangeInfo, ProgressBarRangeInfo.Indeterminate)).assertExists()
         compose.onNode(SemanticsMatcher.expectValue(SemanticsProperties.StateDescription, "5 open, no end set, 31 done in 24 hours")).assertExists()
 
         compose.runOnIdle { status.value = BotWorkUi.Current(report.copy(progress = null, activity = null)) }
         compose.mainClock.advanceTimeByFrame()
         compose.onNodeWithText("Work unavailable", useUnmergedTree = true).assertExists()
-        assertEquals(reserved, compose.onNodeWithTag("work-frame").getUnclippedBoundsInRoot().height)
+        assertEquals(reserved, workFrameHeight())
 
         compose.runOnIdle { status.value = BotWorkUi.Failed }
         compose.mainClock.advanceTimeByFrame()
-        assertEquals(reserved, compose.onNodeWithTag("work-frame").getUnclippedBoundsInRoot().height)
+        assertEquals(reserved, workFrameHeight())
         compose.onNodeWithText("Work unavailable", useUnmergedTree = true).assertExists()
         compose.onNodeWithText("Working", useUnmergedTree = true).assertDoesNotExist()
 
@@ -170,6 +171,11 @@ class BotWorkContentTest {
         card.assertIsFocused()
         card.performKeyInput { pressKey(Key.Enter) }
         compose.runOnIdle { assertEquals(listOf(target), opened) }
+    }
+
+    private fun workFrameHeight(): Dp {
+        val bounds = compose.onNodeWithTag("work-frame").getUnclippedBoundsInRoot()
+        return bounds.bottom - bounds.top
     }
 
     private fun snapshot(count: Int): BotWorkSnapshot {
