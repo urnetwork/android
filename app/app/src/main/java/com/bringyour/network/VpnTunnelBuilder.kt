@@ -18,14 +18,15 @@ import java.net.InetAddress
  * The routes come from the sdk's one list of local destinations the tunnel
  * never captures (sdk tunnel_local_routes.go): the private networks, the
  * shared address space, link-local, multicast and broadcast of both families
- * stay on the native network in every capturing mode, so the lan (router,
- * printers, casting, a nas) stays reachable. DNS is unaffected: the sdk's
- * resolver stand-ins are public addresses inside the capture routes.
+ * stay on the native network in every capturing mode and in the Always-on
+ * guard, so the lan (router, printers, casting, a nas) stays reachable. DNS is
+ * unaffected: the sdk's resolver stand-ins and the guard's documentation
+ * resolvers are inside the capture routes.
  */
 
-// The pre-unlock guard is a blackhole and never hands packets to the sdk, so
-// it must not load gomobile merely to ask for the normal data tunnel MTU. 1280
-// is conservative for IPv4 and the IPv6 minimum.
+// The pre-unlock guard has no exit and never hands packets to the sdk, so it
+// must not load gomobile merely to ask for the normal data tunnel MTU. 1280 is
+// conservative for IPv4 and the IPv6 minimum.
 internal const val ALWAYS_ON_GUARD_MTU = 1280
 
 /**
@@ -205,40 +206,31 @@ internal fun configureVpnTunnel(
         for (dnsIpv6 in configuration.dnsIpv6s) {
             builder.addDnsServer(dnsIpv6)
         }
-        if (Build.VERSION_CODES.TIRAMISU <= apiLevel) {
-            builder.addRoute("0.0.0.0", 0)
-            for (route in vpnRoutes(routes.excludedRoutesIpv4)) {
-                builder.excludeRoute(route.inetAddress(), route.prefixLength)
-            }
-        } else {
-            // no excludeRoute before API 33: the exact complement instead
-            for (route in vpnRoutes(routes.captureRoutesIpv4)) {
-                builder.addRoute(route.inetAddress(), route.prefixLength)
-            }
-        }
-        // IPv6 takes the complement on every API. Loopback is not carved out:
-        // ::1 lives in the kernel's local table, which is looked up before any
-        // VPN route, so ::/1 never captures it.
-        for (route in vpnRoutes(routes.captureRoutesIpv6)) {
-            builder.addRoute(route.inetAddress(), route.prefixLength)
-        }
+        addVpnRoutes(builder, apiLevel, routes)
     }
 }
 
 /**
  * Configures the Always-on authentication guard's builder. Android can start
  * an Always-on VPN before the user has signed in (or keep it selected after
- * logout); the guard is a real dual-stack interface that holds both default
- * routes with no exclusions and a documentation resolver, so traffic is
- * intentionally fail-closed (local destinations included) until a device is
- * restored. The VPN app itself is excluded so sign-in and provider discovery
- * can recover the session. The guard also runs before first unlock, where no
- * sdk object may be loaded, so it reads nothing from the sdk.
+ * logout); the guard is a real dual-stack interface with a documentation
+ * resolver and no exit, so internet traffic is intentionally fail-closed until
+ * a device is restored. Its routes are the capturing modes' routes, on the
+ * same per-API mechanism, so the local network (the sdk's local destinations,
+ * the shared address space included) stays reachable while signed out (owner
+ * decision, 2026-12-05). The guard's resolvers are inside the capture routes.
+ * The VPN app itself is excluded so sign-in and provider discovery can recover
+ * the session.
+ *
+ * The guard also runs before first unlock, where no sdk object may be loaded,
+ * so it reads nothing from the sdk: MainService passes the compiled copy of
+ * the sdk's lists (VpnLocalRoutes).
  */
 internal fun configureVpnAlwaysOnGuard(
     builder: VpnTunnelBuilder,
     apiLevel: Int,
     packageName: String,
+    routes: VpnTunnelRouteLists,
 ) {
     builder.setSession("URnetwork — sign in required")
     builder.setMtu(ALWAYS_ON_GUARD_MTU)
@@ -246,14 +238,38 @@ internal fun configureVpnAlwaysOnGuard(
     builder.setUnderlyingNetworks(null)
     builder.addDisallowedApplication(packageName)
     builder.addAddress("192.0.2.1", 32)
-    builder.addRoute("0.0.0.0", 0)
     builder.addDnsServer("192.0.2.2")
     // the IPv6 half of the guard, so lockdown blackholes IPv6 too instead of
     // leaving the family unconfigured and bypassing
     builder.addAddress(ESCAPE_FALLBACK_ADDRESS_IPV6, 128)
-    builder.addRoute("::", 0)
     builder.addDnsServer("2001:db8::2")
+    addVpnRoutes(builder, apiLevel, routes)
     if (apiLevel >= Build.VERSION_CODES.Q) {
         builder.setMetered(false)
+    }
+}
+
+/**
+ * The tunnel's routes for one API level, the same for the capturing modes and
+ * the guard: from API 33 the IPv4 default route minus the sdk's excluded
+ * routes, before 33 their exact complement (no excludeRoute there), and the
+ * IPv6 complement on every API. Loopback is not carved out: ::1 lives in the
+ * kernel's local table, which is looked up before any VPN route, so ::/1 never
+ * captures it.
+ */
+private fun addVpnRoutes(builder: VpnTunnelBuilder, apiLevel: Int, routes: VpnTunnelRouteLists) {
+    if (Build.VERSION_CODES.TIRAMISU <= apiLevel) {
+        builder.addRoute("0.0.0.0", 0)
+        for (route in vpnRoutes(routes.excludedRoutesIpv4)) {
+            builder.excludeRoute(route.inetAddress(), route.prefixLength)
+        }
+    } else {
+        // no excludeRoute before API 33: the exact complement instead
+        for (route in vpnRoutes(routes.captureRoutesIpv4)) {
+            builder.addRoute(route.inetAddress(), route.prefixLength)
+        }
+    }
+    for (route in vpnRoutes(routes.captureRoutesIpv6)) {
+        builder.addRoute(route.inetAddress(), route.prefixLength)
     }
 }

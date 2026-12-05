@@ -863,9 +863,10 @@ import kotlin.math.roundToInt
     /**
      * Android can start an Always-on VPN before the user has authenticated (or
      * keep it selected after logout). Hold a real dual-stack VPN interface so
-     * the OS does not enter a restart loop. Traffic is intentionally fail-closed until
-     * a DeviceLocal is restored; the VPN app itself is excluded so login and
-     * provider discovery can recover the session.
+     * the OS does not enter a restart loop. Internet traffic is intentionally
+     * fail-closed until a DeviceLocal is restored, while the local network
+     * stays reachable as in the capturing modes; the VPN app itself is
+     * excluded so login and provider discovery can recover the session.
      */
     private fun establishAlwaysOnGuard(): Boolean {
         if (alwaysOnGuardPfd != null) {
@@ -876,12 +877,14 @@ import kotlin.math.roundToInt
             return true
         }
         // the guard's configuration is pure too (configureVpnAlwaysOnGuard),
-        // and reads nothing from the sdk
+        // and reads nothing from the sdk: its local routes come from the
+        // compiled copy of the sdk's list (VpnLocalRoutes)
         val builder = Builder()
         configureVpnAlwaysOnGuard(
             builder = VpnServiceTunnelBuilder(builder),
             apiLevel = Build.VERSION.SDK_INT,
             packageName = packageName,
+            routes = VpnLocalRoutes.routeLists,
         )
         // logcat only: the guard also runs before first unlock, where no SDK
         // object may be loaded (see holdDirectBootAlwaysOnGuard)

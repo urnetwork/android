@@ -1,5 +1,6 @@
 package com.bringyour.network
 
+import java.net.InetAddress
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -14,11 +15,11 @@ import org.junit.Test
  * lists come from VpnRouteFixtures, which VpnRoutesTest holds to the sibling
  * sdk's tunnel_local_routes.go.
  *
- * In every capturing mode, on both API paths (33+ excludes the sdk's local
- * destinations from the default route, older APIs install the sdk's capture
- * routes) and for both families: every local destination stays off the
- * tunnel, every public destination is captured, and DNS goes to the tunnel's
- * resolver stand-ins inside the capture routes. Escape modes capture nothing.
+ * In every capturing mode and in the guard, on both API paths (33+ excludes
+ * the sdk's local destinations from the default route, older APIs install the
+ * sdk's capture routes) and for both families: every local destination stays
+ * off the tunnel, every public destination is captured, and DNS goes to
+ * resolvers inside the capture routes. Escape modes capture nothing.
  */
 class VpnTunnelBuilderTest {
     companion object {
@@ -186,9 +187,16 @@ class VpnTunnelBuilderTest {
             return builder
         }
 
+        // the guard's lists, as MainService passes them: the compiled copy of
+        // the sdk's lists, since the guard runs where the sdk may not load
         private fun buildGuard(apiLevel: Int): RecordingVpnTunnelBuilder {
             val builder = RecordingVpnTunnelBuilder(apiLevel, installedPackageNames)
-            configureVpnAlwaysOnGuard(builder = builder, apiLevel = apiLevel, packageName = OWNER)
+            configureVpnAlwaysOnGuard(
+                builder = builder,
+                apiLevel = apiLevel,
+                packageName = OWNER,
+                routes = VpnLocalRoutes.routeLists,
+            )
             return builder
         }
 
@@ -442,44 +450,71 @@ class VpnTunnelBuilderTest {
         }
     }
 
-    /** Every call establishAlwaysOnGuard made on the builder, in order, on both sides of Q. */
+    /**
+     * Every call the guard makes on the builder, in order, on both API paths
+     * and on both sides of Q: the capturing modes' routes in place of the two
+     * default routes.
+     */
     @Test
-    fun theAlwaysOnGuardCallsAreTheOnesTheServiceMade() {
-        for (apiLevel in listOf(28, 29, 33)) {
-            val expected = listOf(
+    fun theAlwaysOnGuardCallsAreInOrder() {
+        for (apiLevel in listOf(28, 29, 32, 33)) {
+            val head = listOf(
                 "setSession URnetwork — sign in required",
                 "setMtu $ALWAYS_ON_GUARD_MTU",
                 "setBlocking false",
                 "setUnderlyingNetworks null",
                 "addDisallowedApplication $OWNER",
                 "addAddress 192.0.2.1/32",
-                "addRoute 0.0.0.0/0",
                 "addDnsServer 192.0.2.2",
                 "addAddress $ESCAPE_FALLBACK_ADDRESS_IPV6/128",
-                "addRoute ::/0",
                 "addDnsServer 2001:db8::2",
-            ) + (if (29 <= apiLevel) listOf("setMetered false") else listOf())
-            assertEquals("API $apiLevel", expected, buildGuard(apiLevel).calls)
+            )
+            val ipv4Routes = if (33 <= apiLevel) {
+                listOf("addRoute 0.0.0.0/0") + canonicalTexts(VpnLocalRoutes.excludedRoutesIpv4).map { "excludeRoute $it" }
+            } else {
+                canonicalTexts(VpnLocalRoutes.captureRoutesIpv4).map { "addRoute $it" }
+            }
+            val ipv6Routes = canonicalTexts(VpnLocalRoutes.captureRoutesIpv6).map { "addRoute $it" }
+            val metered = if (29 <= apiLevel) listOf("setMetered false") else listOf()
+            assertEquals("API $apiLevel", head + ipv4Routes + ipv6Routes + metered, buildGuard(apiLevel).calls)
         }
     }
 
     /**
-     * Always-on before sign-in: the guard holds both default routes with no
-     * exclusions, so it takes the local network too, fail-closed until a
-     * device is restored, while the app itself stays outside for sign-in.
-     * Pinned as today's intended behavior. Open owner question (2026-12-05):
-     * whether the guard should leave the local network reachable like the
-     * capturing modes; change this test with that decision.
+     * Always-on before sign-in leaves the local network reachable, as the
+     * capturing modes do (owner decision, 2026-12-05): on every API and for
+     * both families, every local destination, the shared address space
+     * included, stays off the guard, while every public destination stays
+     * captured with no exit, so internet traffic is still fail-closed until
+     * sign-in. The guard's resolvers stay inside the capture routes, and the
+     * app itself stays outside the guard so sign-in can reach the platform.
+     * Before, the guard held both default routes with no exclusions and took
+     * the local network too.
      */
     @Test
-    fun theAlwaysOnGuardBeforeSignInCapturesTheLocalNetworkToo() {
+    fun theAlwaysOnGuardBeforeSignInLeavesTheLocalNetworkReachable() {
+        val captured = mutableListOf<String>()
         for (apiLevel in apiLevels) {
             val builder = buildGuard(apiLevel)
-            assertTrue("API $apiLevel", builder.excludedRoutes.isEmpty())
-            assertEquals("API $apiLevel", listOf(OWNER), builder.disallowedPackageNames)
-            for (address in localProbesIpv4 + localProbesIpv6 + publicProbesIpv4 + publicProbesIpv6 + builder.dnsServers) {
+            for (address in localProbesIpv4 + localProbesIpv6) {
+                if (builder.captures(address)) {
+                    captured += "API $apiLevel: $address"
+                }
+            }
+            for (address in publicProbesIpv4 + publicProbesIpv6) {
                 assertTrue("API $apiLevel: the guard does not capture $address", builder.captures(address))
             }
+            assertEquals(
+                "API $apiLevel",
+                listOf("192.0.2.2", "2001:db8::2").map { InetAddress.getByName(it).hostAddress },
+                builder.dnsServers,
+            )
+            for (dnsServer in builder.dnsServers) {
+                assertTrue("API $apiLevel: the guard's dns $dnsServer is not captured", builder.captures(dnsServer))
+            }
+            assertEquals("API $apiLevel", listOf(OWNER), builder.disallowedPackageNames)
+            assertTrue("API $apiLevel", builder.allowedPackageNames.isEmpty())
         }
+        assertEquals("local destinations the guard captures", listOf<String>(), captured)
     }
 }
