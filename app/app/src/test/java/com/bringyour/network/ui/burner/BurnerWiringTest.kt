@@ -73,11 +73,9 @@ class BurnerWiringTest {
             "sdk.read(answer) { mail -> BurnerJson.check(mail.book().checkAddress(localPart)) }",
             "sdk.act(answer) { mail -> mail.book().createAddress(BurnerJson.createAddressRequest(localPart)) }",
             "override fun close() = sdk.close()",
-            "sidecar.search?.indexers",
         )) {
             assertTrue(call, adapter.contains(call))
         }
-        assertTrue(between(adapter, "override fun indexers(", "\n    }\n").contains("worker.executeOrDrop {"))
         // every call through the adapter's base runs on the worker too
         val sdk = source("ui/burner/BurnerSdk.kt")
         for (helper in listOf("fun <T> read(", "fun act(", "fun ask(", "fun close(")) {
@@ -92,6 +90,20 @@ class BurnerWiringTest {
         }
         // no login's password is read here
         assertFalse(adapter.contains(".entry("))
+    }
+
+    @Test
+    fun theIndexerCardKeepsItsDestinationAndUsesOneNamedLoadingSlot() {
+        val adapter = source("ui/burner/BurnerHomeViewModel.kt")
+        assertFalse(adapter.contains("sidecar.search"))
+        val screen = source("ui/burner/BurnerHomeScreen.kt")
+        val card = between(screen, "private fun BurnerIndexerCard(", "\n}\n")
+        assertTrue(card.contains("contentDescription = label"))
+        assertTrue(card.contains("progressBarRangeInfo = ProgressBarRangeInfo.Indeterminate"))
+        assertTrue(card.contains(".focusRing(shape = BurnerIndexerShape)"))
+        assertTrue(card.contains(".clickable(role = Role.Button) { open(BurnerRoute.Indexer) }"))
+        val graph = source("ui/burner/BurnerNavGraph.kt")
+        assertTrue(graph.contains("burnerComingScreen<BurnerRoute.Indexer>(navController)"))
     }
 
     @Test

@@ -4,6 +4,7 @@ import com.bringyour.network.sidecar.SidecarAnswer
 import com.bringyour.network.sidecar.SidecarAnswers
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
@@ -223,7 +224,7 @@ class BurnerJsonTest {
     fun theStatusIsReadAndItsRefusalKeepsItsCode() {
         // TestMailInboxStatusAndNoReadBackend
         assertEquals(
-            BurnerMailStatus(enabled = true, storageFull = false, receiverProblem = "", mailIndexer = false, mailIndexerKnown = true),
+            BurnerMailStatus(enabled = true, storageFull = false, mailIndexer = false),
             value(
                 BurnerJson.status(
                     """{"ok":true,"status":{"enabled":true,"receiving":true,"listening":false,"serving":false,"mail_indexer":false,"mail_indexer_known":true,"prompt":"$copy"}}""",
@@ -231,7 +232,7 @@ class BurnerJsonTest {
             ),
         )
         assertEquals(
-            BurnerMailStatus(enabled = true, storageFull = true, receiverProblem = "", mailIndexer = true, mailIndexerKnown = true),
+            BurnerMailStatus(enabled = true, storageFull = true, mailIndexer = true),
             value(
                 BurnerJson.status(
                     """{"ok":true,"status":{"enabled":true,"storage_full":true,"receiving":true,"listening":true,"serving":true,"mail_indexer":true,"mail_indexer_known":true}}""",
@@ -239,19 +240,34 @@ class BurnerJsonTest {
             ),
         )
         assertEquals(
-            "synthetic: policy grants this device no listen",
-            value(
-                BurnerJson.status(
-                    """{"ok":true,"status":{"enabled":true,"receiving":false,"listening":false,"serving":false,"receiver_problem":"synthetic: policy grants this device no listen","mail_indexer":false,"mail_indexer_known":true}}""",
-                ),
-            ).receiverProblem,
-        )
-        assertEquals(
             BurnerFailure(BurnerFailure.CODE_UNAVAILABLE, "this sidecar cannot read mail yet"),
             failure(BurnerJson.status("""{"ok":false,"code":"MAIL_UNAVAILABLE","message":"this sidecar cannot read mail yet"}""")),
         )
         for (json in listOf("", "no", "{}", """{"ok":true}""", """{"ok":true,"status":{}}""")) {
             assertEquals(json, SidecarAnswers.CODE_MALFORMED_ANSWER, failure(BurnerJson.status(json)).code)
+        }
+    }
+
+    @Test
+    fun indexerStandingRequiresAnExplicitBooleanPair() {
+        for (indexerFields in listOf(
+            "",
+            ""","mail_indexer_known":true""",
+            ""","mail_indexer":false""",
+            ""","mail_indexer":true""",
+            ""","mail_indexer":false,"mail_indexer_known":false""",
+            ""","mail_indexer":true,"mail_indexer_known":false""",
+            ""","mail_indexer":null,"mail_indexer_known":true""",
+            ""","mail_indexer":true,"mail_indexer_known":null""",
+            ""","mail_indexer":"false","mail_indexer_known":true""",
+            ""","mail_indexer":false,"mail_indexer_known":"true" """,
+            ""","mail_indexer":0,"mail_indexer_known":true""",
+            ""","mail_indexer":{},"mail_indexer_known":true""",
+            ""","mail_indexer":true,"mail_indexer_known":[]""",
+            ""","MAIL_INDEXER":false,"mail_indexer_known":true""",
+        )) {
+            val json = """{"ok":true,"status":{"enabled":true,"receiving":true,"serving":true$indexerFields}}"""
+            assertNull(json, value(BurnerJson.status(json)).mailIndexer)
         }
     }
 
@@ -339,15 +355,5 @@ class BurnerJsonTest {
             SidecarAnswer.ApprovalPending("01020300-0000-0000-0000-000000000000"),
             SidecarAnswers.ofJson("""{"ok":false,"approval_id":"01020300-0000-0000-0000-000000000000"}"""),
         )
-    }
-
-    @Test
-    fun anIndexersStateIsOnlineOnlyWhereTheSdkSaysSo() {
-        assertEquals(BurnerIndexerState.ONLINE, burnerIndexerState("online"))
-        assertEquals(BurnerIndexerState.BUSY, burnerIndexerState("busy"))
-        assertEquals(BurnerIndexerState.UNREACHABLE, burnerIndexerState("unreachable"))
-        for (state in listOf("unknown", "", null, "a word of a newer sdk")) {
-            assertEquals("$state", BurnerIndexerState.UNKNOWN, burnerIndexerState(state))
-        }
     }
 }

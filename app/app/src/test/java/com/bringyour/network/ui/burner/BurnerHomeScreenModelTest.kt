@@ -44,7 +44,6 @@ class BurnerHomeScreenModelTest {
         val books = ArrayDeque<(BurnerRead<BurnerBook>) -> Unit>()
         val unreads = ArrayDeque<(BurnerRead<BurnerUnread>) -> Unit>()
         val statuses = ArrayDeque<(BurnerRead<BurnerMailStatus>) -> Unit>()
-        val indexerLists = ArrayDeque<(BurnerRead<List<BurnerIndexer>>) -> Unit>()
         val codeLists = ArrayDeque<Pair<Long, (BurnerRead<List<BurnerCode>>) -> Unit>>()
         val checks = ArrayDeque<Pair<String, (BurnerRead<BurnerAddressCheck>) -> Unit>>()
         val creates = ArrayDeque<Pair<String, (SidecarAnswer) -> Unit>>()
@@ -63,11 +62,6 @@ class BurnerHomeScreenModelTest {
         override fun status(answer: (BurnerRead<BurnerMailStatus>) -> Unit) {
             events.add("$name:status")
             statuses.addLast(answer)
-        }
-
-        override fun indexers(answer: (BurnerRead<List<BurnerIndexer>>) -> Unit) {
-            events.add("$name:indexers")
-            indexerLists.addLast(answer)
         }
 
         override fun codes(sinceMillis: Long, answer: (BurnerRead<List<BurnerCode>>) -> Unit) {
@@ -145,7 +139,7 @@ class BurnerHomeScreenModelTest {
 
     private val counts = BurnerUnread(mapOf("sam@net.example" to 5), mapOf(), 5, complete = true, newestMillis = 0)
     private val mailStatus = BurnerMailStatus(
-        enabled = true, storageFull = false, receiverProblem = "", mailIndexer = false, mailIndexerKnown = true,
+        enabled = true, storageFull = false, mailIndexer = false,
     )
 
     private fun code(expiresIn: Long, value: String = "418207") =
@@ -163,11 +157,6 @@ class BurnerHomeScreenModelTest {
 
     private fun answerStatus(status: BurnerMailStatus = mailStatus) {
         controller.statuses.removeFirst()(BurnerRead.Ok(status))
-        runPosted()
-    }
-
-    private fun answerIndexers(vararg indexers: BurnerIndexer) {
-        controller.indexerLists.removeFirst()(BurnerRead.Ok(indexers.toList()))
         runPosted()
     }
 
@@ -196,11 +185,10 @@ class BurnerHomeScreenModelTest {
         controller.unreads.removeFirst()(BurnerRead.Failed(failure))
         controller.statuses.removeFirst()(BurnerRead.Failed(failure))
         controller.codeLists.removeFirst().second(BurnerRead.Failed(failure))
-        controller.indexerLists.removeFirstOrNull()?.invoke(BurnerRead.Ok(listOf()))
         runPosted()
     }
 
-    private val reads = listOf("book", "unread", "status", "indexers", "codes")
+    private val reads = listOf("book", "unread", "status", "codes")
 
     private fun readsOf(name: String) = reads.map { "$name:$it" }
 
@@ -219,7 +207,6 @@ class BurnerHomeScreenModelTest {
         answerBook(book)
         answerUnread()
         answerStatus()
-        answerIndexers()
         answerCodes(*codes)
         events.clear()
         return model
@@ -278,7 +265,7 @@ class BurnerHomeScreenModelTest {
         answerUnread()
         assertEquals(listOf(5, 5, 0), (home(model).inboxes as BurnerSection.Rows).rows.map { it.unread?.number })
         answerStatus()
-        assertTrue(home(model).indexer is BurnerIndexerLine.None)
+        assertEquals(BurnerIndexerLine.Absent(BurnerIndexerAsk.SET_UP), home(model).indexer)
         // the codes of the last minutes alone are asked for
         assertEquals(now - settings.mailCodeLiveMillis, answerCodes(code(20_000)))
         assertEquals(listOf("418 207"), chips(model).map { it.text })
@@ -307,7 +294,7 @@ class BurnerHomeScreenModelTest {
         repeat(3) { controller.listener.onBookChanged() }
         runPosted()
         // the three cost one read of each, and one more after it
-        assertEquals(listOf("a#1:book", "a#1:status", "a#1:indexers", "a#1:codes"), events)
+        assertEquals(listOf("a#1:book", "a#1:status", "a#1:codes"), events)
         events.clear()
         answerBook()
         answerCodes()
@@ -321,16 +308,63 @@ class BurnerHomeScreenModelTest {
     }
 
     @Test
-    fun theIndexersLineIsReadAgainEachMinute() {
+    fun theIndexerLineRefreshesThroughTheInboxStatus() {
         val model = openModel()
         advance(settings.statusRefreshMillis)
-        assertEquals(listOf("a#1:status", "a#1:indexers"), events)
+        assertEquals(listOf("a#1:status"), events)
         answerStatus(mailStatus.copy(mailIndexer = true))
-        answerIndexers(BurnerIndexer("nas", BurnerIndexerState.ONLINE))
-        assertEquals(BurnerIndexerLine.Receives(BurnerIndexerState.ONLINE, "nas", 0), home(model).indexer)
+        assertEquals(BurnerIndexerLine.Standing, home(model).indexer)
         events.clear()
         advance(settings.statusRefreshMillis)
-        assertEquals(listOf("a#1:status", "a#1:indexers"), events)
+        assertEquals(listOf("a#1:status"), events)
+    }
+
+    @Test
+    fun aRefusedOrUnknownStatusClearsTheClaimWhileOtherMailStatusStays() {
+        val model = shown()
+        answerBook()
+        answerStatus(mailStatus.copy(mailIndexer = true, storageFull = true))
+        assertEquals(BurnerIndexerLine.Standing, home(model).indexer)
+
+        advance(settings.statusRefreshMillis)
+        controller.statuses.removeFirst()(BurnerRead.Failed(BurnerFailure(BurnerFailure.CODE_UNAVAILABLE, "")))
+        runPosted()
+        assertEquals(BurnerIndexerLine.Unknown, home(model).indexer)
+        assertTrue(home(model).storageFull)
+
+        advance(settings.statusRefreshMillis)
+        answerStatus()
+        assertEquals(BurnerIndexerLine.Absent(BurnerIndexerAsk.SET_UP), home(model).indexer)
+
+        advance(settings.statusRefreshMillis)
+        answerStatus(mailStatus.copy(mailIndexer = null))
+        assertEquals(BurnerIndexerLine.Unknown, home(model).indexer)
+    }
+
+    @Test
+    fun theIndexerSlotStopsLoadingWhenTheFirstStatusIsRefused() {
+        val model = shown()
+        answerBook()
+        assertEquals(BurnerIndexerLine.Loading, home(model).indexer)
+        controller.statuses.removeFirst()(BurnerRead.Failed(noMail))
+        runPosted()
+        assertEquals(BurnerIndexerLine.Unknown, home(model).indexer)
+    }
+
+    @Test
+    fun aStatusFromThePreviousOwnerCannotCompleteTheCurrentIndexerSlot() {
+        val model = shown()
+        answerBook()
+        val oldStatus = controller.statuses.removeFirst()
+
+        model.setSidecar(FakeSidecar("b"))
+        answerBook()
+        oldStatus(BurnerRead.Ok(mailStatus.copy(mailIndexer = true)))
+        runPosted()
+        assertEquals(BurnerIndexerLine.Loading, home(model).indexer)
+
+        answerStatus(mailStatus.copy(mailIndexer = null))
+        assertEquals(BurnerIndexerLine.Unknown, home(model).indexer)
     }
 
     @Test
@@ -492,9 +526,8 @@ class BurnerHomeScreenModelTest {
         answerBook()
         answerUnread()
         answerStatus()
-        answerIndexers()
         assertEquals(5, (home(model).inboxes as BurnerSection.Rows).rows[0].unread?.number)
-        assertTrue(home(model).indexer is BurnerIndexerLine.None)
+        assertEquals(BurnerIndexerLine.Absent(BurnerIndexerAsk.SET_UP), home(model).indexer)
         // no failure from before is kept as one
         assertNull(model.ui.banner)
     }

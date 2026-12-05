@@ -5,6 +5,9 @@ import com.bringyour.network.sidecar.SidecarAnswers
 import com.bringyour.network.sidecar.SidecarJson
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+import kotlinx.serialization.json.JsonElement
+import kotlinx.serialization.json.JsonPrimitive
+import kotlinx.serialization.json.booleanOrNull
 import kotlinx.serialization.json.buildJsonObject
 import kotlinx.serialization.json.put
 
@@ -131,9 +134,8 @@ internal object BurnerJson {
         BurnerMailStatus(
             enabled = requireNotNull(status.enabled) { "a status without enabled" },
             storageFull = status.storageFull,
-            receiverProblem = status.receiverProblem,
-            mailIndexer = status.mailIndexer,
-            mailIndexerKnown = status.mailIndexerKnown,
+            mailIndexer = status.mailIndexer.explicitBoolean()
+                .takeIf { status.mailIndexerKnown.explicitBoolean() == true },
         )
     }
 
@@ -303,10 +305,12 @@ private class StatusAnswerJson(
 private class StatusJson(
     val enabled: Boolean? = null,
     @SerialName("storage_full") val storageFull: Boolean = false,
-    @SerialName("receiver_problem") val receiverProblem: String = "",
-    @SerialName("mail_indexer") val mailIndexer: Boolean = false,
-    @SerialName("mail_indexer_known") val mailIndexerKnown: Boolean = false,
+    @SerialName("mail_indexer") val mailIndexer: JsonElement? = null,
+    @SerialName("mail_indexer_known") val mailIndexerKnown: JsonElement? = null,
 )
+
+private fun JsonElement?.explicitBoolean(): Boolean? =
+    (this as? JsonPrimitive)?.takeUnless { it.isString }?.booleanOrNull
 
 @Serializable
 private class CodesAnswerJson(
@@ -330,11 +334,3 @@ private class CheckAnswerJson(
     val available: Boolean? = null,
     val reason: String = "",
 )
-
-/** An indexer's state as the sdk names it (SidecarIndexer.State). A name the app does not know is unknown, never online. */
-internal fun burnerIndexerState(state: String?): BurnerIndexerState = when (state) {
-    "online" -> BurnerIndexerState.ONLINE
-    "busy" -> BurnerIndexerState.BUSY
-    "unreachable" -> BurnerIndexerState.UNREACHABLE
-    else -> BurnerIndexerState.UNKNOWN
-}

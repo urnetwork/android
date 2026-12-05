@@ -39,7 +39,7 @@ internal data class BurnerFacts(
     val waitsForMail: Boolean,
     val unread: BurnerLoad<BurnerUnread>,
     val status: BurnerLoad<BurnerMailStatus>,
-    val indexers: BurnerLoad<List<BurnerIndexer>>,
+    val statusReadFailed: Boolean,
     // newest first, as the sdk lists them
     val codes: List<BurnerCode>,
     val nowMillis: Long,
@@ -175,28 +175,10 @@ internal data class BurnerCodeChip(
 internal sealed interface BurnerIndexerLine {
     data object Loading : BurnerIndexerLine
 
-    // an indexer receives the mail
-    data class Receives(
-        // the search indexers' state, null where none is listed
-        val state: BurnerIndexerState?,
-        val name: String,
-        // when the newest message came, 0 for unknown
-        val lastMailMillis: Long,
-    ) : BurnerIndexerLine
+    data object Standing : BurnerIndexerLine
 
-    // no indexer stands
-    data class None(
-        // something receives while the app is open
-        val receivesWhileOpen: Boolean,
-        // the sdk's words on what that means
-        val copy: String,
-        // why this device does not receive, "" when it does
-        val problem: String,
-        // who may set one up (Q-UI-8)
-        val ask: BurnerIndexerAsk,
-    ) : BurnerIndexerLine
+    data class Absent(val ask: BurnerIndexerAsk) : BurnerIndexerLine
 
-    // it could not be told
     data object Unknown : BurnerIndexerLine
 }
 
@@ -205,7 +187,7 @@ internal enum class BurnerIndexerAsk {
     // an Owner or an Admin
     SET_UP,
 
-    // anyone else
+    // a member whose role is known
     ASK_AN_ADMIN,
 
     // the person's role is not known
@@ -450,39 +432,33 @@ internal fun burnerCodeEnd(code: BurnerCode, settings: BurnerHomeSettings): Long
 internal fun burnerNextCodeEnd(codes: List<BurnerCode>, nowMillis: Long, settings: BurnerHomeSettings): Long? =
     codes.map { burnerCodeEnd(it, settings) }.filter { nowMillis < it }.minOrNull()
 
-/** The line at the top of B1: whether an indexer receives the network's mail. */
+/** The inbox's status can say whether the network has a mail indexer set up. */
 internal fun burnerIndexerLine(facts: BurnerFacts, book: BurnerBook): BurnerIndexerLine {
-    val status = (facts.status as? BurnerLoad.Read)?.value
-    val coverageKnown = BurnerBookPart.COVERAGE !in book.unavailable
-    val standing: Boolean? = when {
-        status != null && status.mailIndexerKnown -> status.mailIndexer
-        coverageKnown && book.coverage == BurnerCoverage.INDEXER -> true
-        facts.status == BurnerLoad.Loading -> return BurnerIndexerLine.Loading
-        coverageKnown -> false
-        else -> null
+    if (facts.statusReadFailed) {
+        return BurnerIndexerLine.Unknown
     }
-    return when (standing) {
-        null -> BurnerIndexerLine.Unknown
-        true -> {
-            val listed = (facts.indexers as? BurnerLoad.Read)?.value.orEmpty()
-            // the sdk lists this person's own first; the one that answers says the most
-            val shown = listed.firstOrNull { it.state == BurnerIndexerState.ONLINE } ?: listed.firstOrNull()
-            BurnerIndexerLine.Receives(
-                state = shown?.state,
-                name = shown?.name.orEmpty(),
-                lastMailMillis = (facts.unread as? BurnerLoad.Read)?.value?.newestMillis ?: 0,
-            )
+    return when (val status = facts.status) {
+        BurnerLoad.Loading -> if (facts.open) BurnerIndexerLine.Loading else BurnerIndexerLine.Unknown
+        is BurnerLoad.Failed -> BurnerIndexerLine.Unknown
+        is BurnerLoad.Read -> when (status.value.mailIndexer) {
+            true -> BurnerIndexerLine.Standing
+            false -> BurnerIndexerLine.Absent(burnerIndexerAsk(facts, book))
+            null -> BurnerIndexerLine.Unknown
         }
-        false -> BurnerIndexerLine.None(
-            receivesWhileOpen = book.coverage != BurnerCoverage.NONE,
-            copy = book.coverageCopy,
-            problem = status?.receiverProblem.orEmpty(),
-            ask = when (book.people.firstOrNull { it.me }?.ownerOrAdmin) {
-                true -> BurnerIndexerAsk.SET_UP
-                false -> BurnerIndexerAsk.ASK_AN_ADMIN
-                null -> BurnerIndexerAsk.NOTHING
-            },
-        )
+    }
+}
+
+private fun burnerIndexerAsk(facts: BurnerFacts, book: BurnerBook): BurnerIndexerAsk {
+    if (facts.bookFailure != null || BurnerBookPart.PEOPLE in book.unavailable) {
+        return BurnerIndexerAsk.NOTHING
+    }
+    val person = book.people.singleOrNull { it.me } ?: return BurnerIndexerAsk.NOTHING
+    if (person.ownerOrAdmin) {
+        return BurnerIndexerAsk.SET_UP
+    }
+    return when (person.role) {
+        "network_admin", "it_admin", "billing_admin", "auditor", "member" -> BurnerIndexerAsk.ASK_AN_ADMIN
+        else -> BurnerIndexerAsk.NOTHING
     }
 }
 

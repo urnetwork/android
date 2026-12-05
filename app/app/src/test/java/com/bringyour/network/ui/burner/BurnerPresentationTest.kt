@@ -64,12 +64,10 @@ class BurnerPresentationTest {
     ) = BurnerLoad.Read(BurnerUnread(addresses, categories, inboxes, complete, newestMillis))
 
     private fun status(
-        indexer: Boolean = false,
-        known: Boolean = true,
+        indexer: Boolean? = false,
         enabled: Boolean = true,
         full: Boolean = false,
-        problem: String = "",
-    ) = BurnerLoad.Read(BurnerMailStatus(enabled, full, problem, indexer, known))
+    ) = BurnerLoad.Read(BurnerMailStatus(enabled = enabled, storageFull = full, mailIndexer = indexer))
 
     private fun facts(
         book: BurnerBook? = book(),
@@ -79,10 +77,10 @@ class BurnerPresentationTest {
         waits: Boolean = false,
         unread: BurnerLoad<BurnerUnread> = BurnerLoad.Loading,
         status: BurnerLoad<BurnerMailStatus> = status(),
-        indexers: BurnerLoad<List<BurnerIndexer>> = BurnerLoad.Read(listOf()),
+        statusReadFailed: Boolean = false,
         codes: List<BurnerCode> = listOf(),
         create: BurnerAddressForm = BurnerAddressForm(),
-    ) = BurnerFacts(host, open, book, failure, waits, unread, status, indexers, codes, now, create)
+    ) = BurnerFacts(host, open, book, failure, waits, unread, status, statusReadFailed, codes, now, create)
 
     private fun body(facts: BurnerFacts) = burnerBody(facts, settings)
 
@@ -631,64 +629,52 @@ class BurnerPresentationTest {
     private fun line(facts: BurnerFacts) = home(facts).indexer
 
     @Test
-    fun anIndexerThatReceivesSaysHowItIsAndWhenMailLastCame() {
-        val online = BurnerIndexer("nas", BurnerIndexerState.ONLINE)
+    fun theInboxStatusOwnsTheIndexerClaim() {
         assertEquals(
-            BurnerIndexerLine.Receives(BurnerIndexerState.ONLINE, "nas", lastMailMillis = 7),
-            line(facts(status = status(indexer = true), indexers = BurnerLoad.Read(listOf(online)), unread = unread(newestMillis = 7))),
-        )
-        // the one that answers says the most, the first of them
-        val away = BurnerIndexer("laptop", BurnerIndexerState.UNREACHABLE)
-        assertEquals(
-            BurnerIndexerLine.Receives(BurnerIndexerState.ONLINE, "nas", 0),
-            line(facts(status = status(indexer = true), indexers = BurnerLoad.Read(listOf(away, online)))),
+            BurnerIndexerLine.Standing,
+            line(facts(book = book(coverage = BurnerCoverage.NONE), status = status(indexer = true), unread = unread(newestMillis = 7))),
         )
         assertEquals(
-            BurnerIndexerLine.Receives(BurnerIndexerState.UNREACHABLE, "laptop", 0),
-            line(facts(status = status(indexer = true), indexers = BurnerLoad.Read(listOf(away)))),
+            BurnerIndexerLine.Absent(BurnerIndexerAsk.SET_UP),
+            line(facts(book = book(coverage = BurnerCoverage.INDEXER), status = status(indexer = false))),
         )
-        // none listed, or the list not read: one is set up, and no more is said
-        for (indexers in listOf(BurnerLoad.Read(listOf<BurnerIndexer>()), BurnerLoad.Loading, BurnerLoad.Failed(BurnerFailure("", "")))) {
-            assertEquals(
-                BurnerIndexerLine.Receives(state = null, name = "", lastMailMillis = 0),
-                line(facts(status = status(indexer = true), indexers = indexers)),
-            )
-        }
     }
 
     @Test
-    fun noIndexerSaysWhatThatMeansInTheSdksWordsAndWhoMaySetOneUp() {
-        assertEquals(
-            BurnerIndexerLine.None(receivesWhileOpen = true, copy = "the sdk's words", problem = "", ask = BurnerIndexerAsk.SET_UP),
-            line(facts()),
-        )
-        assertEquals(
-            BurnerIndexerLine.None(receivesWhileOpen = false, copy = "the sdk's words", problem = "no grant", ask = BurnerIndexerAsk.SET_UP),
-            line(facts(book = book(coverage = BurnerCoverage.NONE), status = status(problem = "no grant"))),
-        )
-        // Q-UI-8: Owners and Admins set one up, others ask
-        fun ask(people: List<BurnerPerson>) = (line(facts(book = book(people = people))) as BurnerIndexerLine.None).ask
-        assertEquals(BurnerIndexerAsk.SET_UP, ask(listOf(BurnerPerson("01", "admin", me = true))))
-        assertEquals(BurnerIndexerAsk.ASK_AN_ADMIN, ask(listOf(BurnerPerson("01", "it_admin", me = true), BurnerPerson("02", "owner", me = false))))
-        // a role that is not known offers nothing
-        assertEquals(BurnerIndexerAsk.NOTHING, ask(listOf()))
+    fun confirmedAbsenceOffersGuidanceForTheCurrentKnownRole() {
+        fun offer(book: BurnerBook, failure: BurnerFailure? = null): BurnerIndexerAsk =
+            (line(facts(book = book, failure = failure)) as BurnerIndexerLine.Absent).ask
+
+        val otherOwner = BurnerPerson("02", "owner", me = false)
+        fun withRole(role: String) = book(people = listOf(BurnerPerson("01", role, me = true), otherOwner))
+
+        for (role in listOf("owner", "admin")) {
+            assertEquals(role, BurnerIndexerAsk.SET_UP, offer(withRole(role)))
+        }
+        for (role in listOf("member", "network_admin", "it_admin", "billing_admin", "auditor")) {
+            assertEquals(role, BurnerIndexerAsk.ASK_AN_ADMIN, offer(withRole(role)))
+        }
+        for (role in listOf("", "unknown", "a role from a future SDK")) {
+            assertEquals(role, BurnerIndexerAsk.NOTHING, offer(withRole(role)))
+        }
+        val refusal = BurnerFailure(BurnerFailure.CODE_UNAVAILABLE, "")
+        assertEquals(BurnerIndexerAsk.NOTHING, offer(book(people = listOf(otherOwner))))
+        assertEquals(BurnerIndexerAsk.NOTHING, offer(book(people = listOf(owner, otherOwner.copy(me = true)))))
+        assertEquals(BurnerIndexerAsk.NOTHING, offer(book(unavailable = mapOf(BurnerBookPart.PEOPLE to refusal))))
+        assertEquals(BurnerIndexerAsk.NOTHING, offer(book(), failure = refusal))
     }
 
     @Test
     fun theLineWaitsForTheStatusAndGuessesNothing() {
-        assertEquals(BurnerIndexerLine.Loading, line(facts(status = BurnerLoad.Loading)))
-        // the book alone says one receives
-        assertTrue(line(facts(book = book(coverage = BurnerCoverage.INDEXER), status = BurnerLoad.Loading)) is BurnerIndexerLine.Receives)
-        // a status that cannot tell leaves it to the coverage
-        assertTrue(line(facts(status = status(known = false))) is BurnerIndexerLine.None)
-        assertTrue(line(facts(book = book(coverage = BurnerCoverage.INDEXER), status = status(known = false))) is BurnerIndexerLine.Receives)
-        // neither can tell: nothing is claimed, not even that there is none
-        val blind = book(unavailable = mapOf(BurnerBookPart.COVERAGE to BurnerFailure("", "")))
-        assertEquals(BurnerIndexerLine.Unknown, line(facts(book = blind, status = status(known = false))))
-        assertEquals(BurnerIndexerLine.Unknown, line(facts(book = blind, status = BurnerLoad.Failed(BurnerFailure("", "")))))
-        // the status knows, whatever the coverage
-        assertTrue(line(facts(book = blind, status = status(indexer = true))) is BurnerIndexerLine.Receives)
-        assertTrue(line(facts(book = blind, status = status(indexer = false))) is BurnerIndexerLine.None)
+        val refusal = BurnerLoad.Failed(BurnerFailure(BurnerFailure.CODE_UNAVAILABLE, ""))
+        for (coverage in BurnerCoverage.entries) {
+            val book = book(coverage = coverage)
+            assertEquals(BurnerIndexerLine.Loading, line(facts(book = book, status = BurnerLoad.Loading)))
+            assertEquals(BurnerIndexerLine.Unknown, line(facts(book = book, status = status(indexer = null))))
+            assertEquals(BurnerIndexerLine.Unknown, line(facts(book = book, status = refusal)))
+        }
+        assertEquals(BurnerIndexerLine.Unknown, line(facts(open = false, status = BurnerLoad.Loading)))
+        assertEquals(BurnerIndexerLine.Unknown, line(facts(status = status(indexer = true), statusReadFailed = true)))
     }
 
     @Test

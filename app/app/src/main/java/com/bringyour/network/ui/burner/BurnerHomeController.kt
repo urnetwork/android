@@ -3,11 +3,10 @@ package com.bringyour.network.ui.burner
 import com.bringyour.network.sidecar.SidecarAnswer
 
 /**
- * What Burner's home (B1, B2, B9) asks of one open Sidecar: its Mail's Book()
- * and Inbox() and its Search's indexers (the sdk's sidecar_mail_book.go,
- * sidecar_mail_inbox.go and sidecar_search_remote_host.go). Every call returns
- * at once and answers once, on any thread; [BurnerHomeScreenModel] posts each
- * answer to the main thread.
+ * What Burner's home (B1, B2, B9) asks of one open Sidecar's Mail Book()
+ * and Inbox() (the SDK's sidecar_mail_book.go and sidecar_mail_inbox.go).
+ * Every call returns at once and answers once, on any thread.
+ * [BurnerHomeScreenModel] posts each answer to the main thread.
  *
  * Nothing here names a `com.bringyour.sdk` type, so a JVM test drives the
  * screen over a fake.
@@ -19,11 +18,8 @@ internal interface BurnerHomeController : BurnerSource {
     // the unread counts
     fun unread(answer: (BurnerRead<BurnerUnread>) -> Unit)
 
-    // mail's own status: whether an indexer receives it
+    // mail's own status, including whether a mail indexer is set up
     fun status(answer: (BurnerRead<BurnerMailStatus>) -> Unit)
-
-    // the indexers this device may search, its own first
-    fun indexers(answer: (BurnerRead<List<BurnerIndexer>>) -> Unit)
 
     // the one-time codes made or received since [sinceMillis], newest first
     fun codes(sinceMillis: Long, answer: (BurnerRead<List<BurnerCode>>) -> Unit)
@@ -180,21 +176,11 @@ internal data class BurnerUnread(
 internal data class BurnerMailStatus(
     val enabled: Boolean,
     val storageFull: Boolean,
-    // why this device does not receive, "" when it does
-    val receiverProblem: String,
-    val mailIndexer: Boolean,
-    // whether that could be told
-    val mailIndexerKnown: Boolean,
+    // Whether a mail indexer is set up, null when the SDK could not tell.
+    val mailIndexer: Boolean?,
 )
 
 internal enum class BurnerIndexerState { ONLINE, BUSY, UNREACHABLE, UNKNOWN }
-
-/** One indexer of Search's GetIndexers. */
-internal data class BurnerIndexer(
-    // its device name, "" for none
-    val name: String,
-    val state: BurnerIndexerState,
-)
 
 /** One one-time code. Never logged, and never kept past the screen. */
 internal data class BurnerCode(

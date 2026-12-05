@@ -2,7 +2,6 @@ package com.bringyour.network.ui.burner
 
 import android.text.BidiFormatter
 import android.text.TextDirectionHeuristics
-import android.text.format.DateUtils
 import androidx.annotation.StringRes
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -63,6 +62,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -70,9 +70,12 @@ import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.ProgressBarRangeInfo
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.progressBarRangeInfo
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextStyle
@@ -98,11 +101,12 @@ import com.bringyour.network.ui.components.SkeletonGroup
 import com.bringyour.network.ui.components.SkeletonLine
 import com.bringyour.network.ui.components.URButton
 import com.bringyour.network.ui.components.expandableRow
+import com.bringyour.network.ui.components.focusRing
+import com.bringyour.network.ui.components.skeletonShimmer
 import com.bringyour.network.ui.components.tabletReadableColumn
 import com.bringyour.network.ui.theme.Amber
 import com.bringyour.network.ui.theme.Black
 import com.bringyour.network.ui.theme.BlueMedium
-import com.bringyour.network.ui.theme.Green
 import com.bringyour.network.ui.theme.MainBorderBase
 import com.bringyour.network.ui.theme.OffBlack
 import com.bringyour.network.ui.theme.OffWhite
@@ -115,8 +119,8 @@ import kotlinx.coroutines.delay
 
 /**
  * The Burner tab's first screen: B1, the person's inboxes, groups and
- * categories over the sdk's Mail Book() and Inbox(), with whether an indexer
- * receives their mail at the top, and B2, the same screen before they have an
+ * categories over the SDK's Mail Book() and Inbox(), with the mail indexer
+ * setup status at the top, and B2, the same screen before they have an
  * address, which asks them to make one. Each row opens its screen
  * (BurnerNavGraph.kt).
  *
@@ -195,7 +199,7 @@ private fun BurnerHomeContent(
             ui.banner?.let { BurnerBannerLine(banner = it, retry = actions::retry) }
             when (val body = ui.body) {
                 is BurnerBody.Host -> BurnerHostLines(words = body.words)
-                BurnerBody.Loading -> BurnerHomeLoading()
+                BurnerBody.Loading -> BurnerHomeLoading(open)
                 BurnerBody.NotReady -> BurnerCentered {
                     BurnerCenteredLine(stringResource(id = R.string.burner_not_ready))
                     Spacer(modifier = Modifier.height(16.dp))
@@ -325,19 +329,21 @@ internal fun BurnerCentered(content: @Composable () -> Unit) {
 
 /** Bars where the home will be, its rows' size. */
 @Composable
-private fun BurnerHomeLoading() {
-    SkeletonGroup(modifier = Modifier.fillMaxSize().padding(horizontal = 16.dp)) {
-        SkeletonLine(height = 56.dp, cornerRadius = 14.dp)
-        Spacer(modifier = Modifier.height(12.dp))
-        SkeletonLine(height = 44.dp, cornerRadius = 12.dp)
-        Spacer(modifier = Modifier.height(24.dp))
-        SkeletonBar(width = 72.dp, height = 12.dp)
-        Spacer(modifier = Modifier.height(12.dp))
-        SkeletonLine(height = 180.dp, cornerRadius = 16.dp)
-        Spacer(modifier = Modifier.height(24.dp))
-        SkeletonBar(width = 96.dp, height = 12.dp)
-        Spacer(modifier = Modifier.height(12.dp))
-        SkeletonLine(height = 120.dp, cornerRadius = 16.dp)
+private fun BurnerHomeLoading(open: (BurnerRoute) -> Unit) {
+    Column(modifier = Modifier.fillMaxSize().padding(start = 16.dp, top = 8.dp, end = 16.dp)) {
+        BurnerIndexerCard(line = BurnerIndexerLine.Loading, open = open)
+        SkeletonGroup {
+            Spacer(modifier = Modifier.height(12.dp))
+            SkeletonLine(height = 44.dp, cornerRadius = 12.dp)
+            Spacer(modifier = Modifier.height(24.dp))
+            SkeletonBar(width = 72.dp, height = 12.dp)
+            Spacer(modifier = Modifier.height(12.dp))
+            SkeletonLine(height = 180.dp, cornerRadius = 16.dp)
+            Spacer(modifier = Modifier.height(24.dp))
+            SkeletonBar(width = 96.dp, height = 12.dp)
+            Spacer(modifier = Modifier.height(12.dp))
+            SkeletonLine(height = 120.dp, cornerRadius = 16.dp)
+        }
     }
 }
 
@@ -362,7 +368,7 @@ private fun BurnerHomeList(
         contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 8.dp, bottom = 24.dp),
     ) {
         item(key = "indexer") {
-            BurnerIndexerCard(line = home.indexer, settings = settings, open = open)
+            BurnerIndexerCard(line = home.indexer, open = open)
         }
         if (home.storageFull) {
             item(key = "storage-full") {
@@ -578,95 +584,77 @@ internal fun BurnerNoteLine(text: String, color: Color, message: String = "") {
     }
 }
 
-/** Whether an indexer receives the mail while the app is closed. */
+private val BurnerIndexerShape = RoundedCornerShape(14.dp)
+
+/** Whether the network has a mail indexer set up. */
 @Composable
 private fun BurnerIndexerCard(
     line: BurnerIndexerLine,
-    settings: BurnerHomeSettings,
     open: (BurnerRoute) -> Unit,
 ) {
-    when (line) {
-        BurnerIndexerLine.Loading -> SkeletonGroup {
-            SkeletonLine(height = 56.dp, cornerRadius = 14.dp)
+    val standing = stringResource(R.string.burner_indexer_standing)
+    val absent = stringResource(R.string.burner_indexer_not_set_up)
+    val unknown = stringResource(R.string.burner_indexer_unknown)
+    val setUp = stringResource(R.string.burner_indexer_set_up)
+    val ask = stringResource(R.string.burner_indexer_ask)
+
+    Box(Modifier.fillMaxWidth()) {
+        // Reserve the tallest actual row at this width and font scale.
+        Box(Modifier.fillMaxWidth().alpha(0f).clearAndSetSemantics {}) {
+            BurnerIndexerBox(title = standing, color = TextMuted)
+            BurnerIndexerBox(title = absent, color = Amber, action = setUp)
+            BurnerIndexerBox(title = absent, color = Amber, detail = ask)
+            BurnerIndexerBox(title = unknown, color = TextMuted)
         }
-        BurnerIndexerLine.Unknown -> BurnerIndexerBox(
-            color = TextMuted,
-            title = stringResource(id = R.string.burner_indexer_unknown),
-            onClick = { open(BurnerRoute.Indexer) },
-        )
-        is BurnerIndexerLine.Receives -> {
-            val titleId = when (line.state) {
-                BurnerIndexerState.ONLINE -> R.string.burner_indexer_online
-                BurnerIndexerState.BUSY -> R.string.burner_indexer_busy
-                BurnerIndexerState.UNREACHABLE -> R.string.burner_indexer_unreachable
-                BurnerIndexerState.UNKNOWN, null -> R.string.burner_indexer_standing
+
+        if (line == BurnerIndexerLine.Loading) {
+            val label = stringResource(R.string.burner_indexer)
+            Box(
+                Modifier
+                    .matchParentSize()
+                    .clip(BurnerIndexerShape)
+                    .background(MainBorderBase)
+                    .skeletonShimmer()
+                    .clearAndSetSemantics {
+                        contentDescription = label
+                        progressBarRangeInfo = ProgressBarRangeInfo.Indeterminate
+                    },
+            )
+        } else {
+            val title = when (line) {
+                BurnerIndexerLine.Standing -> standing
+                is BurnerIndexerLine.Absent -> absent
+                BurnerIndexerLine.Unknown, BurnerIndexerLine.Loading -> unknown
             }
-            val color = when (line.state) {
-                BurnerIndexerState.ONLINE -> Green
-                BurnerIndexerState.BUSY, BurnerIndexerState.UNREACHABLE -> Amber
-                BurnerIndexerState.UNKNOWN, null -> TextMuted
-            }
+            val offer = (line as? BurnerIndexerLine.Absent)?.ask
             BurnerIndexerBox(
-                color = color,
-                title = stringResource(id = titleId),
-                onClick = { open(BurnerRoute.Indexer) },
-            ) {
-                val now by rememberClock(everyMillis = settings.statusRefreshMillis, runs = 0 < line.lastMailMillis)
-                val details = listOfNotNull(
-                    line.name.takeIf { it.isNotEmpty() },
-                    // one that cannot be reached may not be receiving either
-                    stringResource(id = R.string.burner_indexer_receives)
-                        .takeIf { line.state != BurnerIndexerState.UNREACHABLE },
-                    if (0 < line.lastMailMillis) burnerLastMailText(line.lastMailMillis, now) else null,
-                )
-                BurnerIndexerDetail(details.joinToString(" · "))
-            }
-        }
-        is BurnerIndexerLine.None -> BurnerIndexerBox(
-            color = Amber,
-            title = stringResource(
-                id = if (line.receivesWhileOpen) R.string.burner_indexer_none else R.string.burner_indexer_no_receiver,
-            ),
-            action = stringResource(id = R.string.burner_indexer_set_up)
-                .takeIf { line.ask == BurnerIndexerAsk.SET_UP },
-            onClick = { open(BurnerRoute.Indexer) },
-        ) {
-            // the sdk's own words on what it means
-            if (line.copy.isNotEmpty()) {
-                BurnerIndexerDetail(line.copy)
-            }
-            if (line.problem.isNotEmpty()) {
-                BurnerIndexerDetail(line.problem)
-            }
-            if (line.ask == BurnerIndexerAsk.ASK_AN_ADMIN) {
-                BurnerIndexerDetail(stringResource(id = R.string.burner_indexer_ask))
-            }
+                title = title,
+                color = if (line is BurnerIndexerLine.Absent) Amber else TextMuted,
+                modifier = Modifier
+                    .matchParentSize()
+                    .focusRing(shape = BurnerIndexerShape)
+                    .clip(BurnerIndexerShape)
+                    .clickable(role = Role.Button) { open(BurnerRoute.Indexer) },
+                action = setUp.takeIf { offer == BurnerIndexerAsk.SET_UP },
+                detail = ask.takeIf { offer == BurnerIndexerAsk.ASK_AN_ADMIN },
+            )
         }
     }
 }
 
 @Composable
-private fun burnerLastMailText(lastMailMillis: Long, now: Long): String = stringResource(
-    id = R.string.burner_indexer_last_mail,
-    // the platform's own words, such as 2 minutes ago
-    DateUtils.getRelativeTimeSpanString(minOf(lastMailMillis, now), now, DateUtils.MINUTE_IN_MILLIS).toString(),
-)
-
-@Composable
 private fun BurnerIndexerBox(
-    color: Color,
     title: String,
-    onClick: () -> Unit,
+    color: Color,
+    modifier: Modifier = Modifier,
     action: String? = null,
-    details: @Composable () -> Unit = {},
+    detail: String? = null,
 ) {
     Row(
-        modifier = Modifier
+        modifier = modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(14.dp))
-            .background(color.copy(alpha = 0.08f))
-            .border(1.dp, color.copy(alpha = 0.24f), RoundedCornerShape(14.dp))
-            .clickable(role = Role.Button, onClick = onClick)
+            .background(color.copy(alpha = 0.08f), BurnerIndexerShape)
+            .border(1.dp, color.copy(alpha = 0.24f), BurnerIndexerShape)
             .heightIn(min = 56.dp)
             .padding(horizontal = 12.dp, vertical = 10.dp),
         horizontalArrangement = Arrangement.spacedBy(11.dp),
@@ -675,7 +663,9 @@ private fun BurnerIndexerBox(
         Box(modifier = Modifier.size(8.dp).clip(RoundedCornerShape(50)).background(color))
         Column(modifier = Modifier.weight(1f)) {
             Text(title, style = MaterialTheme.typography.bodyMedium, color = OffWhite)
-            details()
+            if (detail != null) {
+                Text(detail, style = MaterialTheme.typography.bodySmall, color = TextMuted)
+            }
             if (action != null) {
                 Text(
                     action,
@@ -692,11 +682,6 @@ private fun BurnerIndexerBox(
             modifier = Modifier.size(20.dp),
         )
     }
-}
-
-@Composable
-private fun BurnerIndexerDetail(text: String) {
-    Text(text, style = MaterialTheme.typography.bodySmall, color = TextMuted)
 }
 
 /** Opens search (B5). Nothing is typed here. */
@@ -1072,7 +1057,7 @@ private fun previewInbox(kind: BurnerInboxKind, address: String, unread: Int) = 
 
 // synthetic, as the sdk's own tests have it
 private val previewHome = BurnerHome(
-    indexer = BurnerIndexerLine.Receives(state = BurnerIndexerState.ONLINE, name = "nas", lastMailMillis = 0),
+    indexer = BurnerIndexerLine.Standing,
     storageFull = false,
     inboxes = BurnerSection.Rows(
         listOf(
@@ -1132,9 +1117,7 @@ private fun BurnerFirstRunPreview() {
             open = true,
             body = BurnerBody.Home(
                 previewHome.copy(
-                    indexer = BurnerIndexerLine.None(
-                        receivesWhileOpen = true, copy = "", problem = "", ask = BurnerIndexerAsk.SET_UP,
-                    ),
+                    indexer = BurnerIndexerLine.Absent(BurnerIndexerAsk.SET_UP),
                     inboxes = BurnerSection.Rows(listOf(previewInbox(BurnerInboxKind.ADMIN, "admin@net.example", 1))),
                     create = BurnerAddressForm(text = "sam", suffix = "@net.example", check = BurnerCheck.Available),
                     canAddInbox = false,

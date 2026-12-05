@@ -5,7 +5,6 @@ import androidx.lifecycle.viewModelScope
 import com.bringyour.network.sidecar.SidecarAnswer
 import com.bringyour.network.sidecar.SidecarHost
 import com.bringyour.network.sidecar.SidecarSdkAccess
-import com.bringyour.network.sidecar.executeOrDrop
 import com.bringyour.network.ui.burner.compose.BurnerOutboxLine
 import com.bringyour.network.ui.burner.compose.BurnerSends
 import com.bringyour.network.ui.burner.compose.burnerOutboxLine
@@ -95,10 +94,10 @@ internal interface BurnerHomeActions {
     fun dismissNewInbox()
 }
 
-/** [BurnerHomeController] over the sdk's Mail and Search, its calls on [worker]. */
+/** [BurnerHomeController] over the SDK's Mail, with its calls on [worker]. */
 private class SdkBurnerHomeController(
-    private val sidecar: Sidecar,
-    private val worker: ExecutorService,
+    sidecar: Sidecar,
+    worker: ExecutorService,
     listener: BurnerMailListener,
 ) : BurnerHomeController {
     private val sdk = SdkBurnerMail(sidecar, worker, listener)
@@ -119,24 +118,6 @@ private class SdkBurnerHomeController(
 
     override fun checkAddress(localPart: String, answer: (BurnerRead<BurnerAddressCheck>) -> Unit) =
         sdk.read(answer) { mail -> BurnerJson.check(mail.book().checkAddress(localPart)) }
-
-    // search is nil where the device runs none, which lists no indexer
-    override fun indexers(answer: (BurnerRead<List<BurnerIndexer>>) -> Unit) {
-        worker.executeOrDrop {
-            answer(
-                try {
-                    val listed = sidecar.search?.indexers
-                    BurnerRead.Ok(
-                        (0 until (listed?.len() ?: 0)).mapNotNull { listed?.get(it) }.map { indexer ->
-                            BurnerIndexer(name = indexer.name.orEmpty(), state = burnerIndexerState(indexer.state))
-                        },
-                    )
-                } catch (e: Throwable) {
-                    sdk.failed(e)
-                },
-            )
-        }
-    }
 
     override fun createAddress(localPart: String, answer: (SidecarAnswer) -> Unit) =
         sdk.act(answer) { mail -> mail.book().createAddress(BurnerJson.createAddressRequest(localPart)) }

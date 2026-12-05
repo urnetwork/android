@@ -16,8 +16,8 @@ internal data class BurnerHomeUi(
 )
 
 /**
- * The state machine of Burner's home (B1, B2, B9) over the sdk's Mail Book()
- * and Inbox() and its Search's indexers. Main-thread confined;
+ * The state machine of Burner's home (B1, B2, B9) over the SDK's Mail Book()
+ * and Inbox(). Main-thread confined;
  * [BurnerHomeViewModel] binds it to the host, the open Sidecar, the screen and
  * the person's profile name.
  *
@@ -78,7 +78,7 @@ internal class BurnerHomeScreenModel<S : Any>(
     private var bookFailure: BurnerFailure? = null
     private var unread: BurnerLoad<BurnerUnread> = BurnerLoad.Loading
     private var status: BurnerLoad<BurnerMailStatus> = BurnerLoad.Loading
-    private var indexers: BurnerLoad<List<BurnerIndexer>> = BurnerLoad.Loading
+    private var statusReadFailed = false
     private var codes: List<BurnerCode> = listOf()
 
     private var statusTimer: BurnerTimer? = null
@@ -90,7 +90,6 @@ internal class BurnerHomeScreenModel<S : Any>(
     private val bookReads = session.reads<BurnerBook>({ opened, answer -> opened.book(answer) }, ::onBook)
     private val unreadReads = session.reads<BurnerUnread>({ opened, answer -> opened.unread(answer) }, ::onUnread)
     private val statusReads = session.reads<BurnerMailStatus>({ opened, answer -> opened.status(answer) }, ::onStatus)
-    private val indexerReads = session.reads<List<BurnerIndexer>>({ opened, answer -> opened.indexers(answer) }, ::onIndexers)
     private val codeReads = session.reads<List<BurnerCode>>(
         { opened, answer -> opened.codes((nowMillis() - settings.mailCodeLiveMillis).coerceAtLeast(0), answer) },
         ::onCodes,
@@ -173,7 +172,7 @@ internal class BurnerHomeScreenModel<S : Any>(
         bookFailure = null
         unread = BurnerLoad.Loading
         status = BurnerLoad.Loading
-        indexers = BurnerLoad.Loading
+        statusReadFailed = false
         dropCodes()
         newInboxOpen = false
         ownAddress.forget()
@@ -195,7 +194,6 @@ internal class BurnerHomeScreenModel<S : Any>(
         statusTimer?.cancel()
         statusTimer = null
         statusReads.read()
-        indexerReads.read()
     }
 
     // the book changed: the coverage and mail's status change with it
@@ -235,6 +233,9 @@ internal class BurnerHomeScreenModel<S : Any>(
     }
 
     private fun onStatus(answer: BurnerRead<BurnerMailStatus>) {
+        // The mail-off and storage display can keep their last answer. The indexer line
+        // needs a successful Status read before it can make a claim again.
+        statusReadFailed = answer is BurnerRead.Failed
         status = loadOf(answer, status)
         if (session.visible) {
             statusTimer?.cancel()
@@ -243,10 +244,6 @@ internal class BurnerHomeScreenModel<S : Any>(
                 if (bookFailure?.code == BurnerFailure.CODE_NO_MAIL) refresh() else readStatus()
             }
         }
-    }
-
-    private fun onIndexers(answer: BurnerRead<List<BurnerIndexer>>) {
-        indexers = loadOf(answer, indexers)
     }
 
     private fun onCodes(answer: BurnerRead<List<BurnerCode>>) {
@@ -339,7 +336,7 @@ internal class BurnerHomeScreenModel<S : Any>(
         waitsForMail = session.waitsForMail(bookFailure),
         unread = unread,
         status = status,
-        indexers = indexers,
+        statusReadFailed = statusReadFailed,
         codes = codes,
         nowMillis = nowMillis(),
         create = ownAddress.form,
