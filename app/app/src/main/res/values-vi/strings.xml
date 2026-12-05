@@ -368,6 +368,8 @@
     <string name="burner_look_further">Tìm xa hơn</string>
     <string name="burner_mail_off">Thư chưa được bật cho mạng này</string>
     <string name="burner_mail_off_line">Sắp có thể bật từ ứng dụng.</string>
+    <string name="burner_mail_tools">Công cụ email</string>
+    <string name="burner_mail_tools_checking_access">Đang kiểm tra quyền truy cập công cụ email</string>
     <string name="burner_mark_spam">Đánh dấu là thư rác</string>
     <string name="burner_mark_unread">Đánh dấu chưa đọc</string>
     <string name="burner_maybe_sent">Thư này có thể đã được gửi. Hãy xem trong Đã gửi trước khi gửi lại.</string>

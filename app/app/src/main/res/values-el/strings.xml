@@ -368,6 +368,8 @@
     <string name="burner_look_further">Αναζήτηση σε παλαιότερα</string>
     <string name="burner_mail_off">Η αλληλογραφία δεν έχει ενεργοποιηθεί ακόμη για αυτό το δίκτυο</string>
     <string name="burner_mail_off_line">Η ενεργοποίηση από την εφαρμογή έρχεται σύντομα.</string>
+    <string name="burner_mail_tools">Εργαλεία αλληλογραφίας</string>
+    <string name="burner_mail_tools_checking_access">Έλεγχος πρόσβασης στα εργαλεία αλληλογραφίας</string>
     <string name="burner_mark_spam">Σήμανση ως ανεπιθύμητο</string>
     <string name="burner_mark_unread">Σήμανση ως μη αναγνωσμένο</string>
     <string name="burner_maybe_sent">Αυτό το μήνυμα μπορεί να έχει ήδη σταλεί. Δείτε στα Απεσταλμένα πριν το στείλετε ξανά.</string>

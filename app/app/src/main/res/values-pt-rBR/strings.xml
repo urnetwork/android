@@ -368,6 +368,8 @@
     <string name="burner_look_further">Procurar mais atrás</string>
     <string name="burner_mail_off">O e-mail ainda não está ativado nesta rede</string>
     <string name="burner_mail_off_line">Em breve você poderá ativá-lo pelo app.</string>
+    <string name="burner_mail_tools">Ferramentas de e-mail</string>
+    <string name="burner_mail_tools_checking_access">Verificando o acesso às ferramentas de e-mail</string>
     <string name="burner_mark_spam">Marcar como spam</string>
     <string name="burner_mark_unread">Marcar como não lido</string>
     <string name="burner_maybe_sent">Esta mensagem pode já ter sido enviada. Veja em Enviados antes de enviar novamente.</string>

@@ -368,6 +368,8 @@
     <string name="burner_look_further">Искать дальше</string>
     <string name="burner_mail_off">Почта для этой сети пока не включена</string>
     <string name="burner_mail_off_line">Скоро её можно будет включить в приложении.</string>
+    <string name="burner_mail_tools">Инструменты почты</string>
+    <string name="burner_mail_tools_checking_access">Проверка доступа к инструментам почты</string>
     <string name="burner_mark_spam">Отметить как спам</string>
     <string name="burner_mark_unread">Отметить как непрочитанное</string>
     <string name="burner_maybe_sent">Возможно, это письмо уже отправлено. Загляните в «Отправленные», прежде чем отправлять снова.</string>

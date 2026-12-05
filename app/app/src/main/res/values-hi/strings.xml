@@ -368,6 +368,8 @@
     <string name="burner_look_further">और पीछे देखें</string>
     <string name="burner_mail_off">इस नेटवर्क के लिए मेल अभी चालू नहीं है</string>
     <string name="burner_mail_off_line">ऐप से इसे चालू करना जल्द आ रहा है।</string>
+    <string name="burner_mail_tools">ईमेल टूल</string>
+    <string name="burner_mail_tools_checking_access">ईमेल टूल का ऐक्सेस जाँचा जा रहा है</string>
     <string name="burner_mark_spam">स्पैम चिह्नित करें</string>
     <string name="burner_mark_unread">अपठित चिह्नित करें</string>
     <string name="burner_maybe_sent">हो सकता है यह संदेश भेजा जा चुका हो। दोबारा भेजने से पहले “भेजे गए” में देखें।</string>

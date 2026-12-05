@@ -368,6 +368,8 @@
     <string name="burner_look_further">继续往前查找</string>
     <string name="burner_mail_off">此网络尚未开启邮件</string>
     <string name="burner_mail_off_line">即将支持在应用中开启。</string>
+    <string name="burner_mail_tools">邮件工具</string>
+    <string name="burner_mail_tools_checking_access">正在检查邮件工具的访问权限</string>
     <string name="burner_mark_spam">标为垃圾邮件</string>
     <string name="burner_mark_unread">标为未读</string>
     <string name="burner_maybe_sent">这封邮件可能已经发送。重新发送前，请先查看“已发送”。</string>

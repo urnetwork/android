@@ -368,6 +368,8 @@
     <string name="burner_look_further">さらに前を探す</string>
     <string name="burner_mail_off">このネットワークではまだメールが有効ではありません</string>
     <string name="burner_mail_off_line">アプリから有効にする機能は近日公開です。</string>
+    <string name="burner_mail_tools">メールツール</string>
+    <string name="burner_mail_tools_checking_access">メールツールへのアクセスを確認しています</string>
     <string name="burner_mark_spam">迷惑メールにする</string>
     <string name="burner_mark_unread">未読にする</string>
     <string name="burner_maybe_sent">このメッセージはすでに送信された可能性があります。もう一度送る前に「送信済み」を確認してください。</string>

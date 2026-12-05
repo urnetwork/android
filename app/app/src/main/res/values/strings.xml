@@ -371,6 +371,8 @@
     <string name="burner_look_further">Look further back</string>
     <string name="burner_mail_off">Mail isn’t on for this network yet</string>
     <string name="burner_mail_off_line">Turning it on from the app is coming soon.</string>
+    <string name="burner_mail_tools">Mail tools</string>
+    <string name="burner_mail_tools_checking_access">Checking access to mail tools</string>
     <string name="burner_mark_spam">Mark as spam</string>
     <string name="burner_mark_unread">Mark as unread</string>
     <string name="burner_maybe_sent">This may have been sent already. Look in Sent before you send it again.</string>
