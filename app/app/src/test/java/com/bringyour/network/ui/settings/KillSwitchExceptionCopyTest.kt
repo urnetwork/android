@@ -39,10 +39,11 @@ class KillSwitchExceptionCopyTest {
         }
     }
 
+    /** Public IPv6 destinations (documentation addresses here) are captured. */
     @Test
     fun theTunnelCapturesPublicIpv6() {
         val routes = vpnRoutes(VpnRouteFixtures.captureRoutesIpv6)
-        for (address in listOf("2606:4700:4700::1111", "2a00:1450:4001:80b::200e")) {
+        for (address in listOf("2001:db8::1111", "2001:db8:4001:80b::200e")) {
             assertTrue(
                 "$address is not captured",
                 routes.any { VpnRouteFixtures.contains(it, address) },

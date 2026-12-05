@@ -4,12 +4,13 @@ import java.net.InetAddress
 
 /**
  * The tunnel's routes as the VPN builder takes them. The sdk owns the one list
- * of local destinations the tunnel never captures (the private networks,
- * link-local, multicast and broadcast; tunnel_local_routes.go) and hands it
- * out as "address/length" strings: the excluded routes
- * (Sdk.getTunnelExcludedRoutesIpv4/Ipv6) and their exact complement, the
- * capture routes (Sdk.getTunnelCaptureRoutesIpv4/Ipv6). This file only turns
- * those strings into routes.
+ * of local destinations the tunnel never captures (the private networks, the
+ * shared address space, link-local, multicast and broadcast;
+ * tunnel_local_routes.go) and hands it out as "address/length" strings: the
+ * excluded routes (Sdk.getTunnelExcludedRoutesIpv4/Ipv6) and their exact
+ * complement, the capture routes (Sdk.getTunnelCaptureRoutesIpv4/Ipv6). This
+ * file only turns those strings into routes; configureVpnTunnel
+ * (VpnTunnelBuilder.kt) installs them.
  *
  * Pure (no Android runtime) and strict: an address is a numeric literal and is
  * never looked up as a name, which on the main thread would be network I/O.
