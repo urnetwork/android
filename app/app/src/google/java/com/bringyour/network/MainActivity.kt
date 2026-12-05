@@ -126,6 +126,12 @@ class MainActivity: AppCompatActivity() {
                 app.whenApplicationStateReady(this) {
                     app.startVpnService()
                 }
+            } else {
+                // declined: the connect it was asked for is cleared, and the
+                // app's own starts do not ask again (vpnPermissionDeclined)
+                app.whenApplicationStateReady(this) {
+                    app.vpnPermissionDeclined()
+                }
             }
         }
 
