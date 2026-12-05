@@ -32,7 +32,6 @@ import com.bringyour.sdk.DeviceLocal
 import com.bringyour.sdk.Sdk
 import com.bringyour.sdk.Sub
 import com.bringyour.sdk.WindowStatus
-import java.net.InetAddress
 import java.util.concurrent.atomic.AtomicReference
 import kotlin.concurrent.thread
 import kotlin.math.roundToInt
@@ -881,63 +880,29 @@ import kotlin.math.roundToInt
                 for (dnsIpv6 in tunnelDnsIpv6s) {
                     builder.addDnsServer(dnsIpv6)
                 }
+            // The routes come from the sdk's one list of local destinations
+            // the tunnel never captures (tunnel_local_routes.go): the private
+            // networks, link-local, multicast and broadcast of both families
+            // stay on the native network, so the lan (router, printers,
+            // casting, a nas) stays reachable in every capturing mode. DNS is
+            // unaffected: the stand-ins above are public addresses inside the
+            // capture routes.
             if (Build.VERSION_CODES.TIRAMISU <= Build.VERSION.SDK_INT) {
                 builder.addRoute("0.0.0.0", 0)
-                builder.excludeRoute(IpPrefix(InetAddress.getByName("10.0.0.0"), 8))
-                builder.excludeRoute(IpPrefix(InetAddress.getByName("172.16.0.0"), 12))
-                builder.excludeRoute(IpPrefix(InetAddress.getByName("192.168.0.0"), 16))
+                for (route in vpnRoutes(sdkStringListToList(Sdk.getTunnelExcludedRoutesIpv4()))) {
+                    builder.excludeRoute(IpPrefix(route.inetAddress(), route.prefixLength))
+                }
             } else {
-                /*
-                python script:
-
-                n = [ipaddress.ip_network('0.0.0.0/0')]
-                for m in [ipaddress.ip_network('10.0.0.0/8'), ipaddress.ip_network('172.16.0.0/12'), ipaddress.ip_network('192.168.0.0/16')]:
-                    n = [
-                        b
-                        for a in n
-                        for b in (list(a.address_exclude(m)) if a.overlaps(m) else [a])
-                    ]
-                for a in n:
-                    print('builder.addRoute("{}", {})'.format(a.network_address, a.prefixlen))
-                */
-                builder.addRoute("224.0.0.0", 3)
-                builder.addRoute("208.0.0.0", 4)
-                builder.addRoute("200.0.0.0", 5)
-                builder.addRoute("196.0.0.0", 6)
-                builder.addRoute("194.0.0.0", 7)
-                builder.addRoute("193.0.0.0", 8)
-                builder.addRoute("192.0.0.0", 9)
-                builder.addRoute("192.192.0.0", 10)
-                builder.addRoute("192.128.0.0", 11)
-                builder.addRoute("192.176.0.0", 12)
-                builder.addRoute("192.160.0.0", 13)
-                builder.addRoute("192.172.0.0", 14)
-                builder.addRoute("192.170.0.0", 15)
-                builder.addRoute("192.169.0.0", 16)
-                builder.addRoute("128.0.0.0", 3)
-                builder.addRoute("176.0.0.0", 4)
-                builder.addRoute("160.0.0.0", 5)
-                builder.addRoute("168.0.0.0", 6)
-                builder.addRoute("174.0.0.0", 7)
-                builder.addRoute("173.0.0.0", 8)
-                builder.addRoute("172.128.0.0", 9)
-                builder.addRoute("172.64.0.0", 10)
-                builder.addRoute("172.32.0.0", 11)
-                builder.addRoute("172.0.0.0", 12)
-                builder.addRoute("64.0.0.0", 2)
-                builder.addRoute("32.0.0.0", 3)
-                builder.addRoute("16.0.0.0", 4)
-                builder.addRoute("0.0.0.0", 5)
-                builder.addRoute("12.0.0.0", 6)
-                builder.addRoute("8.0.0.0", 7)
-                builder.addRoute("11.0.0.0", 8)
+                // no excludeRoute before API 33: the exact complement instead
+                for (route in vpnRoutes(sdkStringListToList(Sdk.getTunnelCaptureRoutesIpv4()))) {
+                    builder.addRoute(route.inetAddress(), route.prefixLength)
+                }
             }
-            // IPv6: everything except the scopes that must stay on the native
-            // network (link-local, unique-local, multicast, loopback). Use the
-            // split table on every API: excludeRoute also rejects ::1/128.
-            // (see VpnRoutes.kt, which is checked against this v4 table too)
-            vpnSubmitIpv6Routes { route ->
-                builder.addRoute(route.address, route.prefixLength)
+            // IPv6 takes the complement on every API. Loopback is not carved
+            // out: ::1 lives in the kernel's local table, which is looked up
+            // before any VPN route, so ::/1 never captures it.
+            for (route in vpnRoutes(sdkStringListToList(Sdk.getTunnelCaptureRoutesIpv6()))) {
+                builder.addRoute(route.inetAddress(), route.prefixLength)
             }
             }
         app.device?.let { device ->
