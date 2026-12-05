@@ -6,9 +6,11 @@ import androidx.compose.runtime.setValue
 import com.bringyour.network.sidecar.SidecarJson
 import java.time.Instant
 import java.util.UUID
-import java.util.concurrent.atomic.AtomicLong
-import kotlinx.coroutines.channels.Channel
-import kotlinx.coroutines.channels.ReceiveChannel
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.CoroutineStart
+import kotlinx.coroutines.awaitCancellation
+import kotlinx.coroutines.isActive
+import kotlinx.coroutines.launch
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.JsonObject
@@ -228,34 +230,40 @@ internal fun decodeBotWorkMessage(raw: String): BotWorkMessage = runCatching {
 
 /** Retains the newest ordinary snapshot and the following terminal envelope independently. */
 internal class BotWorkInbox(private val pair: BotWorkPair) : AutoCloseable {
-    private val wake = Channel<Unit>(Channel.CONFLATED)
-    val ready: ReceiveChannel<Unit> get() = wake
     private val versions = BotWorkVersions()
     private var latest: BotWorkMessage.Snapshot? = null
     private var terminal: BotWorkMessage? = null
     private var ended = false
+    private var disposed = false
 
-    fun offer(raw: String) {
-        val update = decodeBotWorkMessage(raw)
-        synchronized(this) {
-            if (ended) return
-            when (update) {
-                is BotWorkMessage.Snapshot -> {
-                    if (update.value.pair != pair || !versions.accept(update.value)) return
-                    latest = update
-                }
-                is BotWorkMessage.Closed -> {
-                    if (update.pair != pair) return
-                    terminal = update
-                    ended = true
-                }
-                BotWorkMessage.Failed, BotWorkMessage.Refused -> {
-                    terminal = update
-                    ended = true
-                }
-            }
+    fun offer(raw: String): Boolean = offer(decodeBotWorkMessage(raw))
+
+    fun offer(update: BotWorkMessage): Boolean = synchronized(this) {
+        if (disposed) return@synchronized false
+        if (update == BotWorkMessage.Refused) {
+            latest = null
+            terminal = update
+            ended = true
+            return@synchronized true
         }
-        wake.trySend(Unit)
+        if (ended) return@synchronized false
+        when (update) {
+            is BotWorkMessage.Snapshot -> {
+                if (update.value.pair != pair || !versions.accept(update.value)) return@synchronized false
+                latest = update
+            }
+            is BotWorkMessage.Closed -> {
+                if (update.pair != pair) return@synchronized false
+                terminal = update
+                ended = true
+            }
+            BotWorkMessage.Failed -> {
+                terminal = update
+                ended = true
+            }
+            BotWorkMessage.Refused -> return@synchronized false
+        }
+        true
     }
 
     fun drain(): List<BotWorkMessage> = synchronized(this) {
@@ -267,12 +275,23 @@ internal class BotWorkInbox(private val pair: BotWorkPair) : AutoCloseable {
 
     override fun close() {
         synchronized(this) {
-            ended = true
+            disposed = true
             latest = null
             terminal = null
         }
-        wake.cancel()
     }
+}
+
+/** Observe the real owner scope even after the SDK has closed the Work subscription. */
+internal fun watchBotWorkOwnerCancellation(scope: CoroutineScope, withdraw: () -> Unit): AutoCloseable {
+    val watcher = scope.launch(start = CoroutineStart.UNDISPATCHED) {
+        try {
+            awaitCancellation()
+        } finally {
+            if (!scope.isActive) withdraw()
+        }
+    }
+    return AutoCloseable { watcher.cancel() }
 }
 
 private fun String.toWorkInstant(): Instant? = runCatching { Instant.parse(this) }.getOrNull()
@@ -308,10 +327,8 @@ internal class BotWorkPresenter(private val post: (() -> Unit) -> Unit) {
 
     private class Observation(val source: BotWorkSource) {
         var subscription: AutoCloseable? = null
-        var workClosed = false
-        val versions = BotWorkVersions()
-        val received = AtomicLong()
-        var lastPublished = 0L
+        val pending = BotWorkInbox(source.pair)
+        var drainPosted = false
     }
 
     private var observation: Observation? = null
@@ -325,12 +342,9 @@ internal class BotWorkPresenter(private val post: (() -> Unit) -> Unit) {
         observation = next
         state = BotWorkUi.Loading
         val subscription = try {
-            source.subscribe { report ->
-                val order = next.received.incrementAndGet()
-                post { publish(next, report, order) }
-            }
+            source.subscribe { report -> enqueue(next, report) }
         } catch (_: Exception) {
-            publish(next, BotWorkMessage.Failed, next.received.incrementAndGet())
+            enqueue(next, BotWorkMessage.Failed)
             return
         }
         if (observation === next) next.subscription = subscription else runCatching { subscription.close() }
@@ -338,28 +352,44 @@ internal class BotWorkPresenter(private val post: (() -> Unit) -> Unit) {
 
     fun close() = release(BotWorkUi.Hidden)
 
-    private fun publish(next: Observation, report: BotWorkMessage, order: Long) {
+    /** Bounded coalescing continues through the UI handoff, including terminal ordering. */
+    private fun enqueue(next: Observation, report: BotWorkMessage) {
+        val schedule = synchronized(next) {
+            if (!next.pending.offer(report) || next.drainPosted) false else {
+                next.drainPosted = true
+                true
+            }
+        }
+        if (schedule) post { drain(next) }
+    }
+
+    private fun drain(next: Observation) {
+        while (true) {
+            val reports = synchronized(next) {
+                next.pending.drain().also { if (it.isEmpty()) next.drainPosted = false }
+            }
+            if (reports.isEmpty()) return
+            reports.forEach { publish(next, it) }
+        }
+    }
+
+    private fun publish(next: Observation, report: BotWorkMessage) {
         if (observation !== next) return
         if (!next.source.stillCurrent()) {
             release(BotWorkUi.Hidden)
             return
         }
-        if (order <= next.lastPublished) return
         val previous = (state as? BotWorkUi.Current)?.snapshot
         when (report) {
             is BotWorkMessage.Snapshot -> {
-                if (next.workClosed) return
                 val snapshot = report.value
-                if (snapshot.pair != next.source.pair || !next.versions.accept(snapshot)) return
+                if (snapshot.pair != next.source.pair) return
                 val samePlan = previous != null && previous.revision == snapshot.revision &&
                     previous.progressRevision == snapshot.progressRevision
-                next.lastPublished = order
                 state = BotWorkUi.Current(if (samePlan) snapshot.copy(work = previous?.work) else snapshot)
             }
-            is BotWorkMessage.Closed -> if (!next.workClosed && report.pair == next.source.pair) {
+            is BotWorkMessage.Closed -> if (report.pair == next.source.pair) {
                 val last = previous?.copy(activity = null)
-                next.workClosed = true
-                next.lastPublished = order
                 state = BotWorkUi.Closed(last, report.finalStateAvailable && last?.progress?.ended != null)
             }
             BotWorkMessage.Refused -> release(BotWorkUi.Hidden)
@@ -373,6 +403,7 @@ internal class BotWorkPresenter(private val post: (() -> Unit) -> Unit) {
         val retired = observation
         observation = null
         state = next
+        retired?.pending?.close()
         runCatching { retired?.subscription?.close() }
     }
 }

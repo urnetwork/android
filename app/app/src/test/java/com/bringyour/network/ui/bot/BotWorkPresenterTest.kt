@@ -1,5 +1,10 @@
 package com.bringyour.network.ui.bot
 
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.cancel
+import kotlinx.coroutines.test.StandardTestDispatcher
+import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
@@ -138,6 +143,7 @@ class BotWorkPresenterTest {
         val newer = noWorkWire(4, """{"kind":"none","open":0,"sampled_at":"2026-11-30T12:02:00Z"}""")
         source.send(decodeBotWorkMessage(newer))
         source.send(decodeBotWorkMessage(absent))
+        assertEquals(1, posts.size)
         posts.removeLast().invoke()
         drain()
         assertNull(current().progress)
@@ -159,6 +165,24 @@ class BotWorkPresenterTest {
         assertEquals(BotWorkMessage.Closed(pair, false), messages[1])
         assertTrue(inbox.drain().isEmpty())
         inbox.close()
+    }
+
+    @Test
+    fun newestAndTerminalUseOneMainDrainEvenWhenTheLastPostedTaskRunsFirst() {
+        val source = begin()
+        source.snapshot(snapshot(revision = 4uL, goal = "Earlier displayed plan"))
+        drain()
+        source.snapshot(snapshot(revision = 6uL, goal = "Intermediate plan"))
+        source.snapshot(snapshot(revision = 7uL, goal = "Latest pending plan"))
+        source.send(decodeBotWorkMessage(closedWire()))
+
+        assertEquals(1, posts.size)
+        posts.removeLast().invoke()
+        val closed = presenter.state as BotWorkUi.Closed
+        assertEquals(7uL, closed.last?.revision)
+        assertEquals("Latest pending plan", closed.last?.work?.goal)
+        assertNull(closed.last?.activity)
+        assertTrue(posts.isEmpty())
     }
 
     @Test
@@ -286,6 +310,30 @@ class BotWorkPresenterTest {
             drain()
             assertSame(BotWorkUi.Hidden, presenter.state)
             assertEquals(1, source.closes)
+        }
+    }
+
+    @Test
+    fun ownerScopeCancellationClearsLiveAndClosedViewsWithoutAnotherWorkOrHostCallback() = runTest {
+        for (closed in listOf(false, true)) {
+            val source = begin()
+            val owner = CoroutineScope(SupervisorJob() + StandardTestDispatcher(testScheduler))
+            val invalidation = watchBotWorkOwnerCancellation(owner) {
+                source.authorized = false
+                source.signalAuthorityChange()
+            }
+            source.snapshot(snapshot())
+            if (closed) source.send(decodeBotWorkMessage(closedWire()))
+            drain()
+            assertEquals(closed, presenter.state is BotWorkUi.Closed)
+            assertEquals(0, source.closes)
+
+            owner.cancel()
+            testScheduler.runCurrent()
+            drain()
+            assertSame(BotWorkUi.Hidden, presenter.state)
+            assertEquals(1, source.closes)
+            invalidation.close()
         }
     }
 

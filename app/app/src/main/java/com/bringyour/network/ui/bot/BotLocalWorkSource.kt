@@ -14,6 +14,7 @@ import java.util.concurrent.atomic.AtomicBoolean
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
@@ -45,10 +46,16 @@ internal class BotLocalWorkSource private constructor(
     }.getOrDefault(false)
 
     override fun subscribe(deliver: (BotWorkMessage) -> Unit): AutoCloseable {
+        fun refuse() {
+            if (retired.compareAndSet(false, true)) deliver(BotWorkMessage.Refused)
+        }
+        val ownerCancellation = watchBotWorkOwnerCancellation(scope, ::refuse)
         val job = scope.launch(Dispatchers.IO) {
             val pending = BotWorkInbox(pair)
-            fun refuse() {
-                if (retired.compareAndSet(false, true)) deliver(BotWorkMessage.Refused)
+            val changed = Channel<Unit>(Channel.CONFLATED)
+            fun closePending() {
+                pending.close()
+                changed.cancel()
             }
             fun admit(): Boolean {
                 if (!isActive) return false
@@ -59,7 +66,7 @@ internal class BotLocalWorkSource private constructor(
             val watch = launch {
                 hostChanges.firstOrNull { !verified() }
                 refuse()
-                pending.close()
+                closePending()
             }
             var subscription: Sub? = null
             var accountNotice: Sub? = null
@@ -71,24 +78,24 @@ internal class BotLocalWorkSource private constructor(
                 }
                 accountNotice = checkNotNull(api.addAccountSignInRequiredListener {
                     refuse()
-                    pending.close()
+                    closePending()
                 })
                 if (!admit()) return@launch
                 val work = checkNotNull(harness.work(pair.agent, pair.run))
                 if (!admit()) return@launch
                 // The installed listener supplies the initial snapshot. Delivery can start before subscribe returns.
                 subscription = checkNotNull(work.subscribe(SidecarHarnessWorkListener { json ->
-                    if (!retired.get()) pending.offer(json)
+                    if (!retired.get() && pending.offer(json)) changed.trySend(Unit)
                 }))
                 if (!admit()) return@launch
-                for (signal in pending.ready) {
+                for (signal in changed) {
                     for (update in pending.drain()) {
                         if (!admit()) return@launch
                         deliver(update)
                         if (update is BotWorkMessage.Closed) {
                             runCatching { subscription?.close() }
                             subscription = null
-                            pending.close()
+                            closePending()
                             // The terminal view is still private while it remains on this screen.
                             watch.join()
                             return@launch
@@ -102,12 +109,16 @@ internal class BotLocalWorkSource private constructor(
                 deliver(BotWorkMessage.Failed)
             } finally {
                 watch.cancel()
-                pending.close()
+                closePending()
                 runCatching { subscription?.close() }
                 runCatching { accountNotice?.close() }
             }
         }
-        return AutoCloseable { job.cancel() }
+        job.invokeOnCompletion { ownerCancellation.close() }
+        return AutoCloseable {
+            ownerCancellation.close()
+            job.cancel()
+        }
     }
 
     /** T1 must eventually publish this tuple from the same held local session. */
