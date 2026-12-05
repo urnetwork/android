@@ -3,11 +3,17 @@ package com.bringyour.network.ui.burner
 import com.bringyour.network.sidecar.SidecarAnswer
 import com.bringyour.network.sidecar.SidecarAnswers
 import com.bringyour.network.sidecar.SidecarJson
+import kotlinx.serialization.DeserializationStrategy
+import kotlinx.serialization.ExperimentalSerializationApi
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+import kotlinx.serialization.descriptors.buildClassSerialDescriptor
+import kotlinx.serialization.descriptors.element
+import kotlinx.serialization.encoding.CompositeDecoder
+import kotlinx.serialization.encoding.Decoder
+import kotlinx.serialization.encoding.decodeStructure
 import kotlinx.serialization.json.JsonElement
 import kotlinx.serialization.json.JsonPrimitive
-import kotlinx.serialization.json.booleanOrNull
 import kotlinx.serialization.json.buildJsonObject
 import kotlinx.serialization.json.put
 
@@ -130,13 +136,7 @@ internal object BurnerJson {
 
     /** Inbox().Status. */
     fun status(json: String): BurnerRead<BurnerMailStatus> = answer(json) {
-        val status = requireNotNull(SidecarJson.decodeFromString<StatusAnswerJson>(json).status) { "no status" }
-        BurnerMailStatus(
-            enabled = requireNotNull(status.enabled) { "a status without enabled" },
-            storageFull = status.storageFull,
-            mailIndexer = status.mailIndexer.explicitBoolean()
-                .takeIf { status.mailIndexerKnown.explicitBoolean() == true },
-        )
+        SidecarJson.decodeFromString(StatusAnswerJson, json)
     }
 
     /** Book().Codes. The sdk leaves the list out where there are none. */
@@ -296,21 +296,66 @@ private class UnreadBurnerJson(
     val unread: Int = 0,
 )
 
-@Serializable
-private class StatusAnswerJson(
-    val status: StatusJson? = null,
-)
+@OptIn(ExperimentalSerializationApi::class)
+private object StatusAnswerJson : DeserializationStrategy<BurnerMailStatus> {
+    override val descriptor = buildClassSerialDescriptor("BurnerStatusAnswer") {
+        element("status", StatusJson.descriptor)
+    }
 
-@Serializable
-private class StatusJson(
-    val enabled: Boolean? = null,
-    @SerialName("storage_full") val storageFull: Boolean = false,
-    @SerialName("mail_indexer") val mailIndexer: JsonElement? = null,
-    @SerialName("mail_indexer_known") val mailIndexerKnown: JsonElement? = null,
-)
+    override fun deserialize(decoder: Decoder): BurnerMailStatus = decoder.decodeStructure(descriptor) {
+        require(decodeElementIndex(descriptor) == 0) { "no status" }
+        val status = decodeSerializableElement(descriptor, 0, StatusJson)
+        require(decodeElementIndex(descriptor) == CompositeDecoder.DECODE_DONE) { "duplicate status" }
+        status
+    }
+}
 
-private fun JsonElement?.explicitBoolean(): Boolean? =
-    (this as? JsonPrimitive)?.takeUnless { it.isString }?.booleanOrNull
+/** Read the SDK's status directly from the stream to detect repeated fields. */
+@OptIn(ExperimentalSerializationApi::class)
+private object StatusJson : DeserializationStrategy<BurnerMailStatus> {
+    override val descriptor = buildClassSerialDescriptor("BurnerMailStatus") {
+        element<Boolean>("enabled")
+        element<Boolean>("storage_full", isOptional = true)
+        element("mail_indexer", JsonElement.serializer().descriptor, isOptional = true)
+        element("mail_indexer_known", JsonElement.serializer().descriptor, isOptional = true)
+    }
+
+    override fun deserialize(decoder: Decoder): BurnerMailStatus = decoder.decodeStructure(descriptor) {
+        var enabled: Boolean? = null
+        var storageFull = false
+        var indexer: Boolean? = null
+        var indexerKnown = false
+        val seen = mutableSetOf<String>()
+        var field = decodeElementIndex(descriptor)
+        while (field != CompositeDecoder.DECODE_DONE) {
+            val name = descriptor.getElementName(field)
+            require(seen.add(name)) { "duplicate status field" }
+            when (name) {
+                "enabled" -> enabled = decodeBooleanElement(descriptor, field)
+                "storage_full" -> storageFull = decodeBooleanElement(descriptor, field)
+                "mail_indexer" -> {
+                    indexer = decodeSerializableElement(descriptor, field, JsonElement.serializer()).explicitBoolean()
+                }
+                "mail_indexer_known" -> {
+                    indexerKnown = decodeSerializableElement(descriptor, field, JsonElement.serializer()).explicitBoolean() == true
+                }
+            }
+            field = decodeElementIndex(descriptor)
+        }
+        BurnerMailStatus(
+            enabled = requireNotNull(enabled) { "a status without enabled" },
+            storageFull = storageFull,
+            mailIndexer = indexer.takeIf { indexerKnown },
+        )
+    }
+}
+
+private fun JsonElement.explicitBoolean(): Boolean? =
+    when ((this as? JsonPrimitive)?.takeUnless { it.isString }?.content) {
+        "true" -> true
+        "false" -> false
+        else -> null
+    }
 
 @Serializable
 private class CodesAnswerJson(

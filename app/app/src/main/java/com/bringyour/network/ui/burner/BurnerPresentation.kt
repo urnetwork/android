@@ -35,11 +35,13 @@ internal data class BurnerFacts(
     val book: BurnerBook?,
     // why the last read of the book failed, null where it did not
     val bookFailure: BurnerFailure?,
+    val bookRoleCurrent: Boolean,
     // the sdk has no mail yet, and the screen still waits for it
     val waitsForMail: Boolean,
     val unread: BurnerLoad<BurnerUnread>,
     val status: BurnerLoad<BurnerMailStatus>,
-    val statusReadFailed: Boolean,
+    // The current controller's indexer status, null before it has asked.
+    val indexerStatus: BurnerLoad<Boolean?>?,
     // newest first, as the sdk lists them
     val codes: List<BurnerCode>,
     val nowMillis: Long,
@@ -247,7 +249,7 @@ internal fun burnerHome(facts: BurnerFacts, book: BurnerBook, settings: BurnerHo
     val first = notMine == null && own.isEmpty()
     val (burned, live) = book.categories.partition { it.state == BurnerCategoryState.BURNED }
     return BurnerHome(
-        indexer = burnerIndexerLine(facts, book),
+        indexer = burnerIndexerLine(facts),
         storageFull = facts.status is BurnerLoad.Read && facts.status.value.storageFull,
         inboxes = if (notMine != null) {
             BurnerSection.Failed(notMine.message)
@@ -433,23 +435,20 @@ internal fun burnerNextCodeEnd(codes: List<BurnerCode>, nowMillis: Long, setting
     codes.map { burnerCodeEnd(it, settings) }.filter { nowMillis < it }.minOrNull()
 
 /** The inbox's status can say whether the network has a mail indexer set up. */
-internal fun burnerIndexerLine(facts: BurnerFacts, book: BurnerBook): BurnerIndexerLine {
-    if (facts.statusReadFailed) {
-        return BurnerIndexerLine.Unknown
-    }
-    return when (val status = facts.status) {
-        BurnerLoad.Loading -> if (facts.open) BurnerIndexerLine.Loading else BurnerIndexerLine.Unknown
-        is BurnerLoad.Failed -> BurnerIndexerLine.Unknown
-        is BurnerLoad.Read -> when (status.value.mailIndexer) {
+internal fun burnerIndexerLine(facts: BurnerFacts): BurnerIndexerLine =
+    when (val status = facts.indexerStatus) {
+        BurnerLoad.Loading -> BurnerIndexerLine.Loading
+        is BurnerLoad.Failed, null -> BurnerIndexerLine.Unknown
+        is BurnerLoad.Read -> when (status.value) {
             true -> BurnerIndexerLine.Standing
-            false -> BurnerIndexerLine.Absent(burnerIndexerAsk(facts, book))
+            false -> BurnerIndexerLine.Absent(burnerIndexerAsk(facts))
             null -> BurnerIndexerLine.Unknown
         }
     }
-}
 
-private fun burnerIndexerAsk(facts: BurnerFacts, book: BurnerBook): BurnerIndexerAsk {
-    if (facts.bookFailure != null || BurnerBookPart.PEOPLE in book.unavailable) {
+private fun burnerIndexerAsk(facts: BurnerFacts): BurnerIndexerAsk {
+    val book = facts.book ?: return BurnerIndexerAsk.NOTHING
+    if (!facts.bookRoleCurrent || BurnerBookPart.PEOPLE in book.unavailable) {
         return BurnerIndexerAsk.NOTHING
     }
     val person = book.people.singleOrNull { it.me } ?: return BurnerIndexerAsk.NOTHING

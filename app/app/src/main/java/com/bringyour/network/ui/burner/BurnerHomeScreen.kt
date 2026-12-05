@@ -199,7 +199,7 @@ private fun BurnerHomeContent(
             ui.banner?.let { BurnerBannerLine(banner = it, retry = actions::retry) }
             when (val body = ui.body) {
                 is BurnerBody.Host -> BurnerHostLines(words = body.words)
-                BurnerBody.Loading -> BurnerHomeLoading(open)
+                BurnerBody.Loading -> BurnerHomeLoading(indexer = ui.indexerWhileLoading, open = open)
                 BurnerBody.NotReady -> BurnerCentered {
                     BurnerCenteredLine(stringResource(id = R.string.burner_not_ready))
                     Spacer(modifier = Modifier.height(16.dp))
@@ -329,10 +329,11 @@ internal fun BurnerCentered(content: @Composable () -> Unit) {
 
 /** Bars where the home will be, its rows' size. */
 @Composable
-private fun BurnerHomeLoading(open: (BurnerRoute) -> Unit) {
+private fun BurnerHomeLoading(indexer: BurnerIndexerLine?, open: (BurnerRoute) -> Unit) {
     Column(modifier = Modifier.fillMaxSize().padding(start = 16.dp, top = 8.dp, end = 16.dp)) {
-        BurnerIndexerCard(line = BurnerIndexerLine.Loading, open = open)
+        if (indexer != null) BurnerIndexerCard(line = indexer, open = open)
         SkeletonGroup {
+            if (indexer == null) BurnerIndexerCard(line = null, open = open)
             Spacer(modifier = Modifier.height(12.dp))
             SkeletonLine(height = 44.dp, cornerRadius = 12.dp)
             Spacer(modifier = Modifier.height(24.dp))
@@ -589,7 +590,7 @@ private val BurnerIndexerShape = RoundedCornerShape(14.dp)
 /** Whether the network has a mail indexer set up. */
 @Composable
 private fun BurnerIndexerCard(
-    line: BurnerIndexerLine,
+    line: BurnerIndexerLine?,
     open: (BurnerRoute) -> Unit,
 ) {
     val standing = stringResource(R.string.burner_indexer_standing)
@@ -607,18 +608,23 @@ private fun BurnerIndexerCard(
             BurnerIndexerBox(title = unknown, color = TextMuted)
         }
 
-        if (line == BurnerIndexerLine.Loading) {
-            val label = stringResource(R.string.burner_indexer)
+        if (line == null || line == BurnerIndexerLine.Loading) {
+            val semantics = if (line == BurnerIndexerLine.Loading) {
+                val label = stringResource(R.string.burner_indexer)
+                Modifier.clearAndSetSemantics {
+                    contentDescription = label
+                    progressBarRangeInfo = ProgressBarRangeInfo.Indeterminate
+                }
+            } else {
+                Modifier
+            }
             Box(
                 Modifier
                     .matchParentSize()
                     .clip(BurnerIndexerShape)
                     .background(MainBorderBase)
                     .skeletonShimmer()
-                    .clearAndSetSemantics {
-                        contentDescription = label
-                        progressBarRangeInfo = ProgressBarRangeInfo.Indeterminate
-                    },
+                    .then(semantics),
             )
         } else {
             val title = when (line) {

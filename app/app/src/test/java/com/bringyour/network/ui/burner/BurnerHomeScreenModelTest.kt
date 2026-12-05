@@ -352,6 +352,70 @@ class BurnerHomeScreenModelTest {
     }
 
     @Test
+    fun theGenericHomeLoadingPaintHasNoIndexerCheckBeforeAdmission() {
+        val model = model()
+        model.setVisible(true)
+        model.setHost(SidecarHostState.Online)
+        assertEquals(BurnerBody.Loading, model.ui.body)
+        assertNull(model.ui.indexerWhileLoading)
+        assertTrue(events.isEmpty())
+
+        model.setSidecar(FakeSidecar("a"))
+        assertEquals(BurnerBody.Loading, model.ui.body)
+        assertEquals(listOf("a#1:status"), events.filter { it.endsWith(":status") })
+        assertEquals(BurnerIndexerLine.Loading, model.ui.indexerWhileLoading)
+    }
+
+    @Test
+    fun theIndexerSlotSettlesAndRefreshesWhileHomeStillNeedsTheBook() {
+        val model = shown()
+        assertEquals(BurnerBody.Loading, model.ui.body)
+        answerStatus(mailStatus.copy(mailIndexer = true))
+        assertEquals(BurnerBody.Loading, model.ui.body)
+        assertEquals(BurnerIndexerLine.Standing, model.ui.indexerWhileLoading)
+
+        advance(settings.statusRefreshMillis)
+        assertEquals(BurnerIndexerLine.Standing, model.ui.indexerWhileLoading)
+        controller.statuses.removeFirst()(BurnerRead.Failed(BurnerFailure(BurnerFailure.CODE_UNAVAILABLE, "")))
+        runPosted()
+        assertEquals(BurnerIndexerLine.Unknown, model.ui.indexerWhileLoading)
+
+        advance(settings.statusRefreshMillis)
+        assertEquals(BurnerIndexerLine.Loading, model.ui.indexerWhileLoading)
+        answerStatus()
+        assertEquals(BurnerIndexerLine.Absent(BurnerIndexerAsk.NOTHING), model.ui.indexerWhileLoading)
+        answerBook()
+        assertEquals(BurnerIndexerLine.Absent(BurnerIndexerAsk.SET_UP), home(model).indexer)
+    }
+
+    @Test
+    fun newControllerStatusDoesNotUseRolesFromTheOldBook() {
+        val model = openModel()
+        model.setSidecar(null)
+        assertEquals(BurnerIndexerLine.Unknown, home(model).indexer)
+
+        model.setSidecar(FakeSidecar("a"))
+        answerStatus()
+        assertEquals(BurnerIndexerLine.Absent(BurnerIndexerAsk.NOTHING), home(model).indexer)
+        answerBook()
+        assertEquals(BurnerIndexerLine.Absent(BurnerIndexerAsk.SET_UP), home(model).indexer)
+    }
+
+    @Test
+    fun aBookChangeRetiresRoleGuidanceUntilTheReadThatFollowedItAnswers() {
+        val model = openModel()
+        model.retry()
+        controller.listener.onBookChanged()
+        runPosted()
+        assertEquals(BurnerIndexerLine.Absent(BurnerIndexerAsk.NOTHING), home(model).indexer)
+
+        answerBook()
+        assertEquals(BurnerIndexerLine.Absent(BurnerIndexerAsk.NOTHING), home(model).indexer)
+        answerBook(book().copy(people = listOf(BurnerPerson("01", "member", me = true))))
+        assertEquals(BurnerIndexerLine.Absent(BurnerIndexerAsk.ASK_AN_ADMIN), home(model).indexer)
+    }
+
+    @Test
     fun aStatusFromThePreviousOwnerCannotCompleteTheCurrentIndexerSlot() {
         val model = shown()
         answerBook()

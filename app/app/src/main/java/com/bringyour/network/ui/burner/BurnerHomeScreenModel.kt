@@ -13,11 +13,13 @@ internal data class BurnerHomeUi(
     val banner: BurnerBanner? = null,
     // B9's sheet, null while it is closed
     val newInbox: BurnerAddressForm? = null,
+    // The Inbox Status may have answered while the home still needs its Book.
+    val indexerWhileLoading: BurnerIndexerLine? = null,
 )
 
 /**
  * The state machine of Burner's home (B1, B2, B9) over the SDK's Mail Book()
- * and Inbox(). Main-thread confined;
+ * and Inbox(). The model stays on the main thread.
  * [BurnerHomeViewModel] binds it to the host, the open Sidecar, the screen and
  * the person's profile name.
  *
@@ -58,10 +60,7 @@ internal class BurnerHomeScreenModel<S : Any>(
         screen = object : BurnerSessionScreen {
             override fun refresh() = this@BurnerHomeScreenModel.refresh()
 
-            override fun pause() {
-                dropCodes()
-                stopTimers()
-            }
+            override fun pause() = this@BurnerHomeScreenModel.pause()
 
             override fun forget() = this@BurnerHomeScreenModel.forget()
 
@@ -76,9 +75,12 @@ internal class BurnerHomeScreenModel<S : Any>(
 
     private var book: BurnerBook? = null
     private var bookFailure: BurnerFailure? = null
+    private var bookRoleCurrent = false
+    // A Book change can arrive before the controller answers an admitted read.
+    private var bookReadAfterChange = false
     private var unread: BurnerLoad<BurnerUnread> = BurnerLoad.Loading
     private var status: BurnerLoad<BurnerMailStatus> = BurnerLoad.Loading
-    private var statusReadFailed = false
+    private var indexerStatus: BurnerLoad<Boolean?>? = null
     private var codes: List<BurnerCode> = listOf()
 
     private var statusTimer: BurnerTimer? = null
@@ -87,9 +89,19 @@ internal class BurnerHomeScreenModel<S : Any>(
     private var profileName = ""
     private var newInboxOpen = false
 
-    private val bookReads = session.reads<BurnerBook>({ opened, answer -> opened.book(answer) }, ::onBook)
+    private val bookReads = session.reads<BurnerBook>({ opened, answer ->
+        bookReadAfterChange = true
+        opened.book(answer)
+    }, ::onBook)
     private val unreadReads = session.reads<BurnerUnread>({ opened, answer -> opened.unread(answer) }, ::onUnread)
-    private val statusReads = session.reads<BurnerMailStatus>({ opened, answer -> opened.status(answer) }, ::onStatus)
+    private val statusReads = session.reads<BurnerMailStatus>({ opened, answer ->
+        // The current controller's definite answer stays visible during a refresh.
+        if ((indexerStatus as? BurnerLoad.Read)?.value == null) {
+            indexerStatus = BurnerLoad.Loading
+            render()
+        }
+        opened.status(answer)
+    }, ::onStatus)
     private val codeReads = session.reads<List<BurnerCode>>(
         { opened, answer -> opened.codes((nowMillis() - settings.mailCodeLiveMillis).coerceAtLeast(0), answer) },
         ::onCodes,
@@ -166,13 +178,25 @@ internal class BurnerHomeScreenModel<S : Any>(
         ui = BurnerHomeUi()
     }
 
+    private fun pause() {
+        dropCodes()
+        stopTimers()
+        if (session.controller == null) {
+            indexerStatus = null
+            bookRoleCurrent = false
+            bookReadAfterChange = false
+        }
+    }
+
     // drops all that is held of the person
     private fun forget() {
         book = null
         bookFailure = null
+        bookRoleCurrent = false
+        bookReadAfterChange = false
         unread = BurnerLoad.Loading
         status = BurnerLoad.Loading
-        statusReadFailed = false
+        indexerStatus = null
         dropCodes()
         newInboxOpen = false
         ownAddress.forget()
@@ -198,9 +222,12 @@ internal class BurnerHomeScreenModel<S : Any>(
 
     // the book changed: the coverage and mail's status change with it
     private fun onChanged() {
+        bookRoleCurrent = false
+        bookReadAfterChange = false
         readBook()
         readStatus()
         codeReads.read()
+        render()
     }
 
     // new mail, or a flag another device set
@@ -214,6 +241,7 @@ internal class BurnerHomeScreenModel<S : Any>(
             is BurnerRead.Ok -> {
                 book = answer.value
                 bookFailure = null
+                bookRoleCurrent = bookReadAfterChange
                 session.mailFound()
                 val suffix = burnerZone(answer.value).let { if (it.isEmpty()) "" else "@$it" }
                 ownAddress.setSuffix(suffix)
@@ -223,6 +251,7 @@ internal class BurnerHomeScreenModel<S : Any>(
             is BurnerRead.Failed -> {
                 // the last book read stays, with the line that it is stale
                 bookFailure = answer.failure
+                bookRoleCurrent = false
                 session.waitForMail(answer.failure)
             }
         }
@@ -235,7 +264,10 @@ internal class BurnerHomeScreenModel<S : Any>(
     private fun onStatus(answer: BurnerRead<BurnerMailStatus>) {
         // The mail-off and storage display can keep their last answer. The indexer line
         // needs a successful Status read before it can make a claim again.
-        statusReadFailed = answer is BurnerRead.Failed
+        indexerStatus = when (answer) {
+            is BurnerRead.Ok -> BurnerLoad.Read(answer.value.mailIndexer)
+            is BurnerRead.Failed -> BurnerLoad.Failed(answer.failure)
+        }
         status = loadOf(answer, status)
         if (session.visible) {
             statusTimer?.cancel()
@@ -333,10 +365,11 @@ internal class BurnerHomeScreenModel<S : Any>(
         open = session.controller != null,
         book = book,
         bookFailure = bookFailure,
+        bookRoleCurrent = bookRoleCurrent,
         waitsForMail = session.waitsForMail(bookFailure),
         unread = unread,
         status = status,
-        statusReadFailed = statusReadFailed,
+        indexerStatus = indexerStatus,
         codes = codes,
         nowMillis = nowMillis(),
         create = ownAddress.form,
@@ -353,6 +386,11 @@ internal class BurnerHomeScreenModel<S : Any>(
             body = body,
             banner = burnerBanner(facts, body),
             newInbox = if (newInboxOpen) newInbox.form else null,
+            indexerWhileLoading = if (body == BurnerBody.Loading && indexerStatus != null) {
+                burnerIndexerLine(facts)
+            } else {
+                null
+            },
         )
     }
 }

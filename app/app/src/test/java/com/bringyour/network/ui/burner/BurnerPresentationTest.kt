@@ -77,10 +77,27 @@ class BurnerPresentationTest {
         waits: Boolean = false,
         unread: BurnerLoad<BurnerUnread> = BurnerLoad.Loading,
         status: BurnerLoad<BurnerMailStatus> = status(),
-        statusReadFailed: Boolean = false,
+        indexerStatus: BurnerLoad<Boolean?>? = when (status) {
+            BurnerLoad.Loading -> if (open) BurnerLoad.Loading else null
+            is BurnerLoad.Read -> BurnerLoad.Read(status.value.mailIndexer)
+            is BurnerLoad.Failed -> status
+        },
         codes: List<BurnerCode> = listOf(),
         create: BurnerAddressForm = BurnerAddressForm(),
-    ) = BurnerFacts(host, open, book, failure, waits, unread, status, statusReadFailed, codes, now, create)
+    ) = BurnerFacts(
+        host = host,
+        open = open,
+        book = book,
+        bookFailure = failure,
+        bookRoleCurrent = book != null && failure == null,
+        waitsForMail = waits,
+        unread = unread,
+        status = status,
+        indexerStatus = indexerStatus,
+        codes = codes,
+        nowMillis = now,
+        create = create,
+    )
 
     private fun body(facts: BurnerFacts) = burnerBody(facts, settings)
 
@@ -674,7 +691,7 @@ class BurnerPresentationTest {
             assertEquals(BurnerIndexerLine.Unknown, line(facts(book = book, status = refusal)))
         }
         assertEquals(BurnerIndexerLine.Unknown, line(facts(open = false, status = BurnerLoad.Loading)))
-        assertEquals(BurnerIndexerLine.Unknown, line(facts(status = status(indexer = true), statusReadFailed = true)))
+        assertEquals(BurnerIndexerLine.Unknown, line(facts(status = status(indexer = true), indexerStatus = refusal)))
     }
 
     @Test

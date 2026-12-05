@@ -272,6 +272,38 @@ class BurnerJsonTest {
     }
 
     @Test
+    fun mixedCaseBooleanLiteralsCannotProveIndexerStandingOrAbsence() {
+        for (fields in listOf(
+            """"mail_indexer":False,"mail_indexer_known":true""",
+            """"mail_indexer":TrUe,"mail_indexer_known":true""",
+            """"mail_indexer":true,"mail_indexer_known":TRUE""",
+        )) {
+            val json = """{"ok":true,"status":{"enabled":true,$fields}}"""
+            when (val status = BurnerJson.status(json)) {
+                is BurnerRead.Ok -> assertNull(json, status.value.mailIndexer)
+                is BurnerRead.Failed -> assertEquals(json, SidecarAnswers.CODE_MALFORMED_ANSWER, status.failure.code)
+            }
+        }
+    }
+
+    @Test
+    fun duplicateIndexerFieldsAndStatusContainersAreRefused() {
+        for (fields in listOf(
+            """"mail_indexer":true,"mail_indexer":false,"mail_indexer_known":true""",
+            """"mail_indexer":false,"mail_indexer":true,"mail_indexer_known":true""",
+            """"mail_indexer_known":false,"mail_indexer":false,"mail_indexer_known":true""",
+            """"mail_indexer_known":true,"mail_indexer":false,"mail_indexer_known":false""",
+        )) {
+            val json = """{"ok":true,"status":{"enabled":true,$fields}}"""
+            assertEquals(json, SidecarAnswers.CODE_MALFORMED_ANSWER, failure(BurnerJson.status(json)).code)
+        }
+        val absent = """{"enabled":true,"mail_indexer_known":true,"mail_indexer":false}"""
+        val standing = """{"enabled":true,"mail_indexer_known":true,"mail_indexer":true}"""
+        val json = """{"ok":true,"status":$absent,"status":$standing}"""
+        assertEquals(json, SidecarAnswers.CODE_MALFORMED_ANSWER, failure(BurnerJson.status(json)).code)
+    }
+
+    @Test
     fun theCodesKeepTheSdksOrderAndAnAnswerWithNoneIsNone() {
         val codes = value(
             BurnerJson.codes(
