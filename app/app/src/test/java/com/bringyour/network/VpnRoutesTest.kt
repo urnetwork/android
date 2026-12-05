@@ -6,7 +6,6 @@ import java.net.Inet6Address
 import java.net.InetAddress
 import org.junit.Assert.assertArrayEquals
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertThrows
@@ -15,31 +14,12 @@ import org.junit.Assume.assumeTrue
 import org.junit.Test
 
 /**
- * The tunnel's routes on Android: the sdk's local-destination lists
- * (tunnel_local_routes.go), parsed by VpnRoutes.kt and handed to the VPN
- * builder by MainService.updatePfd, keep the lan off the tunnel on every API.
- * The lists are fixtures here (VpnRouteFixtures), checked against the sdk.
- * Before the sdk's list the app excluded only the three private IPv4 networks,
- * so link-local, multicast and broadcast went into the tunnel.
+ * The sdk's route lists as Android receives them: VpnRoutes.kt parses the
+ * sdk's "address/length" prefixes strictly, and the JVM fixtures
+ * (VpnRouteFixtures) are the sdk's lists, in the sdk's order. What the builder
+ * does with them in every mode is VpnTunnelBuilderTest.
  */
 class VpnRoutesTest {
-
-    private val localAddresses = listOf(
-        "10.1.2.3", "172.16.5.4", "192.168.1.1",
-        "169.254.1.1", "169.254.169.254",
-        "224.0.0.251", "239.255.255.250", "255.255.255.255",
-        "fe80::1", "fd00::1", "ff02::fb",
-    )
-
-    // public destinations, the shared address space and the tunnel's DNS
-    // stand-ins, so DNS keeps going to the tunnel resolver
-    private val capturedAddresses = listOf(
-        "8.8.8.8", "100.64.0.1", "255.255.255.254", "65.49.70.65",
-        "2001:4860:4860::8888", "2001:db8::65:49:70:65",
-    )
-
-    private fun canonical(routes: List<VpnRoute>): Set<VpnRoute> =
-        routes.map { VpnRouteFixtures.canonical(it) }.toSet()
 
     @Test
     fun everySdkRouteParsesToItsLiteralAndLength() {
@@ -97,15 +77,18 @@ class VpnRoutesTest {
         }
     }
 
-    /** The capture lists are exactly everything the excluded lists leave. */
+    /**
+     * The capture lists are exactly everything the excluded lists leave, in
+     * address order, and with the excluded lists they cover each family once.
+     */
     @Test
     fun theCaptureListsAreTheComplementOfTheExcludedLists() {
         assertEquals(
-            canonical(vpnRoutes(VpnRouteFixtures.captureRoutesIpv4)),
+            vpnRoutes(VpnRouteFixtures.captureRoutesIpv4).map { VpnRouteFixtures.canonical(it) },
             VpnRouteFixtures.complement(VpnRoute("0.0.0.0", 0), vpnRoutes(VpnRouteFixtures.excludedRoutesIpv4)),
         )
         assertEquals(
-            canonical(vpnRoutes(VpnRouteFixtures.captureRoutesIpv6)),
+            vpnRoutes(VpnRouteFixtures.captureRoutesIpv6).map { VpnRouteFixtures.canonical(it) },
             VpnRouteFixtures.complement(VpnRoute("::", 0), vpnRoutes(VpnRouteFixtures.excludedRoutesIpv6)),
         )
         for ((captureRoutes, excludedRoutes) in listOf(
@@ -119,11 +102,14 @@ class VpnRoutesTest {
     }
 
     /**
-     * The fixtures' excluded lists are the sdk's, in the sdk's order, read from
-     * the sibling sdk checkout (or URNETWORK_SDK_SOURCE); skipped without one.
+     * The fixtures are the sdk's four lists, in the sdk's order, read from the
+     * sibling sdk checkout (or URNETWORK_SDK_SOURCE): the excluded lists as the
+     * sdk spells them, the capture lists as the complement of the sdk's
+     * excluded lists in address order, as the sdk computes them. Skipped
+     * without an sdk checkout.
      */
     @Test
-    fun theExcludedListsAreTheSdks() {
+    fun theFixturesAreTheSdksLists() {
         val source = VpnRouteFixtures.sdkRoutesSource()
         assumeTrue("no sdk tunnel_local_routes.go beside this repository (set URNETWORK_SDK_SOURCE)", source != null)
         val text = source!!.readText()
@@ -136,176 +122,17 @@ class VpnRoutesTest {
                 .map { it.groupValues[1] }
                 .toList()
         }
-        assertEquals(sdkList("tunnelExcludedRoutesIpv4"), VpnRouteFixtures.excludedRoutesIpv4)
-        assertEquals(sdkList("tunnelExcludedRoutesIpv6"), VpnRouteFixtures.excludedRoutesIpv6)
-    }
-
-    /**
-     * Every route updatePfd hands the builder is admissible on both API paths:
-     * 33+ takes the default route minus the excluded routes, older APIs the
-     * capture routes; IPv6 takes its capture routes on every API.
-     */
-    @Test
-    fun theBuilderAcceptsEveryRouteOnEveryApi() {
-        val modern = modernBuilder()
-        assertEquals(1 + VpnRouteFixtures.captureRoutesIpv6.size, modern.addedRoutes.size)
-        assertEquals(VpnRouteFixtures.excludedRoutesIpv4.size, modern.excludedRoutes.size)
-        val legacy = legacyBuilder()
+        val sdkExcludedIpv4 = sdkList("tunnelExcludedRoutesIpv4")
+        val sdkExcludedIpv6 = sdkList("tunnelExcludedRoutesIpv6")
+        assertEquals(sdkExcludedIpv4, VpnRouteFixtures.excludedRoutesIpv4)
+        assertEquals(sdkExcludedIpv6, VpnRouteFixtures.excludedRoutesIpv6)
         assertEquals(
-            VpnRouteFixtures.captureRoutesIpv4.size + VpnRouteFixtures.captureRoutesIpv6.size,
-            legacy.addedRoutes.size,
+            VpnRouteFixtures.complement(VpnRoute("0.0.0.0", 0), vpnRoutes(sdkExcludedIpv4)),
+            vpnRoutes(VpnRouteFixtures.captureRoutesIpv4).map { VpnRouteFixtures.canonical(it) },
         )
-        assertTrue(legacy.excludedRoutes.isEmpty())
-    }
-
-    /** The root cause: link-local, multicast and broadcast stay off the tunnel. */
-    @Test
-    fun localDestinationsStayOffTheTunnelOnEveryApi() {
-        for ((api, builder) in listOf("33+" to modernBuilder(), "below 33" to legacyBuilder())) {
-            for (address in localAddresses) {
-                assertFalse("API $api captures local $address", builder.captures(address))
-            }
-            for (address in capturedAddresses) {
-                assertTrue("API $api does not capture $address", builder.captures(address))
-            }
-        }
-        // the plain route tables claim each captured address exactly once
-        val legacy = legacyBuilder()
-        for (address in capturedAddresses) {
-            assertEquals(address, 1, legacy.addedRoutes.count { VpnRouteFixtures.contains(it, address) })
-        }
-    }
-
-    /** API 33+: the default route, then the sdk's exclusions, then the IPv6 complement. */
-    private fun modernBuilder(): StrictRouteBuilder {
-        val builder = StrictRouteBuilder()
-        builder.addRoute(InetAddress.getByName("0.0.0.0"), 0)
-        for (route in vpnRoutes(VpnRouteFixtures.excludedRoutesIpv4)) {
-            builder.excludeRoute(route.inetAddress(), route.prefixLength)
-        }
-        for (route in vpnRoutes(VpnRouteFixtures.captureRoutesIpv6)) {
-            builder.addRoute(route.inetAddress(), route.prefixLength)
-        }
-        return builder
-    }
-
-    /** Below API 33: the IPv4 complement, then the IPv6 complement. */
-    private fun legacyBuilder(): StrictRouteBuilder {
-        val builder = StrictRouteBuilder()
-        for (route in vpnRoutes(VpnRouteFixtures.captureRoutesIpv4) + vpnRoutes(VpnRouteFixtures.captureRoutesIpv6)) {
-            builder.addRoute(route.inetAddress(), route.prefixLength)
-        }
-        return builder
-    }
-
-    /** Any-local network prefixes are valid routes, unlike loopback prefixes. */
-    @Test
-    fun strictBuilderAcceptsAnyLocalAndFullLengthNetworkRoutes() {
-        val builder = StrictRouteBuilder()
-        for ((address, prefixLength) in listOf(
-            "0.0.0.0" to 0, "0.0.0.0" to 32, "::" to 0, "::" to 128,
-            "192.0.2.1" to 32, "2001:db8::1" to 128,
-        )) {
-            builder.addRoute(InetAddress.getByName(address), prefixLength)
-        }
-        assertEquals(6, builder.addedRoutes.size)
-    }
-
-    /** addRoute rejects loopback and nonzero host bits without suppressing them. */
-    @Test
-    fun strictBuilderRejectsLoopbackAndUnalignedNetworkRoutes() {
-        for ((address, prefixLength) in listOf(
-            "127.0.0.0" to 8, "127.0.0.1" to 32, "::1" to 128,
-            "192.0.2.1" to 24, "2001:db8::1" to 64,
-        )) {
-            val exception = assertThrows(IllegalArgumentException::class.java) {
-                StrictRouteBuilder().addRoute(InetAddress.getByName(address), prefixLength)
-            }
-            assertEquals("Bad address", exception.message)
-        }
-    }
-
-    /** IpPrefix masks exclusions before the shared builder address check. */
-    @Test
-    fun strictBuilderNormalizesExcludedPrefixesBeforeCheckingLoopback() {
-        val builder = StrictRouteBuilder()
-        for ((address, prefixLength) in listOf("192.0.2.1" to 24, "2001:db8::1" to 64, "::1" to 64)) {
-            builder.excludeRoute(InetAddress.getByName(address), prefixLength)
-        }
         assertEquals(
-            canonical(listOf(VpnRoute("192.0.2.0", 24), VpnRoute("2001:db8::", 64), VpnRoute("::", 64))),
-            canonical(builder.excludedRoutes),
+            VpnRouteFixtures.complement(VpnRoute("::", 0), vpnRoutes(sdkExcludedIpv6)),
+            vpnRoutes(VpnRouteFixtures.captureRoutesIpv6).map { VpnRouteFixtures.canonical(it) },
         )
-    }
-
-    /** Prefix limits follow the address family. */
-    @Test
-    fun strictBuilderChecksPrefixLimitsForEachAddressFamily() {
-        for ((address, prefixLength) in listOf(
-            "192.0.2.0" to -1, "192.0.2.0" to 33, "2001:db8::" to -1, "2001:db8::" to 129,
-        )) {
-            assertThrows(IllegalArgumentException::class.java) {
-                StrictRouteBuilder().addRoute(InetAddress.getByName(address), prefixLength)
-            }
-            assertThrows(IllegalArgumentException::class.java) {
-                StrictRouteBuilder().excludeRoute(InetAddress.getByName(address), prefixLength)
-            }
-        }
-    }
-
-    /**
-     * Minimal JVM sink for the API 35 VpnService route contract: addRoute first
-     * requires network alignment; IpPrefix-based exclusions normalize instead.
-     * Both then reject loopback and enforce the family's prefix bounds. A
-     * destination is captured when a route claims it and, for an excluded
-     * (throw) route, the longer exclusion does not take it back out.
-     */
-    private class StrictRouteBuilder {
-        val addedRoutes = mutableListOf<VpnRoute>()
-        val excludedRoutes = mutableListOf<VpnRoute>()
-
-        /** Mirrors Builder.addRoute(InetAddress, prefixLength). */
-        fun addRoute(address: InetAddress, prefixLength: Int) {
-            val network = networkAddress(address, prefixLength)
-            require(address == network) { "Bad address" }
-            checkRoute(network, prefixLength)
-            addedRoutes += VpnRoute(network.hostAddress!!, prefixLength)
-        }
-
-        /** Mirrors Builder.excludeRoute(IpPrefix(address, prefixLength)). */
-        fun excludeRoute(address: InetAddress, prefixLength: Int) {
-            val network = networkAddress(address, prefixLength)
-            checkRoute(network, prefixLength)
-            excludedRoutes += VpnRoute(network.hostAddress!!, prefixLength)
-        }
-
-        fun captures(address: String): Boolean {
-            val added = addedRoutes.filter { VpnRouteFixtures.contains(it, address) }.maxOfOrNull { it.prefixLength }
-            val excluded = excludedRoutes.filter { VpnRouteFixtures.contains(it, address) }.maxOfOrNull { it.prefixLength }
-            return added != null && (excluded == null || excluded < added)
-        }
-
-        private fun addressBits(address: InetAddress): Int = when (address) {
-            is Inet4Address -> 32
-            is Inet6Address -> 128
-            else -> throw IllegalArgumentException("Unsupported family")
-        }
-
-        /** IpPrefix zeroes host bits and validates family-dependent lengths. */
-        private fun networkAddress(address: InetAddress, prefixLength: Int): InetAddress {
-            require(prefixLength in 0..addressBits(address)) { "Bad prefixLength" }
-            val bytes = address.address
-            for (index in bytes.indices) {
-                val prefixBits = (prefixLength - index * 8).coerceIn(0, 8)
-                bytes[index] = (bytes[index].toInt() and (0xff shl (8 - prefixBits))).toByte()
-            }
-            return InetAddress.getByAddress(bytes)
-        }
-
-        /** Mirrors VpnService.check; any-local prefixes remain admissible. */
-        private fun checkRoute(address: InetAddress, prefixLength: Int) {
-            require(!address.isLoopbackAddress) { "Bad address" }
-            require(prefixLength in 0..addressBits(address)) { "Bad prefixLength" }
-        }
     }
 }

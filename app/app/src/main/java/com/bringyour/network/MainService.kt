@@ -10,6 +10,7 @@ import android.content.pm.ServiceInfo
 import android.graphics.Bitmap
 import android.net.IpPrefix
 import android.net.ConnectivityManager
+import android.net.Network
 import android.net.VpnService
 import android.os.Build
 import android.os.Handler
@@ -19,6 +20,7 @@ import android.os.SystemClock
 import android.system.OsConstants.AF_INET
 import android.system.OsConstants.AF_INET6
 import android.util.Log
+import androidx.annotation.RequiresApi
 import androidx.compose.ui.graphics.toArgb
 import androidx.core.app.NotificationCompat
 import androidx.core.app.ServiceCompat
@@ -32,6 +34,7 @@ import com.bringyour.sdk.DeviceLocal
 import com.bringyour.sdk.Sdk
 import com.bringyour.sdk.Sub
 import com.bringyour.sdk.WindowStatus
+import java.net.InetAddress
 import java.util.concurrent.atomic.AtomicReference
 import kotlin.concurrent.thread
 import kotlin.math.roundToInt
@@ -42,25 +45,9 @@ import kotlin.math.roundToInt
     companion object {
         const val NOTIFICATION_ID = 101
         const val NOTIFICATION_CHANNEL_ID = "urnetwork"
-        // The pre-unlock guard is a blackhole and never hands packets to the
-        // SDK, so it must not load gomobile merely to ask for the normal data
-        // tunnel MTU. 1280 is conservative for IPv4 and the IPv6 minimum.
-        const val ALWAYS_ON_GUARD_MTU = 1280
-        /**
-         * IPv4 used to establish the tunnel when the SDK has not handed back a
-         * tunnel address, so a tunnel is always built (fail-closed). TEST-NET-1
-         * (192.0.2.0/24) is reserved documentation space. With capture routes it
-         * is a blocking blackhole; with no routes (escape) it routes nothing.
-         */
-        const val ESCAPE_FALLBACK_ADDRESS = "192.0.2.1"
-        /**
-         * The IPv6 counterpart of ESCAPE_FALLBACK_ADDRESS: used when the SDK has
-         * not handed back an IPv6 tunnel address, so the IPv6 half is always
-         * built too. 2001:db8::/32 is reserved documentation space (RFC 3849).
-         * With the capture route it is a blocking blackhole for IPv6; in escape
-         * mode no IPv6 address is added at all.
-         */
-        const val ESCAPE_FALLBACK_ADDRESS_IPV6 = "2001:db8::1"
+        // ALWAYS_ON_GUARD_MTU, ESCAPE_FALLBACK_ADDRESS and
+        // ESCAPE_FALLBACK_ADDRESS_IPV6 live with the builder configuration
+        // (VpnTunnelBuilder.kt)
 
         fun defaultExcludedPackageNames(): List<String> {
             // TODO grass, spectrum, session, discord
@@ -764,147 +751,33 @@ import kotlin.math.roundToInt
     private fun updatePfd(configuration: VpnPacketFlowConfiguration) {
         val app = application as MainApplication
 
+        // The builder configuration is pure (VpnTunnelBuilder.kt), so the
+        // routes, DNS, addresses and app rules of every mode are tested on the
+        // JVM against a recording builder. The routes come from the sdk's one
+        // list of local destinations the tunnel never captures
+        // (tunnel_local_routes.go).
         val builder = Builder()
-        builder.setSession("URnetwork")
-        // Matches connect's provider packetizer and keeps one encrypted tunnel
-        // packet within H3's single-DATAGRAM payload ceiling.
-        builder.setMtu(Sdk.getDefaultTunnelMtu())
-        builder.setBlocking(false)
-        builder.setUnderlyingNetworks(null)
-        val tunnelIncludedAppIds = configuration.includedAppIds
-        val tunnelExcludedAppIds = configuration.excludedAppIds
-        val tunnelDnsIpv4s = configuration.dnsIpv4s
-        val tunnelDnsIpv6s = configuration.dnsIpv6s
-
-        // Routing mode is a pure decision so the fail-closed/escape path is
-        // unit-testable without an Android runtime. Named args avoid a silent
-        // positional swap of the two booleans. ESCAPE (offline, or up purely
-        // for provide with no live exit) keeps the tunnel established but adds
-        // no routes and no DNS, so Android points nothing at it: every app
-        // (including the tunnel owner) keeps its native network and DNS, and
-        // there is no dependence on an installed allow-listed package. The
-        // owner stays inside the ESCAPE tunnel: MainApplication tracks the
-        // physical default with a VPN-blind callback, not the per-app default.
-        // The same mode decides whether Always-on holds its guard instead.
-        val mode = configuration.packetFlowMode
-        when (mode) {
-            VpnPacketFlowMode.ESCAPE -> {
-                // no app rules; the escape build below adds routes/DNS only for
-                // non-escape modes, so nothing is captured
-            }
-            VpnPacketFlowMode.PER_APP_ALLOWLIST -> {
-                    // per-app inclusions take precedence: allowlist mode, only
-                    // the included apps use the tunnel. tunnelAppSplit
-                    // sanitizes the VPN owner before this mode decision, so a
-                    // stale self-only rule cannot create an empty Android UID
-                    // set.
-                    for (includedPackageName in tunnelIncludedAppIds) {
-                        try {
-                            builder.addAllowedApplication(includedPackageName)
-                        } catch (_: android.content.pm.PackageManager.NameNotFoundException) {
-                        }
-                    }
-                }
-                VpnPacketFlowMode.DENYLIST -> {
-                    // denylist mode: everything not the tunnel owner uses the
-                    // tunnel, except the default excluded apps and per-app
-                    // exclusions
-                    builder.addDisallowedApplication(packageName)
-                    for (excludedPackageName in defaultExcludedPackageNames() + tunnelExcludedAppIds) {
-                        try {
-                            builder.addDisallowedApplication(excludedPackageName)
-                        } catch (_: android.content.pm.PackageManager.NameNotFoundException) {
-                        }
-                    }
-                }
-            }
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-            builder.setMetered(false)
-        }
-
-        when (configuration.ipv6Policy) {
-            VpnIpv6Policy.CAPTURE -> {
-                // For CAPTURE modes (allowlist/denylist): the IPv6 half is
-                // configured below exactly like the IPv4 half (address, ::/0
-                // minus the local scopes, DNS), so IPv6 rides the tunnel and
-                // fails closed with the kill switch. The ESCAPE path adds no
-                // IPv6 address or route: every app keeps its native IPv6.
-            }
-        }
-
-        val clientIpv4 = configuration.clientIpv4
-        val isEscape = mode == VpnPacketFlowMode.ESCAPE
-        // Always establish a tunnel, even when the SDK has not handed back a
-        // tunnel address. Without an address builder.establish() throws and
-        // the catch retains the previous interface, or with no prior interface
-        // leaves no TUN at all. For a kill-switch or connected state that
-        // fails open (traffic to the ISP in the clear). Use a fixed
-        // documentation address (same class the always-on guard uses) as a
-        // fail-closed fallback: with capture routes it is a blocking blackhole;
-        // with no routes (escape) it routes nothing.
-        val tunnelAddress = clientIpv4 ?: ESCAPE_FALLBACK_ADDRESS
-        val tunnelAddressIpv6 = configuration.clientIpv6 ?: ESCAPE_FALLBACK_ADDRESS_IPV6
-        val ipv6Report = if (isEscape) "bypass" else tunnelAddressIpv6
-        if (isEscape) {
-            // Escaping: allow both families. With no app rules every app is in
-            // scope, so without allowFamily(AF_INET6) the unconfigured IPv6
-            // family would be blocked for every app. IPv4 address only, no
-            // IPv6 address, no routes, no DNS: Android routes nothing into it
-            // and every app keeps its native network and DNS.
-            builder.allowFamily(AF_INET)
-            builder.allowFamily(AF_INET6)
-        } else {
-            // Capturing: both families are configured on the tunnel below.
-            builder.allowFamily(AF_INET)
-            builder.allowFamily(AF_INET6)
-        }
-        builder.addAddress(
-            tunnelAddress,
-            clientIpv4PrefixLength
+        configureVpnTunnel(
+            builder = VpnServiceTunnelBuilder(builder),
+            configuration = configuration,
+            apiLevel = Build.VERSION.SDK_INT,
+            mtu = Sdk.getDefaultTunnelMtu(),
+            ipv4PrefixLength = clientIpv4PrefixLength,
+            ipv6PrefixLength = Sdk.getTunnelLocalPrefixLengthIpv6().toInt(),
+            routes = VpnTunnelRouteLists(
+                excludedRoutesIpv4 = sdkStringListToList(Sdk.getTunnelExcludedRoutesIpv4()),
+                captureRoutesIpv4 = sdkStringListToList(Sdk.getTunnelCaptureRoutesIpv4()),
+                captureRoutesIpv6 = sdkStringListToList(Sdk.getTunnelCaptureRoutesIpv6()),
+            ),
+            packageName = packageName,
+            defaultExcludedPackageNames = defaultExcludedPackageNames(),
         )
-            if (!isEscape) {
-                // DNS from the SDK device (see `tunnelDnsServers`). It must
-                // be a distinct address routed through the TUN: Android
-                // locally terminates packets addressed to clientIpv4 before
-                // PacketFlow can hand them to UpgradeMux.
-                for (dnsIpv4 in tunnelDnsIpv4s) {
-                    builder.addDnsServer(dnsIpv4)
-                }
-                // the IPv6 half: the SDK's ULA tunnel address on its /64, and
-                // the IPv6 DNS stand-in, distinct from the address for the same
-                // local-termination reason as IPv4
-                builder.addAddress(
-                    tunnelAddressIpv6,
-                    Sdk.getTunnelLocalPrefixLengthIpv6().toInt()
-                )
-                for (dnsIpv6 in tunnelDnsIpv6s) {
-                    builder.addDnsServer(dnsIpv6)
-                }
-            // The routes come from the sdk's one list of local destinations
-            // the tunnel never captures (tunnel_local_routes.go): the private
-            // networks, link-local, multicast and broadcast of both families
-            // stay on the native network, so the lan (router, printers,
-            // casting, a nas) stays reachable in every capturing mode. DNS is
-            // unaffected: the stand-ins above are public addresses inside the
-            // capture routes.
-            if (Build.VERSION_CODES.TIRAMISU <= Build.VERSION.SDK_INT) {
-                builder.addRoute("0.0.0.0", 0)
-                for (route in vpnRoutes(sdkStringListToList(Sdk.getTunnelExcludedRoutesIpv4()))) {
-                    builder.excludeRoute(IpPrefix(route.inetAddress(), route.prefixLength))
-                }
-            } else {
-                // no excludeRoute before API 33: the exact complement instead
-                for (route in vpnRoutes(sdkStringListToList(Sdk.getTunnelCaptureRoutesIpv4()))) {
-                    builder.addRoute(route.inetAddress(), route.prefixLength)
-                }
-            }
-            // IPv6 takes the complement on every API. Loopback is not carved
-            // out: ::1 lives in the kernel's local table, which is looked up
-            // before any VPN route, so ::/1 never captures it.
-            for (route in vpnRoutes(sdkStringListToList(Sdk.getTunnelCaptureRoutesIpv6()))) {
-                builder.addRoute(route.inetAddress(), route.prefixLength)
-            }
-            }
+        // for the log line once the tunnel is applied
+        val ipv6Report = if (configuration.packetFlowMode == VpnPacketFlowMode.ESCAPE) {
+            "bypass"
+        } else {
+            configuration.clientIpv6 ?: ESCAPE_FALLBACK_ADDRESS_IPV6
+        }
         app.device?.let { device ->
             // Uploaded logs then show whether strict Private DNS (DoT) was in
             // force for a "connected but no DNS" report (see PrivateDnsMode).
@@ -1002,23 +875,14 @@ import kotlin.math.roundToInt
             appliedTunnelConfiguration = null
             return true
         }
+        // the guard's configuration is pure too (configureVpnAlwaysOnGuard),
+        // and reads nothing from the sdk
         val builder = Builder()
-            .setSession("URnetwork — sign in required")
-            .setMtu(ALWAYS_ON_GUARD_MTU)
-            .setBlocking(false)
-            .setUnderlyingNetworks(null)
-            .addDisallowedApplication(packageName)
-            .addAddress("192.0.2.1", 32)
-            .addRoute("0.0.0.0", 0)
-            .addDnsServer("192.0.2.2")
-            // the IPv6 half of the guard, so lockdown blackholes IPv6 too
-            // instead of leaving the family unconfigured and bypassing
-            .addAddress(ESCAPE_FALLBACK_ADDRESS_IPV6, 128)
-            .addRoute("::", 0)
-            .addDnsServer("2001:db8::2")
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-            builder.setMetered(false)
-        }
+        configureVpnAlwaysOnGuard(
+            builder = VpnServiceTunnelBuilder(builder),
+            apiLevel = Build.VERSION.SDK_INT,
+            packageName = packageName,
+        )
         // logcat only: the guard also runs before first unlock, where no SDK
         // object may be loaded (see holdDirectBootAlwaysOnGuard)
         Log.i(TAG, privateDnsModeLogLine((application as MainApplication).privateDnsMode.value))
@@ -1627,3 +1491,70 @@ private fun createPacketFlow(
     },
     endCallback = endCallback,
 )
+
+/**
+ * The real VpnService.Builder behind VpnTunnelBuilder, one call for one call:
+ * configureVpnTunnel and configureVpnAlwaysOnGuard decide every call, and this
+ * only forwards it. excludeRoute builds the IpPrefix the builder takes, and
+ * allowFamily maps the family onto AF_INET or AF_INET6.
+ */
+private class VpnServiceTunnelBuilder(private val builder: VpnService.Builder) : VpnTunnelBuilder {
+    override fun setSession(session: String) {
+        builder.setSession(session)
+    }
+
+    override fun setMtu(mtu: Int) {
+        builder.setMtu(mtu)
+    }
+
+    override fun setBlocking(blocking: Boolean) {
+        builder.setBlocking(blocking)
+    }
+
+    override fun setUnderlyingNetworks(networks: Array<Network>?) {
+        builder.setUnderlyingNetworks(networks)
+    }
+
+    override fun addAllowedApplication(packageName: String) {
+        builder.addAllowedApplication(packageName)
+    }
+
+    override fun addDisallowedApplication(packageName: String) {
+        builder.addDisallowedApplication(packageName)
+    }
+
+    @RequiresApi(Build.VERSION_CODES.Q)
+    override fun setMetered(metered: Boolean) {
+        builder.setMetered(metered)
+    }
+
+    override fun allowFamily(family: VpnAddressFamily) {
+        builder.allowFamily(
+            when (family) {
+                VpnAddressFamily.IPV4 -> AF_INET
+                VpnAddressFamily.IPV6 -> AF_INET6
+            }
+        )
+    }
+
+    override fun addAddress(address: String, prefixLength: Int) {
+        builder.addAddress(address, prefixLength)
+    }
+
+    override fun addDnsServer(address: String) {
+        builder.addDnsServer(address)
+    }
+
+    override fun addRoute(address: String, prefixLength: Int) {
+        builder.addRoute(address, prefixLength)
+    }
+
+    override fun addRoute(address: InetAddress, prefixLength: Int) {
+        builder.addRoute(address, prefixLength)
+    }
+
+    @RequiresApi(Build.VERSION_CODES.TIRAMISU)
+    override fun excludeRoute(address: InetAddress, prefixLength: Int) {
+        builder.excludeRoute(IpPrefix(address, prefixLength))
+    }
+}
