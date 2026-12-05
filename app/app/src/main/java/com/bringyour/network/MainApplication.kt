@@ -561,6 +561,27 @@ class MainApplication : Application(), Configuration.Provider {
 //    private var connectEnabled: Boolean = false
 
     private val mainHandler by lazy(LazyThreadSafetyMode.NONE) { Handler(mainLooper) }
+
+    /**
+     * The VPN start path's binder calls, off the main thread, one at a time in
+     * the order asked (VpnStartQueue): VpnService.prepare here and in
+     * MainActivity, the tunnel's establish in MainService. Its answers come
+     * back on the main thread. Loads nothing: the Always-on guard uses it
+     * before first unlock.
+     */
+    internal val vpnStartQueue = VpnStartQueue(
+        executor = Executors.newSingleThreadExecutor { work ->
+            Thread(work, "vpn-start").apply { isDaemon = true }
+        },
+        postToMain = { work -> mainHandler.post(work) },
+    )
+
+    // whether this app is the prepared VPN, asked off the main thread for a
+    // start and a reconnect: VpnService.prepare's consent intent, or null
+    private val vpnStartPrepare = VpnPrepareCheck(vpnStartQueue) { VpnService.prepare(this) }
+
+    // a start's prepare is in flight: another start waits for its answer
+    private var vpnStartPreparePending = false
     // Timing lives on these settings, with the shipped values as defaults;
     // nothing in the recovery or tunnel path reads a timing constant.
     private val tunnelRecoveryPolicy = TunnelRecoveryPolicy(TunnelRecoverySettings())
@@ -3478,14 +3499,37 @@ class MainApplication : Application(), Configuration.Provider {
         }
         if (device == null) return
 
+        if (serviceActive || vpnStartPending) {
+            // starting or running: nothing to ask Android
+            launchVpnService(vpnPermissionRequired = false)
+            return
+        }
+        // A cold start asks Android whether this app is still the prepared
+        // VPN. VpnService.prepare is a binder call that can wait seconds on a
+        // busy system server (Play Android vitals: ANRs in prepareVpn under
+        // startVpnService, factury crash/android A7): it is asked off the main
+        // thread on the VPN start queue, and the launch is decided here with
+        // its answer. A stop drops the answer (stopVpnService).
+        if (vpnStartPreparePending) return
+        vpnStartPreparePending = true
+        vpnStartPrepare.ask { answer ->
+            vpnStartPreparePending = false
+            if (device == null) return@ask
+            answer.fold(
+                onSuccess = { consentIntent -> launchVpnService(vpnPermissionRequired = consentIntent != null) },
+                onFailure = { e -> vpnStartPrepareFailed(e) },
+            )
+        }
+    }
+
+    /** startVpnService's launch, on the main thread, once it knows whether the VPN permission is required. */
+    private fun launchVpnService(vpnPermissionRequired: Boolean) {
         try {
-            val alreadyStartingOrRunning = serviceActive || vpnStartPending
             when (
                 decideVpnServiceLaunch(
                     serviceActive = serviceActive,
                     startPending = vpnStartPending,
-                    vpnPermissionRequired =
-                        !alreadyStartingOrRunning && VpnService.prepare(this) != null,
+                    vpnPermissionRequired = vpnPermissionRequired,
                 )
             ) {
                 VpnServiceLaunchDecision.ALREADY_RUNNING -> {
@@ -3514,8 +3558,10 @@ class MainApplication : Application(), Configuration.Provider {
                     }
                     try {
                         // Start inside the Activity/BroadcastReceiver eligibility
-                        // window. Posting this call can lose Android's temporary
-                        // background-start exemption before the service request.
+                        // window: in the same main thread run as the prepare's
+                        // answer, with no further post. Posting this call can lose
+                        // Android's temporary background-start exemption before
+                        // the service request.
                         ContextCompat.startForegroundService(this, vpnIntent)
                         scheduleVpnStartAdoptionWatchdog()
                     } catch (e: Exception) {
@@ -3528,11 +3574,15 @@ class MainApplication : Application(), Configuration.Provider {
                 }
             }
         } catch (e: Exception) {
-            Log.e(TAG, "Unable to prepare VPN service start: ${e.message}", e)
-            vpnStartPending = false
-            vpnRequestStart = true
-            scheduleVpnStartRetry()
+            vpnStartPrepareFailed(e)
         }
+    }
+
+    private fun vpnStartPrepareFailed(e: Throwable) {
+        Log.e(TAG, "Unable to prepare VPN service start: ${e.message}", e)
+        vpnStartPending = false
+        vpnRequestStart = true
+        scheduleVpnStartRetry()
     }
 
     /**
@@ -3548,12 +3598,27 @@ class MainApplication : Application(), Configuration.Provider {
         }
         if (device == null) return
 
+        // VpnService.prepare off the main thread, as for a start
+        vpnStartPrepare.ask { answer ->
+            if (device == null) return@ask
+            answer.fold(
+                onSuccess = { consentIntent -> reconnectVpnServiceWith(vpnPermissionRequired = consentIntent != null) },
+                onFailure = { e ->
+                    Log.e(TAG, "Unable to prepare VPN reconnect: ${e.message}", e)
+                    startVpnService()
+                },
+            )
+        }
+    }
+
+    /** reconnectVpnService's decision, on the main thread, once it knows whether the VPN permission is required. */
+    private fun reconnectVpnServiceWith(vpnPermissionRequired: Boolean) {
         try {
             when (
                 decideVpnServiceReconnect(
                     serviceActive = serviceActive,
                     startPending = vpnStartPending,
-                    vpnPermissionRequired = VpnService.prepare(this) != null,
+                    vpnPermissionRequired = vpnPermissionRequired,
                 )
             ) {
                 VpnServiceLaunchDecision.REQUEST_VPN_PERMISSION -> {
@@ -4396,6 +4461,9 @@ class MainApplication : Application(), Configuration.Provider {
     private fun stopVpnService() {
         cancelVpnStartAdoptionWatchdog()
         cancelVpnStartRetry()
+        // a start's or a reconnect's prepare in flight: its answer starts nothing
+        vpnStartPrepare.cancel()
+        vpnStartPreparePending = false
         vpnRequestStart = false
         vpnStartPending = false
 

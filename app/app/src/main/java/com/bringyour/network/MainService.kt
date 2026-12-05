@@ -196,6 +196,19 @@ import kotlin.math.roundToInt
     // callback retries it.
     private var appliedTunnelConfiguration: VpnPacketFlowConfiguration? = null
 
+    // The tunnel's Builder.establish(), a binder call that can wait seconds on
+    // a busy system server: it runs on the application's VPN start queue, off
+    // the main thread and in the order asked, and its answer is applied here
+    // on the main thread (updatePfd). A stop closes the descriptor of an
+    // establish in flight as it returns; the Always-on guard supersedes it
+    // (VpnTunnelEstablish). Used only with MainApplication: a restricted
+    // process has none (onCreate) and never starts a tunnel.
+    private val tunnelEstablish by lazy(LazyThreadSafetyMode.NONE) {
+        VpnTunnelEstablish<VpnPacketFlowConfiguration, ParcelFileDescriptor>(
+            (application as MainApplication).vpnStartQueue,
+        )
+    }
+
     // the pinned app set currently installed as the flow-owner lookup, used
     // to skip reinstalling an identical one (see applyPinnedAppLookup).
     // guarded by applyPinnedAppLookup's own synchronization
@@ -645,8 +658,10 @@ import kotlin.math.roundToInt
         val desired = boundDevice?.let { desiredTunnelConfiguration() }
         if (alwaysOnGuardRequired(app, desired)) {
             if (tunnelRetryKind == TunnelRetryKind.CONFIGURATION) cancelTunnelRetry()
+            // a tunnel establish still in flight would put its interface over
+            // the guard's: the guard supersedes it and establishes after it
             if (
-                alwaysOnGuardPfd == null &&
+                (alwaysOnGuardPfd == null || tunnelEstablish.establishing != null) &&
                 !(tunnelRetryKind == TunnelRetryKind.ALWAYS_ON_GUARD && tunnelRetryRunnable != null)
             ) {
                 establishAlwaysOnGuard()
@@ -671,7 +686,9 @@ import kotlin.math.roundToInt
                 desired,
             )
         ) {
-            if (tunnelRetryRunnable == null) {
+            // an establish of this configuration in flight is answered in its
+            // turn: no second one
+            if (tunnelRetryRunnable == null && tunnelEstablish.establishing != desired) {
                 updatePfd(desired)
             }
         } else if (tunnelRetryKind == TunnelRetryKind.CONFIGURATION) {
@@ -725,7 +742,7 @@ import kotlin.math.roundToInt
                     if (desired != configuration) {
                         cancelTunnelRetry()
                         reconcilePfd()
-                    } else {
+                    } else if (tunnelEstablish.establishing != configuration) {
                         updatePfd(configuration)
                     }
                 }
@@ -783,72 +800,16 @@ import kotlin.math.roundToInt
             // force for a "connected but no DNS" report (see PrivateDnsMode).
             // Written to the sdk log too, which is what feedback uploads.
             diagnosticLog.info(SERVICE_LOG_TAG, privateDnsModeLogLine(app.privateDnsMode.value))
-            val pfd = try {
-                builder.establish()
-            } catch (e: Exception) {
-                Log.i(TAG, "[service]WARNING tunnel handover failed; retaining the existing interface: ${e.message}")
-                scheduleTunnelRetry(
-                    TunnelRetryKind.CONFIGURATION,
-                    configuration,
-                    "builder-establish-exception",
-                )
-                return
-            }
-            pfd?.let { descriptor ->
-                // cancel the previous packet flow after the new fd is in place, to avoid leaking packets
-                val replacedPacketFlow = packetFlow
-                val replacementPacketFlow = try {
-                    createPacketFlow(device, descriptor, app.ioLoopDiagnostics) { endedPacketFlow ->
-                        mainHandler.post {
-                            if (packetFlow === endedPacketFlow) {
-                                packetFlow = null
-                                if (app.service?.get() == this@MainService) {
-                                    device.tunnelStarted = false
-                                    scheduleTunnelRetry(
-                                        TunnelRetryKind.CONFIGURATION,
-                                        desiredTunnelConfiguration(),
-                                        "packet-flow-ended",
-                                    )
-                                }
-                            }
-                        }
-                    }
-                } catch (e: Exception) {
-                    runCatching { descriptor.close() }
-                    Log.e(TAG, "[service] PacketFlow creation failed: ${e.message}", e)
-                    scheduleTunnelRetry(
-                        TunnelRetryKind.CONFIGURATION,
-                        configuration,
-                        "packet-flow-create-exception",
-                    )
-                    return
-                }
-                packetFlow = replacementPacketFlow
-                cancelTunnelRetry()
-                appliedTunnelConfiguration = configuration
-                val replacedGuard = alwaysOnGuardPfd
-                alwaysOnGuardPfd = null
-                replacedGuard?.close()
-                replacedPacketFlow?.close()
-                Log.i(
-                    TAG,
-                    "[service]tunnel applied offline=${configuration.offline} connected=${configuration.connected} " +
-                        "included=${configuration.includedAppIds.size} excluded=${configuration.excludedAppIds.size} " +
-                        "dns=${configuration.dnsIpv4s} address=${configuration.clientIpv4} " +
-                        "dnsIpv6=${configuration.dnsIpv6s} tunnelIpv6=${ipv6Report}",
-                )
-                if (app.service?.get() == this@MainService) {
-                    device.tunnelStarted = true
-                } else {
-                    stop()
-                }
-            } ?: run {
-                Log.i(TAG, "[service]WARNING tunnel was not started. Another existing tunnel may be blocking the start.")
-                scheduleTunnelRetry(
-                    TunnelRetryKind.CONFIGURATION,
-                    configuration,
-                    "builder-establish-null",
-                )
+            // establish() is a binder call that can wait seconds on a busy
+            // system server (Play Android vitals: ANRs in establishVpn under
+            // updatePfd, factury crash/android A7). It runs on the VPN start
+            // queue, after every establish asked before it, and its answer is
+            // applied on the main thread in that order (applyEstablishedTunnel)
+            tunnelEstablish.establish(
+                key = configuration,
+                establish = { builder.establish() },
+            ) { answer ->
+                applyEstablishedTunnel(device, configuration, ipv6Report, answer)
             }
         } ?: run {
             if (app.isSystemAlwaysOnVpnActive()) {
@@ -861,6 +822,103 @@ import kotlin.math.roundToInt
     }
 
     /**
+     * updatePfd's establish answered, on the main thread and in the order the
+     * establishes were asked; never after a stop or the guard's supersede,
+     * which close or hold what it returned (VpnTunnelEstablish).
+     */
+    private fun applyEstablishedTunnel(
+        device: DeviceLocal,
+        configuration: VpnPacketFlowConfiguration,
+        ipv6Report: String,
+        answer: Result<ParcelFileDescriptor?>,
+    ) {
+        val app = application as MainApplication
+        if (app.device !== device) {
+            // the device changed while its tunnel was established: the new
+            // interface holds the VPN, with no packet flow, until the next
+            // device's tunnel replaces it
+            answer.getOrNull()?.let { tunnelEstablish.hold(it) }
+            reconcilePfd()
+            return
+        }
+        val pfd = answer.getOrElse { e ->
+            Log.i(TAG, "[service]WARNING tunnel handover failed; retaining the existing interface: ${e.message}")
+            scheduleTunnelRetry(
+                TunnelRetryKind.CONFIGURATION,
+                configuration,
+                "builder-establish-exception",
+            )
+            return
+        }
+        pfd?.let { descriptor ->
+            // cancel the previous packet flow after the new fd is in place, to avoid leaking packets
+            val replacedPacketFlow = packetFlow
+            val replacementPacketFlow = try {
+                createPacketFlow(device, descriptor, app.ioLoopDiagnostics) { endedPacketFlow ->
+                    mainHandler.post {
+                        if (packetFlow === endedPacketFlow) {
+                            packetFlow = null
+                            if (app.service?.get() == this@MainService) {
+                                device.tunnelStarted = false
+                                scheduleTunnelRetry(
+                                    TunnelRetryKind.CONFIGURATION,
+                                    desiredTunnelConfiguration(),
+                                    "packet-flow-ended",
+                                )
+                            }
+                        }
+                    }
+                }
+            } catch (e: Exception) {
+                runCatching { descriptor.close() }
+                Log.e(TAG, "[service] PacketFlow creation failed: ${e.message}", e)
+                scheduleTunnelRetry(
+                    TunnelRetryKind.CONFIGURATION,
+                    configuration,
+                    "packet-flow-create-exception",
+                )
+                return
+            }
+            packetFlow = replacementPacketFlow
+            cancelTunnelRetry()
+            appliedTunnelConfiguration = configuration
+            val replacedGuard = alwaysOnGuardPfd
+            alwaysOnGuardPfd = null
+            replacedGuard?.close()
+            replacedPacketFlow?.close()
+            // the interfaces held for a device that changed, or superseded by
+            // a guard that did not come up, are replaced now
+            tunnelEstablish.closeSuperseded()
+            Log.i(
+                TAG,
+                "[service]tunnel applied offline=${configuration.offline} connected=${configuration.connected} " +
+                    "included=${configuration.includedAppIds.size} excluded=${configuration.excludedAppIds.size} " +
+                    "dns=${configuration.dnsIpv4s} address=${configuration.clientIpv4} " +
+                    "dnsIpv6=${configuration.dnsIpv6s} tunnelIpv6=${ipv6Report}",
+            )
+            if (app.service?.get() == this@MainService) {
+                device.tunnelStarted = true
+                // the configuration may have moved on while this one was
+                // established, back to the one applied before it: no establish
+                // was asked for that, so reconcile once
+                if (tunnelEstablish.establishing == null) {
+                    val desired = boundDevice?.let { desiredTunnelConfiguration() }
+                    if (desired != null && desired != configuration) reconcilePfd()
+                }
+            } else {
+                stop()
+            }
+        } ?: run {
+            Log.i(TAG, "[service]WARNING tunnel was not started. Another existing tunnel may be blocking the start.")
+            scheduleTunnelRetry(
+                TunnelRetryKind.CONFIGURATION,
+                configuration,
+                "builder-establish-null",
+            )
+        }
+    }
+
+    /**
      * Android can start an Always-on VPN before the user has authenticated (or
      * keep it selected after logout). Hold a real dual-stack VPN interface so
      * the OS does not enter a restart loop. Internet traffic is intentionally
@@ -869,7 +927,11 @@ import kotlin.math.roundToInt
      * excluded so login and provider discovery can recover the session.
      */
     private fun establishAlwaysOnGuard(): Boolean {
-        if (alwaysOnGuardPfd != null) {
+        // a tunnel establish in flight would put its interface over the
+        // guard's: the guard supersedes it, and establishes after it under the
+        // VPN start queue's establish lock (VpnTunnelEstablish)
+        val tunnelPending = tunnelEstablish.supersede()
+        if (alwaysOnGuardPfd != null && !tunnelPending) {
             if (tunnelRetryKind == TunnelRetryKind.ALWAYS_ON_GUARD) cancelTunnelRetry()
             packetFlow?.close()
             packetFlow = null
@@ -890,7 +952,9 @@ import kotlin.math.roundToInt
         // object may be loaded (see holdDirectBootAlwaysOnGuard)
         Log.i(TAG, privateDnsModeLogLine((application as MainApplication).privateDnsMode.value))
         val established = try {
-            builder.establish()
+            // on the main thread, as it was; it waits only for a tunnel
+            // establish the queue is running
+            (application as MainApplication).vpnStartQueue.establishOnCaller { builder.establish() }
         } catch (e: Exception) {
             Log.i(TAG, "[service]could not establish Always-on authentication guard: ${e.message}")
             null
@@ -910,6 +974,9 @@ import kotlin.math.roundToInt
         appliedTunnelConfiguration = null
         previous?.close()
         replacedPacketFlow?.close()
+        // the guard's interface came after what a superseded establish
+        // returned: that is closed now
+        tunnelEstablish.closeSuperseded()
         Log.i(TAG, "[service]Always-on authentication guard established")
         return true
     }
@@ -1210,9 +1277,19 @@ import kotlin.math.roundToInt
         }
         if (stopping) return
         stopping = true
-        val app = application as MainApplication
+        // a restricted process has no MainApplication (onCreate) and started
+        // nothing: the cast below threw here, from onDestroy, after onCreate
+        // had stopped the service
+        val app = application as? MainApplication ?: run {
+            stopForegroundNotification()
+            stopSelf()
+            return
+        }
 
         cancelTunnelRetry()
+        // an establish in flight: what it returns is closed as it returns, and
+        // no packet flow starts on it
+        tunnelEstablish.stop()
         closeMonitorGeneration.incrementAndGet()
         detachDeviceBindings(closePacketFlow = true)
         alwaysOnGuardPfd?.close()
