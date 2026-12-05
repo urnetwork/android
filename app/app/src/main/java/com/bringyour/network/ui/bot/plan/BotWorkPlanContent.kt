@@ -176,7 +176,7 @@ private fun BotWorkPlanHeader(
         BotWorkPlanUi.FinalStateUnavailable -> labels.work.finalStateUnavailable
         is BotWorkPlanUi.Ready -> snapshot?.work?.goal ?: labels.noGoal
     }
-    val formatProgress = if (ready?.finalStateUnavailable == true) labels.lastObserved else { text: String -> text }
+    val formatProgress = if (ready?.lastObserved == true) labels.lastObserved else { text: String -> text }
     val indicator = when {
         progress != null -> formatProgress(labels.work.visibleProgress(progress))
         ready != null && !ready.finalStateUnavailable -> labels.progressUnavailable

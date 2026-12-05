@@ -43,6 +43,7 @@ import androidx.compose.ui.unit.dp
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import androidx.test.uiautomator.UiDevice
+import com.bringyour.network.sidecar.SidecarJson
 import com.bringyour.network.ui.bot.BotWorkAcceptedChange
 import com.bringyour.network.ui.bot.BotWorkActivity
 import com.bringyour.network.ui.bot.BotWorkBusy
@@ -65,6 +66,8 @@ import com.bringyour.network.ui.bot.projectBotWorkChange
 import com.bringyour.network.ui.components.LocalWindowLayout
 import com.bringyour.network.ui.components.WindowLayout
 import com.bringyour.network.ui.theme.URNetworkTheme
+import kotlinx.serialization.json.JsonNull
+import kotlinx.serialization.json.JsonObject
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Rule
@@ -78,7 +81,8 @@ class BotWorkPlanContentTest {
     private val pair = BotWorkPair(
         agent = "12345678-1234-1234-1234-123456789abc", run = "12345678-1234-1234-1234-123456789abd",
     )
-    private val owner = BotWorkPlanOwner(pair)
+    private lateinit var onState: (String) -> Unit
+    private val owner = BotWorkPlanOwner.bind(pair) { state, _ -> onState = state }
     private val request = BotWorkPlanRequest(owner, BotWorkPlanRef(pair, 1uL, 4uL))
     private val goal = "Review fixture tasks"
     private val labels = BotWorkPlanLabels(
@@ -126,7 +130,6 @@ class BotWorkPlanContentTest {
     @Test
     fun narrowRtlHeaderKeepsTheSameMeasuredHeightAcrossLoadingReadyAndError() {
         compose.mainClock.autoAdvance = false
-        publish(BotWorkUi.Loading)
         val current = BotWorkUi.Current(smallSnapshot())
         var errorColor = Color.Unspecified
         compose.setContent {
@@ -266,7 +269,7 @@ class BotWorkPlanContentTest {
         assertEquals(3, backCount.value)
 
         opener.performClick()
-        compose.runOnIdle { selected.value = BotWorkPlanOwner(pair) }
+        compose.runOnIdle { selected.value = BotWorkPlanOwner.bind(pair) { _, _ -> } }
         compose.onNodeWithText(goal).assertDoesNotExist()
         opener.assertDoesNotExist()
         assertEquals(4, backCount.value)
@@ -293,7 +296,22 @@ class BotWorkPlanContentTest {
     }
 
     private fun publish(observation: BotWorkUi) {
-        owner.publish(BotWorkPlanObservation.capture(owner, observation))
+        when (observation) {
+            is BotWorkUi.Current -> sendSnapshot(observation.snapshot)
+            is BotWorkUi.Closed -> {
+                observation.last?.let(::sendSnapshot)
+                onState(
+                    """{"agent":"${pair.agent}","run":"${pair.run}","closed":true,"final_state_available":${observation.finalStateAvailable}}""",
+                )
+            }
+            BotWorkUi.Failed -> onState("null")
+            BotWorkUi.Hidden, BotWorkUi.Loading -> error("The fixture binds its producer before sending Work")
+        }
+    }
+
+    private fun sendSnapshot(snapshot: BotWorkSnapshot) {
+        val json = SidecarJson.encodeToJsonElement(BotWorkSnapshot.serializer(), snapshot) as JsonObject
+        onState(JsonObject(json + ("work" to (json["work"] ?: JsonNull))).toString())
     }
 
     private fun headerHeight(): Dp {

@@ -2,79 +2,104 @@ package com.bringyour.network.ui.bot.plan
 
 import com.bringyour.network.sidecar.SidecarJson
 import com.bringyour.network.ui.bot.BotWorkBusy
+import com.bringyour.network.ui.bot.BotWorkInbox
 import com.bringyour.network.ui.bot.BotWorkKind
 import com.bringyour.network.ui.bot.BotWorkMessage
 import com.bringyour.network.ui.bot.BotWorkPair
 import com.bringyour.network.ui.bot.BotWorkPlanRef
+import com.bringyour.network.ui.bot.BotWorkProgress
 import com.bringyour.network.ui.bot.BotWorkSnapshot
 import com.bringyour.network.ui.bot.BotWorkStep
 import com.bringyour.network.ui.bot.BotWorkStepState
 import com.bringyour.network.ui.bot.BotWorkTierSettings
 import com.bringyour.network.ui.bot.BotWorkUi
 import com.bringyour.network.ui.bot.decodeBotWorkMessage
+import java.time.Instant
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
-import kotlinx.coroutines.flow.update
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
+import kotlinx.serialization.json.decodeFromJsonElement
 import kotlinx.serialization.json.intOrNull
 
-/** The authorized selection's identity and the current observation supplied by that selection's host. */
-internal class BotWorkPlanOwner(val pair: BotWorkPair) {
-    private val current = MutableStateFlow<BotWorkPlanObservation?>(null)
+/** A read handle for a Work producer already admitted by the selected-session owner. */
+internal class BotWorkPlanOwner private constructor(val pair: BotWorkPair) {
+    private val inbox = BotWorkInbox(pair)
+    private val current = MutableStateFlow<BotWorkPlanObservation>(PublishedObservation(this, BotWorkUi.Loading, null))
     val live = current.asStateFlow()
 
-    fun publish(observation: BotWorkPlanObservation) {
-        if (observation.owner !== this) return
-        current.update { previous ->
-            if (previous?.state == BotWorkUi.Hidden) previous else observation
-        }
-    }
-}
-
-/** An observation remains associated with the owner whose scope produced it, including when retained. */
-internal class BotWorkPlanObservation private constructor(
-    val owner: BotWorkPlanOwner,
-    val state: BotWorkUi,
-    val added: Int?,
-) {
     companion object {
-        /** Accepts the already-admitted result of this owner's Work read or presentation. */
-        fun capture(owner: BotWorkPlanOwner, state: BotWorkUi): BotWorkPlanObservation =
-            BotWorkPlanObservation(owner, state, added = null)
-
-        /** The host supplies the state envelope read from this owner's already-authorized native Work view. */
-        fun read(owner: BotWorkPlanOwner, raw: String): BotWorkPlanObservation {
-            val snapshot = (decodeBotWorkMessage(raw) as? BotWorkMessage.Snapshot)?.value
-            if (snapshot == null || snapshot.pair != owner.pair) return capture(owner, BotWorkUi.Failed)
-            val added = reportedBotWorkGrowth(raw)?.takeIf { it <= (snapshot.work?.steps?.size ?: 0) }
-            return BotWorkPlanObservation(owner, BotWorkUi.Current(snapshot), added)
+        /** The original producer holds both callbacks and owns its native subscription and withdrawal. */
+        fun bind(
+            pair: BotWorkPair,
+            register: (onState: (String) -> Unit, onWithdraw: () -> Unit) -> Unit,
+        ): BotWorkPlanOwner = BotWorkPlanOwner(pair).also { owner ->
+            register(owner::receive, owner::withdraw)
         }
     }
 
-    fun afterClose(message: BotWorkMessage.Closed): BotWorkPlanObservation {
-        if (message.pair != owner.pair || state == BotWorkUi.Hidden) return this
-        val last = when (state) {
-            is BotWorkUi.Current -> state.snapshot
-            is BotWorkUi.Closed -> state.last
-            else -> null
+    fun supplied(observation: BotWorkPlanObservation): Boolean =
+        observation is PublishedObservation && observation.owner === this
+
+    private fun receive(raw: String) = synchronized(this) {
+        if (!inbox.offer(decodeBotWorkMessage(raw))) return@synchronized
+        val previous = current.value
+        val next = when (val update = inbox.drain().single()) {
+            is BotWorkMessage.Snapshot -> PublishedObservation(
+                this, BotWorkUi.Current(update.value), reportedBotWorkGrowth(raw, update.value),
+            )
+            is BotWorkMessage.Closed -> PublishedObservation(
+                this,
+                BotWorkUi.Closed((previous.state as? BotWorkUi.Current)?.snapshot, update.finalStateAvailable),
+                previous.added,
+            )
+            BotWorkMessage.Failed -> PublishedObservation(this, BotWorkUi.Failed, null)
+            BotWorkMessage.Refused -> PublishedObservation(this, BotWorkUi.Hidden, null)
         }
-        return BotWorkPlanObservation(owner, BotWorkUi.Closed(last, message.finalStateAvailable), added)
+        current.value = next
+    }
+
+    private fun withdraw() = synchronized(this) {
+        inbox.close()
+        current.value = PublishedObservation(this, BotWorkUi.Hidden, null)
     }
 }
 
-private fun reportedBotWorkGrowth(raw: String): Int? {
+/** An observation retains the producer whose original callback received it. */
+internal sealed interface BotWorkPlanObservation {
+    val owner: BotWorkPlanOwner
+    val state: BotWorkUi
+    val added: Int?
+}
+
+private class PublishedObservation(
+    override val owner: BotWorkPlanOwner,
+    override val state: BotWorkUi,
+    override val added: Int?,
+) : BotWorkPlanObservation
+
+private fun reportedBotWorkGrowth(raw: String, snapshot: BotWorkSnapshot): Int? {
+    val report = snapshot.work ?: return null
     val payload = runCatching { SidecarJson.parseToJsonElement(raw) as? JsonObject }.getOrNull() ?: return null
     val work = payload["work"] as? JsonObject ?: return null
-    val progress = payload["progress"] as? JsonObject
-    val nestedProgress = work["progress"] as? JsonObject
-    val values = listOfNotNull(work["added"], progress?.get("added"), nestedProgress?.get("added")).map { field ->
+    val nested = work["progress"] as? JsonObject
+    val nestedProgress = nested?.let { runCatching { SidecarJson.decodeFromJsonElement<BotWorkProgress>(it) }.getOrNull() }
+    if (work["open_ended"] == JsonPrimitive(true) || snapshot.progress?.kind == BotWorkKind.OpenEnded ||
+        nestedProgress?.kind == BotWorkKind.OpenEnded) return null
+
+    val progressAdd = (payload["progress"] as? JsonObject)?.get("added").takeIf { snapshot.progress.countsGrowth() }
+    val nestedAdd = nested?.get("added").takeIf { nestedProgress.countsGrowth() }
+    val values = listOfNotNull(work["added"], progressAdd, nestedAdd).map { field ->
         val number = field as? JsonPrimitive ?: return null
         if (number.isString) return null
-        number.intOrNull?.takeIf { it >= 0 } ?: return null
+        number.intOrNull ?: return null
     }
-    return values.distinct().singleOrNull()?.takeIf { it > 0 }
+    return values.distinct().singleOrNull()?.takeIf { it in 1..report.steps.size }
 }
+
+private fun BotWorkProgress?.countsGrowth(): Boolean =
+    (this?.kind == BotWorkKind.Steps || this?.kind == BotWorkKind.Count) &&
+        (this?.sampledAt?.let { runCatching { Instant.parse(it) }.isSuccess } != false)
 
 internal data class BotWorkPlanRequest(
     val owner: BotWorkPlanOwner,
@@ -90,6 +115,7 @@ internal sealed interface BotWorkPlanUi {
     data class Ready(
         val snapshot: BotWorkSnapshot,
         val finalStateUnavailable: Boolean,
+        val lastObserved: Boolean,
         val added: Int?,
     ) : BotWorkPlanUi
 }
@@ -102,11 +128,11 @@ internal fun presentBotWorkPlan(
 ): BotWorkPlanUi {
     val owner = request.owner
     val pair = owner.pair
-    if (owner !== currentOwner || !pair.valid() || (retained != null && retained.owner !== owner)) {
+    if (owner !== currentOwner || !pair.valid() || (retained != null && !owner.supplied(retained))) {
         return BotWorkPlanUi.Retired
     }
     val live = owner.live.value
-    if (live?.state == BotWorkUi.Hidden) return BotWorkPlanUi.Retired
+    if (live.state == BotWorkUi.Hidden) return BotWorkPlanUi.Retired
 
     val reference = request.reference
     if (reference != null && (reference.pair != pair ||
@@ -114,7 +140,7 @@ internal fun presentBotWorkPlan(
         return BotWorkPlanUi.Unavailable
     }
 
-    val observation = (retained.takeIf { reference != null } ?: live) ?: return BotWorkPlanUi.Unavailable
+    val observation = retained.takeIf { reference != null } ?: live
     val state = observation.state
     val closed = state as? BotWorkUi.Closed
     val snapshot = when (state) {
@@ -138,15 +164,25 @@ internal fun presentBotWorkPlan(
         return BotWorkPlanUi.Unavailable
     }
 
-    val activity = snapshot.activity.takeIf { closed == null }
+    val isLive = observation === live && state is BotWorkUi.Current
+    val activity = snapshot.activity.takeIf { isLive }
     val progress = snapshot.progress?.takeUnless { work != null && it.kind == BotWorkKind.NoGoal }
-    val finalUnavailable = closed != null && (!closed.finalStateAvailable || progress?.ended == null)
-    val allowEta = closed == null && progress?.ended == null &&
+    val streamClosed = live.state as? BotWorkUi.Closed
+    val finalUnavailable = closed?.uncertainFor(snapshot) == true || streamClosed?.uncertainFor(snapshot) == true
+    val allowEta = isLive && progress?.ended == null &&
         (progress?.kind == BotWorkKind.Steps || progress?.kind == BotWorkKind.Count) &&
         !(activity?.displayBusy == BotWorkBusy.Waiting && (activity?.needsYou ?: 0) > 0)
     val displayedProgress = progress?.copy(timeLeftSeconds = progress.timeLeftSeconds.takeIf { allowEta })
-    return BotWorkPlanUi.Ready(snapshot.copy(progress = displayedProgress, activity = activity), finalUnavailable, observation.added)
+    return BotWorkPlanUi.Ready(
+        snapshot.copy(progress = displayedProgress, activity = activity),
+        finalStateUnavailable = finalUnavailable,
+        lastObserved = observation !== live || finalUnavailable,
+        added = observation.added,
+    )
 }
+
+private fun BotWorkUi.Closed.uncertainFor(snapshot: BotWorkSnapshot): Boolean =
+    !finalStateAvailable || last != snapshot || snapshot.progress?.ended == null
 
 internal data class BotWorkPlanGroup(val state: BotWorkStepState, val steps: List<BotWorkStep>)
 
