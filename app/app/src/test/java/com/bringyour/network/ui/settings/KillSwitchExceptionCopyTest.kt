@@ -1,7 +1,7 @@
 package com.bringyour.network.ui.settings
 
-import com.bringyour.network.vpnIpv6CaptureRoutes
-import com.bringyour.network.vpnRouteContains
+import com.bringyour.network.VpnRouteFixtures
+import com.bringyour.network.vpnRoutes
 import java.io.File
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
@@ -10,10 +10,11 @@ import org.junit.Test
 
 /**
  * The kill switch exception disclosure must match what the VPN builder
- * installs. The tunnel captures ::/0 minus the local scopes (VpnRoutes.kt), so
- * the disclosure must not tell users that IPv6 bypasses the VPN (it said so
- * after the dual-stack tunnel landed). SMTP on TCP port 25 is still a
- * deliberate local route (connect ip_smtp_policy.go) and stays disclosed.
+ * installs. The tunnel captures ::/0 minus the local scopes (the sdk's capture
+ * routes, VpnRoutes.kt), so the disclosure must not tell users that IPv6
+ * bypasses the VPN (it said so after the dual-stack tunnel landed). SMTP on
+ * TCP port 25 is still a deliberate local route (connect ip_smtp_policy.go)
+ * and stays disclosed.
  */
 class KillSwitchExceptionCopyTest {
     companion object {
@@ -40,11 +41,11 @@ class KillSwitchExceptionCopyTest {
 
     @Test
     fun theTunnelCapturesPublicIpv6() {
-        val routes = vpnIpv6CaptureRoutes()
+        val routes = vpnRoutes(VpnRouteFixtures.captureRoutesIpv6)
         for (address in listOf("2606:4700:4700::1111", "2a00:1450:4001:80b::200e")) {
             assertTrue(
                 "$address is not captured",
-                routes.any { vpnRouteContains(it, address) },
+                routes.any { VpnRouteFixtures.contains(it, address) },
             )
         }
     }
