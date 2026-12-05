@@ -147,6 +147,21 @@ class DeviceChecksTest {
     }
 
     @Test
+    fun lockdownsLanStepIsTheCapabilitySkipTheRootAccepts() {
+        assertEquals("capability: Android lockdown blocks excluded routes", ANDROID_LOCKDOWN_LAN_SKIP_REASON)
+        val findings = DeviceCheckFindings().apply {
+            pass("signed out, a public site is blocked")
+            skip(ANDROID_LOCKDOWN_LAN_SKIP_REASON)
+        }
+        val record = findings.record(DeviceCheckCase.ALWAYS_ON_LOCKDOWN)
+        assertEquals(DeviceCheckStatus.SKIP, record.status)
+        assertTrue(record.detail.contains("capability: Android lockdown blocks excluded routes"))
+        // the public half stays required: its failure still fails the case
+        findings.fail("signed out under Always-on with Block connections without VPN, a public site answered")
+        assertEquals(DeviceCheckStatus.FAIL, findings.record(DeviceCheckCase.ALWAYS_ON_LOCKDOWN).status)
+    }
+
+    @Test
     fun everyUnavailablePeerIsACapabilityWithAReason() {
         for (code in listOf("no-device-address", "no-shared-subnet", "no-lan-peer", null, "unknown")) {
             assertTrue(lanPeerUnavailableReason(code).startsWith(DEVICE_CHECK_CAPABILITY_PREFIX))

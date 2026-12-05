@@ -197,6 +197,15 @@ internal fun alwaysOnSkipReason(apiLevel: Int): String? =
         null
     }
 
+/**
+ * always-on-lockdown's signed-out lan step: with Block connections without VPN
+ * on, Android blocks traffic outside the VPN's routes, the guard's lan
+ * exclusions included, by design. The public site staying blocked is still
+ * required.
+ */
+internal const val ANDROID_LOCKDOWN_LAN_SKIP_REASON =
+    "${DEVICE_CHECK_CAPABILITY_PREFIX}Android lockdown blocks excluded routes"
+
 /** The runner's reason code when it has no lan peer for a device, in words. */
 internal fun lanPeerUnavailableReason(code: String?): String = DEVICE_CHECK_CAPABILITY_PREFIX + when (code) {
     "no-device-address" -> "the device has no IPv4 address on a local network"

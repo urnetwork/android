@@ -74,8 +74,10 @@ import org.junit.runner.RunWith
  *   traffic leaving directly.
  * - always-on, always-on-lockdown (Block connections without VPN): Always-on
  *   on in Settings and the app connects; signed out, the guard holds (the lan
- *   peer answers, a public site does not); signed in, it connects; Always-on
- *   off, the connection stays as it was and Disconnect works.
+ *   peer answers, a public site does not; with lockdown Android blocks the
+ *   guard's lan exclusions by design, so that step is a capability skip);
+ *   signed in, it connects; Always-on off, the connection stays as it was and
+ *   Disconnect works.
  * A step this device cannot do (API level, OEM Settings, no lan peer for it)
  * is a skip with its reason (DeviceCheckFindings). Whatever a case changed on
  * the device (airplane mode, Always-on, the consent) is restored on every
@@ -457,7 +459,10 @@ class DeviceChecksAcceptanceTest {
     /**
      * Always-on on: the app connects; signed out: the guard holds (the lan
      * peer answers, a public site does not); signed in: it connects; off: the
-     * connection stays as it was, and Disconnect works.
+     * connection stays as it was, and Disconnect works. With lockdown, Android
+     * blocks traffic outside the VPN's routes, the guard's lan exclusions
+     * included, by design: the lan step is a capability skip and the public
+     * site staying blocked remains required.
      */
     private fun alwaysOn(inputs: DeviceCheckInputs, findings: DeviceCheckFindings, lockdown: Boolean) {
         alwaysOnSkipReason(Build.VERSION.SDK_INT)?.let {
@@ -474,7 +479,9 @@ class DeviceChecksAcceptanceTest {
         ensureDisconnected()
         val baseline = vpnSnapshot()
         val direct = directEgress()
-        val lanPeer = usableLanPeer(inputs, findings)
+        // lockdown blocks every route outside the VPN's, the guard's lan exclusions
+        // included (Android's design): its lan step is a capability skip
+        val lanPeer = if (lockdown) null else usableLanPeer(inputs, findings)
         val publicAddress = system.publicProbeAddress()
             ?: throw AssertionError("the app could not resolve the public probe host")
         val publicUsable = when (val answer = reach(publicAddress, PUBLIC_PROBE_PORT)) {
@@ -530,7 +537,9 @@ class DeviceChecksAcceptanceTest {
         } else {
             findings.pass("signed out, pages do not load")
         }
-        if (lanPeer != null) {
+        if (lockdown) {
+            findings.skip(ANDROID_LOCKDOWN_LAN_SKIP_REASON)
+        } else if (lanPeer != null) {
             checkPeerAnswers(lanPeer, inputs.lanPeerNonce, findings, "signed out under $mode, the lan peer ${lanPeer.address}")
         }
 
