@@ -1,5 +1,7 @@
 package com.bringyour.network
 
+import java.lang.reflect.InvocationTargetException
+import java.lang.reflect.Modifier
 import java.util.concurrent.CountDownLatch
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -16,8 +18,9 @@ import org.junit.Test
  * and reads each getter on another thread: a getter that takes the lock is
  * blocked on it (the thread's state says so), one that does not returns. The
  * lock is DeviceManager's private one, read by reflection: nothing else may
- * hold it. With no device the getters read the defaults, and the sdk's native
- * library, which these JVM tests do not have, is never loaded.
+ * hold it, and the holder holds nothing else, so a reader blocked here is
+ * blocked on it. With no device the getters read the defaults, and the sdk's
+ * native library, which these JVM tests do not have, is never loaded.
  */
 class DeviceManagerLockTest {
 
@@ -33,12 +36,29 @@ class DeviceManagerLockTest {
     }
 
     /**
+     * Every getter DeviceManager declares, by its JVM name, found by
+     * reflection rather than listed, so a getter added later is read here too.
+     */
+    private fun getters(deviceManager: DeviceManager): Map<String, () -> Any?> =
+        DeviceManager::class.java.declaredMethods
+            .filter { method ->
+                method.parameterCount == 0 &&
+                    !method.isSynthetic &&
+                    !Modifier.isStatic(method.modifiers) &&
+                    Modifier.isPublic(method.modifiers) &&
+                    (method.name.startsWith("get") || method.name.startsWith("is"))
+            }
+            .sortedBy { it.name }
+            .associate { method -> method.name to { method.invoke(deviceManager) } }
+
+    /**
      * Runs [read] on a thread of its own while [lock] is held on another:
      * whether it returned rather than block on the lock. The state is the
      * thread's own: a reader that enters the held monitor is BLOCKED there
-     * until the holder lets go, and one that does not ends.
+     * until the holder lets go, and one that does not ends. A throw from
+     * [read] is kept in [thrown].
      */
-    private fun returnsWhileLockIsHeld(lock: Any, read: () -> Unit): Boolean {
+    private fun returnsWhileLockIsHeld(lock: Any, thrown: MutableList<Throwable>, read: () -> Unit): Boolean {
         val held = CountDownLatch(1)
         val release = CountDownLatch(1)
         val holder = Thread {
@@ -49,7 +69,13 @@ class DeviceManagerLockTest {
         }
         holder.start()
         held.await()
-        val reader = Thread { read() }
+        val reader = Thread {
+            try {
+                read()
+            } catch (e: InvocationTargetException) {
+                synchronized(thrown) { thrown.add(e.targetException) }
+            }
+        }
         reader.start()
         while (reader.state != Thread.State.BLOCKED && reader.state != Thread.State.TERMINATED) {
             Thread.yield()
@@ -65,26 +91,22 @@ class DeviceManagerLockTest {
     fun noGetterWaitsForTheLockAConfigurationHolds() {
         val deviceManager = deviceManager()
         val lock = deviceLockOf(deviceManager)
-        val getters = linkedMapOf<String, () -> Any?>(
-            "networkSpace" to { deviceManager.networkSpace },
-            "asyncLocalState" to { deviceManager.asyncLocalState },
-            "routeLocal" to { deviceManager.routeLocal },
-            "canShowRatingDialog" to { deviceManager.canShowRatingDialog },
-            "canRefer" to { deviceManager.canRefer },
-            "canPromptIntroFunnel" to { deviceManager.canPromptIntroFunnel },
-            "provideControlMode" to { deviceManager.provideControlMode },
-            "provideNetworkMode" to { deviceManager.provideNetworkMode },
-            "allowForeground" to { deviceManager.allowForeground },
-            "vpnInterfaceWhileOffline" to { deviceManager.vpnInterfaceWhileOffline },
-            "blockerEnabled" to { deviceManager.blockerEnabled },
-            "alwaysUseExtenders" to { deviceManager.alwaysUseExtenders },
-            "performanceProfile" to { deviceManager.performanceProfile },
-            "blockActionOverrides" to { deviceManager.blockActionOverrides },
-            "dnsResolverSettings" to { deviceManager.dnsResolverSettings },
-            "device" to { deviceManager.device },
+        val getters = getters(deviceManager)
+        // the getters the screens read are among them: a getter renamed here
+        // is renamed in this list too
+        val screenGetters = listOf(
+            "getNetworkSpace", "getAsyncLocalState", "getRouteLocal", "getCanShowRatingDialog",
+            "getCanRefer", "getCanPromptIntroFunnel", "getProvideControlMode", "getProvideNetworkMode",
+            "getAllowForeground", "getVpnInterfaceWhileOffline", "getBlockerEnabled",
+            "getAlwaysUseExtenders", "getPerformanceProfile", "getBlockActionOverrides",
+            "getDnsResolverSettings", "getDevice",
         )
-        val waited = getters.filter { (_, read) -> !returnsWhileLockIsHeld(lock) { read() } }.keys
+        assertEquals("getters not found", emptyList<String>(), screenGetters.filter { it !in getters })
+        val thrown = mutableListOf<Throwable>()
+        val waited = getters.filter { (_, read) -> !returnsWhileLockIsHeld(lock, thrown) { read() } }.keys
         assertEquals("getters that waited for deviceLock", emptySet<String>(), waited)
+        // a getter that threw never showed whether it waits
+        assertEquals("getters that threw", emptyList<Throwable>(), thrown)
     }
 
     @Test
