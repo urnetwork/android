@@ -10,6 +10,8 @@ import android.os.Looper
 import android.service.quicksettings.Tile
 import android.service.quicksettings.TileService
 import com.bringyour.sdk.Sub
+import java.util.concurrent.Executor
+import java.util.concurrent.Executors
 
 /**
  * Quick Settings tile that toggles the URnetwork connection on and off.
@@ -46,10 +48,29 @@ class QuickConnectTileService : TileService() {
             context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putBoolean(KEY_ADDED, added).apply()
         }
 
-        /** Ask the system to bind the tile so it re-renders (an active tile is not bound otherwise). */
+        /**
+         * The thread the status bar's listening requests are made on, one at a
+         * time in order (requestUpdate). Replaced only by the JVM tests.
+         */
+        internal var listeningRequests: Executor = Executors.newSingleThreadExecutor { work ->
+            Thread(work, "tile-listening").apply { isDaemon = true }
+        }
+
+        /**
+         * Ask the system to bind the tile so it re-renders (an active tile is
+         * not bound otherwise). The request is a binder call to the status
+         * bar, which waited seconds on a busy system server on the main thread
+         * (Play Android vitals, 60 days to 12-05: ANRs in
+         * requestTileServiceListeningState under requestUpdate, factury
+         * crash/android A17): it is made off the caller's thread, on
+         * [listeningRequests]. Any thread.
+         */
         fun requestUpdate(context: Context) {
-            runCatching {
-                requestListeningState(context, ComponentName(context, QuickConnectTileService::class.java))
+            val target = context.applicationContext ?: context
+            listeningRequests.execute {
+                runCatching {
+                    requestListeningState(target, ComponentName(target, QuickConnectTileService::class.java))
+                }
             }
         }
 
