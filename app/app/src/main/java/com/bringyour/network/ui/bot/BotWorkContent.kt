@@ -179,7 +179,7 @@ private fun BotWorkLine(
 }
 
 @Composable
-private fun BotWorkTrack(snapshot: BotWorkSnapshot?, spoken: String?, layout: BotWorkLayout) {
+internal fun BotWorkTrack(snapshot: BotWorkSnapshot?, spoken: String?, layout: BotWorkLayout) {
     val progress = snapshot?.progress
     val fraction = progress?.determinateFraction
     val striped = progress?.kind == BotWorkKind.OpenEnded || progress?.kind == BotWorkKind.NoGoal
@@ -235,7 +235,7 @@ private fun BotWorkTrack(snapshot: BotWorkSnapshot?, spoken: String?, layout: Bo
 }
 
 @Composable
-private fun BotWorkDot(busy: BotWorkBusy, layout: BotWorkLayout) {
+internal fun BotWorkDot(busy: BotWorkBusy, layout: BotWorkLayout) {
     val colors = MaterialTheme.colorScheme
     val reducedMotion = rememberReducedMotion()
     val opacity = if (busy == BotWorkBusy.Working && !reducedMotion) {
