@@ -155,7 +155,10 @@ account signed in through the UI:
 - `always-on`, `always-on-lockdown`: Always-on on in Settings (lockdown off,
   then on) and the app connects; signed out, the guard holds (the lan peer
   answers, a public site does not); signed in, it connects; Always-on off, the
-  connection stays and Disconnect works.
+  connection stays and Disconnect works. With lockdown, Android blocks traffic
+  outside the VPN's routes, the guard's lan exclusions included, by design: the
+  lan step is a SKIP ("capability: Android lockdown blocks excluded routes")
+  and the public site staying blocked remains required.
 
 The lan peer is `test-main-lan-peer.mjs`, a nonce banner served by this host:
 the AVD reaches it at 10.0.2.2, a phone on a subnet it shares with the host. A
