@@ -23,6 +23,7 @@ import com.bringyour.network.ui.burner.category.CategoryPlace
 import com.bringyour.network.ui.burner.group.BurnerGroupScreen
 import com.bringyour.network.ui.burner.group.GroupPlace
 import com.bringyour.network.ui.burner.tools.BurnerMailToolsLaunch
+import com.bringyour.network.ui.burner.tools.BurnerMailToolsOffer
 import com.bringyour.network.ui.burner.tools.BurnerMailToolsScreen
 import com.bringyour.network.ui.burner.tools.BurnerMailToolsUnavailableCalendars
 import com.bringyour.network.ui.burner.tools.BurnerMailToolsViewModel
@@ -193,7 +194,7 @@ private fun BurnerMailListPlace(navController: NavController, entry: NavBackStac
             chosen = "",
             onBack = { navController.closeBurnerList(place) },
             open = { route -> navController.openFromBurnerList(route) },
-            onMailTools = { navController.openMailTools(entry, viewModel) },
+            mailToolsAction = { offered -> navController.mailToolsAction(entry, viewModel, offered) },
         )
     }
 }
@@ -210,16 +211,25 @@ private fun mailToolsLaunch(navController: NavController, route: BurnerRoute.Mai
 private fun mailToolsOrigin(navController: NavController, route: BurnerRoute.MailTools): NavBackStackEntry? =
     navController.currentBackStack.value.firstOrNull { it.id == route.inboxEntry }
 
-/** Keep the current detail so Back returns to the same pane and list. */
-internal fun NavController.openMailTools(entry: NavBackStackEntry, viewModel: BurnerMailListViewModel) {
-    val top = currentBackStackEntry ?: return
-    if (entry.burnerPlace() !is BurnerMailPlace.Inbox ||
-        top.destination.hierarchy.none { it.hasRoute<Route.BurnerContainer>() } ||
-        currentBackStack.value.lastOrNull { it.burnerPlace() != null } !== entry
-    ) return
-    viewModel.openMailTools { launch ->
-        if (currentBackStackEntry === top && entry in currentBackStack.value) {
-            navigate(BurnerRoute.MailTools(entry.id, launch)) { launchSingleTop = true }
+/** Capture the detail beneath the popup so Back returns to that pane and list. */
+internal fun NavController.mailToolsAction(
+    entry: NavBackStackEntry,
+    viewModel: BurnerMailListViewModel,
+    offered: BurnerMailToolsOffer,
+): (() -> Unit)? {
+    val top = currentBackStackEntry ?: return null
+    fun originActive(): Boolean = currentBackStackEntry === top &&
+        top.destination.hierarchy.any { it.hasRoute<Route.BurnerContainer>() } &&
+        !top.destination.hasRoute<BurnerRoute.MailTools>() && !top.destination.hasRoute<BurnerRoute.MailToolsCalendars>() &&
+        currentBackStack.value.lastOrNull { it.burnerPlace() != null } === entry
+
+    if (entry.burnerPlace() !is BurnerMailPlace.Inbox || !originActive()) return null
+    return open@{
+        if (!originActive()) return@open
+        viewModel.openMailTools(offered) { launch ->
+            if (originActive()) {
+                navigate(BurnerRoute.MailTools(entry.id, launch)) { launchSingleTop = true }
+            }
         }
     }
 }

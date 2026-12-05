@@ -29,6 +29,19 @@ import kotlinx.coroutines.withContext
 
 internal data class BurnerMailToolsTarget(val place: BurnerMailPlace.Inbox, val memberId: String)
 
+/** The verified target and the identity of the Book read that supplied it. */
+internal data class BurnerMailToolsOrigin(val target: BurnerMailToolsTarget, val bookRead: Any)
+
+internal class BurnerMailToolsOffer(
+    val origin: BurnerMailToolsOrigin,
+    val sidecar: Sidecar,
+    val enrollment: SidecarMemberEnrollment,
+)
+
+/** Only the offer the menu displayed can authorize that menu's action. */
+internal fun <T : Any> currentMailToolsOffer(offered: T, current: T?): T? =
+    offered.takeIf { it === current }
+
 /** Verify the particular inbox and the member that Book used to describe it. */
 internal fun burnerMailToolsTarget(place: BurnerMailPlace.Inbox, book: BurnerBook): BurnerMailToolsTarget? {
     if (place.address.isBlank() || BurnerBookPart.PEOPLE in book.unavailable) return null
@@ -70,7 +83,7 @@ internal class BurnerMailToolsReview(
     private val target: BurnerMailToolsTarget,
     private val current: () -> Boolean,
 ) {
-    class Check(val status: BurnerMailToolsStatus)
+    class Check(val status: BurnerMailToolsStatus, val openCalendars: (() -> Unit)? = null)
 
     private val latest = MutableStateFlow(Check(BurnerMailToolsStatus.Checking))
     val state = latest.asStateFlow()
@@ -89,6 +102,13 @@ internal class BurnerMailToolsReview(
 
     fun allows(check: Check): Boolean =
         check.status == BurnerMailToolsStatus.Available && latest.value === check && current()
+
+    fun requestCalendars(presented: Check, open: () -> Unit): Boolean =
+        allows(presented) && latest.compareAndSet(presented, Check(BurnerMailToolsStatus.Checking, open))
+
+    fun openIfAllowed(request: Check, completed: Check) {
+        if (allows(completed)) request.openCalendars?.invoke()
+    }
 }
 
 @HiltViewModel
@@ -104,9 +124,6 @@ class BurnerMailToolsViewModel @Inject constructor(
     ) {
         val review = BurnerMailToolsReview(launch.target, current)
         val changes = Channel<Unit>(Channel.CONFLATED)
-        // Set and consumed on Main.
-        var openCalendars: (() -> Unit)? = null
-
         fun refresh() {
             review.invalidate()
             changes.trySend(Unit)
@@ -149,12 +166,16 @@ class BurnerMailToolsViewModel @Inject constructor(
         activeReview.value = null
     }
 
-    internal fun openCalendars(open: () -> Unit) {
+    internal fun openCalendars(
+        review: BurnerMailToolsReview,
+        presented: BurnerMailToolsReview.Check,
+        open: () -> Unit,
+    ) {
         val active = watch ?: return
-        if (!active.review.allows(active.review.state.value)) return
-        active.openCalendars = open
-        // The navigation itself waits for a fresh match, even when the button was already enabled.
-        active.refresh()
+        if (active.review === review && review.requestCalendars(presented, open)) {
+            // The fresh read belongs to this tap and a Book invalidation retires it.
+            active.changes.trySend(Unit)
+        }
     }
 
     private suspend fun watchBook(active: Watch) {
@@ -192,11 +213,9 @@ class BurnerMailToolsViewModel @Inject constructor(
                     null
                 }
                 val completed = active.review.complete(check, answer) ?: continue
-                withContext(Dispatchers.Main) {
-                    if (watch === active && active.review.state.value === completed) {
-                        val open = active.openCalendars
-                        active.openCalendars = null
-                        if (active.review.allows(completed)) open?.invoke()
+                if (check.openCalendars != null) {
+                    withContext(Dispatchers.Main) {
+                        if (watch === active) active.review.openIfAllowed(check, completed)
                     }
                 }
             }

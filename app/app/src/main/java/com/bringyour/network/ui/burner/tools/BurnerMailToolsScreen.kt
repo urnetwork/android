@@ -23,7 +23,6 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
@@ -58,7 +57,7 @@ internal fun BurnerMailToolsScreen(
         viewModel.show(launch)
         onPauseOrDispose { viewModel.hide() }
     }
-    val review by viewModel.review.collectAsStateWithLifecycle()
+    val review = viewModel.review.collectAsStateWithLifecycle().value
     val check = review?.state?.collectAsStateWithLifecycle()?.value
     val status = when {
         launch?.current != true -> BurnerMailToolsStatus.Unavailable
@@ -73,7 +72,7 @@ internal fun BurnerMailToolsScreen(
     }
     BurnerMailToolsFrame(title = R.string.burner_mail_tools, onBack = onBack) {
         BurnerMailToolsAction(status = status, unavailable = unavailable) {
-            viewModel.openCalendars(openCalendars)
+            if (review != null && check != null) viewModel.openCalendars(review, check, openCalendars)
         }
     }
 }

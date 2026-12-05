@@ -5,9 +5,10 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import com.bringyour.network.sidecar.SidecarHostState
-import com.bringyour.network.ui.burner.tools.BurnerMailToolsTarget
+import com.bringyour.network.ui.burner.tools.BurnerMailToolsOrigin
 import com.bringyour.network.ui.burner.tools.burnerMailToolsTarget
 import java.time.ZoneId
+import java.util.concurrent.atomic.AtomicLong
 
 /** A list of mail, as the person sees it. */
 internal data class BurnerMailUi(
@@ -22,7 +23,7 @@ internal data class BurnerMailUi(
     val chip: String = "",
     val body: BurnerMailBody = BurnerMailBody.Loading,
     val banner: BurnerBanner? = null,
-    val mailTools: BurnerMailToolsTarget? = null,
+    val mailTools: BurnerMailToolsOrigin? = null,
 )
 
 /**
@@ -50,6 +51,8 @@ internal class BurnerMailListScreenModel<S : Any>(
     private val settings: BurnerMailSettings,
     private val changes: BurnerChangesModel<*>,
 ) {
+    private class BookRead(val revision: Long)
+
     var ui by mutableStateOf(BurnerMailUi())
         private set
 
@@ -57,15 +60,21 @@ internal class BurnerMailListScreenModel<S : Any>(
     var starts by mutableIntStateOf(0)
         private set
 
+    private var bookRevision = AtomicLong()
+
     private val session: BurnerSession<S, BurnerMailController> = BurnerSession(
         openController = { sidecar, turn ->
+            // A callback may outlive its controller. Invalidate only the Book proof it owns.
+            val revision = AtomicLong().also { bookRevision = it }
             openController(
                 sidecar,
                 object : BurnerMailListener {
-                    override fun onBookChanged() = turn {
-                        bookVerifiedForTools = false
-                        bookReads.read()
-                        render()
+                    override fun onBookChanged() {
+                        revision.incrementAndGet()
+                        turn {
+                            bookReads.read()
+                            render()
+                        }
                     }
 
                     override fun onInboxChanged() = turn {
@@ -101,7 +110,8 @@ internal class BurnerMailListScreenModel<S : Any>(
     private var chip = ""
 
     private var book: BurnerBook? = null
-    private var bookVerifiedForTools = false
+    private var bookReadRevision = 0L
+    private var toolsBookRead: BookRead? = null
     private var unread: BurnerLoad<BurnerUnread> = BurnerLoad.Loading
 
     // null before the first page
@@ -124,7 +134,10 @@ internal class BurnerMailListScreenModel<S : Any>(
     // a change ended meanwhile: the answer may be from before it
     private var newestStale = false
 
-    private val bookReads = session.reads<BurnerBook>({ opened, answer -> opened.book(answer) }, ::onBook)
+    private val bookReads = session.reads<BurnerBook>({ opened, answer ->
+        bookReadRevision = bookRevision.get()
+        opened.book(answer)
+    }, ::onBook)
     private val unreadReads = session.reads<BurnerUnread>({ opened, answer -> opened.unread(answer) }) { answer ->
         unread = when (answer) {
             is BurnerRead.Ok -> BurnerLoad.Read(answer.value)
@@ -179,12 +192,14 @@ internal class BurnerMailListScreenModel<S : Any>(
     /** Try again: reads everything again, and waits for the sdk's mail again. */
     fun retry() = session.retry()
 
-    fun mailToolsTarget(): BurnerMailToolsTarget? {
+    fun mailToolsOrigin(): BurnerMailToolsOrigin? {
         val inbox = place as? BurnerMailPlace.Inbox ?: return null
+        val read = toolsBookRead ?: return null
         if (!session.visible || session.controller == null || held == null || failure != null ||
-            !bookVerifiedForTools
+            read.revision != bookRevision.get()
         ) return null
-        return book?.let { burnerMailToolsTarget(inbox, it) }
+        val target = book?.let { burnerMailToolsTarget(inbox, it) } ?: return null
+        return BurnerMailToolsOrigin(target, read)
     }
 
     /** The list nears its end. */
@@ -243,7 +258,8 @@ internal class BurnerMailListScreenModel<S : Any>(
         groupPlace()?.let { page.forGroup(it.address, it.groupRepoId) } ?: page
 
     private fun pause() {
-        bookVerifiedForTools = false
+        bookRevision.incrementAndGet()
+        toolsBookRead = null
         if (groupPlace() == null) {
             dropReads()
         } else {
@@ -255,6 +271,7 @@ internal class BurnerMailListScreenModel<S : Any>(
 
     private fun clearGroupBook() {
         book = null
+        toolsBookRead = null
         bookReads.drop()
     }
 
@@ -292,7 +309,8 @@ internal class BurnerMailListScreenModel<S : Any>(
     private fun forget() {
         dropList()
         book = null
-        bookVerifiedForTools = false
+        bookRevision.incrementAndGet()
+        toolsBookRead = null
         unread = BurnerLoad.Loading
         folder = BurnerFolder.INBOX
         chip = ""
@@ -435,7 +453,11 @@ internal class BurnerMailListScreenModel<S : Any>(
     }
 
     private fun onBook(answer: BurnerRead<BurnerBook>) {
-        bookVerifiedForTools = answer is BurnerRead.Ok
+        toolsBookRead = if (answer is BurnerRead.Ok && bookReadRevision == bookRevision.get()) {
+            BookRead(bookReadRevision)
+        } else {
+            null
+        }
         if (groupPlace() != null) {
             val previouslyAllowed = canReadPlace()
             book = (answer as? BurnerRead.Ok)?.value
@@ -521,7 +543,7 @@ internal class BurnerMailListScreenModel<S : Any>(
             chip = chip,
             body = body,
             banner = burnerMailBanner(facts, body),
-            mailTools = if (body is BurnerMailBody.Mail) mailToolsTarget() else null,
+            mailTools = if (body is BurnerMailBody.Mail) mailToolsOrigin() else null,
         )
     }
 }

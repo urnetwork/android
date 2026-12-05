@@ -126,8 +126,8 @@ class BurnerMailListScreenModelTest {
         assertNull(model.ui.mailTools)
         controller.books.removeFirst()(BurnerRead.Ok(book))
         runPosted()
-        assertEquals("01", model.ui.mailTools?.memberId)
-        assertEquals("01", model.mailToolsTarget()?.memberId)
+        assertEquals("01", model.ui.mailTools?.target?.memberId)
+        assertEquals("01", model.mailToolsOrigin()?.target?.memberId)
 
         controller.listener.onBookChanged()
         runPosted()
@@ -141,9 +141,9 @@ class BurnerMailListScreenModelTest {
         runPosted()
         controller.books.removeFirst()(BurnerRead.Ok(book))
         runPosted()
-        assertEquals("01", model.ui.mailTools?.memberId)
+        assertEquals("01", model.ui.mailTools?.target?.memberId)
         model.setVisible(false)
-        assertNull(model.mailToolsTarget())
+        assertNull(model.mailToolsOrigin())
     }
 
     @Test
@@ -153,12 +153,12 @@ class BurnerMailListScreenModelTest {
         runPosted()
         answerList(page())
         assertNull(model.ui.mailTools)
-        assertNull(model.mailToolsTarget())
+        assertNull(model.mailToolsOrigin())
 
         model.setPlace(BurnerMailPlace.AllInboxes)
         answerList(page(1))
         assertNull(model.ui.mailTools)
-        assertNull(model.mailToolsTarget())
+        assertNull(model.mailToolsOrigin())
     }
 
     @Test
@@ -168,7 +168,7 @@ class BurnerMailListScreenModelTest {
         controller.books.removeFirst()(BurnerRead.Ok(book))
         runPosted()
         answerList(page())
-        assertEquals("01", model.ui.mailTools?.memberId)
+        assertEquals("01", model.ui.mailTools?.target?.memberId)
 
         controller.listener.onBookChanged()
         runPosted()
@@ -176,7 +176,46 @@ class BurnerMailListScreenModelTest {
         controller.books.removeFirst()(BurnerRead.Ok(book.copy(groups = listOf(group.copy(repoId = "new-repo")))))
         runPosted()
         assertEquals(BurnerMailBody.GroupUnavailable, model.ui.body)
-        assertNull(model.mailToolsTarget())
+        assertNull(model.mailToolsOrigin())
+    }
+
+    @Test
+    fun heldBookCannotOfferMailToolsAfterGroupChangeWasAnnounced() {
+        val group = book.groups.single()
+        val model = shown(BurnerMailPlace.Inbox(group.address, fromGroup = true, groupRepoId = group.repoId))
+        val old = controller.books.removeFirst()
+        controller.listener.onBookChanged()
+        runPosted()
+        assertTrue(controller.books.isEmpty())
+
+        old(BurnerRead.Ok(book))
+        runPosted()
+        answerList(page())
+        assertTrue(model.ui.body is BurnerMailBody.Mail)
+        assertNull(model.ui.mailTools)
+        assertNull(model.mailToolsOrigin())
+
+        val replacement = book.copy(groups = listOf(group.copy(repoId = "replacement")))
+        controller.books.removeFirst()(BurnerRead.Ok(replacement))
+        runPosted()
+        assertEquals(BurnerMailBody.GroupUnavailable, model.ui.body)
+        assertNull(model.ui.mailTools)
+
+        controller.listener.onBookChanged()
+        runPosted()
+        controller.books.removeFirst()(BurnerRead.Ok(book))
+        runPosted()
+        answerList(page())
+        val recovered = requireNotNull(model.mailToolsOrigin())
+
+        controller.listener.onBookChanged()
+        assertNull(model.mailToolsOrigin())
+        runPosted()
+        controller.books.removeFirst()(BurnerRead.Ok(book))
+        runPosted()
+        val reread = requireNotNull(model.mailToolsOrigin())
+        assertEquals(recovered.target, reread.target)
+        assertTrue(recovered.bookRead !== reread.bookRead)
     }
 
     private fun answerList(page: BurnerMailPage, from: FakeController = controller): BurnerListRequest {

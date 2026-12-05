@@ -215,8 +215,8 @@ internal fun RowScope.BurnerStartPanes(
                                 { navController.closeBurnerList(place) }
                             },
                             open = { route -> navController.openFromBurnerList(route) },
-                            onMailTools = if (panes.toolsOnTop) null else {
-                                { navController.openMailTools(entry, viewModel) }
+                            mailToolsAction = if (panes.toolsOnTop) null else {
+                                { offered -> navController.mailToolsAction(entry, viewModel, offered) }
                             },
                         )
                     }

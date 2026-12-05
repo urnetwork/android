@@ -64,6 +64,7 @@ import androidx.lifecycle.compose.LifecycleStartEffect
 import com.bringyour.network.R
 import com.bringyour.network.sidecar.SidecarHostState
 import com.bringyour.network.sidecar.sidecarStateWords
+import com.bringyour.network.ui.burner.tools.BurnerMailToolsOffer
 import com.bringyour.network.ui.components.SectionLoadError
 import com.bringyour.network.ui.components.SkeletonBar
 import com.bringyour.network.ui.components.SkeletonGroup
@@ -95,7 +96,7 @@ internal fun BurnerMailListScreen(
     // null where the home is beside the list
     onBack: (() -> Unit)?,
     open: (BurnerRoute) -> Unit,
-    onMailTools: (() -> Unit)? = null,
+    mailToolsAction: ((BurnerMailToolsOffer) -> (() -> Unit)?)? = null,
 ) {
     // the sdk is read only while the list shows
     LifecycleStartEffect(viewModel, place) {
@@ -114,7 +115,8 @@ internal fun BurnerMailListScreen(
         actions = viewModel.actions,
         onBack = onBack,
         open = open,
-        onMailTools = onMailTools.takeIf { viewModel.offersMailTools },
+        mailToolsOffer = viewModel.mailToolsOffer,
+        mailToolsAction = mailToolsAction,
     )
 }
 
@@ -141,7 +143,8 @@ internal fun BurnerMailListContent(
     actions: BurnerMailActions,
     onBack: (() -> Unit)?,
     open: (BurnerRoute) -> Unit,
-    onMailTools: (() -> Unit)? = null,
+    mailToolsOffer: BurnerMailToolsOffer? = null,
+    mailToolsAction: ((BurnerMailToolsOffer) -> (() -> Unit)?)? = null,
 ) {
     Scaffold(
         containerColor = Black,
@@ -163,7 +166,10 @@ internal fun BurnerMailListContent(
                         if (ui.place != BurnerMailPlace.AllInboxes) {
                             BurnerMailMenu(
                                 openTrash = { actions.setFolder(BurnerFolder.TRASH) },
-                                openMailTools = onMailTools.takeIf { ui.mailTools != null && ui.place is BurnerMailPlace.Inbox },
+                                offer = mailToolsOffer?.takeIf {
+                                    ui.place is BurnerMailPlace.Inbox && it.origin == ui.mailTools && mailToolsAction != null
+                                },
+                                mailToolsAction = mailToolsAction,
                             )
                         }
                         // Category sending waits for the SDK's category reply path (AN-71).
@@ -284,28 +290,46 @@ private fun BurnerMailTitleLines(ui: BurnerMailUi) {
 }
 
 /** What an inbox holds beside its four folders. */
+private class BurnerMailMenuState(val offer: BurnerMailToolsOffer?, val openTools: (() -> Unit)?)
+
 @Composable
-private fun BurnerMailMenu(openTrash: () -> Unit, openMailTools: (() -> Unit)?) {
-    var shown by remember { mutableStateOf(false) }
+private fun BurnerMailMenu(
+    openTrash: () -> Unit,
+    offer: BurnerMailToolsOffer?,
+    mailToolsAction: ((BurnerMailToolsOffer) -> (() -> Unit)?)?,
+) {
+    var shown by remember { mutableStateOf<BurnerMailMenuState?>(null) }
+    val displayed = shown
+    val offered = displayed?.offer
+    val openTools = displayed?.openTools
+    LaunchedEffect(offer) {
+        if (shown?.offer?.let { it !== offer } == true) shown = null
+    }
     Box {
-        IconButton(onClick = { shown = true }, modifier = Modifier.focusRing(shape = CircleShape)) {
+        IconButton(
+            onClick = { shown = BurnerMailMenuState(offer, offer?.let { mailToolsAction?.invoke(it) }) },
+            modifier = Modifier.focusRing(shape = CircleShape),
+        ) {
             Icon(Icons.Filled.MoreVert, contentDescription = stringResource(id = R.string.burner_more))
         }
-        DropdownMenu(expanded = shown, onDismissRequest = { shown = false }) {
-            if (openMailTools != null) {
+        DropdownMenu(
+            expanded = displayed != null && (offered == null || offered === offer),
+            onDismissRequest = { shown = null },
+        ) {
+            if (openTools != null) {
                 DropdownMenuItem(
                     text = { Text(stringResource(id = R.string.burner_mail_tools)) },
                     modifier = Modifier.heightIn(min = 48.dp).focusRing(),
                     onClick = {
-                        shown = false
-                        openMailTools()
+                        shown = null
+                        openTools()
                     },
                 )
             }
             DropdownMenuItem(
                 text = { Text(stringResource(id = R.string.burner_folder_trash)) },
                 onClick = {
-                    shown = false
+                    shown = null
                     openTrash()
                 },
             )
