@@ -577,6 +577,20 @@ class MainApplication : Application(), Configuration.Provider {
         postToMain = { work -> mainHandler.post(work) },
     )
 
+    // binder calls the app makes on its own at the startup, off the main
+    // thread on a thread of their own, in order: the physical network
+    // snapshot of the offline callback's registration
+    // (physicalNetworkRegistration)
+    private val systemCallQueue = VpnStartQueue(
+        executor = Executors.newSingleThreadExecutor { work ->
+            Thread(work, "system-call").apply { isDaemon = true }
+        },
+        postToMain = { work -> mainHandler.post(work) },
+    )
+
+    // the offline callback's registration after its snapshot (addOfflineCallback)
+    private val physicalNetworkRegistration = PhysicalNetworkRegistration(systemCallQueue)
+
     // whether this app is the prepared VPN, asked off the main thread for a
     // start and a reconnect: VpnService.prepare's consent intent, or null
     private val vpnStartPrepare = VpnPrepareCheck(vpnStartQueue) { VpnService.prepare(this) }
@@ -2121,8 +2135,24 @@ class MainApplication : Application(), Configuration.Provider {
         // one extra re-dial rather than a missed one. With no physical path
         // now, the transports' dials fail and back off until a network arrives,
         // and only a re-dial signal resets that backoff. device.offline is left
-        // to the callbacks: a wrong snapshot must not escape the tunnel.
-        if (!hasPhysicalInternetNetwork(connectivityManager)) {
+        // to the callbacks: a wrong snapshot must not escape the tunnel. The
+        // snapshot is binder calls (getAllNetworks, each network's
+        // capabilities), asked off the main thread; the callback is registered
+        // here with its answer (physicalNetworkRegistration)
+        physicalNetworkRegistration.start(snapshot = { hasPhysicalInternetNetwork(connectivityManager) }) { hasNetwork ->
+            if (device !== callbackDevice) return@start
+            registerOfflineCallback(connectivityManager, callbackDevice, pathRecovery, hasNetwork)
+        }
+    }
+
+    /** addOfflineCallback's registration, on the main thread, once its snapshot answered. */
+    private fun registerOfflineCallback(
+        connectivityManager: ConnectivityManager,
+        callbackDevice: DeviceLocal?,
+        pathRecovery: PhysicalPathRecovery<Network>,
+        hasNetwork: Boolean,
+    ) {
+        if (!hasNetwork) {
             Log.i(TAG, "network callbacks registered with no physical network")
             pathRecovery.startedWithoutNetwork()
         }
@@ -2225,6 +2255,8 @@ class MainApplication : Application(), Configuration.Provider {
     }
 
     fun removeOfflineCallback() {
+        // a registration still waiting for its snapshot does not happen
+        physicalNetworkRegistration.cancel()
         offlineCallback?.let {
             try {
                 val connectivityManager =
