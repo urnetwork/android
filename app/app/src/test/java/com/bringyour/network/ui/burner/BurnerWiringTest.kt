@@ -176,7 +176,10 @@ class BurnerWiringTest {
         // and every screen is in the graph, the ones not built yet as coming
         val graph = source("ui/burner/BurnerNavGraph.kt")
         assertTrue(graph.contains("composable<Route.BurnerHome> {"))
-        val built = listOf("AllInboxes", "Inbox", "CategoryInbox", "Message", "Search", "Compose", "Reply", "Forward", "Outbox", "Kept")
+        val built = listOf(
+            "AllInboxes", "Inbox", "CategoryInbox", "Message", "Search", "Compose", "Reply", "Forward",
+            "Outbox", "Kept", "MailTools", "MailToolsCalendars",
+        )
         val categories = listOf("Category", "NewCategory", "CategoryLogin")
         val groups = listOf("Group", "NewGroup", "GroupPeople")
         for (route in BurnerRoute::class.sealedSubclasses.mapNotNull { it.simpleName }) {
