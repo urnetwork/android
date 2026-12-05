@@ -155,7 +155,7 @@ internal fun BurnerHomeScreen(
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-private fun BurnerHomeContent(
+internal fun BurnerHomeContent(
     ui: BurnerHomeUi,
     settings: BurnerHomeSettings,
     actions: BurnerHomeActions,
@@ -199,7 +199,16 @@ private fun BurnerHomeContent(
             ui.banner?.let { BurnerBannerLine(banner = it, retry = actions::retry) }
             when (val body = ui.body) {
                 is BurnerBody.Host -> BurnerHostLines(words = body.words)
-                BurnerBody.Loading -> BurnerHomeLoading(indexer = ui.indexerWhileLoading, open = open)
+                BurnerBody.Loading, is BurnerBody.Home -> BurnerHomeList(
+                    home = home,
+                    indexerWhileLoading = ui.indexerWhileLoading,
+                    ready = ui.open,
+                    settings = settings,
+                    actions = actions,
+                    open = open,
+                    chosen = chosen,
+                    outbox = outbox,
+                )
                 BurnerBody.NotReady -> BurnerCentered {
                     BurnerCenteredLine(stringResource(id = R.string.burner_not_ready))
                     Spacer(modifier = Modifier.height(16.dp))
@@ -212,15 +221,6 @@ private fun BurnerHomeContent(
                     BurnerSdkMessage(body.message)
                 }
                 is BurnerBody.MailOff -> BurnerMailOff(message = body.message)
-                is BurnerBody.Home -> BurnerHomeList(
-                    home = body.home,
-                    ready = ui.open,
-                    settings = settings,
-                    actions = actions,
-                    open = open,
-                    chosen = chosen,
-                    outbox = outbox,
-                )
             }
         }
     }
@@ -327,31 +327,28 @@ internal fun BurnerCentered(content: @Composable () -> Unit) {
     }
 }
 
-/** Bars where the home will be, its rows' size. */
+/** Placeholders below the indexer while the home waits for the book. */
 @Composable
-private fun BurnerHomeLoading(indexer: BurnerIndexerLine?, open: (BurnerRoute) -> Unit) {
-    Column(modifier = Modifier.fillMaxSize().padding(start = 16.dp, top = 8.dp, end = 16.dp)) {
-        if (indexer != null) BurnerIndexerCard(line = indexer, open = open)
-        SkeletonGroup {
-            if (indexer == null) BurnerIndexerCard(line = null, open = open)
-            Spacer(modifier = Modifier.height(12.dp))
-            SkeletonLine(height = 44.dp, cornerRadius = 12.dp)
-            Spacer(modifier = Modifier.height(24.dp))
-            SkeletonBar(width = 72.dp, height = 12.dp)
-            Spacer(modifier = Modifier.height(12.dp))
-            SkeletonLine(height = 180.dp, cornerRadius = 16.dp)
-            Spacer(modifier = Modifier.height(24.dp))
-            SkeletonBar(width = 96.dp, height = 12.dp)
-            Spacer(modifier = Modifier.height(12.dp))
-            SkeletonLine(height = 120.dp, cornerRadius = 16.dp)
-        }
+private fun BurnerHomeRowsLoading() {
+    SkeletonGroup {
+        Spacer(modifier = Modifier.height(12.dp))
+        SkeletonLine(height = 44.dp, cornerRadius = 12.dp)
+        Spacer(modifier = Modifier.height(24.dp))
+        SkeletonBar(width = 72.dp, height = 12.dp)
+        Spacer(modifier = Modifier.height(12.dp))
+        SkeletonLine(height = 180.dp, cornerRadius = 16.dp)
+        Spacer(modifier = Modifier.height(24.dp))
+        SkeletonBar(width = 96.dp, height = 12.dp)
+        Spacer(modifier = Modifier.height(12.dp))
+        SkeletonLine(height = 120.dp, cornerRadius = 16.dp)
     }
 }
 
-/** B1's lists, or B2's. */
+/** B1 and B2 keep the indexer row in the same scrollable slot as the book loads. */
 @Composable
 private fun BurnerHomeList(
-    home: BurnerHome,
+    home: BurnerHome?,
+    indexerWhileLoading: BurnerIndexerLine?,
     // a controller is open: creates can run
     ready: Boolean,
     settings: BurnerHomeSettings,
@@ -360,7 +357,8 @@ private fun BurnerHomeList(
     chosen: BurnerRoute?,
     outbox: BurnerOutboxLine?,
 ) {
-    val anyCode = home.categories is BurnerSection.Rows && home.categories.rows.any { it.codes.isNotEmpty() }
+    val categories = home?.categories
+    val anyCode = categories is BurnerSection.Rows && categories.rows.any { it.codes.isNotEmpty() }
     // the codes' countdown; it stands still while there is none
     val codeClock = rememberClock(everyMillis = settings.codeTickMillis, runs = anyCode)
     var burnedShown by rememberSaveable { mutableStateOf(false) }
@@ -369,7 +367,11 @@ private fun BurnerHomeList(
         contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 8.dp, bottom = 24.dp),
     ) {
         item(key = "indexer") {
-            BurnerIndexerCard(line = home.indexer, open = open)
+            BurnerIndexerCard(line = home?.indexer ?: indexerWhileLoading, open = open)
+        }
+        if (home == null) {
+            item(key = "home-loading") { BurnerHomeRowsLoading() }
+            return@LazyColumn
         }
         if (home.storageFull) {
             item(key = "storage-full") {
