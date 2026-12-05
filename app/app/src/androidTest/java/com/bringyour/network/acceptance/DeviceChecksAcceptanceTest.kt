@@ -283,8 +283,12 @@ class DeviceChecksAcceptanceTest {
         val startedWallMillis = System.currentTimeMillis()
         airplaneModeChanged = true
         system.setAirplaneMode(true)
-        check(system.waitUntil(settings.settingsTimeoutMillis) { system.airplaneModeOn() == true }) {
-            "airplane mode did not turn on from the shell"
+        if (!system.waitUntil(settings.settingsTimeoutMillis) { system.airplaneModeOn() == true }) {
+            // an OEM that refuses the shell's airplane mode: nothing changed, nothing to judge
+            findings.skip("${DEVICE_CHECK_CAPABILITY_PREFIX}the shell's cmd connectivity airplane-mode did not turn airplane mode on")
+            tapDisconnect(settings.uiTimeoutMillis)
+            waitDisconnected(settings.uiTimeoutMillis)
+            return
         }
         val enabledAt = SystemClock.elapsedRealtime()
         var networkLost = false
@@ -726,7 +730,8 @@ class DeviceChecksAcceptanceTest {
     /** Undoes what the case changed; each failure is a reason the case failed. */
     private fun restoreDevice(): List<String> {
         val failures = mutableListOf<String>()
-        if (airplaneModeChanged || system.airplaneModeOn() == true) {
+        // only what this run turned on: a person's own airplane mode stays
+        if (airplaneModeChanged) {
             runCatching {
                 system.setAirplaneMode(false)
                 if (system.waitUntil(settings.settingsTimeoutMillis) { system.airplaneModeOn() == false }) {
@@ -736,7 +741,11 @@ class DeviceChecksAcceptanceTest {
                 }
             }.onFailure { failures.add("airplane mode could not be turned off: ${it.message}") }
         }
-        val alwaysOnLeft = alwaysOnChanged || system.alwaysOnSetting()?.packageName == context.packageName
+        // the system's setting decides: a case that could not reach the switch changed nothing
+        val alwaysOnSetting = runCatching { system.alwaysOnSetting() }.getOrNull()
+        val alwaysOnLeft = alwaysOnSetting?.packageName == context.packageName ||
+            (alwaysOnSetting == null && alwaysOnChanged)
+        if (!alwaysOnLeft) alwaysOnChanged = false
         if (alwaysOnLeft) {
             val result = runCatching { system.applyAlwaysOn(appLabel, on = false, lockdown = false) }
             if (result.getOrNull() == AlwaysOnSettingsResult.Applied) {
