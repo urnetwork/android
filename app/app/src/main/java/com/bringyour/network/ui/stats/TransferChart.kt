@@ -402,51 +402,23 @@ private fun DrawScope.drawTransferChart(
         return
     }
 
-    // ease the newest bucket from the previous value to its new value so the
-    // right edge of the curve glides in rather than hopping on each update
-    val displaySamples = run {
-        val lastIdx = samples.size - 1
-        val lastTime = samples[lastIdx].first
-        val prevSample = if (2 <= samples.size) samples[lastIdx - 1].second else ThroughputSampleUi.Zero
-        val progress = ((nowMillis - lastTime).toFloat() / TRANSITION_MILLIS).coerceIn(0f, 1f)
-        val eased = 1f - (1f - progress) * (1f - progress) * (1f - progress)
-        samples.toMutableList().also {
-            it[lastIdx] = lastTime to lerpSample(prevSample, samples[lastIdx].second, eased)
-        }
-    }
-
-    // pad the series so the baseline spans the full width: a flat run of zeros
-    // back to the window start on the left (the not-yet-filled region) and a
-    // hold of the latest value out to the right edge. the left zeros are laid
-    // at the sample cadence rather than as a single far-left point, so the
-    // points feeding the spline stay evenly spaced -- a lone real sample
-    // sitting after one giant gap back to the window start is what makes the
-    // curve loop on itself.
-    val padded = mutableListOf<Pair<Long, ThroughputSampleUi>>()
-    val windowStart = nowMillis - windowMillis
-    val first = displaySamples.first()
-    val last = displaySamples.last()
-    if (windowStart < first.first) {
-        val step = if (2 <= displaySamples.size) max(200L, displaySamples[1].first - displaySamples[0].first) else 1000L
-        // anchor the baseline at the window start so it reaches the left edge,
-        // then walk back from just before the first real sample one bucket at a
-        // time so the ramp-in from zero is uniform
-        padded.add(windowStart to ThroughputSampleUi.Zero)
-        val ramp = mutableListOf<Long>()
-        var t = first.first - step
-        while (windowStart < t) {
-            ramp.add(t)
-            t -= step
-        }
-        ramp.reversed().forEach { padded.add(it to ThroughputSampleUi.Zero) }
-    }
-    padded.addAll(displaySamples)
-    if (last.first < nowMillis) {
-        padded.add(nowMillis to last.second)
-    }
+    // the newest sample eased in and the window filled out to both edges, at a
+    // clock never behind the newest sample (transferChartPoints): the ticker's
+    // clock stops while the chart is idle, and a window drawn back from it grew
+    // with the gap
+    val chart = transferChartPoints(
+        samples = samples,
+        nowMillis = nowMillis,
+        windowMillis = windowMillis,
+        transitionMillis = TRANSITION_MILLIS,
+        zero = ThroughputSampleUi.Zero,
+        lerp = ::lerpSample,
+    )
+    val clockMillis = chart.clockMillis
+    val padded = chart.points
 
     fun x(timeMillis: Long): Float {
-        return size.width * (1f - (nowMillis - timeMillis).toFloat() / windowMillis.toFloat())
+        return size.width * (1f - (clockMillis - timeMillis).toFloat() / windowMillis.toFloat())
     }
 
     fun offsetFor(value: Long, scale: Float): Float {
@@ -472,8 +444,8 @@ private fun DrawScope.drawTransferChart(
 
     // sliding peak byte-rate labels, above the peak on top and below on bottom.
     // each carries its direction triangle so egress vs ingress reads at a glance
-    drawPeakLabel(peakEgressValue, peakEgressTimeMillis, statsBand + peakBand / 2f, nowMillis, windowMillis, peakLabelPaint, pointsUp = true)
-    drawPeakLabel(peakIngressValue, peakIngressTimeMillis, size.height - peakBand / 2f, nowMillis, windowMillis, peakLabelPaint, pointsUp = false)
+    drawPeakLabel(peakEgressValue, peakEgressTimeMillis, statsBand + peakBand / 2f, clockMillis, windowMillis, peakLabelPaint, pointsUp = true)
+    drawPeakLabel(peakIngressValue, peakIngressTimeMillis, size.height - peakBand / 2f, clockMillis, windowMillis, peakLabelPaint, pointsUp = false)
 }
 
 /**
