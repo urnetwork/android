@@ -321,69 +321,83 @@ class LoginActivity : AppCompatActivity() {
                 if (err == null && loginJwt != null) {
 
                     app.dispatchLoginResult(request) {
+                        // the stored jwt, read from the local state's files on the
+                        // local state's own thread (AsyncLocalState.getByJwt): on the
+                        // main thread the read waited on the local state's auth lock,
+                        // which a write holds through its sync to disk. Decided on
+                        // back on the main thread while the login is still current,
+                        // as the account switch's parse is
+                        val decide: (String?) -> Unit = { storedByJwt ->
+                            app.dispatchLoginContinuation(request) {
+                                if (storedByJwt == loginJwt) {
+                                    // user already logged into this network
 
-                        if (app.asyncLocalState?.localState?.byJwt == loginJwt) {
-                            // user already logged into this network
-
-                            isLoadingAuthCode = false
-                            setLinksAndStartMain(
-                                targetUrl = targetUrl,
-                                defaultLocation = defaultLocation
-                            )
-
-                        } else if (!app.asyncLocalState?.localState?.byJwt.isNullOrEmpty() && app.asyncLocalState?.localState?.byJwt != loginJwt) {
-                            // user is logged in, but not to the account related to the auth code
-                            // prompt account switch
-
-                            if (localState != null) {
-                                localState.parseByJwt { jwt, success ->
-                                    app.dispatchLoginContinuation(request) {
-                                        if (success && jwt != null) {
-                                            targetLoginRequest = request
-                                            targetJwt = loginJwt
-                                            currentNetworkName = jwt.networkName
-                                            promptAccountSwitch = true
-                                            isLoadingAuthCode = false
-                                        } else {
-                                            Log.i(TAG, "authCodeLogin: local byJwt parse failed")
-                                            welcomeThenAuthClientAndFinish(
-                                                request = request,
-                                                byJwt = loginJwt,
-                                                callback = { error ->
-                                                    if (error != null) {
-                                                        Log.i(TAG, "authClientAndFinish error: $error")
-                                                    }
-                                                    isLoadingAuthCode = false
-                                                },
-                                            )
-                                        }
-                                    }
-                                }
-                            } else {
-                                Log.i(TAG, "authCodeLogin: local state missing")
-                                welcomeThenAuthClientAndFinish(
-                                    request = request,
-                                    byJwt = loginJwt,
-                                    callback = { error ->
-                                        if (error != null) {
-                                            Log.i(TAG, "authClientAndFinish error: $error")
-                                        }
-                                        isLoadingAuthCode = false
-                                    },
-                                )
-                            }
-
-                        } else {
-                            welcomeThenAuthClientAndFinish(
-                                request = request,
-                                byJwt = loginJwt,
-                                callback = { err ->
-                                    if (err != null) {
-                                        Log.i(TAG, "authClientAndFinish error: $err")
-                                    }
                                     isLoadingAuthCode = false
-                                },
-                            )
+                                    setLinksAndStartMain(
+                                        targetUrl = targetUrl,
+                                        defaultLocation = defaultLocation
+                                    )
+
+                                } else if (!storedByJwt.isNullOrEmpty() && storedByJwt != loginJwt) {
+                                    // user is logged in, but not to the account related to the auth code
+                                    // prompt account switch
+
+                                    if (localState != null) {
+                                        localState.parseByJwt { jwt, success ->
+                                            app.dispatchLoginContinuation(request) {
+                                                if (success && jwt != null) {
+                                                    targetLoginRequest = request
+                                                    targetJwt = loginJwt
+                                                    currentNetworkName = jwt.networkName
+                                                    promptAccountSwitch = true
+                                                    isLoadingAuthCode = false
+                                                } else {
+                                                    Log.i(TAG, "authCodeLogin: local byJwt parse failed")
+                                                    welcomeThenAuthClientAndFinish(
+                                                        request = request,
+                                                        byJwt = loginJwt,
+                                                        callback = { error ->
+                                                            if (error != null) {
+                                                                Log.i(TAG, "authClientAndFinish error: $error")
+                                                            }
+                                                            isLoadingAuthCode = false
+                                                        },
+                                                    )
+                                                }
+                                            }
+                                        }
+                                    } else {
+                                        Log.i(TAG, "authCodeLogin: local state missing")
+                                        welcomeThenAuthClientAndFinish(
+                                            request = request,
+                                            byJwt = loginJwt,
+                                            callback = { error ->
+                                                if (error != null) {
+                                                    Log.i(TAG, "authClientAndFinish error: $error")
+                                                }
+                                                isLoadingAuthCode = false
+                                            },
+                                        )
+                                    }
+
+                                } else {
+                                    welcomeThenAuthClientAndFinish(
+                                        request = request,
+                                        byJwt = loginJwt,
+                                        callback = { err ->
+                                            if (err != null) {
+                                                Log.i(TAG, "authClientAndFinish error: $err")
+                                            }
+                                            isLoadingAuthCode = false
+                                        },
+                                    )
+                                }
+                            }
+                        }
+                        if (localState != null) {
+                            localState.getByJwt { storedByJwt, _ -> decide(storedByJwt) }
+                        } else {
+                            decide(null)
                         }
                     }
 
