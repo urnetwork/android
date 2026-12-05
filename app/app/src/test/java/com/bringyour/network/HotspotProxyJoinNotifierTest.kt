@@ -8,10 +8,12 @@ import org.junit.Test
 
 /**
  * The join notification's follower (HotspotProxyJoinNotifier; sdk
- * PROXY-DEVICES.md): one notification per join with the notify setting on,
- * tagged with the device's id and naming it; none for a leave, a rejoin or
- * with the setting off; one subscription per device, the former device's
- * closed, and nothing posted from a subscription that a newer device replaced.
+ * PROXY-DEVICES.md): one notification exactly for each join whose notify is
+ * true, with the event's tag and link and naming the device; none for a leave
+ * or a join the sdk answers notify false for (the setting off, or a rejoin,
+ * which the app never decides itself); one subscription per device, the former
+ * device's closed, and nothing posted from a subscription that a newer device
+ * replaced.
  */
 class HotspotProxyJoinNotifierTest {
 
@@ -53,55 +55,64 @@ class HotspotProxyJoinNotifierTest {
         post = { posted.add(it) },
     )
 
-    private fun joined(deviceId: String, displayName: String = deviceId, notify: Boolean = true, rejoin: Boolean = false) =
+    // the sdk's shapes (Sdk.hotspotProxyDeviceLink, hotspotProxyDeviceNotificationTag)
+    private fun link(deviceId: String) = "urnetwork://hotspot-proxy/devices?device_id=$deviceId"
+    private fun tag(deviceId: String) = "hotspot-proxy-device:$deviceId"
+
+    private fun joined(deviceId: String, displayName: String = deviceId, notify: Boolean = true) =
         HotspotProxyDeviceEventUi(
             joined = true,
             notify = notify,
-            rejoin = rejoin,
             deviceId = deviceId,
             displayName = displayName,
+            link = link(deviceId),
+            notificationTag = tag(deviceId),
         )
 
     private fun left(deviceId: String) =
-        HotspotProxyDeviceEventUi(joined = false, notify = true, rejoin = false, deviceId = deviceId, displayName = deviceId)
+        HotspotProxyDeviceEventUi(
+            joined = false,
+            notify = true,
+            deviceId = deviceId,
+            displayName = deviceId,
+            link = link(deviceId),
+            notificationTag = tag(deviceId),
+        )
 
     @Test
-    fun aJoinWithTheSettingOnPostsOneNotificationNamingTheDevice() {
+    fun aJoinWhoseNotifyIsTruePostsOneNotificationWithItsTagAndLink() {
         val phone = FakeDevice("phone")
         notifier.setDevice(phone)
         phone.emit(joined("192.0.2.20", "laptop-example"))
-        assertEquals(listOf(HotspotProxyJoinNotice(deviceId = "192.0.2.20", name = "laptop-example")), posted)
+        assertEquals(
+            listOf(
+                HotspotProxyJoinNotice(
+                    tag = "hotspot-proxy-device:192.0.2.20",
+                    name = "laptop-example",
+                    link = "urnetwork://hotspot-proxy/devices?device_id=192.0.2.20",
+                ),
+            ),
+            posted,
+        )
     }
 
+    /**
+     * Notify is the sdk's whole answer: false with the setting off, and false
+     * for a rejoin after New password or a restart of the proxy, which the app
+     * never judges itself; true posts.
+     */
     @Test
-    fun aLeaveOrTheSettingOffPostsNothing() {
+    fun aLeaveOrAJoinWhoseNotifyIsFalsePostsNothing() {
         val phone = FakeDevice("phone")
         notifier.setDevice(phone)
         phone.emit(left("192.0.2.20"))
         phone.emit(joined("192.0.2.21", notify = false))
-        phone.emit(joined(""))
         assertTrue(posted.isEmpty())
         assertNull(HotspotProxyJoinNotifier.noticeFor(left("192.0.2.20")))
         assertNull(HotspotProxyJoinNotifier.noticeFor(joined("192.0.2.21", notify = false)))
-    }
-
-    /**
-     * The devices that were joined when the proxy stopped or made new
-     * credentials join again as it comes back: the sdk tells those joins as
-     * rejoins, which post nothing, with the setting on too.
-     */
-    @Test
-    fun aRejoinPostsNothing() {
-        val phone = FakeDevice("phone")
-        notifier.setDevice(phone)
-        phone.emit(joined("192.0.2.20", rejoin = true))
-        phone.emit(joined("192.0.2.21", notify = false, rejoin = true))
-        assertTrue(posted.isEmpty())
-        assertNull(HotspotProxyJoinNotifier.noticeFor(joined("192.0.2.20", rejoin = true)))
-        // a later join of the same device, after it left, is a join again
-        phone.emit(left("192.0.2.20"))
-        phone.emit(joined("192.0.2.20"))
-        assertEquals(listOf("192.0.2.20"), posted.map { it.deviceId })
+        // a device the sdk names by its address alone still posts
+        phone.emit(joined("192.0.2.22", displayName = ""))
+        assertEquals(listOf("hotspot-proxy-device:192.0.2.22"), posted.map { it.tag })
     }
 
     @Test
@@ -112,7 +123,10 @@ class HotspotProxyJoinNotifierTest {
         phone.emit(left("192.0.2.20"))
         phone.emit(joined("192.0.2.20"))
         phone.emit(joined("192.0.2.21"))
-        assertEquals(listOf("192.0.2.20", "192.0.2.20", "192.0.2.21"), posted.map { it.deviceId })
+        assertEquals(
+            listOf("hotspot-proxy-device:192.0.2.20", "hotspot-proxy-device:192.0.2.20", "hotspot-proxy-device:192.0.2.21"),
+            posted.map { it.tag },
+        )
     }
 
     @Test
@@ -138,7 +152,7 @@ class HotspotProxyJoinNotifierTest {
         first.emitToAll(joined("192.0.2.20"))
         assertTrue(posted.isEmpty())
         second.emit(joined("192.0.2.21"))
-        assertEquals(listOf("192.0.2.21"), posted.map { it.deviceId })
+        assertEquals(listOf("192.0.2.21"), posted.map { it.name })
     }
 
     @Test
@@ -162,13 +176,17 @@ class HotspotProxyJoinNotifierTest {
         assertFalse(second.subscriptions.single().closed)
         first.emitToAll(joined("192.0.2.20"))
         second.emit(joined("192.0.2.21"))
-        assertEquals(listOf("192.0.2.21"), posted.map { it.deviceId })
+        assertEquals(listOf("192.0.2.21"), posted.map { it.name })
     }
 
     @Test
     fun aNamelessDeviceIsNamedByItsAddress() {
         assertEquals(
-            HotspotProxyJoinNotice(deviceId = "192.0.2.20", name = "192.0.2.20"),
+            HotspotProxyJoinNotice(
+                tag = "hotspot-proxy-device:192.0.2.20",
+                name = "192.0.2.20",
+                link = "urnetwork://hotspot-proxy/devices?device_id=192.0.2.20",
+            ),
             HotspotProxyJoinNotifier.noticeFor(joined("192.0.2.20", displayName = "")),
         )
     }

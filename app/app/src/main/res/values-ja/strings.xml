@@ -822,10 +822,10 @@
     <string name="hotspot_proxy_new_password">新しいパスワード</string>
     <string name="hotspot_proxy_new_password_note">新しいパスワードにすると、古いパスワードを使っているデバイスは切断されます。</string>
     <string name="hotspot_proxy_no_devices">接続中のデバイスはありません</string>
-    <string name="hotspot_proxy_notification_settings">通知設定</string>
-    <string name="hotspot_proxy_notifications_blocked">URnetwork の通知がオフのため、デバイスが接続しても表示されません。</string>
+    <string name="hotspot_proxy_notifications_blocked">URnetwork の通知がオフになっています。デバイスの接続を知らせるには、設定で通知をオンにしてください。</string>
     <string name="hotspot_proxy_notify_on_join">デバイスの接続時に通知</string>
     <string name="hotspot_proxy_notify_on_join_help">デバイスがプロキシの使用を始めたときに通知を受け取ります。</string>
+    <string name="hotspot_proxy_open_notification_settings">設定を開く</string>
     <string name="hotspot_proxy_rename_device">名前を変更</string>
     <string name="hotspot_proxy_row_note">テザリング中のデバイスと URnetwork を共有します。</string>
     <string name="hotspot_proxy_share">テザリング中のデバイスと共有</string>

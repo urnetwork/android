@@ -822,10 +822,10 @@
     <string name="hotspot_proxy_new_password">새 비밀번호</string>
     <string name="hotspot_proxy_new_password_note">새 비밀번호를 만들면 이전 비밀번호를 쓰는 기기의 연결이 끊어집니다.</string>
     <string name="hotspot_proxy_no_devices">연결된 기기 없음</string>
-    <string name="hotspot_proxy_notification_settings">알림 설정</string>
-    <string name="hotspot_proxy_notifications_blocked">URnetwork 알림이 꺼져 있어 기기가 연결되어도 알 수 없습니다.</string>
+    <string name="hotspot_proxy_notifications_blocked">URnetwork 알림이 꺼져 있습니다. 기기가 연결될 때 알림을 받으려면 설정에서 알림을 켜세요.</string>
     <string name="hotspot_proxy_notify_on_join">기기 연결 시 알림</string>
     <string name="hotspot_proxy_notify_on_join_help">기기가 프록시를 사용하기 시작하면 알림을 받습니다.</string>
+    <string name="hotspot_proxy_open_notification_settings">설정 열기</string>
     <string name="hotspot_proxy_rename_device">이름 변경</string>
     <string name="hotspot_proxy_row_note">핫스팟에 연결된 기기와 URnetwork를 공유하세요.</string>
     <string name="hotspot_proxy_share">핫스팟 기기와 공유</string>

@@ -32,7 +32,11 @@ import javax.inject.Inject
  * lives and the app is in the foreground, and started, so the device pushes
  * the usage about once a second, only while the screen shows
  * (VisibleDeviceControllerOwner). A replaced device closes the former
- * device's controller. Main thread only.
+ * device's controller. As a controller opens it takes the devices link that
+ * opened the screen, if any (HotspotProxyLinks; vc.OpenLink), whose device
+ * the screen shows first until it has been seen (HotspotProxyFocusSeen), and
+ * the screen's last report of whether the system lets the app post
+ * notifications. Main thread only.
  */
 @HiltViewModel
 class HotspotProxyViewModel @Inject constructor(
@@ -51,6 +55,9 @@ class HotspotProxyViewModel @Inject constructor(
 
     private var proxyVc: ProxyViewController? = null
     private val subs = mutableListOf<Sub>()
+    private val focusSeen = HotspotProxyFocusSeen()
+    // the screen's last report, for the next controller; null before the first
+    private var systemNotificationsAllowed: Boolean? = null
     private var removeDeviceChangeListener: (() -> Unit)? = null
     private val processLifecycle = ProcessLifecycleOwner.get().lifecycle
     private val controllerOwner =
@@ -87,7 +94,20 @@ class HotspotProxyViewModel @Inject constructor(
 
     /** Whether the screen shows: the device pushes the usage only then. */
     fun setVisible(visible: Boolean) {
+        if (focusSeen.visibilityChanged(visible, devices)) {
+            proxyVc?.setFocusDeviceId("")
+        }
         controllerOwner.setVisible(visible)
+    }
+
+    /**
+     * Whether the system lets the app post notifications
+     * (HotspotProxyJoinNotification.permitted), as the screen opens, resumes
+     * and hears the permission's answer: the controller warns from it.
+     */
+    fun setSystemNotificationsAllowed(allowed: Boolean) {
+        systemNotificationsAllowed = allowed
+        proxyVc?.setSystemNotificationsAllowed(allowed)
     }
 
     fun setEnabled(enabled: Boolean) {
@@ -100,6 +120,9 @@ class HotspotProxyViewModel @Inject constructor(
     }
 
     fun openDevice(device: HotspotProxyDeviceUi) {
+        if (focusSeen.deviceOpened(device.deviceId, devices)) {
+            proxyVc?.setFocusDeviceId("")
+        }
         sheet = HotspotProxyDeviceSheetFlow.opened(
             device,
             HotspotProxyPresentation.deviceActionsEnabled(status),
@@ -162,6 +185,9 @@ class HotspotProxyViewModel @Inject constructor(
                 update()
             }
         }?.let { subs.add(it) }
+        // a link opens the screen on its device; it never acts on one
+        HotspotProxyLinks.take()?.let { vc.openLink(it) }
+        systemNotificationsAllowed?.let { vc.setSystemNotificationsAllowed(it) }
         update()
         return vc
     }
@@ -185,6 +211,7 @@ class HotspotProxyViewModel @Inject constructor(
         val vc = proxyVc ?: return
         status = vc.status?.let { hotspotProxyUi(it) } ?: HotspotProxyUi()
         devices = hotspotProxyDevicesUi(vc)
+        focusSeen.devicesChanged(devices)
         sheet = HotspotProxyDeviceSheetFlow.devicesChanged(
             sheet,
             devices.connected,
@@ -257,5 +284,7 @@ private fun hotspotProxyDevicesUi(vc: ProxyViewController): HotspotProxyDevicesU
         totalBytesUp = vc.totalBytesUp,
         totalBytesDown = vc.totalBytesDown,
         notifyOnJoin = vc.notifyOnJoin,
+        focusDeviceId = vc.focusDeviceId.orEmpty(),
+        notificationsBlocked = vc.notificationsBlocked,
     )
 }

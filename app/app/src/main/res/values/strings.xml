@@ -829,10 +829,10 @@
     <string name="hotspot_proxy_new_password">New password</string>
     <string name="hotspot_proxy_new_password_note">A new password disconnects the devices using the old one.</string>
     <string name="hotspot_proxy_no_devices">No devices connected</string>
-    <string name="hotspot_proxy_notification_settings">Notification settings</string>
-    <string name="hotspot_proxy_notifications_blocked">Notifications are off for URnetwork, so you won\'t see when a device joins.</string>
+    <string name="hotspot_proxy_notifications_blocked">Notifications are off for URnetwork. Turn them on in Settings to be told when a device joins.</string>
     <string name="hotspot_proxy_notify_on_join">Notify when a device joins</string>
     <string name="hotspot_proxy_notify_on_join_help">Get a notification when a device starts using your proxy.</string>
+    <string name="hotspot_proxy_open_notification_settings">Open Settings</string>
     <string name="hotspot_proxy_rename_device">Rename</string>
     <string name="hotspot_proxy_row_note">Share URnetwork with the devices on your hotspot.</string>
     <string name="hotspot_proxy_share">Share with hotspot devices</string>

@@ -822,10 +822,10 @@
     <string name="hotspot_proxy_new_password">รหัสผ่านใหม่</string>
     <string name="hotspot_proxy_new_password_note">รหัสผ่านใหม่จะตัดการเชื่อมต่ออุปกรณ์ที่ใช้รหัสผ่านเดิม</string>
     <string name="hotspot_proxy_no_devices">ไม่มีอุปกรณ์ที่เชื่อมต่อ</string>
-    <string name="hotspot_proxy_notification_settings">การตั้งค่าการแจ้งเตือน</string>
-    <string name="hotspot_proxy_notifications_blocked">การแจ้งเตือนของ URnetwork ปิดอยู่ คุณจึงจะไม่เห็นเมื่อมีอุปกรณ์เชื่อมต่อ</string>
+    <string name="hotspot_proxy_notifications_blocked">การแจ้งเตือนของ URnetwork ปิดอยู่ เปิดได้ในการตั้งค่าเพื่อให้รู้เมื่อมีอุปกรณ์เชื่อมต่อ</string>
     <string name="hotspot_proxy_notify_on_join">แจ้งเตือนเมื่อมีอุปกรณ์เชื่อมต่อ</string>
     <string name="hotspot_proxy_notify_on_join_help">รับการแจ้งเตือนเมื่อมีอุปกรณ์เริ่มใช้พร็อกซีของคุณ</string>
+    <string name="hotspot_proxy_open_notification_settings">เปิดการตั้งค่า</string>
     <string name="hotspot_proxy_rename_device">เปลี่ยนชื่อ</string>
     <string name="hotspot_proxy_row_note">แชร์ URnetwork กับอุปกรณ์ที่เชื่อมต่อฮอตสปอตของคุณ</string>
     <string name="hotspot_proxy_share">แชร์กับอุปกรณ์ในฮอตสปอต</string>

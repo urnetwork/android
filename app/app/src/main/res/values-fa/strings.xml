@@ -822,10 +822,10 @@
     <string name="hotspot_proxy_new_password">رمز عبور جدید</string>
     <string name="hotspot_proxy_new_password_note">رمز عبور جدید، اتصال دستگاه‌هایی را که از رمز قبلی استفاده می‌کنند قطع می‌کند.</string>
     <string name="hotspot_proxy_no_devices">هیچ دستگاهی متصل نیست</string>
-    <string name="hotspot_proxy_notification_settings">تنظیمات اعلان</string>
-    <string name="hotspot_proxy_notifications_blocked">اعلان‌های URnetwork خاموش است، بنابراین نمی‌بینید چه زمانی دستگاهی وصل می‌شود.</string>
+    <string name="hotspot_proxy_notifications_blocked">اعلان‌های URnetwork خاموش است. آن‌ها را در تنظیمات روشن کنید تا از اتصال دستگاه‌ها باخبر شوید.</string>
     <string name="hotspot_proxy_notify_on_join">اعلان هنگام پیوستن دستگاه</string>
     <string name="hotspot_proxy_notify_on_join_help">وقتی دستگاهی شروع به استفاده از پروکسی شما می‌کند، اعلان دریافت کنید.</string>
+    <string name="hotspot_proxy_open_notification_settings">باز کردن تنظیمات</string>
     <string name="hotspot_proxy_rename_device">تغییر نام</string>
     <string name="hotspot_proxy_row_note">URnetwork را با دستگاه‌های متصل به نقطه اتصال خود به اشتراک بگذارید.</string>
     <string name="hotspot_proxy_share">اشتراک‌گذاری با دستگاه‌های نقطه اتصال</string>

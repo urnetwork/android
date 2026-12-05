@@ -11,9 +11,9 @@ import org.junit.Test
  * sdk PROXY-DEVICES.md): the device sections only while the proxy is on, the
  * count beside Connected devices and "N of max" while full, a row's connected
  * time and its rate only while it moves data, the blocked list only when not
- * empty, which actions work, the notify switch's permission request, and
- * while the notification cannot show, the blocked line and which system
- * screen Notification settings opens.
+ * empty, which actions work, the notify switch's permission request, which
+ * system screen turns blocked notifications back on, and the device a link
+ * opened the screen on: first, and cleared once seen.
  * Documentation addresses (RFC 5737) and synthetic names only.
  */
 class HotspotProxyPresentationTest {
@@ -228,22 +228,6 @@ class HotspotProxyPresentationTest {
     }
 
     @Test
-    fun theBlockedLineShowsOnlyWithTheSwitchOnAndTheNotificationBlocked() {
-        for (block in HotspotProxyNotificationsBlock.entries) {
-            assertFalse("off, $block", HotspotProxyPresentation.notificationsBlockedShown(notifyOnJoin = false, block = block))
-        }
-        assertFalse(
-            HotspotProxyPresentation.notificationsBlockedShown(notifyOnJoin = true, block = HotspotProxyNotificationsBlock.None)
-        )
-        assertTrue(
-            HotspotProxyPresentation.notificationsBlockedShown(notifyOnJoin = true, block = HotspotProxyNotificationsBlock.App)
-        )
-        assertTrue(
-            HotspotProxyPresentation.notificationsBlockedShown(notifyOnJoin = true, block = HotspotProxyNotificationsBlock.Channel)
-        )
-    }
-
-    @Test
     fun notificationSettingsOpensTheChannelOnlyWhenOnlyItIsBlocked() {
         assertEquals(
             HotspotProxyNotificationSettingsScreen.Channel,
@@ -275,5 +259,87 @@ class HotspotProxyPresentationTest {
             ),
         )
         assertEquals("http://u:p@192.0.2.1:8080\nsocks5h://u:p@192.0.2.1:1080", status.connectionDetails)
+    }
+
+    private fun blocked(deviceId: String) = HotspotProxyBlockedDeviceUi(deviceId, deviceId, deviceId)
+
+    private val focused = HotspotProxyDevicesUi(
+        connected = listOf(device("192.0.2.20"), device("192.0.2.21"), device("192.0.2.22")),
+        blocked = listOf(blocked("192.0.2.30"), blocked("192.0.2.31")),
+        focusDeviceId = "192.0.2.22",
+    )
+
+    @Test
+    fun theFocusDeviceComesFirstAndTheRestKeepTheirOrder() {
+        val id = { device: HotspotProxyDeviceUi -> device.deviceId }
+        assertEquals(
+            listOf("192.0.2.22", "192.0.2.20", "192.0.2.21"),
+            HotspotProxyPresentation.focusFirst(focused.connected, focused.focusDeviceId, id).map(id),
+        )
+        // a blocked device can be the focus too
+        assertEquals(
+            listOf("192.0.2.31", "192.0.2.30"),
+            HotspotProxyPresentation.focusFirst(focused.blocked, "192.0.2.31") { it.deviceId }.map { it.deviceId },
+        )
+        // none, or a device that left: the controller's order
+        assertEquals(focused.connected, HotspotProxyPresentation.focusFirst(focused.connected, "", id))
+        assertEquals(focused.connected, HotspotProxyPresentation.focusFirst(focused.connected, "192.0.2.99", id))
+        assertTrue(HotspotProxyPresentation.isFocus("192.0.2.22", "192.0.2.22"))
+        assertFalse(HotspotProxyPresentation.isFocus("192.0.2.20", "192.0.2.22"))
+        assertFalse(HotspotProxyPresentation.isFocus("", ""))
+    }
+
+    @Test
+    fun theFocusIsShownWhileItsDeviceIsInAList() {
+        assertTrue(HotspotProxyPresentation.focusShown(focused))
+        assertTrue(HotspotProxyPresentation.focusShown(focused.copy(focusDeviceId = "192.0.2.30")))
+        assertFalse(HotspotProxyPresentation.focusShown(focused.copy(focusDeviceId = "192.0.2.99")))
+        assertFalse(HotspotProxyPresentation.focusShown(focused.copy(focusDeviceId = "")))
+    }
+
+    @Test
+    fun aFocusSeenOnTheVisibleScreenClearsAsTheScreenHides() {
+        val seen = HotspotProxyFocusSeen()
+        // the link opened the screen: it shows, then the controller names the focus
+        assertFalse(seen.visibilityChanged(true, HotspotProxyDevicesUi()))
+        assertFalse(seen.devicesChanged(focused))
+        assertTrue(seen.visibilityChanged(false, focused))
+        // cleared once
+        assertFalse(seen.visibilityChanged(true, focused.copy(focusDeviceId = "")))
+        assertFalse(seen.visibilityChanged(false, focused.copy(focusDeviceId = "")))
+    }
+
+    @Test
+    fun aFocusNeverShownStays() {
+        val seen = HotspotProxyFocusSeen()
+        // read while the screen was hidden
+        assertFalse(seen.devicesChanged(focused))
+        assertFalse(seen.visibilityChanged(false, focused))
+        // its device left before the screen showed it
+        val left = focused.copy(focusDeviceId = "192.0.2.99")
+        assertFalse(seen.visibilityChanged(true, left))
+        assertFalse(seen.visibilityChanged(false, left))
+        // shown as the screen comes back
+        assertFalse(seen.visibilityChanged(true, focused))
+        assertTrue(seen.visibilityChanged(false, focused))
+    }
+
+    @Test
+    fun openingTheFocusDevicesSheetClearsItAtOnce() {
+        val seen = HotspotProxyFocusSeen()
+        assertFalse(seen.visibilityChanged(true, focused))
+        assertFalse(seen.deviceOpened("192.0.2.20", focused))
+        assertTrue(seen.deviceOpened("192.0.2.22", focused))
+        // nothing left to clear as the screen hides
+        assertFalse(seen.visibilityChanged(false, focused.copy(focusDeviceId = "")))
+    }
+
+    @Test
+    fun aLinkIsTakenOnceAndTheNewestWins() {
+        assertNull(HotspotProxyLinks.take())
+        HotspotProxyLinks.deliver("urnetwork://hotspot-proxy/devices?device_id=192.0.2.20")
+        HotspotProxyLinks.deliver("urnetwork://hotspot-proxy/devices?device_id=192.0.2.21")
+        assertEquals("urnetwork://hotspot-proxy/devices?device_id=192.0.2.21", HotspotProxyLinks.take())
+        assertNull(HotspotProxyLinks.take())
     }
 }

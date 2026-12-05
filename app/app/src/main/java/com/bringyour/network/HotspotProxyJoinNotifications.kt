@@ -47,14 +47,16 @@ class HotspotProxyJoinNotifications @Inject constructor(
     }
 }
 
-/** The sdk's event as the notifier reads it. */
+/** The sdk's event as the notifier reads it. Whether to post is notify alone: never the rejoin or the setting. */
 internal fun hotspotProxyDeviceEventUi(event: HotspotProxyDeviceEvent): HotspotProxyDeviceEventUi {
     val device = event.device
+    val deviceId = device?.deviceId.orEmpty()
     return HotspotProxyDeviceEventUi(
         joined = event.eventType == Sdk.HotspotProxyDeviceEventJoined,
         notify = event.notify,
-        rejoin = event.rejoin,
-        deviceId = device?.deviceId.orEmpty(),
+        deviceId = deviceId,
         displayName = device?.displayName.orEmpty(),
+        link = event.link.orEmpty().ifEmpty { Sdk.hotspotProxyDeviceLink(deviceId) },
+        notificationTag = event.notificationTag.orEmpty().ifEmpty { Sdk.hotspotProxyDeviceNotificationTag(deviceId) },
     )
 }

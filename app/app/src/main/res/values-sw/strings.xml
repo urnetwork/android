@@ -822,10 +822,10 @@
     <string name="hotspot_proxy_new_password">Nenosiri jipya</string>
     <string name="hotspot_proxy_new_password_note">Nenosiri jipya hukata muunganisho wa vifaa vinavyotumia la zamani.</string>
     <string name="hotspot_proxy_no_devices">Hakuna vifaa vilivyounganishwa</string>
-    <string name="hotspot_proxy_notification_settings">Mipangilio ya arifa</string>
-    <string name="hotspot_proxy_notifications_blocked">Arifa za URnetwork zimezimwa, kwa hivyo hutaona kifaa kinapojiunga.</string>
+    <string name="hotspot_proxy_notifications_blocked">Arifa za URnetwork zimezimwa. Ziwashe kwenye Mipangilio ili ujue kifaa kinapojiunga.</string>
     <string name="hotspot_proxy_notify_on_join">Arifu kifaa kinapojiunga</string>
     <string name="hotspot_proxy_notify_on_join_help">Pata arifa kifaa kinapoanza kutumia proksi yako.</string>
+    <string name="hotspot_proxy_open_notification_settings">Fungua Mipangilio</string>
     <string name="hotspot_proxy_rename_device">Badilisha jina</string>
     <string name="hotspot_proxy_row_note">Shiriki URnetwork na vifaa vilivyo kwenye hotspot yako.</string>
     <string name="hotspot_proxy_share">Shiriki na vifaa vya hotspot</string>

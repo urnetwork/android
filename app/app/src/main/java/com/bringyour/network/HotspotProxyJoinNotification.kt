@@ -6,6 +6,7 @@ import android.app.PendingIntent
 import android.content.ActivityNotFoundException
 import android.content.Context
 import android.content.Intent
+import android.net.Uri
 import android.provider.Settings
 import android.util.Log
 import androidx.core.app.NotificationChannelCompat
@@ -20,13 +21,15 @@ import com.bringyour.network.ui.settings.appDetailsSettingsIntent
  * The hotspot proxy's join notification as Android shows it (sdk
  * PROXY-DEVICES.md): "Device joined your proxy", naming the device. On a
  * channel of its own, named Hotspot proxy, so the user can mute it alone, and
- * tagged with the device's id, so a device that leaves and joins again
- * replaces its notification rather than stacking a second one. Posted only
- * while notifications are allowed for the app and the channel: the screen's
- * switch asks for the permission as it is turned on, and while they are not
- * allowed the screen says so with a way to the system's settings
- * ([block], [openSettings]). A tap opens the app on the Hotspot proxy screen.
- * Any thread, but [block] and [post] ask the system, so not the main thread.
+ * tagged with the event's notification tag, one per device, so a device that
+ * leaves and joins again replaces its notification rather than stacking a
+ * second one. Posted only while notifications are allowed for the app and the
+ * channel: the screen's switch asks for the permission as it is turned on, and
+ * the screen reports [permitted] to its controller, which warns while they are
+ * not, with a way to the system's settings ([block], [openSettings]). A tap
+ * views the event's link, the devices screen on the device, through
+ * QuickConnectActivity. Any thread, but [block] and [post] ask the system, so
+ * not the main thread.
  */
 internal object HotspotProxyJoinNotification {
     const val CHANNEL_ID = "hotspot_proxy_devices"
@@ -96,12 +99,11 @@ internal object HotspotProxyJoinNotification {
                     .build()
             )
         }
+        // a device's link differs from another's, so each notification keeps its own
         val open = PendingIntent.getActivity(
             appContext,
             CONTENT_REQUEST_CODE,
-            Intent(appContext, QuickConnectActivity::class.java)
-                .setAction(QuickConnectActivity.ACTION_OPEN)
-                .putExtra(QuickConnectActivity.EXTRA_ROUTE, QuickConnectActivity.ROUTE_HOTSPOT_PROXY),
+            Intent(Intent.ACTION_VIEW, Uri.parse(notice.link), appContext, QuickConnectActivity::class.java),
             PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
         )
         val body = appContext.getString(R.string.hotspot_proxy_device_joined_body, notice.name)
@@ -115,7 +117,7 @@ internal object HotspotProxyJoinNotification {
             .setAutoCancel(true)
             .build()
         runCatching {
-            manager.notify(notice.deviceId, NOTIFICATION_ID, notification)
+            manager.notify(notice.tag, NOTIFICATION_ID, notification)
         }.onFailure {
             Log.i(TAG, "[hotspot proxy]join notification not posted: ${it.message}")
         }

@@ -822,10 +822,10 @@
     <string name="hotspot_proxy_new_password">Neues Passwort</string>
     <string name="hotspot_proxy_new_password_note">Ein neues Passwort trennt die Geräte, die das alte verwenden.</string>
     <string name="hotspot_proxy_no_devices">Keine Geräte verbunden</string>
-    <string name="hotspot_proxy_notification_settings">Benachrichtigungseinstellungen</string>
-    <string name="hotspot_proxy_notifications_blocked">Benachrichtigungen für URnetwork sind aus, daher siehst du nicht, wenn sich ein Gerät verbindet.</string>
+    <string name="hotspot_proxy_notifications_blocked">Benachrichtigungen für URnetwork sind aus. Schalte sie in den Einstellungen ein, um zu erfahren, wenn sich ein Gerät verbindet.</string>
     <string name="hotspot_proxy_notify_on_join">Benachrichtigen, wenn sich ein Gerät verbindet</string>
     <string name="hotspot_proxy_notify_on_join_help">Erhalte eine Benachrichtigung, wenn ein Gerät deinen Proxy zu nutzen beginnt.</string>
+    <string name="hotspot_proxy_open_notification_settings">Einstellungen öffnen</string>
     <string name="hotspot_proxy_rename_device">Umbenennen</string>
     <string name="hotspot_proxy_row_note">Teile URnetwork mit den Geräten in deinem Hotspot.</string>
     <string name="hotspot_proxy_share">Mit Hotspot-Geräten teilen</string>

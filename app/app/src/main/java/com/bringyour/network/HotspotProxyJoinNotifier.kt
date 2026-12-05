@@ -4,20 +4,25 @@ package com.bringyour.network
 data class HotspotProxyDeviceEventUi(
     // Sdk.HotspotProxyDeviceEventJoined; false for a leave
     val joined: Boolean,
-    // the notify setting at the moment of the join
+    // post the notification: the sdk's answer, the setting at the moment of
+    // the join and false for a rejoin, which the app never decides itself
     val notify: Boolean,
-    // a device that was joined when the proxy last stopped or made new
-    // credentials, joining again soon after: no notification
-    val rejoin: Boolean,
     val deviceId: String,
     val displayName: String,
+    // what the notification's tap opens, the devices screen on the device
+    // (Sdk.hotspotProxyDeviceLink)
+    val link: String,
+    // the same for every event of the device (Sdk.hotspotProxyDeviceNotificationTag)
+    val notificationTag: String,
 )
 
-/** One join notification: tagged with the device's id, so a device that joins again replaces its own. */
+/** One join notification: a device's tag, so a device that joins again replaces its own. */
 data class HotspotProxyJoinNotice(
-    val deviceId: String,
+    val tag: String,
     // the device's name as the screen shows it
     val name: String,
+    // the link its tap opens
+    val link: String,
 )
 
 /**
@@ -25,9 +30,10 @@ data class HotspotProxyJoinNotice(
  * on android the app process posts it, from a listener on its DeviceLocal).
  * One subscription to the current device's events: a new device closes the
  * old one's before it subscribes, and an event that a closed subscription
- * still delivers is dropped, so each join posts once. A join posts only with
- * the notify setting on; a rejoin (after New password or a restart of the
- * proxy) and a leave never do.
+ * still delivers is dropped, so each join posts once. It posts exactly for a
+ * join whose notify is true: the sdk answers false for a rejoin (after New
+ * password or a restart of the proxy) and with the setting off, and a leave
+ * never posts.
  *
  * Generic over the device so the JVM tests run it without the native sdk.
  * Safe for concurrent use: the device changes on DeviceManager's thread and
@@ -42,13 +48,14 @@ internal class HotspotProxyJoinNotifier<D : Any>(
     companion object {
         /** The notice for an event, null for one that posts nothing. */
         fun noticeFor(event: HotspotProxyDeviceEventUi): HotspotProxyJoinNotice? {
-            if (!event.joined || event.rejoin || !event.notify || event.deviceId.isEmpty()) {
+            if (!event.joined || !event.notify) {
                 return null
             }
             return HotspotProxyJoinNotice(
-                deviceId = event.deviceId,
+                tag = event.notificationTag,
                 // the sdk's name is never empty; the id is the address
                 name = event.displayName.ifEmpty { event.deviceId },
+                link = event.link,
             )
         }
     }

@@ -1,12 +1,16 @@
 package com.bringyour.network.ui.settings
 
+import java.util.concurrent.atomic.AtomicReference
+
 /*
  * Everything the Hotspot proxy screen decides before it draws (sdk
  * PROXY-DEVICES.md, owner request 2026-12-05): the proxy's status and its
  * devices as plain values, which sections show and which actions work, the
  * count beside Connected devices, a row's connected time and rate, the device
- * sheet with its Disconnect confirmation, and the notify switch's permission
- * request. The sdk decides the devices themselves (ProxyViewController);
+ * a join notification's link put in focus and when it has been seen, the
+ * device sheet with its Disconnect confirmation, the notify switch's
+ * permission request, and which system screen turns blocked notifications
+ * back on. The sdk decides the devices themselves (ProxyViewController);
  * HotspotProxyViewModel copies its getters into these values and runs the
  * actions, and HotspotProxyScreen draws them. Plain Kotlin, so the JVM tests
  * run it without the native sdk or Compose.
@@ -84,6 +88,10 @@ data class HotspotProxyDevicesUi(
     val totalBytesUp: Long = 0,
     val totalBytesDown: Long = 0,
     val notifyOnJoin: Boolean = false,
+    // the device a link opened the screen on, shown first and marked; "" for none
+    val focusDeviceId: String = "",
+    // the switch is on and the system blocks the notification: the warning shows
+    val notificationsBlocked: Boolean = false,
 )
 
 /** Beside the Connected devices heading: the count, or "N of max devices" while full. */
@@ -139,10 +147,6 @@ internal object HotspotProxyPresentation {
             channelBlocked -> HotspotProxyNotificationsBlock.Channel
             else -> HotspotProxyNotificationsBlock.None
         }
-
-    /** The muted line and Notification settings show while the switch is on and the notification cannot show. */
-    fun notificationsBlockedShown(notifyOnJoin: Boolean, block: HotspotProxyNotificationsBlock): Boolean =
-        notifyOnJoin && block != HotspotProxyNotificationsBlock.None
 
     /** The channel's settings when only the channel is blocked, else the app's. */
     fun notificationSettingsScreen(block: HotspotProxyNotificationsBlock): HotspotProxyNotificationSettingsScreen =
@@ -206,6 +210,79 @@ internal object HotspotProxyPresentation {
 
     /** The name field's hint: what the device shows without a label. */
     fun labelPlaceholder(device: HotspotProxyDeviceUi): String = device.hostName.ifEmpty { device.address }
+
+    fun isFocus(deviceId: String, focusDeviceId: String): Boolean =
+        focusDeviceId.isNotEmpty() && deviceId == focusDeviceId
+
+    /** The focus device first, the others in the controller's order. */
+    fun <T> focusFirst(items: List<T>, focusDeviceId: String, deviceId: (T) -> String): List<T> {
+        val focus = items.firstOrNull { isFocus(deviceId(it), focusDeviceId) } ?: return items
+        return listOf(focus) + items.filter { it !== focus }
+    }
+
+    /** The focus device is in one of the lists: a device that left shows nowhere. */
+    fun focusShown(devices: HotspotProxyDevicesUi): Boolean =
+        devices.connected.any { isFocus(it.deviceId, devices.focusDeviceId) } ||
+            devices.blocked.any { isFocus(it.deviceId, devices.focusDeviceId) }
+}
+
+/**
+ * When the focus a link set (vc.GetFocusDeviceId) has been seen, so the screen
+ * clears it (vc.SetFocusDeviceId("")): once the screen showed its device while
+ * visible, it clears as the screen hides; a tap that opens the device's sheet
+ * clears it at once. A focus that was never shown stays. Each method answers
+ * whether to clear it now. Main thread only.
+ */
+internal class HotspotProxyFocusSeen {
+    private var visible = false
+    private var seen = false
+
+    /** After each read of the controller. */
+    fun devicesChanged(devices: HotspotProxyDevicesUi): Boolean {
+        if (devices.focusDeviceId.isEmpty()) {
+            seen = false
+        } else if (visible && HotspotProxyPresentation.focusShown(devices)) {
+            seen = true
+        }
+        return false
+    }
+
+    fun visibilityChanged(visible: Boolean, devices: HotspotProxyDevicesUi): Boolean {
+        this.visible = visible
+        if (visible) {
+            return devicesChanged(devices)
+        }
+        val clear = seen
+        seen = false
+        return clear
+    }
+
+    fun deviceOpened(deviceId: String, devices: HotspotProxyDevicesUi): Boolean {
+        if (!HotspotProxyPresentation.isFocus(deviceId, devices.focusDeviceId)) {
+            return false
+        }
+        seen = false
+        return true
+    }
+}
+
+/**
+ * A link to the devices screen (a join notification's tap, or any app's) on
+ * its way from the activity that received it to the screen's controller,
+ * which opens it (vc.OpenLink): the activity delivers it and asks the nav
+ * host for the screen, and the screen's view model takes it as its controller
+ * opens. A link only opens the screen and names a device; it never acts on
+ * one. Safe for concurrent use.
+ */
+object HotspotProxyLinks {
+    private val pending = AtomicReference<String?>(null)
+
+    fun deliver(link: String) {
+        pending.set(link)
+    }
+
+    /** The waiting link, taken once. */
+    fun take(): String? = pending.getAndSet(null)
 }
 
 /** The device sheet: closed, a connected device's sheet, or the confirmation of its disconnect. */

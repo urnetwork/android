@@ -822,10 +822,10 @@
     <string name="hotspot_proxy_new_password">Nova palavra-passe</string>
     <string name="hotspot_proxy_new_password_note">Uma nova palavra-passe desliga os dispositivos que usam a antiga.</string>
     <string name="hotspot_proxy_no_devices">Nenhum dispositivo ligado</string>
-    <string name="hotspot_proxy_notification_settings">Definições de notificações</string>
-    <string name="hotspot_proxy_notifications_blocked">As notificações da URnetwork estão desativadas, por isso não verá quando um dispositivo se ligar.</string>
+    <string name="hotspot_proxy_notifications_blocked">As notificações da URnetwork estão desativadas. Ative-as nas Definições para saber quando um dispositivo se liga.</string>
     <string name="hotspot_proxy_notify_on_join">Avisar quando um dispositivo se ligar</string>
     <string name="hotspot_proxy_notify_on_join_help">Receba uma notificação quando um dispositivo começar a usar o seu proxy.</string>
+    <string name="hotspot_proxy_open_notification_settings">Abrir Definições</string>
     <string name="hotspot_proxy_rename_device">Mudar o nome</string>
     <string name="hotspot_proxy_row_note">Partilhe a URnetwork com os dispositivos do seu ponto de acesso.</string>
     <string name="hotspot_proxy_share">Partilhar com dispositivos do ponto de acesso</string>

@@ -822,10 +822,10 @@
     <string name="hotspot_proxy_new_password">Νέος κωδικός πρόσβασης</string>
     <string name="hotspot_proxy_new_password_note">Ένας νέος κωδικός αποσυνδέει τις συσκευές που χρησιμοποιούν τον παλιό.</string>
     <string name="hotspot_proxy_no_devices">Δεν υπάρχουν συνδεδεμένες συσκευές</string>
-    <string name="hotspot_proxy_notification_settings">Ρυθμίσεις ειδοποιήσεων</string>
-    <string name="hotspot_proxy_notifications_blocked">Οι ειδοποιήσεις για το URnetwork είναι απενεργοποιημένες, οπότε δεν θα βλέπετε πότε συνδέεται μια συσκευή.</string>
+    <string name="hotspot_proxy_notifications_blocked">Οι ειδοποιήσεις για το URnetwork είναι απενεργοποιημένες. Ενεργοποιήστε τες στις Ρυθμίσεις για να ειδοποιείστε όταν συνδέεται μια συσκευή.</string>
     <string name="hotspot_proxy_notify_on_join">Ειδοποίηση όταν συνδέεται συσκευή</string>
     <string name="hotspot_proxy_notify_on_join_help">Λάβετε ειδοποίηση όταν μια συσκευή αρχίζει να χρησιμοποιεί τον διακομιστή μεσολάβησής σας.</string>
+    <string name="hotspot_proxy_open_notification_settings">Άνοιγμα Ρυθμίσεων</string>
     <string name="hotspot_proxy_rename_device">Μετονομασία</string>
     <string name="hotspot_proxy_row_note">Μοιραστείτε το URnetwork με τις συσκευές στο hotspot σας.</string>
     <string name="hotspot_proxy_share">Κοινή χρήση με συσκευές του hotspot</string>

@@ -822,10 +822,10 @@
     <string name="hotspot_proxy_new_password">Nieuw wachtwoord</string>
     <string name="hotspot_proxy_new_password_note">Een nieuw wachtwoord verbreekt de verbinding van apparaten die het oude gebruiken.</string>
     <string name="hotspot_proxy_no_devices">Geen apparaten verbonden</string>
-    <string name="hotspot_proxy_notification_settings">Meldingsinstellingen</string>
-    <string name="hotspot_proxy_notifications_blocked">Meldingen voor URnetwork staan uit, dus je ziet niet wanneer een apparaat verbinding maakt.</string>
+    <string name="hotspot_proxy_notifications_blocked">Meldingen voor URnetwork staan uit. Zet ze aan in Instellingen om te zien wanneer een apparaat verbinding maakt.</string>
     <string name="hotspot_proxy_notify_on_join">Melding wanneer een apparaat verbinding maakt</string>
     <string name="hotspot_proxy_notify_on_join_help">Ontvang een melding wanneer een apparaat je proxy gaat gebruiken.</string>
+    <string name="hotspot_proxy_open_notification_settings">Instellingen openen</string>
     <string name="hotspot_proxy_rename_device">Naam wijzigen</string>
     <string name="hotspot_proxy_row_note">Deel URnetwork met de apparaten op je hotspot.</string>
     <string name="hotspot_proxy_share">Delen met hotspotapparaten</string>
