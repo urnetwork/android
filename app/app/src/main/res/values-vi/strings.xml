@@ -560,6 +560,13 @@
     <string name="connect_to_location">Kết nối đến %1$s</string>
     <string name="connect_wallet_first">Hãy kết nối ví Bittensor trước.</string>
     <string name="connected">Đã kết nối</string>
+    <string name="connected_apps_charge_choice">Lưu lượng truy cập trang web này chỉ được trừ vào số dư dữ liệu khi bạn đang kết nối.</string>
+    <string name="connected_apps_charge_refreshing">Đang làm mới thông tin thanh toán và mức sử dụng</string>
+    <string name="connected_apps_empty">Không có ứng dụng nào được kết nối</string>
+    <string name="connected_apps_failed">Không thể tải ứng dụng đã kết nối</string>
+    <string name="connected_apps_loading">Đang tải ứng dụng đã kết nối</string>
+    <string name="connected_apps_month_usage">%1$s dữ liệu đã trả phí trong %2$s</string>
+    <string name="connected_apps_wrong_network">Lần đăng nhập này thuộc một mạng khác</string>
     <string name="connecting_from">Kết nối từ</string>
     <string name="connecting_status_indicator">Đang kết nối với nhà cung cấp</string>
     <string name="connection_mode">Chế độ kết nối</string>

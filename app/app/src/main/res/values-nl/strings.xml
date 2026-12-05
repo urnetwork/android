@@ -560,6 +560,13 @@
     <string name="connect_to_location">Verbind met %1$s</string>
     <string name="connect_wallet_first">Koppel eerst een Bittensor-wallet.</string>
     <string name="connected">Verbonden</string>
+    <string name="connected_apps_charge_choice">Je datategoed betaalt het verkeer van deze site alleen zolang je verbonden bent.</string>
+    <string name="connected_apps_charge_refreshing">Betaal- en gebruiksgegevens vernieuwen</string>
+    <string name="connected_apps_empty">Geen verbonden apps</string>
+    <string name="connected_apps_failed">Verbonden apps konden niet worden geladen</string>
+    <string name="connected_apps_loading">Verbonden apps laden</string>
+    <string name="connected_apps_month_usage">%1$s aan betaalde data in %2$s</string>
+    <string name="connected_apps_wrong_network">De aanmelding hoort bij een ander netwerk</string>
     <string name="connecting_from">Verbinden vanuit</string>
     <string name="connecting_status_indicator">Verbinden met providers</string>
     <string name="connection_mode">Verbindingsmodus</string>

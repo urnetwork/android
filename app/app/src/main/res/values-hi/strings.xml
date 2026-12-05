@@ -560,6 +560,13 @@
     <string name="connect_to_location">%1$s से कनेक्ट करें</string>
     <string name="connect_wallet_first">पहले Bittensor वॉलेट कनेक्ट करें।</string>
     <string name="connected">कनेक्टेड</string>
+    <string name="connected_apps_charge_choice">इस साइट का ट्रैफ़िक आपके डेटा बैलेंस से सिर्फ़ तब कटता है, जब आप कनेक्ट हों।</string>
+    <string name="connected_apps_charge_refreshing">भुगतान और इस्तेमाल की जानकारी रीफ़्रेश हो रही है</string>
+    <string name="connected_apps_empty">कोई ऐप कनेक्ट नहीं है</string>
+    <string name="connected_apps_failed">कनेक्ट किए गए ऐप लोड नहीं हो सके</string>
+    <string name="connected_apps_loading">कनेक्ट किए गए ऐप लोड हो रहे हैं</string>
+    <string name="connected_apps_month_usage">%2$s में %1$s का सशुल्क डेटा</string>
+    <string name="connected_apps_wrong_network">यह साइन-इन किसी दूसरे नेटवर्क के लिए है</string>
     <string name="connecting_from">यहाँ से कनेक्ट</string>
     <string name="connecting_status_indicator">प्रदाताओं से कनेक्ट हो रहा है</string>
     <string name="connection_mode">कनेक्शन मोड</string>

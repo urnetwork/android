@@ -560,6 +560,13 @@
     <string name="connect_to_location">%1$sに接続</string>
     <string name="connect_wallet_first">先に Bittensor ウォレットを接続してください。</string>
     <string name="connected">接続済み</string>
+    <string name="connected_apps_charge_choice">接続中に限り、このサイトの通信量がデータ残高から差し引かれます。</string>
+    <string name="connected_apps_charge_refreshing">支払いと使用量の詳細を更新中</string>
+    <string name="connected_apps_empty">接続済みアプリはありません</string>
+    <string name="connected_apps_failed">接続済みアプリを読み込めませんでした</string>
+    <string name="connected_apps_loading">接続済みアプリを読み込み中</string>
+    <string name="connected_apps_month_usage">%2$sに支払ったデータ通信量は%1$s</string>
+    <string name="connected_apps_wrong_network">別のネットワークへのサインインです</string>
     <string name="connecting_from">接続元</string>
     <string name="connecting_status_indicator">プロバイダーに接続中</string>
     <string name="connection_mode">接続モード</string>

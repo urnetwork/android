@@ -560,6 +560,13 @@
     <string name="connect_to_location">Conectar a %1$s</string>
     <string name="connect_wallet_first">Primeiro conecte uma carteira Bittensor.</string>
     <string name="connected">Conectado</string>
+    <string name="connected_apps_charge_choice">O tráfego deste site é descontado do seu saldo de dados apenas enquanto você estiver conectado.</string>
+    <string name="connected_apps_charge_refreshing">Atualizando os detalhes de pagamento e uso</string>
+    <string name="connected_apps_empty">Nenhum app conectado</string>
+    <string name="connected_apps_failed">Não foi possível carregar os apps conectados</string>
+    <string name="connected_apps_loading">Carregando apps conectados</string>
+    <string name="connected_apps_month_usage">%1$s de dados pagos em %2$s</string>
+    <string name="connected_apps_wrong_network">O login é de outra rede</string>
     <string name="connecting_from">Conectando de</string>
     <string name="connecting_status_indicator">Conectando aos provedores</string>
     <string name="connection_mode">Modo de conexão</string>

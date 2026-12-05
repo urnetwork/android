@@ -560,6 +560,13 @@
     <string name="connect_to_location">%1$s konumuna bağlan</string>
     <string name="connect_wallet_first">Önce bir Bittensor cüzdanı bağlayın.</string>
     <string name="connected">Bağlı</string>
+    <string name="connected_apps_charge_choice">Bu sitenin trafiği yalnızca bağlı olduğunuz sürece veri bakiyenizden karşılanır.</string>
+    <string name="connected_apps_charge_refreshing">Ödeme ve kullanım ayrıntıları yenileniyor</string>
+    <string name="connected_apps_empty">Bağlı uygulama yok</string>
+    <string name="connected_apps_failed">Bağlı uygulamalar yüklenemedi</string>
+    <string name="connected_apps_loading">Bağlı uygulamalar yükleniyor</string>
+    <string name="connected_apps_month_usage">%2$s döneminde ödenen veri: %1$s</string>
+    <string name="connected_apps_wrong_network">Oturum başka bir ağa ait</string>
     <string name="connecting_from">Bağlandığınız bölge</string>
     <string name="connecting_status_indicator">Sağlayıcılara bağlanıyor</string>
     <string name="connection_mode">Bağlantı modu</string>

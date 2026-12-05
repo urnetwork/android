@@ -560,6 +560,13 @@
     <string name="connect_to_location">الاتصال بـ %1$s</string>
     <string name="connect_wallet_first">اربط محفظة Bittensor أولًا.</string>
     <string name="connected">متصل</string>
+    <string name="connected_apps_charge_choice">يُخصم استهلاك هذا الموقع من رصيد بياناتك ما دمت متصلًا.</string>
+    <string name="connected_apps_charge_refreshing">جارٍ تحديث تفاصيل الدفع والاستخدام</string>
+    <string name="connected_apps_empty">لا توجد تطبيقات متصلة</string>
+    <string name="connected_apps_failed">تعذّر تحميل التطبيقات المتصلة</string>
+    <string name="connected_apps_loading">جارٍ تحميل التطبيقات المتصلة</string>
+    <string name="connected_apps_month_usage">%1$s من البيانات المدفوعة في %2$s</string>
+    <string name="connected_apps_wrong_network">تسجيل الدخول يخص شبكة أخرى</string>
     <string name="connecting_from">الاتصال من</string>
     <string name="connecting_status_indicator">جاري الاتصال بمزودي الخدمة</string>
     <string name="connection_mode">وضع الاتصال</string>

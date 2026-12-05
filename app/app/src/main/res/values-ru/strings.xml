@@ -560,6 +560,13 @@
     <string name="connect_to_location">Подключиться к %1$s</string>
     <string name="connect_wallet_first">Сначала подключите кошелек Bittensor.</string>
     <string name="connected">Подключено</string>
+    <string name="connected_apps_charge_choice">Трафик этого сайта списывается с вашего баланса данных только пока вы подключены.</string>
+    <string name="connected_apps_charge_refreshing">Обновление сведений об оплате и расходе данных</string>
+    <string name="connected_apps_empty">Нет подключённых приложений</string>
+    <string name="connected_apps_failed">Не удалось загрузить подключённые приложения</string>
+    <string name="connected_apps_loading">Загрузка подключённых приложений</string>
+    <string name="connected_apps_month_usage">%1$s оплаченных данных за %2$s</string>
+    <string name="connected_apps_wrong_network">Выполнен вход в другую сеть</string>
     <string name="connecting_from">Подключение из</string>
     <string name="connecting_status_indicator">Подключение к провайдерам</string>
     <string name="connection_mode">Режим подключения</string>

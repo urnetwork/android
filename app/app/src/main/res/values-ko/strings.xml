@@ -560,6 +560,13 @@
     <string name="connect_to_location">%1$s에 연결</string>
     <string name="connect_wallet_first">먼저 Bittensor 지갑을 연결하세요.</string>
     <string name="connected">연결됨</string>
+    <string name="connected_apps_charge_choice">연결된 동안에만 이 사이트의 트래픽이 데이터 잔액에서 차감됩니다.</string>
+    <string name="connected_apps_charge_refreshing">결제 및 사용량 정보 새로 고침 중</string>
+    <string name="connected_apps_empty">연결된 앱 없음</string>
+    <string name="connected_apps_failed">연결된 앱을 불러올 수 없습니다</string>
+    <string name="connected_apps_loading">연결된 앱을 불러오는 중</string>
+    <string name="connected_apps_month_usage">%2$s에 결제한 데이터 %1$s</string>
+    <string name="connected_apps_wrong_network">다른 네트워크에 로그인되어 있습니다</string>
     <string name="connecting_from">연결 위치</string>
     <string name="connecting_status_indicator">제공업체에 연결 중</string>
     <string name="connection_mode">연결 모드</string>

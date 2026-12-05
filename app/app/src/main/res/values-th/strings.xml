@@ -560,6 +560,13 @@
     <string name="connect_to_location">เชื่อมต่อไปที่ %1$s</string>
     <string name="connect_wallet_first">เชื่อมต่อกระเป๋าเงิน Bittensor ก่อน</string>
     <string name="connected">เชื่อมต่อแล้ว</string>
+    <string name="connected_apps_charge_choice">การรับส่งข้อมูลของไซต์นี้จะหักจากยอดข้อมูลของคุณเฉพาะขณะที่คุณเชื่อมต่ออยู่</string>
+    <string name="connected_apps_charge_refreshing">กำลังรีเฟรชรายละเอียดการชำระเงินและการใช้งาน</string>
+    <string name="connected_apps_empty">ไม่มีแอปที่เชื่อมต่อ</string>
+    <string name="connected_apps_failed">โหลดแอปที่เชื่อมต่อไม่ได้</string>
+    <string name="connected_apps_loading">กำลังโหลดแอปที่เชื่อมต่อ</string>
+    <string name="connected_apps_month_usage">ข้อมูลที่ชำระแล้ว %1$s ในเดือน %2$s</string>
+    <string name="connected_apps_wrong_network">การลงชื่อเข้าใช้นี้ใช้สำหรับเครือข่ายอื่น</string>
     <string name="connecting_from">เชื่อมต่อจาก</string>
     <string name="connecting_status_indicator">กำลังเชื่อมต่อกับผู้ให้บริการ</string>
     <string name="connection_mode">โหมดการเชื่อมต่อ</string>

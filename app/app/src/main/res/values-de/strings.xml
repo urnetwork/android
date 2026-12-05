@@ -560,6 +560,13 @@
     <string name="connect_to_location">Mit %1$s verbinden</string>
     <string name="connect_wallet_first">Verbinde zuerst eine Bittensor-Wallet.</string>
     <string name="connected">Verbunden</string>
+    <string name="connected_apps_charge_choice">Das Datenguthaben deckt den Datenverkehr dieser Website nur, solange du verbunden bist.</string>
+    <string name="connected_apps_charge_refreshing">Zahlungs- und Nutzungsdetails werden aktualisiert</string>
+    <string name="connected_apps_empty">Keine verbundenen Apps</string>
+    <string name="connected_apps_failed">Verbundene Apps konnten nicht geladen werden</string>
+    <string name="connected_apps_loading">Verbundene Apps werden geladen</string>
+    <string name="connected_apps_month_usage">%1$s bezahlte Daten im %2$s</string>
+    <string name="connected_apps_wrong_network">Die Anmeldung gehört zu einem anderen Netzwerk</string>
     <string name="connecting_from">Verbindung aus</string>
     <string name="connecting_status_indicator">Verbindung zu Anbietern wird hergestellt</string>
     <string name="connection_mode">Verbindungsmodus</string>

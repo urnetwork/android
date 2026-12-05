@@ -560,6 +560,13 @@
     <string name="connect_to_location">Połącz z %1$s</string>
     <string name="connect_wallet_first">Najpierw połącz portfel Bittensor.</string>
     <string name="connected">Połączono</string>
+    <string name="connected_apps_charge_choice">Transfer danych tej witryny jest pokrywany z Twojego salda danych tylko podczas połączenia.</string>
+    <string name="connected_apps_charge_refreshing">Odświeżanie informacji o płatności i zużyciu</string>
+    <string name="connected_apps_empty">Brak połączonych aplikacji</string>
+    <string name="connected_apps_failed">Nie udało się wczytać połączonych aplikacji</string>
+    <string name="connected_apps_loading">Wczytywanie połączonych aplikacji</string>
+    <string name="connected_apps_month_usage">%1$s opłaconych danych za %2$s</string>
+    <string name="connected_apps_wrong_network">Logowanie dotyczy innej sieci</string>
     <string name="connecting_from">Łączenie z</string>
     <string name="connecting_status_indicator">Łączenie z dostawcami</string>
     <string name="connection_mode">Tryb połączenia</string>

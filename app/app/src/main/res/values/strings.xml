@@ -563,6 +563,13 @@
     <string name="connect_to_location">Connect to %1$s</string>
     <string name="connect_wallet_first">Connect a Bittensor wallet first.</string>
     <string name="connected">Connected</string>
+    <string name="connected_apps_charge_choice">Your data balance pays for this site’s traffic only while you’re connected.</string>
+    <string name="connected_apps_charge_refreshing">Refreshing payment and usage details</string>
+    <string name="connected_apps_empty">No connected apps</string>
+    <string name="connected_apps_failed">Couldn’t load connected apps</string>
+    <string name="connected_apps_loading">Loading connected apps</string>
+    <string name="connected_apps_month_usage">%1$s of paid data in %2$s</string>
+    <string name="connected_apps_wrong_network">The sign-in is for another network</string>
     <string name="connecting_from">Connecting from</string>
     <string name="connecting_status_indicator">Connecting to providers</string>
     <string name="connection_mode">Connection Mode</string>

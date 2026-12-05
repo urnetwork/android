@@ -560,6 +560,13 @@
     <string name="connect_to_location">Připojit k %1$s</string>
     <string name="connect_wallet_first">Nejprve připojte peněženku Bittensor.</string>
     <string name="connected">Připojeno</string>
+    <string name="connected_apps_charge_choice">Přenos dat tohoto webu se hradí z vašeho datového zůstatku pouze po dobu připojení.</string>
+    <string name="connected_apps_charge_refreshing">Aktualizují se údaje o platbě a využití dat</string>
+    <string name="connected_apps_empty">Žádné připojené aplikace</string>
+    <string name="connected_apps_failed">Připojené aplikace se nepodařilo načíst</string>
+    <string name="connected_apps_loading">Načítají se připojené aplikace</string>
+    <string name="connected_apps_month_usage">%1$s placených dat za %2$s</string>
+    <string name="connected_apps_wrong_network">Přihlášení patří k jiné síti</string>
     <string name="connecting_from">Připojení z</string>
     <string name="connecting_status_indicator">Připojení k poskytovatelům</string>
     <string name="connection_mode">Režim připojení</string>

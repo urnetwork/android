@@ -560,6 +560,13 @@
     <string name="connect_to_location">اتصال به %1$s</string>
     <string name="connect_wallet_first">ابتدا یک کیف پول Bittensor متصل کنید.</string>
     <string name="connected">متصل</string>
+    <string name="connected_apps_charge_choice">هزینه ترافیک این سایت فقط تا زمانی که متصل هستید از موجودی داده شما کسر می‌شود.</string>
+    <string name="connected_apps_charge_refreshing">در حال تازه‌سازی جزئیات پرداخت و مصرف</string>
+    <string name="connected_apps_empty">برنامه‌ای متصل نیست</string>
+    <string name="connected_apps_failed">برنامه‌های متصل بارگیری نشدند</string>
+    <string name="connected_apps_loading">در حال بارگیری برنامه‌های متصل</string>
+    <string name="connected_apps_month_usage">%1$s داده پرداخت‌شده در %2$s</string>
+    <string name="connected_apps_wrong_network">ورود مربوط به شبکه دیگری است</string>
     <string name="connecting_from">اتصال از</string>
     <string name="connecting_status_indicator">در حال اتصال به ارائه‌دهندگان</string>
     <string name="connection_mode">حالت اتصال</string>

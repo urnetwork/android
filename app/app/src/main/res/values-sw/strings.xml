@@ -560,6 +560,13 @@
     <string name="connect_to_location">Unganisha kwa %1$s</string>
     <string name="connect_wallet_first">Unganisha pochi ya Bittensor kwanza.</string>
     <string name="connected">Imeunganishwa</string>
+    <string name="connected_apps_charge_choice">Salio lako la data hulipia matumizi ya tovuti hii ukiwa umeunganishwa tu.</string>
+    <string name="connected_apps_charge_refreshing">Inasasisha maelezo ya malipo na matumizi</string>
+    <string name="connected_apps_empty">Hakuna programu zilizounganishwa</string>
+    <string name="connected_apps_failed">Imeshindwa kupakia programu zilizounganishwa</string>
+    <string name="connected_apps_loading">Inapakia programu zilizounganishwa</string>
+    <string name="connected_apps_month_usage">%1$s za data iliyolipiwa katika %2$s</string>
+    <string name="connected_apps_wrong_network">Umeingia katika mtandao mwingine</string>
     <string name="connecting_from">Kuunganisha kutoka</string>
     <string name="connecting_status_indicator">Inaunganisha kwa watoa huduma</string>
     <string name="connection_mode">Hali ya muunganisho</string>

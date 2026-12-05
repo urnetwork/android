@@ -560,6 +560,13 @@
     <string name="connect_to_location">连接到 %1$s</string>
     <string name="connect_wallet_first">请先连接 Bittensor 钱包。</string>
     <string name="connected">已连接</string>
+    <string name="connected_apps_charge_choice">仅在你连接时，此网站的流量才会从你的流量余额中扣除。</string>
+    <string name="connected_apps_charge_refreshing">正在刷新付费和用量信息</string>
+    <string name="connected_apps_empty">没有已连接的应用</string>
+    <string name="connected_apps_failed">无法加载已连接的应用</string>
+    <string name="connected_apps_loading">正在加载已连接的应用</string>
+    <string name="connected_apps_month_usage">%2$s的已付费流量为 %1$s</string>
+    <string name="connected_apps_wrong_network">此登录用于其他网络</string>
     <string name="connecting_from">连接位置</string>
     <string name="connecting_status_indicator">正在连接到提供商</string>
     <string name="connection_mode">连接模式</string>
