@@ -8,7 +8,6 @@ import androidx.compose.foundation.focusGroup
 import androidx.compose.foundation.focusable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -62,7 +61,7 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import com.bringyour.network.ui.bot.BotWorkAcceptedChange
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.bringyour.network.ui.bot.BotWorkDot
 import com.bringyour.network.ui.bot.BotWorkIndicatorText
 import com.bringyour.network.ui.bot.BotWorkLabels
@@ -70,9 +69,8 @@ import com.bringyour.network.ui.bot.BotWorkLayout
 import com.bringyour.network.ui.bot.BotWorkStep
 import com.bringyour.network.ui.bot.BotWorkStepState
 import com.bringyour.network.ui.bot.BotWorkTrack
-import com.bringyour.network.ui.bot.BotWorkUi
+import com.bringyour.network.ui.components.LocalWindowLayout
 import com.bringyour.network.ui.components.SkeletonLine
-import com.bringyour.network.ui.components.isMediumWidthOrWider
 import com.bringyour.network.ui.components.skeletonShimmer
 import com.bringyour.network.ui.components.tabletReadableColumn
 import com.bringyour.network.ui.theme.MainBorderBase
@@ -83,6 +81,7 @@ internal data class BotWorkPlanLabels(
     val reported: String,
     val noGoal: String,
     val progressUnavailable: String,
+    val lastObserved: (String) -> String,
     val additions: (Int) -> String,
     val group: (BotWorkStepState, Int) -> String,
     val expanded: String,
@@ -102,14 +101,16 @@ internal data class BotWorkPlanLayout(
 internal fun BotWorkPlanContent(
     request: BotWorkPlanRequest,
     currentOwner: BotWorkPlanOwner?,
-    observation: BotWorkUi,
     labels: BotWorkPlanLabels,
     onBack: () -> Unit,
     modifier: Modifier = Modifier,
-    acceptedChange: BotWorkAcceptedChange? = null,
+    retained: BotWorkPlanObservation? = null,
     layout: BotWorkPlanLayout = BotWorkPlanLayout(),
 ) {
-    val ui = presentBotWorkPlan(request, currentOwner, observation, acceptedChange, layout.work.tiers)
+    val live by request.owner.live.collectAsStateWithLifecycle()
+    val ui = remember(request, currentOwner, retained, layout.work.tiers, live) {
+        presentBotWorkPlan(request, currentOwner, retained, layout.work.tiers)
+    }
     if (ui == BotWorkPlanUi.Retired) {
         val exit by rememberUpdatedState(onBack)
         LaunchedEffect(request) { exit() }
@@ -126,33 +127,31 @@ internal fun BotWorkPlanContent(
             ) {
                 Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = labels.back)
             }
-            BoxWithConstraints(Modifier.fillMaxWidth()) {
-                val compact = !isMediumWidthOrWider(maxWidth.value)
-                Column(
-                    Modifier.fillMaxWidth().verticalScroll(scroll).padding(layout.contentPadding),
-                    verticalArrangement = Arrangement.spacedBy(layout.work.spacing),
-                ) {
-                    BotWorkPlanHeader(ui, request.reference != null, labels, layout)
-                    if (ui is BotWorkPlanUi.Ready) {
-                        ui.added?.let { Text(labels.additions(it), style = MaterialTheme.typography.bodySmall) }
-                        if (ui.finalStateUnavailable) {
-                            Text(labels.work.finalStateUnavailable, style = MaterialTheme.typography.bodySmall)
+            val compact = !LocalWindowLayout.current.isMediumWidthOrWider
+            Column(
+                Modifier.fillMaxWidth().verticalScroll(scroll).padding(layout.contentPadding),
+                verticalArrangement = Arrangement.spacedBy(layout.work.spacing),
+            ) {
+                BotWorkPlanHeader(ui, request.reference != null, labels, layout)
+                if (ui is BotWorkPlanUi.Ready) {
+                    ui.added?.let { Text(labels.additions(it), style = MaterialTheme.typography.bodySmall) }
+                    if (ui.finalStateUnavailable) {
+                        Text(labels.work.finalStateUnavailable, style = MaterialTheme.typography.bodySmall)
+                    }
+                    ui.snapshot.activity?.let { activity ->
+                        Row(
+                            horizontalArrangement = Arrangement.spacedBy(layout.work.spacing),
+                            verticalAlignment = Alignment.CenterVertically,
+                        ) {
+                            BotWorkDot(activity.displayBusy, layout.work)
+                            Text(labels.work.activity(activity), style = MaterialTheme.typography.bodySmall)
                         }
-                        ui.snapshot.activity?.let { activity ->
-                            Row(
-                                horizontalArrangement = Arrangement.spacedBy(layout.work.spacing),
-                                verticalAlignment = Alignment.CenterVertically,
-                            ) {
-                                BotWorkDot(activity.displayBusy, layout.work)
-                                Text(labels.work.activity(activity), style = MaterialTheme.typography.bodySmall)
-                            }
-                            activity.needsYou?.takeIf { it > 0 }?.let {
-                                Text(labels.work.needsYou(it), style = MaterialTheme.typography.bodySmall)
-                            }
+                        activity.needsYou?.takeIf { it > 0 }?.let {
+                            Text(labels.work.needsYou(it), style = MaterialTheme.typography.bodySmall)
                         }
-                        ui.snapshot.work?.let {
-                            BotWorkPlanStepList(it.steps, compact, labels, layout)
-                        }
+                    }
+                    ui.snapshot.work?.let {
+                        BotWorkPlanStepList(it.steps, compact, labels, layout)
                     }
                 }
             }
@@ -177,8 +176,9 @@ private fun BotWorkPlanHeader(
         BotWorkPlanUi.FinalStateUnavailable -> labels.work.finalStateUnavailable
         is BotWorkPlanUi.Ready -> snapshot?.work?.goal ?: labels.noGoal
     }
+    val formatProgress = if (ready?.finalStateUnavailable == true) labels.lastObserved else { text: String -> text }
     val indicator = when {
-        progress != null -> labels.work.visibleProgress(progress)
+        progress != null -> formatProgress(labels.work.visibleProgress(progress))
         ready != null && !ready.finalStateUnavailable -> labels.progressUnavailable
         else -> null
     }
@@ -196,7 +196,7 @@ private fun BotWorkPlanHeader(
         )
         when {
             loading -> SkeletonLine(layout.work.trackHeight)
-            progress != null -> BotWorkTrack(snapshot, labels.work.spokenProgress(progress), layout.work)
+            progress != null -> BotWorkTrack(snapshot, formatProgress(labels.work.spokenProgress(progress)), layout.work)
             else -> Spacer(Modifier.height(layout.work.trackHeight))
         }
         BotWorkPlanHeaderLine(
@@ -325,7 +325,15 @@ private fun BotWorkPlanStepRow(
         verticalArrangement = Arrangement.spacedBy(layout.work.spacing),
     ) {
         Text(step.title.orEmpty(), maxLines = 1, overflow = TextOverflow.Ellipsis, style = MaterialTheme.typography.bodyMedium)
-        Text(labels.work.stepState(step.state), style = MaterialTheme.typography.bodySmall)
+        Text(
+            labels.work.stepState(step.state),
+            color = if (step.state == BotWorkStepState.Failed) {
+                MaterialTheme.colorScheme.error
+            } else {
+                MaterialTheme.colorScheme.onSurfaceVariant
+            },
+            style = MaterialTheme.typography.bodySmall,
+        )
         labels.work.stepCounts(step)?.let { Text(it, style = MaterialTheme.typography.bodySmall) }
         if (step.state == BotWorkStepState.Blocked) {
             step.note?.takeIf { it.isNotBlank() }?.let { Text(it, style = MaterialTheme.typography.bodySmall) }

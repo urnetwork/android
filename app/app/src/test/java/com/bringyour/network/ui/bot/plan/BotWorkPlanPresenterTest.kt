@@ -1,13 +1,12 @@
 package com.bringyour.network.ui.bot.plan
 
-import com.bringyour.network.ui.bot.BotWorkAcceptedChange
 import com.bringyour.network.ui.bot.BotWorkActivity
 import com.bringyour.network.ui.bot.BotWorkBusy
-import com.bringyour.network.ui.bot.BotWorkChangeCounts
 import com.bringyour.network.ui.bot.BotWorkEnd
 import com.bringyour.network.ui.bot.BotWorkItemStates
 import com.bringyour.network.ui.bot.BotWorkItems
 import com.bringyour.network.ui.bot.BotWorkKind
+import com.bringyour.network.ui.bot.BotWorkMessage
 import com.bringyour.network.ui.bot.BotWorkPair
 import com.bringyour.network.ui.bot.BotWorkPlanRef
 import com.bringyour.network.ui.bot.BotWorkProgress
@@ -44,52 +43,81 @@ class BotWorkPlanPresenterTest {
     @Test
     fun reportAndRetainedCardResolveOnlyTheirExactPairGoalAndReport() {
         assertEquals(current, ready(BotWorkUi.Current(current)).snapshot)
-
+        val held = checkNotNull(owner.live.value)
         val later = current.copy(revision = 5uL, work = report.copy(revision = 5uL))
         val differentGoal = current.copy(work = report.copy(goalRevision = 3uL))
         val differentAgent = current.copy(agent = pair.run)
         val differentRun = current.copy(run = pair.agent)
         for (snapshot in listOf(later, differentGoal, differentAgent, differentRun)) {
-            assertEquals(BotWorkPlanUi.Unavailable, presentBotWorkPlan(request, owner, BotWorkUi.Current(snapshot)))
+            assertEquals(BotWorkPlanUi.Unavailable, publish(BotWorkUi.Current(snapshot)))
         }
-
-        val retained = presentBotWorkPlan(request, owner, BotWorkUi.Current(current))
-        assertEquals(current, (retained as BotWorkPlanUi.Ready).snapshot)
         val openingLatest = request.copy(reference = ref.copy(reportRevision = 5uL))
-        assertEquals(later, (presentBotWorkPlan(openingLatest, owner, BotWorkUi.Current(later)) as BotWorkPlanUi.Ready).snapshot)
+        assertEquals(later, (publish(BotWorkUi.Current(later), openingLatest) as BotWorkPlanUi.Ready).snapshot)
+        val retained = presentBotWorkPlan(request, owner, retained = held) as BotWorkPlanUi.Ready
+        assertEquals(current, retained.snapshot)
     }
 
     @Test
-    fun aReplacementOwnerWithTheSamePairCannotReadTheHeldReport() {
-        val retained = BotWorkUi.Closed(current, finalStateAvailable = false)
-        for (currentOwner in listOf(null, BotWorkPlanOwner(pair))) {
-            assertEquals(BotWorkPlanUi.Retired, presentBotWorkPlan(request, currentOwner, retained))
-        }
-        assertEquals(BotWorkPlanUi.Retired, presentBotWorkPlan(request, owner, BotWorkUi.Hidden))
-        assertEquals(BotWorkPlanUi.Loading, presentBotWorkPlan(request, owner, BotWorkUi.Loading))
-        assertEquals(BotWorkPlanUi.Unavailable, presentBotWorkPlan(request, owner, BotWorkUi.Failed))
+    fun replacementOwnerCannotPresentOrPublishTheOriginalObservationEvenWithIdenticalIds() {
+        val held = BotWorkPlanObservation.capture(owner, BotWorkUi.Closed(current, finalStateAvailable = false))
+        val newOwner = BotWorkPlanOwner(pair)
+        val newRequest = request.copy(owner = newOwner)
+        assertEquals(BotWorkPlanUi.Retired, presentBotWorkPlan(request, null, retained = held))
+        assertEquals(BotWorkPlanUi.Retired, presentBotWorkPlan(request, newOwner, retained = held))
+        assertEquals(BotWorkPlanUi.Retired, presentBotWorkPlan(newRequest, newOwner, retained = held))
+        newOwner.publish(held)
+        assertNull(newOwner.live.value)
+
+        val newReport = current.copy(work = report.copy(goal = "The second owner's own report"))
+        newOwner.publish(BotWorkPlanObservation.capture(newOwner, BotWorkUi.Current(newReport)))
+        assertEquals(
+            newReport,
+            (presentBotWorkPlan(newRequest, newOwner) as BotWorkPlanUi.Ready).snapshot,
+        )
+    }
+
+    @Test
+    fun withdrawnOwnerRetiresHeldDataAndIgnoresLaterPublications() {
+        val held = BotWorkPlanObservation.capture(owner, BotWorkUi.Current(current))
+        assertEquals(BotWorkPlanUi.Unavailable, presentBotWorkPlan(request, owner))
+        assertEquals(BotWorkPlanUi.Loading, publish(BotWorkUi.Loading))
+        assertEquals(BotWorkPlanUi.Unavailable, publish(BotWorkUi.Failed))
+        assertEquals(BotWorkPlanUi.Retired, publish(BotWorkUi.Hidden))
+        assertEquals(BotWorkPlanUi.Retired, presentBotWorkPlan(request, owner, retained = held))
+        owner.publish(held)
+        assertEquals(BotWorkPlanUi.Retired, presentBotWorkPlan(request, owner))
     }
 
     @Test
     fun onlyTheCurrentAffirmativeNoGoalRetainsTheReportedZero() {
         val noGoal = BotWorkPlanRequest(owner, reference = null)
-        val cleared = current.copy(
-            work = null,
-            progress = BotWorkProgress(BotWorkKind.NoGoal, open = 0),
-        )
+        val cleared = current.copy(work = null, progress = BotWorkProgress(BotWorkKind.NoGoal, open = 0))
         val observation = BotWorkUi.Current(cleared)
-        val view = presentBotWorkPlan(noGoal, owner, observation) as BotWorkPlanUi.Ready
+        val view = publish(observation, noGoal) as BotWorkPlanUi.Ready
         assertNull(view.snapshot.work)
         assertEquals(0L, view.snapshot.progress?.open)
-        assertEquals(BotWorkPlanUi.Unavailable, presentBotWorkPlan(request, owner, observation))
-        assertEquals(
-            BotWorkPlanUi.Unavailable,
-            presentBotWorkPlan(noGoal, owner, BotWorkUi.Current(cleared.copy(progress = null))),
-        )
-        assertEquals(
-            BotWorkPlanUi.FinalStateUnavailable,
-            presentBotWorkPlan(noGoal, owner, BotWorkUi.Closed(cleared, finalStateAvailable = false)),
-        )
+        assertEquals(BotWorkPlanUi.Unavailable, presentBotWorkPlan(request, owner))
+        assertEquals(BotWorkPlanUi.Unavailable, publish(BotWorkUi.Current(cleared.copy(progress = null)), noGoal))
+        assertEquals(BotWorkPlanUi.FinalStateUnavailable, publish(BotWorkUi.Closed(cleared, false), noGoal))
+    }
+
+    @Test
+    fun retainedNoGoalCannotRepresentTheLiveSelectionOrCrossToAnotherOwner() {
+        val noGoal = BotWorkPlanRequest(owner, reference = null)
+        val cleared = current.copy(work = null, progress = BotWorkProgress(BotWorkKind.NoGoal, open = 0))
+        val oldEmpty = BotWorkPlanObservation.capture(owner, BotWorkUi.Current(cleared.copy(revision = 3uL)))
+        owner.publish(oldEmpty)
+        assertTrue(presentBotWorkPlan(noGoal, owner) is BotWorkPlanUi.Ready)
+
+        owner.publish(BotWorkPlanObservation.capture(owner, BotWorkUi.Current(current)))
+        assertEquals(BotWorkPlanUi.Unavailable, presentBotWorkPlan(noGoal, owner, retained = oldEmpty))
+
+        val newOwner = BotWorkPlanOwner(pair)
+        val newRequest = BotWorkPlanRequest(newOwner, reference = null)
+        assertEquals(BotWorkPlanUi.Retired, presentBotWorkPlan(newRequest, newOwner, retained = oldEmpty))
+        val actual = cleared.copy(progress = BotWorkProgress(BotWorkKind.NoGoal, open = 1))
+        newOwner.publish(BotWorkPlanObservation.capture(newOwner, BotWorkUi.Current(actual)))
+        assertEquals(1L, (presentBotWorkPlan(newRequest, newOwner) as BotWorkPlanUi.Ready).snapshot.progress?.open)
     }
 
     @Test
@@ -101,7 +129,7 @@ class BotWorkPlanPresenterTest {
     }
 
     @Test
-    fun uncertifiedClosureKeepsLastObservedNumbersAndClearsActivityEtaAndOutcome() {
+    fun uncertifiedClosureKeepsTheObservedNumbersAndOutcomeAndClearsLiveSignals() {
         val ended = current.copy(
             progress = progress.copy(ended = BotWorkEnd.Stopped),
             activity = BotWorkActivity(BotWorkBusy.Working),
@@ -112,14 +140,14 @@ class BotWorkPlanPresenterTest {
         assertEquals(progress.fraction, observed.snapshot.progress?.fraction)
         assertNull(observed.snapshot.activity)
         assertNull(observed.snapshot.progress?.timeLeftSeconds)
-        assertNull(observed.snapshot.progress?.ended)
+        assertEquals(BotWorkEnd.Stopped, observed.snapshot.progress?.ended)
 
         val certified = ready(BotWorkUi.Closed(ended, finalStateAvailable = true))
         assertFalse(certified.finalStateUnavailable)
         assertEquals(BotWorkEnd.Stopped, certified.snapshot.progress?.ended)
         assertEquals(
             BotWorkPlanUi.FinalStateUnavailable,
-            presentBotWorkPlan(request, owner, BotWorkUi.Closed(last = null, finalStateAvailable = false)),
+            publish(BotWorkUi.Closed(last = null, finalStateAvailable = false)),
         )
     }
 
@@ -135,12 +163,45 @@ class BotWorkPlanPresenterTest {
     }
 
     @Test
-    fun additionsAreDrawnOnlyFromAnAcceptedChangeForThisReport() {
-        val accepted = BotWorkAcceptedChange(ref, ref, setOf(steps[0].id), BotWorkChangeCounts(added = 1))
-        assertEquals(1, ready(BotWorkUi.Current(current), accepted).added)
-        assertNull(ready(BotWorkUi.Current(current)).added)
-        assertNull(ready(BotWorkUi.Current(current), accepted.copy(target = ref.copy(goalRevision = 2uL))).added)
-        assertNull(ready(BotWorkUi.Current(current), accepted.copy(changedStepIds = setOf("unknown step"))).added)
+    fun nativeNetGrowthRemainsAvailableOnReopenAndAfterClosure() {
+        val original = BotWorkPlanObservation.read(owner, wire(stepCount = 28, reportAdded = "8", progressAdded = "8"))
+        owner.publish(original)
+        val live = presentBotWorkPlan(request, owner) as BotWorkPlanUi.Ready
+        assertEquals(28L, live.snapshot.progress?.total)
+        assertEquals(8, live.added)
+
+        val later = current.copy(revision = 5uL, work = report.copy(revision = 5uL))
+        owner.publish(BotWorkPlanObservation.capture(owner, BotWorkUi.Current(later)))
+        val held = presentBotWorkPlan(request, owner, retained = original) as BotWorkPlanUi.Ready
+        assertEquals(8, held.added)
+        val closed = original.afterClose(BotWorkMessage.Closed(pair, finalStateAvailable = false))
+        val ended = presentBotWorkPlan(request, owner, retained = closed) as BotWorkPlanUi.Ready
+        assertTrue(ended.finalStateUnavailable)
+        assertEquals(8, ended.added)
+    }
+
+    @Test
+    fun nativeGrowthSupportsOmittedFieldsButDoesNotGuessOrAcceptDisagreement() {
+        for (raw in listOf(
+            wire(stepCount = 28, reportAdded = "8"),
+            wire(stepCount = 28, progressAdded = "8"),
+            wire(stepCount = 28, nestedAdded = "8"),
+        )) {
+            owner.publish(BotWorkPlanObservation.read(owner, raw))
+            assertEquals(8, (presentBotWorkPlan(request, owner) as BotWorkPlanUi.Ready).added)
+        }
+        owner.publish(BotWorkPlanObservation.read(owner, wire(stepCount = 20, revision = 3uL)))
+        for (raw in listOf(
+            wire(stepCount = 28),
+            wire(stepCount = 28, progressAdded = "0", firstId = 2),
+            wire(stepCount = 28, reportAdded = "8", progressAdded = "7"),
+            wire(stepCount = 28, reportAdded = "\"8\"", progressAdded = "8"),
+            wire(stepCount = 28, reportAdded = "-1"),
+            wire(stepCount = 28, reportAdded = "29"),
+        )) {
+            owner.publish(BotWorkPlanObservation.read(owner, raw))
+            assertNull((presentBotWorkPlan(request, owner) as BotWorkPlanUi.Ready).added)
+        }
     }
 
     @Test
@@ -151,7 +212,7 @@ class BotWorkPlanPresenterTest {
         )) {
             assertEquals(
                 BotWorkPlanUi.Unavailable,
-                presentBotWorkPlan(request, owner, BotWorkUi.Current(current.copy(work = changed))),
+                publish(BotWorkUi.Current(current.copy(work = changed))),
             )
         }
     }
@@ -194,8 +255,33 @@ class BotWorkPlanPresenterTest {
         assertNull(rows[1].items)
     }
 
-    private fun ready(observation: BotWorkUi, change: BotWorkAcceptedChange? = null): BotWorkPlanUi.Ready =
-        presentBotWorkPlan(request, owner, observation, change) as BotWorkPlanUi.Ready
+    private fun ready(observation: BotWorkUi): BotWorkPlanUi.Ready = publish(observation) as BotWorkPlanUi.Ready
+
+    private fun publish(observation: BotWorkUi, target: BotWorkPlanRequest = request): BotWorkPlanUi {
+        owner.publish(BotWorkPlanObservation.capture(owner, observation))
+        return presentBotWorkPlan(target, owner)
+    }
+
+    private fun wire(
+        stepCount: Int,
+        reportAdded: String? = null,
+        progressAdded: String? = null,
+        nestedAdded: String? = null,
+        revision: ULong = 4uL,
+        firstId: Int = 1,
+    ): String {
+        val steps = (firstId until firstId + stepCount).joinToString(",") { value ->
+            """{"id":"step-$value","title":"Fixture task $value","state":"todo"}"""
+        }
+        val added = reportAdded?.let { ""","added":$it""" }.orEmpty()
+        val projected = progressAdded?.let { ""","added":$it""" }.orEmpty()
+        val nested = nestedAdded?.let { ""","progress":{"kind":"steps","added":$it}""" }.orEmpty()
+        return """
+            {"agent":"${pair.agent}","run":"${pair.run}","revision":$revision,"progress_revision":0,
+             "work":{"goal":"Review fixture tasks","goal_revision":1,"revision":$revision,"steps":[$steps]$added$nested},
+             "progress":{"kind":"steps","total":$stepCount$projected}}
+        """.trimIndent()
+    }
 
     private fun step(number: Int, state: BotWorkStepState) = BotWorkStep(
         id = number.toString(),

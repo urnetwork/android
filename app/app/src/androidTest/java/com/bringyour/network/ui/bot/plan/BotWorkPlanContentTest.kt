@@ -1,9 +1,11 @@
 package com.bringyour.network.ui.bot.plan
 
+import android.view.KeyEvent
 import androidx.activity.OnBackPressedDispatcher
 import androidx.activity.compose.LocalOnBackPressedDispatcherOwner
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.requiredWidth
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.SideEffect
@@ -12,6 +14,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
@@ -32,16 +35,20 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performKeyInput
 import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.pressKey
+import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import androidx.test.platform.app.InstrumentationRegistry
+import androidx.test.uiautomator.UiDevice
 import com.bringyour.network.ui.bot.BotWorkAcceptedChange
 import com.bringyour.network.ui.bot.BotWorkActivity
 import com.bringyour.network.ui.bot.BotWorkBusy
 import com.bringyour.network.ui.bot.BotWorkChangeCard
 import com.bringyour.network.ui.bot.BotWorkChangeCounts
+import com.bringyour.network.ui.bot.BotWorkEnd
 import com.bringyour.network.ui.bot.BotWorkItemStates
 import com.bringyour.network.ui.bot.BotWorkItems
 import com.bringyour.network.ui.bot.BotWorkKind
@@ -55,6 +62,8 @@ import com.bringyour.network.ui.bot.BotWorkStep
 import com.bringyour.network.ui.bot.BotWorkStepState
 import com.bringyour.network.ui.bot.BotWorkUi
 import com.bringyour.network.ui.bot.projectBotWorkChange
+import com.bringyour.network.ui.components.LocalWindowLayout
+import com.bringyour.network.ui.components.WindowLayout
 import com.bringyour.network.ui.theme.URNetworkTheme
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -79,12 +88,21 @@ class BotWorkPlanContentTest {
             finalStateUnavailable = "Final state unavailable",
             openPlan = "Open this plan",
             visibleProgress = {
-                if (it.progress.kind == BotWorkKind.NoGoal) "${it.progress.open} agents running"
-                else "${it.progress.finished} of ${it.progress.total}"
+                val progress = it.progress
+                val ended = progress.ended
+                when {
+                    progress.kind == BotWorkKind.NoGoal -> "${progress.open} agents running"
+                    ended != null -> "${ended.name} at ${progress.finished} of ${progress.total}"
+                    else -> "${progress.finished} of ${progress.total}"
+                }
             },
             spokenProgress = {
-                if (it.progress.kind == BotWorkKind.NoGoal) "${it.progress.open} agents running"
-                else "${it.progress.finished} of ${it.progress.total} steps finished"
+                if (it.progress.kind == BotWorkKind.NoGoal) {
+                    "${it.progress.open} agents running"
+                } else {
+                    val outcome = it.progress.ended?.let { reason -> "${reason.name}. " }.orEmpty()
+                    "$outcome${it.progress.finished} of ${it.progress.total} steps finished"
+                }
             },
             activity = { it.displayBusy.name },
             needsYou = { "Needs you, $it" },
@@ -98,6 +116,7 @@ class BotWorkPlanContentTest {
         reported = "Reported by the program",
         noGoal = "No goal reported",
         progressUnavailable = "Progress unavailable",
+        lastObserved = { "Last observed. $it" },
         additions = { "$it added" },
         group = { state, count -> "${if (state == BotWorkStepState.Todo) "To do" else state.name}, $count" },
         expanded = "Expanded",
@@ -107,16 +126,19 @@ class BotWorkPlanContentTest {
     @Test
     fun narrowRtlHeaderKeepsTheSameMeasuredHeightAcrossLoadingReadyAndError() {
         compose.mainClock.autoAdvance = false
-        val observation = mutableStateOf<BotWorkUi>(BotWorkUi.Loading)
+        publish(BotWorkUi.Loading)
         val current = BotWorkUi.Current(smallSnapshot())
+        var errorColor = Color.Unspecified
         compose.setContent {
             URNetworkTheme {
+                val themedError = MaterialTheme.colorScheme.error
+                SideEffect { errorColor = themedError }
                 CompositionLocalProvider(
                     LocalDensity provides Density(LocalDensity.current.density, 1.8f),
                     LocalLayoutDirection provides LayoutDirection.Rtl,
                 ) {
                     Box(Modifier.requiredWidth(290.dp)) {
-                        BotWorkPlanContent(request, owner, observation.value, labels, onBack = {})
+                        BotWorkPlanContent(request, owner, labels, onBack = {})
                     }
                 }
             }
@@ -127,7 +149,7 @@ class BotWorkPlanContentTest {
             SemanticsProperties.ProgressBarRangeInfo, ProgressBarRangeInfo.Indeterminate,
         )).assertExists()
         val loadingHeight = headerHeight()
-        compose.runOnIdle { observation.value = current }
+        compose.runOnIdle { publish(current) }
         compose.mainClock.advanceTimeByFrame()
         assertEquals(loadingHeight, headerHeight())
         val title = compose.onNodeWithText(goal)
@@ -139,8 +161,12 @@ class BotWorkPlanContentTest {
         assertTrue(progress.getUnclippedBoundsInRoot().top < provenance.getUnclippedBoundsInRoot().top)
         compose.onNodeWithText("Waiting for fixture review", useUnmergedTree = true).assertExists()
         compose.onNodeWithText("8 of 10000 items finished", useUnmergedTree = true).assertExists()
+        val failedText = mutableListOf<TextLayoutResult>()
+        compose.onNodeWithText("Failed", useUnmergedTree = true)
+            .performSemanticsAction(SemanticsActions.GetTextLayoutResult) { read -> read(failedText) }
+        assertEquals(errorColor, failedText.single().layoutInput.style.color)
 
-        compose.runOnIdle { observation.value = BotWorkUi.Failed }
+        compose.runOnIdle { publish(BotWorkUi.Failed) }
         compose.mainClock.advanceTimeByFrame()
         assertEquals(loadingHeight, headerHeight())
         compose.onNodeWithText(labels.work.unavailable).assertExists()
@@ -149,12 +175,16 @@ class BotWorkPlanContentTest {
 
     @Test
     fun compactGroupKeepsExpansionAndTransfersFocusBetweenItsWideStepAndGroup() {
-        val width = mutableStateOf(360.dp)
-        val observation = BotWorkUi.Current(mediumSnapshot())
+        val windowWidth = mutableStateOf(599f)
+        publish(BotWorkUi.Current(mediumSnapshot()))
         compose.setContent {
             URNetworkTheme {
-                Box(Modifier.requiredWidth(width.value)) {
-                    BotWorkPlanContent(request, owner, observation, labels, onBack = {})
+                CompositionLocalProvider(LocalWindowLayout provides WindowLayout(
+                    widthDp = windowWidth.value, heightDp = 800f, tabletop = false, hinge = null,
+                )) {
+                    Box(Modifier.requiredWidth(560.dp)) {
+                        BotWorkPlanContent(request, owner, labels, onBack = {})
+                    }
                 }
             }
         }
@@ -170,11 +200,11 @@ class BotWorkPlanContentTest {
         firstDone.assertExists()
         compose.onNode(SemanticsMatcher.expectValue(SemanticsProperties.StateDescription, labels.expanded)).assertExists()
 
-        compose.runOnIdle { width.value = 640.dp }
+        compose.runOnIdle { windowWidth.value = 600f }
         group.assertDoesNotExist()
         firstDone.assertIsFocused()
         compose.onNodeWithText("Fixture task 11").assertExists()
-        compose.runOnIdle { width.value = 360.dp }
+        compose.runOnIdle { windowWidth.value = 599f }
         group.assertIsFocused()
         firstDone.assertExists()
         compose.onNodeWithText("Fixture task 11").assertDoesNotExist()
@@ -186,7 +216,7 @@ class BotWorkPlanContentTest {
         val selected = mutableStateOf(owner)
         val backCount = mutableStateOf(0)
         val snapshot = smallSnapshot()
-        val observation = BotWorkUi.Current(snapshot)
+        publish(BotWorkUi.Current(snapshot))
         val reference = checkNotNull(request.reference)
         val change = BotWorkAcceptedChange(reference, reference, setOf("1"), BotWorkChangeCounts(done = 1))
         val card = checkNotNull(projectBotWorkChange(snapshot, change))
@@ -197,7 +227,7 @@ class BotWorkPlanContentTest {
                 SideEffect { dispatcher = ownerDispatcher }
                 val focus = remember { FocusRequester() }
                 if (shown.value) {
-                    BotWorkPlanContent(request, selected.value, observation, labels, onBack = {
+                    BotWorkPlanContent(request, selected.value, labels, onBack = {
                         shown.value = false
                         backCount.value += 1
                     })
@@ -229,26 +259,41 @@ class BotWorkPlanContentTest {
         assertEquals(2, backCount.value)
 
         opener.performClick()
+        compose.onNodeWithContentDescription(labels.back).performSemanticsAction(SemanticsActions.RequestFocus)
+        val keyboard = UiDevice.getInstance(InstrumentationRegistry.getInstrumentation())
+        assertTrue(keyboard.pressKeyCode(KeyEvent.KEYCODE_ESCAPE))
+        opener.assertIsFocused()
+        assertEquals(3, backCount.value)
+
+        opener.performClick()
         compose.runOnIdle { selected.value = BotWorkPlanOwner(pair) }
         compose.onNodeWithText(goal).assertDoesNotExist()
         opener.assertDoesNotExist()
-        assertEquals(3, backCount.value)
+        assertEquals(4, backCount.value)
     }
 
     @Test
     fun finalUnavailableAndAnAbsentProgressFieldKeepTheirOwnMeaning() {
-        val observation = mutableStateOf<BotWorkUi>(BotWorkUi.Current(smallSnapshot().copy(progress = null)))
+        val given = smallSnapshot()
+        publish(BotWorkUi.Current(given.copy(progress = null)))
         compose.setContent {
-            URNetworkTheme { BotWorkPlanContent(request, owner, observation.value, labels, onBack = {}) }
+            URNetworkTheme { BotWorkPlanContent(request, owner, labels, onBack = {}) }
         }
         compose.onNodeWithText(labels.progressUnavailable).assertExists()
         compose.onNodeWithText(labels.noGoal).assertDoesNotExist()
         compose.onNodeWithText(goal).assertExists()
 
-        compose.runOnIdle { observation.value = BotWorkUi.Closed(smallSnapshot(), finalStateAvailable = false) }
+        val lastObserved = given.copy(progress = given.progress?.copy(ended = BotWorkEnd.Stopped))
+        compose.runOnIdle { publish(BotWorkUi.Closed(lastObserved, finalStateAvailable = false)) }
         compose.onNodeWithText(labels.work.finalStateUnavailable).assertExists()
-        compose.onNodeWithText("2 of 3").assertExists()
+        compose.onNode(SemanticsMatcher.expectValue(
+            SemanticsProperties.StateDescription, "Last observed. Stopped. 2 of 3 steps finished",
+        )).assertExists()
         compose.onNodeWithText("Needs you, 1").assertDoesNotExist()
+    }
+
+    private fun publish(observation: BotWorkUi) {
+        owner.publish(BotWorkPlanObservation.capture(owner, observation))
     }
 
     private fun headerHeight(): Dp {
