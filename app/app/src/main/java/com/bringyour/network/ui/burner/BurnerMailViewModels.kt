@@ -1,18 +1,25 @@
 package com.bringyour.network.ui.burner
 
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.bringyour.network.sidecar.SidecarAnswer
 import com.bringyour.network.sidecar.SidecarHost
+import com.bringyour.network.sidecar.SidecarMemberEnrollment
 import com.bringyour.network.sidecar.SidecarSdkAccess
 import com.bringyour.network.sidecar.sidecarSurfaceRuns
 import com.bringyour.network.ui.burner.tools.BurnerMailToolsLaunch
+import com.bringyour.network.ui.burner.tools.BurnerMailToolsTarget
 import com.bringyour.sdk.Sidecar
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.Job
 import kotlinx.coroutines.MainScope
+import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.time.ZoneId
@@ -66,6 +73,12 @@ class BurnerMailListViewModel @Inject constructor(
     private val access: SidecarSdkAccess,
     burnerChanges: BurnerChanges,
 ) : ViewModel() {
+    private data class MailToolsOffer(
+        val target: BurnerMailToolsTarget,
+        val sidecar: Sidecar,
+        val enrollment: SidecarMemberEnrollment,
+    )
+
 
     internal val settings = BurnerMailSettings.default()
 
@@ -101,12 +114,22 @@ class BurnerMailListViewModel @Inject constructor(
 
     // the start the scroll was last put at
     private var scrolledStart = 0
-    private var openingTools: Job? = null
+    private var mailToolsOffer by mutableStateOf<MailToolsOffer?>(null)
     private var toolsLaunch: BurnerMailToolsLaunch? = null
+
+    internal val offersMailTools: Boolean get() = mailToolsOffer != null
 
     init {
         viewModelScope.launch { host.state.collect { model.setHost(it) } }
         viewModelScope.launch { access.sidecar.collect { model.setSidecar(it) } }
+        viewModelScope.launch {
+            combine(
+                snapshotFlow { model.ui.mailTools }, host.state, access.sidecar,
+                access.teamSignInChanges, access.memberEnrollmentChanges,
+            ) { target, _, _, _, _ -> target }.collectLatest { target ->
+                mailToolsOffer = prepareMailTools(target)
+            }
+        }
     }
 
     /** Puts the list at its top for a start it was not put there for yet: another pane's drawing of it is none. */
@@ -125,22 +148,31 @@ class BurnerMailListViewModel @Inject constructor(
 
     fun hide() = model.setVisible(false)
 
-    internal fun openMailTools(open: (String) -> Unit) {
-        if (openingTools?.isActive == true) return
-        val target = model.mailToolsTarget() ?: return
-        val sidecar = access.sidecar.value ?: return
-        val signIn = access.teamSignIn(sidecar)?.takeIf { it.current } ?: return
-        openingTools = viewModelScope.launch {
-            val enrollment = withContext(Dispatchers.IO) { access.memberEnrollment(sidecar) } ?: return@launch
-            if (enrollment.expectedMemberId != target.memberId || !enrollment.current ||
-                !signIn.current || access.sidecar.value !== sidecar ||
-                !sidecarSurfaceRuns(host.state.value) || model.mailToolsTarget() != target
-            ) return@launch
-            toolsLaunch?.retire()
-            val launch = BurnerMailToolsLaunch(target, sidecar, enrollment)
-            toolsLaunch = launch
-            open(launch.id)
+    private suspend fun prepareMailTools(target: BurnerMailToolsTarget?): MailToolsOffer? {
+        mailToolsOffer = null
+        if (target == null || !sidecarSurfaceRuns(host.state.value)) return null
+        val sidecar = access.sidecar.value ?: return null
+        val signIn = access.teamSignIn(sidecar)?.takeIf { it.current } ?: return null
+        val enrollment = withContext(Dispatchers.IO) { access.memberEnrollment(sidecar) } ?: return null
+        return MailToolsOffer(target, sidecar, enrollment).takeIf {
+            signIn.current && it.current() && enrollment.expectedMemberId == target.memberId
         }
+    }
+
+    private fun MailToolsOffer.current(): Boolean = access.sidecar.value === sidecar &&
+        sidecarSurfaceRuns(host.state.value) && enrollment.current && model.mailToolsTarget() == target
+
+    internal fun openMailTools(open: (String?) -> Unit) {
+        val offer = mailToolsOffer?.takeIf { it.current() }
+        if (offer == null) {
+            mailToolsOffer = null
+            open(null)
+            return
+        }
+        toolsLaunch?.retire()
+        val launch = BurnerMailToolsLaunch(offer.target, offer.sidecar, offer.enrollment)
+        toolsLaunch = launch
+        open(launch.id)
     }
 
     internal fun mailToolsLaunch(id: String): BurnerMailToolsLaunch? =

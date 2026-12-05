@@ -50,6 +50,7 @@ import com.bringyour.network.ui.theme.TopBarTitleTextStyle
 internal fun BurnerMailToolsScreen(
     viewModel: BurnerMailToolsViewModel,
     launch: BurnerMailToolsLaunch?,
+    fromGroup: Boolean,
     onBack: () -> Unit,
     openCalendars: () -> Unit,
 ) {
@@ -65,7 +66,7 @@ internal fun BurnerMailToolsScreen(
         check.status == BurnerMailToolsStatus.Available && review?.allows(check) != true -> BurnerMailToolsStatus.Unavailable
         else -> check.status
     }
-    val unavailable = if (launch?.target?.place?.groupScoped == true) {
+    val unavailable = if (fromGroup) {
         R.string.burner_group_unavailable
     } else {
         R.string.burner_unavailable
@@ -80,7 +81,11 @@ internal fun BurnerMailToolsScreen(
 @Composable
 internal fun BurnerMailToolsUnavailableCalendars(onBack: () -> Unit) {
     BurnerMailToolsFrame(title = R.string.calendar_links_title, onBack = onBack) {
-        Text(stringResource(id = R.string.burner_unavailable), style = MaterialTheme.typography.bodyLarge)
+        Text(
+            stringResource(id = R.string.calendar_links_failed),
+            modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
+            style = MaterialTheme.typography.bodyLarge,
+        )
     }
 }
 
@@ -110,11 +115,12 @@ private fun BurnerMailToolsAction(
                 Text(stringResource(id = R.string.calendar_links_title))
             }
             if (status == BurnerMailToolsStatus.Checking) {
-                val loading = stringResource(id = R.string.loading)
+                val loading = stringResource(id = R.string.burner_mail_tools_checking_access)
                 Box(
                     Modifier.matchParentSize().clip(ButtonDefaults.shape).background(MainBorderBase).skeletonShimmer()
                         .semantics {
                             contentDescription = loading
+                            liveRegion = LiveRegionMode.Polite
                             progressBarRangeInfo = ProgressBarRangeInfo.Indeterminate
                         },
                 )

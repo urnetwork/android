@@ -8,6 +8,7 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.navigation.NavBackStackEntry
 import androidx.navigation.NavController
 import androidx.navigation.NavDestination.Companion.hasRoute
+import androidx.navigation.NavDestination.Companion.hierarchy
 import androidx.navigation.NavGraphBuilder
 import androidx.navigation.compose.composable
 import androidx.navigation.toRoute
@@ -83,10 +84,13 @@ internal fun NavGraphBuilder.burnerScreens(
     burnerGroupScreen<BurnerRoute.Group>(navController) { GroupPlace.Detail(it.address) }
     burnerGroupScreen<BurnerRoute.GroupPeople>(navController) { GroupPlace.AddPeople(it.address) }
     burnerScreen<BurnerRoute.MailTools> { entry ->
-        val launch = mailToolsLaunch(navController, entry.toRoute<BurnerRoute.MailTools>())
+        val route = entry.toRoute<BurnerRoute.MailTools>()
+        val launch = mailToolsLaunch(navController, route)
+        val inbox = mailToolsOrigin(navController, route)?.burnerPlace() as? BurnerMailPlace.Inbox
         BurnerMailToolsScreen(
             viewModel = hiltViewModel<BurnerMailToolsViewModel>(),
             launch = launch,
+            fromGroup = inbox?.groupScoped == true,
             onBack = {
                 if (navController.currentBackStackEntry === entry) {
                     navController.popBackStack<BurnerRoute.MailTools>(inclusive = true)
@@ -196,18 +200,23 @@ private fun BurnerMailListPlace(navController: NavController, entry: NavBackStac
 
 @Composable
 private fun mailToolsLaunch(navController: NavController, route: BurnerRoute.MailTools): BurnerMailToolsLaunch? {
-    val origin = remember(route) {
-        navController.currentBackStack.value.firstOrNull { it.id == route.inboxEntry }
-    } ?: return null
+    val identifier = route.launch ?: return null
+    val origin = mailToolsOrigin(navController, route) ?: return null
     val inbox = origin.burnerPlace() as? BurnerMailPlace.Inbox ?: return null
     val viewModel = rememberEntryViewModel<BurnerMailListViewModel>(origin)
-    return viewModel.mailToolsLaunch(route.launch)?.takeIf { it.target.place == inbox }
+    return viewModel.mailToolsLaunch(identifier)?.takeIf { it.target.place == inbox }
 }
+
+private fun mailToolsOrigin(navController: NavController, route: BurnerRoute.MailTools): NavBackStackEntry? =
+    navController.currentBackStack.value.firstOrNull { it.id == route.inboxEntry }
 
 /** Keep the current detail so Back returns to the same pane and list. */
 internal fun NavController.openMailTools(entry: NavBackStackEntry, viewModel: BurnerMailListViewModel) {
     val top = currentBackStackEntry ?: return
-    if (entry.burnerPlace() !is BurnerMailPlace.Inbox) return
+    if (entry.burnerPlace() !is BurnerMailPlace.Inbox ||
+        top.destination.hierarchy.none { it.hasRoute<Route.BurnerContainer>() } ||
+        currentBackStack.value.lastOrNull { it.burnerPlace() != null } !== entry
+    ) return
     viewModel.openMailTools { launch ->
         if (currentBackStackEntry === top && entry in currentBackStack.value) {
             navigate(BurnerRoute.MailTools(entry.id, launch)) { launchSingleTop = true }

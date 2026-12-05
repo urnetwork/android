@@ -114,7 +114,7 @@ internal fun BurnerMailListScreen(
         actions = viewModel.actions,
         onBack = onBack,
         open = open,
-        onMailTools = onMailTools,
+        onMailTools = onMailTools.takeIf { viewModel.offersMailTools },
     )
 }
 
@@ -163,7 +163,7 @@ internal fun BurnerMailListContent(
                         if (ui.place != BurnerMailPlace.AllInboxes) {
                             BurnerMailMenu(
                                 openTrash = { actions.setFolder(BurnerFolder.TRASH) },
-                                openMailTools = onMailTools.takeIf { ui.mailTools && ui.place is BurnerMailPlace.Inbox },
+                                openMailTools = onMailTools.takeIf { ui.mailTools != null && ui.place is BurnerMailPlace.Inbox },
                             )
                         }
                         // Category sending waits for the SDK's category reply path (AN-71).

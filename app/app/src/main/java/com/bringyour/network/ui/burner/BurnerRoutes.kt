@@ -63,7 +63,7 @@ sealed interface BurnerRoute {
 
     // B18. Only a live inbox entry can resolve the in-memory launch.
     @Serializable
-    data class MailTools(val inboxEntry: String, val launch: String) : BurnerRoute
+    data class MailTools(val inboxEntry: String, val launch: String?) : BurnerRoute
 
     @Serializable
     data object MailToolsCalendars : BurnerRoute

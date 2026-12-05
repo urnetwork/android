@@ -22,7 +22,7 @@ internal data class BurnerMailUi(
     val chip: String = "",
     val body: BurnerMailBody = BurnerMailBody.Loading,
     val banner: BurnerBanner? = null,
-    val mailTools: Boolean = false,
+    val mailTools: BurnerMailToolsTarget? = null,
 )
 
 /**
@@ -521,7 +521,7 @@ internal class BurnerMailListScreenModel<S : Any>(
             chip = chip,
             body = body,
             banner = burnerMailBanner(facts, body),
-            mailTools = body is BurnerMailBody.Mail && mailToolsTarget() != null,
+            mailTools = if (body is BurnerMailBody.Mail) mailToolsTarget() else null,
         )
     }
 }
