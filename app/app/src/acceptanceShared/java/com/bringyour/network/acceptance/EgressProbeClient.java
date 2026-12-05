@@ -330,6 +330,23 @@ final class EgressProbeClient {
     private EgressProbeClient() {
     }
 
+    /**
+     * The public endpoints' host names, in order. The device checks resolve
+     * one from the app's own uid and reach its address from the probe's uid,
+     * so a blocked public path is tested by address, not by name alone.
+     */
+    static String[] endpointHosts() {
+        String[] hosts = new String[ENDPOINTS.length];
+        for (int i = 0; i < ENDPOINTS.length; i++) {
+            try {
+                hosts[i] = new URL(ENDPOINTS[i]).getHost();
+            } catch (java.net.MalformedURLException error) {
+                throw new IllegalStateException("invalid egress endpoint", error);
+            }
+        }
+        return hosts;
+    }
+
     static long defaultMaximumDurationMillis() {
         return (long) QUERY_TIMEOUT_MILLIS + WORKER_SHUTDOWN_TIMEOUT_MILLIS;
     }

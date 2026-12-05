@@ -126,6 +126,46 @@ GOMAXPROCS=2 bash test-main-p2p.test.sh
 GOMAXPROCS=2 bash test-main-observation.test.sh
 GOMAXPROCS=2 bash test-main-reporting.test.sh
 GOMAXPROCS=2 bash test-main.test.sh
+GOMAXPROCS=2 bash test-main-device-checks.test.sh
+node --test test-main-lan-peer.test.mjs
+```
+
+### Device checks
+
+The owner's Monday phone checks and the VPN start change's phone steps run as
+acceptance cases (`DeviceChecksAcceptanceTest`), once per device, on its first
+planned cell (the owned AVD's GitHub cell and the Saga's Solana cell), after
+that cell's other cases, from a fresh install of the cell's APK pair. Each case
+is its own instrumentation (`-e deviceCheck <case>`) with the data-plane
+account signed in through the UI:
+
+- `rapid-reconnect`: Connect, then Disconnect and Connect at once three times
+  within 20 s; it ends Connected with one VPN network and one tun interface,
+  pages load through the tunnel, and after a Disconnect nothing is left.
+- `airplane-mode`: connected, airplane mode on for 10 s and off
+  (`cmd connectivity airplane-mode` from the shell identity): the request holds,
+  Connected again within 30 s, pages load, no app-not-responding record.
+- `local-routes`: connected, the lan peer answers outside the tunnel while a
+  public site goes through it.
+- `shared-address-space`: connected, the tunnel's routes leave 100.64.0.0/10
+  alone, and a destination there answers when the host has an address in it.
+- `vpn-consent`: consent withdrawn as on a fresh install (`ACTIVATE_VPN` to
+  default): the request appears and OK connects; Cancel leaves the app
+  disconnected with Connect available and no request again.
+- `always-on`, `always-on-lockdown`: Always-on on in Settings (lockdown off,
+  then on) and the app connects; signed out, the guard holds (the lan peer
+  answers, a public site does not); signed in, it connects; Always-on off, the
+  connection stays and Disconnect works.
+
+The lan peer is `test-main-lan-peer.mjs`, a nonce banner served by this host:
+the AVD reaches it at 10.0.2.2, a phone on a subnet it shares with the host. A
+step a device or the harness cannot do (an API level, an OEM Settings, no lan
+peer or 100.64.0.0/10 destination for it) is a SKIP with its reason in
+`device-flavor-results.tsv`, never a pass. The checks alone:
+
+```bash
+./test-main.sh --profile=device-checks --headless
+./test-main.sh --profile=device-checks --flavor=github --headless   # AVD only
 ```
 
 ### Window size tests

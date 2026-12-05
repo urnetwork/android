@@ -20,6 +20,9 @@
 #   ./test-main.sh --profile=smoke         github only; no peer-to-peer phase
 #   ./test-main.sh --profile=flavor --flavor=play
 #                                          selected flavor(s); no peer-to-peer phase
+#   ./test-main.sh --profile=device-checks the device checks only, on the owned AVD
+#                                          (github) and the authorized Saga
+#                                          (solana_dapp); --flavor narrows it
 #   ./test-main.sh --repeat=5              five full passes per target
 #   ./test-main.sh --flavor=github         one target (repeatable/comma-separated)
 #   ./test-main.sh --smoke                 install and launch every compatible cell only
@@ -47,6 +50,13 @@
 # The reserved performance phones are always excluded from acceptance. Their adb
 # serials are read from android.performance_device_serials in tests.yml, beside
 # the unlock code; a run without them stops before any device is touched.
+#
+# The device checks (DeviceChecksAcceptanceTest: rapid reconnect, airplane
+# mode, local routes, the shared address space, first-run VPN consent and
+# Always-on with lockdown off and on) run once per device, on its first
+# planned cell, after that cell's other cases; a step the device or harness
+# cannot do is a SKIP with its reason. The harness host serves their lan peer
+# (test-main-lan-peer.mjs).
 set -euo pipefail
 umask 077
 
@@ -73,6 +83,13 @@ main_test_scope="com.bringyour.network.acceptance.EgressProbeRequestTest,com.bri
 # the main scope, a payment-construction regression would be reported as five
 # unrelated auth failures.
 usdc_test_scope="com.bringyour.network.acceptance.SolanaPayQuoteAcceptanceTest"
+# One instrumentation per device check (-e deviceCheck <case>), so one case's
+# crash or timeout cannot hide another's verdict.
+device_check_scope="com.bringyour.network.acceptance.DeviceChecksAcceptanceTest"
+run_device_checks=0
+lan_peer_pid=""
+lan_peer_port=""
+lan_peer_nonce=""
 diagnostic_device=""
 diagnostic_owned_avd=0
 diagnostic_device_origin=attached-physical
@@ -152,7 +169,12 @@ case "$profile" in
     targets="github"
     run_peer_to_peer=0
     ;;
-  *) echo "unknown profile: $profile (expected full, smoke, or flavor)" >&2; exit 2 ;;
+  device-checks)
+    # one cell per device: github on the owned AVD, solana_dapp on the Saga
+    targets="github solana_dapp"
+    run_peer_to_peer=0
+    ;;
+  *) echo "unknown profile: $profile (expected full, smoke, flavor, or device-checks)" >&2; exit 2 ;;
 esac
 if [ "$execution_mode" = diagnostic ]; then
   [ "$profile" = full ] || {
@@ -176,6 +198,16 @@ if [ "$execution_mode" = diagnostic ]; then
   fi
 fi
 acceptance_timeout_seconds=$((900 + repeat_count * 900))
+# each device check: sign-in, its steps and the restore, per repetition
+device_check_timeout_seconds=$((300 + repeat_count * 1200))
+if [ "$execution_mode" = canonical ] && [ "$smoke_only" -ne 1 ] && \
+   { [ "$profile" = full ] || [ "$profile" = device-checks ]; }; then
+  run_device_checks=1
+fi
+if [ "$profile" = device-checks ] && [ "$run_device_checks" -ne 1 ]; then
+  echo "--profile=device-checks runs only as a canonical, non-smoke run" >&2
+  exit 2
+fi
 
 if [ -n "$selected_targets" ]; then
   targets="$(printf '%s\n' "$selected_targets" | tr ',' ' ')"
@@ -290,6 +322,7 @@ tabletop_managed_device=pixelFoldApi36
 tabletop_test_scope="com.bringyour.network.ui.connect.ConnectTabletopTest"
 # shellcheck disable=SC2086
 tabletop_target="$(android_acceptance_tabletop_target "$execution_mode" "$smoke_only" $targets)"
+[ "$profile" != device-checks ] || tabletop_target=""
 tools_dir="${UR_ACCEPT_ANDROID_TOOLS:-$root/build/all/android/.acceptance-tools}"
 case "$tools_dir" in
   /*) ;;
@@ -353,6 +386,8 @@ device_plan="$artifacts/device-flavor-plan.tsv"
 device_skips="$artifacts/device-flavor-skips.tsv"
 device_results="$artifacts/device-flavor-results.tsv"
 smoke_results="$artifacts/device-flavor-smoke-results.tsv"
+device_check_plan="$artifacts/device-check-plan.tsv"
+lan_peer_script="$here/test-main-lan-peer.mjs"
 if [ "$execution_mode" = diagnostic ]; then
   device_results="$artifacts/diagnostic-peer-to-peer-results.tsv"
 fi
@@ -411,8 +446,14 @@ cleanup() {
   local package_label staging_owned=1
   local peer_cleanup_grace=0 fallback_cleanup_grace=0
   local session_role session_out session_status
+  local matrix_case case_status case_detail aggregate
   local_device_count=0
   local_pair_count=0
+  if [ -n "${lan_peer_pid:-}" ]; then
+    kill -TERM "$lan_peer_pid" 2>/dev/null || true
+    wait "$lan_peer_pid" 2>/dev/null || true
+    lan_peer_pid=""
+  fi
   for session_role in provider client; do
     if [ "$session_role" = provider ]; then
       session_pid="$provider_session_pid"; session_out="$provider_session_out"
@@ -478,7 +519,8 @@ cleanup() {
       fi
       if android_acceptance_adb_device_ready "$adb" "$serial"; then
         if [ "$smoke_only" -ne 1 ]; then
-          if android_acceptance_manages_account_fixture "$execution_mode" "$smoke_only" && \
+          if [ "${profile:-full}" != device-checks ] && \
+             android_acceptance_manages_account_fixture "$execution_mode" "$smoke_only" && \
              [ ! -f "$fixture" ]; then
             pull_fixture || true
           fi
@@ -501,6 +543,17 @@ cleanup() {
            ! android_acceptance_restore_animations "$adb" "$serial" "$state_file"; then
           echo "[android acceptance] could not restore Android animation scales on $serial" >&2
           exit_status=1
+        fi
+        if [ -f "$run_dir/devices/$device_id/device-checks-state" ]; then
+          if ! android_acceptance_restore_device_check_airplane_mode \
+              "$adb" "$serial" "$run_dir/devices/$device_id/device-checks-state"; then
+            echo "[android acceptance] airplane mode stays on on $serial after the device checks; turn it off" >&2
+            exit_status=1
+          fi
+          if ! android_acceptance_verify_always_on_released "$adb" "$serial" com.bringyour.network; then
+            echo "[android acceptance] Always-on VPN still names com.bringyour.network on $serial; turn it off in Settings > Network > VPN" >&2
+            exit_status=1
+          fi
         fi
         if ! android_acceptance_restore_network \
             "$adb" "$serial" "$run_dir/devices/$device_id/network-state"; then
@@ -583,6 +636,9 @@ cleanup() {
         echo "[android acceptance] device/flavor smoke result matrix is incomplete or failed" >&2
         exit_status=1
       fi
+    elif [ "${profile:-full}" = device-checks ]; then
+      # this profile runs nothing but the device checks
+      :
     elif [ "$run_peer_to_peer" -eq 0 ]; then
       if ! android_acceptance_verify_device_flavor_results \
           "$device_plan" "$device_results" \
@@ -592,6 +648,11 @@ cleanup() {
       fi
     elif ! android_acceptance_verify_device_flavor_results "$device_plan" "$device_results"; then
       echo "[android acceptance] device/flavor result matrix is incomplete or failed" >&2
+      exit_status=1
+    fi
+    if [ "${run_device_checks:-0}" -eq 1 ] && \
+       ! android_acceptance_verify_device_check_results "$device_check_plan" "$device_results"; then
+      echo "[android acceptance] device-check results are incomplete or failed; see $device_results" >&2
       exit_status=1
     fi
   fi
@@ -610,6 +671,20 @@ cleanup() {
     for matrix_case in email phone instant password data-plane peer-to-peer usdc-quote; do
       printf 'android\t%s\t%s\t%s\n' "$matrix_case" "$matrix_status" "$matrix_detail" >>"$result_matrix"
     done
+    if [ "${run_device_checks:-0}" -eq 1 ]; then
+      # per case over its device cells; a capability skip stays visible as SKIP
+      for matrix_case in $(android_acceptance_device_check_cases); do
+        case_status="$matrix_status"
+        case_detail="$matrix_detail"
+        if [ "$exit_status" -eq 0 ] && \
+           aggregate="$(android_acceptance_device_check_aggregate "$device_results" "$matrix_case")"; then
+          case_status="${aggregate%%$'\t'*}"
+          case_detail="${aggregate#*$'\t'}"
+        fi
+        case_detail="$(printf '%s' "$case_detail" | tr '\t\r\n' '   ')"
+        printf 'android\t%s\t%s\t%s\n' "$matrix_case" "$case_status" "$case_detail" >>"$result_matrix"
+      done
+    fi
     chmod 600 "$result_matrix"
   fi
   echo
@@ -2150,10 +2225,18 @@ record_smoke_result() {
 record_full_cases() {
   local device_id="$1" target_serial="$2" target="$3" status="$4" detail="$5"
 
-  record_device_cases "$device_id" "$target_serial" "$target" "$status" "$detail" \
-    email phone instant password data-plane usdc-quote
-  if [ "$run_peer_to_peer" -eq 1 ]; then
-    record_device_cases "$device_id" "$target_serial" "$target" "$status" "$detail" peer-to-peer
+  if [ "${profile:-full}" != device-checks ]; then
+    record_device_cases "$device_id" "$target_serial" "$target" "$status" "$detail" \
+      email phone instant password data-plane usdc-quote
+    if [ "$run_peer_to_peer" -eq 1 ]; then
+      record_device_cases "$device_id" "$target_serial" "$target" "$status" "$detail" peer-to-peer
+    fi
+  fi
+  if [ "${run_device_checks:-0}" -eq 1 ] && \
+     android_acceptance_is_device_check_cell "$device_check_plan" "$device_id" "$target_serial" "$target"; then
+    # shellcheck disable=SC2046
+    record_device_cases "$device_id" "$target_serial" "$target" "$status" "$detail" \
+      $(android_acceptance_device_check_cases)
   fi
 }
 
@@ -2219,8 +2302,192 @@ record_acceptance_cleanup_failure() {
     "$reason" "$preceding_status" >"$out/cleanup-failure.json"
 }
 
+# Starts the device checks' lan peer on the harness host: one listener on every
+# address at an ephemeral port, answering each connection with this run's
+# nonce, until cleanup stops it. A peer that cannot start leaves the cases to
+# skip their lan steps with that reason, never to pass them.
+start_lan_peer() {
+  local ready="$run_dir/lan-peer.ready" attempt
+
+  lan_peer_nonce="$(node -e 'process.stdout.write(require("node:crypto").randomBytes(16).toString("hex"))')" || \
+    return 1
+  node "$lan_peer_script" serve "$ready" "$artifacts/lan-peer.log" "$lan_peer_nonce" \
+    >"$artifacts/lan-peer.stdout" 2>&1 &
+  lan_peer_pid=$!
+  for attempt in $(seq 1 50); do
+    if [ -s "$ready" ]; then
+      lan_peer_port="$(tr -d '\r\n' <"$ready")"
+      case "$lan_peer_port" in ''|*[!0-9]*) lan_peer_port=""; return 1 ;; esac
+      return 0
+    fi
+    kill -0 "$lan_peer_pid" 2>/dev/null || return 1
+    sleep 0.2
+  done
+  return 1
+}
+
+# The lan peer, the 100.64.0.0/10 destination and the adb transport for one
+# device, as instrumentation arguments in device_check_args. An emulator
+# reaches the harness host at 10.0.2.2, and through its own NAT any address
+# of the host; a phone reaches the host only on a subnet they share.
+device_check_peer_args() {
+  local target_serial="$1" device_cidrs host_address shared_address
+
+  device_check_args=(-e adbTransport "$(android_acceptance_adb_transport "$target_serial")")
+  if [ -z "$lan_peer_port" ] || [ -z "$lan_peer_nonce" ]; then
+    device_check_args+=(-e lanPeerReason no-lan-peer -e sharedAddressReason no-lan-peer)
+    return 0
+  fi
+  device_check_args+=(-e lanPeerNonce "$lan_peer_nonce")
+  case "$target_serial" in
+    emulator-*)
+      device_check_args+=(-e lanPeer "10.0.2.2:$lan_peer_port")
+      shared_address="$(node "$lan_peer_script" shared-address 2>/dev/null || true)"
+      if [ -n "$shared_address" ]; then
+        device_check_args+=(-e sharedAddressPeer "$shared_address:$lan_peer_port")
+      else
+        device_check_args+=(-e sharedAddressReason no-host-shared-address)
+      fi
+      ;;
+    *)
+      device_cidrs="$(timeout 15 "$adb" -s "$target_serial" shell ip -4 -o addr show \
+        </dev/null 2>/dev/null | android_acceptance_device_ipv4_cidrs || true)"
+      if [ -z "$device_cidrs" ]; then
+        device_check_args+=(-e lanPeerReason no-device-address)
+      else
+        # shellcheck disable=SC2086
+        host_address="$(node "$lan_peer_script" host-address $device_cidrs 2>/dev/null || true)"
+        if [ -n "$host_address" ]; then
+          device_check_args+=(-e lanPeer "$host_address:$lan_peer_port")
+        else
+          device_check_args+=(-e lanPeerReason no-shared-subnet)
+        fi
+      fi
+      device_check_args+=(-e sharedAddressReason physical-device)
+      ;;
+  esac
+}
+
+# The device checks on one cell (android_acceptance_write_device_check_plan):
+# a fresh install of the cell's APK pair (the first-run consent case needs one,
+# and no check depends on what the cell's earlier cases left), then one
+# instrumentation per case, each verdict a result row, the network clients
+# their sign-ins were allocated released, and airplane mode restored. The
+# caller removes the packages, which also clears an Always-on VPN a case could
+# not turn off. Returns 1 when a case failed or its cleanup did.
+run_android_device_checks() {
+  local out="$1" device_id="$2" target_serial="$3" target="$4"
+  local build_id="$5" input_fingerprint="$6" diagnostic_device_id="$7"
+  local case_name case_out outcome status detail result_status instrumentation_status
+  local install_mode failure_detail="" checks_status=0
+  local state_file="$run_dir/devices/$device_id/device-checks-state"
+  local -a device_check_args=()
+
+  mkdir -p "$out" || return 1
+  echo
+  echo "[android acceptance] ════════ device checks: $target on $target_serial ════════"
+  if ! authorize_selected_device "$target_serial"; then
+    failure_detail="the device is no longer authorized"
+  elif ! android_acceptance_record_device_check_state "$adb" "$target_serial" "$state_file"; then
+    failure_detail="the device's airplane mode could not be read before the device checks"
+  elif ! uninstall_acceptance_packages "$target_serial" "$out/preinstall-cleanup"; then
+    failure_detail="the packages could not be removed for a fresh install"
+  elif ! install_mode="$(android_acceptance_cell_install_mode "$smoke_only")" || \
+       ! android_acceptance_install_cell_apks \
+         "$install_mode" "$android_acceptance_timeout_executable" \
+         "$adb" "$target_serial" "$target_apk" "$test_apk" \
+         "$out/install-app.log" "$out/install-test.log"; then
+    failure_detail="the fresh install failed; see install-app.log and install-test.log"
+  elif ! install_private_file_on "$target_serial" "$credentials" credentials; then
+    failure_detail="the acceptance credentials could not be installed"
+  fi
+  if [ -n "$failure_detail" ]; then
+    write_target_diagnostic "$out" "$failure_detail"
+    # shellcheck disable=SC2046
+    record_device_cases "$device_id" "$target_serial" "$target" FAIL "$failure_detail" \
+      $(android_acceptance_device_check_cases)
+    return 1
+  fi
+  timeout 30 "$adb" -s "$target_serial" shell pm grant com.bringyour.network \
+    android.permission.POST_NOTIFICATIONS >/dev/null 2>&1 || true
+  device_check_peer_args "$target_serial"
+  for case_name in $(android_acceptance_device_check_cases); do
+    case_out="$out/$case_name"
+    mkdir -p "$case_out"
+    # the consent the runner grants every case; vpn-consent withdraws it itself
+    timeout 30 "$adb" -s "$target_serial" shell appops set com.bringyour.network \
+      ACTIVATE_VPN allow >/dev/null 2>&1 || true
+    timeout 30 "$adb" -s "$target_serial" shell run-as com.bringyour.network \
+      rm -f "files/acceptance/device-checks/$case_name.result" >/dev/null 2>&1 || true
+    timeout 30 "$adb" -s "$target_serial" logcat -c >/dev/null 2>&1 || true
+    set +e
+    run_after_selected_device_interactive \
+      "$target_serial" "$diagnostic_device_id" device-checks \
+      "$case_out/instrumentation-interactive.txt" "$case_out/instrumentation-preflight.txt" \
+      timeout "$device_check_timeout_seconds" \
+      "$adb" -s "$target_serial" shell am instrument -w -r \
+        -e class "$device_check_scope" \
+        -e deviceCheck "$case_name" \
+        -e acceptanceBuildId "$build_id" \
+        -e repeat "$repeat_count" \
+        ${device_check_args[@]+"${device_check_args[@]}"} \
+        com.bringyour.network.test/androidx.test.runner.AndroidJUnitRunner \
+        2>&1 | tee "$case_out/instrumentation.log"
+    instrumentation_status=${PIPESTATUS[0]}
+    set -e
+    if ! timeout 30 "$adb" -s "$target_serial" exec-out run-as com.bringyour.network \
+        cat "files/acceptance/device-checks/$case_name.result" >"$case_out/result.tsv" 2>/dev/null; then
+      rm -f "$case_out/result.tsv"
+    fi
+    timeout 30 "$adb" -s "$target_serial" logcat -d >"$case_out/logcat.txt" 2>&1 || true
+    if ! outcome="$(android_acceptance_device_check_outcome \
+        "$case_out/result.tsv" "$case_name" "$case_out/instrumentation.log" "$instrumentation_status")"; then
+      outcome="FAIL"$'\t'"the runner could not judge the case (instrumentation exit $instrumentation_status)"
+    fi
+    status="${outcome%%$'\t'*}"
+    detail="${outcome#*$'\t'}"
+    case "$status" in
+      PASS) result_status=passed ;;
+      SKIP) result_status=skipped ;;
+      *) result_status=failed; status=FAIL; checks_status=1 ;;
+    esac
+    record_device_cases "$device_id" "$target_serial" "$target" "$status" "$detail" "$case_name"
+    record_acceptance_result \
+      "$case_out" "$target" "device-check-$case_name" "$result_status" "$instrumentation_status" \
+      "adb -s $target_serial shell am instrument -w -r -e class $device_check_scope -e deviceCheck $case_name -e acceptanceBuildId <build> ... com.bringyour.network.test/androidx.test.runner.AndroidJUnitRunner" \
+      "$build_id" "$input_fingerprint" "$case_out/instrumentation.log" "$device_check_scope" || checks_status=1
+    echo "[android acceptance] device check $case_name on $target_serial: $status: $detail"
+  done
+  timeout 30 "$adb" -s "$target_serial" exec-out run-as com.bringyour.network \
+    tar -C files/acceptance/device-checks -cf - screenshots 2>/dev/null | \
+    tar -xf - -C "$out" 2>/dev/null || true
+  if pull_android_acceptance_active_clients "$adb" "$target_serial" "$run_dir" "$out/clients" && \
+     release_active_clients "$out/clients"; then
+    timeout 30 "$adb" -s "$target_serial" shell run-as com.bringyour.network \
+      rm -f files/acceptance/active-client-ids >/dev/null 2>&1 || true
+  else
+    echo "could not release every network client the device checks signed in with on $target_serial" >&2
+    client_cleanup_failed=1
+    checks_status=1
+  fi
+  if ! android_acceptance_restore_device_check_airplane_mode "$adb" "$target_serial" "$state_file"; then
+    echo "airplane mode stays on on $target_serial after the device checks" >&2
+    checks_status=1
+  fi
+  return "$checks_status"
+}
+
 overall=0
 unsafe_stop=0
+if [ "$run_device_checks" -eq 1 ]; then
+  android_acceptance_write_device_check_plan "$device_plan" "$device_check_plan" || \
+    die "could not create the Android device-check plan"
+  chmod 600 "$device_check_plan"
+  if ! start_lan_peer; then
+    echo "[android acceptance] the device checks' lan peer could not start; their lan steps will skip with that reason" >&2
+    lan_peer_port=""
+  fi
+fi
 for target in $build_targets; do
   target="$(safe_target_name "$target")"
   build_out="$artifacts/build/$target"
@@ -2471,6 +2738,29 @@ for target in $build_targets; do
     fi
     timeout 30 "$adb" -s "$serial" logcat -c || test_status=1
 
+    if [ "$profile" = device-checks ]; then
+      # nothing but the device checks; they install afresh themselves
+      if [ "$test_status" -eq 0 ]; then
+        run_android_device_checks "$out/device-checks" "$device_id" "$serial" "$target" \
+          "$build_id" "$input_fingerprint" "$diagnostic_device_id" || overall=1
+      else
+        # shellcheck disable=SC2046
+        record_device_cases "$device_id" "$serial" "$target" FAIL \
+          "the installed app is not this run's build" $(android_acceptance_device_check_cases)
+        overall=1
+      fi
+      if ! uninstall_acceptance_packages "$serial" "$out/post-device-checks-cleanup"; then
+        echo "could not clean acceptance packages from $serial" >&2
+        overall=1
+      fi
+      if [ "$client_cleanup_failed" -eq 1 ]; then
+        echo "[android acceptance] stopping: the device checks' network clients could not be released" >&2
+        unsafe_stop=1
+        break
+      fi
+      continue
+    fi
+
     if [ "$smoke_only" -eq 1 ]; then
       if [ "$test_status" -eq 0 ] && \
          ! run_after_selected_device_interactive \
@@ -2603,6 +2893,19 @@ for target in $build_targets; do
         "$build_id" "$input_fingerprint" "$out/peer-to-peer/runner-error.log" \
         com.bringyour.network.acceptance.PhysicalLowbarSessionTest || overall=1
     fi
+    if [ "$run_device_checks" -eq 1 ] && \
+       android_acceptance_is_device_check_cell "$device_check_plan" "$device_id" "$serial" "$target"; then
+      if [ "$fixture_missing" -eq 0 ] && [ "$client_cleanup_failed" -eq 0 ]; then
+        run_android_device_checks "$out/device-checks" "$device_id" "$serial" "$target" \
+          "$build_id" "$input_fingerprint" "$diagnostic_device_id" || overall=1
+      else
+        # shellcheck disable=SC2046
+        record_device_cases "$device_id" "$serial" "$target" FAIL \
+          "not run: the cell could not keep its fixture or release its network clients" \
+          $(android_acceptance_device_check_cases)
+        overall=1
+      fi
+    fi
     if ! uninstall_acceptance_packages "$serial" "$out/post-acceptance-cleanup"; then
       record_acceptance_cleanup_failure "$out" "$test_status" || overall=1
       echo "could not clean acceptance packages from $serial" >&2
@@ -2667,7 +2970,8 @@ if [ -n "$peer_serial" ] && ! stop_peer_emulator; then
   overall=1
 fi
 
-if android_acceptance_manages_account_fixture "$execution_mode" "$smoke_only" && \
+if [ "$profile" != device-checks ] && \
+   android_acceptance_manages_account_fixture "$execution_mode" "$smoke_only" && \
    [ "$overall" -eq 0 ] && [ -f "$fixture" ] && [ "$keep_fixture" -ne 1 ]; then
   if timeout 90 node "$root/build/all/acceptance/fixture.mjs" delete "$fixture"; then
     rm -f "$fixture"
