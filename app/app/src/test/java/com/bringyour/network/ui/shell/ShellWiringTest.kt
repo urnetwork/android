@@ -97,7 +97,6 @@ class ShellWiringTest {
             "ComputeBalance" to "COMPUTE_BALANCE",
             "Team" to "TEAM",
             "Bridge" to "BRIDGE",
-            "ConnectedApps" to "CONNECTED_APPS",
             "Storage" to "STORAGE",
         )) {
             val destination = between(accountGraph, "composable<Route.$route>(", "}\n")
@@ -106,6 +105,11 @@ class ShellWiringTest {
                 .contains("SidecarAreaScreen(area = SidecarArea.$area, onBack = { navController.popBackStack() })"))
             assertTrue(route, destination.isNotEmpty())
         }
+        val connectedApps = between(accountGraph, "composable<Route.ConnectedApps>(", "composable<Route.Storage>(")
+        val openConnectedApps = between(connectedApps, "if (sidecarShell) {", "} else {")
+        assertTrue(openConnectedApps.contains("ConnectedAppsScreen("))
+        assertTrue(openConnectedApps.contains("onBack = { navController.popBackStack() }"))
+        assertTrue(connectedApps.contains("LaunchedEffect(navController) { navController.popBackStack() }"))
         // Rate URnetwork: today's survey under Settings (Q-UI-16)
         val rate = between(accountGraph, "composable<Route.RateUrnetwork>(", "composable<Route.AccountLeaderboard>(")
         assertTrue(rate.contains("RateUrnetworkScreen("))

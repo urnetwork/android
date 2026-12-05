@@ -132,6 +132,7 @@ import com.bringyour.network.ui.account.SessionsScreen
 import com.bringyour.network.ui.account.ManageDevicesScreen
 import com.bringyour.network.ui.account.ApiKeysScreen
 import com.bringyour.network.ui.account.ShareExtendersScreen
+import com.bringyour.network.ui.account.connected.ConnectedAppsScreen
 import com.bringyour.network.ui.components.ProSunglassesFlight
 import com.bringyour.network.ui.components.proFlightPixelation
 import com.bringyour.network.ui.components.rememberProFlightClock
@@ -2102,7 +2103,14 @@ fun MainNavContent(
                     popEnterTransition = NavigationAnimations.popEnterTransition(),
                     popExitTransition = NavigationAnimations.popExitTransition()
                 ) {
-                    SidecarAreaScreen(area = SidecarArea.CONNECTED_APPS, onBack = { navController.popBackStack() })
+                    if (sidecarShell) {
+                        ConnectedAppsScreen(
+                            viewModel = hiltViewModel(),
+                            onBack = { navController.popBackStack() },
+                        )
+                    } else {
+                        LaunchedEffect(navController) { navController.popBackStack() }
+                    }
                 }
                 composable<Route.Storage>(
                     enterTransition = NavigationAnimations.enterTransition(),
