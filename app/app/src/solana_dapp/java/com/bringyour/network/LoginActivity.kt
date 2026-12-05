@@ -259,8 +259,18 @@ class LoginActivity : AppCompatActivity() {
     }
 
     fun navigateToMain() {
-        startActivity(Intent(this, MainActivity::class.java))
-        finish()
+        ActivityStart.handOff(this, Intent(this, MainActivity::class.java), ::mainScreenRefused)
+    }
+
+    /**
+     * The system's refusal of a start of the main screen, logged: the
+     * starts below run once the startup has restored the device or a
+     * sign-in has ended, by when the user may have left (ActivityStart).
+     * This screen still finishes, and the next launch, which begins here,
+     * shows the main screen.
+     */
+    private fun mainScreenRefused(error: RuntimeException) {
+        Log.w(TAG, "[login]the system refused the main screen's start: $error")
     }
 
 
@@ -439,8 +449,7 @@ class LoginActivity : AppCompatActivity() {
             Log.i(TAG, "wallet connect: error: code=$errorCode message=$errorMessage")
             intent.putExtra(SnWalletConnectExtras.ERROR, errorMessage ?: getString(R.string.login_error))
         }
-        startActivity(intent)
-        finish()
+        ActivityStart.handOff(this@LoginActivity, intent, ::mainScreenRefused)
     }
 
     // handles the return from Sign in with Apple (LoginUtils.kt: Apple's web
@@ -782,9 +791,7 @@ class LoginActivity : AppCompatActivity() {
 
         intent.putExtra("UPGRADE_SUBSCRIPTION_SUCCESS", true)
 
-        startActivity(intent)
-
-        finish()
+        ActivityStart.handOff(this@LoginActivity, intent, ::mainScreenRefused)
     }
 
     private fun setLinksAndStartMain(
@@ -802,9 +809,7 @@ class LoginActivity : AppCompatActivity() {
             intent.putExtra("DEFAULT_LOCATION", defaultLocation)
         }
 
-        startActivity(intent)
-
-        finish()
+        ActivityStart.handOff(this@LoginActivity, intent, ::mainScreenRefused)
     }
 
     /**
@@ -874,7 +879,7 @@ class LoginActivity : AppCompatActivity() {
             defaultLocation = null
         }
 
-        startActivity(intent)
+        ActivityStart.start(this@LoginActivity, intent, ::mainScreenRefused)
 
         if (Build.VERSION.SDK_INT >= 34) {
             overrideActivityTransition(OVERRIDE_TRANSITION_CLOSE, 0, 0)

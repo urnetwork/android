@@ -209,13 +209,19 @@ object BittensorAddSignInReturns {
 /**
  * Brings the main activity back over the browser tab after a return for the
  * add sheet was handed over. The existing main activity is kept (single top),
- * so the sheet that started the attempt is still there to take it.
+ * so the sheet that started the attempt is still there to take it. The link's
+ * screen hands over once the startup has restored the device, by when the
+ * user may have left: a start the system refuses is logged, not thrown, and
+ * the link's screen finishes either way (ActivityStart).
  */
 private fun returnToAddSheet(activity: android.app.Activity, mainActivity: Class<*>) {
     val intent = android.content.Intent(activity, mainActivity)
     intent.addFlags(android.content.Intent.FLAG_ACTIVITY_CLEAR_TOP or android.content.Intent.FLAG_ACTIVITY_SINGLE_TOP)
-    activity.startActivity(intent)
-    activity.finish()
+    com.bringyour.network.ActivityStart.handOff(
+        activity,
+        intent,
+        com.bringyour.network.ActivityStart.logRefusal("the add sheet's return"),
+    )
 }
 
 /**
