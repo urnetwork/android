@@ -3,116 +3,212 @@ package com.bringyour.network.ui.settings
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import androidx.lifecycle.DefaultLifecycleObserver
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleOwner
+import androidx.lifecycle.ProcessLifecycleOwner
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.bringyour.hotspot.HotspotProxy
+import com.bringyour.network.DeviceManager
 import com.bringyour.network.HotspotProxyManager
+import com.bringyour.network.VisibleDeviceControllerOwner
+import com.bringyour.sdk.DeviceLocal
 import com.bringyour.sdk.HotspotProxyStatus
+import com.bringyour.sdk.ProxyViewController
+import com.bringyour.sdk.Sdk
 import com.bringyour.sdk.Sub
 import dagger.hilt.android.lifecycle.HiltViewModel
-import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.withContext
 import javax.inject.Inject
 
 /**
- * Account > Settings > Hotspot proxy: the current device's hotspot proxy
- * (HotspotProxyManager). The sdk owns the choice, the credentials and where
- * the proxy listens; this shows its status and passes the user's actions on,
- * off the main thread, since they bind and close listeners.
+ * Account > Settings > Hotspot proxy: the current device's hotspot proxy and
+ * the devices using it, through the sdk's ProxyViewController (sdk
+ * PROXY-DEVICES.md). The controller decides everything; this copies its
+ * getters into the screen's values (HotspotProxyPresentation.kt) on each
+ * change and passes the owner's actions on, which return at once.
+ *
+ * The controller is open on DeviceManager's device while this view model
+ * lives and the app is in the foreground, and started, so the device pushes
+ * the usage about once a second, only while the screen shows
+ * (VisibleDeviceControllerOwner). A replaced device closes the former
+ * device's controller. Main thread only.
  */
 @HiltViewModel
 class HotspotProxyViewModel @Inject constructor(
-    private val hotspotProxyManager: HotspotProxyManager,
-) : ViewModel() {
+    deviceManager: DeviceManager,
+    hotspotProxyManager: HotspotProxyManager,
+) : ViewModel(), DefaultLifecycleObserver {
 
     var status by mutableStateOf(HotspotProxyUi())
         private set
 
-    private var subscribedProxy: HotspotProxy? = null
-    private var statusSub: Sub? = null
+    var devices by mutableStateOf(HotspotProxyDevicesUi())
+        private set
+
+    var sheet by mutableStateOf<HotspotProxyDeviceSheet>(HotspotProxyDeviceSheet.Closed)
+        private set
+
+    private var proxyVc: ProxyViewController? = null
+    private val subs = mutableListOf<Sub>()
+    private var removeDeviceChangeListener: (() -> Unit)? = null
+    private val processLifecycle = ProcessLifecycleOwner.get().lifecycle
+    private val controllerOwner =
+        VisibleDeviceControllerOwner<DeviceLocal, ProxyViewController>(
+            open = { openProxy(it) },
+            close = { device, vc -> closeProxy(device, vc) },
+            start = { it.start() },
+            stop = { it.stop() },
+        )
 
     init {
-        viewModelScope.launch {
-            hotspotProxyManager.proxy.collect { proxy -> subscribe(proxy) }
+        processLifecycle.addObserver(this)
+        // the screen's controller: open for as long as the screen's view model
+        controllerOwner.setEnabled(true)
+        controllerOwner.setForeground(
+            processLifecycle.currentState.isAtLeast(Lifecycle.State.STARTED)
+        )
+        removeDeviceChangeListener = deviceManager.addDeviceChangeListener { device ->
+            viewModelScope.launch {
+                controllerOwner.setDevice(device)
+            }
         }
         // the screen opens after the hotspot may have changed
         hotspotProxyManager.refresh()
     }
 
-    private fun subscribe(proxy: HotspotProxy?) {
-        statusSub?.close()
-        statusSub = null
-        subscribedProxy = proxy
-        if (proxy == null) {
-            status = HotspotProxyUi()
-            return
-        }
-        statusSub = proxy.addStatusChangeListener {
-            viewModelScope.launch { load(proxy) }
-        }
-        viewModelScope.launch { load(proxy) }
+    override fun onStart(owner: LifecycleOwner) {
+        controllerOwner.setForeground(true)
     }
 
-    private suspend fun load(proxy: HotspotProxy) {
-        val next = withContext(Dispatchers.IO) { hotspotProxyUi(proxy.status) }
-        if (subscribedProxy === proxy) {
-            status = next
-        }
+    override fun onStop(owner: LifecycleOwner) {
+        controllerOwner.setForeground(false)
+    }
+
+    /** Whether the screen shows: the device pushes the usage only then. */
+    fun setVisible(visible: Boolean) {
+        controllerOwner.setVisible(visible)
     }
 
     fun setEnabled(enabled: Boolean) {
-        val proxy = subscribedProxy ?: return
-        viewModelScope.launch(Dispatchers.IO) { proxy.setEnabled(enabled) }
+        proxyVc?.setEnabled(enabled)
     }
 
     /** New credentials, which disconnect the devices signed in with the old ones. */
     fun regenerateCredentials() {
-        val proxy = subscribedProxy ?: return
-        viewModelScope.launch(Dispatchers.IO) { proxy.regenerateCredentials() }
+        proxyVc?.regenerateCredentials()
+    }
+
+    fun openDevice(device: HotspotProxyDeviceUi) {
+        sheet = HotspotProxyDeviceSheetFlow.opened(
+            device,
+            HotspotProxyPresentation.deviceActionsEnabled(status),
+        )
+    }
+
+    fun dismissDevice() {
+        sheet = HotspotProxyDeviceSheetFlow.dismissed()
+    }
+
+    /** Disconnect on the device's sheet: asks first. */
+    fun disconnectTapped() {
+        sheet = HotspotProxyDeviceSheetFlow.disconnectTapped(sheet)
+    }
+
+    fun disconnectCanceled() {
+        sheet = HotspotProxyDeviceSheetFlow.disconnectCanceled(sheet)
+    }
+
+    /** The confirmation's Disconnect: the device's connections close and its address is blocked until Allow. */
+    fun disconnectConfirmed() {
+        apply(HotspotProxyDeviceSheetFlow.disconnectConfirmed(sheet))
+    }
+
+    fun renameDevice(label: String) {
+        apply(HotspotProxyDeviceSheetFlow.renamed(sheet, label))
+    }
+
+    fun allowDevice(deviceId: String) {
+        if (!HotspotProxyPresentation.deviceActionsEnabled(status)) {
+            return
+        }
+        proxyVc?.allowDevice(deviceId)
+    }
+
+    /** Shown at once; the controller's next change confirms it. */
+    fun setNotifyOnJoin(notifyOnJoin: Boolean) {
+        val vc = proxyVc ?: return
+        devices = devices.copy(notifyOnJoin = notifyOnJoin)
+        vc.setNotifyOnJoin(notifyOnJoin)
+    }
+
+    private fun apply(step: HotspotProxyDeviceSheetStep) {
+        sheet = step.sheet
+        val vc = proxyVc ?: return
+        when (val action = step.action) {
+            HotspotProxyDeviceAction.None -> {}
+            is HotspotProxyDeviceAction.Disconnect -> vc.disconnectDevice(action.deviceId)
+            is HotspotProxyDeviceAction.SetLabel -> vc.setDeviceLabel(action.deviceId, action.label)
+        }
+    }
+
+    /** Opens the device's controller and follows its changes. */
+    private fun openProxy(device: DeviceLocal): ProxyViewController {
+        val vc = device.openProxyViewController()
+        proxyVc = vc
+        // on an sdk thread, for every change of what the getters answer
+        vc.addProxyDevicesListener {
+            viewModelScope.launch {
+                update()
+            }
+        }?.let { subs.add(it) }
+        update()
+        return vc
+    }
+
+    /** Stops following [vc], stops and closes it, and clears what it showed. */
+    private fun closeProxy(device: DeviceLocal, vc: ProxyViewController) {
+        subs.forEach { it.close() }
+        subs.clear()
+        vc.stop()
+        device.closeProxyViewController(vc)
+        if (proxyVc === vc) {
+            proxyVc = null
+            status = HotspotProxyUi()
+            devices = HotspotProxyDevicesUi()
+            sheet = HotspotProxyDeviceSheet.Closed
+        }
+    }
+
+    /** Reads the open controller's copy into the screen's values. */
+    private fun update() {
+        val vc = proxyVc ?: return
+        status = vc.status?.let { hotspotProxyUi(it) } ?: HotspotProxyUi()
+        devices = hotspotProxyDevicesUi(vc)
+        sheet = HotspotProxyDeviceSheetFlow.devicesChanged(
+            sheet,
+            devices.connected,
+            HotspotProxyPresentation.deviceActionsEnabled(status),
+        )
     }
 
     override fun onCleared() {
-        statusSub?.close()
-        statusSub = null
+        removeDeviceChangeListener?.invoke()
+        removeDeviceChangeListener = null
+        processLifecycle.removeObserver(this)
+        controllerOwner.close()
         super.onCleared()
     }
 }
 
-/** What the screen shows of the proxy's status. available is false without a device. */
-data class HotspotProxyUi(
-    val available: Boolean = false,
-    val enabled: Boolean = false,
-    val listening: Boolean = false,
-    val errorId: String = "",
-    val username: String = "",
-    val password: String = "",
-    val endpoints: List<HotspotProxyEndpointUi> = emptyList(),
-) {
-    /**
-     * The details another device needs, as proxy urls with the credentials:
-     * the same text in every language, since tools read them.
-     */
-    val connectionDetails: String
-        get() = endpoints.flatMap { listOf(it.httpProxyUrl, it.socksProxyUrl) }.joinToString("\n")
-}
-
-data class HotspotProxyEndpointUi(
-    val interfaceName: String,
-    val host: String,
-    val httpPort: Long,
-    val socksPort: Long,
-    val httpProxyUrl: String,
-    val socksProxyUrl: String,
-)
-
 private fun hotspotProxyUi(status: HotspotProxyStatus): HotspotProxyUi {
     val endpoints = status.endpoints
     return HotspotProxyUi(
-        available = true,
+        available = status.available,
         enabled = status.enabled,
         listening = status.listening,
         errorId = status.errorId,
+        notRunning = status.errorId == Sdk.HotspotProxyErrorNotRunning,
         username = status.username,
         password = status.password,
         endpoints = (0 until (endpoints?.len() ?: 0L)).map { i ->
@@ -126,5 +222,40 @@ private fun hotspotProxyUi(status: HotspotProxyStatus): HotspotProxyUi {
                 socksProxyUrl = endpoint.socksProxyUrl,
             )
         },
+    )
+}
+
+private fun hotspotProxyDevicesUi(vc: ProxyViewController): HotspotProxyDevicesUi {
+    val connected = vc.devices
+    val blocked = vc.blockedDevices
+    return HotspotProxyDevicesUi(
+        connected = (0 until (connected?.len() ?: 0L)).mapNotNull { i ->
+            val device = connected.get(i) ?: return@mapNotNull null
+            HotspotProxyDeviceUi(
+                deviceId = device.deviceId,
+                displayName = device.displayName,
+                label = device.label,
+                hostName = device.hostName,
+                address = device.address,
+                firstSeenTimeMillis = device.firstSeenTime,
+                bytesUp = device.bytesUp,
+                bytesDown = device.bytesDown,
+                rateUp = device.rateUp,
+                rateDown = device.rateDown,
+            )
+        },
+        blocked = (0 until (blocked?.len() ?: 0L)).mapNotNull { i ->
+            val device = blocked.get(i) ?: return@mapNotNull null
+            HotspotProxyBlockedDeviceUi(
+                deviceId = device.deviceId,
+                displayName = device.displayName,
+                address = device.address,
+            )
+        },
+        deviceCount = vc.deviceCount,
+        maxDeviceCount = vc.maxDeviceCount,
+        totalBytesUp = vc.totalBytesUp,
+        totalBytesDown = vc.totalBytesDown,
+        notifyOnJoin = vc.notifyOnJoin,
     )
 }

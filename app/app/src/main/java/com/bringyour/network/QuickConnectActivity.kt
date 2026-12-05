@@ -52,6 +52,8 @@ class QuickConnectActivity : Activity() {
         const val ROUTE_EARNINGS_KEY = "earnings_key"
         /** The trial reminder, tapped: Settings, where the plan row shows the trial (TrialReminderNotice). */
         const val ROUTE_SUBSCRIPTION = "subscription"
+        /** A device's join notification, tapped: Settings > Hotspot proxy (HotspotProxyJoinNotification). */
+        const val ROUTE_HOTSPOT_PROXY = "hotspot_proxy"
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {

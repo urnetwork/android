@@ -473,6 +473,14 @@ private fun MainNavHostContent(
             navController.navigate(Route.Settings)
             return@LaunchedEffect
         }
+        if (route == com.bringyour.network.QuickConnectActivity.ROUTE_HOTSPOT_PROXY) {
+            // a device's join notification, tapped: the Hotspot proxy screen,
+            // over Settings
+            selectTopLevelRoute(TopLevelScaffoldRoutes.ACCOUNT_CONTAINER)
+            navController.navigate(Route.Settings)
+            navController.navigate(Route.HotspotProxy)
+            return@LaunchedEffect
+        }
         // the campaign email links land on Account screens: the widgets page, the
         // Get Pro screen (which shows the welcome offer while it is active), or
         // the feedback screen with the email's rating or reason pre-filled
