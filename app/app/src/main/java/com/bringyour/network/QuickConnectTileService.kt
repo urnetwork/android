@@ -234,20 +234,29 @@ class QuickConnectTileService : TileService() {
         tile.updateTile()
     }
 
+    /**
+     * Hands the user to the app from a tap's result, which comes after the
+     * wait for the startup and a connect's wait for its balance. Before API
+     * 34 the tile starts the app itself, a start the system may refuse
+     * (ActivityStart): the refusal is logged, and the tap's request has been
+     * applied. From API 34 the system starts the pending intent.
+     */
     private fun openApp() {
         val launch = QuickConnect.launchAppIntent(this) ?: return
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
-            // startActivityAndCollapse(Intent) throws on API 34+; the PendingIntent overload is required
-            val pending = PendingIntent.getActivity(
-                this,
-                0,
-                launch,
-                PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
-            )
-            startActivityAndCollapse(pending)
-        } else {
-            @Suppress("DEPRECATION")
-            startActivityAndCollapse(launch)
+        ActivityStart.start(launch, ActivityStart.logRefusal("the app's start from the tile")) { intent ->
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
+                // startActivityAndCollapse(Intent) throws on API 34+; the PendingIntent overload is required
+                val pending = PendingIntent.getActivity(
+                    this,
+                    0,
+                    intent,
+                    PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
+                )
+                startActivityAndCollapse(pending)
+            } else {
+                @Suppress("DEPRECATION")
+                startActivityAndCollapse(intent)
+            }
         }
     }
 }

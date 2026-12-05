@@ -1,7 +1,6 @@
 package com.bringyour.network
 
 import android.app.Activity
-import android.content.ActivityNotFoundException
 import android.content.Context
 import android.content.Intent
 
@@ -35,20 +34,11 @@ internal object SignInScreen {
      * true when it took the start. A refusal goes to [refused], not up the
      * caller's stack: the sign-out has happened by then, and the sign-in
      * screen comes with the next main screen shown, or the next launch. Any
-     * other exception is a mistake of the app's own and is not caught.
+     * other exception is a mistake of the app's own and is not caught. The
+     * app's one guard of its own starts (ActivityStart).
      */
-    fun start(context: Context, intent: Intent, refused: (RuntimeException) -> Unit): Boolean {
-        return try {
-            context.startActivity(intent)
-            true
-        } catch (e: ActivityNotFoundException) {
-            refused(e)
-            false
-        } catch (e: SecurityException) {
-            refused(e)
-            false
-        }
-    }
+    fun start(context: Context, intent: Intent, refused: (RuntimeException) -> Unit): Boolean =
+        ActivityStart.start(context, intent, refused)
 
     /**
      * For the main screen [activity], where it is created (once the

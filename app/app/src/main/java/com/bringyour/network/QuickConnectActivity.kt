@@ -79,15 +79,15 @@ class QuickConnectActivity : Activity() {
             ReengageReminderNotification.opened(intent)?.let { opened ->
                 app.reengage.reminderOpened(opened.day, opened.highlight)
             }
-            QuickConnect.launchAppIntent(this)?.let { startActivity(it) }
-            finish()
+            openApp()
             return
         }
         val onResult: (QuickConnect.Result) -> Unit = { result ->
             if (result != QuickConnect.Result.APPLIED) {
-                QuickConnect.launchAppIntent(this)?.let { startActivity(it) }
+                openApp()
+            } else {
+                finish()
             }
-            finish()
         }
         val keyguard = getSystemService(KeyguardManager::class.java)
         if (action == ACTION_UNLOCK_TOGGLE && keyguard?.isKeyguardLocked == true) {
@@ -121,5 +121,20 @@ class QuickConnectActivity : Activity() {
             ACTION_DISCONNECT -> QuickConnect.setConnected(app, connect = false, source = "shortcut", onResult = onResult)
             else -> QuickConnect.toggle(app, source = "shortcut", onResult = onResult)
         }
+    }
+
+    /**
+     * Hands the user to the app and finishes. It runs after the wait for the
+     * startup, and a connect's after the wait for its balance, by when the
+     * user may have left, and the system may refuse the start
+     * (ActivityStart): the refusal is logged, the request has been applied,
+     * and the trampoline finishes either way.
+     */
+    private fun openApp() {
+        ActivityStart.handOff(
+            this,
+            QuickConnect.launchAppIntent(this),
+            ActivityStart.logRefusal("the app's start from the quick connect trampoline"),
+        )
     }
 }
