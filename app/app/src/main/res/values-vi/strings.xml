@@ -822,6 +822,8 @@
     <string name="hotspot_proxy_new_password">Mật khẩu mới</string>
     <string name="hotspot_proxy_new_password_note">Mật khẩu mới sẽ ngắt kết nối các thiết bị dùng mật khẩu cũ.</string>
     <string name="hotspot_proxy_no_devices">Không có thiết bị nào được kết nối</string>
+    <string name="hotspot_proxy_notification_settings">Cài đặt thông báo</string>
+    <string name="hotspot_proxy_notifications_blocked">Thông báo của URnetwork đang tắt, nên bạn sẽ không thấy khi có thiết bị kết nối.</string>
     <string name="hotspot_proxy_notify_on_join">Thông báo khi có thiết bị kết nối</string>
     <string name="hotspot_proxy_notify_on_join_help">Nhận thông báo khi có thiết bị bắt đầu dùng proxy của bạn.</string>
     <string name="hotspot_proxy_rename_device">Đổi tên</string>

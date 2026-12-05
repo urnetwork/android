@@ -822,6 +822,8 @@
     <string name="hotspot_proxy_new_password">新密码</string>
     <string name="hotspot_proxy_new_password_note">新密码会断开使用旧密码的设备。</string>
     <string name="hotspot_proxy_no_devices">没有已连接的设备</string>
+    <string name="hotspot_proxy_notification_settings">通知设置</string>
+    <string name="hotspot_proxy_notifications_blocked">URnetwork 的通知已关闭，因此有设备加入时你不会看到。</string>
     <string name="hotspot_proxy_notify_on_join">有设备加入时通知我</string>
     <string name="hotspot_proxy_notify_on_join_help">有设备开始使用你的代理时收到通知。</string>
     <string name="hotspot_proxy_rename_device">重命名</string>

@@ -100,6 +100,23 @@ sealed interface HotspotProxyConnectedTime {
     data class HoursMinutes(val hours: Long, val minutes: Long) : HotspotProxyConnectedTime
 }
 
+/** What keeps the join notification from showing: nothing, the app's notifications, or its own channel. */
+enum class HotspotProxyNotificationsBlock {
+    None,
+    // off for the app, or on Android 13 and later not permitted
+    App,
+    // the app's are on and the user turned the hotspot proxy's channel off
+    Channel,
+}
+
+/** The system screen Notification settings opens. */
+enum class HotspotProxyNotificationSettingsScreen {
+    // the app's notification settings
+    App,
+    // the hotspot proxy channel's own settings
+    Channel,
+}
+
 internal object HotspotProxyPresentation {
 
     private const val SECOND_MILLIS = 1_000L
@@ -114,6 +131,26 @@ internal object HotspotProxyPresentation {
 
     /** The notify switch needs a device whose process has a proxy; a remote queues it while away. */
     fun notifySwitchEnabled(status: HotspotProxyUi): Boolean = status.available
+
+    /** The app's notifications come first: with them off, the channel's setting shows nothing. */
+    fun notificationsBlock(appNotificationsEnabled: Boolean, channelBlocked: Boolean): HotspotProxyNotificationsBlock =
+        when {
+            !appNotificationsEnabled -> HotspotProxyNotificationsBlock.App
+            channelBlocked -> HotspotProxyNotificationsBlock.Channel
+            else -> HotspotProxyNotificationsBlock.None
+        }
+
+    /** The muted line and Notification settings show while the switch is on and the notification cannot show. */
+    fun notificationsBlockedShown(notifyOnJoin: Boolean, block: HotspotProxyNotificationsBlock): Boolean =
+        notifyOnJoin && block != HotspotProxyNotificationsBlock.None
+
+    /** The channel's settings when only the channel is blocked, else the app's. */
+    fun notificationSettingsScreen(block: HotspotProxyNotificationsBlock): HotspotProxyNotificationSettingsScreen =
+        if (block == HotspotProxyNotificationsBlock.Channel) {
+            HotspotProxyNotificationSettingsScreen.Channel
+        } else {
+            HotspotProxyNotificationSettingsScreen.App
+        }
 
     fun blockedShown(devices: HotspotProxyDevicesUi): Boolean = devices.blocked.isNotEmpty()
 

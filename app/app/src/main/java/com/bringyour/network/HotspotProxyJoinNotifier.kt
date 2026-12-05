@@ -6,6 +6,9 @@ data class HotspotProxyDeviceEventUi(
     val joined: Boolean,
     // the notify setting at the moment of the join
     val notify: Boolean,
+    // a device that was joined when the proxy last stopped or made new
+    // credentials, joining again soon after: no notification
+    val rejoin: Boolean,
     val deviceId: String,
     val displayName: String,
 )
@@ -23,7 +26,8 @@ data class HotspotProxyJoinNotice(
  * One subscription to the current device's events: a new device closes the
  * old one's before it subscribes, and an event that a closed subscription
  * still delivers is dropped, so each join posts once. A join posts only with
- * the notify setting on; a leave never does.
+ * the notify setting on; a rejoin (after New password or a restart of the
+ * proxy) and a leave never do.
  *
  * Generic over the device so the JVM tests run it without the native sdk.
  * Safe for concurrent use: the device changes on DeviceManager's thread and
@@ -38,7 +42,7 @@ internal class HotspotProxyJoinNotifier<D : Any>(
     companion object {
         /** The notice for an event, null for one that posts nothing. */
         fun noticeFor(event: HotspotProxyDeviceEventUi): HotspotProxyJoinNotice? {
-            if (!event.joined || !event.notify || event.deviceId.isEmpty()) {
+            if (!event.joined || event.rejoin || !event.notify || event.deviceId.isEmpty()) {
                 return null
             }
             return HotspotProxyJoinNotice(

@@ -822,6 +822,8 @@
     <string name="hotspot_proxy_new_password">नया पासवर्ड</string>
     <string name="hotspot_proxy_new_password_note">नया पासवर्ड पुराने पासवर्ड वाले डिवाइस को डिस्कनेक्ट कर देता है।</string>
     <string name="hotspot_proxy_no_devices">कोई डिवाइस कनेक्ट नहीं है</string>
+    <string name="hotspot_proxy_notification_settings">सूचना सेटिंग</string>
+    <string name="hotspot_proxy_notifications_blocked">URnetwork की सूचनाएं बंद हैं, इसलिए कोई डिवाइस जुड़ने पर आपको पता नहीं चलेगा।</string>
     <string name="hotspot_proxy_notify_on_join">डिवाइस जुड़ने पर सूचना दें</string>
     <string name="hotspot_proxy_notify_on_join_help">जब कोई डिवाइस आपकी प्रॉक्सी का उपयोग शुरू करे, तो सूचना पाएं।</string>
     <string name="hotspot_proxy_rename_device">नाम बदलें</string>

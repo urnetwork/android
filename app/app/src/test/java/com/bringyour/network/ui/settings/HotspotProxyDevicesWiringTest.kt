@@ -197,7 +197,7 @@ class HotspotProxyDevicesWiringTest {
         assertTrue(screen.contains("setNotifyOnJoin = viewModel::setNotifyOnJoin"))
     }
 
-    /** The interface's fourteen strings, each shown by the app. */
+    /** The interface's fourteen strings and the blocked line's two, each shown by the app. */
     @Test
     fun everyDeviceStringIsShown() {
         val shown = normalized(SCREEN) + normalized(NOTIFICATION)
@@ -207,6 +207,7 @@ class HotspotProxyDevicesWiringTest {
             "hotspot_proxy_disconnect_confirm", "hotspot_proxy_allow", "hotspot_proxy_blocked_note",
             "hotspot_proxy_rename_device", "hotspot_proxy_notify_on_join", "hotspot_proxy_notify_on_join_help",
             "hotspot_proxy_device_joined_title", "hotspot_proxy_device_joined_body",
+            "hotspot_proxy_notifications_blocked", "hotspot_proxy_notification_settings",
         )) {
             assertTrue("R.string.$key is not shown", shown.contains("R.string.$key,") || shown.contains("R.string.$key)"))
         }
@@ -229,9 +230,11 @@ class HotspotProxyDevicesWiringTest {
         assertTrue(body(notifications, "fun start(").contains(
             "deviceManager.addDeviceChangeListener { device -> notifier.setDevice(device) }"
         ))
+        // the notifier reads the join, the setting and the rejoin from the sdk's event
         val event = body(notifications, "internal fun hotspotProxyDeviceEventUi(")
         assertTrue(event.contains("joined = event.eventType == Sdk.HotspotProxyDeviceEventJoined"))
         assertTrue(event.contains("notify = event.notify"))
+        assertTrue(event.contains("rejoin = event.rejoin"))
 
         val notification = normalized(NOTIFICATION)
         assertInOrder("post", body(notification, "fun post("),
@@ -239,17 +242,115 @@ class HotspotProxyDevicesWiringTest {
             "R.string.hotspot_proxy_device_joined_body, notice.name",
             "R.string.hotspot_proxy_device_joined_title",
             "manager.notify(notice.deviceId, NOTIFICATION_ID, notification)")
-        assertTrue(notification.contains(".putExtra(QuickConnectActivity.EXTRA_ROUTE, QuickConnectActivity.ROUTE_HOTSPOT_PROXY)"))
 
         // the screen posts none: one process, one notification per join
         val screen = normalized(SCREEN) + normalized(VIEW_MODEL)
-        assertFalse(screen.contains("HotspotProxyJoinNotification"))
+        assertFalse(screen.contains("HotspotProxyJoinNotification.post("))
+        assertFalse(screen.contains(".notify("))
         assertFalse(screen.contains("addHotspotProxyDeviceEventListener"))
         assertFalse(screen.contains("addProxyDeviceEventListener"))
+    }
 
-        // its tap opens the screen
-        assertInOrder("the notification's route", normalized(NAV_HOST),
-            "if (route == com.bringyour.network.QuickConnectActivity.ROUTE_HOTSPOT_PROXY) {",
-            "navController.navigate(Route.Settings)", "navController.navigate(Route.HotspotProxy)")
+    /**
+     * The notification's tap reaches the screen whether the app runs or not:
+     * the trampoline waits for a cold process's startup, leaves the route in
+     * MainApplication's StateFlow, which keeps it until MainNavHost takes it,
+     * and hands off to the launch intent, which starts the app or brings its
+     * running task to the front; MainNavHost, composed then or already, opens
+     * Settings > Hotspot proxy from the account root, so a tab restored with
+     * them on it, or a second tap, keeps one of each.
+     */
+    @Test
+    fun theNotificationsTapOpensTheScreenColdOrRunning() {
+        val notification = normalized(NOTIFICATION)
+        assertTrue(notification.contains(
+            "PendingIntent.getActivity( appContext, CONTENT_REQUEST_CODE, " +
+                "Intent(appContext, QuickConnectActivity::class.java) .setAction(QuickConnectActivity.ACTION_OPEN) " +
+                ".putExtra(QuickConnectActivity.EXTRA_ROUTE, QuickConnectActivity.ROUTE_HOTSPOT_PROXY),"
+        ))
+        assertTrue(normalized("src/main/AndroidManifest.xml").contains("android:name=\".QuickConnectActivity\""))
+
+        val trampoline = normalized("$SRC/QuickConnectActivity.kt")
+        assertTrue(trampoline.contains("const val ROUTE_HOTSPOT_PROXY = \"hotspot_proxy\""))
+        assertTrue(body(trampoline, "override fun onCreate(")
+            .contains("app.whenApplicationStateReady(null) { if (!isDestroyed) { handleRequest(app) } }"))
+        assertInOrder("handleRequest", body(trampoline, "private fun handleRequest("),
+            "if (action == ACTION_OPEN) { app.widgetRoute.value = intent?.getStringExtra(EXTRA_ROUTE) ?: ROUTE_CONNECT",
+            "openApp() return }")
+        assertTrue(body(trampoline, "private fun openApp(")
+            .contains("ActivityStart.handOff( this, QuickConnect.launchAppIntent(this),"))
+        assertTrue(normalized("$SRC/QuickConnect.kt").contains(
+            "fun launchAppIntent(context: Context): Intent? = " +
+                "context.packageManager.getLaunchIntentForPackage(context.packageName)?.apply { " +
+                "addFlags(Intent.FLAG_ACTIVITY_NEW_TASK) }"
+        ))
+        assertTrue(normalized(MAIN_APPLICATION)
+            .contains("val widgetRoute = kotlinx.coroutines.flow.MutableStateFlow<String?>(null)"))
+
+        val navHost = normalized(NAV_HOST)
+        assertInOrder("MainNavHost", navHost,
+            "val widgetRoute by (widgetApp?.widgetRoute ?: kotlinx.coroutines.flow.MutableStateFlow<String?>(null)).collectAsState()",
+            "LaunchedEffect(widgetRoute) { val route = widgetRoute ?: return@LaunchedEffect widgetApp?.widgetRoute?.value = null",
+            "if (route == com.bringyour.network.QuickConnectActivity.ROUTE_HOTSPOT_PROXY) { " +
+                "selectTopLevelRoute(TopLevelScaffoldRoutes.ACCOUNT_CONTAINER) " +
+                "navController.popBackStack(Route.Account, inclusive = false) " +
+                "navController.navigate(Route.Settings) " +
+                "navController.navigate(Route.HotspotProxy) " +
+                "return@LaunchedEffect }")
+        assertEquals(1, count(navHost, "QuickConnectActivity.ROUTE_HOTSPOT_PROXY"))
+        assertTrue(body(navHost, "composable<Route.HotspotProxy>(")
+            .contains("HotspotProxyScreen(navController = navController)"))
+    }
+
+    /**
+     * While the switch is on and the notification cannot show, a muted line and
+     * Notification settings, which opens the channel's settings when only the
+     * channel is blocked and else the app's, with App info where a device has
+     * neither. What blocks it is asked again on resume, after the permission's
+     * answer and as the switch changes, off the main thread, and the poster
+     * reads the same rule.
+     */
+    @Test
+    fun theBlockedLineOpensTheSystemsNotificationSettings() {
+        val row = body(normalized(SCREEN), "private fun HotspotProxyNotifyRow(")
+        assertTrue(row.contains("LifecycleResumeEffect(Unit) { blockChecks += 1 onPauseOrDispose { } }"))
+        assertTrue(row.contains(
+            "LaunchedEffect(blockChecks, on) { block = withContext(Dispatchers.IO) { " +
+                "HotspotProxyJoinNotification.block(context.applicationContext) } }"
+        ))
+        assertTrue(row.contains(
+            "rememberLauncherForActivityResult( ActivityResultContracts.RequestPermission() ) { blockChecks += 1 }"
+        ))
+        assertInOrder("the blocked line", row,
+            "if (HotspotProxyPresentation.notificationsBlockedShown(on, block)) {",
+            "R.string.hotspot_proxy_notifications_blocked",
+            "onClick = { HotspotProxyJoinNotification.openSettings(context, block) }",
+            "R.string.hotspot_proxy_notification_settings")
+        assertEquals(1, count(row, "R.string.hotspot_proxy_notifications_blocked"))
+
+        val notification = normalized(NOTIFICATION)
+        assertTrue(body(notification, "fun block(").contains(
+            "HotspotProxyPresentation.notificationsBlock( appNotificationsEnabled = manager.areNotificationsEnabled(), " +
+                "channelBlocked = channel != null && channel.importance == NotificationManagerCompat.IMPORTANCE_NONE, )"
+        ))
+        assertTrue(notification.contains(
+            "fun permitted(context: Context): Boolean = block(context) == HotspotProxyNotificationsBlock.None"
+        ))
+        assertTrue(notification.contains(
+            "fun settingsIntent(context: Context, block: HotspotProxyNotificationsBlock): Intent = " +
+                "when (HotspotProxyPresentation.notificationSettingsScreen(block)) {"
+        ))
+        val intent = body(notification, "fun settingsIntent(")
+        assertTrue(intent.contains(
+            "HotspotProxyNotificationSettingsScreen.Channel -> Intent(Settings.ACTION_CHANNEL_NOTIFICATION_SETTINGS) " +
+                ".putExtra(Settings.EXTRA_APP_PACKAGE, context.packageName) .putExtra(Settings.EXTRA_CHANNEL_ID, CHANNEL_ID)"
+        ))
+        assertTrue(intent.contains(
+            "HotspotProxyNotificationSettingsScreen.App -> Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS) " +
+                ".putExtra(Settings.EXTRA_APP_PACKAGE, context.packageName)"
+        ))
+        assertTrue(body(notification, "fun openSettings(").contains(
+            "for (intent in listOf(settingsIntent(context, block), appDetailsSettingsIntent(context))) {"
+        ))
     }
 }

@@ -53,6 +53,7 @@ internal fun hotspotProxyDeviceEventUi(event: HotspotProxyDeviceEvent): HotspotP
     return HotspotProxyDeviceEventUi(
         joined = event.eventType == Sdk.HotspotProxyDeviceEventJoined,
         notify = event.notify,
+        rejoin = event.rejoin,
         deviceId = device?.deviceId.orEmpty(),
         displayName = device?.displayName.orEmpty(),
     )

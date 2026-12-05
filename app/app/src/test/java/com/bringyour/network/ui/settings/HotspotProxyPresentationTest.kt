@@ -11,7 +11,9 @@ import org.junit.Test
  * sdk PROXY-DEVICES.md): the device sections only while the proxy is on, the
  * count beside Connected devices and "N of max" while full, a row's connected
  * time and its rate only while it moves data, the blocked list only when not
- * empty, which actions work, and the notify switch's permission request.
+ * empty, which actions work, the notify switch's permission request, and
+ * while the notification cannot show, the blocked line and which system
+ * screen Notification settings opens.
  * Documentation addresses (RFC 5737) and synthetic names only.
  */
 class HotspotProxyPresentationTest {
@@ -200,6 +202,61 @@ class HotspotProxyPresentationTest {
         assertEquals(
             HotspotProxyNotifyToggle.Tap(notifyOnJoin = false, askPermission = false),
             HotspotProxyNotifyToggle.tapped(on = true, sdkInt = 36, permissionGranted = false),
+        )
+    }
+
+    @Test
+    fun theAppsNotificationsBlockBeforeTheChannel() {
+        assertEquals(
+            HotspotProxyNotificationsBlock.None,
+            HotspotProxyPresentation.notificationsBlock(appNotificationsEnabled = true, channelBlocked = false),
+        )
+        // off for the app, or not permitted on Android 13 and later
+        assertEquals(
+            HotspotProxyNotificationsBlock.App,
+            HotspotProxyPresentation.notificationsBlock(appNotificationsEnabled = false, channelBlocked = false),
+        )
+        assertEquals(
+            HotspotProxyNotificationsBlock.Channel,
+            HotspotProxyPresentation.notificationsBlock(appNotificationsEnabled = true, channelBlocked = true),
+        )
+        // with both off the app's are what shows nothing
+        assertEquals(
+            HotspotProxyNotificationsBlock.App,
+            HotspotProxyPresentation.notificationsBlock(appNotificationsEnabled = false, channelBlocked = true),
+        )
+    }
+
+    @Test
+    fun theBlockedLineShowsOnlyWithTheSwitchOnAndTheNotificationBlocked() {
+        for (block in HotspotProxyNotificationsBlock.entries) {
+            assertFalse("off, $block", HotspotProxyPresentation.notificationsBlockedShown(notifyOnJoin = false, block = block))
+        }
+        assertFalse(
+            HotspotProxyPresentation.notificationsBlockedShown(notifyOnJoin = true, block = HotspotProxyNotificationsBlock.None)
+        )
+        assertTrue(
+            HotspotProxyPresentation.notificationsBlockedShown(notifyOnJoin = true, block = HotspotProxyNotificationsBlock.App)
+        )
+        assertTrue(
+            HotspotProxyPresentation.notificationsBlockedShown(notifyOnJoin = true, block = HotspotProxyNotificationsBlock.Channel)
+        )
+    }
+
+    @Test
+    fun notificationSettingsOpensTheChannelOnlyWhenOnlyItIsBlocked() {
+        assertEquals(
+            HotspotProxyNotificationSettingsScreen.Channel,
+            HotspotProxyPresentation.notificationSettingsScreen(HotspotProxyNotificationsBlock.Channel),
+        )
+        assertEquals(
+            HotspotProxyNotificationSettingsScreen.App,
+            HotspotProxyPresentation.notificationSettingsScreen(HotspotProxyNotificationsBlock.App),
+        )
+        // the button shows only while blocked; the app's screen holds the channel's too
+        assertEquals(
+            HotspotProxyNotificationSettingsScreen.App,
+            HotspotProxyPresentation.notificationSettingsScreen(HotspotProxyNotificationsBlock.None),
         )
     }
 

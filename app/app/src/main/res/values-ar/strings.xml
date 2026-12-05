@@ -822,6 +822,8 @@
     <string name="hotspot_proxy_new_password">كلمة مرور جديدة</string>
     <string name="hotspot_proxy_new_password_note">تؤدي كلمة المرور الجديدة إلى قطع اتصال الأجهزة التي تستخدم القديمة.</string>
     <string name="hotspot_proxy_no_devices">لا توجد أجهزة متصلة</string>
+    <string name="hotspot_proxy_notification_settings">إعدادات الإشعارات</string>
+    <string name="hotspot_proxy_notifications_blocked">الإشعارات متوقفة لـ URnetwork، لذا لن ترى متى ينضم جهاز.</string>
     <string name="hotspot_proxy_notify_on_join">الإشعار عند انضمام جهاز</string>
     <string name="hotspot_proxy_notify_on_join_help">تلقَّ إشعارًا عندما يبدأ جهاز في استخدام الوكيل الخاص بك.</string>
     <string name="hotspot_proxy_rename_device">إعادة التسمية</string>

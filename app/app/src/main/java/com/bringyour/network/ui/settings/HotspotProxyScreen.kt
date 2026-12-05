@@ -40,6 +40,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -63,8 +64,10 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.core.content.ContextCompat
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
+import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.LifecycleStartEffect
 import androidx.navigation.NavController
+import com.bringyour.network.HotspotProxyJoinNotification
 import com.bringyour.network.R
 import com.bringyour.network.ui.components.ButtonStyle
 import com.bringyour.network.ui.components.FoldSafeBasicAlertDialog
@@ -83,7 +86,9 @@ import com.bringyour.network.utils.formatByteCountCompact
 import com.bringyour.network.utils.formatByteRate
 import com.bringyour.sdk.Sdk
 import java.text.NumberFormat
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.withContext
 
 /**
  * Account > Settings > Hotspot proxy: lets the devices on this phone's Wi-Fi
@@ -528,7 +533,12 @@ private fun HotspotProxyBlockedRow(
  * The notify switch. Turned on, it asks for the notification permission
  * where Android asks at run time and it is not granted
  * (HotspotProxyNotifyToggle): the setting is written either way, and without
- * the permission the notification does not show.
+ * the permission the notification does not show. While it is on and the
+ * notification cannot show, for the app or for its channel, a muted line says
+ * so above Notification settings, which opens the system screen that turns it
+ * back on (HotspotProxyJoinNotification.openSettings). What blocks it is asked
+ * again as the screen resumes (back from the system's settings), after the
+ * permission's answer and as the switch changes, off the main thread.
  */
 @Composable
 private fun HotspotProxyNotifyRow(
@@ -537,10 +547,22 @@ private fun HotspotProxyNotifyRow(
     setNotifyOnJoin: (Boolean) -> Unit,
 ) {
     val context = LocalContext.current
-    // the answer changes nothing here: the notification reads it when it posts
+    var block by remember { mutableStateOf(HotspotProxyNotificationsBlock.None) }
+    var blockChecks by remember { mutableIntStateOf(0) }
+    LifecycleResumeEffect(Unit) {
+        blockChecks += 1
+        onPauseOrDispose { }
+    }
+    LaunchedEffect(blockChecks, on) {
+        block = withContext(Dispatchers.IO) {
+            HotspotProxyJoinNotification.block(context.applicationContext)
+        }
+    }
     val notificationPermission = rememberLauncherForActivityResult(
         ActivityResultContracts.RequestPermission()
-    ) { }
+    ) {
+        blockChecks += 1
+    }
     Row(
         modifier = Modifier.fillMaxWidth(),
         horizontalArrangement = Arrangement.SpaceBetween,
@@ -575,6 +597,22 @@ private fun HotspotProxyNotifyRow(
                 }
             },
         )
+    }
+    if (HotspotProxyPresentation.notificationsBlockedShown(on, block)) {
+        Spacer(modifier = Modifier.height(8.dp))
+        Text(
+            stringResource(id = R.string.hotspot_proxy_notifications_blocked),
+            style = MaterialTheme.typography.bodySmall,
+            color = TextMuted,
+        )
+        Spacer(modifier = Modifier.height(8.dp))
+        URButton(
+            onClick = { HotspotProxyJoinNotification.openSettings(context, block) },
+            style = ButtonStyle.OUTLINE,
+            modifier = Modifier.fillMaxWidth(),
+        ) { buttonTextStyle ->
+            Text(stringResource(id = R.string.hotspot_proxy_notification_settings), style = buttonTextStyle)
+        }
     }
 }
 

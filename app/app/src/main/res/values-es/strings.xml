@@ -822,6 +822,8 @@
     <string name="hotspot_proxy_new_password">Nueva contraseña</string>
     <string name="hotspot_proxy_new_password_note">Una nueva contraseña desconecta los dispositivos que usan la anterior.</string>
     <string name="hotspot_proxy_no_devices">No hay dispositivos conectados</string>
+    <string name="hotspot_proxy_notification_settings">Ajustes de notificaciones</string>
+    <string name="hotspot_proxy_notifications_blocked">Las notificaciones de URnetwork están desactivadas, así que no verás cuándo se conecta un dispositivo.</string>
     <string name="hotspot_proxy_notify_on_join">Avisar cuando se conecte un dispositivo</string>
     <string name="hotspot_proxy_notify_on_join_help">Recibe una notificación cuando un dispositivo empiece a usar tu proxy.</string>
     <string name="hotspot_proxy_rename_device">Cambiar nombre</string>

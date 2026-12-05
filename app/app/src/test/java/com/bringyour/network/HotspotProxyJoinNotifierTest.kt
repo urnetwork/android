@@ -9,9 +9,9 @@ import org.junit.Test
 /**
  * The join notification's follower (HotspotProxyJoinNotifier; sdk
  * PROXY-DEVICES.md): one notification per join with the notify setting on,
- * tagged with the device's id and naming it; none for a leave or with the
- * setting off; one subscription per device, the former device's closed, and
- * nothing posted from a subscription that a newer device replaced.
+ * tagged with the device's id and naming it; none for a leave, a rejoin or
+ * with the setting off; one subscription per device, the former device's
+ * closed, and nothing posted from a subscription that a newer device replaced.
  */
 class HotspotProxyJoinNotifierTest {
 
@@ -53,11 +53,17 @@ class HotspotProxyJoinNotifierTest {
         post = { posted.add(it) },
     )
 
-    private fun joined(deviceId: String, displayName: String = deviceId, notify: Boolean = true) =
-        HotspotProxyDeviceEventUi(joined = true, notify = notify, deviceId = deviceId, displayName = displayName)
+    private fun joined(deviceId: String, displayName: String = deviceId, notify: Boolean = true, rejoin: Boolean = false) =
+        HotspotProxyDeviceEventUi(
+            joined = true,
+            notify = notify,
+            rejoin = rejoin,
+            deviceId = deviceId,
+            displayName = displayName,
+        )
 
     private fun left(deviceId: String) =
-        HotspotProxyDeviceEventUi(joined = false, notify = true, deviceId = deviceId, displayName = deviceId)
+        HotspotProxyDeviceEventUi(joined = false, notify = true, rejoin = false, deviceId = deviceId, displayName = deviceId)
 
     @Test
     fun aJoinWithTheSettingOnPostsOneNotificationNamingTheDevice() {
@@ -79,8 +85,27 @@ class HotspotProxyJoinNotifierTest {
         assertNull(HotspotProxyJoinNotifier.noticeFor(joined("192.0.2.21", notify = false)))
     }
 
+    /**
+     * The devices that were joined when the proxy stopped or made new
+     * credentials join again as it comes back: the sdk tells those joins as
+     * rejoins, which post nothing, with the setting on too.
+     */
     @Test
-    fun eachJoinPostsOnceAndARejoinReusesTheDevicesTag() {
+    fun aRejoinPostsNothing() {
+        val phone = FakeDevice("phone")
+        notifier.setDevice(phone)
+        phone.emit(joined("192.0.2.20", rejoin = true))
+        phone.emit(joined("192.0.2.21", notify = false, rejoin = true))
+        assertTrue(posted.isEmpty())
+        assertNull(HotspotProxyJoinNotifier.noticeFor(joined("192.0.2.20", rejoin = true)))
+        // a later join of the same device, after it left, is a join again
+        phone.emit(left("192.0.2.20"))
+        phone.emit(joined("192.0.2.20"))
+        assertEquals(listOf("192.0.2.20"), posted.map { it.deviceId })
+    }
+
+    @Test
+    fun eachJoinPostsOnceAndAJoinAgainReusesTheDevicesTag() {
         val phone = FakeDevice("phone")
         notifier.setDevice(phone)
         phone.emit(joined("192.0.2.20"))

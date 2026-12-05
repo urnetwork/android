@@ -475,8 +475,10 @@ private fun MainNavHostContent(
         }
         if (route == com.bringyour.network.QuickConnectActivity.ROUTE_HOTSPOT_PROXY) {
             // a device's join notification, tapped: the Hotspot proxy screen,
-            // over Settings
+            // over Settings. From the account root, so a tab restored with
+            // Settings or the screen on it, or a second tap, keeps one of each
             selectTopLevelRoute(TopLevelScaffoldRoutes.ACCOUNT_CONTAINER)
+            navController.popBackStack(Route.Account, inclusive = false)
             navController.navigate(Route.Settings)
             navController.navigate(Route.HotspotProxy)
             return@LaunchedEffect

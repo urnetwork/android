@@ -822,6 +822,8 @@
     <string name="hotspot_proxy_new_password">Yeni şifre</string>
     <string name="hotspot_proxy_new_password_note">Yeni şifre, eski şifreyi kullanan cihazların bağlantısını keser.</string>
     <string name="hotspot_proxy_no_devices">Bağlı cihaz yok</string>
+    <string name="hotspot_proxy_notification_settings">Bildirim ayarları</string>
+    <string name="hotspot_proxy_notifications_blocked">URnetwork bildirimleri kapalı, bu nedenle bir cihaz katıldığında bunu göremezsiniz.</string>
     <string name="hotspot_proxy_notify_on_join">Bir cihaz katıldığında bildir</string>
     <string name="hotspot_proxy_notify_on_join_help">Bir cihaz proxy\'nizi kullanmaya başladığında bildirim alın.</string>
     <string name="hotspot_proxy_rename_device">Yeniden adlandır</string>

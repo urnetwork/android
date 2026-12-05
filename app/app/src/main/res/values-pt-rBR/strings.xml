@@ -822,6 +822,8 @@
     <string name="hotspot_proxy_new_password">Nova senha</string>
     <string name="hotspot_proxy_new_password_note">Uma nova senha desconecta os dispositivos que usam a antiga.</string>
     <string name="hotspot_proxy_no_devices">Nenhum dispositivo conectado</string>
+    <string name="hotspot_proxy_notification_settings">Configurações de notificação</string>
+    <string name="hotspot_proxy_notifications_blocked">As notificações da URnetwork estão desativadas, então você não verá quando um dispositivo se conectar.</string>
     <string name="hotspot_proxy_notify_on_join">Avisar quando um dispositivo se conectar</string>
     <string name="hotspot_proxy_notify_on_join_help">Receba uma notificação quando um dispositivo começar a usar seu proxy.</string>
     <string name="hotspot_proxy_rename_device">Renomear</string>
