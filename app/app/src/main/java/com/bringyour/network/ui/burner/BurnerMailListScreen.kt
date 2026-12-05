@@ -20,6 +20,7 @@ import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowLeft
@@ -67,6 +68,7 @@ import com.bringyour.network.ui.components.SectionLoadError
 import com.bringyour.network.ui.components.SkeletonBar
 import com.bringyour.network.ui.components.SkeletonGroup
 import com.bringyour.network.ui.components.SkeletonLine
+import com.bringyour.network.ui.components.focusRing
 import com.bringyour.network.ui.components.tabletReadableColumn
 import com.bringyour.network.ui.theme.Amber
 import com.bringyour.network.ui.theme.Black
@@ -93,6 +95,7 @@ internal fun BurnerMailListScreen(
     // null where the home is beside the list
     onBack: (() -> Unit)?,
     open: (BurnerRoute) -> Unit,
+    onMailTools: (() -> Unit)? = null,
 ) {
     // the sdk is read only while the list shows
     LifecycleStartEffect(viewModel, place) {
@@ -111,6 +114,7 @@ internal fun BurnerMailListScreen(
         actions = viewModel.actions,
         onBack = onBack,
         open = open,
+        onMailTools = onMailTools,
     )
 }
 
@@ -137,6 +141,7 @@ internal fun BurnerMailListContent(
     actions: BurnerMailActions,
     onBack: (() -> Unit)?,
     open: (BurnerRoute) -> Unit,
+    onMailTools: (() -> Unit)? = null,
 ) {
     Scaffold(
         containerColor = Black,
@@ -156,7 +161,10 @@ internal fun BurnerMailListContent(
                 actions = {
                     if (ui.body is BurnerMailBody.Mail) {
                         if (ui.place != BurnerMailPlace.AllInboxes) {
-                            BurnerMailMenu(openTrash = { actions.setFolder(BurnerFolder.TRASH) })
+                            BurnerMailMenu(
+                                openTrash = { actions.setFolder(BurnerFolder.TRASH) },
+                                openMailTools = onMailTools.takeIf { ui.mailTools && ui.place is BurnerMailPlace.Inbox },
+                            )
                         }
                         // Category sending waits for the SDK's category reply path (AN-71).
                         if (ui.place !is BurnerMailPlace.Category) {
@@ -277,13 +285,23 @@ private fun BurnerMailTitleLines(ui: BurnerMailUi) {
 
 /** What an inbox holds beside its four folders. */
 @Composable
-private fun BurnerMailMenu(openTrash: () -> Unit) {
+private fun BurnerMailMenu(openTrash: () -> Unit, openMailTools: (() -> Unit)?) {
     var shown by remember { mutableStateOf(false) }
     Box {
-        IconButton(onClick = { shown = true }) {
+        IconButton(onClick = { shown = true }, modifier = Modifier.focusRing(shape = CircleShape)) {
             Icon(Icons.Filled.MoreVert, contentDescription = stringResource(id = R.string.burner_more))
         }
         DropdownMenu(expanded = shown, onDismissRequest = { shown = false }) {
+            if (openMailTools != null) {
+                DropdownMenuItem(
+                    text = { Text(stringResource(id = R.string.burner_mail_tools)) },
+                    modifier = Modifier.heightIn(min = 48.dp).focusRing(),
+                    onClick = {
+                        shown = false
+                        openMailTools()
+                    },
+                )
+            }
             DropdownMenuItem(
                 text = { Text(stringResource(id = R.string.burner_folder_trash)) },
                 onClick = {

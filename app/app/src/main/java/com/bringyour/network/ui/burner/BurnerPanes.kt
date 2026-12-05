@@ -93,6 +93,7 @@ internal class BurnerPanes(
     val chosen: BurnerRoute?,
     // the message that is open, "" for none
     val message: String,
+    val toolsOnTop: Boolean = false,
 )
 
 private val noPanes = BurnerPanes(count = 1, start = listOf(), home = null, list = null, chosen = null, message = "")
@@ -121,6 +122,9 @@ internal fun rememberBurnerPanes(navController: NavController): BurnerPanes {
                 chosen = if (homeIndex < 0) null else screens.getOrNull(homeIndex + 1)?.burnerRoute(),
                 message = screens.lastOrNull { it.destination.hasRoute<BurnerRoute.Message>() }
                     ?.toRoute<BurnerRoute.Message>()?.id.orEmpty(),
+                toolsOnTop = screens.lastOrNull()?.destination?.let {
+                    it.hasRoute<BurnerRoute.MailTools>() || it.hasRoute<BurnerRoute.MailToolsCalendars>()
+                } == true,
             )
         }
     }
@@ -198,9 +202,10 @@ internal fun RowScope.BurnerStartPanes(
                     )
                     BurnerPane.LIST -> {
                         val place = entry.burnerPlace() ?: BurnerMailPlace.AllInboxes
+                        val viewModel = rememberEntryViewModel<BurnerMailListViewModel>(entry)
                         BurnerMailListScreen(
                             place = place,
-                            viewModel = rememberEntryViewModel(entry),
+                            viewModel = viewModel,
                             chosen = panes.message,
                             onBack = if (BurnerPane.HOME in panes.start && place !is BurnerMailPlace.Category &&
                                 (place as? BurnerMailPlace.Inbox)?.fromGroup != true
@@ -210,6 +215,9 @@ internal fun RowScope.BurnerStartPanes(
                                 { navController.closeBurnerList(place) }
                             },
                             open = { route -> navController.openFromBurnerList(route) },
+                            onMailTools = if (panes.toolsOnTop) null else {
+                                { navController.openMailTools(entry, viewModel) }
+                            },
                         )
                     }
                 }

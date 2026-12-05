@@ -7,6 +7,7 @@ import androidx.compose.runtime.remember
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.navigation.NavBackStackEntry
 import androidx.navigation.NavController
+import androidx.navigation.NavDestination.Companion.hasRoute
 import androidx.navigation.NavGraphBuilder
 import androidx.navigation.compose.composable
 import androidx.navigation.toRoute
@@ -20,6 +21,12 @@ import com.bringyour.network.ui.burner.category.BurnerCategoryScreen
 import com.bringyour.network.ui.burner.category.CategoryPlace
 import com.bringyour.network.ui.burner.group.BurnerGroupScreen
 import com.bringyour.network.ui.burner.group.GroupPlace
+import com.bringyour.network.ui.burner.tools.BurnerMailToolsLaunch
+import com.bringyour.network.ui.burner.tools.BurnerMailToolsScreen
+import com.bringyour.network.ui.burner.tools.BurnerMailToolsUnavailableCalendars
+import com.bringyour.network.ui.burner.tools.BurnerMailToolsViewModel
+import com.bringyour.network.ui.burner.tools.CalendarLinksScreen
+import com.bringyour.network.ui.burner.tools.CalendarLinksViewModel
 
 /**
  * Burner's screens, inside the Burner tab's graph (Route.BurnerContainer):
@@ -45,13 +52,15 @@ internal fun NavGraphBuilder.burnerScreens(
             )
         }
     }
-    burnerScreen<BurnerRoute.AllInboxes> { BurnerMailListPlace(navController, BurnerMailPlace.AllInboxes) }
+    burnerScreen<BurnerRoute.AllInboxes> { entry ->
+        BurnerMailListPlace(navController, entry, BurnerMailPlace.AllInboxes)
+    }
     burnerScreen<BurnerRoute.Inbox> { entry ->
         val route = entry.toRoute<BurnerRoute.Inbox>()
-        BurnerMailListPlace(navController, BurnerMailPlace.Inbox(route.address, route.fromGroup, route.groupRepoId))
+        BurnerMailListPlace(navController, entry, BurnerMailPlace.Inbox(route.address, route.fromGroup, route.groupRepoId))
     }
     burnerScreen<BurnerRoute.CategoryInbox> { entry ->
-        BurnerMailListPlace(navController, BurnerMailPlace.Category(entry.toRoute<BurnerRoute.CategoryInbox>().label))
+        BurnerMailListPlace(navController, entry, BurnerMailPlace.Category(entry.toRoute<BurnerRoute.CategoryInbox>().label))
     }
     burnerScreen<BurnerRoute.Message> { entry ->
         BurnerMessagePlace(navController, entry.toRoute<BurnerRoute.Message>().id)
@@ -73,6 +82,42 @@ internal fun NavGraphBuilder.burnerScreens(
     burnerGroupScreen<BurnerRoute.NewGroup>(navController) { GroupPlace.New }
     burnerGroupScreen<BurnerRoute.Group>(navController) { GroupPlace.Detail(it.address) }
     burnerGroupScreen<BurnerRoute.GroupPeople>(navController) { GroupPlace.AddPeople(it.address) }
+    burnerScreen<BurnerRoute.MailTools> { entry ->
+        val launch = mailToolsLaunch(navController, entry.toRoute<BurnerRoute.MailTools>())
+        BurnerMailToolsScreen(
+            viewModel = hiltViewModel<BurnerMailToolsViewModel>(),
+            launch = launch,
+            onBack = {
+                if (navController.currentBackStackEntry === entry) {
+                    navController.popBackStack<BurnerRoute.MailTools>(inclusive = true)
+                }
+            },
+            openCalendars = {
+                if (launch?.current == true && navController.currentBackStackEntry === entry) {
+                    navController.navigate(BurnerRoute.MailToolsCalendars) { launchSingleTop = true }
+                }
+            },
+        )
+    }
+    burnerScreen<BurnerRoute.MailToolsCalendars> { entry ->
+        val source = remember(entry) {
+            val entries = navController.currentBackStack.value
+            entries.getOrNull(entries.indexOf(entry) - 1)?.takeIf {
+                it.destination.hasRoute<BurnerRoute.MailTools>()
+            }?.toRoute<BurnerRoute.MailTools>()
+        }
+        val launch = source?.let { mailToolsLaunch(navController, it) }
+        val onBack: () -> Unit = {
+            if (navController.currentBackStackEntry === entry) {
+                navController.popBackStack<BurnerRoute.MailToolsCalendars>(inclusive = true)
+            }
+        }
+        if (launch == null) {
+            BurnerMailToolsUnavailableCalendars(onBack = onBack)
+        } else {
+            CalendarLinksScreen(viewModel = hiltViewModel<CalendarLinksViewModel>(), onBack = onBack, launch = launch)
+        }
+    }
     burnerComingScreen<BurnerRoute.Indexer>(navController)
     burnerScreen<BurnerRoute.Compose> { entry ->
         BurnerWritingPlace<BurnerRoute.Compose>(navController, BurnerComposePlace.New(entry.toRoute<BurnerRoute.Compose>().from))
@@ -133,17 +178,40 @@ private inline fun <reified T : BurnerRoute> NavGraphBuilder.burnerGroupScreen(
 
 /** A list of mail (B3, B4, B20), unless a pane at the start draws it. */
 @Composable
-private fun BurnerMailListPlace(navController: NavController, place: BurnerMailPlace) {
+private fun BurnerMailListPlace(navController: NavController, entry: NavBackStackEntry, place: BurnerMailPlace) {
     if (BurnerPane.LIST in rememberBurnerPanes(navController).start) {
         BurnerPanePlaceholder()
     } else {
+        val viewModel = hiltViewModel<BurnerMailListViewModel>()
         BurnerMailListScreen(
             place = place,
-            viewModel = hiltViewModel(),
+            viewModel = viewModel,
             chosen = "",
             onBack = { navController.closeBurnerList(place) },
             open = { route -> navController.openFromBurnerList(route) },
+            onMailTools = { navController.openMailTools(entry, viewModel) },
         )
+    }
+}
+
+@Composable
+private fun mailToolsLaunch(navController: NavController, route: BurnerRoute.MailTools): BurnerMailToolsLaunch? {
+    val origin = remember(route) {
+        navController.currentBackStack.value.firstOrNull { it.id == route.inboxEntry }
+    } ?: return null
+    val inbox = origin.burnerPlace() as? BurnerMailPlace.Inbox ?: return null
+    val viewModel = rememberEntryViewModel<BurnerMailListViewModel>(origin)
+    return viewModel.mailToolsLaunch(route.launch)?.takeIf { it.target.place == inbox }
+}
+
+/** Keep the current detail so Back returns to the same pane and list. */
+internal fun NavController.openMailTools(entry: NavBackStackEntry, viewModel: BurnerMailListViewModel) {
+    val top = currentBackStackEntry ?: return
+    if (entry.burnerPlace() !is BurnerMailPlace.Inbox) return
+    viewModel.openMailTools { launch ->
+        if (currentBackStackEntry === top && entry in currentBackStack.value) {
+            navigate(BurnerRoute.MailTools(entry.id, launch)) { launchSingleTop = true }
+        }
     }
 }
 

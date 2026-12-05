@@ -119,6 +119,66 @@ class BurnerMailListScreenModelTest {
 
     private val counts = BurnerUnread(mapOf("sam@net.example" to 5), mapOf(), 5, complete = true, newestMillis = 0)
 
+    @Test
+    fun mailToolsWaitForOwnInboxAndFreshBookWithoutChangingTheMailList() {
+        val model = shown(BurnerMailPlace.Inbox("sam@net.example"))
+        answerList(page(1))
+        assertFalse(model.ui.mailTools)
+        controller.books.removeFirst()(BurnerRead.Ok(book))
+        runPosted()
+        assertTrue(model.ui.mailTools)
+        assertEquals("01", model.mailToolsTarget()?.memberId)
+
+        controller.listener.onBookChanged()
+        runPosted()
+        assertFalse(model.ui.mailTools)
+        controller.books.removeFirst()(BurnerRead.Failed(BurnerFailure("MAIL_UNAVAILABLE", "")))
+        runPosted()
+        assertTrue(model.ui.body is BurnerMailBody.Mail)
+        assertFalse(model.ui.mailTools)
+
+        controller.listener.onBookChanged()
+        runPosted()
+        controller.books.removeFirst()(BurnerRead.Ok(book))
+        runPosted()
+        assertTrue(model.ui.mailTools)
+        model.setVisible(false)
+        assertNull(model.mailToolsTarget())
+    }
+
+    @Test
+    fun categoryAndAggregateCannotOpenMailTools() {
+        val model = shown(BurnerMailPlace.Category("banking"))
+        controller.books.removeFirst()(BurnerRead.Ok(book))
+        runPosted()
+        answerList(page())
+        assertFalse(model.ui.mailTools)
+        assertNull(model.mailToolsTarget())
+
+        model.setPlace(BurnerMailPlace.AllInboxes)
+        answerList(page(1))
+        assertFalse(model.ui.mailTools)
+        assertNull(model.mailToolsTarget())
+    }
+
+    @Test
+    fun mailToolsDisappearWhenTheSameGroupAddressHasAnotherRepository() {
+        val group = book.groups.single()
+        val model = shown(BurnerMailPlace.Inbox(group.address, fromGroup = true, groupRepoId = group.repoId))
+        controller.books.removeFirst()(BurnerRead.Ok(book))
+        runPosted()
+        answerList(page())
+        assertTrue(model.ui.mailTools)
+
+        controller.listener.onBookChanged()
+        runPosted()
+        assertFalse(model.ui.mailTools)
+        controller.books.removeFirst()(BurnerRead.Ok(book.copy(groups = listOf(group.copy(repoId = "new-repo")))))
+        runPosted()
+        assertEquals(BurnerMailBody.GroupUnavailable, model.ui.body)
+        assertNull(model.mailToolsTarget())
+    }
+
     private fun answerList(page: BurnerMailPage, from: FakeController = controller): BurnerListRequest {
         val (request, answer) = from.lists.removeFirst()
         answer(BurnerRead.Ok(page))

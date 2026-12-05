@@ -59,14 +59,18 @@ import com.bringyour.network.ui.theme.TopBarTitleTextStyle
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-internal fun CalendarLinksScreen(viewModel: CalendarLinksViewModel, onBack: () -> Unit) {
+internal fun CalendarLinksScreen(
+    viewModel: CalendarLinksViewModel,
+    onBack: () -> Unit,
+    launch: BurnerMailToolsLaunch? = null,
+) {
     val model = viewModel.model
     val ui = model.ui
     val listScroll = key(viewModel, ui.scrollVersion) { rememberLazyListState() }
     val statusScroll = rememberLazyListState()
     val loading = stringResource(id = R.string.calendar_links_loading)
-    LifecycleResumeEffect(viewModel) {
-        model.show()
+    LifecycleResumeEffect(viewModel, launch) {
+        viewModel.show(launch)
         onPauseOrDispose { model.hide() }
     }
     Scaffold(

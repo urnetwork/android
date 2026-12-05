@@ -5,6 +5,8 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import com.bringyour.network.sidecar.SidecarHostState
+import com.bringyour.network.ui.burner.tools.BurnerMailToolsTarget
+import com.bringyour.network.ui.burner.tools.burnerMailToolsTarget
 import java.time.ZoneId
 
 /** A list of mail, as the person sees it. */
@@ -20,6 +22,7 @@ internal data class BurnerMailUi(
     val chip: String = "",
     val body: BurnerMailBody = BurnerMailBody.Loading,
     val banner: BurnerBanner? = null,
+    val mailTools: Boolean = false,
 )
 
 /**
@@ -59,7 +62,11 @@ internal class BurnerMailListScreenModel<S : Any>(
             openController(
                 sidecar,
                 object : BurnerMailListener {
-                    override fun onBookChanged() = turn { bookReads.read() }
+                    override fun onBookChanged() = turn {
+                        bookVerifiedForTools = false
+                        bookReads.read()
+                        render()
+                    }
 
                     override fun onInboxChanged() = turn {
                         readUnread()
@@ -94,6 +101,7 @@ internal class BurnerMailListScreenModel<S : Any>(
     private var chip = ""
 
     private var book: BurnerBook? = null
+    private var bookVerifiedForTools = false
     private var unread: BurnerLoad<BurnerUnread> = BurnerLoad.Loading
 
     // null before the first page
@@ -171,6 +179,14 @@ internal class BurnerMailListScreenModel<S : Any>(
     /** Try again: reads everything again, and waits for the sdk's mail again. */
     fun retry() = session.retry()
 
+    fun mailToolsTarget(): BurnerMailToolsTarget? {
+        val inbox = place as? BurnerMailPlace.Inbox ?: return null
+        if (!session.visible || session.controller == null || held == null || failure != null ||
+            !bookVerifiedForTools
+        ) return null
+        return book?.let { burnerMailToolsTarget(inbox, it) }
+    }
+
     /** The list nears its end. */
     fun loadMore() {
         val mail = held
@@ -227,6 +243,7 @@ internal class BurnerMailListScreenModel<S : Any>(
         groupPlace()?.let { page.forGroup(it.address, it.groupRepoId) } ?: page
 
     private fun pause() {
+        bookVerifiedForTools = false
         if (groupPlace() == null) {
             dropReads()
         } else {
@@ -275,6 +292,7 @@ internal class BurnerMailListScreenModel<S : Any>(
     private fun forget() {
         dropList()
         book = null
+        bookVerifiedForTools = false
         unread = BurnerLoad.Loading
         folder = BurnerFolder.INBOX
         chip = ""
@@ -417,6 +435,7 @@ internal class BurnerMailListScreenModel<S : Any>(
     }
 
     private fun onBook(answer: BurnerRead<BurnerBook>) {
+        bookVerifiedForTools = answer is BurnerRead.Ok
         if (groupPlace() != null) {
             val previouslyAllowed = canReadPlace()
             book = (answer as? BurnerRead.Ok)?.value
@@ -502,6 +521,7 @@ internal class BurnerMailListScreenModel<S : Any>(
             chip = chip,
             body = body,
             banner = burnerMailBanner(facts, body),
+            mailTools = body is BurnerMailBody.Mail && mailToolsTarget() != null,
         )
     }
 }

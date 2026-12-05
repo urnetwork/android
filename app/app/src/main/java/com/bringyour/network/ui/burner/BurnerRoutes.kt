@@ -61,6 +61,13 @@ sealed interface BurnerRoute {
     @Serializable
     data class GroupPeople(val address: String) : BurnerRoute
 
+    // B18. Only a live inbox entry can resolve the in-memory launch.
+    @Serializable
+    data class MailTools(val inboxEntry: String, val launch: String) : BurnerRoute
+
+    @Serializable
+    data object MailToolsCalendars : BurnerRoute
+
     // B10 and B11
     @Serializable
     data object Indexer : BurnerRoute
@@ -101,5 +108,6 @@ internal fun burnerComing(route: BurnerRoute): BurnerComing? = when (route) {
     is BurnerRoute.Compose, is BurnerRoute.Reply, is BurnerRoute.Forward, BurnerRoute.Outbox, is BurnerRoute.Kept -> null
     is BurnerRoute.Category, is BurnerRoute.CategoryInbox, is BurnerRoute.CategoryLogin, BurnerRoute.NewCategory -> null
     BurnerRoute.NewGroup, is BurnerRoute.Group, is BurnerRoute.GroupPeople -> null
+    is BurnerRoute.MailTools, BurnerRoute.MailToolsCalendars -> null
     BurnerRoute.Indexer -> BurnerComing(R.string.burner_indexer, R.string.burner_coming_indexer_line)
 }
