@@ -9,6 +9,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.platform.ViewRootForTest
 import androidx.compose.ui.semantics.ProgressBarRangeInfo
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.SemanticsActions
@@ -214,21 +215,27 @@ class ConnectionServicesDisclosureDeviceTest {
     }
 
     private fun UiDevice.pressActivityKey(keyCode: Int) {
-        awaitActivityWindowFocus(hasFocus = true)
+        awaitActivityWindowFocus()
         assertTrue("Android key $keyCode was injected", pressKeyCode(keyCode))
     }
 
     private fun awaitSheetKeyboardTarget() {
         val close = hasAnyAncestor(sheetPane) and hasText(appString(R.string.close))
         awaitNode(close and focused)
-        awaitActivityWindowFocus(hasFocus = false)
+        val closeButton = compose.onNode(close)
+        val root = checkNotNull(closeButton.fetchSemanticsNode().root as? ViewRootForTest) {
+            "Disclosure Close button has no Android Compose root"
+        }
+        compose.waitUntil("Disclosure modal window focused", timeoutMillis) {
+            compose.runOnUiThread { root.view.hasWindowFocus() }
+        }
+        closeButton.assertIsFocused()
     }
 
-    private fun awaitActivityWindowFocus(hasFocus: Boolean) {
+    private fun awaitActivityWindowFocus() {
         val activity = compose.activity
-        val description = if (hasFocus) "Connected services window focused" else "Disclosure modal window focused"
-        compose.waitUntil(description, timeoutMillis) {
-            compose.runOnUiThread { activity.hasWindowFocus() == hasFocus }
+        compose.waitUntil("Connected services window focused", timeoutMillis) {
+            compose.runOnUiThread { activity.hasWindowFocus() }
         }
     }
 
