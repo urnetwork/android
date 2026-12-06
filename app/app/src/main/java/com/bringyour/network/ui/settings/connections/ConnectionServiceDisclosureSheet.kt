@@ -6,9 +6,10 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.absoluteOffset
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.sizeIn
+import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -22,6 +23,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.geometry.Rect
@@ -90,8 +92,12 @@ internal fun ConnectionServiceDisclosureSheet(
     FoldSafeModalBottomSheet(
         onDismissRequest = onDismiss,
         modifier = Modifier
-            .absoluteOffset(x = (region.centerX - defaultCenter).dp, y = (region.bottom - window.heightDp).dp)
-            .heightIn(max = region.height.dp)
+            .absoluteOffset(x = (region.centerX - defaultCenter).dp, y = region.top.dp)
+            // Material's anchors use the incoming maximum height. Keep their whole viewport
+            // inside the pane, while allowing short content and clipping the slide at its edges.
+            .height(region.height.dp)
+            .clipToBounds()
+            .wrapContentHeight(Alignment.Top)
             .semantics { paneTitle = row.name },
         sheetMaxWidth = minOf(region.width.dp, TabletLayout.contentWidth),
         // The measured region already keeps the expanded sheet below a tabletop fold.
@@ -164,7 +170,7 @@ internal fun SignedDisclosureText(
 
 private val WindowRegion.centerX: Float get() = (left + right) / 2
 
-private fun disclosureSheetRegion(window: WindowLayout, pane: WindowRegion, startOnLeft: Boolean): WindowRegion {
+internal fun disclosureSheetRegion(window: WindowLayout, pane: WindowRegion, startOnLeft: Boolean): WindowRegion {
     val fold = window.fold ?: return pane
     val preferred = foldSafeDialogRegion(window.widthDp, window.heightDp, fold, startOnLeft, pane.centerX, pane)
     if (preferred != pane) return preferred

@@ -29,6 +29,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.input.InputMode
+import androidx.compose.ui.platform.LocalInputModeManager
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.ProgressBarRangeInfo
@@ -44,6 +46,7 @@ import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.unit.dp
 import com.bringyour.network.R
 import com.bringyour.network.sidecar.sidecarStateWords
+import com.bringyour.network.ui.components.SkeletonLine
 import com.bringyour.network.ui.components.SkeletonText
 import com.bringyour.network.ui.components.focusRing
 import com.bringyour.network.ui.components.tabletReadableColumn
@@ -56,11 +59,13 @@ internal fun ConnectionServicesContent(
     catalogueScroll: LazyListState,
     onRetry: () -> Unit,
     onOpenDisclosure: (ConnectionServiceRow) -> Unit,
+    revalidatingServiceId: String?,
     returnFocusTo: String?,
     onSummaryFocusReturned: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val statusScroll = rememberLazyListState()
+    val inputMode = LocalInputModeManager.current
     LazyColumn(
         modifier = modifier.tabletReadableColumn().fillMaxSize(),
         state = if (state is ConnectionServicesState.Loaded) catalogueScroll else statusScroll,
@@ -93,12 +98,21 @@ internal fun ConnectionServicesContent(
                     }
                     val focus = remember { FocusRequester() }
                     val shape = MaterialTheme.shapes.small
+                    val pending = if (revalidatingServiceId == row.id) stringResource(R.string.loading) else null
                     Box(
                         modifier = Modifier.summaryTarget()
                             .focusRequester(focus)
                             .focusRing(shape)
                             .clip(shape)
-                            .clickable(role = Role.Button, onClick = { onOpenDisclosure(row) })
+                            .clickable(role = Role.Button, onClick = {
+                                if (revalidatingServiceId == null) onOpenDisclosure(row)
+                            })
+                            .semantics {
+                                if (pending != null) {
+                                    stateDescription = pending
+                                    liveRegion = LiveRegionMode.Polite
+                                }
+                            }
                             .summaryPadding(),
                         contentAlignment = Alignment.CenterStart,
                     ) {
@@ -108,11 +122,16 @@ internal fun ConnectionServicesContent(
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
+                        if (pending != null) {
+                            SkeletonLine(height = 2.dp, modifier = Modifier.align(Alignment.BottomCenter))
+                        }
                     }
                     if (row.id == returnFocusTo) {
                         LaunchedEffect(focus) {
-                            withFrameNanos { }
-                            focus.requestFocus()
+                            if (inputMode.inputMode == InputMode.Keyboard) {
+                                withFrameNanos { }
+                                focus.requestFocus()
+                            }
                             onSummaryFocusReturned()
                         }
                     }

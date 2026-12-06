@@ -3,6 +3,7 @@ package com.bringyour.network.ui.settings.connections
 import androidx.annotation.MainThread
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.referentialEqualityPolicy
 import androidx.compose.runtime.setValue
 import com.bringyour.network.sidecar.SidecarHostState
 import com.bringyour.network.sidecar.sidecarSurfaceRuns
@@ -28,7 +29,10 @@ internal class ConnectionServicesSource(
 /** The route calls show on resume and hide on pause or disposal. The model's scope runs on Main. */
 @MainThread
 internal class ConnectionServicesScreenModel(private val scope: CoroutineScope) {
-    private var publishedState by mutableStateOf<ConnectionServicesState>(ConnectionServicesState.Hidden)
+    private var publishedState by mutableStateOf<ConnectionServicesState>(
+        ConnectionServicesState.Hidden,
+        referentialEqualityPolicy(),
+    )
     private var disclosureSelection by mutableStateOf<DisclosureSelection?>(null)
 
     val state: ConnectionServicesState
@@ -39,6 +43,11 @@ internal class ConnectionServicesScreenModel(private val scope: CoroutineScope) 
 
     val preview: ConnectionServiceRow?
         get() = (disclosureSelection as? DisclosureSelection.Preview)?.row?.takeIf {
+            source?.isCurrent() == true
+        }
+
+    val revalidatingServiceId: String?
+        get() = (disclosureSelection as? DisclosureSelection.Revalidating)?.row?.id?.takeIf {
             source?.isCurrent() == true
         }
 
@@ -75,23 +84,16 @@ internal class ConnectionServicesScreenModel(private val scope: CoroutineScope) 
     fun openDisclosure(row: ConnectionServiceRow) {
         val catalogue = state as? ConnectionServicesState.Loaded ?: return
         if (disclosureSelection != null || row !in catalogue.rows) return
-        readCurrent(DisclosureSelection.Revalidating(row, catalogue))
+        readCurrent(DisclosureSelection.Revalidating(row))
     }
 
     /** Dismisses a preview or its in-flight selection and returns the row to focus. */
     fun dismissDisclosure(): String? {
         val selection = disclosureSelection ?: return null
-        val currentSource = source
-        retireRead()
+        disclosureSelection = null
         if (selection is DisclosureSelection.Revalidating) {
-            publishedState =
-                if (currentSource != null && currentSource.isCurrent() &&
-                    currentSource.canPublish() && currentSource.isCurrent()
-                ) {
-                    selection.catalogue
-                } else {
-                    idleState()
-                }
+            // Finish the worker's live enrollment check before presenting the catalogue again.
+            publishedState = ConnectionServicesState.Loading
         }
         return selection.row.id
     }
@@ -111,7 +113,8 @@ internal class ConnectionServicesScreenModel(private val scope: CoroutineScope) 
         }
 
         disclosureSelection = selection
-        publishedState = ConnectionServicesState.Loading
+        // Keep the clicked summary in the catalogue during revalidation so it retains its semantics node.
+        if (selection == null) publishedState = ConnectionServicesState.Loading
         val read = scope.launch(start = CoroutineStart.LAZY) {
             val request = coroutineContext.job
             if (pending !== request) return@launch
@@ -129,8 +132,9 @@ internal class ConnectionServicesScreenModel(private val scope: CoroutineScope) 
             } else {
                 idleState()
             }
-            val freshRow = if (selection != null && result is ConnectionServicesState.Loaded) {
-                result.rows.firstOrNull { it == selection.row }
+            val tapped = disclosureSelection as? DisclosureSelection.Revalidating
+            val freshRow = if (tapped != null && result is ConnectionServicesState.Loaded) {
+                result.rows.firstOrNull { it == tapped.row }
             } else {
                 null
             }
@@ -142,7 +146,8 @@ internal class ConnectionServicesScreenModel(private val scope: CoroutineScope) 
                 return@launch
             }
             pending = null
-            disclosureSelection = freshRow?.let { DisclosureSelection.Preview(it) }
+            disclosureSelection = freshRow?.takeIf { disclosureSelection === tapped }
+                ?.let { DisclosureSelection.Preview(it) }
             publishedState = result
         }
         pending = read
@@ -168,10 +173,7 @@ internal class ConnectionServicesScreenModel(private val scope: CoroutineScope) 
     private sealed interface DisclosureSelection {
         val row: ConnectionServiceRow
 
-        data class Revalidating(
-            override val row: ConnectionServiceRow,
-            val catalogue: ConnectionServicesState.Loaded,
-        ) : DisclosureSelection
+        data class Revalidating(override val row: ConnectionServiceRow) : DisclosureSelection
 
         data class Preview(override val row: ConnectionServiceRow) : DisclosureSelection
     }

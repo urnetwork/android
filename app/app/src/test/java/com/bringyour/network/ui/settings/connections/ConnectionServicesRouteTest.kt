@@ -2,6 +2,9 @@ package com.bringyour.network.ui.settings.connections
 
 import com.bringyour.network.sidecar.SidecarHostState
 import com.bringyour.network.ui.Route
+import com.bringyour.network.ui.components.WindowFold
+import com.bringyour.network.ui.components.WindowLayout
+import com.bringyour.network.ui.components.WindowRegion
 import com.bringyour.network.ui.shell.tabForDestination
 import java.io.File
 import kotlin.coroutines.Continuation
@@ -59,10 +62,19 @@ class ConnectionServicesRouteTest {
         assertTrue(screen.contains("BackHandler(enabled = chooserOpen, onBack = dismissOrClose)"))
         assertTrue(screen.contains("LocalConfiguration.current.locales[0].toLanguageTag()"))
         assertTrue(screen.contains("route.showChooser(requestedTag)"))
+        assertTrue(screen.contains("rememberUpdatedState(requestedTag)"))
+        assertTrue(screen.contains("route.chooserState(chooserRequest, requestedTag)"))
+        assertTrue(screen.contains("route.retryAction(chooserRequest) { currentRequestedTag }"))
+        assertTrue(screen.contains("revalidatingServiceId = route.screen.revalidatingServiceId"))
         assertTrue(screen.contains("onPauseOrDispose { route.hideChooser() }"))
         assertTrue(screen.contains("route.screen.dismissDisclosure()"))
         assertTrue(screen.contains("connectFocus.requestFocus()"))
         assertTrue(screen.contains("BurnerComingRow(titleId = R.string.account)"))
+
+        val content = connectionSource("ConnectionServicesContent.kt")
+        assertTrue(content.contains("items(state.rows, key = { it.id })"))
+        assertTrue(content.contains("stateDescription = pending"))
+        assertTrue(content.contains("if (revalidatingServiceId == null) onOpenDisclosure(row)"))
 
         val adapter = connectionSource("ConnectionServicesViewModel.kt")
         assertTrue(adapter.contains("worker = Dispatchers.IO"))
@@ -71,6 +83,8 @@ class ConnectionServicesRouteTest {
         assertTrue(adapter.contains("access.memberEnrollment(sidecar)"))
         assertTrue(adapter.contains("hasAccountSignInNotice = api::hasAccountSignInNotice"))
         assertTrue(adapter.contains("enrollment::verifiedForRead"))
+        val directBinding = "sidecar.connections().servicesWithDisclosures(requestedTag)"
+        assertEquals(1, Regex(Regex.escape(directBinding)).findAll(adapter).count())
         val model = connectionSource("ConnectionServicesRouteModel.kt")
         assertEquals(1, Regex("""admission\.readCatalogue\(requestedTag\)""").findAll(model).count())
         for (operation in listOf(
@@ -333,6 +347,82 @@ class ConnectionServicesRouteTest {
     }
 
     @Test
+    fun localeCompositionSuppressesOldResultsAndFencesTheRetryCallback() = runTest {
+        val fixture = Fixture(this)
+        val route = fixture.route
+        var requestedTag = "fr-CA"
+        fixture.showChooser(requestedTag)
+        runCurrent()
+        fixture.requests.removeFirst().resumeWithException(Exception("Refused in French"))
+        runCurrent()
+        val firstFrench = route.chooserRequests.value
+        val retiredRetry = route.retryAction(firstFrench) { requestedTag }
+        assertEquals(ConnectionServicesState.Unavailable.Refused, route.chooserState(firstFrench, requestedTag))
+
+        // Configuration recomposes before the resume effect delivers the new tag to the route.
+        requestedTag = "en-US"
+        assertEquals(ConnectionServicesState.Loading, route.chooserState(firstFrench, requestedTag))
+        retiredRetry()
+        runCurrent()
+        assertEquals(listOf("fr-CA"), fixture.requestedTags)
+
+        fixture.showChooser(requestedTag)
+        runCurrent()
+        fixture.complete("[]")
+        runCurrent()
+        val english = route.chooserRequests.value
+        assertEquals(ConnectionServicesState.Empty, route.chooserState(english, requestedTag))
+        requestedTag = "fr-CA"
+        assertEquals(ConnectionServicesState.Loading, route.chooserState(english, requestedTag))
+
+        fixture.showChooser(requestedTag)
+        runCurrent()
+        fixture.complete("[")
+        runCurrent()
+        val secondFrench = route.chooserRequests.value
+        assertEquals(ConnectionServicesState.Unavailable.InvalidCatalogue, route.chooserState(secondFrench, requestedTag))
+        retiredRetry()
+        runCurrent()
+        assertEquals(listOf("fr-CA", "en-US", "fr-CA"), fixture.requestedTags)
+
+        route.retryAction(secondFrench) { requestedTag }.invoke()
+        runCurrent()
+        fixture.complete("[]")
+        runCurrent()
+        assertEquals(ConnectionServicesState.Empty, route.chooserState(secondFrench, requestedTag))
+        assertEquals(listOf("fr-CA", "en-US", "fr-CA", "fr-CA"), fixture.requestedTags)
+    }
+
+    @Test
+    fun theDisclosureSheetUsesPaneLocalAnchorsAroundATabletopFold() {
+        val sheet = connectionSource("ConnectionServiceDisclosureSheet.kt")
+        assertTrue(sheet.contains("y = region.top.dp"))
+        val viewport = Regex("""\.height\(region\.height\.dp\)\s*\.clipToBounds\(\)\s*\.wrapContentHeight\(Alignment\.Top\)""")
+        assertTrue(viewport.containsMatchIn(sheet))
+
+        val window = WindowLayout(widthDp = 480f, heightDp = 800f, tabletop = false, hinge = null)
+        val pane = WindowRegion(left = 40f, top = 24f, right = 440f, bottom = 720f)
+        val lowerFold = window.copy(tabletop = true, hinge = WindowFold(vertical = false, start = 392f, end = 400f))
+        val upperFold = window.copy(tabletop = true, hinge = WindowFold(vertical = false, start = 350f, end = 500f))
+        for ((layout, expectedRegion) in listOf(
+            window to pane,
+            lowerFold to pane.copy(top = 400f),
+            upperFold to pane.copy(bottom = 350f),
+        )) {
+            val region = disclosureSheetRegion(layout, pane, startOnLeft = true)
+            assertEquals(expectedRegion, region)
+            for (contentHeight in listOf(250f, 900f)) {
+                val measuredHeight = contentHeight.coerceAtMost(region.height)
+                // Material's expanded anchor is viewport height minus measured sheet height.
+                val expandedTop = region.top + region.height - measuredHeight
+                assertEquals(expectedRegion.bottom - measuredHeight, expandedTop, 0f)
+                assertEquals(expectedRegion.bottom, expandedTop + measuredHeight, 0f)
+                assertTrue(expandedTop >= expectedRegion.top)
+            }
+        }
+    }
+
+    @Test
     fun theSameHandleReenrollmentFencesThePendingPreview() = runTest {
         val fixture = Fixture(this)
         val response = connectionServicesCatalogueFixture()
@@ -353,6 +443,30 @@ class ConnectionServicesRouteTest {
         assertEquals(ConnectionServicesState.Empty, fixture.state)
         assertNull(fixture.route.screen.preview)
         assertEquals(3, fixture.reads)
+    }
+
+    @Test
+    fun backDuringRevalidationCannotRepublishRowsAfterSilentCredentialWithdrawal() = runTest {
+        val fixture = Fixture(this)
+        val response = connectionServicesCatalogueFixture()
+        fixture.showChooser()
+        runCurrent()
+        fixture.complete(response)
+        runCurrent()
+        val screen = fixture.route.screen
+        screen.openDisclosure((fixture.state as ConnectionServicesState.Loaded).rows.single())
+        runCurrent()
+        assertEquals(2, fixture.reads)
+
+        fixture.credentialCurrent = false
+        assertEquals("zeta", screen.dismissDisclosure())
+        assertEquals(ConnectionServicesState.Loading, fixture.state)
+        assertNull(screen.preview)
+        fixture.complete(response)
+        runCurrent()
+        assertEquals(noAdmission, fixture.state)
+        assertNull(screen.preview)
+        assertEquals(5, fixture.verifications)
     }
 
     @Test

@@ -12,6 +12,7 @@ import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.drop
@@ -45,6 +46,7 @@ internal class ConnectionServicesRouteModel<Handle : Any>(
     val screen = ConnectionServicesScreenModel(scope)
 
     private val chooser = MutableStateFlow<ChooserRequest?>(null)
+    val chooserRequests = chooser.asStateFlow()
     private val admissionEpoch = MutableStateFlow(Any())
 
     init {
@@ -63,13 +65,33 @@ internal class ConnectionServicesRouteModel<Handle : Any>(
 
     @MainThread
     fun showChooser(requestedTag: String) {
-        if (isChooserLanguageCurrent(requestedTag)) return
+        if (chooser.value?.requestedTag == requestedTag) return
         screen.setSource(if (gateOpen.value) host.value else SidecarHostState.Off, null)
         screen.show()
         chooser.value = ChooserRequest(requestedTag)
     }
 
-    fun isChooserLanguageCurrent(requestedTag: String): Boolean = chooser.value?.requestedTag == requestedTag
+    fun isCurrentChooser(request: ChooserRequest?, requestedTag: String): Boolean =
+        request != null && chooser.value === request && request.requestedTag == requestedTag
+
+    /** A new resource configuration can compose before it has started its own request. */
+    @MainThread
+    fun chooserState(request: ChooserRequest?, requestedTag: String): ConnectionServicesState {
+        val state = screen.state
+        if (isCurrentChooser(request, requestedTag)) return state
+        if (chooser.value == null) return ConnectionServicesState.Hidden
+        val visibleHost = if (gateOpen.value) host.value else SidecarHostState.Off
+        return if (sidecarSurfaceRuns(visibleHost)) ConnectionServicesState.Loading else ConnectionServicesState.Host(visibleHost)
+    }
+
+    /** Retry belongs to the admission and language that presented the unavailable result. */
+    @MainThread
+    fun retryAction(request: ChooserRequest?, currentRequestedTag: () -> String): () -> Unit {
+        val scope = Scope(host.value, sidecars.value, gateOpen.value, request, admissionEpoch.value)
+        return {
+            if (isCurrentChooser(request, currentRequestedTag()) && current(scope)) screen.retry()
+        }
+    }
 
     @MainThread
     fun hideChooser() {
@@ -157,7 +179,7 @@ internal class ConnectionServicesRouteModel<Handle : Any>(
         false
     }
 
-    private class ChooserRequest(val requestedTag: String)
+    internal class ChooserRequest(val requestedTag: String)
 
     private class Scope<Handle>(
         val host: SidecarHostState,
