@@ -62,6 +62,8 @@ import com.bringyour.network.ui.login.ssoJwtPayload
 import com.bringyour.network.ui.login.requestBittensorChallenge
 import com.bringyour.network.ui.login.signInClientFailureMessage
 import com.bringyour.network.ui.login.signInErrorMessage
+import com.bringyour.network.ui.login.signInRefusalLine
+import com.bringyour.network.ui.login.signInRefusalMessage
 import com.bringyour.network.ui.wallet.SnWalletConnectExtras
 import com.bringyour.network.ui.wallet.Top200Bindings
 import com.bringyour.network.ui.wallet.forwardTop200SignLink
@@ -517,7 +519,7 @@ class LoginActivity : AppCompatActivity() {
         }
         if (error != null || authJwt.isNullOrEmpty()) {
             Log.i(TAG, "appleOAuthLogin: error: $error")
-            loginViewModel.setLoginError(error ?: getString(R.string.login_error))
+            loginViewModel.setLoginError(signInRefusalLine(error, getString(R.string.login_error)))
             return
         }
         // the token must carry the nonce this launch asked Apple for
@@ -566,7 +568,8 @@ class LoginActivity : AppCompatActivity() {
                         loginViewModel.setLoginError(err.message)
                     } else if (resultError != null) {
                         isLoadingAuthCode = false
-                        loginViewModel.setLoginError(signInErrorMessage(this@LoginActivity, resultError.code, resultError.message))
+                        // the server's words, else the generic line; the session limit's own
+                        loginViewModel.setLoginError(signInRefusalMessage(this@LoginActivity, resultError.code, resultError.message, getString(R.string.login_error)))
                     } else if (result == null) {
                         isLoadingAuthCode = false
                         loginViewModel.setLoginError(getString(R.string.login_error))
@@ -613,7 +616,7 @@ class LoginActivity : AppCompatActivity() {
             is SsoLoginOutcome.SignIn -> outcome.authJwt
             is SsoLoginOutcome.Failed -> {
                 Log.i(TAG, "googleOAuthLogin: error: ${outcome.error}")
-                loginViewModel.setLoginError(outcome.error ?: getString(R.string.login_error))
+                loginViewModel.setLoginError(signInRefusalLine(outcome.error, getString(R.string.login_error)))
                 return
             }
             SsoLoginOutcome.NoAttempt -> {
@@ -661,7 +664,8 @@ class LoginActivity : AppCompatActivity() {
                         loginViewModel.setLoginError(err.message)
                     } else if (resultError != null) {
                         isLoadingAuthCode = false
-                        loginViewModel.setLoginError(signInErrorMessage(this@LoginActivity, resultError.code, resultError.message))
+                        // the server's words, else the generic line; the session limit's own
+                        loginViewModel.setLoginError(signInRefusalMessage(this@LoginActivity, resultError.code, resultError.message, getString(R.string.login_error)))
                     } else if (result == null) {
                         isLoadingAuthCode = false
                         loginViewModel.setLoginError(getString(R.string.login_error))
@@ -749,7 +753,8 @@ class LoginActivity : AppCompatActivity() {
                         loginViewModel.setLoginError(err.message)
                     } else if (resultError != null) {
                         isLoadingAuthCode = false
-                        loginViewModel.setLoginError(signInErrorMessage(this@LoginActivity, resultError.code, resultError.message))
+                        // the server's words, else the generic line; the session limit's own
+                        loginViewModel.setLoginError(signInRefusalMessage(this@LoginActivity, resultError.code, resultError.message, getString(R.string.login_error)))
                     } else if (result == null) {
                         isLoadingAuthCode = false
                         loginViewModel.setLoginError(getString(R.string.login_error))

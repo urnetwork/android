@@ -15,9 +15,11 @@ import org.junit.Test
  * preferences with the flow it was started for, since the Custom Tab can
  * outlive the process, and a return finishes it only for that flow. A new X
  * account's network name starts with the api's suggestion from the X handle.
- * The sdk's Decode, Finish and error code are injected as the sdk words them
- * ("<code>: <message>"); its library does not load in these tests. Stores are
- * in memory.
+ * A refusal shows the server's words, the app's line only when there are none
+ * (owner, 2026-12-06, Question 90). The sdk's Decode, Finish, error code and
+ * refusal words are injected as the sdk words them ("<code>: <message>",
+ * SdkRefusalText); its library does not load in these tests. Stores are in
+ * memory.
  */
 class BrowserSignInTest {
 
@@ -44,6 +46,9 @@ class BrowserSignInTest {
 
     private val xReturn = "ur://oauth/x?state=synthetic-x-state&id_token=synthetic.id.token"
 
+    // the server's words for an X account without a confirmed email (server x callback)
+    private val noEmail = "Your X account has no confirmed email address. Add one in X's settings and try again, or sign in another way."
+
     private fun finishX(
         store: BrowserSignInStore,
         purpose: String,
@@ -55,6 +60,7 @@ class BrowserSignInTest {
         purpose,
         finish = finish,
         errorCodeOf = errorCodeOf,
+        refusalTextOf = SdkRefusalText::browserSignInRefusalText,
         log = {},
     )
 
@@ -149,8 +155,9 @@ class BrowserSignInTest {
         assertEquals(SsoOAuthReturnRoute.LOGIN, browserSignInReturnRoute(BrowserSignInProvider.X, store, "synthetic-x-state", stateOf))
     }
 
-    // a cancel shows nothing; an api without an X client says so; the api's own
-    // words for a refusal it worded are shown; anything else is the sign-in error
+    // a cancel shows nothing; an api without an X client says so; the server's
+    // words for a refusal it worded are shown, and a bare code or nothing is the
+    // sign-in error, as is anything else
     @Test
     fun anXRefusalEndsTheAttemptAndSaysWhy() {
         val cases = listOf(
@@ -158,8 +165,12 @@ class BrowserSignInTest {
                 BrowserSignInOutcome.Ignored,
             "${Sdk.BrowserSignInErrorCodeNotConfigured}: Sign in with X is not available yet" to
                 BrowserSignInOutcome.Failed(R.string.x_sign_in_unavailable),
-            "${Sdk.BrowserSignInErrorCodeFailed}: Your X account has no confirmed email" to
-                BrowserSignInOutcome.Failed(R.string.error_signing_in_with_x, "Your X account has no confirmed email"),
+            // X's refusal of an account without a confirmed email says what to do
+            "${Sdk.BrowserSignInErrorCodeFailed}: $noEmail" to
+                BrowserSignInOutcome.Failed(R.string.error_signing_in_with_x, noEmail),
+            // a code is no words for a person: the app's line
+            "${Sdk.BrowserSignInErrorCodeFailed}: invalid_request" to
+                BrowserSignInOutcome.Failed(R.string.error_signing_in_with_x),
             "${Sdk.BrowserSignInErrorCodeFailed}: " to
                 BrowserSignInOutcome.Failed(R.string.error_signing_in_with_x),
             "${Sdk.BrowserSignInErrorCodeNonceMismatch}: the identity token was not issued for this sign-in" to
@@ -187,15 +198,20 @@ class BrowserSignInTest {
     fun microsoftRefusalsKeepTheirOwnWords() {
         assertEquals(
             BrowserSignInOutcome.Failed(R.string.microsoft_sign_in_unavailable),
-            browserSignInRefusal(BrowserSignInProvider.MICROSOFT, Sdk.BrowserSignInErrorCodeNotConfigured, "not_configured: unavailable"),
+            browserSignInRefusal(BrowserSignInProvider.MICROSOFT, Sdk.BrowserSignInErrorCodeNotConfigured, ""),
         )
         assertEquals(
             BrowserSignInOutcome.Failed(R.string.error_signing_in_with_microsoft),
-            browserSignInRefusal(BrowserSignInProvider.MICROSOFT, Sdk.BrowserSignInErrorCodeExpired, "expired: too long"),
+            browserSignInRefusal(BrowserSignInProvider.MICROSOFT, Sdk.BrowserSignInErrorCodeExpired, ""),
         )
         assertEquals(
             BrowserSignInOutcome.Ignored,
-            browserSignInRefusal(BrowserSignInProvider.MICROSOFT, Sdk.BrowserSignInErrorCodeCancelled, "cancelled: cancelled"),
+            browserSignInRefusal(BrowserSignInProvider.MICROSOFT, Sdk.BrowserSignInErrorCodeCancelled, ""),
+        )
+        // the server's words for a refusal it worded
+        assertEquals(
+            BrowserSignInOutcome.Failed(R.string.error_signing_in_with_microsoft, "Sign in with your work account instead."),
+            browserSignInRefusal(BrowserSignInProvider.MICROSOFT, Sdk.BrowserSignInErrorCodeFailed, "Sign in with your work account instead."),
         )
     }
 

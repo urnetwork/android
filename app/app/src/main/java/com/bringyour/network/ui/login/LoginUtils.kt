@@ -721,8 +721,8 @@ fun browserSignInReturnRoute(
 sealed class BrowserSignInOutcome {
     // the identity token of the flow's attempt, for /auth/login or /auth/add-auth
     data class SignIn(val idToken: String) : BrowserSignInOutcome()
-    // the sign-in ended without a token: the line to show, the api's own words
-    // when it sent some (`message`), else `messageRes`
+    // the sign-in ended without a token: the line to show, the server's own
+    // words when it sent some a person can read (`message`), else `messageRes`
     data class Failed(@StringRes val messageRes: Int, val message: String? = null) : BrowserSignInOutcome()
     // nothing to show: a cancel, or a return that is not this flow's attempt (which keeps waiting)
     object Ignored : BrowserSignInOutcome()
@@ -730,28 +730,27 @@ sealed class BrowserSignInOutcome {
 
 /**
  * A refused return by its BrowserSignInErrorCode* `code`: a cancel shows
- * nothing, an api without the provider's sign-in says so, a refusal the api
- * worded (failed) shows its words, anything else is the sign-in error.
- * `message` is the sdk error's whole message, "<code>: <text>".
+ * nothing, an api without the provider's sign-in says so, and any other
+ * refusal shows the server's words (`refusalText`, the sdk's
+ * BrowserSignInRefusalText of the error: X's refusal of an account without a
+ * confirmed email, for one), else the sign-in error (SignInRefusal.kt).
  */
-fun browserSignInRefusal(provider: BrowserSignInProvider, code: String, message: String): BrowserSignInOutcome =
+fun browserSignInRefusal(provider: BrowserSignInProvider, code: String, refusalText: String): BrowserSignInOutcome =
     when (code) {
         Sdk.BrowserSignInErrorCodeCancelled -> BrowserSignInOutcome.Ignored
         Sdk.BrowserSignInErrorCodeNotConfigured -> BrowserSignInOutcome.Failed(provider.unavailableRes)
-        Sdk.BrowserSignInErrorCodeFailed -> BrowserSignInOutcome.Failed(
-            provider.errorRes,
-            message.substringAfter(": ", "").trim().ifEmpty { null },
-        )
-        else -> BrowserSignInOutcome.Failed(provider.errorRes)
+        else -> BrowserSignInOutcome.Failed(provider.errorRes, refusalText.ifEmpty { null })
     }
 
 /**
  * Finishes the provider's pending attempt started for `purpose` with the url
  * the browser returned (the sdk attempt's Finish). A return that is not the
  * attempt's (not_this_attempt) leaves it waiting, and so does a flow that did
- * not start it; any other answer ends it ([browserSignInRefusal]). Only the
- * error's code is read (Sdk.BrowserSignInErrorCodeOf). `finish`, `errorCodeOf`
- * and `log` are the sdk's and the platform's; tests pass their own.
+ * not start it; any other answer ends it ([browserSignInRefusal]). The error's
+ * code (Sdk.BrowserSignInErrorCodeOf) decides, and the server's words are
+ * shown only as the sdk reads them (Sdk.BrowserSignInRefusalText). `finish`,
+ * `errorCodeOf`, `refusalTextOf` and `log` are the sdk's and the platform's;
+ * tests pass their own.
  */
 fun finishBrowserSignIn(
     provider: BrowserSignInProvider,
@@ -762,6 +761,7 @@ fun finishBrowserSignIn(
         finishBrowserSignInAttempt(provider, encodedAttempt, url)
     },
     errorCodeOf: (message: String) -> String = { message -> Sdk.browserSignInErrorCodeOf(message) },
+    refusalTextOf: (message: String) -> String = { message -> Sdk.browserSignInRefusalText(message) },
     log: (String) -> Unit = { line -> Log.i("LoginUtils", line) },
 ): BrowserSignInOutcome {
     val pending = store.load()
@@ -779,7 +779,7 @@ fun finishBrowserSignIn(
             return BrowserSignInOutcome.Ignored
         }
         store.clear()
-        return browserSignInRefusal(provider, code, message)
+        return browserSignInRefusal(provider, code, refusalTextOf(message))
     }
     store.clear()
     if (idToken.isEmpty()) {
