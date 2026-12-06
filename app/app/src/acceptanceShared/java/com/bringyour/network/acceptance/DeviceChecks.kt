@@ -22,6 +22,7 @@ import java.util.regex.Pattern
  */
 
 internal enum class DeviceCheckCase(val wireValue: String) {
+    SIGN_IN_DEVICE("sign-in-device"),
     RAPID_RECONNECT("rapid-reconnect"),
     AIRPLANE_MODE("airplane-mode"),
     LOCAL_ROUTES("local-routes"),

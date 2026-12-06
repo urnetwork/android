@@ -139,6 +139,9 @@ that cell's other cases, from a fresh install of the cell's APK pair. Each case
 is its own instrumentation (`-e deviceCheck <case>`) with the data-plane
 account signed in through the UI:
 
+- `sign-in-device`: the sign-in itself, whose device is built off the main
+  thread: ready with its device published, the connect screen follows, and no
+  app-not-responding record. Every case's sign-in checks the first two.
 - `rapid-reconnect`: Connect, then Disconnect and Connect at once three times
   within 20 s; it ends Connected with one VPN network and one tun interface,
   pages load through the tunnel, and after a Disconnect nothing is left.

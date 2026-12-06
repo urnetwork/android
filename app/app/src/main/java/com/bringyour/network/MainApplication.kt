@@ -665,10 +665,11 @@ class MainApplication : Application(), Configuration.Provider {
     private val applicationStartupSettings = ApplicationStartupSettings()
 
     /**
-     * The saved sessions' devices, built and configured off the main thread
-     * and published on it (DeviceRestore, restoreSavedSession): the startup's,
-     * and a network space change's. One device thread, so restores run one at
-     * a time, in the order they began.
+     * The devices built and configured off the main thread and published on
+     * it (DeviceRestore): the saved sessions' (restoreSavedSession), the
+     * startup's and a network space change's, and a sign-in's (initDevice).
+     * One device thread, so they are built one at a time, in the order they
+     * began.
      */
     private val deviceRestoreExecutor by lazy {
         Executors.newSingleThreadExecutor { Thread(it, "device-restore") }
@@ -2931,33 +2932,6 @@ class MainApplication : Application(), Configuration.Provider {
         return persisted
     }
 
-    fun loginClient(byClientJwt: String): Boolean {
-        val attemptId = loginStartupTracker.ensureAttempt(LoginStartupStage.CLIENT_JWT_VALIDATION)
-        if (activeLoginRequest?.attemptId != attemptId && captureLoginRequest(attemptId) == null) return false
-        val identity = ClientJwtIdentity.decode(byClientJwt) as? ClientJwtIdentity.Valid
-        if (identity == null) {
-            loginStartupTracker.fail(
-                attemptId,
-                LoginStartupStage.CLIENT_JWT_VALIDATION,
-                LoginStartupFailure.CLIENT_JWT_INVALID,
-            )
-            return false
-        }
-        loginStartupTracker.recordAllocation(attemptId, identity.clientId)
-        return when (val result = startClientSession(byClientJwt)) {
-            ClientSessionStartResult.Ready -> loginStartupTracker.ready(attemptId, identity.clientId)
-            is ClientSessionStartResult.Failed -> {
-                loginStartupTracker.fail(
-                    attemptId,
-                    loginStageFor(result.failure),
-                    result.failure,
-                    identity.clientId,
-                )
-                false
-            }
-        }
-    }
-
     internal fun authenticateLoginClient(request: LoginRequest, callback: (LoginClientCompletion) -> Unit) {
         if (!isPendingLoginRequest(request)) {
             callback(LoginClientCompletion.Failed(LoginStartupFailure.STALE_ATTEMPT))
@@ -3009,33 +2983,47 @@ class MainApplication : Application(), Configuration.Provider {
     fun addLoginClientAllocationListener(listener: (LoginClientAllocation) -> Unit): () -> Unit =
         loginStartupTracker.addAllocationListener(listener)
 
-    private fun startClientSession(byClientJwt: String): ClientSessionStartResult {
+    /**
+     * The sign-in's client session (LoginClientCoordinator's starter):
+     * persists the client token, then brings its device up off the main
+     * thread (initDevice), and answers [completion] here, on the main thread,
+     * once the device is published or its start failed. Main thread.
+     */
+    private fun startClientSession(byClientJwt: String, completion: (ClientSessionStartResult) -> Unit) {
         val attemptId = loginStartupState.value.attemptId
-            ?: return ClientSessionStartResult.Failed(LoginStartupFailure.STALE_ATTEMPT)
+            ?: return completion(ClientSessionStartResult.Failed(LoginStartupFailure.STALE_ATTEMPT))
         if (!loginStartupTracker.pending(attemptId, LoginStartupStage.CLIENT_JWT_PERSISTENCE)) {
-            return ClientSessionStartResult.Failed(LoginStartupFailure.STALE_ATTEMPT)
+            return completion(ClientSessionStartResult.Failed(LoginStartupFailure.STALE_ATTEMPT))
         }
         val request = activeLoginRequest?.takeIf { it.attemptId == attemptId && isPendingLoginRequest(it) }
-            ?: return ClientSessionStartResult.Failed(LoginStartupFailure.STALE_ATTEMPT)
+            ?: return completion(ClientSessionStartResult.Failed(LoginStartupFailure.STALE_ATTEMPT))
         val localState = request.localState
         if (runCatching { localState.byClientJwt = byClientJwt }.isFailure) {
-            return ClientSessionStartResult.Failed(
-                LoginStartupFailure.CLIENT_JWT_PERSISTENCE_FAILED,
+            return completion(
+                ClientSessionStartResult.Failed(
+                    LoginStartupFailure.CLIENT_JWT_PERSISTENCE_FAILED,
+                ),
             )
         }
         authSessionOwner = Any()
         loginStartupTracker.pending(attemptId, LoginStartupStage.DEVICE_LOCAL_INITIALIZATION)
-        val deviceInitResult = try {
-            initDevice(byClientJwt)
+        val deviceStarted: (DeviceInitResult?) -> Unit = { deviceInitResult ->
+            completion(
+                when (deviceInitResult) {
+                    DeviceInitResult.Ready -> ClientSessionStartResult.Ready
+                    is DeviceInitResult.Failed ->
+                        ClientSessionStartResult.Failed(deviceInitResult.failure.asLoginStartupFailure())
+                    // the sign-in ended while its device was built: a sign-out,
+                    // another sign-in or another network space
+                    null -> ClientSessionStartResult.Failed(LoginStartupFailure.STALE_ATTEMPT)
+                },
+            )
+        }
+        try {
+            initDevice(byClientJwt, deviceStarted)
         } catch (_: Throwable) {
             runCatching { deviceManager.clearDevice() }
-            DeviceInitResult.Failed(DeviceInitFailure.DEVICE_LOCAL_CONFIGURATION_FAILED)
-        }
-        return when (val result = deviceInitResult) {
-            DeviceInitResult.Ready -> ClientSessionStartResult.Ready
-            is DeviceInitResult.Failed -> {
-                ClientSessionStartResult.Failed(result.failure.asLoginStartupFailure())
-            }
+            deviceStarted(DeviceInitResult.Failed(DeviceInitFailure.DEVICE_LOCAL_CONFIGURATION_FAILED))
         }
     }
 
@@ -3245,23 +3233,52 @@ class MainApplication : Application(), Configuration.Provider {
 
 
     /**
-     * Creates the signed-in device and makes it the device, on this thread:
-     * the sign-in's (startClientSession, main thread). The startup's restore
-     * builds its device off the main thread instead (restoreSavedSession).
+     * Brings the sign-in's device up (startClientSession) as a restore brings
+     * a saved session's (restoreSavedSession): the device it replaces, if
+     * any, goes first (DeviceManager.beginSignInDevice); the new one is built
+     * and configured on the device thread (deviceRestore,
+     * DeviceManager.buildDevice) and published here with its listeners
+     * (deviceInitialized), unless the sign-in ended meanwhile (a sign-out,
+     * another sign-in or another network space), when it is closed instead.
+     * Play Android vitals (A3c): the sign-in built and configured its device
+     * on the main thread, reading the stored jwt with the rest of its
+     * configuration. [completion] gets the publication's result here, after
+     * it, or null when the sign-in ended first. Main thread.
      */
-    private fun initDevice(byClientJwt: String): DeviceInitResult {
+    private fun initDevice(byClientJwt: String, completion: (DeviceInitResult?) -> Unit) {
         bindDeviceSessionHandlers()
-        val deviceInitResult = deviceManager.initDevice(
-            networkSpaceManagerProvider.getNetworkSpace(),
-            byClientJwt,
-            deviceDescription,
-            deviceSpec
+        val sessionOwner = authSessionOwner
+        val networkSpace = networkSpaceManagerProvider.getNetworkSpace()
+        val deviceGeneration = deviceManager.beginSignInDevice()
+        deviceRestore.startSignIn(
+            build = {
+                try {
+                    deviceManager.buildDevice(
+                        networkSpace,
+                        byClientJwt,
+                        deviceDescription,
+                        deviceSpec,
+                        deviceGeneration,
+                    )
+                } catch (_: Throwable) {
+                    DeviceBuild.Failed(DeviceInitFailure.DEVICE_LOCAL_CONFIGURATION_FAILED, deviceGeneration)
+                }
+            },
+            isCurrent = { authSessionOwner === sessionOwner },
+            publish = { build ->
+                try {
+                    deviceManager.publishDevice(build)?.also { published ->
+                        if (published == DeviceInitResult.Ready) deviceInitialized()
+                    }
+                } catch (_: Throwable) {
+                    // as a throw in the sign-in's start: no device
+                    runCatching { deviceManager.clearDevice() }
+                    DeviceInitResult.Failed(DeviceInitFailure.DEVICE_LOCAL_CONFIGURATION_FAILED)
+                }
+            },
+            discard = { build -> deviceManager.discardDevice(build) },
+            answered = completion,
         )
-        if (deviceInitResult !is DeviceInitResult.Ready) {
-            return deviceInitResult
-        }
-        deviceInitialized()
-        return DeviceInitResult.Ready
     }
 
     /**
@@ -3452,13 +3469,6 @@ class MainApplication : Application(), Configuration.Provider {
             LoginStartupFailure.DEVICE_LOCAL_CREATION_FAILED
         DeviceInitFailure.DEVICE_LOCAL_CONFIGURATION_FAILED ->
             LoginStartupFailure.DEVICE_LOCAL_CONFIGURATION_FAILED
-    }
-
-    private fun loginStageFor(failure: LoginStartupFailure): LoginStartupStage = when (failure) {
-        LoginStartupFailure.CLIENT_JWT_PERSISTENCE_FAILED ->
-            LoginStartupStage.CLIENT_JWT_PERSISTENCE
-        LoginStartupFailure.AUTH_LOGOUT -> LoginStartupStage.LOGOUT
-        else -> LoginStartupStage.DEVICE_LOCAL_INITIALIZATION
     }
 
     /**

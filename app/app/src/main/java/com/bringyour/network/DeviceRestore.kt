@@ -7,7 +7,8 @@ package com.bringyour.network
  * ran on its own thread, most of the startup's ANRs were the device's creation
  * (Sdk.newDeviceLocalWithMemoryTarget) and configuration (its preference
  * setters and local state reads), which the startup's completion still ran on
- * the main thread.
+ * the main thread. A sign-in's device is brought up the same way
+ * ([startSignIn]): the sign-in built and configured it on the main thread too.
  *
  * The main thread starts a restore and goes on. The device is built and
  * configured on the device thread, one restore at a time in the order they
@@ -67,6 +68,34 @@ internal class DeviceRestore(
                 }
             }
         }
+    }
+
+    /**
+     * A sign-in's device (MainApplication.startClientSession), [start]ed as a
+     * restore's: built on the device thread, then published on the main
+     * thread by [publish] while [isCurrent]. [answered] gets what [publish]
+     * answered, here, after it; null when the sign-in ended first or [publish]
+     * answered null (the device changed since the build began), the device
+     * then closed on the device thread by [discard].
+     */
+    fun <T> startSignIn(
+        build: () -> T,
+        isCurrent: () -> Boolean,
+        publish: (T) -> DeviceInitResult?,
+        discard: (T) -> Unit,
+        answered: (DeviceInitResult?) -> Unit,
+    ) {
+        var published: DeviceInitResult? = null
+        start(
+            build = build,
+            isCurrent = isCurrent,
+            publish = { built ->
+                published = publish(built)
+                published != null
+            },
+            discard = discard,
+            done = { answered(published) },
+        )
     }
 
     /** Runs [block] once no restore is running: at once when none is. */
