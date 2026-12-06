@@ -48,6 +48,13 @@ class ConnectionServicesStateTest {
     }
 
     @Test
+    fun aRepeatedUnknownFieldCannotHideAnInvalidLiteral() {
+        assertInvalid(
+            """[{"id":"zeta","name":"Zeta","features":$featuresJson,"extra":undefined,"extra":null}]""",
+        )
+    }
+
+    @Test
     fun serviceFieldsMustBePresentNonBlankAndCorrectlyTyped() {
         val valid = mapOf("id" to "\"zeta\"", "name" to "\"Zeta\"", "features" to featuresJson)
         for (field in listOf("id", "name")) {
@@ -93,7 +100,8 @@ class ConnectionServicesStateTest {
         val json = """
             [{
               "id":"zeta","name":"Zeta","account":{"label":"unused","values":[null,true,-2.5e+3]},
-              "features":[{"name":"read","words":" Read  items & notes. ","scopes":["unused"]}]
+              "extra":false,"extra":null,
+              "features":[{"name":"read","words":" Read  items & \"notes\". ","scopes":["undefined"]}]
             }]
         """.trimIndent()
 
@@ -103,7 +111,7 @@ class ConnectionServicesStateTest {
                     ConnectionServiceRow(
                         "zeta",
                         "Zeta",
-                        listOf(ConnectionServiceFeature("read", " Read  items & notes. ")),
+                        listOf(ConnectionServiceFeature("read", " Read  items & \"notes\". ")),
                         " Signed summary. ",
                     ),
                 ),

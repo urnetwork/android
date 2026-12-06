@@ -3,8 +3,6 @@ package com.bringyour.network.ui.settings.connections
 import com.bringyour.network.sidecar.SidecarHostState
 import com.bringyour.network.sidecar.SidecarJson
 import kotlinx.serialization.json.JsonArray
-import kotlinx.serialization.json.JsonElement
-import kotlinx.serialization.json.JsonNull
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
 
@@ -42,14 +40,13 @@ internal data class ConnectionServicesRead(
 
 internal fun decodeConnectionServices(read: ConnectionServicesRead): ConnectionServicesState {
     val invalid = ConnectionServicesState.Unavailable.InvalidCatalogue
-    if (read.catalogueJson.hasUnescapedControl()) return invalid
+    if (!read.catalogueJson.hasValidJsonTokens()) return invalid
     val catalogue = try {
         SidecarJson.parseToJsonElement(read.catalogueJson) as? JsonArray ?: return invalid
     } catch (_: IllegalArgumentException) {
         return invalid
     }
     if (catalogue.isEmpty()) return ConnectionServicesState.Empty
-    if (!catalogue.hasValidLiterals()) return invalid
 
     val serviceIds = mutableSetOf<String>()
     val services = catalogue.map { item ->
@@ -92,36 +89,29 @@ private fun JsonObject.requiredString(field: String): String? =
 
 private val jsonNumber = Regex("""-?(?:0|[1-9][0-9]*)(?:\.[0-9]+)?(?:[eE][+-]?[0-9]+)?""")
 
-// The tree parser can preserve bare tokens and unescaped string controls.
-private fun JsonElement.hasValidLiterals(): Boolean {
-    val pending = ArrayDeque<JsonElement>()
-    pending.addLast(this)
-    while (pending.isNotEmpty()) {
-        when (val item = pending.removeLast()) {
-            is JsonArray -> pending.addAll(item)
-            is JsonObject -> pending.addAll(item.values)
-            is JsonPrimitive -> {
-                if (!item.isString && item != JsonNull &&
-                    item.content != "true" && item.content != "false" && !jsonNumber.matches(item.content)
-                ) {
-                    return false
-                }
-            }
-        }
-    }
-    return true
-}
+private fun String.isJsonLiteral(): Boolean =
+    this == "null" || this == "true" || this == "false" || jsonNumber.matches(this)
 
-private fun String.hasUnescapedControl(): Boolean {
+// Check each raw literal before the tree parser can replace a repeated object's value.
+private fun String.hasValidJsonTokens(): Boolean {
     var inString = false
     var escaped = false
-    for (character in this) {
-        if (character < ' ' && (inString || character !in "\t\r\n")) return true
-        when {
-            escaped -> escaped = false
-            character == '\\' && inString -> escaped = true
-            character == '"' -> inString = !inString
+    var literalStart = -1
+    for ((index, character) in withIndex()) {
+        if (inString) {
+            if (character < ' ') return false
+            when {
+                escaped -> escaped = false
+                character == '\\' -> escaped = true
+                character == '"' -> inString = false
+            }
+        } else if (character in " \t\r\n{}[],:\"") {
+            if (literalStart >= 0 && !substring(literalStart, index).isJsonLiteral()) return false
+            literalStart = -1
+            inString = character == '"'
+        } else if (literalStart < 0) {
+            literalStart = index
         }
     }
-    return false
+    return !inString && (literalStart < 0 || substring(literalStart).isJsonLiteral())
 }
