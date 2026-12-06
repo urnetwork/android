@@ -58,6 +58,7 @@ import com.bringyour.network.ui.login.launchBittensorBridge
 import com.bringyour.network.ui.login.launchBrowserSignIn
 import com.bringyour.network.ui.login.rememberSsoSignInStack
 import com.bringyour.network.ui.login.requestAndSignSolanaChallenge
+import com.bringyour.network.ui.login.signInRefusalLine
 import com.bringyour.network.ui.login.signedInErrorMessage
 import com.bringyour.network.ui.login.solanaWalletFailureText
 import com.bringyour.network.ui.login.ssoJwtPayload
@@ -283,6 +284,8 @@ fun AddAuthMethodSheet(
     // the browser flows (Apple everywhere, Google on github) return through the
     // LoginActivity (ur://oauth/<provider>), which hands an add attempt's
     // return here; a login never takes it. Adding never changes the session jwt.
+    // A single sign-on refusal shows the server's words, else the generic line
+    // (SignInRefusal.kt)
     val ssoReturn by SsoAddSignInReturns.pending.collectAsState()
     LaunchedEffect(ssoReturn) {
         val r = SsoAddSignInReturns.take() ?: return@LaunchedEffect
@@ -306,11 +309,11 @@ fun AddAuthMethodSheet(
                         Toast.makeText(context, context.getString(addedMessage), Toast.LENGTH_SHORT).show()
                         onAdded()
                     },
-                    { refusal -> addError = refusal.message }
+                    { refusal -> addError = signInRefusalLine(refusal.message, context.getString(R.string.login_error)) }
                 )
             }
             is SsoAddOutcome.Failed -> {
-                addError = outcome.error ?: context.getString(R.string.login_error)
+                addError = signInRefusalLine(outcome.error, context.getString(R.string.login_error))
             }
             SsoAddOutcome.Stray -> {}
         }
@@ -340,7 +343,7 @@ fun AddAuthMethodSheet(
                         Toast.makeText(context, context.getString(r.provider.addedRes), Toast.LENGTH_SHORT).show()
                         onAdded()
                     },
-                    { refusal -> addError = refusal.message }
+                    { refusal -> addError = signInRefusalLine(refusal.message, context.getString(R.string.login_error)) }
                 )
             }
             is BrowserSignInOutcome.Failed -> {
@@ -497,7 +500,7 @@ fun AddAuthMethodSheet(
                         GoogleAddAuthButton(
                             addAuth = { args, onSuccess, onError ->
                                 flow.add(AddedSignInMethod.GOOGLE, args, "", onSuccess) { refusal ->
-                                    onError(refusal.message)
+                                    onError(signInRefusalLine(refusal.message, context.getString(R.string.login_error)))
                                 }
                             },
                             isAddingAuth = ssoInFlight,

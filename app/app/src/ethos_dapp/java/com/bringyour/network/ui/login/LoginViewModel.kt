@@ -271,7 +271,8 @@ class LoginViewModel @Inject constructor(
                         setLoginError(err.message)
                         setGoogleAuthInProgress(false)
                     } else if (result.error != null) {
-                        setLoginError(signInErrorMessage(ctx, result.error.code, result.error.message))
+                        // the server's words, else Google's generic line; the session limit's own
+                        setLoginError(signInRefusalMessage(ctx, result.error.code, result.error.message, ctx.getString(R.string.error_signing_in_with_google)))
                         setGoogleAuthInProgress(false)
                     } else if (result.authAllowed != null) {
                         val authAllowed = mutableListOf<String>()

@@ -339,7 +339,8 @@ fun LoginCreateNetwork(
                     }
                 } else if (result.error != null) {
                     // a pasted signature from another account than the entered
-                    // address names the wallet; any other refusal reads as sent
+                    // address names the wallet; any other refusal shows the
+                    // server's words, else the screen's generic line (SignInRefusal.kt)
                     val mismatchWallet = bittensorSignatureMismatchWallet(
                         result.error.code,
                         (params as? LoginCreateNetworkParams.LoginCreateWalletParams)?.manualWalletId,
@@ -347,7 +348,7 @@ fun LoginCreateNetwork(
                     scope.launch {
                         if (!application.ownsLoginRequest(request)) return@launch
                         createNetworkError = mismatchWallet?.let { bittensorSignatureMismatchText(context, it) }
-                            ?: signInErrorMessage(context, result.error.code, result.error.message)
+                            ?: signInRefusalMessage(context, result.error.code, result.error.message, createNetworkErrorMsg)
                         inProgress = false
                     }
                 } else if (result.network != null && result.network.byJwt.isNotEmpty()) {
