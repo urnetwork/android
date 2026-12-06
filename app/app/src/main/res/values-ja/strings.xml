@@ -733,6 +733,7 @@
     <string name="error_sending_verification_code">確認コードの送信中にエラーが発生しました。</string>
     <string name="error_signing_in_with_google">Google でのサインイン中にエラーが発生しました</string>
     <string name="error_signing_in_with_microsoft">Microsoft でのサインイン中にエラーが発生しました</string>
+    <string name="error_signing_in_with_x">X でのサインイン中にエラーが発生しました</string>
     <string name="error_updating_device_name">デバイス名の更新中にエラーが発生しました。</string>
     <string name="exclude_app">VPNから除外</string>
     <string name="exclude_app_description">このアプリはトンネルを迂回します。</string>
@@ -1402,6 +1403,7 @@
     <string name="sessions_kind_sso">シングルサインオン</string>
     <string name="sessions_kind_verify">確認コード</string>
     <string name="sessions_kind_wallet">ウォレット</string>
+    <string name="sessions_kind_x">X</string>
     <string name="sessions_last_use_unavailable">最終使用日時は不明です</string>
     <string name="sessions_last_used">最終使用: %1$s</string>
     <string name="sessions_last_used_help">「最終使用」は、サーバーが確認した最新のサインインアクティビティです。数分遅れることがあり、場所はおおよその位置です。</string>
@@ -1451,6 +1453,8 @@
     <string name="sign_in_with_microsoft">Microsoft でサインイン</string>
     <string name="sign_in_with_microsoft_to_add_it">Microsoftでサインインして、サインイン方法として追加します。</string>
     <string name="sign_in_with_seedphrase">シードフレーズでサインイン</string>
+    <string name="sign_in_with_x">X でサインイン</string>
+    <string name="sign_in_with_x_to_add_it">Xでサインインして、サインイン方法として追加します。</string>
     <string name="sign_in_with_your_apple_id_to">Apple IDでサインインして、サインイン方法として追加します。</string>
     <string name="sign_out">サインアウト</string>
     <string name="site_app_contracts">契約</string>
@@ -1761,6 +1765,9 @@
     <string name="window_type_speed">ストリーミング</string>
     <string name="with_urnetwork">URnetworkで</string>
     <string name="write_it_down_and_store_it_somewhere">書き留めて安全な場所に保管してください。紛失すると、アカウントにアクセスできなくなります。</string>
+    <string name="x">X</string>
+    <string name="x_sign_in_method_added">Xのサインイン方法を追加しました</string>
+    <string name="x_sign_in_unavailable">X でのサインインはまだご利用いただけません。別の方法でサインインしてください。</string>
     <string name="yes">はい</string>
     <string name="you_get_free_data_every_day">毎日無料のデータを受け取れます。</string>
     <string name="you_re_premium">あなたはプレミアムです。</string>

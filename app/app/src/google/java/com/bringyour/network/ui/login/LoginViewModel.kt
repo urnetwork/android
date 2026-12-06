@@ -51,8 +51,11 @@ class LoginViewModel @Inject constructor(
     var appleAuthInProgress by mutableStateOf(false)
         private set
 
-    // Microsoft's sign-in round trip is in the browser too (launchMicrosoftSignIn)
+    // Microsoft's and X's sign-in round trips are in the browser too (launchBrowserSignIn)
     var microsoftAuthInProgress by mutableStateOf(false)
+        private set
+
+    var xAuthInProgress by mutableStateOf(false)
         private set
 
     var isValidUserAuth by mutableStateOf(false)
@@ -391,6 +394,10 @@ class LoginViewModel @Inject constructor(
 
     val setMicrosoftAuthInProgress: (Boolean) -> Unit = { inProgress ->
         microsoftAuthInProgress = inProgress
+    }
+
+    val setXAuthInProgress: (Boolean) -> Unit = { inProgress ->
+        xAuthInProgress = inProgress
     }
 
     val setUserAuth: (TextFieldValue) -> Unit = { newValue ->

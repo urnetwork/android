@@ -733,6 +733,7 @@
     <string name="error_sending_verification_code">هنگام ارسال کد تأیید خطایی رخ داد.</string>
     <string name="error_signing_in_with_google">خطا در ورود با Google</string>
     <string name="error_signing_in_with_microsoft">خطا در ورود با Microsoft</string>
+    <string name="error_signing_in_with_x">خطا در ورود با X</string>
     <string name="error_updating_device_name">هنگام به‌روزرسانی نام دستگاه خطایی رخ داد.</string>
     <string name="exclude_app">مستثنا کردن از VPN</string>
     <string name="exclude_app_description">این برنامه تونل را دور می‌زند.</string>
@@ -1402,6 +1403,7 @@
     <string name="sessions_kind_sso">ورود یکپارچه</string>
     <string name="sessions_kind_verify">کد تأیید</string>
     <string name="sessions_kind_wallet">کیف پول</string>
+    <string name="sessions_kind_x">X</string>
     <string name="sessions_last_use_unavailable">زمان آخرین استفاده در دسترس نیست</string>
     <string name="sessions_last_used">آخرین استفاده: %1$s</string>
     <string name="sessions_last_used_help">«آخرین استفاده» جدیدترین فعالیتی است که سرور از این ورود ثبت کرده است. این زمان ممکن است چند دقیقه عقب باشد و مکان تقریبی است.</string>
@@ -1451,6 +1453,8 @@
     <string name="sign_in_with_microsoft">ورود با Microsoft</string>
     <string name="sign_in_with_microsoft_to_add_it">برای افزودن Microsoft به‌عنوان روش ورود، با Microsoft وارد شوید.</string>
     <string name="sign_in_with_seedphrase">ورود با عبارت بازیابی</string>
+    <string name="sign_in_with_x">ورود با X</string>
+    <string name="sign_in_with_x_to_add_it">برای افزودن X به‌عنوان روش ورود، با X وارد شوید.</string>
     <string name="sign_in_with_your_apple_id_to">برای افزودن Apple ID به‌عنوان روش ورود، با Apple ID خود وارد شوید.</string>
     <string name="sign_out">خروج از حساب</string>
     <string name="site_app_contracts">قراردادها</string>
@@ -1761,6 +1765,9 @@
     <string name="window_type_speed">استریم</string>
     <string name="with_urnetwork">با URnetwork</string>
     <string name="write_it_down_and_store_it_somewhere">آن را یادداشت کنید و در جای امنی نگه دارید. اگر آن را گم کنید، دسترسی به حساب خود را از دست می‌دهید.</string>
+    <string name="x">X</string>
+    <string name="x_sign_in_method_added">روش ورود با X اضافه شد</string>
+    <string name="x_sign_in_unavailable">ورود با X هنوز در دسترس نیست. روش دیگری را برای ورود امتحان کنید.</string>
     <string name="yes">بله</string>
     <string name="you_get_free_data_every_day">هر روز دادهٔ رایگان دریافت می‌کنید.</string>
     <string name="you_re_premium">شما کاربر پریمیوم هستید.</string>

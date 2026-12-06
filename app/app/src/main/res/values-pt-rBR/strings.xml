@@ -733,6 +733,7 @@
     <string name="error_sending_verification_code">Ocorreu um erro ao enviar o código de verificação.</string>
     <string name="error_signing_in_with_google">Erro ao fazer login com o Google</string>
     <string name="error_signing_in_with_microsoft">Erro ao fazer login com o Microsoft</string>
+    <string name="error_signing_in_with_x">Erro ao fazer login com o X</string>
     <string name="error_updating_device_name">Ocorreu um erro ao atualizar o nome do dispositivo.</string>
     <string name="exclude_app">Excluir da VPN</string>
     <string name="exclude_app_description">Este app contorna o túnel.</string>
@@ -1402,6 +1403,7 @@
     <string name="sessions_kind_sso">Login único</string>
     <string name="sessions_kind_verify">Código de verificação</string>
     <string name="sessions_kind_wallet">Carteira</string>
+    <string name="sessions_kind_x">X</string>
     <string name="sessions_last_use_unavailable">Último uso indisponível</string>
     <string name="sessions_last_used">Último uso: %1$s</string>
     <string name="sessions_last_used_help">\"Último uso\" é a atividade de login mais recente que o servidor registrou. Pode ter alguns minutos de atraso, e a localização é aproximada.</string>
@@ -1451,6 +1453,8 @@
     <string name="sign_in_with_microsoft">Entrar com Microsoft</string>
     <string name="sign_in_with_microsoft_to_add_it">Entre com o Microsoft para adicioná-lo como método de login.</string>
     <string name="sign_in_with_seedphrase">Entrar com a frase-semente</string>
+    <string name="sign_in_with_x">Entrar com X</string>
+    <string name="sign_in_with_x_to_add_it">Entre com o X para adicioná-lo como método de login.</string>
     <string name="sign_in_with_your_apple_id_to">Entre com seu Apple ID para adicioná-lo como método de login.</string>
     <string name="sign_out">Sair</string>
     <string name="site_app_contracts">Contratos</string>
@@ -1761,6 +1765,9 @@
     <string name="window_type_speed">Streaming</string>
     <string name="with_urnetwork">com a URnetwork</string>
     <string name="write_it_down_and_store_it_somewhere">Anote-a e guarde-a em um local seguro. Se você perdê-la, perderá o acesso à sua conta.</string>
+    <string name="x">X</string>
+    <string name="x_sign_in_method_added">Método de login X adicionado</string>
+    <string name="x_sign_in_unavailable">O login com X ainda não está disponível. Tente outra forma de entrar.</string>
     <string name="yes">Sim</string>
     <string name="you_get_free_data_every_day">Você recebe dados grátis todos os dias.</string>
     <string name="you_re_premium">Você é premium.</string>

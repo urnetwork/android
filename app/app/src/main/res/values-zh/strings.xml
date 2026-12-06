@@ -733,6 +733,7 @@
     <string name="error_sending_verification_code">发送验证码时出错。</string>
     <string name="error_signing_in_with_google">使用 Google 登录时出错</string>
     <string name="error_signing_in_with_microsoft">使用 Microsoft 登录时出错</string>
+    <string name="error_signing_in_with_x">使用 X 登录时出错</string>
     <string name="error_updating_device_name">更新设备名称时出错。</string>
     <string name="exclude_app">从 VPN 排除</string>
     <string name="exclude_app_description">此应用将绕过隧道。</string>
@@ -1402,6 +1403,7 @@
     <string name="sessions_kind_sso">单点登录</string>
     <string name="sessions_kind_verify">邮箱/短信验证码</string>
     <string name="sessions_kind_wallet">钱包</string>
+    <string name="sessions_kind_x">X</string>
     <string name="sessions_last_use_unavailable">暂无上次使用时间</string>
     <string name="sessions_last_used">上次使用：%1$s</string>
     <string name="sessions_last_used_help">“上次使用”是服务器看到的最近一次登录活动。它可能会延迟几分钟，位置也只是大致位置。</string>
@@ -1451,6 +1453,8 @@
     <string name="sign_in_with_microsoft">使用 Microsoft 登录</string>
     <string name="sign_in_with_microsoft_to_add_it">使用 Microsoft 登录，将其添加为登录方式。</string>
     <string name="sign_in_with_seedphrase">使用助记词登录</string>
+    <string name="sign_in_with_x">使用 X 登录</string>
+    <string name="sign_in_with_x_to_add_it">使用 X 登录，将其添加为登录方式。</string>
     <string name="sign_in_with_your_apple_id_to">使用你的 Apple ID 登录，将其添加为登录方式。</string>
     <string name="sign_out">退出登录</string>
     <string name="site_app_contracts">合约</string>
@@ -1761,6 +1765,9 @@
     <string name="window_type_speed">流媒体</string>
     <string name="with_urnetwork">使用 URnetwork</string>
     <string name="write_it_down_and_store_it_somewhere">请抄写下来并存放在安全的地方。一旦丢失，你将无法再访问你的账户。</string>
+    <string name="x">X</string>
+    <string name="x_sign_in_method_added">已添加 X 登录方式</string>
+    <string name="x_sign_in_unavailable">X 登录暂不可用。请尝试其他登录方式。</string>
     <string name="yes">是</string>
     <string name="you_get_free_data_every_day">您每天都能获得免费流量。</string>
     <string name="you_re_premium">您已是高级会员。</string>

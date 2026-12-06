@@ -180,10 +180,13 @@ class ProfileViewModel @Inject constructor(
         networkUser = nu
         setNetworkNameTextFieldValue(TextFieldValue(nu?.networkName ?: ""))
         _needsNameClaim.value = nu?.let {
+            // Microsoft and X identify the account as Google and Apple do
             val hasIdentityMethod = authTypesContains(it.authTypes, "email") ||
                 authTypesContains(it.authTypes, "phone") ||
                 authTypesContains(it.authTypes, "google") ||
                 authTypesContains(it.authTypes, "apple") ||
+                authTypesContains(it.authTypes, "microsoft") ||
+                authTypesContains(it.authTypes, "x") ||
                 authTypesContains(it.authTypes, "solana")
             !hasIdentityMethod
         } ?: false

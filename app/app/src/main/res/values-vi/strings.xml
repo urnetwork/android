@@ -733,6 +733,7 @@
     <string name="error_sending_verification_code">Đã xảy ra lỗi khi gửi mã xác minh.</string>
     <string name="error_signing_in_with_google">Lỗi khi đăng nhập bằng Google</string>
     <string name="error_signing_in_with_microsoft">Lỗi khi đăng nhập bằng Microsoft</string>
+    <string name="error_signing_in_with_x">Lỗi khi đăng nhập bằng X</string>
     <string name="error_updating_device_name">Đã xảy ra lỗi khi cập nhật tên thiết bị.</string>
     <string name="exclude_app">Loại trừ khỏi VPN</string>
     <string name="exclude_app_description">Ứng dụng này bỏ qua đường hầm.</string>
@@ -1402,6 +1403,7 @@
     <string name="sessions_kind_sso">Đăng nhập một lần</string>
     <string name="sessions_kind_verify">Mã xác minh</string>
     <string name="sessions_kind_wallet">Ví</string>
+    <string name="sessions_kind_x">X</string>
     <string name="sessions_last_use_unavailable">Không có thông tin lần sử dụng cuối</string>
     <string name="sessions_last_used">Sử dụng lần cuối %1$s</string>
     <string name="sessions_last_used_help">Sử dụng lần cuối là hoạt động đăng nhập gần đây nhất mà máy chủ ghi nhận. Thông tin này có thể chậm vài phút và vị trí chỉ là ước tính.</string>
@@ -1451,6 +1453,8 @@
     <string name="sign_in_with_microsoft">Đăng nhập bằng Microsoft</string>
     <string name="sign_in_with_microsoft_to_add_it">Đăng nhập bằng Microsoft để thêm làm phương thức đăng nhập.</string>
     <string name="sign_in_with_seedphrase">Đăng nhập bằng cụm từ khôi phục</string>
+    <string name="sign_in_with_x">Đăng nhập bằng X</string>
+    <string name="sign_in_with_x_to_add_it">Đăng nhập bằng X để thêm làm phương thức đăng nhập.</string>
     <string name="sign_in_with_your_apple_id_to">Đăng nhập bằng Apple ID của bạn để thêm làm phương thức đăng nhập.</string>
     <string name="sign_out">Đăng xuất</string>
     <string name="site_app_contracts">Hợp đồng</string>
@@ -1761,6 +1765,9 @@
     <string name="window_type_speed">Phát trực tuyến</string>
     <string name="with_urnetwork">cùng URnetwork</string>
     <string name="write_it_down_and_store_it_somewhere">Hãy ghi lại và cất giữ ở nơi an toàn. Nếu làm mất, bạn sẽ mất quyền truy cập vào tài khoản.</string>
+    <string name="x">X</string>
+    <string name="x_sign_in_method_added">Đã thêm phương thức đăng nhập X</string>
+    <string name="x_sign_in_unavailable">Đăng nhập bằng X chưa khả dụng. Hãy thử cách đăng nhập khác.</string>
     <string name="yes">Có</string>
     <string name="you_get_free_data_every_day">Bạn nhận dữ liệu miễn phí mỗi ngày.</string>
     <string name="you_re_premium">Bạn là thành viên cao cấp.</string>

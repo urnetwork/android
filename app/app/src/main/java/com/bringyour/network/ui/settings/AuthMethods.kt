@@ -33,7 +33,7 @@ fun parseAuthMethods(networkUser: NetworkUser): List<String> {
     return methods
 }
 
-/** A sign-in method's name as the settings list shows it; Google and Apple are names everywhere. */
+/** A sign-in method's name as the settings list shows it; Google, Apple, Microsoft and X are names everywhere. */
 @Composable
 fun methodDisplayName(method: String): String {
     return when (method) {
@@ -42,6 +42,7 @@ fun methodDisplayName(method: String): String {
         "google" -> "Google"
         "apple" -> "Apple"
         "microsoft" -> stringResource(id = R.string.microsoft)
+        "x" -> stringResource(id = R.string.x)
         "solana" -> stringResource(id = R.string.solana_wallet)
         "seedphrase" -> stringResource(id = R.string.seedphrase)
         else -> method.replaceFirstChar { it.uppercase() }

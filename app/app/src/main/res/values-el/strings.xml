@@ -733,6 +733,7 @@
     <string name="error_sending_verification_code">Παρουσιάστηκε σφάλμα κατά την αποστολή του κωδικού επαλήθευσης.</string>
     <string name="error_signing_in_with_google">Σφάλμα σύνδεσης με Google</string>
     <string name="error_signing_in_with_microsoft">Σφάλμα σύνδεσης με Microsoft</string>
+    <string name="error_signing_in_with_x">Σφάλμα σύνδεσης με X</string>
     <string name="error_updating_device_name">Παρουσιάστηκε σφάλμα κατά την ενημέρωση του ονόματος της συσκευής.</string>
     <string name="exclude_app">Εξαίρεση από το VPN</string>
     <string name="exclude_app_description">Αυτή η εφαρμογή παρακάμπτει το τούνελ.</string>
@@ -1402,6 +1403,7 @@
     <string name="sessions_kind_sso">Ενιαία σύνδεση</string>
     <string name="sessions_kind_verify">Κωδικός επαλήθευσης</string>
     <string name="sessions_kind_wallet">Πορτοφόλι</string>
+    <string name="sessions_kind_x">X</string>
     <string name="sessions_last_use_unavailable">Η τελευταία χρήση δεν είναι διαθέσιμη</string>
     <string name="sessions_last_used">Τελευταία χρήση: %1$s</string>
     <string name="sessions_last_used_help">Η «Τελευταία χρήση» είναι η πιο πρόσφατη δραστηριότητα σύνδεσης που κατέγραψε ο διακομιστής. Μπορεί να καθυστερεί λίγα λεπτά και η τοποθεσία είναι κατά προσέγγιση.</string>
@@ -1451,6 +1453,8 @@
     <string name="sign_in_with_microsoft">Σύνδεση με Microsoft</string>
     <string name="sign_in_with_microsoft_to_add_it">Συνδεθείτε με Microsoft για να το προσθέσετε ως μέθοδο σύνδεσης.</string>
     <string name="sign_in_with_seedphrase">Σύνδεση με φράση ανάκτησης</string>
+    <string name="sign_in_with_x">Σύνδεση με X</string>
+    <string name="sign_in_with_x_to_add_it">Συνδεθείτε με X για να το προσθέσετε ως μέθοδο σύνδεσης.</string>
     <string name="sign_in_with_your_apple_id_to">Συνδεθείτε με το Apple ID σας για να το προσθέσετε ως μέθοδο σύνδεσης.</string>
     <string name="sign_out">Αποσύνδεση</string>
     <string name="site_app_contracts">Συμβόλαια</string>
@@ -1761,6 +1765,9 @@
     <string name="window_type_speed">Ροή</string>
     <string name="with_urnetwork">με το URnetwork</string>
     <string name="write_it_down_and_store_it_somewhere">Γράψτε την και φυλάξτε την σε ασφαλές μέρος. Αν τη χάσετε, θα χάσετε την πρόσβαση στον λογαριασμό σας.</string>
+    <string name="x">X</string>
+    <string name="x_sign_in_method_added">Η μέθοδος σύνδεσης X προστέθηκε</string>
+    <string name="x_sign_in_unavailable">Η σύνδεση με X δεν είναι ακόμα διαθέσιμη. Δοκιμάστε άλλον τρόπο σύνδεσης.</string>
     <string name="yes">Ναι</string>
     <string name="you_get_free_data_every_day">Λαμβάνετε δωρεάν δεδομένα κάθε μέρα.</string>
     <string name="you_re_premium">Είστε premium.</string>

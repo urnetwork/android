@@ -733,6 +733,7 @@
     <string name="error_sending_verification_code">Při odesílání ověřovacího kódu došlo k chybě.</string>
     <string name="error_signing_in_with_google">Chyba při přihlašování přes Google</string>
     <string name="error_signing_in_with_microsoft">Chyba při přihlašování přes Microsoft</string>
+    <string name="error_signing_in_with_x">Chyba při přihlašování přes X</string>
     <string name="error_updating_device_name">Při aktualizaci názvu zařízení došlo k chybě.</string>
     <string name="exclude_app">Vyloučit z VPN</string>
     <string name="exclude_app_description">Tato aplikace obchází tunel.</string>
@@ -1402,6 +1403,7 @@
     <string name="sessions_kind_sso">Jednotné přihlášení</string>
     <string name="sessions_kind_verify">Potvrzovací kód</string>
     <string name="sessions_kind_wallet">Peněženka</string>
+    <string name="sessions_kind_x">X</string>
     <string name="sessions_last_use_unavailable">Poslední použití není k dispozici</string>
     <string name="sessions_last_used">Naposledy použito: %1$s</string>
     <string name="sessions_last_used_help">„Naposledy použito“ ukazuje nejnovější aktivitu přihlášení, kterou server zaznamenal. Může se o několik minut opožďovat a poloha je přibližná.</string>
@@ -1451,6 +1453,8 @@
     <string name="sign_in_with_microsoft">Přihlásit se pomocí Microsoft</string>
     <string name="sign_in_with_microsoft_to_add_it">Přihlaste se přes Microsoft a přidejte jej jako způsob přihlášení.</string>
     <string name="sign_in_with_seedphrase">Přihlásit se pomocí seed fráze</string>
+    <string name="sign_in_with_x">Přihlásit se pomocí X</string>
+    <string name="sign_in_with_x_to_add_it">Přihlaste se přes X a přidejte jej jako způsob přihlášení.</string>
     <string name="sign_in_with_your_apple_id_to">Přihlaste se pomocí svého Apple ID a přidejte jej jako způsob přihlášení.</string>
     <string name="sign_out">Odhlásit se</string>
     <string name="site_app_contracts">Kontrakty</string>
@@ -1761,6 +1765,9 @@
     <string name="window_type_speed">Streamování</string>
     <string name="with_urnetwork">se sítí URnetwork</string>
     <string name="write_it_down_and_store_it_somewhere">Zapište si ji a uložte na bezpečné místo. Pokud ji ztratíte, přijdete o přístup ke svému účtu.</string>
+    <string name="x">X</string>
+    <string name="x_sign_in_method_added">Způsob přihlášení X byl přidán</string>
+    <string name="x_sign_in_unavailable">Přihlášení pomocí X zatím není k dispozici. Zkuste se přihlásit jinak.</string>
     <string name="yes">Ano</string>
     <string name="you_get_free_data_every_day">Každý den dostáváte data zdarma.</string>
     <string name="you_re_premium">Jste prémium.</string>

@@ -1,7 +1,9 @@
 package com.bringyour.network.ui.settings
 
 import com.bringyour.network.ui.login.BITTENSOR_BLOCKCHAIN
+import com.bringyour.network.ui.login.BrowserSignInProvider
 import com.bringyour.network.ui.login.SSO_OAUTH_PURPOSE_ADD
+import com.bringyour.network.ui.login.SsoSignInMethod
 import com.bringyour.network.ui.login.SsoOAuthAttempts
 import com.bringyour.network.ui.login.SsoOAuthReturn
 import com.bringyour.network.ui.login.SsoProvider
@@ -17,26 +19,30 @@ import kotlinx.coroutines.flow.asStateFlow
 
 /**
  * The add sign-in method sheet's options, the same on every app (ur.io
- * AddSignInSheet, apple AddAuthSheetMethods): Apple, Google, Microsoft, a
- * wallet (Solana or Bittensor), and an email or phone with a code. Apple,
- * Google and Microsoft are offered where the flavor's login offers them
- * (BRINGYOUR_BUNDLE_SSO_GOOGLE): every flavor now. The Play services flavors
+ * AddSignInSheet, apple AddAuthSheetMethods): the single sign-on stack of the
+ * sign-in screen, Google, Apple, Microsoft and X in that order and each only
+ * when the api completes it (rememberSsoSignInStack), then a wallet (Solana or
+ * Bittensor), and an email or phone with a code. The Play services flavors
  * (play, solana_dapp, ethos_dapp) add Google natively; the ungoogle (github)
  * flavor adds Google in the browser (launchGoogleOAuth), and every flavor adds
- * Apple and Microsoft in the browser (launchMicrosoftSignIn, the sdk's flow).
+ * Apple in the browser, and Microsoft and X through the sdk's browser flow
+ * (launchBrowserSignIn).
  */
-enum class AddAuthMethod { APPLE, GOOGLE, MICROSOFT, WALLET, EMAIL }
+enum class AddAuthMethod { GOOGLE, APPLE, MICROSOFT, X, WALLET, EMAIL }
 
 /** The wallet option's chains, in the order ur.io lists them. */
 enum class AddAuthWalletChain { SOLANA, BITTENSOR }
 
-/** The methods the sheet offers, in picker order. */
-fun addAuthMethods(ssoAvailable: Boolean): List<AddAuthMethod> =
-    if (ssoAvailable) {
-        listOf(AddAuthMethod.APPLE, AddAuthMethod.GOOGLE, AddAuthMethod.MICROSOFT, AddAuthMethod.WALLET, AddAuthMethod.EMAIL)
-    } else {
-        listOf(AddAuthMethod.WALLET, AddAuthMethod.EMAIL)
-    }
+/** The methods the sheet offers, in picker order: the single sign-on stack's, then a wallet and an email or phone. */
+fun addAuthMethods(ssoStack: List<SsoSignInMethod>): List<AddAuthMethod> =
+    ssoStack.map { provider ->
+        when (provider) {
+            SsoSignInMethod.GOOGLE -> AddAuthMethod.GOOGLE
+            SsoSignInMethod.APPLE -> AddAuthMethod.APPLE
+            SsoSignInMethod.MICROSOFT -> AddAuthMethod.MICROSOFT
+            SsoSignInMethod.X -> AddAuthMethod.X
+        }
+    } + listOf(AddAuthMethod.WALLET, AddAuthMethod.EMAIL)
 
 val addAuthWalletChains: List<AddAuthWalletChain> = listOf(AddAuthWalletChain.SOLANA, AddAuthWalletChain.BITTENSOR)
 
@@ -134,25 +140,28 @@ object SsoAddSignInReturns {
     }
 }
 
-/**
- * Hands a Microsoft return for an add attempt (`ur://oauth/microsoft`) from
- * the LoginActivity to the add sheet, like [SsoAddSignInReturns]: the return
- * url as it came, which the sheet finishes the pending add attempt with
- * (finishMicrosoftSignIn).
- */
-object MicrosoftAddSignInReturns {
-    private val _pending = MutableStateFlow<String?>(null)
-    val pending: StateFlow<String?> = _pending.asStateFlow()
+/** A browser sign-in return for an add attempt of the sdk's flow (Microsoft, X): its provider and the url as it came. */
+data class BrowserAddReturn(val provider: BrowserSignInProvider, val returnUrl: String)
 
-    fun deliver(returnUrl: String) {
-        _pending.value = returnUrl
+/**
+ * Hands a Microsoft or X return for an add attempt (`ur://oauth/microsoft`,
+ * `ur://oauth/x`) from the LoginActivity to the add sheet, like
+ * [SsoAddSignInReturns]: the sheet finishes the provider's pending add attempt
+ * with the url (finishBrowserSignIn).
+ */
+object BrowserAddSignInReturns {
+    private val _pending = MutableStateFlow<BrowserAddReturn?>(null)
+    val pending: StateFlow<BrowserAddReturn?> = _pending.asStateFlow()
+
+    fun deliver(addReturn: BrowserAddReturn) {
+        _pending.value = addReturn
     }
 
-    /** The waiting return url, taken once. */
-    fun take(): String? {
-        val returnUrl = _pending.value
+    /** The waiting return, taken once. */
+    fun take(): BrowserAddReturn? {
+        val addReturn = _pending.value
         _pending.value = null
-        return returnUrl
+        return addReturn
     }
 }
 
@@ -239,9 +248,14 @@ fun forwardSsoAddSignInReturn(
     returnToAddSheet(activity, mainActivity)
 }
 
-/** Hands an add attempt's Microsoft return (`ur://oauth/microsoft`, every flavor) to the add sheet. */
-fun forwardMicrosoftAddSignInReturn(activity: android.app.Activity, uri: android.net.Uri, mainActivity: Class<*>) {
-    MicrosoftAddSignInReturns.deliver(uri.toString())
+/** Hands an add attempt's Microsoft or X return (`ur://oauth/microsoft`, `ur://oauth/x`, every flavor) to the add sheet. */
+fun forwardBrowserAddSignInReturn(
+    activity: android.app.Activity,
+    provider: BrowserSignInProvider,
+    uri: android.net.Uri,
+    mainActivity: Class<*>,
+) {
+    BrowserAddSignInReturns.deliver(BrowserAddReturn(provider, uri.toString()))
     returnToAddSheet(activity, mainActivity)
 }
 

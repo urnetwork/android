@@ -733,6 +733,7 @@
     <string name="error_sending_verification_code">حدث خطأ أثناء إرسال رمز التحقق.</string>
     <string name="error_signing_in_with_google">خطأ في تسجيل الدخول باستخدام Google</string>
     <string name="error_signing_in_with_microsoft">خطأ في تسجيل الدخول باستخدام Microsoft</string>
+    <string name="error_signing_in_with_x">خطأ في تسجيل الدخول باستخدام X</string>
     <string name="error_updating_device_name">حدث خطأ أثناء تحديث اسم الجهاز.</string>
     <string name="exclude_app">استثناء من VPN</string>
     <string name="exclude_app_description">يتجاوز هذا التطبيق النفق.</string>
@@ -1402,6 +1403,7 @@
     <string name="sessions_kind_sso">تسجيل الدخول الموحّد</string>
     <string name="sessions_kind_verify">رمز التحقق</string>
     <string name="sessions_kind_wallet">المحفظة</string>
+    <string name="sessions_kind_x">X</string>
     <string name="sessions_last_use_unavailable">آخر استخدام غير متاح</string>
     <string name="sessions_last_used">آخر استخدام: %1$s</string>
     <string name="sessions_last_used_help">«آخر استخدام» هو أحدث نشاط لتسجيل الدخول رصده الخادم. قد يتأخر بضع دقائق، والموقع تقريبي.</string>
@@ -1451,6 +1453,8 @@
     <string name="sign_in_with_microsoft">تسجيل الدخول باستخدام Microsoft</string>
     <string name="sign_in_with_microsoft_to_add_it">سجّل الدخول باستخدام Microsoft لإضافته كطريقة لتسجيل الدخول.</string>
     <string name="sign_in_with_seedphrase">تسجيل الدخول بعبارة الاسترداد</string>
+    <string name="sign_in_with_x">تسجيل الدخول باستخدام X</string>
+    <string name="sign_in_with_x_to_add_it">سجّل الدخول باستخدام X لإضافته كطريقة لتسجيل الدخول.</string>
     <string name="sign_in_with_your_apple_id_to">سجّل الدخول باستخدام Apple ID الخاص بك لإضافته كطريقة لتسجيل الدخول.</string>
     <string name="sign_out">تسجيل الخروج</string>
     <string name="site_app_contracts">العقود</string>
@@ -1761,6 +1765,9 @@
     <string name="window_type_speed">البث</string>
     <string name="with_urnetwork">مع URnetwork</string>
     <string name="write_it_down_and_store_it_somewhere">اكتبها واحفظها في مكان آمن. إذا فقدتها، ستفقد إمكانية الوصول إلى حسابك.</string>
+    <string name="x">X</string>
+    <string name="x_sign_in_method_added">تمت إضافة طريقة تسجيل الدخول عبر X</string>
+    <string name="x_sign_in_unavailable">تسجيل الدخول باستخدام X غير متاح بعد. جرّب طريقة أخرى لتسجيل الدخول.</string>
     <string name="yes">نعم</string>
     <string name="you_get_free_data_every_day">تحصل على بيانات مجانية كل يوم.</string>
     <string name="you_re_premium">أنت مشترك مميز.</string>

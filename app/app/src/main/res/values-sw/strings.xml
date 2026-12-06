@@ -733,6 +733,7 @@
     <string name="error_sending_verification_code">Hitilafu imetokea wakati wa kutuma msimbo wa uthibitishaji.</string>
     <string name="error_signing_in_with_google">Hitilafu ya kuingia kwa kutumia Google</string>
     <string name="error_signing_in_with_microsoft">Hitilafu ya kuingia kwa kutumia Microsoft</string>
+    <string name="error_signing_in_with_x">Hitilafu ya kuingia kwa kutumia X</string>
     <string name="error_updating_device_name">Hitilafu imetokea wakati wa kusasisha jina la kifaa.</string>
     <string name="exclude_app">Tenga kutoka VPN</string>
     <string name="exclude_app_description">Programu hii inaepuka tuneli.</string>
@@ -1402,6 +1403,7 @@
     <string name="sessions_kind_sso">Kuingia mara moja</string>
     <string name="sessions_kind_verify">Nambari ya uthibitisho</string>
     <string name="sessions_kind_wallet">Pochi</string>
+    <string name="sessions_kind_x">X</string>
     <string name="sessions_last_use_unavailable">Matumizi ya mwisho hayapatikani</string>
     <string name="sessions_last_used">Ilitumika mwisho %1$s</string>
     <string name="sessions_last_used_help">Ilitumika mwisho inaonyesha shughuli ya hivi karibuni zaidi ya kuingia ambayo seva iliona. Inaweza kuchelewa kwa dakika chache, na eneo ni la kukadiria.</string>
@@ -1451,6 +1453,8 @@
     <string name="sign_in_with_microsoft">Ingia na Microsoft</string>
     <string name="sign_in_with_microsoft_to_add_it">Ingia kwa kutumia Microsoft ili kuiongeza kama njia ya kuingia.</string>
     <string name="sign_in_with_seedphrase">Ingia kwa kifungu cha seed</string>
+    <string name="sign_in_with_x">Ingia na X</string>
+    <string name="sign_in_with_x_to_add_it">Ingia kwa kutumia X ili kuiongeza kama njia ya kuingia.</string>
     <string name="sign_in_with_your_apple_id_to">Ingia kwa kutumia Apple ID yako ili kuiongeza kama njia ya kuingia.</string>
     <string name="sign_out">Toka</string>
     <string name="site_app_contracts">Mikataba</string>
@@ -1761,6 +1765,9 @@
     <string name="window_type_speed">Utiririshaji</string>
     <string name="with_urnetwork">na URnetwork</string>
     <string name="write_it_down_and_store_it_somewhere">Kiandike na ukihifadhi mahali salama. Ukikipoteza, utapoteza ufikiaji wa akaunti yako.</string>
+    <string name="x">X</string>
+    <string name="x_sign_in_method_added">Njia ya kuingia ya X imeongezwa</string>
+    <string name="x_sign_in_unavailable">Kuingia na X bado hakupatikani. Jaribu njia nyingine ya kuingia.</string>
     <string name="yes">Ndiyo</string>
     <string name="you_get_free_data_every_day">Unapata data bila malipo kila siku.</string>
     <string name="you_re_premium">Wewe ni premium.</string>
