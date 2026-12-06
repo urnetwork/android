@@ -2,6 +2,7 @@ package com.bringyour.network.ui.settings.connections
 
 import android.content.res.Configuration
 import android.view.KeyEvent
+import androidx.activity.ComponentActivity
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.remember
@@ -24,7 +25,7 @@ import androidx.compose.ui.test.getUnclippedBoundsInRoot
 import androidx.compose.ui.test.hasAnyAncestor
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasText
-import androidx.compose.ui.test.junit4.v2.createComposeRule
+import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performScrollTo
@@ -56,7 +57,7 @@ import org.junit.runner.RunWith
 
 @RunWith(AndroidJUnit4::class)
 class ConnectionServicesDisclosureDeviceTest {
-    @get:Rule val compose = createComposeRule()
+    @get:Rule val compose = createAndroidComposeRule<ComponentActivity>()
 
     private val requests = LinkedBlockingQueue<Pair<String, CompletableDeferred<String>>>()
     private val readCount = AtomicInteger()
@@ -72,7 +73,7 @@ class ConnectionServicesDisclosureDeviceTest {
         val summary = compose.onNodeWithText(zetaSummary)
         val summaryNodeId = summary.fetchSemanticsNode().id
 
-        assertTrue(keyboard.pressKeyCode(KeyEvent.KEYCODE_ENTER))
+        keyboard.pressActivityKey(KeyEvent.KEYCODE_ENTER)
         val revalidation = awaitRead()
         summary.assertIsNotEnabled()
         compose.onNodeWithText(alphaSummary).assertIsNotEnabled()
@@ -83,21 +84,22 @@ class ConnectionServicesDisclosureDeviceTest {
         reply(revalidation)
         awaitNode(sheetPane)
         assertSheetSemantics()
-        sheetText(appString(R.string.close)).assertIsFocused()
+        awaitSheetKeyboardTarget()
         assertTrue(keyboard.pressKeyCode(KeyEvent.KEYCODE_ENTER))
         awaitNode(focusedSummary)
         compose.onNode(sheetPane).assertDoesNotExist()
         assertEquals(summaryNodeId, summary.assertIsFocused().fetchSemanticsNode().id)
 
-        assertTrue(keyboard.pressKeyCode(KeyEvent.KEYCODE_ENTER))
+        keyboard.pressActivityKey(KeyEvent.KEYCODE_ENTER)
         reply(awaitRead())
-        awaitNode(sheetPane)
-        assertTrue(keyboard.pressBack())
+        awaitSheetKeyboardTarget()
+        // pressBack() waits for an accessibility event. Check the resulting UI and focus below.
+        assertTrue(keyboard.pressKeyCode(KeyEvent.KEYCODE_BACK))
         awaitNode(focusedSummary)
         compose.onNode(sheetPane).assertDoesNotExist()
         assertEquals(summaryNodeId, summary.assertIsFocused().fetchSemanticsNode().id)
 
-        assertTrue(keyboard.pressBack())
+        keyboard.pressActivityKey(KeyEvent.KEYCODE_BACK)
         awaitNode(connectAction() and focused)
         compose.onNode(connectAction()).assertIsFocused()
         assertEquals(3, readCount.get())
@@ -106,17 +108,18 @@ class ConnectionServicesDisclosureDeviceTest {
     @Test
     fun earlyBackWaitsForTheCatalogueAndReturnsFocusWithoutOpeningASheet() {
         val keyboard = showChooserAndFocusFirstSummary()
-        assertTrue(keyboard.pressKeyCode(KeyEvent.KEYCODE_ENTER))
+        keyboard.pressActivityKey(KeyEvent.KEYCODE_ENTER)
         val revalidation = awaitRead()
         compose.onNodeWithText(zetaSummary).assertIsNotEnabled()
         compose.onNode(sheetPane).assertDoesNotExist()
 
-        assertTrue(keyboard.pressBack())
-        compose.onNodeWithText(zetaSummary).assertDoesNotExist()
+        keyboard.pressActivityKey(KeyEvent.KEYCODE_BACK)
         val loading = SemanticsMatcher.expectValue(
             SemanticsProperties.ProgressBarRangeInfo,
             ProgressBarRangeInfo.Indeterminate,
         )
+        awaitNode(loading)
+        compose.onNodeWithText(zetaSummary).assertDoesNotExist()
         compose.onAllNodes(loading).assertCountEquals(1)
 
         reply(revalidation)
@@ -188,17 +191,18 @@ class ConnectionServicesDisclosureDeviceTest {
         }
 
         val keyboard = UiDevice.getInstance(InstrumentationRegistry.getInstrumentation())
-        assertTrue(keyboard.pressKeyCode(KeyEvent.KEYCODE_TAB))
+        keyboard.pressActivityKey(KeyEvent.KEYCODE_TAB)
         val connect = compose.onNode(connectAction())
         connect.performSemanticsAction(SemanticsActions.RequestFocus)
         connect.assertIsFocused()
         assertEquals(0, readCount.get())
-        assertTrue(keyboard.pressKeyCode(KeyEvent.KEYCODE_ENTER))
+        keyboard.pressActivityKey(KeyEvent.KEYCODE_ENTER)
+        awaitNode(hasText(appString(R.string.connect)) and !hasClickAction())
         reply(awaitRead())
         awaitNode(hasText(zetaSummary))
 
         compose.onNodeWithContentDescription(appString(R.string.back)).assertIsFocused()
-        assertTrue(keyboard.pressKeyCode(KeyEvent.KEYCODE_TAB))
+        keyboard.pressActivityKey(KeyEvent.KEYCODE_TAB)
         compose.onNodeWithText(zetaSummary).assertIsFocused()
         return keyboard
     }
@@ -206,6 +210,25 @@ class ConnectionServicesDisclosureDeviceTest {
     private fun awaitNode(matcher: SemanticsMatcher) {
         compose.waitUntil(timeoutMillis = timeoutMillis) {
             compose.onAllNodes(matcher).fetchSemanticsNodes().size == 1
+        }
+    }
+
+    private fun UiDevice.pressActivityKey(keyCode: Int) {
+        awaitActivityWindowFocus(hasFocus = true)
+        assertTrue("Android key $keyCode was injected", pressKeyCode(keyCode))
+    }
+
+    private fun awaitSheetKeyboardTarget() {
+        val close = hasAnyAncestor(sheetPane) and hasText(appString(R.string.close))
+        awaitNode(close and focused)
+        awaitActivityWindowFocus(hasFocus = false)
+    }
+
+    private fun awaitActivityWindowFocus(hasFocus: Boolean) {
+        val activity = compose.activity
+        val description = if (hasFocus) "Connected services window focused" else "Disclosure modal window focused"
+        compose.waitUntil(description, timeoutMillis) {
+            compose.runOnUiThread { activity.hasWindowFocus() == hasFocus }
         }
     }
 
