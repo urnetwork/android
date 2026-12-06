@@ -3132,12 +3132,12 @@ android_acceptance_collect_tabletop_results() {
 android_acceptance_device_check_cases() {
   printf '%s\n' \
     rapid-reconnect airplane-mode local-routes shared-address-space \
-    vpn-consent always-on always-on-lockdown
+    vpn-consent quick-connect-consent always-on always-on-lockdown
 }
 
 android_acceptance_is_device_check_case() {
   case "$1" in
-    rapid-reconnect|airplane-mode|local-routes|shared-address-space|vpn-consent|always-on|always-on-lockdown) return 0 ;;
+    rapid-reconnect|airplane-mode|local-routes|shared-address-space|vpn-consent|quick-connect-consent|always-on|always-on-lockdown) return 0 ;;
     *) return 1 ;;
   esac
 }

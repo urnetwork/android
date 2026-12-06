@@ -21,7 +21,7 @@ class DeviceChecksTest {
         assertEquals(
             listOf(
                 "rapid-reconnect", "airplane-mode", "local-routes", "shared-address-space",
-                "vpn-consent", "always-on", "always-on-lockdown",
+                "vpn-consent", "quick-connect-consent", "always-on", "always-on-lockdown",
             ),
             DeviceCheckCase.entries.map { it.wireValue },
         )
