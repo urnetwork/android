@@ -533,6 +533,10 @@ class MainApplication : Application(), Configuration.Provider {
     @Inject
     lateinit var hotspotProxyManager: HotspotProxyManager
 
+    // a device joining the hotspot proxy, notified while the screen's switch is on
+    @Inject
+    lateinit var hotspotProxyJoinNotifications: HotspotProxyJoinNotifications
+
     // the trial reminder, withdrawn at a sign-out
     @Inject
     lateinit var trialReminders: com.bringyour.network.ui.upgrade.TrialReminders
@@ -1688,6 +1692,9 @@ class MainApplication : Application(), Configuration.Provider {
         // here, not from its screen, so a proxy the user turned on resumes
         // after a restart. It listens only once on and with a hotspot.
         hotspotProxyManager.start()
+        // The join notification follows the same device, with no screen
+        // shown: the app process is the one that posts it on android.
+        hotspotProxyJoinNotifications.start()
 
         // The mobile network's country, followed from here: its first report
         // came before the network space manager built its spaces
