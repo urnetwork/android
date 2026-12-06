@@ -127,7 +127,7 @@ class ConnectionServicesStateTest {
     fun everyServiceNeedsItsMatchingNonBlankDisclosure() {
         val zeta = serviceJson()
         val alpha = disclosureFields("alpha")
-        val invalid = listOf(
+        val invalid = listOf<Map<String, String>?>(
             null,
             alpha - "id",
             alpha + ("id" to "\"connect:zeta\""),
@@ -197,6 +197,16 @@ class ConnectionServicesStateTest {
     )
 
     private fun serviceWithFeature(feature: String): String = "[${serviceJson(features = "[$feature]")}]"
+
+    private fun disclosureFields(id: String): Map<String, String> = mapOf(
+        "id" to "\"connect:$id\"",
+        "version" to "2",
+        "revision" to "0",
+        "locale" to "\"fr\"",
+        "summary" to "\"Texte signé.\"",
+        "exposed" to """["Premier élément public","Second élément public"]""",
+        "private" to """["Premier élément privé","Second élément privé"]""",
+    )
 
     private companion object {
         const val featuresJson = """[{"name":"read","words":"Read items"}]"""
