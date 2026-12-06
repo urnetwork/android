@@ -15,6 +15,7 @@ internal data class BridgeDevice(
     @SerialName("private_name") val privateName: String = "",
     val address: String = "",
     val whose: String,
+    private val online: Boolean = false,
     val badge: String = "",
     val waiting: String = "",
     val withheld: String? = null,
@@ -34,6 +35,13 @@ internal data class BridgeDevice(
             badge == "no_address" -> BridgeDeviceStatus.NoAddress
             badge == "not_from_here" -> BridgeDeviceStatus.NotFromHere
             else -> BridgeDeviceStatus.None
+        }
+
+    val hasCurrentEmptyList: Boolean
+        get() = online && entries.isEmpty() && !truncated && when (status) {
+            BridgeDeviceStatus.None, BridgeDeviceStatus.NoAddress, BridgeDeviceStatus.NotFromHere -> true
+            BridgeDeviceStatus.Waiting, BridgeDeviceStatus.Unavailable, BridgeDeviceStatus.Suspended,
+            BridgeDeviceStatus.Offline -> false
         }
 }
 

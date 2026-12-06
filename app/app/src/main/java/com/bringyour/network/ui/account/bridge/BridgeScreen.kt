@@ -152,8 +152,7 @@ private fun BridgeDeviceHeading(device: BridgeDevice) {
     val detail = MaterialTheme.typography.bodyMedium
     if (device.privateName.isNotBlank() && device.privateName != title) BridgeIdentifier(device.privateName, detail)
     if (device.address.isNotBlank()) BridgeIdentifier(device.address, detail)
-    val deviceStatus = device.status
-    val status = when (deviceStatus) {
+    val status = when (device.status) {
         BridgeDeviceStatus.None -> null
         BridgeDeviceStatus.Waiting -> R.string.network_menu_badge_waiting
         BridgeDeviceStatus.Unavailable -> R.string.bridge_list_unavailable
@@ -163,9 +162,7 @@ private fun BridgeDeviceHeading(device: BridgeDevice) {
         BridgeDeviceStatus.NotFromHere -> R.string.network_menu_badge_not_from_here
     }
     if (status != null) BridgeStatusLine(status)
-    if (device.entries.isEmpty() && device.withheld == null && !device.suspended &&
-        deviceStatus != BridgeDeviceStatus.Waiting && !device.truncated
-    ) {
+    if (device.hasCurrentEmptyList) {
         BridgeStatusLine(R.string.bridge_no_endpoints)
     }
 }

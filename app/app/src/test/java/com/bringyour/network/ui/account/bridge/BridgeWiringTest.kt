@@ -5,14 +5,10 @@ import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
-/** The pinned native SDK's subscription and peer refresh can persist a publishing prompt. */
 class BridgeWiringTest {
     @Test
     fun passiveBridgeOnlyReadsPublishedListenerLists() {
-        val path = "src/main/java/com/bringyour/network/ui/account/bridge"
-        val sources = listOf("", "app/", "app/app/")
-            .map { File(it + path) }
-            .first { it.isDirectory }
+        val sources = sourceDirectory()
             .listFiles().orEmpty()
             .filter { it.extension == "kt" }
             .joinToString("\n") { it.readText() }
@@ -22,5 +18,28 @@ class BridgeWiringTest {
         for (call in listOf("addListener", "refresh", "openDisclosure", "ackDisclosure", "confirm")) {
             assertFalse("Bridge invokes $call", Regex("""\.\s*$call\s*\(""").containsMatchIn(sources))
         }
+    }
+
+    @Test
+    fun emptyEndpointMessageUsesCurrentListState() {
+        val screen = sourceDirectory().resolve("BridgeScreen.kt").readText()
+        val message = "BridgeStatusLine(R.string.bridge_no_endpoints)"
+        assertTrue(
+            screen.contains(
+                """
+                if (device.hasCurrentEmptyList) {
+                    $message
+                }
+                """.trimIndent().prependIndent("    "),
+            ),
+        )
+        assertTrue(screen.contains("BridgeDeviceStatus.Offline -> R.string.network_menu_offline"))
+    }
+
+    private fun sourceDirectory(): File {
+        val path = "src/main/java/com/bringyour/network/ui/account/bridge"
+        return listOf("", "app/", "app/app/")
+            .map { File(it + path) }
+            .first { it.isDirectory }
     }
 }

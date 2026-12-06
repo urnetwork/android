@@ -2,6 +2,7 @@ package com.bringyour.network.ui.account.bridge
 
 import kotlinx.serialization.SerializationException
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
@@ -60,6 +61,26 @@ class BridgeJsonTest {
             devices.map { it.status },
         )
         assertTrue(devices.last().truncated)
+    }
+
+    @Test
+    fun treatsAnEmptyListAsCurrentOnlyWhileItsDeviceIsOnline() {
+        val (reachable, offline) = decodeBridgeDevices(
+            """
+            {"v":1,"devices":[
+              {"sidecar":"current-empty","whose":"own","address":"100.64.0.3","online":true,
+               "updated":"2026-12-06T19:08Z","badge":"","entries":[]},
+              {"sidecar":"previously-empty","whose":"member","address":"100.64.0.4","online":false,
+               "updated":"2026-12-06T18:00Z","badge":"offline","entries":[]}
+            ]}
+            """.trimIndent(),
+        )
+
+        assertEquals(BridgeDeviceStatus.None, reachable.status)
+        assertTrue(reachable.hasCurrentEmptyList)
+        assertEquals(BridgeDeviceStatus.Offline, offline.status)
+        assertTrue(offline.entries.isEmpty())
+        assertFalse(offline.hasCurrentEmptyList)
     }
 
     @Test
