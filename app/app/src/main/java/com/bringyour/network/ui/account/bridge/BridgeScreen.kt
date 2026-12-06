@@ -1,5 +1,6 @@
 package com.bringyour.network.ui.account.bridge
 
+import android.text.format.DateUtils
 import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -27,7 +28,9 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
+import androidx.compose.runtime.produceState
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
@@ -37,7 +40,10 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleResumeEffect
+import androidx.lifecycle.compose.LocalLifecycleOwner
+import androidx.lifecycle.repeatOnLifecycle
 import com.bringyour.network.R
 import com.bringyour.network.sidecar.sidecarStateWords
 import com.bringyour.network.ui.components.SectionLoadError
@@ -48,6 +54,8 @@ import com.bringyour.network.ui.components.tabletReadableColumn
 import com.bringyour.network.ui.theme.Black
 import com.bringyour.network.ui.theme.TextMuted
 import com.bringyour.network.ui.theme.TopBarTitleTextStyle
+import com.bringyour.network.utils.relativeTime
+import kotlinx.coroutines.delay
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -56,6 +64,18 @@ internal fun BridgeScreen(viewModel: BridgeViewModel, onBack: () -> Unit) {
     val state = model.state
     val deviceScroll = key(viewModel, model.scrollVersion) { rememberLazyListState() }
     val statusScroll = rememberLazyListState()
+    val showAges = (state as? BridgeState.Loaded)?.overview?.devices?.any { it.updatedAtMillis != null } == true
+    val lifecycle = LocalLifecycleOwner.current.lifecycle
+    val nowMillis by produceState(System.currentTimeMillis(), showAges, lifecycle) {
+        if (!showAges) return@produceState
+        lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) {
+            while (true) {
+                val now = System.currentTimeMillis()
+                value = now
+                delay(DateUtils.MINUTE_IN_MILLIS - now % DateUtils.MINUTE_IN_MILLIS)
+            }
+        }
+    }
     LifecycleResumeEffect(viewModel) {
         viewModel.show()
         onPauseOrDispose { viewModel.hide() }
@@ -98,7 +118,7 @@ internal fun BridgeScreen(viewModel: BridgeViewModel, onBack: () -> Unit) {
                     if (state.overview.devices.isEmpty()) {
                         item(key = "empty") { BridgeStatusLine(R.string.bridge_no_devices) }
                     }
-                    state.overview.devices.forEachIndexed { index, device -> bridgeDevice(index, device) }
+                    state.overview.devices.forEachIndexed { index, device -> bridgeDevice(index, device, nowMillis) }
                 }
                 BridgeState.Loading -> item { BridgeLoading() }
                 BridgeState.Failed -> item { BridgeLoadError(viewModel::reload) }
@@ -122,11 +142,11 @@ private fun BridgeNetworkHeading(network: BridgeNetwork) {
     }
 }
 
-private fun LazyListScope.bridgeDevice(index: Int, device: BridgeDevice) {
+private fun LazyListScope.bridgeDevice(index: Int, device: BridgeDevice, nowMillis: Long) {
     item(key = "device:${device.sidecar}") {
         Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
             if (index > 0) HorizontalDivider(Modifier.padding(bottom = 8.dp))
-            BridgeDeviceHeading(device)
+            BridgeDeviceHeading(device, nowMillis)
         }
     }
     itemsIndexed(device.entries, key = { entryIndex, _ -> "endpoint:${device.sidecar}:$entryIndex" }) { _, entry ->
@@ -140,18 +160,28 @@ private fun LazyListScope.bridgeDevice(index: Int, device: BridgeDevice) {
 }
 
 @Composable
-private fun BridgeDeviceHeading(device: BridgeDevice) {
-    val thisDevice = stringResource(R.string.manage_devices_this_device)
+private fun BridgeDeviceHeading(device: BridgeDevice, nowMillis: Long) {
+    val owner = when (device.whose) {
+        "this_device" -> stringResource(R.string.manage_devices_this_device)
+        "own" -> stringResource(R.string.bridge_own_device)
+        "member" -> stringResource(R.string.bridge_member_device)
+        "tagged" -> stringResource(R.string.bridge_tagged_device)
+        else -> null
+    }
     val title = device.name.ifBlank {
-        if (device.thisDevice) thisDevice else device.privateName.ifBlank { stringResource(R.string.sessions_device_unknown) }
+        owner?.takeIf { device.thisDevice }
+            ?: device.privateName.ifBlank { stringResource(R.string.sessions_device_unknown) }
     }
     Text(title, style = MaterialTheme.typography.titleMedium, modifier = Modifier.semantics { heading() })
-    if (device.thisDevice && title != thisDevice) {
-        BridgeStatusLine(R.string.manage_devices_this_device)
-    }
+    if (owner != null && title != owner) BridgeStatusLine(owner)
     val detail = MaterialTheme.typography.bodyMedium
     if (device.privateName.isNotBlank() && device.privateName != title) BridgeIdentifier(device.privateName, detail)
     if (device.address.isNotBlank()) BridgeIdentifier(device.address, detail)
+    device.updatedAtMillis?.let { updatedAt ->
+        val currentMinute = nowMillis - nowMillis % DateUtils.MINUTE_IN_MILLIS
+        val age = relativeTime(updatedAt, currentMinute, DateUtils.FORMAT_ABBREV_MONTH)
+        BridgeStatusLine(stringResource(R.string.widget_updated_ago, age))
+    }
     val status = when (device.status) {
         BridgeDeviceStatus.None -> null
         BridgeDeviceStatus.Waiting -> R.string.network_menu_badge_waiting
@@ -188,6 +218,7 @@ private fun BridgeEndpointRow(entry: BridgeEndpoint) {
     val protocol = entry.proto.takeIf { it == "tcp" || it == "udp" }?.uppercase().orEmpty()
     val detail = listOf(kind, protocol, entry.description).filter { it.isNotBlank() }.joinToString(" · ")
     val badge = when (entry.badge) {
+        "listed" -> R.string.bridge_listed
         "reachable" -> R.string.bridge_reachable
         "blocked" -> R.string.blocked
         "shared_port" -> R.string.network_menu_badge_shared_port
@@ -212,7 +243,12 @@ private fun BridgeIdentifier(text: String, style: TextStyle) {
 
 @Composable
 private fun BridgeStatusLine(@StringRes textId: Int, modifier: Modifier = Modifier) {
-    Text(stringResource(textId), modifier = modifier, style = MaterialTheme.typography.bodySmall, color = TextMuted)
+    BridgeStatusLine(stringResource(textId), modifier)
+}
+
+@Composable
+private fun BridgeStatusLine(text: String, modifier: Modifier = Modifier) {
+    Text(text, modifier = modifier, style = MaterialTheme.typography.bodySmall, color = TextMuted)
 }
 
 @Composable
@@ -226,11 +262,14 @@ private fun BridgeLoading() {
             }
             Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 SkeletonText(stringResource(R.string.manage_devices_this_device), typography.titleMedium)
+                SkeletonText(stringResource(R.string.manage_devices_this_device), typography.bodySmall)
                 SkeletonText("100.64.0.1", typography.bodyMedium)
+                SkeletonText(stringResource(R.string.widget_updated_just_now), typography.bodySmall)
             }
             Column(Modifier.padding(start = 16.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 SkeletonText("100.64.0.1:8080", typography.bodyMedium)
                 SkeletonText("TCP", typography.bodySmall)
+                SkeletonText(stringResource(R.string.bridge_listed), typography.bodySmall)
             }
         }
     }

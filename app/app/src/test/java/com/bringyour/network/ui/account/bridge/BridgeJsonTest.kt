@@ -1,5 +1,6 @@
 package com.bringyour.network.ui.account.bridge
 
+import java.time.Instant
 import kotlinx.serialization.SerializationException
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -38,6 +39,7 @@ class BridgeJsonTest {
         assertTrue(devices.first().thisDevice)
         assertEquals("phone.net.ur.example", devices.first().privateName)
         assertEquals("100.64.0.2:3000", devices.first().entries.single().address)
+        assertEquals("listed", devices.first().entries.single().badge)
         assertEquals("postgres", devices[1].entries.single().description)
         assertEquals("blocked", devices[1].entries.single().badge)
         assertEquals("reachable", devices[2].entries.single().badge)
@@ -81,6 +83,23 @@ class BridgeJsonTest {
         assertEquals(BridgeDeviceStatus.Offline, offline.status)
         assertTrue(offline.entries.isEmpty())
         assertFalse(offline.hasCurrentEmptyList)
+    }
+
+    @Test
+    fun readsUtcMinuteAgesAndLeavesMissingOrInvalidAgesAbsent() {
+        val devices = decodeBridgeDevices(
+            """
+            {"v":1,"devices":[
+              {"sidecar":"phone","whose":"this_device","updated":"2026-12-01T17:05Z","entries":[]},
+              {"sidecar":"untimed","whose":"own","updated":"","entries":[]},
+              {"sidecar":"no-date","whose":"member","entries":[]},
+              {"sidecar":"invalid-date","whose":"tagged","updated":"2026-02-30T17:05Z","entries":[]}
+            ]}
+            """.trimIndent(),
+        )
+
+        val expected = Instant.parse("2026-12-01T17:05:00Z").toEpochMilli()
+        assertEquals(listOf(expected, null, null, null), devices.map { it.updatedAtMillis })
     }
 
     @Test

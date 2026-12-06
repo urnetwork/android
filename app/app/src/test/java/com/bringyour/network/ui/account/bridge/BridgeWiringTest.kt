@@ -36,6 +36,25 @@ class BridgeWiringTest {
         assertTrue(screen.contains("BridgeDeviceStatus.Offline -> R.string.network_menu_offline"))
     }
 
+    @Test
+    fun deviceHeadersAndEndpointRowsUseTheReportedMetadata() {
+        val screen = sourceDirectory().resolve("BridgeScreen.kt").readText()
+        assertTrue(screen.contains("when (device.whose)"))
+        for ((kind, label) in listOf(
+            "this_device" to "manage_devices_this_device",
+            "own" to "bridge_own_device",
+            "member" to "bridge_member_device",
+            "tagged" to "bridge_tagged_device",
+        )) {
+            assertTrue(screen.contains("\"$kind\" -> stringResource(R.string.$label)"))
+        }
+        assertTrue(screen.contains("device.updatedAtMillis?.let {"))
+        assertTrue(screen.contains("relativeTime(updatedAt, currentMinute, DateUtils.FORMAT_ABBREV_MONTH)"))
+        assertTrue(screen.contains("stringResource(R.string.widget_updated_ago, age)"))
+        assertTrue(screen.contains("\"listed\" -> R.string.bridge_listed"))
+        assertTrue(screen.contains("lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED)"))
+    }
+
     private fun sourceDirectory(): File {
         val path = "src/main/java/com/bringyour/network/ui/account/bridge"
         return listOf("", "app/", "app/app/")

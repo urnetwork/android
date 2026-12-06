@@ -1,12 +1,21 @@
 package com.bringyour.network.ui.account.bridge
 
 import com.bringyour.network.sidecar.SidecarJson
+import java.time.LocalDateTime
+import java.time.ZoneOffset
+import java.time.format.DateTimeFormatter
+import java.time.format.ResolverStyle
+import java.util.Locale
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.SerializationException
+import kotlinx.serialization.Transient
 
 @Serializable
 private data class BridgeListSnapshot(val v: Int, val devices: List<BridgeDevice>)
+
+private val bridgeListTimeFormat = DateTimeFormatter.ofPattern("uuuu-MM-dd'T'HH:mm'Z'", Locale.ROOT)
+    .withResolverStyle(ResolverStyle.STRICT)
 
 @Serializable
 internal data class BridgeDevice(
@@ -16,6 +25,7 @@ internal data class BridgeDevice(
     val address: String = "",
     val whose: String,
     private val online: Boolean = false,
+    private val updated: String = "",
     val badge: String = "",
     val waiting: String = "",
     val withheld: String? = null,
@@ -24,6 +34,14 @@ internal data class BridgeDevice(
     val entries: List<BridgeEndpoint>,
 ) {
     val thisDevice: Boolean get() = whose == "this_device"
+
+    @Transient
+    val updatedAtMillis: Long? = updated.takeUnless { it.isBlank() }?.let { timestamp ->
+        runCatching {
+            val time = LocalDateTime.parse(timestamp, bridgeListTimeFormat)
+            time.toInstant(ZoneOffset.UTC).toEpochMilli().takeIf { it > 0 && time.year <= 9999 }
+        }.getOrNull()
+    }
 
     val status: BridgeDeviceStatus
         get() = when {
