@@ -122,15 +122,16 @@ class AlwaysUseExtendersTest {
         val saved = write.indexOf("localState.setAlwaysUseExtenders(it)")
         assertTrue(write, 0 <= onDevice && onDevice < saved)
         assertTrue(write, write.contains("if (liveDevice != null) {"))
-        // the device a write goes to is the device, or a restore's device
-        // configured and waiting for its publication on the main thread
+        // the device a write goes to is the device, or a built device (a
+        // restore's or a sign-in's) configured and waiting for its
+        // publication on the main thread
         assertTrue(write, write.contains("val liveDevice = writableDeviceLocked()"))
         assertTrue(manager.contains("private fun writableDeviceLocked(): DeviceLocal? = device ?: builtDevice"))
         // and the saved setting reaches the next device: it is built on the
         // same network space, and its configuration, under deviceLock as the
-        // write is, loads the saved preferences before the device is set (the
-        // sign-in's) or waits for its publication (a restore's), so a write
-        // with no device lands before that load or on the device after
+        // write is, loads the saved preferences and waits for its publication
+        // (a restore's and a sign-in's alike), so a write with no device lands
+        // before that load or on the device after
         assertTrue(manager.contains("val asyncLocalState get() = networkSpace?.asyncLocalState"))
         assertTrue(manager.contains("createDeviceLocalWithDefaults(\n                        networkSpace = networkSpace,"))
         val configure = between(manager, "configure = {", "addLocalStateChangeSubscriptionsLocked(localState, newDevice")
@@ -138,8 +139,11 @@ class AlwaysUseExtendersTest {
         val load = configure.indexOf("newDevice.load()")
         assertTrue(configure, 0 <= locked && locked < load)
         assertFalse(configure, configure.contains("device = newDevice"))
-        val signIn = between(manager, "    fun initDevice(", "\n    }\n")
-        assertTrue(signIn, signIn.indexOf("device = null") < signIn.indexOf("publishDeviceLocked(newDevice, configure())"))
+        // a sign-in builds as a restore does, after the device it replaces
+        // is gone (it saves to the preferences the new one loads)
+        assertFalse(manager.contains("    fun initDevice("))
+        val signIn = between(manager, "    internal fun beginSignInDevice(): Long {", "\n    }\n")
+        assertTrue(signIn, signIn.contains("if (device != null) {\n            clearDevice()"))
         val restore = between(manager, "    internal fun buildDevice(", "\n    }\n")
         assertTrue(restore, restore.indexOf("val subs = configure()") < restore.indexOf("builtDevice = newDevice"))
     }

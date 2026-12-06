@@ -291,6 +291,30 @@ class LoginStartupStateTest {
     }
 
     @Test
+    fun `the session's answer continues the sign-in once, when it comes`() {
+        val tracker = LoginStartupTracker()
+        // the session's device is built off the main thread: it answers later
+        var answer: ((ClientSessionStartResult) -> Unit)? = null
+        val coordinator = LoginClientCoordinator(
+            tracker,
+            AuthClientRequester { callback -> callback(AuthClientWireResult(clientId, jwt()), null) },
+            ClientSessionStarter { _, completion -> answer = completion },
+            dispatch = { it() },
+        )
+        val attempt = tracker.begin(LoginStartupStage.AUTH_CLIENT)
+        val completions = mutableListOf<LoginClientCompletion>()
+
+        coordinator.authenticate(attempt) { completions += it }
+
+        assertEquals(listOf<LoginClientCompletion>(), completions)
+        assertTrue(tracker.state.value is LoginStartupState.Pending)
+        answer!!(ClientSessionStartResult.Ready)
+        answer!!(ClientSessionStartResult.Failed(LoginStartupFailure.DEVICE_LOCAL_CONFIGURATION_FAILED))
+        assertEquals(listOf<LoginClientCompletion>(LoginClientCompletion.Ready(clientId)), completions)
+        assertEquals(LoginStartupState.Ready(attempt, clientId), tracker.state.value)
+    }
+
+    @Test
     fun `auth client response boundaries publish exact failures`() {
         val cases = listOf(
             AuthCase(null, "offline", LoginStartupFailure.AUTH_CLIENT_REQUEST_FAILED),
@@ -350,7 +374,7 @@ class LoginStartupStateTest {
         LoginClientCoordinator(
             tracker,
             AuthClientRequester { throw IllegalStateException("request") },
-            ClientSessionStarter { error("must not start") },
+            ClientSessionStarter { _, _ -> error("must not start") },
             dispatch = { it() },
         ).authenticate(attempt) { completion = it }
 
@@ -463,9 +487,9 @@ class LoginStartupStateTest {
         val coordinator = LoginClientCoordinator(
             tracker,
             request,
-            ClientSessionStarter {
+            ClientSessionStarter { _, completion ->
                 starts += 1
-                ClientSessionStartResult.Ready
+                completion(ClientSessionStartResult.Ready)
             },
             dispatch = { it() },
         )
@@ -492,7 +516,7 @@ class LoginStartupStateTest {
         val coordinator = LoginClientCoordinator(
             tracker,
             request,
-            ClientSessionStarter { error("must not start") },
+            ClientSessionStarter { _, _ -> error("must not start") },
             dispatch = { it() },
         )
         val staleAttempt = tracker.begin(LoginStartupStage.AUTH_CLIENT)
@@ -520,9 +544,9 @@ class LoginStartupStateTest {
         val coordinator = LoginClientCoordinator(
             tracker,
             request,
-            ClientSessionStarter {
+            ClientSessionStarter { _, completion ->
                 starts += 1
-                ClientSessionStartResult.Ready
+                completion(ClientSessionStartResult.Ready)
             },
             dispatch = { it() },
         )
@@ -611,7 +635,7 @@ class LoginStartupStateTest {
     ) = LoginClientCoordinator(
         tracker,
         AuthClientRequester { callback -> callback(result, requestError) },
-        ClientSessionStarter { start() },
+        ClientSessionStarter { _, completion -> completion(start()) },
         dispatch = { it() },
     )
 

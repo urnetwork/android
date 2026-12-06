@@ -55,6 +55,10 @@ import org.junit.runner.RunWith
  * data-plane account through the real UI, records every client it is
  * allocated in the active-client ledger the runner releases, and leaves its
  * verdict in files/acceptance/device-checks/<case>.result:
+ * - sign-in-device: a password sign-in through the UI, whose device is built
+ *   off the main thread and published before the sign-in is ready: ready with
+ *   its device published, the connect screen follows, and no
+ *   app-not-responding record. Every case's sign-in checks the first two.
  * - rapid-reconnect: Connect, Connected, then Disconnect and Connect at once,
  *   three times within 20 s; it ends Connected with one VPN (one VPN network,
  *   one tun interface) and pages load through the tunnel; after a Disconnect
@@ -219,6 +223,7 @@ class DeviceChecksAcceptanceTest {
 
     private fun runCase(case: DeviceCheckCase, inputs: DeviceCheckInputs, findings: DeviceCheckFindings) {
         when (case) {
+            DeviceCheckCase.SIGN_IN_DEVICE -> signInDevice(findings)
             DeviceCheckCase.RAPID_RECONNECT -> rapidReconnect(findings)
             DeviceCheckCase.AIRPLANE_MODE -> airplaneMode(inputs, findings)
             DeviceCheckCase.LOCAL_ROUTES -> localRoutes(inputs, findings)
@@ -231,6 +236,21 @@ class DeviceChecksAcceptanceTest {
     }
 
     // ---- the cases ----
+
+    /**
+     * A password sign-in through the UI (signIn): its device is built on the
+     * device thread and published on the main thread before the sign-in is
+     * ready (MainApplication.initDevice), so the sign-in is ready with its
+     * device, the connect screen follows, and the main thread never stalled:
+     * no app-not-responding record.
+     */
+    private fun signInDevice(findings: DeviceCheckFindings) {
+        val startedWallMillis = System.currentTimeMillis()
+        signIn()
+        findings.pass("the sign-in was ready with its device published, and the connect screen followed")
+        val anr = system.anrEvidence(appLabel, startedWallMillis)
+        if (anr == null) findings.pass("no app-not-responding") else findings.fail(anr)
+    }
 
     /** 3x Disconnect, Connect at once within 20 s; ends Connected, one VPN, pages load; nothing left after. */
     private fun rapidReconnect(findings: DeviceCheckFindings) {
@@ -1147,6 +1167,8 @@ class DeviceChecksAcceptanceTest {
             }
         }
         check(ready) { "login did not reach an authenticated device" }
+        // the device is published before the sign-in is ready (MainApplication.initDevice)
+        check(application.device != null) { "the sign-in was ready before its device was published" }
         waitForConnectScreen()
     }
 

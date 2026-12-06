@@ -48,13 +48,12 @@ class AccountSignInNoticeWiringTest {
         val deviceManager = source("DeviceManager.kt")
         assertTrue(deviceManager.contains("var onAccountSignInRequired: ((device: DeviceLocal, cause: String) -> Unit)? = null"))
         // a retired device keeps the handler it was created with, as for
-        // AuthLogout: the sign-in's device (initDevice) and a restore's
-        // (buildDevice) are created and configured in one place
+        // AuthLogout: the sign-in's device and a restore's are built alike
+        // (buildDevice), created and configured in one place
         val init = between(deviceManager, "    private fun <T> createConfiguredDevice(", "\n    }\n")
         assertTrue(init.contains("val onAccountSignInRequired = onAccountSignInRequired"))
-        for (entry in listOf("    fun initDevice(", "    internal fun buildDevice(")) {
-            assertTrue(entry, between(deviceManager, entry, "\n    }\n").contains("createConfiguredDevice<"))
-        }
+        assertTrue(between(deviceManager, "    internal fun buildDevice(", "\n    }\n").contains("createConfiguredDevice<"))
+        assertEquals(1, Regex(Regex.escape("createConfiguredDevice<")).findAll(deviceManager).count())
         // the device's api, the one whose AuthLogout the device forwards; the
         // cause is read in the listener, on the sdk's thread
         val listener = between(init, "accountSignInRequiredSub = newDevice.api?.let { deviceApi ->", "} catch (e: Throwable) {")
@@ -85,9 +84,9 @@ class AccountSignInNoticeWiringTest {
         // set before the device is created, as the AuthLogout handler is:
         // the sign-in's and a restore's
         assertTrue(between(application, "    private fun bindDeviceSessionHandlers() {", "\n    }\n").contains("deviceManager.onAccountSignInRequired = {"))
-        val initDevice = between(application, "private fun initDevice(byClientJwt: String): DeviceInitResult {", "\n    }\n")
+        val initDevice = between(application, "private fun initDevice(byClientJwt: String, completion: (DeviceInitResult?) -> Unit) {", "\n    }\n")
         val bound = initDevice.indexOf("bindDeviceSessionHandlers()")
-        assertTrue(initDevice, 0 <= bound && bound < initDevice.indexOf("val deviceInitResult = deviceManager.initDevice("))
+        assertTrue(initDevice, 0 <= bound && bound < initDevice.indexOf("deviceRestore.startSignIn("))
         val restore = between(application, "    private fun restoreSavedSession(", "\n    }\n")
         val restoreBound = restore.indexOf("bindDeviceSessionHandlers()")
         assertTrue(restore, 0 <= restoreBound && restoreBound < restore.indexOf("deviceRestore.start("))
@@ -104,10 +103,8 @@ class AccountSignInNoticeWiringTest {
         )
         // a new sign-in, once its device is ready, and a restored one
         assertTrue(between(application, "    private fun deviceInitialized() {", "\n    }\n").contains("accountSignInNotices.clear()"))
-        val initDevice = between(application, "private fun initDevice(byClientJwt: String): DeviceInitResult {", "\n    }\n")
-        val ready = initDevice.indexOf("if (deviceInitResult !is DeviceInitResult.Ready) {")
-        val initialized = initDevice.indexOf("deviceInitialized()")
-        assertTrue(initDevice, 0 <= ready && ready < initialized)
+        val initDevice = between(application, "private fun initDevice(byClientJwt: String, completion: (DeviceInitResult?) -> Unit) {", "\n    }\n")
+        assertTrue(initDevice, initDevice.contains("if (published == DeviceInitResult.Ready) deviceInitialized()"))
         assertTrue(between(application, "    private fun restoreSavedSession(", "\n    }\n").contains("DeviceInitResult.Ready -> deviceInitialized()"))
     }
 

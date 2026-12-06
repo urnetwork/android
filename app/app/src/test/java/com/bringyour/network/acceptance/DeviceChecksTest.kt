@@ -20,7 +20,7 @@ class DeviceChecksTest {
         // android/test-main-lib.sh android_acceptance_device_check_cases holds the same list, in this order
         assertEquals(
             listOf(
-                "rapid-reconnect", "airplane-mode", "local-routes", "shared-address-space",
+                "sign-in-device", "rapid-reconnect", "airplane-mode", "local-routes", "shared-address-space",
                 "vpn-consent", "quick-connect-consent", "always-on", "always-on-lockdown",
             ),
             DeviceCheckCase.entries.map { it.wireValue },

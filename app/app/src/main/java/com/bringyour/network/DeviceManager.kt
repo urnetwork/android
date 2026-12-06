@@ -120,15 +120,15 @@ internal fun enableDeviceAutoSave(
 
 /**
  * The signed-in device (DeviceLocal) and its settings, for the life of the
- * process. A device is created, configured, then published ([device]): on the
- * caller's thread for a sign-in ([initDevice]), and for the startup's restore
- * off the main thread ([buildDevice]), published on the main thread
- * ([publishDevice]). The configuration holds deviceLock, and so do the
- * setters, so a write lands before a new device reads the saved settings, or
- * on the device after. The getters never take it: they read the published
- * device and the saved settings as they are, so the main thread never waits
- * for a configuration on another thread (Play Android vitals, 60 days to
- * 12-04, A3c).
+ * process. A device is created, configured, then published ([device]): off
+ * the main thread for a sign-in and for a saved session's restore alike
+ * ([buildDevice]), published on the main thread ([publishDevice]); a
+ * sign-in first retires the device it replaces ([beginSignInDevice]). The
+ * configuration holds deviceLock, and so do the setters, so a write lands
+ * before a new device reads the saved settings, or on the device after. The
+ * getters never take it: they read the published device and the saved
+ * settings as they are, so the main thread never waits for a configuration
+ * on another thread (Play Android vitals, 60 days to 12-04, A3c).
  */
 @Singleton
 class DeviceManager @Inject constructor(
@@ -200,16 +200,17 @@ class DeviceManager @Inject constructor(
     // the published device's subscriptions. Under deviceLock
     private var deviceSubs: DeviceSubs? = null
 
-    // a restore's device, built and configured off the main thread and
-    // waiting for its publication on the main thread (buildDevice): the
-    // setters write to it as to the device, so no write made in between is
-    // lost. Under deviceLock
+    // a device built and configured off the main thread (a restore's or a
+    // sign-in's) and waiting for its publication on the main thread
+    // (buildDevice): the setters write to it as to the device, so no write
+    // made in between is lost. Under deviceLock
     private var builtDevice: DeviceLocal? = null
 
     /**
-     * Moves on each change of the device (published or cleared), under
-     * deviceLock; read without it. A restore that began at one generation
-     * publishes nothing once it has passed.
+     * Moves on each change of the device (published or cleared) and as a
+     * sign-in's build begins ([beginSignInDevice]), under deviceLock; read
+     * without it. A build that began at one generation publishes nothing once
+     * it has passed.
      */
     @Volatile var deviceGeneration: Long = 0L
         private set
@@ -246,7 +247,7 @@ class DeviceManager @Inject constructor(
     val networkSpace get() = device?.networkSpace ?: networkSpaceManagerProvider.getNetworkSpace()
     val asyncLocalState get() = networkSpace?.asyncLocalState
 
-    // the device a write goes to: the device, else a restore's device waiting
+    // the device a write goes to: the device, else a built device waiting
     // for its publication (builtDevice). Under deviceLock
     private fun writableDeviceLocked(): DeviceLocal? = device ?: builtDevice
 
@@ -332,7 +333,7 @@ class DeviceManager @Inject constructor(
     // saved setting (LocalState), which the next device starts with. The write
     // is under deviceLock, which a new device's configuration holds through its
     // load, so a write with no device is saved before that load reads it, or
-    // goes to the device after (a restore's device too, before its publication)
+    // goes to the device after (a built device too, before its publication)
     var alwaysUseExtenders: Boolean
         get() = device?.alwaysUseExtenders ?: asyncLocalState?.localState?.alwaysUseExtenders ?: false
         set(it) = synchronized(deviceLock) {
@@ -389,7 +390,7 @@ class DeviceManager @Inject constructor(
      * synchronous write from here races that queue: a read-modify-write over
      * a file the queue has not flushed yet duplicates or resurrects rules.
      * Without a device the persisted list is edited directly. Holding
-     * [deviceLock] serializes an edit with [initDevice] handing the persisted
+     * [deviceLock] serializes an edit with [buildDevice] handing the persisted
      * list to a new device, so an edit made while connecting is not lost.
      *
      * The device and the local state both commit the edit to storage before
@@ -483,55 +484,36 @@ class DeviceManager @Inject constructor(
     }
 
     /**
-     * Creates the device of [networkSpace]'s saved session and makes it the
-     * device, replacing the current one, on this thread: the sign-in's
-     * (MainApplication.initDevice, main thread). A failure clears the device.
-     * The startup restores its device off the main thread instead
-     * (buildDevice, publishDevice).
+     * A sign-in's device build begins (MainApplication.initDevice): the
+     * device it replaces, if any, goes first, as it saves to the preferences
+     * the new one loads, and the device reads as signed out until the new one
+     * is published ([clearDevice]). With none, a restore's device waiting for
+     * its publication is not published now (its restore discards it), and a
+     * restore not yet configured configures nothing. Returns the generation
+     * the sign-in's build begins from ([buildDevice]). Main thread.
      */
-    fun initDevice(
-        networkSpace: NetworkSpace?,
-        byClientJwt: String,
-        deviceDescription: String,
-        deviceSpec: String
-    ): DeviceInitResult {
-        val finish = createConfiguredDevice<() -> DeviceInitResult>(
-            networkSpace = networkSpace,
-            byClientJwt = byClientJwt,
-            deviceDescription = deviceDescription,
-            deviceSpec = deviceSpec,
-            failed = { failure ->
-                clearDevice()
-                return@createConfiguredDevice { DeviceInitResult.Failed(failure) }
-            },
-            configureLocked = { newDevice, configure ->
-                // the device it replaces goes first: it saves to the
-                // preferences the new one loads. It reads as no device until
-                // the new one is configured
-                closeDeviceSubscriptionsLocked()
-                device?.close()
-                device = null
-                // and a restore's waiting device: its restore discards it
+    internal fun beginSignInDevice(): Long {
+        if (device != null) {
+            clearDevice()
+        } else {
+            synchronized(deviceLock) {
                 builtDevice = null
-                val notifyDeviceChanged = publishDeviceLocked(newDevice, configure())
-                return@createConfiguredDevice {
-                    notifyDeviceChanged()
-                    DeviceInitResult.Ready
-                }
-            },
-        )
-        return finish()
+                deviceGeneration += 1
+            }
+        }
+        return deviceGeneration
     }
 
     /**
-     * Creates and configures the device of [networkSpace]'s saved session for
-     * a restore that began at [generation] (deviceGeneration, read on the main
-     * thread as the restore began): the slow part of the startup's device
-     * restore (Play Android vitals, 60 days to 12-04: the device's creation
-     * and its preference setters on the main thread, A3b and A3c). The device
-     * is not the device until [publishDevice]; a restore whose generation has
-     * passed configures nothing and closes the device it created. Off the main
-     * thread: the configuration holds deviceLock.
+     * Creates and configures the device of [networkSpace]'s session (a
+     * restore's saved one, or a sign-in's, [beginSignInDevice]) for a build
+     * that began at [generation] (deviceGeneration, read on the main thread as
+     * it began): the slow part of a device's start (Play Android vitals, 60
+     * days to 12-04: the device's creation and its preference setters on the
+     * main thread, A3b and A3c). The device is not the device until
+     * [publishDevice]; a build whose generation has passed configures nothing
+     * and closes the device it created. Off the main thread: the configuration
+     * holds deviceLock.
      */
     internal fun buildDevice(
         networkSpace: NetworkSpace?,
@@ -549,7 +531,7 @@ class DeviceManager @Inject constructor(
             failed = { failure -> DeviceBuild.Failed(failure, generation) },
             configureLocked = { newDevice, configure ->
                 if (deviceGeneration != generation) {
-                    // the device changed since the restore began: a sign-out,
+                    // the device changed since the build began: a sign-out,
                     // a sign-in or another network space owns it now
                     supersededDevice = newDevice
                     return@createConfiguredDevice DeviceBuild.Superseded
@@ -564,11 +546,10 @@ class DeviceManager @Inject constructor(
     }
 
     /**
-     * Makes a restore's device the device ([buildDevice]); a failed build
-     * clears the device, as [initDevice] does. Null when the device changed
-     * since the restore began: nothing is published, and the caller discards
-     * the build ([discardDevice]). Main thread: the device's listeners hear of
-     * it here.
+     * Makes a built device the device ([buildDevice]); a failed build clears
+     * the device. Null when the device changed since the build began: nothing
+     * is published, and the caller discards the build ([discardDevice]). Main
+     * thread: the device's listeners hear of it here.
      */
     internal fun publishDevice(build: DeviceBuild): DeviceInitResult? {
         when (build) {
@@ -594,7 +575,7 @@ class DeviceManager @Inject constructor(
         }
     }
 
-    /** Closes a restore's device that will not be published, with its subscriptions. Any thread. */
+    /** Closes a built device that will not be published, with its subscriptions. Any thread. */
     internal fun discardDevice(build: DeviceBuild) {
         if (build !is DeviceBuild.Built) {
             return
@@ -957,8 +938,8 @@ class DeviceManager @Inject constructor(
             closeDeviceSubscriptionsLocked()
             device?.close()
             device = null
-            // a restore's device waiting for its publication is not published
-            // now: its restore discards it (DeviceRestore)
+            // a built device waiting for its publication is not published
+            // now: its restore or sign-in discards it (DeviceRestore)
             builtDevice = null
             deviceGeneration += 1
             jwtManager.clearJwt()

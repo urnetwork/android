@@ -107,7 +107,7 @@ class SessionLimitSignInTest {
                     null,
                 )
             },
-            ClientSessionStarter { error("must not start") },
+            ClientSessionStarter { _, _ -> error("must not start") },
             dispatch = { it() },
         ).authenticate(attempt) { completion = it }
 

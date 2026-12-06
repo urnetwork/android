@@ -320,7 +320,13 @@ internal sealed class ClientSessionStartResult {
 }
 
 internal fun interface ClientSessionStarter {
-    fun start(byClientJwt: String): ClientSessionStartResult
+    /**
+     * Starts the session of the sign-in's client token and answers
+     * [completion] once, on the main thread, once its device is published or
+     * its start failed: the device is built off the main thread
+     * (MainApplication.startClientSession).
+     */
+    fun start(byClientJwt: String, completion: (ClientSessionStartResult) -> Unit)
 }
 
 internal sealed class LoginClientCompletion {
@@ -654,29 +660,37 @@ internal class LoginClientCoordinator(
             return
         }
 
-        val startResult = try {
-            starter.start(jwt)
-        } catch (_: Throwable) {
-            ClientSessionStartResult.Failed(LoginStartupFailure.DEVICE_LOCAL_CONFIGURATION_FAILED)
-        }
-        when (startResult) {
-            ClientSessionStartResult.Ready -> {
-                if (tracker.ready(attemptId, serverId)) {
-                    completion(LoginClientCompletion.Ready(serverId))
-                } else {
-                    val failure = (tracker.state.value as? LoginStartupState.Failed)?.failure
-                        ?: LoginStartupFailure.STALE_ATTEMPT
-                    completion(LoginClientCompletion.Failed(failure, clientId = serverId))
+        // the session's device is built off the main thread: its answer
+        // continues the sign-in here, on the main thread (dispatch), once
+        val started = AtomicBoolean(false)
+        val sessionStarted: (ClientSessionStartResult) -> Unit = sessionStarted@{ startResult ->
+            if (!started.compareAndSet(false, true)) return@sessionStarted
+            when (startResult) {
+                ClientSessionStartResult.Ready -> {
+                    if (tracker.ready(attemptId, serverId)) {
+                        completion(LoginClientCompletion.Ready(serverId))
+                    } else {
+                        val failure = (tracker.state.value as? LoginStartupState.Failed)?.failure
+                            ?: LoginStartupFailure.STALE_ATTEMPT
+                        completion(LoginClientCompletion.Failed(failure, clientId = serverId))
+                    }
                 }
+                is ClientSessionStartResult.Failed -> fail(
+                    attemptId,
+                    stageFor(startResult.failure),
+                    startResult.failure,
+                    null,
+                    serverId,
+                    completion,
+                )
             }
-            is ClientSessionStartResult.Failed -> fail(
-                attemptId,
-                stageFor(startResult.failure),
-                startResult.failure,
-                null,
-                serverId,
-                completion,
-            )
+        }
+        try {
+            starter.start(jwt) { startResult -> dispatch { sessionStarted(startResult) } }
+        } catch (error: Throwable) {
+            // a throw after the answer is the answer's, not the start's
+            if (started.get()) throw error
+            sessionStarted(ClientSessionStartResult.Failed(LoginStartupFailure.DEVICE_LOCAL_CONFIGURATION_FAILED))
         }
     }
 
