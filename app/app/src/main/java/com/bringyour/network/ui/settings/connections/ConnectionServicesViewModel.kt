@@ -33,8 +33,7 @@ class ConnectionServicesViewModel @Inject constructor(
                 signInCurrent = { signIn.current },
                 hasAccountSignInNotice = api::hasAccountSignInNotice,
                 verifiedForRead = enrollment::verifiedForRead,
-                // The older binding has no verified catalogue. Install the direct reader with its matching AAR.
-                readCatalogue = { error("Verified service disclosures are unavailable in this SDK") },
+                readCatalogue = { requestedTag -> sidecar.connections().servicesWithDisclosures(requestedTag) },
             )
         },
     )
