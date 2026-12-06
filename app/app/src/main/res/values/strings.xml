@@ -1721,6 +1721,7 @@
     <string name="settings_add_quick_tile_description">Connect and disconnect from the Quick Settings panel and the lock screen.</string>
     <string name="settings_add_widgets">Add Home Screen widgets</string>
     <string name="settings_add_widgets_description">Quick connect, transfer balance, providers on the globe and your top contracts.</string>
+    <string name="settings_connected_services">Connected services</string>
     <string name="settings_rate_urnetwork">Rate URnetwork</string>
     <string name="settings_trial_reminder">Trial reminder</string>
     <string name="settings_trial_reminder_description">Notify me 2 days before my free trial ends</string>

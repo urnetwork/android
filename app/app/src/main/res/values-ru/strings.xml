@@ -1706,6 +1706,7 @@
     <string name="settings_add_quick_tile_description">Подключайтесь и отключайтесь с панели быстрых настроек и экрана блокировки.</string>
     <string name="settings_add_widgets">Добавить виджеты на главный экран</string>
     <string name="settings_add_widgets_description">Быстрое подключение, баланс трафика, провайдеры на глобусе и ваши главные контракты.</string>
+    <string name="settings_connected_services">Подключённые сервисы</string>
     <string name="settings_rate_urnetwork">Оцените URnetwork</string>
     <string name="settings_trial_reminder">Напоминание о пробном периоде</string>
     <string name="settings_trial_reminder_description">Уведомлять за 2 дня до окончания бесплатного пробного периода</string>

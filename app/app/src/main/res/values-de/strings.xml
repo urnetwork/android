@@ -1706,6 +1706,7 @@
     <string name="settings_add_quick_tile_description">Verbinde und trenne dich über die Schnelleinstellungen und den Sperrbildschirm.</string>
     <string name="settings_add_widgets">Startbildschirm-Widgets hinzufügen</string>
     <string name="settings_add_widgets_description">Schnellverbindung, Datenguthaben, Anbieter auf dem Globus und deine wichtigsten Verträge.</string>
+    <string name="settings_connected_services">Verbundene Dienste</string>
     <string name="settings_rate_urnetwork">URnetwork bewerten</string>
     <string name="settings_trial_reminder">Erinnerung an die Testphase</string>
     <string name="settings_trial_reminder_description">Mich 2 Tage vor Ende meiner kostenlosen Testphase benachrichtigen</string>

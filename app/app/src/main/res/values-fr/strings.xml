@@ -1706,6 +1706,7 @@
     <string name="settings_add_quick_tile_description">Connectez-vous et déconnectez-vous depuis le panneau des Réglages rapides et l’écran de verrouillage.</string>
     <string name="settings_add_widgets">Ajouter des widgets à l’écran d’accueil</string>
     <string name="settings_add_widgets_description">Connexion rapide, solde de données, fournisseurs sur le globe et vos principaux contrats.</string>
+    <string name="settings_connected_services">Services connectés</string>
     <string name="settings_rate_urnetwork">Évaluer URnetwork</string>
     <string name="settings_trial_reminder">Rappel de fin d’essai</string>
     <string name="settings_trial_reminder_description">M’avertir 2 jours avant la fin de mon essai gratuit</string>

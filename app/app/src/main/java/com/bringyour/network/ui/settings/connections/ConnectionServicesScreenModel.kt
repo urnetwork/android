@@ -6,6 +6,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import com.bringyour.network.sidecar.SidecarHostState
 import com.bringyour.network.sidecar.sidecarSurfaceRuns
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.Job
@@ -80,6 +81,12 @@ internal class ConnectionServicesScreenModel(private val scope: CoroutineScope) 
                     val reply = currentSource.read()
                     if (pending !== request) return@launch
                     decodeConnectionServices(reply)
+                } catch (cancelled: CancellationException) {
+                    if (pending === request) {
+                        pending = null
+                        state = idleState()
+                    }
+                    throw cancelled
                 } catch (_: Exception) {
                     ConnectionServicesState.Unavailable.Refused
                 }

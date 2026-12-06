@@ -1706,6 +1706,7 @@
     <string name="settings_add_quick_tile_description">Verbind en verbreek de verbinding vanuit het paneel Snelle instellingen en het vergrendelscherm.</string>
     <string name="settings_add_widgets">Widgets aan startscherm toevoegen</string>
     <string name="settings_add_widgets_description">Snelverbinding, datategoed, providers op de wereldbol en je belangrijkste contracten.</string>
+    <string name="settings_connected_services">Gekoppelde diensten</string>
     <string name="settings_rate_urnetwork">Beoordeel URnetwork</string>
     <string name="settings_trial_reminder">Herinnering aan proefperiode</string>
     <string name="settings_trial_reminder_description">Waarschuw me 2 dagen voordat mijn gratis proefperiode eindigt</string>

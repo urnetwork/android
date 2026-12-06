@@ -1706,6 +1706,7 @@
     <string name="settings_add_quick_tile_description">Ligue e desligue a partir do painel de Definições rápidas e do ecrã de bloqueio.</string>
     <string name="settings_add_widgets">Adicionar widgets ao ecrã principal</string>
     <string name="settings_add_widgets_description">Ligação rápida, saldo de dados, fornecedores no globo e os seus principais contratos.</string>
+    <string name="settings_connected_services">Serviços ligados</string>
     <string name="settings_rate_urnetwork">Avaliar o URnetwork</string>
     <string name="settings_trial_reminder">Lembrete do teste grátis</string>
     <string name="settings_trial_reminder_description">Notificar-me 2 dias antes do fim do meu teste grátis</string>

@@ -1,0 +1,284 @@
+package com.bringyour.network.ui.settings.connections
+
+import com.bringyour.network.sidecar.SidecarHostState
+import com.bringyour.network.ui.Route
+import com.bringyour.network.ui.shell.tabForDestination
+import java.io.File
+import kotlin.coroutines.Continuation
+import kotlin.coroutines.resume
+import kotlin.coroutines.resumeWithException
+import kotlin.coroutines.suspendCoroutine
+import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.test.StandardTestDispatcher
+import kotlinx.coroutines.test.TestScope
+import kotlinx.coroutines.test.runCurrent
+import kotlinx.coroutines.test.runTest
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
+import org.junit.Test
+
+@OptIn(ExperimentalCoroutinesApi::class)
+class ConnectionServicesRouteTest {
+    @Test
+    fun theAccountSettingsEntryUsesTheShellGateAndItsOwnRoute() {
+        assertEquals(Route.ConnectedServices, Route.fromString("com.bringyour.network.ui.Route.ConnectedServices"))
+        assertNull(tabForDestination(Route.ConnectedServices))
+        val accountGraph = source("ui/MainNavHost.kt")
+            .substringAfter("navigation<Route.AccountContainer>(")
+            .substringBefore("object NavigationAnimations")
+        val settings = accountGraph.substringAfter("composable<Route.Settings>(")
+            .substringBefore("composable<Route.CalendarLinks>(")
+        val destination = accountGraph.substringAfter("composable<Route.ConnectedServices>(")
+            .substringBefore("composable<Route.RateUrnetwork>(")
+        assertTrue(settings.contains("openConnectedServices = if (sidecarShell)"))
+        assertTrue(settings.contains("{ navController.navigate(Route.ConnectedServices) }"))
+        assertTrue(destination.contains("if (sidecarShell)"))
+        assertTrue(destination.contains("ConnectedServicesScreen(onBack = { navController.popBackStack() })"))
+        assertTrue(destination.contains("if (currentEntry === entry) navController.popBackStack()"))
+
+        val rows = source("ui/settings/SettingsScreen.kt").substringAfter("if (openCalendarLinks != null)")
+        val row = rows.substringAfter("if (openConnectedServices != null)").substringBefore("Spacer(")
+        assertTrue(rows.indexOf("R.string.calendar_links_title") in 0 until rows.indexOf("if (openConnectedServices != null)"))
+        assertTrue(row.contains("R.string.settings_connected_services"))
+        assertTrue(row.contains(".heightIn(min = 48.dp).focusRing()"))
+        assertTrue(row.contains("role = Role.Button, onClick = openConnectedServices"))
+    }
+
+    @Test
+    fun theChooserOwnsBackFocusAndVisibilityAndBindsOnlyTheCatalogueRead() {
+        val screen = connectionSource("ConnectedServicesScreen.kt")
+        assertTrue(screen.contains("var chooserOpen by rememberSaveable"))
+        assertTrue(screen.contains("val catalogueScroll = rememberLazyListState()"))
+        assertTrue(screen.contains("BackHandler(enabled = chooserOpen, onBack = closeChooser)"))
+        assertTrue(screen.contains("onPauseOrDispose { route.hideChooser() }"))
+        assertTrue(screen.contains("connectFocus.requestFocus()"))
+        assertTrue(screen.contains("BurnerComingRow(titleId = R.string.account)"))
+
+        val adapter = connectionSource("ConnectionServicesViewModel.kt")
+        assertTrue(adapter.contains("worker = Dispatchers.IO"))
+        assertTrue(adapter.contains("access.teamSignIn(sidecar)"))
+        assertTrue(adapter.contains("access.memberEnrollment(sidecar)"))
+        assertTrue(adapter.contains("enrollment::verifiedForRead"))
+        assertEquals(1, Regex("""sidecar\.connections\(\)\.services\(\)""").findAll(adapter).count())
+        for (operation in listOf(".list(", ".disclosures(", ".openDisclosure", ".ackDisclosure", ".connect(")) {
+            assertFalse(operation, adapter.contains(operation))
+        }
+    }
+
+    @Test
+    fun theOverviewDoesNoNativeWorkAndTheAdmittedOfflineChooserReadsEmptyOnce() = runTest {
+        val fixture = Fixture(this, initialHost = SidecarHostState.Offline(""))
+        runCurrent()
+        assertEquals(ConnectionServicesState.Hidden, fixture.state)
+        assertEquals(0, fixture.probes)
+        assertEquals(0, fixture.reads)
+
+        fixture.route.showChooser()
+        fixture.route.showChooser()
+        runCurrent()
+        assertEquals(ConnectionServicesState.Loading, fixture.state)
+        assertEquals(1, fixture.reads)
+        assertEquals(2, fixture.verifications)
+        fixture.complete("[]")
+        runCurrent()
+        assertEquals(ConnectionServicesState.Empty, fixture.state)
+        assertEquals(1, fixture.reads)
+        assertEquals(3, fixture.verifications)
+    }
+
+    @Test
+    fun missingEnrollmentShowsHostStateUntilTheSameHandleBecomesAdmitted() = runTest {
+        val fixture = Fixture(this, initialEnrollment = false)
+        fixture.route.showChooser()
+        runCurrent()
+        assertEquals(noAdmission, fixture.state)
+        assertEquals(0, fixture.reads)
+
+        fixture.enrolled = true
+        fixture.enrollmentGeneration.value += 1
+        runCurrent()
+        assertEquals(ConnectionServicesState.Loading, fixture.state)
+        fixture.complete("[]")
+        runCurrent()
+        assertEquals(ConnectionServicesState.Empty, fixture.state)
+        assertEquals(1, fixture.reads)
+    }
+
+    @Test
+    fun aSameHandleReplacementDropsThePreviousEnrolmentResponse() = runTest {
+        val fixture = Fixture(this)
+        fixture.route.showChooser()
+        runCurrent()
+        fixture.enrollmentGeneration.value += 1
+        runCurrent()
+        assertEquals(2, fixture.reads)
+
+        fixture.complete("[]")
+        runCurrent()
+        assertEquals(ConnectionServicesState.Loading, fixture.state)
+        fixture.complete("[")
+        runCurrent()
+        assertEquals(ConnectionServicesState.Unavailable.InvalidCatalogue, fixture.state)
+    }
+
+    @Test
+    fun theWorkerRejectsCredentialsWithdrawnBeforeItsReadReturns() = runTest {
+        val fixture = Fixture(this)
+        fixture.route.showChooser()
+        runCurrent()
+        fixture.credentialCurrent = false
+        fixture.complete("[]")
+        runCurrent()
+        assertEquals(noAdmission, fixture.state)
+        assertEquals(3, fixture.verifications)
+        fixture.route.screen.retry()
+        runCurrent()
+        assertEquals(1, fixture.reads)
+    }
+
+    @Test
+    fun signOutRetiresTheOldRequestWhileTheNativeHandleIsStillOpen() = runTest {
+        val fixture = Fixture(this)
+        fixture.route.showChooser()
+        runCurrent()
+        fixture.signedIn = false
+        fixture.signInGeneration.value += 1
+        fixture.complete("[]")
+        runCurrent()
+        assertEquals(ConnectionServicesState.Host(SidecarHostState.NotSignedIn), fixture.state)
+        assertEquals(1, fixture.reads)
+    }
+
+    @Test
+    fun hidingBeforeAReplyClearsTheChooserAndResumingReadsAgain() = runTest {
+        val fixture = Fixture(this)
+        fixture.route.showChooser()
+        runCurrent()
+        fixture.route.hideChooser()
+        fixture.complete("[]")
+        runCurrent()
+        assertEquals(ConnectionServicesState.Hidden, fixture.state)
+
+        fixture.route.showChooser()
+        runCurrent()
+        assertEquals(ConnectionServicesState.Loading, fixture.state)
+        fixture.complete("[]")
+        runCurrent()
+        assertEquals(ConnectionServicesState.Empty, fixture.state)
+        assertEquals(2, fixture.reads)
+    }
+
+    @Test
+    fun closingTheShellGateDropsAnInFlightCatalogueAndPreventsRetry() = runTest {
+        val fixture = Fixture(this)
+        fixture.gateOpen.value = false
+        fixture.route.showChooser()
+        runCurrent()
+        assertEquals(ConnectionServicesState.Host(SidecarHostState.Off), fixture.state)
+        assertEquals(0, fixture.probes)
+        assertEquals(0, fixture.reads)
+
+        fixture.gateOpen.value = true
+        runCurrent()
+        assertEquals(ConnectionServicesState.Loading, fixture.state)
+        fixture.gateOpen.value = false
+        fixture.complete("[]")
+        runCurrent()
+        assertEquals(ConnectionServicesState.Host(SidecarHostState.Off), fixture.state)
+        fixture.route.screen.retry()
+        runCurrent()
+        assertEquals(1, fixture.reads)
+    }
+
+    @Test
+    fun refusalAndMissingDisclosureAreUnavailableBeforeRetryCanReadEmpty() = runTest {
+        val fixture = Fixture(this)
+        fixture.route.showChooser()
+        runCurrent()
+        fixture.requests.removeFirst().resumeWithException(Exception("Native refusal"))
+        runCurrent()
+        assertEquals(ConnectionServicesState.Unavailable.Refused, fixture.state)
+
+        fixture.route.screen.retry()
+        runCurrent()
+        fixture.complete("""[{"id":"zeta","name":"Zeta","features":[{"name":"read","words":"Read"}]}]""")
+        runCurrent()
+        assertEquals(ConnectionServicesState.Unavailable.MissingDisclosure, fixture.state)
+
+        fixture.route.screen.retry()
+        runCurrent()
+        fixture.complete("[]")
+        runCurrent()
+        assertEquals(ConnectionServicesState.Empty, fixture.state)
+        assertEquals(3, fixture.reads)
+    }
+
+    private class Fixture(
+        test: TestScope,
+        initialHost: SidecarHostState = SidecarHostState.Online,
+        initialEnrollment: Boolean = true,
+    ) {
+        val gateOpen = MutableStateFlow(true)
+        val signInGeneration = MutableStateFlow(0)
+        val enrollmentGeneration = MutableStateFlow(0)
+        val requests = ArrayDeque<Continuation<String>>()
+        var enrolled = initialEnrollment
+        var signedIn = true
+        var credentialCurrent = true
+        var probes = 0
+            private set
+        var verifications = 0
+            private set
+        var reads = 0
+            private set
+
+        val route = ConnectionServicesRouteModel(
+            scope = test.backgroundScope,
+            worker = StandardTestDispatcher(test.testScheduler),
+            host = MutableStateFlow(initialHost),
+            sidecars = MutableStateFlow<Any?>(Any()),
+            gateOpen = gateOpen,
+            signInChanges = signInGeneration.map { Unit },
+            enrollmentChanges = enrollmentGeneration.map { Unit },
+            captureAdmission = { capture() },
+        )
+        val state: ConnectionServicesState get() = route.screen.state
+
+        private fun capture(): ConnectionServicesAdmission {
+            probes += 1
+            if (!signedIn) return ConnectionServicesAdmission.SignedOut
+            if (!enrolled) return ConnectionServicesAdmission.MissingEnrollment
+            val signIn = signInGeneration.value
+            val generation = enrollmentGeneration.value
+            return ConnectionServicesAdmission.Admitted(
+                signInCurrent = { signedIn && signInGeneration.value == signIn },
+                verifiedForRead = {
+                    verifications += 1
+                    credentialCurrent && enrolled && enrollmentGeneration.value == generation
+                },
+                readCatalogue = {
+                    reads += 1
+                    suspendCoroutine { requests.addLast(it) }
+                },
+            )
+        }
+
+        fun complete(json: String) = requests.removeFirst().resume(json)
+    }
+
+    private fun source(path: String): String =
+        listOf("", "app/", "app/app/").map { File("${it}src/main/java/com/bringyour/network/$path") }
+            .first { it.isFile }.readText()
+
+    private fun connectionSource(file: String): String = source("ui/settings/connections/$file")
+
+    private companion object {
+        val noAdmission = ConnectionServicesState.Host(
+            SidecarHostState.Unavailable(SidecarHostState.UNAVAILABLE_UNKNOWN_STATE),
+        )
+    }
+}

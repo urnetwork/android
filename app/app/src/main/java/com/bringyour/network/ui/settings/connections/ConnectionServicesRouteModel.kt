@@ -1,0 +1,151 @@
+package com.bringyour.network.ui.settings.connections
+
+import androidx.annotation.MainThread
+import com.bringyour.network.sidecar.SidecarHostState
+import com.bringyour.network.sidecar.sidecarSurfaceRuns
+import java.util.concurrent.atomic.AtomicBoolean
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.CoroutineDispatcher
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.ensureActive
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+
+internal sealed interface ConnectionServicesAdmission {
+    data object SignedOut : ConnectionServicesAdmission
+    data object MissingEnrollment : ConnectionServicesAdmission
+
+    /** The sign-in check is safe on Main. Enrollment verification and reading use the worker. */
+    class Admitted(
+        val signInCurrent: () -> Boolean,
+        val verifiedForRead: () -> Boolean,
+        val readCatalogue: suspend () -> String,
+    ) : ConnectionServicesAdmission
+}
+
+/** Binds the chooser to a live app sign-in and member enrollment without using JNI on Main. */
+internal class ConnectionServicesRouteModel<Handle : Any>(
+    scope: CoroutineScope,
+    private val worker: CoroutineDispatcher,
+    private val host: StateFlow<SidecarHostState>,
+    private val sidecars: StateFlow<Handle?>,
+    private val gateOpen: StateFlow<Boolean>,
+    signInChanges: Flow<Unit>,
+    enrollmentChanges: Flow<Unit>,
+    private val captureAdmission: (Handle) -> ConnectionServicesAdmission,
+) {
+    val screen = ConnectionServicesScreenModel(scope)
+
+    private val chooser = MutableStateFlow<Any?>(null)
+    private val admissionEpoch = MutableStateFlow(Any())
+
+    init {
+        for (changes in listOf(signInChanges, enrollmentChanges)) {
+            // Advance the publication guard on the notification's thread before scheduling a new probe.
+            scope.launch(Dispatchers.Unconfined) {
+                changes.collect { admissionEpoch.value = Any() }
+            }
+        }
+        scope.launch {
+            combine(host, sidecars, gateOpen, chooser, admissionEpoch) { host, sidecar, gate, chooser, epoch ->
+                Scope(host, sidecar, gate, chooser, epoch)
+            }.collectLatest { updateSource(it) }
+        }
+    }
+
+    @MainThread
+    fun showChooser() {
+        if (chooser.value != null) return
+        screen.setSource(if (gateOpen.value) host.value else SidecarHostState.Off, null)
+        screen.show()
+        chooser.value = Any()
+    }
+
+    @MainThread
+    fun hideChooser() {
+        chooser.value = null
+        screen.hide()
+        screen.setSource(host.value, null)
+    }
+
+    private suspend fun updateSource(scope: Scope<Handle>) {
+        if (!current(scope)) return
+        screen.setSource(if (scope.gateOpen) scope.host else SidecarHostState.Off, null)
+        val sidecar = scope.sidecar ?: return
+        if (!scope.gateOpen || scope.chooser == null || !sidecarSurfaceRuns(scope.host)) return
+
+        val admission = withContext(worker) {
+            ensureActive()
+            if (current(scope)) admit(sidecar) else ConnectionServicesAdmission.MissingEnrollment
+        }
+        if (!current(scope)) return
+        when (admission) {
+            ConnectionServicesAdmission.SignedOut -> screen.setSource(SidecarHostState.NotSignedIn, null)
+            ConnectionServicesAdmission.MissingEnrollment -> Unit
+            is ConnectionServicesAdmission.Admitted -> screen.setSource(scope.host, source(scope, admission))
+        }
+    }
+
+    private fun admit(sidecar: Handle): ConnectionServicesAdmission = try {
+        val candidate = captureAdmission(sidecar)
+        if (candidate is ConnectionServicesAdmission.Admitted && !candidate.verified()) {
+            ConnectionServicesAdmission.MissingEnrollment
+        } else {
+            candidate
+        }
+    } catch (cancelled: CancellationException) {
+        throw cancelled
+    } catch (_: Exception) {
+        ConnectionServicesAdmission.MissingEnrollment
+    }
+
+    private fun source(scope: Scope<Handle>, admission: ConnectionServicesAdmission.Admitted): ConnectionServicesSource {
+        val retired = AtomicBoolean(false)
+        val isCurrent = { !retired.get() && current(scope) && admission.signInCurrent() }
+        return ConnectionServicesSource(isCurrent = isCurrent) {
+            withContext(worker) {
+                fun checkAdmission() {
+                    ensureActive()
+                    if (!isCurrent() || !admission.verified() || !isCurrent()) {
+                        retired.set(true)
+                        throw CancellationException()
+                    }
+                    ensureActive()
+                }
+
+                checkAdmission()
+                try {
+                    ConnectionServicesRead(admission.readCatalogue())
+                } finally {
+                    checkAdmission()
+                }
+            }
+        }
+    }
+
+    private fun current(scope: Scope<Handle>): Boolean =
+        gateOpen.value == scope.gateOpen && chooser.value === scope.chooser && host.value == scope.host &&
+            sidecars.value === scope.sidecar && admissionEpoch.value === scope.admissionEpoch
+
+    private fun ConnectionServicesAdmission.Admitted.verified(): Boolean = try {
+        verifiedForRead()
+    } catch (cancelled: CancellationException) {
+        throw cancelled
+    } catch (_: Exception) {
+        false
+    }
+
+    private class Scope<Handle>(
+        val host: SidecarHostState,
+        val sidecar: Handle?,
+        val gateOpen: Boolean,
+        val chooser: Any?,
+        val admissionEpoch: Any,
+    )
+}

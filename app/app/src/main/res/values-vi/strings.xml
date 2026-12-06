@@ -1706,6 +1706,7 @@
     <string name="settings_add_quick_tile_description">Kết nối và ngắt kết nối từ bảng Cài đặt nhanh và màn hình khóa.</string>
     <string name="settings_add_widgets">Thêm tiện ích vào Màn hình chính</string>
     <string name="settings_add_widgets_description">Kết nối nhanh, số dư dữ liệu, nhà cung cấp trên quả địa cầu và các hợp đồng hàng đầu của bạn.</string>
+    <string name="settings_connected_services">Dịch vụ đã kết nối</string>
     <string name="settings_rate_urnetwork">Đánh giá URnetwork</string>
     <string name="settings_trial_reminder">Nhắc nhở dùng thử</string>
     <string name="settings_trial_reminder_description">Thông báo cho tôi 2 ngày trước khi thời gian dùng thử miễn phí kết thúc</string>

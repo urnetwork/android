@@ -202,6 +202,7 @@ fun SettingsScreen(
     // (Q-UI-16); null leaves the row out, as today's Support tab holds it
     openRateUrnetwork: (() -> Unit)? = null,
     openCalendarLinks: (() -> Unit)? = null,
+    openConnectedServices: (() -> Unit)? = null,
     mockLocationViewModel: MockLocationViewModel = hiltViewModel(),
     logExportViewModel: LogExportViewModel = hiltViewModel(),
 ) {
@@ -469,6 +470,7 @@ fun SettingsScreen(
         },
         openRateUrnetwork = openRateUrnetwork,
         openCalendarLinks = openCalendarLinks,
+        openConnectedServices = openConnectedServices,
     )
 
     if (isPresentingRenameDevice) {
@@ -762,6 +764,7 @@ private fun SettingsScreen(
     // alone (Q-UI-16); null leaves it out
     openRateUrnetwork: (() -> Unit)? = null,
     openCalendarLinks: (() -> Unit)? = null,
+    openConnectedServices: (() -> Unit)? = null,
 ) {
 
     val context = LocalContext.current
@@ -1068,6 +1071,27 @@ private fun SettingsScreen(
                 ) {
                     Text(
                         stringResource(id = R.string.calendar_links_title),
+                        style = MaterialTheme.typography.bodyMedium,
+                        modifier = Modifier.weight(1f),
+                    )
+                    Icon(
+                        Icons.AutoMirrored.Filled.KeyboardArrowRight,
+                        contentDescription = null,
+                        tint = TextMuted,
+                    )
+                }
+            }
+
+            if (openConnectedServices != null) {
+                Row(
+                    modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).focusRing()
+                        .clickable(role = Role.Button, onClick = openConnectedServices)
+                        .padding(vertical = 6.dp),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Text(
+                        stringResource(id = R.string.settings_connected_services),
                         style = MaterialTheme.typography.bodyMedium,
                         modifier = Modifier.weight(1f),
                     )

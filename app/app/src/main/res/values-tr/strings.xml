@@ -1706,6 +1706,7 @@
     <string name="settings_add_quick_tile_description">Hızlı Ayarlar panelinden ve kilit ekranından bağlanın ve bağlantıyı kesin.</string>
     <string name="settings_add_widgets">Ana ekran widget\'ları ekle</string>
     <string name="settings_add_widgets_description">Hızlı bağlan, veri bakiyesi, küre üzerindeki sağlayıcılar ve başlıca sözleşmeleriniz.</string>
+    <string name="settings_connected_services">Bağlı hizmetler</string>
     <string name="settings_rate_urnetwork">URnetwork\'ü değerlendirin</string>
     <string name="settings_trial_reminder">Ücretsiz deneme hatırlatıcısı</string>
     <string name="settings_trial_reminder_description">Ücretsiz denemem bitmeden 2 gün önce bana bildir</string>

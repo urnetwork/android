@@ -1706,6 +1706,7 @@
     <string name="settings_add_quick_tile_description">从快捷设置面板和锁定屏幕连接或断开连接。</string>
     <string name="settings_add_widgets">添加主屏幕小组件</string>
     <string name="settings_add_widgets_description">快速连接、流量余额、地球上的提供商以及您的主要合约。</string>
+    <string name="settings_connected_services">已连接的服务</string>
     <string name="settings_rate_urnetwork">为 URnetwork 评分</string>
     <string name="settings_trial_reminder">试用提醒</string>
     <string name="settings_trial_reminder_description">在免费试用结束前 2 天通知我</string>

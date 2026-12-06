@@ -5,6 +5,7 @@ import kotlin.coroutines.Continuation
 import kotlin.coroutines.resume
 import kotlin.coroutines.resumeWithException
 import kotlin.coroutines.suspendCoroutine
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.test.runCurrent
 import kotlinx.coroutines.test.runTest
@@ -64,6 +65,23 @@ class ConnectionServicesScreenModelTest {
         runCurrent()
         assertEquals(ConnectionServicesState.Empty, model.state)
 
+        model.retry()
+        runCurrent()
+        assertEquals(0, reader.requests.size)
+    }
+
+    @Test
+    fun cancellationEndsLoadingWithoutPublishingAReadRefusal() = runTest {
+        val model = ConnectionServicesScreenModel(this)
+        val reader = ControlledReader()
+        model.setSource(SidecarHostState.Online, reader.captureSource())
+        model.show()
+        runCurrent()
+        assertEquals(ConnectionServicesState.Loading, model.state)
+
+        reader.requests.removeFirst().resumeWithException(CancellationException())
+        runCurrent()
+        assertEquals(noAdmission, model.state)
         model.retry()
         runCurrent()
         assertEquals(0, reader.requests.size)

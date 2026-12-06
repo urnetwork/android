@@ -1706,6 +1706,7 @@
     <string name="settings_add_quick_tile_description">क्विक सेटिंग पैनल और लॉक स्क्रीन से कनेक्ट और डिस्कनेक्ट करें।</string>
     <string name="settings_add_widgets">होम स्क्रीन पर विजेट जोड़ें</string>
     <string name="settings_add_widgets_description">क्विक कनेक्ट, डेटा बैलेंस, ग्लोब पर प्रदाता और आपके शीर्ष कॉन्ट्रैक्ट।</string>
+    <string name="settings_connected_services">कनेक्टेड सेवाएँ</string>
     <string name="settings_rate_urnetwork">URnetwork को रेट करें</string>
     <string name="settings_trial_reminder">ट्रायल रिमाइंडर</string>
     <string name="settings_trial_reminder_description">मेरा मुफ़्त ट्रायल खत्म होने से 2 दिन पहले मुझे सूचित करें</string>

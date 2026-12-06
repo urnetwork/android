@@ -1706,6 +1706,7 @@
     <string name="settings_add_quick_tile_description">Conéctate y desconéctate desde el panel de Ajustes rápidos y la pantalla de bloqueo.</string>
     <string name="settings_add_widgets">Añadir widgets a la pantalla de inicio</string>
     <string name="settings_add_widgets_description">Conexión rápida, saldo de datos, proveedores en el globo y tus contratos principales.</string>
+    <string name="settings_connected_services">Servicios conectados</string>
     <string name="settings_rate_urnetwork">Valora URnetwork</string>
     <string name="settings_trial_reminder">Recordatorio de la prueba gratuita</string>
     <string name="settings_trial_reminder_description">Avisarme 2 días antes de que termine mi prueba gratuita</string>
