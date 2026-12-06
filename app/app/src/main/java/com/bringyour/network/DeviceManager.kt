@@ -207,9 +207,10 @@ class DeviceManager @Inject constructor(
     private var builtDevice: DeviceLocal? = null
 
     /**
-     * Moves on each change of the device (published or cleared), under
-     * deviceLock; read without it. A restore that began at one generation
-     * publishes nothing once it has passed.
+     * Moves on each change of the device (published or cleared) and as a
+     * sign-in's build begins ([beginSignInDevice]), under deviceLock; read
+     * without it. A build that began at one generation publishes nothing once
+     * it has passed.
      */
     @Volatile var deviceGeneration: Long = 0L
         private set
