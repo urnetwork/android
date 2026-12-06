@@ -25,6 +25,7 @@ import androidx.compose.ui.test.assertWidthIsAtLeast
 import androidx.compose.ui.test.getUnclippedBoundsInRoot
 import androidx.compose.ui.test.hasAnyAncestor
 import androidx.compose.ui.test.hasClickAction
+import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
@@ -109,6 +110,38 @@ class ConnectionServicesDisclosureDeviceTest {
     @Test
     fun earlyBackWaitsForTheCatalogueAndReturnsFocusWithoutOpeningASheet() {
         val keyboard = showChooserAndFocusFirstSummary()
+        val revalidation = pressBackDuringRevalidation(keyboard)
+
+        reply(revalidation)
+        awaitNode(focusedSummary)
+        compose.onNodeWithText(zetaSummary).assertIsFocused()
+        compose.onNode(sheetPane).assertDoesNotExist()
+        assertEquals(2, readCount.get())
+    }
+
+    @Test
+    fun earlyBackFocusesChooserBackWhenTheSelectedServiceVanishes() {
+        val keyboard = showChooserAndFocusFirstSummary()
+        val revalidation = pressBackDuringRevalidation(keyboard)
+
+        reply(revalidation, alphaOnlyCatalogue)
+        awaitNode(hasText(alphaSummary))
+        val back = hasContentDescription(appString(R.string.back)) and hasClickAction()
+        awaitNode(back and focused)
+        compose.onNode(back).assertIsFocused()
+        compose.onNodeWithText(alphaSummary).assert(hasClickAction()).assertIsDisplayed()
+        compose.onNodeWithText(zetaName).assertDoesNotExist()
+        compose.onNodeWithText(zetaSummary).assertDoesNotExist()
+        compose.onNode(SemanticsMatcher.keyIsDefined(SemanticsProperties.PaneTitle)).assertDoesNotExist()
+
+        keyboard.pressActivityKey(KeyEvent.KEYCODE_BACK)
+        awaitNode(connectAction() and focused)
+        compose.onNode(connectAction()).assertIsFocused()
+        compose.onNodeWithText(alphaSummary).assertDoesNotExist()
+        assertEquals(2, readCount.get())
+    }
+
+    private fun pressBackDuringRevalidation(keyboard: UiDevice): CompletableDeferred<String> {
         keyboard.pressActivityKey(KeyEvent.KEYCODE_ENTER)
         val revalidation = awaitRead()
         compose.onNodeWithText(zetaSummary).assertIsNotEnabled()
@@ -122,12 +155,7 @@ class ConnectionServicesDisclosureDeviceTest {
         awaitNode(loading)
         compose.onNodeWithText(zetaSummary).assertDoesNotExist()
         compose.onAllNodes(loading).assertCountEquals(1)
-
-        reply(revalidation)
-        awaitNode(focusedSummary)
-        compose.onNodeWithText(zetaSummary).assertIsFocused()
-        compose.onNode(sheetPane).assertDoesNotExist()
-        assertEquals(2, readCount.get())
+        return revalidation
     }
 
     private fun assertCatalogueSemantics() {
@@ -246,8 +274,8 @@ class ConnectionServicesDisclosureDeviceTest {
         return read
     }
 
-    private fun reply(read: CompletableDeferred<String>) {
-        assertTrue(read.complete(catalogue))
+    private fun reply(read: CompletableDeferred<String>, response: String = catalogue) {
+        assertTrue(read.complete(response))
     }
 
     private fun appString(id: Int): String = InstrumentationRegistry.getInstrumentation().targetContext.getString(id)
@@ -295,15 +323,17 @@ class ConnectionServicesDisclosureDeviceTest {
         const val secondExposed = "Selected item dates"
         const val firstPrivate = "Other items"
         const val secondPrivate = "Account credentials"
-        val catalogue = """
-            [
-              {"id":"zeta","name":"$zetaName","features":[{"name":"read","words":"$readWords"},{"name":"add","words":"$addWords"}],
-               "disclosure":{"id":"connect:zeta","version":2,"revision":0,"locale":"en","summary":"$zetaSummary",
-                             "exposed":["$firstExposed","$secondExposed"],"private":["$firstPrivate","$secondPrivate"]}},
-              {"id":"alpha","name":"Alpha","features":[{"name":"read","words":"Read selected notes"}],
-               "disclosure":{"id":"connect:alpha","version":2,"revision":0,"locale":"en","summary":"$alphaSummary",
-                             "exposed":[],"private":[]}}
-            ]
+        val zetaService = """
+            {"id":"zeta","name":"$zetaName","features":[{"name":"read","words":"$readWords"},{"name":"add","words":"$addWords"}],
+             "disclosure":{"id":"connect:zeta","version":2,"revision":0,"locale":"en","summary":"$zetaSummary",
+                           "exposed":["$firstExposed","$secondExposed"],"private":["$firstPrivate","$secondPrivate"]}}
         """.trimIndent()
+        val alphaService = """
+            {"id":"alpha","name":"Alpha","features":[{"name":"read","words":"Read selected notes"}],
+             "disclosure":{"id":"connect:alpha","version":2,"revision":0,"locale":"en","summary":"$alphaSummary",
+                           "exposed":[],"private":[]}}
+        """.trimIndent()
+        val catalogue = "[$zetaService,$alphaService]"
+        val alphaOnlyCatalogue = "[$alphaService]"
     }
 }
