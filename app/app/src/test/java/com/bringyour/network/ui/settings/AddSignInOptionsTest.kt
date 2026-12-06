@@ -7,6 +7,7 @@ import com.bringyour.network.ui.login.SSO_OAUTH_PURPOSE_LOGIN
 import com.bringyour.network.ui.login.SsoOAuthAttempts
 import com.bringyour.network.ui.login.SsoOAuthReturnRoute
 import com.bringyour.network.ui.login.SsoOAuthStore
+import com.bringyour.network.ui.login.SsoOAuthTake
 import com.bringyour.network.ui.login.PendingSsoOAuth
 import com.bringyour.network.ui.login.SsoLoginOutcome
 import com.bringyour.network.ui.login.SsoOAuthReturn
@@ -236,7 +237,7 @@ class AddSignInOptionsTest {
 
         assertEquals(SsoOAuthReturnRoute.ADD_SIGN_IN, ssoOAuthReturnRoute(attempts, pending.state))
         // the login refuses it and leaves it for the sheet
-        assertNull(attempts.take(pending.state, SSO_OAUTH_PURPOSE_LOGIN))
+        assertEquals(SsoOAuthTake.NotThisAttempt, attempts.take(pending.state, SSO_OAUTH_PURPOSE_LOGIN))
         assertNotNull(store.pending)
 
         val outcome = ssoAddOutcome(SsoProvider.APPLE, attempts, SsoOAuthReturn(pending.state, "apple-id-token", null)) { pending.nonce }
@@ -261,7 +262,7 @@ class AddSignInOptionsTest {
             ssoAddOutcome(SsoProvider.APPLE, attempts, SsoOAuthReturn(pending.state, "apple-id-token", null)) { pending.nonce },
         )
         // still the login's
-        assertEquals(pending.nonce, attempts.take(pending.state, SSO_OAUTH_PURPOSE_LOGIN)?.nonce)
+        assertEquals(pending.nonce, (attempts.take(pending.state, SSO_OAUTH_PURPOSE_LOGIN) as SsoOAuthTake.Taken).pending.nonce)
     }
 
     @Test

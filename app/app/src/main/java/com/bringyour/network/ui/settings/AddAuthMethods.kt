@@ -6,6 +6,7 @@ import com.bringyour.network.ui.login.SSO_OAUTH_PURPOSE_ADD
 import com.bringyour.network.ui.login.SsoSignInMethod
 import com.bringyour.network.ui.login.SsoOAuthAttempts
 import com.bringyour.network.ui.login.SsoOAuthReturn
+import com.bringyour.network.ui.login.SsoOAuthTake
 import com.bringyour.network.ui.login.SsoProvider
 import com.bringyour.network.ui.login.ssoOAuthReturn
 import com.bringyour.network.ui.wallet.BittensorProof
@@ -86,9 +87,11 @@ data class AddSsoAuth(val authJwt: String, val authJwtType: String)
 
 sealed class SsoAddOutcome {
     data class Add(val auth: AddSsoAuth) : SsoAddOutcome()
-    // the provider or the callback reported an error, or the token is not this attempt's
+    // the provider or the callback reported an error, the token is not this
+    // attempt's, or the attempt waited too long
     data class Failed(val error: String?) : SsoAddOutcome()
-    // no add attempt is waiting for this state: not this sheet's
+    // not this sheet's add attempt (another state, none waiting, or a login's):
+    // ignored, and the attempt in flight keeps waiting
     object Stray : SsoAddOutcome()
 }
 
@@ -96,6 +99,8 @@ sealed class SsoAddOutcome {
  * Checks a browser sign-in return against the provider's pending add attempt:
  * the state must name it (consumed here) and the token must carry its nonce.
  * `nonceOf` reads the token's nonce claim (the server verifies the signature).
+ * A return for another state leaves the attempt in flight waiting
+ * (SsoOAuthAttempts.take).
  */
 fun ssoAddOutcome(
     provider: SsoProvider,
@@ -103,7 +108,11 @@ fun ssoAddOutcome(
     ssoReturn: SsoOAuthReturn,
     nonceOf: (String) -> String?,
 ): SsoAddOutcome {
-    val pending = attempts.take(ssoReturn.state, SSO_OAUTH_PURPOSE_ADD) ?: return SsoAddOutcome.Stray
+    val pending = when (val taken = attempts.take(ssoReturn.state, SSO_OAUTH_PURPOSE_ADD)) {
+        is SsoOAuthTake.Taken -> taken.pending
+        SsoOAuthTake.Expired -> return SsoAddOutcome.Failed(null)
+        SsoOAuthTake.NotThisAttempt -> return SsoAddOutcome.Stray
+    }
     val idToken = ssoReturn.idToken
     if (ssoReturn.error != null || idToken.isNullOrEmpty()) {
         return SsoAddOutcome.Failed(ssoReturn.error)

@@ -2,6 +2,7 @@ package com.bringyour.network.ui.settings
 
 import com.bringyour.network.ui.components.FoldSafeModalBottomSheet
 import com.bringyour.network.ui.components.rememberFoldSafeSheetState
+import android.util.Log
 import android.util.Patterns
 import android.widget.Toast
 import androidx.annotation.StringRes
@@ -315,7 +316,11 @@ fun AddAuthMethodSheet(
             is SsoAddOutcome.Failed -> {
                 addError = signInRefusalLine(outcome.error, context.getString(R.string.login_error))
             }
-            SsoAddOutcome.Stray -> {}
+            SsoAddOutcome.Stray -> {
+                // not this sheet's attempt (a stray or replayed return): the
+                // attempt in flight keeps waiting for its own, and nothing is shown
+                Log.i("AddAuthMethodSheet", "${r.provider.authJwtType} add: not this attempt's return; ignored")
+            }
         }
     }
 
