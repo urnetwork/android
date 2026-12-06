@@ -74,7 +74,10 @@ class ConnectionServicesRouteTest {
         val content = connectionSource("ConnectionServicesContent.kt")
         assertTrue(content.contains("items(state.rows, key = { it.id })"))
         assertTrue(content.contains("stateDescription = pending"))
-        assertTrue(content.contains("if (revalidatingServiceId == null) onOpenDisclosure(row)"))
+        val summaryButton = content.substringAfter(".clickable(").substringBefore(".semantics")
+        assertTrue(summaryButton.contains("enabled = revalidatingServiceId == null"))
+        assertTrue(summaryButton.contains("role = Role.Button"))
+        assertTrue(summaryButton.contains("onClick = { onOpenDisclosure(row) }"))
 
         val adapter = connectionSource("ConnectionServicesViewModel.kt")
         assertTrue(adapter.contains("worker = Dispatchers.IO"))

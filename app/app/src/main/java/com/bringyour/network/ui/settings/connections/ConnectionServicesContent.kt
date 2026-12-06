@@ -104,9 +104,11 @@ internal fun ConnectionServicesContent(
                             .focusRequester(focus)
                             .focusRing(shape)
                             .clip(shape)
-                            .clickable(role = Role.Button, onClick = {
-                                if (revalidatingServiceId == null) onOpenDisclosure(row)
-                            })
+                            .clickable(
+                                enabled = revalidatingServiceId == null,
+                                role = Role.Button,
+                                onClick = { onOpenDisclosure(row) },
+                            )
                             .semantics {
                                 if (pending != null) {
                                     stateDescription = pending
