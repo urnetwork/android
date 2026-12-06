@@ -11,9 +11,11 @@ import com.bringyour.network.ui.login.PendingSsoOAuth
 import com.bringyour.network.ui.login.SsoLoginOutcome
 import com.bringyour.network.ui.login.SsoOAuthReturn
 import com.bringyour.network.ui.login.SsoProvider
+import com.bringyour.network.ui.login.SsoSignInMethod
 import com.bringyour.network.ui.login.googleOAuthAuthorizeUrl
-import com.bringyour.network.ui.login.loginSsoProviders
+import com.bringyour.network.ui.login.ssoBuildSignInMethods
 import com.bringyour.network.ui.login.ssoLoginOutcome
+import com.bringyour.network.ui.login.ssoSignInMethods
 import com.bringyour.network.ui.login.ssoOAuthReturnProvider
 import com.bringyour.network.ui.login.ssoOAuthReturnRoute
 import com.bringyour.network.ui.wallet.BittensorBridgeReturns
@@ -25,6 +27,7 @@ import com.bringyour.network.ui.wallet.BittensorProofSession
 import com.bringyour.network.ui.wallet.BittensorReturnAction
 import com.bringyour.network.ui.wallet.BittensorWallets
 import com.bringyour.network.ui.wallet.bittensorReturnAction
+import com.bringyour.sdk.Sdk
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import org.junit.Assert.assertEquals
@@ -36,14 +39,17 @@ import org.junit.Test
 
 /**
  * The add sign-in method sheet offers the same options on every app (ur.io
- * AddSignInSheet, apple AddAuthSheetMethods): Apple, Google, Microsoft, a
- * Solana or Bittensor wallet, and an email or phone. Android offered Google, a
- * Solana wallet and email only, and the github build (no Play services)
- * neither Apple nor Google, on its login or in the sheet; it now signs in with
- * both through the browser, and every build with Microsoft through the sdk's
- * browser flow. Adding must never sign in: an Apple or Google return started
- * by the sheet is not taken by the login, and a Bittensor proof signed to add
- * is never a sign-in proof. Stores, clocks and tokens are injected.
+ * AddSignInSheet, apple AddAuthSheetMethods): the sign-in screen's single
+ * sign-on stack, Google, Apple, Microsoft and X in that order, then a Solana or
+ * Bittensor wallet, and an email or phone. Android offered Google, a Solana
+ * wallet and email only, and the github build (no Play services) neither
+ * Apple nor Google, on its login or in the sheet; it now signs in with both
+ * through the browser, and every build with Microsoft and X through the sdk's
+ * browser flow. A provider shows only when the api completes it: on
+ * 2026-12-06 the sheet offered Microsoft while the api had no Microsoft
+ * client. Adding must never sign in: an Apple or Google return started by the
+ * sheet is not taken by the login, and a Bittensor proof signed to add is
+ * never a sign-in proof. Stores, clocks and tokens are injected.
  */
 class AddSignInOptionsTest {
 
@@ -78,31 +84,54 @@ class AddSignInOptionsTest {
     private fun proof(purpose: String) = BittensorProof(BittensorWallets.TALISMAN, purpose, alice, message, signature)
 
     @Test
-    fun ssoFlavorsOfferEveryMethodInTheUrIoOrder() {
+    fun theSheetOffersTheStackInItsOrderThenAWalletAndAnEmail() {
         assertEquals(
-            listOf(AddAuthMethod.APPLE, AddAuthMethod.GOOGLE, AddAuthMethod.MICROSOFT, AddAuthMethod.WALLET, AddAuthMethod.EMAIL),
-            addAuthMethods(ssoAvailable = true),
+            listOf(AddAuthMethod.GOOGLE, AddAuthMethod.APPLE, AddAuthMethod.MICROSOFT, AddAuthMethod.X, AddAuthMethod.WALLET, AddAuthMethod.EMAIL),
+            addAuthMethods(listOf(SsoSignInMethod.GOOGLE, SsoSignInMethod.APPLE, SsoSignInMethod.MICROSOFT, SsoSignInMethod.X)),
         )
-        // a build that offered neither on its login
-        assertEquals(listOf(AddAuthMethod.WALLET, AddAuthMethod.EMAIL), addAuthMethods(ssoAvailable = false))
+        // a build that offers no single sign-on
+        assertEquals(listOf(AddAuthMethod.WALLET, AddAuthMethod.EMAIL), addAuthMethods(listOf()))
+    }
+
+    // the api's list gates the sheet as it gates the sign-in screen: the
+    // default list (before the api answers, when it cannot be read, and from
+    // an api that predates the list) has no Microsoft and no X
+    @Test
+    fun theSheetHidesMicrosoftAndXWhenTheApiDoesNotListThem() {
+        val defaultStack = ssoSignInMethods(listOf(Sdk.SignInMethodGoogle, Sdk.SignInMethodApple))
+        assertEquals(
+            listOf(AddAuthMethod.GOOGLE, AddAuthMethod.APPLE, AddAuthMethod.WALLET, AddAuthMethod.EMAIL),
+            addAuthMethods(defaultStack),
+        )
+        // an api with an X client and no Microsoft one
+        assertEquals(
+            listOf(AddAuthMethod.GOOGLE, AddAuthMethod.APPLE, AddAuthMethod.X, AddAuthMethod.WALLET, AddAuthMethod.EMAIL),
+            addAuthMethods(ssoSignInMethods(listOf(Sdk.SignInMethodGoogle, Sdk.SignInMethodApple, Sdk.SignInMethodX))),
+        )
+        // an api with Microsoft and without X
+        assertEquals(
+            listOf(AddAuthMethod.GOOGLE, AddAuthMethod.APPLE, AddAuthMethod.MICROSOFT, AddAuthMethod.WALLET, AddAuthMethod.EMAIL),
+            addAuthMethods(ssoSignInMethods(listOf(Sdk.SignInMethodGoogle, Sdk.SignInMethodApple, Sdk.SignInMethodMicrosoft))),
+        )
     }
 
     // runs per flavor (testGithubDebugUnitTest is the build without Play
-    // services): the sheet is given this build's flag, exactly as Settings and
-    // the guest conversion give it
+    // services): every build runs the four providers (SignInStack's build
+    // list), so only the api's list hides one, on the sign-in screen and in the
+    // sheet alike
     @Test
-    fun thisBuildsAddSheetOffersAppleAndGoogleInTheUrIoOrder() {
+    fun thisBuildRunsEverySingleSignOnProviderInTheStacksOrder() {
         assertEquals(
-            listOf(AddAuthMethod.APPLE, AddAuthMethod.GOOGLE, AddAuthMethod.MICROSOFT, AddAuthMethod.WALLET, AddAuthMethod.EMAIL),
-            addAuthMethods(BuildConfig.BRINGYOUR_BUNDLE_SSO_GOOGLE),
+            listOf(Sdk.SignInMethodGoogle, Sdk.SignInMethodApple, Sdk.SignInMethodMicrosoft, Sdk.SignInMethodX),
+            ssoBuildSignInMethods(BuildConfig.BRINGYOUR_BUNDLE_SSO_GOOGLE),
         )
+        assertEquals(listOf<String>(), ssoBuildSignInMethods(false))
     }
 
     @Test
-    fun thisBuildsLoginLeadsWithGoogleThenApple() {
-        // the play flavor's order; the github login lays out its stack from this
-        assertEquals(listOf(SsoProvider.GOOGLE, SsoProvider.APPLE), loginSsoProviders(BuildConfig.BRINGYOUR_BUNDLE_SSO_GOOGLE))
-        assertEquals(listOf<SsoProvider>(), loginSsoProviders(false))
+    fun xAddsWithoutACodeLikeTheOtherProviders() {
+        assertFalse(AddedSignInMethod.X.needsVerification)
+        assertFalse(AddedSignInMethod.MICROSOFT.needsVerification)
     }
 
     @Test

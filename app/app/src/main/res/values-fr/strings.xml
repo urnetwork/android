@@ -733,6 +733,7 @@
     <string name="error_sending_verification_code">Une erreur s\'est produite lors de l\'envoi du code de vérification.</string>
     <string name="error_signing_in_with_google">Erreur lors de la connexion avec Google</string>
     <string name="error_signing_in_with_microsoft">Erreur lors de la connexion avec Microsoft</string>
+    <string name="error_signing_in_with_x">Erreur lors de la connexion avec X</string>
     <string name="error_updating_device_name">Une erreur s\'est produite lors de la mise à jour du nom de l\'appareil.</string>
     <string name="exclude_app">Exclure du VPN</string>
     <string name="exclude_app_description">Cette application contourne le tunnel.</string>
@@ -1402,6 +1403,7 @@
     <string name="sessions_kind_sso">Authentification unique</string>
     <string name="sessions_kind_verify">Code de vérification</string>
     <string name="sessions_kind_wallet">Portefeuille</string>
+    <string name="sessions_kind_x">X</string>
     <string name="sessions_last_use_unavailable">Dernière utilisation indisponible</string>
     <string name="sessions_last_used">Dernière utilisation : %1$s</string>
     <string name="sessions_last_used_help">« Dernière utilisation » correspond à la dernière activité de connexion vue par le serveur. Elle peut avoir quelques minutes de retard, et la position est approximative.</string>
@@ -1451,6 +1453,8 @@
     <string name="sign_in_with_microsoft">Se connecter avec Microsoft</string>
     <string name="sign_in_with_microsoft_to_add_it">Connectez-vous avec Microsoft pour l\'ajouter comme méthode de connexion.</string>
     <string name="sign_in_with_seedphrase">Se connecter avec la phrase de récupération</string>
+    <string name="sign_in_with_x">Se connecter avec X</string>
+    <string name="sign_in_with_x_to_add_it">Connectez-vous avec X pour l\'ajouter comme méthode de connexion.</string>
     <string name="sign_in_with_your_apple_id_to">Connectez-vous avec votre Apple ID pour l\'ajouter comme méthode de connexion.</string>
     <string name="sign_out">Déconnexion</string>
     <string name="site_app_contracts">Contrats</string>
@@ -1761,6 +1765,9 @@
     <string name="window_type_speed">Streaming</string>
     <string name="with_urnetwork">avec URnetwork</string>
     <string name="write_it_down_and_store_it_somewhere">Notez-la et conservez-la en lieu sûr. Si vous la perdez, vous perdrez l’accès à votre compte.</string>
+    <string name="x">X</string>
+    <string name="x_sign_in_method_added">Méthode de connexion X ajoutée</string>
+    <string name="x_sign_in_unavailable">La connexion avec X n\'est pas encore disponible. Essayez un autre moyen de vous connecter.</string>
     <string name="yes">Oui</string>
     <string name="you_get_free_data_every_day">Vous recevez des données gratuites chaque jour.</string>
     <string name="you_re_premium">Vous êtes premium.</string>

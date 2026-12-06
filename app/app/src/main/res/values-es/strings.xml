@@ -733,6 +733,7 @@
     <string name="error_sending_verification_code">Se produjo un error al enviar el código de verificación.</string>
     <string name="error_signing_in_with_google">Error al iniciar sesión con Google</string>
     <string name="error_signing_in_with_microsoft">Error al iniciar sesión con Microsoft</string>
+    <string name="error_signing_in_with_x">Error al iniciar sesión con X</string>
     <string name="error_updating_device_name">Se ha producido un error al actualizar el nombre del dispositivo.</string>
     <string name="exclude_app">Excluir de la VPN</string>
     <string name="exclude_app_description">Esta app evita el túnel.</string>
@@ -1402,6 +1403,7 @@
     <string name="sessions_kind_sso">Inicio de sesión único</string>
     <string name="sessions_kind_verify">Código de verificación</string>
     <string name="sessions_kind_wallet">Billetera</string>
+    <string name="sessions_kind_x">X</string>
     <string name="sessions_last_use_unavailable">Último uso no disponible</string>
     <string name="sessions_last_used">Último uso: %1$s</string>
     <string name="sessions_last_used_help">«Último uso» es la actividad de inicio de sesión más reciente que registró el servidor. Puede tener unos minutos de retraso, y la ubicación es aproximada.</string>
@@ -1451,6 +1453,8 @@
     <string name="sign_in_with_microsoft">Iniciar sesión con Microsoft</string>
     <string name="sign_in_with_microsoft_to_add_it">Inicia sesión con Microsoft para añadirlo como método de inicio de sesión.</string>
     <string name="sign_in_with_seedphrase">Iniciar sesión con la frase semilla</string>
+    <string name="sign_in_with_x">Iniciar sesión con X</string>
+    <string name="sign_in_with_x_to_add_it">Inicia sesión con X para añadirlo como método de inicio de sesión.</string>
     <string name="sign_in_with_your_apple_id_to">Inicia sesión con tu Apple ID para añadirlo como método de inicio de sesión.</string>
     <string name="sign_out">Cerrar sesión</string>
     <string name="site_app_contracts">Contratos</string>
@@ -1761,6 +1765,9 @@
     <string name="window_type_speed">Streaming</string>
     <string name="with_urnetwork">con URnetwork</string>
     <string name="write_it_down_and_store_it_somewhere">Anótala y guárdala en un lugar seguro. Si la pierdes, perderás el acceso a tu cuenta.</string>
+    <string name="x">X</string>
+    <string name="x_sign_in_method_added">Método de inicio de sesión de X añadido</string>
+    <string name="x_sign_in_unavailable">Iniciar sesión con X aún no está disponible. Prueba otra forma de iniciar sesión.</string>
     <string name="yes">Sí</string>
     <string name="you_get_free_data_every_day">Recibes datos gratis cada día.</string>
     <string name="you_re_premium">Eres premium.</string>

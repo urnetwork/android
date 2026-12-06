@@ -733,6 +733,7 @@
     <string name="error_sending_verification_code">เกิดข้อผิดพลาดในการส่งรหัสยืนยัน</string>
     <string name="error_signing_in_with_google">เกิดข้อผิดพลาดในการลงชื่อเข้าใช้ด้วย Google</string>
     <string name="error_signing_in_with_microsoft">เกิดข้อผิดพลาดในการลงชื่อเข้าใช้ด้วย Microsoft</string>
+    <string name="error_signing_in_with_x">เกิดข้อผิดพลาดในการลงชื่อเข้าใช้ด้วย X</string>
     <string name="error_updating_device_name">เกิดข้อผิดพลาดในการอัปเดตชื่ออุปกรณ์</string>
     <string name="exclude_app">ยกเว้นจาก VPN</string>
     <string name="exclude_app_description">แอปนี้จะไม่ผ่านอุโมงค์</string>
@@ -1402,6 +1403,7 @@
     <string name="sessions_kind_sso">การลงชื่อเข้าใช้ครั้งเดียว</string>
     <string name="sessions_kind_verify">รหัส OTP</string>
     <string name="sessions_kind_wallet">กระเป๋า</string>
+    <string name="sessions_kind_x">X</string>
     <string name="sessions_last_use_unavailable">ไม่มีข้อมูลการใช้ล่าสุด</string>
     <string name="sessions_last_used">ใช้ล่าสุด %1$s</string>
     <string name="sessions_last_used_help">ใช้ล่าสุดคือกิจกรรมการลงชื่อเข้าใช้ครั้งล่าสุดที่เซิร์ฟเวอร์เห็น ข้อมูลอาจช้าไปไม่กี่นาที และตำแหน่งเป็นค่าโดยประมาณ</string>
@@ -1451,6 +1453,8 @@
     <string name="sign_in_with_microsoft">เข้าสู่ระบบด้วย Microsoft</string>
     <string name="sign_in_with_microsoft_to_add_it">ลงชื่อเข้าใช้ด้วย Microsoft เพื่อเพิ่มเป็นวิธีลงชื่อเข้าใช้</string>
     <string name="sign_in_with_seedphrase">ลงชื่อเข้าใช้ด้วยวลีกู้คืน</string>
+    <string name="sign_in_with_x">เข้าสู่ระบบด้วย X</string>
+    <string name="sign_in_with_x_to_add_it">ลงชื่อเข้าใช้ด้วย X เพื่อเพิ่มเป็นวิธีลงชื่อเข้าใช้</string>
     <string name="sign_in_with_your_apple_id_to">ลงชื่อเข้าใช้ด้วย Apple ID ของคุณเพื่อเพิ่มเป็นวิธีลงชื่อเข้าใช้</string>
     <string name="sign_out">ออกจากระบบ</string>
     <string name="site_app_contracts">สัญญา</string>
@@ -1761,6 +1765,9 @@
     <string name="window_type_speed">สตรีมมิง</string>
     <string name="with_urnetwork">ด้วยกันกับ URnetwork</string>
     <string name="write_it_down_and_store_it_somewhere">จดไว้และเก็บในที่ปลอดภัย หากทำหาย คุณจะเข้าถึงบัญชีของคุณไม่ได้อีก</string>
+    <string name="x">X</string>
+    <string name="x_sign_in_method_added">เพิ่มวิธีลงชื่อเข้าใช้ X แล้ว</string>
+    <string name="x_sign_in_unavailable">การเข้าสู่ระบบด้วย X ยังไม่พร้อมใช้งาน โปรดลองวิธีอื่น</string>
     <string name="yes">ใช่</string>
     <string name="you_get_free_data_every_day">คุณได้รับข้อมูลฟรีทุกวัน</string>
     <string name="you_re_premium">คุณเป็นระดับพรีเมียม</string>

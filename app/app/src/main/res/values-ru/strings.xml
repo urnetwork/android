@@ -733,6 +733,7 @@
     <string name="error_sending_verification_code">Произошла ошибка при отправке кода подтверждения.</string>
     <string name="error_signing_in_with_google">Ошибка входа через Google</string>
     <string name="error_signing_in_with_microsoft">Ошибка входа через Microsoft</string>
+    <string name="error_signing_in_with_x">Ошибка входа через X</string>
     <string name="error_updating_device_name">Произошла ошибка при обновлении имени устройства.</string>
     <string name="exclude_app">Исключить из VPN</string>
     <string name="exclude_app_description">Это приложение обходит туннель.</string>
@@ -1402,6 +1403,7 @@
     <string name="sessions_kind_sso">Единый вход</string>
     <string name="sessions_kind_verify">Код подтверждения</string>
     <string name="sessions_kind_wallet">Кошелек</string>
+    <string name="sessions_kind_x">X</string>
     <string name="sessions_last_use_unavailable">Нет данных о последнем использовании</string>
     <string name="sessions_last_used">Последнее использование: %1$s</string>
     <string name="sessions_last_used_help">«Последнее использование» — это самая недавняя активность входа, которую зафиксировал сервер. Данные могут запаздывать на несколько минут, а местоположение приблизительное.</string>
@@ -1451,6 +1453,8 @@
     <string name="sign_in_with_microsoft">Войти через Microsoft</string>
     <string name="sign_in_with_microsoft_to_add_it">Войдите через Microsoft, чтобы добавить этот способ входа.</string>
     <string name="sign_in_with_seedphrase">Войти по сид-фразе</string>
+    <string name="sign_in_with_x">Войти через X</string>
+    <string name="sign_in_with_x_to_add_it">Войдите через X, чтобы добавить этот способ входа.</string>
     <string name="sign_in_with_your_apple_id_to">Войдите с помощью Apple ID, чтобы добавить этот способ входа.</string>
     <string name="sign_out">Выйти</string>
     <string name="site_app_contracts">Контракты</string>
@@ -1761,6 +1765,9 @@
     <string name="window_type_speed">Стриминг</string>
     <string name="with_urnetwork">с URnetwork</string>
     <string name="write_it_down_and_store_it_somewhere">Запишите её и храните в надёжном месте. Если вы её потеряете, то потеряете доступ к аккаунту.</string>
+    <string name="x">X</string>
+    <string name="x_sign_in_method_added">Способ входа через X добавлен</string>
+    <string name="x_sign_in_unavailable">Вход через X пока недоступен. Попробуйте другой способ входа.</string>
     <string name="yes">Да</string>
     <string name="you_get_free_data_every_day">Вы получаете бесплатные данные каждый день.</string>
     <string name="you_re_premium">У вас премиум.</string>

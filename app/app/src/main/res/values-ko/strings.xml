@@ -733,6 +733,7 @@
     <string name="error_sending_verification_code">인증 코드를 보내는 중 오류가 발생했습니다.</string>
     <string name="error_signing_in_with_google">Google로 로그인하는 중 오류가 발생했습니다</string>
     <string name="error_signing_in_with_microsoft">Microsoft로 로그인하는 중 오류가 발생했습니다</string>
+    <string name="error_signing_in_with_x">X로 로그인하는 중 오류가 발생했습니다</string>
     <string name="error_updating_device_name">기기 이름을 업데이트하는 중 오류가 발생했습니다.</string>
     <string name="exclude_app">VPN에서 제외</string>
     <string name="exclude_app_description">이 앱은 터널을 우회합니다.</string>
@@ -1402,6 +1403,7 @@
     <string name="sessions_kind_sso">통합 로그인</string>
     <string name="sessions_kind_verify">확인 코드</string>
     <string name="sessions_kind_wallet">지갑</string>
+    <string name="sessions_kind_x">X</string>
     <string name="sessions_last_use_unavailable">마지막 사용 정보 없음</string>
     <string name="sessions_last_used">마지막 사용: %1$s</string>
     <string name="sessions_last_used_help">마지막 사용은 서버가 확인한 가장 최근의 로그인 활동입니다. 몇 분 늦게 반영될 수 있으며, 위치는 대략적입니다.</string>
@@ -1451,6 +1453,8 @@
     <string name="sign_in_with_microsoft">Microsoft로 로그인</string>
     <string name="sign_in_with_microsoft_to_add_it">Microsoft로 로그인하여 로그인 방법으로 추가하세요.</string>
     <string name="sign_in_with_seedphrase">시드 문구로 로그인</string>
+    <string name="sign_in_with_x">X로 로그인</string>
+    <string name="sign_in_with_x_to_add_it">X로 로그인하여 로그인 방법으로 추가하세요.</string>
     <string name="sign_in_with_your_apple_id_to">Apple ID로 로그인하여 로그인 방법으로 추가하세요.</string>
     <string name="sign_out">로그아웃</string>
     <string name="site_app_contracts">계약</string>
@@ -1761,6 +1765,9 @@
     <string name="window_type_speed">스트리밍</string>
     <string name="with_urnetwork">URnetwork와 함께</string>
     <string name="write_it_down_and_store_it_somewhere">적어서 안전한 곳에 보관하세요. 잃어버리면 계정에 접근할 수 없게 됩니다.</string>
+    <string name="x">X</string>
+    <string name="x_sign_in_method_added">X 로그인 방법이 추가되었습니다</string>
+    <string name="x_sign_in_unavailable">X 로그인은 아직 사용할 수 없습니다. 다른 방법으로 로그인하세요.</string>
     <string name="yes">예</string>
     <string name="you_get_free_data_every_day">매일 무료 데이터를 받습니다.</string>
     <string name="you_re_premium">프리미엄 사용자입니다.</string>

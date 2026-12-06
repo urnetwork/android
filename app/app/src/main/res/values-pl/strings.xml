@@ -733,6 +733,7 @@
     <string name="error_sending_verification_code">Wystąpił błąd podczas wysyłania kodu weryfikacyjnego.</string>
     <string name="error_signing_in_with_google">Błąd logowania przez Google</string>
     <string name="error_signing_in_with_microsoft">Błąd logowania przez Microsoft</string>
+    <string name="error_signing_in_with_x">Błąd logowania przez X</string>
     <string name="error_updating_device_name">Wystąpił błąd podczas aktualizacji nazwy urządzenia.</string>
     <string name="exclude_app">Wyklucz z VPN</string>
     <string name="exclude_app_description">Ta aplikacja omija tunel.</string>
@@ -1402,6 +1403,7 @@
     <string name="sessions_kind_sso">Logowanie jednokrotne</string>
     <string name="sessions_kind_verify">Kod weryfikacyjny</string>
     <string name="sessions_kind_wallet">Portfel</string>
+    <string name="sessions_kind_x">X</string>
     <string name="sessions_last_use_unavailable">Brak danych o ostatnim użyciu</string>
     <string name="sessions_last_used">Ostatnie użycie: %1$s</string>
     <string name="sessions_last_used_help">„Ostatnie użycie” to najnowsza aktywność logowania odnotowana przez serwer. Może być opóźniona o kilka minut, a lokalizacja jest przybliżona.</string>
@@ -1451,6 +1453,8 @@
     <string name="sign_in_with_microsoft">Zaloguj się przez Microsoft</string>
     <string name="sign_in_with_microsoft_to_add_it">Zaloguj się przez Microsoft, aby dodać tę metodę logowania.</string>
     <string name="sign_in_with_seedphrase">Zaloguj się frazą seed</string>
+    <string name="sign_in_with_x">Zaloguj się przez X</string>
+    <string name="sign_in_with_x_to_add_it">Zaloguj się przez X, aby dodać tę metodę logowania.</string>
     <string name="sign_in_with_your_apple_id_to">Zaloguj się za pomocą Apple ID, aby dodać tę metodę logowania.</string>
     <string name="sign_out">Wyloguj</string>
     <string name="site_app_contracts">Kontrakty</string>
@@ -1761,6 +1765,9 @@
     <string name="window_type_speed">Streaming</string>
     <string name="with_urnetwork">z URnetwork</string>
     <string name="write_it_down_and_store_it_somewhere">Zapisz ją i przechowuj w bezpiecznym miejscu. Jeśli ją zgubisz, stracisz dostęp do swojego konta.</string>
+    <string name="x">X</string>
+    <string name="x_sign_in_method_added">Dodano metodę logowania X</string>
+    <string name="x_sign_in_unavailable">Logowanie przez X nie jest jeszcze dostępne. Spróbuj zalogować się w inny sposób.</string>
     <string name="yes">Tak</string>
     <string name="you_get_free_data_every_day">Codziennie dostajesz darmowe dane.</string>
     <string name="you_re_premium">Jesteś użytkownikiem premium.</string>

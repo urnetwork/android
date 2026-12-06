@@ -39,15 +39,17 @@ import com.bringyour.network.ui.login.AUTH_JWT_TYPE_APPLE
 import com.bringyour.network.ui.login.AppleOAuthSession
 import com.bringyour.network.ui.login.SsoOAuthReturnRoute
 import com.bringyour.network.ui.login.ssoOAuthReturnRoute
-import com.bringyour.network.ui.login.MicrosoftSignInOutcome
+import com.bringyour.network.ui.login.BrowserSignInOutcome
+import com.bringyour.network.ui.login.BrowserSignInProvider
 import com.bringyour.network.ui.login.SSO_OAUTH_PURPOSE_LOGIN
-import com.bringyour.network.ui.login.finishMicrosoftSignIn
-import com.bringyour.network.ui.login.isMicrosoftOAuthReturn
-import com.bringyour.network.ui.login.microsoftSignInEmail
-import com.bringyour.network.ui.login.microsoftSignInReturnRoute
-import com.bringyour.network.ui.login.microsoftSignInStore
+import com.bringyour.network.ui.login.finishBrowserSignIn
+import com.bringyour.network.ui.login.browserSignInReturnProvider
+import com.bringyour.network.ui.login.browserSignInEmail
+import com.bringyour.network.ui.login.browserSignInNetworkName
+import com.bringyour.network.ui.login.browserSignInReturnRoute
+import com.bringyour.network.ui.login.browserSignInStore
 import com.bringyour.network.ui.settings.bittensorAddReturn
-import com.bringyour.network.ui.settings.forwardMicrosoftAddSignInReturn
+import com.bringyour.network.ui.settings.forwardBrowserAddSignInReturn
 import com.bringyour.network.ui.settings.forwardSsoAddSignInReturn
 import com.bringyour.network.ui.login.SsoProvider
 import com.bringyour.network.ui.settings.forwardBittensorAddSignInReturn
@@ -63,7 +65,6 @@ import com.bringyour.network.ui.wallet.forwardTop200SignLink
 import com.bringyour.network.ui.theme.URNetworkTheme
 import com.bringyour.sdk.AuthCodeLoginArgs
 import com.bringyour.sdk.AuthLoginArgs
-import com.bringyour.sdk.Sdk
 import com.solana.mobilewalletadapter.clientlib.ActivityResultSender
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.Dispatchers
@@ -164,6 +165,8 @@ class LoginActivity : AppCompatActivity() {
             // a recreated activity already handled its link: running it again
             // would repeat the sign-in (an ur://…?auth_code= hand-off twice)
             intent?.data?.takeIf { firstCreation }?.let { u ->
+                // a Microsoft or X sign-in return, else null
+                val browserSignIn = browserSignInReturnProvider(u)
                 if (isAppleOAuthReturn(u)) {
                     if (app.device != null && ssoOAuthReturnRoute(
                             AppleOAuthSession.attempts(this),
@@ -178,20 +181,23 @@ class LoginActivity : AppCompatActivity() {
                     }
                     Log.i(TAG, "appleOAuthLogin $u")
                     appleOAuthLogin(u)
-                } else if (isMicrosoftOAuthReturn(u)) {
-                    if (app.device != null && microsoftSignInReturnRoute(
-                            microsoftSignInStore(this),
+                } else if (browserSignIn != null) {
+                    // Microsoft's and X's returns, the sdk's browser flow
+                    // (ur://oauth/microsoft, ur://oauth/x)
+                    if (app.device != null && browserSignInReturnRoute(
+                            browserSignIn,
+                            browserSignInStore(this, browserSignIn),
                             u.getQueryParameter("state"),
                         ) == SsoOAuthReturnRoute.ADD_SIGN_IN
                     ) {
                         // the add sign-in method sheet started this attempt: the sheet adds
-                        // the Microsoft account to the signed-in network; never a login
-                        Log.i(TAG, "forwardMicrosoftAddSignInReturn")
-                        forwardMicrosoftAddSignInReturn(this, u, MainActivity::class.java)
+                        // the account to the signed-in network; never a login
+                        Log.i(TAG, "forwardBrowserAddSignInReturn ${browserSignIn.authJwtType}")
+                        forwardBrowserAddSignInReturn(this, browserSignIn, u, MainActivity::class.java)
                         return
                     }
-                    Log.i(TAG, "microsoftOAuthLogin")
-                    microsoftOAuthLogin(u)
+                    Log.i(TAG, "browserOAuthLogin ${browserSignIn.authJwtType}")
+                    browserOAuthLogin(browserSignIn, u)
                 } else if (u.scheme == "ur" && u.host == "bittensor-sign-message") {
                     // a WalletConnect bridge return is judged by its waiting session
                     // (message, purpose, address, expiry); with none waiting it is a
@@ -617,33 +623,34 @@ class LoginActivity : AppCompatActivity() {
         }
     }
 
-    // handles the return from Sign in with Microsoft (LoginUtils.kt: the sdk's
-    // browser flow in a Custom Tab, through the api's /auth/microsoft/callback,
-    // which redirects here): ur://oauth/microsoft?state=<state>&id_token=<identity token>
-    // or ur://oauth/microsoft?state=<state>&error=<message>
-    private fun microsoftOAuthLogin(uri: Uri) {
+    // handles the return of the sdk's browser sign-in, Sign in with Microsoft
+    // or with X (LoginUtils.kt: in a Custom Tab, through the api's
+    // /auth/<provider>/callback, which redirects here):
+    // ur://oauth/<provider>?state=<state>&id_token=<identity token>
+    // or ur://oauth/<provider>?state=<state>&error=<message>
+    private fun browserOAuthLogin(provider: BrowserSignInProvider, uri: Uri) {
         val app = app ?: return
 
         // the sdk takes the return only for this login's attempt (its state, the
         // token's nonce and its age): a stray return leaves the attempt waiting
         // and shows nothing, nor does a cancel
-        val authJwt = when (val outcome = finishMicrosoftSignIn(microsoftSignInStore(this), uri.toString(), SSO_OAUTH_PURPOSE_LOGIN)) {
-            is MicrosoftSignInOutcome.SignIn -> outcome.idToken
-            is MicrosoftSignInOutcome.Failed -> {
-                loginViewModel.setLoginError(getString(outcome.messageRes))
+        val authJwt = when (val outcome = finishBrowserSignIn(provider, browserSignInStore(this, provider), uri.toString(), SSO_OAUTH_PURPOSE_LOGIN)) {
+            is BrowserSignInOutcome.SignIn -> outcome.idToken
+            is BrowserSignInOutcome.Failed -> {
+                loginViewModel.setLoginError(outcome.message ?: getString(outcome.messageRes))
                 return
             }
-            MicrosoftSignInOutcome.Ignored -> return
+            BrowserSignInOutcome.Ignored -> return
         }
-        val email = microsoftSignInEmail(authJwt)
-        val microsoftUserName = ssoJwtPayload(authJwt)?.optString("name") ?: ""
-        val provider = Sdk.AuthJwtTypeMicrosoft
+        val email = browserSignInEmail(authJwt)
+        val tokenUserName = ssoJwtPayload(authJwt)?.optString("name") ?: ""
+        val authJwtType = provider.authJwtType
 
         isLoadingAuthCode = true
 
         val args = AuthLoginArgs()
         args.authJwt = authJwt
-        args.authJwtType = provider
+        args.authJwtType = authJwtType
 
         val request = app.beginLoginRequest() ?: return
         request.api.authLogin(args) { result, err ->
@@ -686,15 +693,18 @@ class LoginActivity : AppCompatActivity() {
                         isLoadingAuthCode = false
                         loginViewModel.setLoginError(getString(R.string.login_error_auth_allowed, authAllowed.joinToString(",")))
                     } else {
-                        // a new user: continue into create network with the identity token
+                        // a new user: continue into create network with the identity
+                        // token; a new X account's network name starts with the api's
+                        // suggestion from the X handle
                         loginViewModel.setLoginError(null)
                         isLoadingAuthCode = false
                         jwtCreateNetworkParams = LoginCreateNetworkParams.LoginCreateAuthJwtParams(
                             authJwt = authJwt,
-                            authJwtType = provider,
-                            userName = (result.userName ?: "").ifEmpty { microsoftUserName },
+                            authJwtType = authJwtType,
+                            userName = (result.userName ?: "").ifEmpty { tokenUserName },
                             userAuth = email,
-                            referralCode = referralCode
+                            referralCode = referralCode,
+                            networkName = browserSignInNetworkName(provider, result.networkName),
                         )
                     }
                 }

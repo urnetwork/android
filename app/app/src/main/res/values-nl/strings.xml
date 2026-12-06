@@ -733,6 +733,7 @@
     <string name="error_sending_verification_code">Er is een fout opgetreden bij het verzenden van de verificatiecode.</string>
     <string name="error_signing_in_with_google">Fout bij inloggen met Google</string>
     <string name="error_signing_in_with_microsoft">Fout bij inloggen met Microsoft</string>
+    <string name="error_signing_in_with_x">Fout bij inloggen met X</string>
     <string name="error_updating_device_name">Er is een fout opgetreden bij het bijwerken van de apparaatnaam.</string>
     <string name="exclude_app">Uitsluiten van VPN</string>
     <string name="exclude_app_description">Deze app omzeilt de tunnel.</string>
@@ -1402,6 +1403,7 @@
     <string name="sessions_kind_sso">Eenmalige aanmelding</string>
     <string name="sessions_kind_verify">Verificatiecode</string>
     <string name="sessions_kind_wallet">Wallet</string>
+    <string name="sessions_kind_x">X</string>
     <string name="sessions_last_use_unavailable">Laatste gebruik niet beschikbaar</string>
     <string name="sessions_last_used">Laatst gebruikt: %1$s</string>
     <string name="sessions_last_used_help">“Laatst gebruikt” is de meest recente inlogactiviteit die de server heeft gezien. Dit kan een paar minuten achterlopen en de locatie is bij benadering.</string>
@@ -1451,6 +1453,8 @@
     <string name="sign_in_with_microsoft">Log in met Microsoft</string>
     <string name="sign_in_with_microsoft_to_add_it">Log in met Microsoft om dit als inlogmethode toe te voegen.</string>
     <string name="sign_in_with_seedphrase">Inloggen met seedphrase</string>
+    <string name="sign_in_with_x">Log in met X</string>
+    <string name="sign_in_with_x_to_add_it">Log in met X om dit als inlogmethode toe te voegen.</string>
     <string name="sign_in_with_your_apple_id_to">Log in met je Apple ID om dit als inlogmethode toe te voegen.</string>
     <string name="sign_out">Log uit</string>
     <string name="site_app_contracts">Contracten</string>
@@ -1761,6 +1765,9 @@
     <string name="window_type_speed">Streamen</string>
     <string name="with_urnetwork">Met URnetwork</string>
     <string name="write_it_down_and_store_it_somewhere">Schrijf hem op en bewaar hem op een veilige plek. Als je hem kwijtraakt, verlies je de toegang tot je account.</string>
+    <string name="x">X</string>
+    <string name="x_sign_in_method_added">X-inlogmethode toegevoegd</string>
+    <string name="x_sign_in_unavailable">Inloggen met X is nog niet beschikbaar. Probeer een andere manier om in te loggen.</string>
     <string name="yes">Ja</string>
     <string name="you_get_free_data_every_day">Je krijgt elke dag gratis data.</string>
     <string name="you_re_premium">Je bent premium</string>

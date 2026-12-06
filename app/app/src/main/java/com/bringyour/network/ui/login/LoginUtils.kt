@@ -224,14 +224,6 @@ enum class SsoProvider(val authJwtType: String, val returnPath: String) {
     GOOGLE(AUTH_JWT_TYPE_GOOGLE, GOOGLE_OAUTH_RETURN_PATH),
 }
 
-/**
- * The login stack's leading sign-in buttons, in the play flavor's order:
- * Google then Apple where the build offers them (BRINGYOUR_BUNDLE_SSO_GOOGLE),
- * none otherwise. The browser-flow build (github) lays out its stack from this.
- */
-fun loginSsoProviders(ssoGoogle: Boolean): List<SsoProvider> =
-    if (ssoGoogle) listOf(SsoProvider.GOOGLE, SsoProvider.APPLE) else listOf()
-
 // Why an attempt was started. The return comes back on the same link either
 // way; the purpose decides who may take it. A login takes only a login
 // attempt, and the add sheet only an add attempt, so an Apple ID or Google
@@ -528,47 +520,82 @@ fun launchAppleOAuth(context: Context, apiUrl: String?, purpose: String = SSO_OA
 fun launchGoogleOAuth(context: Context, apiUrl: String?, purpose: String = SSO_OAUTH_PURPOSE_LOGIN): Boolean =
     launchSsoOAuth(context, SsoProvider.GOOGLE, apiUrl, purpose)
 
-// ── Sign in with Microsoft: the sdk's browser flow in a Custom Tab, every flavor ──
-// No app carries a Microsoft client. The sdk's attempt (MicrosoftSignInAttempt)
-// makes the state and the nonce; the app opens the attempt's start url on the
-// api in a Custom Tab, the api sends the browser on to Microsoft with its own
-// client and hands the identity token back through
-// `ur://oauth/microsoft?state=…&id_token=…` (or `&error=…`), which the
-// LoginActivity receives like the Apple return. The sdk checks a return
-// against its attempt (Finish): the state, the token's nonce and the attempt's
-// age. The attempt is kept in preferences with the flow it was started for (a
-// login or an add), because the browser round trip can outlive this process.
-private const val MICROSOFT_SIGN_IN_PREFS = "microsoft_oauth"
+// ── Sign in with Microsoft and with X: the sdk's browser flow in a Custom Tab, every flavor ──
+// No app carries a Microsoft or an X client. The sdk's attempt
+// (MicrosoftSignInAttempt, XSignInAttempt: its shared browser sign-in) makes
+// the state and the nonce; the app opens the attempt's start url on the api in
+// a Custom Tab, the api sends the browser on to the provider with its own
+// client and hands an identity token back through
+// `ur://oauth/<provider>?state=…&id_token=…` (or `&error=…`): Microsoft's own,
+// or for X, which issues none, the api's. The LoginActivity receives it like
+// the Apple return. The sdk checks a return against its attempt (Finish): the
+// state, the token's nonce and the attempt's age. Each provider's one attempt
+// is kept in preferences of its own with the flow it was started for (a login
+// or an add), because the browser round trip can outlive this process.
 
-/** The pending Microsoft attempt as kept: the sdk's encoded attempt and the flow it was started for. */
-data class PendingMicrosoftSignIn(
-    // MicrosoftSignInAttempt.Encode
+/** A provider the sdk signs in through the browser with the api's own client. */
+enum class BrowserSignInProvider(
+    // the preferences its pending attempt is kept in
+    val prefsName: String,
+    // the auth_jwt_type its identity token signs in, signs up and is added with
+    val authJwtType: String,
+    // the sign-in ended without a token
+    @StringRes val errorRes: Int,
+    // the api has no sign-in configured for the provider yet (not_configured)
+    @StringRes val unavailableRes: Int,
+    // the add sheet added it
+    @StringRes val addedRes: Int,
+) {
+    MICROSOFT(
+        prefsName = "microsoft_oauth",
+        authJwtType = Sdk.AuthJwtTypeMicrosoft,
+        errorRes = R.string.error_signing_in_with_microsoft,
+        unavailableRes = R.string.microsoft_sign_in_unavailable,
+        addedRes = R.string.microsoft_sign_in_method_added,
+    ),
+    X(
+        prefsName = "x_oauth",
+        authJwtType = Sdk.AuthJwtTypeX,
+        errorRes = R.string.error_signing_in_with_x,
+        unavailableRes = R.string.x_sign_in_unavailable,
+        addedRes = R.string.x_sign_in_method_added,
+    ),
+}
+
+/** A provider's pending attempt as kept: the sdk's encoded attempt and the flow it was started for. */
+data class PendingBrowserSignIn(
+    // the sdk attempt's Encode
     val encodedAttempt: String,
     // SSO_OAUTH_PURPOSE_LOGIN or SSO_OAUTH_PURPOSE_ADD
     val purpose: String,
 )
 
-/** Where the one pending Microsoft attempt is kept; a new attempt replaces it. */
-interface MicrosoftSignInStore {
-    fun load(): PendingMicrosoftSignIn?
-    fun save(pending: PendingMicrosoftSignIn)
+/** Where a provider's one pending attempt is kept; a new attempt replaces it. */
+interface BrowserSignInStore {
+    fun load(): PendingBrowserSignIn?
+    fun save(pending: PendingBrowserSignIn)
     fun clear()
 }
 
-/** The pending Microsoft attempt in preferences, as the Apple and Google attempts are kept. */
-fun microsoftSignInStore(context: Context): MicrosoftSignInStore {
-    val prefs = context.getSharedPreferences(MICROSOFT_SIGN_IN_PREFS, Context.MODE_PRIVATE)
-    return object : MicrosoftSignInStore {
-        override fun load(): PendingMicrosoftSignIn? {
+/**
+ * A provider's pending attempt in its own preferences, as the Apple and Google
+ * attempts are kept: an X attempt never replaces a Microsoft one. Microsoft's
+ * keeps the preferences and keys it had before X, so an attempt in flight
+ * across an update still finishes.
+ */
+fun browserSignInStore(context: Context, provider: BrowserSignInProvider): BrowserSignInStore {
+    val prefs = context.getSharedPreferences(provider.prefsName, Context.MODE_PRIVATE)
+    return object : BrowserSignInStore {
+        override fun load(): PendingBrowserSignIn? {
             val encodedAttempt = prefs.getString("attempt", "") ?: ""
             if (encodedAttempt.isEmpty()) return null
-            return PendingMicrosoftSignIn(
+            return PendingBrowserSignIn(
                 encodedAttempt,
                 prefs.getString("purpose", null) ?: SSO_OAUTH_PURPOSE_LOGIN,
             )
         }
 
-        override fun save(pending: PendingMicrosoftSignIn) {
+        override fun save(pending: PendingBrowserSignIn) {
             prefs.edit()
                 .putString("attempt", pending.encodedAttempt)
                 .putString("purpose", pending.purpose)
@@ -582,112 +609,206 @@ fun microsoftSignInStore(context: Context): MicrosoftSignInStore {
 }
 
 /**
- * Starts a Microsoft attempt for `purpose` and opens its start url in a Custom
- * Tab; false when the api origin is unknown, the sdk made no attempt, or no
- * browser could be opened.
+ * A new attempt of the provider for this platform: its start url on the api
+ * ("" without one) and its persisted form (Encode). Throws when the sdk makes
+ * none.
  */
-fun launchMicrosoftSignIn(context: Context, apiUrl: String?, purpose: String = SSO_OAUTH_PURPOSE_LOGIN): Boolean {
-    if (apiUrl.isNullOrEmpty()) {
-        Log.i("LoginUtils", "microsoft sign-in: no api url for the callback")
-        return false
+private fun newBrowserSignInAttempt(provider: BrowserSignInProvider, apiUrl: String): Pair<String, String> =
+    when (provider) {
+        BrowserSignInProvider.MICROSOFT -> {
+            val attempt = Sdk.newMicrosoftSignInAttempt(Sdk.OAuthPlatformAndroid)
+            Pair(attempt.startUrl(apiUrl), attempt.encode())
+        }
+        BrowserSignInProvider.X -> {
+            val attempt = Sdk.newXSignInAttempt(Sdk.OAuthPlatformAndroid)
+            Pair(attempt.startUrl(apiUrl), attempt.encode())
+        }
     }
-    val attempt = try {
-        Sdk.newMicrosoftSignInAttempt(Sdk.OAuthPlatformAndroid)
+
+/** The state of a persisted attempt (Decode), null when it does not decode. */
+private fun browserSignInAttemptState(provider: BrowserSignInProvider, encodedAttempt: String): String? =
+    try {
+        when (provider) {
+            BrowserSignInProvider.MICROSOFT -> Sdk.decodeMicrosoftSignInAttempt(encodedAttempt).state
+            BrowserSignInProvider.X -> Sdk.decodeXSignInAttempt(encodedAttempt).state
+        }
     } catch (e: Exception) {
-        Log.i("LoginUtils", "microsoft sign-in: ${e.message}")
+        null
+    }
+
+/**
+ * Finishes a persisted attempt with the url the browser returned (Decode, then
+ * Finish): the identity token, "" for none. A return that cannot be used
+ * throws the sdk's error, whose message starts with its BrowserSignInErrorCode*.
+ */
+private fun finishBrowserSignInAttempt(provider: BrowserSignInProvider, encodedAttempt: String, returnUrl: String): String {
+    val idToken: String? = when (provider) {
+        BrowserSignInProvider.MICROSOFT -> Sdk.decodeMicrosoftSignInAttempt(encodedAttempt).finish(returnUrl)?.idToken
+        BrowserSignInProvider.X -> Sdk.decodeXSignInAttempt(encodedAttempt).finish(returnUrl)?.idToken
+    }
+    return idToken ?: ""
+}
+
+/** Whether a url is the provider's return, of any attempt (Sdk.IsMicrosoftSignInReturnUrl, Sdk.IsXSignInReturnUrl). */
+private fun isBrowserSignInReturnUrl(provider: BrowserSignInProvider, url: String): Boolean =
+    when (provider) {
+        BrowserSignInProvider.MICROSOFT -> Sdk.isMicrosoftSignInReturnUrl(url)
+        BrowserSignInProvider.X -> Sdk.isXSignInReturnUrl(url)
+    }
+
+/**
+ * The provider whose return a link the app was opened with is
+ * (`ur://oauth/microsoft?…`, `ur://oauth/x?…`), null for any other link.
+ */
+fun browserSignInReturnProvider(uri: Uri): BrowserSignInProvider? {
+    val url = uri.toString()
+    return BrowserSignInProvider.entries.firstOrNull { isBrowserSignInReturnUrl(it, url) }
+}
+
+/**
+ * Starts an attempt of the provider for `purpose` and opens its start url in a
+ * Custom Tab; false when the api origin is unknown, the sdk made no attempt,
+ * or no browser could be opened.
+ */
+fun launchBrowserSignIn(
+    context: Context,
+    provider: BrowserSignInProvider,
+    apiUrl: String?,
+    purpose: String = SSO_OAUTH_PURPOSE_LOGIN,
+): Boolean {
+    if (apiUrl.isNullOrEmpty()) {
+        Log.i("LoginUtils", "${provider.authJwtType} sign-in: no api url for the callback")
         return false
     }
-    val startUrl = attempt.startUrl(apiUrl)
-    val encodedAttempt = attempt.encode()
+    val (startUrl, encodedAttempt) = try {
+        newBrowserSignInAttempt(provider, apiUrl)
+    } catch (e: Exception) {
+        Log.i("LoginUtils", "${provider.authJwtType} sign-in: ${e.message}")
+        return false
+    }
     if (startUrl.isEmpty() || encodedAttempt.isEmpty()) {
-        Log.i("LoginUtils", "microsoft sign-in: the attempt has no start url")
+        Log.i("LoginUtils", "${provider.authJwtType} sign-in: the attempt has no start url")
         return false
     }
-    microsoftSignInStore(context).save(PendingMicrosoftSignIn(encodedAttempt, purpose))
+    browserSignInStore(context, provider).save(PendingBrowserSignIn(encodedAttempt, purpose))
     return launchInBrowser(context, Uri.parse(startUrl))
 }
 
-/** `ur://oauth/microsoft?…`: the api's return of a Microsoft attempt (Sdk.IsMicrosoftSignInReturnUrl). */
-fun isMicrosoftOAuthReturn(uri: Uri): Boolean = Sdk.isMicrosoftSignInReturnUrl(uri.toString())
-
 /**
- * The route of a Microsoft return, as [ssoOAuthReturnRoute] routes the Apple
+ * The route of a provider's return, as [ssoOAuthReturnRoute] routes the Apple
  * and Google returns: the add sheet when the pending attempt was started to
  * add and the return names it, else the login, which the sdk lets take only
- * its own attempt's return.
+ * its own attempt's return. `stateOf` reads a kept attempt's state (the sdk's
+ * Decode); tests pass their own.
  */
-fun microsoftSignInReturnRoute(store: MicrosoftSignInStore, state: String?): SsoOAuthReturnRoute {
+fun browserSignInReturnRoute(
+    provider: BrowserSignInProvider,
+    store: BrowserSignInStore,
+    state: String?,
+    stateOf: (encodedAttempt: String) -> String? = { encodedAttempt ->
+        browserSignInAttemptState(provider, encodedAttempt)
+    },
+): SsoOAuthReturnRoute {
     val pending = store.load() ?: return SsoOAuthReturnRoute.LOGIN
     if (pending.purpose != SSO_OAUTH_PURPOSE_ADD || state.isNullOrEmpty()) {
         return SsoOAuthReturnRoute.LOGIN
     }
-    val attempt = try {
-        Sdk.decodeMicrosoftSignInAttempt(pending.encodedAttempt)
-    } catch (e: Exception) {
-        return SsoOAuthReturnRoute.LOGIN
-    }
-    return if (attempt.state == state) SsoOAuthReturnRoute.ADD_SIGN_IN else SsoOAuthReturnRoute.LOGIN
+    val attemptState = stateOf(pending.encodedAttempt) ?: return SsoOAuthReturnRoute.LOGIN
+    return if (attemptState == state) SsoOAuthReturnRoute.ADD_SIGN_IN else SsoOAuthReturnRoute.LOGIN
 }
 
-/** What a Microsoft return comes to for the flow it reached. */
-sealed class MicrosoftSignInOutcome {
+/** What a browser sign-in return comes to for the flow it reached. */
+sealed class BrowserSignInOutcome {
     // the identity token of the flow's attempt, for /auth/login or /auth/add-auth
-    data class SignIn(val idToken: String) : MicrosoftSignInOutcome()
-    // the sign-in ended without a token: the line to show
-    data class Failed(@StringRes val messageRes: Int) : MicrosoftSignInOutcome()
+    data class SignIn(val idToken: String) : BrowserSignInOutcome()
+    // the sign-in ended without a token: the line to show, the api's own words
+    // when it sent some (`message`), else `messageRes`
+    data class Failed(@StringRes val messageRes: Int, val message: String? = null) : BrowserSignInOutcome()
     // nothing to show: a cancel, or a return that is not this flow's attempt (which keeps waiting)
-    object Ignored : MicrosoftSignInOutcome()
+    object Ignored : BrowserSignInOutcome()
 }
 
 /**
- * Finishes the pending attempt started for `purpose` with the url the browser
- * returned (MicrosoftSignInAttempt.Finish). A return that is not the attempt's
- * leaves it waiting; any other answer ends it. Only the error's code is
- * looked at (MicrosoftSignInErrorCodeOf): a cancel shows nothing, a server
- * without Microsoft sign-in says so, anything else is the sign-in error.
+ * A refused return by its BrowserSignInErrorCode* `code`: a cancel shows
+ * nothing, an api without the provider's sign-in says so, a refusal the api
+ * worded (failed) shows its words, anything else is the sign-in error.
+ * `message` is the sdk error's whole message, "<code>: <text>".
  */
-fun finishMicrosoftSignIn(store: MicrosoftSignInStore, returnUrl: String, purpose: String): MicrosoftSignInOutcome {
+fun browserSignInRefusal(provider: BrowserSignInProvider, code: String, message: String): BrowserSignInOutcome =
+    when (code) {
+        Sdk.BrowserSignInErrorCodeCancelled -> BrowserSignInOutcome.Ignored
+        Sdk.BrowserSignInErrorCodeNotConfigured -> BrowserSignInOutcome.Failed(provider.unavailableRes)
+        Sdk.BrowserSignInErrorCodeFailed -> BrowserSignInOutcome.Failed(
+            provider.errorRes,
+            message.substringAfter(": ", "").trim().ifEmpty { null },
+        )
+        else -> BrowserSignInOutcome.Failed(provider.errorRes)
+    }
+
+/**
+ * Finishes the provider's pending attempt started for `purpose` with the url
+ * the browser returned (the sdk attempt's Finish). A return that is not the
+ * attempt's (not_this_attempt) leaves it waiting, and so does a flow that did
+ * not start it; any other answer ends it ([browserSignInRefusal]). Only the
+ * error's code is read (Sdk.BrowserSignInErrorCodeOf). `finish`, `errorCodeOf`
+ * and `log` are the sdk's and the platform's; tests pass their own.
+ */
+fun finishBrowserSignIn(
+    provider: BrowserSignInProvider,
+    store: BrowserSignInStore,
+    returnUrl: String,
+    purpose: String,
+    finish: (encodedAttempt: String, returnUrl: String) -> String = { encodedAttempt, url ->
+        finishBrowserSignInAttempt(provider, encodedAttempt, url)
+    },
+    errorCodeOf: (message: String) -> String = { message -> Sdk.browserSignInErrorCodeOf(message) },
+    log: (String) -> Unit = { line -> Log.i("LoginUtils", line) },
+): BrowserSignInOutcome {
     val pending = store.load()
     if (pending == null || pending.purpose != purpose) {
-        Log.i("LoginUtils", "microsoft sign-in: no $purpose attempt is waiting")
-        return MicrosoftSignInOutcome.Ignored
+        log("${provider.authJwtType} sign-in: no $purpose attempt is waiting")
+        return BrowserSignInOutcome.Ignored
     }
-    val result = try {
-        Sdk.decodeMicrosoftSignInAttempt(pending.encodedAttempt).finish(returnUrl)
+    val idToken = try {
+        finish(pending.encodedAttempt, returnUrl)
     } catch (e: Exception) {
         val message = e.message ?: ""
-        val code = Sdk.microsoftSignInErrorCodeOf(message)
-        Log.i("LoginUtils", "microsoft sign-in: $message")
-        if (code == Sdk.MicrosoftSignInErrorCodeNotThisAttempt) {
-            return MicrosoftSignInOutcome.Ignored
+        val code = errorCodeOf(message)
+        log("${provider.authJwtType} sign-in: $message")
+        if (code == Sdk.BrowserSignInErrorCodeNotThisAttempt) {
+            return BrowserSignInOutcome.Ignored
         }
         store.clear()
-        return when (code) {
-            Sdk.MicrosoftSignInErrorCodeCancelled -> MicrosoftSignInOutcome.Ignored
-            Sdk.MicrosoftSignInErrorCodeNotConfigured -> MicrosoftSignInOutcome.Failed(R.string.microsoft_sign_in_unavailable)
-            else -> MicrosoftSignInOutcome.Failed(R.string.error_signing_in_with_microsoft)
-        }
+        return browserSignInRefusal(provider, code, message)
     }
     store.clear()
-    val idToken = result?.idToken ?: ""
     if (idToken.isEmpty()) {
-        return MicrosoftSignInOutcome.Failed(R.string.error_signing_in_with_microsoft)
+        return BrowserSignInOutcome.Failed(provider.errorRes)
     }
-    return MicrosoftSignInOutcome.SignIn(idToken)
+    return BrowserSignInOutcome.SignIn(idToken)
 }
 
 /**
- * The address a new Microsoft account's create network screen shows (the
- * server reads the verified token itself): the token's email, or a work or
- * school account's preferred username when that is its address.
+ * The address a new account's create network screen shows (the server reads
+ * the verified token itself): the token's email (for X, the one X confirmed,
+ * which the api requires), or a Microsoft work or school account's preferred
+ * username when that is its address.
  */
-fun microsoftSignInEmail(idToken: String): String {
+fun browserSignInEmail(idToken: String): String {
     val claims = ssoJwtPayload(idToken) ?: return ""
     val email = claims.optString("email")
     if (email.isNotEmpty()) return email
     val preferredUsername = claims.optString("preferred_username")
     return if (preferredUsername.contains("@")) preferredUsername else ""
 }
+
+/**
+ * The name a new account's create network field starts with: for X the api's
+ * suggestion from the X handle (AuthLoginResult.network_name), else none, as
+ * before. The field stays editable.
+ */
+fun browserSignInNetworkName(provider: BrowserSignInProvider, networkName: String?): String =
+    if (provider == BrowserSignInProvider.X) networkName ?: "" else ""
 
 /**
  * The display name from the `user` JSON Apple sends with the first

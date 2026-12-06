@@ -6,6 +6,7 @@ import android.util.Log
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
@@ -126,6 +127,27 @@ class LoginCreateNetworkViewModel @Inject constructor(
 
     val validateNetworkName: (String) -> Unit = { nn ->
         networkNameCheck.validate(nn)
+    }
+
+    // the field was started with a suggested name (prefillNetworkName)
+    private var networkNamePrefilled = false
+
+    /**
+     * Starts the empty name field with `name` (a new X account's suggestion,
+     * AuthLoginResult.network_name) and checks it, once for this screen: a
+     * later call, or a name the user typed, is left alone. The name is the
+     * api's, which follows its network name rules, so it is not filtered.
+     */
+    fun prefillNetworkName(name: String) {
+        if (networkNamePrefilled) {
+            return
+        }
+        networkNamePrefilled = true
+        if (networkName.text.isNotEmpty() || name.isEmpty()) {
+            return
+        }
+        networkName = TextFieldValue(name, selection = TextRange(name.length))
+        networkNameCheck.validate(name)
     }
 
     val createNetworkArgs: (LoginCreateNetworkParams) -> NetworkCreateArgs = { params ->

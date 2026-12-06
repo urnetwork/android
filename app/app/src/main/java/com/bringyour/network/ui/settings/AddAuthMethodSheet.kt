@@ -4,6 +4,7 @@ import com.bringyour.network.ui.components.FoldSafeModalBottomSheet
 import com.bringyour.network.ui.components.rememberFoldSafeSheetState
 import android.util.Patterns
 import android.widget.Toast
+import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -41,17 +42,21 @@ import com.bringyour.network.ui.components.URCodeInput
 import com.bringyour.network.ui.components.URInlineErrorText
 import com.bringyour.network.ui.components.URTextInput
 import com.bringyour.network.ui.login.SSO_OAUTH_PURPOSE_ADD
-import com.bringyour.network.ui.login.MicrosoftSignInOutcome
+import com.bringyour.network.ui.login.BrowserSignInOutcome
+import com.bringyour.network.ui.login.BrowserSignInProvider
 import com.bringyour.network.ui.login.SsoProvider
+import com.bringyour.network.ui.login.SsoSignInButton
+import com.bringyour.network.ui.login.SsoSignInMethod
 import com.bringyour.network.ui.login.ResendCode
 import com.bringyour.network.ui.login.SolanaChallengeSignResult
 import com.bringyour.network.ui.login.VerifySendError
 import com.bringyour.network.ui.login.VerifySendNotice
-import com.bringyour.network.ui.login.finishMicrosoftSignIn
+import com.bringyour.network.ui.login.browserSignInStore
+import com.bringyour.network.ui.login.finishBrowserSignIn
 import com.bringyour.network.ui.login.launchAppleOAuth
 import com.bringyour.network.ui.login.launchBittensorBridge
-import com.bringyour.network.ui.login.launchMicrosoftSignIn
-import com.bringyour.network.ui.login.microsoftSignInStore
+import com.bringyour.network.ui.login.launchBrowserSignIn
+import com.bringyour.network.ui.login.rememberSsoSignInStack
 import com.bringyour.network.ui.login.requestAndSignSolanaChallenge
 import com.bringyour.network.ui.login.signedInErrorMessage
 import com.bringyour.network.ui.login.solanaWalletFailureText
@@ -68,7 +73,6 @@ import com.bringyour.network.ui.wallet.bittensorWalletDisplayName
 import com.bringyour.sdk.AddAuthArgs
 import com.bringyour.sdk.AuthVerifyArgs
 import com.bringyour.sdk.AuthVerifySendArgs
-import com.bringyour.sdk.Sdk
 import com.bringyour.sdk.WalletAuthArgs
 import com.solana.mobilewalletadapter.clientlib.ActivityResultSender
 import kotlinx.coroutines.delay
@@ -76,18 +80,20 @@ import kotlinx.coroutines.launch
 
 private const val verifyCodeLength = 6
 
-// the method picker's buttons per row: with Microsoft, five labels no longer
-// fit one row's width on a phone
+// the method picker's buttons per row: with Microsoft and X, the labels no
+// longer fit one row's width on a phone
 private const val ADD_AUTH_METHODS_PER_ROW = 3
 
 /**
  * Adds a sign-in method to the current network (Settings, and a legacy guest's
  * in-place conversion through GuestConversionSheet). The options are the same
- * as every app's ([addAuthMethods]): Apple, Google, a Solana or Bittensor
- * wallet, and an email or phone. Apple, Google and wallet sign-ins are added
- * once AddAuth succeeds. An email or phone is added unverified, so the
- * sheet then sends a code and asks for it (AddSignInFlow); `onAdded` runs only
- * after authVerify accepts the code.
+ * as every app's ([addAuthMethods]): the sign-in screen's single sign-on stack
+ * (Google, Apple, Microsoft and X, each only when the api completes it), a
+ * Solana or Bittensor wallet, and an email or phone. A single sign-on option
+ * is the stack's button of one look (SsoSignInButton). Single sign-on and
+ * wallet sign-ins are added once AddAuth succeeds. An email or phone is added
+ * unverified, so the sheet then sends a code and asks for it (AddSignInFlow);
+ * `onAdded` runs only after authVerify accepts the code.
  */
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -95,8 +101,8 @@ private const val ADD_AUTH_METHODS_PER_ROW = 3
 fun AddAuthMethodSheet(
     visible: Boolean,
     onDismiss: () -> Unit,
-    // Apple and Google, as on the flavor's login screen (every flavor now;
-    // github adds Google through the browser)
+    // the build offers single sign-on, as on the flavor's login screen (every
+    // flavor now; github adds Google through the browser)
     showSsoOptions: Boolean,
     activityResultSender: ActivityResultSender?,
     isAddingAuth: Boolean,
@@ -186,8 +192,16 @@ fun AddAuthMethodSheet(
     @Suppress("UNUSED_VARIABLE") val observedFlowVersion = flowVersion
     val verifying = flow.step == AddSignInStep.ENTER_CODE || flow.step == AddSignInStep.VERIFYING
 
-    val methods = remember(showSsoOptions) { addAuthMethods(showSsoOptions) }
-    var selectedMethod by remember(methods) { mutableStateOf(methods.first()) }
+    // the sign-in screen's single sign-on stack: the providers the api
+    // completes, in the stack's order
+    val ssoStack = rememberSsoSignInStack(showSsoOptions)
+    val methods = remember(ssoStack) { addAuthMethods(ssoStack) }
+    var chosenMethod by remember { mutableStateOf<AddAuthMethod?>(null) }
+    // the first method until one is chosen, and again when the api's answer
+    // leaves out the one chosen
+    val selectedMethod = chosenMethod?.takeIf { it in methods } ?: methods.first()
+    // a single sign-on option's button spins while an add runs
+    val ssoInFlight = isAddingAuth || flow.busy
 
     var email by rememberSaveable(stateSaver = TextFieldValue.Saver) { mutableStateOf(TextFieldValue("")) }
     var password by remember { mutableStateOf(TextFieldValue("")) }
@@ -302,32 +316,37 @@ fun AddAuthMethodSheet(
         }
     }
 
-    // Microsoft's browser flow returns through the LoginActivity too
-    // (ur://oauth/microsoft), which hands an add attempt's return url here; the
-    // sdk finishes the pending add attempt with it, and a login never takes it
-    val microsoftReturn by MicrosoftAddSignInReturns.pending.collectAsState()
-    LaunchedEffect(microsoftReturn) {
-        val returnUrl = MicrosoftAddSignInReturns.take() ?: return@LaunchedEffect
-        when (val outcome = finishMicrosoftSignIn(microsoftSignInStore(context), returnUrl, SSO_OAUTH_PURPOSE_ADD)) {
-            is MicrosoftSignInOutcome.SignIn -> {
+    // Microsoft's and X's browser flows return through the LoginActivity too
+    // (ur://oauth/microsoft, ur://oauth/x), which hands an add attempt's return
+    // url here; the sdk finishes the provider's pending add attempt with it, and
+    // a login never takes it
+    val browserReturn by BrowserAddSignInReturns.pending.collectAsState()
+    LaunchedEffect(browserReturn) {
+        val r = BrowserAddSignInReturns.take() ?: return@LaunchedEffect
+        when (val outcome = finishBrowserSignIn(r.provider, browserSignInStore(context, r.provider), r.returnUrl, SSO_OAUTH_PURPOSE_ADD)) {
+            is BrowserSignInOutcome.SignIn -> {
                 val args = AddAuthArgs()
                 args.authJwt = outcome.idToken
-                args.authJwtType = Sdk.AuthJwtTypeMicrosoft
+                args.authJwtType = r.provider.authJwtType
+                val method = when (r.provider) {
+                    BrowserSignInProvider.MICROSOFT -> AddedSignInMethod.MICROSOFT
+                    BrowserSignInProvider.X -> AddedSignInMethod.X
+                }
                 flow.add(
-                    AddedSignInMethod.MICROSOFT,
+                    method,
                     args,
                     "",
                     {
-                        Toast.makeText(context, context.getString(R.string.microsoft_sign_in_method_added), Toast.LENGTH_SHORT).show()
+                        Toast.makeText(context, context.getString(r.provider.addedRes), Toast.LENGTH_SHORT).show()
                         onAdded()
                     },
                     { refusal -> addError = refusal.message }
                 )
             }
-            is MicrosoftSignInOutcome.Failed -> {
-                addError = context.getString(outcome.messageRes)
+            is BrowserSignInOutcome.Failed -> {
+                addError = outcome.message ?: context.getString(outcome.messageRes)
             }
-            MicrosoftSignInOutcome.Ignored -> {}
+            BrowserSignInOutcome.Ignored -> {}
         }
     }
 
@@ -376,6 +395,17 @@ fun AddAuthMethodSheet(
                 )
             }
             else -> { /* Google/Wallet complete on their own callback, no explicit Add click */ }
+        }
+    }
+
+    // Microsoft and X: the sdk's browser flow in a Custom Tab, started as an add
+    // attempt; its return arrives through BrowserAddSignInReturns above
+    val launchBrowserAdd: (BrowserSignInProvider) -> Unit = { provider ->
+        addError = null
+        val apiUrl = (context.applicationContext as? MainApplication)
+            ?.networkSpaceManagerProvider?.getNetworkSpace()?.apiUrl
+        if (!launchBrowserSignIn(context, provider, apiUrl, SSO_OAUTH_PURPOSE_ADD)) {
+            addError = context.getString(provider.errorRes)
         }
     }
 
@@ -433,15 +463,16 @@ fun AddAuthMethodSheet(
                                 URButton(
                                     style = if (method == selectedMethod) ButtonStyle.PRIMARY else ButtonStyle.SECONDARY,
                                     onClick = {
-                                        selectedMethod = method
+                                        chosenMethod = method
                                         addError = null
                                     }
                                 ) { buttonTextStyle ->
                                     Text(
                                         when (method) {
-                                            AddAuthMethod.APPLE -> stringResource(id = R.string.apple)
                                             AddAuthMethod.GOOGLE -> stringResource(id = R.string.google)
+                                            AddAuthMethod.APPLE -> stringResource(id = R.string.apple)
                                             AddAuthMethod.MICROSOFT -> stringResource(id = R.string.microsoft)
+                                            AddAuthMethod.X -> stringResource(id = R.string.x)
                                             AddAuthMethod.WALLET -> stringResource(id = R.string.wallet)
                                             AddAuthMethod.EMAIL -> stringResource(id = R.string.site_app_email)
                                         },
@@ -469,7 +500,7 @@ fun AddAuthMethodSheet(
                                     onError(refusal.message)
                                 }
                             },
-                            isAddingAuth = isAddingAuth || flow.busy,
+                            isAddingAuth = ssoInFlight,
                             onAdded = onAdded,
                             onError = { msg -> addError = msg }
                         )
@@ -477,13 +508,10 @@ fun AddAuthMethodSheet(
                     AddAuthMethod.APPLE -> {
                         // Apple has no Android SDK: the login's web flow in a Custom Tab,
                         // started as an add attempt (AppleOAuthSession purpose add)
-                        Text(
-                            stringResource(id = R.string.sign_in_with_your_apple_id_to),
-                            style = MaterialTheme.typography.bodyMedium,
-                            color = TextMuted
-                        )
-                        Spacer(modifier = Modifier.height(12.dp))
-                        URButton(
+                        SsoAddSignInOption(
+                            provider = SsoSignInMethod.APPLE,
+                            hintRes = R.string.sign_in_with_your_apple_id_to,
+                            inFlight = ssoInFlight,
                             onClick = {
                                 addError = null
                                 val apiUrl = (context.applicationContext as? MainApplication)
@@ -492,35 +520,23 @@ fun AddAuthMethodSheet(
                                     addError = context.getString(R.string.login_error)
                                 }
                             },
-                            enabled = !isAddingAuth && !flow.busy,
-                            isProcessing = flow.busy
-                        ) { buttonTextStyle ->
-                            Text(stringResource(id = R.string.sign_in_with_apple), style = buttonTextStyle)
-                        }
+                        )
                     }
                     AddAuthMethod.MICROSOFT -> {
-                        // the sdk's browser flow in a Custom Tab, started as an add
-                        // attempt; its return arrives through MicrosoftAddSignInReturns above
-                        Text(
-                            stringResource(id = R.string.sign_in_with_microsoft_to_add_it),
-                            style = MaterialTheme.typography.bodyMedium,
-                            color = TextMuted
+                        SsoAddSignInOption(
+                            provider = SsoSignInMethod.MICROSOFT,
+                            hintRes = R.string.sign_in_with_microsoft_to_add_it,
+                            inFlight = ssoInFlight,
+                            onClick = { launchBrowserAdd(BrowserSignInProvider.MICROSOFT) },
                         )
-                        Spacer(modifier = Modifier.height(12.dp))
-                        URButton(
-                            onClick = {
-                                addError = null
-                                val apiUrl = (context.applicationContext as? MainApplication)
-                                    ?.networkSpaceManagerProvider?.getNetworkSpace()?.apiUrl
-                                if (!launchMicrosoftSignIn(context, apiUrl, SSO_OAUTH_PURPOSE_ADD)) {
-                                    addError = context.getString(R.string.error_signing_in_with_microsoft)
-                                }
-                            },
-                            enabled = !isAddingAuth && !flow.busy,
-                            isProcessing = flow.busy
-                        ) { buttonTextStyle ->
-                            Text(stringResource(id = R.string.sign_in_with_microsoft), style = buttonTextStyle)
-                        }
+                    }
+                    AddAuthMethod.X -> {
+                        SsoAddSignInOption(
+                            provider = SsoSignInMethod.X,
+                            hintRes = R.string.sign_in_with_x_to_add_it,
+                            inFlight = ssoInFlight,
+                            onClick = { launchBrowserAdd(BrowserSignInProvider.X) },
+                        )
                     }
                     AddAuthMethod.WALLET -> {
                         Text(
@@ -644,6 +660,33 @@ fun AddAuthMethodSheet(
         flow = bittensorAdd.flow,
         onChoose = bittensorAdd::choose,
         onSubmit = bittensorAdd::submit,
+    )
+}
+
+/**
+ * A single sign-on option of the sheet: its line, then its button in the
+ * sign-in screen's look (SsoSignInButton), which spins while an add runs. The
+ * sheet's Apple, Microsoft and X options and every flavor's Google option
+ * (GoogleAddAuthButton) are this.
+ */
+@Composable
+fun SsoAddSignInOption(
+    provider: SsoSignInMethod,
+    @StringRes hintRes: Int,
+    inFlight: Boolean,
+    onClick: () -> Unit,
+) {
+    Text(
+        stringResource(id = hintRes),
+        style = MaterialTheme.typography.bodyMedium,
+        color = TextMuted
+    )
+    Spacer(modifier = Modifier.height(12.dp))
+    SsoSignInButton(
+        provider = provider,
+        onClick = onClick,
+        enabled = !inFlight,
+        processing = inFlight,
     )
 }
 

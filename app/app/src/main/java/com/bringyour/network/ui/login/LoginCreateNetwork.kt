@@ -105,7 +105,10 @@ sealed class LoginCreateNetworkParams(
         val authJwtType: String,
         val userName: String,
         val userAuth: String,
-        referralCode: String?
+        referralCode: String?,
+        // the name the network name field starts with: the api's suggestion
+        // for a new X account (AuthLoginResult.network_name), else ""
+        val networkName: String = "",
     ) : LoginCreateNetworkParams(
          // userAuth,
          referralCode
@@ -125,6 +128,13 @@ sealed class LoginCreateNetworkParams(
     )
 }
 
+/**
+ * The name the network name field starts with for these params: the api's
+ * suggestion carried by a single sign-on sign-up (an X account's), else null.
+ */
+fun createNetworkNamePrefill(params: LoginCreateNetworkParams): String? =
+    (params as? LoginCreateNetworkParams.LoginCreateAuthJwtParams)?.networkName?.trim()?.ifEmpty { null }
+
 @Composable
 fun LoginCreateNetwork(
     params: LoginCreateNetworkParams,
@@ -141,6 +151,14 @@ fun LoginCreateNetwork(
                 referralInput.setCode(TextFieldValue(code))
                 referralInput.check {}
             }
+        }
+    }
+
+    // a new X account's field starts with the name the api suggests from the X
+    // handle, once; the field stays editable
+    LaunchedEffect(params) {
+        createNetworkNamePrefill(params)?.let { networkName ->
+            loginCreateNetworkViewModel.prefillNetworkName(networkName)
         }
     }
 

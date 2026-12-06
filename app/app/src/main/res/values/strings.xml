@@ -740,6 +740,7 @@
     <string name="error_sending_verification_code">There was an error sending the verification code.</string>
     <string name="error_signing_in_with_google">Error signing in with Google</string>
     <string name="error_signing_in_with_microsoft">Error signing in with Microsoft</string>
+    <string name="error_signing_in_with_x">Error signing in with X</string>
     <string name="error_updating_device_name">There was an error updating the device name.</string>
     <string name="exclude_app">Exclude from VPN</string>
     <string name="exclude_app_description">This app bypasses the tunnel.</string>
@@ -1417,6 +1418,7 @@
     <string name="sessions_kind_sso">Single sign-on</string>
     <string name="sessions_kind_verify">Verification code</string>
     <string name="sessions_kind_wallet">Wallet</string>
+    <string name="sessions_kind_x">X</string>
     <string name="sessions_last_use_unavailable">Last use unavailable</string>
     <string name="sessions_last_used">Last used %1$s</string>
     <string name="sessions_last_used_help">Last used is the most recent sign-in activity the server saw. It can lag a few minutes, and the location is approximate.</string>
@@ -1466,6 +1468,8 @@
     <string name="sign_in_with_microsoft">Sign in with Microsoft</string>
     <string name="sign_in_with_microsoft_to_add_it">Sign in with Microsoft to add it as a sign-in method.</string>
     <string name="sign_in_with_seedphrase">Sign in with Seedphrase</string>
+    <string name="sign_in_with_x">Sign in with X</string>
+    <string name="sign_in_with_x_to_add_it">Sign in with X to add it as a sign-in method.</string>
     <string name="sign_in_with_your_apple_id_to">Sign in with your Apple ID to add it as a sign-in method.</string>
     <string name="sign_out">Sign out</string>
     <string name="site_app_contracts">Contracts</string>
@@ -1788,6 +1792,9 @@
     <string name="window_type_speed">Streaming</string>
     <string name="with_urnetwork">with URnetwork</string>
     <string name="write_it_down_and_store_it_somewhere">Write it down and store it somewhere safe. If you lose it, you\'ll lose access to your account.</string>
+    <string name="x">X</string>
+    <string name="x_sign_in_method_added">X sign-in method added</string>
+    <string name="x_sign_in_unavailable">Sign in with X isn\'t available yet. Try another way to sign in.</string>
     <string name="yes">Yes</string>
     <string name="you_get_free_data_every_day">You get free data every day.</string>
     <string name="you_re_premium">You\'re premium.</string>

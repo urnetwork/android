@@ -733,6 +733,7 @@
     <string name="error_sending_verification_code">Doğrulama kodu gönderilirken bir hata oluştu.</string>
     <string name="error_signing_in_with_google">Google ile giriş yapılırken hata oluştu</string>
     <string name="error_signing_in_with_microsoft">Microsoft ile giriş yapılırken hata oluştu</string>
+    <string name="error_signing_in_with_x">X ile giriş yapılırken hata oluştu</string>
     <string name="error_updating_device_name">Cihaz adı güncellenirken bir hata oluştu.</string>
     <string name="exclude_app">VPN\'den hariç tut</string>
     <string name="exclude_app_description">Bu uygulama tünelin dışında kalır.</string>
@@ -1402,6 +1403,7 @@
     <string name="sessions_kind_sso">Tek oturum açma</string>
     <string name="sessions_kind_verify">Doğrulama kodu</string>
     <string name="sessions_kind_wallet">Cüzdan</string>
+    <string name="sessions_kind_x">X</string>
     <string name="sessions_last_use_unavailable">Son kullanım bilgisi yok</string>
     <string name="sessions_last_used">Son kullanım: %1$s</string>
     <string name="sessions_last_used_help">“Son kullanım”, sunucunun gördüğü en son giriş etkinliğidir. Birkaç dakika gecikmeli olabilir ve konum yaklaşıktır.</string>
@@ -1451,6 +1453,8 @@
     <string name="sign_in_with_microsoft">Microsoft ile giriş yap</string>
     <string name="sign_in_with_microsoft_to_add_it">Giriş yöntemi olarak eklemek için Microsoft ile giriş yapın.</string>
     <string name="sign_in_with_seedphrase">Kurtarma ifadesiyle giriş yap</string>
+    <string name="sign_in_with_x">X ile giriş yap</string>
+    <string name="sign_in_with_x_to_add_it">Giriş yöntemi olarak eklemek için X ile giriş yapın.</string>
     <string name="sign_in_with_your_apple_id_to">Giriş yöntemi olarak eklemek için Apple ID\'nizle giriş yapın.</string>
     <string name="sign_out">Çıkış yap</string>
     <string name="site_app_contracts">Sözleşmeler</string>
@@ -1761,6 +1765,9 @@
     <string name="window_type_speed">Akış</string>
     <string name="with_urnetwork">URnetwork ile</string>
     <string name="write_it_down_and_store_it_somewhere">Yazıp güvenli bir yerde saklayın. Kaybederseniz hesabınıza erişiminizi kaybedersiniz.</string>
+    <string name="x">X</string>
+    <string name="x_sign_in_method_added">X ile giriş yöntemi eklendi</string>
+    <string name="x_sign_in_unavailable">X ile giriş henüz kullanılamıyor. Başka bir giriş yöntemi deneyin.</string>
     <string name="yes">Evet</string>
     <string name="you_get_free_data_every_day">Her gün ücretsiz veri alırsınız.</string>
     <string name="you_re_premium">Premium üyesiniz.</string>

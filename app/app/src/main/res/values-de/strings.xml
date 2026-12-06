@@ -733,6 +733,7 @@
     <string name="error_sending_verification_code">Beim Senden des Bestätigungscodes ist ein Fehler aufgetreten.</string>
     <string name="error_signing_in_with_google">Fehler bei der Anmeldung mit Google</string>
     <string name="error_signing_in_with_microsoft">Fehler bei der Anmeldung mit Microsoft</string>
+    <string name="error_signing_in_with_x">Fehler bei der Anmeldung mit X</string>
     <string name="error_updating_device_name">Beim Aktualisieren des Gerätenamens ist ein Fehler aufgetreten.</string>
     <string name="exclude_app">Vom VPN ausschließen</string>
     <string name="exclude_app_description">Diese App umgeht den Tunnel.</string>
@@ -1402,6 +1403,7 @@
     <string name="sessions_kind_sso">Single Sign-On</string>
     <string name="sessions_kind_verify">Bestätigungscode</string>
     <string name="sessions_kind_wallet">Wallet</string>
+    <string name="sessions_kind_x">X</string>
     <string name="sessions_last_use_unavailable">Letzte Verwendung nicht verfügbar</string>
     <string name="sessions_last_used">Zuletzt verwendet: %1$s</string>
     <string name="sessions_last_used_help">„Zuletzt verwendet“ ist die letzte Anmeldeaktivität, die der Server gesehen hat. Sie kann sich um einige Minuten verzögern, und der Standort ist nur ungefähr.</string>
@@ -1451,6 +1453,8 @@
     <string name="sign_in_with_microsoft">Mit Microsoft anmelden</string>
     <string name="sign_in_with_microsoft_to_add_it">Melde dich mit Microsoft an, um es als Anmeldemethode hinzuzufügen.</string>
     <string name="sign_in_with_seedphrase">Mit Seedphrase anmelden</string>
+    <string name="sign_in_with_x">Mit X anmelden</string>
+    <string name="sign_in_with_x_to_add_it">Melde dich mit X an, um es als Anmeldemethode hinzuzufügen.</string>
     <string name="sign_in_with_your_apple_id_to">Melde dich mit deiner Apple ID an, um sie als Anmeldemethode hinzuzufügen.</string>
     <string name="sign_out">Abmelden</string>
     <string name="site_app_contracts">Verträge</string>
@@ -1761,6 +1765,9 @@
     <string name="window_type_speed">Streaming</string>
     <string name="with_urnetwork">mit URnetwork</string>
     <string name="write_it_down_and_store_it_somewhere">Schreibe sie auf und bewahre sie an einem sicheren Ort auf. Wenn du sie verlierst, verlierst du den Zugriff auf dein Konto.</string>
+    <string name="x">X</string>
+    <string name="x_sign_in_method_added">X-Anmeldemethode hinzugefügt</string>
+    <string name="x_sign_in_unavailable">Die Anmeldung mit X ist noch nicht verfügbar. Melde dich auf andere Weise an.</string>
     <string name="yes">Ja</string>
     <string name="you_get_free_data_every_day">Du erhältst jeden Tag kostenlose Daten.</string>
     <string name="you_re_premium">Du bist Premium.</string>
