@@ -25,6 +25,7 @@ import com.bringyour.network.LoginActivity
 import com.bringyour.network.LoginStartupState
 import com.bringyour.network.MainActivity
 import com.bringyour.network.MainApplication
+import com.bringyour.network.QuickConnectActivity
 import com.bringyour.network.R
 import com.bringyour.network.ui.POST_LOGIN_INTRO_CLOSE_TAG
 import com.bringyour.network.ui.POST_LOGIN_MAIN_READY_TAG
@@ -72,6 +73,12 @@ import org.junit.runner.RunWith
  *   appears and OK connects with pages loading; withdrawn again, Cancel leaves
  *   the app disconnected with Connect available, no request again, no VPN, and
  *   traffic leaving directly.
+ * - quick-connect-consent: the same fresh consent, from the launcher
+ *   shortcuts (QuickConnectActivity, whose request goes through QuickConnect
+ *   as the Quick Settings tile's and the widgets' do): the shortcut's Connect
+ *   opens the app with Android's connection request and OK connects with
+ *   pages loading; consented, the shortcut's Disconnect and Connect act with
+ *   no request; no app-not-responding record.
  * - always-on, always-on-lockdown (Block connections without VPN): Always-on
  *   on in Settings and the app connects; signed out, the guard holds (the lan
  *   peer answers, a public site does not; with lockdown Android blocks the
@@ -217,6 +224,7 @@ class DeviceChecksAcceptanceTest {
             DeviceCheckCase.LOCAL_ROUTES -> localRoutes(inputs, findings)
             DeviceCheckCase.SHARED_ADDRESS_SPACE -> sharedAddressSpace(inputs, findings)
             DeviceCheckCase.VPN_CONSENT -> vpnConsent(findings)
+            DeviceCheckCase.QUICK_CONNECT_CONSENT -> quickConnectConsent(findings)
             DeviceCheckCase.ALWAYS_ON -> alwaysOn(inputs, findings, lockdown = false)
             DeviceCheckCase.ALWAYS_ON_LOCKDOWN -> alwaysOn(inputs, findings, lockdown = true)
         }
@@ -454,6 +462,73 @@ class DeviceChecksAcceptanceTest {
         // leave nothing of the declined start
         if (uiDevice.vpnConsentPrompt() == VpnConsentPrompt.VERIFIED) uiDevice.declineVerifiedVpnConsent()
         if (connectRequested()) runCatching { tapDisconnect(settings.toggleTimeoutMillis) }
+    }
+
+    /**
+     * The launcher shortcuts' requests, which QuickConnect answers as it does
+     * the tile's and the widgets' button's: on a fresh consent the shortcut's
+     * Connect opens the app with Android's connection request (its result
+     * NEEDS_CONSENT, asked of Android on the VPN start queue), and OK
+     * connects; consented, its Disconnect and Connect act with no request
+     * (APPLIED); no app-not-responding record.
+     */
+    private fun quickConnectConsent(findings: DeviceCheckFindings) {
+        val startedWallMillis = System.currentTimeMillis()
+        // no VPN of the app up while the consent is withdrawn
+        instrumentation.runOnMainSync { application.logout() }
+        system.waitUntil(settings.vpnSettleTimeoutMillis) { system.appVpnNetworks().isEmpty() }
+        if (consentAppOpOriginal == null) consentAppOpOriginal = system.activateVpnAppOpMode()
+        if (!withdrawConsent()) {
+            findings.skip(
+                "${DEVICE_CHECK_CAPABILITY_PREFIX}setting ACTIVATE_VPN to default did not withdraw " +
+                    "the app's VPN consent on this device",
+            )
+            return
+        }
+        signIn()
+        ensureDisconnected(acceptPrompt = false)
+        val baseline = vpnSnapshot()
+        val direct = directEgress()
+
+        startShortcut(QuickConnectActivity.ACTION_CONNECT)
+        if (!awaitVerifiedPrompt(findings, "after the shortcut's Connect on a fresh consent")) return
+        findings.pass("the shortcut's Connect opened Android's connection request")
+        runCatching { capture("quick-connect-consent-request") }
+        uiDevice.clickVerifiedVpnConsentIfPresent()
+        if (!waitConnected(settings.connectTimeoutMillis, acceptPrompt = false)) {
+            findings.fail(
+                "OK on the shortcut's connection request did not reach Connected within " +
+                    seconds(settings.connectTimeoutMillis),
+            )
+            return
+        }
+        checkTunnelEgress(direct, findings, "OK connected and pages load through the tunnel")
+
+        // consented: the shortcuts act with no request
+        startShortcut(QuickConnectActivity.ACTION_DISCONNECT)
+        if (holdsDisconnected()) {
+            findings.pass("the shortcut's Disconnect disconnected")
+        } else {
+            findings.fail("the shortcut's Disconnect did not leave the app disconnected (status: ${statusText()})")
+        }
+        checkVpnBack(baseline, findings, "after the shortcut's Disconnect")
+        startShortcut(QuickConnectActivity.ACTION_CONNECT)
+        var askedAgain = false
+        val connected = system.waitUntil(settings.connectTimeoutMillis) {
+            if (uiDevice.vpnConsentPrompt() != VpnConsentPrompt.ABSENT) askedAgain = true
+            returnToConnectScreenQuietly()
+            statusConnected() && connectRequested()
+        }
+        if (askedAgain) findings.fail("the shortcut's Connect showed a connection request though the app has the consent")
+        if (connected) {
+            checkTunnelEgress(direct, findings, "the shortcut's Connect connected and pages load through the tunnel")
+        } else {
+            findings.fail("the shortcut's Connect did not reach Connected within ${seconds(settings.connectTimeoutMillis)}")
+        }
+        val anr = system.anrEvidence(appLabel, startedWallMillis)
+        if (anr == null) findings.pass("no app-not-responding") else findings.fail(anr)
+        tapDisconnect(settings.uiTimeoutMillis)
+        waitDisconnected(settings.uiTimeoutMillis)
     }
 
     /**
@@ -833,6 +908,17 @@ class DeviceChecksAcceptanceTest {
     private fun tapDisconnect(timeoutMillis: Long) {
         returnToConnectScreen()
         clickTag(DISCONNECT_TAG, timeoutMillis)
+    }
+
+    /** A launcher shortcut's request (res/xml/shortcuts.xml), started as the launcher starts it. */
+    private fun startShortcut(action: String) {
+        instrumentation.runOnMainSync {
+            context.startActivity(
+                Intent(action)
+                    .setClassName(context.packageName, QuickConnectActivity::class.java.name)
+                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
+            )
+        }
     }
 
     private fun connectRequested(): Boolean = application.device?.connectEnabled == true

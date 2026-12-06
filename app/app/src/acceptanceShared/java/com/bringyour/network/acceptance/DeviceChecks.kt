@@ -27,6 +27,7 @@ internal enum class DeviceCheckCase(val wireValue: String) {
     LOCAL_ROUTES("local-routes"),
     SHARED_ADDRESS_SPACE("shared-address-space"),
     VPN_CONSENT("vpn-consent"),
+    QUICK_CONNECT_CONSENT("quick-connect-consent"),
     ALWAYS_ON("always-on"),
     ALWAYS_ON_LOCKDOWN("always-on-lockdown"),
     ;

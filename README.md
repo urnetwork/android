@@ -152,6 +152,11 @@ account signed in through the UI:
 - `vpn-consent`: consent withdrawn as on a fresh install (`ACTIVATE_VPN` to
   default): the request appears and OK connects; Cancel leaves the app
   disconnected with Connect available and no request again.
+- `quick-connect-consent`: the same fresh consent from the launcher shortcuts,
+  whose requests QuickConnect answers as it does the Quick Settings tile's and
+  the widgets': the shortcut's Connect opens the app with the request and OK
+  connects; with the consent, its Disconnect and Connect act with no request;
+  no app-not-responding record.
 - `always-on`, `always-on-lockdown`: Always-on on in Settings (lockdown off,
   then on) and the app connects; signed out, the guard holds (the lan peer
   answers, a public site does not); signed in, it connects; Always-on off, the

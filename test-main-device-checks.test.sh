@@ -267,7 +267,7 @@ run_exit_matrix() {
 }
 mkdir -p "$fixture/artifacts"
 run_exit_matrix 0 "$fixture/matrix-pass.tsv" || fail "a complete run did not exit zero: $(cat "$fixture/cleanup.out")"
-[ "$(awk -F '\t' 'END { print NR }' "$fixture/matrix-pass.tsv")" = 14 ] || \
+[ "$(awk -F '\t' 'END { print NR }' "$fixture/matrix-pass.tsv")" = 15 ] || \
   fail "the matrix does not hold every Android case: $(cat "$fixture/matrix-pass.tsv")"
 grep -Eq $'^android\tshared-address-space\tSKIP\t(passed on |skipped on )' \
   "$fixture/matrix-pass.tsv" || fail "a capability skip did not reach the matrix as SKIP: $(cat "$fixture/matrix-pass.tsv")"

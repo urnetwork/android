@@ -30,6 +30,11 @@ import com.bringyour.network.ui.connect.runOnDevice
  * and the surfaces show connecting meanwhile (StartConnect): a tap on
  * the connecting tile or widget button ends the wait. A connection already
  * requested is left as is and never waits on the gate.
+ *
+ * A connect's result also waits for Android's answer to whether the app's VPN
+ * still needs the user's consent (VpnService.prepare, a binder call), asked
+ * off the main thread on the VPN start queue in order with the app's own
+ * starts (askQuickConnectConsent).
  */
 object QuickConnect {
 
@@ -125,15 +130,41 @@ object QuickConnect {
             connect = connect,
             apply = { blocked -> apply(app, connect, blocked, source) },
             // the start already waiting answers for this tap
-            waiting = { Result.APPLIED },
+            waiting = { now(Result.APPLIED) },
             // a disconnect or sign out ended this start: nothing to open
-            ended = { Result.APPLIED },
+            ended = { now(Result.APPLIED) },
+            onResult = { answer -> answer.deliver(onResult) },
+        )
+    }
+
+    /**
+     * A request's result for its surface, handed to it once on the main
+     * thread: at once ([now]), or for a connect once Android has answered the
+     * consent check ([afterConsentCheck]).
+     */
+    private fun interface Answer {
+        fun deliver(onResult: (Result) -> Unit)
+    }
+
+    /** A result known at once. */
+    private fun now(result: Result) = Answer { onResult -> onResult(result) }
+
+    /**
+     * A connect's result: NEEDS_CONSENT while the app's VPN still needs the
+     * user's consent, else APPLIED, asked off the main thread on the VPN
+     * start queue (askQuickConnectConsent).
+     */
+    private fun afterConsentCheck(app: MainApplication) = Answer { onResult ->
+        askQuickConnectConsent(
+            queue = app.vpnStartQueue,
+            prepare = { VpnService.prepare(app) },
+            onFailure = { e -> android.util.Log.e("QuickConnect", "VPN consent check failed: ${e.message}", e) },
             onResult = onResult,
         )
     }
 
-    private fun apply(app: MainApplication, connect: Boolean, startConnectBlocked: Boolean, source: String): Result {
-        val device = app.device ?: return Result.NEEDS_APP
+    private fun apply(app: MainApplication, connect: Boolean, startConnectBlocked: Boolean, source: String): Answer {
+        val device = app.device ?: return now(Result.NEEDS_APP)
         val connectDevice = SdkConnectDevice(device)
         val step = com.bringyour.network.ui.connect.quickConnectStep(
             connectEnabled = app.connectCommands.connectRequested(connectDevice),
@@ -147,12 +178,12 @@ object QuickConnect {
         }
         when (step) {
             com.bringyour.network.ui.connect.QuickConnectStep.NONE ->
-                return if (connect && VpnService.prepare(app) != null) Result.NEEDS_CONSENT else Result.APPLIED
+                return if (connect) afterConsentCheck(app) else now(Result.APPLIED)
             com.bringyour.network.ui.connect.QuickConnectStep.UPGRADE -> {
                 android.util.Log.i("QuickConnect", "connect from $source blocked: insufficient balance")
                 // the connect waits on the balance and is retried once it is back
                 app.startConnectBlocked(device.connectLocation)
-                return Result.NEEDS_UPGRADE
+                return now(Result.NEEDS_UPGRADE)
             }
             com.bringyour.network.ui.connect.QuickConnectStep.CONNECT,
             com.bringyour.network.ui.connect.QuickConnectStep.DISCONNECT -> {}
@@ -161,10 +192,7 @@ object QuickConnect {
         // the command on the queue
         app.connectCommands.runOnDevice(connectDevice, connect)
         android.util.Log.i("QuickConnect", "${if (connect) "connect" else "disconnect"} from $source")
-        if (connect && VpnService.prepare(app) != null) {
-            return Result.NEEDS_CONSENT
-        }
-        return Result.APPLIED
+        return if (connect) afterConsentCheck(app) else now(Result.APPLIED)
     }
 
     /** The app's launcher intent, for the surfaces that must hand off to it. */
