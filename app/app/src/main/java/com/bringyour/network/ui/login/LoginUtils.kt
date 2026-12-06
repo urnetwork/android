@@ -290,12 +290,27 @@ interface SsoOAuthStore {
     fun clear()
 }
 
+/** What a return's state finds among a provider's attempts ([SsoOAuthAttempts.take]). */
+sealed class SsoOAuthTake {
+    // the attempt the state names, started for the flow: consumed
+    data class Taken(val pending: PendingSsoOAuth) : SsoOAuthTake()
+    // the attempt the state names, which waited too long: consumed, and the
+    // return refused
+    object Expired : SsoOAuthTake()
+    // not this flow's attempt: another state (a stray or replayed return), no
+    // state, none waiting, or another flow's attempt. Nothing is consumed, and
+    // the flow shows nothing (the sdk's not_this_attempt)
+    object NotThisAttempt : SsoOAuthTake()
+}
+
 /**
  * One attempt at a time per provider. [take] hands the attempt only to the
  * flow it was started for, and leaves another flow's attempt in place: a login
  * never consumes (or signs in with) the return of an add attempt, and the add
- * sheet never consumes a login's. Times come from `nowMillis` so tests inject
- * the clock.
+ * sheet never consumes a login's. A return for another state leaves the
+ * attempt in place too: a stray or replayed return never ends the attempt in
+ * flight, whose own return still finishes it. Times come from `nowMillis` so
+ * tests inject the clock.
  */
 class SsoOAuthAttempts(
     private val store: SsoOAuthStore,
@@ -316,21 +331,20 @@ class SsoOAuthAttempts(
     }
 
     /**
-     * The pending attempt for `state` started for `purpose`, consumed; null
-     * when it does not match or is stale. An attempt for another purpose is
-     * not consumed.
+     * The pending attempt for `state` started for `purpose`, consumed, or
+     * consumed as expired when it waited too long. Anything else is not this
+     * flow's attempt, and nothing is consumed: a return for another state
+     * once cleared the attempt in flight, so its own return no longer matched.
      */
-    fun take(state: String?, purpose: String): PendingSsoOAuth? {
-        if (state.isNullOrEmpty()) return null
-        val pending = store.load() ?: return null
-        if (pending.state.isEmpty() || pending.state != state) {
-            store.clear()
-            return null
+    fun take(state: String?, purpose: String): SsoOAuthTake {
+        if (state.isNullOrEmpty()) return SsoOAuthTake.NotThisAttempt
+        val pending = store.load() ?: return SsoOAuthTake.NotThisAttempt
+        if (pending.state.isEmpty() || pending.state != state || pending.purpose != purpose) {
+            return SsoOAuthTake.NotThisAttempt
         }
-        if (pending.purpose != purpose) return null
         store.clear()
-        if (nowMillis() - pending.createdMillis > SSO_OAUTH_MAX_AGE_MILLIS) return null
-        return pending
+        if (nowMillis() - pending.createdMillis > SSO_OAUTH_MAX_AGE_MILLIS) return SsoOAuthTake.Expired
+        return SsoOAuthTake.Taken(pending)
     }
 
     /**
@@ -392,8 +406,8 @@ object AppleOAuthSession {
     fun begin(context: Context, purpose: String = SSO_OAUTH_PURPOSE_LOGIN): PendingSsoOAuth =
         attempts(context).begin(purpose)
 
-    /** The login's attempt for `state`, consumed; see [SsoOAuthAttempts.take]. */
-    fun take(context: Context, state: String?, purpose: String = SSO_OAUTH_PURPOSE_LOGIN): PendingSsoOAuth? =
+    /** The login's attempt for `state`; see [SsoOAuthAttempts.take]. */
+    fun take(context: Context, state: String?, purpose: String = SSO_OAUTH_PURPOSE_LOGIN): SsoOAuthTake =
         attempts(context).take(state, purpose)
 }
 
@@ -418,8 +432,9 @@ enum class SsoOAuthReturnRoute {
 
 /**
  * The route of a return, by the purpose of the attempt its state names.
- * Anything that is not a pending add attempt goes to the login, which refuses
- * a stale or forged state as before.
+ * Anything that is not a pending add attempt goes to the login, which ignores
+ * a return for another state (a stray or forged one) and refuses its own
+ * attempt's when it waited too long.
  */
 fun ssoOAuthReturnRoute(attempts: SsoOAuthAttempts, state: String?): SsoOAuthReturnRoute =
     if (attempts.purposeOf(state) == SSO_OAUTH_PURPOSE_ADD) {
@@ -461,9 +476,11 @@ fun ssoOAuthReturn(uri: Uri): SsoOAuthReturn = SsoOAuthReturn(
 sealed class SsoLoginOutcome {
     // the identity token of this login's attempt, for /auth/login
     data class SignIn(val authJwt: String, val authJwtType: String) : SsoLoginOutcome()
-    // the provider or callback reported an error, or the token is not this attempt's
+    // the provider or callback reported an error, the token is not this
+    // attempt's, or the attempt waited too long
     data class Failed(val error: String?) : SsoLoginOutcome()
-    // no login attempt is waiting for this state (stale, forged, or another flow's)
+    // not this login's attempt (another state, none waiting, or another
+    // flow's): ignored, and the attempt in flight keeps waiting
     object NoAttempt : SsoLoginOutcome()
 }
 
@@ -471,7 +488,8 @@ sealed class SsoLoginOutcome {
  * Checks a return against the pending login attempt: the state must name it
  * (consumed here) and the token must carry its nonce. `nonceOf` reads the
  * token's nonce claim (the server verifies the signature). An add attempt's
- * return is never a sign-in.
+ * return is never a sign-in, and a return for another state leaves the
+ * attempt in flight waiting ([SsoOAuthAttempts.take]).
  */
 fun ssoLoginOutcome(
     provider: SsoProvider,
@@ -479,7 +497,11 @@ fun ssoLoginOutcome(
     ssoReturn: SsoOAuthReturn,
     nonceOf: (String) -> String?,
 ): SsoLoginOutcome {
-    val pending = attempts.take(ssoReturn.state, SSO_OAUTH_PURPOSE_LOGIN) ?: return SsoLoginOutcome.NoAttempt
+    val pending = when (val taken = attempts.take(ssoReturn.state, SSO_OAUTH_PURPOSE_LOGIN)) {
+        is SsoOAuthTake.Taken -> taken.pending
+        SsoOAuthTake.Expired -> return SsoLoginOutcome.Failed(null)
+        SsoOAuthTake.NotThisAttempt -> return SsoLoginOutcome.NoAttempt
+    }
     val idToken = ssoReturn.idToken
     if (ssoReturn.error != null || idToken.isNullOrEmpty()) {
         return SsoLoginOutcome.Failed(ssoReturn.error)

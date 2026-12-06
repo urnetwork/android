@@ -34,6 +34,7 @@ import com.bringyour.network.ui.login.LoginViewModel
 import com.bringyour.network.ui.login.launchBittensorSignMessage
 import com.bringyour.network.ui.login.AUTH_JWT_TYPE_APPLE
 import com.bringyour.network.ui.login.AppleOAuthSession
+import com.bringyour.network.ui.login.SsoOAuthTake
 import com.bringyour.network.ui.login.SsoOAuthReturnRoute
 import com.bringyour.network.ui.login.ssoOAuthReturnRoute
 import com.bringyour.network.ui.login.BrowserSignInOutcome
@@ -487,12 +488,20 @@ class LoginActivity : AppCompatActivity() {
         val provider = AUTH_JWT_TYPE_APPLE
 
         // the attempt this round trip belongs to: a fresh state per launch, consumed
-        // here, so a stale or forged return cannot sign anyone in
-        val pending = AppleOAuthSession.take(this, state)
-        if (pending == null) {
-            Log.i(TAG, "appleOAuthLogin: no pending attempt for this state")
-            loginViewModel.setLoginError(getString(R.string.login_error))
-            return
+        // here, so a stale or forged return cannot sign anyone in. A return for
+        // another state (a stray or replayed one) is not this attempt's: it is
+        // ignored, and the attempt in flight keeps waiting for its own
+        val pending = when (val taken = AppleOAuthSession.take(this, state)) {
+            is SsoOAuthTake.Taken -> taken.pending
+            SsoOAuthTake.Expired -> {
+                Log.i(TAG, "appleOAuthLogin: the attempt expired")
+                loginViewModel.setLoginError(getString(R.string.login_error))
+                return
+            }
+            SsoOAuthTake.NotThisAttempt -> {
+                Log.i(TAG, "appleOAuthLogin: not this attempt's return; ignored")
+                return
+            }
         }
         if (error != null || authJwt.isNullOrEmpty()) {
             Log.i(TAG, "appleOAuthLogin: error: $error")
