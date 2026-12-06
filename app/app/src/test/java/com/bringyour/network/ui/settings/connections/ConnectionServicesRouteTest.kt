@@ -5,9 +5,11 @@ import com.bringyour.network.ui.Route
 import com.bringyour.network.ui.shell.tabForDestination
 import java.io.File
 import kotlin.coroutines.Continuation
+import kotlin.coroutines.CoroutineContext
 import kotlin.coroutines.resume
 import kotlin.coroutines.resumeWithException
 import kotlin.coroutines.suspendCoroutine
+import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.map
@@ -18,6 +20,7 @@ import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertSame
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
@@ -61,7 +64,9 @@ class ConnectionServicesRouteTest {
         val adapter = connectionSource("ConnectionServicesViewModel.kt")
         assertTrue(adapter.contains("worker = Dispatchers.IO"))
         assertTrue(adapter.contains("access.teamSignIn(sidecar)"))
+        assertTrue(adapter.contains("val api = signIn.api()"))
         assertTrue(adapter.contains("access.memberEnrollment(sidecar)"))
+        assertTrue(adapter.contains("hasAccountSignInNotice = api::hasAccountSignInNotice"))
         assertTrue(adapter.contains("enrollment::verifiedForRead"))
         assertEquals(1, Regex("""sidecar\.connections\(\)\.services\(\)""").findAll(adapter).count())
         for (operation in listOf(".list(", ".disclosures(", ".openDisclosure", ".ackDisclosure", ".connect(")) {
@@ -135,6 +140,55 @@ class ConnectionServicesRouteTest {
         runCurrent()
         assertEquals(noAdmission, fixture.state)
         assertEquals(3, fixture.verifications)
+        fixture.route.screen.retry()
+        runCurrent()
+        assertEquals(1, fixture.reads)
+    }
+
+    @Test
+    fun theNativeNoticeRetiresAnAlreadyVerifiedReplyBeforeAnyAppNotification() = runTest {
+        val worker = QueuedWorker()
+        val fixture = Fixture(this, worker = worker)
+        val handle = fixture.sidecars.value
+        fixture.route.showChooser()
+        runCurrent()
+        worker.runQueued()
+        runCurrent()
+        worker.runQueued()
+        assertEquals(1, fixture.reads)
+        assertEquals(2, fixture.verifications)
+
+        fixture.complete("[]")
+        worker.runQueued()
+        assertEquals(3, fixture.verifications)
+        assertEquals(0, fixture.noticeChecks)
+        assertEquals(ConnectionServicesState.Loading, fixture.state)
+
+        fixture.accountSignInNotice = true
+        assertSame(handle, fixture.sidecars.value)
+        assertTrue(fixture.signedIn)
+        assertEquals(0, fixture.signInGeneration.value)
+        assertEquals(0, fixture.enrollmentGeneration.value)
+        runCurrent()
+        assertEquals(noAdmission, fixture.state)
+        assertEquals(1, fixture.noticeChecks)
+        assertEquals(3, fixture.verifications)
+        fixture.route.screen.retry()
+        runCurrent()
+        worker.runQueued()
+        assertEquals(1, fixture.reads)
+    }
+
+    @Test
+    fun anUnreadableNativeNoticePreventsPublicationAndRetry() = runTest {
+        val fixture = Fixture(this)
+        fixture.route.showChooser()
+        runCurrent()
+        fixture.noticeReadFails = true
+        fixture.complete("[]")
+        runCurrent()
+        assertEquals(noAdmission, fixture.state)
+        assertEquals(1, fixture.noticeChecks)
         fixture.route.screen.retry()
         runCurrent()
         assertEquals(1, fixture.reads)
@@ -221,26 +275,32 @@ class ConnectionServicesRouteTest {
         test: TestScope,
         initialHost: SidecarHostState = SidecarHostState.Online,
         initialEnrollment: Boolean = true,
+        worker: CoroutineDispatcher = StandardTestDispatcher(test.testScheduler),
     ) {
         val gateOpen = MutableStateFlow(true)
+        val sidecars = MutableStateFlow<Any?>(Any())
         val signInGeneration = MutableStateFlow(0)
         val enrollmentGeneration = MutableStateFlow(0)
         val requests = ArrayDeque<Continuation<String>>()
         var enrolled = initialEnrollment
         var signedIn = true
         var credentialCurrent = true
+        var accountSignInNotice = false
+        var noticeReadFails = false
         var probes = 0
             private set
         var verifications = 0
+            private set
+        var noticeChecks = 0
             private set
         var reads = 0
             private set
 
         val route = ConnectionServicesRouteModel(
             scope = test.backgroundScope,
-            worker = StandardTestDispatcher(test.testScheduler),
+            worker = worker,
             host = MutableStateFlow(initialHost),
-            sidecars = MutableStateFlow<Any?>(Any()),
+            sidecars = sidecars,
             gateOpen = gateOpen,
             signInChanges = signInGeneration.map { Unit },
             enrollmentChanges = enrollmentGeneration.map { Unit },
@@ -256,9 +316,14 @@ class ConnectionServicesRouteTest {
             val generation = enrollmentGeneration.value
             return ConnectionServicesAdmission.Admitted(
                 signInCurrent = { signedIn && signInGeneration.value == signIn },
+                hasAccountSignInNotice = {
+                    noticeChecks += 1
+                    check(!noticeReadFails)
+                    accountSignInNotice
+                },
                 verifiedForRead = {
                     verifications += 1
-                    credentialCurrent && enrolled && enrollmentGeneration.value == generation
+                    credentialCurrent && !accountSignInNotice && enrolled && enrollmentGeneration.value == generation
                 },
                 readCatalogue = {
                     reads += 1
@@ -268,6 +333,18 @@ class ConnectionServicesRouteTest {
         }
 
         fun complete(json: String) = requests.removeFirst().resume(json)
+    }
+
+    private class QueuedWorker : CoroutineDispatcher() {
+        private val tasks = ArrayDeque<Runnable>()
+
+        override fun dispatch(context: CoroutineContext, block: Runnable) {
+            tasks.addLast(block)
+        }
+
+        fun runQueued() {
+            while (tasks.isNotEmpty()) tasks.removeFirst().run()
+        }
     }
 
     private fun source(path: String): String =

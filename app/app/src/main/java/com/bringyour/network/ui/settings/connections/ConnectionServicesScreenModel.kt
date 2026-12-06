@@ -16,10 +16,12 @@ import kotlinx.coroutines.launch
 
 /**
  * One source per local Sidecar, app sign-in and enrolled-member lifetime. The current check
- * observes that lifetime without blocking. The adapter checks it at the worker's SDK call.
+ * observes that lifetime without blocking. The adapter checks the SDK on the worker and may
+ * synchronously fence publication using the SDK's in-memory account sign-in notice.
  */
 internal class ConnectionServicesSource(
     val isCurrent: () -> Boolean,
+    val canPublish: () -> Boolean = { true },
     val read: suspend () -> ConnectionServicesRead,
 )
 
@@ -94,8 +96,10 @@ internal class ConnectionServicesScreenModel(private val scope: CoroutineScope) 
                 idleState()
             }
             if (pending !== request) return@launch
+            val canPublish = isActive && currentSource.isCurrent() && currentSource.canPublish()
+            if (pending !== request) return@launch
             pending = null
-            state = if (isActive && currentSource.isCurrent()) result else idleState()
+            state = if (canPublish && isActive && currentSource.isCurrent()) result else idleState()
         }
         pending = read
         if (!read.start()) {

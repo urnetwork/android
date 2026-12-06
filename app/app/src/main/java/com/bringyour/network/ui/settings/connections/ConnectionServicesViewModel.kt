@@ -26,10 +26,12 @@ class ConnectionServicesViewModel @Inject constructor(
         captureAdmission = capture@{ sidecar ->
             val signIn = access.teamSignIn(sidecar)?.takeIf { it.current }
                 ?: return@capture ConnectionServicesAdmission.SignedOut
+            val api = signIn.api() ?: return@capture ConnectionServicesAdmission.SignedOut
             val enrollment = access.memberEnrollment(sidecar)
                 ?: return@capture ConnectionServicesAdmission.MissingEnrollment
             ConnectionServicesAdmission.Admitted(
                 signInCurrent = { signIn.current },
+                hasAccountSignInNotice = api::hasAccountSignInNotice,
                 verifiedForRead = enrollment::verifiedForRead,
                 readCatalogue = { sidecar.connections().services() },
             )

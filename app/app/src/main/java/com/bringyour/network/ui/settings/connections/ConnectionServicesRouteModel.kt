@@ -21,15 +21,16 @@ internal sealed interface ConnectionServicesAdmission {
     data object SignedOut : ConnectionServicesAdmission
     data object MissingEnrollment : ConnectionServicesAdmission
 
-    /** The sign-in check is safe on Main. Enrollment verification and reading use the worker. */
+    /** Main checks the app scope and in-memory notice. Enrollment verification and reading use the worker. */
     class Admitted(
         val signInCurrent: () -> Boolean,
+        val hasAccountSignInNotice: () -> Boolean,
         val verifiedForRead: () -> Boolean,
         val readCatalogue: suspend () -> String,
     ) : ConnectionServicesAdmission
 }
 
-/** Binds the chooser to a live app sign-in and member enrollment without using JNI on Main. */
+/** Binds the chooser to a live app sign-in and member enrollment. */
 internal class ConnectionServicesRouteModel<Handle : Any>(
     scope: CoroutineScope,
     private val worker: CoroutineDispatcher,
@@ -108,7 +109,13 @@ internal class ConnectionServicesRouteModel<Handle : Any>(
     private fun source(scope: Scope<Handle>, admission: ConnectionServicesAdmission.Admitted): ConnectionServicesSource {
         val retired = AtomicBoolean(false)
         val isCurrent = { !retired.get() && current(scope) && admission.signInCurrent() }
-        return ConnectionServicesSource(isCurrent = isCurrent) {
+        val canPublish = {
+            // The SDK can set the notice before the app's sign-in listener runs on Main.
+            val admitted = runCatching { !admission.hasAccountSignInNotice() }.getOrDefault(false)
+            if (!admitted) retired.set(true)
+            admitted
+        }
+        return ConnectionServicesSource(isCurrent = isCurrent, canPublish = canPublish) {
             withContext(worker) {
                 fun checkAdmission() {
                     ensureActive()
