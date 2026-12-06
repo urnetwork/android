@@ -51,13 +51,20 @@ import com.bringyour.network.ui.components.tabletReadableColumn
 import com.bringyour.network.ui.theme.Black
 import com.bringyour.network.ui.theme.TopBarTitleTextStyle
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 internal fun ConnectedServicesScreen(
     onBack: () -> Unit,
     viewModel: ConnectionServicesViewModel = hiltViewModel(),
 ) {
-    val route = viewModel.route
+    ConnectedServicesScreen(onBack = onBack, route = viewModel.route)
+}
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+internal fun ConnectedServicesScreen(
+    onBack: () -> Unit,
+    route: ConnectionServicesRouteModel<*>,
+) {
     var chooserOpen by rememberSaveable { mutableStateOf(false) }
     val catalogueScroll = rememberLazyListState()
     val overviewScroll = rememberScrollState()

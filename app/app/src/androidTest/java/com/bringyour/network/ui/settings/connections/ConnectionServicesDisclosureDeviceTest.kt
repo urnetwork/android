@@ -1,28 +1,13 @@
 package com.bringyour.network.ui.settings.connections
 
+import android.content.res.Configuration
 import android.view.KeyEvent
-import androidx.activity.compose.BackHandler
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.lazy.rememberLazyListState
-import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
-import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.collectAsState
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
-import androidx.compose.runtime.setValue
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.geometry.Rect
-import androidx.compose.ui.layout.boundsInWindow
-import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalLayoutDirection
-import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.ProgressBarRangeInfo
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.SemanticsActions
@@ -35,11 +20,14 @@ import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsFocused
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.assertWidthIsAtLeast
+import androidx.compose.ui.test.getUnclippedBoundsInRoot
 import androidx.compose.ui.test.hasAnyAncestor
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.v2.createComposeRule
+import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.text.style.ResolvedTextDirection
@@ -53,6 +41,7 @@ import com.bringyour.network.sidecar.SidecarHostState
 import com.bringyour.network.ui.components.LocalWindowLayout
 import com.bringyour.network.ui.components.rememberWindowLayout
 import com.bringyour.network.ui.theme.URNetworkTheme
+import java.util.Locale
 import java.util.concurrent.LinkedBlockingQueue
 import java.util.concurrent.atomic.AtomicInteger
 import kotlinx.coroutines.CompletableDeferred
@@ -73,7 +62,8 @@ class ConnectionServicesDisclosureDeviceTest {
     private val readCount = AtomicInteger()
     private val sheetPane = SemanticsMatcher.expectValue(SemanticsProperties.PaneTitle, zetaName)
     private val heading = SemanticsMatcher.keyIsDefined(SemanticsProperties.Heading)
-    private val focusedSummary = hasText(zetaSummary) and SemanticsMatcher.expectValue(SemanticsProperties.Focused, true)
+    private val focused = SemanticsMatcher.expectValue(SemanticsProperties.Focused, true)
+    private val focusedSummary = hasText(zetaSummary) and focused
 
     @Test
     fun keyboardOpensTheDisclosureAndCloseAndBackReturnFocusToItsSummary() {
@@ -106,6 +96,10 @@ class ConnectionServicesDisclosureDeviceTest {
         awaitNode(focusedSummary)
         compose.onNode(sheetPane).assertDoesNotExist()
         assertEquals(summaryNodeId, summary.assertIsFocused().fetchSemanticsNode().id)
+
+        assertTrue(keyboard.pressBack())
+        awaitNode(connectAction() and focused)
+        compose.onNode(connectAction()).assertIsFocused()
         assertEquals(3, readCount.get())
     }
 
@@ -153,14 +147,18 @@ class ConnectionServicesDisclosureDeviceTest {
         for (label in listOf(zetaName, exposedHeading, privateHeading)) {
             sheetText(label).assert(heading and !hasClickAction())
         }
-        val texts = listOf(
+        val orderedText = listOf(
             zetaName, zetaSummary, exposedHeading, firstExposed, secondExposed,
-            privateHeading, firstPrivate, secondPrivate, appString(R.string.close),
+            privateHeading, firstPrivate, secondPrivate,
         )
-        val tops = texts.map { label -> sheetText(label).assertIsDisplayed().fetchSemanticsNode().boundsInRoot.top }
+        val tops = orderedText.map { label -> sheetText(label).getUnclippedBoundsInRoot().top }
         assertTrue(tops.zipWithNext().all { (first, second) -> first < second })
+        for (label in orderedText) {
+            sheetText(label).performScrollTo().assertIsDisplayed()
+        }
+        sheetText(appString(R.string.close)).assertIsDisplayed()
 
-        val summary = sheetText(zetaSummary)
+        val summary = sheetText(zetaSummary).performScrollTo()
         val words = summary.fetchSemanticsNode().config[SemanticsProperties.Text].single()
         assertEquals("en", words.spanStyles.single().item.localeList?.single()?.toLanguageTag())
         val layouts = mutableListOf<TextLayoutResult>()
@@ -170,24 +168,36 @@ class ConnectionServicesDisclosureDeviceTest {
 
     private fun sheetText(label: String) = compose.onNode(hasAnyAncestor(sheetPane) and hasText(label))
 
+    private fun connectAction() = hasText(appString(R.string.connect)) and hasClickAction()
+
     private fun showChooserAndFocusFirstSummary(): UiDevice {
         compose.setContent {
             val window = rememberWindowLayout()
+            val configuration = LocalConfiguration.current
+            // The chooser gets an Arabic configuration within this composition.
+            val arabicConfiguration = remember(configuration) {
+                Configuration(configuration).apply { setLocale(Locale.forLanguageTag(requestedTag)) }
+            }
             CompositionLocalProvider(
                 LocalWindowLayout provides window,
+                LocalConfiguration provides arabicConfiguration,
                 LocalLayoutDirection provides LayoutDirection.Rtl,
             ) {
-                URNetworkTheme { ChooserFixture() }
+                URNetworkTheme { ConnectedServicesFixture() }
             }
         }
-        reply(awaitRead())
-        awaitNode(hasText(zetaSummary))
 
         val keyboard = UiDevice.getInstance(InstrumentationRegistry.getInstrumentation())
         assertTrue(keyboard.pressKeyCode(KeyEvent.KEYCODE_TAB))
-        val back = compose.onNodeWithText(appString(R.string.back))
-        back.performSemanticsAction(SemanticsActions.RequestFocus)
-        back.assertIsFocused()
+        val connect = compose.onNode(connectAction())
+        connect.performSemanticsAction(SemanticsActions.RequestFocus)
+        connect.assertIsFocused()
+        assertEquals(0, readCount.get())
+        assertTrue(keyboard.pressKeyCode(KeyEvent.KEYCODE_ENTER))
+        reply(awaitRead())
+        awaitNode(hasText(zetaSummary))
+
+        compose.onNodeWithContentDescription(appString(R.string.back)).assertIsFocused()
         assertTrue(keyboard.pressKeyCode(KeyEvent.KEYCODE_TAB))
         compose.onNodeWithText(zetaSummary).assertIsFocused()
         return keyboard
@@ -212,9 +222,9 @@ class ConnectionServicesDisclosureDeviceTest {
 
     private fun appString(id: Int): String = InstrumentationRegistry.getInstrumentation().targetContext.getString(id)
 
-    /** The fixture supplies catalogue replies while the production route, content and sheet handle them. */
+    /** Supplies catalogue replies to the production screen. */
     @Composable
-    private fun ChooserFixture() {
+    private fun ConnectedServicesFixture() {
         val scope = rememberCoroutineScope()
         val route = remember {
             ConnectionServicesRouteModel(
@@ -240,33 +250,7 @@ class ConnectionServicesDisclosureDeviceTest {
                 },
             )
         }
-        LaunchedEffect(route) { route.showChooser(requestedTag) }
-        val request = route.chooserRequests.collectAsState().value
-        var paneBounds by remember { mutableStateOf(Rect.Zero) }
-        var returnFocusTo by remember { mutableStateOf<String?>(null) }
-        val dismiss: () -> Unit = {
-            route.screen.dismissDisclosure()?.let { returnFocusTo = it }
-        }
-        BackHandler(onBack = dismiss)
-
-        Column(Modifier.fillMaxSize().onGloballyPositioned { paneBounds = it.boundsInWindow() }) {
-            TextButton(onClick = dismiss) { Text(stringResource(R.string.back)) }
-            Box(Modifier.weight(1f)) {
-                ConnectionServicesContent(
-                    state = route.chooserState(request, requestedTag),
-                    paneTitle = stringResource(R.string.connect),
-                    catalogueScroll = rememberLazyListState(),
-                    onRetry = route.retryAction(request) { requestedTag },
-                    onOpenDisclosure = route.screen::openDisclosure,
-                    revalidatingServiceId = route.screen.revalidatingServiceId,
-                    returnFocusTo = returnFocusTo,
-                    onSummaryFocusReturned = { returnFocusTo = null },
-                )
-            }
-        }
-        route.screen.preview?.let { row ->
-            ConnectionServiceDisclosureSheet(row = row, paneBounds = paneBounds, onDismiss = dismiss)
-        }
+        ConnectedServicesScreen(onBack = { error("Connected services overview should remain open") }, route = route)
     }
 
     private companion object {
