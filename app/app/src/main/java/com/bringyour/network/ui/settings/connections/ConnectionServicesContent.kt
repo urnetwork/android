@@ -1,11 +1,14 @@
 package com.bringyour.network.ui.settings.connections
 
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.sizeIn
 import androidx.compose.foundation.lazy.LazyColumn
@@ -17,11 +20,19 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.key
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.withFrameNanos
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.ProgressBarRangeInfo
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
@@ -44,6 +55,9 @@ internal fun ConnectionServicesContent(
     paneTitle: String,
     catalogueScroll: LazyListState,
     onRetry: () -> Unit,
+    onOpenDisclosure: (ConnectionServiceRow) -> Unit,
+    returnFocusTo: String?,
+    onSummaryFocusReturned: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val statusScroll = rememberLazyListState()
@@ -77,11 +91,31 @@ internal fun ConnectionServicesContent(
                             Text(feature.words, style = MaterialTheme.typography.bodyMedium)
                         }
                     }
-                    Text(
-                        row.disclosureSummary,
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
+                    val focus = remember { FocusRequester() }
+                    val shape = MaterialTheme.shapes.small
+                    Box(
+                        modifier = Modifier.summaryTarget()
+                            .focusRequester(focus)
+                            .focusRing(shape)
+                            .clip(shape)
+                            .clickable(role = Role.Button, onClick = { onOpenDisclosure(row) })
+                            .summaryPadding(),
+                        contentAlignment = Alignment.CenterStart,
+                    ) {
+                        SignedDisclosureText(
+                            text = row.disclosure.summary,
+                            locale = row.disclosure.locale,
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    }
+                    if (row.id == returnFocusTo) {
+                        LaunchedEffect(focus) {
+                            withFrameNanos { }
+                            focus.requestFocus()
+                            onSummaryFocusReturned()
+                        }
+                    }
                 }
             }
             is ConnectionServicesState.Unavailable -> item {
@@ -105,9 +139,18 @@ private fun ConnectionServiceSkeleton(paneTitle: String) {
         SkeletonText(paneTitle, MaterialTheme.typography.titleMedium)
         SkeletonText(paneTitle, MaterialTheme.typography.bodyMedium)
         SkeletonText(paneTitle, MaterialTheme.typography.bodyMedium)
-        SkeletonText(paneTitle, MaterialTheme.typography.bodySmall)
+        Box(
+            modifier = Modifier.summaryTarget().summaryPadding(),
+            contentAlignment = Alignment.CenterStart,
+        ) {
+            SkeletonText(paneTitle, MaterialTheme.typography.bodySmall)
+        }
     }
 }
+
+private fun Modifier.summaryTarget(): Modifier = fillMaxWidth().heightIn(min = 48.dp)
+
+private fun Modifier.summaryPadding(): Modifier = padding(horizontal = 4.dp, vertical = 8.dp)
 
 @Composable
 private fun ConnectionServiceCard(

@@ -28,10 +28,15 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.input.InputMode
+import androidx.compose.ui.layout.boundsInWindow
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalInputModeManager
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
@@ -57,29 +62,46 @@ internal fun ConnectedServicesScreen(
     val connectFocus = remember { FocusRequester() }
     val backFocus = remember { FocusRequester() }
     val inputMode = LocalInputModeManager.current
+    val requestedTag = LocalConfiguration.current.locales[0].toLanguageTag()
+    var paneBounds by remember { mutableStateOf(Rect.Zero) }
     var returnConnectFocus by remember { mutableStateOf(false) }
+    var returnDisclosureFocus by remember { mutableStateOf<String?>(null) }
     val closeChooser = {
         route.hideChooser()
         chooserOpen = false
+        returnDisclosureFocus = null
         returnConnectFocus = true
     }
+    val dismissOrClose: () -> Unit = {
+        val serviceId = route.screen.dismissDisclosure()
+        if (serviceId == null) closeChooser() else returnDisclosureFocus = serviceId
+    }
 
-    BackHandler(enabled = chooserOpen, onBack = closeChooser)
+    BackHandler(enabled = chooserOpen, onBack = dismissOrClose)
     if (chooserOpen) {
-        LifecycleResumeEffect(route) {
-            route.showChooser()
+        LifecycleResumeEffect(route, requestedTag) {
+            route.showChooser(requestedTag)
             onPauseOrDispose { route.hideChooser() }
         }
     }
+    val currentLanguage = route.isChooserLanguageCurrent(requestedTag)
+    val state = route.screen.state
+    // A new resource configuration can compose before its resume effect has retired the old read.
+    val visibleState = if (!currentLanguage && state is ConnectionServicesState.Loaded) {
+        ConnectionServicesState.Hidden
+    } else {
+        state
+    }
     val title = stringResource(if (chooserOpen) R.string.connect else R.string.settings_connected_services)
     Scaffold(
+        modifier = Modifier.onGloballyPositioned { paneBounds = it.boundsInWindow() },
         containerColor = Black,
         topBar = {
             CenterAlignedTopAppBar(
                 title = { Text(title, style = TopBarTitleTextStyle) },
                 navigationIcon = {
                     IconButton(
-                        onClick = if (chooserOpen) closeChooser else onBack,
+                        onClick = if (chooserOpen) dismissOrClose else onBack,
                         modifier = Modifier.focusRequester(backFocus).focusRing(shape = CircleShape),
                     ) {
                         Icon(Icons.AutoMirrored.Filled.KeyboardArrowLeft, stringResource(R.string.back))
@@ -96,12 +118,30 @@ internal fun ConnectedServicesScreen(
     ) { padding ->
         if (chooserOpen) {
             ConnectionServicesContent(
-                state = route.screen.state,
+                state = visibleState,
                 paneTitle = title,
                 catalogueScroll = catalogueScroll,
                 onRetry = route.screen::retry,
+                onOpenDisclosure = { row ->
+                    if (route.isChooserLanguageCurrent(requestedTag)) route.screen.openDisclosure(row)
+                },
+                returnFocusTo = returnDisclosureFocus,
+                onSummaryFocusReturned = { returnDisclosureFocus = null },
                 modifier = Modifier.padding(padding),
             )
+            val focusId = returnDisclosureFocus
+            LaunchedEffect(focusId, visibleState) {
+                if (focusId == null) return@LaunchedEffect
+                val rowIndex = (visibleState as? ConnectionServicesState.Loaded)
+                    ?.rows?.indexOfFirst { it.id == focusId } ?: -1
+                if (rowIndex < 0) {
+                    withFrameNanos { }
+                    backFocus.requestFocus()
+                    returnDisclosureFocus = null
+                } else if (catalogueScroll.layoutInfo.visibleItemsInfo.none { it.key == focusId }) {
+                    catalogueScroll.scrollToItem(rowIndex)
+                }
+            }
         } else {
             Column(
                 modifier = Modifier.padding(padding)
@@ -128,5 +168,13 @@ internal fun ConnectedServicesScreen(
                 }
             }
         }
+    }
+    val preview = route.screen.preview
+    if (chooserOpen && currentLanguage && preview != null) {
+        ConnectionServiceDisclosureSheet(
+            row = preview,
+            paneBounds = paneBounds,
+            onDismiss = { route.screen.dismissDisclosure()?.let { returnDisclosureFocus = it } },
+        )
     }
 }

@@ -22,14 +22,25 @@ import kotlinx.coroutines.launch
 internal class ConnectionServicesSource(
     val isCurrent: () -> Boolean,
     val canPublish: () -> Boolean = { true },
-    val read: suspend () -> ConnectionServicesRead,
+    val read: suspend () -> ConnectionServicesState,
 )
 
 /** The route calls show on resume and hide on pause or disposal. The model's scope runs on Main. */
 @MainThread
 internal class ConnectionServicesScreenModel(private val scope: CoroutineScope) {
-    var state by mutableStateOf<ConnectionServicesState>(ConnectionServicesState.Hidden)
-        private set
+    private var publishedState by mutableStateOf<ConnectionServicesState>(ConnectionServicesState.Hidden)
+    private var disclosureSelection by mutableStateOf<DisclosureSelection?>(null)
+
+    val state: ConnectionServicesState
+        get() {
+            val published = publishedState
+            return if (source?.isCurrent() == false) idleState() else published
+        }
+
+    val preview: ConnectionServiceRow?
+        get() = (disclosureSelection as? DisclosureSelection.Preview)?.row?.takeIf {
+            source?.isCurrent() == true
+        }
 
     private var host: SidecarHostState = SidecarHostState.Off
     private var source: ConnectionServicesSource? = null
@@ -41,7 +52,7 @@ internal class ConnectionServicesScreenModel(private val scope: CoroutineScope) 
         if (this.host == host && this.source === admitted) return
         this.host = host
         this.source = admitted
-        cancelRead()
+        retireRead()
         readCurrent()
     }
 
@@ -53,40 +64,63 @@ internal class ConnectionServicesScreenModel(private val scope: CoroutineScope) 
 
     fun hide() {
         visible = false
-        cancelRead()
-        state = ConnectionServicesState.Hidden
+        retireRead()
+        publishedState = ConnectionServicesState.Hidden
     }
 
     fun retry() {
         if (state is ConnectionServicesState.Unavailable) readCurrent()
     }
 
-    private fun cancelRead() {
+    fun openDisclosure(row: ConnectionServiceRow) {
+        val catalogue = state as? ConnectionServicesState.Loaded ?: return
+        if (disclosureSelection != null || row !in catalogue.rows) return
+        readCurrent(DisclosureSelection.Revalidating(row, catalogue))
+    }
+
+    /** Dismisses a preview or its in-flight selection and returns the row to focus. */
+    fun dismissDisclosure(): String? {
+        val selection = disclosureSelection ?: return null
+        val currentSource = source
+        retireRead()
+        if (selection is DisclosureSelection.Revalidating) {
+            publishedState =
+                if (currentSource != null && currentSource.isCurrent() &&
+                    currentSource.canPublish() && currentSource.isCurrent()
+                ) {
+                    selection.catalogue
+                } else {
+                    idleState()
+                }
+        }
+        return selection.row.id
+    }
+
+    private fun retireRead() {
         val retired = pending
         pending = null
+        disclosureSelection = null
         retired?.cancel()
     }
 
-    private fun readCurrent() {
+    private fun readCurrent(selection: DisclosureSelection.Revalidating? = null) {
         val currentSource = source
         if (!visible || currentSource == null || !currentSource.isCurrent()) {
-            state = idleState()
+            publishedState = idleState()
             return
         }
 
-        state = ConnectionServicesState.Loading
+        disclosureSelection = selection
+        publishedState = ConnectionServicesState.Loading
         val read = scope.launch(start = CoroutineStart.LAZY) {
             val request = coroutineContext.job
             if (pending !== request) return@launch
             val result = if (currentSource.isCurrent()) {
                 try {
-                    val reply = currentSource.read()
-                    if (pending !== request) return@launch
-                    decodeConnectionServices(reply)
+                    currentSource.read()
                 } catch (cancelled: CancellationException) {
                     if (pending === request) {
-                        pending = null
-                        state = idleState()
+                        clearResult()
                     }
                     throw cancelled
                 } catch (_: Exception) {
@@ -95,17 +129,32 @@ internal class ConnectionServicesScreenModel(private val scope: CoroutineScope) 
             } else {
                 idleState()
             }
+            val freshRow = if (selection != null && result is ConnectionServicesState.Loaded) {
+                result.rows.firstOrNull { it == selection.row }
+            } else {
+                null
+            }
             if (pending !== request) return@launch
             val canPublish = isActive && currentSource.isCurrent() && currentSource.canPublish()
             if (pending !== request) return@launch
+            if (!canPublish || !isActive || !currentSource.isCurrent()) {
+                clearResult()
+                return@launch
+            }
             pending = null
-            state = if (canPublish && isActive && currentSource.isCurrent()) result else idleState()
+            disclosureSelection = freshRow?.let { DisclosureSelection.Preview(it) }
+            publishedState = result
         }
         pending = read
         if (!read.start()) {
-            pending = null
-            state = idleState()
+            clearResult()
         }
+    }
+
+    private fun clearResult() {
+        pending = null
+        disclosureSelection = null
+        publishedState = idleState()
     }
 
     private fun idleState(): ConnectionServicesState = when {
@@ -114,5 +163,16 @@ internal class ConnectionServicesScreenModel(private val scope: CoroutineScope) 
             SidecarHostState.Unavailable(SidecarHostState.UNAVAILABLE_UNKNOWN_STATE),
         )
         else -> ConnectionServicesState.Host(host)
+    }
+
+    private sealed interface DisclosureSelection {
+        val row: ConnectionServiceRow
+
+        data class Revalidating(
+            override val row: ConnectionServiceRow,
+            val catalogue: ConnectionServicesState.Loaded,
+        ) : DisclosureSelection
+
+        data class Preview(override val row: ConnectionServiceRow) : DisclosureSelection
     }
 }

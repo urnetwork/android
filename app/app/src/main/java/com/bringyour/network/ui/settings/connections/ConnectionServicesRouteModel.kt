@@ -14,6 +14,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
@@ -26,7 +27,7 @@ internal sealed interface ConnectionServicesAdmission {
         val signInCurrent: () -> Boolean,
         val hasAccountSignInNotice: () -> Boolean,
         val verifiedForRead: () -> Boolean,
-        val readCatalogue: suspend () -> String,
+        val readCatalogue: suspend (requestedTag: String) -> String,
     ) : ConnectionServicesAdmission
 }
 
@@ -43,11 +44,11 @@ internal class ConnectionServicesRouteModel<Handle : Any>(
 ) {
     val screen = ConnectionServicesScreenModel(scope)
 
-    private val chooser = MutableStateFlow<Any?>(null)
+    private val chooser = MutableStateFlow<ChooserRequest?>(null)
     private val admissionEpoch = MutableStateFlow(Any())
 
     init {
-        for (changes in listOf(signInChanges, enrollmentChanges)) {
+        for (changes in listOf(signInChanges, enrollmentChanges, host.drop(1), sidecars.drop(1), gateOpen.drop(1))) {
             // Advance the publication guard on the notification's thread before scheduling a new probe.
             scope.launch(Dispatchers.Unconfined) {
                 changes.collect { admissionEpoch.value = Any() }
@@ -61,12 +62,14 @@ internal class ConnectionServicesRouteModel<Handle : Any>(
     }
 
     @MainThread
-    fun showChooser() {
-        if (chooser.value != null) return
+    fun showChooser(requestedTag: String) {
+        if (isChooserLanguageCurrent(requestedTag)) return
         screen.setSource(if (gateOpen.value) host.value else SidecarHostState.Off, null)
         screen.show()
-        chooser.value = Any()
+        chooser.value = ChooserRequest(requestedTag)
     }
+
+    fun isChooserLanguageCurrent(requestedTag: String): Boolean = chooser.value?.requestedTag == requestedTag
 
     @MainThread
     fun hideChooser() {
@@ -79,7 +82,8 @@ internal class ConnectionServicesRouteModel<Handle : Any>(
         if (!current(scope)) return
         screen.setSource(if (scope.gateOpen) scope.host else SidecarHostState.Off, null)
         val sidecar = scope.sidecar ?: return
-        if (!scope.gateOpen || scope.chooser == null || !sidecarSurfaceRuns(scope.host)) return
+        val requestedTag = scope.chooser?.requestedTag ?: return
+        if (!scope.gateOpen || !sidecarSurfaceRuns(scope.host)) return
 
         val admission = withContext(worker) {
             ensureActive()
@@ -89,7 +93,8 @@ internal class ConnectionServicesRouteModel<Handle : Any>(
         when (admission) {
             ConnectionServicesAdmission.SignedOut -> screen.setSource(SidecarHostState.NotSignedIn, null)
             ConnectionServicesAdmission.MissingEnrollment -> Unit
-            is ConnectionServicesAdmission.Admitted -> screen.setSource(scope.host, source(scope, admission))
+            is ConnectionServicesAdmission.Admitted ->
+                screen.setSource(scope.host, source(scope, admission, requestedTag))
         }
     }
 
@@ -106,7 +111,11 @@ internal class ConnectionServicesRouteModel<Handle : Any>(
         ConnectionServicesAdmission.MissingEnrollment
     }
 
-    private fun source(scope: Scope<Handle>, admission: ConnectionServicesAdmission.Admitted): ConnectionServicesSource {
+    private fun source(
+        scope: Scope<Handle>,
+        admission: ConnectionServicesAdmission.Admitted,
+        requestedTag: String,
+    ): ConnectionServicesSource {
         val retired = AtomicBoolean(false)
         val isCurrent = { !retired.get() && current(scope) && admission.signInCurrent() }
         val canPublish = {
@@ -128,7 +137,7 @@ internal class ConnectionServicesRouteModel<Handle : Any>(
 
                 checkAdmission()
                 try {
-                    ConnectionServicesRead(admission.readCatalogue())
+                    decodeConnectionServices(admission.readCatalogue(requestedTag))
                 } finally {
                     checkAdmission()
                 }
@@ -148,11 +157,13 @@ internal class ConnectionServicesRouteModel<Handle : Any>(
         false
     }
 
+    private class ChooserRequest(val requestedTag: String)
+
     private class Scope<Handle>(
         val host: SidecarHostState,
         val sidecar: Handle?,
         val gateOpen: Boolean,
-        val chooser: Any?,
+        val chooser: ChooserRequest?,
         val admissionEpoch: Any,
     )
 }

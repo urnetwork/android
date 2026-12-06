@@ -6,57 +6,64 @@ import org.junit.Test
 class ConnectionServicesStateTest {
     @Test
     fun projectsTheNativeCatalogueInServiceAndFeatureOrder() {
-        val json = """
-            [
-              {"id":"zeta","name":"Zeta","features":[{"name":"read","words":"Read items"},{"name":"add","words":"Add items"}]},
-              {"id":"alpha","name":"Alpha","features":[{"name":"read","words":"Read items"},{"name":"add","words":"Add items"}]}
-            ]
-        """.trimIndent()
+        val featuresJson = """[{"name":"read","words":"Lire les articles"},{"name":"add","words":"Ajouter des articles"}]"""
+        val zeta = disclosureFields("zeta") + ("summary" to "\"Texte de Zeta.\"")
+        val alpha = disclosureFields("alpha") + ("summary" to "\"Texte d’Alpha.\"")
+        val json = "[${serviceJson("zeta", "Zeta", featuresJson, zeta)},${serviceJson("alpha", "Alpha", featuresJson, alpha)}]"
         val features = listOf(
-            ConnectionServiceFeature("read", "Read items"),
-            ConnectionServiceFeature("add", "Add items"),
+            ConnectionServiceFeature("read", "Lire les articles"),
+            ConnectionServiceFeature("add", "Ajouter des articles"),
         )
 
         assertEquals(
             ConnectionServicesState.Loaded(
                 listOf(
-                    ConnectionServiceRow("zeta", "Zeta", features, "Zeta disclosure"),
-                    ConnectionServiceRow("alpha", "Alpha", features, "Alpha disclosure"),
+                    ConnectionServiceRow("zeta", "Zeta", features, frenchDisclosure("zeta", "Texte de Zeta.")),
+                    ConnectionServiceRow("alpha", "Alpha", features, frenchDisclosure("alpha", "Texte d’Alpha.")),
                 ),
             ),
-            decodeConnectionServices(
-                ConnectionServicesRead(
-                    json,
-                    mapOf("connect:alpha" to "Alpha disclosure", "connect:zeta" to "Zeta disclosure"),
-                ),
-            ),
+            decodeConnectionServices(json),
         )
     }
 
     @Test
     fun anAuthorizedEmptyCatalogueNeedsNoDisclosure() {
-        assertEquals(ConnectionServicesState.Empty, decodeConnectionServices(ConnectionServicesRead("[]")))
+        assertEquals(ConnectionServicesState.Empty, decodeConnectionServices("[]"))
+    }
+
+    @Test
+    fun preservesEnglishFallbackWithEmptySections() {
+        val json = connectionServicesCatalogueFixture()
+        val row = (decodeConnectionServices(json) as ConnectionServicesState.Loaded).rows.single()
+
+        assertEquals(
+            ConnectionServiceDisclosure("connect:zeta", 2u, 0u, "en", "Zeta disclosure", emptyList(), emptyList()),
+            row.disclosure,
+        )
     }
 
     @Test
     fun malformedJsonAndNonArrayRootsAreUnavailable() {
-        listOf("", "[{", "[] {}", "[{},]", """{"services":[]}""", "\"[]\"", "null", "[null]").forEach {
-            assertInvalid(it)
-        }
+        listOf("", "[{", "[] {}", "[{},]", """{"services":[]}""", "\"[]\"", "null", "[null]").forEach(::assertInvalid)
         assertInvalid("""[{"id":"zeta","name":"Zeta","features":$featuresJson,"extra":undefined}]""")
         assertInvalid(serviceWithFeature("{\"name\":\"read\",\"words\":\"Read\nitems\"}"))
     }
 
     @Test
     fun aRepeatedUnknownFieldCannotHideAnInvalidLiteral() {
-        assertInvalid(
-            """[{"id":"zeta","name":"Zeta","features":$featuresJson,"extra":undefined,"extra":null}]""",
-        )
+        val valid = jsonObject(disclosureFields("zeta"))
+        val disclosure = valid.dropLast(1) + ""","extra":undefined,"extra":null}"""
+        assertInvalid("""[{"id":"zeta","name":"Zeta","features":$featuresJson,"disclosure":$disclosure}]""")
     }
 
     @Test
     fun serviceFieldsMustBePresentNonBlankAndCorrectlyTyped() {
-        val valid = mapOf("id" to "\"zeta\"", "name" to "\"Zeta\"", "features" to featuresJson)
+        val valid = mapOf(
+            "id" to "\"zeta\"",
+            "name" to "\"Zeta\"",
+            "features" to featuresJson,
+            "disclosure" to jsonObject(disclosureFields("zeta")),
+        )
         for (field in listOf("id", "name")) {
             assertInvalid("[${jsonObject(valid - field)}]")
             for (value in listOf("\"\"", "\"  \"", "null", "14", "true", "{}")) {
@@ -82,26 +89,22 @@ class ConnectionServicesStateTest {
 
     @Test
     fun duplicateIdentitiesRefuseTheWholeCatalogue() {
+        assertInvalid("[${serviceJson()},${serviceJson(name = "Another name")}]")
         assertInvalid(
-            """
-                [
-                  {"id":"zeta","name":"Zeta","features":$featuresJson},
-                  {"id":"zeta","name":"Another name","features":$featuresJson}
-                ]
-            """.trimIndent(),
-        )
-        assertInvalid(
-            """[{"id":"zeta","name":"Zeta","features":[{"name":"read","words":"Read"},{"name":"read","words":"Read again"}]}]""",
+            serviceWithFeature("""{"name":"read","words":"Read"},{"name":"read","words":"Read again"}"""),
         )
     }
 
     @Test
     fun unknownFieldsAreIgnoredAndSignedTextIsPreserved() {
+        val disclosure = jsonObject(disclosureFields("zeta") + ("summary" to "\" Texte signé. \""))
         val json = """
             [{
-              "id":"zeta","name":"Zeta","account":{"label":"unused","values":[null,true,-2.5e+3]},
+              "id":"zeta","name":"Zeta","policy_version":742,
+              "account":{"label":"unused","values":[null,true,-2.5e+3]},
               "extra":false,"extra":null,
-              "features":[{"name":"read","words":" Read  items & \"notes\". ","scopes":["undefined"]}]
+              "features":[{"name":"read","words":" Read  items & \"notes\". ","scopes":["undefined"]}],
+              "disclosure":$disclosure
             }]
         """.trimIndent()
 
@@ -112,52 +115,104 @@ class ConnectionServicesStateTest {
                         "zeta",
                         "Zeta",
                         listOf(ConnectionServiceFeature("read", " Read  items & \"notes\". ")),
-                        " Signed summary. ",
+                        frenchDisclosure("zeta", " Texte signé. "),
                     ),
                 ),
             ),
-            decodeConnectionServices(
-                ConnectionServicesRead(json, mapOf("connect:zeta" to " Signed summary. ", "connect:alpha" to "unused")),
-            ),
+            decodeConnectionServices(json),
         )
     }
 
     @Test
     fun everyServiceNeedsItsMatchingNonBlankDisclosure() {
-        val json = """
-            [
-              {"id":"zeta","name":"Zeta","features":$featuresJson},
-              {"id":"alpha","name":"Alpha","features":$featuresJson}
-            ]
-        """.trimIndent()
-        for (summaries in listOf(
-            emptyMap(),
-            mapOf("connect:zeta" to "Zeta disclosure"),
-            mapOf("connect:zeta" to "Zeta disclosure", "alpha" to "Wrong key"),
-            mapOf("connect:zeta" to "Zeta disclosure", "connect:alpha" to "  "),
-        )) {
-            assertEquals(
-                ConnectionServicesState.Unavailable.MissingDisclosure,
-                decodeConnectionServices(ConnectionServicesRead(json, summaries)),
-            )
+        val zeta = serviceJson()
+        val alpha = disclosureFields("alpha")
+        val invalid = listOf(
+            null,
+            alpha - "id",
+            alpha + ("id" to "\"connect:zeta\""),
+            alpha + ("id" to "\"connect:unknown\""),
+            alpha + ("id" to "\"Connect:alpha\""),
+            alpha - "summary",
+            alpha + ("summary" to "\"  \""),
+            alpha + ("summary" to "true"),
+            alpha - "locale",
+            alpha + ("locale" to "\"fr_CA\""),
+            alpha + ("locale" to "\"und\""),
+            alpha + ("locale" to "\"fr--CA\""),
+            alpha - "exposed",
+            alpha - "private",
+            alpha + ("exposed" to "null"),
+            alpha + ("private" to """["Un détail"," "]"""),
+            alpha + ("exposed" to """["Un détail",14]"""),
+        )
+        for (fields in invalid) {
+            assertInvalid("[$zeta,${serviceJson("alpha", "Alpha", disclosure = fields)}]")
         }
     }
 
+    @Test
+    fun disclosureMetadataRequiresUnsigned32BitIntegersAndPositiveVersion() {
+        val valid = disclosureFields("alpha")
+        val zeta = serviceJson()
+        for (field in listOf("version", "revision")) {
+            assertInvalid("[$zeta,${serviceJson("alpha", "Alpha", disclosure = valid - field)}]")
+            for (value in listOf("-1", "4294967296", "1.0", "1e1", "\"1\"", "null", "true", "{}")) {
+                assertInvalid("[$zeta,${serviceJson("alpha", "Alpha", disclosure = valid + (field to value))}]")
+            }
+        }
+        assertInvalid("[$zeta,${serviceJson("alpha", "Alpha", disclosure = valid + ("version" to "0"))}]")
+        val largest = valid + mapOf("version" to "4294967295", "revision" to "4294967295")
+        val result = decodeConnectionServices("[${serviceJson("alpha", "Alpha", disclosure = largest)}]")
+        val row = (result as ConnectionServicesState.Loaded).rows.single()
+        assertEquals(UInt.MAX_VALUE, row.disclosure.version)
+        assertEquals(UInt.MAX_VALUE, row.disclosure.revision)
+    }
+
+    private fun frenchDisclosure(id: String, summary: String) = ConnectionServiceDisclosure(
+        "connect:$id",
+        2u,
+        0u,
+        "fr",
+        summary,
+        listOf("Premier élément public", "Second élément public"),
+        listOf("Premier élément privé", "Second élément privé"),
+    )
+
     private fun assertInvalid(json: String) {
-        assertEquals(
-            json,
-            ConnectionServicesState.Unavailable.InvalidCatalogue,
-            decodeConnectionServices(ConnectionServicesRead(json, mapOf("connect:zeta" to "Zeta disclosure"))),
-        )
+        assertEquals(json, ConnectionServicesState.Unavailable.InvalidCatalogue, decodeConnectionServices(json))
     }
 
     private fun jsonObject(fields: Map<String, String>): String =
         fields.entries.joinToString(prefix = "{", postfix = "}") { (key, value) -> "\"$key\":$value" }
 
-    private fun serviceWithFeature(feature: String): String =
-        """[{"id":"zeta","name":"Zeta","features":[$feature]}]"""
+    private fun serviceJson(
+        id: String = "zeta",
+        name: String = "Zeta",
+        features: String = featuresJson,
+        disclosure: Map<String, String>? = disclosureFields(id),
+    ): String = jsonObject(
+        mapOf("id" to "\"$id\"", "name" to "\"$name\"", "features" to features) +
+            (disclosure?.let { mapOf("disclosure" to jsonObject(it)) } ?: emptyMap()),
+    )
+
+    private fun serviceWithFeature(feature: String): String = "[${serviceJson(features = "[$feature]")}]"
 
     private companion object {
         const val featuresJson = """[{"name":"read","words":"Read items"}]"""
     }
 }
+
+internal fun connectionServicesCatalogueFixture(
+    summary: String = "Zeta disclosure",
+    locale: String = "en",
+    revision: Int = 0,
+    serviceId: String = "zeta",
+    serviceName: String = "Zeta",
+): String = """
+    [{
+      "id":"$serviceId","name":"$serviceName","features":[{"name":"read","words":"Read items"}],
+      "disclosure":{"id":"connect:$serviceId","version":2,"revision":$revision,"locale":"$locale",
+        "summary":"$summary","exposed":[],"private":[]}
+    }]
+""".trimIndent()

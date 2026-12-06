@@ -7,9 +7,12 @@ import kotlin.coroutines.resumeWithException
 import kotlin.coroutines.suspendCoroutine
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.runCurrent
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNull
+import org.junit.Assert.assertSame
 import org.junit.Test
 
 @OptIn(ExperimentalCoroutinesApi::class)
@@ -200,9 +203,9 @@ class ConnectionServicesScreenModelTest {
         model.show()
         assertEquals(ConnectionServicesState.Loading, model.state)
         runCurrent()
-        reader.complete(populated.copy(verifiedDisclosureSummaries = emptyMap()))
+        reader.complete("""[{"id":"zeta","name":"Zeta","features":[{"name":"read","words":"Read items"}]}]""")
         runCurrent()
-        assertEquals(ConnectionServicesState.Unavailable.MissingDisclosure, model.state)
+        assertEquals(ConnectionServicesState.Unavailable.InvalidCatalogue, model.state)
         model.retry()
         runCurrent()
         reader.complete(populated)
@@ -217,7 +220,7 @@ class ConnectionServicesScreenModelTest {
         model.setSource(SidecarHostState.Online, reader.captureSource())
         model.show()
         runCurrent()
-        reader.complete(ConnectionServicesRead("["))
+        reader.complete("[")
         runCurrent()
         assertEquals(ConnectionServicesState.Unavailable.InvalidCatalogue, model.state)
 
@@ -228,36 +231,148 @@ class ConnectionServicesScreenModelTest {
         assertEquals(0, reader.requests.size)
     }
 
+    @Test
+    fun revalidationOpensTheFreshMatchingDisclosureAndCloseReturnsItsService() = runTest {
+        val (model, reader) = loadCatalogue()
+        model.openDisclosure(loaded.rows.single())
+        runCurrent()
+        assertEquals(ConnectionServicesState.Loading, model.state)
+        assertNull(model.preview)
+        assertEquals(1, reader.requests.size)
+
+        reader.complete(populated)
+        runCurrent()
+        val fresh = (model.state as ConnectionServicesState.Loaded).rows.single()
+        assertSame(fresh, model.preview)
+        assertEquals("zeta", model.dismissDisclosure())
+        assertEquals(loaded, model.state)
+        assertNull(model.preview)
+        assertEquals(0, reader.requests.size)
+    }
+
+    @Test
+    fun aChangedRevisionOrTextRequiresAFreshTap() = runTest {
+        for (replacement in listOf(
+            connectionServicesCatalogueFixture(revision = 1),
+            connectionServicesCatalogueFixture(summary = "New signed wording"),
+        )) {
+            val (model, reader) = loadCatalogue()
+            model.openDisclosure(loaded.rows.single())
+            runCurrent()
+            reader.complete(replacement)
+            runCurrent()
+            assertEquals(decodeConnectionServices(replacement), model.state)
+            assertNull(model.preview)
+
+            model.openDisclosure(loaded.rows.single())
+            runCurrent()
+            assertEquals(0, reader.requests.size)
+            val fresh = (model.state as ConnectionServicesState.Loaded).rows.single()
+            model.openDisclosure(fresh)
+            runCurrent()
+            reader.complete(replacement)
+            runCurrent()
+            assertEquals(fresh, model.preview)
+        }
+    }
+
+    @Test
+    fun aRemovedServiceFollowsTheFreshEmptyOrPopulatedCatalogue() = runTest {
+        for (replacement in listOf(empty, connectionServicesCatalogueFixture(serviceId = "alpha", serviceName = "Alpha"))) {
+            val (model, reader) = loadCatalogue()
+            model.openDisclosure(loaded.rows.single())
+            runCurrent()
+            reader.complete(replacement)
+            runCurrent()
+            assertEquals(decodeConnectionServices(replacement), model.state)
+            assertNull(model.preview)
+            assertNull(model.dismissDisclosure())
+        }
+    }
+
+    @Test
+    fun backRetiresThePendingSelectionAndItsLateCompletion() = runTest {
+        val (model, reader) = loadCatalogue()
+        model.openDisclosure(loaded.rows.single())
+        runCurrent()
+        assertEquals("zeta", model.dismissDisclosure())
+        assertEquals(loaded, model.state)
+        reader.complete(populated)
+        runCurrent()
+        assertEquals(loaded, model.state)
+        assertNull(model.preview)
+
+        model.openDisclosure(loaded.rows.single())
+        runCurrent()
+        assertEquals("zeta", model.dismissDisclosure())
+        model.openDisclosure(loaded.rows.single())
+        runCurrent()
+        reader.requests.removeFirst().resumeWithException(Exception("Retired refusal"))
+        runCurrent()
+        assertEquals(ConnectionServicesState.Loading, model.state)
+        assertNull(model.preview)
+        reader.complete(populated)
+        runCurrent()
+        assertEquals(loaded.rows.single(), model.preview)
+    }
+
+    @Test
+    fun aRevalidationRefusalClearsTheCatalogueAndNeverOpensAPreview() = runTest {
+        val (model, reader) = loadCatalogue()
+        model.openDisclosure(loaded.rows.single())
+        runCurrent()
+        reader.requests.removeFirst().resumeWithException(Exception("Release policy unavailable"))
+        runCurrent()
+        assertEquals(ConnectionServicesState.Unavailable.Refused, model.state)
+        assertNull(model.preview)
+        assertNull(model.dismissDisclosure())
+        model.retry()
+        runCurrent()
+        reader.complete(populated)
+        runCurrent()
+        assertEquals(loaded, model.state)
+        assertNull(model.preview)
+    }
+
+    private fun TestScope.loadCatalogue(): Pair<ConnectionServicesScreenModel, ControlledReader> {
+        val model = ConnectionServicesScreenModel(this)
+        val reader = ControlledReader()
+        model.setSource(SidecarHostState.Online, reader.captureSource())
+        model.show()
+        runCurrent()
+        reader.complete(populated)
+        runCurrent()
+        assertEquals(loaded, model.state)
+        return model to reader
+    }
+
     private class ControlledReader {
         var generation = 0
-        val requests = ArrayDeque<Continuation<ConnectionServicesRead>>()
+        val requests = ArrayDeque<Continuation<String>>()
 
         fun captureSource(): ConnectionServicesSource {
             val captured = generation
             return ConnectionServicesSource(
                 isCurrent = { captured == generation },
-                read = { suspendCoroutine { requests.addLast(it) } },
+                read = { decodeConnectionServices(suspendCoroutine { requests.addLast(it) }) },
             )
         }
 
-        fun complete(read: ConnectionServicesRead) {
+        fun complete(read: String) {
             requests.removeFirst().resume(read)
         }
     }
 
     private companion object {
-        val empty = ConnectionServicesRead("[]")
-        val populated = ConnectionServicesRead(
-            """[{"id":"zeta","name":"Zeta","features":[{"name":"read","words":"Read items"}]}]""",
-            mapOf("connect:zeta" to "Zeta disclosure"),
-        )
+        const val empty = "[]"
+        val populated = connectionServicesCatalogueFixture()
         val loaded = ConnectionServicesState.Loaded(
             listOf(
                 ConnectionServiceRow(
                     "zeta",
                     "Zeta",
                     listOf(ConnectionServiceFeature("read", "Read items")),
-                    "Zeta disclosure",
+                    ConnectionServiceDisclosure("connect:zeta", 2u, 0u, "en", "Zeta disclosure", emptyList(), emptyList()),
                 ),
             ),
         )

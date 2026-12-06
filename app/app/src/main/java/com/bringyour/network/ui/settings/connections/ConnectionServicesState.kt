@@ -2,6 +2,8 @@ package com.bringyour.network.ui.settings.connections
 
 import com.bringyour.network.sidecar.SidecarHostState
 import com.bringyour.network.sidecar.SidecarJson
+import java.util.IllformedLocaleException
+import java.util.Locale
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
@@ -16,7 +18,6 @@ internal sealed interface ConnectionServicesState {
     enum class Unavailable : ConnectionServicesState {
         Refused,
         InvalidCatalogue,
-        MissingDisclosure,
     }
 }
 
@@ -26,50 +27,42 @@ internal data class ConnectionServiceRow(
     val id: String,
     val name: String,
     val features: List<ConnectionServiceFeature>,
-    val disclosureSummary: String,
+    val disclosure: ConnectionServiceDisclosure,
 )
 
-/**
- * The route supplies summaries from verified disclosure views for this read's current policy,
- * language and admission. Keys are the full disclosure identifiers.
- */
-internal data class ConnectionServicesRead(
-    val catalogueJson: String,
-    val verifiedDisclosureSummaries: Map<String, String> = emptyMap(),
+/** The signed disclosure as it accompanied this one service in the verified catalogue. */
+internal data class ConnectionServiceDisclosure(
+    val id: String,
+    val version: UInt,
+    val revision: UInt,
+    val locale: String,
+    val summary: String,
+    val exposed: List<String>,
+    val privateLines: List<String>,
 )
 
-internal fun decodeConnectionServices(read: ConnectionServicesRead): ConnectionServicesState {
+internal fun decodeConnectionServices(catalogueJson: String): ConnectionServicesState {
     val invalid = ConnectionServicesState.Unavailable.InvalidCatalogue
-    if (!read.catalogueJson.hasValidJsonTokens()) return invalid
+    if (!catalogueJson.hasValidJsonTokens()) return invalid
     val catalogue = try {
-        SidecarJson.parseToJsonElement(read.catalogueJson) as? JsonArray ?: return invalid
+        SidecarJson.parseToJsonElement(catalogueJson) as? JsonArray ?: return invalid
     } catch (_: IllegalArgumentException) {
         return invalid
     }
     if (catalogue.isEmpty()) return ConnectionServicesState.Empty
 
     val serviceIds = mutableSetOf<String>()
-    val services = catalogue.map { item ->
+    val rows = catalogue.map { item ->
         val service = item as? JsonObject ?: return invalid
         val id = service.requiredString("id") ?: return invalid
         val name = service.requiredString("name") ?: return invalid
         val features = service.features() ?: return invalid
         if (!serviceIds.add(id)) return invalid
-        CatalogueService(id, name, features)
-    }
-    val rows = services.map { service ->
-        val summary = read.verifiedDisclosureSummaries["connect:${service.id}"]
-        if (summary.isNullOrBlank()) return ConnectionServicesState.Unavailable.MissingDisclosure
-        ConnectionServiceRow(service.id, service.name, service.features, summary)
+        val disclosure = (service["disclosure"] as? JsonObject)?.disclosure(id) ?: return invalid
+        ConnectionServiceRow(id, name, features, disclosure)
     }
     return ConnectionServicesState.Loaded(rows)
 }
-
-private data class CatalogueService(
-    val id: String,
-    val name: String,
-    val features: List<ConnectionServiceFeature>,
-)
 
 private fun JsonObject.features(): List<ConnectionServiceFeature>? {
     val features = get("features") as? JsonArray ?: return null
@@ -84,8 +77,32 @@ private fun JsonObject.features(): List<ConnectionServiceFeature>? {
     }
 }
 
-private fun JsonObject.requiredString(field: String): String? =
-    (get(field) as? JsonPrimitive)?.takeIf { it.isString }?.content?.takeIf { it.isNotBlank() }
+private fun JsonObject.disclosure(serviceId: String): ConnectionServiceDisclosure? {
+    val id = requiredString("id")?.takeIf { it == "connect:$serviceId" } ?: return null
+    val version = requiredUnsigned("version")?.takeIf { it > 0u } ?: return null
+    val revision = requiredUnsigned("revision") ?: return null
+    val locale = requiredString("locale")?.takeIf { it.isLanguageTag() } ?: return null
+    val summary = requiredString("summary") ?: return null
+    val exposed = requiredLines("exposed") ?: return null
+    val privateLines = requiredLines("private") ?: return null
+    return ConnectionServiceDisclosure(id, version, revision, locale, summary, exposed, privateLines)
+}
+
+private fun String.isLanguageTag(): Boolean = try {
+    Locale.Builder().setLanguageTag(this).build().language.isNotEmpty()
+} catch (_: IllformedLocaleException) {
+    false
+}
+
+private fun JsonObject.requiredString(field: String): String? = (get(field) as? JsonPrimitive)?.requiredString()
+
+private fun JsonPrimitive.requiredString(): String? = content.takeIf { isString && it.isNotBlank() }
+
+private fun JsonObject.requiredUnsigned(field: String): UInt? =
+    (get(field) as? JsonPrimitive)?.takeUnless { it.isString }?.content?.toUIntOrNull()
+
+private fun JsonObject.requiredLines(field: String): List<String>? =
+    (get(field) as? JsonArray)?.map { (it as? JsonPrimitive)?.requiredString() ?: return null }
 
 private val jsonNumber = Regex("""-?(?:0|[1-9][0-9]*)(?:\.[0-9]+)?(?:[eE][+-]?[0-9]+)?""")
 

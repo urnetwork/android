@@ -56,8 +56,11 @@ class ConnectionServicesRouteTest {
         val screen = connectionSource("ConnectedServicesScreen.kt")
         assertTrue(screen.contains("var chooserOpen by rememberSaveable"))
         assertTrue(screen.contains("val catalogueScroll = rememberLazyListState()"))
-        assertTrue(screen.contains("BackHandler(enabled = chooserOpen, onBack = closeChooser)"))
+        assertTrue(screen.contains("BackHandler(enabled = chooserOpen, onBack = dismissOrClose)"))
+        assertTrue(screen.contains("LocalConfiguration.current.locales[0].toLanguageTag()"))
+        assertTrue(screen.contains("route.showChooser(requestedTag)"))
         assertTrue(screen.contains("onPauseOrDispose { route.hideChooser() }"))
+        assertTrue(screen.contains("route.screen.dismissDisclosure()"))
         assertTrue(screen.contains("connectFocus.requestFocus()"))
         assertTrue(screen.contains("BurnerComingRow(titleId = R.string.account)"))
 
@@ -68,8 +71,12 @@ class ConnectionServicesRouteTest {
         assertTrue(adapter.contains("access.memberEnrollment(sidecar)"))
         assertTrue(adapter.contains("hasAccountSignInNotice = api::hasAccountSignInNotice"))
         assertTrue(adapter.contains("enrollment::verifiedForRead"))
-        assertEquals(1, Regex("""sidecar\.connections\(\)\.services\(\)""").findAll(adapter).count())
-        for (operation in listOf(".list(", ".disclosures(", ".openDisclosure", ".ackDisclosure", ".connect(")) {
+        val model = connectionSource("ConnectionServicesRouteModel.kt")
+        assertEquals(1, Regex("""admission\.readCatalogue\(requestedTag\)""").findAll(model).count())
+        for (operation in listOf(
+            ".services()", ".list(", ".disclosures(", ".setLocale(", ".openDisclosure", ".ackDisclosure",
+            ".connectedApps(", ".provider(", ".connect(",
+        )) {
             assertFalse(operation, adapter.contains(operation))
         }
     }
@@ -82,8 +89,8 @@ class ConnectionServicesRouteTest {
         assertEquals(0, fixture.probes)
         assertEquals(0, fixture.reads)
 
-        fixture.route.showChooser()
-        fixture.route.showChooser()
+        fixture.showChooser()
+        fixture.showChooser()
         runCurrent()
         assertEquals(ConnectionServicesState.Loading, fixture.state)
         assertEquals(1, fixture.reads)
@@ -92,13 +99,14 @@ class ConnectionServicesRouteTest {
         runCurrent()
         assertEquals(ConnectionServicesState.Empty, fixture.state)
         assertEquals(1, fixture.reads)
+        assertEquals(listOf("fr-CA"), fixture.requestedTags)
         assertEquals(3, fixture.verifications)
     }
 
     @Test
     fun missingEnrollmentShowsHostStateUntilTheSameHandleBecomesAdmitted() = runTest {
         val fixture = Fixture(this, initialEnrollment = false)
-        fixture.route.showChooser()
+        fixture.showChooser()
         runCurrent()
         assertEquals(noAdmission, fixture.state)
         assertEquals(0, fixture.reads)
@@ -116,7 +124,7 @@ class ConnectionServicesRouteTest {
     @Test
     fun aSameHandleReplacementDropsThePreviousEnrolmentResponse() = runTest {
         val fixture = Fixture(this)
-        fixture.route.showChooser()
+        fixture.showChooser()
         runCurrent()
         fixture.enrollmentGeneration.value += 1
         runCurrent()
@@ -133,7 +141,7 @@ class ConnectionServicesRouteTest {
     @Test
     fun theWorkerRejectsCredentialsWithdrawnBeforeItsReadReturns() = runTest {
         val fixture = Fixture(this)
-        fixture.route.showChooser()
+        fixture.showChooser()
         runCurrent()
         fixture.credentialCurrent = false
         fixture.complete("[]")
@@ -150,7 +158,7 @@ class ConnectionServicesRouteTest {
         val worker = QueuedWorker()
         val fixture = Fixture(this, worker = worker)
         val handle = fixture.sidecars.value
-        fixture.route.showChooser()
+        fixture.showChooser()
         runCurrent()
         worker.runQueued()
         runCurrent()
@@ -182,7 +190,7 @@ class ConnectionServicesRouteTest {
     @Test
     fun anUnreadableNativeNoticePreventsPublicationAndRetry() = runTest {
         val fixture = Fixture(this)
-        fixture.route.showChooser()
+        fixture.showChooser()
         runCurrent()
         fixture.noticeReadFails = true
         fixture.complete("[]")
@@ -197,7 +205,7 @@ class ConnectionServicesRouteTest {
     @Test
     fun signOutRetiresTheOldRequestWhileTheNativeHandleIsStillOpen() = runTest {
         val fixture = Fixture(this)
-        fixture.route.showChooser()
+        fixture.showChooser()
         runCurrent()
         fixture.signedIn = false
         fixture.signInGeneration.value += 1
@@ -210,14 +218,14 @@ class ConnectionServicesRouteTest {
     @Test
     fun hidingBeforeAReplyClearsTheChooserAndResumingReadsAgain() = runTest {
         val fixture = Fixture(this)
-        fixture.route.showChooser()
+        fixture.showChooser()
         runCurrent()
         fixture.route.hideChooser()
         fixture.complete("[]")
         runCurrent()
         assertEquals(ConnectionServicesState.Hidden, fixture.state)
 
-        fixture.route.showChooser()
+        fixture.showChooser()
         runCurrent()
         assertEquals(ConnectionServicesState.Loading, fixture.state)
         fixture.complete("[]")
@@ -230,7 +238,7 @@ class ConnectionServicesRouteTest {
     fun closingTheShellGateDropsAnInFlightCatalogueAndPreventsRetry() = runTest {
         val fixture = Fixture(this)
         fixture.gateOpen.value = false
-        fixture.route.showChooser()
+        fixture.showChooser()
         runCurrent()
         assertEquals(ConnectionServicesState.Host(SidecarHostState.Off), fixture.state)
         assertEquals(0, fixture.probes)
@@ -251,9 +259,9 @@ class ConnectionServicesRouteTest {
     @Test
     fun refusalAndMissingDisclosureAreUnavailableBeforeRetryCanReadEmpty() = runTest {
         val fixture = Fixture(this)
-        fixture.route.showChooser()
+        fixture.showChooser()
         runCurrent()
-        fixture.requests.removeFirst().resumeWithException(Exception("Native refusal"))
+        fixture.requests.removeFirst().resumeWithException(Exception("Verified release policy unavailable"))
         runCurrent()
         assertEquals(ConnectionServicesState.Unavailable.Refused, fixture.state)
 
@@ -261,7 +269,7 @@ class ConnectionServicesRouteTest {
         runCurrent()
         fixture.complete("""[{"id":"zeta","name":"Zeta","features":[{"name":"read","words":"Read"}]}]""")
         runCurrent()
-        assertEquals(ConnectionServicesState.Unavailable.MissingDisclosure, fixture.state)
+        assertEquals(ConnectionServicesState.Unavailable.InvalidCatalogue, fixture.state)
 
         fixture.route.screen.retry()
         runCurrent()
@@ -269,6 +277,113 @@ class ConnectionServicesRouteTest {
         runCurrent()
         assertEquals(ConnectionServicesState.Empty, fixture.state)
         assertEquals(3, fixture.reads)
+        assertEquals(listOf("fr-CA", "fr-CA", "fr-CA"), fixture.requestedTags)
+    }
+
+    @Test
+    fun previewReadsTheRequestedLocaleAgainWhenThePolicyUsesEnglishFallback() = runTest {
+        val fixture = Fixture(this)
+        fixture.showChooser("ar")
+        runCurrent()
+        val response = connectionServicesCatalogueFixture()
+        fixture.complete(response)
+        runCurrent()
+        val row = (fixture.state as ConnectionServicesState.Loaded).rows.single()
+        assertEquals("en", row.disclosure.locale)
+        fixture.route.screen.openDisclosure(row)
+        runCurrent()
+        fixture.complete(response)
+        runCurrent()
+        assertEquals(row, fixture.route.screen.preview)
+        assertEquals(listOf("ar", "ar"), fixture.requestedTags)
+    }
+
+    @Test
+    fun aLanguageRoundTripFencesLatePreviewSuccessAndCatalogueFailure() = runTest {
+        val fixture = Fixture(this)
+        val french = connectionServicesCatalogueFixture(summary = "Texte signé", locale = "fr")
+        fixture.showChooser("fr-CA")
+        runCurrent()
+        fixture.complete(french)
+        runCurrent()
+        val row = (fixture.state as ConnectionServicesState.Loaded).rows.single()
+        assertEquals("fr", row.disclosure.locale)
+        fixture.route.screen.openDisclosure(row)
+        runCurrent()
+
+        fixture.showChooser("en-US")
+        runCurrent()
+        fixture.showChooser("fr-CA")
+        runCurrent()
+        assertEquals(ConnectionServicesState.Loading, fixture.state)
+        assertNull(fixture.route.screen.preview)
+        assertEquals(listOf("fr-CA", "fr-CA", "en-US", "fr-CA"), fixture.requestedTags)
+        val retiredPreview = fixture.requests.removeFirst()
+        val retiredEnglish = fixture.requests.removeFirst()
+        val fresh = connectionServicesCatalogueFixture(summary = "Nouveau texte signé", locale = "fr", revision = 1)
+        fixture.complete(fresh)
+        runCurrent()
+        assertEquals(decodeConnectionServices(fresh), fixture.state)
+
+        retiredPreview.resume(french)
+        retiredEnglish.resumeWithException(Exception("Retired locale refused"))
+        runCurrent()
+        assertEquals(decodeConnectionServices(fresh), fixture.state)
+        assertNull(fixture.route.screen.preview)
+    }
+
+    @Test
+    fun theSameHandleReenrollmentFencesThePendingPreview() = runTest {
+        val fixture = Fixture(this)
+        val response = connectionServicesCatalogueFixture()
+        fixture.showChooser()
+        runCurrent()
+        fixture.complete(response)
+        runCurrent()
+        fixture.route.screen.openDisclosure((fixture.state as ConnectionServicesState.Loaded).rows.single())
+        runCurrent()
+
+        fixture.enrollmentGeneration.value += 1
+        runCurrent()
+        val retiredPreview = fixture.requests.removeFirst()
+        fixture.complete("[]")
+        runCurrent()
+        retiredPreview.resume(response)
+        runCurrent()
+        assertEquals(ConnectionServicesState.Empty, fixture.state)
+        assertNull(fixture.route.screen.preview)
+        assertEquals(3, fixture.reads)
+    }
+
+    @Test
+    fun signOutGateClosureAndPauseRetireEitherOutcomeOfAPendingPreview() = runTest {
+        val retires: List<Pair<Fixture.() -> Unit, ConnectionServicesState>> = listOf(
+            Pair({
+                signedIn = false
+                signInGeneration.value += 1
+            }, ConnectionServicesState.Host(SidecarHostState.NotSignedIn)),
+            Pair({ gateOpen.value = false }, ConnectionServicesState.Host(SidecarHostState.Off)),
+            Pair({ route.hideChooser() }, ConnectionServicesState.Hidden),
+        )
+        val response = connectionServicesCatalogueFixture()
+        for ((retire, idleState) in retires) {
+            for (outcome in listOf(Result.success(response), Result.failure(Exception("Retired preview refused")))) {
+                val fixture = Fixture(this)
+                fixture.showChooser()
+                runCurrent()
+                fixture.complete(response)
+                runCurrent()
+                fixture.route.screen.openDisclosure((fixture.state as ConnectionServicesState.Loaded).rows.single())
+                runCurrent()
+                fixture.retire()
+                runCurrent()
+                assertEquals(idleState, fixture.state)
+                fixture.requests.removeFirst().resumeWith(outcome)
+                runCurrent()
+                assertEquals(idleState, fixture.state)
+                assertNull(fixture.route.screen.preview)
+            }
+        }
     }
 
     private class Fixture(
@@ -282,6 +397,7 @@ class ConnectionServicesRouteTest {
         val signInGeneration = MutableStateFlow(0)
         val enrollmentGeneration = MutableStateFlow(0)
         val requests = ArrayDeque<Continuation<String>>()
+        val requestedTags = mutableListOf<String>()
         var enrolled = initialEnrollment
         var signedIn = true
         var credentialCurrent = true
@@ -293,8 +409,7 @@ class ConnectionServicesRouteTest {
             private set
         var noticeChecks = 0
             private set
-        var reads = 0
-            private set
+        val reads: Int get() = requestedTags.size
 
         val route = ConnectionServicesRouteModel(
             scope = test.backgroundScope,
@@ -325,12 +440,14 @@ class ConnectionServicesRouteTest {
                     verifications += 1
                     credentialCurrent && !accountSignInNotice && enrolled && enrollmentGeneration.value == generation
                 },
-                readCatalogue = {
-                    reads += 1
+                readCatalogue = { requestedTag ->
+                    requestedTags.add(requestedTag)
                     suspendCoroutine { requests.addLast(it) }
                 },
             )
         }
+
+        fun showChooser(tag: String = "fr-CA") = route.showChooser(tag)
 
         fun complete(json: String) = requests.removeFirst().resume(json)
     }
