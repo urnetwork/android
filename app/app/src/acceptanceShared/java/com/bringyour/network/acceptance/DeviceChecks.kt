@@ -8,7 +8,10 @@ import java.util.regex.Pattern
  * on the devices android/test-main.sh drives (DeviceChecksAcceptanceTest), one
  * instrumentation per case. This file holds their pure parts, shared with the
  * JVM tests:
- * - the case names the runner passes (`-e deviceCheck <case>`);
+ * - the case names the runner passes (`-e deviceCheck <case>`), but the
+ *   first: launch is the runner's own, judged from outside the app's process
+ *   (android/test-main-lib.sh android_acceptance_device_check_launch), since a
+ *   crash as the app starts ends any instrumentation in that process with it;
  * - the private one-line result record each case leaves for the runner
  *   (files/acceptance/device-checks/<case>.result: case, PASS|FAIL|SKIP,
  *   detail);
@@ -22,6 +25,7 @@ import java.util.regex.Pattern
  */
 
 internal enum class DeviceCheckCase(val wireValue: String) {
+    LAUNCH("launch"),
     SIGN_IN_DEVICE("sign-in-device"),
     RAPID_RECONNECT("rapid-reconnect"),
     STATS_OPEN("stats-open"),
