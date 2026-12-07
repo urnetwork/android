@@ -201,6 +201,26 @@ fun NavController.navigateToUpgradeForBalanceBlock() {
     currentBackStackEntry?.savedStateHandle?.set(UPGRADE_OPENED_BY_BALANCE_BLOCK, true)
 }
 
+// Set on the Settings destination's saved state when the one-time
+// product-updates prompt opened it (ReengagePrompts): the screen lands on the
+// product-updates row, and a tick turned on during that visit records the
+// prompt as where (Sdk.ProductUpdatesSurfacePrompt). Route.Settings stays an
+// object, so Route.fromString keeps resolving it.
+const val SETTINGS_OPENED_BY_PRODUCT_UPDATES_PROMPT = "settings_opened_by_product_updates_prompt"
+
+/**
+ * Opens account Settings for the product-updates prompt's Open Settings. Call
+ * it with the account tab selected. The account stack it restores may already
+ * end on Settings: that one lands on the row, rather than a second Settings on
+ * top of it.
+ */
+fun NavController.navigateToSettingsForProductUpdatesPrompt() {
+    navigate(Route.Settings) {
+        launchSingleTop = true
+    }
+    currentBackStackEntry?.savedStateHandle?.set(SETTINGS_OPENED_BY_PRODUCT_UPDATES_PROMPT, true)
+}
+
 
 enum class TopLevelScaffoldRoutes(
     val selectedIcon: Int,

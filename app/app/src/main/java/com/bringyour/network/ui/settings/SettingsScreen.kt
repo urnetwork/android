@@ -176,6 +176,9 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
  *   and the free trial's status, TrialStatusLine).
  * @param trialReminderEnabled The "Trial reminder" switch (TrialReminders), on by default.
  * @param setTrialReminderEnabled Turns the trial reminder on or off.
+ * @param productUpdatesOpenedByPrompt The one-time product-updates prompt opened this visit
+ *   (SETTINGS_OPENED_BY_PRODUCT_UPDATES_PROMPT): the screen lands on that row once, and a tick
+ *   turned on during the visit records the prompt as where.
  * @param mockLocationViewModel ViewModel managing mock location simulation preferences and status.
  */
 @OptIn(ExperimentalMaterial3Api::class)
@@ -197,6 +200,7 @@ fun SettingsScreen(
     retryPlan: () -> Unit = {},
     trialReminderEnabled: Boolean = true,
     setTrialReminderEnabled: (Boolean) -> Unit = {},
+    productUpdatesOpenedByPrompt: Boolean = false,
     mockLocationViewModel: MockLocationViewModel = hiltViewModel(),
     logExportViewModel: LogExportViewModel = hiltViewModel(),
 ) {
@@ -211,6 +215,9 @@ fun SettingsScreen(
         val observer = LifecycleEventObserver { _, event ->
             if (event == Lifecycle.Event.ON_RESUME) {
                 mockLocationViewModel.refreshEligibility()
+                // as Settings shows, and as the app comes back while it does:
+                // the product-updates address confirms outside the app
+                settingsViewModel.refreshProductUpdates()
             }
         }
         lifecycleOwner.lifecycle.addObserver(observer)
@@ -280,6 +287,12 @@ fun SettingsScreen(
         releaseNotes?.noteFor((0 until locales.size()).map { locales[it] })
     }
     var isPresentingReleaseNotes by rememberSaveable { mutableStateOf(false) }
+
+    // where a product-updates tick turned on in this visit was turned on, and
+    // whether the visit the prompt opened has landed on the row yet
+    val productUpdatesSurface =
+        if (productUpdatesOpenedByPrompt) Sdk.ProductUpdatesSurfacePrompt else Sdk.ProductUpdatesSurfaceSettings
+    var productUpdatesLanded by rememberSaveable { mutableStateOf(false) }
 
     LaunchedEffect(Unit) {
         settingsViewModel.fetchDeviceInfo()
@@ -378,8 +391,20 @@ fun SettingsScreen(
         setTrialReminderEnabled = setTrialReminderEnabled,
         connectionReminders = settingsViewModel.connectionReminders.collectAsState().value,
         toggleConnectionReminders = settingsViewModel.toggleConnectionReminders,
-        allowProductUpdates = settingsViewModel.allowProductUpdates,
-        toggleAllowProductUpdates = settingsViewModel.toggleAllowProductUpdates,
+        productUpdatesRow = {
+            ProductUpdatesRow(
+                state = settingsViewModel.productUpdates,
+                errorCode = settingsViewModel.productUpdatesError,
+                updating = settingsViewModel.isUpdatingProductUpdates,
+                onCheckedChange = { checked, email ->
+                    settingsViewModel.updateProductUpdates(checked, email, productUpdatesSurface)
+                },
+                onResend = { settingsViewModel.resendProductUpdatesConfirmation(productUpdatesSurface) },
+                onEmailEdited = { settingsViewModel.clearProductUpdatesError() },
+                landHere = productUpdatesOpenedByPrompt && !productUpdatesLanded,
+                onLanded = { productUpdatesLanded = true },
+            )
+        },
         provideControlMode = settingsViewModel.provideControlMode,
         setProvideControlMode = settingsViewModel.setProvideControlMode,
         deviceName = settingsViewModel.deviceName,
@@ -687,8 +712,8 @@ private fun SettingsScreen(
     // the Connection reminders switch (ReengageInAppOwner), in every arm of their test
     connectionReminders: Boolean = true,
     toggleConnectionReminders: () -> Unit = {},
-    allowProductUpdates: Boolean,
-    toggleAllowProductUpdates: () -> Unit,
+    // the "Send me product updates" row under Stay in touch (ProductUpdatesRow)
+    productUpdatesRow: @Composable () -> Unit = {},
     provideControlMode: ProvideControlMode,
     setProvideControlMode: (ProvideControlMode) -> Unit,
     deviceName: String = "",
@@ -1579,32 +1604,16 @@ private fun SettingsScreen(
 
             Spacer(modifier = Modifier.height(32.dp))
 
-            // product updates is an account email preference — it flips a flag
-            // on the network account and collects nothing from the device
+            // product updates is an account email preference: a flag on the
+            // network account, and for a network with no email login the
+            // address they go to, which the user types and confirms
             URTextInputLabel(text = stringResource(id = R.string.stay_in_touch))
 
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Text(
-                    stringResource(id = R.string.send_product_updates),
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = Color.White
-                )
+            productUpdatesRow()
 
-                URSwitch(
-                    checked = allowProductUpdates,
-                    toggle = {
-                        toggleAllowProductUpdates()
-                    },
-                )
-            }
-
-            // the switch's 48 dp touch target fills the rest; 14 dp stays clear
-            // for the touch area of the 20 dp link button below
+            // under the plain tick, the switch's 48 dp touch target fills the
+            // rest; 14 dp stays clear for the touch area of the 20 dp link
+            // button below
             Spacer(modifier = Modifier.height(14.dp))
 
             // one row per support contact; the email comes first since Discord is unreachable in some regions
@@ -2275,8 +2284,15 @@ private fun SettingsScreenPreview() {
             notificationsAllowed = true,
             notificationsPermanentlyDenied = false,
             requestAllowNotifications = {},
-            allowProductUpdates = true,
-            toggleAllowProductUpdates = {},
+            productUpdatesRow = {
+                ProductUpdatesRow(
+                    state = ProductUpdatesRowState(showsEmail = true),
+                    errorCode = "",
+                    updating = false,
+                    onCheckedChange = { _, _ -> },
+                    onResend = {},
+                )
+            },
             provideControlMode = ProvideControlMode.AUTO,
             setProvideControlMode = {},
             showDeleteAccountDialog = false,
@@ -2352,8 +2368,6 @@ private fun SettingsScreenSupporterPreview() {
             notificationsAllowed = true,
             notificationsPermanentlyDenied = false,
             requestAllowNotifications = {},
-            allowProductUpdates = true,
-            toggleAllowProductUpdates = {},
             provideControlMode = ProvideControlMode.AUTO,
             setProvideControlMode = {},
             showDeleteAccountDialog = false,
@@ -2397,8 +2411,6 @@ private fun SettingsScreenNotificationsDisabledPreview() {
             notificationsAllowed = false,
             notificationsPermanentlyDenied = true,
             requestAllowNotifications = {},
-            allowProductUpdates = true,
-            toggleAllowProductUpdates = {},
             provideControlMode = ProvideControlMode.AUTO,
             setProvideControlMode = {},
             showDeleteAccountDialog = false,
@@ -2442,8 +2454,6 @@ private fun SettingsScreenNotificationsAllowedPreview() {
             notificationsAllowed = false,
             notificationsPermanentlyDenied = false,
             requestAllowNotifications = {},
-            allowProductUpdates = false,
-            toggleAllowProductUpdates = {},
             provideControlMode = ProvideControlMode.AUTO,
             setProvideControlMode = {},
             showDeleteAccountDialog = false,
@@ -2487,8 +2497,6 @@ private fun SettingsScreenDeleteAccountDialogPreview() {
             notificationsAllowed = false,
             notificationsPermanentlyDenied = false,
             requestAllowNotifications = {},
-            allowProductUpdates = false,
-            toggleAllowProductUpdates = {},
             provideControlMode = ProvideControlMode.AUTO,
             setProvideControlMode = {},
             networkName = "ur_network",

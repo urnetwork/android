@@ -1154,6 +1154,16 @@
     <string name="pro_features_upgrade_message">Les proxys SOCKS et WireGuard font partie de Pro. Passez à Pro pour continuer à les utiliser.</string>
     <string name="processing_payment">Traitement du paiement</string>
     <string name="processing_subscription_balance">Traitement du solde de l\'abonnement...</string>
+    <string name="product_updates_email_confirmed">Les nouveautés du produit sont envoyées à %1$s.</string>
+    <string name="product_updates_email_consent">Nous enverrons les nouveautés et astuces du produit à cette adresse dès que tu l\'auras confirmée grâce au lien que nous t\'envoyons. Tu peux te désabonner à tout moment.</string>
+    <string name="product_updates_email_empty">Saisis ton adresse e-mail pour activer cette option.</string>
+    <string name="product_updates_email_failed">Échec de l\'enregistrement. Vérifie ta connexion et réessaie.</string>
+    <string name="product_updates_email_pending">Consulte %1$s et touche le lien pour confirmer. Rien n\'est envoyé d\'ici là.</string>
+    <string name="product_updates_email_rate_limited">Nous avons déjà envoyé plusieurs liens. Réessaie plus tard.</string>
+    <string name="product_updates_email_resend">Renvoyer le lien</string>
+    <string name="product_updates_prompt_body">Ton compte n\'a pas d\'adresse e-mail. Ajoutes-en une dans les Paramètres pour recevoir les nouveautés et astuces du produit. Rien ne s\'active sans ton choix.</string>
+    <string name="product_updates_prompt_open">Ouvrir les Paramètres</string>
+    <string name="product_updates_prompt_title">Recevoir les nouveautés du produit par e-mail ?</string>
     <string name="profile">Profil</string>
     <string name="promoted_locations">Emplacements promus</string>
     <string name="provide_intro_bullet_devices">Permettez à vos appareils de partager internet entre eux</string>

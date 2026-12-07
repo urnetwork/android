@@ -1169,6 +1169,16 @@
     <string name="pro_features_upgrade_message">SOCKS and WireGuard proxies are part of Pro. Upgrade to keep using them.</string>
     <string name="processing_payment">Processing payment</string>
     <string name="processing_subscription_balance">Processing subscription balance...</string>
+    <string name="product_updates_email_confirmed">Product updates go to %1$s.</string>
+    <string name="product_updates_email_consent">We\'ll email product news and tips to this address once you confirm it from the link we send. Unsubscribe anytime.</string>
+    <string name="product_updates_email_empty">Enter your email address to turn this on.</string>
+    <string name="product_updates_email_failed">Couldn\'t save. Check your connection and try again.</string>
+    <string name="product_updates_email_pending">Check %1$s and tap the link to confirm. Nothing is sent until you do.</string>
+    <string name="product_updates_email_rate_limited">We\'ve sent several links already. Try again later.</string>
+    <string name="product_updates_email_resend">Send the link again</string>
+    <string name="product_updates_prompt_body">Your account has no email address. Add one in Settings to get product news and tips. Nothing turns on unless you choose it.</string>
+    <string name="product_updates_prompt_open">Open Settings</string>
+    <string name="product_updates_prompt_title">Get product news by email?</string>
     <string name="profile">Profile</string>
     <string name="promoted_locations">Promoted Locations</string>
     <string name="provide_intro_bullet_devices">Allow your devices to share internet with each other</string>

@@ -1154,6 +1154,16 @@
     <string name="pro_features_upgrade_message">SOCKS と WireGuard のプロキシは Pro の機能です。引き続き使うにはアップグレードしてください。</string>
     <string name="processing_payment">支払いを処理中</string>
     <string name="processing_subscription_balance">サブスクリプション残高を処理中...</string>
+    <string name="product_updates_email_confirmed">製品のアップデートは %1$s に届きます。</string>
+    <string name="product_updates_email_consent">お送りするリンクでこのアドレスを確認すると、製品のニュースとヒントをメールでお届けします。配信はいつでも停止できます。</string>
+    <string name="product_updates_email_empty">オンにするにはメールアドレスを入力してください。</string>
+    <string name="product_updates_email_failed">保存できませんでした。接続を確認してもう一度お試しください。</string>
+    <string name="product_updates_email_pending">%1$s を確認し、リンクをタップして確定してください。確定するまで何も送信されません。</string>
+    <string name="product_updates_email_rate_limited">すでに複数のリンクを送信しました。しばらくしてからもう一度お試しください。</string>
+    <string name="product_updates_email_resend">リンクを再送信</string>
+    <string name="product_updates_prompt_body">アカウントにメールアドレスがありません。設定でアドレスを追加すると、製品のニュースとヒントを受け取れます。ご自身で選ばない限り、何もオンになりません。</string>
+    <string name="product_updates_prompt_open">設定を開く</string>
+    <string name="product_updates_prompt_title">製品のニュースをメールで受け取りますか？</string>
     <string name="profile">プロフィール</string>
     <string name="promoted_locations">プロモーションロケーション</string>
     <string name="provide_intro_bullet_devices">自分のデバイス同士でインターネットを共有できるようにする</string>

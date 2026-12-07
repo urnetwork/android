@@ -1154,6 +1154,16 @@
     <string name="pro_features_upgrade_message">SOCKS 和 WireGuard 代理属于 Pro 功能。升级即可继续使用。</string>
     <string name="processing_payment">正在处理付款</string>
     <string name="processing_subscription_balance">正在处理订阅余额...</string>
+    <string name="product_updates_email_confirmed">产品更新将发送至 %1$s。</string>
+    <string name="product_updates_email_consent">你通过我们发送的链接确认此地址后，我们会将产品新闻和使用技巧发送到这里。你可以随时退订。</string>
+    <string name="product_updates_email_empty">输入你的电子邮箱地址即可开启。</string>
+    <string name="product_updates_email_failed">无法保存。请检查网络连接后重试。</string>
+    <string name="product_updates_email_pending">请查收 %1$s 中的邮件并点击链接确认。确认前我们不会发送任何内容。</string>
+    <string name="product_updates_email_rate_limited">我们已发送多条链接，请稍后再试。</string>
+    <string name="product_updates_email_resend">重新发送链接</string>
+    <string name="product_updates_prompt_body">你的账户没有电子邮箱地址。在设置中添加一个，即可接收产品新闻和使用技巧。除非你自己选择，否则不会开启任何内容。</string>
+    <string name="product_updates_prompt_open">打开设置</string>
+    <string name="product_updates_prompt_title">通过邮件接收产品新闻？</string>
     <string name="profile">个人资料</string>
     <string name="promoted_locations">推荐地点</string>
     <string name="provide_intro_bullet_devices">允许您的设备彼此共享网络</string>

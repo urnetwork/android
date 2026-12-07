@@ -1154,6 +1154,16 @@
     <string name="pro_features_upgrade_message">پروکسی‌های SOCKS و WireGuard بخشی از Pro هستند. برای ادامهٔ استفاده از آن‌ها، حساب خود را ارتقا دهید.</string>
     <string name="processing_payment">در حال پردازش پرداخت</string>
     <string name="processing_subscription_balance">در حال پردازش موجودی اشتراک...</string>
+    <string name="product_updates_email_confirmed">به‌روزرسانی‌های محصول به %1$s ارسال می‌شود.</string>
+    <string name="product_updates_email_consent">پس از اینکه این نشانی را با پیوندی که می‌فرستیم تأیید کنید، اخبار و نکات محصول را به آن ایمیل می‌کنیم. هر زمان بخواهید می‌توانید لغو اشتراک کنید.</string>
+    <string name="product_updates_email_empty">برای روشن کردن این گزینه، نشانی ایمیل خود را وارد کنید.</string>
+    <string name="product_updates_email_failed">ذخیره نشد. اتصال خود را بررسی کنید و دوباره امتحان کنید.</string>
+    <string name="product_updates_email_pending">صندوق %1$s را بررسی کنید و برای تأیید روی پیوند بزنید. تا آن زمان چیزی ارسال نمی‌شود.</string>
+    <string name="product_updates_email_rate_limited">تاکنون چند پیوند فرستاده‌ایم. بعداً دوباره امتحان کنید.</string>
+    <string name="product_updates_email_resend">ارسال دوباره پیوند</string>
+    <string name="product_updates_prompt_body">حساب شما نشانی ایمیل ندارد. برای دریافت اخبار و نکات محصول، در تنظیمات یکی اضافه کنید. تا خودتان انتخاب نکنید، چیزی روشن نمی‌شود.</string>
+    <string name="product_updates_prompt_open">باز کردن تنظیمات</string>
+    <string name="product_updates_prompt_title">اخبار محصول را با ایمیل می‌خواهید؟</string>
     <string name="profile">نمایه</string>
     <string name="promoted_locations">مکان‌های ویژه</string>
     <string name="provide_intro_bullet_devices">اجازه دهید دستگاه‌هایتان اینترنت را با یکدیگر به اشتراک بگذارند</string>

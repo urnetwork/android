@@ -1154,6 +1154,16 @@
     <string name="pro_features_upgrade_message">พร็อกซี SOCKS และ WireGuard เป็นส่วนหนึ่งของ Pro อัปเกรดเพื่อใช้งานต่อ</string>
     <string name="processing_payment">กำลังดำเนินการชำระเงิน</string>
     <string name="processing_subscription_balance">กำลังประมวลผลยอดเงินสำหรับการสมัครสมาชิก...</string>
+    <string name="product_updates_email_confirmed">ข้อมูลอัปเดตผลิตภัณฑ์จะส่งไปที่ %1$s</string>
+    <string name="product_updates_email_consent">เราจะส่งข่าวสารและเคล็ดลับของผลิตภัณฑ์ไปที่อีเมลนี้หลังจากคุณยืนยันผ่านลิงก์ที่เราส่งให้ ยกเลิกการรับได้ทุกเมื่อ</string>
+    <string name="product_updates_email_empty">ใส่อีเมลของคุณเพื่อเปิดใช้</string>
+    <string name="product_updates_email_failed">บันทึกไม่สำเร็จ ตรวจสอบการเชื่อมต่อแล้วลองอีกครั้ง</string>
+    <string name="product_updates_email_pending">ตรวจสอบ %1$s แล้วแตะลิงก์เพื่อยืนยัน เราจะไม่ส่งอะไรจนกว่าคุณจะยืนยัน</string>
+    <string name="product_updates_email_rate_limited">เราส่งลิงก์ไปหลายครั้งแล้ว โปรดลองอีกครั้งภายหลัง</string>
+    <string name="product_updates_email_resend">ส่งลิงก์อีกครั้ง</string>
+    <string name="product_updates_prompt_body">บัญชีของคุณยังไม่มีอีเมล เพิ่มอีเมลในการตั้งค่าเพื่อรับข่าวสารและเคล็ดลับของผลิตภัณฑ์ จะไม่มีอะไรเปิดใช้งานจนกว่าคุณจะเลือกเอง</string>
+    <string name="product_updates_prompt_open">เปิดการตั้งค่า</string>
+    <string name="product_updates_prompt_title">รับข่าวสารผลิตภัณฑ์ทางอีเมลไหม</string>
     <string name="profile">โปรไฟล์</string>
     <string name="promoted_locations">พื้นที่ที่ได้รับการโปรโมท</string>
     <string name="provide_intro_bullet_devices">ให้อุปกรณ์ของคุณแชร์อินเทอร์เน็ตกันเอง</string>

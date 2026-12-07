@@ -1,10 +1,12 @@
 package com.bringyour.network.analytics
 
 import android.content.Context
+import com.bringyour.network.BuildConfig
 import com.bringyour.sdk.ClientEvent
 import com.bringyour.sdk.ClientEventQueue
 import com.bringyour.sdk.PurchaseAttempt
 import com.bringyour.sdk.Sdk
+import java.util.Locale
 
 /**
  * The app's product events (mmm/onboarding/PLAN.md "Optimization loop"): one
@@ -43,6 +45,19 @@ object ClientEvents {
     const val PRODUCT_STRIPE_PRO = "pro"
 
     private const val PREFS = "client_events"
+
+    /**
+     * This build's version, as the queue reports it with every event
+     * (MainApplication.updateActiveNetworkSpace), and a product-updates
+     * consent with its words (SettingsViewModel): one source, so the two
+     * never differ.
+     */
+    val appVersion: String
+        get() = BuildConfig.VERSION_NAME
+
+    /** The app's language now, a BCP 47 tag, reported as [appVersion] is. */
+    val locale: String
+        get() = Locale.getDefault().toLanguageTag()
 
     @Volatile
     private var queueProvider: () -> ClientEventQueue? = { null }
