@@ -16,8 +16,8 @@ import java.util.regex.Pattern
  *   level, an OEM restriction, a harness with no lan peer for it) is a skip
  *   with its reason, never a silent pass;
  * - the readers of the answers the cases assert on: the shell's interface
- *   listing and settings, the tunnel's routes, the lan peer's banner and the
- *   reach probe's answer.
+ *   listing and settings, the tunnel's routes, the lan peer's banner, the
+ *   reach probe's answer and the app's network country reports in logcat.
  * Every timing value lives in DeviceCheckSettings.
  */
 
@@ -25,6 +25,7 @@ internal enum class DeviceCheckCase(val wireValue: String) {
     SIGN_IN_DEVICE("sign-in-device"),
     RAPID_RECONNECT("rapid-reconnect"),
     AIRPLANE_MODE("airplane-mode"),
+    NETWORK_COUNTRY("network-country"),
     LOCAL_ROUTES("local-routes"),
     SHARED_ADDRESS_SPACE("shared-address-space"),
     VPN_CONSENT("vpn-consent"),
@@ -289,6 +290,28 @@ internal fun parseSettingsFlag(output: String): Boolean? = when (output.trim()) 
     "0", "null", "" -> false
     else -> null
 }
+
+/** One network country report the app logged: when, the thread that made it, and the country. */
+internal data class NetworkCountryReportLine(val wallMillis: Long, val threadId: Int, val countryCode: String)
+
+// logcat's threadtime format with epoch times: seconds.millis, pid, tid,
+// level, tag, then MainApplication's report line (networkCountryReporter)
+private val networkCountryReportPattern =
+    Regex("""^\s*(\d+)\.(\d{3})\d*\s+(\d+)\s+(\d+)\s+[VDIWEF]\s+.*?: network country = "([a-z]*)"\s*$""")
+
+/**
+ * The network country reports in `logcat -v threadtime -v epoch` output made
+ * by process [pid] at or after [sinceWallMillis], in order; every other line
+ * is skipped.
+ */
+internal fun parseNetworkCountryReports(logcat: String, pid: Int, sinceWallMillis: Long): List<NetworkCountryReportLine> =
+    logcat.lineSequence().mapNotNull { line ->
+        val match = networkCountryReportPattern.matchEntire(line) ?: return@mapNotNull null
+        val (seconds, millis, linePid, threadId, countryCode) = match.destructured
+        val wallMillis = seconds.toLong() * 1000 + millis.toLong()
+        if (linePid.toInt() != pid || wallMillis < sinceWallMillis) return@mapNotNull null
+        NetworkCountryReportLine(wallMillis = wallMillis, threadId = threadId.toInt(), countryCode = countryCode)
+    }.toList()
 
 /** The system's Always-on VPN setting: the app it names, if any, and lockdown. */
 internal data class AlwaysOnSetting(val packageName: String?, val lockdown: Boolean)

@@ -148,6 +148,10 @@ account signed in through the UI:
 - `airplane-mode`: connected, airplane mode on for 10 s and off
   (`cmd connectivity airplane-mode` from the shell identity): the request holds,
   Connected again within 30 s, pages load, no app-not-responding record.
+- `network-country`: disconnected, airplane mode on and off: every network
+  country report the app makes meanwhile comes from its network country thread,
+  never the main thread; a cellular network that is back has its country
+  reported (a SKIP when it comes back on Wi-Fi); no app-not-responding record.
 - `local-routes`: connected, the lan peer answers outside the tunnel while a
   public site goes through it.
 - `shared-address-space`: connected, the tunnel's routes leave 100.64.0.0/10

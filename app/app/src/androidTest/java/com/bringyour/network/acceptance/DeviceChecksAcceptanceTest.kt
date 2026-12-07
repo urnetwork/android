@@ -4,6 +4,7 @@ import android.content.Intent
 import android.graphics.Bitmap
 import android.net.VpnService
 import android.os.Build
+import android.os.Process
 import android.os.SystemClock
 import android.util.Log
 import androidx.compose.ui.test.ComposeTimeoutException
@@ -25,6 +26,7 @@ import com.bringyour.network.LoginActivity
 import com.bringyour.network.LoginStartupState
 import com.bringyour.network.MainActivity
 import com.bringyour.network.MainApplication
+import com.bringyour.network.NETWORK_COUNTRY_THREAD_NAME
 import com.bringyour.network.QuickConnectActivity
 import com.bringyour.network.R
 import com.bringyour.network.ui.POST_LOGIN_INTRO_CLOSE_TAG
@@ -67,6 +69,11 @@ import org.junit.runner.RunWith
  *   (cmd connectivity airplane-mode), then off: the request is never dropped,
  *   Connected again within 30 s, pages load through the tunnel, and the app
  *   has no app-not-responding record.
+ * - network-country: disconnected, airplane mode on and off, so the default
+ *   network is lost and back: every network country report the app makes
+ *   meanwhile comes from the network country's thread, never the main thread,
+ *   a cellular network that is back has its country reported, and the app has
+ *   no app-not-responding record.
  * - local-routes: connected, the harness's lan peer answers with this run's
  *   nonce (outside the tunnel; the tunnel's routes leave it alone) while a
  *   public site goes through the tunnel.
@@ -226,6 +233,7 @@ class DeviceChecksAcceptanceTest {
             DeviceCheckCase.SIGN_IN_DEVICE -> signInDevice(findings)
             DeviceCheckCase.RAPID_RECONNECT -> rapidReconnect(findings)
             DeviceCheckCase.AIRPLANE_MODE -> airplaneMode(inputs, findings)
+            DeviceCheckCase.NETWORK_COUNTRY -> networkCountry(inputs, findings)
             DeviceCheckCase.LOCAL_ROUTES -> localRoutes(inputs, findings)
             DeviceCheckCase.SHARED_ADDRESS_SPACE -> sharedAddressSpace(inputs, findings)
             DeviceCheckCase.VPN_CONSENT -> vpnConsent(findings)
@@ -366,6 +374,100 @@ class DeviceChecksAcceptanceTest {
         }
         tapDisconnect(settings.uiTimeoutMillis)
         waitDisconnected(settings.uiTimeoutMillis)
+    }
+
+    /**
+     * The network country followed off the main thread (MainApplication's
+     * networkCountry; factury crash/android A18): signed in and disconnected,
+     * airplane mode on and off, so the default network is lost and comes back
+     * and the default network callback delivers. Every network country report
+     * the app made meanwhile (its `network country = "<code>"` log line) came
+     * from the network country's thread, never the main thread; a cellular
+     * network that is back has its country reported; and the app has no
+     * app-not-responding record. A device whose network comes back on Wi-Fi,
+     * whose country is not reported, has nothing new to report: that step is
+     * a skip.
+     */
+    private fun networkCountry(inputs: DeviceCheckInputs, findings: DeviceCheckFindings) {
+        airplaneModeSkipReason(Build.VERSION.SDK_INT, inputs.adbTransport)?.let {
+            findings.skip(it)
+            return
+        }
+        val original = system.airplaneModeOn() ?: throw AssertionError("the shell could not read airplane mode")
+        if (original) {
+            findings.skip("${DEVICE_CHECK_CAPABILITY_PREFIX}the device was already in airplane mode")
+            return
+        }
+        signIn()
+        ensureDisconnected()
+
+        val startedWallMillis = System.currentTimeMillis()
+        airplaneModeChanged = true
+        system.setAirplaneMode(true)
+        if (!system.waitUntil(settings.settingsTimeoutMillis) { system.airplaneModeOn() == true }) {
+            findings.skip("${DEVICE_CHECK_CAPABILITY_PREFIX}the shell's cmd connectivity airplane-mode did not turn airplane mode on")
+            return
+        }
+        val networkLost = system.waitUntil(settings.airplaneHoldMillis) { system.underlyingInternetNetworkCount() == 0 }
+        system.setAirplaneMode(false)
+        check(system.waitUntil(settings.settingsTimeoutMillis) { system.airplaneModeOn() == false }) {
+            "airplane mode did not turn off from the shell"
+        }
+        airplaneModeChanged = false
+        if (!system.waitUntil(settings.airplaneReconnectTimeoutMillis) { 0 < system.underlyingInternetNetworkCount() }) {
+            findings.fail("no network came back within ${seconds(settings.airplaneReconnectTimeoutMillis)} of airplane mode off")
+        }
+        if (!networkLost) {
+            findings.skip(
+                "${DEVICE_CHECK_CAPABILITY_PREFIX}the device kept a network in airplane mode " +
+                    "(Wi-Fi stays on in airplane mode here), so no network loss was delivered",
+            )
+        }
+
+        // a cellular network that is back: its country, once telephony has
+        // registered it, reported by the callback's deliveries
+        val expectedCountryCode = system.cellularNetworkCountryCode()
+        if (expectedCountryCode == null) {
+            findings.skip(
+                "${DEVICE_CHECK_CAPABILITY_PREFIX}the default network came back on a network that is not " +
+                    "cellular (or not registered), whose country the app does not report",
+            )
+        } else if (
+            system.waitUntil(settings.uiTimeoutMillis) {
+                system.networkCountryReports(startedWallMillis).any { it.countryCode == expectedCountryCode }
+            }
+        ) {
+            findings.pass("the cellular network that came back had its country reported (\"$expectedCountryCode\")")
+        } else {
+            findings.fail(
+                "the cellular network's country \"$expectedCountryCode\" was not reported within " +
+                    seconds(settings.uiTimeoutMillis),
+            )
+        }
+
+        // every report since, by the thread that made it
+        val reports = system.networkCountryReports(startedWallMillis)
+        val onMain = reports.filter { it.threadId == Process.myPid() }
+        val elsewhere = reports.filter {
+            it.threadId != Process.myPid() && system.threadName(it.threadId) != NETWORK_COUNTRY_THREAD_NAME
+        }
+        when {
+            onMain.isNotEmpty() -> findings.fail(
+                "${onMain.size} network country reports were made on the main thread " +
+                    "(${onMain.joinToString { "\"${it.countryCode}\"" }})",
+            )
+            elsewhere.isNotEmpty() -> findings.fail(
+                "network country reports were made off the network country's thread: " +
+                    elsewhere.joinToString { "\"${it.countryCode}\" on ${system.threadName(it.threadId) ?: "an ended thread"}" },
+            )
+            reports.isEmpty() -> findings.skip(
+                "${DEVICE_CHECK_CAPABILITY_PREFIX}the network country did not change while the network " +
+                    "went and came back, so the app made no report to place",
+            )
+            else -> findings.pass("${reports.size} network country reports, each on the network country's thread")
+        }
+        val anr = system.anrEvidence(appLabel, startedWallMillis)
+        if (anr == null) findings.pass("no app-not-responding") else findings.fail(anr)
     }
 
     /** Connected: the lan peer answers outside the tunnel, a public site goes through it. */

@@ -9,13 +9,17 @@ import android.net.NetworkCapabilities
 import android.net.RouteInfo
 import android.os.Build
 import android.os.ParcelFileDescriptor
+import android.os.Process
 import android.os.SystemClock
 import android.provider.Settings
+import android.telephony.TelephonyManager
 import androidx.test.uiautomator.By
 import androidx.test.uiautomator.UiDevice
 import androidx.test.uiautomator.UiObject2
 import androidx.test.uiautomator.Until
+import com.bringyour.network.networkCountryCodeFor
 import java.io.ByteArrayOutputStream
+import java.io.File
 import java.net.Inet4Address
 import java.net.InetAddress
 import java.util.regex.Pattern
@@ -144,6 +148,36 @@ internal class DeviceCheckSystem(
     fun setAirplaneMode(on: Boolean) {
         shell("cmd connectivity airplane-mode ${if (on) "enable" else "disable"}")
     }
+
+    /**
+     * The country the app reports for the default network now, as the app
+     * selects it (networkCountryCodeFor): the network country while the
+     * default network is cellular and telephony has registered it; null
+     * otherwise.
+     */
+    fun cellularNetworkCountryCode(): String? {
+        val manager = connectivityManager
+        val capabilities = manager.activeNetwork?.let { manager.getNetworkCapabilities(it) } ?: return null
+        if (!capabilities.hasTransport(NetworkCapabilities.TRANSPORT_CELLULAR)) return null
+        val networkCountryIso = context.getSystemService(TelephonyManager::class.java)?.networkCountryIso
+        return networkCountryCodeFor(isCellular = true, networkCountryIso = networkCountryIso).ifEmpty { null }
+    }
+
+    /**
+     * The app's network country reports since `sinceWallMillis`, as logcat
+     * holds them for this process (the instrumentation runs in the app's),
+     * each with the id of the thread that made it.
+     */
+    fun networkCountryReports(sinceWallMillis: Long): List<NetworkCountryReportLine> {
+        val pid = Process.myPid()
+        // the shell splits a command on its spaces: the pattern has none
+        val logcat = shell("logcat -d -v threadtime -v epoch --pid=$pid -e network.country.=")
+        return parseNetworkCountryReports(logcat, pid, sinceWallMillis)
+    }
+
+    /** The name of this process's thread `threadId`; null once it has ended. */
+    fun threadName(threadId: Int): String? =
+        runCatching { File("/proc/self/task/$threadId/comm").readText().trim() }.getOrNull()
 
     /** The app's ACTIVATE_VPN app op mode (allow, ignore, deny, default), as appops prints it. */
     fun activateVpnAppOpMode(): String {
