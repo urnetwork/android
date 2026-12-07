@@ -106,7 +106,10 @@ import kotlinx.coroutines.delay
 @Composable
 fun ProviderLocationsScreen(
     navController: NavController,
+    // a location's color on the page (themed), and as the sdk gives it, for
+    // the globe's land
     getLocationColor: (String) -> Color,
+    getLocationDataColor: (String) -> Color = getLocationColor,
     mockLocationSection: @Composable (() -> Unit)? = null,
     stayingClientId: String? = null,
     onStayOnExit: ((ConnectLocation) -> Unit)? = null,
@@ -215,7 +218,8 @@ fun ProviderLocationsScreen(
                 selectedClientId = selectedClientId,
                 onSelect = { viewModel.select(it) },
                 onStep = { viewModel.step(it) },
-                getLocationColor = getLocationColor,
+                // the globe's marks sit on its land, a surface of their own
+                getLocationColor = getLocationDataColor,
                 modifier = Modifier
                     .width(globeWidth)
                     .align(Alignment.CenterHorizontally),

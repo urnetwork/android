@@ -100,6 +100,7 @@ import com.bringyour.network.ui.theme.TopBarTitleTextStyle
 import com.bringyour.network.ui.theme.PageBackground
 import com.bringyour.network.ui.theme.OnAccent
 import com.bringyour.network.ui.theme.TextPrimary
+import com.bringyour.network.ui.theme.themedDataColor
 import com.bringyour.network.ui.wallet.BittensorKeySignOut
 import com.bringyour.network.utils.relativeTime
 import com.bringyour.sdk.Sdk
@@ -506,9 +507,12 @@ private fun SessionRow(
             Toast.makeText(context, R.string.copied, Toast.LENGTH_SHORT).show()
         }
     }
-    val circleColor = remember(row.countryCode) {
-        Color(sessionCountryArgb(row.countryCode) { Sdk.getColorHex(it) })
-    }
+    // the sdk's color, as the theme draws it (themedDataColor), read where it draws
+    val circleColor = themedDataColor(
+        remember(row.countryCode) {
+            Color(sessionCountryArgb(row.countryCode) { Sdk.getColorHex(it) })
+        }
+    )
 
     SwipeToRevealRow(
         onAction = onSignOut,

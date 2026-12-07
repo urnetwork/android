@@ -70,6 +70,7 @@ import kotlinx.coroutines.withContext
 import com.bringyour.network.ui.connect.AccountSignInNotices
 import com.bringyour.network.ui.connect.connectRequested
 import com.bringyour.network.ui.connect.runOnDevice
+import com.bringyour.network.ui.theme.AppAppearance
 
 @RequiresApi(Build.VERSION_CODES.S)
 private class DefaultNetworkTelephonyCallback(
@@ -1280,6 +1281,10 @@ class MainApplication : Application(), Configuration.Provider {
             Log.i(TAG, "Deferring cold application initialization until VPN foreground promotion")
             return
         }
+        // the appearance setting as the app's night mode, before any activity:
+        // its mirror, since the sdk is not ready yet (AppAppearance). A
+        // process the VPN service started applies it with its first activity
+        AppAppearance.applyAtStart(this)
         // the sdk's startup on its own thread, the rest posted to the main
         // thread when it ends: the component this process was started for (a
         // job, a widget update, the tile, a broadcast) runs first, within its

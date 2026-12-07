@@ -34,6 +34,7 @@ import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import javax.inject.Inject
 import com.bringyour.network.ui.theme.TextPrimary
+import com.bringyour.network.ui.theme.themedDataColor
 
 @HiltViewModel
 class LocationsListViewModel @Inject constructor(
@@ -164,7 +165,11 @@ class LocationsListViewModel @Inject constructor(
         }
     }
 
-    val getLocationColor: (String) -> Color = { color ->
+    /**
+     * A location's color as the sdk gives it (the locations view controller's
+     * GetColorHex), for a surface of its own: the provider globe's land.
+     */
+    val getLocationDataColor: (String) -> Color = { color ->
         val hex = locationsVc?.getColorHex(color)
         if (hex != null) {
             try {
@@ -175,6 +180,14 @@ class LocationsListViewModel @Inject constructor(
         } else {
             TextPrimary
         }
+    }
+
+    /**
+     * A location's color as the theme draws it on its page, sheets and cards:
+     * darkened in the light theme until it reads there (themedDataColor).
+     */
+    val getLocationColor: (String) -> Color = { color ->
+        themedDataColor(getLocationDataColor(color))
     }
 
     private val makeConnectLocationCollection: (ConnectLocationList) -> Collection<ConnectLocation> = { list ->

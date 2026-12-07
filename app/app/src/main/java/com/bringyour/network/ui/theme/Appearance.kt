@@ -1,14 +1,18 @@
 package com.bringyour.network.ui.theme
 
 import android.app.Activity
+import android.app.UiModeManager
 import android.content.Context
 import android.content.ContextWrapper
 import android.content.res.Configuration
 import android.graphics.drawable.ColorDrawable
+import android.os.Build
+import androidx.appcompat.app.AppCompatDelegate
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.graphics.toArgb
+import androidx.core.content.edit
 import androidx.core.view.WindowCompat
 import com.bringyour.network.MainApplication
 import java.util.concurrent.Executors
@@ -51,6 +55,18 @@ enum class Appearance(
  * between never reads an older one back. This process is the setting's only
  * writer, so the sdk's change listener has nothing to add.
  *
+ * The sdk's value is mirrored in a preference on this device, written
+ * whenever the value changes (a choice, or a read of the sdk that differs),
+ * because the sdk is not ready when the process starts and the system draws
+ * the starting window before any of it. At the start ([applyAtStart], from
+ * Application.onCreate before any activity) the mirror is the app's night
+ * mode: the platform's per-app night mode on Android 12 and later
+ * (UiModeManager.setApplicationNightMode, which the system keeps and draws
+ * the next start's starting window with), AppCompat's default night mode
+ * before (the app's windows from their creation). The same is applied on
+ * every change, which recreates the windows whose night mode changes, as a
+ * change of the device's does.
+ *
  * [apply] gives an activity's window its theme before the window's content:
  * [URTheme]'s colors, the window's background (behind the content before its
  * first frame and during transitions) and the system bars' icons, dark on the
@@ -59,29 +75,63 @@ enum class Appearance(
  * local state) is ready. A change of the device's dark mode recreates the
  * activity (its manifest entry does not handle uiMode), which applies it
  * again, so Auto follows the device. [set] keeps a new value and applies it
- * to the activity it is chosen in, whose content recolors in place.
+ * to the activity it is chosen in, whose content recolors at once.
  *
  * Main thread only.
  */
 object AppAppearance {
 
-    /** The setting: Auto until it is read from the sdk; snapshot state for the Settings row. */
+    private const val MIRROR_PREFERENCES = "appearance"
+    private const val MIRROR_KEY = "appearance"
+
+    /**
+     * The setting: the mirror's until the sdk is read, else Auto; snapshot
+     * state for the Settings row.
+     */
     var appearance: Appearance by mutableStateOf(Appearance.Auto)
         private set
 
     // whether [appearance] holds the kept value: read from the sdk, or chosen here
     private var known = false
 
+    // whether the process applied the mirror ([applyAtStart])
+    private var started = false
+
     // the sdk's writes, one at a time in the order chosen
     private val writer = Executors.newSingleThreadExecutor()
 
+    /**
+     * At the process's start, before any activity: the mirrored setting as
+     * the app's night mode and as [appearance] until the sdk is read. Once per
+     * process; an activity created first (a process the VPN service started)
+     * applies it itself.
+     */
+    fun applyAtStart(context: Context) {
+        if (started) {
+            return
+        }
+        started = true
+        val mirrored = readMirror(context) ?: return
+        if (!known) {
+            appearance = mirrored
+        }
+        applyNightMode(context, mirrored)
+    }
+
     /** Applies the setting to [activity]'s window. */
     fun apply(activity: Activity) {
+        applyAtStart(activity)
         if (!known) {
             val localState = localState(activity)
             if (localState != null) {
-                appearance = Appearance.fromStored(runCatching { localState.appearance }.getOrNull())
+                val stored = Appearance.fromStored(runCatching { localState.appearance }.getOrNull())
+                appearance = stored
                 known = true
+                // the sdk's value is the setting: the mirror and the night mode follow it
+                if (readMirror(activity) != stored) {
+                    writeMirror(activity, stored)
+                    applyNightMode(activity, stored)
+                }
             }
         }
         draw(activity, appearance)
@@ -99,7 +149,9 @@ object AppAppearance {
                 runCatching { localState.setAppearance(value.stored) }
             }
         }
+        writeMirror(context, value)
         activityOf(context)?.let { activity -> draw(activity, value) }
+        applyNightMode(context, value)
     }
 
     private fun draw(activity: Activity, value: Appearance) {
@@ -113,6 +165,43 @@ object AppAppearance {
             isAppearanceLightStatusBars = !colors.isDark
             isAppearanceLightNavigationBars = !colors.isDark
         }
+    }
+
+    // the setting as the app's night mode: Auto follows the device
+    private fun applyNightMode(context: Context, value: Appearance) {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+            val uiModeManager = context.getSystemService(UiModeManager::class.java) ?: return
+            runCatching {
+                uiModeManager.setApplicationNightMode(
+                    when (value) {
+                        Appearance.Dark -> UiModeManager.MODE_NIGHT_YES
+                        Appearance.Light -> UiModeManager.MODE_NIGHT_NO
+                        Appearance.Auto -> UiModeManager.MODE_NIGHT_AUTO
+                    }
+                )
+            }
+        } else {
+            AppCompatDelegate.setDefaultNightMode(
+                when (value) {
+                    Appearance.Dark -> AppCompatDelegate.MODE_NIGHT_YES
+                    Appearance.Light -> AppCompatDelegate.MODE_NIGHT_NO
+                    Appearance.Auto -> AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM
+                }
+            )
+        }
+    }
+
+    // the mirror: null when there is none yet
+    private fun readMirror(context: Context): Appearance? =
+        context.applicationContext
+            .getSharedPreferences(MIRROR_PREFERENCES, Context.MODE_PRIVATE)
+            .getString(MIRROR_KEY, null)
+            ?.let { Appearance.fromStored(it) }
+
+    private fun writeMirror(context: Context, value: Appearance) {
+        context.applicationContext
+            .getSharedPreferences(MIRROR_PREFERENCES, Context.MODE_PRIVATE)
+            .edit { putString(MIRROR_KEY, value.stored) }
     }
 
     // the network space's local state, once the application state restored it
