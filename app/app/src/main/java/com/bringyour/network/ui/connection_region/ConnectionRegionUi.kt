@@ -44,6 +44,7 @@ import com.bringyour.network.ui.components.FoldSafeAlertDialog
 import com.bringyour.network.ui.theme.MainTintedBackgroundBase
 import com.bringyour.network.ui.theme.TextFaint
 import com.bringyour.network.ui.theme.TextMuted
+import com.bringyour.network.ui.theme.TextPrimary
 import com.bringyour.network.utils.sdkStringListToList
 import com.bringyour.sdk.Sdk
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -173,7 +174,7 @@ fun ConnectionRegionSettingsRow(
             Text(
                 regionLabel(model.selected),
                 style = MaterialTheme.typography.bodyMedium,
-                color = Color.White,
+                color = TextPrimary,
                 modifier = Modifier.weight(1f)
             )
             Icon(Icons.Filled.ArrowDropDown, contentDescription = null, tint = TextMuted)

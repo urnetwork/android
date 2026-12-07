@@ -73,7 +73,6 @@ import com.bringyour.network.ui.connection_region.ConnectionRegionSettingsRow
 import com.bringyour.network.ui.components.URSwitch
 import com.bringyour.network.ui.components.URTextInput
 import com.bringyour.network.ui.theme.Amber
-import com.bringyour.network.ui.theme.Black
 import com.bringyour.network.ui.theme.Green
 import com.bringyour.network.ui.theme.MainTintedBackgroundBase
 import com.bringyour.network.ui.theme.Pink
@@ -81,6 +80,8 @@ import com.bringyour.network.ui.theme.TextDanger
 import com.bringyour.network.ui.theme.TextFaint
 import com.bringyour.network.ui.theme.TextMuted
 import com.bringyour.network.ui.theme.TopBarTitleTextStyle
+import com.bringyour.network.ui.theme.PageBackground
+import com.bringyour.network.ui.theme.TextPrimary
 import com.bringyour.network.utils.isIpAddressValue
 import com.bringyour.sdk.Sdk
 import kotlinx.coroutines.delay
@@ -195,11 +196,11 @@ fun DnsSettingsScreen(
                     }
                 },
                 colors = TopAppBarDefaults.topAppBarColors(
-                    containerColor = Black
+                    containerColor = PageBackground
                 ),
             )
         },
-        containerColor = Black
+        containerColor = PageBackground
     ) { innerPadding ->
 
         val currentDraft = draft
@@ -240,7 +241,7 @@ fun DnsSettingsScreen(
                 Text(
                     stringResource(id = R.string.traffic_dns),
                     style = MaterialTheme.typography.titleMedium,
-                    color = Color.White
+                    color = TextPrimary
                 )
 
                 Spacer(modifier = Modifier.height(12.dp))
@@ -534,7 +535,7 @@ private fun DnsSelectionPanel(
                 headline,
                 style = MaterialTheme.typography.bodyLarge,
                 // the preset is failing: closed, or failed over to URnetwork's dns
-                color = if (status.showUseDefault) Amber else Color.White
+                color = if (status.showUseDefault) Amber else TextPrimary
             )
         }
 
@@ -552,7 +553,7 @@ private fun DnsSelectionPanel(
             Text(
                 verification,
                 style = MaterialTheme.typography.bodyMedium,
-                color = Color.White
+                color = TextPrimary
             )
         }
 
@@ -600,7 +601,7 @@ private fun DnsSelectionPanel(
                     dnsPresetName(status.name),
                 ),
                 style = MaterialTheme.typography.bodyMedium,
-                color = Color.White
+                color = TextPrimary
             )
             Text(
                 stringResource(id = R.string.dns_blocked_count_floor_note),
@@ -764,7 +765,7 @@ private fun DnsPickRow(
             Text(
                 label,
                 style = MaterialTheme.typography.bodyLarge,
-                color = Color.White
+                color = TextPrimary
             )
             if (copy != null) {
                 Text(
@@ -788,8 +789,9 @@ private fun DnsPickRow(
 private fun DnsPresetFacts(preset: DnsPresetUi) {
     val jurisdiction = stringResource(id = R.string.dns_preset_jurisdiction, preset.jurisdiction)
     val privacy = stringResource(id = R.string.dns_preset_privacy_link)
-    val facts = remember(jurisdiction, privacy, preset.privacyUrl) {
-        val linkStyle = SpanStyle(color = Pink)
+    val linkColor = Pink
+    val facts = remember(jurisdiction, privacy, preset.privacyUrl, linkColor) {
+        val linkStyle = SpanStyle(color = linkColor)
         buildAnnotatedString {
             append(jurisdiction)
             if (preset.privacyUrl.isNotEmpty()) {
@@ -1137,7 +1139,7 @@ private fun DnsToggleRow(
             Text(
                 label,
                 style = MaterialTheme.typography.bodyMedium,
-                color = Color.White
+                color = TextPrimary
             )
             if (detail != null) {
                 Spacer(modifier = Modifier.width(6.dp))
@@ -1192,7 +1194,7 @@ private fun RegionalServerRow(
                     Text(
                         server.name,
                         style = MaterialTheme.typography.bodyMedium,
-                        color = Color.White
+                        color = TextPrimary
                     )
                     Spacer(modifier = Modifier.width(6.dp))
                     Text(
@@ -1296,7 +1298,7 @@ private fun EditableValueList(
                 Text(
                     value,
                     style = TextStyle(fontSize = 13.sp, fontFamily = FontFamily.Monospace),
-                    color = Color.White,
+                    color = TextPrimary,
                     modifier = Modifier.weight(1f)
                 )
                 Icon(

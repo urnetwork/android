@@ -84,10 +84,12 @@ import com.bringyour.network.ui.components.URSwitch
 import com.bringyour.network.ui.components.URTextInput
 import com.bringyour.network.ui.components.URTextInputLabel
 import com.bringyour.network.ui.components.tabletReadableColumn
-import com.bringyour.network.ui.theme.Black
 import com.bringyour.network.ui.theme.BlueMedium
 import com.bringyour.network.ui.theme.TextMuted
 import com.bringyour.network.ui.theme.TopBarTitleTextStyle
+import com.bringyour.network.ui.theme.PageBackground
+import com.bringyour.network.ui.theme.MediumOverlay
+import com.bringyour.network.ui.theme.TextPrimary
 import com.bringyour.network.utils.formatByteCountCompact
 import com.bringyour.network.utils.formatByteRate
 import com.bringyour.sdk.Sdk
@@ -161,11 +163,11 @@ fun HotspotProxyScreen(
                     }
                 },
                 colors = TopAppBarDefaults.topAppBarColors(
-                    containerColor = Black
+                    containerColor = PageBackground
                 ),
             )
         },
-        containerColor = Black
+        containerColor = PageBackground
     ) { innerPadding ->
         HotspotProxyContent(
             status = viewModel.status,
@@ -233,7 +235,7 @@ private fun HotspotProxyContent(
             Text(
                 stringResource(id = R.string.hotspot_proxy_share),
                 style = MaterialTheme.typography.bodyMedium,
-                color = Color.White,
+                color = TextPrimary,
                 modifier = Modifier.weight(1f),
             )
             // the switch's touch target adds 6 dp of its own
@@ -395,7 +397,7 @@ private fun HotspotProxyDevicesSections(
     Text(
         HotspotProxyPresentation.upDown(devices.totalBytesUp, devices.totalBytesDown, ::formatByteCountCompact),
         style = MaterialTheme.typography.bodyMedium,
-        color = Color.White,
+        color = TextPrimary,
     )
 
     if (HotspotProxyPresentation.blockedShown(devices)) {
@@ -516,7 +518,7 @@ private fun HotspotProxyDeviceRow(
             .bringIntoViewRequester(bringIntoView)
             .then(focusMark(focused))
             .background(
-                Color(0x1AFFFFFF),
+                MediumOverlay,
                 shape = RoundedCornerShape(12.dp)
             )
             .clickable(enabled = enabled, onClick = onClick)
@@ -527,7 +529,7 @@ private fun HotspotProxyDeviceRow(
             Text(
                 device.displayName,
                 style = MaterialTheme.typography.bodyMedium,
-                color = Color.White,
+                color = TextPrimary,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )
@@ -548,12 +550,12 @@ private fun HotspotProxyDeviceRow(
                 Text(
                     "↑ ${formatByteRate(device.rateUp)}",
                     style = MaterialTheme.typography.bodySmall,
-                    color = Color.White,
+                    color = TextPrimary,
                 )
                 Text(
                     "↓ ${formatByteRate(device.rateDown)}",
                     style = MaterialTheme.typography.bodySmall,
-                    color = Color.White,
+                    color = TextPrimary,
                 )
             }
         }
@@ -575,7 +577,7 @@ private fun HotspotProxyBlockedRow(
             .bringIntoViewRequester(bringIntoView)
             .then(focusMark(focused))
             .background(
-                Color(0x1AFFFFFF),
+                MediumOverlay,
                 shape = RoundedCornerShape(12.dp)
             )
             .padding(start = 12.dp, top = 4.dp, bottom = 4.dp, end = 4.dp),
@@ -585,7 +587,7 @@ private fun HotspotProxyBlockedRow(
             Text(
                 blocked.displayName,
                 style = MaterialTheme.typography.bodyMedium,
-                color = Color.White,
+                color = TextPrimary,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )
@@ -640,7 +642,7 @@ private fun HotspotProxyNotifyRow(
             Text(
                 stringResource(id = R.string.hotspot_proxy_notify_on_join),
                 style = MaterialTheme.typography.bodyMedium,
-                color = Color.White,
+                color = TextPrimary,
             )
             Text(
                 stringResource(id = R.string.hotspot_proxy_notify_on_join_help),
@@ -710,7 +712,7 @@ private fun HotspotProxyDeviceDialog(
             Text(
                 device.displayName,
                 style = MaterialTheme.typography.headlineSmall,
-                color = Color.White,
+                color = TextPrimary,
                 maxLines = 2,
                 overflow = TextOverflow.Ellipsis,
             )
@@ -827,7 +829,7 @@ private fun HotspotProxyCopyRow(
         modifier = Modifier
             .fillMaxWidth()
             .background(
-                Color(0x1AFFFFFF),
+                MediumOverlay,
                 shape = RoundedCornerShape(12.dp)
             )
             .clickable { copy(value) }
@@ -838,7 +840,7 @@ private fun HotspotProxyCopyRow(
         Text(
             value,
             style = MaterialTheme.typography.bodyMedium,
-            color = Color.White,
+            color = TextPrimary,
             modifier = Modifier.weight(1f),
         )
         Spacer(modifier = Modifier.width(8.dp))

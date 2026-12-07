@@ -28,14 +28,17 @@ val ppNeueBitBold = FontFamily(
     Font(R.font.pp_neue_bit_bold, FontWeight.Bold),
 )
 
-// Set of Material typography styles to start with
-val Typography = Typography(
+/**
+ * Material's type for one theme: the app's faces, with the text color of the
+ * styles that carry one ([text]: white in the dark theme, ink in the light).
+ */
+private fun urTypography(text: Color) = Typography(
     bodyLarge = TextStyle(
         fontFamily = ppNeueMontreal,
         fontWeight = FontWeight.Normal,
         fontSize = 16.sp,
         lineHeight = 24.sp,
-        color = MainTextBase
+        color = text
     ),
 
     bodyMedium = TextStyle(
@@ -60,7 +63,7 @@ val Typography = Typography(
         fontSize = 32.sp,
         lineHeight = 36.sp,
         letterSpacing = 0.sp,
-        color = Color.White
+        color = text
     ),
 
     headlineMedium = TextStyle(
@@ -69,7 +72,7 @@ val Typography = Typography(
         fontSize = 32.sp,
         lineHeight = 32.sp,
         letterSpacing = 0.sp,
-        color = Color.White
+        color = text
     ),
 
     headlineSmall = TextStyle(
@@ -78,7 +81,7 @@ val Typography = Typography(
         fontSize = 24.sp,
         lineHeight = 32.sp,
         letterSpacing = 0.sp,
-        color = Color.White
+        color = text
     ),
 
 
@@ -101,33 +104,43 @@ val Typography = Typography(
     */
 )
 
+// The typography of each theme (URNetworkTheme picks one)
+internal val DarkTypography = urTypography(DarkURColors.textPrimary)
+internal val LightTypography = urTypography(LightURColors.textPrimary)
+
+// The styles below carry the theme's primary text color, read where they are
+// used, so they follow the theme.
+
 // todo - rename NeueBitMediumTextStyle
-val TopBarTitleTextStyle = TextStyle(
-    fontSize = 24.sp,
-    lineHeight = 24.sp,
-    fontFamily = ppNeueBitBold,
-    fontWeight = FontWeight(700),
-    color = Color.White,
-    textAlign = TextAlign.Center,
-)
+val TopBarTitleTextStyle: TextStyle
+    get() = TextStyle(
+        fontSize = 24.sp,
+        lineHeight = 24.sp,
+        fontFamily = ppNeueBitBold,
+        fontWeight = FontWeight(700),
+        color = TextPrimary,
+        textAlign = TextAlign.Center,
+    )
 
-val NeueBitLargeTextStyle = TextStyle(
-    fontSize = 28.sp,
-//    lineHeight = 24.sp,
-    fontFamily = ppNeueBitBold,
-    fontWeight = FontWeight(700),
-    color = Color.White,
-    textAlign = TextAlign.Center,
-)
+val NeueBitLargeTextStyle: TextStyle
+    get() = TextStyle(
+        fontSize = 28.sp,
+//        lineHeight = 24.sp,
+        fontFamily = ppNeueBitBold,
+        fontWeight = FontWeight(700),
+        color = TextPrimary,
+        textAlign = TextAlign.Center,
+    )
 
-val NeueBitSmallTextStyle = TextStyle(
-    fontSize = 18.sp,
-//    lineHeight = 24.sp,
-    fontFamily = ppNeueBitBold,
-    fontWeight = FontWeight(700),
-    color = Color.White,
-    textAlign = TextAlign.Center,
-)
+val NeueBitSmallTextStyle: TextStyle
+    get() = TextStyle(
+        fontSize = 18.sp,
+//        lineHeight = 24.sp,
+        fontFamily = ppNeueBitBold,
+        fontWeight = FontWeight(700),
+        color = TextPrimary,
+        textAlign = TextAlign.Center,
+    )
 
 val HeadingLargeCondensed = TextStyle(
     fontSize = 40.sp,

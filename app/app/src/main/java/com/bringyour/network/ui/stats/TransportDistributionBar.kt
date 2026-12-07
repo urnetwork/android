@@ -56,9 +56,11 @@ import com.bringyour.network.R
 import com.bringyour.network.ui.components.SkeletonGroup
 import com.bringyour.network.ui.components.SkeletonText
 import com.bringyour.network.ui.theme.MainBorderBase
-import com.bringyour.network.ui.theme.MainTintedBackgroundBase
 import com.bringyour.network.ui.theme.TextFaint
 import com.bringyour.network.ui.theme.TextMuted
+import com.bringyour.network.ui.theme.DisabledIcon
+import com.bringyour.network.ui.theme.TextPrimary
+import com.bringyour.network.ui.theme.SheetCardBackground
 import java.text.NumberFormat
 import java.util.Locale
 import kotlin.math.max
@@ -180,7 +182,7 @@ fun TransportDistributionBar(
                 drawTransportSegments(
                     boundaries = boundaryTween.current(),
                     colors = colors,
-                    separatorColor = MainTintedBackgroundBase,
+                    separatorColor = SheetCardBackground,
                 )
             }
         }
@@ -319,7 +321,7 @@ private fun LegendItem(
         Text(
             share.transportType.label(share.h1PlusActive),
             style = TextStyle(fontSize = 11.sp, fontWeight = FontWeight.Medium),
-            color = Color.White
+            color = TextPrimary
         )
         Spacer(modifier = Modifier.width(5.dp))
         Text(
@@ -489,7 +491,7 @@ private fun DrawScope.drawTransportSegments(
 ) {
     val segments = transportSegments(boundaries, size.width, 1.dp.toPx())
     for (segment in segments) {
-        val color = colors.getOrNull(segment.index) ?: colors.lastOrNull() ?: Color.Gray
+        val color = colors.getOrNull(segment.index) ?: colors.lastOrNull() ?: DisabledIcon
         drawRect(
             color = color,
             topLeft = Offset(segment.start, 0f),

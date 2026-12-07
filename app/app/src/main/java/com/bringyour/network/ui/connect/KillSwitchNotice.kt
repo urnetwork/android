@@ -23,6 +23,7 @@ import com.bringyour.network.R
 import com.bringyour.network.ui.components.TUNNEL_FADE_IN_MILLIS
 import com.bringyour.network.ui.components.TUNNEL_FADE_OUT_MILLIS
 import com.bringyour.network.ui.theme.Amber
+import com.bringyour.network.ui.theme.NoticeBackground
 
 /**
  * The connect screen's kill switch notice (owner, 2026-12-07): "Kill switch
@@ -56,7 +57,7 @@ fun KillSwitchNotice(
         Box(
             modifier = Modifier
                 .clearAndSetSemantics { contentDescription = label }
-                .background(Color.Black)
+                .background(NoticeBackground)
                 .border(1.dp, SlowInternetPillOutline)
                 .heightIn(min = 30.dp)
                 .padding(horizontal = 10.dp, vertical = 4.dp),

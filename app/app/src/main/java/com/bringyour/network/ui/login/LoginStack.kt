@@ -41,6 +41,8 @@ import com.bringyour.network.R
 import com.bringyour.network.ui.components.ButtonStyle
 import com.bringyour.network.ui.components.URButton
 import com.bringyour.network.ui.components.focusRing
+import com.bringyour.network.ui.theme.InkBlack
+import com.bringyour.network.ui.theme.WhiteFill
 
 // The login stack rule, shared by every flavor (and every app): the single
 // sign-on stack first (Google, Apple, Microsoft, X: SsoSignInStack.kt), each
@@ -154,14 +156,14 @@ private fun LoginTile(method: LoginMethod, enabled: Boolean, modifier: Modifier)
             // the keyboard's ring sits outside the white tile, where it shows
             .focusRing(shape = RoundedCornerShape(15.dp), outset = 3.dp)
             .clip(RoundedCornerShape(12.dp))
-            .background(Color.White)
+            .background(WhiteFill)
             .alpha(if (active || method.processing) 1f else 0.5f)
             .then(if (active) Modifier.pointerHoverIcon(PointerIcon.Hand) else Modifier)
             // a dark state layer: the content color's light one would vanish on
             // the white tile, for a press, a pointer over it and the focus alike
             .clickable(
                 interactionSource = null,
-                indication = ripple(color = Color.Black),
+                indication = ripple(color = InkBlack),
                 enabled = active,
             ) { method.onClick() }
             .then(method.testTag?.let { Modifier.testTag(it) } ?: Modifier),
@@ -176,7 +178,7 @@ private fun LoginTile(method: LoginMethod, enabled: Boolean, modifier: Modifier)
                     CircularProgressIndicator(
                         modifier = Modifier.size(18.dp),
                         strokeWidth = 2.dp,
-                        color = Color.Black
+                        color = InkBlack
                     )
                 } else {
                     method.icon(22.dp)
@@ -185,7 +187,7 @@ private fun LoginTile(method: LoginMethod, enabled: Boolean, modifier: Modifier)
             Text(
                 method.label,
                 style = MaterialTheme.typography.bodySmall.copy(fontSize = 11.sp),
-                color = Color.Black,
+                color = InkBlack,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis
             )
@@ -206,7 +208,7 @@ fun instantAccountLoginMethod(onClick: () -> Unit) = LoginMethod(
         Icon(
             imageVector = Icons.Filled.Bolt,
             contentDescription = null,
-            tint = Color.Black,
+            tint = InkBlack,
             modifier = Modifier.size(size)
         )
     },
@@ -221,7 +223,7 @@ fun secretKeyLoginMethod(onClick: () -> Unit) = LoginMethod(
         Icon(
             imageVector = Icons.Filled.Key,
             contentDescription = null,
-            tint = Color.Black,
+            tint = InkBlack,
             modifier = Modifier.size(size)
         )
     },
@@ -250,7 +252,7 @@ fun bittensorLoginMethod(onClick: () -> Unit, processing: Boolean = false, tile:
         Image(
             painter = painterResource(id = R.drawable.bittensor_logo),
             contentDescription = null,
-            colorFilter = ColorFilter.tint(Color.Black),
+            colorFilter = ColorFilter.tint(InkBlack),
             modifier = Modifier.size(size)
         )
     },

@@ -36,7 +36,7 @@ class BittensorManualSheetScrollTest {
     @Test
     fun `the manual sheet scrolls its message, fields and continue`() {
         val signing = blockAfter(sheets, "is BittensorProofStage.Signing -> {")
-        val sheet = blockAfter(signing, "containerColor = SheetBlack,\n            ) {")
+        val sheet = blockAfter(signing, "containerColor = SheetBackground,\n            ) {")
         // the sheet's one column, from its modifier to its body
         val column = sheet.substring(sheet.indexOf("Column("), sheet.indexOf(") {", sheet.indexOf("Column(")))
         assertTrue(column, column.contains(".verticalScroll(rememberScrollState())"))

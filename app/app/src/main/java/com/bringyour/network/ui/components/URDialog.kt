@@ -20,6 +20,11 @@ import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.bringyour.network.ui.theme.URNetworkTheme
+import com.bringyour.network.ui.theme.ShadowKey
+import com.bringyour.network.ui.theme.ShadowPenumbra
+import com.bringyour.network.ui.theme.ShadowAmbient
+import com.bringyour.network.ui.theme.DialogBackground
+import com.bringyour.network.ui.theme.DialogOverlay
 
 @Composable
 fun URDialog(
@@ -36,24 +41,24 @@ fun URDialog(
                     .fillMaxWidth()
                     .shadow(
                         elevation = 15.dp,
-                        spotColor = Color(0x33000000),
-                        ambientColor = Color(0x33000000)
+                        spotColor = ShadowKey,
+                        ambientColor = ShadowKey
                     )
                     .shadow(
                         elevation = 46.dp,
-                        spotColor = Color(0x1F000000),
-                        ambientColor = Color(0x1F000000)
+                        spotColor = ShadowAmbient,
+                        ambientColor = ShadowAmbient
                     )
                     .shadow(
                         elevation = 38.dp,
-                        spotColor = Color(0x24000000),
-                        ambientColor = Color(0x24000000)
+                        spotColor = ShadowPenumbra,
+                        ambientColor = ShadowPenumbra
                     )
             ) {
                 Box(
                     modifier = Modifier
-                        .background(color = Color(0xFF121212))
-                        .background(color = Color(0x29FFFFFF))
+                        .background(color = DialogBackground)
+                        .background(color = DialogOverlay)
                         .fillMaxWidth()
                         .padding(16.dp)
                 ) {

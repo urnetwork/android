@@ -84,13 +84,15 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.navigation.NavController
 import com.bringyour.network.R
 import com.bringyour.network.ui.indexedLazyListKey
-import com.bringyour.network.ui.theme.Black
-import com.bringyour.network.ui.theme.BlueMedium
 import com.bringyour.network.ui.theme.Green
 import com.bringyour.network.ui.theme.Pink
 import com.bringyour.network.ui.theme.TextFaint
 import com.bringyour.network.ui.theme.TextMuted
 import com.bringyour.network.ui.theme.TopBarTitleTextStyle
+import com.bringyour.network.ui.theme.PageBackground
+import com.bringyour.network.ui.theme.ButtonBlue
+import com.bringyour.network.ui.theme.OnAccent
+import com.bringyour.network.ui.theme.TextPrimary
 import com.bringyour.network.utils.formatByteCountCompact
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -211,11 +213,11 @@ fun ContractStatsScreen(
                     }
                 },
                 colors = TopAppBarDefaults.topAppBarColors(
-                    containerColor = Black
+                    containerColor = PageBackground
                 ),
             )
         },
-        containerColor = Black
+        containerColor = PageBackground
     ) { innerPadding ->
 
         Box(
@@ -286,7 +288,7 @@ fun ContractStatsScreen(
                     modifier = Modifier
                         .align(Alignment.TopCenter)
                         .padding(top = 8.dp)
-                        .background(BlueMedium, shape = RoundedCornerShape(16.dp))
+                        .background(ButtonBlue, shape = RoundedCornerShape(16.dp))
                         .clickable {
                             atTop = true
                             contractStatsViewModel.setAtTop(true)
@@ -304,7 +306,7 @@ fun ContractStatsScreen(
                             pendingCount,
                         ),
                         style = TextStyle(fontSize = 12.sp),
-                        color = Color.White
+                        color = OnAccent
                     )
                 }
             }
@@ -331,7 +333,7 @@ private fun ContractPeerRowView(
         Text(
             row.clientId,
             style = TextStyle(fontSize = 13.sp, fontFamily = FontFamily.Monospace),
-            color = Color.White,
+            color = TextPrimary,
             modifier = Modifier
                 .fillMaxWidth()
                 .clickable {
@@ -732,7 +734,7 @@ private fun ContractStats(
         Text(
             formatByteCountCompact(entry.usedByteCount),
             style = TextStyle(fontSize = 11.sp, fontWeight = FontWeight.Medium),
-            color = Color.White
+            color = TextPrimary
         )
         Text(
             stringResource(id = R.string.of_total, formatByteCountCompact(entry.totalByteCount)),

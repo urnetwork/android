@@ -54,6 +54,7 @@ import com.bringyour.network.ui.components.keyboardScrollFor
 import com.bringyour.network.ui.theme.MainTintedBackgroundBase
 import com.bringyour.network.ui.theme.TextFaint
 import com.bringyour.network.ui.theme.TextMuted
+import com.bringyour.network.ui.theme.TextPrimary
 import com.bringyour.sdk.Sdk
 import java.text.NumberFormat
 import kotlin.math.roundToLong
@@ -279,7 +280,7 @@ internal fun RankedListPositionIndicator(
                     shownLabel.rankText,
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.Bold,
-                    color = Color.White,
+                    color = TextPrimary,
                     maxLines = 1,
                 )
                 if (shownLabel.tierText.isNotEmpty()) {

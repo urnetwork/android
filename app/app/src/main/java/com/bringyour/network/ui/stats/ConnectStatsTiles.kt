@@ -30,10 +30,11 @@ import com.bringyour.network.R
 import com.bringyour.network.ui.Route
 import com.bringyour.network.ui.components.URSwitch
 import com.bringyour.network.ui.theme.Green
-import com.bringyour.network.ui.theme.MainTintedBackgroundBase
 import com.bringyour.network.ui.theme.MutedCoral
 import com.bringyour.network.ui.theme.Red
 import com.bringyour.network.ui.theme.TextMuted
+import com.bringyour.network.ui.theme.TextPrimary
+import com.bringyour.network.ui.theme.SheetCardBackground
 
 /**
  * The connect statistics in two columns, for the stacked connect arrangement
@@ -131,7 +132,7 @@ fun ConnectStatsTiles(
                         blockActionsViewModel.splitRules.size,
                     ),
                     style = MaterialTheme.typography.bodyMedium,
-                    color = Color.White
+                    color = TextPrimary
                 )
             }
 
@@ -153,7 +154,7 @@ fun ConnectStatsTiles(
                     Text(
                         stringResource(id = R.string.dns_builtin_blocker_label),
                         style = MaterialTheme.typography.bodyMedium,
-                        color = Color.White,
+                        color = TextPrimary,
                         modifier = Modifier.weight(1f)
                     )
 
@@ -184,7 +185,7 @@ fun ConnectStatsTiles(
                     Text(
                         summary ?: stringResource(id = R.string.dns_over_https),
                         style = MaterialTheme.typography.bodyMedium,
-                        color = Color.White,
+                        color = TextPrimary,
                         modifier = Modifier.weight(1f)
                     )
 
@@ -211,7 +212,7 @@ private fun StatsTile(
     Column(
         modifier = modifier
             .clip(RoundedCornerShape(12.dp))
-            .background(MainTintedBackgroundBase)
+            .background(SheetCardBackground)
             .then(if (onClick != null) Modifier.clickable { onClick() } else Modifier)
             .padding(contentPadding),
         content = content,

@@ -64,6 +64,11 @@
     <string name="app_split_precedence_note">التطبيقات المشمولة لها الأولوية: عند تضمين أي تطبيق، تستخدم التطبيقات المشمولة فقط VPN ولا يكون للاستثناءات أي تأثير.</string>
     <string name="app_split_rules">قواعد تقسيم التطبيقات</string>
     <string name="app_split_starter">0 تطبيقات مقسّمة</string>
+    <string name="appearance">المظهر</string>
+    <string name="appearance_auto">تلقائي</string>
+    <string name="appearance_auto_note">يتبع الخيار تلقائي إعداد المظهر الفاتح أو الداكن على جهازك.</string>
+    <string name="appearance_dark">داكن</string>
+    <string name="appearance_light">فاتح</string>
     <string name="apple">Apple</string>
     <string name="apple_sign_in_method_added">تمت إضافة طريقة تسجيل الدخول عبر Apple</string>
     <string name="apps">التطبيقات</string>

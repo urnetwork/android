@@ -32,7 +32,12 @@ import com.bringyour.network.ui.components.AnimatedEllipsis
 import com.bringyour.network.ui.shared.models.ConnectStatus
 import com.bringyour.network.ui.shared.viewmodels.Plan
 import com.bringyour.network.ui.theme.URNetworkTheme
+import com.bringyour.network.ui.theme.StatusBlue
+import com.bringyour.network.ui.theme.StatusGreen
+import com.bringyour.network.ui.theme.StatusYellow
+import com.bringyour.network.ui.theme.StatusRed
 import com.bringyour.sdk.ContractStatus
+import androidx.compose.ui.graphics.ColorFilter
 
 @Composable
 fun ConnectStatusIndicator(
@@ -152,6 +157,16 @@ fun ConnectStatusIndicator(
             Image(
                 painter = painterResource(id = indicatorId),
                 contentDescription = indicatorDescription,
+                // the theme's color for the state: the drawable's own in the
+                // dark theme, a deeper one on the light theme's page
+                colorFilter = ColorFilter.tint(
+                    when (indicatorId) {
+                        R.drawable.circle_indicator_yellow -> StatusYellow
+                        R.drawable.circle_indicator_red -> StatusRed
+                        R.drawable.circle_indicator_green -> StatusGreen
+                        else -> StatusBlue
+                    }
+                ),
             )
 
             Spacer(modifier = Modifier.width(8.dp))

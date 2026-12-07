@@ -64,6 +64,11 @@
     <string name="app_split_precedence_note">Os apps incluídos têm prioridade: quando algum app é incluído, apenas os apps incluídos usam a VPN e as exclusões não têm efeito.</string>
     <string name="app_split_rules">Regras de divisão por app</string>
     <string name="app_split_starter">0 apps divididos</string>
+    <string name="appearance">Aparência</string>
+    <string name="appearance_auto">Automático</string>
+    <string name="appearance_auto_note">Automático segue a configuração clara ou escura do seu dispositivo.</string>
+    <string name="appearance_dark">Escuro</string>
+    <string name="appearance_light">Claro</string>
     <string name="apple">Apple</string>
     <string name="apple_sign_in_method_added">Método de login Apple adicionado</string>
     <string name="apps">Apps</string>

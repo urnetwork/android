@@ -50,9 +50,10 @@ import com.bringyour.network.R
 import com.bringyour.network.ui.components.ButtonStyle
 import com.bringyour.network.ui.components.URButton
 import com.bringyour.network.ui.theme.BlueMedium
-import com.bringyour.network.ui.theme.MainTextBase
 import com.bringyour.network.ui.theme.TextFaint
 import com.bringyour.network.ui.theme.TextMuted
+import com.bringyour.network.ui.theme.TextPrimary
+import com.bringyour.network.ui.theme.WhiteFill
 import com.bringyour.sdk.Sdk
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
@@ -347,7 +348,7 @@ private fun PaymentQrImage(text: String) {
         Box(
             modifier = Modifier
                 .size(QR_SIZE + 16.dp)
-                .background(Color.White, RoundedCornerShape(8.dp))
+                .background(WhiteFill, RoundedCornerShape(8.dp))
                 .padding(8.dp)
         ) {
             qr?.let {
@@ -484,7 +485,7 @@ private fun InvoiceSteps(steps: List<CryptoInvoiceStep>) {
                     text,
                     style = MaterialTheme.typography.bodyMedium,
                     color = when {
-                        current -> MainTextBase
+                        current -> TextPrimary
                         reached -> TextMuted
                         else -> TextFaint
                     }

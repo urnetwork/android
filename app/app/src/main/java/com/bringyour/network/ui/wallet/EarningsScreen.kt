@@ -76,7 +76,6 @@ import com.bringyour.network.ui.shared.viewmodels.OverlayViewModel
 import com.bringyour.network.ui.stats.ProviderStatsSection
 import com.bringyour.network.ui.stats.ProviderStatusViewModel
 import com.bringyour.network.ui.theme.Amber
-import com.bringyour.network.ui.theme.Black
 import com.bringyour.network.ui.theme.BlueMedium
 import com.bringyour.network.ui.theme.Green
 import com.bringyour.network.ui.theme.HeadingLargeCondensed
@@ -87,6 +86,9 @@ import com.bringyour.network.ui.theme.TextMuted
 import com.bringyour.network.ui.theme.TopBarTitleTextStyle
 import com.bringyour.network.ui.theme.URNetworkTheme
 import com.bringyour.network.ui.theme.gravityCondensedFamily
+import com.bringyour.network.ui.theme.PageBackground
+import com.bringyour.network.ui.theme.SubtleOverlay
+import com.bringyour.network.ui.theme.TextPrimary
 import com.bringyour.network.utils.Ss58
 import com.bringyour.sdk.ReliabilityWindow
 import com.bringyour.sdk.Sdk
@@ -521,7 +523,7 @@ fun EarningsScreenContent(
                     }
                 },
                 colors = TopAppBarDefaults.topAppBarColors(
-                    containerColor = Black
+                    containerColor = PageBackground
                 ),
                 actions = {},
             )
@@ -739,7 +741,7 @@ private fun PointsHeadline(
                 fontFamily = gravityCondensedFamily,
                 fontWeight = FontWeight(900),
                 fontSize = 56.sp,
-                color = Color.White
+                color = TextPrimary
             )
         )
         Text(
@@ -950,13 +952,13 @@ internal fun WalletSection(
                 Box(
                     modifier = Modifier
                         .size(40.dp)
-                        .background(Color(0x0AFFFFFF), RoundedCornerShape(100)),
+                        .background(SubtleOverlay, RoundedCornerShape(100)),
                     contentAlignment = Alignment.Center
                 ) {
                     Icon(
                         painter = painterResource(id = R.drawable.bittensor_logo),
                         contentDescription = null,
-                        tint = Color.Unspecified,
+                        tint = TextPrimary,
                         modifier = Modifier.size(24.dp)
                     )
                 }
@@ -1008,13 +1010,13 @@ internal fun WalletSection(
                 Box(
                     modifier = Modifier
                         .size(40.dp)
-                        .background(Color(0x0AFFFFFF), RoundedCornerShape(100)),
+                        .background(SubtleOverlay, RoundedCornerShape(100)),
                     contentAlignment = Alignment.Center
                 ) {
                     Icon(
                         painter = painterResource(id = R.drawable.bittensor_logo),
                         contentDescription = null,
-                        tint = Color.Unspecified,
+                        tint = TextPrimary,
                         modifier = Modifier.size(24.dp)
                     )
                 }
@@ -1179,7 +1181,7 @@ private fun UnclaimedTile(
                 fontFamily = gravityCondensedFamily,
                 fontWeight = FontWeight(900),
                 fontSize = 40.sp,
-                color = Color.White
+                color = TextPrimary
             )
         )
 

@@ -62,6 +62,7 @@ import com.bringyour.network.ui.login.signInRefusalMessage
 import com.bringyour.network.ui.wallet.SnWalletConnectExtras
 import com.bringyour.network.ui.wallet.Top200Bindings
 import com.bringyour.network.ui.wallet.forwardTop200SignLink
+import com.bringyour.network.ui.theme.AppAppearance
 import com.bringyour.network.ui.theme.URNetworkTheme
 import com.bringyour.sdk.AuthCodeLoginArgs
 import com.bringyour.sdk.AuthLoginArgs
@@ -112,6 +113,9 @@ class LoginActivity : AppCompatActivity() {
         )
 
         super.onCreate(savedInstanceState)
+
+        // the appearance setting's theme for the window, from the start
+        AppAppearance.apply(this)
 
         app = application as MainApplication
 
@@ -245,6 +249,9 @@ class LoginActivity : AppCompatActivity() {
         // WindowCompat.setDecorFitsSystemWindows(window, false)
 
         // fixme use a custom view to show up/down statistics and hot linpath spark
+
+        // the theme again, now that the state the setting is read from is ready
+        AppAppearance.apply(this)
 
         setContent {
             URNetworkTheme {

@@ -19,9 +19,9 @@ import com.bringyour.network.R
 import com.bringyour.network.ui.components.BestValuePill
 import com.bringyour.network.ui.components.PlanOptionContainer
 import com.bringyour.network.ui.shared.enums.PlanType
-import com.bringyour.network.ui.theme.ProGoldLight
 import com.bringyour.network.ui.theme.TextMuted
 import com.bringyour.network.ui.theme.TopBarTitleTextStyle
+import com.bringyour.network.ui.theme.ProGoldText
 import java.text.DateFormat
 import java.util.Date
 
@@ -161,7 +161,7 @@ private fun MonthlyCardLines(
             Text(
                 stringResource(id = R.string.offer_percent_off_first_month, winback.percentOff),
                 style = MaterialTheme.typography.bodyMedium,
-                color = ProGoldLight
+                color = ProGoldText
             )
             if (0L < winback.expiresAtMillis) {
                 Text(
@@ -231,7 +231,7 @@ private fun YearlyCardLines(
             Text(
                 stringResource(id = R.string.includes_free_trial_days, freeTrialDays),
                 style = MaterialTheme.typography.bodyMedium,
-                color = ProGoldLight
+                color = ProGoldText
             )
         }
         if (offer != null && 0L < offer.expiresAtMillis) {
@@ -244,7 +244,7 @@ private fun YearlyCardLines(
             Text(
                 stringResource(id = R.string.plan_save_percent, presentation.savingPercent),
                 style = MaterialTheme.typography.bodyMedium,
-                color = ProGoldLight
+                color = ProGoldText
             )
         }
     }

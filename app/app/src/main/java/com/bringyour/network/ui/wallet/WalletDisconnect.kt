@@ -27,6 +27,7 @@ import com.bringyour.network.ui.components.URDialog
 import com.bringyour.network.ui.components.URInlineErrorText
 import com.bringyour.network.ui.components.URTextInput
 import com.bringyour.sdk.Sdk
+import com.bringyour.network.ui.theme.TextPrimary
 
 /*
  * Disconnecting the payout wallet from the Earnings screen's wallet card
@@ -117,7 +118,7 @@ fun WalletDisconnectDialog(
             Text(
                 stringResource(id = R.string.wallet_disconnect_title),
                 style = MaterialTheme.typography.headlineSmall,
-                color = Color.White
+                color = TextPrimary
             )
             Spacer(modifier = Modifier.height(8.dp))
             when (state) {
@@ -125,7 +126,7 @@ fun WalletDisconnectDialog(
                     Text(
                         stringResource(id = R.string.wallet_disconnect_body),
                         style = MaterialTheme.typography.bodyMedium,
-                        color = Color.White
+                        color = TextPrimary
                     )
                     state.error?.let { error ->
                         Spacer(modifier = Modifier.height(8.dp))
@@ -145,7 +146,7 @@ fun WalletDisconnectDialog(
                     Text(
                         stringResource(id = R.string.wallet_disconnect_code_sent, state.sentTo.joinToString(", ")),
                         style = MaterialTheme.typography.bodyMedium,
-                        color = Color.White
+                        color = TextPrimary
                     )
                     Spacer(modifier = Modifier.height(16.dp))
                     URTextInput(

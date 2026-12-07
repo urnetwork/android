@@ -58,11 +58,12 @@ import com.bringyour.network.location.openDeveloperOptions
 import com.bringyour.network.location.openLocationSettings
 import com.bringyour.network.ui.components.URButton
 import com.bringyour.network.ui.components.URSwitch
-import com.bringyour.network.ui.theme.Black
 import com.bringyour.network.ui.theme.Green
 import com.bringyour.network.ui.theme.MainTintedBackgroundBase
 import com.bringyour.network.ui.theme.TextMuted
 import com.bringyour.network.ui.theme.TopBarTitleTextStyle
+import com.bringyour.network.ui.theme.PageBackground
+import com.bringyour.network.ui.theme.TextPrimary
 import com.bringyour.network.utils.lighten
 import com.bringyour.network.ui.components.tabletReadableColumn
 
@@ -138,10 +139,10 @@ fun MockLocationGuideScreen(
                         )
                     }
                 },
-                colors = TopAppBarDefaults.topAppBarColors(containerColor = Black),
+                colors = TopAppBarDefaults.topAppBarColors(containerColor = PageBackground),
             )
         },
-        containerColor = Black,
+        containerColor = PageBackground,
     ) { innerPadding ->
         Column(
             modifier = Modifier
@@ -179,7 +180,7 @@ fun MockLocationGuideScreen(
                         Text(
                             stringResource(id = R.string.mock_location_error_stuck_detail),
                             style = MaterialTheme.typography.bodyMedium,
-                            color = Color.White,
+                            color = TextPrimary,
                         )
                         Spacer(modifier = Modifier.height(14.dp))
                         URButton(
@@ -350,13 +351,13 @@ private fun GuideStep(
                         .padding(top = 6.dp)
                         .size(8.dp)
                         .clip(CircleShape)
-                        .background(if (done) Green else Color.White),
+                        .background(if (done) Green else TextPrimary),
                 )
                 Spacer(modifier = Modifier.width(12.dp))
                 Text(
                     text,
                     style = MaterialTheme.typography.bodyMedium,
-                    color = if (done) TextMuted else Color.White,
+                    color = if (done) TextMuted else TextPrimary,
                 )
             }
 

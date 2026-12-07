@@ -22,13 +22,18 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.bringyour.network.ui.theme.Black
-import com.bringyour.network.ui.theme.BlueMedium
 import com.bringyour.network.ui.theme.Red
 import com.bringyour.network.ui.theme.TextFaint
 import com.bringyour.network.ui.theme.TextMuted
 import com.bringyour.network.ui.theme.URNetworkTheme
 import com.bringyour.network.ui.theme.ppNeueBitBold
+import com.bringyour.network.ui.theme.ButtonBlue
+import com.bringyour.network.ui.theme.OnAccent
+import com.bringyour.network.ui.theme.InkOnBright
+import com.bringyour.network.ui.theme.InkBlack
+import com.bringyour.network.ui.theme.WhiteFill
+import com.bringyour.network.ui.theme.CoralFill
+import com.bringyour.network.ui.theme.DarkURColors
 
 enum class ButtonStyle {
     PRIMARY, SECONDARY, OUTLINE, WARNING,
@@ -55,12 +60,12 @@ fun URButton(
 
     val buttonColors = when (style) {
         ButtonStyle.PRIMARY -> ButtonDefaults.buttonColors(
-            containerColor = BlueMedium,
-            contentColor = Color.White
+            containerColor = ButtonBlue,
+            contentColor = OnAccent
         )
         ButtonStyle.SECONDARY -> ButtonDefaults.buttonColors(
-            containerColor = Color.White,
-            contentColor = Color.Black,
+            containerColor = WhiteFill,
+            contentColor = InkBlack,
         )
         ButtonStyle.OUTLINE -> ButtonDefaults.buttonColors(
             containerColor = Color.Transparent,
@@ -71,10 +76,10 @@ fun URButton(
             contentColor = Red
         )
         ButtonStyle.DESTRUCTIVE -> ButtonDefaults.buttonColors(
-            containerColor = Red,
-            contentColor = Black,
-            disabledContainerColor = Red.copy(alpha = 0.4f),
-            disabledContentColor = Black.copy(alpha = 0.6f),
+            containerColor = CoralFill,
+            contentColor = InkOnBright,
+            disabledContainerColor = CoralFill.copy(alpha = 0.4f),
+            disabledContentColor = InkOnBright.copy(alpha = 0.6f),
         )
     }
 
@@ -124,8 +129,10 @@ fun URButton(
                         .align(Alignment.CenterEnd)
                         .padding(end = 4.dp)
                         .size(24.dp),
-                    color = MaterialTheme.colorScheme.secondary,
-                    trackColor = TextMuted,
+                    // on the primary button's blue fill, the same in both
+                    // themes; elsewhere, the theme's
+                    color = if (style == ButtonStyle.PRIMARY) DarkURColors.blueLight else MaterialTheme.colorScheme.secondary,
+                    trackColor = if (style == ButtonStyle.PRIMARY) DarkURColors.textMuted else TextMuted,
                 )
             }
         }

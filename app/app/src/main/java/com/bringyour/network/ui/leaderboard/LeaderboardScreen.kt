@@ -65,10 +65,11 @@ import com.bringyour.network.R
 import com.bringyour.network.ui.indexedLazyListKey
 import com.bringyour.network.ui.components.URSwitch
 import com.bringyour.network.ui.components.keyboardScrollable
-import com.bringyour.network.ui.theme.Green500
+import com.bringyour.network.ui.theme.GreenStrong
 import com.bringyour.network.ui.theme.HeadingLargeCondensed
 import com.bringyour.network.ui.theme.MainTintedBackgroundBase
 import com.bringyour.network.ui.theme.TextMuted
+import com.bringyour.network.ui.theme.TextPrimary
 import com.bringyour.sdk.LeaderboardEarner
 import kotlinx.coroutines.launch
 
@@ -547,7 +548,7 @@ private fun LeaderboardHeader(
                     Text(
                         stringResource(id = R.string.display_network_on_leaderboard),
                         style = MaterialTheme.typography.bodyLarge,
-                        color = Color.White
+                        color = TextPrimary
                     )
 
                     URSwitch(
@@ -624,7 +625,7 @@ private fun LeaderboardEntry(
                 "#${rank}",
                 style = MaterialTheme.typography.bodyLarge,
                 fontWeight = if (isNetworkRow) FontWeight.ExtraBold else FontWeight.Normal,
-                color = if (isNetworkRow) Green500 else TextMuted,
+                color = if (isNetworkRow) GreenStrong else TextMuted,
                 modifier = Modifier.width(42.dp),
                 textAlign = TextAlign.Start
             )
@@ -636,9 +637,9 @@ private fun LeaderboardEntry(
                 style = MaterialTheme.typography.bodyLarge,
                 fontWeight = if (isNetworkRow) FontWeight.ExtraBold else FontWeight.Normal,
                 color = when {
-                    isNetworkRow -> Green500
+                    isNetworkRow -> GreenStrong
                     isPrivate -> TextMuted
-                    else -> Color.White
+                    else -> TextPrimary
                 }
             )
         }
@@ -647,7 +648,7 @@ private fun LeaderboardEntry(
             netProvidedFormatted,
             style = MaterialTheme.typography.bodyLarge,
             fontWeight = if (isNetworkRow) FontWeight.ExtraBold else FontWeight.Normal,
-            color = if (isNetworkRow) Green500 else Color.White
+            color = if (isNetworkRow) GreenStrong else TextPrimary
         )
 
     }

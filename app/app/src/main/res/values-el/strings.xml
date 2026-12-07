@@ -64,6 +64,11 @@
     <string name="app_split_precedence_note">Οι συμπεριλαμβανόμενες εφαρμογές έχουν προτεραιότητα: αν συμπεριληφθεί έστω μία εφαρμογή, μόνο αυτές χρησιμοποιούν το VPN και οι εξαιρέσεις δεν ισχύουν.</string>
     <string name="app_split_rules">Κανόνες διαχωρισμού εφαρμογών</string>
     <string name="app_split_starter">0 εφαρμογές σε διαχωρισμό</string>
+    <string name="appearance">Εμφάνιση</string>
+    <string name="appearance_auto">Αυτόματο</string>
+    <string name="appearance_auto_note">Το Αυτόματο ακολουθεί τη φωτεινή ή σκούρα ρύθμιση της συσκευής σας.</string>
+    <string name="appearance_dark">Σκούρο</string>
+    <string name="appearance_light">Φωτεινό</string>
     <string name="apple">Apple</string>
     <string name="apple_sign_in_method_added">Η μέθοδος σύνδεσης Apple προστέθηκε</string>
     <string name="apps">Εφαρμογές</string>

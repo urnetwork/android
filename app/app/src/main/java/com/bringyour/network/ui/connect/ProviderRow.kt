@@ -41,14 +41,14 @@ import com.bringyour.network.ui.components.CircleImage
 import com.bringyour.network.ui.components.ContextMenuBox
 import com.bringyour.network.ui.components.ContextMenuItem
 import com.bringyour.network.ui.components.focusRing
-import com.bringyour.network.ui.theme.Black
 import com.bringyour.network.ui.theme.BlueDark
 import com.bringyour.network.ui.theme.BlueMedium
 import com.bringyour.network.ui.theme.Green
-import com.bringyour.network.ui.theme.Red400
 import com.bringyour.network.ui.theme.TextMuted
 import com.bringyour.network.ui.theme.URNetworkTheme
 import com.bringyour.network.ui.theme.Yellow
+import com.bringyour.network.ui.theme.PageBackground
+import com.bringyour.network.ui.theme.RedIcon
 
 @Composable()
 fun ProviderRow(
@@ -174,7 +174,7 @@ fun ProviderRow(
                 Icon(
                     imageVector = Icons.Filled.Check,
                     contentDescription = null,
-                    tint = if (isSelected) BlueMedium else Black
+                    tint = if (isSelected) BlueMedium else PageBackground
                 )
 
             }
@@ -191,7 +191,7 @@ private fun ProviderRowPreview() {
             location = "Switzerland",
             providerCount = 1520,
             onClick = {},
-            color = Red400,
+            color = RedIcon,
             isSelected = false,
             isStable = true,
             isStrongPrivacy = false
@@ -208,7 +208,7 @@ private fun ProviderRowSelectedPreview() {
             providerCount = 1520,
             onClick = {},
             isSelected = true,
-            color = Red400,
+            color = RedIcon,
             isStable = true,
             isStrongPrivacy = false
         )
@@ -224,7 +224,7 @@ private fun ProviderRowLongTextSelectedPreview() {
             providerCount = 1520,
             onClick = {},
             isSelected = true,
-            color = Red400,
+            color = RedIcon,
             isStable = true,
             isStrongPrivacy = false
         )
@@ -240,7 +240,7 @@ private fun ProviderRowLongTextNoProvidersPreview() {
             providerCount = 0,
             onClick = {},
             isSelected = true,
-            color = Red400,
+            color = RedIcon,
             isStable = true,
             isStrongPrivacy = false
         )
@@ -256,7 +256,7 @@ private fun ProviderRowUnstablePreview() {
             providerCount = 1,
             onClick = {},
             isSelected = false,
-            color = Red400,
+            color = RedIcon,
             isStable = false,
             isStrongPrivacy = false
         )

@@ -33,7 +33,7 @@ import com.bringyour.network.ui.components.tunnelLevelIcon
 import com.bringyour.network.ui.connect.QuickConnectStatus
 import com.bringyour.network.ui.connect.SlowInternetPillContent
 import com.bringyour.network.ui.connect.textId
-import com.bringyour.network.ui.theme.Amber
+import com.bringyour.network.ui.theme.DarkURColors
 
 /*
  * The dashboard's slow internet pill (apple/DELAY.md §5.7, §7.4). While the
@@ -289,7 +289,7 @@ internal fun DashboardSlowInternetPill(pill: DashboardSlowInternet, compact: Boo
                 Text(
                     direction.arrow,
                     style = TextStyle(
-                        color = if (worse) WidgetTheme.withAlpha(Amber, 0.75f) else WidgetTheme.withAlpha(Color.White, 0.55f),
+                        color = if (worse) WidgetTheme.withAlpha(DarkURColors.amber, 0.75f) else WidgetTheme.withAlpha(DarkURColors.textPrimary, 0.55f),
                         fontSize = PILL_ARROW_SP.sp,
                         fontWeight = FontWeight.Bold,
                     ),

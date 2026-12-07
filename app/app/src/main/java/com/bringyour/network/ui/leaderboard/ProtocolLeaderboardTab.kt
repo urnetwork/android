@@ -95,13 +95,16 @@ import com.bringyour.network.ui.components.tabletReadableColumn
 import com.bringyour.network.ui.theme.Amber
 import com.bringyour.network.ui.theme.BlueLight
 import com.bringyour.network.ui.theme.BlueMedium
-import com.bringyour.network.ui.theme.Green300
-import com.bringyour.network.ui.theme.Green500
+import com.bringyour.network.ui.theme.GreenStrong
 import com.bringyour.network.ui.theme.HeadingLargeCondensed
 import com.bringyour.network.ui.theme.MainBorderBase
 import com.bringyour.network.ui.theme.MainTintedBackgroundBase
 import com.bringyour.network.ui.theme.TextFaint
 import com.bringyour.network.ui.theme.TextMuted
+import com.bringyour.network.ui.theme.TextPrimary
+import com.bringyour.network.ui.theme.Green
+import com.bringyour.network.ui.theme.Sunken
+import com.bringyour.network.ui.theme.OnAccent
 import com.bringyour.sdk.Sdk
 import kotlinx.coroutines.flow.distinctUntilChanged
 import java.text.NumberFormat
@@ -486,7 +489,7 @@ private fun ProtocolStandingCard(
             Text(
                 protocolPositionText(standing.position, text),
                 style = HeadingLargeCondensed,
-                color = Color.White,
+                color = TextPrimary,
             )
             Column {
                 Text(
@@ -514,7 +517,7 @@ private fun ProtocolStandingCard(
             Text(
                 protocolMarginText(standing.margin, text),
                 style = MaterialTheme.typography.bodyMedium,
-                color = Color.White,
+                color = TextPrimary,
             )
             protocolTrendText(standing.trend, text)?.let { trend ->
                 Row(verticalAlignment = Alignment.CenterVertically) {
@@ -620,7 +623,7 @@ private fun ProtocolCardHeader(
             shown,
             style = MaterialTheme.typography.bodyLarge,
             fontWeight = FontWeight.Bold,
-            color = Color.White,
+            color = TextPrimary,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
         )
@@ -646,7 +649,7 @@ private fun ProtocolNotMeasurableLine(
         Text(
             stringResource(id = reason.textRes ?: R.string.leaderboard_protocol_label_not_measurable),
             style = MaterialTheme.typography.bodyMedium,
-            color = Color.White,
+            color = TextPrimary,
         )
     }
 }
@@ -666,7 +669,7 @@ private fun ProtocolNameSwitch(
         Text(
             stringResource(id = R.string.show_on_points_leaderboard),
             style = MaterialTheme.typography.bodyLarge,
-            color = Color.White,
+            color = TextPrimary,
             modifier = Modifier.weight(1f),
         )
         Spacer(modifier = Modifier.width(6.dp))
@@ -691,7 +694,7 @@ private fun ProtocolClaimPromptView(
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .background(Color.Black.copy(alpha = 0.25f), RoundedCornerShape(10.dp))
+            .background(Sunken, RoundedCornerShape(10.dp))
             .border(1.dp, MainBorderBase, RoundedCornerShape(10.dp))
             .padding(12.dp),
         verticalArrangement = Arrangement.spacedBy(8.dp),
@@ -702,7 +705,7 @@ private fun ProtocolClaimPromptView(
                 inside,
                 style = MaterialTheme.typography.bodyLarge,
                 fontWeight = FontWeight.Bold,
-                color = Color.White,
+                color = TextPrimary,
             )
             URButton(
                 onClick = onOpenEarnings,
@@ -715,7 +718,7 @@ private fun ProtocolClaimPromptView(
                 inside + " " + stringResource(id = R.string.leaderboard_protocol_claim_soon),
                 style = MaterialTheme.typography.bodyLarge,
                 fontWeight = FontWeight.Bold,
-                color = Color.White,
+                color = OnAccent,
             )
         }
         if (prompt.borderline) {
@@ -740,8 +743,8 @@ internal fun ProtocolLabelChip(
     modifier: Modifier = Modifier,
 ) {
     val (fill, edge, ink) = when (label) {
-        ProtocolLabel.ESTIMATE -> Triple(Color.Transparent, TextMuted, Color.White)
-        ProtocolLabel.LIKELY -> Triple(Green500.copy(alpha = 0.16f), Green500.copy(alpha = 0.5f), Green300)
+        ProtocolLabel.ESTIMATE -> Triple(Color.Transparent, TextMuted, TextPrimary)
+        ProtocolLabel.LIKELY -> Triple(GreenStrong.copy(alpha = 0.16f), GreenStrong.copy(alpha = 0.5f), Green)
         ProtocolLabel.BORDERLINE -> Triple(Amber.copy(alpha = 0.16f), Amber.copy(alpha = 0.5f), Amber)
         ProtocolLabel.UNLIKELY -> Triple(MainBorderBase, TextFaint, TextMuted)
         ProtocolLabel.NOT_MEASURABLE -> Triple(Color.Transparent, TextFaint, TextMuted)
@@ -829,7 +832,7 @@ private fun ProtocolProgressChart(
                     protocolPositionText(day.rank, text) + " · " + protocolDayText(day.day),
                     style = MaterialTheme.typography.bodySmall,
                     fontWeight = FontWeight.Bold,
-                    color = Color.White,
+                    color = TextPrimary,
                 )
             } else {
                 Text(
@@ -887,7 +890,7 @@ private fun ProtocolProgressChart(
             }
             drawPath(
                 path = path,
-                color = Color.White,
+                color = TextPrimary,
                 style = Stroke(width = 2.dp.toPx(), cap = StrokeCap.Round, join = StrokeJoin.Round),
             )
             val last = points.lastIndex
@@ -897,7 +900,7 @@ private fun ProtocolProgressChart(
             if (chosen in points.indices) {
                 val x = xOf(chosen)
                 drawLine(color = TextMuted, start = Offset(x, 0f), end = Offset(x, size.height), strokeWidth = 1.dp.toPx())
-                drawCircle(color = Color.White, radius = 4.dp.toPx(), center = Offset(x, yOf(points[chosen].rank.toDouble())))
+                drawCircle(color = TextPrimary, radius = 4.dp.toPx(), center = Offset(x, yOf(points[chosen].rank.toDouble())))
             }
         }
     }
@@ -938,7 +941,7 @@ private fun ProtocolRowItem(
     val claimed = row.fleets.isNotEmpty()
     val spoken = protocolRowSpoken(row, text)
     val nameText = protocolRowNameText(protocolRowName(row), text)
-    val ink = if (row.isMe) Green500 else Color.White
+    val ink = if (row.isMe) GreenStrong else TextPrimary
     Column {
         HorizontalDivider(color = MainBorderBase)
         Row(
@@ -963,7 +966,7 @@ private fun ProtocolRowItem(
                 protocolPositionText(row.position, text),
                 style = MaterialTheme.typography.bodyLarge,
                 fontWeight = if (row.isMe) FontWeight.ExtraBold else FontWeight.Normal,
-                color = if (row.isMe) Green500 else TextMuted,
+                color = if (row.isMe) GreenStrong else TextMuted,
                 modifier = Modifier.width(48.dp),
                 maxLines = 1,
             )
@@ -1176,7 +1179,7 @@ private fun ProtocolDetailSheet(
                             protocolUidText(fleet.uid, text),
                             style = MaterialTheme.typography.titleLarge,
                             fontWeight = FontWeight.Bold,
-                            color = Color.White,
+                            color = TextPrimary,
                             modifier = Modifier.semantics { heading() },
                         )
                         Text(
@@ -1215,7 +1218,7 @@ private fun ProtocolDetailSheet(
                                 fact.value,
                                 style = MaterialTheme.typography.bodyMedium,
                                 fontWeight = FontWeight.Bold,
-                                color = Color.White,
+                                color = TextPrimary,
                                 textAlign = TextAlign.End,
                             )
                         }
@@ -1260,10 +1263,10 @@ internal fun ProtocolSelectedChip(
     Box(
         modifier = Modifier
             .background(
-                if (selected) Green500.copy(alpha = 0.16f) else MainBorderBase,
+                if (selected) GreenStrong.copy(alpha = 0.16f) else MainBorderBase,
                 RoundedCornerShape(50),
             )
-            .border(1.dp, if (selected) Green500.copy(alpha = 0.5f) else TextFaint, RoundedCornerShape(50))
+            .border(1.dp, if (selected) GreenStrong.copy(alpha = 0.5f) else TextFaint, RoundedCornerShape(50))
             .padding(horizontal = 9.dp, vertical = 2.dp)
     ) {
         Text(
@@ -1272,7 +1275,7 @@ internal fun ProtocolSelectedChip(
             ),
             style = MaterialTheme.typography.labelMedium,
             fontWeight = FontWeight.Bold,
-            color = if (selected) Green300 else TextMuted,
+            color = if (selected) Green else TextMuted,
             maxLines = 1,
         )
     }

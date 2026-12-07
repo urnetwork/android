@@ -56,6 +56,7 @@ import com.bringyour.network.ui.theme.TextFaint
 import com.bringyour.network.ui.theme.TextMuted
 import com.bringyour.network.ui.theme.URNetworkTheme
 import com.bringyour.network.ui.theme.gravityCondensedFamily
+import com.bringyour.network.ui.theme.TextPrimary
 import kotlinx.coroutines.delay
 
 /**
@@ -190,7 +191,7 @@ private fun ReadyContent(
                 fontFamily = gravityCondensedFamily,
                 fontWeight = FontWeight(900),
                 fontSize = 40.sp,
-                color = Color.White
+                color = TextPrimary
             )
         )
         Text(
@@ -369,7 +370,7 @@ private fun ProgressContent(
                     fontFamily = gravityCondensedFamily,
                     fontWeight = FontWeight(900),
                     fontSize = 40.sp,
-                    color = Color.White
+                    color = TextPrimary
                 )
             )
             Spacer(modifier = Modifier.height(12.dp))

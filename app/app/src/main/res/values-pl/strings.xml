@@ -64,6 +64,11 @@
     <string name="app_split_precedence_note">Uwzględnione aplikacje mają pierwszeństwo: jeśli jakaś aplikacja jest uwzględniona, z VPN korzystają tylko uwzględnione aplikacje, a wykluczenia nie działają.</string>
     <string name="app_split_rules">Reguły podziału aplikacji</string>
     <string name="app_split_starter">0 podzielonych aplikacji</string>
+    <string name="appearance">Wygląd</string>
+    <string name="appearance_auto">Automatycznie</string>
+    <string name="appearance_auto_note">Automatycznie dopasowuje się do jasnego lub ciemnego ustawienia urządzenia.</string>
+    <string name="appearance_dark">Ciemny</string>
+    <string name="appearance_light">Jasny</string>
     <string name="apple">Apple</string>
     <string name="apple_sign_in_method_added">Dodano metodę logowania Apple</string>
     <string name="apps">Aplikacje</string>

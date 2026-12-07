@@ -28,7 +28,6 @@ import com.bringyour.network.ui.components.tunnelLevelDepths
 import com.bringyour.network.ui.components.tunnelLevelIcon
 import com.bringyour.network.ui.connect.transportDelayUi
 import com.bringyour.network.ui.connection_region.CantReachPrompt
-import com.bringyour.network.ui.theme.Amber
 import com.bringyour.network.utils.sdkStringListToList
 import com.bringyour.sdk.DeviceLocal
 import com.bringyour.sdk.Sdk
@@ -38,6 +37,7 @@ import java.net.InetAddress
 import java.util.concurrent.atomic.AtomicReference
 import kotlin.concurrent.thread
 import kotlin.math.roundToInt
+import com.bringyour.network.ui.theme.DarkURColors
 
     // see https://developer.android.com/develop/connectivity/vpn
     @SuppressLint("VpnServicePolicy")
@@ -1476,7 +1476,7 @@ import kotlin.math.roundToInt
                 // static per level: the status bar cannot animate it
                 smallIcon = tunnelLevelIcon(level)
                 largeIcon = tunnelLargeIcon(level)
-                accentColor = Amber.toArgb()
+                accentColor = DarkURColors.amber.toArgb()
             }
         }
 

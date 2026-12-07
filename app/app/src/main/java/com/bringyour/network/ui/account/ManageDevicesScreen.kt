@@ -66,11 +66,11 @@ import com.bringyour.network.ui.components.tabletReadableColumn
 import com.bringyour.network.ui.connect.clientLimitMessageId
 import com.bringyour.network.ui.connect.proFeaturesMessageId
 import com.bringyour.network.ui.connect.proFeaturesTitleId
-import com.bringyour.network.ui.theme.Black
 import com.bringyour.network.ui.theme.Red
 import com.bringyour.network.ui.theme.TextFaint
 import com.bringyour.network.ui.theme.TextMuted
 import com.bringyour.network.ui.theme.TopBarTitleTextStyle
+import com.bringyour.network.ui.theme.PageBackground
 import com.bringyour.network.utils.relativeTime
 import kotlinx.coroutines.delay
 
@@ -300,11 +300,11 @@ private fun ManageDevicesScaffold(
                 },
                 navigationIcon = navigationIcon,
                 colors = TopAppBarDefaults.topAppBarColors(
-                    containerColor = Black
+                    containerColor = PageBackground
                 ),
             )
         },
-        containerColor = Black
+        containerColor = PageBackground
     ) { innerPadding ->
         content(
             Modifier

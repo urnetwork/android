@@ -53,10 +53,11 @@ import com.bringyour.network.ui.components.ShareButton
 import com.bringyour.network.ui.components.URButton
 import com.bringyour.network.ui.components.URSwitch
 import com.bringyour.network.ui.components.tabletReadableColumn
-import com.bringyour.network.ui.theme.Black
 import com.bringyour.network.ui.theme.TextFaint
 import com.bringyour.network.ui.theme.TextMuted
 import com.bringyour.network.ui.theme.TopBarTitleTextStyle
+import com.bringyour.network.ui.theme.PageBackground
+import com.bringyour.network.ui.theme.WhiteFill
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
@@ -117,11 +118,11 @@ fun ShareExtendersScreen(
                     }
                 },
                 colors = TopAppBarDefaults.topAppBarColors(
-                    containerColor = Black
+                    containerColor = PageBackground
                 ),
             )
         },
-        containerColor = Black
+        containerColor = PageBackground
     ) { innerPadding ->
 
         Column(
@@ -140,7 +141,7 @@ fun ShareExtendersScreen(
                     contentDescription = stringResource(id = R.string.share_extenders),
                     modifier = Modifier
                         .size(QR_SIZE)
-                        .background(Color.White),
+                        .background(WhiteFill),
                 )
 
                 Spacer(modifier = Modifier.height(16.dp))

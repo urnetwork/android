@@ -34,6 +34,8 @@ import com.bringyour.network.ui.components.buttonTextStyle
 import com.bringyour.network.ui.components.focusRing
 import com.bringyour.network.ui.theme.TextMuted
 import com.bringyour.network.ui.theme.URNetworkTheme
+import com.bringyour.network.ui.theme.InkBlack
+import com.bringyour.network.ui.theme.WhiteFill
 
 // The one look of every single sign-on button, Google, Apple, Microsoft and X,
 // on the sign-in screen (LoginStack) and in Add a sign-in method: the login
@@ -84,10 +86,10 @@ fun SsoSignInButton(
         enabled = enabled && !processing,
         shape = shape,
         colors = ButtonDefaults.buttonColors(
-            containerColor = Color.White,
-            contentColor = Color.Black,
-            disabledContainerColor = Color.White,
-            disabledContentColor = Color.Black,
+            containerColor = WhiteFill,
+            contentColor = InkBlack,
+            disabledContainerColor = WhiteFill,
+            disabledContentColor = InkBlack,
         ),
         modifier = modifier
             .fillMaxWidth()
@@ -117,7 +119,7 @@ fun SsoSignInButton(
                 Spacer(modifier = Modifier.width(SsoButtonMetrics.logoGap))
                 Text(
                     text = stringResource(id = provider.labelRes),
-                    color = Color.Black,
+                    color = InkBlack,
                     autoSize = TextAutoSize.StepBased(
                         minFontSize = SsoButtonMetrics.labelMinFontSize,
                         maxFontSize = buttonTextStyle.fontSize,

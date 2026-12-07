@@ -1,9 +1,15 @@
 package com.bringyour.network.ui.theme
 
+import androidx.compose.runtime.Immutable
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.graphics.Color
 import com.bringyour.network.utils.lighten
 
 // URNetwork Color Pallets
+//
+// The ramps and the dim neutrals are the palette. Screens never draw with them
+// directly: they draw with the theme's roles below (URColors), which pick a
+// palette value per theme, or with the fixed colors further down.
 val Blue100 = Color(0xFFE5F2FD)
 val Blue200 = Color(0xFFD6E6F4)
 val Blue300 = Color(0xFFA4C4F4)
@@ -54,46 +60,396 @@ val Green700 = Color(0xFF1B8308)
 val Green800 = Color(0xFF185710)
 val Green900 = Color(0xFF063102)
 
-// URnetwork Color Theme
+// The dim light theme's neutrals (design 2026-12-07, the dim column of the
+// dark to light map): the page, raised surfaces, the drawer handle and
+// secondary text.
+val Dim100 = Color(0xFFE9EBEF)
+val Dim200 = Color(0xFFDCDFE4)
+val Dim400 = Color(0xFFA9AEB6)
+val Dim700 = Color(0xFF4A4D52)
+
+// The neutrals of the dark theme.
+private val DarkPage = Color(0xFF101010)
+private val DarkTinted = Color(0xFF1C1C1C)
+private val DarkMuted = Color(0xFF989898)
+private val DarkFaint = Color(0xFF5A5A5A)
+private val DarkOffWhite = Color(0xFFF8F8F8)
 
 // a muted coral, used for the blocked packet series (maroon reads as
 // near-black against the dark background)
-val MutedCoral = Color(0xFFC8604F)
+private val DarkMutedCoral = Color(0xFFC8604F)
 
-val BlueDark = Blue900
-val BlueMedium = Blue400
-val BlueLight = Blue200
-val Pink = Pink300
-val RedDark = Red900
-val Red = Red400
-val Yellow = Yellow200
-val Green = Green300
-val Amber = Color(0xFFF5C242)  // idle/none status (0 network peers); runtime constraint warnings
+// idle/none status (0 network peers); runtime constraint warnings
+private val DarkAmber = Color(0xFFF5C242)
 
-val MainBorderBase = Color(0x1FFFFFFF)
+// the light theme's ink: primary text and the dark side of every role
+private val LightInk = Color(0xFF101010)
 
-// text
-val TextMuted = Color(0xFF989898)
-val TextFaint = Color(0xFF5A5A5A)
-val TextDanger = Red500
-val MainTextBase = Color.White
-val MainTintedBackgroundBase = Color(0xFF1C1C1C)
+// Fixed colors: the same in both themes. Each draws on a surface of its own
+// that does not change with the theme (a blue or pink fill, a gold panel, a
+// white button, a celebration overlay), so its contrast holds in both.
 
-val OffWhite = Color(0xFFF8F8F8)
-val Black = Color(0xFF101010)
-val OffBlack = Color(0xFF1C1C1C)
-val SheetBlack = Black.lighten(0.03f)
+// text and icons on the blue, pink and dark fills
+val OnAccent = Color.White
+// text and icons on bright fills: gold, white, coral, the overlays' colors
+val InkOnBright = Color(0xFF101010)
+// pure black text on white sign-in buttons (the providers' own style)
+val InkBlack = Color.Black
+// white fills: the secondary button, the sign-in buttons, a checklist step
+val WhiteFill = Color.White
+// the celebration overlays' fills
+val OverlayPink = Pink300
+val OverlayYellow = Yellow200
+val OverlayGreen = Green100
+// the destructive button's coral fill, under dark ink
+val CoralFill = Red400
+// shadows: the dialog's three layers
+val ShadowKey = Color(0x33000000)
+val ShadowPenumbra = Color(0x24000000)
+val ShadowAmbient = Color(0x1F000000)
+// the referral panel's copied state, on its dark panel
+val ReferralCopiedPale = Color(0xFFB7F7C6)
+val ReferralCopiedInk = Color(0xFF08240F)
+// the Quick Settings tile as the system draws it, off (the Widgets screen's
+// preview of it)
+val QuickTileOff = Color(0xFF3A3A3C)
+val QuickTileOffInk = Color(0xFFB8B8B8)
+
 // Pro gold. Reserved for the Pro entitlement across the product -- the profile ring
 // here, the network-name button on ur.io, the referral panel. Because it is used for
 // nothing else, gold reads as "this account is Pro" rather than as decoration.
+// The same in both themes; as text on the page it is ProGoldText.
 val ProGold = Color(0xFFFFC400)
 val ProGoldLight = Color(0xFFFFE082)
 
 // Referral gold. The ur.io referral-panel palette (#F5B93C family), used only for the
 // referral king-frog moments. Deliberately a warmer gold than ProGold so the Pro ring
-// keeps its meaning while referral royalty gets its own.
+// keeps its meaning while referral royalty gets its own. The same in both themes.
 val ReferralGold = Color(0xFFF5B93C)
 val ReferralGoldLight = Color(0xFFFFD76A)
 val ReferralGoldPale = Color(0xFFFFE38A)
 // text on gold surfaces (the site's #241a05 ink)
 val ReferralGoldInk = Color(0xFF241A05)
+
+/**
+ * The colors of one theme, by role. The app has two: [DarkURColors], the look
+ * the app always had, and [LightURColors], the dim light theme. A screen reads
+ * a role through its token below (TextMuted, PageBackground, ...), which
+ * follows [URTheme]; it never names a palette value or a literal color.
+ *
+ * Light values come from the dim column of the design's dark to light map
+ * where it covers the role, and otherwise from the same ramps, with text at
+ * least 4.5:1 and icons at least 3:1 on the dim surfaces (Dim200, Dim100).
+ */
+@Immutable
+class URColors(
+    val isDark: Boolean,
+
+    // the page, behind every screen
+    val pageBackground: Color,
+    // modal sheets and the connect drawer
+    val sheetBackground: Color,
+    // cards, fields and panels on the page
+    val tintedBackground: Color,
+    // a card on a sheet: the connect drawer's cards. Raised over the page in
+    // the dark theme, recessed into the sheet in the light one
+    val sheetCardBackground: Color,
+    // the navigation bar and rail
+    val barBackground: Color,
+    // the connect button's stepped shape: 4% white over the page in the dark
+    // theme, a raised surface in the light one
+    val connectShape: Color,
+    // the connect button's ring between its two blue circles
+    val connectRingGap: Color,
+    // a faint wash over whatever is behind (4%): pills, the connect shape's tint
+    val subtleOverlay: Color,
+    // a stronger wash (10%): code and copy fields
+    val mediumOverlay: Color,
+    // hairlines and outlines
+    val border: Color,
+    // a panel sunk into the card it sits on
+    val sunken: Color,
+    // the referral code's pill, sunk into its panel
+    val codePillBackground: Color,
+    // the dialog's card, and the wash over it
+    val dialogBackground: Color,
+    val dialogOverlay: Color,
+    // the connect drawer's handle
+    val dragHandle: Color,
+    // the connect screen's square notices: the slow internet pill and the
+    // kill switch notice
+    val noticeBackground: Color,
+    // the provider globe's graticule
+    val globeGraticule: Color,
+
+    // text and icons on the page, sheets and cards
+    val textPrimary: Color,
+    // the color scheme's on background
+    val textOnBackground: Color,
+    val textMuted: Color,
+    val textFaint: Color,
+    val textDanger: Color,
+    // a disabled icon button's icon
+    val disabledIcon: Color,
+    // text and icons on a fill of one of the accents below (a green check
+    // square, a highlighted chip): dark on the dark theme's bright fills,
+    // white on the light theme's deep ones
+    val onHueFill: Color,
+
+    // links, toggles, progress and accents
+    val blueMedium: Color,
+    // the connect button, its circle and primary buttons: a fill under white text
+    val buttonBlue: Color,
+    val blueLight: Color,
+    // a deep blue surface: tooltips, the snack bar, a focused row
+    val blueDark: Color,
+    // links and accents
+    val pink: Color,
+    // the navigation's selected tab
+    val navSelected: Color,
+    // errors and destructive actions, as text
+    val red: Color,
+    // the best available location's globe and other red icons
+    val redIcon: Color,
+    // a deep red surface: the developer screen's warning box
+    val redDark: Color,
+    val green: Color,
+    // the leaderboards' own row and other strong greens
+    val greenStrong: Color,
+    // a soft green on a strong green fill
+    val greenSoft: Color,
+    val yellow: Color,
+    // a strong yellow: split rule marks and the transport chart's pump series
+    val yellowStrong: Color,
+    val amber: Color,
+    // the blocked packet series
+    val mutedCoral: Color,
+    // the transport chart's P2P series
+    val blueDeep: Color,
+
+    // the connect status dot, one per state
+    val statusBlue: Color,
+    val statusGreen: Color,
+    val statusYellow: Color,
+    val statusRed: Color,
+
+    // gold as text and icons on the page: the Pro offer and plan lines, the
+    // referral panel and the Top 200 tile
+    val proGoldText: Color,
+    val proGoldStrongText: Color,
+    val referralGoldText: Color,
+    val referralGoldStrongText: Color,
+
+    // the switch's thumb under a pointer or focus: a lighter blue
+    val switchHighlight: Color,
+    // the text field's cursor
+    val cursor: Color,
+    // a field's typed text
+    val fieldText: Color,
+)
+
+/**
+ * The dark theme: the values the app drew with before the light theme, so it
+ * is unchanged. Also the colors of what draws outside the app (the widgets,
+ * notifications and the tile), which keep this look whatever the setting.
+ */
+val DarkURColors = URColors(
+    isDark = true,
+    pageBackground = DarkPage,
+    sheetBackground = DarkPage.lighten(0.03f),
+    tintedBackground = DarkTinted,
+    sheetCardBackground = DarkTinted,
+    barBackground = DarkPage,
+    connectShape = Color(0x0AFFFFFF),
+    connectRingGap = DarkPage,
+    subtleOverlay = Color(0x0AFFFFFF),
+    mediumOverlay = Color(0x1AFFFFFF),
+    border = Color(0x1FFFFFFF),
+    sunken = Color.Black.copy(alpha = 0.25f),
+    codePillBackground = Color(0x59000000),
+    dialogBackground = Color(0xFF121212),
+    dialogOverlay = Color(0x29FFFFFF),
+    // Material's dark on surface variant, the drag handle's default
+    dragHandle = Color(0xFFCAC4D0),
+    noticeBackground = Color.Black,
+    globeGraticule = Color(0x60CCCCCC),
+    textPrimary = Color.White,
+    textOnBackground = DarkOffWhite,
+    textMuted = DarkMuted,
+    textFaint = DarkFaint,
+    textDanger = Red500,
+    disabledIcon = Color(0xFF888888),
+    onHueFill = DarkPage,
+    blueMedium = Blue400,
+    buttonBlue = Blue400,
+    blueLight = Blue200,
+    blueDark = Blue900,
+    pink = Pink300,
+    navSelected = Pink300,
+    red = Red400,
+    redIcon = Red400,
+    redDark = Red900,
+    green = Green300,
+    greenStrong = Green500,
+    greenSoft = Green100,
+    yellow = Yellow200,
+    yellowStrong = Yellow400,
+    amber = DarkAmber,
+    mutedCoral = DarkMutedCoral,
+    blueDeep = Blue600,
+    statusBlue = Blue500,
+    statusGreen = Green300,
+    statusYellow = Yellow400,
+    statusRed = Red400,
+    proGoldText = ProGoldLight,
+    proGoldStrongText = ProGold,
+    referralGoldText = ReferralGoldLight,
+    referralGoldStrongText = ReferralGold,
+    switchHighlight = Blue300,
+    cursor = Blue500,
+    fieldText = Color(0xFFCCCCCC),
+)
+
+/**
+ * The dim light theme (design 2026-12-07). Contrast on the page (Dim200) and
+ * raised surfaces (Dim100): primary text 14.2:1, muted 6.4:1, faint 5.2:1,
+ * blue text 6.0:1, pink 4.7:1, red text 7.6:1, green 6.5:1, yellow and amber
+ * 7.4:1; icons: the globe 3.2:1, the active tab 3.5:1, the button blue 3.7:1.
+ */
+val LightURColors = URColors(
+    isDark = false,
+    pageBackground = Dim200,
+    sheetBackground = Dim100,
+    tintedBackground = Dim100,
+    sheetCardBackground = Dim200,
+    barBackground = Dim100,
+    connectShape = Dim100,
+    connectRingGap = Dim100,
+    subtleOverlay = Color(0x0A101010),
+    mediumOverlay = Color(0x1A101010),
+    border = Color(0x1F101010),
+    sunken = Color(0x0F101010),
+    codePillBackground = Color(0x0F101010),
+    dialogBackground = Dim100,
+    dialogOverlay = Color.Transparent,
+    dragHandle = Dim400,
+    noticeBackground = Dim100,
+    globeGraticule = Color(0x40101010),
+    textPrimary = LightInk,
+    textOnBackground = LightInk,
+    textMuted = Dim700,
+    textFaint = DarkFaint,
+    textDanger = Red800,
+    disabledIcon = Dim400,
+    onHueFill = Color.White,
+    blueMedium = Blue600,
+    buttonBlue = Blue500,
+    blueLight = Blue700,
+    blueDark = Blue100,
+    pink = Pink700,
+    navSelected = Pink600,
+    red = Red800,
+    redIcon = Red600,
+    redDark = Red100,
+    green = Green800,
+    greenStrong = Green800,
+    greenSoft = Green100,
+    yellow = Yellow900,
+    yellowStrong = Yellow800,
+    amber = Yellow900,
+    mutedCoral = Red600,
+    blueDeep = Blue600,
+    statusBlue = Blue500,
+    statusGreen = Green700,
+    statusYellow = Yellow800,
+    statusRed = Red600,
+    proGoldText = Yellow900,
+    proGoldStrongText = Yellow900,
+    referralGoldText = Yellow900,
+    referralGoldStrongText = Yellow900,
+    switchHighlight = Blue400,
+    cursor = Blue500,
+    fieldText = LightInk,
+)
+
+/**
+ * The theme the app draws in. [colors] is snapshot state: a token read in
+ * composition, layout or drawing follows a change, so switching the
+ * appearance recolors what is on screen without recreating it. A value read
+ * once and kept (in remember, a view model or an object) does not follow, so
+ * screens read tokens where they draw.
+ *
+ * Written on the main thread by AppAppearance, from the appearance setting
+ * and the device's dark mode, before a window's content and on a change.
+ * Until then it is dark: previews, tests and the widgets' process see the
+ * dark theme.
+ */
+object URTheme {
+    private val colorsState = mutableStateOf(DarkURColors)
+
+    var colors: URColors
+        get() = colorsState.value
+        set(value) {
+            colorsState.value = value
+        }
+}
+
+// The roles, as the screens read them: each one follows URTheme.
+
+val PageBackground: Color get() = URTheme.colors.pageBackground
+val SheetBackground: Color get() = URTheme.colors.sheetBackground
+val MainTintedBackgroundBase: Color get() = URTheme.colors.tintedBackground
+val SheetCardBackground: Color get() = URTheme.colors.sheetCardBackground
+val BarBackground: Color get() = URTheme.colors.barBackground
+val ConnectShape: Color get() = URTheme.colors.connectShape
+val ConnectRingGap: Color get() = URTheme.colors.connectRingGap
+val SubtleOverlay: Color get() = URTheme.colors.subtleOverlay
+val MediumOverlay: Color get() = URTheme.colors.mediumOverlay
+val MainBorderBase: Color get() = URTheme.colors.border
+val Sunken: Color get() = URTheme.colors.sunken
+val CodePillBackground: Color get() = URTheme.colors.codePillBackground
+val DialogBackground: Color get() = URTheme.colors.dialogBackground
+val DialogOverlay: Color get() = URTheme.colors.dialogOverlay
+val DragHandle: Color get() = URTheme.colors.dragHandle
+val NoticeBackground: Color get() = URTheme.colors.noticeBackground
+val GlobeGraticule: Color get() = URTheme.colors.globeGraticule
+
+val TextPrimary: Color get() = URTheme.colors.textPrimary
+val TextOnBackground: Color get() = URTheme.colors.textOnBackground
+val TextMuted: Color get() = URTheme.colors.textMuted
+val TextFaint: Color get() = URTheme.colors.textFaint
+val TextDanger: Color get() = URTheme.colors.textDanger
+val DisabledIcon: Color get() = URTheme.colors.disabledIcon
+val OnHueFill: Color get() = URTheme.colors.onHueFill
+
+val BlueMedium: Color get() = URTheme.colors.blueMedium
+val ButtonBlue: Color get() = URTheme.colors.buttonBlue
+val BlueLight: Color get() = URTheme.colors.blueLight
+val BlueDark: Color get() = URTheme.colors.blueDark
+val Pink: Color get() = URTheme.colors.pink
+val NavSelected: Color get() = URTheme.colors.navSelected
+val Red: Color get() = URTheme.colors.red
+val RedIcon: Color get() = URTheme.colors.redIcon
+val RedDark: Color get() = URTheme.colors.redDark
+val Green: Color get() = URTheme.colors.green
+val GreenStrong: Color get() = URTheme.colors.greenStrong
+val GreenSoft: Color get() = URTheme.colors.greenSoft
+val Yellow: Color get() = URTheme.colors.yellow
+val YellowStrong: Color get() = URTheme.colors.yellowStrong
+val Amber: Color get() = URTheme.colors.amber
+val MutedCoral: Color get() = URTheme.colors.mutedCoral
+val BlueDeep: Color get() = URTheme.colors.blueDeep
+
+val StatusBlue: Color get() = URTheme.colors.statusBlue
+val StatusGreen: Color get() = URTheme.colors.statusGreen
+val StatusYellow: Color get() = URTheme.colors.statusYellow
+val StatusRed: Color get() = URTheme.colors.statusRed
+
+val ProGoldText: Color get() = URTheme.colors.proGoldText
+val ProGoldStrongText: Color get() = URTheme.colors.proGoldStrongText
+val ReferralGoldText: Color get() = URTheme.colors.referralGoldText
+val ReferralGoldStrongText: Color get() = URTheme.colors.referralGoldStrongText
+
+val SwitchHighlight: Color get() = URTheme.colors.switchHighlight
+val CursorColor: Color get() = URTheme.colors.cursor
+val FieldText: Color get() = URTheme.colors.fieldText

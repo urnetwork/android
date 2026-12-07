@@ -31,9 +31,9 @@ import com.bringyour.network.R
 import com.bringyour.network.ui.components.URButton
 import com.bringyour.network.ui.components.URInlineErrorText
 import com.bringyour.network.ui.components.URTextInput
-import com.bringyour.network.ui.theme.Black
 import com.bringyour.network.ui.theme.TextMuted
 import com.bringyour.network.ui.theme.URNetworkTheme
+import com.bringyour.network.ui.theme.InkOnBright
 import kotlinx.coroutines.launch
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -153,7 +153,7 @@ fun AuthCodeLoginSheet(
                         )
 
                     },
-                    borderColor = if (authCode.text.isNotEmpty()) Black else TextMuted,
+                    borderColor = if (authCode.text.isNotEmpty()) InkOnBright else TextMuted,
                     enabled = authCode.text.isNotEmpty() && !authCodeLoginLoading,
                     isProcessing = authCodeLoginLoading
                 ) { buttonTextStyle ->
@@ -164,7 +164,7 @@ fun AuthCodeLoginSheet(
                         Text(
                             stringResource(id = R.string.launch),
                             style = buttonTextStyle,
-                            color = if (authCode.text.isNotEmpty()) Black else TextMuted
+                            color = if (authCode.text.isNotEmpty()) InkOnBright else TextMuted
                         )
                     }
                 }

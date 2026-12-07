@@ -43,6 +43,7 @@ import androidx.compose.ui.unit.dp
 import com.bringyour.network.R
 import com.bringyour.network.ui.POST_LOGIN_OVERLAY_CLOSE_TAG
 import com.bringyour.network.ui.theme.URNetworkTheme
+import com.bringyour.network.ui.theme.OnAccent
 import com.bringyour.network.utils.isTv
 
 @Composable
@@ -114,7 +115,7 @@ fun OverlayBackground(
                     Icon(
                         imageVector = Icons.Filled.Close,
                         contentDescription = stringResource(id = R.string.close),
-                        tint = Color.White,
+                        tint = OnAccent,
                     )
                 }
             }

@@ -74,12 +74,13 @@ import com.bringyour.network.ui.stats.DnsSettingsViewModel
 import com.bringyour.network.ui.stats.ThroughputViewModel
 import com.bringyour.network.ui.stats.dnsPresetName
 import com.bringyour.network.ui.theme.Green
-import com.bringyour.network.ui.theme.MainTintedBackgroundBase
 import com.bringyour.network.ui.theme.Pink
 import com.bringyour.network.ui.theme.Amber
-import com.bringyour.network.ui.theme.Red400
 import com.bringyour.network.ui.theme.TextFaint
 import com.bringyour.network.ui.theme.TextMuted
+import com.bringyour.network.ui.theme.RedIcon
+import com.bringyour.network.ui.theme.TextPrimary
+import com.bringyour.network.ui.theme.SheetCardBackground
 import com.bringyour.network.ui.upgrade.PLAN_CHECKOUT_RIDES_TUNNEL
 import com.bringyour.sdk.ConnectLocation
 import kotlin.math.roundToInt
@@ -201,7 +202,7 @@ internal fun ConnectActions(
             modifier = Modifier
                 .fillMaxWidth()
                 .background(
-                    MainTintedBackgroundBase,
+                    SheetCardBackground,
                     shape = RoundedCornerShape(12.dp)
                 )
                 .padding(
@@ -809,7 +810,7 @@ internal fun ConnectOptions(
                 Text(
                     stringResource(id = R.string.fixed_ip),
                     style = MaterialTheme.typography.bodyMedium,
-                    color = Color.White
+                    color = TextPrimary
                 )
                 // a Fixed IP window keeps its one exit for the session
                 // (connect stickyExit): no hourly rotation, no spare
@@ -845,7 +846,7 @@ internal fun ConnectOptions(
             Text(
                 stringResource(id = R.string.strong_anonymization),
                 style = MaterialTheme.typography.bodyMedium,
-                color = Color.White
+                color = TextPrimary
             )
 
             /**
@@ -872,7 +873,7 @@ internal fun ConnectOptions(
             Text(
                 stringResource(id = R.string.post_quantum_encryption),
                 style = MaterialTheme.typography.bodyMedium,
-                color = Color.White
+                color = TextPrimary
             )
 
             /**
@@ -920,7 +921,7 @@ internal fun ConnectPlanCard(
         modifier = Modifier
             .fillMaxWidth()
             .background(
-                MainTintedBackgroundBase,
+                SheetCardBackground,
                 shape = RoundedCornerShape(12.dp)
             )
             .padding(16.dp)
@@ -1056,7 +1057,7 @@ fun OpenProviderListButton(
     }
 
     val iconTint = if (selectedLocation == null || selectedLocation.connectLocationId.bestAvailable) {
-        Red400
+        RedIcon
     } else {
 
         val key =
@@ -1098,7 +1099,7 @@ fun OpenProviderListButton(
 
                 Text(
                     text,
-                    color = Color.White,
+                    color = TextPrimary,
                     style = MaterialTheme.typography.bodyLarge,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis

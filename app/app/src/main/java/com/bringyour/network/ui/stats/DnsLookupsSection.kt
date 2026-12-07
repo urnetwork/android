@@ -50,10 +50,12 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.bringyour.network.R
 import com.bringyour.network.ui.indexedLazyListKey
-import com.bringyour.network.ui.theme.BlueMedium
 import com.bringyour.network.ui.theme.MainTintedBackgroundBase
 import com.bringyour.network.ui.theme.Red
 import com.bringyour.network.ui.theme.TextMuted
+import com.bringyour.network.ui.theme.ButtonBlue
+import com.bringyour.network.ui.theme.OnAccent
+import com.bringyour.network.ui.theme.TextPrimary
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.launch
 import java.util.Date
@@ -249,7 +251,7 @@ private fun NewDnsLookupsPill(
     Row(
         modifier = modifier
             .padding(top = 8.dp)
-            .background(BlueMedium, shape = RoundedCornerShape(16.dp))
+            .background(ButtonBlue, shape = RoundedCornerShape(16.dp))
             .clickable { onClick() }
             .padding(horizontal = 12.dp, vertical = 6.dp),
         verticalAlignment = Alignment.CenterVertically
@@ -261,7 +263,7 @@ private fun NewDnsLookupsPill(
                 count,
             ),
             style = TextStyle(fontSize = 12.sp),
-            color = Color.White
+            color = OnAccent
         )
     }
 }
@@ -329,7 +331,7 @@ private fun DnsLookupRow(
                 Text(
                     lookup.name,
                     style = MaterialTheme.typography.bodyMedium,
-                    color = Color.White,
+                    color = TextPrimary,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                     modifier = Modifier.weight(1f, fill = false)
@@ -360,7 +362,7 @@ private fun DnsLookupRow(
                 color = when {
                     lookup.blocked -> Red
                     lookup.failed -> TextMuted
-                    else -> Color.White
+                    else -> TextPrimary
                 }
             )
         }

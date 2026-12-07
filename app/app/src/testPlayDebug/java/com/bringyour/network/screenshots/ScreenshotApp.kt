@@ -61,10 +61,11 @@ import com.bringyour.network.ui.stats.DnsSettingsViewModel
 import com.bringyour.network.ui.stats.ExtenderStatusViewModel
 import com.bringyour.network.ui.stats.NetworkPeersViewModel
 import com.bringyour.network.ui.stats.ThroughputViewModel
-import com.bringyour.network.ui.theme.Black
 import com.bringyour.network.ui.theme.MainBorderBase
-import com.bringyour.network.ui.theme.Pink
 import com.bringyour.network.ui.theme.URNetworkTheme
+import com.bringyour.network.ui.theme.PageBackground
+import com.bringyour.network.ui.theme.BarBackground
+import com.bringyour.network.ui.theme.NavSelected
 import com.bringyour.network.ui.upgrade.TrialReminders
 import com.github.takahirom.roborazzi.ExperimentalRoborazziApi
 import com.github.takahirom.roborazzi.RoborazziATFAccessibilityCheckOptions
@@ -142,26 +143,26 @@ internal fun AppWindow(
             val navItemColors = NavigationSuiteDefaults.itemColors(
                 navigationBarItemColors = NavigationBarItemDefaults.colors(
                     indicatorColor = Color.Transparent,
-                    selectedIconColor = Pink
+                    selectedIconColor = NavSelected
                 ),
                 navigationRailItemColors = NavigationRailItemDefaults.colors(
                     indicatorColor = Color.Transparent,
-                    selectedIconColor = Pink
+                    selectedIconColor = NavSelected
                 ),
                 navigationDrawerItemColors = NavigationDrawerItemDefaults.colors()
             )
             Box(
                 modifier = Modifier
                     .fillMaxSize()
-                    .background(Black)
+                    .background(PageBackground)
             ) {
                 NavigationSuiteScaffold(
-                    containerColor = Black,
+                    containerColor = PageBackground,
                     contentColor = MaterialTheme.colorScheme.onBackground,
                     navigationSuiteColors = NavigationSuiteDefaults.colors(
-                        navigationRailContainerColor = Black,
-                        navigationBarContentColor = Black,
-                        navigationBarContainerColor = Black,
+                        navigationRailContainerColor = BarBackground,
+                        navigationBarContentColor = BarBackground,
+                        navigationBarContainerColor = BarBackground,
                     ),
                     layoutType = when (navigationLayout) {
                         NavigationLayout.Rail -> NavigationSuiteType.NavigationRail

@@ -38,6 +38,8 @@ import com.bringyour.network.ui.shared.viewmodels.PostQuantumIdentityViewModel
 import com.bringyour.network.ui.shared.viewmodels.ProviderIdentityRowUi
 import com.bringyour.network.ui.shared.viewmodels.formatIdentityKeyHashForShare
 import com.bringyour.network.ui.theme.TextMuted
+import com.bringyour.network.ui.theme.OnAccent
+import com.bringyour.network.ui.theme.TextPrimary
 import com.bringyour.sdk.Sdk
 import java.io.File
 
@@ -102,7 +104,7 @@ fun PostQuantumIdentityShareDialog(
                         fontWeight = FontWeight.Medium,
                         fontFamily = FontFamily.Monospace
                     ),
-                    color = Color.White,
+                    color = TextPrimary,
                     textAlign = TextAlign.Center,
                     modifier = Modifier.fillMaxWidth()
                 )
@@ -133,7 +135,7 @@ fun PostQuantumIdentityShareDialog(
                         Icon(
                             imageVector = Icons.Filled.Share,
                             contentDescription = null,
-                            tint = Color.White,
+                            tint = OnAccent,
                             modifier = Modifier.size(18.dp)
                         )
                         Spacer(modifier = Modifier.width(8.dp))

@@ -40,6 +40,7 @@ import com.bringyour.network.ui.theme.TextFaint
 import com.bringyour.network.ui.theme.TextMuted
 import com.bringyour.network.ui.theme.URNetworkTheme
 import com.bringyour.network.ui.theme.gravityCondensedFamily
+import com.bringyour.network.ui.theme.TextPrimary
 import com.bringyour.network.utils.Ss58
 import com.bringyour.sdk.Sdk
 
@@ -112,7 +113,7 @@ fun SnLedgerTileBlock(
                             fontFamily = gravityCondensedFamily,
                             fontWeight = FontWeight(900),
                             fontSize = 40.sp,
-                            color = Color.White
+                            color = TextPrimary
                         )
                     )
                     // a total that is one account's under the floor says so, as its row would
@@ -147,7 +148,7 @@ fun SnLedgerTileBlock(
                             fontFamily = gravityCondensedFamily,
                             fontWeight = FontWeight(900),
                             fontSize = 40.sp,
-                            color = Color.White
+                            color = TextPrimary
                         )
                     )
                     if (account.underFloor) {
@@ -395,7 +396,7 @@ private fun LedgerReadyContent(
                     fontFamily = gravityCondensedFamily,
                     fontWeight = FontWeight(900),
                     fontSize = 40.sp,
-                    color = Color.White
+                    color = TextPrimary
                 )
             )
         }
@@ -519,7 +520,7 @@ private fun LedgerProgressContent(
                     fontFamily = gravityCondensedFamily,
                     fontWeight = FontWeight(900),
                     fontSize = 40.sp,
-                    color = Color.White
+                    color = TextPrimary
                 )
             )
             Spacer(modifier = Modifier.height(12.dp))

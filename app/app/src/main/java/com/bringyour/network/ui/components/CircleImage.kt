@@ -17,7 +17,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.bringyour.network.ui.theme.URNetworkTheme
 import com.bringyour.network.R
-import com.bringyour.network.ui.theme.Red400
+import com.bringyour.network.ui.theme.RedIcon
 
 /**
  * A filled circle of [backgroundColor], optionally with an image that fills
@@ -62,7 +62,7 @@ fun CircleImagePreview() {
         CircleImage(
             imageResourceId = R.mipmap.ic_launcher,
             size = 40.dp,
-            backgroundColor = Red400
+            backgroundColor = RedIcon
         )
     }
 }
@@ -73,7 +73,7 @@ fun CircleImageEmptyPreview() {
     URNetworkTheme {
         CircleImage(
             size = 40.dp,
-            backgroundColor = Red400
+            backgroundColor = RedIcon
         )
     }
 }

@@ -9,8 +9,6 @@ import androidx.compose.ui.graphics.toArgb
 import com.bringyour.network.ui.connect.providerlocations.GlobeGeometry
 import com.bringyour.network.ui.connect.providerlocations.GlobePoint
 import com.bringyour.network.ui.connect.providerlocations.WorldTopology
-import com.bringyour.network.ui.theme.Black
-import com.bringyour.network.ui.theme.OffWhite
 import com.bringyour.network.widgets.WidgetProviderSnapshot
 import com.bringyour.network.widgets.drawnAt
 import kotlin.math.asin
@@ -19,6 +17,7 @@ import kotlin.math.cos
 import kotlin.math.max
 import kotlin.math.sin
 import kotlin.math.sqrt
+import com.bringyour.network.ui.theme.DarkURColors
 
 /**
  * A static rendering of the app's provider globe (ui/connect/providerlocations/
@@ -115,7 +114,7 @@ object GlobeBitmapRenderer {
         val stroke = Paint(Paint.ANTI_ALIAS_FLAG).apply { style = Paint.Style.STROKE }
 
         // the sphere
-        fill.color = Black.toArgb()
+        fill.color = DarkURColors.pageBackground.toArgb()
         canvas.drawCircle(width / 2f, height / 2f, GLOBE_SCALE * unit, fill)
 
         // land: filled countries with a hairline border, clamped at the horizon
@@ -137,9 +136,9 @@ object GlobeBitmapRenderer {
                 }
                 if (anyVisible) {
                     path.close()
-                    fill.color = OffWhite.toArgb()
+                    fill.color = DarkURColors.textOnBackground.toArgb()
                     canvas.drawPath(path, fill)
-                    stroke.color = Black.toArgb()
+                    stroke.color = DarkURColors.pageBackground.toArgb()
                     stroke.strokeWidth = LAND_STROKE_WIDTH * unit
                     canvas.drawPath(path, stroke)
                 }
@@ -174,7 +173,7 @@ object GlobeBitmapRenderer {
         // provider dots, legible at widget sizes, with a hairline of the sphere
         // color so overlapping dots stay distinct
         val radius = max(2.5f * density, DOT_RADIUS * unit)
-        stroke.color = Black.toArgb()
+        stroke.color = DarkURColors.pageBackground.toArgb()
         stroke.strokeWidth = 0.5f * density
         providers.forEach { provider ->
             val lat = provider.lat ?: return@forEach

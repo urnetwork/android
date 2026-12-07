@@ -60,9 +60,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.bringyour.network.R
 import com.bringyour.network.ui.components.SectionLoadError
-import com.bringyour.network.ui.theme.Black
 import com.bringyour.network.ui.theme.BlueLight
-import com.bringyour.network.ui.theme.Green
 import com.bringyour.network.ui.theme.ReferralGold
 import com.bringyour.network.ui.theme.ReferralGoldInk
 import com.bringyour.network.ui.theme.ReferralGoldLight
@@ -70,6 +68,14 @@ import com.bringyour.network.ui.theme.ReferralGoldPale
 import com.bringyour.network.ui.theme.TextMuted
 import com.bringyour.network.ui.theme.TopBarTitleTextStyle
 import com.bringyour.network.ui.theme.URNetworkTheme
+import com.bringyour.network.ui.theme.PageBackground
+import com.bringyour.network.ui.theme.ReferralCopiedPale
+import com.bringyour.network.ui.theme.ReferralCopiedInk
+import com.bringyour.network.ui.theme.DarkURColors
+import com.bringyour.network.ui.theme.ReferralGoldText
+import com.bringyour.network.ui.theme.CodePillBackground
+import com.bringyour.network.ui.theme.ReferralGoldStrongText
+import com.bringyour.network.ui.theme.TextPrimary
 import kotlinx.coroutines.delay
 
 /**
@@ -125,7 +131,7 @@ fun ReferralGoldPanel(
             .clip(shape)
             .drawBehind {
                 // opaque ground so the aura never shows what is behind the panel
-                drawRect(Black)
+                drawRect(PageBackground)
                 drawRect(ReferralGold.copy(alpha = 0.04f))
                 // the top-left gold wash
                 drawRect(
@@ -174,7 +180,7 @@ fun ReferralGoldPanel(
                     fontWeight = FontWeight.Bold,
                     letterSpacing = 1.5.sp
                 ),
-                color = ReferralGold
+                color = ReferralGoldStrongText
             )
 
             Spacer(modifier = Modifier.height(6.dp))
@@ -186,7 +192,7 @@ fun ReferralGoldPanel(
                     stringResource(id = R.string.referral_panel_heading)
                 },
                 style = TopBarTitleTextStyle.copy(lineHeight = 28.sp),
-                color = Color.White,
+                color = TextPrimary,
                 textAlign = TextAlign.Center
             )
 
@@ -231,7 +237,7 @@ fun ReferralGoldPanel(
             } else {
                 CircularProgressIndicator(
                     modifier = Modifier.size(24.dp),
-                    color = ReferralGoldLight,
+                    color = ReferralGoldText,
                     trackColor = TextMuted,
                 )
             }
@@ -261,7 +267,7 @@ fun ReferralGoldPanel(
                             terms.earnedGibPerDay(totalReferrals)
                         ),
                         style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.SemiBold),
-                        color = ReferralGoldLight
+                        color = ReferralGoldText
                     )
                 }
             } else {
@@ -329,7 +335,7 @@ fun ReferralProgressBar(
         Text(
             if (capped) stringResource(id = R.string.referral_code_capped) else "$joined / $cap",
             style = MaterialTheme.typography.bodySmall.copy(fontSize = 12.sp),
-            color = if (capped) ReferralGoldLight else BlueLight.copy(alpha = 0.7f),
+            color = if (capped) ReferralGoldText else BlueLight.copy(alpha = 0.7f),
             textAlign = TextAlign.Center
         )
     }
@@ -365,7 +371,7 @@ fun ReferralGoldCodeCopyPill(
     Row(
         modifier = modifier
             .background(
-                Color(0x59000000),
+                CodePillBackground,
                 shape = RoundedCornerShape(100)
             )
             .drawBehind {
@@ -389,7 +395,7 @@ fun ReferralGoldCodeCopyPill(
                 fontWeight = FontWeight.Bold,
                 letterSpacing = 0.5.sp
             ),
-            color = ReferralGoldLight,
+            color = ReferralGoldText,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
             modifier = Modifier
@@ -402,7 +408,7 @@ fun ReferralGoldCodeCopyPill(
                 .background(
                     Brush.verticalGradient(
                         colors = if (copied) {
-                            listOf(Color(0xFFB7F7C6), Green)
+                            listOf(ReferralCopiedPale, DarkURColors.green)
                         } else {
                             listOf(ReferralGoldPale, ReferralGold)
                         }
@@ -413,7 +419,7 @@ fun ReferralGoldCodeCopyPill(
                 .padding(horizontal = 16.dp, vertical = 9.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            val ink = if (copied) Color(0xFF08240F) else ReferralGoldInk
+            val ink = if (copied) ReferralCopiedInk else ReferralGoldInk
 
             if (copied) {
                 Icon(
@@ -449,7 +455,7 @@ fun ReferralGoldCodeCopyPill(
 @Composable
 private fun ReferralGoldPanelPreview() {
     URNetworkTheme {
-        Box(modifier = Modifier.background(Black).padding(16.dp)) {
+        Box(modifier = Modifier.background(PageBackground).padding(16.dp)) {
             ReferralGoldPanel(
                 referralCode = "asdlfkjsldkfjsdf",
                 totalReferrals = 0
@@ -462,7 +468,7 @@ private fun ReferralGoldPanelPreview() {
 @Composable
 private fun ReferralGoldPanelCrownedPreview() {
     URNetworkTheme {
-        Box(modifier = Modifier.background(Black).padding(16.dp)) {
+        Box(modifier = Modifier.background(PageBackground).padding(16.dp)) {
             ReferralGoldPanel(
                 referralCode = "asdlfkjsldkfjsdf",
                 totalReferrals = 4

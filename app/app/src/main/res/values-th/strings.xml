@@ -64,6 +64,11 @@
     <string name="app_split_precedence_note">แอปที่รวมไว้จะมาก่อนเสมอ: หากมีแอปใดถูกรวมไว้ จะมีเฉพาะแอปที่รวมไว้เท่านั้นที่ใช้ VPN และการยกเว้นจะไม่มีผล</string>
     <string name="app_split_rules">กฎแยกเส้นทางแอป</string>
     <string name="app_split_starter">แอปที่แยกเส้นทาง 0 แอป</string>
+    <string name="appearance">ลักษณะที่ปรากฏ</string>
+    <string name="appearance_auto">อัตโนมัติ</string>
+    <string name="appearance_auto_note">อัตโนมัติจะเป็นไปตามการตั้งค่าสว่างหรือมืดของอุปกรณ์</string>
+    <string name="appearance_dark">มืด</string>
+    <string name="appearance_light">สว่าง</string>
     <string name="apple">Apple</string>
     <string name="apple_sign_in_method_added">เพิ่มวิธีลงชื่อเข้าใช้ Apple แล้ว</string>
     <string name="apps">แอป</string>

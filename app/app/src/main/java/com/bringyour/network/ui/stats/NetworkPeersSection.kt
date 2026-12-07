@@ -32,6 +32,7 @@ import com.bringyour.network.ui.components.ContextMenuItem
 import com.bringyour.network.ui.components.focusRing
 import com.bringyour.network.ui.theme.Green
 import com.bringyour.network.ui.theme.TextMuted
+import com.bringyour.network.ui.theme.TextPrimary
 import com.bringyour.sdk.ConnectLocation
 
 /**
@@ -113,7 +114,7 @@ private fun NetworkPeerRow(
                 Text(
                     peer.displayName,
                     style = MaterialTheme.typography.bodyLarge,
-                    color = Color.White
+                    color = TextPrimary
                 )
                 if (peer.deviceName.isNotEmpty() && peer.deviceSpec.isNotEmpty()) {
                     Text(

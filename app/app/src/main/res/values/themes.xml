@@ -4,5 +4,7 @@
         <item name="android:statusBarColor">@android:color/transparent</item>
         <item name="android:navigationBarColor">@android:color/transparent</item>
         <item name="android:windowBackground">@color/by_background</item>
+        <item name="android:windowLightStatusBar">@bool/by_light_system_bars</item>
+        <item name="android:windowLightNavigationBar" tools:targetApi="27">@bool/by_light_system_bars</item>
     </style>
 </resources>

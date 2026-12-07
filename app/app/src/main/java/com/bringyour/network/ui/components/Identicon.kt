@@ -16,6 +16,7 @@ import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.unit.Dp
 import com.bringyour.sdk.Sdk
+import com.bringyour.network.ui.theme.TextPrimary
 
 /**
  * The one component that renders an identity key identicon.
@@ -53,7 +54,7 @@ fun Identicon(
             Box(
                 modifier = Modifier
                     .fillMaxSize()
-                    .background(Color.White.copy(alpha = 0.15f))
+                    .background(TextPrimary.copy(alpha = 0.15f))
             )
         }
     }

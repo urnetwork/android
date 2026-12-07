@@ -146,7 +146,6 @@ import com.bringyour.network.ui.shared.viewmodels.OverlayViewModel
 import com.bringyour.network.ui.shared.viewmodels.PlanViewModel
 import com.bringyour.network.ui.shared.viewmodels.ReferralCelebration
 import com.bringyour.network.ui.shared.viewmodels.ReferralCodeViewModel
-import com.bringyour.network.ui.theme.Black
 import com.bringyour.network.ui.theme.MainBorderBase
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.navigation
@@ -201,7 +200,9 @@ import com.bringyour.network.ui.stats.DnsSettingsScreen
 import com.bringyour.network.ui.stats.TransportSettingsKind
 import com.bringyour.network.ui.stats.TransportSettingsScreen
 import com.bringyour.network.ui.stats.SplitRulesScreen
-import com.bringyour.network.ui.theme.Pink
+import com.bringyour.network.ui.theme.PageBackground
+import com.bringyour.network.ui.theme.BarBackground
+import com.bringyour.network.ui.theme.NavSelected
 import com.bringyour.network.ui.upgrade.UpgradeGuestStatusPending
 import com.bringyour.network.ui.upgrade.UpgradeScreen
 import com.bringyour.sdk.ReliabilityWindow
@@ -320,19 +321,19 @@ private fun MainNavHostContent(
     val navItemColors = NavigationSuiteDefaults.itemColors(
         navigationBarItemColors = NavigationBarItemDefaults.colors(
             indicatorColor = Color.Transparent,
-            selectedIconColor = Pink
+            selectedIconColor = NavSelected
         ),
         navigationRailItemColors = NavigationRailItemDefaults.colors(
             indicatorColor = Color.Transparent,
-            selectedIconColor = Pink
+            selectedIconColor = NavSelected
         ),
         navigationDrawerItemColors = NavigationDrawerItemDefaults.colors()
     )
 
     val customColors = NavigationSuiteDefaults.colors(
-        navigationRailContainerColor = Black,
-        navigationBarContentColor = Black,
-        navigationBarContainerColor = Black,
+        navigationRailContainerColor = BarBackground,
+        navigationBarContentColor = BarBackground,
+        navigationBarContainerColor = BarBackground,
     )
 
     val windowLayout = LocalWindowLayout.current
@@ -1042,7 +1043,7 @@ private fun MainNavHostContent(
                 Box(
                     modifier = Modifier
                         .fillMaxSize()
-                        .background(Black)
+                        .background(PageBackground)
                     // .padding(top = 36.dp)
                     // .systemBarsPadding()
                     // .windowInsetsPadding(WindowInsets.systemBars)
@@ -1060,7 +1061,7 @@ private fun MainNavHostContent(
                             allowPrompt = mainNavViewModel.allowDisplayIntroFunnel.value,
                             introDisplayed = mainNavViewModel.displayIntroFunnel.value,
                         )) Modifier.testTag(POST_LOGIN_MAIN_READY_TAG) else Modifier,
-                        containerColor = Black,
+                        containerColor = PageBackground,
                         // the content's color on the black container, as a
                         // Scaffold gives every other screen: the connect
                         // screen's ripples, hover and focus layers draw in it

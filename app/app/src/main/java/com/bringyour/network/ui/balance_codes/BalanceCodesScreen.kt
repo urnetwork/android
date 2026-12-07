@@ -40,9 +40,9 @@ import com.bringyour.network.R
 import com.bringyour.network.ui.indexedLazyListKey
 import com.bringyour.network.ui.components.redeemTransferBalanceCode.RedeemTransferBalanceCodeSheet
 import com.bringyour.network.ui.shared.viewmodels.SubscriptionBalanceViewModel
-import com.bringyour.network.ui.theme.Black
 import com.bringyour.network.ui.theme.TextMuted
 import com.bringyour.network.ui.theme.TopBarTitleTextStyle
+import com.bringyour.network.ui.theme.PageBackground
 import com.bringyour.network.utils.formatBalanceBytes
 import com.bringyour.sdk.RedeemedBalanceCode
 import com.bringyour.sdk.Sdk
@@ -85,7 +85,7 @@ fun BalanceCodesScreen(
                     }
                 },
                 colors = TopAppBarDefaults.topAppBarColors(
-                    containerColor = Black
+                    containerColor = PageBackground
                 ),
                 actions = {
                     IconButton(onClick = {
@@ -99,7 +99,7 @@ fun BalanceCodesScreen(
                 },
             )
         },
-        containerColor = Black
+        containerColor = PageBackground
     ) { padding ->
 
         Box(

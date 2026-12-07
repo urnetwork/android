@@ -63,11 +63,13 @@ import com.bringyour.network.ui.components.URSwitch
 import com.bringyour.network.ui.components.URTextInput
 import com.bringyour.network.ui.components.URTextInputLabel
 import com.bringyour.network.ui.components.tabletReadableColumn
-import com.bringyour.network.ui.theme.Black
 import com.bringyour.network.ui.theme.MainTintedBackgroundBase
 import com.bringyour.network.ui.theme.TextFaint
 import com.bringyour.network.ui.theme.TextMuted
 import com.bringyour.network.ui.theme.TopBarTitleTextStyle
+import com.bringyour.network.ui.theme.PageBackground
+import com.bringyour.network.ui.theme.FieldText
+import com.bringyour.network.ui.theme.TextPrimary
 
 /**
  * Account > Settings > VLESS: the VLESS server of this network space
@@ -136,11 +138,11 @@ private fun VlessSettingsScaffold(
                     }
                 },
                 colors = TopAppBarDefaults.topAppBarColors(
-                    containerColor = Black
+                    containerColor = PageBackground
                 ),
             )
         },
-        containerColor = Black
+        containerColor = PageBackground
     ) { innerPadding ->
         VlessSettingsForm(
             viewModel = viewModel,
@@ -501,7 +503,7 @@ private fun VlessPicker(
             ) {
                 Text(
                     vlessOptionText(selected, optionLabelResId),
-                    style = TextStyle(color = if (enabled) Color.LightGray else TextFaint),
+                    style = TextStyle(color = if (enabled) FieldText else TextFaint),
                 )
                 Icon(
                     Icons.Filled.KeyboardArrowDown,
@@ -557,7 +559,7 @@ private fun VlessSwitchRow(
         Text(
             text,
             style = MaterialTheme.typography.bodyMedium,
-            color = Color.White,
+            color = TextPrimary,
             modifier = Modifier.weight(1f),
         )
         // the switch's touch target adds 6 dp of its own

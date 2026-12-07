@@ -33,9 +33,9 @@ import com.bringyour.network.analytics.ClientEvents
 import com.bringyour.network.ui.components.URButton
 import com.bringyour.network.ui.components.tabletReadableColumn
 import com.bringyour.network.ui.shared.enums.PlanType
-import com.bringyour.network.ui.theme.ProGold
-import com.bringyour.network.ui.theme.ProGoldLight
 import com.bringyour.network.ui.theme.TextMuted
+import com.bringyour.network.ui.theme.ProGoldText
+import com.bringyour.network.ui.theme.ProGoldStrongText
 import com.bringyour.network.ui.upgrade.FREE_TRIAL_DAYS
 import com.bringyour.network.ui.upgrade.PlanCards
 import com.bringyour.network.ui.upgrade.PlanFinePrintLine
@@ -135,7 +135,7 @@ fun IntroductionOffer(
                     Text(
                         stringResource(id = R.string.welcome_offer_eyebrow),
                         style = MaterialTheme.typography.bodyMedium,
-                        color = ProGold
+                        color = ProGoldStrongText
                     )
                     Spacer(modifier = Modifier.height(8.dp))
                 }
@@ -263,13 +263,13 @@ private fun TimelineRow(label: String, detail: String, highlight: Boolean) {
         Text(
             label,
             style = MaterialTheme.typography.bodyMedium,
-            color = if (highlight) ProGoldLight else TextMuted,
+            color = if (highlight) ProGoldText else TextMuted,
             modifier = Modifier.width(72.dp)
         )
         Text(
             detail,
             style = MaterialTheme.typography.bodyMedium,
-            color = if (highlight) ProGoldLight else TextMuted
+            color = if (highlight) ProGoldText else TextMuted
         )
     }
 }

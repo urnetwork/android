@@ -1,0 +1,987 @@
+package main
+
+import (
+	"fmt"
+	"math"
+	"os"
+	"path/filepath"
+	"regexp"
+	"runtime"
+	"sort"
+	"strconv"
+	"strings"
+	"testing"
+)
+
+// The light theme and the Appearance setting on Android (owner, 2026-12-07:
+// "All the mocks look good. Go ahead and fully implement on all apps").
+//
+// The light theme is a color-only change. Every color the app draws comes
+// from the theme (ui/theme/Color.kt): a role with a dark and a light value
+// (URColors, DarkURColors, LightURColors), read through a token that follows
+// URTheme, or a fixed color that is the same in both. These read the Kotlin,
+// which can't run here, with its comments blanked so prose can't satisfy a
+// check:
+//   - the dark theme is the app's look before the light theme, value for
+//     value, so it stays pixel-identical (and the screenshot goldens, drawn
+//     dark, stay valid);
+//   - the light theme is the design's dim column (Palette.dc.html), and the
+//     roles it does not cover come from the ramps with text at least 4.5:1 and
+//     icons at least 3:1 on the dim page and raised surfaces;
+//   - no screen names a literal color or a ramp swatch, and no theme token is
+//     read where its value is kept (remember, an object, an enum, the top
+//     level), so a change of theme reaches everything on screen;
+//   - the widgets and notifications keep the dark palette, since they draw
+//     outside the app;
+//   - the Appearance setting (Settings, General) is Dark, Light and Auto in
+//     the drawer's segmented control, Auto by default, kept in the sdk's local
+//     state, and applied to every activity's window before its content.
+//
+// No Gradle runs here (owner rule: no app suites).
+// Run: GOWORK=off go test -count=1 test-light-theme_test.go
+
+const lightThemeSourceRoot = "app/app/src/main/java/com/bringyour/network"
+
+var lightThemeSourceSets = []string{"main", "google", "ungoogle", "solana_dapp", "ethos_dapp", "stripeSheet", "cryptoPay", "webPay", "debug"}
+
+func lightThemeRoot(t *testing.T) string {
+	t.Helper()
+	_, source, _, ok := runtime.Caller(0)
+	if !ok {
+		t.Fatal("cannot locate the Android source")
+	}
+	return filepath.Dir(source)
+}
+
+func lightThemeRead(t *testing.T, rel string) string {
+	t.Helper()
+	data, err := os.ReadFile(filepath.Join(lightThemeRoot(t), rel))
+	if err != nil {
+		t.Fatal(err)
+	}
+	return string(data)
+}
+
+// The Kotlin with its comments blanked (line, block and doc comments outside
+// string literals) and, with blankStrings, its string literals too. Line breaks
+// are kept, so offsets and line numbers hold.
+func lightThemeCode(source string, blankStrings bool) string {
+	var code strings.Builder
+	inLineComment := false
+	inBlockComment := false
+	inString := false
+	inRawString := false
+	for i := 0; i < len(source); i++ {
+		c := source[i]
+		switch {
+		case inLineComment:
+			if c == '\n' {
+				inLineComment = false
+				code.WriteByte(c)
+			} else {
+				code.WriteByte(' ')
+			}
+		case inBlockComment:
+			if c == '*' && i+1 < len(source) && source[i+1] == '/' {
+				inBlockComment = false
+				code.WriteString("  ")
+				i++
+			} else if c == '\n' {
+				code.WriteByte(c)
+			} else {
+				code.WriteByte(' ')
+			}
+		case inRawString:
+			if strings.HasPrefix(source[i:], `"""`) {
+				code.WriteString(`"""`)
+				i += 2
+				inRawString = false
+			} else if blankStrings && c != '\n' {
+				code.WriteByte(' ')
+			} else {
+				code.WriteByte(c)
+			}
+		case inString:
+			if c == '\\' && i+1 < len(source) {
+				if blankStrings {
+					code.WriteString("  ")
+				} else {
+					code.WriteByte(c)
+					code.WriteByte(source[i+1])
+				}
+				i++
+			} else if c == '"' || c == '\n' {
+				inString = false
+				code.WriteByte(c)
+			} else if blankStrings {
+				code.WriteByte(' ')
+			} else {
+				code.WriteByte(c)
+			}
+		default:
+			if strings.HasPrefix(source[i:], "//") {
+				inLineComment = true
+				code.WriteString("  ")
+				i++
+			} else if strings.HasPrefix(source[i:], "/*") {
+				inBlockComment = true
+				code.WriteString("  ")
+				i++
+			} else if strings.HasPrefix(source[i:], `"""`) {
+				code.WriteString(`"""`)
+				i += 2
+				inRawString = true
+			} else {
+				if c == '"' {
+					inString = true
+				}
+				code.WriteByte(c)
+			}
+		}
+	}
+	return code.String()
+}
+
+func lightThemeKotlin(t *testing.T, rel string) string {
+	t.Helper()
+	return lightThemeCode(lightThemeRead(t, rel), false)
+}
+
+// Every Kotlin file of the app's source sets, relative to the repository.
+func lightThemeAppFiles(t *testing.T) []string {
+	t.Helper()
+	root := lightThemeRoot(t)
+	files := []string{}
+	for _, set := range lightThemeSourceSets {
+		base := filepath.Join(root, "app/app/src", set)
+		if _, err := os.Stat(base); err != nil {
+			continue
+		}
+		err := filepath.Walk(base, func(path string, info os.FileInfo, err error) error {
+			if err != nil {
+				return err
+			}
+			if !info.IsDir() && strings.HasSuffix(path, ".kt") {
+				rel, _ := filepath.Rel(root, path)
+				files = append(files, rel)
+			}
+			return nil
+		})
+		if err != nil {
+			t.Fatal(err)
+		}
+	}
+	sort.Strings(files)
+	if len(files) < 400 {
+		t.Fatalf("found %d Kotlin files: the source sets moved", len(files))
+	}
+	return files
+}
+
+func lightThemeIsThemeFile(rel string) bool {
+	return strings.Contains(filepath.ToSlash(rel), "/ui/theme/")
+}
+
+// ---------------------------------------------------------------- the palette
+
+// A color as ARGB, from a Kotlin expression of Color.kt.
+type lightThemeColor struct {
+	argb uint32
+	// an expression that is not a plain value (DarkPage.lighten(0.03f)): it is
+	// compared as written
+	expr string
+}
+
+func (self lightThemeColor) String() string {
+	if self.expr != "" {
+		return self.expr
+	}
+	return fmt.Sprintf("#%08X", self.argb)
+}
+
+// The palette of Color.kt: its ramps, neutrals and fixed colors by name, and
+// the two URColors instances by role.
+type lightThemePalette struct {
+	named map[string]lightThemeColor
+	dark  map[string]lightThemeColor
+	light map[string]lightThemeColor
+	roles []string
+}
+
+var lightThemeNamedPattern = regexp.MustCompile(`(?m)^(?:private |internal )?val (\w+) = (.+)$`)
+
+func lightThemeLoadPalette(t *testing.T) lightThemePalette {
+	t.Helper()
+	code := lightThemeKotlin(t, filepath.Join(lightThemeSourceRoot, "ui/theme/Color.kt"))
+	palette := lightThemePalette{
+		named: map[string]lightThemeColor{},
+		dark:  map[string]lightThemeColor{},
+		light: map[string]lightThemeColor{},
+	}
+	for _, m := range lightThemeNamedPattern.FindAllStringSubmatch(code, -1) {
+		if c, ok := lightThemeResolve(palette.named, strings.TrimSpace(m[2])); ok {
+			palette.named[m[1]] = c
+		}
+	}
+	class := code[strings.Index(code, "class URColors("):]
+	class = class[:strings.Index(class, "\n)\n")]
+	for _, m := range regexp.MustCompile(`(?m)^\s+val (\w+): (Color|Boolean),`).FindAllStringSubmatch(class, -1) {
+		if m[2] == "Color" {
+			palette.roles = append(palette.roles, m[1])
+		}
+	}
+	instance := func(name string) map[string]lightThemeColor {
+		start := strings.Index(code, "val "+name+" = URColors(")
+		if start < 0 {
+			t.Fatalf("Color.kt has no %s", name)
+		}
+		body := code[start:]
+		body = body[:strings.Index(body, "\n)\n")]
+		values := map[string]lightThemeColor{}
+		for _, m := range regexp.MustCompile(`(?m)^\s+(\w+) = (.+),$`).FindAllStringSubmatch(body, -1) {
+			if m[1] == "isDark" {
+				continue
+			}
+			c, ok := lightThemeResolve(palette.named, strings.TrimSpace(m[2]))
+			if !ok {
+				t.Fatalf("%s.%s = %s does not resolve", name, m[1], m[2])
+			}
+			values[m[1]] = c
+		}
+		return values
+	}
+	palette.dark = instance("DarkURColors")
+	palette.light = instance("LightURColors")
+	for _, role := range palette.roles {
+		if _, ok := palette.dark[role]; !ok {
+			t.Errorf("DarkURColors has no %s", role)
+		}
+		if _, ok := palette.light[role]; !ok {
+			t.Errorf("LightURColors has no %s", role)
+		}
+	}
+	return palette
+}
+
+var lightThemeHexPattern = regexp.MustCompile(`^Color\(0x([0-9A-Fa-f]{8})\)$`)
+
+func lightThemeResolve(named map[string]lightThemeColor, expr string) (lightThemeColor, bool) {
+	if m := lightThemeHexPattern.FindStringSubmatch(expr); m != nil {
+		v, _ := strconv.ParseUint(m[1], 16, 32)
+		return lightThemeColor{argb: uint32(v)}, true
+	}
+	switch expr {
+	case "Color.White":
+		return lightThemeColor{argb: 0xFFFFFFFF}, true
+	case "Color.Black":
+		return lightThemeColor{argb: 0xFF000000}, true
+	case "Color.Transparent":
+		return lightThemeColor{argb: 0x00000000}, true
+	}
+	if c, ok := named[expr]; ok {
+		return c, true
+	}
+	if strings.Contains(expr, "(") && !strings.HasPrefix(expr, "URColors(") && !strings.HasPrefix(expr, "mutableStateOf") {
+		return lightThemeColor{expr: expr}, true
+	}
+	return lightThemeColor{}, false
+}
+
+func lightThemeLuminance(argb uint32) float64 {
+	channel := func(v uint32) float64 {
+		c := float64(v) / 255
+		if c <= 0.04045 {
+			return c / 12.92
+		}
+		return math.Pow((c+0.055)/1.055, 2.4)
+	}
+	r := channel((argb >> 16) & 0xFF)
+	g := channel((argb >> 8) & 0xFF)
+	b := channel(argb & 0xFF)
+	return 0.2126*r + 0.7152*g + 0.0722*b
+}
+
+func lightThemeContrast(a uint32, b uint32) float64 {
+	la := lightThemeLuminance(a)
+	lb := lightThemeLuminance(b)
+	if la < lb {
+		la, lb = lb, la
+	}
+	return (la + 0.05) / (lb + 0.05)
+}
+
+// The dark theme is the app's look before the light theme: each role's dark
+// value is the color its screens drew with (the old Color.kt tokens, the
+// literals they replaced, the drawables' own fills), so dark stays
+// pixel-identical.
+func TestLightThemeDarkPaletteIsTheAppsLookBefore(t *testing.T) {
+	palette := lightThemeLoadPalette(t)
+	expected := map[string]string{
+		"pageBackground":         "#FF101010",
+		"sheetBackground":        "DarkPage.lighten(0.03f)",
+		"tintedBackground":       "#FF1C1C1C",
+		"sheetCardBackground":    "#FF1C1C1C",
+		"barBackground":          "#FF101010",
+		"connectShape":           "#0AFFFFFF",
+		"connectRingGap":         "#FF101010",
+		"subtleOverlay":          "#0AFFFFFF",
+		"mediumOverlay":          "#1AFFFFFF",
+		"border":                 "#1FFFFFFF",
+		"sunken":                 "Color.Black.copy(alpha = 0.25f)",
+		"codePillBackground":     "#59000000",
+		"dialogBackground":       "#FF121212",
+		"dialogOverlay":          "#29FFFFFF",
+		"dragHandle":             "#FFCAC4D0",
+		"noticeBackground":       "#FF000000",
+		"globeGraticule":         "#60CCCCCC",
+		"textPrimary":            "#FFFFFFFF",
+		"textOnBackground":       "#FFF8F8F8",
+		"textMuted":              "#FF989898",
+		"textFaint":              "#FF5A5A5A",
+		"textDanger":             "#FFF8523B",
+		"disabledIcon":           "#FF888888",
+		"onHueFill":              "#FF101010",
+		"blueMedium":             "#FF638BFC",
+		"buttonBlue":             "#FF638BFC",
+		"blueLight":              "#FFD6E6F4",
+		"blueDark":               "#FF1A1460",
+		"pink":                   "#FFED8FFF",
+		"navSelected":            "#FFED8FFF",
+		"red":                    "#FFFF6C58",
+		"redIcon":                "#FFFF6C58",
+		"redDark":                "#FF421006",
+		"green":                  "#FF87FB67",
+		"greenStrong":            "#FF31D70B",
+		"greenSoft":              "#FFD6FFC8",
+		"yellow":                 "#FFEFF7BB",
+		"yellowStrong":           "#FFE6EA23",
+		"amber":                  "#FFF5C242",
+		"mutedCoral":             "#FFC8604F",
+		"blueDeep":               "#FF0039DE",
+		"statusBlue":             "#FF2A60FF",
+		"statusGreen":            "#FF87FB67",
+		"statusYellow":           "#FFE6EA23",
+		"statusRed":              "#FFFF6C58",
+		"proGoldText":            "#FFFFE082",
+		"proGoldStrongText":      "#FFFFC400",
+		"referralGoldText":       "#FFFFD76A",
+		"referralGoldStrongText": "#FFF5B93C",
+		"switchHighlight":        "#FFA4C4F4",
+		"cursor":                 "#FF2A60FF",
+		"fieldText":              "#FFCCCCCC",
+	}
+	for _, role := range palette.roles {
+		want, ok := expected[role]
+		if !ok {
+			t.Errorf("the dark value of the new role %s is not pinned here", role)
+			continue
+		}
+		if got := palette.dark[role].String(); got != want {
+			t.Errorf("DarkURColors.%s is %s, was %s before the light theme", role, got, want)
+		}
+	}
+	// the dark theme's page under the sheet's lighten is the old Black
+	if got := palette.named["DarkPage"].String(); got != "#FF101010" {
+		t.Errorf("DarkPage is %s, want #FF101010", got)
+	}
+}
+
+// The drawables a screen tints keep their own color in the dark theme: the
+// tint is the fill they draw with.
+func TestLightThemeTintedDrawablesKeepTheirDarkFill(t *testing.T) {
+	palette := lightThemeLoadPalette(t)
+	fills := map[string]string{
+		"circle_indicator_blue":   "statusBlue",
+		"circle_indicator_green":  "statusGreen",
+		"circle_indicator_yellow": "statusYellow",
+		"circle_indicator_red":    "statusRed",
+		"connect_mask":            "pageBackground",
+	}
+	for drawable, role := range fills {
+		xml := lightThemeRead(t, filepath.Join("app/app/src/main/res/drawable", drawable+".xml"))
+		want := fmt.Sprintf(`android:fillColor="#%06X"`, palette.dark[role].argb&0xFFFFFF)
+		if !strings.Contains(strings.ToUpper(xml), strings.ToUpper(want)) {
+			t.Errorf("%s.xml does not fill with the dark %s (%s)", drawable, role, palette.dark[role])
+		}
+	}
+	// the bittensor mark is white: the theme's primary text in the dark theme
+	if !strings.Contains(lightThemeRead(t, "app/app/src/main/res/drawable/bittensor_logo.xml"), `android:fillColor="#FFFFFFFF"`) {
+		t.Error("bittensor_logo.xml is no longer white")
+	}
+	// the light globe is the dark one with an ink wash and grey lines
+	dark := lightThemeRead(t, "app/app/src/main/res/drawable/connector_globe.xml")
+	light := lightThemeRead(t, "app/app/src/main/res/drawable/connector_globe_light.xml")
+	converted := strings.ReplaceAll(dark, `android:fillColor="#ffffff"`, `android:fillColor="#101010"`)
+	converted = strings.ReplaceAll(converted, `android:strokeColor="#101010"`, `android:strokeColor="#A9AEB6"`)
+	if converted != light {
+		t.Error("connector_globe_light.xml is not connector_globe.xml in the light theme's colors")
+	}
+}
+
+// The light theme is the dim column of the design's dark to light map.
+func TestLightThemeIsTheDimColumn(t *testing.T) {
+	palette := lightThemeLoadPalette(t)
+	expected := map[string]uint32{
+		// page background
+		"pageBackground": 0xFFDCDFE4,
+		// connect shape
+		"connectShape": 0xFFE9EBEF,
+		// drawer sheet
+		"sheetBackground": 0xFFE9EBEF,
+		// card in drawer
+		"sheetCardBackground": 0xFFDCDFE4,
+		// bottom bar
+		"barBackground": 0xFFE9EBEF,
+		// drawer handle
+		"dragHandle": 0xFFA9AEB6,
+		// primary text
+		"textPrimary": 0xFF101010,
+		// inactive tab icons and secondary text
+		"textMuted": 0xFF4A4D52,
+		// connect button and circle
+		"buttonBlue": 0xFF2A60FF,
+		// status dot
+		"statusBlue": 0xFF2A60FF,
+		// change link
+		"pink": 0xFFA417B4,
+		// active tab icon
+		"navSelected": 0xFFC320D9,
+		// location globe
+		"redIcon": 0xFFE5351D,
+		// raised surfaces
+		"tintedBackground": 0xFFE9EBEF,
+	}
+	for role, want := range expected {
+		got := palette.light[role]
+		if got.expr != "" || got.argb != want {
+			t.Errorf("LightURColors.%s is %s, the map's dim is #%08X", role, got, want)
+		}
+	}
+	// the inactive tab icons are Material's on surface variant: the light
+	// scheme sets it to the map's secondary
+	theme := lightThemeKotlin(t, filepath.Join(lightThemeSourceRoot, "ui/theme/Theme.kt"))
+	if !strings.Contains(theme, "onSurfaceVariant = LightURColors.textMuted,") {
+		t.Error("the light color scheme's onSurfaceVariant (the inactive tab icons) is not the map's secondary")
+	}
+	// the Appearance control's selected segment and outline (Appearance.dc.html)
+	for _, line := range []string{"secondaryContainer = Color(0xFFC9D5F2),", "onSecondaryContainer = LightURColors.textPrimary,", "outline = Color(0x59101010),"} {
+		if !strings.Contains(theme, line) {
+			t.Errorf("the light color scheme lost %q", line)
+		}
+	}
+}
+
+// Roles drawn as text, and roles drawn as icons and graphics.
+var lightThemeTextRoles = []string{
+	"textPrimary", "textOnBackground", "textMuted", "textFaint", "textDanger", "fieldText",
+	"blueMedium", "blueLight", "pink", "red", "green", "greenStrong", "yellow", "amber",
+	"proGoldText", "proGoldStrongText", "referralGoldText", "referralGoldStrongText",
+}
+
+var lightThemeIconRoles = []string{
+	"buttonBlue", "navSelected", "redIcon", "statusBlue", "statusGreen", "statusYellow", "statusRed",
+	"mutedCoral", "yellowStrong", "blueDeep", "cursor",
+}
+
+// Text is at least 4.5:1 and icons at least 3:1 on the dim page and raised
+// surfaces.
+func TestLightThemeContrastOnTheDimSurfaces(t *testing.T) {
+	palette := lightThemeLoadPalette(t)
+	surfaces := map[string]uint32{"the page": palette.light["pageBackground"].argb, "a raised surface": palette.light["tintedBackground"].argb}
+	check := func(roles []string, minimum float64) {
+		for _, role := range roles {
+			c := palette.light[role]
+			if c.expr != "" || c.argb>>24 != 0xFF {
+				t.Errorf("LightURColors.%s is %s: a text or icon role is opaque", role, c)
+				continue
+			}
+			for name, surface := range surfaces {
+				if ratio := lightThemeContrast(c.argb, surface); ratio < minimum {
+					t.Errorf("LightURColors.%s %s on %s is %.2f:1, under %.1f:1", role, c, name, ratio, minimum)
+				}
+			}
+		}
+	}
+	check(lightThemeTextRoles, 4.5)
+	check(lightThemeIconRoles, 3.0)
+	// white on the button blue, as the mock has it
+	if ratio := lightThemeContrast(0xFFFFFFFF, palette.light["buttonBlue"].argb); ratio < 4.5 {
+		t.Errorf("white on the light button blue is %.2f:1", ratio)
+	}
+	// the hue fills carry onHueFill: white on the light theme's deep fills
+	for _, role := range []string{"green", "red", "pink", "blueMedium"} {
+		if ratio := lightThemeContrast(palette.light["onHueFill"].argb, palette.light[role].argb); ratio < 4.5 {
+			t.Errorf("onHueFill on the light %s is %.2f:1", role, ratio)
+		}
+	}
+}
+
+// The light theme's values come from the dim neutrals and the ramps of
+// Color.kt (and Material's transparent), never a new literal.
+func TestLightThemeValuesComeFromThePalette(t *testing.T) {
+	palette := lightThemeLoadPalette(t)
+	known := map[uint32]bool{0x00000000: true, 0xFFFFFFFF: true}
+	for name, c := range palette.named {
+		if c.expr == "" && !strings.HasPrefix(name, "Dark") {
+			known[c.argb] = true
+		}
+	}
+	// the dim map's ink and its washes of it
+	for _, alpha := range []uint32{0xFF, 0x0A, 0x0F, 0x1A, 0x1F, 0x40} {
+		known[alpha<<24|0x101010] = true
+	}
+	known[0xFF5A5A5A] = true
+	for _, role := range palette.roles {
+		c := palette.light[role]
+		if c.expr != "" || !known[c.argb] {
+			t.Errorf("LightURColors.%s is %s, not a palette value", role, c)
+		}
+	}
+}
+
+// ---------------------------------------------------------------- the screens
+
+var lightThemeLiteralPattern = regexp.MustCompile(`(?:^|[^\w.])(Color\.(White|Black|Gray|LightGray|DarkGray|Red|Green|Blue|Yellow|Cyan|Magenta)\b|Color\(\s*0x|Color\(\s*\d|\b(Blue|Pink|Red|Yellow|Green)[1-9]00\b|\bDim[1-9]00\b|\b(Black|OffBlack|OffWhite|SheetBlack|MainTextBase)\b)`)
+
+var lightThemeParseColorPattern = regexp.MustCompile(`parseColor\(\s*"#[0-9A-Fa-f]`)
+
+// No screen names a literal color, a ramp swatch or a retired token: every
+// color is a theme role or a fixed theme color.
+func TestLightThemeScreensUseTheThemesColors(t *testing.T) {
+	allowed := map[string]bool{
+		// lightening is toward white
+		"app/app/src/main/java/com/bringyour/network/utils/ColorUtils.kt": true,
+	}
+	for _, rel := range lightThemeAppFiles(t) {
+		if lightThemeIsThemeFile(rel) || allowed[filepath.ToSlash(rel)] {
+			continue
+		}
+		code := lightThemeCode(lightThemeRead(t, rel), true)
+		for n, line := range strings.Split(code, "\n") {
+			if strings.HasPrefix(strings.TrimSpace(line), "import ") || strings.Contains(line, "FontWeight.Black") {
+				continue
+			}
+			if m := lightThemeLiteralPattern.FindStringSubmatch(line); m != nil {
+				t.Errorf("%s:%d draws with %s, not a theme color", rel, n+1, strings.TrimSpace(m[1]))
+			}
+		}
+		if lightThemeParseColorPattern.MatchString(lightThemeKotlin(t, rel)) {
+			t.Errorf("%s parses a literal color", rel)
+		}
+	}
+}
+
+// The roles a screen reads, each following URTheme.
+var lightThemeTokenPattern = regexp.MustCompile(`(?m)^val (\w+): (Color|TextStyle) get\(\) =`)
+
+func lightThemeTokens(t *testing.T) []string {
+	t.Helper()
+	tokens := []string{}
+	for _, file := range []string{"Color.kt", "Type.kt"} {
+		code := lightThemeKotlin(t, filepath.Join(lightThemeSourceRoot, "ui/theme", file))
+		for _, m := range lightThemeTokenPattern.FindAllStringSubmatch(code, -1) {
+			tokens = append(tokens, m[1])
+		}
+	}
+	if len(tokens) < 40 {
+		t.Fatalf("found %d theme tokens", len(tokens))
+	}
+	return tokens
+}
+
+// Each token reads URTheme, and the theme starts dark: previews, the JVM
+// screenshot tests and the widgets' process draw the dark theme until an
+// activity applies the setting.
+func TestLightThemeTokensFollowTheTheme(t *testing.T) {
+	color := lightThemeKotlin(t, filepath.Join(lightThemeSourceRoot, "ui/theme/Color.kt"))
+	for _, m := range regexp.MustCompile(`(?m)^val (\w+): Color get\(\) = (.+)$`).FindAllStringSubmatch(color, -1) {
+		if !strings.HasPrefix(m[2], "URTheme.colors.") {
+			t.Errorf("the token %s reads %s, not URTheme", m[1], m[2])
+		}
+	}
+	if !strings.Contains(color, "private val colorsState = mutableStateOf(DarkURColors)") {
+		t.Error("URTheme does not start dark")
+	}
+	theme := lightThemeKotlin(t, filepath.Join(lightThemeSourceRoot, "ui/theme/Theme.kt"))
+	for _, line := range []string{
+		"val colors = URTheme.colors",
+		"colorScheme = if (colors.isDark) DarkColorScheme else LightColorScheme,",
+		"typography = if (colors.isDark) DarkTypography else LightTypography,",
+	} {
+		if !strings.Contains(theme, line) {
+			t.Errorf("URNetworkTheme lost %q", line)
+		}
+	}
+	// the dark scheme is the app's few overrides on Material's dark baseline,
+	// as before the light theme
+	dark := theme[strings.Index(theme, "private val DarkColorScheme = darkColorScheme("):]
+	dark = dark[:strings.Index(dark, "\n)\n")]
+	overrides := regexp.MustCompile(`(?m)^\s+(\w+) = (\S+),$`).FindAllStringSubmatch(dark, -1)
+	got := map[string]string{}
+	for _, m := range overrides {
+		got[m[1]] = m[2]
+	}
+	want := map[string]string{
+		"primary": "DarkURColors.blueMedium", "secondary": "DarkURColors.blueLight", "tertiary": "DarkURColors.pink",
+		"background": "DarkURColors.pageBackground", "onBackground": "DarkURColors.textOnBackground", "onPrimary": "DarkURColors.textOnBackground",
+	}
+	if fmt.Sprint(got) != fmt.Sprint(want) {
+		t.Errorf("the dark color scheme is %v, want %v", got, want)
+	}
+	// nothing outside the theme writes it but the appearance setting
+	for _, rel := range lightThemeAppFiles(t) {
+		if lightThemeIsThemeFile(rel) {
+			continue
+		}
+		if strings.Contains(lightThemeCode(lightThemeRead(t, rel), true), "URTheme.colors =") {
+			t.Errorf("%s writes URTheme", rel)
+		}
+	}
+}
+
+// A token read once and kept (in remember, derivedStateOf or lazy, in a class,
+// object or enum body, or at the top level) would keep the theme it was read
+// in. Screens read tokens where they draw, or key what they remember on them.
+func TestLightThemeTokensAreReadWhereTheyDraw(t *testing.T) {
+	tokens := lightThemeTokens(t)
+	tokenPattern := regexp.MustCompile(`(?:^|[^\w.])(` + strings.Join(tokens, "|") + `)\b`)
+	keeper := regexp.MustCompile(`(\bremember(Saveable)?\s*(\(.*\))?|\bderivedStateOf|\blazy)\s*$`)
+	// a function, an accessor, an initializer block, or a lambda literal (its
+	// parameters' arrow, or a property's "= {"): read when it runs
+	reader := regexp.MustCompile(`\bfun\b|\bget\(\)|\bset\(|\binit\s*$|->\s*$|=\s*$`)
+	owner := regexp.MustCompile(`\b(class|object|interface)\b`)
+	topLevelValue := regexp.MustCompile(`^(private |internal )?val \w+(: [\w<>?]+)? = `)
+	for _, rel := range lightThemeAppFiles(t) {
+		if lightThemeIsThemeFile(rel) {
+			continue
+		}
+		code := lightThemeCode(lightThemeRead(t, rel), true)
+		matches := tokenPattern.FindAllStringSubmatchIndex(code, -1)
+		if len(matches) == 0 {
+			continue
+		}
+		// each open brace's opener: the code before it, back to the previous
+		// statement or block boundary
+		openers := []string{}
+		next := 0
+		for i := 0; i <= len(code) && next < len(matches); i++ {
+			for next < len(matches) && matches[next][2] == i {
+				lineStart := strings.LastIndexByte(code[:i], '\n') + 1
+				line := code[lineStart:]
+				if end := strings.IndexByte(line, '\n'); end >= 0 {
+					line = line[:end]
+				}
+				trimmed := strings.TrimSpace(line)
+				kept := ""
+				if strings.HasPrefix(trimmed, "import ") {
+					// not a read
+				} else if len(openers) == 0 {
+					// a default parameter or a getter reads it when used
+					if topLevelValue.MatchString(trimmed) {
+						kept = "the top level"
+					}
+				} else {
+					for j := len(openers) - 1; j >= 0; j-- {
+						op := openers[j]
+						if keeper.MatchString(op) {
+							kept = "a " + strings.Fields(keeper.FindStringSubmatch(op)[1])[0] + " block"
+							break
+						}
+						if reader.MatchString(op) {
+							break
+						}
+						if owner.MatchString(op) {
+							if !strings.Contains(trimmed, "get() =") {
+								kept = "a class body"
+							}
+							break
+						}
+					}
+				}
+				if kept != "" {
+					t.Errorf("%s:%d reads a theme token in %s: %s", rel, strings.Count(code[:i], "\n")+1, kept, trimmed)
+				}
+				next++
+			}
+			if i == len(code) {
+				break
+			}
+			switch code[i] {
+			case '{':
+				k := i
+				depth := 0
+				for k > 0 {
+					k--
+					c := code[k]
+					if c == ')' {
+						depth++
+					} else if c == '(' {
+						depth--
+					}
+					if depth <= 0 && (c == ';' || c == '{' || c == '}') {
+						break
+					}
+				}
+				openers = append(openers, strings.TrimSpace(code[k+1:i]))
+			case '}':
+				if len(openers) > 0 {
+					openers = openers[:len(openers)-1]
+				}
+			}
+		}
+	}
+}
+
+// The widgets and notifications draw outside the app, so they keep the dark
+// palette whatever the setting.
+func TestLightThemeWidgetsKeepTheDarkPalette(t *testing.T) {
+	widgets := lightThemeKotlin(t, filepath.Join(lightThemeSourceRoot, "widgets/WidgetTheme.kt"))
+	if !strings.Contains(widgets, "private val palette = DarkURColors") {
+		t.Error("WidgetTheme does not draw with DarkURColors")
+	}
+	tokens := lightThemeTokens(t)
+	tokenPattern := regexp.MustCompile(`(?:^|[^\w.])(` + strings.Join(tokens, "|") + `)\b`)
+	root := lightThemeRoot(t)
+	err := filepath.Walk(filepath.Join(root, lightThemeSourceRoot, "widgets"), func(path string, info os.FileInfo, err error) error {
+		if err != nil || info.IsDir() || !strings.HasSuffix(path, ".kt") {
+			return err
+		}
+		rel, _ := filepath.Rel(root, path)
+		code := lightThemeCode(lightThemeRead(t, rel), true)
+		for n, line := range strings.Split(code, "\n") {
+			if strings.HasPrefix(strings.TrimSpace(line), "import ") {
+				continue
+			}
+			if m := tokenPattern.FindStringSubmatch(line); m != nil {
+				t.Errorf("%s:%d draws a widget with the app's theme token %s", rel, n+1, m[1])
+			}
+		}
+		return nil
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, file := range []string{"MainService.kt", "TunnelNotificationIcon.kt"} {
+		code := lightThemeKotlin(t, filepath.Join(lightThemeSourceRoot, file))
+		if !strings.Contains(code, "DarkURColors.amber.toArgb()") {
+			t.Errorf("%s's notification does not keep the dark amber", file)
+		}
+	}
+	// the Widgets screen's previews draw what the widgets draw
+	previews := lightThemeKotlin(t, filepath.Join(lightThemeSourceRoot, "ui/components/widgets/QuickConnectAndWidgets.kt"))
+	previews = previews[strings.Index(previews, "private fun WidgetPreviewCard("):]
+	for n, line := range strings.Split(previews, "\n") {
+		if m := tokenPattern.FindStringSubmatch(line); m != nil {
+			t.Errorf("QuickConnectAndWidgets.kt: a widget preview line %d draws with %s, not the dark palette", n+1, m[1])
+		}
+	}
+}
+
+// ---------------------------------------------------------------- the setting
+
+// Dark, Light and Auto, kept as the sdk's words; Auto by default and for
+// anything else.
+func TestLightThemeAppearanceSetting(t *testing.T) {
+	code := lightThemeKotlin(t, filepath.Join(lightThemeSourceRoot, "ui/theme/Appearance.kt"))
+	for _, line := range []string{
+		`Dark("dark"),`,
+		`Light("light"),`,
+		`Auto("auto");`,
+		"Dark -> true",
+		"Light -> false",
+		"Auto -> deviceDark",
+		"entries.firstOrNull { it.stored == stored } ?: Auto",
+		// the default, until the sdk's value is read
+		"var appearance: Appearance by mutableStateOf(Appearance.Auto)",
+		// the sdk's local state keeps it
+		"appearance = Appearance.fromStored(runCatching { localState.appearance }.getOrNull())",
+		"runCatching { localState.setAppearance(value.stored) }",
+		"(context.applicationContext as? MainApplication)?.asyncLocalState?.localState",
+		// the window: the theme's colors, its background and the system bars' icons
+		"URTheme.colors = colors",
+		"window.setBackgroundDrawable(ColorDrawable(colors.pageBackground.toArgb()))",
+		"isAppearanceLightStatusBars = !colors.isDark",
+		"isAppearanceLightNavigationBars = !colors.isDark",
+		// Auto follows the device's dark mode, from the activity's configuration
+		"Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES",
+	} {
+		if !strings.Contains(code, line) {
+			t.Errorf("Appearance.kt lost %q", line)
+		}
+	}
+	// a choice is drawn at once and written in order, off the main thread
+	set := code[strings.Index(code, "fun set(context: Context, value: Appearance) {"):]
+	set = set[:strings.Index(set, "\n    }\n")]
+	for _, line := range []string{"appearance = value", "known = true", "writer.execute {", "draw(activity, value)"} {
+		if !strings.Contains(set, line) {
+			t.Errorf("AppAppearance.set lost %q", line)
+		}
+	}
+	if strings.Contains(set, "read(") || strings.Contains(set, "localState.appearance") {
+		t.Error("AppAppearance.set reads the kept value back, which a write in flight would make stale")
+	}
+	if !strings.Contains(code, "private val writer = Executors.newSingleThreadExecutor()") {
+		t.Error("the appearance writes are not ordered on one thread")
+	}
+}
+
+// The setting's row: the title, Dark, Light and Auto in the drawer's
+// segmented control, in that order, and the note on what Auto does, under
+// General in Settings.
+func TestLightThemeAppearanceRow(t *testing.T) {
+	row := lightThemeKotlin(t, filepath.Join(lightThemeSourceRoot, "ui/settings/AppearanceSettingsRow.kt"))
+	choices := []string{"Appearance.Dark to R.string.appearance_dark,", "Appearance.Light to R.string.appearance_light,", "Appearance.Auto to R.string.appearance_auto,"}
+	last := -1
+	for _, choice := range choices {
+		at := strings.Index(row, choice)
+		if at < 0 {
+			t.Errorf("the Appearance row lost %q", choice)
+			continue
+		}
+		if at < last {
+			t.Errorf("the Appearance row's choices are out of order at %q", choice)
+		}
+		last = at
+	}
+	for _, line := range []string{
+		"stringResource(id = R.string.appearance)",
+		"stringResource(id = R.string.appearance_auto_note)",
+		"SingleChoiceSegmentedButtonRow(",
+		"SegmentedButton(",
+		"SegmentedButtonDefaults.itemShape(",
+		"selected = selected == appearance,",
+		"AppAppearance.set(context, appearance)",
+		"val selected = AppAppearance.appearance",
+	} {
+		if !strings.Contains(row, line) {
+			t.Errorf("the Appearance row lost %q", line)
+		}
+	}
+	// the drawer's control: Material's segmented button with its own colors
+	drawer := lightThemeKotlin(t, filepath.Join(lightThemeSourceRoot, "ui/connect/ConnectActions.kt"))
+	for _, control := range []string{drawer, row} {
+		if strings.Contains(control, "SegmentedButtonDefaults.colors(") {
+			t.Error("a segmented control overrides Material's colors; the two must match")
+		}
+	}
+	settings := lightThemeKotlin(t, filepath.Join(lightThemeSourceRoot, "ui/settings/SettingsScreen.kt"))
+	general := strings.Index(settings, "URTextInputLabel(stringResource(id = R.string.general))")
+	device := strings.Index(settings, "URTextInputLabel(text = stringResource(id = R.string.device))")
+	at := strings.Index(settings, "AppearanceSettingsRow()")
+	if general < 0 || device < 0 || at < general || device < at {
+		t.Error("the Appearance row is not under General in Settings")
+	}
+	// the strings, in every locale's catalog
+	res := filepath.Join(lightThemeRoot(t), "app/app/src/main/res")
+	catalogs, err := filepath.Glob(filepath.Join(res, "values*", "strings.xml"))
+	if err != nil || len(catalogs) < 20 {
+		t.Fatalf("found %d catalogs (%v)", len(catalogs), err)
+	}
+	for _, catalog := range catalogs {
+		data, err := os.ReadFile(catalog)
+		if err != nil {
+			t.Fatal(err)
+		}
+		for _, key := range []string{"appearance", "appearance_dark", "appearance_light", "appearance_auto", "appearance_auto_note"} {
+			if !regexp.MustCompile(`<string name="` + key + `">[^<]+</string>`).Match(data) {
+				t.Errorf("%s has no %s", filepath.Base(filepath.Dir(catalog)), key)
+			}
+		}
+	}
+}
+
+// Every activity applies the setting as it is created and again right before
+// it sets its content, once the state it is read from is ready.
+func TestLightThemeActivitiesApplyTheAppearance(t *testing.T) {
+	for _, flavor := range []string{"google", "ungoogle", "solana_dapp", "ethos_dapp"} {
+		for _, activity := range []string{"MainActivity", "LoginActivity"} {
+			rel := filepath.Join("app/app/src", flavor, "java/com/bringyour/network", activity+".kt")
+			code := lightThemeKotlin(t, rel)
+			created := strings.Index(code, "super.onCreate(savedInstanceState)")
+			early := strings.Index(code, "AppAppearance.apply(this)")
+			if created < 0 || early < created || strings.Count(code[created:early], "\n") > 4 {
+				t.Errorf("%s/%s does not apply the appearance as it is created", flavor, activity)
+			}
+			content := strings.Index(code, "setContent {")
+			before := strings.LastIndex(code[:max(content, 0)], "AppAppearance.apply(this)")
+			if content < 0 || before < 0 || strings.Count(code[before:content], "\n") > 4 || before == early {
+				t.Errorf("%s/%s does not apply the appearance right before its content", flavor, activity)
+			}
+		}
+	}
+	// the window before the first frame: the device's mode
+	day := lightThemeRead(t, "app/app/src/main/res/values/colors.xml")
+	night := lightThemeRead(t, "app/app/src/main/res/values-night/colors.xml")
+	if !strings.Contains(day, `<color name="by_background">#DCDFE4</color>`) || !strings.Contains(night, `<color name="by_background">#101010</color>`) {
+		t.Error("the starting window is not the page of the device's mode")
+	}
+	themes := lightThemeRead(t, "app/app/src/main/res/values/themes.xml")
+	for _, line := range []string{
+		`<item name="android:windowLightStatusBar">@bool/by_light_system_bars</item>`,
+		`<item name="android:windowLightNavigationBar" tools:targetApi="27">@bool/by_light_system_bars</item>`,
+	} {
+		if !strings.Contains(themes, line) {
+			t.Errorf("themes.xml lost %q", line)
+		}
+	}
+	if !strings.Contains(lightThemeRead(t, "app/app/src/main/res/values/bools.xml"), `<bool name="by_light_system_bars">true</bool>`) ||
+		!strings.Contains(lightThemeRead(t, "app/app/src/main/res/values-night/bools.xml"), `<bool name="by_light_system_bars">false</bool>`) {
+		t.Error("the starting window's system bar icons do not follow the device's mode")
+	}
+}
+
+// The connect screen in the mock's colors: the stepped shape, the button and
+// its circle, the status dot, the drawer, its cards and handle, the tab bar.
+func TestLightThemeConnectScreen(t *testing.T) {
+	button := lightThemeKotlin(t, filepath.Join(lightThemeSourceRoot, "ui/connect/ConnectButton.kt"))
+	for _, line := range []string{
+		".background(color = ConnectShape)",
+		"colorFilter = ColorFilter.tint(PageBackground),",
+		"drawCircle(color = ButtonBlue, radius = 28.dp.toPx())",
+		"drawCircle(color = ConnectRingGap, radius = 26.dp.toPx())",
+		"drawCircle(color = ButtonBlue, radius = 24.dp.toPx())",
+		"if (URTheme.colors.isDark) R.drawable.connector_globe else R.drawable.connector_globe_light",
+		"color = point.color(),",
+	} {
+		if !strings.Contains(button, line) {
+			t.Errorf("ConnectButton.kt lost %q", line)
+		}
+	}
+	indicator := lightThemeKotlin(t, filepath.Join(lightThemeSourceRoot, "ui/connect/ConnectStatusIndicator.kt"))
+	for _, line := range []string{"R.drawable.circle_indicator_yellow -> StatusYellow", "R.drawable.circle_indicator_red -> StatusRed", "R.drawable.circle_indicator_green -> StatusGreen", "else -> StatusBlue"} {
+		if !strings.Contains(indicator, line) {
+			t.Errorf("ConnectStatusIndicator.kt lost %q", line)
+		}
+	}
+	screen := lightThemeKotlin(t, filepath.Join(lightThemeSourceRoot, "ui/connect/ConnectScreen.kt"))
+	if !strings.Contains(screen, "BottomSheetDefaults.DragHandle(color = DragHandle)") {
+		t.Error("the drawer's handle is not the theme's")
+	}
+	// the drawer's cards are the sheet's cards, recessed in the light theme
+	for _, file := range []string{"ui/connect/ConnectScreen.kt", "ui/connect/ConnectActions.kt", "ui/stats/ConnectStatsSections.kt", "ui/stats/ConnectStatsTiles.kt", "ui/stats/TransportDistributionBar.kt"} {
+		code := lightThemeKotlin(t, filepath.Join(lightThemeSourceRoot, file))
+		if regexp.MustCompile(`[^\w.]MainTintedBackgroundBase\b`).MatchString(code) {
+			t.Errorf("%s draws a drawer card with the page's tinted surface, not SheetCardBackground", file)
+		}
+	}
+	actions := lightThemeKotlin(t, filepath.Join(lightThemeSourceRoot, "ui/connect/ConnectActions.kt"))
+	if !strings.Contains(actions, "selectedLocation.connectLocationId.bestAvailable) {\n        RedIcon") {
+		t.Error("the best available provider's globe is not the theme's red icon")
+	}
+	nav := lightThemeKotlin(t, filepath.Join(lightThemeSourceRoot, "ui/MainNavHost.kt"))
+	for _, line := range []string{"selectedIconColor = NavSelected", "navigationBarContainerColor = BarBackground,", "navigationRailContainerColor = BarBackground,"} {
+		if !strings.Contains(nav, line) {
+			t.Errorf("MainNavHost.kt lost %q", line)
+		}
+	}
+	// the screenshot tests frame screens as MainNavHost does
+	frame := lightThemeCode(lightThemeRead(t, "app/app/src/testPlayDebug/java/com/bringyour/network/screenshots/ScreenshotApp.kt"), false)
+	for _, line := range []string{"selectedIconColor = NavSelected", "navigationBarContainerColor = BarBackground,", "containerColor = PageBackground,"} {
+		if !strings.Contains(frame, line) {
+			t.Errorf("ScreenshotApp.kt lost %q", line)
+		}
+	}
+	if strings.Contains(frame, "URTheme.colors =") || strings.Contains(frame, "AppAppearance") {
+		t.Error("the screenshot frame sets a theme: its goldens are the dark theme's")
+	}
+}

@@ -68,9 +68,10 @@ import com.bringyour.network.R
 import com.bringyour.network.ui.components.URCodeInput
 import com.bringyour.network.ui.components.URInlineErrorText
 import com.bringyour.network.ui.components.overlays.WelcomeAnimatedOverlayLogin
-import com.bringyour.network.ui.theme.Black
 import com.bringyour.network.ui.theme.TextMuted
 import com.bringyour.network.ui.theme.URNetworkTheme
+import com.bringyour.network.ui.theme.PageBackground
+import com.bringyour.network.ui.theme.TextPrimary
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
@@ -292,7 +293,7 @@ fun LoginVerify(
                         }
                     },
                     colors = TopAppBarDefaults.topAppBarColors(
-                        containerColor = Black
+                        containerColor = PageBackground
                     ),
                     actions = {},
                 )
@@ -399,7 +400,7 @@ internal fun ResendCode(
             Text(
                 stringResource(id = R.string.resend_verify_code),
                 style = TextStyle(
-                    color = if (resendBtnEnabled) Color.White else TextMuted,
+                    color = if (resendBtnEnabled) TextPrimary else TextMuted,
                     fontSize = 16.sp
                 ),
                 modifier = Modifier.clickable {

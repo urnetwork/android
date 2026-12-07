@@ -37,9 +37,10 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.unit.dp
 import com.bringyour.network.R
 import com.bringyour.network.ui.POST_LOGIN_INTRO_CLOSE_TAG
-import com.bringyour.network.ui.theme.Black
 import com.bringyour.network.ui.theme.TextFaint
 import com.bringyour.network.ui.theme.TextMuted
+import com.bringyour.network.ui.theme.PageBackground
+import com.bringyour.network.ui.theme.TextPrimary
 
 /** The pages of the post-login onboarding flow, in order (welcome, data, providing, referral, quick connect). */
 const val INTRO_STEP_COUNT = 6
@@ -109,7 +110,7 @@ fun IntroductionTopBar(
             }
         },
         colors = TopAppBarDefaults.centerAlignedTopAppBarColors(
-            containerColor = Black
+            containerColor = PageBackground
         ),
     )
     }
@@ -141,8 +142,8 @@ fun OnboardingStepBubbles(
             )
             val color by animateColorAsState(
                 targetValue = when {
-                    current -> Color.White
-                    index < step -> Color.White.copy(alpha = 0.55f)
+                    current -> TextPrimary
+                    index < step -> TextPrimary.copy(alpha = 0.55f)
                     else -> TextFaint
                 },
                 label = "step-bubble-color"

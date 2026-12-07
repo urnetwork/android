@@ -37,6 +37,7 @@ import com.bringyour.network.ui.theme.Green
 import com.bringyour.network.ui.theme.Red
 import com.bringyour.network.ui.theme.TextMuted
 import com.bringyour.network.ui.theme.Yellow
+import com.bringyour.network.ui.theme.TextPrimary
 
 /**
  * The extender panel of the connect drawer (EXTENDER.md K4), under the IP
@@ -261,7 +262,7 @@ fun ExtenderPanel(
                 Text(
                     stringResource(id = R.string.always_use_extenders),
                     style = MaterialTheme.typography.bodyMedium,
-                    color = Color.White,
+                    color = TextPrimary,
                 )
                 Text(
                     stringResource(id = R.string.always_use_extenders_help),

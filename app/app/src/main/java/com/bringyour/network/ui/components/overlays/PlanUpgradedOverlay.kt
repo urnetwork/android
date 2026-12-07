@@ -17,9 +17,9 @@ import com.bringyour.network.R
 import com.bringyour.network.ui.components.ButtonStyle
 import com.bringyour.network.ui.components.PlanAccountNameLine
 import com.bringyour.network.ui.components.URButton
-import com.bringyour.network.ui.theme.Black
-import com.bringyour.network.ui.theme.Green100
 import com.bringyour.network.ui.theme.URNetworkTheme
+import com.bringyour.network.ui.theme.InkOnBright
+import com.bringyour.network.ui.theme.OverlayGreen
 
 /**
  * Post-purchase overlay.
@@ -49,45 +49,45 @@ fun PlanUpgradedOverlay(
         bgImageResourceId = R.drawable.overlay_plan_upgraded_bg
     ) {
         OverlayContent(
-            backgroundColor = Green100,
+            backgroundColor = OverlayGreen,
         ) {
             if (confirmed) {
                 Text(
                     stringResource(id = R.string.you_re_premium),
                     style = MaterialTheme.typography.headlineMedium,
-                    color = Black
+                    color = InkOnBright
                 )
                 PlanAccountNameLine(
                     name = planAccountName,
                     modifier = Modifier.padding(top = 8.dp),
                     style = MaterialTheme.typography.bodyLarge,
-                    color = Black,
+                    color = InkOnBright,
                 )
                 Spacer(modifier = Modifier.height(16.dp))
 
                 Text(
                     stringResource(id = R.string.thanks_for_building_the_new_internet_with_us),
                     style = MaterialTheme.typography.headlineLarge,
-                    color = Black
+                    color = InkOnBright
                 )
             } else {
                 Text(
                     stringResource(id = R.string.payment_received_title),
                     style = MaterialTheme.typography.headlineMedium,
-                    color = Black
+                    color = InkOnBright
                 )
                 PlanAccountNameLine(
                     name = planAccountName,
                     modifier = Modifier.padding(top = 8.dp),
                     style = MaterialTheme.typography.bodyLarge,
-                    color = Black,
+                    color = InkOnBright,
                 )
                 Spacer(modifier = Modifier.height(16.dp))
 
                 Text(
                     stringResource(id = R.string.payment_confirmation_processing),
                     style = MaterialTheme.typography.headlineLarge,
-                    color = Black
+                    color = InkOnBright
                 )
             }
 
@@ -98,7 +98,7 @@ fun PlanUpgradedOverlay(
                     onDismiss()
                 },
                 style = ButtonStyle.OUTLINE,
-                borderColor = Black
+                borderColor = InkOnBright
             ) { buttonTextStyle ->
                 Row(
                     modifier = Modifier.fillMaxWidth(),
@@ -107,7 +107,7 @@ fun PlanUpgradedOverlay(
                     Text(
                         stringResource(id = R.string.close),
                         style = buttonTextStyle,
-                        color = Black
+                        color = InkOnBright
                     )
                 }
             }

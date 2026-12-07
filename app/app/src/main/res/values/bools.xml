@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- dark system bar icons over the light theme's page (values-night: light
+         icons over the dark theme's) until the app's windows apply the
+         appearance setting (AppAppearance) -->
+    <bool name="by_light_system_bars">true</bool>
+</resources>

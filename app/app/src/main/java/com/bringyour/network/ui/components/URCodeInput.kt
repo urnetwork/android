@@ -38,6 +38,7 @@ import com.bringyour.network.ui.theme.BlueMedium
 import com.bringyour.network.ui.theme.TextMuted
 import com.bringyour.network.ui.theme.URNetworkTheme
 import com.bringyour.network.ui.theme.ppNeueBitBold
+import com.bringyour.network.ui.theme.TextPrimary
 
 @Composable
 fun URCodeInput(
@@ -118,7 +119,7 @@ fun URCodeInput(
                     singleLine = true,
                     textStyle = androidx.compose.ui.text.TextStyle(
                         fontSize = 24.sp,
-                        color = if (enabled) Color.White else TextMuted,
+                        color = if (enabled) TextPrimary else TextMuted,
                         textAlign = TextAlign.Center,
                         fontFamily = ppNeueBitBold
                     ),
@@ -168,7 +169,7 @@ fun URCodeInput(
                 )
                 Spacer(modifier = Modifier.height(12.dp))
                 HorizontalDivider(
-                    color = if (value[i].isEmpty()) Color.White else BlueMedium,
+                    color = if (value[i].isEmpty()) TextPrimary else BlueMedium,
                     thickness = 1.dp,
                     modifier = Modifier
                         .align(Alignment.BottomCenter)
