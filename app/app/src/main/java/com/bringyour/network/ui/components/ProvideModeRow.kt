@@ -26,6 +26,7 @@ import com.bringyour.network.R
 import com.bringyour.network.ui.shared.models.ProvideControlMode
 import com.bringyour.network.ui.theme.TextFaint
 import com.bringyour.network.ui.theme.TextMuted
+import com.bringyour.network.ui.theme.TextPrimary
 
 /**
  * The live provide tier indicator: a dot, with an outer ring for the public
@@ -80,7 +81,7 @@ fun ProvideModeRow(
         Text(
             stringResource(id = R.string.provide_mode),
             style = MaterialTheme.typography.bodyMedium,
-            color = Color.White
+            color = TextPrimary
         )
 
         Spacer(modifier = Modifier.weight(1f))

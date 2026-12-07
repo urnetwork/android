@@ -65,11 +65,13 @@ import com.bringyour.network.R
 import com.bringyour.network.ui.components.URButton
 import com.bringyour.network.ui.components.URInlineErrorText
 import com.bringyour.network.ui.components.URTextInput
-import com.bringyour.network.ui.theme.Black
 import com.bringyour.network.ui.theme.BlueMedium
 import android.net.Uri
 import com.bringyour.network.ui.theme.URNetworkTheme
 import com.bringyour.network.ui.theme.TextMuted
+import com.bringyour.network.ui.theme.PageBackground
+import com.bringyour.network.ui.theme.DisabledIcon
+import com.bringyour.network.ui.theme.OnAccent
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
@@ -161,7 +163,7 @@ fun LoginPassword(
                         }
                     },
                     colors = TopAppBarDefaults.topAppBarColors(
-                        containerColor = Black
+                        containerColor = PageBackground
                     ),
                     actions = {},
                 )
@@ -276,7 +278,7 @@ fun LoginPasswordForm(
                     imageVector = Icons.AutoMirrored.Filled.ArrowForward,
                     contentDescription = null,
                     modifier = Modifier.size(16.dp),
-                    tint = if (!inProgress) Color.White else Color.Gray
+                    tint = if (!inProgress) OnAccent else DisabledIcon
                 )
             }
         }

@@ -64,6 +64,11 @@
     <string name="app_split_precedence_note">包含优先：只要有应用被包含，就只有已包含的应用使用 VPN，排除设置不再生效。</string>
     <string name="app_split_rules">应用分流规则</string>
     <string name="app_split_starter">0 个分流应用</string>
+    <string name="appearance">外观</string>
+    <string name="appearance_auto">自动</string>
+    <string name="appearance_auto_note">自动会跟随设备的浅色或深色设置。</string>
+    <string name="appearance_dark">深色</string>
+    <string name="appearance_light">浅色</string>
     <string name="apple">Apple</string>
     <string name="apple_sign_in_method_added">已添加 Apple 登录方式</string>
     <string name="apps">应用</string>

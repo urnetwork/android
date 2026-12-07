@@ -44,8 +44,9 @@ import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.bringyour.network.R
-import com.bringyour.network.ui.theme.Black
 import com.bringyour.network.ui.theme.Red
+import com.bringyour.network.ui.theme.PageBackground
+import com.bringyour.network.ui.theme.OnAccent
 import kotlinx.coroutines.launch
 import kotlin.math.roundToInt
 
@@ -175,13 +176,13 @@ fun SwipeToRevealRow(
                         // the label names the button; the icon is decorative
                         actionIcon,
                         contentDescription = null,
-                        tint = Color.White
+                        tint = OnAccent
                     )
                     Spacer(modifier = Modifier.width(4.dp))
                     Text(
                         actionLabel,
                         style = TextStyle(fontSize = 12.sp, fontWeight = FontWeight.Medium),
-                        color = Color.White,
+                        color = OnAccent,
                         maxLines = 1
                     )
                 }
@@ -192,7 +193,7 @@ fun SwipeToRevealRow(
                 modifier = Modifier
                     .offset { IntOffset(offsetX.value.roundToInt(), 0) }
                     .fillMaxWidth()
-                    .background(Black)
+                    .background(PageBackground)
                     .semantics(mergeDescendants = mergeDescendants) {
                         customActions = if (enabled) {
                             swipeToRevealAccessibilityActions(accessibilityLabel, onAction)

@@ -64,6 +64,11 @@
     <string name="app_split_precedence_note">शामिल ऐप्स को प्राथमिकता मिलती है: यदि कोई भी ऐप शामिल है, तो केवल शामिल ऐप्स ही VPN का उपयोग करते हैं और बाहर रखने का कोई असर नहीं होता।</string>
     <string name="app_split_rules">ऐप स्प्लिट नियम</string>
     <string name="app_split_starter">0 स्प्लिट ऐप्स</string>
+    <string name="appearance">रूप-रंग</string>
+    <string name="appearance_auto">स्वचालित</string>
+    <string name="appearance_auto_note">स्वचालित आपके डिवाइस की हल्की या गहरी सेटिंग का पालन करता है।</string>
+    <string name="appearance_dark">गहरा</string>
+    <string name="appearance_light">हल्का</string>
     <string name="apple">Apple</string>
     <string name="apple_sign_in_method_added">Apple साइन-इन विधि जोड़ी गई</string>
     <string name="apps">ऐप्स</string>

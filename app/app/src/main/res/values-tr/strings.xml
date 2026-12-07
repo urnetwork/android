@@ -64,6 +64,11 @@
     <string name="app_split_precedence_note">Dahil edilen uygulamalar önceliklidir: Herhangi bir uygulama dahil edildiğinde VPN\'i yalnızca dahil edilen uygulamalar kullanır ve hariç tutmaların hiçbir etkisi olmaz.</string>
     <string name="app_split_rules">Uygulama bazlı bölünmüş tünel kuralları</string>
     <string name="app_split_starter">Bölünmüş tünelde 0 uygulama</string>
+    <string name="appearance">Görünüm</string>
+    <string name="appearance_auto">Otomatik</string>
+    <string name="appearance_auto_note">Otomatik, cihazınızın açık veya koyu ayarını izler.</string>
+    <string name="appearance_dark">Koyu</string>
+    <string name="appearance_light">Açık</string>
     <string name="apple">Apple</string>
     <string name="apple_sign_in_method_added">Apple ile giriş yöntemi eklendi</string>
     <string name="apps">Uygulamalar</string>

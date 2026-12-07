@@ -92,12 +92,14 @@ import com.bringyour.network.ui.components.URInlineErrorText
 import com.bringyour.network.ui.components.expandableRow
 import com.bringyour.network.ui.components.focusRing
 import com.bringyour.network.ui.components.tabletReadableColumn
-import com.bringyour.network.ui.theme.Black
 import com.bringyour.network.ui.theme.BlueMedium
 import com.bringyour.network.ui.theme.Red
 import com.bringyour.network.ui.theme.TextFaint
 import com.bringyour.network.ui.theme.TextMuted
 import com.bringyour.network.ui.theme.TopBarTitleTextStyle
+import com.bringyour.network.ui.theme.PageBackground
+import com.bringyour.network.ui.theme.OnAccent
+import com.bringyour.network.ui.theme.TextPrimary
 import com.bringyour.network.ui.wallet.BittensorKeySignOut
 import com.bringyour.network.utils.relativeTime
 import com.bringyour.sdk.Sdk
@@ -215,11 +217,11 @@ private fun SessionsContent(
                     }
                 },
                 colors = TopAppBarDefaults.topAppBarColors(
-                    containerColor = Black
+                    containerColor = PageBackground
                 ),
             )
         },
-        containerColor = Black
+        containerColor = PageBackground
     ) { innerPadding ->
 
         PullToRefreshBox(
@@ -436,7 +438,7 @@ private fun SessionGroupHeader(
             Text(
                 sessionGroupHeader(group, text),
                 style = MaterialTheme.typography.bodyLarge,
-                color = Color.White,
+                color = TextPrimary,
                 modifier = Modifier.weight(1f),
             )
             Icon(
@@ -554,7 +556,7 @@ private fun SessionRow(
                 Icon(
                     painterResource(id = row.device.iconRes),
                     contentDescription = null,
-                    tint = Color.White,
+                    tint = OnAccent,
                     modifier = Modifier.size(20.dp)
                 )
             }
@@ -617,7 +619,7 @@ private fun SessionDeviceLine(device: String, current: Boolean) {
         Text(
             device,
             style = MaterialTheme.typography.bodyLarge,
-            color = Color.White
+            color = TextPrimary
         )
         if (current) {
             Text(

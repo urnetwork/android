@@ -47,6 +47,7 @@ import com.bringyour.network.ui.theme.Green
 import com.bringyour.network.ui.theme.Red
 import com.bringyour.network.ui.theme.TextMuted
 import com.bringyour.network.ui.theme.gravityCondensedFamily
+import com.bringyour.network.ui.theme.TextPrimary
 import com.bringyour.sdk.Sdk
 import java.time.Instant
 import java.time.ZoneId
@@ -568,7 +569,7 @@ fun ClaimRelayDialog(
                             fontFamily = gravityCondensedFamily,
                             fontWeight = FontWeight(900),
                             fontSize = 40.sp,
-                            color = Color.White
+                            color = TextPrimary
                         )
                     )
                 }

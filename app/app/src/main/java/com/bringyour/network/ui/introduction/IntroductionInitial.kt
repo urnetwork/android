@@ -38,7 +38,6 @@ import com.bringyour.network.ui.shared.viewmodels.SubscriptionBalanceViewModel
 import com.bringyour.sdk.Sdk
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
-import com.bringyour.network.ui.theme.Black
 import com.bringyour.network.ui.theme.NeueBitLargeTextStyle
 import com.bringyour.network.ui.theme.TextMuted
 import com.bringyour.network.ui.upgrade.StorePaywallNotice

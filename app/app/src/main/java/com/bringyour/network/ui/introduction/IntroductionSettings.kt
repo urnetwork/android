@@ -30,7 +30,6 @@ import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
 import com.bringyour.network.ui.IntroRoute
 import com.bringyour.network.ui.components.URButton
-import com.bringyour.network.ui.theme.Black
 import com.bringyour.network.R
 import com.bringyour.network.ui.components.ProvideCellPicker
 import com.bringyour.network.ui.components.ProvideControlModePicker

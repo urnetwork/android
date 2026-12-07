@@ -29,7 +29,6 @@ import com.bringyour.network.R
 import com.bringyour.network.ui.IntroRoute
 import com.bringyour.network.ui.components.URButton
 import com.bringyour.network.ui.components.UsageBar
-import com.bringyour.network.ui.theme.Black
 import com.bringyour.network.ui.theme.NeueBitLargeTextStyle
 
 @OptIn(ExperimentalMaterial3Api::class)

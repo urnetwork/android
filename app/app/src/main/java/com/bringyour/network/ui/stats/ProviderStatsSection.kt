@@ -35,6 +35,7 @@ import com.bringyour.network.ui.theme.Red
 import com.bringyour.network.ui.theme.MutedCoral
 import com.bringyour.network.ui.theme.TextFaint
 import com.bringyour.network.ui.theme.TextMuted
+import com.bringyour.network.ui.theme.TextPrimary
 import com.bringyour.network.utils.formatByteCountCompact
 
 /**
@@ -225,7 +226,7 @@ private fun ProviderProvided(status: ProviderStatusUi) {
             Text(
                 stringResource(id = R.string.unpaid_data_provided),
                 style = MaterialTheme.typography.bodyMedium,
-                color = Color.White,
+                color = TextPrimary,
                 modifier = Modifier.weight(1f)
             )
 

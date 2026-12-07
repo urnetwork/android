@@ -64,6 +64,11 @@
     <string name="app_split_precedence_note">برنامه‌های شامل‌شده اولویت دارند: وقتی حتی یک برنامه شامل شده باشد، فقط برنامه‌های شامل‌شده از VPN استفاده می‌کنند و استثناها هیچ اثری ندارند.</string>
     <string name="app_split_rules">قوانین تونل تفکیکی برنامه‌ها</string>
     <string name="app_split_starter">0 برنامه در تونل تفکیکی</string>
+    <string name="appearance">ظاهر</string>
+    <string name="appearance_auto">خودکار</string>
+    <string name="appearance_auto_note">خودکار از تنظیم روشن یا تیره دستگاه شما پیروی می‌کند.</string>
+    <string name="appearance_dark">تیره</string>
+    <string name="appearance_light">روشن</string>
     <string name="apple">Apple</string>
     <string name="apple_sign_in_method_added">روش ورود با Apple اضافه شد</string>
     <string name="apps">برنامه‌ها</string>

@@ -64,6 +64,11 @@
     <string name="app_split_precedence_note">Inbegrepen apps hebben voorrang: zodra er één app is inbegrepen, gebruiken alleen inbegrepen apps de VPN en hebben uitsluitingen geen effect.</string>
     <string name="app_split_rules">App-splitsregels</string>
     <string name="app_split_starter">0 gesplitste apps</string>
+    <string name="appearance">Weergave</string>
+    <string name="appearance_auto">Automatisch</string>
+    <string name="appearance_auto_note">Automatisch volgt de lichte of donkere instelling van je apparaat.</string>
+    <string name="appearance_dark">Donker</string>
+    <string name="appearance_light">Licht</string>
     <string name="apple">Apple</string>
     <string name="apple_sign_in_method_added">Apple-inlogmethode toegevoegd</string>
     <string name="apps">Apps</string>

@@ -52,9 +52,9 @@ import com.bringyour.network.ui.components.CircleImage
 import com.bringyour.network.ui.components.RowRemoveControl
 import com.bringyour.network.ui.components.blockedLocationRemoveControls
 import com.bringyour.network.ui.components.SwipeToRevealRow
-import com.bringyour.network.ui.theme.Black
 import com.bringyour.network.ui.theme.TextMuted
 import com.bringyour.network.ui.theme.TopBarTitleTextStyle
+import com.bringyour.network.ui.theme.PageBackground
 import com.bringyour.sdk.BlockedLocation
 import com.bringyour.sdk.ConnectLocation
 import com.bringyour.sdk.Id
@@ -107,7 +107,7 @@ fun BlockedRegionsScreen(
                     }
                 },
                 colors = TopAppBarDefaults.topAppBarColors(
-                    containerColor = Black
+                    containerColor = PageBackground
                 ),
                 actions = {
                     IconButton(onClick = {
@@ -121,7 +121,7 @@ fun BlockedRegionsScreen(
                 },
             )
         },
-        containerColor = Black
+        containerColor = PageBackground
     ) { padding ->
 
         Box(modifier = Modifier
@@ -246,7 +246,7 @@ fun BlockedRegionListItem(
             Row(
                 modifier = Modifier
                     .fillMaxSize()
-                    .background(Black)
+                    .background(PageBackground)
                     .padding(start = 16.dp, end = 4.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {

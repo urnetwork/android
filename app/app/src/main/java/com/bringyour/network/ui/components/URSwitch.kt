@@ -26,11 +26,11 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import com.bringyour.network.ui.theme.Black
-import com.bringyour.network.ui.theme.Blue300
-import com.bringyour.network.ui.theme.Blue400
 import com.bringyour.network.ui.theme.TextFaint
 import com.bringyour.network.ui.theme.URNetworkTheme
+import com.bringyour.network.ui.theme.PageBackground
+import com.bringyour.network.ui.theme.ButtonBlue
+import com.bringyour.network.ui.theme.SwitchHighlight
 
 // credit to https://stackoverflow.com/a/70567213/3703043
 /**
@@ -68,7 +68,7 @@ fun URSwitch(
     )
 
     val targetBackgroundColor = when {
-        checked && enabled -> Blue400
+        checked && enabled -> ButtonBlue
         checked && !enabled -> TextFaint
         else -> Color.Transparent
     }
@@ -81,10 +81,10 @@ fun URSwitch(
     val isHighlighted = enabled && (isFocused || isHovered)
 
     val thumbColor = when {
-        checked -> Black
+        checked -> PageBackground
         !checked && !enabled -> TextFaint
-        !checked && isHighlighted -> Blue300
-        else -> Blue400
+        !checked && isHighlighted -> SwitchHighlight
+        else -> ButtonBlue
     }
 
     Box(
@@ -117,7 +117,7 @@ fun URSwitch(
 
             // Track
             drawRoundRect(
-                color = if (enabled) Blue400 else TextFaint,
+                color = if (enabled) ButtonBlue else TextFaint,
                 cornerRadius = CornerRadius(x = 10.dp.toPx(), y = 10.dp.toPx()),
                 style = Stroke(width = strokeWidth.toPx()),
             )

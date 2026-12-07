@@ -33,6 +33,7 @@ import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.nativeCanvas
+import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -42,9 +43,10 @@ import com.bringyour.network.ui.components.buttonTextStyle
 import com.bringyour.network.ui.theme.Green
 import com.bringyour.network.ui.theme.HeadingLargeCondensed
 import com.bringyour.network.ui.theme.MainTintedBackgroundBase
-import com.bringyour.network.ui.theme.OffWhite
 import com.bringyour.network.ui.theme.Pink
 import com.bringyour.network.ui.theme.TextMuted
+import com.bringyour.network.ui.theme.TextOnBackground
+import com.bringyour.network.ui.theme.TextPrimary
 import com.bringyour.network.utils.sdkFloat64ListToArray
 import com.bringyour.network.utils.sdkIntListToArray
 import com.bringyour.sdk.CountryMultiplier
@@ -141,7 +143,7 @@ private fun CountryMultipliers(
         Text(
             stringResource(id = R.string.country_multipliers),
             style = buttonTextStyle,
-            color = Color.White
+            color = TextPrimary
         )
 
         Spacer(modifier = Modifier.height(8.dp))
@@ -178,7 +180,7 @@ private fun CountryMultipliers(
                     countryMultiplier.country,
                     style = MaterialTheme.typography.bodyLarge,
                     fontWeight = if (countryMultiplier.reliabilityMultiplier >= highlightMultiplierThreshold) FontWeight.Bold else FontWeight.Normal,
-                    color = if (countryMultiplier.reliabilityMultiplier >= highlightMultiplierThreshold) Green else OffWhite
+                    color = if (countryMultiplier.reliabilityMultiplier >= highlightMultiplierThreshold) Green else TextOnBackground
                 )
 
                 Row {
@@ -187,7 +189,7 @@ private fun CountryMultipliers(
                         String.format(Locale.US, "x%,.2f",countryMultiplier.reliabilityMultiplier),
                         style = MaterialTheme.typography.bodyLarge,
                         fontWeight = if (countryMultiplier.reliabilityMultiplier >= highlightMultiplierThreshold) FontWeight.Bold else FontWeight.Normal,
-                        color = if (countryMultiplier.reliabilityMultiplier >= highlightMultiplierThreshold) Green else OffWhite
+                        color = if (countryMultiplier.reliabilityMultiplier >= highlightMultiplierThreshold) Green else TextOnBackground
                     )
 
                 }
@@ -238,10 +240,10 @@ private fun NetworkReliabilityChart(reliabilityWindow: ReliabilityWindow) {
         return
     }
 
-    val weightsColor = remember { Pink.copy(alpha = 0.6f) }
-    val clientsColor = remember { Green }
-    val gridLineColor = remember { TextMuted.copy(alpha = 0.5f) }
-    val averageLineColor = remember { TextMuted }
+    val weightsColor = Pink.copy(alpha = 0.6f)
+    val clientsColor = Green
+    val gridLineColor = TextMuted.copy(alpha = 0.5f)
+    val averageLineColor = TextMuted
     val rightPadding = 50f
 
     val weightsData = remember(weights) { weights.map { it.toFloat() } }
@@ -250,9 +252,10 @@ private fun NetworkReliabilityChart(reliabilityWindow: ReliabilityWindow) {
 
     val maxClientsValue = remember(clientsData) { clientsData.maxOrNull() ?: 1f }
 
-    val textPaint = remember {
+    val textPaintColor = TextMuted
+    val textPaint = remember(textPaintColor) {
         android.graphics.Paint().apply {
-            color = android.graphics.Color.parseColor("#989898") // TextMuted
+            color = textPaintColor.toArgb()
             textSize = 28f
             textAlign = android.graphics.Paint.Align.LEFT
         }

@@ -42,12 +42,13 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.bringyour.network.R
-import com.bringyour.network.ui.theme.Blue500
 import com.bringyour.network.ui.theme.BlueMedium
 import com.bringyour.network.ui.theme.TextDanger
 import com.bringyour.network.ui.theme.TextFaint
 import com.bringyour.network.ui.theme.TextMuted
 import com.bringyour.network.ui.theme.URNetworkTheme
+import com.bringyour.network.ui.theme.CursorColor
+import com.bringyour.network.ui.theme.FieldText
 
 @Composable
 fun URTextInput(
@@ -98,8 +99,8 @@ fun URTextInput(
                     BasicTextField(
                         value = value,
                         onValueChange = onValueChange,
-                        cursorBrush = SolidColor(Blue500),
-                        textStyle = TextStyle(color = Color.LightGray),
+                        cursorBrush = SolidColor(CursorColor),
+                        textStyle = TextStyle(color = FieldText),
                         modifier = modifier
                             .fillMaxWidth()
                             .background(Color.Transparent)

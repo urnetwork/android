@@ -64,6 +64,11 @@
     <string name="app_split_precedence_note">Programu zilizojumuishwa hupewa kipaumbele: programu yoyote ikijumuishwa, ni programu zilizojumuishwa pekee zinazotumia VPN na utengaji hauna athari.</string>
     <string name="app_split_rules">Sheria za mgawanyo wa programu</string>
     <string name="app_split_starter">Programu 0 zilizogawanywa</string>
+    <string name="appearance">Mwonekano</string>
+    <string name="appearance_auto">Moja kwa moja</string>
+    <string name="appearance_auto_note">Moja kwa moja hufuata mpangilio wa mwanga au giza wa kifaa chako.</string>
+    <string name="appearance_dark">Giza</string>
+    <string name="appearance_light">Mwanga</string>
     <string name="apple">Apple</string>
     <string name="apple_sign_in_method_added">Njia ya kuingia ya Apple imeongezwa</string>
     <string name="apps">Programu</string>

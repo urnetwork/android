@@ -93,7 +93,6 @@ import com.bringyour.network.ui.components.URInlineErrorText
 import com.bringyour.network.ui.components.URTextInput
 import com.bringyour.network.ui.components.apiKeyRemoveControls
 import com.bringyour.network.ui.components.tabletReadableColumn
-import com.bringyour.network.ui.theme.Black
 import com.bringyour.network.ui.theme.MainTintedBackgroundBase
 import com.bringyour.network.ui.theme.Pink
 import com.bringyour.network.ui.theme.Red
@@ -101,6 +100,8 @@ import com.bringyour.network.ui.theme.TextFaint
 import com.bringyour.network.ui.theme.TextMuted
 import com.bringyour.network.ui.theme.TopBarTitleTextStyle
 import com.bringyour.network.ui.theme.Yellow
+import com.bringyour.network.ui.theme.PageBackground
+import com.bringyour.network.ui.theme.TextPrimary
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
@@ -204,11 +205,11 @@ private fun ApiKeysContent(
                     }
                 },
                 colors = TopAppBarDefaults.topAppBarColors(
-                    containerColor = Black
+                    containerColor = PageBackground
                 ),
             )
         },
-        containerColor = Black
+        containerColor = PageBackground
     ) { innerPadding ->
 
         PullToRefreshBox(
@@ -407,7 +408,7 @@ private fun ApiKeyRow(
                 Text(
                     rowText.name,
                     style = MaterialTheme.typography.bodyLarge,
-                    color = Color.White
+                    color = TextPrimary
                 )
                 rowText.created?.let { created ->
                     Spacer(modifier = Modifier.height(2.dp))
@@ -685,7 +686,7 @@ private fun ApiKeysCreatedDialog(
                 Text(
                     created.apiKey,
                     style = MaterialTheme.typography.bodyMedium.copy(fontFamily = FontFamily.Monospace),
-                    color = Color.White,
+                    color = TextPrimary,
                     modifier = Modifier
                         .fillMaxWidth()
                         .border(

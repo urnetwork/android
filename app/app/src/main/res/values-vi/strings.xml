@@ -64,6 +64,11 @@
     <string name="app_split_precedence_note">Ứng dụng được bao gồm sẽ được ưu tiên: khi có ứng dụng được bao gồm, chỉ các ứng dụng đó dùng VPN và các loại trừ không có hiệu lực.</string>
     <string name="app_split_rules">Quy tắc phân chia ứng dụng</string>
     <string name="app_split_starter">0 ứng dụng phân chia</string>
+    <string name="appearance">Giao diện</string>
+    <string name="appearance_auto">Tự động</string>
+    <string name="appearance_auto_note">Tự động theo cài đặt sáng hoặc tối của thiết bị.</string>
+    <string name="appearance_dark">Tối</string>
+    <string name="appearance_light">Sáng</string>
     <string name="apple">Apple</string>
     <string name="apple_sign_in_method_added">Đã thêm phương thức đăng nhập Apple</string>
     <string name="apps">Ứng dụng</string>

@@ -33,6 +33,7 @@ import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import javax.inject.Inject
+import com.bringyour.network.ui.theme.TextPrimary
 
 @HiltViewModel
 class LocationsListViewModel @Inject constructor(
@@ -169,10 +170,10 @@ class LocationsListViewModel @Inject constructor(
             try {
                 Color(android.graphics.Color.parseColor("#$hex"))
             } catch (_: IllegalArgumentException) {
-                Color.White
+                TextPrimary
             }
         } else {
-            Color.White
+            TextPrimary
         }
     }
 

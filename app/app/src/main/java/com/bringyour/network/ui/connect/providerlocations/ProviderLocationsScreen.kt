@@ -83,11 +83,12 @@ import com.bringyour.network.ui.components.providerLocationRemoveControls
 import com.bringyour.network.ui.components.SwipeToRevealRow
 import com.bringyour.network.ui.indexedLazyListKey
 import com.bringyour.network.ui.shared.viewmodels.PostQuantumIdentityViewModel
-import com.bringyour.network.ui.theme.Black
 import com.bringyour.network.ui.theme.Pink
 import com.bringyour.network.ui.theme.TextFaint
 import com.bringyour.network.ui.theme.TextMuted
 import com.bringyour.network.ui.theme.TopBarTitleTextStyle
+import com.bringyour.network.ui.theme.PageBackground
+import com.bringyour.network.ui.theme.TextPrimary
 import com.bringyour.sdk.ConnectLocation
 import kotlinx.coroutines.delay
 
@@ -175,10 +176,10 @@ fun ProviderLocationsScreen(
                         )
                     }
                 },
-                colors = TopAppBarDefaults.topAppBarColors(containerColor = Black),
+                colors = TopAppBarDefaults.topAppBarColors(containerColor = PageBackground),
             )
         },
-        containerColor = Black,
+        containerColor = PageBackground,
     ) { innerPadding ->
         // The toggle and globe are fixed; only the list scrolls, in the space
         // left below them. The container's size decides how big the globe may
@@ -343,7 +344,7 @@ private fun ProviderLocationRowItem(
                 Text(
                     row.clientId,
                     style = TextStyle(fontSize = 11.sp, fontFamily = FontFamily.Monospace),
-                    color = if (selected) Color.White else TextFaint,
+                    color = if (selected) TextPrimary else TextFaint,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                     // fill = false: a short id keeps the badge snug against the
@@ -548,7 +549,7 @@ private fun ProviderExtenderLine(
         Text(
             extender.ip,
             style = TextStyle(fontSize = 11.sp, fontFamily = FontFamily.Monospace),
-            color = if (selected) Color.White else TextFaint,
+            color = if (selected) TextPrimary else TextFaint,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
         )

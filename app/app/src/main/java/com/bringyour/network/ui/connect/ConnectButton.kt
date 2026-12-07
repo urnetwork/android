@@ -36,6 +36,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.input.pointer.PointerIcon
 import androidx.compose.ui.input.pointer.pointerHoverIcon
 import androidx.compose.ui.layout.ContentScale
@@ -57,12 +58,16 @@ import androidx.lifecycle.repeatOnLifecycle
 import com.bringyour.network.R
 import com.bringyour.network.ui.components.focusRing
 import com.bringyour.network.ui.shared.models.ConnectStatus
-import com.bringyour.network.ui.theme.Black
-import com.bringyour.network.ui.theme.BlueMedium
 import com.bringyour.network.ui.theme.Red
 import com.bringyour.network.ui.theme.TextMuted
 import com.bringyour.network.ui.theme.URNetworkTheme
 import com.bringyour.network.ui.theme.ppNeueBitBold
+import com.bringyour.network.ui.theme.ConnectShape
+import com.bringyour.network.ui.theme.ConnectRingGap
+import com.bringyour.network.ui.theme.ButtonBlue
+import com.bringyour.network.ui.theme.TextPrimary
+import com.bringyour.network.ui.theme.PageBackground
+import com.bringyour.network.ui.theme.URTheme
 import com.bringyour.network.utils.isTv
 import com.bringyour.sdk.ConnectGrid
 import com.bringyour.sdk.Id
@@ -140,7 +145,7 @@ fun ConnectButton(
             // outside its square, so the clip below leaves it whole
             .focusRing(shape = CircleShape, outset = 6.dp)
             .clipToBounds()
-            .background(color = Color(0x0AFFFFFF))
+            .background(color = ConnectShape)
     ) {
         Box(
             modifier = Modifier
@@ -246,6 +251,8 @@ fun ConnectButton(
             painter = painterResource(id = R.drawable.connect_mask),
             contentDescription = null,
             contentScale = ContentScale.Crop,
+            // the page's color around the stepped shape
+            colorFilter = ColorFilter.tint(PageBackground),
             modifier = Modifier
                 .size(512.dp)
                 .align(Alignment.Center)
@@ -291,7 +298,10 @@ private fun ConnectingButtonContent(
             exit = fadeOut(),
         ) {
             Image(
-                painter = painterResource(id = R.drawable.connector_globe),
+                // the light theme's globe: an ink wash and grey lines
+                painter = painterResource(
+                    id = if (URTheme.colors.isDark) R.drawable.connector_globe else R.drawable.connector_globe_light
+                ),
                 contentDescription = null
             )
         }
@@ -700,7 +710,7 @@ fun GridCanvas(
                     // the overlaying big dots on connection success
                     animatedSuccessPoints.forEach { point ->
                         drawCircle(
-                            color = point.color,
+                            color = point.color(),
                             radius = point.radius,
                             center = point.center.value
                         )
@@ -750,7 +760,7 @@ private fun DisconnectedButtonContent() {
                 lineHeight = 20.sp,
                 fontFamily = ppNeueBitBold,
                 fontWeight = FontWeight(700),
-                color = Color.White
+                color = TextPrimary
             )
         )
         Spacer(modifier = Modifier.height(8.dp))
@@ -794,12 +804,12 @@ fun TapToConnectAnimation() {
             progress = progress.value,
         )
         drawCircle(
-            color = BlueMedium.copy(alpha = frame.alpha),
+            color = ButtonBlue.copy(alpha = frame.alpha),
             radius = (frame.diameter / 2f).dp.toPx(),
         )
-        drawCircle(color = BlueMedium, radius = 28.dp.toPx())
-        drawCircle(color = Black, radius = 26.dp.toPx())
-        drawCircle(color = BlueMedium, radius = 24.dp.toPx())
+        drawCircle(color = ButtonBlue, radius = 28.dp.toPx())
+        drawCircle(color = ConnectRingGap, radius = 26.dp.toPx())
+        drawCircle(color = ButtonBlue, radius = 24.dp.toPx())
     }
 }
 

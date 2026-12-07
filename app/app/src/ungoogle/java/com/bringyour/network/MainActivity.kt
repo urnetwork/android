@@ -25,6 +25,7 @@ import com.bringyour.network.ui.shared.models.BundleStore
 import com.bringyour.network.ui.shared.viewmodels.OverlayViewModel
 import com.bringyour.network.ui.shared.viewmodels.PlanViewModel
 import com.bringyour.network.ui.shared.viewmodels.SubscriptionBalanceViewModel
+import com.bringyour.network.ui.theme.AppAppearance
 import com.bringyour.network.ui.theme.URNetworkTheme
 import com.bringyour.network.ui.wallet.EarningsViewModel
 import com.bringyour.network.ui.wallet.SnWalletConnectExtras
@@ -90,6 +91,9 @@ class MainActivity: AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
 
         super.onCreate(savedInstanceState)
+
+        // the appearance setting's theme for the window, from the start
+        AppAppearance.apply(this)
 
         // immutable shadow
         val app = application as MainApplication
@@ -169,6 +173,9 @@ class MainActivity: AppCompatActivity() {
         }
         subscriptionUpgradeSuccess = intent.getBooleanExtra("UPGRADE_SUBSCRIPTION_SUCCESS", false)
 
+
+        // the theme again, now that the state the setting is read from is ready
+        AppAppearance.apply(this)
 
         setContent {
 

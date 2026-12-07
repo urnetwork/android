@@ -26,8 +26,8 @@ import com.bringyour.network.ui.components.ContextMenuItem
 import com.bringyour.network.ui.indexedLazyListKey
 import com.bringyour.network.ui.stats.NetworkPeerUi
 import com.bringyour.network.ui.stats.networkPeersSection
-import com.bringyour.network.ui.theme.Red400
 import com.bringyour.network.ui.theme.TextMuted
+import com.bringyour.network.ui.theme.RedIcon
 import com.bringyour.sdk.Sdk
 
 /** What a location row's context menu offers (adaptive app quality, Context_Menus). */
@@ -262,7 +262,7 @@ fun LocationsList(
                                 // passing null for connect location will connect to best available
                                 onLocationSelect(null)
                             },
-                            color = Red400,
+                            color = RedIcon,
                             isSelected = selected,
                             contextMenuItems = locationMenu(selected) { onLocationSelect(null) },
                             onFocusChanged = onFocusChanged,

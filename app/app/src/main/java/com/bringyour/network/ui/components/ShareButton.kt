@@ -16,6 +16,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.bringyour.network.R
+import com.bringyour.network.ui.theme.OnAccent
 
 @Composable
 fun ShareButton(
@@ -44,7 +45,7 @@ fun ShareButton(
                 painter = painterResource(id = R.drawable.icon_share),
                 contentDescription = null,
                 modifier = Modifier.size(16.dp),
-                tint = Color.White
+                tint = OnAccent
             )
         }
     }

@@ -40,9 +40,9 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.bringyour.network.R
 import com.bringyour.network.ui.theme.BlueMedium
-import com.bringyour.network.ui.theme.MainTextBase
 import com.bringyour.network.ui.theme.TextFaint
 import com.bringyour.network.ui.theme.TextMuted
+import com.bringyour.network.ui.theme.TextPrimary
 import com.bringyour.sdk.Sdk
 
 /**
@@ -185,7 +185,7 @@ private fun MethodTabLabel(text: String, available: Boolean) {
         Text(
             text,
             style = MaterialTheme.typography.labelLarge,
-            color = if (available) MainTextBase else TextFaint,
+            color = if (available) TextPrimary else TextFaint,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis
         )
@@ -225,7 +225,7 @@ private fun CoinChoiceRow(coin: CryptoPayCoin, selected: Boolean, onClick: () ->
             Text(
                 cryptoLabel(coin.labelKey, coin.label),
                 style = MaterialTheme.typography.bodyMedium,
-                color = if (coin.available) MainTextBase else TextFaint
+                color = if (coin.available) TextPrimary else TextFaint
             )
             Text(
                 if (coin.available) network else "$network · ${stringResource(id = R.string.pay_method_unavailable)}",
@@ -254,7 +254,7 @@ private fun CoinMark(@DrawableRes icon: Int, size: Dp) {
 /** White on a dark theme, black on a light one. */
 @Composable
 private fun coinMarkTint(): Color =
-    if (MaterialTheme.colorScheme.background.luminance() < 0.5f) Color.White else Color.Black
+    TextPrimary
 
 /**
  * The mark this app bundles for a coin's icon key (the sdk's CryptoIconKey*),

@@ -72,8 +72,10 @@ import com.bringyour.network.ui.components.referral.ReferralCodeInput
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.unit.TextUnit
-import com.bringyour.network.ui.theme.Black
 import com.bringyour.network.ui.theme.URNetworkTheme
+import com.bringyour.network.ui.theme.PageBackground
+import com.bringyour.network.ui.theme.DisabledIcon
+import com.bringyour.network.ui.theme.OnAccent
 import com.bringyour.network.ui.wallet.bittensorSignatureMismatchText
 import com.bringyour.network.ui.wallet.bittensorSignatureMismatchWallet
 import kotlinx.coroutines.Job
@@ -458,7 +460,7 @@ fun LoginCreateNetwork(
                         }
                     },
                     colors = TopAppBarDefaults.topAppBarColors(
-                        containerColor = Black
+                        containerColor = PageBackground
                     ),
                     actions = {},
                 )
@@ -715,7 +717,7 @@ private fun NetworkCreateForm(
                     imageVector = Icons.AutoMirrored.Filled.ArrowForward,
                     contentDescription = null,
                     modifier = Modifier.size(16.dp),
-                    tint = if (isBtnEnabled) Color.White else Color.Gray
+                    tint = if (isBtnEnabled) OnAccent else DisabledIcon
                 )
             }
 

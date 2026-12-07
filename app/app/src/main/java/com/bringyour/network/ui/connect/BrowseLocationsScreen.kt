@@ -25,8 +25,8 @@ import androidx.navigation.NavController
 import com.bringyour.network.R
 import com.bringyour.network.ui.shared.models.ConnectStatus
 import com.bringyour.network.ui.stats.NetworkPeersViewModel
-import com.bringyour.network.ui.theme.Black
 import com.bringyour.network.ui.theme.TopBarTitleTextStyle
+import com.bringyour.network.ui.theme.PageBackground
 import kotlinx.coroutines.launch
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -62,12 +62,12 @@ fun BrowseLocationsScreen(
                     }
                 },
                 colors = TopAppBarDefaults.topAppBarColors(
-                    containerColor = Black
+                    containerColor = PageBackground
                 ),
                 actions = {},
             )
         },
-        containerColor = Black
+        containerColor = PageBackground
     ) { innerPadding ->
         Box(modifier = Modifier
             .padding(innerPadding)

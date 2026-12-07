@@ -49,12 +49,13 @@ import com.bringyour.network.ui.components.ButtonStyle
 import com.bringyour.network.ui.components.URButton
 import com.bringyour.network.ui.components.URSwitch
 import com.bringyour.network.ui.theme.Amber
-import com.bringyour.network.ui.theme.Black
 import com.bringyour.network.ui.theme.Green
 import com.bringyour.network.ui.theme.MainTintedBackgroundBase
 import com.bringyour.network.ui.theme.TextFaint
 import com.bringyour.network.ui.theme.TextMuted
 import com.bringyour.network.ui.theme.TopBarTitleTextStyle
+import com.bringyour.network.ui.theme.PageBackground
+import com.bringyour.network.ui.theme.TextPrimary
 import com.bringyour.sdk.Sdk
 
 /**
@@ -150,11 +151,11 @@ fun TransportSettingsScreen(
                     }
                 },
                 colors = TopAppBarDefaults.topAppBarColors(
-                    containerColor = Black
+                    containerColor = PageBackground
                 ),
             )
         },
-        containerColor = Black
+        containerColor = PageBackground
     ) { innerPadding ->
 
         Column(
@@ -241,7 +242,7 @@ fun TransportSettingsScreen(
                                     }
                                 ),
                                 style = MaterialTheme.typography.bodySmall,
-                                color = Color.White,
+                                color = TextPrimary,
                             )
                         }
                         Spacer(modifier = Modifier.height(16.dp))
@@ -364,7 +365,7 @@ private fun ModeRow(
                     Text(
                         stringResource(id = R.string.auto),
                         style = MaterialTheme.typography.bodyMedium,
-                        color = Color.White
+                        color = TextPrimary
                     )
                     Text(
                         stringResource(id = R.string.transport_auto_description),
@@ -447,7 +448,7 @@ private fun TransportLabel(
             Text(
                 transport.label(),
                 style = MaterialTheme.typography.bodyMedium,
-                color = Color.White
+                color = TextPrimary
             )
             val detailRes = transport.detailRes
             if (showsDetail && detailRes != null) {

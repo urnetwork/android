@@ -64,6 +64,11 @@
     <string name="app_split_precedence_note">Zahrnuté aplikace mají přednost: pokud je zahrnutá jakákoli aplikace, VPN používají jen zahrnuté aplikace a vyloučení nemá žádný účinek.</string>
     <string name="app_split_rules">Pravidla rozdělení aplikací</string>
     <string name="app_split_starter">0 rozdělených aplikací</string>
+    <string name="appearance">Vzhled</string>
+    <string name="appearance_auto">Automaticky</string>
+    <string name="appearance_auto_note">Automaticky se řídí světlým nebo tmavým nastavením vašeho zařízení.</string>
+    <string name="appearance_dark">Tmavý</string>
+    <string name="appearance_light">Světlý</string>
     <string name="apple">Apple</string>
     <string name="apple_sign_in_method_added">Způsob přihlášení Apple byl přidán</string>
     <string name="apps">Aplikace</string>

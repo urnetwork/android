@@ -64,6 +64,11 @@
     <string name="app_split_precedence_note">含めるアプリが優先されます。1つでもアプリを含めると、含めたアプリのみがVPNを使用し、除外は無効になります。</string>
     <string name="app_split_rules">アプリ分割ルール</string>
     <string name="app_split_starter">分割アプリ 0 件</string>
+    <string name="appearance">外観</string>
+    <string name="appearance_auto">自動</string>
+    <string name="appearance_auto_note">自動では、デバイスのライトまたはダークの設定に合わせます。</string>
+    <string name="appearance_dark">ダーク</string>
+    <string name="appearance_light">ライト</string>
     <string name="apple">Apple</string>
     <string name="apple_sign_in_method_added">Appleのサインイン方法を追加しました</string>
     <string name="apps">アプリ</string>

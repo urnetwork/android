@@ -73,8 +73,8 @@ import kotlinx.coroutines.launch
 
 // ---------------------------------------------------------------- focus ring
 
-/** The focus ring's color: the theme's secondary, light on every dark surface. */
-val FocusRingColor: Color = BlueLight
+/** The focus ring's color: the theme's light blue, read where it is drawn. */
+val FocusRingColor: Color get() = BlueLight
 
 /** The focus ring's stroke. */
 val FocusRingWidth: Dp = 2.dp

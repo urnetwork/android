@@ -35,10 +35,10 @@ import com.bringyour.network.ui.components.URButton
 import com.bringyour.network.ui.components.URTextInput
 import com.bringyour.network.ui.theme.MainTintedBackgroundBase
 import com.bringyour.network.ui.theme.Red
-import com.bringyour.network.ui.theme.SheetBlack
 import com.bringyour.network.ui.theme.TextFaint
 import com.bringyour.network.ui.theme.TextMuted
 import com.bringyour.network.ui.theme.URNetworkTheme
+import com.bringyour.network.ui.theme.SheetBackground
 
 /**
  * The payout consent block, the payout card: without a consent, why to sign
@@ -189,7 +189,7 @@ fun SnConsentColdkeySheet(
     FoldSafeModalBottomSheet(
         onDismissRequest = onDismiss,
         sheetState = sheetState,
-        containerColor = SheetBlack,
+        containerColor = SheetBackground,
     ) {
         Column(
             modifier = Modifier

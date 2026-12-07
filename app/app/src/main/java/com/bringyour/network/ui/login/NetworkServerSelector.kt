@@ -51,6 +51,7 @@ import com.bringyour.network.ui.theme.BlueMedium
 import com.bringyour.network.ui.theme.TextFaint
 import com.bringyour.network.ui.theme.TextMuted
 import com.bringyour.network.ui.theme.Yellow
+import com.bringyour.network.ui.theme.TextPrimary
 import com.bringyour.sdk.Sdk
 
 private fun normalizeNetworkHost(raw: String): String {
@@ -352,7 +353,7 @@ private fun NetworkApiDialog(
             Text(
                 text = stringResource(id = R.string.change_network_api_title),
                 style = MaterialTheme.typography.headlineMedium,
-                color = Color.White
+                color = TextPrimary
             )
             Spacer(modifier = Modifier.height(8.dp))
             Text(
@@ -484,7 +485,7 @@ private fun NetworkApiDialog(
                 Text(
                     text = stringResource(id = R.string.vless),
                     style = MaterialTheme.typography.bodyMedium,
-                    color = if (vlessEnabled) Color.White else TextFaint
+                    color = if (vlessEnabled) TextPrimary else TextFaint
                 )
                 Icon(
                     Icons.AutoMirrored.Filled.KeyboardArrowRight,
@@ -509,7 +510,7 @@ private fun NetworkApiDialog(
                 Text(
                     text = stringResource(id = R.string.control_doh_urls),
                     style = MaterialTheme.typography.bodyMedium,
-                    color = if (controlDohEnabled) Color.White else TextFaint,
+                    color = if (controlDohEnabled) TextPrimary else TextFaint,
                     modifier = Modifier.weight(1f)
                 )
                 Icon(

@@ -33,8 +33,8 @@ import com.bringyour.network.ui.components.FoldSafeDialog
 import com.bringyour.network.ui.shared.enums.PlanType
 import com.bringyour.network.ui.shared.viewmodels.PlanViewModel
 import com.bringyour.network.ui.shared.viewmodels.SubscriptionBalanceViewModel
-import com.bringyour.network.ui.theme.Black
 import com.bringyour.sdk.Sdk
+import com.bringyour.network.ui.theme.PageBackground
 
 /**
  * The F-Droid build cannot ship the Stripe SDK (it depends on Google Play
@@ -214,7 +214,7 @@ private fun PayPageDialog(page: PayPage, onDone: () -> Unit, onDismiss: () -> Un
         Column(
             modifier = Modifier
                 .fillMaxSize()
-                .background(Black)
+                .background(PageBackground)
         ) {
             Box(modifier = Modifier.fillMaxWidth()) {
                 IconButton(onClick = close, modifier = Modifier.align(Alignment.CenterEnd)) {
@@ -242,7 +242,7 @@ private fun PayPageDialog(page: PayPage, onDone: () -> Unit, onDismiss: () -> Un
                         AndroidView(
                             modifier = Modifier
                                 .fillMaxSize()
-                                .background(Black),
+                                .background(PageBackground),
                             factory = { window },
                             onRelease = { it.destroy() },
                         )

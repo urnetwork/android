@@ -56,12 +56,12 @@ import com.bringyour.network.ui.components.SkeletonText
 import com.bringyour.network.ui.components.URSwitch
 import com.bringyour.network.ui.theme.Green
 import com.bringyour.network.ui.theme.MainBorderBase
-import com.bringyour.network.ui.theme.MainTintedBackgroundBase
-import com.bringyour.network.ui.theme.Pink
 import com.bringyour.network.ui.theme.Red
 import com.bringyour.network.ui.theme.MutedCoral
 import com.bringyour.network.ui.theme.TextFaint
 import com.bringyour.network.ui.theme.TextMuted
+import com.bringyour.network.ui.theme.TextPrimary
+import com.bringyour.network.ui.theme.SheetCardBackground
 import com.bringyour.sdk.Sdk
 
 /**
@@ -217,7 +217,7 @@ fun ConnectStatsSections(
                 blockActionsViewModel.splitRules.size,
             ),
             style = MaterialTheme.typography.bodyMedium,
-            color = Color.White
+            color = TextPrimary
         )
 
     }
@@ -250,7 +250,7 @@ fun ConnectStatsSections(
                 Text(
                     summary,
                     style = MaterialTheme.typography.bodyMedium,
-                    color = Color.White
+                    color = TextPrimary
                 )
                 Spacer(modifier = Modifier.height(8.dp))
             }
@@ -321,7 +321,7 @@ fun BlockerTogglePanel(
         modifier = Modifier
             .fillMaxWidth()
             .background(
-                MainTintedBackgroundBase,
+                SheetCardBackground,
                 shape = RoundedCornerShape(12.dp)
             )
             // the switch's 48 dp touch target fills the rest of the height
@@ -337,7 +337,7 @@ fun BlockerTogglePanel(
             Text(
                 stringResource(id = R.string.dns_builtin_blocker_label),
                 style = MaterialTheme.typography.bodyMedium,
-                color = Color.White
+                color = TextPrimary
             )
             Text(
                 stringResource(id = R.string.dns_builtin_blocker_note),
@@ -389,7 +389,7 @@ fun AppSplitRulesPanel(
         modifier = Modifier
             .fillMaxWidth()
             .background(
-                MainTintedBackgroundBase,
+                SheetCardBackground,
                 shape = RoundedCornerShape(12.dp)
             )
             .clickable { onClick() }
@@ -399,7 +399,7 @@ fun AppSplitRulesPanel(
         Text(
             text,
             style = MaterialTheme.typography.bodyMedium,
-            color = Color.White
+            color = TextPrimary
         )
 
         Spacer(modifier = Modifier.width(12.dp))
@@ -470,7 +470,7 @@ private fun AppIconDeck(
                         // leftmost on top
                         .zIndex((n - index).toFloat())
                         .size(iconSize + ring * 2)
-                        .background(MainTintedBackgroundBase, RoundedCornerShape(7.dp))
+                        .background(SheetCardBackground, RoundedCornerShape(7.dp))
                         .padding(ring)
                 ) {
                     Image(
@@ -564,7 +564,7 @@ internal fun DnsRecommendationPill(
         Text(
             message,
             style = TextStyle(fontSize = 11.sp, fontWeight = FontWeight.Medium),
-            color = Color.White
+            color = TextPrimary
         )
     }
 }
@@ -620,7 +620,7 @@ private fun DnsStatusRow(
                 Text(
                     label,
                     style = MaterialTheme.typography.bodyMedium,
-                    color = Color.White
+                    color = TextPrimary
                 )
             }
         }
@@ -650,7 +650,7 @@ private fun StatsCard(
         modifier = Modifier
             .fillMaxWidth()
             .background(
-                MainTintedBackgroundBase,
+                SheetCardBackground,
                 shape = RoundedCornerShape(12.dp)
             )
             .clickable { onClick() }

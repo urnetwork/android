@@ -275,14 +275,14 @@ internal constructor(
                                         ),
                                 targetOffset =
                                         Offset(canvasSizePx.times(.4f), canvasSizePx.times(0.95f)),
-                                color = Red,
+                                color = { Red },
                                 radius = canvasSizePx
                         ),
                         AnimatedSuccessPoint(
                                 initialOffset =
                                         Offset(canvasSizePx.times(2.55f), canvasSizePx.times(3.3f)),
                                 targetOffset = Offset(canvasSizePx.times(2), canvasSizePx.times(2)),
-                                color = Pink,
+                                color = { Pink },
                                 radius = canvasSizePx
                         ),
                         AnimatedSuccessPoint(
@@ -290,7 +290,7 @@ internal constructor(
                                         Offset(canvasSizePx.times(3.5f), canvasSizePx.times(0.3f)),
                                 targetOffset =
                                         Offset(canvasSizePx.times(2.25f), canvasSizePx.times(0.8f)),
-                                color = Green,
+                                color = { Green },
                                 radius = canvasSizePx
                         ),
                         AnimatedSuccessPoint(
@@ -298,7 +298,7 @@ internal constructor(
                                         Offset(canvasSizePx.times(0.8f), -canvasSizePx.times(1.5f)),
                                 targetOffset =
                                         Offset(canvasSizePx.times(0.8f), canvasSizePx.times(0.05f)),
-                                color = Yellow,
+                                color = { Yellow },
                                 radius = canvasSizePx
                         ),
                         AnimatedSuccessPoint(
@@ -306,7 +306,7 @@ internal constructor(
                                         Offset(-canvasSizePx.times(1.5f), canvasSizePx.times(3f)),
                                 targetOffset =
                                         Offset(canvasSizePx.times(.75f), canvasSizePx.times(2.25f)),
-                                color = BlueLight,
+                                color = { BlueLight },
                                 radius = canvasSizePx
                         ),
                 )
@@ -935,7 +935,8 @@ data class AnimatedSuccessPoint(
         val targetOffset: Offset,
         val center: Animatable<Offset, AnimationVector2D> =
                 Animatable(Offset(-500f, 0f), Offset.VectorConverter),
-        val color: Color,
+        // a theme color, read where the point is drawn
+        val color: () -> Color,
         val radius: Float
 )
 

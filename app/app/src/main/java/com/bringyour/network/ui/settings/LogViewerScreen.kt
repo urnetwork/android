@@ -37,9 +37,10 @@ import androidx.lifecycle.viewModelScope
 import androidx.navigation.NavController
 import com.bringyour.network.R
 import com.bringyour.network.ui.components.tabletReadableColumn
-import com.bringyour.network.ui.theme.Black
 import com.bringyour.network.ui.theme.TextMuted
 import com.bringyour.network.ui.theme.TopBarTitleTextStyle
+import com.bringyour.network.ui.theme.PageBackground
+import com.bringyour.network.ui.theme.TextPrimary
 import com.bringyour.sdk.Sdk
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
@@ -137,11 +138,11 @@ private fun LogViewerScreen(
                     }
                 },
                 colors = TopAppBarDefaults.topAppBarColors(
-                    containerColor = Black
+                    containerColor = PageBackground
                 ),
             )
         },
-        containerColor = Black,
+        containerColor = PageBackground,
     ) { innerPadding ->
         if (logTails == null) {
             Box(
@@ -230,7 +231,7 @@ private fun LogTailLines(
                 logTail.lines,
                 key = { lineIndex, _ -> "line:$tailIndex:$lineIndex" }
             ) { _, line ->
-                Text(line, style = logLineStyle, color = Color.White)
+                Text(line, style = logLineStyle, color = TextPrimary)
             }
         }
     }

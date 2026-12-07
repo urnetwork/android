@@ -29,10 +29,10 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.bringyour.network.R
-import com.bringyour.network.ui.theme.MainTextBase
 import com.bringyour.network.ui.theme.TextFaint
 import com.bringyour.network.ui.theme.TextMuted
 import com.bringyour.network.ui.theme.ppNeueBitBold
+import com.bringyour.network.ui.theme.TextPrimary
 
 /**
  * The address families of the window's providers, as one row of three
@@ -225,7 +225,7 @@ fun IpFamilyColumn.tagResId(): Int = when (this) {
 }
 
 private fun IpFamilyTier.color(): Color = when (this) {
-    IpFamilyTier.BEST -> MainTextBase
+    IpFamilyTier.BEST -> TextPrimary
     IpFamilyTier.ACTIVE -> TextMuted
     IpFamilyTier.UNAVAILABLE -> TextFaint
 }

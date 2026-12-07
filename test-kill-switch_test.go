@@ -448,13 +448,14 @@ func TestKillSwitchNoticeStacksUnderTheSlowInternetPill(t *testing.T) {
 	)
 	visibility := strings.Index(pillFun, "AnimatedVisibility(")
 	gap := strings.Index(pillFun, ".padding(bottom = stackGap)")
-	box := strings.Index(pillFun, ".background(Color.Black)")
+	box := strings.Index(pillFun, ".background(NoticeBackground)")
 	if visibility < 0 || gap < visibility || box < gap {
 		t.Errorf("the pill's gap is not inside its AnimatedVisibility before its box: %d, %d, %d", visibility, gap, box)
 	}
 }
 
-// The notice is the pill's box: black, a 1 dp outline of the pill's 35% amber
+// The notice is the pill's box: the notice background (black in the dark
+// theme, a raised surface in the light one), a 1 dp outline of the pill's 35% amber
 // with no shape (square corners, as the pill's), at least 30 dp tall, the
 // label in the pill's label style in amber on one line. No icon, no second
 // line, and nothing opens from it.
@@ -467,7 +468,7 @@ func TestKillSwitchNoticeIsTheSquarePillBox(t *testing.T) {
 		"enter = fadeIn(tween(durationMillis = TUNNEL_FADE_IN_MILLIS)),",
 		"exit = fadeOut(tween(durationMillis = TUNNEL_FADE_OUT_MILLIS)),",
 		".clearAndSetSemantics { contentDescription = label }",
-		".background(Color.Black)",
+		".background(NoticeBackground)",
 		".border(1.dp, SlowInternetPillOutline)",
 		".heightIn(min = 30.dp)",
 		".padding(horizontal = 10.dp, vertical = 4.dp),",
@@ -486,7 +487,7 @@ func TestKillSwitchNoticeIsTheSquarePillBox(t *testing.T) {
 	// the shared box is the pill's own, square there too
 	pill := killSwitchKotlin(t, "ui/connect/SlowInternetIndicator.kt")
 	killSwitchContainsAll(t, "SlowInternetIndicator", pill,
-		"internal val SlowInternetPillOutline = Amber.copy(alpha = 0.35f)",
+		"internal val SlowInternetPillOutline: Color get() = Amber.copy(alpha = 0.35f)",
 		"internal val SlowInternetLabelStyle = TextStyle(fontSize = 14.sp, fontWeight = FontWeight.SemiBold)",
 		".border(1.dp, SlowInternetPillOutline)",
 	)

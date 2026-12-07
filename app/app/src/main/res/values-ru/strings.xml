@@ -64,6 +64,11 @@
     <string name="app_split_precedence_note">Включённые приложения имеют приоритет: если включено хотя бы одно приложение, VPN используют только включённые, а исключения не действуют.</string>
     <string name="app_split_rules">Правила разделения приложений</string>
     <string name="app_split_starter">0 приложений в разделении</string>
+    <string name="appearance">Оформление</string>
+    <string name="appearance_auto">Авто</string>
+    <string name="appearance_auto_note">«Авто» повторяет светлое или тёмное оформление вашего устройства.</string>
+    <string name="appearance_dark">Тёмное</string>
+    <string name="appearance_light">Светлое</string>
     <string name="apple">Apple</string>
     <string name="apple_sign_in_method_added">Способ входа через Apple добавлен</string>
     <string name="apps">Приложения</string>

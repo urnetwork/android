@@ -64,6 +64,11 @@
     <string name="app_split_precedence_note">Les applications incluses ont la priorité : dès qu\'une application est incluse, seules les applications incluses utilisent le VPN et les exclusions n\'ont aucun effet.</string>
     <string name="app_split_rules">Règles par application</string>
     <string name="app_split_starter">0 application séparée</string>
+    <string name="appearance">Apparence</string>
+    <string name="appearance_auto">Automatique</string>
+    <string name="appearance_auto_note">Automatique suit le réglage clair ou sombre de votre appareil.</string>
+    <string name="appearance_dark">Sombre</string>
+    <string name="appearance_light">Clair</string>
     <string name="apple">Apple</string>
     <string name="apple_sign_in_method_added">Méthode de connexion Apple ajoutée</string>
     <string name="apps">Applications</string>

@@ -64,6 +64,11 @@
     <string name="app_split_precedence_note">Eingeschlossene Apps haben Vorrang: Sobald eine App eingeschlossen ist, nutzen nur eingeschlossene Apps das VPN und Ausschlüsse haben keine Wirkung.</string>
     <string name="app_split_rules">App-Split-Regeln</string>
     <string name="app_split_starter">0 Apps im App-Split</string>
+    <string name="appearance">Erscheinungsbild</string>
+    <string name="appearance_auto">Automatisch</string>
+    <string name="appearance_auto_note">Automatisch folgt der hellen oder dunklen Einstellung deines Geräts.</string>
+    <string name="appearance_dark">Dunkel</string>
+    <string name="appearance_light">Hell</string>
     <string name="apple">Apple</string>
     <string name="apple_sign_in_method_added">Apple-Anmeldemethode hinzugefügt</string>
     <string name="apps">Apps</string>

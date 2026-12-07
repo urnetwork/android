@@ -65,6 +65,11 @@
     <string name="app_split_precedence_note">Included apps take precedence: when any app is included, only included apps use the VPN and exclusions have no effect.</string>
     <string name="app_split_rules">App split rules</string>
     <string name="app_split_starter">0 split apps</string>
+    <string name="appearance">Appearance</string>
+    <string name="appearance_auto">Auto</string>
+    <string name="appearance_auto_note">Auto follows your device\'s light or dark setting.</string>
+    <string name="appearance_dark">Dark</string>
+    <string name="appearance_light">Light</string>
     <string name="apple">Apple</string>
     <string name="apple_sign_in_method_added">Apple sign-in method added</string>
     <string name="apps">Apps</string>

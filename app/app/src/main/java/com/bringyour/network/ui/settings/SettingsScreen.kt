@@ -101,7 +101,6 @@ import com.bringyour.network.ui.components.URTextInputLabel
 import com.bringyour.network.ui.components.URTextInput
 import com.bringyour.network.ui.components.URDialog
 import com.bringyour.network.ui.components.URInlineErrorText
-import com.bringyour.network.ui.theme.Black
 import com.bringyour.network.ui.theme.BlueLight
 import com.bringyour.network.ui.theme.TextDanger
 import com.bringyour.network.ui.theme.TextMuted
@@ -126,6 +125,9 @@ import com.bringyour.network.ui.shared.viewmodels.PlanViewModel
 import com.bringyour.network.ui.shared.viewmodels.SubscriptionBalanceViewModel
 import com.bringyour.network.ui.theme.BlueMedium
 import com.bringyour.network.ui.theme.Green
+import com.bringyour.network.ui.theme.PageBackground
+import com.bringyour.network.ui.theme.MediumOverlay
+import com.bringyour.network.ui.theme.TextPrimary
 import com.bringyour.network.ui.upgrade.SubscriptionManageLine
 import com.bringyour.network.ui.wallet.BittensorKeyScreenRequests
 import com.bringyour.network.ui.wallet.BittensorKeySignOut
@@ -500,7 +502,7 @@ fun SettingsScreen(
                 Text(
                     stringResource(id = R.string.device_name_label),
                     style = MaterialTheme.typography.headlineSmall,
-                    color = Color.White
+                    color = TextPrimary
                 )
                 Spacer(modifier = Modifier.height(12.dp))
                 URTextInput(
@@ -585,7 +587,7 @@ fun SettingsScreen(
             Text(
                 stringResource(id = R.string.remove_this_sign_in_method),
                 style = MaterialTheme.typography.headlineSmall,
-                color = Color.White
+                color = TextPrimary
             )
             Spacer(modifier = Modifier.height(8.dp))
             Text(
@@ -594,7 +596,7 @@ fun SettingsScreen(
                     pendingRemoveMethod?.let { methodDisplayName(it) } ?: "",
                 ),
                 style = MaterialTheme.typography.bodyMedium,
-                color = Color.White
+                color = TextPrimary
             )
             if (removeAuthError != null) {
                 Spacer(modifier = Modifier.height(8.dp))
@@ -636,7 +638,7 @@ fun SettingsScreen(
                     id = if (isRegenerate) R.string.regenerate_seedphrase_title else R.string.generate_a_recovery_seedphrase
                 ),
                 style = MaterialTheme.typography.headlineSmall,
-                color = Color.White
+                color = TextPrimary
             )
             Spacer(modifier = Modifier.height(8.dp))
             Text(
@@ -648,7 +650,7 @@ fun SettingsScreen(
                     }
                 ),
                 style = MaterialTheme.typography.bodyMedium,
-                color = Color.White
+                color = TextPrimary
             )
             if (seedphraseActionError != null) {
                 Spacer(modifier = Modifier.height(8.dp))
@@ -807,7 +809,7 @@ private fun SettingsScreen(
                     }
                 },
                 colors = TopAppBarDefaults.topAppBarColors(
-                    containerColor = Black
+                    containerColor = PageBackground
                 ),
                 actions = {},
             )
@@ -839,7 +841,7 @@ private fun SettingsScreen(
                 modifier = Modifier
                     .fillMaxWidth()
                     .background(
-                        Color(0x1AFFFFFF),
+                        MediumOverlay,
                         shape = RoundedCornerShape(12.dp)
                     )
                     .clickable {
@@ -880,7 +882,7 @@ private fun SettingsScreen(
                 Text(
                     stringResource(id = R.string.auth_code),
                     style = MaterialTheme.typography.bodyMedium,
-                    color = Color.White
+                    color = TextPrimary
                 )
 
                 TextButton(onClick = {
@@ -944,7 +946,7 @@ private fun SettingsScreen(
                 Text(
                     stringResource(id = if (hasSeedphrase) R.string.regenerate_seedphrase else R.string.generate_seedphrase),
                     style = MaterialTheme.typography.bodyMedium,
-                    color = Color.White
+                    color = TextPrimary
                 )
 
                 Row(verticalAlignment = Alignment.CenterVertically) {
@@ -988,7 +990,7 @@ private fun SettingsScreen(
                     Text(
                         methodDisplayName(method),
                         style = MaterialTheme.typography.bodyMedium,
-                        color = Color.White
+                        color = TextPrimary
                     )
 
                     Row(verticalAlignment = Alignment.CenterVertically) {
@@ -1046,7 +1048,7 @@ private fun SettingsScreen(
                 Text(
                     stringResource(id = R.string.ignore_battery_optimizations),
                     style = MaterialTheme.typography.bodyMedium,
-                    color = Color.White
+                    color = TextPrimary
                 )
 
                 BatteryOptimizationToggle()
@@ -1072,6 +1074,11 @@ private fun SettingsScreen(
              */
             AppLanguageSettingsRow()
 
+            /**
+             * Appearance: dark, light, or the device's (Auto)
+             */
+            AppearanceSettingsRow()
+
             Spacer(modifier = Modifier.height(32.dp))
 
             /**
@@ -1090,7 +1097,7 @@ private fun SettingsScreen(
                 Text(
                     stringResource(id = R.string.device_name_label),
                     style = MaterialTheme.typography.bodyMedium,
-                    color = Color.White
+                    color = TextPrimary
                 )
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Text(
@@ -1119,7 +1126,7 @@ private fun SettingsScreen(
                 Text(
                     stringResource(id = R.string.device_spec_label),
                     style = MaterialTheme.typography.bodyMedium,
-                    color = Color.White
+                    color = TextPrimary
                 )
                 Spacer(modifier = Modifier.width(16.dp))
                 // the spec string can be very long; keep it to one ellipsized line
@@ -1225,7 +1232,7 @@ private fun SettingsScreen(
                     Text(
                         stringResource(id = R.string.kill_switch),
                         style = MaterialTheme.typography.bodyMedium,
-                        color = Color.White
+                        color = TextPrimary
                     )
 
                     InfoIconWithOverlay(
@@ -1238,7 +1245,7 @@ private fun SettingsScreen(
                                 stringResource(id = R.string.kill_switch_exception),
                                 style = MaterialTheme.typography.bodyMedium,
                                 fontWeight = FontWeight.SemiBold,
-                                color = Color.White
+                                color = TextPrimary
                             )
                             Spacer(modifier = Modifier.height(8.dp))
                             // the tunnel captures every public destination of both
@@ -1290,7 +1297,7 @@ private fun SettingsScreen(
                         Text(
                             stringResource(id = R.string.mock_location_settings_row),
                             style = MaterialTheme.typography.bodyMedium,
-                            color = Color.White
+                            color = TextPrimary
                         )
 
                         Spacer(modifier = Modifier.width(4.dp))
@@ -1480,7 +1487,7 @@ private fun SettingsScreen(
                         Text(
                             stringResource(id = R.string.use_wireguard_socks_https_proxy),
                             style = MaterialTheme.typography.bodyMedium,
-                            color = Color.White,
+                            color = TextPrimary,
                             modifier = Modifier.testTag("acceptance.cloud_proxy_entry")
                         )
 
@@ -1513,7 +1520,7 @@ private fun SettingsScreen(
                 Text(
                     stringResource(id = R.string.receive_notifications),
                     style = MaterialTheme.typography.bodyMedium,
-                    color = Color.White
+                    color = TextPrimary
                 )
 
                 URSwitch(
@@ -1546,7 +1553,7 @@ private fun SettingsScreen(
                     Text(
                         stringResource(id = R.string.settings_trial_reminder),
                         style = MaterialTheme.typography.bodyMedium,
-                        color = Color.White
+                        color = TextPrimary
                     )
                     Text(
                         stringResource(id = R.string.settings_trial_reminder_description),
@@ -1582,7 +1589,7 @@ private fun SettingsScreen(
                 Text(
                     stringResource(id = R.string.reengage_reminders_setting_title),
                     style = MaterialTheme.typography.bodyMedium,
-                    color = Color.White,
+                    color = TextPrimary,
                     modifier = Modifier
                         .weight(1f)
                         .padding(end = 8.dp)
@@ -1642,7 +1649,7 @@ private fun SettingsScreen(
                                 }
                             ),
                             style = MaterialTheme.typography.bodyMedium,
-                            color = Color.White
+                            color = TextPrimary
                         )
                         Spacer(modifier = Modifier.width(3.dp))
                         Text(
@@ -1703,7 +1710,7 @@ private fun SettingsScreen(
                             }
                         },
                         style = MaterialTheme.typography.bodyMedium,
-                        color = Color.White
+                        color = TextPrimary
                     )
 
                 }
@@ -1745,7 +1752,7 @@ private fun SettingsScreen(
                     ShownPlanName(
                         shownPlan = shownPlan,
                         retryPlan = retryPlan,
-                        style = MaterialTheme.typography.bodyMedium.copy(color = Color.White),
+                        style = MaterialTheme.typography.bodyMedium.copy(color = TextPrimary),
                     )
 
 
@@ -1923,7 +1930,7 @@ private fun SettingsScreen(
                     Text(
                         displayVersion(version),
                         style = MaterialTheme.typography.bodyMedium,
-                        color = Color.White
+                        color = TextPrimary
                     )
                 }
                 if (onOpenReleaseNotes != null) {
@@ -1992,7 +1999,7 @@ private fun SettingsScreen(
                 Text(
                     stringResource(id = R.string.claim_multiplier),
                     style = MaterialTheme.typography.bodyMedium,
-                    color = Color.White
+                    color = TextPrimary
                 )
 
                 if (isSeekerHolder) {
@@ -2039,7 +2046,7 @@ private fun SettingsScreen(
                 Text(
                     stringResource(id = R.string.learn_more_about_multiplier),
                     style = MaterialTheme.typography.bodyMedium,
-                    color = Color.White
+                    color = TextPrimary
                 )
 
                 IconButton(

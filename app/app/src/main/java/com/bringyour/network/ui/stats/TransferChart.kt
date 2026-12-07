@@ -47,9 +47,9 @@ import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.repeatOnLifecycle
 import com.bringyour.network.ui.theme.Green
 import com.bringyour.network.ui.theme.MainBorderBase
-import com.bringyour.network.ui.theme.MainTextBase
 import com.bringyour.network.ui.theme.Pink
 import com.bringyour.network.ui.theme.TextMuted
+import com.bringyour.network.ui.theme.TextPrimary
 import com.bringyour.network.utils.formatByteRate
 import com.bringyour.network.utils.formatPacketRate
 import kotlinx.coroutines.delay
@@ -103,9 +103,10 @@ fun TransferChart(
 
     // paint for the sliding peak byte-rate labels, in the muted text color
     val density = LocalDensity.current
-    val peakLabelPaint = remember(density) {
+    val peakLabelColor = TextMuted
+    val peakLabelPaint = remember(density, peakLabelColor) {
         android.graphics.Paint().apply {
-            color = TextMuted.toArgb()
+            color = peakLabelColor.toArgb()
             textSize = with(density) { 9.sp.toPx() }
             textAlign = android.graphics.Paint.Align.CENTER
             isAntiAlias = true
@@ -315,7 +316,7 @@ private fun DirectionLabel(
         // activity, like a link light
         DirectionTriangle(
             pointsUp = pointsUp,
-            color = if (0 < byteValue || 0 < packetValue) MainTextBase else TextMuted
+            color = if (0 < byteValue || 0 < packetValue) TextPrimary else TextMuted
         )
     }
 }

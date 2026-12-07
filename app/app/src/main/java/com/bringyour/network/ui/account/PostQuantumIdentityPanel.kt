@@ -39,9 +39,10 @@ import com.bringyour.network.R
 import com.bringyour.network.ui.components.Identicon
 import com.bringyour.network.ui.shared.viewmodels.PostQuantumIdentityViewModel
 import com.bringyour.network.ui.shared.viewmodels.formatIdentityKeyHashForDisplay
-import com.bringyour.network.ui.theme.OffBlack
 import com.bringyour.network.ui.theme.TextFaint
 import com.bringyour.network.ui.theme.TextMuted
+import com.bringyour.network.ui.theme.MainTintedBackgroundBase
+import com.bringyour.network.ui.theme.TextPrimary
 
 // at most this many provider identicons in the deck; the peer count
 // label carries the total
@@ -82,7 +83,7 @@ fun PostQuantumIdentityPanel(
         modifier = Modifier
             .padding(horizontal = 16.dp)
             .background(
-                OffBlack,
+                MainTintedBackgroundBase,
                 RoundedCornerShape(12.dp)
             )
             .fillMaxWidth()
@@ -126,7 +127,7 @@ fun PostQuantumIdentityPanel(
                         fontWeight = FontWeight.Medium,
                         fontFamily = FontFamily.Monospace
                     ),
-                    color = Color.White,
+                    color = TextPrimary,
                     modifier = Modifier.clickable {
                         clipboardManager.setText(AnnotatedString(ownIdentity.publicKeyHash))
                         Toast.makeText(context, R.string.identity_key_hash_copied, Toast.LENGTH_SHORT).show()
@@ -178,7 +179,7 @@ fun PostQuantumIdentityPanel(
                                 size = deckIdenticonSize,
                                 modifier = Modifier.border(
                                     2.dp,
-                                    OffBlack,
+                                    MainTintedBackgroundBase,
                                     RoundedCornerShape(deckIdenticonSize / 6)
                                 )
                             )

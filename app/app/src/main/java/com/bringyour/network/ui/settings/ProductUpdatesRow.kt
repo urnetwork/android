@@ -47,10 +47,11 @@ import com.bringyour.network.R
 import com.bringyour.network.ui.components.URInlineErrorText
 import com.bringyour.network.ui.components.URSwitch
 import com.bringyour.network.ui.components.URTextInput
-import com.bringyour.network.ui.theme.Black
 import com.bringyour.network.ui.theme.BlueMedium
 import com.bringyour.network.ui.theme.TextMuted
 import com.bringyour.network.ui.theme.URNetworkTheme
+import com.bringyour.network.ui.theme.PageBackground
+import com.bringyour.network.ui.theme.TextPrimary
 import com.bringyour.sdk.ProductUpdatesView
 import com.bringyour.sdk.Sdk
 
@@ -191,7 +192,7 @@ internal fun ProductUpdatesRow(
             Text(
                 stringResource(id = R.string.send_product_updates),
                 style = MaterialTheme.typography.bodyMedium,
-                color = Color.White,
+                color = TextPrimary,
                 // wraps beside the switch in any language, never cut short
                 modifier = Modifier
                     .weight(1f)
@@ -249,7 +250,7 @@ internal fun ProductUpdatesRow(
                 Text(
                     stringResource(id = R.string.product_updates_email_pending, bidi.unicodeWrap(state.email)),
                     style = MaterialTheme.typography.bodySmall,
-                    color = Color.White,
+                    color = TextPrimary,
                     modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite }
                 )
                 TextButton(
@@ -266,7 +267,7 @@ internal fun ProductUpdatesRow(
                 Text(
                     stringResource(id = R.string.product_updates_email_confirmed, bidi.unicodeWrap(state.email)),
                     style = MaterialTheme.typography.bodySmall,
-                    color = Color.White,
+                    color = TextPrimary,
                     modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite }
                 )
             }
@@ -286,7 +287,7 @@ internal fun ProductUpdatesRow(
 @Composable
 private fun ProductUpdatesRowEmailOffPreview() {
     URNetworkTheme {
-        Column(modifier = Modifier.background(Black).padding(16.dp)) {
+        Column(modifier = Modifier.background(PageBackground).padding(16.dp)) {
             ProductUpdatesRow(
                 state = ProductUpdatesRowState(showsEmail = true),
                 errorCode = Sdk.ProductUpdatesEmailErrorInvalid,
@@ -302,7 +303,7 @@ private fun ProductUpdatesRowEmailOffPreview() {
 @Composable
 private fun ProductUpdatesRowEmailPendingPreview() {
     URNetworkTheme {
-        Column(modifier = Modifier.background(Black).padding(16.dp)) {
+        Column(modifier = Modifier.background(PageBackground).padding(16.dp)) {
             ProductUpdatesRow(
                 state = ProductUpdatesRowState(
                     checked = true,
@@ -323,7 +324,7 @@ private fun ProductUpdatesRowEmailPendingPreview() {
 @Composable
 private fun ProductUpdatesRowEmailConfirmedPreview() {
     URNetworkTheme {
-        Column(modifier = Modifier.background(Black).padding(16.dp)) {
+        Column(modifier = Modifier.background(PageBackground).padding(16.dp)) {
             ProductUpdatesRow(
                 state = ProductUpdatesRowState(
                     checked = true,
@@ -344,7 +345,7 @@ private fun ProductUpdatesRowEmailConfirmedPreview() {
 @Composable
 private fun ProductUpdatesRowPlainPreview() {
     URNetworkTheme {
-        Column(modifier = Modifier.background(Black).padding(16.dp)) {
+        Column(modifier = Modifier.background(PageBackground).padding(16.dp)) {
             ProductUpdatesRow(
                 state = ProductUpdatesRowState(checked = true),
                 errorCode = "",

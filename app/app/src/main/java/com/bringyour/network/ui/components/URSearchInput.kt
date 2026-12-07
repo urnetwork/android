@@ -51,11 +51,12 @@ import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.bringyour.network.R
-import com.bringyour.network.ui.theme.Blue500
 import com.bringyour.network.ui.theme.MainTintedBackgroundBase
 import com.bringyour.network.ui.theme.TextFaint
 import com.bringyour.network.ui.theme.TextMuted
 import com.bringyour.network.ui.theme.URNetworkTheme
+import com.bringyour.network.ui.theme.CursorColor
+import com.bringyour.network.ui.theme.FieldText
 
 @Composable
 fun URSearchInput(
@@ -110,7 +111,7 @@ fun URSearchInput(
             BasicTextField(
                 value = value,
                 onValueChange = onValueChange,
-                cursorBrush = SolidColor(Blue500),
+                cursorBrush = SolidColor(CursorColor),
                 modifier = Modifier
                     .weight(1f)
                     .then(if (focusRequester != null) Modifier.focusRequester(focusRequester) else Modifier)
@@ -132,7 +133,7 @@ fun URSearchInput(
                             event.key == Key.DirectionDown &&
                             focusManager.moveFocus(FocusDirection.Down)
                     },
-                textStyle = TextStyle(color = Color.LightGray),
+                textStyle = TextStyle(color = FieldText),
                 decorationBox = { innerTextField ->
                     if (value.text.isEmpty()) {
                         Text(

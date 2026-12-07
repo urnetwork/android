@@ -64,6 +64,11 @@
     <string name="app_split_precedence_note">포함이 우선합니다. 앱을 하나라도 포함하면 포함된 앱만 VPN을 사용하고 제외는 적용되지 않습니다.</string>
     <string name="app_split_rules">앱 분할 규칙</string>
     <string name="app_split_starter">분할 앱 0개</string>
+    <string name="appearance">모양</string>
+    <string name="appearance_auto">자동</string>
+    <string name="appearance_auto_note">자동은 기기의 라이트 또는 다크 설정을 따릅니다.</string>
+    <string name="appearance_dark">다크</string>
+    <string name="appearance_light">라이트</string>
     <string name="apple">Apple</string>
     <string name="apple_sign_in_method_added">Apple 로그인 방법이 추가되었습니다</string>
     <string name="apps">앱</string>

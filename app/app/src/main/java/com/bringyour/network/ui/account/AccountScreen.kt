@@ -74,13 +74,13 @@ import com.bringyour.network.ui.shared.viewmodels.Plan
 import com.bringyour.network.ui.shared.viewmodels.PlanViewModel
 import com.bringyour.network.ui.shared.viewmodels.PostQuantumIdentityViewModel
 import com.bringyour.network.ui.shared.viewmodels.SubscriptionBalanceViewModel
-import com.bringyour.network.ui.theme.Black
 import com.bringyour.network.ui.theme.BlueMedium
-import com.bringyour.network.ui.theme.OffBlack
 import com.bringyour.network.ui.theme.TextFaint
 import com.bringyour.network.ui.theme.TextMuted
 import com.bringyour.network.ui.wallet.EarningsFormat
 import com.bringyour.network.ui.theme.URNetworkTheme
+import com.bringyour.network.ui.theme.PageBackground
+import com.bringyour.network.ui.theme.MainTintedBackgroundBase
 import com.bringyour.network.ui.upgrade.AccountPaymentNotices
 import com.bringyour.network.ui.upgrade.GiftPlanNotice
 import com.bringyour.network.ui.upgrade.PaymentPastDueNotice
@@ -173,7 +173,7 @@ fun AccountScreen(
                         .tabletReadableColumn()
                         .fillMaxSize()
                         .verticalScroll(scrollState)
-                        .background(Black)
+                        .background(PageBackground)
                         // .padding(16.dp),
                 ) {
 
@@ -301,7 +301,7 @@ fun AccountScreenContent(
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .background(Black)
+            .background(PageBackground)
             .padding(vertical = 16.dp),
         verticalArrangement = Arrangement.Top
     ) {
@@ -330,7 +330,7 @@ fun AccountScreenContent(
             modifier = Modifier
                 .padding(horizontal = 16.dp)
                 .background(
-                    OffBlack,
+                    MainTintedBackgroundBase,
                     RoundedCornerShape(12.dp)
                 )
                 .fillMaxWidth()

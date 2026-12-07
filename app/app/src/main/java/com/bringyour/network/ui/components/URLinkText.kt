@@ -35,12 +35,13 @@ fun URLinkText(
     url: String,
     fontSize: TextUnit = 16.sp
 ) {
-    val annotatedString = remember(text, url, fontSize) {
+    val linkColor = BlueMedium
+    val annotatedString = remember(text, url, fontSize, linkColor) {
         buildAnnotatedString {
             withLink(LinkAnnotation.Url(url)) {
                 withStyle(
                     style = SpanStyle(
-                        color = BlueMedium,
+                        color = linkColor,
                         fontSize = fontSize
                     ),
                 ) {
@@ -71,7 +72,7 @@ fun URLearnMoreText(
 ) {
     val iconId = "external-link"
     val linkStyle = SpanStyle(color = Pink, textDecoration = TextDecoration.None)
-    val annotatedString = remember(text, linkText, url) {
+    val annotatedString = remember(text, linkText, url, linkStyle) {
         buildAnnotatedString {
             append(text)
             append("\u00A0")

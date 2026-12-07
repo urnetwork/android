@@ -58,7 +58,6 @@ import com.bringyour.network.ui.components.SwipeToRevealRow
 import com.bringyour.network.ui.components.URDialog
 import com.bringyour.network.ui.components.URButton
 import com.bringyour.network.ui.components.URSearchInput
-import com.bringyour.network.ui.theme.Black
 import com.bringyour.network.ui.theme.BlueMedium
 import com.bringyour.network.ui.theme.Green
 import com.bringyour.network.ui.theme.Red
@@ -66,6 +65,8 @@ import com.bringyour.network.ui.theme.TextFaint
 import com.bringyour.network.ui.theme.MainTintedBackgroundBase
 import com.bringyour.network.ui.theme.TextMuted
 import com.bringyour.network.ui.theme.TopBarTitleTextStyle
+import com.bringyour.network.ui.theme.PageBackground
+import com.bringyour.network.ui.theme.TextPrimary
 
 private data class AppRuleEditorTarget(
     val packageName: String,
@@ -146,11 +147,11 @@ fun AppSplitRulesScreen(
                     }
                 },
                 colors = TopAppBarDefaults.topAppBarColors(
-                    containerColor = Black
+                    containerColor = PageBackground
                 ),
             )
         },
-        containerColor = Black
+        containerColor = PageBackground
     ) { innerPadding ->
 
         Box(
@@ -430,7 +431,7 @@ private fun AppSplitSummary(
             Text(
                 statusText,
                 style = MaterialTheme.typography.bodyLarge,
-                color = Color.White
+                color = TextPrimary
             )
         }
 
@@ -478,7 +479,7 @@ private fun AppRow(
             Text(
                 label,
                 style = MaterialTheme.typography.bodyLarge,
-                color = Color.White
+                color = TextPrimary
             )
             Text(
                 packageName,
@@ -520,7 +521,7 @@ private fun AppRuleDialog(
             Text(
                 target.label,
                 style = MaterialTheme.typography.headlineSmall,
-                color = Color.White
+                color = TextPrimary
             )
 
             Spacer(modifier = Modifier.padding(4.dp))
@@ -547,7 +548,7 @@ private fun AppRuleDialog(
                     Text(
                         stringResource(id = R.string.exclude_app),
                         style = MaterialTheme.typography.bodyLarge,
-                        color = Color.White
+                        color = TextPrimary
                     )
                     Text(
                         stringResource(id = R.string.exclude_app_description),
@@ -575,7 +576,7 @@ private fun AppRuleDialog(
                     Text(
                         stringResource(id = R.string.pin_app),
                         style = MaterialTheme.typography.bodyLarge,
-                        color = Color.White
+                        color = TextPrimary
                     )
                     Text(
                         stringResource(id = R.string.pin_app_description),
@@ -601,7 +602,7 @@ private fun AppRuleDialog(
                     Text(
                         stringResource(id = R.string.include_app),
                         style = MaterialTheme.typography.bodyLarge,
-                        color = Color.White
+                        color = TextPrimary
                     )
                     Text(
                         stringResource(id = R.string.include_app_description),

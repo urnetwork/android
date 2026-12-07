@@ -30,11 +30,13 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.bringyour.network.R
 import com.bringyour.network.ui.components.referral.rememberReducedMotion
-import com.bringyour.network.ui.theme.Black
 import com.bringyour.network.ui.theme.Pink
 import com.bringyour.network.ui.theme.ProGold
 import com.bringyour.network.ui.theme.ProGoldLight
 import com.bringyour.network.ui.theme.TopBarTitleTextStyle
+import com.bringyour.network.ui.theme.PageBackground
+import com.bringyour.network.ui.theme.InkOnBright
+import com.bringyour.network.ui.theme.WhiteFill
 
 /**
  * The Pro-gold dress of the recommended sign-up box, shared by every flavor's
@@ -121,14 +123,14 @@ fun BestValuePill(
             )
             .border(
                 width = 1.dp,
-                color = Color.White.copy(alpha = 0.45f),
+                color = WhiteFill.copy(alpha = 0.45f),
                 shape = shape
             )
             .padding(horizontal = 16.dp, vertical = 8.dp)
     ) {
         Text(
             stringResource(id = R.string.best_value),
-            color = Black,
+            color = InkOnBright,
             style = TopBarTitleTextStyle
         )
     }
@@ -168,7 +170,7 @@ private fun DrawScope.drawGoldDress(
     }
 
     // opaque ground, then the gold wash with a brighter top-left
-    drawRoundRect(color = Black, cornerRadius = corner)
+    drawRoundRect(color = PageBackground, cornerRadius = corner)
     drawRoundRect(color = ProGold.copy(alpha = 0.08f), cornerRadius = corner)
     drawRoundRect(
         brush = Brush.radialGradient(
@@ -197,7 +199,7 @@ private fun DrawScope.drawGoldDress(
         for ((delta, color) in listOf(
             -width to base,
             -width / 2f to ProGoldLight,
-            0f to Color.White,
+            0f to WhiteFill,
             width / 2f to ProGoldLight,
             width to base
         )) {

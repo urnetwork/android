@@ -15,12 +15,12 @@ import androidx.lifecycle.viewModelScope
 import com.bringyour.network.DeviceManager
 import com.bringyour.network.ForegroundDeviceControllerOwner
 import com.bringyour.network.R
-import com.bringyour.network.ui.theme.Blue600
 import com.bringyour.network.ui.theme.BlueLight
 import com.bringyour.network.ui.theme.Green
 import com.bringyour.network.ui.theme.Pink
 import com.bringyour.network.ui.theme.TextFaint
-import com.bringyour.network.ui.theme.Yellow400
+import com.bringyour.network.ui.theme.YellowStrong
+import com.bringyour.network.ui.theme.BlueDeep
 import com.bringyour.network.utils.sdkStringListToList
 import com.bringyour.sdk.DeviceLocal
 import com.bringyour.sdk.Sdk
@@ -60,25 +60,35 @@ enum class TransportTypeUi(
      * a one line description for the settings editor
      */
     val detailRes: Int?,
-    /**
-     * the brand color of the carrier, used for the transport bar segments and
-     * the legend dots. The queued bucket is neutral. Coral is deliberately not
-     * used so the bar cannot be confused with the blocked chart next to it.
-     */
-    val color: Color,
 ) {
-    H3(Sdk.TransportTypeH3, "H3", null, R.string.transport_h3_description, Green),
-    H1(Sdk.TransportTypeH1, "H1", null, R.string.transport_h1_description, BlueLight),
+    H3(Sdk.TransportTypeH3, "H3", null, R.string.transport_h3_description),
+    H1(Sdk.TransportTypeH1, "H1", null, R.string.transport_h1_description),
     /** tunneled over dns -- the "whodis" transport */
-    DNS(Sdk.TransportTypeDns, "whodis", null, R.string.transport_dns_description, Pink),
+    DNS(Sdk.TransportTypeDns, "whodis", null, R.string.transport_dns_description),
     /** tunneled over dns with a constant-rate reply pump -- "whodis pump" */
-    DNS_PUMP(Sdk.TransportTypeDnsPump, "whodis pump", null, R.string.transport_dnspump_description, Yellow400),
-    P2P(Sdk.TransportTypeP2p, "P2P", null, null, Blue600),
+    DNS_PUMP(Sdk.TransportTypeDnsPump, "whodis pump", null, R.string.transport_dnspump_description),
+    P2P(Sdk.TransportTypeP2p, "P2P", null, null),
     /**
      * admitted but not yet attributed to a physical carrier (queued); a dark
      * neutral -- muted gray read too close to the pale H1 blue in the bar
      */
-    UNKNOWN(Sdk.TransportTypeUnknown, null, R.string.transport_queued, null, TextFaint);
+    UNKNOWN(Sdk.TransportTypeUnknown, null, R.string.transport_queued, null);
+
+    /**
+     * the brand color of the carrier, used for the transport bar segments and
+     * the legend dots. The queued bucket is neutral. Coral is deliberately not
+     * used so the bar cannot be confused with the blocked chart next to it.
+     * Read where it is drawn, so it follows the theme.
+     */
+    val color: Color
+        get() = when (this) {
+            H3 -> Green
+            H1 -> BlueLight
+            DNS -> Pink
+            DNS_PUMP -> YellowStrong
+            P2P -> BlueDeep
+            UNKNOWN -> TextFaint
+        }
 
     /**
      * The display name. The dns carriers carry their product names, which are

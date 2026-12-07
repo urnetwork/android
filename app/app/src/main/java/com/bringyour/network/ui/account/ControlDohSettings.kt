@@ -46,10 +46,10 @@ import com.bringyour.network.ui.components.URButton
 import com.bringyour.network.ui.components.URInlineErrorText
 import com.bringyour.network.ui.components.URTextInput
 import com.bringyour.network.ui.components.tabletReadableColumn
-import com.bringyour.network.ui.theme.Black
 import com.bringyour.network.ui.theme.TextFaint
 import com.bringyour.network.ui.theme.TextMuted
 import com.bringyour.network.ui.theme.TopBarTitleTextStyle
+import com.bringyour.network.ui.theme.PageBackground
 
 /**
  * The bootstrap DNS-over-HTTPS servers block (ControlDohSettingsViewModel):
@@ -221,11 +221,11 @@ fun ControlDohSettingsDialog(
                         }
                     },
                     colors = TopAppBarDefaults.topAppBarColors(
-                        containerColor = Black
+                        containerColor = PageBackground
                     ),
                 )
             },
-            containerColor = Black
+            containerColor = PageBackground
         ) { innerPadding ->
             Column(
                 modifier = Modifier

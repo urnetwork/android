@@ -12,8 +12,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.bringyour.network.R
-import com.bringyour.network.ui.theme.ProGoldLight
 import com.bringyour.network.ui.theme.TextMuted
+import com.bringyour.network.ui.theme.ProGoldText
 import com.bringyour.network.ui.upgrade.OfferPresentation
 import com.bringyour.network.ui.upgrade.WinbackPresentation
 import com.bringyour.network.ui.upgrade.formatOfferDeadline
@@ -39,7 +39,7 @@ fun AccountOfferLine(
             stringResource(id = R.string.offer_percent_off_first_year, offer.percentOff) + " · " +
                 offer.firstYearPrice,
             style = MaterialTheme.typography.bodyMedium,
-            color = ProGoldLight
+            color = ProGoldText
         )
         if (0L < offer.expiresAtMillis) {
             Text(
@@ -71,7 +71,7 @@ fun AccountWinbackLine(
         Text(
             stringResource(id = R.string.offer_percent_off_first_month, winback.percentOff),
             style = MaterialTheme.typography.bodyMedium,
-            color = ProGoldLight
+            color = ProGoldText
         )
         if (0L < winback.expiresAtMillis) {
             Text(

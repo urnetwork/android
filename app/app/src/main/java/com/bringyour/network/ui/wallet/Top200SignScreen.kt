@@ -57,12 +57,13 @@ import com.bringyour.network.R
 import com.bringyour.network.ui.components.ButtonStyle
 import com.bringyour.network.ui.components.URButton
 import com.bringyour.network.ui.components.tabletReadableColumn
-import com.bringyour.network.ui.theme.Black
 import com.bringyour.network.ui.theme.MainTintedBackgroundBase
 import com.bringyour.network.ui.theme.Red
 import com.bringyour.network.ui.theme.TextMuted
 import com.bringyour.network.ui.theme.TopBarTitleTextStyle
 import com.bringyour.network.ui.theme.URNetworkTheme
+import com.bringyour.network.ui.theme.PageBackground
+import com.bringyour.network.ui.theme.TextPrimary
 import com.bringyour.sdk.DeviceLocal
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
@@ -186,7 +187,7 @@ fun Top200SignContent(
                     }
                 },
                 colors = TopAppBarDefaults.topAppBarColors(
-                    containerColor = Black
+                    containerColor = PageBackground
                 ),
             )
         }
@@ -218,7 +219,7 @@ fun Top200SignContent(
                 Text(
                     stringResource(id = R.string.top200_sign_this_device),
                     style = MaterialTheme.typography.bodyLarge,
-                    color = Color.White
+                    color = TextPrimary
                 )
                 Spacer(modifier = Modifier.height(8.dp))
                 val clientIdLabel = stringResource(id = R.string.client_id)
@@ -325,7 +326,7 @@ fun Top200SignContent(
                     Text(
                         stringResource(id = R.string.top200_sign_review),
                         style = MaterialTheme.typography.bodyMedium,
-                        color = Color.White
+                        color = TextPrimary
                     )
                     Spacer(modifier = Modifier.height(12.dp))
                     ReviewRow(
@@ -343,12 +344,12 @@ fun Top200SignContent(
                     Text(
                         stringResource(id = R.string.top200_sign_chain, binding.chainId, binding.netuid),
                         style = MaterialTheme.typography.bodyMedium,
-                        color = Color.White
+                        color = TextPrimary
                     )
                     Text(
                         stringResource(id = R.string.top200_sign_epochs, binding.validFromEpoch, binding.validToEpoch),
                         style = MaterialTheme.typography.bodyMedium,
-                        color = Color.White
+                        color = TextPrimary
                     )
                 }
 
@@ -369,14 +370,14 @@ fun Top200SignContent(
                 Text(
                     stringResource(id = R.string.top200_sign_done),
                     style = MaterialTheme.typography.bodyMedium,
-                    color = Color.White
+                    color = TextPrimary
                 )
                 Spacer(modifier = Modifier.height(8.dp))
                 SelectionContainer {
                     Text(
                         signed.payload,
                         style = monospace,
-                        color = Color.White,
+                        color = TextPrimary,
                         modifier = Modifier
                             .fillMaxWidth()
                             .background(MainTintedBackgroundBase, RoundedCornerShape(8.dp))
@@ -419,7 +420,7 @@ private fun ValueRow(
     ) {
         Column(modifier = Modifier.weight(1f)) {
             Text(label, style = MaterialTheme.typography.bodySmall, color = TextMuted)
-            Text(display ?: "-", style = monospace, color = Color.White)
+            Text(display ?: "-", style = monospace, color = TextPrimary)
         }
         Spacer(modifier = Modifier.width(8.dp))
         TextButton(
@@ -439,7 +440,7 @@ private fun ReviewRow(
 ) {
     Column(modifier = Modifier.padding(bottom = 6.dp)) {
         Text(label, style = MaterialTheme.typography.bodySmall, color = TextMuted)
-        Text(value, style = monospace, color = Color.White)
+        Text(value, style = monospace, color = TextPrimary)
     }
 }
 

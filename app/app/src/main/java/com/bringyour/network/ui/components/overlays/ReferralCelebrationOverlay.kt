@@ -34,8 +34,9 @@ import com.bringyour.network.ui.components.referral.GoldShareButton
 import com.bringyour.network.ui.components.referral.ReferralFrog
 import com.bringyour.network.ui.components.referral.ReferralGoldCodePill
 import com.bringyour.network.ui.components.referral.referralShareMessage
-import com.bringyour.network.ui.theme.ReferralGoldLight
 import com.bringyour.network.ui.theme.URNetworkTheme
+import com.bringyour.network.ui.theme.ReferralGoldText
+import com.bringyour.network.ui.theme.TextPrimary
 
 /**
  * One-time crowning celebration for the referrer: shown the first time a
@@ -89,7 +90,7 @@ fun ReferralCelebrationOverlay(
                     Text(
                         stringResource(id = R.string.referral_royalty),
                         style = MaterialTheme.typography.headlineLarge,
-                        color = ReferralGoldLight,
+                        color = ReferralGoldText,
                         textAlign = TextAlign.Center
                     )
 
@@ -103,7 +104,7 @@ fun ReferralCelebrationOverlay(
                             LocalReferralTerms.current.bonusGibPerDay
                         ),
                         style = MaterialTheme.typography.bodyLarge,
-                        color = Color.White,
+                        color = TextPrimary,
                         textAlign = TextAlign.Center
                     )
 
