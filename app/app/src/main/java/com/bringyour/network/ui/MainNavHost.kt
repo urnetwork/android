@@ -121,6 +121,7 @@ import androidx.navigation.compose.rememberNavController
 import com.bringyour.network.ui.account.AccountLeaderboardRankViewModel
 import com.bringyour.network.ui.account.AccountScreen
 import com.bringyour.network.ui.account.AccountSidecarRowsState
+import com.bringyour.network.ui.account.team.TeamPeopleScreen
 import com.bringyour.network.ui.settings.DeveloperScreen
 import com.bringyour.network.ui.settings.LicenseDetailScreen
 import com.bringyour.network.ui.settings.LicensesScreen
@@ -2086,8 +2087,8 @@ fun MainNavContent(
                     exitTransition = NavigationAnimations.exitTransition(),
                     popEnterTransition = NavigationAnimations.popEnterTransition(),
                     popExitTransition = NavigationAnimations.popExitTransition()
-                ) {
-                    SidecarAreaScreen(area = SidecarArea.TEAM, onBack = { navController.popBackStack() })
+                ) { entry ->
+                    TeamPeopleScreen(navController = navController, entry = entry)
                 }
                 composable<Route.Bridge>(
                     enterTransition = NavigationAnimations.enterTransition(),
