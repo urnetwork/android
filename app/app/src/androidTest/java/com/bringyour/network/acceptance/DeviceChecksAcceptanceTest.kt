@@ -60,6 +60,12 @@ import org.junit.runner.RunWith
  * data-plane account through the real UI, records every client it is
  * allocated in the active-client ledger the runner releases, and leaves its
  * verdict in files/acceptance/device-checks/<case>.result:
+ * - launch, the first, is not one of these: the runner judges it from outside
+ *   the app's process (test-main-lib.sh android_acceptance_device_check_launch),
+ *   because a crash as the app starts would end this instrumentation with it.
+ *   The cell's fresh install, started from its launcher entry, shows its first
+ *   screen within 60 s and its process lives on, with no FATAL EXCEPTION,
+ *   Fatal signal or Go panic of the app in logcat.
  * - sign-in-device: a password sign-in through the UI, whose device is built
  *   off the main thread and published before the sign-in is ready: ready with
  *   its device published, the connect screen follows, and no
@@ -239,6 +245,10 @@ class DeviceChecksAcceptanceTest {
 
     private fun runCase(case: DeviceCheckCase, inputs: DeviceCheckInputs, findings: DeviceCheckFindings) {
         when (case) {
+            // the runner's own, from outside this process (see the class comment)
+            DeviceCheckCase.LAUNCH -> findings.fail(
+                "launch is judged by the runner from outside the app's process, never by an instrumentation",
+            )
             DeviceCheckCase.SIGN_IN_DEVICE -> signInDevice(findings)
             DeviceCheckCase.RAPID_RECONNECT -> rapidReconnect(findings)
             DeviceCheckCase.STATS_OPEN -> statsOpen(findings)

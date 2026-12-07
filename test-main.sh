@@ -56,7 +56,10 @@
 # Always-on with lockdown off and on) run once per device, on its first
 # planned cell, after that cell's other cases; a step the device or harness
 # cannot do is a SKIP with its reason. The harness host serves their lan peer
-# (test-main-lan-peer.mjs).
+# (test-main-lan-peer.mjs). The first is the launch, judged here from outside
+# the app's process: the fresh install, started from its launcher entry, shows
+# its first screen and its process lives on, with no crash in logcat; when the
+# app crashed as it launched, the other device checks are not run.
 set -euo pipefail
 umask 077
 
@@ -200,6 +203,12 @@ fi
 acceptance_timeout_seconds=$((900 + repeat_count * 900))
 # each device check: sign-in, its steps and the restore, per repetition
 device_check_timeout_seconds=$((300 + repeat_count * 1200))
+# the launch device check (android_acceptance_device_check_launch): the fresh
+# install's first screen within this bound, which a debug build's cold start
+# and the sdk's startup fit well inside on a slow phone; then the launch is
+# watched this long more, for what the startup starts as it ends
+device_check_launch_timeout_seconds=60
+device_check_launch_settle_seconds=5
 if [ "$execution_mode" = canonical ] && [ "$smoke_only" -ne 1 ] && \
    { [ "$profile" = full ] || [ "$profile" = device-checks ]; }; then
   run_device_checks=1
@@ -2370,15 +2379,20 @@ device_check_peer_args() {
 
 # The device checks on one cell (android_acceptance_write_device_check_plan):
 # a fresh install of the cell's APK pair (the first-run consent case needs one,
-# and no check depends on what the cell's earlier cases left), then one
-# instrumentation per case, each verdict a result row, the network clients
-# their sign-ins were allocated released, and airplane mode restored. The
-# caller removes the packages, which also clears an Always-on VPN a case could
-# not turn off. Returns 1 when a case failed or its cleanup did.
+# and no check depends on what the cell's earlier cases left), then the
+# launch, the runner's own check of that install's first start
+# (android_acceptance_device_check_launch), then one instrumentation per case,
+# each verdict a result row, the network clients their sign-ins were allocated
+# released, and airplane mode restored. When the app crashed as it launched,
+# the other cases are not run: each would start the same app and end the same
+# way, so each is a FAIL naming the crash. The caller removes the packages,
+# which also clears an Always-on VPN a case could not turn off. Returns 1 when
+# a case failed or its cleanup did.
 run_android_device_checks() {
   local out="$1" device_id="$2" target_serial="$3" target="$4"
   local build_id="$5" input_fingerprint="$6" diagnostic_device_id="$7"
-  local case_name case_out outcome status detail result_status instrumentation_status
+  local case_name case_out outcome status detail result_status case_status
+  local case_log case_command case_scope launch_crash=""
   local install_mode failure_detail="" checks_status=0
   local state_file="$run_dir/devices/$device_id/device-checks-state"
   local -a device_check_args=()
@@ -2414,35 +2428,65 @@ run_android_device_checks() {
   for case_name in $(android_acceptance_device_check_cases); do
     case_out="$out/$case_name"
     mkdir -p "$case_out"
+    if [ -n "$launch_crash" ]; then
+      detail="not run: the app crashed as it launched on this device ($launch_crash)"
+      record_device_cases "$device_id" "$target_serial" "$target" FAIL "$detail" "$case_name"
+      checks_status=1
+      echo "[android acceptance] device check $case_name on $target_serial: FAIL: $detail"
+      continue
+    fi
     # the consent the runner grants every case; vpn-consent withdraws it itself
     timeout 30 "$adb" -s "$target_serial" shell appops set com.bringyour.network \
       ACTIVATE_VPN allow >/dev/null 2>&1 || true
     timeout 30 "$adb" -s "$target_serial" shell run-as com.bringyour.network \
       rm -f "files/acceptance/device-checks/$case_name.result" >/dev/null 2>&1 || true
     timeout 30 "$adb" -s "$target_serial" logcat -c >/dev/null 2>&1 || true
-    set +e
-    run_after_selected_device_interactive \
-      "$target_serial" "$diagnostic_device_id" device-checks \
-      "$case_out/instrumentation-interactive.txt" "$case_out/instrumentation-preflight.txt" \
-      timeout "$device_check_timeout_seconds" \
-      "$adb" -s "$target_serial" shell am instrument -w -r \
-        -e class "$device_check_scope" \
-        -e deviceCheck "$case_name" \
-        -e acceptanceBuildId "$build_id" \
-        -e repeat "$repeat_count" \
-        ${device_check_args[@]+"${device_check_args[@]}"} \
-        com.bringyour.network.test/androidx.test.runner.AndroidJUnitRunner \
-        2>&1 | tee "$case_out/instrumentation.log"
-    instrumentation_status=${PIPESTATUS[0]}
-    set -e
-    if ! timeout 30 "$adb" -s "$target_serial" exec-out run-as com.bringyour.network \
-        cat "files/acceptance/device-checks/$case_name.result" >"$case_out/result.tsv" 2>/dev/null; then
-      rm -f "$case_out/result.tsv"
-    fi
-    timeout 30 "$adb" -s "$target_serial" logcat -d >"$case_out/logcat.txt" 2>&1 || true
-    if ! outcome="$(android_acceptance_device_check_outcome \
-        "$case_out/result.tsv" "$case_name" "$case_out/instrumentation.log" "$instrumentation_status")"; then
-      outcome="FAIL"$'\t'"the runner could not judge the case (instrumentation exit $instrumentation_status)"
+    if [ "$case_name" = launch ]; then
+      # the runner's own, from outside the app's process: the fresh install's
+      # first start, once whatever the repetitions
+      rm -f "$case_out/result.tsv" "$case_out/crash.txt"
+      case_status=0
+      run_after_selected_device_interactive \
+        "$target_serial" "$diagnostic_device_id" device-checks \
+        "$case_out/launch-interactive.txt" "$case_out/launch-preflight.txt" \
+        android_acceptance_device_check_launch \
+        "$adb" "$target_serial" com.bringyour.network "$case_out" \
+        "$device_check_launch_timeout_seconds" "$device_check_launch_settle_seconds" || case_status=$?
+      if ! outcome="$(android_acceptance_read_device_check_record "$case_out/result.tsv" launch)"; then
+        outcome="FAIL"$'\t'"the runner could not launch the app or judge its launch (exit $case_status); see launch.log"
+      fi
+      launch_crash="$(android_acceptance_launch_crash_reason "$case_out")" || launch_crash=""
+      case_log="$case_out/launch.log"
+      case_command="adb -s $target_serial shell am start -W -n <launcher activity>, watched with pidof, dumpsys activity and logcat -b crash -b main (test-main-lib.sh android_acceptance_device_check_launch)"
+      case_scope=android_acceptance_device_check_launch
+    else
+      set +e
+      run_after_selected_device_interactive \
+        "$target_serial" "$diagnostic_device_id" device-checks \
+        "$case_out/instrumentation-interactive.txt" "$case_out/instrumentation-preflight.txt" \
+        timeout "$device_check_timeout_seconds" \
+        "$adb" -s "$target_serial" shell am instrument -w -r \
+          -e class "$device_check_scope" \
+          -e deviceCheck "$case_name" \
+          -e acceptanceBuildId "$build_id" \
+          -e repeat "$repeat_count" \
+          ${device_check_args[@]+"${device_check_args[@]}"} \
+          com.bringyour.network.test/androidx.test.runner.AndroidJUnitRunner \
+          2>&1 | tee "$case_out/instrumentation.log"
+      case_status=${PIPESTATUS[0]}
+      set -e
+      if ! timeout 30 "$adb" -s "$target_serial" exec-out run-as com.bringyour.network \
+          cat "files/acceptance/device-checks/$case_name.result" >"$case_out/result.tsv" 2>/dev/null; then
+        rm -f "$case_out/result.tsv"
+      fi
+      timeout 30 "$adb" -s "$target_serial" logcat -d >"$case_out/logcat.txt" 2>&1 || true
+      if ! outcome="$(android_acceptance_device_check_outcome \
+          "$case_out/result.tsv" "$case_name" "$case_out/instrumentation.log" "$case_status")"; then
+        outcome="FAIL"$'\t'"the runner could not judge the case (instrumentation exit $case_status)"
+      fi
+      case_log="$case_out/instrumentation.log"
+      case_command="adb -s $target_serial shell am instrument -w -r -e class $device_check_scope -e deviceCheck $case_name -e acceptanceBuildId <build> ... com.bringyour.network.test/androidx.test.runner.AndroidJUnitRunner"
+      case_scope="$device_check_scope"
     fi
     status="${outcome%%$'\t'*}"
     detail="${outcome#*$'\t'}"
@@ -2453,9 +2497,8 @@ run_android_device_checks() {
     esac
     record_device_cases "$device_id" "$target_serial" "$target" "$status" "$detail" "$case_name"
     record_acceptance_result \
-      "$case_out" "$target" "device-check-$case_name" "$result_status" "$instrumentation_status" \
-      "adb -s $target_serial shell am instrument -w -r -e class $device_check_scope -e deviceCheck $case_name -e acceptanceBuildId <build> ... com.bringyour.network.test/androidx.test.runner.AndroidJUnitRunner" \
-      "$build_id" "$input_fingerprint" "$case_out/instrumentation.log" "$device_check_scope" || checks_status=1
+      "$case_out" "$target" "device-check-$case_name" "$result_status" "$case_status" \
+      "$case_command" "$build_id" "$input_fingerprint" "$case_log" "$case_scope" || checks_status=1
     echo "[android acceptance] device check $case_name on $target_serial: $status: $detail"
   done
   timeout 30 "$adb" -s "$target_serial" exec-out run-as com.bringyour.network \
