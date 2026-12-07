@@ -23,12 +23,12 @@ import com.bringyour.network.MainApplication
 import com.bringyour.network.TAG
 import com.bringyour.network.TransportDelayUi
 import com.bringyour.network.ui.shared.models.ConnectStatus
-import com.bringyour.network.ui.theme.BlueLight
 import com.bringyour.network.ui.stats.IpFamilyPoint
-import com.bringyour.network.ui.theme.Green
-import com.bringyour.network.ui.theme.Pink
-import com.bringyour.network.ui.theme.Red
-import com.bringyour.network.ui.theme.Yellow
+import com.bringyour.network.ui.theme.BrandBlueLight
+import com.bringyour.network.ui.theme.BrandGreen
+import com.bringyour.network.ui.theme.BrandPink
+import com.bringyour.network.ui.theme.BrandRed
+import com.bringyour.network.ui.theme.BrandYellow
 import com.bringyour.sdk.ConnectGrid
 import com.bringyour.sdk.ConnectLocation
 import com.bringyour.sdk.ContractStatus
@@ -260,6 +260,8 @@ internal constructor(
     val device: DeviceLocal?
         get() = (viewControllerDevice as? SdkConnectDevice)?.device ?: deviceManager.device
 
+    // the connected button's big dots, inside the connect shape: the brand's
+    // own colors in both themes (BrandRed, ...)
     val initSuccessPoints: (Float) -> Unit = { canvasSizePx ->
 
         successPoints.clear()
@@ -274,14 +276,14 @@ internal constructor(
                                         ),
                                 targetOffset =
                                         Offset(canvasSizePx.times(.4f), canvasSizePx.times(0.95f)),
-                                color = { Red },
+                                color = { BrandRed },
                                 radius = canvasSizePx
                         ),
                         AnimatedSuccessPoint(
                                 initialOffset =
                                         Offset(canvasSizePx.times(2.55f), canvasSizePx.times(3.3f)),
                                 targetOffset = Offset(canvasSizePx.times(2), canvasSizePx.times(2)),
-                                color = { Pink },
+                                color = { BrandPink },
                                 radius = canvasSizePx
                         ),
                         AnimatedSuccessPoint(
@@ -289,7 +291,7 @@ internal constructor(
                                         Offset(canvasSizePx.times(3.5f), canvasSizePx.times(0.3f)),
                                 targetOffset =
                                         Offset(canvasSizePx.times(2.25f), canvasSizePx.times(0.8f)),
-                                color = { Green },
+                                color = { BrandGreen },
                                 radius = canvasSizePx
                         ),
                         AnimatedSuccessPoint(
@@ -297,7 +299,7 @@ internal constructor(
                                         Offset(canvasSizePx.times(0.8f), -canvasSizePx.times(1.5f)),
                                 targetOffset =
                                         Offset(canvasSizePx.times(0.8f), canvasSizePx.times(0.05f)),
-                                color = { Yellow },
+                                color = { BrandYellow },
                                 radius = canvasSizePx
                         ),
                         AnimatedSuccessPoint(
@@ -305,7 +307,7 @@ internal constructor(
                                         Offset(-canvasSizePx.times(1.5f), canvasSizePx.times(3f)),
                                 targetOffset =
                                         Offset(canvasSizePx.times(.75f), canvasSizePx.times(2.25f)),
-                                color = { BlueLight },
+                                color = { BrandBlueLight },
                                 radius = canvasSizePx
                         ),
                 )
@@ -540,13 +542,15 @@ internal constructor(
         }
     }
 
+    // the connecting grid's dots, inside the connect shape: the brand's own
+    // colors in both themes
     val getStateColor: (ProviderPointState?) -> Color = { state ->
         when (state) {
-            ProviderPointState.IN_EVALUATION -> Yellow
-            ProviderPointState.EVALUATION_FAILED -> Red
-            ProviderPointState.NOT_ADDED -> Red
-            ProviderPointState.ADDED -> Green
-            ProviderPointState.REMOVED -> Red
+            ProviderPointState.IN_EVALUATION -> BrandYellow
+            ProviderPointState.EVALUATION_FAILED -> BrandRed
+            ProviderPointState.NOT_ADDED -> BrandRed
+            ProviderPointState.ADDED -> BrandGreen
+            ProviderPointState.REMOVED -> BrandRed
             else -> Color.Transparent
         }
     }
