@@ -13,6 +13,7 @@ import androidx.compose.ui.test.hasAnyDescendant
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasTestTag
+import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.v2.createEmptyComposeRule
 import androidx.compose.ui.test.onAllNodesWithContentDescription
 import androidx.compose.ui.test.onAllNodesWithTag
@@ -20,6 +21,8 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
+import androidx.test.runner.lifecycle.ActivityLifecycleMonitorRegistry
+import androidx.test.runner.lifecycle.Stage
 import androidx.test.uiautomator.UiDevice
 import com.bringyour.network.BuildConfig
 import com.bringyour.network.LoginActivity
@@ -65,6 +68,12 @@ import org.junit.runner.RunWith
  *   three times within 20 s; it ends Connected with one VPN (one VPN network,
  *   one tun interface) and pages load through the tunnel; after a Disconnect
  *   no tun interface or VPN is left and traffic leaves directly.
+ * - stats-open: connected with pages loading, the app's screen closed and
+ *   opened again three times while the process stays with its VPN, so each
+ *   time the connect screen's view model is new and asks its first reading
+ *   as it is created: the connect screen comes back with its stats tiles
+ *   each time, the request held, and the app has no app-not-responding
+ *   record.
  * - airplane-mode: connected, airplane mode on for 10 s from the shell
  *   (cmd connectivity airplane-mode), then off: the request is never dropped,
  *   Connected again within 30 s, pages load through the tunnel, and the app
@@ -232,6 +241,7 @@ class DeviceChecksAcceptanceTest {
         when (case) {
             DeviceCheckCase.SIGN_IN_DEVICE -> signInDevice(findings)
             DeviceCheckCase.RAPID_RECONNECT -> rapidReconnect(findings)
+            DeviceCheckCase.STATS_OPEN -> statsOpen(findings)
             DeviceCheckCase.AIRPLANE_MODE -> airplaneMode(inputs, findings)
             DeviceCheckCase.NETWORK_COUNTRY -> networkCountry(inputs, findings)
             DeviceCheckCase.LOCAL_ROUTES -> localRoutes(inputs, findings)
@@ -258,6 +268,82 @@ class DeviceChecksAcceptanceTest {
         findings.pass("the sign-in was ready with its device published, and the connect screen followed")
         val anr = system.anrEvidence(appLabel, startedWallMillis)
         if (anr == null) findings.pass("no app-not-responding") else findings.fail(anr)
+    }
+
+    /**
+     * The stats' opening reading off the main thread (ThroughputViewModel's
+     * openLiveUpdates; factury crash/android A12): connected with pages
+     * loading, the app's screen is closed and opened again
+     * (DeviceCheckSettings.statsReopens times) while the process stays with
+     * its VPN, as when a person swipes the app away and opens it, so each
+     * time the connect screen's view model is new and asks its first reading
+     * as it is created, on the default dispatcher, and its charts take it in
+     * place. Each time the connect screen comes back with its stats tiles,
+     * the request holds, and the app has no app-not-responding record.
+     */
+    private fun statsOpen(findings: DeviceCheckFindings) {
+        val startedWallMillis = System.currentTimeMillis()
+        signIn()
+        ensureDisconnected()
+        val direct = directEgress()
+        tapConnect(settings.uiTimeoutMillis)
+        check(waitConnected(settings.connectTimeoutMillis)) {
+            "Connect did not reach Connected within ${seconds(settings.connectTimeoutMillis)}"
+        }
+        checkTunnelEgress(direct, findings, "connected and pages load through the tunnel before the reopens")
+        val remoteTitle = context.getString(R.string.remote)
+        var reopened = 0
+        while (reopened < settings.statsReopens) {
+            closeMainActivity()
+            instrumentation.runOnMainSync {
+                context.startActivity(
+                    Intent(context, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
+                )
+            }
+            waitFor("the connect screen after the reopen", settings.uiTimeoutMillis) {
+                tagExists(CONNECT_TAG) || tagExists(DISCONNECT_TAG)
+            }
+            if (!textExists(remoteTitle)) {
+                findings.fail("the connect screen came back without its stats tiles after reopen ${reopened + 1}")
+                break
+            }
+            reopened += 1
+        }
+        if (reopened == settings.statsReopens) {
+            findings.pass("the connect screen came back with its stats tiles after each of $reopened reopens")
+        }
+        if (connectRequested()) {
+            findings.pass("the connection request held through the reopens")
+        } else {
+            findings.fail("the app dropped its requested connection while its screen was reopened")
+        }
+        val anr = system.anrEvidence(appLabel, startedWallMillis)
+        if (anr == null) findings.pass("no app-not-responding") else findings.fail(anr)
+        tapDisconnect(settings.uiTimeoutMillis)
+        waitDisconnected(settings.uiTimeoutMillis)
+    }
+
+    /**
+     * Closes the app's main screen as a swipe from the recent apps does: the
+     * activity finishes, its view models with it, and the process stays with
+     * the VPN service.
+     */
+    private fun closeMainActivity() {
+        val registry = ActivityLifecycleMonitorRegistry.getInstance()
+        instrumentation.runOnMainSync {
+            Stage.entries.filter { it != Stage.DESTROYED }
+                .flatMap { registry.getActivitiesInStage(it) }
+                .filterIsInstance<MainActivity>()
+                .forEach { it.finish() }
+        }
+        waitFor("the main screen to close", settings.uiTimeoutMillis) {
+            var open = false
+            instrumentation.runOnMainSync {
+                open = Stage.entries.filter { it != Stage.DESTROYED }
+                    .any { stage -> registry.getActivitiesInStage(stage).any { it is MainActivity } }
+            }
+            !open
+        }
     }
 
     /** 3x Disconnect, Connect at once within 20 s; ends Connected, one VPN, pages load; nothing left after. */
@@ -981,6 +1067,11 @@ class DeviceChecksAcceptanceTest {
     }
 
     // ---- the app's UI ----
+
+    private fun textExists(text: String): Boolean =
+        compose.onAllNodes(hasText(text), useUnmergedTree = true)
+            .fetchSemanticsNodes(atLeastOneRootRequired = false)
+            .isNotEmpty()
 
     private fun tagExists(tag: String): Boolean =
         compose.onAllNodesWithTag(tag, useUnmergedTree = true)

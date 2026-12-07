@@ -24,6 +24,7 @@ import java.util.regex.Pattern
 internal enum class DeviceCheckCase(val wireValue: String) {
     SIGN_IN_DEVICE("sign-in-device"),
     RAPID_RECONNECT("rapid-reconnect"),
+    STATS_OPEN("stats-open"),
     AIRPLANE_MODE("airplane-mode"),
     NETWORK_COUNTRY("network-country"),
     LOCAL_ROUTES("local-routes"),
@@ -389,6 +390,8 @@ internal data class DeviceCheckSettings(
     val rapidToggles: Int,
     /** the rapid reconnect's budget for all its toggles (ms) */
     val rapidToggleBudgetMillis: Long,
+    /** how many times the stats open closes the app's screen and opens it again */
+    val statsReopens: Int,
     /** the tunnel's vpn network and tun interface appearing or going away (ms) */
     val vpnSettleTimeoutMillis: Long,
     /** one public address probe; the probe's own 40 s bound answers inside it (ms) */
@@ -421,6 +424,7 @@ internal fun defaultDeviceCheckSettings(): DeviceCheckSettings = DeviceCheckSett
     toggleTimeoutMillis = 5_000L,
     rapidToggles = 3,
     rapidToggleBudgetMillis = 20_000L,
+    statsReopens = 3,
     vpnSettleTimeoutMillis = 20_000L,
     egressTimeoutMillis = 45_000L,
     reachConnectTimeoutMillis = 8_000,

@@ -145,6 +145,11 @@ account signed in through the UI:
 - `rapid-reconnect`: Connect, then Disconnect and Connect at once three times
   within 20 s; it ends Connected with one VPN network and one tun interface,
   pages load through the tunnel, and after a Disconnect nothing is left.
+- `stats-open`: connected with pages loading, the app's screen closed and
+  opened again three times while the process stays with its VPN, so each time
+  the connect screen's view model is new and asks its first reading off the
+  main thread: the screen comes back with its stats tiles each time, the
+  request holds, no app-not-responding record.
 - `airplane-mode`: connected, airplane mode on for 10 s and off
   (`cmd connectivity airplane-mode` from the shell identity): the request holds,
   Connected again within 30 s, pages load, no app-not-responding record.

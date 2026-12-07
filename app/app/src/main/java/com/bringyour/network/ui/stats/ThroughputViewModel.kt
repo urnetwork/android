@@ -1,6 +1,7 @@
 package com.bringyour.network.ui.stats
 
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.DefaultLifecycleObserver
@@ -13,6 +14,7 @@ import com.bringyour.network.ConflatedSnapshot
 import com.bringyour.network.DeviceManager
 import com.bringyour.network.ProvidePauseReason
 import com.bringyour.network.ProvidePauseState
+import com.bringyour.network.openLiveReadings
 import androidx.compose.ui.graphics.Color
 import com.bringyour.network.ui.shared.models.ProvideControlMode
 import com.bringyour.network.ui.shared.models.ProvideNetworkMode
@@ -296,6 +298,22 @@ class ThroughputViewModel @Inject constructor(
     var windowSeconds by mutableStateOf(60L)
         private set
 
+    /**
+     * The key the screens put their charts under (TransferChart,
+     * TransportDistributionBar). It moves once, when the opening reading of a
+     * view model opened as it was created lands: its screen's first frame
+     * drew the initial state while that reading ran off the main thread
+     * (openLiveUpdates), and the charts, keyed anew, take it in place as they
+     * took the one read on the main thread before, instead of easing in from
+     * empty (a 500 ms rescale from clipped peaks, a 1 s fade and sweep of the
+     * transport bar). Every other reading eases in as before.
+     */
+    var chartKey by mutableIntStateOf(0)
+        private set
+
+    // the reading asked as the view model was created has yet to land (chartKey)
+    private var creationReadingPending = false
+
     init {
         processLifecycle.addObserver(this)
         controllerOwner.setForeground(
@@ -311,6 +329,9 @@ class ThroughputViewModel @Inject constructor(
                 providePauseReason = decision.reason
             }
         }
+        // the controller opened as the view model was created, with its
+        // screen's first frame: that reading lands in place (chartKey)
+        creationReadingPending = controllerOwner.controller != null
     }
 
     override fun onStart(owner: LifecycleOwner) {
@@ -345,32 +366,35 @@ class ThroughputViewModel @Inject constructor(
         // Every reading is two series of up to a minute of points and the
         // device's provide state, a few thousand calls over JNI, which each
         // report made on the main thread (Play Android vitals, 60 days to
-        // 12-02: ANRs under ThroughputViewModel.update)
-        val snapshot = ConflatedSnapshot(
+        // 12-02: ANRs under ThroughputViewModel.update), and so did the
+        // opening one, as the screen opened (anr-cf75e2bc, anr-a2dff037
+        // under openLiveUpdates): every one is read off the main thread
+        liveSnapshot = openLiveReadings(
             scope = viewModelScope,
             readContext = Dispatchers.Default,
             read = { readSnapshot(device, vc) },
             publish = { publish(it) },
+            subscribe = { request ->
+                subs.add(vc.addThroughputListener { request() })
+                // the distribution's enabled flags follow the device transport
+                // settings (the view controller caches them from these same
+                // listeners). Re-read on a policy change so the unused footer
+                // is right while the window is idle and no throughput tick is
+                // due.
+                subs.add(device.addTransportSettingsChangeListener { request() })
+                subs.add(device.addProviderTransportSettingsChangeListener { request() })
+                // the provide indicator follows the live effective tier
+                device.addProvideModeChangeListener { request() }?.let { subs.add(it) }
+                // the idle reason follows the pause, the Wi-Fi-only setting and
+                // the picked mode. The throughput tick goes quiet while the
+                // window is idle, which is exactly when a paused provider
+                // needs its reason
+                device.addProvidePausedChangeListener { request() }?.let { subs.add(it) }
+                device.addProvideNetworkModeChangeListener { request() }?.let { subs.add(it) }
+                device.addProvideControlModeChangeListener { request() }?.let { subs.add(it) }
+            },
+            start = { vc.start() },
         )
-        liveSnapshot = snapshot
-        subs.add(vc.addThroughputListener { snapshot.request() })
-        // the distribution's enabled flags follow the device transport settings
-        // (the view controller caches them from these same listeners). Re-read
-        // on a policy change so the unused footer is right while the window is
-        // idle and no throughput tick is due.
-        subs.add(device.addTransportSettingsChangeListener { snapshot.request() })
-        subs.add(device.addProviderTransportSettingsChangeListener { snapshot.request() })
-        // the provide indicator follows the live effective tier
-        device.addProvideModeChangeListener { snapshot.request() }?.let { subs.add(it) }
-        // the idle reason follows the pause, the Wi-Fi-only setting and the
-        // picked mode. The throughput tick goes quiet while the window is
-        // idle, which is exactly when a paused provider needs its reason
-        device.addProvidePausedChangeListener { snapshot.request() }?.let { subs.add(it) }
-        device.addProvideNetworkModeChangeListener { snapshot.request() }?.let { subs.add(it) }
-        device.addProvideControlModeChangeListener { snapshot.request() }?.let { subs.add(it) }
-        vc.start()
-        // what the screen first shows: read here once, as it opens
-        publish(readSnapshot(device, vc))
         return vc
     }
 
@@ -401,11 +425,16 @@ class ThroughputViewModel @Inject constructor(
     )
 
     /**
-     * Publishes a reading. The distribution is inactive while the window is
-     * idle; only a real change is published so an idle tick doesn't retrigger
-     * the bar.
+     * Publishes a reading, on the main thread. The distribution is inactive
+     * while the window is idle; only a real change is published so an idle
+     * tick doesn't retrigger the bar. The reading asked as the view model was
+     * created moves the charts' key with it (chartKey).
      */
     private fun publish(snapshot: ThroughputSnapshot) {
+        if (creationReadingPending) {
+            creationReadingPending = false
+            chartKey += 1
+        }
         clientPoints = snapshot.clientPoints
         providerPoints = snapshot.providerPoints
         if (snapshot.clientTransportDistribution != clientTransportDistribution) {
