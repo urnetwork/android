@@ -44,6 +44,7 @@
     <string name="advanced_no_residential_supply">Şu anda burada kullanılabilir ev bağlantısı çıkışı yok.</string>
     <string name="advanced_no_unique_supply">Şu anda burada kullanılabilir benzersiz çıkış yok.</string>
     <string name="advanced_providers_note">Web ve Akış ikisini de kullanır. Otomatik yalnızca maksimumu kullanır.</string>
+    <string name="advanced_remove_provider">Sağlayıcıyı kaldır</string>
     <string name="advanced_remove_slow_providers">Yavaş sağlayıcıları kaldır</string>
     <string name="advanced_reset_defaults">Varsayılanlara sıfırla</string>
     <string name="advanced_residential_only">Yalnızca ev bağlantısı çıkışları</string>
@@ -51,8 +52,12 @@
     <string name="advanced_residential_requires_pro">“Yalnızca ev bağlantısı çıkışları” Pro\'ya dahildir.</string>
     <string name="advanced_speed">Hız</string>
     <string name="advanced_speed_check">Hız kontrolü</string>
-    <string name="advanced_speed_check_empty">Her sağlayıcıyı burada görmek için bir test çalıştırın.</string>
     <string name="advanced_speed_check_note">Bağlı her sağlayıcı üzerinden gecikmeyi ve hızı ölçün, ardından yavaş olanları çıkarın.</string>
+    <string name="advanced_speed_connect_first">Sağlayıcılarınızı test etmek için bağlanın.</string>
+    <string name="advanced_speed_no_answer">Yanıt yok</string>
+    <string name="advanced_speed_testing_latency">Gecikme test ediliyor…</string>
+    <string name="advanced_speed_testing_speed">Hız test ediliyor…</string>
+    <string name="advanced_speed_waiting">Bekliyor</string>
     <string name="advanced_test_providers">Bağlı sağlayıcıları test et</string>
     <string name="advanced_testing_providers">Test ediliyor…</string>
     <string name="advanced_unique_ip">Benzersiz IP</string>
@@ -309,6 +314,7 @@
     <string name="community_edition_details">Topluluk sürümüne ücretsiz erişin.</string>
     <string name="companion">Eşlik eden</string>
     <string name="conn_failed">Bağlanılamadı</string>
+    <string name="conn_finding_providers">Sağlayıcılar aranıyor…</string>
     <string name="conn_not_protected">İnternet trafiğiniz korunmuyor.</string>
     <string name="connect">Bağlan</string>
     <string name="connect_and_open">Bağlan ve linki aç</string>

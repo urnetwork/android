@@ -44,6 +44,7 @@
     <string name="advanced_no_residential_supply">此位置目前没有可用的住宅出口。</string>
     <string name="advanced_no_unique_supply">此位置目前没有可用的独立出口。</string>
     <string name="advanced_providers_note">网页和流媒体模式会同时使用这两项设置，自动模式只使用最多提供商数。</string>
+    <string name="advanced_remove_provider">移除提供商</string>
     <string name="advanced_remove_slow_providers">移除较慢的提供商</string>
     <string name="advanced_reset_defaults">恢复默认设置</string>
     <string name="advanced_residential_only">仅限住宅出口</string>
@@ -51,8 +52,12 @@
     <string name="advanced_residential_requires_pro">“仅限住宅出口”属于 Pro 功能。</string>
     <string name="advanced_speed">速度</string>
     <string name="advanced_speed_check">速度检查</string>
-    <string name="advanced_speed_check_empty">运行测试后，每个提供商都会显示在这里。</string>
     <string name="advanced_speed_check_note">通过每个已连接的提供商测量延迟和速度，然后移除较慢的提供商。</string>
+    <string name="advanced_speed_connect_first">连接后即可测试你的提供商。</string>
+    <string name="advanced_speed_no_answer">无响应</string>
+    <string name="advanced_speed_testing_latency">正在测试延迟…</string>
+    <string name="advanced_speed_testing_speed">正在测试速度…</string>
+    <string name="advanced_speed_waiting">等待中</string>
     <string name="advanced_test_providers">测试已连接的提供商</string>
     <string name="advanced_testing_providers">正在测试…</string>
     <string name="advanced_unique_ip">独立 IP</string>
@@ -309,6 +314,7 @@
     <string name="community_edition_details">参与网络并免费获得社区版的访问权限。</string>
     <string name="companion">对端</string>
     <string name="conn_failed">无法连接</string>
+    <string name="conn_finding_providers">正在查找提供商…</string>
     <string name="conn_not_protected">你的互联网流量未受保护。</string>
     <string name="connect">连接</string>
     <string name="connect_and_open">连接并打开链接</string>

@@ -44,6 +44,7 @@
     <string name="advanced_no_residential_supply">यहाँ अभी कोई आवासीय एग्ज़िट उपलब्ध नहीं है।</string>
     <string name="advanced_no_unique_supply">यहाँ अभी कोई अद्वितीय एग्ज़िट उपलब्ध नहीं है।</string>
     <string name="advanced_providers_note">वेब और स्ट्रीमिंग दोनों का इस्तेमाल करते हैं। स्वचालित केवल अधिकतम का इस्तेमाल करता है।</string>
+    <string name="advanced_remove_provider">प्रदाता हटाएँ</string>
     <string name="advanced_remove_slow_providers">धीमे प्रदाता हटाएँ</string>
     <string name="advanced_reset_defaults">डिफ़ॉल्ट पर रीसेट करें</string>
     <string name="advanced_residential_only">केवल आवासीय एग्ज़िट</string>
@@ -51,8 +52,12 @@
     <string name="advanced_residential_requires_pro">\"केवल आवासीय एग्ज़िट\" Pro का हिस्सा है।</string>
     <string name="advanced_speed">स्पीड</string>
     <string name="advanced_speed_check">स्पीड जाँच</string>
-    <string name="advanced_speed_check_empty">हर प्रदाता को यहाँ देखने के लिए टेस्ट चलाएँ।</string>
     <string name="advanced_speed_check_note">हर कनेक्टेड प्रदाता के ज़रिए लेटेंसी और स्पीड मापें, फिर धीमे प्रदाता हटाएँ।</string>
+    <string name="advanced_speed_connect_first">अपने प्रदाताओं का टेस्ट करने के लिए कनेक्ट करें।</string>
+    <string name="advanced_speed_no_answer">कोई जवाब नहीं</string>
+    <string name="advanced_speed_testing_latency">लेटेंसी का टेस्ट हो रहा है…</string>
+    <string name="advanced_speed_testing_speed">स्पीड का टेस्ट हो रहा है…</string>
+    <string name="advanced_speed_waiting">प्रतीक्षा में</string>
     <string name="advanced_test_providers">कनेक्टेड प्रदाताओं को टेस्ट करें</string>
     <string name="advanced_testing_providers">टेस्ट हो रहा है…</string>
     <string name="advanced_unique_ip">अद्वितीय IP</string>
@@ -309,6 +314,7 @@
     <string name="community_edition_details">नेटवर्क में भाग लें और कम्युनिटी एडिशन तक मुफ्त पहुंच प्राप्त करें।</string>
     <string name="companion">साथी</string>
     <string name="conn_failed">कनेक्ट नहीं हो सका</string>
+    <string name="conn_finding_providers">प्रदाता खोजे जा रहे हैं…</string>
     <string name="conn_not_protected">आपका इंटरनेट ट्रैफ़िक सुरक्षित नहीं है।</string>
     <string name="connect">कनेक्ट करें</string>
     <string name="connect_and_open">कनेक्ट करें और लिंक खोलें</string>

@@ -44,6 +44,7 @@
     <string name="advanced_no_residential_supply">Aucune sortie résidentielle n’est disponible ici pour le moment.</string>
     <string name="advanced_no_unique_supply">Aucune sortie unique n’est disponible ici pour le moment.</string>
     <string name="advanced_providers_note">Web et Streaming utilisent les deux. Automatique n’utilise que le maximum.</string>
+    <string name="advanced_remove_provider">Retirer le fournisseur</string>
     <string name="advanced_remove_slow_providers">Retirer les fournisseurs lents</string>
     <string name="advanced_reset_defaults">Rétablir les valeurs par défaut</string>
     <string name="advanced_residential_only">Sorties résidentielles uniquement</string>
@@ -51,8 +52,12 @@
     <string name="advanced_residential_requires_pro">« Sorties résidentielles uniquement » fait partie de Pro.</string>
     <string name="advanced_speed">Vitesse</string>
     <string name="advanced_speed_check">Vérification de la vitesse</string>
-    <string name="advanced_speed_check_empty">Lancez un test pour voir chaque fournisseur ici.</string>
     <string name="advanced_speed_check_note">Mesurez la latence et la vitesse via chaque fournisseur connecté, puis retirez les plus lents.</string>
+    <string name="advanced_speed_connect_first">Connectez-vous pour tester vos fournisseurs.</string>
+    <string name="advanced_speed_no_answer">Pas de réponse</string>
+    <string name="advanced_speed_testing_latency">Test de la latence…</string>
+    <string name="advanced_speed_testing_speed">Test de la vitesse…</string>
+    <string name="advanced_speed_waiting">En attente</string>
     <string name="advanced_test_providers">Tester les fournisseurs connectés</string>
     <string name="advanced_testing_providers">Test en cours…</string>
     <string name="advanced_unique_ip">IP unique</string>
@@ -309,6 +314,7 @@
     <string name="community_edition_details">Participez au réseau et obtenez un accès gratuit à l’édition communautaire.</string>
     <string name="companion">Partenaire</string>
     <string name="conn_failed">Connexion impossible</string>
+    <string name="conn_finding_providers">Recherche de fournisseurs…</string>
     <string name="conn_not_protected">Votre trafic Internet n’est pas protégé.</string>
     <string name="connect">Connecte</string>
     <string name="connect_and_open">Se connecter et ouvrir le lien</string>

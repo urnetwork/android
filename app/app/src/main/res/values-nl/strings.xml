@@ -44,6 +44,7 @@
     <string name="advanced_no_residential_supply">Er zijn hier nu geen residentiële exits beschikbaar.</string>
     <string name="advanced_no_unique_supply">Er is hier nu geen unieke exit beschikbaar.</string>
     <string name="advanced_providers_note">Web en Streamen gebruiken beide. Automatisch gebruikt alleen het maximum.</string>
+    <string name="advanced_remove_provider">Provider verwijderen</string>
     <string name="advanced_remove_slow_providers">Trage providers verwijderen</string>
     <string name="advanced_reset_defaults">Standaardwaarden herstellen</string>
     <string name="advanced_residential_only">Alleen residentiële exits</string>
@@ -51,8 +52,12 @@
     <string name="advanced_residential_requires_pro">‘Alleen residentiële exits’ hoort bij Pro.</string>
     <string name="advanced_speed">Snelheid</string>
     <string name="advanced_speed_check">Snelheidscontrole</string>
-    <string name="advanced_speed_check_empty">Voer een test uit om hier elke provider te zien.</string>
     <string name="advanced_speed_check_note">Meet latentie en snelheid via elke verbonden provider en verwijder daarna de trage.</string>
+    <string name="advanced_speed_connect_first">Maak verbinding om je providers te testen.</string>
+    <string name="advanced_speed_no_answer">Geen antwoord</string>
+    <string name="advanced_speed_testing_latency">Latentie testen…</string>
+    <string name="advanced_speed_testing_speed">Snelheid testen…</string>
+    <string name="advanced_speed_waiting">Wachten</string>
     <string name="advanced_test_providers">Verbonden providers testen</string>
     <string name="advanced_testing_providers">Testen…</string>
     <string name="advanced_unique_ip">Uniek IP-adres</string>
@@ -309,6 +314,7 @@
     <string name="community_edition_details">Neem deel aan het netwerk en krijg gratis toegang tot de community-editie.</string>
     <string name="companion">Tegenpartij</string>
     <string name="conn_failed">Kan geen verbinding maken</string>
+    <string name="conn_finding_providers">Providers zoeken…</string>
     <string name="conn_not_protected">Je internetverkeer is niet beschermd.</string>
     <string name="connect">Verbinden</string>
     <string name="connect_and_open">Verbind en open de link</string>

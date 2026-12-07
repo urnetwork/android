@@ -44,6 +44,7 @@
     <string name="advanced_no_residential_supply">No residential exits are available here right now.</string>
     <string name="advanced_no_unique_supply">No unique exit is available here right now.</string>
     <string name="advanced_providers_note">Web and Streaming use both. Auto uses only the most.</string>
+    <string name="advanced_remove_provider">Remove provider</string>
     <string name="advanced_remove_slow_providers">Remove slow providers</string>
     <string name="advanced_reset_defaults">Reset to defaults</string>
     <string name="advanced_residential_only">Residential exits only</string>
@@ -51,8 +52,12 @@
     <string name="advanced_residential_requires_pro">Residential exits only is part of Pro.</string>
     <string name="advanced_speed">Speed</string>
     <string name="advanced_speed_check">Speed check</string>
-    <string name="advanced_speed_check_empty">Run a test to see each provider here.</string>
     <string name="advanced_speed_check_note">Measure latency and speed through each connected provider, then drop the slow ones.</string>
+    <string name="advanced_speed_connect_first">Connect to test your providers.</string>
+    <string name="advanced_speed_no_answer">No answer</string>
+    <string name="advanced_speed_testing_latency">Testing latency…</string>
+    <string name="advanced_speed_testing_speed">Testing speed…</string>
+    <string name="advanced_speed_waiting">Waiting</string>
     <string name="advanced_test_providers">Test connected providers</string>
     <string name="advanced_testing_providers">Testing…</string>
     <string name="advanced_unique_ip">Unique IP</string>
@@ -312,6 +317,7 @@
     <string name="community_edition_details">Get free access to the community edition.</string>
     <string name="companion">Companion</string>
     <string name="conn_failed">Couldn\'t connect</string>
+    <string name="conn_finding_providers">Finding providers…</string>
     <string name="conn_not_protected">Your internet traffic is not protected.</string>
     <string name="connect">Connect</string>
     <string name="connect_and_open">Connect and open link</string>

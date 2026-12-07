@@ -44,6 +44,7 @@
     <string name="advanced_no_residential_supply">Δεν υπάρχουν διαθέσιμες οικιακές έξοδοι εδώ αυτή τη στιγμή.</string>
     <string name="advanced_no_unique_supply">Δεν υπάρχει διαθέσιμη μοναδική έξοδος εδώ αυτή τη στιγμή.</string>
     <string name="advanced_providers_note">Οι λειτουργίες Ιστός και Ροή χρησιμοποιούν και τα δύο. Η λειτουργία Αυτόματο χρησιμοποιεί μόνο το μέγιστο.</string>
+    <string name="advanced_remove_provider">Αφαίρεση παρόχου</string>
     <string name="advanced_remove_slow_providers">Αφαίρεση αργών παρόχων</string>
     <string name="advanced_reset_defaults">Επαναφορά προεπιλογών</string>
     <string name="advanced_residential_only">Μόνο οικιακές έξοδοι</string>
@@ -51,8 +52,12 @@
     <string name="advanced_residential_requires_pro">Το «Μόνο οικιακές έξοδοι» είναι μέρος του Pro.</string>
     <string name="advanced_speed">Ταχύτητα</string>
     <string name="advanced_speed_check">Έλεγχος ταχύτητας</string>
-    <string name="advanced_speed_check_empty">Εκτελέστε μια δοκιμή για να δείτε εδώ κάθε πάροχο.</string>
     <string name="advanced_speed_check_note">Μετρήστε την καθυστέρηση και την ταχύτητα μέσω κάθε συνδεδεμένου παρόχου και, στη συνέχεια, αφαιρέστε τους αργούς.</string>
+    <string name="advanced_speed_connect_first">Συνδεθείτε για να δοκιμάσετε τους παρόχους σας.</string>
+    <string name="advanced_speed_no_answer">Καμία απάντηση</string>
+    <string name="advanced_speed_testing_latency">Δοκιμή καθυστέρησης…</string>
+    <string name="advanced_speed_testing_speed">Δοκιμή ταχύτητας…</string>
+    <string name="advanced_speed_waiting">Σε αναμονή</string>
     <string name="advanced_test_providers">Δοκιμή συνδεδεμένων παρόχων</string>
     <string name="advanced_testing_providers">Δοκιμή…</string>
     <string name="advanced_unique_ip">Μοναδική IP</string>
@@ -309,6 +314,7 @@
     <string name="community_edition_details">Συμμετέχετε στο δίκτυο και αποκτήστε δωρεάν πρόσβαση στην έκδοση κοινότητας.</string>
     <string name="companion">Συμβαλλόμενος</string>
     <string name="conn_failed">Δεν ήταν δυνατή η σύνδεση</string>
+    <string name="conn_finding_providers">Αναζήτηση παρόχων…</string>
     <string name="conn_not_protected">Η κίνηση του διαδικτύου σας δεν προστατεύεται.</string>
     <string name="connect">Σύνδεση</string>
     <string name="connect_and_open">Σύνδεση και άνοιγμα συνδέσμου</string>

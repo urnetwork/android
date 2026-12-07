@@ -44,6 +44,7 @@
     <string name="advanced_no_residential_supply">لا تتوفر مخارج سكنية هنا حاليًا.</string>
     <string name="advanced_no_unique_supply">لا يتوفر مخرج فريد هنا حاليًا.</string>
     <string name="advanced_providers_note">يستخدم «الويب» و«البث» كلا الحدّين. ويستخدم «تلقائي» الحد الأقصى فقط.</string>
+    <string name="advanced_remove_provider">إزالة المزود</string>
     <string name="advanced_remove_slow_providers">إزالة المزودين البطيئين</string>
     <string name="advanced_reset_defaults">استعادة الإعدادات الافتراضية</string>
     <string name="advanced_residential_only">مخارج سكنية فقط</string>
@@ -51,8 +52,12 @@
     <string name="advanced_residential_requires_pro">«مخارج سكنية فقط» جزء من Pro.</string>
     <string name="advanced_speed">السرعة</string>
     <string name="advanced_speed_check">فحص السرعة</string>
-    <string name="advanced_speed_check_empty">شغّل اختبارًا لترى كل مزود هنا.</string>
     <string name="advanced_speed_check_note">قِس زمن الاستجابة والسرعة عبر كل مزود متصل، ثم أزِل المزودين البطيئين.</string>
+    <string name="advanced_speed_connect_first">اتصل لاختبار المزودين.</string>
+    <string name="advanced_speed_no_answer">لا استجابة</string>
+    <string name="advanced_speed_testing_latency">جارٍ اختبار زمن الاستجابة…</string>
+    <string name="advanced_speed_testing_speed">جارٍ اختبار السرعة…</string>
+    <string name="advanced_speed_waiting">في الانتظار</string>
     <string name="advanced_test_providers">اختبار المزودين المتصلين</string>
     <string name="advanced_testing_providers">جارٍ الاختبار…</string>
     <string name="advanced_unique_ip">IP فريد</string>
@@ -309,6 +314,7 @@
     <string name="community_edition_details">شارك في الشبكة واحصل على وصول مجاني إلى إصدار المجتمع.</string>
     <string name="companion">الطرف المقابل</string>
     <string name="conn_failed">تعذّر الاتصال</string>
+    <string name="conn_finding_providers">جارٍ البحث عن مزودين…</string>
     <string name="conn_not_protected">حركة الإنترنت لديك غير محمية.</string>
     <string name="connect">اربط</string>
     <string name="connect_and_open">الاتصال وفتح الرابط</string>

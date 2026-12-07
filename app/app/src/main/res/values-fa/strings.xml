@@ -44,6 +44,7 @@
     <string name="advanced_no_residential_supply">در حال حاضر هیچ خروجی خانگی‌ای اینجا در دسترس نیست.</string>
     <string name="advanced_no_unique_supply">در حال حاضر هیچ خروجی منحصربه‌فردی اینجا در دسترس نیست.</string>
     <string name="advanced_providers_note">«وب» و «استریم» از هر دو استفاده می‌کنند. «خودکار» فقط از حداکثر استفاده می‌کند.</string>
+    <string name="advanced_remove_provider">حذف ارائه‌دهنده</string>
     <string name="advanced_remove_slow_providers">حذف ارائه‌دهندگان کند</string>
     <string name="advanced_reset_defaults">بازنشانی به پیش‌فرض‌ها</string>
     <string name="advanced_residential_only">فقط خروجی‌های خانگی</string>
@@ -51,8 +52,12 @@
     <string name="advanced_residential_requires_pro">«فقط خروجی‌های خانگی» بخشی از Pro است.</string>
     <string name="advanced_speed">سرعت</string>
     <string name="advanced_speed_check">بررسی سرعت</string>
-    <string name="advanced_speed_check_empty">یک آزمایش اجرا کنید تا هر ارائه‌دهنده را اینجا ببینید.</string>
     <string name="advanced_speed_check_note">تأخیر و سرعت را از طریق هر ارائه‌دهندهٔ متصل اندازه بگیرید، سپس کندها را حذف کنید.</string>
+    <string name="advanced_speed_connect_first">برای آزمایش ارائه‌دهندگان خود وصل شوید.</string>
+    <string name="advanced_speed_no_answer">بدون پاسخ</string>
+    <string name="advanced_speed_testing_latency">در حال آزمایش تأخیر…</string>
+    <string name="advanced_speed_testing_speed">در حال آزمایش سرعت…</string>
+    <string name="advanced_speed_waiting">در انتظار</string>
     <string name="advanced_test_providers">آزمایش ارائه‌دهندگان متصل</string>
     <string name="advanced_testing_providers">در حال آزمایش…</string>
     <string name="advanced_unique_ip">IP منحصربه‌فرد</string>
@@ -309,6 +314,7 @@
     <string name="community_edition_details">به نسخهٔ جامعه دسترسی رایگان داشته باشید.</string>
     <string name="companion">همراه</string>
     <string name="conn_failed">اتصال برقرار نشد</string>
+    <string name="conn_finding_providers">در حال یافتن ارائه‌دهندگان…</string>
     <string name="conn_not_protected">ترافیک اینترنت شما محافظت نمی‌شود.</string>
     <string name="connect">اتصال</string>
     <string name="connect_and_open">اتصال و باز کردن لینک</string>

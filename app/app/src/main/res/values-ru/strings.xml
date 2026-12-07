@@ -44,6 +44,7 @@
     <string name="advanced_no_residential_supply">Сейчас здесь нет доступных резидентных выходов.</string>
     <string name="advanced_no_unique_supply">Сейчас здесь нет свободного уникального выхода.</string>
     <string name="advanced_providers_note">Режимы «Веб» и «Стриминг» используют оба значения, «Авто» — только максимум.</string>
+    <string name="advanced_remove_provider">Убрать провайдера</string>
     <string name="advanced_remove_slow_providers">Убрать медленных провайдеров</string>
     <string name="advanced_reset_defaults">Вернуть значения по умолчанию</string>
     <string name="advanced_residential_only">Только резидентные выходы</string>
@@ -51,8 +52,12 @@
     <string name="advanced_residential_requires_pro">Функция «Только резидентные выходы» входит в Pro.</string>
     <string name="advanced_speed">Скорость</string>
     <string name="advanced_speed_check">Проверка скорости</string>
-    <string name="advanced_speed_check_empty">Запустите проверку, чтобы увидеть здесь каждого провайдера.</string>
     <string name="advanced_speed_check_note">Измерьте задержку и скорость через каждого подключённого провайдера, затем уберите медленных.</string>
+    <string name="advanced_speed_connect_first">Подключитесь, чтобы проверить провайдеров.</string>
+    <string name="advanced_speed_no_answer">Нет ответа</string>
+    <string name="advanced_speed_testing_latency">Проверка задержки…</string>
+    <string name="advanced_speed_testing_speed">Проверка скорости…</string>
+    <string name="advanced_speed_waiting">Ожидание</string>
     <string name="advanced_test_providers">Проверить подключённых провайдеров</string>
     <string name="advanced_testing_providers">Проверка…</string>
     <string name="advanced_unique_ip">Уникальный IP</string>
@@ -309,6 +314,7 @@
     <string name="community_edition_details">Получите бесплатный доступ к версии для сообщества.</string>
     <string name="companion">Партнёр</string>
     <string name="conn_failed">Не удалось подключиться</string>
+    <string name="conn_finding_providers">Поиск провайдеров…</string>
     <string name="conn_not_protected">Ваш интернет-трафик не защищён.</string>
     <string name="connect">Подключить</string>
     <string name="connect_and_open">Подключиться и открыть ссылку</string>

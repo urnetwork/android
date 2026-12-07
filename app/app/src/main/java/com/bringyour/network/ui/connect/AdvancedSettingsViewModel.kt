@@ -6,7 +6,7 @@ import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.bringyour.network.DeviceManager
-import com.bringyour.network.ui.connection_region.platformCountryName
+import com.bringyour.network.ui.connect.providerlocations.providerPlaceLabel
 import com.bringyour.sdk.ConnectLocation
 import com.bringyour.sdk.DeviceLocal
 import com.bringyour.sdk.LocalState
@@ -55,21 +55,56 @@ data class AdvancedSettingsState(
 )
 
 /**
- * A connected provider's speed check row (sdk ProviderSpeedResult): where it
- * is, its latency and speed when measured, and whether it is slow compared
- * with the rest.
+ * A provider's state in the speed check (sdk ProviderSpeedState*): waiting
+ * until the test reaches it (and again, with its latency, until its
+ * download), testing its latency, testing its speed, done, or no answer to
+ * any ping.
+ */
+enum class ProviderSpeedRowState {
+    WAITING,
+    TESTING_LATENCY,
+    TESTING_SPEED,
+    DONE,
+    NO_ANSWER,
+}
+
+/** The row state of an sdk ProviderSpeedState* value; an unknown one waits. */
+fun providerSpeedRowState(state: String?): ProviderSpeedRowState = when (state) {
+    Sdk.ProviderSpeedStateTestingLatency -> ProviderSpeedRowState.TESTING_LATENCY
+    Sdk.ProviderSpeedStateTestingSpeed -> ProviderSpeedRowState.TESTING_SPEED
+    Sdk.ProviderSpeedStateDone -> ProviderSpeedRowState.DONE
+    Sdk.ProviderSpeedStateNoAnswer -> ProviderSpeedRowState.NO_ANSWER
+    else -> ProviderSpeedRowState.WAITING
+}
+
+/**
+ * A connected provider's speed check row (sdk ProviderSpeedResult): the
+ * provider, named as the provider list names it, its state in the test, its
+ * latency and speed as they are measured, and once the test is done whether
+ * it is slow compared with the rest.
  */
 data class ProviderSpeedRow(
+    // the row's ClientId, which a remove names
+    val clientId: String,
+    // where it is, as the provider list says it; empty when unknown
     val place: String,
+    val state: ProviderSpeedRowState,
     val latencyMillis: Int?,
     val speedMbps: Int?,
     val slow: Boolean,
 )
 
-/** The speed check as its view controller has it. */
+/**
+ * The speed check as its view controller has it: a row for every connected
+ * provider from the start, in the sdk's order, which never changes while a
+ * test runs.
+ */
 data class ProviderSpeedCheckState(
+    // whether the device is connected: with no connection there is nothing to
+    // test (the sdk's GetConnected; a disconnect ends a test)
+    val connected: Boolean,
     val running: Boolean,
-    // whether a test has completed: before one the table has no rows to show
+    // whether a test has completed
     val tested: Boolean,
     val rows: List<ProviderSpeedRow>,
     val hasSlowProviders: Boolean,
@@ -345,17 +380,20 @@ class AdvancedSettingsViewModel @Inject constructor(
     // the speed check's state again: its listener is a signal only
     private fun reloadSpeedCheck(vc: ProviderSpeedCheckViewController) {
         sdkWork.trySend {
+            // the rows in the sdk's order, as they are
             val results = vc.results
             val rows = mutableListOf<ProviderSpeedRow>()
             for (i in 0 until (results?.len() ?: 0L)) {
                 val result = results?.get(i) ?: continue
-                val country = platformCountryName(result.countryCode.orEmpty()).ifEmpty { result.country.orEmpty() }
                 rows.add(
                     ProviderSpeedRow(
-                        place = listOf(result.city.orEmpty().ifEmpty { result.region.orEmpty() }, country)
-                            .filter { it.isNotEmpty() }
-                            .distinct()
-                            .joinToString(", "),
+                        clientId = result.clientId?.idStr ?: continue,
+                        place = providerPlaceLabel(
+                            city = result.city.orEmpty(),
+                            region = result.region.orEmpty(),
+                            country = result.country.orEmpty(),
+                        ),
+                        state = providerSpeedRowState(result.state),
                         latencyMillis = if (result.hasLatency) result.latencyMillis.roundToInt() else null,
                         // bits per second over a million: Mbps
                         speedMbps = if (result.hasSpeed) (result.speedBytesPerSecond * 8 / 1e6).roundToInt() else null,
@@ -364,6 +402,7 @@ class AdvancedSettingsViewModel @Inject constructor(
                 )
             }
             val read = ProviderSpeedCheckState(
+                connected = vc.connected,
                 running = vc.running,
                 tested = vc.tested,
                 rows = rows,
@@ -387,6 +426,15 @@ class AdvancedSettingsViewModel @Inject constructor(
     fun removeSlowProviders() {
         val vc = speedCheckVc ?: return
         sdkWork.trySend { vc.removeSlowProviders() }
+    }
+
+    /**
+     * Disconnects one provider, a row's swipe-to-reveal remove: the sdk drops
+     * its row at once and skips the rest of its test.
+     */
+    fun removeSpeedCheckProvider(clientId: String) {
+        val vc = speedCheckVc ?: return
+        sdkWork.trySend { vc.removeProvider(clientId) }
     }
 
     override fun onCleared() {

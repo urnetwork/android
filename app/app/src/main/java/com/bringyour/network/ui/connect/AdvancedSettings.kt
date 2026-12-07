@@ -40,6 +40,7 @@ import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
@@ -67,6 +68,7 @@ import com.bringyour.network.ui.Route
 import com.bringyour.network.ui.components.ButtonStyle
 import com.bringyour.network.ui.components.FoldSafeAlertDialog
 import com.bringyour.network.ui.components.FoldSafeModalBottomSheet
+import com.bringyour.network.ui.components.SwipeToRevealRow
 import com.bringyour.network.ui.components.URButton
 import com.bringyour.network.ui.components.URSwitch
 import com.bringyour.network.ui.components.buttonTextStyle
@@ -283,6 +285,7 @@ fun AdvancedSettingsSheet(
                     speedCheck = viewModel.speedCheck,
                     test = viewModel::testConnectedProviders,
                     removeSlow = viewModel::removeSlowProviders,
+                    removeProvider = viewModel::removeSpeedCheckProvider,
                 )
                 AdvancedSection(title = stringResource(id = R.string.advanced_mobile_carrier)) {
                     AdvancedLinkRow(
@@ -477,14 +480,19 @@ private fun AdvancedSpeedCheckSection(
     speedCheck: ProviderSpeedCheckState?,
     test: () -> Unit,
     removeSlow: () -> Unit,
+    // disconnects one provider by its client id: a row's remove
+    removeProvider: (String) -> Unit,
 ) {
     val running = speedCheck?.running == true
+    val connected = speedCheck?.connected == true
+    val rows = speedCheck?.rows.orEmpty()
     AdvancedSection(title = stringResource(id = R.string.advanced_speed_check)) {
         AdvancedNote(stringResource(id = R.string.advanced_speed_check_note))
         URButton(
             onClick = test,
             style = ButtonStyle.OUTLINE,
-            enabled = speedCheck != null && !running,
+            // a test needs a connection and its providers
+            enabled = speedCheck != null && !running && connected && rows.isNotEmpty(),
             borderColor = BlueMedium,
             modifier = Modifier.fillMaxWidth(),
         ) { _ ->
@@ -501,25 +509,30 @@ private fun AdvancedSpeedCheckSection(
             AdvancedTableHeading(stringResource(id = R.string.advanced_latency), Modifier.weight(1f))
             AdvancedTableHeading(stringResource(id = R.string.advanced_speed), Modifier.weight(1f))
         }
-        val rows = speedCheck?.rows.orEmpty()
-        if (speedCheck?.tested != true || rows.isEmpty()) {
-            AdvancedNote(stringResource(id = R.string.advanced_speed_check_empty))
+        if (speedCheck == null) {
+            // the view controller has not answered yet: nothing to say
+        } else if (!connected) {
+            AdvancedNote(stringResource(id = R.string.advanced_speed_connect_first))
+        } else if (rows.isEmpty()) {
+            AdvancedNote(stringResource(id = R.string.conn_finding_providers))
         } else {
-            rows.forEach { row ->
-                // a slow provider reads in the warning color
-                val color = if (row.slow) Amber else TextPrimary
-                Row(modifier = Modifier.fillMaxWidth()) {
-                    AdvancedTableCell(row.place, color, Modifier.weight(1.4f))
-                    AdvancedTableCell(
-                        row.latencyMillis?.let { stringResource(id = R.string.dns_lookup_latency, it) } ?: "–",
-                        color,
-                        Modifier.weight(1f)
-                    )
-                    AdvancedTableCell(
-                        row.speedMbps?.let { stringResource(id = R.string.provide_share_speed_mbps, it) } ?: "–",
-                        color,
-                        Modifier.weight(1f)
-                    )
+            // a row for every connected provider from the start, in the sdk's
+            // order, each updating in place as the test reaches it. A row
+            // swipes to reveal its remove, as the provider list's rows do, and
+            // TalkBack offers the remove as the row's action.
+            val removeLabel = stringResource(id = R.string.advanced_remove_provider)
+            Column(modifier = Modifier.fillMaxWidth()) {
+                rows.forEach { row ->
+                    key(row.clientId) {
+                        SwipeToRevealRow(
+                            onAction = { removeProvider(row.clientId) },
+                            accessibilityLabel = removeLabel,
+                            mergeDescendants = true,
+                            containerColor = SheetCardBackground,
+                        ) {
+                            AdvancedSpeedRow(row)
+                        }
+                    }
                 }
             }
         }
@@ -534,18 +547,75 @@ private fun AdvancedSpeedCheckSection(
     }
 }
 
+/**
+ * A provider's row in the speed check: where it is, then its state. Its
+ * latency and speed show as they are measured, and its status where one is
+ * still to come: waiting, testing its latency, testing its speed, or no
+ * answer. A done row shows both, in the warning color when it is slow.
+ */
+@Composable
+private fun AdvancedSpeedRow(row: ProviderSpeedRow) {
+    val color = if (row.slow) Amber else TextPrimary
+    val latency = row.latencyMillis?.let { stringResource(id = R.string.dns_lookup_latency, it) }
+    val speed = row.speedMbps?.let { stringResource(id = R.string.provide_share_speed_mbps, it) }
+    Row(
+        // tall enough for the swipe's remove button
+        modifier = Modifier
+            .fillMaxWidth()
+            .heightIn(min = 48.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        AdvancedTableCell(
+            row.place.ifEmpty { stringResource(id = R.string.provider_location_unknown) },
+            color,
+            Modifier.weight(1.4f)
+        )
+        when (row.state) {
+            ProviderSpeedRowState.DONE -> {
+                AdvancedTableCell(latency ?: "–", color, Modifier.weight(1f))
+                AdvancedTableCell(speed ?: "–", color, Modifier.weight(1f))
+            }
+            ProviderSpeedRowState.NO_ANSWER -> {
+                AdvancedTableCell(
+                    stringResource(id = R.string.advanced_speed_no_answer),
+                    Amber,
+                    Modifier.weight(2f),
+                    maxLines = 2
+                )
+            }
+            ProviderSpeedRowState.WAITING,
+            ProviderSpeedRowState.TESTING_LATENCY,
+            ProviderSpeedRowState.TESTING_SPEED -> {
+                val status = stringResource(
+                    id = when (row.state) {
+                        ProviderSpeedRowState.TESTING_LATENCY -> R.string.advanced_speed_testing_latency
+                        ProviderSpeedRowState.TESTING_SPEED -> R.string.advanced_speed_testing_speed
+                        else -> R.string.advanced_speed_waiting
+                    }
+                )
+                if (latency == null) {
+                    AdvancedTableCell(status, TextMuted, Modifier.weight(2f), maxLines = 2)
+                } else {
+                    AdvancedTableCell(latency, TextPrimary, Modifier.weight(1f))
+                    AdvancedTableCell(status, TextMuted, Modifier.weight(1f), maxLines = 2)
+                }
+            }
+        }
+    }
+}
+
 @Composable
 private fun AdvancedTableHeading(text: String, modifier: Modifier) {
     Text(text, style = MaterialTheme.typography.bodySmall, color = TextMuted, modifier = modifier)
 }
 
 @Composable
-private fun AdvancedTableCell(text: String, color: Color, modifier: Modifier) {
+private fun AdvancedTableCell(text: String, color: Color, modifier: Modifier, maxLines: Int = 1) {
     Text(
         text,
         style = MaterialTheme.typography.bodySmall,
         color = color,
-        maxLines = 1,
+        maxLines = maxLines,
         overflow = TextOverflow.Ellipsis,
         modifier = modifier
     )

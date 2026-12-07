@@ -44,6 +44,7 @@
     <string name="advanced_no_residential_supply">Hiện không có điểm thoát dân cư nào ở đây.</string>
     <string name="advanced_no_unique_supply">Hiện không có điểm thoát riêng biệt nào ở đây.</string>
     <string name="advanced_providers_note">Web và Phát trực tuyến dùng cả hai. Tự động chỉ dùng mức tối đa.</string>
+    <string name="advanced_remove_provider">Xóa nhà cung cấp</string>
     <string name="advanced_remove_slow_providers">Xóa nhà cung cấp chậm</string>
     <string name="advanced_reset_defaults">Đặt lại về mặc định</string>
     <string name="advanced_residential_only">Chỉ điểm thoát dân cư</string>
@@ -51,8 +52,12 @@
     <string name="advanced_residential_requires_pro">“Chỉ điểm thoát dân cư” thuộc gói Pro.</string>
     <string name="advanced_speed">Tốc độ</string>
     <string name="advanced_speed_check">Kiểm tra tốc độ</string>
-    <string name="advanced_speed_check_empty">Chạy kiểm tra để xem từng nhà cung cấp tại đây.</string>
     <string name="advanced_speed_check_note">Đo độ trễ và tốc độ qua từng nhà cung cấp đang kết nối, rồi bỏ những nhà cung cấp chậm.</string>
+    <string name="advanced_speed_connect_first">Kết nối để kiểm tra các nhà cung cấp của bạn.</string>
+    <string name="advanced_speed_no_answer">Không phản hồi</string>
+    <string name="advanced_speed_testing_latency">Đang kiểm tra độ trễ…</string>
+    <string name="advanced_speed_testing_speed">Đang kiểm tra tốc độ…</string>
+    <string name="advanced_speed_waiting">Đang chờ</string>
     <string name="advanced_test_providers">Kiểm tra các nhà cung cấp đang kết nối</string>
     <string name="advanced_testing_providers">Đang kiểm tra…</string>
     <string name="advanced_unique_ip">IP riêng biệt</string>
@@ -309,6 +314,7 @@
     <string name="community_edition_details">Nhận quyền truy cập miễn phí vào phiên bản cộng đồng.</string>
     <string name="companion">Đối tác</string>
     <string name="conn_failed">Không thể kết nối</string>
+    <string name="conn_finding_providers">Đang tìm nhà cung cấp…</string>
     <string name="conn_not_protected">Lưu lượng internet của bạn không được bảo vệ.</string>
     <string name="connect">Kết nối</string>
     <string name="connect_and_open">Kết nối và mở liên kết</string>

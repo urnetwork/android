@@ -44,6 +44,7 @@
     <string name="advanced_no_residential_supply">ขณะนี้ไม่มีทางออกแบบที่อยู่อาศัยให้ใช้ที่นี่</string>
     <string name="advanced_no_unique_supply">ขณะนี้ไม่มีทางออกที่ไม่ซ้ำให้ใช้ที่นี่</string>
     <string name="advanced_providers_note">โหมดเว็บและสตรีมมิงใช้ทั้งสองค่า โหมดอัตโนมัติใช้เฉพาะค่าสูงสุด</string>
+    <string name="advanced_remove_provider">นำผู้ให้บริการออก</string>
     <string name="advanced_remove_slow_providers">นำผู้ให้บริการที่ช้าออก</string>
     <string name="advanced_reset_defaults">รีเซ็ตเป็นค่าเริ่มต้น</string>
     <string name="advanced_residential_only">เฉพาะทางออกแบบที่อยู่อาศัย</string>
@@ -51,8 +52,12 @@
     <string name="advanced_residential_requires_pro">“เฉพาะทางออกแบบที่อยู่อาศัย” เป็นส่วนหนึ่งของ Pro</string>
     <string name="advanced_speed">ความเร็ว</string>
     <string name="advanced_speed_check">ตรวจสอบความเร็ว</string>
-    <string name="advanced_speed_check_empty">เรียกใช้การทดสอบเพื่อดูผู้ให้บริการแต่ละรายที่นี่</string>
     <string name="advanced_speed_check_note">วัดความหน่วงและความเร็วผ่านผู้ให้บริการแต่ละรายที่เชื่อมต่ออยู่ แล้วตัดรายที่ช้าออก</string>
+    <string name="advanced_speed_connect_first">เชื่อมต่อเพื่อทดสอบผู้ให้บริการของคุณ</string>
+    <string name="advanced_speed_no_answer">ไม่มีการตอบสนอง</string>
+    <string name="advanced_speed_testing_latency">กำลังทดสอบความหน่วง…</string>
+    <string name="advanced_speed_testing_speed">กำลังทดสอบความเร็ว…</string>
+    <string name="advanced_speed_waiting">กำลังรอ</string>
     <string name="advanced_test_providers">ทดสอบผู้ให้บริการที่เชื่อมต่ออยู่</string>
     <string name="advanced_testing_providers">กำลังทดสอบ…</string>
     <string name="advanced_unique_ip">IP ที่ไม่ซ้ำ</string>
@@ -309,6 +314,7 @@
     <string name="community_edition_details">เข้าร่วมเครือข่ายและรับสิทธิ์เข้าถึงฉบับชุมชนฟรี</string>
     <string name="companion">คู่สัญญา</string>
     <string name="conn_failed">เชื่อมต่อไม่ได้</string>
+    <string name="conn_finding_providers">กำลังค้นหาผู้ให้บริการ…</string>
     <string name="conn_not_protected">ทราฟฟิกอินเทอร์เน็ตของคุณไม่ได้รับการป้องกัน</string>
     <string name="connect">เชื่อมต่อ</string>
     <string name="connect_and_open">เชื่อมต่อและเปิดลิงก์</string>

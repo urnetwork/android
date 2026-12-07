@@ -44,6 +44,7 @@
     <string name="advanced_no_residential_supply">Hakuna njia za kutoka za makazi zinazopatikana hapa kwa sasa.</string>
     <string name="advanced_no_unique_supply">Hakuna njia ya kipekee ya kutoka inayopatikana hapa kwa sasa.</string>
     <string name="advanced_providers_note">\"Wavuti\" na \"Utiririshaji\" hutumia zote mbili. \"Moja kwa moja\" hutumia idadi ya juu pekee.</string>
+    <string name="advanced_remove_provider">Ondoa mtoa huduma</string>
     <string name="advanced_remove_slow_providers">Ondoa watoa huduma walio polepole</string>
     <string name="advanced_reset_defaults">Rejesha chaguomsingi</string>
     <string name="advanced_residential_only">Njia za kutoka za makazi pekee</string>
@@ -51,8 +52,12 @@
     <string name="advanced_residential_requires_pro">\"Njia za kutoka za makazi pekee\" ni sehemu ya Pro.</string>
     <string name="advanced_speed">Kasi</string>
     <string name="advanced_speed_check">Ukaguzi wa kasi</string>
-    <string name="advanced_speed_check_empty">Endesha jaribio ili kuona kila mtoa huduma hapa.</string>
     <string name="advanced_speed_check_note">Pima muda wa kusubiri na kasi kupitia kila mtoa huduma aliyeunganishwa, kisha ondoa walio polepole.</string>
+    <string name="advanced_speed_connect_first">Unganisha ili kujaribu watoa huduma wako.</string>
+    <string name="advanced_speed_no_answer">Hakuna jibu</string>
+    <string name="advanced_speed_testing_latency">Inajaribu muda wa kusubiri…</string>
+    <string name="advanced_speed_testing_speed">Inajaribu kasi…</string>
+    <string name="advanced_speed_waiting">Inasubiri</string>
     <string name="advanced_test_providers">Jaribu watoa huduma waliounganishwa</string>
     <string name="advanced_testing_providers">Inajaribu…</string>
     <string name="advanced_unique_ip">IP ya kipekee</string>
@@ -309,6 +314,7 @@
     <string name="community_edition_details">Shiriki katika mtandao na upate ufikiaji wa bure wa toleo la jamii.</string>
     <string name="companion">Mshirika</string>
     <string name="conn_failed">Imeshindwa kuunganisha</string>
+    <string name="conn_finding_providers">Inatafuta watoa huduma…</string>
     <string name="conn_not_protected">Trafiki yako ya intaneti hailindwi.</string>
     <string name="connect">Unganisha</string>
     <string name="connect_and_open">Unganisha na ufungue kiungo</string>
