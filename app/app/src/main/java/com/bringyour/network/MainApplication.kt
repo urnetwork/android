@@ -1,6 +1,7 @@
 package com.bringyour.network
 
 import android.annotation.SuppressLint
+import android.app.Activity
 import android.app.ActivityManager
 import android.app.Application
 import android.content.Intent
@@ -15,6 +16,7 @@ import android.net.VpnService
 import android.os.BatteryManager
 import android.os.Build
 import android.os.Handler
+import android.os.HandlerThread
 import android.os.Looper
 import android.os.PowerManager
 import android.os.SystemClock
@@ -32,14 +34,17 @@ import java.net.URL
 import androidx.core.content.ContextCompat
 import androidx.annotation.RequiresApi
 import androidx.lifecycle.DefaultLifecycleObserver
+import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.ProcessLifecycleOwner
+import androidx.work.Configuration
 import androidx.work.WorkManager
 import com.bringyour.network.location.MockLocationController
 import com.bringyour.network.location.MockLocationFeeder
 import com.bringyour.network.ui.login.SignInNotices
+import com.bringyour.network.ui.login.BrowserSignInProvider
 import com.bringyour.network.ui.login.SsoProvider
-import com.bringyour.network.ui.login.microsoftSignInStore
+import com.bringyour.network.ui.login.browserSignInStore
 import com.bringyour.network.ui.login.ssoOAuthAttempts
 import com.bringyour.network.ui.login.toVerifySendError
 import com.bringyour.network.ui.shared.models.ProvideNetworkMode
@@ -55,7 +60,13 @@ import dagger.hilt.android.HiltAndroidApp
 import java.io.File
 import java.lang.ref.WeakReference
 import javax.inject.Inject
+import java.util.concurrent.Executors
+import kotlin.concurrent.thread
+import kotlin.coroutines.resume
 import kotlin.math.min
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.suspendCancellableCoroutine
+import kotlinx.coroutines.withContext
 import com.bringyour.network.ui.connect.AccountSignInNotices
 import com.bringyour.network.ui.connect.connectRequested
 import com.bringyour.network.ui.connect.runOnDevice
@@ -85,7 +96,7 @@ private class DefaultNetworkTelephonyCallback(
 
 
 @HiltAndroidApp
-class MainApplication : Application() {
+class MainApplication : Application(), Configuration.Provider {
     internal companion object {
         const val VPN_STATE_BURST_COALESCE_MILLIS = 20L
         // distinct from MainService.NOTIFICATION_ID so it outlives the service notification
@@ -284,6 +295,20 @@ class MainApplication : Application() {
     // updatePerformanceDegraded / addThermalStatusListener)
     private var thermalDegraded = false
     private var dataSaverDegraded = false
+    private val dataSaverState = DataSaverState(
+        readRestriction = {
+            when (getSystemService(ConnectivityManager::class.java).restrictBackgroundStatus) {
+                ConnectivityManager.RESTRICT_BACKGROUND_STATUS_ENABLED ->
+                    BackgroundDataRestriction.ENABLED
+                ConnectivityManager.RESTRICT_BACKGROUND_STATUS_WHITELISTED ->
+                    BackgroundDataRestriction.ALLOWLISTED
+                else -> BackgroundDataRestriction.DISABLED
+            }
+        },
+        readActiveNetworkMetered = {
+            getSystemService(ConnectivityManager::class.java).isActiveNetworkMetered
+        },
+    )
     private var defaultNetworkDegraded = false
     // the physical default's own NOT_METERED (see addDefaultNetworkCallback);
     // null while no physical default is tracked
@@ -510,6 +535,14 @@ class MainApplication : Application() {
     @Inject
     lateinit var hotspotProxyManager: HotspotProxyManager
 
+    // a device joining the hotspot proxy, notified while the screen's switch is on
+    @Inject
+    lateinit var hotspotProxyJoinNotifications: HotspotProxyJoinNotifications
+
+    // the trial reminder, withdrawn at a sign-out
+    @Inject
+    lateinit var trialReminders: com.bringyour.network.ui.upgrade.TrialReminders
+
     var vpnRequestStart: Boolean = false
         private set
 
@@ -523,8 +556,9 @@ class MainApplication : Application() {
     // Coalesce them on the main looper and make the service start idempotent.
     private var vpnServiceUpdatePosted: Boolean = false
     private var vpnServiceUpdateGeneration: Long = 0
-    @Volatile
-    private var systemAlwaysOnVpn: Boolean = false
+    // the system's Always-on VPN as the app acts on it (systemAlwaysOnState)
+    private val systemAlwaysOnVpn: Boolean
+        get() = systemAlwaysOnState.active
     private var alwaysOnConnectRequestedDevice: DeviceLocal? = null
 
     var vpnRequestStartListener: (() -> Unit)? = null
@@ -534,6 +568,50 @@ class MainApplication : Application() {
 //    private var connectEnabled: Boolean = false
 
     private val mainHandler by lazy(LazyThreadSafetyMode.NONE) { Handler(mainLooper) }
+
+    /**
+     * The VPN start path's binder calls, off the main thread, one at a time in
+     * the order asked (VpnStartQueue): VpnService.prepare here and in
+     * MainActivity, the tunnel's establish in MainService. Its answers come
+     * back on the main thread. Loads nothing: the Always-on guard uses it
+     * before first unlock.
+     */
+    internal val vpnStartQueue = VpnStartQueue(
+        executor = Executors.newSingleThreadExecutor { work ->
+            Thread(work, "vpn-start").apply { isDaemon = true }
+        },
+        postToMain = { work -> mainHandler.post(work) },
+    )
+
+    // binder calls the app makes on its own at the startup, off the main
+    // thread on a thread of their own, in order: the physical network
+    // snapshot of the offline callback's registration
+    // (physicalNetworkRegistration)
+    private val systemCallQueue = VpnStartQueue(
+        executor = Executors.newSingleThreadExecutor { work ->
+            Thread(work, "system-call").apply { isDaemon = true }
+        },
+        postToMain = { work -> mainHandler.post(work) },
+    )
+
+    // the offline callback's registration after its snapshot (addOfflineCallback)
+    private val physicalNetworkRegistration = PhysicalNetworkRegistration(systemCallQueue)
+
+    // whether this app is the prepared VPN, asked off the main thread for a
+    // start and a reconnect: VpnService.prepare's consent intent, or null
+    private val vpnStartPrepare = VpnPrepareCheck(vpnStartQueue) { VpnService.prepare(this) }
+
+    // a start's prepare is in flight: another start waits for its answer
+    private var vpnStartPreparePending = false
+
+    // the user's answer to Android's VPN connection request: after a decline,
+    // the app's own starts do not ask again (vpnPermissionDeclined)
+    private val vpnConsentRequests = VpnConsentRequests()
+
+    // whether the system's Always-on VPN is this app's: Android tells the app
+    // nothing when it is turned off in Settings, so it is asked again, on the
+    // VPN start queue, before the app acts on it (confirmSystemAlwaysOnVpn)
+    private val systemAlwaysOnState = VpnAlwaysOnState(vpnStartQueue)
     // Timing lives on these settings, with the shipped values as defaults;
     // nothing in the recovery or tunnel path reads a timing constant.
     private val tunnelRecoveryPolicy = TunnelRecoveryPolicy(TunnelRecoverySettings())
@@ -551,6 +629,58 @@ class MainApplication : Application() {
     @Volatile
     private var applicationStateInitialized = false
     private var applicationStateInitializing = false
+
+    /**
+     * The application's startup (ApplicationStartup): the sdk's own startup on
+     * a thread of its own (prepareSdkStartup), then the rest posted to the main
+     * thread when the sdk's part ends (completeApplicationState): the app's
+     * listeners and the active network space there, the saved session's device
+     * built and configured on the device thread and published back on the main
+     * thread (restoreSavedSession). WorkManager's first getInstance runs on a
+     * thread of its own once the state is ready (startWorkManager).
+     * Application.onCreate only starts it, so the component the process was
+     * started for runs first, within its own deadline, and the main thread
+     * never waits for any of it.
+     *
+     * What may run before the state is ready, and what waits for it:
+     * - Until the saved session's device is published, the device and its
+     *   settings read as signed out (DeviceManager's getters never wait), and
+     *   until initializeApplicationState has run, so does the active network
+     *   space.
+     * - Every screen draws its first frame without waiting and continues its
+     *   creation once the state is ready (whenApplicationStateReady):
+     *   LoginActivity, the launcher, MainActivity, a task the system restores,
+     *   and QuickConnectActivity.
+     * - What acts on the device runs once the state is ready, without holding
+     *   the main thread: MainService's start command, the tile's tap and its
+     *   listening, the notification's disconnect, the boot, package and unlock
+     *   restores, a sign-out, and a widget's entry (awaitApplicationState).
+     * - A worker thread waits off the main thread (awaitApplicationStateReady).
+     */
+    private val applicationStartup = ApplicationStartup(
+        prepare = { prepareSdkStartup() },
+        runOnStartupThread = { work -> thread(name = "app-startup") { work() } },
+        // the completion, on the main thread. A handler of its own: this runs
+        // on the startup thread, and mainHandler is created on the main thread
+        onPrepared = { Handler(Looper.getMainLooper()).post { completeApplicationState() } },
+    )
+    private val applicationStartupSettings = ApplicationStartupSettings()
+
+    /**
+     * The devices built and configured off the main thread and published on
+     * it (DeviceRestore): the saved sessions' (restoreSavedSession), the
+     * startup's and a network space change's, and a sign-in's (initDevice).
+     * One device thread, so they are built one at a time, in the order they
+     * began.
+     */
+    private val deviceRestoreExecutor by lazy {
+        Executors.newSingleThreadExecutor { Thread(it, "device-restore") }
+    }
+    private val deviceRestore = DeviceRestore(
+        runOnDeviceThread = { work -> deviceRestoreExecutor.execute(work) },
+        // a handler of its own: this runs on the device thread
+        runOnMainThread = { work -> Handler(Looper.getMainLooper()).post(work) },
+    )
 
     // Bound only by the dedicated test runner before onCreate; ordinary app
     // instances retain api alt. Consumed before even persisted spaces load.
@@ -681,8 +811,10 @@ class MainApplication : Application() {
     private fun fetchStartConnectBalance(onBalance: (com.bringyour.network.widgets.WidgetBalanceSnapshot?) -> Unit) {
         val mainHandler = Handler(Looper.getMainLooper())
         val first = com.bringyour.network.ui.connect.FirstBalance(onBalance)
-        val api = device?.api
-        if (api == null) {
+        // the device read from: its balance goes to that device's subscription state alone
+        val readDevice = device
+        val api = readDevice?.api
+        if (readDevice == null || api == null) {
             mainHandler.post { first.offer(null) }
             return
         }
@@ -713,10 +845,38 @@ class MainApplication : Application() {
             // it reads and writes its local state
             if (err == null && result != null) {
                 showLowDataWarningForBalance(result)
+                // and the subscription state, which takes every balance read
+                publishBalanceRead(readDevice, result)
                 // and the re-engagement test's arm and "what changed" items
                 reengage.planAnswered(result)
             }
         })
+    }
+
+    // the balance view models' subscription state takes every balance the app
+    // reads (SubscriptionStateTracker.UpdateBalance): these get the ones read
+    // outside them, with the device each was read from
+    private val balanceReadListeners = java.util.concurrent.CopyOnWriteArrayList<
+        (com.bringyour.sdk.DeviceLocal, com.bringyour.sdk.SubscriptionBalanceResult) -> Unit
+    >()
+
+    /**
+     * Adds a listener for the balances read outside the balance view model:
+     * the start connect read and the widgets' refresh. Called on the main
+     * thread. Returns its removal.
+     */
+    fun addBalanceReadListener(
+        listener: (com.bringyour.sdk.DeviceLocal, com.bringyour.sdk.SubscriptionBalanceResult) -> Unit,
+    ): () -> Unit {
+        balanceReadListeners.add(listener)
+        return { balanceReadListeners.remove(listener) }
+    }
+
+    /** A balance read from [readDevice] outside the balance view model, on any thread: to the listeners, on the main thread. */
+    fun publishBalanceRead(readDevice: com.bringyour.sdk.DeviceLocal, result: com.bringyour.sdk.SubscriptionBalanceResult) {
+        Handler(Looper.getMainLooper()).post {
+            balanceReadListeners.forEach { it(readDevice, result) }
+        }
     }
 
     /** A blocked connect: show the upgrade screen when the app is next in front. */
@@ -892,29 +1052,40 @@ class MainApplication : Application() {
 
     /**
      * Runs the whitelist probe once if a connect failed on an RU cellular path.
-     * Reads the data path and the SIM/network country here. The probe claims the
-     * run on this thread, checking and setting its trigger, cool-down and run in
-     * flight in one step, and runs the bounded network step on its worker. A
-     * probe failure never fails the caller.
+     * The data path and the SIM/network country are binder calls, read off the
+     * caller's thread (the main thread, ConnectViewModel's) on the network
+     * country's thread (networkCountry), where the probe claims the run,
+     * checking and setting its trigger, cool-down and run in flight in one
+     * step, and runs the bounded network step on its worker. A probe failure
+     * never fails the caller.
      */
     fun maybeRunWhitelistProbe(connectFailed: Boolean) {
         if (!connectFailed) {
             return
         }
-        val cellular = isActiveNetworkCellular()
-        val countryIso = runCatching {
-            getSystemService(TelephonyManager::class.java)?.networkCountryIso
-        }.getOrNull()
-        runCatching { whitelistProbe.maybeRun(cellular, countryIso, connectFailed = true) }
-            .onFailure { Log.w(TAG, "whitelist probe failed: ${it.message}") }
+        networkCountry.connectFailed { cellular, countryIso ->
+            runCatching { whitelistProbe.maybeRun(cellular, countryIso, connectFailed = true) }
+                .onFailure { Log.w(TAG, "whitelist probe failed: ${it.message}") }
+        }
     }
 
-    /** Whether the active network carries cellular transport. */
+    /**
+     * Whether the active network carries cellular transport; false when
+     * unknown. Some Android 11 builds refuse ConnectivityManager reads and
+     * registrations with a SecurityException ("Package android does not
+     * belong to <uid>", the platform's own package check), and this ran in
+     * Application.onCreate: Play Android vitals, 28 days to 12-01, had it crash
+     * the app at launch, all on API 30. Binder calls: the startup's thread and
+     * the network country's call it, never the main thread.
+     */
     private fun isActiveNetworkCellular(): Boolean {
         val connectivityManager =
             getSystemService(ConnectivityManager::class.java) ?: return false
-        val network = connectivityManager.activeNetwork ?: return false
-        val capabilities = connectivityManager.getNetworkCapabilities(network) ?: return false
+        val capabilities = runCatching {
+            connectivityManager.activeNetwork?.let { connectivityManager.getNetworkCapabilities(it) }
+        }.onFailure {
+            Log.w(TAG, "active network capabilities unavailable: ${it.message}")
+        }.getOrNull() ?: return false
         return capabilities.hasTransport(NetworkCapabilities.TRANSPORT_CELLULAR)
     }
 
@@ -925,50 +1096,74 @@ class MainApplication : Application() {
      * network; see NetworkCountryReporter. The value never leaves the device.
      */
     private val networkCountryReporter = NetworkCountryReporter(
-        readNetworkCountryIso = {
-            runCatching { getSystemService(TelephonyManager::class.java)?.networkCountryIso }.getOrNull()
-        },
+        readNetworkCountryIso = { readNetworkCountryIso() },
         report = { countryCode ->
             Log.i(TAG, "network country = \"$countryCode\"")
             Sdk.setNetworkCountryCode(countryCode)
         },
     )
+
+    // the network country's thread: the default network callback's
+    // deliveries, the country's reads and its reports to the sdk, one at a
+    // time in order, off the main thread (networkCountry)
+    private val networkCountryHandler by lazy {
+        Handler(HandlerThread(NETWORK_COUNTRY_THREAD_NAME).apply { start() }.looper)
+    }
+
+    // the network country followed on its thread, after the startup's report
+    // (prepareSdkStartup); also the whitelist probe's reads after a failed
+    // connect (maybeRunWhitelistProbe)
+    private val networkCountry = NetworkCountryFollower(
+        reporter = networkCountryReporter,
+        isActiveNetworkCellular = { isActiveNetworkCellular() },
+        readNetworkCountryIso = { readNetworkCountryIso() },
+        countryThread = { work -> networkCountryHandler.post(work) },
+    )
+
+    // set on the main thread, read by its deliveries on the network country's thread
+    @Volatile
     private var networkCountryCallback: ConnectivityManager.NetworkCallback? = null
+
+    /** TelephonyManager.networkCountryIso, a binder call; null when refused. */
+    private fun readNetworkCountryIso(): String? =
+        runCatching { getSystemService(TelephonyManager::class.java)?.networkCountryIso }.getOrNull()
 
     /**
      * Reports the current default network's country, then follows the default
-     * network for the life of the process. It runs before the network space
-     * manager builds its spaces, whose first extender dials already need it,
-     * and it is not tied to the device: the login flow dials too.
+     * network for the life of the process, all on the network country's thread
+     * (networkCountry). The startup reported the country before the network
+     * space manager built its spaces, whose first extender dials already need
+     * it, and this is not tied to the device: the login flow dials too.
      */
     private fun addNetworkCountryCallback() {
         if (networkCountryCallback != null) return
         val connectivityManager = getSystemService(ConnectivityManager::class.java) ?: return
-        // synchronously: the callback's first delivery is posted, and the
-        // spaces built right after this dial before it lands
-        networkCountryReporter.defaultNetworkChanged(isActiveNetworkCellular())
         val callback = object : ConnectivityManager.NetworkCallback() {
             override fun onCapabilitiesChanged(
                 network: Network,
                 networkCapabilities: NetworkCapabilities,
             ) {
                 if (networkCountryCallback !== this) return
-                networkCountryReporter.defaultNetworkChanged(
+                networkCountry.defaultNetworkChanged(
                     networkCapabilities.hasTransport(NetworkCapabilities.TRANSPORT_CELLULAR),
                 )
             }
 
             override fun onLost(network: Network) {
                 if (networkCountryCallback !== this) return
-                networkCountryReporter.defaultNetworkChanged(isCellular = false)
+                networkCountry.defaultNetworkChanged(isCellular = false)
             }
         }
         networkCountryCallback = callback
-        runCatching {
-            connectivityManager.registerDefaultNetworkCallback(callback, Handler(mainLooper))
-        }.onFailure {
-            networkCountryCallback = null
-            Log.w(TAG, "network country callback unavailable: ${it.message}")
+        // the current network's report first, a change since the startup's,
+        // then the callback's deliveries, on the network country's thread
+        networkCountry.follow {
+            runCatching {
+                connectivityManager.registerDefaultNetworkCallback(callback, networkCountryHandler)
+            }.onFailure {
+                networkCountryCallback = null
+                Log.w(TAG, "network country callback unavailable: ${it.message}")
+            }
         }
     }
 
@@ -1039,6 +1234,28 @@ class MainApplication : Application() {
         memoryTrimRelay.onLowMemory()
     }
 
+    /**
+     * WorkManager initializes from this on its first use, in whatever process
+     * and at whatever point that comes: the manifest removes its startup
+     * initializer. A process the system started before the user unlocked
+     * (the VPN service and the boot receiver are direct boot aware) has no
+     * startup initializer run, and the first WorkManager call after the unlock
+     * threw "WorkManager is not initialized properly" (Play Android vitals, 28
+     * days to 12-01: MainApplication.initializeApplicationState lambdas, ~670
+     * reports from ~330 users). A JobScheduler that refuses a job, or a
+     * WorkManager store that cannot open, is logged rather than thrown:
+     * WorkJobReconcile frees the jobs, and nothing the app schedules is worth
+     * a crash at every launch.
+     */
+    override val workManagerConfiguration: Configuration
+        get() = Configuration.Builder()
+            .setSchedulingExceptionHandler { e ->
+                Log.e(TAG, "[work]scheduling refused: ${e.message}", e)
+            }
+            .setInitializationExceptionHandler { e ->
+                Log.e(TAG, "[work]initialization failed: ${e.message}", e)
+            }
+            .build()
 
     override fun onCreate() {
         // First, before anything below can throw: a crash on any start path,
@@ -1063,7 +1280,83 @@ class MainApplication : Application() {
             Log.i(TAG, "Deferring cold application initialization until VPN foreground promotion")
             return
         }
-        ensureApplicationStateInitialized()
+        // the sdk's startup on its own thread, the rest posted to the main
+        // thread when it ends: the component this process was started for (a
+        // job, a widget update, the tile, a broadcast) runs first, within its
+        // deadline (applicationStartup)
+        startApplicationState()
+    }
+
+    /**
+     * Starts the application's startup when nothing has: the sdk's part on the
+     * startup thread, then the rest posted to the main thread. Never before the
+     * user unlocks, whose storage the sdk's part opens. Any thread.
+     */
+    fun startApplicationState() {
+        if (isCredentialStorageUnlocked()) {
+            applicationStartup.start()
+        }
+    }
+
+    /** Whether the application state is ready ([whenApplicationStateReady]). Any thread. */
+    val isApplicationStateReady: Boolean
+        get() = applicationStartup.isReady
+
+    /**
+     * Runs [block] on the main thread once the application state is ready: at
+     * once when it is, and not at all when [owner] is destroyed by then. Starts
+     * the startup when nothing has. Main thread.
+     */
+    fun whenApplicationStateReady(owner: LifecycleOwner?, block: () -> Unit) {
+        val runUnlessDestroyed = {
+            if (owner?.lifecycle?.currentState != Lifecycle.State.DESTROYED) {
+                block()
+            }
+        }
+        if (applicationStartup.isReady) {
+            runUnlessDestroyed()
+            return
+        }
+        startApplicationState()
+        applicationStartup.whenReady {
+            // after the call that finished the startup, not inside it
+            mainHandler.post { runUnlessDestroyed() }
+        }
+    }
+
+    /**
+     * Waits for the application state on a worker thread, at most
+     * ApplicationStartupSettings.workerReadyTimeoutMillis; whether it is ready.
+     * The main thread never waits: it reads whether the state is ready, and
+     * runs what needs it once it is (whenApplicationStateReady); a wait there
+     * would block the completion, which runs on the main thread. Before the
+     * user unlocks there is no state to wait for: false at once.
+     */
+    fun awaitApplicationStateReady(): Boolean {
+        if (!isCredentialStorageUnlocked()) {
+            return applicationStateInitialized
+        }
+        startApplicationState()
+        if (Looper.myLooper() == mainLooper) {
+            return applicationStartup.isReady
+        }
+        return applicationStartup.awaitReady(applicationStartupSettings.workerReadyTimeoutMillis)
+    }
+
+    /**
+     * Suspends until the application state is ready, holding no thread; at
+     * once before the user unlocks, when there is no state to wait for. Starts
+     * the startup when nothing has. Any dispatcher.
+     */
+    suspend fun awaitApplicationState() {
+        if (!isCredentialStorageUnlocked() || applicationStartup.isReady) {
+            return
+        }
+        withContext(Dispatchers.Main) {
+            suspendCancellableCoroutine { continuation ->
+                whenApplicationStateReady(null) { continuation.resume(Unit) }
+            }
+        }
     }
 
     /**
@@ -1082,7 +1375,9 @@ class MainApplication : Application() {
             return
         }
         if (isCredentialStorageUnlocked()) {
-            restoreVpnServiceFromSystemEvent(source)
+            // not held for the startup: BOOT_COMPLETED follows, and holds its
+            // broadcast for the same restore (StartReceiver)
+            restoreVpnServiceFromSystemEventWhenReady(source) {}
             return
         }
         enterDirectBootMode(source)
@@ -1130,11 +1425,15 @@ class MainApplication : Application() {
         }
         if (!isCredentialStorageUnlocked()) return
         removeUserUnlockReceiver()
-        ensureApplicationStateInitialized()
-        directBootState.markCredentialRestoreComplete()
-        restoreVpnServiceFromSystemEvent(source)
-        service?.get()?.onDeviceAvailable()
-        Log.i(TAG, "Direct Boot credential restore complete source=$source")
+        // the sdk's part of the startup begins only now, at the unlock, on its
+        // own thread: the main thread does not wait for it (Play Android
+        // vitals, 60 days to 12-02: ANRs under this restore)
+        whenApplicationStateReady(null) {
+            directBootState.markCredentialRestoreComplete()
+            restoreVpnServiceFromSystemEvent(source)
+            service?.get()?.onDeviceAvailable()
+            Log.i(TAG, "Direct Boot credential restore complete source=$source")
+        }
     }
 
     private fun processStartedForVpnService(): Boolean {
@@ -1162,8 +1461,16 @@ class MainApplication : Application() {
         )
     }
 
-    /** Main-looper initialization deferred only for a cold VPN-service start. */
-    fun ensureApplicationStateInitialized() {
+    /**
+     * The startup's completion, posted to the main thread once the sdk's part
+     * has ended on the startup thread (applicationStartup): the app's
+     * listeners and the active network space here, then the saved session's
+     * device, built off the main thread and published here
+     * (restoreSavedSession). The state is ready once that has ended. Nothing
+     * here waits for another thread: every process start reaches this through
+     * the startup's own post. Main thread.
+     */
+    private fun completeApplicationState() {
         if (applicationStateInitialized || applicationStateInitializing) return
         check(isCredentialStorageUnlocked()) {
             "Credential encrypted application state is unavailable during Direct Boot"
@@ -1171,47 +1478,60 @@ class MainApplication : Application() {
         check(android.os.Looper.myLooper() == mainLooper) {
             "Application state must be initialized on the main looper"
         }
+        // a failed sdk startup ends the process here, as it ended
+        // Application.onCreate before
+        applicationStartup.prepareFailure?.let { throw it }
         applicationStateInitializing = true
         try {
-            initializeApplicationState()
-            applicationStateInitialized = true
-            if (directBootState.credentialRestorePending) {
-                directBootState.markCredentialRestoreComplete()
+            initializeApplicationState {
+                applicationStateInitializing = false
+                applicationStateInitialized = true
+                if (directBootState.credentialRestorePending) {
+                    directBootState.markCredentialRestoreComplete()
+                }
+                // after the state is set: what waited for it may read it
+                applicationStartup.markReady()
+                // WorkManager's start, after the state as before, never on
+                // the main thread
+                thread(name = "work-start") { startWorkManager() }
             }
-        } finally {
+        } catch (e: Throwable) {
             applicationStateInitializing = false
+            throw e
         }
     }
 
     /**
-     * Initializes core application singletons, SDK memory limits, mock location
-     * controllers, and network space managers once credential storage is unlocked.
+     * WorkManager's first getInstance, which opens its database (and loads
+     * kotlin-reflect for it), and the reconcile of the work older builds left
+     * (WorkJobReconcile): on a thread of its own once the application state is
+     * ready, so its workers find the state as before, and never on the main
+     * thread (Play Android vitals, 60 days to 12-04: ANRs under WorkManager's
+     * initialization on the main thread). A later call from the main thread
+     * finds it initialized. Never throws.
      */
-    private fun initializeApplicationState() {
-        addTunnelLifecycleObservers()
-
-        // a new provide power mode in settings decides the pause again
-        providePauseState.onPowerModeChange = {
-            Handler(mainLooper).post {
-                updateProvidePaused()
-            }
+    private fun startWorkManager() {
+        runCatching {
+            // Older builds installed a 15-minute periodic worker whose body
+            // became empty, many times over (WorkJobReconcile). Merely leaving
+            // it registered still wakes the app indefinitely, and its jobs
+            // filled JobScheduler, so remove the work and the jobs it left.
+            WorkJobReconcile.start(this, WorkManager.getInstance(this))
+        }.onFailure {
+            Log.e(TAG, "[work]could not start WorkManager: ${it.message}", it)
         }
+    }
 
-        if (widgetSnapshotWriter == null) {
-            widgetSnapshotWriter = com.bringyour.network.widgets.WidgetSnapshotWriter(
-                this,
-                deviceManager,
-                com.bringyour.network.widgets.GlanceWidgetRefresh(this),
-            ).also { it.start() }
-        }
-        // the Quick Settings tile is active: the system shows it again only
-        // when the app asks, so ask from this process start on, and whenever
-        // a sign in or out, the window or the tunnel changes what it says
-        QuickConnectTileService.follow(this)
-        // the connection reminders follow the same connection, from wherever
-        // it is made (ReengageInAppOwner)
-        reengage.start()
-
+    /**
+     * The sdk's own startup, on the startup thread (applicationStartup): the
+     * memory profile rate, the log directory (gomobile's load), the earlier
+     * processes' exit reasons, the process memory limit and DNS preset catalog,
+     * the network country, the network space manager and the bundled space.
+     * It reads and writes nothing the main thread reads before
+     * initializeApplicationState: the provider's fields are volatile and the
+     * rest is the sdk's own. It never waits on the main thread.
+     */
+    private fun prepareSdkStartup() {
         if (0 < BuildConfig.URNETWORK_MEMORY_PROFILE_RATE_BYTES) {
             // Diagnostic profile AARs are linked with this same startup rate;
             // repeat it here before the workload to make the app/build contract
@@ -1286,22 +1606,13 @@ class MainApplication : Application() {
         // URnetwork's DNS with the notice that the preset is gone.
         Sdk.setDnsPresetsHideAdBlocking(BuildConfig.BRINGYOUR_BUNDLE_DNS_PRESETS_HIDE_AD_BLOCKING)
 
-        // Nothing removes location test providers when a process dies — not a
-        // crash, not force-stop, not uninstall. Start the controller here (not
-        // from the feature UI) so a previous process's leftovers are cleared
-        // even when the user never opens the provider locations sheet.
-        mockLocationController.start()
-        mockLocationFeeder.start()
-
-        // The hotspot proxy follows the device and the tethering state from
-        // here, not from its screen, so a proxy the user turned on resumes
-        // after a restart. It listens only once on and with a hotspot.
-        hotspotProxyManager.start()
-
         // The mobile network's country, before the network space manager
         // builds its spaces: their extender dials front with that country's
-        // spoof list while the extender hint cannot be fetched (P052).
-        addNetworkCountryCallback()
+        // spoof list while the extender hint cannot be fetched (P052). The
+        // network country's thread follows the default network after it,
+        // started on the main thread once this startup has ended
+        // (addNetworkCountryCallback).
+        networkCountryReporter.defaultNetworkChanged(isActiveNetworkCellular())
 
         networkSpaceApiAltStartup.construct { apiAltEnabled ->
             networkSpaceManagerProvider.init(filesDir.absolutePath, apiAltEnabled)
@@ -1363,24 +1674,82 @@ class MainApplication : Application() {
                     " -> ${bundleIdentity.hostName}/${bundleIdentity.envName}",
             )
         }
+    }
 
-        networkSpaceSub = networkSpaceManager?.addActiveNetworkSpaceChangeListener { networkSpace ->
+    /**
+     * Initializes core application singletons, mock location controllers and
+     * the active network space once credential storage is unlocked, on the
+     * main thread, after the sdk's own startup (prepareSdkStartup) has ended;
+     * then restores the space's saved session, whose device is built off the
+     * main thread (restoreSavedSession). [initialized] runs on the main thread
+     * once that has ended.
+     */
+    private fun initializeApplicationState(initialized: () -> Unit) {
+        addTunnelLifecycleObservers()
+
+        // a new provide power mode in settings decides the pause again
+        providePauseState.onPowerModeChange = {
             Handler(mainLooper).post {
-                if (!applySelectedNetworkSpace(networkSpace)) return@post
-
-                val intent = Intent(applicationContext, LoginActivity::class.java)
-                intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK.or(Intent.FLAG_ACTIVITY_TASK_ON_HOME))
-                startActivity(intent)
+                updateProvidePaused()
             }
         }
 
-        networkSpaceManager?.activeNetworkSpace?.let { applySelectedNetworkSpace(it) }
+        if (widgetSnapshotWriter == null) {
+            widgetSnapshotWriter = com.bringyour.network.widgets.WidgetSnapshotWriter(
+                this,
+                deviceManager,
+                com.bringyour.network.widgets.GlanceWidgetRefresh(this),
+            ).also { it.start() }
+        }
+        // the Quick Settings tile is active: the system shows it again only
+        // when the app asks, so ask from this process start on, and whenever
+        // a sign in or out, the window or the tunnel changes what it says
+        QuickConnectTileService.follow(this)
+        // the connection reminders follow the same connection, from wherever
+        // it is made (ReengageInAppOwner)
+        reengage.start()
 
-        Handler(mainLooper).post {
-            // Older builds installed a 15-minute periodic worker whose body
-            // became empty. Merely leaving it registered still wakes the app
-            // indefinitely, so remove the persisted work during migration.
-            WorkManager.getInstance(this).cancelUniqueWork("background_update")
+        // Nothing removes location test providers when a process dies — not a
+        // crash, not force-stop, not uninstall. Start the controller here (not
+        // from the feature UI) so a previous process's leftovers are cleared
+        // even when the user never opens the provider locations sheet.
+        mockLocationController.start()
+        mockLocationFeeder.start()
+
+        // The hotspot proxy follows the device and the tethering state from
+        // here, not from its screen, so a proxy the user turned on resumes
+        // after a restart. It listens only once on and with a hotspot.
+        hotspotProxyManager.start()
+        // The join notification follows the same device, with no screen
+        // shown: the app process is the one that posts it on android.
+        hotspotProxyJoinNotifications.start()
+
+        // The mobile network's country, followed from here on the network
+        // country's thread: its first report came before the network space
+        // manager built its spaces (prepareSdkStartup), and that thread
+        // reports it again before the callback's deliveries.
+        addNetworkCountryCallback()
+
+        val networkSpaceManager = networkSpaceManagerProvider.getNetworkSpaceManager()
+
+        networkSpaceSub = networkSpaceManager?.addActiveNetworkSpaceChangeListener { networkSpace ->
+            Handler(mainLooper).post {
+                // the sign-in screen once the space's saved session is restored
+                applySelectedNetworkSpace(networkSpace) {
+                    openSignInScreen()
+                }
+            }
+        }
+
+        // the active space's saved session: the state is ready once its device
+        // is published and no other restore runs (another space's, begun
+        // meanwhile), or at once when there is no space to apply
+        val activeNetworkSpace = networkSpaceManager?.activeNetworkSpace
+        val applied = activeNetworkSpace != null && applySelectedNetworkSpace(activeNetworkSpace) {
+            deviceRestore.whenIdle(initialized)
+        }
+        if (!applied) {
+            initialized()
         }
     }
 
@@ -1443,6 +1812,8 @@ class MainApplication : Application() {
         processLifecycleObserver = object : DefaultLifecycleObserver {
             override fun onStart(owner: LifecycleOwner) {
                 requestWakeHealthAudit("process-foreground")
+                // back from Settings, where Always-on may have been turned off
+                confirmSystemAlwaysOnVpn()
                 // a return after a long pause is a new app session for the
                 // product events (the queue stamps the session on each event)
                 val backgroundedAt = lastBackgroundedAtMillis
@@ -1596,12 +1967,18 @@ class MainApplication : Application() {
     }
 
 
-    private fun applySelectedNetworkSpace(networkSpace: NetworkSpace): Boolean {
+    /**
+     * Makes [networkSpace] the app's space, when it is the selected one and
+     * not the app's already, and restores its saved session; [restored] runs
+     * on the main thread once that has ended. Whether it applied the space:
+     * [restored] runs only then. Main thread.
+     */
+    private fun applySelectedNetworkSpace(networkSpace: NetworkSpace, restored: () -> Unit): Boolean {
         val selected = networkSpaceManagerProvider.getNetworkSpaceManager()?.activeNetworkSpace ?: return false
         if (!networkSpace.same(selected)) return false
         val current = networkSpaceManagerProvider.getNetworkSpace()
         if (current != null && networkSpace.same(current)) return false
-        updateActiveNetworkSpace(networkSpace)
+        updateActiveNetworkSpace(networkSpace, restored)
         return true
     }
 
@@ -1619,7 +1996,7 @@ class MainApplication : Application() {
         return languages
     }
 
-    private fun updateActiveNetworkSpace(networkSpace: NetworkSpace) {
+    private fun updateActiveNetworkSpace(networkSpace: NetworkSpace, restored: () -> Unit) {
         // Retire held password/client replies before teardown can deliver one.
         loginStartupTracker.loggedOut()
         activeLoginRequest = null
@@ -1655,36 +2032,84 @@ class MainApplication : Application() {
 
         loginVc = Sdk.newLoginViewController(api)
 
-        asyncLocalState?.localState?.let { localState ->
-            // Legacy getters hide read failures as empty credentials. Observe
-            // one checked generation before deciding whether startup can proceed.
-            val auth = runCatching { localState.authStateSnapshot }.getOrNull() ?: return@let
-            val byClientJwt = auth.byClientJwt
-            // A device whose account sign-in the server rejected while it
-            // stayed signed in (the sdk's AccountSignInRequired) keeps only its
-            // client token, until the next sign-in or sign-out: it starts on
-            // it, and the sdk reports the account sign-in notice again.
-            val accountSignInRequired = runCatching { auth.accountSignInRequired }.getOrDefault(false)
-            if (byClientJwt.isNullOrEmpty() ||
-                (!accountSignInRequired && runCatching { auth.parseByJwt() }.getOrNull() == null)
-            ) {
-                return@let
-            }
+        // the space's saved session, its device built off the main thread:
+        // after the client info, as the device's requests go out on this api
+        restoreSavedSession(networkSpace, restored)
+    }
 
-            val deviceInitResult = try {
-                initDevice(byClientJwt)
-            } catch (_: Throwable) {
-                runCatching { deviceManager.clearDevice() }
-                DeviceInitResult.Failed(DeviceInitFailure.DEVICE_LOCAL_CONFIGURATION_FAILED)
-            }
-            if (deviceInitResult !is DeviceInitResult.Ready) {
-                // Storage, construction and configuration failures do not revoke
-                // a saved session. Explicit logout and SDK rejection own cleanup.
-                Log.w(TAG, "Saved session device initialization did not complete")
-            }
+    /**
+     * Restores [networkSpace]'s saved session, when it has one: its device is
+     * built and configured on the device thread (deviceRestore,
+     * DeviceManager.buildDevice) and published here with its listeners
+     * (deviceInitialized), unless the session ended meanwhile (a sign-out, a
+     * sign-in or another network space), when it is closed instead. Play
+     * Android vitals, 60 days to 12-04: the device's creation and its
+     * preference setters were most of the startup's ANRs once the sdk's part
+     * had moved off the main thread (A3c). [restored] runs on the main thread
+     * once the device is published or discarded, or there is none. Main
+     * thread, after stop().
+     */
+    private fun restoreSavedSession(networkSpace: NetworkSpace, restored: () -> Unit) {
+        val sessionOwner = authSessionOwner
+        val deviceGeneration = deviceManager.deviceGeneration
+        bindDeviceSessionHandlers()
+        deviceRestore.start(
+            build = {
+                savedSessionClientJwt(networkSpace)?.let { byClientJwt ->
+                    try {
+                        deviceManager.buildDevice(
+                            networkSpace,
+                            byClientJwt,
+                            deviceDescription,
+                            deviceSpec,
+                            deviceGeneration,
+                        )
+                    } catch (_: Throwable) {
+                        DeviceBuild.Failed(DeviceInitFailure.DEVICE_LOCAL_CONFIGURATION_FAILED, deviceGeneration)
+                    }
+                }
+            },
+            isCurrent = { authSessionOwner === sessionOwner },
+            publish = publish@{ build ->
+                build ?: return@publish true
+                when (deviceManager.publishDevice(build)) {
+                    DeviceInitResult.Ready -> deviceInitialized()
+                    // Storage, construction and configuration failures do not
+                    // revoke a saved session. Explicit logout and SDK
+                    // rejection own cleanup.
+                    is DeviceInitResult.Failed -> Log.w(TAG, "Saved session device initialization did not complete")
+                    // the device changed since the restore began: discarded
+                    null -> return@publish false
+                }
+                true
+            },
+            discard = { build -> build?.let { deviceManager.discardDevice(it) } },
+            done = restored,
+        )
+    }
+
+    /**
+     * The client token of [networkSpace]'s saved session, or null when it has
+     * none to restore. Its local state reads files: on the device thread
+     * (restoreSavedSession).
+     */
+    private fun savedSessionClientJwt(networkSpace: NetworkSpace): String? {
+        val localState = networkSpace.asyncLocalState?.localState ?: return null
+        // Legacy getters hide read failures as empty credentials. Observe
+        // one checked generation before deciding whether startup can proceed.
+        val auth = runCatching { localState.authStateSnapshot }.getOrNull() ?: return null
+        val byClientJwt = auth.byClientJwt
+        // A device whose account sign-in the server rejected while it
+        // stayed signed in (the sdk's AccountSignInRequired) keeps only its
+        // client token, until the next sign-in or sign-out: it starts on
+        // it, and the sdk reports the account sign-in notice again.
+        val accountSignInRequired = runCatching { auth.accountSignInRequired }.getOrDefault(false)
+        if (byClientJwt.isNullOrEmpty() ||
+            (!accountSignInRequired && runCatching { auth.parseByJwt() }.getOrNull() == null)
+        ) {
+            return null
         }
-
-
+        return byClientJwt
     }
 
 
@@ -1745,8 +2170,24 @@ class MainApplication : Application() {
         // one extra re-dial rather than a missed one. With no physical path
         // now, the transports' dials fail and back off until a network arrives,
         // and only a re-dial signal resets that backoff. device.offline is left
-        // to the callbacks: a wrong snapshot must not escape the tunnel.
-        if (!hasPhysicalInternetNetwork(connectivityManager)) {
+        // to the callbacks: a wrong snapshot must not escape the tunnel. The
+        // snapshot is binder calls (getAllNetworks, each network's
+        // capabilities), asked off the main thread; the callback is registered
+        // here with its answer (physicalNetworkRegistration)
+        physicalNetworkRegistration.start(snapshot = { hasPhysicalInternetNetwork(connectivityManager) }) { hasNetwork ->
+            if (device !== callbackDevice) return@start
+            registerOfflineCallback(connectivityManager, callbackDevice, pathRecovery, hasNetwork)
+        }
+    }
+
+    /** addOfflineCallback's registration, on the main thread, once its snapshot answered. */
+    private fun registerOfflineCallback(
+        connectivityManager: ConnectivityManager,
+        callbackDevice: DeviceLocal?,
+        pathRecovery: PhysicalPathRecovery<Network>,
+        hasNetwork: Boolean,
+    ) {
+        if (!hasNetwork) {
             Log.i(TAG, "network callbacks registered with no physical network")
             pathRecovery.startedWithoutNetwork()
         }
@@ -1833,14 +2274,24 @@ class MainApplication : Application() {
         // Explicit NOT_VPN prevents the tunnel satisfying its own observer.
         val networkRequest = physicalInternetNetworkRequestBuilder().build()
 
-        connectivityManager.registerNetworkCallback(
-            networkRequest,
-            offlineCallback!!,
-            Handler(mainLooper),
-        )
+        // refused on some Android 11 builds (isActiveNetworkCellular): the
+        // device then keeps its offline state, and the next device or space
+        // change registers again
+        runCatching {
+            connectivityManager.registerNetworkCallback(
+                networkRequest,
+                offlineCallback!!,
+                Handler(mainLooper),
+            )
+        }.onFailure {
+            offlineCallback = null
+            Log.w(TAG, "physical network callback unavailable: ${it.message}")
+        }
     }
 
     fun removeOfflineCallback() {
+        // a registration still waiting for its snapshot does not happen
+        physicalNetworkRegistration.cancel()
         offlineCallback?.let {
             try {
                 val connectivityManager =
@@ -1909,6 +2360,8 @@ class MainApplication : Application() {
             upstreamBandwidthKbps = defaultNetworkBandwidthBucket(
                 capabilities.linkUpstreamBandwidthKbps,
             ),
+            validated = capabilities.hasCapability(NetworkCapabilities.NET_CAPABILITY_VALIDATED),
+            metered = !capabilities.hasCapability(NetworkCapabilities.NET_CAPABILITY_NOT_METERED),
         )
     }
 
@@ -1952,7 +2405,8 @@ class MainApplication : Application() {
                     Log.i(TAG, "network default changed to $network")
                     requestTransportRecovery(reason)
                 }
-                updateDataSaverDegraded()
+                // Data Saver with its meteredness: onCapabilitiesChanged,
+                // which the platform reports right after this
             }
 
             override fun onLinkPropertiesChanged(network: Network, linkProperties: LinkProperties) {
@@ -2025,17 +2479,24 @@ class MainApplication : Application() {
 
         val connectivityManager =
             getSystemService(ConnectivityManager::class.java) as ConnectivityManager
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-            connectivityManager.registerBestMatchingNetworkCallback(
-                physicalDefaultNetworkRequestBuilder().build(),
-                defaultNetworkCallback!!,
-                Handler(mainLooper),
-            )
-        } else {
-            connectivityManager.registerDefaultNetworkCallback(
-                defaultNetworkCallback!!,
-                Handler(mainLooper),
-            )
+        // refused on some Android 11 builds (isActiveNetworkCellular): the
+        // next device or space change registers again
+        runCatching {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+                connectivityManager.registerBestMatchingNetworkCallback(
+                    physicalDefaultNetworkRequestBuilder().build(),
+                    defaultNetworkCallback!!,
+                    Handler(mainLooper),
+                )
+            } else {
+                connectivityManager.registerDefaultNetworkCallback(
+                    defaultNetworkCallback!!,
+                    Handler(mainLooper),
+                )
+            }
+        }.onFailure {
+            defaultNetworkCallback = null
+            Log.w(TAG, "default network callback unavailable: ${it.message}")
         }
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
             defaultNetworkTelephonyCallback = addDefaultNetworkTelephonyCallback(
@@ -2145,25 +2606,8 @@ class MainApplication : Application() {
     }
 
     private fun updateDataSaverDegraded() {
-        val connectivityManager = getSystemService(ConnectivityManager::class.java)
         val next = runCatching {
-            val restriction = when (connectivityManager.restrictBackgroundStatus) {
-                ConnectivityManager.RESTRICT_BACKGROUND_STATUS_ENABLED ->
-                    BackgroundDataRestriction.ENABLED
-                ConnectivityManager.RESTRICT_BACKGROUND_STATUS_WHITELISTED ->
-                    BackgroundDataRestriction.ALLOWLISTED
-                else -> BackgroundDataRestriction.DISABLED
-            }
-            dataSaverDegradesPerformance(
-                // The physical default's own capabilities: this app's active
-                // network is its VPN while the ESCAPE tunnel covers it, and the
-                // VPN declares itself unmetered. With no tracked physical
-                // default (offline, or before its first callback) ask the
-                // platform as before.
-                activeNetworkMetered = defaultNetworkMetered
-                    ?: connectivityManager.isActiveNetworkMetered,
-                restriction = restriction,
-            )
+            dataSaverState.degraded(defaultNetworkMetered)
         }.onFailure {
             Log.i(TAG, "unable to read Data Saver policy: ${it.message}")
         }.getOrNull() ?: return
@@ -2178,6 +2622,7 @@ class MainApplication : Application() {
         networkPolicyReceiver = object : BroadcastReceiver() {
             override fun onReceive(context: Context?, intent: Intent?) {
                 if (intent?.action == ConnectivityManager.ACTION_RESTRICT_BACKGROUND_CHANGED) {
+                    dataSaverState.restrictionChanged()
                     updateDataSaverDegraded()
                 }
             }
@@ -2190,6 +2635,8 @@ class MainApplication : Application() {
             // receivers. It is a protected system policy signal.
             ContextCompat.RECEIVER_EXPORTED,
         )
+        // it may have changed while nothing listened
+        dataSaverState.restrictionChanged()
         updateDataSaverDegraded()
     }
 
@@ -2390,11 +2837,18 @@ class MainApplication : Application() {
         // device as a provider on a stale path from the previous configuration.
         provideNetworkAvailable = false
         updateProvidePaused()
-        connectivityManager.registerNetworkCallback(
-            networkRequest,
-            networkCallback!!,
-            Handler(mainLooper),
-        )
+        // refused on some Android 11 builds (isActiveNetworkCellular): providing
+        // stays paused until the next device or setting change registers again
+        runCatching {
+            connectivityManager.registerNetworkCallback(
+                networkRequest,
+                networkCallback!!,
+                Handler(mainLooper),
+            )
+        }.onFailure {
+            networkCallback = null
+            Log.w(TAG, "provider network callback unavailable: ${it.message}")
+        }
     }
 
     fun removeNetworkCallback() {
@@ -2497,35 +2951,12 @@ class MainApplication : Application() {
                 LoginStartupStage.NETWORK_SESSION_PERSISTENCE,
                 LoginStartupFailure.NETWORK_SESSION_PERSISTENCE_FAILED,
             )
+        } else {
+            // signed in: the install's sign-up labels were sent with its
+            // network create, or the account existed (SignupAcquisition)
+            SignupAcquisition.clear(this)
         }
         return persisted
-    }
-
-    fun loginClient(byClientJwt: String): Boolean {
-        val attemptId = loginStartupTracker.ensureAttempt(LoginStartupStage.CLIENT_JWT_VALIDATION)
-        if (activeLoginRequest?.attemptId != attemptId && captureLoginRequest(attemptId) == null) return false
-        val identity = ClientJwtIdentity.decode(byClientJwt) as? ClientJwtIdentity.Valid
-        if (identity == null) {
-            loginStartupTracker.fail(
-                attemptId,
-                LoginStartupStage.CLIENT_JWT_VALIDATION,
-                LoginStartupFailure.CLIENT_JWT_INVALID,
-            )
-            return false
-        }
-        loginStartupTracker.recordAllocation(attemptId, identity.clientId)
-        return when (val result = startClientSession(byClientJwt)) {
-            ClientSessionStartResult.Ready -> loginStartupTracker.ready(attemptId, identity.clientId)
-            is ClientSessionStartResult.Failed -> {
-                loginStartupTracker.fail(
-                    attemptId,
-                    loginStageFor(result.failure),
-                    result.failure,
-                    identity.clientId,
-                )
-                false
-            }
-        }
     }
 
     internal fun authenticateLoginClient(request: LoginRequest, callback: (LoginClientCompletion) -> Unit) {
@@ -2546,6 +2977,10 @@ class MainApplication : Application() {
             // abandoned, so the device's sign-out cannot remove it
             abandonedLoginClientId(completion, device?.clientId?.toString())?.let {
                 removeAbandonedLoginClient(request.api, it)
+            }
+            if (completion is LoginClientCompletion.Ready) {
+                // signed in: URnetwork was reached, and any can't-reach prompt is over
+                com.bringyour.network.ui.connection_region.CantReachPrompt.shared.dismiss()
             }
             callback(completion)
         }
@@ -2575,33 +3010,47 @@ class MainApplication : Application() {
     fun addLoginClientAllocationListener(listener: (LoginClientAllocation) -> Unit): () -> Unit =
         loginStartupTracker.addAllocationListener(listener)
 
-    private fun startClientSession(byClientJwt: String): ClientSessionStartResult {
+    /**
+     * The sign-in's client session (LoginClientCoordinator's starter):
+     * persists the client token, then brings its device up off the main
+     * thread (initDevice), and answers [completion] here, on the main thread,
+     * once the device is published or its start failed. Main thread.
+     */
+    private fun startClientSession(byClientJwt: String, completion: (ClientSessionStartResult) -> Unit) {
         val attemptId = loginStartupState.value.attemptId
-            ?: return ClientSessionStartResult.Failed(LoginStartupFailure.STALE_ATTEMPT)
+            ?: return completion(ClientSessionStartResult.Failed(LoginStartupFailure.STALE_ATTEMPT))
         if (!loginStartupTracker.pending(attemptId, LoginStartupStage.CLIENT_JWT_PERSISTENCE)) {
-            return ClientSessionStartResult.Failed(LoginStartupFailure.STALE_ATTEMPT)
+            return completion(ClientSessionStartResult.Failed(LoginStartupFailure.STALE_ATTEMPT))
         }
         val request = activeLoginRequest?.takeIf { it.attemptId == attemptId && isPendingLoginRequest(it) }
-            ?: return ClientSessionStartResult.Failed(LoginStartupFailure.STALE_ATTEMPT)
+            ?: return completion(ClientSessionStartResult.Failed(LoginStartupFailure.STALE_ATTEMPT))
         val localState = request.localState
         if (runCatching { localState.byClientJwt = byClientJwt }.isFailure) {
-            return ClientSessionStartResult.Failed(
-                LoginStartupFailure.CLIENT_JWT_PERSISTENCE_FAILED,
+            return completion(
+                ClientSessionStartResult.Failed(
+                    LoginStartupFailure.CLIENT_JWT_PERSISTENCE_FAILED,
+                ),
             )
         }
         authSessionOwner = Any()
         loginStartupTracker.pending(attemptId, LoginStartupStage.DEVICE_LOCAL_INITIALIZATION)
-        val deviceInitResult = try {
-            initDevice(byClientJwt)
+        val deviceStarted: (DeviceInitResult?) -> Unit = { deviceInitResult ->
+            completion(
+                when (deviceInitResult) {
+                    DeviceInitResult.Ready -> ClientSessionStartResult.Ready
+                    is DeviceInitResult.Failed ->
+                        ClientSessionStartResult.Failed(deviceInitResult.failure.asLoginStartupFailure())
+                    // the sign-in ended while its device was built: a sign-out,
+                    // another sign-in or another network space
+                    null -> ClientSessionStartResult.Failed(LoginStartupFailure.STALE_ATTEMPT)
+                },
+            )
+        }
+        try {
+            initDevice(byClientJwt, deviceStarted)
         } catch (_: Throwable) {
             runCatching { deviceManager.clearDevice() }
-            DeviceInitResult.Failed(DeviceInitFailure.DEVICE_LOCAL_CONFIGURATION_FAILED)
-        }
-        return when (val result = deviceInitResult) {
-            DeviceInitResult.Ready -> ClientSessionStartResult.Ready
-            is DeviceInitResult.Failed -> {
-                ClientSessionStartResult.Failed(result.failure.asLoginStartupFailure())
-            }
+            deviceStarted(DeviceInitResult.Failed(DeviceInitFailure.DEVICE_LOCAL_CONFIGURATION_FAILED))
         }
     }
 
@@ -2621,6 +3070,13 @@ class MainApplication : Application() {
     }
 
     fun logout() {
+        // the sign-out acts on the restored session: in a process just
+        // started, it runs once the startup has restored it
+        // (applicationStartup), so it cannot come back after the sign-out
+        if (Looper.myLooper() == mainLooper && isCredentialStorageUnlocked() && !applicationStartup.isReady) {
+            whenApplicationStateReady(null) { logout() }
+            return
+        }
         // the user signed out: the sign-in screen has nothing to explain
         signInNotices.clear()
         loginStartupTracker.loggedOut()
@@ -2657,10 +3113,12 @@ class MainApplication : Application() {
         // starts fresh (owner decision 2026-10-05)
         clearSignedOutNetworkState(
             ssoAttempts = SsoProvider.entries.map { ssoOAuthAttempts(this, it) },
-            microsoftSignIn = microsoftSignInStore(this),
+            browserSignIns = BrowserSignInProvider.entries.map { browserSignInStore(this, it) },
             pendingSolanaPayment = pendingSolanaPaymentStore(this),
             bittensorBridgeReturns = BittensorBridgeReturns.shared,
         )
+        // and its trial reminder, scheduled or shown, with the switch back on
+        trialReminders.signedOut()
 
         // the pending product events can only be sent while the jwt is still
         // set; give the queue a bounded moment to drain before it is cleared
@@ -2683,13 +3141,60 @@ class MainApplication : Application() {
             }
         }
 
-        // note this clears the clientJwt also
-        asyncLocalState?.localState?.logout()
+        // note this clears the clientJwt also. The sdk returns an error when a
+        // file of the account's state cannot be removed, which gomobile throws:
+        // the app's own sign-out goes on rather than crashing half done (Play
+        // Android vitals, 60 days to 12-01: LocalState.logout proxyerror)
+        try {
+            asyncLocalState?.localState?.logout()
+        } catch (e: Exception) {
+            Log.e(TAG, "[logout]local state not fully cleared: ${e.message}", e)
+        }
         api?.byJwt = null
 
         // the cleared state has no connection on record: the account's
         // connection reminders are withdrawn, pending and shown
         reengage.signedOut()
+    }
+
+    /**
+     * The sign-in screen, from the application: after the sdk's sign-out, and
+     * after a network space change on the sign-in screen. It starts as the
+     * root of the app's task, which it clears: the signed-out main screen (or
+     * the other space's sign-in screen) goes, as the app's own sign-outs
+     * finish the screen they start from. The system may drop or refuse this
+     * start (SignInScreen); the main screen then hands over to the sign-in
+     * screen when the user opens the app ([leaveMainScreenIfSignedOut]). Main
+     * thread.
+     */
+    private fun openSignInScreen() {
+        val intent = Intent(applicationContext, LoginActivity::class.java)
+        intent.setFlags(
+            Intent.FLAG_ACTIVITY_NEW_TASK
+                .or(Intent.FLAG_ACTIVITY_CLEAR_TASK)
+                .or(Intent.FLAG_ACTIVITY_TASK_ON_HOME)
+        )
+        SignInScreen.start(applicationContext, intent, ::signInScreenRefused)
+    }
+
+    /**
+     * For the main screen [activity], where it is created and each time it
+     * starts: with no signed-in device it starts the sign-in screen and
+     * finishes, and the caller returns at once (true)
+     * (SignInScreen.leaveSignedOutMainScreen). Main thread.
+     */
+    fun leaveMainScreenIfSignedOut(activity: Activity): Boolean {
+        return SignInScreen.leaveSignedOutMainScreen(
+            activity,
+            signedIn = device != null,
+            signInIntent = { Intent(activity, LoginActivity::class.java) },
+            refused = ::signInScreenRefused,
+        )
+    }
+
+    /** The system's refusal of a start of the sign-in screen, logged: nothing retries it. */
+    private fun signInScreenRefused(error: RuntimeException) {
+        Log.w(TAG, "[signin]the system refused the sign-in screen's start: $error")
     }
 
     /**
@@ -2746,13 +3251,71 @@ class MainApplication : Application() {
 //        byDevice?.close()
 //        byDevice = null
         deviceManager.clearDevice()
+        // the sign-in ends: its out-of-balance notice goes with the device
+        insufficientBalanceDeviceChanged()
 
         loginVc?.close()
         loginVc = null
     }
 
 
-    private fun initDevice(byClientJwt: String): DeviceInitResult {
+    /**
+     * Brings the sign-in's device up (startClientSession) as a restore brings
+     * a saved session's (restoreSavedSession): the device it replaces, if
+     * any, goes first (DeviceManager.beginSignInDevice); the new one is built
+     * and configured on the device thread (deviceRestore,
+     * DeviceManager.buildDevice) and published here with its listeners
+     * (deviceInitialized), unless the sign-in ended meanwhile (a sign-out,
+     * another sign-in or another network space), when it is closed instead.
+     * Play Android vitals (A3c): the sign-in built and configured its device
+     * on the main thread, reading the stored jwt with the rest of its
+     * configuration. [completion] gets the publication's result here, after
+     * it, or null when the sign-in ended first. Main thread.
+     */
+    private fun initDevice(byClientJwt: String, completion: (DeviceInitResult?) -> Unit) {
+        bindDeviceSessionHandlers()
+        val sessionOwner = authSessionOwner
+        val networkSpace = networkSpaceManagerProvider.getNetworkSpace()
+        val deviceGeneration = deviceManager.beginSignInDevice()
+        deviceRestore.startSignIn(
+            build = {
+                try {
+                    deviceManager.buildDevice(
+                        networkSpace,
+                        byClientJwt,
+                        deviceDescription,
+                        deviceSpec,
+                        deviceGeneration,
+                    )
+                } catch (_: Throwable) {
+                    DeviceBuild.Failed(DeviceInitFailure.DEVICE_LOCAL_CONFIGURATION_FAILED, deviceGeneration)
+                }
+            },
+            isCurrent = { authSessionOwner === sessionOwner },
+            publish = { build ->
+                try {
+                    deviceManager.publishDevice(build)?.also { published ->
+                        if (published == DeviceInitResult.Ready) deviceInitialized()
+                    }
+                } catch (_: Throwable) {
+                    // as a throw in the sign-in's start: no device
+                    runCatching { deviceManager.clearDevice() }
+                    DeviceInitResult.Failed(DeviceInitFailure.DEVICE_LOCAL_CONFIGURATION_FAILED)
+                }
+            },
+            discard = { build -> deviceManager.discardDevice(build) },
+            answered = completion,
+        )
+    }
+
+    /**
+     * The handlers of the sdk's sign-outs for the devices created from here
+     * on, bound to the current sign-in (authSessionOwner): a late one for a
+     * device since replaced or signed out says nothing. Each waits for a
+     * device still in its restore to be published (deviceRestore.whenIdle).
+     * Main thread, before the device is created.
+     */
+    private fun bindDeviceSessionHandlers() {
         // the sdk fires this when the jwt refresh finds the client no longer
         // exists on the server (e.g. the client was removed): the sdk has
         // already cleared its local auth state; log the user out and return
@@ -2767,16 +3330,17 @@ class MainApplication : Application() {
         val logoutOwner = authSessionOwner
         deviceManager.onAuthLogout = { signedOutDevice, cause ->
             Handler(mainLooper).post {
-                if (authSessionOwner !== logoutOwner || device !== signedOutDevice) {
-                    return@post
+                // a device still in its restore is published first
+                deviceRestore.whenIdle {
+                    if (authSessionOwner !== logoutOwner || device !== signedOutDevice) {
+                        return@whenIdle
+                    }
+                    loginStartupTracker.authLoggedOut()
+                    activeLoginRequest = null
+                    logoutInternal()
+                    signInNotices.authLoggedOut(cause)
+                    openSignInScreen()
                 }
-                loginStartupTracker.authLoggedOut()
-                activeLoginRequest = null
-                logoutInternal()
-                signInNotices.authLoggedOut(cause)
-                val intent = Intent(applicationContext, LoginActivity::class.java)
-                intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK.or(Intent.FLAG_ACTIVITY_TASK_ON_HOME))
-                startActivity(intent)
             }
         }
         // the account's sign-in ended while this device stays signed in (the
@@ -2785,21 +3349,23 @@ class MainApplication : Application() {
         // one for a device since replaced or signed out says nothing
         deviceManager.onAccountSignInRequired = { signedInDevice, cause ->
             Handler(mainLooper).post {
-                if (authSessionOwner !== logoutOwner || device !== signedInDevice) {
-                    return@post
+                // a device still in its restore is published first
+                deviceRestore.whenIdle {
+                    if (authSessionOwner !== logoutOwner || device !== signedInDevice) {
+                        return@whenIdle
+                    }
+                    accountSignInNotices.accountSignInRequired(cause)
                 }
-                accountSignInNotices.accountSignInRequired(cause)
             }
         }
-        val deviceInitResult = deviceManager.initDevice(
-            networkSpaceManagerProvider.getNetworkSpace(),
-            byClientJwt,
-            deviceDescription,
-            deviceSpec
-        )
-        if (deviceInitResult !is DeviceInitResult.Ready) {
-            return deviceInitResult
-        }
+    }
+
+    /**
+     * The app's side of a new device, once it is the device: its listeners,
+     * the network callbacks and the state they drive, the sign-in's notices.
+     * Main thread, the sign-in's and a restore's.
+     */
+    private fun deviceInitialized() {
         // signed in: an earlier sign-out's notice no longer applies, nor an
         // earlier account sign-in's
         signInNotices.clear()
@@ -2862,6 +3428,8 @@ class MainApplication : Application() {
                 QuickConnectTileService.requestUpdate(this)
                 // the client limit prompt and its notice follow the request
                 evaluateClientLimit()
+                // and the out-of-balance notice: its own Disconnect ends it
+                insufficientBalanceDeviceChanged()
             }
         }
 
@@ -2869,6 +3437,7 @@ class MainApplication : Application() {
         tunnelChangeSub = device?.addTunnelChangeListener { tunnelStarted ->
             Handler(mainLooper).post {
                 updateTunnelStarted()
+                insufficientBalanceDeviceChanged()
 
                 if (!tunnelStarted) {
                     // the tunnel stopped. Sync with state
@@ -2880,6 +3449,7 @@ class MainApplication : Application() {
         contractStatusChangeSub = device?.addContractStatusChangeListener {
             Handler(mainLooper).post {
                 updateContractStatus()
+                insufficientBalanceDeviceChanged()
             }
         }
         // the platform's client limit hold, from the device in this process:
@@ -2916,8 +3486,6 @@ class MainApplication : Application() {
         openProFeatures()
         service?.get()?.onDeviceAvailable()
         updateVpnService()
-
-        return DeviceInitResult.Ready
     }
 
     private fun DeviceInitFailure.asLoginStartupFailure(): LoginStartupFailure = when (this) {
@@ -2928,13 +3496,6 @@ class MainApplication : Application() {
             LoginStartupFailure.DEVICE_LOCAL_CREATION_FAILED
         DeviceInitFailure.DEVICE_LOCAL_CONFIGURATION_FAILED ->
             LoginStartupFailure.DEVICE_LOCAL_CONFIGURATION_FAILED
-    }
-
-    private fun loginStageFor(failure: LoginStartupFailure): LoginStartupStage = when (failure) {
-        LoginStartupFailure.CLIENT_JWT_PERSISTENCE_FAILED ->
-            LoginStartupStage.CLIENT_JWT_PERSISTENCE
-        LoginStartupFailure.AUTH_LOGOUT -> LoginStartupStage.LOGOUT
-        else -> LoginStartupStage.DEVICE_LOCAL_INITIALIZATION
     }
 
     /**
@@ -3026,14 +3587,37 @@ class MainApplication : Application() {
         }
         if (device == null) return
 
+        if (serviceActive || vpnStartPending) {
+            // starting or running: nothing to ask Android
+            launchVpnService(vpnPermissionRequired = false)
+            return
+        }
+        // A cold start asks Android whether this app is still the prepared
+        // VPN. VpnService.prepare is a binder call that can wait seconds on a
+        // busy system server (Play Android vitals: ANRs in prepareVpn under
+        // startVpnService, factury crash/android A7): it is asked off the main
+        // thread on the VPN start queue, and the launch is decided here with
+        // its answer. A stop drops the answer (stopVpnService).
+        if (vpnStartPreparePending) return
+        vpnStartPreparePending = true
+        vpnStartPrepare.ask { answer ->
+            vpnStartPreparePending = false
+            if (device == null) return@ask
+            answer.fold(
+                onSuccess = { consentIntent -> launchVpnService(vpnPermissionRequired = consentIntent != null) },
+                onFailure = { e -> vpnStartPrepareFailed(e) },
+            )
+        }
+    }
+
+    /** startVpnService's launch, on the main thread, once it knows whether the VPN permission is required. */
+    private fun launchVpnService(vpnPermissionRequired: Boolean) {
         try {
-            val alreadyStartingOrRunning = serviceActive || vpnStartPending
             when (
                 decideVpnServiceLaunch(
                     serviceActive = serviceActive,
                     startPending = vpnStartPending,
-                    vpnPermissionRequired =
-                        !alreadyStartingOrRunning && VpnService.prepare(this) != null,
+                    vpnPermissionRequired = vpnPermissionRequired,
                 )
             ) {
                 VpnServiceLaunchDecision.ALREADY_RUNNING -> {
@@ -3042,6 +3626,15 @@ class MainApplication : Application() {
                 }
                 VpnServiceLaunchDecision.REQUEST_VPN_PERMISSION -> {
                     cancelVpnStartRetry(resetFailureCount = false)
+                    // declined, and no connect requested since: the app's own
+                    // start does not ask again (vpnPermissionDeclined)
+                    val connectRequested = device?.let {
+                        connectCommands.connectRequested(com.bringyour.network.ui.connect.SdkConnectDevice(it))
+                    } == true
+                    if (!vpnConsentRequests.ask(connectRequested)) {
+                        Log.i(TAG, "VPN permission declined: not asking again until a connect is requested")
+                        return
+                    }
                     vpnRequestStart = true
                     vpnRequestStartListener?.invoke()
                 }
@@ -3062,8 +3655,10 @@ class MainApplication : Application() {
                     }
                     try {
                         // Start inside the Activity/BroadcastReceiver eligibility
-                        // window. Posting this call can lose Android's temporary
-                        // background-start exemption before the service request.
+                        // window: in the same main thread run as the prepare's
+                        // answer, with no further post. Posting this call can lose
+                        // Android's temporary background-start exemption before
+                        // the service request.
                         ContextCompat.startForegroundService(this, vpnIntent)
                         scheduleVpnStartAdoptionWatchdog()
                     } catch (e: Exception) {
@@ -3076,11 +3671,45 @@ class MainApplication : Application() {
                 }
             }
         } catch (e: Exception) {
-            Log.e(TAG, "Unable to prepare VPN service start: ${e.message}", e)
-            vpnStartPending = false
-            vpnRequestStart = true
-            scheduleVpnStartRetry()
+            vpnStartPrepareFailed(e)
         }
+    }
+
+    /**
+     * The user declined Android's VPN connection request: MainActivity's
+     * consent launcher answered other than OK. The connect it was asked for
+     * is cleared, as the user's Disconnect, so the connect screen shows
+     * Disconnected with Connect, and the app's own starts do not ask again;
+     * the next connect the user requests does (VpnConsentRequests). Before,
+     * the decline was ignored: the connect stayed requested with no VPN, and
+     * vpnRequestStart stayed set, so the screen's next start asked again
+     * (device checks vpn-consent).
+     */
+    fun vpnPermissionDeclined() {
+        if (android.os.Looper.myLooper() != mainLooper) {
+            mainHandler.post { vpnPermissionDeclined() }
+            return
+        }
+        vpnConsentRequests.declined()
+        vpnRequestStart = false
+        cancelVpnStartRetry()
+        val current = device ?: return
+        val connectDevice = com.bringyour.network.ui.connect.SdkConnectDevice(current)
+        if (connectCommands.connectRequested(connectDevice)) {
+            // a held connection is not reconnected either
+            clearBalanceRecovery()
+            Log.i(TAG, "Disconnecting after the VPN connection request was declined")
+            // on the connect command queue, after the commands made before it
+            connectCommands.runOnDevice(connectDevice, connect = false)
+        }
+        updateVpnService()
+    }
+
+    private fun vpnStartPrepareFailed(e: Throwable) {
+        Log.e(TAG, "Unable to prepare VPN service start: ${e.message}", e)
+        vpnStartPending = false
+        vpnRequestStart = true
+        scheduleVpnStartRetry()
     }
 
     /**
@@ -3096,12 +3725,27 @@ class MainApplication : Application() {
         }
         if (device == null) return
 
+        // VpnService.prepare off the main thread, as for a start
+        vpnStartPrepare.ask { answer ->
+            if (device == null) return@ask
+            answer.fold(
+                onSuccess = { consentIntent -> reconnectVpnServiceWith(vpnPermissionRequired = consentIntent != null) },
+                onFailure = { e ->
+                    Log.e(TAG, "Unable to prepare VPN reconnect: ${e.message}", e)
+                    startVpnService()
+                },
+            )
+        }
+    }
+
+    /** reconnectVpnService's decision, on the main thread, once it knows whether the VPN permission is required. */
+    private fun reconnectVpnServiceWith(vpnPermissionRequired: Boolean) {
         try {
             when (
                 decideVpnServiceReconnect(
                     serviceActive = serviceActive,
                     startPending = vpnStartPending,
-                    vpnPermissionRequired = VpnService.prepare(this) != null,
+                    vpnPermissionRequired = vpnPermissionRequired,
                 )
             ) {
                 VpnServiceLaunchDecision.REQUEST_VPN_PERMISSION -> {
@@ -3252,7 +3896,7 @@ class MainApplication : Application() {
         cancelVpnStartRetry()
         service = WeakReference(startedService)
         serviceActive = true
-        systemAlwaysOnVpn = systemAlwaysOnVpn || systemAlwaysOn
+        systemAlwaysOnState.started(systemAlwaysOn)
         vpnStartPending = false
         vpnRequestStart = false
         ensureAlwaysOnConnected()
@@ -3267,7 +3911,7 @@ class MainApplication : Application() {
         cancelVpnStartRetry()
         service = WeakReference(startedService)
         serviceActive = true
-        systemAlwaysOnVpn = true
+        systemAlwaysOnState.started(systemAlwaysOn = true)
         vpnStartPending = false
         vpnRequestStart = false
         directBootState.markCredentialRestorePending()
@@ -3287,7 +3931,15 @@ class MainApplication : Application() {
             return
         }
         if (systemAlwaysOnVpn) {
-            Log.i(TAG, "Ignoring VPN disconnect from $source while system Always-on is active")
+            // Always-on may have been turned off in Settings since the service
+            // started: asked of Android first (confirmSystemAlwaysOnVpn)
+            confirmSystemAlwaysOnVpn { alwaysOn ->
+                if (alwaysOn) {
+                    Log.i(TAG, "Ignoring VPN disconnect from $source while system Always-on is active")
+                } else {
+                    disconnectVpnConnection(source)
+                }
+            }
             return
         }
         val current = device ?: return
@@ -3329,13 +3981,16 @@ class MainApplication : Application() {
     /**
      * Process-wide so the notice is posted once per out of balance episode even
      * across activity recreation. Fed on the main thread by
-     * InsufficientBalanceNoticeEffect.
+     * InsufficientBalanceNoticeEffect while the app is in front, and by the
+     * device at any time ([insufficientBalanceDeviceChanged]).
      */
     internal val dataLimitGate by lazy(LazyThreadSafetyMode.NONE) {
         com.bringyour.network.ui.connect.DataLimitGate()
     }
 
     internal val insufficientBalanceMonitor by lazy(LazyThreadSafetyMode.NONE) {
+        // the sdk decides whether a notice that goes up alerts
+        val sdkQuietTime = Sdk.newInsufficientBalanceNoticeQuietTime()
         com.bringyour.network.ui.connect.InsufficientBalanceMonitor(
             object : com.bringyour.network.ui.connect.InsufficientBalanceSession {
                 override fun disconnect() {
@@ -3345,8 +4000,9 @@ class MainApplication : Application() {
                 override fun postNotice(
                     dataLimit: Boolean,
                     traffic: com.bringyour.network.ui.connect.RefusedTraffic,
+                    alerts: Boolean,
                 ) {
-                    postInsufficientBalanceNotice(dataLimit, traffic)
+                    postInsufficientBalanceNotice(dataLimit, traffic, alerts)
                 }
 
                 override fun cancelNotice() {
@@ -3355,19 +4011,42 @@ class MainApplication : Application() {
                             .cancel(INSUFFICIENT_BALANCE_NOTIFICATION_ID)
                     }
                 }
-            }
+            },
+            object : com.bringyour.network.ui.connect.NoticeQuietTime {
+                override fun post(): Boolean = sdkQuietTime.post()
+
+                override fun remove() {
+                    sdkQuietTime.remove()
+                }
+            },
+        )
+    }
+
+    /**
+     * The device's contract status, connection request or tunnel changed, or the
+     * device is gone: a notice that is no longer true goes, whether or not the ui
+     * runs. Main thread.
+     */
+    private fun insufficientBalanceDeviceChanged() {
+        val current = device
+        insufficientBalanceMonitor.deviceChanged(
+            insufficientBalance = current?.contractStatus?.insufficientBalance == true,
+            connectRequested = current?.connectEnabled == true,
+            tunnelStarted = current?.tunnelStarted == true,
         )
     }
 
     /**
      * Tells the user the account is out of balance or at a data limit, and what
      * the traffic is doing, with a disconnect action. Without notification permission the
-     * in-app alert still explains it.
+     * in-app alert still explains it. With [alerts] false it shows silently: a
+     * correction, or a notice back soon after the last one went away.
      */
     @android.annotation.SuppressLint("NotificationPermission")
     private fun postInsufficientBalanceNotice(
         dataLimit: Boolean,
         traffic: com.bringyour.network.ui.connect.RefusedTraffic,
+        alerts: Boolean,
     ) {
         runCatching {
             val notificationManager =
@@ -3414,6 +4093,8 @@ class MainApplication : Application() {
                 .setAutoCancel(true)
                 // a correction goes into the notice in place, without alerting again
                 .setOnlyAlertOnce(true)
+                // even if the user raised the channel's importance
+                .setSilent(!alerts)
             if (!systemAlwaysOnVpn) {
                 builder.addAction(R.drawable.ic_close, getString(R.string.disconnect), disconnectIntent)
             }
@@ -3430,15 +4111,26 @@ class MainApplication : Application() {
      * connect fetch and the widget writer's refresh. The sdk decides, once per
      * threshold per balance period, and remembers it in the signed-in space's
      * local state, so nothing here holds a warning back; signed out it returns
-     * none. Call off the main thread: the sdk reads and writes that state.
+     * none. The warning that showed is over as soon as new data arrives (the
+     * sdk's one rule, Sdk.lowDataWarningEndedForBalance, owner 2026-12-04):
+     * its alert and its notification go then. Call off the main thread: the
+     * sdk reads and writes that state.
      */
     fun showLowDataWarningForBalance(result: com.bringyour.sdk.SubscriptionBalanceResult) {
         val signedInDevice = device ?: return
-        val warning = Sdk.lowDataWarningForBalance(deviceManager.asyncLocalState?.localState, result) ?: return
+        val localState = deviceManager.asyncLocalState?.localState
+        val warning = Sdk.lowDataWarningForBalance(localState, result)
+        // asked after the warning: a warning this balance returned is not over
+        val ended = warning == null && Sdk.lowDataWarningEndedForBalance(localState, result)
+        if (warning == null && !ended) return
         mainHandler.post {
             // a warning for a sign-in that has ended since says nothing
             if (device === signedInDevice) {
-                showLowDataWarning(warning)
+                if (warning != null) {
+                    showLowDataWarning(warning)
+                } else {
+                    dismissLowDataWarning()
+                }
             }
         }
     }
@@ -3458,8 +4150,8 @@ class MainApplication : Application() {
     }
 
     /**
-     * The user closed the alert, or signed out: the alert and the warning's
-     * notification are gone. Main thread.
+     * The user closed the alert, signed out, or new data arrived: the alert and
+     * the warning's notification are gone. Main thread.
      */
     fun dismissLowDataWarning() {
         lowDataWarning.value = null
@@ -3834,16 +4526,51 @@ class MainApplication : Application() {
         }
         if (alwaysOnConnectRequestedDevice === current) return
         alwaysOnConnectRequestedDevice = current
-        // on the connect command queue, to the saved location (read there),
-        // else the best available provider; a failure is logged there, and
-        // the retry below asks again while the device is not connected
-        connectCommands.runOnDevice(com.bringyour.network.ui.connect.SdkConnectDevice(current), connect = true)
-        Handler(mainLooper).postDelayed({
-            if (systemAlwaysOnVpn && device === current && !current.connectEnabled) {
-                alwaysOnConnectRequestedDevice = null
-                ensureAlwaysOnConnected()
+        // Always-on may have been turned off in Settings since the service
+        // started, and a Disconnect then is the user's own: asked of Android
+        // first, off the main thread; only while Always-on is still this
+        // app's does the app connect again as its reconnect
+        confirmSystemAlwaysOnVpn { alwaysOn ->
+            if (!alwaysOn || device !== current || current.connectEnabled) {
+                if (alwaysOnConnectRequestedDevice === current) alwaysOnConnectRequestedDevice = null
+                return@confirmSystemAlwaysOnVpn
             }
-        }, vpnTunnelTimingSettings.alwaysOnConnectRetryMillis)
+            // on the connect command queue, to the saved location (read
+            // there), else the best available provider; a failure is logged
+            // there, and the retry below asks again while the device is not
+            // connected
+            connectCommands.runOnDevice(com.bringyour.network.ui.connect.SdkConnectDevice(current), connect = true)
+            Handler(mainLooper).postDelayed({
+                if (systemAlwaysOnVpn && device === current && !current.connectEnabled) {
+                    alwaysOnConnectRequestedDevice = null
+                    ensureAlwaysOnConnected()
+                }
+            }, vpnTunnelTimingSettings.alwaysOnConnectRetryMillis)
+        }
+    }
+
+    /**
+     * Asks Android whether the system's Always-on VPN is still this app's,
+     * off the main thread on the VPN start queue (VpnAlwaysOnState), and
+     * gives [then] the answer on the main thread. Android tells the app
+     * nothing when Always-on is turned off in Settings, and the service keeps
+     * running: the flag stayed set until the service stopped, so a Disconnect
+     * connected again as Always-on's reconnect (device checks always-on).
+     * Found off, it is cleared here, the connection is the app's own again,
+     * and the service follows: no guard, and the notification's Disconnect.
+     */
+    private fun confirmSystemAlwaysOnVpn(then: (Boolean) -> Unit = {}) {
+        val wasOn = systemAlwaysOnVpn
+        val running = service?.get()
+        systemAlwaysOnState.confirm(askAndroid = { running?.systemAlwaysOnNow() }) { alwaysOn ->
+            if (wasOn && !alwaysOn) {
+                Log.i(TAG, "system Always-on was turned off: the connection is the app's own again")
+                alwaysOnConnectRequestedDevice = null
+                service?.get()?.requestTunnelReconcile("always-on-off")
+                updateVpnService()
+            }
+            then(alwaysOn)
+        }
     }
 
     fun restoredVpnServiceRequired(): Boolean {
@@ -3855,6 +4582,28 @@ class MainApplication : Application() {
         )
     }
 
+    /**
+     * [restoreVpnServiceFromSystemEvent] for a broadcast receiver, without
+     * holding the main thread while the startup runs (applicationStartup): at
+     * once when the state is ready or the storage is locked, else once the
+     * startup has ended, so a VPN service started at the same time promotes in
+     * time. [done] runs after the restore. Main thread.
+     */
+    fun restoreVpnServiceFromSystemEventWhenReady(source: String?, done: () -> Unit) {
+        val restore = {
+            try {
+                restoreVpnServiceFromSystemEvent(source)
+            } finally {
+                done()
+            }
+        }
+        if (!isCredentialStorageUnlocked()) {
+            restore()
+            return
+        }
+        whenApplicationStateReady(null) { restore() }
+    }
+
     fun restoreVpnServiceFromSystemEvent(source: String?) {
         if (android.os.Looper.myLooper() != mainLooper) {
             mainHandler.post { restoreVpnServiceFromSystemEvent(source) }
@@ -3864,7 +4613,12 @@ class MainApplication : Application() {
             enterDirectBootMode(source)
             return
         }
-        ensureApplicationStateInitialized()
+        // it acts on the restored device: once the startup has restored it,
+        // without holding the main thread (applicationStartup)
+        if (!applicationStartup.isReady) {
+            whenApplicationStateReady(null) { restoreVpnServiceFromSystemEvent(source) }
+            return
+        }
         directBootState.markCredentialRestoreComplete()
         if (restoredVpnServiceRequired()) {
             Log.i(TAG, "restoring VPN service after system event=$source")
@@ -3877,6 +4631,9 @@ class MainApplication : Application() {
     private fun stopVpnService() {
         cancelVpnStartAdoptionWatchdog()
         cancelVpnStartRetry()
+        // a start's or a reconnect's prepare in flight: its answer starts nothing
+        vpnStartPrepare.cancel()
+        vpnStartPreparePending = false
         vpnRequestStart = false
         vpnStartPending = false
 
@@ -3924,7 +4681,7 @@ class MainApplication : Application() {
         service = null
         cancelVpnStartAdoptionWatchdog()
         serviceActive = false
-        systemAlwaysOnVpn = false
+        systemAlwaysOnState.stopped()
         alwaysOnConnectRequestedDevice = null
         vpnStartPending = false
         vpnRequestStart = restartRequired

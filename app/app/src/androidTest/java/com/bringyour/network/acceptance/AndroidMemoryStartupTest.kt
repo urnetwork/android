@@ -31,6 +31,8 @@ class AndroidMemoryStartupTest {
         assertTrue("debug app required", BuildConfig.DEBUG)
         assertEquals(BuildConfig.APPLICATION_ID, context.packageName)
         assertTrue("normal application startup required", context.applicationContext is MainApplication)
+        // the startup sets the limits on its own thread (MainApplication's applicationStartup)
+        assertTrue("application startup did not end", (context.applicationContext as MainApplication).awaitApplicationStateReady())
         val profile = BuildConfig.URNETWORK_MEMORY_PROFILE
         assertTrue("explicit supported profile required", profile in setOf("android", "ios-memory-audit-v1", "ios-memory-audit-v2"))
         assertEquals(profile, MainApplication.MEMORY_PROFILE_NAME)

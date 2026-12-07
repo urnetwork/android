@@ -22,6 +22,10 @@ class StripePurchaseReportTest {
     @Test
     fun theServersRefusalIsARefusal() {
         assertEquals(StripePurchaseReport.Outcome.Refused(cvc), StripePurchaseReport.outcome("invalid", cvc))
+        // the bank declined the trial's card check (owner 2026-11-30): refused the same way
+        val declined = StripePurchaseRefusal("card_declined", "Your card was declined. Try another card.")
+        assertEquals(StripePurchaseReport.Outcome.Refused(declined), StripePurchaseReport.outcome("invalid", declined))
+        assertEquals("card_declined", declined.errorClass)
         // a code from a newer server is a refusal too: its words read under the screen line
         val newer = StripePurchaseRefusal("refusal_from_a_newer_server", "A refusal this app has no line for.")
         assertEquals(StripePurchaseReport.Outcome.Refused(newer), StripePurchaseReport.outcome("invalid", newer))
@@ -58,5 +62,6 @@ class StripePurchaseReportTest {
         assertEquals("credited", Sdk.PurchaseReportStatusCredited)
         assertEquals("already_credited", Sdk.PurchaseReportStatusAlreadyCredited)
         assertEquals(Sdk.PurchaseErrorCodeIncorrectCvc, CheckoutRefusal.INCORRECT_CVC)
+        assertEquals("card_declined", Sdk.PurchaseErrorCodeCardDeclined)
     }
 }

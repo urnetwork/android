@@ -1,9 +1,9 @@
 package com.bringyour.network
 
-import com.bringyour.network.ui.login.MicrosoftSignInStore
+import com.bringyour.network.ui.login.BrowserSignInStore
 import com.bringyour.network.ui.login.SsoOAuthAttempts
 import com.bringyour.network.ui.settings.BittensorAddSignInReturns
-import com.bringyour.network.ui.settings.MicrosoftAddSignInReturns
+import com.bringyour.network.ui.settings.BrowserAddSignInReturns
 import com.bringyour.network.ui.settings.SsoAddSignInReturns
 import com.bringyour.network.ui.shared.viewmodels.PendingSolanaPaymentStore
 import com.bringyour.network.ui.wallet.BittensorBridgeReturns
@@ -17,10 +17,10 @@ import com.bringyour.network.ui.wallet.SnConsentReturns
  * network-scoped stores.
  *
  * - The browser sign-in attempts the app started (Apple and Google, and the
- *   sdk's Microsoft attempt). An add attempt outlives the process in
+ *   sdk's Microsoft and X attempts). An add attempt outlives the process in
  *   preferences, and its late return would add the sign-in method to the next
  *   network signed in.
- * - The add sheet's returns waiting to be taken (sso, Microsoft and
+ * - The add sheet's returns waiting to be taken (sso, Microsoft or X, and
  *   Bittensor), for the same reason.
  * - The payout consent's Bittensor return waiting for the Earnings screen: a
  *   consent the network that left signed.
@@ -31,14 +31,14 @@ import com.bringyour.network.ui.wallet.SnConsentReturns
  */
 internal fun clearSignedOutNetworkState(
     ssoAttempts: List<SsoOAuthAttempts>,
-    microsoftSignIn: MicrosoftSignInStore,
+    browserSignIns: List<BrowserSignInStore>,
     pendingSolanaPayment: PendingSolanaPaymentStore,
     bittensorBridgeReturns: BittensorBridgeReturns,
 ) {
     ssoAttempts.forEach { it.clear() }
-    microsoftSignIn.clear()
+    browserSignIns.forEach { it.clear() }
     SsoAddSignInReturns.take()
-    MicrosoftAddSignInReturns.take()
+    BrowserAddSignInReturns.take()
     BittensorAddSignInReturns.take()
     SnConsentReturns.take()
     bittensorBridgeReturns.cancel()

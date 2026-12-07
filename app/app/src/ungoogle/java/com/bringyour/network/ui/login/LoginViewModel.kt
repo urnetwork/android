@@ -90,13 +90,20 @@ class LoginViewModel @Inject constructor(
         appleAuthInProgress = inProgress
     }
 
-    // the browser round trip of Microsoft's sign-in (launchMicrosoftSignIn);
-    // cleared when the login screen resumes
+    // the browser round trips of Microsoft's and X's sign-ins
+    // (launchBrowserSignIn); cleared when the login screen resumes
     var microsoftAuthInProgress by mutableStateOf(false)
         private set
 
     val setMicrosoftAuthInProgress: (Boolean) -> Unit = { inProgress ->
         microsoftAuthInProgress = inProgress
+    }
+
+    var xAuthInProgress by mutableStateOf(false)
+        private set
+
+    val setXAuthInProgress: (Boolean) -> Unit = { inProgress ->
+        xAuthInProgress = inProgress
     }
 
     val login: (

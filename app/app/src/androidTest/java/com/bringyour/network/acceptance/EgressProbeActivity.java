@@ -32,6 +32,11 @@ public final class EgressProbeActivity extends Activity {
     // Acceptance-only, request-scoped and default off. The physical runner sets
     // this only for its already non-qualifying native-loop diagnostic owner.
     public static final String EXTRA_DIAGNOSTIC_WORKER_STACKS = "com.bringyour.network.acceptance.DIAGNOSTIC_WORKER_STACKS";
+    // When set, one tcp reach to this IPv4 literal and port instead of the
+    // address query (the device checks' lan, shared address and guard probes).
+    public static final String EXTRA_REACH_ADDRESS = "com.bringyour.network.acceptance.REACH_ADDRESS";
+    public static final String EXTRA_REACH_PORT = "com.bringyour.network.acceptance.REACH_PORT";
+    public static final String EXTRA_REACH_TIMEOUT_MILLIS = "com.bringyour.network.acceptance.REACH_TIMEOUT_MILLIS";
     public static final String RESULT_MESSAGE = "message";
     public static final String RESULT_NONCE = "nonce";
 
@@ -57,12 +62,18 @@ public final class EgressProbeActivity extends Activity {
 
         long trafficBytes = getIntent().getLongExtra(EXTRA_TRAFFIC_BYTES, 0);
         boolean diagnosticWorkerStacks = getIntent().getBooleanExtra(EXTRA_DIAGNOSTIC_WORKER_STACKS, false);
+        String reachAddress = getIntent().getStringExtra(EXTRA_REACH_ADDRESS);
+        int reachPort = getIntent().getIntExtra(EXTRA_REACH_PORT, 0);
+        int reachTimeoutMillis = getIntent().getIntExtra(EXTRA_REACH_TIMEOUT_MILLIS, 0);
         probe = new Thread(new Runnable() {
             @Override
             public void run() {
                 String message;
                 try {
-                    if (0 < trafficBytes) {
+                    if (reachAddress != null) {
+                        // a blocked or refused reach is an answer, not a probe error
+                        message = ReachProbeClient.answer(reachAddress, reachPort, reachTimeoutMillis);
+                    } else if (0 < trafficBytes) {
                         message = "ACCEPTANCE_TRAFFIC_BYTES=" + EgressProbeClient.downloadTraffic(trafficBytes);
                     } else {
                         message = "ACCEPTANCE_IP=" + EgressProbeClient.queryPublicIp(diagnosticWorkerStacks);

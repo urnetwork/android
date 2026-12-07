@@ -56,7 +56,8 @@ import androidx.navigation.NavController
 import com.bringyour.network.LoginActivity
 import com.bringyour.network.MainApplication
 import com.bringyour.network.R
-import com.bringyour.network.ui.Route
+import com.bringyour.sdk.Sdk
+import com.bringyour.network.ui.navigateToUpgrade
 import com.bringyour.network.ui.components.ButtonStyle
 import com.bringyour.network.ui.components.FoldSafeBasicAlertDialog
 import com.bringyour.network.ui.components.FoldSafeDialog
@@ -125,8 +126,8 @@ fun ManageDevicesScreen(navController: NavController) {
             ManageDevicesList(
                 store = store,
                 message = null,
-                // the upgrade screen every Get Pro opens
-                onUpgrade = { navController.navigate(Route.Upgrade) },
+                // the upgrade screen every Get Pro opens; Pro raises the client limit
+                onUpgrade = { navController.navigateToUpgrade(Sdk.PaywallEntryPointFeatureGate, Sdk.PaywallFeatureClientLimit) },
                 modifier = modifier,
             )
         }

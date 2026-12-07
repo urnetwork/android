@@ -53,7 +53,8 @@ import com.bringyour.network.R
 import com.bringyour.network.ShownPlan
 import com.bringyour.network.ui.components.ShownPlanName
 import com.bringyour.network.ui.components.PlanAccountNameLine
-import com.bringyour.network.ui.Route
+import com.bringyour.sdk.Sdk
+import com.bringyour.network.ui.navigateToUpgrade
 import com.bringyour.network.ui.components.ButtonStyle
 import com.bringyour.network.ui.components.outOfBalanceKindText
 import com.bringyour.network.ui.components.URButton
@@ -177,6 +178,8 @@ internal fun ConnectActions(
     // sheet scaffold so it always exceeds the collapsed peek's overhang past
     // the fold marker (the peers line must stay below the fold)
     belowFoldGap: Dp = 24.dp,
+    // the lines under the plan card's plan (PaymentPastDueNotice)
+    planNotices: @Composable () -> Unit = {},
 ) {
 
     // The card's content padding. The fold marker below measures its
@@ -371,6 +374,7 @@ internal fun ConnectActions(
             totalReferrals = totalReferrals,
             dailyByteCount = dailyByteCount,
             onReferralClick = onReferralClick,
+            planNotices = planNotices,
         )
     }
 }
@@ -887,7 +891,10 @@ internal fun ConnectOptions(
     }
 }
 
-/** The plan card at the end of the drawer: the plan, Get Pro, and the usage bar. */
+/**
+ * The plan card at the end of the drawer: the plan, Get Pro, the lines under
+ * the plan ([planNotices]: the payment failed notice), and the usage bar.
+ */
 @Composable
 internal fun ConnectPlanCard(
     navController: NavController,
@@ -906,6 +913,8 @@ internal fun ConnectPlanCard(
     totalReferrals: Long,
     dailyByteCount: Long,
     onReferralClick: () -> Unit,
+    // the lines under the plan (PaymentPastDueNotice)
+    planNotices: @Composable () -> Unit = {},
 ) {
     Column(
         modifier = Modifier
@@ -971,7 +980,7 @@ internal fun ConnectPlanCard(
                     TextButton(onClick = {
                         // the same upgrade flow Account's "Change" opens; this used to
                         // launch the onboarding funnel instead of the plan picker
-                        navController.navigate(Route.Upgrade)
+                        navController.navigateToUpgrade(Sdk.PaywallEntryPointGetPro)
                     }) {
                         Text(
                             stringResource(id = R.string.get_pro),
@@ -986,6 +995,8 @@ internal fun ConnectPlanCard(
 
             // which account the plan is on (support inbox 6546)
             PlanAccountNameLine(name = planAccountName)
+
+            planNotices()
         }
 
         Spacer(modifier = Modifier.height(12.dp))

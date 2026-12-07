@@ -38,7 +38,7 @@ class QuickConnectStatusWiringTest {
         assertTrue(render, render.contains("quickConnectStatusText(status)"))
         assertTrue(render, render.contains("val status = QuickConnect.status(app)"))
         assertFalse(render, render.contains("R.string.tile_status_connected"))
-        val listening = between(tile, "    override fun onStartListening() {", "\n    }\n")
+        val listening = between(tile, "    private fun listenToDevice() {", "\n    }\n")
         assertTrue(listening, listening.contains("addWindowStatusChangeListener"))
         assertTrue(listening, listening.contains("addTunnelChangeListener"))
     }
@@ -57,12 +57,12 @@ class QuickConnectStatusWiringTest {
     @Test
     fun theNotificationSaysTheWindowsAndTheTunnelsStatus() {
         val service = source("MainService.kt")
-        val build = between(service, "    private fun buildForegroundNotification(", "\n    }\n")
-        assertTrue(build, build.contains("minSatisfied = windowMinSatisfied"))
-        assertTrue(build, build.contains("failed = windowFailed"))
-        assertTrue(build, build.contains("tunnelStarted = currentDevice?.tunnelStarted == true"))
+        val content = between(service, "    private fun foregroundNotificationContent()", "\n    }\n")
+        assertTrue(content, content.contains("minSatisfied = windowMinSatisfied"))
+        assertTrue(content, content.contains("failed = windowFailed"))
+        assertTrue(content, content.contains("tunnelStarted = currentDevice?.tunnelStarted == true"))
         // the words for each status are vpnNotificationText's (VpnNotificationTextTest)
-        assertTrue(build, build.contains("vpnNotificationText(presentation, notificationStrings)"))
+        assertTrue(content, content.contains("vpnNotificationContent(presentation, notificationStrings)"))
         val words = between(source("VpnNotificationText.kt"), "internal fun vpnNotificationText(", "\n}\n")
         assertTrue(words, words.contains("VpnNotificationStatus.CONNECT_FAILED ->"))
         assertTrue(words, words.contains("VpnNotificationStatus.TUNNEL_DISCONNECTED ->"))
@@ -81,7 +81,7 @@ class QuickConnectStatusWiringTest {
         val follow = between(tile, "        fun follow(app: MainApplication) {", "\n        }\n")
         assertTrue(follow, follow.contains("addPostQuantumUnavailableChangeListener { refresh.changed() }"))
         assertTrue(follow, follow.contains("renderedPostQuantumUnavailable = { renderedPostQuantumUnavailable }"))
-        val listening = between(tile, "    override fun onStartListening() {", "\n    }\n")
+        val listening = between(tile, "    private fun listenToDevice() {", "\n    }\n")
         assertTrue(listening, listening.contains("addPostQuantumUnavailableChangeListener { statusCheck.request() }"))
         val render = between(tile, "    private fun render() {", "\n    }\n")
         assertTrue(render, render.contains("QuickConnect.postQuantumUnavailable(app, status)"))
@@ -102,8 +102,8 @@ class QuickConnectStatusWiringTest {
         assertTrue(changed, changed.contains("QuickConnect.postQuantumUnavailable(app, status)"))
 
         val service = source("MainService.kt")
-        val build = between(service, "    private fun buildForegroundNotification(", "\n    }\n")
-        assertTrue(build, build.contains("postQuantumUnavailableLocationName = currentDevice?.postQuantumUnavailable"))
+        val content = between(service, "    private fun foregroundNotificationContent()", "\n    }\n")
+        assertTrue(content, content.contains("postQuantumUnavailableLocationName = currentDevice?.postQuantumUnavailable"))
         val serviceAttach = between(service, "    private fun attachToCurrentDevice() {", "\n    }\n")
         assertTrue(
             serviceAttach,
@@ -127,7 +127,7 @@ class QuickConnectStatusWiringTest {
         assertTrue(follow, follow.contains("rendered = { renderedStatus }"))
         val render = between(tile, "    private fun render() {", "\n    }\n")
         assertTrue(render, render.contains("renderedStatus = status"))
-        val initialize = between(source("MainApplication.kt"), "    private fun initializeApplicationState() {", "\n    }\n")
+        val initialize = between(source("MainApplication.kt"), "    private fun initializeApplicationState(", "\n    }\n")
         assertTrue(initialize, initialize.contains("QuickConnectTileService.follow(this)"))
     }
 

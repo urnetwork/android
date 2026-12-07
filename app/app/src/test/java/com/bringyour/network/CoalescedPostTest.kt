@@ -86,9 +86,18 @@ class CoalescedPostTest {
             .firstOrNull { it.isFile }
         assertNotNull(file)
         val source = file!!.readText()
-        val from = source.indexOf("    override fun onStartListening() {")
-        assertTrue(0 <= from)
-        val listening = source.substring(from, source.indexOf("\n    }\n", from))
+        fun function(signature: String): String {
+            val from = source.indexOf(signature)
+            assertTrue(signature, 0 <= from)
+            return source.substring(from, source.indexOf("\n    }\n", from))
+        }
+
+        // the tile listens once the application state is ready, while it still does
+        val start = function("    override fun onStartListening() {")
+        assertTrue(start, start.contains("app.whenApplicationStateReady(null) {"))
+        assertTrue(start, start.contains("listenToDevice()"))
+
+        val listening = function("    private fun listenToDevice() {")
         assertTrue(listening, listening.contains("addWindowStatusChangeListener { statusCheck.request() }"))
         assertTrue(listening, listening.contains("addTunnelChangeListener { statusCheck.request() }"))
         // the connect change still renders at once; nothing else posts per report

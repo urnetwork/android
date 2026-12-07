@@ -10,6 +10,8 @@ import android.os.Looper
 import android.service.quicksettings.Tile
 import android.service.quicksettings.TileService
 import com.bringyour.sdk.Sub
+import java.util.concurrent.Executor
+import java.util.concurrent.Executors
 
 /**
  * Quick Settings tile that toggles the URnetwork connection on and off.
@@ -46,10 +48,29 @@ class QuickConnectTileService : TileService() {
             context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putBoolean(KEY_ADDED, added).apply()
         }
 
-        /** Ask the system to bind the tile so it re-renders (an active tile is not bound otherwise). */
+        /**
+         * The thread the status bar's listening requests are made on, one at a
+         * time in order (requestUpdate). Replaced only by the JVM tests.
+         */
+        internal var listeningRequests: Executor = Executors.newSingleThreadExecutor { work ->
+            Thread(work, "tile-listening").apply { isDaemon = true }
+        }
+
+        /**
+         * Ask the system to bind the tile so it re-renders (an active tile is
+         * not bound otherwise). The request is a binder call to the status
+         * bar, which waited seconds on a busy system server on the main thread
+         * (Play Android vitals, 60 days to 12-05: ANRs in
+         * requestTileServiceListeningState under requestUpdate, factury
+         * crash/android A17): it is made off the caller's thread, on
+         * [listeningRequests]. Any thread.
+         */
         fun requestUpdate(context: Context) {
-            runCatching {
-                requestListeningState(context, ComponentName(context, QuickConnectTileService::class.java))
+            val target = context.applicationContext ?: context
+            listeningRequests.execute {
+                runCatching {
+                    requestListeningState(target, ComponentName(target, QuickConnectTileService::class.java))
+                }
             }
         }
 
@@ -100,6 +121,8 @@ class QuickConnectTileService : TileService() {
     }
 
     private val mainHandler = Handler(Looper.getMainLooper())
+    // between onStartListening and onStopListening
+    private var listening = false
     private var connectSub: Sub? = null
     // the window and the tunnel, which decide whether the subtitle says
     // connected, and the sdk's no post-quantum exits notice, which takes its
@@ -135,9 +158,21 @@ class QuickConnectTileService : TileService() {
 
     override fun onStartListening() {
         super.onStartListening()
-        // keep the tile live while it listens, mostly after a tap; an active
-        // tile stops listening once it answers a request, and follow keeps
-        // it current between
+        listening = true
+        // a process started for the tile restores the device after the sdk's
+        // startup (MainApplication's applicationStartup): until then the tile
+        // keeps what it showed, and it subscribes once the device is there
+        app.whenApplicationStateReady(null) {
+            if (listening) {
+                listenToDevice()
+            }
+        }
+    }
+
+    // keep the tile live while it listens, mostly after a tap; an active tile
+    // stops listening once it answers a request, and follow keeps it current
+    // between
+    private fun listenToDevice() {
         connectSub?.close()
         connectSub = app.device?.addConnectChangeListener {
             mainHandler.post { render() }
@@ -157,6 +192,7 @@ class QuickConnectTileService : TileService() {
     }
 
     override fun onStopListening() {
+        listening = false
         connectSub?.close()
         connectSub = null
         statusSubs.forEach { it.close() }
@@ -166,8 +202,13 @@ class QuickConnectTileService : TileService() {
 
     override fun onClick() {
         super.onClick()
-        // locked too: no unlock first (product decision, 2026-09-01)
-        toggle()
+        // a tap decides on the device: in a process just started for the tile
+        // it toggles once the startup has restored the device, without holding
+        // the main thread (MainApplication's applicationStartup). Locked too:
+        // no unlock first (product decision, 2026-09-01)
+        app.whenApplicationStateReady(null) {
+            toggle()
+        }
     }
 
     private fun toggle() {
@@ -214,20 +255,29 @@ class QuickConnectTileService : TileService() {
         tile.updateTile()
     }
 
+    /**
+     * Hands the user to the app from a tap's result, which comes after the
+     * wait for the startup and a connect's wait for its balance. Before API
+     * 34 the tile starts the app itself, a start the system may refuse
+     * (ActivityStart): the refusal is logged, and the tap's request has been
+     * applied. From API 34 the system starts the pending intent.
+     */
     private fun openApp() {
         val launch = QuickConnect.launchAppIntent(this) ?: return
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
-            // startActivityAndCollapse(Intent) throws on API 34+; the PendingIntent overload is required
-            val pending = PendingIntent.getActivity(
-                this,
-                0,
-                launch,
-                PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
-            )
-            startActivityAndCollapse(pending)
-        } else {
-            @Suppress("DEPRECATION")
-            startActivityAndCollapse(launch)
+        ActivityStart.start(launch, ActivityStart.logRefusal("the app's start from the tile")) { intent ->
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
+                // startActivityAndCollapse(Intent) throws on API 34+; the PendingIntent overload is required
+                val pending = PendingIntent.getActivity(
+                    this,
+                    0,
+                    intent,
+                    PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
+                )
+                startActivityAndCollapse(pending)
+            } else {
+                @Suppress("DEPRECATION")
+                startActivityAndCollapse(intent)
+            }
         }
     }
 }

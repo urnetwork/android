@@ -158,6 +158,80 @@ class VpnConsentControlTest {
         assertDecision(VpnConsentStackAction.ABSENT, null)
     }
 
+    @Test
+    fun declinesOnlyTheVerifiedCancelOfTheConnectionRequest() {
+        assertEquals(
+            VpnConsentStackDecision(VpnConsentStackAction.DECLINE_VPN, 0),
+            classifyVpnConsentDecline(listOf(stockDeclineControl(text = " Cancel "))),
+        )
+        assertEquals(
+            VpnConsentStackDecision(VpnConsentStackAction.DECLINE_VPN, 0),
+            classifyVpnConsentDecline(listOf(stockDeclineControl(packageName = OPLUS_VPN_CONSENT_PACKAGE))),
+        )
+        assertEquals(
+            VpnConsentStackDecision(VpnConsentStackAction.ABSENT, null),
+            classifyVpnConsentDecline(emptyList()),
+        )
+    }
+
+    @Test
+    fun refusesForeignUnusableAndAmbiguousDeclines() {
+        // an ANR dialog's negative button shares the framework resource
+        assertEquals(
+            VpnConsentStackAction.REFUSE_FOREIGN_CONTROL,
+            classifyVpnConsentDecline(listOf(stockDeclineControl(packageName = ANDROID_FRAMEWORK_PACKAGE, text = "Close app"))).action,
+        )
+        assertEquals(
+            VpnConsentStackAction.REFUSE_FOREIGN_ACTION,
+            classifyVpnConsentDecline(listOf(stockDeclineControl(text = "Allow"))).action,
+        )
+        assertEquals(
+            VpnConsentStackAction.REFUSE_UNUSABLE_CONTROL,
+            classifyVpnConsentDecline(listOf(stockDeclineControl(enabled = false))).action,
+        )
+        assertEquals(
+            VpnConsentStackAction.REFUSE_INCOMPLETE_CONTROL,
+            classifyVpnConsentDecline(listOf(stockDeclineControl(text = null))).action,
+        )
+        assertEquals(
+            VpnConsentStackAction.REFUSE_AMBIGUOUS_CONTROLS,
+            classifyVpnConsentDecline(listOf(stockDeclineControl(), stockDeclineControl())).action,
+        )
+    }
+
+    @Test
+    fun aPromptIsVerifiedOnlyWhenTheVpnDialogOwnsEveryButton() {
+        assertEquals(VpnConsentPrompt.ABSENT, classifyVpnConsentPrompt(emptyList()))
+        assertEquals(VpnConsentPrompt.VERIFIED, classifyVpnConsentPrompt(listOf(stockVpnControl(), stockDeclineControl())))
+        assertEquals(VpnConsentPrompt.VERIFIED, classifyVpnConsentPrompt(listOf(oplusVpnControl())))
+        assertEquals(
+            VpnConsentPrompt.FOREIGN,
+            classifyVpnConsentPrompt(listOf(stockVpnControl(packageName = ANDROID_FRAMEWORK_PACKAGE, text = "Wait"))),
+        )
+        assertEquals(
+            VpnConsentPrompt.FOREIGN,
+            classifyVpnConsentPrompt(listOf(stockVpnControl(), stockDeclineControl(packageName = "com.example.oem"))),
+        )
+        // other controls on screen are not a prompt
+        assertEquals(
+            VpnConsentPrompt.ABSENT,
+            classifyVpnConsentPrompt(
+                listOf(control(packageName = ANDROID_FRAMEWORK_PACKAGE, resourceName = AUTOFILL_SAVE_DECLINE_RESOURCE, text = "Not now")),
+            ),
+        )
+    }
+
+    private fun stockDeclineControl(
+        packageName: String? = STOCK_VPN_CONSENT_PACKAGE,
+        text: String? = "Cancel",
+        enabled: Boolean = true,
+    ) = control(
+        packageName = packageName,
+        resourceName = VPN_CONSENT_DECLINE_RESOURCE,
+        text = text,
+        enabled = enabled,
+    )
+
     private fun assertDecision(
         expected: VpnConsentStackAction,
         expectedIndex: Int?,

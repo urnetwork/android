@@ -3,19 +3,24 @@ package com.bringyour.network.ui.upgrade
 import java.io.File
 import javax.xml.parsers.DocumentBuilderFactory
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.w3c.dom.Element
 
 /**
- * Where the past-due notice shows and what it opens (PastDueRenewal), read
- * from the module's sources, build file and string resources; no device.
+ * Where the payment failed notice shows and what it opens (PastDueRenewal,
+ * PaymentPastDueNotice), read from the module's sources, build file and string
+ * resources; no device.
  *
  * The notice sits under the plan in the account plan area (where the crypto
- * renewal notice is) and in the Settings plan row (where Manage subscription
- * is), on every flavor. Play's "Update payment method" hook gives no action,
- * as its Manage subscription opens nothing, so nothing Play compiles links to
- * billing outside Play Billing. No app code reads the balance's
+ * renewal notice is), in the Settings plan row (where Manage subscription
+ * is) and on the connect screen's plan card, on every flavor, with the free
+ * trial's status line beside it in the first two. Both follow the sdk's
+ * subscription state, which every balance read goes to. Play's "Update
+ * payment method", "Retry payment" and "Pay with crypto" hooks give no
+ * action, as its Manage subscription opens nothing, so nothing Play compiles
+ * links to billing outside Play Billing. No app code reads the balance's
  * update_payment_url, so a sign-in code only ever goes to ur.io.
  */
 class PaymentPastDueNoticeWiringTest {
@@ -54,13 +59,25 @@ class PaymentPastDueNoticeWiringTest {
         throw AssertionError("$start does not close")
     }
 
+    // the notice's call in a plan area: the view model, and Get Pro for Pay with
+    // crypto, opened as a failed payment's paywall (its paywall.shown entry point)
+    private fun assertNoticeCall(planNotices: String) {
+        val notice = block(planNotices, "PaymentPastDueNotice(")
+        assertTrue(notice, notice.contains("subscriptionBalanceViewModel = subscriptionBalanceViewModel,"))
+        assertTrue(notice, notice.contains("openUpgrade = { navController.navigateToUpgrade("))
+        assertTrue(notice, notice.contains("Sdk.PaywallEntryPointPaymentFailed) },"))
+    }
+
     @Test
     fun theAccountPlanAreaShowsTheNoticeOnEveryFlavor() {
         // shared code, beside the crypto lines the flavors add (AccountPaymentNotices)
         val account = code(src("main/java/com/bringyour/network/ui/account/AccountScreen.kt"))
         val planNotices = block(account, "planNotices = {")
-        assertTrue(planNotices, planNotices.contains("PaymentPastDueNotice(subscriptionBalanceViewModel = subscriptionBalanceViewModel)"))
+        assertNoticeCall(planNotices)
+        assertTrue(planNotices, planNotices.contains("TrialStatusLine(subscriptionBalanceViewModel = subscriptionBalanceViewModel)"))
         assertTrue(planNotices, planNotices.contains("AccountPaymentNotices("))
+        // the screen opening reads the trial's details again
+        assertTrue(account.contains("subscriptionBalanceViewModel.refreshSubscriptionState()"))
     }
 
     @Test
@@ -69,9 +86,13 @@ class PaymentPastDueNoticeWiringTest {
         val settingsRoute = navHost.indexOf("composable<Route.Settings>(")
         assertTrue(0 <= settingsRoute)
         // the route's content: the first SettingsScreen call after it
-        val call = block(navHost.substring(settingsRoute), "SettingsScreen(")
+        val route = navHost.substring(settingsRoute)
+        val call = block(route, "SettingsScreen(")
         val planNotices = block(call, "planNotices = {")
-        assertTrue(planNotices, planNotices.contains("PaymentPastDueNotice(subscriptionBalanceViewModel = subscriptionBalanceViewModel)"))
+        assertNoticeCall(planNotices)
+        assertTrue(planNotices, planNotices.contains("TrialStatusLine(subscriptionBalanceViewModel = subscriptionBalanceViewModel)"))
+        // the route opening reads the trial's details again
+        assertTrue(route.indexOf("subscriptionBalanceViewModel.refreshSubscriptionState()") in 0 until route.indexOf("SettingsScreen("))
 
         // the screen hands the lines on and renders them under the plan row's manage line
         val settings = code(src("main/java/com/bringyour/network/ui/settings/SettingsScreen.kt"))
@@ -83,13 +104,60 @@ class PaymentPastDueNoticeWiringTest {
     }
 
     @Test
-    fun theNoticeFollowsTheLatestBalance() {
+    fun theConnectPlanCardShowsTheNoticeOnEveryFlavor() {
+        // the drawer's card (through ConnectActions) and the pane arrangements' card
+        val connect = code(src("main/java/com/bringyour/network/ui/connect/ConnectScreen.kt"))
+        val calls = Regex("""planNotices = \{\s*PaymentPastDueNotice\(""").findAll(connect).toList()
+        assertEquals(2, calls.size)
+        for (call in calls) {
+            assertNoticeCall(block(connect.substring(call.range.first), "planNotices = {"))
+        }
+        val actions = code(src("main/java/com/bringyour/network/ui/connect/ConnectActions.kt"))
+        assertTrue(actions.contains("planNotices = planNotices,"))
+        // under the plan and the account it is on, above the usage bar
+        val card = actions.substring(actions.indexOf("internal fun ConnectPlanCard("))
+        val accountName = card.indexOf("PlanAccountNameLine(name = planAccountName)")
+        val rendered = card.indexOf("planNotices()")
+        assertTrue(0 <= accountName && accountName < rendered && rendered < card.indexOf("UsageBar("))
+    }
+
+    @Test
+    fun theNoticeFollowsTheSdksState() {
         val viewModel = code(src("main/java/com/bringyour/network/ui/shared/viewmodels/SubscriptionBalanceViewModel.kt"))
-        assertTrue(viewModel.contains("PastDueRenewal.noticeShows(answer?.result?.paymentPastDue)"))
+        // one tracker per signed-in device, told whether this build sells crypto
+        assertTrue(viewModel.contains("Sdk.newSubscriptionStateTracker(api, CRYPTO_PAY_SUPPORTED)"))
+        // every balance read goes to the tracker of the device it was read from:
+        // this view model's, and the ones MainApplication reads elsewhere
+        assertTrue(viewModel.contains("updateStateTrackerBalance(device, result)"))
+        assertTrue(viewModel.contains("stateTracker?.updateBalance(balance)"))
+        assertTrue(viewModel.contains("addBalanceReadListener { device, balance -> updateStateTrackerBalance(device, balance) }"))
+        val app = code(src("main/java/com/bringyour/network/MainApplication.kt"))
+        assertTrue(app.contains("publishBalanceRead(readDevice, result)"))
+        val widgets = code(src("main/java/com/bringyour/network/widgets/WidgetSnapshotWriter.kt"))
+        assertTrue(widgets.contains("app.publishBalanceRead(readDevice, result)"))
+        // the notice is the tracker's, never the raw balance's
+        assertFalse(viewModel.contains("paymentPastDue"))
+        assertTrue(viewModel.contains("state?.paymentFailed?.let { paymentFailedSnapshot(it) }"))
+
         val notice = code(src("main/$upgrade/PaymentPastDueNotice.kt"))
-        assertTrue(notice.contains("subscriptionBalanceViewModel.isPaymentPastDue.collectAsState()"))
-        assertTrue(notice.contains("R.string.payment_past_due_notice"))
+        assertTrue(notice.contains("subscriptionBalanceViewModel.paymentFailed.collectAsState()"))
+        assertTrue(notice.contains("SubscriptionStateText.paymentFailedMessage(current.messageKey)"))
+        assertTrue(notice.contains("R.string.payment_failed_retry"))
         assertTrue(notice.contains("R.string.payment_past_due_update_payment"))
+        assertTrue(notice.contains("R.string.payment_failed_pay_with_crypto"))
+        // the flavor hooks open what the actions open
+        assertFalse(notice.contains("startActivity"))
+        val words = code(src("main/$upgrade/SubscriptionState.kt"))
+        assertTrue(words.contains("R.string.payment_failed_trial_notice"))
+        assertTrue(words.contains("R.string.payment_past_due_notice"))
+    }
+
+    @Test
+    fun cryptoPayIsSupportedOnlyWhereTheBuildSellsCrypto() {
+        val playHooks = code(src("google/$upgrade/PaymentMethodHooks.kt"))
+        assertTrue(playHooks.contains("internal const val CRYPTO_PAY_SUPPORTED = false"))
+        val cryptoHooks = code(src("cryptoPay/$upgrade/PaymentMethodHooks.kt"))
+        assertTrue(cryptoHooks.contains("internal const val CRYPTO_PAY_SUPPORTED = true"))
     }
 
     @Test
@@ -99,6 +167,12 @@ class PaymentPastDueNoticeWiringTest {
         assertTrue(
             Regex("""fun rememberUpdatePaymentAction\([^)]*\): \(\(\) -> Unit\)\? = null""").containsMatchIn(playHooks)
         )
+        // nor a link to the failing invoice's page, nor crypto
+        assertTrue(
+            Regex("""fun rememberRetryPaymentAction\(\): \(\(url: String\) -> Unit\)\? = null""").containsMatchIn(playHooks)
+        )
+        val payWithCrypto = playHooks.substring(playHooks.indexOf("fun rememberPayWithCryptoAction("))
+        assertTrue(payWithCrypto, payWithCrypto.substringBefore("\n\n").trimEnd().endsWith("): (() -> Unit)? = null"))
         val playManage = code(src("google/java/com/bringyour/network/ui/settings/ManageSubscriptionButton.kt"))
         assertTrue(!playManage.contains("startActivity") && !playManage.contains("openUri"))
 

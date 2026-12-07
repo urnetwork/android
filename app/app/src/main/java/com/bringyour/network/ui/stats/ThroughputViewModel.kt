@@ -1,6 +1,7 @@
 package com.bringyour.network.ui.stats
 
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.DefaultLifecycleObserver
@@ -9,9 +10,11 @@ import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.ProcessLifecycleOwner
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.bringyour.network.ConflatedSnapshot
 import com.bringyour.network.DeviceManager
 import com.bringyour.network.ProvidePauseReason
 import com.bringyour.network.ProvidePauseState
+import com.bringyour.network.openLiveReadings
 import androidx.compose.ui.graphics.Color
 import com.bringyour.network.ui.shared.models.ProvideControlMode
 import com.bringyour.network.ui.shared.models.ProvideNetworkMode
@@ -25,6 +28,7 @@ import com.bringyour.sdk.Sub
 import com.bringyour.sdk.ThroughputPointList
 import com.bringyour.sdk.TransportDistribution
 import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
@@ -188,6 +192,19 @@ data class TransportDistributionUi(
     }
 }
 
+/** One reading of the throughput, its transports and the provide state. */
+private class ThroughputSnapshot(
+    val clientPoints: List<ThroughputPointUi>,
+    val providerPoints: List<ThroughputPointUi>,
+    val clientTransportDistribution: TransportDistributionUi,
+    val providerTransportDistribution: TransportDistributionUi,
+    val hasProviderStats: Boolean,
+    val provideControlMode: ProvideControlMode,
+    val provideMode: Long,
+    val providePaused: Boolean,
+    val provideNetworkMode: ProvideNetworkMode,
+)
+
 /**
  * Wraps the sdk contract view controller and publishes the live
  * client and provider throughput series
@@ -198,11 +215,10 @@ class ThroughputViewModel @Inject constructor(
     private val providePauseState: ProvidePauseState,
 ) : ViewModel(), DefaultLifecycleObserver {
 
-    private var contractVc: ContractViewController? = null
     private val subs = mutableListOf<Sub>()
+    private var liveSnapshot: ConflatedSnapshot<ThroughputSnapshot>? = null
     private val processLifecycle = ProcessLifecycleOwner.get().lifecycle
     private var removeDeviceChangeListener: (() -> Unit)? = null
-    private var viewControllerDevice: DeviceLocal? = null
     private val controllerOwner =
         ForegroundDeviceControllerOwner<DeviceLocal, ContractViewController>(
             open = { openLiveUpdates(it) },
@@ -282,6 +298,22 @@ class ThroughputViewModel @Inject constructor(
     var windowSeconds by mutableStateOf(60L)
         private set
 
+    /**
+     * The key the screens put their charts under (TransferChart,
+     * TransportDistributionBar). It moves once, when the opening reading of a
+     * view model opened as it was created lands: its screen's first frame
+     * drew the initial state while that reading ran off the main thread
+     * (openLiveUpdates), and the charts, keyed anew, take it in place as they
+     * took the one read on the main thread before, instead of easing in from
+     * empty (a 500 ms rescale from clipped peaks, a 1 s fade and sweep of the
+     * transport bar). Every other reading eases in as before.
+     */
+    var chartKey by mutableIntStateOf(0)
+        private set
+
+    // the reading asked as the view model was created has yet to land (chartKey)
+    private var creationReadingPending = false
+
     init {
         processLifecycle.addObserver(this)
         controllerOwner.setForeground(
@@ -297,6 +329,9 @@ class ThroughputViewModel @Inject constructor(
                 providePauseReason = decision.reason
             }
         }
+        // the controller opened as the view model was created, with its
+        // screen's first frame: that reading lands in place (chartKey)
+        creationReadingPending = controllerOwner.controller != null
     }
 
     override fun onStart(owner: LifecycleOwner) {
@@ -327,103 +362,92 @@ class ThroughputViewModel @Inject constructor(
 
     private fun openLiveUpdates(device: DeviceLocal): ContractViewController {
         val vc = device.openContractViewController()
-        viewControllerDevice = device
-        contractVc = vc
         windowSeconds = vc.windowDurationSeconds
-        subs.add(vc.addThroughputListener {
-            viewModelScope.launch {
-                update()
-            }
-        })
-        // the distribution's enabled flags follow the device transport settings
-        // (the view controller caches them from these same listeners). Re-read
-        // the distributions on a policy change so the unused footer is right
-        // while the window is idle and no throughput tick is due.
-        subs.add(device.addTransportSettingsChangeListener {
-            viewModelScope.launch {
-                updateTransportDistributions()
-            }
-        })
-        subs.add(device.addProviderTransportSettingsChangeListener {
-            viewModelScope.launch {
-                updateTransportDistributions()
-            }
-        })
-        // the provide indicator follows the live effective tier
-        device.addProvideModeChangeListener {
-            viewModelScope.launch {
-                refreshProvideState()
-            }
-        }?.let { subs.add(it) }
-        // the idle reason follows the pause, the Wi-Fi-only setting and the
-        // picked mode. The throughput tick goes quiet while the window is
-        // idle, which is exactly when a paused provider needs its reason
-        device.addProvidePausedChangeListener {
-            viewModelScope.launch {
-                refreshProvideState()
-            }
-        }?.let { subs.add(it) }
-        device.addProvideNetworkModeChangeListener {
-            viewModelScope.launch {
-                refreshProvideState()
-            }
-        }?.let { subs.add(it) }
-        device.addProvideControlModeChangeListener {
-            viewModelScope.launch {
-                refreshProvideState()
-            }
-        }?.let { subs.add(it) }
-        vc.start()
-        update()
+        // Every reading is two series of up to a minute of points and the
+        // device's provide state, a few thousand calls over JNI, which each
+        // report made on the main thread (Play Android vitals, 60 days to
+        // 12-02: ANRs under ThroughputViewModel.update), and so did the
+        // opening one, as the screen opened (anr-cf75e2bc, anr-a2dff037
+        // under openLiveUpdates): every one is read off the main thread
+        liveSnapshot = openLiveReadings(
+            scope = viewModelScope,
+            readContext = Dispatchers.Default,
+            read = { readSnapshot(device, vc) },
+            publish = { publish(it) },
+            subscribe = { request ->
+                subs.add(vc.addThroughputListener { request() })
+                // the distribution's enabled flags follow the device transport
+                // settings (the view controller caches them from these same
+                // listeners). Re-read on a policy change so the unused footer
+                // is right while the window is idle and no throughput tick is
+                // due.
+                subs.add(device.addTransportSettingsChangeListener { request() })
+                subs.add(device.addProviderTransportSettingsChangeListener { request() })
+                // the provide indicator follows the live effective tier
+                device.addProvideModeChangeListener { request() }?.let { subs.add(it) }
+                // the idle reason follows the pause, the Wi-Fi-only setting and
+                // the picked mode. The throughput tick goes quiet while the
+                // window is idle, which is exactly when a paused provider
+                // needs its reason
+                device.addProvidePausedChangeListener { request() }?.let { subs.add(it) }
+                device.addProvideNetworkModeChangeListener { request() }?.let { subs.add(it) }
+                device.addProvideControlModeChangeListener { request() }?.let { subs.add(it) }
+            },
+            start = { vc.start() },
+        )
         return vc
     }
 
     private fun closeLiveUpdates(device: DeviceLocal, vc: ContractViewController) {
+        // a reading under way is not published; the closed controller still
+        // answers it
+        liveSnapshot?.close()
+        liveSnapshot = null
         subs.forEach { it.close() }
         subs.clear()
         vc.stop()
         device.closeViewController(vc)
-        if (contractVc === vc) {
-            contractVc = null
-            viewControllerDevice = null
-        }
     }
 
-    private fun update() {
-        val vc = contractVc ?: return
-        clientPoints = mapPoints(vc.throughputPoints)
-        providerPoints = mapPoints(vc.providerThroughputPoints)
-        updateTransportDistributions()
-        hasProviderStats = vc.providerPacketStats != null
-        refreshProvideState()
-    }
-
-    private fun refreshProvideState() {
-        val device = viewControllerDevice ?: return
+    /** One reading of the controller and the device. Any thread. */
+    private fun readSnapshot(device: DeviceLocal, vc: ContractViewController) = ThroughputSnapshot(
+        clientPoints = mapPoints(vc.throughputPoints),
+        providerPoints = mapPoints(vc.providerThroughputPoints),
+        clientTransportDistribution = TransportDistributionUi.fromSdk(vc.transportDistribution),
+        providerTransportDistribution = TransportDistributionUi.fromSdk(vc.providerTransportDistribution),
+        hasProviderStats = vc.providerPacketStats != null,
         provideControlMode = ProvideControlMode.fromString(device.provideControlMode)
-            ?: ProvideControlMode.NEVER
-        provideMode = device.provideMode
-        providePaused = device.providePaused
+            ?: ProvideControlMode.NEVER,
+        provideMode = device.provideMode,
+        providePaused = device.providePaused,
         provideNetworkMode = device.provideNetworkMode?.let { ProvideNetworkMode.fromString(it) }
-            ?: ProvideNetworkMode.WIFI
-    }
+            ?: ProvideNetworkMode.WIFI,
+    )
 
     /**
-     * Publishes the window transport distributions from the same view
-     * controller snapshot as the points. The distribution is inactive while
-     * the window is idle; only a real change is published so an idle tick
-     * doesn't retrigger the bar.
+     * Publishes a reading, on the main thread. The distribution is inactive
+     * while the window is idle; only a real change is published so an idle
+     * tick doesn't retrigger the bar. The reading asked as the view model was
+     * created moves the charts' key with it (chartKey).
      */
-    private fun updateTransportDistributions() {
-        val vc = contractVc ?: return
-        val clientDistribution = TransportDistributionUi.fromSdk(vc.transportDistribution)
-        if (clientDistribution != clientTransportDistribution) {
-            clientTransportDistribution = clientDistribution
+    private fun publish(snapshot: ThroughputSnapshot) {
+        if (creationReadingPending) {
+            creationReadingPending = false
+            chartKey += 1
         }
-        val providerDistribution = TransportDistributionUi.fromSdk(vc.providerTransportDistribution)
-        if (providerDistribution != providerTransportDistribution) {
-            providerTransportDistribution = providerDistribution
+        clientPoints = snapshot.clientPoints
+        providerPoints = snapshot.providerPoints
+        if (snapshot.clientTransportDistribution != clientTransportDistribution) {
+            clientTransportDistribution = snapshot.clientTransportDistribution
         }
+        if (snapshot.providerTransportDistribution != providerTransportDistribution) {
+            providerTransportDistribution = snapshot.providerTransportDistribution
+        }
+        hasProviderStats = snapshot.hasProviderStats
+        provideControlMode = snapshot.provideControlMode
+        provideMode = snapshot.provideMode
+        providePaused = snapshot.providePaused
+        provideNetworkMode = snapshot.provideNetworkMode
     }
 
     private fun mapPoints(list: ThroughputPointList?): List<ThroughputPointUi> {

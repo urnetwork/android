@@ -69,6 +69,13 @@ class WidgetEntry(
             if (com.bringyour.network.BuildConfig.DEBUG && java.io.File(context.filesDir, SAMPLE_FLAG).exists()) {
                 return sample(now)
             }
+            // a process started for a widget update restores the device after
+            // its start (MainApplication's applicationStartup): the entry waits
+            // for it rather than read signed out. Glance composes on the main
+            // thread, which never waits: the widget's session waits for the
+            // state before it composes (awaitApplicationState); elsewhere this
+            // waits off the main thread
+            app?.awaitApplicationStateReady()
             // read once: the notice shows only for the status the title says
             val status = app?.let { QuickConnect.status(it) }
                 ?: com.bringyour.network.ui.connect.QuickConnectStatus.NOT_SIGNED_IN
@@ -85,6 +92,16 @@ class WidgetEntry(
                 slowInternet = WidgetSnapshotStore.slowInternet,
                 postQuantumUnavailableLocationName = app?.let { QuickConnect.postQuantumUnavailable(it, status) },
             )
+        }
+
+        /**
+         * Suspends until the application state is ready, holding no thread
+         * (MainApplication.awaitApplicationState): each widget's session waits
+         * here before it composes its entry ([load]), so a process started for
+         * a widget update shows the restored device, not signed out.
+         */
+        suspend fun awaitApplicationState(context: Context) {
+            (context.applicationContext as? MainApplication)?.awaitApplicationState()
         }
 
         /**

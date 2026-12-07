@@ -37,6 +37,7 @@ import com.bringyour.network.ui.upgrade.CheckoutRefusal
 import com.bringyour.network.ui.upgrade.CryptoInvoiceHost
 import com.bringyour.network.ui.upgrade.PaymentMethodsScope
 import com.bringyour.network.ui.upgrade.PaymentPastDueNotice
+import com.bringyour.network.ui.upgrade.TrialStatusLine
 import com.bringyour.network.ui.upgrade.rememberPlanMethodSlot
 import com.bringyour.network.ui.upgrade.rememberPlanPurchaser
 import androidx.compose.material3.Text
@@ -466,6 +467,22 @@ private fun MainNavHostContent(
             BittensorKeyScreenRequests.request()
             return@LaunchedEffect
         }
+        if (route == com.bringyour.network.QuickConnectActivity.ROUTE_SUBSCRIPTION) {
+            // the trial reminder, tapped: Settings, where the plan row shows the trial
+            selectTopLevelRoute(TopLevelScaffoldRoutes.ACCOUNT_CONTAINER)
+            navController.navigate(Route.Settings)
+            return@LaunchedEffect
+        }
+        if (route == com.bringyour.network.QuickConnectActivity.ROUTE_HOTSPOT_PROXY) {
+            // a device's join notification, tapped: the Hotspot proxy screen,
+            // over Settings. From the account root, so a tab restored with
+            // Settings or the screen on it, or a second tap, keeps one of each
+            selectTopLevelRoute(TopLevelScaffoldRoutes.ACCOUNT_CONTAINER)
+            navController.popBackStack(Route.Account, inclusive = false)
+            navController.navigate(Route.Settings)
+            navController.navigate(Route.HotspotProxy)
+            return@LaunchedEffect
+        }
         // the campaign email links land on Account screens: the widgets page, the
         // Get Pro screen (which shows the welcome offer while it is active), or
         // the feedback screen with the email's rating or reason pre-filled
@@ -473,7 +490,7 @@ private fun MainNavHostContent(
             selectTopLevelRoute(TopLevelScaffoldRoutes.ACCOUNT_CONTAINER)
             when (step) {
                 com.bringyour.network.analytics.OnboardingLink.STEP_WIDGETS -> navController.navigate(Route.Widgets)
-                com.bringyour.network.analytics.OnboardingLink.STEP_OFFER -> navController.navigate(Route.Upgrade)
+                com.bringyour.network.analytics.OnboardingLink.STEP_OFFER -> navController.navigateToUpgrade(com.bringyour.sdk.Sdk.PaywallEntryPointEmailLink)
                 com.bringyour.network.analytics.OnboardingLink.STEP_FEEDBACK -> navController.navigate(Route.Support)
             }
             return@LaunchedEffect
@@ -549,7 +566,7 @@ private fun MainNavHostContent(
             isPro = isPro,
             onUpgrade = {
                 if (navController.currentDestination?.hasRoute<Route.Upgrade>() != true) {
-                    navController.navigate(Route.Upgrade)
+                    navController.navigateToUpgrade(com.bringyour.sdk.Sdk.PaywallEntryPointOutOfData)
                 }
             },
         )
@@ -658,7 +675,7 @@ private fun MainNavHostContent(
             }
 
             if (navController.currentDestination?.hasRoute<Route.Upgrade>() != true) {
-                navController.navigate(Route.Upgrade)
+                navController.navigateToUpgrade(com.bringyour.sdk.Sdk.PaywallEntryPointOther)
             }
         }
     }
@@ -804,7 +821,8 @@ private fun MainNavHostContent(
     /**
      * A card purchase the server refused when the app reported it
      * (SubscriptionBalanceViewModel.purchaseRefusal): a yearly trial whose card
-     * failed its CVC check. There is no Pro, and the card was detached, so it is
+     * failed its CVC check, or whose bank declined the card check (CheckoutRefusal
+     * words each). There is no Pro, and the card was detached, so it is
      * never charged. The purchase confirmation has ended, so the "Payment received"
      * notice never follows, and one already up (the refusal came after the
      * confirmation gave up) is closed. Try again opens Get Pro, where the plan
@@ -831,7 +849,7 @@ private fun MainNavHostContent(
                     onClick = {
                         subscriptionBalanceViewModel.dismissPurchaseRefusal()
                         if (navController.currentDestination?.hasRoute<Route.Upgrade>() != true) {
-                            navController.navigate(Route.Upgrade)
+                            navController.navigateToUpgrade(com.bringyour.sdk.Sdk.PaywallEntryPointPaymentFailed)
                         }
                     }
                 ) {
@@ -1259,10 +1277,14 @@ fun IntroNavHost(
     val priceTier by subscriptionBalanceViewModel.priceTier.collectAsState()
     val onboardingOffer by subscriptionBalanceViewModel.onboardingOffer.collectAsState()
     val experiments by subscriptionBalanceViewModel.experiments.collectAsState()
-    val offerHoldout = experiments?.isHoldout(com.bringyour.sdk.Sdk.ExperimentSurfaceOfferInApp) == true
-    // no offer page where the store cannot sell Pro (StorePaywallNotice): the
-    // flow ends as it does for the holdout
-    val noOfferPage = offerHoldout || planViewModel.storePaywall != com.bringyour.sdk.Sdk.StorePaywallSell
+    // the onboarding's welcome offer decision (Sdk.welcomeOfferShows, the plan
+    // step's as well): no offer page for the in-app holdout, nor where the
+    // store cannot sell Pro (StorePaywallNotice), and the flow ends without it
+    val offerVariant = experiments?.variantForSurface(com.bringyour.sdk.Sdk.ExperimentSurfaceOfferInApp) ?: ""
+    val noOfferPage = !com.bringyour.sdk.Sdk.welcomeOfferShows(
+        offerVariant,
+        planViewModel.storePaywall == com.bringyour.sdk.Sdk.StorePaywallSell,
+    )
     val introSteps = remember { IntroStepTimer() }
     val skipToOffer: () -> Unit = {
         val current = introEntry?.destination?.route ?: ""
@@ -1755,6 +1777,20 @@ fun MainNavContent(
                     }
                     UpgradeEntry.Checkout -> Unit
                 }
+                // the paywall impression, once per entry, from where its opener
+                // said (navigateToUpgrade); only once the plans show, not over
+                // the guest's add-sign-in sheet
+                LaunchedEffect(backStackEntry) {
+                    val state = backStackEntry.savedStateHandle
+                    if (state.get<Boolean>(UPGRADE_PAYWALL_SHOWN) != true) {
+                        state[UPGRADE_PAYWALL_SHOWN] = true
+                        com.bringyour.network.analytics.ClientEvents.paywallShown(
+                            entryPoint = state.get<String>(UPGRADE_ENTRY_POINT) ?: com.bringyour.sdk.Sdk.PaywallEntryPointOther,
+                            feature = state.get<String>(UPGRADE_FEATURE) ?: "",
+                            offer = subscriptionBalanceViewModel.onboardingOffer.value?.isActive == true,
+                        )
+                    }
+                }
                 // opened by a blocked start connect: the header leads with when the
                 // free data refreshes and offers Wait for refresh, which closes it
                 val openedByBalanceBlock =
@@ -1842,6 +1878,11 @@ fun MainNavContent(
                     val productUpdatesOpenedByPrompt by backStackEntry.savedStateHandle
                         .getStateFlow(SETTINGS_OPENED_BY_PRODUCT_UPDATES_PROMPT, false)
                         .collectAsState()
+                    // the plan row shows the trial: its details are read again
+                    // (SubscriptionStateTracker.Refresh)
+                    LaunchedEffect(Unit) {
+                        subscriptionBalanceViewModel.refreshSubscriptionState()
+                    }
                     SettingsScreen(
                         navController,
                         accountViewModel,
@@ -1852,11 +1893,18 @@ fun MainNavContent(
                         earningsViewModel,
                         isPro = isPro,
                         currentStore = subscriptionBalanceViewModel.currentStore.collectAsState().value,
+                        // a payment that did not go through, then the free trial's status
                         planNotices = {
-                            PaymentPastDueNotice(subscriptionBalanceViewModel = subscriptionBalanceViewModel)
+                            PaymentPastDueNotice(
+                                subscriptionBalanceViewModel = subscriptionBalanceViewModel,
+                                openUpgrade = { navController.navigateToUpgrade(com.bringyour.sdk.Sdk.PaywallEntryPointPaymentFailed) },
+                            )
+                            TrialStatusLine(subscriptionBalanceViewModel = subscriptionBalanceViewModel)
                         },
                         shownPlan = subscriptionBalanceViewModel.shownPlan.collectAsState().value,
                         retryPlan = subscriptionBalanceViewModel.refreshSubscriptionBalance,
+                        trialReminderEnabled = subscriptionBalanceViewModel.trialReminderEnabled.collectAsState().value,
+                        setTrialReminderEnabled = subscriptionBalanceViewModel::setTrialReminderEnabled,
                         productUpdatesOpenedByPrompt = productUpdatesOpenedByPrompt,
                     )
                 }

@@ -8,9 +8,9 @@ import com.bringyour.network.ui.login.at
 /**
  * How a sign-in method being added proves it belongs to the user.
  * An email or phone with a password is unproven until the user enters the code
- * sent to it. Google (and Apple and Microsoft) SSO tokens are verified by the
- * provider, and a wallet by its signature, so those count as added as soon as
- * AddAuth succeeds.
+ * sent to it. Google (and Apple, Microsoft and X) SSO tokens are verified by
+ * the provider (X's by the api, which issues it), and a wallet by its
+ * signature, so those count as added as soon as AddAuth succeeds.
  */
 enum class AddedSignInMethod {
     // email or phone + password
@@ -18,6 +18,7 @@ enum class AddedSignInMethod {
     GOOGLE,
     APPLE,
     MICROSOFT,
+    X,
     WALLET;
 
     val needsVerification: Boolean get() = this == PASSWORD

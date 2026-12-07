@@ -62,11 +62,11 @@ class SignInNoticeWiringTest {
         val post = handler.indexOf("Handler(mainLooper).post {")
         val logout = handler.indexOf("logoutInternal()")
         val notice = handler.indexOf("signInNotices.authLoggedOut(cause)")
-        val signIn = handler.indexOf("startActivity(intent)")
+        // the sign-in screen's start, which the system may refuse (SignInScreenWiringTest)
+        val signIn = handler.indexOf("openSignInScreen()")
         assertTrue(handler, 0 <= post && post < logout && logout < notice && notice < signIn)
         // the generic logout is as before
         assertTrue(handler.contains("loginStartupTracker.authLoggedOut()"))
-        assertTrue(handler.contains("Intent(applicationContext, LoginActivity::class.java)"))
         // only the sdk's logout leaves a notice
         assertEquals(1, Regex(Regex.escape("signInNotices.authLoggedOut(")).findAll(application).count())
     }
@@ -75,10 +75,10 @@ class SignInNoticeWiringTest {
     fun theAppsOwnSignOutAndANewSignInDropTheNotice() {
         val application = source("MainApplication.kt")
         assertTrue(between(application, "    fun logout() {", "\n    }\n").contains("signInNotices.clear()"))
-        val initDevice = between(application, "private fun initDevice(byClientJwt: String): DeviceInitResult {", "\n    }\n")
-        val ready = initDevice.indexOf("if (deviceInitResult !is DeviceInitResult.Ready) {")
-        val clear = initDevice.indexOf("signInNotices.clear()")
-        assertTrue(initDevice, 0 <= ready && ready < clear)
+        // a new sign-in, once its device is ready, and a restored one
+        assertTrue(between(application, "    private fun deviceInitialized() {", "\n    }\n").contains("signInNotices.clear()"))
+        val initDevice = between(application, "private fun initDevice(byClientJwt: String, completion: (DeviceInitResult?) -> Unit) {", "\n    }\n")
+        assertTrue(initDevice, initDevice.contains("if (published == DeviceInitResult.Ready) deviceInitialized()"))
 
         // the app's own sign-outs go through logout() and leave no notice; the
         // account deletion's through logout(signedOutDevice), which signs out

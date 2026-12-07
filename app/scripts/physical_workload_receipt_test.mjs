@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { diagnosticIdentity } from "./physical_diagnostic_identity.mjs";
+import { fixtureNodeEnv } from "./physical_fixture_node.mjs";
 import { runIoLoopFastBoundary } from "./physical_ioloop_boundary.mjs";
 import { spawn, spawnSync } from "node:child_process";
 import { EventEmitter, once } from "node:events";
@@ -159,10 +160,12 @@ test("empty or bare-Node foreground commands are rejected before an interactive 
   await assert.rejects(runCommand(["", "workload.sh"]), /foreground-command-required/);
 });
 
-test("3HECGG root: a missing receipt helper fails in the shell before Node can enter its REPL", () => {
+test("3HECGG root: a missing receipt helper fails in the shell before Node can enter its REPL", t => {
+  const f = fixture(t);
   const result = spawnSync("sh", ["-c", ': "${RECEIPT:?workload receipt helper required}"; node "$RECEIPT"'],
-    { encoding: "utf8", env: { ...process.env, RECEIPT: "" } });
+    { encoding: "utf8", timeout: 3000, env: { ...fixtureNodeEnv(f.directory), RECEIPT: "" } });
   assert.notEqual(result.status, 0);
+  assert.match(result.stderr, /workload receipt helper required/);
   assert.doesNotMatch(`${result.stdout}${result.stderr}`, /Welcome to Node/);
 });
 
@@ -488,9 +491,10 @@ test("real redirected preflight producer round-trips to retained owner-script wi
     'node "$RECEIPT" child --name fast-1 -- node -e "process.exit(0)"\n' +
     'node "$RECEIPT" cleanup --serial "$SERIAL" >"$PRIVATE_DIR/chrome-cleanup.stdout" 2>"$PRIVATE_DIR/chrome-cleanup.stderr"\n', { mode: 0o600 });
   const summaryPath = join(directory, "script-preflight.stdout.json");
+  const env = fixtureNodeEnv(f.directory);
   const preflight = spawnSync("sh", ["-c", 'umask 077\nnode "$RECEIPT" script-preflight --label "$LABEL" --output "$OUTPUT" ' +
     '>"$PRIVATE_DIR/script-preflight.stdout.json" 2>"$PRIVATE_DIR/script-preflight.stderr" || exit 2\n'],
-    { encoding: "utf8", timeout: 3000, env: { ...process.env, RECEIPT: script, LABEL: f.options.label,
+    { encoding: "utf8", timeout: 3000, env: { ...env, RECEIPT: script, LABEL: f.options.label,
       OUTPUT: f.options.output, PRIVATE_DIR: directory } });
   assert.equal(preflight.status, 0, preflight.stderr);
   assert.equal(preflight.stdout, "");
@@ -514,7 +518,7 @@ test("real redirected preflight producer round-trips to retained owner-script wi
     "--output", f.options.output, "--children", "pages,fast-1", "--collector-pid", `${process.pid}`, "--telemetry", f.options.telemetry]);
   const stopCollector = startFixtureCollector(f.options.telemetry, f.options.label);
   t.after(stopCollector);
-  const result = await joinFixturePty(pty, args, { ...process.env, PATH: `${f.directory}:${process.env.PATH}`,
+  const result = await joinFixturePty(pty, args, { ...env,
     PRIVATE_DIR: "/wrong-label", RECEIPT: "/wrong-helper", SERIAL: "wrong-serial" });
   let cleanupFailure = "";
   if (result.status !== 0 && existsSync(`${f.options.output}.failed.json`)) {
@@ -548,7 +552,7 @@ test("7V4Dk3 negative preflight publishes a receipt but must stop before owner l
     const preflight = spawnSync("sh", ["-c", 'umask 077\nnode "$RECEIPT" script-preflight --label "$LABEL" --output "$OUTPUT" ' +
       '>"$PRIVATE_DIR/script-preflight.stdout.json" 2>"$PRIVATE_DIR/script-preflight.stderr"' +
       (guarded ? ' || exit 2\n' : '\n') + 'printf attempted >"$PRIVATE_DIR/owner-attempt.marker"\n'],
-      { encoding: "utf8", timeout: 3000, env: { ...process.env, RECEIPT: script, LABEL: f.options.label,
+      { encoding: "utf8", timeout: 3000, env: { ...fixtureNodeEnv(f.directory), RECEIPT: script, LABEL: f.options.label,
         OUTPUT: f.options.output, PRIVATE_DIR: directory } });
     assert.equal(preflight.status, guarded ? 2 : 0);
     assert.equal(existsSync(join(directory, "owner-attempt.marker")), !guarded);

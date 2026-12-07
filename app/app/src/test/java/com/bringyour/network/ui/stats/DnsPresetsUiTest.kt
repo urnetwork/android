@@ -10,19 +10,20 @@ import org.junit.Test
 
 /**
  * The DNS provider picker's plain rules (DnsPresetsUi): every localization key
- * id the sdk hands the screens (sdk dns_presets_ui.go, ADBLOCK3RD G1) shows
- * the string of the same name, the picker groups the sdk's picks without
- * reordering them, the pick in force is the summary's, and the blocked count
- * shows only for the preset the device's status names. Synthetic presets
- * stand in for the catalog, which only the sdk's tests read.
+ * id the sdk hands the screens (sdk dns_presets_ui.go, ADBLOCK3RD G1, and
+ * dns_lookup_view_controller.go) shows the string of the same name, the
+ * picker groups the sdk's picks without reordering them, the pick in force is
+ * the summary's, and the blocked count shows only for the preset the device's
+ * status names. Synthetic presets stand in for the catalog, which only the
+ * sdk's tests read.
  */
 class DnsPresetsUiTest {
 
     private fun stringName(id: Int): String =
         R.string::class.java.fields.first { it.getInt(null) == id }.name
 
-    // every key id the sdk returns in a pick, a preset, a summary or a status,
-    // and its error ids, as the localization store has them
+    // every key id the sdk returns in a pick, a preset, a summary, a status or
+    // a lookup's summary, and its error ids, as the localization store has them
     private val sdkKeyIds = listOf(
         "block_ads_and_trackers",
         "dns_group_block_malware",
@@ -85,6 +86,14 @@ class DnsPresetsUiTest {
         "dns_preset_error_personal_id_not_accepted",
         "dns_pill_recommended",
         "dns_pill_defaults",
+        "dns_lookup_no_records",
+        "dns_lookup_blocked",
+        "dns_lookup_failed",
+        "dns_lookup_truncated",
+        "dns_lookup_source_failover",
+        "dns_lookup_source_local",
+        "fast_dns_on_connect",
+        "dns_builtin_blocker_label",
     )
 
     @Test

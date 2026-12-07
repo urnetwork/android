@@ -59,6 +59,10 @@ class MainActivity: AppCompatActivity() {
 
     var subscriptionUpgradeSuccess: Boolean = false
 
+    // whether onCreate's work past the application state has run
+    // (createWithApplicationState)
+    private var createdWithApplicationState = false
+
     private val earningsViewModel: EarningsViewModel by viewModels()
     private val settingsViewModel: SettingsViewModel by viewModels()
     private val planViewModel: PlanViewModel by viewModels()
@@ -67,12 +71,22 @@ class MainActivity: AppCompatActivity() {
 
     private fun prepareVpnService() {
         val app = application as MainApplication
-        val intent = VpnService.prepare(this)
-        if (intent != null) {
-            vpnLauncher?.launch(intent)
-        } else {
-//            onActivityResult(ActivityResult(RESULT_OK, null))
-            app.startVpnService()
+        // VpnService.prepare is a binder call that can wait seconds on a busy
+        // system server: asked off the main thread on the VPN start queue
+        // (VpnStartQueue), its consent intent comes back on the main thread
+        app.vpnStartQueue.submit(work = { VpnService.prepare(this) }) { answer ->
+            // stopped meanwhile: the next start asks again (vpnRequestStart)
+            if (!lifecycle.currentState.isAtLeast(Lifecycle.State.STARTED)) return@submit
+            answer.onSuccess { intent ->
+                if (intent != null) {
+                    vpnLauncher?.launch(intent)
+                } else {
+//                    onActivityResult(ActivityResult(RESULT_OK, null))
+                    app.startVpnService()
+                }
+            }.onFailure { e ->
+                Log.e(TAG, "VPN prepare failed: ${e.message}", e)
+            }
         }
     }
 
@@ -93,23 +107,62 @@ class MainActivity: AppCompatActivity() {
         // immutable shadow
         val app = application as MainApplication
 
-        val bundleStore = app.device?.networkSpace?.store?.let { BundleStore.fromString(value = it) }
-
-        // used in settings
+        // used in settings. Registered here: an activity registers before it
+        // starts. A result that comes before the application state is ready
+        // waits for it
         requestPermissionLauncher = registerForActivityResult(
             ActivityResultContracts.RequestPermission()
         ) { isGranted ->
-            settingsViewModel.onPermissionResult(isGranted, this)
-            settingsViewModel.resetPermissionRequest()
+            app.whenApplicationStateReady(this) {
+                settingsViewModel.onPermissionResult(isGranted, this)
+                settingsViewModel.resetPermissionRequest()
+            }
         }
 
         vpnLauncher = registerForActivityResult(
             ActivityResultContracts.StartActivityForResult()
         ) { result ->
             if (result.resultCode == RESULT_OK) {
-                app.startVpnService()
+                app.whenApplicationStateReady(this) {
+                    app.startVpnService()
+                }
+            } else {
+                // declined: the connect it was asked for is cleared, and the
+                // app's own starts do not ask again (vpnPermissionDeclined)
+                app.whenApplicationStateReady(this) {
+                    app.vpnPermissionDeclined()
+                }
             }
         }
+
+        // disable animation in if mobile or tablet
+        if (Build.VERSION.SDK_INT >= 34) {
+            overrideActivityTransition(OVERRIDE_TRANSITION_OPEN, 0, 0)
+        }
+
+        // the main screens read the device: a process that starts here (a
+        // task the system restores) draws its first frame without waiting for
+        // the startup, and the creation continues once the saved session is
+        // restored, at once when it already is (MainApplication's
+        // applicationStartup)
+        app.whenApplicationStateReady(this) {
+            createWithApplicationState(app)
+        }
+    }
+
+    /**
+     * The rest of the creation, once the application state is ready
+     * (onCreate), with the start's work when the screen started before it.
+     */
+    private fun createWithApplicationState(app: MainApplication) {
+        // no signed-in device, as in a task the system restores after a
+        // sign-out: the sign-in screen instead (SignInScreen)
+        if (app.leaveMainScreenIfSignedOut(this)) {
+            return
+        }
+        createdWithApplicationState = true
+
+        val bundleStore = app.device?.networkSpace?.store?.let { BundleStore.fromString(value = it) }
 
         val animateIn = intent.getBooleanExtra("ANIMATE_IN", false)
         val targetUrl = intent.getStringExtra("TARGET_URL")
@@ -128,11 +181,6 @@ class MainActivity: AppCompatActivity() {
             earningsViewModel.onWalletSignFailed(error)
         }
         subscriptionUpgradeSuccess = intent.getBooleanExtra("UPGRADE_SUBSCRIPTION_SUCCESS", false)
-
-        // disable animation in if mobile or tablet
-        if (Build.VERSION.SDK_INT >= 34) {
-            overrideActivityTransition(OVERRIDE_TRANSITION_OPEN, 0, 0)
-        }
 
         setContent {
 
@@ -186,12 +234,31 @@ class MainActivity: AppCompatActivity() {
                 subscriptionBalanceViewModel.createBackgroundPollingJob()
             }
         })
+
+        // the screen started before the state was ready: its start's work now
+        if (lifecycle.currentState.isAtLeast(Lifecycle.State.STARTED)) {
+            startWithApplicationState(app)
+        }
     }
 
     override fun onStart() {
         super.onStart()
 
-        val app = application as MainApplication
+        // before the application state is ready, the creation does the
+        // start's work once it is (createWithApplicationState)
+        if (createdWithApplicationState) {
+            startWithApplicationState(application as MainApplication)
+        }
+    }
+
+    /** The start's work, once the application state is ready. */
+    private fun startWithApplicationState(app: MainApplication) {
+        // signed out while this screen was away, when the system dropped or
+        // refused the sign-out's own start of the sign-in screen
+        // (SignInScreen): the sign-in screen now
+        if (app.leaveMainScreenIfSignedOut(this)) {
+            return
+        }
 
         // do this once at start
         lifecycleScope.launch {
@@ -261,6 +328,7 @@ class MainActivity: AppCompatActivity() {
 
         if (networkSpace == null) {
             Log.i(TAG, "network space is null")
+            planViewModel.endPurchase { it.fail("network_not_found", "") }
             planViewModel.setChangePlanError("Network not found.")
             planViewModel.setInProgress(false)
             return
@@ -270,6 +338,7 @@ class MainActivity: AppCompatActivity() {
 
         if (localState == null) {
             Log.i(TAG, "local state is null")
+            planViewModel.endPurchase { it.fail("network_not_found", "") }
             planViewModel.setChangePlanError("Network not found.")
             planViewModel.setInProgress(false)
             return
@@ -279,6 +348,7 @@ class MainActivity: AppCompatActivity() {
             val networkId = if (success) jwt?.networkId else null
             if (networkId == null) {
                 Log.i(TAG, "jwt network id is null")
+                planViewModel.endPurchase { it.fail("network_not_found", "") }
                 planViewModel.setChangePlanError("Network not found.")
                 planViewModel.setInProgress(false)
             } else {
@@ -330,6 +400,7 @@ class MainActivity: AppCompatActivity() {
 
         if (productDetails == null) {
 
+            planViewModel.endPurchase { it.fail("product_not_found", "") }
             planViewModel.setChangePlanError("Product not found.")
             planViewModel.setInProgress(false)
 
@@ -341,6 +412,7 @@ class MainActivity: AppCompatActivity() {
 
         if (offer == null) {
 
+            planViewModel.endPurchase { it.fail("offer_not_found", "") }
             planViewModel.setChangePlanError("Offer not found.")
             planViewModel.setInProgress(false)
 
@@ -373,15 +445,7 @@ class MainActivity: AppCompatActivity() {
         // cannot refuse it (support inbox 7334): billing opens only for a network
         // known not to be a guest. Every launch passes here, a purchase or Try again.
         val endPurchase = { errorClass: String ->
-            planViewModel.pendingPurchaseEvent?.let {
-                planViewModel.pendingPurchaseEvent = null
-                com.bringyour.network.analytics.ClientEvents.purchaseFailed(
-                    com.bringyour.sdk.Sdk.EventStorePlay,
-                    com.bringyour.network.analytics.ClientEvents.PRODUCT_PLAY_SUPPORTER,
-                    it.plan, it.trial, it.price, it.currency,
-                    errorClass,
-                )
-            }
+            planViewModel.endPurchase { it.fail(errorClass, "") }
             planViewModel.setInProgress(false)
         }
         when (GuestAccount.upgradeEntry(
@@ -411,15 +475,7 @@ class MainActivity: AppCompatActivity() {
                 planViewModel.setChangePlanError(
                     "Billing flow error: ${billingResult?.responseCode} ${billingResult?.debugMessage}"
                 )
-                planViewModel.pendingPurchaseEvent?.let {
-                    planViewModel.pendingPurchaseEvent = null
-                    com.bringyour.network.analytics.ClientEvents.purchaseFailed(
-                        com.bringyour.sdk.Sdk.EventStorePlay,
-                        com.bringyour.network.analytics.ClientEvents.PRODUCT_PLAY_SUPPORTER,
-                        it.plan, it.trial, it.price, it.currency,
-                        "play_launch_${billingResult?.responseCode}",
-                    )
-                }
+                planViewModel.endPurchase { it.fail("play_launch_${billingResult?.responseCode}", "") }
                 planViewModel.setInProgress(false)
             }
         }

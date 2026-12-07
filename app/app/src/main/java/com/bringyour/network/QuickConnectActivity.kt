@@ -2,9 +2,12 @@ package com.bringyour.network
 
 import android.app.Activity
 import android.app.KeyguardManager
+import android.content.Intent
 import android.os.Build
 import android.os.Bundle
 import android.view.WindowManager
+import com.bringyour.network.ui.settings.HotspotProxyLinks
+import com.bringyour.sdk.Sdk
 
 /**
  * A no-UI trampoline behind the launcher shortcuts ("Connect", "Disconnect"):
@@ -15,6 +18,11 @@ import android.view.WindowManager
  * wait briefly for a fresh account balance (see QuickConnect), so it is
  * declared translucent rather than Theme.NoDisplay, which must finish inside
  * onCreate.
+ *
+ * It also takes the hotspot proxy's devices links, urnetwork://hotspot-proxy
+ * (sdk HotspotProxyDevicesLink): a join notification's tap, or any app's. A
+ * link only opens Settings > Hotspot proxy on the device it names and never
+ * acts on one; any other link only opens the app.
  */
 class QuickConnectActivity : Activity() {
 
@@ -50,13 +58,40 @@ class QuickConnectActivity : Activity() {
         const val ROUTE_UPGRADE = "upgrade"
         /** The payout key's reminder, tapped: Earnings with its Key screen (BittensorKeyReminderNotice). */
         const val ROUTE_EARNINGS_KEY = "earnings_key"
+        /** The trial reminder, tapped: Settings, where the plan row shows the trial (TrialReminderNotice). */
+        const val ROUTE_SUBSCRIPTION = "subscription"
+        /** A hotspot proxy devices link, a join notification's tap: Settings > Hotspot proxy (HotspotProxyLinks). */
+        const val ROUTE_HOTSPOT_PROXY = "hotspot_proxy"
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         val app = applicationContext as MainApplication
-        app.ensureApplicationStateInitialized()
+        // the request acts on the device: in a process just started for it,
+        // it runs once the startup has restored the device, without holding
+        // the main thread (MainApplication's applicationStartup); nothing
+        // shows meanwhile
+        app.whenApplicationStateReady(null) {
+            if (!isDestroyed) {
+                handleRequest(app)
+            }
+        }
+    }
+
+    /** Applies the request this activity was started for, then finishes. */
+    private fun handleRequest(app: MainApplication) {
         val action = intent?.action ?: intent?.getStringExtra(EXTRA_ACTION)
+        if (action == Intent.ACTION_VIEW) {
+            // a link opens a screen and never toggles: a devices link opens the
+            // hotspot proxy's, whose controller opens the link on its device
+            val link = intent?.dataString
+            if (link != null && Sdk.parseHotspotProxyDevicesLink(link) != null) {
+                HotspotProxyLinks.deliver(link)
+                app.widgetRoute.value = ROUTE_HOTSPOT_PROXY
+            }
+            openApp()
+            return
+        }
         if (action == ACTION_OPEN) {
             // a widget tap: hand the screen to the app and open it through its
             // normal entry (LoginActivity decides between sign-in and MainActivity)
@@ -65,15 +100,15 @@ class QuickConnectActivity : Activity() {
             ReengageReminderNotification.opened(intent)?.let { opened ->
                 app.reengage.reminderOpened(opened.day, opened.highlight)
             }
-            QuickConnect.launchAppIntent(this)?.let { startActivity(it) }
-            finish()
+            openApp()
             return
         }
         val onResult: (QuickConnect.Result) -> Unit = { result ->
             if (result != QuickConnect.Result.APPLIED) {
-                QuickConnect.launchAppIntent(this)?.let { startActivity(it) }
+                openApp()
+            } else {
+                finish()
             }
-            finish()
         }
         val keyguard = getSystemService(KeyguardManager::class.java)
         if (action == ACTION_UNLOCK_TOGGLE && keyguard?.isKeyguardLocked == true) {
@@ -107,5 +142,20 @@ class QuickConnectActivity : Activity() {
             ACTION_DISCONNECT -> QuickConnect.setConnected(app, connect = false, source = "shortcut", onResult = onResult)
             else -> QuickConnect.toggle(app, source = "shortcut", onResult = onResult)
         }
+    }
+
+    /**
+     * Hands the user to the app and finishes. It runs after the wait for the
+     * startup, and a connect's after the wait for its balance, by when the
+     * user may have left, and the system may refuse the start
+     * (ActivityStart): the refusal is logged, the request has been applied,
+     * and the trampoline finishes either way.
+     */
+    private fun openApp() {
+        ActivityStart.handOff(
+            this,
+            QuickConnect.launchAppIntent(this),
+            ActivityStart.logRefusal("the app's start from the quick connect trampoline"),
+        )
     }
 }

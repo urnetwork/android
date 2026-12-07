@@ -61,6 +61,7 @@ import com.bringyour.network.LoginActivity
 import com.bringyour.network.LoginClientCompletion
 import com.bringyour.network.MainApplication
 import com.bringyour.network.R
+import com.bringyour.network.SignupAcquisition
 import com.bringyour.network.ui.components.TermsCheckbox
 import com.bringyour.network.ui.components.ProductUpdatesOptOutRow
 import com.bringyour.network.ui.components.URButton
@@ -104,7 +105,10 @@ sealed class LoginCreateNetworkParams(
         val authJwtType: String,
         val userName: String,
         val userAuth: String,
-        referralCode: String?
+        referralCode: String?,
+        // the name the network name field starts with: the api's suggestion
+        // for a new X account (AuthLoginResult.network_name), else ""
+        val networkName: String = "",
     ) : LoginCreateNetworkParams(
          // userAuth,
          referralCode
@@ -124,6 +128,13 @@ sealed class LoginCreateNetworkParams(
     )
 }
 
+/**
+ * The name the network name field starts with for these params: the api's
+ * suggestion carried by a single sign-on sign-up (an X account's), else null.
+ */
+fun createNetworkNamePrefill(params: LoginCreateNetworkParams): String? =
+    (params as? LoginCreateNetworkParams.LoginCreateAuthJwtParams)?.networkName?.trim()?.ifEmpty { null }
+
 @Composable
 fun LoginCreateNetwork(
     params: LoginCreateNetworkParams,
@@ -140,6 +151,14 @@ fun LoginCreateNetwork(
                 referralInput.setCode(TextFieldValue(code))
                 referralInput.check {}
             }
+        }
+    }
+
+    // a new X account's field starts with the name the api suggests from the X
+    // handle, once; the field stays editable
+    LaunchedEffect(params) {
+        createNetworkNamePrefill(params)?.let { networkName ->
+            loginCreateNetworkViewModel.prefillNetworkName(networkName)
         }
     }
 
@@ -291,6 +310,11 @@ fun LoginCreateNetwork(
         }
 
         val args = createNetworkArgs(params)
+        // where this install came from, if Play told us (SignupAcquisition),
+        // on every sign-in method this screen creates with
+        SignupAcquisition.pending(context)?.let { acquisition ->
+            args.acquisition = acquisition
+        }
         createNetworkError = null
         inProgress = true
 
@@ -315,7 +339,8 @@ fun LoginCreateNetwork(
                     }
                 } else if (result.error != null) {
                     // a pasted signature from another account than the entered
-                    // address names the wallet; any other refusal reads as sent
+                    // address names the wallet; any other refusal shows the
+                    // server's words, else the screen's generic line (SignInRefusal.kt)
                     val mismatchWallet = bittensorSignatureMismatchWallet(
                         result.error.code,
                         (params as? LoginCreateNetworkParams.LoginCreateWalletParams)?.manualWalletId,
@@ -323,7 +348,7 @@ fun LoginCreateNetwork(
                     scope.launch {
                         if (!application.ownsLoginRequest(request)) return@launch
                         createNetworkError = mismatchWallet?.let { bittensorSignatureMismatchText(context, it) }
-                            ?: signInErrorMessage(context, result.error.code, result.error.message)
+                            ?: signInRefusalMessage(context, result.error.code, result.error.message, createNetworkErrorMsg)
                         inProgress = false
                     }
                 } else if (result.network != null && result.network.byJwt.isNotEmpty()) {

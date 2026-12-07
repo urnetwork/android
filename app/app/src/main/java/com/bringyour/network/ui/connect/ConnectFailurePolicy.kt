@@ -91,6 +91,9 @@ internal class ConnectFailureMonitor(
 ) {
     private var attemptStartedAtMillis: Long? = null
     private var reported = false
+    // an observation at or past the attempt's time bound has been folded in:
+    // the bound needs no re-check after it (timeoutAtMillis)
+    private var timeBoundObserved = false
 
     /**
      * Folds in the latest connect state. Returns true exactly once per failed
@@ -105,10 +108,14 @@ internal class ConnectFailureMonitor(
         if (!connectRequested || !isConnectAttemptStatus(connectionStatus)) {
             attemptStartedAtMillis = null
             reported = false
+            timeBoundObserved = false
             return false
         }
         val startedAtMillis = attemptStartedAtMillis ?: nowMillis.also {
             attemptStartedAtMillis = it
+        }
+        if (timeoutMillis <= nowMillis - startedAtMillis) {
+            timeBoundObserved = true
         }
         if (reported) {
             return false
@@ -132,10 +139,18 @@ internal class ConnectFailureMonitor(
     /**
      * When the current attempt's time bound elapses, so the caller can re-check
      * then even if no status or window event arrives; null when no attempt is
-     * pending or its failure was already reported.
+     * pending, its failure was already reported, or an observation at or past
+     * the bound has already been folded in.
+     *
+     * After that observation the bound is checked: a provider was in the
+     * window then, and a later status or window event that finds none reports
+     * the failure itself. Returning the passed bound again had
+     * ConnectViewModel re-check it at once, and again, without end on the main
+     * thread (Play Android vitals, 28 days to 12-01: the ANRs in
+     * ConnectViewModel.scheduleConnectFailureCheck and checkConnectFailure).
      */
     fun timeoutAtMillis(): Long? {
-        if (reported) {
+        if (reported || timeBoundObserved) {
             return null
         }
         return attemptStartedAtMillis?.plus(timeoutMillis)
@@ -145,5 +160,6 @@ internal class ConnectFailureMonitor(
     fun reset() {
         attemptStartedAtMillis = null
         reported = false
+        timeBoundObserved = false
     }
 }

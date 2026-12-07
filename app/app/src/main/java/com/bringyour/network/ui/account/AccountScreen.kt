@@ -59,6 +59,7 @@ import com.bringyour.network.R
 import com.bringyour.network.ShownPlan
 import com.bringyour.network.ui.components.SectionLoadError
 import com.bringyour.network.ui.Route
+import com.bringyour.network.ui.navigateToUpgrade
 import com.bringyour.network.ui.components.URNavListItem
 import com.bringyour.network.ui.components.HelpTopic
 import com.bringyour.network.ui.components.AccountSwitcher
@@ -83,6 +84,7 @@ import com.bringyour.network.ui.theme.URNetworkTheme
 import com.bringyour.network.ui.upgrade.AccountPaymentNotices
 import com.bringyour.network.ui.upgrade.GiftPlanNotice
 import com.bringyour.network.ui.upgrade.PaymentPastDueNotice
+import com.bringyour.network.ui.upgrade.TrialStatusLine
 import com.bringyour.network.utils.formatDecimalString
 import com.bringyour.sdk.Sdk
 import kotlinx.coroutines.CoroutineScope
@@ -148,6 +150,9 @@ fun AccountScreen(
 
     LaunchedEffect(Unit) {
         subscriptionBalanceViewModel.fetchSubscriptionBalance()
+        // the plan area shows the trial: its details are read again
+        // (SubscriptionStateTracker.Refresh)
+        subscriptionBalanceViewModel.refreshSubscriptionState()
     }
 
     Scaffold() { innerPadding ->
@@ -205,14 +210,19 @@ fun AccountScreen(
                             setPresentingRedeemTransferBalanceSheet(true)
                         },
                         postQuantumIdentityViewModel = postQuantumIdentityViewModel,
-                        // a renewal whose payment did not go through (every flavor), then
-                        // a crypto payment in progress, a one-time term (src/cryptoPay; nothing on Play),
-                        // then a gift's year of Pro, which does not renew (every flavor)
+                        // a payment that did not go through and the free trial's status
+                        // (every flavor), then a crypto payment in progress, a one-time
+                        // term (src/cryptoPay; nothing on Play), then a gift's year of
+                        // Pro, which does not renew (every flavor)
                         planNotices = {
-                            PaymentPastDueNotice(subscriptionBalanceViewModel = subscriptionBalanceViewModel)
+                            PaymentPastDueNotice(
+                                subscriptionBalanceViewModel = subscriptionBalanceViewModel,
+                                openUpgrade = { navController.navigateToUpgrade(Sdk.PaywallEntryPointPaymentFailed) },
+                            )
+                            TrialStatusLine(subscriptionBalanceViewModel = subscriptionBalanceViewModel)
                             AccountPaymentNotices(
                                 subscriptionBalanceViewModel = subscriptionBalanceViewModel,
-                                openUpgrade = { navController.navigate(Route.Upgrade) },
+                                openUpgrade = { navController.navigateToUpgrade(Sdk.PaywallEntryPointGetPro) },
                             )
                             GiftPlanNotice(subscriptionBalanceViewModel = subscriptionBalanceViewModel)
                         },
@@ -353,12 +363,12 @@ fun AccountScreenContent(
                 if (shownPlan.sellsPro && accountOffer != null) {
                     AccountOfferLine(
                         offer = accountOffer,
-                        openGetPro = { navController.navigate(Route.Upgrade) }
+                        openGetPro = { navController.navigateToUpgrade(Sdk.PaywallEntryPointGetPro) }
                     )
                 } else if (shownPlan.sellsPro && accountWinback != null) {
                     AccountWinbackLine(
                         winback = accountWinback,
-                        openGetPro = { navController.navigate(Route.Upgrade) }
+                        openGetPro = { navController.navigateToUpgrade(Sdk.PaywallEntryPointGetPro) }
                     )
                 }
 

@@ -146,12 +146,73 @@ class InsufficientBalancePolicyTest {
         val events = mutableListOf<String>()
         // what each post said
         val said = mutableListOf<Pair<Boolean, RefusedTraffic>>()
+        // whether each post alerted
+        val alerts = mutableListOf<Boolean>()
         override fun disconnect() { events.add("disconnect") }
-        override fun postNotice(dataLimit: Boolean, traffic: RefusedTraffic) {
+        override fun postNotice(dataLimit: Boolean, traffic: RefusedTraffic, alerts: Boolean) {
             events.add("post")
             said.add(dataLimit to traffic)
+            this.alerts.add(alerts)
         }
         override fun cancelNotice() { events.add("cancel") }
+    }
+
+    // the sdk's quiet time, giving the answers it is handed and then true
+    private class FakeQuietTime(vararg answers: Boolean) : NoticeQuietTime {
+        val events = mutableListOf<String>()
+        private val answers = answers.toMutableList()
+        override fun post(): Boolean {
+            events.add("post")
+            return answers.removeFirstOrNull() ?: true
+        }
+        override fun remove() { events.add("remove") }
+    }
+
+    // Near the end of the data the notice comes and goes. The monitor asks the
+    // sdk's quiet time about each notice that goes up, tells it each time one
+    // goes, and posts a quiet one without alerting.
+    @Test
+    fun aNoticeBackSoonAfterItWentShowsWithoutAlerting() {
+        val session = RecordingSession()
+        val quietTime = FakeQuietTime(true, false)
+        val monitor = InsufficientBalanceMonitor(session, quietTime)
+        monitor.observe()
+        monitor.deviceChanged(insufficientBalance = false, connectRequested = true, tunnelStarted = true)
+        monitor.deviceChanged(insufficientBalance = true, connectRequested = true, tunnelStarted = true)
+        assertEquals(listOf("post", "cancel", "post"), session.events)
+        assertEquals(listOf(true, false), session.alerts)
+        assertEquals(listOf("post", "remove", "post"), quietTime.events)
+    }
+
+    // A correction in place never alerts, and is not a notice going up.
+    @Test
+    fun aCorrectionNeverAsksTheQuietTime() {
+        val session = RecordingSession()
+        val quietTime = FakeQuietTime()
+        val monitor = InsufficientBalanceMonitor(session, quietTime)
+        monitor.observe()
+        monitor.deviceChanged(insufficientBalance = true, connectRequested = true, tunnelStarted = false)
+        assertEquals(listOf(true, false), session.alerts)
+        assertEquals(listOf("post"), quietTime.events)
+    }
+
+    // The app hands the monitor the sdk's quiet time, and a quiet notice goes out
+    // silently.
+    @Test
+    fun theAppUsesTheSdksQuietTime() {
+        val application = mainSource("MainApplication.kt")
+        for (line in listOf(
+            "val sdkQuietTime = Sdk.newInsufficientBalanceNoticeQuietTime()",
+            "override fun post(): Boolean = sdkQuietTime.post()",
+            "sdkQuietTime.remove()",
+            "postInsufficientBalanceNotice(dataLimit, traffic, alerts)",
+        )) {
+            assertTrue(line, application.contains(line))
+        }
+        val from = application.indexOf("private fun postInsufficientBalanceNotice(")
+        assertTrue(0 <= from)
+        val post = application.substring(from, application.indexOf("\n    }\n", from))
+        assertTrue(post, post.contains(".setSilent(!alerts)"))
     }
 
     private fun InsufficientBalanceMonitor.observe(
@@ -177,7 +238,7 @@ class InsufficientBalancePolicyTest {
         for (plan in Plan.entries) {
             for (polling in listOf(false, true)) {
                 val session = RecordingSession()
-                val monitor = InsufficientBalanceMonitor(session)
+                val monitor = InsufficientBalanceMonitor(session, FakeQuietTime())
                 repeat(3) {
                     monitor.observe(currentPlan = plan, isPollingSubscriptionBalance = polling)
                 }
@@ -189,7 +250,7 @@ class InsufficientBalancePolicyTest {
     @Test
     fun noticePostsOncePerEntry() {
         val session = RecordingSession()
-        val monitor = InsufficientBalanceMonitor(session)
+        val monitor = InsufficientBalanceMonitor(session, FakeQuietTime())
         monitor.observe()
         monitor.observe()
         monitor.observe()
@@ -199,7 +260,7 @@ class InsufficientBalancePolicyTest {
     @Test
     fun noticeRearmsAfterEpisodeEnds() {
         val session = RecordingSession()
-        val monitor = InsufficientBalanceMonitor(session)
+        val monitor = InsufficientBalanceMonitor(session, FakeQuietTime())
         monitor.observe()
         monitor.observe(insufficientBalance = false)
         monitor.observe(insufficientBalance = false)
@@ -210,7 +271,7 @@ class InsufficientBalancePolicyTest {
     @Test
     fun noticeNeverForSupporterOrWhilePolling() {
         val session = RecordingSession()
-        val monitor = InsufficientBalanceMonitor(session)
+        val monitor = InsufficientBalanceMonitor(session, FakeQuietTime())
         monitor.observe(currentPlan = Plan.Supporter)
         monitor.observe(isPollingSubscriptionBalance = true)
         assertEquals(emptyList<String>(), session.events)
@@ -224,7 +285,7 @@ class InsufficientBalancePolicyTest {
     @Test
     fun noticeOnlyWhileTrafficIsHeld() {
         val session = RecordingSession()
-        val monitor = InsufficientBalanceMonitor(session)
+        val monitor = InsufficientBalanceMonitor(session, FakeQuietTime())
         monitor.observe(connectRequested = false)
         assertEquals(emptyList<String>(), session.events)
         monitor.observe()
@@ -235,12 +296,106 @@ class InsufficientBalancePolicyTest {
         assertEquals(listOf("post", "cancel"), session.events)
     }
 
+    // The ui feeds the monitor only while the app is in front. The notice was up
+    // after its own Disconnect, after the balance came back, and after a sign out,
+    // until the app was opened.
+    @Test
+    fun theNoticesOwnDisconnectTakesItAwayWithTheAppClosed() {
+        val session = RecordingSession()
+        val monitor = InsufficientBalanceMonitor(session, FakeQuietTime())
+        monitor.observe()
+        monitor.deviceChanged(insufficientBalance = true, connectRequested = false, tunnelStarted = true)
+        assertEquals(listOf("post", "cancel"), session.events)
+        // the sdk clears the contract status with the connection, and a sign out
+        // ends both: nothing more to take away
+        monitor.deviceChanged(insufficientBalance = false, connectRequested = false, tunnelStarted = false)
+        assertEquals(listOf("post", "cancel"), session.events)
+    }
+
+    @Test
+    fun theNoticeGoesOnceTheBalanceIsBackWithTheAppClosed() {
+        val session = RecordingSession()
+        val monitor = InsufficientBalanceMonitor(session, FakeQuietTime())
+        monitor.observe()
+        monitor.deviceChanged(insufficientBalance = false, connectRequested = true, tunnelStarted = true)
+        assertEquals(listOf("post", "cancel"), session.events)
+        // out again: it comes back, once
+        monitor.deviceChanged(insufficientBalance = true, connectRequested = true, tunnelStarted = true)
+        monitor.deviceChanged(insufficientBalance = true, connectRequested = true, tunnelStarted = true)
+        assertEquals(listOf("post", "cancel", "post"), session.events)
+        // and the ui, back in front, does not post it again
+        monitor.observe()
+        assertEquals(listOf("post", "cancel", "post"), session.events)
+    }
+
+    @Test
+    fun theNoticeSaysWhatTheTrafficDoesWithTheAppClosed() {
+        val session = RecordingSession()
+        val monitor = InsufficientBalanceMonitor(session, FakeQuietTime())
+        monitor.observe(dataLimit = true, currentPlan = Plan.Supporter)
+        monitor.deviceChanged(insufficientBalance = true, connectRequested = true, tunnelStarted = false)
+        monitor.deviceChanged(insufficientBalance = true, connectRequested = true, tunnelStarted = false)
+        monitor.deviceChanged(insufficientBalance = true, connectRequested = true, tunnelStarted = true)
+        assertEquals(
+            listOf(true to RefusedTraffic.HELD, true to RefusedTraffic.NOT_PROTECTED, true to RefusedTraffic.HELD),
+            session.said,
+        )
+    }
+
+    @Test
+    fun theDeviceAloneNeverPostsAnEpisodesFirstNotice() {
+        val session = RecordingSession()
+        val monitor = InsufficientBalanceMonitor(session, FakeQuietTime())
+        monitor.deviceChanged(insufficientBalance = true, connectRequested = true, tunnelStarted = true)
+        assertEquals(emptyList<String>(), session.events)
+        // nor one after a disconnect, which does not re-arm it
+        monitor.observe()
+        monitor.deviceChanged(insufficientBalance = true, connectRequested = false, tunnelStarted = true)
+        monitor.deviceChanged(insufficientBalance = true, connectRequested = true, tunnelStarted = true)
+        assertEquals(listOf("post", "cancel"), session.events)
+    }
+
+    @Test
+    fun theUisEndOfTheEpisodeEndsIt() {
+        val session = RecordingSession()
+        val monitor = InsufficientBalanceMonitor(session, FakeQuietTime())
+        monitor.observe()
+        monitor.deviceChanged(insufficientBalance = false, connectRequested = true, tunnelStarted = true)
+        monitor.observe(insufficientBalance = false)
+        // the next refusal is a new episode, whose first notice is the ui's
+        monitor.deviceChanged(insufficientBalance = true, connectRequested = true, tunnelStarted = true)
+        assertEquals(listOf("post", "cancel"), session.events)
+        monitor.observe()
+        assertEquals(listOf("post", "cancel", "post"), session.events)
+    }
+
+    @Test
+    fun theAppTellsTheMonitorOfEveryDeviceChange() {
+        val application = mainSource("MainApplication.kt")
+        fun block(start: String, end: String): String {
+            val from = application.indexOf(start)
+            assertTrue(start, 0 <= from)
+            return application.substring(from, application.indexOf(end, from))
+        }
+        for (listener in listOf(
+            "deviceConnectSub = device?.addConnectChangeListener {",
+            "tunnelChangeSub = device?.addTunnelChangeListener {",
+            "contractStatusChangeSub = device?.addContractStatusChangeListener {",
+        )) {
+            assertTrue(listener, block(listener, "\n        }\n").contains("insufficientBalanceDeviceChanged()"))
+        }
+        // and once the device is gone, at a sign out
+        val stop = block("    fun stop() {", "\n    }\n")
+        val cleared = stop.indexOf("deviceManager.clearDevice()")
+        assertTrue(stop, 0 <= cleared && cleared < stop.indexOf("insufficientBalanceDeviceChanged()"))
+    }
+
     @Test
     fun captureKeptWhileOutOfBalanceUntilUserDisconnects() {
         // out of balance there is no live exit, but connect stays requested
         // (the monitor never disconnects), so the tunnel keeps capturing
         val session = RecordingSession()
-        InsufficientBalanceMonitor(session).observe()
+        InsufficientBalanceMonitor(session, FakeQuietTime()).observe()
         val connectRequested = "disconnect" !in session.events
         assertTrue(connectRequested)
         for (killSwitch in listOf(false, true)) {
@@ -510,12 +665,12 @@ class InsufficientBalancePolicyTest {
             override fun disconnect() {
                 disconnects += 1
             }
-            override fun postNotice(dataLimit: Boolean, traffic: RefusedTraffic) {
+            override fun postNotice(dataLimit: Boolean, traffic: RefusedTraffic, alerts: Boolean) {
                 notices += 1
             }
             override fun cancelNotice() {}
         }
-        val monitor = InsufficientBalanceMonitor(session)
+        val monitor = InsufficientBalanceMonitor(session, FakeQuietTime())
         for (insufficientBalance in listOf(false, true, true, false, true)) {
             monitor.update(
                 insufficientBalance = insufficientBalance,
@@ -756,14 +911,14 @@ class InsufficientBalancePolicyTest {
     @Test
     fun theNotificationDoesNotClaimHeldWithNoTunnel() {
         val session = RecordingSession()
-        InsufficientBalanceMonitor(session).observe(tunnelStarted = false)
+        InsufficientBalanceMonitor(session, FakeQuietTime()).observe(tunnelStarted = false)
         assertEquals(listOf(false to RefusedTraffic.NOT_PROTECTED), session.said)
     }
 
     @Test
     fun theNotificationFollowsTheTunnelInPlace() {
         val session = RecordingSession()
-        val monitor = InsufficientBalanceMonitor(session)
+        val monitor = InsufficientBalanceMonitor(session, FakeQuietTime())
         // the refusal lands before the tunnel is up
         monitor.observe(tunnelStarted = false)
         monitor.observe(tunnelStarted = false)
@@ -819,7 +974,7 @@ class InsufficientBalancePolicyTest {
     @Test
     fun aDataLimitPostsOncePerEpisodeInItsOwnWordsAndNeverDisconnects() {
         val session = RecordingSession()
-        val monitor = InsufficientBalanceMonitor(session)
+        val monitor = InsufficientBalanceMonitor(session, FakeQuietTime())
         monitor.observe(currentPlan = Plan.Supporter, dataLimit = true)
         monitor.observe(currentPlan = Plan.Supporter, dataLimit = true)
         assertEquals(listOf(true to RefusedTraffic.HELD), session.said)
@@ -835,7 +990,7 @@ class InsufficientBalancePolicyTest {
     @Test
     fun aPurchaseDoesNotAnnounceADataLimit() {
         val session = RecordingSession()
-        val monitor = InsufficientBalanceMonitor(session)
+        val monitor = InsufficientBalanceMonitor(session, FakeQuietTime())
         val gate = DataLimitGate()
         // out of balance and told so, then the plan turns Supporter over the old refusal
         monitor.observe(dataLimit = gate.observe(true, Plan.Basic, false))

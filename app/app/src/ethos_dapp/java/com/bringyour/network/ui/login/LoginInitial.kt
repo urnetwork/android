@@ -129,6 +129,9 @@ fun LoginInitial(
         if (loginViewModel.microsoftAuthInProgress) {
             loginViewModel.setMicrosoftAuthInProgress(false)
         }
+        if (loginViewModel.xAuthInProgress) {
+            loginViewModel.setXAuthInProgress(false)
+        }
         onPauseOrDispose {}
     }
 
@@ -356,15 +359,18 @@ fun LoginInitial(
         }
     }
 
-    // Microsoft: the sdk's browser flow in a Custom Tab, returned by the api
-    // through ur://oauth/microsoft (handled by the LoginActivity)
-    val connectMicrosoft = {
+    // Microsoft and X: the sdk's browser flow in a Custom Tab, returned by the
+    // api through ur://oauth/microsoft and ur://oauth/x (handled by the LoginActivity)
+    val connectBrowserSignIn: (BrowserSignInProvider) -> Unit = { provider ->
         loginViewModel.setLoginError(null)
         val apiUrl = application?.networkSpaceManagerProvider?.getNetworkSpace()?.apiUrl
-        if (launchMicrosoftSignIn(context, apiUrl)) {
-            loginViewModel.setMicrosoftAuthInProgress(true)
+        if (launchBrowserSignIn(context, provider, apiUrl)) {
+            when (provider) {
+                BrowserSignInProvider.MICROSOFT -> loginViewModel.setMicrosoftAuthInProgress(true)
+                BrowserSignInProvider.X -> loginViewModel.setXAuthInProgress(true)
+            }
         } else {
-            loginViewModel.setLoginError(context.getString(R.string.error_signing_in_with_microsoft))
+            loginViewModel.setLoginError(context.getString(provider.errorRes))
         }
     }
 
@@ -425,9 +431,13 @@ fun LoginInitial(
         },
         appleAuthInProgress = loginViewModel.appleAuthInProgress,
         microsoftLogin = {
-            connectMicrosoft()
+            connectBrowserSignIn(BrowserSignInProvider.MICROSOFT)
         },
         microsoftAuthInProgress = loginViewModel.microsoftAuthInProgress,
+        xLogin = {
+            connectBrowserSignIn(BrowserSignInProvider.X)
+        },
+        xAuthInProgress = loginViewModel.xAuthInProgress,
         onLogin = onLogin,
         contentVisible = contentVisible,
         setContentVisible = {
@@ -528,6 +538,8 @@ fun LoginInitial(
     appleAuthInProgress: Boolean = false,
     microsoftLogin: () -> Unit = {},
     microsoftAuthInProgress: Boolean = false,
+    xLogin: () -> Unit = {},
+    xAuthInProgress: Boolean = false,
     onLogin: (LoginRequest, String) -> Unit,
     contentVisible: Boolean,
     setContentVisible: (Boolean) -> Unit,
@@ -551,11 +563,11 @@ fun LoginInitial(
     val loginActivity = context as? LoginActivity
 
     val navigateToLoginPassword: (LoginRequest, AuthLoginResult) -> Unit = { _, result ->
-        navController.navigate("login-password/${Uri.encode(result.userAuth)}")
+        navController.navigateAfterSignIn("login-password/${Uri.encode(result.userAuth)}", loginActivity)
     }
 
     val onNewNetwork: (AuthLoginResult) -> Unit = { result ->
-        navController.navigate("create-network/${Uri.encode(result.userAuth)}")
+        navController.navigateAfterSignIn("create-network/${Uri.encode(result.userAuth)}", loginActivity)
     }
 
     val googleClientId = stringResource(id = R.string.google_client_id)
@@ -573,7 +585,7 @@ fun LoginInitial(
         authJwt: String?,
         userName: String
             ) -> Unit = { email, authJwt, userName ->
-        navController.navigate("create-network-jwt/google/${Uri.encode(email)}/${Uri.encode(authJwt)}/${Uri.encode(userName)}")
+        navController.navigateAfterSignIn("create-network-jwt/google/${Uri.encode(email)}/${Uri.encode(authJwt)}/${Uri.encode(userName)}", loginActivity)
     }
 
     // Google's account picker through Credential Manager (GoogleIdSignIn.kt),
@@ -667,6 +679,8 @@ fun LoginInitial(
                         appleAuthInProgress = appleAuthInProgress,
                         onMicrosoftLogin = microsoftLogin,
                         microsoftAuthInProgress = microsoftAuthInProgress,
+                        onXLogin = xLogin,
+                        xAuthInProgress = xAuthInProgress,
                         launchAuthCodeLoginSheet = {
                             setAuthCodeLoginSheetVisible(true)
                         },
@@ -724,11 +738,13 @@ fun LoginInitialActions(
     appleAuthInProgress: Boolean = false,
     onMicrosoftLogin: () -> Unit = {},
     microsoftAuthInProgress: Boolean = false,
+    onXLogin: () -> Unit = {},
+    xAuthInProgress: Boolean = false,
     launchAuthCodeLoginSheet: () -> Unit,
     onSeedphraseLogin: () -> Unit,
     onInstantAccountCreate: () -> Unit,
 ) {
-    val isLoginInProgress = userAuthInProgress || googleAuthInProgress || appleAuthInProgress || microsoftAuthInProgress || solanaAuthInProgress || bittensorAuthInProgress || ethOsAuthInProgress
+    val isLoginInProgress = userAuthInProgress || googleAuthInProgress || appleAuthInProgress || microsoftAuthInProgress || xAuthInProgress || solanaAuthInProgress || bittensorAuthInProgress || ethOsAuthInProgress
 
     Row(
         modifier = Modifier.fillMaxWidth(),
@@ -740,20 +756,30 @@ fun LoginInitialActions(
             horizontalAlignment = Alignment.Start
         ) {
 
-            // the login stack rule (LoginStack.kt): up to three full-width buttons,
-            // then icon tiles four per row with each row filled; this flavor's lists
+            // the login stack rule (LoginStack.kt): this flavor's wallet leads,
+            // then the single sign-on stack (the providers the api completes, in
+            // its order), then up to three full-width buttons, then icon tiles
+            // four per row with each row filled; this flavor's lists
+            val ssoStack = rememberSsoSignInStack()
             LoginStack(
+                leading = listOf(
+                    bittensorLoginMethod(onClick = onBittensorLogin, processing = bittensorAuthInProgress)
+                ),
+                sso = ssoStack.map { provider ->
+                    when (provider) {
+                        SsoSignInMethod.GOOGLE -> SsoLoginMethod(provider = provider, onClick = onGoogleLogin, processing = googleAuthInProgress)
+                        SsoSignInMethod.APPLE -> SsoLoginMethod(provider = provider, onClick = onAppleLogin, processing = appleAuthInProgress)
+                        SsoSignInMethod.MICROSOFT -> SsoLoginMethod(provider = provider, onClick = onMicrosoftLogin, processing = microsoftAuthInProgress)
+                        SsoSignInMethod.X -> SsoLoginMethod(provider = provider, onClick = onXLogin, processing = xAuthInProgress)
+                    }
+                },
                 full = listOf(
-                    bittensorLoginMethod(onClick = onBittensorLogin, processing = bittensorAuthInProgress),
-                    googleLoginMethod(onClick = onGoogleLogin, processing = googleAuthInProgress),
                     instantAccountLoginMethod(onClick = onInstantAccountCreate)
                 ),
                 tiles = listOf(
                     secretKeyLoginMethod(onClick = onSeedphraseLogin),
                     authCodeLoginMethod(onClick = launchAuthCodeLoginSheet, tile = true),
-                    appleLoginMethod(onClick = onAppleLogin, processing = appleAuthInProgress, tile = true),
-                    solanaLoginMethod(onClick = onSolanaLogin, processing = solanaAuthInProgress, tile = true),
-                    microsoftLoginMethod(onClick = onMicrosoftLogin, processing = microsoftAuthInProgress, tile = true)
+                    solanaLoginMethod(onClick = onSolanaLogin, processing = solanaAuthInProgress, tile = true)
                 ),
                 enabled = !isLoginInProgress
             )

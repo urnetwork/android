@@ -10,6 +10,7 @@ import android.content.pm.ServiceInfo
 import android.graphics.Bitmap
 import android.net.IpPrefix
 import android.net.ConnectivityManager
+import android.net.Network
 import android.net.VpnService
 import android.os.Build
 import android.os.Handler
@@ -19,6 +20,7 @@ import android.os.SystemClock
 import android.system.OsConstants.AF_INET
 import android.system.OsConstants.AF_INET6
 import android.util.Log
+import androidx.annotation.RequiresApi
 import androidx.compose.ui.graphics.toArgb
 import androidx.core.app.NotificationCompat
 import androidx.core.app.ServiceCompat
@@ -33,6 +35,7 @@ import com.bringyour.sdk.Sdk
 import com.bringyour.sdk.Sub
 import com.bringyour.sdk.WindowStatus
 import java.net.InetAddress
+import java.util.concurrent.atomic.AtomicReference
 import kotlin.concurrent.thread
 import kotlin.math.roundToInt
 
@@ -42,25 +45,9 @@ import kotlin.math.roundToInt
     companion object {
         const val NOTIFICATION_ID = 101
         const val NOTIFICATION_CHANNEL_ID = "urnetwork"
-        // The pre-unlock guard is a blackhole and never hands packets to the
-        // SDK, so it must not load gomobile merely to ask for the normal data
-        // tunnel MTU. 1280 is conservative for IPv4 and the IPv6 minimum.
-        const val ALWAYS_ON_GUARD_MTU = 1280
-        /**
-         * IPv4 used to establish the tunnel when the SDK has not handed back a
-         * tunnel address, so a tunnel is always built (fail-closed). TEST-NET-1
-         * (192.0.2.0/24) is reserved documentation space. With capture routes it
-         * is a blocking blackhole; with no routes (escape) it routes nothing.
-         */
-        const val ESCAPE_FALLBACK_ADDRESS = "192.0.2.1"
-        /**
-         * The IPv6 counterpart of ESCAPE_FALLBACK_ADDRESS: used when the SDK has
-         * not handed back an IPv6 tunnel address, so the IPv6 half is always
-         * built too. 2001:db8::/32 is reserved documentation space (RFC 3849).
-         * With the capture route it is a blocking blackhole for IPv6; in escape
-         * mode no IPv6 address is added at all.
-         */
-        const val ESCAPE_FALLBACK_ADDRESS_IPV6 = "2001:db8::1"
+        // ALWAYS_ON_GUARD_MTU, ESCAPE_FALLBACK_ADDRESS and
+        // ESCAPE_FALLBACK_ADDRESS_IPV6 live with the builder configuration
+        // (VpnTunnelBuilder.kt)
 
         fun defaultExcludedPackageNames(): List<String> {
             // TODO grass, spectrum, session, discord
@@ -170,16 +157,57 @@ import kotlin.math.roundToInt
     private var postQuantumUnavailableSub: Sub? = null
     // the slow internet dwell (SlowInternetNoticePolicy), main thread only
     private var slowInternetNotice = SlowInternetNotice()
+    // the phone's sleep between its observations, which is not slow time
+    private val phoneSleep = PhoneSleep(SystemClock.elapsedRealtime(), SystemClock.uptimeMillis())
     // observes the dwell again when it can change with no new report, or its
     // numbers are due a refresh
     private val slowInternetCheck = Runnable { updateSlowInternetNotice() }
     // the slow content's large icons by level, 0 for back to normal, made once
     private val tunnelLargeIcons = arrayOfNulls<Bitmap>(tunnelLevelDepths.size + 1)
+    // what the notification last posted says, main thread only
+    private val notificationPosts by lazy(LazyThreadSafetyMode.NONE) {
+        // the platform's own Application in a restricted process (onCreate)
+        val settings = (application as? MainApplication)?.vpnTunnelTimingSettings ?: VpnTunnelTimingSettings()
+        VpnNotificationPosts(settings.notificationMinIntervalMillis)
+    }
+    // posts a content that waited its turn
+    private val foregroundNotificationUpdate = Runnable { updateForegroundNotification() }
+    // made once: making one is a call to the system too
+    private val contentPendingIntent: PendingIntent by lazy(LazyThreadSafetyMode.NONE) {
+        PendingIntent.getActivity(
+            this,
+            0,
+            Intent(this, MainActivity::class.java),
+            PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
+        )
+    }
+    private val disconnectPendingIntent: PendingIntent by lazy(LazyThreadSafetyMode.NONE) {
+        PendingIntent.getBroadcast(
+            this,
+            1,
+            Intent(this, NotificationDisconnectReceiver::class.java)
+                .setAction(NotificationDisconnectReceiver.ACTION_DISCONNECT),
+            PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
+        )
+    }
 
     // Committed only after Builder.establish() succeeds. A failed seamless
     // handover must remain visibly unapplied so the next listener/recovery
     // callback retries it.
     private var appliedTunnelConfiguration: VpnPacketFlowConfiguration? = null
+
+    // The tunnel's Builder.establish(), a binder call that can wait seconds on
+    // a busy system server: it runs on the application's VPN start queue, off
+    // the main thread and in the order asked, and its answer is applied here
+    // on the main thread (updatePfd). A stop closes the descriptor of an
+    // establish in flight as it returns; the Always-on guard supersedes it
+    // (VpnTunnelEstablish). Used only with MainApplication: a restricted
+    // process has none (onCreate) and never starts a tunnel.
+    private val tunnelEstablish by lazy(LazyThreadSafetyMode.NONE) {
+        VpnTunnelEstablish<VpnPacketFlowConfiguration, ParcelFileDescriptor>(
+            (application as MainApplication).vpnStartQueue,
+        )
+    }
 
     // the pinned app set currently installed as the flow-owner lookup, used
     // to skip reinstalling an identical one (see applyPinnedAppLookup).
@@ -206,26 +234,43 @@ import kotlin.math.roundToInt
 
     override fun onCreate() {
         super.onCreate()
+        // In a process the system started in restricted mode, for a full
+        // backup or restore, the application is the platform's own
+        // Application, not MainApplication, and the service has nothing to
+        // run on: it promotes, as it must, and stops. The cast threw here, and
+        // again in the catch below (Play Android vitals, 28 days to 12-01:
+        // MainService.onCreate ClassCastException).
+        val app = application as? MainApplication
         // startForegroundService() gives the service only a few seconds to
         // promote. Do it at the first service lifecycle callback, before SDK
         // admission, device attachment, TUN construction, or OEM scheduling
         // can consume that deadline.
         foregroundPromotionSucceeded = try {
             promoteToForeground("Starting…")
-            (application as MainApplication).vpnServiceDidEnterForeground()
-            true
+            if (app == null) {
+                Log.w(TAG, "[service] no app state in a restricted process: stop")
+                stopSelf()
+                false
+            } else {
+                app.vpnServiceDidEnterForeground()
+                // promoted: the sdk's startup may begin now, on its own thread,
+                // so the start command waits less for it
+                app.startApplicationState()
+                true
+            }
         } catch (e: Exception) {
             Log.e(TAG, "[service] foreground promotion failed: ${e.message}", e)
-            (application as MainApplication).vpnServiceDidNotStart(this)
+            app?.vpnServiceDidNotStart(this)
             stopSelf()
             false
         }
     }
 
     override fun onStartCommand(intent : Intent?, flags: Int, startId : Int): Int {
-        val app = application as MainApplication
+        // no app state in a restricted process (onCreate)
+        val app = application as? MainApplication
 
-        if (!foregroundPromotionSucceeded) {
+        if (app == null || !foregroundPromotionSucceeded) {
             stopSelf(startId)
             return START_NOT_STICKY
         }
@@ -265,38 +310,64 @@ import kotlin.math.roundToInt
             }
             DirectBootServiceDecision.USE_CREDENTIAL_STATE -> Unit
         }
-        try {
-            // On a cold system-owned VPN launch, MainApplication deliberately
-            // defers gomobile/device restoration until this service has met the
-            // foreground deadline. Every later service path sees an already
-            // initialized application and this is a cheap no-op.
-            app.ensureApplicationStateInitialized()
-        } catch (e: Exception) {
-            Log.e(TAG, "[service] application initialization failed after promotion: ${e.message}", e)
-            app.vpnServiceDidNotStart(this)
-            stop()
-            return START_NOT_STICKY
+        val command = StartCommand(
+            stop = stop,
+            start = start,
+            redelivered = redelivered,
+            systemStart = systemStart,
+            commandCompatible = commandCompatible,
+        )
+        if (app.isApplicationStateReady) {
+            return startCommand(app, command)
         }
+        // On a cold system-owned VPN launch, MainApplication deliberately
+        // defers gomobile/device restoration until this service has met the
+        // foreground deadline; onCreate then started the sdk's part on its own
+        // thread. The command is decided once the state is there, and the main
+        // thread does not wait for it here: on a slow phone that alone passed
+        // the service's deadline (Play Android vitals, 60 days to 12-02).
+        // Until then the start counts as accepted: a process that dies first
+        // has it delivered again, and decides it then.
+        app.whenApplicationStateReady(null) {
+            // stopped, revoked or destroyed meanwhile: there is nothing to start
+            if (!stopping) startCommand(app, command)
+        }
+        return START_REDELIVER_INTENT
+    }
+
+    /** A start command as its intent was delivered. */
+    private class StartCommand(
+        val stop: Boolean,
+        val start: Boolean,
+        val redelivered: Boolean,
+        val systemStart: Boolean,
+        val commandCompatible: Boolean,
+    )
+
+    /** Decides a start command on the restored state and carries it out; what onStartCommand answers. */
+    private fun startCommand(app: MainApplication, command: StartCommand): Int {
+        val systemStart = command.systemStart
         // Read restored SDK state once. A listener can change the device state
         // while Android is delivering this command; the admission decision and
         // its diagnostic must describe the same snapshot.
         val deviceRequiresVpn = app.restoredVpnServiceRequired()
         val decision = decideVpnServiceStart(
             VpnServiceStartFacts(
-                stopRequested = stop,
-                startRequested = start,
+                stopRequested = command.stop,
+                startRequested = command.start,
                 appMarkedActive = app.serviceActive,
                 deviceRequiresVpn = deviceRequiresVpn,
-                redelivered = redelivered,
+                redelivered = command.redelivered,
                 systemStart = systemStart,
-                commandCompatible = commandCompatible,
+                commandCompatible = command.commandCompatible,
             ),
         )
 
         if (decision == VpnServiceStartDecision.STOP) {
             Log.i(
                 TAG,
-                    "[service]reject start stop=$stop start=$start redelivered=$redelivered " +
+                    "[service]reject start stop=${command.stop} start=${command.start} " +
+                    "redelivered=${command.redelivered} " +
                     "systemStart=$systemStart appActive=${app.serviceActive} " +
                     "deviceRequiresVpn=$deviceRequiresVpn",
             )
@@ -374,6 +445,9 @@ import kotlin.math.roundToInt
         val app = application as MainApplication
         val currentDevice = app.device ?: return
         if (boundDevice === currentDevice) {
+            // the dwell's timer stands still while the phone sleeps: a check
+            // that came due then runs as it wakes (requestTunnelReconcile)
+            updateSlowInternetNotice(notify = false)
             updateForegroundNotification()
             reconcilePfd()
             return
@@ -411,13 +485,23 @@ import kotlin.math.roundToInt
             CantReachPrompt.shared.reportStall(windowStallReason, stallReason)
             windowStallReason = stallReason
             connected = 0 < providerCount
+            // connected: URnetwork was reached, and any can't-reach prompt is over
+            CantReachPrompt.shared.noteConnection(connected, stallReason)
             updateForegroundNotification()
             reconcilePfd()
         }
+        // Every provider's evaluation is a change of the window's status: a
+        // connecting window reports many a second, and a run was posted for
+        // each, which read the device's configuration and posted the
+        // notification. One pending run takes the newest status.
+        val newestWindowStatus = AtomicReference<WindowStatus>(null)
+        val windowStatusUpdate = CoalescedPost(post = { mainHandler.post(it) }) {
+            val windowStatus = newestWindowStatus.getAndSet(null)
+            if (windowStatus != null && boundDevice === currentDevice) updateWindowStatus(windowStatus)
+        }
         windowStatusChangeSub = currentDevice.addWindowStatusChangeListener { windowStatus ->
-            Handler(mainLooper).post {
-                if (boundDevice === currentDevice) updateWindowStatus(windowStatus)
-            }
+            newestWindowStatus.set(windowStatus)
+            windowStatusUpdate.request()
         }
         currentDevice.windowStatus?.let(::updateWindowStatus)
 
@@ -574,8 +658,10 @@ import kotlin.math.roundToInt
         val desired = boundDevice?.let { desiredTunnelConfiguration() }
         if (alwaysOnGuardRequired(app, desired)) {
             if (tunnelRetryKind == TunnelRetryKind.CONFIGURATION) cancelTunnelRetry()
+            // a tunnel establish still in flight would put its interface over
+            // the guard's: the guard supersedes it and establishes after it
             if (
-                alwaysOnGuardPfd == null &&
+                (alwaysOnGuardPfd == null || tunnelEstablish.establishing != null) &&
                 !(tunnelRetryKind == TunnelRetryKind.ALWAYS_ON_GUARD && tunnelRetryRunnable != null)
             ) {
                 establishAlwaysOnGuard()
@@ -600,7 +686,9 @@ import kotlin.math.roundToInt
                 desired,
             )
         ) {
-            if (tunnelRetryRunnable == null) {
+            // an establish of this configuration in flight is answered in its
+            // turn: no second one
+            if (tunnelRetryRunnable == null && tunnelEstablish.establishing != desired) {
                 updatePfd(desired)
             }
         } else if (tunnelRetryKind == TunnelRetryKind.CONFIGURATION) {
@@ -654,7 +742,7 @@ import kotlin.math.roundToInt
                     if (desired != configuration) {
                         cancelTunnelRetry()
                         reconcilePfd()
-                    } else {
+                    } else if (tunnelEstablish.establishing != configuration) {
                         updatePfd(configuration)
                     }
                 }
@@ -680,252 +768,48 @@ import kotlin.math.roundToInt
     private fun updatePfd(configuration: VpnPacketFlowConfiguration) {
         val app = application as MainApplication
 
+        // The builder configuration is pure (VpnTunnelBuilder.kt), so the
+        // routes, DNS, addresses and app rules of every mode are tested on the
+        // JVM against a recording builder. The routes come from the sdk's one
+        // list of local destinations the tunnel never captures
+        // (tunnel_local_routes.go).
         val builder = Builder()
-        builder.setSession("URnetwork")
-        // Matches connect's provider packetizer and keeps one encrypted tunnel
-        // packet within H3's single-DATAGRAM payload ceiling.
-        builder.setMtu(Sdk.getDefaultTunnelMtu())
-        builder.setBlocking(false)
-        builder.setUnderlyingNetworks(null)
-        val tunnelIncludedAppIds = configuration.includedAppIds
-        val tunnelExcludedAppIds = configuration.excludedAppIds
-        val tunnelDnsIpv4s = configuration.dnsIpv4s
-        val tunnelDnsIpv6s = configuration.dnsIpv6s
-
-        // Routing mode is a pure decision so the fail-closed/escape path is
-        // unit-testable without an Android runtime. Named args avoid a silent
-        // positional swap of the two booleans. ESCAPE (offline, or up purely
-        // for provide with no live exit) keeps the tunnel established but adds
-        // no routes and no DNS, so Android points nothing at it: every app
-        // (including the tunnel owner) keeps its native network and DNS, and
-        // there is no dependence on an installed allow-listed package. The
-        // owner stays inside the ESCAPE tunnel: MainApplication tracks the
-        // physical default with a VPN-blind callback, not the per-app default.
-        // The same mode decides whether Always-on holds its guard instead.
-        val mode = configuration.packetFlowMode
-        when (mode) {
-            VpnPacketFlowMode.ESCAPE -> {
-                // no app rules; the escape build below adds routes/DNS only for
-                // non-escape modes, so nothing is captured
-            }
-            VpnPacketFlowMode.PER_APP_ALLOWLIST -> {
-                    // per-app inclusions take precedence: allowlist mode, only
-                    // the included apps use the tunnel. tunnelAppSplit
-                    // sanitizes the VPN owner before this mode decision, so a
-                    // stale self-only rule cannot create an empty Android UID
-                    // set.
-                    for (includedPackageName in tunnelIncludedAppIds) {
-                        try {
-                            builder.addAllowedApplication(includedPackageName)
-                        } catch (_: android.content.pm.PackageManager.NameNotFoundException) {
-                        }
-                    }
-                }
-                VpnPacketFlowMode.DENYLIST -> {
-                    // denylist mode: everything not the tunnel owner uses the
-                    // tunnel, except the default excluded apps and per-app
-                    // exclusions
-                    builder.addDisallowedApplication(packageName)
-                    for (excludedPackageName in defaultExcludedPackageNames() + tunnelExcludedAppIds) {
-                        try {
-                            builder.addDisallowedApplication(excludedPackageName)
-                        } catch (_: android.content.pm.PackageManager.NameNotFoundException) {
-                        }
-                    }
-                }
-            }
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-            builder.setMetered(false)
-        }
-
-        when (configuration.ipv6Policy) {
-            VpnIpv6Policy.CAPTURE -> {
-                // For CAPTURE modes (allowlist/denylist): the IPv6 half is
-                // configured below exactly like the IPv4 half (address, ::/0
-                // minus the local scopes, DNS), so IPv6 rides the tunnel and
-                // fails closed with the kill switch. The ESCAPE path adds no
-                // IPv6 address or route: every app keeps its native IPv6.
-            }
-        }
-
-        val clientIpv4 = configuration.clientIpv4
-        val isEscape = mode == VpnPacketFlowMode.ESCAPE
-        // Always establish a tunnel, even when the SDK has not handed back a
-        // tunnel address. Without an address builder.establish() throws and
-        // the catch retains the previous interface, or with no prior interface
-        // leaves no TUN at all. For a kill-switch or connected state that
-        // fails open (traffic to the ISP in the clear). Use a fixed
-        // documentation address (same class the always-on guard uses) as a
-        // fail-closed fallback: with capture routes it is a blocking blackhole;
-        // with no routes (escape) it routes nothing.
-        val tunnelAddress = clientIpv4 ?: ESCAPE_FALLBACK_ADDRESS
-        val tunnelAddressIpv6 = configuration.clientIpv6 ?: ESCAPE_FALLBACK_ADDRESS_IPV6
-        val ipv6Report = if (isEscape) "bypass" else tunnelAddressIpv6
-        if (isEscape) {
-            // Escaping: allow both families. With no app rules every app is in
-            // scope, so without allowFamily(AF_INET6) the unconfigured IPv6
-            // family would be blocked for every app. IPv4 address only, no
-            // IPv6 address, no routes, no DNS: Android routes nothing into it
-            // and every app keeps its native network and DNS.
-            builder.allowFamily(AF_INET)
-            builder.allowFamily(AF_INET6)
-        } else {
-            // Capturing: both families are configured on the tunnel below.
-            builder.allowFamily(AF_INET)
-            builder.allowFamily(AF_INET6)
-        }
-        builder.addAddress(
-            tunnelAddress,
-            clientIpv4PrefixLength
+        configureVpnTunnel(
+            builder = VpnServiceTunnelBuilder(builder),
+            configuration = configuration,
+            apiLevel = Build.VERSION.SDK_INT,
+            mtu = Sdk.getDefaultTunnelMtu(),
+            ipv4PrefixLength = clientIpv4PrefixLength,
+            ipv6PrefixLength = Sdk.getTunnelLocalPrefixLengthIpv6().toInt(),
+            routes = VpnTunnelRouteLists(
+                excludedRoutesIpv4 = sdkStringListToList(Sdk.getTunnelExcludedRoutesIpv4()),
+                captureRoutesIpv4 = sdkStringListToList(Sdk.getTunnelCaptureRoutesIpv4()),
+                captureRoutesIpv6 = sdkStringListToList(Sdk.getTunnelCaptureRoutesIpv6()),
+            ),
+            packageName = packageName,
+            defaultExcludedPackageNames = defaultExcludedPackageNames(),
         )
-            if (!isEscape) {
-                // DNS from the SDK device (see `tunnelDnsServers`). It must
-                // be a distinct address routed through the TUN: Android
-                // locally terminates packets addressed to clientIpv4 before
-                // PacketFlow can hand them to UpgradeMux.
-                for (dnsIpv4 in tunnelDnsIpv4s) {
-                    builder.addDnsServer(dnsIpv4)
-                }
-                // the IPv6 half: the SDK's ULA tunnel address on its /64, and
-                // the IPv6 DNS stand-in, distinct from the address for the same
-                // local-termination reason as IPv4
-                builder.addAddress(
-                    tunnelAddressIpv6,
-                    Sdk.getTunnelLocalPrefixLengthIpv6().toInt()
-                )
-                for (dnsIpv6 in tunnelDnsIpv6s) {
-                    builder.addDnsServer(dnsIpv6)
-                }
-            if (Build.VERSION_CODES.TIRAMISU <= Build.VERSION.SDK_INT) {
-                builder.addRoute("0.0.0.0", 0)
-                builder.excludeRoute(IpPrefix(InetAddress.getByName("10.0.0.0"), 8))
-                builder.excludeRoute(IpPrefix(InetAddress.getByName("172.16.0.0"), 12))
-                builder.excludeRoute(IpPrefix(InetAddress.getByName("192.168.0.0"), 16))
-            } else {
-                /*
-                python script:
-
-                n = [ipaddress.ip_network('0.0.0.0/0')]
-                for m in [ipaddress.ip_network('10.0.0.0/8'), ipaddress.ip_network('172.16.0.0/12'), ipaddress.ip_network('192.168.0.0/16')]:
-                    n = [
-                        b
-                        for a in n
-                        for b in (list(a.address_exclude(m)) if a.overlaps(m) else [a])
-                    ]
-                for a in n:
-                    print('builder.addRoute("{}", {})'.format(a.network_address, a.prefixlen))
-                */
-                builder.addRoute("224.0.0.0", 3)
-                builder.addRoute("208.0.0.0", 4)
-                builder.addRoute("200.0.0.0", 5)
-                builder.addRoute("196.0.0.0", 6)
-                builder.addRoute("194.0.0.0", 7)
-                builder.addRoute("193.0.0.0", 8)
-                builder.addRoute("192.0.0.0", 9)
-                builder.addRoute("192.192.0.0", 10)
-                builder.addRoute("192.128.0.0", 11)
-                builder.addRoute("192.176.0.0", 12)
-                builder.addRoute("192.160.0.0", 13)
-                builder.addRoute("192.172.0.0", 14)
-                builder.addRoute("192.170.0.0", 15)
-                builder.addRoute("192.169.0.0", 16)
-                builder.addRoute("128.0.0.0", 3)
-                builder.addRoute("176.0.0.0", 4)
-                builder.addRoute("160.0.0.0", 5)
-                builder.addRoute("168.0.0.0", 6)
-                builder.addRoute("174.0.0.0", 7)
-                builder.addRoute("173.0.0.0", 8)
-                builder.addRoute("172.128.0.0", 9)
-                builder.addRoute("172.64.0.0", 10)
-                builder.addRoute("172.32.0.0", 11)
-                builder.addRoute("172.0.0.0", 12)
-                builder.addRoute("64.0.0.0", 2)
-                builder.addRoute("32.0.0.0", 3)
-                builder.addRoute("16.0.0.0", 4)
-                builder.addRoute("0.0.0.0", 5)
-                builder.addRoute("12.0.0.0", 6)
-                builder.addRoute("8.0.0.0", 7)
-                builder.addRoute("11.0.0.0", 8)
-            }
-            // IPv6: everything except the scopes that must stay on the native
-            // network (link-local, unique-local, multicast, loopback). Use the
-            // split table on every API: excludeRoute also rejects ::1/128.
-            // (see VpnRoutes.kt, which is checked against this v4 table too)
-            vpnSubmitIpv6Routes { route ->
-                builder.addRoute(route.address, route.prefixLength)
-            }
-            }
+        // for the log line once the tunnel is applied
+        val ipv6Report = if (configuration.packetFlowMode == VpnPacketFlowMode.ESCAPE) {
+            "bypass"
+        } else {
+            configuration.clientIpv6 ?: ESCAPE_FALLBACK_ADDRESS_IPV6
+        }
         app.device?.let { device ->
             // Uploaded logs then show whether strict Private DNS (DoT) was in
             // force for a "connected but no DNS" report (see PrivateDnsMode).
             // Written to the sdk log too, which is what feedback uploads.
             diagnosticLog.info(SERVICE_LOG_TAG, privateDnsModeLogLine(app.privateDnsMode.value))
-            val pfd = try {
-                builder.establish()
-            } catch (e: Exception) {
-                Log.i(TAG, "[service]WARNING tunnel handover failed; retaining the existing interface: ${e.message}")
-                scheduleTunnelRetry(
-                    TunnelRetryKind.CONFIGURATION,
-                    configuration,
-                    "builder-establish-exception",
-                )
-                return
-            }
-            pfd?.let { descriptor ->
-                // cancel the previous packet flow after the new fd is in place, to avoid leaking packets
-                val replacedPacketFlow = packetFlow
-                val replacementPacketFlow = try {
-                    createPacketFlow(device, descriptor, app.ioLoopDiagnostics) { endedPacketFlow ->
-                        mainHandler.post {
-                            if (packetFlow === endedPacketFlow) {
-                                packetFlow = null
-                                if (app.service?.get() == this@MainService) {
-                                    device.tunnelStarted = false
-                                    scheduleTunnelRetry(
-                                        TunnelRetryKind.CONFIGURATION,
-                                        desiredTunnelConfiguration(),
-                                        "packet-flow-ended",
-                                    )
-                                }
-                            }
-                        }
-                    }
-                } catch (e: Exception) {
-                    runCatching { descriptor.close() }
-                    Log.e(TAG, "[service] PacketFlow creation failed: ${e.message}", e)
-                    scheduleTunnelRetry(
-                        TunnelRetryKind.CONFIGURATION,
-                        configuration,
-                        "packet-flow-create-exception",
-                    )
-                    return
-                }
-                packetFlow = replacementPacketFlow
-                cancelTunnelRetry()
-                appliedTunnelConfiguration = configuration
-                val replacedGuard = alwaysOnGuardPfd
-                alwaysOnGuardPfd = null
-                replacedGuard?.close()
-                replacedPacketFlow?.close()
-                Log.i(
-                    TAG,
-                    "[service]tunnel applied offline=${configuration.offline} connected=${configuration.connected} " +
-                        "included=${configuration.includedAppIds.size} excluded=${configuration.excludedAppIds.size} " +
-                        "dns=${configuration.dnsIpv4s} address=${configuration.clientIpv4} " +
-                        "dnsIpv6=${configuration.dnsIpv6s} tunnelIpv6=${ipv6Report}",
-                )
-                if (app.service?.get() == this@MainService) {
-                    device.tunnelStarted = true
-                } else {
-                    stop()
-                }
-            } ?: run {
-                Log.i(TAG, "[service]WARNING tunnel was not started. Another existing tunnel may be blocking the start.")
-                scheduleTunnelRetry(
-                    TunnelRetryKind.CONFIGURATION,
-                    configuration,
-                    "builder-establish-null",
-                )
+            // establish() is a binder call that can wait seconds on a busy
+            // system server (Play Android vitals: ANRs in establishVpn under
+            // updatePfd, factury crash/android A7). It runs on the VPN start
+            // queue, after every establish asked before it, and its answer is
+            // applied on the main thread in that order (applyEstablishedTunnel)
+            tunnelEstablish.establish(
+                key = configuration,
+                establish = { builder.establish() },
+            ) { answer ->
+                applyEstablishedTunnel(device, configuration, ipv6Report, answer)
             }
         } ?: run {
             if (app.isSystemAlwaysOnVpnActive()) {
@@ -938,42 +822,139 @@ import kotlin.math.roundToInt
     }
 
     /**
+     * updatePfd's establish answered, on the main thread and in the order the
+     * establishes were asked; never after a stop or the guard's supersede,
+     * which close or hold what it returned (VpnTunnelEstablish).
+     */
+    private fun applyEstablishedTunnel(
+        device: DeviceLocal,
+        configuration: VpnPacketFlowConfiguration,
+        ipv6Report: String,
+        answer: Result<ParcelFileDescriptor?>,
+    ) {
+        val app = application as MainApplication
+        if (app.device !== device) {
+            // the device changed while its tunnel was established: the new
+            // interface holds the VPN, with no packet flow, until the next
+            // device's tunnel replaces it
+            answer.getOrNull()?.let { tunnelEstablish.hold(it) }
+            reconcilePfd()
+            return
+        }
+        val pfd = answer.getOrElse { e ->
+            Log.i(TAG, "[service]WARNING tunnel handover failed; retaining the existing interface: ${e.message}")
+            scheduleTunnelRetry(
+                TunnelRetryKind.CONFIGURATION,
+                configuration,
+                "builder-establish-exception",
+            )
+            return
+        }
+        pfd?.let { descriptor ->
+            // cancel the previous packet flow after the new fd is in place, to avoid leaking packets
+            val replacedPacketFlow = packetFlow
+            val replacementPacketFlow = try {
+                createPacketFlow(device, descriptor, app.ioLoopDiagnostics) { endedPacketFlow ->
+                    mainHandler.post {
+                        if (packetFlow === endedPacketFlow) {
+                            packetFlow = null
+                            if (app.service?.get() == this@MainService) {
+                                device.tunnelStarted = false
+                                scheduleTunnelRetry(
+                                    TunnelRetryKind.CONFIGURATION,
+                                    desiredTunnelConfiguration(),
+                                    "packet-flow-ended",
+                                )
+                            }
+                        }
+                    }
+                }
+            } catch (e: Exception) {
+                runCatching { descriptor.close() }
+                Log.e(TAG, "[service] PacketFlow creation failed: ${e.message}", e)
+                scheduleTunnelRetry(
+                    TunnelRetryKind.CONFIGURATION,
+                    configuration,
+                    "packet-flow-create-exception",
+                )
+                return
+            }
+            packetFlow = replacementPacketFlow
+            cancelTunnelRetry()
+            appliedTunnelConfiguration = configuration
+            val replacedGuard = alwaysOnGuardPfd
+            alwaysOnGuardPfd = null
+            replacedGuard?.close()
+            replacedPacketFlow?.close()
+            // the interfaces held for a device that changed, or superseded by
+            // a guard that did not come up, are replaced now
+            tunnelEstablish.closeSuperseded()
+            Log.i(
+                TAG,
+                "[service]tunnel applied offline=${configuration.offline} connected=${configuration.connected} " +
+                    "included=${configuration.includedAppIds.size} excluded=${configuration.excludedAppIds.size} " +
+                    "dns=${configuration.dnsIpv4s} address=${configuration.clientIpv4} " +
+                    "dnsIpv6=${configuration.dnsIpv6s} tunnelIpv6=${ipv6Report}",
+            )
+            if (app.service?.get() == this@MainService) {
+                device.tunnelStarted = true
+                // the configuration may have moved on while this one was
+                // established, back to the one applied before it: no establish
+                // was asked for that, so reconcile once
+                if (tunnelEstablish.establishing == null) {
+                    val desired = boundDevice?.let { desiredTunnelConfiguration() }
+                    if (desired != null && desired != configuration) reconcilePfd()
+                }
+            } else {
+                stop()
+            }
+        } ?: run {
+            Log.i(TAG, "[service]WARNING tunnel was not started. Another existing tunnel may be blocking the start.")
+            scheduleTunnelRetry(
+                TunnelRetryKind.CONFIGURATION,
+                configuration,
+                "builder-establish-null",
+            )
+        }
+    }
+
+    /**
      * Android can start an Always-on VPN before the user has authenticated (or
      * keep it selected after logout). Hold a real dual-stack VPN interface so
-     * the OS does not enter a restart loop. Traffic is intentionally fail-closed until
-     * a DeviceLocal is restored; the VPN app itself is excluded so login and
-     * provider discovery can recover the session.
+     * the OS does not enter a restart loop. Internet traffic is intentionally
+     * fail-closed until a DeviceLocal is restored, while the local network
+     * stays reachable as in the capturing modes; the VPN app itself is
+     * excluded so login and provider discovery can recover the session.
      */
     private fun establishAlwaysOnGuard(): Boolean {
-        if (alwaysOnGuardPfd != null) {
+        // a tunnel establish in flight would put its interface over the
+        // guard's: the guard supersedes it, and establishes after it under the
+        // VPN start queue's establish lock (VpnTunnelEstablish)
+        val tunnelPending = tunnelEstablish.supersede()
+        if (alwaysOnGuardPfd != null && !tunnelPending) {
             if (tunnelRetryKind == TunnelRetryKind.ALWAYS_ON_GUARD) cancelTunnelRetry()
             packetFlow?.close()
             packetFlow = null
             appliedTunnelConfiguration = null
             return true
         }
+        // the guard's configuration is pure too (configureVpnAlwaysOnGuard),
+        // and reads nothing from the sdk: its local routes come from the
+        // compiled copy of the sdk's list (VpnLocalRoutes)
         val builder = Builder()
-            .setSession("URnetwork — sign in required")
-            .setMtu(ALWAYS_ON_GUARD_MTU)
-            .setBlocking(false)
-            .setUnderlyingNetworks(null)
-            .addDisallowedApplication(packageName)
-            .addAddress("192.0.2.1", 32)
-            .addRoute("0.0.0.0", 0)
-            .addDnsServer("192.0.2.2")
-            // the IPv6 half of the guard, so lockdown blackholes IPv6 too
-            // instead of leaving the family unconfigured and bypassing
-            .addAddress(ESCAPE_FALLBACK_ADDRESS_IPV6, 128)
-            .addRoute("::", 0)
-            .addDnsServer("2001:db8::2")
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-            builder.setMetered(false)
-        }
+        configureVpnAlwaysOnGuard(
+            builder = VpnServiceTunnelBuilder(builder),
+            apiLevel = Build.VERSION.SDK_INT,
+            packageName = packageName,
+            routes = VpnLocalRoutes.routeLists,
+        )
         // logcat only: the guard also runs before first unlock, where no SDK
         // object may be loaded (see holdDirectBootAlwaysOnGuard)
         Log.i(TAG, privateDnsModeLogLine((application as MainApplication).privateDnsMode.value))
         val established = try {
-            builder.establish()
+            // on the main thread, as it was; it waits only for a tunnel
+            // establish the queue is running
+            (application as MainApplication).vpnStartQueue.establishOnCaller { builder.establish() }
         } catch (e: Exception) {
             Log.i(TAG, "[service]could not establish Always-on authentication guard: ${e.message}")
             null
@@ -993,9 +974,21 @@ import kotlin.math.roundToInt
         appliedTunnelConfiguration = null
         previous?.close()
         replacedPacketFlow?.close()
+        // the guard's interface came after what a superseded establish
+        // returned: that is closed now
+        tunnelEstablish.closeSuperseded()
         Log.i(TAG, "[service]Always-on authentication guard established")
         return true
     }
+
+    /**
+     * Whether Android has this app as its Always-on VPN now: VpnService.isAlwaysOn,
+     * a binder call, which MainApplication asks on the VPN start queue
+     * (VpnAlwaysOnState). Null below API 29, where Android does not say, and
+     * when the call fails. Any thread.
+     */
+    fun systemAlwaysOnNow(): Boolean? =
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) runCatching { isAlwaysOn }.getOrNull() else null
 
     /** Keep the OS-owned VPN alive while MainApplication replaces/logs out its device. */
     fun retainAlwaysOnWithoutDevice(): Boolean {
@@ -1016,6 +1009,13 @@ import kotlin.math.roundToInt
         appliedPinnedAppIds = null
         deviceOfflineSub?.close()
         deviceOfflineSub = null
+        if (windowStallReason.isNotEmpty()) {
+            // the window is gone, and its can't-reach prompt with it. Only after
+            // a report: no sdk object is loaded before first unlock
+            CantReachPrompt.shared.reportStall(windowStallReason, "")
+        }
+        // not connected: the next connection that connects ends a prompt again
+        CantReachPrompt.shared.noteConnection(false, "")
         windowStatusChangeSub?.close()
         windowStatusChangeSub = null
         windowStallReason = ""
@@ -1286,9 +1286,19 @@ import kotlin.math.roundToInt
         }
         if (stopping) return
         stopping = true
-        val app = application as MainApplication
+        // a restricted process has no MainApplication (onCreate) and started
+        // nothing: the cast below threw here, from onDestroy, after onCreate
+        // had stopped the service
+        val app = application as? MainApplication ?: run {
+            stopForegroundNotification()
+            stopSelf()
+            return
+        }
 
         cancelTunnelRetry()
+        // an establish in flight: what it returns is closed as it returns, and
+        // no packet flow starts on it
+        tunnelEstablish.stop()
         closeMonitorGeneration.incrementAndGet()
         detachDeviceBindings(closePacketFlow = true)
         alwaysOnGuardPfd?.close()
@@ -1318,7 +1328,18 @@ import kotlin.math.roundToInt
             }
         )
 
-        val notification = buildForegroundNotification(message)
+        // before the service reads the device: the app's name and the message
+        val notification = buildForegroundNotification(
+            VpnNotificationContent(
+                text = VpnNotificationText(
+                    title = getString(R.string.app_name),
+                    text = message,
+                    bigText = message,
+                ),
+                slowInternetLevel = null,
+                showDisconnect = false,
+            ),
+        )
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
             ServiceCompat.startForeground(
@@ -1331,17 +1352,31 @@ import kotlin.math.roundToInt
             startForeground(NOTIFICATION_ID, notification)
         }
         foregroundStarted = true
+        notificationPosts.reset()
     }
 
-    /** Update the existing FGS notification without re-running promotion. */
+    /**
+     * Update the existing FGS notification without re-running promotion, when
+     * what it says changed (VpnNotificationPosts).
+     */
     @SuppressLint("NotificationPermission")
     private fun updateForegroundNotification() {
+        mainHandler.removeCallbacks(foregroundNotificationUpdate)
         if (!foregroundStarted || stopping) return
         runCatching {
-            val notificationManager = getSystemService(
-                NOTIFICATION_SERVICE,
-            ) as NotificationManager
-            notificationManager.notify(NOTIFICATION_ID, buildForegroundNotification())
+            val content = foregroundNotificationContent()
+            val nowMillis = SystemClock.elapsedRealtime()
+            when (val delayMillis = notificationPosts.delayMillis(content, nowMillis)) {
+                null -> Unit
+                0L -> {
+                    val notificationManager = getSystemService(
+                        NOTIFICATION_SERVICE,
+                    ) as NotificationManager
+                    notificationManager.notify(NOTIFICATION_ID, buildForegroundNotification(content))
+                    notificationPosts.didPost(content, nowMillis)
+                }
+                else -> mainHandler.postDelayed(foregroundNotificationUpdate, delayMillis)
+            }
         }.onFailure {
             // Notification content is cosmetic after the earliest promotion;
             // never sacrifice a working VPN because an OEM rejected an update.
@@ -1362,6 +1397,7 @@ import kotlin.math.roundToInt
             delay = transportDelayUi(device?.transportDelay),
             active = device?.connectEnabled == true,
             nowMillis = nowMillis,
+            sleptMillis = phoneSleep.take(nowMillis, SystemClock.uptimeMillis()),
         )
         slowInternetNotice = next
         // the dashboard widget's pill follows the slow content; the writer
@@ -1399,69 +1435,49 @@ import kotlin.math.roundToInt
         override val recoveredDetail: String get() = getString(R.string.slow_internet_recovered_detail)
     }
 
-    private fun buildForegroundNotification(messageOverride: String? = null): Notification {
-        val contentPendingIntent: PendingIntent =
-            Intent(this, MainActivity::class.java).let { notificationIntent ->
-                PendingIntent.getActivity(
-                    this,
-                    0,
-                    notificationIntent,
-                    PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
-                )
-            }
+    /** What the notification says now, read from the device and the service's state. Main thread. */
+    private fun foregroundNotificationContent(): VpnNotificationContent {
+        val currentDevice = boundDevice
+        val location = currentDevice?.connectLocation
+        val presentation = vpnNotificationPresentation(
+            connectRequested = currentDevice?.connectEnabled == true,
+            systemAlwaysOn = (application as MainApplication).isSystemAlwaysOnVpnActive(),
+            providerCount = providerCount,
+            minSatisfied = windowMinSatisfied,
+            failed = windowFailed,
+            locationProviderCount = location?.providerCount ?: 0,
+            tunnelStarted = currentDevice?.tunnelStarted == true,
+            locationName = location?.name,
+            city = location?.city,
+            region = location?.region,
+            country = location?.country,
+            bestAvailableLabel = getString(R.string.best_available_provider),
+            slowInternetPhase = slowInternetNotice.phase,
+            transportDelay = slowInternetNotice.delay,
+            // named as the connect screen names it
+            postQuantumUnavailableLocationName = currentDevice?.postQuantumUnavailable?.let { it.location?.name ?: "" },
+        )
+        // short for a Flip's cover screen and the lock screen: the status
+        // first, then the place; the slow content swapped in while slow
+        return vpnNotificationContent(presentation, notificationStrings)
+    }
 
-        val presentation: VpnNotificationPresentation?
-        val content: VpnNotificationText
-        if (messageOverride != null) {
-            // before the service reads the device: the app's name and the message
-            presentation = null
-            content = VpnNotificationText(
-                title = getString(R.string.app_name),
-                text = messageOverride,
-                bigText = messageOverride,
-            )
-        } else {
-            val currentDevice = boundDevice
-            val location = currentDevice?.connectLocation
-            presentation = vpnNotificationPresentation(
-                connectRequested = currentDevice?.connectEnabled == true,
-                systemAlwaysOn = (application as MainApplication).isSystemAlwaysOnVpnActive(),
-                providerCount = providerCount,
-                minSatisfied = windowMinSatisfied,
-                failed = windowFailed,
-                locationProviderCount = location?.providerCount ?: 0,
-                tunnelStarted = currentDevice?.tunnelStarted == true,
-                locationName = location?.name,
-                city = location?.city,
-                region = location?.region,
-                country = location?.country,
-                bestAvailableLabel = getString(R.string.best_available_provider),
-                slowInternetPhase = slowInternetNotice.phase,
-                transportDelay = slowInternetNotice.delay,
-                // named as the connect screen names it
-                postQuantumUnavailableLocationName = currentDevice?.postQuantumUnavailable?.let { it.location?.name ?: "" },
-            )
-            // short for a Flip's cover screen and the lock screen: the status
-            // first, then the place; the slow content swapped in while slow
-            content = vpnNotificationText(presentation, notificationStrings)
-        }
-
+    private fun buildForegroundNotification(content: VpnNotificationContent): Notification {
         // a slow connection swaps the connected content in place: the same
         // notification and channel, and the Disconnect action stays
         var smallIcon = R.drawable.ic_status
         var largeIcon: Bitmap? = null
         var accentColor: Int? = null
-        when (val slowInternet = presentation?.slowInternet) {
-            is SlowInternetPresentation.Slow -> {
+        when (val level = content.slowInternetLevel) {
+            null -> Unit
+            // back to normal
+            0 -> largeIcon = tunnelLargeIcon(0)
+            else -> {
                 // static per level: the status bar cannot animate it
-                smallIcon = tunnelLevelIcon(slowInternet.level)
-                largeIcon = tunnelLargeIcon(slowInternet.level)
+                smallIcon = tunnelLevelIcon(level)
+                largeIcon = tunnelLargeIcon(level)
                 accentColor = Amber.toArgb()
             }
-            SlowInternetPresentation.Recovered -> {
-                largeIcon = tunnelLargeIcon(0)
-            }
-            null -> Unit
         }
 
         val builder = NotificationCompat.Builder(this, NOTIFICATION_CHANNEL_ID)
@@ -1473,24 +1489,14 @@ import kotlin.math.roundToInt
             .setForegroundServiceBehavior(NotificationCompat.FOREGROUND_SERVICE_IMMEDIATE)
             .setSmallIcon(smallIcon)
             .setBadgeIconType(NotificationCompat.BADGE_ICON_NONE)
-            .setContentText(content.text)
-            .setContentTitle(content.title)
+            .setContentText(content.text.text)
+            .setContentTitle(content.text.title)
             .setContentIntent(contentPendingIntent)
-            .setStyle(NotificationCompat.BigTextStyle().bigText(content.bigText))
+            .setStyle(NotificationCompat.BigTextStyle().bigText(content.text.bigText))
         largeIcon?.let { builder.setLargeIcon(it) }
         accentColor?.let { builder.setColor(it) }
 
-        if (messageOverride == null && presentation?.showDisconnect == true) {
-            val disconnectIntent = Intent(
-                this,
-                NotificationDisconnectReceiver::class.java,
-            ).setAction(NotificationDisconnectReceiver.ACTION_DISCONNECT)
-            val disconnectPendingIntent = PendingIntent.getBroadcast(
-                this,
-                1,
-                disconnectIntent,
-                PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
-            )
+        if (content.showDisconnect) {
             builder.addAction(
                 R.drawable.ic_close,
                 getString(R.string.disconnect),
@@ -1512,9 +1518,11 @@ import kotlin.math.roundToInt
 
 
     private fun stopForegroundNotification() {
+        mainHandler.removeCallbacks(foregroundNotificationUpdate)
         if (foregroundStarted) {
             stopForeground(STOP_FOREGROUND_REMOVE)
             foregroundStarted = false
+            notificationPosts.reset()
         }
     }
 
@@ -1572,3 +1580,70 @@ private fun createPacketFlow(
     },
     endCallback = endCallback,
 )
+
+/**
+ * The real VpnService.Builder behind VpnTunnelBuilder, one call for one call:
+ * configureVpnTunnel and configureVpnAlwaysOnGuard decide every call, and this
+ * only forwards it. excludeRoute builds the IpPrefix the builder takes, and
+ * allowFamily maps the family onto AF_INET or AF_INET6.
+ */
+private class VpnServiceTunnelBuilder(private val builder: VpnService.Builder) : VpnTunnelBuilder {
+    override fun setSession(session: String) {
+        builder.setSession(session)
+    }
+
+    override fun setMtu(mtu: Int) {
+        builder.setMtu(mtu)
+    }
+
+    override fun setBlocking(blocking: Boolean) {
+        builder.setBlocking(blocking)
+    }
+
+    override fun setUnderlyingNetworks(networks: Array<Network>?) {
+        builder.setUnderlyingNetworks(networks)
+    }
+
+    override fun addAllowedApplication(packageName: String) {
+        builder.addAllowedApplication(packageName)
+    }
+
+    override fun addDisallowedApplication(packageName: String) {
+        builder.addDisallowedApplication(packageName)
+    }
+
+    @RequiresApi(Build.VERSION_CODES.Q)
+    override fun setMetered(metered: Boolean) {
+        builder.setMetered(metered)
+    }
+
+    override fun allowFamily(family: VpnAddressFamily) {
+        builder.allowFamily(
+            when (family) {
+                VpnAddressFamily.IPV4 -> AF_INET
+                VpnAddressFamily.IPV6 -> AF_INET6
+            }
+        )
+    }
+
+    override fun addAddress(address: String, prefixLength: Int) {
+        builder.addAddress(address, prefixLength)
+    }
+
+    override fun addDnsServer(address: String) {
+        builder.addDnsServer(address)
+    }
+
+    override fun addRoute(address: String, prefixLength: Int) {
+        builder.addRoute(address, prefixLength)
+    }
+
+    override fun addRoute(address: InetAddress, prefixLength: Int) {
+        builder.addRoute(address, prefixLength)
+    }
+
+    @RequiresApi(Build.VERSION_CODES.TIRAMISU)
+    override fun excludeRoute(address: InetAddress, prefixLength: Int) {
+        builder.excludeRoute(IpPrefix(address, prefixLength))
+    }
+}

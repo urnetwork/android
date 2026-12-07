@@ -3,6 +3,7 @@ package com.bringyour.network.ui.wallet
 import android.app.Activity
 import android.content.Intent
 import androidx.annotation.StringRes
+import com.bringyour.network.ActivityStart
 import com.bringyour.network.R
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -233,14 +234,16 @@ object SnConsentReturns {
 /**
  * Hands the return over and brings the main activity back over the browser
  * tab. The existing main activity is kept (single top), so the Earnings
- * screen that opened the bridge is still there to take it.
+ * screen that opened the bridge is still there to take it. The link's screen
+ * hands over once the startup has restored the device, by when the user may
+ * have left: a start the system refuses is logged, not thrown, and the link's
+ * screen finishes either way (ActivityStart).
  */
 fun forwardSnConsentReturn(activity: Activity, consentReturn: SnConsentReturn, mainActivity: Class<*>) {
     SnConsentReturns.deliver(consentReturn)
     val intent = Intent(activity, mainActivity)
     intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP)
-    activity.startActivity(intent)
-    activity.finish()
+    ActivityStart.handOff(activity, intent, ActivityStart.logRefusal("the payout consent's return"))
 }
 
 // ---- the flow

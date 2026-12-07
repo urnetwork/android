@@ -2474,7 +2474,8 @@ android_acceptance_require_target_coverage() {
 
 # Require exactly one result for every device/flavor/case cell. This prevents
 # an early loop exit or a duplicate row from being summarized as an aggregate
-# Android pass.
+# Android pass. Device-check rows have their own plan and verifier
+# (android_acceptance_verify_device_check_results) and are not judged here.
 android_acceptance_verify_device_flavor_results() {
   local plan_file="$1" results_file="$2"
   shift 2
@@ -2495,9 +2496,12 @@ android_acceptance_verify_device_flavor_results() {
     done
     required_cases="${required_cases# }"
   fi
-  awk -F '\t' -v required_cases="$required_cases" '
+  awk -F '\t' -v required_cases="$required_cases" \
+      -v device_check_cases="$(android_acceptance_device_check_cases | tr '\n' ' ')" '
     BEGIN {
       split(required_cases, required, " ")
+      count = split(device_check_cases, device_checks, " ")
+      for (i = 1; i <= count; i++) if (device_checks[i] != "") is_device_check[device_checks[i]] = 1
       failed = 0
     }
     NR == FNR {
@@ -2506,6 +2510,7 @@ android_acceptance_verify_device_flavor_results() {
       if (++plans[pair] != 1) failed = 1
       next
     }
+    ($4 in is_device_check) { next }
     {
       if (NF != 6) { failed = 1; next }
       pair = $1 FS $2 FS $3
@@ -3114,4 +3119,217 @@ android_acceptance_collect_tabletop_results() {
   mkdir -p "$destination/results" || return 1
   cp -R "$results/." "$destination/results/" || return 1
   chmod -R go-rwx "$destination/results" || return 1
+}
+
+# ---- device checks ----
+#
+# The owner's Monday phone checks and the VPN start change's phone steps, as
+# acceptance cases (DeviceChecksAcceptanceTest): one instrumentation per case,
+# on the first planned cell of each device, after its other cases. Each case
+# leaves files/acceptance/device-checks/<case>.result, one line
+# `case<TAB>PASS|FAIL|SKIP<TAB>detail`; a SKIP is a step the device or harness
+# cannot do, with its reason. The list and its order match DeviceCheckCase.
+android_acceptance_device_check_cases() {
+  printf '%s\n' \
+    sign-in-device rapid-reconnect stats-open airplane-mode network-country local-routes shared-address-space \
+    vpn-consent quick-connect-consent always-on always-on-lockdown
+}
+
+android_acceptance_is_device_check_case() {
+  case "$1" in
+    sign-in-device|rapid-reconnect|stats-open|airplane-mode|network-country|local-routes|shared-address-space|vpn-consent|quick-connect-consent|always-on|always-on-lockdown) return 0 ;;
+    *) return 1 ;;
+  esac
+}
+
+# One plan row per device: its first planned cell, in plan order. The checks
+# exercise the device's VPN, not a flavor, so a device runs them once.
+android_acceptance_write_device_check_plan() {
+  local plan_file="$1" output_file="$2" temporary="${2}.tmp.$$"
+
+  awk -F '\t' '
+    NF != 3 || $1 == "" || $2 == "" || $3 == "" { failed = 1; exit }
+    !seen[$1]++ { print }
+    END { exit failed }
+  ' "$plan_file" >"$temporary" || { rm -f "$temporary"; return 1; }
+  mv "$temporary" "$output_file"
+}
+
+android_acceptance_is_device_check_cell() {
+  local check_plan="$1" device_id="$2" serial="$3" target="$4"
+
+  [ -f "$check_plan" ] || return 1
+  awk -F '\t' -v device="$device_id" -v serial="$serial" -v target="$target" '
+    $1 == device && $2 == serial && $3 == target { found = 1 }
+    END { exit !found }
+  ' "$check_plan"
+}
+
+# How adb reaches the device, for the airplane mode case: over the network,
+# airplane mode would cut the harness off.
+android_acceptance_adb_transport() {
+  case "$1" in
+    emulator-*) printf 'emulator\n' ;;
+    *:*|*._adb-tls-connect._tcp*|*._adb._tcp*) printf 'network\n' ;;
+    *) printf 'usb\n' ;;
+  esac
+}
+
+# The device's IPv4 networks, as `ip -4 -o addr show` prints them, one CIDR
+# per line; loopback and tun interfaces are not a local network.
+android_acceptance_device_ipv4_cidrs() {
+  awk '
+    {
+      name = $2
+      sub(/@.*/, "", name)
+      if (name == "lo" || name ~ /^tun[0-9]+$/) next
+      for (i = 3; i < NF; i++) {
+        if ($i == "inet" && $(i + 1) ~ /^[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+\/[0-9]+$/) print $(i + 1)
+      }
+    }
+  ' | tr -d '\r'
+}
+
+# Reads one case's record. Prints STATUS<TAB>DETAIL; fails for anything but
+# one well-formed line naming the case.
+android_acceptance_read_device_check_record() {
+  local record_file="$1" expected_case="$2" size
+
+  [ -f "$record_file" ] && [ ! -L "$record_file" ] || return 1
+  size="$(wc -c <"$record_file" | tr -d ' ')" || return 1
+  [ "$size" -le 4096 ] || return 1
+  awk -F '\t' -v expected="$expected_case" '
+    NR == 1 && NF == 3 && $1 == expected && ($2 == "PASS" || $2 == "FAIL" || $2 == "SKIP") && $3 != "" {
+      print $2 "\t" $3
+      found = 1
+      next
+    }
+    { failed = 1 }
+    END { exit !(found && !failed) }
+  ' "$record_file"
+}
+
+# The case's verdict: its record, unless the instrumentation itself failed,
+# timed out or crashed, which turns a PASS or SKIP into a FAIL. A missing or
+# malformed record is a FAIL. Prints STATUS<TAB>DETAIL.
+android_acceptance_device_check_outcome() {
+  local record_file="$1" expected_case="$2" instrumentation_log="$3" instrumentation_status="$4"
+  local record status detail instrumentation_failed=0
+
+  case "$instrumentation_status" in ''|*[!0-9]*) return 2 ;; esac
+  if [ "$instrumentation_status" -ne 0 ]; then
+    instrumentation_failed=1
+  elif grep -Eq 'FAILURES!!!|INSTRUMENTATION_FAILED|Process crashed|shortMsg=' "$instrumentation_log" 2>/dev/null; then
+    instrumentation_failed=1
+  fi
+  if ! record="$(android_acceptance_read_device_check_record "$record_file" "$expected_case")"; then
+    printf 'FAIL\tthe case left no valid result record (instrumentation exit %s); see its instrumentation.log\n' \
+      "$instrumentation_status"
+    return 0
+  fi
+  status="${record%%$'\t'*}"
+  detail="${record#*$'\t'}"
+  if [ "$status" = FAIL ] || [ "$instrumentation_failed" -eq 0 ]; then
+    printf '%s\t%s\n' "$status" "$detail"
+  else
+    printf 'FAIL\tthe instrumentation failed (exit %s) after the case recorded %s: %s\n' \
+      "$instrumentation_status" "$status" "$detail"
+  fi
+}
+
+# One aggregate row per case over the device cells that ran it: a FAIL on any
+# cell fails it; otherwise a SKIP on any cell skips it, naming the cells and
+# reasons; otherwise it passed. No cell at all is a FAIL.
+android_acceptance_device_check_aggregate() {
+  local results_file="$1" case_name="$2"
+
+  awk -F '\t' -v wanted="$case_name" '
+    NF == 6 && $4 == wanted {
+      cells++
+      cell = $1 "/" $3
+      if ($5 == "FAIL") { failed++; failures = failures (failures ? "; " : "") cell ": " $6 }
+      else if ($5 == "SKIP") { skipped++; skips = skips (skips ? "; " : "") cell ": " $6 }
+      else if ($5 == "PASS") { passed++; passes = passes (passes ? ", " : "") cell }
+      else invalid = 1
+    }
+    END {
+      if (cells == 0 || invalid) { print "FAIL\tno device cell reported this device check"; exit }
+      if (failed) { print "FAIL\tfailed on " failed " of " cells " device cells: " failures; exit }
+      if (skipped) { print "SKIP\t" (passed ? "passed on " passes "; " : "") "skipped on " skips; exit }
+      print "PASS\tpassed on " cells " device cells: " passes
+    }
+  ' "$results_file"
+}
+
+# Every device-check plan row has exactly one PASS or SKIP row per case, and
+# no other device cell reports a device check.
+android_acceptance_verify_device_check_results() {
+  local check_plan="$1" results_file="$2"
+
+  [ -s "$check_plan" ] || return 1
+  awk -F '\t' -v cases="$(android_acceptance_device_check_cases | tr '\n' ' ')" '
+    BEGIN {
+      count = split(cases, wanted, " ")
+      for (i = 1; i <= count; i++) if (wanted[i] != "") is_case[wanted[i]] = 1
+    }
+    NR == FNR {
+      if (NF != 3 || $1 == "" || $2 == "" || $3 == "") failed = 1
+      plans[$1 FS $2 FS $3] = 1
+      next
+    }
+    ($4 in is_case) {
+      if (NF != 6 || !(($1 FS $2 FS $3) in plans) || $6 == "") { failed = 1; next }
+      if (++seen[$1 FS $2 FS $3 FS $4] != 1) failed = 1
+      if ($5 != "PASS" && $5 != "SKIP") failed = 1
+    }
+    END {
+      for (plan in plans) for (name in is_case) if (seen[plan FS name] != 1) failed = 1
+      exit failed
+    }
+  ' "$check_plan" "$results_file"
+}
+
+# The device's airplane mode before the device checks, once per run. A device
+# whose shell cannot answer is not changed.
+android_acceptance_record_device_check_state() {
+  local adb="$1" serial="$2" state_file="$3" airplane temporary
+
+  [ ! -f "$state_file" ] || return 0
+  airplane="$(timeout 15 "$adb" -s "$serial" shell settings get global airplane_mode_on \
+    </dev/null 2>/dev/null | tr -d '\r\n')" || return 1
+  case "$airplane" in 0|1|null) ;; *) return 1 ;; esac
+  mkdir -p "$(dirname "$state_file")" || return 1
+  temporary="${state_file}.tmp.$$"
+  printf 'airplane_mode_on=%s\n' "$airplane" >"$temporary" || return 1
+  chmod 600 "$temporary" || { rm -f "$temporary"; return 1; }
+  mv "$temporary" "$state_file"
+}
+
+# Turns airplane mode off when the device checks left it on and the device
+# had it off. Returns 1 when it stays on.
+android_acceptance_restore_device_check_airplane_mode() {
+  local adb="$1" serial="$2" state_file="$3" original current
+
+  [ -f "$state_file" ] || return 0
+  original="$(sed -n 's/^airplane_mode_on=//p' "$state_file")"
+  [ "$original" != 1 ] || return 0
+  current="$(timeout 15 "$adb" -s "$serial" shell settings get global airplane_mode_on \
+    </dev/null 2>/dev/null | tr -d '\r\n')" || return 1
+  [ "$current" = 1 ] || return 0
+  timeout 15 "$adb" -s "$serial" shell cmd connectivity airplane-mode disable \
+    </dev/null >/dev/null 2>&1 || true
+  current="$(timeout 15 "$adb" -s "$serial" shell settings get global airplane_mode_on \
+    </dev/null 2>/dev/null | tr -d '\r\n')" || return 1
+  [ "$current" != 1 ]
+}
+
+# After the app is removed: Android clears an Always-on VPN whose app is
+# uninstalled, so a setting still naming the app is a device a person must fix
+# (Settings > Network > VPN).
+android_acceptance_verify_always_on_released() {
+  local adb="$1" serial="$2" package_name="$3" always_on
+
+  always_on="$(timeout 15 "$adb" -s "$serial" shell settings get secure always_on_vpn_app \
+    </dev/null 2>/dev/null | tr -d '\r\n')" || return 1
+  [ "$always_on" != "$package_name" ]
 }

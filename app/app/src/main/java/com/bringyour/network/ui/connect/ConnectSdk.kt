@@ -122,6 +122,7 @@ internal fun transportDelayUi(delay: TransportDelay?): TransportDelayUi {
         upQueueDelayMillis = delay.upQueueDelayMillis,
         downQueueDelayMillis = delay.downQueueDelayMillis,
         fallback = delay.fallback,
+        noNetwork = delay.noNetwork,
     )
 }
 

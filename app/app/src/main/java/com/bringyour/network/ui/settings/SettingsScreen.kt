@@ -115,6 +115,7 @@ import com.bringyour.network.ui.components.PlanAccountNameLine
 import com.bringyour.sdk.Sdk
 import com.bringyour.network.TAG
 import com.bringyour.network.ui.Route
+import com.bringyour.network.ui.navigateToUpgrade
 import com.bringyour.network.ui.components.ButtonStyle
 import com.bringyour.network.ui.components.URButton
 import com.bringyour.network.ui.shared.models.ProvideControlMode
@@ -171,7 +172,10 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
  * @param earningsViewModel ViewModel managing earnings, rewards, and Seeker token holder status.
  * @param isPro True if the current account holds an active supporter subscription tier.
  * @param currentStore The store of the current subscription, null when there is none.
- * @param planNotices The lines under the plan row (the past-due notice, PaymentPastDueNotice).
+ * @param planNotices The lines under the plan row (the payment failed notice, PaymentPastDueNotice,
+ *   and the free trial's status, TrialStatusLine).
+ * @param trialReminderEnabled The "Trial reminder" switch (TrialReminders), on by default.
+ * @param setTrialReminderEnabled Turns the trial reminder on or off.
  * @param productUpdatesOpenedByPrompt The one-time product-updates prompt opened this visit
  *   (SETTINGS_OPENED_BY_PRODUCT_UPDATES_PROMPT): the screen lands on that row once, and a tick
  *   turned on during the visit records the prompt as where.
@@ -194,6 +198,8 @@ fun SettingsScreen(
     // server answers, never Free; retryPlan reads the balance again
     shownPlan: ShownPlan = if (isPro) ShownPlan.Pro else ShownPlan.Free,
     retryPlan: () -> Unit = {},
+    trialReminderEnabled: Boolean = true,
+    setTrialReminderEnabled: (Boolean) -> Unit = {},
     productUpdatesOpenedByPrompt: Boolean = false,
     mockLocationViewModel: MockLocationViewModel = hiltViewModel(),
     logExportViewModel: LogExportViewModel = hiltViewModel(),
@@ -381,6 +387,8 @@ fun SettingsScreen(
         notificationsAllowed = notificationsAllowed,
         requestAllowNotifications = settingsViewModel.triggerPermissionRequest,
         notificationsPermanentlyDenied = settingsViewModel.notificationsPermanentlyDenied,
+        trialReminderEnabled = trialReminderEnabled,
+        setTrialReminderEnabled = setTrialReminderEnabled,
         connectionReminders = settingsViewModel.connectionReminders.collectAsState().value,
         toggleConnectionReminders = settingsViewModel.toggleConnectionReminders,
         productUpdatesRow = {
@@ -698,6 +706,9 @@ private fun SettingsScreen(
     notificationsAllowed: Boolean,
     notificationsPermanentlyDenied: Boolean,
     requestAllowNotifications: () -> Unit,
+    // the "Trial reminder" switch (TrialReminders), on by default
+    trialReminderEnabled: Boolean = true,
+    setTrialReminderEnabled: (Boolean) -> Unit = {},
     // the Connection reminders switch (ReengageInAppOwner), in every arm of their test
     connectionReminders: Boolean = true,
     toggleConnectionReminders: () -> Unit = {},
@@ -740,7 +751,7 @@ private fun SettingsScreen(
     provideIndicatorRingColor: Color? = null,
     stripePortalUrl: String?,
     currentStore: String? = null,
-    // the lines under the plan row (PaymentPastDueNotice)
+    // the lines under the plan row (PaymentPastDueNotice, TrialStatusLine)
     planNotices: @Composable () -> Unit = {},
     authMethods: List<String>,
     onRemoveAuthMethod: (String) -> Unit,
@@ -1230,8 +1241,9 @@ private fun SettingsScreen(
                                 color = Color.White
                             )
                             Spacer(modifier = Modifier.height(8.dp))
-                            // the tunnel captures ::/0 like 0.0.0.0/0 (VpnRoutes.kt),
-                            // so the only public-route exception is SMTP on port 25
+                            // the tunnel captures every public destination of both
+                            // families (the sdk's routes, VpnRoutes.kt), so the only
+                            // public-route exception is SMTP on port 25
                             Text(
                                 stringResource(id = R.string.kill_switch_exception_smtp_detail),
                                 style = MaterialTheme.typography.bodySmall,
@@ -1519,6 +1531,40 @@ private fun SettingsScreen(
                 color = TextMuted
             )
 
+            Spacer(modifier = Modifier.height(12.dp))
+
+            // a local notification 2 days before a free trial ends
+            // (TrialReminders): on unless turned off here; without the
+            // notification permission above it is skipped quietly
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Column(modifier = Modifier.weight(1f)) {
+                    Text(
+                        stringResource(id = R.string.settings_trial_reminder),
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = Color.White
+                    )
+                    Text(
+                        stringResource(id = R.string.settings_trial_reminder_description),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = TextMuted
+                    )
+                }
+
+                Spacer(modifier = Modifier.width(16.dp))
+
+                URSwitch(
+                    checked = trialReminderEnabled,
+                    toggle = {
+                        setTrialReminderEnabled(!trialReminderEnabled)
+                    },
+                )
+            }
+
             // the switch's 48 dp touch target fills the rest
             Spacer(modifier = Modifier.height(8.dp))
 
@@ -1718,7 +1764,7 @@ private fun SettingsScreen(
                                     modifier = Modifier
                                         .fillMaxWidth()
                                         .clickable {
-                                            navController.navigate(Route.Upgrade)
+                                            navController.navigateToUpgrade(Sdk.PaywallEntryPointGetPro)
                                         },
                                     horizontalArrangement = Arrangement.SpaceBetween,
                                     verticalAlignment = Alignment.CenterVertically
@@ -1750,7 +1796,7 @@ private fun SettingsScreen(
                             color = BlueMedium
                         ),
                         modifier = Modifier.clickable {
-                            navController.navigate(Route.Upgrade)
+                            navController.navigateToUpgrade(Sdk.PaywallEntryPointGetPro)
                         }
                     )
                 }
@@ -1767,7 +1813,8 @@ private fun SettingsScreen(
             // which account the plan is on (support inbox 6546)
             PlanAccountNameLine(name = planAccountName)
 
-            // a renewal whose payment did not go through, under the manage line
+            // a payment that did not go through, and the free trial's status,
+            // under the manage line
             planNotices()
 
             // the free plan's info icon makes its row 48 dp tall, 14 dp of it

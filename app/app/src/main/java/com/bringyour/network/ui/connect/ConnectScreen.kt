@@ -119,6 +119,7 @@ import com.bringyour.sdk.Id
 import com.bringyour.sdk.ProviderGridPoint
 import com.bringyour.sdk.Sdk
 import com.bringyour.network.ui.Route
+import com.bringyour.network.ui.navigateToUpgrade
 import com.bringyour.network.ui.account.AccountViewModel
 import com.bringyour.network.ui.components.LoginMode
 import com.bringyour.network.ui.components.PromptSolanaDAppStoreReview
@@ -130,6 +131,7 @@ import com.bringyour.network.ui.shared.viewmodels.OverlayViewModel
 import com.bringyour.network.ui.shared.viewmodels.Plan
 import com.bringyour.network.ui.shared.viewmodels.PlanViewModel
 import com.bringyour.network.ui.shared.viewmodels.SubscriptionBalanceViewModel
+import com.bringyour.network.ui.upgrade.PaymentPastDueNotice
 import com.bringyour.network.ui.theme.Black
 import com.bringyour.network.ui.theme.SheetBlack
 import com.bringyour.sdk.ContractStatus
@@ -534,6 +536,13 @@ fun ConnectScreen(
                 },
                 postQuantumUnavailableLocationName = connectViewModel.postQuantumUnavailableLocationName,
                 turnOffPostQuantum = { connectViewModel.setPostQuantumEncryption(false) },
+                // a payment that did not go through, under the plan card's plan
+                planNotices = {
+                    PaymentPastDueNotice(
+                        subscriptionBalanceViewModel = subscriptionBalanceViewModel,
+                        openUpgrade = { navController.navigateToUpgrade(Sdk.PaywallEntryPointPaymentFailed) },
+                    )
+                },
             )
         }
 
@@ -734,6 +743,13 @@ fun ConnectScreen(
                                 totalReferrals = totalReferrals,
                                 dailyByteCount = dailyByteCount,
                                 onReferralClick = { navController.navigate(Route.Referrals) },
+                                // a payment that did not go through, under the plan
+                                planNotices = {
+                                    PaymentPastDueNotice(
+                                        subscriptionBalanceViewModel = subscriptionBalanceViewModel,
+                                        openUpgrade = { navController.navigateToUpgrade(Sdk.PaywallEntryPointPaymentFailed) },
+                                    )
+                                },
                             )
 
                             Spacer(modifier = Modifier.height(8.dp))

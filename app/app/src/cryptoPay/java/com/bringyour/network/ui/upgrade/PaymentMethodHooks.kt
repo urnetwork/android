@@ -25,6 +25,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -51,11 +52,17 @@ import java.util.Date
 /*
  * The crypto payment hooks of the flavors that sell outside a store
  * (mmm/ZCASH-CONTRACT.md §6.3: github/F-Droid, solana_dapp, ethos_dapp),
- * and the past-due notice's link to ur.io's billing (PastDueRenewal).
- * Shared code calls them by name; the play flavor's src/google/java defines
- * the same functions empty, so Play compiles none of this and its surfaces
- * render as they always have.
+ * and the payment failed notice's links to billing outside a store
+ * (PaymentPastDueNotice). Shared code calls them by name; the play flavor's
+ * src/google/java defines the same functions empty, so Play compiles none of
+ * this and its surfaces render as they always have.
  */
+
+/**
+ * This build sells crypto for Pro, so the sdk's payment failed notice may
+ * offer Pay with crypto (SubscriptionStateTracker's cryptoPaySupported).
+ */
+internal const val CRYPTO_PAY_SUPPORTED = true
 
 /** The activity's crypto invoice, for the hooks below; provided by [PaymentMethodsScope]. */
 val LocalCryptoPay = staticCompositionLocalOf<CryptoPayViewModel?> { null }
@@ -286,9 +293,9 @@ fun SubscriptionManageLine(currentStore: String?, stripePortalUrl: String?) {
 }
 
 /**
- * The past-due notice's "Update payment method" (PaymentPastDueNotice): ur.io's
- * Manage Subscription in the system browser, signed in with a one-time auth
- * code, which the flavors that sell outside a store may link to, as their
+ * The payment failed notice's "Update payment method" (PaymentPastDueNotice):
+ * ur.io's Manage Subscription in the system browser, signed in with a one-time
+ * auth code, which the flavors that sell outside a store may link to, as their
  * Manage subscription does.
  */
 @Composable
@@ -301,6 +308,51 @@ fun rememberUpdatePaymentAction(subscriptionBalanceViewModel: SubscriptionBalanc
                     context.startActivity(Intent(Intent.ACTION_VIEW, url.toUri()))
                 }
             }
+        }
+    }
+}
+
+/**
+ * The payment failed notice's "Retry payment" (PaymentPastDueNotice): the
+ * failing invoice's Stripe-hosted page, which the server gave and the sdk
+ * passed (https only), in the system browser, with no sign-in code. The
+ * flavors that sell outside a store may link to it.
+ */
+@Composable
+fun rememberRetryPaymentAction(): ((url: String) -> Unit)? {
+    val context = LocalContext.current
+    return remember(context) {
+        { url ->
+            runCatching {
+                context.startActivity(Intent(Intent.ACTION_VIEW, url.toUri()))
+            }
+        }
+    }
+}
+
+/**
+ * The payment failed notice's "Pay with crypto" (PaymentPastDueNotice), shown
+ * while the sdk offers it (CryptoOffered): Get Pro ([openUpgrade]), whose
+ * method row opens on a coin, with the yearly plan the surface selects. The
+ * coin is the one remembered on this device while it can be paid with, else
+ * the one a tap on the first tab that can be paid with chooses (the sdk's
+ * CryptoPaymentTabCoin); with none, Get Pro opens as it is.
+ */
+@Composable
+fun rememberPayWithCryptoAction(
+    subscriptionBalanceViewModel: SubscriptionBalanceViewModel,
+    openUpgrade: () -> Unit,
+): (() -> Unit)? {
+    val cryptoPay = LocalCryptoPay.current ?: return null
+    val currentOpenUpgrade by rememberUpdatedState(openUpgrade)
+    return remember(cryptoPay, subscriptionBalanceViewModel) {
+        {
+            val tabs = cryptoPay.paymentTabs(subscriptionBalanceViewModel.balanceAnswer.value?.result, Sdk.PlanYearly)
+            val remembered = CryptoPayment.chosenMethod(cryptoPay.rememberedMethod.value, tabs)
+            val coin = remembered.takeIf { CryptoPayment.isCoin(it) }
+                ?: tabs.firstNotNullOfOrNull { tab -> cryptoPay.tabCoin(tab) }
+            coin?.let { cryptoPay.selectMethod(it) }
+            currentOpenUpgrade()
         }
     }
 }

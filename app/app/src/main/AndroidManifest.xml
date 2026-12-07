@@ -115,6 +115,22 @@
                 android:resource="@xml/file_paths" />
         </provider>
 
+        <!-- WorkManager initializes on demand from MainApplication's
+             Configuration.Provider (workManagerConfiguration), not from the
+             startup provider: a process started before the user unlocks gets
+             no startup initializer, and the provider and an on-demand start
+             must not both initialize it. -->
+        <provider
+            android:name="androidx.startup.InitializationProvider"
+            android:authorities="${applicationId}.androidx-startup"
+            android:exported="false"
+            tools:node="merge">
+            <meta-data
+                android:name="androidx.work.WorkManagerInitializer"
+                android:value="androidx.startup"
+                tools:node="remove" />
+        </provider>
+
         <meta-data
             android:name="asset_statements"
             android:resource="@string/asset_statements" />
@@ -179,7 +195,8 @@
             android:exported="false">
         </activity>
 
-        <!-- no-UI trampoline behind the launcher shortcuts and the widgets' quick connect button -->
+        <!-- no-UI trampoline behind the launcher shortcuts, the widgets' quick connect button,
+             the notifications' taps and the hotspot proxy's devices links -->
         <activity
             android:name=".QuickConnectActivity"
             android:exported="true"
@@ -192,6 +209,17 @@
                 <action android:name="com.bringyour.network.action.QUICK_DISCONNECT" />
                 <action android:name="com.bringyour.network.action.QUICK_TOGGLE" />
                 <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+            <!-- the hotspot proxy's devices links (sdk HotspotProxyDevicesLink),
+                 a join notification's tap or any app's: they only open the
+                 devices screen on the device they name, never act on one -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data
+                    android:host="hotspot-proxy"
+                    android:scheme="urnetwork" />
             </intent-filter>
         </activity>
 
