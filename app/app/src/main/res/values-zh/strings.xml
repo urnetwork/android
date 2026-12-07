@@ -42,6 +42,7 @@
     <string name="advanced_mobile_carrier">移动运营商</string>
     <string name="advanced_more">增加</string>
     <string name="advanced_no_residential_supply">此位置目前没有可用的住宅出口。</string>
+    <string name="advanced_no_unique_supply">此位置目前没有可用的独立出口。</string>
     <string name="advanced_providers_note">网页和流媒体模式会同时使用这两项设置，自动模式只使用最多提供商数。</string>
     <string name="advanced_remove_slow_providers">移除较慢的提供商</string>
     <string name="advanced_reset_defaults">恢复默认设置</string>
@@ -56,6 +57,8 @@
     <string name="advanced_testing_providers">正在测试…</string>
     <string name="advanced_unique_ip">独立 IP</string>
     <string name="advanced_unique_ip_note">你的网络中没有其他设备在使用的出口。</string>
+    <string name="advanced_unique_rate_limited">独立出口更换过于频繁。请稍后再试。</string>
+    <string name="advanced_unused_with_unique_ip">开启独立 IP 时不使用。</string>
     <string name="allow_local_connections">允许本地连接</string>
     <string name="allow_providing_cell">允许在蜂窝网络上提供</string>
     <string name="allowed">已允许</string>

@@ -602,3 +602,42 @@ func TestAdvancedRemovedProviderIsTheSdks(t *testing.T) {
 		t.Errorf("removeProvider trims the rows itself: %s", remove)
 	}
 }
+
+// Unique IP (sdk e51de52c): its two statuses, which the sdk puts ahead of the
+// residential and carrier ones, and the Carrier and Fixed IP backup rows
+// greyed out with a note while it is on, since the sdk ignores both then.
+func TestAdvancedUniqueIp(t *testing.T) {
+	ui := advancedKotlin(t, "ui/connect/AdvancedSettings.kt")
+	exit := advancedFunction(t, ui, "private fun AdvancedExitTypeSection(")
+	advancedContainsInOrder(t, "the exit type's statuses", exit,
+		"when (exitFilterStatus) {",
+		"Sdk.ExitFilterStatusNoUniqueSupply ->",
+		"AdvancedStatus(stringResource(id = R.string.advanced_no_unique_supply))",
+		"Sdk.ExitFilterStatusUniqueRateLimited ->",
+		"AdvancedStatus(stringResource(id = R.string.advanced_unique_rate_limited))",
+	)
+	sheet := advancedFunction(t, ui, "fun AdvancedSettingsSheet(")
+	advancedContainsInOrder(t, "the carrier and the backup", sheet,
+		"label = stringResource(id = R.string.advanced_carrier),",
+		"enabled = !state.uniqueIp,",
+		"if (state.uniqueIp) {",
+		"AdvancedNote(stringResource(id = R.string.advanced_unused_with_unique_ip))",
+		"} else if (viewModel.exitFilterStatus == Sdk.ExitFilterStatusCarrierUnsupported) {",
+		"label = stringResource(id = R.string.advanced_backup_exit),",
+		"enabled = !state.uniqueIp,",
+		"if (state.uniqueIp) R.string.advanced_unused_with_unique_ip else R.string.advanced_fixed_ip_backup_note",
+	)
+	row := advancedFunction(t, ui, "private fun AdvancedLinkRow(")
+	for _, line := range []string{
+		"enabled: Boolean = true,",
+		".clickable(enabled = enabled, onClick = onClick)",
+		".alpha(if (enabled) 1f else ADVANCED_DISABLED_ALPHA),",
+	} {
+		if !strings.Contains(row, line) {
+			t.Errorf("AdvancedLinkRow lost %q", line)
+		}
+	}
+	if !strings.Contains(ui, "private const val ADVANCED_DISABLED_ALPHA = 0.38f") {
+		t.Error("the greyed rows are not at Material's disabled alpha")
+	}
+}

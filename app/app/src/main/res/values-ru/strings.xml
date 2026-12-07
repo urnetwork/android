@@ -42,6 +42,7 @@
     <string name="advanced_mobile_carrier">Мобильный оператор</string>
     <string name="advanced_more">Больше</string>
     <string name="advanced_no_residential_supply">Сейчас здесь нет доступных резидентных выходов.</string>
+    <string name="advanced_no_unique_supply">Сейчас здесь нет свободного уникального выхода.</string>
     <string name="advanced_providers_note">Режимы «Веб» и «Стриминг» используют оба значения, «Авто» — только максимум.</string>
     <string name="advanced_remove_slow_providers">Убрать медленных провайдеров</string>
     <string name="advanced_reset_defaults">Вернуть значения по умолчанию</string>
@@ -56,6 +57,8 @@
     <string name="advanced_testing_providers">Проверка…</string>
     <string name="advanced_unique_ip">Уникальный IP</string>
     <string name="advanced_unique_ip_note">Выход, который не использует ни одно другое устройство в вашей сети.</string>
+    <string name="advanced_unique_rate_limited">Слишком много смен уникального выхода. Повторите позже.</string>
+    <string name="advanced_unused_with_unique_ip">Не используется, пока включён Уникальный IP.</string>
     <string name="allow_local_connections">Разрешить локальные подключения</string>
     <string name="allow_providing_cell">Разрешить предоставление в сотовой сети</string>
     <string name="allowed">Разрешено</string>

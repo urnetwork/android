@@ -42,6 +42,7 @@
     <string name="advanced_mobile_carrier">Operador móvel</string>
     <string name="advanced_more">Mais</string>
     <string name="advanced_no_residential_supply">De momento, não há saídas residenciais disponíveis aqui.</string>
+    <string name="advanced_no_unique_supply">De momento, não há nenhuma saída única disponível aqui.</string>
     <string name="advanced_providers_note">Web e Streaming utilizam ambos. Automático utiliza apenas o máximo.</string>
     <string name="advanced_remove_slow_providers">Remover fornecedores lentos</string>
     <string name="advanced_reset_defaults">Repor predefinições</string>
@@ -56,6 +57,8 @@
     <string name="advanced_testing_providers">A testar…</string>
     <string name="advanced_unique_ip">IP único</string>
     <string name="advanced_unique_ip_note">Uma saída que nenhum outro dispositivo da sua rede utiliza.</string>
+    <string name="advanced_unique_rate_limited">Demasiadas mudanças de saída única. Tente novamente mais tarde.</string>
+    <string name="advanced_unused_with_unique_ip">Não é usado enquanto o IP único estiver ativado.</string>
     <string name="allow_local_connections">Permitir conexões locais</string>
     <string name="allow_providing_cell">Permitir fornecer na rede celular</string>
     <string name="allowed">Permitidos</string>

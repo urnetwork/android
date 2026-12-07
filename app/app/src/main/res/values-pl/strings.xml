@@ -42,6 +42,7 @@
     <string name="advanced_mobile_carrier">Operator komórkowy</string>
     <string name="advanced_more">Więcej</string>
     <string name="advanced_no_residential_supply">W tej chwili nie ma tu dostępnych wyjść domowych.</string>
+    <string name="advanced_no_unique_supply">W tej chwili nie ma tu dostępnego unikalnego wyjścia.</string>
     <string name="advanced_providers_note">Tryby WWW i Streaming używają obu wartości. Tryb Automatycznie używa tylko maksimum.</string>
     <string name="advanced_remove_slow_providers">Usuń wolnych dostawców</string>
     <string name="advanced_reset_defaults">Przywróć domyślne</string>
@@ -56,6 +57,8 @@
     <string name="advanced_testing_providers">Testowanie…</string>
     <string name="advanced_unique_ip">Unikalny adres IP</string>
     <string name="advanced_unique_ip_note">Wyjście, którego nie używa żadne inne urządzenie w Twojej sieci.</string>
+    <string name="advanced_unique_rate_limited">Zbyt wiele zmian unikalnego wyjścia. Spróbuj ponownie później.</string>
+    <string name="advanced_unused_with_unique_ip">Nieużywane, gdy Unikalny adres IP jest włączony.</string>
     <string name="allow_local_connections">Zezwalaj na lokalne połączenia</string>
     <string name="allow_providing_cell">Zezwól na udostępnianie w sieci komórkowej</string>
     <string name="allowed">Dozwolone</string>

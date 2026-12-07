@@ -42,6 +42,7 @@
     <string name="advanced_mobile_carrier">Mobilfunkbetreiber</string>
     <string name="advanced_more">Mehr</string>
     <string name="advanced_no_residential_supply">Hier sind gerade keine Exits an Privatanschlüssen verfügbar.</string>
+    <string name="advanced_no_unique_supply">Hier ist gerade kein eindeutiger Exit verfügbar.</string>
     <string name="advanced_providers_note">„Web“ und „Streaming“ nutzen beide Werte. „Automatisch“ nutzt nur die Höchstzahl.</string>
     <string name="advanced_remove_slow_providers">Langsame Anbieter entfernen</string>
     <string name="advanced_reset_defaults">Auf Standard zurücksetzen</string>
@@ -56,6 +57,8 @@
     <string name="advanced_testing_providers">Wird getestet…</string>
     <string name="advanced_unique_ip">Eindeutige IP</string>
     <string name="advanced_unique_ip_note">Ein Exit, den kein anderes Gerät in deinem Netzwerk nutzt.</string>
+    <string name="advanced_unique_rate_limited">Zu viele Wechsel des eindeutigen Exits. Bitte versuche es später erneut.</string>
+    <string name="advanced_unused_with_unique_ip">Wird nicht verwendet, solange Eindeutige IP an ist.</string>
     <string name="allow_local_connections">Lokale Verbindungen zulassen</string>
     <string name="allow_providing_cell">Bereitstellung über das Mobilfunknetz erlauben</string>
     <string name="allowed">Erlaubt</string>

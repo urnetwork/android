@@ -42,6 +42,7 @@
     <string name="advanced_mobile_carrier">मोबाइल ऑपरेटर</string>
     <string name="advanced_more">अधिक</string>
     <string name="advanced_no_residential_supply">यहाँ अभी कोई आवासीय एग्ज़िट उपलब्ध नहीं है।</string>
+    <string name="advanced_no_unique_supply">यहाँ अभी कोई अद्वितीय एग्ज़िट उपलब्ध नहीं है।</string>
     <string name="advanced_providers_note">वेब और स्ट्रीमिंग दोनों का इस्तेमाल करते हैं। स्वचालित केवल अधिकतम का इस्तेमाल करता है।</string>
     <string name="advanced_remove_slow_providers">धीमे प्रदाता हटाएँ</string>
     <string name="advanced_reset_defaults">डिफ़ॉल्ट पर रीसेट करें</string>
@@ -56,6 +57,8 @@
     <string name="advanced_testing_providers">टेस्ट हो रहा है…</string>
     <string name="advanced_unique_ip">अद्वितीय IP</string>
     <string name="advanced_unique_ip_note">ऐसा एग्ज़िट जिसे आपके नेटवर्क का कोई दूसरा डिवाइस इस्तेमाल नहीं करता।</string>
+    <string name="advanced_unique_rate_limited">अद्वितीय एग्ज़िट में बहुत ज़्यादा बदलाव हो गए। कृपया बाद में फिर कोशिश करें।</string>
+    <string name="advanced_unused_with_unique_ip">अद्वितीय IP चालू रहने पर इसका उपयोग नहीं होता।</string>
     <string name="allow_local_connections">स्थानीय कनेक्शन की अनुमति दें</string>
     <string name="allow_providing_cell">सेलुलर नेटवर्क पर प्रदान करने की अनुमति दें</string>
     <string name="allowed">अनुमत</string>

@@ -42,6 +42,7 @@
     <string name="advanced_mobile_carrier">Mobiele operator</string>
     <string name="advanced_more">Meer</string>
     <string name="advanced_no_residential_supply">Er zijn hier nu geen residentiële exits beschikbaar.</string>
+    <string name="advanced_no_unique_supply">Er is hier nu geen unieke exit beschikbaar.</string>
     <string name="advanced_providers_note">Web en Streamen gebruiken beide. Automatisch gebruikt alleen het maximum.</string>
     <string name="advanced_remove_slow_providers">Trage providers verwijderen</string>
     <string name="advanced_reset_defaults">Standaardwaarden herstellen</string>
@@ -56,6 +57,8 @@
     <string name="advanced_testing_providers">Testen…</string>
     <string name="advanced_unique_ip">Uniek IP-adres</string>
     <string name="advanced_unique_ip_note">Een exit die geen ander apparaat in je netwerk gebruikt.</string>
+    <string name="advanced_unique_rate_limited">Te veel wijzigingen van de unieke exit. Probeer het later opnieuw.</string>
+    <string name="advanced_unused_with_unique_ip">Niet gebruikt zolang Uniek IP-adres aan staat.</string>
     <string name="allow_local_connections">Sta lokale verbindingen toe</string>
     <string name="allow_providing_cell">Toestaan op mobiel netwerk</string>
     <string name="allowed">Toegestaan</string>

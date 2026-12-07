@@ -42,6 +42,7 @@
     <string name="advanced_mobile_carrier">이동통신사</string>
     <string name="advanced_more">늘리기</string>
     <string name="advanced_no_residential_supply">지금은 이곳에서 사용할 수 있는 주거용 출구가 없습니다.</string>
+    <string name="advanced_no_unique_supply">지금은 이곳에서 사용할 수 있는 고유 출구가 없습니다.</string>
     <string name="advanced_providers_note">\'웹\'과 \'스트리밍\'은 둘 다 사용하고, \'자동\'은 최대 수만 사용합니다.</string>
     <string name="advanced_remove_slow_providers">느린 제공자 제거</string>
     <string name="advanced_reset_defaults">기본값으로 재설정</string>
@@ -56,6 +57,8 @@
     <string name="advanced_testing_providers">테스트 중…</string>
     <string name="advanced_unique_ip">고유 IP</string>
     <string name="advanced_unique_ip_note">내 네트워크의 다른 기기가 사용하지 않는 출구입니다.</string>
+    <string name="advanced_unique_rate_limited">고유 출구 변경이 너무 많습니다. 나중에 다시 시도하세요.</string>
+    <string name="advanced_unused_with_unique_ip">고유 IP가 켜져 있는 동안에는 사용되지 않습니다.</string>
     <string name="allow_local_connections">로컬 연결 허용</string>
     <string name="allow_providing_cell">셀룰러 네트워크에서 제공 허용</string>
     <string name="allowed">허용</string>
