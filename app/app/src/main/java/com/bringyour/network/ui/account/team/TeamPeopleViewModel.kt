@@ -101,17 +101,28 @@ internal class TeamPeopleViewModel @Inject constructor(
         val sidecar = access.sidecar.value
 
         if (!sidecarSurfaceRuns(hostState)) {
-            if (hostState != SidecarHostState.NotSignedIn || device == null || currentNotice(device)) {
-                model.reset(TeamPeopleStatus.Host(hostState))
+            val status = if (hostState == SidecarHostState.NotSignedIn && device != null && !currentNotice(device)) {
+                TeamPeopleStatus.Unavailable
+            } else {
+                TeamPeopleStatus.Host(hostState)
             }
+            model.reset(status)
             return
         }
-        if (sidecar == null || device == null) return
+        if (sidecar == null || device == null) {
+            model.reset(TeamPeopleStatus.Unavailable)
+            return
+        }
 
         val signIn = access.teamSignIn(sidecar)
         val api = runCatching { signIn?.api() }.getOrNull()
         if (signIn == null || api == null) {
-            if (currentNotice(device)) model.reset(TeamPeopleStatus.Host(SidecarHostState.NotSignedIn))
+            val status = if (currentNotice(device)) {
+                TeamPeopleStatus.Host(SidecarHostState.NotSignedIn)
+            } else {
+                TeamPeopleStatus.Unavailable
+            }
+            model.reset(status)
             return
         }
 
@@ -157,7 +168,7 @@ internal class TeamPeopleViewModel @Inject constructor(
 
     private fun release() {
         origin = null
-        model.reset(TeamPeopleStatus.Unavailable)
+        model.reset(TeamPeopleStatus.Loading)
         reader?.cancel()
         reader = null
     }

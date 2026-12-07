@@ -100,6 +100,8 @@ class TeamPeopleModelTest {
     fun `loads fresh pages in both directions and retains a page during a transient retry`() {
         val authority = Authority()
         val model = TeamPeopleModel(Authority::current)
+        assertSame(TeamPeopleStatus.Loading, model.ui.status)
+        assertNull(model.retry())
         val initial = model.start()
         assertSame(TeamPeopleStatus.Loading, model.ui.status)
         assertNull(model.openPeople())

@@ -159,7 +159,7 @@ internal class TeamPeopleModel<Authority : Any>(private val current: (Authority)
     private var pending: TeamPeopleRequest<Authority>? = null
     private var loaded: Loaded<Authority>? = null
     private var retryCursors: List<String?>? = null
-    private var state by mutableStateOf(TeamPeopleUi(TeamPeopleStatus.Unavailable))
+    private var state by mutableStateOf(TeamPeopleUi(TeamPeopleStatus.Loading))
 
     val ui: TeamPeopleUi
         get() = if (loaded?.let { !current(it.authority) } == true) {

@@ -1,18 +1,23 @@
 package com.bringyour.network.ui.account.team
 
+import android.content.Context
 import android.text.BidiFormatter
 import android.text.TextDirectionHeuristics
+import android.util.TypedValue
+import android.view.Gravity
+import android.view.PointerIcon
 import android.view.View
 import android.view.accessibility.AccessibilityManager
 import android.view.accessibility.AccessibilityNodeInfo
+import android.widget.Button as AndroidButton
+import android.widget.TextView
 import androidx.activity.compose.BackHandler
+import androidx.annotation.FontRes
 import androidx.annotation.StringRes
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
@@ -47,30 +52,26 @@ import androidx.compose.runtime.saveable.LocalSaveableStateRegistry
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
-import androidx.compose.ui.focus.FocusRequester
-import androidx.compose.ui.focus.focusRequester
-import androidx.compose.ui.input.pointer.PointerIcon
-import androidx.compose.ui.input.pointer.pointerHoverIcon
-import androidx.compose.ui.layout.LayoutCoordinates
-import androidx.compose.ui.node.LayoutAwareModifierNode
-import androidx.compose.ui.node.ModifierNodeElement
-import androidx.compose.ui.node.requireSemanticsInfo
+import androidx.compose.ui.graphics.toArgb
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
-import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.ProgressBarRangeInfo
-import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.hideFromAccessibility
 import androidx.compose.ui.semantics.isSensitiveData
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.progressBarRangeInfo
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.viewinterop.AndroidView
+import androidx.core.view.ViewCompat
+import androidx.core.widget.TextViewCompat
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleResumeEffect
@@ -125,18 +126,16 @@ internal fun TeamPeopleScreen(
         topBar = {
             CenterAlignedTopAppBar(
                 title = {
-                    val focus = if (ui.peopleOpen && page != null) {
-                        Modifier.teamPeopleAccessibilityFocus(ui.pageVersion) {
-                            viewModel.shellOpen.value && destination.current() &&
-                                viewModel.ui.peopleOpen && viewModel.ui.pageVersion == ui.pageVersion
-                        }
-                    } else {
-                        Modifier
-                    }
-                    Text(
-                        text = if (ui.peopleOpen) people else stringResource(R.string.account_team),
+                    TeamPeopleTextTarget(
+                        label = if (ui.peopleOpen) people else stringResource(R.string.account_team),
                         style = TopBarTitleTextStyle,
-                        modifier = focus.semantics { heading() },
+                        font = R.font.pp_neue_bit_bold,
+                        heading = true,
+                        focusRequest = ui.pageVersion.takeIf { ui.peopleOpen && page != null },
+                        current = {
+                            viewModel.shellOpen.value && destination.current() && viewModel.ui.peopleOpen &&
+                                viewModel.ui.pageVersion == ui.pageVersion
+                        },
                     )
                 },
                 navigationIcon = {
@@ -200,33 +199,23 @@ private fun TeamPeopleEntrySlot(
     retry: () -> Unit,
 ) {
     val label = stringResource(R.string.team_people)
-    val focusRequester = remember { FocusRequester() }
-    LaunchedEffect(status, focusRequest) {
-        if (status == TeamPeopleStatus.Ready && focusRequest != 0L && current()) focusRequester.requestFocus()
-    }
-
     Surface(shape = MaterialTheme.shapes.medium, color = MaterialTheme.colorScheme.surfaceVariant) {
         Box(Modifier.fillMaxWidth()) {
             Box(Modifier.teamPeopleMeasure()) {
                 TeamPeopleEntryRow(label)
                 TeamPeopleRetry({}, enabled = false)
+                TeamPeopleRoleRefusal()
             }
             when (status) {
                 TeamPeopleStatus.Ready -> TeamPeopleEntryRow(
                     label = label,
-                    modifier = Modifier
-                        .focusRequester(focusRequester)
-                        .focusRing(shape = MaterialTheme.shapes.medium)
-                        .then(if (focusRequest == 0L) Modifier else Modifier.teamPeopleAccessibilityFocus(focusRequest, current))
-                        .pointerHoverIcon(PointerIcon.Hand)
-                        .clickable(role = Role.Button, onClick = open),
+                    open = open,
+                    focusRequest = focusRequest.takeIf { it != 0L },
+                    current = current,
                 )
                 TeamPeopleStatus.Loading -> TeamPeopleEntryRow(label, Modifier.teamPeopleProgress(label), loading = true)
                 TeamPeopleStatus.Unavailable -> TeamPeopleRetry(retry)
-                TeamPeopleStatus.RoleRefused -> TeamPeopleStatusText(
-                    R.string.team_people_role_refused,
-                    Modifier.padding(16.dp),
-                )
+                TeamPeopleStatus.RoleRefused -> TeamPeopleRoleRefusal()
                 is TeamPeopleStatus.Host -> TeamPeopleStatusText(
                     sidecarStateWords(status.value).lineId,
                     Modifier.padding(16.dp),
@@ -237,22 +226,37 @@ private fun TeamPeopleEntrySlot(
 }
 
 @Composable
-private fun TeamPeopleEntryRow(label: String, modifier: Modifier = Modifier, loading: Boolean = false) {
-    Row(
-        modifier = modifier.fillMaxWidth().heightIn(min = 48.dp).padding(horizontal = 16.dp, vertical = 12.dp),
-        horizontalArrangement = Arrangement.spacedBy(12.dp),
-        verticalAlignment = Alignment.CenterVertically,
+private fun TeamPeopleEntryRow(
+    label: String,
+    modifier: Modifier = Modifier,
+    loading: Boolean = false,
+    open: (() -> Unit)? = null,
+    focusRequest: Long? = null,
+    current: () -> Boolean = { false },
+) {
+    Box(
+        modifier = modifier.fillMaxWidth().heightIn(min = 48.dp),
+        contentAlignment = Alignment.CenterStart,
     ) {
-        Icon(Icons.Outlined.Group, contentDescription = null, modifier = Modifier.alpha(if (loading) 0f else 1f))
-        Box(Modifier.weight(1f)) {
-            if (loading) SkeletonText(label, MaterialTheme.typography.bodyLarge)
-            else Text(label, style = MaterialTheme.typography.bodyLarge)
+        if (loading) {
+            SkeletonText(label, MaterialTheme.typography.bodyLarge, Modifier.padding(horizontal = 52.dp, vertical = 12.dp))
+        } else {
+            TeamPeopleTextTarget(
+                label = label,
+                style = MaterialTheme.typography.bodyLarge,
+                font = R.font.pp_neue_montreal_regular,
+                modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
+                open = open,
+                focusRequest = focusRequest,
+                current = current,
+            )
+            Icon(Icons.Outlined.Group, contentDescription = null, modifier = Modifier.padding(start = 16.dp))
+            Icon(
+                Icons.AutoMirrored.Filled.KeyboardArrowRight,
+                contentDescription = null,
+                modifier = Modifier.align(Alignment.CenterEnd).padding(end = 16.dp),
+            )
         }
-        Icon(
-            Icons.AutoMirrored.Filled.KeyboardArrowRight,
-            contentDescription = null,
-            modifier = Modifier.alpha(if (loading) 0f else 1f),
-        )
     }
 }
 
@@ -345,6 +349,11 @@ private fun TeamPeopleButton(@StringRes label: Int, click: () -> Unit, enabled: 
 }
 
 @Composable
+private fun TeamPeopleRoleRefusal() {
+    TeamPeopleStatusText(R.string.team_people_role_refused, Modifier.padding(16.dp))
+}
+
+@Composable
 private fun TeamPeopleStatusText(@StringRes label: Int, modifier: Modifier = Modifier) {
     Text(
         stringResource(label),
@@ -362,49 +371,127 @@ private fun Modifier.teamPeopleProgress(label: String): Modifier = clearAndSetSe
     liveRegion = LiveRegionMode.Polite
 }
 
+/** The visible label itself owns the platform accessibility focus and, for People, its click. */
 @Composable
-private fun Modifier.teamPeopleAccessibilityFocus(request: Long, current: () -> Boolean): Modifier =
-    this then TeamPeopleFocusElement(LocalView.current, request, current)
-
-private data class TeamPeopleFocusElement(
-    val view: View,
-    val request: Long,
-    val current: () -> Boolean,
-) : ModifierNodeElement<TeamPeopleFocusNode>() {
-    override fun create() = TeamPeopleFocusNode(view, request, current)
-
-    override fun update(node: TeamPeopleFocusNode) {
-        node.view = view
-        node.request = request
-        node.current = current
-        node.schedule()
-    }
+private fun TeamPeopleTextTarget(
+    label: String,
+    style: TextStyle,
+    @FontRes font: Int,
+    modifier: Modifier = Modifier,
+    heading: Boolean = false,
+    open: (() -> Unit)? = null,
+    focusRequest: Long? = null,
+    current: () -> Boolean,
+) {
+    val context = LocalContext.current
+    val typeface = remember(context, font) { context.resources.getFont(font) }
+    val density = LocalDensity.current
+    val horizontal = with(density) { if (heading) 0 else 52.dp.roundToPx() }
+    val vertical = with(density) { if (heading) 0 else 12.dp.roundToPx() }
+    val lineHeight = with(density) { style.lineHeight.roundToPx() }
+    val rtl = LocalLayoutDirection.current == LayoutDirection.Rtl
+    AndroidView(
+        modifier = modifier,
+        factory = ::TeamPeopleTextView,
+        update = { view ->
+            if (view.text.toString() != label) view.text = label
+            view.typeface = typeface
+            view.setTextSize(TypedValue.COMPLEX_UNIT_SP, style.fontSize.value)
+            view.setTextColor(style.color.toArgb())
+            TextViewCompat.setLineHeight(view, lineHeight)
+            view.layoutDirection = if (rtl) View.LAYOUT_DIRECTION_RTL else View.LAYOUT_DIRECTION_LTR
+            view.gravity = if (heading) Gravity.CENTER else Gravity.START or Gravity.CENTER_VERTICAL
+            view.setPaddingRelative(horizontal, vertical, horizontal, vertical)
+            view.importantForAccessibility = if (heading || open != null) {
+                View.IMPORTANT_FOR_ACCESSIBILITY_YES
+            } else {
+                View.IMPORTANT_FOR_ACCESSIBILITY_NO
+            }
+            ViewCompat.setAccessibilityHeading(view, heading)
+            view.setOnClickListener(open?.let { click -> View.OnClickListener { click() } })
+            view.isClickable = open != null
+            view.isFocusable = open != null
+            view.pointerIcon = open?.let { PointerIcon.getSystemIcon(context, PointerIcon.TYPE_HAND) }
+            view.updateFocus(focusRequest, current)
+        },
+    )
 }
 
-/** Compose input focus and Android accessibility focus are separate. */
-private class TeamPeopleFocusNode(
-    var view: View,
-    var request: Long,
-    var current: () -> Boolean,
-) : Modifier.Node(), LayoutAwareModifierNode {
-    private var sent: Long? = null
-    private var posted = false
+private class TeamPeopleTextView(context: Context) : TextView(context) {
+    private var request: Long? = null
+    private var current: () -> Boolean = { false }
+    private var keyboardDelivered = false
+    private var accessibilityDelivered = false
+    private var attempts = 0
+    private var scheduled = false
+    private val delivery = Runnable {
+        scheduled = false
+        deliver()
+    }
 
-    override fun onPlaced(coordinates: LayoutCoordinates) = schedule()
+    init {
+        includeFontPadding = false
+        isSaveEnabled = false
+        defaultFocusHighlightEnabled = true
+    }
 
-    fun schedule() {
-        if (!isAttached || posted || sent == request) return
-        if (view.context.getSystemService(AccessibilityManager::class.java)?.isTouchExplorationEnabled != true) return
-        posted = true
-        view.post {
-            posted = false
-            if (!isAttached || sent == request || !current()) return@post
-            sent = request
-            view.accessibilityNodeProvider?.performAction(
-                requireSemanticsInfo().semanticsId,
-                AccessibilityNodeInfo.ACTION_ACCESSIBILITY_FOCUS,
-                null,
-            )
+    override fun getAccessibilityClassName(): CharSequence =
+        if (isClickable) AndroidButton::class.java.name else super.getAccessibilityClassName()
+
+    override fun onLayout(changed: Boolean, left: Int, top: Int, right: Int, bottom: Int) {
+        super.onLayout(changed, left, top, right, bottom)
+        schedule()
+    }
+
+    override fun onDetachedFromWindow() {
+        cancelDelivery()
+        attempts = 0
+        super.onDetachedFromWindow()
+    }
+
+    fun updateFocus(request: Long?, current: () -> Boolean) {
+        if (this.request != request) {
+            cancelDelivery()
+            attempts = 0
+            keyboardDelivered = false
+            accessibilityDelivered = false
         }
+        this.request = request
+        this.current = current
+        schedule()
+    }
+
+    private fun canDeliver(): Boolean = request != null && isAttachedToWindow && isShown && width > 0 && height > 0 && current()
+
+    private fun needsKeyboardFocus(): Boolean = isClickable && !isInTouchMode && !keyboardDelivered
+
+    private fun needsAccessibilityFocus(): Boolean = !accessibilityDelivered &&
+        context.getSystemService(AccessibilityManager::class.java)?.isTouchExplorationEnabled == true
+
+    private fun schedule() {
+        if (scheduled || attempts >= MAX_FOCUS_ATTEMPTS || !canDeliver()) return
+        if (!needsKeyboardFocus() && !needsAccessibilityFocus()) return
+        scheduled = true
+        postOnAnimation(delivery)
+    }
+
+    private fun deliver() {
+        if (!canDeliver()) return
+        if (needsKeyboardFocus()) keyboardDelivered = hasFocus() || requestFocus()
+        if (needsAccessibilityFocus()) {
+            accessibilityDelivered = isAccessibilityFocused ||
+                performAccessibilityAction(AccessibilityNodeInfo.ACTION_ACCESSIBILITY_FOCUS, null)
+        }
+        attempts++
+        schedule()
+    }
+
+    private fun cancelDelivery() {
+        removeCallbacks(delivery)
+        scheduled = false
+    }
+
+    private companion object {
+        const val MAX_FOCUS_ATTEMPTS = 16
     }
 }
