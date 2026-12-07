@@ -67,6 +67,8 @@ fun URSearchInput(
     onClear: () -> Unit,
     // focuses the field from outside, for a search opened from the keyboard
     focusRequester: FocusRequester? = null,
+    fieldModifier: Modifier = Modifier,
+    showClearButton: Boolean = true,
 ) {
 
     var isFocused by remember { mutableStateOf(false) }
@@ -113,6 +115,7 @@ fun URSearchInput(
                 cursorBrush = SolidColor(Blue500),
                 modifier = Modifier
                     .weight(1f)
+                    .then(fieldModifier)
                     .then(if (focusRequester != null) Modifier.focusRequester(focusRequester) else Modifier)
                     .onFocusChanged {
                         isFocused = it.isFocused
@@ -156,7 +159,7 @@ fun URSearchInput(
                 maxLines = 1
             )
 
-            if (value.text.isNotEmpty()) {
+            if (showClearButton && value.text.isNotEmpty()) {
                 Icon(
                     imageVector = Icons.Default.Clear,
                     contentDescription = stringResource(id = R.string.clear),
