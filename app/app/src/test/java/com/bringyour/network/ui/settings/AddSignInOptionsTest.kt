@@ -46,9 +46,8 @@ import org.junit.Test
  * wallet and email only, and the github build (no Play services) neither
  * Apple nor Google, on its login or in the sheet; it now signs in with both
  * through the browser, and every build with Microsoft and X through the sdk's
- * browser flow. A provider shows only when the api completes it: on
- * 2026-12-06 the sheet offered Microsoft while the api had no Microsoft
- * client. Adding must never sign in: an Apple or Google return started by the
+ * browser flow. A provider shows when the sdk's stack holds it, and the sheet
+ * opens without an api call (2026-12-07). Adding must never sign in: an Apple or Google return started by the
  * sheet is not taken by the login, and a Bittensor proof signed to add is
  * never a sign-in proof. Stores, clocks and tokens are injected.
  */
@@ -94,22 +93,22 @@ class AddSignInOptionsTest {
         assertEquals(listOf(AddAuthMethod.WALLET, AddAuthMethod.EMAIL), addAuthMethods(listOf()))
     }
 
-    // the api's list gates the sheet as it gates the sign-in screen: the
-    // default list (before the api answers, when it cannot be read, and from
-    // an api that predates the list) has no Microsoft and no X
+    // the sdk's stack gates the sheet as it gates the sign-in screen: a stack
+    // without them (the sdk's default list before the release that shows
+    // them) has no Microsoft and no X
     @Test
-    fun theSheetHidesMicrosoftAndXWhenTheApiDoesNotListThem() {
+    fun theSheetHidesMicrosoftAndXWhenTheStackLeavesThemOut() {
         val defaultStack = ssoSignInMethods(listOf(Sdk.SignInMethodGoogle, Sdk.SignInMethodApple))
         assertEquals(
             listOf(AddAuthMethod.GOOGLE, AddAuthMethod.APPLE, AddAuthMethod.WALLET, AddAuthMethod.EMAIL),
             addAuthMethods(defaultStack),
         )
-        // an api with an X client and no Microsoft one
+        // a stack with X and without Microsoft
         assertEquals(
             listOf(AddAuthMethod.GOOGLE, AddAuthMethod.APPLE, AddAuthMethod.X, AddAuthMethod.WALLET, AddAuthMethod.EMAIL),
             addAuthMethods(ssoSignInMethods(listOf(Sdk.SignInMethodGoogle, Sdk.SignInMethodApple, Sdk.SignInMethodX))),
         )
-        // an api with Microsoft and without X
+        // a stack with Microsoft and without X
         assertEquals(
             listOf(AddAuthMethod.GOOGLE, AddAuthMethod.APPLE, AddAuthMethod.MICROSOFT, AddAuthMethod.WALLET, AddAuthMethod.EMAIL),
             addAuthMethods(ssoSignInMethods(listOf(Sdk.SignInMethodGoogle, Sdk.SignInMethodApple, Sdk.SignInMethodMicrosoft))),
@@ -118,8 +117,8 @@ class AddSignInOptionsTest {
 
     // runs per flavor (testGithubDebugUnitTest is the build without Play
     // services): every build runs the four providers (SignInStack's build
-    // list), so only the api's list hides one, on the sign-in screen and in the
-    // sheet alike
+    // list), so only the sdk's default list hides one, on the sign-in screen
+    // and in the sheet alike
     @Test
     fun thisBuildRunsEverySingleSignOnProviderInTheStacksOrder() {
         assertEquals(

@@ -90,7 +90,7 @@ private const val ADD_AUTH_METHODS_PER_ROW = 3
  * Adds a sign-in method to the current network (Settings, and a legacy guest's
  * in-place conversion through GuestConversionSheet). The options are the same
  * as every app's ([addAuthMethods]): the sign-in screen's single sign-on stack
- * (Google, Apple, Microsoft and X, each only when the api completes it), a
+ * (Google, Apple, Microsoft and X, as the sdk's stack holds them), a
  * Solana or Bittensor wallet, and an email or phone. A single sign-on option
  * is the stack's button of one look (SsoSignInButton). Single sign-on and
  * wallet sign-ins are added once AddAuth succeeds. An email or phone is added
@@ -194,13 +194,13 @@ fun AddAuthMethodSheet(
     @Suppress("UNUSED_VARIABLE") val observedFlowVersion = flowVersion
     val verifying = flow.step == AddSignInStep.ENTER_CODE || flow.step == AddSignInStep.VERIFYING
 
-    // the sign-in screen's single sign-on stack: the providers the api
-    // completes, in the stack's order
+    // the sign-in screen's single sign-on stack, in the stack's order, without
+    // an api call
     val ssoStack = rememberSsoSignInStack(showSsoOptions)
     val methods = remember(ssoStack) { addAuthMethods(ssoStack) }
     var chosenMethod by remember { mutableStateOf<AddAuthMethod?>(null) }
-    // the first method until one is chosen, and again when the api's answer
-    // leaves out the one chosen
+    // the first method until one is chosen, and again when the stack leaves
+    // out the one chosen
     val selectedMethod = chosenMethod?.takeIf { it in methods } ?: methods.first()
     // a single sign-on option's button spins while an add runs
     val ssoInFlight = isAddingAuth || flow.busy

@@ -46,7 +46,7 @@ import com.bringyour.network.ui.theme.WhiteFill
 
 // The login stack rule, shared by every flavor (and every app): the single
 // sign-on stack first (Google, Apple, Microsoft, X: SsoSignInStack.kt), each
-// provider the api completes a button of one look (SsoSignInButton), then up
+// provider of the sdk's stack a button of one look (SsoSignInButton), then up
 // to three other full-width buttons, then the remaining sign-in methods as
 // square icon tiles, four per row with each row's tiles stretched to fill it
 // (a last row of two is two half-width tiles), the rows as wide as the buttons

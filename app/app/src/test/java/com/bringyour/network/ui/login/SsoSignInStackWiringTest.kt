@@ -10,7 +10,8 @@ import org.junit.Test
 /**
  * The single sign-on stack on every flavor's sign-in screen and in Add a
  * sign-in method (owner, 2026-12-06): Google, Apple, Microsoft and X, in that
- * order, gated by the api's list (rememberSsoSignInStack), on one button look
+ * order, as the sdk's stack holds them without an api call
+ * (rememberSsoSignInStack), on one button look
  * (SsoSignInButton). Microsoft was a tile apart from Google and Apple, and
  * shown while the api could not complete it. X returns through ur://oauth/x
  * wherever ur://oauth/microsoft returns. Read from the sources: the screens and

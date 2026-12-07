@@ -658,8 +658,8 @@ fun LoginInitialActions(
         ) {
 
             // the login stack rule (LoginStack.kt): this flavor's wallet leads,
-            // then the single sign-on stack (the providers the api completes, in
-            // its order), then up to three full-width buttons, then icon tiles
+            // then the single sign-on stack (the sdk's providers, in its
+            // order), then up to three full-width buttons, then icon tiles
             // four per row with each row filled; this flavor's lists
             val ssoStack = rememberSsoSignInStack()
             LoginStack(
