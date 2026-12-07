@@ -346,6 +346,7 @@ internal fun ConnectActions(
                         navController = navController,
                         fixedIp = fixedIpSize,
                         isPro = currentPlan == Plan.Supporter,
+                        selectedLocation = selectedLocation,
                     )
                 },
             )

@@ -36,6 +36,8 @@ import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -45,6 +47,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.pointer.PointerIcon
 import androidx.compose.ui.input.pointer.pointerHoverIcon
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
@@ -101,6 +104,8 @@ fun AdvancedSettingsRow(
     // Fixed IP is on: the editor offers its backup
     fixedIp: Boolean,
     isPro: Boolean,
+    // where the connection draws its providers: the carrier list's
+    selectedLocation: ConnectLocation?,
     viewModel: AdvancedSettingsViewModel = hiltViewModel(),
 ) {
     var editorOpen by rememberSaveable { mutableStateOf(false) }
@@ -149,6 +154,7 @@ fun AdvancedSettingsRow(
             navController = navController,
             fixedIp = fixedIp,
             isPro = isPro,
+            selectedLocation = selectedLocation,
             onDismiss = { editorOpen = false },
         )
     }
@@ -204,6 +210,7 @@ fun AdvancedSettingsSheet(
     navController: NavController,
     fixedIp: Boolean,
     isPro: Boolean,
+    selectedLocation: ConnectLocation?,
     onDismiss: () -> Unit,
 ) {
     val sheetState = rememberFoldSafeSheetState()
@@ -219,6 +226,12 @@ fun AdvancedSettingsSheet(
     var carrierPickerOpen by rememberSaveable { mutableStateOf(false) }
     var backupPickerOpen by rememberSaveable { mutableStateOf(false) }
     val state = viewModel.state
+
+    // the speed check's view controller, while the editor is open
+    DisposableEffect(viewModel) {
+        viewModel.openSpeedCheck()
+        onDispose { viewModel.closeSpeedCheck() }
+    }
 
     FoldSafeModalBottomSheet(
         onDismissRequest = onDismiss,
@@ -262,14 +275,21 @@ fun AdvancedSettingsSheet(
                         navController.navigateToUpgrade(Sdk.PaywallEntryPointFeatureGate, feature)
                     },
                 )
-                AdvancedSpeedCheckSection(viewModel)
+                AdvancedSpeedCheckSection(
+                    speedCheck = viewModel.speedCheck,
+                    test = viewModel::testConnectedProviders,
+                    removeSlow = viewModel::removeSlowProviders,
+                )
                 AdvancedSection(title = stringResource(id = R.string.advanced_mobile_carrier)) {
                     AdvancedLinkRow(
                         label = stringResource(id = R.string.advanced_carrier),
                         value = state.carrierName.ifEmpty { stringResource(id = R.string.advanced_carrier_any) },
                         onClick = { carrierPickerOpen = true },
                     )
-                    AdvancedNote(stringResource(id = R.string.advanced_carrier_note))
+                    // the server does not filter by carrier yet
+                    if (viewModel.exitFilterStatus == Sdk.ExitFilterStatusCarrierUnsupported) {
+                        AdvancedStatus(stringResource(id = R.string.advanced_carrier_note))
+                    }
                 }
                 AdvancedSection(title = stringResource(id = R.string.advanced_excluded_locations)) {
                     val excluded = state.chips.firstOrNull { it.kind == Sdk.AdvancedSummaryKindExcludedLocations }?.count ?: 0
@@ -325,6 +345,9 @@ fun AdvancedSettingsSheet(
     }
 
     if (carrierPickerOpen && state != null) {
+        LaunchedEffect(selectedLocation) {
+            viewModel.loadCarriers(selectedLocation)
+        }
         AdvancedCarrierPicker(
             carrierId = state.carrierId,
             carriers = viewModel.carriers,
@@ -413,31 +436,43 @@ private fun AdvancedExitTypeSection(
             },
         )
         // why the exit type cannot be met (Device.GetExitFilterStatus)
-        val status = when (exitFilterStatus) {
-            "upgrade_required" -> stringResource(id = R.string.advanced_residential_requires_pro)
-            "no_residential_supply" -> stringResource(id = R.string.advanced_no_residential_supply)
-            else -> null
-        }
-        if (status != null) {
-            Text(status, style = MaterialTheme.typography.bodySmall, color = Amber)
+        when (exitFilterStatus) {
+            Sdk.ExitFilterStatusUpgradeRequired -> {
+                AdvancedStatus(stringResource(id = R.string.advanced_residential_requires_pro))
+                TextButton(onClick = { upgrade("") }) {
+                    Text(
+                        stringResource(id = R.string.get_pro),
+                        style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.SemiBold),
+                        color = Pink
+                    )
+                }
+            }
+            Sdk.ExitFilterStatusNoResidentialSupply ->
+                AdvancedStatus(stringResource(id = R.string.advanced_no_residential_supply))
         }
     }
 }
 
 @Composable
-private fun AdvancedSpeedCheckSection(viewModel: AdvancedSettingsViewModel) {
+private fun AdvancedSpeedCheckSection(
+    // null until the speed check's view controller answers
+    speedCheck: ProviderSpeedCheckState?,
+    test: () -> Unit,
+    removeSlow: () -> Unit,
+) {
+    val running = speedCheck?.running == true
     AdvancedSection(title = stringResource(id = R.string.advanced_speed_check)) {
         AdvancedNote(stringResource(id = R.string.advanced_speed_check_note))
         URButton(
-            onClick = { viewModel.testConnectedProviders() },
+            onClick = test,
             style = ButtonStyle.OUTLINE,
-            enabled = viewModel.canTestProviders && !viewModel.testingProviders,
+            enabled = speedCheck != null && !running,
             borderColor = BlueMedium,
             modifier = Modifier.fillMaxWidth(),
         ) { _ ->
             Text(
                 stringResource(
-                    id = if (viewModel.testingProviders) R.string.advanced_testing_providers else R.string.advanced_test_providers
+                    id = if (running) R.string.advanced_testing_providers else R.string.advanced_test_providers
                 ),
                 style = MaterialTheme.typography.bodyMedium,
                 color = TextPrimary
@@ -448,25 +483,34 @@ private fun AdvancedSpeedCheckSection(viewModel: AdvancedSettingsViewModel) {
             AdvancedTableHeading(stringResource(id = R.string.advanced_latency), Modifier.weight(1f))
             AdvancedTableHeading(stringResource(id = R.string.advanced_speed), Modifier.weight(1f))
         }
-        if (viewModel.speedResults.isEmpty()) {
+        val rows = speedCheck?.rows.orEmpty()
+        if (speedCheck?.tested != true || rows.isEmpty()) {
             AdvancedNote(stringResource(id = R.string.advanced_speed_check_empty))
         } else {
-            viewModel.speedResults.forEach { result ->
+            rows.forEach { row ->
+                // a slow provider reads in the warning color
+                val color = if (row.slow) Amber else TextPrimary
                 Row(modifier = Modifier.fillMaxWidth()) {
-                    AdvancedTableCell(result.providerName, Modifier.weight(1.4f))
-                    AdvancedTableCell(stringResource(id = R.string.dns_lookup_latency, result.latencyMillis), Modifier.weight(1f))
-                    AdvancedTableCell(stringResource(id = R.string.provide_share_speed_mbps, result.speedMbps), Modifier.weight(1f))
+                    AdvancedTableCell(row.place, color, Modifier.weight(1.4f))
+                    AdvancedTableCell(
+                        row.latencyMillis?.let { stringResource(id = R.string.dns_lookup_latency, it) } ?: "–",
+                        color,
+                        Modifier.weight(1f)
+                    )
+                    AdvancedTableCell(
+                        row.speedMbps?.let { stringResource(id = R.string.provide_share_speed_mbps, it) } ?: "–",
+                        color,
+                        Modifier.weight(1f)
+                    )
                 }
             }
         }
-        TextButton(
-            onClick = { viewModel.removeSlowProviders() },
-            enabled = viewModel.canTestProviders && viewModel.speedResults.isNotEmpty(),
-        ) {
+        val canRemove = speedCheck?.hasSlowProviders == true && !running
+        TextButton(onClick = removeSlow, enabled = canRemove) {
             Text(
                 stringResource(id = R.string.advanced_remove_slow_providers),
                 style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.SemiBold),
-                color = if (viewModel.canTestProviders && viewModel.speedResults.isNotEmpty()) Pink else TextMuted
+                color = if (canRemove) Pink else TextMuted
             )
         }
     }
@@ -478,11 +522,11 @@ private fun AdvancedTableHeading(text: String, modifier: Modifier) {
 }
 
 @Composable
-private fun AdvancedTableCell(text: String, modifier: Modifier) {
+private fun AdvancedTableCell(text: String, color: Color, modifier: Modifier) {
     Text(
         text,
         style = MaterialTheme.typography.bodySmall,
-        color = TextPrimary,
+        color = color,
         maxLines = 1,
         overflow = TextOverflow.Ellipsis,
         modifier = modifier
@@ -535,6 +579,12 @@ private fun AdvancedProBadge() {
 @Composable
 private fun AdvancedNote(text: String) {
     Text(text, style = MaterialTheme.typography.bodySmall, color = TextMuted)
+}
+
+/** Why a setting cannot be met right now (the exit filter status). */
+@Composable
+private fun AdvancedStatus(text: String) {
+    Text(text, style = MaterialTheme.typography.bodySmall, color = Amber)
 }
 
 /** A count with Fewer and More, each off at its bound (the sdk's). */
@@ -649,7 +699,7 @@ private fun AdvancedCarrierPicker(
     choose: (CarrierChoice) -> Unit,
     onDismiss: () -> Unit,
 ) {
-    val any = CarrierChoice(carrierId = "", carrierName = "")
+    val any = CarrierChoice(carrierId = "", carrierName = "", providerCount = 0)
     FoldSafeAlertDialog(
         onDismissRequest = onDismiss,
         title = { Text(stringResource(id = R.string.advanced_carrier)) },
@@ -670,7 +720,20 @@ private fun AdvancedCarrierPicker(
                             selected = carrier.carrierId == carrierId,
                             onClick = { choose(carrier) }
                         )
-                        Text(carrier.carrierName.ifEmpty { stringResource(id = R.string.advanced_carrier_any) })
+                        Column {
+                            Text(carrier.carrierName.ifEmpty { stringResource(id = R.string.advanced_carrier_any) })
+                            if (carrier.carrierId.isNotEmpty()) {
+                                Text(
+                                    pluralStringResource(
+                                        id = R.plurals.widget_provider_count,
+                                        count = carrier.providerCount,
+                                        carrier.providerCount
+                                    ),
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = TextMuted
+                                )
+                            }
+                        }
                     }
                 }
             }
