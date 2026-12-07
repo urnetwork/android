@@ -57,11 +57,18 @@ internal interface ConnectController {
      * otherwise.
      */
     val postQuantumUnavailableLocationName: String?
+    /**
+     * Whether the sdk's kill switch notice shows
+     * (ConnectViewController.getKillSwitchNoticeVisible): the kill switch on
+     * while the connection is disconnected.
+     */
+    val killSwitchNoticeVisible: Boolean
 
     fun addGridListener(listener: () -> Unit): Sub
     fun addConnectionStatusListener(listener: () -> Unit): Sub
     fun addSelectedLocationListener(listener: () -> Unit): Sub
     fun addPostQuantumUnavailableListener(listener: () -> Unit): Sub
+    fun addKillSwitchNoticeListener(listener: () -> Unit): Sub
 
     fun start()
     fun stop()
@@ -133,6 +140,7 @@ internal class SdkConnectController(val controller: ConnectViewController) : Con
     override val selectedLocation: ConnectLocation? get() = controller.selectedLocation
     override val postQuantumUnavailableLocationName: String?
         get() = controller.postQuantumUnavailable?.let { it.location?.name ?: "" }
+    override val killSwitchNoticeVisible: Boolean get() = controller.killSwitchNoticeVisible
 
     override fun addGridListener(listener: () -> Unit): Sub =
         controller.addGridListener { listener() }
@@ -145,6 +153,9 @@ internal class SdkConnectController(val controller: ConnectViewController) : Con
 
     override fun addPostQuantumUnavailableListener(listener: () -> Unit): Sub =
         controller.addPostQuantumUnavailableListener { listener() }
+
+    override fun addKillSwitchNoticeListener(listener: () -> Unit): Sub =
+        controller.addKillSwitchNoticeListener { listener() }
 
     override fun start() = controller.start()
     override fun stop() = controller.stop()

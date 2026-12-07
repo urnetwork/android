@@ -180,6 +180,7 @@ fun ConnectScreen(
     val displayConnectStatus by connectViewModel.displayConnectStatus.collectAsState()
     val contractStatus by connectViewModel.contractStatus.collectAsState()
     val transportDelay by connectViewModel.transportDelay.collectAsState()
+    val killSwitchNoticeVisible by connectViewModel.killSwitchNoticeVisible.collectAsState()
 
     val networkUser by accountViewModel.networkUser.collectAsState()
 
@@ -815,15 +816,30 @@ fun ConnectScreen(
         } else {
             Dp.Unspecified
         }
-        SlowInternetPill(
-            transportDelay = transportDelay,
-            available = displayConnectStatus != ConnectStatus.DISCONNECTED,
-            hidden = referralToastVisible,
-            setPillVisible = connectViewModel.setSlowInternetPillVisible,
+        // the top end's notices, one under the other: the slow internet pill,
+        // then the kill switch notice (owner, 2026-12-07), which takes the
+        // pill's spot when the pill is not up
+        Column(
             modifier = Modifier
                 .align(Alignment.TopEnd)
                 .widthIn(max = connectPaneWidth),
-        )
+            horizontalAlignment = Alignment.End,
+        ) {
+            SlowInternetPill(
+                transportDelay = transportDelay,
+                available = displayConnectStatus != ConnectStatus.DISCONNECTED,
+                hidden = referralToastVisible,
+                setPillVisible = connectViewModel.setSlowInternetPillVisible,
+                stackGap = NoticeStackGap,
+            )
+            // the sdk's notice, while the connect controls show disconnected
+            // too: a tap's connecting shows before the sdk's status moves
+            KillSwitchNotice(
+                visible = killSwitchNoticeVisible && displayConnectStatus == ConnectStatus.DISCONNECTED,
+                hidden = referralToastVisible,
+                modifier = Modifier.padding(end = 16.dp),
+            )
+        }
     }
 
     // the location picker over its pane, in the pane arrangements: anchored
@@ -1369,8 +1385,15 @@ private val SheetFlingVelocityThreshold = 125.dp
  */
 private val SheetPullThreshold = 56.dp
 
-/** Room at the top of a connect pane for the slow internet pill above the graphic. */
+/**
+ * Room at the top of a connect pane for the slow internet pill above the
+ * graphic, or the kill switch notice, which takes the pill's spot when it
+ * shows alone.
+ */
 private val SlowInternetPillRoom = 48.dp
+
+/** The gap between the slow internet pill and the kill switch notice stacked under it. */
+private val NoticeStackGap = 8.dp
 
 /** The connect buttons at the foot of a connect pane keep to a readable width. */
 private val PaneActionsMaxWidth = 400.dp

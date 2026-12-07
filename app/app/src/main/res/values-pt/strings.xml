@@ -883,6 +883,7 @@
     <string name="kill_switch_exception">Exceção do Kill switch</string>
     <string name="kill_switch_exception_smtp_detail">Enquanto a VPN está ligada, o IPv6 é encaminhado pela URnetwork tal como o IPv4. O SMTP de saída na porta TCP 25 contorna a VPN, mesmo com o Kill switch ativado, o que pode expor o seu IP público local a esses servidores de correio. O SMTP nas portas 465 e 587 fica na VPN e tem de estabelecer TLS.</string>
     <string name="kill_switch_exception_unrecognized_encrypted">Com o Kill switch desativado, o tráfego que as regras de segurança da URnetwork mantêm fora da rede, como protocolos encriptados não reconhecidos, contorna a VPN e usa o seu IP público local. Com o Kill switch ativado, esse tráfego é bloqueado.</string>
+    <string name="kill_switch_notice">Kill switch ativado</string>
     <string name="launch">Iniciar</string>
     <string name="leaderboard">Quadro de líderes</string>
     <string name="leaderboard_description">O quadro de líderes é a soma dos últimos 4 pagamentos. É atualizado a cada ciclo de pagamento.</string>

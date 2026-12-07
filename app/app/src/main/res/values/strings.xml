@@ -890,6 +890,7 @@
     <string name="kill_switch_exception">Kill switch exception</string>
     <string name="kill_switch_exception_smtp_detail">While the VPN is connected, IPv6 is routed through URnetwork like IPv4. Outbound SMTP on TCP port 25 bypasses the VPN, even when the kill switch is on, which may expose your local public IP to those mail servers. SMTP on ports 465 and 587 stays in the VPN and must establish TLS.</string>
     <string name="kill_switch_exception_unrecognized_encrypted">When the kill switch is off, traffic that URnetwork safety rules keep off the network, such as unrecognized encrypted protocols, bypasses the VPN and uses your local public IP. With the kill switch on, that traffic is blocked.</string>
+    <string name="kill_switch_notice">Kill switch is on</string>
     <string name="launch">Launch</string>
     <string name="leaderboard">Leaderboard</string>
     <string name="leaderboard_description">The leaderboard is the sum of the last 4 payments. It is updated each payment cycle.</string>

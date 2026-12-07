@@ -883,6 +883,7 @@
     <string name="kill_switch_exception">킬 스위치 예외</string>
     <string name="kill_switch_exception_smtp_detail">VPN이 연결되어 있는 동안 IPv6도 IPv4처럼 URnetwork를 통해 라우팅됩니다. TCP 포트 25의 발신 SMTP는 킬 스위치가 켜져 있어도 VPN을 우회하므로, 해당 메일 서버에 로컬 공인 IP가 노출될 수 있습니다. 포트 465와 587의 SMTP는 VPN 안에 머물며 TLS를 설정해야 합니다.</string>
     <string name="kill_switch_exception_unrecognized_encrypted">킬 스위치가 꺼져 있으면, 인식할 수 없는 암호화 프로토콜처럼 URnetwork 안전 규칙이 네트워크에서 차단하는 트래픽은 VPN을 우회해 로컬 공인 IP를 사용합니다. 킬 스위치가 켜져 있으면 그 트래픽은 차단됩니다.</string>
+    <string name="kill_switch_notice">킬 스위치 켜짐</string>
     <string name="launch">실행</string>
     <string name="leaderboard">리더보드</string>
     <string name="leaderboard_description">리더보드는 최근 4번의 결제 합계입니다. 각 결제 주기마다 업데이트됩니다.</string>

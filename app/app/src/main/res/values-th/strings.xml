@@ -883,6 +883,7 @@
     <string name="kill_switch_exception">ข้อยกเว้นของสวิตช์หยุดการเชื่อมต่อ</string>
     <string name="kill_switch_exception_smtp_detail">ขณะที่ VPN เชื่อมต่ออยู่ IPv6 จะถูกส่งผ่าน URnetwork เช่นเดียวกับ IPv4 ส่วน SMTP ขาออกบนพอร์ต TCP 25 จะข้าม VPN แม้เปิดสวิตช์หยุดการเชื่อมต่ออยู่ ซึ่งอาจเปิดเผย IP สาธารณะในพื้นที่ของคุณต่อเซิร์ฟเวอร์อีเมลเหล่านั้น SMTP บนพอร์ต 465 และ 587 จะอยู่ใน VPN และต้องสร้าง TLS</string>
     <string name="kill_switch_exception_unrecognized_encrypted">เมื่อปิดสวิตช์หยุดการเชื่อมต่อ ทราฟฟิกที่กฎความปลอดภัยของ URnetwork กันไว้นอกเครือข่าย เช่น โปรโตคอลเข้ารหัสที่ไม่รู้จัก จะข้าม VPN และใช้ IP สาธารณะในพื้นที่ของคุณ เมื่อเปิดสวิตช์หยุดการเชื่อมต่อ ทราฟฟิกนั้นจะถูกบล็อก</string>
+    <string name="kill_switch_notice">สวิตช์หยุดการเชื่อมต่อเปิดอยู่</string>
     <string name="launch">เปิดใช้งาน</string>
     <string name="leaderboard">กระดานจัดอันดับ</string>
     <string name="leaderboard_description">กระดานจัดอันดับจะรวมยอดจาก 4 ยอดนำจ่ายล่าสุด และจะอัพเดตแต่ละรอบการนำจ่าย</string>

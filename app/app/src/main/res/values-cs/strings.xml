@@ -883,6 +883,7 @@
     <string name="kill_switch_exception">Výjimka z kill switche</string>
     <string name="kill_switch_exception_smtp_detail">Když je VPN připojená, IPv6 se směruje přes URnetwork stejně jako IPv4. Odchozí SMTP na portu TCP 25 obchází VPN, i když je kill switch zapnutý, což může odhalit vaši místní veřejnou IP těmto poštovním serverům. SMTP na portech 465 a 587 zůstává ve VPN a musí navázat TLS.</string>
     <string name="kill_switch_exception_unrecognized_encrypted">Když je kill switch vypnutý, provoz, který bezpečnostní pravidla URnetwork drží mimo síť, například nerozpoznané šifrované protokoly, obchází VPN a používá vaši místní veřejnou IP. Se zapnutým kill switchem je tento provoz blokován.</string>
+    <string name="kill_switch_notice">Kill switch je zapnutý</string>
     <string name="launch">Spustit</string>
     <string name="leaderboard">Žebříček</string>
     <string name="leaderboard_description">Žebříček je součtem posledních 4 plateb. Je aktualizován každý platební cyklus.</string>

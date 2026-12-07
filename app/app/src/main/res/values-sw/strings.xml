@@ -883,6 +883,7 @@
     <string name="kill_switch_exception">Kighairi cha Kill switch</string>
     <string name="kill_switch_exception_smtp_detail">VPN ikiwa imeunganishwa, IPv6 hupitishwa kupitia URnetwork kama IPv4. SMTP inayotoka kwenye mlango wa TCP 25 hupita nje ya VPN, hata Kill switch ikiwa imewashwa, jambo ambalo linaweza kufichua IP yako ya umma ya ndani kwa seva hizo za barua. SMTP kwenye milango 465 na 587 hubaki ndani ya VPN na lazima ianzishe TLS.</string>
     <string name="kill_switch_exception_unrecognized_encrypted">Kill switch ikiwa imezimwa, trafiki ambayo sheria za usalama za URnetwork huizuia nje ya mtandao, kama itifaki zilizosimbwa ambazo hazitambuliki, hupita nje ya VPN na hutumia IP yako ya umma ya ndani. Kill switch ikiwa imewashwa, trafiki hiyo huzuiwa.</string>
+    <string name="kill_switch_notice">Kill switch imewashwa</string>
     <string name="launch">Zindua</string>
     <string name="leaderboard">Ubao wa wanaoongoza</string>
     <string name="leaderboard_description">Ubao wa wanaoongoza ni jumla ya malipo 4 yaliyopita. Husasishwa kila mzunguko wa malipo.</string>

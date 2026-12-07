@@ -883,6 +883,7 @@
     <string name="kill_switch_exception">Εξαίρεση από το Kill switch</string>
     <string name="kill_switch_exception_smtp_detail">Όσο το VPN είναι συνδεδεμένο, το IPv6 δρομολογείται μέσω του URnetwork όπως και το IPv4. Το εξερχόμενο SMTP στη θύρα TCP 25 παρακάμπτει το VPN, ακόμη και όταν το Kill switch είναι ενεργό, κάτι που μπορεί να εκθέσει την τοπική δημόσια IP σας σε αυτούς τους διακομιστές αλληλογραφίας. Το SMTP στις θύρες 465 και 587 μένει μέσα στο VPN και πρέπει να δημιουργήσει TLS.</string>
     <string name="kill_switch_exception_unrecognized_encrypted">Όταν το Kill switch είναι ανενεργό, η κίνηση που οι κανόνες ασφαλείας του URnetwork κρατούν εκτός δικτύου, όπως μη αναγνωρισμένα κρυπτογραφημένα πρωτόκολλα, παρακάμπτει το VPN και χρησιμοποιεί την τοπική δημόσια IP σας. Με το Kill switch ενεργό, αυτή η κίνηση αποκλείεται.</string>
+    <string name="kill_switch_notice">Το Kill switch είναι ενεργό</string>
     <string name="launch">Εκκίνηση</string>
     <string name="leaderboard">Πίνακας κατάταξης</string>
     <string name="leaderboard_description">Ο πίνακας κατάταξης είναι το άθροισμα των τελευταίων 4 πληρωμών. Ενημερώνεται κάθε κύκλο πληρωμής.</string>

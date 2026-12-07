@@ -883,6 +883,7 @@
     <string name="kill_switch_exception">Kill switch-uitzondering</string>
     <string name="kill_switch_exception_smtp_detail">Terwijl de VPN verbonden is, wordt IPv6 net als IPv4 via URnetwork gerouteerd. Uitgaande SMTP op TCP-poort 25 gaat buiten de VPN om, zelfs als de Kill switch aan staat, waardoor je lokale openbare IP zichtbaar kan worden voor die mailservers. SMTP op poort 465 en 587 blijft in de VPN en moet TLS opzetten.</string>
     <string name="kill_switch_exception_unrecognized_encrypted">Als de Kill switch uit staat, gaat verkeer dat de veiligheidsregels van URnetwork van het netwerk weren, zoals niet-herkende versleutelde protocollen, buiten de VPN om en gebruikt het je lokale openbare IP. Met de Kill switch aan wordt dat verkeer geblokkeerd.</string>
+    <string name="kill_switch_notice">Kill switch staat aan</string>
     <string name="launch">Starten</string>
     <string name="leaderboard">Scorebord</string>
     <string name="leaderboard_description">Het scorebord toont de som van de laatste 4 betalingen. Deze wordt elke betalingscyclus bijgewerkt.</string>

@@ -125,6 +125,12 @@ internal constructor(
     var postQuantumUnavailableLocationName by mutableStateOf<String?>(null)
         private set
 
+    // the sdk's kill switch notice (ConnectViewController.getKillSwitchNoticeVisible):
+    // the kill switch on while the connection is disconnected (KillSwitchNotice).
+    // False while no controller is presented
+    private val _killSwitchNoticeVisible = MutableStateFlow(false)
+    val killSwitchNoticeVisible: StateFlow<Boolean> = _killSwitchNoticeVisible
+
     var windowCurrentSize by mutableIntStateOf(0)
         private set
 
@@ -635,6 +641,19 @@ internal constructor(
         addListener { vc -> vc.addPostQuantumUnavailableListener { updatePostQuantumUnavailable() } }
     }
 
+    // as the post-quantum notice: the controller's getter takes only its own
+    // state lock, read where the listener reports, applied on the main thread
+    private fun updateKillSwitchNotice() {
+        connectVc?.let {
+            val visible = it.killSwitchNoticeVisible
+            viewModelScope.launch { _killSwitchNoticeVisible.value = visible }
+        }
+    }
+
+    private val addKillSwitchNoticeListener = {
+        addListener { vc -> vc.addKillSwitchNoticeListener { updateKillSwitchNotice() } }
+    }
+
     val disconnect: () -> Unit = {
         // the user's disconnect: nothing is reconnected by itself after it,
         // and a start still waiting on its balance does not connect
@@ -822,6 +841,7 @@ internal constructor(
         addGridListener()
         addConnectionStatusListener()
         addPostQuantumUnavailableListener()
+        addKillSwitchNoticeListener()
         addContractStatusListener()
         addTransportDelayListener()
         vc.start()
@@ -850,8 +870,9 @@ internal constructor(
             providerGridPoints = mapOf()
             windowCurrentSize = 0
             lastGridSignature = ""
-            // the notice is the closing controller's
+            // the notices are the closing controller's
             postQuantumUnavailableLocationName = null
+            _killSwitchNoticeVisible.value = false
             // its listener is closing: never show a stale reading, it is read
             // again when a controller opens
             _transportDelay.value = TransportDelayUi.None
@@ -864,6 +885,7 @@ internal constructor(
         updateGrid()
         updateConnectionStatus()
         updatePostQuantumUnavailable()
+        updateKillSwitchNotice()
     }
 
     override fun onCleared() {
