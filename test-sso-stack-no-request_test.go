@@ -143,7 +143,8 @@ func ssoOpenFunction(t *testing.T, source string, declaration string) string {
 			}
 		}
 	}
-	return source[at:end] + ssoOpenBlock(t, source, end, declaration)
+	body := ssoOpenBlock(t, source, end, declaration)
+	return source[at : strings.Index(source[end:], body)+end+len(body)]
 }
 
 // The effects of a composable that run when it first composes, each with its
