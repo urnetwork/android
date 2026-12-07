@@ -15,13 +15,32 @@ internal data class BotAgentRow(
     val activity: String? = null,
     val task: String? = null,
     val summary: String? = null,
+    val state: String? = null,
 ) {
     val canOpen: Boolean get() = name.isNotBlank() && !person && retired.isNullOrBlank()
+
+    val status: BotAgentStatus get() = when (state) {
+        "working" -> BotAgentStatus.Working
+        "waiting" -> BotAgentStatus.Waiting
+        "idle" -> BotAgentStatus.Idle
+        "blocked" -> BotAgentStatus.Blocked
+        "offline" -> BotAgentStatus.Offline
+        else -> BotAgentStatus.Unknown
+    }
 }
+
+internal enum class BotAgentStatus { Working, Waiting, Idle, Blocked, Offline, Unknown }
 
 internal data class BotAgentsList(val rows: List<BotAgentRow>, val hasMore: Boolean)
 
-internal data class BotAgentCard(val row: BotAgentRow, val summary: String?)
+internal sealed interface BotAgentSummary {
+    data class Text(val value: String) : BotAgentSummary
+    data object NoneAvailable : BotAgentSummary
+    data object Withheld : BotAgentSummary
+    data object Unavailable : BotAgentSummary
+}
+
+internal data class BotAgentCard(val row: BotAgentRow, val summary: BotAgentSummary)
 
 internal object BotAgentsJson {
     @Serializable
@@ -53,13 +72,18 @@ internal object BotAgentsJson {
         val result = SidecarJson.decodeFromString<GraphReply>(json)
         val selected = result.agent?.takeIf { it.name == name } ?: return null
         val row = result.nodes.singleOrNull { it.name == name }?.takeIf { it.canOpen } ?: return null
-        val summary = selected.summaries?.firstOrNull()
+        val versions = selected.summaries
+        val newest = versions?.firstOrNull()
         return BotAgentCard(row, when {
-            summary == null -> row.summary
-            summary.withheld -> null
-            else -> summary.text
+            newest?.withheld == true -> BotAgentSummary.Withheld
+            newest != null -> summaryText(newest.text)
+            versions != null -> BotAgentSummary.NoneAvailable
+            else -> summaryText(row.summary)
         })
     }
+
+    private fun summaryText(text: String?): BotAgentSummary =
+        if (text.isNullOrBlank()) BotAgentSummary.Unavailable else BotAgentSummary.Text(text)
 }
 
 /** Only the request still owned by the visible page can publish a result. */

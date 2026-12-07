@@ -37,6 +37,30 @@ class BotAgentsReadTest {
     }
 
     @Test
+    fun mapsOnlyExactNativeStatusWords() {
+        val result = BotAgentsJson.list(
+            """
+            {"agents":[
+                {"name":"a","state":"working","status_age_seconds":0},
+                {"name":"b","state":"waiting"},
+                {"name":"c","state":"idle"},
+                {"name":"d","state":"blocked"},
+                {"name":"e","state":"offline"},
+                {"name":"f"},
+                {"name":"g","state":"WAITING"}
+            ]}
+            """.trimIndent(),
+        )
+        assertEquals(
+            listOf(
+                BotAgentStatus.Working, BotAgentStatus.Waiting, BotAgentStatus.Idle,
+                BotAgentStatus.Blocked, BotAgentStatus.Offline, BotAgentStatus.Unknown, BotAgentStatus.Unknown,
+            ),
+            result.rows.map { it.status },
+        )
+    }
+
+    @Test
     fun detailUsesTheSingleSelectedGraphNodeAndItsNewestSummary() {
         val json = """
             {"nodes":[{"name":"reviewer","host":"other"},{"name":"builder","model":"local"}],
@@ -46,7 +70,7 @@ class BotAgentsReadTest {
         val detail = requireNotNull(BotAgentsJson.graph(json, "builder"))
         assertEquals("builder", detail.row.name)
         assertEquals("local", detail.row.model)
-        assertEquals("newest", detail.summary)
+        assertEquals(BotAgentSummary.Text("newest"), detail.summary)
         assertNull(BotAgentsJson.graph(json, "reviewer"))
         assertNull(BotAgentsJson.graph("""{"nodes":[{"name":"builder"}],"agent":{"name":"reviewer"}}""", "builder"))
         assertNull(BotAgentsJson.graph("""{"nodes":[{"name":"builder"},{"name":"builder"}],"agent":{"name":"builder"}}""", "builder"))
@@ -55,10 +79,29 @@ class BotAgentsReadTest {
     @Test
     fun doesNotUseEarlierTextAsAWithheldSummary() {
         val detail = requireNotNull(BotAgentsJson.graph(
-            """{"nodes":[{"name":"builder","summary":"older"}],"agent":{"name":"builder","summaries":[{"withheld":true},{"text":"old"}]}}""",
+            """{"nodes":[{"name":"builder","summary":"older"}],"agent":{"name":"builder","summaries":[{"withheld":true,"text":"hidden"},{"text":"old"}]}}""",
             "builder",
         ))
-        assertNull(detail.summary)
+        assertEquals(BotAgentSummary.Withheld, detail.summary)
+    }
+
+    @Test
+    fun separatesAnEmptySummaryListFromAnUnavailableSummary() {
+        val empty = requireNotNull(BotAgentsJson.graph(
+            """{"nodes":[{"name":"builder","summary":"older"}],"agent":{"name":"builder","summaries":[]}}""",
+            "builder",
+        ))
+        val missing = requireNotNull(BotAgentsJson.graph(
+            """{"nodes":[{"name":"builder"}],"agent":{"name":"builder"}}""",
+            "builder",
+        ))
+        val blank = requireNotNull(BotAgentsJson.graph(
+            """{"nodes":[{"name":"builder"}],"agent":{"name":"builder","summaries":[{"text":" "}]}}""",
+            "builder",
+        ))
+        assertEquals(BotAgentSummary.NoneAvailable, empty.summary)
+        assertEquals(BotAgentSummary.Unavailable, missing.summary)
+        assertEquals(BotAgentSummary.Unavailable, blank.summary)
     }
 
     @Test
