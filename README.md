@@ -136,9 +136,24 @@ The owner's Monday phone checks and the VPN start change's phone steps run as
 acceptance cases (`DeviceChecksAcceptanceTest`), once per device, on its first
 planned cell (the owned AVD's GitHub cell and the Saga's Solana cell), after
 that cell's other cases, from a fresh install of the cell's APK pair. Each case
-is its own instrumentation (`-e deviceCheck <case>`) with the data-plane
-account signed in through the UI:
+but the first is its own instrumentation (`-e deviceCheck <case>`) with the
+data-plane account signed in through the UI:
 
+- `launch`, first, and the runner's own (`android_acceptance_device_check_launch`
+  in `test-main-lib.sh`): a crash as the app starts would end an
+  instrumentation in the app's process before it could say why, so the runner
+  judges the launch from outside it. The fresh install, started from its
+  launcher entry (`am start -W`), shows its first screen within 60 s: the
+  launcher's activity in front (the sign-in screen, signed out) with its
+  Compose content, which the app sets only once its startup, the Go library's
+  load among it, has ended. Its process (`pidof`) is still the same and alive
+  5 s later, and `logcat -b crash -b main` holds no `FATAL EXCEPTION`,
+  `Fatal signal` or Go `panic:`/`fatal error:` line of the app's process. A
+  crash fails it at once with those lines in its detail, and then the other
+  device checks are not run on that device: each is a FAIL naming the crash.
+  It runs once whatever `--repeat` asks. Its evidence is in
+  `device-checks/launch/` (`launch.log`, `logcat.txt`, the last
+  `activities.txt` and `top.txt` dumps, `final.png`).
 - `sign-in-device`: the sign-in itself, whose device is built off the main
   thread: ready with its device published, the connect screen follows, and no
   app-not-responding record. Every case's sign-in checks the first two.

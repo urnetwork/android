@@ -3129,15 +3129,17 @@ android_acceptance_collect_tabletop_results() {
 # leaves files/acceptance/device-checks/<case>.result, one line
 # `case<TAB>PASS|FAIL|SKIP<TAB>detail`; a SKIP is a step the device or harness
 # cannot do, with its reason. The list and its order match DeviceCheckCase.
+# The first, launch, is the runner's own, judged from outside the app's process
+# (android_acceptance_device_check_launch), and leaves the same record.
 android_acceptance_device_check_cases() {
   printf '%s\n' \
-    sign-in-device rapid-reconnect stats-open airplane-mode network-country local-routes shared-address-space \
-    vpn-consent quick-connect-consent always-on always-on-lockdown
+    launch sign-in-device rapid-reconnect stats-open airplane-mode network-country local-routes \
+    shared-address-space vpn-consent quick-connect-consent always-on always-on-lockdown
 }
 
 android_acceptance_is_device_check_case() {
   case "$1" in
-    sign-in-device|rapid-reconnect|stats-open|airplane-mode|network-country|local-routes|shared-address-space|vpn-consent|quick-connect-consent|always-on|always-on-lockdown) return 0 ;;
+    launch|sign-in-device|rapid-reconnect|stats-open|airplane-mode|network-country|local-routes|shared-address-space|vpn-consent|quick-connect-consent|always-on|always-on-lockdown) return 0 ;;
     *) return 1 ;;
   esac
 }
@@ -3332,4 +3334,372 @@ android_acceptance_verify_always_on_released() {
   always_on="$(timeout 15 "$adb" -s "$serial" shell settings get secure always_on_vpn_app \
     </dev/null 2>/dev/null | tr -d '\r\n')" || return 1
   [ "$always_on" != "$package_name" ]
+}
+
+# ---- the launch device check ----
+#
+# DeviceCheckCase.LAUNCH, the device checks' first case: the cell's fresh
+# install, started from its launcher entry as a person opens it, shows its
+# first screen within a bound and its process lives on, with no crash of the
+# app in logcat. The runner judges it from outside the app's process, since a
+# crash as the app starts ends any instrumentation in that process before the
+# case can say why: the 2026.12.5 and 2026.12.6 builds' Go library panicked as
+# it loaded and aborted the process on its startup thread, before any screen.
+
+# One line of a device check's detail, as the instrumentation writes one
+# (DeviceChecks.kt deviceCheckDetail): control characters become spaces and
+# runs of spaces one, trimmed, at most 600 bytes; empty is "no detail".
+android_acceptance_device_check_detail() {
+  printf '%s' "$1" | LC_ALL=C tr '\001-\037\177' ' ' | LC_ALL=C awk '
+    { line = line $0 }
+    END {
+      gsub(/  +/, " ", line)
+      sub(/^ /, "", line)
+      line = substr(line, 1, 600)
+      sub(/ $/, "", line)
+      print (line == "" ? "no detail" : line)
+    }'
+}
+
+# Writes a device check's record as an instrumentation leaves one, private:
+# `case<TAB>STATUS<TAB>detail` and a newline, which
+# android_acceptance_read_device_check_record reads.
+android_acceptance_write_device_check_record() {
+  local record_file="$1" case_name="$2" status="$3" detail="$4" temporary
+
+  android_acceptance_is_device_check_case "$case_name" || return 2
+  case "$status" in PASS|FAIL|SKIP) ;; *) return 2 ;; esac
+  temporary="${record_file}.tmp.$$"
+  if ! printf '%s\t%s\t%s\n' "$case_name" "$status" "$(android_acceptance_device_check_detail "$detail")" \
+      >"$temporary" || ! chmod 600 "$temporary"; then
+    rm -f "$temporary"
+    return 1
+  fi
+  mv "$temporary" "$record_file"
+}
+
+# The crash lines of the app in `logcat -b crash -b main -v threadtime -v
+# epoch` output, logged at or after since_seconds by the device's clock, in
+# log order, one per line as `<level> <tag>: <message>`:
+# - AndroidRuntime's FATAL EXCEPTION, and the exception line after its
+#   `Process:` line;
+# - libc's Fatal signal;
+# - the Go runtime's `panic:` and `fatal error:` lines (tag Go), which it
+#   writes to logcat itself before it aborts.
+# A line is the app's when the process that logged it is one of the given
+# pids (what pidof answered during the launch) or one a crash line names as
+# the app's: AndroidRuntime's `Process: <package>, PID: <pid>`, or libc's
+# `pid <pid> (<name>)` where name is an app process's kernel name, the last 15
+# characters of the package. Another process's crash, and every other line,
+# is skipped.
+android_acceptance_launch_crash_evidence() {
+  local logcat_file="$1" package_name="$2" since_seconds="$3"
+  shift 3
+
+  [ -f "$logcat_file" ] && [ -n "$package_name" ] || return 2
+  case "$since_seconds" in ''|*[!0-9]*) return 2 ;; esac
+  LC_ALL=C awk -v package="$package_name" -v since="$since_seconds" -v pids="$*" '
+    # seconds.fraction, pid, tid, level, then "tag: message"; sets the line
+    # fields and answers whether the line is at or after since
+    function parse(line,    head, prefix, rest, colon) {
+      if (!match(line, /^ *[0-9]+\.[0-9]+ +[0-9]+ +[0-9]+ +[VDIWEFA] /)) return 0
+      prefix = substr(line, RSTART, RLENGTH)
+      rest = substr(line, RSTART + RLENGTH)
+      split(prefix, head, " ")
+      seconds = head[1]
+      sub(/\..*$/, "", seconds)
+      pid = head[2]
+      level = head[4]
+      colon = index(rest, ": ")
+      if (colon == 0) return 0
+      tag = substr(rest, 1, colon - 1)
+      sub(/^ +/, "", tag)
+      sub(/ +$/, "", tag)
+      message = substr(rest, colon + 2)
+      return seconds + 0 >= since + 0
+    }
+    BEGIN {
+      comm = length(package) < 15 ? package : substr(package, length(package) - 14)
+      count = split(pids, given, " ")
+      for (i = 1; i <= count; i++) app[given[i]] = 1
+    }
+    { sub(/\r$/, "") }
+    # the first pass: the processes the crash lines name as the app
+    NR == FNR {
+      if (!parse($0)) next
+      if (tag == "AndroidRuntime" && message ~ /^Process: [^,]+, PID: [0-9]+$/) {
+        name = message
+        sub(/^Process: /, "", name)
+        sub(/, PID: [0-9]+$/, "", name)
+        named = message
+        sub(/^.*, PID: /, "", named)
+        if (name == package || index(name, package ":") == 1) app[named] = 1
+      } else if (tag == "libc" && message ~ /^Fatal signal / && match(message, /, pid [0-9]+ \([^)]*\)$/)) {
+        named = substr(message, RSTART + 6)
+        name = named
+        sub(/ .*$/, "", named)
+        sub(/^[0-9]+ \(/, "", name)
+        sub(/\)$/, "", name)
+        if (name == comm || name == package) app[named] = 1
+      }
+      next
+    }
+    !parse($0) || !(pid in app) { next }
+    tag == "AndroidRuntime" && message ~ /^FATAL EXCEPTION/ {
+      print level " " tag ": " message
+      exception[pid] = 1
+      next
+    }
+    tag == "AndroidRuntime" && (pid in exception) && message !~ /^Process: / {
+      print level " " tag ": " message
+      delete exception[pid]
+      next
+    }
+    tag == "libc" && message ~ /^Fatal signal / { print level " " tag ": " message; next }
+    tag == "Go" && message ~ /^(panic|fatal error): / { print level " " tag ": " message }
+  ' "$logcat_file" "$logcat_file"
+}
+
+# The pid whose `component` activity `dumpsys activity top` shows with Compose
+# content in its view hierarchy, when that pid is one of pid_list: the
+# activity has run setContent, which the app's screens do only once its
+# startup, the Go library's load among it, has ended (MainApplication's
+# applicationStartup). Either form of the component name matches. Fails when
+# the dump shows no such activity.
+android_acceptance_top_activity_content_pid() {
+  local top_dump="$1" component="$2" pid_list="$3"
+
+  case "$component" in */?*) ;; *) return 2 ;; esac
+  LC_ALL=C awk -v component="$component" -v pids="$pid_list" '
+    # package/.Activity and package/package.Activity name the same activity
+    function canonical(name,    slash, activity) {
+      slash = index(name, "/")
+      if (slash == 0) return name
+      activity = substr(name, slash + 1)
+      if (substr(activity, 1, 1) == ".") activity = substr(name, 1, slash - 1) activity
+      return substr(name, 1, slash - 1) "/" activity
+    }
+    BEGIN {
+      wanted = canonical(component)
+      count = split(pids, list, " ")
+      for (i = 1; i <= count; i++) alive[list[i]] = 1
+    }
+    { sub(/\r$/, "") }
+    # ActivityManager opens the dump of each activity with
+    # "ACTIVITY <component> <hash> pid=<pid>"; the next ACTIVITY or TASK ends it
+    $1 == "TASK" || $1 == "ACTIVITY" {
+      if (owner != "" && compose) { print owner; found = 1; exit }
+      owner = ""
+      compose = 0
+      if ($1 == "ACTIVITY" && canonical($2) == wanted && $NF ~ /^pid=[0-9]+$/ && (substr($NF, 5) in alive)) {
+        owner = substr($NF, 5)
+      }
+      next
+    }
+    owner != "" && index($0, "androidx.compose.ui.platform.ComposeView{") { compose = 1 }
+    END {
+      if (!found && owner != "" && compose) { print owner; found = 1 }
+      exit !found
+    }
+  ' <<<"$top_dump"
+}
+
+# The app's processes now: their pids as pidof prints them, nothing when it
+# has none. Fails when adb did not answer, which is not read as no process.
+android_acceptance_app_pids() {
+  local adb="$1" serial="$2" package_name="$3" reading pid_list
+
+  reading="$(timeout 15 "$adb" -s "$serial" shell "pidof $package_name; echo pidof-done" \
+    </dev/null 2>/dev/null)" || true
+  reading="${reading//$'\r'/}"
+  case "$reading" in
+    *pidof-done*) ;;
+    *) return 1 ;;
+  esac
+  pid_list="$(printf '%s\n' "$reading" | sed '/^pidof-done$/d' | tr '\n' ' ' | sed 's/^ *//; s/ *$//')"
+  [ -z "$pid_list" ] || android_acceptance_pid_list_valid "$pid_list" || return 1
+  printf '%s\n' "$pid_list"
+}
+
+# The launch device check. With logcat cleared, the fresh install is started
+# from its launcher entry (am start -W, as android_acceptance_launch_smoke
+# starts it) and polled every poll_seconds:
+# - a crash line of the app (android_acceptance_launch_crash_evidence) fails
+#   it at once, with the lines in its detail;
+# - so does a process of the app that ended once pidof had shown it;
+# - its first screen is the launcher's activity in front (mResumedActivity,
+#   topResumedActivity) in a live process, with Compose content
+#   (android_acceptance_top_activity_content_pid): on a fresh install, signed
+#   out, the sign-in screen, which the app sets only once its startup ended;
+# - no first screen within timeout_seconds fails it.
+# Once the first screen showed, the launch is watched settle_seconds more, for
+# what the startup starts as it ends (WorkManager, the network callbacks), and
+# then that same process must be alive and logcat still clean of its crashes.
+# Leaves in `out` the record an instrumentation leaves (result.tsv: launch,
+# PASS or FAIL, detail) and, only when the app crashed (a crash line, or its
+# process ended), crash.txt with why; launch.log, logcat.txt, the last
+# activities.txt and top.txt read, and final.png beside them. Ends with the app
+# stopped. Returns nonzero only when it could not write a record.
+android_acceptance_device_check_launch() {
+  local adb="$1" serial="$2" package_name="$3" out="$4"
+  local timeout_seconds="$5" settle_seconds="$6" poll_seconds="${7:-1}"
+  local launch_log="$out/launch.log" logcat_file="$out/logcat.txt" top_file="$out/top.txt"
+  local activities_file="$out/activities.txt" crash_file="$out/crash.txt" record_file="$out/result.tsv"
+  local value since resolved start_output start_status=0 reported_status="" started
+  local pid_list seen_pids="" pid ended_pid="" ended_seconds="" activity_dump top_dump
+  local screen_pid="" screen_seconds="" evidence="" failure="" status detail
+  local foreground="not read" content="not seen" process="not read"
+
+  for value in "$timeout_seconds" "$settle_seconds" "$poll_seconds"; do
+    case "$value" in ''|*[!0-9]*) return 2 ;; esac
+  done
+  [ "$timeout_seconds" -gt 0 ] && [ -n "$package_name" ] || return 2
+  mkdir -p "$out" || return 1
+  rm -f "$crash_file" "$record_file" "$logcat_file" "$top_file" "$activities_file" "$out/final.png"
+  : >"$launch_log" || return 1
+
+  # the device's clock: logcat lines from before the launch are not its own
+  since="$(timeout 15 "$adb" -s "$serial" shell date +%s </dev/null 2>/dev/null)" || since=""
+  since="${since//[$'\r\n']/}"
+  case "$since" in ''|*[!0-9]*) since=0 ;; esac
+  timeout 30 "$adb" -s "$serial" logcat -c </dev/null >/dev/null 2>&1 || true
+
+  resolved="$(timeout 30 "$adb" -s "$serial" shell cmd package resolve-activity --brief \
+    -a android.intent.action.MAIN -c android.intent.category.LAUNCHER "$package_name" \
+    </dev/null 2>/dev/null)" || resolved=""
+  resolved="$(printf '%s\n' "$resolved" | tr -d '\r' | sed '/^[[:space:]]*$/d' | tail -1)"
+  case "$resolved" in
+    "$package_name"/*)
+      start_output="$(timeout 60 "$adb" -s "$serial" shell am start -W -n "$resolved" \
+        </dev/null 2>&1)" || start_status=$?
+      start_output="${start_output//$'\r'/}"
+      printf '%s\n' "$start_output" >>"$launch_log"
+      reported_status="$(sed -n 's/^Status:[[:space:]]*//p' <<<"$start_output" | sed -n '1p')"
+      # a Samsung API-28 build answers timeout after showing the activity
+      # (android_acceptance_launch_smoke); the polls below decide
+      if [ "$start_status" -ne 0 ] || { [ "$reported_status" != ok ] && [ "$reported_status" != timeout ]; }; then
+        failure="am start did not start $resolved (exit $start_status): $(grep -m1 -E '^(Error|Status)' \
+          <<<"$start_output" || printf 'no status')"
+      fi
+      ;;
+    *)
+      resolved=""
+      failure="the launcher activity of $package_name could not be resolved"
+      ;;
+  esac
+  started=$SECONDS
+
+  while [ -z "$failure" ]; do
+    if pid_list="$(android_acceptance_app_pids "$adb" "$serial" "$package_name")"; then
+      process="${pid_list:-none}"
+      for pid in $seen_pids; do
+        case " $pid_list " in *" $pid "*) ;; *) ended_pid="$pid" ;; esac
+      done
+      if [ -n "$ended_pid" ]; then
+        ended_seconds=$((SECONDS - started))
+        break
+      fi
+      for pid in $pid_list; do
+        case " $seen_pids " in *" $pid "*) ;; *) seen_pids="${seen_pids:+$seen_pids }$pid" ;; esac
+      done
+    else
+      pid_list=""
+      process="not read"
+    fi
+    timeout 30 "$adb" -s "$serial" logcat -d -b crash -b main -v threadtime -v epoch \
+      </dev/null >"$logcat_file" 2>/dev/null || true
+    # shellcheck disable=SC2086
+    evidence="$(android_acceptance_launch_crash_evidence "$logcat_file" "$package_name" "$since" $seen_pids)" || \
+      evidence=""
+    [ -z "$evidence" ] || break
+    if [ -n "$pid_list" ]; then
+      activity_dump="$(timeout 15 "$adb" -s "$serial" shell dumpsys activity activities \
+        </dev/null 2>/dev/null)" || activity_dump=""
+      printf '%s\n' "$activity_dump" >"$activities_file"
+      if android_acceptance_has_foreground_component "$activity_dump" "$resolved"; then
+        foreground=yes
+        top_dump="$(timeout 15 "$adb" -s "$serial" shell dumpsys activity top </dev/null 2>/dev/null)" || top_dump=""
+        printf '%s\n' "$top_dump" >"$top_file"
+        if screen_pid="$(android_acceptance_top_activity_content_pid "$top_dump" "$resolved" "$pid_list")"; then
+          content=seen
+          screen_seconds=$((SECONDS - started))
+          break
+        fi
+      else
+        foreground=no
+      fi
+    fi
+    if [ $((SECONDS - started)) -ge "$timeout_seconds" ]; then
+      failure="its first screen ($resolved with its content) did not show within $timeout_seconds s of the launch:"
+      failure="$failure in front: $foreground; content: $content; the app's process: $process"
+      break
+    fi
+    sleep "$poll_seconds"
+  done
+
+  if [ -n "$screen_pid" ]; then
+    sleep "$settle_seconds"
+    if pid_list="$(android_acceptance_app_pids "$adb" "$serial" "$package_name")"; then
+      case " $pid_list " in
+        *" $screen_pid "*) ;;
+        *)
+          ended_pid="$screen_pid"
+          ended_seconds=$((SECONDS - started))
+          ;;
+      esac
+    else
+      failure="whether process $screen_pid lived on after its first screen could not be read"
+    fi
+  fi
+  if [ -n "$resolved" ]; then
+    # the last word on crashes: a crash just before the process ended
+    timeout 30 "$adb" -s "$serial" logcat -d -b crash -b main -v threadtime -v epoch \
+      </dev/null >"$logcat_file" 2>/dev/null || true
+    # shellcheck disable=SC2086
+    evidence="$(android_acceptance_launch_crash_evidence "$logcat_file" "$package_name" "$since" $seen_pids)" || \
+      evidence=""
+  fi
+
+  if [ -n "$evidence" ]; then
+    printf '%s\n' "$evidence" >"$crash_file"
+    status=FAIL
+    detail="the app crashed as it launched"
+    [ -z "$screen_pid" ] || detail="$detail, after its first screen showed"
+    detail="$detail: $(printf '%s\n' "$evidence" | sed -n '1,4p' | LC_ALL=C cut -c1-240 | \
+      awk 'NR > 1 { printf " | " } { printf "%s", $0 }')"
+  elif [ -n "$ended_pid" ]; then
+    printf 'process %s of the app ended %s s after the launch\n' "$ended_pid" "$ended_seconds" >"$crash_file"
+    status=FAIL
+    detail="the app's process $ended_pid ended $ended_seconds s after the launch"
+    if [ -n "$screen_pid" ]; then
+      detail="$detail, after its first screen showed"
+    else
+      detail="$detail, before its first screen"
+    fi
+    detail="$detail; logcat (crash, main) holds no crash line of it"
+  elif [ -n "$failure" ]; then
+    status=FAIL
+    detail="$failure"
+  else
+    status=PASS
+    detail="its first screen ($resolved) showed its content $screen_seconds s after the launch, and"
+    detail="$detail process $screen_pid was alive $settle_seconds s later; logcat (crash, main) holds"
+    detail="$detail no FATAL EXCEPTION, Fatal signal or Go panic of the app"
+  fi
+  timeout 30 "$adb" -s "$serial" exec-out screencap -p >"$out/final.png" 2>/dev/null || rm -f "$out/final.png"
+  timeout 30 "$adb" -s "$serial" shell am force-stop "$package_name" </dev/null >/dev/null 2>&1 || true
+  printf 'LaunchCheck: %s %s\n' "$status" "$detail" >>"$launch_log"
+  [ -z "$evidence" ] || printf '%s\n' "$evidence" >>"$launch_log"
+  android_acceptance_write_device_check_record "$record_file" launch "$status" "$detail"
+}
+
+# Why the device's other checks are not run after its launch check: the app
+# crashed as it launched (crash.txt's first line), and every other case starts
+# the same app. Fails when the launch check saw no crash: the others run.
+android_acceptance_launch_crash_reason() {
+  local launch_out="$1"
+
+  [ -f "$launch_out/crash.txt" ] && [ ! -L "$launch_out/crash.txt" ] && \
+    [ -s "$launch_out/crash.txt" ] || return 1
+  sed -n '1p' "$launch_out/crash.txt" | LC_ALL=C cut -c1-240
 }

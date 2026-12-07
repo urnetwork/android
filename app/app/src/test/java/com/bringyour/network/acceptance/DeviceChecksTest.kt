@@ -17,10 +17,11 @@ class DeviceChecksTest {
 
     @Test
     fun caseWireValuesAreTheRunnersList() {
-        // android/test-main-lib.sh android_acceptance_device_check_cases holds the same list, in this order
+        // android/test-main-lib.sh android_acceptance_device_check_cases holds the same list, in this order;
+        // launch first, so a build that cannot start fails before any case signs in
         assertEquals(
             listOf(
-                "sign-in-device", "rapid-reconnect", "stats-open", "airplane-mode", "network-country",
+                "launch", "sign-in-device", "rapid-reconnect", "stats-open", "airplane-mode", "network-country",
                 "local-routes", "shared-address-space", "vpn-consent", "quick-connect-consent", "always-on",
                 "always-on-lockdown",
             ),
