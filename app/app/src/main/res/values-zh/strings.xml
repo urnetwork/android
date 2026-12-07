@@ -229,6 +229,7 @@
     <string name="bot_sessions_refused">会话历史记录的访问请求被拒绝。</string>
     <string name="bot_sessions_returned_matches">返回的匹配项：%1$d</string>
     <string name="bot_sessions_run_id">会话 %1$s</string>
+    <string name="bot_sessions_search_action">搜索</string>
     <string name="bot_sessions_search_field">搜索会话</string>
     <string name="bot_sessions_search_prompt">搜索此设备上的会话历史记录。</string>
     <string name="bot_sessions_title">会话</string>

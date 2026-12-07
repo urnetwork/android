@@ -229,6 +229,7 @@
     <string name="bot_sessions_refused">Toegang tot de sessiegeschiedenis is geweigerd.</string>
     <string name="bot_sessions_returned_matches">Gevonden resultaten: %1$d</string>
     <string name="bot_sessions_run_id">Sessie %1$s</string>
+    <string name="bot_sessions_search_action">Zoeken</string>
     <string name="bot_sessions_search_field">Sessies zoeken</string>
     <string name="bot_sessions_search_prompt">Doorzoek de sessiegeschiedenis op dit apparaat.</string>
     <string name="bot_sessions_title">Sessies</string>

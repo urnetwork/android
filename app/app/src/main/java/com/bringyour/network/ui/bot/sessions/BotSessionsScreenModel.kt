@@ -20,6 +20,10 @@ internal sealed interface BotSessionsStatus {
     data object Failed : BotSessionsStatus
 }
 
+internal val BotSessionsStatus.canRetry: Boolean
+    get() = this == BotSessionsStatus.Failed || this == BotSessionsStatus.Partial ||
+        this == BotSessionsStatus.HistoryUnavailable
+
 internal data class BotSessionsUi(
     val status: BotSessionsStatus,
     val query: TextFieldValue = TextFieldValue(),
@@ -30,11 +34,18 @@ internal data class BotSessionsUi(
     val canSearch: Boolean get() =
         status !is BotSessionsStatus.Host && status != BotSessionsStatus.Searching && hasBotSessionsQuery(query.text)
 
-    val canRetry: Boolean get() = status == BotSessionsStatus.Failed || status == BotSessionsStatus.Partial ||
-        status == BotSessionsStatus.HistoryUnavailable
+    val canRetry: Boolean get() = status.canRetry
 
     override fun toString(): String = "BotSessionsUi"
 }
+
+internal class BotSessionsPresentation(
+    val ui: BotSessionsUi,
+    val inputIdentity: Any? = null,
+    val onEdit: (TextFieldValue) -> Unit = {},
+    val onSearch: () -> Unit = {},
+    val onRetry: () -> Unit = {},
+)
 
 /** Inputs and delivery are serialized on main. The read worker borrows one captured authority. */
 internal class BotSessionsScreenModel(
@@ -47,7 +58,7 @@ internal class BotSessionsScreenModel(
         private set
 
     private var owner: BotSessionsOwner? = null
-    private var scope: BotSessionsScope? = null
+    private var lease: Lease? = null
     private var pending: Request? = null
 
     fun bind(source: BotSessionsOwner?) {
@@ -59,10 +70,11 @@ internal class BotSessionsScreenModel(
     }
 
     fun synchronize() {
-        val current = owner?.let { source -> source.state.value?.takeIf { isCurrent(source, it.scope) } }
-        if (scope !== current?.scope) {
+        val source = owner
+        val current = source?.let { active -> active.state.value?.takeIf { isCurrent(active, it.scope) } }
+        if (lease?.scope !== current?.scope) {
             reset()
-            scope = current?.scope
+            if (source != null && current != null) lease = Lease(source, current.scope)
         }
         ui = when {
             current == null -> ui.copy(status = closedStatus())
@@ -72,21 +84,27 @@ internal class BotSessionsScreenModel(
     }
 
     /** Mask a former owner's content even before the route effect or source observer runs. */
-    fun presentation(source: BotSessionsOwner): BotSessionsUi {
-        val bound = scope
+    fun presentation(source: BotSessionsOwner): BotSessionsPresentation {
+        val rendered = lease
         val snapshot = source.state.value
-        return if (owner === source && bound != null && snapshot != null &&
-            snapshot.scope === bound && isCurrent(source, bound)
+        return if (rendered != null && rendered.owner === source && snapshot != null &&
+            snapshot.scope === rendered.scope && isCurrent(source, rendered.scope)
         ) {
-            ui.copy(selected = snapshot.selected)
+            BotSessionsPresentation(
+                ui = ui.copy(selected = snapshot.selected),
+                inputIdentity = rendered,
+                onEdit = { edit(rendered, it) },
+                onSearch = { submit(rendered) },
+                onRetry = { retry(rendered) },
+            )
         } else {
-            BotSessionsUi(closedStatus(), listVersion = ui.listVersion)
+            BotSessionsPresentation(BotSessionsUi(closedStatus(), listVersion = ui.listVersion))
         }
     }
 
-    fun edit(query: TextFieldValue) {
+    private fun edit(rendered: Lease, query: TextFieldValue) {
         synchronize()
-        if (scope == null || query == ui.query) return
+        if (lease !== rendered || query == ui.query) return
         if (query.text == ui.query.text) {
             ui = ui.copy(query = query)
         } else {
@@ -100,23 +118,21 @@ internal class BotSessionsScreenModel(
         }
     }
 
-    fun submit() {
+    private fun submit(rendered: Lease) {
         synchronize()
-        val source = owner ?: return
-        val bound = scope ?: return
-        if (!ui.canSearch) return
+        if (lease !== rendered || !ui.canSearch) return
         val query = ui.query.text
         val request = Request()
         pending = request
         ui = ui.copy(status = BotSessionsStatus.Searching, rows = emptyList())
-        if (!dispatch { search(source, bound, query, request) }) {
+        if (!dispatch { search(rendered.owner, rendered.scope, query, request) }) {
             deliver(request, BotSessionsResult.Failed)
         }
     }
 
-    fun retry() {
+    private fun retry(rendered: Lease) {
         synchronize()
-        if (ui.canRetry) submit()
+        if (lease === rendered && ui.canRetry) submit(rendered)
     }
 
     private fun search(source: BotSessionsOwner, bound: BotSessionsScope, query: String, request: Request) {
@@ -183,7 +199,7 @@ internal class BotSessionsScreenModel(
     }
 
     private fun reset() {
-        scope = null
+        lease = null
         retireRead()
         ui = BotSessionsUi(closedStatus(), listVersion = ui.listVersion + 1)
     }
@@ -196,4 +212,7 @@ internal class BotSessionsScreenModel(
     private class Request {
         val active = AtomicBoolean(true)
     }
+
+    /** A route re-entry issues a fresh lease even if the Bot owner still holds the same scope. */
+    private class Lease(val owner: BotSessionsOwner, val scope: BotSessionsScope)
 }

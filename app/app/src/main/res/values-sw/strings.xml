@@ -229,6 +229,7 @@
     <string name="bot_sessions_refused">Ufikiaji wa historia ya vipindi umekataliwa.</string>
     <string name="bot_sessions_returned_matches">Matokeo yaliyopatikana: %1$d</string>
     <string name="bot_sessions_run_id">Kipindi %1$s</string>
+    <string name="bot_sessions_search_action">Tafuta</string>
     <string name="bot_sessions_search_field">Tafuta vipindi</string>
     <string name="bot_sessions_search_prompt">Tafuta katika historia ya vipindi kwenye kifaa hiki.</string>
     <string name="bot_sessions_title">Vipindi</string>

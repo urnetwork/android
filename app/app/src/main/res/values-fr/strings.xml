@@ -229,6 +229,7 @@
     <string name="bot_sessions_refused">L’accès à l’historique des sessions a été refusé.</string>
     <string name="bot_sessions_returned_matches">Résultats trouvés : %1$d</string>
     <string name="bot_sessions_run_id">Session %1$s</string>
+    <string name="bot_sessions_search_action">Rechercher</string>
     <string name="bot_sessions_search_field">Rechercher des sessions</string>
     <string name="bot_sessions_search_prompt">Recherchez dans l’historique des sessions sur cet appareil.</string>
     <string name="bot_sessions_title">Sessions</string>

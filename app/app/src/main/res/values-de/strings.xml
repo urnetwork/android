@@ -229,6 +229,7 @@
     <string name="bot_sessions_refused">Der Zugriff auf den Sitzungsverlauf wurde verweigert.</string>
     <string name="bot_sessions_returned_matches">Gefundene Treffer: %1$d</string>
     <string name="bot_sessions_run_id">Sitzung %1$s</string>
+    <string name="bot_sessions_search_action">Suchen</string>
     <string name="bot_sessions_search_field">Sitzungen suchen</string>
     <string name="bot_sessions_search_prompt">Durchsuche den Sitzungsverlauf auf diesem Gerät.</string>
     <string name="bot_sessions_title">Sitzungen</string>

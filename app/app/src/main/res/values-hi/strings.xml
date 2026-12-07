@@ -229,6 +229,7 @@
     <string name="bot_sessions_refused">सत्र इतिहास की पहुँच अस्वीकार कर दी गई।</string>
     <string name="bot_sessions_returned_matches">मिले नतीजे: %1$d</string>
     <string name="bot_sessions_run_id">सत्र %1$s</string>
+    <string name="bot_sessions_search_action">खोजें</string>
     <string name="bot_sessions_search_field">सत्र खोजें</string>
     <string name="bot_sessions_search_prompt">इस डिवाइस पर सत्र का इतिहास खोजें।</string>
     <string name="bot_sessions_title">सत्र</string>

@@ -229,6 +229,7 @@
     <string name="bot_sessions_refused">O acesso ao histórico de sessões foi recusado.</string>
     <string name="bot_sessions_returned_matches">Resultados retornados: %1$d</string>
     <string name="bot_sessions_run_id">Sessão %1$s</string>
+    <string name="bot_sessions_search_action">Pesquisar</string>
     <string name="bot_sessions_search_field">Pesquisar sessões</string>
     <string name="bot_sessions_search_prompt">Pesquise no histórico de sessões neste dispositivo.</string>
     <string name="bot_sessions_title">Sessões</string>

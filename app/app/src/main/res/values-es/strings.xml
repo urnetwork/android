@@ -229,6 +229,7 @@
     <string name="bot_sessions_refused">Se denegó el acceso al historial de sesiones.</string>
     <string name="bot_sessions_returned_matches">Coincidencias devueltas: %1$d</string>
     <string name="bot_sessions_run_id">Sesión %1$s</string>
+    <string name="bot_sessions_search_action">Buscar</string>
     <string name="bot_sessions_search_field">Buscar sesiones</string>
     <string name="bot_sessions_search_prompt">Busca en el historial de sesiones de este dispositivo.</string>
     <string name="bot_sessions_title">Sesiones</string>

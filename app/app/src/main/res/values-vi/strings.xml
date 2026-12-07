@@ -229,6 +229,7 @@
     <string name="bot_sessions_refused">Quyền truy cập lịch sử phiên đã bị từ chối.</string>
     <string name="bot_sessions_returned_matches">Kết quả tìm được: %1$d</string>
     <string name="bot_sessions_run_id">Phiên %1$s</string>
+    <string name="bot_sessions_search_action">Tìm kiếm</string>
     <string name="bot_sessions_search_field">Tìm kiếm phiên</string>
     <string name="bot_sessions_search_prompt">Tìm kiếm lịch sử phiên trên thiết bị này.</string>
     <string name="bot_sessions_title">Các phiên</string>

@@ -229,6 +229,7 @@
     <string name="bot_sessions_refused">دسترسی به سابقهٔ نشست‌ها رد شد.</string>
     <string name="bot_sessions_returned_matches">نتایج منطبقِ برگشتی: %1$d</string>
     <string name="bot_sessions_run_id">نشست %1$s</string>
+    <string name="bot_sessions_search_action">جستجو کنید</string>
     <string name="bot_sessions_search_field">جستجوی نشست‌ها</string>
     <string name="bot_sessions_search_prompt">در سابقهٔ نشست‌های این دستگاه جستجو کنید.</string>
     <string name="bot_sessions_title">نشست‌ها</string>

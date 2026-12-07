@@ -229,6 +229,7 @@
     <string name="bot_sessions_refused">セッション履歴へのアクセスが拒否されました。</string>
     <string name="bot_sessions_returned_matches">一致した件数: %1$d</string>
     <string name="bot_sessions_run_id">セッション %1$s</string>
+    <string name="bot_sessions_search_action">検索する</string>
     <string name="bot_sessions_search_field">セッションを検索</string>
     <string name="bot_sessions_search_prompt">このデバイスのセッション履歴を検索します。</string>
     <string name="bot_sessions_title">セッション</string>

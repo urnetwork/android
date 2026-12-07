@@ -229,6 +229,7 @@
     <string name="bot_sessions_refused">การเข้าถึงประวัติเซสชันถูกปฏิเสธ</string>
     <string name="bot_sessions_returned_matches">จำนวนผลลัพธ์ที่พบ: %1$d</string>
     <string name="bot_sessions_run_id">เซสชัน %1$s</string>
+    <string name="bot_sessions_search_action">ค้นหา</string>
     <string name="bot_sessions_search_field">ค้นหาเซสชัน</string>
     <string name="bot_sessions_search_prompt">ค้นหาประวัติเซสชันบนอุปกรณ์นี้</string>
     <string name="bot_sessions_title">เซสชัน</string>

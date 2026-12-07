@@ -229,6 +229,7 @@
     <string name="bot_sessions_refused">Odmówiono dostępu do historii sesji.</string>
     <string name="bot_sessions_returned_matches">Znalezione wyniki: %1$d</string>
     <string name="bot_sessions_run_id">Sesja %1$s</string>
+    <string name="bot_sessions_search_action">Szukaj</string>
     <string name="bot_sessions_search_field">Szukaj sesji</string>
     <string name="bot_sessions_search_prompt">Przeszukaj historię sesji na tym urządzeniu.</string>
     <string name="bot_sessions_title">Sesje</string>

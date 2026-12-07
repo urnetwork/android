@@ -229,6 +229,7 @@
     <string name="bot_sessions_refused">Přístup k historii relací byl zamítnut.</string>
     <string name="bot_sessions_returned_matches">Nalezené shody: %1$d</string>
     <string name="bot_sessions_run_id">Relace %1$s</string>
+    <string name="bot_sessions_search_action">Hledat</string>
     <string name="bot_sessions_search_field">Hledat relace</string>
     <string name="bot_sessions_search_prompt">Prohledejte historii relací na tomto zařízení.</string>
     <string name="bot_sessions_title">Relace</string>

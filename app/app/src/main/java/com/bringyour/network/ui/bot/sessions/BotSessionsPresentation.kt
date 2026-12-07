@@ -21,7 +21,13 @@ internal sealed interface BotSessionsPeriod {
     data class Date(val date: LocalDate) : BotSessionsPeriod
 }
 
-internal data class BotSessionsGroup(val period: BotSessionsPeriod?, val rows: List<BotSessionMatch>)
+internal data class BotSessionsGroup(val period: BotSessionsPeriod?, val rows: List<BotSessionMatch>) {
+    val key: String get() = "group:${rows.first().runId}"
+    val canCollapse: Boolean get() = period == BotSessionsPeriod.PastWeek || period == BotSessionsPeriod.Earlier
+
+    fun showsRows(compact: Boolean, userExpanded: Boolean, anchorGroup: String?): Boolean =
+        !compact || !canCollapse || userExpanded || key == anchorGroup
+}
 
 /** Group adjacent runs only, preserving every returned position. */
 internal fun botSessionsGroups(

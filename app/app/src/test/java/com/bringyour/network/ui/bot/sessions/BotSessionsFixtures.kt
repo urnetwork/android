@@ -1,5 +1,6 @@
 package com.bringyour.network.ui.bot.sessions
 
+import androidx.compose.ui.text.input.TextFieldValue
 import com.bringyour.network.sidecar.SidecarHostState
 import kotlinx.coroutines.flow.MutableStateFlow
 
@@ -48,6 +49,10 @@ internal class BotSessionsFixture {
         },
         post = { main.addLast(it) },
     ).apply { bind(owner) }
+
+    fun edit(query: TextFieldValue) = model.presentation(owner).onEdit(query)
+    fun submit() = model.presentation(owner).onSearch()
+    fun retry() = model.presentation(owner).onRetry()
 
     fun finish() {
         while (worker.isNotEmpty()) worker.removeFirst()()

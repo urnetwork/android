@@ -229,6 +229,7 @@
     <string name="bot_sessions_refused">رُفض الوصول إلى سجل الجلسات.</string>
     <string name="bot_sessions_returned_matches">النتائج المطابقة المُعادة: %1$d</string>
     <string name="bot_sessions_run_id">الجلسة %1$s</string>
+    <string name="bot_sessions_search_action">ابحث</string>
     <string name="bot_sessions_search_field">البحث في الجلسات</string>
     <string name="bot_sessions_search_prompt">ابحث في سجل الجلسات على هذا الجهاز.</string>
     <string name="bot_sessions_title">الجلسات</string>

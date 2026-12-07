@@ -5,6 +5,8 @@ import com.bringyour.network.ui.components.WindowRegion
 import java.time.LocalDate
 import java.time.ZoneOffset
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class BotSessionsPresentationTest {
@@ -28,6 +30,22 @@ class BotSessionsPresentationTest {
         val large = botSessionsGroups(rows, today, zone)
         assertEquals(BotSessionsPeriod.Date(today), large.first().period)
         assertEquals(rows, large.flatMap { it.rows })
+    }
+
+    @Test
+    fun compactEarlierGroupsOpenOnlyForAnExplicitExpansionOrTheVisibleResizeAnchor() {
+        val match = BotSessionMatch(sessionFixtureId(1), null, null, 0)
+        val earlier = BotSessionsGroup(BotSessionsPeriod.Earlier, listOf(match))
+        val week = earlier.copy(period = BotSessionsPeriod.PastWeek)
+        for (group in listOf(earlier, week)) {
+            assertFalse(group.showsRows(compact = true, userExpanded = false, anchorGroup = null))
+            assertFalse(group.showsRows(compact = true, userExpanded = false, anchorGroup = "other group"))
+            assertTrue(group.showsRows(compact = true, userExpanded = true, anchorGroup = null))
+            assertTrue(group.showsRows(compact = true, userExpanded = false, anchorGroup = group.key))
+            assertTrue(group.showsRows(compact = false, userExpanded = false, anchorGroup = null))
+        }
+        assertTrue(earlier.copy(period = BotSessionsPeriod.Yesterday)
+            .showsRows(compact = true, userExpanded = false, anchorGroup = null))
     }
 
     @Test

@@ -229,6 +229,7 @@
     <string name="bot_sessions_refused">Oturum geçmişine erişim reddedildi.</string>
     <string name="bot_sessions_returned_matches">Bulunan eşleşmeler: %1$d</string>
     <string name="bot_sessions_run_id">Oturum %1$s</string>
+    <string name="bot_sessions_search_action">Ara</string>
     <string name="bot_sessions_search_field">Oturumları ara</string>
     <string name="bot_sessions_search_prompt">Bu cihazdaki oturum geçmişinde arama yapın.</string>
     <string name="bot_sessions_title">Oturumlar</string>

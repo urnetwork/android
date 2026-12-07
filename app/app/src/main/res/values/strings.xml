@@ -232,6 +232,7 @@
     <string name="bot_sessions_refused">Session history access was refused.</string>
     <string name="bot_sessions_returned_matches">Returned matches: %1$d</string>
     <string name="bot_sessions_run_id">Session %1$s</string>
+    <string name="bot_sessions_search_action">Search</string>
     <string name="bot_sessions_search_field">Search sessions</string>
     <string name="bot_sessions_search_prompt">Search session history on this device.</string>
     <string name="bot_sessions_title">Sessions</string>

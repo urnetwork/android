@@ -229,6 +229,7 @@
     <string name="bot_sessions_refused">В доступе к истории сеансов отказано.</string>
     <string name="bot_sessions_returned_matches">Найдено совпадений: %1$d</string>
     <string name="bot_sessions_run_id">Сеанс %1$s</string>
+    <string name="bot_sessions_search_action">Найти</string>
     <string name="bot_sessions_search_field">Найти сеансы</string>
     <string name="bot_sessions_search_prompt">Ищите в истории сеансов на этом устройстве.</string>
     <string name="bot_sessions_title">Сеансы</string>

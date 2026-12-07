@@ -229,6 +229,7 @@
     <string name="bot_sessions_refused">세션 기록에 대한 접근이 거부되었습니다.</string>
     <string name="bot_sessions_returned_matches">반환된 검색 결과: %1$d</string>
     <string name="bot_sessions_run_id">세션 %1$s</string>
+    <string name="bot_sessions_search_action">검색하기</string>
     <string name="bot_sessions_search_field">세션 검색</string>
     <string name="bot_sessions_search_prompt">이 기기의 세션 기록을 검색하세요.</string>
     <string name="bot_sessions_title">세션</string>

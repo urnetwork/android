@@ -229,6 +229,7 @@
     <string name="bot_sessions_refused">Δεν επιτράπηκε η πρόσβαση στο ιστορικό συνεδριών.</string>
     <string name="bot_sessions_returned_matches">Αποτελέσματα που βρέθηκαν: %1$d</string>
     <string name="bot_sessions_run_id">Συνεδρία %1$s</string>
+    <string name="bot_sessions_search_action">Αναζητήστε</string>
     <string name="bot_sessions_search_field">Αναζήτηση συνεδριών</string>
     <string name="bot_sessions_search_prompt">Αναζητήστε στο ιστορικό συνεδριών σε αυτή τη συσκευή.</string>
     <string name="bot_sessions_title">Συνεδρίες</string>
