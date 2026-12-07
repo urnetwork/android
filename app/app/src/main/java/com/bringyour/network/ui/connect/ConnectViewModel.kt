@@ -29,6 +29,7 @@ import com.bringyour.network.ui.theme.BrandGreen
 import com.bringyour.network.ui.theme.BrandPink
 import com.bringyour.network.ui.theme.BrandRed
 import com.bringyour.network.ui.theme.BrandYellow
+import com.bringyour.network.ui.theme.ConnectGridEvaluating
 import com.bringyour.sdk.ConnectGrid
 import com.bringyour.sdk.ConnectLocation
 import com.bringyour.sdk.ContractStatus
@@ -543,10 +544,12 @@ internal constructor(
     }
 
     // the connecting grid's dots, inside the connect shape: the brand's own
-    // colors in both themes
+    // colors in both themes, but in evaluation the theme's (the brand's yellow
+    // in the dark theme, the grid's light grey in the light one), read when a
+    // dot takes its color
     val getStateColor: (ProviderPointState?) -> Color = { state ->
         when (state) {
-            ProviderPointState.IN_EVALUATION -> BrandYellow
+            ProviderPointState.IN_EVALUATION -> ConnectGridEvaluating
             ProviderPointState.EVALUATION_FAILED -> BrandRed
             ProviderPointState.NOT_ADDED -> BrandRed
             ProviderPointState.ADDED -> BrandGreen

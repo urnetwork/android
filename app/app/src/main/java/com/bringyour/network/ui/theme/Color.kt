@@ -65,6 +65,9 @@ val Green900 = Color(0xFF063102)
 // secondary text.
 val Dim100 = Color(0xFFE9EBEF)
 val Dim200 = Color(0xFFDCDFE4)
+// the connect shape's light grey grid: the globe's lines and the connecting
+// grid's dots in evaluation (owner, 2026-12-07: "use light gray grid not dark")
+val Dim300 = Color(0xFFC9CCD1)
 val Dim400 = Color(0xFFA9AEB6)
 val Dim700 = Color(0xFF4A4D52)
 
@@ -118,9 +121,10 @@ val QuickTileOffInk = Color(0xFFB8B8B8)
 // Inside the connect shape: the brand's own colors, the dark theme's values,
 // in both themes (owner, 2026-12-07: "use the real non dim brand colors for
 // the connect shape"). The disconnected button's circle and ring, the
-// connecting grid's dots and the connected button's big dots. Outside the
-// shape the light values hold: the drawer's Connect button is ButtonBlue,
-// under white text.
+// connecting grid's added and failed dots and the connected button's big
+// dots. The grid's dots in evaluation are its grey (ConnectGridEvaluating).
+// Outside the shape the light values hold: the drawer's Connect button is
+// ButtonBlue, under white text.
 val BrandBlue = Blue400
 val BrandRed = Red400
 val BrandPink = Pink300
@@ -175,6 +179,10 @@ class URColors(
     // the connect button's ring between its two blue circles: the page in the
     // dark theme, the shape's own color in the light one
     val connectRingGap: Color,
+    // the connecting grid's dots in evaluation: the brand's yellow in the dark
+    // theme, the grid's light grey in the light one, where the yellow is the
+    // shape's own color
+    val connectGridEvaluating: Color,
     // a faint wash over whatever is behind (4%): pills, the connect shape's tint
     val subtleOverlay: Color,
     // a stronger wash (10%): code and copy fields
@@ -290,6 +298,7 @@ val DarkURColors = URColors(
     barBackground = DarkPage,
     connectShape = Color(0x0AFFFFFF),
     connectRingGap = DarkPage,
+    connectGridEvaluating = BrandYellow,
     subtleOverlay = Color(0x0AFFFFFF),
     mediumOverlay = Color(0x1AFFFFFF),
     border = Color(0x1FFFFFFF),
@@ -362,6 +371,7 @@ val LightURColors = URColors(
     // the owner's call
     connectShape = Yellow200,
     connectRingGap = Yellow200,
+    connectGridEvaluating = Dim300,
     subtleOverlay = Color(0x0A101010),
     mediumOverlay = Color(0x1A101010),
     border = Color(0x1F101010),
@@ -445,6 +455,7 @@ val SheetCardBackground: Color get() = URTheme.colors.sheetCardBackground
 val BarBackground: Color get() = URTheme.colors.barBackground
 val ConnectShape: Color get() = URTheme.colors.connectShape
 val ConnectRingGap: Color get() = URTheme.colors.connectRingGap
+val ConnectGridEvaluating: Color get() = URTheme.colors.connectGridEvaluating
 val SubtleOverlay: Color get() = URTheme.colors.subtleOverlay
 val MediumOverlay: Color get() = URTheme.colors.mediumOverlay
 val MainBorderBase: Color get() = URTheme.colors.border
