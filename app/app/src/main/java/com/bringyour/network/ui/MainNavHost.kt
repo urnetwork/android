@@ -145,6 +145,8 @@ import com.bringyour.network.ui.connect.ConnectScreen
 import com.bringyour.network.ui.connect.ConnectViewModel
 import com.bringyour.network.ui.feedback.FeedbackScreen
 import com.bringyour.network.ui.feedback.RateUrnetworkScreen
+import com.bringyour.network.ui.bot.agents.BotAgentsFeedRoute
+import com.bringyour.network.ui.bot.agents.botAgentsScreens
 import com.bringyour.network.ui.bot.BotHomeScreen
 import com.bringyour.network.ui.burner.BurnerStartPanes
 import com.bringyour.network.ui.burner.burnerScreens
@@ -1833,8 +1835,9 @@ fun MainNavContent(
                 exitTransition = { ExitTransition.None }
             ) {
                 composable<Route.BotHome> {
-                    BotHomeScreen()
+                    BotHomeScreen(onOpenAgents = { navController.navigate(BotAgentsFeedRoute) })
                 }
+                botAgentsScreens(navController)
             }
 
             composable<Route.SupportConversation>(
