@@ -883,6 +883,7 @@
     <string name="kill_switch_exception">Исключение для Kill switch</string>
     <string name="kill_switch_exception_smtp_detail">Пока VPN подключён, IPv6 маршрутизируется через URnetwork так же, как IPv4. Исходящий SMTP через TCP-порт 25 идёт в обход VPN, даже если Kill switch включён, и может раскрыть ваш локальный публичный IP этим почтовым серверам. SMTP на портах 465 и 587 остаётся в VPN и обязан устанавливать TLS.</string>
     <string name="kill_switch_exception_unrecognized_encrypted">Когда Kill switch выключен, трафик, который правила безопасности URnetwork не пропускают в сеть, например нераспознанные зашифрованные протоколы, идёт в обход VPN и использует ваш локальный публичный IP. Когда Kill switch включён, такой трафик блокируется.</string>
+    <string name="kill_switch_notice">Kill switch включён</string>
     <string name="launch">Запустить</string>
     <string name="leaderboard">Таблица лидеров</string>
     <string name="leaderboard_description">Таблица лидеров представляет собой сумму последних 4 платежей. Она обновляется в каждом платежном цикле.</string>

@@ -96,7 +96,10 @@ class SettingsViewModel @Inject constructor(
     private val _isDeletingAccount = MutableStateFlow(false)
     val isDeletingAccount: StateFlow<Boolean> = _isDeletingAccount
 
-    private val _routeLocal = MutableStateFlow(false)
+    // the kill switch is route local off, and it is off by default (product
+    // decision 2026-10-02): the toggle shows it off until the device says
+    // otherwise, and while there is no device
+    private val _routeLocal = MutableStateFlow(true)
     val routeLocal: StateFlow<Boolean> = _routeLocal
 
     var notificationsPermanentlyDenied by mutableStateOf(false)
@@ -747,7 +750,7 @@ class SettingsViewModel @Inject constructor(
         )
         removeDeviceChangeListener = deviceManager.addDeviceChangeListener { device ->
             viewModelScope.launch {
-                _routeLocal.value = device?.routeLocal == true
+                _routeLocal.value = device?.routeLocal ?: true
                 _providePaused.value = device?.providePaused == true
                 _provideMode.value = device?.provideMode ?: Sdk.ProvideModeNone
                 controllerOwner.setDevice(device)

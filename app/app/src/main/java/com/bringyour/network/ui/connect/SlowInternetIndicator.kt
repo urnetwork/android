@@ -42,6 +42,7 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Constraints
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.Lifecycle
@@ -61,13 +62,13 @@ import com.bringyour.network.ui.theme.Green
 import com.bringyour.network.ui.theme.MainTextBase
 import kotlinx.coroutines.delay
 
-/** The pill's outline: the 35% amber the island draws around a Live Activity. */
-private val SlowInternetPillOutline = Amber.copy(alpha = 0.35f)
+/** The pill's outline: the 35% amber the island draws around a Live Activity. Also the kill switch notice's. */
+internal val SlowInternetPillOutline = Amber.copy(alpha = 0.35f)
 
 // the design's sizes in the system font, the island's (the app's font ships
 // no semibold); tabular digits so a changing number keeps its width. The
 // recovered copy is set like the numbers
-private val SlowInternetLabelStyle = TextStyle(fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
+internal val SlowInternetLabelStyle = TextStyle(fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
 private val SlowInternetNumberStyle = TextStyle(fontSize = 13.sp, fontWeight = FontWeight.SemiBold, fontFeatureSettings = "tnum")
 private val SlowInternetArrowStyle = TextStyle(fontSize = 10.sp, fontWeight = FontWeight.Bold)
 
@@ -96,6 +97,10 @@ private const val SLOW_INTERNET_PILL_CHANGE_MILLIS = 350
  * only a return to normal seen on screen is a recovery. While the slow
  * content shows on the visible screen, [setPillVisible] has its numbers read
  * again: they move without a report.
+ *
+ * [stackGap] is the room under the pill while it is drawn, for a notice
+ * stacked under it (KillSwitchNotice): it goes with the pill, so the notice
+ * takes the pill's spot when the pill is not up.
  */
 @Composable
 fun SlowInternetPill(
@@ -104,6 +109,7 @@ fun SlowInternetPill(
     hidden: Boolean,
     setPillVisible: (Boolean) -> Unit,
     modifier: Modifier = Modifier,
+    stackGap: Dp = 0.dp,
 ) {
     // each stop of the screen starts the pill below over, from nothing; the
     // stopped screen does not redraw, so it does as the screen returns
@@ -174,6 +180,7 @@ fun SlowInternetPill(
 
                 Row(
                     modifier = Modifier
+                        .padding(bottom = stackGap)
                         .clearAndSetSemantics { contentDescription = description }
                         .background(Color.Black)
                         .border(1.dp, SlowInternetPillOutline)

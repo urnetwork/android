@@ -883,6 +883,7 @@
     <string name="kill_switch_exception">断网保护例外</string>
     <string name="kill_switch_exception_smtp_detail">VPN 连接期间，IPv6 与 IPv4 一样经由 URnetwork 路由。即使开启了断网保护，通过 TCP 端口 25 的出站 SMTP 也会绕过 VPN，这可能会向相应邮件服务器暴露您本地的公网 IP。端口 465 和 587 上的 SMTP 仍在 VPN 内，并且必须建立 TLS。</string>
     <string name="kill_switch_exception_unrecognized_encrypted">关闭断网保护时，被 URnetwork 安全规则挡在网络之外的流量（例如无法识别的加密协议）会绕过 VPN 并使用您本地的公网 IP。开启断网保护时，这些流量会被阻止。</string>
+    <string name="kill_switch_notice">断网保护已开启</string>
     <string name="launch">启动</string>
     <string name="leaderboard">排行榜</string>
     <string name="leaderboard_description">排行榜是最近 4 次付款的总和。它会在每个付款周期更新。</string>

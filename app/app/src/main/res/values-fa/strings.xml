@@ -883,6 +883,7 @@
     <string name="kill_switch_exception">استثنای کلید قطع اضطراری</string>
     <string name="kill_switch_exception_smtp_detail">وقتی VPN متصل است، IPv6 نیز مانند IPv4 از طریق URnetwork مسیریابی می‌شود. SMTP خروجی روی پورت TCP 25، حتی وقتی کلید قطع اضطراری روشن است، VPN را دور می‌زند و ممکن است IP عمومی محلی شما را برای آن سرورهای ایمیل آشکار کند. SMTP روی پورت‌های 465 و 587 در VPN باقی می‌ماند و باید TLS برقرار کند.</string>
     <string name="kill_switch_exception_unrecognized_encrypted">وقتی کلید قطع اضطراری خاموش است، ترافیکی که قوانین ایمنی URnetwork آن را از شبکه دور نگه می‌دارند، مانند پروتکل‌های رمزنگاری‌شدهٔ شناسایی‌نشده، VPN را دور می‌زند و از IP عمومی محلی شما استفاده می‌کند. وقتی کلید قطع اضطراری روشن است، این ترافیک مسدود می‌شود.</string>
+    <string name="kill_switch_notice">کلید قطع اضطراری روشن است</string>
     <string name="launch">ورود</string>
     <string name="leaderboard">جدول امتیازات</string>
     <string name="leaderboard_description">جدول امتیازات، مجموع 4 پرداخت آخر را نشان می‌دهد. این جدول در هر چرخهٔ پرداخت به‌روزرسانی می‌شود.</string>

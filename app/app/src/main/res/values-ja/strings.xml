@@ -883,6 +883,7 @@
     <string name="kill_switch_exception">キルスイッチの例外</string>
     <string name="kill_switch_exception_smtp_detail">VPN 接続中は、IPv6 も IPv4 と同様に URnetwork 経由でルーティングされます。TCP ポート 25 の送信 SMTP は、キルスイッチがオンでも VPN を経由しないため、あなたのローカルのパブリック IP がそれらのメールサーバーに知られる可能性があります。ポート 465 と 587 の SMTP は VPN 内にとどまり、TLS を確立する必要があります。</string>
     <string name="kill_switch_exception_unrecognized_encrypted">キルスイッチがオフのとき、URnetwork の安全ルールによってネットワークから除外されるトラフィック（認識できない暗号化プロトコルなど）は VPN を経由せず、あなたのローカルのパブリック IP を使います。キルスイッチがオンのときは、そのトラフィックはブロックされます。</string>
+    <string name="kill_switch_notice">キルスイッチがオン</string>
     <string name="launch">起動</string>
     <string name="leaderboard">リーダーボード</string>
     <string name="leaderboard_description">リーダーボードは過去4回の支払いの合計です。支払いサイクルごとに更新されます。</string>

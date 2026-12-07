@@ -883,6 +883,7 @@
     <string name="kill_switch_exception">Ngoại lệ của Kill switch</string>
     <string name="kill_switch_exception_smtp_detail">Khi VPN đã kết nối, IPv6 được định tuyến qua URnetwork giống như IPv4. SMTP gửi đi qua cổng TCP 25 sẽ đi vòng qua VPN, ngay cả khi Kill switch đang bật, điều này có thể làm lộ IP công khai cục bộ của bạn với các máy chủ thư đó. SMTP trên cổng 465 và 587 vẫn ở trong VPN và phải thiết lập TLS.</string>
     <string name="kill_switch_exception_unrecognized_encrypted">Khi Kill switch tắt, lưu lượng bị các quy tắc an toàn của URnetwork giữ ngoài mạng, chẳng hạn các giao thức mã hóa không nhận diện được, sẽ đi vòng qua VPN và dùng IP công khai cục bộ của bạn. Khi Kill switch bật, lưu lượng đó bị chặn.</string>
+    <string name="kill_switch_notice">Kill switch đang bật</string>
     <string name="launch">Khởi chạy</string>
     <string name="leaderboard">Bảng xếp hạng</string>
     <string name="leaderboard_description">Bảng xếp hạng là tổng của 4 khoản thanh toán gần nhất. Nó được cập nhật sau mỗi chu kỳ thanh toán.</string>
