@@ -54,8 +54,12 @@ class SidecarMemberEnrollment internal constructor(
     internal val expectedMemberId: String,
     private val isCurrent: () -> Boolean,
     private val sameCredentialMember: () -> Boolean,
+    private val isObservationCurrent: () -> Boolean = { false },
 ) {
     internal val current: Boolean get() = isCurrent()
+
+    /** Whether the host still holds the observed enrollment and sign-in, without a native read. */
+    internal val observationCurrent: Boolean get() = isObservationCurrent()
 
     /** Revalidates the stored sign-in on the read worker before and after native work. */
     internal fun verifiedForRead(): Boolean = current && sameCredentialMember() && current

@@ -159,6 +159,7 @@ class SdkSidecarHost @Inject constructor(
         val opened = appSession.value?.takeIf { it.sidecar === sidecar } ?: return null
         val signIn = teamSignIn(sidecar) ?: return null
         val appApi = signIn.api() ?: return null
+        val observation = opened.runningEnrollment.value
         val claim = appMemberClaim(opened) ?: return null
         val generation = opened.verifiedMemberGeneration() ?: return null
         return SidecarMemberEnrollment(
@@ -168,6 +169,8 @@ class SdkSidecarHost @Inject constructor(
                     runCatching { !appApi.hasAccountSignInNotice() }.getOrDefault(false)
             },
             sameCredentialMember = { appMemberClaim(opened) == claim },
+            // Use identity so returning to the same state cannot revive an older read.
+            isObservationCurrent = { signIn.current && opened.runningEnrollment.value === observation },
         ).takeIf { it.current }
     }
 
