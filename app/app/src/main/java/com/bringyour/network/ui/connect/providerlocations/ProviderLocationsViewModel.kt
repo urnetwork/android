@@ -205,15 +205,14 @@ class ProviderLocationsViewModel @Inject constructor(
 
     /**
      * Drops the provider from the connection and stops it being re-discovered
-     * for the rest of this connection. The row disappears when the sdk reports
-     * the window change; the local list is trimmed first so the swipe does not
-     * appear to snap back while that round trip happens.
+     * for the rest of this connection. The sdk drops its row at once and keeps
+     * it out until the window reports it gone (support inbox 10222), so the
+     * list here is only ever the sdk's.
      *
      * The vc moves the selection to the nearest provider when the removed one
      * was selected, so there is nothing to clear here.
      */
     fun removeProvider(clientId: String) {
-        _providerLocations.value = _providerLocations.value.filter { it.clientId != clientId }
         vc?.removeProvider(clientId)
     }
 

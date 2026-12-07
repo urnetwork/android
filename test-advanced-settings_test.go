@@ -247,7 +247,7 @@ func TestAdvancedRowChips(t *testing.T) {
 	advancedContainsInOrder(t, "the summary's read", read,
 		"val summary = localState.advancedSummary",
 		"for (i in 0 until (summary?.len() ?: 0L)) {",
-		"val item = summary.get(i) ?: continue",
+		"val item = summary?.get(i) ?: continue",
 		"kind = item.kind,",
 		"chips = chips,",
 	)
@@ -259,15 +259,21 @@ func TestAdvancedEditorSections(t *testing.T) {
 	ui := advancedKotlin(t, "ui/connect/AdvancedSettings.kt")
 	sheet := advancedFunction(t, ui, "fun AdvancedSettingsSheet(")
 	advancedContainsInOrder(t, "the editor", sheet,
+		"viewModel.openSpeedCheck()",
+		"onDispose { viewModel.closeSpeedCheck() }",
 		"containerColor = SheetBackground,",
 		"contentDescription = stringResource(id = R.string.close)",
 		"stringResource(id = R.string.advanced)",
 		"AdvancedProvidersSection(state, viewModel)",
 		"AdvancedExitTypeSection(",
-		"AdvancedSpeedCheckSection(viewModel)",
+		"AdvancedSpeedCheckSection(",
+		"speedCheck = viewModel.speedCheck,",
+		"test = viewModel::testConnectedProviders,",
+		"removeSlow = viewModel::removeSlowProviders,",
 		"R.string.advanced_mobile_carrier",
 		"R.string.advanced_carrier",
 		"R.string.advanced_carrier_any",
+		"if (viewModel.exitFilterStatus == Sdk.ExitFilterStatusCarrierUnsupported) {",
 		"R.string.advanced_carrier_note",
 		"R.string.advanced_excluded_locations",
 		"R.string.excluded_exit_locations",
@@ -308,19 +314,37 @@ func TestAdvancedEditorSections(t *testing.T) {
 	)
 	speed := advancedFunction(t, ui, "private fun AdvancedSpeedCheckSection(")
 	advancedContainsInOrder(t, "the speed check", speed,
+		"val running = speedCheck?.running == true",
 		"R.string.advanced_speed_check",
 		"R.string.advanced_speed_check_note",
-		"viewModel.testConnectedProviders()",
+		"onClick = test,",
+		"enabled = speedCheck != null && !running,",
 		"R.string.advanced_testing_providers else R.string.advanced_test_providers",
 		"R.string.widget_provider",
 		"R.string.advanced_latency",
 		"R.string.advanced_speed",
+		"if (speedCheck?.tested != true || rows.isEmpty()) {",
 		"R.string.advanced_speed_check_empty",
-		"R.string.dns_lookup_latency, result.latencyMillis",
-		"R.string.provide_share_speed_mbps, result.speedMbps",
-		"viewModel.removeSlowProviders()",
+		"val color = if (row.slow) Amber else TextPrimary",
+		"R.string.dns_lookup_latency, it",
+		"R.string.provide_share_speed_mbps, it",
+		"val canRemove = speedCheck?.hasSlowProviders == true && !running",
+		"TextButton(onClick = removeSlow, enabled = canRemove) {",
 		"R.string.advanced_remove_slow_providers",
 	)
+	// the carriers, with their providers
+	carriers := advancedFunction(t, ui, "private fun AdvancedCarrierPicker(")
+	advancedContainsInOrder(t, "the carrier picker", carriers,
+		`val any = CarrierChoice(carrierId = "", carrierName = "", providerCount = 0)`,
+		"for (carrier in listOf(any) + carriers) {",
+		"selected = carrier.carrierId == carrierId,",
+		"R.string.advanced_carrier_any",
+		"id = R.plurals.widget_provider_count,",
+		"count = carrier.providerCount,",
+	)
+	if !strings.Contains(sheet, "LaunchedEffect(selectedLocation) {\n            viewModel.loadCarriers(selectedLocation)") {
+		t.Error("the carrier picker does not ask for the carriers of the connection's location")
+	}
 }
 
 // Without Pro, turning on residential exits only or unique IP opens the
@@ -344,8 +368,13 @@ func TestAdvancedExitTypeIsPro(t *testing.T) {
 		"if (isPro || state.uniqueIp) {",
 		"setUniqueIp(!state.uniqueIp)",
 		"upgrade(Sdk.PaywallFeatureUniqueExit)",
-		`"upgrade_required" -> stringResource(id = R.string.advanced_residential_requires_pro)`,
-		`"no_residential_supply" -> stringResource(id = R.string.advanced_no_residential_supply)`,
+		"when (exitFilterStatus) {",
+		"Sdk.ExitFilterStatusUpgradeRequired -> {",
+		"AdvancedStatus(stringResource(id = R.string.advanced_residential_requires_pro))",
+		`TextButton(onClick = { upgrade("") }) {`,
+		"R.string.get_pro",
+		"Sdk.ExitFilterStatusNoResidentialSupply ->",
+		"AdvancedStatus(stringResource(id = R.string.advanced_no_residential_supply))",
 	)
 	sheet := advancedFunction(t, ui, "fun AdvancedSettingsSheet(")
 	if !strings.Contains(sheet, "navController.navigateToUpgrade(Sdk.PaywallEntryPointFeatureGate, feature)") {
@@ -389,9 +418,10 @@ func TestAdvancedFixedIpBackup(t *testing.T) {
 func TestAdvancedValuesAreTheSdks(t *testing.T) {
 	model := advancedKotlin(t, "ui/connect/AdvancedSettingsViewModel.kt")
 	for _, line := range []string{
-		"private val sdkWork = Channel<(LocalState) -> Unit>(Channel.UNLIMITED)",
+		"private val sdkWork = Channel<() -> Unit>(Channel.UNLIMITED)",
 		"viewModelScope.launch(Dispatchers.IO) {",
 		"for (work in sdkWork) {",
+		"deviceManager.asyncLocalState?.localState?.let(work)",
 		"localState?.addAdvancedProviderSettingsChangeListener {",
 		"reload()",
 		"removeDeviceChangeListener = deviceManager.addDeviceChangeListener {",
@@ -415,6 +445,8 @@ func TestAdvancedValuesAreTheSdks(t *testing.T) {
 		"carrierName = localState.carrierName,",
 		"fixedIpBackup = localState.fixedIpBackup,",
 		"advancedSub?.close()",
+		"exitFilterSub?.close()",
+		"closeSpeedCheck()",
 		"sdkWork.close()",
 	} {
 		if !strings.Contains(model, line) {
@@ -514,5 +546,59 @@ func TestAdvancedStringsAreInTheCatalogs(t *testing.T) {
 				}
 			}
 		}
+	}
+}
+
+// The sdk's milestone 2 (sdk b01066b9): the exit filter status from the device
+// and its listener, the carriers from Api.FindProviderCarriers for the
+// connection's location, and the speed check's view controller, held while
+// the editor is open and read again on every signal. The speed shows in Mbps
+// (bytes per second times 8 over a million); every rule (slow, what to remove)
+// is the sdk's.
+func TestAdvancedMilestoneTwo(t *testing.T) {
+	model := advancedKotlin(t, "ui/connect/AdvancedSettingsViewModel.kt")
+	for _, line := range []string{
+		"var exitFilterStatus by mutableStateOf(Sdk.ExitFilterStatusNone)",
+		"exitFilterSub = device?.addExitFilterStatusChangeListener { status ->",
+		"val status = device.exitFilterStatus",
+		"api.findProviderCarriers(Sdk.findProviderCarriersArgsForLocation(location)) { result, err ->",
+		"carrierName = carrier.name,",
+		"providerCount = carrier.providerCount.toInt(),",
+		"if (request == carriersRequest) {",
+		"val vc = device.openProviderSpeedCheckViewController() ?: return",
+		"speedCheckSub = vc.addListener {",
+		"reloadSpeedCheck(vc)",
+		"vc.start()",
+		"vc.stop()",
+		"device?.closeViewController(vc)",
+		"running = vc.running,",
+		"tested = vc.tested,",
+		"hasSlowProviders = vc.hasSlowProviders,",
+		"latencyMillis = if (result.hasLatency) result.latencyMillis.roundToInt() else null,",
+		"speedMbps = if (result.hasSpeed) (result.speedBytesPerSecond * 8 / 1e6).roundToInt() else null,",
+		"slow = result.slow,",
+		"sdkWork.trySend { vc.testConnectedProviders() }",
+		"sdkWork.trySend { vc.removeSlowProviders() }",
+	} {
+		if !strings.Contains(model, line) {
+			t.Errorf("AdvancedSettingsViewModel lost %q", line)
+		}
+	}
+	// both drawer arrangements give the editor the connection's location
+	actions := advancedKotlin(t, "ui/connect/ConnectActions.kt")
+	screen := advancedKotlin(t, "ui/connect/ConnectScreen.kt")
+	if !strings.Contains(actions, "selectedLocation = selectedLocation,\n                    )") ||
+		!strings.Contains(screen, "selectedLocation = connectViewModel.selectedLocation,") {
+		t.Error("the Advanced row does not get the connection's location")
+	}
+}
+
+// A removed provider's row is the sdk's to drop (support inbox 10222): the
+// provider list trims nothing of its own.
+func TestAdvancedRemovedProviderIsTheSdks(t *testing.T) {
+	model := advancedKotlin(t, "ui/connect/providerlocations/ProviderLocationsViewModel.kt")
+	remove := advancedFunction(t, model, "fun removeProvider(")
+	if strings.Contains(remove, "_providerLocations.value =") || !strings.Contains(remove, "vc?.removeProvider(clientId)") {
+		t.Errorf("removeProvider trims the rows itself: %s", remove)
 	}
 }

@@ -6,8 +6,11 @@ import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.bringyour.network.DeviceManager
+import com.bringyour.network.ui.connection_region.platformCountryName
 import com.bringyour.sdk.ConnectLocation
+import com.bringyour.sdk.DeviceLocal
 import com.bringyour.sdk.LocalState
+import com.bringyour.sdk.ProviderSpeedCheckViewController
 import com.bringyour.sdk.Sdk
 import com.bringyour.sdk.Sub
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -15,6 +18,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.launch
 import javax.inject.Inject
+import kotlin.math.roundToInt
 
 /**
  * One chip of the connect drawer's Advanced row: an item of the sdk's summary
@@ -50,40 +54,54 @@ data class AdvancedSettingsState(
     val chips: List<AdvancedSummaryChip>,
 )
 
-/** A connected provider's speed check result. */
-data class ProviderSpeedResult(
-    val providerName: String,
-    val latencyMillis: Int,
-    val speedMbps: Int,
+/**
+ * A connected provider's speed check row (sdk ProviderSpeedResult): where it
+ * is, its latency and speed when measured, and whether it is slow compared
+ * with the rest.
+ */
+data class ProviderSpeedRow(
+    val place: String,
+    val latencyMillis: Int?,
+    val speedMbps: Int?,
+    val slow: Boolean,
 )
 
-/** A carrier the carrier picker offers. */
+/** The speed check as its view controller has it. */
+data class ProviderSpeedCheckState(
+    val running: Boolean,
+    // whether a test has completed: before one the table has no rows to show
+    val tested: Boolean,
+    val rows: List<ProviderSpeedRow>,
+    val hasSlowProviders: Boolean,
+)
+
+/** A carrier the carrier picker offers: from the sdk's carrier list. */
 data class CarrierChoice(
     val carrierId: String,
     val carrierName: String,
+    val providerCount: Int,
 )
 
 /**
  * The advanced provider settings: the connect drawer's Advanced row and its
  * editor. They live in the account's local state (LocalState, sdk
  * advanced_provider_settings.go), and every rule is the sdk's: the setters
- * clamp the counts and move the other one, the summary decides the chips, and
- * a sign-out clears them. The connection sees them through the performance
- * profile, which ConnectViewModel builds with the sdk and builds again on the
- * same change listener.
+ * clamp the counts and move the other one, the summary decides the chips, the
+ * speed check decides which providers are slow, and a sign-out clears them.
+ * The connection sees them through the performance profile, which
+ * ConnectViewModel builds with the sdk and builds again on the same change
+ * listener.
  *
  * Every sdk call runs off the main thread, one at a time in the order made
  * (one consumer of [sdkWork]), so a quick run of stepper taps lands in order;
- * a stepper step reads the stored count when it runs, so each tap counts. The
- * state is read again, and published on the main thread, whenever the sdk's
- * listener fires (any change in this process, a sign-out), and when the
- * signed-in device changes.
- *
- * The speed check, the carrier list and the exit filter status (the editor's
- * notes on why an exit type cannot be met) are the sdk's next milestone: their
- * state is here, with nothing behind it until those calls land
- * (Device.GetExitFilterStatus and its listener; the speed check and carrier
- * list calls).
+ * a stepper step reads the stored count when it runs, so each tap counts.
+ * What the sdk reads is published on the main thread: the settings again
+ * whenever the sdk's listener fires (any change in this process, a sign-out)
+ * and when the signed-in device changes; the exit filter status
+ * (Device.GetExitFilterStatus) as the device reports it; the speed check's
+ * state while the editor holds its view controller ([openSpeedCheck] to
+ * [closeSpeedCheck]); and the carriers the carrier picker asked for
+ * (Api.FindProviderCarriers), the latest ask's only.
  */
 @HiltViewModel
 class AdvancedSettingsViewModel @Inject constructor(
@@ -95,42 +113,41 @@ class AdvancedSettingsViewModel @Inject constructor(
         private set
 
     /**
-     * Why the chosen exit type cannot be met, as the sdk will report it
-     * (Device.GetExitFilterStatus): "" (it can), "upgrade_required",
-     * "no_residential_supply" or "carrier_unsupported". Main thread.
+     * Why the chosen exit type or carrier cannot be met, as the device reports
+     * it (Device.GetExitFilterStatus): Sdk.ExitFilterStatusNone, or
+     * ExitFilterStatusUpgradeRequired, ExitFilterStatusNoResidentialSupply or
+     * ExitFilterStatusCarrierUnsupported. Main thread.
      */
-    var exitFilterStatus by mutableStateOf("")
+    var exitFilterStatus by mutableStateOf(Sdk.ExitFilterStatusNone)
         private set
 
-    /** Whether the speed check can run: once the sdk offers it. */
-    var canTestProviders by mutableStateOf(false)
+    /** The speed check, null while the editor does not hold it. Main thread. */
+    var speedCheck by mutableStateOf<ProviderSpeedCheckState?>(null)
         private set
 
-    var testingProviders by mutableStateOf(false)
-        private set
-
-    /** The last speed check's results, one per connected provider. */
-    var speedResults by mutableStateOf<List<ProviderSpeedResult>>(listOf())
-        private set
-
-    /** The carriers the picker offers besides Any: from the sdk's carrier list. */
+    /** The carriers of the last carrier list asked for, besides Any. Main thread. */
     var carriers by mutableStateOf<List<CarrierChoice>>(listOf())
         private set
 
     // the sdk work, in order, off the main thread
-    private val sdkWork = Channel<(LocalState) -> Unit>(Channel.UNLIMITED)
+    private val sdkWork = Channel<() -> Unit>(Channel.UNLIMITED)
 
     // main thread
     private var subscribedLocalState: LocalState? = null
     private var advancedSub: Sub? = null
+    private var subscribedDevice: DeviceLocal? = null
+    private var exitFilterSub: Sub? = null
+    private var speedCheckDevice: DeviceLocal? = null
+    private var speedCheckVc: ProviderSpeedCheckViewController? = null
+    private var speedCheckSub: Sub? = null
+    private var carriersRequest = 0
 
     private val removeDeviceChangeListener: () -> Unit
 
     init {
         viewModelScope.launch(Dispatchers.IO) {
             for (work in sdkWork) {
-                val localState = deviceManager.asyncLocalState?.localState ?: continue
-                runCatching { work(localState) }
+                runCatching { work() }
             }
         }
         removeDeviceChangeListener = deviceManager.addDeviceChangeListener {
@@ -139,7 +156,7 @@ class AdvancedSettingsViewModel @Inject constructor(
         subscribe()
     }
 
-    // follows the current local state's changes, and reads it
+    // follows the current local state's and device's changes, and reads them
     private fun subscribe() {
         val localState = deviceManager.asyncLocalState?.localState
         if (localState !== subscribedLocalState) {
@@ -149,11 +166,39 @@ class AdvancedSettingsViewModel @Inject constructor(
             }
             subscribedLocalState = localState
         }
+        val device = deviceManager.device
+        if (device !== subscribedDevice) {
+            exitFilterSub?.close()
+            exitFilterSub = device?.addExitFilterStatusChangeListener { status ->
+                viewModelScope.launch(Dispatchers.Main) {
+                    if (subscribedDevice === device) {
+                        exitFilterStatus = status
+                    }
+                }
+            }
+            subscribedDevice = device
+            exitFilterStatus = Sdk.ExitFilterStatusNone
+            if (device != null) {
+                sdkWork.trySend {
+                    val status = device.exitFilterStatus
+                    viewModelScope.launch(Dispatchers.Main) {
+                        if (subscribedDevice === device) {
+                            exitFilterStatus = status
+                        }
+                    }
+                }
+            }
+            // the speed check is of one device's connection
+            if (speedCheckVc != null) {
+                closeSpeedCheck()
+                openSpeedCheck()
+            }
+        }
         reload()
     }
 
     private fun reload() {
-        sdkWork.trySend { localState ->
+        withLocalState { localState ->
             val read = read(localState)
             viewModelScope.launch(Dispatchers.Main) {
                 state = read
@@ -161,11 +206,18 @@ class AdvancedSettingsViewModel @Inject constructor(
         }
     }
 
+    // work on the current local state, in order, off the main thread
+    private fun withLocalState(work: (LocalState) -> Unit) {
+        sdkWork.trySend {
+            deviceManager.asyncLocalState?.localState?.let(work)
+        }
+    }
+
     private fun read(localState: LocalState): AdvancedSettingsState {
         val summary = localState.advancedSummary
         val chips = mutableListOf<AdvancedSummaryChip>()
         for (i in 0 until (summary?.len() ?: 0L)) {
-            val item = summary.get(i) ?: continue
+            val item = summary?.get(i) ?: continue
             chips.add(
                 AdvancedSummaryChip(
                     kind = item.kind,
@@ -192,31 +244,26 @@ class AdvancedSettingsViewModel @Inject constructor(
         )
     }
 
-    // a change, in order; the listener then reloads
-    private fun change(work: (LocalState) -> Unit) {
-        sdkWork.trySend(work)
-    }
-
     /** One more (or one fewer, with [step] -1) of the fewest providers. */
-    fun stepMinProviders(step: Int) = change { localState ->
+    fun stepMinProviders(step: Int) = withLocalState { localState ->
         localState.setMinProviders(localState.minProviders + step)
     }
 
     /** One more (or one fewer, with [step] -1) of the most providers. */
-    fun stepMaxProviders(step: Int) = change { localState ->
+    fun stepMaxProviders(step: Int) = withLocalState { localState ->
         localState.setMaxProviders(localState.maxProviders + step)
     }
 
-    fun setResidentialOnly(residentialOnly: Boolean) = change { localState ->
+    fun setResidentialOnly(residentialOnly: Boolean) = withLocalState { localState ->
         localState.setResidentialOnly(residentialOnly)
     }
 
-    fun setUniqueIp(uniqueIp: Boolean) = change { localState ->
+    fun setUniqueIp(uniqueIp: Boolean) = withLocalState { localState ->
         localState.setUniqueIp(uniqueIp)
     }
 
     /** One carrier, or any with an empty [carrierId]. */
-    fun setCarrier(carrierId: String, carrierName: String) = change { localState ->
+    fun setCarrier(carrierId: String, carrierName: String) = withLocalState { localState ->
         localState.setCarrier(carrierId, carrierName)
     }
 
@@ -224,28 +271,131 @@ class AdvancedSettingsViewModel @Inject constructor(
     fun canBeFixedIpBackup(location: ConnectLocation): Boolean = Sdk.canBeFixedIpBackup(location)
 
     /** Fixed IP's backup, or none with null. */
-    fun setFixedIpBackup(location: ConnectLocation?) = change { localState ->
+    fun setFixedIpBackup(location: ConnectLocation?) = withLocalState { localState ->
         localState.setFixedIpBackup(location)
     }
 
-    fun resetToDefaults() = change { localState ->
+    fun resetToDefaults() = withLocalState { localState ->
         localState.resetAdvancedToDefaults()
     }
 
     /**
-     * Measures each connected provider with the sdk's speed check, which lands
-     * in the sdk's next milestone: until then [canTestProviders] is false and
-     * the editor's button is off.
+     * Asks for the carriers where a connection to [location] would draw (best
+     * available for null). A later ask replaces an earlier one's answer.
      */
-    fun testConnectedProviders() {}
+    fun loadCarriers(location: ConnectLocation?) {
+        val api = deviceManager.networkSpace?.api ?: return
+        val request = ++carriersRequest
+        carriers = listOf()
+        api.findProviderCarriers(Sdk.findProviderCarriersArgsForLocation(location)) { result, err ->
+            val list = result?.carriers
+            val found = mutableListOf<CarrierChoice>()
+            if (err == null) {
+                for (i in 0 until (list?.len() ?: 0L)) {
+                    val carrier = list?.get(i) ?: continue
+                    found.add(
+                        CarrierChoice(
+                            carrierId = carrier.carrierId,
+                            carrierName = carrier.name,
+                            providerCount = carrier.providerCount.toInt(),
+                        )
+                    )
+                }
+            }
+            viewModelScope.launch(Dispatchers.Main) {
+                if (request == carriersRequest) {
+                    carriers = found
+                }
+            }
+        }
+    }
 
-    /** Drops the slow providers the last speed check found: with the speed check. */
-    fun removeSlowProviders() {}
+    /**
+     * Holds the speed check's view controller for the editor
+     * (Device.OpenProviderSpeedCheckViewController), and follows it.
+     */
+    fun openSpeedCheck() {
+        if (speedCheckVc != null) {
+            return
+        }
+        val device = deviceManager.device ?: return
+        val vc = device.openProviderSpeedCheckViewController() ?: return
+        speedCheckDevice = device
+        speedCheckVc = vc
+        speedCheckSub = vc.addListener {
+            reloadSpeedCheck(vc)
+        }
+        vc.start()
+        reloadSpeedCheck(vc)
+    }
+
+    /** Lets the speed check's view controller go, as the editor closes. */
+    fun closeSpeedCheck() {
+        val vc = speedCheckVc ?: return
+        val device = speedCheckDevice
+        speedCheckSub?.close()
+        speedCheckSub = null
+        speedCheckVc = null
+        speedCheckDevice = null
+        speedCheck = null
+        vc.stop()
+        device?.closeViewController(vc)
+    }
+
+    // the speed check's state again: its listener is a signal only
+    private fun reloadSpeedCheck(vc: ProviderSpeedCheckViewController) {
+        sdkWork.trySend {
+            val results = vc.results
+            val rows = mutableListOf<ProviderSpeedRow>()
+            for (i in 0 until (results?.len() ?: 0L)) {
+                val result = results?.get(i) ?: continue
+                val country = platformCountryName(result.countryCode.orEmpty()).ifEmpty { result.country.orEmpty() }
+                rows.add(
+                    ProviderSpeedRow(
+                        place = listOf(result.city.orEmpty().ifEmpty { result.region.orEmpty() }, country)
+                            .filter { it.isNotEmpty() }
+                            .distinct()
+                            .joinToString(", "),
+                        latencyMillis = if (result.hasLatency) result.latencyMillis.roundToInt() else null,
+                        // bits per second over a million: Mbps
+                        speedMbps = if (result.hasSpeed) (result.speedBytesPerSecond * 8 / 1e6).roundToInt() else null,
+                        slow = result.slow,
+                    )
+                )
+            }
+            val read = ProviderSpeedCheckState(
+                running = vc.running,
+                tested = vc.tested,
+                rows = rows,
+                hasSlowProviders = vc.hasSlowProviders,
+            )
+            viewModelScope.launch(Dispatchers.Main) {
+                if (speedCheckVc === vc) {
+                    speedCheck = read
+                }
+            }
+        }
+    }
+
+    /** Measures each connected provider: the speed check's Test connected providers. */
+    fun testConnectedProviders() {
+        val vc = speedCheckVc ?: return
+        sdkWork.trySend { vc.testConnectedProviders() }
+    }
+
+    /** Disconnects the providers the speed check found slow. */
+    fun removeSlowProviders() {
+        val vc = speedCheckVc ?: return
+        sdkWork.trySend { vc.removeSlowProviders() }
+    }
 
     override fun onCleared() {
+        closeSpeedCheck()
         removeDeviceChangeListener()
         advancedSub?.close()
         advancedSub = null
+        exitFilterSub?.close()
+        exitFilterSub = null
         sdkWork.close()
         super.onCleared()
     }
