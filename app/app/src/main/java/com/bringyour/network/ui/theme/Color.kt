@@ -115,6 +115,19 @@ val ReferralCopiedInk = Color(0xFF08240F)
 val QuickTileOff = Color(0xFF3A3A3C)
 val QuickTileOffInk = Color(0xFFB8B8B8)
 
+// Inside the connect shape: the brand's own colors, the dark theme's values,
+// in both themes (owner, 2026-12-07: "use the real non dim brand colors for
+// the connect shape"). The disconnected button's circle and ring, the
+// connecting grid's dots and the connected button's big dots. Outside the
+// shape the light values hold: the drawer's Connect button is ButtonBlue,
+// under white text.
+val BrandBlue = Blue400
+val BrandRed = Red400
+val BrandPink = Pink300
+val BrandGreen = Green300
+val BrandYellow = Yellow200
+val BrandBlueLight = Blue200
+
 // Pro gold. Reserved for the Pro entitlement across the product -- the profile ring
 // here, the network-name button on ur.io, the referral panel. Because it is used for
 // nothing else, gold reads as "this account is Pro" rather than as decoration.
@@ -157,9 +170,10 @@ class URColors(
     // the navigation bar and rail
     val barBackground: Color,
     // the connect button's stepped shape: 4% white over the page in the dark
-    // theme, a raised surface in the light one
+    // theme, the brand's light yellow in the light one
     val connectShape: Color,
-    // the connect button's ring between its two blue circles
+    // the connect button's ring between its two blue circles: the page in the
+    // dark theme, the shape's own color in the light one
     val connectRingGap: Color,
     // a faint wash over whatever is behind (4%): pills, the connect shape's tint
     val subtleOverlay: Color,
@@ -253,6 +267,13 @@ class URColors(
     val cursor: Color,
     // a field's typed text
     val fieldText: Color,
+    // text over a dark image or illustration (the sign-in carousel's
+    // paintings): white in the dark theme, the dark theme's pink in the light
+    // one, never the light theme's ink (OnImage.kt)
+    val onImageText: Color,
+    // the soft halo behind just that text's letters: none in the dark theme,
+    // ink at 90% in the light one
+    val onImageHalo: Color,
 )
 
 /**
@@ -318,6 +339,8 @@ val DarkURColors = URColors(
     stepperOutline = Color(0x59FFFFFF),
     cursor = Blue500,
     fieldText = Color(0xFFCCCCCC),
+    onImageText = Color.White,
+    onImageHalo = Color.Transparent,
 )
 
 /**
@@ -333,8 +356,12 @@ val LightURColors = URColors(
     tintedBackground = Dim100,
     sheetCardBackground = Dim200,
     barBackground = Dim100,
-    connectShape = Dim100,
-    connectRingGap = Dim100,
+    // the brand's light yellow (owner, 2026-12-07: "connect shape is
+    // yellow, background gray, outline of connect drawer is white"): ink
+    // text on it 16.9:1; the brand's blue circle inside it (BrandBlue) 2.8:1,
+    // the owner's call
+    connectShape = Yellow200,
+    connectRingGap = Yellow200,
     subtleOverlay = Color(0x0A101010),
     mediumOverlay = Color(0x1A101010),
     border = Color(0x1F101010),
@@ -383,6 +410,8 @@ val LightURColors = URColors(
     stepperOutline = Color(0x59101010),
     cursor = Blue500,
     fieldText = LightInk,
+    onImageText = Pink300,
+    onImageHalo = Color(0xE6101010),
 )
 
 /**
@@ -468,4 +497,6 @@ val ChipBackground: Color get() = URTheme.colors.chipBackground
 val TextSubtle: Color get() = URTheme.colors.textSubtle
 val StepperOutline: Color get() = URTheme.colors.stepperOutline
 val CursorColor: Color get() = URTheme.colors.cursor
+val OnImageText: Color get() = URTheme.colors.onImageText
+val OnImageHalo: Color get() = URTheme.colors.onImageHalo
 val FieldText: Color get() = URTheme.colors.fieldText
