@@ -42,6 +42,7 @@
     <string name="advanced_mobile_carrier">ผู้ให้บริการเครือข่ายมือถือ</string>
     <string name="advanced_more">เพิ่มจำนวน</string>
     <string name="advanced_no_residential_supply">ขณะนี้ไม่มีทางออกแบบที่อยู่อาศัยให้ใช้ที่นี่</string>
+    <string name="advanced_no_unique_supply">ขณะนี้ไม่มีทางออกที่ไม่ซ้ำให้ใช้ที่นี่</string>
     <string name="advanced_providers_note">โหมดเว็บและสตรีมมิงใช้ทั้งสองค่า โหมดอัตโนมัติใช้เฉพาะค่าสูงสุด</string>
     <string name="advanced_remove_slow_providers">นำผู้ให้บริการที่ช้าออก</string>
     <string name="advanced_reset_defaults">รีเซ็ตเป็นค่าเริ่มต้น</string>
@@ -56,6 +57,8 @@
     <string name="advanced_testing_providers">กำลังทดสอบ…</string>
     <string name="advanced_unique_ip">IP ที่ไม่ซ้ำ</string>
     <string name="advanced_unique_ip_note">ทางออกที่ไม่มีอุปกรณ์อื่นในเครือข่ายของคุณใช้</string>
+    <string name="advanced_unique_rate_limited">เปลี่ยนทางออกที่ไม่ซ้ำบ่อยเกินไป โปรดลองอีกครั้งในภายหลัง</string>
+    <string name="advanced_unused_with_unique_ip">ไม่ได้ใช้ขณะที่เปิด IP ที่ไม่ซ้ำ</string>
     <string name="allow_local_connections">เปิดให้เชื่อมต่อจากอุปกรณ์ในเครือข่ายเดียวกัน</string>
     <string name="allow_providing_cell">อนุญาตให้ให้บริการบนเครือข่ายมือถือ</string>
     <string name="allowed">อนุญาต</string>

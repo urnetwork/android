@@ -42,6 +42,7 @@
     <string name="advanced_mobile_carrier">モバイルキャリア</string>
     <string name="advanced_more">増やす</string>
     <string name="advanced_no_residential_supply">現在、ここで利用できる住宅用の出口はありません。</string>
+    <string name="advanced_no_unique_supply">現在、ここで利用できる固有の出口はありません。</string>
     <string name="advanced_providers_note">「ウェブ」と「ストリーミング」は両方を使い、「自動」は最大数のみを使います。</string>
     <string name="advanced_remove_slow_providers">遅いプロバイダーを外す</string>
     <string name="advanced_reset_defaults">デフォルトに戻す</string>
@@ -56,6 +57,8 @@
     <string name="advanced_testing_providers">テスト中…</string>
     <string name="advanced_unique_ip">固有IP</string>
     <string name="advanced_unique_ip_note">ネットワーク内の他のデバイスが使っていない出口です。</string>
+    <string name="advanced_unique_rate_limited">固有の出口の変更が多すぎます。しばらくしてからもう一度お試しください。</string>
+    <string name="advanced_unused_with_unique_ip">固有IPがオンの間は使用されません。</string>
     <string name="allow_local_connections">ローカル接続を許可</string>
     <string name="allow_providing_cell">携帯ネットワークでの提供を許可する</string>
     <string name="allowed">許可</string>

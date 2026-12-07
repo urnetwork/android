@@ -42,6 +42,7 @@
     <string name="advanced_mobile_carrier">Nhà mạng di động</string>
     <string name="advanced_more">Tăng</string>
     <string name="advanced_no_residential_supply">Hiện không có điểm thoát dân cư nào ở đây.</string>
+    <string name="advanced_no_unique_supply">Hiện không có điểm thoát riêng biệt nào ở đây.</string>
     <string name="advanced_providers_note">Web và Phát trực tuyến dùng cả hai. Tự động chỉ dùng mức tối đa.</string>
     <string name="advanced_remove_slow_providers">Xóa nhà cung cấp chậm</string>
     <string name="advanced_reset_defaults">Đặt lại về mặc định</string>
@@ -56,6 +57,8 @@
     <string name="advanced_testing_providers">Đang kiểm tra…</string>
     <string name="advanced_unique_ip">IP riêng biệt</string>
     <string name="advanced_unique_ip_note">Điểm thoát mà không thiết bị nào khác trong mạng của bạn sử dụng.</string>
+    <string name="advanced_unique_rate_limited">Bạn đã đổi điểm thoát riêng biệt quá nhiều lần. Vui lòng thử lại sau.</string>
+    <string name="advanced_unused_with_unique_ip">Không dùng khi IP riêng biệt đang bật.</string>
     <string name="allow_local_connections">Cho phép kết nối cục bộ</string>
     <string name="allow_providing_cell">Cho phép cung cấp trên mạng di động</string>
     <string name="allowed">Được phép</string>

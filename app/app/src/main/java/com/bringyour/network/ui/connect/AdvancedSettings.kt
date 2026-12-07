@@ -47,6 +47,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.pointer.PointerIcon
 import androidx.compose.ui.input.pointer.pointerHoverIcon
@@ -91,6 +92,9 @@ import com.bringyour.network.ui.theme.TextSubtle
 import com.bringyour.sdk.ConnectLocation
 import com.bringyour.sdk.Sdk
 import kotlinx.coroutines.launch
+
+// Material's alpha for disabled content: a row whose setting is unused
+private const val ADVANCED_DISABLED_ALPHA = 0.38f
 
 /**
  * The connect drawer's Advanced row, under the provider controls
@@ -285,9 +289,13 @@ fun AdvancedSettingsSheet(
                         label = stringResource(id = R.string.advanced_carrier),
                         value = state.carrierName.ifEmpty { stringResource(id = R.string.advanced_carrier_any) },
                         onClick = { carrierPickerOpen = true },
+                        // the sdk ignores the carrier for a unique exit
+                        enabled = !state.uniqueIp,
                     )
-                    // the server does not filter by carrier yet
-                    if (viewModel.exitFilterStatus == Sdk.ExitFilterStatusCarrierUnsupported) {
+                    if (state.uniqueIp) {
+                        AdvancedNote(stringResource(id = R.string.advanced_unused_with_unique_ip))
+                    } else if (viewModel.exitFilterStatus == Sdk.ExitFilterStatusCarrierUnsupported) {
+                        // the server does not filter by carrier yet
                         AdvancedStatus(stringResource(id = R.string.advanced_carrier_note))
                     }
                 }
@@ -310,8 +318,14 @@ fun AdvancedSettingsSheet(
                             value = state.fixedIpBackup?.let { locationDisplayName(it) }
                                 ?: stringResource(id = R.string.none),
                             onClick = { backupPickerOpen = true },
+                            // the sdk ignores the backup for a unique exit
+                            enabled = !state.uniqueIp,
                         )
-                        AdvancedNote(stringResource(id = R.string.advanced_fixed_ip_backup_note))
+                        AdvancedNote(
+                            stringResource(
+                                id = if (state.uniqueIp) R.string.advanced_unused_with_unique_ip else R.string.advanced_fixed_ip_backup_note
+                            )
+                        )
                     }
                 }
             }
@@ -449,6 +463,10 @@ private fun AdvancedExitTypeSection(
             }
             Sdk.ExitFilterStatusNoResidentialSupply ->
                 AdvancedStatus(stringResource(id = R.string.advanced_no_residential_supply))
+            Sdk.ExitFilterStatusNoUniqueSupply ->
+                AdvancedStatus(stringResource(id = R.string.advanced_no_unique_supply))
+            Sdk.ExitFilterStatusUniqueRateLimited ->
+                AdvancedStatus(stringResource(id = R.string.advanced_unique_rate_limited))
         }
     }
 }
@@ -652,20 +670,26 @@ private fun AdvancedSwitchRow(
     }
 }
 
-/** A row that opens a picker or a screen: its label, its value and a chevron. */
+/**
+ * A row that opens a picker or a screen: its label, its value and a chevron.
+ * Greyed out and off while what it sets is unused ([enabled] false).
+ */
 @Composable
 private fun AdvancedLinkRow(
     label: String,
     value: String,
     onClick: () -> Unit,
+    enabled: Boolean = true,
 ) {
     Row(
         modifier = Modifier
             .fillMaxWidth()
             .heightIn(min = 48.dp)
             .focusRing(shape = RoundedCornerShape(8.dp))
-            .pointerHoverIcon(PointerIcon.Hand)
-            .clickable(onClick = onClick),
+            .then(if (enabled) Modifier.pointerHoverIcon(PointerIcon.Hand) else Modifier)
+            .clickable(enabled = enabled, onClick = onClick)
+            // greyed out as Material's disabled content is, in either theme
+            .alpha(if (enabled) 1f else ADVANCED_DISABLED_ALPHA),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(12.dp),
     ) {

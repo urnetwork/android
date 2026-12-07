@@ -42,6 +42,7 @@
     <string name="advanced_mobile_carrier">Kampuni ya simu za mkononi</string>
     <string name="advanced_more">Ongeza</string>
     <string name="advanced_no_residential_supply">Hakuna njia za kutoka za makazi zinazopatikana hapa kwa sasa.</string>
+    <string name="advanced_no_unique_supply">Hakuna njia ya kipekee ya kutoka inayopatikana hapa kwa sasa.</string>
     <string name="advanced_providers_note">\"Wavuti\" na \"Utiririshaji\" hutumia zote mbili. \"Moja kwa moja\" hutumia idadi ya juu pekee.</string>
     <string name="advanced_remove_slow_providers">Ondoa watoa huduma walio polepole</string>
     <string name="advanced_reset_defaults">Rejesha chaguomsingi</string>
@@ -56,6 +57,8 @@
     <string name="advanced_testing_providers">Inajaribu…</string>
     <string name="advanced_unique_ip">IP ya kipekee</string>
     <string name="advanced_unique_ip_note">Njia ya kutoka ambayo hakuna kifaa kingine katika mtandao wako kinachoitumia.</string>
+    <string name="advanced_unique_rate_limited">Mabadiliko mengi mno ya njia ya kipekee ya kutoka. Tafadhali jaribu tena baadaye.</string>
+    <string name="advanced_unused_with_unique_ip">Haitumiki wakati IP ya kipekee imewashwa.</string>
     <string name="allow_local_connections">Ruhusu miunganisho ya ndani</string>
     <string name="allow_providing_cell">Ruhusu utoaji kwenye mtandao wa simu</string>
     <string name="allowed">Imeruhusiwa</string>

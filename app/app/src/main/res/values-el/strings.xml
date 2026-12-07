@@ -42,6 +42,7 @@
     <string name="advanced_mobile_carrier">Εταιρεία κινητής τηλεφωνίας</string>
     <string name="advanced_more">Περισσότεροι</string>
     <string name="advanced_no_residential_supply">Δεν υπάρχουν διαθέσιμες οικιακές έξοδοι εδώ αυτή τη στιγμή.</string>
+    <string name="advanced_no_unique_supply">Δεν υπάρχει διαθέσιμη μοναδική έξοδος εδώ αυτή τη στιγμή.</string>
     <string name="advanced_providers_note">Οι λειτουργίες Ιστός και Ροή χρησιμοποιούν και τα δύο. Η λειτουργία Αυτόματο χρησιμοποιεί μόνο το μέγιστο.</string>
     <string name="advanced_remove_slow_providers">Αφαίρεση αργών παρόχων</string>
     <string name="advanced_reset_defaults">Επαναφορά προεπιλογών</string>
@@ -56,6 +57,8 @@
     <string name="advanced_testing_providers">Δοκιμή…</string>
     <string name="advanced_unique_ip">Μοναδική IP</string>
     <string name="advanced_unique_ip_note">Μια έξοδος που δεν χρησιμοποιεί καμία άλλη συσκευή στο δίκτυό σας.</string>
+    <string name="advanced_unique_rate_limited">Πάρα πολλές αλλαγές μοναδικής εξόδου. Δοκιμάστε ξανά αργότερα.</string>
+    <string name="advanced_unused_with_unique_ip">Δεν χρησιμοποιείται όσο είναι ενεργή η Μοναδική IP.</string>
     <string name="allow_local_connections">Να επιτρέπονται οι τοπικές συνδέσεις</string>
     <string name="allow_providing_cell">Να επιτρέπεται η παροχή στο κυψελοειδές δίκτυο</string>
     <string name="allowed">Επιτρεπόμενα</string>
