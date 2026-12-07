@@ -719,6 +719,13 @@ fun ConnectScreen(
                                     toggleAllowDirect = connectViewModel.toggleAllowDirect,
                                     postQuantumEncryption = connectViewModel.postQuantumEncryption,
                                     togglePostQuantumEncryption = connectViewModel.togglePostQuantumEncryption,
+                                    advanced = {
+                                        AdvancedSettingsRow(
+                                            navController = navController,
+                                            fixedIp = connectViewModel.fixedIpSize,
+                                            isPro = isPro,
+                                        )
+                                    },
                                 )
                             }
 

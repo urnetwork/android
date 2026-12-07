@@ -34,11 +34,9 @@ import com.bringyour.sdk.ConnectLocation
 import com.bringyour.sdk.ContractStatus
 import com.bringyour.sdk.DeviceLocal
 import com.bringyour.sdk.Id
-import com.bringyour.sdk.PerformanceProfile
 import com.bringyour.sdk.ProviderGridPoint
 import com.bringyour.sdk.Sdk
 import com.bringyour.sdk.Sub
-import com.bringyour.sdk.WindowSizeSettings
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
 import androidx.compose.runtime.mutableStateListOf
@@ -46,6 +44,7 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 
 /**
@@ -366,34 +365,47 @@ internal constructor(
 
 
 
+    /**
+     * Sets and saves the profile of the drawer's options with the advanced
+     * provider settings, which the sdk builds (LocalState.BuildPerformanceProfile):
+     * always a profile, even for Auto, so the orthogonal settings (allow
+     * direct, post quantum encryption) persist and apply in every mode; Web and
+     * Streaming keep the fewest to the most providers, or one exit with Fixed
+     * IP. Built again when the advanced provider settings change.
+     */
     val updatePerformanceProfile: () -> Unit = {
-
-        // always a profile, even for window type auto, so the orthogonal
-        // settings (allow direct, post quantum encryption) persist and apply
-        // in every mode
-        val performanceProfile = PerformanceProfile()
-        performanceProfile.allowDirect = allowDirect
-        performanceProfile.postQuantumEncryption = postQuantumEncryption
-
-        when (selectedWindowType) {
-            WindowType.AUTO -> {
-                // no fixed window type or size
-                performanceProfile.windowType = Sdk.WindowTypeAuto
+        deviceManager.asyncLocalState?.localState?.let { localState ->
+            val windowType = when (selectedWindowType) {
+                WindowType.AUTO -> Sdk.WindowTypeAuto
+                WindowType.QUALITY -> Sdk.WindowTypeQuality
+                WindowType.SPEED -> Sdk.WindowTypeSpeed
             }
-            WindowType.QUALITY, WindowType.SPEED -> {
-                performanceProfile.windowType =
-                        if (selectedWindowType == WindowType.QUALITY) Sdk.WindowTypeQuality
-                        else Sdk.WindowTypeSpeed
+            deviceManager.performanceProfile = localState.buildPerformanceProfile(
+                windowType,
+                fixedIpSize,
+                allowDirect,
+                postQuantumEncryption,
+            )
+        }
+    }
 
-                val windowSizeSettings = WindowSizeSettings()
-                windowSizeSettings.windowSizeMin = if (this.fixedIpSize) 1 else 2
-                windowSizeSettings.windowSizeMax = if (this.fixedIpSize) 1 else 4
-                performanceProfile.windowSize = windowSizeSettings
+    // the profile again when the advanced provider settings change
+    // (AdvancedSettingsViewModel); the listener's thread is the writer's
+    private var advancedSub: Sub? = null
+    private var advancedLocalState: com.bringyour.sdk.LocalState? = null
+
+    private fun followAdvancedProviderSettings() {
+        val localState = deviceManager.asyncLocalState?.localState
+        if (localState === advancedLocalState) {
+            return
+        }
+        advancedSub?.close()
+        advancedSub = localState?.addAdvancedProviderSettingsChangeListener {
+            viewModelScope.launch(Dispatchers.Main) {
+                updatePerformanceProfile()
             }
         }
-
-        deviceManager.performanceProfile = performanceProfile
-
+        advancedLocalState = localState
     }
 
     private fun addListener(listener: (ConnectController) -> Sub) {
@@ -799,10 +811,8 @@ internal constructor(
         allowDirect = performanceProfile?.allowDirect ?: false
         postQuantumEncryption =
             performanceProfile?.postQuantumEncryption ?: Sdk.DefaultPostQuantumEncryption
-        val windowSize = performanceProfile?.windowSize
-        fixedIpSize = windowSize != null &&
-            windowSize.windowSizeMin.toInt() == 1 &&
-            windowSize.windowSizeMax.toInt() == 1
+        fixedIpSize = Sdk.isFixedIpPerformanceProfile(performanceProfile)
+        followAdvancedProviderSettings()
     }
 
     private fun setupDevice(device: ConnectDevice?) {
@@ -891,6 +901,8 @@ internal constructor(
     override fun onCleared() {
         removeDeviceChangeListener?.invoke()
         removeDeviceChangeListener = null
+        advancedSub?.close()
+        advancedSub = null
         removeCommandsListener?.invoke()
         removeCommandsListener = null
         removeStartListener?.invoke()

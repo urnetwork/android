@@ -369,6 +369,10 @@ func TestLightThemeDarkPaletteIsTheAppsLookBefore(t *testing.T) {
 		"switchHighlight":        "#FFA4C4F4",
 		"cursor":                 "#FF2A60FF",
 		"fieldText":              "#FFCCCCCC",
+		// the Advanced row and editor, new with them: the design's
+		"chipBackground": "#FF2B2B2B",
+		"textSubtle":     "#FFBDBDBD",
+		"stepperOutline": "#59FFFFFF",
 	}
 	for _, role := range palette.roles {
 		want, ok := expected[role]
@@ -473,7 +477,7 @@ func TestLightThemeIsTheDimColumn(t *testing.T) {
 
 // Roles drawn as text, and roles drawn as icons and graphics.
 var lightThemeTextRoles = []string{
-	"textPrimary", "textOnBackground", "textMuted", "textFaint", "textDanger", "fieldText",
+	"textPrimary", "textOnBackground", "textMuted", "textFaint", "textDanger", "fieldText", "textSubtle",
 	"blueMedium", "blueLight", "pink", "red", "green", "greenStrong", "yellow", "amber",
 	"proGoldText", "proGoldStrongText", "referralGoldText", "referralGoldStrongText",
 }
@@ -527,7 +531,7 @@ func TestLightThemeValuesComeFromThePalette(t *testing.T) {
 		}
 	}
 	// the dim map's ink and its washes of it
-	for _, alpha := range []uint32{0xFF, 0x0A, 0x0F, 0x1A, 0x1F, 0x40} {
+	for _, alpha := range []uint32{0xFF, 0x0A, 0x0F, 0x1A, 0x1F, 0x40, 0x59} {
 		known[alpha<<24|0x101010] = true
 	}
 	known[0xFF5A5A5A] = true
