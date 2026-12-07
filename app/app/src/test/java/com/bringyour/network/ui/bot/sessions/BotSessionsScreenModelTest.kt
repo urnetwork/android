@@ -94,6 +94,20 @@ class BotSessionsScreenModelTest {
     }
 
     @Test
+    fun aScopeLossObservedByTheWorkerStillRetiresTheQueryAfterTheHostRecovers() {
+        val fixture = BotSessionsFixture()
+        fixture.model.edit(TextFieldValue("synthetic query"))
+        fixture.model.submit()
+        fixture.host = SidecarHostState.Paused
+        fixture.worker.removeFirst()()
+        fixture.host = SidecarHostState.Online
+        fixture.finish()
+        assertEquals(BotSessionsStatus.Ready, fixture.model.ui.status)
+        assertTrue(fixture.model.ui.query.text.isEmpty())
+        assertTrue(fixture.owner.reads.isEmpty())
+    }
+
+    @Test
     fun hostClosureAndOwnerRetirementClearPrivateContentAndStopRetry() {
         val closedStates = listOf(
             SidecarHostState.NotSignedIn,

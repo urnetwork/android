@@ -123,7 +123,7 @@ internal class BotSessionsScreenModel(
         if (!request.active.get()) return
         val queryJson = encodeBotSessionsQuery(query) ?: return
         if (!isCurrent(source, bound)) {
-            post { synchronize() }
+            discard(request)
             return
         }
         if (!request.active.get()) return
@@ -131,7 +131,7 @@ internal class BotSessionsScreenModel(
             val reply = source.searchVerified(bound, queryJson)
             if (!request.active.get()) return
             if (!isCurrent(source, bound)) {
-                post { synchronize() }
+                discard(request)
                 return
             }
             decodeBotSessions(reply)
@@ -140,7 +140,15 @@ internal class BotSessionsScreenModel(
         }
         if (!request.active.get()) return
         if (isCurrent(source, bound)) post { deliver(request, result) }
-        else post { synchronize() }
+        else discard(request)
+    }
+
+    private fun discard(request: Request) {
+        post {
+            if (pending !== request) return@post
+            reset()
+            synchronize()
+        }
     }
 
     private fun deliver(request: Request, result: BotSessionsResult) {
