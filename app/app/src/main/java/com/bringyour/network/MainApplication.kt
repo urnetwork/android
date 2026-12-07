@@ -16,6 +16,7 @@ import android.net.VpnService
 import android.os.BatteryManager
 import android.os.Build
 import android.os.Handler
+import android.os.HandlerThread
 import android.os.Looper
 import android.os.PowerManager
 import android.os.SystemClock
@@ -1051,30 +1052,31 @@ class MainApplication : Application(), Configuration.Provider {
 
     /**
      * Runs the whitelist probe once if a connect failed on an RU cellular path.
-     * Reads the data path and the SIM/network country here. The probe claims the
-     * run on this thread, checking and setting its trigger, cool-down and run in
-     * flight in one step, and runs the bounded network step on its worker. A
-     * probe failure never fails the caller.
+     * The data path and the SIM/network country are binder calls, read off the
+     * caller's thread (the main thread, ConnectViewModel's) on the network
+     * country's thread (networkCountry), where the probe claims the run,
+     * checking and setting its trigger, cool-down and run in flight in one
+     * step, and runs the bounded network step on its worker. A probe failure
+     * never fails the caller.
      */
     fun maybeRunWhitelistProbe(connectFailed: Boolean) {
         if (!connectFailed) {
             return
         }
-        val cellular = isActiveNetworkCellular()
-        val countryIso = runCatching {
-            getSystemService(TelephonyManager::class.java)?.networkCountryIso
-        }.getOrNull()
-        runCatching { whitelistProbe.maybeRun(cellular, countryIso, connectFailed = true) }
-            .onFailure { Log.w(TAG, "whitelist probe failed: ${it.message}") }
+        networkCountry.connectFailed { cellular, countryIso ->
+            runCatching { whitelistProbe.maybeRun(cellular, countryIso, connectFailed = true) }
+                .onFailure { Log.w(TAG, "whitelist probe failed: ${it.message}") }
+        }
     }
 
     /**
      * Whether the active network carries cellular transport; false when
      * unknown. Some Android 11 builds refuse ConnectivityManager reads and
      * registrations with a SecurityException ("Package android does not
-     * belong to <uid>", the platform's own package check), and this runs in
+     * belong to <uid>", the platform's own package check), and this ran in
      * Application.onCreate: Play Android vitals, 28 days to 12-01, had it crash
-     * the app at launch, all on API 30.
+     * the app at launch, all on API 30. Binder calls: the startup's thread and
+     * the network country's call it, never the main thread.
      */
     private fun isActiveNetworkCellular(): Boolean {
         val connectivityManager =
@@ -1094,51 +1096,74 @@ class MainApplication : Application(), Configuration.Provider {
      * network; see NetworkCountryReporter. The value never leaves the device.
      */
     private val networkCountryReporter = NetworkCountryReporter(
-        readNetworkCountryIso = {
-            runCatching { getSystemService(TelephonyManager::class.java)?.networkCountryIso }.getOrNull()
-        },
+        readNetworkCountryIso = { readNetworkCountryIso() },
         report = { countryCode ->
             Log.i(TAG, "network country = \"$countryCode\"")
             Sdk.setNetworkCountryCode(countryCode)
         },
     )
+
+    // the network country's thread: the default network callback's
+    // deliveries, the country's reads and its reports to the sdk, one at a
+    // time in order, off the main thread (networkCountry)
+    private val networkCountryHandler by lazy {
+        Handler(HandlerThread(NETWORK_COUNTRY_THREAD_NAME).apply { start() }.looper)
+    }
+
+    // the network country followed on its thread, after the startup's report
+    // (prepareSdkStartup); also the whitelist probe's reads after a failed
+    // connect (maybeRunWhitelistProbe)
+    private val networkCountry = NetworkCountryFollower(
+        reporter = networkCountryReporter,
+        isActiveNetworkCellular = { isActiveNetworkCellular() },
+        readNetworkCountryIso = { readNetworkCountryIso() },
+        countryThread = { work -> networkCountryHandler.post(work) },
+    )
+
+    // set on the main thread, read by its deliveries on the network country's thread
+    @Volatile
     private var networkCountryCallback: ConnectivityManager.NetworkCallback? = null
+
+    /** TelephonyManager.networkCountryIso, a binder call; null when refused. */
+    private fun readNetworkCountryIso(): String? =
+        runCatching { getSystemService(TelephonyManager::class.java)?.networkCountryIso }.getOrNull()
 
     /**
      * Reports the current default network's country, then follows the default
-     * network for the life of the process. It runs before the network space
-     * manager builds its spaces, whose first extender dials already need it,
-     * and it is not tied to the device: the login flow dials too.
+     * network for the life of the process, all on the network country's thread
+     * (networkCountry). The startup reported the country before the network
+     * space manager built its spaces, whose first extender dials already need
+     * it, and this is not tied to the device: the login flow dials too.
      */
     private fun addNetworkCountryCallback() {
         if (networkCountryCallback != null) return
         val connectivityManager = getSystemService(ConnectivityManager::class.java) ?: return
-        // synchronously: the callback's first delivery is posted. The
-        // startup reported the country before it built the spaces
-        // (prepareSdkStartup); this reports a change since then
-        networkCountryReporter.defaultNetworkChanged(isActiveNetworkCellular())
         val callback = object : ConnectivityManager.NetworkCallback() {
             override fun onCapabilitiesChanged(
                 network: Network,
                 networkCapabilities: NetworkCapabilities,
             ) {
                 if (networkCountryCallback !== this) return
-                networkCountryReporter.defaultNetworkChanged(
+                networkCountry.defaultNetworkChanged(
                     networkCapabilities.hasTransport(NetworkCapabilities.TRANSPORT_CELLULAR),
                 )
             }
 
             override fun onLost(network: Network) {
                 if (networkCountryCallback !== this) return
-                networkCountryReporter.defaultNetworkChanged(isCellular = false)
+                networkCountry.defaultNetworkChanged(isCellular = false)
             }
         }
         networkCountryCallback = callback
-        runCatching {
-            connectivityManager.registerDefaultNetworkCallback(callback, Handler(mainLooper))
-        }.onFailure {
-            networkCountryCallback = null
-            Log.w(TAG, "network country callback unavailable: ${it.message}")
+        // the current network's report first, a change since the startup's,
+        // then the callback's deliveries, on the network country's thread
+        networkCountry.follow {
+            runCatching {
+                connectivityManager.registerDefaultNetworkCallback(callback, networkCountryHandler)
+            }.onFailure {
+                networkCountryCallback = null
+                Log.w(TAG, "network country callback unavailable: ${it.message}")
+            }
         }
     }
 
@@ -1584,7 +1609,8 @@ class MainApplication : Application(), Configuration.Provider {
         // The mobile network's country, before the network space manager
         // builds its spaces: their extender dials front with that country's
         // spoof list while the extender hint cannot be fetched (P052). The
-        // callback that follows it registers on the main thread
+        // network country's thread follows the default network after it,
+        // started on the main thread once this startup has ended
         // (addNetworkCountryCallback).
         networkCountryReporter.defaultNetworkChanged(isActiveNetworkCellular())
 
@@ -1698,10 +1724,10 @@ class MainApplication : Application(), Configuration.Provider {
         // shown: the app process is the one that posts it on android.
         hotspotProxyJoinNotifications.start()
 
-        // The mobile network's country, followed from here: its first report
-        // came before the network space manager built its spaces
-        // (prepareSdkStartup), and the callback reports it again as it
-        // registers.
+        // The mobile network's country, followed from here on the network
+        // country's thread: its first report came before the network space
+        // manager built its spaces (prepareSdkStartup), and that thread
+        // reports it again before the callback's deliveries.
         addNetworkCountryCallback()
 
         val networkSpaceManager = networkSpaceManagerProvider.getNetworkSpaceManager()

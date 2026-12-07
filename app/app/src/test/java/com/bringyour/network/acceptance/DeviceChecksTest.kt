@@ -20,8 +20,8 @@ class DeviceChecksTest {
         // android/test-main-lib.sh android_acceptance_device_check_cases holds the same list, in this order
         assertEquals(
             listOf(
-                "sign-in-device", "rapid-reconnect", "airplane-mode", "local-routes", "shared-address-space",
-                "vpn-consent", "quick-connect-consent", "always-on", "always-on-lockdown",
+                "sign-in-device", "rapid-reconnect", "airplane-mode", "network-country", "local-routes",
+                "shared-address-space", "vpn-consent", "quick-connect-consent", "always-on", "always-on-lockdown",
             ),
             DeviceCheckCase.entries.map { it.wireValue },
         )
@@ -217,6 +217,29 @@ class DeviceChecksTest {
         assertTrue(interfaceListingAvailable("lo\nwlan0\n"))
         assertFalse(interfaceListingAvailable(""))
         assertFalse(interfaceListingAvailable("ls: /sys/class/net: Permission denied\n"))
+    }
+
+    @Test
+    fun networkCountryReportsAreReadFromLogcatWithTheirThreads() {
+        val logcat = listOf(
+            "--------- beginning of main",
+            // before the case started
+            "1765000000.100  4321  4350 I MainApplication: network country = \"\"",
+            // the network country's thread, and a report on the main thread
+            "1765000010.250  4321  4377 I MainApplication: network country = \"kz\"",
+            "1765000011.003  4321  4321 I MainApplication: network country = \"\"",
+            // another process, and another line of this one
+            "1765000012.000  9999  9999 I MainApplication: network country = \"ru\"",
+            "1765000012.500  4321  4377 I MainApplication: default network changed",
+        ).joinToString("\n")
+        assertEquals(
+            listOf(
+                NetworkCountryReportLine(wallMillis = 1765000010250L, threadId = 4377, countryCode = "kz"),
+                NetworkCountryReportLine(wallMillis = 1765000011003L, threadId = 4321, countryCode = ""),
+            ),
+            parseNetworkCountryReports(logcat, pid = 4321, sinceWallMillis = 1765000010000L),
+        )
+        assertEquals(emptyList<NetworkCountryReportLine>(), parseNetworkCountryReports("", pid = 4321, sinceWallMillis = 0L))
     }
 
     @Test
