@@ -24,6 +24,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.key
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.produceState
 import androidx.compose.ui.Alignment
@@ -92,12 +93,14 @@ fun ConnectStatsSections(
         }
     ) {
 
-        TransferChart(
-            points = throughputViewModel.clientPoints,
-            route = ThroughputRoute.REMOTE,
-            title = stringResource(id = R.string.remote),
-            windowSeconds = throughputViewModel.windowSeconds,
-        )
+        key(throughputViewModel.chartKey) {
+            TransferChart(
+                points = throughputViewModel.clientPoints,
+                route = ThroughputRoute.REMOTE,
+                title = stringResource(id = R.string.remote),
+                windowSeconds = throughputViewModel.windowSeconds,
+            )
+        }
 
         Spacer(modifier = Modifier.height(12.dp))
 
@@ -106,12 +109,14 @@ fun ConnectStatsSections(
          * the remote plot. Tap to open the transport settings. The child tap
          * wins over the card's tap.
          */
-        TransportDistributionBar(
-            distribution = throughputViewModel.clientTransportDistribution,
-            onClick = {
-                navController.navigate(Route.TransportSettings(provider = false))
-            }
-        )
+        key(throughputViewModel.chartKey) {
+            TransportDistributionBar(
+                distribution = throughputViewModel.clientTransportDistribution,
+                onClick = {
+                    navController.navigate(Route.TransportSettings(provider = false))
+                }
+            )
+        }
 
         Spacer(modifier = Modifier.height(12.dp))
 
@@ -149,14 +154,16 @@ fun ConnectStatsSections(
          * client contracts.
          */
         Box(modifier = Modifier.blocksCardTap()) {
-            TransferChart(
-                points = throughputViewModel.clientPoints,
-                route = ThroughputRoute.BLOCK,
-                title = stringResource(id = R.string.blocked),
-                windowSeconds = throughputViewModel.windowSeconds,
-                byteColor = Red,
-                packetColor = MutedCoral,
-            )
+            key(throughputViewModel.chartKey) {
+                TransferChart(
+                    points = throughputViewModel.clientPoints,
+                    route = ThroughputRoute.BLOCK,
+                    title = stringResource(id = R.string.blocked),
+                    windowSeconds = throughputViewModel.windowSeconds,
+                    byteColor = Red,
+                    packetColor = MutedCoral,
+                )
+            }
         }
 
     }
@@ -192,12 +199,14 @@ fun ConnectStatsSections(
         }
     ) {
 
-        TransferChart(
-            points = throughputViewModel.clientPoints,
-            route = ThroughputRoute.LOCAL,
-            title = stringResource(id = R.string.local),
-            windowSeconds = throughputViewModel.windowSeconds,
-        )
+        key(throughputViewModel.chartKey) {
+            TransferChart(
+                points = throughputViewModel.clientPoints,
+                route = ThroughputRoute.LOCAL,
+                title = stringResource(id = R.string.local),
+                windowSeconds = throughputViewModel.windowSeconds,
+            )
+        }
 
         Spacer(modifier = Modifier.height(12.dp))
 

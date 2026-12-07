@@ -3131,13 +3131,13 @@ android_acceptance_collect_tabletop_results() {
 # cannot do, with its reason. The list and its order match DeviceCheckCase.
 android_acceptance_device_check_cases() {
   printf '%s\n' \
-    sign-in-device rapid-reconnect airplane-mode network-country local-routes shared-address-space \
+    sign-in-device rapid-reconnect stats-open airplane-mode network-country local-routes shared-address-space \
     vpn-consent quick-connect-consent always-on always-on-lockdown
 }
 
 android_acceptance_is_device_check_case() {
   case "$1" in
-    sign-in-device|rapid-reconnect|airplane-mode|network-country|local-routes|shared-address-space|vpn-consent|quick-connect-consent|always-on|always-on-lockdown) return 0 ;;
+    sign-in-device|rapid-reconnect|stats-open|airplane-mode|network-country|local-routes|shared-address-space|vpn-consent|quick-connect-consent|always-on|always-on-lockdown) return 0 ;;
     *) return 1 ;;
   esac
 }

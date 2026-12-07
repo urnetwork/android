@@ -16,6 +16,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.key
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -126,12 +127,14 @@ fun ProviderStatsSection(
 
         if (throughputViewModel.providerStatsEnabled) {
 
-            TransferChart(
-                points = throughputViewModel.providerPoints,
-                route = ThroughputRoute.LOCAL,
-                title = stringResource(id = R.string.local),
-                windowSeconds = throughputViewModel.windowSeconds,
-            )
+            key(throughputViewModel.chartKey) {
+                TransferChart(
+                    points = throughputViewModel.providerPoints,
+                    route = ThroughputRoute.LOCAL,
+                    title = stringResource(id = R.string.local),
+                    windowSeconds = throughputViewModel.windowSeconds,
+                )
+            }
 
             Spacer(modifier = Modifier.height(12.dp))
 
@@ -141,23 +144,27 @@ fun ProviderStatsSection(
              * open the provider transport settings. The child tap wins over
              * the section's tap.
              */
-            TransportDistributionBar(
-                distribution = throughputViewModel.providerTransportDistribution,
-                onClick = {
-                    navController.navigate(Route.TransportSettings(provider = true))
-                }
-            )
+            key(throughputViewModel.chartKey) {
+                TransportDistributionBar(
+                    distribution = throughputViewModel.providerTransportDistribution,
+                    onClick = {
+                        navController.navigate(Route.TransportSettings(provider = true))
+                    }
+                )
+            }
 
             Spacer(modifier = Modifier.height(12.dp))
 
-            TransferChart(
-                points = throughputViewModel.providerPoints,
-                route = ThroughputRoute.BLOCK,
-                title = stringResource(id = R.string.blocked),
-                windowSeconds = throughputViewModel.windowSeconds,
-                byteColor = Red,
-                packetColor = MutedCoral,
-            )
+            key(throughputViewModel.chartKey) {
+                TransferChart(
+                    points = throughputViewModel.providerPoints,
+                    route = ThroughputRoute.BLOCK,
+                    title = stringResource(id = R.string.blocked),
+                    windowSeconds = throughputViewModel.windowSeconds,
+                    byteColor = Red,
+                    packetColor = MutedCoral,
+                )
+            }
 
             Spacer(modifier = Modifier.height(12.dp))
 

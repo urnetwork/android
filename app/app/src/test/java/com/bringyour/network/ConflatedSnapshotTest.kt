@@ -119,7 +119,8 @@ class ConflatedSnapshotTest {
         val from = source.indexOf("    private fun openLiveUpdates(")
         assertTrue(0 <= from)
         val open = source.substring(from, source.indexOf("\n    }\n", from))
-        assertTrue(open, open.contains("addThroughputListener { snapshot.request() }"))
+        // the request openLiveReadings hands the reports (ThroughputOpenWiringTest)
+        assertTrue(open, open.contains("addThroughputListener { request() }"))
         // no report reads on the main thread
         assertFalse(open, open.contains("viewModelScope.launch"))
         assertTrue(open, open.contains("readContext = Dispatchers.Default"))

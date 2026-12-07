@@ -20,8 +20,9 @@ class DeviceChecksTest {
         // android/test-main-lib.sh android_acceptance_device_check_cases holds the same list, in this order
         assertEquals(
             listOf(
-                "sign-in-device", "rapid-reconnect", "airplane-mode", "network-country", "local-routes",
-                "shared-address-space", "vpn-consent", "quick-connect-consent", "always-on", "always-on-lockdown",
+                "sign-in-device", "rapid-reconnect", "stats-open", "airplane-mode", "network-country",
+                "local-routes", "shared-address-space", "vpn-consent", "quick-connect-consent", "always-on",
+                "always-on-lockdown",
             ),
             DeviceCheckCase.entries.map { it.wireValue },
         )
@@ -339,6 +340,8 @@ class DeviceChecksTest {
         assertEquals(20_000L, first.rapidToggleBudgetMillis)
         assertEquals(10_000L, first.airplaneHoldMillis)
         assertEquals(30_000L, first.airplaneReconnectTimeoutMillis)
+        // the stats open's reopens (A12's warm opens)
+        assertEquals(3, first.statsReopens)
         // a reach answers within its binder wait: connect and read, each bounded
         assertTrue(2L * first.reachConnectTimeoutMillis < first.reachTimeoutMillis)
     }

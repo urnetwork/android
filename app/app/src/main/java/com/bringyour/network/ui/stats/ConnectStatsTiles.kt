@@ -17,6 +17,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.key
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -61,39 +62,45 @@ fun ConnectStatsTiles(
                 onClick = { navController.navigate(Route.ContractStats(provider = false)) },
                 modifier = Modifier.weight(1f),
             ) {
-                TransferChart(
-                    points = throughputViewModel.clientPoints,
-                    route = ThroughputRoute.REMOTE,
-                    title = stringResource(id = R.string.remote),
-                    windowSeconds = throughputViewModel.windowSeconds,
-                    height = TileChartHeight,
-                )
+                key(throughputViewModel.chartKey) {
+                    TransferChart(
+                        points = throughputViewModel.clientPoints,
+                        route = ThroughputRoute.REMOTE,
+                        title = stringResource(id = R.string.remote),
+                        windowSeconds = throughputViewModel.windowSeconds,
+                        height = TileChartHeight,
+                    )
+                }
 
                 Spacer(modifier = Modifier.height(8.dp))
 
                 // the remote traffic by transport, as under the full card's plot;
                 // its own tap opens the transport settings
-                TransportDistributionBar(
-                    distribution = throughputViewModel.clientTransportDistribution,
-                    onClick = {
-                        navController.navigate(Route.TransportSettings(provider = false))
-                    }
-                )
+                key(throughputViewModel.chartKey) {
+                    TransportDistributionBar(
+                        distribution = throughputViewModel.clientTransportDistribution,
+                        onClick = {
+                            navController.navigate(Route.TransportSettings(provider = false))
+                        }
+                    )
+                }
             }
 
             StatsTile(
                 onClick = null,
                 modifier = Modifier.weight(1f),
             ) {
-                TransferChart(
-                    points = throughputViewModel.clientPoints,
-                    route = ThroughputRoute.BLOCK,
-                    title = stringResource(id = R.string.blocked),
-                    windowSeconds = throughputViewModel.windowSeconds,
-                    byteColor = Red,
-                    packetColor = MutedCoral,
-                    height = TileChartHeight,
-                )
+                key(throughputViewModel.chartKey) {
+                    TransferChart(
+                        points = throughputViewModel.clientPoints,
+                        route = ThroughputRoute.BLOCK,
+                        title = stringResource(id = R.string.blocked),
+                        windowSeconds = throughputViewModel.windowSeconds,
+                        byteColor = Red,
+                        packetColor = MutedCoral,
+                        height = TileChartHeight,
+                    )
+                }
             }
         }
 
@@ -105,13 +112,15 @@ fun ConnectStatsTiles(
                 onClick = { navController.navigate(Route.SplitRules) },
                 modifier = Modifier.weight(1f),
             ) {
-                TransferChart(
-                    points = throughputViewModel.clientPoints,
-                    route = ThroughputRoute.LOCAL,
-                    title = stringResource(id = R.string.local),
-                    windowSeconds = throughputViewModel.windowSeconds,
-                    height = TileChartHeight,
-                )
+                key(throughputViewModel.chartKey) {
+                    TransferChart(
+                        points = throughputViewModel.clientPoints,
+                        route = ThroughputRoute.LOCAL,
+                        title = stringResource(id = R.string.local),
+                        windowSeconds = throughputViewModel.windowSeconds,
+                        height = TileChartHeight,
+                    )
+                }
 
                 Spacer(modifier = Modifier.height(8.dp))
 
