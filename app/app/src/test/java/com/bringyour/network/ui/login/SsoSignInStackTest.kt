@@ -12,11 +12,12 @@ import org.w3c.dom.Element
 
 /**
  * The single sign-on stack (owner, 2026-12-06): Google, Apple, Microsoft and X
- * in that order, each a button of one look, and each shown only when the api
- * completes it. On 2026-12-06 the sign-in screen showed Sign in with Microsoft
- * as a tile, and every attempt ended in not_configured because the api had no
- * Microsoft client. The stack is the sdk's SignInStack of the api's list and
- * this build's, which these tests cannot run (it needs the sdk's library):
+ * in that order, each a button of one look, and each shown when the sdk's
+ * stack holds it. On 2026-12-06 the sign-in screen showed Sign in with
+ * Microsoft as a tile, and every attempt ended in not_configured because the
+ * api had no Microsoft client. The stack is the sdk's SignInStack of its
+ * default list and this build's, read without an api call (2026-12-07), which
+ * these tests cannot run (it needs the sdk's library):
  * they hold the app to rendering exactly the stack it returns, in its order,
  * and to the build list it passes. Reads the module's resources; no device.
  */
@@ -63,13 +64,13 @@ class SsoSignInStackTest {
         assertEquals(listOf<SsoSignInMethod>(), ssoSignInMethods(listOf()))
     }
 
-    // the default list (before the api answers, when it cannot be read, and an
-    // api that predates the list): no Microsoft button and no X button
+    // a stack without them (the sdk's default list before the release that
+    // shows them): no Microsoft button and no X button
     @Test
     fun microsoftAndXAreHiddenWhenTheStackLeavesThemOut() {
         val stack = ssoSignInMethods(listOf(Sdk.SignInMethodGoogle, Sdk.SignInMethodApple))
         assertEquals(listOf(SsoSignInMethod.GOOGLE, SsoSignInMethod.APPLE), stack)
-        // an api with an X client and no Microsoft one
+        // a stack with X and without Microsoft
         assertEquals(
             listOf(SsoSignInMethod.GOOGLE, SsoSignInMethod.APPLE, SsoSignInMethod.X),
             ssoSignInMethods(listOf(Sdk.SignInMethodGoogle, Sdk.SignInMethodApple, Sdk.SignInMethodX)),
