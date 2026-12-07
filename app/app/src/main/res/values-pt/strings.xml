@@ -44,6 +44,7 @@
     <string name="advanced_no_residential_supply">De momento, não há saídas residenciais disponíveis aqui.</string>
     <string name="advanced_no_unique_supply">De momento, não há nenhuma saída única disponível aqui.</string>
     <string name="advanced_providers_note">Web e Streaming utilizam ambos. Automático utiliza apenas o máximo.</string>
+    <string name="advanced_remove_provider">Remover fornecedor</string>
     <string name="advanced_remove_slow_providers">Remover fornecedores lentos</string>
     <string name="advanced_reset_defaults">Repor predefinições</string>
     <string name="advanced_residential_only">Apenas saídas residenciais</string>
@@ -51,8 +52,12 @@
     <string name="advanced_residential_requires_pro">\"Apenas saídas residenciais\" faz parte do Pro.</string>
     <string name="advanced_speed">Velocidade</string>
     <string name="advanced_speed_check">Verificação de velocidade</string>
-    <string name="advanced_speed_check_empty">Execute um teste para ver aqui cada fornecedor.</string>
     <string name="advanced_speed_check_note">Meça a latência e a velocidade através de cada fornecedor ligado e depois retire os lentos.</string>
+    <string name="advanced_speed_connect_first">Ligue-se para testar os seus fornecedores.</string>
+    <string name="advanced_speed_no_answer">Sem resposta</string>
+    <string name="advanced_speed_testing_latency">A testar a latência…</string>
+    <string name="advanced_speed_testing_speed">A testar a velocidade…</string>
+    <string name="advanced_speed_waiting">Em espera</string>
     <string name="advanced_test_providers">Testar fornecedores ligados</string>
     <string name="advanced_testing_providers">A testar…</string>
     <string name="advanced_unique_ip">IP único</string>
@@ -309,6 +314,7 @@
     <string name="community_edition_details">Participe na rede e tenha acesso gratuito à edição comunitária.</string>
     <string name="companion">Parceiro</string>
     <string name="conn_failed">Não foi possível conectar</string>
+    <string name="conn_finding_providers">Procurando provedores…</string>
     <string name="conn_not_protected">Seu tráfego de internet não está protegido.</string>
     <string name="connect">Conecte</string>
     <string name="connect_and_open">Conectar e abrir link</string>

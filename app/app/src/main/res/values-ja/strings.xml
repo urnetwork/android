@@ -44,6 +44,7 @@
     <string name="advanced_no_residential_supply">現在、ここで利用できる住宅用の出口はありません。</string>
     <string name="advanced_no_unique_supply">現在、ここで利用できる固有の出口はありません。</string>
     <string name="advanced_providers_note">「ウェブ」と「ストリーミング」は両方を使い、「自動」は最大数のみを使います。</string>
+    <string name="advanced_remove_provider">プロバイダーを外す</string>
     <string name="advanced_remove_slow_providers">遅いプロバイダーを外す</string>
     <string name="advanced_reset_defaults">デフォルトに戻す</string>
     <string name="advanced_residential_only">住宅用の出口のみ</string>
@@ -51,8 +52,12 @@
     <string name="advanced_residential_requires_pro">「住宅用の出口のみ」は Pro の機能です。</string>
     <string name="advanced_speed">速度</string>
     <string name="advanced_speed_check">速度チェック</string>
-    <string name="advanced_speed_check_empty">テストを実行すると、各プロバイダーがここに表示されます。</string>
     <string name="advanced_speed_check_note">接続中の各プロバイダー経由でレイテンシと速度を測定し、遅いものを外します。</string>
+    <string name="advanced_speed_connect_first">プロバイダーをテストするには接続してください。</string>
+    <string name="advanced_speed_no_answer">応答なし</string>
+    <string name="advanced_speed_testing_latency">レイテンシをテスト中…</string>
+    <string name="advanced_speed_testing_speed">速度をテスト中…</string>
+    <string name="advanced_speed_waiting">待機中</string>
     <string name="advanced_test_providers">接続中のプロバイダーをテスト</string>
     <string name="advanced_testing_providers">テスト中…</string>
     <string name="advanced_unique_ip">固有IP</string>
@@ -309,6 +314,7 @@
     <string name="community_edition_details">ネットワークに参加して、コミュニティ版に無料でアクセスしましょう。</string>
     <string name="companion">相手</string>
     <string name="conn_failed">接続できませんでした</string>
+    <string name="conn_finding_providers">プロバイダーを探しています…</string>
     <string name="conn_not_protected">インターネット通信は保護されていません。</string>
     <string name="connect">接続</string>
     <string name="connect_and_open">接続してリンクを開く</string>

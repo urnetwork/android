@@ -44,6 +44,7 @@
     <string name="advanced_no_residential_supply">Hier sind gerade keine Exits an Privatanschlüssen verfügbar.</string>
     <string name="advanced_no_unique_supply">Hier ist gerade kein eindeutiger Exit verfügbar.</string>
     <string name="advanced_providers_note">„Web“ und „Streaming“ nutzen beide Werte. „Automatisch“ nutzt nur die Höchstzahl.</string>
+    <string name="advanced_remove_provider">Anbieter entfernen</string>
     <string name="advanced_remove_slow_providers">Langsame Anbieter entfernen</string>
     <string name="advanced_reset_defaults">Auf Standard zurücksetzen</string>
     <string name="advanced_residential_only">Nur Exits an Privatanschlüssen</string>
@@ -51,8 +52,12 @@
     <string name="advanced_residential_requires_pro">„Nur Exits an Privatanschlüssen“ ist Teil von Pro.</string>
     <string name="advanced_speed">Geschwindigkeit</string>
     <string name="advanced_speed_check">Geschwindigkeitsprüfung</string>
-    <string name="advanced_speed_check_empty">Starte einen Test, um hier jeden Anbieter zu sehen.</string>
     <string name="advanced_speed_check_note">Miss Latenz und Geschwindigkeit über jeden verbundenen Anbieter und entferne dann die langsamen.</string>
+    <string name="advanced_speed_connect_first">Verbinde dich, um deine Anbieter zu testen.</string>
+    <string name="advanced_speed_no_answer">Keine Antwort</string>
+    <string name="advanced_speed_testing_latency">Latenz wird getestet…</string>
+    <string name="advanced_speed_testing_speed">Geschwindigkeit wird getestet…</string>
+    <string name="advanced_speed_waiting">Wartet</string>
     <string name="advanced_test_providers">Verbundene Anbieter testen</string>
     <string name="advanced_testing_providers">Wird getestet…</string>
     <string name="advanced_unique_ip">Eindeutige IP</string>
@@ -309,6 +314,7 @@
     <string name="community_edition_details">Nimm am Netzwerk teil und erhalte kostenlosen Zugang zur Community Edition.</string>
     <string name="companion">Gegenstelle</string>
     <string name="conn_failed">Verbindung fehlgeschlagen</string>
+    <string name="conn_finding_providers">Anbieter werden gesucht…</string>
     <string name="conn_not_protected">Dein Internetverkehr ist nicht geschützt.</string>
     <string name="connect">Verbinde</string>
     <string name="connect_and_open">Verbinden und Link öffnen</string>

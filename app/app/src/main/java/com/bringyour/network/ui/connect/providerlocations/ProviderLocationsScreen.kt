@@ -583,7 +583,15 @@ fun ipFamilyTagResId(row: ProviderLocationRow): Int =
 
 /** "City, Region, Country" — omitting whichever parts the server does not know. */
 fun placeLabel(row: ProviderLocationRow): String =
-    listOf(row.city, row.region, row.country)
+    providerPlaceLabel(city = row.city, region = row.region, country = row.country)
+
+/**
+ * A provider's place as the provider list names it: its city, region and
+ * country, those it has, in that order; empty when it has none. The speed
+ * check's rows name their providers with it too.
+ */
+fun providerPlaceLabel(city: String, region: String, country: String): String =
+    listOf(city, region, country)
         .filter { it.isNotEmpty() }
         .joinToString(", ")
 

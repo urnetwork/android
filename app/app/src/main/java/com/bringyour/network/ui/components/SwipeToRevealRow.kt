@@ -91,6 +91,8 @@ fun SwipeToRevealRow(
     // Enter opens the menu too, for content that takes focus but has no
     // click of its own
     openMenuOnEnter: Boolean = false,
+    // the surface the row slides on: the page, or the card a row sits in
+    containerColor: Color = PageBackground,
     content: @Composable () -> Unit,
 ) {
     // the row slides far enough to fully reveal the measured button plus the
@@ -193,7 +195,7 @@ fun SwipeToRevealRow(
                 modifier = Modifier
                     .offset { IntOffset(offsetX.value.roundToInt(), 0) }
                     .fillMaxWidth()
-                    .background(PageBackground)
+                    .background(containerColor)
                     .semantics(mergeDescendants = mergeDescendants) {
                         customActions = if (enabled) {
                             swipeToRevealAccessibilityActions(accessibilityLabel, onAction)

@@ -315,19 +315,23 @@ func TestAdvancedEditorSections(t *testing.T) {
 	speed := advancedFunction(t, ui, "private fun AdvancedSpeedCheckSection(")
 	advancedContainsInOrder(t, "the speed check", speed,
 		"val running = speedCheck?.running == true",
+		"val connected = speedCheck?.connected == true",
+		"val rows = speedCheck?.rows.orEmpty()",
 		"R.string.advanced_speed_check",
 		"R.string.advanced_speed_check_note",
 		"onClick = test,",
-		"enabled = speedCheck != null && !running,",
+		"enabled = speedCheck != null && !running && connected && rows.isNotEmpty(),",
 		"R.string.advanced_testing_providers else R.string.advanced_test_providers",
 		"R.string.widget_provider",
 		"R.string.advanced_latency",
 		"R.string.advanced_speed",
-		"if (speedCheck?.tested != true || rows.isEmpty()) {",
-		"R.string.advanced_speed_check_empty",
-		"val color = if (row.slow) Amber else TextPrimary",
-		"R.string.dns_lookup_latency, it",
-		"R.string.provide_share_speed_mbps, it",
+		"if (speedCheck == null) {",
+		"} else if (!connected) {",
+		"R.string.advanced_speed_connect_first",
+		"} else if (rows.isEmpty()) {",
+		"R.string.conn_finding_providers",
+		"} else {",
+		"AdvancedSpeedRow(row)",
 		"val canRemove = speedCheck?.hasSlowProviders == true && !running",
 		"TextButton(onClick = removeSlow, enabled = canRemove) {",
 		"R.string.advanced_remove_slow_providers",
@@ -639,5 +643,160 @@ func TestAdvancedUniqueIp(t *testing.T) {
 	}
 	if !strings.Contains(ui, "private const val ADVANCED_DISABLED_ALPHA = 0.38f") {
 		t.Error("the greyed rows are not at Material's disabled alpha")
+	}
+}
+
+// The speed check's live rows (owner, 2026-12-07: "we need to see a list of
+// all the providers, and status updates in real time as the checks are
+// running. there should be a remove icon next to each result to remove that
+// provider, or use our normal swipe to reveal remove icon gesture on each
+// result"). The sdk (sdk 7118bd0a) has a row for every connected provider from
+// the start, in an order a test keeps, each with its state (waiting, testing
+// its latency, testing its speed, done, no answer) and its latency and speed
+// as they are measured; its listener fires on every change, and RemoveProvider
+// drops a row at once. The editor shows the rows as soon as it opens, named as
+// the provider list names a provider, each with its status until it is done
+// and then its latency and speed, in the sdk's order; a row swipes to reveal
+// the provider list's remove, and TalkBack offers it as the row's action.
+// With no connection (the sdk's GetConnected, sdk b4eaf673) it says to connect
+// first, and while a connection finds its providers it says so; both in place
+// of the rows, with Test off.
+func TestAdvancedSpeedCheckRows(t *testing.T) {
+	model := advancedKotlin(t, "ui/connect/AdvancedSettingsViewModel.kt")
+	advancedContainsInOrder(t, "the row states", model,
+		"enum class ProviderSpeedRowState {",
+		"WAITING,",
+		"TESTING_LATENCY,",
+		"TESTING_SPEED,",
+		"DONE,",
+		"NO_ANSWER,",
+		"fun providerSpeedRowState(state: String?): ProviderSpeedRowState = when (state) {",
+		"Sdk.ProviderSpeedStateTestingLatency -> ProviderSpeedRowState.TESTING_LATENCY",
+		"Sdk.ProviderSpeedStateTestingSpeed -> ProviderSpeedRowState.TESTING_SPEED",
+		"Sdk.ProviderSpeedStateDone -> ProviderSpeedRowState.DONE",
+		"Sdk.ProviderSpeedStateNoAnswer -> ProviderSpeedRowState.NO_ANSWER",
+		"else -> ProviderSpeedRowState.WAITING",
+		"data class ProviderSpeedRow(",
+		"val clientId: String,",
+		"val place: String,",
+		"val state: ProviderSpeedRowState,",
+		"data class ProviderSpeedCheckState(",
+		"val connected: Boolean,",
+	)
+	// not connected: the sdk's signal, read again on every change
+	if !strings.Contains(model, "connected = vc.connected,") {
+		t.Error("the speed check does not read the sdk's connected signal")
+	}
+	if strings.Contains(advancedKotlin(t, "ui/connect/AdvancedSettings.kt"), "advanced_speed_check_empty") {
+		t.Error("the speed check still says to run a test before its rows show")
+	}
+	reload := advancedFunction(t, model, "private fun reloadSpeedCheck(")
+	advancedContainsInOrder(t, "the rows' read", reload,
+		"val results = vc.results",
+		"for (i in 0 until (results?.len() ?: 0L)) {",
+		"clientId = result.clientId?.idStr ?: continue,",
+		"place = providerPlaceLabel(",
+		"city = result.city.orEmpty(),",
+		"region = result.region.orEmpty(),",
+		"country = result.country.orEmpty(),",
+		"state = providerSpeedRowState(result.state),",
+		"latencyMillis = if (result.hasLatency) result.latencyMillis.roundToInt() else null,",
+	)
+	// the sdk's order, as it is: the rows never reorder
+	for _, reorder := range []string{"sorted", "sortBy", "sortWith", "reversed", "shuffled", "groupBy"} {
+		if strings.Contains(reload, reorder) {
+			t.Errorf("the speed check reorders its rows (%s)", reorder)
+		}
+	}
+	remove := advancedFunction(t, model, "fun removeSpeedCheckProvider(")
+	if !strings.Contains(remove, "fun removeSpeedCheckProvider(clientId: String)") || !strings.Contains(remove, "sdkWork.trySend { vc.removeProvider(clientId) }") {
+		t.Errorf("a row's remove is not the sdk's RemoveProvider: %s", remove)
+	}
+
+	// named as the provider list names a provider
+	list := advancedKotlin(t, "ui/connect/providerlocations/ProviderLocationsScreen.kt")
+	for _, line := range []string{
+		"fun placeLabel(row: ProviderLocationRow): String =\n    providerPlaceLabel(city = row.city, region = row.region, country = row.country)",
+		"fun providerPlaceLabel(city: String, region: String, country: String): String =\n    listOf(city, region, country)",
+		"placeLabel(row).ifEmpty { stringResource(R.string.provider_location_unknown) }",
+	} {
+		if !strings.Contains(list, line) {
+			t.Errorf("the provider list lost %q", line)
+		}
+	}
+
+	ui := advancedKotlin(t, "ui/connect/AdvancedSettings.kt")
+	speed := advancedFunction(t, ui, "private fun AdvancedSpeedCheckSection(")
+	// the rows show from the start, not once a test has run
+	if strings.Contains(speed, "tested") {
+		t.Error("the speed check waits for a test before it shows its rows")
+	}
+	advancedContainsInOrder(t, "the speed check's rows", speed,
+		"val removeLabel = stringResource(id = R.string.advanced_remove_provider)",
+		"rows.forEach { row ->",
+		"key(row.clientId) {",
+		"SwipeToRevealRow(",
+		"onAction = { removeProvider(row.clientId) },",
+		"accessibilityLabel = removeLabel,",
+		"mergeDescendants = true,",
+		"containerColor = SheetCardBackground,",
+		"AdvancedSpeedRow(row)",
+	)
+	if !strings.Contains(ui, "removeProvider = viewModel::removeSpeedCheckProvider,") {
+		t.Error("the editor does not wire a row's remove")
+	}
+	row := advancedFunction(t, ui, "private fun AdvancedSpeedRow(")
+	advancedContainsInOrder(t, "a speed check row", row,
+		"val color = if (row.slow) Amber else TextPrimary",
+		"R.string.dns_lookup_latency, it",
+		"R.string.provide_share_speed_mbps, it",
+		".heightIn(min = 48.dp),",
+		"row.place.ifEmpty { stringResource(id = R.string.provider_location_unknown) },",
+		"when (row.state) {",
+		"ProviderSpeedRowState.DONE -> {",
+		`AdvancedTableCell(latency ?: "–", color, Modifier.weight(1f))`,
+		`AdvancedTableCell(speed ?: "–", color, Modifier.weight(1f))`,
+		"ProviderSpeedRowState.NO_ANSWER -> {",
+		"R.string.advanced_speed_no_answer",
+		"ProviderSpeedRowState.WAITING,",
+		"ProviderSpeedRowState.TESTING_LATENCY,",
+		"ProviderSpeedRowState.TESTING_SPEED -> {",
+		"ProviderSpeedRowState.TESTING_LATENCY -> R.string.advanced_speed_testing_latency",
+		"ProviderSpeedRowState.TESTING_SPEED -> R.string.advanced_speed_testing_speed",
+		"else -> R.string.advanced_speed_waiting",
+		"if (latency == null) {",
+		"AdvancedTableCell(status, TextMuted, Modifier.weight(2f), maxLines = 2)",
+		"AdvancedTableCell(latency, TextPrimary, Modifier.weight(1f))",
+		"AdvancedTableCell(status, TextMuted, Modifier.weight(1f), maxLines = 2)",
+	)
+
+	// the provider list's swipe row, on the card's surface
+	swipe := advancedKotlin(t, "ui/components/SwipeToRevealRow.kt")
+	for _, line := range []string{"containerColor: Color = PageBackground,", ".background(containerColor)"} {
+		if !strings.Contains(swipe, line) {
+			t.Errorf("SwipeToRevealRow lost %q", line)
+		}
+	}
+	if strings.Contains(swipe, ".background(PageBackground)") {
+		t.Error("SwipeToRevealRow slides on the page whatever surface it sits on")
+	}
+
+	// the strings, in English
+	english, err := os.ReadFile(filepath.Join(advancedRoot(t), "app/app/src/main/res/values/strings.xml"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, line := range []string{
+		`<string name="advanced_speed_waiting">Waiting</string>`,
+		`<string name="advanced_speed_testing_latency">Testing latency…</string>`,
+		`<string name="advanced_speed_testing_speed">Testing speed…</string>`,
+		`<string name="advanced_speed_no_answer">No answer</string>`,
+		`<string name="advanced_remove_provider">Remove provider</string>`,
+		`<string name="advanced_speed_connect_first">Connect to test your providers.</string>`,
+		`<string name="conn_finding_providers">Finding providers…</string>`,
+	} {
+		if !strings.Contains(string(english), line) {
+			t.Errorf("strings.xml has no %s", line)
+		}
 	}
 }

@@ -44,6 +44,7 @@
     <string name="advanced_no_residential_supply">Momentálně tu nejsou k dispozici žádné rezidenční výstupy.</string>
     <string name="advanced_no_unique_supply">Momentálně tu není k dispozici žádný unikátní výstup.</string>
     <string name="advanced_providers_note">Režimy Web a Streamování používají obě hodnoty. Režim Automaticky používá jen maximum.</string>
+    <string name="advanced_remove_provider">Odebrat poskytovatele</string>
     <string name="advanced_remove_slow_providers">Odebrat pomalé poskytovatele</string>
     <string name="advanced_reset_defaults">Obnovit výchozí nastavení</string>
     <string name="advanced_residential_only">Pouze rezidenční výstupy</string>
@@ -51,8 +52,12 @@
     <string name="advanced_residential_requires_pro">Funkce „Pouze rezidenční výstupy“ je součástí Pro.</string>
     <string name="advanced_speed">Rychlost</string>
     <string name="advanced_speed_check">Kontrola rychlosti</string>
-    <string name="advanced_speed_check_empty">Spusťte test a uvidíte tu každého poskytovatele.</string>
     <string name="advanced_speed_check_note">Změřte latenci a rychlost přes každého připojeného poskytovatele a pak odeberte ty pomalé.</string>
+    <string name="advanced_speed_connect_first">Připojte se, abyste mohli otestovat poskytovatele.</string>
+    <string name="advanced_speed_no_answer">Bez odpovědi</string>
+    <string name="advanced_speed_testing_latency">Testování latence…</string>
+    <string name="advanced_speed_testing_speed">Testování rychlosti…</string>
+    <string name="advanced_speed_waiting">Čeká</string>
     <string name="advanced_test_providers">Otestovat připojené poskytovatele</string>
     <string name="advanced_testing_providers">Testování…</string>
     <string name="advanced_unique_ip">Unikátní IP</string>
@@ -309,6 +314,7 @@
     <string name="community_edition_details">Zapojte se do sítě a získejte bezplatný přístup k komunitní edici.</string>
     <string name="companion">Protějšek</string>
     <string name="conn_failed">Nepodařilo se připojit</string>
+    <string name="conn_finding_providers">Hledání poskytovatelů…</string>
     <string name="conn_not_protected">Váš internetový provoz není chráněn.</string>
     <string name="connect">Připojit</string>
     <string name="connect_and_open">Připojení a otevření odkazu</string>

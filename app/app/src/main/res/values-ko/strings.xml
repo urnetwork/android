@@ -44,6 +44,7 @@
     <string name="advanced_no_residential_supply">지금은 이곳에서 사용할 수 있는 주거용 출구가 없습니다.</string>
     <string name="advanced_no_unique_supply">지금은 이곳에서 사용할 수 있는 고유 출구가 없습니다.</string>
     <string name="advanced_providers_note">\'웹\'과 \'스트리밍\'은 둘 다 사용하고, \'자동\'은 최대 수만 사용합니다.</string>
+    <string name="advanced_remove_provider">제공자 제거</string>
     <string name="advanced_remove_slow_providers">느린 제공자 제거</string>
     <string name="advanced_reset_defaults">기본값으로 재설정</string>
     <string name="advanced_residential_only">주거용 출구만</string>
@@ -51,8 +52,12 @@
     <string name="advanced_residential_requires_pro">\'주거용 출구만\'은 Pro에 포함된 기능입니다.</string>
     <string name="advanced_speed">속도</string>
     <string name="advanced_speed_check">속도 확인</string>
-    <string name="advanced_speed_check_empty">테스트를 실행하면 여기에 각 제공자가 표시됩니다.</string>
     <string name="advanced_speed_check_note">연결된 각 제공자를 통해 지연 시간과 속도를 측정한 다음 느린 제공자를 제외합니다.</string>
+    <string name="advanced_speed_connect_first">제공자를 테스트하려면 연결하세요.</string>
+    <string name="advanced_speed_no_answer">응답 없음</string>
+    <string name="advanced_speed_testing_latency">지연 시간 테스트 중…</string>
+    <string name="advanced_speed_testing_speed">속도 테스트 중…</string>
+    <string name="advanced_speed_waiting">대기 중</string>
     <string name="advanced_test_providers">연결된 제공자 테스트</string>
     <string name="advanced_testing_providers">테스트 중…</string>
     <string name="advanced_unique_ip">고유 IP</string>
@@ -309,6 +314,7 @@
     <string name="community_edition_details">네트워크에 참여하고 커뮤니티 에디션을 무료로 이용하세요.</string>
     <string name="companion">상대방</string>
     <string name="conn_failed">연결할 수 없습니다</string>
+    <string name="conn_finding_providers">제공업체를 찾는 중…</string>
     <string name="conn_not_protected">인터넷 트래픽이 보호되지 않습니다.</string>
     <string name="connect">연결</string>
     <string name="connect_and_open">연결하고 링크를 엽니다</string>
