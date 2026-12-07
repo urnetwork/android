@@ -221,6 +221,7 @@
     <string name="bot_agent_model">Muundo</string>
     <string name="bot_agent_no_summaries">Hakuna mihtasari inayopatikana</string>
     <string name="bot_agent_status">Hali</string>
+    <string name="bot_agent_status_blocked">Hawezi kuendelea</string>
     <string name="bot_agent_status_idle">Hana kazi inayoendelea</string>
     <string name="bot_agent_status_offline">Nje ya mtandao</string>
     <string name="bot_agent_status_unknown">Haijulikani</string>

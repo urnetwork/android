@@ -221,6 +221,7 @@
     <string name="bot_agent_model">Modelo</string>
     <string name="bot_agent_no_summaries">No hay resúmenes disponibles</string>
     <string name="bot_agent_status">Estado</string>
+    <string name="bot_agent_status_blocked">Bloqueado</string>
     <string name="bot_agent_status_idle">Inactivo</string>
     <string name="bot_agent_status_offline">Sin conexión</string>
     <string name="bot_agent_status_unknown">Desconocido</string>

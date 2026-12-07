@@ -221,6 +221,7 @@
     <string name="bot_agent_model">مدل</string>
     <string name="bot_agent_no_summaries">هیچ خلاصه‌ای در دسترس نیست</string>
     <string name="bot_agent_status">وضعیت</string>
+    <string name="bot_agent_status_blocked">امکان ادامه ندارد</string>
     <string name="bot_agent_status_idle">بی‌کار</string>
     <string name="bot_agent_status_offline">آفلاین</string>
     <string name="bot_agent_status_unknown">نامشخص</string>

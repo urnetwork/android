@@ -221,6 +221,7 @@
     <string name="bot_agent_model">मॉडल</string>
     <string name="bot_agent_no_summaries">कोई सारांश उपलब्ध नहीं है</string>
     <string name="bot_agent_status">स्थिति</string>
+    <string name="bot_agent_status_blocked">आगे बढ़ना संभव नहीं</string>
     <string name="bot_agent_status_idle">निष्क्रिय</string>
     <string name="bot_agent_status_offline">ऑफ़लाइन</string>
     <string name="bot_agent_status_unknown">अज्ञात</string>

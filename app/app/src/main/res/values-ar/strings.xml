@@ -221,6 +221,7 @@
     <string name="bot_agent_model">النموذج</string>
     <string name="bot_agent_no_summaries">لا تتوفر ملخصات</string>
     <string name="bot_agent_status">الحالة</string>
+    <string name="bot_agent_status_blocked">يتعذّر المتابعة</string>
     <string name="bot_agent_status_idle">خامل</string>
     <string name="bot_agent_status_offline">غير متصل</string>
     <string name="bot_agent_status_unknown">غير معروف</string>

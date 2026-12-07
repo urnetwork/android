@@ -221,6 +221,7 @@
     <string name="bot_agent_model">モデル</string>
     <string name="bot_agent_no_summaries">利用できる要約はありません</string>
     <string name="bot_agent_status">状態</string>
+    <string name="bot_agent_status_blocked">作業続行不可</string>
     <string name="bot_agent_status_idle">アイドル状態</string>
     <string name="bot_agent_status_offline">オフライン</string>
     <string name="bot_agent_status_unknown">不明</string>

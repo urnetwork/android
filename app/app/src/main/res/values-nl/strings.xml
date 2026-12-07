@@ -221,6 +221,7 @@
     <string name="bot_agent_model">Model</string>
     <string name="bot_agent_no_summaries">Geen samenvattingen beschikbaar</string>
     <string name="bot_agent_status">Status</string>
+    <string name="bot_agent_status_blocked">Geblokkeerd</string>
     <string name="bot_agent_status_idle">Inactief</string>
     <string name="bot_agent_status_offline">Offline</string>
     <string name="bot_agent_status_unknown">Onbekend</string>

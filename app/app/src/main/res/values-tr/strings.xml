@@ -221,6 +221,7 @@
     <string name="bot_agent_model">Model</string>
     <string name="bot_agent_no_summaries">Kullanılabilir özet yok</string>
     <string name="bot_agent_status">Durum</string>
+    <string name="bot_agent_status_blocked">İlerleyemiyor</string>
     <string name="bot_agent_status_idle">Boşta</string>
     <string name="bot_agent_status_offline">Çevrimdışı</string>
     <string name="bot_agent_status_unknown">Bilinmiyor</string>

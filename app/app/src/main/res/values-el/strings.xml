@@ -221,6 +221,7 @@
     <string name="bot_agent_model">Μοντέλο</string>
     <string name="bot_agent_no_summaries">Δεν υπάρχουν διαθέσιμες συνόψεις</string>
     <string name="bot_agent_status">Κατάσταση</string>
+    <string name="bot_agent_status_blocked">Σε αδιέξοδο</string>
     <string name="bot_agent_status_idle">Αδρανής</string>
     <string name="bot_agent_status_offline">Εκτός σύνδεσης</string>
     <string name="bot_agent_status_unknown">Άγνωστη κατάσταση</string>

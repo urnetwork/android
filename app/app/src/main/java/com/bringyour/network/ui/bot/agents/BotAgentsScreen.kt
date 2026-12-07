@@ -202,7 +202,7 @@ private fun BotAgentStatus.words(): Int = when (this) {
     BotAgentStatus.Working -> R.string.bot_agent_status_working
     BotAgentStatus.Waiting -> R.string.bot_agent_status_waiting
     BotAgentStatus.Idle -> R.string.bot_agent_status_idle
-    BotAgentStatus.Blocked -> R.string.blocked
+    BotAgentStatus.Blocked -> R.string.bot_agent_status_blocked
     BotAgentStatus.Offline -> R.string.bot_agent_status_offline
     BotAgentStatus.Unknown -> R.string.bot_agent_status_unknown
 }

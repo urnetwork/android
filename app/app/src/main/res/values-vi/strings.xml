@@ -221,6 +221,7 @@
     <string name="bot_agent_model">Mô hình</string>
     <string name="bot_agent_no_summaries">Không có bản tóm tắt nào</string>
     <string name="bot_agent_status">Trạng thái</string>
+    <string name="bot_agent_status_blocked">Không thể tiếp tục</string>
     <string name="bot_agent_status_idle">Nhàn rỗi</string>
     <string name="bot_agent_status_offline">Ngoại tuyến</string>
     <string name="bot_agent_status_unknown">Không rõ</string>

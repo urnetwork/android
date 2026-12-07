@@ -221,6 +221,7 @@
     <string name="bot_agent_model">โมเดล</string>
     <string name="bot_agent_no_summaries">ไม่มีสรุปที่พร้อมใช้งาน</string>
     <string name="bot_agent_status">สถานะ</string>
+    <string name="bot_agent_status_blocked">ดำเนินการต่อไม่ได้</string>
     <string name="bot_agent_status_idle">ว่าง</string>
     <string name="bot_agent_status_offline">ออฟไลน์</string>
     <string name="bot_agent_status_unknown">ไม่ทราบ</string>

@@ -221,6 +221,7 @@
     <string name="bot_agent_model">模型</string>
     <string name="bot_agent_no_summaries">没有可用的摘要</string>
     <string name="bot_agent_status">状态</string>
+    <string name="bot_agent_status_blocked">受阻</string>
     <string name="bot_agent_status_idle">空闲</string>
     <string name="bot_agent_status_offline">离线</string>
     <string name="bot_agent_status_unknown">未知</string>

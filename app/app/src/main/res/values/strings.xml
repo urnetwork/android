@@ -224,6 +224,7 @@
     <string name="bot_agent_model">Model</string>
     <string name="bot_agent_no_summaries">No summaries available</string>
     <string name="bot_agent_status">Status</string>
+    <string name="bot_agent_status_blocked">Blocked</string>
     <string name="bot_agent_status_idle">Idle</string>
     <string name="bot_agent_status_offline">Offline</string>
     <string name="bot_agent_status_unknown">Unknown</string>

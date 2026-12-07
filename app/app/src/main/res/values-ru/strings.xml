@@ -221,6 +221,7 @@
     <string name="bot_agent_model">Модель</string>
     <string name="bot_agent_no_summaries">Нет доступных сводок</string>
     <string name="bot_agent_status">Состояние</string>
+    <string name="bot_agent_status_blocked">Не может продолжить</string>
     <string name="bot_agent_status_idle">Бездействует</string>
     <string name="bot_agent_status_offline">Не в сети</string>
     <string name="bot_agent_status_unknown">Неизвестно</string>

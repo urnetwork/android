@@ -221,6 +221,7 @@
     <string name="bot_agent_model">Model</string>
     <string name="bot_agent_no_summaries">Žádné dostupné souhrny</string>
     <string name="bot_agent_status">Stav</string>
+    <string name="bot_agent_status_blocked">Nemůže pokračovat</string>
     <string name="bot_agent_status_idle">Nečinný</string>
     <string name="bot_agent_status_offline">Offline</string>
     <string name="bot_agent_status_unknown">Neznámý</string>

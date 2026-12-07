@@ -221,6 +221,7 @@
     <string name="bot_agent_model">모델</string>
     <string name="bot_agent_no_summaries">사용할 수 있는 요약 없음</string>
     <string name="bot_agent_status">상태</string>
+    <string name="bot_agent_status_blocked">진행 불가</string>
     <string name="bot_agent_status_idle">유휴</string>
     <string name="bot_agent_status_offline">오프라인</string>
     <string name="bot_agent_status_unknown">알 수 없음</string>
