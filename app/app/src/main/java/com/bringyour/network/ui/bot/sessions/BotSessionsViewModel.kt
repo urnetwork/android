@@ -50,8 +50,12 @@ class BotSessionsViewModel @Inject constructor(
         if (visit.value === bound) visit.value = null
     }
 
-    internal fun presentation(bound: BotSessionsVisit?, onBack: () -> Unit): BotSessionsPresentation =
-        model.presentation(bound) {
+    internal fun presentation(
+        owner: BotSessionsOwner,
+        bound: BotSessionsVisit?,
+        onBack: () -> Unit,
+    ): BotSessionsPresentation =
+        model.presentation(owner, bound) {
             if (visit.value === bound) visit.value = null
             onBack()
         }

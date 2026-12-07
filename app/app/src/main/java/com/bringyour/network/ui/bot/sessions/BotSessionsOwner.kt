@@ -40,3 +40,10 @@ internal interface BotSessionsOwner {
      */
     fun searchVerified(scope: BotSessionsScope, queryJson: String): BotSessionsReply
 }
+
+/** Compose keys compare by value, while an owner borrow belongs to a specific object. */
+internal class BotSessionsOwnerKey(private val owner: BotSessionsOwner) {
+    override fun equals(other: Any?): Boolean = other is BotSessionsOwnerKey && owner === other.owner
+
+    override fun hashCode(): Int = System.identityHashCode(owner)
+}

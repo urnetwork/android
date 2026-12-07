@@ -101,13 +101,16 @@ internal class BotSessionsScreenModel(
     }
 
     /** Mask a former owner's content even before the route effect or source observer runs. */
-    fun presentation(bound: BotSessionsVisit?, onBack: () -> Unit = {}): BotSessionsPresentation {
+    fun presentation(
+        owner: BotSessionsOwner,
+        bound: BotSessionsVisit?,
+        onBack: () -> Unit = {},
+    ): BotSessionsPresentation {
         val closed = BotSessionsUi(closedStatus(), listVersion = ui.listVersion)
-        if (bound == null || visit !== bound) return BotSessionsPresentation(closed)
-        val source = bound.owner
-        val snapshot = source.state.value
+        if (bound == null || bound.owner !== owner || visit !== bound) return BotSessionsPresentation(closed)
+        val snapshot = owner.state.value
         val rendered = lease?.takeIf {
-            it.owner === source && snapshot?.scope === it.scope && isCurrent(source, it.scope)
+            it.owner === owner && snapshot?.scope === it.scope && isCurrent(owner, it.scope)
         }
         val identity = rendered ?: closedIdentity
         val goBack = { close(bound, identity, onBack) }

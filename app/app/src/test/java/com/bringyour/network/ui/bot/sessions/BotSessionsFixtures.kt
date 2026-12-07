@@ -58,7 +58,7 @@ internal class BotSessionsFixture {
 
     fun leave() = model.unbind(visit)
 
-    fun presentation(onBack: () -> Unit = {}) = model.presentation(visit, onBack)
+    fun presentation(onBack: () -> Unit = {}) = model.presentation(visit.owner, visit, onBack)
 
     fun edit(query: TextFieldValue) = presentation().onEdit(query)
     fun submit() = presentation().onSearch()

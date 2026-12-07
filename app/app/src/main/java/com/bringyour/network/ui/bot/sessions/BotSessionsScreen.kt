@@ -117,8 +117,9 @@ internal fun BotSessionsRoute(
     onBack: () -> Unit,
     viewModel: BotSessionsViewModel = hiltViewModel(),
 ) {
-    var visit by remember(owner, viewModel) { mutableStateOf<BotSessionsVisit?>(null) }
-    LifecycleResumeEffect(owner, viewModel) {
+    val ownerKey = BotSessionsOwnerKey(owner)
+    var visit by remember(ownerKey, viewModel) { mutableStateOf<BotSessionsVisit?>(null) }
+    LifecycleResumeEffect(ownerKey, viewModel) {
         val bound = viewModel.bind(owner)
         visit = bound
         onPauseOrDispose {
@@ -126,12 +127,12 @@ internal fun BotSessionsRoute(
             if (visit === bound) visit = null
         }
     }
-    val presentation = viewModel.presentation(visit, onBack)
+    val presentation = viewModel.presentation(owner, visit, onBack)
     val close = presentation.onBack
-    key(presentation.inputIdentity) {
+    key(ownerKey, presentation.inputIdentity) {
         BackHandler(enabled = close != null) { close?.invoke() }
+        BotSessionsScreen(presentation)
     }
-    BotSessionsScreen(presentation)
 }
 
 @Composable

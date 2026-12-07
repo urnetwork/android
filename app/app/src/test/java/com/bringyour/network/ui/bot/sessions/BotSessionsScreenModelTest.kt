@@ -8,7 +8,9 @@ import kotlinx.serialization.json.buildJsonObject
 import kotlinx.serialization.json.put
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNotEquals
 import org.junit.Assert.assertNotSame
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertSame
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -188,6 +190,57 @@ class BotSessionsScreenModelTest {
     }
 
     @Test
+    fun distinctEqualOwnersNeedSeparateRouteKeysAndCannotShareAVisit() {
+        val fixture = BotSessionsFixture()
+        val sidecar = requireNotNull(fixture.sidecar)
+        val formerReader = FakeBotSessionsOwner(sidecar)
+        val replacementReader = FakeBotSessionsOwner(sidecar)
+        val formerOwner = EqualOwner(formerReader)
+        val replacementOwner = EqualOwner(replacementReader)
+        assertEquals(formerOwner, replacementOwner)
+        assertNotSame(formerOwner, replacementOwner)
+
+        val key = BotSessionsOwnerKey(formerOwner)
+        assertEquals(key, BotSessionsOwnerKey(formerOwner))
+        assertEquals(key.hashCode(), BotSessionsOwnerKey(formerOwner).hashCode())
+        assertNotEquals(key, BotSessionsOwnerKey(replacementOwner))
+
+        var formerBacks = 0
+        fixture.enter(formerOwner)
+        val formerVisit = fixture.visit
+        val former = fixture.presentation { formerBacks += 1 }
+        former.onEdit(TextFieldValue("former owner query"))
+
+        // Composition may see the new argument before the lifecycle effect replaces the visit.
+        val masked = fixture.model.presentation(replacementOwner, formerVisit)
+        assertNull(masked.inputIdentity)
+        assertNull(masked.onBack)
+        assertTrue(masked.ui.query.text.isEmpty())
+        masked.onSearch()
+        assertTrue(fixture.worker.isEmpty())
+
+        fixture.enter(replacementOwner)
+        fixture.model.unbind(formerVisit)
+        val current = fixture.presentation()
+        assertNotSame(former.inputIdentity, current.inputIdentity)
+        current.onEdit(TextFieldValue("replacement owner query"))
+        former.onEdit(TextFieldValue("stale owner query"))
+        former.onSearch()
+        assertFalse(requireNotNull(former.onBack).invoke())
+        assertEquals("replacement owner query", fixture.model.ui.query.text)
+        assertEquals(0, formerBacks)
+        assertTrue(fixture.worker.isEmpty())
+
+        current.onSearch()
+        fixture.finish()
+        assertTrue(formerReader.reads.isEmpty())
+        assertEquals(
+            buildJsonObject { put("query", "replacement owner query") },
+            SidecarJson.parseToJsonElement(replacementReader.reads.single()),
+        )
+    }
+
+    @Test
     fun theCurrentClosedHostCanGoBackBeforeOrAfterItsObserverUpdates() {
         for (observeFirst in listOf(false, true)) {
             val fixture = BotSessionsFixture()
@@ -296,7 +349,7 @@ class BotSessionsScreenModelTest {
         val replacement = FakeBotSessionsOwner(requireNotNull(fixture.sidecar))
         val formerVisit = fixture.visit
         fixture.enter(replacement)
-        assertTrue(fixture.model.presentation(formerVisit).ui.rows.isEmpty())
+        assertTrue(fixture.model.presentation(formerVisit.owner, formerVisit).ui.rows.isEmpty())
         former.onEdit(TextFieldValue("late former owner input"))
         assertTrue(fixture.model.ui.query.text.isEmpty())
         assertTrue(fixture.model.ui.rows.isEmpty())
@@ -353,5 +406,11 @@ class BotSessionsScreenModelTest {
         fixture.owner.retire()
         fixture.retry()
         assertTrue(fixture.worker.isEmpty())
+    }
+
+    private class EqualOwner(reader: BotSessionsOwner) : BotSessionsOwner by reader {
+        override fun equals(other: Any?): Boolean = other is EqualOwner
+
+        override fun hashCode(): Int = 0
     }
 }
