@@ -341,6 +341,13 @@ internal fun ConnectActions(
                 toggleAllowDirect = toggleAllowDirect,
                 postQuantumEncryption = postQuantumEncryption,
                 togglePostQuantumEncryption = togglePostQuantumEncryption,
+                advanced = {
+                    AdvancedSettingsRow(
+                        navController = navController,
+                        fixedIp = fixedIpSize,
+                        isPro = currentPlan == Plan.Supporter,
+                    )
+                },
             )
 
         }
@@ -755,7 +762,8 @@ internal fun DeviceDiscoverableLine(
 
 /**
  * The connection options: the window type, Fixed IP, strong anonymization
- * and post quantum encryption.
+ * and post quantum encryption, then [advanced]: the Advanced row
+ * (AdvancedSettingsRow) under them.
  */
 @Composable
 internal fun ConnectOptions(
@@ -767,6 +775,7 @@ internal fun ConnectOptions(
     toggleAllowDirect: () -> Unit,
     postQuantumEncryption: Boolean,
     togglePostQuantumEncryption: () -> Unit,
+    advanced: @Composable () -> Unit = {},
 ) {
     Column(modifier = Modifier.fillMaxWidth()) {
 
@@ -889,6 +898,8 @@ internal fun ConnectOptions(
                 },
             )
         }
+
+        advanced()
     }
 }
 

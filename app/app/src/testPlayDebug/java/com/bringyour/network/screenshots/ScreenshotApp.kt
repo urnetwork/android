@@ -46,6 +46,7 @@ import com.bringyour.network.ui.components.LocalWindowLayout
 import com.bringyour.network.ui.components.NavigationLayout
 import com.bringyour.network.ui.components.navigationLayoutFor
 import com.bringyour.network.ui.components.rememberWindowLayout
+import com.bringyour.network.ui.connect.AdvancedSettingsViewModel
 import com.bringyour.network.ui.connect.ConnectViewModel
 import com.bringyour.network.ui.connect.LocationsListViewModel
 import com.bringyour.network.ui.leaderboard.LeaderboardViewModel
@@ -106,6 +107,8 @@ internal class ScreenshotViewModels(context: Context) : ViewModelStoreOwner {
     val networkPeers = keep(NetworkPeersViewModel(deviceManager))
     // the drawer's extender panel asks hiltViewModel() for its own (ConnectStatsSections)
     val extenderStatus = keep(ExtenderStatusViewModel(deviceManager))
+    // the drawer's Advanced row asks hiltViewModel() for its own (AdvancedSettingsRow)
+    val advancedSettings = keep(AdvancedSettingsViewModel(deviceManager))
     val postQuantumIdentity = keep(PostQuantumIdentityViewModel(deviceManager))
     val leaderboard = keep(LeaderboardViewModel(deviceManager, networkSpaceManagerProvider))
     val pointsLeaderboard = keep(PointsLeaderboardViewModel(deviceManager))

@@ -242,6 +242,13 @@ class URColors(
 
     // the switch's thumb under a pointer or focus: a lighter blue
     val switchHighlight: Color,
+    // the Advanced row's chips (design, Drawer.dc.html)
+    val chipBackground: Color,
+    // a quieter primary: the Advanced editor's section headings, row values
+    // and chevrons (design, AdvancedEditor.dc.html)
+    val textSubtle: Color,
+    // the Advanced editor's steppers
+    val stepperOutline: Color,
     // the text field's cursor
     val cursor: Color,
     // a field's typed text
@@ -306,6 +313,9 @@ val DarkURColors = URColors(
     referralGoldText = ReferralGoldLight,
     referralGoldStrongText = ReferralGold,
     switchHighlight = Blue300,
+    chipBackground = Color(0xFF2B2B2B),
+    textSubtle = Color(0xFFBDBDBD),
+    stepperOutline = Color(0x59FFFFFF),
     cursor = Blue500,
     fieldText = Color(0xFFCCCCCC),
 )
@@ -368,6 +378,9 @@ val LightURColors = URColors(
     referralGoldText = Yellow900,
     referralGoldStrongText = Yellow900,
     switchHighlight = Blue400,
+    chipBackground = Dim100,
+    textSubtle = Dim700,
+    stepperOutline = Color(0x59101010),
     cursor = Blue500,
     fieldText = LightInk,
 )
@@ -451,5 +464,8 @@ val ReferralGoldText: Color get() = URTheme.colors.referralGoldText
 val ReferralGoldStrongText: Color get() = URTheme.colors.referralGoldStrongText
 
 val SwitchHighlight: Color get() = URTheme.colors.switchHighlight
+val ChipBackground: Color get() = URTheme.colors.chipBackground
+val TextSubtle: Color get() = URTheme.colors.textSubtle
+val StepperOutline: Color get() = URTheme.colors.stepperOutline
 val CursorColor: Color get() = URTheme.colors.cursor
 val FieldText: Color get() = URTheme.colors.fieldText
