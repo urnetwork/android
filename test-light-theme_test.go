@@ -798,7 +798,7 @@ func TestLightThemeAppearanceSetting(t *testing.T) {
 		// the default, until the sdk's value is read
 		"var appearance: Appearance by mutableStateOf(Appearance.Auto)",
 		// the sdk's local state keeps it
-		"appearance = Appearance.fromStored(runCatching { localState.appearance }.getOrNull())",
+		"val stored = Appearance.fromStored(runCatching { localState.appearance }.getOrNull())",
 		"runCatching { localState.setAppearance(value.stored) }",
 		"(context.applicationContext as? MainApplication)?.asyncLocalState?.localState",
 		// the window: the theme's colors, its background and the system bars' icons

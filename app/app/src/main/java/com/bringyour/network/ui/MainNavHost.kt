@@ -1687,6 +1687,7 @@ fun MainNavContent(
                     ProviderLocationsScreen(
                         navController = navController,
                         getLocationColor = locationsListViewModel.getLocationColor,
+                        getLocationDataColor = locationsListViewModel.getLocationDataColor,
                         mockLocationSection = {
                             MockLocationSection(navController = navController)
                         },

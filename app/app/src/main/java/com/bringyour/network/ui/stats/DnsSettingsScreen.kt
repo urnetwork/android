@@ -82,6 +82,7 @@ import com.bringyour.network.ui.theme.TextMuted
 import com.bringyour.network.ui.theme.TopBarTitleTextStyle
 import com.bringyour.network.ui.theme.PageBackground
 import com.bringyour.network.ui.theme.TextPrimary
+import com.bringyour.network.ui.theme.themedDataColor
 import com.bringyour.network.utils.isIpAddressValue
 import com.bringyour.sdk.Sdk
 import kotlinx.coroutines.delay
@@ -1222,7 +1223,7 @@ private fun RegionalServerRow(
 
 private fun countryColor(countryCode: String): Color {
     return try {
-        Color(android.graphics.Color.parseColor("#${Sdk.getColorHex(countryCode)}"))
+        themedDataColor(Color(android.graphics.Color.parseColor("#${Sdk.getColorHex(countryCode)}")))
     } catch (e: Throwable) {
         TextMuted
     }
