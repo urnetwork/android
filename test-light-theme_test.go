@@ -324,6 +324,7 @@ func TestLightThemeDarkPaletteIsTheAppsLookBefore(t *testing.T) {
 		"barBackground":          "#FF101010",
 		"connectShape":           "#0AFFFFFF",
 		"connectRingGap":         "#FF101010",
+		"connectGridEvaluating":  "#FFEFF7BB",
 		"subtleOverlay":          "#0AFFFFFF",
 		"mediumOverlay":          "#1AFFFFFF",
 		"border":                 "#1FFFFFFF",
@@ -1057,7 +1058,7 @@ func TestLightThemeConnectShapeIsTheBrandYellow(t *testing.T) {
 	}
 	model := lightThemeKotlin(t, filepath.Join(lightThemeSourceRoot, "ui/connect/ConnectViewModel.kt"))
 	for _, line := range []string{
-		"ProviderPointState.IN_EVALUATION -> BrandYellow",
+		"ProviderPointState.IN_EVALUATION -> ConnectGridEvaluating",
 		"ProviderPointState.EVALUATION_FAILED -> BrandRed",
 		"ProviderPointState.NOT_ADDED -> BrandRed",
 		"ProviderPointState.ADDED -> BrandGreen",
@@ -1078,6 +1079,23 @@ func TestLightThemeConnectShapeIsTheBrandYellow(t *testing.T) {
 		}
 	}
 
+	// the connecting grid's dots in evaluation are the theme's: the brand's
+	// yellow in the dark theme, and in the light one the grid's light grey,
+	// since the yellow is the shape's own color and a fresh connect would
+	// look empty
+	if got, want := palette.dark["connectGridEvaluating"], palette.named["BrandYellow"]; got.expr != "" || got.argb != want.argb {
+		t.Errorf("DarkURColors.connectGridEvaluating is %s, want the brand's yellow %s", got, want)
+	}
+	if got := palette.light["connectGridEvaluating"]; got.expr != "" || got.argb != 0xFFC9CCD1 || got.argb != palette.named["Dim300"].argb {
+		t.Errorf("LightURColors.connectGridEvaluating is %s, want the grid's light grey #FFC9CCD1 (Dim300)", got)
+	}
+	if palette.light["connectGridEvaluating"].argb == shape {
+		t.Error("the light grid's dots in evaluation are the shape's own color")
+	}
+	if strings.Contains(model, "ProviderPointState.IN_EVALUATION -> BrandYellow") {
+		t.Error("the connecting grid's dots in evaluation are the brand's yellow in both themes")
+	}
+
 	// the globe's grid: light grey lines, lighter than the shape's ink and
 	// darker than the shape, so they read as a grid
 	globe := lightThemeRead(t, "app/app/src/main/res/drawable/connector_globe_light.xml")
@@ -1088,8 +1106,8 @@ func TestLightThemeConnectShapeIsTheBrandYellow(t *testing.T) {
 	for _, m := range strokes {
 		v, _ := strconv.ParseUint(m[1], 16, 32)
 		grid := 0xFF000000 | uint32(v)
-		if grid != 0xFFC9CCD1 {
-			t.Errorf("the light globe's grid is #%s, want the light grey #C9CCD1", m[1])
+		if grid != 0xFFC9CCD1 || grid != palette.light["connectGridEvaluating"].argb {
+			t.Errorf("the light globe's grid is #%s, want the light grey #C9CCD1, as the grid's dots in evaluation", m[1])
 		}
 		if lightThemeLuminance(grid) <= lightThemeLuminance(palette.light["textMuted"].argb) || lightThemeContrast(grid, shape) < 1.2 {
 			t.Errorf("the light globe's grid #%s is dark, or does not read on the shape", m[1])
