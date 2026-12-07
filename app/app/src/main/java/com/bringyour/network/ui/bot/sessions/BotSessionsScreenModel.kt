@@ -45,7 +45,11 @@ internal class BotSessionsPresentation(
     val onEdit: (TextFieldValue) -> Unit = {},
     val onSearch: () -> Unit = {},
     val onRetry: () -> Unit = {},
+    val onBack: (() -> Boolean)? = null,
 )
+
+/** One resumed visit, independent of whether its owner has a readable scope. */
+internal class BotSessionsVisit(val owner: BotSessionsOwner)
 
 /** Inputs and delivery are serialized on main. The read worker borrows one captured authority. */
 internal class BotSessionsScreenModel(
@@ -57,24 +61,37 @@ internal class BotSessionsScreenModel(
     var ui by mutableStateOf(BotSessionsUi(BotSessionsStatus.Host(SidecarHostState.Off)))
         private set
 
-    private var owner: BotSessionsOwner? = null
+    private var visit: BotSessionsVisit? = null
     private var lease: Lease? = null
+    private var closedIdentity: Any = Any()
     private var pending: Request? = null
 
-    fun bind(source: BotSessionsOwner?) {
-        if (owner !== source) {
-            owner = source
-            reset()
-        }
+    fun bind(source: BotSessionsOwner): BotSessionsVisit {
+        val bound = BotSessionsVisit(source)
+        visit = bound
+        closedIdentity = Any()
+        reset()
+        synchronize()
+        return bound
+    }
+
+    fun unbind(bound: BotSessionsVisit) {
+        if (visit !== bound) return
+        visit = null
+        reset()
         synchronize()
     }
 
     fun synchronize() {
-        val source = owner
+        val source = visit?.owner
         val current = source?.let { active -> active.state.value?.takeIf { isCurrent(active, it.scope) } }
         if (lease?.scope !== current?.scope) {
             reset()
-            if (source != null && current != null) lease = Lease(source, current.scope)
+            if (source != null && current != null) {
+                lease = Lease(source, current.scope)
+                // Reserve a distinct Back identity for this lease's eventual closed state.
+                closedIdentity = Any()
+            }
         }
         ui = when {
             current == null -> ui.copy(status = closedStatus())
@@ -84,22 +101,37 @@ internal class BotSessionsScreenModel(
     }
 
     /** Mask a former owner's content even before the route effect or source observer runs. */
-    fun presentation(source: BotSessionsOwner): BotSessionsPresentation {
-        val rendered = lease
+    fun presentation(bound: BotSessionsVisit?, onBack: () -> Unit = {}): BotSessionsPresentation {
+        val closed = BotSessionsUi(closedStatus(), listVersion = ui.listVersion)
+        if (bound == null || visit !== bound) return BotSessionsPresentation(closed)
+        val source = bound.owner
         val snapshot = source.state.value
-        return if (rendered != null && rendered.owner === source && snapshot != null &&
-            snapshot.scope === rendered.scope && isCurrent(source, rendered.scope)
-        ) {
+        val rendered = lease?.takeIf {
+            it.owner === source && snapshot?.scope === it.scope && isCurrent(source, it.scope)
+        }
+        val identity = rendered ?: closedIdentity
+        val goBack = { close(bound, identity, onBack) }
+        return if (rendered != null) {
             BotSessionsPresentation(
-                ui = ui.copy(selected = snapshot.selected),
+                ui = ui.copy(selected = snapshot?.selected),
                 inputIdentity = rendered,
                 onEdit = { edit(rendered, it) },
                 onSearch = { submit(rendered) },
                 onRetry = { retry(rendered) },
+                onBack = goBack,
             )
         } else {
-            BotSessionsPresentation(BotSessionsUi(closedStatus(), listVersion = ui.listVersion))
+            BotSessionsPresentation(ui = closed, inputIdentity = identity, onBack = goBack)
         }
+    }
+
+    private fun close(bound: BotSessionsVisit, identity: Any, onBack: () -> Unit): Boolean {
+        if (visit !== bound) return false
+        synchronize()
+        if ((lease ?: closedIdentity) !== identity) return false
+        unbind(bound)
+        onBack()
+        return true
     }
 
     private fun edit(rendered: Lease, query: TextFieldValue) {

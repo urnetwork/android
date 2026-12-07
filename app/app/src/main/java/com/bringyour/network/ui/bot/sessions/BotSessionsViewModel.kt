@@ -18,10 +18,10 @@ class BotSessionsViewModel @Inject constructor(
     host: SidecarHost,
     access: SidecarSdkAccess,
 ) : ViewModel() {
-    private val owner = MutableStateFlow<BotSessionsOwner?>(null)
+    private val visit = MutableStateFlow<BotSessionsVisit?>(null)
     private val reads = Channel<() -> Unit>(Channel.CONFLATED)
 
-    internal val model = BotSessionsScreenModel(
+    private val model = BotSessionsScreenModel(
         host = { host.state.value },
         foregroundSidecar = { access.sidecar.value },
         dispatch = { reads.trySend(it).isSuccess },
@@ -33,8 +33,8 @@ class BotSessionsViewModel @Inject constructor(
             for (read in reads) read()
         }
         viewModelScope.launch {
-            owner.collectLatest { source ->
-                if (source == null) return@collectLatest
+            visit.collectLatest { bound ->
+                val source = bound?.owner ?: return@collectLatest
                 combine(host.state, access.sidecar, access.teamSignInChanges, access.memberEnrollmentChanges, source.state) {
                     _, _, _, _, _ -> Unit
                 }.collect { model.synchronize() }
@@ -42,17 +42,22 @@ class BotSessionsViewModel @Inject constructor(
         }
     }
 
-    internal fun bind(source: BotSessionsOwner?) {
-        model.bind(source)
-        owner.value = source
+    internal fun bind(source: BotSessionsOwner): BotSessionsVisit =
+        model.bind(source).also { visit.value = it }
+
+    internal fun unbind(bound: BotSessionsVisit) {
+        model.unbind(bound)
+        if (visit.value === bound) visit.value = null
     }
 
-    internal fun unbind(source: BotSessionsOwner) {
-        if (owner.value === source) bind(null)
-    }
+    internal fun presentation(bound: BotSessionsVisit?, onBack: () -> Unit): BotSessionsPresentation =
+        model.presentation(bound) {
+            if (visit.value === bound) visit.value = null
+            onBack()
+        }
 
     override fun onCleared() {
-        bind(null)
+        visit.value?.let(::unbind)
         reads.cancel()
     }
 }

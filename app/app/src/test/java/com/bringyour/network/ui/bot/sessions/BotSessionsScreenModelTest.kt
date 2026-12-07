@@ -89,7 +89,7 @@ class BotSessionsScreenModelTest {
         fixture.worker.removeFirst()()
         assertEquals(1, fixture.main.size)
         fixture.owner.replaceMember(publish = false)
-        assertTrue(fixture.model.presentation(fixture.owner).ui.query.text.isEmpty())
+        assertTrue(fixture.presentation().ui.query.text.isEmpty())
         fixture.finish()
         assertTrue(fixture.model.ui.status is BotSessionsStatus.Host)
         assertTrue(fixture.model.ui.rows.isEmpty())
@@ -112,7 +112,7 @@ class BotSessionsScreenModelTest {
     @Test
     fun aFormerMembersImeEditAndSubmitCannotActOnTheReplacementMembersForm() {
         val fixture = BotSessionsFixture()
-        val former = fixture.model.presentation(fixture.owner)
+        val former = fixture.presentation()
         former.onEdit(TextFieldValue("first member query"))
         fixture.owner.replaceMember()
 
@@ -120,10 +120,10 @@ class BotSessionsScreenModelTest {
         former.onEdit(TextFieldValue("late first member query"))
         assertTrue(fixture.model.ui.query.text.isEmpty())
 
-        val current = fixture.model.presentation(fixture.owner)
+        val current = fixture.presentation()
         assertNotSame(former.inputIdentity, current.inputIdentity)
         current.onEdit(TextFieldValue("replacement member query"))
-        assertSame(current.inputIdentity, fixture.model.presentation(fixture.owner).inputIdentity)
+        assertSame(current.inputIdentity, fixture.presentation().inputIdentity)
         former.onSearch()
         assertEquals("replacement member query", fixture.model.ui.query.text)
         assertTrue(fixture.worker.isEmpty())
@@ -143,11 +143,11 @@ class BotSessionsScreenModelTest {
         fixture.edit(TextFieldValue("former visit query"))
         fixture.submit()
         fixture.finish()
-        val former = fixture.model.presentation(fixture.owner)
+        val former = fixture.presentation()
         assertTrue(former.ui.canRetry)
-        fixture.model.bind(null)
-        fixture.model.bind(fixture.owner)
-        assertNotSame(former.inputIdentity, fixture.model.presentation(fixture.owner).inputIdentity)
+        fixture.leave()
+        fixture.enter()
+        assertNotSame(former.inputIdentity, fixture.presentation().inputIdentity)
 
         fixture.edit(TextFieldValue("new visit query"))
         fixture.submit()
@@ -159,6 +159,78 @@ class BotSessionsScreenModelTest {
         fixture.retry()
         fixture.finish()
         assertEquals(3, fixture.owner.reads.size)
+    }
+
+    @Test
+    fun aFormerBackCannotDismissTheSameOwnersReplacementScope() {
+        val fixture = BotSessionsFixture()
+        val navigated = mutableListOf<String>()
+        val former = fixture.presentation { navigated += "former" }
+        fixture.owner.replaceMember()
+
+        val formerBack = requireNotNull(former.onBack)
+        assertFalse(formerBack())
+        assertTrue(navigated.isEmpty())
+
+        val current = fixture.presentation { navigated += "current" }
+        current.onEdit(TextFieldValue("replacement query"))
+        current.onSearch()
+        assertEquals(1, fixture.worker.size)
+        assertFalse(formerBack())
+        fixture.finish()
+        assertEquals(BotSessionsStatus.Matches, fixture.model.ui.status)
+
+        val currentBack = requireNotNull(current.onBack)
+        assertTrue(currentBack())
+        assertFalse(currentBack())
+        assertEquals(listOf("current"), navigated)
+        assertTrue(fixture.model.ui.rows.isEmpty())
+    }
+
+    @Test
+    fun theCurrentClosedHostCanGoBackBeforeOrAfterItsObserverUpdates() {
+        for (observeFirst in listOf(false, true)) {
+            val fixture = BotSessionsFixture()
+            var exits = 0
+            val former = fixture.presentation { exits += 10 }
+            fixture.host = SidecarHostState.Locked
+            val closed = fixture.presentation { exits += 1 }
+            assertEquals(BotSessionsStatus.Host(SidecarHostState.Locked), closed.ui.status)
+            if (observeFirst) fixture.model.synchronize()
+
+            // Another closed reason does not replace the visit or bring a reader back.
+            fixture.host = SidecarHostState.Revoked
+            val back = requireNotNull(closed.onBack)
+            assertTrue(back())
+            assertFalse(back())
+            assertFalse(requireNotNull(former.onBack).invoke())
+            assertEquals(1, exits)
+        }
+    }
+
+    @Test
+    fun formerClosedBackAndLifecycleCleanupCannotDismissANewerClosedVisit() {
+        val fixture = BotSessionsFixture()
+        var exits = 0
+        fixture.host = SidecarHostState.Locked
+        fixture.model.synchronize()
+        val earlierPhase = fixture.presentation { exits += 10 }
+
+        fixture.host = SidecarHostState.Online
+        fixture.model.synchronize()
+        fixture.host = SidecarHostState.Locked
+        fixture.model.synchronize()
+        assertFalse(requireNotNull(earlierPhase.onBack).invoke())
+
+        val formerVisit = fixture.visit
+        val former = fixture.presentation { exits += 10 }
+        fixture.enter()
+        fixture.model.unbind(formerVisit)
+        assertFalse(requireNotNull(former.onBack).invoke())
+
+        val current = fixture.presentation { exits += 1 }
+        assertTrue(requireNotNull(current.onBack).invoke())
+        assertEquals(1, exits)
     }
 
     @Test
@@ -220,14 +292,15 @@ class BotSessionsScreenModelTest {
         fixture.submit()
         fixture.finish()
         assertTrue(fixture.model.ui.rows.isNotEmpty())
-        val former = fixture.model.presentation(fixture.owner)
+        val former = fixture.presentation()
         val replacement = FakeBotSessionsOwner(requireNotNull(fixture.sidecar))
-        assertTrue(fixture.model.presentation(replacement).ui.rows.isEmpty())
-        fixture.model.bind(replacement)
+        val formerVisit = fixture.visit
+        fixture.enter(replacement)
+        assertTrue(fixture.model.presentation(formerVisit).ui.rows.isEmpty())
         former.onEdit(TextFieldValue("late former owner input"))
         assertTrue(fixture.model.ui.query.text.isEmpty())
         assertTrue(fixture.model.ui.rows.isEmpty())
-        val current = fixture.model.presentation(replacement)
+        val current = fixture.presentation()
         current.onEdit(TextFieldValue("another synthetic query"))
         current.onSearch()
         assertEquals(1, fixture.worker.size)

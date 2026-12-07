@@ -117,20 +117,25 @@ internal fun BotSessionsRoute(
     onBack: () -> Unit,
     viewModel: BotSessionsViewModel = hiltViewModel(),
 ) {
+    var visit by remember(owner, viewModel) { mutableStateOf<BotSessionsVisit?>(null) }
     LifecycleResumeEffect(owner, viewModel) {
-        viewModel.bind(owner)
-        onPauseOrDispose { viewModel.unbind(owner) }
+        val bound = viewModel.bind(owner)
+        visit = bound
+        onPauseOrDispose {
+            viewModel.unbind(bound)
+            if (visit === bound) visit = null
+        }
     }
-    val close = {
-        viewModel.unbind(owner)
-        onBack()
+    val presentation = viewModel.presentation(visit, onBack)
+    val close = presentation.onBack
+    key(presentation.inputIdentity) {
+        BackHandler(enabled = close != null) { close?.invoke() }
     }
-    BackHandler(onBack = close)
-    BotSessionsScreen(viewModel.model.presentation(owner), onBack = close)
+    BotSessionsScreen(presentation)
 }
 
 @Composable
-internal fun BotSessionsScreen(presentation: BotSessionsPresentation, onBack: () -> Unit) {
+internal fun BotSessionsScreen(presentation: BotSessionsPresentation) {
     // Replacing the lease also disposes the old BasicTextField and its IME input session.
     key(presentation.inputIdentity) {
         BotSessionsScreenContent(
@@ -138,7 +143,7 @@ internal fun BotSessionsScreen(presentation: BotSessionsPresentation, onBack: ()
             onEdit = presentation.onEdit,
             onSearch = presentation.onSearch,
             onRetry = presentation.onRetry,
-            onBack = onBack,
+            onBack = presentation.onBack,
         )
     }
 }
@@ -150,7 +155,7 @@ private fun BotSessionsScreenContent(
     onEdit: (TextFieldValue) -> Unit,
     onSearch: () -> Unit,
     onRetry: () -> Unit,
-    onBack: () -> Unit,
+    onBack: (() -> Boolean)?,
 ) {
     val window = LocalWindowLayout.current
     val density = LocalDensity.current.density
@@ -182,17 +187,15 @@ private fun BotSessionsScreenContent(
             },
     ) {
         Scaffold(
-            modifier = panePadding.fillMaxSize().onEscape {
-                onBack()
-                true
-            },
+            modifier = panePadding.fillMaxSize().onEscape { onBack?.invoke() == true },
             containerColor = Black,
             topBar = {
                 CenterAlignedTopAppBar(
                     title = { Text(stringResource(R.string.bot_sessions_title), style = TopBarTitleTextStyle) },
                     navigationIcon = {
                         IconButton(
-                            onClick = onBack,
+                            onClick = { onBack?.invoke() },
+                            enabled = onBack != null,
                             modifier = Modifier.sizeIn(minWidth = 48.dp, minHeight = 48.dp)
                                 .focusRing(CircleShape).pointerHoverIcon(PointerIcon.Hand),
                         ) {

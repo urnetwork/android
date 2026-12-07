@@ -48,11 +48,21 @@ internal class BotSessionsFixture {
             true
         },
         post = { main.addLast(it) },
-    ).apply { bind(owner) }
+    )
+    var visit = model.bind(owner)
+        private set
 
-    fun edit(query: TextFieldValue) = model.presentation(owner).onEdit(query)
-    fun submit() = model.presentation(owner).onSearch()
-    fun retry() = model.presentation(owner).onRetry()
+    fun enter(source: BotSessionsOwner = owner) {
+        visit = model.bind(source)
+    }
+
+    fun leave() = model.unbind(visit)
+
+    fun presentation(onBack: () -> Unit = {}) = model.presentation(visit, onBack)
+
+    fun edit(query: TextFieldValue) = presentation().onEdit(query)
+    fun submit() = presentation().onSearch()
+    fun retry() = presentation().onRetry()
 
     fun finish() {
         while (worker.isNotEmpty()) worker.removeFirst()()

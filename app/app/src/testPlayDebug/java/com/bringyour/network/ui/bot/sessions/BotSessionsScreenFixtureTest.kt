@@ -61,17 +61,10 @@ class BotSessionsScreenFixtureTest {
             URNetworkTheme {
                 var showing by remember { mutableStateOf(false) }
                 if (showing) {
-                    val presentation = fixture.model.presentation(fixture.owner)
-                    BotSessionsScreen(
-                        presentation = presentation,
-                        onBack = {
-                            fixture.model.bind(null)
-                            showing = false
-                        },
-                    )
+                    BotSessionsScreen(fixture.presentation { showing = false })
                 } else {
                     TextButton(onClick = {
-                        fixture.model.bind(fixture.owner)
+                        fixture.enter()
                         showing = true
                     }) {
                         Text("Open sessions from fixture run")
@@ -99,7 +92,7 @@ class BotSessionsScreenFixtureTest {
         val fixture = BotSessionsFixture()
         compose.setContent {
             URNetworkTheme {
-                BotSessionsScreen(fixture.model.presentation(fixture.owner), onBack = {})
+                BotSessionsScreen(fixture.presentation())
             }
         }
         val field = compose.onNodeWithContentDescription("Search sessions")
@@ -127,7 +120,7 @@ class BotSessionsScreenFixtureTest {
             val density = LocalDensity.current
             CompositionLocalProvider(LocalDensity provides Density(density.density, fontScale = 2f)) {
                 URNetworkTheme {
-                    BotSessionsScreen(BotSessionsPresentation(BotSessionsUi(status)), onBack = {})
+                    BotSessionsScreen(BotSessionsPresentation(BotSessionsUi(status)))
                 }
             }
         }
@@ -163,7 +156,7 @@ class BotSessionsScreenFixtureTest {
                 URNetworkTheme {
                     focusManager = LocalFocusManager.current
                     Box(Modifier.width(width.dp)) {
-                        BotSessionsScreen(presentation, onBack = {})
+                        BotSessionsScreen(presentation)
                     }
                 }
             }
