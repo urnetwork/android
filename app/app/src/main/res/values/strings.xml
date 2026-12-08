@@ -66,6 +66,7 @@
     <string name="advanced_unique_ip_note">An exit no other device in your network uses.</string>
     <string name="advanced_unique_rate_limited">Too many unique exit changes. Try again later.</string>
     <string name="advanced_unused_with_unique_ip">Not used while Unique IP is on.</string>
+    <string name="advanced_works_with_fixed_ip_on">Works with Fixed IP on.</string>
     <string name="allow_local_connections">Allow local connections</string>
     <string name="allow_providing_cell">Allow providing on cellular network</string>
     <string name="allowed">Allowed</string>

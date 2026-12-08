@@ -66,6 +66,7 @@
     <string name="advanced_unique_ip_note">Une sortie qu’aucun autre appareil de votre réseau n’utilise.</string>
     <string name="advanced_unique_rate_limited">Trop de changements de sortie unique. Veuillez réessayer plus tard.</string>
     <string name="advanced_unused_with_unique_ip">Non utilisé tant que l’option IP unique est activée.</string>
+    <string name="advanced_works_with_fixed_ip_on">Fonctionne quand IP fixe est activée.</string>
     <string name="allow_local_connections">Autoriser les connexions locales</string>
     <string name="allow_providing_cell">Autoriser la fourniture sur le réseau cellulaire</string>
     <string name="allowed">Autorisé</string>

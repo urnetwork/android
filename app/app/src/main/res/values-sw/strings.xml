@@ -66,6 +66,7 @@
     <string name="advanced_unique_ip_note">Njia ya kutoka ambayo hakuna kifaa kingine katika mtandao wako kinachoitumia.</string>
     <string name="advanced_unique_rate_limited">Mabadiliko mengi mno ya njia ya kipekee ya kutoka. Tafadhali jaribu tena baadaye.</string>
     <string name="advanced_unused_with_unique_ip">Haitumiki wakati IP ya kipekee imewashwa.</string>
+    <string name="advanced_works_with_fixed_ip_on">Hufanya kazi ikiwa IP ya kudumu imewashwa.</string>
     <string name="allow_local_connections">Ruhusu miunganisho ya ndani</string>
     <string name="allow_providing_cell">Ruhusu utoaji kwenye mtandao wa simu</string>
     <string name="allowed">Imeruhusiwa</string>
