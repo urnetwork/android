@@ -58,7 +58,7 @@ import androidx.lifecycle.repeatOnLifecycle
 import com.bringyour.network.R
 import com.bringyour.network.ui.components.focusRing
 import com.bringyour.network.ui.shared.models.ConnectStatus
-import com.bringyour.network.ui.theme.BrandBlue
+import com.bringyour.network.ui.theme.ButtonBlue
 import com.bringyour.network.ui.theme.Red
 import com.bringyour.network.ui.theme.TextMuted
 import com.bringyour.network.ui.theme.URNetworkTheme
@@ -229,8 +229,8 @@ fun ConnectButton(
                     horizontalAlignment = Alignment.CenterHorizontally,
                     verticalArrangement = Arrangement.Center
                 ) {
-                    // inside the connect shape: the brand's blue in both themes
-                    CircularProgressIndicator(color = BrandBlue)
+                    // the connect button's blue, as its circle
+                    CircularProgressIndicator(color = ButtonBlue)
                 }
             }
 
@@ -804,14 +804,13 @@ fun TapToConnectAnimation() {
             targetDiameter = targetSize,
             progress = progress.value,
         )
-        // inside the connect shape: the brand's blue in both themes
         drawCircle(
-            color = BrandBlue.copy(alpha = frame.alpha),
+            color = ButtonBlue.copy(alpha = frame.alpha),
             radius = (frame.diameter / 2f).dp.toPx(),
         )
-        drawCircle(color = BrandBlue, radius = 28.dp.toPx())
+        drawCircle(color = ButtonBlue, radius = 28.dp.toPx())
         drawCircle(color = ConnectRingGap, radius = 26.dp.toPx())
-        drawCircle(color = BrandBlue, radius = 24.dp.toPx())
+        drawCircle(color = ButtonBlue, radius = 24.dp.toPx())
     }
 }
 
