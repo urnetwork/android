@@ -31,6 +31,7 @@ import com.bringyour.network.ui.upgrade.planStore
 import com.bringyour.network.TAG
 import com.bringyour.sdk.AuthCodeCreateArgs
 import com.bringyour.sdk.DeviceLocal
+import com.bringyour.sdk.ExperimentAssignment
 import com.bringyour.sdk.ExperimentAssignmentList
 import com.bringyour.sdk.OnboardingOffer
 import com.bringyour.sdk.OnboardingOfferIssueArgs
@@ -96,8 +97,8 @@ class SubscriptionBalanceViewModel @Inject constructor(
     private val _winbackOffer = MutableStateFlow<WinbackOffer?>(null)
     val winbackOffer: StateFlow<WinbackOffer?> = _winbackOffer.asStateFlow()
 
-    private val _experiments = MutableStateFlow<ExperimentAssignmentList?>(null)
-    val experiments: StateFlow<ExperimentAssignmentList?> = _experiments.asStateFlow()
+    private val _experiments = MutableStateFlow<ExperimentAssignments?>(null)
+    val experiments: StateFlow<ExperimentAssignments?> = _experiments.asStateFlow()
 
     /**
      * The last balance the server answered, for flavor code that reads fields
@@ -808,7 +809,7 @@ class SubscriptionBalanceViewModel @Inject constructor(
                             result.priceTier?.let { _priceTier.value = it }
                             _onboardingOffer.value = result.onboardingOffer
                             _winbackOffer.value = result.winbackOffer
-                            result.experiments?.let { _experiments.value = it }
+                            result.experiments?.let { _experiments.value = ExperimentAssignments(it) }
                             _balanceAnswer.value = BalanceAnswer(result)
                             balanceAnswerDevice = device
 
@@ -1100,6 +1101,29 @@ class SubscriptionBalanceViewModel @Inject constructor(
  * of the result says.
  */
 class BalanceAnswer(val result: SubscriptionBalanceResult)
+
+/**
+ * The plan response's experiment assignments (SubscriptionBalanceViewModel.experiments),
+ * equal when their assignments are. The sdk's list is a gomobile list, whose
+ * generated equals compares no contents, so a state flow holding the list itself
+ * kept the first answer's assignments. The lookups read the sdk's list.
+ */
+class ExperimentAssignments(private val list: ExperimentAssignmentList) {
+    // each assignment's surface, experiment and variant, in the list's order
+    private val assignments: List<List<String>> =
+        (0 until list.len()).mapNotNull { list.get(it) }.map { listOf(it.surface, it.experimentId, it.variant) }
+
+    fun forSurface(surface: String): ExperimentAssignment? = list.forSurface(surface)
+
+    fun variantForSurface(surface: String): String = list.variantForSurface(surface)
+
+    fun isHoldout(surface: String): Boolean = list.isHoldout(surface)
+
+    override fun equals(other: Any?): Boolean =
+        other is ExperimentAssignments && other.assignments == assignments
+
+    override fun hashCode(): Int = assignments.hashCode()
+}
 
 /** The sdk's payment failed notice as plain values. */
 private fun paymentFailedSnapshot(notice: PaymentFailedNotice): PaymentFailedSnapshot = PaymentFailedSnapshot(
