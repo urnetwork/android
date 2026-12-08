@@ -1,12 +1,13 @@
 package com.bringyour.network.ui.shared
 
 import com.bringyour.network.ui.shared.models.SectionLoad
-import com.bringyour.network.ui.shared.models.accountPointsLoadAfterFetch
+import com.bringyour.network.ui.shared.models.accountPointsSectionLoad
 import com.bringyour.network.ui.shared.models.referralStatLoads
 import com.bringyour.network.ui.wallet.EarningsProtocolSource
 import com.bringyour.network.ui.wallet.NoProtocolSource
 import com.bringyour.network.ui.wallet.SnWalletState
 import com.bringyour.network.ui.wallet.loadWallet
+import com.bringyour.sdk.Sdk
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
@@ -31,15 +32,16 @@ class SectionLoadTest {
             override suspend fun fetchWallet(): Result<SnWalletState?> = fetched
         }
 
+    /**
+     * The points' load is the sdk's (AccountPointsLoadAfterRead, tested in the
+     * sdk: a failed first read is a failure, not 0 points, and a failed reload
+     * keeps the points shown); the section draws it.
+     */
     @Test
-    fun aFailedFirstPointsFetchIsAnErrorNotZeroPoints() {
-        assertEquals(SectionLoad.Failed, accountPointsLoadAfterFetch(failed = true, loadedBefore = false))
-    }
-
-    @Test
-    fun aFailedPointsRefreshKeepsThePointsShown() {
-        assertEquals(SectionLoad.Loaded, accountPointsLoadAfterFetch(failed = true, loadedBefore = true))
-        assertEquals(SectionLoad.Loaded, accountPointsLoadAfterFetch(failed = false, loadedBefore = false))
+    fun thePointsSectionDrawsTheSdksLoad() {
+        assertEquals(SectionLoad.Loading, accountPointsSectionLoad(Sdk.AccountPointsLoadLoading))
+        assertEquals(SectionLoad.Loaded, accountPointsSectionLoad(Sdk.AccountPointsLoadLoaded))
+        assertEquals(SectionLoad.Failed, accountPointsSectionLoad(Sdk.AccountPointsLoadFailed))
     }
 
     @Test
