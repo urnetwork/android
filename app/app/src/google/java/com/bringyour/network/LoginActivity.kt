@@ -60,6 +60,7 @@ import com.bringyour.network.ui.login.ssoJwtPayload
 import com.bringyour.network.ui.login.requestBittensorChallenge
 import com.bringyour.network.ui.login.signInClientFailureMessage
 import com.bringyour.network.ui.login.signInErrorMessage
+import com.bringyour.network.ui.login.signInFailureMessage
 import com.bringyour.network.ui.login.signInRefusalLine
 import com.bringyour.network.ui.login.signInRefusalMessage
 import com.bringyour.network.ui.wallet.SnWalletConnectExtras
@@ -608,7 +609,7 @@ class LoginActivity : AppCompatActivity() {
                     if (!app.isCurrentLoginRequest(request)) return@launch
                     if (err != null) {
                         isLoadingAuthCode = false
-                        loginViewModel.setLoginError(err.message)
+                        loginViewModel.setLoginError(signInFailureMessage(this@LoginActivity, err, null, null, getString(R.string.login_error)))
                     } else if (resultError != null) {
                         isLoadingAuthCode = false
                         // the server's words, else the generic line; the session limit's own
@@ -697,7 +698,7 @@ class LoginActivity : AppCompatActivity() {
                     if (!app.isCurrentLoginRequest(request)) return@launch
                     if (err != null) {
                         isLoadingAuthCode = false
-                        loginViewModel.setLoginError(err.message)
+                        loginViewModel.setLoginError(signInFailureMessage(this@LoginActivity, err, null, null, getString(R.string.login_error)))
                     } else if (resultError != null) {
                         isLoadingAuthCode = false
                         // the server's words, else the generic line; the session limit's own
@@ -808,10 +809,10 @@ class LoginActivity : AppCompatActivity() {
 
                     if (err != null) {
                         isLoadingAuthCode = false
-                        loginViewModel.setLoginError(err.message)
+                        loginViewModel.setLoginError(signInFailureMessage(this@LoginActivity, err, null, null, getString(R.string.login_error)))
                     } else if (resultError != null) {
                         isLoadingAuthCode = false
-                        loginViewModel.setLoginError(signInErrorMessage(this@LoginActivity, resultError.code, resultError.message))
+                        loginViewModel.setLoginError(signInFailureMessage(this@LoginActivity, null, resultError.code, resultError.message, getString(R.string.login_error)))
                     } else if (result?.walletAuth != null) {
                         loginViewModel.setLoginError(null)
                         val api = app.api

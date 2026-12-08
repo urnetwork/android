@@ -33,3 +33,34 @@ internal fun signInRefusalLine(
  */
 internal fun signInRefusalMessage(context: Context, code: String?, message: String?, fallback: String): String =
     signInErrorMessage(context, code, null) ?: signInRefusalLine(message, fallback)
+
+/**
+ * The server's words for a failed sign-in call, by the sdk's one rule on every
+ * app and every path (Sdk.signInErrorText, owner 2026-12-08: "Fix now, through
+ * the SDK"), else [fallback], the screen's own line. [callError] is the call's
+ * own error (its err), which is never shown: Go's words offline ("Post ...: dial
+ * tcp ..."), a refusal by HTTP status's raw body ("400 Bad Request:
+ * invalid_request"). [message] is the result error's message; a bare code shows
+ * [fallback] too. `errorTextOf` is the sdk's; tests pass their own.
+ */
+internal fun signInErrorLine(
+    callError: String?,
+    message: String?,
+    fallback: String,
+    errorTextOf: (callError: String, refusal: String) -> String = { error, refusal -> Sdk.signInErrorText(error, refusal) },
+): String = errorTextOf(callError ?: "", message ?: "").ifEmpty { fallback }
+
+/**
+ * What a sign-in screen shows for a failed sign-in call on every path (the
+ * email-first discovery, password, code, recovery phrase, wallet, create
+ * network, verify): the session limit's line for a result error's code, else
+ * the server's words by the sdk's rule, null for none (the screen's own line).
+ * [err] is the call's own error.
+ */
+internal fun signInFailureWords(context: Context, err: Exception?, code: String?, message: String?): String? =
+    signInErrorMessage(context, code, null)
+        ?: Sdk.signInErrorText(err?.let { it.message ?: it.toString() } ?: "", message ?: "").ifEmpty { null }
+
+/** [signInFailureWords], else [fallback], the screen's own line. */
+internal fun signInFailureMessage(context: Context, err: Exception?, code: String?, message: String?, fallback: String): String =
+    signInFailureWords(context, err, code, message) ?: fallback
