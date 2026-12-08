@@ -228,14 +228,10 @@ internal constructor(
     val setSelectedWindowType: (WindowType) -> Unit = {
         selectedWindowType = it
 
-        if (selectedWindowType == WindowType.AUTO) {
-            /**
-             * disable "fixed IP size"
-             * this will trigger updatePerformanceProfile so we don't need to call it
-             */
-
+        if (fixedIpSize && !Sdk.canUseFixedIp(it.sdkWindowType)) {
+            // Fixed IP goes off in a mode it does not apply in, as the sdk
+            // says; that updates the profile too
             setFixedIpSize(false)
-
         } else {
             updatePerformanceProfile()
         }
@@ -376,18 +372,14 @@ internal constructor(
      * provider settings, which the sdk builds (LocalState.BuildPerformanceProfile):
      * always a profile, even for Auto, so the orthogonal settings (allow
      * direct, post quantum encryption) persist and apply in every mode; Web and
-     * Streaming keep the fewest to the most providers, or one exit with Fixed
-     * IP. Built again when the advanced provider settings change.
+     * Streaming keep the fewest to the most providers, and every mode Fixed IP
+     * applies in (Sdk.canUseFixedIp, Auto too) keeps one exit with it. Built
+     * again when the advanced provider settings change.
      */
     val updatePerformanceProfile: () -> Unit = {
         deviceManager.asyncLocalState?.localState?.let { localState ->
-            val windowType = when (selectedWindowType) {
-                WindowType.AUTO -> Sdk.WindowTypeAuto
-                WindowType.QUALITY -> Sdk.WindowTypeQuality
-                WindowType.SPEED -> Sdk.WindowTypeSpeed
-            }
             deviceManager.performanceProfile = localState.buildPerformanceProfile(
-                windowType,
+                selectedWindowType.sdkWindowType,
                 fixedIpSize,
                 allowDirect,
                 postQuantumEncryption,
@@ -972,6 +964,14 @@ enum class WindowType(val rawValue: String) {
 
     // display names are localized at the UI layer (window_type_* store keys,
     // see WindowTypeButtonText)
+
+    /** The sdk's window type for the mode. */
+    val sdkWindowType: String
+        get() = when (this) {
+            AUTO -> Sdk.WindowTypeAuto
+            QUALITY -> Sdk.WindowTypeQuality
+            SPEED -> Sdk.WindowTypeSpeed
+        }
 
     companion object {
         val default = AUTO

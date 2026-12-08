@@ -473,14 +473,17 @@ func TestAdvancedProfileIsTheSdks(t *testing.T) {
 	update = update[:advancedBlockEnd(t, update, 0)+1]
 	advancedContainsInOrder(t, "updatePerformanceProfile", update,
 		"deviceManager.asyncLocalState?.localState?.let { localState ->",
-		"WindowType.AUTO -> Sdk.WindowTypeAuto",
-		"WindowType.QUALITY -> Sdk.WindowTypeQuality",
-		"WindowType.SPEED -> Sdk.WindowTypeSpeed",
 		"deviceManager.performanceProfile = localState.buildPerformanceProfile(",
-		"windowType,",
+		"selectedWindowType.sdkWindowType,",
 		"fixedIpSize,",
 		"allowDirect,",
 		"postQuantumEncryption,",
+	)
+	advancedContainsInOrder(t, "WindowType", model[strings.Index(model, "enum class WindowType("):],
+		"val sdkWindowType: String",
+		"AUTO -> Sdk.WindowTypeAuto",
+		"QUALITY -> Sdk.WindowTypeQuality",
+		"SPEED -> Sdk.WindowTypeSpeed",
 	)
 	for _, gone := range []string{`\bWindowSizeSettings\b`, `\bwindowSizeMin\b`, `\bwindowSizeMax\b`, `(^|[^\w])PerformanceProfile\(\)`} {
 		if regexp.MustCompile(gone).MatchString(model) {
@@ -1033,5 +1036,34 @@ func TestAdvancedSpeedCheckStop(t *testing.T) {
 	}
 	if !strings.Contains(string(english), `<string name="advanced_speed_stop">Stop testing</string>`) {
 		t.Error("strings.xml has no advanced_speed_stop")
+	}
+}
+
+// Fixed IP applies in every mode the sdk says it does (owner, 2026-12-08:
+// "Allow it in Auto"; sdk CanUseFixedIp: Auto, Web and Streaming): the
+// drawer's switch is on whenever the sdk says so, and a change of mode turns
+// Fixed IP off only in a mode the sdk says it does not apply in. The app
+// checks no mode of its own. This is until the sdk's Advanced settings view
+// controller owns the switch.
+func TestAdvancedFixedIpInEveryModeTheSdkAllows(t *testing.T) {
+	actions := advancedKotlin(t, "ui/connect/ConnectActions.kt")
+	options := advancedFunction(t, actions, "internal fun ConnectOptions(")
+	if !strings.Contains(options, "enabled = Sdk.canUseFixedIp(selectedWindowType.sdkWindowType)") {
+		t.Error("the Fixed IP switch is not enabled by the sdk's CanUseFixedIp")
+	}
+	model := advancedKotlin(t, "ui/connect/ConnectViewModel.kt")
+	setMode := model[strings.Index(model, "val setSelectedWindowType: (WindowType) -> Unit = {"):]
+	setMode = setMode[:advancedBlockEnd(t, setMode, 0)+1]
+	advancedContainsInOrder(t, "setSelectedWindowType", setMode,
+		"selectedWindowType = it",
+		"if (fixedIpSize && !Sdk.canUseFixedIp(it.sdkWindowType)) {",
+		"setFixedIpSize(false)",
+		"updatePerformanceProfile()",
+	)
+	// no mode of the app's own decides Fixed IP
+	for name, code := range map[string]string{"ConnectOptions": options, "setSelectedWindowType": setMode} {
+		if regexp.MustCompile(`WindowType\.(AUTO|QUALITY|SPEED)\b|WindowType(Auto|Quality|Speed)\b`).MatchString(code) {
+			t.Errorf("%s decides Fixed IP by a mode of its own", name)
+		}
 	}
 }
