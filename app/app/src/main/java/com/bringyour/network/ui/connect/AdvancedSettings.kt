@@ -1,5 +1,6 @@
 package com.bringyour.network.ui.connect
 
+import androidx.annotation.StringRes
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -27,6 +28,7 @@ import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Remove
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
@@ -55,6 +57,7 @@ import androidx.compose.ui.input.pointer.pointerHoverIcon
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
@@ -93,6 +96,7 @@ import com.bringyour.network.ui.theme.TextPrimary
 import com.bringyour.network.ui.theme.TextSubtle
 import com.bringyour.sdk.ConnectLocation
 import com.bringyour.sdk.Sdk
+import java.text.NumberFormat
 import kotlinx.coroutines.launch
 
 // Material's alpha for disabled content: a row whose setting is unused
@@ -530,7 +534,7 @@ private fun AdvancedSpeedCheckSection(
                             mergeDescendants = true,
                             containerColor = SheetCardBackground,
                         ) {
-                            AdvancedSpeedRow(row)
+                            AdvancedSpeedRow(row, running)
                         }
                     }
                 }
@@ -548,14 +552,15 @@ private fun AdvancedSpeedCheckSection(
 }
 
 /**
- * A provider's row in the speed check: where it is, then its state. Its
- * latency and speed show as they are measured, and its status where one is
- * still to come: waiting, testing its latency, testing its speed, or no
- * answer. A done row shows both, in the warning color and with the word
+ * A provider's row in the speed check: where it is, then its latency and its
+ * speed, each as an app store shows a download (SpeedMeasure): its value once
+ * measured, a ring filling while it is measured, a spinner while a running
+ * test has yet to reach it, and a dash when nothing is happening. A provider
+ * that answered no ping says so; a done row is in the warning color and says
  * Slow when it is slow.
  */
 @Composable
-private fun AdvancedSpeedRow(row: ProviderSpeedRow) {
+private fun AdvancedSpeedRow(row: ProviderSpeedRow, running: Boolean) {
     val color = if (row.slow) Amber else TextPrimary
     val latency = row.latencyMillis?.let { stringResource(id = R.string.dns_lookup_latency, it) }
     val speed = row.speedMbps?.let { stringResource(id = R.string.provide_share_speed_mbps, it) }
@@ -578,35 +583,79 @@ private fun AdvancedSpeedRow(row: ProviderSpeedRow) {
                 AdvancedTableCell(stringResource(id = R.string.advanced_speed_slow), Amber, Modifier)
             }
         }
-        when (row.state) {
-            ProviderSpeedRowState.DONE -> {
-                AdvancedTableCell(latency ?: "–", color, Modifier.weight(1f))
-                AdvancedTableCell(speed ?: "–", color, Modifier.weight(1f))
-            }
-            ProviderSpeedRowState.NO_ANSWER -> {
-                AdvancedTableCell(
-                    stringResource(id = R.string.advanced_speed_no_answer),
-                    Amber,
-                    Modifier.weight(2f),
-                    maxLines = 2
+        if (row.state == ProviderSpeedRowState.NO_ANSWER) {
+            AdvancedTableCell(
+                stringResource(id = R.string.advanced_speed_no_answer),
+                Amber,
+                Modifier.weight(2f),
+                maxLines = 2
+            )
+        } else {
+            AdvancedSpeedMeasureCell(
+                measure = latencyMeasure(row, running),
+                value = latency,
+                color = color,
+                testingRes = R.string.advanced_speed_testing_latency,
+                modifier = Modifier.weight(1f),
+            )
+            AdvancedSpeedMeasureCell(
+                measure = speedMeasure(row, running),
+                value = speed,
+                color = color,
+                testingRes = R.string.advanced_speed_testing_speed,
+                modifier = Modifier.weight(1f),
+            )
+        }
+    }
+}
+
+/** The size of a measure's spinner and ring: about the cells' text height. */
+private val SpeedIndicatorSize = 14.dp
+
+/**
+ * One measure of a speed check row: its [value] once measured, a ring of the
+ * action blue filling on a faint track while it is measured, the spinner
+ * while a running test has yet to reach it, and a dash otherwise. TalkBack
+ * reads the spinner as waiting, and the ring as testing with how far it has
+ * come.
+ */
+@Composable
+private fun AdvancedSpeedMeasureCell(
+    measure: SpeedMeasure,
+    value: String?,
+    color: Color,
+    @StringRes testingRes: Int,
+    modifier: Modifier,
+) {
+    when (measure) {
+        SpeedMeasure.Measured -> AdvancedTableCell(value ?: "–", color, modifier)
+        SpeedMeasure.Idle -> AdvancedTableCell("–", TextMuted, modifier)
+        SpeedMeasure.Queued -> {
+            val waiting = stringResource(id = R.string.advanced_speed_waiting)
+            Box(modifier = modifier, contentAlignment = Alignment.CenterStart) {
+                CircularProgressIndicator(
+                    modifier = Modifier
+                        .size(SpeedIndicatorSize)
+                        .semantics { contentDescription = waiting },
+                    color = ButtonBlue,
+                    strokeWidth = 2.dp,
+                    trackColor = TextMuted.copy(alpha = 0.24f),
                 )
             }
-            ProviderSpeedRowState.WAITING,
-            ProviderSpeedRowState.TESTING_LATENCY,
-            ProviderSpeedRowState.TESTING_SPEED -> {
-                val status = stringResource(
-                    id = when (row.state) {
-                        ProviderSpeedRowState.TESTING_LATENCY -> R.string.advanced_speed_testing_latency
-                        ProviderSpeedRowState.TESTING_SPEED -> R.string.advanced_speed_testing_speed
-                        else -> R.string.advanced_speed_waiting
-                    }
+        }
+        is SpeedMeasure.Measuring -> {
+            val testing = stringResource(id = testingRes)
+            val percent = NumberFormat.getPercentInstance().format(measure.progress.toDouble())
+            Box(modifier = modifier, contentAlignment = Alignment.CenterStart) {
+                CircularProgressIndicator(
+                    progress = { measure.progress },
+                    modifier = Modifier
+                        .size(SpeedIndicatorSize)
+                        .semantics { contentDescription = "$testing $percent" },
+                    color = ButtonBlue,
+                    strokeWidth = 2.dp,
+                    trackColor = TextMuted.copy(alpha = 0.24f),
                 )
-                if (latency == null) {
-                    AdvancedTableCell(status, TextMuted, Modifier.weight(2f), maxLines = 2)
-                } else {
-                    AdvancedTableCell(latency, TextPrimary, Modifier.weight(1f))
-                    AdvancedTableCell(status, TextMuted, Modifier.weight(1f), maxLines = 2)
-                }
             }
         }
     }
