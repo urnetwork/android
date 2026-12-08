@@ -7,29 +7,57 @@ import org.junit.Test
 
 /**
  * A quick connect surface (the Quick Settings tile, a launcher shortcut, the
- * widget button) shows connecting from the tap while the start connect gate
- * fetches a fresh balance, as the connect screen does (owner report
- * 2026-10-16). The gate here is held until the test decides, as a fetch is
- * held until the server answers, and each re-render of the surfaces records
- * what they show. Nothing waits on time.
+ * widget button) shows connecting from the tap while the sdk's start gate
+ * reads a fresh balance, as the connect screen does (owner report
+ * 2026-10-16). The decision is the sdk's (connect_start_gate.go, tested
+ * there); this is the app's side of it. The gate here holds a start until the
+ * test answers, as the sdk does until its read is back, ends the one waiting
+ * when a newer start or a cancel comes, as the sdk does, and answers on the
+ * same thread. Each re-render of the surfaces records what they show. Nothing
+ * waits on time.
  */
 class StartConnectTest {
 
-    /** The start connect gate, held until [decide]. */
-    private class HeldGate {
+    /** The sdk's start gate, holding a start until [decide]. */
+    private class HeldGate : StartGate {
         var checks = 0
-        private var pending: ((Boolean) -> Unit)? = null
+        private var pending: ((String) -> Unit)? = null
 
-        fun check(onResult: (Boolean) -> Unit) {
+        override fun admitConnect(gesture: String, onAnswer: (String) -> Unit): String {
+            // a newer start ends the one waiting
+            end()
             checks += 1
-            pending = onResult
+            pending = onAnswer
+            return StartGateValues.WAITING
+        }
+
+        override fun cancelStartWait() {
+            end()
         }
 
         fun decide(blocked: Boolean) {
-            val onResult = pending
+            val onAnswer = pending
             pending = null
-            onResult?.invoke(blocked)
+            onAnswer?.invoke(if (blocked) StartGateValues.BLOCKED else StartGateValues.ADMITTED)
         }
+
+        private fun end() {
+            val onAnswer = pending
+            pending = null
+            onAnswer?.invoke(StartGateValues.ENDED)
+        }
+    }
+
+    /** The sdk's start gate with a fresh balance: it answers at once. */
+    private class AtOnceGate(private val admission: String) : StartGate {
+        var checks = 0
+
+        override fun admitConnect(gesture: String, onAnswer: (String) -> Unit): String {
+            checks += 1
+            return admission
+        }
+
+        override fun cancelStartWait() {}
     }
 
     /**
@@ -37,14 +65,14 @@ class StartConnectTest {
      * each request the quick connect step made (connect, refused), and each
      * result a surface got.
      */
-    private class Surfaces(gate: HeldGate) {
+    private class Surfaces(gate: StartGate) {
         var connectEnabled = false
         val rendered = mutableListOf<QuickConnectShown>()
         val applied = mutableListOf<Pair<Boolean, Boolean>>()
         val shownWhenApplied = mutableListOf<QuickConnectShown>()
         val results = mutableListOf<String>()
 
-        val quick = StartConnect(gate::check) { rendered.add(shown()) }
+        val quick = StartConnect(gate = { gate }, postMain = { it() }) { rendered.add(shown()) }
 
         fun shown(): QuickConnectShown = quickConnectShown(connectEnabled, quick.waiting)
 
@@ -53,6 +81,7 @@ class StartConnectTest {
             quick.request(
                 connectEnabled = connectEnabled,
                 connect = connect,
+                gesture = StartGateValues.GESTURE_TRAY,
                 apply = { blocked ->
                     applied.add(Pair(connect, blocked))
                     shownWhenApplied.add(shown())
@@ -64,7 +93,6 @@ class StartConnectTest {
                         }
                     }
                 },
-                waiting = { "waiting" },
                 ended = { "ended" },
                 onResult = { results.add(it) },
             )
@@ -85,8 +113,8 @@ class StartConnectTest {
         assertEquals(1, gate.checks)
         assertEquals(listOf(QuickConnectShown.CONNECTING), surfaces.rendered)
         assertEquals(QuickConnectShown.CONNECTING, surfaces.shown())
-        // nothing is asked of the sdk, and the surface has no result, until
-        // the gate decides
+        // nothing is asked of the sdk's device, and the surface has no result,
+        // until the gate answers
         assertEquals(emptyList<Pair<Boolean, Boolean>>(), surfaces.applied)
         assertEquals(emptyList<String>(), surfaces.results)
     }
@@ -123,7 +151,7 @@ class StartConnectTest {
     @Test
     fun toggleWhileTheStartWaitsEndsIt() {
         // the tile shows connecting, so a second tap is the user's disconnect:
-        // it ends the start, and the gate's later admit never connects
+        // it ends the start, and the gate's later answer never connects
         val gate = HeldGate()
         val surfaces = Surfaces(gate)
         surfaces.toggle()
@@ -149,12 +177,12 @@ class StartConnectTest {
         val gate = HeldGate()
         val trampolineResults = mutableListOf<String>()
         val tileResults = mutableListOf<String>()
-        val quick = StartConnect(gate::check) {}
+        val quick = StartConnect(gate = { gate }, postMain = { it() }) {}
         quick.request(
             connectEnabled = false,
             connect = true,
+            gesture = StartGateValues.GESTURE_TRAY,
             apply = { "applied" },
-            waiting = { "waiting" },
             ended = { "ended" },
             onResult = { trampolineResults.add(it) },
         )
@@ -163,8 +191,8 @@ class StartConnectTest {
         quick.request(
             connectEnabled = false,
             connect = false,
+            gesture = StartGateValues.GESTURE_TRAY,
             apply = { "applied" },
-            waiting = { "waiting" },
             ended = { "ended" },
             onResult = { tileResults.add(it) },
         )
@@ -198,19 +226,20 @@ class StartConnectTest {
     }
 
     @Test
-    fun connectWhileTheStartWaitsAnswersAtOnceAndDoesNotStack() {
-        // a second Connect shortcut: its trampoline finishes at once, and the
-        // gate is asked once
+    fun aNewerConnectEndsTheOneWaiting() {
+        // a second Connect shortcut while the first waits: the sdk ends the
+        // first, whose trampoline finishes at once, and answers the second
         val gate = HeldGate()
         val surfaces = Surfaces(gate)
         surfaces.tap(connect = true)
         surfaces.tap(connect = true)
-        assertEquals(1, gate.checks)
-        assertEquals(listOf("waiting"), surfaces.results)
+        assertEquals(2, gate.checks)
+        assertEquals(listOf("ended"), surfaces.results)
+        assertEquals(QuickConnectShown.CONNECTING, surfaces.shown())
 
         gate.decide(blocked = false)
         assertEquals(listOf(Pair(true, false)), surfaces.applied)
-        assertEquals(listOf("waiting", "applied"), surfaces.results)
+        assertEquals(listOf("ended", "applied"), surfaces.results)
     }
 
     @Test
@@ -227,24 +256,46 @@ class StartConnectTest {
     }
 
     @Test
-    fun decisionWithoutAFetchShowsNoPendingState() {
-        // a fresh balance or a known plan decides at once: no connecting state
+    fun aNewConnectWhileConnectedAsksTheGate() {
+        // another location while connected is a new connect (owner,
+        // 2026-12-08): out of balance the gate refuses it, and the connection
+        // stays as it is
+        val gate = AtOnceGate(StartGateValues.BLOCKED)
+        val quick = StartConnect(gate = { gate }, postMain = { it() }) {}
+        val results = mutableListOf<String>()
+        quick.request(
+            connectEnabled = true,
+            connect = true,
+            gesture = StartGateValues.GESTURE_LOCATION,
+            apply = { blocked -> if (blocked) "upgrade" else "switched" },
+            ended = { "ended" },
+            onResult = { results.add(it) },
+            newConnect = true,
+        )
+        assertEquals(1, gate.checks)
+        assertEquals(listOf("upgrade"), results)
+    }
+
+    @Test
+    fun decisionWithoutARead() {
+        // a fresh balance or a known plan answers at once: no connecting state
         val rendered = mutableListOf<QuickConnectShown>()
         var connectEnabled = false
+        val gate = AtOnceGate(StartGateValues.ADMITTED)
         lateinit var quick: StartConnect
-        quick = StartConnect({ onResult -> onResult(false) }) {
+        quick = StartConnect(gate = { gate }, postMain = { it() }) {
             rendered.add(quickConnectShown(connectEnabled, quick.waiting))
         }
         val results = mutableListOf<String>()
         quick.request(
             connectEnabled = false,
             connect = true,
+            gesture = StartGateValues.GESTURE_TRAY,
             apply = { blocked ->
                 assertFalse(blocked)
                 connectEnabled = true
                 "applied"
             },
-            waiting = { "waiting" },
             ended = { "ended" },
             onResult = { results.add(it) },
         )

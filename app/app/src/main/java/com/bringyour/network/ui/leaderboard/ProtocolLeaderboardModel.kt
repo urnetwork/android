@@ -6,13 +6,13 @@ import androidx.compose.runtime.setValue
 
 /**
  * The calls the Protocol tab makes on one device's api: the board (sdk SnTop,
- * GET /sn/top), the caller's standing (SnTopMe, GET /sn/top/me) and the
- * network's points_leaderboard_public flag, the one "show my name on
- * leaderboards" switch shared with the Points tab (Q12). Each call answers
- * once, on an sdk thread.
+ * GET /sn/top) and the caller's standing (SnTopMe, GET /sn/top/me). Each call
+ * answers once, on an sdk thread. The "show my name on leaderboards" switch
+ * (points_leaderboard_public, Q12) is not one of them: it is the points
+ * controller's, the one switch every tab shares.
  */
 internal interface ProtocolTopClient {
-    // the calls carry the network's auth: the card and the switch need it
+    // the calls carry the network's auth: the card needs it
     val signedIn: Boolean
 
     // one page of the board: the first with an empty cursor, then the page
@@ -20,10 +20,6 @@ internal interface ProtocolTopClient {
     fun top(limit: Int, cursor: String, snapshotId: String, done: (Result<ProtocolTopPage>) -> Unit)
 
     fun me(done: (Result<ProtocolTopMe>) -> Unit)
-
-    fun namePublic(done: (Result<Boolean>) -> Unit)
-
-    fun setNamePublic(public: Boolean, done: (Result<Unit>) -> Unit)
 }
 
 /**
@@ -82,9 +78,12 @@ data class ProtocolTile(
  * calls behind it. Main-thread confined; ProtocolLeaderboardViewModel binds
  * it to the device and the screen.
  *
- * The first appearance on a client loads the first page, the standing and the
- * name switch; after that the tab reloads only when asked (a pull, a retry, a
- * change of the switch), so a return to the tab keeps its place in the list.
+ * The first appearance on a client loads the first page and the standing;
+ * after that the tab reloads only when asked (a pull, a retry, a change of the
+ * switch), so a return to the tab keeps its place in the list. The name switch
+ * is the points controller's (owner 2026-12-08: "Fix now, through the SDK";
+ * this tab kept a second copy of it): the tab draws it as given
+ * ([showNameSwitch]) and makes no call for it.
  * Every next page is pinned to the first page's snapshot. A page from another
  * snapshot (the server moved on) reloads the list from the top instead of
  * mixing two tempos' rankings.
@@ -126,9 +125,6 @@ internal class ProtocolLeaderboardModel(
     // the latest /sn/top/me
     private var meSequence = 0L
 
-    // the latest read or change of the name switch
-    private var nameSequence = 0L
-
     // a seek's target position not loaded yet; 0 when none
     private var seekPosition = 0L
 
@@ -152,11 +148,14 @@ internal class ProtocolLeaderboardModel(
         generation++
         seekPosition = 0L
         reloadedForExpiry = false
-        // the former account's rows, standing and switch go with it
+        // the former account's rows and standing go with it. The switch is
+        // the points controller's, which follows the device itself
         apply(
             ProtocolLeaderboardState.Initial.copy(
                 hasClient = nextClient != null,
                 signedIn = nextClient?.signedIn == true,
+                namePublic = state.namePublic,
+                settingNamePublic = state.settingNamePublic,
             )
         )
         if (visible) {
@@ -176,7 +175,7 @@ internal class ProtocolLeaderboardModel(
         }
     }
 
-    /** Pull to refresh: the newest snapshot from the top, the standing and the switch. */
+    /** Pull to refresh: the newest snapshot from the top, and the standing. */
     fun refresh() {
         if (closed) {
             return
@@ -264,33 +263,32 @@ internal class ProtocolLeaderboardModel(
         }
     }
 
-    /** The "show my network name" switch (points_leaderboard_public, shared with Points). */
-    fun setNamePublic(public: Boolean) {
-        val opened = client ?: return
-        if (closed || !opened.signedIn || state.settingNamePublic) {
+    /**
+     * The "show my network name" switch (points_leaderboard_public) as the
+     * points controller has it: its value, null until read, and whether a
+     * change is on its way. The card draws it; the model makes no call for it.
+     */
+    fun showNameSwitch(namePublic: Boolean?, setting: Boolean) {
+        if (closed || (state.namePublic == namePublic && state.settingNamePublic == setting)) {
             return
         }
-        val requestGeneration = generation
-        // a read of the switch on its way answers from before this change
-        nameSequence++
-        apply(state.copy(settingNamePublic = true))
-        opened.setNamePublic(public) { result ->
-            post {
-                if (generation != requestGeneration) {
-                    return@post
-                }
-                if (result.isSuccess) {
-                    nameSequence++
-                    apply(state.copy(namePublic = public, settingNamePublic = false))
-                    // the board shows or hides the name
-                    loadFirstPage()
-                    loadMe()
-                } else {
-                    apply(state.copy(settingNamePublic = false))
-                    actionFailed = true
-                }
-            }
+        apply(state.copy(namePublic = namePublic, settingNamePublic = setting))
+    }
+
+    /**
+     * A change of the switch through the points controller answered: after a
+     * change the board shows or hides the name, so it is read again; a failed
+     * change is the one-shot notice.
+     */
+    fun nameSwitchChanged(failed: Boolean) {
+        if (closed) {
+            return
         }
+        if (failed) {
+            actionFailed = true
+            return
+        }
+        refresh()
     }
 
     fun clearActionFailed() {
@@ -315,7 +313,6 @@ internal class ProtocolLeaderboardModel(
         reloadedForExpiry = false
         loadFirstPage()
         loadMe()
-        loadNamePublic()
     }
 
     private fun loadFirstPage() {
@@ -470,24 +467,6 @@ internal class ProtocolLeaderboardModel(
                     // the standing shown stays; the card says it failed only when there is none
                     apply(state.copy(meLoading = false, meFailed = true))
                 }
-            }
-        }
-    }
-
-    private fun loadNamePublic() {
-        val opened = client ?: return
-        if (!opened.signedIn) {
-            return
-        }
-        val requestGeneration = generation
-        val sequence = ++nameSequence
-        opened.namePublic { result ->
-            post {
-                if (generation != requestGeneration || nameSequence != sequence) {
-                    return@post
-                }
-                // a failed read leaves the switch as it was
-                result.getOrNull()?.let { apply(state.copy(namePublic = it)) }
             }
         }
     }

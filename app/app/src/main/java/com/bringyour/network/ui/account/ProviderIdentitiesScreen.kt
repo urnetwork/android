@@ -49,7 +49,6 @@ import com.bringyour.network.ui.indexedLazyListKey
 import com.bringyour.network.ui.components.Identicon
 import com.bringyour.network.ui.shared.viewmodels.PostQuantumIdentityViewModel
 import com.bringyour.network.ui.shared.viewmodels.ProviderIdentityRowUi
-import com.bringyour.network.ui.shared.viewmodels.formatIdentityKeyHashForDisplay
 import com.bringyour.network.ui.theme.TextFaint
 import com.bringyour.network.ui.theme.TopBarTitleTextStyle
 import com.bringyour.network.ui.theme.PageBackground
@@ -176,7 +175,7 @@ private fun ProviderIdentityRowView(
 
             // the identity key hash, tap to copy the full hash
             Text(
-                formatIdentityKeyHashForDisplay(row.publicKeyHash),
+                row.displayHash,
                 style = TextStyle(
                     fontSize = 13.sp,
                     fontWeight = FontWeight.Medium,

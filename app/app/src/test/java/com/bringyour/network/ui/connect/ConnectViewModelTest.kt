@@ -61,19 +61,35 @@ class ConnectViewModelTest {
     }
 
     /** The start connect gate, held until [decide]. */
-    private class HeldGate {
+    /**
+     * The sdk's start gate, holding a start until [decide]: it ends the one
+     * waiting when a newer start or a cancel comes, as the sdk's does.
+     */
+    private class HeldGate : StartGate {
         var checks = 0
-        private var pending: ((Boolean) -> Unit)? = null
+        private var pending: ((String) -> Unit)? = null
 
-        fun check(onResult: (Boolean) -> Unit) {
+        override fun admitConnect(gesture: String, onAnswer: (String) -> Unit): String {
+            end()
             checks += 1
-            pending = onResult
+            pending = onAnswer
+            return StartGateValues.WAITING
+        }
+
+        override fun cancelStartWait() {
+            end()
         }
 
         fun decide(blocked: Boolean) {
-            val onResult = pending
+            val onAnswer = pending
             pending = null
-            onResult?.invoke(blocked)
+            onAnswer?.invoke(if (blocked) StartGateValues.BLOCKED else StartGateValues.ADMITTED)
+        }
+
+        private fun end() {
+            val onAnswer = pending
+            pending = null
+            onAnswer?.invoke(StartGateValues.ENDED)
         }
     }
 
@@ -214,7 +230,7 @@ class ConnectViewModelTest {
     private class Harness {
         val gate = HeldGate()
         val queue = HeldQueue()
-        val startConnect = StartConnect(check = gate::check, render = {})
+        val startConnect = StartConnect(gate = { gate }, postMain = { it() }, render = {})
         // the stall watchdog's posts, fired by the test
         val delayed = mutableListOf<Runnable>()
         val commands = ConnectCommands(
@@ -282,17 +298,20 @@ class ConnectViewModelTest {
     }
 
     @Test
-    fun screenDisconnectCancelsTheQuickSurfacesSharedAdmission() {
+    fun screenConnectEndsTheQuickSurfacesWait() {
+        // the sdk's gate holds one start: the screen's connect ends the quick
+        // surface's, and the screen's disconnect ends its own
         val (harness, _, controller) = presenting()
         val quickResults = mutableListOf<String>()
         harness.startConnect.request(
-            connectEnabled = false, connect = true,
-            apply = { "connected" }, waiting = { "waiting" }, ended = { "ended" },
+            connectEnabled = false, connect = true, gesture = StartGateValues.GESTURE_TRAY,
+            apply = { "connected" }, ended = { "ended" },
             onResult = { quickResults.add(it) },
         )
         assertEquals(ConnectStatus.DESTINATION_SET, harness.displayed)
         harness.viewModel.connect(null)
-        assertEquals(1, harness.gate.checks)
+        assertEquals(2, harness.gate.checks)
+        assertEquals(listOf("ended"), quickResults)
         harness.viewModel.disconnect()
         harness.gate.decide(false)
         harness.queue.runAll()
@@ -306,8 +325,8 @@ class ConnectViewModelTest {
         val (harness, _, controller) = presenting()
         harness.viewModel.connect(null)
         harness.startConnect.request(
-            connectEnabled = false, connect = false,
-            apply = {}, waiting = {}, ended = {}, onResult = {},
+            connectEnabled = false, connect = false, gesture = StartGateValues.GESTURE_TRAY,
+            apply = {}, ended = {}, onResult = {},
         )
         harness.gate.decide(false)
         harness.queue.runAll()
@@ -320,8 +339,8 @@ class ConnectViewModelTest {
         val (harness, _, _) = presenting()
         var applied = false
         harness.startConnect.request(
-            connectEnabled = false, connect = true,
-            apply = { applied = true }, waiting = {}, ended = {}, onResult = {},
+            connectEnabled = false, connect = true, gesture = StartGateValues.GESTURE_TRAY,
+            apply = { applied = true }, ended = {}, onResult = {},
         )
         harness.clear()
         assertTrue(harness.startConnect.waiting)
