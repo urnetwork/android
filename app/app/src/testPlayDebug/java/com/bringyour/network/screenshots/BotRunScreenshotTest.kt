@@ -20,13 +20,27 @@ import com.bringyour.network.ui.bot.BotToolState
 import com.bringyour.network.ui.bot.BotUiAnswer
 import com.bringyour.network.ui.bot.BotOutput
 import com.bringyour.network.ui.bot.BotDiff
+import com.bringyour.network.ui.bot.BotWorkActivity
+import com.bringyour.network.ui.bot.BotWorkBusy
+import com.bringyour.network.ui.bot.BotWorkChangeCardModel
+import com.bringyour.network.ui.bot.BotWorkChangeCounts
+import com.bringyour.network.ui.bot.BotWorkKind
+import com.bringyour.network.ui.bot.BotWorkPair
+import com.bringyour.network.ui.bot.BotWorkPlanRef
+import com.bringyour.network.ui.bot.BotWorkProgress
+import com.bringyour.network.ui.bot.BotWorkReport
+import com.bringyour.network.ui.bot.BotWorkSnapshot
+import com.bringyour.network.ui.bot.BotWorkStep
+import com.bringyour.network.ui.bot.BotWorkStepState
+import com.bringyour.network.ui.bot.BotWorkUi
 import org.junit.Test
 import org.robolectric.annotation.Config
 
 /**
  * The Bot tab's run (T1) at each window size, over a sample run as the
- * design draws it: the pills, a prompt, the agent's text, a failed bash card
- * folded to its last lines, an edit's diff, the answer's status line and an
+ * design draws it: the pills and the session's Work under them, a prompt,
+ * the agent's text, a failed bash card folded to its last lines, an edit's
+ * diff, the plan's change as a card, the answer's status line and an
  * approval this device may decide. The content is drawn from a fixed state,
  * not the sdk: the view model's Harness is the ScreenModel tests' to cover.
  */
@@ -64,7 +78,32 @@ class BotRunScreenshotTest : ScreenshotTest() {
         override fun answer(requestId: String, answer: BotUiAnswer) = Unit
         override fun openDisclosure(requestId: String) = Unit
         override fun acknowledge() = Unit
+        override fun openPlan(target: BotWorkPlanRef?) = Unit
+        override fun closePlan() = Unit
     }
+
+    private val pair = BotWorkPair("6f1d3c2a-8b4e-4f7a-9c1d-2e3f4a5b6c7d", "0a9b8c7d-6e5f-4a3b-8c2d-1e0f9a8b7c6d")
+
+    private val steps = listOf(
+        BotWorkStep("repro", "Reproduce the failure", BotWorkStepState.Done),
+        BotWorkStep("fix", "Use the fake clock in the test", BotWorkStepState.Done),
+        BotWorkStep("run", "Run the test 20 times", BotWorkStepState.Doing),
+        BotWorkStep("push", "Push the fix", BotWorkStepState.Todo),
+    )
+
+    private val report = BotWorkReport(goal = "Fix the flaky limiter test", goalRevision = 1uL, revision = 3uL, steps = steps)
+
+    private val work = BotWorkUi.Current(
+        BotWorkSnapshot(
+            agent = pair.agent,
+            run = pair.run,
+            revision = 3uL,
+            progressRevision = 1uL,
+            work = report,
+            progress = BotWorkProgress(BotWorkKind.Steps, done = 2, failed = 0, skipped = 0, open = 2, total = 4, fraction = 0.5),
+            activity = BotWorkActivity(BotWorkBusy.Working, activity = "running go test"),
+        ),
+    )
 
     private val sample = BotRunUi(
         body = BotRunBody.Open,
@@ -113,6 +152,15 @@ class BotRunScreenshotTest : ScreenshotTest() {
                     ),
                     search = null,
                 ),
+                BotTerminalEntry.Plan(
+                    key = 6,
+                    card = BotWorkChangeCardModel(
+                        target = BotWorkPlanRef(pair, 1uL, 3uL),
+                        counts = BotWorkChangeCounts(done = 1),
+                        steps = steps,
+                        goal = report.goal,
+                    ),
+                ),
                 BotTerminalEntry.Status(4, "chutes-qwen3.8-27b-medium", "AP", 1_200_000, 40_000_000),
                 BotTerminalEntry.Approval(
                     key = 5,
@@ -126,6 +174,7 @@ class BotRunScreenshotTest : ScreenshotTest() {
             ),
         ),
         decidable = mapOf("p1" to BotPendingApproval("p1", "git_push", PUSH, setOf("approve", "deny"))),
+        planOpens = pair,
     )
 
     private fun capture(name: String) {
@@ -133,6 +182,7 @@ class BotRunScreenshotTest : ScreenshotTest() {
             AppWindow(viewModels, TopLevelScaffoldRoutes.BOT_CONTAINER) {
                 BotRunContent(
                     ui = sample,
+                    work = work,
                     draft = "",
                     settings = BotRunSettings.default(),
                     actions = noActions,
