@@ -140,6 +140,7 @@
     <string name="balance_code_invalid_message">Bu bakiye kodu geçerli değil. Kodu kontrol edip tekrar deneyin.</string>
     <string name="balance_code_pro_year">Bir yıllık Pro</string>
     <string name="balance_code_redeemed">Bakiye kodu kullanıldı.</string>
+    <string name="balance_code_redeemed_elsewhere_message">Bu kod başka bir hesapta zaten kullanılmış.</string>
     <string name="balance_code_transport_error">Sunucuya ulaşamadık — bağlantınızı kontrol edin. Sizden ücret alındıysa kod zaten uygulanmış olabilir; tekrar denemeden önce bakiyenizi kontrol edin.</string>
     <string name="balance_code_where_to_buy">Kodunuz yok mu? Veri kodları ur.io\'dan satın alınabilir ve size e-postayla gönderilebilir.</string>
     <string name="balance_codes_link">Bakiye kodları</string>
@@ -1347,6 +1348,7 @@
     <string name="referral_bonus_applied">Davet bonusu uygulandı</string>
     <string name="referral_code">Davet kodu</string>
     <string name="referral_code_capped">Bu kodun kullanım sınırı doldu</string>
+    <string name="referral_code_check_failed">Bu kod kontrol edilemedi. Ağınızı oluşturduğunuzda kontrol edilecek.</string>
     <string name="referral_code_optional">Davet kodu (isteğe bağlı)</string>
     <string name="referral_network">Davet eden ağ</string>
     <string name="referral_network_updated">Davet eden ağ güncellendi</string>
@@ -1355,7 +1357,7 @@
     <string name="referral_panel_none">Henüz arkadaş yok. Kodunuzu paylaşın ve tacın belirmesini izleyin. 👑</string>
     <string name="referral_points">Davet puanları</string>
     <string name="referral_royal_welcome">Krallara layık bir karşılama!</string>
-    <string name="referral_royal_welcome_detail">Davet onaylandı — siz de arkadaşınız da ömür boyu +%1$d GiB/gün ücretsiz veri kazanıyorsunuz.</string>
+    <string name="referral_royal_welcome_bonuses">Davet onaylandı — siz ömür boyu günde +%1$d GiB, arkadaşınız günde +%2$d GiB ücretsiz veri kazanıyor.</string>
     <string name="referral_royalty">Davetlerin kralısınız!</string>
     <string name="referral_share_message">URnetwork\'te bana katılın! Uygulamayı indirin ve kaydolurken %1$s davet kodunu girin.</string>
     <string name="referrals">Davetler</string>

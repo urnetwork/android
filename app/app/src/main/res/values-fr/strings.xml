@@ -140,6 +140,7 @@
     <string name="balance_code_invalid_message">Ce code de solde n’est pas valide. Vérifiez le code et réessayez.</string>
     <string name="balance_code_pro_year">Un an de Pro</string>
     <string name="balance_code_redeemed">Code de solde utilisé.</string>
+    <string name="balance_code_redeemed_elsewhere_message">Ce code a déjà été utilisé par un autre compte.</string>
     <string name="balance_code_transport_error">Impossible de joindre le serveur — vérifiez votre connexion. Si vous avez été débité, le code est peut-être déjà appliqué ; vérifiez votre solde avant de réessayer.</string>
     <string name="balance_code_where_to_buy">Pas de code ? Les codes de données s\'achètent sur ur.io et vous sont envoyés par e-mail.</string>
     <string name="balance_codes_link">Codes de solde</string>
@@ -1347,6 +1348,7 @@
     <string name="referral_bonus_applied">Bonus de parrainage appliqué</string>
     <string name="referral_code">Code de parrainage</string>
     <string name="referral_code_capped">Ce code a déjà été utilisé</string>
+    <string name="referral_code_check_failed">Impossible de vérifier ce code. Il sera vérifié lors de la création de votre réseau.</string>
     <string name="referral_code_optional">Code de parrainage (facultatif)</string>
     <string name="referral_network">Réseau de parrainage</string>
     <string name="referral_network_updated">Réseau de parrainage mis à jour</string>
@@ -1355,7 +1357,7 @@
     <string name="referral_panel_none">Pas encore d’amis. Partagez votre code et regardez la couronne apparaître. 👑</string>
     <string name="referral_points">Points de parrainage</string>
     <string name="referral_royal_welcome">Un accueil royal !</string>
-    <string name="referral_royal_welcome_detail">Parrainage confirmé — vous et votre ami recevez chacun +%1$d GiB/jour de données gratuites, à vie.</string>
+    <string name="referral_royal_welcome_bonuses">Parrainage confirmé — vous recevez +%1$d GiB/jour et votre ami +%2$d GiB/jour de données gratuites, à vie.</string>
     <string name="referral_royalty">Vous êtes une star du parrainage !</string>
     <string name="referral_share_message">Rejoins-moi sur URnetwork ! Télécharge l\'application et entre le code de parrainage %1$s lors de ton inscription.</string>
     <string name="referrals">Parrainages</string>

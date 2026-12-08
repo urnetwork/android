@@ -140,6 +140,7 @@
     <string name="balance_code_invalid_message">Msimbo huo wa salio si sahihi. Kagua msimbo kisha ujaribu tena.</string>
     <string name="balance_code_pro_year">Mwaka mmoja wa Pro</string>
     <string name="balance_code_redeemed">Msimbo wa salio umetumika.</string>
+    <string name="balance_code_redeemed_elsewhere_message">Msimbo huu umeshakombolewa na akaunti nyingine.</string>
     <string name="balance_code_transport_error">Hatukuweza kufikia seva — kagua muunganisho wako. Ikiwa umetozwa, huenda msimbo umeshatumika; kagua salio lako kabla ya kujaribu tena.</string>
     <string name="balance_code_where_to_buy">Huna msimbo? Misimbo ya data inaweza kununuliwa kwenye ur.io na kutumwa kwako kwa barua pepe.</string>
     <string name="balance_codes_link">Misimbo ya salio</string>
@@ -1347,6 +1348,7 @@
     <string name="referral_bonus_applied">Bonasi ya rufaa imetumika</string>
     <string name="referral_code">Msimbo wa rufaa</string>
     <string name="referral_code_capped">Msimbo huu umetumika tayari</string>
+    <string name="referral_code_check_failed">Imeshindikana kukagua msimbo huu. Utakaguliwa utakapounda mtandao wako.</string>
     <string name="referral_code_optional">Msimbo wa rufaa (si lazima)</string>
     <string name="referral_network">Mtandao wa rufaa</string>
     <string name="referral_network_updated">Mtandao wa rufaa umesasishwa</string>
@@ -1355,7 +1357,7 @@
     <string name="referral_panel_none">Bado hakuna marafiki. Shiriki msimbo wako na utazame taji likitokea. 👑</string>
     <string name="referral_points">Pointi za marejeleo</string>
     <string name="referral_royal_welcome">Karibu ya kifalme!</string>
-    <string name="referral_royal_welcome_detail">Rufaa imethibitishwa — wewe na rafiki yako mtapata kila mmoja +%1$d GiB kwa siku za data bila malipo, maisha yote.</string>
+    <string name="referral_royal_welcome_bonuses">Rufaa imethibitishwa — unapata +%1$d GiB kwa siku na rafiki yako anapata +%2$d GiB kwa siku za data bila malipo, maisha yote.</string>
     <string name="referral_royalty">Wewe ni bingwa wa rufaa!</string>
     <string name="referral_share_message">Jiunge nami kwenye URnetwork! Pata programu na uweke msimbo wa rufaa %1$s unapojisajili.</string>
     <string name="referrals">Rufaa</string>

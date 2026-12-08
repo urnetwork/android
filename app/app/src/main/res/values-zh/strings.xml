@@ -140,6 +140,7 @@
     <string name="balance_code_invalid_message">该余额码无效。请检查后重试。</string>
     <string name="balance_code_pro_year">一年 Pro</string>
     <string name="balance_code_redeemed">余额码已兑换。</string>
+    <string name="balance_code_redeemed_elsewhere_message">此兑换码已被其他账户兑换。</string>
     <string name="balance_code_transport_error">无法连接到服务器，请检查网络连接。如果您已被扣款，该余额码可能已生效；请先查看余额再重试。</string>
     <string name="balance_code_where_to_buy">没有余额码？可在 ur.io 购买，购买后会通过电子邮件发送给你。</string>
     <string name="balance_codes_link">余额码</string>
@@ -1347,6 +1348,7 @@
     <string name="referral_bonus_applied">已应用推荐奖励</string>
     <string name="referral_code">推荐码</string>
     <string name="referral_code_capped">此代码已被用完</string>
+    <string name="referral_code_check_failed">无法检查此代码。创建网络时会再次检查。</string>
     <string name="referral_code_optional">推荐码（可选）</string>
     <string name="referral_network">推荐网络</string>
     <string name="referral_network_updated">推荐网络已更新</string>
@@ -1355,7 +1357,7 @@
     <string name="referral_panel_none">还没有好友——分享你的推荐码，皇冠即将出现。👑</string>
     <string name="referral_points">推荐积分</string>
     <string name="referral_royal_welcome">王者般的欢迎！</string>
-    <string name="referral_royal_welcome_detail">推荐已确认——你和好友每人每天获得 +%1$d GiB 免费流量，终身有效。</string>
+    <string name="referral_royal_welcome_bonuses">推荐已确认——你每天获得 +%1$d GiB，好友每天获得 +%2$d GiB 免费流量，终身有效。</string>
     <string name="referral_royalty">你是推荐王者！</string>
     <string name="referral_share_message">快来 URnetwork 和我一起！下载应用，注册时输入推荐码 %1$s。</string>
     <string name="referrals">推荐</string>

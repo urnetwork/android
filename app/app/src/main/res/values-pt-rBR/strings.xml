@@ -140,6 +140,7 @@
     <string name="balance_code_invalid_message">Esse código de saldo não é válido. Verifique o código e tente novamente.</string>
     <string name="balance_code_pro_year">Um ano de Pro</string>
     <string name="balance_code_redeemed">Código de saldo resgatado.</string>
+    <string name="balance_code_redeemed_elsewhere_message">Este código já foi resgatado por outra conta.</string>
     <string name="balance_code_transport_error">Não conseguimos acessar o servidor — verifique sua conexão. Se você foi cobrado, o código pode já ter sido aplicado; confira seu saldo antes de tentar novamente.</string>
     <string name="balance_code_where_to_buy">Não tem um código? Você pode comprar códigos de dados em ur.io e recebê-los por e-mail.</string>
     <string name="balance_codes_link">Códigos de saldo</string>
@@ -1347,6 +1348,7 @@
     <string name="referral_bonus_applied">Bônus de indicação aplicado</string>
     <string name="referral_code">Código de indicação</string>
     <string name="referral_code_capped">Este código já foi utilizado</string>
+    <string name="referral_code_check_failed">Não foi possível verificar este código. Ele será verificado quando você criar sua rede.</string>
     <string name="referral_code_optional">Código de indicação (opcional)</string>
     <string name="referral_network">Rede de indicações</string>
     <string name="referral_network_updated">Rede de indicações atualizada</string>
@@ -1355,7 +1357,7 @@
     <string name="referral_panel_none">Nenhum amigo ainda. Compartilhe seu código e veja a coroa aparecer. 👑</string>
     <string name="referral_points">Pontos de indicação</string>
     <string name="referral_royal_welcome">Boas-vindas reais!</string>
-    <string name="referral_royal_welcome_detail">Indicação confirmada — você e seu amigo ganham, cada um, +%1$d GiB/dia de dados grátis, para sempre.</string>
+    <string name="referral_royal_welcome_bonuses">Indicação confirmada — você ganha +%1$d GiB/dia e seu amigo ganha +%2$d GiB/dia de dados grátis, para sempre.</string>
     <string name="referral_royalty">Você é uma estrela das indicações!</string>
     <string name="referral_share_message">Junte-se a mim na URnetwork! Baixe o app e insira o código de indicação %1$s ao se cadastrar.</string>
     <string name="referrals">Indicações</string>

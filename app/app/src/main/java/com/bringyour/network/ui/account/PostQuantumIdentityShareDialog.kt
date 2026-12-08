@@ -36,7 +36,6 @@ import com.bringyour.network.ui.components.URButton
 import com.bringyour.network.ui.components.URDialog
 import com.bringyour.network.ui.shared.viewmodels.PostQuantumIdentityViewModel
 import com.bringyour.network.ui.shared.viewmodels.ProviderIdentityRowUi
-import com.bringyour.network.ui.shared.viewmodels.formatIdentityKeyHashForShare
 import com.bringyour.network.ui.theme.TextMuted
 import com.bringyour.network.ui.theme.TextPrimary
 import com.bringyour.network.ui.theme.labelOnButtonBlue
@@ -98,7 +97,7 @@ fun PostQuantumIdentityShareDialog(
                 // the full grouped hash: the share dialog is for reading and
                 // screenshots, so nothing is truncated
                 Text(
-                    formatIdentityKeyHashForShare(row.publicKeyHash),
+                    row.groupedHash,
                     style = TextStyle(
                         fontSize = 15.sp,
                         fontWeight = FontWeight.Medium,

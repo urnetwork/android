@@ -17,9 +17,6 @@ import com.bringyour.sdk.Sub
 
 private const val TAG = "ManageDevicesStore"
 
-// how long "Connecting this device" shows after a removal added it again
-private const val CONNECTING_MILLIS = 10_000L
-
 /** One device or hosted proxy of the list. */
 data class ManagedDeviceUi(
     val clientId: String,
@@ -64,6 +61,9 @@ data class ManageDevicesUi(
     val errorId: String = "",
     // the removals that freed a slot and added this device again
     val addRetryCount: Long = 0,
+    // a removal just added this device again: "Connecting this device…", for
+    // the time the sdk keeps it (ManageDevicesSnapshot.connectingThisDevice)
+    val connectingThisDevice: Boolean = false,
     // the network's Pro features in use, from the same proxies: a
     // Sdk.ProFeaturesPrompt constant, empty for none
     val proFeaturesPrompt: String = "",
@@ -101,15 +101,14 @@ class ManageDevicesStore private constructor(
     // the removal waiting for the user's answer
     var confirmation by mutableStateOf<ManagedDeviceUi?>(null)
         private set
-    // a removal just added this device again; clears after a few seconds
-    var connecting by mutableStateOf(false)
-        private set
+    // a removal just added this device again; the sdk clears it after its time
+    val connecting: Boolean
+        get() = ui.connectingThisDevice
 
     private val mainHandler = Handler(Looper.getMainLooper())
     private var controller: ManageDevicesViewController? = null
     private var listenerSub: Sub? = null
     private var closed = false
-    private val clearConnecting = Runnable { connecting = false }
 
     /** Opens, subscribes to and starts the controller the first time; a later call reloads. */
     fun start() {
@@ -171,7 +170,6 @@ class ManageDevicesStore private constructor(
         controller?.let { runCatching { release(it) } }
         controller = null
         confirmation = null
-        mainHandler.removeCallbacks(clearConnecting)
         proxiesMayHaveChanged()
     }
 
@@ -183,11 +181,6 @@ class ManageDevicesStore private constructor(
         if (closed) return
         val current = controller ?: return
         val next = manageDevicesUiFromSdk(current.snapshot)
-        if (next.addRetryCount > ui.addRetryCount) {
-            connecting = true
-            mainHandler.removeCallbacks(clearConnecting)
-            mainHandler.postDelayed(clearConnecting, CONNECTING_MILLIS)
-        }
         // a hosted proxy this list removed: the network's Pro features in use
         // may have gone with it. A failed removal leaves it listed.
         val removedProxy = ui.removingClientId?.let { removing ->
@@ -268,6 +261,7 @@ private fun manageDevicesUiFromSdk(snapshot: ManageDevicesSnapshot?): ManageDevi
         removingClientId = snapshot.removingClientId?.toString(),
         errorId = snapshot.errorId.orEmpty(),
         addRetryCount = snapshot.addRetryCount,
+        connectingThisDevice = snapshot.connectingThisDevice,
         proFeaturesPrompt = snapshot.proFeatures?.prompt.orEmpty(),
     )
 }

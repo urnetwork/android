@@ -140,6 +140,7 @@
     <string name="balance_code_invalid_message">این کد موجودی معتبر نیست. کد را بررسی کنید و دوباره امتحان کنید.</string>
     <string name="balance_code_pro_year">یک سال Pro</string>
     <string name="balance_code_redeemed">کد موجودی فعال شد.</string>
+    <string name="balance_code_redeemed_elsewhere_message">این کد قبلاً با حساب دیگری فعال شده است.</string>
     <string name="balance_code_transport_error">نتوانستیم به سرور دسترسی پیدا کنیم — اتصال خود را بررسی کنید. اگر هزینه‌ای از شما کسر شده است، ممکن است کد از قبل اعمال شده باشد؛ پیش از تلاش دوباره، موجودی خود را بررسی کنید.</string>
     <string name="balance_code_where_to_buy">کد ندارید؟ کدهای داده را می‌توانید از ur.io بخرید و از طریق ایمیل دریافت کنید.</string>
     <string name="balance_codes_link">کدهای موجودی</string>
@@ -1347,6 +1348,7 @@
     <string name="referral_bonus_applied">پاداش دعوت اعمال شد</string>
     <string name="referral_code">کد دعوت</string>
     <string name="referral_code_capped">ظرفیت استفاده از این کد به پایان رسیده است</string>
+    <string name="referral_code_check_failed">بررسی این کد ممکن نشد. هنگام ساختن شبکه‌تان بررسی می‌شود.</string>
     <string name="referral_code_optional">کد دعوت (اختیاری)</string>
     <string name="referral_network">شبکهٔ دعوت‌کننده</string>
     <string name="referral_network_updated">شبکهٔ دعوت‌کننده به‌روزرسانی شد</string>
@@ -1355,7 +1357,7 @@
     <string name="referral_panel_none">هنوز دوستی با کد شما عضو نشده است. کد خود را به اشتراک بگذارید و ظاهر شدن تاج را ببینید. 👑</string>
     <string name="referral_points">امتیاز دعوت</string>
     <string name="referral_royal_welcome">استقبالی شاهانه!</string>
-    <string name="referral_royal_welcome_detail">دعوت تأیید شد — شما و دوستتان هر کدام روزانه +%1$d GiB دادهٔ رایگان دریافت می‌کنید، برای همیشه.</string>
+    <string name="referral_royal_welcome_bonuses">دعوت تأیید شد — شما روزانه +%1$d GiB و دوستتان روزانه +%2$d GiB دادهٔ رایگان دریافت می‌کنید، برای همیشه.</string>
     <string name="referral_royalty">شما پادشاه دعوت هستید!</string>
     <string name="referral_share_message">در URnetwork به من بپیوندید! برنامه را دریافت کنید و هنگام ثبت‌نام، کد دعوت %1$s را وارد کنید.</string>
     <string name="referrals">دعوت‌ها</string>

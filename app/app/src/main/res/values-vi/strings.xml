@@ -140,6 +140,7 @@
     <string name="balance_code_invalid_message">Mã số dư đó không hợp lệ. Hãy kiểm tra mã và thử lại.</string>
     <string name="balance_code_pro_year">Một năm Pro</string>
     <string name="balance_code_redeemed">Đã sử dụng mã số dư.</string>
+    <string name="balance_code_redeemed_elsewhere_message">Mã này đã được đổi bởi một tài khoản khác.</string>
     <string name="balance_code_transport_error">Không thể kết nối tới máy chủ — hãy kiểm tra kết nối của bạn. Nếu bạn đã bị tính phí, mã có thể đã được áp dụng; hãy kiểm tra số dư trước khi thử lại.</string>
     <string name="balance_code_where_to_buy">Chưa có mã? Bạn có thể mua mã dữ liệu tại ur.io và nhận qua email.</string>
     <string name="balance_codes_link">Mã số dư</string>
@@ -1347,6 +1348,7 @@
     <string name="referral_bonus_applied">Đã áp dụng thưởng giới thiệu</string>
     <string name="referral_code">Mã giới thiệu</string>
     <string name="referral_code_capped">Mã này đã được sử dụng hết</string>
+    <string name="referral_code_check_failed">Không thể kiểm tra mã này. Mã sẽ được kiểm tra khi bạn tạo mạng.</string>
     <string name="referral_code_optional">Mã giới thiệu (không bắt buộc)</string>
     <string name="referral_network">Mạng giới thiệu</string>
     <string name="referral_network_updated">Đã cập nhật mạng giới thiệu</string>
@@ -1355,7 +1357,7 @@
     <string name="referral_panel_none">Chưa có bạn bè nào. Chia sẻ mã của bạn và xem vương miện xuất hiện. 👑</string>
     <string name="referral_points">Điểm giới thiệu</string>
     <string name="referral_royal_welcome">Chào đón hoàng gia!</string>
-    <string name="referral_royal_welcome_detail">Đã xác nhận giới thiệu — bạn và bạn bè của bạn mỗi người nhận +%1$d GiB/ngày dữ liệu miễn phí, trọn đời.</string>
+    <string name="referral_royal_welcome_bonuses">Đã xác nhận giới thiệu — bạn nhận +%1$d GiB/ngày và bạn bè của bạn nhận +%2$d GiB/ngày dữ liệu miễn phí, trọn đời.</string>
     <string name="referral_royalty">Bạn là bậc thầy giới thiệu!</string>
     <string name="referral_share_message">Tham gia URnetwork cùng mình nhé! Tải ứng dụng và nhập mã giới thiệu %1$s khi đăng ký.</string>
     <string name="referrals">Giới thiệu</string>

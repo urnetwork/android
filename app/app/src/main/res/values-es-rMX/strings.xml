@@ -140,6 +140,7 @@
     <string name="balance_code_invalid_message">Ese código de saldo no es válido. Revisa el código e inténtalo de nuevo.</string>
     <string name="balance_code_pro_year">Un año de Pro</string>
     <string name="balance_code_redeemed">Código de saldo canjeado.</string>
+    <string name="balance_code_redeemed_elsewhere_message">Este código ya se canjeó con otra cuenta.</string>
     <string name="balance_code_transport_error">No pudimos comunicarnos con el servidor — revisa tu conexión. Si se te hizo un cargo, es posible que el código ya se haya aplicado; revisa tu saldo antes de volver a intentarlo.</string>
     <string name="balance_code_where_to_buy">¿No tienes un código? Puedes comprar códigos de datos en ur.io y te llegarán por correo electrónico.</string>
     <string name="balance_codes_link">Códigos de saldo</string>
@@ -1347,6 +1348,7 @@
     <string name="referral_bonus_applied">Bono de referencia aplicado</string>
     <string name="referral_code">Código de referencia</string>
     <string name="referral_code_capped">Este código ya ha sido utilizado</string>
+    <string name="referral_code_check_failed">No se pudo comprobar este código. Se comprobará cuando crees tu red.</string>
     <string name="referral_code_optional">Código de referencia (opcional)</string>
     <string name="referral_network">Red de referidos</string>
     <string name="referral_network_updated">Red de referidos actualizada</string>
@@ -1355,7 +1357,7 @@
     <string name="referral_panel_none">Todavía no hay amigos. Comparte tu código y verás aparecer la corona. 👑</string>
     <string name="referral_points">Puntos por referencias</string>
     <string name="referral_royal_welcome">¡Una bienvenida real!</string>
-    <string name="referral_royal_welcome_detail">Referido confirmado: tú y tu amigo obtienen +%1$d GiB/día de datos gratis cada uno, de por vida.</string>
+    <string name="referral_royal_welcome_bonuses">Referido confirmado: tú obtienes +%1$d GiB/día y tu amigo obtiene +%2$d GiB/día de datos gratis, de por vida.</string>
     <string name="referral_royalty">¡Eres una estrella de los referidos!</string>
     <string name="referral_share_message">¡Únete a URnetwork conmigo! Descarga la app e ingresa el código de referencia %1$s al registrarte.</string>
     <string name="referrals">Referidos</string>

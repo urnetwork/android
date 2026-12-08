@@ -140,6 +140,7 @@
     <string name="balance_code_invalid_message">Tento kód zůstatku není platný. Zkontrolujte kód a zkuste to znovu.</string>
     <string name="balance_code_pro_year">Rok Pro</string>
     <string name="balance_code_redeemed">Kód zůstatku uplatněn.</string>
+    <string name="balance_code_redeemed_elsewhere_message">Tento kód už uplatnil jiný účet.</string>
     <string name="balance_code_transport_error">Nepodařilo se spojit se serverem — zkontrolujte připojení. Pokud vám byla stržena platba, kód už možná byl uplatněn; než to zkusíte znovu, zkontrolujte zůstatek.</string>
     <string name="balance_code_where_to_buy">Nemáte kód? Datové kódy si můžete koupit na ur.io a přijdou vám e-mailem.</string>
     <string name="balance_codes_link">Kódy zůstatku</string>
@@ -1347,6 +1348,7 @@
     <string name="referral_bonus_applied">Uplatnění bonusu za doporučení</string>
     <string name="referral_code">Doporující kód</string>
     <string name="referral_code_capped">Tento kód byl již vyčerpán</string>
+    <string name="referral_code_check_failed">Tento kód se nepodařilo ověřit. Ověří se při vytvoření vaší sítě.</string>
     <string name="referral_code_optional">Doporučující kód (nepovinné)</string>
     <string name="referral_network">Síť doporučení</string>
     <string name="referral_network_updated">Síť doporučení byla aktualizována</string>
@@ -1355,7 +1357,7 @@
     <string name="referral_panel_none">Zatím žádní přátelé. Sdílejte svůj kód a sledujte, jak se objeví koruna. 👑</string>
     <string name="referral_points">Body za doporučení</string>
     <string name="referral_royal_welcome">Královské přivítání!</string>
-    <string name="referral_royal_welcome_detail">Doporučení potvrzeno — vy i váš přítel získáte každý +%1$d GiB/den dat zdarma, na celý život.</string>
+    <string name="referral_royal_welcome_bonuses">Doporučení potvrzeno — získáte +%1$d GiB/den a váš přítel získá +%2$d GiB/den dat zdarma, na celý život.</string>
     <string name="referral_royalty">Doporučujete po královsku!</string>
     <string name="referral_share_message">Přidejte se ke mně na URnetwork! Stáhněte si aplikaci a při registraci zadejte doporučující kód %1$s.</string>
     <string name="referrals">Doporučení</string>

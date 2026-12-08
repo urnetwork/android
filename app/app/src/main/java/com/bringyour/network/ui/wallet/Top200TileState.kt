@@ -46,7 +46,8 @@ sealed interface Top200TileState {
         val fleets: List<ProtocolFleet>,
         // Sign fleet binding renews and extends the fleet, once binding is open
         val bindingOpen: Boolean,
-        // close to the line, the sdk's rule (SnTopTile.closeToLine): at risk of the spot
+        // the spot is at risk, the sdk's word (SnTopTile.demotionWarning): close to
+        // the line, or 20% or more below it
         val nearLine: Boolean,
     ) : Top200TileState
 }
@@ -69,7 +70,7 @@ fun top200TileState(answer: ProtocolTopMe?): Top200TileState {
             label = row.label,
             fleets = row.fleets.sortedBy { it.uid },
             bindingOpen = tile.action == Sdk.SnTopTileActionSign,
-            nearLine = tile.closeToLine,
+            nearLine = tile.demotionWarning,
         )
         Sdk.SnTopTileKindClaim -> Top200TileState.Projected(
             position = row.position,

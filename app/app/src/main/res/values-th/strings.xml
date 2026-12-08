@@ -140,6 +140,7 @@
     <string name="balance_code_invalid_message">รหัสยอดคงเหลือนี้ไม่ถูกต้อง ตรวจสอบรหัสแล้วลองอีกครั้ง</string>
     <string name="balance_code_pro_year">Pro หนึ่งปี</string>
     <string name="balance_code_redeemed">แลกรหัสยอดเงินแล้ว</string>
+    <string name="balance_code_redeemed_elsewhere_message">รหัสนี้ถูกแลกโดยบัญชีอื่นไปแล้ว</string>
     <string name="balance_code_transport_error">เราติดต่อเซิร์ฟเวอร์ไม่ได้ — ตรวจสอบการเชื่อมต่อของคุณ หากคุณถูกเรียกเก็บเงินแล้ว รหัสอาจถูกใช้ไปแล้ว โปรดตรวจสอบยอดคงเหลือก่อนลองอีกครั้ง</string>
     <string name="balance_code_where_to_buy">ยังไม่มีโค้ด? ซื้อรหัสข้อมูลได้ที่ ur.io แล้วระบบจะส่งให้ทางอีเมล</string>
     <string name="balance_codes_link">รหัสยอดเงิน</string>
@@ -1347,6 +1348,7 @@
     <string name="referral_bonus_applied">โบนัสจากการแนะนำใช้งานเรียบร้อย</string>
     <string name="referral_code">รหัสการแนะนำ</string>
     <string name="referral_code_capped">โค้ดนี้ถูกใช้หมดแล้ว</string>
+    <string name="referral_code_check_failed">ตรวจสอบรหัสนี้ไม่ได้ ระบบจะตรวจสอบเมื่อคุณสร้างเครือข่าย</string>
     <string name="referral_code_optional">รหัสการแนะนำ (ไม่บังคับ)</string>
     <string name="referral_network">แนะนำเครือข่าย</string>
     <string name="referral_network_updated">อัปเดตเครือข่ายแนะนำแล้ว</string>
@@ -1355,7 +1357,7 @@
     <string name="referral_panel_none">ยังไม่มีเพื่อน แชร์รหัสของคุณแล้วดูมงกุฎปรากฏขึ้น 👑</string>
     <string name="referral_points">คะแนนแนะนำ</string>
     <string name="referral_royal_welcome">การต้อนรับระดับราชวงศ์!</string>
-    <string name="referral_royal_welcome_detail">ยืนยันการแนะนำแล้ว — คุณและเพื่อนจะได้รับข้อมูลฟรีคนละ +%1$d GiB/วัน ตลอดชีวิต</string>
+    <string name="referral_royal_welcome_bonuses">ยืนยันการแนะนำแล้ว — คุณจะได้รับข้อมูลฟรี +%1$d GiB/วัน และเพื่อนของคุณจะได้รับ +%2$d GiB/วัน ตลอดชีวิต</string>
     <string name="referral_royalty">คุณคือสุดยอดนักแนะนำ!</string>
     <string name="referral_share_message">มาร่วม URnetwork กับฉันสิ! ดาวน์โหลดแอปแล้วกรอกรหัสแนะนำ %1$s ตอนสมัคร</string>
     <string name="referrals">การแนะนำ</string>
