@@ -103,7 +103,7 @@ fun ProviderDemandChart(
     status: ProviderStatusUi,
     onRetry: () -> Unit,
 ) {
-    val display = providerStatusDisplay(status)
+    val display = status.display
     val histogram = remember(status.appearancesPerMinute) {
         ProviderDemandHistogram.fromCounts(status.appearancesPerMinute)
     }
