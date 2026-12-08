@@ -279,7 +279,6 @@ func TestAdvancedEditorSections(t *testing.T) {
 		"R.string.excluded_exit_locations",
 		"navController.navigate(Route.ExcludedExitLocations)",
 		"R.string.advanced_excluded_locations_note",
-		"if (fixedIp) {",
 		"R.string.advanced_fixed_ip_backup",
 		"R.string.advanced_backup_exit",
 		"?: stringResource(id = R.string.none),",
@@ -625,7 +624,7 @@ func TestAdvancedUniqueIp(t *testing.T) {
 		"AdvancedNote(stringResource(id = R.string.advanced_unused_with_unique_ip))",
 		"} else if (viewModel.exitFilterStatus == Sdk.ExitFilterStatusCarrierUnsupported) {",
 		"label = stringResource(id = R.string.advanced_backup_exit),",
-		"enabled = !state.uniqueIp,",
+		"enabled = fixedIp && !state.uniqueIp,",
 		"if (state.uniqueIp) R.string.advanced_unused_with_unique_ip else R.string.advanced_fixed_ip_backup_note",
 	)
 	row := advancedFunction(t, ui, "private fun AdvancedLinkRow(")
@@ -934,6 +933,50 @@ func TestAdvancedSpeedCheckRowLayout(t *testing.T) {
 	}
 	if strings.Contains(section, "R.string.widget_provider") {
 		t.Error("the rows still have the table's column headings")
+	}
+}
+
+// The Fixed IP backup in every mode (owner, 2026-12-07): its section shows
+// whether Fixed IP is on or not, its row greyed out and not tappable without
+// Fixed IP, and still showing the backup or None, over the backup's note; a
+// unique exit keeps its own note. No new strings.
+func TestAdvancedFixedIpBackupAlwaysShows(t *testing.T) {
+	ui := advancedKotlin(t, "ui/connect/AdvancedSettings.kt")
+	sheet := advancedFunction(t, ui, "fun AdvancedSettingsSheet(")
+	if strings.Contains(sheet, "if (fixedIp) {") {
+		t.Error("the Fixed IP backup still shows only with Fixed IP on")
+	}
+	at := strings.Index(sheet, "AdvancedSection(title = stringResource(id = R.string.advanced_fixed_ip_backup)) {")
+	if at < 0 {
+		t.Fatal("the editor has no Fixed IP backup section")
+	}
+	// the section stands at the sheet's level, under no condition of its own
+	before := sheet[:at]
+	lineStart := strings.LastIndex(before, "\n") + 1
+	if indent := before[lineStart:]; indent != strings.Repeat(" ", 16) {
+		t.Errorf("the Fixed IP backup section sits under a condition (indent %q)", indent)
+	}
+	advancedContainsInOrder(t, "the Fixed IP backup", sheet[at:],
+		"label = stringResource(id = R.string.advanced_backup_exit),",
+		"value = state.fixedIpBackup?.let { locationDisplayName(it) }",
+		"?: stringResource(id = R.string.none),",
+		"onClick = { backupPickerOpen = true },",
+		"enabled = fixedIp && !state.uniqueIp,",
+		"if (state.uniqueIp) R.string.advanced_unused_with_unique_ip else R.string.advanced_fixed_ip_backup_note",
+	)
+	// a disabled row greys out and takes no tap
+	row := advancedFunction(t, ui, "private fun AdvancedLinkRow(")
+	for _, line := range []string{".clickable(enabled = enabled, onClick = onClick)", ".alpha(if (enabled) 1f else ADVANCED_DISABLED_ALPHA),"} {
+		if !strings.Contains(row, line) {
+			t.Errorf("AdvancedLinkRow lost %q", line)
+		}
+	}
+	english, err := os.ReadFile(filepath.Join(advancedRoot(t), "app/app/src/main/res/values/strings.xml"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !strings.Contains(string(english), `<string name="advanced_fixed_ip_backup_note">Used only if the fixed exit goes offline. Works with Fixed IP on.</string>`) {
+		t.Error("the backup's note changed")
 	}
 }
 
