@@ -1426,6 +1426,13 @@ func TestLightThemeReviewComponents(t *testing.T) {
 		"drawRect(HoverLighten)",
 	)
 	expect("ui/theme/Theme.kt", "LocalIndication provides HoverLightenIndication,")
+	// every menu takes the floating hairline
+	for _, rel := range lightThemeAppFiles(t) {
+		code := lightThemeCode(lightThemeRead(t, rel), true)
+		if strings.Count(code, "DropdownMenu(") > strings.Count(code, "border = FloatingEdgeBorder,") {
+			t.Errorf("%s opens a menu without the floating hairline", rel)
+		}
+	}
 	expect("ui/components/URDialog.kt", "Modifier.floatingEdge(shape)")
 	expect("ui/components/FoldSafeDialogs.kt", "val edge = Modifier.floatingEdge(BottomSheetDefaults.ExpandedShape)")
 	expect("ui/components/AccountSwitcher.kt", ".floatingEdge(RoundedCornerShape(6.dp))")
