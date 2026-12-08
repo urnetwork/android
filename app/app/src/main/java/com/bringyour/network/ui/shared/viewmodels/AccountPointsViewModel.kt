@@ -5,9 +5,12 @@ import androidx.lifecycle.viewModelScope
 import com.bringyour.network.DeviceManager
 import com.bringyour.network.ui.shared.models.SectionLoad
 import com.bringyour.network.ui.shared.models.accountPointsSectionLoad
-import com.bringyour.sdk.AccountPointsList
+import com.bringyour.sdk.AccountPointsSnapshot
 import com.bringyour.sdk.AccountPointsSums
+import com.bringyour.sdk.AccountPointsViewController
+import com.bringyour.sdk.Api
 import com.bringyour.sdk.Sdk
+import com.bringyour.sdk.Sub
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -16,13 +19,13 @@ import kotlinx.coroutines.launch
 import javax.inject.Inject
 
 /**
- * The account points the Earnings and Refer screens show. The points are read
- * here (GET /account/points); their sums by event, the net and a payment's
- * points are the sdk's (AccountPointsSumsOf, AccountPointsPaymentSumsOf), and
- * so is the load rule: a failed reload keeps the points shown, and only a
- * failure with nothing shown is a failure (AccountPointsLoadAfterRead; owner,
- * 2026-12-08, through the coordinator: account points join the earnings work
- * in the sdk). The sdk's AccountPointsViewController holds the same pieces.
+ * The account points the Earnings and Refer screens show, the sdk's
+ * AccountPointsViewController's (owner, 2026-12-08, through the coordinator:
+ * Android moves onto the controller and makes no points request of its own).
+ * The controller reads the points (Refresh: the load, a reload and the
+ * retry), sums them by event, and keeps a load state in which a failed reload
+ * keeps the points shown; this draws its snapshots. One controller per api:
+ * a new device's api opens a new one.
  */
 @HiltViewModel
 class AccountPointsViewModel
@@ -31,8 +34,10 @@ constructor(
         deviceManager: DeviceManager,
 ) : ViewModel() {
 
-    // the last answer's points, for a payment's points
-    private val _accountPoints = MutableStateFlow<AccountPointsList?>(null)
+    // the sdk's controller, the api it was opened on, and its listener's subscription
+    private var controller: AccountPointsViewController? = null
+    private var controllerApi: Api? = null
+    private var controllerSub: Sub? = null
 
     private val _totalAccountPoints = MutableStateFlow<Double>(0.0)
     val totalAccountPoints: StateFlow<Double> = _totalAccountPoints.asStateFlow()
@@ -49,8 +54,6 @@ constructor(
     private val _reliabilityPoints = MutableStateFlow<Double>(0.0)
     val reliabilityPoints: StateFlow<Double> = _reliabilityPoints.asStateFlow()
 
-    // the sdk's load state (an Sdk.AccountPointsLoad*), drawn as a SectionLoad
-    private var load = Sdk.AccountPointsLoadLoading
     private val _pointsLoad = MutableStateFlow(SectionLoad.Loading)
     val pointsLoad: StateFlow<SectionLoad> = _pointsLoad.asStateFlow()
 
@@ -58,44 +61,58 @@ constructor(
     private val _pointsLoaded = MutableStateFlow(false)
     val pointsLoaded: StateFlow<Boolean> = _pointsLoaded.asStateFlow()
 
-    // a read ended: the sdk's load after it
-    private fun settle(answered: Boolean) {
-        load = Sdk.accountPointsLoadAfterRead(load, answered)
-        _pointsLoad.value = accountPointsSectionLoad(load)
-        _pointsLoaded.value = load != Sdk.AccountPointsLoadLoading
+    // draws a snapshot of the controller's
+    private fun draw(snapshot: AccountPointsSnapshot) {
+        _totalAccountPoints.value = snapshot.net
+        _payoutPoints.value = snapshot.payout
+        _referralPoints.value = snapshot.linkedAccount
+        _multiplierPoints.value = snapshot.multiplier
+        _reliabilityPoints.value = snapshot.reliability
+        _pointsLoad.value = accountPointsSectionLoad(snapshot.loadState)
+        _pointsLoaded.value = snapshot.loadState != Sdk.AccountPointsLoadLoading
+    }
+
+    // the controller on this api, opened on it when it is a new one
+    private fun controllerFor(api: Api): AccountPointsViewController {
+        controller?.let { if (controllerApi === api) return it }
+        close()
+        val opened = api.openAccountPointsViewController()
+        controller = opened
+        controllerApi = api
+        // on an sdk thread: drawn on the main thread, while it is still the controller
+        controllerSub = opened.addSnapshotListener { snapshot ->
+            viewModelScope.launch {
+                if (controller === opened) draw(snapshot)
+            }
+        }
+        // a listener hears only later changes: the state now
+        draw(opened.snapshot)
+        return opened
+    }
+
+    private fun close() {
+        controllerSub?.close()
+        controllerSub = null
+        controller?.close()
+        controller = null
+        controllerApi = null
     }
 
     val fetchAccountPoints: () -> Unit = fetchAccountPoints@{
-        _pointsLoad.value = SectionLoad.retrying(_pointsLoad.value)
         val api = deviceManager.device?.api
         if (api == null) {
-            // no device yet: the spinner used to stay up for good
-            settle(answered = false)
+            // no device yet: nothing can be read, so no spinner for good
+            close()
+            _pointsLoad.value = SectionLoad.Failed
+            _pointsLoaded.value = true
             return@fetchAccountPoints
         }
-        api.getAccountPoints { result, error ->
-            if (error != null || result == null) {
-                viewModelScope.launch {
-                    settle(answered = false)
-                }
-                return@getAccountPoints
-            }
-            val sums = Sdk.accountPointsSumsOf(result.accountPoints)
-            viewModelScope.launch {
-                _accountPoints.value = result.accountPoints
-                _totalAccountPoints.value = sums.net
-                _payoutPoints.value = sums.payout
-                _referralPoints.value = sums.linkedAccount
-                _multiplierPoints.value = sums.multiplier
-                _reliabilityPoints.value = sums.reliability
-                settle(answered = true)
-            }
-        }
+        controllerFor(api).refresh()
     }
 
-    // a payment's points by event, the sdk's; none for an id that does not parse
+    // a payment's points by event, the controller's; none for an id that does not parse
     private fun paymentSums(id: String): AccountPointsSums? =
-        runCatching { Sdk.accountPointsPaymentSumsOf(_accountPoints.value, Sdk.parseId(id)) }.getOrNull()
+        controller?.let { c -> runCatching { c.getPaymentPoints(Sdk.parseId(id)) }.getOrNull() }
 
     val getTotalPointsByPaymentId: (String) -> Double = { id ->
         paymentSums(id)?.net ?: 0.0
@@ -103,6 +120,11 @@ constructor(
 
     val getPayoutEventPointsByPaymentId: (String, AccountPointEvent) -> Double = { id, event ->
         paymentSums(id)?.let(event.points) ?: 0.0
+    }
+
+    override fun onCleared() {
+        close()
+        super.onCleared()
     }
 
     init {

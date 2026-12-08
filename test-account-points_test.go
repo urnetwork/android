@@ -9,12 +9,14 @@ import (
 )
 
 // The account points on Android (owner, 2026-12-08, through the coordinator:
-// account points join the earnings work in the sdk): the sums by event, the
-// net and a payment's points are the sdk's (AccountPointsSumsOf,
-// AccountPointsPaymentSumsOf), and so is the load rule, in which a failed
-// reload keeps the points shown (AccountPointsLoadAfterRead), with their tests
-// in the sdk. Android bucketed the events itself, by its own names for them,
-// and kept its own load rule (accountPointsLoadAfterFetch).
+// account points join the earnings work in the sdk, and Android moves onto
+// the sdk's AccountPointsViewController itself): the controller reads the
+// points (Refresh: the load, a reload and the retry), sums them by event and
+// keeps a load state in which a failed reload keeps the points shown, with its
+// tests in the sdk; the view model opens it on the device's api, draws its
+// snapshots and makes no points request of its own. Android read and bucketed
+// the points itself, then took the sums and the load rule from the sdk while
+// still reading them itself.
 //
 // The app is Kotlin that can't run here, so these read it, with its comments
 // blanked so prose can't satisfy a check.
@@ -97,28 +99,27 @@ func accountPointsBetween(t *testing.T, where, code, from, to string) string {
 	return code[start : start+end+len(to)]
 }
 
-func TestAccountPointsAreTheSdks(t *testing.T) {
+func TestAccountPointsAreTheControllers(t *testing.T) {
 	model := accountPointsRead(t, "viewmodels/AccountPointsViewModel.kt")
 	for _, want := range []string{
-		"val sums = Sdk.accountPointsSumsOf(result.accountPoints)",
-		"_totalAccountPoints.value = sums.net",
-		"_referralPoints.value = sums.linkedAccount",
-		"load = Sdk.accountPointsLoadAfterRead(load, answered)",
-		"Sdk.accountPointsPaymentSumsOf(_accountPoints.value, Sdk.parseId(id))",
+		"val opened = api.openAccountPointsViewController()",
+		"controllerSub = opened.addSnapshotListener { snapshot ->",
+		"controllerFor(api).refresh()",
+		"_totalAccountPoints.value = snapshot.net",
+		"_referralPoints.value = snapshot.linkedAccount",
+		"_pointsLoad.value = accountPointsSectionLoad(snapshot.loadState)",
+		"c.getPaymentPoints(Sdk.parseId(id))",
 	} {
 		if !strings.Contains(model, want) {
-			t.Errorf("the points are not the sdk's: %s", want)
+			t.Errorf("the points are not the controller's: %s", want)
 		}
 	}
-	for _, gone := range []string{"+= pointValue", "Sdk.nanoPointsToPoints(", `"PAYOUT_LINKED_ACCOUNT" ->`, "accountPointsLoadAfterFetch"} {
+	for _, gone := range []string{"getAccountPoints", "Sdk.accountPointsSumsOf(", "Sdk.accountPointsLoadAfterRead(", "+= pointValue", "accountPointsLoadAfterFetch"} {
 		if strings.Contains(model, gone) {
-			t.Errorf("the view model keeps its own bucketing or load rule: %s", gone)
+			t.Errorf("the view model reads or sums the points itself: %s", gone)
 		}
 	}
 	load := accountPointsRead(t, "models/SectionLoad.kt")
-	if strings.Contains(load, "fun accountPointsLoadAfterFetch(") {
-		t.Error("SectionLoad.kt keeps the app's own points load rule")
-	}
 	if !strings.Contains(load, "fun accountPointsSectionLoad(load: String): SectionLoad = when (load) {") {
 		t.Error("the points section does not draw the sdk's load")
 	}
