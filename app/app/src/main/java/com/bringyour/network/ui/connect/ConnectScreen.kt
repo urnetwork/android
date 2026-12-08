@@ -179,7 +179,7 @@ fun ConnectScreen(
 
     val connectStatus by connectViewModel.connectStatus.collectAsState()
     // what the connect controls show: connecting from the tap, also while a
-    // start waits on its balance (StartConnectAdmission)
+    // start waits on the sdk's balance read (StartConnect)
     val displayConnectStatus by connectViewModel.displayConnectStatus.collectAsState()
     // what the status line says of the connection: the sdk's display state
     val displayState by connectViewModel.displayState.collectAsState()
@@ -192,8 +192,8 @@ fun ConnectScreen(
     val availableBytes by subscriptionBalanceViewModel.availableBalanceByteCount.collectAsState()
     val dailyByteCount by subscriptionBalanceViewModel.startBalanceByteCount.collectAsState()
 
-    // the last fetched account balance, as the start connect gate outside the
-    // ui reads it (MainApplication.checkStartConnect)
+    // the last fetched account balance, as the start gate is told it
+    // (MainApplication.feedStartGate)
     val screenContext = LocalContext.current
     val balanceChanges by com.bringyour.network.widgets.WidgetSnapshotStore.changes.collectAsState()
     val accountBalance = remember(balanceChanges) {
@@ -210,7 +210,7 @@ fun ConnectScreen(
     val balanceGatesConnect = balanceExhausted && displayConnectStatus == ConnectStatus.DISCONNECTED
     LaunchedEffect(balanceGatesConnect, balanceChanges) {
         if (balanceGatesConnect) {
-            (screenContext.applicationContext as? MainApplication)?.refreshStartConnectBalanceIfStale()
+            (screenContext.applicationContext as? MainApplication)?.refreshAccountBalanceIfStale()
         }
     }
     // a start waiting on its balance shows connecting, not the account
