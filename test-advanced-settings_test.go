@@ -229,7 +229,7 @@ func TestAdvancedRowChips(t *testing.T) {
 	advancedContainsInOrder(t, "AdvancedSettingsRow", row,
 		"viewModel.openPanel()",
 		"onDispose { viewModel.closePanel() }",
-		"val chipTexts = advancedSummaryChips(viewModel.snapshot?.chips).mapNotNull { advancedChipText(it) }",
+		"val chipTexts = viewModel.snapshot?.chips.orEmpty().mapNotNull { advancedChipText(it) }",
 		"HorizontalDivider(color = MainBorderBase)",
 		".clickable { editorOpen = true }",
 		"stringResource(id = R.string.advanced)",
@@ -294,7 +294,7 @@ func TestAdvancedEditorSections(t *testing.T) {
 		"} else if (snapshot.exitFilterStatus == Sdk.ExitFilterStatusCarrierUnsupported) {",
 		"R.string.advanced_carrier_note",
 		"R.string.advanced_excluded_locations",
-		"val excluded = advancedSummaryChips(snapshot.chips)",
+		"val excluded = snapshot.chips",
 		".firstOrNull { it.kind == Sdk.AdvancedSummaryKindExcludedLocations }?.count ?: 0",
 		"R.string.excluded_exit_locations",
 		"navController.navigate(Route.ExcludedExitLocations)",
@@ -343,7 +343,7 @@ func TestAdvancedEditorSections(t *testing.T) {
 	advancedContainsInOrder(t, "the speed check", speed,
 		"val button = snapshot.speedButton",
 		"val stopping = button == Sdk.ProviderSpeedButtonStop",
-		"val rows = advancedSpeedRows(snapshot.speedRows)",
+		"val rows = snapshot.speedRows",
 		"R.string.advanced_speed_check",
 		"R.string.advanced_speed_check_note",
 		"onClick = if (stopping) stop else test,",
@@ -367,7 +367,7 @@ func TestAdvancedEditorSections(t *testing.T) {
 		"R.string.advanced_carrier_any",
 		"selected = snapshot.carrierId.isEmpty(),",
 		`choose = { choose("", "") },`,
-		"for (carrier in advancedCarriers(snapshot.carriers)) {",
+		"for (carrier in snapshot.carriers) {",
 		"providerCount = carrier.providerCount.toInt(),",
 		"selected = carrier.selected,",
 		"choose = { choose(carrier.carrierId, carrier.name) },",
@@ -494,14 +494,16 @@ func TestAdvancedValuesAreTheSdks(t *testing.T) {
 	}
 	for _, line := range []string{
 		"val vc = device.openAdvancedSettingsViewController() ?: return",
-		"controllerSub = vc.addListener { next ->",
+		"readings = openLiveReadings(",
+		"read = { readAdvancedSettings(vc) },",
+		"if (controller === vc && reading != null) {",
+		"snapshot = reading",
+		"controllerSub = vc.addListener { request() }",
 		"viewModelScope.launch(Dispatchers.Main) {",
-		"if (controller === vc) {",
-		"snapshot = next",
-		"snapshot = vc.snapshot",
 		"removeDeviceChangeListener = deviceManager.addDeviceChangeListener {",
 		"if (0 < holders && deviceManager.device !== controllerDevice) {",
 		"controllerSub?.close()",
+		"readings?.close()",
 		"vc.stop()",
 		"device?.closeViewController(vc)",
 	} {
@@ -675,10 +677,10 @@ func TestAdvancedSpeedCheckRows(t *testing.T) {
 		t.Error("the speed check waits for a test before it shows its rows")
 	}
 	advancedContainsInOrder(t, "the speed check's rows", speed,
-		"val rows = advancedSpeedRows(snapshot.speedRows)",
+		"val rows = snapshot.speedRows",
 		"val removeLabel = stringResource(id = R.string.advanced_remove_provider)",
 		"rows.forEach { row ->",
-		"val clientId = row.clientId?.idStr.orEmpty()",
+		"val clientId = row.clientId",
 		"key(clientId) {",
 		"if (row.removable) {",
 		"SwipeToRevealRow(",
@@ -1066,12 +1068,14 @@ func TestAdvancedEditorReadsOnlyTheController(t *testing.T) {
 		"closeController()",
 		"private fun openController() {",
 		"val vc = device.openAdvancedSettingsViewController() ?: return",
-		"controllerSub = vc.addListener { next ->",
-		"snapshot = next",
+		"readings = openLiveReadings(",
+		"read = { readAdvancedSettings(vc) },",
+		"snapshot = reading",
+		"controllerSub = vc.addListener { request() }",
 		"vc.start()",
-		"snapshot = vc.snapshot",
 		"private fun closeController() {",
 		"controllerSub?.close()",
+		"readings?.close()",
 		"snapshot = null",
 		"vc.stop()",
 		"device?.closeViewController(vc)",
@@ -1100,20 +1104,29 @@ func TestAdvancedEditorReadsOnlyTheController(t *testing.T) {
 	}
 }
 
-// The editor draws the panel's readout as soon as the panel opens
-// (GetSnapshot right after opening), before its first event, so it never
-// opens empty; the sdk's first readout carries the local state's settings.
-// The listener's snapshots follow, each drawn as it is: the app gates none on
-// Loaded.
+// The editor draws the panel's readout as soon as the panel opens, before its
+// first event, so it never waits for one; the sdk's first readout carries the
+// local state's settings. The opening reading (GetSnapshot right after the
+// controller starts) is requested as the panel opens and read off the main
+// thread (openLiveReadings, which requests it after start); the listener's
+// reports each ask for one more, and every reading is drawn as it is: the app
+// gates none on Loaded.
 func TestAdvancedEditorDrawsTheFirstSnapshotAtOnce(t *testing.T) {
 	model := advancedKotlin(t, "ui/connect/AdvancedSettingsViewModel.kt")
 	open := advancedFunction(t, model, "private fun openController(")
 	advancedContainsInOrder(t, "openController", open,
 		"val vc = device.openAdvancedSettingsViewController() ?: return",
-		"controllerSub = vc.addListener { next ->",
-		"snapshot = next",
+		"readings = openLiveReadings(",
+		"read = { readAdvancedSettings(vc) },",
+		"snapshot = reading",
+		"controllerSub = vc.addListener { request() }",
 		"vc.start()",
-		"snapshot = vc.snapshot",
+	)
+	live := advancedFunction(t, advancedKotlin(t, "ConflatedSnapshot.kt"), "internal fun <T> openLiveReadings(")
+	advancedContainsInOrder(t, "openLiveReadings", live,
+		"subscribe { snapshot.request() }",
+		"start()",
+		"snapshot.request()",
 	)
 	if strings.Contains(model, "it.loaded") || strings.Contains(model, ".loaded") {
 		t.Error("the editor waits for a loaded snapshot before it draws")
@@ -1139,7 +1152,7 @@ func TestAdvancedChipsAreThePanels(t *testing.T) {
 		"DisposableEffect(viewModel) {",
 		"viewModel.openPanel()",
 		"onDispose { viewModel.closePanel() }",
-		"val chipTexts = advancedSummaryChips(viewModel.snapshot?.chips).mapNotNull { advancedChipText(it) }",
+		"val chipTexts = viewModel.snapshot?.chips.orEmpty().mapNotNull { advancedChipText(it) }",
 	)
 	advancedContainsInOrder(t, "the panel's holders", model,
 		"fun openPanel() {",
@@ -1156,7 +1169,6 @@ func TestAdvancedChipsAreThePanels(t *testing.T) {
 		"vc.start()",
 		"if (carriersWanted) {",
 		"vc.setCarriersWanted(true)",
-		"snapshot = vc.snapshot",
 	)
 }
 
@@ -1212,6 +1224,80 @@ func TestAdvancedRowsFollowTheSnapshotsReasons(t *testing.T) {
 		end := strings.Index(source[at:], ")")
 		if strings.Contains(source[at:at+end], "fixedIp") {
 			t.Errorf("%s still gives the Advanced row the Fixed IP switch", rel)
+		}
+	}
+}
+
+// The panel is read off the main thread, as the stats screens' readings are
+// (factury crash/android A12; android 48becf2ec, 64017915d). Each reading
+// takes every value and list off the gomobile snapshot
+// (readAdvancedSettings, AdvancedSettingsReading.kt), on Dispatchers.Default
+// through openLiveReadings, and the main thread publishes it. The screens draw
+// the reading. Before, they drew the gomobile snapshot, so every value, list
+// item and row field was a call over JNI on the main thread at each redraw,
+// and the speed check redraws at each of its reports.
+func TestAdvancedPanelIsReadOffTheMainThread(t *testing.T) {
+	model := advancedKotlin(t, "ui/connect/AdvancedSettingsViewModel.kt")
+	ui := advancedKotlin(t, "ui/connect/AdvancedSettings.kt")
+
+	if !strings.Contains(model, "private fun openController(") {
+		t.Fatal("AdvancedSettingsViewModel has no openController")
+	}
+	open := advancedFunction(t, model, "private fun openController(")
+	advancedContainsInOrder(t, "the panel's readings", open,
+		"readings = openLiveReadings(",
+		"scope = viewModelScope,",
+		"readContext = Dispatchers.Default,",
+		"read = { readAdvancedSettings(vc) },",
+		"publish = { reading ->",
+		"if (controller === vc && reading != null) {",
+		"snapshot = reading",
+		"subscribe = { request ->",
+		"controllerSub = vc.addListener { request() }",
+		"start = {",
+		"vc.start()",
+	)
+	if !strings.Contains(advancedFunction(t, model, "private fun closeController("), "readings?.close()") {
+		t.Error("closing the panel leaves its readings open")
+	}
+	if !strings.Contains(model, "var snapshot by mutableStateOf<AdvancedSettingsReading?>(null)") {
+		t.Error("the view model does not publish the panel's reading")
+	}
+	// the view model reads no value of the snapshot on the main thread
+	for _, onMain := range []string{"vc.snapshot", "snapshot = next", "AdvancedSettingsSnapshot"} {
+		if strings.Contains(model, onMain) {
+			t.Errorf("AdvancedSettingsViewModel reads the panel's snapshot on the main thread (%s)", onMain)
+		}
+	}
+
+	// the reading takes every list off the gomobile objects, and copies
+	reading := advancedKotlin(t, "ui/connect/AdvancedSettingsReading.kt")
+	read := advancedFunction(t, reading, "internal fun readAdvancedSettings(")
+	advancedContainsInOrder(t, "readAdvancedSettings", read,
+		"val snapshot = vc.snapshot ?: return null",
+		"chips = advancedSummaryChips(snapshot.chips),",
+		"carriers = advancedCarriers(snapshot.carriers).map { carrier ->",
+		"speedRows = advancedSpeedRows(snapshot.speedRows).map { row ->",
+		"clientId = row.clientId?.idStr.orEmpty(),",
+	)
+	for _, rule := range []string{"roundToInt", "* 8 / 1e6", "providerPlaceLabel", "canBeFixedIpBackup", "localState", "LocalState"} {
+		if strings.Contains(reading, rule) {
+			t.Errorf("AdvancedSettingsReading.kt holds a rule of its own: %s", rule)
+		}
+	}
+
+	// the screens draw the reading: no gomobile snapshot, list or row
+	for _, gomobile := range []string{"AdvancedSettingsSnapshot", "advancedSummaryChips(", "advancedCarriers(", "advancedSpeedRows(", ".idStr", "import com.bringyour.sdk.AdvancedSpeedRow", "import com.bringyour.sdk.AdvancedCarrier"} {
+		if strings.Contains(ui, gomobile) {
+			t.Errorf("AdvancedSettings.kt draws the gomobile %s", gomobile)
+		}
+	}
+	for _, typed := range []string{
+		"private fun AdvancedSpeedCheckRow(row: AdvancedSpeedRowReading)",
+		"snapshot: AdvancedSettingsReading,",
+	} {
+		if !strings.Contains(ui, typed) {
+			t.Errorf("AdvancedSettings.kt lost %q", typed)
 		}
 	}
 }

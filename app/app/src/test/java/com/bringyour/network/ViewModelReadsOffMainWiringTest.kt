@@ -18,7 +18,10 @@ import org.junit.Test
  * on the main thread at their open and at each report (the A12 class the
  * stats view models were fixed for: Play Android vitals anr-eb145c6b; factury
  * crash/android A12). Every reading is now made off the main thread and
- * published on it; edits and their answers are unchanged.
+ * published on it; edits and their answers are unchanged. So is
+ * AdvancedSettingsViewModel's: the screens drew the Advanced panel's gomobile
+ * snapshot, a call over JNI for each value at every redraw; they draw its
+ * reading now (AdvancedSettingsReading).
  */
 class ViewModelReadsOffMainWiringTest {
     companion object {
@@ -182,5 +185,28 @@ class ViewModelReadsOffMainWiringTest {
         assertTrue(reading, reading.contains("device.alwaysUseExtenders"))
         assertTrue(open, open.contains("subs.add(device.addExtenderStatusChangeListener { snapshot.request() })"))
         assertFalse(viewModel, viewModel.contains("update(device)"))
+    }
+
+    @Test
+    fun theAdvancedPanelIsReadOffTheMainThread() {
+        val viewModel = normalized("connect/AdvancedSettingsViewModel.kt")
+        val open = body(viewModel, "private fun openController(")
+        assertTrue(open, open.contains("readings = openLiveReadings( scope = viewModelScope, readContext = Dispatchers.Default, read = { readAdvancedSettings(vc) }, publish = { reading -> if (controller === vc && reading != null) { snapshot = reading } },"))
+        assertTrue(open, open.contains("subscribe = { request -> controllerSub = vc.addListener { request() } },"))
+        assertTrue(open, open.contains("start = { vc.start() if (carriersWanted) { vc.setCarriersWanted(true) } },"))
+        assertTrue(body(viewModel, "private fun closeController(").contains("readings?.close()"))
+        // the snapshot, its lists and their items are read in the reading only
+        assertFalse(viewModel, viewModel.contains("vc.snapshot"))
+        val reading = normalized("connect/AdvancedSettingsReading.kt")
+        val read = body(reading, "internal fun readAdvancedSettings(")
+        assertOnlyIn("vc.snapshot", reading, read)
+        assertOnlyIn("advancedSummaryChips(snapshot.chips)", reading, read)
+        assertOnlyIn("advancedCarriers(snapshot.carriers)", reading, read)
+        assertOnlyIn("advancedSpeedRows(snapshot.speedRows)", reading, read)
+        // the screens draw the reading
+        val screen = normalized("connect/AdvancedSettings.kt")
+        for (gomobile in listOf("AdvancedSettingsSnapshot", "advancedSummaryChips(", "advancedCarriers(", "advancedSpeedRows(", ".idStr")) {
+            assertFalse(gomobile, screen.contains(gomobile))
+        }
     }
 }
