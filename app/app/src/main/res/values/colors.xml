@@ -10,11 +10,12 @@
     <color name="almost_white_slight_alpha">#E6FDFDFD</color>
 
     <!-- the window behind the app's content, as the system draws it before
-         the first frame: the light theme's page by day and the dark theme's
-         at night (values-night), so Auto, the default, starts in the device's
-         mode. The app's windows then take the appearance setting's page
-         color (AppAppearance). -->
-    <color name="by_background">#DCDFE4</color>
+         the first frame: the dark theme's page in every mode, since the app
+         is dark by default and a fresh install has no setting the system
+         could draw with (owner 2026-12-07: "The default app should be dark
+         mode"). The app's windows then take the appearance setting's page
+         color (AppAppearance), the light theme's included. -->
+    <color name="by_background">#101010</color>
     <color name="by_electric_blue">#00101010</color>
     <color name="by_electric_blue_dark">#00101010</color>
 

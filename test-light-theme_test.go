@@ -791,7 +791,7 @@ func TestLightThemeWidgetsKeepTheDarkPalette(t *testing.T) {
 
 // ---------------------------------------------------------------- the setting
 
-// Dark, Light and Auto, kept as the sdk's words; Auto by default and for
+// Dark, Light and Auto, kept as the sdk's words; Dark by default and for
 // anything else.
 func TestLightThemeAppearanceSetting(t *testing.T) {
 	code := lightThemeKotlin(t, filepath.Join(lightThemeSourceRoot, "ui/theme/Appearance.kt"))
@@ -802,9 +802,9 @@ func TestLightThemeAppearanceSetting(t *testing.T) {
 		"Dark -> true",
 		"Light -> false",
 		"Auto -> deviceDark",
-		"entries.firstOrNull { it.stored == stored } ?: Auto",
+		"entries.firstOrNull { it.stored == stored } ?: Dark",
 		// the default, until the sdk's value is read
-		"var appearance: Appearance by mutableStateOf(Appearance.Auto)",
+		"var appearance: Appearance by mutableStateOf(Appearance.Dark)",
 		// the sdk's local state keeps it
 		"val stored = Appearance.fromStored(runCatching { localState.appearance }.getOrNull())",
 		"runCatching { localState.setAppearance(value.stored) }",
@@ -857,6 +857,7 @@ func TestLightThemeAppearanceRow(t *testing.T) {
 	}
 	for _, line := range []string{
 		"stringResource(id = R.string.appearance)",
+		"AppearanceToggle(modifier = Modifier.fillMaxWidth())",
 		"stringResource(id = R.string.appearance_auto_note)",
 		"SingleChoiceSegmentedButtonRow(",
 		"SegmentedButton(",
@@ -921,12 +922,6 @@ func TestLightThemeActivitiesApplyTheAppearance(t *testing.T) {
 			}
 		}
 	}
-	// the window before the first frame: the device's mode
-	day := lightThemeRead(t, "app/app/src/main/res/values/colors.xml")
-	night := lightThemeRead(t, "app/app/src/main/res/values-night/colors.xml")
-	if !strings.Contains(day, `<color name="by_background">#DCDFE4</color>`) || !strings.Contains(night, `<color name="by_background">#101010</color>`) {
-		t.Error("the starting window is not the page of the device's mode")
-	}
 	themes := lightThemeRead(t, "app/app/src/main/res/values/themes.xml")
 	for _, line := range []string{
 		`<item name="android:windowLightStatusBar">@bool/by_light_system_bars</item>`,
@@ -936,9 +931,118 @@ func TestLightThemeActivitiesApplyTheAppearance(t *testing.T) {
 			t.Errorf("themes.xml lost %q", line)
 		}
 	}
-	if !strings.Contains(lightThemeRead(t, "app/app/src/main/res/values/bools.xml"), `<bool name="by_light_system_bars">true</bool>`) ||
-		!strings.Contains(lightThemeRead(t, "app/app/src/main/res/values-night/bools.xml"), `<bool name="by_light_system_bars">false</bool>`) {
-		t.Error("the starting window's system bar icons do not follow the device's mode")
+}
+
+// Dark is the default (owner, 2026-12-07: "The default app should be dark
+// mode"): a kept value that is absent or unknown is Dark, the setting is Dark
+// until the sdk is read, and with no mirror yet (a fresh install) the start
+// applies Dark as the app's night mode. The window the system draws before
+// the app's first frame is the dark theme's page in every mode, with light
+// system bar icons, so a fresh install never flashes light or follows the
+// device.
+func TestLightThemeAppearanceIsDarkByDefault(t *testing.T) {
+	code := lightThemeKotlin(t, filepath.Join(lightThemeSourceRoot, "ui/theme/Appearance.kt"))
+	for _, line := range []string{
+		"entries.firstOrNull { it.stored == stored } ?: Dark",
+		"var appearance: Appearance by mutableStateOf(Appearance.Dark)",
+		"val mirrored = readMirror(context) ?: Appearance.Dark",
+	} {
+		if !strings.Contains(code, line) {
+			t.Errorf("Appearance.kt lost %q", line)
+		}
+	}
+	for _, auto := range []string{"?: Auto", "mutableStateOf(Appearance.Auto)", "readMirror(context) ?: return"} {
+		if strings.Contains(code, auto) {
+			t.Errorf("Appearance.kt still defaults to the device's mode (%q)", auto)
+		}
+	}
+	// the starting window: dark in every mode, no night override to differ
+	colors := lightThemeRead(t, "app/app/src/main/res/values/colors.xml")
+	if !strings.Contains(colors, `<color name="by_background">#101010</color>`) {
+		t.Error("the starting window is not the dark theme's page")
+	}
+	bools := lightThemeRead(t, "app/app/src/main/res/values/bools.xml")
+	if !strings.Contains(bools, `<bool name="by_light_system_bars">false</bool>`) {
+		t.Error("the starting window's system bar icons are not light, over the dark page")
+	}
+	res := filepath.Join(lightThemeRoot(t), "app/app/src/main/res")
+	overrides, _ := filepath.Glob(filepath.Join(res, "values-*", "*.xml"))
+	for _, path := range overrides {
+		data, err := os.ReadFile(path)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if strings.Contains(string(data), `name="by_background"`) || strings.Contains(string(data), `name="by_light_system_bars"`) {
+			rel, _ := filepath.Rel(res, path)
+			t.Errorf("%s gives the starting window another look", rel)
+		}
+	}
+}
+
+// The appearance toggle under the profile in the profile image's menu (owner,
+// 2026-12-07: "We need an easy light mode/dark mode/auto toggle under the
+// profile in the account screen. it should be a simple toggle under profile
+// image pull out menu"): Settings' toggle, on the same setting, right under
+// the profile row of the signed-in and the guest menus, with the existing
+// appearance strings and the menu rows' theme surface.
+func TestLightThemeAppearanceInTheProfileMenu(t *testing.T) {
+	row := lightThemeKotlin(t, filepath.Join(lightThemeSourceRoot, "ui/settings/AppearanceSettingsRow.kt"))
+	toggleAt := strings.Index(row, "fun AppearanceToggle(modifier: Modifier = Modifier) {")
+	if toggleAt < 0 {
+		t.Fatal("AppearanceSettingsRow.kt has no AppearanceToggle")
+	}
+	toggle := row[toggleAt:]
+	for _, line := range []string{
+		"val selected = AppAppearance.appearance",
+		"SingleChoiceSegmentedButtonRow(modifier = modifier) {",
+		"appearanceChoices.forEachIndexed { index, (appearance, label) ->",
+		"AppAppearance.set(context, appearance)",
+		"selected = selected == appearance,",
+		"Text(stringResource(id = label))",
+	} {
+		if !strings.Contains(toggle, line) {
+			t.Errorf("AppearanceToggle lost %q", line)
+		}
+	}
+	menu := lightThemeKotlin(t, filepath.Join(lightThemeSourceRoot, "ui/components/AccountSwitcher.kt"))
+	popupAt := strings.Index(menu, "fun PopupAppearanceRow() {")
+	if popupAt < 0 {
+		t.Fatal("AccountSwitcher.kt has no PopupAppearanceRow")
+	}
+	popupRow := menu[popupAt:]
+	popupRow = popupRow[:strings.Index(popupRow, "\n}\n")+1]
+	for _, line := range []string{"AppearanceToggle(", ".background(MainBorderBase)", `.testTag("acceptance.account.appearance")`} {
+		if !strings.Contains(popupRow, line) {
+			t.Errorf("the profile menu's appearance row lost %q", line)
+		}
+	}
+	for _, popup := range []struct {
+		name    string
+		profile string
+		next    string
+	}{
+		{"fun GuestPopup(", "text = stringResource(id = R.string.guest_mode),", "text = stringResource(id = R.string.create_account_2),"},
+		{"fun AuthenticatedPopup(", `text = networkName ?: "",`, "text = stringResource(id = R.string.sign_out),"},
+	} {
+		at := strings.Index(menu, popup.name)
+		if at < 0 {
+			t.Fatalf("AccountSwitcher.kt has no %s", popup.name)
+		}
+		body := menu[at:]
+		profile := strings.Index(body, popup.profile)
+		toggleAt := strings.Index(body, "PopupAppearanceRow()")
+		next := strings.Index(body, popup.next)
+		if profile < 0 || toggleAt < profile || next < toggleAt {
+			t.Errorf("%s does not show the appearance toggle right under the profile", popup.name)
+			continue
+		}
+		if between := body[profile:toggleAt]; strings.Count(between, "PopupActionRow(") != 0 {
+			t.Errorf("%s puts a row between the profile and the appearance toggle", popup.name)
+		}
+	}
+	// no new strings: the toggle's are the appearance setting's
+	if regexp.MustCompile(`R\.string\.\w+`).MatchString(popupRow) {
+		t.Error("the profile menu's appearance row has strings of its own")
 	}
 }
 

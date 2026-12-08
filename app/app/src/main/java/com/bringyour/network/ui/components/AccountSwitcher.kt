@@ -63,6 +63,7 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import com.bringyour.network.ui.settings.AppearanceToggle
 import com.bringyour.network.ui.theme.ProGold
 import com.bringyour.network.ui.theme.ProGoldLight
 import com.bringyour.network.ui.theme.BlueMedium
@@ -263,6 +264,10 @@ fun GuestPopup(
 
         HorizontalDivider()
 
+        PopupAppearanceRow()
+
+        HorizontalDivider()
+
         PopupActionRow(
             iconResourceId = R.drawable.plus,
             text = stringResource(id = R.string.create_account_2),
@@ -313,6 +318,8 @@ fun AuthenticatedPopup(
             isSelected = true,
         )
         HorizontalDivider()
+        PopupAppearanceRow()
+        HorizontalDivider()
         PopupActionRow(
             iconResourceId = R.drawable.sign_out,
             text = stringResource(id = R.string.sign_out),
@@ -333,6 +340,23 @@ fun AuthenticatedPopup(
             },
         )
     }
+}
+
+/**
+ * The appearance under the profile (owner, 2026-12-07: "an easy light
+ * mode/dark mode/auto toggle under the profile in the account screen"):
+ * Settings' toggle, on the menu's rows' surface. A choice recolors the app,
+ * this menu included, at once.
+ */
+@Composable
+fun PopupAppearanceRow() {
+    AppearanceToggle(
+        modifier = Modifier
+            .fillMaxWidth()
+            .background(MainBorderBase)
+            .padding(horizontal = 12.dp, vertical = 12.dp)
+            .testTag("acceptance.account.appearance")
+    )
 }
 
 @Composable
