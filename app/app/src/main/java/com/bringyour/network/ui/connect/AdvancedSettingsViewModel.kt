@@ -5,10 +5,11 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.bringyour.network.ConflatedSnapshot
 import com.bringyour.network.DeviceManager
+import com.bringyour.network.openLiveReadings
 import com.bringyour.sdk.AdvancedCarrier
 import com.bringyour.sdk.AdvancedCarrierList
-import com.bringyour.sdk.AdvancedSettingsSnapshot
 import com.bringyour.sdk.AdvancedSettingsViewController
 import com.bringyour.sdk.AdvancedSpeedRow
 import com.bringyour.sdk.AdvancedSpeedRowList
@@ -81,8 +82,15 @@ fun advancedSpeedRows(rows: AdvancedSpeedRowList?): List<AdvancedSpeedRow> =
  * carries the stored settings, bounds and chips. A change of the signed-in
  * device while it is open opens it again on the new device. The app draws the
  * snapshot with its own strings and calls the panel's actions, which return
- * at once and run on the panel's goroutine in the order made. Each snapshot
- * reaches the main thread from the panel's listener.
+ * at once and run on the panel's goroutine in the order made.
+ *
+ * Every snapshot is read off the main thread, its values and lists taken off
+ * the gomobile objects (AdvancedSettingsReading, readAdvancedSettings), and
+ * published on the main thread: the opening one as the panel opens, then one
+ * for each of the panel's reports, with the reports made during a read
+ * conflated into one more (openLiveReadings). Drawn from the gomobile
+ * snapshot, each value was a call over JNI on the main thread at every
+ * redraw (factury crash/android A12).
  */
 @HiltViewModel
 class AdvancedSettingsViewModel @Inject constructor(
@@ -90,10 +98,10 @@ class AdvancedSettingsViewModel @Inject constructor(
 ) : ViewModel() {
 
     /**
-     * The panel as the controller last read it: null while no row holds it;
-     * from the controller's opening, its readout. Main thread.
+     * The panel as last read: null while no row holds it; from the
+     * controller's opening, its reading. Main thread.
      */
-    var snapshot by mutableStateOf<AdvancedSettingsSnapshot?>(null)
+    var snapshot by mutableStateOf<AdvancedSettingsReading?>(null)
         private set
 
     // main thread
@@ -104,6 +112,8 @@ class AdvancedSettingsViewModel @Inject constructor(
     private var controller: AdvancedSettingsViewController? = null
     private var controllerDevice: DeviceLocal? = null
     private var controllerSub: Sub? = null
+    // the controller's readings, off the main thread
+    private var readings: ConflatedSnapshot<AdvancedSettingsReading?>? = null
 
     private val removeDeviceChangeListener: () -> Unit
 
@@ -152,20 +162,27 @@ class AdvancedSettingsViewModel @Inject constructor(
         val vc = device.openAdvancedSettingsViewController() ?: return
         controller = vc
         controllerDevice = device
-        controllerSub = vc.addListener { next ->
-            viewModelScope.launch(Dispatchers.Main) {
-                if (controller === vc) {
-                    snapshot = next
+        // the opening reading is requested as the controller starts and drawn
+        // before its first event, so the row and the editor never wait for one
+        readings = openLiveReadings(
+            scope = viewModelScope,
+            readContext = Dispatchers.Default,
+            read = { readAdvancedSettings(vc) },
+            publish = { reading ->
+                if (controller === vc && reading != null) {
+                    snapshot = reading
                 }
-            }
-        }
-        vc.start()
-        if (carriersWanted) {
-            vc.setCarriersWanted(true)
-        }
-        // what the controller holds as it opens, drawn before its first
-        // event, so the row and the editor never open empty
-        snapshot = vc.snapshot
+            },
+            subscribe = { request ->
+                controllerSub = vc.addListener { request() }
+            },
+            start = {
+                vc.start()
+                if (carriersWanted) {
+                    vc.setCarriersWanted(true)
+                }
+            },
+        )
     }
 
     private fun closeController() {
@@ -173,6 +190,8 @@ class AdvancedSettingsViewModel @Inject constructor(
         val device = controllerDevice
         controllerSub?.close()
         controllerSub = null
+        readings?.close()
+        readings = null
         controller = null
         controllerDevice = null
         snapshot = null
