@@ -60,6 +60,7 @@ import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
@@ -83,6 +84,7 @@ import com.bringyour.network.ui.theme.BlueLight
 import com.bringyour.network.ui.theme.BlueMedium
 import com.bringyour.network.ui.theme.ButtonBlue
 import com.bringyour.network.ui.theme.ChipBackground
+import com.bringyour.network.ui.theme.InkBlack
 import com.bringyour.network.ui.theme.MainBorderBase
 import com.bringyour.network.ui.theme.OnAccent
 import com.bringyour.network.ui.theme.Pink
@@ -289,6 +291,7 @@ fun AdvancedSettingsSheet(
                 AdvancedSpeedCheckSection(
                     speedCheck = viewModel.speedCheck,
                     test = viewModel::testConnectedProviders,
+                    stop = viewModel::stopSpeedCheck,
                     removeSlow = viewModel::removeSlowProviders,
                     removeProvider = viewModel::removeSpeedCheckProvider,
                 )
@@ -484,6 +487,8 @@ private fun AdvancedSpeedCheckSection(
     // null until the speed check's view controller answers
     speedCheck: ProviderSpeedCheckState?,
     test: () -> Unit,
+    // stops the running test
+    stop: () -> Unit,
     removeSlow: () -> Unit,
     // disconnects one provider by its client id: a row's remove
     removeProvider: (String) -> Unit,
@@ -493,20 +498,28 @@ private fun AdvancedSpeedCheckSection(
     val rows = speedCheck?.rows.orEmpty()
     AdvancedSection(title = stringResource(id = R.string.advanced_speed_check)) {
         AdvancedNote(stringResource(id = R.string.advanced_speed_check_note))
+        // Test connected providers, and while a test runs Stop testing in the
+        // secondary style (owner, 2026-12-07: ""speed check" testing button
+        // needs to turn into a "stop testing" when testing is running"), at
+        // the same place and size; a test needs a connection and its providers
+        val testing = stringResource(id = R.string.advanced_testing_providers)
         URButton(
-            onClick = test,
-            style = ButtonStyle.OUTLINE,
-            // a test needs a connection and its providers
-            enabled = speedCheck != null && !running && connected && rows.isNotEmpty(),
+            onClick = if (running) stop else test,
+            style = if (running) ButtonStyle.SECONDARY else ButtonStyle.OUTLINE,
+            enabled = running || (speedCheck != null && connected && rows.isNotEmpty()),
             borderColor = BlueMedium,
-            modifier = Modifier.fillMaxWidth(),
+            modifier = Modifier
+                .fillMaxWidth()
+                // TalkBack hears that a test runs as the button's state
+                .semantics { if (running) stateDescription = testing },
         ) { _ ->
             Text(
                 stringResource(
-                    id = if (running) R.string.advanced_testing_providers else R.string.advanced_test_providers
+                    id = if (running) R.string.advanced_speed_stop else R.string.advanced_test_providers
                 ),
                 style = MaterialTheme.typography.bodyMedium,
-                color = TextPrimary
+                // the secondary style's ink on its fill
+                color = if (running) InkBlack else TextPrimary
             )
         }
         if (speedCheck == null) {

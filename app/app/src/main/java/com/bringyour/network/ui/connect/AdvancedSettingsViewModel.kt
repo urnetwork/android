@@ -473,6 +473,15 @@ class AdvancedSettingsViewModel @Inject constructor(
         sdkWork.trySend { vc.testConnectedProviders() }
     }
 
+    /**
+     * Stops the running test: the speed check's Stop testing (owner,
+     * 2026-12-07: "There needs to be a way to stop testing").
+     */
+    fun stopSpeedCheck() {
+        val vc = speedCheckVc ?: return
+        sdkWork.trySend { vc.stopTest() }
+    }
+
     /** Disconnects the providers the speed check found slow. */
     fun removeSlowProviders() {
         val vc = speedCheckVc ?: return

@@ -319,9 +319,9 @@ func TestAdvancedEditorSections(t *testing.T) {
 		"val rows = speedCheck?.rows.orEmpty()",
 		"R.string.advanced_speed_check",
 		"R.string.advanced_speed_check_note",
-		"onClick = test,",
-		"enabled = speedCheck != null && !running && connected && rows.isNotEmpty(),",
-		"R.string.advanced_testing_providers else R.string.advanced_test_providers",
+		"onClick = if (running) stop else test,",
+		"enabled = running || (speedCheck != null && connected && rows.isNotEmpty()),",
+		"R.string.advanced_speed_stop else R.string.advanced_test_providers",
 		"if (speedCheck == null) {",
 		"} else if (!connected) {",
 		"R.string.advanced_speed_connect_first",
@@ -934,5 +934,61 @@ func TestAdvancedSpeedCheckRowLayout(t *testing.T) {
 	}
 	if strings.Contains(section, "R.string.widget_provider") {
 		t.Error("the rows still have the table's column headings")
+	}
+}
+
+// Stop testing (owner, 2026-12-07: ""speed check" testing button needs to
+// turn into a "stop testing" when testing is running. There needs to be a way
+// to stop testing"): while a test runs (the sdk's GetRunning) the Test button
+// reads Stop testing in the secondary style and stops the test (the sdk's
+// StopTest); idle, it is the Test button as before, off without a connection
+// or its providers. It keeps its place and size: one button, its width the
+// card's and its height the buttons' least. TalkBack hears that a test runs
+// as its state.
+func TestAdvancedSpeedCheckStop(t *testing.T) {
+	model := advancedKotlin(t, "ui/connect/AdvancedSettingsViewModel.kt")
+	stop := advancedFunction(t, model, "fun stopSpeedCheck(")
+	if !strings.Contains(stop, "val vc = speedCheckVc ?: return") || !strings.Contains(stop, "sdkWork.trySend { vc.stopTest() }") {
+		t.Errorf("Stop testing is not the sdk's StopTest: %s", stop)
+	}
+	ui := advancedKotlin(t, "ui/connect/AdvancedSettings.kt")
+	if !strings.Contains(ui, "stop = viewModel::stopSpeedCheck,") {
+		t.Error("the editor does not wire Stop testing")
+	}
+	section := advancedFunction(t, ui, "private fun AdvancedSpeedCheckSection(")
+	advancedContainsInOrder(t, "the test button", section,
+		"val running = speedCheck?.running == true",
+		"val testing = stringResource(id = R.string.advanced_testing_providers)",
+		"URButton(",
+		"onClick = if (running) stop else test,",
+		"style = if (running) ButtonStyle.SECONDARY else ButtonStyle.OUTLINE,",
+		// idle, a test needs a connection and its providers; running, Stop is always on
+		"enabled = running || (speedCheck != null && connected && rows.isNotEmpty()),",
+		".fillMaxWidth()",
+		".semantics { if (running) stateDescription = testing },",
+		"id = if (running) R.string.advanced_speed_stop else R.string.advanced_test_providers",
+		"color = if (running) InkBlack else TextPrimary",
+	)
+	// one button: the same one in both states, so nothing jumps
+	if strings.Count(section, "URButton(") != 1 {
+		t.Error("the speed check has more than one test button")
+	}
+	// the secondary style keeps the outline's size: the same least height and a 1dp edge
+	button := advancedKotlin(t, "ui/components/URButton.kt")
+	for _, line := range []string{
+		".border(1.dp, SecondaryButtonBorder, RoundedCornerShape(12.dp))",
+		".border(1.dp, borderColor ?: TextFaint, RoundedCornerShape(12.dp))",
+		"Modifier.defaultMinSize(minHeight = 48.dp)",
+	} {
+		if !strings.Contains(button, line) {
+			t.Errorf("URButton lost %q", line)
+		}
+	}
+	english, err := os.ReadFile(filepath.Join(advancedRoot(t), "app/app/src/main/res/values/strings.xml"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !strings.Contains(string(english), `<string name="advanced_speed_stop">Stop testing</string>`) {
+		t.Error("strings.xml has no advanced_speed_stop")
 	}
 }
