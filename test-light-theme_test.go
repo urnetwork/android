@@ -1466,3 +1466,85 @@ func TestLightThemeReviewComponents(t *testing.T) {
 		t.Error("strings.xml has no advanced_speed_slow")
 	}
 }
+
+// A hairline around the stepped connect shape's outer edge in the light
+// theme (owner, 2026-12-07: "i thought you were putting a light gray outline
+// around the connect shape on the connect screen?"): the drawer's hairline,
+// ink at 16%, about #BBBEC2 on the page, over the page's corners and around
+// the shape only, never the circle inside it or its ring gap. The dark theme
+// draws none.
+func TestLightThemeConnectShapeOutline(t *testing.T) {
+	palette := lightThemeLoadPalette(t)
+	if got := palette.light["floatingHairline"]; got.expr != "" || got.argb != 0x29101010 {
+		t.Errorf("LightURColors.floatingHairline is %s, want ink at 16%% #29101010", got)
+	}
+	if got := palette.dark["floatingHairline"]; got.expr != "" || got.argb>>24 != 0 {
+		t.Errorf("DarkURColors.floatingHairline is %s: the dark theme draws no outline", got)
+	}
+	// ink at 16% over the page reads as a light grey
+	over := func(under uint32, over uint32) uint32 {
+		a := float64(over>>24) / 255
+		var rgb uint32
+		for shift := 16; shift >= 0; shift -= 8 {
+			u := float64((under >> shift) & 0xFF)
+			o := float64((over >> shift) & 0xFF)
+			rgb |= uint32(math.Round(u*(1-a)+o*a)) << shift
+		}
+		return 0xFF000000 | rgb
+	}
+	if grey := over(palette.light["pageBackground"].argb, palette.light["floatingHairline"].argb); grey != 0xFFBBBEC2 {
+		t.Errorf("the outline over the page is #%08X, want the light grey #FFBBBEC2", grey)
+	}
+
+	globe := lightThemeKotlin(t, filepath.Join(lightThemeSourceRoot, "ui/connect/ConnectGlobe.kt"))
+	outlineAt := strings.Index(globe, "fun connectShapeOutline(color: Color, width: Float): ImageVector {")
+	if outlineAt < 0 {
+		t.Fatal("ConnectGlobe.kt has no connectShapeOutline")
+	}
+	outline := globe[outlineAt:]
+	for _, line := range []string{
+		"val scale = (256f - width) / 256f",
+		"addGroup(pivotX = 128f, pivotY = 128f, scaleX = scale, scaleY = scale)",
+		"addPath(pathData = addPathNodes(GLOBE_SHAPE), stroke = SolidColor(color), strokeLineWidth = width / scale)",
+	} {
+		if !strings.Contains(outline, line) {
+			t.Errorf("connectShapeOutline lost %q", line)
+		}
+	}
+	// only the shape's outline: no fill, and not the button's circle or gap
+	if strings.Contains(outline[:strings.Index(outline, "}.build()")], "fill =") {
+		t.Error("the connect shape's outline fills the shape")
+	}
+
+	button := lightThemeKotlin(t, filepath.Join(lightThemeSourceRoot, "ui/connect/ConnectButton.kt"))
+	lightThemeInOrder := func(what string, source string, lines ...string) {
+		last := 0
+		for _, line := range lines {
+			at := strings.Index(source[last:], line)
+			if at < 0 {
+				t.Errorf("%s lost %q, or has it out of order", what, line)
+				continue
+			}
+			last += at + len(line)
+		}
+	}
+	lightThemeInOrder("ConnectButton.kt", button,
+		"val shapeSize = if (isTv()) 128.dp else 256.dp",
+		".size(shapeSize)",
+		".clipToBounds()",
+		"painter = painterResource(id = R.drawable.connect_mask),",
+		".zIndex(1f)",
+		"val outlineColor = FloatingHairline",
+		"if (outlineColor.alpha != 0f) {",
+		"val outlineWidth = 256f / shapeSize.value",
+		"val outline = remember(outlineColor, outlineWidth) { connectShapeOutline(outlineColor, outlineWidth) }",
+		"painter = rememberVectorPainter(outline),",
+		".matchParentSize()",
+		".zIndex(2f)",
+	)
+	// the circle and its ring gap draw no outline
+	tap := button[strings.Index(button, "fun TapToConnectAnimation()"):]
+	if strings.Contains(tap, "FloatingHairline") || strings.Contains(tap, "Stroke(") {
+		t.Error("the tap to connect circle or its ring gap has an outline")
+	}
+}

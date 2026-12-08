@@ -30,3 +30,26 @@ fun connectGlobe(wash: Color, line: Color): ImageVector =
         addPath(pathData = addPathNodes(GLOBE_EQUATOR), stroke = SolidColor(line), strokeLineWidth = 2f)
         addPath(pathData = addPathNodes(GLOBE_MERIDIAN), stroke = SolidColor(line), strokeLineWidth = 2f)
     }.build()
+
+/**
+ * The stepped connect shape's outer edge as a hairline: the shape's outline
+ * in [color], [width] viewport units wide (256 units span the shape), drawn
+ * just inside the edge so the shape's box, which clips, leaves all of it. The
+ * light theme draws it in the drawer's hairline, ink at 16%, which reads as a
+ * light grey on the page (owner, 2026-12-07); the dark theme draws none.
+ */
+fun connectShapeOutline(color: Color, width: Float): ImageVector {
+    val scale = (256f - width) / 256f
+    return ImageVector.Builder(
+        name = "ConnectShapeOutline",
+        defaultWidth = 256.dp,
+        defaultHeight = 256.dp,
+        viewportWidth = 256f,
+        viewportHeight = 256f,
+    ).apply {
+        addGroup(pivotX = 128f, pivotY = 128f, scaleX = scale, scaleY = scale)
+        addPath(pathData = addPathNodes(GLOBE_SHAPE), stroke = SolidColor(color), strokeLineWidth = width / scale)
+        clearGroup()
+    }.build()
+}
+
