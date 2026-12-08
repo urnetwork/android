@@ -832,60 +832,14 @@ class MainApplication : Application(), Configuration.Provider {
     }
 
     /**
-     * Reads the account balance again when the last read is over a minute old:
-     * the connect controls show upgrade in place of connect on it, so a stale
-     * zero must not hide connect, and a tap on the tile then finds the start
-     * gate told a current balance. Whether a start is blocked is the sdk's
-     * start gate's, which reads a stale balance itself.
+     * The sdk's start gate reads the account balance again when its last read
+     * is over a minute old (ConnectStartGate.refreshBalanceIfStale, the sdk's
+     * staleness rule): for the connect controls showing the upgrade on that
+     * balance, so a stale zero does not hide connect, and for the tile before
+     * a tap, so the tap rarely waits on the gate's read.
      */
     fun refreshAccountBalanceIfStale() {
-        val cached = com.bringyour.network.widgets.WidgetSnapshotStore.loadBalance(this)
-        val now = System.currentTimeMillis()
-        if (cached != null && cached.updatedAtMillis <= now && now - cached.updatedAtMillis <= 60_000L) {
-            return
-        }
-        fetchAccountBalance()
-    }
-
-    /**
-     * Fetches the subscription balance and publishes it: the widgets and the
-     * connect screen, the start gate, the low-data warning, the subscription
-     * state and the re-engagement test.
-     */
-    private fun fetchAccountBalance() {
-        // the device read from: its balance goes to that device's subscription state alone
-        val readDevice = device ?: return
-        val api = readDevice.api ?: return
-        api.subscriptionBalance(com.bringyour.sdk.SubscriptionBalanceCallback { result, err ->
-            if (err != null || result == null) {
-                return@SubscriptionBalanceCallback
-            }
-            val balance = com.bringyour.network.widgets.WidgetBalanceSnapshot(
-                updatedAtMillis = System.currentTimeMillis(),
-                startBalanceByteCount = result.startBalanceByteCount,
-                balanceByteCount = result.balanceByteCount,
-                openTransferByteCount = result.openTransferByteCount,
-                isPro = result.currentSubscription != null,
-            )
-            Handler(Looper.getMainLooper()).post {
-                widgetSnapshotWriter?.publishBalance(balance)
-                    ?: com.bringyour.network.widgets.WidgetSnapshotStore.save(this, balance)
-            }
-            // the start gate's latch sees the read now
-            readDevice.networkSpace?.connectStartGate?.setAccountBalance(
-                result.balanceByteCount,
-                result.openTransferByteCount,
-                result.currentSubscription != null,
-                0L,
-            )
-            // little data left: the sdk decides, on the callback's thread, as
-            // it reads and writes its local state
-            showLowDataWarningForBalance(result)
-            // and the subscription state, which takes every balance read
-            publishBalanceRead(readDevice, result)
-            // and the re-engagement test's arm and "what changed" items
-            reengage.planAnswered(result)
-        })
+        device?.networkSpace?.connectStartGate?.refreshBalanceIfStale()
     }
 
     // the balance view models' subscription state takes every balance the app
@@ -897,8 +851,7 @@ class MainApplication : Application(), Configuration.Provider {
 
     /**
      * Adds a listener for the balances read outside the balance view model:
-     * the start connect read and the widgets' refresh. Called on the main
-     * thread. Returns its removal.
+     * the widgets' refresh. Called on the main thread. Returns its removal.
      */
     fun addBalanceReadListener(
         listener: (com.bringyour.sdk.DeviceLocal, com.bringyour.sdk.SubscriptionBalanceResult) -> Unit,
