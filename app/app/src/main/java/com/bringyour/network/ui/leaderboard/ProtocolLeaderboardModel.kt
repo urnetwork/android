@@ -59,6 +59,21 @@ data class ProtocolTopPage(
 data class ProtocolTopMe(
     val snapshot: ProtocolSnapshot?,
     val me: ProtocolMe?,
+    // the Earnings Top 200 tile, the sdk's (SnTopMeResult.tile); null for none
+    val tile: ProtocolTile? = null,
+)
+
+/**
+ * The Earnings Top 200 tile as the sdk decides it (SnTopTile; owner,
+ * 2026-12-08: "Fix now, through the SDK"): which tile, what it offers, and
+ * whether the network is close to the Top 200 line.
+ */
+data class ProtocolTile(
+    // an Sdk.SnTopTileKind*
+    val kind: String,
+    // an Sdk.SnTopTileAction*
+    val action: String,
+    val closeToLine: Boolean,
 )
 
 /**
