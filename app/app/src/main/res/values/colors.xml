@@ -10,12 +10,22 @@
     <color name="almost_white_slight_alpha">#E6FDFDFD</color>
 
     <!-- the window behind the app's content, as the system draws it before
-         the first frame: the dark theme's page in every mode, since the app
-         is dark by default and a fresh install has no setting the system
-         could draw with (owner 2026-12-07: "The default app should be dark
-         mode"). The app's windows then take the appearance setting's page
-         color (AppAppearance), the light theme's included. -->
-    <color name="by_background">#101010</color>
+         the first frame (owner 2026-12-07: "I want Splash follows the
+         setting, but can we not have a flash on start up please?"). Through
+         Android 12L a day and night pair: the light theme's page here, the
+         dark theme's at night (values-night), and the app's night mode, the
+         appearance setting's (AppAppearance), picks between them; on Android
+         13 and later the dark page in every mode (values-v33), so a fresh
+         install is dark from its first frame, and the setting's own splash
+         theme (by_splash_*) from the launch after it is set. The app's
+         windows then take the setting's page color. -->
+    <color name="by_background">#DCDFE4</color>
+    <!-- the launch splash of each appearance, which AppAppearance hands the
+         system on Android 13 and later (Theme.BringYour.Splash.*): the dark
+         and the light theme's pages, and Auto's day and night pair -->
+    <color name="by_splash_dark">#101010</color>
+    <color name="by_splash_light">#DCDFE4</color>
+    <color name="by_splash_daynight">#DCDFE4</color>
     <color name="by_electric_blue">#00101010</color>
     <color name="by_electric_blue_dark">#00101010</color>
 

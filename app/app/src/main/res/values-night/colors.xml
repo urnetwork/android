@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- the starting window and Auto's splash at night: the dark theme's page
+         (values/colors.xml) -->
+    <color name="by_background">#101010</color>
+    <color name="by_splash_daynight">#101010</color>
+</resources>

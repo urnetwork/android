@@ -1,7 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- light system bar icons over the starting window's dark page, in every
-         mode, until the app's windows apply the appearance setting
-         (AppAppearance) -->
-    <bool name="by_light_system_bars">false</bool>
+    <!-- dark system bar icons over the starting window's light page (values:
+         through Android 12L by day), light icons over the dark one
+         (values-night, values-v33), until the app's windows apply the
+         appearance setting (AppAppearance) -->
+    <bool name="by_light_system_bars">true</bool>
+    <!-- Auto's splash: dark icons by day, light ones at night -->
+    <bool name="by_splash_daynight_light_bars">true</bool>
 </resources>

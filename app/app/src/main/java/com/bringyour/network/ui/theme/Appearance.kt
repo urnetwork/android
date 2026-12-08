@@ -15,6 +15,7 @@ import androidx.compose.ui.graphics.toArgb
 import androidx.core.content.edit
 import androidx.core.view.WindowCompat
 import com.bringyour.network.MainApplication
+import com.bringyour.network.R
 import java.util.concurrent.Executors
 
 /**
@@ -68,6 +69,25 @@ enum class Appearance(
  * before (the app's windows from their creation). The same is applied on
  * every change, which recreates the windows whose night mode changes, as a
  * change of the device's does.
+ *
+ * The launch splash follows the setting with no flash (owner, 2026-12-07: "I
+ * want Splash follows the setting, but can we not have a flash on start up
+ * please?"), as far as each Android allows:
+ *  - Android 13 and later: the manifest's starting window is dark in every
+ *    mode (values-v33), so a fresh install is dark from its first frame, and
+ *    the setting's own splash theme ([applySplash]: dark, light, or Auto's
+ *    day and night pair) is handed to the system whenever the setting is
+ *    applied, at each start to heal and on every change; the system keeps it
+ *    and draws it from the next launch. No flash in any mode.
+ *  - Android 12 and 12L: the per-app night mode above, with the day and
+ *    night starting window (values, values-night). From the launch after the
+ *    first the splash is the setting's; only a fresh install on a phone in
+ *    light mode draws one light splash on its very first launch.
+ *  - Android 11 and earlier: the system draws the starting window before any
+ *    of the app's code, in the device's mode (the day and night pair), and
+ *    knows nothing of the setting: a Dark or Light setting against the
+ *    device's mode starts on the device's splash. The app's first frame is
+ *    the setting's, from the mirror.
  *
  * [apply] gives an activity's window its theme before the window's content:
  * [URTheme]'s colors, the window's background (behind the content before its
@@ -138,6 +158,7 @@ object AppAppearance {
             }
         }
         draw(activity, appearance)
+        applySplash(activity, appearance)
     }
 
     /**
@@ -153,7 +174,10 @@ object AppAppearance {
             }
         }
         writeMirror(context, value)
-        activityOf(context)?.let { activity -> draw(activity, value) }
+        activityOf(context)?.let { activity ->
+            draw(activity, value)
+            applySplash(activity, value)
+        }
         applyNightMode(context, value)
     }
 
@@ -167,6 +191,17 @@ object AppAppearance {
         WindowCompat.getInsetsController(window, window.decorView).apply {
             isAppearanceLightStatusBars = !colors.isDark
             isAppearanceLightNavigationBars = !colors.isDark
+        }
+    }
+
+    // the setting's launch splash, which the system keeps and draws from the
+    // next launch (Android 13 and later): the dark splash, the light one, or
+    // Auto's day and night pair, which follows the device
+    private fun applySplash(activity: Activity, value: Appearance) {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            runCatching {
+                activity.splashScreen.setSplashScreenTheme(splashTheme(value))
+            }
         }
     }
 
@@ -192,6 +227,13 @@ object AppAppearance {
                 }
             )
         }
+    }
+
+    /** The launch splash theme of [value] (Android 13 and later). */
+    fun splashTheme(value: Appearance): Int = when (value) {
+        Appearance.Dark -> R.style.Theme_BringYour_Splash_Dark
+        Appearance.Light -> R.style.Theme_BringYour_Splash_Light
+        Appearance.Auto -> R.style.Theme_BringYour_Splash_DayNight
     }
 
     // the mirror: null when there is none yet
