@@ -146,6 +146,7 @@ import com.bringyour.network.ui.connect.ConnectViewModel
 import com.bringyour.network.ui.feedback.FeedbackScreen
 import com.bringyour.network.ui.feedback.RateUrnetworkScreen
 import com.bringyour.network.ui.bot.BotHomeScreen
+import com.bringyour.network.ui.bot.balance.ComputeBalanceScreen
 import com.bringyour.network.ui.burner.BurnerStartPanes
 import com.bringyour.network.ui.burner.burnerScreens
 import com.bringyour.network.ui.burner.tools.CalendarLinksScreen
@@ -2078,8 +2079,15 @@ fun MainNavContent(
                     exitTransition = NavigationAnimations.exitTransition(),
                     popEnterTransition = NavigationAnimations.popEnterTransition(),
                     popExitTransition = NavigationAnimations.popExitTransition()
-                ) {
-                    SidecarAreaScreen(area = SidecarArea.COMPUTE_BALANCE, onBack = { navController.popBackStack() })
+                ) { entry ->
+                    if (sidecarShell) {
+                        ComputeBalanceScreen(onBack = { navController.popBackStack() })
+                    } else {
+                        val currentEntry by navController.currentBackStackEntryAsState()
+                        LaunchedEffect(currentEntry, entry) {
+                            if (currentEntry === entry) navController.popBackStack()
+                        }
+                    }
                 }
                 composable<Route.Team>(
                     enterTransition = NavigationAnimations.enterTransition(),
