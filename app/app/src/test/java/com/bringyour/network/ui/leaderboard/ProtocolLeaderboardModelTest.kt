@@ -10,8 +10,8 @@ import org.junit.Test
 /**
  * The state machine behind ProtocolLeaderboardViewModel over a fake client:
  * the first load on a client, paging pinned to one snapshot, the top 400,
- * seeks, failures and retries, the name switch, and the races between
- * answers, client changes and the close.
+ * seeks, failures and retries, the name switch as the points controller gives
+ * it, and the races between answers, client changes and the close.
  *
  * Each call waits until the test answers it, as the sdk answers on its own
  * thread, and each answer is posted, as the view model posts it to the main
@@ -37,8 +37,6 @@ class ProtocolLeaderboardModelTest {
     ) : ProtocolTopClient {
         val tops = ArrayDeque<(Result<ProtocolTopPage>) -> Unit>()
         val mes = ArrayDeque<(Result<ProtocolTopMe>) -> Unit>()
-        val namePublics = ArrayDeque<(Result<Boolean>) -> Unit>()
-        val setNamePublics = ArrayDeque<(Result<Unit>) -> Unit>()
 
         override fun top(limit: Int, cursor: String, snapshotId: String, done: (Result<ProtocolTopPage>) -> Unit) {
             events.add("$name:top:$limit:$cursor:$snapshotId")
@@ -50,16 +48,6 @@ class ProtocolLeaderboardModelTest {
             mes.addLast(done)
         }
 
-        override fun namePublic(done: (Result<Boolean>) -> Unit) {
-            events.add("$name:namePublic")
-            namePublics.addLast(done)
-        }
-
-        override fun setNamePublic(public: Boolean, done: (Result<Unit>) -> Unit) {
-            events.add("$name:setNamePublic:$public")
-            setNamePublics.addLast(done)
-        }
-
         // the sdk's answers, on an sdk thread, oldest call first
         fun answerTop(page: ProtocolTopPage) = tops.removeFirst()(Result.success(page))
 
@@ -69,12 +57,6 @@ class ProtocolLeaderboardModelTest {
             mes.removeFirst()(Result.success(ProtocolTopMe(snapshot = answerSnapshot, me = me)))
 
         fun failMe() = mes.removeFirst()(Result.failure(IOException("offline")))
-
-        fun answerNamePublic(public: Boolean) = namePublics.removeFirst()(Result.success(public))
-
-        fun answerSetNamePublic() = setNamePublics.removeFirst()(Result.success(Unit))
-
-        fun failSetNamePublic() = setNamePublics.removeFirst()(Result.failure(IOException("offline")))
     }
 
     private fun model() = ProtocolLeaderboardModel(
@@ -151,14 +133,15 @@ class ProtocolLeaderboardModelTest {
         model.setVisible(true)
         client.answerTop(page(1, 50, next = "c1"))
         client.answerMe(me(row(173, isMe = true)))
-        client.answerNamePublic(false)
+        // the points controller's switch, as the tab gives it
+        model.showNameSwitch(namePublic = false, setting = false)
         runPosted()
         events.clear()
         return model
     }
 
     @Test
-    fun theFirstAppearanceOnAClientLoadsThePageTheStandingAndTheSwitch() {
+    fun theFirstAppearanceOnAClientLoadsThePageAndTheStanding() {
         val model = model()
         model.setVisible(true)
         // no client yet: nothing to call, and nothing that never resolves
@@ -167,7 +150,7 @@ class ProtocolLeaderboardModelTest {
 
         val client = FakeClient("a")
         model.setClient(client)
-        assertEquals(listOf("a:top:50::", "a:me", "a:namePublic"), events)
+        assertEquals(listOf("a:top:50::", "a:me"), events)
         assertEquals(ProtocolListBody.Progress, model.ui.body)
         assertEquals(ProtocolCard.Loading, model.ui.card)
 
@@ -189,7 +172,7 @@ class ProtocolLeaderboardModelTest {
         model.setClient(client)
         assertEquals(listOf<String>(), events)
         model.setVisible(true)
-        assertEquals(3, events.size)
+        assertEquals(2, events.size)
         client.answerTop(page(1, 50, next = "c1"))
         runPosted()
         events.clear()
@@ -401,7 +384,7 @@ class ProtocolLeaderboardModelTest {
         val client = FakeClient("a")
         val model = shownModel(client)
         model.refresh()
-        assertEquals(listOf("a:top:50::", "a:me", "a:namePublic"), events)
+        assertEquals(listOf("a:top:50::", "a:me"), events)
         assertTrue(model.ui.refreshing)
         client.failTop()
         client.failMe()
@@ -460,13 +443,12 @@ class ProtocolLeaderboardModelTest {
         model.setClient(b)
         assertEquals(ProtocolListBody.Progress, model.ui.body)
         assertEquals(ProtocolCard.Loading, model.ui.card)
-        assertEquals(listOf("a:top:50:c1:snap-1", "a:top:50::", "a:me", "a:namePublic", "b:top:50::", "b:me", "b:namePublic"), events)
+        assertEquals(listOf("a:top:50:c1:snap-1", "a:top:50::", "a:me", "b:top:50::", "b:me"), events)
 
         // a's late answers apply nowhere
         a.answerTop(page(51, 100, next = null))
         a.answerTop(page(1, 50, next = null, snapshot = snapshot(id = "a-snap")))
         a.answerMe(me(row(9, isMe = true)))
-        a.answerNamePublic(true)
         runPosted()
         assertEquals(ProtocolListBody.Progress, model.ui.body)
         assertEquals(ProtocolCard.Loading, model.ui.card)
@@ -494,7 +476,7 @@ class ProtocolLeaderboardModelTest {
         // closed: a new client and a refresh call nothing
         model.setClient(FakeClient("c"))
         model.refresh()
-        assertEquals(listOf("b:top:50::", "b:me", "b:namePublic"), events)
+        assertEquals(listOf("b:top:50::", "b:me"), events)
     }
 
     @Test
@@ -509,9 +491,6 @@ class ProtocolLeaderboardModelTest {
         runPosted()
         assertEquals(ProtocolListBody.Rows, model.ui.body)
         assertEquals(ProtocolCard.SignedOut, model.ui.card)
-        // the switch needs the network's auth
-        model.setNamePublic(true)
-        assertEquals(1, events.size)
     }
 
     @Test
@@ -541,7 +520,7 @@ class ProtocolLeaderboardModelTest {
                 reason = ProtocolNotMeasurableReason.NOT_PROVIDING,
             )
         )
-        client.answerNamePublic(false)
+        model.showNameSwitch(namePublic = false, setting = false)
         runPosted()
         assertEquals(
             ProtocolCard.NotRanked(
@@ -597,51 +576,66 @@ class ProtocolLeaderboardModelTest {
         assertFalse(protocolSnapshotExpired(null))
     }
 
+    /**
+     * The "show my network name" switch is the points controller's, the one
+     * switch every tab shares (owner 2026-12-08: "Fix now, through the SDK";
+     * this tab kept a second copy, read and set on its own): the card draws
+     * the value and the busy state the tab gives it, and the model makes no
+     * call for it, a refresh included.
+     */
     @Test
-    fun theNameSwitchChangesTheFlagAndReadsTheBoardAgain() {
+    fun theNameSwitchIsThePointsControllers() {
         val client = FakeClient("a")
         val model = shownModel(client)
         assertEquals(false, (model.ui.card as ProtocolCard.Standing).standing.namePublic)
-
-        model.setNamePublic(true)
-        assertEquals(listOf("a:setNamePublic:true"), events)
-        assertTrue(model.ui.settingNamePublic)
-        // one change at a time
-        model.setNamePublic(true)
-        assertEquals(1, events.size)
-
-        client.answerSetNamePublic()
-        runPosted()
         assertFalse(model.ui.settingNamePublic)
+
+        // a change on its way, then landed
+        model.showNameSwitch(namePublic = true, setting = true)
+        assertTrue(model.ui.settingNamePublic)
         assertEquals(true, (model.ui.card as ProtocolCard.Standing).standing.namePublic)
-        // the board shows the name now: read again
-        assertEquals(listOf("a:setNamePublic:true", "a:top:50::", "a:me"), events)
+        model.showNameSwitch(namePublic = true, setting = false)
+        assertFalse(model.ui.settingNamePublic)
+        assertEquals(listOf<String>(), events)
+
+        // a refresh reads the board and the standing only
+        model.refresh()
+        assertEquals(listOf("a:top:50::", "a:me"), events)
+        client.answerTop(page(1, 50, next = "c1"))
+        client.answerMe(me(row(173, isMe = true)))
+        runPosted()
+        assertEquals(true, (model.ui.card as ProtocolCard.Standing).standing.namePublic)
     }
 
     @Test
-    fun aReadOfTheSwitchFromBeforeAChangeDoesNotUndoIt() {
+    fun anotherClientKeepsTheSwitchItWasGiven() {
+        val model = shownModel(FakeClient("a"))
+        model.showNameSwitch(namePublic = true, setting = false)
+        val b = FakeClient("b")
+        model.setClient(b)
+        b.answerMe(me(row(9, isMe = true)))
+        runPosted()
+        // the points controller follows the device, and the tab gives its value
+        assertEquals(true, (model.ui.card as ProtocolCard.Standing).standing.namePublic)
+    }
+
+    @Test
+    fun aChangeOfTheSwitchReadsTheBoardAgain() {
         val client = FakeClient("a")
         val model = shownModel(client)
-        model.refresh()
-        // the refresh's read of the switch is on its way when the user flips it
-        model.setNamePublic(true)
-        client.answerSetNamePublic()
-        runPosted()
-        client.answerNamePublic(false)
-        runPosted()
-        assertEquals(true, (model.ui.card as ProtocolCard.Standing).standing.namePublic)
+        model.nameSwitchChanged(failed = false)
+        // the board shows or hides the name now
+        assertEquals(listOf("a:top:50::", "a:me"), events)
+        assertFalse(model.actionFailed)
     }
 
     @Test
     fun aFailedChangeOfTheSwitchIsAOneShotNotice() {
         val client = FakeClient("a")
         val model = shownModel(client)
-        model.setNamePublic(true)
-        client.failSetNamePublic()
-        runPosted()
+        model.nameSwitchChanged(failed = true)
         assertTrue(model.actionFailed)
-        assertFalse(model.ui.settingNamePublic)
-        assertEquals(false, (model.ui.card as ProtocolCard.Standing).standing.namePublic)
+        assertEquals(listOf<String>(), events)
         model.clearActionFailed()
         assertFalse(model.actionFailed)
     }
