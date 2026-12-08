@@ -55,7 +55,8 @@ import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.round
-import com.bringyour.network.ui.theme.BlueLight
+import com.bringyour.network.ui.theme.FloatingEdgeBorder
+import com.bringyour.network.ui.theme.FocusRing
 import com.bringyour.network.ui.theme.MainTintedBackgroundBase
 import com.bringyour.network.ui.theme.Red
 import kotlinx.coroutines.CoroutineScope
@@ -73,11 +74,21 @@ import kotlinx.coroutines.launch
 
 // ---------------------------------------------------------------- focus ring
 
-/** The focus ring's color: the theme's light blue, read where it is drawn. */
-val FocusRingColor: Color get() = BlueLight
+/**
+ * The focus ring's color, read where it is drawn: the deep blue in the light
+ * theme, the light blue in the dark one (light theme review, 2026-12-07: one
+ * focus ring, 2dp with a 2dp gap).
+ */
+val FocusRingColor: Color get() = FocusRing
 
 /** The focus ring's stroke. */
 val FocusRingWidth: Dp = 2.dp
+
+/** The gap between an element and its ring, where its container lets the ring sit outside. */
+val FocusRingGap: Dp = 2.dp
+
+/** The ring's outer edge outside the element: its gap and its stroke. */
+val FocusRingOutset: Dp = FocusRingGap + FocusRingWidth
 
 /**
  * A ring around the element while it has keyboard focus (Drawable_Focus). It
@@ -299,6 +310,8 @@ fun ContextMenuBox(
                     expanded = expanded,
                     onDismissRequest = { expanded = false },
                     containerColor = MainTintedBackgroundBase,
+                    // the light theme's floating hairline
+                    border = FloatingEdgeBorder,
                 ) {
                     val firstItem = remember { FocusRequester() }
                     items.forEachIndexed { index, item ->

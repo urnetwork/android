@@ -55,6 +55,7 @@
     <string name="advanced_speed_check_note">हर कनेक्टेड प्रदाता के ज़रिए लेटेंसी और स्पीड मापें, फिर धीमे प्रदाता हटाएँ।</string>
     <string name="advanced_speed_connect_first">अपने प्रदाताओं का टेस्ट करने के लिए कनेक्ट करें।</string>
     <string name="advanced_speed_no_answer">कोई जवाब नहीं</string>
+    <string name="advanced_speed_slow">धीमा</string>
     <string name="advanced_speed_testing_latency">लेटेंसी का टेस्ट हो रहा है…</string>
     <string name="advanced_speed_testing_speed">स्पीड का टेस्ट हो रहा है…</string>
     <string name="advanced_speed_waiting">प्रतीक्षा में</string>

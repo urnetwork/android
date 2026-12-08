@@ -55,6 +55,7 @@
     <string name="advanced_speed_check_note">Измерьте задержку и скорость через каждого подключённого провайдера, затем уберите медленных.</string>
     <string name="advanced_speed_connect_first">Подключитесь, чтобы проверить провайдеров.</string>
     <string name="advanced_speed_no_answer">Нет ответа</string>
+    <string name="advanced_speed_slow">Медленный</string>
     <string name="advanced_speed_testing_latency">Проверка задержки…</string>
     <string name="advanced_speed_testing_speed">Проверка скорости…</string>
     <string name="advanced_speed_waiting">Ожидание</string>

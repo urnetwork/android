@@ -55,6 +55,7 @@
     <string name="advanced_speed_check_note">通过每个已连接的提供商测量延迟和速度，然后移除较慢的提供商。</string>
     <string name="advanced_speed_connect_first">连接后即可测试你的提供商。</string>
     <string name="advanced_speed_no_answer">无响应</string>
+    <string name="advanced_speed_slow">较慢</string>
     <string name="advanced_speed_testing_latency">正在测试延迟…</string>
     <string name="advanced_speed_testing_speed">正在测试速度…</string>
     <string name="advanced_speed_waiting">等待中</string>

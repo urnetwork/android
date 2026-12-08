@@ -55,6 +55,7 @@
     <string name="advanced_speed_check_note">قِس زمن الاستجابة والسرعة عبر كل مزود متصل، ثم أزِل المزودين البطيئين.</string>
     <string name="advanced_speed_connect_first">اتصل لاختبار المزودين.</string>
     <string name="advanced_speed_no_answer">لا استجابة</string>
+    <string name="advanced_speed_slow">بطيء</string>
     <string name="advanced_speed_testing_latency">جارٍ اختبار زمن الاستجابة…</string>
     <string name="advanced_speed_testing_speed">جارٍ اختبار السرعة…</string>
     <string name="advanced_speed_waiting">في الانتظار</string>

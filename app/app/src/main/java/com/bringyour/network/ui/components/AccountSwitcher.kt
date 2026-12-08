@@ -64,11 +64,13 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import com.bringyour.network.ui.settings.AppearanceToggle
+import com.bringyour.network.ui.theme.FloatingEdgeDrawn
 import com.bringyour.network.ui.theme.ProGold
 import com.bringyour.network.ui.theme.ProGoldLight
 import com.bringyour.network.ui.theme.BlueMedium
 import com.bringyour.network.ui.theme.MainBorderBase
 import com.bringyour.network.ui.theme.URNetworkTheme
+import com.bringyour.network.ui.theme.floatingEdge
 import com.bringyour.network.ui.wallet.BittensorKeyScreenRequests
 import com.bringyour.network.ui.wallet.BittensorKeySignOut
 import com.bringyour.network.ui.wallet.BittensorKeySignOutDialog
@@ -228,8 +230,18 @@ fun AccountSwitcherPopup(
                 modifier = Modifier
                     .focusProperties { canFocus = false }
                     .clickable(onClick = onDismiss)
-                    .clip(RoundedCornerShape(6.dp))
-                    .shadow(6.dp)
+                    .then(
+                        // the light theme's floating edge; the dark theme's shadow
+                        if (FloatingEdgeDrawn) {
+                            Modifier
+                                .floatingEdge(RoundedCornerShape(6.dp))
+                                .clip(RoundedCornerShape(6.dp))
+                        } else {
+                            Modifier
+                                .clip(RoundedCornerShape(6.dp))
+                                .shadow(6.dp)
+                        }
+                    )
             ) {
                 Surface(
                     modifier = Modifier

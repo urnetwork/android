@@ -55,6 +55,7 @@
     <string name="advanced_speed_check_note">接続中の各プロバイダー経由でレイテンシと速度を測定し、遅いものを外します。</string>
     <string name="advanced_speed_connect_first">プロバイダーをテストするには接続してください。</string>
     <string name="advanced_speed_no_answer">応答なし</string>
+    <string name="advanced_speed_slow">低速</string>
     <string name="advanced_speed_testing_latency">レイテンシをテスト中…</string>
     <string name="advanced_speed_testing_speed">速度をテスト中…</string>
     <string name="advanced_speed_waiting">待機中</string>

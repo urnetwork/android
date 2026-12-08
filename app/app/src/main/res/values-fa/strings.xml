@@ -55,6 +55,7 @@
     <string name="advanced_speed_check_note">تأخیر و سرعت را از طریق هر ارائه‌دهندهٔ متصل اندازه بگیرید، سپس کندها را حذف کنید.</string>
     <string name="advanced_speed_connect_first">برای آزمایش ارائه‌دهندگان خود وصل شوید.</string>
     <string name="advanced_speed_no_answer">بدون پاسخ</string>
+    <string name="advanced_speed_slow">کند</string>
     <string name="advanced_speed_testing_latency">در حال آزمایش تأخیر…</string>
     <string name="advanced_speed_testing_speed">در حال آزمایش سرعت…</string>
     <string name="advanced_speed_waiting">در انتظار</string>

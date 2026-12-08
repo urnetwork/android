@@ -55,6 +55,7 @@
     <string name="advanced_speed_check_note">Miss Latenz und Geschwindigkeit über jeden verbundenen Anbieter und entferne dann die langsamen.</string>
     <string name="advanced_speed_connect_first">Verbinde dich, um deine Anbieter zu testen.</string>
     <string name="advanced_speed_no_answer">Keine Antwort</string>
+    <string name="advanced_speed_slow">Langsam</string>
     <string name="advanced_speed_testing_latency">Latenz wird getestet…</string>
     <string name="advanced_speed_testing_speed">Geschwindigkeit wird getestet…</string>
     <string name="advanced_speed_waiting">Wartet</string>

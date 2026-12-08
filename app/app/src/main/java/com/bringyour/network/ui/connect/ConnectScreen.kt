@@ -67,6 +67,7 @@ import com.bringyour.network.ui.components.stackedSplit
 import com.bringyour.network.ui.stats.AppSplitRulesPanel
 import com.bringyour.network.ui.stats.ConnectStatsTiles
 import com.bringyour.network.ui.stats.dnsPresetName
+import com.bringyour.network.ui.theme.FloatingEdgeDrawn
 import com.bringyour.network.ui.theme.Pink
 import com.bringyour.network.ui.theme.TopBarTitleTextStyle
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -112,6 +113,7 @@ import com.bringyour.network.MainApplication
 import com.bringyour.network.PrivateDnsMode
 import com.bringyour.network.privateDnsStrictNoticeHost
 import com.bringyour.network.R
+import com.bringyour.network.ui.theme.floatingEdge
 import com.bringyour.sdk.ConnectGrid
 import com.bringyour.sdk.ConnectLocation
 import com.bringyour.sdk.Id
@@ -1185,6 +1187,7 @@ fun ConnectActionsSheetScaffold(
                         val offset = drawerState.draggable.offset
                         IntOffset(0, (if (offset.isNaN()) restingOffsetPx else offset).roundToInt())
                     }
+                    .floatingEdge(BottomSheetDefaults.ExpandedShape)
                     .onSizeChanged { sheetHeightPx = it.height }
                     .nestedScroll(separateSheetAndContentGestures)
                     // keyboard focus on what the collapsed drawer hides below
@@ -1220,7 +1223,9 @@ fun ConnectActionsSheetScaffold(
                     },
                 shape = BottomSheetDefaults.ExpandedShape,
                 color = SheetBackground,
-                shadowElevation = 1.dp,
+                // the light theme's floating edge (on the modifier) in place of
+                // the dark theme's slight shadow
+                shadowElevation = if (FloatingEdgeDrawn) 0.dp else 1.dp,
             ) {
                 Column(modifier = Modifier.fillMaxWidth()) {
                     // the drag handle: the drawer's own drag target, grabbing the

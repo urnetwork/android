@@ -55,6 +55,7 @@
     <string name="advanced_speed_check_note">Zmierz opóźnienie i prędkość przez każdego połączonego dostawcę, a potem usuń wolnych.</string>
     <string name="advanced_speed_connect_first">Połącz się, aby przetestować swoich dostawców.</string>
     <string name="advanced_speed_no_answer">Brak odpowiedzi</string>
+    <string name="advanced_speed_slow">Wolny</string>
     <string name="advanced_speed_testing_latency">Testowanie opóźnienia…</string>
     <string name="advanced_speed_testing_speed">Testowanie prędkości…</string>
     <string name="advanced_speed_waiting">Oczekuje</string>

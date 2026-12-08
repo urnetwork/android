@@ -50,6 +50,7 @@ import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
+import com.bringyour.network.ui.theme.floatingEdge
 import kotlin.math.roundToInt
 
 /*
@@ -392,13 +393,16 @@ fun FoldSafeModalBottomSheet(
         startOnLeft = LocalLayoutDirection.current == LayoutDirection.Ltr,
         anchorX = placement.anchorX,
     )
+    // the light theme's floating edge around the sheet
+    val edge = Modifier.floatingEdge(BottomSheetDefaults.ExpandedShape)
     ModalBottomSheet(
         onDismissRequest = onDismissRequest,
         // the sheet is centered in its window, which spans the app's: from
         // there to the middle of its half
-        modifier = if (region == null) modifier else Modifier
+        modifier = if (region == null) modifier.then(edge) else Modifier
             .absoluteOffset(x = (region.left + region.width / 2f - window.widthDp / 2f).dp)
-            .then(modifier),
+            .then(modifier)
+            .then(edge),
         sheetState = sheetState,
         sheetMaxWidth = if (region == null) sheetMaxWidth else minOf(sheetMaxWidth, region.width.dp),
         containerColor = containerColor,

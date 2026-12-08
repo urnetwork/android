@@ -551,7 +551,8 @@ private fun AdvancedSpeedCheckSection(
  * A provider's row in the speed check: where it is, then its state. Its
  * latency and speed show as they are measured, and its status where one is
  * still to come: waiting, testing its latency, testing its speed, or no
- * answer. A done row shows both, in the warning color when it is slow.
+ * answer. A done row shows both, in the warning color and with the word
+ * Slow when it is slow.
  */
 @Composable
 private fun AdvancedSpeedRow(row: ProviderSpeedRow) {
@@ -565,11 +566,18 @@ private fun AdvancedSpeedRow(row: ProviderSpeedRow) {
             .heightIn(min = 48.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        AdvancedTableCell(
-            row.place.ifEmpty { stringResource(id = R.string.provider_location_unknown) },
-            color,
-            Modifier.weight(1.4f)
-        )
+        Column(modifier = Modifier.weight(1.4f)) {
+            AdvancedTableCell(
+                row.place.ifEmpty { stringResource(id = R.string.provider_location_unknown) },
+                color,
+                Modifier
+            )
+            // a slow provider says so in words, in both themes, not only by
+            // its color (light theme review, 2026-12-07)
+            if (row.slow && row.state == ProviderSpeedRowState.DONE) {
+                AdvancedTableCell(stringResource(id = R.string.advanced_speed_slow), Amber, Modifier)
+            }
+        }
         when (row.state) {
             ProviderSpeedRowState.DONE -> {
                 AdvancedTableCell(latency ?: "–", color, Modifier.weight(1f))

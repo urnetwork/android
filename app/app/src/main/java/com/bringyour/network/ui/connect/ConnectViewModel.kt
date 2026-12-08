@@ -32,6 +32,7 @@ import com.bringyour.network.ui.theme.BrandPink
 import com.bringyour.network.ui.theme.BrandRed
 import com.bringyour.network.ui.theme.BrandYellow
 import com.bringyour.network.ui.theme.ConnectGridEvaluating
+import com.bringyour.network.ui.theme.ConnectGridNotAdded
 import com.bringyour.sdk.ConnectGrid
 import com.bringyour.sdk.ConnectLocation
 import com.bringyour.sdk.ContractStatus
@@ -548,13 +549,15 @@ internal constructor(
     // the connecting grid's dots, in the theme's colors, read when a dot takes
     // its color: an added provider in the status green, as the status dot
     // beside "Connected to N providers" (dim in the light theme), a failed or
-    // removed one in the status red, and one in evaluation in the brand's
-    // yellow in the dark theme, the grid's light grey in the light one
+    // removed one in the status red, one in evaluation in the brand's yellow
+    // in the dark theme and grey in the light one, and one not added in the
+    // status red in the dark theme and grey in the light one (light theme
+    // review, 2026-12-07)
     val getStateColor: (ProviderPointState?) -> Color = { state ->
         when (state) {
             ProviderPointState.IN_EVALUATION -> ConnectGridEvaluating
             ProviderPointState.EVALUATION_FAILED -> StatusRed
-            ProviderPointState.NOT_ADDED -> StatusRed
+            ProviderPointState.NOT_ADDED -> ConnectGridNotAdded
             ProviderPointState.ADDED -> StatusGreen
             ProviderPointState.REMOVED -> StatusRed
             else -> Color.Transparent
