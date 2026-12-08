@@ -90,13 +90,15 @@ import kotlinx.coroutines.flow.drop
  * The Bot tab's run (T1): the pills above (this device's harness, the model,
  * the agents, the balance, the session and its context), the run as a
  * terminal, the slash commands, and the composer. The model pill opens
- * [openModels] (T4) and the balance pill [openBalance] (T7), where given.
+ * [openModels] (T4), the agent pill [openAgents] (T5) and the balance pill
+ * [openBalance] (T7), where given.
  */
 @Composable
 fun BotRunScreen(
     viewModel: BotRunViewModel = hiltViewModel(),
     openModels: (() -> Unit)? = null,
     openBalance: (() -> Unit)? = null,
+    openAgents: (() -> Unit)? = null,
 ) {
     val context = LocalContext.current
     BotRunContent(
@@ -114,6 +116,7 @@ fun BotRunScreen(
         },
         openModels = openModels,
         openBalance = openBalance,
+        openAgents = openAgents,
     )
 }
 
@@ -127,6 +130,7 @@ internal fun BotRunContent(
     work: BotWorkUi = BotWorkUi.Hidden,
     openModels: (() -> Unit)? = null,
     openBalance: (() -> Unit)? = null,
+    openAgents: (() -> Unit)? = null,
 ) {
     val workLabels = rememberBotWorkLabels()
     // the run's place, kept while the plan shows over it
@@ -138,7 +142,7 @@ internal fun BotRunContent(
         return
     }
     Column(modifier = Modifier.fillMaxSize().background(Black).imePadding()) {
-        BotPills(ui, work, workLabels, settings.workTiers, actions, openModels, openBalance)
+        BotPills(ui, work, workLabels, settings.workTiers, actions, openModels, openBalance, openAgents)
         Box(modifier = Modifier.weight(1f).fillMaxWidth()) {
             when (val body = ui.body) {
                 is BotRunBody.Host -> BotCentered {
@@ -199,6 +203,7 @@ private fun BotPills(
     actions: BotRunActions,
     openModels: (() -> Unit)?,
     openBalance: (() -> Unit)?,
+    openAgents: (() -> Unit)?,
 ) {
     Column(modifier = Modifier.fillMaxWidth().tabletReadableColumn().padding(horizontal = 16.dp, vertical = 8.dp)) {
         Row(
@@ -227,7 +232,14 @@ private fun BotPills(
                     Text(model.name, style = MaterialTheme.typography.labelMedium, color = OffWhite, maxLines = 1)
                 }
             }
-            ui.agents?.let { agents ->
+            val agentCount = ui.agents
+            if (agentCount == null && openAgents != null) {
+                // no count read yet: the pill still opens the agents (T5)
+                BotPill(onClick = openAgents, icon = { BotPillIcon(Icons.Outlined.Group) }) {
+                    Text(stringResource(id = R.string.support_agents), style = MaterialTheme.typography.labelMedium, color = OffWhite)
+                }
+            }
+            agentCount?.let { agents ->
                 val described = if (agents.waiting) {
                     stringResource(id = R.string.bot_run_agents_waiting, agents.active)
                 } else {
@@ -235,6 +247,7 @@ private fun BotPills(
                 }
                 BotPill(
                     modifier = Modifier.semantics { contentDescription = described },
+                    onClick = openAgents,
                     icon = { BotPillIcon(Icons.Outlined.Group) },
                 ) {
                     Text(agents.active.toString(), style = MaterialTheme.typography.labelMedium, color = OffWhite)

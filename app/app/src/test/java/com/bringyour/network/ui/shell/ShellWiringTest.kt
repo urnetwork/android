@@ -79,6 +79,8 @@ class ShellWiringTest {
         val bot = between(host, "navigation<Route.BotContainer>(", "composable<Route.SupportConversation>(")
         assertTrue(bot.contains("startDestination = Route.BotHome,"))
         assertTrue(bot.contains("BotHomeScreen("))
+        assertTrue(bot.contains("openAgents = { navController.navigate(BotAgentsFeedRoute) },"))
+        assertTrue(bot.contains("botAgentsScreens(navController)"))
         assertTrue(between(host, "composable<Route.SupportConversation>(", "composable<Route.GuestConversion>")
             .contains("SupportConversationScreen(openFeedback = openFeedbackSurvey)"))
     }
