@@ -310,7 +310,7 @@ fun LoginInitial(
     }
 
     // Continue with a phone number the login does not send says how to write it
-    // (LoginViewModel.isInvalidPhone, apple#193, android#298)
+    // (LoginViewModel.continueShowsPhoneFormat, apple#193, android#298)
     val phoneFormatSnackbar = remember { SnackbarHostState() }
     val phoneFormatMessage = stringResource(id = R.string.user_auth_phone_format)
     // its own scope: clearing the notice restarts this effect, which would end
@@ -330,8 +330,7 @@ fun LoginInitial(
         userAuth = loginViewModel.userAuth,
         setUserAuth = loginViewModel.setUserAuth,
         userAuthInProgress = loginViewModel.userAuthInProgress,
-        isValidUserAuth = loginViewModel.isValidUserAuth,
-        isInvalidPhone = loginViewModel.isInvalidPhone,
+        canContinue = loginViewModel.canContinue,
         snackbarHostState = phoneFormatSnackbar,
         login = loginViewModel.login,
         googleLogin = loginViewModel.googleLogin,
@@ -426,10 +425,9 @@ fun LoginInitial(
     userAuth: TextFieldValue,
     setUserAuth: (TextFieldValue) -> Unit,
     userAuthInProgress: Boolean,
-    isValidUserAuth: Boolean,
-    // a phone number in a format the login does not send: Continue stays open
-    // and says how to write it
-    isInvalidPhone: Boolean = false,
+    // Continue is enabled (Sdk.classifyUserAuth). A phone number in a format
+    // the login does not send keeps it enabled, and it says how to write it.
+    canContinue: Boolean,
     snackbarHostState: SnackbarHostState? = null,
     login: (
         ctx: Context,
@@ -560,8 +558,7 @@ fun LoginInitial(
                         userAuth = userAuth,
                         setUserAuth = setUserAuth,
                         userAuthInProgress = userAuthInProgress,
-                        isValidUserAuth = isValidUserAuth,
-                        isInvalidPhone = isInvalidPhone,
+                        canContinue = canContinue,
                         googleAuthInProgress = googleAuthInProgress,
                         loginError = loginError,
                         onLogin = {
@@ -623,8 +620,7 @@ fun LoginInitialActions(
     userAuth: TextFieldValue,
     setUserAuth: (TextFieldValue) -> Unit,
     userAuthInProgress: Boolean,
-    isValidUserAuth: Boolean,
-    isInvalidPhone: Boolean = false,
+    canContinue: Boolean,
     googleAuthInProgress: Boolean,
     loginError: String?,
     onLogin: () -> Unit,
@@ -711,7 +707,7 @@ fun LoginInitialActions(
                     imeAction = ImeAction.Go
                 ),
                 onGo = {
-                    if (!isLoginInProgress && (isValidUserAuth || isInvalidPhone)) {
+                    if (!isLoginInProgress && canContinue) {
                         onLogin()
                     }
                 },
@@ -726,7 +722,7 @@ fun LoginInitialActions(
                 onClick = {
                     onLogin()
                 },
-                enabled = !isLoginInProgress && (isValidUserAuth || isInvalidPhone),
+                enabled = !isLoginInProgress && canContinue,
                 isProcessing = userAuthInProgress,
                 modifier = Modifier.testTag("acceptance.password.next")
             ) { buttonTextStyle ->
@@ -785,7 +781,7 @@ private fun LoginInitialPreview() {
                     userAuth = TextFieldValue("hello@ur.io"),
                     setUserAuth = {},
                     userAuthInProgress = false,
-                    isValidUserAuth = true,
+                    canContinue = true,
                     login = login,
                     googleLogin = googleLogin,
                     loginError = null,
@@ -851,7 +847,7 @@ private fun LoginInitialLandscapePreview() {
                     userAuth = TextFieldValue("hello@ur.io"),
                     setUserAuth = {},
                     userAuthInProgress = false,
-                    isValidUserAuth = true,
+                    canContinue = true,
                     login = login,
                     googleLogin = googleLogin,
                     loginError = null,
