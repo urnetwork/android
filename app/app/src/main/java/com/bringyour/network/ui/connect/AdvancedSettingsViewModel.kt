@@ -92,7 +92,42 @@ data class ProviderSpeedRow(
     val latencyMillis: Int?,
     val speedMbps: Int?,
     val slow: Boolean,
+    // how far the measure being taken has come, 0 to 1 (the sdk's
+    // LatencyProgress and SpeedProgress)
+    val latencyProgress: Float = 0f,
+    val speedProgress: Float = 0f,
 )
+
+/**
+ * What a speed check row shows for one of its two measures, its latency or
+ * its speed, as an app store shows a download (owner, 2026-12-07: "a progress
+ * spinner next to latency and speed to show progress of the test"): its value
+ * once measured; a ring filling from 0 to 1 while it is measured; a spinner
+ * while a test runs that has yet to reach it, a queued download; and a dash
+ * when it was never measured and no test runs.
+ */
+sealed interface SpeedMeasure {
+    data object Measured : SpeedMeasure
+    data class Measuring(val progress: Float) : SpeedMeasure
+    data object Queued : SpeedMeasure
+    data object Idle : SpeedMeasure
+}
+
+/** The latency's measure in [row], with a test [running] or not. */
+fun latencyMeasure(row: ProviderSpeedRow, running: Boolean): SpeedMeasure = when {
+    row.latencyMillis != null -> SpeedMeasure.Measured
+    row.state == ProviderSpeedRowState.TESTING_LATENCY -> SpeedMeasure.Measuring(row.latencyProgress.coerceIn(0f, 1f))
+    running && row.state == ProviderSpeedRowState.WAITING -> SpeedMeasure.Queued
+    else -> SpeedMeasure.Idle
+}
+
+/** The speed's measure in [row], with a test [running] or not. */
+fun speedMeasure(row: ProviderSpeedRow, running: Boolean): SpeedMeasure = when {
+    row.speedMbps != null -> SpeedMeasure.Measured
+    row.state == ProviderSpeedRowState.TESTING_SPEED -> SpeedMeasure.Measuring(row.speedProgress.coerceIn(0f, 1f))
+    running && (row.state == ProviderSpeedRowState.WAITING || row.state == ProviderSpeedRowState.TESTING_LATENCY) -> SpeedMeasure.Queued
+    else -> SpeedMeasure.Idle
+}
 
 /**
  * The speed check as its view controller has it: a row for every connected
@@ -398,6 +433,8 @@ class AdvancedSettingsViewModel @Inject constructor(
                         // bits per second over a million: Mbps
                         speedMbps = if (result.hasSpeed) (result.speedBytesPerSecond * 8 / 1e6).roundToInt() else null,
                         slow = result.slow,
+                        latencyProgress = result.latencyProgress.toFloat(),
+                        speedProgress = result.speedProgress.toFloat(),
                     )
                 )
             }
