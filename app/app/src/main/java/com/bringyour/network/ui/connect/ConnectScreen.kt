@@ -726,7 +726,6 @@ fun ConnectScreen(
                                             navController = navController,
                                             fixedIp = connectViewModel.fixedIpSize,
                                             isPro = isPro,
-                                            selectedLocation = connectViewModel.selectedLocation,
                                         )
                                     },
                                 )
