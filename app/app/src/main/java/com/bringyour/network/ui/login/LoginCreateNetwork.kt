@@ -272,7 +272,7 @@ fun LoginCreateNetwork(
                     // an email address or a phone number the login sends
                     // (Sdk.classifyUserAuth, one rule on every app)
                     Sdk.classifyUserAuth(emailOrPhone.text).valid &&
-                    (password.text.length >= 12) &&
+                    Sdk.passwordLongEnough(password.text) &&
                     // the sdk's name check allows create (a failed check does too)
                     networkNameIsValid &&
                     termsAgreed

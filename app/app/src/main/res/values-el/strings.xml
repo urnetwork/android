@@ -1355,7 +1355,7 @@
     <string name="referral_panel_none">Δεν υπάρχουν ακόμη φίλοι. Μοιραστείτε τον κωδικό σας και δείτε το στέμμα να εμφανίζεται. 👑</string>
     <string name="referral_points">Πόντοι παραπομπών</string>
     <string name="referral_royal_welcome">Βασιλικό καλωσόρισμα!</string>
-    <string name="referral_royal_welcome_detail">Η παραπομπή επιβεβαιώθηκε — εσύ και ο φίλος σου παίρνετε από +%1$d GiB/ημέρα δωρεάν δεδομένα, για πάντα.</string>
+    <string name="referral_royal_welcome_bonuses">Η παραπομπή επιβεβαιώθηκε — παίρνεις +%1$d GiB/ημέρα και ο φίλος σου +%2$d GiB/ημέρα δωρεάν δεδομένα, για πάντα.</string>
     <string name="referral_royalty">Είστε αστέρι στις παραπομπές!</string>
     <string name="referral_share_message">Έλα μαζί μου στο URnetwork! Κατέβασε την εφαρμογή και βάλε τον κωδικό παραπομπής %1$s στην εγγραφή σου.</string>
     <string name="referrals">Παραπομπές</string>
@@ -1740,6 +1740,7 @@
     <string name="verification_code_sent_2">Ο κωδικός επαλήθευσης στάλθηκε.</string>
     <string name="verified_project_on">Επαληθευμένο έργο στο %1$s</string>
     <string name="verify_error">Κάτι πήγε στραβά. Δοκιμάστε ξανά.</string>
+    <string name="verify_input_invalid">Υπήρξε πρόβλημα με την επαλήθευση του κωδικού σας.</string>
     <string name="verify_seeker">Επαλήθευση Seeker</string>
     <string name="verify_seeker_token_btn">Επαληθεύστε το Seeker Pre-Order Token</string>
     <string name="verify_send_error">Σφάλμα</string>

@@ -1355,7 +1355,7 @@
     <string name="referral_panel_none">아직 친구가 없습니다. 코드를 공유하고 왕관이 나타나는 걸 지켜보세요. 👑</string>
     <string name="referral_points">추천 포인트</string>
     <string name="referral_royal_welcome">왕실급 환영입니다!</string>
-    <string name="referral_royal_welcome_detail">추천이 확인되었습니다. 나와 친구 모두 평생 매일 +%1$d GiB의 무료 데이터를 받습니다.</string>
+    <string name="referral_royal_welcome_bonuses">추천이 확인되었습니다. 나는 평생 매일 +%1$d GiB, 친구는 매일 +%2$d GiB의 무료 데이터를 받습니다.</string>
     <string name="referral_royalty">추천왕이시네요!</string>
     <string name="referral_share_message">URnetwork에서 함께해요! 앱을 설치하고 가입할 때 추천 코드 %1$s을(를) 입력하세요.</string>
     <string name="referrals">추천</string>
@@ -1740,6 +1740,7 @@
     <string name="verification_code_sent_2">인증 코드를 보냈습니다.</string>
     <string name="verified_project_on">%1$s에서 인증된 프로젝트</string>
     <string name="verify_error">문제가 발생했습니다. 다시 시도해 주세요.</string>
+    <string name="verify_input_invalid">인증 코드 인증에 문제가 발생했습니다.</string>
     <string name="verify_seeker">Seeker 인증</string>
     <string name="verify_seeker_token_btn">Seeker 선주문 토큰 확인</string>
     <string name="verify_send_error">오류</string>

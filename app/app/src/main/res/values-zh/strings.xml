@@ -1355,7 +1355,7 @@
     <string name="referral_panel_none">还没有好友——分享你的推荐码，皇冠即将出现。👑</string>
     <string name="referral_points">推荐积分</string>
     <string name="referral_royal_welcome">王者般的欢迎！</string>
-    <string name="referral_royal_welcome_detail">推荐已确认——你和好友每人每天获得 +%1$d GiB 免费流量，终身有效。</string>
+    <string name="referral_royal_welcome_bonuses">推荐已确认——你每天获得 +%1$d GiB，好友每天获得 +%2$d GiB 免费流量，终身有效。</string>
     <string name="referral_royalty">你是推荐王者！</string>
     <string name="referral_share_message">快来 URnetwork 和我一起！下载应用，注册时输入推荐码 %1$s。</string>
     <string name="referrals">推荐</string>
@@ -1740,6 +1740,7 @@
     <string name="verification_code_sent_2">验证码已发送。</string>
     <string name="verified_project_on">在 %1$s 上已验证的项目</string>
     <string name="verify_error">出了些问题。再试一次。</string>
+    <string name="verify_input_invalid">验证您的验证码时出现问题。</string>
     <string name="verify_seeker">验证 Seeker</string>
     <string name="verify_seeker_token_btn">验证 Seeker 预售代币</string>
     <string name="verify_send_error">错误</string>

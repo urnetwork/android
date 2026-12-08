@@ -1355,7 +1355,7 @@
     <string name="referral_panel_none">Chưa có bạn bè nào. Chia sẻ mã của bạn và xem vương miện xuất hiện. 👑</string>
     <string name="referral_points">Điểm giới thiệu</string>
     <string name="referral_royal_welcome">Chào đón hoàng gia!</string>
-    <string name="referral_royal_welcome_detail">Đã xác nhận giới thiệu — bạn và bạn bè của bạn mỗi người nhận +%1$d GiB/ngày dữ liệu miễn phí, trọn đời.</string>
+    <string name="referral_royal_welcome_bonuses">Đã xác nhận giới thiệu — bạn nhận +%1$d GiB/ngày và bạn bè của bạn nhận +%2$d GiB/ngày dữ liệu miễn phí, trọn đời.</string>
     <string name="referral_royalty">Bạn là bậc thầy giới thiệu!</string>
     <string name="referral_share_message">Tham gia URnetwork cùng mình nhé! Tải ứng dụng và nhập mã giới thiệu %1$s khi đăng ký.</string>
     <string name="referrals">Giới thiệu</string>
@@ -1740,6 +1740,7 @@
     <string name="verification_code_sent_2">Đã gửi mã xác minh.</string>
     <string name="verified_project_on">Dự án được xác minh trên %1$s</string>
     <string name="verify_error">Đã xảy ra sự cố. Thử lại.</string>
+    <string name="verify_input_invalid">Đã xảy ra sự cố khi xác thực mã xác minh của bạn.</string>
     <string name="verify_seeker">Xác minh Seeker</string>
     <string name="verify_seeker_token_btn">Xác minh token đặt trước Seeker</string>
     <string name="verify_send_error">Lỗi</string>

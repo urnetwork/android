@@ -1355,7 +1355,7 @@
     <string name="referral_panel_none">Noch keine Freunde – teilen Sie Ihren Code und die Krone erscheint. 👑</string>
     <string name="referral_points">Empfehlungspunkte</string>
     <string name="referral_royal_welcome">Ein königlicher Empfang!</string>
-    <string name="referral_royal_welcome_detail">Empfehlung bestätigt – du und dein Freund erhaltet je +%1$d GiB/Tag an kostenlosen Daten, ein Leben lang.</string>
+    <string name="referral_royal_welcome_bonuses">Empfehlung bestätigt – du erhältst +%1$d GiB/Tag und dein Freund +%2$d GiB/Tag an kostenlosen Daten, ein Leben lang.</string>
     <string name="referral_royalty">Du bist ein Empfehlungs-Star!</string>
     <string name="referral_share_message">Komm zu mir auf URnetwork! Hol dir die App und gib bei der Anmeldung den Empfehlungscode %1$s ein.</string>
     <string name="referrals">Empfehlungen</string>
@@ -1740,6 +1740,7 @@
     <string name="verification_code_sent_2">Bestätigungscode gesendet.</string>
     <string name="verified_project_on">Verifiziertes Projekt auf %1$s</string>
     <string name="verify_error">Etwas ist schiefgelaufen. Versuche es erneut.</string>
+    <string name="verify_input_invalid">Es gab ein Problem bei der Authentifizierung deines Bestätigungscodes.</string>
     <string name="verify_seeker">Seeker verifizieren</string>
     <string name="verify_seeker_token_btn">Seeker Vorbestellungs-Token verifizieren</string>
     <string name="verify_send_error">Fehler</string>

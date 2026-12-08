@@ -1355,7 +1355,7 @@
     <string name="referral_panel_none">अभी कोई दोस्त नहीं। अपना कोड शेयर करें और ताज को दिखते हुए देखें। 👑</string>
     <string name="referral_points">रेफरल पॉइंट</string>
     <string name="referral_royal_welcome">शाही स्वागत है!</string>
-    <string name="referral_royal_welcome_detail">रेफ़रल की पुष्टि हो गई — आपको और आपके दोस्त, दोनों को जीवनभर +%1$d GiB/दिन मुफ़्त डेटा मिलेगा।</string>
+    <string name="referral_royal_welcome_bonuses">रेफ़रल की पुष्टि हो गई — आपको जीवनभर +%1$d GiB/दिन और आपके दोस्त को +%2$d GiB/दिन मुफ़्त डेटा मिलेगा।</string>
     <string name="referral_royalty">आप तो रेफ़रल के सुपरस्टार हैं!</string>
     <string name="referral_share_message">URnetwork पर मेरे साथ जुड़ें! ऐप डाउनलोड करें और साइन अप करते समय रेफ़रल कोड %1$s डालें।</string>
     <string name="referrals">रेफ़रल</string>
@@ -1740,6 +1740,7 @@
     <string name="verification_code_sent_2">सत्यापन कोड भेजा गया।</string>
     <string name="verified_project_on">%1$s पर सत्यापित परियोजना</string>
     <string name="verify_error">कुछ गलत हो गया. पुनः प्रयास करें.</string>
+    <string name="verify_input_invalid">आपके सत्यापन कोड को प्रमाणित करने में समस्या हुई।</string>
     <string name="verify_seeker">Seeker सत्यापित करें</string>
     <string name="verify_seeker_token_btn">सीकर प्री-ऑर्डर टोकन सत्यापित करें</string>
     <string name="verify_send_error">त्रुटि</string>
