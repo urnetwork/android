@@ -1,15 +1,14 @@
 package com.bringyour.network.ui.components.referral
 
 import androidx.compose.runtime.compositionLocalOf
-import com.bringyour.sdk.GetNetworkReferralCodeResult
 
 /**
  * The referral program's numbers. The server's pro.yml is the single source of
- * truth and `GET /account/referral-code` carries them (max_referrals,
- * bonus_per_referral_bytes, referred_bonus_bytes, bonus_period_seconds), so
- * every app and the site print the same cap and bonus. The compile-time
- * defaults only cover the moment before the first fetch and a server that
- * reports no terms (no pro.yml).
+ * truth and `GET /account/referral-code` carries them, so every app and the
+ * site print the same cap and bonus. They come from the sdk's referral
+ * snapshot (ReferralCodeViewModel), which holds the display defaults while the
+ * server reports none (no pro.yml). [Default] only covers the time before a
+ * device is signed in.
  */
 data class ReferralTerms(
     val maxReferrals: Int,
@@ -37,16 +36,6 @@ data class ReferralTerms(
             bonusGibPerDay = REFERRAL_BONUS_GIB_PER_DAY,
             referredBonusGibPerDay = REFERRAL_BONUS_GIB_PER_DAY,
         )
-
-        /** The server's terms, keeping a default for any value the server left at zero. */
-        fun from(result: GetNetworkReferralCodeResult): ReferralTerms = ReferralTerms(
-            maxReferrals = positiveOr(result.maxReferrals, Default.maxReferrals),
-            bonusGibPerDay = positiveOr(result.bonusGibPerDay(), Default.bonusGibPerDay),
-            referredBonusGibPerDay = positiveOr(result.referredBonusGibPerDay(), Default.referredBonusGibPerDay),
-        )
-
-        private fun positiveOr(value: Long, fallback: Int): Int =
-            if (0L < value) value.toInt() else fallback
     }
 }
 
