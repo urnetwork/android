@@ -103,7 +103,7 @@ func routeLocalOfferSection(t *testing.T, source string, start string, end strin
 
 func TestRouteLocalOfferRowsReadTheSdksFields(t *testing.T) {
 	model := routeLocalOfferKotlin(t, "BlockActionsViewModel.kt")
-	read := routeLocalOfferSection(t, model, "private fun readBlockActions()", "private fun ")
+	read := routeLocalOfferSection(t, model, "private fun readBlockActions(", "private fun ")
 	for _, field := range []string{"safetyRule = action.safetyRule", "offersRouteLocal = action.offersRouteLocal"} {
 		if !strings.Contains(read, field) {
 			t.Errorf("readBlockActions does not take the sdk row's field (%s)", field)
