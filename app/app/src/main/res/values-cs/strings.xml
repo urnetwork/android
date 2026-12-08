@@ -413,17 +413,10 @@
     <string name="burner_inboxes">Schránky</string>
     <string name="burner_indexer">Indexer</string>
     <string name="burner_indexer_ask">Požádejte vlastníka nebo správce této sítě, aby ho nastavil.</string>
-    <string name="burner_indexer_busy">Indexer je zaneprázdněný</string>
-    <string name="burner_indexer_last_mail">Poslední pošta %1$s</string>
-    <string name="burner_indexer_no_receiver">Žádný indexer a poštu této sítě nic nepřijímá</string>
-    <string name="burner_indexer_none">Žádný indexer: pošta chodí jen tehdy, když je Burner otevřený</string>
     <string name="burner_indexer_not_set_up">Není nastavený žádný indexer pošty</string>
-    <string name="burner_indexer_online">Indexer je online</string>
-    <string name="burner_indexer_receives">Přijímá poštu, i když je Burner zavřený</string>
     <string name="burner_indexer_set_up">Nastavit</string>
     <string name="burner_indexer_standing">Indexer je nastavený</string>
     <string name="burner_indexer_unknown">Nepodařilo se ověřit, jestli je k dispozici indexer</string>
-    <string name="burner_indexer_unreachable">Indexer je nedostupný</string>
     <string name="burner_inside">Uvnitř vaší sítě</string>
     <string name="burner_inside_delivered">Doručeno</string>
     <string name="burner_inside_unsure">Burner zatím nepozná, kdo z nich ji dostal.</string>

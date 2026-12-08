@@ -413,17 +413,10 @@
     <string name="burner_inboxes">Boîtes de réception</string>
     <string name="burner_indexer">Indexeur</string>
     <string name="burner_indexer_ask">Demandez à un propriétaire ou à un administrateur de ce réseau d’en configurer un.</string>
-    <string name="burner_indexer_busy">Indexeur occupé</string>
-    <string name="burner_indexer_last_mail">Dernier message %1$s</string>
-    <string name="burner_indexer_no_receiver">Pas d’indexeur, et rien ne reçoit le courrier de ce réseau</string>
-    <string name="burner_indexer_none">Pas d’indexeur : le courrier n’arrive que lorsque Burner est ouvert</string>
     <string name="burner_indexer_not_set_up">Aucun indexeur de messagerie n’est configuré</string>
-    <string name="burner_indexer_online">Indexeur en ligne</string>
-    <string name="burner_indexer_receives">Reçoit le courrier quand Burner est fermé</string>
     <string name="burner_indexer_set_up">Configurer</string>
     <string name="burner_indexer_standing">Indexeur configuré</string>
     <string name="burner_indexer_unknown">Impossible de vérifier s’il y a un indexeur</string>
-    <string name="burner_indexer_unreachable">Indexeur injoignable</string>
     <string name="burner_inside">Dans votre réseau</string>
     <string name="burner_inside_delivered">Remis</string>
     <string name="burner_inside_unsure">Burner ne peut pas encore dire qui d’entre eux l’a reçu.</string>

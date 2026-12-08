@@ -413,17 +413,10 @@
     <string name="burner_inboxes">กล่องจดหมาย</string>
     <string name="burner_indexer">ตัวทำดัชนี</string>
     <string name="burner_indexer_ask">ขอให้เจ้าของหรือผู้ดูแลเครือข่ายนี้ตั้งค่าให้</string>
-    <string name="burner_indexer_busy">ตัวทำดัชนีไม่ว่าง</string>
-    <string name="burner_indexer_last_mail">อีเมลล่าสุด %1$s</string>
-    <string name="burner_indexer_no_receiver">ไม่มีตัวทำดัชนี และไม่มีอุปกรณ์ใดรับอีเมลของเครือข่ายนี้</string>
-    <string name="burner_indexer_none">ไม่มีตัวทำดัชนี: อีเมลจะเข้ามาเฉพาะตอนเปิด Burner</string>
     <string name="burner_indexer_not_set_up">ไม่มีตัวทำดัชนีอีเมลที่ตั้งค่าไว้</string>
-    <string name="burner_indexer_online">ตัวทำดัชนีออนไลน์อยู่</string>
-    <string name="burner_indexer_receives">รับอีเมลได้แม้ปิด Burner อยู่</string>
     <string name="burner_indexer_set_up">ตั้งค่า</string>
     <string name="burner_indexer_standing">ตั้งค่าตัวทำดัชนีแล้ว</string>
     <string name="burner_indexer_unknown">ตรวจสอบไม่ได้ว่ามีตัวทำดัชนีหรือไม่</string>
-    <string name="burner_indexer_unreachable">ติดต่อตัวทำดัชนีไม่ได้</string>
     <string name="burner_inside">ภายในเครือข่ายของคุณ</string>
     <string name="burner_inside_delivered">ส่งถึงแล้ว</string>
     <string name="burner_inside_unsure">Burner ยังไม่ทราบว่าใครในกลุ่มนี้ได้รับแล้ว</string>

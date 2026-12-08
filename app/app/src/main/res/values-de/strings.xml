@@ -413,17 +413,10 @@
     <string name="burner_inboxes">Posteingänge</string>
     <string name="burner_indexer">Indexer</string>
     <string name="burner_indexer_ask">Bitte einen Inhaber oder Admin dieses Netzwerks, einen einzurichten.</string>
-    <string name="burner_indexer_busy">Indexer ausgelastet</string>
-    <string name="burner_indexer_last_mail">Letzte E-Mail %1$s</string>
-    <string name="burner_indexer_no_receiver">Kein Indexer, und nichts empfängt die E-Mails dieses Netzwerks</string>
-    <string name="burner_indexer_none">Kein Indexer: E-Mails kommen nur an, während Burner geöffnet ist</string>
     <string name="burner_indexer_not_set_up">Es ist kein Mail-Indexer eingerichtet</string>
-    <string name="burner_indexer_online">Indexer online</string>
-    <string name="burner_indexer_receives">Empfängt E-Mails, während Burner geschlossen ist</string>
     <string name="burner_indexer_set_up">Einrichten</string>
     <string name="burner_indexer_standing">Indexer eingerichtet</string>
     <string name="burner_indexer_unknown">Es ließ sich nicht prüfen, ob es einen Indexer gibt</string>
-    <string name="burner_indexer_unreachable">Indexer nicht erreichbar</string>
     <string name="burner_inside">In deinem Netzwerk</string>
     <string name="burner_inside_delivered">Zugestellt</string>
     <string name="burner_inside_unsure">Burner kann noch nicht feststellen, wer davon sie erhalten hat.</string>

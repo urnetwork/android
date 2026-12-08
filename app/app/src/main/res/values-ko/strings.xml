@@ -413,17 +413,10 @@
     <string name="burner_inboxes">받은편지함</string>
     <string name="burner_indexer">인덱서</string>
     <string name="burner_indexer_ask">이 네트워크의 소유자나 관리자에게 설정을 요청하세요.</string>
-    <string name="burner_indexer_busy">인덱서 사용 중</string>
-    <string name="burner_indexer_last_mail">최근 메일 %1$s</string>
-    <string name="burner_indexer_no_receiver">인덱서가 없고, 이 네트워크의 메일을 받는 기기도 없습니다</string>
-    <string name="burner_indexer_none">인덱서 없음: Burner가 열려 있을 때만 메일이 도착합니다</string>
     <string name="burner_indexer_not_set_up">설정된 메일 인덱서가 없습니다</string>
-    <string name="burner_indexer_online">인덱서 온라인</string>
-    <string name="burner_indexer_receives">Burner가 닫혀 있어도 메일을 받습니다</string>
     <string name="burner_indexer_set_up">설정</string>
     <string name="burner_indexer_standing">인덱서 설정됨</string>
     <string name="burner_indexer_unknown">인덱서가 있는지 확인하지 못했습니다</string>
-    <string name="burner_indexer_unreachable">인덱서에 연결할 수 없음</string>
     <string name="burner_inside">내 네트워크 안</string>
     <string name="burner_inside_delivered">전달됨</string>
     <string name="burner_inside_unsure">이 중 누가 받았는지 Burner가 아직 알 수 없습니다.</string>

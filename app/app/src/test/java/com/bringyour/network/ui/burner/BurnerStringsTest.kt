@@ -114,9 +114,9 @@ class BurnerStringsTest {
     @Test
     fun theTranslationsKeepTheProductsName() {
         for ((name, catalog) in catalogs) {
+            // the indexer's old lines went once Inbox Status said whether one is set up (562bcb805)
             for (id in listOf(
-                "burner_indexer_none", "burner_indexer_receives", "burner_fill_passwords", "burner_inbox_name",
-                "burner_outcome_unknown", "burner_inside_unsure",
+                "burner_fill_passwords", "burner_inbox_name", "burner_outcome_unknown", "burner_inside_unsure",
             )) {
                 assertTrue("$name $id", catalog.strings.getValue(id).contains("Burner"))
             }

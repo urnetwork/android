@@ -413,17 +413,10 @@
     <string name="burner_inboxes">Caixas de entrada</string>
     <string name="burner_indexer">Indexador</string>
     <string name="burner_indexer_ask">Peça a um proprietário ou administrador desta rede que configure um.</string>
-    <string name="burner_indexer_busy">Indexador ocupado</string>
-    <string name="burner_indexer_last_mail">Último correio %1$s</string>
-    <string name="burner_indexer_no_receiver">Sem indexador, e nada recebe o correio desta rede</string>
-    <string name="burner_indexer_none">Sem indexador: o correio só chega enquanto o Burner está aberto</string>
     <string name="burner_indexer_not_set_up">Nenhum indexador de correio está configurado</string>
-    <string name="burner_indexer_online">Indexador online</string>
-    <string name="burner_indexer_receives">Recebe correio enquanto o Burner está fechado</string>
     <string name="burner_indexer_set_up">Configurar</string>
     <string name="burner_indexer_standing">Indexador configurado</string>
     <string name="burner_indexer_unknown">Não foi possível verificar se há um indexador</string>
-    <string name="burner_indexer_unreachable">Indexador inacessível</string>
     <string name="burner_inside">Dentro da sua rede</string>
     <string name="burner_inside_delivered">Entregue</string>
     <string name="burner_inside_unsure">O Burner ainda não sabe quem deles a recebeu.</string>

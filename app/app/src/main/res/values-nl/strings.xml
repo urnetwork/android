@@ -413,17 +413,10 @@
     <string name="burner_inboxes">Inboxen</string>
     <string name="burner_indexer">Indexer</string>
     <string name="burner_indexer_ask">Vraag een eigenaar of beheerder van dit netwerk er een in te stellen.</string>
-    <string name="burner_indexer_busy">Indexer bezet</string>
-    <string name="burner_indexer_last_mail">Laatste mail %1$s</string>
-    <string name="burner_indexer_no_receiver">Geen indexer, en niets ontvangt de mail van dit netwerk</string>
-    <string name="burner_indexer_none">Geen indexer: mail komt alleen aan terwijl Burner open is</string>
     <string name="burner_indexer_not_set_up">Er is geen mailindexer ingesteld</string>
-    <string name="burner_indexer_online">Indexer online</string>
-    <string name="burner_indexer_receives">Ontvangt mail terwijl Burner gesloten is</string>
     <string name="burner_indexer_set_up">Instellen</string>
     <string name="burner_indexer_standing">Indexer ingesteld</string>
     <string name="burner_indexer_unknown">Kon niet controleren of er een indexer is</string>
-    <string name="burner_indexer_unreachable">Indexer onbereikbaar</string>
     <string name="burner_inside">Binnen je netwerk</string>
     <string name="burner_inside_delivered">Afgeleverd</string>
     <string name="burner_inside_unsure">Burner kan nog niet zien wie van hen het heeft ontvangen.</string>

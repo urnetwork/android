@@ -413,17 +413,10 @@
     <string name="burner_inboxes">صناديق الوارد</string>
     <string name="burner_indexer">المُفهرِس</string>
     <string name="burner_indexer_ask">اطلب من مالك هذه الشبكة أو أحد مشرفيها إعداد واحد.</string>
-    <string name="burner_indexer_busy">المُفهرِس مشغول</string>
-    <string name="burner_indexer_last_mail">آخر بريد %1$s</string>
-    <string name="burner_indexer_no_receiver">لا يوجد مُفهرِس، ولا شيء يستقبل بريد هذه الشبكة</string>
-    <string name="burner_indexer_none">لا يوجد مُفهرِس: لا يصل البريد إلا عندما يكون Burner مفتوحًا</string>
     <string name="burner_indexer_not_set_up">لم يتم إعداد أي مُفهرِس للبريد</string>
-    <string name="burner_indexer_online">المُفهرِس متصل</string>
-    <string name="burner_indexer_receives">يستقبل البريد عندما يكون Burner مغلقًا</string>
     <string name="burner_indexer_set_up">إعداد</string>
     <string name="burner_indexer_standing">تم إعداد المُفهرِس</string>
     <string name="burner_indexer_unknown">تعذّر التحقق من وجود مُفهرِس</string>
-    <string name="burner_indexer_unreachable">تعذّر الوصول إلى المُفهرِس</string>
     <string name="burner_inside">داخل شبكتك</string>
     <string name="burner_inside_delivered">تم التسليم</string>
     <string name="burner_inside_unsure">لا يستطيع Burner بعد معرفة من وصلته منهم.</string>

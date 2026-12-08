@@ -416,17 +416,10 @@
     <string name="burner_inboxes">Inboxes</string>
     <string name="burner_indexer">Indexer</string>
     <string name="burner_indexer_ask">Ask an Owner or Admin of this network to set one up.</string>
-    <string name="burner_indexer_busy">Indexer busy</string>
-    <string name="burner_indexer_last_mail">Last mail %1$s</string>
-    <string name="burner_indexer_no_receiver">No indexer, and nothing receives this network’s mail</string>
-    <string name="burner_indexer_none">No indexer: mail arrives only while Burner is open</string>
     <string name="burner_indexer_not_set_up">No mail indexer is set up</string>
-    <string name="burner_indexer_online">Indexer online</string>
-    <string name="burner_indexer_receives">Receives mail while Burner is closed</string>
     <string name="burner_indexer_set_up">Set up</string>
     <string name="burner_indexer_standing">Indexer set up</string>
     <string name="burner_indexer_unknown">Couldn’t check for an indexer</string>
-    <string name="burner_indexer_unreachable">Indexer unreachable</string>
     <string name="burner_inside">Inside your network</string>
     <string name="burner_inside_delivered">Delivered</string>
     <string name="burner_inside_unsure">Burner can’t tell yet which of them got it.</string>

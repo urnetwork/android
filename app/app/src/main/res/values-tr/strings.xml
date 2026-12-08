@@ -413,17 +413,10 @@
     <string name="burner_inboxes">Gelen kutuları</string>
     <string name="burner_indexer">Dizinleyici</string>
     <string name="burner_indexer_ask">Bu ağın bir sahibinden veya yöneticisinden kurmasını isteyin.</string>
-    <string name="burner_indexer_busy">Dizinleyici meşgul</string>
-    <string name="burner_indexer_last_mail">Son e-posta %1$s</string>
-    <string name="burner_indexer_no_receiver">Dizinleyici yok ve bu ağın e-postasını alan bir şey yok</string>
-    <string name="burner_indexer_none">Dizinleyici yok: e-posta yalnızca Burner açıkken gelir</string>
     <string name="burner_indexer_not_set_up">Hiçbir posta dizinleyicisi kurulmamış</string>
-    <string name="burner_indexer_online">Dizinleyici çevrimiçi</string>
-    <string name="burner_indexer_receives">Burner kapalıyken e-posta alır</string>
     <string name="burner_indexer_set_up">Kur</string>
     <string name="burner_indexer_standing">Dizinleyici kuruldu</string>
     <string name="burner_indexer_unknown">Dizinleyici olup olmadığı denetlenemedi</string>
-    <string name="burner_indexer_unreachable">Dizinleyiciye ulaşılamıyor</string>
     <string name="burner_inside">Ağınızın içinde</string>
     <string name="burner_inside_delivered">Teslim edildi</string>
     <string name="burner_inside_unsure">Burner, hangisinin aldığını henüz bilemiyor.</string>
