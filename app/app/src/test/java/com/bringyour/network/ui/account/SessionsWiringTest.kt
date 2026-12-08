@@ -185,8 +185,9 @@ class SessionsWiringTest {
         // with sessions_sign_out_others_failed and sessions_sign_in_required,
         // and session1118's 13 (C.md §4: the groups, their row labels, Show
         // more, the hosted proxy bodies, the refusal at the cap, signed out
-        // and signed in, and the browser extension's label)
-        assertEquals(59, keys.size)
+        // and signed in, and the browser extension's label), and the
+        // Microsoft sign-in's kind
+        assertEquals(60, keys.size)
         assertTrue(english.containsKey("sessions_limit_reached"))
         // the site's own key is not in the app's catalogs
         assertFalse(english.containsKey("sessions_open"))
