@@ -7,6 +7,7 @@ import com.bringyour.network.ui.leaderboard.ProtocolMe
 import com.bringyour.network.ui.leaderboard.ProtocolNotMeasurableReason
 import com.bringyour.network.ui.leaderboard.ProtocolRow
 import com.bringyour.network.ui.leaderboard.ProtocolSnapshot
+import com.bringyour.network.ui.leaderboard.ProtocolTile
 import com.bringyour.network.ui.leaderboard.ProtocolTopMe
 import com.bringyour.network.utils.Ss58
 import com.bringyour.sdk.Sdk
@@ -708,6 +709,12 @@ class SampleProtocolSource(
                             score = 30.0 + day * 0.7,
                         )
                     },
+                ),
+                // what the sdk decides for it: prompted, binding closed, not close
+                tile = ProtocolTile(
+                    kind = Sdk.SnTopTileKindClaim,
+                    action = Sdk.SnTopTileActionClaimingSoon,
+                    closeToLine = false,
                 ),
             )
         )
