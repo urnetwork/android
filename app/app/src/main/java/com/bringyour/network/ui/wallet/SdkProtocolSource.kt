@@ -491,13 +491,13 @@ class SdkProtocolSource private constructor(
             device.snClaimNow(coldkeySs58) { result, err ->
                 val outcome = runCatching {
                     when {
-                        err != null -> SnClaimNowOutcome.Failed(err.message ?: "")
-                        result == null -> SnClaimNowOutcome.Failed("")
-                        result.error != null -> SnClaimNowOutcome.Failed("${result.error.code}: ${result.error.message}")
+                        err != null -> SnClaimNowOutcome.Failed(claimsReadFailureOf(null, err.message ?: ""))
+                        result == null -> SnClaimNowOutcome.Failed(claimsReadFailureOf(null, ""))
+                        result.error != null -> SnClaimNowOutcome.Failed(claimsReadFailureOf(result.error.code, result.error.message))
                         result.requested -> SnClaimNowOutcome.Requested
                         else -> SnClaimNowOutcome.Refused(result.reason, result.nextAtMillis)
                     }
-                }.getOrElse { SnClaimNowOutcome.Failed(it.message ?: "") }
+                }.getOrElse { SnClaimNowOutcome.Failed(claimsReadFailureOf(null, it.message ?: "")) }
                 if (continuation.isActive) {
                     continuation.resume(outcome)
                 }

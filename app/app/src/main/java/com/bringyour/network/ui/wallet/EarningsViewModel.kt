@@ -115,7 +115,8 @@ sealed class ClaimDialogState {
     ) : ClaimDialogState()
     data class Sending(val progress: List<ClaimProgress>) : ClaimDialogState()
     data class Finished(val progress: List<ClaimProgress>, val confirmedRao: Long) : ClaimDialogState()
-    data class Unavailable(val detail: String?) : ClaimDialogState()
+    // the claims read failed: why, in the sdk's kind (claimsReadFailure)
+    data class Unavailable(val failure: ClaimsReadFailure?) : ClaimDialogState()
     object NoWallet : ClaimDialogState()
 }
 
@@ -190,8 +191,10 @@ class EarningsViewModel @Inject constructor(
     private val _totalClaimableRao = MutableStateFlow(0L)
     val totalClaimableRao: StateFlow<Long> = _totalClaimableRao.asStateFlow()
 
-    private val _claimsError = MutableStateFlow<String?>(null)
-    val claimsError: StateFlow<String?> = _claimsError.asStateFlow()
+    // the newest claims read failed: why, in the sdk's kind; the claims shown
+    // stay those of the last read that answered
+    private val _claimsError = MutableStateFlow<ClaimsReadFailure?>(null)
+    val claimsError: StateFlow<ClaimsReadFailure?> = _claimsError.asStateFlow()
 
     // the reads of the v1 claims and of the gas balance by the order they
     // started (SnReadOrder): an answer shows unless a read that started after
@@ -476,7 +479,7 @@ class EarningsViewModel @Inject constructor(
             .onFailure {
                 Log.i(TAG, "claims: ${it.message}")
                 if (claimsReads.applies(read)) {
-                    _claimsError.value = claimsReadFailureMessage(it)
+                    _claimsError.value = claimsReadFailure(it)
                 }
             }
         return read
@@ -1139,14 +1142,9 @@ class EarningsViewModel @Inject constructor(
         const val SN_CODE_EXPIRED = "claims_for_epoch_expired"
         const val SN_CODE_ALREADY_CLAIMED = "already_claimed"
         const val SN_CODE_RPC_UNREACHABLE = "chain_rpc_unreachable"
-        const val SN_CODE_RPC_ERROR = "chain_rpc_error"
-        const val SN_CODE_CHAIN_NOT_CONFIGURED = "chain_not_configured"
-        const val SN_CODE_ARTIFACT_UNAVAILABLE = "artifact_unavailable"
         const val SN_CODE_LEDGER_UNAVAILABLE = "ledger_unavailable"
         // a v2 account no claim can take now; AmountTooLow: under the runtime's transfer floor
         const val SN_CODE_NOT_CLAIMABLE = "not_claimable"
-        const val SN_CODE_CONNECT_WALLET_FIRST = "connect_wallet_first"
-        const val SN_CODE_LOCAL_STATE_UNAVAILABLE = "local_state_unavailable"
         // POST /sn/wallet: the signature is not from the entered address (bittensor_error_signature_mismatch)
         const val SN_CODE_SIGNATURE_MISMATCH = "signature_mismatch"
         // the payout consent's refusals in the SDK's "code: message" form (sn_consent_owner_only,
@@ -1161,33 +1159,30 @@ class EarningsViewModel @Inject constructor(
 }
 
 /**
- * A failed claims read as the view model keeps it: the SDK's "<code>: <reason>",
- * the form a claim's own failure arrives in, so the screen can tell failures apart.
+ * A failed v1 claims read, or a claim relay's Claim now that failed, as the
+ * screen says it (owner, 2026-12-08: "Fix now, through the SDK"): the sdk's
+ * kind of its error, an Sdk.SnClaimsReadErrorKind* that names the line, and
+ * the error's own words, which the other kind shows. A failed read keeps the
+ * claims last read.
  */
-fun claimsReadFailureMessage(error: Throwable): String? {
-    val code = (error as? SnProtocolException)?.code
-    return if (code != null) "$code: ${error.message}" else error.message
-}
+data class ClaimsReadFailure(val kind: String, val detail: String)
+
+/** The failure of an sdk error's code (null for none) and words, the sdk's kind of it. */
+fun claimsReadFailureOf(code: String?, detail: String): ClaimsReadFailure =
+    ClaimsReadFailure(Sdk.snClaimsReadErrorKind(code.orEmpty(), detail), detail)
+
+/** A failed claims read: its SnError's code and words, or an exception's words. */
+fun claimsReadFailure(error: Throwable): ClaimsReadFailure =
+    claimsReadFailureOf((error as? SnProtocolException)?.code, error.message.orEmpty())
 
 /**
- * The string a failed claims read says, for the codes that have one; null for the
- * others, which show the SDK's detail. The chain and its artifacts being out of
- * reach all ask for a retry, the same grouping as iOS's SnLedgerClaimFailure.
+ * The string a failure's kind says; null for the other kind, which shows the
+ * error's own words.
  */
-fun claimsReadFailureRes(message: String?): Int? {
-    if (message.isNullOrBlank()) {
-        return R.string.chain_rpc_unreachable
-    }
-    return when (EarningsViewModel.claimFailureCode(message)) {
-        EarningsViewModel.SN_CODE_RPC_UNREACHABLE,
-        EarningsViewModel.SN_CODE_RPC_ERROR,
-        EarningsViewModel.SN_CODE_CHAIN_NOT_CONFIGURED,
-        EarningsViewModel.SN_CODE_ARTIFACT_UNAVAILABLE,
-        EarningsViewModel.SN_CODE_LEDGER_UNAVAILABLE -> R.string.chain_rpc_unreachable
-        EarningsViewModel.SN_CODE_CONNECT_WALLET_FIRST,
-        EarningsViewModel.SN_CODE_LOCAL_STATE_UNAVAILABLE -> R.string.connect_wallet_first
-        else -> null
-    }
+fun claimsReadFailureRes(kind: String): Int? = when (kind) {
+    Sdk.SnClaimsReadErrorKindUnreachable -> R.string.chain_rpc_unreachable
+    Sdk.SnClaimsReadErrorKindConnectWallet -> R.string.connect_wallet_first
+    else -> null
 }
 
 /** The wallet section after a read: the wallet to show and whether it failed. */
