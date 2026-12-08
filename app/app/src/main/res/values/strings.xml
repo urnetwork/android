@@ -1630,10 +1630,12 @@
     <string name="stay">Stay</string>
     <string name="stay_in_touch">Stay in touch</string>
     <string name="stay_on_this_exit">Stay on this exit</string>
+    <string name="stay_on_this_exit_extender_note">Keeps this provider\'s IP address and extender until either goes offline.</string>
     <string name="stay_on_this_exit_note">Keeps this provider\'s IP address until it goes offline.</string>
     <string name="stay_private">Stay\ncompletely\nprivate and\nanonymous</string>
     <string name="stay_private_description">Stay completely private and anonymous with URnetwork</string>
     <string name="staying_on_this_exit">Staying on this exit. If it goes offline, choose another location.</string>
+    <string name="staying_on_this_exit_through_extender">Staying on this exit through extender %1$s. If either goes offline, choose another location.</string>
     <string name="step_in">Step into the internet as it should be.</string>
     <string name="step_into_the_internet">Step into the internet\nas it should be.</string>
     <string name="step_one">Step 1</string>
@@ -1806,6 +1808,7 @@
     <string name="vless_user_id">User ID (UUID)</string>
     <string name="vpn_notification_protected">Protected · %1$s</string>
     <string name="wait_for_refresh">Wait for refresh</string>
+    <string name="waiting_for_this_exit_through_extender">Waiting for this exit through extender %1$s.</string>
     <string name="wallet">Wallet</string>
     <string name="wallet_blocked">This wallet can\'t be used with URnetwork.</string>
     <string name="wallet_connected_to_protocol">Connected to the UR protocol. Claims land here. Alpha accrues from the next epoch after connecting.</string>
