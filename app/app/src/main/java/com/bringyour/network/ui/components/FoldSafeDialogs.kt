@@ -14,11 +14,13 @@ import androidx.compose.material3.AlertDialogDefaults
 import androidx.compose.material3.BasicAlertDialog
 import androidx.compose.material3.BottomSheetDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.ModalBottomSheetDefaults
 import androidx.compose.material3.ModalBottomSheetProperties
 import androidx.compose.material3.SheetState
 import androidx.compose.material3.SheetValue
+import androidx.compose.material3.Surface
 import androidx.compose.material3.contentColorFor
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
@@ -33,7 +35,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.composed
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.input.pointer.PointerEventPass
 import androidx.compose.ui.input.pointer.changedToDownIgnoreConsumed
 import androidx.compose.ui.input.pointer.pointerInput
@@ -268,9 +269,12 @@ fun FoldSafeDialog(
 }
 
 /**
- * Material's [AlertDialog], kept off a fold that divides the window: without
- * one it is that dialog, unchanged; with one it opens in the region beside
- * the fold ([FoldSafeDialog]).
+ * Material's [AlertDialog] on the app's dialog card ([DialogShape],
+ * [DialogColor], [dialogEdge]), kept off a fold that divides the window:
+ * without one it is that dialog, its window, width, layout and behaviour
+ * unchanged; with one it opens in the region beside the fold
+ * ([FoldSafeDialog]). The edge is drawn on Material's dialog box, which is
+ * its card's size.
  */
 @Composable
 fun FoldSafeAlertDialog(
@@ -281,30 +285,27 @@ fun FoldSafeAlertDialog(
     icon: @Composable (() -> Unit)? = null,
     title: @Composable (() -> Unit)? = null,
     text: @Composable (() -> Unit)? = null,
-    shape: Shape = AlertDialogDefaults.shape,
-    containerColor: Color = AlertDialogDefaults.containerColor,
     iconContentColor: Color = AlertDialogDefaults.iconContentColor,
     titleContentColor: Color = AlertDialogDefaults.titleContentColor,
     textContentColor: Color = AlertDialogDefaults.textContentColor,
-    tonalElevation: Dp = AlertDialogDefaults.TonalElevation,
     properties: DialogProperties = DialogProperties(),
 ) {
     val placement = rememberFoldPlacement()
+    val shape = DialogShape
     if (!placement.besideFold) {
         AlertDialog(
             onDismissRequest = onDismissRequest,
             confirmButton = confirmButton,
-            modifier = modifier,
+            modifier = modifier.dialogEdge(shape),
             dismissButton = dismissButton,
             icon = icon,
             title = title,
             text = text,
             shape = shape,
-            containerColor = containerColor,
+            containerColor = DialogColor,
             iconContentColor = iconContentColor,
             titleContentColor = titleContentColor,
             textContentColor = textContentColor,
-            tonalElevation = tonalElevation,
             properties = properties,
         )
     } else {
@@ -317,26 +318,28 @@ fun FoldSafeAlertDialog(
                     fillRegion = false,
                     onTapOutside = onDismissRequest.takeIf { properties.dismissOnClickOutside },
                 )
-                .then(modifier),
+                .then(modifier)
+                .dialogEdge(shape),
             dismissButton = dismissButton,
             icon = icon,
             title = title,
             text = text,
             shape = shape,
-            containerColor = containerColor,
+            containerColor = DialogColor,
             iconContentColor = iconContentColor,
             titleContentColor = titleContentColor,
             textContentColor = textContentColor,
-            tonalElevation = tonalElevation,
             properties = properties.spanningWindow(),
         )
     }
 }
 
 /**
- * Material's [BasicAlertDialog], kept off a fold that divides the window:
- * without one it is that dialog, unchanged; with one it opens in the region
- * beside the fold ([FoldSafeDialog]).
+ * Material's [BasicAlertDialog], its content on the app's dialog card
+ * ([DialogCard]), kept off a fold that divides the window: without one it
+ * is that dialog, its window, width and behaviour unchanged; with one it
+ * opens in the region beside the fold ([FoldSafeDialog]). The content draws
+ * no card of its own.
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -348,7 +351,9 @@ fun FoldSafeBasicAlertDialog(
 ) {
     val placement = rememberFoldPlacement()
     if (!placement.besideFold) {
-        BasicAlertDialog(onDismissRequest = onDismissRequest, modifier = modifier, properties = properties, content = content)
+        BasicAlertDialog(onDismissRequest = onDismissRequest, modifier = modifier, properties = properties) {
+            DialogCard(content)
+        }
     } else {
         BasicAlertDialog(
             onDismissRequest = onDismissRequest,
@@ -360,9 +365,27 @@ fun FoldSafeBasicAlertDialog(
                 )
                 .then(modifier),
             properties = properties.spanningWindow(),
-            content = content,
-        )
+        ) {
+            DialogCard(content)
+        }
     }
+}
+
+/**
+ * The app's dialog card under a [FoldSafeBasicAlertDialog]'s content, as
+ * [FoldSafeAlertDialog] gives Material's own. Its content takes the theme's
+ * on-surface colour, as on the Material surface these dialogs drew before.
+ */
+@Composable
+private fun DialogCard(content: @Composable () -> Unit) {
+    val shape = DialogShape
+    Surface(
+        modifier = Modifier.dialogEdge(shape),
+        shape = shape,
+        color = DialogColor,
+        contentColor = MaterialTheme.colorScheme.onSurface,
+        content = content,
+    )
 }
 
 /**

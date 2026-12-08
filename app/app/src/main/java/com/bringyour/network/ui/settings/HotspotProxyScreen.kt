@@ -28,14 +28,12 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowLeft
-import androidx.compose.material3.AlertDialogDefaults
 import androidx.compose.material3.CenterAlignedTopAppBar
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBarDefaults
@@ -771,46 +769,41 @@ private fun HotspotProxyDisconnectConfirmDialog(
 ) {
     val cancelFocus = remember { FocusRequester() }
     FoldSafeBasicAlertDialog(onDismissRequest = cancel) {
-        Surface(
-            shape = MaterialTheme.shapes.large,
-            tonalElevation = AlertDialogDefaults.TonalElevation
-        ) {
-            Column(modifier = Modifier.padding(16.dp)) {
-                Text(
-                    stringResource(id = R.string.hotspot_proxy_disconnect_confirm, name),
-                    style = MaterialTheme.typography.bodyLarge
-                )
-                Spacer(modifier = Modifier.height(16.dp))
-                Row(
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                    modifier = Modifier.fillMaxWidth()
-                ) {
-                    URButton(
-                        onClick = cancel,
-                        style = ButtonStyle.OUTLINE,
-                        modifier = Modifier
-                            .weight(1f)
-                            .focusRequester(cancelFocus)
-                    ) { buttonTextStyle ->
-                        Text(
-                            stringResource(id = R.string.cancel),
-                            style = buttonTextStyle
-                        )
-                    }
-                    URButton(
-                        onClick = confirm,
-                        style = ButtonStyle.WARNING,
-                        modifier = Modifier.weight(1f)
-                    ) { buttonTextStyle ->
-                        Text(
-                            stringResource(id = R.string.hotspot_proxy_disconnect),
-                            style = buttonTextStyle
-                        )
-                    }
+        Column(modifier = Modifier.padding(16.dp)) {
+            Text(
+                stringResource(id = R.string.hotspot_proxy_disconnect_confirm, name),
+                style = MaterialTheme.typography.bodyLarge
+            )
+            Spacer(modifier = Modifier.height(16.dp))
+            Row(
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                URButton(
+                    onClick = cancel,
+                    style = ButtonStyle.OUTLINE,
+                    modifier = Modifier
+                        .weight(1f)
+                        .focusRequester(cancelFocus)
+                ) { buttonTextStyle ->
+                    Text(
+                        stringResource(id = R.string.cancel),
+                        style = buttonTextStyle
+                    )
                 }
-                LaunchedEffect(Unit) {
-                    cancelFocus.requestFocus()
+                URButton(
+                    onClick = confirm,
+                    style = ButtonStyle.WARNING,
+                    modifier = Modifier.weight(1f)
+                ) { buttonTextStyle ->
+                    Text(
+                        stringResource(id = R.string.hotspot_proxy_disconnect),
+                        style = buttonTextStyle
+                    )
                 }
+            }
+            LaunchedEffect(Unit) {
+                cancelFocus.requestFocus()
             }
         }
     }

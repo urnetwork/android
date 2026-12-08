@@ -611,6 +611,7 @@
     <string name="device_not_discoverable">Aktiviere den Bereitstellungsmodus, um dieses Gerät auffindbar zu machen</string>
     <string name="device_spec_label">Spezifikation</string>
     <string name="devices">Geräte</string>
+    <string name="dialog_pane_title">Dialogfeld</string>
     <string name="disable_ignore_battery_settings_hint">Zum Ausschalten tippe auf den Schalter, um die Akku-Optimierungsliste von Android zu öffnen, stelle den Filter auf „Alle Apps“ und wähle dann URnetwork und „Optimieren“.</string>
     <string name="disconnect">Trennen</string>
     <string name="disconnected">Getrennt</string>

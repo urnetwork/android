@@ -611,6 +611,7 @@
     <string name="device_not_discoverable">Bu cihazı keşfedilebilir yapmak için Sağlama modunu etkinleştirin</string>
     <string name="device_spec_label">Özellikler</string>
     <string name="devices">Cihazlar</string>
+    <string name="dialog_pane_title">Dialog</string>
     <string name="disable_ignore_battery_settings_hint">Bunu kapatmak için anahtara dokunarak Android\'in pil optimizasyonu listesini açın, filtreyi “Tüm uygulamalar” olarak değiştirin, ardından URnetwork\'ü seçip “Optimize et” seçeneğini işaretleyin.</string>
     <string name="disconnect">Bağlantıyı kes</string>
     <string name="disconnected">Bağlantı kesildi</string>

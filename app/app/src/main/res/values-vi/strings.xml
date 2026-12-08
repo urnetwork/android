@@ -611,6 +611,7 @@
     <string name="device_not_discoverable">Bật chế độ cung cấp để thiết bị này có thể được phát hiện</string>
     <string name="device_spec_label">Thông số</string>
     <string name="devices">Thiết bị</string>
+    <string name="dialog_pane_title">Hộp thoại</string>
     <string name="disable_ignore_battery_settings_hint">Để tắt, hãy nhấn vào nút gạt để mở danh sách tối ưu hóa pin của Android, chuyển bộ lọc sang \"Tất cả ứng dụng\", sau đó chọn URnetwork và \"Tối ưu hóa\".</string>
     <string name="disconnect">Ngắt kết nối</string>
     <string name="disconnected">Đã ngắt kết nối</string>

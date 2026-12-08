@@ -611,6 +611,7 @@
     <string name="device_not_discoverable">Włącz tryb udostępniania, aby to urządzenie było wykrywalne</string>
     <string name="device_spec_label">Specyfikacja</string>
     <string name="devices">Urządzenia</string>
+    <string name="dialog_pane_title">Okno</string>
     <string name="disable_ignore_battery_settings_hint">Aby to wyłączyć, dotknij przełącznika, aby otworzyć listę optymalizacji baterii w Androidzie, zmień filtr na „Wszystkie aplikacje”, a następnie wybierz URnetwork i „Optymalizuj”.</string>
     <string name="disconnect">Rozłącz</string>
     <string name="disconnected">Rozłączono</string>

@@ -24,8 +24,6 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.layout.wrapContentHeight
-import androidx.compose.foundation.layout.wrapContentWidth
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
@@ -37,7 +35,6 @@ import androidx.compose.material.icons.automirrored.outlined.Outbound
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material.icons.filled.Share
-import androidx.compose.material3.AlertDialogDefaults
 import androidx.compose.material3.CenterAlignedTopAppBar
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -47,7 +44,6 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarDuration
 import androidx.compose.material3.SnackbarHostState
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBarDefaults
@@ -2102,174 +2098,165 @@ private fun SettingsScreen(
                 },
             ) {
 
-                Surface(
-                    modifier = Modifier
-                        .wrapContentWidth()
-                        .wrapContentHeight(),
-                    shape = MaterialTheme.shapes.large,
-                    tonalElevation = AlertDialogDefaults.TonalElevation
-                ) {
+                Column(modifier = Modifier.padding(16.dp)) {
 
-                    Column(modifier = Modifier.padding(16.dp)) {
 
+                    Row {
+                        Text(
+                            stringResource(id = R.string.delete_account),
+                            style = MaterialTheme.typography.headlineMedium
+                        )
+                    }
+
+                    Spacer(modifier = Modifier.height(8.dp))
+
+                    Row {
+                        Text(
+                            stringResource(id = R.string.sorry_to_see_you_go),
+                            style = MaterialTheme.typography.bodyLarge
+                        )
+                    }
+
+                    Spacer(modifier = Modifier.height(4.dp))
+
+                    Row {
+                        Text(
+                            stringResource(id = R.string.are_you_sure_delete_account),
+                            style = MaterialTheme.typography.bodyLarge
+                        )
+                    }
+
+                    if (keyNeedsBackup) {
+                        Spacer(modifier = Modifier.height(8.dp))
 
                         Row {
                             Text(
-                                stringResource(id = R.string.delete_account),
-                                style = MaterialTheme.typography.headlineMedium
+                                stringResource(id = R.string.bittensor_key_delete_account_message_2),
+                                style = MaterialTheme.typography.bodyLarge
+                            )
+                        }
+                    }
+
+                    if (requiresTypedName) {
+                        Spacer(modifier = Modifier.height(12.dp))
+
+                        Row {
+                            Text(
+                                stringResource(
+                                    id = R.string.delete_account_type_network_name,
+                                    networkName ?: ""
+                                ),
+                                style = MaterialTheme.typography.bodyLarge
                             )
                         }
 
                         Spacer(modifier = Modifier.height(8.dp))
 
-                        Row {
-                            Text(
-                                stringResource(id = R.string.sorry_to_see_you_go),
-                                style = MaterialTheme.typography.bodyLarge
-                            )
-                        }
-
-                        Spacer(modifier = Modifier.height(4.dp))
-
-                        Row {
-                            Text(
-                                stringResource(id = R.string.are_you_sure_delete_account),
-                                style = MaterialTheme.typography.bodyLarge
-                            )
-                        }
-
-                        if (keyNeedsBackup) {
-                            Spacer(modifier = Modifier.height(8.dp))
-
-                            Row {
-                                Text(
-                                    stringResource(id = R.string.bittensor_key_delete_account_message_2),
-                                    style = MaterialTheme.typography.bodyLarge
-                                )
-                            }
-                        }
-
-                        if (requiresTypedName) {
-                            Spacer(modifier = Modifier.height(12.dp))
-
-                            Row {
-                                Text(
-                                    stringResource(
-                                        id = R.string.delete_account_type_network_name,
-                                        networkName ?: ""
-                                    ),
-                                    style = MaterialTheme.typography.bodyLarge
-                                )
-                            }
-
-                            Spacer(modifier = Modifier.height(8.dp))
-
-                            URTextInput(
-                                value = deleteConfirmText,
-                                onValueChange = { deleteConfirmText = it },
-                                label = null,
-                                placeholder = networkName ?: "",
-                                // network names are lowercase identifiers;
-                                // an auto-capitalised or auto-corrected
-                                // entry would never match
-                                keyboardOptions = KeyboardOptions(
-                                    capitalization = KeyboardCapitalization.None,
-                                    autoCorrectEnabled = false,
-                                    imeAction = ImeAction.Done
-                                ),
-                                enabled = !isDeletingAccount,
-                                modifier = Modifier.fillMaxWidth()
-                            )
-                        }
-
-                        Spacer(modifier = Modifier.height(16.dp))
-
-                        if (keyNeedsBackup) {
-                            URButton(
-                                onClick = {
-                                    setShowDeleteAccountDialog(false)
-                                    BittensorKeyScreenRequests.request()
-                                },
-                                enabled = !isDeletingAccount,
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .testTag("acceptance.account.delete.backUpFirst")
-                            ) { buttonTextStyle ->
-                                Text(
-                                    stringResource(id = R.string.bittensor_key_back_up_first),
-                                    style = buttonTextStyle
-                                )
-                            }
-
-                            Spacer(modifier = Modifier.height(8.dp))
-                        }
-
-                        Row(
-                            horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        URTextInput(
+                            value = deleteConfirmText,
+                            onValueChange = { deleteConfirmText = it },
+                            label = null,
+                            placeholder = networkName ?: "",
+                            // network names are lowercase identifiers;
+                            // an auto-capitalised or auto-corrected
+                            // entry would never match
+                            keyboardOptions = KeyboardOptions(
+                                capitalization = KeyboardCapitalization.None,
+                                autoCorrectEnabled = false,
+                                imeAction = ImeAction.Done
+                            ),
+                            enabled = !isDeletingAccount,
                             modifier = Modifier.fillMaxWidth()
-                        ) {
-                            URButton(
-                                onClick = {
-                                    setShowDeleteAccountDialog(false)
-                                },
-                                style = ButtonStyle.OUTLINE,
-                                modifier = Modifier.weight(1f)
-                            ) { buttonTextStyle ->
-                                Text(
-                                    stringResource(id = R.string.cancel),
-                                    style = buttonTextStyle
-                                )
-                            }
+                        )
+                    }
 
-                            URButton(
-                                onClick = {
+                    Spacer(modifier = Modifier.height(16.dp))
 
-                                    deleteAccount(
-                                        { signedOutDevice ->
-                                            setShowDeleteAccountDialog(false)
-
-                                            // the network is gone, and so is its payout key
-                                            // on this device, with its reminder
-                                            BittensorKeySignOut.forgetNetwork(context, deletedNetworkId)
-
-                                            // only the deleted account signs out: by the
-                                            // server's answer it may be signed out already,
-                                            // and the next account signed in
-                                            if (application?.logout(signedOutDevice) == true) {
-                                                val intent = Intent(context, LoginActivity::class.java)
-                                                context.startActivity(intent)
-
-                                                (context as? Activity)?.finish()
-                                            }
-
-                                        },
-                                        { failed ->
-                                            // the account still exists: stay signed in, say why
-                                            setShowDeleteAccountDialog(false)
-                                            val message = DeleteAccountOutcome.failureMessage(deleteAccountFailedText, failed)
-                                            deleteAccountScope.launch {
-                                                snackbarHostState.showSnackbar(
-                                                    message = message,
-                                                    withDismissAction = true,
-                                                    duration = SnackbarDuration.Indefinite
-                                                )
-                                            }
-                                        }
-                                    )
-                                },
-                                style = ButtonStyle.WARNING,
-                                enabled = deleteConfirmed && !isDeletingAccount,
-                                isProcessing = isDeletingAccount,
-                                modifier = Modifier.weight(1f)
-                            ) { buttonTextStyle ->
-                                Text(
-                                    stringResource(id = R.string.delete_account),
-                                    style = buttonTextStyle
-                                )
-                            }
+                    if (keyNeedsBackup) {
+                        URButton(
+                            onClick = {
+                                setShowDeleteAccountDialog(false)
+                                BittensorKeyScreenRequests.request()
+                            },
+                            enabled = !isDeletingAccount,
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .testTag("acceptance.account.delete.backUpFirst")
+                        ) { buttonTextStyle ->
+                            Text(
+                                stringResource(id = R.string.bittensor_key_back_up_first),
+                                style = buttonTextStyle
+                            )
                         }
 
+                        Spacer(modifier = Modifier.height(8.dp))
                     }
+
+                    Row(
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        modifier = Modifier.fillMaxWidth()
+                    ) {
+                        URButton(
+                            onClick = {
+                                setShowDeleteAccountDialog(false)
+                            },
+                            style = ButtonStyle.OUTLINE,
+                            modifier = Modifier.weight(1f)
+                        ) { buttonTextStyle ->
+                            Text(
+                                stringResource(id = R.string.cancel),
+                                style = buttonTextStyle
+                            )
+                        }
+
+                        URButton(
+                            onClick = {
+
+                                deleteAccount(
+                                    { signedOutDevice ->
+                                        setShowDeleteAccountDialog(false)
+
+                                        // the network is gone, and so is its payout key
+                                        // on this device, with its reminder
+                                        BittensorKeySignOut.forgetNetwork(context, deletedNetworkId)
+
+                                        // only the deleted account signs out: by the
+                                        // server's answer it may be signed out already,
+                                        // and the next account signed in
+                                        if (application?.logout(signedOutDevice) == true) {
+                                            val intent = Intent(context, LoginActivity::class.java)
+                                            context.startActivity(intent)
+
+                                            (context as? Activity)?.finish()
+                                        }
+
+                                    },
+                                    { failed ->
+                                        // the account still exists: stay signed in, say why
+                                        setShowDeleteAccountDialog(false)
+                                        val message = DeleteAccountOutcome.failureMessage(deleteAccountFailedText, failed)
+                                        deleteAccountScope.launch {
+                                            snackbarHostState.showSnackbar(
+                                                message = message,
+                                                withDismissAction = true,
+                                                duration = SnackbarDuration.Indefinite
+                                            )
+                                        }
+                                    }
+                                )
+                            },
+                            style = ButtonStyle.WARNING,
+                            enabled = deleteConfirmed && !isDeletingAccount,
+                            isProcessing = isDeletingAccount,
+                            modifier = Modifier.weight(1f)
+                        ) { buttonTextStyle ->
+                            Text(
+                                stringResource(id = R.string.delete_account),
+                                style = buttonTextStyle
+                            )
+                        }
+                    }
+
                 }
 
             }

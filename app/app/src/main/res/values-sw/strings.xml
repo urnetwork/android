@@ -611,6 +611,7 @@
     <string name="device_not_discoverable">Washa hali ya utoaji ili kifaa hiki kiweze kupatikana</string>
     <string name="device_spec_label">Muundo</string>
     <string name="devices">Vifaa</string>
+    <string name="dialog_pane_title">Kidirisha</string>
     <string name="disable_ignore_battery_settings_hint">Ili kuzima hili, gusa swichi ili kufungua orodha ya uboreshaji wa betri ya Android, badilisha kichujio kiwe \"Programu zote\", kisha uchague URnetwork na \"Boresha\".</string>
     <string name="disconnect">Tenganisha</string>
     <string name="disconnected">Haijaunganishwa</string>

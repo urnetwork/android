@@ -611,6 +611,7 @@
     <string name="device_not_discoverable">برای قابل‌مشاهده کردن این دستگاه، حالت ارائه را فعال کنید</string>
     <string name="device_spec_label">مشخصات</string>
     <string name="devices">دستگاه‌ها</string>
+    <string name="dialog_pane_title">کادر گفتگو</string>
     <string name="disable_ignore_battery_settings_hint">برای خاموش کردن این گزینه، روی کلید ضربه بزنید تا فهرست بهینه‌سازی باتری Android باز شود، فیلتر را روی «همه برنامه‌ها» بگذارید، سپس URnetwork و «بهینه‌سازی» را انتخاب کنید.</string>
     <string name="disconnect">قطع اتصال</string>
     <string name="disconnected">اتصال قطع شد</string>

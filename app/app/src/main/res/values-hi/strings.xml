@@ -611,6 +611,7 @@
     <string name="device_not_discoverable">इस डिवाइस को खोजने योग्य बनाने के लिए प्रदान मोड चालू करें</string>
     <string name="device_spec_label">स्पेक</string>
     <string name="devices">डिवाइस</string>
+    <string name="dialog_pane_title">डायलॉग</string>
     <string name="disable_ignore_battery_settings_hint">इसे बंद करने के लिए, Android की बैटरी ऑप्टिमाइज़ेशन सूची खोलने के लिए स्विच पर टैप करें, फ़िल्टर को \"सभी ऐप्लिकेशन\" पर बदलें, फिर URnetwork और \"ऑप्टिमाइज़ करें\" चुनें।</string>
     <string name="disconnect">डिस्कनेक्ट करें</string>
     <string name="disconnected">डिस्कनेक्टेड</string>

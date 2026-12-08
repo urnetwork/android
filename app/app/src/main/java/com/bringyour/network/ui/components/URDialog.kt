@@ -17,9 +17,15 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Shape
+import androidx.compose.ui.graphics.compositeOver
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.paneTitle
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import com.bringyour.network.R
 import com.bringyour.network.ui.theme.FloatingShadowDrawn
 import com.bringyour.network.ui.theme.URNetworkTheme
 import com.bringyour.network.ui.theme.ShadowKey
@@ -28,6 +34,50 @@ import com.bringyour.network.ui.theme.ShadowAmbient
 import com.bringyour.network.ui.theme.DialogBackground
 import com.bringyour.network.ui.theme.DialogOverlay
 import com.bringyour.network.ui.theme.floatingEdge
+
+/*
+ * The app's dialog card, which every dialog in the app draws on: URDialog's
+ * own, and the Material dialogs' (FoldSafeAlertDialog and
+ * FoldSafeBasicAlertDialog, FoldSafeDialogs.kt), which keep Material's
+ * window, width, layout and behaviour. The card is the dialog colour (the
+ * sheet's #151515 in dark, Dim100 in light), the card's corners, and the
+ * floating edge.
+ */
+
+/** A dialog card's corners. */
+val DialogShape: Shape
+    @Composable get() = CardDefaults.shape
+
+/** A dialog card's colour: the dialog overlay over the dialog background. */
+val DialogColor: Color
+    get() = DialogOverlay.compositeOver(DialogBackground)
+
+/**
+ * The floating edge around a dialog card of [shape]: in light the floating
+ * shadow and the hairline ([floatingEdge]); in dark three platform shadows,
+ * and the hairline.
+ */
+fun Modifier.dialogEdge(shape: Shape): Modifier = if (FloatingShadowDrawn) {
+    this.floatingEdge(shape)
+} else {
+    this
+        .shadow(
+            elevation = 15.dp,
+            spotColor = ShadowKey,
+            ambientColor = ShadowKey
+        )
+        .shadow(
+            elevation = 46.dp,
+            spotColor = ShadowAmbient,
+            ambientColor = ShadowAmbient
+        )
+        .shadow(
+            elevation = 38.dp,
+            spotColor = ShadowPenumbra,
+            ambientColor = ShadowPenumbra
+        )
+        .floatingEdge(shape)
+}
 
 @Composable
 fun URDialog(
@@ -39,42 +89,19 @@ fun URDialog(
     if (visible) {
         // centered, or with a fold dividing the window, on one side of it
         FoldSafeDialog(onDismissRequest = { onDismiss() }) {
-            val shape = CardDefaults.shape
+            val shape = DialogShape
+            // TalkBack names the dialog as it names Material's
+            val paneDescription = stringResource(id = R.string.dialog_pane_title)
             Card(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .then(
-                        // the floating edge: the light theme's shadow and
-                        // hairline; the dark theme's three shadows, and its
-                        // hairline
-                        if (FloatingShadowDrawn) {
-                            Modifier.floatingEdge(shape)
-                        } else {
-                            Modifier
-                                .shadow(
-                                    elevation = 15.dp,
-                                    spotColor = ShadowKey,
-                                    ambientColor = ShadowKey
-                                )
-                                .shadow(
-                                    elevation = 46.dp,
-                                    spotColor = ShadowAmbient,
-                                    ambientColor = ShadowAmbient
-                                )
-                                .shadow(
-                                    elevation = 38.dp,
-                                    spotColor = ShadowPenumbra,
-                                    ambientColor = ShadowPenumbra
-                                )
-                                .floatingEdge(shape)
-                        }
-                    ),
+                    .dialogEdge(shape)
+                    .semantics { paneTitle = paneDescription },
                 shape = shape,
             ) {
                 Box(
                     modifier = Modifier
-                        .background(color = DialogBackground)
-                        .background(color = DialogOverlay)
+                        .background(color = DialogColor)
                         .fillMaxWidth()
                         .padding(16.dp)
                 ) {
