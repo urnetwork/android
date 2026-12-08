@@ -1,15 +1,15 @@
 package com.bringyour.network.ui.blocked_regions
 
-import android.util.Log
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.bringyour.network.DeviceManager
-import com.bringyour.network.TAG
 import com.bringyour.sdk.BlockedLocation
+import com.bringyour.sdk.BlockedLocationsSnapshot
+import com.bringyour.sdk.BlockedLocationsViewController
+import com.bringyour.sdk.ConnectLocation
 import com.bringyour.sdk.Id
-import com.bringyour.sdk.NetworkBlockLocationArgs
-import com.bringyour.sdk.NetworkUnblockLocationArgs
 import com.bringyour.sdk.Sdk
+import com.bringyour.sdk.Sub
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -17,82 +17,56 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
+/**
+ * A blocked-locations request that failed, shown once as a snackbar on the
+ * blocked locations screen: the sdk's error (BlockedLocationsSnapshot.error).
+ */
+sealed class BlockedRegionsNotice {
+    object LoadFailed : BlockedRegionsNotice()
+    data class BlockFailed(val locationName: String) : BlockedRegionsNotice()
+    data class UnblockFailed(val locationName: String) : BlockedRegionsNotice()
+}
+
+/**
+ * The blocked locations screen, drawn from the sdk's
+ * BlockedLocationsViewController: the network's blocked locations, the
+ * countries a block can add (every provider country not blocked yet, matched
+ * by the sheet's search, whatever the location list's search or post-quantum
+ * filter), and the blocks and unblocks with their errors. The view model only
+ * publishes the controller's snapshot.
+ */
 @HiltViewModel
 class BlockedRegionsViewModel @Inject constructor(
     private val deviceManager: DeviceManager,
 ): ViewModel() {
 
-    // the sdk calls behind the model
-    private val source: BlockedRegionsSource<BlockedLocation> = object : BlockedRegionsSource<BlockedLocation> {
-        override fun fetch(done: (Result<List<BlockedLocation>>) -> Unit): Boolean {
-            val api = deviceManager.device?.api ?: return false
-            api.getNetworkBlockedLocations { result, error ->
-                if (error != null) {
-                    Log.i(TAG, "error fetching blocked locations: ${error.message}")
-                    done(Result.failure(error))
-                    return@getNetworkBlockedLocations
-                }
-                val blockedLocations = result?.blockedLocations
-                if (blockedLocations == null) {
-                    // no list in the reply: keep what is shown
-                    done(Result.success(model.regions.value))
-                    return@getNetworkBlockedLocations
-                }
-                val locations = mutableListOf<BlockedLocation>()
-                for (i in 0 until blockedLocations.len()) {
-                    locations.add(blockedLocations.get(i))
-                }
-                done(Result.success(locations))
-            }
-            return true
-        }
+    private var controller: BlockedLocationsViewController? = null
+    private var controllerSub: Sub? = null
 
-        override fun block(location: BlockedLocation, done: (failed: Boolean) -> Unit): Boolean {
-            val api = deviceManager.device?.api ?: return false
-            val args = NetworkBlockLocationArgs()
-            args.locationId = location.locationId
-            api.networkBlockLocation(args) { result, error ->
-                val failed = error != null || result?.error != null
-                if (failed) {
-                    Log.i(TAG, "error blocking region: ${error?.message ?: result?.error?.message}")
-                }
-                done(failed)
-            }
-            return true
-        }
+    private val _blockedRegions = MutableStateFlow<List<BlockedLocation>>(emptyList())
+    val blockedRegions: StateFlow<List<BlockedLocation>> = _blockedRegions.asStateFlow()
 
-        override fun unblock(location: BlockedLocation, done: (failed: Boolean) -> Unit): Boolean {
-            val api = deviceManager.device?.api ?: return false
-            val args = NetworkUnblockLocationArgs()
-            args.locationId = location.locationId
-            api.networkUnblockLocation(args) { result, error ->
-                val failed = error != null || result?.error != null
-                if (failed) {
-                    Log.i(TAG, "error unblocking location: ${error?.message ?: result?.error?.message}")
-                }
-                done(failed)
-            }
-            return true
-        }
-    }
+    private val _isFetchingLocations = MutableStateFlow(false)
+    val isFetchingLocations: StateFlow<Boolean> = _isFetchingLocations.asStateFlow()
 
-    private val model: BlockedRegionsModel<BlockedLocation> = BlockedRegionsModel(
-        source = source,
-        post = { block -> viewModelScope.launch { block() } },
-        nameOf = { it.locationName },
-        isSame = { a, b -> a.locationId.cmp(b.locationId).toInt() == 0 },
-    )
+    private val _isProcessing = MutableStateFlow(false)
+    val isProcessing: StateFlow<Boolean> = _isProcessing.asStateFlow()
 
-    val blockedRegions: StateFlow<List<BlockedLocation>> = model.regions
+    // the last failed request, until the screen has shown it
+    private val _notice = MutableStateFlow<BlockedRegionsNotice?>(null)
+    val notice: StateFlow<BlockedRegionsNotice?> = _notice.asStateFlow()
 
-    val isFetchingLocations: StateFlow<Boolean> = model.isFetching
+    // the countries a block can add, and what their list says over them
+    // (LocationsFeedNotice*)
+    private val _candidates = MutableStateFlow<List<ConnectLocation>>(emptyList())
+    val candidates: StateFlow<List<ConnectLocation>> = _candidates.asStateFlow()
 
-    val isProcessing: StateFlow<Boolean> = model.isProcessing
-
-    val notice: StateFlow<BlockedRegionsNotice?> = model.notice
+    private val _candidatesNotice = MutableStateFlow(Sdk.LocationsFeedNoticeLoading)
+    val candidatesNotice: StateFlow<String> = _candidatesNotice.asStateFlow()
 
     val clearNotice: () -> Unit = {
-        model.clearNotice()
+        _notice.value = null
+        controller?.clearError()
     }
 
     private val _displayBottomSheet = MutableStateFlow<Boolean>(false)
@@ -103,26 +77,64 @@ class BlockedRegionsViewModel @Inject constructor(
     }
 
     val fetchBlockedRegions: () -> Unit = {
-        model.fetch()
+        controller?.refresh()
     }
 
-    val blockRegion: (Id, String, String) -> Unit = { id, name, countryCode ->
-        val blockedLocation = BlockedLocation()
-        blockedLocation.locationId = id
-        blockedLocation.locationName = name
-        blockedLocation.locationType = Sdk.LocationTypeCountry
-        blockedLocation.countryCode = countryCode
-        model.block(blockedLocation)
+    val setCandidateQuery: (String) -> Unit = { query ->
+        controller?.setCandidateQuery(query)
+    }
+
+    val blockLocation: (ConnectLocation) -> Unit = { location ->
+        controller?.block(location)
     }
 
     val unblockLocation: (Id) -> Unit = { id ->
         blockedRegions.value
             .find { it.locationId.cmp(id).toInt() == 0 }
-            ?.let { model.unblock(it) }
+            ?.let { controller?.unblock(it) }
+    }
+
+    private fun publish(snapshot: BlockedLocationsSnapshot) {
+        val blocked = snapshot.blockedLocations
+        _blockedRegions.value = if (blocked == null) listOf() else (0 until blocked.len()).map { blocked.get(it) }
+        _isFetchingLocations.value = snapshot.blockedState == Sdk.BlockedLocationsStateLoading
+        _isProcessing.value = snapshot.processing
+        val candidates = snapshot.candidates
+        _candidates.value = if (candidates == null) listOf() else (0 until candidates.len()).map { candidates.get(it) }
+        _candidatesNotice.value = snapshot.candidatesNotice
+        _notice.value = when (snapshot.error) {
+            Sdk.BlockedLocationsErrorLoadFailed -> BlockedRegionsNotice.LoadFailed
+            Sdk.BlockedLocationsErrorBlockFailed -> BlockedRegionsNotice.BlockFailed(snapshot.errorLocationName)
+            Sdk.BlockedLocationsErrorUnblockFailed -> BlockedRegionsNotice.UnblockFailed(snapshot.errorLocationName)
+            else -> null
+        }
     }
 
     init {
-        fetchBlockedRegions()
+        val vc = deviceManager.device?.api?.openBlockedLocationsViewController()
+        controller = vc
+        if (vc == null) {
+            // no api: nothing can load
+            _notice.value = BlockedRegionsNotice.LoadFailed
+            _candidatesNotice.value = Sdk.LocationsFeedNoticeFailed
+        } else {
+            controllerSub = vc.addBlockedLocationsListener {
+                viewModelScope.launch {
+                    if (controller === vc) {
+                        vc.snapshot?.let { publish(it) }
+                    }
+                }
+            }
+            vc.start()
+        }
+    }
+
+    override fun onCleared() {
+        controllerSub?.close()
+        controllerSub = null
+        controller?.close()
+        controller = null
+        super.onCleared()
     }
 
 }
