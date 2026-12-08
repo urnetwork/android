@@ -169,7 +169,7 @@ class SessionLimitSignInTest {
     fun everySharedSignInScreenShowsTheRefusal() {
         // result errors of verify, network create (both ways), code sign-in and Bittensor
         val shown = mapOf(
-            "ui/login/LoginVerify.kt" to "signInFailureMessage(context, null, result.error.code, result.error.message, verifyErrMsg)",
+            "ui/login/LoginVerify.kt" to "Sdk.verifyRefusalKindFor(\"\", true, result.error.code ?: \"\", result.error.message ?: \"\")",
             // the sign-up's refusal: the limit's line, else the server's words (SignInRefusal.kt)
             "ui/login/LoginCreateNetwork.kt" to "signInRefusalMessage(context, result.error.code, result.error.message, createNetworkErrorMsg)",
             "ui/login/SignInRefusal.kt" to "signInErrorMessage(context, code, null) ?: signInRefusalLine(message, fallback)",

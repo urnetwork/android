@@ -34,10 +34,8 @@ class ProviderStatusPresentationTest {
         country: ProviderStatusCountryUi? = null,
     ) = ProviderStatusUi(
         loaded = true,
-        hasStatus = true,
         reason = Sdk.ProviderStatusReasonNone,
         reasonText = "Everything checks out.",
-        hasAppearances = appearancesPerMinute != null,
         appearancesPerMinute = appearancesPerMinute ?: listOf(),
         rankingNumbers = rankingNumbers,
         country = country,
@@ -170,27 +168,6 @@ class ProviderStatusPresentationTest {
             ProviderStatusLine.Resource(R.string.provider_idle_no_traffic_yet),
             providerStatusLine(ProviderIdleReason.NO_TRAFFIC_YET, "future_reason", ""),
         )
-    }
-
-    // the chart's unavailable state offers a retry only where asking again can
-    // change the answer: a failed poll, or a status the server could not read a
-    // histogram for. A device that isn't among the network's providers stays that
-    // way for minutes, whatever the app asks
-    @Test
-    fun theUnavailableChartOffersARetryWhereAskingAgainCanHelp() {
-        val failedPoll = ProviderStatusUi.Empty.copy(lastFetchError = "503 Cached response is temporarily unavailable.")
-        assertEquals(ProviderDemandState.UNAVAILABLE, providerStatusDisplay(failedPoll).demand)
-        assertTrue(providerStatusDisplay(failedPoll).retry)
-
-        val noHistogram = ProviderStatusUi.Empty.copy(loaded = true, hasStatus = true, hasAppearances = false)
-        assertEquals(ProviderDemandState.UNAVAILABLE, providerStatusDisplay(noHistogram).demand)
-        assertTrue(providerStatusDisplay(noHistogram).retry)
-
-        val notAProvider = ProviderStatusUi.Empty.copy(loaded = true, hasStatus = false)
-        assertEquals(ProviderDemandState.UNAVAILABLE, providerStatusDisplay(notAProvider).demand)
-        assertFalse(providerStatusDisplay(notAProvider).retry)
-
-        assertFalse(providerStatusDisplay(ProviderStatusUi.Empty).retry)
     }
 
     @Test
@@ -471,45 +448,46 @@ class ProviderStatusPresentationTest {
         assertEquals(listOf<ProviderStatusRow>(), providerStatusRows(loadedStatus()))
     }
 
-    // the states of the chart area
+    // the states of the chart area: the sdk decides them
+    // (ProviderDemandViewFor, sdk provider_demand_view_test.go); the app maps
+    // the sdk's answer onto the chart
 
     @Test
-    fun statesBeforeAndWithoutAStatus() {
+    fun theSdksDemandAreaMapsOntoTheChart() {
         assertEquals(
             ProviderStatusDisplay(ProviderDemandState.LOADING, why = false),
-            providerStatusDisplay(ProviderStatusUi.Empty),
+            providerStatusDisplay(Sdk.ProviderDemandAreaLoading, showsWhy = false, offersRetry = false),
         )
-        // for example before the server has the route
+        // a failed first poll, or a status without a histogram
         assertEquals(
             ProviderStatusDisplay(ProviderDemandState.UNAVAILABLE, why = false, retry = true),
-            providerStatusDisplay(ProviderStatusUi(lastFetchError = "404 Not Found")),
+            providerStatusDisplay(Sdk.ProviderDemandAreaUnavailable, showsWhy = false, offersRetry = true),
         )
         // this device is not among the network's provider clients
         assertEquals(
             ProviderStatusDisplay(ProviderDemandState.UNAVAILABLE, why = false),
-            providerStatusDisplay(ProviderStatusUi(loaded = true)),
+            providerStatusDisplay(Sdk.ProviderDemandAreaUnavailable, showsWhy = false, offersRetry = false),
+        )
+        assertEquals(
+            ProviderStatusDisplay(ProviderDemandState.EMPTY, why = true),
+            providerStatusDisplay(Sdk.ProviderDemandAreaEmpty, showsWhy = true, offersRetry = false),
+        )
+        assertEquals(
+            ProviderStatusDisplay(ProviderDemandState.BARS, why = true),
+            providerStatusDisplay(Sdk.ProviderDemandAreaBars, showsWhy = true, offersRetry = false),
+        )
+        // an area a newer sdk names
+        assertEquals(
+            ProviderStatusDisplay(ProviderDemandState.UNAVAILABLE, why = false),
+            providerStatusDisplay("future_area", showsWhy = false, offersRetry = false),
         )
     }
 
     @Test
-    fun statesWithAStatus() {
+    fun beforeAnyReadTheChartIsLoading() {
         assertEquals(
-            ProviderStatusDisplay(ProviderDemandState.UNAVAILABLE, why = true, retry = true),
-            providerStatusDisplay(loadedStatus(appearancesPerMinute = null)),
-        )
-        assertEquals(
-            ProviderStatusDisplay(ProviderDemandState.EMPTY, why = true),
-            providerStatusDisplay(loadedStatus()),
-        )
-        val counts = List(60) { if (it == 10) 3L else 0L }
-        assertEquals(
-            ProviderStatusDisplay(ProviderDemandState.BARS, why = true),
-            providerStatusDisplay(loadedStatus(appearancesPerMinute = counts)),
-        )
-        // a failed poll after a success keeps the last snapshot
-        assertEquals(
-            ProviderStatusDisplay(ProviderDemandState.BARS, why = true),
-            providerStatusDisplay(loadedStatus(appearancesPerMinute = counts).copy(lastFetchError = "timeout")),
+            ProviderStatusDisplay(ProviderDemandState.LOADING, why = false),
+            ProviderStatusUi.Empty.display,
         )
     }
 }

@@ -379,7 +379,7 @@ fun AddAuthMethodSheet(
     }
 
     val formValid = when (selectedMethod) {
-        AddAuthMethod.EMAIL -> email.text.isNotBlank() && password.text.length >= 12
+        AddAuthMethod.EMAIL -> email.text.isNotBlank() && Sdk.passwordLongEnough(password.text)
         else -> true
     }
 

@@ -140,6 +140,7 @@
     <string name="balance_code_invalid_message">Die tegoedcode is niet geldig. Controleer de code en probeer het opnieuw.</string>
     <string name="balance_code_pro_year">Een jaar Pro</string>
     <string name="balance_code_redeemed">Saldocode ingewisseld.</string>
+    <string name="balance_code_redeemed_elsewhere_message">Deze code is al ingewisseld door een ander account.</string>
     <string name="balance_code_transport_error">We konden de server niet bereiken — controleer je verbinding. Als er geld is afgeschreven, is de code misschien al toegepast; controleer je tegoed voordat je het opnieuw probeert.</string>
     <string name="balance_code_where_to_buy">Nog geen code? Datacodes koop je op ur.io en krijg je per e-mail toegestuurd.</string>
     <string name="balance_codes_link">Saldocodes</string>
@@ -1347,6 +1348,7 @@
     <string name="referral_bonus_applied">Referentiecode toegepast</string>
     <string name="referral_code">Referentiecode</string>
     <string name="referral_code_capped">Deze code is al gebruikt</string>
+    <string name="referral_code_check_failed">Deze code kon niet worden gecontroleerd. Hij wordt gecontroleerd wanneer je je netwerk aanmaakt.</string>
     <string name="referral_code_optional">Referentiecode (optioneel)</string>
     <string name="referral_network">Referentienetwerk</string>
     <string name="referral_network_updated">Referentienetwerk bijgewerkt</string>
@@ -1355,7 +1357,7 @@
     <string name="referral_panel_none">Nog geen vrienden. Deel je code en zie de kroon verschijnen. 👑</string>
     <string name="referral_points">Doorverwijzingspunten</string>
     <string name="referral_royal_welcome">Een koninklijk welkom!</string>
-    <string name="referral_royal_welcome_detail">Verwijzing bevestigd — jij en je vriend krijgen elk +%1$d GiB/dag aan gratis data, levenslang.</string>
+    <string name="referral_royal_welcome_bonuses">Verwijzing bevestigd — jij krijgt +%1$d GiB/dag en je vriend krijgt +%2$d GiB/dag aan gratis data, levenslang.</string>
     <string name="referral_royalty">Jij bent een verwijzingskampioen!</string>
     <string name="referral_share_message">Doe met me mee op URnetwork! Download de app en voer bij het aanmelden referentiecode %1$s in.</string>
     <string name="referrals">Verwijzingen</string>
@@ -1740,6 +1742,7 @@
     <string name="verification_code_sent_2">Verificatiecode verzonden.</string>
     <string name="verified_project_on">Geverifieerd project op %1$s</string>
     <string name="verify_error">Er is iets misgegaan. Probeer het opnieuw.</string>
+    <string name="verify_input_invalid">Er was een probleem met het verifiëren van je verificatiecode.</string>
     <string name="verify_seeker">Seeker verifiëren</string>
     <string name="verify_seeker_token_btn">Verifieer je Seeker Pre-Order Token</string>
     <string name="verify_send_error">Failed</string>
