@@ -147,6 +147,9 @@ import com.bringyour.network.ui.feedback.FeedbackScreen
 import com.bringyour.network.ui.feedback.RateUrnetworkScreen
 import com.bringyour.network.ui.bot.BotHomeScreen
 import com.bringyour.network.ui.bot.balance.ComputeBalanceScreen
+import com.bringyour.network.ui.bot.balance.ComputeBalanceViewModel
+import com.bringyour.network.ui.bot.balance.computeBalanceRowValue
+import com.bringyour.network.ui.bot.models.ModelsScreen
 import com.bringyour.network.ui.burner.BurnerStartPanes
 import com.bringyour.network.ui.burner.burnerScreens
 import com.bringyour.network.ui.burner.tools.CalendarLinksScreen
@@ -1513,6 +1516,9 @@ fun MainNavContent(
     // the shell's Leaderboard row's projected rank (A1); it reads nothing
     // until the row shows, which it does only in the shell
     accountLeaderboardRankViewModel: AccountLeaderboardRankViewModel = hiltViewModel<AccountLeaderboardRankViewModel>(),
+    // the shell's Compute balance row's amount (T7); it reads nothing until
+    // the row shows, which it does only in the shell
+    computeBalanceViewModel: ComputeBalanceViewModel = hiltViewModel<ComputeBalanceViewModel>(),
 ) {
     val isGuestNetwork by subscriptionBalanceViewModel.isGuestNetwork.collectAsState()
     LaunchedEffect(isGuestNetwork) {
@@ -1585,6 +1591,8 @@ fun MainNavContent(
                 AccountSidecarRowsState(
                     leaderboardRank = accountLeaderboardRank,
                     setShown = accountLeaderboardRankViewModel::setShown,
+                    computeBalance = computeBalanceRowValue(computeBalanceViewModel.model.state),
+                    setComputeBalanceShown = computeBalanceViewModel::setVisible,
                 )
             } else {
                 null
@@ -1834,7 +1842,26 @@ fun MainNavContent(
                 exitTransition = { ExitTransition.None }
             ) {
                 composable<Route.BotHome> {
-                    BotHomeScreen()
+                    BotHomeScreen(
+                        openModels = { navController.navigate(Route.BotModels) },
+                        openBalance = { navController.navigate(Route.BotBalance) },
+                    )
+                }
+                composable<Route.BotModels>(
+                    enterTransition = NavigationAnimations.enterTransition(),
+                    exitTransition = NavigationAnimations.exitTransition(),
+                    popEnterTransition = NavigationAnimations.popEnterTransition(),
+                    popExitTransition = NavigationAnimations.popExitTransition()
+                ) {
+                    ModelsScreen(onBack = { navController.popBackStack() })
+                }
+                composable<Route.BotBalance>(
+                    enterTransition = NavigationAnimations.enterTransition(),
+                    exitTransition = NavigationAnimations.exitTransition(),
+                    popEnterTransition = NavigationAnimations.popEnterTransition(),
+                    popExitTransition = NavigationAnimations.popExitTransition()
+                ) {
+                    ComputeBalanceScreen(onBack = { navController.popBackStack() })
                 }
             }
 

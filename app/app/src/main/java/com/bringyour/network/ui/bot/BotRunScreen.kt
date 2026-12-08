@@ -35,6 +35,7 @@ import androidx.compose.material.icons.filled.Stop
 import androidx.compose.material.icons.outlined.AccountBalanceWallet
 import androidx.compose.material.icons.outlined.Group
 import androidx.compose.material.icons.outlined.Memory
+import androidx.compose.material.icons.outlined.Psychology
 import androidx.compose.material.icons.outlined.Schedule
 import androidx.compose.material.icons.outlined.Shield
 import androidx.compose.material.icons.outlined.Smartphone
@@ -88,10 +89,15 @@ import kotlinx.coroutines.flow.drop
 /**
  * The Bot tab's run (T1): the pills above (this device's harness, the model,
  * the agents, the balance, the session and its context), the run as a
- * terminal, the slash commands, and the composer.
+ * terminal, the slash commands, and the composer. The model pill opens
+ * [openModels] (T4) and the balance pill [openBalance] (T7), where given.
  */
 @Composable
-fun BotRunScreen(viewModel: BotRunViewModel = hiltViewModel()) {
+fun BotRunScreen(
+    viewModel: BotRunViewModel = hiltViewModel(),
+    openModels: (() -> Unit)? = null,
+    openBalance: (() -> Unit)? = null,
+) {
     val context = LocalContext.current
     BotRunContent(
         ui = viewModel.ui,
@@ -106,6 +112,8 @@ fun BotRunScreen(viewModel: BotRunViewModel = hiltViewModel()) {
                 runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, uri)) }
             }
         },
+        openModels = openModels,
+        openBalance = openBalance,
     )
 }
 
@@ -117,6 +125,8 @@ internal fun BotRunContent(
     actions: BotRunActions,
     openLink: (String) -> Unit,
     work: BotWorkUi = BotWorkUi.Hidden,
+    openModels: (() -> Unit)? = null,
+    openBalance: (() -> Unit)? = null,
 ) {
     val workLabels = rememberBotWorkLabels()
     // the run's place, kept while the plan shows over it
@@ -128,7 +138,7 @@ internal fun BotRunContent(
         return
     }
     Column(modifier = Modifier.fillMaxSize().background(Black).imePadding()) {
-        BotPills(ui, work, workLabels, settings.workTiers, actions)
+        BotPills(ui, work, workLabels, settings.workTiers, actions, openModels, openBalance)
         Box(modifier = Modifier.weight(1f).fillMaxWidth()) {
             when (val body = ui.body) {
                 is BotRunBody.Host -> BotCentered {
@@ -187,6 +197,8 @@ private fun BotPills(
     workLabels: BotWorkLabels,
     tiers: BotWorkTierSettings,
     actions: BotRunActions,
+    openModels: (() -> Unit)?,
+    openBalance: (() -> Unit)?,
 ) {
     Column(modifier = Modifier.fillMaxWidth().tabletReadableColumn().padding(horizontal = 16.dp, vertical = 8.dp)) {
         Row(
@@ -197,8 +209,15 @@ private fun BotPills(
             BotPill(icon = { BotPillIcon(Icons.Outlined.Memory) }) {
                 Text(stringResource(id = R.string.bot_run_this_device), style = MaterialTheme.typography.labelMedium, color = OffWhite)
             }
-            ui.model?.let { model ->
-                BotPill(icon = {
+            val model = ui.model
+            if (model == null && openModels != null) {
+                // no model yet: the pill still opens Models (T4)
+                BotPill(onClick = openModels, icon = { BotPillIcon(Icons.Outlined.Psychology) }) {
+                    Text(stringResource(id = R.string.models_title), style = MaterialTheme.typography.labelMedium, color = OffWhite)
+                }
+            }
+            if (model != null) {
+                BotPill(onClick = openModels, icon = {
                     when (model.assurance) {
                         BotAssurance.TEE -> BotPillIcon(Icons.Outlined.Shield, stringResource(id = R.string.bot_run_badge_tee))
                         BotAssurance.LOCAL -> BotPillIcon(Icons.Outlined.Smartphone, stringResource(id = R.string.bot_run_badge_local))
@@ -229,6 +248,7 @@ private fun BotPills(
                 modifier = Modifier.semantics {
                     ui.balanceNanoUsd?.let { contentDescription = botUsd(it) }
                 },
+                onClick = openBalance,
                 icon = { BotPillIcon(Icons.Outlined.AccountBalanceWallet) },
             ) {
                 Text(ui.balanceNanoUsd?.let(::botUsd) ?: "—", style = MaterialTheme.typography.labelMedium, color = OffWhite)
@@ -290,12 +310,15 @@ private fun BotSessionPillRow(session: BotSessionPill?) {
 @Composable
 private fun BotPill(
     modifier: Modifier = Modifier,
+    // the screen the pill opens, none for a pill that only shows
+    onClick: (() -> Unit)? = null,
     icon: @Composable () -> Unit,
     content: @Composable () -> Unit,
 ) {
     Row(
         modifier = modifier
             .clip(CircleShape)
+            .then(if (onClick != null) Modifier.clickable(role = Role.Button, onClick = onClick) else Modifier)
             .border(1.dp, MainBorderBase, CircleShape)
             .padding(horizontal = 10.dp, vertical = 6.dp),
         verticalAlignment = Alignment.CenterVertically,

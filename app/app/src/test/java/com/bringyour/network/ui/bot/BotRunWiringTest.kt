@@ -34,7 +34,7 @@ class BotRunWiringTest {
 
     @Test
     fun theBotTabOpensTheRun() {
-        assertTrue(source("BotHomeScreen.kt").contains("BotRunScreen()"))
+        assertTrue(source("BotHomeScreen.kt").contains("BotRunScreen(openModels = openModels, openBalance = openBalance)"))
         assertFalse(source("BotHomeScreen.kt").contains("SidecarAreaScreen"))
     }
 
@@ -99,8 +99,11 @@ class BotRunWiringTest {
         // the session's Work: its bar, its plan cards and T25
         val work = used.filter { it.startsWith("bot_work_") }
         assertEquals(31, work.size)
-        // and the app's shared words
-        assertEquals(setOf("back", "cancel", "collapsed", "expanded", "no", "send", "try_again", "yes"), used - own.toSet() - work.toSet())
+        // and the app's shared words, with the Models pill's T4 title
+        assertEquals(
+            setOf("back", "cancel", "collapsed", "expanded", "models_title", "no", "send", "try_again", "yes"),
+            used - own.toSet() - work.toSet(),
+        )
         val base = catalogs.getValue("values")
         for (id in used) {
             val english = base.strings[id]

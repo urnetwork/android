@@ -78,7 +78,7 @@ class ShellWiringTest {
         assertTrue(burner.contains("burnerScreens("))
         val bot = between(host, "navigation<Route.BotContainer>(", "composable<Route.SupportConversation>(")
         assertTrue(bot.contains("startDestination = Route.BotHome,"))
-        assertTrue(bot.contains("BotHomeScreen()"))
+        assertTrue(bot.contains("BotHomeScreen("))
         assertTrue(between(host, "composable<Route.SupportConversation>(", "composable<Route.GuestConversion>")
             .contains("SupportConversationScreen(openFeedback = openFeedbackSurvey)"))
     }

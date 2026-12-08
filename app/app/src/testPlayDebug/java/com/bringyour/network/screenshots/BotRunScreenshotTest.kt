@@ -187,6 +187,9 @@ class BotRunScreenshotTest : ScreenshotTest() {
                     settings = BotRunSettings.default(),
                     actions = noActions,
                     openLink = {},
+                    // the app's model and balance pills open T4 and T7, so the touch check sees them as targets
+                    openModels = {},
+                    openBalance = {},
                 )
             }
         }

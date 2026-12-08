@@ -64,15 +64,20 @@ class AccountSidecarRowsState(
     val leaderboardRank: LeaderboardRowRank,
     // the rows appeared or left: each appearance reads the rank again
     val setShown: (Boolean) -> Unit,
+    // the Compute balance row's amount (ComputeBalanceViewModel), none while
+    // it is not read
+    val computeBalance: (@Composable () -> Unit)? = null,
+    // the rows appeared or left: each appearance reads the balance again
+    val setComputeBalanceShown: (Boolean) -> Unit = {},
 )
 
 /**
  * The shell's rows, each through [navigate] (beside a detail pane it replaces
  * the chosen screen) and marked when its screen is the one beside the list.
  * Leaderboard shows the network's projected rank, "#173 projected", as the
- * Protocol card does; the other rows show no figure yet: the balance, the
- * team's name and the devices' count wait for their tracks, and none is
- * drawn as a placeholder number.
+ * Protocol card does, and Compute balance the network's balance, "$12.40";
+ * the other rows show no figure yet: the team's name and the devices' count
+ * wait for their tracks, and none is drawn as a placeholder number.
  */
 @Composable
 fun AccountSidecarRows(
@@ -82,9 +87,14 @@ fun AccountSidecarRows(
 ) {
     // while the list shows with the app started: the background reads nothing
     val setShown by rememberUpdatedState(rows.setShown)
+    val setComputeBalanceShown by rememberUpdatedState(rows.setComputeBalanceShown)
     LifecycleStartEffect(Unit) {
         setShown(true)
         onStopOrDispose { setShown(false) }
+    }
+    LifecycleStartEffect(Unit) {
+        setComputeBalanceShown(true)
+        onStopOrDispose { setComputeBalanceShown(false) }
     }
     AccountSidecarRow.entries.forEach { row ->
         URNavListItem(
@@ -101,6 +111,7 @@ fun AccountSidecarRows(
             selected = chosenRoute == row.route,
             value = when (row) {
                 AccountSidecarRow.LEADERBOARD -> leaderboardRankValue(rows.leaderboardRank)
+                AccountSidecarRow.COMPUTE_BALANCE -> rows.computeBalance
                 else -> null
             },
         )

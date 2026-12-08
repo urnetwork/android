@@ -189,6 +189,10 @@ sealed class Route {
     @Serializable object BurnerHome : Route()
     @Serializable object BotContainer : Route()
     @Serializable object BotHome : Route()
+    // the Bot tab's Models (T4) and its compute balance (T7), opened from T1's
+    // model and balance pills; T7 is also Account's Compute balance row
+    @Serializable object BotModels : Route()
+    @Serializable object BotBalance : Route()
     @Serializable object SupportConversation : Route()
     // Account -> Leaderboard (A2): the Leaderboard tab's screen, pushed from
     // Account in the shell and beside its list from medium width (Q-UI-17)
