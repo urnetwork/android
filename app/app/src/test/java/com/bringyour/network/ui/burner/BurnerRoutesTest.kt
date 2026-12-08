@@ -37,6 +37,9 @@ class BurnerRoutesTest {
         BurnerRoute.Forward("202611/4d010000-0000-0000-0000-000000000000"),
         BurnerRoute.Outbox,
         BurnerRoute.Kept("4d010000-0000-0000-0000-000000000000"),
+        // B18's Mail tools, opened from the inbox entry that holds its launch, and their Calendars
+        BurnerRoute.MailTools("inbox-entry", null),
+        BurnerRoute.MailToolsCalendars,
     )
 
     @Test
@@ -62,6 +65,9 @@ class BurnerRoutesTest {
                 null,
                 null,
                 null,
+                null,
+                null,
+                // and the Mail tools with their Calendars
                 null,
                 null,
             ),

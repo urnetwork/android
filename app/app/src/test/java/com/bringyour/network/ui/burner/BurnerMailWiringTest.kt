@@ -171,9 +171,10 @@ class BurnerMailWiringTest {
         assertTrue(home.contains("if (1 < rememberBurnerPanes(navController).count) {\n            BurnerPanePlaceholder()"))
         val list = between(graph, "private fun BurnerMailListPlace(", "\n}\n")
         assertTrue(list.contains("if (BurnerPane.LIST in rememberBurnerPanes(navController).start) {\n        BurnerPanePlaceholder()"))
-        // what a pane holds is its place's in the back stack
+        // what a pane holds is its place's in the back stack: the home's view model and the list's, whose
+        // type the list names since its Mail tools action reads it too
         val panes = source("ui/burner/BurnerPanes.kt")
-        assertEquals(2, Regex("""viewModel = rememberEntryViewModel\(entry\)""").findAll(panes).count())
+        assertEquals(2, Regex("""viewModel = rememberEntryViewModel(<\w+>)?\(entry\)""").findAll(panes).count())
     }
 
     @Test
