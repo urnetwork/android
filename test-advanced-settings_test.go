@@ -322,9 +322,6 @@ func TestAdvancedEditorSections(t *testing.T) {
 		"onClick = test,",
 		"enabled = speedCheck != null && !running && connected && rows.isNotEmpty(),",
 		"R.string.advanced_testing_providers else R.string.advanced_test_providers",
-		"R.string.widget_provider",
-		"R.string.advanced_latency",
-		"R.string.advanced_speed",
 		"if (speedCheck == null) {",
 		"} else if (!connected) {",
 		"R.string.advanced_speed_connect_first",
@@ -516,7 +513,7 @@ func TestAdvancedStringsAreInTheCatalogs(t *testing.T) {
 	for _, m := range regexp.MustCompile(`R\.(string|plurals)\.(\w+)`).FindAllStringSubmatch(ui, -1) {
 		used[m[2]] = true
 	}
-	for _, key := range []string{"advanced", "close", "done", "none", "supporter", "site_app_providers", "widget_provider", "widget_provider_count", "excluded_exit_locations", "dns_lookup_latency", "provide_share_speed_mbps"} {
+	for _, key := range []string{"advanced", "close", "done", "none", "supporter", "site_app_providers", "widget_provider_count", "excluded_exit_locations", "dns_lookup_latency", "provide_share_speed_mbps"} {
 		if !used[key] {
 			t.Errorf("the Advanced screens no longer use the shared key %s", key)
 		}
@@ -747,20 +744,11 @@ func TestAdvancedSpeedCheckRows(t *testing.T) {
 	}
 	row := advancedFunction(t, ui, "private fun AdvancedSpeedRow(")
 	advancedContainsInOrder(t, "a speed check row", row,
-		"val color = if (row.slow) Amber else TextPrimary",
+		"val place = row.place.ifEmpty { stringResource(id = R.string.provider_location_unknown) }",
 		"R.string.dns_lookup_latency, it",
 		"R.string.provide_share_speed_mbps, it",
-		".heightIn(min = 48.dp),",
-		"row.place.ifEmpty { stringResource(id = R.string.provider_location_unknown) },",
-		"if (row.state == ProviderSpeedRowState.NO_ANSWER) {",
 		"R.string.advanced_speed_no_answer",
-		"} else {",
-		"measure = latencyMeasure(row, running),",
-		"value = latency,",
-		"testingRes = R.string.advanced_speed_testing_latency,",
-		"measure = speedMeasure(row, running),",
-		"value = speed,",
-		"testingRes = R.string.advanced_speed_testing_speed,",
+		".heightIn(min = 48.dp)",
 	)
 
 	// the provider list's swipe row, on the card's surface
@@ -794,76 +782,157 @@ func TestAdvancedSpeedCheckRows(t *testing.T) {
 	}
 }
 
-// The speed check's progress, as an app store shows a download (owner,
-// 2026-12-07: "I would really like the advances speed check rows to have a
-// progress spinner next to latency and speed to show progress of the test"):
-// each of a row's two measures shows its value once measured, a ring of the
-// action blue filling from 0 to 1 while it is measured (the sdk's
-// LatencyProgress and SpeedProgress), a spinner while a running test has yet
-// to reach it, a queued download, and a dash when it was never measured and
-// no test runs; never the word Waiting. TalkBack reads the spinner as waiting
-// and the ring as testing with its percentage. Both themes, on the theme's
-// roles.
-func TestAdvancedSpeedCheckProgress(t *testing.T) {
+// The speed check's row (owner, 2026-12-07: "the latency and speed should be
+// combined into a single component with a single progress spinner. when any
+// meausrement is in progress, show the spinner for that measurement. when
+// there is no active measurement and a pending value, show the indefinite
+// spinner. the spinner should be aligned to the right side of the row. i
+// want a clean and thoughtful complete layout for both values"). The place on
+// line 1 in the primary text; "42 ms · 24 Mbps" on line 2 in the secondary
+// text with tabular figures, a pending value a dash with its unit kept;
+// faint before any measure with no test running; the warning color and Slow
+// for a slow provider; No answer in its place for a provider that answered no
+// ping. One indicator at the right edge in a 20dp box always reserved: a ring
+// with the measure's progress while it is taken, the spinner while a running
+// test has yet to take a value, and nothing otherwise. TalkBack reads the row
+// as one item, the place and then the state or the values, in the existing
+// strings. The per-measure rings and dashes are gone.
+func TestAdvancedSpeedCheckRowLayout(t *testing.T) {
 	model := advancedKotlin(t, "ui/connect/AdvancedSettingsViewModel.kt")
-	advancedContainsInOrder(t, "the row's progress", model,
-		"val latencyProgress: Float = 0f,",
-		"val speedProgress: Float = 0f,",
-		"sealed interface SpeedMeasure {",
-		"data object Measured : SpeedMeasure",
-		"data class Measuring(val progress: Float) : SpeedMeasure",
-		"data object Queued : SpeedMeasure",
-		"data object Idle : SpeedMeasure",
-		"fun latencyMeasure(row: ProviderSpeedRow, running: Boolean): SpeedMeasure = when {",
-		"row.latencyMillis != null -> SpeedMeasure.Measured",
-		"row.state == ProviderSpeedRowState.TESTING_LATENCY -> SpeedMeasure.Measuring(row.latencyProgress.coerceIn(0f, 1f))",
-		"running && row.state == ProviderSpeedRowState.WAITING -> SpeedMeasure.Queued",
-		"else -> SpeedMeasure.Idle",
-		"fun speedMeasure(row: ProviderSpeedRow, running: Boolean): SpeedMeasure = when {",
-		"row.speedMbps != null -> SpeedMeasure.Measured",
-		"row.state == ProviderSpeedRowState.TESTING_SPEED -> SpeedMeasure.Measuring(row.speedProgress.coerceIn(0f, 1f))",
-		"running && (row.state == ProviderSpeedRowState.WAITING || row.state == ProviderSpeedRowState.TESTING_LATENCY) -> SpeedMeasure.Queued",
-		"else -> SpeedMeasure.Idle",
-		// the sdk's progress, read with the rest of the row
-		"latencyProgress = result.latencyProgress.toFloat(),",
-		"speedProgress = result.speedProgress.toFloat(),",
+	for _, gone := range []string{"SpeedMeasure", "fun latencyMeasure(", "fun speedMeasure("} {
+		if strings.Contains(model, gone) {
+			t.Errorf("AdvancedSettingsViewModel.kt still has the per-measure %q", gone)
+		}
+	}
+	// the indicator, one state at a time
+	advancedContainsInOrder(t, "the row's indicator", model,
+		"enum class SpeedMetric { LATENCY, SPEED }",
+		"sealed interface SpeedRowIndicator {",
+		"data class Measuring(val metric: SpeedMetric, val progress: Float) : SpeedRowIndicator",
+		"data object Queued : SpeedRowIndicator",
+		"data object None : SpeedRowIndicator",
+		"fun speedRowIndicator(row: ProviderSpeedRow, running: Boolean): SpeedRowIndicator = when {",
+		// testing its latency: the ring with the latency's progress
+		"row.state == ProviderSpeedRowState.TESTING_LATENCY ->",
+		"SpeedRowIndicator.Measuring(SpeedMetric.LATENCY, row.latencyProgress.coerceIn(0f, 1f))",
+		// testing its speed: the ring with the speed's progress
+		"row.state == ProviderSpeedRowState.TESTING_SPEED ->",
+		"SpeedRowIndicator.Measuring(SpeedMetric.SPEED, row.speedProgress.coerceIn(0f, 1f))",
+		// a running test, a value pending and no measure taken: the spinner
+		"running && row.state == ProviderSpeedRowState.WAITING && (row.latencyMillis == null || row.speedMbps == null) ->",
+		"SpeedRowIndicator.Queued",
+		// done, no answer, idle: nothing
+		"else -> SpeedRowIndicator.None",
 	)
+	// the values line's tone, one state at a time
+	advancedContainsInOrder(t, "the values line's tone", model,
+		"enum class SpeedLineTone { NORMAL, FAINT, WARNING }",
+		"fun speedLineTone(row: ProviderSpeedRow, running: Boolean): SpeedLineTone = when {",
+		"row.state == ProviderSpeedRowState.NO_ANSWER -> SpeedLineTone.WARNING",
+		"row.state == ProviderSpeedRowState.DONE && row.slow -> SpeedLineTone.WARNING",
+		"!running && row.latencyMillis == null && row.speedMbps == null &&",
+		"row.state != ProviderSpeedRowState.TESTING_LATENCY && row.state != ProviderSpeedRowState.TESTING_SPEED ->",
+		"SpeedLineTone.FAINT",
+		"else -> SpeedLineTone.NORMAL",
+	)
+	if !strings.Contains(model, "latencyProgress = result.latencyProgress.toFloat(),") || !strings.Contains(model, "speedProgress = result.speedProgress.toFloat(),") {
+		t.Error("the rows do not read the sdk's progress")
+	}
 
 	ui := advancedKotlin(t, "ui/connect/AdvancedSettings.kt")
-	cell := advancedFunction(t, ui, "private fun AdvancedSpeedMeasureCell(")
-	advancedContainsInOrder(t, "a measure's cell", cell,
-		"when (measure) {",
-		"SpeedMeasure.Measured -> AdvancedTableCell(value ?: \"–\", color, modifier)",
-		"SpeedMeasure.Idle -> AdvancedTableCell(\"–\", TextMuted, modifier)",
-		"SpeedMeasure.Queued -> {",
-		"val waiting = stringResource(id = R.string.advanced_speed_waiting)",
-		"CircularProgressIndicator(",
-		".size(SpeedIndicatorSize)",
-		".semantics { contentDescription = waiting },",
-		"color = ButtonBlue,",
-		"trackColor = TextMuted.copy(alpha = 0.24f),",
-		"is SpeedMeasure.Measuring -> {",
-		"val testing = stringResource(id = testingRes)",
-		"val percent = NumberFormat.getPercentInstance().format(measure.progress.toDouble())",
-		"progress = { measure.progress },",
-		".size(SpeedIndicatorSize)",
-		".semantics { contentDescription = \"$testing $percent\" },",
-		"color = ButtonBlue,",
-		"trackColor = TextMuted.copy(alpha = 0.24f),",
+	for _, gone := range []string{"AdvancedSpeedMeasureCell", "SpeedIndicatorSize", "AdvancedTableHeading", "AdvancedTableCell"} {
+		if strings.Contains(ui, gone) {
+			t.Errorf("AdvancedSettings.kt still has %q", gone)
+		}
+	}
+	if !strings.Contains(ui, "private val SpeedIndicatorBox = 20.dp") {
+		t.Error("the row's indicator box is not 20dp")
+	}
+	if !strings.Contains(ui, `private fun pendingValue(format: String): String = format.replace(Regex("%(\\d+\\$)?d"), "—")`) {
+		t.Error("a pending value is not a dash with its unit kept")
+	}
+	row := advancedFunction(t, ui, "private fun AdvancedSpeedRow(")
+	advancedContainsInOrder(t, "the row's values line", row,
+		"val indicator = speedRowIndicator(row, running)",
+		"val tone = speedLineTone(row, running)",
+		"val latencyText = latencyValue ?: pendingValue(stringResource(id = R.string.dns_lookup_latency))",
+		"val speedText = speedValue ?: pendingValue(stringResource(id = R.string.provide_share_speed_mbps))",
+		// no answer replaces the line; slow appends Slow; else the two values
+		"row.state == ProviderSpeedRowState.NO_ANSWER -> noAnswer",
+		`row.state == ProviderSpeedRowState.DONE && row.slow -> "$latencyText · $speedText · $slow"`,
+		`else -> "$latencyText · $speedText"`,
+		"SpeedLineTone.WARNING -> Amber",
+		"SpeedLineTone.FAINT -> TextFaint",
+		"SpeedLineTone.NORMAL -> TextMuted",
 	)
-	// the queued spinner is indeterminate: no progress of its own
-	queued := cell[strings.Index(cell, "SpeedMeasure.Queued -> {"):strings.Index(cell, "is SpeedMeasure.Measuring -> {")]
+	advancedContainsInOrder(t, "the row's spoken words", row,
+		"val latencyLabel = stringResource(id = R.string.advanced_latency)",
+		"val speedLabel = stringResource(id = R.string.advanced_speed)",
+		"val waiting = stringResource(id = R.string.advanced_speed_waiting)",
+		"val testingLatency = stringResource(id = R.string.advanced_speed_testing_latency)",
+		"val testingSpeed = stringResource(id = R.string.advanced_speed_testing_speed)",
+		"add(place)",
+		"is SpeedRowIndicator.Measuring -> {",
+		"val testing = if (indicator.metric == SpeedMetric.LATENCY) testingLatency else testingSpeed",
+		`add("$testing ${NumberFormat.getPercentInstance().format(indicator.progress.toDouble())}")`,
+		"SpeedRowIndicator.Queued -> add(waiting)",
+		"add(noAnswer)",
+		`latencyValue?.let { add("$latencyLabel $it") }`,
+		`speedValue?.let { add("$speedLabel $it") }`,
+		"add(slow)",
+		`}.joinToString(", ")`,
+	)
+	advancedContainsInOrder(t, "the row's layout", row,
+		".heightIn(min = 48.dp)",
+		".clearAndSetSemantics { contentDescription = description },",
+		"Column(modifier = Modifier.weight(1f)) {",
+		// line 1: the place, one line, ellipsized
+		"place,",
+		"style = MaterialTheme.typography.bodyMedium,",
+		"color = TextPrimary,",
+		"maxLines = 1,",
+		"overflow = TextOverflow.Ellipsis,",
+		// line 2: the values, tabular figures
+		"line,",
+		`style = MaterialTheme.typography.bodySmall.copy(fontFeatureSettings = "tnum"),`,
+		"color = lineColor,",
+		"maxLines = 1,",
+		"overflow = TextOverflow.Ellipsis,",
+		// the indicator at the right edge, its box always there
+		"Spacer(modifier = Modifier.width(12.dp))",
+		"Box(modifier = Modifier.size(SpeedIndicatorBox), contentAlignment = Alignment.Center) {",
+		"is SpeedRowIndicator.Measuring -> CircularProgressIndicator(",
+		"progress = { indicator.progress },",
+		"color = ButtonBlue,",
+		"trackColor = TextMuted.copy(alpha = 0.24f),",
+		"SpeedRowIndicator.Queued -> CircularProgressIndicator(",
+		"color = ButtonBlue,",
+		"trackColor = TextMuted.copy(alpha = 0.24f),",
+		"SpeedRowIndicator.None -> {}",
+	)
+	// the queued spinner is indeterminate
+	queuedAt := strings.Index(row, "SpeedRowIndicator.Queued -> CircularProgressIndicator(")
+	if queuedAt < 0 {
+		t.Fatal("the row has no queued spinner")
+	}
+	queuedEnd := strings.Index(row[queuedAt:], "SpeedRowIndicator.None -> {}")
+	if queuedEnd < 0 {
+		t.Fatal("the row's indicator has no empty state")
+	}
+	queued := row[queuedAt : queuedAt+queuedEnd]
 	if strings.Contains(queued, "progress =") {
 		t.Error("the queued spinner shows progress")
 	}
-	if !strings.Contains(ui, "private val SpeedIndicatorSize = 14.dp") {
-		t.Error("the measures' indicators are not about the text's height")
+	// the place is always the primary text: a slow row says so on its values line
+	if strings.Contains(row, "if (row.slow) Amber else TextPrimary") {
+		t.Error("the place still turns the warning color for a slow provider")
 	}
-	// the row never says Waiting, nor its testing words, as text
-	row := advancedFunction(t, ui, "private fun AdvancedSpeedRow(")
-	for _, gone := range []string{"R.string.advanced_speed_waiting", "R.string.advanced_speed_testing_latency -> ", "AdvancedTableCell(status"} {
-		if strings.Contains(row, gone) {
-			t.Errorf("the speed check row still shows %q as text", gone)
-		}
+	// nothing after the indicator but the swipe's remove
+	section := advancedFunction(t, ui, "private fun AdvancedSpeedCheckSection(")
+	if !strings.Contains(section, "SwipeToRevealRow(") || !strings.Contains(section, "AdvancedSpeedRow(row, running)") {
+		t.Error("the rows lost their swipe-to-reveal remove")
+	}
+	if strings.Contains(section, "R.string.widget_provider") {
+		t.Error("the rows still have the table's column headings")
 	}
 }

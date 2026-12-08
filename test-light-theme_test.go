@@ -1446,9 +1446,11 @@ func TestLightThemeReviewComponents(t *testing.T) {
 		"indication = ripple(),",
 	)
 	expect("ui/connect/ConnectViewModel.kt", "ProviderPointState.NOT_ADDED -> ConnectGridNotAdded")
+	// the word Slow on a slow provider's values line, in the warning color
 	expect("ui/connect/AdvancedSettings.kt",
-		"if (row.slow && row.state == ProviderSpeedRowState.DONE) {",
-		"AdvancedTableCell(stringResource(id = R.string.advanced_speed_slow), Amber, Modifier)",
+		"val slow = stringResource(id = R.string.advanced_speed_slow)",
+		`row.state == ProviderSpeedRowState.DONE && row.slow -> "$latencyText · $speedText · $slow"`,
+		"SpeedLineTone.WARNING -> Amber",
 	)
 	// one snack bar: Material's, through URSnackbarHost
 	if _, err := os.Stat(filepath.Join(lightThemeRoot(t), lightThemeSourceRoot, "ui/components/URSnackBar.kt")); err == nil {
