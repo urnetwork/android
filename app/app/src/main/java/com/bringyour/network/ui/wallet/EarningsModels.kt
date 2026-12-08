@@ -107,10 +107,11 @@ data class EpochClaim(
 
 /**
  * The v1 claims total Earnings shows, the sdk's SnClaimsTotal as plain data:
- * [known] once a claims read has answered, until then "-", never 0; a failed
- * read keeps the last answer's (claimsTotalAfterRead).
+ * [known] once a claims read has answered, until then "-", never 0; a read
+ * out ([reading]) and a failed one keep the last answer's
+ * (claimsTotalReadStarted, claimsTotalAfterRead).
  */
-data class ClaimsTotal(val known: Boolean = false, val claimableRao: Long = 0L)
+data class ClaimsTotal(val known: Boolean = false, val claimableRao: Long = 0L, val reading: Boolean = false)
 
 data class ClaimsSnapshot(
     val claims: List<EpochClaim>,
