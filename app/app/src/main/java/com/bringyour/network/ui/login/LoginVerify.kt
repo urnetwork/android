@@ -264,7 +264,8 @@ fun LoginVerify(
 
     LaunchedEffect(markResendAsSent) {
         if (markResendAsSent) {
-            delay(30000L)
+            // the sdk's hold, the same on every app (it was 30 s here, 15 s elsewhere)
+            delay(Sdk.defaultVerifyResendSettings().resendHoldMillis)
             markResendAsSent = false
         }
     }
