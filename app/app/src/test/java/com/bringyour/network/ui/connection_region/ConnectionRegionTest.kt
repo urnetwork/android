@@ -42,6 +42,10 @@ class ConnectionRegionTest {
             "cn" -> listOf("223.5.5.5")
             else -> listOf()
         }
+        // the sdk's order (ConnectionRegionOrder, tested in the sdk), here by
+        // name: what the model is handed is what it shows
+        override fun order(codes: List<String>, names: List<String>) =
+            listOf(UNDISCLOSED_REGION) + codes.zip(names).sortedBy { it.second }.map { it.first }
     }
 
     private val names = mapOf("cn" to "China", "ru" to "Russia", "tr" to "Türkiye")

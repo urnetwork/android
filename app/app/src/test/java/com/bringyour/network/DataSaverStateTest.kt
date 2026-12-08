@@ -117,10 +117,15 @@ class DataSaverStateTest {
             .substringBefore("\n    )\n")
         assertTrue(state, state.contains("restrictBackgroundStatus"))
         assertTrue(state, state.contains("isActiveNetworkMetered"))
-        // the setting's broadcast is what drops the kept value
+        // the setting's broadcast is what drops the kept value, on the
+        // system-call queue with the read that follows it
         val receiver = application.substringAfter("private fun addNetworkPolicyReceiver() {")
             .substringBefore("fun removeNetworkPolicyReceiver() {")
-        assertTrue(receiver, receiver.contains("dataSaverState.restrictionChanged()"))
+        assertTrue(receiver, receiver.contains("updateDataSaverDegraded(restrictionChanged = true)"))
+        val update = application.substringAfter("private fun updateDataSaverDegraded(restrictionChanged: Boolean = false) {")
+            .substringBefore("}) { answer ->")
+        assertTrue(update, update.contains("systemListeners.read({"))
+        assertTrue(update, update.contains("if (restrictionChanged) {\n                dataSaverState.restrictionChanged()\n            }"))
         // a default network's first report follows its arrival at once
         val available = application.substringAfter("private fun addDefaultNetworkCallback(")
             .substringAfter("override fun onAvailable(network: Network) {")

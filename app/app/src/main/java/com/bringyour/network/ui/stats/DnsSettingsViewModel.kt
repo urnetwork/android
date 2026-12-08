@@ -9,6 +9,7 @@ import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.ProcessLifecycleOwner
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.bringyour.network.ConflatedSnapshot
 import com.bringyour.network.DeviceManager
 import com.bringyour.network.ForegroundDeviceControllerOwner
 import com.bringyour.network.utils.listToSdkStringList
@@ -20,16 +21,40 @@ import com.bringyour.sdk.DeviceLocal
 import com.bringyour.sdk.Sdk
 import com.bringyour.sdk.Sub
 import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
-
+/**
+ * One reading of the dns settings in force and of what the sdk shows for
+ * them (DnsSettingsViewModel's readSettings).
+ */
+private class DnsSettingsReading(
+    val settings: DnsSettingsUi?,
+    val selection: DnsSelectionUi?,
+    val selectedPreset: DnsPresetUi?,
+    val picks: List<DnsPickUi>,
+    val status: DnsStatusUi,
+    val connectedCountryCode: String?,
+    val connectedCountryName: String?,
+    // the regional servers, a fixed list, in the first reading only
+    val regionalServers: List<RegionalDnsSuggestionUi>?,
+    // the device generation whose report this reading answers, or -1
+    val reportFor: Long,
+)
 
 /**
  * Publishes the device dns resolver settings, what the sdk shows for them
  * (connect ADBLOCK3RD F1, F2: the picks, the summary with its pill, and the
  * status of the selected preset with this connection's blocked count), and
  * applies edits.
+ *
+ * Every reading is the settings, the summary, the picks of the connected
+ * country with their presets and the status, about 1,600 calls over JNI,
+ * which the creation (with the home screen), each report and each edit made
+ * on the main thread: each is read off the main thread and published on it,
+ * as the throughput screen's are (ConflatedSnapshot; factury crash/android
+ * A12).
  *
  * Every save starts from an sdk helper on the settings in force, never from a
  * fresh DnsResolverSettings, so the selection (PresetId, PresetPersonalId),
@@ -96,16 +121,46 @@ class DnsSettingsViewModel @Inject constructor(
         private set
 
     /**
-     * the country code of the connected location, used to mark suggestions
+     * the country code of the connected location, used to mark suggestions,
+     * as the last reading found it
      */
-    val connectedCountryCode: String?
-        get() = deviceManager.device?.connectLocation?.countryCode?.lowercase()?.ifEmpty { null }
+    var connectedCountryCode by mutableStateOf<String?>(null)
+        private set
 
     /**
-     * the connected country name, for the recommendation message
+     * the connected country name, for the recommendation message, as the
+     * last reading found it
      */
-    val connectedCountryName: String?
-        get() = deviceManager.device?.connectLocation?.country?.ifEmpty { null }
+    var connectedCountryName by mutableStateOf<String?>(null)
+        private set
+
+    // the readings of the settings and what the sdk shows for them, off the
+    // main thread
+    private val settingsSnapshot = ConflatedSnapshot(
+        scope = viewModelScope,
+        readContext = Dispatchers.Default,
+        read = { readSettings() },
+        publish = { publish(it) },
+    )
+
+    // the readings of the status alone, for the blocked count's poll
+    private val statusSnapshot = ConflatedSnapshot(
+        scope = viewModelScope,
+        readContext = Dispatchers.Default,
+        read = { readStatus() },
+        publish = { status = it },
+    )
+
+    // which reading marks the device reported (reported)
+    private val deviceReports = DnsDeviceReports()
+
+    // the selection's preset as the last reading published it, for the
+    // status reading's blocked count
+    @Volatile
+    private var selectionPresetId: String? = null
+
+    // whether a reading has read the regional servers. Read thread only
+    private var regionalServersRead = false
 
     /**
      * the selected preset's name, which the Fast DNS note says doesn't filter
@@ -152,7 +207,7 @@ class DnsSettingsViewModel @Inject constructor(
     }
 
     init {
-        refresh(deviceManager.device)
+        settingsSnapshot.request()
 
         processLifecycle.addObserver(this)
         subscriptionOwner.setForeground(
@@ -160,28 +215,12 @@ class DnsSettingsViewModel @Inject constructor(
         )
         removeDeviceChangeListener = deviceManager.addDeviceChangeListener { device ->
             viewModelScope.launch {
-                refresh(device)
+                deviceReports.deviceChanged()
                 reported = device == null
+                settingsSnapshot.request()
                 subscriptionOwner.setDevice(device)
             }
         }
-
-        val servers = mutableListOf<RegionalDnsSuggestionUi>()
-        val list = Sdk.getRegionalDnsServers()
-        if (list != null) {
-            val n = list.len()
-            for (i in 0 until n) {
-                val server = list.get(i) ?: continue
-                servers.add(
-                    RegionalDnsSuggestionUi(
-                        countryCode = server.countryCode,
-                        name = server.name,
-                        ipv4 = server.ipv4,
-                    )
-                )
-            }
-        }
-        regionalServers = servers
     }
 
     override fun onStart(owner: LifecycleOwner) {
@@ -199,14 +238,14 @@ class DnsSettingsViewModel @Inject constructor(
         val changed: () -> Unit = {
             viewModelScope.launch {
                 if (subscribedDevice === device) {
-                    update(device)
+                    update()
                 }
             }
         }
         subs.add(device.addDnsResolverSettingsChangeListener { changed() })
         subs.add(device.addDnsResolverStatusChangeListener { changed() })
         subs.add(device.addConnectLocationChangeListener { changed() })
-        update(device)
+        update()
     }
 
     private fun closeDeviceSubscription(device: DeviceLocal) {
@@ -217,9 +256,10 @@ class DnsSettingsViewModel @Inject constructor(
         }
     }
 
-    private fun update(device: DeviceLocal) {
-        reported = true
-        refresh(device)
+    // the device reported: the reading this asks marks it reported
+    private fun update() {
+        deviceReports.reported()
+        settingsSnapshot.request()
     }
 
     // the device's settings, else the persisted ones, which also stand in
@@ -233,13 +273,16 @@ class DnsSettingsViewModel @Inject constructor(
      * Reads the settings in force and what the sdk shows for them: Custom's
      * editor's lists, the summary, the selected preset, the picks for the
      * connected country, and the status with this connection's blocked count.
+     * Off the main thread, one reading at a time (settingsSnapshot).
      */
-    private fun refresh(device: DeviceLocal?) {
+    private fun readSettings(): DnsSettingsReading {
+        val reportFor = deviceReports.take()
+        val device = deviceManager.device
         val sdkSettings = device?.dnsResolverSettings
             ?: deviceManager.asyncLocalState?.localState?.dnsResolverSettings
-        val countryCode = connectedCountryCode ?: ""
-
-        settings = sdkSettings?.let { toUi(Sdk.dnsResolverSettingsAsCustom(it) ?: it) }
+        val location = device?.connectLocation
+        val nextCountryCode = location?.countryCode?.lowercase()?.ifEmpty { null }
+        val countryCode = nextCountryCode ?: ""
 
         val summary = sdkSettings?.let { Sdk.describeDnsResolverSettings(it, countryCode) }
         val nextSelection = summary?.let {
@@ -255,8 +298,7 @@ class DnsSettingsViewModel @Inject constructor(
                 pillCountryCode = it.pillCountryCode.orEmpty(),
             )
         }
-        selection = nextSelection
-        selectedPreset = nextSelection?.takeIf { it.kind == DNS_PICK_KIND_PRESET }?.let { selected ->
+        val nextSelectedPreset = nextSelection?.takeIf { it.kind == DNS_PICK_KIND_PRESET }?.let { selected ->
             Sdk.getDnsPreset(selected.presetId)?.let { toPresetUi(it) }
         }
 
@@ -280,9 +322,53 @@ class DnsSettingsViewModel @Inject constructor(
                 )
             }
         }
-        picks = nextPicks
+        return DnsSettingsReading(
+            settings = sdkSettings?.let { toUi(Sdk.dnsResolverSettingsAsCustom(it) ?: it) },
+            selection = nextSelection,
+            selectedPreset = nextSelectedPreset,
+            picks = nextPicks,
+            status = statusUi(sdkSettings, device?.dnsResolverStatus, nextSelection?.presetId),
+            connectedCountryCode = nextCountryCode,
+            connectedCountryName = location?.country?.ifEmpty { null },
+            regionalServers = if (regionalServersRead) null else readRegionalServers().also { regionalServersRead = true },
+            reportFor = reportFor,
+        )
+    }
 
-        status = statusUi(sdkSettings, device?.dnsResolverStatus, nextSelection?.presetId)
+    /** A reading, on the main thread. */
+    private fun publish(reading: DnsSettingsReading) {
+        settings = reading.settings
+        selection = reading.selection
+        selectionPresetId = reading.selection?.presetId
+        selectedPreset = reading.selectedPreset
+        picks = reading.picks
+        status = reading.status
+        connectedCountryCode = reading.connectedCountryCode
+        connectedCountryName = reading.connectedCountryName
+        reading.regionalServers?.let { regionalServers = it }
+        if (deviceReports.answers(reading.reportFor)) {
+            reported = true
+        }
+    }
+
+    /** The regional dns servers, a fixed list. Off the main thread. */
+    private fun readRegionalServers(): List<RegionalDnsSuggestionUi> {
+        val servers = mutableListOf<RegionalDnsSuggestionUi>()
+        val list = Sdk.getRegionalDnsServers()
+        if (list != null) {
+            val n = list.len()
+            for (i in 0 until n) {
+                val server = list.get(i) ?: continue
+                servers.add(
+                    RegionalDnsSuggestionUi(
+                        countryCode = server.countryCode,
+                        name = server.name,
+                        ipv4 = server.ipv4,
+                    )
+                )
+            }
+        }
+        return servers
     }
 
     // what the sdk shows for the settings in force and the device's resolver
@@ -323,8 +409,13 @@ class DnsSettingsViewModel @Inject constructor(
      * another preset never shows under the selected one.
      */
     fun refreshBlockedCount() {
+        statusSnapshot.request()
+    }
+
+    /** The status alone, with the blocked count, off the main thread (refreshBlockedCount). */
+    private fun readStatus(): DnsStatusUi {
         val device = deviceManager.device
-        status = statusUi(currentSdkSettings(), device?.dnsResolverStatus, selection?.presetId)
+        return statusUi(currentSdkSettings(), device?.dnsResolverStatus, selectionPresetId)
     }
 
     /**
@@ -427,7 +518,7 @@ class DnsSettingsViewModel @Inject constructor(
         if (!deviceManager.applyDnsResolverSettings(sdkSettings)) {
             return false
         }
-        refresh(deviceManager.device)
+        settingsSnapshot.request()
         return true
     }
 

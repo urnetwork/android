@@ -1347,6 +1347,7 @@
     <string name="referral_bonus_applied">Referentiecode toegepast</string>
     <string name="referral_code">Referentiecode</string>
     <string name="referral_code_capped">Deze code is al gebruikt</string>
+    <string name="referral_code_check_failed">Deze code kon niet worden gecontroleerd. Hij wordt gecontroleerd wanneer je je netwerk aanmaakt.</string>
     <string name="referral_code_optional">Referentiecode (optioneel)</string>
     <string name="referral_network">Referentienetwerk</string>
     <string name="referral_network_updated">Referentienetwerk bijgewerkt</string>
@@ -1355,7 +1356,7 @@
     <string name="referral_panel_none">Nog geen vrienden. Deel je code en zie de kroon verschijnen. 👑</string>
     <string name="referral_points">Doorverwijzingspunten</string>
     <string name="referral_royal_welcome">Een koninklijk welkom!</string>
-    <string name="referral_royal_welcome_detail">Verwijzing bevestigd — jij en je vriend krijgen elk +%1$d GiB/dag aan gratis data, levenslang.</string>
+    <string name="referral_royal_welcome_bonuses">Verwijzing bevestigd — jij krijgt +%1$d GiB/dag en je vriend krijgt +%2$d GiB/dag aan gratis data, levenslang.</string>
     <string name="referral_royalty">Jij bent een verwijzingskampioen!</string>
     <string name="referral_share_message">Doe met me mee op URnetwork! Download de app en voer bij het aanmelden referentiecode %1$s in.</string>
     <string name="referrals">Verwijzingen</string>
@@ -1611,10 +1612,12 @@
     <string name="stay">Blijven</string>
     <string name="stay_in_touch">Blijf in contact</string>
     <string name="stay_on_this_exit">Bij deze exit blijven</string>
+    <string name="stay_on_this_exit_extender_note">Houdt het IP-adres van deze provider en de extender aan totdat een van beide offline gaat.</string>
     <string name="stay_on_this_exit_note">Houdt het IP-adres van deze provider aan totdat die offline gaat.</string>
     <string name="stay_private">Blijf\nvolledig\nprivé en\nanoniem</string>
     <string name="stay_private_description">Blijf volledig privé en anoniem met URnetwork</string>
     <string name="staying_on_this_exit">Je blijft bij deze exit. Als die offline gaat, kies dan een andere locatie.</string>
+    <string name="staying_on_this_exit_through_extender">Je blijft bij deze exit via extender %1$s. Als een van beide offline gaat, kies dan een andere locatie.</string>
     <string name="step_in">Stap het internet binnen zoals het hoort te zijn.</string>
     <string name="step_into_the_internet">Stap het internet in\nzoals het hoort te zijn.</string>
     <string name="step_one">Stap 1</string>
@@ -1738,6 +1741,7 @@
     <string name="verification_code_sent_2">Verificatiecode verzonden.</string>
     <string name="verified_project_on">Geverifieerd project op %1$s</string>
     <string name="verify_error">Er is iets misgegaan. Probeer het opnieuw.</string>
+    <string name="verify_input_invalid">Er was een probleem met het verifiëren van je verificatiecode.</string>
     <string name="verify_seeker">Seeker verifiëren</string>
     <string name="verify_seeker_token_btn">Verifieer je Seeker Pre-Order Token</string>
     <string name="verify_send_error">Failed</string>
@@ -1779,6 +1783,7 @@
     <string name="vless_user_id">Gebruikers-ID (UUID)</string>
     <string name="vpn_notification_protected">Beschermd · %1$s</string>
     <string name="wait_for_refresh">Wachten op vernieuwing</string>
+    <string name="waiting_for_this_exit_through_extender">Wachten op deze exit via extender %1$s.</string>
     <string name="wallet">Wallet</string>
     <string name="wallet_blocked">Deze wallet kan niet met URnetwork worden gebruikt.</string>
     <string name="wallet_connected_to_protocol">Verbonden met het UR-protocol. Claims komen hier terecht. Alpha bouwt zich op vanaf de epoch na het koppelen.</string>

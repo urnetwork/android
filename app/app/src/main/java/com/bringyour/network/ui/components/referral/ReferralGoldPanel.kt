@@ -264,7 +264,7 @@ fun ReferralGoldPanel(
                             id = R.plurals.referral_crowned_congrats,
                             count = totalReferrals.toInt(),
                             totalReferrals.toInt(),
-                            terms.earnedGibPerDay(totalReferrals)
+                            LocalReferralEarnedGibPerDay.current.toInt()
                         ),
                         style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.SemiBold),
                         color = ReferralGoldText
