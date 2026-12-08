@@ -344,9 +344,9 @@ class HotspotProxyDevicesWiringTest {
 
     /**
      * The device the link named comes first in its list, outlined, selected for
-     * assistive tech and scrolled into view, and is cleared once seen: as the
-     * screen hides after showing it, or as its sheet opens
-     * (HotspotProxyFocusSeen).
+     * assistive tech and scrolled into view. The controller clears it, at the
+     * stop that ends the showing in which the screen showed it (sdk
+     * ProxyViewController); the view model never clears it itself.
      */
     @Test
     fun theFocusDeviceIsShownFirstMarkedAndClearedOnceSeen() {
@@ -372,15 +372,9 @@ class HotspotProxyDevicesWiringTest {
             "LaunchedEffect(focused) { if (focused) { withFrameNanos { } bringIntoView.bringIntoView() } }")
 
         val viewModel = normalized(VIEW_MODEL)
-        assertInOrder("setVisible", body(viewModel, "fun setVisible("),
-            "if (focusSeen.visibilityChanged(visible, devices)) { proxyVc?.setFocusDeviceId(\"\") }",
-            "controllerOwner.setVisible(visible)")
-        assertInOrder("openDevice", body(viewModel, "fun openDevice("),
-            "if (focusSeen.deviceOpened(device.deviceId, devices)) { proxyVc?.setFocusDeviceId(\"\") }",
-            "sheet = HotspotProxyDeviceSheetFlow.opened(")
-        assertInOrder("update", body(viewModel, "private fun update("),
-            "devices = hotspotProxyDevicesUi(vc)", "focusSeen.devicesChanged(devices)")
-        assertEquals(2, count(viewModel, "setFocusDeviceId("))
+        assertTrue(body(viewModel, "fun setVisible(").contains("controllerOwner.setVisible(visible)"))
+        assertEquals(0, count(viewModel, "setFocusDeviceId("))
+        assertEquals(0, count(viewModel, "focusSeen"))
     }
 
     /**
