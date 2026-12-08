@@ -1347,6 +1347,7 @@
     <string name="referral_bonus_applied">已应用推荐奖励</string>
     <string name="referral_code">推荐码</string>
     <string name="referral_code_capped">此代码已被用完</string>
+    <string name="referral_code_check_failed">无法检查此代码。创建网络时会再次检查。</string>
     <string name="referral_code_optional">推荐码（可选）</string>
     <string name="referral_network">推荐网络</string>
     <string name="referral_network_updated">推荐网络已更新</string>
@@ -1355,7 +1356,7 @@
     <string name="referral_panel_none">还没有好友——分享你的推荐码，皇冠即将出现。👑</string>
     <string name="referral_points">推荐积分</string>
     <string name="referral_royal_welcome">王者般的欢迎！</string>
-    <string name="referral_royal_welcome_detail">推荐已确认——你和好友每人每天获得 +%1$d GiB 免费流量，终身有效。</string>
+    <string name="referral_royal_welcome_bonuses">推荐已确认——你每天获得 +%1$d GiB，好友每天获得 +%2$d GiB 免费流量，终身有效。</string>
     <string name="referral_royalty">你是推荐王者！</string>
     <string name="referral_share_message">快来 URnetwork 和我一起！下载应用，注册时输入推荐码 %1$s。</string>
     <string name="referrals">推荐</string>

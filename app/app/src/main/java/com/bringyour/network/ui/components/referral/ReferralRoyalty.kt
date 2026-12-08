@@ -351,7 +351,12 @@ fun RoyalWelcomeContent(
             Spacer(modifier = Modifier.padding(top = 8.dp))
 
             Text(
-                stringResource(id = R.string.referral_royal_welcome_detail, LocalReferralTerms.current.bonusGibPerDay),
+                // you get the referred bonus, your friend the bonus per referral
+                stringResource(
+                    id = R.string.referral_royal_welcome_bonuses,
+                    LocalReferralTerms.current.referredBonusGibPerDay,
+                    LocalReferralTerms.current.bonusGibPerDay,
+                ),
                 style = MaterialTheme.typography.bodyLarge,
                 color = TextPrimary,
                 textAlign = TextAlign.Center

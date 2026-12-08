@@ -1,7 +1,7 @@
 package com.bringyour.network.ui.components
 
 import com.bringyour.network.ui.components.referral.LocalReferralCountLoad
-import com.bringyour.network.ui.components.referral.LocalReferralTerms
+import com.bringyour.network.ui.components.referral.LocalReferralEarnedGibPerDay
 import com.bringyour.network.ui.components.referral.ReferralBonusLine
 import com.bringyour.network.ui.components.referral.referralBonusLine
 import com.bringyour.network.ui.shared.models.SectionLoad
@@ -300,7 +300,7 @@ fun UsageBar(
             val line = referralBonusLine(
                 load = referralCountLoad,
                 totalReferrals = totalReferrals,
-                terms = LocalReferralTerms.current,
+                earnedGibPerDay = LocalReferralEarnedGibPerDay.current,
             )
             Text(
                 if (line is ReferralBonusLine.Earned) {
