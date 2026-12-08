@@ -80,8 +80,8 @@ import com.bringyour.network.ui.theme.Pink
 import com.bringyour.network.ui.theme.URNetworkTheme
 import com.bringyour.network.ui.theme.PageBackground
 import com.bringyour.network.ui.theme.DisabledIcon
-import com.bringyour.network.ui.theme.OnAccent
 import com.bringyour.network.ui.theme.TextPrimary
+import com.bringyour.network.ui.theme.labelOnButtonBlue
 import com.bringyour.network.ui.components.tabletReadableColumn
 import com.bringyour.sdk.Sdk
 import kotlinx.coroutines.delay
@@ -209,7 +209,7 @@ fun FeedbackScreen(
                                 imageVector = Icons.AutoMirrored.Filled.ArrowForward,
                                 contentDescription = null,
                                 modifier = Modifier.size(16.dp),
-                                tint = if (isSendEnabled) OnAccent else DisabledIcon
+                                tint = if (isSendEnabled) labelOnButtonBlue(buttonTextStyle) else DisabledIcon
                             )
                         }
                     }

@@ -38,8 +38,8 @@ import com.bringyour.network.ui.shared.viewmodels.PostQuantumIdentityViewModel
 import com.bringyour.network.ui.shared.viewmodels.ProviderIdentityRowUi
 import com.bringyour.network.ui.shared.viewmodels.formatIdentityKeyHashForShare
 import com.bringyour.network.ui.theme.TextMuted
-import com.bringyour.network.ui.theme.OnAccent
 import com.bringyour.network.ui.theme.TextPrimary
+import com.bringyour.network.ui.theme.labelOnButtonBlue
 import com.bringyour.sdk.Sdk
 import java.io.File
 
@@ -135,7 +135,7 @@ fun PostQuantumIdentityShareDialog(
                         Icon(
                             imageVector = Icons.Filled.Share,
                             contentDescription = null,
-                            tint = OnAccent,
+                            tint = labelOnButtonBlue(buttonTextStyle),
                             modifier = Modifier.size(18.dp)
                         )
                         Spacer(modifier = Modifier.width(8.dp))

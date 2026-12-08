@@ -71,7 +71,7 @@ import com.bringyour.network.ui.theme.URNetworkTheme
 import com.bringyour.network.ui.theme.TextMuted
 import com.bringyour.network.ui.theme.PageBackground
 import com.bringyour.network.ui.theme.DisabledIcon
-import com.bringyour.network.ui.theme.OnAccent
+import com.bringyour.network.ui.theme.labelOnButtonBlue
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
@@ -278,7 +278,7 @@ fun LoginPasswordForm(
                     imageVector = Icons.AutoMirrored.Filled.ArrowForward,
                     contentDescription = null,
                     modifier = Modifier.size(16.dp),
-                    tint = if (!inProgress) OnAccent else DisabledIcon
+                    tint = if (!inProgress) labelOnButtonBlue(buttonTextStyle) else DisabledIcon
                 )
             }
         }

@@ -75,7 +75,7 @@ import androidx.compose.ui.unit.TextUnit
 import com.bringyour.network.ui.theme.URNetworkTheme
 import com.bringyour.network.ui.theme.PageBackground
 import com.bringyour.network.ui.theme.DisabledIcon
-import com.bringyour.network.ui.theme.OnAccent
+import com.bringyour.network.ui.theme.labelOnButtonBlue
 import com.bringyour.network.ui.wallet.bittensorSignatureMismatchText
 import com.bringyour.network.ui.wallet.bittensorSignatureMismatchWallet
 import kotlinx.coroutines.Job
@@ -717,7 +717,7 @@ private fun NetworkCreateForm(
                     imageVector = Icons.AutoMirrored.Filled.ArrowForward,
                     contentDescription = null,
                     modifier = Modifier.size(16.dp),
-                    tint = if (isBtnEnabled) OnAccent else DisabledIcon
+                    tint = if (isBtnEnabled) labelOnButtonBlue(buttonTextStyle) else DisabledIcon
                 )
             }
 
