@@ -115,13 +115,16 @@ private const val ADVANCED_DISABLED_ALPHA = 0.38f
 @Composable
 fun AdvancedSettingsRow(
     navController: NavController,
-    // Fixed IP is on: the editor's backup row works
-    fixedIp: Boolean,
     isPro: Boolean,
     viewModel: AdvancedSettingsViewModel = hiltViewModel(),
 ) {
     var editorOpen by rememberSaveable { mutableStateOf(false) }
-    val chipTexts = viewModel.chips.mapNotNull { advancedChipText(it) }
+    // the panel, while the row shows: the row's chips, and all of the editor
+    DisposableEffect(viewModel) {
+        viewModel.openPanel()
+        onDispose { viewModel.closePanel() }
+    }
+    val chipTexts = advancedSummaryChips(viewModel.snapshot?.chips).mapNotNull { advancedChipText(it) }
 
     HorizontalDivider(color = MainBorderBase)
 
@@ -164,7 +167,6 @@ fun AdvancedSettingsRow(
         AdvancedSettingsSheet(
             viewModel = viewModel,
             navController = navController,
-            fixedIp = fixedIp,
             isPro = isPro,
             onDismiss = { editorOpen = false },
         )
@@ -193,6 +195,17 @@ private fun advancedChipText(chip: AdvancedSummaryChip): String? = when (chip.ki
     else -> null
 }
 
+/**
+ * The note under a greyed row, for its reason (Sdk.AdvancedRowReason*): null
+ * for a row that picks, and for a reason this app does not know.
+ */
+@Composable
+private fun advancedRowReasonText(reason: String): String? = when (reason) {
+    Sdk.AdvancedRowReasonUniqueIp -> stringResource(id = R.string.advanced_unused_with_unique_ip)
+    Sdk.AdvancedRowReasonFixedIpOff -> stringResource(id = R.string.advanced_works_with_fixed_ip_on)
+    else -> null
+}
+
 @Composable
 private fun AdvancedChip(text: String) {
     Text(
@@ -211,8 +224,8 @@ private fun AdvancedChip(text: String) {
  * The Advanced editor (design, AdvancedEditor.dc.html): providers, exit type
  * (Pro), speed check, mobile carrier, excluded locations and Fixed IP's
  * backup; Reset to defaults and Done. It draws the sdk's Advanced panel
- * (AdvancedSettingsViewController, through AdvancedSettingsViewModel), held
- * while the editor shows: every value, bound, list and state is its
+ * (AdvancedSettingsViewController, through AdvancedSettingsViewModel), which
+ * the row holds open: every value, bound, list, state and greyed row is its
  * snapshot's, and every change is its action. Without Pro, turning on an exit
  * type opens the upgrade screen, as the app's other Pro features do.
  */
@@ -221,7 +234,6 @@ private fun AdvancedChip(text: String) {
 fun AdvancedSettingsSheet(
     viewModel: AdvancedSettingsViewModel,
     navController: NavController,
-    fixedIp: Boolean,
     isPro: Boolean,
     onDismiss: () -> Unit,
 ) {
@@ -238,12 +250,6 @@ fun AdvancedSettingsSheet(
     var carrierPickerOpen by rememberSaveable { mutableStateOf(false) }
     var backupPickerOpen by rememberSaveable { mutableStateOf(false) }
     val snapshot = viewModel.snapshot
-
-    // the panel's controller, while the editor shows
-    DisposableEffect(viewModel) {
-        viewModel.openEditor()
-        onDispose { viewModel.closeEditor() }
-    }
 
     FoldSafeModalBottomSheet(
         onDismissRequest = onDismiss,
@@ -298,12 +304,12 @@ fun AdvancedSettingsSheet(
                         label = stringResource(id = R.string.advanced_carrier),
                         value = snapshot.carrierName.ifEmpty { stringResource(id = R.string.advanced_carrier_any) },
                         onClick = { carrierPickerOpen = true },
-                        // a unique exit ignores the carrier (the snapshot has
-                        // no field of its own for it yet)
-                        enabled = !snapshot.uniqueIp,
+                        enabled = snapshot.carrierEnabled,
                     )
-                    if (snapshot.uniqueIp) {
-                        AdvancedNote(stringResource(id = R.string.advanced_unused_with_unique_ip))
+                    // a greyed row says why; else the server's word on carriers
+                    val carrierReason = advancedRowReasonText(snapshot.carrierReason)
+                    if (carrierReason != null) {
+                        AdvancedNote(carrierReason)
                     } else if (snapshot.exitFilterStatus == Sdk.ExitFilterStatusCarrierUnsupported) {
                         // the server does not filter by carrier yet
                         AdvancedStatus(stringResource(id = R.string.advanced_carrier_note))
@@ -323,22 +329,20 @@ fun AdvancedSettingsSheet(
                     AdvancedNote(stringResource(id = R.string.advanced_excluded_locations_note))
                 }
                 // the Fixed IP backup in every mode (owner, 2026-12-07): its
-                // row works where the sdk says the backup applies, with the
-                // drawer's Fixed IP on, and greys out otherwise, still showing
-                // the backup or None; a unique exit ignores the backup, with
-                // its own note
+                // row picks where the panel says it does and greys out
+                // otherwise, still showing the backup or None, over the reason
+                // it is greyed, or the backup's own note
                 AdvancedSection(title = stringResource(id = R.string.advanced_fixed_ip_backup)) {
                     AdvancedLinkRow(
                         label = stringResource(id = R.string.advanced_backup_exit),
                         value = snapshot.fixedIpBackup?.let { locationDisplayName(it) }
                             ?: stringResource(id = R.string.none),
                         onClick = { backupPickerOpen = true },
-                        enabled = snapshot.fixedIpBackupAvailable && fixedIp && !snapshot.uniqueIp,
+                        enabled = snapshot.fixedIpBackupEnabled,
                     )
                     AdvancedNote(
-                        stringResource(
-                            id = if (snapshot.uniqueIp) R.string.advanced_unused_with_unique_ip else R.string.advanced_fixed_ip_backup_note
-                        )
+                        advancedRowReasonText(snapshot.fixedIpBackupReason)
+                            ?: stringResource(id = R.string.advanced_fixed_ip_backup_note)
                     )
                 }
             }
@@ -372,6 +376,11 @@ fun AdvancedSettingsSheet(
     }
 
     if (carrierPickerOpen && snapshot != null) {
+        // the panel asks for the carriers only while the picker shows
+        DisposableEffect(viewModel) {
+            viewModel.setCarriersWanted(true)
+            onDispose { viewModel.setCarriersWanted(false) }
+        }
         AdvancedCarrierPicker(
             snapshot = snapshot,
             choose = { carrierId, carrierName ->

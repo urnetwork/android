@@ -66,6 +66,7 @@
     <string name="advanced_unique_ip_note">Ağınızdaki başka hiçbir cihazın kullanmadığı bir çıkış.</string>
     <string name="advanced_unique_rate_limited">Çok fazla benzersiz çıkış değişikliği yapıldı. Lütfen daha sonra tekrar deneyin.</string>
     <string name="advanced_unused_with_unique_ip">Benzersiz IP açıkken kullanılmaz.</string>
+    <string name="advanced_works_with_fixed_ip_on">Sabit IP açıkken çalışır.</string>
     <string name="allow_local_connections">Yerel bağlantılara izin ver</string>
     <string name="allow_providing_cell">Hücresel ağda sağlamaya izin ver</string>
     <string name="allowed">İzin verildi</string>

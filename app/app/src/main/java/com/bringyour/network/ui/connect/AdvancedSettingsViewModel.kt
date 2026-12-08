@@ -15,20 +15,17 @@ import com.bringyour.sdk.AdvancedSpeedRowList
 import com.bringyour.sdk.AdvancedSummaryItemList
 import com.bringyour.sdk.ConnectLocation
 import com.bringyour.sdk.DeviceLocal
-import com.bringyour.sdk.LocalState
 import com.bringyour.sdk.Sub
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
 /**
  * One chip of the connect drawer's Advanced row: an item of the sdk's summary
- * of the advanced provider settings that differ from their defaults
- * (LocalState.GetAdvancedSummary, and the editor's snapshot's Chips), in the
- * editor's order. The row renders it with the app's strings; a kind it does
- * not know shows no chip.
+ * of the advanced provider settings that differ from their defaults (the
+ * panel snapshot's Chips), in the editor's order. The row renders it with the
+ * app's strings; a kind it does not know shows no chip.
  */
 data class AdvancedSummaryChip(
     // one of Sdk.AdvancedSummaryKind*
@@ -67,52 +64,43 @@ fun advancedSpeedRows(rows: AdvancedSpeedRowList?): List<AdvancedSpeedRow> =
     (0 until (rows?.len() ?: 0L)).mapNotNull { rows?.get(it) }
 
 /**
- * The connect drawer's Advanced row and its editor.
- *
- * The editor draws the sdk's Advanced panel, AdvancedSettingsViewController
+ * The connect drawer's Advanced row and its editor, both drawn from the sdk's
+ * Advanced panel, AdvancedSettingsViewController
  * (Device.OpenAdvancedSettingsViewController, sdk
- * advanced_settings_view_controller.go), which holds every rule of it: the
- * settings with their steppers' bounds, the chips, the carriers where the
- * connection would draw (asked for the connect location, with their loading
- * and failed states), Fixed IP's backup and whether it applies to the mode,
- * the exit filter status, and the speed check with its button and each row's
- * indicator, progress and tone. The editor opens the controller as it shows
- * ([openEditor]) and closes it as it goes away ([closeEditor]); a change of
- * the signed-in device while it shows opens it again on the new device. The
- * app draws the snapshot with its own strings and calls the controller's
- * actions, which return at once and run on the controller's goroutine in the
- * order made. Each snapshot reaches the main thread from the controller's
- * listener.
+ * advanced_settings_view_controller.go), which holds every rule of them: the
+ * settings with their steppers' bounds, the row's chips, the carriers where
+ * the connection would draw (asked only while the carrier picker wants them,
+ * with their loading and failed states), Fixed IP's backup, which rows pick
+ * and why a row is greyed, the exit filter status, and the speed check with
+ * its button and each row's indicator, progress and tone.
  *
- * The row's chips keep their source for now: the local state's summary
- * (LocalState.GetAdvancedSummary), read off the main thread whenever its
- * listener fires and when the signed-in device changes. The row shows with
- * the editor closed, when no controller is open.
+ * The panel is open while the row shows ([openPanel] to [closePanel]; the
+ * drawer's two arrangements may both hold it for a moment): it asks nothing
+ * of the network until the carrier picker wants the carriers
+ * ([setCarriersWanted]), and its first readout, taken as it opens, already
+ * carries the stored settings, bounds and chips. A change of the signed-in
+ * device while it is open opens it again on the new device. The app draws the
+ * snapshot with its own strings and calls the panel's actions, which return
+ * at once and run on the panel's goroutine in the order made. Each snapshot
+ * reaches the main thread from the panel's listener.
  */
 @HiltViewModel
 class AdvancedSettingsViewModel @Inject constructor(
     private val deviceManager: DeviceManager,
 ) : ViewModel() {
 
-    /** The row's chips, the local state's summary. Main thread. */
-    var chips by mutableStateOf<List<AdvancedSummaryChip>>(listOf())
-        private set
-
     /**
-     * The editor's panel as the controller last read it: null while the
-     * editor is closed; from the controller's opening, its readout. Main
-     * thread.
+     * The panel as the controller last read it: null while no row holds it;
+     * from the controller's opening, its readout. Main thread.
      */
     var snapshot by mutableStateOf<AdvancedSettingsSnapshot?>(null)
         private set
 
-    // the summary's reads, in order, off the main thread
-    private val chipReads = Channel<() -> Unit>(Channel.UNLIMITED)
-
     // main thread
-    private var chipsLocalState: LocalState? = null
-    private var chipsSub: Sub? = null
-    private var editorOpen = false
+    // the rows that show the panel
+    private var holders = 0
+    // the carrier picker shows
+    private var carriersWanted = false
     private var controller: AdvancedSettingsViewController? = null
     private var controllerDevice: DeviceLocal? = null
     private var controllerSub: Sub? = null
@@ -120,58 +108,40 @@ class AdvancedSettingsViewModel @Inject constructor(
     private val removeDeviceChangeListener: () -> Unit
 
     init {
-        viewModelScope.launch(Dispatchers.IO) {
-            for (read in chipReads) {
-                runCatching { read() }
-            }
-        }
         removeDeviceChangeListener = deviceManager.addDeviceChangeListener {
             viewModelScope.launch(Dispatchers.Main) { deviceChanged() }
         }
-        deviceChanged()
     }
 
     private fun deviceChanged() {
-        followChips()
         // the controller is of one device
-        if (editorOpen && deviceManager.device !== controllerDevice) {
+        if (0 < holders && deviceManager.device !== controllerDevice) {
             closeController()
             openController()
         }
     }
 
-    // follows the current local state's summary, and reads it
-    private fun followChips() {
-        val localState = deviceManager.asyncLocalState?.localState
-        if (localState !== chipsLocalState) {
-            chipsSub?.close()
-            chipsSub = localState?.addAdvancedProviderSettingsChangeListener {
-                readChips()
-            }
-            chipsLocalState = localState
-        }
-        readChips()
-    }
-
-    private fun readChips() {
-        chipReads.trySend {
-            val read = advancedSummaryChips(deviceManager.asyncLocalState?.localState?.advancedSummary)
-            viewModelScope.launch(Dispatchers.Main) {
-                chips = read
-            }
-        }
-    }
-
-    /** Opens the panel's controller, as the editor shows. Main thread. */
-    fun openEditor() {
-        editorOpen = true
+    /** Holds the panel open while a row shows it. Main thread. */
+    fun openPanel() {
+        holders += 1
         openController()
     }
 
-    /** Closes the panel's controller, as the editor goes away. Main thread. */
-    fun closeEditor() {
-        editorOpen = false
-        closeController()
+    /** Lets the panel go as a row goes away; the last one closes it. Main thread. */
+    fun closePanel() {
+        holders = maxOf(0, holders - 1)
+        if (holders == 0) {
+            closeController()
+        }
+    }
+
+    /**
+     * Whether the carrier picker shows: the panel asks for the carriers only
+     * while it does. Main thread.
+     */
+    fun setCarriersWanted(wanted: Boolean) {
+        carriersWanted = wanted
+        controller?.setCarriersWanted(wanted)
     }
 
     private fun openController() {
@@ -190,8 +160,11 @@ class AdvancedSettingsViewModel @Inject constructor(
             }
         }
         vc.start()
+        if (carriersWanted) {
+            vc.setCarriersWanted(true)
+        }
         // what the controller holds as it opens, drawn before its first
-        // event, so the editor never opens empty
+        // event, so the row and the editor never open empty
         snapshot = vc.snapshot
     }
 
@@ -278,9 +251,6 @@ class AdvancedSettingsViewModel @Inject constructor(
     override fun onCleared() {
         closeController()
         removeDeviceChangeListener()
-        chipsSub?.close()
-        chipsSub = null
-        chipReads.close()
         super.onCleared()
     }
 }
