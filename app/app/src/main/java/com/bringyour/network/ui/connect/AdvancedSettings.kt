@@ -96,8 +96,6 @@ import com.bringyour.network.ui.theme.TextMuted
 import com.bringyour.network.ui.theme.TextPrimary
 import com.bringyour.network.ui.theme.TextSubtle
 import com.bringyour.network.ui.theme.labelOnButtonBlue
-import com.bringyour.sdk.AdvancedSettingsSnapshot
-import com.bringyour.sdk.AdvancedSpeedRow
 import com.bringyour.sdk.ConnectLocation
 import com.bringyour.sdk.Sdk
 import java.text.NumberFormat
@@ -124,7 +122,7 @@ fun AdvancedSettingsRow(
         viewModel.openPanel()
         onDispose { viewModel.closePanel() }
     }
-    val chipTexts = advancedSummaryChips(viewModel.snapshot?.chips).mapNotNull { advancedChipText(it) }
+    val chipTexts = viewModel.snapshot?.chips.orEmpty().mapNotNull { advancedChipText(it) }
 
     HorizontalDivider(color = MainBorderBase)
 
@@ -316,7 +314,7 @@ fun AdvancedSettingsSheet(
                     }
                 }
                 AdvancedSection(title = stringResource(id = R.string.advanced_excluded_locations)) {
-                    val excluded = advancedSummaryChips(snapshot.chips)
+                    val excluded = snapshot.chips
                         .firstOrNull { it.kind == Sdk.AdvancedSummaryKindExcludedLocations }?.count ?: 0
                     AdvancedLinkRow(
                         label = stringResource(id = R.string.excluded_exit_locations),
@@ -408,7 +406,7 @@ fun AdvancedSettingsSheet(
 
 @Composable
 private fun AdvancedProvidersSection(
-    snapshot: AdvancedSettingsSnapshot,
+    snapshot: AdvancedSettingsReading,
     viewModel: AdvancedSettingsViewModel,
 ) {
     AdvancedSection(title = stringResource(id = R.string.site_app_providers)) {
@@ -432,7 +430,7 @@ private fun AdvancedProvidersSection(
 
 @Composable
 private fun AdvancedExitTypeSection(
-    snapshot: AdvancedSettingsSnapshot,
+    snapshot: AdvancedSettingsReading,
     isPro: Boolean,
     setResidentialOnly: (Boolean) -> Unit,
     setUniqueIp: (Boolean) -> Unit,
@@ -498,7 +496,7 @@ private fun AdvancedExitTypeSection(
  */
 @Composable
 private fun AdvancedSpeedCheckSection(
-    snapshot: AdvancedSettingsSnapshot,
+    snapshot: AdvancedSettingsReading,
     test: () -> Unit,
     // stops the running test
     stop: () -> Unit,
@@ -508,7 +506,7 @@ private fun AdvancedSpeedCheckSection(
 ) {
     val button = snapshot.speedButton
     val stopping = button == Sdk.ProviderSpeedButtonStop
-    val rows = advancedSpeedRows(snapshot.speedRows)
+    val rows = snapshot.speedRows
     AdvancedSection(title = stringResource(id = R.string.advanced_speed_check)) {
         AdvancedNote(stringResource(id = R.string.advanced_speed_check_note))
         // Test connected providers, and while a test runs Stop testing in the
@@ -547,7 +545,7 @@ private fun AdvancedSpeedCheckSection(
             val removeLabel = stringResource(id = R.string.advanced_remove_provider)
             Column(modifier = Modifier.fillMaxWidth()) {
                 rows.forEach { row ->
-                    val clientId = row.clientId?.idStr.orEmpty()
+                    val clientId = row.clientId
                     key(clientId) {
                         if (row.removable) {
                             SwipeToRevealRow(
@@ -595,7 +593,7 @@ private fun pendingValue(format: String): String = format.replace(Regex("%(\\d+\
  * the state or the values.
  */
 @Composable
-private fun AdvancedSpeedCheckRow(row: AdvancedSpeedRow) {
+private fun AdvancedSpeedCheckRow(row: AdvancedSpeedRowReading) {
     val place = row.place.ifEmpty { stringResource(id = R.string.provider_location_unknown) }
     val noAnswer = row.state == Sdk.ProviderSpeedStateNoAnswer
     val progress = row.indicatorProgress.toFloat()
@@ -867,7 +865,7 @@ private fun AdvancedLinkRow(
  */
 @Composable
 private fun AdvancedCarrierPicker(
-    snapshot: AdvancedSettingsSnapshot,
+    snapshot: AdvancedSettingsReading,
     // a carrier's id and name, both empty for any carrier
     choose: (String, String) -> Unit,
     // asks for the carriers again
@@ -890,7 +888,7 @@ private fun AdvancedCarrierPicker(
                     selected = snapshot.carrierId.isEmpty(),
                     choose = { choose("", "") },
                 )
-                for (carrier in advancedCarriers(snapshot.carriers)) {
+                for (carrier in snapshot.carriers) {
                     AdvancedCarrierChoice(
                         name = carrier.name,
                         providerCount = carrier.providerCount.toInt(),

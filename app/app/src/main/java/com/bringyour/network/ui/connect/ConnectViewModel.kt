@@ -7,6 +7,7 @@ import androidx.compose.animation.core.VectorConverter
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.referentialEqualityPolicy
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
@@ -130,7 +131,10 @@ internal constructor(
      */
     val outOfBalanceUpgrade: StateFlow<Boolean> = _outOfBalanceUpgrade
 
-    var selectedLocation by mutableStateOf<ConnectLocation?>(null)
+    // each location the sdk gives is a new value: by the generated equals a
+    // location whose exclusions alone changed is the one before (its
+    // ExcludeLocationIds is a list, which that equals does not compare)
+    var selectedLocation by mutableStateOf<ConnectLocation?>(null, referentialEqualityPolicy())
         private set
 
     // the selected location's name while the sdk says it has no post-quantum
@@ -156,7 +160,9 @@ internal constructor(
     var ipFamilyPoints by mutableStateOf<List<IpFamilyPoint>>(listOf())
         private set
 
-    var grid by mutableStateOf<ConnectGrid?>(null)
+    // the grid is a handle, the same only as itself: its generated equals has
+    // no field to compare, so any two grids are equal by it
+    var grid by mutableStateOf<ConnectGrid?>(null, referentialEqualityPolicy())
         private set
 
     // last published grid signature; skip redundant recomposition when the SDK
