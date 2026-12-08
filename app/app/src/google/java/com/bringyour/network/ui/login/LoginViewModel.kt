@@ -2,7 +2,6 @@ package com.bringyour.network.ui.login
 
 import com.bringyour.network.ui.connection_region.CantReachPrompt
 import android.content.Context
-import android.util.Patterns
 import com.bringyour.sdk.Sdk
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -58,13 +57,16 @@ class LoginViewModel @Inject constructor(
     var xAuthInProgress by mutableStateOf(false)
         private set
 
-    var isValidUserAuth by mutableStateOf(false)
+    // Continue is enabled: the field holds an email address, a phone number,
+    // or a phone number in a format the login does not send. One rule on every
+    // app (Sdk.classifyUserAuth).
+    var canContinue by mutableStateOf(false)
         private set
 
-    // the field holds a phone number in a format the login does not send
-    // (Sdk.isInvalidUserAuthPhone): Continue then says how to write it instead
-    // of sending it (apple#193, android#298)
-    var isInvalidPhone by mutableStateOf(false)
+    // the field holds a phone number in a format the login does not send:
+    // Continue then says how to write it instead of sending it (apple#193,
+    // android#298)
+    var continueShowsPhoneFormat by mutableStateOf(false)
         private set
 
     // Continue found such a number: the screen shows it in a snackbar, once
@@ -92,10 +94,9 @@ class LoginViewModel @Inject constructor(
 
         when {
             userAuthInProgress -> {}
-            !isValidUserAuth -> {
-                if (isInvalidPhone) {
-                    phoneFormatNotice = true
-                }
+            !canContinue -> {}
+            continueShowsPhoneFormat -> {
+                phoneFormatNotice = true
             }
             else -> {
                 val loginApp = ctx.applicationContext as? MainApplication
@@ -409,10 +410,9 @@ class LoginViewModel @Inject constructor(
         userAuth = filteredTextFieldValue
         loginError = null
 
-        isValidUserAuth = userAuth.text.isNotEmpty() &&
-                (Patterns.EMAIL_ADDRESS.matcher(userAuth.text).matches() ||
-                        Sdk.isValidUserAuthPhone(userAuth.text))
-        isInvalidPhone = !isValidUserAuth && Sdk.isInvalidUserAuthPhone(userAuth.text)
+        val classification = Sdk.classifyUserAuth(userAuth.text)
+        canContinue = classification.canContinue
+        continueShowsPhoneFormat = classification.continueShowsPhoneFormat
     }
 
     init {
