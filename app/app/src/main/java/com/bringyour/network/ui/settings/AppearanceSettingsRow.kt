@@ -27,16 +27,12 @@ private val appearanceChoices = listOf(
 )
 
 /**
- * The Appearance setting (Settings, General): Dark, Light and Auto in the
- * segmented control the connect drawer uses for its window type, and the
- * line saying what Auto does. Auto is the default. A choice is kept and
- * recolors the app at once (AppAppearance.set).
+ * The Appearance setting (Settings, General): its title, the toggle
+ * ([AppearanceToggle]) and the line saying what Auto does. Dark is the
+ * default.
  */
 @Composable
 fun AppearanceSettingsRow() {
-    val context = LocalContext.current
-    val selected = AppAppearance.appearance
-
     Spacer(modifier = Modifier.height(12.dp))
 
     Text(
@@ -47,9 +43,29 @@ fun AppearanceSettingsRow() {
 
     Spacer(modifier = Modifier.height(8.dp))
 
-    SingleChoiceSegmentedButtonRow(
-        modifier = Modifier.fillMaxWidth()
-    ) {
+    AppearanceToggle(modifier = Modifier.fillMaxWidth())
+
+    Spacer(modifier = Modifier.height(8.dp))
+
+    Text(
+        stringResource(id = R.string.appearance_auto_note),
+        style = MaterialTheme.typography.bodySmall,
+        color = TextMuted
+    )
+}
+
+/**
+ * The appearance toggle: Dark, Light and Auto in the segmented control the
+ * connect drawer uses for its window type. Settings shows it, and so does the
+ * profile menu under the profile (AccountSwitcher). A choice is kept in the
+ * sdk and recolors the app at once (AppAppearance.set).
+ */
+@Composable
+fun AppearanceToggle(modifier: Modifier = Modifier) {
+    val context = LocalContext.current
+    val selected = AppAppearance.appearance
+
+    SingleChoiceSegmentedButtonRow(modifier = modifier) {
         appearanceChoices.forEachIndexed { index, (appearance, label) ->
             SegmentedButton(
                 shape = SegmentedButtonDefaults.itemShape(
@@ -66,12 +82,4 @@ fun AppearanceSettingsRow() {
             )
         }
     }
-
-    Spacer(modifier = Modifier.height(8.dp))
-
-    Text(
-        stringResource(id = R.string.appearance_auto_note),
-        style = MaterialTheme.typography.bodySmall,
-        color = TextMuted
-    )
 }

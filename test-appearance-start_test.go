@@ -177,7 +177,7 @@ func TestAppearanceAppliedAtTheStart(t *testing.T) {
 	appearanceStartInOrder(t, "applyAtStart", start,
 		"if (started) {",
 		"started = true",
-		"val mirrored = readMirror(context) ?: return",
+		"val mirrored = readMirror(context) ?: Appearance.Dark",
 		"if (!known) {",
 		"appearance = mirrored",
 		"applyNightMode(context, mirrored)",

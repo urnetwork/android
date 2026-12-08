@@ -18,8 +18,9 @@ import com.bringyour.network.MainApplication
 import java.util.concurrent.Executors
 
 /**
- * The Appearance setting (Settings, General): the dark theme, the light
- * theme, or Auto, which follows the device's dark mode. Auto is the default.
+ * The Appearance setting (Settings, General, and the profile menu): the dark
+ * theme, the light theme, or Auto, which follows the device's dark mode. Dark
+ * is the default (owner, 2026-12-07: "The default app should be dark mode").
  */
 enum class Appearance(
     /** The value as it is kept: "dark", "light" or "auto", the sdk's words. */
@@ -37,9 +38,9 @@ enum class Appearance(
     }
 
     companion object {
-        /** The appearance a kept value names: an absent or unknown one is Auto. */
+        /** The appearance a kept value names: an absent or unknown one is Dark. */
         fun fromStored(stored: String?): Appearance =
-            entries.firstOrNull { it.stored == stored } ?: Auto
+            entries.firstOrNull { it.stored == stored } ?: Dark
     }
 }
 
@@ -47,7 +48,7 @@ enum class Appearance(
  * The appearance setting and the theme it gives the app's windows.
  *
  * The setting lives in the sdk's local state (LocalState.GetAppearance and
- * SetAppearance: "dark", "light" or "auto", auto by default and when unreadable;
+ * SetAppearance: "dark", "light" or "auto", dark by default and when unreadable;
  * device-level, kept across a sign-out and readable signed out). It is read
  * once per process, as soon as the network space's local state exists, and
  * from then on [appearance] is the value: a choice here is drawn at once and
@@ -59,8 +60,9 @@ enum class Appearance(
  * whenever the value changes (a choice, or a read of the sdk that differs),
  * because the sdk is not ready when the process starts and the system draws
  * the starting window before any of it. At the start ([applyAtStart], from
- * Application.onCreate before any activity) the mirror is the app's night
- * mode: the platform's per-app night mode on Android 12 and later
+ * Application.onCreate before any activity) the mirror, or Dark when there is
+ * none yet (a fresh install), is the app's night mode: the platform's per-app
+ * night mode on Android 12 and later
  * (UiModeManager.setApplicationNightMode, which the system keeps and draws
  * the next start's starting window with), AppCompat's default night mode
  * before (the app's windows from their creation). The same is applied on
@@ -85,10 +87,10 @@ object AppAppearance {
     private const val MIRROR_KEY = "appearance"
 
     /**
-     * The setting: the mirror's until the sdk is read, else Auto; snapshot
-     * state for the Settings row.
+     * The setting: the mirror's until the sdk is read, else Dark, the
+     * default; snapshot state for the Settings row and the profile menu.
      */
-    var appearance: Appearance by mutableStateOf(Appearance.Auto)
+    var appearance: Appearance by mutableStateOf(Appearance.Dark)
         private set
 
     // whether [appearance] holds the kept value: read from the sdk, or chosen here
@@ -101,17 +103,18 @@ object AppAppearance {
     private val writer = Executors.newSingleThreadExecutor()
 
     /**
-     * At the process's start, before any activity: the mirrored setting as
-     * the app's night mode and as [appearance] until the sdk is read. Once per
-     * process; an activity created first (a process the VPN service started)
-     * applies it itself.
+     * At the process's start, before any activity: the mirrored setting, or
+     * Dark with no mirror yet, as the app's night mode and as [appearance]
+     * until the sdk is read, so a fresh install is dark from its first frame
+     * and never follows the device. Once per process; an activity created
+     * first (a process the VPN service started) applies it itself.
      */
     fun applyAtStart(context: Context) {
         if (started) {
             return
         }
         started = true
-        val mirrored = readMirror(context) ?: return
+        val mirrored = readMirror(context) ?: Appearance.Dark
         if (!known) {
             appearance = mirrored
         }
