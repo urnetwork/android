@@ -1,6 +1,6 @@
 <!-- The connector glyph at the center of an extender share code
      (EXTENDER.md K7), in black and white so it stays legible against the
-     code's modules. The paths are connector_globe.xml's; only the colors
+     code's modules. The paths are the connect globe's (ConnectGlobe.kt); only the colors
      differ: the connector shape is a solid white plate here rather than the
      widget's 4% tint, so the code's modules never show through it, and the
      same drawable tinted black one size up draws the 4 dp outline around it. -->

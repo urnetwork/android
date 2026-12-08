@@ -55,6 +55,7 @@
     <string name="advanced_speed_check_note">Bağlı her sağlayıcı üzerinden gecikmeyi ve hızı ölçün, ardından yavaş olanları çıkarın.</string>
     <string name="advanced_speed_connect_first">Sağlayıcılarınızı test etmek için bağlanın.</string>
     <string name="advanced_speed_no_answer">Yanıt yok</string>
+    <string name="advanced_speed_slow">Yavaş</string>
     <string name="advanced_speed_testing_latency">Gecikme test ediliyor…</string>
     <string name="advanced_speed_testing_speed">Hız test ediliyor…</string>
     <string name="advanced_speed_waiting">Bekliyor</string>

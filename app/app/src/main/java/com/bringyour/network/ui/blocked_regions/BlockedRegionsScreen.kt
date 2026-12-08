@@ -1,5 +1,6 @@
 package com.bringyour.network.ui.blocked_regions
 
+import com.bringyour.network.ui.components.URSnackbarHost
 import com.bringyour.network.ui.components.rememberFoldSafeSheetState
 import com.bringyour.network.ui.components.tabletReadableColumn
 import androidx.compose.foundation.background
@@ -25,7 +26,6 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBarDefaults
@@ -91,7 +91,7 @@ fun BlockedRegionsScreen(
 
     Scaffold(
         snackbarHost = {
-            SnackbarHost(hostState = snackbarHostState)
+            URSnackbarHost(hostState = snackbarHostState)
         },
         topBar = {
             CenterAlignedTopAppBar(

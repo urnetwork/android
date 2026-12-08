@@ -40,6 +40,7 @@ import androidx.compose.ui.unit.sp
 import com.bringyour.network.R
 import com.bringyour.network.ui.components.ButtonStyle
 import com.bringyour.network.ui.components.URButton
+import com.bringyour.network.ui.components.FocusRingOutset
 import com.bringyour.network.ui.components.focusRing
 import com.bringyour.network.ui.theme.InkBlack
 import com.bringyour.network.ui.theme.WhiteFill
@@ -154,7 +155,7 @@ private fun LoginTile(method: LoginMethod, enabled: Boolean, modifier: Modifier)
         modifier = modifier
             .height(64.dp)
             // the keyboard's ring sits outside the white tile, where it shows
-            .focusRing(shape = RoundedCornerShape(15.dp), outset = 3.dp)
+            .focusRing(shape = RoundedCornerShape(16.dp), outset = FocusRingOutset)
             .clip(RoundedCornerShape(12.dp))
             .background(WhiteFill)
             .alpha(if (active || method.processing) 1f else 0.5f)

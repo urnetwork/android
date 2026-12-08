@@ -56,6 +56,15 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.repeatOnLifecycle
 import com.bringyour.network.R
+import com.bringyour.network.ui.theme.ConnectShapeHover
+import androidx.compose.material3.ripple
+import androidx.compose.foundation.interaction.collectIsHoveredAsState
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.vector.rememberVectorPainter
+import com.bringyour.network.ui.theme.ConnectGridLine
+import com.bringyour.network.ui.theme.ConnectGlobeWash
+import com.bringyour.network.ui.theme.ConnectedDotRing
 import com.bringyour.network.ui.components.focusRing
 import com.bringyour.network.ui.shared.models.ConnectStatus
 import com.bringyour.network.ui.theme.ButtonBlue
@@ -67,7 +76,6 @@ import com.bringyour.network.ui.theme.ConnectShape
 import com.bringyour.network.ui.theme.ConnectRingGap
 import com.bringyour.network.ui.theme.TextPrimary
 import com.bringyour.network.ui.theme.PageBackground
-import com.bringyour.network.ui.theme.URTheme
 import com.bringyour.network.utils.isTv
 import com.bringyour.sdk.ConnectGrid
 import com.bringyour.sdk.Id
@@ -136,6 +144,12 @@ fun ConnectButton(
         }
     }
 
+    // the shape under the pointer: the ladder's top in the light theme (light
+    // theme review, 2026-12-07), as it is in the dark theme; a press keeps
+    // Material's ripple
+    val shapeInteraction = remember { MutableInteractionSource() }
+    val shapeHovered by shapeInteraction.collectIsHoveredAsState()
+
     Box(
         modifier = Modifier
             .size(if (isTv()) 128.dp else 256.dp)
@@ -145,14 +159,18 @@ fun ConnectButton(
             // outside its square, so the clip below leaves it whole
             .focusRing(shape = CircleShape, outset = 6.dp)
             .clipToBounds()
-            .background(color = ConnectShape)
+            .background(color = if (shapeHovered) ConnectShapeHover else ConnectShape)
     ) {
         Box(
             modifier = Modifier
                 .fillMaxSize()
                 // Enter and Space press it as a tap does
                 .pointerHoverIcon(PointerIcon.Hand)
-                .clickable(onClick = onClick)
+                .clickable(
+                    interactionSource = shapeInteraction,
+                    indication = ripple(),
+                    onClick = onClick,
+                )
                 .semantics { if (description != null) contentDescription = description }
                 .zIndex(0f)
         ) {
@@ -298,11 +316,12 @@ private fun ConnectingButtonContent(
             enter = fadeIn(),
             exit = fadeOut(),
         ) {
+            // the globe in the theme's colors: its wash and its grid's lines
+            val wash = ConnectGlobeWash
+            val line = ConnectGridLine
+            val globe = remember(wash, line) { connectGlobe(wash, line) }
             Image(
-                // the light theme's globe: an ink wash and grey lines
-                painter = painterResource(
-                    id = if (URTheme.colors.isDark) R.drawable.connector_globe else R.drawable.connector_globe_light
-                ),
+                painter = rememberVectorPainter(globe),
                 contentDescription = null
             )
         }
@@ -708,13 +727,25 @@ fun GridCanvas(
                         )
                     }
 
-                    // the overlaying big dots on connection success
+                    // the overlaying big dots on connection success, each with a
+                    // 1dp ring of ink at 24% in the light theme, where the
+                    // brand's light circles meet the white shape (none in the
+                    // dark theme)
+                    val ring = ConnectedDotRing
                     animatedSuccessPoints.forEach { point ->
                         drawCircle(
                             color = point.color(),
                             radius = point.radius,
                             center = point.center.value
                         )
+                        if (ring.alpha != 0f) {
+                            drawCircle(
+                                color = ring,
+                                radius = point.radius,
+                                center = point.center.value,
+                                style = Stroke(width = 1.dp.toPx()),
+                            )
+                        }
                     }
                 }
             }

@@ -55,6 +55,7 @@
     <string name="advanced_speed_check_note">연결된 각 제공자를 통해 지연 시간과 속도를 측정한 다음 느린 제공자를 제외합니다.</string>
     <string name="advanced_speed_connect_first">제공자를 테스트하려면 연결하세요.</string>
     <string name="advanced_speed_no_answer">응답 없음</string>
+    <string name="advanced_speed_slow">느림</string>
     <string name="advanced_speed_testing_latency">지연 시간 테스트 중…</string>
     <string name="advanced_speed_testing_speed">속도 테스트 중…</string>
     <string name="advanced_speed_waiting">대기 중</string>

@@ -31,6 +31,7 @@ import com.bringyour.network.ui.theme.URNetworkTheme
 import com.bringyour.network.ui.theme.PageBackground
 import com.bringyour.network.ui.theme.ButtonBlue
 import com.bringyour.network.ui.theme.SwitchHighlight
+import com.bringyour.network.ui.theme.URTheme
 
 // credit to https://stackoverflow.com/a/70567213/3703043
 /**
@@ -74,6 +75,7 @@ fun URSwitch(
     }
 
     val backgroundColor by animateColorAsState(targetValue = targetBackgroundColor, label = "")
+    val darkTheme = URTheme.colors.isDark
     val interactionSource = remember { MutableInteractionSource() }
     val isFocused by interactionSource.collectIsFocusedAsState()
     val isHovered by interactionSource.collectIsHoveredAsState()
@@ -90,7 +92,7 @@ fun URSwitch(
     Box(
         modifier = Modifier
             .minimumInteractiveComponentSize()
-            .focusRing(shape = RoundedCornerShape(50), outset = 4.dp)
+            .focusRing(shape = RoundedCornerShape(50), outset = FocusRingOutset)
             .size(width = width, height = height)
             .then(if (enabled) Modifier.pointerHoverIcon(PointerIcon.Hand) else Modifier)
             .toggleable(
@@ -108,7 +110,15 @@ fun URSwitch(
                 .matchParentSize()
         ) {
 
-            val focusBackgroundColor = if (isHighlighted) backgroundColor.copy(alpha = 0.5f) else backgroundColor
+            // under a pointer or focus a checked track fades in the dark theme;
+            // in the light one it takes the highlight's deep blue, which keeps
+            // 5.95:1 where the fade fell to 1.9:1 (light theme review)
+            val focusBackgroundColor = when {
+                !isHighlighted -> backgroundColor
+                darkTheme -> backgroundColor.copy(alpha = 0.5f)
+                checked && enabled -> SwitchHighlight
+                else -> backgroundColor
+            }
 
             drawRoundRect(
                 color = focusBackgroundColor,

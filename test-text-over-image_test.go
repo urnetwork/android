@@ -1,6 +1,11 @@
 package main
 
 import (
+	"crypto/sha256"
+	"encoding/hex"
+	"image"
+	_ "image/jpeg"
+	_ "image/png"
 	"math"
 	"os"
 	"path/filepath"
@@ -317,6 +322,8 @@ func TestOnImageTextIsLightInBothThemes(t *testing.T) {
 		// the light theme: behind the letters, each blur a layer of the glyphs
 		"modifier.drawBehind {",
 		"val glyphs = layout ?: return@drawBehind",
+		// the outline first, then each blur
+		"drawStyle = Stroke(width = OnImageHaloStroke.toPx(), join = StrokeJoin.Round),",
 		"for (blur in OnImageHaloBlurs) {",
 		"drawText(",
 		"glyphs,",
@@ -519,5 +526,269 @@ func TestTextOverImagesTakesTheOnImageStyle(t *testing.T) {
 	// preview
 	if underText != 3*2*3+3 {
 		t.Errorf("read %d texts over the carousel's paintings, want %d", underText, 3*2*3+3)
+	}
+}
+
+// ---------------------------------------------------------------- measured
+
+// The fixtures' sources (tests/fixtures/on-image/generate.py draws the
+// fixtures from them): a changed source draws the fixtures again.
+var onImageFixtureSources = map[string]string{
+	"app/app/src/main/res/drawable/onboarding_carousel_1.webp": "2fe4ef10b73c09b6d0fca2d0c935517307ae531c3f9accc50c2016dff252f548",
+	"app/app/src/main/res/drawable/onboarding_carousel_2.webp": "6d3d490e45b52666a44edb37836410a43a8763de918663f8957b3a3de47b6b09",
+	"app/app/src/main/res/drawable/onboarding_carousel_3.webp": "d88e7ce9eb511df5c39f9babb4a7b2e66f027f78cf9f8e309b10e2427df83991",
+	"app/app/src/main/res/font/abcgravity_extended.otf":        "d28293fe2d08af9b065e90f8863168b2b9b99c99285c714947344d610cb4bf5f",
+	"app/app/src/main/res/font/abcgravity_extra_condensed.otf": "06cd7ea98bc6ff29210891b581ce51ac4f0fd365c343f5d2c9307d3821a0bde6",
+	"app/app/src/main/res/drawable/connect_mask.xml":           "080fe28aed01a8149709bdf9fd80a7651cfdf222124e268ef2573d2631328bc4",
+}
+
+// the words the masks are drawn from, as strings.xml has them
+var onImageFixtureWords = map[string]string{
+	"see_world_content": `See all the\nworld\'s content`,
+	"stay_private":      `Stay\ncompletely\nprivate and\nanonymous`,
+	"build_right":       `Build the\ninternet the\nright way`,
+	"with_urnetwork":    `with URnetwork`,
+}
+
+func onImageDecode(t *testing.T, path string) image.Image {
+	t.Helper()
+	file, err := os.Open(path)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer file.Close()
+	img, _, err := image.Decode(file)
+	if err != nil {
+		t.Fatalf("%s: %v", path, err)
+	}
+	return img
+}
+
+// a gray mask as coverage, 0 to 1
+func onImageMask(img image.Image) ([]float64, int, int) {
+	b := img.Bounds()
+	w, h := b.Dx(), b.Dy()
+	out := make([]float64, w*h)
+	for y := 0; y < h; y++ {
+		for x := 0; x < w; x++ {
+			v, _, _, _ := img.At(b.Min.X+x, b.Min.Y+y).RGBA()
+			out[y*w+x] = float64(v) / 0xFFFF
+		}
+	}
+	return out, w, h
+}
+
+// a separable gaussian blur of a w by h field
+func onImageBlur(field []float64, w int, h int, sigma float64) []float64 {
+	radius := int(math.Ceil(sigma * 3))
+	kernel := make([]float64, 2*radius+1)
+	sum := 0.0
+	for i := range kernel {
+		d := float64(i - radius)
+		kernel[i] = math.Exp(-d * d / (2 * sigma * sigma))
+		sum += kernel[i]
+	}
+	for i := range kernel {
+		kernel[i] /= sum
+	}
+	tmp := make([]float64, w*h)
+	out := make([]float64, w*h)
+	for y := 0; y < h; y++ {
+		for x := 0; x < w; x++ {
+			acc := 0.0
+			for k := -radius; k <= radius; k++ {
+				xx := x + k
+				if xx >= 0 && xx < w {
+					acc += kernel[k+radius] * field[y*w+xx]
+				}
+			}
+			tmp[y*w+x] = acc
+		}
+	}
+	for y := 0; y < h; y++ {
+		for x := 0; x < w; x++ {
+			acc := 0.0
+			for k := -radius; k <= radius; k++ {
+				yy := y + k
+				if yy >= 0 && yy < h {
+					acc += kernel[k+radius] * tmp[yy*w+x]
+				}
+			}
+			out[y*w+x] = acc
+		}
+	}
+	return out
+}
+
+func onImageDp(t *testing.T, source string, pattern string) []float64 {
+	t.Helper()
+	m := regexp.MustCompile(pattern).FindStringSubmatch(source)
+	if m == nil {
+		t.Fatalf("OnImage.kt has no %s", pattern)
+	}
+	values := []float64{}
+	for _, v := range regexp.MustCompile(`([0-9.]+)\.dp`).FindAllStringSubmatch(m[1], -1) {
+		f, err := strconv.ParseFloat(v[1], 64)
+		if err != nil {
+			t.Fatal(err)
+		}
+		values = append(values, f)
+	}
+	return values
+}
+
+// The halo, measured (light theme review, 2026-12-07: "each app measures: at
+// least 4.5:1 on every pixel within 1 px of a letter, on each slide and
+// size"): the light theme's pink over each carousel painting and the page
+// around it, laid out as the slide draws it, with the halo's layers as
+// OnImageText draws them at two pixels per dp. The outline is the glyphs'
+// stroke, OnImageHaloStroke wide, half of it past their edge; each blur is the
+// glyphs' shadow, a gaussian of Skia's sigma for its radius (0.57735 r + 0.5
+// px), then the glyphs; all in the halo's ink at its alpha, composed in the
+// painting's own color space as the canvas composes them. Every pixel a letter
+// covers half or more, and every pixel within 1dp of one, is at least 4.5:1
+// against the pink. The carousel has one size: the 256dp painting and its
+// 32sp words.
+func TestOnImageTextMeasuredOnTheSlides(t *testing.T) {
+	root := onImageRoot(t)
+	for rel, want := range onImageFixtureSources {
+		data, err := os.ReadFile(filepath.Join(root, rel))
+		if err != nil {
+			t.Fatal(err)
+		}
+		sum := sha256.Sum256(data)
+		if got := hex.EncodeToString(sum[:]); got != want {
+			t.Errorf("%s changed (%s): run tests/fixtures/on-image/generate.py and update the pins", rel, got)
+		}
+	}
+	catalog := onImageRead(t, "main/res/values/strings.xml")
+	for name, want := range onImageFixtureWords {
+		if !strings.Contains(catalog, `<string name="`+name+`">`+want+`</string>`) {
+			t.Errorf("strings.xml's %s changed: run tests/fixtures/on-image/generate.py and update the pins", name)
+		}
+	}
+
+	_, _, light := onImagePalettes(t)
+	pink := light["onImageText"] & 0xFFFFFF
+	halo := light["onImageHalo"]
+	alpha := float64(halo>>24) / 255
+	ink := halo & 0xFFFFFF
+	page := light["pageBackground"] & 0xFFFFFF
+	style := onImageKotlin(t, "main/java/com/bringyour/network/ui/theme/OnImage.kt")
+	stroke := onImageDp(t, style, `val OnImageHaloStroke = ([0-9.]+\.dp)`)
+	blurs := onImageDp(t, style, `val OnImageHaloBlurs = listOf\(([^)]*)\)`)
+	if len(stroke) != 1 || len(blurs) == 0 {
+		t.Fatalf("OnImage.kt's halo is %v and %v", stroke, blurs)
+	}
+	const scale = 2.0 // pixels per dp in the fixtures
+
+	fixtures := filepath.Join(root, "tests", "fixtures", "on-image")
+	notch, nw, nh := onImageMask(onImageDecode(t, filepath.Join(fixtures, "notch.png")))
+	pinkLuminance := onImageLuminance(pink)
+	channel := func(c uint32, shift uint) float64 { return float64((c >> shift) & 0xFF) }
+	for slide := 1; slide <= 3; slide++ {
+		painting := onImageDecode(t, filepath.Join(fixtures, "painting-"+strconv.Itoa(slide)+".jpg"))
+		words, w, h := onImageMask(onImageDecode(t, filepath.Join(fixtures, "words-"+strconv.Itoa(slide)+".png")))
+		pb := painting.Bounds()
+		if pb.Dx() != nw || pb.Dy() != nh || h != nh {
+			t.Fatalf("slide %d's fixtures do not fit together", slide)
+		}
+		left := (w - nw) / 2
+		// the page, and the painting through its notches
+		r := make([]float64, w*h)
+		g := make([]float64, w*h)
+		b := make([]float64, w*h)
+		for y := 0; y < h; y++ {
+			for x := 0; x < w; x++ {
+				i := y*w + x
+				r[i], g[i], b[i] = channel(page, 16), channel(page, 8), channel(page, 0)
+				px := x - left
+				if px < 0 || px >= nw {
+					continue
+				}
+				a := notch[y*nw+px]
+				pr, pg, pbv, _ := painting.At(pb.Min.X+px, pb.Min.Y+y).RGBA()
+				r[i] = r[i]*(1-a) + float64(pr>>8)*a
+				g[i] = g[i]*(1-a) + float64(pg>>8)*a
+				b[i] = b[i]*(1-a) + float64(pbv>>8)*a
+			}
+		}
+		over := func(cover []float64) {
+			for i := range cover {
+				a := cover[i] * alpha
+				if a <= 0 {
+					continue
+				}
+				r[i] = r[i]*(1-a) + channel(ink, 16)*a
+				g[i] = g[i]*(1-a) + channel(ink, 8)*a
+				b[i] = b[i]*(1-a) + channel(ink, 0)*a
+			}
+		}
+		// each pixel's distance to the nearest letter pixel, near the letters
+		reach := int(math.Ceil(stroke[0]*scale/2)) + 2
+		distance := make([]float64, w*h)
+		for i := range distance {
+			distance[i] = math.Inf(1)
+		}
+		for y := 0; y < h; y++ {
+			for x := 0; x < w; x++ {
+				if words[y*w+x] < 0.5 {
+					continue
+				}
+				for dy := -reach; dy <= reach; dy++ {
+					for dx := -reach; dx <= reach; dx++ {
+						xx, yy := x+dx, y+dy
+						if xx < 0 || yy < 0 || xx >= w || yy >= h {
+							continue
+						}
+						d := math.Sqrt(float64(dx*dx + dy*dy))
+						if d < distance[yy*w+xx] {
+							distance[yy*w+xx] = d
+						}
+					}
+				}
+			}
+		}
+		// the outline: the stroke's half past the letters' edge
+		outline := make([]float64, w*h)
+		extent := stroke[0] * scale / 2
+		for i := range outline {
+			if words[i] >= 0.5 {
+				continue
+			}
+			outline[i] = math.Max(0, math.Min(1, extent+0.5-distance[i]))
+		}
+		over(outline)
+		// each blur: its shadow, then its glyphs
+		for _, blur := range blurs {
+			over(onImageBlur(words, w, h, 0.57735*blur*scale+0.5))
+			over(words)
+		}
+		worstUnder, worstNear := math.Inf(1), math.Inf(1)
+		measured := 0
+		for i := range words {
+			under := words[i] >= 0.5
+			near := !under && distance[i] <= 1*scale
+			if !under && !near {
+				continue
+			}
+			measured++
+			rgb := uint32(math.Round(r[i]))<<16 | uint32(math.Round(g[i]))<<8 | uint32(math.Round(b[i]))
+			l := onImageLuminance(rgb)
+			hi, lo := math.Max(pinkLuminance, l), math.Min(pinkLuminance, l)
+			ratio := (hi + 0.05) / (lo + 0.05)
+			if under {
+				worstUnder = math.Min(worstUnder, ratio)
+			} else {
+				worstNear = math.Min(worstNear, ratio)
+			}
+		}
+		if measured < 10000 {
+			t.Fatalf("slide %d: measured only %d pixels", slide, measured)
+		}
+		if worstUnder < 4.5 || worstNear < 4.5 {
+			t.Errorf("slide %d: the pink is %.2f:1 under its letters and %.2f:1 within 1dp of them, under 4.5:1", slide, worstUnder, worstNear)
+		}
+		t.Logf("slide %d: %.2f:1 under the letters, %.2f:1 within 1dp, over %d pixels", slide, worstUnder, worstNear, measured)
 	}
 }

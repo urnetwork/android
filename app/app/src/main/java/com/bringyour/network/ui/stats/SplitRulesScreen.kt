@@ -84,7 +84,7 @@ import com.bringyour.network.ui.theme.TopBarTitleTextStyle
 import com.bringyour.network.ui.theme.SheetBackground
 import com.bringyour.network.ui.theme.PageBackground
 import com.bringyour.network.ui.theme.OnHueFill
-import com.bringyour.network.ui.theme.YellowStrong
+import com.bringyour.network.ui.theme.CautionChip
 import com.bringyour.network.ui.theme.ButtonBlue
 import com.bringyour.network.ui.theme.OnAccent
 import com.bringyour.network.ui.theme.TextPrimary
@@ -601,9 +601,12 @@ private fun SafetyRuleLine(
     onRouteLocal: () -> Unit,
 ) {
     Row(verticalAlignment = Alignment.CenterVertically) {
+        // the caution chip: the strong yellow in the dark theme, amber in the
+        // light one, 4.7:1 on its tint where the olive was 2.9:1 (light theme
+        // review, 2026-12-07)
         StateChip(
             text = stringResource(id = R.string.safety_rule),
-            color = YellowStrong,
+            color = CautionChip,
             highlighted = false
         )
 

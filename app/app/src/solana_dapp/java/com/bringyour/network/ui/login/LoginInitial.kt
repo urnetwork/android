@@ -1,6 +1,7 @@
 package com.bringyour.network.ui.login
 
 import com.bringyour.network.ui.connection_region.ConnectionRegionLoginControl
+import com.bringyour.network.ui.components.URSnackbarHost
 import com.bringyour.network.ui.components.tabletForm
 import com.bringyour.network.ui.wallet.BittensorProofFlow
 import com.bringyour.network.ui.wallet.BittensorProofSheets
@@ -30,7 +31,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.input.TextFieldValue
@@ -532,7 +532,7 @@ fun LoginInitial(
 
         Scaffold(
             snackbarHost = {
-                snackbarHostState?.let { SnackbarHost(hostState = it) }
+                snackbarHostState?.let { URSnackbarHost(hostState = it) }
             }
         ) { innerPadding ->
 

@@ -63,7 +63,12 @@ val Green900 = Color(0xFF063102)
 // The dim light theme's neutrals (design 2026-12-07, the dim column of the
 // dark to light map): the page, raised surfaces, the drawer handle and
 // secondary text.
+// the ladder's top: the app's own white surfaces (the secondary button) and
+// the farthest a hover lightens (light theme review, 2026-12-07)
+val Dim50 = Color(0xFFF1F3F7)
 val Dim100 = Color(0xFFE9EBEF)
+// a step up from the page, under the pointer
+val Dim150 = Color(0xFFE4E7EB)
 val Dim200 = Color(0xFFDCDFE4)
 // the connect shape's light grey grid: the globe's lines and the connecting
 // grid's dots in evaluation (owner, 2026-12-07: "use light gray grid not dark")
@@ -87,6 +92,21 @@ private val DarkAmber = Color(0xFFF5C242)
 
 // the light theme's ink: primary text and the dark side of every role
 private val LightInk = Color(0xFF101010)
+
+// The light theme's values from the light theme review (owner, 2026-12-07:
+// "All of it"), one per role across the apps: faint text, danger text, the
+// info blue (chip text, the transport bar's H1), amber, gold text, the
+// connecting status dot, the blocked packets series, and the filled blue
+// under the pointer and pressed.
+private val LightFaint = Color(0xFF5C6066)
+private val LightDanger = Color(0xFFA0221A)
+private val LightInfoBlue = Color(0xFF245785)
+private val LightAmber = Color(0xFF734A00)
+private val LightGold = Color(0xFF6A5100)
+private val LightConnecting = Color(0xFF9C7000)
+private val LightBlocked = Color(0xFFA04030)
+private val LightBlueHover = Color(0xFF2152E6)
+private val LightBluePressed = Color(0xFF1A47CC)
 
 // Fixed colors: the same in both themes. Each draws on a surface of its own
 // that does not change with the theme (a blue or pink fill, a gold panel, a
@@ -233,8 +253,6 @@ class URColors(
     val green: Color,
     // the leaderboards' own row and other strong greens
     val greenStrong: Color,
-    // a soft green on a strong green fill
-    val greenSoft: Color,
     val yellow: Color,
     // a strong yellow: split rule marks and the transport chart's pump series
     val yellowStrong: Color,
@@ -257,7 +275,8 @@ class URColors(
     val referralGoldText: Color,
     val referralGoldStrongText: Color,
 
-    // the switch's thumb under a pointer or focus: a lighter blue
+    // the switch's thumb under a pointer or focus: a lighter blue in the dark
+    // theme, the deeper blue in the light one
     val switchHighlight: Color,
     // the Advanced row's chips (design, Drawer.dc.html)
     val chipBackground: Color,
@@ -277,6 +296,39 @@ class URColors(
     // the soft halo behind just that text's letters: none in the dark theme,
     // ink at 90% in the light one
     val onImageHalo: Color,
+
+    // the connecting grid's dots of providers not added: the status red in the
+    // dark theme, grey in the light one (owner, 2026-12-07)
+    val connectGridNotAdded: Color,
+    // a 1dp ring around the connected icon's circles: none in the dark theme,
+    // ink at 24% in the light one, where the brand's light circles meet the
+    // white shape
+    val connectedDotRing: Color,
+    // the connect globe's wash and its grid's lines
+    val connectGlobeWash: Color,
+    val connectGridLine: Color,
+    // the connect shape under the pointer: the ladder's top in the light theme
+    val connectShapeHover: Color,
+    // the filled blue under the pointer and pressed: darker in the light theme
+    val buttonBlueHover: Color,
+    val buttonBluePressed: Color,
+    // the keyboard's focus ring: 2dp with a 2dp gap
+    val focusRing: Color,
+    // the app's own secondary button: white with no edge in the dark theme,
+    // the ladder's top with a hairline in the light one (white belongs to
+    // other brands: the sign-in buttons keep it)
+    val secondaryButtonFill: Color,
+    val secondaryButtonBorder: Color,
+    // a caution chip's text and tint: the safety rule's
+    val cautionChip: Color,
+    // the edge of a floating surface (the drawer, sheets, dialogs, menus, the
+    // snack bar): none in the dark theme; in the light one a hairline and a
+    // shadow of ink at 14%, blur 16, down 4
+    val floatingHairline: Color,
+    val floatingShadow: Color,
+    // a hover lightening the surface under it one step up the ladder: none in
+    // the dark theme
+    val hoverLighten: Color,
 )
 
 /**
@@ -323,7 +375,6 @@ val DarkURColors = URColors(
     redDark = Red900,
     green = Green300,
     greenStrong = Green500,
-    greenSoft = Green100,
     yellow = Yellow200,
     yellowStrong = Yellow400,
     amber = DarkAmber,
@@ -345,6 +396,20 @@ val DarkURColors = URColors(
     fieldText = Color(0xFFCCCCCC),
     onImageText = Color.White,
     onImageHalo = Color.Transparent,
+    connectGridNotAdded = Red400,
+    connectedDotRing = Color.Transparent,
+    connectGlobeWash = Color(0x0AFFFFFF),
+    connectGridLine = DarkPage,
+    connectShapeHover = Color(0x0AFFFFFF),
+    buttonBlueHover = Blue400,
+    buttonBluePressed = Blue400,
+    focusRing = Blue200,
+    secondaryButtonFill = Color.White,
+    secondaryButtonBorder = Color.Transparent,
+    cautionChip = Yellow400,
+    floatingHairline = Color.Transparent,
+    floatingShadow = Color.Transparent,
+    hoverLighten = Color.Transparent,
 )
 
 /**
@@ -366,10 +431,11 @@ val LightURColors = URColors(
     // status red 3.6:1
     connectShape = Dim100,
     connectRingGap = Dim100,
-    connectGridEvaluating = Dim300,
+    connectGridEvaluating = Dim400,
     subtleOverlay = Color(0x0A101010),
     mediumOverlay = Color(0x1A101010),
-    border = Color(0x1F101010),
+    // a hairline: ink at 16%
+    border = Color(0x29101010),
     sunken = Color(0x0F101010),
     codePillBackground = Color(0x0F101010),
     dialogBackground = Dim100,
@@ -380,36 +446,35 @@ val LightURColors = URColors(
     textPrimary = LightInk,
     textOnBackground = LightInk,
     textMuted = Dim700,
-    textFaint = DarkFaint,
-    textDanger = Red800,
+    textFaint = LightFaint,
+    textDanger = LightDanger,
     disabledIcon = Dim400,
     onHueFill = Color.White,
     blueMedium = Blue600,
     buttonBlue = Blue500,
-    blueLight = Blue700,
+    blueLight = LightInfoBlue,
     blueDark = Blue100,
     pink = Pink700,
     navSelected = Pink600,
-    red = Red800,
+    red = LightDanger,
     redIcon = Red600,
     redDark = Red100,
     green = Green800,
     greenStrong = Green800,
-    greenSoft = Green100,
-    yellow = Yellow900,
+    yellow = LightAmber,
     yellowStrong = Yellow800,
-    amber = Yellow900,
-    mutedCoral = Red600,
+    amber = LightAmber,
+    mutedCoral = LightBlocked,
     blueDeep = Blue600,
     statusBlue = Blue500,
     statusGreen = Green700,
-    statusYellow = Yellow800,
+    statusYellow = LightConnecting,
     statusRed = Red600,
-    proGoldText = Yellow900,
-    proGoldStrongText = Yellow900,
-    referralGoldText = Yellow900,
-    referralGoldStrongText = Yellow900,
-    switchHighlight = Blue400,
+    proGoldText = LightGold,
+    proGoldStrongText = LightGold,
+    referralGoldText = LightGold,
+    referralGoldStrongText = LightGold,
+    switchHighlight = Blue600,
     chipBackground = Dim100,
     textSubtle = Dim700,
     stepperOutline = Color(0x59101010),
@@ -417,6 +482,20 @@ val LightURColors = URColors(
     fieldText = LightInk,
     onImageText = Pink300,
     onImageHalo = Color(0xE6101010),
+    connectGridNotAdded = Dim400,
+    connectedDotRing = Color(0x3D101010),
+    connectGlobeWash = Color(0x0A101010),
+    connectGridLine = Dim300,
+    connectShapeHover = Dim50,
+    buttonBlueHover = LightBlueHover,
+    buttonBluePressed = LightBluePressed,
+    focusRing = Blue600,
+    secondaryButtonFill = Dim50,
+    secondaryButtonBorder = Color(0x29101010),
+    cautionChip = LightAmber,
+    floatingHairline = Color(0x29101010),
+    floatingShadow = Color(0x24101010),
+    hoverLighten = Color(0x3BFFFFFF),
 )
 
 /**
@@ -481,7 +560,6 @@ val RedIcon: Color get() = URTheme.colors.redIcon
 val RedDark: Color get() = URTheme.colors.redDark
 val Green: Color get() = URTheme.colors.green
 val GreenStrong: Color get() = URTheme.colors.greenStrong
-val GreenSoft: Color get() = URTheme.colors.greenSoft
 val Yellow: Color get() = URTheme.colors.yellow
 val YellowStrong: Color get() = URTheme.colors.yellowStrong
 val Amber: Color get() = URTheme.colors.amber
@@ -505,4 +583,18 @@ val StepperOutline: Color get() = URTheme.colors.stepperOutline
 val CursorColor: Color get() = URTheme.colors.cursor
 val OnImageText: Color get() = URTheme.colors.onImageText
 val OnImageHalo: Color get() = URTheme.colors.onImageHalo
+val ConnectGridNotAdded: Color get() = URTheme.colors.connectGridNotAdded
+val ConnectedDotRing: Color get() = URTheme.colors.connectedDotRing
+val ConnectGlobeWash: Color get() = URTheme.colors.connectGlobeWash
+val ConnectGridLine: Color get() = URTheme.colors.connectGridLine
+val ConnectShapeHover: Color get() = URTheme.colors.connectShapeHover
+val ButtonBlueHover: Color get() = URTheme.colors.buttonBlueHover
+val ButtonBluePressed: Color get() = URTheme.colors.buttonBluePressed
+val FocusRing: Color get() = URTheme.colors.focusRing
+val SecondaryButtonFill: Color get() = URTheme.colors.secondaryButtonFill
+val SecondaryButtonBorder: Color get() = URTheme.colors.secondaryButtonBorder
+val CautionChip: Color get() = URTheme.colors.cautionChip
+val FloatingHairline: Color get() = URTheme.colors.floatingHairline
+val FloatingShadow: Color get() = URTheme.colors.floatingShadow
+val HoverLighten: Color get() = URTheme.colors.hoverLighten
 val FieldText: Color get() = URTheme.colors.fieldText

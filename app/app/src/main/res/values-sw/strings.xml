@@ -55,6 +55,7 @@
     <string name="advanced_speed_check_note">Pima muda wa kusubiri na kasi kupitia kila mtoa huduma aliyeunganishwa, kisha ondoa walio polepole.</string>
     <string name="advanced_speed_connect_first">Unganisha ili kujaribu watoa huduma wako.</string>
     <string name="advanced_speed_no_answer">Hakuna jibu</string>
+    <string name="advanced_speed_slow">Polepole</string>
     <string name="advanced_speed_testing_latency">Inajaribu muda wa kusubiri…</string>
     <string name="advanced_speed_testing_speed">Inajaribu kasi…</string>
     <string name="advanced_speed_waiting">Inasubiri</string>

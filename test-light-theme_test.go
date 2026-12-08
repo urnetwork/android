@@ -353,7 +353,6 @@ func TestLightThemeDarkPaletteIsTheAppsLookBefore(t *testing.T) {
 		"redDark":                "#FF421006",
 		"green":                  "#FF87FB67",
 		"greenStrong":            "#FF31D70B",
-		"greenSoft":              "#FFD6FFC8",
 		"yellow":                 "#FFEFF7BB",
 		"yellowStrong":           "#FFE6EA23",
 		"amber":                  "#FFF5C242",
@@ -378,6 +377,22 @@ func TestLightThemeDarkPaletteIsTheAppsLookBefore(t *testing.T) {
 		// headline was, on no halo
 		"onImageText": "#FFFFFFFF",
 		"onImageHalo": "#00000000",
+		// the light theme review's roles, new with it: the dark theme's look as
+		// it was, and its focus ring, the light blue it always drew
+		"connectGridNotAdded":   "#FFFF6C58",
+		"connectedDotRing":      "#00000000",
+		"connectGlobeWash":      "#0AFFFFFF",
+		"connectGridLine":       "#FF101010",
+		"connectShapeHover":     "#0AFFFFFF",
+		"buttonBlueHover":       "#FF638BFC",
+		"buttonBluePressed":     "#FF638BFC",
+		"focusRing":             "#FFD6E6F4",
+		"secondaryButtonFill":   "#FFFFFFFF",
+		"secondaryButtonBorder": "#00000000",
+		"cautionChip":           "#FFE6EA23",
+		"floatingHairline":      "#00000000",
+		"floatingShadow":        "#00000000",
+		"hoverLighten":          "#00000000",
 	}
 	for _, role := range palette.roles {
 		want, ok := expected[role]
@@ -417,14 +432,35 @@ func TestLightThemeTintedDrawablesKeepTheirDarkFill(t *testing.T) {
 	if !strings.Contains(lightThemeRead(t, "app/app/src/main/res/drawable/bittensor_logo.xml"), `android:fillColor="#FFFFFFFF"`) {
 		t.Error("bittensor_logo.xml is no longer white")
 	}
-	// the light globe is the dark one with an ink wash and light grey lines,
-	// never dark ones (owner, 2026-12-07: "use light gray grid not dark")
-	dark := lightThemeRead(t, "app/app/src/main/res/drawable/connector_globe.xml")
-	light := lightThemeRead(t, "app/app/src/main/res/drawable/connector_globe_light.xml")
-	converted := strings.ReplaceAll(dark, `android:fillColor="#ffffff"`, `android:fillColor="#101010"`)
-	converted = strings.ReplaceAll(converted, `android:strokeColor="#101010"`, `android:strokeColor="#C9CCD1"`)
-	if converted != light {
-		t.Error("connector_globe_light.xml is not connector_globe.xml in the light theme's colors")
+	// the connect globe is drawn in code from the theme's roles, so no
+	// drawable repeats its colors (light theme review): the paths the share
+	// code's glyph draws too, in the wash and the grid line
+	globe := lightThemeKotlin(t, filepath.Join(lightThemeSourceRoot, "ui/connect/ConnectGlobe.kt"))
+	glyph := lightThemeRead(t, "app/app/src/main/res/drawable/connector_qr_glyph.xml")
+	for _, name := range []string{"GLOBE_SHAPE", "GLOBE_EQUATOR", "GLOBE_MERIDIAN"} {
+		m := regexp.MustCompile(`private const val ` + name + ` = "([^"]+)"`).FindStringSubmatch(globe)
+		if m == nil || !strings.Contains(glyph, `android:pathData="`+m[1]+`"`) {
+			t.Errorf("ConnectGlobe.kt's %s is not the share code glyph's path", name)
+		}
+	}
+	for _, line := range []string{
+		"addPath(pathData = addPathNodes(GLOBE_SHAPE), fill = SolidColor(wash))",
+		"addPath(pathData = addPathNodes(GLOBE_EQUATOR), stroke = SolidColor(line), strokeLineWidth = 2f)",
+		"addPath(pathData = addPathNodes(GLOBE_MERIDIAN), stroke = SolidColor(line), strokeLineWidth = 2f)",
+	} {
+		if !strings.Contains(globe, line) {
+			t.Errorf("ConnectGlobe.kt lost %q", line)
+		}
+	}
+	button := lightThemeKotlin(t, filepath.Join(lightThemeSourceRoot, "ui/connect/ConnectButton.kt"))
+	for _, line := range []string{"val wash = ConnectGlobeWash", "val line = ConnectGridLine", "val globe = remember(wash, line) { connectGlobe(wash, line) }", "painter = rememberVectorPainter(globe),"} {
+		if !strings.Contains(button, line) {
+			t.Errorf("ConnectButton.kt lost %q", line)
+		}
+	}
+	drawables, _ := filepath.Glob(filepath.Join(lightThemeRoot(t), "app/app/src/main/res/drawable*/connector_globe*.xml"))
+	if len(drawables) != 0 {
+		t.Errorf("the connect globe's drawables are back: %v", drawables)
 	}
 }
 
@@ -486,12 +522,12 @@ func TestLightThemeIsTheDimColumn(t *testing.T) {
 var lightThemeTextRoles = []string{
 	"textPrimary", "textOnBackground", "textMuted", "textFaint", "textDanger", "fieldText", "textSubtle",
 	"blueMedium", "blueLight", "pink", "red", "green", "greenStrong", "yellow", "amber",
-	"proGoldText", "proGoldStrongText", "referralGoldText", "referralGoldStrongText",
+	"proGoldText", "proGoldStrongText", "referralGoldText", "referralGoldStrongText", "cautionChip",
 }
 
 var lightThemeIconRoles = []string{
 	"buttonBlue", "navSelected", "redIcon", "statusBlue", "statusGreen", "statusYellow", "statusRed",
-	"mutedCoral", "yellowStrong", "blueDeep", "cursor",
+	"mutedCoral", "yellowStrong", "blueDeep", "cursor", "focusRing", "switchHighlight",
 }
 
 // Text is at least 4.5:1 and icons at least 3:1 on the dim page and raised
@@ -537,11 +573,14 @@ func TestLightThemeValuesComeFromThePalette(t *testing.T) {
 			known[c.argb] = true
 		}
 	}
-	// the dim map's ink and its washes of it, and the halo behind text over an
-	// image (ink at 90%)
-	for _, alpha := range []uint32{0xFF, 0x0A, 0x0F, 0x1A, 0x1F, 0x40, 0x59, 0xE6} {
+	// the dim map's ink and its washes of it, the halo behind text over an
+	// image (ink at 90%), and the review's hairline (16%), the connected
+	// icon's ring (24%) and the floating shadow (14%)
+	for _, alpha := range []uint32{0xFF, 0x0A, 0x0F, 0x1A, 0x1F, 0x24, 0x29, 0x3D, 0x40, 0x59, 0xE6} {
 		known[alpha<<24|0x101010] = true
 	}
+	// the hover's lightening: white at 23%
+	known[0x3BFFFFFF] = true
 	known[0xFF5A5A5A] = true
 	for _, role := range palette.roles {
 		c := palette.light[role]
@@ -1051,12 +1090,12 @@ func TestLightThemeAppearanceInTheProfileMenu(t *testing.T) {
 func TestLightThemeConnectScreen(t *testing.T) {
 	button := lightThemeKotlin(t, filepath.Join(lightThemeSourceRoot, "ui/connect/ConnectButton.kt"))
 	for _, line := range []string{
-		".background(color = ConnectShape)",
+		".background(color = if (shapeHovered) ConnectShapeHover else ConnectShape)",
 		"colorFilter = ColorFilter.tint(PageBackground),",
 		"drawCircle(color = ButtonBlue, radius = 28.dp.toPx())",
 		"drawCircle(color = ConnectRingGap, radius = 26.dp.toPx())",
 		"drawCircle(color = ButtonBlue, radius = 24.dp.toPx())",
-		"if (URTheme.colors.isDark) R.drawable.connector_globe else R.drawable.connector_globe_light",
+		"painter = rememberVectorPainter(globe),",
 		"color = point.color(),",
 	} {
 		if !strings.Contains(button, line) {
@@ -1111,9 +1150,10 @@ func TestLightThemeConnectScreen(t *testing.T) {
 // polling spinner in the button blue; the connecting grid's added dots in the
 // status green, the role of the status dot beside "Connected to N providers"
 // so the two cannot drift; its failed and removed dots in the status red; its
-// dots in evaluation and the globe's lines in the light grey. The connected
-// button's big dots, its cover colors, keep the brand's own colors, the dark
-// theme's values. The dark theme is as it was.
+// dots not added and in evaluation in the grey #A9AEB6, and the globe's lines
+// in the lighter grey #C9CCD1 (light theme review). The connected button's big
+// dots, its cover colors, keep the brand's own colors, the dark theme's
+// values, each in a 1dp ring of ink at 24%. The dark theme is as it was.
 func TestLightThemeConnectShapeIsWhiteWithDimDots(t *testing.T) {
 	palette := lightThemeLoadPalette(t)
 	shape := palette.light["connectShape"].argb
@@ -1169,7 +1209,7 @@ func TestLightThemeConnectShapeIsWhiteWithDimDots(t *testing.T) {
 	for _, line := range []string{
 		"ProviderPointState.IN_EVALUATION -> ConnectGridEvaluating",
 		"ProviderPointState.EVALUATION_FAILED -> StatusRed",
-		"ProviderPointState.NOT_ADDED -> StatusRed",
+		"ProviderPointState.NOT_ADDED -> ConnectGridNotAdded",
 		"ProviderPointState.ADDED -> StatusGreen",
 		"ProviderPointState.REMOVED -> StatusRed",
 	} {
@@ -1215,22 +1255,207 @@ func TestLightThemeConnectShapeIsWhiteWithDimDots(t *testing.T) {
 	if got, want := palette.dark["connectGridEvaluating"], palette.named["BrandYellow"]; got.expr != "" || got.argb != want.argb {
 		t.Errorf("DarkURColors.connectGridEvaluating is %s, want the brand's yellow %s", got, want)
 	}
-	if got := palette.light["connectGridEvaluating"]; got.expr != "" || got.argb != 0xFFC9CCD1 || got.argb != palette.named["Dim300"].argb {
-		t.Errorf("LightURColors.connectGridEvaluating is %s, want the grid's light grey #FFC9CCD1 (Dim300)", got)
+	if got := palette.light["connectGridEvaluating"]; got.expr != "" || got.argb != 0xFFA9AEB6 || got.argb != palette.named["Dim400"].argb {
+		t.Errorf("LightURColors.connectGridEvaluating is %s, want the grey #FFA9AEB6 (Dim400; owner, 2026-12-07)", got)
 	}
-	globe := lightThemeRead(t, "app/app/src/main/res/drawable/connector_globe_light.xml")
-	strokes := regexp.MustCompile(`android:strokeColor="#([0-9A-Fa-f]{6})"`).FindAllStringSubmatch(globe, -1)
-	if len(strokes) == 0 {
-		t.Fatal("connector_globe_light.xml has no grid lines")
+	// the globe's grid lines stay the light grey, lighter than the dots
+	grid := palette.light["connectGridLine"].argb
+	if grid != 0xFFC9CCD1 || grid != palette.named["Dim300"].argb {
+		t.Errorf("the light globe's grid is #%08X, want the light grey #FFC9CCD1 (Dim300)", grid)
 	}
-	for _, m := range strokes {
-		v, _ := strconv.ParseUint(m[1], 16, 32)
-		grid := 0xFF000000 | uint32(v)
-		if grid != palette.light["connectGridEvaluating"].argb {
-			t.Errorf("the light globe's grid is #%s, not the light grey of the grid's dots in evaluation", m[1])
+	if lightThemeLuminance(grid) <= lightThemeLuminance(palette.light["textMuted"].argb) || lightThemeContrast(grid, shape) < 1.2 {
+		t.Errorf("the light globe's grid #%08X is dark, or does not read on the shape", grid)
+	}
+}
+
+// The light theme review (owner, 2026-12-07: "All of it"): one value per role
+// across the apps (its table 2b, "Decided"), the olive roles split, and the
+// look and feel of its section 3. Pinned here, with the floors: text at least
+// 4.5:1 and icons at least 3:1 on the page #DCDFE4 and raised #E9EBEF.
+func TestLightThemeReviewPalette(t *testing.T) {
+	palette := lightThemeLoadPalette(t)
+	decided := map[string]uint32{
+		// cards on the page, the modal sheet and its cards
+		"tintedBackground":    0xFFE9EBEF,
+		"sheetBackground":     0xFFE9EBEF,
+		"sheetCardBackground": 0xFFDCDFE4,
+		// text
+		"textFaint":  0xFF5C6066,
+		"textDanger": 0xFFA0221A,
+		"red":        0xFFA0221A,
+		"green":      0xFF185710,
+		"blueMedium": 0xFF0039DE,
+		// the info blue: chip text and the transport bar's H1
+		"blueLight": 0xFF245785,
+		// the olive split: amber, gold and the connecting dot
+		"yellow":                 0xFF734A00,
+		"amber":                  0xFF734A00,
+		"cautionChip":            0xFF734A00,
+		"proGoldText":            0xFF6A5100,
+		"proGoldStrongText":      0xFF6A5100,
+		"referralGoldText":       0xFF6A5100,
+		"referralGoldStrongText": 0xFF6A5100,
+		"statusYellow":           0xFF9C7000,
+		// the blocked packets series, apart from the failed red and the coral
+		"mutedCoral": 0xFFA04030,
+		// the failed status dot: the failed provider dots' role
+		"statusRed": 0xFFE5351D,
+		// the connect shape and what is in it
+		"connectShape":          0xFFE9EBEF,
+		"connectShapeHover":     0xFFF1F3F7,
+		"connectGridNotAdded":   0xFFA9AEB6,
+		"connectGridEvaluating": 0xFFA9AEB6,
+		"connectGridLine":       0xFFC9CCD1,
+		"connectedDotRing":      0x3D101010,
+		// chips and notices
+		"chipBackground":   0xFFE9EBEF,
+		"noticeBackground": 0xFFE9EBEF,
+		// the filled blue, darker under the pointer and pressed
+		"buttonBlue":        0xFF2A60FF,
+		"buttonBlueHover":   0xFF2152E6,
+		"buttonBluePressed": 0xFF1A47CC,
+		// the switch under a pointer or focus
+		"switchHighlight": 0xFF0039DE,
+		// one focus ring
+		"focusRing": 0xFF0039DE,
+		// hairlines, the floating edge and the app's own secondary button
+		"border":                0x29101010,
+		"floatingHairline":      0x29101010,
+		"floatingShadow":        0x24101010,
+		"secondaryButtonFill":   0xFFF1F3F7,
+		"secondaryButtonBorder": 0x29101010,
+		// the hover, one step up the ladder
+		"hoverLighten": 0x3BFFFFFF,
+	}
+	for role, want := range decided {
+		got, ok := palette.light[role]
+		if !ok || got.expr != "" || got.argb != want {
+			t.Errorf("LightURColors.%s is %s, the review decided #%08X", role, got, want)
 		}
-		if lightThemeLuminance(grid) <= lightThemeLuminance(palette.light["textMuted"].argb) || lightThemeContrast(grid, shape) < 1.2 {
-			t.Errorf("the light globe's grid #%s is dark, or does not read on the shape", m[1])
+	}
+	// the dark theme's own: its focus ring and its hairline
+	for role, want := range map[string]uint32{"focusRing": 0xFFD6E6F4, "border": 0x1FFFFFFF} {
+		if got := palette.dark[role]; got.expr != "" || got.argb != want {
+			t.Errorf("DarkURColors.%s is %s, the review decided #%08X", role, got, want)
 		}
+	}
+	// greenSoft is gone: nothing drew it
+	if _, ok := palette.light["greenSoft"]; ok {
+		t.Error("URColors still has greenSoft, which nothing draws")
+	}
+	// the floors, on the page and the raised surface
+	surfaces := map[string]uint32{"#DCDFE4": 0xFFDCDFE4, "#E9EBEF": 0xFFE9EBEF}
+	if palette.light["pageBackground"].argb != surfaces["#DCDFE4"] || palette.light["tintedBackground"].argb != surfaces["#E9EBEF"] {
+		t.Error("the page and the raised surface are not the review's")
+	}
+	floor := func(roles []string, minimum float64) {
+		for _, role := range roles {
+			for name, surface := range surfaces {
+				if ratio := lightThemeContrast(palette.light[role].argb, surface); ratio < minimum {
+					t.Errorf("LightURColors.%s on %s is %.2f:1, under %.1f:1", role, name, ratio, minimum)
+				}
+			}
+		}
+	}
+	floor([]string{"textFaint", "textDanger", "red", "green", "blueMedium", "blueLight", "yellow", "amber", "cautionChip", "proGoldText", "referralGoldText"}, 4.5)
+	floor([]string{"statusYellow", "mutedCoral", "statusRed", "buttonBlue", "focusRing", "switchHighlight"}, 3)
+	// white on the filled blue in every state
+	for _, role := range []string{"buttonBlue", "buttonBlueHover", "buttonBluePressed"} {
+		if ratio := lightThemeContrast(0xFFFFFFFF, palette.light[role].argb); ratio < 4.5 {
+			t.Errorf("white on the light %s is %.2f:1", role, ratio)
+		}
+	}
+	// the snack bar: ink with the raised neutral's text, 15.9:1
+	theme := lightThemeKotlin(t, filepath.Join(lightThemeSourceRoot, "ui/theme/Theme.kt"))
+	for _, line := range []string{"inverseSurface = Color(0xFF101010),", "inverseOnSurface = Dim100,"} {
+		if !strings.Contains(theme, line) {
+			t.Errorf("the light color scheme lost %q", line)
+		}
+	}
+	if ratio := lightThemeContrast(0xFFE9EBEF, 0xFF101010); ratio < 15.5 {
+		t.Errorf("the snack bar's text is %.2f:1", ratio)
+	}
+}
+
+// The review's look and feel in the components (light theme review, section
+// 3): the filled blue darkens under the pointer and pressed, the secondary
+// button is the ladder's top with a hairline, one focus ring of 2dp with a
+// 2dp gap, the floating edge on the drawer, sheets, dialogs, menus and the
+// snack bar, a hover that lightens the app's rows and cards, the switch's
+// highlight without a fade, the safety rule's caution chip, the connected
+// icon's ring, grey not-added dots, the connect shape's hover, and the word
+// Slow on a slow speed check row.
+func TestLightThemeReviewComponents(t *testing.T) {
+	read := func(rel string) string {
+		return lightThemeKotlin(t, filepath.Join(lightThemeSourceRoot, rel))
+	}
+	expect := func(rel string, lines ...string) {
+		code := read(rel)
+		for _, line := range lines {
+			if !strings.Contains(code, line) {
+				t.Errorf("%s lost %q", rel, line)
+			}
+		}
+	}
+	expect("ui/components/URButton.kt",
+		"pressed -> ButtonBluePressed",
+		"hovered -> ButtonBlueHover",
+		"containerColor = primaryContainer,",
+		"containerColor = SecondaryButtonFill,",
+		".border(1.dp, SecondaryButtonBorder, RoundedCornerShape(12.dp))",
+		"interactionSource = interactionSource,",
+		".focusRing(shape = RoundedCornerShape(16.dp), outset = FocusRingOutset),",
+	)
+	expect("ui/components/KeyboardMouseInput.kt",
+		"val FocusRingColor: Color get() = FocusRing",
+		"val FocusRingWidth: Dp = 2.dp",
+		"val FocusRingGap: Dp = 2.dp",
+		"val FocusRingOutset: Dp = FocusRingGap + FocusRingWidth",
+		"border = FloatingEdgeBorder,",
+	)
+	expect("ui/components/URSwitch.kt",
+		"darkTheme -> backgroundColor.copy(alpha = 0.5f)",
+		"checked && enabled -> SwitchHighlight",
+		".focusRing(shape = RoundedCornerShape(50), outset = FocusRingOutset)",
+	)
+	expect("ui/theme/Floating.kt",
+		".dropShadow(shape, Shadow(radius = 16.dp, color = FloatingShadow, offset = DpOffset(0.dp, 4.dp)))",
+		".border(1.dp, hairline, shape)",
+		"object HoverLightenIndication : IndicationNodeFactory {",
+		"hoveredAlpha = 0f,",
+		"drawRect(HoverLighten)",
+	)
+	expect("ui/theme/Theme.kt", "LocalIndication provides HoverLightenIndication,")
+	expect("ui/components/URDialog.kt", "Modifier.floatingEdge(shape)")
+	expect("ui/components/FoldSafeDialogs.kt", "val edge = Modifier.floatingEdge(BottomSheetDefaults.ExpandedShape)")
+	expect("ui/components/AccountSwitcher.kt", ".floatingEdge(RoundedCornerShape(6.dp))")
+	expect("ui/connect/ConnectScreen.kt", ".floatingEdge(BottomSheetDefaults.ExpandedShape)", "shadowElevation = if (FloatingEdgeDrawn) 0.dp else 1.dp,")
+	expect("ui/components/URSnackbarHost.kt", "modifier = Modifier.floatingEdge(shape),")
+	expect("ui/stats/SplitRulesScreen.kt", "color = CautionChip,")
+	expect("ui/connect/ConnectButton.kt",
+		"val ring = ConnectedDotRing",
+		"style = Stroke(width = 1.dp.toPx()),",
+		".background(color = if (shapeHovered) ConnectShapeHover else ConnectShape)",
+		"indication = ripple(),",
+	)
+	expect("ui/connect/ConnectViewModel.kt", "ProviderPointState.NOT_ADDED -> ConnectGridNotAdded")
+	expect("ui/connect/AdvancedSettings.kt",
+		"if (row.slow && row.state == ProviderSpeedRowState.DONE) {",
+		"AdvancedTableCell(stringResource(id = R.string.advanced_speed_slow), Amber, Modifier)",
+	)
+	// one snack bar: Material's, through URSnackbarHost
+	if _, err := os.Stat(filepath.Join(lightThemeRoot(t), lightThemeSourceRoot, "ui/components/URSnackBar.kt")); err == nil {
+		t.Error("URSnackBar.kt, a second snack bar nothing showed, is back")
+	}
+	for _, rel := range lightThemeAppFiles(t) {
+		code := lightThemeCode(lightThemeRead(t, rel), true)
+		if strings.Contains(code, "SnackbarHost(") && !strings.Contains(rel, "URSnackbarHost.kt") && !strings.Contains(code, "URSnackbarHost(") {
+			t.Errorf("%s shows Material's snack bar without the app's host", rel)
+		}
+	}
+	// the word Slow, in every locale's catalog
+	english := lightThemeRead(t, "app/app/src/main/res/values/strings.xml")
+	if !strings.Contains(english, `<string name="advanced_speed_slow">Slow</string>`) {
+		t.Error("strings.xml has no advanced_speed_slow")
 	}
 }

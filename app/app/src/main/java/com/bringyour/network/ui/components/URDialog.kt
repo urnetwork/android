@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
@@ -19,12 +20,14 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import com.bringyour.network.ui.theme.FloatingEdgeDrawn
 import com.bringyour.network.ui.theme.URNetworkTheme
 import com.bringyour.network.ui.theme.ShadowKey
 import com.bringyour.network.ui.theme.ShadowPenumbra
 import com.bringyour.network.ui.theme.ShadowAmbient
 import com.bringyour.network.ui.theme.DialogBackground
 import com.bringyour.network.ui.theme.DialogOverlay
+import com.bringyour.network.ui.theme.floatingEdge
 
 @Composable
 fun URDialog(
@@ -36,24 +39,35 @@ fun URDialog(
     if (visible) {
         // centered, or with a fold dividing the window, on one side of it
         FoldSafeDialog(onDismissRequest = { onDismiss() }) {
+            val shape = CardDefaults.shape
             Card(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .shadow(
-                        elevation = 15.dp,
-                        spotColor = ShadowKey,
-                        ambientColor = ShadowKey
-                    )
-                    .shadow(
-                        elevation = 46.dp,
-                        spotColor = ShadowAmbient,
-                        ambientColor = ShadowAmbient
-                    )
-                    .shadow(
-                        elevation = 38.dp,
-                        spotColor = ShadowPenumbra,
-                        ambientColor = ShadowPenumbra
-                    )
+                    .then(
+                        // the light theme's floating edge; the dark theme's
+                        // three shadows
+                        if (FloatingEdgeDrawn) {
+                            Modifier.floatingEdge(shape)
+                        } else {
+                            Modifier
+                                .shadow(
+                                    elevation = 15.dp,
+                                    spotColor = ShadowKey,
+                                    ambientColor = ShadowKey
+                                )
+                                .shadow(
+                                    elevation = 46.dp,
+                                    spotColor = ShadowAmbient,
+                                    ambientColor = ShadowAmbient
+                                )
+                                .shadow(
+                                    elevation = 38.dp,
+                                    spotColor = ShadowPenumbra,
+                                    ambientColor = ShadowPenumbra
+                                )
+                        }
+                    ),
+                shape = shape,
             ) {
                 Box(
                     modifier = Modifier

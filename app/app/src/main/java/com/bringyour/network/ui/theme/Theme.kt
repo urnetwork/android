@@ -1,5 +1,6 @@
 package com.bringyour.network.ui.theme
 
+import androidx.compose.foundation.LocalIndication
 import androidx.compose.material.ripple.RippleAlpha
 import androidx.compose.material3.LocalRippleConfiguration
 import androidx.compose.material3.MaterialTheme
@@ -54,8 +55,10 @@ private val LightColorScheme = lightColorScheme(
     onSurfaceVariant = LightURColors.textMuted,
     // no tonal tint: raised surfaces stay the dim neutrals
     surfaceTint = Dim100,
+    // the snack bar: ink with the raised neutral's text, 15.9:1 (light theme
+    // review, 2026-12-07)
     inverseSurface = Color(0xFF101010),
-    inverseOnSurface = Dim200,
+    inverseOnSurface = Dim100,
     error = LightURColors.textDanger,
     onError = Color.White,
     errorContainer = Red100,
@@ -103,9 +106,19 @@ fun URNetworkTheme(
         colorScheme = if (colors.isDark) DarkColorScheme else LightColorScheme,
         typography = if (colors.isDark) DarkTypography else LightTypography,
     ) {
-        CompositionLocalProvider(
-            LocalRippleConfiguration provides URRippleConfiguration,
-            content = content,
-        )
+        if (colors.isDark) {
+            CompositionLocalProvider(
+                LocalRippleConfiguration provides URRippleConfiguration,
+                content = content,
+            )
+        } else {
+            // the app's rows and cards lighten one step under the pointer
+            // (HoverLightenIndication); Material's components keep their ripple
+            CompositionLocalProvider(
+                LocalRippleConfiguration provides URRippleConfiguration,
+                LocalIndication provides HoverLightenIndication,
+                content = content,
+            )
+        }
     }
 }

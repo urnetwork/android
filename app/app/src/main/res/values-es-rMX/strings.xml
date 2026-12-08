@@ -55,6 +55,7 @@
     <string name="advanced_speed_check_note">Mide la latencia y la velocidad a través de cada proveedor conectado y luego quita los lentos.</string>
     <string name="advanced_speed_connect_first">Conéctate para probar tus proveedores.</string>
     <string name="advanced_speed_no_answer">Sin respuesta</string>
+    <string name="advanced_speed_slow">Lento</string>
     <string name="advanced_speed_testing_latency">Probando latencia…</string>
     <string name="advanced_speed_testing_speed">Probando velocidad…</string>
     <string name="advanced_speed_waiting">En espera</string>
