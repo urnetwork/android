@@ -7,7 +7,9 @@ package com.bringyour.network.ui.shared.models
  * only "loaded or not". A failed fetch either left the spinner up for good
  * (referral code, points with no api) or was shown as real data (0 points, a
  * "connect wallet" offer). `Failed` is shown only while there is nothing
- * fetched to show; a failed refresh keeps what is already on screen.
+ * fetched to show; a failed refresh keeps what is already on screen. The
+ * referral code's load is the sdk's (ReferralSnapshot.loadState), drawn as
+ * this.
  */
 enum class SectionLoad {
     Loading,
@@ -33,16 +35,6 @@ enum class SectionLoad {
  */
 fun accountPointsLoadAfterFetch(failed: Boolean, loadedBefore: Boolean): SectionLoad =
     SectionLoad.afterFetch(failed = failed, hasContent = loadedBefore)
-
-/**
- * The referral code section after a fetch. A reply without a code counts as
- * a failure; a code already shown stays through a failed poll.
- */
-fun referralCodeLoadAfterFetch(failed: Boolean, code: String?, shownCode: String): SectionLoad =
-    SectionLoad.afterFetch(
-        failed = failed || code.isNullOrBlank(),
-        hasContent = shownCode.isNotBlank(),
-    )
 
 /** The Refer and earn screen's two stats. */
 data class ReferralStatLoads(

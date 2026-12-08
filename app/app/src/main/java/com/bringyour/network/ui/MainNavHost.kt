@@ -2091,7 +2091,7 @@ fun MainNavContent(
                 ) {
                     ReferralsScreen(
                         navController = navController,
-                        settingsViewModel = settingsViewModel,
+                        referralCodeViewModel = referralCodeViewModel,
                         referralCode = referralCodeViewModel.referralCode.collectAsState().value,
                         referralCodeLoad = referralCodeViewModel.codeLoad.collectAsState().value,
                         retryReferralCode = referralCodeViewModel.retryReferralCode,

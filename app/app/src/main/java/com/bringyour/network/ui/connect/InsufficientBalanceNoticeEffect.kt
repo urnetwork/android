@@ -13,10 +13,11 @@ import com.bringyour.network.ui.shared.models.ConnectStatus
 import com.bringyour.network.ui.shared.viewmodels.Plan
 
 /**
- * Feeds the process-wide InsufficientBalanceMonitor, and the start connect
- * gate's plan and poll state, from the state the connect screen shows. Hosted
- * above the tabs so it runs whichever screen is showing; plan and balance poll
- * state only exist in the ui.
+ * Feeds the process-wide InsufficientBalanceMonitor, and the sdk's start
+ * connect gate the plan, the poll state and every balance reading
+ * (MainApplication.feedStartGate), from the state the connect screen shows.
+ * Hosted above the tabs so it runs whichever screen is showing; plan and
+ * balance poll state only exist in the ui.
  *
  * It also feeds the balance recovery (BalanceRecovery) every account balance
  * reading, so a connect insufficient balance blocked is retried once the
@@ -64,6 +65,8 @@ fun InsufficientBalanceNoticeEffect(
     }
 
     LaunchedEffect(insufficientBalance, isPro, isPollingSubscriptionBalance, connectRequested, balanceChanges) {
+        // the start gate's latch sees each balance reading, before the recovery
+        application.feedStartGate()
         val retried = application.observeBalanceRecovery(
             gate = insufficientBalanceGate(
                 insufficientBalance = insufficientBalance,

@@ -133,16 +133,4 @@ internal class SampleProtocolTopClient(
             )
         )
     }
-
-    override fun namePublic(done: (Result<Boolean>) -> Unit) {
-        if (answers) {
-            done(Result.success(false))
-        }
-    }
-
-    override fun setNamePublic(public: Boolean, done: (Result<Unit>) -> Unit) {
-        if (answers) {
-            done(Result.success(Unit))
-        }
-    }
 }
