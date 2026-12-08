@@ -435,6 +435,13 @@
     <string name="default_daily_data">Varsayılan olarak her gün %1$s alırsınız.</string>
     <string name="delete">Sil</string>
     <string name="delete_account">Hesabı sil</string>
+    <string name="delete_account_subscription_app_store">App Store aboneliğiniz %1$s tarihinde yenilenecek.</string>
+    <string name="delete_account_subscription_cancelled">Hesabınızı silmek bu aboneliği iptal eder ve kalan süre kaybolur.</string>
+    <string name="delete_account_subscription_google_play">Google Play aboneliğiniz %1$s tarihinde yenilenecek.</string>
+    <string name="delete_account_subscription_not_cancelled">Hesabınızı silmek bu aboneliği iptal etmez. Önce iptal edin, aksi halde ücretlendirilmeye devam edersiniz.</string>
+    <string name="delete_account_subscription_stripe">UR Pro aboneliğiniz %1$s tarihinde yenilenecek.</string>
+    <string name="delete_account_subscriptions_check_failed">Abonelikleriniz kontrol edilemedi. Hesabınızı silmek App Store aboneliğini iptal etmez; varsa önce onu iptal edin.</string>
+    <string name="delete_account_subscriptions_checking">Abonelikleriniz kontrol ediliyor…</string>
     <string name="delete_account_type_network_name">Onaylamak için %1$s yazın.</string>
     <string name="dev_affinity_max_time">Maksimum benzeşim yaşı</string>
     <string name="dev_affinity_max_time_detail">Olağan yeni bağlantılar için bir IP/alan adı çıkışı, yalnızca sağlıklıysa ve asıl bağlantının oluşturulmasından bu yana geçen süre bu sınırın altındaysa yeniden kullanılır. Varsayılan: 1 dakika. Sıfır veya negatif bir değer yeniden kullanımı devre dışı bırakır. Uyarı almış veya sağlıksız çıkışlar için her zaman yarış başlatılır. Mevcut bağlantılar ve açıkça tanımlanan sabitlemeler değişmez.</string>
@@ -1529,6 +1536,7 @@
     <string name="site_payment_error_already_subscribed">Zaten Pro aboneliğiniz var, bu nedenle herhangi bir ücret alınmadı. Aboneliğinizi hesabınızdan yönetin.</string>
     <string name="site_payment_error_plan_unavailable">Bu plan şu anda kullanılamıyor. Daha sonra tekrar deneyin.</string>
     <string name="site_save_your_seedphrase">Kurtarma ifadenizi kaydedin</string>
+    <string name="site_sub_cancel">Aboneliği iptal et</string>
     <string name="skip">Atla</string>
     <string name="slow_internet">Yavaş internet</string>
     <string name="slow_internet_body">Ağınız trafiği geciktiriyor. URnetwork hâlâ bağlı.</string>
@@ -1631,6 +1639,7 @@
     <string name="strong_anonymization">Güçlü anonimleştirme</string>
     <string name="strong_privacy_laws">Güçlü gizlilik yasaları</string>
     <string name="subscribe">Abone ol</string>
+    <string name="subscription_portal_open_failed">Abonelik portalı açılamadı. Lütfen tekrar deneyin.</string>
     <string name="subscription_purchased_under_different_account">Aboneliğiniz farklı bir hesapla satın alındı. Kullanmak için o hesaba giriş yapın.</string>
     <string name="suggested_remote_dns_servers">Önerilen uzak DNS sunucuları</string>
     <string name="suggested_remote_dns_servers_description">Bağlı olduğunuz ülkeye ait öneriler o ülkenin rengiyle işaretlenir. Birini açtığınızda uzak DNS sunucularına eklenir.</string>

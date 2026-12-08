@@ -435,6 +435,13 @@
     <string name="default_daily_data">Από προεπιλογή, λαμβάνετε %1$s κάθε μέρα.</string>
     <string name="delete">Διαγραφή</string>
     <string name="delete_account">Διαγραφή λογαριασμού</string>
+    <string name="delete_account_subscription_app_store">Η συνδρομή σας στο App Store ανανεώνεται στις %1$s.</string>
+    <string name="delete_account_subscription_cancelled">Η διαγραφή του λογαριασμού σας ακυρώνει αυτή τη συνδρομή και ο υπόλοιπος χρόνος της χάνεται.</string>
+    <string name="delete_account_subscription_google_play">Η συνδρομή σας στο Google Play ανανεώνεται στις %1$s.</string>
+    <string name="delete_account_subscription_not_cancelled">Η διαγραφή του λογαριασμού σας δεν ακυρώνει αυτή τη συνδρομή. Ακυρώστε την πρώτα, αλλιώς θα συνεχίσετε να χρεώνεστε.</string>
+    <string name="delete_account_subscription_stripe">Η συνδρομή σας στο UR Pro ανανεώνεται στις %1$s.</string>
+    <string name="delete_account_subscriptions_check_failed">Δεν ήταν δυνατός ο έλεγχος των συνδρομών σας. Η διαγραφή του λογαριασμού σας δεν ακυρώνει μια συνδρομή στο App Store, οπότε αν έχετε, ακυρώστε την πρώτα.</string>
+    <string name="delete_account_subscriptions_checking">Έλεγχος των συνδρομών σας…</string>
     <string name="delete_account_type_network_name">Πληκτρολογήστε %1$s για επιβεβαίωση.</string>
     <string name="dev_affinity_max_time">Μέγιστη ηλικία συνάφειας</string>
     <string name="dev_affinity_max_time_detail">Για συνηθισμένες νέες συνδέσεις, χρησιμοποιήστε ξανά μόνο μια υγιή έξοδο IP/τομέα εφόσον ο χρόνος από τη δημιουργία της αρχικής σύνδεσης είναι μικρότερος από αυτό το όριο. Προεπιλογή: 1 λεπτό. Το μηδέν ή μια αρνητική τιμή απενεργοποιεί την επαναχρησιμοποίηση. Οι έξοδοι με προειδοποίηση ή κακή κατάσταση οδηγούν πάντα σε αγώνα. Οι υπάρχουσες συνδέσεις και οι ρητές καρφιτσώσεις δεν αλλάζουν.</string>
@@ -1529,6 +1536,7 @@
     <string name="site_payment_error_already_subscribed">Έχετε ήδη Pro, οπότε δεν έγινε καμία χρέωση. Διαχειριστείτε τη συνδρομή σας από τον λογαριασμό σας.</string>
     <string name="site_payment_error_plan_unavailable">Αυτό το πρόγραμμα δεν είναι διαθέσιμο αυτή τη στιγμή. Δοκιμάστε ξανά αργότερα.</string>
     <string name="site_save_your_seedphrase">Αποθηκεύστε τη seedphrase σας</string>
+    <string name="site_sub_cancel">Ακύρωση συνδρομής</string>
     <string name="skip">Παράλειψη</string>
     <string name="slow_internet">Αργό διαδίκτυο</string>
     <string name="slow_internet_body">Το δίκτυό σας καθυστερεί την κίνηση. Το URnetwork παραμένει συνδεδεμένο.</string>
@@ -1631,6 +1639,7 @@
     <string name="strong_anonymization">Ισχυρή ανωνυμοποίηση</string>
     <string name="strong_privacy_laws">Αυστηροί νόμοι για την ιδιωτικότητα</string>
     <string name="subscribe">Εγγραφή</string>
+    <string name="subscription_portal_open_failed">Δεν ήταν δυνατό το άνοιγμα της πύλης συνδρομής. Δοκιμάστε ξανά.</string>
     <string name="subscription_purchased_under_different_account">Η συνδρομή σας αγοράστηκε με άλλον λογαριασμό. Συνδεθείτε σε εκείνον τον λογαριασμό για να τη χρησιμοποιήσετε.</string>
     <string name="suggested_remote_dns_servers">Προτεινόμενοι απομακρυσμένοι διακομιστές DNS</string>
     <string name="suggested_remote_dns_servers_description">Οι προτάσεις για τη συνδεδεμένη χώρα επισημαίνονται με το χρώμα της. Αν ενεργοποιήσετε μία, προστίθεται στους απομακρυσμένους διακομιστές DNS.</string>

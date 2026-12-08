@@ -435,6 +435,13 @@
     <string name="default_daily_data">افتراضيًا، تحصل على %1$s كل يوم.</string>
     <string name="delete">حذف</string>
     <string name="delete_account">حذف الحساب</string>
+    <string name="delete_account_subscription_app_store">يتجدد اشتراكك في App Store في %1$s.</string>
+    <string name="delete_account_subscription_cancelled">حذف حسابك يلغي هذا الاشتراك، ويضيع أي وقت متبقٍ فيه.</string>
+    <string name="delete_account_subscription_google_play">يتجدد اشتراكك في Google Play في %1$s.</string>
+    <string name="delete_account_subscription_not_cancelled">حذف حسابك لا يلغي هذا الاشتراك. ألغِه أولًا، وإلا فسيستمر الخصم منك.</string>
+    <string name="delete_account_subscription_stripe">يتجدد اشتراكك في UR Pro في %1$s.</string>
+    <string name="delete_account_subscriptions_check_failed">تعذّر التحقق من اشتراكاتك. حذف حسابك لا يلغي اشتراك App Store، لذا إن كان لديك اشتراك فألغِه أولًا.</string>
+    <string name="delete_account_subscriptions_checking">جارٍ التحقق من اشتراكاتك…</string>
     <string name="delete_account_type_network_name">اكتب %1$s للتأكيد.</string>
     <string name="dev_affinity_max_time">الحد الأقصى لعمر التقارب</string>
     <string name="dev_affinity_max_time_detail">للاتصالات الجديدة العادية، أعد استخدام مخرج IP/النطاق السليم فقط إذا كان عمر اتصاله الأصلي منذ إنشائه أقل من هذا الحد. الافتراضي: دقيقة واحدة. الصفر أو القيمة السالبة يعطّلان إعادة الاستخدام. المخارج المحذّر منها أو غير السليمة تدخل السباق دائمًا. الاتصالات الحالية والتثبيتات الصريحة لا تتغير.</string>
@@ -1529,6 +1536,7 @@
     <string name="site_payment_error_already_subscribed">لديك Pro بالفعل، لذا لم يتم تحصيل أي مبلغ. يمكنك إدارة اشتراكك من حسابك.</string>
     <string name="site_payment_error_plan_unavailable">هذه الخطة غير متاحة حاليًا. حاول مرة أخرى لاحقًا.</string>
     <string name="site_save_your_seedphrase">احفظ عبارة الاسترداد</string>
+    <string name="site_sub_cancel">إلغاء الاشتراك</string>
     <string name="skip">تخطي</string>
     <string name="slow_internet">الإنترنت بطيء</string>
     <string name="slow_internet_body">شبكتك تؤخّر حركة البيانات. لا يزال URnetwork متصلًا.</string>
@@ -1631,6 +1639,7 @@
     <string name="strong_anonymization">إخفاء الهوية القوي</string>
     <string name="strong_privacy_laws">قوانين خصوصية صارمة</string>
     <string name="subscribe">اشتراك</string>
+    <string name="subscription_portal_open_failed">تعذّر فتح بوابة الاشتراك. يُرجى المحاولة مرة أخرى.</string>
     <string name="subscription_purchased_under_different_account">تم شراء اشتراكك باستخدام حساب مختلف. سجّل الدخول إلى ذلك الحساب لاستخدامه.</string>
     <string name="suggested_remote_dns_servers">خوادم DNS بعيدة مقترحة</string>
     <string name="suggested_remote_dns_servers_description">الاقتراحات الخاصة بالدولة المتصل بها مميّزة بلونها. تشغيل أحدها يضيفه إلى خوادم DNS البعيدة.</string>

@@ -435,6 +435,13 @@
     <string name="default_daily_data">डिफ़ॉल्ट रूप से, आपको हर दिन %1$s मिलता है।</string>
     <string name="delete">डिलीट करें</string>
     <string name="delete_account">अकाउंट डिलीट करें</string>
+    <string name="delete_account_subscription_app_store">आपकी App Store सदस्यता %1$s को नवीनीकृत होगी।</string>
+    <string name="delete_account_subscription_cancelled">अकाउंट डिलीट करने से यह सदस्यता रद्द हो जाती है, और इसका बचा हुआ समय खो जाता है।</string>
+    <string name="delete_account_subscription_google_play">आपकी Google Play सदस्यता %1$s को नवीनीकृत होगी।</string>
+    <string name="delete_account_subscription_not_cancelled">अकाउंट डिलीट करने से यह सदस्यता रद्द नहीं होती। पहले इसे रद्द करें, वरना आपसे शुल्क लिया जाता रहेगा।</string>
+    <string name="delete_account_subscription_stripe">आपकी UR Pro सदस्यता %1$s को नवीनीकृत होगी।</string>
+    <string name="delete_account_subscriptions_check_failed">आपकी सदस्यताएँ जाँची नहीं जा सकीं। अकाउंट डिलीट करने से App Store सदस्यता रद्द नहीं होती, इसलिए अगर आपकी कोई सदस्यता है, तो पहले उसे रद्द करें।</string>
+    <string name="delete_account_subscriptions_checking">आपकी सदस्यताएँ जाँची जा रही हैं…</string>
     <string name="delete_account_type_network_name">पुष्टि करने के लिए %1$s टाइप करें।</string>
     <string name="dev_affinity_max_time">एफ़िनिटी की अधिकतम उम्र</string>
     <string name="dev_affinity_max_time_detail">सामान्य नए कनेक्शन के लिए केवल स्वस्थ IP/डोमेन एग्ज़िट का दोबारा उपयोग करें, यदि मूल कनेक्शन बनने के बाद बीता समय इस सीमा से कम हो। डिफ़ॉल्ट: 1 मिनट। शून्य या ऋणात्मक मान दोबारा उपयोग बंद करता है। चेतावनी वाले या अस्वस्थ एग्ज़िट हमेशा नई रेस करवाते हैं। मौजूदा कनेक्शन और स्पष्ट पिन नहीं बदलते।</string>
@@ -1529,6 +1536,7 @@
     <string name="site_payment_error_already_subscribed">आपके पास पहले से Pro है, इसलिए कोई शुल्क नहीं लिया गया। अपनी सदस्यता अपने खाते से प्रबंधित करें।</string>
     <string name="site_payment_error_plan_unavailable">यह प्लान अभी उपलब्ध नहीं है। बाद में फिर से कोशिश करें।</string>
     <string name="site_save_your_seedphrase">अपना सीडफ़्रेज़ सहेजें</string>
+    <string name="site_sub_cancel">सदस्यता रद्द करें</string>
     <string name="skip">छोड़ें</string>
     <string name="slow_internet">धीमा इंटरनेट</string>
     <string name="slow_internet_body">आपका नेटवर्क ट्रैफ़िक में देरी कर रहा है। URnetwork अब भी कनेक्टेड है।</string>
@@ -1631,6 +1639,7 @@
     <string name="strong_anonymization">मजबूत गुमनामीकरण</string>
     <string name="strong_privacy_laws">सख्त निजता कानून</string>
     <string name="subscribe">सदस्यता लें</string>
+    <string name="subscription_portal_open_failed">सदस्यता पोर्टल नहीं खुल सका। कृपया फिर से कोशिश करें।</string>
     <string name="subscription_purchased_under_different_account">आपकी सदस्यता किसी दूसरे खाते से खरीदी गई थी। इसका इस्तेमाल करने के लिए उस खाते में लॉग इन करें।</string>
     <string name="suggested_remote_dns_servers">सुझाए गए रिमोट DNS सर्वर</string>
     <string name="suggested_remote_dns_servers_description">जिस देश से आप कनेक्ट हैं, उसके सुझाव उसी के रंग से चिह्नित होते हैं। किसी को चालू करने पर वह रिमोट DNS सर्वर में जुड़ जाता है।</string>

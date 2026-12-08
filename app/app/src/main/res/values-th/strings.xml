@@ -435,6 +435,13 @@
     <string name="default_daily_data">ตามค่าเริ่มต้น คุณจะได้รับ %1$s ทุกวัน</string>
     <string name="delete">ลบ</string>
     <string name="delete_account">ลบบัญชี</string>
+    <string name="delete_account_subscription_app_store">การสมัครสมาชิก App Store ของคุณจะต่ออายุในวันที่ %1$s</string>
+    <string name="delete_account_subscription_cancelled">การลบบัญชีจะยกเลิกการสมัครสมาชิกนี้ และเวลาที่เหลือจะหายไป</string>
+    <string name="delete_account_subscription_google_play">การสมัครสมาชิก Google Play ของคุณจะต่ออายุในวันที่ %1$s</string>
+    <string name="delete_account_subscription_not_cancelled">การลบบัญชีไม่ได้ยกเลิกการสมัครสมาชิกนี้ โปรดยกเลิกก่อน มิฉะนั้นคุณจะถูกเรียกเก็บเงินต่อไป</string>
+    <string name="delete_account_subscription_stripe">การสมัครสมาชิก UR Pro ของคุณจะต่ออายุในวันที่ %1$s</string>
+    <string name="delete_account_subscriptions_check_failed">ไม่สามารถตรวจสอบการสมัครสมาชิกของคุณได้ การลบบัญชีไม่ได้ยกเลิกการสมัครสมาชิกใน App Store หากคุณมี โปรดยกเลิกก่อน</string>
+    <string name="delete_account_subscriptions_checking">กำลังตรวจสอบการสมัครสมาชิกของคุณ…</string>
     <string name="delete_account_type_network_name">พิมพ์ %1$s เพื่อยืนยัน</string>
     <string name="dev_affinity_max_time">อายุสูงสุดของความผูกพัน</string>
     <string name="dev_affinity_max_time_detail">สำหรับการเชื่อมต่อใหม่ทั่วไป ใช้ทางออก IP/โดเมนที่ปกติซ้ำได้เฉพาะเมื่อเวลาตั้งแต่สร้างการเชื่อมต่อดั้งเดิมยังน้อยกว่าขีดจำกัดนี้ ค่าเริ่มต้น: 1 นาที ค่าศูนย์หรือค่าลบปิดการใช้ซ้ำ ทางออกที่มีคำเตือนหรือไม่ปกติจะเริ่มการแข่งใหม่เสมอ การเชื่อมต่อที่มีอยู่และการปักหมุดที่ระบุไว้ไม่เปลี่ยนแปลง</string>
@@ -1529,6 +1536,7 @@
     <string name="site_payment_error_already_subscribed">คุณมี Pro อยู่แล้ว จึงไม่มีการเรียกเก็บเงิน จัดการการสมัครสมาชิกได้จากบัญชีของคุณ</string>
     <string name="site_payment_error_plan_unavailable">แพ็กเกจนี้ไม่พร้อมใช้งานในขณะนี้ โปรดลองอีกครั้งภายหลัง</string>
     <string name="site_save_your_seedphrase">บันทึกซีดเฟรสของคุณ</string>
+    <string name="site_sub_cancel">ยกเลิกการสมัคร</string>
     <string name="skip">ข้าม</string>
     <string name="slow_internet">อินเทอร์เน็ตช้า</string>
     <string name="slow_internet_body">เครือข่ายของคุณทำให้การรับส่งข้อมูลล่าช้า URnetwork ยังเชื่อมต่ออยู่</string>
@@ -1631,6 +1639,7 @@
     <string name="strong_anonymization">การทำให้ไม่สามารถระบุตัวตนได้แบบเข้มงวด</string>
     <string name="strong_privacy_laws">กฎหมายความเป็นส่วนตัวที่เข้มงวด</string>
     <string name="subscribe">สมัครสมาชิก</string>
+    <string name="subscription_portal_open_failed">เปิดพอร์ทัลการสมัครสมาชิกไม่ได้ โปรดลองอีกครั้ง</string>
     <string name="subscription_purchased_under_different_account">การสมัครสมาชิกของคุณซื้อไว้ด้วยบัญชีอื่น เข้าสู่ระบบบัญชีนั้นเพื่อใช้งาน</string>
     <string name="suggested_remote_dns_servers">เซิร์ฟเวอร์ DNS ระยะไกลที่แนะนำ</string>
     <string name="suggested_remote_dns_servers_description">คำแนะนำสำหรับประเทศที่เชื่อมต่ออยู่จะทำเครื่องหมายด้วยสีของประเทศนั้น เมื่อเปิดใช้งานรายการใด รายการนั้นจะถูกเพิ่มเข้าไปในเซิร์ฟเวอร์ DNS ระยะไกล</string>

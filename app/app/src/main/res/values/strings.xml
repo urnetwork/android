@@ -439,6 +439,13 @@
     <string name="default_daily_data">By default, you get %1$s every day.</string>
     <string name="delete">Delete</string>
     <string name="delete_account">Delete Account</string>
+    <string name="delete_account_subscription_app_store">Your App Store subscription renews on %1$s.</string>
+    <string name="delete_account_subscription_cancelled">Deleting your account cancels this subscription, and any time left on it is lost.</string>
+    <string name="delete_account_subscription_google_play">Your Google Play subscription renews on %1$s.</string>
+    <string name="delete_account_subscription_not_cancelled">Deleting your account doesn\'t cancel this subscription. Cancel it first, or it keeps charging you.</string>
+    <string name="delete_account_subscription_stripe">Your UR Pro subscription renews on %1$s.</string>
+    <string name="delete_account_subscriptions_check_failed">Couldn\'t check your subscriptions. Deleting your account doesn\'t cancel an App Store subscription, so if you have one, cancel it first.</string>
+    <string name="delete_account_subscriptions_checking">Checking your subscriptions…</string>
     <string name="delete_account_type_network_name">Type %1$s to confirm.</string>
     <string name="dev_affinity_max_time">Maximum affinity age</string>
     <string name="dev_affinity_max_time_detail">For ordinary new connections, reuse only a healthy IP/domain exit while the original connection\'s age since creation is below this limit. Default: 1 minute. Zero or negative disables reuse. Warned or unhealthy exits always race. Existing connections and explicit pins are unchanged.</string>
@@ -1544,6 +1551,7 @@
     <string name="site_payment_error_already_subscribed">You already have Pro, so nothing was charged. Manage your subscription from your account.</string>
     <string name="site_payment_error_plan_unavailable">This plan is not available right now. Try again later.</string>
     <string name="site_save_your_seedphrase">Save Your Seedphrase</string>
+    <string name="site_sub_cancel">Cancel subscription</string>
     <string name="skip">Skip</string>
     <string name="slow_internet">Slow internet</string>
     <string name="slow_internet_body">Your network is delaying traffic. URnetwork is still connected.</string>
@@ -1650,6 +1658,7 @@
     <string name="strong_anonymization">Strong Anonymization</string>
     <string name="strong_privacy_laws">Strong privacy laws</string>
     <string name="subscribe">Subscribe</string>
+    <string name="subscription_portal_open_failed">Couldn\'t open the subscription portal. Please try again.</string>
     <string name="subscription_purchased_under_different_account">Your subscription was purchased under a different account. Log in to that account to use it.</string>
     <string name="suggested_remote_dns_servers">Suggested remote DNS servers</string>
     <string name="suggested_remote_dns_servers_description">Suggestions for the connected country are marked with its color. Turning one on adds it to the remote DNS servers.</string>

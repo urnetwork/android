@@ -17,11 +17,13 @@ import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.ProcessLifecycleOwner
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.bringyour.network.ConflatedSnapshot
 import com.bringyour.network.DeviceManager
 import com.bringyour.network.ForegroundDeviceControllerOwner
 import com.bringyour.network.ProvidePauseState
 import com.bringyour.network.TAG
 import com.bringyour.network.analytics.ClientEvents
+import com.bringyour.network.openLiveReadings
 import com.bringyour.network.ui.shared.models.ProvideControlMode
 import com.bringyour.network.ui.shared.models.provideIndicatorDotColorFor
 import com.bringyour.network.ui.shared.models.provideIndicatorRingColorFor
@@ -30,6 +32,7 @@ import com.bringyour.network.ui.shared.models.ProvidePowerMode
 import com.bringyour.network.ui.theme.Green
 import com.bringyour.network.ui.theme.Red
 import com.bringyour.network.ui.theme.Yellow
+import com.bringyour.sdk.AccountDeletionViewController
 import com.bringyour.sdk.AccountPreferencesViewController
 import com.bringyour.sdk.AddAuthArgs
 import com.bringyour.sdk.AuthCodeCreateArgs
@@ -87,10 +90,92 @@ class SettingsViewModel @Inject constructor(
 
     val setShowDeleteAccountDialog: (Boolean) -> Unit = { show ->
         _showDeleteAccountDialog.value = show
+        // the warning's controller runs while the dialog shows
+        if (show) {
+            openAccountDeletion()
+        } else {
+            closeAccountDeletion()
+        }
     }
 
     private val _isDeletingAccount = MutableStateFlow(false)
     val isDeletingAccount: StateFlow<Boolean> = _isDeletingAccount
+
+    // The delete dialog's warning about store subscriptions (owner
+    // 2026-12-08: "Restore re-links + warn on delete"): the sdk's
+    // AccountDeletionViewController, opened on the device's api while the
+    // dialog shows, its listener, and its readings. The dialog draws its
+    // snapshots (DeleteAccountWarning), and its delete button waits while it
+    // checks.
+    private var accountDeletionVc: AccountDeletionViewController? = null
+    private var accountDeletionSub: Sub? = null
+    private var accountDeletionReadings: ConflatedSnapshot<DeleteAccountWarning>? = null
+
+    private val _deleteAccountWarning = MutableStateFlow(DeleteAccountWarning())
+    val deleteAccountWarning: StateFlow<DeleteAccountWarning> = _deleteAccountWarning
+
+    /**
+     * Opens the delete dialog's warning: the sdk's controller on the device's
+     * api, which checks the network's subscriptions (start). Without an api
+     * nothing can be checked, so the dialog shows the general caution, as for
+     * a check that failed.
+     */
+    private fun openAccountDeletion() {
+        closeAccountDeletion()
+        val api = deviceManager.device?.api
+        if (api == null) {
+            _deleteAccountWarning.value = DeleteAccountWarning(checking = false, checkFailed = true)
+            return
+        }
+        val opened = api.openAccountDeletionViewController()
+        accountDeletionVc = opened
+        // each reading, the opening one too, is read off the main thread
+        // (factury crash/android A12), and drawn while it is still the controller
+        accountDeletionReadings = openLiveReadings(
+            scope = viewModelScope,
+            readContext = Dispatchers.Default,
+            read = { DeleteAccountWarning.of(opened.snapshot) },
+            publish = { warning ->
+                if (accountDeletionVc === opened) {
+                    _deleteAccountWarning.value = warning
+                }
+            },
+            subscribe = { request ->
+                accountDeletionSub = opened.addAccountDeletionListener { request() }
+            },
+            start = { opened.start() },
+        )
+    }
+
+    private fun closeAccountDeletion() {
+        accountDeletionSub?.close()
+        accountDeletionSub = null
+        // a reading under way is not published
+        accountDeletionReadings?.close()
+        accountDeletionReadings = null
+        accountDeletionVc?.close()
+        accountDeletionVc = null
+        _deleteAccountWarning.value = DeleteAccountWarning()
+    }
+
+    /**
+     * The page that cancels the store's subscription, the controller's
+     * CancelPage: `onPage` gets its url on the main thread, or null when none
+     * could be made. A Stripe billing portal link expires minutes after it is
+     * made, so the dialog opens it at once.
+     */
+    val openSubscriptionCancelPage: (store: String, onPage: (String?) -> Unit) -> Unit = { store, onPage ->
+        val vc = accountDeletionVc
+        if (vc == null) {
+            onPage(null)
+        } else {
+            vc.cancelPage(store) { url, errorId ->
+                viewModelScope.launch {
+                    onPage(if (errorId == Sdk.AccountDeletionCancelPageErrorNone && !url.isNullOrEmpty()) url else null)
+                }
+            }
+        }
+    }
 
     // the kill switch is route local off, and it is off by default (product
     // decision 2026-10-02): the toggle shows it off until the device says
@@ -734,6 +819,8 @@ class SettingsViewModel @Inject constructor(
 
     override fun onStart(owner: LifecycleOwner) {
         controllerOwner.setForeground(true)
+        // back from a store's page with the delete dialog open: check again
+        accountDeletionVc?.refresh()
     }
 
     override fun onStop(owner: LifecycleOwner) {
@@ -779,6 +866,7 @@ class SettingsViewModel @Inject constructor(
     }
 
     override fun onCleared() {
+        closeAccountDeletion()
         removeDeviceChangeListener?.invoke()
         removeDeviceChangeListener = null
         processLifecycle.removeObserver(this)
