@@ -93,6 +93,24 @@ class ProgramRowStatusPresentationTest {
     }
 
     @Test
+    fun orderedTodoAndBlockedStepsCanKeepTheirVerifiedBatchFill() {
+        for (state in listOf(ProgramStepState.Todo, ProgramStepState.Blocked)) {
+            val second = ProgramStepProgress(state, fraction = 0.5)
+            val progress = ProgramRunProgress.Finite(
+                goal = "Synthetic two-step plan",
+                counts = ProgramProgressCounts(done = 1, failed = 0, skipped = 0, open = 1, total = 2),
+                fraction = 0.75,
+                units = ProgramProgressUnits.Steps(listOf(ProgramStepProgress(ProgramStepState.Done), second)),
+            )
+            val shown = finite(progress)
+            val ordered = requireNotNull(shown.ordered)
+            assertEquals(0.75, shown.fraction, 0.0)
+            assertEquals(second, ordered.last())
+            assertEquals(0.5, ordered.last().fill, 0.0)
+        }
+    }
+
+    @Test
     fun openEndedAndConfirmedNoGoalKeepTheirOptionalCountsSeparate() {
         val open = ProgramRunProgress.OpenEnded("Synthetic open goal", open = 5, doneIn24Hours = 31)
         val waiting = summary(ProgramRowStatusInput.Active(open, activity = ProgramRunActivity.Waiting))

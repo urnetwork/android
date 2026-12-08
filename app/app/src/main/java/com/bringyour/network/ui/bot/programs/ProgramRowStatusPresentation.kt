@@ -62,7 +62,9 @@ internal sealed interface ProgramProgressUnits {
     data class Count(val unit: String? = null) : ProgramProgressUnits
 }
 
-internal enum class ProgramStepState { Todo, Doing, Blocked, Done, Failed, Skipped, Unknown }
+internal enum class ProgramStepState(val acceptsPartial: Boolean = false) {
+    Todo(true), Doing(true), Blocked(true), Done, Failed, Skipped, Unknown,
+}
 
 internal data class ProgramStepProgress(val state: ProgramStepState, val fraction: Double? = null)
 
@@ -195,7 +197,7 @@ private fun List<ProgramStepProgress>.verifiedSteps(
 ): List<ProgramStepProgress>? {
     if (isEmpty() || size.toLong() != counts.total) return null
     if (any { step ->
-            step.fraction?.let { step.state != ProgramStepState.Doing || !it.isFinite() || it !in 0.0..1.0 } == true
+            step.fraction?.let { !step.state.acceptsPartial || !it.isFinite() || it !in 0.0..1.0 } == true
         }
     ) return null
     val byState = groupingBy { it.state }.eachCount()
@@ -212,8 +214,8 @@ private fun List<ProgramStepProgress>.verifiedSteps(
 internal val ProgramStepProgress.fill: Double
     get() = when (state) {
         ProgramStepState.Done, ProgramStepState.Failed, ProgramStepState.Skipped -> 1.0
-        ProgramStepState.Doing -> fraction ?: 0.0
-        else -> 0.0
+        ProgramStepState.Todo, ProgramStepState.Doing, ProgramStepState.Blocked -> fraction ?: 0.0
+        ProgramStepState.Unknown -> 0.0
     }
 
 private fun sameShare(first: Double, second: Double): Boolean = abs(first - second) < 1e-9

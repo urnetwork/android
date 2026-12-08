@@ -53,19 +53,21 @@ class ProgramRowStatusFixtureTest {
     }
 
     @Test
-    fun disappearanceClearsOldFieldsAndLoadingSharesTheUnavailableHeight() {
+    fun disappearanceClearsOldFieldsAndLoadingReservesTheSummaryAndUnavailableHeight() {
         val oldGoal = "Former fixture member goal"
         var input: ProgramRowStatusInput by mutableStateOf(ordinaryProgramStatus(oldGoal))
         show({ input }, width = { 320f }, fontScale = 2f)
-        compose.onNodeWithText(oldGoal).assertIsDisplayed()
+        speech(oldGoal).assertIsDisplayed()
+        val resolvedHeight = statusHeight()
 
         compose.runOnIdle { input = ProgramRowStatusInput.Loading }
         compose.onAllNodes(hasContentDescription("Loading program status")).assertCountEquals(1)
-        compose.onNodeWithText(oldGoal).assertDoesNotExist()
-        compose.onNodeWithContentDescription("Needs you, 2 requests").assertDoesNotExist()
+        speech(oldGoal).assertDoesNotExist()
+        speech("Needs you, 2 requests").assertDoesNotExist()
         compose.onNodeWithText("Program status unavailable").assertDoesNotExist()
         val pendingHeight = statusHeight()
         assertTrue(pendingHeight > 0f)
+        assertEquals(resolvedHeight, pendingHeight, 0f)
 
         compose.runOnIdle { input = ProgramRowStatusInput.Unavailable }
         assertEquals(pendingHeight, statusHeight(), 0f)
@@ -74,23 +76,23 @@ class ProgramRowStatusFixtureTest {
         compose.onNodeWithText("No runs yet").assertDoesNotExist()
 
         compose.runOnIdle { input = ProgramRowStatusInput.Active(activity = ProgramRunActivity.Idle()) }
-        compose.onNodeWithText("Progress unavailable").assertIsDisplayed()
-        compose.onNodeWithText("Idle").assertIsDisplayed()
-        compose.onNodeWithText("No goal").assertDoesNotExist()
-        compose.onNodeWithText(oldGoal).assertDoesNotExist()
-        compose.onNodeWithText("+1 run").assertDoesNotExist()
+        speech("Progress unavailable").assertIsDisplayed()
+        speech("Idle").assertIsDisplayed()
+        speech("No goal").assertDoesNotExist()
+        speech(oldGoal).assertDoesNotExist()
+        speech("+1 run").assertDoesNotExist()
 
         compose.runOnIdle {
             input = ProgramRowStatusInput.Active(activity = ProgramRunActivity.Offline(seenSecondsAgo = 1200))
         }
-        compose.onNodeWithContentDescription("Offline", substring = true).assertIsDisplayed()
-        compose.onNodeWithContentDescription("Last seen 20 minutes ago", substring = true).assertIsDisplayed()
+        speech("Offline").assertIsDisplayed()
+        speech("Last seen 20 minutes ago").assertIsDisplayed()
         compose.runOnIdle { input = ProgramRowStatusInput.Active() }
-        compose.onNodeWithContentDescription("Offline", substring = true).assertDoesNotExist()
+        speech("Offline").assertDoesNotExist()
 
         compose.runOnIdle { input = ProgramRowStatusInput.NoRuns }
         compose.onNodeWithText("No runs yet").assertIsDisplayed()
-        compose.onNodeWithText("Idle").assertDoesNotExist()
+        speech("Idle").assertDoesNotExist()
     }
 
     @Test
@@ -100,17 +102,20 @@ class ProgramRowStatusFixtureTest {
 
         for (size in listOf(320f, 840f)) {
             compose.runOnIdle { width = size }
-            val goal = compose.onNodeWithText(PROGRAM_FIXTURE_GOAL).assertIsDisplayed()
-            val words = compose.onNodeWithContentDescription("12 of 20 steps done", substring = true).assertIsDisplayed()
-            compose.onNodeWithContentDescription("1 failed", substring = true).assertIsDisplayed()
-            compose.onNodeWithContentDescription("about 10 minutes left", substring = true).assertIsDisplayed()
-            val activity = compose.onNodeWithText("Working").assertIsDisplayed()
-            val attention = compose.onNodeWithContentDescription("Needs you, 2 requests").assertIsDisplayed()
-            compose.onNodeWithText("+1 run").assertIsDisplayed()
-            assertTrue(goal.fetchSemanticsNode().boundsInRoot.top < words.fetchSemanticsNode().boundsInRoot.top)
-            assertTrue(words.fetchSemanticsNode().boundsInRoot.top < activity.fetchSemanticsNode().boundsInRoot.top)
-            assertTrue(activity.fetchSemanticsNode().boundsInRoot.top < attention.fetchSemanticsNode().boundsInRoot.top)
-            compose.onNode(progressRange(0.6f)).assertIsDisplayed()
+            val group = compose.onNode(hasContentDescription(PROGRAM_FIXTURE_GOAL, substring = true) and progressRange(0.6f))
+                .assertIsDisplayed()
+            val announcement = group.fetchSemanticsNode().config[SemanticsProperties.ContentDescription].single()
+            var previous = -1
+            for (part in listOf(
+                PROGRAM_FIXTURE_GOAL, "Progress:", "12 of 20 steps done", "1 failed", "about 10 minutes left",
+                "Working", "Needs you, 2 requests", "+1 run",
+            )) {
+                val position = announcement.indexOf(part)
+                assertTrue("$part should follow the earlier status in $announcement", position > previous)
+                previous = position
+            }
+            compose.onAllNodes(SemanticsMatcher.keyIsDefined(SemanticsProperties.ProgressBarRangeInfo)).assertCountEquals(1)
+            compose.onAllNodes(hasContentDescription("1 failed", substring = true)).assertCountEquals(1)
             compose.onAllNodes(hasClickAction()).assertCountEquals(0)
         }
     }
@@ -122,19 +127,28 @@ class ProgramRowStatusFixtureTest {
             activity = ProgramRunActivity.Waiting,
         ))
         show({ input })
-        compose.onNodeWithText("Synthetic open goal").assertIsDisplayed()
-        compose.onNodeWithContentDescription("5 open", substring = true).assertIsDisplayed()
-        compose.onNodeWithContentDescription("31 done in 24 h", substring = true).assertIsDisplayed()
-        compose.onNodeWithText("Waiting").assertIsDisplayed()
+        speech("Synthetic open goal").assertIsDisplayed()
+        speech("5 open").assertIsDisplayed()
+        speech("31 done in 24 h").assertIsDisplayed()
+        speech("no end set").assertIsDisplayed()
+        speech("Waiting").assertIsDisplayed()
         compose.onAllNodes(SemanticsMatcher.keyIsDefined(SemanticsProperties.ProgressBarRangeInfo)).assertCountEquals(0)
+
+        compose.runOnIdle {
+            input = ProgramRowStatusInput.Active(ProgramRunProgress.OpenEnded("Fixture goal with no counts"))
+        }
+        speech("Progress: no end set").assertIsDisplayed()
+        speech("open").assertDoesNotExist()
+        speech("31 done").assertDoesNotExist()
 
         compose.runOnIdle {
             input = ProgramRowStatusInput.Active(ProgramRunProgress.NoGoal(agentsRunning = 2), ProgramRunActivity.Idle())
         }
-        compose.onNodeWithContentDescription("No goal", substring = true).assertIsDisplayed()
-        compose.onNodeWithContentDescription("2 agents running", substring = true).assertIsDisplayed()
-        compose.onNodeWithText("Idle").assertIsDisplayed()
-        compose.onNodeWithText("Synthetic open goal").assertDoesNotExist()
+        speech("No goal").assertIsDisplayed()
+        speech("2 agents running").assertIsDisplayed()
+        speech("no end set").assertIsDisplayed()
+        speech("Idle").assertIsDisplayed()
+        speech("Fixture goal with no counts").assertDoesNotExist()
         compose.onAllNodes(SemanticsMatcher.keyIsDefined(SemanticsProperties.ProgressBarRangeInfo)).assertCountEquals(0)
     }
 
@@ -151,10 +165,10 @@ class ProgramRowStatusFixtureTest {
         )
         for ((state, word) in labels) {
             compose.runOnIdle { outcome = state }
-            compose.onNodeWithContentDescription(word, substring = true).assertIsDisplayed()
+            speech(word).assertIsDisplayed()
             compose.onNode(progressRange(0.6f)).assertIsDisplayed()
-            compose.onNodeWithContentDescription("minutes left", substring = true).assertDoesNotExist()
-            compose.onNodeWithText("Working").assertDoesNotExist()
+            speech("minutes left").assertDoesNotExist()
+            speech("Working").assertDoesNotExist()
         }
     }
 
@@ -186,6 +200,8 @@ class ProgramRowStatusFixtureTest {
         ProgressBarRangeInfo(fraction, 0f..1f),
     )
 
+    private fun speech(fragment: String) = compose.onNodeWithContentDescription(fragment, substring = true)
+
     private fun statusHeight() =
-        compose.onNodeWithTag(PROGRAM_ROW_AVAILABILITY_TAG).fetchSemanticsNode().boundsInRoot.height
+        compose.onNodeWithTag(PROGRAM_ROW_STATUS_TAG).fetchSemanticsNode().boundsInRoot.height
 }

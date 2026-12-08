@@ -15,12 +15,52 @@ import com.bringyour.network.R
 import java.text.NumberFormat
 import java.util.Locale
 
-internal data class ProgramStatusWords(val visible: String, val accessible: String = visible)
+private data class ProgramStatusWords(val visible: String, val accessible: String = visible)
+
+internal data class ProgramRowSummaryWords(
+    val goal: String?,
+    val progress: String,
+    val activity: String?,
+    val attention: String?,
+    val additionalRuns: String?,
+    val spoken: String,
+)
 
 private data class ProgramTimeUnits(val minute: Long = 60L, val hour: Long = 3600L, val day: Long = 86400L)
 
 @Composable
-internal fun programProgressWords(
+internal fun programRowSummaryWords(status: ProgramRowStatusPresentation.Summary, locale: Locale): ProgramRowSummaryWords {
+    val progress = status.progress
+    val goal = when (progress) {
+        is ProgramProgressPresentation.Finite -> progress.goal
+        is ProgramProgressPresentation.OpenEnded -> progress.goal
+        else -> null
+    }
+    val words = programProgressWords(progress, status.outcome, locale)
+    val activity = status.activity?.let { programActivityWords(it, locale) }
+    val attention = status.needsYou?.let { programAttentionWords(it, locale) }
+    val additional = status.additionalRuns?.let {
+        pluralStringResource(R.plurals.program_status_extra_runs, it, it)
+    }
+    val noEnd = if (progress is ProgramProgressPresentation.OpenEnded || progress is ProgramProgressPresentation.NoGoal) {
+        stringResource(R.string.program_status_no_end)
+    } else null
+    val details = formatProgramList(listOfNotNull(words.accessible.takeIf { it.isNotEmpty() }, noEnd), locale)
+    val spokenProgress = if (progress == null) details else {
+        stringResource(R.string.program_status_progress_label, details)
+    }
+    return ProgramRowSummaryWords(
+        goal = goal,
+        progress = words.visible,
+        activity = activity?.visible,
+        attention = attention?.visible,
+        additionalRuns = additional,
+        spoken = formatProgramList(listOfNotNull(goal, spokenProgress, activity?.accessible, attention?.accessible, additional), locale),
+    )
+}
+
+@Composable
+private fun programProgressWords(
     progress: ProgramProgressPresentation?,
     outcome: ProgramRunOutcome?,
     locale: Locale,
@@ -94,15 +134,15 @@ private fun finiteProgramWords(
 @Composable
 private fun programOutcomeWord(outcome: ProgramRunOutcome): String = stringResource(
     when (outcome) {
-        ProgramRunOutcome.Done -> R.string.done
+        ProgramRunOutcome.Done -> R.string.program_status_completed
         ProgramRunOutcome.Stopped -> R.string.program_status_stopped
-        ProgramRunOutcome.Failed -> R.string.claim_failed
+        ProgramRunOutcome.Failed -> R.string.program_status_failed
         ProgramRunOutcome.Ended -> R.string.program_status_ended
     },
 )
 
 @Composable
-internal fun programActivityWords(activity: ProgramRunActivity, locale: Locale): ProgramStatusWords {
+private fun programActivityWords(activity: ProgramRunActivity, locale: Locale): ProgramStatusWords {
     val title = stringResource(
         when (activity) {
             ProgramRunActivity.Working -> R.string.program_status_working
@@ -124,15 +164,18 @@ internal fun programActivityWords(activity: ProgramRunActivity, locale: Locale):
 }
 
 @Composable
-internal fun programAttentionWords(count: Int, locale: Locale) = ProgramStatusWords(
+private fun programAttentionWords(count: Int, locale: Locale) = ProgramStatusWords(
     visible = stringResource(R.string.program_status_needs_you, locale.integer(count)),
     accessible = pluralStringResource(R.plurals.program_status_attention_requests, count, count),
 )
 
 private fun combineProgramWords(parts: List<String>, locale: Locale): ProgramStatusWords = ProgramStatusWords(
     visible = parts.joinToString(" · "),
-    accessible = if (parts.isEmpty()) "" else ListFormatter.getInstance(locale).format(parts),
+    accessible = formatProgramList(parts, locale),
 )
+
+private fun formatProgramList(parts: List<String>, locale: Locale): String =
+    if (parts.isEmpty()) "" else ListFormatter.getInstance(locale).format(parts)
 
 private fun Locale.integer(value: Number): String = NumberFormat.getIntegerInstance(this).format(value)
 

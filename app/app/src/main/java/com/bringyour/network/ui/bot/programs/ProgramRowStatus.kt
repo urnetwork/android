@@ -9,7 +9,9 @@ import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.size
@@ -37,15 +39,16 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.progressBarRangeInfo
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import com.bringyour.network.R
+import com.bringyour.network.ui.components.SkeletonLine
 import com.bringyour.network.ui.components.SkeletonText
 import com.bringyour.network.ui.components.referral.rememberReducedMotion
-import java.util.Locale
 
-internal const val PROGRAM_ROW_AVAILABILITY_TAG = "program_row_availability"
+internal const val PROGRAM_ROW_STATUS_TAG = "program_row_status"
 
 private data class ProgramRowStatusStyle(
     val lineGap: Dp = 6.dp,
@@ -65,40 +68,71 @@ private val programRowStyle = ProgramRowStatusStyle()
 @Composable
 internal fun ProgramRowStatus(input: ProgramRowStatusInput, modifier: Modifier = Modifier) {
     val status = presentProgramRowStatus(input)
-    Column(
-        modifier = modifier.fillMaxWidth(),
-        verticalArrangement = Arrangement.spacedBy(programRowStyle.lineGap),
-    ) {
+    val loading = status == ProgramRowStatusPresentation.Loading
+    val availability = when (status) {
+        ProgramRowStatusPresentation.Loading -> {
+            val loadingName = stringResource(R.string.program_status_loading)
+            Modifier.clearAndSetSemantics {
+                contentDescription = loadingName
+                progressBarRangeInfo = ProgressBarRangeInfo.Indeterminate
+                liveRegion = LiveRegionMode.Polite
+            }
+        }
+        ProgramRowStatusPresentation.Unavailable -> Modifier.semantics { liveRegion = LiveRegionMode.Polite }
+        else -> Modifier
+    }
+    Box(modifier.fillMaxWidth().testTag(PROGRAM_ROW_STATUS_TAG).then(availability)) {
+        ProgramRowFootprint(loading)
         when (status) {
-            ProgramRowStatusPresentation.Loading -> ProgramRowAvailability(loading = true)
-            ProgramRowStatusPresentation.Unavailable -> ProgramRowAvailability(loading = false)
+            ProgramRowStatusPresentation.Loading -> Unit
+            ProgramRowStatusPresentation.Unavailable -> ProgramRowLabel(stringResource(R.string.program_status_unavailable))
             ProgramRowStatusPresentation.NoRuns -> ProgramRowLabel(stringResource(R.string.program_status_no_runs))
             is ProgramRowStatusPresentation.Summary -> ProgramRowSummary(status)
         }
     }
 }
 
+/** A minimum status slot measured with the summary's role styles at the given width and text scale. */
 @Composable
-private fun ProgramRowAvailability(loading: Boolean) {
+private fun ProgramRowFootprint(loading: Boolean) {
     val unavailable = stringResource(R.string.program_status_unavailable)
-    val loadingName = stringResource(R.string.program_status_loading)
-    val style = MaterialTheme.typography.bodyMedium
-    val accessibility = if (loading) {
-        Modifier.clearAndSetSemantics {
-            contentDescription = loadingName
-            progressBarRangeInfo = ProgressBarRangeInfo.Indeterminate
-            liveRegion = LiveRegionMode.Polite
+    val progressUnavailable = stringResource(R.string.program_status_progress_unavailable)
+    val wideGoal = stringResource(R.string.program_status_progress_label, unavailable)
+    // These are width samples for the translated templates, outside the spoken status.
+    val digitWidth = "00"
+    val progress = listOf(
+        stringResource(R.string.program_status_progress_count, digitWidth, digitWidth),
+        stringResource(R.string.program_status_failed_count, digitWidth),
+        stringResource(R.string.program_status_time_left, progressUnavailable),
+    ).joinToString(" · ")
+    val activity = listOf(
+        stringResource(R.string.program_status_offline),
+        stringResource(R.string.manage_devices_last_seen, unavailable),
+    ).joinToString(" · ")
+    val body = MaterialTheme.typography.bodyMedium
+    ProgramRowLines(Modifier.clearAndSetSemantics { }) {
+        ProgramFootprintLine(wideGoal, MaterialTheme.typography.titleSmall, loading)
+        if (loading) SkeletonLine(programRowStyle.barHeight)
+        else Spacer(Modifier.height(programRowStyle.barHeight))
+        ProgramFootprintLine(progress, body, loading)
+        Row(horizontalArrangement = Arrangement.spacedBy(programRowStyle.lineGap)) {
+            Spacer(Modifier.size(programRowStyle.dotSize))
+            ProgramFootprintLine(activity, body, loading)
         }
-    } else Modifier.semantics { liveRegion = LiveRegionMode.Polite }
-
-    // Lay out the same localized text at the actual width and font scale in both states.
-    Box(Modifier.fillMaxWidth().testTag(PROGRAM_ROW_AVAILABILITY_TAG).then(accessibility)) {
-        Text(
-            unavailable,
-            style = style,
-            color = if (loading) Color.Transparent else MaterialTheme.colorScheme.onSurfaceVariant,
+        ProgramFootprintLine(stringResource(R.string.program_status_needs_you, digitWidth), body, loading)
+        ProgramFootprintLine(
+            pluralStringResource(R.plurals.program_status_extra_runs, 2, 2),
+            body,
+            loading,
         )
-        if (loading) SkeletonText(unavailable, style, Modifier.align(Alignment.CenterStart))
+    }
+}
+
+@Composable
+private fun ProgramFootprintLine(sample: String, style: TextStyle, loading: Boolean) {
+    Box {
+        Text(sample, style = style, color = Color.Transparent)
+        if (loading) SkeletonText(sample, style, Modifier.align(Alignment.CenterStart))
     }
 }
 
@@ -106,34 +140,35 @@ private fun ProgramRowAvailability(loading: Boolean) {
 private fun ProgramRowSummary(status: ProgramRowStatusPresentation.Summary) {
     val locale = LocalConfiguration.current.locales[0]
     val progress = status.progress
-    when (progress) {
-        is ProgramProgressPresentation.Finite -> {
-            Text(progress.goal, style = MaterialTheme.typography.titleSmall)
-            ProgramRowBar(progress)
+    val words = programRowSummaryWords(status, locale)
+    ProgramRowLines(Modifier.clearAndSetSemantics {
+        contentDescription = words.spoken
+        if (progress is ProgramProgressPresentation.Finite) {
+            progressBarRangeInfo = ProgressBarRangeInfo(progress.fraction.toFloat(), 0f..1f)
         }
-        is ProgramProgressPresentation.OpenEnded -> {
-            Text(progress.goal, style = MaterialTheme.typography.titleSmall)
-            ProgramRowBar()
+    }) {
+        words.goal?.let { Text(it, style = MaterialTheme.typography.titleSmall) }
+        if (progress != null) ProgramRowBar(progress as? ProgramProgressPresentation.Finite)
+        if (words.progress.isNotEmpty()) ProgramRowLabel(words.progress)
+        val activity = status.activity
+        val activityLabel = words.activity
+        if (activity != null && activityLabel != null) {
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(programRowStyle.lineGap),
+            ) {
+                ProgramActivityDot(activity)
+                ProgramRowLabel(activityLabel)
+            }
         }
-        is ProgramProgressPresentation.NoGoal -> ProgramRowBar()
-        null -> Unit
-    }
-    val progressWords = programProgressWords(progress, status.outcome, locale)
-    if (progressWords.visible.isNotEmpty()) ProgramRowLabel(progressWords)
-    status.activity?.let { activity ->
-        Row(
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(programRowStyle.lineGap),
-        ) {
-            ProgramActivityDot(activity)
-            ProgramRowLabel(programActivityWords(activity, locale))
-        }
-    }
-    status.needsYou?.let { ProgramRowLabel(programAttentionWords(it, locale)) }
-    status.additionalRuns?.let { count ->
-        ProgramRowLabel(pluralStringResource(R.plurals.program_status_extra_runs, count, count))
+        words.attention?.let { ProgramRowLabel(it) }
+        words.additionalRuns?.let { ProgramRowLabel(it) }
     }
 }
+
+@Composable
+private fun ProgramRowLines(modifier: Modifier, content: @Composable ColumnScope.() -> Unit) =
+    Column(modifier, verticalArrangement = Arrangement.spacedBy(programRowStyle.lineGap), content = content)
 
 @Composable
 private fun ProgramRowLabel(text: String) = Text(
@@ -142,29 +177,13 @@ private fun ProgramRowLabel(text: String) = Text(
     color = MaterialTheme.colorScheme.onSurfaceVariant,
 )
 
-@Composable
-private fun ProgramRowLabel(words: ProgramStatusWords) {
-    val semantics = if (words.visible == words.accessible) Modifier else {
-        Modifier.clearAndSetSemantics { contentDescription = words.accessible }
-    }
-    Text(
-        words.visible,
-        modifier = semantics,
-        style = MaterialTheme.typography.bodyMedium,
-        color = MaterialTheme.colorScheme.onSurfaceVariant,
-    )
-}
-
-/** Stripes have no range announcement. A finite bar reports the supplied fraction. */
+/** The summary announces this bar's progress, so the drawing is silent. */
 @Composable
 private fun ProgramRowBar(progress: ProgramProgressPresentation.Finite? = null) {
     val colors = MaterialTheme.colorScheme
-    val accessibility = if (progress == null) Modifier else {
-        Modifier.semantics { progressBarRangeInfo = ProgressBarRangeInfo(progress.fraction.toFloat(), 0f..1f) }
-    }
     Canvas(
         Modifier.fillMaxWidth().height(programRowStyle.barHeight)
-            .clip(RoundedCornerShape(50)).then(accessibility),
+            .clip(RoundedCornerShape(50)),
     ) {
         val track = colors.outlineVariant
         val ordered = progress?.ordered
