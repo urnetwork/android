@@ -1,0 +1,610 @@
+package com.bringyour.network.ui.bot
+
+import android.content.Intent
+import android.net.Uri
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.imePadding
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.gestures.scrollBy
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.BasicTextField
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.ArrowUpward
+import androidx.compose.material.icons.filled.Stop
+import androidx.compose.material.icons.outlined.AccountBalanceWallet
+import androidx.compose.material.icons.outlined.Group
+import androidx.compose.material.icons.outlined.Memory
+import androidx.compose.material.icons.outlined.Schedule
+import androidx.compose.material.icons.outlined.Shield
+import androidx.compose.material.icons.outlined.Smartphone
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.LinearProgressIndicator
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshotFlow
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
+import com.bringyour.network.R
+import com.bringyour.network.ui.components.FoldSafeModalBottomSheet
+import com.bringyour.network.ui.components.tabletReadableColumn
+import com.bringyour.network.ui.theme.Amber
+import com.bringyour.network.ui.theme.Black
+import com.bringyour.network.ui.theme.BlueMedium
+import com.bringyour.network.ui.theme.MainBorderBase
+import com.bringyour.network.ui.theme.OffBlack
+import com.bringyour.network.ui.theme.OffWhite
+import com.bringyour.network.ui.theme.Red
+import com.bringyour.network.ui.theme.SheetBlack
+import com.bringyour.network.ui.theme.TextFaint
+import com.bringyour.network.ui.theme.TextMuted
+import kotlinx.coroutines.flow.drop
+
+/**
+ * The Bot tab's run (T1): the pills above (this device's harness, the model,
+ * the agents, the balance, the session and its context), the run as a
+ * terminal, the slash commands, and the composer.
+ */
+@Composable
+fun BotRunScreen(viewModel: BotRunViewModel = hiltViewModel()) {
+    val context = LocalContext.current
+    BotRunContent(
+        ui = viewModel.ui,
+        draft = viewModel.draft,
+        settings = viewModel.settings,
+        actions = viewModel.actions,
+        // a search result's link opens only when the person taps it, in their browser
+        openLink = { url ->
+            val uri = Uri.parse(url)
+            if (uri.scheme == "https" || uri.scheme == "http") {
+                runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, uri)) }
+            }
+        },
+    )
+}
+
+@Composable
+internal fun BotRunContent(
+    ui: BotRunUi,
+    draft: String,
+    settings: BotRunSettings,
+    actions: BotRunActions,
+    openLink: (String) -> Unit,
+) {
+    Column(modifier = Modifier.fillMaxSize().background(Black).imePadding()) {
+        BotPills(ui)
+        Box(modifier = Modifier.weight(1f).fillMaxWidth()) {
+            when (val body = ui.body) {
+                is BotRunBody.Host -> BotCentered {
+                    Text(
+                        stringResource(id = body.words.lineId),
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = TextMuted,
+                        textAlign = TextAlign.Center,
+                    )
+                    if (body.words.message.isNotEmpty()) {
+                        Text(body.words.message, style = MaterialTheme.typography.bodySmall, color = TextFaint, textAlign = TextAlign.Center)
+                    }
+                }
+                BotRunBody.Opening -> BotCentered {
+                    CircularProgressIndicator(modifier = Modifier.size(24.dp), strokeWidth = 2.dp, color = TextMuted)
+                    Text(stringResource(id = R.string.bot_run_opening), style = MaterialTheme.typography.bodyMedium, color = TextMuted)
+                }
+                is BotRunBody.Failed -> BotCentered {
+                    Text(
+                        stringResource(id = R.string.bot_run_open_failed),
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = OffWhite,
+                        textAlign = TextAlign.Center,
+                    )
+                    if (body.message.isNotEmpty()) {
+                        Text(body.message, style = MaterialTheme.typography.bodySmall, color = TextMuted, textAlign = TextAlign.Center)
+                    }
+                    OutlinedButton(onClick = actions::retry) { Text(stringResource(id = R.string.try_again)) }
+                }
+                BotRunBody.Open -> BotTerminalList(ui, settings, actions, openLink)
+            }
+        }
+        BotNoticeLine(ui.notice, actions)
+        BotQueueLines(ui.terminal)
+        BotSlashRow(enabled = ui.ready && !ui.sending, actions = actions)
+        BotComposer(ui, draft, actions)
+    }
+    BotSheet(ui, settings, actions)
+}
+
+@Composable
+private fun BotCentered(content: @Composable () -> Unit) {
+    Column(
+        modifier = Modifier.fillMaxSize().padding(32.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp, Alignment.CenterVertically),
+        horizontalAlignment = Alignment.CenterHorizontally,
+    ) {
+        content()
+    }
+}
+
+@Composable
+private fun BotPills(ui: BotRunUi) {
+    Column(modifier = Modifier.fillMaxWidth().tabletReadableColumn().padding(horizontal = 16.dp, vertical = 8.dp)) {
+        Row(
+            modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            BotPill(icon = { BotPillIcon(Icons.Outlined.Memory) }) {
+                Text(stringResource(id = R.string.bot_run_this_device), style = MaterialTheme.typography.labelMedium, color = OffWhite)
+            }
+            ui.model?.let { model ->
+                BotPill(icon = {
+                    when (model.assurance) {
+                        BotAssurance.TEE -> BotPillIcon(Icons.Outlined.Shield, stringResource(id = R.string.bot_run_badge_tee))
+                        BotAssurance.LOCAL -> BotPillIcon(Icons.Outlined.Smartphone, stringResource(id = R.string.bot_run_badge_local))
+                        else -> Unit
+                    }
+                }) {
+                    Text(model.name, style = MaterialTheme.typography.labelMedium, color = OffWhite, maxLines = 1)
+                }
+            }
+            ui.agents?.let { agents ->
+                val described = if (agents.waiting) {
+                    stringResource(id = R.string.bot_run_agents_waiting, agents.active)
+                } else {
+                    stringResource(id = R.string.bot_run_agents_active, agents.active)
+                }
+                BotPill(
+                    modifier = Modifier.semantics { contentDescription = described },
+                    icon = { BotPillIcon(Icons.Outlined.Group) },
+                ) {
+                    Text(agents.active.toString(), style = MaterialTheme.typography.labelMedium, color = OffWhite)
+                    if (agents.waiting) {
+                        Spacer(Modifier.width(4.dp))
+                        Box(modifier = Modifier.size(6.dp).clip(CircleShape).background(Amber))
+                    }
+                }
+            }
+            BotPill(
+                modifier = Modifier.semantics {
+                    ui.balanceNanoUsd?.let { contentDescription = botUsd(it) }
+                },
+                icon = { BotPillIcon(Icons.Outlined.AccountBalanceWallet) },
+            ) {
+                Text(ui.balanceNanoUsd?.let(::botUsd) ?: "—", style = MaterialTheme.typography.labelMedium, color = OffWhite)
+            }
+        }
+        Spacer(Modifier.height(8.dp))
+        BotSessionPillRow(ui.session)
+    }
+}
+
+@Composable
+private fun BotSessionPillRow(session: BotSessionPill?) {
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(10.dp))
+            .background(OffBlack)
+            .padding(horizontal = 12.dp, vertical = 8.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        BotPillIcon(Icons.Outlined.Schedule)
+        Spacer(Modifier.width(8.dp))
+        Text(
+            session?.name?.ifEmpty { null } ?: stringResource(id = R.string.bot_run_new_session),
+            modifier = Modifier.weight(1f),
+            style = MaterialTheme.typography.labelLarge,
+            color = OffWhite,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+        )
+        val percent = session?.percent
+        if (session != null && percent != null) {
+            Spacer(Modifier.width(8.dp))
+            LinearProgressIndicator(
+                progress = { percent / 100f },
+                modifier = Modifier.width(56.dp).height(4.dp).clip(RoundedCornerShape(2.dp)),
+                color = if (session.warn) Amber else BlueMedium,
+                trackColor = MainBorderBase,
+            )
+            Spacer(Modifier.width(6.dp))
+            Text(
+                stringResource(id = R.string.bot_run_context_percent, percent),
+                style = MaterialTheme.typography.labelSmall,
+                color = if (session.warn) Amber else TextMuted,
+            )
+        }
+    }
+}
+
+@Composable
+private fun BotPill(
+    modifier: Modifier = Modifier,
+    icon: @Composable () -> Unit,
+    content: @Composable () -> Unit,
+) {
+    Row(
+        modifier = modifier
+            .clip(CircleShape)
+            .border(1.dp, MainBorderBase, CircleShape)
+            .padding(horizontal = 10.dp, vertical = 6.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        icon()
+        Spacer(Modifier.width(6.dp))
+        content()
+    }
+}
+
+@Composable
+private fun BotPillIcon(icon: androidx.compose.ui.graphics.vector.ImageVector, described: String? = null) {
+    Icon(icon, contentDescription = described, tint = TextMuted, modifier = Modifier.size(16.dp))
+}
+
+@Composable
+private fun BotTerminalList(ui: BotRunUi, settings: BotRunSettings, actions: BotRunActions, openLink: (String) -> Unit) {
+    val terminal = ui.terminal
+    val state = rememberLazyListState()
+    // the list follows the newest output until the person scrolls up from
+    // it, and again once they scroll back to its end
+    var follow by remember { mutableStateOf(true) }
+    LaunchedEffect(state) {
+        // each scroll's end; the first value is where the list starts, not a scroll
+        snapshotFlow { state.isScrollInProgress }.drop(1).collect { scrolling ->
+            if (!scrolling) {
+                follow = !state.canScrollForward
+            }
+        }
+    }
+    LaunchedEffect(terminal.entries.size, terminal.entries.lastOrNull()) {
+        if (follow && terminal.entries.isNotEmpty()) {
+            state.scrollToItem(terminal.entries.size)
+            // an entry taller than the view shows its end, where its newest lines are
+            val info = state.layoutInfo
+            val last = info.visibleItemsInfo.lastOrNull()
+            if (last != null && last.index == terminal.entries.size) {
+                val overflow = last.offset + last.size - info.viewportEndOffset
+                if (0 < overflow) {
+                    state.scrollBy(overflow.toFloat())
+                }
+            }
+        }
+    }
+    LazyColumn(
+        state = state,
+        modifier = Modifier.fillMaxSize().tabletReadableColumn().padding(horizontal = 16.dp),
+    ) {
+        item(key = "head") {
+            if (0 < terminal.trimmed) {
+                Text(stringResource(id = R.string.bot_run_trimmed), style = MaterialTheme.typography.labelSmall, color = TextFaint)
+            } else if (terminal.entries.isEmpty()) {
+                Text(
+                    stringResource(id = R.string.bot_run_empty),
+                    modifier = Modifier.padding(vertical = 24.dp),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = TextMuted,
+                )
+            }
+        }
+        items(terminal.entries, key = { it.key }) { entry ->
+            BotTerminalEntryRow(entry, ui, settings, actions, openLink)
+        }
+    }
+}
+
+@Composable
+private fun BotNoticeLine(notice: BotRunNotice?, actions: BotRunActions) {
+    notice ?: return
+    val text = when (notice) {
+        is BotRunNotice.Failed -> stringResource(
+            id = when (notice.kind) {
+                BotFailure.SEND -> R.string.bot_run_send_failed
+                BotFailure.NEW_AGENT -> R.string.bot_run_start_failed
+                BotFailure.MODEL -> R.string.bot_run_model_failed
+                BotFailure.DECIDE -> R.string.bot_run_decide_failed
+                BotFailure.ANSWER -> R.string.bot_run_answer_failed
+            },
+        ) + if (notice.message.isNotEmpty()) "\n" + notice.message else ""
+        is BotRunNotice.UnknownCommand -> stringResource(id = R.string.bot_run_unknown_command, notice.command)
+        is BotRunNotice.UnknownModel -> stringResource(id = R.string.bot_run_unknown_model, notice.name)
+        BotRunNotice.NoSession -> stringResource(id = R.string.bot_run_no_session)
+        is BotRunNotice.NextModel -> stringResource(id = R.string.bot_run_next_model, notice.name)
+    }
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .tabletReadableColumn()
+            .clickable(role = Role.Button, onClick = actions::dismissNotice)
+            .heightIn(min = 48.dp)
+            .padding(horizontal = 16.dp, vertical = 6.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Text(
+            text,
+            style = MaterialTheme.typography.bodySmall,
+            color = if (notice is BotRunNotice.Failed) Red else TextMuted,
+        )
+    }
+}
+
+@Composable
+private fun BotQueueLines(terminal: BotTerminal) {
+    val waiting = terminal.steering + terminal.followUp
+    if (waiting.isEmpty()) {
+        return
+    }
+    Column(modifier = Modifier.fillMaxWidth().tabletReadableColumn().padding(horizontal = 16.dp, vertical = 4.dp)) {
+        waiting.forEach { text ->
+            Text(
+                stringResource(id = R.string.bot_run_waiting_to_go, text),
+                style = MaterialTheme.typography.labelSmall,
+                color = TextFaint,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
+        }
+    }
+}
+
+// the commands as they are typed, the same in every language
+private val slashCommands = listOf(BotSlash.New to "/new", BotSlash.Compact("") to "/compact", BotSlash.Model("") to "/model")
+
+@Composable
+private fun BotSlashRow(enabled: Boolean, actions: BotRunActions) {
+    Row(
+        modifier = Modifier
+            .tabletReadableColumn()
+            .fillMaxWidth()
+            .horizontalScroll(rememberScrollState())
+            .padding(horizontal = 12.dp),
+        horizontalArrangement = Arrangement.spacedBy(4.dp),
+    ) {
+        slashCommands.forEach { (slash, command) ->
+            TextButton(enabled = enabled, onClick = { actions.command(slash) }) {
+                Text(command, style = MaterialTheme.typography.labelMedium, fontFamily = FontFamily.Monospace, color = TextMuted)
+            }
+        }
+    }
+}
+
+@Composable
+private fun BotComposer(ui: BotRunUi, draft: String, actions: BotRunActions) {
+    val running = ui.terminal.running && ui.session != null
+    val name = ui.session?.name.orEmpty()
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .tabletReadableColumn()
+            .padding(horizontal = 12.dp, vertical = 8.dp),
+        verticalAlignment = Alignment.Bottom,
+    ) {
+        Box(modifier = Modifier.weight(1f)) {
+            BotTextField(
+                value = draft,
+                onValueChange = actions::editDraft,
+                placeholder = if (name.isEmpty()) {
+                    stringResource(id = R.string.bot_run_placeholder)
+                } else {
+                    stringResource(id = R.string.bot_run_reply_to, name)
+                },
+                enabled = ui.ready && !ui.sending,
+                singleLine = false,
+            )
+        }
+        if (running) {
+            TextButton(enabled = ui.ready && !ui.sending && draft.isNotBlank(), onClick = actions::queue) {
+                Text(stringResource(id = R.string.bot_run_queue), color = TextMuted)
+            }
+            IconButton(onClick = actions::abort) {
+                Icon(Icons.Filled.Stop, contentDescription = stringResource(id = R.string.bot_run_stop), tint = Red)
+            }
+        }
+        IconButton(enabled = ui.ready && !ui.sending && draft.isNotBlank(), onClick = actions::send) {
+            if (ui.sending) {
+                CircularProgressIndicator(modifier = Modifier.size(18.dp), strokeWidth = 2.dp, color = TextMuted)
+            } else {
+                Icon(
+                    Icons.Filled.ArrowUpward,
+                    contentDescription = stringResource(id = if (running) R.string.bot_run_steer else R.string.send),
+                    tint = if (draft.isNotBlank() && ui.ready) BlueMedium else TextFaint,
+                )
+            }
+        }
+    }
+}
+
+/** A field over the dark surface, its placeholder under the text. */
+@Composable
+internal fun BotTextField(
+    value: String,
+    onValueChange: (String) -> Unit,
+    placeholder: String,
+    enabled: Boolean,
+    singleLine: Boolean,
+) {
+    BasicTextField(
+        value = value,
+        onValueChange = onValueChange,
+        enabled = enabled,
+        singleLine = singleLine,
+        maxLines = if (singleLine) 1 else 6,
+        textStyle = MaterialTheme.typography.bodyMedium.copy(color = OffWhite),
+        cursorBrush = SolidColor(BlueMedium),
+        modifier = Modifier
+            .fillMaxWidth()
+            // a touch target of its own, as a button beside it has
+            .heightIn(min = 48.dp)
+            .clip(RoundedCornerShape(12.dp))
+            .background(OffBlack)
+            .border(1.dp, MainBorderBase, RoundedCornerShape(12.dp))
+            .padding(horizontal = 14.dp, vertical = 12.dp),
+        decorationBox = { field ->
+            Box {
+                if (value.isEmpty()) {
+                    Text(placeholder, style = MaterialTheme.typography.bodyMedium, color = TextFaint)
+                }
+                field()
+            }
+        },
+    )
+}
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun BotSheet(ui: BotRunUi, settings: BotRunSettings, actions: BotRunActions) {
+    val sheet = ui.sheet ?: return
+    FoldSafeModalBottomSheet(onDismissRequest = actions::dismissSheet, containerColor = SheetBlack) {
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .verticalScroll(rememberScrollState())
+                .padding(horizontal = 20.dp, vertical = 8.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
+            when (sheet) {
+                is BotRunSheet.Compact -> BotCompactSheet(sheet, settings, actions)
+                is BotRunSheet.Models -> BotModelsSheet(sheet, actions)
+                is BotRunSheet.Disclosure -> BotDisclosureSheet(sheet, actions)
+            }
+        }
+    }
+}
+
+/** T11: what compacting keeps, and Compact. */
+@Composable
+private fun BotCompactSheet(sheet: BotRunSheet.Compact, settings: BotRunSettings, actions: BotRunActions) {
+    Text(stringResource(id = R.string.bot_run_compact_title), style = MaterialTheme.typography.titleMedium, color = OffWhite)
+    if (0 < sheet.contextWindow) {
+        Text(
+            stringResource(id = R.string.bot_run_compact_context, sheet.contextTokens, sheet.contextWindow),
+            style = MaterialTheme.typography.bodySmall,
+            color = TextMuted,
+        )
+    }
+    BotTextField(
+        value = sheet.focus,
+        onValueChange = actions::editCompactFocus,
+        placeholder = stringResource(id = R.string.bot_run_compact_focus),
+        enabled = !sheet.compacting,
+        singleLine = false,
+    )
+    // Q-UI-37's automatic compaction at 90% waits on the sdk (AN-14)
+    Text(
+        stringResource(id = R.string.bot_run_compact_auto, settings.contextWarnPercent),
+        style = MaterialTheme.typography.bodySmall,
+        color = TextFaint,
+    )
+    sheet.error?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = Red) }
+    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        OutlinedButton(enabled = !sheet.compacting, onClick = actions::compact) {
+            Text(stringResource(id = R.string.bot_run_compact))
+        }
+        TextButton(enabled = !sheet.compacting, onClick = actions::dismissSheet) {
+            Text(stringResource(id = R.string.cancel), color = TextMuted)
+        }
+    }
+}
+
+@Composable
+private fun BotModelsSheet(sheet: BotRunSheet.Models, actions: BotRunActions) {
+    Text(stringResource(id = R.string.bot_run_models_title), style = MaterialTheme.typography.titleMedium, color = OffWhite)
+    if (sheet.choices.isEmpty()) {
+        Text(stringResource(id = R.string.bot_run_models_empty), style = MaterialTheme.typography.bodySmall, color = TextMuted)
+    }
+    sheet.choices.forEach { entry ->
+        val current = entry.answers(sheet.current)
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .clip(RoundedCornerShape(10.dp))
+                .background(if (current) OffBlack else Color.Transparent)
+                .clickable(role = Role.Button, enabled = !sheet.choosing) { actions.chooseModel(entry.name) }
+                .heightIn(min = 48.dp)
+                .padding(horizontal = 12.dp, vertical = 10.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Column(modifier = Modifier.weight(1f)) {
+                Text(botModelShortName(entry.name, entry), style = MaterialTheme.typography.bodyMedium, color = OffWhite)
+                val badge = botBadgeId(botAssurance(entry.label))?.let { stringResource(id = it) }
+                Text(
+                    listOfNotNull(entry.provider.ifEmpty { null }, badge).joinToString(" · "),
+                    style = MaterialTheme.typography.labelSmall,
+                    color = TextMuted,
+                )
+                if (entry.disclosureLine.isNotEmpty()) {
+                    Text(entry.disclosureLine, style = MaterialTheme.typography.labelSmall, color = TextFaint)
+                }
+            }
+        }
+    }
+    sheet.error?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = Red) }
+}
+
+/** A disclosure a run asks for: its whole text, at the version asked, then I understand. */
+@Composable
+private fun BotDisclosureSheet(sheet: BotRunSheet.Disclosure, actions: BotRunActions) {
+    val disclosure = sheet.disclosure
+    Text(disclosure.summary, style = MaterialTheme.typography.titleMedium, color = OffWhite)
+    if (disclosure.exposedLines.isNotEmpty()) {
+        Text(stringResource(id = R.string.bot_run_exposed), style = MaterialTheme.typography.labelLarge, color = Amber)
+        disclosure.exposedLines.forEach { Text("• $it", style = MaterialTheme.typography.bodySmall, color = OffWhite) }
+    }
+    if (disclosure.privateLines.isNotEmpty()) {
+        Text(stringResource(id = R.string.bot_run_private), style = MaterialTheme.typography.labelLarge, color = BlueMedium)
+        disclosure.privateLines.forEach { Text("• $it", style = MaterialTheme.typography.bodySmall, color = OffWhite) }
+    }
+    sheet.error?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = Red) }
+    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        OutlinedButton(enabled = !sheet.acknowledging, onClick = actions::acknowledge) {
+            Text(stringResource(id = R.string.bot_run_understand))
+        }
+        TextButton(
+            enabled = !sheet.acknowledging,
+            onClick = { actions.answer(sheet.requestId, BotUiAnswer(cancelled = true)) },
+        ) {
+            Text(stringResource(id = R.string.bot_run_not_now), color = TextMuted)
+        }
+    }
+}

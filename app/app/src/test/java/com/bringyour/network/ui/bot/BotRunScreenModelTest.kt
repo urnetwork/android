@@ -1,0 +1,431 @@
+package com.bringyour.network.ui.bot
+
+import com.bringyour.network.sidecar.SidecarAnswer
+import com.bringyour.network.sidecar.SidecarHostState
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
+import org.junit.Test
+
+/**
+ * T1's state machine over a fake controller and a scripted model: every
+ * call is recorded and answered by the test, and every event is one the
+ * script emits, the way the sdk's Harness would. Nothing here loads the sdk.
+ */
+class BotRunScreenModelTest {
+
+    private class FakeSidecar(val owner: String)
+
+    private class FakeController(override val owner: String, val listener: BotRunListener) : BotRunController {
+        val calls = mutableListOf<String>()
+        val harnessOpened = ArrayDeque<(BotRead<Unit>) -> Unit>()
+        val agentsAsked = ArrayDeque<(BotRead<List<BotHarnessAgent>>) -> Unit>()
+        val newAgents = ArrayDeque<(BotRead<String>) -> Unit>()
+        val sends = ArrayDeque<(BotRead<Unit>) -> Unit>()
+        val modelsAsked = ArrayDeque<(BotRead<BotModels>) -> Unit>()
+        val approvalsAsked = ArrayDeque<(BotRead<List<BotPendingApproval>>) -> Unit>()
+        val decisions = ArrayDeque<(SidecarAnswer) -> Unit>()
+        val disclosuresAsked = ArrayDeque<(BotRead<List<BotDisclosure>>) -> Unit>()
+        val acks = ArrayDeque<(SidecarAnswer) -> Unit>()
+        val responses = ArrayDeque<(BotRead<Unit>) -> Unit>()
+        var closed = false
+
+        override fun openHarness(foreground: Boolean, answer: (BotRead<Unit>) -> Unit) {
+            calls += "openHarness $foreground"
+            harnessOpened += answer
+        }
+
+        override fun setForeground(foreground: Boolean) {
+            calls += "setForeground $foreground"
+        }
+
+        override fun harnessAgents(answer: (BotRead<List<BotHarnessAgent>>) -> Unit) {
+            agentsAsked += answer
+        }
+
+        override fun newAgent(model: String, answer: (BotRead<String>) -> Unit) {
+            calls += "newAgent $model"
+            newAgents += answer
+        }
+
+        override fun prompt(agentId: String, text: String, answer: (BotRead<Unit>) -> Unit) {
+            calls += "prompt $agentId $text"
+            sends += answer
+        }
+
+        override fun steer(agentId: String, text: String, answer: (BotRead<Unit>) -> Unit) {
+            calls += "steer $agentId $text"
+            sends += answer
+        }
+
+        override fun followUp(agentId: String, text: String, answer: (BotRead<Unit>) -> Unit) {
+            calls += "followUp $agentId $text"
+            sends += answer
+        }
+
+        override fun abort(agentId: String) {
+            calls += "abort $agentId"
+        }
+
+        override fun setModel(agentId: String, model: String, answer: (BotRead<Unit>) -> Unit) {
+            calls += "setModel $agentId $model"
+            sends += answer
+        }
+
+        override fun compact(agentId: String, focus: String, answer: (BotRead<Unit>) -> Unit) {
+            calls += "compact $agentId $focus"
+            sends += answer
+        }
+
+        override fun respondUi(requestId: String, answer: BotUiAnswer, done: (BotRead<Unit>) -> Unit) {
+            calls += "respondUi $requestId $answer"
+            responses += done
+        }
+
+        override fun models(answer: (BotRead<BotModels>) -> Unit) {
+            modelsAsked += answer
+        }
+
+        override fun memberAgents(answer: (BotRead<BotAgentCount>) -> Unit) = answer(BotRead.Ok(BotAgentCount(5, waiting = true)))
+
+        override fun balance(answer: (BotRead<BotBalance>) -> Unit) = answer(BotRead.Ok(BotBalance(12_400_000_000)))
+
+        override fun pendingApprovals(answer: (BotRead<List<BotPendingApproval>>) -> Unit) {
+            approvalsAsked += answer
+        }
+
+        override fun decide(approvalId: String, decision: String, answer: (SidecarAnswer) -> Unit) {
+            calls += "decide $approvalId $decision"
+            decisions += answer
+        }
+
+        override fun disclosures(answer: (BotRead<List<BotDisclosure>>) -> Unit) {
+            disclosuresAsked += answer
+        }
+
+        override fun ackDisclosureShown(disclosure: BotDisclosure, answer: (SidecarAnswer) -> Unit) {
+            calls += "ack ${disclosure.id} ${disclosure.version} ${disclosure.revision} ${disclosure.locale}"
+            acks += answer
+        }
+
+        override fun close() {
+            closed = true
+        }
+
+        fun emit(json: String) = listener.onEvent(json)
+    }
+
+    private val settings = BotRunSettings.default()
+    private val opened = mutableListOf<FakeController>()
+    // posted blocks run in order when the test says, as the main thread would
+    private val posted = ArrayDeque<() -> Unit>()
+
+    private val model = BotRunScreenModel<FakeSidecar>(
+        openController = { sidecar, listener -> FakeController(sidecar.owner, listener).also { opened += it } },
+        decode = BotEvents::decode,
+        post = { posted += it },
+        settings = settings,
+    )
+
+    private fun run() {
+        while (posted.isNotEmpty()) {
+            posted.removeFirst()()
+        }
+    }
+
+    private val controller get() = opened.last()
+
+    private val models = BotModels(
+        defaultModel = "chutes-qwen3.8-27b-medium",
+        allow = listOf(),
+        teeOnly = false,
+        entries = listOf(
+            BotModelEntry("chutes-qwen3.8-27b-medium", listOf("chutes-qwen3.8-27b-medium"), "chutes-qwen3.8-27b", "chutes", "A1", listOf("medium"), 128_000, "", ""),
+            BotModelEntry("local-gemma-4-e2b-off", listOf("local-gemma-4-e2b-off"), "", "local", "local", listOf("off"), 32_000, "", ""),
+        ),
+    )
+
+    private fun agent(running: Boolean = false, tokens: Long = 79_360) =
+        BotHarnessAgent("a1", "limiter-fix", "chutes-qwen3.8-27b-medium", "r1", running, tainted = false, contextTokens = tokens, contextWindow = 128_000)
+
+    // the host online with one sidecar, the Harness open, its reads answered
+    private fun openRun(owner: String = "owner-1") {
+        model.setForeground(true)
+        model.setHost(SidecarHostState.Online)
+        model.setSidecar(FakeSidecar(owner))
+        run()
+        controller.harnessOpened.removeFirst()(BotRead.Ok(Unit))
+        run()
+        controller.modelsAsked.removeFirst()(BotRead.Ok(models))
+        controller.approvalsAsked.removeFirst()(BotRead.Ok(listOf()))
+        controller.disclosuresAsked.removeFirst()(BotRead.Ok(listOf()))
+        controller.agentsAsked.removeFirst()(BotRead.Ok(listOf()))
+        run()
+    }
+
+    // the first message: an agent on the default model, then the prompt
+    private fun startSession(text: String = "Fix the flaky limiter test") {
+        model.editDraft(text)
+        model.send()
+        run()
+        controller.newAgents.removeFirst()(BotRead.Ok("a1"))
+        run()
+        controller.agentsAsked.removeFirst()(BotRead.Ok(listOf(agent(running = true))))
+        controller.sends.removeFirst()(BotRead.Ok(Unit))
+        run()
+    }
+
+    @Test
+    fun itOpensTheHarnessInTheForegroundAndFillsThePills() {
+        openRun()
+        assertEquals(listOf("openHarness true", "setForeground true"), controller.calls)
+        val ui = model.ui
+        assertEquals(BotRunBody.Open, ui.body)
+        assertTrue(ui.ready)
+        assertEquals(BotModelPill("qwen3.8-27b", BotAssurance.TEE), ui.model)
+        assertEquals(BotAgentCount(5, waiting = true), ui.agents)
+        assertEquals(12_400_000_000, ui.balanceNanoUsd)
+        assertNull(ui.session)
+    }
+
+    @Test
+    fun aHarnessThatCannotOpenSaysWhyAndTriesAgain() {
+        model.setForeground(true)
+        model.setHost(SidecarHostState.Online)
+        model.setSidecar(FakeSidecar("owner-1"))
+        controller.harnessOpened.removeFirst()(BotRead.Failed("no workspace"))
+        run()
+        assertEquals(BotRunBody.Failed("no workspace"), model.ui.body)
+        assertFalse(model.ui.ready)
+        model.retry()
+        assertEquals(BotRunBody.Opening, model.ui.body)
+        assertEquals("openHarness true", controller.calls.last())
+    }
+
+    @Test
+    fun theFirstMessageStartsAnAgentOnTheDefaultModelThenPrompts() {
+        openRun()
+        startSession()
+        assertEquals(
+            listOf("newAgent chutes-qwen3.8-27b-medium", "prompt a1 Fix the flaky limiter test"),
+            controller.calls.drop(2),
+        )
+        assertEquals("", model.draft)
+        assertEquals(BotSessionPill("limiter-fix", 62, warn = false), model.ui.session)
+    }
+
+    @Test
+    fun theRunsEventsFoldIntoItsTerminal() {
+        openRun()
+        startSession()
+        controller.emit("""{"type":"agent_start","agent":"a1"}""")
+        controller.emit("""{"type":"message_start","agent":"a1","message":{"role":"user","content":"Fix the flaky limiter test"}}""")
+        controller.emit("""{"type":"message_end","agent":"a1","message":{"role":"assistant","model":"chutes-qwen3.8-27b-medium","content":[{"type":"text","text":"On it."}]}}""")
+        // another agent's events are its own
+        controller.emit("""{"type":"message_start","agent":"other","message":{"role":"user","content":"elsewhere"}}""")
+        run()
+        val terminal = model.ui.terminal
+        assertTrue(terminal.running)
+        assertEquals(
+            listOf("Fix the flaky limiter test", "On it."),
+            terminal.entries.mapNotNull {
+                (it as? BotTerminalEntry.Prompt)?.text ?: (it as? BotTerminalEntry.Assistant)?.text
+            },
+        )
+    }
+
+    @Test
+    fun whileTheAgentWorksSendSteersQueueFollowsUpAndStopAborts() {
+        openRun()
+        startSession()
+        controller.emit("""{"type":"agent_start","agent":"a1"}""")
+        run()
+        model.editDraft("use the fake clock")
+        model.send()
+        run()
+        assertEquals("steer a1 use the fake clock", controller.calls.last())
+        controller.sends.removeFirst()(BotRead.Ok(Unit))
+        run()
+        model.editDraft("then open a PR")
+        model.queue()
+        assertEquals("followUp a1 then open a PR", controller.calls.last())
+        controller.sends.removeFirst()(BotRead.Failed("queue full"))
+        run()
+        // the message stays, with why
+        assertEquals("then open a PR", model.draft)
+        assertEquals(BotRunNotice.Failed(BotFailure.SEND, "queue full"), model.ui.notice)
+        model.abort()
+        assertEquals("abort a1", controller.calls.last())
+        controller.emit("""{"type":"agent_settled","agent":"a1","aborted":true}""")
+        run()
+        assertFalse(model.ui.terminal.running)
+        model.send()
+        assertEquals("prompt a1 then open a PR", controller.calls.last())
+    }
+
+    @Test
+    fun slashCommandsStartAnewCompactAndChangeTheModel() {
+        openRun()
+        startSession()
+        model.editDraft("/compact the limiter only")
+        model.send()
+        val sheet = model.ui.sheet as BotRunSheet.Compact
+        assertEquals(BotRunSheet.Compact("a1", 79_360, 128_000, "the limiter only"), sheet)
+        assertEquals("", model.draft)
+        model.compact()
+        assertEquals("compact a1 the limiter only", controller.calls.last())
+        controller.sends.removeFirst()(BotRead.Ok(Unit))
+        run()
+        assertNull(model.ui.sheet)
+
+        model.editDraft("/model local-gemma-4-e2b-off")
+        model.send()
+        assertEquals("setModel a1 local-gemma-4-e2b-off", controller.calls.last())
+        controller.sends.removeFirst()(BotRead.Ok(Unit))
+        run()
+
+        model.editDraft("/model nothing-like-it")
+        model.send()
+        assertEquals(BotRunNotice.UnknownModel("nothing-like-it"), model.ui.notice)
+
+        model.editDraft("/sessions")
+        model.send()
+        assertEquals(BotRunNotice.UnknownCommand("/sessions"), model.ui.notice)
+        // an unknown command stays in the field
+        assertEquals("/sessions", model.draft)
+
+        model.command(BotSlash.New)
+        assertNull(model.ui.session)
+        assertTrue(model.ui.terminal.entries.isEmpty())
+        // with no session, /model chooses the next one's, and /compact has nothing to compact
+        model.command(BotSlash.Model("local-gemma-4-e2b-off"))
+        assertEquals(BotRunNotice.NextModel("local-gemma-4-e2b-off"), model.ui.notice)
+        assertEquals(BotModelPill("gemma-4-e2b", BotAssurance.LOCAL), model.ui.model)
+        model.command(BotSlash.Compact(""))
+        assertEquals(BotRunNotice.NoSession, model.ui.notice)
+        model.editDraft("hello")
+        model.send()
+        assertEquals("newAgent local-gemma-4-e2b-off", controller.calls.last())
+    }
+
+    @Test
+    fun anApprovalIsDecidedHereOnlyWhereThisDeviceMayDecideIt() {
+        openRun()
+        startSession()
+        controller.emit("""{"type":"approval_pending","agent":"a1","approvalId":"p1","kind":"send","text":"run's text","evidence":[],"tainted":false}""")
+        run()
+        // before GetPending answers, the card waits on another device
+        assertTrue(model.ui.decidable.isEmpty())
+        model.decide("p1", approve = true)
+        assertFalse(controller.calls.last().startsWith("decide"))
+        controller.approvalsAsked.removeFirst()(
+            BotRead.Ok(listOf(BotPendingApproval("p1", "send", "send mail to sam", setOf("approve", "deny")))),
+        )
+        run()
+        assertEquals("send mail to sam", model.ui.decidable.getValue("p1").text)
+        model.decide("p1", approve = true)
+        assertEquals("decide p1 approve", controller.calls.last())
+        assertEquals(setOf("p1"), model.ui.deciding)
+        controller.decisions.removeFirst()(SidecarAnswer.Refused("expired", "the approval expired"))
+        run()
+        assertEquals(BotRunNotice.Failed(BotFailure.DECIDE, "the approval expired"), model.ui.notice)
+        assertTrue(model.ui.deciding.isEmpty())
+    }
+
+    @Test
+    fun aDisclosureIsReadAtTheVersionAskedAndAcknowledgedAsShown() {
+        openRun()
+        startSession()
+        controller.emit("""{"type":"ui_request","agent":"a1","id":"u1","method":"disclosure","disclosureId":"search:parallel","disclosureVersion":3}""")
+        run()
+        // the policy's text at another version is not the one asked for
+        controller.disclosuresAsked.removeFirst()(
+            BotRead.Ok(listOf(BotDisclosure("search:parallel", 2, 0, "en", "old", listOf(), listOf(), 0))),
+        )
+        run()
+        model.openDisclosure("u1")
+        assertNull(model.ui.sheet)
+        val shown = BotDisclosure("search:parallel", 3, 1, "en", "Parallel and Vercel read this search", listOf("your query"), listOf(), 2)
+        controller.disclosuresAsked.removeFirst()(BotRead.Ok(listOf(shown)))
+        run()
+        model.openDisclosure("u1")
+        assertEquals(BotRunSheet.Disclosure("u1", shown), model.ui.sheet)
+        model.acknowledge()
+        assertEquals("ack search:parallel 3 1 en", controller.calls.last())
+        controller.acks.removeFirst()(SidecarAnswer.Done(""))
+        run()
+        assertNull(model.ui.sheet)
+        controller.emit("""{"type":"ui_response","agent":"a1","id":"u1","acknowledged":true}""")
+        run()
+        assertTrue(model.ui.terminal.openRequests.isEmpty())
+    }
+
+    @Test
+    fun aDialogsAnswerGoesThroughRespondUi() {
+        openRun()
+        startSession()
+        controller.emit("""{"type":"ui_request","agent":"a1","id":"u2","method":"select","title":"The model failed","options":["retry","local"]}""")
+        run()
+        model.answer("u2", BotUiAnswer(value = "retry"))
+        assertEquals("respondUi u2 BotUiAnswer(value=retry, confirmed=null, cancelled=false)", controller.calls.last())
+        assertEquals(setOf("u2"), model.ui.answering)
+        // a second tap waits for the first
+        model.answer("u2", BotUiAnswer(value = "local"))
+        assertEquals(1, controller.calls.count { it.startsWith("respondUi") })
+        controller.emit("""{"type":"ui_response","agent":"a1","id":"u2","value":"retry"}""")
+        run()
+        assertTrue(model.ui.answering.isEmpty())
+        assertTrue(model.ui.terminal.openRequests.isEmpty())
+    }
+
+    @Test
+    fun theForegroundReachesTheHarness() {
+        openRun()
+        model.setForeground(false)
+        model.setForeground(true)
+        assertEquals(listOf("setForeground false", "setForeground true"), controller.calls.takeLast(2))
+    }
+
+    @Test
+    fun aBackgroundEndsTheSessionAndKeepsWhatItShowed() {
+        openRun()
+        startSession()
+        controller.emit("""{"type":"message_start","agent":"a1","message":{"role":"user","content":"Fix the flaky limiter test"}}""")
+        run()
+        val first = controller
+        model.setForeground(false)
+        model.setHost(SidecarHostState.Paused)
+        model.setSidecar(null)
+        assertTrue(first.closed)
+        // a late answer of the closed controller is dropped
+        first.emit("""{"type":"message_start","agent":"a1","message":{"role":"user","content":"late"}}""")
+        run()
+        val held = model.ui.terminal.entries
+        assertEquals(BotLineKind.ENDED, (held.last() as BotTerminalEntry.Line).kind)
+        assertFalse(held.any { (it as? BotTerminalEntry.Prompt)?.text == "late" })
+        assertFalse(model.ui.ready)
+        // back in the foreground, the same person: a new Harness, the ended run still shown
+        openRun()
+        assertEquals(2, opened.size)
+        assertNull(model.ui.session)
+        assertEquals(BotLineKind.ENDED, (model.ui.terminal.entries.last() as BotTerminalEntry.Line).kind)
+        model.editDraft("again")
+        model.send()
+        assertEquals("newAgent chutes-qwen3.8-27b-medium", controller.calls.last())
+    }
+
+    @Test
+    fun anotherPersonsSidecarForgetsEverything() {
+        openRun()
+        startSession()
+        model.editDraft("half written")
+        model.setSidecar(null)
+        openRun(owner = "owner-2")
+        assertTrue(model.ui.terminal.entries.isEmpty())
+        assertEquals("", model.draft)
+        model.setHost(SidecarHostState.NotSignedIn)
+        assertTrue(model.ui.body is BotRunBody.Host)
+        assertNull(model.ui.balanceNanoUsd)
+    }
+}

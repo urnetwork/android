@@ -1,0 +1,840 @@
+package com.bringyour.network.ui.bot
+
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import com.bringyour.network.sidecar.SidecarAnswer
+import com.bringyour.network.sidecar.SidecarHostState
+import com.bringyour.network.sidecar.SidecarStateWords
+import com.bringyour.network.sidecar.sidecarStateWords
+import com.bringyour.network.sidecar.sidecarSurfaceForgets
+import com.bringyour.network.sidecar.sidecarSurfaceRuns
+import com.bringyour.network.sidecar.sidecarSurfaceShows
+
+/** What the run screen's body is. */
+internal sealed interface BotRunBody {
+    // the sidecar does not run: why, in the host's words
+    data class Host(val words: SidecarStateWords) : BotRunBody
+
+    // this device's Harness is opening
+    data object Opening : BotRunBody
+
+    // it could not open: the sdk's message
+    data class Failed(val message: String) : BotRunBody
+
+    data object Open : BotRunBody
+}
+
+/** The model pill: the model a message goes to. */
+internal data class BotModelPill(val name: String, val assurance: BotAssurance)
+
+/** The session pill: the session's name and how much of the model's window its context holds. */
+internal data class BotSessionPill(val name: String, val percent: Int?, val warn: Boolean)
+
+/** A sheet over the run. */
+internal sealed interface BotRunSheet {
+    // T11: compact this session, with a focus
+    data class Compact(
+        val agentId: String,
+        // 0 where the sdk gave none
+        val contextTokens: Long,
+        val contextWindow: Long,
+        val focus: String,
+        val compacting: Boolean = false,
+        val error: String? = null,
+    ) : BotRunSheet
+
+    // /model: the models the person may choose
+    data class Models(
+        val choices: List<BotModelEntry>,
+        // the session's model, or the next session's
+        val current: String,
+        val choosing: Boolean = false,
+        val error: String? = null,
+    ) : BotRunSheet
+
+    // a run asks the person to read a disclosure: its whole text, at the version asked
+    data class Disclosure(
+        val requestId: String,
+        val disclosure: BotDisclosure,
+        val acknowledging: Boolean = false,
+        val error: String? = null,
+    ) : BotRunSheet
+}
+
+/** What failed. */
+internal enum class BotFailure { SEND, NEW_AGENT, MODEL, DECIDE, ANSWER }
+
+/** A line above the composer. */
+internal sealed interface BotRunNotice {
+    // a call failed: the sdk's message
+    data class Failed(val kind: BotFailure, val message: String) : BotRunNotice
+
+    data class UnknownCommand(val command: String) : BotRunNotice
+
+    data class UnknownModel(val name: String) : BotRunNotice
+
+    // /compact with no session
+    data object NoSession : BotRunNotice
+
+    // /model with no session: the next one starts on it
+    data class NextModel(val name: String) : BotRunNotice
+}
+
+/** The run screen (T1) as the person sees it. */
+internal data class BotRunUi(
+    val body: BotRunBody = BotRunBody.Opening,
+    // the Harness is open: the composer sends
+    val ready: Boolean = false,
+    // null while unknown
+    val model: BotModelPill? = null,
+    val agents: BotAgentCount? = null,
+    val balanceNanoUsd: Long? = null,
+    // null with no session
+    val session: BotSessionPill? = null,
+    val terminal: BotTerminal = BotTerminal(),
+    // a send of the person's is under way
+    val sending: Boolean = false,
+    val sheet: BotRunSheet? = null,
+    val notice: BotRunNotice? = null,
+    // the approvals this device may decide, by id, as GetPending lists them
+    val decidable: Map<String, BotPendingApproval> = mapOf(),
+    val deciding: Set<String> = setOf(),
+    // the dialogs whose answer is on its way
+    val answering: Set<String> = setOf(),
+    // the disclosures, by id
+    val disclosures: Map<String, BotDisclosure> = mapOf(),
+)
+
+/**
+ * T1's state machine, over this device's Harness and the reads around it.
+ * Main-thread confined; [BotRunViewModel] binds it to the host, the open
+ * Sidecar and the app's lifecycle.
+ *
+ * A controller is open while the sidecar runs, and its Harness with it: the
+ * Sidecar closes at a background, and the Harness's agents end with it, so a
+ * session held when it closes shows as ended, its terminal kept until the
+ * person starts another (AN-91). Another person's sidecar, a sign-out or a
+ * removal drops everything held.
+ *
+ * The person's first message starts an agent on the chosen model, the
+ * default where none was chosen; a message while the agent works steers it,
+ * and Queue sends it once the work is done. An approval shows Approve and
+ * Deny only where GetPending offers this device the decision, with the text
+ * that decision signs; a disclosure the run asks for shows its whole text at
+ * the version asked, and is acknowledged as exactly that text.
+ */
+internal class BotRunScreenModel<S : Any>(
+    private val openController: (sidecar: S, listener: BotRunListener) -> BotRunController,
+    private val decode: (String) -> BotEvent?,
+    private val post: (() -> Unit) -> Unit,
+    private val settings: BotRunSettings,
+) {
+    var ui by mutableStateOf(BotRunUi())
+        private set
+
+    /** What the person is writing. */
+    var draft by mutableStateOf("")
+        private set
+
+    private var host: SidecarHostState = SidecarHostState.Off
+    private var sidecar: S? = null
+    private var foreground = false
+    private var closed = false
+
+    private var controller: BotRunController? = null
+    private var openSidecar: S? = null
+    // counts up at each open and close: an answer of an earlier one is dropped
+    private var generation = 0L
+    // whose sessions are held: the sidecar's id
+    private var owner = ""
+
+    private var harness: Harness = Harness.Closed
+    private val reading = mutableSetOf<Read>()
+    private val readAgain = mutableSetOf<Read>()
+
+    private var models: BotModels? = null
+    private var agentCount: BotAgentCount? = null
+    private var balance: BotBalance? = null
+    private var harnessAgents: List<BotHarnessAgent> = listOf()
+    private var pending: Map<String, BotPendingApproval> = mapOf()
+    private var disclosures: Map<String, BotDisclosure> = mapOf()
+
+    // the session's agent, null before the first message of one
+    private var session: String? = null
+    // the model /model chose for the next session, "" for the default
+    private var nextModel = ""
+    // each agent's terminal, the oldest first
+    private val terminals = LinkedHashMap<String, BotTerminal>()
+    // what shows with no session: empty, or the session that ended
+    private var idleTerminal = BotTerminal()
+
+    private var sending = false
+    private var sheet: BotRunSheet? = null
+    private var notice: BotRunNotice? = null
+    private var deciding = setOf<String>()
+    private var answering = setOf<String>()
+
+    /** Where the sidecar host stands. */
+    fun setHost(next: SidecarHostState) {
+        host = next
+        reconcile()
+    }
+
+    /** The open Sidecar, or null while none is. */
+    fun setSidecar(next: S?) {
+        sidecar = next
+        reconcile()
+    }
+
+    /** Whether the app is in the foreground: the Harness's agents answer only then. */
+    fun setForeground(next: Boolean) {
+        if (closed || foreground == next) {
+            return
+        }
+        foreground = next
+        if (harness == Harness.Open) {
+            controller?.setForeground(next)
+        }
+        if (next) {
+            read(Read.BALANCE)
+            read(Read.MEMBER_AGENTS)
+        }
+    }
+
+    /** Try again: opens the Harness again where it failed, and reads what could not be read. */
+    fun retry() {
+        if (harness is Harness.Failed) {
+            openHarness()
+        }
+        Read.entries.forEach(::read)
+        render()
+    }
+
+    fun editDraft(text: String) {
+        if (sending) {
+            return
+        }
+        draft = text.take(settings.promptMaxCharCount)
+        if (notice != null && notice !is BotRunNotice.NextModel) {
+            notice = null
+            render()
+        }
+    }
+
+    /** Send: a slash command, the session's first message, or one to the agent at work (steer). */
+    fun send() = deliver(queue = false)
+
+    /** Queue: delivered once the agent's work is done (FollowUp). */
+    fun queue() = deliver(queue = true)
+
+    /** Stop: ends the agent's turn. */
+    fun abort() {
+        val agent = session ?: return
+        if (terminalOf(agent).running) {
+            controller?.abort(agent)
+        }
+    }
+
+    fun dismissNotice() {
+        notice = null
+        render()
+    }
+
+    /** A slash command from the row above the composer. */
+    fun command(slash: BotSlash) {
+        when (slash) {
+            BotSlash.New -> {
+                session = null
+                idleTerminal = BotTerminal()
+                notice = null
+            }
+            is BotSlash.Compact -> {
+                val agent = session
+                val row = harnessAgents.firstOrNull { it.agent == agent }
+                if (agent == null || harness != Harness.Open) {
+                    notice = BotRunNotice.NoSession
+                } else {
+                    sheet = BotRunSheet.Compact(
+                        agentId = agent,
+                        contextTokens = row?.contextTokens ?: 0,
+                        contextWindow = row?.contextWindow ?: 0,
+                        focus = slash.focus,
+                    )
+                    read(Read.AGENTS)
+                }
+            }
+            is BotSlash.Model ->
+                if (slash.name.isEmpty()) {
+                    sheet = BotRunSheet.Models(choices = models?.choices.orEmpty(), current = currentModel())
+                    read(Read.MODELS)
+                } else {
+                    chooseModel(slash.name)
+                }
+            is BotSlash.Unknown -> notice = BotRunNotice.UnknownCommand(slash.command)
+        }
+        render()
+    }
+
+    fun editCompactFocus(text: String) {
+        val shown = sheet as? BotRunSheet.Compact ?: return
+        if (!shown.compacting) {
+            sheet = shown.copy(focus = text.take(settings.promptMaxCharCount), error = null)
+            render()
+        }
+    }
+
+    /** Compact, on the T11 sheet. */
+    fun compact() {
+        val shown = sheet as? BotRunSheet.Compact ?: return
+        val opened = controller ?: return
+        if (shown.compacting) {
+            return
+        }
+        sheet = shown.copy(compacting = true, error = null)
+        render()
+        val asked = generation
+        opened.compact(shown.agentId, shown.focus.trim()) { answer ->
+            post {
+                if (asked == generation) {
+                    val now = sheet as? BotRunSheet.Compact
+                    sheet = when (answer) {
+                        is BotRead.Ok -> if (now?.agentId == shown.agentId) null else now
+                        is BotRead.Failed -> now?.copy(compacting = false, error = answer.message)
+                    }
+                    read(Read.AGENTS)
+                    render()
+                }
+            }
+        }
+    }
+
+    /** A model chosen on the /model sheet, or named after /model. */
+    fun chooseModel(name: String) {
+        val known = models
+        val entry = known?.entry(name)
+        if (known != null && entry == null) {
+            notice = BotRunNotice.UnknownModel(name)
+            render()
+            return
+        }
+        val model = entry?.name ?: name
+        val agent = session
+        val opened = controller
+        if (agent == null || opened == null || harness != Harness.Open) {
+            nextModel = model
+            sheet = null
+            notice = BotRunNotice.NextModel(model)
+            render()
+            return
+        }
+        val shown = sheet as? BotRunSheet.Models
+        if (shown?.choosing == true) {
+            return
+        }
+        sheet = shown?.copy(choosing = true, error = null)
+        render()
+        val asked = generation
+        opened.setModel(agent, model) { answer ->
+            post {
+                if (asked == generation) {
+                    when (answer) {
+                        is BotRead.Ok -> {
+                            if (sheet is BotRunSheet.Models) {
+                                sheet = null
+                            }
+                            read(Read.AGENTS)
+                        }
+                        is BotRead.Failed -> {
+                            val now = sheet as? BotRunSheet.Models
+                            if (now != null) {
+                                sheet = now.copy(choosing = false, error = answer.message)
+                            } else {
+                                notice = BotRunNotice.Failed(BotFailure.MODEL, answer.message)
+                            }
+                        }
+                    }
+                    render()
+                }
+            }
+        }
+    }
+
+    fun dismissSheet() {
+        val shown = sheet
+        if ((shown as? BotRunSheet.Disclosure)?.acknowledging == true) {
+            return
+        }
+        sheet = null
+        render()
+    }
+
+    /** Approve or Deny, on an approval this device may decide. */
+    fun decide(approvalId: String, approve: Boolean) {
+        val opened = controller ?: return
+        val item = pending[approvalId] ?: return
+        val decision = if (approve) DECISION_APPROVE else DECISION_DENY
+        if (approvalId in deciding || decision !in item.decisions) {
+            return
+        }
+        deciding = deciding + approvalId
+        render()
+        val asked = generation
+        opened.decide(approvalId, decision) { answer ->
+            post {
+                if (asked == generation) {
+                    deciding = deciding - approvalId
+                    when (answer) {
+                        is SidecarAnswer.Refused -> notice = BotRunNotice.Failed(BotFailure.DECIDE, answer.message)
+                        else -> Unit
+                    }
+                    read(Read.APPROVALS)
+                    render()
+                }
+            }
+        }
+    }
+
+    /** The person's answer to a dialog the run asked: a choice, yes or no, text, or Cancel. */
+    fun answer(requestId: String, answer: BotUiAnswer) {
+        val opened = controller ?: return
+        if (requestId in answering || openRequest(requestId) == null) {
+            return
+        }
+        answering = answering + requestId
+        if ((sheet as? BotRunSheet.Disclosure)?.requestId == requestId) {
+            sheet = null
+        }
+        render()
+        val asked = generation
+        opened.respondUi(requestId, answer) { done ->
+            post {
+                if (asked == generation) {
+                    // the ui_response event closes the dialog; a refusal leaves it open
+                    if (done is BotRead.Failed) {
+                        answering = answering - requestId
+                        notice = BotRunNotice.Failed(BotFailure.ANSWER, done.message)
+                        render()
+                    }
+                }
+            }
+        }
+    }
+
+    /** Read it: the whole text of the disclosure a run asks for, at the version it asks. */
+    fun openDisclosure(requestId: String) {
+        val request = openRequest(requestId) ?: return
+        val disclosure = disclosureFor(request)
+        if (disclosure == null) {
+            read(Read.DISCLOSURES)
+            return
+        }
+        sheet = BotRunSheet.Disclosure(requestId, disclosure)
+        render()
+    }
+
+    /** I understand, on the disclosure's sheet: acknowledges exactly the text it shows. */
+    fun acknowledge() {
+        val shown = sheet as? BotRunSheet.Disclosure ?: return
+        val opened = controller ?: return
+        if (shown.acknowledging) {
+            return
+        }
+        sheet = shown.copy(acknowledging = true, error = null)
+        render()
+        val asked = generation
+        opened.ackDisclosureShown(shown.disclosure) { answer ->
+            post {
+                if (asked == generation) {
+                    val now = sheet as? BotRunSheet.Disclosure
+                    if (now != null && now.requestId == shown.requestId) {
+                        sheet = when (answer) {
+                            is SidecarAnswer.Done -> null
+                            is SidecarAnswer.Refused -> now.copy(acknowledging = false, error = answer.message)
+                            else -> now.copy(acknowledging = false)
+                        }
+                    }
+                    read(Read.DISCLOSURES)
+                    render()
+                }
+            }
+        }
+    }
+
+    /** The screen is gone. */
+    fun close() {
+        if (closed) {
+            return
+        }
+        closeController()
+        closed = true
+    }
+
+    private fun deliver(queue: Boolean) {
+        val text = draft.trim()
+        val opened = controller
+        if (text.isEmpty() || sending || opened == null || harness != Harness.Open) {
+            return
+        }
+        val slash = botSlash(text)
+        if (slash != null) {
+            if (slash !is BotSlash.Unknown) {
+                draft = ""
+            }
+            command(slash)
+            return
+        }
+        val agent = session
+        notice = null
+        sending = true
+        render()
+        val asked = generation
+        if (agent == null) {
+            opened.newAgent(nextModel.ifEmpty { models?.defaultModel.orEmpty() }) { answer ->
+                post {
+                    if (asked == generation) {
+                        when (answer) {
+                            is BotRead.Ok -> {
+                                session = answer.value
+                                nextModel = ""
+                                terminals.getOrPut(answer.value) { BotTerminal() }
+                                boundTerminals()
+                                idleTerminal = BotTerminal()
+                                read(Read.AGENTS)
+                                sendTo(opened, answer.value, text, Send.PROMPT)
+                            }
+                            is BotRead.Failed -> failSend(BotFailure.NEW_AGENT, answer.message)
+                        }
+                    }
+                }
+            }
+            return
+        }
+        val mode = when {
+            !terminalOf(agent).running -> Send.PROMPT
+            queue -> Send.FOLLOW_UP
+            else -> Send.STEER
+        }
+        sendTo(opened, agent, text, mode)
+    }
+
+    private fun sendTo(opened: BotRunController, agent: String, text: String, mode: Send) {
+        val asked = generation
+        val answer: (BotRead<Unit>) -> Unit = { read ->
+            post {
+                if (asked == generation) {
+                    when (read) {
+                        is BotRead.Ok -> {
+                            sending = false
+                            draft = ""
+                            render()
+                        }
+                        is BotRead.Failed -> failSend(BotFailure.SEND, read.message)
+                    }
+                }
+            }
+        }
+        when (mode) {
+            Send.PROMPT -> opened.prompt(agent, text, answer)
+            Send.STEER -> opened.steer(agent, text, answer)
+            Send.FOLLOW_UP -> opened.followUp(agent, text, answer)
+        }
+    }
+
+    private fun failSend(kind: BotFailure, message: String) {
+        sending = false
+        notice = BotRunNotice.Failed(kind, message)
+        render()
+    }
+
+    private fun reconcile() {
+        if (closed) {
+            return
+        }
+        val wanted = if (sidecarSurfaceRuns(host)) sidecar else null
+        if (wanted !== openSidecar) {
+            closeController()
+            if (wanted != null) {
+                open(wanted)
+            }
+        }
+        if (sidecarSurfaceForgets(host)) {
+            forget("")
+        }
+        render()
+    }
+
+    private fun open(next: S) {
+        generation += 1
+        val opened = generation
+        val listener = object : BotRunListener {
+            // decoded on the sdk's thread, folded on the main one
+            override fun onEvent(json: String) {
+                val event = decode(json) ?: return
+                post { if (opened == generation) onEvent(event) }
+            }
+
+            override fun onModelsChanged() = post { if (opened == generation) read(Read.MODELS) }
+
+            override fun onAgentsChanged() = post { if (opened == generation) read(Read.MEMBER_AGENTS) }
+
+            override fun onApprovalsChanged() = post { if (opened == generation) read(Read.APPROVALS) }
+
+            override fun onDisclosuresChanged() = post { if (opened == generation) read(Read.DISCLOSURES) }
+        }
+        val nextController = openController(next, listener)
+        controller = nextController
+        openSidecar = next
+        if (nextController.owner != owner) {
+            forget(nextController.owner)
+        }
+        openHarness()
+        Read.entries.filter { it != Read.AGENTS }.forEach(::read)
+    }
+
+    private fun openHarness() {
+        val opened = controller ?: return
+        harness = Harness.Opening
+        val asked = generation
+        opened.openHarness(foreground) { answer ->
+            post {
+                if (asked == generation) {
+                    harness = when (answer) {
+                        is BotRead.Ok -> Harness.Open
+                        is BotRead.Failed -> Harness.Failed(answer.message)
+                    }
+                    if (answer is BotRead.Ok) {
+                        // the foreground may have changed while it opened
+                        opened.setForeground(foreground)
+                        read(Read.AGENTS)
+                    }
+                    render()
+                }
+            }
+        }
+    }
+
+    private fun closeController() {
+        val opened = controller ?: return
+        controller = null
+        openSidecar = null
+        generation += 1
+        harness = Harness.Closed
+        reading.clear()
+        readAgain.clear()
+        // the Harness closes with its Sidecar, and its agents end with it
+        val held = session
+        if (held != null) {
+            idleTerminal = terminalOf(held).ended(settings)
+        }
+        session = null
+        terminals.clear()
+        harnessAgents = listOf()
+        pending = mapOf()
+        sending = false
+        deciding = setOf()
+        answering = setOf()
+        // what a sheet waits on went with the controller
+        sheet = null
+        opened.close()
+    }
+
+    // another person's sidecar, or none: nothing of the last one stays
+    private fun forget(nextOwner: String) {
+        owner = nextOwner
+        session = null
+        nextModel = ""
+        terminals.clear()
+        idleTerminal = BotTerminal()
+        models = null
+        agentCount = null
+        balance = null
+        harnessAgents = listOf()
+        pending = mapOf()
+        disclosures = mapOf()
+        draft = ""
+        sheet = null
+        notice = null
+    }
+
+    private fun onEvent(event: BotEvent) {
+        val agent = event.agent.ifEmpty { session ?: return }
+        terminals[agent] = terminalOf(agent).apply(event, settings)
+        boundTerminals()
+        when (event) {
+            is BotEvent.ApprovalPending -> read(Read.APPROVALS)
+            is BotEvent.Settled -> {
+                read(Read.AGENTS)
+                read(Read.BALANCE)
+                read(Read.APPROVALS)
+            }
+            is BotEvent.CompactionEnd -> read(Read.AGENTS)
+            is BotEvent.MessageEnd -> if (event.role == BotTerminal.ROLE_ASSISTANT) read(Read.AGENTS)
+            is BotEvent.UiRequest ->
+                if (event.request.method == BotUiRequest.DISCLOSURE && disclosureFor(event.request) == null) {
+                    read(Read.DISCLOSURES)
+                }
+            is BotEvent.UiResponse -> {
+                answering = answering - event.id
+                if ((sheet as? BotRunSheet.Disclosure)?.requestId == event.id) {
+                    sheet = null
+                }
+            }
+            else -> Unit
+        }
+        render()
+    }
+
+    // the terminals held stay within their bound, the session's always among them
+    private fun boundTerminals() {
+        while (settings.terminalSessionMaxCount < terminals.size) {
+            val oldest = terminals.keys.firstOrNull { it != session } ?: return
+            terminals.remove(oldest)
+        }
+    }
+
+    private fun terminalOf(agent: String): BotTerminal = terminals[agent] ?: BotTerminal()
+
+    private fun openRequest(requestId: String): BotUiRequest? {
+        val agent = session ?: return null
+        return terminalOf(agent).openRequests.firstOrNull { it.request.id == requestId }?.request
+    }
+
+    private fun disclosureFor(request: BotUiRequest): BotDisclosure? =
+        disclosures[request.disclosureId]?.takeIf { it.version == request.disclosureVersion }
+
+    private fun currentModel(): String {
+        val agent = session
+        return harnessAgents.firstOrNull { it.agent == agent }?.model?.takeIf { agent != null }
+            ?: nextModel.ifEmpty { models?.defaultModel.orEmpty() }
+    }
+
+    // one read of each kind at a time; a change while one is under way reads again after it
+    private fun read(kind: Read) {
+        val opened = controller ?: return
+        if (kind == Read.AGENTS && harness != Harness.Open) {
+            return
+        }
+        if (kind in reading) {
+            readAgain += kind
+            return
+        }
+        reading += kind
+        val asked = generation
+        val done: (() -> Unit) -> Unit = { apply ->
+            post {
+                if (asked == generation) {
+                    reading -= kind
+                    apply()
+                    render()
+                    if (readAgain.remove(kind)) {
+                        read(kind)
+                    }
+                }
+            }
+        }
+        when (kind) {
+            Read.AGENTS -> opened.harnessAgents { answer ->
+                done { if (answer is BotRead.Ok) harnessAgents = answer.value }
+            }
+            Read.MODELS -> opened.models { answer ->
+                done {
+                    if (answer is BotRead.Ok) {
+                        models = answer.value
+                        (sheet as? BotRunSheet.Models)?.let { shown ->
+                            sheet = shown.copy(choices = answer.value.choices)
+                        }
+                    }
+                }
+            }
+            Read.MEMBER_AGENTS -> opened.memberAgents { answer ->
+                done {
+                    agentCount = when (answer) {
+                        is BotRead.Ok -> answer.value
+                        is BotRead.Failed -> null
+                    }
+                }
+            }
+            Read.BALANCE -> opened.balance { answer ->
+                done { if (answer is BotRead.Ok) balance = answer.value }
+            }
+            Read.APPROVALS -> opened.pendingApprovals { answer ->
+                done { if (answer is BotRead.Ok) pending = answer.value.associateBy { it.approvalId } }
+            }
+            Read.DISCLOSURES -> opened.disclosures { answer ->
+                done { if (answer is BotRead.Ok) disclosures = answer.value.associateBy { it.id } }
+            }
+        }
+    }
+
+    private fun render() {
+        if (closed) {
+            return
+        }
+        val shows = sidecarSurfaceShows(host)
+        val body = when {
+            !shows -> BotRunBody.Host(sidecarStateWords(host))
+            controller == null -> if (idleTerminal.entries.isEmpty()) {
+                BotRunBody.Host(sidecarStateWords(host))
+            } else {
+                BotRunBody.Open
+            }
+            else -> when (val state = harness) {
+                Harness.Closed, Harness.Opening -> BotRunBody.Opening
+                is Harness.Failed -> BotRunBody.Failed(state.message)
+                Harness.Open -> BotRunBody.Open
+            }
+        }
+        val agent = session
+        val row = harnessAgents.firstOrNull { it.agent == agent }?.takeIf { agent != null }
+        val modelName = currentModel()
+        val entry = models?.entry(modelName)
+        val percent = row?.let { botContextPercent(it.contextTokens, it.contextWindow) }
+        // the approvals this device may decide: GetPending's, as the run asks them
+        val terminal = if (agent == null) idleTerminal else terminalOf(agent)
+        val asked = terminal.pendingApprovals.map { it.approvalId }.toSet()
+        ui = BotRunUi(
+            body = body,
+            ready = controller != null && harness == Harness.Open,
+            model = modelName.takeIf { it.isNotEmpty() }?.let {
+                BotModelPill(botModelShortName(it, entry), botAssurance(entry?.label.orEmpty()))
+            },
+            agents = agentCount,
+            balanceNanoUsd = balance?.balanceNanoUsd,
+            session = row?.let {
+                BotSessionPill(
+                    name = it.name,
+                    percent = percent,
+                    warn = percent != null && settings.contextWarnPercent <= percent,
+                )
+            },
+            terminal = terminal,
+            sending = sending,
+            sheet = sheet,
+            notice = notice,
+            decidable = pending.filterKeys { it in asked }.filterValues {
+                DECISION_APPROVE in it.decisions || DECISION_DENY in it.decisions
+            },
+            deciding = deciding,
+            answering = answering,
+            disclosures = disclosures,
+        )
+    }
+
+    private sealed interface Harness {
+        data object Closed : Harness
+        data object Opening : Harness
+        data object Open : Harness
+        data class Failed(val message: String) : Harness
+    }
+
+    private enum class Read { AGENTS, MODELS, MEMBER_AGENTS, BALANCE, APPROVALS, DISCLOSURES }
+
+    private enum class Send { PROMPT, STEER, FOLLOW_UP }
+
+    companion object {
+        // GetPending's decisions (the sdk's Decide)
+        const val DECISION_APPROVE = "approve"
+        const val DECISION_DENY = "deny"
+    }
+}

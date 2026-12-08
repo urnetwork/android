@@ -1,0 +1,303 @@
+package com.bringyour.network.ui.bot
+
+import android.content.Context
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.ProcessLifecycleOwner
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import com.bringyour.network.sidecar.SidecarAnswer
+import com.bringyour.network.sidecar.SidecarAnswers
+import com.bringyour.network.sidecar.SidecarHost
+import com.bringyour.network.sidecar.SidecarSdkAccess
+import com.bringyour.network.sidecar.SidecarSubs
+import com.bringyour.network.sidecar.executeOrDrop
+import com.bringyour.network.sidecar.sidecarAnswerOf
+import com.bringyour.sdk.Sdk
+import com.bringyour.sdk.Sidecar
+import com.bringyour.sdk.SidecarAgentsListener
+import com.bringyour.sdk.SidecarApprovalListener
+import com.bringyour.sdk.SidecarDisclosuresListener
+import com.bringyour.sdk.SidecarHarness
+import com.bringyour.sdk.SidecarHarnessListener
+import com.bringyour.sdk.SidecarModelsListener
+import dagger.hilt.android.lifecycle.HiltViewModel
+import dagger.hilt.android.qualifiers.ApplicationContext
+import java.io.File
+import java.util.concurrent.ExecutorService
+import java.util.concurrent.Executors
+import javax.inject.Inject
+import kotlinx.coroutines.launch
+
+/**
+ * The Bot's run screen (T1): binds [BotRunScreenModel] to the sidecar host,
+ * the open Sidecar and the app's lifecycle, which the Harness hears at each
+ * change (SetForeground).
+ *
+ * The sdk's calls block (they read the sealed store, and a prompt waits for
+ * the run to take it), so each runs on a worker thread and its answer is
+ * posted to the main thread. What the person writes and what the run shows
+ * live here, in memory, and are never saved or logged.
+ */
+@HiltViewModel
+class BotRunViewModel @Inject constructor(
+    @ApplicationContext private val context: Context,
+    host: SidecarHost,
+    access: SidecarSdkAccess,
+) : ViewModel() {
+
+    internal val settings = BotRunSettings.default()
+
+    private val worker: ExecutorService = Executors.newCachedThreadPool { Thread(it, "bot-run") }
+
+    private val model = BotRunScreenModel<Sidecar>(
+        openController = { sidecar, listener ->
+            SdkBotRunController(
+                sidecar = sidecar,
+                worker = worker,
+                workspace = File(context.cacheDir, WORKSPACE_DIRECTORY),
+                languageTag = { context.resources.configuration.locales[0].toLanguageTag() },
+                listener = listener,
+            )
+        },
+        decode = BotEvents::decode,
+        post = { block -> viewModelScope.launch { block() } },
+        settings = settings,
+    )
+
+    internal val ui: BotRunUi get() = model.ui
+    val draft: String get() = model.draft
+
+    internal val actions: BotRunActions = object : BotRunActions {
+        override fun retry() = model.retry()
+        override fun editDraft(text: String) = model.editDraft(text)
+        override fun send() = model.send()
+        override fun queue() = model.queue()
+        override fun abort() = model.abort()
+        override fun command(slash: BotSlash) = model.command(slash)
+        override fun dismissNotice() = model.dismissNotice()
+        override fun editCompactFocus(text: String) = model.editCompactFocus(text)
+        override fun compact() = model.compact()
+        override fun chooseModel(name: String) = model.chooseModel(name)
+        override fun dismissSheet() = model.dismissSheet()
+        override fun decide(approvalId: String, approve: Boolean) = model.decide(approvalId, approve)
+        override fun answer(requestId: String, answer: BotUiAnswer) = model.answer(requestId, answer)
+        override fun openDisclosure(requestId: String) = model.openDisclosure(requestId)
+        override fun acknowledge() = model.acknowledge()
+    }
+
+    init {
+        viewModelScope.launch { host.state.collect { model.setHost(it) } }
+        viewModelScope.launch { access.sidecar.collect { model.setSidecar(it) } }
+        viewModelScope.launch {
+            ProcessLifecycleOwner.get().lifecycle.currentStateFlow.collect {
+                model.setForeground(it.isAtLeast(Lifecycle.State.STARTED))
+            }
+        }
+    }
+
+    override fun onCleared() {
+        model.close()
+        // what is under way ends with its answer dropped
+        worker.shutdown()
+        super.onCleared()
+    }
+
+    private companion object {
+        // the Harness's workspaces, under the app's cache
+        const val WORKSPACE_DIRECTORY = "harness"
+    }
+}
+
+/** What the run screen lets the person do. */
+internal interface BotRunActions {
+    fun retry()
+    fun editDraft(text: String)
+    fun send()
+    fun queue()
+    fun abort()
+    fun command(slash: BotSlash)
+    fun dismissNotice()
+    fun editCompactFocus(text: String)
+    fun compact()
+    fun chooseModel(name: String)
+    fun dismissSheet()
+    fun decide(approvalId: String, approve: Boolean)
+    fun answer(requestId: String, answer: BotUiAnswer)
+    fun openDisclosure(requestId: String)
+    fun acknowledge()
+}
+
+/**
+ * [BotRunController] over the sdk's Sidecar and the Harness it opens, its
+ * calls on [worker]. An exception of the sdk's is the call's refusal, with
+ * its message as the sdk wrote it; a listener never throws back across the
+ * binding, which would end the process. Nothing of a prompt, an answer or an
+ * error is logged.
+ */
+private class SdkBotRunController(
+    private val sidecar: Sidecar,
+    private val worker: ExecutorService,
+    private val workspace: File,
+    private val languageTag: () -> String,
+    private val listener: BotRunListener,
+) : BotRunController {
+    private val subs = SidecarSubs()
+
+    // set once, on the worker, by openHarness
+    @Volatile
+    private var harness: SidecarHarness? = null
+
+    override val owner: String = runCatching { sidecar.sidecarId?.idStr }.getOrNull().orEmpty()
+
+    init {
+        worker.executeOrDrop {
+            subs.add { sidecar.models().addListener(SidecarModelsListener { runCatching { listener.onModelsChanged() } }) }
+            subs.add {
+                sidecar.agents().addListener(object : SidecarAgentsListener {
+                    override fun onThreadMessage(messageJson: String?) = Unit
+                    override fun onNotification(notificationJson: String?) = Unit
+                    override fun onAgentsChanged() {
+                        runCatching { listener.onAgentsChanged() }
+                    }
+                })
+            }
+            subs.add {
+                sidecar.approvals.addPendingListener(
+                    SidecarApprovalListener { runCatching { listener.onApprovalsChanged() } },
+                )
+            }
+            subs.add {
+                sidecar.addDisclosuresListener(SidecarDisclosuresListener { runCatching { listener.onDisclosuresChanged() } })
+            }
+        }
+    }
+
+    override fun openHarness(foreground: Boolean, answer: (BotRead<Unit>) -> Unit) = read(answer) {
+        if (harness == null) {
+            workspace.mkdirs()
+            val opened = sidecar.newHarness(BotRunJson.harnessSettings(workspace.absolutePath, foreground))
+            subs.add {
+                opened.addListener(SidecarHarnessListener { json -> runCatching { listener.onEvent(json.orEmpty()) } })
+            }
+            harness = opened
+        }
+        BotRead.Ok(Unit)
+    }
+
+    override fun setForeground(foreground: Boolean) {
+        worker.executeOrDrop { runCatching { harness?.setForeground(foreground) } }
+    }
+
+    override fun harnessAgents(answer: (BotRead<List<BotHarnessAgent>>) -> Unit) = read(answer) {
+        BotRead.Ok(BotRunJson.harnessAgents(opened().agents()))
+    }
+
+    override fun newAgent(model: String, answer: (BotRead<String>) -> Unit) = read(answer) {
+        BotRead.Ok(opened().newAgent(BotRunJson.agentSpec(model)))
+    }
+
+    override fun prompt(agentId: String, text: String, answer: (BotRead<Unit>) -> Unit) =
+        act(answer) { opened().prompt(agentId, text) }
+
+    override fun steer(agentId: String, text: String, answer: (BotRead<Unit>) -> Unit) =
+        act(answer) { opened().steer(agentId, text) }
+
+    override fun followUp(agentId: String, text: String, answer: (BotRead<Unit>) -> Unit) =
+        act(answer) { opened().followUp(agentId, text) }
+
+    override fun abort(agentId: String) {
+        worker.executeOrDrop { runCatching { harness?.abort(agentId) } }
+    }
+
+    override fun setModel(agentId: String, model: String, answer: (BotRead<Unit>) -> Unit) =
+        act(answer) { opened().setModel(agentId, model) }
+
+    override fun compact(agentId: String, focus: String, answer: (BotRead<Unit>) -> Unit) =
+        act(answer) { opened().compact(agentId, focus) }
+
+    override fun respondUi(requestId: String, answer: BotUiAnswer, done: (BotRead<Unit>) -> Unit) =
+        act(done) { opened().respondUi(requestId, BotRunJson.uiAnswer(answer)) }
+
+    override fun models(answer: (BotRead<BotModels>) -> Unit) = read(answer) {
+        val models = sidecar.models()
+        BotRead.Ok(BotRunJson.models(models.settings(), models.catalog()))
+    }
+
+    override fun memberAgents(answer: (BotRead<BotAgentCount>) -> Unit) = read(answer) {
+        BotRead.Ok(BotRunJson.agentCount(sidecar.agents().list()))
+    }
+
+    override fun balance(answer: (BotRead<BotBalance>) -> Unit) = read(answer) {
+        BotRunJson.balance(sidecar.compute().balance())?.let { BotRead.Ok(it) } ?: BotRead.Failed("")
+    }
+
+    override fun pendingApprovals(answer: (BotRead<List<BotPendingApproval>>) -> Unit) = read(answer) {
+        val list = sidecar.approvals.pending
+        BotRead.Ok(
+            (0L until list.len()).mapNotNull { i ->
+                val item = list.get(i) ?: return@mapNotNull null
+                val id = item.approvalId?.idStr ?: return@mapNotNull null
+                val decisions = item.decisions
+                BotPendingApproval(
+                    approvalId = id,
+                    kind = item.kind.orEmpty(),
+                    text = botSanitize(item.text.orEmpty()),
+                    decisions = if (decisions == null) setOf() else (0L until decisions.len()).map { decisions.get(it) }.toSet(),
+                )
+            },
+        )
+    }
+
+    override fun decide(approvalId: String, decision: String, answer: (SidecarAnswer) -> Unit) {
+        worker.executeOrDrop {
+            val asked = runCatching {
+                sidecar.approvals.decide(Sdk.parseId(approvalId), decision) { result, error ->
+                    runCatching { answer(sidecarAnswerOf(result, error)) }
+                }
+            }
+            asked.onFailure { answer(SidecarAnswers.ofError(it.message)) }
+        }
+    }
+
+    override fun disclosures(answer: (BotRead<List<BotDisclosure>>) -> Unit) = read(answer) {
+        sidecar.setDisclosureLocale(languageTag())
+        BotRead.Ok(BotRunJson.disclosures(sidecar.disclosures()))
+    }
+
+    override fun ackDisclosureShown(disclosure: BotDisclosure, answer: (SidecarAnswer) -> Unit) {
+        worker.executeOrDrop {
+            answer(
+                try {
+                    sidecar.ackDisclosureShown(disclosure.id, disclosure.version, disclosure.revision, disclosure.locale)
+                    SidecarAnswer.Done("")
+                } catch (e: Throwable) {
+                    SidecarAnswers.ofError(e.message)
+                },
+            )
+        }
+    }
+
+    // the Harness's agents end with the Sidecar
+    override fun close() {
+        worker.executeOrDrop { subs.close() }
+    }
+
+    private fun opened(): SidecarHarness = harness ?: throw IllegalStateException()
+
+    private fun <T> read(answer: (BotRead<T>) -> Unit, call: () -> BotRead<T>) {
+        worker.executeOrDrop {
+            answer(
+                try {
+                    call()
+                } catch (e: Throwable) {
+                    BotRead.Failed(e.message.orEmpty())
+                },
+            )
+        }
+    }
+
+    private fun act(answer: (BotRead<Unit>) -> Unit, call: () -> Unit) = read(answer) {
+        call()
+        BotRead.Ok(Unit)
+    }
+}

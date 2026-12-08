@@ -1,0 +1,364 @@
+package com.bringyour.network.ui.bot
+
+import com.bringyour.network.sidecar.SidecarJson
+import kotlinx.serialization.json.JsonArray
+import kotlinx.serialization.json.JsonElement
+import kotlinx.serialization.json.JsonNull
+import kotlinx.serialization.json.JsonObject
+import kotlinx.serialization.json.JsonPrimitive
+import kotlinx.serialization.json.booleanOrNull
+import kotlinx.serialization.json.contentOrNull
+import kotlinx.serialization.json.doubleOrNull
+import kotlinx.serialization.json.longOrNull
+
+/*
+ * The Harness's §7.6 events as T1 reads them (DESIGN-COMPUTE §7.6, the core's
+ * harness_event.go and harness_event_sidecar.go): {type, agent, seq, ...}.
+ * Pi's types carry the run's text, tools and turns; the Sidecar's carry the
+ * gate, the badge, the cost and the person's dialogs. A type this build does
+ * not read, and a member it does not know, are skipped, never refused.
+ *
+ * Every string an event carries is untrusted: a model, a tool's output or a
+ * web page wrote it. It is shown as text, never as markup or a link the app
+ * opens on its own, and botSanitize strips what could disguise it.
+ */
+
+/** One event, decoded. */
+internal sealed interface BotEvent {
+    // the agent it is of, "" for none
+    val agent: String
+
+    data class AgentStart(override val agent: String) : BotEvent
+
+    // the run settled: stopped, aborted, or failed with the message
+    data class Settled(
+        override val agent: String,
+        val aborted: Boolean,
+        val errorMessage: String,
+    ) : BotEvent
+
+    // a message began: the person's prompt shows as it starts
+    data class MessageStart(
+        override val agent: String,
+        val role: String,
+        val text: String,
+    ) : BotEvent
+
+    // a delta of the message being written: dropped where the sdk's queue is full,
+    // so message_end's content is what stays
+    data class Delta(
+        override val agent: String,
+        val thinking: Boolean,
+        val delta: String,
+    ) : BotEvent
+
+    data class MessageEnd(
+        override val agent: String,
+        val role: String,
+        val text: String,
+        val thinking: String,
+        val model: String,
+        val stopReason: String,
+        val errorMessage: String,
+    ) : BotEvent
+
+    data class ToolStart(
+        override val agent: String,
+        val callId: String,
+        val toolName: String,
+        val args: Map<String, String>,
+    ) : BotEvent
+
+    data class ToolUpdate(
+        override val agent: String,
+        val callId: String,
+        val output: String,
+    ) : BotEvent
+
+    data class ToolEnd(
+        override val agent: String,
+        val callId: String,
+        val toolName: String,
+        val output: String,
+        val isError: Boolean,
+        // -1 where the event gave none
+        val durationMs: Long,
+        // an edit's diff (the core's "-<line> " and "+<line> " lines), "" for none
+        val diff: String,
+        val search: BotWebSearch?,
+    ) : BotEvent
+
+    data class Queue(
+        override val agent: String,
+        val steering: List<String>,
+        val followUp: List<String>,
+    ) : BotEvent
+
+    data class CompactionStart(override val agent: String, val reason: String) : BotEvent
+
+    data class CompactionEnd(
+        override val agent: String,
+        val tokensBefore: Long,
+        val tokensAfter: Long,
+        val aborted: Boolean,
+        val errorMessage: String,
+    ) : BotEvent
+
+    data class RetryStart(
+        override val agent: String,
+        val attempt: Long,
+        val maxAttempts: Long,
+    ) : BotEvent
+
+    data class ApprovalPending(
+        override val agent: String,
+        val approvalId: String,
+        val kind: String,
+        // the action's canonical text as the daemon built it
+        val text: String,
+        val tainted: Boolean,
+    ) : BotEvent
+
+    data class ApprovalResolved(
+        override val agent: String,
+        val approvalId: String,
+        // approved, denied, expired, cancelled ...
+        val state: String,
+        // the device's own check decided it, never the person
+        val automatic: Boolean,
+    ) : BotEvent
+
+    data class Attestation(
+        override val agent: String,
+        val model: String,
+        val label: String,
+    ) : BotEvent
+
+    data class Usage(
+        override val agent: String,
+        val model: String,
+        val chargeNanoUsd: Long,
+        val runNanoUsd: Long,
+    ) : BotEvent
+
+    data class Spawned(override val agent: String, val child: String, val name: String) : BotEvent
+
+    data class Exited(override val agent: String, val child: String, val name: String) : BotEvent
+
+    data class UiRequest(override val agent: String, val request: BotUiRequest) : BotEvent
+
+    // a request ended, here or in another view: its dialog closes
+    data class UiResponse(override val agent: String, val id: String) : BotEvent
+}
+
+/** A dialog a run asks of the person (ui_request). */
+internal data class BotUiRequest(
+    val id: String,
+    // select, confirm, input, connect or disclosure
+    val method: String,
+    val title: String,
+    val message: String,
+    val options: List<String>,
+    val placeholder: String,
+    // a disclosure's id and version: the only text its request carries
+    val disclosureId: String,
+    val disclosureVersion: Long,
+) {
+    companion object {
+        const val SELECT = "select"
+        const val CONFIRM = "confirm"
+        const val INPUT = "input"
+        const val DISCLOSURE = "disclosure"
+    }
+}
+
+/** What a web_search call found (the core's WebSearchDetails), never kept. */
+internal data class BotWebSearch(
+    val objective: String,
+    val queries: List<String>,
+    val results: List<BotSearchResult>,
+    val priceNanoUsd: Long,
+    // the disclosure the core named; its words are read from Disclosures(), never from here
+    val disclosureId: String,
+    val disclosureVersion: Long,
+)
+
+internal data class BotSearchResult(
+    val title: String,
+    val url: String,
+    val site: String,
+)
+
+/** Decodes the Harness's events. */
+internal object BotEvents {
+    // the core's web_search tool and its details' kind
+    const val WEB_SEARCH = "web_search"
+
+    /** One event, or null for one this build does not show or cannot read. */
+    fun decode(json: String): BotEvent? {
+        val event = runCatching { SidecarJson.parseToJsonElement(json) }.getOrNull() as? JsonObject ?: return null
+        val agent = event.text("agent")
+        return when (event.text("type")) {
+            "agent_start" -> BotEvent.AgentStart(agent)
+            "agent_settled" -> BotEvent.Settled(
+                agent = agent,
+                aborted = event.flag("aborted"),
+                errorMessage = event.text("errorMessage"),
+            )
+            "message_start" -> {
+                val message = event.obj("message") ?: return null
+                BotEvent.MessageStart(agent, message.text("role"), contentText(message["content"], "text"))
+            }
+            "message_update" -> {
+                val update = event.obj("assistantMessageEvent") ?: return null
+                when (update.text("type")) {
+                    "text_delta" -> BotEvent.Delta(agent, thinking = false, delta = update.text("delta"))
+                    "thinking_delta" -> BotEvent.Delta(agent, thinking = true, delta = update.text("delta"))
+                    else -> null
+                }
+            }
+            "message_end" -> {
+                val message = event.obj("message") ?: return null
+                BotEvent.MessageEnd(
+                    agent = agent,
+                    role = message.text("role"),
+                    text = contentText(message["content"], "text"),
+                    thinking = contentText(message["content"], "thinking"),
+                    model = message.text("model"),
+                    stopReason = message.text("stopReason"),
+                    errorMessage = message.text("errorMessage"),
+                )
+            }
+            "tool_execution_start" -> BotEvent.ToolStart(
+                agent = agent,
+                callId = event.text("toolCallId"),
+                toolName = event.text("toolName"),
+                args = event.obj("args")?.let(::flatArgs) ?: mapOf(),
+            )
+            "tool_execution_update" -> BotEvent.ToolUpdate(
+                agent = agent,
+                callId = event.text("toolCallId"),
+                output = event.obj("partialResult")?.let { contentText(it["content"], "text") }.orEmpty(),
+            )
+            "tool_execution_end" -> {
+                val result = event.obj("result")
+                val details = result?.obj("details")
+                BotEvent.ToolEnd(
+                    agent = agent,
+                    callId = event.text("toolCallId"),
+                    toolName = event.text("toolName"),
+                    output = result?.let { contentText(it["content"], "text") }.orEmpty(),
+                    isError = event.flag("isError"),
+                    durationMs = event.number("durationMs") ?: -1,
+                    diff = details?.text("diff").orEmpty(),
+                    search = details?.let(::webSearch),
+                )
+            }
+            "queue_update" -> BotEvent.Queue(agent, event.texts("steering"), event.texts("followUp"))
+            "compaction_start" -> BotEvent.CompactionStart(agent, event.text("reason"))
+            "compaction_end" -> {
+                val result = event.obj("result")
+                BotEvent.CompactionEnd(
+                    agent = agent,
+                    tokensBefore = result?.number("tokensBefore") ?: 0,
+                    tokensAfter = result?.number("estimatedTokensAfter") ?: 0,
+                    aborted = event.flag("aborted"),
+                    errorMessage = event.text("errorMessage"),
+                )
+            }
+            "auto_retry_start" -> BotEvent.RetryStart(
+                agent = agent,
+                attempt = event.number("attempt") ?: 0,
+                maxAttempts = event.number("maxAttempts") ?: 0,
+            )
+            "approval_pending" -> BotEvent.ApprovalPending(
+                agent = agent,
+                approvalId = event.text("approvalId").ifEmpty { return null },
+                kind = event.text("kind"),
+                text = event.text("text"),
+                tainted = event.flag("tainted"),
+            )
+            "approval_resolved" -> BotEvent.ApprovalResolved(
+                agent = agent,
+                approvalId = event.text("approvalId").ifEmpty { return null },
+                state = event.text("state"),
+                automatic = event.obj("auto") != null,
+            )
+            "attestation" -> BotEvent.Attestation(agent, event.text("model"), event.text("label"))
+            "usage" -> BotEvent.Usage(
+                agent = agent,
+                model = event.text("model"),
+                chargeNanoUsd = event.number("chargeNanoUsd") ?: 0,
+                runNanoUsd = event.number("runNanoUsd") ?: 0,
+            )
+            "agent_spawned" -> BotEvent.Spawned(agent, event.text("child"), event.text("name"))
+            "agent_exited" -> BotEvent.Exited(agent, event.text("child"), event.text("name"))
+            "ui_request" -> BotEvent.UiRequest(
+                agent = agent,
+                request = BotUiRequest(
+                    id = event.text("id").ifEmpty { return null },
+                    method = event.text("method"),
+                    title = event.text("title"),
+                    message = event.text("message"),
+                    options = event.texts("options"),
+                    placeholder = event.text("placeholder"),
+                    disclosureId = event.text("disclosureId"),
+                    disclosureVersion = event.number("disclosureVersion") ?: 0,
+                ),
+            )
+            "ui_response" -> BotEvent.UiResponse(agent, event.text("id").ifEmpty { return null })
+            else -> null
+        }
+    }
+
+    // a message's content: a string, or blocks whose type's text is joined
+    private fun contentText(content: JsonElement?, type: String): String = when (content) {
+        is JsonPrimitive -> if (type == "text" && content.isString) botSanitize(content.content) else ""
+        is JsonArray -> content.mapNotNull { block ->
+            (block as? JsonObject)?.takeIf { it.text("type") == type }?.text(type)
+        }.joinToString("")
+        else -> ""
+    }
+
+    // a tool call's arguments, the scalar ones, as the summary line reads them
+    private fun flatArgs(args: JsonObject): Map<String, String> = args.entries.mapNotNull { (name, value) ->
+        val primitive = value as? JsonPrimitive ?: return@mapNotNull null
+        if (primitive is JsonNull) null else name to botSanitize(primitive.content)
+    }.toMap()
+
+    private fun webSearch(details: JsonObject): BotWebSearch? {
+        if (details.text("kind") != WEB_SEARCH) {
+            return null
+        }
+        val disclosure = details.obj("disclosure")
+        return BotWebSearch(
+            objective = details.text("objective"),
+            queries = details.texts("queries"),
+            results = (details["results"] as? JsonArray).orEmpty().mapNotNull { result ->
+                val shown = result as? JsonObject ?: return@mapNotNull null
+                BotSearchResult(shown.text("title"), shown.text("url"), shown.text("site"))
+            },
+            priceNanoUsd = details.number("price_nano_usd") ?: 0,
+            disclosureId = disclosure?.text("id").orEmpty(),
+            disclosureVersion = disclosure?.number("version") ?: 0,
+        )
+    }
+
+    // every string an event carries is sanitized as it is read
+    private fun JsonObject.text(name: String): String =
+        botSanitize((this[name] as? JsonPrimitive)?.takeIf { it.isString }?.contentOrNull.orEmpty())
+
+    private fun JsonObject.texts(name: String): List<String> = (this[name] as? JsonArray).orEmpty().mapNotNull {
+        (it as? JsonPrimitive)?.takeIf { p -> p.isString }?.content?.let(::botSanitize)
+    }
+
+    private fun JsonObject.flag(name: String): Boolean =
+        (this[name] as? JsonPrimitive)?.takeUnless { it.isString }?.booleanOrNull ?: false
+
+    private fun JsonObject.number(name: String): Long? {
+        val primitive = (this[name] as? JsonPrimitive)?.takeUnless { it.isString } ?: return null
+        return primitive.longOrNull ?: primitive.doubleOrNull?.toLong()
+    }
+
+    private fun JsonObject.obj(name: String): JsonObject? = this[name] as? JsonObject
+}
