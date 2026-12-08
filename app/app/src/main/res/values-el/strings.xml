@@ -1355,7 +1355,7 @@
     <string name="referral_panel_none">Δεν υπάρχουν ακόμη φίλοι. Μοιραστείτε τον κωδικό σας και δείτε το στέμμα να εμφανίζεται. 👑</string>
     <string name="referral_points">Πόντοι παραπομπών</string>
     <string name="referral_royal_welcome">Βασιλικό καλωσόρισμα!</string>
-    <string name="referral_royal_welcome_detail">Η παραπομπή επιβεβαιώθηκε — εσύ και ο φίλος σου παίρνετε από +%1$d GiB/ημέρα δωρεάν δεδομένα, για πάντα.</string>
+    <string name="referral_royal_welcome_bonuses">Η παραπομπή επιβεβαιώθηκε — παίρνεις +%1$d GiB/ημέρα και ο φίλος σου +%2$d GiB/ημέρα δωρεάν δεδομένα, για πάντα.</string>
     <string name="referral_royalty">Είστε αστέρι στις παραπομπές!</string>
     <string name="referral_share_message">Έλα μαζί μου στο URnetwork! Κατέβασε την εφαρμογή και βάλε τον κωδικό παραπομπής %1$s στην εγγραφή σου.</string>
     <string name="referrals">Παραπομπές</string>

@@ -1355,7 +1355,7 @@
     <string name="referral_panel_none">まだ友達はいません。コードを共有して、王冠が現れるのを見てみましょう。👑</string>
     <string name="referral_points">紹介ポイント</string>
     <string name="referral_royal_welcome">王室級の歓迎です！</string>
-    <string name="referral_royal_welcome_detail">紹介が確定しました。あなたと友達それぞれに毎日+%1$d GiBの無料データを一生プレゼント。</string>
+    <string name="referral_royal_welcome_bonuses">紹介が確定しました。あなたには毎日+%1$d GiB、友達には毎日+%2$d GiBの無料データを一生プレゼント。</string>
     <string name="referral_royalty">紹介の達人ですね！</string>
     <string name="referral_share_message">一緒にURnetworkを使いましょう！アプリをインストールして、登録時に紹介コード %1$s を入力してください。</string>
     <string name="referrals">紹介</string>

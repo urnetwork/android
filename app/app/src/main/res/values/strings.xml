@@ -1370,7 +1370,7 @@
     <string name="referral_panel_none">No friends yet. Share your code and watch the crown appear. 👑</string>
     <string name="referral_points">Referral points</string>
     <string name="referral_royal_welcome">A royal welcome!</string>
-    <string name="referral_royal_welcome_detail">Referral confirmed — you and your friend each get +%1$d GiB/day of free data, for life.</string>
+    <string name="referral_royal_welcome_bonuses">Referral confirmed — you get +%1$d GiB/day and your friend gets +%2$d GiB/day of free data, for life.</string>
     <string name="referral_royalty">You\'re referral royalty!</string>
     <string name="referral_share_message">Join me on URnetwork! Get the app and enter referral code %1$s when you sign up.</string>
     <string name="referrals">Referrals</string>

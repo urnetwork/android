@@ -1355,7 +1355,7 @@
     <string name="referral_panel_none">Chưa có bạn bè nào. Chia sẻ mã của bạn và xem vương miện xuất hiện. 👑</string>
     <string name="referral_points">Điểm giới thiệu</string>
     <string name="referral_royal_welcome">Chào đón hoàng gia!</string>
-    <string name="referral_royal_welcome_detail">Đã xác nhận giới thiệu — bạn và bạn bè của bạn mỗi người nhận +%1$d GiB/ngày dữ liệu miễn phí, trọn đời.</string>
+    <string name="referral_royal_welcome_bonuses">Đã xác nhận giới thiệu — bạn nhận +%1$d GiB/ngày và bạn bè của bạn nhận +%2$d GiB/ngày dữ liệu miễn phí, trọn đời.</string>
     <string name="referral_royalty">Bạn là bậc thầy giới thiệu!</string>
     <string name="referral_share_message">Tham gia URnetwork cùng mình nhé! Tải ứng dụng và nhập mã giới thiệu %1$s khi đăng ký.</string>
     <string name="referrals">Giới thiệu</string>
