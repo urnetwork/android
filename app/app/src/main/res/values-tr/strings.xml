@@ -216,10 +216,22 @@
     <string name="blocked_locations_load_failed">Engellenen konumlarınız yüklenemedi. Tekrar denemek için aşağı çekin.</string>
     <string name="blocks">Bloklar</string>
     <string name="bonus_referral_code_label">Bonus davet kodu</string>
+    <string name="bot_agent_addresses">Adresler</string>
+    <string name="bot_agent_gone">Bu ajan artık kullanılamıyor</string>
     <string name="bot_agent_harness">Çalıştırma ortamı</string>
     <string name="bot_agent_host">Ana makine</string>
+    <string name="bot_agent_message">Mesaj gönder: %1$s</string>
     <string name="bot_agent_model">Model</string>
+    <string name="bot_agent_no_runs">Henüz çalıştırma yok</string>
     <string name="bot_agent_no_summaries">Kullanılabilir özet yok</string>
+    <string name="bot_agent_no_threads">Henüz konuşma yok</string>
+    <string name="bot_agent_program">Program</string>
+    <string name="bot_agent_retired">Emekli</string>
+    <string name="bot_agent_run_open">Sürüyor</string>
+    <string name="bot_agent_runs_on">Çalıştığı yer</string>
+    <string name="bot_agent_started_at">%1$s başlatıldı</string>
+    <string name="bot_agent_started_by_at">%2$s %1$s tarafından başlatıldı</string>
+    <string name="bot_agent_started_by_you_at">%1$s sizin tarafınızdan başlatıldı</string>
     <string name="bot_agent_status">Durum</string>
     <string name="bot_agent_status_blocked">İlerleyemiyor</string>
     <string name="bot_agent_status_idle">Boşta</string>
@@ -230,6 +242,27 @@
     <string name="bot_agent_summary">En son özet</string>
     <string name="bot_agent_summary_withheld">Özet gizlendi</string>
     <string name="bot_agent_task">Görev</string>
+    <string name="bot_agent_thread">Konuşma</string>
+    <string name="bot_agent_threads">Konuşmalar</string>
+    <string name="bot_agents_all_agents">Tüm ajanlar</string>
+    <string name="bot_agents_closed">Kapandı</string>
+    <string name="bot_agents_compose_hint">Tüm ajanlara yazın veya @ ile birini anın</string>
+    <string name="bot_agents_feed_empty">Ajanlarınızdan henüz bir şey yok</string>
+    <string name="bot_agents_goes_to">Alıcı: %1$s</string>
+    <string name="bot_agents_live_unavailable">Canlı güncellemeler durdu</string>
+    <string name="bot_agents_message_withheld">Gizlendi: gönderen doğrulanmadı</string>
+    <string name="bot_agents_needs_approval">Onayınız gerekiyor</string>
+    <string name="bot_agents_none_active">Etkin ajan yok</string>
+    <string name="bot_agents_not_sent">Mesajınız gönderilmedi</string>
+    <string name="bot_agents_not_sent_to">Gönderilemedi: %1$s</string>
+    <string name="bot_agents_show_all">Tümünü göster</string>
+    <string name="bot_agents_started_by">%1$s tarafından başlatıldı</string>
+    <string name="bot_agents_summary_tag">Özet</string>
+    <string name="bot_agents_title">Ajanlar</string>
+    <string name="bot_agents_to_unknown">Böyle bir ajan yok: %1$s</string>
+    <string name="bot_agents_too_long">Göndermek için çok uzun</string>
+    <string name="bot_agents_unverified">Doğrulanmadı</string>
+    <string name="bot_agents_you">Siz</string>
     <string name="bot_run_agents_active">Etkin ajanlar: %1$d</string>
     <string name="bot_run_agents_waiting">Etkin ajanlar: %1$d. Biri sizi bekliyor.</string>
     <string name="bot_run_answer_failed">Yanıtınız alınmadı</string>
@@ -2359,6 +2392,22 @@
     <plurals name="apps_included_count">
         <item quantity="one">%1$d uygulama dahil edildi</item>
         <item quantity="other">%1$d uygulama dahil edildi</item>
+    </plurals>
+    <plurals name="bot_agent_run_entries">
+        <item quantity="one">%1$d adım</item>
+        <item quantity="other">%1$d adım</item>
+    </plurals>
+    <plurals name="bot_agent_thread_messages">
+        <item quantity="one">%1$d mesaj</item>
+        <item quantity="other">%1$d mesaj</item>
+    </plurals>
+    <plurals name="bot_agents_active">
+        <item quantity="one">%1$d etkin</item>
+        <item quantity="other">%1$d etkin</item>
+    </plurals>
+    <plurals name="bot_agents_more_replies">
+        <item quantity="one">+%1$d yanıt daha</item>
+        <item quantity="other">+%1$d yanıt daha</item>
     </plurals>
     <plurals name="bot_work_added">
         <item quantity="one">%1$d eklendi</item>

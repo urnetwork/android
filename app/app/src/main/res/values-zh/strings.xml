@@ -216,10 +216,22 @@
     <string name="blocked_locations_load_failed">无法加载您已屏蔽的位置。下拉即可重试。</string>
     <string name="blocks">区块</string>
     <string name="bonus_referral_code_label">奖励推荐码</string>
+    <string name="bot_agent_addresses">地址</string>
+    <string name="bot_agent_gone">此智能体已不可用</string>
     <string name="bot_agent_harness">运行环境</string>
     <string name="bot_agent_host">主机</string>
+    <string name="bot_agent_message">给 %1$s 发消息</string>
     <string name="bot_agent_model">模型</string>
+    <string name="bot_agent_no_runs">暂无运行</string>
     <string name="bot_agent_no_summaries">没有可用的摘要</string>
+    <string name="bot_agent_no_threads">暂无会话</string>
+    <string name="bot_agent_program">计划</string>
+    <string name="bot_agent_retired">已退役</string>
+    <string name="bot_agent_run_open">进行中</string>
+    <string name="bot_agent_runs_on">运行于</string>
+    <string name="bot_agent_started_at">%1$s启动</string>
+    <string name="bot_agent_started_by_at">由 %1$s 在%2$s启动</string>
+    <string name="bot_agent_started_by_you_at">由你在%1$s启动</string>
     <string name="bot_agent_status">状态</string>
     <string name="bot_agent_status_blocked">受阻</string>
     <string name="bot_agent_status_idle">空闲</string>
@@ -230,6 +242,27 @@
     <string name="bot_agent_summary">最新摘要</string>
     <string name="bot_agent_summary_withheld">摘要已隐藏</string>
     <string name="bot_agent_task">任务</string>
+    <string name="bot_agent_thread">会话</string>
+    <string name="bot_agent_threads">会话</string>
+    <string name="bot_agents_all_agents">所有智能体</string>
+    <string name="bot_agents_closed">已关闭</string>
+    <string name="bot_agents_compose_hint">给所有智能体发消息，或用 @ 指定一个</string>
+    <string name="bot_agents_feed_empty">你的智能体暂无动态</string>
+    <string name="bot_agents_goes_to">发给：%1$s</string>
+    <string name="bot_agents_live_unavailable">实时更新已停止</string>
+    <string name="bot_agents_message_withheld">已隐藏：发送者未经验证</string>
+    <string name="bot_agents_needs_approval">需要你的批准</string>
+    <string name="bot_agents_none_active">没有活跃的智能体</string>
+    <string name="bot_agents_not_sent">你的消息未发送</string>
+    <string name="bot_agents_not_sent_to">未发送给 %1$s</string>
+    <string name="bot_agents_show_all">显示全部</string>
+    <string name="bot_agents_started_by">由 %1$s 启动</string>
+    <string name="bot_agents_summary_tag">摘要</string>
+    <string name="bot_agents_title">智能体</string>
+    <string name="bot_agents_to_unknown">没有此智能体：%1$s</string>
+    <string name="bot_agents_too_long">内容太长，无法发送</string>
+    <string name="bot_agents_unverified">未验证</string>
+    <string name="bot_agents_you">你</string>
     <string name="bot_run_agents_active">活跃的智能体：%1$d</string>
     <string name="bot_run_agents_waiting">活跃的智能体：%1$d。有一个在等你。</string>
     <string name="bot_run_answer_failed">你的回答未被采纳</string>
@@ -2357,6 +2390,18 @@
     </plurals>
     <plurals name="apps_included_count">
         <item quantity="other">已包含 %1$d 个应用</item>
+    </plurals>
+    <plurals name="bot_agent_run_entries">
+        <item quantity="other">%1$d 步</item>
+    </plurals>
+    <plurals name="bot_agent_thread_messages">
+        <item quantity="other">%1$d 条消息</item>
+    </plurals>
+    <plurals name="bot_agents_active">
+        <item quantity="other">%1$d 个活跃</item>
+    </plurals>
+    <plurals name="bot_agents_more_replies">
+        <item quantity="other">+另外 %1$d 条回复</item>
     </plurals>
     <plurals name="bot_work_added">
         <item quantity="other">新增 %1$d 项</item>

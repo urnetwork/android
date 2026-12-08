@@ -216,10 +216,22 @@
     <string name="blocked_locations_load_failed">Vaše blokovaná místa se nepodařilo načíst. Stáhněte dolů a zkuste to znovu.</string>
     <string name="blocks">Bloky</string>
     <string name="bonus_referral_code_label">Bonusový doporučovací kód</string>
+    <string name="bot_agent_addresses">Adresy</string>
+    <string name="bot_agent_gone">Tento agent už není k dispozici</string>
     <string name="bot_agent_harness">Běhové prostředí</string>
     <string name="bot_agent_host">Hostitel</string>
+    <string name="bot_agent_message">Napsat agentovi %1$s</string>
     <string name="bot_agent_model">Model</string>
+    <string name="bot_agent_no_runs">Zatím žádné běhy</string>
     <string name="bot_agent_no_summaries">Žádné dostupné souhrny</string>
+    <string name="bot_agent_no_threads">Zatím žádné konverzace</string>
+    <string name="bot_agent_program">Program</string>
+    <string name="bot_agent_retired">Vyřazen</string>
+    <string name="bot_agent_run_open">Probíhá</string>
+    <string name="bot_agent_runs_on">Běží na</string>
+    <string name="bot_agent_started_at">Spuštěn %1$s</string>
+    <string name="bot_agent_started_by_at">Spustil %1$s %2$s</string>
+    <string name="bot_agent_started_by_you_at">Spustili jste ho %1$s</string>
     <string name="bot_agent_status">Stav</string>
     <string name="bot_agent_status_blocked">Nemůže pokračovat</string>
     <string name="bot_agent_status_idle">Nečinný</string>
@@ -230,6 +242,27 @@
     <string name="bot_agent_summary">Nejnovější souhrn</string>
     <string name="bot_agent_summary_withheld">Souhrn je skrytý</string>
     <string name="bot_agent_task">Úloha</string>
+    <string name="bot_agent_thread">Konverzace</string>
+    <string name="bot_agent_threads">Konverzace</string>
+    <string name="bot_agents_all_agents">Všichni agenti</string>
+    <string name="bot_agents_closed">Uzavřeno</string>
+    <string name="bot_agents_compose_hint">Napište všem agentům, nebo jednoho označte přes @</string>
+    <string name="bot_agents_feed_empty">Od vašich agentů zatím nic</string>
+    <string name="bot_agents_goes_to">Komu: %1$s</string>
+    <string name="bot_agents_live_unavailable">Živé aktualizace se zastavily</string>
+    <string name="bot_agents_message_withheld">Skryto: odesílatel není ověřen</string>
+    <string name="bot_agents_needs_approval">Čeká na vaše schválení</string>
+    <string name="bot_agents_none_active">Žádní agenti nejsou aktivní</string>
+    <string name="bot_agents_not_sent">Zpráva nebyla odeslána</string>
+    <string name="bot_agents_not_sent_to">Neodesláno: %1$s</string>
+    <string name="bot_agents_show_all">Zobrazit všechny</string>
+    <string name="bot_agents_started_by">Spustil %1$s</string>
+    <string name="bot_agents_summary_tag">Souhrn</string>
+    <string name="bot_agents_title">Agenti</string>
+    <string name="bot_agents_to_unknown">Takový agent neexistuje: %1$s</string>
+    <string name="bot_agents_too_long">Příliš dlouhé na odeslání</string>
+    <string name="bot_agents_unverified">Neověřeno</string>
+    <string name="bot_agents_you">Vy</string>
     <string name="bot_run_agents_active">Aktivní agenti: %1$d</string>
     <string name="bot_run_agents_waiting">Aktivní agenti: %1$d. Jeden čeká na vás.</string>
     <string name="bot_run_answer_failed">Vaše odpověď nebyla přijata</string>
@@ -2363,6 +2396,30 @@
         <item quantity="few">%1$d zahrnuté aplikace</item>
         <item quantity="many">%1$d zahrnuté aplikace</item>
         <item quantity="other">Zahrnuté aplikace: %1$d</item>
+    </plurals>
+    <plurals name="bot_agent_run_entries">
+        <item quantity="one">%1$d krok</item>
+        <item quantity="few">%1$d kroky</item>
+        <item quantity="many">%1$d kroku</item>
+        <item quantity="other">%1$d kroků</item>
+    </plurals>
+    <plurals name="bot_agent_thread_messages">
+        <item quantity="one">%1$d zpráva</item>
+        <item quantity="few">%1$d zprávy</item>
+        <item quantity="many">%1$d zprávy</item>
+        <item quantity="other">%1$d zpráv</item>
+    </plurals>
+    <plurals name="bot_agents_active">
+        <item quantity="one">%1$d aktivní</item>
+        <item quantity="few">%1$d aktivní</item>
+        <item quantity="many">%1$d aktivního</item>
+        <item quantity="other">%1$d aktivních</item>
+    </plurals>
+    <plurals name="bot_agents_more_replies">
+        <item quantity="one">+%1$d další odpověď</item>
+        <item quantity="few">+%1$d další odpovědi</item>
+        <item quantity="many">+%1$d další odpovědi</item>
+        <item quantity="other">+%1$d dalších odpovědí</item>
     </plurals>
     <plurals name="bot_work_added">
         <item quantity="one">%1$d přidán</item>

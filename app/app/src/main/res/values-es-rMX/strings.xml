@@ -216,10 +216,22 @@
     <string name="blocked_locations_load_failed">No se pudieron cargar tus ubicaciones bloqueadas. Desliza hacia abajo para volver a intentarlo.</string>
     <string name="blocks">Bloques</string>
     <string name="bonus_referral_code_label">Código de referido extra</string>
+    <string name="bot_agent_addresses">Direcciones</string>
+    <string name="bot_agent_gone">Este agente ya no está disponible</string>
     <string name="bot_agent_harness">Entorno de ejecución</string>
     <string name="bot_agent_host">Host</string>
+    <string name="bot_agent_message">Escribir a %1$s</string>
     <string name="bot_agent_model">Modelo</string>
+    <string name="bot_agent_no_runs">Aún no hay ejecuciones</string>
     <string name="bot_agent_no_summaries">No hay resúmenes disponibles</string>
+    <string name="bot_agent_no_threads">Aún no hay conversaciones</string>
+    <string name="bot_agent_program">Programa</string>
+    <string name="bot_agent_retired">Retirado</string>
+    <string name="bot_agent_run_open">En curso</string>
+    <string name="bot_agent_runs_on">Se ejecuta en</string>
+    <string name="bot_agent_started_at">Iniciado %1$s</string>
+    <string name="bot_agent_started_by_at">Iniciado por %1$s %2$s</string>
+    <string name="bot_agent_started_by_you_at">Lo iniciaste %1$s</string>
     <string name="bot_agent_status">Estado</string>
     <string name="bot_agent_status_blocked">Bloqueado</string>
     <string name="bot_agent_status_idle">Inactivo</string>
@@ -230,6 +242,27 @@
     <string name="bot_agent_summary">Último resumen</string>
     <string name="bot_agent_summary_withheld">Resumen oculto</string>
     <string name="bot_agent_task">Tarea</string>
+    <string name="bot_agent_thread">Conversación</string>
+    <string name="bot_agent_threads">Conversaciones</string>
+    <string name="bot_agents_all_agents">Todos los agentes</string>
+    <string name="bot_agents_closed">Cerrada</string>
+    <string name="bot_agents_compose_hint">Escribe a todos los agentes o menciona a uno con @</string>
+    <string name="bot_agents_feed_empty">Aún no hay nada de tus agentes</string>
+    <string name="bot_agents_goes_to">Para: %1$s</string>
+    <string name="bot_agents_live_unavailable">Se detuvieron las actualizaciones en vivo</string>
+    <string name="bot_agents_message_withheld">Retenido: el remitente no está verificado</string>
+    <string name="bot_agents_needs_approval">Necesita tu aprobación</string>
+    <string name="bot_agents_none_active">No hay agentes activos</string>
+    <string name="bot_agents_not_sent">Tu mensaje no se envió</string>
+    <string name="bot_agents_not_sent_to">No se envió a %1$s</string>
+    <string name="bot_agents_show_all">Mostrar todos</string>
+    <string name="bot_agents_started_by">Iniciado por %1$s</string>
+    <string name="bot_agents_summary_tag">Resumen</string>
+    <string name="bot_agents_title">Agentes</string>
+    <string name="bot_agents_to_unknown">No existe ese agente: %1$s</string>
+    <string name="bot_agents_too_long">Demasiado largo para enviarlo</string>
+    <string name="bot_agents_unverified">No verificado</string>
+    <string name="bot_agents_you">Tú</string>
     <string name="bot_run_agents_active">Agentes activos: %1$d</string>
     <string name="bot_run_agents_waiting">Agentes activos: %1$d. Uno te está esperando.</string>
     <string name="bot_run_answer_failed">Tu respuesta no se registró</string>
@@ -2359,6 +2392,22 @@
     <plurals name="apps_included_count">
         <item quantity="one">%1$d app incluida</item>
         <item quantity="other">%1$d apps incluidas</item>
+    </plurals>
+    <plurals name="bot_agent_run_entries">
+        <item quantity="one">%1$d paso</item>
+        <item quantity="other">%1$d pasos</item>
+    </plurals>
+    <plurals name="bot_agent_thread_messages">
+        <item quantity="one">%1$d mensaje</item>
+        <item quantity="other">%1$d mensajes</item>
+    </plurals>
+    <plurals name="bot_agents_active">
+        <item quantity="one">%1$d activo</item>
+        <item quantity="other">%1$d activos</item>
+    </plurals>
+    <plurals name="bot_agents_more_replies">
+        <item quantity="one">+%1$d respuesta más</item>
+        <item quantity="other">+%1$d respuestas más</item>
     </plurals>
     <plurals name="bot_work_added">
         <item quantity="one">%1$d agregado</item>

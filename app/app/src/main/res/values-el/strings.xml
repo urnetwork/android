@@ -216,10 +216,22 @@
     <string name="blocked_locations_load_failed">Δεν ήταν δυνατή η φόρτωση των αποκλεισμένων τοποθεσιών σας. Σύρετε προς τα κάτω για να δοκιμάσετε ξανά.</string>
     <string name="blocks">Μπλοκ</string>
     <string name="bonus_referral_code_label">Μπόνους κωδικός παραπομπής</string>
+    <string name="bot_agent_addresses">Διευθύνσεις</string>
+    <string name="bot_agent_gone">Αυτός ο πράκτορας δεν είναι πλέον διαθέσιμος</string>
     <string name="bot_agent_harness">Περιβάλλον εκτέλεσης</string>
     <string name="bot_agent_host">Κεντρικός υπολογιστής</string>
+    <string name="bot_agent_message">Μήνυμα σε %1$s</string>
     <string name="bot_agent_model">Μοντέλο</string>
+    <string name="bot_agent_no_runs">Καμία εκτέλεση ακόμη</string>
     <string name="bot_agent_no_summaries">Δεν υπάρχουν διαθέσιμες συνόψεις</string>
+    <string name="bot_agent_no_threads">Καμία συζήτηση ακόμη</string>
+    <string name="bot_agent_program">Πρόγραμμα</string>
+    <string name="bot_agent_retired">Αποσυρμένος</string>
+    <string name="bot_agent_run_open">Σε εξέλιξη</string>
+    <string name="bot_agent_runs_on">Εκτελείται σε</string>
+    <string name="bot_agent_started_at">Ξεκίνησε %1$s</string>
+    <string name="bot_agent_started_by_at">Εκκινήθηκε από %1$s %2$s</string>
+    <string name="bot_agent_started_by_you_at">Το ξεκινήσατε %1$s</string>
     <string name="bot_agent_status">Κατάσταση</string>
     <string name="bot_agent_status_blocked">Σε αδιέξοδο</string>
     <string name="bot_agent_status_idle">Αδρανής</string>
@@ -230,6 +242,27 @@
     <string name="bot_agent_summary">Πιο πρόσφατη σύνοψη</string>
     <string name="bot_agent_summary_withheld">Η σύνοψη αποκρύπτεται</string>
     <string name="bot_agent_task">Εργασία</string>
+    <string name="bot_agent_thread">Συζήτηση</string>
+    <string name="bot_agent_threads">Συζητήσεις</string>
+    <string name="bot_agents_all_agents">Όλοι οι πράκτορες</string>
+    <string name="bot_agents_closed">Κλειστή</string>
+    <string name="bot_agents_compose_hint">Στείλτε μήνυμα σε όλους τους πράκτορες ή αναφέρετε έναν με @</string>
+    <string name="bot_agents_feed_empty">Τίποτα ακόμη από τους πράκτορές σας</string>
+    <string name="bot_agents_goes_to">Προς: %1$s</string>
+    <string name="bot_agents_live_unavailable">Οι ζωντανές ενημερώσεις σταμάτησαν</string>
+    <string name="bot_agents_message_withheld">Αποκρύφτηκε: ο αποστολέας δεν είναι επαληθευμένος</string>
+    <string name="bot_agents_needs_approval">Χρειάζεται την έγκρισή σας</string>
+    <string name="bot_agents_none_active">Κανένας πράκτορας δεν είναι ενεργός</string>
+    <string name="bot_agents_not_sent">Το μήνυμά σας δεν στάλθηκε</string>
+    <string name="bot_agents_not_sent_to">Δεν στάλθηκε σε %1$s</string>
+    <string name="bot_agents_show_all">Εμφάνιση όλων</string>
+    <string name="bot_agents_started_by">Εκκινήθηκε από %1$s</string>
+    <string name="bot_agents_summary_tag">Σύνοψη</string>
+    <string name="bot_agents_title">Πράκτορες</string>
+    <string name="bot_agents_to_unknown">Δεν υπάρχει τέτοιος πράκτορας: %1$s</string>
+    <string name="bot_agents_too_long">Πολύ μεγάλο για αποστολή</string>
+    <string name="bot_agents_unverified">Μη επαληθευμένο</string>
+    <string name="bot_agents_you">Εσείς</string>
     <string name="bot_run_agents_active">Ενεργοί πράκτορες: %1$d</string>
     <string name="bot_run_agents_waiting">Ενεργοί πράκτορες: %1$d. Ένας σας περιμένει.</string>
     <string name="bot_run_answer_failed">Η απάντησή σας δεν καταχωρίστηκε</string>
@@ -2359,6 +2392,22 @@
     <plurals name="apps_included_count">
         <item quantity="one">%1$d συμπεριλαμβανόμενη εφαρμογή</item>
         <item quantity="other">%1$d συμπεριλαμβανόμενες εφαρμογές</item>
+    </plurals>
+    <plurals name="bot_agent_run_entries">
+        <item quantity="one">%1$d βήμα</item>
+        <item quantity="other">%1$d βήματα</item>
+    </plurals>
+    <plurals name="bot_agent_thread_messages">
+        <item quantity="one">%1$d μήνυμα</item>
+        <item quantity="other">%1$d μηνύματα</item>
+    </plurals>
+    <plurals name="bot_agents_active">
+        <item quantity="one">%1$d ενεργός</item>
+        <item quantity="other">%1$d ενεργοί</item>
+    </plurals>
+    <plurals name="bot_agents_more_replies">
+        <item quantity="one">+%1$d ακόμη απάντηση</item>
+        <item quantity="other">+%1$d ακόμη απαντήσεις</item>
     </plurals>
     <plurals name="bot_work_added">
         <item quantity="one">%1$d προστέθηκε</item>

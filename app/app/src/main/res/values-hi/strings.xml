@@ -216,10 +216,22 @@
     <string name="blocked_locations_load_failed">आपकी ब्लॉक की गई लोकेशन लोड नहीं हो सकीं। दोबारा कोशिश करने के लिए नीचे खींचें।</string>
     <string name="blocks">ब्लॉक</string>
     <string name="bonus_referral_code_label">बोनस रेफ़रल कोड</string>
+    <string name="bot_agent_addresses">पते</string>
+    <string name="bot_agent_gone">यह एजेंट अब उपलब्ध नहीं है</string>
     <string name="bot_agent_harness">रनटाइम परिवेश</string>
     <string name="bot_agent_host">होस्ट</string>
+    <string name="bot_agent_message">%1$s को संदेश भेजें</string>
     <string name="bot_agent_model">मॉडल</string>
+    <string name="bot_agent_no_runs">अभी कोई रन नहीं</string>
     <string name="bot_agent_no_summaries">कोई सारांश उपलब्ध नहीं है</string>
+    <string name="bot_agent_no_threads">अभी कोई बातचीत नहीं</string>
+    <string name="bot_agent_program">प्रोग्राम</string>
+    <string name="bot_agent_retired">रिटायर्ड</string>
+    <string name="bot_agent_run_open">जारी है</string>
+    <string name="bot_agent_runs_on">यहाँ चलता है</string>
+    <string name="bot_agent_started_at">%1$s शुरू हुआ</string>
+    <string name="bot_agent_started_by_at">%1$s ने %2$s शुरू किया</string>
+    <string name="bot_agent_started_by_you_at">आपने %1$s शुरू किया</string>
     <string name="bot_agent_status">स्थिति</string>
     <string name="bot_agent_status_blocked">आगे बढ़ना संभव नहीं</string>
     <string name="bot_agent_status_idle">निष्क्रिय</string>
@@ -230,6 +242,27 @@
     <string name="bot_agent_summary">सबसे नया सारांश</string>
     <string name="bot_agent_summary_withheld">सारांश छिपाया गया है</string>
     <string name="bot_agent_task">कार्य</string>
+    <string name="bot_agent_thread">बातचीत</string>
+    <string name="bot_agent_threads">बातचीत</string>
+    <string name="bot_agents_all_agents">सभी एजेंट</string>
+    <string name="bot_agents_closed">बंद</string>
+    <string name="bot_agents_compose_hint">सभी एजेंटों को संदेश भेजें, या @ से किसी एक का ज़िक्र करें</string>
+    <string name="bot_agents_feed_empty">आपके एजेंटों से अभी तक कुछ नहीं</string>
+    <string name="bot_agents_goes_to">प्रति: %1$s</string>
+    <string name="bot_agents_live_unavailable">लाइव अपडेट रुक गए</string>
+    <string name="bot_agents_message_withheld">रोका गया: भेजने वाला सत्यापित नहीं है</string>
+    <string name="bot_agents_needs_approval">आपकी मंज़ूरी चाहिए</string>
+    <string name="bot_agents_none_active">कोई एजेंट सक्रिय नहीं है</string>
+    <string name="bot_agents_not_sent">आपका संदेश नहीं भेजा गया</string>
+    <string name="bot_agents_not_sent_to">%1$s को नहीं भेजा गया</string>
+    <string name="bot_agents_show_all">सभी दिखाएँ</string>
+    <string name="bot_agents_started_by">%1$s ने शुरू किया</string>
+    <string name="bot_agents_summary_tag">सारांश</string>
+    <string name="bot_agents_title">एजेंट</string>
+    <string name="bot_agents_to_unknown">ऐसा कोई एजेंट नहीं: %1$s</string>
+    <string name="bot_agents_too_long">भेजने के लिए बहुत लंबा है</string>
+    <string name="bot_agents_unverified">असत्यापित</string>
+    <string name="bot_agents_you">आप</string>
     <string name="bot_run_agents_active">सक्रिय एजेंट: %1$d</string>
     <string name="bot_run_agents_waiting">सक्रिय एजेंट: %1$d. एक आपका इंतज़ार कर रहा है।</string>
     <string name="bot_run_answer_failed">आपका जवाब दर्ज नहीं हुआ</string>
@@ -2359,6 +2392,22 @@
     <plurals name="apps_included_count">
         <item quantity="one">%1$d ऐप शामिल</item>
         <item quantity="other">%1$d ऐप्स शामिल</item>
+    </plurals>
+    <plurals name="bot_agent_run_entries">
+        <item quantity="one">%1$d चरण</item>
+        <item quantity="other">%1$d चरण</item>
+    </plurals>
+    <plurals name="bot_agent_thread_messages">
+        <item quantity="one">%1$d संदेश</item>
+        <item quantity="other">%1$d संदेश</item>
+    </plurals>
+    <plurals name="bot_agents_active">
+        <item quantity="one">%1$d सक्रिय</item>
+        <item quantity="other">%1$d सक्रिय</item>
+    </plurals>
+    <plurals name="bot_agents_more_replies">
+        <item quantity="one">+%1$d और जवाब</item>
+        <item quantity="other">+%1$d और जवाब</item>
     </plurals>
     <plurals name="bot_work_added">
         <item quantity="one">%1$d जोड़ा गया</item>

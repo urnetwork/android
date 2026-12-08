@@ -216,10 +216,22 @@
     <string name="blocked_locations_load_failed">مکان‌های مسدودشدهٔ شما بارگیری نشد. برای تلاش دوباره، صفحه را به پایین بکشید.</string>
     <string name="blocks">بلوک‌ها</string>
     <string name="bonus_referral_code_label">کد دعوت پاداش</string>
+    <string name="bot_agent_addresses">نشانی‌ها</string>
+    <string name="bot_agent_gone">این عامل دیگر در دسترس نیست</string>
     <string name="bot_agent_harness">محیط اجرا</string>
     <string name="bot_agent_host">میزبان</string>
+    <string name="bot_agent_message">پیام به %1$s</string>
     <string name="bot_agent_model">مدل</string>
+    <string name="bot_agent_no_runs">هنوز اجرایی نیست</string>
     <string name="bot_agent_no_summaries">هیچ خلاصه‌ای در دسترس نیست</string>
+    <string name="bot_agent_no_threads">هنوز گفتگویی نیست</string>
+    <string name="bot_agent_program">برنامه</string>
+    <string name="bot_agent_retired">بازنشسته</string>
+    <string name="bot_agent_run_open">در حال اجرا</string>
+    <string name="bot_agent_runs_on">اجرا روی</string>
+    <string name="bot_agent_started_at">شروع: %1$s</string>
+    <string name="bot_agent_started_by_at">%1$s شروعش کرد، %2$s</string>
+    <string name="bot_agent_started_by_you_at">شما شروعش کردید، %1$s</string>
     <string name="bot_agent_status">وضعیت</string>
     <string name="bot_agent_status_blocked">امکان ادامه ندارد</string>
     <string name="bot_agent_status_idle">بی‌کار</string>
@@ -230,6 +242,27 @@
     <string name="bot_agent_summary">آخرین خلاصه</string>
     <string name="bot_agent_summary_withheld">خلاصه پنهان شده است</string>
     <string name="bot_agent_task">وظیفه</string>
+    <string name="bot_agent_thread">گفتگو</string>
+    <string name="bot_agent_threads">گفتگوها</string>
+    <string name="bot_agents_all_agents">همه عامل‌ها</string>
+    <string name="bot_agents_closed">بسته</string>
+    <string name="bot_agents_compose_hint">به همه عامل‌ها پیام دهید، یا با @ یکی را نام ببرید</string>
+    <string name="bot_agents_feed_empty">هنوز چیزی از عامل‌های شما نیامده</string>
+    <string name="bot_agents_goes_to">به: %1$s</string>
+    <string name="bot_agents_live_unavailable">به‌روزرسانی زنده متوقف شد</string>
+    <string name="bot_agents_message_withheld">نگه داشته شد: فرستنده تأیید نشده است</string>
+    <string name="bot_agents_needs_approval">به تأیید شما نیاز دارد</string>
+    <string name="bot_agents_none_active">هیچ عاملی فعال نیست</string>
+    <string name="bot_agents_not_sent">پیام شما ارسال نشد</string>
+    <string name="bot_agents_not_sent_to">به %1$s ارسال نشد</string>
+    <string name="bot_agents_show_all">نمایش همه</string>
+    <string name="bot_agents_started_by">آغازشده توسط %1$s</string>
+    <string name="bot_agents_summary_tag">خلاصه</string>
+    <string name="bot_agents_title">عامل‌ها</string>
+    <string name="bot_agents_to_unknown">چنین عاملی وجود ندارد: %1$s</string>
+    <string name="bot_agents_too_long">برای ارسال بیش از حد طولانی است</string>
+    <string name="bot_agents_unverified">تأییدنشده</string>
+    <string name="bot_agents_you">شما</string>
     <string name="bot_run_agents_active">عامل‌های فعال: %1$d</string>
     <string name="bot_run_agents_waiting">عامل‌های فعال: %1$d. یکی منتظر شماست.</string>
     <string name="bot_run_answer_failed">پاسخ شما ثبت نشد</string>
@@ -2359,6 +2392,22 @@
     <plurals name="apps_included_count">
         <item quantity="one">%1$d برنامهٔ شامل‌شده</item>
         <item quantity="other">%1$d برنامهٔ شامل‌شده</item>
+    </plurals>
+    <plurals name="bot_agent_run_entries">
+        <item quantity="one">%1$d گام</item>
+        <item quantity="other">%1$d گام</item>
+    </plurals>
+    <plurals name="bot_agent_thread_messages">
+        <item quantity="one">%1$d پیام</item>
+        <item quantity="other">%1$d پیام</item>
+    </plurals>
+    <plurals name="bot_agents_active">
+        <item quantity="one">%1$d فعال</item>
+        <item quantity="other">%1$d فعال</item>
+    </plurals>
+    <plurals name="bot_agents_more_replies">
+        <item quantity="one">+%1$d پاسخ دیگر</item>
+        <item quantity="other">+%1$d پاسخ دیگر</item>
     </plurals>
     <plurals name="bot_work_added">
         <item quantity="one">%1$d اضافه شد</item>

@@ -216,10 +216,22 @@
     <string name="blocked_locations_load_failed">ブロックした場所を読み込めませんでした。下に引っ張ってもう一度お試しください。</string>
     <string name="blocks">ブロック</string>
     <string name="bonus_referral_code_label">ボーナス紹介コード</string>
+    <string name="bot_agent_addresses">アドレス</string>
+    <string name="bot_agent_gone">このエージェントは利用できなくなりました</string>
     <string name="bot_agent_harness">実行環境</string>
     <string name="bot_agent_host">ホスト</string>
+    <string name="bot_agent_message">%1$s にメッセージ</string>
     <string name="bot_agent_model">モデル</string>
+    <string name="bot_agent_no_runs">実行はまだありません</string>
     <string name="bot_agent_no_summaries">利用できる要約はありません</string>
+    <string name="bot_agent_no_threads">スレッドはまだありません</string>
+    <string name="bot_agent_program">プログラム</string>
+    <string name="bot_agent_retired">引退済み</string>
+    <string name="bot_agent_run_open">実行中</string>
+    <string name="bot_agent_runs_on">実行先</string>
+    <string name="bot_agent_started_at">%1$sに開始</string>
+    <string name="bot_agent_started_by_at">%2$sに %1$s が開始</string>
+    <string name="bot_agent_started_by_you_at">%1$sにあなたが開始</string>
     <string name="bot_agent_status">状態</string>
     <string name="bot_agent_status_blocked">作業続行不可</string>
     <string name="bot_agent_status_idle">アイドル状態</string>
@@ -230,6 +242,27 @@
     <string name="bot_agent_summary">最新の要約</string>
     <string name="bot_agent_summary_withheld">要約は非表示です</string>
     <string name="bot_agent_task">タスク</string>
+    <string name="bot_agent_thread">スレッド</string>
+    <string name="bot_agent_threads">スレッド</string>
+    <string name="bot_agents_all_agents">すべてのエージェント</string>
+    <string name="bot_agents_closed">終了</string>
+    <string name="bot_agents_compose_hint">全エージェントにメッセージ、または @ で指名</string>
+    <string name="bot_agents_feed_empty">エージェントからの更新はまだありません</string>
+    <string name="bot_agents_goes_to">宛先: %1$s</string>
+    <string name="bot_agents_live_unavailable">ライブ更新が停止しました</string>
+    <string name="bot_agents_message_withheld">非表示: 送信者が確認されていません</string>
+    <string name="bot_agents_needs_approval">承認が必要です</string>
+    <string name="bot_agents_none_active">稼働中のエージェントはありません</string>
+    <string name="bot_agents_not_sent">メッセージは送信されませんでした</string>
+    <string name="bot_agents_not_sent_to">%1$s には送信されませんでした</string>
+    <string name="bot_agents_show_all">すべて表示</string>
+    <string name="bot_agents_started_by">%1$s が開始</string>
+    <string name="bot_agents_summary_tag">要約</string>
+    <string name="bot_agents_title">エージェント</string>
+    <string name="bot_agents_to_unknown">該当するエージェントがありません: %1$s</string>
+    <string name="bot_agents_too_long">長すぎて送信できません</string>
+    <string name="bot_agents_unverified">未確認</string>
+    <string name="bot_agents_you">あなた</string>
     <string name="bot_run_agents_active">稼働中のエージェント: %1$d</string>
     <string name="bot_run_agents_waiting">稼働中のエージェント: %1$d。1 つがあなたを待っています。</string>
     <string name="bot_run_answer_failed">回答は反映されませんでした</string>
@@ -2357,6 +2390,18 @@
     </plurals>
     <plurals name="apps_included_count">
         <item quantity="other">%1$d個のアプリを含める</item>
+    </plurals>
+    <plurals name="bot_agent_run_entries">
+        <item quantity="other">%1$d ステップ</item>
+    </plurals>
+    <plurals name="bot_agent_thread_messages">
+        <item quantity="other">%1$d 件のメッセージ</item>
+    </plurals>
+    <plurals name="bot_agents_active">
+        <item quantity="other">稼働中: %1$d</item>
+    </plurals>
+    <plurals name="bot_agents_more_replies">
+        <item quantity="other">+%1$d 件の返信</item>
     </plurals>
     <plurals name="bot_work_added">
         <item quantity="other">%1$d 件追加</item>

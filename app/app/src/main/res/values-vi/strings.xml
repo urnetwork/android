@@ -216,10 +216,22 @@
     <string name="blocked_locations_load_failed">Không thể tải các vị trí bạn đã chặn. Kéo xuống để thử lại.</string>
     <string name="blocks">Khối</string>
     <string name="bonus_referral_code_label">Mã giới thiệu thưởng</string>
+    <string name="bot_agent_addresses">Địa chỉ</string>
+    <string name="bot_agent_gone">Tác tử này không còn khả dụng</string>
     <string name="bot_agent_harness">Môi trường thực thi</string>
     <string name="bot_agent_host">Máy chủ</string>
+    <string name="bot_agent_message">Nhắn cho %1$s</string>
     <string name="bot_agent_model">Mô hình</string>
+    <string name="bot_agent_no_runs">Chưa có lần chạy nào</string>
     <string name="bot_agent_no_summaries">Không có bản tóm tắt nào</string>
+    <string name="bot_agent_no_threads">Chưa có cuộc trò chuyện nào</string>
+    <string name="bot_agent_program">Chương trình</string>
+    <string name="bot_agent_retired">Đã ngừng hoạt động</string>
+    <string name="bot_agent_run_open">Đang chạy</string>
+    <string name="bot_agent_runs_on">Chạy trên</string>
+    <string name="bot_agent_started_at">Bắt đầu %1$s</string>
+    <string name="bot_agent_started_by_at">%1$s đã bắt đầu %2$s</string>
+    <string name="bot_agent_started_by_you_at">Bạn đã bắt đầu %1$s</string>
     <string name="bot_agent_status">Trạng thái</string>
     <string name="bot_agent_status_blocked">Không thể tiếp tục</string>
     <string name="bot_agent_status_idle">Nhàn rỗi</string>
@@ -230,6 +242,27 @@
     <string name="bot_agent_summary">Bản tóm tắt mới nhất</string>
     <string name="bot_agent_summary_withheld">Bản tóm tắt bị ẩn</string>
     <string name="bot_agent_task">Tác vụ</string>
+    <string name="bot_agent_thread">Cuộc trò chuyện</string>
+    <string name="bot_agent_threads">Cuộc trò chuyện</string>
+    <string name="bot_agents_all_agents">Tất cả tác tử</string>
+    <string name="bot_agents_closed">Đã đóng</string>
+    <string name="bot_agents_compose_hint">Nhắn cho tất cả tác tử, hoặc @ để nhắc một tác tử</string>
+    <string name="bot_agents_feed_empty">Chưa có gì từ các tác tử của bạn</string>
+    <string name="bot_agents_goes_to">Gửi tới: %1$s</string>
+    <string name="bot_agents_live_unavailable">Cập nhật trực tiếp đã dừng</string>
+    <string name="bot_agents_message_withheld">Đã ẩn: người gửi chưa được xác minh</string>
+    <string name="bot_agents_needs_approval">Cần bạn phê duyệt</string>
+    <string name="bot_agents_none_active">Không có tác tử nào đang hoạt động</string>
+    <string name="bot_agents_not_sent">Tin nhắn của bạn chưa được gửi</string>
+    <string name="bot_agents_not_sent_to">Chưa gửi tới %1$s</string>
+    <string name="bot_agents_show_all">Hiện tất cả</string>
+    <string name="bot_agents_started_by">Được khởi chạy bởi %1$s</string>
+    <string name="bot_agents_summary_tag">Tóm tắt</string>
+    <string name="bot_agents_title">Tác tử</string>
+    <string name="bot_agents_to_unknown">Không có tác tử này: %1$s</string>
+    <string name="bot_agents_too_long">Quá dài để gửi</string>
+    <string name="bot_agents_unverified">Chưa xác minh</string>
+    <string name="bot_agents_you">Bạn</string>
     <string name="bot_run_agents_active">Tác tử đang hoạt động: %1$d</string>
     <string name="bot_run_agents_waiting">Tác tử đang hoạt động: %1$d. Một tác tử đang chờ bạn.</string>
     <string name="bot_run_answer_failed">Câu trả lời của bạn chưa được ghi nhận</string>
@@ -2357,6 +2390,18 @@
     </plurals>
     <plurals name="apps_included_count">
         <item quantity="other">%1$d ứng dụng được bao gồm</item>
+    </plurals>
+    <plurals name="bot_agent_run_entries">
+        <item quantity="other">%1$d bước</item>
+    </plurals>
+    <plurals name="bot_agent_thread_messages">
+        <item quantity="other">%1$d tin nhắn</item>
+    </plurals>
+    <plurals name="bot_agents_active">
+        <item quantity="other">%1$d đang hoạt động</item>
+    </plurals>
+    <plurals name="bot_agents_more_replies">
+        <item quantity="other">+%1$d phản hồi khác</item>
     </plurals>
     <plurals name="bot_work_added">
         <item quantity="other">đã thêm %1$d</item>

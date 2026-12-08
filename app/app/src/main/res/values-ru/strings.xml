@@ -216,10 +216,22 @@
     <string name="blocked_locations_load_failed">Не удалось загрузить заблокированные локации. Потяните вниз, чтобы попробовать ещё раз.</string>
     <string name="blocks">Блоки</string>
     <string name="bonus_referral_code_label">Бонусный реферальный код</string>
+    <string name="bot_agent_addresses">Адреса</string>
+    <string name="bot_agent_gone">Этот агент больше недоступен</string>
     <string name="bot_agent_harness">Среда выполнения</string>
     <string name="bot_agent_host">Хост</string>
+    <string name="bot_agent_message">Написать %1$s</string>
     <string name="bot_agent_model">Модель</string>
+    <string name="bot_agent_no_runs">Запусков пока нет</string>
     <string name="bot_agent_no_summaries">Нет доступных сводок</string>
+    <string name="bot_agent_no_threads">Переписок пока нет</string>
+    <string name="bot_agent_program">Программа</string>
+    <string name="bot_agent_retired">Выведен из работы</string>
+    <string name="bot_agent_run_open">Выполняется</string>
+    <string name="bot_agent_runs_on">Работает на</string>
+    <string name="bot_agent_started_at">Запущен %1$s</string>
+    <string name="bot_agent_started_by_at">Запустил %1$s %2$s</string>
+    <string name="bot_agent_started_by_you_at">Запущен вами %1$s</string>
     <string name="bot_agent_status">Состояние</string>
     <string name="bot_agent_status_blocked">Не может продолжить</string>
     <string name="bot_agent_status_idle">Бездействует</string>
@@ -230,6 +242,27 @@
     <string name="bot_agent_summary">Последняя сводка</string>
     <string name="bot_agent_summary_withheld">Сводка скрыта</string>
     <string name="bot_agent_task">Задача</string>
+    <string name="bot_agent_thread">Переписка</string>
+    <string name="bot_agent_threads">Переписки</string>
+    <string name="bot_agents_all_agents">Все агенты</string>
+    <string name="bot_agents_closed">Закрыта</string>
+    <string name="bot_agents_compose_hint">Напишите всем агентам или упомяните одного через @</string>
+    <string name="bot_agents_feed_empty">От ваших агентов пока ничего</string>
+    <string name="bot_agents_goes_to">Кому: %1$s</string>
+    <string name="bot_agents_live_unavailable">Обновления в реальном времени остановились</string>
+    <string name="bot_agents_message_withheld">Скрыто: отправитель не подтверждён</string>
+    <string name="bot_agents_needs_approval">Нужно ваше одобрение</string>
+    <string name="bot_agents_none_active">Нет активных агентов</string>
+    <string name="bot_agents_not_sent">Ваше сообщение не отправлено</string>
+    <string name="bot_agents_not_sent_to">Не отправлено: %1$s</string>
+    <string name="bot_agents_show_all">Показать всех</string>
+    <string name="bot_agents_started_by">Запустил %1$s</string>
+    <string name="bot_agents_summary_tag">Сводка</string>
+    <string name="bot_agents_title">Агенты</string>
+    <string name="bot_agents_to_unknown">Нет такого агента: %1$s</string>
+    <string name="bot_agents_too_long">Слишком длинное для отправки</string>
+    <string name="bot_agents_unverified">Не подтверждено</string>
+    <string name="bot_agents_you">Вы</string>
     <string name="bot_run_agents_active">Активные агенты: %1$d</string>
     <string name="bot_run_agents_waiting">Активные агенты: %1$d. Один ждёт вас.</string>
     <string name="bot_run_answer_failed">Ваш ответ не принят</string>
@@ -2363,6 +2396,30 @@
         <item quantity="few">%1$d приложения включены</item>
         <item quantity="many">%1$d приложений включено</item>
         <item quantity="other">Включено приложений: %1$d</item>
+    </plurals>
+    <plurals name="bot_agent_run_entries">
+        <item quantity="one">%1$d шаг</item>
+        <item quantity="few">%1$d шага</item>
+        <item quantity="many">%1$d шагов</item>
+        <item quantity="other">%1$d шага</item>
+    </plurals>
+    <plurals name="bot_agent_thread_messages">
+        <item quantity="one">%1$d сообщение</item>
+        <item quantity="few">%1$d сообщения</item>
+        <item quantity="many">%1$d сообщений</item>
+        <item quantity="other">%1$d сообщения</item>
+    </plurals>
+    <plurals name="bot_agents_active">
+        <item quantity="one">%1$d активный</item>
+        <item quantity="few">%1$d активных</item>
+        <item quantity="many">%1$d активных</item>
+        <item quantity="other">%1$d активного</item>
+    </plurals>
+    <plurals name="bot_agents_more_replies">
+        <item quantity="one">+%1$d ответ</item>
+        <item quantity="few">+%1$d ответа</item>
+        <item quantity="many">+%1$d ответов</item>
+        <item quantity="other">+%1$d ответа</item>
     </plurals>
     <plurals name="bot_work_added">
         <item quantity="one">добавлено: %1$d</item>

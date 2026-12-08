@@ -216,10 +216,22 @@
     <string name="blocked_locations_load_failed">Je geblokkeerde locaties konden niet worden geladen. Trek omlaag om het opnieuw te proberen.</string>
     <string name="blocks">Blokken</string>
     <string name="bonus_referral_code_label">Bonus-verwijzingscode</string>
+    <string name="bot_agent_addresses">Adressen</string>
+    <string name="bot_agent_gone">Deze agent is niet meer beschikbaar</string>
     <string name="bot_agent_harness">Uitvoeringsomgeving</string>
     <string name="bot_agent_host">Host</string>
+    <string name="bot_agent_message">Bericht aan %1$s</string>
     <string name="bot_agent_model">Model</string>
+    <string name="bot_agent_no_runs">Nog geen uitvoeringen</string>
     <string name="bot_agent_no_summaries">Geen samenvattingen beschikbaar</string>
+    <string name="bot_agent_no_threads">Nog geen gesprekken</string>
+    <string name="bot_agent_program">Programma</string>
+    <string name="bot_agent_retired">Buiten dienst</string>
+    <string name="bot_agent_run_open">Bezig</string>
+    <string name="bot_agent_runs_on">Draait op</string>
+    <string name="bot_agent_started_at">Gestart %1$s</string>
+    <string name="bot_agent_started_by_at">Door %1$s gestart %2$s</string>
+    <string name="bot_agent_started_by_you_at">Door jou gestart %1$s</string>
     <string name="bot_agent_status">Status</string>
     <string name="bot_agent_status_blocked">Geblokkeerd</string>
     <string name="bot_agent_status_idle">Inactief</string>
@@ -230,6 +242,27 @@
     <string name="bot_agent_summary">Nieuwste samenvatting</string>
     <string name="bot_agent_summary_withheld">Samenvatting verborgen</string>
     <string name="bot_agent_task">Taak</string>
+    <string name="bot_agent_thread">Gesprek</string>
+    <string name="bot_agent_threads">Gesprekken</string>
+    <string name="bot_agents_all_agents">Alle agents</string>
+    <string name="bot_agents_closed">Gesloten</string>
+    <string name="bot_agents_compose_hint">Stuur alle agents een bericht, of noem er één met @</string>
+    <string name="bot_agents_feed_empty">Nog niets van je agents</string>
+    <string name="bot_agents_goes_to">Aan: %1$s</string>
+    <string name="bot_agents_live_unavailable">Live-updates gestopt</string>
+    <string name="bot_agents_message_withheld">Achtergehouden: afzender niet geverifieerd</string>
+    <string name="bot_agents_needs_approval">Wacht op je goedkeuring</string>
+    <string name="bot_agents_none_active">Geen actieve agents</string>
+    <string name="bot_agents_not_sent">Je bericht is niet verzonden</string>
+    <string name="bot_agents_not_sent_to">Niet verzonden naar %1$s</string>
+    <string name="bot_agents_show_all">Alles tonen</string>
+    <string name="bot_agents_started_by">Gestart door %1$s</string>
+    <string name="bot_agents_summary_tag">Samenvatting</string>
+    <string name="bot_agents_title">Agents</string>
+    <string name="bot_agents_to_unknown">Onbekende agent: %1$s</string>
+    <string name="bot_agents_too_long">Te lang om te verzenden</string>
+    <string name="bot_agents_unverified">Niet geverifieerd</string>
+    <string name="bot_agents_you">Jij</string>
     <string name="bot_run_agents_active">Actieve agents: %1$d</string>
     <string name="bot_run_agents_waiting">Actieve agents: %1$d. Eén wacht op jou.</string>
     <string name="bot_run_answer_failed">Je antwoord is niet verwerkt</string>
@@ -2359,6 +2392,22 @@
     <plurals name="apps_included_count">
         <item quantity="one">%1$d app inbegrepen</item>
         <item quantity="other">%1$d apps inbegrepen</item>
+    </plurals>
+    <plurals name="bot_agent_run_entries">
+        <item quantity="one">%1$d stap</item>
+        <item quantity="other">%1$d stappen</item>
+    </plurals>
+    <plurals name="bot_agent_thread_messages">
+        <item quantity="one">%1$d bericht</item>
+        <item quantity="other">%1$d berichten</item>
+    </plurals>
+    <plurals name="bot_agents_active">
+        <item quantity="one">%1$d actief</item>
+        <item quantity="other">%1$d actief</item>
+    </plurals>
+    <plurals name="bot_agents_more_replies">
+        <item quantity="one">+%1$d extra antwoord</item>
+        <item quantity="other">+%1$d extra antwoorden</item>
     </plurals>
     <plurals name="bot_work_added">
         <item quantity="one">%1$d toegevoegd</item>

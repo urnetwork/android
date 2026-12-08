@@ -216,10 +216,22 @@
     <string name="blocked_locations_load_failed">Imeshindwa kupakia maeneo uliyozuia. Vuta chini ili ujaribu tena.</string>
     <string name="blocks">Vitalu</string>
     <string name="bonus_referral_code_label">Nambari ya rufaa ya ziada</string>
+    <string name="bot_agent_addresses">Anwani</string>
+    <string name="bot_agent_gone">Wakala huyu hapatikani tena</string>
     <string name="bot_agent_harness">Mazingira ya utekelezaji</string>
     <string name="bot_agent_host">Mwenyeji</string>
+    <string name="bot_agent_message">Mtumie %1$s ujumbe</string>
     <string name="bot_agent_model">Muundo</string>
+    <string name="bot_agent_no_runs">Bado hakuna mizunguko ya utekelezaji</string>
     <string name="bot_agent_no_summaries">Hakuna mihtasari inayopatikana</string>
+    <string name="bot_agent_no_threads">Bado hakuna mazungumzo</string>
+    <string name="bot_agent_program">Programu</string>
+    <string name="bot_agent_retired">Amestaafu</string>
+    <string name="bot_agent_run_open">Inaendelea</string>
+    <string name="bot_agent_runs_on">Inaendeshwa kwenye</string>
+    <string name="bot_agent_started_at">Alianza %1$s</string>
+    <string name="bot_agent_started_by_at">Alianzishwa na %1$s %2$s</string>
+    <string name="bot_agent_started_by_you_at">Ulimwanzisha %1$s</string>
     <string name="bot_agent_status">Hali</string>
     <string name="bot_agent_status_blocked">Hawezi kuendelea</string>
     <string name="bot_agent_status_idle">Hana kazi inayoendelea</string>
@@ -230,6 +242,27 @@
     <string name="bot_agent_summary">Muhtasari wa hivi karibuni</string>
     <string name="bot_agent_summary_withheld">Muhtasari umefichwa</string>
     <string name="bot_agent_task">Jukumu</string>
+    <string name="bot_agent_thread">Mazungumzo</string>
+    <string name="bot_agent_threads">Mazungumzo</string>
+    <string name="bot_agents_all_agents">Mawakala wote</string>
+    <string name="bot_agents_closed">Imefungwa</string>
+    <string name="bot_agents_compose_hint">Tuma ujumbe kwa mawakala wote, au mtaje mmoja kwa @</string>
+    <string name="bot_agents_feed_empty">Bado hakuna kitu kutoka kwa mawakala wako</string>
+    <string name="bot_agents_goes_to">Kwa: %1$s</string>
+    <string name="bot_agents_live_unavailable">Masasisho ya moja kwa moja yamesimama</string>
+    <string name="bot_agents_message_withheld">Imezuiliwa: mtumaji hajathibitishwa</string>
+    <string name="bot_agents_needs_approval">Inahitaji idhini yako</string>
+    <string name="bot_agents_none_active">Hakuna mawakala walio hai</string>
+    <string name="bot_agents_not_sent">Ujumbe wako haukutumwa</string>
+    <string name="bot_agents_not_sent_to">Haukutumwa kwa %1$s</string>
+    <string name="bot_agents_show_all">Onyesha wote</string>
+    <string name="bot_agents_started_by">Alianzishwa na %1$s</string>
+    <string name="bot_agents_summary_tag">Muhtasari</string>
+    <string name="bot_agents_title">Mawakala</string>
+    <string name="bot_agents_to_unknown">Hakuna wakala huyo: %1$s</string>
+    <string name="bot_agents_too_long">Ni ndefu mno kutumwa</string>
+    <string name="bot_agents_unverified">Haijathibitishwa</string>
+    <string name="bot_agents_you">Wewe</string>
     <string name="bot_run_agents_active">Mawakala walio hai: %1$d</string>
     <string name="bot_run_agents_waiting">Mawakala walio hai: %1$d. Mmoja anakusubiri.</string>
     <string name="bot_run_answer_failed">Jibu lako halikupokelewa</string>
@@ -2359,6 +2392,22 @@
     <plurals name="apps_included_count">
         <item quantity="one">%1$d programu imejumuishwa</item>
         <item quantity="other">%1$d programu zimejumuishwa</item>
+    </plurals>
+    <plurals name="bot_agent_run_entries">
+        <item quantity="one">hatua %1$d</item>
+        <item quantity="other">hatua %1$d</item>
+    </plurals>
+    <plurals name="bot_agent_thread_messages">
+        <item quantity="one">ujumbe %1$d</item>
+        <item quantity="other">jumbe %1$d</item>
+    </plurals>
+    <plurals name="bot_agents_active">
+        <item quantity="one">%1$d aliye hai</item>
+        <item quantity="other">%1$d walio hai</item>
+    </plurals>
+    <plurals name="bot_agents_more_replies">
+        <item quantity="one">+jibu %1$d zaidi</item>
+        <item quantity="other">+majibu %1$d zaidi</item>
     </plurals>
     <plurals name="bot_work_added">
         <item quantity="one">%1$d imeongezwa</item>

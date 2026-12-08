@@ -216,10 +216,22 @@
     <string name="blocked_locations_load_failed">โหลดตำแหน่งที่คุณบล็อกไม่ได้ ดึงลงเพื่อลองอีกครั้ง</string>
     <string name="blocks">บล็อก</string>
     <string name="bonus_referral_code_label">รหัสแนะนำโบนัส</string>
+    <string name="bot_agent_addresses">ที่อยู่</string>
+    <string name="bot_agent_gone">เอเจนต์นี้ไม่พร้อมใช้งานแล้ว</string>
     <string name="bot_agent_harness">สภาพแวดล้อมการทำงาน</string>
     <string name="bot_agent_host">โฮสต์</string>
+    <string name="bot_agent_message">ส่งข้อความถึง %1$s</string>
     <string name="bot_agent_model">โมเดล</string>
+    <string name="bot_agent_no_runs">ยังไม่มีการรัน</string>
     <string name="bot_agent_no_summaries">ไม่มีสรุปที่พร้อมใช้งาน</string>
+    <string name="bot_agent_no_threads">ยังไม่มีบทสนทนา</string>
+    <string name="bot_agent_program">โปรแกรม</string>
+    <string name="bot_agent_retired">ปลดระวางแล้ว</string>
+    <string name="bot_agent_run_open">กำลังดำเนินการ</string>
+    <string name="bot_agent_runs_on">ทำงานบน</string>
+    <string name="bot_agent_started_at">เริ่ม %1$s</string>
+    <string name="bot_agent_started_by_at">%1$s เริ่ม %2$s</string>
+    <string name="bot_agent_started_by_you_at">คุณเริ่ม %1$s</string>
     <string name="bot_agent_status">สถานะ</string>
     <string name="bot_agent_status_blocked">ดำเนินการต่อไม่ได้</string>
     <string name="bot_agent_status_idle">ว่าง</string>
@@ -230,6 +242,27 @@
     <string name="bot_agent_summary">สรุปล่าสุด</string>
     <string name="bot_agent_summary_withheld">สรุปถูกซ่อนไว้</string>
     <string name="bot_agent_task">งาน</string>
+    <string name="bot_agent_thread">บทสนทนา</string>
+    <string name="bot_agent_threads">บทสนทนา</string>
+    <string name="bot_agents_all_agents">เอเจนต์ทั้งหมด</string>
+    <string name="bot_agents_closed">ปิดแล้ว</string>
+    <string name="bot_agents_compose_hint">ส่งข้อความถึงเอเจนต์ทั้งหมด หรือ @ เพื่อระบุหนึ่งตัว</string>
+    <string name="bot_agents_feed_empty">ยังไม่มีอะไรจากเอเจนต์ของคุณ</string>
+    <string name="bot_agents_goes_to">ถึง: %1$s</string>
+    <string name="bot_agents_live_unavailable">การอัปเดตสดหยุดแล้ว</string>
+    <string name="bot_agents_message_withheld">ซ่อนไว้: ผู้ส่งยังไม่ได้รับการยืนยัน</string>
+    <string name="bot_agents_needs_approval">ต้องได้รับการอนุมัติจากคุณ</string>
+    <string name="bot_agents_none_active">ไม่มีเอเจนต์ที่ทำงานอยู่</string>
+    <string name="bot_agents_not_sent">ไม่ได้ส่งข้อความของคุณ</string>
+    <string name="bot_agents_not_sent_to">ไม่ได้ส่งถึง %1$s</string>
+    <string name="bot_agents_show_all">แสดงทั้งหมด</string>
+    <string name="bot_agents_started_by">เริ่มโดย %1$s</string>
+    <string name="bot_agents_summary_tag">สรุป</string>
+    <string name="bot_agents_title">เอเจนต์</string>
+    <string name="bot_agents_to_unknown">ไม่มีเอเจนต์นี้: %1$s</string>
+    <string name="bot_agents_too_long">ยาวเกินกว่าจะส่งได้</string>
+    <string name="bot_agents_unverified">ยังไม่ได้ยืนยัน</string>
+    <string name="bot_agents_you">คุณ</string>
     <string name="bot_run_agents_active">เอเจนต์ที่ทำงานอยู่: %1$d</string>
     <string name="bot_run_agents_waiting">เอเจนต์ที่ทำงานอยู่: %1$d มีหนึ่งตัวรอคุณอยู่</string>
     <string name="bot_run_answer_failed">ไม่ได้รับคำตอบของคุณ</string>
@@ -2357,6 +2390,18 @@
     </plurals>
     <plurals name="apps_included_count">
         <item quantity="other">รวมไว้ %1$d แอป</item>
+    </plurals>
+    <plurals name="bot_agent_run_entries">
+        <item quantity="other">%1$d ขั้นตอน</item>
+    </plurals>
+    <plurals name="bot_agent_thread_messages">
+        <item quantity="other">%1$d ข้อความ</item>
+    </plurals>
+    <plurals name="bot_agents_active">
+        <item quantity="other">ทำงานอยู่ %1$d</item>
+    </plurals>
+    <plurals name="bot_agents_more_replies">
+        <item quantity="other">+อีก %1$d คำตอบ</item>
     </plurals>
     <plurals name="bot_work_added">
         <item quantity="other">เพิ่ม %1$d</item>
