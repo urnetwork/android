@@ -117,7 +117,7 @@ class SessionsWiringTest {
     @Test
     fun theControllerIsBuiltOnTheApiAndTornDownListenerFirst() {
         val viewModel = source("ui/account/SessionsViewModel.kt")
-        assertTrue(viewModel.contains("SdkSessionsController(device.api, onChange)"))
+        assertTrue(viewModel.contains("SdkSessionsController(device.api, reads, onChange)"))
         assertTrue(viewModel.contains("private val controller = api.openClientSessionViewController()"))
         val close = between(viewModel, "override fun close() {", "}")
         val listener = close.indexOf("listenerSub.close()")
