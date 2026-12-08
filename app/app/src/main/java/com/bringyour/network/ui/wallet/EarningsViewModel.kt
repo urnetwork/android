@@ -110,6 +110,8 @@ sealed class ClaimDialogState {
         val gasKey: SnGasKeyState?,
         val gasTao: Double,
         val totalRao: Long,
+        // the claims still to send, which the top-up asks gas for (ClaimGasRules.topUpTao)
+        val pendingClaimCount: Int,
     ) : ClaimDialogState()
     data class Sending(val progress: List<ClaimProgress>) : ClaimDialogState()
     data class Finished(val progress: List<ClaimProgress>, val confirmedRao: Long) : ClaimDialogState()
@@ -271,6 +273,7 @@ class EarningsViewModel @Inject constructor(
         hasWallet = { _wallet.value != null },
         transferFloorRao = { _claimStatus.value?.takeIf { !it.unavailable }?.transferFloorRao ?: 0 },
         claims = ledgerClaims,
+        claimGas = SdkClaimGasRules,
     )
 
     // the network's payout consent beside the v2 tile, signed through its own wallet sheets
@@ -361,6 +364,9 @@ class EarningsViewModel @Inject constructor(
     fun shortSs58(address: String): String = source.shortSs58(address)
 
     fun explorerTxUrl(txHash: String): String = source.explorerTxUrl(txHash)
+
+    /** what the gas top-up asks for the claims still to send, the sdk's (Sdk.snClaimGasTopUpTao) */
+    fun claimGasTopUpTao(pendingClaimCount: Int): Double = SdkClaimGasRules.topUpTao(pendingClaimCount)
 
     // ---- refresh
 
@@ -897,8 +903,10 @@ class EarningsViewModel @Inject constructor(
         val claimable = _claims.value.filter { it.status == EpochClaimStatus.CLAIMABLE }
         val total = claimable.sumOf { it.amountRao }
         val gasTao = _gasBalance.value?.tao
-        _claimDialog.value = if (claimable.isNotEmpty() && gasTao != null && gasTao < MIN_GAS_TAO) {
-            ClaimDialogState.NeedsGas(_gasKey.value, gasTao, total)
+        // the sdk's rule (owner, 2026-12-08: "Hold only if one claim can't be
+        // paid"): a known balance that pays for no claim; one not read holds nothing
+        _claimDialog.value = if (claimable.isNotEmpty() && SdkClaimGasRules.needsGas(false, gasTao)) {
+            ClaimDialogState.NeedsGas(_gasKey.value, gasTao ?: 0.0, total, claimable.size)
         } else {
             ClaimDialogState.Ready(claimable, total, _gasKey.value, gasTao)
         }
@@ -946,7 +954,7 @@ class EarningsViewModel @Inject constructor(
                 _gasBalance.update { it?.copy(tao = gasTao) ?: SnGasBalanceState("0", gasTao) }
             }
             if (_claimDialog.value is ClaimDialogState.Sending) {
-                _claimDialog.value = ClaimDialogState.NeedsGas(_gasKey.value, gasTao, progress.sumOf { it.amountRao })
+                _claimDialog.value = ClaimDialogState.NeedsGas(_gasKey.value, gasTao, progress.sumOf { it.amountRao }, progress.size)
             }
         } else if (_claimDialog.value is ClaimDialogState.Sending) {
             _claimDialog.value = ClaimDialogState.Finished(
@@ -1149,15 +1157,6 @@ class EarningsViewModel @Inject constructor(
         /** SDK claim failures arrive as "<code>: <reason>"; the sample source sends bare codes. */
         fun claimFailureCode(message: String?): String? =
             message?.substringBefore(':')?.trim()?.lowercase()?.takeIf { it.isNotEmpty() }
-
-        // Below this the claim dialogs, v1 and v2, open on the gas top-up. The SDK signs a claim
-        // with its estimate plus a quarter and at least 2,700,000 gas for v1 (below that the v1
-        // vault defers the payment) or 2,600,000 for v2, and sends it only when the gas key holds
-        // that limit at 1.1 × the gas price, else needs_gas: about 0.0149 TAO at 5 gwei for v1.
-        const val MIN_GAS_TAO = 0.015
-
-        // what the funding hint suggests sending to the mirror address: a claim's gas up to about 6.7 gwei
-        const val SUGGESTED_GAS_TAO = 0.02
     }
 }
 

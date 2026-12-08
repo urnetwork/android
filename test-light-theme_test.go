@@ -1466,8 +1466,8 @@ func TestLightThemeReviewComponents(t *testing.T) {
 	// the word Slow on a slow provider's values line, in the warning color
 	expect("ui/connect/AdvancedSettings.kt",
 		"val slow = stringResource(id = R.string.advanced_speed_slow)",
-		`row.state == ProviderSpeedRowState.DONE && row.slow -> "$latencyText · $speedText · $slow"`,
-		"SpeedLineTone.WARNING -> Amber",
+		`row.slow -> "$latencyText · $speedText · $slow"`,
+		"Sdk.ProviderSpeedToneWarning -> Amber",
 	)
 	// one snack bar: Material's, through URSnackbarHost
 	if _, err := os.Stat(filepath.Join(lightThemeRoot(t), lightThemeSourceRoot, "ui/components/URSnackBar.kt")); err == nil {

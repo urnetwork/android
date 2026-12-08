@@ -729,7 +729,6 @@ fun ConnectScreen(
                                             navController = navController,
                                             fixedIp = connectViewModel.fixedIpSize,
                                             isPro = isPro,
-                                            selectedLocation = connectViewModel.selectedLocation,
                                         )
                                     },
                                 )
@@ -870,6 +869,7 @@ fun ConnectScreen(
         ) {
             val keyboardController = LocalSoftwareKeyboardController.current
             val fetchLocationsState by remember { locationsViewModel.filterLocationsState }.collectAsState()
+            val feedNotice by remember { locationsViewModel.feedNotice }.collectAsState()
             val dialogListState = rememberLocationListState(locationListPosition)
             Column(modifier = Modifier.fillMaxSize()) {
                 Row(
@@ -899,6 +899,7 @@ fun ConnectScreen(
                     setSearchQueryTextFieldValue = locationsViewModel.setSearchQueryTextFieldValue,
                     searchQueryTextFieldValue = locationsViewModel.searchQueryTextFieldValue,
                     fetchLocationsState = fetchLocationsState,
+                    feedNotice = feedNotice,
                     // a pick updates the connect target in place
                     connect = {
                         connectViewModel.connect(it)

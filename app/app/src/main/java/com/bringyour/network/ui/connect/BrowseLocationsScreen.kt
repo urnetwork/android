@@ -42,6 +42,7 @@ fun BrowseLocationsScreen(
     networkPeersViewModel: NetworkPeersViewModel = hiltViewModel(),
 ) {
     val fetchLocationsState by remember { locationsListViewModel.filterLocationsState }.collectAsState()
+    val feedNotice by remember { locationsListViewModel.feedNotice }.collectAsState()
     val displayConnectStatus by connectViewModel.displayConnectStatus.collectAsState()
     val lazyListState = rememberLocationListState(listPosition)
     val keyboardController = LocalSoftwareKeyboardController.current
@@ -85,6 +86,7 @@ fun BrowseLocationsScreen(
                 setSearchQueryTextFieldValue = locationsListViewModel.setSearchQueryTextFieldValue,
                 searchQueryTextFieldValue = locationsListViewModel.searchQueryTextFieldValue,
                 fetchLocationsState = fetchLocationsState,
+                feedNotice = feedNotice,
                 connect = {
                     connectViewModel.connect(it)
 

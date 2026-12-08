@@ -2,7 +2,6 @@ package com.bringyour.network.ui.login
 
 import com.bringyour.network.ui.connection_region.CantReachPrompt
 import com.bringyour.network.ui.components.tabletForm
-import android.util.Patterns
 import android.widget.Toast
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.EnterTransition
@@ -61,6 +60,7 @@ import androidx.navigation.compose.rememberNavController
 import com.bringyour.sdk.AuthVerifyArgs
 import com.bringyour.sdk.AuthVerifySendArgs
 import com.bringyour.sdk.AuthVerifySendError
+import com.bringyour.sdk.Sdk
 import com.bringyour.network.LoginActivity
 import com.bringyour.network.LoginClientCompletion
 import com.bringyour.network.MainApplication
@@ -109,7 +109,7 @@ fun LoginVerify(
     var verifyError by remember { mutableStateOf<String?>(null) }
     var welcomeOverlayVisible by remember { mutableStateOf(false) }
     var isContentVisible by remember { mutableStateOf(true) }
-    val isEmail = Patterns.EMAIL_ADDRESS.matcher(userAuth).matches()
+    val isEmail = Sdk.classifyUserAuth(userAuth).kind == Sdk.UserAuthKindEmail
     val titleSize: TextUnit = dimensionResource(id = R.dimen.login_title_size).value.sp
     val sendNoticeText = when (val notice = sendNotice.at(resendCooldown, nowMillis)) {
         VerifySendNotice.Sent -> null

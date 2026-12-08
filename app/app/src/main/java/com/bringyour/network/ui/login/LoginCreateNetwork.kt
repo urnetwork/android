@@ -2,7 +2,6 @@ package com.bringyour.network.ui.login
 
 import com.bringyour.network.ui.connection_region.CantReachPrompt
 import com.bringyour.network.ui.components.tabletForm
-import android.util.Patterns
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.EnterTransition
 import androidx.compose.animation.fadeOut
@@ -57,6 +56,7 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.navigation.NavController
 import androidx.navigation.compose.rememberNavController
 import com.bringyour.sdk.NetworkCreateArgs
+import com.bringyour.sdk.Sdk
 import com.bringyour.network.LoginActivity
 import com.bringyour.network.LoginClientCompletion
 import com.bringyour.network.MainApplication
@@ -268,8 +268,9 @@ fun LoginCreateNetwork(
     val isBtnEnabled = when(params) {
         is LoginCreateNetworkParams.LoginCreateUserAuthParams -> {
             !inProgress &&
-                    (Patterns.EMAIL_ADDRESS.matcher(emailOrPhone.text).matches() ||
-                            Patterns.PHONE.matcher(emailOrPhone.text).matches()) &&
+                    // an email address or a phone number the login sends
+                    // (Sdk.classifyUserAuth, one rule on every app)
+                    Sdk.classifyUserAuth(emailOrPhone.text).valid &&
                     (networkName.text.length >= 6) &&
                     (password.text.length >= 12) &&
                     !isValidatingNetworkName &&
@@ -279,7 +280,7 @@ fun LoginCreateNetwork(
         }
         is LoginCreateNetworkParams.LoginCreateAuthJwtParams -> {
             !inProgress &&
-                    (Patterns.EMAIL_ADDRESS.matcher(params.userAuth).matches()) &&
+                    Sdk.classifyUserAuth(params.userAuth).kind == Sdk.UserAuthKindEmail &&
                     (networkName.text.length >= 6) &&
                     (params.authJwt.isNotEmpty()) &&
                     (params.authJwtType.isNotEmpty()) &&

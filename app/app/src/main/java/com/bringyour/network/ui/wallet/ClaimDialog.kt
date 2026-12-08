@@ -74,6 +74,8 @@ fun ClaimDialog(
     formatAlpha: (Long) -> String,
     shortSs58: (String) -> String,
     explorerTxUrl: (String) -> String,
+    // the TAO the gas top-up asks for the claims still to send (EarningsViewModel.claimGasTopUpTao)
+    gasTopUpTao: (Int) -> Double,
     claimHeld: Boolean = false,
 ) {
     URDialog(
@@ -127,7 +129,8 @@ fun ClaimDialog(
                     state = state,
                     onDismiss = onDismiss,
                     onRetry = onRetry,
-                    formatAlpha = formatAlpha
+                    formatAlpha = formatAlpha,
+                    gasTopUpTao = gasTopUpTao
                 )
                 is ClaimDialogState.Sending -> ProgressContent(
                     progress = state.progress,
@@ -271,6 +274,7 @@ internal fun NeedsGasContent(
     onDismiss: () -> Unit,
     onRetry: () -> Unit,
     formatAlpha: (Long) -> String,
+    gasTopUpTao: (Int) -> Double,
 ) {
     Column(modifier = Modifier.fillMaxWidth()) {
         Text(
@@ -285,7 +289,7 @@ internal fun NeedsGasContent(
         Text(
             stringResource(
                 id = R.string.send_tao_to_mirror,
-                EarningsFormat.tao(EarningsViewModel.SUGGESTED_GAS_TAO),
+                EarningsFormat.tao(gasTopUpTao(state.pendingClaimCount)),
                 mirror
             ),
             style = MaterialTheme.typography.bodyMedium
@@ -607,7 +611,8 @@ private fun ClaimDialogReadyPreview() {
                 onRetry = {},
                 formatAlpha = { EarningsFormat.alpha(it) },
                 shortSs58 = { com.bringyour.network.utils.Ss58.short(it) },
-                explorerTxUrl = { "" }
+                explorerTxUrl = { "" },
+                gasTopUpTao = { 0.04 }
             )
         }
     }
@@ -622,14 +627,16 @@ private fun ClaimDialogNeedsGasPreview() {
                 state = ClaimDialogState.NeedsGas(
                     gasKey = SnGasKeyState(SampleProtocolSource.SAMPLE_GAS_ADDRESS, SampleProtocolSource.SAMPLE_GAS_MIRROR),
                     gasTao = 0.0,
-                    totalRao = 6_146_500_000
+                    totalRao = 6_146_500_000,
+                    pendingClaimCount = 2
                 ),
                 onDismiss = {},
                 onClaim = {},
                 onRetry = {},
                 formatAlpha = { EarningsFormat.alpha(it) },
                 shortSs58 = { com.bringyour.network.utils.Ss58.short(it) },
-                explorerTxUrl = { "" }
+                explorerTxUrl = { "" },
+                gasTopUpTao = { 0.04 }
             )
         }
     }

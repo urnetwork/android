@@ -15,9 +15,8 @@ import com.bringyour.network.DeviceManager
 import com.bringyour.network.ForegroundDeviceControllerOwner
 import com.bringyour.network.TAG
 import com.bringyour.sdk.DeviceLocal
-import com.bringyour.sdk.FeedbackSendArgs
-import com.bringyour.sdk.FeedbackSendNeeds
 import com.bringyour.sdk.FeedbackViewController
+import com.bringyour.sdk.Sdk
 import com.bringyour.sdk.Sub
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -43,7 +42,8 @@ class FeedbackViewModel @Inject constructor(
      * The answer the email link that opened the form carried (its why=), sent
      * with the next feedback as its email reason, so the server stores it with
      * the feedback (the sdk sends only the emails' reason ids, never free
-     * text), and cleared once a feedback is sent. Main thread only.
+     * text), and cleared once a feedback is sent unless a newer link set
+     * another (Sdk.feedbackEmailReasonAfterSend). Main thread only.
      */
     private var emailReason = ""
 
@@ -92,36 +92,38 @@ class FeedbackViewModel @Inject constructor(
         _includeLogs.value = !currentIncludeLogs
     }
 
-    // the api send, then the optional log upload; the feedback counts as sent once the api accepts it
+    // the api send, then the optional log upload; the feedback counts as sent once the api accepts it.
+    // What goes out, and whether the answer is a success, are the sdk's rules: no rating goes out as
+    // star_count 0, and a send is accepted only with a result and no error.
     private val sender = FeedbackSender { text, stars, done ->
         val device = deviceManager.device
         val api = device?.api ?: return@FeedbackSender false
 
         val reason = prefillReason
         val sentEmailReason = emailReason
-        val feedbackArgs = FeedbackSendArgs()
-        val needs = FeedbackSendNeeds()
-        needs.other = text
-        feedbackArgs.starCount = stars.toLong()
-        feedbackArgs.needs = needs
-        feedbackArgs.emailReason = sentEmailReason
+        // null only for a form with nothing to send, which Send never offers
+        val feedbackArgs = Sdk.feedbackSendArgsForForm(text, stars.toLong(), sentEmailReason)
+            ?: return@FeedbackSender false
+        val sentStarCount = feedbackArgs.starCount.toInt()
 
         api.sendFeedback(feedbackArgs) { result, err ->
-            if (err != null || result == null) {
-                Log.i(TAG, "error sending feedback: ${err?.message}")
+            val errorKind = Sdk.feedbackSendErrorKindFor(
+                result,
+                err?.let { it.message ?: it.toString() } ?: "",
+            )
+            if (errorKind.isNotEmpty()) {
+                Log.i(TAG, "error sending feedback: $errorKind ${err?.message}")
                 done(true)
                 return@sendFeedback
             }
 
-            // the email's answer went with this feedback; a later one is not the email's
+            // the email's answer went with this feedback; a newer link's stays for the next one
             viewModelScope.launch {
-                if (emailReason == sentEmailReason) {
-                    emailReason = ""
-                }
+                emailReason = Sdk.feedbackEmailReasonAfterSend(emailReason, sentEmailReason)
             }
 
             com.bringyour.network.analytics.ClientEvents.feedbackSubmitted(
-                rating = stars,
+                rating = sentStarCount,
                 reason = reason,
                 text = text,
             )
