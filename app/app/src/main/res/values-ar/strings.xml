@@ -315,6 +315,7 @@
     <string name="community_edition">إصدار المجتمع</string>
     <string name="community_edition_details">شارك في الشبكة واحصل على وصول مجاني إلى إصدار المجتمع.</string>
     <string name="companion">الطرف المقابل</string>
+    <string name="conn_degraded">الاتصال متدهور — جارٍ إعادة الاتصال</string>
     <string name="conn_failed">تعذّر الاتصال</string>
     <string name="conn_finding_providers">جارٍ البحث عن مزودين…</string>
     <string name="conn_not_protected">حركة الإنترنت لديك غير محمية.</string>

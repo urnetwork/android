@@ -120,9 +120,9 @@ class LoginViewModel @Inject constructor(
 
                             if (err != null) {
                                 CantReachPrompt.shared.report(err)
-                                setLoginError(err.message)
+                                setLoginError(signInFailureMessage(ctx, err, null, null, ctx.getString(R.string.login_error)))
                             } else if (result.error != null) {
-                                setLoginError(signInErrorMessage(ctx, result.error.code, result.error.message))
+                                setLoginError(signInFailureMessage(ctx, null, result.error.code, result.error.message, ctx.getString(R.string.login_error)))
                             } else if (result.authAllowed != null) {
 
                                 if (result.authAllowed.contains("password")) {
@@ -200,12 +200,15 @@ class LoginViewModel @Inject constructor(
                     if (!loginApp.isCurrentLoginRequest(loginRequest)) return@launch
                     if (err != null) {
                         CantReachPrompt.shared.report(err)
-                        setLoginError(err.message)
-                        onError(err.message ?: "Seedphrase login failed")
-                    } else if (result?.error != null) {
-                        val errorMessage = signInErrorMessage(ctx, result.error.code, result.error.message)
+                        // never the call's own error (Sdk.signInErrorText)
+                        val errorMessage = signInFailureMessage(ctx, err, null, null, ctx.getString(R.string.login_error))
                         setLoginError(errorMessage)
-                        onError(errorMessage ?: "Invalid seedphrase")
+                        onError(errorMessage)
+                    } else if (result?.error != null) {
+                        // the server's words, else the generic line; the session limit's own
+                        val errorMessage = signInFailureMessage(ctx, null, result.error.code, result.error.message, ctx.getString(R.string.login_error))
+                        setLoginError(errorMessage)
+                        onError(errorMessage)
                     } else {
                         val msg = "Invalid seedphrase"
                         setLoginError(msg)
@@ -266,7 +269,8 @@ class LoginViewModel @Inject constructor(
 
                     if (err != null) {
                         CantReachPrompt.shared.report(err)
-                        setLoginError(err.message)
+                        // never the call's own error (Sdk.signInErrorText)
+                        setLoginError(signInFailureMessage(ctx, err, null, null, ctx.getString(R.string.error_signing_in_with_google)))
                         setGoogleAuthInProgress(false)
                     } else if (result.error != null) {
                         // the server's words, else Google's generic line; the session limit's own
@@ -349,10 +353,10 @@ class LoginViewModel @Inject constructor(
 
                         if (err != null) {
                             CantReachPrompt.shared.report(err)
-                            setLoginError(err.message)
+                            setLoginError(signInFailureMessage(ctx, err, null, null, ctx.getString(R.string.login_error)))
                             setSolanaAuthInProgress(false)
                         } else if (result.error != null) {
-                            setLoginError(signInErrorMessage(ctx, result.error.code, result.error.message))
+                            setLoginError(signInFailureMessage(ctx, null, result.error.code, result.error.message, ctx.getString(R.string.login_error)))
                             setSolanaAuthInProgress(false)
                         } else {
                             setLoginError(null)

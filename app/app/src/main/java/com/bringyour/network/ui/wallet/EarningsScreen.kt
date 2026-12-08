@@ -299,6 +299,7 @@ fun EarningsScreen(
         formatAlpha = earningsViewModel::formatAlpha,
         shortSs58 = earningsViewModel::shortSs58,
         explorerTxUrl = earningsViewModel::explorerTxUrl,
+        gasTopUpTao = earningsViewModel::claimGasTopUpTao,
         // the gas key sends one claim at a time: Claim waits for the session's v2 claim
         claimHeld = ledgerClaimInFlight,
     )
@@ -311,6 +312,7 @@ fun EarningsScreen(
         formatAlpha = earningsViewModel::formatAlpha,
         shortSs58 = earningsViewModel::shortSs58,
         explorerTxUrl = earningsViewModel::explorerTxUrl,
+        gasTopUpTao = earningsViewModel::claimGasTopUpTao,
         // the rows are named as the tile names them
         pools = snLedgerPools(ledgerLoad),
         // the gas key sends one claim at a time: Claim waits for the session's v1 claim

@@ -315,6 +315,7 @@
     <string name="community_edition">कम्युनिटी एडिशन</string>
     <string name="community_edition_details">नेटवर्क में भाग लें और कम्युनिटी एडिशन तक मुफ्त पहुंच प्राप्त करें।</string>
     <string name="companion">साथी</string>
+    <string name="conn_degraded">कनेक्शन कमज़ोर — फिर से कनेक्ट हो रहा है</string>
     <string name="conn_failed">कनेक्ट नहीं हो सका</string>
     <string name="conn_finding_providers">प्रदाता खोजे जा रहे हैं…</string>
     <string name="conn_not_protected">आपका इंटरनेट ट्रैफ़िक सुरक्षित नहीं है।</string>

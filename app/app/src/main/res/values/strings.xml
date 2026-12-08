@@ -318,6 +318,7 @@
     <string name="community_edition">Community Edition</string>
     <string name="community_edition_details">Get free access to the community edition.</string>
     <string name="companion">Companion</string>
+    <string name="conn_degraded">Connection degraded — reconnecting</string>
     <string name="conn_failed">Couldn\'t connect</string>
     <string name="conn_finding_providers">Finding providers…</string>
     <string name="conn_not_protected">Your internet traffic is not protected.</string>

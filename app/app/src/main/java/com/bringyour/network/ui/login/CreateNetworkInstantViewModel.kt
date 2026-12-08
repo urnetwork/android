@@ -143,12 +143,11 @@ class CreateNetworkInstantViewModel @Inject constructor(
 
                 if (err != null) {
                     CantReachPrompt.shared.report(err)
-                    _error.value = err.message ?: "Unable to connect. Please try again."
+                    _error.value = signInFailureMessage(context, err, null, null, "Unable to connect. Please try again.")
                     return@launch
                 }
                 if (result?.error != null) {
-                    _error.value = signInErrorMessage(context, result.error.code, result.error.message)
-                        ?: "Failed to create account"
+                    _error.value = signInFailureMessage(context, null, result.error.code, result.error.message, "Failed to create account")
                     return@launch
                 }
 

@@ -315,6 +315,7 @@
     <string name="community_edition">社区版</string>
     <string name="community_edition_details">参与网络并免费获得社区版的访问权限。</string>
     <string name="companion">对端</string>
+    <string name="conn_degraded">连接质量下降 — 正在重新连接</string>
     <string name="conn_failed">无法连接</string>
     <string name="conn_finding_providers">正在查找提供商…</string>
     <string name="conn_not_protected">你的互联网流量未受保护。</string>

@@ -22,6 +22,7 @@ import com.bringyour.network.ForegroundDeviceControllerOwner
 import com.bringyour.network.MainApplication
 import com.bringyour.network.TAG
 import com.bringyour.network.TransportDelayUi
+import com.bringyour.network.ui.shared.models.ConnectDisplayState
 import com.bringyour.network.ui.shared.models.ConnectStatus
 import com.bringyour.network.ui.stats.IpFamilyPoint
 import com.bringyour.network.ui.theme.StatusRed
@@ -330,6 +331,13 @@ internal constructor(
     val displayConnectStatus: StateFlow<ConnectStatus> = connectDisplay.displayStatus
 
     /**
+     * What the status line says of the connection: the sdk's display state
+     * (owner, 2026-12-08: "Extras for all apps"), held over a tap like
+     * [displayConnectStatus].
+     */
+    val displayState: StateFlow<ConnectDisplayState> = connectDisplay.displayState
+
+    /**
      * Every in-app connect (the connect button and drawer, a location pick, a
      * link) passes the start connect gate: out of balance it opens the
      * upgrade screen instead of starting the tunnel, and the connect waits on
@@ -609,6 +617,10 @@ internal constructor(
     private fun updateConnectionStatus() {
         viewModelScope.launch { checkConnectFailure() }
         connectVc?.let { vc ->
+            // the sdk's display state, read with the status: the line draws it
+            vc.displayState?.let { ConnectDisplayState.fromString(it) }?.let { state ->
+                viewModelScope.launch { connectDisplay.reportedDisplayState(state) }
+            }
             vc.connectionStatus?.let { status ->
                 ConnectStatus.fromString(status)?.let { statusFromStr ->
                     viewModelScope.launch {
@@ -632,6 +644,12 @@ internal constructor(
         // the sdk reports on its own thread, the queue's for a command's own
         // status: read on the main thread, with the rest of the view model
         addListener { vc -> vc.addConnectionStatusListener { viewModelScope.launch { updateConnectionStatus() } } }
+    }
+
+    // the snapshot's display state changes with no status event when the
+    // sdk's degrade hold runs out
+    private val addSnapshotListener = {
+        addListener { vc -> vc.addSnapshotListener { viewModelScope.launch { updateConnectionStatus() } } }
     }
 
     private fun updateSelectedLocation() {
@@ -839,6 +857,7 @@ internal constructor(
         if (device == null) {
             _connectStatus.value = ConnectStatus.DISCONNECTED
             connectDisplay.reported(ConnectStatus.DISCONNECTED)
+            connectDisplay.reportedDisplayState(ConnectDisplayState.DISCONNECTED)
         } else {
             loadPerformanceProfile()
         }
@@ -855,6 +874,7 @@ internal constructor(
         addSelectedLocationListener()
         addGridListener()
         addConnectionStatusListener()
+        addSnapshotListener()
         addPostQuantumUnavailableListener()
         addKillSwitchNoticeListener()
         addContractStatusListener()

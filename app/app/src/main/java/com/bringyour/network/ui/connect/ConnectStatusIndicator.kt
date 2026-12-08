@@ -28,6 +28,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.bringyour.network.R
 import com.bringyour.network.ui.components.AnimatedEllipsis
+import com.bringyour.network.ui.shared.models.ConnectDisplayState
 import com.bringyour.network.ui.shared.models.ConnectStatus
 import com.bringyour.network.ui.shared.viewmodels.Plan
 import com.bringyour.network.ui.theme.URNetworkTheme
@@ -43,7 +44,11 @@ import androidx.compose.ui.graphics.ColorFilter
 fun ConnectStatusIndicator(
     networkName: String?,
     guestMode: Boolean,
+    // the controller's status, for the post-quantum notice's own rule
     status: ConnectStatus,
+    // what the line says of the connection: the sdk's display state (owner,
+    // 2026-12-08: "Extras for all apps"), drawn here with this app's words
+    displayState: ConnectDisplayState,
     windowCurrentSize: Int,
     displayReconnectTunnel: Boolean,
     contractStatus: ContractStatus?,
@@ -72,16 +77,25 @@ fun ConnectStatusIndicator(
         contractStatus?.insufficientBalance == true && currentPlan != Plan.Supporter -> stringResource(id = R.string.insufficient_balance)
         displayReconnectTunnel -> stringResource(id = R.string.reconnect_tunnel_status_indicator)
         postQuantumUnavailable != null -> stringResource(id = R.string.post_quantum_no_exits, postQuantumUnavailable)
-        status == ConnectStatus.CONNECTED -> pluralStringResource(
+        // the sdk holds connected for a few seconds after the window drops
+        // below its minimum, when no provider may be active for the count
+        displayState == ConnectDisplayState.CONNECTED && windowCurrentSize == 0 ->
+            stringResource(id = R.string.connected)
+        displayState == ConnectDisplayState.CONNECTED -> pluralStringResource(
             id = R.plurals.connected_provider_count,
             count = windowCurrentSize,
             windowCurrentSize,
         )
-        status == ConnectStatus.CONNECTING || status == ConnectStatus.DESTINATION_SET ->
+        // providers are active and the window is short of its minimum
+        displayState == ConnectDisplayState.FINDING_PROVIDERS ->
+            stringResource(id = R.string.conn_finding_providers)
+        // it was connected, and the sdk's hold has run out; the sdk reconnects by itself
+        displayState == ConnectDisplayState.DEGRADED -> stringResource(id = R.string.conn_degraded)
+        displayState == ConnectDisplayState.CONNECTING ->
             stringResource(id = R.string.connecting_status_indicator)
         // no provider could be reached; the drawer offers Retry
-        status == ConnectStatus.CONNECT_FAILED -> stringResource(id = R.string.conn_failed)
-        status == ConnectStatus.DISCONNECTED -> when {
+        displayState == ConnectDisplayState.FAILED -> stringResource(id = R.string.conn_failed)
+        displayState == ConnectDisplayState.DISCONNECTED -> when {
             guestMode -> stringResource(id = R.string.ready_to_connect)
             networkName != null -> stringResource(id = R.string.network_name_ready_to_connect, networkName)
             else -> stringResource(id = R.string.ready_to_connect)
@@ -92,10 +106,13 @@ fun ConnectStatusIndicator(
     val indicatorId = when {
         displayReconnectTunnel || isPollingSubscriptionBalance || dataLimitReached || (contractStatus?.insufficientBalance == true && currentPlan != Plan.Supporter) -> R.drawable.circle_indicator_yellow
         postQuantumUnavailable != null -> R.drawable.circle_indicator_red
-        status == ConnectStatus.CONNECTED -> R.drawable.circle_indicator_green
-        status == ConnectStatus.CONNECTING || status == ConnectStatus.DESTINATION_SET -> R.drawable.circle_indicator_yellow
-        status == ConnectStatus.CONNECT_FAILED -> R.drawable.circle_indicator_red
-        status == ConnectStatus.DISCONNECTED -> R.drawable.circle_indicator_blue
+        displayState == ConnectDisplayState.CONNECTED -> R.drawable.circle_indicator_green
+        displayState == ConnectDisplayState.CONNECTING ||
+                displayState == ConnectDisplayState.FINDING_PROVIDERS -> R.drawable.circle_indicator_yellow
+        // the desktop apps' coral for a connection that was working and stopped
+        displayState == ConnectDisplayState.DEGRADED -> R.drawable.circle_indicator_red
+        displayState == ConnectDisplayState.FAILED -> R.drawable.circle_indicator_red
+        displayState == ConnectDisplayState.DISCONNECTED -> R.drawable.circle_indicator_blue
         else -> R.drawable.circle_indicator_blue
     }
 
@@ -106,22 +123,24 @@ fun ConnectStatusIndicator(
         null
     } else {
         stringResource(
-            id = if (displayReconnectTunnel) R.string.reconnect else when (status) {
-                ConnectStatus.CONNECTED -> R.string.connected
-                ConnectStatus.CONNECTING -> R.string.connecting_status_indicator
-                ConnectStatus.DESTINATION_SET -> R.string.connecting_status_indicator
-                ConnectStatus.CONNECT_FAILED -> R.string.conn_failed
-                ConnectStatus.DISCONNECTED -> R.string.disconnected
+            id = if (displayReconnectTunnel) R.string.reconnect else when (displayState) {
+                ConnectDisplayState.CONNECTED -> R.string.connected
+                ConnectDisplayState.CONNECTING -> R.string.connecting_status_indicator
+                ConnectDisplayState.FINDING_PROVIDERS -> R.string.conn_finding_providers
+                ConnectDisplayState.DEGRADED -> R.string.conn_degraded
+                ConnectDisplayState.FAILED -> R.string.conn_failed
+                ConnectDisplayState.DISCONNECTED -> R.string.disconnected
             }
         )
     }
 
     // the provider status is the affordance: tapping it opens the per-provider
-    // locations detail, while connecting as well as once connected. Any other
-    // status text is not interactive.
-    val providerStatus = status == ConnectStatus.CONNECTED ||
-            status == ConnectStatus.CONNECTING ||
-            status == ConnectStatus.DESTINATION_SET
+    // locations detail, while connecting, finding providers or degraded as
+    // well as once connected. Any other status text is not interactive.
+    val providerStatus = displayState == ConnectDisplayState.CONNECTED ||
+            displayState == ConnectDisplayState.CONNECTING ||
+            displayState == ConnectDisplayState.FINDING_PROVIDERS ||
+            displayState == ConnectDisplayState.DEGRADED
     val showProviderLocations = onShowProviderLocations?.takeIf {
         providerStatus &&
                 postQuantumUnavailable == null &&
@@ -173,7 +192,7 @@ fun ConnectStatusIndicator(
 
             Text(text)
 
-            if (status == ConnectStatus.CONNECTING && postQuantumUnavailable == null) {
+            if (displayState == ConnectDisplayState.CONNECTING && postQuantumUnavailable == null) {
                 AnimatedEllipsis()
             }
 
@@ -197,6 +216,7 @@ fun ConnectStatusIndicatorDisconnected() {
     URNetworkTheme {
         ConnectStatusIndicator(
             status = ConnectStatus.DISCONNECTED,
+            displayState = ConnectDisplayState.DISCONNECTED,
             windowCurrentSize = 0,
             networkName = "my_network",
             guestMode = false,
@@ -214,6 +234,7 @@ fun ConnectStatusIndicatorConnecting() {
     URNetworkTheme {
         ConnectStatusIndicator(
             status = ConnectStatus.CONNECTING,
+            displayState = ConnectDisplayState.CONNECTING,
             windowCurrentSize = 12,
             networkName = "my_network",
             guestMode = false,
@@ -231,6 +252,7 @@ fun ConnectStatusIndicatorConnected() {
     URNetworkTheme {
         ConnectStatusIndicator(
             status = ConnectStatus.CONNECTED,
+            displayState = ConnectDisplayState.CONNECTED,
             windowCurrentSize = 32,
             networkName = "my_network",
             guestMode = false,
@@ -248,6 +270,7 @@ fun ConnectStatusIndicatorConnectFailed() {
     URNetworkTheme {
         ConnectStatusIndicator(
             status = ConnectStatus.CONNECT_FAILED,
+            displayState = ConnectDisplayState.FAILED,
             windowCurrentSize = 0,
             networkName = "my_network",
             guestMode = false,
@@ -265,6 +288,7 @@ fun ConnectStatusIndicatorGuestMode() {
     URNetworkTheme {
         ConnectStatusIndicator(
             status = ConnectStatus.DISCONNECTED,
+            displayState = ConnectDisplayState.DISCONNECTED,
             windowCurrentSize = 32,
             networkName = "guest1244567",
             guestMode = true,
@@ -282,6 +306,7 @@ fun ConnectStatusIndicatorReconnectTunnel() {
     URNetworkTheme {
         ConnectStatusIndicator(
             status = ConnectStatus.CONNECTED,
+            displayState = ConnectDisplayState.CONNECTED,
             windowCurrentSize = 32,
             networkName = "guest1244567",
             guestMode = false,
@@ -299,6 +324,7 @@ fun ConnectStatusIndicatorPollingSubscriptionBalance() {
     URNetworkTheme {
         ConnectStatusIndicator(
             status = ConnectStatus.CONNECTED,
+            displayState = ConnectDisplayState.CONNECTED,
             windowCurrentSize = 32,
             networkName = "guest1244567",
             guestMode = false,
