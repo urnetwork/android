@@ -91,6 +91,13 @@ class ReferralCodeViewModel @Inject constructor(
     private val _terms = MutableStateFlow(ReferralTerms.Default)
     val terms: StateFlow<ReferralTerms> = _terms.asStateFlow()
 
+    /**
+     * The GiB per day the network's referrals earn, the paid referrals (capped
+     * at the cap) times the bonus: the snapshot's, never the app's own sum.
+     */
+    private val _earnedGibPerDay = MutableStateFlow(0L)
+    val earnedGibPerDay: StateFlow<Long> = _earnedGibPerDay.asStateFlow()
+
     /** The referral network this network signed up with: Sdk.ReferralNetworkState*. */
     private val _referralNetworkState = MutableStateFlow<String>(Sdk.ReferralNetworkStateLoading)
     val referralNetworkState: StateFlow<String> = _referralNetworkState.asStateFlow()
@@ -295,6 +302,7 @@ class ReferralCodeViewModel @Inject constructor(
         }
         _referralCode.value = snapshot?.referralCode ?: ""
         _totalReferralCount.value = snapshot?.totalReferrals ?: 0L
+        _earnedGibPerDay.value = snapshot?.earnedGibPerDay ?: 0L
         _terms.value = if (snapshot == null) {
             ReferralTerms.Default
         } else {
