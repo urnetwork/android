@@ -50,11 +50,11 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.bringyour.network.R
 import com.bringyour.network.ui.indexedLazyListKey
+import com.bringyour.network.ui.theme.OnHueFill
 import com.bringyour.network.ui.theme.MainTintedBackgroundBase
 import com.bringyour.network.ui.theme.Red
 import com.bringyour.network.ui.theme.TextMuted
 import com.bringyour.network.ui.theme.ButtonBlue
-import com.bringyour.network.ui.theme.OnAccent
 import com.bringyour.network.ui.theme.TextPrimary
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.launch
@@ -263,7 +263,7 @@ private fun NewDnsLookupsPill(
                 count,
             ),
             style = TextStyle(fontSize = 12.sp),
-            color = OnAccent
+            color = OnHueFill
         )
     }
 }

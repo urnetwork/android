@@ -1,7 +1,7 @@
 package com.bringyour.network.ui.components
 
 import androidx.compose.foundation.border
-import com.bringyour.network.ui.theme.URTheme
+import com.bringyour.network.ui.theme.ControlOutline
 import com.bringyour.network.ui.theme.SecondaryButtonFill
 import com.bringyour.network.ui.theme.SecondaryButtonBorder
 import com.bringyour.network.ui.theme.ButtonBluePressed
@@ -37,7 +37,6 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.bringyour.network.ui.theme.Red
-import com.bringyour.network.ui.theme.TextFaint
 import com.bringyour.network.ui.theme.TextMuted
 import com.bringyour.network.ui.theme.URNetworkTheme
 import com.bringyour.network.ui.theme.ppNeueBitBold
@@ -134,14 +133,15 @@ fun URButton(
             .border(1.dp, Red, RoundedCornerShape(12.dp))
         ButtonStyle.OUTLINE -> when(enabled) {
             true -> Modifier
-                .border(1.dp, borderColor ?: TextFaint, RoundedCornerShape(12.dp))
+                .border(1.dp, borderColor ?: ControlOutline, RoundedCornerShape(12.dp))
             false -> Modifier
         }
     }
 
-    // the light theme's filled blue shows a pointer and a press by its color,
-    // so Material's state layers would only wash it out
-    val rippleConfiguration = if (style == ButtonStyle.PRIMARY && !URTheme.colors.isDark) {
+    // the filled blue shows a pointer and a press by its color, darker in both
+    // themes, so Material's state layers, which lighten under its white label,
+    // would only wash it out
+    val rippleConfiguration = if (style == ButtonStyle.PRIMARY) {
         FilledRippleConfiguration
     } else {
         LocalRippleConfiguration.current
@@ -180,7 +180,7 @@ fun URButton(
                             .size(24.dp),
                         // on the primary button's blue fill, the same in both
                         // themes; elsewhere, the theme's
-                        color = if (style == ButtonStyle.PRIMARY) DarkURColors.blueLight else MaterialTheme.colorScheme.secondary,
+                        color = if (style == ButtonStyle.PRIMARY) OnAccent else MaterialTheme.colorScheme.secondary,
                         trackColor = if (style == ButtonStyle.PRIMARY) DarkURColors.textMuted else TextMuted,
                     )
                 }

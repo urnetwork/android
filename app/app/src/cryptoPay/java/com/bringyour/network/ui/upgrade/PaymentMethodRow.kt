@@ -39,8 +39,9 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.bringyour.network.R
+import com.bringyour.network.ui.theme.ControlOutline
+import com.bringyour.network.ui.theme.FaintMark
 import com.bringyour.network.ui.theme.BlueMedium
-import com.bringyour.network.ui.theme.TextFaint
 import com.bringyour.network.ui.theme.TextMuted
 import com.bringyour.network.ui.theme.TextPrimary
 import com.bringyour.sdk.Sdk
@@ -168,7 +169,7 @@ private fun MethodTab(
     Row(
         modifier = modifier
             .clip(shape)
-            .border(width = 1.dp, color = if (selected) BlueMedium else TextFaint, shape = shape)
+            .border(width = 1.dp, color = if (selected) BlueMedium else ControlOutline, shape = shape)
             .background(if (selected) BlueMedium.copy(alpha = 0.16f) else Color.Transparent)
             .selectable(selected = selected, enabled = available, role = Role.RadioButton, onClick = onClick)
             .heightIn(min = 48.dp)
@@ -185,7 +186,7 @@ private fun MethodTabLabel(text: String, available: Boolean) {
         Text(
             text,
             style = MaterialTheme.typography.labelLarge,
-            color = if (available) TextPrimary else TextFaint,
+            color = if (available) TextPrimary else FaintMark,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis
         )
@@ -225,7 +226,7 @@ private fun CoinChoiceRow(coin: CryptoPayCoin, selected: Boolean, onClick: () ->
             Text(
                 cryptoLabel(coin.labelKey, coin.label),
                 style = MaterialTheme.typography.bodyMedium,
-                color = if (coin.available) TextPrimary else TextFaint
+                color = if (coin.available) TextPrimary else FaintMark
             )
             Text(
                 if (coin.available) network else "$network · ${stringResource(id = R.string.pay_method_unavailable)}",

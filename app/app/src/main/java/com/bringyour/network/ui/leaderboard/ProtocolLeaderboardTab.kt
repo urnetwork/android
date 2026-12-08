@@ -58,7 +58,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
@@ -92,6 +91,7 @@ import com.bringyour.network.ui.components.URButton
 import com.bringyour.network.ui.components.URSwitch
 import com.bringyour.network.ui.components.keyboardScrollable
 import com.bringyour.network.ui.components.tabletReadableColumn
+import com.bringyour.network.ui.theme.ControlOutline
 import com.bringyour.network.ui.theme.Amber
 import com.bringyour.network.ui.theme.BlueLight
 import com.bringyour.network.ui.theme.BlueMedium
@@ -99,7 +99,6 @@ import com.bringyour.network.ui.theme.GreenStrong
 import com.bringyour.network.ui.theme.HeadingLargeCondensed
 import com.bringyour.network.ui.theme.MainBorderBase
 import com.bringyour.network.ui.theme.MainTintedBackgroundBase
-import com.bringyour.network.ui.theme.TextFaint
 import com.bringyour.network.ui.theme.TextMuted
 import com.bringyour.network.ui.theme.TextPrimary
 import com.bringyour.network.ui.theme.Green
@@ -746,8 +745,8 @@ internal fun ProtocolLabelChip(
         ProtocolLabel.ESTIMATE -> Triple(Color.Transparent, TextMuted, TextPrimary)
         ProtocolLabel.LIKELY -> Triple(GreenStrong.copy(alpha = 0.16f), GreenStrong.copy(alpha = 0.5f), Green)
         ProtocolLabel.BORDERLINE -> Triple(Amber.copy(alpha = 0.16f), Amber.copy(alpha = 0.5f), Amber)
-        ProtocolLabel.UNLIKELY -> Triple(MainBorderBase, TextFaint, TextMuted)
-        ProtocolLabel.NOT_MEASURABLE -> Triple(Color.Transparent, TextFaint, TextMuted)
+        ProtocolLabel.UNLIKELY -> Triple(MainBorderBase, ControlOutline, TextMuted)
+        ProtocolLabel.NOT_MEASURABLE -> Triple(Color.Transparent, ControlOutline, TextMuted)
     }
     Box(
         modifier = modifier
@@ -941,7 +940,14 @@ private fun ProtocolRowItem(
     val claimed = row.fleets.isNotEmpty()
     val spoken = protocolRowSpoken(row, text)
     val nameText = protocolRowNameText(protocolRowName(row), text)
-    val ink = if (row.isMe) GreenStrong else TextPrimary
+    // an unmeasurable row is dimmed by its color, so its text keeps its
+    // contrast (dark theme review, 2026-12-08: opacity took the secondary
+    // text to 2.5:1)
+    val ink = when {
+        row.isMe -> GreenStrong
+        !row.measurable -> TextMuted
+        else -> TextPrimary
+    }
     Column {
         HorizontalDivider(color = MainBorderBase)
         Row(
@@ -957,8 +963,7 @@ private fun ProtocolRowItem(
                 .then(if (claimed) Modifier.clickable(onClick = onOpenDetail) else Modifier)
                 .heightIn(min = ProtocolRowHeight)
                 .padding(start = 16.dp, end = 32.dp)
-                .clearAndSetSemantics { contentDescription = spoken }
-                .alpha(if (row.measurable) 1f else 0.5f),
+                .clearAndSetSemantics { contentDescription = spoken },
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
@@ -1266,7 +1271,7 @@ internal fun ProtocolSelectedChip(
                 if (selected) GreenStrong.copy(alpha = 0.16f) else MainBorderBase,
                 RoundedCornerShape(50),
             )
-            .border(1.dp, if (selected) GreenStrong.copy(alpha = 0.5f) else TextFaint, RoundedCornerShape(50))
+            .border(1.dp, if (selected) GreenStrong.copy(alpha = 0.5f) else ControlOutline, RoundedCornerShape(50))
             .padding(horizontal = 9.dp, vertical = 2.dp)
     ) {
         Text(

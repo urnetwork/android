@@ -92,9 +92,9 @@ import com.bringyour.network.ui.components.URInlineErrorText
 import com.bringyour.network.ui.components.expandableRow
 import com.bringyour.network.ui.components.focusRing
 import com.bringyour.network.ui.components.tabletReadableColumn
+import com.bringyour.network.ui.theme.FaintMark
 import com.bringyour.network.ui.theme.BlueMedium
 import com.bringyour.network.ui.theme.Red
-import com.bringyour.network.ui.theme.TextFaint
 import com.bringyour.network.ui.theme.TextMuted
 import com.bringyour.network.ui.theme.TopBarTitleTextStyle
 import com.bringyour.network.ui.theme.PageBackground
@@ -259,7 +259,7 @@ private fun SessionsContent(
                         ) {
                             CircularProgressIndicator(
                                 color = TextMuted,
-                                trackColor = TextFaint,
+                                trackColor = FaintMark,
                             )
                         }
                     }
@@ -587,7 +587,7 @@ private fun SessionRow(
                         CircularProgressIndicator(
                             modifier = Modifier.size(12.dp),
                             color = TextMuted,
-                            trackColor = TextFaint,
+                            trackColor = FaintMark,
                             strokeWidth = 2.dp
                         )
                         Spacer(modifier = Modifier.width(6.dp))

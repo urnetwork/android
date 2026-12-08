@@ -33,10 +33,10 @@ import com.bringyour.network.R
 import com.bringyour.network.ui.components.URButton
 import com.bringyour.network.ui.components.URDialog
 import com.bringyour.network.ui.connection_region.localizedCountryName
+import com.bringyour.network.ui.theme.FaintMark
 import com.bringyour.network.ui.theme.Green
 import com.bringyour.network.ui.theme.MainTintedBackgroundBase
 import com.bringyour.network.ui.theme.Red
-import com.bringyour.network.ui.theme.TextFaint
 import com.bringyour.network.ui.theme.TextMuted
 import com.bringyour.network.ui.theme.URNetworkTheme
 import com.bringyour.network.ui.theme.gravityCondensedFamily
@@ -269,7 +269,7 @@ private fun LedgerSpinner() {
         CircularProgressIndicator(
             modifier = Modifier.size(16.dp),
             color = TextMuted,
-            trackColor = TextFaint,
+            trackColor = FaintMark,
             strokeWidth = 2.dp
         )
     }
@@ -420,7 +420,7 @@ private fun LedgerReadyContent(
         LedgerUnavailableRows(state.unavailablePools, inView)
 
         Spacer(modifier = Modifier.height(12.dp))
-        HorizontalDivider(color = TextFaint)
+        HorizontalDivider(color = FaintMark)
         Spacer(modifier = Modifier.height(12.dp))
 
         state.gasKey?.let { gasKey ->
@@ -594,7 +594,7 @@ private fun LedgerProgressContent(
 
         confirmedRao?.let {
             Spacer(modifier = Modifier.height(8.dp))
-            HorizontalDivider(color = TextFaint)
+            HorizontalDivider(color = FaintMark)
             Spacer(modifier = Modifier.height(8.dp))
             LedgerAmountRow(stringResource(id = R.string.claim_confirmed), formatAlpha(it), valueColor = Green)
         }

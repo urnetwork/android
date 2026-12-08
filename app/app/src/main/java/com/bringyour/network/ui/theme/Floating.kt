@@ -25,31 +25,35 @@ import androidx.compose.ui.unit.DpOffset
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.launch
 
-// The light theme review (owner, 2026-12-07: "All of it"): one edge for the
-// surfaces that float over the app (the connect drawer, sheets, dialogs,
-// menus and the snack bar), and a hover that lightens a row or a card one
-// step up the ladder (#DCDFE4 > #E4E7EB > #E9EBEF > #F1F3F7). Both are the
-// light theme's; the dark theme keeps its own shadows and Material's hover.
+// One edge for the surfaces that float over the app (the connect drawer,
+// sheets, dialogs, menus and the snack bar): a hairline in both themes (light
+// theme review, 2026-12-07; dark theme review, 2026-12-08), with the light
+// theme's shadow of ink at 14%, blur 16, down 4, and in the dark theme the
+// surfaces' own shadows. And in the light theme a hover that lightens a row
+// or a card one step up the ladder (#DCDFE4 > #E4E7EB > #E9EBEF > #F1F3F7).
 
-/** Whether the theme draws the floating edge: the light theme. */
-val FloatingEdgeDrawn: Boolean get() = FloatingHairline.alpha != 0f
+/** Whether the theme draws the floating shadow: the light theme. The dark theme keeps the surfaces' own. */
+val FloatingShadowDrawn: Boolean get() = FloatingShadow.alpha != 0f
 
 /**
- * The floating edge on a surface of [shape]: a hairline (ink at 16%) and a
- * shadow of ink at 14%, blur 16, down 4. Nothing in the dark theme. Place it
- * before the surface's clip and background.
+ * The floating edge on a surface of [shape]: its hairline (ink at 16% in the
+ * light theme, white at 12% in the dark one), and in the light theme the
+ * shadow. Place it before the surface's clip and background.
  */
 fun Modifier.floatingEdge(shape: Shape): Modifier {
+    val shadow = FloatingShadow
     val hairline = FloatingHairline
-    if (hairline.alpha == 0f) {
-        return this
+    var edged = this
+    if (shadow.alpha != 0f) {
+        edged = edged.dropShadow(shape, Shadow(radius = 16.dp, color = shadow, offset = DpOffset(0.dp, 4.dp)))
     }
-    return this
-        .dropShadow(shape, Shadow(radius = 16.dp, color = FloatingShadow, offset = DpOffset(0.dp, 4.dp)))
-        .border(1.dp, hairline, shape)
+    if (hairline.alpha != 0f) {
+        edged = edged.border(1.dp, hairline, shape)
+    }
+    return edged
 }
 
-/** The floating edge's hairline as a border, for a surface that takes one (a menu); null in the dark theme. */
+/** The floating edge's hairline as a border, for a surface that takes one (a menu). */
 val FloatingEdgeBorder: BorderStroke? get() =
     FloatingHairline.takeIf { it.alpha != 0f }?.let { BorderStroke(1.dp, it) }
 

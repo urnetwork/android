@@ -26,12 +26,11 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import com.bringyour.network.ui.theme.TextFaint
+import com.bringyour.network.ui.theme.FaintMark
 import com.bringyour.network.ui.theme.URNetworkTheme
 import com.bringyour.network.ui.theme.PageBackground
 import com.bringyour.network.ui.theme.ButtonBlue
 import com.bringyour.network.ui.theme.SwitchHighlight
-import com.bringyour.network.ui.theme.URTheme
 
 // credit to https://stackoverflow.com/a/70567213/3703043
 /**
@@ -70,12 +69,11 @@ fun URSwitch(
 
     val targetBackgroundColor = when {
         checked && enabled -> ButtonBlue
-        checked && !enabled -> TextFaint
+        checked && !enabled -> FaintMark
         else -> Color.Transparent
     }
 
     val backgroundColor by animateColorAsState(targetValue = targetBackgroundColor, label = "")
-    val darkTheme = URTheme.colors.isDark
     val interactionSource = remember { MutableInteractionSource() }
     val isFocused by interactionSource.collectIsFocusedAsState()
     val isHovered by interactionSource.collectIsHoveredAsState()
@@ -84,7 +82,7 @@ fun URSwitch(
 
     val thumbColor = when {
         checked -> PageBackground
-        !checked && !enabled -> TextFaint
+        !checked && !enabled -> FaintMark
         !checked && isHighlighted -> SwitchHighlight
         else -> ButtonBlue
     }
@@ -110,12 +108,12 @@ fun URSwitch(
                 .matchParentSize()
         ) {
 
-            // under a pointer or focus a checked track fades in the dark theme;
-            // in the light one it takes the highlight's deep blue, which keeps
-            // 5.95:1 where the fade fell to 1.9:1 (light theme review)
+            // under a pointer or focus a checked track takes the highlight,
+            // with no fade: the deep blue in the light theme (5.95:1, where the
+            // fade fell to 1.9:1) and #A4C4F4 in the dark one (where it fell
+            // to 2.35:1); the theme reviews of 2026-12-07 and 2026-12-08
             val focusBackgroundColor = when {
                 !isHighlighted -> backgroundColor
-                darkTheme -> backgroundColor.copy(alpha = 0.5f)
                 checked && enabled -> SwitchHighlight
                 else -> backgroundColor
             }
@@ -127,7 +125,7 @@ fun URSwitch(
 
             // Track
             drawRoundRect(
-                color = if (enabled) ButtonBlue else TextFaint,
+                color = if (enabled) ButtonBlue else FaintMark,
                 cornerRadius = CornerRadius(x = 10.dp.toPx(), y = 10.dp.toPx()),
                 style = Stroke(width = strokeWidth.toPx()),
             )

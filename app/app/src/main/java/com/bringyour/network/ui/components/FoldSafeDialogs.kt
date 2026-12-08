@@ -50,6 +50,7 @@ import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
+import com.bringyour.network.ui.theme.DragHandle
 import com.bringyour.network.ui.theme.floatingEdge
 import kotlin.math.roundToInt
 
@@ -408,6 +409,9 @@ fun FoldSafeModalBottomSheet(
         containerColor = containerColor,
         contentColor = contentColor,
         properties = properties,
+        // the handle in the theme's: #C8C8C8 in the dark theme, #A9AEB6 in
+        // the light one, not Material's
+        dragHandle = { BottomSheetDefaults.DragHandle(color = DragHandle) },
         content = content,
     )
 }

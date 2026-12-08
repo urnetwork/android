@@ -20,7 +20,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import com.bringyour.network.ui.theme.FloatingEdgeDrawn
+import com.bringyour.network.ui.theme.FloatingShadowDrawn
 import com.bringyour.network.ui.theme.URNetworkTheme
 import com.bringyour.network.ui.theme.ShadowKey
 import com.bringyour.network.ui.theme.ShadowPenumbra
@@ -44,9 +44,10 @@ fun URDialog(
                 modifier = Modifier
                     .fillMaxWidth()
                     .then(
-                        // the light theme's floating edge; the dark theme's
-                        // three shadows
-                        if (FloatingEdgeDrawn) {
+                        // the floating edge: the light theme's shadow and
+                        // hairline; the dark theme's three shadows, and its
+                        // hairline
+                        if (FloatingShadowDrawn) {
                             Modifier.floatingEdge(shape)
                         } else {
                             Modifier
@@ -65,6 +66,7 @@ fun URDialog(
                                     spotColor = ShadowPenumbra,
                                     ambientColor = ShadowPenumbra
                                 )
+                                .floatingEdge(shape)
                         }
                     ),
                 shape = shape,

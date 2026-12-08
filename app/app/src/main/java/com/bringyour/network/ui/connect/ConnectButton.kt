@@ -56,7 +56,7 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.repeatOnLifecycle
 import com.bringyour.network.R
-import com.bringyour.network.ui.theme.FloatingHairline
+import com.bringyour.network.ui.theme.ConnectShapeEdge
 import com.bringyour.network.ui.theme.ConnectShapeHover
 import androidx.compose.material3.ripple
 import androidx.compose.foundation.interaction.collectIsHoveredAsState
@@ -283,7 +283,7 @@ fun ConnectButton(
 
         // the shape's outer edge: a hairline in the light theme, over the
         // page's corners, around the shape and not the circle inside it
-        val outlineColor = FloatingHairline
+        val outlineColor = ConnectShapeEdge
         if (outlineColor.alpha != 0f) {
             val outlineWidth = 256f / shapeSize.value
             val outline = remember(outlineColor, outlineWidth) { connectShapeOutline(outlineColor, outlineWidth) }

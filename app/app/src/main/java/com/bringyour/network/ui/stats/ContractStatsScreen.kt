@@ -84,6 +84,7 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.navigation.NavController
 import com.bringyour.network.R
 import com.bringyour.network.ui.indexedLazyListKey
+import com.bringyour.network.ui.theme.OnHueFill
 import com.bringyour.network.ui.theme.Green
 import com.bringyour.network.ui.theme.Pink
 import com.bringyour.network.ui.theme.TextFaint
@@ -91,7 +92,6 @@ import com.bringyour.network.ui.theme.TextMuted
 import com.bringyour.network.ui.theme.TopBarTitleTextStyle
 import com.bringyour.network.ui.theme.PageBackground
 import com.bringyour.network.ui.theme.ButtonBlue
-import com.bringyour.network.ui.theme.OnAccent
 import com.bringyour.network.ui.theme.TextPrimary
 import com.bringyour.network.utils.formatByteCountCompact
 import kotlinx.coroutines.delay
@@ -306,7 +306,7 @@ fun ContractStatsScreen(
                             pendingCount,
                         ),
                         style = TextStyle(fontSize = 12.sp),
-                        color = OnAccent
+                        color = OnHueFill
                     )
                 }
             }

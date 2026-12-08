@@ -47,12 +47,12 @@ import com.bringyour.network.R
 import com.bringyour.network.ui.components.ButtonStyle
 import com.bringyour.network.ui.components.URButton
 import com.bringyour.network.ui.components.URDialog
+import com.bringyour.network.ui.theme.FaintMark
 import com.bringyour.network.ui.theme.Amber
 import com.bringyour.network.ui.theme.BlueMedium
 import com.bringyour.network.ui.theme.Green
 import com.bringyour.network.ui.theme.MainTintedBackgroundBase
 import com.bringyour.network.ui.theme.Red
-import com.bringyour.network.ui.theme.TextFaint
 import com.bringyour.network.ui.theme.TextMuted
 import com.bringyour.network.ui.theme.URNetworkTheme
 import com.bringyour.network.ui.theme.gravityCondensedFamily
@@ -101,7 +101,7 @@ fun ClaimDialog(
                         CircularProgressIndicator(
                             modifier = Modifier.size(20.dp),
                             color = TextMuted,
-                            trackColor = TextFaint,
+                            trackColor = FaintMark,
                             strokeWidth = 2.dp
                         )
                     }
@@ -222,7 +222,7 @@ private fun ReadyContent(
         }
 
         Spacer(modifier = Modifier.height(12.dp))
-        HorizontalDivider(color = TextFaint)
+        HorizontalDivider(color = FaintMark)
         Spacer(modifier = Modifier.height(12.dp))
 
         state.gasKey?.let { gasKey ->
@@ -408,7 +408,7 @@ private fun ProgressContent(
 
         if (finished) {
             Spacer(modifier = Modifier.height(8.dp))
-            HorizontalDivider(color = TextFaint)
+            HorizontalDivider(color = FaintMark)
             Spacer(modifier = Modifier.height(8.dp))
             Row(
                 modifier = Modifier.fillMaxWidth(),
@@ -450,7 +450,7 @@ internal fun ClaimStatusTrailing(
             ClaimProgressStatus.PENDING -> CircularProgressIndicator(
                 modifier = Modifier.size(16.dp),
                 color = TextMuted,
-                trackColor = TextFaint,
+                trackColor = FaintMark,
                 strokeWidth = 2.dp
             )
             ClaimProgressStatus.SENT -> {
@@ -463,7 +463,7 @@ internal fun ClaimStatusTrailing(
                 CircularProgressIndicator(
                     modifier = Modifier.size(14.dp),
                     color = BlueMedium,
-                    trackColor = TextFaint,
+                    trackColor = FaintMark,
                     strokeWidth = 2.dp
                 )
             }

@@ -81,7 +81,6 @@ private val DarkPage = Color(0xFF101010)
 private val DarkTinted = Color(0xFF1C1C1C)
 private val DarkMuted = Color(0xFF989898)
 private val DarkFaint = Color(0xFF5A5A5A)
-private val DarkOffWhite = Color(0xFFF8F8F8)
 
 // a muted coral, used for the blocked packet series (maroon reads as
 // near-black against the dark background)
@@ -189,8 +188,7 @@ class URColors(
     val sheetCardBackground: Color,
     // the navigation bar and rail
     val barBackground: Color,
-    // the connect button's stepped shape: 4% white over the page in the dark
-    // theme, a raised surface (white on the grey page) in the light one
+    // the connect button's stepped shape: the raised surface in both themes
     val connectShape: Color,
     // the connect button's ring between its two blue circles: the page in the
     // dark theme, the shape's own color in the light one
@@ -329,6 +327,16 @@ class URColors(
     // a hover lightening the surface under it one step up the ladder: none in
     // the dark theme
     val hoverLighten: Color,
+    // decoration in the faint grey: disabled content, progress tracks and
+    // dividers. Text, placeholders and icons that carry meaning are
+    // textFaint, which the dark theme review raised to the secondary grey
+    // (2026-12-08)
+    val faintMark: Color,
+    // a control's outline and a field's resting edge: 35% of the text color
+    val controlOutline: Color,
+    // the connect shape's outer edge: the light theme's hairline, grey on the
+    // page (owner, 2026-12-07); none in the dark theme
+    val connectShapeEdge: Color,
 )
 
 /**
@@ -343,7 +351,7 @@ val DarkURColors = URColors(
     tintedBackground = DarkTinted,
     sheetCardBackground = DarkTinted,
     barBackground = DarkPage,
-    connectShape = Color(0x0AFFFFFF),
+    connectShape = DarkTinted,
     connectRingGap = DarkPage,
     connectGridEvaluating = BrandYellow,
     subtleOverlay = Color(0x0AFFFFFF),
@@ -351,17 +359,16 @@ val DarkURColors = URColors(
     border = Color(0x1FFFFFFF),
     sunken = Color.Black.copy(alpha = 0.25f),
     codePillBackground = Color(0x59000000),
-    dialogBackground = Color(0xFF121212),
-    dialogOverlay = Color(0x29FFFFFF),
-    // Material's dark on surface variant, the drag handle's default
-    dragHandle = Color(0xFFCAC4D0),
+    dialogBackground = DarkPage.lighten(0.03f),
+    dialogOverlay = Color.Transparent,
+    dragHandle = Color(0xFFC8C8C8),
     noticeBackground = Color.Black,
     globeGraticule = Color(0x60CCCCCC),
     textPrimary = Color.White,
-    textOnBackground = DarkOffWhite,
+    textOnBackground = Color.White,
     textMuted = DarkMuted,
-    textFaint = DarkFaint,
-    textDanger = Red500,
+    textFaint = DarkMuted,
+    textDanger = Red400,
     disabledIcon = Color(0xFF888888),
     onHueFill = DarkPage,
     blueMedium = Blue400,
@@ -379,7 +386,7 @@ val DarkURColors = URColors(
     yellowStrong = Yellow400,
     amber = DarkAmber,
     mutedCoral = DarkMutedCoral,
-    blueDeep = Blue600,
+    blueDeep = Blue500,
     statusBlue = Blue500,
     statusGreen = Green300,
     statusYellow = Yellow400,
@@ -393,23 +400,26 @@ val DarkURColors = URColors(
     textSubtle = Color(0xFFBDBDBD),
     stepperOutline = Color(0x59FFFFFF),
     cursor = Blue500,
-    fieldText = Color(0xFFCCCCCC),
+    fieldText = Color(0xFFD3D3D3),
     onImageText = Color.White,
     onImageHalo = Color.Transparent,
-    connectGridNotAdded = Red400,
+    connectGridNotAdded = Color(0xFF6B7280),
     connectedDotRing = Color.Transparent,
     connectGlobeWash = Color(0x0AFFFFFF),
     connectGridLine = DarkPage,
-    connectShapeHover = Color(0x0AFFFFFF),
-    buttonBlueHover = Blue400,
-    buttonBluePressed = Blue400,
+    connectShapeHover = Color(0xFF242424),
+    buttonBlueHover = Color(0xFF5C81E9),
+    buttonBluePressed = Color(0xFF597CE0),
     focusRing = Blue200,
     secondaryButtonFill = Color.White,
     secondaryButtonBorder = Color.Transparent,
     cautionChip = Yellow400,
-    floatingHairline = Color.Transparent,
+    floatingHairline = Color(0x1FFFFFFF),
     floatingShadow = Color.Transparent,
     hoverLighten = Color.Transparent,
+    faintMark = DarkFaint,
+    controlOutline = Color(0x59FFFFFF),
+    connectShapeEdge = Color.Transparent,
 )
 
 /**
@@ -496,6 +506,9 @@ val LightURColors = URColors(
     floatingHairline = Color(0x29101010),
     floatingShadow = Color(0x24101010),
     hoverLighten = Color(0x3BFFFFFF),
+    faintMark = LightFaint,
+    controlOutline = Color(0x59101010),
+    connectShapeEdge = Color(0x29101010),
 )
 
 /**
@@ -597,4 +610,7 @@ val CautionChip: Color get() = URTheme.colors.cautionChip
 val FloatingHairline: Color get() = URTheme.colors.floatingHairline
 val FloatingShadow: Color get() = URTheme.colors.floatingShadow
 val HoverLighten: Color get() = URTheme.colors.hoverLighten
+val FaintMark: Color get() = URTheme.colors.faintMark
+val ControlOutline: Color get() = URTheme.colors.controlOutline
+val ConnectShapeEdge: Color get() = URTheme.colors.connectShapeEdge
 val FieldText: Color get() = URTheme.colors.fieldText

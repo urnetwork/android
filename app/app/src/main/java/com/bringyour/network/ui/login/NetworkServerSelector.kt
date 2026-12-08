@@ -47,8 +47,8 @@ import com.bringyour.network.ui.components.URDialog
 import com.bringyour.network.ui.components.URInlineErrorText
 import com.bringyour.network.ui.components.URTextInput
 import com.bringyour.network.ui.settings.VlessSettingsDialog
+import com.bringyour.network.ui.theme.FaintMark
 import com.bringyour.network.ui.theme.BlueMedium
-import com.bringyour.network.ui.theme.TextFaint
 import com.bringyour.network.ui.theme.TextMuted
 import com.bringyour.network.ui.theme.Yellow
 import com.bringyour.network.ui.theme.TextPrimary
@@ -168,7 +168,7 @@ fun NetworkServerSelector(
     var isPresentingControlDoh by rememberSaveable { mutableStateOf(false) }
     var isFocused by remember { mutableStateOf(false) }
     val textColor = when {
-        !enabled -> TextFaint
+        !enabled -> FaintMark
         isFocused -> BlueMedium
         else -> TextMuted
     }
@@ -485,7 +485,7 @@ private fun NetworkApiDialog(
                 Text(
                     text = stringResource(id = R.string.vless),
                     style = MaterialTheme.typography.bodyMedium,
-                    color = if (vlessEnabled) TextPrimary else TextFaint
+                    color = if (vlessEnabled) TextPrimary else FaintMark
                 )
                 Icon(
                     Icons.AutoMirrored.Filled.KeyboardArrowRight,
@@ -510,7 +510,7 @@ private fun NetworkApiDialog(
                 Text(
                     text = stringResource(id = R.string.control_doh_urls),
                     style = MaterialTheme.typography.bodyMedium,
-                    color = if (controlDohEnabled) TextPrimary else TextFaint,
+                    color = if (controlDohEnabled) TextPrimary else FaintMark,
                     modifier = Modifier.weight(1f)
                 )
                 Icon(

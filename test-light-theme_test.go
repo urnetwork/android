@@ -322,7 +322,7 @@ func TestLightThemeDarkPaletteIsTheAppsLookBefore(t *testing.T) {
 		"tintedBackground":       "#FF1C1C1C",
 		"sheetCardBackground":    "#FF1C1C1C",
 		"barBackground":          "#FF101010",
-		"connectShape":           "#0AFFFFFF",
+		"connectShape":           "#FF1C1C1C",
 		"connectRingGap":         "#FF101010",
 		"connectGridEvaluating":  "#FFEFF7BB",
 		"subtleOverlay":          "#0AFFFFFF",
@@ -330,16 +330,16 @@ func TestLightThemeDarkPaletteIsTheAppsLookBefore(t *testing.T) {
 		"border":                 "#1FFFFFFF",
 		"sunken":                 "Color.Black.copy(alpha = 0.25f)",
 		"codePillBackground":     "#59000000",
-		"dialogBackground":       "#FF121212",
-		"dialogOverlay":          "#29FFFFFF",
-		"dragHandle":             "#FFCAC4D0",
+		"dialogBackground":       "DarkPage.lighten(0.03f)",
+		"dialogOverlay":          "#00000000",
+		"dragHandle":             "#FFC8C8C8",
 		"noticeBackground":       "#FF000000",
 		"globeGraticule":         "#60CCCCCC",
 		"textPrimary":            "#FFFFFFFF",
-		"textOnBackground":       "#FFF8F8F8",
+		"textOnBackground":       "#FFFFFFFF",
 		"textMuted":              "#FF989898",
-		"textFaint":              "#FF5A5A5A",
-		"textDanger":             "#FFF8523B",
+		"textFaint":              "#FF989898",
+		"textDanger":             "#FFFF6C58",
 		"disabledIcon":           "#FF888888",
 		"onHueFill":              "#FF101010",
 		"blueMedium":             "#FF638BFC",
@@ -357,7 +357,7 @@ func TestLightThemeDarkPaletteIsTheAppsLookBefore(t *testing.T) {
 		"yellowStrong":           "#FFE6EA23",
 		"amber":                  "#FFF5C242",
 		"mutedCoral":             "#FFC8604F",
-		"blueDeep":               "#FF0039DE",
+		"blueDeep":               "#FF2A60FF",
 		"statusBlue":             "#FF2A60FF",
 		"statusGreen":            "#FF87FB67",
 		"statusYellow":           "#FFE6EA23",
@@ -368,7 +368,7 @@ func TestLightThemeDarkPaletteIsTheAppsLookBefore(t *testing.T) {
 		"referralGoldStrongText": "#FFF5B93C",
 		"switchHighlight":        "#FFA4C4F4",
 		"cursor":                 "#FF2A60FF",
-		"fieldText":              "#FFCCCCCC",
+		"fieldText":              "#FFD3D3D3",
 		// the Advanced row and editor, new with them: the design's
 		"chipBackground": "#FF2B2B2B",
 		"textSubtle":     "#FFBDBDBD",
@@ -379,20 +379,24 @@ func TestLightThemeDarkPaletteIsTheAppsLookBefore(t *testing.T) {
 		"onImageHalo": "#00000000",
 		// the light theme review's roles, new with it: the dark theme's look as
 		// it was, and its focus ring, the light blue it always drew
-		"connectGridNotAdded":   "#FFFF6C58",
+		"connectGridNotAdded":   "#FF6B7280",
 		"connectedDotRing":      "#00000000",
 		"connectGlobeWash":      "#0AFFFFFF",
 		"connectGridLine":       "#FF101010",
-		"connectShapeHover":     "#0AFFFFFF",
-		"buttonBlueHover":       "#FF638BFC",
-		"buttonBluePressed":     "#FF638BFC",
+		"connectShapeHover":     "#FF242424",
+		"buttonBlueHover":       "#FF5C81E9",
+		"buttonBluePressed":     "#FF597CE0",
 		"focusRing":             "#FFD6E6F4",
 		"secondaryButtonFill":   "#FFFFFFFF",
 		"secondaryButtonBorder": "#00000000",
 		"cautionChip":           "#FFE6EA23",
-		"floatingHairline":      "#00000000",
+		"floatingHairline":      "#1FFFFFFF",
 		"floatingShadow":        "#00000000",
 		"hoverLighten":          "#00000000",
+		// the dark theme review's roles (2026-12-08)
+		"faintMark":        "#FF5A5A5A",
+		"controlOutline":   "#59FFFFFF",
+		"connectShapeEdge": "#00000000",
 	}
 	for _, role := range palette.roles {
 		want, ok := expected[role]
@@ -401,7 +405,7 @@ func TestLightThemeDarkPaletteIsTheAppsLookBefore(t *testing.T) {
 			continue
 		}
 		if got := palette.dark[role].String(); got != want {
-			t.Errorf("DarkURColors.%s is %s, was %s before the light theme", role, got, want)
+			t.Errorf("DarkURColors.%s is %s, the dark palette pins %s", role, got, want)
 		}
 	}
 	// the dark theme's page under the sheet's lighten is the old Black
@@ -663,21 +667,49 @@ func TestLightThemeTokensFollowTheTheme(t *testing.T) {
 			t.Errorf("URNetworkTheme lost %q", line)
 		}
 	}
-	// the dark scheme is the app's few overrides on Material's dark baseline,
-	// as before the light theme
-	dark := theme[strings.Index(theme, "private val DarkColorScheme = darkColorScheme("):]
-	dark = dark[:strings.Index(dark, "\n)\n")]
-	overrides := regexp.MustCompile(`(?m)^\s+(\w+) = (\S+),$`).FindAllStringSubmatch(dark, -1)
-	got := map[string]string{}
-	for _, m := range overrides {
-		got[m[1]] = m[2]
+	// the dark scheme sets every role, as the light one does, so none of
+	// Material's baseline shows (dark theme review, 2026-12-08)
+	scheme := func(name string) map[string]string {
+		body := theme[strings.Index(theme, "private val "+name+" = "):]
+		body = body[:strings.Index(body, "\n)\n")]
+		roles := map[string]string{}
+		for _, m := range regexp.MustCompile(`(?m)^\s+(\w+) = (.+),$`).FindAllStringSubmatch(body, -1) {
+			roles[m[1]] = m[2]
+		}
+		return roles
 	}
-	want := map[string]string{
-		"primary": "DarkURColors.blueMedium", "secondary": "DarkURColors.blueLight", "tertiary": "DarkURColors.pink",
-		"background": "DarkURColors.pageBackground", "onBackground": "DarkURColors.textOnBackground", "onPrimary": "DarkURColors.textOnBackground",
+	dark := scheme("DarkColorScheme")
+	light := scheme("LightColorScheme")
+	for role := range light {
+		if _, ok := dark[role]; !ok {
+			t.Errorf("the dark color scheme leaves %s to Material's baseline", role)
+		}
 	}
-	if fmt.Sprint(got) != fmt.Sprint(want) {
-		t.Errorf("the dark color scheme is %v, want %v", got, want)
+	for role, want := range map[string]string{
+		"primary":                 "DarkURColors.blueMedium",
+		"onPrimary":               "Color(0xFF101010)",
+		"secondary":               "DarkURColors.blueLight",
+		"secondaryContainer":      "Color(0xFF33384A)",
+		"onSecondaryContainer":    "DarkURColors.textPrimary",
+		"tertiary":                "DarkURColors.pink",
+		"background":              "DarkURColors.pageBackground",
+		"onBackground":            "DarkURColors.textOnBackground",
+		"surface":                 "DarkURColors.pageBackground",
+		"onSurface":               "DarkURColors.textPrimary",
+		"onSurfaceVariant":        "DarkURColors.textMuted",
+		"inverseSurface":          "DarkURColors.tintedBackground",
+		"inverseOnSurface":        "DarkURColors.textPrimary",
+		"error":                   "DarkURColors.textDanger",
+		"outline":                 "DarkURColors.controlOutline",
+		"outlineVariant":          "DarkURColors.border",
+		"surfaceContainerLow":     "DarkURColors.sheetBackground",
+		"surfaceContainer":        "DarkURColors.sheetBackground",
+		"surfaceContainerHigh":    "DarkURColors.sheetBackground",
+		"surfaceContainerHighest": "DarkURColors.tintedBackground",
+	} {
+		if dark[role] != want {
+			t.Errorf("the dark color scheme's %s is %q, want %q", role, dark[role], want)
+		}
 	}
 	// nothing outside the theme writes it but the appearance setting
 	for _, rel := range lightThemeAppFiles(t) {
@@ -1399,12 +1431,11 @@ func TestLightThemeReviewComponents(t *testing.T) {
 		"border = FloatingEdgeBorder,",
 	)
 	expect("ui/components/URSwitch.kt",
-		"darkTheme -> backgroundColor.copy(alpha = 0.5f)",
 		"checked && enabled -> SwitchHighlight",
 		".focusRing(shape = RoundedCornerShape(50), outset = FocusRingOutset)",
 	)
 	expect("ui/theme/Floating.kt",
-		".dropShadow(shape, Shadow(radius = 16.dp, color = FloatingShadow, offset = DpOffset(0.dp, 4.dp)))",
+		"edged = edged.dropShadow(shape, Shadow(radius = 16.dp, color = shadow, offset = DpOffset(0.dp, 4.dp)))",
 		".border(1.dp, hairline, shape)",
 		"object HoverLightenIndication : IndicationNodeFactory {",
 		"hoveredAlpha = 0f,",
@@ -1421,7 +1452,7 @@ func TestLightThemeReviewComponents(t *testing.T) {
 	expect("ui/components/URDialog.kt", "Modifier.floatingEdge(shape)")
 	expect("ui/components/FoldSafeDialogs.kt", "val edge = Modifier.floatingEdge(BottomSheetDefaults.ExpandedShape)")
 	expect("ui/components/AccountSwitcher.kt", ".floatingEdge(RoundedCornerShape(6.dp))")
-	expect("ui/connect/ConnectScreen.kt", ".floatingEdge(BottomSheetDefaults.ExpandedShape)", "shadowElevation = if (FloatingEdgeDrawn) 0.dp else 1.dp,")
+	expect("ui/connect/ConnectScreen.kt", ".floatingEdge(BottomSheetDefaults.ExpandedShape)", "shadowElevation = if (FloatingShadowDrawn) 0.dp else 1.dp,")
 	expect("ui/components/URSnackbarHost.kt", "modifier = Modifier.floatingEdge(shape),")
 	expect("ui/stats/SplitRulesScreen.kt", "color = CautionChip,")
 	expect("ui/connect/ConnectButton.kt",
@@ -1462,11 +1493,11 @@ func TestLightThemeReviewComponents(t *testing.T) {
 // draws none.
 func TestLightThemeConnectShapeOutline(t *testing.T) {
 	palette := lightThemeLoadPalette(t)
-	if got := palette.light["floatingHairline"]; got.expr != "" || got.argb != 0x29101010 {
-		t.Errorf("LightURColors.floatingHairline is %s, want ink at 16%% #29101010", got)
+	if got := palette.light["connectShapeEdge"]; got.expr != "" || got.argb != 0x29101010 || got.argb != palette.light["floatingHairline"].argb {
+		t.Errorf("LightURColors.connectShapeEdge is %s, want the drawer's hairline, ink at 16%% #29101010", got)
 	}
-	if got := palette.dark["floatingHairline"]; got.expr != "" || got.argb>>24 != 0 {
-		t.Errorf("DarkURColors.floatingHairline is %s: the dark theme draws no outline", got)
+	if got := palette.dark["connectShapeEdge"]; got.expr != "" || got.argb>>24 != 0 {
+		t.Errorf("DarkURColors.connectShapeEdge is %s: the dark theme draws no outline", got)
 	}
 	// ink at 16% over the page reads as a light grey
 	over := func(under uint32, over uint32) uint32 {
@@ -1479,7 +1510,7 @@ func TestLightThemeConnectShapeOutline(t *testing.T) {
 		}
 		return 0xFF000000 | rgb
 	}
-	if grey := over(palette.light["pageBackground"].argb, palette.light["floatingHairline"].argb); grey != 0xFFBBBEC2 {
+	if grey := over(palette.light["pageBackground"].argb, palette.light["connectShapeEdge"].argb); grey != 0xFFBBBEC2 {
 		t.Errorf("the outline over the page is #%08X, want the light grey #FFBBBEC2", grey)
 	}
 
@@ -1521,7 +1552,7 @@ func TestLightThemeConnectShapeOutline(t *testing.T) {
 		".clipToBounds()",
 		"painter = painterResource(id = R.drawable.connect_mask),",
 		".zIndex(1f)",
-		"val outlineColor = FloatingHairline",
+		"val outlineColor = ConnectShapeEdge",
 		"if (outlineColor.alpha != 0f) {",
 		"val outlineWidth = 256f / shapeSize.value",
 		"val outline = remember(outlineColor, outlineWidth) { connectShapeOutline(outlineColor, outlineWidth) }",
@@ -1673,6 +1704,179 @@ func TestLightThemeSplashFollowsTheSetting(t *testing.T) {
 	for _, line := range []string{"Android 13 and later", "Android 12 and 12L", "Android 11 and earlier"} {
 		if !strings.Contains(raw, line) {
 			t.Errorf("Appearance.kt no longer explains the splash on %s", line)
+		}
+	}
+}
+
+// The dark theme review (owner, 2026-12-08: "All of it"): the dark palette as
+// its proposed Dark column decides it, pinned with the floors, text at least
+// 4.5:1 and icons and marks at least 3:1 on the page #101010, sheets and
+// dialogs #151515, cards #1C1C1C and a hovered card #242424. Faint text is
+// the secondary grey; the old faint grey is decoration only (faintMark).
+func TestDarkThemeReviewPalette(t *testing.T) {
+	palette := lightThemeLoadPalette(t)
+	decided := map[string]uint32{
+		"pageBackground":         0xFF101010,
+		"barBackground":          0xFF101010,
+		"connectShape":           0xFF1C1C1C,
+		"tintedBackground":       0xFF1C1C1C,
+		"sheetCardBackground":    0xFF1C1C1C,
+		"dialogOverlay":          0x00000000,
+		"dragHandle":             0xFFC8C8C8,
+		"textPrimary":            0xFFFFFFFF,
+		"textOnBackground":       0xFFFFFFFF,
+		"textMuted":              0xFF989898,
+		"textFaint":              0xFF989898,
+		"faintMark":              0xFF5A5A5A,
+		"textDanger":             0xFFFF6C58,
+		"red":                    0xFFFF6C58,
+		"redIcon":                0xFFFF6C58,
+		"statusRed":              0xFFFF6C58,
+		"buttonBlue":             0xFF638BFC,
+		"blueMedium":             0xFF638BFC,
+		"statusBlue":             0xFF2A60FF,
+		"blueDeep":               0xFF2A60FF,
+		"statusGreen":            0xFF87FB67,
+		"green":                  0xFF87FB67,
+		"statusYellow":           0xFFE6EA23,
+		"pink":                   0xFFED8FFF,
+		"navSelected":            0xFFED8FFF,
+		"blueLight":              0xFFD6E6F4,
+		"amber":                  0xFFF5C242,
+		"proGoldText":            0xFFFFE082,
+		"proGoldStrongText":      0xFFFFC400,
+		"referralGoldText":       0xFFFFD76A,
+		"referralGoldStrongText": 0xFFF5B93C,
+		"connectGridNotAdded":    0xFF6B7280,
+		"connectGridLine":        0xFF101010,
+		"chipBackground":         0xFF2B2B2B,
+		"noticeBackground":       0xFF000000,
+		"border":                 0x1FFFFFFF,
+		"floatingHairline":       0x1FFFFFFF,
+		"controlOutline":         0x59FFFFFF,
+		"stepperOutline":         0x59FFFFFF,
+		"connectShapeHover":      0xFF242424,
+		"buttonBlueHover":        0xFF5C81E9,
+		"buttonBluePressed":      0xFF597CE0,
+		"focusRing":              0xFFD6E6F4,
+		"switchHighlight":        0xFFA4C4F4,
+		"fieldText":              0xFFD3D3D3,
+		"onHueFill":              0xFF101010,
+	}
+	for role, want := range decided {
+		got, ok := palette.dark[role]
+		if !ok || got.expr != "" || got.argb != want {
+			t.Errorf("DarkURColors.%s is %s, the dark review decided #%08X", role, got, want)
+		}
+	}
+	// sheets and dialogs: the sheet's #151515 (#101010 lightened 3% in Oklab)
+	for _, role := range []string{"sheetBackground", "dialogBackground"} {
+		if got := palette.dark[role]; got.expr != "DarkPage.lighten(0.03f)" {
+			t.Errorf("DarkURColors.%s is %s, want the sheet's DarkPage.lighten(0.03f), #151515", role, got)
+		}
+	}
+	surfaces := map[string]uint32{"#101010": 0xFF101010, "#151515": 0xFF151515, "#1C1C1C": 0xFF1C1C1C, "#242424": 0xFF242424}
+	floor := func(roles []string, minimum float64) {
+		for _, role := range roles {
+			c := palette.dark[role]
+			if c.expr != "" || c.argb>>24 != 0xFF {
+				t.Errorf("DarkURColors.%s is %s: a text or icon role is opaque", role, c)
+				continue
+			}
+			for name, surface := range surfaces {
+				if ratio := lightThemeContrast(c.argb, surface); ratio < minimum {
+					t.Errorf("DarkURColors.%s %s on %s is %.2f:1, under %.1f:1", role, c, name, ratio, minimum)
+				}
+			}
+		}
+	}
+	floor([]string{
+		"textPrimary", "textOnBackground", "textMuted", "textFaint", "textDanger", "fieldText", "textSubtle",
+		"blueMedium", "blueLight", "pink", "red", "green", "greenStrong", "yellow", "amber",
+		"proGoldText", "proGoldStrongText", "referralGoldText", "referralGoldStrongText", "cautionChip",
+	}, 4.5)
+	floor([]string{
+		"buttonBlue", "navSelected", "redIcon", "statusBlue", "statusGreen", "statusYellow", "statusRed",
+		"mutedCoral", "yellowStrong", "blueDeep", "cursor", "focusRing", "switchHighlight",
+		"connectGridNotAdded", "connectGridEvaluating",
+	}, 3)
+	// a label follows its fill: ink under 24px on the blue (6.0:1), white only
+	// for the 24px bold button label, which keeps 3:1 hovered and pressed
+	if ratio := lightThemeContrast(palette.dark["onHueFill"].argb, palette.dark["buttonBlue"].argb); ratio < 4.5 {
+		t.Errorf("ink on the dark button blue is %.2f:1", ratio)
+	}
+	for _, role := range []string{"buttonBlue", "buttonBlueHover", "buttonBluePressed"} {
+		if ratio := lightThemeContrast(0xFFFFFFFF, palette.dark[role].argb); ratio < 3 {
+			t.Errorf("the white label on the dark %s is %.2f:1", role, ratio)
+		}
+	}
+	// ink on the coral of the swipe's action (6.8:1)
+	if ratio := lightThemeContrast(palette.dark["onHueFill"].argb, palette.dark["red"].argb); ratio < 4.5 {
+		t.Errorf("ink on the dark coral is %.2f:1", ratio)
+	}
+}
+
+// The dark theme review in the components: labels on the fills, the state
+// layers on the ladder, filled controls darkening, the switch without a fade,
+// the field's and outlines' 35%, the faint grey sorted (decoration takes
+// faintMark), the leaderboard dimmed by color, the primary button's spinner
+// white, the sheets' handle, and the hairline on the floating surfaces.
+func TestDarkThemeReviewComponents(t *testing.T) {
+	read := func(rel string) string {
+		return lightThemeKotlin(t, filepath.Join(lightThemeSourceRoot, rel))
+	}
+	expect := func(rel string, lines ...string) {
+		code := read(rel)
+		for _, line := range lines {
+			if !strings.Contains(code, line) {
+				t.Errorf("%s lost %q", rel, line)
+			}
+		}
+	}
+	expect("ui/theme/Theme.kt",
+		"private val URDarkRippleConfiguration = RippleConfiguration(",
+		"pressedAlpha = 0.06f,",
+		"focusedAlpha = 0.05f,",
+		"hoveredAlpha = 0.05f,",
+		"LocalRippleConfiguration provides URDarkRippleConfiguration,",
+	)
+	expect("ui/components/URButton.kt",
+		"val rippleConfiguration = if (style == ButtonStyle.PRIMARY) {",
+		".border(1.dp, borderColor ?: ControlOutline, RoundedCornerShape(12.dp))",
+		"color = if (style == ButtonStyle.PRIMARY) OnAccent else MaterialTheme.colorScheme.secondary,",
+	)
+	if strings.Contains(read("ui/components/URSwitch.kt"), "copy(alpha = 0.5f)") {
+		t.Error("the switch's track still fades under the pointer")
+	}
+	expect("ui/components/SwipeToRevealRow.kt", "tint = OnHueFill", "color = OnHueFill,")
+	expect("ui/components/URTextInput.kt", "else -> ControlOutline", "trackColor = FaintMark,")
+	expect("ui/components/FoldSafeDialogs.kt", "dragHandle = { BottomSheetDefaults.DragHandle(color = DragHandle) },")
+	expect("ui/components/UsageBar.kt", "val usedColor = BlueDeep", "val availableColor = FaintMark")
+	for _, rel := range []string{"ui/stats/ContractStatsScreen.kt", "ui/stats/DnsLookupsSection.kt", "ui/stats/SplitRulesScreen.kt"} {
+		code := read(rel)
+		at := strings.Index(code, ".background(ButtonBlue, shape = RoundedCornerShape(16.dp))")
+		if at < 0 || !strings.Contains(code[at:at+1500], "color = OnHueFill") {
+			t.Errorf("%s draws a small label on the blue in white", rel)
+		}
+	}
+	leaderboard := read("ui/leaderboard/ProtocolLeaderboardTab.kt")
+	if strings.Contains(leaderboard, ".alpha(if (row.measurable) 1f else 0.5f)") || !strings.Contains(leaderboard, "!row.measurable -> TextMuted") {
+		t.Error("the leaderboard still dims an unmeasurable row by its opacity")
+	}
+	expect("ui/theme/Floating.kt",
+		"val FloatingShadowDrawn: Boolean get() = FloatingShadow.alpha != 0f",
+		"edged = edged.border(1.dp, hairline, shape)",
+	)
+	expect("ui/components/URDialog.kt", "if (FloatingShadowDrawn) {", ".floatingEdge(shape)")
+	expect("ui/components/AccountSwitcher.kt", ".shadow(6.dp)\n                                .floatingEdge(RoundedCornerShape(6.dp))")
+	// the faint grey sorted: tracks, dividers and disabled content are
+	// decoration; no track or divider draws in the faint text color
+	for _, rel := range lightThemeAppFiles(t) {
+		code := lightThemeCode(lightThemeRead(t, rel), true)
+		for _, bad := range []string{"trackColor = TextFaint", "HorizontalDivider(color = TextFaint", "!enabled -> TextFaint"} {
+			if strings.Contains(code, bad) {
+				t.Errorf("%s still draws decoration in the faint text color (%s)", rel, bad)
+			}
 		}
 	}
 }

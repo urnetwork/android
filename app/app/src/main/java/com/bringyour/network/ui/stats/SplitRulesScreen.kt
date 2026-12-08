@@ -73,6 +73,7 @@ import com.bringyour.network.ui.components.URButton
 import com.bringyour.network.ui.components.URTextInput
 import com.bringyour.network.utils.SplitRuleHostError
 import com.bringyour.network.utils.SplitRuleHostInput
+import com.bringyour.network.ui.theme.FaintMark
 import com.bringyour.network.ui.theme.BlueLight
 import com.bringyour.network.ui.theme.BlueMedium
 import com.bringyour.network.ui.theme.Green
@@ -86,7 +87,6 @@ import com.bringyour.network.ui.theme.PageBackground
 import com.bringyour.network.ui.theme.OnHueFill
 import com.bringyour.network.ui.theme.CautionChip
 import com.bringyour.network.ui.theme.ButtonBlue
-import com.bringyour.network.ui.theme.OnAccent
 import com.bringyour.network.ui.theme.TextPrimary
 import com.bringyour.network.utils.formatByteCountCompact
 import com.bringyour.network.utils.relativeTime
@@ -375,7 +375,7 @@ fun SplitRulesScreen(
                             pendingCount,
                         ),
                         style = TextStyle(fontSize = 12.sp),
-                        color = OnAccent
+                        color = OnHueFill
                     )
                 }
             }
@@ -779,7 +779,7 @@ private fun SplitRuleEditor(
             Icon(
                 Icons.Filled.Add,
                 contentDescription = stringResource(id = R.string.add),
-                tint = if (validation.isAccepted) Green else TextFaint,
+                tint = if (validation.isAccepted) Green else FaintMark,
                 modifier = Modifier
                     .size(24.dp)
                     .clickable(enabled = validation.isAccepted) {
@@ -899,14 +899,14 @@ private fun AddRuleRow(
         Icon(
             imageVector = Icons.Filled.Add,
             contentDescription = null,
-            tint = if (enabled) Green else TextFaint,
+            tint = if (enabled) Green else FaintMark,
             modifier = Modifier.size(20.dp)
         )
         Spacer(modifier = Modifier.width(8.dp))
         Text(
             text = stringResource(id = R.string.add_a_rule),
             style = MaterialTheme.typography.bodyMedium,
-            color = if (enabled) Green else TextFaint
+            color = if (enabled) Green else FaintMark
         )
     }
 }

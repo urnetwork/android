@@ -43,6 +43,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.bringyour.network.R
 import com.bringyour.network.ui.theme.BlueMedium
+import com.bringyour.network.ui.theme.ControlOutline
+import com.bringyour.network.ui.theme.FaintMark
 import com.bringyour.network.ui.theme.TextDanger
 import com.bringyour.network.ui.theme.TextFaint
 import com.bringyour.network.ui.theme.TextMuted
@@ -79,7 +81,8 @@ fun URTextInput(
     val underlineColor = when {
         !enabled -> Color.Transparent
         isFocused -> BlueMedium
-        else -> TextFaint
+        // a field's resting edge: the control outline
+        else -> ControlOutline
     }
 
     Column {
@@ -144,7 +147,7 @@ fun URTextInput(
                                 .width(16.dp)
                                 .height(16.dp),
                             color = TextMuted,
-                            trackColor = TextFaint,
+                            trackColor = FaintMark,
                             strokeWidth = 2.dp
                         )
                     }

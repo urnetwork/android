@@ -37,7 +37,7 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.unit.dp
 import com.bringyour.network.R
 import com.bringyour.network.ui.POST_LOGIN_INTRO_CLOSE_TAG
-import com.bringyour.network.ui.theme.TextFaint
+import com.bringyour.network.ui.theme.FaintMark
 import com.bringyour.network.ui.theme.TextMuted
 import com.bringyour.network.ui.theme.PageBackground
 import com.bringyour.network.ui.theme.TextPrimary
@@ -144,7 +144,7 @@ fun OnboardingStepBubbles(
                 targetValue = when {
                     current -> TextPrimary
                     index < step -> TextPrimary.copy(alpha = 0.55f)
-                    else -> TextFaint
+                    else -> FaintMark
                 },
                 label = "step-bubble-color"
             )

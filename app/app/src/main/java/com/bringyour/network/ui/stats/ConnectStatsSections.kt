@@ -54,6 +54,7 @@ import com.bringyour.network.ui.Route
 import com.bringyour.network.ui.components.SkeletonGroup
 import com.bringyour.network.ui.components.SkeletonText
 import com.bringyour.network.ui.components.URSwitch
+import com.bringyour.network.ui.theme.FaintMark
 import com.bringyour.network.ui.theme.Green
 import com.bringyour.network.ui.theme.MainBorderBase
 import com.bringyour.network.ui.theme.Red
@@ -609,7 +610,7 @@ private fun DnsStatusRow(
                         color = when {
                             placeholder -> MainBorderBase
                             enabled -> Green
-                            else -> TextFaint.copy(alpha = 0.4f)
+                            else -> FaintMark.copy(alpha = 0.4f)
                         },
                         shape = CircleShape
                     )

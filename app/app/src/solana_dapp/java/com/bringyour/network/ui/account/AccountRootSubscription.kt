@@ -29,8 +29,8 @@ import com.bringyour.network.ui.navigateToUpgrade
 import com.bringyour.network.ui.components.LoginMode
 import com.bringyour.network.ui.components.ShownPlanName
 import com.bringyour.network.ui.shared.viewmodels.Plan
+import com.bringyour.network.ui.theme.FaintMark
 import com.bringyour.network.ui.theme.BlueMedium
-import com.bringyour.network.ui.theme.TextFaint
 import com.bringyour.network.ui.theme.TextMuted
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -87,7 +87,7 @@ fun AccountRootSubscription(
                                 .width(24.dp)
                                 .height(24.dp),
                             color = TextMuted,
-                            trackColor = TextFaint,
+                            trackColor = FaintMark,
                             strokeWidth = 2.dp
                         )
 

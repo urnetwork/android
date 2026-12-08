@@ -74,8 +74,8 @@ import com.bringyour.network.ui.shared.viewmodels.Plan
 import com.bringyour.network.ui.shared.viewmodels.PlanViewModel
 import com.bringyour.network.ui.shared.viewmodels.PostQuantumIdentityViewModel
 import com.bringyour.network.ui.shared.viewmodels.SubscriptionBalanceViewModel
+import com.bringyour.network.ui.theme.FaintMark
 import com.bringyour.network.ui.theme.BlueMedium
-import com.bringyour.network.ui.theme.TextFaint
 import com.bringyour.network.ui.theme.TextMuted
 import com.bringyour.network.ui.wallet.EarningsFormat
 import com.bringyour.network.ui.theme.URNetworkTheme
@@ -494,7 +494,7 @@ fun AccountScreenContent(
                                         .width(16.dp)
                                         .height(16.dp),
                                     color = TextMuted,
-                                    trackColor = TextFaint,
+                                    trackColor = FaintMark,
                                     strokeWidth = 2.dp
                                 )
                             }

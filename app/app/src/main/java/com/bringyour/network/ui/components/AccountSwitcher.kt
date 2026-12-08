@@ -64,7 +64,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import com.bringyour.network.ui.settings.AppearanceToggle
-import com.bringyour.network.ui.theme.FloatingEdgeDrawn
+import com.bringyour.network.ui.theme.FloatingShadowDrawn
 import com.bringyour.network.ui.theme.ProGold
 import com.bringyour.network.ui.theme.ProGoldLight
 import com.bringyour.network.ui.theme.BlueMedium
@@ -231,8 +231,9 @@ fun AccountSwitcherPopup(
                     .focusProperties { canFocus = false }
                     .clickable(onClick = onDismiss)
                     .then(
-                        // the light theme's floating edge; the dark theme's shadow
-                        if (FloatingEdgeDrawn) {
+                        // the floating edge: the light theme's shadow and
+                        // hairline; the dark theme's own shadow, and its hairline
+                        if (FloatingShadowDrawn) {
                             Modifier
                                 .floatingEdge(RoundedCornerShape(6.dp))
                                 .clip(RoundedCornerShape(6.dp))
@@ -240,6 +241,7 @@ fun AccountSwitcherPopup(
                             Modifier
                                 .clip(RoundedCornerShape(6.dp))
                                 .shadow(6.dp)
+                                .floatingEdge(RoundedCornerShape(6.dp))
                         }
                     )
             ) {

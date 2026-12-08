@@ -256,9 +256,26 @@ func TestAppearanceDataColors(t *testing.T) {
 	}
 	themed := appearanceStartFunction(t, colors, "fun themedDataColor(color: Color): Color {")
 	appearanceStartInOrder(t, "themedDataColor", themed,
+		"val argb = color.toArgb()",
 		"if (URTheme.colors.isDark) {",
-		"return color",
-		"lightDataColors.getOrPut(argb) { darkenedForLight(argb) }",
+		"return Color(darkDataColors.getOrPut(argb) { lightenedForDark(argb) })",
+		"return Color(lightDataColors.getOrPut(argb) { darkenedForLight(argb) })",
+	)
+	// the dark theme lightens a color under 3:1 on a card and a hovered card
+	// (dark theme review, 2026-12-08)
+	if !strings.Contains(colors, "private val DARK_DATA_SURFACES = intArrayOf(0xFF1C1C1C.toInt(), 0xFF242424.toInt())") {
+		t.Error("the dark theme's data colors are not held to a card and a hovered card")
+	}
+	lighten := appearanceStartFunction(t, colors, "private fun lightenedForDark(argb: Int): Int {")
+	appearanceStartInOrder(t, "lightenedForDark", lighten,
+		"DARK_DATA_SURFACES.all { surface -> DATA_COLOR_MINIMUM_CONTRAST <= ColorUtils.calculateContrast(candidate, surface) }",
+		"if (passes(candidate)) {",
+		"return argb",
+		"ColorUtils.colorToHSL(candidate, hsl)",
+		"while (!passes(candidate) && hsl[2] < 1f) {",
+		"hsl[2] = (hsl[2] + DATA_COLOR_LIGHTNESS_STEP).coerceAtMost(1f)",
+		"candidate = ColorUtils.HSLToColor(hsl)",
+		"return ColorUtils.setAlphaComponent(candidate, argb ushr 24)",
 	)
 	darken := appearanceStartFunction(t, colors, "private fun darkenedForLight(argb: Int): Int {")
 	appearanceStartInOrder(t, "darkenedForLight", darken,
@@ -456,4 +473,79 @@ func appearanceStartHslToRgb(h float32, s float32, l float32) uint32 {
 		r, g, b = round(c+m), round(m), round(x+m)
 	}
 	return r<<16 | g<<8 | b
+}
+
+// The dark theme's lightening (dark theme review, 2026-12-08): every country
+// color of the sdk (color_hex.go) is at least 3:1 on a card #1C1C1C and a
+// hovered card #242424 once lightened, a step of 0.02 at a time; a color that
+// passes stays as it is, and only the ones under 3:1 change.
+func TestAppearanceDataColorLightening(t *testing.T) {
+	card := uint32(0x1C1C1C)
+	hovered := uint32(0x242424)
+	palette := []uint32{
+		0x0072BB, 0x008A64, 0x00F28D, 0x1098F7, 0x248C89, 0x3A1772, 0x449DD1, 0x586189, 0x596869, 0x60E1E0,
+		0x639A88, 0x64113F, 0x663F46, 0x679436, 0x6B4D57, 0x78C0E0, 0x7B886F, 0x7EE081, 0x7F675B, 0x7FDEFF,
+		0x813405, 0x8179E0, 0x87FB67, 0x8E8DBE, 0x99B2DD, 0x99E8CE, 0x9B4A91, 0xA1CDF4, 0xA4C4F4, 0xA6A57A,
+		0xA864DC, 0xA9E4EF, 0xB41F43, 0xB4CEB3, 0xBAC5B3, 0xBCE5DC, 0xC320D9, 0xC6362F, 0xC874D9, 0xCC3363,
+		0xD38B5D, 0xD45113, 0xD6E6F4, 0xDCD6F7, 0xE07A5F, 0xE1BBC9, 0xE4B363, 0xE5FFDE, 0xE6EA23, 0xEEE8A9,
+		0xF1789B, 0xF25D72, 0xF29E4C, 0xF2B5D4, 0xF2B79F, 0xF2E2D2, 0xF2EDEB, 0xF56E48, 0xF9F871, 0xFA824C,
+		0xFF495C, 0xFF6C58, 0xFF8484, 0xFFABA0, 0xFFC43D, 0xFFCB68,
+	}
+	passes := func(rgb uint32) bool {
+		return 3.0 <= appearanceStartContrast(rgb, card) && 3.0 <= appearanceStartContrast(rgb, hovered)
+	}
+	changed := 0
+	for _, color := range palette {
+		lightened, steps := appearanceStartLighten(color, card, hovered)
+		if !passes(lightened) {
+			t.Errorf("#%06X lightens to #%06X, under 3:1", color, lightened)
+		}
+		if passes(color) {
+			if lightened != color || steps != 0 {
+				t.Errorf("#%06X passes already but lightens to #%06X", color, lightened)
+			}
+			continue
+		}
+		changed++
+		// only its lightness changes: the hue stays, unless it reaches white
+		h0, s0, _ := appearanceStartRgbToHsl(color)
+		h1, s1, l1 := appearanceStartRgbToHsl(lightened)
+		if l1 < 0.95 && 0.2 < s0 && 0.2 < s1 && 12 < math.Abs(float64(h0-h1)) && math.Abs(float64(h0-h1)) < 348 {
+			t.Errorf("#%06X lightens to #%06X: its hue moves from %.0f to %.0f", color, lightened, h0, h1)
+		}
+		t.Logf("#%06X lightens to #%06X in %d steps", color, lightened, steps)
+	}
+	// the review's count: eleven colors change (Germany #663F46 to #985E69)
+	if changed != 11 {
+		t.Errorf("%d country colors lighten, the review's eleven", changed)
+	}
+	t.Logf("%d of %d country colors lighten in the dark theme", changed, len(palette))
+}
+
+// The lightening of DataColors.kt: lightness up 0.02 a step until the color is
+// at least 3:1 on both surfaces, or white. Returns the color and the steps.
+func appearanceStartLighten(color uint32, surfaces ...uint32) (uint32, int) {
+	passes := func(rgb uint32) bool {
+		for _, surface := range surfaces {
+			if appearanceStartContrast(rgb, surface) < 3.0 {
+				return false
+			}
+		}
+		return true
+	}
+	if passes(color) {
+		return color, 0
+	}
+	h, s, l := appearanceStartRgbToHsl(color)
+	candidate := color
+	steps := 0
+	for !passes(candidate) && l < 1 {
+		l += 0.02
+		if 1 < l {
+			l = 1
+		}
+		candidate = appearanceStartHslToRgb(h, s, l)
+		steps++
+	}
+	return candidate, steps
 }

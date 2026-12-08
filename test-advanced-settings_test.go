@@ -1020,7 +1020,7 @@ func TestAdvancedSpeedCheckStop(t *testing.T) {
 	button := advancedKotlin(t, "ui/components/URButton.kt")
 	for _, line := range []string{
 		".border(1.dp, SecondaryButtonBorder, RoundedCornerShape(12.dp))",
-		".border(1.dp, borderColor ?: TextFaint, RoundedCornerShape(12.dp))",
+		".border(1.dp, borderColor ?: ControlOutline, RoundedCornerShape(12.dp))",
 		"Modifier.defaultMinSize(minHeight = 48.dp)",
 	} {
 		if !strings.Contains(button, line) {
