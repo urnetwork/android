@@ -9,6 +9,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.bringyour.network.R
 import com.bringyour.network.TAG
 import com.bringyour.sdk.Api
 import com.bringyour.sdk.AuthCodeLoginArgs
@@ -80,15 +81,17 @@ class AuthCodeLoginSheetViewModel @Inject constructor(
                     if (error != null) {
                         CantReachPrompt.shared.report(error)
                         Log.i(TAG, "authCodeLogin err: ${error.message}")
-                        authCodeLoginError = error.message
-                        onErr(error.message)
+                        // never the call's own error (Sdk.signInErrorText)
+                        val errorMessage = signInFailureMessage(context, error, null, null, context.getString(R.string.auth_code_error))
+                        authCodeLoginError = errorMessage
+                        onErr(errorMessage)
                         isLoading = false
                         return@launch
                     }
 
                     if (result.error != null) {
                         Log.i(TAG, "authCodeLogin result.err: ${result.error.message}")
-                        val errorMessage = signInErrorMessage(context, result.error.code, result.error.message)
+                        val errorMessage = signInFailureMessage(context, null, result.error.code, result.error.message, context.getString(R.string.auth_code_error))
                         authCodeLoginError = errorMessage
                         onErr(errorMessage)
                         isLoading = false

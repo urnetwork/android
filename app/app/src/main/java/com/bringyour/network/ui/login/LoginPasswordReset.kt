@@ -124,7 +124,8 @@ fun LoginPasswordReset(
                 val error = result?.error?.toVerifySendError()
                 if (err != null) {
                     CantReachPrompt.shared.report(err)
-                    passwordResetError = err.message
+                    // never the call's own error (Sdk.signInErrorText)
+                    passwordResetError = signInErrorLine(err.message, null, passwordResetErrorMsg)
                 } else if (passwordResetNotice(result == null, error) != VerifySendNotice.Sent) {
                     resetNotice = passwordResetNotice(result == null, error)
                     nowMillis = System.currentTimeMillis()

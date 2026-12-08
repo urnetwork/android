@@ -59,6 +59,7 @@ import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
 import androidx.navigation.compose.rememberNavController
 import com.bringyour.network.LoginActivity
+import com.bringyour.network.LoginStartupFailure
 import com.bringyour.network.MainApplication
 import com.bringyour.network.PasswordLoginCompletion
 import com.bringyour.network.R
@@ -122,7 +123,14 @@ fun LoginPassword(
                 when (completion) {
                     is PasswordLoginCompletion.Failed -> {
                         inProgress = false
-                        loginError = completion.message ?: loginErrMsg
+                        // a refused password in the server's words, else this
+                        // screen's line; a request that failed never shows its
+                        // own error (Sdk.signInErrorText)
+                        loginError = if (completion.failure == LoginStartupFailure.PASSWORD_AUTH_REQUEST_FAILED) {
+                            signInErrorLine(completion.message, null, loginErrMsg)
+                        } else {
+                            completion.message ?: loginErrMsg
+                        }
                     }
                     is PasswordLoginCompletion.VerificationRequired -> {
                         inProgress = false
