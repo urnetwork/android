@@ -728,8 +728,9 @@ class MainApplication : Application(), Configuration.Provider {
 
     /**
      * The plan and balance poll state the connect screen shows, mirrored by
-     * InsufficientBalanceNoticeEffect so the start connect gate outside the ui
-     * (tile, shortcuts, widget button) matches the in-app swap. Main thread.
+     * InsufficientBalanceNoticeEffect and told to the sdk's start gate
+     * ([feedStartGate]), so a start from outside the ui (tile, shortcuts,
+     * widget button) is decided on the same plan. Main thread.
      *
      * The plan turning Pro, as after a purchase from the client limit
      * prompt, lets a device the limit holds off dial again at once instead of
@@ -750,33 +751,46 @@ class MainApplication : Application(), Configuration.Provider {
             }
             if (changed) {
                 refreshProFeatures()
+                feedStartGate()
             }
         }
     @Volatile
     internal var uiPollingSubscriptionBalance: Boolean = false
+        set(value) {
+            val changed = value != field
+            field = value
+            if (changed) {
+                feedStartGate()
+            }
+        }
 
     /**
-     * The start connect gate shared by every connect surface (see
-     * InsufficientBalancePolicy): out of balance by the contract status or a
-     * fresh account balance, not Supporter, no balance poll. A cached balance
-     * older than START_CONNECT_BALANCE_MAX_AGE_MILLIS is fetched again first
-     * (bounded by START_CONNECT_BALANCE_FETCH_TIMEOUT_MILLIS; a failed fetch
-     * does not block), unless the plan or a poll already decides it.
-     * onResult runs on the main thread, once.
+     * Tells the sdk's start gate of the device's network space
+     * (ConnectStartGate, connect_start_gate.go) what the app reads: the
+     * device's contract status, the last account balance read (the snapshot
+     * every read writes) with its age, the plan (the ui's, or the sdk's once
+     * a balance loaded) and a purchase being confirmed. On each contract
+     * status change, plan or poll change and balance read, and before each
+     * ask ([startConnect]), so its out-of-balance latch sees the balance a
+     * held connection ran into and the balance that came back. Main thread.
      */
-    fun checkStartConnect(onResult: (blocked: Boolean) -> Unit) {
-        com.bringyour.network.ui.connect.checkStartConnect(
-            // the sdk's Pro, not the stored jwt's claim alone: once a balance
-            // loaded it is the server's, and the claim stays stale after a
-            // lapse until the stored jwt renews
-            isProKnown = { uiIsPro || deviceManager.isPro },
-            isPollingSubscriptionBalance = { uiPollingSubscriptionBalance },
-            contractInsufficientBalance = { device?.contractStatus?.insufficientBalance == true },
-            cached = com.bringyour.network.widgets.WidgetSnapshotStore.loadBalance(this),
-            nowMillis = System.currentTimeMillis(),
-            fetch = ::fetchStartConnectBalance,
-            onResult = onResult,
-        )
+    fun feedStartGate() {
+        val current = device ?: return
+        val gate = current.networkSpace?.connectStartGate ?: return
+        gate.setContractInsufficientBalance(current.contractStatus?.insufficientBalance == true)
+        // the sdk's Pro, not the stored jwt's claim alone: once a balance
+        // loaded it is the server's, and the claim stays stale after a lapse
+        // until the stored jwt renews
+        gate.setAccountPro(uiIsPro || deviceManager.isPro)
+        gate.setConfirmingPurchase(uiPollingSubscriptionBalance)
+        com.bringyour.network.widgets.WidgetSnapshotStore.loadBalance(this)?.let { balance ->
+            gate.setAccountBalance(
+                balance.balanceByteCount,
+                balance.openTransferByteCount,
+                balance.isPro,
+                (System.currentTimeMillis() - balance.updatedAtMillis).coerceAtLeast(0L),
+            )
+        }
     }
 
     /**
@@ -792,12 +806,17 @@ class MainApplication : Application(), Configuration.Provider {
     )
 
     /**
-     * The quick connect surfaces' start connect (QuickConnect), through the
-     * same gate: they show connecting from the tap while it fetches the
-     * balance, and re-render on each change. Main thread.
+     * Every connect surface's start connect (the connect screen, QuickConnect),
+     * through the sdk's start gate of the device's network space: they show
+     * connecting from the tap while it reads a stale balance, and re-render
+     * on each change. Main thread.
      */
     internal val startConnect = com.bringyour.network.ui.connect.StartConnect(
-        check = { onResult -> checkStartConnect(onResult) },
+        gate = {
+            feedStartGate()
+            device?.networkSpace?.connectStartGate?.let { com.bringyour.network.ui.connect.SdkStartGate(it) }
+        },
+        postMain = { run -> Handler(Looper.getMainLooper()).post { run() } },
         render = { renderQuickConnect() },
     )
 
@@ -812,61 +831,60 @@ class MainApplication : Application(), Configuration.Provider {
         widgetSnapshotWriter?.quickConnectChanged()
     }
 
-    /** Fetches the account balance again when the cached one is too old to gate on. */
-    fun refreshStartConnectBalanceIfStale() {
+    /**
+     * Reads the account balance again when the last read is over a minute old:
+     * the connect controls show upgrade in place of connect on it, so a stale
+     * zero must not hide connect, and a tap on the tile then finds the start
+     * gate told a current balance. Whether a start is blocked is the sdk's
+     * start gate's, which reads a stale balance itself.
+     */
+    fun refreshAccountBalanceIfStale() {
         val cached = com.bringyour.network.widgets.WidgetSnapshotStore.loadBalance(this)
-        if (!com.bringyour.network.ui.connect.startConnectBalanceFresh(cached, System.currentTimeMillis())) {
-            fetchStartConnectBalance {}
+        val now = System.currentTimeMillis()
+        if (cached != null && cached.updatedAtMillis <= now && now - cached.updatedAtMillis <= 60_000L) {
+            return
         }
+        fetchAccountBalance()
     }
 
     /**
-     * Fetches the subscription balance, publishes it for the widgets and the
-     * connect screen, and calls back on the main thread with it, or with null
-     * when the fetch fails or does not answer in time.
+     * Fetches the subscription balance and publishes it: the widgets and the
+     * connect screen, the start gate, the low-data warning, the subscription
+     * state and the re-engagement test.
      */
-    private fun fetchStartConnectBalance(onBalance: (com.bringyour.network.widgets.WidgetBalanceSnapshot?) -> Unit) {
-        val mainHandler = Handler(Looper.getMainLooper())
-        val first = com.bringyour.network.ui.connect.FirstBalance(onBalance)
+    private fun fetchAccountBalance() {
         // the device read from: its balance goes to that device's subscription state alone
-        val readDevice = device
-        val api = readDevice?.api
-        if (readDevice == null || api == null) {
-            mainHandler.post { first.offer(null) }
-            return
-        }
-        mainHandler.postDelayed(
-            { first.offer(null) },
-            com.bringyour.network.ui.connect.START_CONNECT_BALANCE_FETCH_TIMEOUT_MILLIS,
-        )
+        val readDevice = device ?: return
+        val api = readDevice.api ?: return
         api.subscriptionBalance(com.bringyour.sdk.SubscriptionBalanceCallback { result, err ->
-            val balance = if (err == null && result != null) {
-                com.bringyour.network.widgets.WidgetBalanceSnapshot(
-                    updatedAtMillis = System.currentTimeMillis(),
-                    startBalanceByteCount = result.startBalanceByteCount,
-                    balanceByteCount = result.balanceByteCount,
-                    openTransferByteCount = result.openTransferByteCount,
-                    isPro = result.currentSubscription != null,
-                )
-            } else {
-                null
+            if (err != null || result == null) {
+                return@SubscriptionBalanceCallback
             }
-            mainHandler.post {
-                if (balance != null) {
-                    widgetSnapshotWriter?.publishBalance(balance)
-                        ?: com.bringyour.network.widgets.WidgetSnapshotStore.save(this, balance)
-                }
-                first.offer(balance)
+            val balance = com.bringyour.network.widgets.WidgetBalanceSnapshot(
+                updatedAtMillis = System.currentTimeMillis(),
+                startBalanceByteCount = result.startBalanceByteCount,
+                balanceByteCount = result.balanceByteCount,
+                openTransferByteCount = result.openTransferByteCount,
+                isPro = result.currentSubscription != null,
+            )
+            Handler(Looper.getMainLooper()).post {
+                widgetSnapshotWriter?.publishBalance(balance)
+                    ?: com.bringyour.network.widgets.WidgetSnapshotStore.save(this, balance)
             }
+            // the start gate's latch sees the read now
+            readDevice.networkSpace?.connectStartGate?.setAccountBalance(
+                result.balanceByteCount,
+                result.openTransferByteCount,
+                result.currentSubscription != null,
+                0L,
+            )
             // little data left: the sdk decides, on the callback's thread, as
             // it reads and writes its local state
-            if (err == null && result != null) {
-                showLowDataWarningForBalance(result)
-                // and the subscription state, which takes every balance read
-                publishBalanceRead(readDevice, result)
-                // and the re-engagement test's arm and "what changed" items
-                reengage.planAnswered(result)
-            }
+            showLowDataWarningForBalance(result)
+            // and the subscription state, which takes every balance read
+            publishBalanceRead(readDevice, result)
+            // and the re-engagement test's arm and "what changed" items
+            reengage.planAnswered(result)
         })
     }
 
@@ -3527,6 +3545,9 @@ class MainApplication : Application(), Configuration.Provider {
             Handler(mainLooper).post {
                 updateContractStatus()
                 insufficientBalanceDeviceChanged()
+                // the sdk's start gate latches a refusal past the disconnect
+                // that clears it
+                feedStartGate()
             }
         }
         // the platform's client limit hold, from the device in this process:
