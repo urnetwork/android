@@ -109,9 +109,13 @@ func TestClaimsTotalIsTheSdks(t *testing.T) {
 			t.Errorf("the claims read does not take the sdk's total: %s", want)
 		}
 	}
-	helper := claimsTotalBetween(t, "EarningsViewModel.kt", model, "fun claimsTotalAfterRead(", "\n}")
-	if !strings.Contains(helper, "Sdk.snClaimsTotalAfterRead(prior, answered, claimableRao)") {
-		t.Error("claimsTotalAfterRead does not ask the sdk")
+	for _, want := range []string{
+		"Sdk.snClaimsTotalAfterRead(sdkClaimsTotal(before), answered, claimableRao)",
+		"Sdk.snClaimsTotalReadStarted(sdkClaimsTotal(before))",
+	} {
+		if !strings.Contains(model, want) {
+			t.Errorf("the total is not the sdk's: %s", want)
+		}
 	}
 	if strings.Contains(model, "_totalClaimableRao") {
 		t.Error("the view model keeps a bare total, 0 before any read")
@@ -126,5 +130,16 @@ func TestClaimsTotalNeverReadIsADash(t *testing.T) {
 	}
 	if strings.Contains(tile, "formatAlpha(totalClaimableRao)") {
 		t.Error("the unclaimed tile draws a total never read as 0")
+	}
+}
+
+// A claims read out keeps the last known total (owner, 2026-12-08, through the
+// coordinator: no app blanks it during a re-read; the sdk's
+// SnClaimsTotalReadStarted).
+func TestClaimsTotalRereadKeepsTheTotal(t *testing.T) {
+	model := claimsTotalRead(t, "EarningsViewModel.kt")
+	read := claimsTotalBetween(t, "EarningsViewModel.kt", model, "private suspend fun refreshClaims(): Long {", "s.claims()")
+	if !strings.Contains(read, "_claimsTotal.value = claimsTotalReadStarted(_claimsTotal.value)") {
+		t.Error("the claims read does not keep the total through the sdk while it is out")
 	}
 }
