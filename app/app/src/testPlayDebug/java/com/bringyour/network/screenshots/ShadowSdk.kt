@@ -18,5 +18,20 @@ class ShadowSdk {
         @Implementation
         fun computePriceEquivalent(yearlyAmount: Double, monthlyAmount: Double, minorUnitDigits: Long): PriceEquivalent =
             PriceEquivalent()
+
+        /**
+         * The account name the plan surfaces show (SubscriptionBalanceViewModel.planAccountName, drawn by
+         * PlanAccountNameLine on Account and Connect): the sdk's rule (plan_account.go) as it stands, the
+         * name trimmed, and "" for a guest, a guest's legacy name or no name, where the plan shows alone.
+         */
+        @JvmStatic
+        @Implementation
+        fun planAccountName(networkName: String?, guest: Boolean): String {
+            val name = networkName.orEmpty().trim()
+            return if (guest || guestName.matches(name)) "" else name
+        }
+
+        // a legacy guest network's name: "g" and its network id, with or without the id's dashes
+        private val guestName = Regex("^g[0-9a-f]{8}-?[0-9a-f]{4}-?[0-9a-f]{4}-?[0-9a-f]{4}-?[0-9a-f]{12}$")
     }
 }
