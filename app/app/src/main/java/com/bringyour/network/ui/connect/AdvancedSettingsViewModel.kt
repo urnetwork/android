@@ -98,35 +98,49 @@ data class ProviderSpeedRow(
     val speedProgress: Float = 0f,
 )
 
+/** The measure a speed check takes of a provider: its latency, then its speed. */
+enum class SpeedMetric { LATENCY, SPEED }
+
 /**
- * What a speed check row shows for one of its two measures, its latency or
- * its speed, as an app store shows a download (owner, 2026-12-07: "a progress
- * spinner next to latency and speed to show progress of the test"): its value
- * once measured; a ring filling from 0 to 1 while it is measured; a spinner
- * while a test runs that has yet to reach it, a queued download; and a dash
- * when it was never measured and no test runs.
+ * A speed check row's one indicator, at its right edge (owner, 2026-12-07:
+ * "a single progress spinner. when any meausrement is in progress, show the
+ * spinner for that measurement. when there is no active measurement and a
+ * pending value, show the indefinite spinner"): a ring filling from 0 to 1
+ * while a measure is taken, the indeterminate spinner while a running test
+ * has yet to take one of its values, and nothing otherwise.
  */
-sealed interface SpeedMeasure {
-    data object Measured : SpeedMeasure
-    data class Measuring(val progress: Float) : SpeedMeasure
-    data object Queued : SpeedMeasure
-    data object Idle : SpeedMeasure
+sealed interface SpeedRowIndicator {
+    data class Measuring(val metric: SpeedMetric, val progress: Float) : SpeedRowIndicator
+    data object Queued : SpeedRowIndicator
+    data object None : SpeedRowIndicator
 }
 
-/** The latency's measure in [row], with a test [running] or not. */
-fun latencyMeasure(row: ProviderSpeedRow, running: Boolean): SpeedMeasure = when {
-    row.latencyMillis != null -> SpeedMeasure.Measured
-    row.state == ProviderSpeedRowState.TESTING_LATENCY -> SpeedMeasure.Measuring(row.latencyProgress.coerceIn(0f, 1f))
-    running && row.state == ProviderSpeedRowState.WAITING -> SpeedMeasure.Queued
-    else -> SpeedMeasure.Idle
+/** The indicator of [row], with a test [running] or not. */
+fun speedRowIndicator(row: ProviderSpeedRow, running: Boolean): SpeedRowIndicator = when {
+    row.state == ProviderSpeedRowState.TESTING_LATENCY ->
+        SpeedRowIndicator.Measuring(SpeedMetric.LATENCY, row.latencyProgress.coerceIn(0f, 1f))
+    row.state == ProviderSpeedRowState.TESTING_SPEED ->
+        SpeedRowIndicator.Measuring(SpeedMetric.SPEED, row.speedProgress.coerceIn(0f, 1f))
+    running && row.state == ProviderSpeedRowState.WAITING && (row.latencyMillis == null || row.speedMbps == null) ->
+        SpeedRowIndicator.Queued
+    else -> SpeedRowIndicator.None
 }
 
-/** The speed's measure in [row], with a test [running] or not. */
-fun speedMeasure(row: ProviderSpeedRow, running: Boolean): SpeedMeasure = when {
-    row.speedMbps != null -> SpeedMeasure.Measured
-    row.state == ProviderSpeedRowState.TESTING_SPEED -> SpeedMeasure.Measuring(row.speedProgress.coerceIn(0f, 1f))
-    running && (row.state == ProviderSpeedRowState.WAITING || row.state == ProviderSpeedRowState.TESTING_LATENCY) -> SpeedMeasure.Queued
-    else -> SpeedMeasure.Idle
+/**
+ * The tone of a speed check row's values line: the warning color for a
+ * provider that answered no ping or tested slow, the faint one for values
+ * never measured with no test running, and the secondary one otherwise.
+ */
+enum class SpeedLineTone { NORMAL, FAINT, WARNING }
+
+/** The values line's tone of [row], with a test [running] or not. */
+fun speedLineTone(row: ProviderSpeedRow, running: Boolean): SpeedLineTone = when {
+    row.state == ProviderSpeedRowState.NO_ANSWER -> SpeedLineTone.WARNING
+    row.state == ProviderSpeedRowState.DONE && row.slow -> SpeedLineTone.WARNING
+    !running && row.latencyMillis == null && row.speedMbps == null &&
+        row.state != ProviderSpeedRowState.TESTING_LATENCY && row.state != ProviderSpeedRowState.TESTING_SPEED ->
+        SpeedLineTone.FAINT
+    else -> SpeedLineTone.NORMAL
 }
 
 /**
