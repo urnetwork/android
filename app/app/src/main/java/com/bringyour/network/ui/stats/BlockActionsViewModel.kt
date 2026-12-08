@@ -525,10 +525,19 @@ class BlockActionsViewModel @Inject constructor(
     }
 
     /**
-     * creates a split rule forcing the selected host values to route local
+     * creates a split rule forcing the selected host values to route local.
+     * From the "Route locally" offer ([routeLocally]) the rule is the sdk's
+     * (Sdk.newRouteLocallyOverride): the hosts routed locally and allowed, so
+     * a safety drop the kill switch blocked leaves from this device's address
+     * (owner 2026-12-08: "User's choice wins"). Any other local rule
+     * un-blocks nothing.
      */
-    fun createLocalRule(hosts: List<String>) {
+    fun createLocalRule(hosts: List<String>, routeLocally: Boolean = false) {
         if (hosts.isEmpty() || !canCreateRule) {
+            return
+        }
+        if (routeLocally) {
+            Sdk.newRouteLocallyOverride(Sdk.newId(), listToSdkStringList(hosts))?.let { addOverride(it) }
             return
         }
         val override = BlockActionOverride()

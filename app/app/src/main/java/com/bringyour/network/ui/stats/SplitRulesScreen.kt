@@ -96,6 +96,8 @@ internal data class RuleEditorTarget(
     val candidates: List<String>,
     val selected: Set<String>,
     val ruleId: String?,
+    // a new rule from the "Route locally" offer: its rule is the sdk's
+    val routeLocally: Boolean = false,
 )
 
 /**
@@ -109,6 +111,7 @@ internal fun routeLocalEditorTarget(action: BlockActionUi): RuleEditorTarget? =
             candidates = action.hostValues,
             selected = action.hostValues.toSet(),
             ruleId = null,
+            routeLocally = true,
         )
     } else {
         null
@@ -395,7 +398,7 @@ fun SplitRulesScreen(
             SplitRuleEditor(
                 target = target,
                 onCreate = { hosts ->
-                    blockActionsViewModel.createLocalRule(hosts)
+                    blockActionsViewModel.createLocalRule(hosts, routeLocally = target.routeLocally)
                     editorTarget = null
                 },
                 onUpdate = { ruleId, hosts ->
