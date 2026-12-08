@@ -1,8 +1,12 @@
 package com.bringyour.network.ui.stats
 
+import java.util.concurrent.atomic.AtomicBoolean
+
 /**
- * Main-thread UI projection. Exit changes do not invalidate the action snapshot
- * or its hostname display values. The memo only retains currently displayed rows.
+ * The block action rows as the local traffic list shows them, read off the
+ * main thread one reading at a time (BlockActionsReader). Exit changes do not
+ * invalidate the action snapshot or its hostname display values. The memo only
+ * retains currently displayed rows.
  */
 internal class BlockActionsProjection(
     private val readRows: () -> List<BlockActionUi>,
@@ -44,6 +48,48 @@ internal class BlockActionsProjection(
             }
         }
         if (updated != null) rows = updated
+        return rows
+    }
+}
+
+/**
+ * One block action controller's readings (BlockActionsViewModel's
+ * openLiveUpdates), each made off the main thread, one at a time
+ * (ConflatedSnapshot): the rows when they were asked for since the last
+ * reading ([askRows], a burst of routing decisions), else their exits when
+ * those were ([askExits], the slow tick), else the rows as last read (a
+ * report of the counts alone), so neither the tick nor the counts read every
+ * row through the sdk and collapse its hosts again. The first reading reads
+ * the rows. [askRows] and [askExits] from any thread.
+ */
+internal class BlockActionsReader(private val projection: BlockActionsProjection) {
+    private val rowsAsked = AtomicBoolean(true)
+    private val exitsAsked = AtomicBoolean(false)
+
+    // the rows of the last reading. Read thread only
+    private var rows = emptyList<BlockActionUi>()
+
+    /** The next reading reads the rows, and their exits. */
+    fun askRows() {
+        rowsAsked.set(true)
+    }
+
+    /** The next reading reads the rows' exits. */
+    fun askExits() {
+        exitsAsked.set(true)
+    }
+
+    /** The rows newest first, with their exits. */
+    fun read(): List<BlockActionUi> {
+        rows = when {
+            rowsAsked.getAndSet(false) -> {
+                // the rows' reading reads their exits too
+                exitsAsked.set(false)
+                projection.refreshRows()
+            }
+            exitsAsked.getAndSet(false) -> projection.refreshExits()
+            else -> rows
+        }
         return rows
     }
 }

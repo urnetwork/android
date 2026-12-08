@@ -11,8 +11,10 @@ import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.ProcessLifecycleOwner
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.bringyour.network.ConflatedSnapshot
 import com.bringyour.network.DeviceManager
 import com.bringyour.network.ForegroundDeviceControllerOwner
+import com.bringyour.network.openLiveReadings
 import com.bringyour.network.utils.isIpAddressValue
 import com.bringyour.network.utils.listToSdkStringList
 import com.bringyour.network.utils.sdkStringListToList
@@ -24,6 +26,7 @@ import com.bringyour.sdk.RouteOverride
 import com.bringyour.sdk.Sdk
 import com.bringyour.sdk.Sub
 import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -137,9 +140,31 @@ data class AppSplitRuleUi(
         get() = mode == AppRuleMode.INCLUDED
 }
 
+/** One reading of the block action controller: its actions newest first, with their exits, and its counts. */
+private class BlockActionsReading(
+    val actions: List<BlockActionUi>,
+    val allowedCount: Int,
+    val blockedCount: Int,
+)
+
+/** One reading of the overrides in force: the host rules, the app rules, and whether an edit can land. */
+private class BlockActionOverridesReading(
+    val splitRules: List<SplitRuleUi>,
+    val appRules: List<AppSplitRuleUi>,
+    val canCreateRule: Boolean,
+)
+
 /**
  * Publishes the live block action window, block stats, and the block
- * action overrides, split into host rules ("split rules") and app rules
+ * action overrides, split into host rules ("split rules") and app rules.
+ *
+ * Every reading is the window's actions with their hosts and exits, or the
+ * overrides with their hosts collapsed, thousands of calls over JNI, which
+ * the open, each burst and each edit made on the main thread (Play Android
+ * vitals: anr-eb145c6b, the main thread in BlockActionViewController's
+ * getBlockStats under openLiveUpdates; factury crash/android A12): every one
+ * is read off the main thread and published on it, as the throughput screen's
+ * are (openLiveReadings, ConflatedSnapshot).
  */
 @HiltViewModel
 class BlockActionsViewModel @Inject constructor(
@@ -162,10 +187,15 @@ class BlockActionsViewModel @Inject constructor(
     // the exit-attribution re-poll (see openLiveUpdates); canceled with the
     // rest of the live updates
     private var exitAttributionJob: Job? = null
-    private val actionProjection = BlockActionsProjection(
-        readRows = { readBlockActions() },
-        readExits = { readDestinationExits() },
-        collapseHosts = { collapseHosts(it) },
+    // the open controller's readings, off the main thread
+    private var liveSnapshot: ConflatedSnapshot<BlockActionsReading>? = null
+    // the overrides' readings, off the main thread, for as long as the view
+    // model lives: the rules show whether or not a controller is open
+    private val overridesSnapshot = ConflatedSnapshot(
+        scope = viewModelScope,
+        readContext = Dispatchers.Default,
+        read = { readOverrides() },
+        publish = { publishOverrides(it) },
     )
 
     /**
@@ -234,7 +264,7 @@ class BlockActionsViewModel @Inject constructor(
     fun isRuleActive(mode: AppRuleMode): Boolean = appRulePartition.isRuleActive(mode)
 
     init {
-        updateOverrides()
+        overridesSnapshot.request()
         processLifecycle.addObserver(this)
         controllerOwner.setForeground(
             processLifecycle.currentState.isAtLeast(Lifecycle.State.STARTED)
@@ -261,11 +291,10 @@ class BlockActionsViewModel @Inject constructor(
      * foreground app.
      */
     private fun setupDevice(device: DeviceLocal?) {
-        actionProjection.clear()
         blockActions = listOf()
         allowedCount = 0
         blockedCount = 0
-        updateOverrides()
+        overridesSnapshot.request()
         controllerOwner.setDevice(device)
     }
 
@@ -274,30 +303,38 @@ class BlockActionsViewModel @Inject constructor(
         viewControllerDevice = device
         blockActionVc = vc
 
-        subs.add(vc.addBlockActionsListener {
-            // Coalesce bursts into one rebuild: this fires per routing
-            // decision (many/sec while browsing) and the full list rebuild
-            // plus per-host JNI is otherwise wasted every time.
-            blockActionsUpdateJob?.cancel()
-            blockActionsUpdateJob = viewModelScope.launch {
-                delay(BLOCK_ACTIONS_COALESCE_MILLIS)
-                updateBlockActions()
-            }
-        })
-        subs.add(vc.addBlockActionStatsListener {
-            viewModelScope.launch {
-                updateBlockStats()
-            }
-        })
-        subs.add(device.addBlockActionOverridesChangeListener {
-            viewModelScope.launch {
-                updateOverrides()
-            }
-        })
-        vc.start()
-        updateBlockActions()
-        updateBlockStats()
-        updateOverrides()
+        // one controller's readings: its rows or their exits when asked for
+        // since the last reading, and its counts
+        val reader = BlockActionsReader(
+            BlockActionsProjection(
+                readRows = { readBlockActions(vc) },
+                readExits = { readDestinationExits() },
+                collapseHosts = { collapseHosts(it) },
+            )
+        )
+        liveSnapshot = openLiveReadings(
+            scope = viewModelScope,
+            readContext = Dispatchers.Default,
+            read = { readLive(vc, reader) },
+            publish = { publishLive(it) },
+            subscribe = { request ->
+                subs.add(vc.addBlockActionsListener {
+                    // Coalesce bursts into one reading: this fires per routing
+                    // decision (many/sec while browsing) and the full list
+                    // rebuild plus per-host JNI is otherwise wasted every time.
+                    blockActionsUpdateJob?.cancel()
+                    blockActionsUpdateJob = viewModelScope.launch {
+                        delay(BLOCK_ACTIONS_COALESCE_MILLIS)
+                        reader.askRows()
+                        request()
+                    }
+                })
+                subs.add(vc.addBlockActionStatsListener { request() })
+                subs.add(device.addBlockActionOverridesChangeListener { overridesSnapshot.request() })
+            },
+            start = { vc.start() },
+        )
+        overridesSnapshot.request()
 
         // keep the exit attribution live: flows re-race and rebind between
         // block-action events, so the join is refreshed on a slow tick as
@@ -308,9 +345,11 @@ class BlockActionsViewModel @Inject constructor(
             while (true) {
                 delay(5_000L)
                 if (blockActions.isNotEmpty()) {
-                    // Only the live join changes on this timer; do not fetch all
-                    // SDK rows or run per-row hostname collapse through JNI.
-                    blockActions = actionProjection.refreshExits()
+                    // Only the live join changes on this timer: the reading
+                    // reads the exits only, not every SDK row or its hostname
+                    // collapse through JNI.
+                    reader.askExits()
+                    liveSnapshot?.request()
                 }
             }
         }
@@ -318,6 +357,10 @@ class BlockActionsViewModel @Inject constructor(
     }
 
     private fun closeLiveUpdates(device: DeviceLocal, vc: BlockActionViewController) {
+        // a reading under way is not published; the closed controller still
+        // answers it
+        liveSnapshot?.close()
+        liveSnapshot = null
         blockActionsUpdateJob?.cancel()
         blockActionsUpdateJob = null
         exitAttributionJob?.cancel()
@@ -332,9 +375,22 @@ class BlockActionsViewModel @Inject constructor(
         }
     }
 
-    private fun updateBlockActions() {
-        if (blockActionVc == null) return
-        blockActions = actionProjection.refreshRows()
+    /** One reading of the open controller. Off the main thread, one at a time. */
+    private fun readLive(vc: BlockActionViewController, reader: BlockActionsReader): BlockActionsReading {
+        val actions = reader.read()
+        val stats = vc.blockStats
+        return BlockActionsReading(
+            actions = actions,
+            allowedCount = (stats?.allowedCount ?: 0L).toInt(),
+            blockedCount = (stats?.blockedCount ?: 0L).toInt(),
+        )
+    }
+
+    /** A reading of the open controller, on the main thread. */
+    private fun publishLive(reading: BlockActionsReading) {
+        blockActions = reading.actions
+        allowedCount = reading.allowedCount
+        blockedCount = reading.blockedCount
     }
 
     private fun readDestinationExits(): Map<String, Set<String>> {
@@ -354,8 +410,7 @@ class BlockActionsViewModel @Inject constructor(
         return exitsByIp
     }
 
-    private fun readBlockActions(): List<BlockActionUi> {
-        val vc = blockActionVc ?: return emptyList()
+    private fun readBlockActions(vc: BlockActionViewController): List<BlockActionUi> {
         val items = mutableListOf<BlockActionUi>()
         val list = vc.blockActions
         if (list != null) {
@@ -391,14 +446,11 @@ class BlockActionsViewModel @Inject constructor(
         return items.reversed()
     }
 
-    private fun updateBlockStats() {
-        val vc = blockActionVc ?: return
-        val stats = vc.blockStats
-        allowedCount = (stats?.allowedCount ?: 0L).toInt()
-        blockedCount = (stats?.blockedCount ?: 0L).toInt()
-    }
-
-    private fun updateOverrides() {
+    /**
+     * One reading of the overrides in force. Off the main thread, one at a
+     * time: the list and each rule's host collapse are calls over JNI.
+     */
+    private fun readOverrides(): BlockActionOverridesReading {
         // the current device, not viewControllerDevice: during a device swap
         // that is still the retired device until its controller closes
         val list = deviceManager.blockActionOverrides
@@ -441,17 +493,26 @@ class BlockActionsViewModel @Inject constructor(
                 }
             }
         }
-        splitRules = hostRules
-        appRules = appSplitRules
+        return BlockActionOverridesReading(
+            splitRules = hostRules,
+            appRules = appSplitRules,
+            // wherever an edit can land: the live device, or the persisted
+            // list, which can exist before its first rule does
+            canCreateRule = deviceManager.device != null ||
+                deviceManager.asyncLocalState?.localState != null,
+        )
+    }
+
+    /** A reading of the overrides, on the main thread. */
+    private fun publishOverrides(reading: BlockActionOverridesReading) {
+        splitRules = reading.splitRules
+        appRules = reading.appRules
         appRulePartition = AppSplitRulePolicy.partition(
-            rules = appSplitRules,
+            rules = reading.appRules,
             appIdSelector = { it.appId },
             modeSelector = { it.mode },
         )
-        // wherever an edit can land: the live device, or the persisted list,
-        // which can exist before its first rule does
-        canCreateRule = deviceManager.device != null ||
-            deviceManager.asyncLocalState?.localState != null
+        canCreateRule = reading.canCreateRule
     }
 
     /**
@@ -548,9 +609,7 @@ class BlockActionsViewModel @Inject constructor(
         persisted: (BlockActionOverrideList?) -> BlockActionOverrideList?,
     ) {
         deviceManager.editBlockActionOverridesInBackground(live, persisted) {
-            viewModelScope.launch {
-                updateOverrides()
-            }
+            overridesSnapshot.request()
         }
     }
 
