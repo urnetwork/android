@@ -500,8 +500,8 @@ func TestAdvancedValuesAreTheSdks(t *testing.T) {
 		"controllerSub = vc.addListener { next ->",
 		"viewModelScope.launch(Dispatchers.Main) {",
 		"if (controller === vc) {",
-		"snapshot = next?.takeIf { it.loaded }",
-		"vc.snapshot?.takeIf { it.loaded }?.let { snapshot = it }",
+		"snapshot = next",
+		"snapshot = vc.snapshot",
 		"removeDeviceChangeListener = deviceManager.addDeviceChangeListener {",
 		"if (editorOpen && deviceManager.device !== controllerDevice) {",
 		"controllerSub?.close()",
@@ -1075,8 +1075,9 @@ func TestAdvancedEditorReadsOnlyTheController(t *testing.T) {
 		"private fun openController() {",
 		"val vc = device.openAdvancedSettingsViewController() ?: return",
 		"controllerSub = vc.addListener { next ->",
-		"snapshot = next?.takeIf { it.loaded }",
+		"snapshot = next",
 		"vc.start()",
+		"snapshot = vc.snapshot",
 		"private fun closeController() {",
 		"controllerSub?.close()",
 		"snapshot = null",
@@ -1108,5 +1109,25 @@ func TestAdvancedEditorReadsOnlyTheController(t *testing.T) {
 	row := advancedFunction(t, ui, "fun AdvancedSettingsRow(")
 	if strings.Contains(row, "selectedLocation") {
 		t.Error("the Advanced row still takes the connection's location")
+	}
+}
+
+// The editor draws the panel's readout as soon as the panel opens
+// (GetSnapshot right after opening), before its first event, so it never
+// opens empty; the sdk's first readout carries the local state's settings.
+// The listener's snapshots follow, each drawn as it is: the app gates none on
+// Loaded.
+func TestAdvancedEditorDrawsTheFirstSnapshotAtOnce(t *testing.T) {
+	model := advancedKotlin(t, "ui/connect/AdvancedSettingsViewModel.kt")
+	open := advancedFunction(t, model, "private fun openController(")
+	advancedContainsInOrder(t, "openController", open,
+		"val vc = device.openAdvancedSettingsViewController() ?: return",
+		"controllerSub = vc.addListener { next ->",
+		"snapshot = next",
+		"vc.start()",
+		"snapshot = vc.snapshot",
+	)
+	if strings.Contains(model, "it.loaded") || strings.Contains(model, ".loaded") {
+		t.Error("the editor waits for a loaded snapshot before it draws")
 	}
 }
