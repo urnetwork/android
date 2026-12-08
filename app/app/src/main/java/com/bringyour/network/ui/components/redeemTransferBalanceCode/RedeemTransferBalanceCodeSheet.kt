@@ -48,6 +48,8 @@ fun RedeemTransferBalanceCodeSheet(
     val transportErrorMsg = stringResource(id = R.string.balance_code_transport_error)
     val invalidCodeMsg = stringResource(id = R.string.balance_code_invalid_message)
     val alreadyRedeemedMsg = stringResource(id = R.string.balance_code_already_redeemed_message)
+    // another network redeemed the code: never the data line above
+    val redeemedElsewhereMsg = stringResource(id = R.string.balance_code_redeemed_elsewhere_message)
     // a discounted gift pack's year the server refused for this account (owner
     // 2026-11-30): the code is good, for someone else
     val ownGiftMsg = stringResource(id = R.string.gift_redeem_error_own_gift)
@@ -111,6 +113,7 @@ fun RedeemTransferBalanceCodeSheet(
                             val msg = when (failure) {
                                 is RedeemBalanceCodeFailure.Transport -> transportErrorMsg
                                 is RedeemBalanceCodeFailure.AlreadyRedeemed -> alreadyRedeemedMsg
+                                is RedeemBalanceCodeFailure.RedeemedElsewhere -> redeemedElsewhereMsg
                                 is RedeemBalanceCodeFailure.Invalid -> invalidCodeMsg
                                 is RedeemBalanceCodeFailure.OwnGift -> ownGiftMsg
                                 is RedeemBalanceCodeFailure.WelcomeOffer -> welcomeOfferGiftMsg

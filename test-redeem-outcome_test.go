@@ -115,3 +115,42 @@ func TestRedeemViewModelMapsTheSdksOutcome(t *testing.T) {
 		}
 	}
 }
+
+// A code another network redeemed (the sdk's redeemed_elsewhere: in practice
+// a gift someone else used) has its own failure and line
+// (balance_code_redeemed_elsewhere_message), in every Android catalog. It read
+// as "already redeemed", whose line says the data is on this balance.
+func TestRedeemSheetWordsAnotherNetworksCode(t *testing.T) {
+	model := redeemOutcomeKotlin(t, redeemOutcomeViewModel)
+	for _, snippet := range []string{
+		"object RedeemedElsewhere : RedeemBalanceCodeFailure()",
+		"Sdk.BalanceCodeRedeemOutcomeRedeemedElsewhere -> RedeemBalanceCodeFailure.RedeemedElsewhere",
+	} {
+		if !strings.Contains(model, snippet) {
+			t.Errorf("RedeemTransferBalanceCodeViewModel.kt: missing %q", snippet)
+		}
+	}
+	sheet := redeemOutcomeKotlin(t, "app/app/src/main/java/com/bringyour/network/ui/components/redeemTransferBalanceCode/RedeemTransferBalanceCodeSheet.kt")
+	for _, snippet := range []string{
+		"val redeemedElsewhereMsg = stringResource(id = R.string.balance_code_redeemed_elsewhere_message)",
+		"is RedeemBalanceCodeFailure.RedeemedElsewhere -> redeemedElsewhereMsg",
+	} {
+		if !strings.Contains(sheet, snippet) {
+			t.Errorf("RedeemTransferBalanceCodeSheet.kt: missing %q", snippet)
+		}
+	}
+
+	_, source, _, ok := runtime.Caller(0)
+	if !ok {
+		t.Fatal("cannot locate the Android source")
+	}
+	for _, values := range []string{"values", "values-de", "values-ja", "values-ar"} {
+		catalog, err := os.ReadFile(filepath.Join(filepath.Dir(source), "app/app/src/main/res", values, "strings.xml"))
+		if err != nil {
+			t.Fatal(err)
+		}
+		if !strings.Contains(string(catalog), `<string name="balance_code_redeemed_elsewhere_message">`) {
+			t.Errorf("%s/strings.xml: no balance_code_redeemed_elsewhere_message", values)
+		}
+	}
+}

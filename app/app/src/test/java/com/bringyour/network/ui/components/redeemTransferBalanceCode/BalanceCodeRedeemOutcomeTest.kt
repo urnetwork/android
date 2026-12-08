@@ -49,7 +49,7 @@ class BalanceCodeRedeemOutcomeTest {
     /** Only redeemed is a credit: a data code already held is never a new credit. */
     @Test
     fun noOtherOutcomeIsACredit() {
-        for (outcome in listOf("already_redeemed", "invalid", "unknown", "own_gift", "welcome_offer", null)) {
+        for (outcome in listOf("already_redeemed", "redeemed_elsewhere", "invalid", "unknown", "own_gift", "welcome_offer", null)) {
             assertNull("$outcome", redeemedBalanceCodeFor(outcome, fiveGib, null))
         }
     }
@@ -58,6 +58,8 @@ class BalanceCodeRedeemOutcomeTest {
     fun sdkOutcomesMapToTheUiFailures() {
         assertNull(redeemFailureForOutcome("redeemed"))
         assertEquals(RedeemBalanceCodeFailure.AlreadyRedeemed, redeemFailureForOutcome("already_redeemed"))
+        // another network's code: its own line, never the data line
+        assertEquals(RedeemBalanceCodeFailure.RedeemedElsewhere, redeemFailureForOutcome("redeemed_elsewhere"))
         assertEquals(RedeemBalanceCodeFailure.Invalid, redeemFailureForOutcome("invalid"))
         assertEquals(RedeemBalanceCodeFailure.Transport, redeemFailureForOutcome("unknown"))
         assertEquals(RedeemBalanceCodeFailure.OwnGift, redeemFailureForOutcome("own_gift"))
