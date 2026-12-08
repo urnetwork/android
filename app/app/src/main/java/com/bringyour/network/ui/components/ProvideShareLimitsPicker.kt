@@ -30,6 +30,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import com.bringyour.network.R
+import com.bringyour.network.ui.theme.FloatingEdgeBorder
 import com.bringyour.network.ui.theme.MainTintedBackgroundBase
 import com.bringyour.network.ui.theme.TextMuted
 import com.bringyour.network.ui.theme.TextPrimary
@@ -189,6 +190,8 @@ private fun ProvideShareLimitRow(
             expanded = expanded,
             onDismissRequest = { expanded = false },
             containerColor = MainTintedBackgroundBase,
+            // the light theme's floating hairline
+            border = FloatingEdgeBorder,
         ) {
             options.forEach { (value, optionLabel) ->
                 DropdownMenuItem(

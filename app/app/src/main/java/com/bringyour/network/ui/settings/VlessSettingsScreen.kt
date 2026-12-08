@@ -63,6 +63,7 @@ import com.bringyour.network.ui.components.URSwitch
 import com.bringyour.network.ui.components.URTextInput
 import com.bringyour.network.ui.components.URTextInputLabel
 import com.bringyour.network.ui.components.tabletReadableColumn
+import com.bringyour.network.ui.theme.FloatingEdgeBorder
 import com.bringyour.network.ui.theme.MainTintedBackgroundBase
 import com.bringyour.network.ui.theme.TextFaint
 import com.bringyour.network.ui.theme.TextMuted
@@ -516,6 +517,8 @@ private fun VlessPicker(
                 expanded = expanded,
                 onDismissRequest = { expanded = false },
                 containerColor = MainTintedBackgroundBase,
+                // the light theme's floating hairline
+                border = FloatingEdgeBorder,
             ) {
                 options.forEach { option ->
                     DropdownMenuItem(
