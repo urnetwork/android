@@ -2,6 +2,7 @@ package com.bringyour.network.ui.stats
 
 import com.bringyour.network.R
 import com.bringyour.network.utils.formatByteRate
+import com.bringyour.sdk.ProviderDemandView
 import com.bringyour.sdk.ProviderStatusViewController
 import com.bringyour.sdk.Sdk
 import java.text.NumberFormat
@@ -90,19 +91,11 @@ data class ProviderStatusUi(
      */
     val lastFetchError: String = "",
     /**
-     * this device is one of the network's provider clients in the last poll
-     */
-    val hasStatus: Boolean = false,
-    /**
      * the server's reason code (`Sdk.ProviderStatusReason*`) and its English
      * text, "" without a status
      */
     val reason: String = "",
     val reasonText: String = "",
-    /**
-     * false when the server could not read the histogram
-     */
-    val hasAppearances: Boolean = false,
     /**
      * oldest first; the last is the current, partial minute
      */
@@ -126,6 +119,12 @@ data class ProviderStatusUi(
      */
     val unpaidEpoch: Long = 0,
     val unpaidByteCount: Long = 0,
+    /**
+     * what the demand area shows: the sdk's rule (Sdk.providerDemandViewFor)
+     * over this same read, so the area, the bars and the "Why?" come from one
+     * poll
+     */
+    val display: ProviderStatusDisplay = ProviderStatusDisplay(ProviderDemandState.LOADING, why = false),
 ) {
     companion object {
         val Empty = ProviderStatusUi()
@@ -137,15 +136,19 @@ data class ProviderStatusUi(
             // the network's, with or without a status for this device
             val unpaidEpoch = vc.providedEpoch
             val unpaidByteCount = vc.unpaidByteCount
-            // read one status object, so the reason, the numbers and the
-            // histogram all come from the same poll
+            // read one status object, so the reason, the numbers, the
+            // histogram and the demand area all come from the same poll
             val status = vc.providerStatus
-                ?: return ProviderStatusUi(
-                    loaded = loaded,
-                    lastFetchError = lastFetchError,
-                    unpaidEpoch = unpaidEpoch,
-                    unpaidByteCount = unpaidByteCount,
-                )
+            val display = providerStatusDisplay(
+                Sdk.providerDemandViewFor(loaded, lastFetchError.isNotEmpty(), status)
+            )
+            status ?: return ProviderStatusUi(
+                loaded = loaded,
+                lastFetchError = lastFetchError,
+                unpaidEpoch = unpaidEpoch,
+                unpaidByteCount = unpaidByteCount,
+                display = display,
+            )
 
             val rankingNumbers = mutableListOf<ProviderRankingNumberUi>()
             status.ranking?.let { list ->
@@ -199,10 +202,8 @@ data class ProviderStatusUi(
             return ProviderStatusUi(
                 loaded = loaded,
                 lastFetchError = lastFetchError,
-                hasStatus = true,
                 reason = status.reason ?: "",
                 reasonText = status.reasonText ?: "",
-                hasAppearances = appearances != null,
                 appearancesPerMinute = appearancesPerMinute,
                 rankingNumbers = rankingNumbers,
                 country = status.country?.let {
@@ -216,13 +217,14 @@ data class ProviderStatusUi(
                 providedUnpaid = provided?.payout == Sdk.ProviderStatusProvidedUnpaid,
                 unpaidEpoch = unpaidEpoch,
                 unpaidByteCount = unpaidByteCount,
+                display = display,
             )
         }
     }
 }
 
 /**
- * What the demand chart area shows.
+ * What the demand chart area shows (the sdk's ProviderDemandArea*).
  */
 enum class ProviderDemandState {
     // before the first successful poll
@@ -253,25 +255,27 @@ data class ProviderStatusDisplay(
 )
 
 /**
- * The states of the provider status under the provider plots. The chart area
- * always shows while providing is enabled, so the layout does not jump: it
- * says loading or unavailable until there is a histogram to draw.
+ * The chart area's state from the sdk's demand view (ProviderDemandView, one
+ * rule for every app): the area shows while providing is enabled, so the
+ * layout does not jump, and says loading or unavailable until there is a
+ * histogram to draw.
  */
-fun providerStatusDisplay(status: ProviderStatusUi): ProviderStatusDisplay {
-    return when {
-        !status.loaded && status.lastFetchError.isEmpty() ->
-            ProviderStatusDisplay(ProviderDemandState.LOADING, why = false)
-        !status.loaded ->
-            ProviderStatusDisplay(ProviderDemandState.UNAVAILABLE, why = false, retry = true)
-        !status.hasStatus ->
-            ProviderStatusDisplay(ProviderDemandState.UNAVAILABLE, why = false)
-        !status.hasAppearances ->
-            ProviderStatusDisplay(ProviderDemandState.UNAVAILABLE, why = true, retry = true)
-        status.appearancesPerMinute.all { it <= 0L } ->
-            ProviderStatusDisplay(ProviderDemandState.EMPTY, why = true)
-        else ->
-            ProviderStatusDisplay(ProviderDemandState.BARS, why = true)
+fun providerStatusDisplay(view: ProviderDemandView?): ProviderStatusDisplay {
+    view ?: return ProviderStatusDisplay(ProviderDemandState.LOADING, why = false)
+    return providerStatusDisplay(view.area ?: "", view.showsWhy, view.offersRetry)
+}
+
+/** The sdk's area, one of Sdk.ProviderDemandArea*, as the chart's state. */
+fun providerStatusDisplay(area: String, showsWhy: Boolean, offersRetry: Boolean): ProviderStatusDisplay {
+    val demand = when (area) {
+        Sdk.ProviderDemandAreaLoading -> ProviderDemandState.LOADING
+        Sdk.ProviderDemandAreaUnavailable -> ProviderDemandState.UNAVAILABLE
+        Sdk.ProviderDemandAreaEmpty -> ProviderDemandState.EMPTY
+        Sdk.ProviderDemandAreaBars -> ProviderDemandState.BARS
+        // an area a newer sdk names that this app cannot draw
+        else -> ProviderDemandState.UNAVAILABLE
     }
+    return ProviderStatusDisplay(demand, why = showsWhy, retry = offersRetry)
 }
 
 /**
