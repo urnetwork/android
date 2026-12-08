@@ -2116,3 +2116,60 @@ func TestDialogsDrawTheAppsCard(t *testing.T) {
 		}
 	}
 }
+
+// ------------------------------------------------------------- the chevrons
+
+// Every row's chevron is the readable faint grey, textFaint (#989898 in
+// dark), in both themes, never the decoration grey or another (owner,
+// 2026-12-08: "Readable gray on all"): the chevrons pointing right, up or
+// down, on rows, expanding headers and pickers. A left chevron is a top bar's
+// back button. A link's chevron takes its link's colour: the blue redeem and
+// points links on Account, and the stuck mock location's error line. The
+// empty states' illustrations stay decoration.
+func TestRowChevronsAreTheReadableGrey(t *testing.T) {
+	palette := lightThemeLoadPalette(t)
+	if faint := palette.dark["textFaint"]; faint.argb != 0xFF989898 {
+		t.Errorf("the dark theme's faint text is %s, not #989898", faint)
+	}
+	chevron := regexp.MustCompile(`Icons\.(?:AutoMirrored\.)?(?:Filled|Outlined|Rounded|Sharp|TwoTone|Default)\.(?:KeyboardArrowRight|KeyboardArrowUp|KeyboardArrowDown|ChevronRight|ArrowForwardIos|NavigateNext|ExpandMore|ExpandLess)\b`)
+	links := map[string]int{
+		"AccountScreen.kt BlueMedium":                            2,
+		"MockLocationSection.kt MaterialTheme.colorScheme.error": 1,
+	}
+	seen := map[string]int{}
+	chevrons := 0
+	for _, rel := range lightThemeAppFiles(t) {
+		code := lightThemeCode(lightThemeRead(t, rel), true)
+		for _, call := range lightThemeCalls(code, "Icon") {
+			if !chevron.MatchString(call[0]) {
+				continue
+			}
+			chevrons++
+			tint := lightThemeNamedArgs(call[0])["tint"]
+			if tint == "TextFaint" {
+				continue
+			}
+			link := filepath.Base(rel) + " " + tint
+			if _, ok := links[link]; ok {
+				seen[link]++
+				continue
+			}
+			if tint == "" {
+				tint = "the content colour"
+			}
+			t.Errorf("%s draws a chevron in %s, not the readable faint grey (TextFaint)", rel, tint)
+		}
+	}
+	if chevrons < 30 {
+		t.Fatalf("found %d chevrons: the scan lost them", chevrons)
+	}
+	for link, count := range links {
+		if seen[link] != count {
+			t.Errorf("%d link chevrons in %s, not %d", seen[link], link, count)
+		}
+	}
+	navRow := lightThemeKotlin(t, filepath.Join(lightThemeSourceRoot, "ui/components/URNavListItem.kt"))
+	if !strings.Contains(navRow, "imageVector = actionIcon,\n            contentDescription = null,\n            tint = TextFaint") {
+		t.Error("URNavListItem draws its chevron in another grey")
+	}
+}

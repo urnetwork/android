@@ -64,6 +64,7 @@ import com.bringyour.network.ui.theme.TopBarTitleTextStyle
 import com.bringyour.network.ui.theme.URNetworkTheme
 import com.bringyour.network.ui.theme.PageBackground
 import com.bringyour.network.ui.theme.TextPrimary
+import com.bringyour.network.ui.theme.TextFaint
 
 /**
  * Account -> Settings -> Licenses: the data attributions and open source
@@ -257,7 +258,7 @@ private fun LicenseRow(
         Icon(
             Icons.AutoMirrored.Filled.KeyboardArrowRight,
             contentDescription = null,
-            tint = TextMuted
+            tint = TextFaint
         )
     }
 }

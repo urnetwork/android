@@ -52,6 +52,7 @@ import com.bringyour.network.ui.theme.BlueMedium
 import com.bringyour.network.ui.theme.TextMuted
 import com.bringyour.network.ui.theme.Yellow
 import com.bringyour.network.ui.theme.TextPrimary
+import com.bringyour.network.ui.theme.TextFaint
 import com.bringyour.sdk.Sdk
 
 private fun normalizeNetworkHost(raw: String): String {
@@ -490,7 +491,7 @@ private fun NetworkApiDialog(
                 Icon(
                     Icons.AutoMirrored.Filled.KeyboardArrowRight,
                     contentDescription = null,
-                    tint = TextMuted
+                    tint = TextFaint
                 )
             }
 
@@ -516,7 +517,7 @@ private fun NetworkApiDialog(
                 Icon(
                     Icons.AutoMirrored.Filled.KeyboardArrowRight,
                     contentDescription = null,
-                    tint = TextMuted
+                    tint = TextFaint
                 )
             }
         }

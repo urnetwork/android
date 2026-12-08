@@ -124,6 +124,7 @@ import com.bringyour.network.ui.theme.Green
 import com.bringyour.network.ui.theme.PageBackground
 import com.bringyour.network.ui.theme.MediumOverlay
 import com.bringyour.network.ui.theme.TextPrimary
+import com.bringyour.network.ui.theme.TextFaint
 import com.bringyour.network.ui.upgrade.SubscriptionManageLine
 import com.bringyour.network.ui.wallet.BittensorKeyScreenRequests
 import com.bringyour.network.ui.wallet.BittensorKeySignOut
@@ -920,7 +921,7 @@ private fun SettingsScreen(
                 Icon(
                     imageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight,
                     contentDescription = null,
-                    tint = TextMuted
+                    tint = TextFaint
                 )
             }
 
@@ -1161,7 +1162,7 @@ private fun SettingsScreen(
                 Icon(
                     imageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight,
                     contentDescription = null,
-                    tint = TextMuted
+                    tint = TextFaint
                 )
             }
 
@@ -1301,7 +1302,7 @@ private fun SettingsScreen(
                         Icon(
                             imageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight,
                             contentDescription = null,
-                            tint = TextMuted
+                            tint = TextFaint
                         )
                     }
 
@@ -1369,7 +1370,7 @@ private fun SettingsScreen(
                 Icon(
                     imageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight,
                     contentDescription = null,
-                    tint = TextMuted
+                    tint = TextFaint
                 )
             }
 
@@ -1396,7 +1397,7 @@ private fun SettingsScreen(
                 Icon(
                     imageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight,
                     contentDescription = null,
-                    tint = TextMuted
+                    tint = TextFaint
                 )
             }
 
@@ -1422,7 +1423,7 @@ private fun SettingsScreen(
                 Icon(
                     imageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight,
                     contentDescription = null,
-                    tint = TextMuted
+                    tint = TextFaint
                 )
             }
 
@@ -1452,7 +1453,7 @@ private fun SettingsScreen(
                     Icon(
                         imageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight,
                         contentDescription = null,
-                        tint = TextMuted
+                        tint = TextFaint
                     )
                 }
 
@@ -1871,6 +1872,7 @@ private fun SettingsScreen(
                 Icon(
                     Icons.AutoMirrored.Filled.KeyboardArrowRight,
                     contentDescription = null,
+                    tint = TextFaint,
                 )
             }
 
@@ -1890,6 +1892,7 @@ private fun SettingsScreen(
                 Icon(
                     Icons.AutoMirrored.Filled.KeyboardArrowRight,
                     contentDescription = null,
+                    tint = TextFaint,
                 )
             }
 
@@ -1933,6 +1936,7 @@ private fun SettingsScreen(
                     Icon(
                         Icons.AutoMirrored.Filled.KeyboardArrowRight,
                         contentDescription = null,
+                        tint = TextFaint,
                     )
                 }
             }
@@ -1973,6 +1977,7 @@ private fun SettingsScreen(
                 Icon(
                     Icons.AutoMirrored.Filled.KeyboardArrowRight,
                     contentDescription = null,
+                    tint = TextFaint,
                 )
             }
 

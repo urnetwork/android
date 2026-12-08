@@ -45,6 +45,7 @@ import com.bringyour.network.ui.shared.viewmodels.PlanViewModel
 import com.bringyour.network.ui.shared.viewmodels.SubscriptionBalanceViewModel
 import com.bringyour.network.ui.theme.BlueMedium
 import com.bringyour.network.ui.theme.TextMuted
+import com.bringyour.network.ui.theme.TextFaint
 import com.bringyour.sdk.Sdk
 import java.text.DateFormat
 import java.util.Date
@@ -412,6 +413,7 @@ private fun PaymentInProgressEntry(invoice: CryptoInvoiceSnapshot, setActive: (B
         Icon(
             Icons.AutoMirrored.Filled.KeyboardArrowRight,
             contentDescription = null,
+            tint = TextFaint,
             modifier = Modifier.size(20.dp)
         )
     }
