@@ -9,6 +9,20 @@ import com.bringyour.network.sidecar.sidecarSurfaceRuns
 import com.bringyour.network.sidecar.sidecarSurfaceShows
 import com.bringyour.network.ui.bot.BotRead
 
+/** T4's limits, a settings object rather than constants (QD-702). */
+internal data class ModelsScreenSettings(
+    // the most globs the models key's allow holds: the core's ModelsKeySettings.AllowMaxCount, past which SetSettings
+    // is refused and the old allow stays; the core's default, mirrored here until the sdk answers it (AN-101)
+    val allowMaxCount: Int,
+) {
+    companion object {
+        fun default() = ModelsScreenSettings(allowMaxCount = 64)
+    }
+}
+
+/** An allow list being edited that holds more names than the models key takes. */
+internal data class ModelsAllowOver(val count: Int, val maxCount: Int)
+
 /** One part of T4, read on its own. */
 internal sealed interface ModelsPart<out T> {
     data object Loading : ModelsPart<Nothing>
@@ -32,6 +46,8 @@ internal data class ModelsUi(
     val pulls: Map<String, ModelPull> = mapOf(),
     // the allow list as the person edits it, by the entries' names; null while not editing
     val allowEdit: Set<String>? = null,
+    // the list being edited holds more names than the key takes: Save sends nothing
+    val allowOver: ModelsAllowOver? = null,
     // a model whose removal waits for the person's yes
     val confirmRemove: String? = null,
     // a change to the models key is on its way
@@ -49,7 +65,10 @@ internal data class ModelsUi(
  * screen reads the catalog, the key and the pulls again; a key changed
  * elsewhere shows at the next read.
  */
-internal class ModelsScreenModel(private val post: (() -> Unit) -> Unit) {
+internal class ModelsScreenModel(
+    private val post: (() -> Unit) -> Unit,
+    private val settings: ModelsScreenSettings,
+) {
     var ui by mutableStateOf(ModelsUi())
         private set
 
@@ -141,26 +160,33 @@ internal class ModelsScreenModel(private val post: (() -> Unit) -> Unit) {
     /** Opens the allow list for editing, each model it allows now chosen. */
     fun editAllow() {
         val catalog = readyCatalog() ?: return
-        val settings = readySettings() ?: return
+        val key = readySettings() ?: return
         if (ui.changing) return
-        ui = ui.copy(allowEdit = catalog.entries.filter { modelsAllowed(it, settings.allow) }.map { it.name }.toSet())
+        ui = withAllowEdit(catalog.entries.filter { modelsAllowed(it, key.allow) }.map { it.name }.toSet())
     }
 
     fun toggleAllow(name: String) {
         val editing = ui.allowEdit ?: return
         if (ui.changing || entryOf(name) == null) return
-        ui = ui.copy(allowEdit = if (name in editing) editing - name else editing + name)
+        ui = withAllowEdit(if (name in editing) editing - name else editing + name)
     }
 
     fun cancelAllow() {
-        if (!ui.changing) ui = ui.copy(allowEdit = null)
+        if (!ui.changing) ui = withAllowEdit(null)
     }
 
-    /** Saves the models chosen: each one's every name, so each effort of it runs. */
+    /**
+     * Saves the models chosen: each one's every name, so each effort of it
+     * runs. A list past the key's bound is not sent, since the core would
+     * refuse it whole and keep the old one: the person chooses fewer, or
+     * allows every model.
+     */
     fun saveAllow() {
         val editing = ui.allowEdit ?: return
         val catalog = readyCatalog() ?: return
-        change(ModelsChange.Allow(modelsAllowOf(catalog.entries, editing)), ModelsAct.ALLOW)
+        val globs = modelsAllowOf(catalog.entries, editing)
+        if (settings.allowMaxCount < globs.size) return
+        change(ModelsChange.Allow(globs), ModelsAct.ALLOW)
     }
 
     /** Allows every model, those the catalog lists later included. */
@@ -259,14 +285,21 @@ internal class ModelsScreenModel(private val post: (() -> Unit) -> Unit) {
         opened.setSettings(change) { answer ->
             post {
                 if (asked != generation) return@post
-                ui = ui.copy(
-                    changing = false,
-                    allowEdit = if (act == ModelsAct.ALLOW && answer is BotRead.Ok) null else ui.allowEdit,
-                    failed = if (answer is BotRead.Failed) act else null,
-                )
+                if (act == ModelsAct.ALLOW && answer is BotRead.Ok) ui = withAllowEdit(null)
+                ui = ui.copy(changing = false, failed = if (answer is BotRead.Failed) act else null)
                 read(Read.SETTINGS)
             }
         }
+    }
+
+    /** The ui with the allow list being edited set, and whether it holds more names than the key takes. */
+    private fun withAllowEdit(editing: Set<String>?): ModelsUi {
+        val catalog = readyCatalog()
+        val count = if (editing != null && catalog != null) modelsAllowOf(catalog.entries, editing).size else 0
+        return ui.copy(
+            allowEdit = editing,
+            allowOver = if (settings.allowMaxCount < count) ModelsAllowOver(count, settings.allowMaxCount) else null,
+        )
     }
 
     private fun entryOf(name: String): ModelEntry? = readyCatalog()?.let { modelsEntryOf(it.entries, name) }
@@ -300,7 +333,13 @@ internal class ModelsScreenModel(private val post: (() -> Unit) -> Unit) {
             }
         }
         when (kind) {
-            Read.CATALOG -> opened.catalog { answer -> deliver(answer) { ui = ui.copy(catalog = it.part()) } }
+            Read.CATALOG -> opened.catalog { answer ->
+                deliver(answer) {
+                    ui = ui.copy(catalog = it.part())
+                    // the names a model allows by may have changed under the list being edited
+                    if (ui.allowEdit != null) ui = withAllowEdit(ui.allowEdit)
+                }
+            }
             Read.SETTINGS -> opened.settings { answer ->
                 deliver(answer) {
                     val settings = it.part()

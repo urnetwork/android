@@ -46,7 +46,8 @@ class ModelsScreenModelTest {
     }
 
     private val posted = ArrayDeque<() -> Unit>()
-    private val model = ModelsScreenModel(post = { posted += it })
+    // the key's bound made small, so a few models pass it: qwen's three names and glm's one fill it
+    private val model = ModelsScreenModel(post = { posted += it }, settings = ModelsScreenSettings.default().copy(allowMaxCount = 4))
 
     private fun drain() {
         while (posted.isNotEmpty()) posted.removeFirst()()
@@ -249,6 +250,67 @@ class ModelsScreenModelTest {
         assertEquals(setOf("chutes-qwen3.8-27b", "nearai-glm-5"), model.ui.allowEdit)
         model.cancelAllow()
         assertNull(model.ui.allowEdit)
+    }
+
+    @Test
+    fun anAllowListPastTheKeysBoundIsSaidAndNotSent() {
+        val models = FakeModels()
+        ready(models, settings(allow = listOf("chutes-qwen3.8-27b", "nearai-glm-5")))
+        model.editAllow()
+        // four names: at the bound
+        assertNull(model.ui.allowOver)
+        // five: past it, said before saving, and nothing is sent
+        model.toggleAllow("gemma-3-1b")
+        assertEquals(ModelsAllowOver(count = 5, maxCount = 4), model.ui.allowOver)
+        model.saveAllow()
+        assertEquals(listOf<String>(), models.calls)
+        // every model is one name, whatever the catalog holds
+        model.allowEvery()
+        assertEquals(listOf("set:${ModelsChange.Allow(listOf("*"))}"), models.calls)
+        models.answer("set:${ModelsChange.Allow(listOf("*"))}", BotRead.Ok(Unit))
+        drain()
+        assertNull(model.ui.allowEdit)
+        assertNull(model.ui.allowOver)
+        models.answer("settings", BotRead.Ok(settings(allow = listOf("*"))))
+        drain()
+        models.calls.clear()
+        // fewer chosen: within it again, and sent
+        model.editAllow()
+        assertEquals(ModelsAllowOver(count = 8, maxCount = 4), model.ui.allowOver)
+        for (name in listOf("gemma-3-4b", "gemma-3-1b", "openrouter-kimi-k3", "chutes-deepseek-v4")) model.toggleAllow(name)
+        assertNull(model.ui.allowOver)
+        model.saveAllow()
+        val change = ModelsChange.Allow(listOf("chutes-qwen3.8-27b-low", "chutes-qwen3.8-27b", "chutes-qwen3.8-27b-high", "nearai-glm-5"))
+        assertEquals(listOf("set:$change"), models.calls)
+        // a list the save failed stays to edit, and Cancel forgets it
+        models.answer("set:$change", BotRead.Failed(""))
+        drain()
+        model.toggleAllow("gemma-3-1b")
+        assertEquals(ModelsAllowOver(count = 5, maxCount = 4), model.ui.allowOver)
+        model.cancelAllow()
+        assertNull(model.ui.allowOver)
+    }
+
+    @Test
+    fun aCatalogReadWhileTheListIsEditedCountsItsNamesAgain() {
+        val models = FakeModels()
+        ready(models, settings(allow = listOf("chutes-qwen3.8-27b")))
+        model.editAllow()
+        assertNull(model.ui.allowOver)
+        model.toggleAllow("nearai-glm-5")
+        assertNull(model.ui.allowOver)
+        // shown again, the catalog is read: qwen now runs at two more efforts, past the bound
+        model.setVisible(false)
+        model.setVisible(true)
+        val wider = qwen.copy(names = qwen.names + listOf("chutes-qwen3.8-27b-max", "chutes-qwen3.8-27b-min"))
+        models.answer("catalog", BotRead.Ok(catalog.copy(entries = listOf(absent, whole, wider, glm, kimi, busy))))
+        drain()
+        assertEquals(ModelsAllowOver(count = 6, maxCount = 4), model.ui.allowOver)
+    }
+
+    @Test
+    fun theKeysBoundIsTheCoresByDefault() {
+        assertEquals(64, ModelsScreenSettings.default().allowMaxCount)
     }
 
     @Test

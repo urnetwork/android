@@ -54,7 +54,7 @@ import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.hilt.navigation.compose.hiltViewModel
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import com.bringyour.network.R
 import com.bringyour.network.sidecar.sidecarStateWords
@@ -124,7 +124,7 @@ internal fun ModelsFrame(ui: ModelsUi, actions: ModelsActions, choosable: (Model
                         Icon(Icons.AutoMirrored.Filled.KeyboardArrowLeft, stringResource(id = R.string.back))
                     }
                 },
-                colors = TopAppBarDefaults.centerAlignedTopAppBarColors(containerColor = Black),
+                colors = TopAppBarDefaults.topAppBarColors(containerColor = Black),
             )
         },
     ) { padding ->
@@ -290,8 +290,17 @@ private fun ModelsAllow(catalog: ModelsCatalog, settings: ModelsSettings, ui: Mo
             }
             if (editing != null) {
                 Text(stringResource(id = R.string.models_allow_line), style = MaterialTheme.typography.bodySmall, color = TextMuted)
+                // the key holds so many names: past them the network refuses the list whole and keeps the old one
+                ui.allowOver?.let { over ->
+                    Text(
+                        pluralStringResource(R.plurals.models_allow_too_many, over.count, over.count, over.maxCount),
+                        modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
+                        style = MaterialTheme.typography.bodySmall,
+                        color = Amber,
+                    )
+                }
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
-                    URButton(onClick = actions::saveAllow, enabled = !ui.changing, isProcessing = ui.changing) { style ->
+                    URButton(onClick = actions::saveAllow, enabled = !ui.changing && ui.allowOver == null, isProcessing = ui.changing) { style ->
                         Text(stringResource(id = R.string.save), style = style)
                     }
                     TextButton(onClick = actions::allowEvery, enabled = !ui.changing) {

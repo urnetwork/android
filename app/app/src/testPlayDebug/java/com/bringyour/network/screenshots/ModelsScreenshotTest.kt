@@ -10,6 +10,7 @@ import com.bringyour.network.ui.bot.models.ModelPrices
 import com.bringyour.network.ui.bot.models.ModelPull
 import com.bringyour.network.ui.bot.models.ModelPullState
 import com.bringyour.network.ui.bot.models.ModelsActions
+import com.bringyour.network.ui.bot.models.ModelsAllowOver
 import com.bringyour.network.ui.bot.models.ModelsCatalog
 import com.bringyour.network.ui.bot.models.ModelsFrame
 import com.bringyour.network.ui.bot.models.ModelsMode
@@ -26,7 +27,8 @@ import org.robolectric.annotation.Config
  * phone, the TEE models with their labels, prices and disclosure lines, one
  * the network may not use, a direct model, and the rows still coming. The
  * content is drawn from a fixed state, not the sdk: the view model's Models()
- * is the ScreenModel tests' to cover.
+ * is the ScreenModel tests' to cover. At the compact width alone, the allow
+ * list being edited past the number of names the models key holds.
  */
 class ModelsScreenshotTest : ScreenshotTest() {
 
@@ -45,6 +47,10 @@ class ModelsScreenshotTest : ScreenshotTest() {
     @Test
     @Config(qualifiers = WindowSizes.COMPACT_HEIGHT)
     fun compactHeight() = capture("models-compact-height")
+
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun anAllowListPastTheKeysBound() = capture("models-allow-over-compact", allowOver)
 
     private val noActions = object : ModelsActions {
         override fun retry() = Unit
@@ -151,10 +157,16 @@ class ModelsScreenshotTest : ScreenshotTest() {
     private fun choosable(entry: ModelEntry): Boolean =
         entry.unavailable.isEmpty() && (entry.kind != ModelKind.LOCAL || entry.local?.state == ModelFileState.WHOLE)
 
-    private fun capture(name: String) {
+    // every model chosen, at more names than the key holds: said before Save, which waits
+    private val allowOver = sample.copy(
+        allowEdit = catalog.entries.map { it.name }.toSet(),
+        allowOver = ModelsAllowOver(count = 70, maxCount = 64),
+    )
+
+    private fun capture(name: String, ui: ModelsUi = sample) {
         compose.setContent {
             AppWindow(viewModels, TopLevelScaffoldRoutes.BOT_CONTAINER) {
-                ModelsFrame(ui = sample, actions = noActions, choosable = ::choosable, onBack = {})
+                ModelsFrame(ui = ui, actions = noActions, choosable = ::choosable, onBack = {})
             }
         }
         compose.captureWindow(name)

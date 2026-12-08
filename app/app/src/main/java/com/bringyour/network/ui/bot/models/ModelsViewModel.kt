@@ -34,7 +34,7 @@ class ModelsViewModel @Inject constructor(
 ) : ViewModel() {
     private val worker: ExecutorService = Executors.newCachedThreadPool { Thread(it, "models") }
 
-    internal val model = ModelsScreenModel(post = { block -> viewModelScope.launch { block() } })
+    internal val model = ModelsScreenModel(post = { block -> viewModelScope.launch { block() } }, settings = ModelsScreenSettings.default())
 
     private var bound: SdkModelsController? = null
 
