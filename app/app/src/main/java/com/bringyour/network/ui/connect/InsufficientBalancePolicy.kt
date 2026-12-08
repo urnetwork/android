@@ -55,34 +55,6 @@ internal fun insufficientBalanceGate(
     isPollingSubscriptionBalance: Boolean,
 ): Boolean = insufficientBalance && currentPlan != Plan.Supporter && !isPollingSubscriptionBalance
 
-/**
- * The last account balance fetched from the server has nothing left: none
- * available and none held in open contracts (which return what they do not
- * use). Unknown (never fetched, or signed out) and Supporter are never
- * exhausted. The contract status only reports insufficient balance while a
- * connection is up and the SDK clears it with the destination, so this is
- * what the connect controls show from the disconnected state. Whether a start
- * connect is blocked is the sdk's start gate's, which reads the balance only
- * fresh.
- */
-internal fun accountBalanceExhausted(balance: WidgetBalanceSnapshot?): Boolean =
-    balance != null &&
-        !balance.isPro &&
-        balance.balanceByteCount <= 0 &&
-        balance.openTransferByteCount <= 0
-
-/**
- * The insufficient balance the connect controls show. The contract status
- * always counts; the account balance counts only before a connection is
- * requested, so the held-traffic state stays tied to what the connection
- * itself reports.
- */
-internal fun displayInsufficientBalance(
-    contractInsufficientBalance: Boolean,
-    accountBalanceExhausted: Boolean,
-    connectRequested: Boolean,
-): Boolean = contractInsufficientBalance || (!connectRequested && accountBalanceExhausted)
-
 internal enum class QuickConnectStep {
     /** The request matches the current state: nothing to do. */
     NONE,

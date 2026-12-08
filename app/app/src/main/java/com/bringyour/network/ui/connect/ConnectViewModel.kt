@@ -122,6 +122,14 @@ internal constructor(
     private val _connectStatus = MutableStateFlow(ConnectStatus.DISCONNECTED)
     val connectStatus: StateFlow<ConnectStatus> = _connectStatus
 
+    private val _outOfBalanceUpgrade = MutableStateFlow(false)
+
+    /**
+     * The connect controls are the upgrade, "Insufficient balance", as the
+     * sdk's snapshot decides ([ConnectController.outOfBalanceUpgrade]).
+     */
+    val outOfBalanceUpgrade: StateFlow<Boolean> = _outOfBalanceUpgrade
+
     var selectedLocation by mutableStateOf<ConnectLocation?>(null)
         private set
 
@@ -622,6 +630,8 @@ internal constructor(
 
     private fun updateConnectionStatus() {
         viewModelScope.launch { checkConnectFailure() }
+        // the snapshot's upgrade, read with its display state
+        _outOfBalanceUpgrade.value = connectVc?.outOfBalanceUpgrade ?: false
         connectVc?.let { vc ->
             // the sdk's display state, read with the status: the line draws it
             vc.displayState?.let { ConnectDisplayState.fromString(it) }?.let { state ->
