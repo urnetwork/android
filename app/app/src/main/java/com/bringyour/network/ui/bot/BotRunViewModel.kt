@@ -12,6 +12,7 @@ import com.bringyour.network.sidecar.SidecarSdkAccess
 import com.bringyour.network.sidecar.SidecarSubs
 import com.bringyour.network.sidecar.executeOrDrop
 import com.bringyour.network.sidecar.sidecarAnswerOf
+import com.bringyour.network.ui.bot.agents.BotHarnessHolder
 import com.bringyour.sdk.Sdk
 import com.bringyour.sdk.Sidecar
 import com.bringyour.sdk.SidecarAgentsListener
@@ -44,6 +45,7 @@ class BotRunViewModel @Inject constructor(
     @ApplicationContext private val context: Context,
     private val host: SidecarHost,
     private val access: SidecarSdkAccess,
+    private val harnesses: BotHarnessHolder,
 ) : ViewModel() {
 
     internal val settings = BotRunSettings.default()
@@ -61,6 +63,7 @@ class BotRunViewModel @Inject constructor(
                 host = host,
                 access = access,
                 scope = viewModelScope,
+                harnesses = harnesses,
             )
         },
         decode = BotEvents::decode,
@@ -154,6 +157,7 @@ private class SdkBotRunController(
     private val host: SidecarHost,
     private val access: SidecarSdkAccess,
     private val scope: CoroutineScope,
+    private val harnesses: BotHarnessHolder,
 ) : BotRunController {
     private val subs = SidecarSubs()
 
@@ -198,6 +202,8 @@ private class SdkBotRunController(
                 opened.addListener(SidecarHarnessListener { json -> runCatching { listener.onEvent(json.orEmpty()) } })
             }
             harness = opened
+            // T8 reads an agent's runs through it, never opening a Harness of its own
+            harnesses.publish(sidecar, opened) { closed }
         }
         BotRead.Ok(Unit)
     }
@@ -312,6 +318,8 @@ private class SdkBotRunController(
     // the Harness's agents end with the Sidecar
     override fun close() {
         closed = true
+        // after closed: a Harness opened from here on is never published, so none outlives this controller in T8
+        harness?.let(harnesses::forget)
         worker.executeOrDrop { subs.close() }
     }
 

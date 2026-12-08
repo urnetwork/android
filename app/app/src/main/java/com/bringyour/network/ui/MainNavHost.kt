@@ -146,6 +146,7 @@ import com.bringyour.network.ui.connect.ConnectViewModel
 import com.bringyour.network.ui.feedback.FeedbackScreen
 import com.bringyour.network.ui.feedback.RateUrnetworkScreen
 import com.bringyour.network.ui.bot.agents.BotAgentsFeedRoute
+import com.bringyour.network.ui.bot.agents.BotAgentsPane
 import com.bringyour.network.ui.bot.agents.botAgentsScreens
 import com.bringyour.network.ui.bot.BotHomeScreen
 import com.bringyour.network.ui.bot.balance.ComputeBalanceScreen
@@ -1848,6 +1849,7 @@ fun MainNavContent(
                         openModels = { navController.navigate(Route.BotModels) },
                         openBalance = { navController.navigate(Route.BotBalance) },
                         openAgents = { navController.navigate(BotAgentsFeedRoute) },
+                        agentsPane = { modifier -> BotAgentsPane(navController, modifier) },
                     )
                 }
                 composable<Route.BotModels>(

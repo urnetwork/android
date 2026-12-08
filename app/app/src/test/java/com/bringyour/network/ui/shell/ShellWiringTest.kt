@@ -80,6 +80,8 @@ class ShellWiringTest {
         assertTrue(bot.contains("startDestination = Route.BotHome,"))
         assertTrue(bot.contains("BotHomeScreen("))
         assertTrue(bot.contains("openAgents = { navController.navigate(BotAgentsFeedRoute) },"))
+        // T5 beside the run on a wide window
+        assertTrue(bot.contains("agentsPane = { modifier -> BotAgentsPane(navController, modifier) },"))
         assertTrue(bot.contains("botAgentsScreens(navController)"))
         assertTrue(between(host, "composable<Route.SupportConversation>(", "composable<Route.GuestConversion>")
             .contains("SupportConversationScreen(openFeedback = openFeedbackSurvey)"))

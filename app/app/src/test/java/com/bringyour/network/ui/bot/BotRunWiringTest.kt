@@ -34,7 +34,7 @@ class BotRunWiringTest {
 
     @Test
     fun theBotTabOpensTheRun() {
-        assertTrue(source("BotHomeScreen.kt").contains("BotRunScreen(openModels = openModels, openBalance = openBalance)"))
+        assertTrue(source("BotHomeScreen.kt").contains("BotRunScreen(openModels = openModels, openBalance = openBalance, openAgents = openAgents)"))
         assertFalse(source("BotHomeScreen.kt").contains("SidecarAreaScreen"))
     }
 
@@ -99,9 +99,9 @@ class BotRunWiringTest {
         // the session's Work: its bar, its plan cards and T25
         val work = used.filter { it.startsWith("bot_work_") }
         assertEquals(31, work.size)
-        // and the app's shared words, with the Models pill's T4 title
+        // and the app's shared words, with the Models pill's T4 title and the agent pill's before its count is read
         assertEquals(
-            setOf("back", "cancel", "collapsed", "expanded", "models_title", "no", "send", "try_again", "yes"),
+            setOf("back", "cancel", "collapsed", "expanded", "models_title", "no", "send", "support_agents", "try_again", "yes"),
             used - own.toSet() - work.toSet(),
         )
         val base = catalogs.getValue("values")
