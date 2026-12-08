@@ -43,8 +43,11 @@ class LocalizedUiTextTest {
 
     private val ui = "main/java/com/bringyour/network/ui"
 
-    // never shipped: unit tests, device tests and the fixtures they share
-    private val testSourceSets = setOf("test", "testPlay", "testCryptoPay", "androidTest", "acceptanceShared")
+    // never shipped: unit tests (the JVM screenshot tests in testPlayDebug among them), device tests and the
+    // fixtures they share
+    private val testSourceSets = setOf(
+        "test", "testPlay", "testPlayDebug", "testCryptoPay", "androidTest", "androidTestGithub", "acceptanceShared",
+    )
 
     // content description literals that are never spoken, as "<path under src>: <literal>"
     // with the reason; none so far, and an entry that matches nothing fails
