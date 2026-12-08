@@ -1347,6 +1347,7 @@
     <string name="referral_bonus_applied">Zastosowano bonus polecający</string>
     <string name="referral_code">Kod polecający</string>
     <string name="referral_code_capped">Ten kod został już wykorzystany</string>
+    <string name="referral_code_check_failed">Nie udało się sprawdzić tego kodu. Zostanie sprawdzony podczas tworzenia sieci.</string>
     <string name="referral_code_optional">Kod polecający (opcjonalnie)</string>
     <string name="referral_network">Sieć poleceń</string>
     <string name="referral_network_updated">Zaktualizowano sieć poleceń</string>
@@ -1355,7 +1356,7 @@
     <string name="referral_panel_none">Jeszcze nie masz znajomych. Udostępnij swój kod i zobacz, jak pojawia się korona. 👑</string>
     <string name="referral_points">Punkty za polecenia</string>
     <string name="referral_royal_welcome">Królewskie powitanie!</string>
-    <string name="referral_royal_welcome_detail">Polecenie potwierdzone — ty i twój znajomy otrzymujecie po +%1$d GiB dziennie darmowych danych, na całe życie.</string>
+    <string name="referral_royal_welcome_bonuses">Polecenie potwierdzone — otrzymujesz +%1$d GiB dziennie, a twój znajomy +%2$d GiB dziennie darmowych danych, na całe życie.</string>
     <string name="referral_royalty">Polecasz po królewsku!</string>
     <string name="referral_share_message">Dołącz do mnie w URnetwork! Pobierz aplikację i wpisz kod polecający %1$s przy rejestracji.</string>
     <string name="referrals">Polecenia</string>
@@ -1740,6 +1741,7 @@
     <string name="verification_code_sent_2">Kod weryfikacyjny został wysłany.</string>
     <string name="verified_project_on">Zweryfikowany projekt na %1$s</string>
     <string name="verify_error">Coś poszło nie tak. Spróbuj ponownie.</string>
+    <string name="verify_input_invalid">Wystąpił problem z uwierzytelnieniem twojego kodu weryfikacyjnego.</string>
     <string name="verify_seeker">Zweryfikuj Seeker</string>
     <string name="verify_seeker_token_btn">Zweryfikuj token zamówienia przedpremierowego Seeker</string>
     <string name="verify_send_error">Błąd</string>

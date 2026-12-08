@@ -1347,6 +1347,7 @@
     <string name="referral_bonus_applied">Bonasi ya rufaa imetumika</string>
     <string name="referral_code">Msimbo wa rufaa</string>
     <string name="referral_code_capped">Msimbo huu umetumika tayari</string>
+    <string name="referral_code_check_failed">Imeshindikana kukagua msimbo huu. Utakaguliwa utakapounda mtandao wako.</string>
     <string name="referral_code_optional">Msimbo wa rufaa (si lazima)</string>
     <string name="referral_network">Mtandao wa rufaa</string>
     <string name="referral_network_updated">Mtandao wa rufaa umesasishwa</string>
@@ -1355,7 +1356,7 @@
     <string name="referral_panel_none">Bado hakuna marafiki. Shiriki msimbo wako na utazame taji likitokea. 👑</string>
     <string name="referral_points">Pointi za marejeleo</string>
     <string name="referral_royal_welcome">Karibu ya kifalme!</string>
-    <string name="referral_royal_welcome_detail">Rufaa imethibitishwa — wewe na rafiki yako mtapata kila mmoja +%1$d GiB kwa siku za data bila malipo, maisha yote.</string>
+    <string name="referral_royal_welcome_bonuses">Rufaa imethibitishwa — unapata +%1$d GiB kwa siku na rafiki yako anapata +%2$d GiB kwa siku za data bila malipo, maisha yote.</string>
     <string name="referral_royalty">Wewe ni bingwa wa rufaa!</string>
     <string name="referral_share_message">Jiunge nami kwenye URnetwork! Pata programu na uweke msimbo wa rufaa %1$s unapojisajili.</string>
     <string name="referrals">Rufaa</string>
@@ -1740,6 +1741,7 @@
     <string name="verification_code_sent_2">Nambari ya uthibitisho imetumwa.</string>
     <string name="verified_project_on">Mradi uliothibitishwa kwenye %1$s</string>
     <string name="verify_error">Kuna kitu kilienda vibaya. Jaribu tena.</string>
+    <string name="verify_input_invalid">Kulikuwa na tatizo katika kuthibitisha nambari yako ya uthibitisho.</string>
     <string name="verify_seeker">Thibitisha Seeker</string>
     <string name="verify_seeker_token_btn">Thibitisha Tokeni ya Agizo la Mapema la Seeker</string>
     <string name="verify_send_error">Hitilafu</string>

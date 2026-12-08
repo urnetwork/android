@@ -1347,6 +1347,7 @@
     <string name="referral_bonus_applied">تم تطبيق مكافأة الإحالة</string>
     <string name="referral_code">رمز الإحالة</string>
     <string name="referral_code_capped">تم استخدام هذا الرمز بالكامل</string>
+    <string name="referral_code_check_failed">تعذّر التحقق من هذا الرمز. سيتم التحقق منه عند إنشاء شبكتك.</string>
     <string name="referral_code_optional">رمز الإحالة (اختياري)</string>
     <string name="referral_network">شبكة الإحالة</string>
     <string name="referral_network_updated">تم تحديث شبكة الإحالة</string>
@@ -1355,7 +1356,7 @@
     <string name="referral_panel_none">لا أصدقاء بعد. شارك رمزك وسيظهر التاج. 👑</string>
     <string name="referral_points">نقاط الإحالة</string>
     <string name="referral_royal_welcome">ترحيب ملكي!</string>
-    <string name="referral_royal_welcome_detail">تم تأكيد الإحالة — تحصل أنت وصديقك على +%1$d GiB يوميًا من البيانات المجانية، مدى الحياة.</string>
+    <string name="referral_royal_welcome_bonuses">تم تأكيد الإحالة — تحصل على +%1$d GiB يوميًا ويحصل صديقك على +%2$d GiB يوميًا من البيانات المجانية، مدى الحياة.</string>
     <string name="referral_royalty">أنت نجم الإحالات!</string>
     <string name="referral_share_message">انضم إليّ على URnetwork! حمّل التطبيق وأدخل رمز الإحالة %1$s عند التسجيل.</string>
     <string name="referrals">الإحالات</string>
@@ -1740,6 +1741,7 @@
     <string name="verification_code_sent_2">تم إرسال رمز التحقق.</string>
     <string name="verified_project_on">مشروع موثّق على %1$s</string>
     <string name="verify_error">حدث خطأ ما. حاول مجددا.</string>
+    <string name="verify_input_invalid">حدثت مشكلة في التحقق من رمز التحقق الخاص بك.</string>
     <string name="verify_seeker">التحقق من Seeker</string>
     <string name="verify_seeker_token_btn">تحقق من رمز Seeker للطلب المسبق</string>
     <string name="verify_send_error">خطأ</string>
