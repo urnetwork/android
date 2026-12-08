@@ -2,7 +2,6 @@ package com.bringyour.network.ui.login
 
 import com.bringyour.network.ui.connection_region.CantReachPrompt
 import com.bringyour.network.ui.components.tabletForm
-import android.util.Patterns
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -55,6 +54,7 @@ import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
 import androidx.navigation.compose.rememberNavController
 import com.bringyour.sdk.AuthPasswordResetArgs
+import com.bringyour.sdk.Sdk
 import android.net.Uri
 import com.bringyour.network.MainApplication
 import com.bringyour.network.R
@@ -89,8 +89,10 @@ fun LoginPasswordReset(
     var resendCooldown by remember { mutableStateOf<ResendCooldown?>(null) }
     val isBtnEnabled by remember {
         derivedStateOf {
-            !inProgress && resendCooldown?.canResend(nowMillis) != false && (Patterns.EMAIL_ADDRESS.matcher(user.text).matches() ||
-                    Patterns.PHONE.matcher(user.text).matches())
+            // an email address or a phone number the login sends
+            // (Sdk.classifyUserAuth, one rule on every app)
+            !inProgress && resendCooldown?.canResend(nowMillis) != false &&
+                    Sdk.classifyUserAuth(user.text).valid
         }
     }
     val titleSize: TextUnit = dimensionResource(id = R.dimen.login_title_size).value.sp

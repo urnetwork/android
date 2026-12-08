@@ -3,7 +3,6 @@ package com.bringyour.network.ui.settings
 import com.bringyour.network.ui.components.FoldSafeModalBottomSheet
 import com.bringyour.network.ui.components.rememberFoldSafeSheetState
 import android.util.Log
-import android.util.Patterns
 import android.widget.Toast
 import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.Arrangement
@@ -75,6 +74,7 @@ import com.bringyour.network.ui.wallet.bittensorWalletDisplayName
 import com.bringyour.sdk.AddAuthArgs
 import com.bringyour.sdk.AuthVerifyArgs
 import com.bringyour.sdk.AuthVerifySendArgs
+import com.bringyour.sdk.Sdk
 import com.bringyour.sdk.WalletAuthArgs
 import com.solana.mobilewalletadapter.clientlib.ActivityResultSender
 import kotlinx.coroutines.delay
@@ -709,7 +709,7 @@ private fun AddedSignInVerifyStep(
     onCodeChange: (List<String>) -> Unit,
     onResend: () -> Unit,
 ) {
-    val isEmail = Patterns.EMAIL_ADDRESS.matcher(flow.userAuth).matches()
+    val isEmail = Sdk.classifyUserAuth(flow.userAuth).kind == Sdk.UserAuthKindEmail
     val noticeText = when (val notice = flow.noticeNow()) {
         null, VerifySendNotice.Sent -> null
         VerifySendNotice.SendFailed -> stringResource(id = R.string.error_sending_verification_code)
