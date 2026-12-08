@@ -1347,6 +1347,7 @@
     <string name="referral_bonus_applied">रेफरल बोनस लागू किया गया</string>
     <string name="referral_code">रेफरल कोड</string>
     <string name="referral_code_capped">यह कोड पहले ही उपयोग हो चुका है</string>
+    <string name="referral_code_check_failed">इस कोड की जाँच नहीं हो सकी। आपका नेटवर्क बनाते समय इसकी जाँच की जाएगी।</string>
     <string name="referral_code_optional">रेफरल कोड (वैकल्पिक)</string>
     <string name="referral_network">रेफ़रल नेटवर्क</string>
     <string name="referral_network_updated">रेफ़रल नेटवर्क अपडेट किया गया</string>

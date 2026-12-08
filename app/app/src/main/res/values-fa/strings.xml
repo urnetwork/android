@@ -1347,6 +1347,7 @@
     <string name="referral_bonus_applied">پاداش دعوت اعمال شد</string>
     <string name="referral_code">کد دعوت</string>
     <string name="referral_code_capped">ظرفیت استفاده از این کد به پایان رسیده است</string>
+    <string name="referral_code_check_failed">بررسی این کد ممکن نشد. هنگام ساختن شبکه‌تان بررسی می‌شود.</string>
     <string name="referral_code_optional">کد دعوت (اختیاری)</string>
     <string name="referral_network">شبکهٔ دعوت‌کننده</string>
     <string name="referral_network_updated">شبکهٔ دعوت‌کننده به‌روزرسانی شد</string>

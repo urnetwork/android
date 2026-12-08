@@ -1347,6 +1347,7 @@
     <string name="referral_bonus_applied">Εφαρμόστηκε μπόνους παραπομπής</string>
     <string name="referral_code">Κωδικός παραπομπής</string>
     <string name="referral_code_capped">Αυτός ο κωδικός έχει εξαντληθεί</string>
+    <string name="referral_code_check_failed">Δεν ήταν δυνατός ο έλεγχος αυτού του κωδικού. Θα ελεγχθεί όταν δημιουργήσετε το δίκτυό σας.</string>
     <string name="referral_code_optional">Κωδικός παραπομπής (προαιρετικό)</string>
     <string name="referral_network">Δίκτυο παραπομπών</string>
     <string name="referral_network_updated">Το δίκτυο παραπομπών ενημερώθηκε</string>

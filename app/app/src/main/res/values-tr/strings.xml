@@ -1347,6 +1347,7 @@
     <string name="referral_bonus_applied">Davet bonusu uygulandı</string>
     <string name="referral_code">Davet kodu</string>
     <string name="referral_code_capped">Bu kodun kullanım sınırı doldu</string>
+    <string name="referral_code_check_failed">Bu kod kontrol edilemedi. Ağınızı oluşturduğunuzda kontrol edilecek.</string>
     <string name="referral_code_optional">Davet kodu (isteğe bağlı)</string>
     <string name="referral_network">Davet eden ağ</string>
     <string name="referral_network_updated">Davet eden ağ güncellendi</string>

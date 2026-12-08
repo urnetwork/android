@@ -1347,6 +1347,7 @@
     <string name="referral_bonus_applied">Empfehlungsbonus angewendet</string>
     <string name="referral_code">Empfehlungscode</string>
     <string name="referral_code_capped">Dieser Code wurde bereits verwendet</string>
+    <string name="referral_code_check_failed">Dieser Code konnte nicht geprüft werden. Er wird geprüft, wenn du dein Netzwerk erstellst.</string>
     <string name="referral_code_optional">Empfehlungscode (optional)</string>
     <string name="referral_network">Empfehlungsnetzwerk</string>
     <string name="referral_network_updated">Empfehlungsnetzwerk aktualisiert</string>

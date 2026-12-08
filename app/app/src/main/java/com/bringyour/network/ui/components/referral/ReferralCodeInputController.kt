@@ -60,15 +60,16 @@ class ReferralCodeInputController(
 
     val isCapped: Boolean get() = verdict == ReferralCodeVerdict.Capped
 
-    // the server judged the code (or could not be asked): the field shows an error
+    // the server refused the code: the field shows an error. A check that
+    // failed is no verdict, and the code still goes with create, where the
+    // server checks it: its line is a neutral note, not an error
     val isRejected: Boolean
         get() = verdict == ReferralCodeVerdict.Invalid ||
-            verdict == ReferralCodeVerdict.Capped ||
-            verdict == ReferralCodeVerdict.CheckFailed
+            verdict == ReferralCodeVerdict.Capped
 
     val supportingTextRes: Int?
         get() = when (verdict) {
-            ReferralCodeVerdict.CheckFailed -> R.string.something_went_wrong
+            ReferralCodeVerdict.CheckFailed -> R.string.referral_code_check_failed
             ReferralCodeVerdict.Invalid -> R.string.invalid_referral_code
             ReferralCodeVerdict.Capped -> R.string.referral_code_capped
             else -> null

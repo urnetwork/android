@@ -1347,6 +1347,7 @@
     <string name="referral_bonus_applied">Referentiecode toegepast</string>
     <string name="referral_code">Referentiecode</string>
     <string name="referral_code_capped">Deze code is al gebruikt</string>
+    <string name="referral_code_check_failed">Deze code kon niet worden gecontroleerd. Hij wordt gecontroleerd wanneer je je netwerk aanmaakt.</string>
     <string name="referral_code_optional">Referentiecode (optioneel)</string>
     <string name="referral_network">Referentienetwerk</string>
     <string name="referral_network_updated">Referentienetwerk bijgewerkt</string>
