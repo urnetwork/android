@@ -32,6 +32,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowLeft
 import androidx.compose.material.icons.filled.ArrowUpward
 import androidx.compose.material.icons.filled.Person
+import androidx.compose.material.icons.outlined.PendingActions
 import androidx.compose.material3.CenterAlignedTopAppBar
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -60,6 +61,7 @@ import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
@@ -276,9 +278,16 @@ private fun BotAgentsBody(
         // focus goes back to what opened the card, brought into view; gone, it stays where it is
         val inStrip = ui.strip.indexOfFirst { botAgentsChipKey(it.name) == returning }
         val inFeed = ui.feed.indexOfFirst { it.key == returning }
-        if (0 <= inStrip) stripState.scrollToItem(inStrip) else if (0 <= inFeed) feedState.scrollToItem(inFeed)
+        if (0 <= inStrip) {
+            // the strip is the list's first item, the feed's items after it
+            feedState.scrollToItem(0)
+            stripState.scrollToItem(inStrip)
+        } else if (0 <= inFeed) {
+            feedState.scrollToItem(inFeed + 1)
+        }
         if (0 <= inStrip || 0 <= inFeed) {
-            withFrameNanos { }
+            // laid out first: a frame for the list, one for the strip inside it
+            repeat(2) { withFrameNanos { } }
             runCatching { requester(returning).requestFocus() }
         }
         actions.returnFocusTaken()
@@ -293,7 +302,6 @@ private fun BotAgentsBody(
                 modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp).semantics { liveRegion = LiveRegionMode.Polite },
             )
         }
-        BotAgentsStrip(ui.strip, stripState, requester, onAgent)
         if (ui.liveFailed || ui.retiredFailed || ui.inbox is BotAgentsPart.Failed) {
             BotAgentsLine(
                 text = stringResource(id = if (ui.liveFailed) R.string.bot_agents_live_unavailable else R.string.something_went_wrong),
@@ -321,13 +329,7 @@ private fun BotAgentsBody(
             )
         }
         Box(modifier = Modifier.weight(1f).fillMaxWidth()) {
-            if (ui.feed.isEmpty()) {
-                BotAgentsCentered {
-                    Text(stringResource(id = R.string.bot_agents_feed_empty), style = MaterialTheme.typography.bodyMedium, color = TextMuted)
-                }
-            } else {
-                BotAgentsFeedList(ui, feedState, settings, nowMillis, requester, actions, onAgent)
-            }
+            BotAgentsFeedList(ui, feedState, stripState, settings, nowMillis, requester, actions, onAgent)
         }
         BotAgentsComposerBar(composer, live = host == null, actions, settings)
     }
@@ -355,7 +357,8 @@ private fun BotAgentsStrip(
     LazyRow(
         state = state,
         modifier = Modifier.fillMaxWidth(),
-        contentPadding = PaddingValues(horizontal = 8.dp, vertical = 4.dp),
+        // each place's own 4 dp brings its avatar to the feed's 16 dp edge
+        contentPadding = PaddingValues(horizontal = 12.dp, vertical = 4.dp),
         horizontalArrangement = Arrangement.spacedBy(4.dp),
     ) {
         items(strip, key = { it.name }) { agent ->
@@ -390,10 +393,17 @@ private fun BotAgentsStrip(
     }
 }
 
+/**
+ * The active agents' strip and, after it, the feed in time order, newest
+ * first, in one list in the readable column: the strip scrolls away as the
+ * person reads back, which leaves the feed the room a short window has, and
+ * an update that arrives while the list shows its top shows under the strip.
+ */
 @Composable
 private fun BotAgentsFeedList(
     ui: BotAgentsUi,
     state: LazyListState,
+    stripState: LazyListState,
     settings: BotAgentsSettings,
     nowMillis: Long,
     requester: (String) -> FocusRequester,
@@ -403,8 +413,16 @@ private fun BotAgentsFeedList(
     LazyColumn(
         state = state,
         modifier = Modifier.fillMaxSize().tabletReadableColumn(),
-        contentPadding = PaddingValues(vertical = 8.dp),
+        contentPadding = PaddingValues(bottom = 8.dp),
     ) {
+        item(key = STRIP_KEY) { BotAgentsStrip(ui.strip, stripState, requester, onAgent) }
+        if (ui.feed.isEmpty()) {
+            item(key = FEED_EMPTY_KEY) {
+                Box(modifier = Modifier.fillParentMaxWidth().padding(horizontal = 16.dp, vertical = 48.dp), contentAlignment = Alignment.Center) {
+                    Text(stringResource(id = R.string.bot_agents_feed_empty), style = MaterialTheme.typography.bodyMedium, color = TextMuted)
+                }
+            }
+        }
         items(ui.feed, key = { it.key }) { item ->
             // an item names the agent it is about; tapping it opens that agent's card
             val agent = when (item) {
@@ -475,9 +493,14 @@ private fun BotFeedRow(
     bodyColor: Color = OffWhite,
     me: Boolean = false,
     unverified: Boolean = false,
+    icon: ImageVector? = null,
 ) {
     Row(verticalAlignment = Alignment.Top) {
-        if (me) BotMeAvatar() else BotAgentAvatar(avatar, avatarColor, size = 32)
+        when {
+            me -> BotMeAvatar()
+            icon != null -> BotIconAvatar(icon, avatarColor)
+            else -> BotAgentAvatar(avatar, avatarColor, size = 32)
+        }
         Spacer(Modifier.width(10.dp))
         Column(modifier = Modifier.weight(1f)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
@@ -604,6 +627,8 @@ private fun BotApprovalItem(
         when_ = botAgentsAgo(item.atMillis, nowMillis),
         body = approval.text,
         settings = settings,
+        // the sdk does not say which agent asks (AN-106), so no agent's avatar
+        icon = Icons.Outlined.PendingActions,
     )
     val busy = approval.approvalId in deciding
     Row(
@@ -784,6 +809,17 @@ internal fun BotAgentAvatar(name: String, dot: Color, size: Int) {
     }
 }
 
+// an item no agent's avatar stands for, as an approval waiting
+@Composable
+private fun BotIconAvatar(icon: ImageVector, tint: Color) {
+    Box(
+        modifier = Modifier.size(32.dp).clip(CircleShape).background(tint.copy(alpha = 0.15f)),
+        contentAlignment = Alignment.Center,
+    ) {
+        Icon(icon, contentDescription = null, tint = tint, modifier = Modifier.size(18.dp))
+    }
+}
+
 @Composable
 private fun BotMeAvatar() {
     Box(
@@ -872,3 +908,7 @@ private const val DECISION_DENY = "deny"
 
 // T6's row for every agent
 private const val MENTION_EVERYONE = "@all"
+
+// the feed list's own items, apart from its updates' keys, which each hold a colon
+private const val STRIP_KEY = "strip"
+private const val FEED_EMPTY_KEY = "feed-empty"
