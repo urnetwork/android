@@ -1347,6 +1347,7 @@
     <string name="referral_bonus_applied">Bono de referencia aplicado</string>
     <string name="referral_code">Código de referencia</string>
     <string name="referral_code_capped">Este código ya ha sido utilizado</string>
+    <string name="referral_code_check_failed">No se pudo comprobar este código. Se comprobará cuando crees tu red.</string>
     <string name="referral_code_optional">Código de referencia (opcional)</string>
     <string name="referral_network">Red de referidos</string>
     <string name="referral_network_updated">Red de referidos actualizada</string>
@@ -1355,7 +1356,7 @@
     <string name="referral_panel_none">Aún no hay amigos. Comparte tu código y verás aparecer la corona. 👑</string>
     <string name="referral_points">Puntos por referencias</string>
     <string name="referral_royal_welcome">¡Una bienvenida real!</string>
-    <string name="referral_royal_welcome_detail">Referido confirmado: tú y tu amigo obtienen +%1$d GiB/día de datos gratis cada uno, de por vida.</string>
+    <string name="referral_royal_welcome_bonuses">Referido confirmado: tú obtienes +%1$d GiB/día y tu amigo obtiene +%2$d GiB/día de datos gratis, de por vida.</string>
     <string name="referral_royalty">¡Eres una estrella de los referidos!</string>
     <string name="referral_share_message">¡Únete a URnetwork conmigo! Descarga la app e introduce el código de referencia %1$s al registrarte.</string>
     <string name="referrals">Referidos</string>
@@ -1611,10 +1612,12 @@
     <string name="stay">Quedarme</string>
     <string name="stay_in_touch">Mantente en contacto</string>
     <string name="stay_on_this_exit">Quedarse en esta salida</string>
+    <string name="stay_on_this_exit_extender_note">Mantiene la dirección IP de este proveedor y el extensor hasta que alguno de los dos se desconecte.</string>
     <string name="stay_on_this_exit_note">Mantiene la dirección IP de este proveedor hasta que se desconecte.</string>
     <string name="stay_private">Mantente\ntotalmente\nprivado y\nanónimo</string>
     <string name="stay_private_description">Mantente totalmente privado y anónimo con URnetwork</string>
     <string name="staying_on_this_exit">Te quedas en esta salida. Si se desconecta, elige otra ubicación.</string>
+    <string name="staying_on_this_exit_through_extender">Te quedas en esta salida a través del extensor %1$s. Si alguno de los dos se desconecta, elige otra ubicación.</string>
     <string name="step_in">Adéntrate en el internet como debería ser.</string>
     <string name="step_into_the_internet">Entra a Internet\ncomo debería ser.</string>
     <string name="step_one">Paso 1</string>
@@ -1738,6 +1741,7 @@
     <string name="verification_code_sent_2">Código de verificación enviado.</string>
     <string name="verified_project_on">Proyecto verificado en %1$s</string>
     <string name="verify_error">Algo salió mal. Inténtalo de nuevo.</string>
+    <string name="verify_input_invalid">Hubo un problema al autenticar tu código de verificación.</string>
     <string name="verify_seeker">Verificar Seeker</string>
     <string name="verify_seeker_token_btn">Verificar el token de pre-pedido de Seeker</string>
     <string name="verify_send_error">Error</string>
@@ -1779,6 +1783,7 @@
     <string name="vless_user_id">ID de usuario (UUID)</string>
     <string name="vpn_notification_protected">Protegido · %1$s</string>
     <string name="wait_for_refresh">Esperar la renovación</string>
+    <string name="waiting_for_this_exit_through_extender">Esperando esta salida a través del extensor %1$s.</string>
     <string name="wallet">Billetera</string>
     <string name="wallet_blocked">Esta billetera no se puede usar con URnetwork.</string>
     <string name="wallet_connected_to_protocol">Conectado al protocolo UR. Lo que reclames llega aquí. El Alpha se acumula a partir de la siguiente época tras conectarte.</string>

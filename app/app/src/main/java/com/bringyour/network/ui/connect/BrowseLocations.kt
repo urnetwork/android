@@ -70,9 +70,8 @@ fun BrowseLocations(
     isFavorite: (ConnectLocation) -> Boolean = { false },
     toggleFavorite: (ConnectLocation) -> Unit = {},
     // what the list says over its rows, the sdk's (LocationsListViewModel.
-    // feedNotice). Null only for a caller that does not pass it yet, the
-    // Advanced editor's backup picker, which keeps the list's older reading.
-    feedNotice: String? = null,
+    // feedNotice)
+    feedNotice: String,
 ) {
 
     val scope = rememberCoroutineScope()
@@ -134,7 +133,7 @@ fun BrowseLocations(
         Spacer(modifier = Modifier.height(18.dp))
 
 
-        if (if (feedNotice != null) feedNotice == Sdk.LocationsFeedNoticeFailed else fetchLocationsState == FilterLocationsState.Error) {
+        if (feedNotice == Sdk.LocationsFeedNoticeFailed) {
             Column(
                 modifier = Modifier.padding(horizontal = 16.dp)
             ) {

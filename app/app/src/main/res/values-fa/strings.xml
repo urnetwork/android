@@ -1347,6 +1347,7 @@
     <string name="referral_bonus_applied">پاداش دعوت اعمال شد</string>
     <string name="referral_code">کد دعوت</string>
     <string name="referral_code_capped">ظرفیت استفاده از این کد به پایان رسیده است</string>
+    <string name="referral_code_check_failed">بررسی این کد ممکن نشد. هنگام ساختن شبکه‌تان بررسی می‌شود.</string>
     <string name="referral_code_optional">کد دعوت (اختیاری)</string>
     <string name="referral_network">شبکهٔ دعوت‌کننده</string>
     <string name="referral_network_updated">شبکهٔ دعوت‌کننده به‌روزرسانی شد</string>
@@ -1355,7 +1356,7 @@
     <string name="referral_panel_none">هنوز دوستی با کد شما عضو نشده است. کد خود را به اشتراک بگذارید و ظاهر شدن تاج را ببینید. 👑</string>
     <string name="referral_points">امتیاز دعوت</string>
     <string name="referral_royal_welcome">استقبالی شاهانه!</string>
-    <string name="referral_royal_welcome_detail">دعوت تأیید شد — شما و دوستتان هر کدام روزانه +%1$d GiB دادهٔ رایگان دریافت می‌کنید، برای همیشه.</string>
+    <string name="referral_royal_welcome_bonuses">دعوت تأیید شد — شما روزانه +%1$d GiB و دوستتان روزانه +%2$d GiB دادهٔ رایگان دریافت می‌کنید، برای همیشه.</string>
     <string name="referral_royalty">شما پادشاه دعوت هستید!</string>
     <string name="referral_share_message">در URnetwork به من بپیوندید! برنامه را دریافت کنید و هنگام ثبت‌نام، کد دعوت %1$s را وارد کنید.</string>
     <string name="referrals">دعوت‌ها</string>
@@ -1611,10 +1612,12 @@
     <string name="stay">ماندن</string>
     <string name="stay_in_touch">در ارتباط بمانید</string>
     <string name="stay_on_this_exit">ماندن روی این خروجی</string>
+    <string name="stay_on_this_exit_extender_note">نشانی IP این ارائه‌دهنده و گسترش‌دهنده را حفظ می‌کند تا زمانی که یکی از آن‌ها آفلاین شود.</string>
     <string name="stay_on_this_exit_note">نشانی IP این ارائه‌دهنده را تا زمانی که آفلاین شود حفظ می‌کند.</string>
     <string name="stay_private">کاملاً\nخصوصی و\nناشناس\nبمانید</string>
     <string name="stay_private_description">با URnetwork کاملاً خصوصی و ناشناس بمانید</string>
     <string name="staying_on_this_exit">روی این خروجی می‌مانید. اگر آفلاین شود، مکان دیگری انتخاب کنید.</string>
+    <string name="staying_on_this_exit_through_extender">از طریق گسترش‌دهندهٔ %1$s روی این خروجی می‌مانید. اگر یکی از آن‌ها آفلاین شود، مکان دیگری انتخاب کنید.</string>
     <string name="step_in">به اینترنتی آن‌گونه که باید باشد قدم بگذارید.</string>
     <string name="step_into_the_internet">به اینترنتی آن‌گونه که باید باشد\nقدم بگذارید.</string>
     <string name="step_one">مرحلهٔ 1</string>
@@ -1738,6 +1741,7 @@
     <string name="verification_code_sent_2">کد تأیید ارسال شد.</string>
     <string name="verified_project_on">پروژهٔ تأییدشده در %1$s</string>
     <string name="verify_error">مشکلی پیش آمد. دوباره امتحان کنید.</string>
+    <string name="verify_input_invalid">هنگام بررسی کد تأیید شما مشکلی پیش آمد.</string>
     <string name="verify_seeker">تأیید Seeker</string>
     <string name="verify_seeker_token_btn">تأیید توکن پیش‌خرید Seeker</string>
     <string name="verify_send_error">خطا</string>
@@ -1779,6 +1783,7 @@
     <string name="vless_user_id">شناسهٔ کاربر (UUID)</string>
     <string name="vpn_notification_protected">محافظت‌شده · %1$s</string>
     <string name="wait_for_refresh">انتظار برای تجدید</string>
+    <string name="waiting_for_this_exit_through_extender">در انتظار این خروجی از طریق گسترش‌دهندهٔ %1$s.</string>
     <string name="wallet">کیف پول</string>
     <string name="wallet_blocked">این کیف پول را نمی‌توان با URnetwork استفاده کرد.</string>
     <string name="wallet_connected_to_protocol">به پروتکل UR متصل است. دریافت‌ها به اینجا واریز می‌شوند. Alpha از دورهٔ بعد از اتصال انباشته می‌شود.</string>

@@ -1347,6 +1347,7 @@
     <string name="referral_bonus_applied">추천 보너스 적용됨</string>
     <string name="referral_code">추천 코드</string>
     <string name="referral_code_capped">이 코드는 이미 모두 사용되었습니다</string>
+    <string name="referral_code_check_failed">이 코드를 확인할 수 없습니다. 네트워크를 만들 때 확인됩니다.</string>
     <string name="referral_code_optional">추천 코드 (선택 사항)</string>
     <string name="referral_network">추천 네트워크</string>
     <string name="referral_network_updated">추천 네트워크가 업데이트되었습니다</string>
@@ -1355,7 +1356,7 @@
     <string name="referral_panel_none">아직 친구가 없습니다. 코드를 공유하고 왕관이 나타나는 걸 지켜보세요. 👑</string>
     <string name="referral_points">추천 포인트</string>
     <string name="referral_royal_welcome">왕실급 환영입니다!</string>
-    <string name="referral_royal_welcome_detail">추천이 확인되었습니다. 나와 친구 모두 평생 매일 +%1$d GiB의 무료 데이터를 받습니다.</string>
+    <string name="referral_royal_welcome_bonuses">추천이 확인되었습니다. 나는 평생 매일 +%1$d GiB, 친구는 매일 +%2$d GiB의 무료 데이터를 받습니다.</string>
     <string name="referral_royalty">추천왕이시네요!</string>
     <string name="referral_share_message">URnetwork에서 함께해요! 앱을 설치하고 가입할 때 추천 코드 %1$s을(를) 입력하세요.</string>
     <string name="referrals">추천</string>
@@ -1611,10 +1612,12 @@
     <string name="stay">머무르기</string>
     <string name="stay_in_touch">연락 유지하기</string>
     <string name="stay_on_this_exit">이 출구 유지</string>
+    <string name="stay_on_this_exit_extender_note">이 제공업체의 IP 주소와 익스텐더를 둘 중 하나가 오프라인이 될 때까지 유지합니다.</string>
     <string name="stay_on_this_exit_note">이 제공업체가 오프라인이 될 때까지 해당 IP 주소를 유지합니다.</string>
     <string name="stay_private">완전히\n프라이빗하고\n익명으로\n유지하세요</string>
     <string name="stay_private_description">URnetwork로 완전히 프라이빗하고 익명으로 유지하세요</string>
     <string name="staying_on_this_exit">이 출구를 유지하는 중입니다. 오프라인이 되면 다른 위치를 선택하세요.</string>
+    <string name="staying_on_this_exit_through_extender">익스텐더 %1$s를 통해 이 출구를 유지하는 중입니다. 둘 중 하나가 오프라인이 되면 다른 위치를 선택하세요.</string>
     <string name="step_in">인터넷이 마땅히 되어야 할 모습으로 들어가세요</string>
     <string name="step_into_the_internet">인터넷에 들어가세요\n원래 그래야 하는 것처럼.</string>
     <string name="step_one">1단계</string>
@@ -1738,6 +1741,7 @@
     <string name="verification_code_sent_2">인증 코드를 보냈습니다.</string>
     <string name="verified_project_on">%1$s에서 인증된 프로젝트</string>
     <string name="verify_error">문제가 발생했습니다. 다시 시도해 주세요.</string>
+    <string name="verify_input_invalid">인증 코드 인증에 문제가 발생했습니다.</string>
     <string name="verify_seeker">Seeker 인증</string>
     <string name="verify_seeker_token_btn">Seeker 선주문 토큰 확인</string>
     <string name="verify_send_error">오류</string>
@@ -1779,6 +1783,7 @@
     <string name="vless_user_id">사용자 ID(UUID)</string>
     <string name="vpn_notification_protected">보호됨 · %1$s</string>
     <string name="wait_for_refresh">갱신 기다리기</string>
+    <string name="waiting_for_this_exit_through_extender">익스텐더 %1$s를 통해 이 출구를 기다리는 중입니다.</string>
     <string name="wallet">지갑</string>
     <string name="wallet_blocked">이 지갑은 URnetwork에서 사용할 수 없습니다.</string>
     <string name="wallet_connected_to_protocol">UR 프로토콜에 연결되었습니다. 받은 보상은 여기로 들어옵니다. Alpha는 연결 후 다음 에포크부터 쌓입니다.</string>

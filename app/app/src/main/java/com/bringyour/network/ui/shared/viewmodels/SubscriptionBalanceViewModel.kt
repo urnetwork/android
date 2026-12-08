@@ -819,7 +819,8 @@ class SubscriptionBalanceViewModel @Inject constructor(
                             _availableBalanceByteCount.value = result.balanceByteCount
                             pendingBalanceByteCount = result.openTransferByteCount
                             _startBalanceByteCount.value = result.startBalanceByteCount
-                            usedBalanceByteCount = (result.startBalanceByteCount - result.balanceByteCount - pendingBalanceByteCount).coerceAtLeast(0)
+                            // the sdk's rule, never below 0
+                            usedBalanceByteCount = Sdk.usedBalanceByteCount(result)
 
                             // the Home Screen dashboard's balance bar reads this snapshot; the
                             // widget writer refreshes it on its own slow cadence, the app on every fetch

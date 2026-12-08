@@ -202,8 +202,10 @@ data class ProtocolLeaderboardState(
     // the last /sn/top/me failed
     val meFailed: Boolean,
     // points_leaderboard_public, the one "show my name on leaderboards" switch
-    // (Q12); null until read
+    // (Q12), as the points controller has it (ProtocolLeaderboardModel
+    // .showNameSwitch); null until read
     val namePublic: Boolean?,
+    // the points controller's change of the switch is on its way
     val settingNamePublic: Boolean,
 ) {
     companion object {

@@ -1347,6 +1347,7 @@
     <string name="referral_bonus_applied">Davet bonusu uygulandı</string>
     <string name="referral_code">Davet kodu</string>
     <string name="referral_code_capped">Bu kodun kullanım sınırı doldu</string>
+    <string name="referral_code_check_failed">Bu kod kontrol edilemedi. Ağınızı oluşturduğunuzda kontrol edilecek.</string>
     <string name="referral_code_optional">Davet kodu (isteğe bağlı)</string>
     <string name="referral_network">Davet eden ağ</string>
     <string name="referral_network_updated">Davet eden ağ güncellendi</string>
@@ -1355,7 +1356,7 @@
     <string name="referral_panel_none">Henüz arkadaş yok. Kodunuzu paylaşın ve tacın belirmesini izleyin. 👑</string>
     <string name="referral_points">Davet puanları</string>
     <string name="referral_royal_welcome">Krallara layık bir karşılama!</string>
-    <string name="referral_royal_welcome_detail">Davet onaylandı — siz de arkadaşınız da ömür boyu +%1$d GiB/gün ücretsiz veri kazanıyorsunuz.</string>
+    <string name="referral_royal_welcome_bonuses">Davet onaylandı — siz ömür boyu günde +%1$d GiB, arkadaşınız günde +%2$d GiB ücretsiz veri kazanıyor.</string>
     <string name="referral_royalty">Davetlerin kralısınız!</string>
     <string name="referral_share_message">URnetwork\'te bana katılın! Uygulamayı indirin ve kaydolurken %1$s davet kodunu girin.</string>
     <string name="referrals">Davetler</string>
@@ -1611,10 +1612,12 @@
     <string name="stay">Kal</string>
     <string name="stay_in_touch">İletişimde kalın</string>
     <string name="stay_on_this_exit">Bu çıkışta kal</string>
+    <string name="stay_on_this_exit_extender_note">Bu sağlayıcının IP adresini ve genişleticisini, ikisinden biri çevrimdışı olana kadar korur.</string>
     <string name="stay_on_this_exit_note">Bu sağlayıcının IP adresini, sağlayıcı çevrimdışı olana kadar korur.</string>
     <string name="stay_private">Tamamen\ngizli ve\nanonim\nkalın</string>
     <string name="stay_private_description">URnetwork ile tamamen gizli ve anonim kalın</string>
     <string name="staying_on_this_exit">Bu çıkışta kalıyorsunuz. Çevrimdışı olursa başka bir konum seçin.</string>
+    <string name="staying_on_this_exit_through_extender">%1$s adresli genişletici üzerinden bu çıkışta kalıyorsunuz. İkisinden biri çevrimdışı olursa başka bir konum seçin.</string>
     <string name="step_in">Olması gerektiği gibi bir internete adım atın.</string>
     <string name="step_into_the_internet">Olması gerektiği gibi\nbir internete adım atın.</string>
     <string name="step_one">Adım 1</string>
@@ -1738,6 +1741,7 @@
     <string name="verification_code_sent_2">Doğrulama kodu gönderildi.</string>
     <string name="verified_project_on">%1$s üzerinde doğrulanmış proje</string>
     <string name="verify_error">Bir sorun oluştu. Tekrar deneyin.</string>
+    <string name="verify_input_invalid">Doğrulama kodunuz kontrol edilirken bir sorun oluştu.</string>
     <string name="verify_seeker">Seeker cihazını doğrula</string>
     <string name="verify_seeker_token_btn">Seeker ön sipariş token\'ını doğrula</string>
     <string name="verify_send_error">Hata</string>
@@ -1779,6 +1783,7 @@
     <string name="vless_user_id">Kullanıcı kimliği (UUID)</string>
     <string name="vpn_notification_protected">Korunuyor · %1$s</string>
     <string name="wait_for_refresh">Yenilenmeyi bekle</string>
+    <string name="waiting_for_this_exit_through_extender">%1$s adresli genişletici üzerinden bu çıkış bekleniyor.</string>
     <string name="wallet">Cüzdan</string>
     <string name="wallet_blocked">Bu cüzdan URnetwork ile kullanılamaz.</string>
     <string name="wallet_connected_to_protocol">UR protokolüne bağlı. Talep edilen tutarlar buraya gelir. Alpha, bağlandıktan sonraki dönemden itibaren birikir.</string>

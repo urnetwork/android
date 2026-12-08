@@ -138,6 +138,8 @@ fun ProtocolLeaderboardTab(
     // list item stays, empty, so the rows keep their place
     showHeader: Boolean = true,
     viewModel: ProtocolLeaderboardViewModel = hiltViewModel(),
+    // the leaderboard's one, shared with the Points tab: the name switch is its
+    pointsViewModel: PointsLeaderboardViewModel = hiltViewModel(),
 ) {
     val ui = viewModel.ui
     val text = rememberProtocolText()
@@ -151,6 +153,14 @@ fun ProtocolLeaderboardTab(
         onStopOrDispose {
             viewModel.setVisible(false)
         }
+    }
+
+    // the "show my network name" switch is the points controller's, the one
+    // every tab shares: the card draws it as the controller has it
+    val pointsNamePublic = pointsViewModel.me?.isPublic
+    val pointsSettingPublic = pointsViewModel.isSettingPublic
+    LaunchedEffect(pointsNamePublic, pointsSettingPublic) {
+        viewModel.showNameSwitch(pointsNamePublic, pointsSettingPublic)
     }
 
     LaunchedEffect(resetToTop) {
@@ -231,7 +241,7 @@ fun ProtocolLeaderboardTab(
                             ui = ui,
                             text = text,
                             ownName = ownName,
-                            onNamePublic = viewModel::setNamePublic,
+                            onNamePublic = { setNamePublicThroughPoints(pointsViewModel, viewModel, it) },
                             settingNamePublic = viewModel.settingNamePublic,
                             onOpenEarnings = onOpenEarnings,
                             onRetry = viewModel::retry,
@@ -351,17 +361,35 @@ private fun protocolScrollLabel(rank: Long, totalRanked: Long): RankedListLabel 
 fun ProtocolHeader(
     viewModel: ProtocolLeaderboardViewModel,
     onOpenEarnings: () -> Unit,
+    pointsViewModel: PointsLeaderboardViewModel = hiltViewModel(),
 ) {
     val ownName by viewModel.ownNetworkName.collectAsState()
     ProtocolHeader(
         ui = viewModel.ui,
         text = rememberProtocolText(),
         ownName = ownName,
-        onNamePublic = viewModel::setNamePublic,
+        onNamePublic = { setNamePublicThroughPoints(pointsViewModel, viewModel, it) },
         settingNamePublic = viewModel.settingNamePublic,
         onOpenEarnings = onOpenEarnings,
         onRetry = viewModel::retry,
     )
+}
+
+/**
+ * Sets the card's "show my network name" switch through the points
+ * controller, the one switch every tab shares (owner 2026-12-08: "Fix now,
+ * through the SDK"; this tab kept a second copy, which could disagree with
+ * the Points tab's). After a change the board reads its rows again; a failed
+ * change is the tab's one-shot notice.
+ */
+private fun setNamePublicThroughPoints(
+    points: PointsLeaderboardViewModel,
+    protocol: ProtocolLeaderboardViewModel,
+    public: Boolean,
+) {
+    points.setPointsPublic(public) { error ->
+        protocol.nameSwitchChanged(failed = error != null)
+    }
 }
 
 @Composable

@@ -23,13 +23,13 @@ import com.bringyour.network.ui.connect.runOnDevice
  * and in tap order (ConnectCommands), and until it has run the surfaces show
  * what it asks for.
  *
- * A connect goes through the same start connect gate as the connect screen
- * (MainApplication.checkStartConnect): out of balance it does not start the
- * tunnel and the surface opens the upgrade screen. The gate may first fetch
- * a fresh balance, so the result is delivered to a callback (main thread),
- * and the surfaces show connecting meanwhile (StartConnect): a tap on
- * the connecting tile or widget button ends the wait. A connection already
- * requested is left as is and never waits on the gate.
+ * A connect goes through the same start connect gate as the connect screen,
+ * the sdk's (StartConnect): out of balance it does not start the tunnel and
+ * the surface opens the upgrade screen, also after the user disconnected a
+ * held connection. The sdk may first read a fresh balance, so the result is
+ * delivered to a callback (main thread), and the surfaces show connecting
+ * meanwhile: a tap on the connecting tile or widget button ends the wait. A
+ * connection already requested is left as is and never waits on the gate.
  *
  * A connect's result also waits for Android's answer to whether the app's VPN
  * still needs the user's consent (VpnService.prepare, a binder call), asked
@@ -128,10 +128,10 @@ object QuickConnect {
         app.startConnect.request(
             connectEnabled = app.connectCommands.connectRequested(SdkConnectDevice(device)),
             connect = connect,
+            gesture = com.bringyour.network.ui.connect.StartGateValues.GESTURE_TRAY,
             apply = { blocked -> apply(app, connect, blocked, source) },
-            // the start already waiting answers for this tap
-            waiting = { now(Result.APPLIED) },
-            // a disconnect or sign out ended this start: nothing to open
+            // a newer connect, a disconnect or a sign out ended this start:
+            // nothing to open
             ended = { now(Result.APPLIED) },
             onResult = { answer -> answer.deliver(onResult) },
         )
