@@ -14,8 +14,10 @@ package com.bringyour.network
  * its value is kept until then, and it is not asked for at all on a path that
  * is not metered, where it changes nothing.
  *
- * Main thread only. A [readRestriction] that throws keeps nothing: the next
- * report asks again.
+ * Its reads are binder calls too, so MainApplication asks it on the
+ * system-call queue only (updateDataSaverDegraded), never on the main thread
+ * (factury crash/android A19): one thread at a time. A [readRestriction] that
+ * throws keeps nothing: the next report asks again.
  */
 internal class DataSaverState(
     private val readRestriction: () -> BackgroundDataRestriction,

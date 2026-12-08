@@ -57,6 +57,7 @@ import com.bringyour.network.ui.theme.TextMuted
 import com.bringyour.network.ui.theme.URNetworkTheme
 import com.bringyour.network.ui.theme.gravityCondensedFamily
 import com.bringyour.network.ui.theme.TextPrimary
+import com.bringyour.sdk.Sdk
 import kotlinx.coroutines.delay
 
 /**
@@ -150,7 +151,7 @@ fun ClaimDialog(
                 )
                 is ClaimDialogState.Unavailable -> {
                     Text(
-                        claimsReadFailureText(state.detail),
+                        claimsReadFailureText(state.failure),
                         style = MaterialTheme.typography.bodyMedium,
                         color = Red
                     )
@@ -506,11 +507,14 @@ internal fun ClaimStatusTrailing(
     }
 }
 
-/** A failed claims read in the store's words (claimsReadFailureRes), or the SDK's detail. */
+/**
+ * A failure in the store's words for its kind (claimsReadFailureRes), or the
+ * error's own words; none known is unreachable, as the sdk says no answer is.
+ */
 @Composable
-internal fun claimsReadFailureText(message: String?): String =
-    claimsReadFailureRes(message)?.let { stringResource(id = it) }
-        ?: snLedgerClaimFailureDetail(message.orEmpty())
+internal fun claimsReadFailureText(failure: ClaimsReadFailure?): String =
+    claimsReadFailureRes(failure?.kind ?: Sdk.SnClaimsReadErrorKindUnreachable)?.let { stringResource(id = it) }
+        ?: failure?.detail.orEmpty()
 
 /** The SDK reports "<code>: <reason>"; known codes have a string of the same name. */
 @Composable

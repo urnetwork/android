@@ -66,6 +66,7 @@
     <string name="advanced_unique_ip_note">خروجی‌ای که هیچ دستگاه دیگری در شبکهٔ شما از آن استفاده نمی‌کند.</string>
     <string name="advanced_unique_rate_limited">تغییرات خروجی منحصربه‌فرد بیش از حد است. لطفاً بعداً دوباره امتحان کنید.</string>
     <string name="advanced_unused_with_unique_ip">تا وقتی IP منحصربه‌فرد روشن است، استفاده نمی‌شود.</string>
+    <string name="advanced_works_with_fixed_ip_on">با روشن بودن IP ثابت کار می‌کند.</string>
     <string name="allow_local_connections">اجازهٔ اتصال‌های محلی</string>
     <string name="allow_providing_cell">اجازهٔ ارائه در شبکهٔ تلفن همراه</string>
     <string name="allowed">مجاز</string>
@@ -1610,10 +1611,12 @@
     <string name="stay">ماندن</string>
     <string name="stay_in_touch">در ارتباط بمانید</string>
     <string name="stay_on_this_exit">ماندن روی این خروجی</string>
+    <string name="stay_on_this_exit_extender_note">نشانی IP این ارائه‌دهنده و گسترش‌دهنده را حفظ می‌کند تا زمانی که یکی از آن‌ها آفلاین شود.</string>
     <string name="stay_on_this_exit_note">نشانی IP این ارائه‌دهنده را تا زمانی که آفلاین شود حفظ می‌کند.</string>
     <string name="stay_private">کاملاً\nخصوصی و\nناشناس\nبمانید</string>
     <string name="stay_private_description">با URnetwork کاملاً خصوصی و ناشناس بمانید</string>
     <string name="staying_on_this_exit">روی این خروجی می‌مانید. اگر آفلاین شود، مکان دیگری انتخاب کنید.</string>
+    <string name="staying_on_this_exit_through_extender">از طریق گسترش‌دهندهٔ %1$s روی این خروجی می‌مانید. اگر یکی از آن‌ها آفلاین شود، مکان دیگری انتخاب کنید.</string>
     <string name="step_in">به اینترنتی آن‌گونه که باید باشد قدم بگذارید.</string>
     <string name="step_into_the_internet">به اینترنتی آن‌گونه که باید باشد\nقدم بگذارید.</string>
     <string name="step_one">مرحلهٔ 1</string>
@@ -1778,6 +1781,7 @@
     <string name="vless_user_id">شناسهٔ کاربر (UUID)</string>
     <string name="vpn_notification_protected">محافظت‌شده · %1$s</string>
     <string name="wait_for_refresh">انتظار برای تجدید</string>
+    <string name="waiting_for_this_exit_through_extender">در انتظار این خروجی از طریق گسترش‌دهندهٔ %1$s.</string>
     <string name="wallet">کیف پول</string>
     <string name="wallet_blocked">این کیف پول را نمی‌توان با URnetwork استفاده کرد.</string>
     <string name="wallet_connected_to_protocol">به پروتکل UR متصل است. دریافت‌ها به اینجا واریز می‌شوند. Alpha از دورهٔ بعد از اتصال انباشته می‌شود.</string>

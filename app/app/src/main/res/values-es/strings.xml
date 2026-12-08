@@ -66,6 +66,7 @@
     <string name="advanced_unique_ip_note">Una salida que ningún otro dispositivo de tu red usa.</string>
     <string name="advanced_unique_rate_limited">Demasiados cambios de salida única. Inténtalo de nuevo más tarde.</string>
     <string name="advanced_unused_with_unique_ip">No se usa mientras la IP única esté activada.</string>
+    <string name="advanced_works_with_fixed_ip_on">Funciona con IP fija activada.</string>
     <string name="allow_local_connections">Permitir conexiones locales</string>
     <string name="allow_providing_cell">Permitir proporcionar en la red celular</string>
     <string name="allowed">Permitidas</string>
@@ -1610,10 +1611,12 @@
     <string name="stay">Quedarme</string>
     <string name="stay_in_touch">Mantente en contacto</string>
     <string name="stay_on_this_exit">Quedarse en esta salida</string>
+    <string name="stay_on_this_exit_extender_note">Mantiene la dirección IP de este proveedor y el extensor hasta que alguno de los dos se desconecte.</string>
     <string name="stay_on_this_exit_note">Mantiene la dirección IP de este proveedor hasta que se desconecte.</string>
     <string name="stay_private">Mantente\ntotalmente\nprivado y\nanónimo</string>
     <string name="stay_private_description">Mantente totalmente privado y anónimo con URnetwork</string>
     <string name="staying_on_this_exit">Te quedas en esta salida. Si se desconecta, elige otra ubicación.</string>
+    <string name="staying_on_this_exit_through_extender">Te quedas en esta salida a través del extensor %1$s. Si alguno de los dos se desconecta, elige otra ubicación.</string>
     <string name="step_in">Adéntrate en el internet como debería ser.</string>
     <string name="step_into_the_internet">Entra a Internet\ncomo debería ser.</string>
     <string name="step_one">Paso 1</string>
@@ -1778,6 +1781,7 @@
     <string name="vless_user_id">ID de usuario (UUID)</string>
     <string name="vpn_notification_protected">Protegido · %1$s</string>
     <string name="wait_for_refresh">Esperar la renovación</string>
+    <string name="waiting_for_this_exit_through_extender">Esperando esta salida a través del extensor %1$s.</string>
     <string name="wallet">Billetera</string>
     <string name="wallet_blocked">Esta billetera no se puede usar con URnetwork.</string>
     <string name="wallet_connected_to_protocol">Conectado al protocolo UR. Lo que reclames llega aquí. El Alpha se acumula a partir de la siguiente época tras conectarte.</string>

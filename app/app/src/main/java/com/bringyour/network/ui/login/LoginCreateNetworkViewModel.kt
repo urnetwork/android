@@ -1,8 +1,6 @@
 package com.bringyour.network.ui.login
 
-import com.bringyour.network.ui.connection_region.CantReachPrompt
 import android.net.Uri
-import android.util.Log
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -11,15 +9,14 @@ import androidx.compose.ui.text.input.TextFieldValue
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.bringyour.network.NetworkSpaceManagerProvider
-import com.bringyour.network.TAG
 import com.bringyour.network.ui.components.referral.ReferralCodeInputController
-import com.bringyour.network.ui.components.referral.apiReferralCodeChecker
 import com.bringyour.sdk.NetworkCreateArgs
+import com.bringyour.sdk.NetworkNameCheckListener
 import com.bringyour.sdk.NetworkNameValidationViewController
 import com.bringyour.sdk.Sdk
+import com.bringyour.sdk.Sub
 import com.bringyour.sdk.WalletAuthArgs
 import dagger.hilt.android.lifecycle.HiltViewModel
-import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
@@ -29,6 +26,7 @@ class LoginCreateNetworkViewModel @Inject constructor(
 ): ViewModel() {
 
     private var networkNameValidationVc: NetworkNameValidationViewController? = null
+    private var networkNameCheckSub: Sub? = null
 
     var emailOrPhone by mutableStateOf(TextFieldValue(""))
         private set
@@ -37,23 +35,40 @@ class LoginCreateNetworkViewModel @Inject constructor(
         emailOrPhone = tfv
     }
 
-    var networkNameCheckState by mutableStateOf(NetworkNameCheckState.EMPTY)
+    /**
+     * The state of the sdk's network name check (Sdk.NetworkNameCheckState*):
+     * NetworkNameValidationViewController debounces, checks, times out and
+     * re-runs a failed check, and decides whether the name allows create. The
+     * form draws it.
+     */
+    var networkNameCheckState by mutableStateOf(Sdk.NetworkNameCheckStateEmpty)
         private set
 
     /** the name may be submitted: available, or the check failed and network create re-checks it */
-    val networkNameIsValid: Boolean
-        get() = networkNameCheckState.allowsCreate
+    var networkNameIsValid by mutableStateOf(false)
+        private set
 
     /** the check answered that the name is taken */
     val networkNameErrorExists: Boolean
-        get() = networkNameCheckState == NetworkNameCheckState.UNAVAILABLE
+        get() = networkNameCheckState == Sdk.NetworkNameCheckStateUnavailable
 
     /** the check errored or never answered; the name was not judged */
     val networkNameCheckFailed: Boolean
-        get() = networkNameCheckState == NetworkNameCheckState.FAILED
+        get() = networkNameCheckState == Sdk.NetworkNameCheckStateFailed
+
+    /** shorter than the sdk's minimum, so not checked */
+    val networkNameTooShort: Boolean
+        get() = networkNameCheckState == Sdk.NetworkNameCheckStateTooShort
 
     val isValidatingNetworkName: Boolean
-        get() = networkNameCheckState == NetworkNameCheckState.CHECKING
+        get() = networkNameCheckState == Sdk.NetworkNameCheckStateChecking
+
+    // draws the sdk's name check as it is now; on the main thread
+    private fun applyNetworkNameCheck() {
+        val snapshot = networkNameValidationVc?.networkNameCheck ?: return
+        networkNameCheckState = snapshot.state
+        networkNameIsValid = snapshot.allowsCreate
+    }
 
     var networkName by mutableStateOf(TextFieldValue(""))
         private set
@@ -85,12 +100,13 @@ class LoginCreateNetworkViewModel @Inject constructor(
     }
 
     /**
-     * The optional referral code, always visible above Continue: typing
-     * checks it, and the create call carries [ReferralCodeInputController.createCode].
+     * The optional referral code, always visible above Continue: the sdk
+     * checks it as it is typed, and the create call carries
+     * [ReferralCodeInputController.createCode].
      */
     val referralInput = ReferralCodeInputController(
         viewModelScope,
-        apiReferralCodeChecker { networkSpaceManagerProvider.getNetworkSpace()?.api },
+        networkSpaceManagerProvider.getNetworkSpace()?.api,
     )
 
     var networkNameSupportingText by mutableStateOf("")
@@ -100,33 +116,10 @@ class LoginCreateNetworkViewModel @Inject constructor(
         networkNameSupportingText = msg
     }
 
-    private val networkNameCheck = NetworkNameCheck(
-        check = { nn, onResult ->
-            networkNameValidationVc?.networkCheck(nn) { result, err ->
-                viewModelScope.launch {
-                    if (err != null) {
-                        CantReachPrompt.shared.report(err)
-                        Log.i(TAG, "network name check failed: ${err.message}")
-                    }
-                    onResult(if (err == null) result?.available else null)
-                }
-            } ?: onResult(null)
-        },
-        schedule = { delayMillis, action ->
-            val job = viewModelScope.launch {
-                delay(delayMillis)
-                action()
-            }
-            val cancel: () -> Unit = { job.cancel() }
-            cancel
-        },
-        onStateChange = { state ->
-            networkNameCheckState = state
-        },
-    )
-
+    // every edit of the field: the sdk debounces the check itself
     val validateNetworkName: (String) -> Unit = { nn ->
-        networkNameCheck.validate(nn)
+        networkNameValidationVc?.setNetworkName(nn)
+        applyNetworkNameCheck()
     }
 
     // the field was started with a suggested name (prefillNetworkName)
@@ -147,7 +140,7 @@ class LoginCreateNetworkViewModel @Inject constructor(
             return
         }
         networkName = TextFieldValue(name, selection = TextRange(name.length))
-        networkNameCheck.validate(name)
+        validateNetworkName(name)
     }
 
     val createNetworkArgs: (LoginCreateNetworkParams) -> NetworkCreateArgs = { params ->
@@ -159,9 +152,8 @@ class LoginCreateNetworkViewModel @Inject constructor(
         args.productUpdatesOptOut = !productUpdates
         args.verifyOtpNumeric = true
 
-        referralInput.createCode?.let { code ->
-            args.referralCode = code
-        }
+        // the sdk's code, as is: "" for none
+        args.referralCode = referralInput.createCode
 
         when(params) {
             is LoginCreateNetworkParams.LoginCreateUserAuthParams -> {
@@ -191,13 +183,22 @@ class LoginCreateNetworkViewModel @Inject constructor(
     }
 
     init {
-        networkNameValidationVc = Sdk.newNetworkNameValidationViewController(
+        val vc = Sdk.newNetworkNameValidationViewController(
             networkSpaceManagerProvider.getNetworkSpace()?.api
         )
+        networkNameValidationVc = vc
+        // each change, heard on an sdk thread, is drawn on the main thread
+        // from the state the check is in by then
+        networkNameCheckSub = vc.addNetworkNameCheckListener(NetworkNameCheckListener {
+            viewModelScope.launch { applyNetworkNameCheck() }
+        })
+        applyNetworkNameCheck()
     }
 
     override fun onCleared() {
         super.onCleared()
+        networkNameCheckSub?.close()
         networkNameValidationVc?.close()
+        referralInput.close()
     }
 }

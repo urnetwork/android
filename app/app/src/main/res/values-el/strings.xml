@@ -66,6 +66,7 @@
     <string name="advanced_unique_ip_note">Μια έξοδος που δεν χρησιμοποιεί καμία άλλη συσκευή στο δίκτυό σας.</string>
     <string name="advanced_unique_rate_limited">Πάρα πολλές αλλαγές μοναδικής εξόδου. Δοκιμάστε ξανά αργότερα.</string>
     <string name="advanced_unused_with_unique_ip">Δεν χρησιμοποιείται όσο είναι ενεργή η Μοναδική IP.</string>
+    <string name="advanced_works_with_fixed_ip_on">Λειτουργεί όταν η Σταθερή IP είναι ενεργή.</string>
     <string name="allow_local_connections">Να επιτρέπονται οι τοπικές συνδέσεις</string>
     <string name="allow_providing_cell">Να επιτρέπεται η παροχή στο κυψελοειδές δίκτυο</string>
     <string name="allowed">Επιτρεπόμενα</string>
@@ -1610,10 +1611,12 @@
     <string name="stay">Παραμονή</string>
     <string name="stay_in_touch">Μείνετε σε επαφή</string>
     <string name="stay_on_this_exit">Παραμονή σε αυτή την έξοδο</string>
+    <string name="stay_on_this_exit_extender_note">Διατηρεί τη διεύθυνση IP αυτού του παρόχου και τον επεκτατή μέχρι να αποσυνδεθεί κάποιος από τους δύο.</string>
     <string name="stay_on_this_exit_note">Διατηρεί τη διεύθυνση IP αυτού του παρόχου μέχρι να αποσυνδεθεί.</string>
     <string name="stay_private">Παραμείνετε\nεντελώς\nιδιωτικοί και\nανώνυμοι</string>
     <string name="stay_private_description">Παραμείνετε εντελώς ιδιωτικοί και ανώνυμοι με το URnetwork</string>
     <string name="staying_on_this_exit">Παραμένετε σε αυτή την έξοδο. Αν αποσυνδεθεί, επιλέξτε άλλη τοποθεσία.</string>
+    <string name="staying_on_this_exit_through_extender">Παραμένετε σε αυτή την έξοδο μέσω του επεκτατή %1$s. Αν αποσυνδεθεί κάποιος από τους δύο, επιλέξτε άλλη τοποθεσία.</string>
     <string name="step_in">Μπείτε στο διαδίκτυο όπως θα έπρεπε να είναι.</string>
     <string name="step_into_the_internet">Μπείτε στο διαδίκτυο\nόπως θα έπρεπε να είναι.</string>
     <string name="step_one">Βήμα 1</string>
@@ -1778,6 +1781,7 @@
     <string name="vless_user_id">Αναγνωριστικό χρήστη (UUID)</string>
     <string name="vpn_notification_protected">Προστατευμένο · %1$s</string>
     <string name="wait_for_refresh">Αναμονή για ανανέωση</string>
+    <string name="waiting_for_this_exit_through_extender">Αναμονή για αυτή την έξοδο μέσω του επεκτατή %1$s.</string>
     <string name="wallet">Πορτοφόλι</string>
     <string name="wallet_blocked">Αυτό το πορτοφόλι δεν μπορεί να χρησιμοποιηθεί με το URnetwork.</string>
     <string name="wallet_connected_to_protocol">Συνδέθηκε στο πρωτόκολλο UR. Οι διεκδικήσεις καταλήγουν εδώ. Το Alpha συσσωρεύεται από την εποχή μετά τη σύνδεση.</string>

@@ -727,7 +727,6 @@ fun ConnectScreen(
                                     advanced = {
                                         AdvancedSettingsRow(
                                             navController = navController,
-                                            fixedIp = connectViewModel.fixedIpSize,
                                             isPro = isPro,
                                         )
                                     },

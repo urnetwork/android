@@ -66,6 +66,7 @@
     <string name="advanced_unique_ip_note">Njia ya kutoka ambayo hakuna kifaa kingine katika mtandao wako kinachoitumia.</string>
     <string name="advanced_unique_rate_limited">Mabadiliko mengi mno ya njia ya kipekee ya kutoka. Tafadhali jaribu tena baadaye.</string>
     <string name="advanced_unused_with_unique_ip">Haitumiki wakati IP ya kipekee imewashwa.</string>
+    <string name="advanced_works_with_fixed_ip_on">Hufanya kazi ikiwa IP ya kudumu imewashwa.</string>
     <string name="allow_local_connections">Ruhusu miunganisho ya ndani</string>
     <string name="allow_providing_cell">Ruhusu utoaji kwenye mtandao wa simu</string>
     <string name="allowed">Imeruhusiwa</string>
@@ -1610,10 +1611,12 @@
     <string name="stay">Baki</string>
     <string name="stay_in_touch">Kaa nasi</string>
     <string name="stay_on_this_exit">Baki kwenye njia hii ya kutoka</string>
+    <string name="stay_on_this_exit_extender_note">Huhifadhi anwani ya IP ya mtoa huduma huyu na kipanuzi hadi kimojawapo kitakapokuwa nje ya mtandao.</string>
     <string name="stay_on_this_exit_note">Huhifadhi anwani ya IP ya mtoa huduma huyu hadi atakapokuwa nje ya mtandao.</string>
     <string name="stay_private">Kaa\nkabisa\nfaragha na\nbila majina</string>
     <string name="stay_private_description">Kaa faragha kabisa na bila majina ukitumia URnetwork</string>
     <string name="staying_on_this_exit">Unabaki kwenye njia hii ya kutoka. Ikiwa itakuwa nje ya mtandao, chagua eneo lingine.</string>
+    <string name="staying_on_this_exit_through_extender">Unabaki kwenye njia hii ya kutoka kupitia kipanuzi %1$s. Ikiwa kimojawapo kitakuwa nje ya mtandao, chagua eneo lingine.</string>
     <string name="step_in">Ingia kwenye mtandao jinsi unavyopaswa kuwa.</string>
     <string name="step_into_the_internet">Ingia kwenye mtandao\nkama inavyopaswa kuwa.</string>
     <string name="step_one">Hatua ya 1</string>
@@ -1778,6 +1781,7 @@
     <string name="vless_user_id">Kitambulisho cha mtumiaji (UUID)</string>
     <string name="vpn_notification_protected">Imelindwa · %1$s</string>
     <string name="wait_for_refresh">Subiri usasishaji</string>
+    <string name="waiting_for_this_exit_through_extender">Inasubiri njia hii ya kutoka kupitia kipanuzi %1$s.</string>
     <string name="wallet">Pochi</string>
     <string name="wallet_blocked">Pochi hii haiwezi kutumika na URnetwork.</string>
     <string name="wallet_connected_to_protocol">Imeunganishwa na itifaki ya UR. Madai huingia hapa. Alpha hulimbikizwa kuanzia kipindi kinachofuata baada ya kuunganisha.</string>

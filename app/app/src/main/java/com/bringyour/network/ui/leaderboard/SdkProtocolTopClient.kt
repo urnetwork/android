@@ -2,13 +2,13 @@ package com.bringyour.network.ui.leaderboard
 
 import android.util.Log
 import com.bringyour.sdk.Api
-import com.bringyour.sdk.SetPointsLeaderboardPublicArgs
 import com.bringyour.sdk.SnTopArgs
 import com.bringyour.sdk.SnTopFleet
 import com.bringyour.sdk.SnTopMe
 import com.bringyour.sdk.SnTopMeResult
 import com.bringyour.sdk.SnTopRow
 import com.bringyour.sdk.SnTopSnapshot
+import com.bringyour.sdk.SnTopTile
 import com.bringyour.sdk.Time
 
 private const val TAG = "ProtocolLeaderboard"
@@ -17,9 +17,9 @@ private const val TAG = "ProtocolLeaderboard"
 private class ProtocolTopException(message: String) : Exception(message)
 
 /**
- * ProtocolTopClient over one device's api: sdk SnTop and SnTopMe, and the
- * network's points_leaderboard_public flag (GetNetworkLeaderboardRanking,
- * SetPointsLeaderboardPublic), which the Points tab's switch sets too.
+ * ProtocolTopClient over one device's api: sdk SnTop and SnTopMe. The
+ * network's points_leaderboard_public flag is the points controller's
+ * (PointsLeaderboardViewModel), not read or set here.
  *
  * Each answer is copied off its gomobile objects on the sdk thread it arrives
  * on, inside runCatching: an exception thrown out of a gomobile callback
@@ -76,38 +76,6 @@ internal class SdkProtocolTopClient(
             )
         }
     }
-
-    override fun namePublic(done: (Result<Boolean>) -> Unit) {
-        api.getNetworkLeaderboardRanking { result, err ->
-            done(
-                runCatching {
-                    if (err != null) {
-                        throw err
-                    }
-                    checkNotNull(result) { "no answer" }
-                    result.error?.let { throw ProtocolTopException(it.message.orEmpty()) }
-                    checkNotNull(result.networkRanking) { "no ranking" }.pointsLeaderboardPublic
-                }.onFailure { Log.i(TAG, "leaderboard ranking failed: ${it.message}") }
-            )
-        }
-    }
-
-    override fun setNamePublic(public: Boolean, done: (Result<Unit>) -> Unit) {
-        val args = SetPointsLeaderboardPublicArgs()
-        args.public = public
-        api.setPointsLeaderboardPublic(args) { result, err ->
-            done(
-                runCatching {
-                    if (err != null) {
-                        throw err
-                    }
-                    checkNotNull(result) { "no answer" }
-                    result.error?.let { throw ProtocolTopException(it.message.orEmpty()) }
-                    Unit
-                }.onFailure { Log.i(TAG, "set points leaderboard public failed: ${it.message}") }
-            )
-        }
-    }
 }
 
 // the sdk's SnTopFilterAll: every network, claimed or not
@@ -119,8 +87,15 @@ internal fun protocolTopMeOf(result: SnTopMeResult): ProtocolTopMe {
     return ProtocolTopMe(
         snapshot = result.snapshot?.let(::protocolSnapshotOf),
         me = result.me?.let(::protocolMeOf),
+        tile = result.tile?.let(::protocolTileOf),
     )
 }
+
+internal fun protocolTileOf(tile: SnTopTile): ProtocolTile = ProtocolTile(
+    kind = tile.kind.orEmpty(),
+    action = tile.action.orEmpty(),
+    closeToLine = tile.closeToLine,
+)
 
 // a zero time is no time
 private fun millisOf(time: Time?): Long? = time?.unixMilli()?.takeIf { 0L < it }
@@ -163,6 +138,7 @@ internal fun protocolRowOf(row: SnTopRow): ProtocolRow {
         label = ProtocolLabel.fromWire(row.label.orEmpty()),
         measurable = row.measurable,
         claimPrompt = row.claimPrompt,
+        closeToLine = row.closeToLine,
         isMe = row.isMe,
         fleets = (0L until (fleets?.len() ?: 0L)).mapNotNull { i ->
             fleets?.get(i)?.let(::protocolFleetOf)

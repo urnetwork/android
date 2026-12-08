@@ -66,6 +66,7 @@
     <string name="advanced_unique_ip_note">Wyjście, którego nie używa żadne inne urządzenie w Twojej sieci.</string>
     <string name="advanced_unique_rate_limited">Zbyt wiele zmian unikalnego wyjścia. Spróbuj ponownie później.</string>
     <string name="advanced_unused_with_unique_ip">Nieużywane, gdy Unikalny adres IP jest włączony.</string>
+    <string name="advanced_works_with_fixed_ip_on">Działa, gdy Stały adres IP jest włączony.</string>
     <string name="allow_local_connections">Zezwalaj na lokalne połączenia</string>
     <string name="allow_providing_cell">Zezwól na udostępnianie w sieci komórkowej</string>
     <string name="allowed">Dozwolone</string>
@@ -1610,10 +1611,12 @@
     <string name="stay">Zostań</string>
     <string name="stay_in_touch">Bądźmy w kontakcie</string>
     <string name="stay_on_this_exit">Zostań przy tym wyjściu</string>
+    <string name="stay_on_this_exit_extender_note">Zachowuje adres IP tego dostawcy i extender, dopóki któryś z nich nie przejdzie w tryb offline.</string>
     <string name="stay_on_this_exit_note">Zachowuje adres IP tego dostawcy, dopóki nie przejdzie w tryb offline.</string>
     <string name="stay_private">Zachowaj\npełną\nprywatność i\nanonimowość</string>
     <string name="stay_private_description">Zachowaj pełną prywatność i anonimowość z URnetwork</string>
     <string name="staying_on_this_exit">Pozostajesz przy tym wyjściu. Jeśli przejdzie w tryb offline, wybierz inną lokalizację.</string>
+    <string name="staying_on_this_exit_through_extender">Pozostajesz przy tym wyjściu przez extender %1$s. Jeśli któryś z nich przejdzie w tryb offline, wybierz inną lokalizację.</string>
     <string name="step_in">Wejdź do internetu, jakim powinien być.</string>
     <string name="step_into_the_internet">Wejdź do internetu\ntakiego, jakim powinien być.</string>
     <string name="step_one">Krok 1</string>
@@ -1778,6 +1781,7 @@
     <string name="vless_user_id">Identyfikator użytkownika (UUID)</string>
     <string name="vpn_notification_protected">Chronione · %1$s</string>
     <string name="wait_for_refresh">Poczekaj na odnowienie</string>
+    <string name="waiting_for_this_exit_through_extender">Oczekiwanie na to wyjście przez extender %1$s.</string>
     <string name="wallet">Portfel</string>
     <string name="wallet_blocked">Tego portfela nie można używać z URnetwork.</string>
     <string name="wallet_connected_to_protocol">Połączono z protokołem UR. Odbiory trafiają tutaj. Alpha nalicza się od epoki następującej po połączeniu.</string>

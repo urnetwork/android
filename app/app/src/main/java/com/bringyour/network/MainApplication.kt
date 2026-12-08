@@ -296,6 +296,11 @@ class MainApplication : Application(), Configuration.Provider {
     // updatePerformanceDegraded / addThermalStatusListener)
     private var thermalDegraded = false
     private var dataSaverDegraded = false
+    // moves on each removal of the Data Saver receiver: a read asked before
+    // it lands nothing (updateDataSaverDegraded)
+    private var dataSaverGeneration = 0L
+    // used on the system-call queue only: its reads are binder calls
+    // (updateDataSaverDegraded)
     private val dataSaverState = DataSaverState(
         readRestriction = {
             when (getSystemService(ConnectivityManager::class.java).restrictBackgroundStatus) {
@@ -320,7 +325,10 @@ class MainApplication : Application(), Configuration.Provider {
     // main-looper confined; the pause sources that device.providePaused is
     // decided from together (see updateProvidePaused)
     private var provideNetworkAvailable = false
-    private var providePowerSave = false
+    // Battery Saver as the system-call queue last read it (updatePowerFacts):
+    // a pause source, and one of the performance facts
+    // (updatePerformanceDegraded)
+    private var powerSaveMode = false
     private var provideBattery = BatteryPowerFacts.Unknown
 
     var loginVc: LoginViewController? = null
@@ -371,8 +379,9 @@ class MainApplication : Application(), Configuration.Provider {
                                 getString(com.bringyour.network.ui.connect.clientLimitMessageId(offersUpgrade = true))
                             LoginStartupFailure.AUTH_CLIENT_LIMIT_EXCEEDED ->
                                 getString(com.bringyour.network.ui.connect.clientLimitMessageId(offersUpgrade = false))
-                            else -> com.bringyour.network.ui.login.signInErrorMessage(
+                            else -> com.bringyour.network.ui.login.signInFailureWords(
                                 this@MainApplication,
+                                null,
                                 resultError?.code,
                                 resultError?.message,
                             )
@@ -430,8 +439,9 @@ class MainApplication : Application(), Configuration.Provider {
                                         LoginStartupFailure.PASSWORD_AUTH_REJECTED
                                     },
                                     // the session limit's own message, never "incorrect password"
-                                    failureMessage = com.bringyour.network.ui.login.signInErrorMessage(
+                                    failureMessage = com.bringyour.network.ui.login.signInFailureWords(
                                         this@MainApplication,
+                                        null,
                                         resultError?.code,
                                         resultError?.message,
                                     ),
@@ -584,16 +594,22 @@ class MainApplication : Application(), Configuration.Provider {
         postToMain = { work -> mainHandler.post(work) },
     )
 
-    // binder calls the app makes on its own at the startup, off the main
-    // thread on a thread of their own, in order: the physical network
-    // snapshot of the offline callback's registration
-    // (physicalNetworkRegistration)
+    // binder calls the app makes on its own, off the main thread on a thread
+    // of their own, in order: the physical network snapshot of the offline
+    // callback's registration (physicalNetworkRegistration), and the device's
+    // system listeners' registrations, unregistrations and reads
+    // (systemListeners)
     private val systemCallQueue = VpnStartQueue(
         executor = Executors.newSingleThreadExecutor { work ->
             Thread(work, "system-call").apply { isDaemon = true }
         },
         postToMain = { work -> mainHandler.post(work) },
     )
+
+    // the device's network callbacks, receivers, telephony callback and
+    // thermal listener: registered and unregistered on the system-call queue,
+    // with the Battery Saver, charger and Data Saver reads (SystemListeners)
+    private val systemListeners = SystemListeners(systemCallQueue)
 
     // the offline callback's registration after its snapshot (addOfflineCallback)
     private val physicalNetworkRegistration = PhysicalNetworkRegistration(systemCallQueue)
@@ -2203,7 +2219,11 @@ class MainApplication : Application(), Configuration.Provider {
         }
     }
 
-    /** addOfflineCallback's registration, on the main thread, once its snapshot answered. */
+    /**
+     * addOfflineCallback's registration, once its snapshot answered: the
+     * callback is made on the main thread and registered on the system-call
+     * queue (systemListeners).
+     */
     private fun registerOfflineCallback(
         connectivityManager: ConnectivityManager,
         callbackDevice: DeviceLocal?,
@@ -2300,27 +2320,26 @@ class MainApplication : Application(), Configuration.Provider {
         // refused on some Android 11 builds (isActiveNetworkCellular): the
         // device then keeps its offline state, and the next device or space
         // change registers again
-        runCatching {
-            connectivityManager.registerNetworkCallback(
-                networkRequest,
-                offlineCallback!!,
-                Handler(mainLooper),
-            )
-        }.onFailure {
-            offlineCallback = null
-            Log.w(TAG, "physical network callback unavailable: ${it.message}")
+        val callback = offlineCallback!!
+        val handler = Handler(mainLooper)
+        systemListeners.register({
+            connectivityManager.registerNetworkCallback(networkRequest, callback, handler)
+        }) {
+            if (offlineCallback === callback) {
+                offlineCallback = null
+                Log.w(TAG, "physical network callback unavailable: ${it.message}")
+            }
         }
     }
 
     fun removeOfflineCallback() {
         // a registration still waiting for its snapshot does not happen
         physicalNetworkRegistration.cancel()
-        offlineCallback?.let {
-            try {
+        offlineCallback?.let { callback ->
+            systemListeners.unregister {
                 val connectivityManager =
                     getSystemService(ConnectivityManager::class.java) as ConnectivityManager
-                connectivityManager.unregisterNetworkCallback(it)
-            } catch (_: IllegalArgumentException) {
+                connectivityManager.unregisterNetworkCallback(callback)
             }
         }
         offlineCallback = null
@@ -2500,32 +2519,36 @@ class MainApplication : Application(), Configuration.Provider {
             }
         }
 
-        val connectivityManager =
-            getSystemService(ConnectivityManager::class.java) as ConnectivityManager
         // refused on some Android 11 builds (isActiveNetworkCellular): the
         // next device or space change registers again
-        runCatching {
+        val callback = defaultNetworkCallback!!
+        val handler = Handler(mainLooper)
+        systemListeners.register({
+            val connectivityManager =
+                getSystemService(ConnectivityManager::class.java) as ConnectivityManager
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
                 connectivityManager.registerBestMatchingNetworkCallback(
                     physicalDefaultNetworkRequestBuilder().build(),
-                    defaultNetworkCallback!!,
-                    Handler(mainLooper),
+                    callback,
+                    handler,
                 )
             } else {
-                connectivityManager.registerDefaultNetworkCallback(
-                    defaultNetworkCallback!!,
-                    Handler(mainLooper),
-                )
+                connectivityManager.registerDefaultNetworkCallback(callback, handler)
             }
-        }.onFailure {
-            defaultNetworkCallback = null
-            Log.w(TAG, "default network callback unavailable: ${it.message}")
+        }) {
+            if (defaultNetworkCallback === callback) {
+                defaultNetworkCallback = null
+                Log.w(TAG, "default network callback unavailable: ${it.message}")
+            }
         }
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-            defaultNetworkTelephonyCallback = addDefaultNetworkTelephonyCallback(
+            var telephonyCallback: Any? = null
+            telephonyCallback = addDefaultNetworkTelephonyCallback(
                 cellularQualityTracker,
             ) {
                 if (
+                    // a report between the removal and its unregistration
+                    defaultNetworkTelephonyCallback === telephonyCallback &&
                     defaultNetworkIsCellular &&
                     defaultNetworkCallback != null &&
                     device === callbackDevice
@@ -2533,6 +2556,7 @@ class MainApplication : Application(), Configuration.Provider {
                     notifyNetworkQualityChanged(callbackDevice, "cell bar or type")
                 }
             }
+            defaultNetworkTelephonyCallback = telephonyCallback
         }
     }
 
@@ -2542,41 +2566,49 @@ class MainApplication : Application(), Configuration.Provider {
             .onFailure { Log.e(TAG, "network quality update failed: ${it.message}", it) }
     }
 
+    /**
+     * The cell bar and type callback, registered on the system-call queue
+     * (systemListeners); a refusal clears it from defaultNetworkTelephonyCallback
+     * on the main thread. Returns the callback, typed Any: its class is API 31
+     * and stays out of MainApplication's fields.
+     */
     @RequiresApi(Build.VERSION_CODES.S)
     private fun addDefaultNetworkTelephonyCallback(
         tracker: DefaultCellularQualityTracker,
         onChanged: () -> Unit,
-    ): Any? {
+    ): Any {
         val callback = DefaultNetworkTelephonyCallback(tracker, onChanged)
-        return runCatching {
-            getSystemService(TelephonyManager::class.java).registerTelephonyCallback(
-                ContextCompat.getMainExecutor(this),
-                callback,
-            )
-            callback
-        }.onFailure {
+        val executor = ContextCompat.getMainExecutor(this)
+        systemListeners.register({
+            getSystemService(TelephonyManager::class.java).registerTelephonyCallback(executor, callback)
+        }) {
+            if (defaultNetworkTelephonyCallback === callback) {
+                defaultNetworkTelephonyCallback = null
+            }
             Log.w(TAG, "cell quality callbacks unavailable: ${it.message}")
-        }.getOrNull()
+        }
+        return callback
     }
 
     @RequiresApi(Build.VERSION_CODES.S)
     private fun removeDefaultNetworkTelephonyCallback(callback: Any) {
-        runCatching {
-            getSystemService(TelephonyManager::class.java).unregisterTelephonyCallback(
-                callback as DefaultNetworkTelephonyCallback,
-            )
-        }.onFailure {
-            Log.w(TAG, "cell quality callback removal failed: ${it.message}")
+        systemListeners.unregister {
+            runCatching {
+                getSystemService(TelephonyManager::class.java).unregisterTelephonyCallback(
+                    callback as DefaultNetworkTelephonyCallback,
+                )
+            }.onFailure {
+                Log.w(TAG, "cell quality callback removal failed: ${it.message}")
+            }
         }
     }
 
     fun removeDefaultNetworkCallback() {
-        defaultNetworkCallback?.let {
-            try {
+        defaultNetworkCallback?.let { callback ->
+            systemListeners.unregister {
                 val connectivityManager =
                     getSystemService(ConnectivityManager::class.java) as ConnectivityManager
-                connectivityManager.unregisterNetworkCallback(it)
-            } catch (_: IllegalArgumentException) {
+                connectivityManager.unregisterNetworkCallback(callback)
             }
         }
         defaultNetworkCallback = null
@@ -2602,10 +2634,11 @@ class MainApplication : Application(), Configuration.Provider {
             performanceDegradedApplied = null
             return
         }
-        val powerManager = getSystemService(Context.POWER_SERVICE) as PowerManager
+        // Battery Saver as last read on the system-call queue: asked here, it
+        // was a binder call on the main thread at each change of any fact
         val degraded = hostPerformanceDegraded(
             HostPerformanceFacts(
-                powerSave = powerManager.isPowerSaveMode,
+                powerSave = powerSaveMode,
                 thermalDegraded = thermalDegraded,
                 dataSaverDegraded = dataSaverDegraded,
                 defaultNetworkDegraded = defaultNetworkDegraded,
@@ -2622,55 +2655,76 @@ class MainApplication : Application(), Configuration.Provider {
         currentDevice.setPerformanceDegraded(degraded)
         Log.i(
             TAG,
-            "performance degraded=$degraded powerSave=${powerManager.isPowerSaveMode} " +
+            "performance degraded=$degraded powerSave=$powerSaveMode " +
                 "thermal=$thermalDegraded dataSaver=$dataSaverDegraded " +
                 "networkPressure=$defaultNetworkDegraded",
         )
     }
 
-    private fun updateDataSaverDegraded() {
-        val next = runCatching {
-            dataSaverState.degraded(defaultNetworkMetered)
-        }.onFailure {
-            Log.i(TAG, "unable to read Data Saver policy: ${it.message}")
-        }.getOrNull() ?: return
-        if (dataSaverDegraded == next) return
-        dataSaverDegraded = next
-        Log.i(TAG, "Data Saver network pressure degraded=$next")
-        updatePerformanceDegraded()
+    /**
+     * Whether Data Saver slows this app, decided on the system-call queue:
+     * the setting and, with no tracked physical default, the active network's
+     * meteredness are binder calls (DataSaverState asks them only when its
+     * kept answer cannot do). [restrictionChanged]: the setting's broadcast
+     * came, so the kept setting is dropped first. The answer lands on the
+     * main thread unless the receiver was removed since. Main thread.
+     */
+    private fun updateDataSaverDegraded(restrictionChanged: Boolean = false) {
+        val metered = defaultNetworkMetered
+        val generation = dataSaverGeneration
+        systemListeners.read({
+            if (restrictionChanged) {
+                dataSaverState.restrictionChanged()
+            }
+            dataSaverState.degraded(metered)
+        }) { answer ->
+            if (generation != dataSaverGeneration) return@read
+            val next = answer.onFailure {
+                Log.i(TAG, "unable to read Data Saver policy: ${it.message}")
+            }.getOrNull() ?: return@read
+            if (dataSaverDegraded == next) return@read
+            dataSaverDegraded = next
+            Log.i(TAG, "Data Saver network pressure degraded=$next")
+            updatePerformanceDegraded()
+        }
     }
 
     private fun addNetworkPolicyReceiver() {
         removeNetworkPolicyReceiver()
-        networkPolicyReceiver = object : BroadcastReceiver() {
+        val receiver = object : BroadcastReceiver() {
             override fun onReceive(context: Context?, intent: Intent?) {
+                // a broadcast between the removal and its unregistration
+                if (networkPolicyReceiver !== this) return
                 if (intent?.action == ConnectivityManager.ACTION_RESTRICT_BACKGROUND_CHANGED) {
-                    dataSaverState.restrictionChanged()
-                    updateDataSaverDegraded()
+                    updateDataSaverDegraded(restrictionChanged = true)
                 }
             }
         }
-        ContextCompat.registerReceiver(
-            this,
-            networkPolicyReceiver,
-            IntentFilter(ConnectivityManager.ACTION_RESTRICT_BACKGROUND_CHANGED),
-            // The platform only delivers this action to dynamically registered
-            // receivers. It is a protected system policy signal.
-            ContextCompat.RECEIVER_EXPORTED,
-        )
-        // it may have changed while nothing listened
-        dataSaverState.restrictionChanged()
-        updateDataSaverDegraded()
+        networkPolicyReceiver = receiver
+        val filter = IntentFilter(ConnectivityManager.ACTION_RESTRICT_BACKGROUND_CHANGED)
+        systemListeners.register({
+            ContextCompat.registerReceiver(
+                this,
+                receiver,
+                filter,
+                // The platform only delivers this action to dynamically registered
+                // receivers. It is a protected system policy signal.
+                ContextCompat.RECEIVER_EXPORTED,
+            )
+        }) {
+            Log.w(TAG, "Data Saver receiver unavailable: ${it.message}")
+        }
+        // it may have changed while nothing listened: read after the
+        // registration, so no change falls between the two
+        updateDataSaverDegraded(restrictionChanged = true)
     }
 
     fun removeNetworkPolicyReceiver() {
-        networkPolicyReceiver?.let {
-            try {
-                unregisterReceiver(it)
-            } catch (_: IllegalArgumentException) {
-            }
+        networkPolicyReceiver?.let { receiver ->
+            systemListeners.unregister { unregisterReceiver(receiver) }
         }
         networkPolicyReceiver = null
+        dataSaverGeneration += 1
         if (dataSaverDegraded) {
             dataSaverDegraded = false
             updatePerformanceDegraded()
@@ -2680,71 +2734,86 @@ class MainApplication : Application(), Configuration.Provider {
     private fun addPowerSaveReceiver() {
         removePowerSaveReceiver()
 
-        powerSaveReceiver = object : BroadcastReceiver() {
+        val receiver = object : BroadcastReceiver() {
             override fun onReceive(context: Context?, intent: Intent?) {
-                val action = intent?.action
-                Handler(mainLooper).post {
-                    if (action == PowerManager.ACTION_POWER_SAVE_MODE_CHANGED) {
-                        updatePerformanceDegraded()
-                    }
-                    updateProvidePower(action)
-                }
+                // a broadcast between the removal and its unregistration
+                if (powerSaveReceiver !== this) return
+                updatePowerFacts(intent?.action)
             }
         }
-        ContextCompat.registerReceiver(
-            this,
-            powerSaveReceiver,
-            IntentFilter().apply {
-                addAction(PowerManager.ACTION_POWER_SAVE_MODE_CHANGED)
-                // the provide pause also follows the charger
-                addAction(Intent.ACTION_POWER_CONNECTED)
-                addAction(Intent.ACTION_POWER_DISCONNECTED)
-            },
-            // These are protected system broadcasts. Exported context
-            // receivers reliably accept privileged framework senders across
-            // OEM builds while still rejecting non-system spoofing.
-            ContextCompat.RECEIVER_EXPORTED,
-        )
-        updatePerformanceDegraded()
-        updateProvidePower(null)
+        powerSaveReceiver = receiver
+        val filter = IntentFilter().apply {
+            addAction(PowerManager.ACTION_POWER_SAVE_MODE_CHANGED)
+            // the provide pause also follows the charger
+            addAction(Intent.ACTION_POWER_CONNECTED)
+            addAction(Intent.ACTION_POWER_DISCONNECTED)
+        }
+        systemListeners.register({
+            ContextCompat.registerReceiver(
+                this,
+                receiver,
+                filter,
+                // These are protected system broadcasts. Exported context
+                // receivers reliably accept privileged framework senders across
+                // OEM builds while still rejecting non-system spoofing.
+                ContextCompat.RECEIVER_EXPORTED,
+            )
+        }) {
+            Log.w(TAG, "power save receiver unavailable: ${it.message}")
+        }
+        // read after the registration, so no change falls between the two
+        updatePowerFacts(null)
     }
 
     fun removePowerSaveReceiver() {
-        powerSaveReceiver?.let {
-            try {
-                unregisterReceiver(it)
-            } catch (_: IllegalArgumentException) {
-            }
+        powerSaveReceiver?.let { receiver ->
+            systemListeners.unregister { unregisterReceiver(receiver) }
         }
         powerSaveReceiver = null
     }
 
     /**
-     * Reads Battery Saver and the charger for the provide pause. The plug
+     * Reads Battery Saver and the charger, for the performance facts and the
+     * provide pause, on the system-call queue: both are binder calls. The plug
      * state comes from the sticky ACTION_BATTERY_CHANGED, which a null
      * receiver reads without registering; a power connected or disconnected
-     * broadcast is the newest word on the plug.
+     * broadcast ([action]) is the newest word on the plug. The answer lands on
+     * the main thread unless the receiver was removed since. Main thread.
      */
-    private fun updateProvidePower(action: String?) {
-        providePowerSave = runCatching {
-            getSystemService(PowerManager::class.java)?.isPowerSaveMode == true
-        }.getOrDefault(false)
-        val battery = runCatching {
-            ContextCompat.registerReceiver(
-                this,
-                null,
-                IntentFilter(Intent.ACTION_BATTERY_CHANGED),
-                ContextCompat.RECEIVER_EXPORTED,
-            )
-        }.getOrNull()
-        val batteryFacts = battery?.let {
-            batteryPowerFacts(
-                plugged = it.getIntExtra(BatteryManager.EXTRA_PLUGGED, 0),
-                present = it.getBooleanExtra(BatteryManager.EXTRA_PRESENT, true),
-                level = it.getIntExtra(BatteryManager.EXTRA_LEVEL, -1),
-                scale = it.getIntExtra(BatteryManager.EXTRA_SCALE, -1),
-            )
-        } ?: BatteryPowerFacts.Unknown
+    private fun updatePowerFacts(action: String?) {
+        val receiver = powerSaveReceiver
+        systemListeners.read({
+            val powerSave = runCatching {
+                getSystemService(PowerManager::class.java)?.isPowerSaveMode == true
+            }.getOrDefault(false)
+            val battery = runCatching {
+                ContextCompat.registerReceiver(
+                    this,
+                    null,
+                    IntentFilter(Intent.ACTION_BATTERY_CHANGED),
+                    ContextCompat.RECEIVER_EXPORTED,
+                )
+            }.getOrNull()
+            val batteryFacts = battery?.let {
+                batteryPowerFacts(
+                    plugged = it.getIntExtra(BatteryManager.EXTRA_PLUGGED, 0),
+                    present = it.getBooleanExtra(BatteryManager.EXTRA_PRESENT, true),
+                    level = it.getIntExtra(BatteryManager.EXTRA_LEVEL, -1),
+                    scale = it.getIntExtra(BatteryManager.EXTRA_SCALE, -1),
+                )
+            } ?: BatteryPowerFacts.Unknown
+            powerSave to batteryFacts
+        }) { answer ->
+            if (powerSaveReceiver !== receiver) return@read
+            val (powerSave, batteryFacts) = answer.getOrNull() ?: (false to BatteryPowerFacts.Unknown)
+            applyPowerFacts(action, powerSave, batteryFacts)
+        }
+    }
+
+    /** What updatePowerFacts read, on the main thread. */
+    private fun applyPowerFacts(action: String?, powerSave: Boolean, batteryFacts: BatteryPowerFacts) {
+        powerSaveMode = powerSave
+        updatePerformanceDegraded()
         provideBattery = when (action) {
             Intent.ACTION_POWER_CONNECTED -> batteryFacts.copy(charging = true)
             Intent.ACTION_POWER_DISCONNECTED -> batteryFacts.copy(charging = false)
@@ -2765,7 +2834,7 @@ class MainApplication : Application(), Configuration.Provider {
         val decision = providePauseDecision(
             ProvidePauseFacts(
                 networkAvailable = provideNetworkAvailable,
-                powerSave = providePowerSave,
+                powerSave = powerSaveMode,
                 charging = provideBattery.charging,
                 batteryPct = provideBattery.batteryPct,
                 mode = providePauseState.powerMode.value,
@@ -2774,7 +2843,7 @@ class MainApplication : Application(), Configuration.Provider {
         if (providePauseState.decision.value != decision) {
             Log.i(
                 TAG,
-                "provide pause paused=${decision.paused} reason=${decision.reason} network=$provideNetworkAvailable powerSave=$providePowerSave charging=${provideBattery.charging} battery=${provideBattery.batteryPct} mode=${providePauseState.powerMode.value}",
+                "provide pause paused=${decision.paused} reason=${decision.reason} network=$provideNetworkAvailable powerSave=$powerSaveMode charging=${provideBattery.charging} battery=${provideBattery.batteryPct} mode=${providePauseState.powerMode.value}",
             )
         }
         providePauseState.publishDecision(decision)
@@ -2788,7 +2857,11 @@ class MainApplication : Application(), Configuration.Provider {
         }
 
         val registrationGeneration = thermalStatusGeneration
-        thermalStatusRegistration = Api29ThermalStatusCompat.register(this) { degraded ->
+        thermalStatusRegistration = Api29ThermalStatusCompat.register(
+            this,
+            systemListeners,
+            refused = { Log.w(TAG, "thermal status listener unavailable: ${it.message}") },
+        ) { degraded ->
             if (registrationGeneration != thermalStatusGeneration) {
                 return@register
             }
@@ -2854,33 +2927,32 @@ class MainApplication : Application(), Configuration.Provider {
 
         val networkRequest = networkRequestBuilder.build()
 
-        val connectivityManager =
-            getSystemService(ConnectivityManager::class.java) as ConnectivityManager
         // Until the passive callback reports a matching path, do not expose the
         // device as a provider on a stale path from the previous configuration.
         provideNetworkAvailable = false
         updateProvidePaused()
         // refused on some Android 11 builds (isActiveNetworkCellular): providing
         // stays paused until the next device or setting change registers again
-        runCatching {
-            connectivityManager.registerNetworkCallback(
-                networkRequest,
-                networkCallback!!,
-                Handler(mainLooper),
-            )
-        }.onFailure {
-            networkCallback = null
-            Log.w(TAG, "provider network callback unavailable: ${it.message}")
+        val callback = networkCallback!!
+        val handler = Handler(mainLooper)
+        systemListeners.register({
+            val connectivityManager =
+                getSystemService(ConnectivityManager::class.java) as ConnectivityManager
+            connectivityManager.registerNetworkCallback(networkRequest, callback, handler)
+        }) {
+            if (networkCallback === callback) {
+                networkCallback = null
+                Log.w(TAG, "provider network callback unavailable: ${it.message}")
+            }
         }
     }
 
     fun removeNetworkCallback() {
-        networkCallback?.let {
-            try {
+        networkCallback?.let { callback ->
+            systemListeners.unregister {
                 val connectivityManager =
                     getSystemService(ConnectivityManager::class.java) as ConnectivityManager
-                connectivityManager.unregisterNetworkCallback(it)
-            } catch (_: IllegalArgumentException) {
+                connectivityManager.unregisterNetworkCallback(callback)
             }
         }
         networkCallback = null

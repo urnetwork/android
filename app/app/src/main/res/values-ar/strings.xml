@@ -66,6 +66,7 @@
     <string name="advanced_unique_ip_note">مخرج لا يستخدمه أي جهاز آخر في شبكتك.</string>
     <string name="advanced_unique_rate_limited">تغييرات كثيرة جدًا للمخرج الفريد. يرجى المحاولة مرة أخرى لاحقًا.</string>
     <string name="advanced_unused_with_unique_ip">لا يُستخدم أثناء تشغيل IP فريد.</string>
+    <string name="advanced_works_with_fixed_ip_on">يعمل عند تفعيل «IP ثابت».</string>
     <string name="allow_local_connections">السماح بالاتصالات المحلية</string>
     <string name="allow_providing_cell">السماح بالتوفير على شبكة الجوال</string>
     <string name="allowed">مسموح</string>
@@ -1610,10 +1611,12 @@
     <string name="stay">البقاء</string>
     <string name="stay_in_touch">البقاء على اتصال</string>
     <string name="stay_on_this_exit">البقاء على هذا المخرج</string>
+    <string name="stay_on_this_exit_extender_note">يحتفظ بعنوان IP لهذا المزوّد وبالموسّع حتى يصبح أيٌّ منهما غير متصل.</string>
     <string name="stay_on_this_exit_note">يحتفظ بعنوان IP لهذا المزوّد حتى يصبح غير متصل.</string>
     <string name="stay_private">ابق\nخاصًا\nومجهول الهو\nتمامًا</string>
     <string name="stay_private_description">ابق خاصًا ومجهول الهوية تمامًا مع URnetwork</string>
     <string name="staying_on_this_exit">أنت باقٍ على هذا المخرج. إذا أصبح غير متصل، فاختر موقعًا آخر.</string>
+    <string name="staying_on_this_exit_through_extender">أنت باقٍ على هذا المخرج عبر الموسّع %1$s. إذا أصبح أيٌّ منهما غير متصل، فاختر موقعًا آخر.</string>
     <string name="step_in">انطلق إلى الإنترنت كما ينبغي أن يكون.</string>
     <string name="step_into_the_internet">"ادخل إلى الإنترنت\n كما يجب أن يكون."</string>
     <string name="step_one">الخطوة 1</string>
@@ -1778,6 +1781,7 @@
     <string name="vless_user_id">معرّف المستخدم (UUID)</string>
     <string name="vpn_notification_protected">محمي · %1$s</string>
     <string name="wait_for_refresh">انتظر التجديد</string>
+    <string name="waiting_for_this_exit_through_extender">في انتظار هذا المخرج عبر الموسّع %1$s.</string>
     <string name="wallet">المحفظة</string>
     <string name="wallet_blocked">لا يمكن استخدام هذه المحفظة مع URnetwork.</string>
     <string name="wallet_connected_to_protocol">متصل ببروتوكول UR. يصل ما تطالب به إلى هنا. يتراكم Alpha بدءًا من الفترة التالية بعد الاتصال.</string>

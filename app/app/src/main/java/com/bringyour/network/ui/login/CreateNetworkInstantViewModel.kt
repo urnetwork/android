@@ -9,7 +9,6 @@ import com.bringyour.network.NetworkSpaceManagerProvider
 import com.bringyour.network.LoginRequest
 import com.bringyour.network.SignupAcquisition
 import com.bringyour.network.ui.components.referral.ReferralCodeInputController
-import com.bringyour.network.ui.components.referral.apiReferralCodeChecker
 import com.bringyour.sdk.NetworkCreateArgs
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
@@ -50,15 +49,16 @@ class CreateNetworkInstantViewModel @Inject constructor(
 
     /**
      * Referral code entry. Instant accounts can be referred too -- the server
-     * links the referral on any create path.
+     * links the referral on any create path. The sdk checks the code, and the
+     * create call carries [ReferralCodeInputController.createCode].
      */
     val referralInput = ReferralCodeInputController(
         viewModelScope,
-        apiReferralCodeChecker { networkSpaceManagerProvider.getNetworkSpace()?.api },
+        networkSpaceManagerProvider.getNetworkSpace()?.api,
     )
 
-    fun validateReferralCode(onComplete: (Boolean) -> Unit) {
-        referralInput.check(onComplete)
+    fun validateReferralCode() {
+        referralInput.check()
     }
 
     /**
@@ -69,7 +69,7 @@ class CreateNetworkInstantViewModel @Inject constructor(
     fun seedReferralCode(code: String?) {
         val seed = referralCodeSeed(code, referralInput.code.text) ?: return
         referralInput.setCode(TextFieldValue(seed))
-        validateReferralCode {}
+        validateReferralCode()
     }
 
     fun createNetwork(
@@ -105,9 +105,8 @@ class CreateNetworkInstantViewModel @Inject constructor(
         // no userAuth, userName, password or walletAuth -- the server reads that
         // as the seedphrase path and returns a generated phrase with the network
 
-        referralInput.createCode?.let { code ->
-            args.referralCode = code
-        }
+        // the sdk's code, as is: "" for none
+        args.referralCode = referralInput.createCode
         // where this install came from, if Play told us (SignupAcquisition)
         SignupAcquisition.pending(context)?.let { acquisition ->
             args.acquisition = acquisition
@@ -143,18 +142,22 @@ class CreateNetworkInstantViewModel @Inject constructor(
 
                 if (err != null) {
                     CantReachPrompt.shared.report(err)
-                    _error.value = err.message ?: "Unable to connect. Please try again."
+                    _error.value = signInFailureMessage(context, err, null, null, "Unable to connect. Please try again.")
                     return@launch
                 }
                 if (result?.error != null) {
-                    _error.value = signInErrorMessage(context, result.error.code, result.error.message)
-                        ?: "Failed to create account"
+                    _error.value = signInFailureMessage(context, null, result.error.code, result.error.message, "Failed to create account")
                     return@launch
                 }
 
                 _error.value = "Failed to create account"
             }
         }
+    }
+
+    override fun onCleared() {
+        referralInput.close()
+        super.onCleared()
     }
 }
 
