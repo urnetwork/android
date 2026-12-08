@@ -995,26 +995,11 @@ func TestLightThemeAppearanceIsDarkByDefault(t *testing.T) {
 			t.Errorf("Appearance.kt still defaults to the device's mode (%q)", auto)
 		}
 	}
-	// the starting window: dark in every mode, no night override to differ
-	colors := lightThemeRead(t, "app/app/src/main/res/values/colors.xml")
-	if !strings.Contains(colors, `<color name="by_background">#101010</color>`) {
-		t.Error("the starting window is not the dark theme's page")
-	}
-	bools := lightThemeRead(t, "app/app/src/main/res/values/bools.xml")
-	if !strings.Contains(bools, `<bool name="by_light_system_bars">false</bool>`) {
-		t.Error("the starting window's system bar icons are not light, over the dark page")
-	}
-	res := filepath.Join(lightThemeRoot(t), "app/app/src/main/res")
-	overrides, _ := filepath.Glob(filepath.Join(res, "values-*", "*.xml"))
-	for _, path := range overrides {
-		data, err := os.ReadFile(path)
-		if err != nil {
-			t.Fatal(err)
-		}
-		if strings.Contains(string(data), `name="by_background"`) || strings.Contains(string(data), `name="by_light_system_bars"`) {
-			rel, _ := filepath.Rel(res, path)
-			t.Errorf("%s gives the starting window another look", rel)
-		}
+	// the starting window: dark on Android 13 and later in every mode, so a
+	// fresh install is dark from its first frame (TestLightThemeSplashFollowsTheSetting)
+	v33 := lightThemeRead(t, "app/app/src/main/res/values-v33/colors.xml")
+	if !strings.Contains(v33, `<color name="by_background">#101010</color>`) {
+		t.Error("the starting window on Android 13 and later is not the dark theme's page")
 	}
 }
 
@@ -1548,5 +1533,146 @@ func TestLightThemeConnectShapeOutline(t *testing.T) {
 	tap := button[strings.Index(button, "fun TapToConnectAnimation()"):]
 	if strings.Contains(tap, "FloatingHairline") || strings.Contains(tap, "Stroke(") {
 		t.Error("the tap to connect circle or its ring gap has an outline")
+	}
+}
+
+// The launch splash follows the setting with no flash (owner, 2026-12-07: "I
+// want Splash follows the setting, but can we not have a flash on start up
+// please?"), as far as each Android allows:
+//   - Android 13 and later: the manifest's starting window is dark in every
+//     mode (values-v33), so a fresh install is dark from its first frame;
+//     whenever the setting is applied, at each start and on each change, the
+//     app hands the system the setting's splash theme (dark, light, or Auto's
+//     day and night pair), which the system keeps for the next launch.
+//   - Android 12 and 12L: the per-app night mode at each start and on each
+//     change, with the day and night starting window.
+//   - Android 11 and earlier: the day and night starting window, which
+//     follows the device; the limit is written where the setting is applied.
+//
+// The app's first frame is the setting's, from the mirror, as before.
+func TestLightThemeSplashFollowsTheSetting(t *testing.T) {
+	res := "app/app/src/main/res/"
+	expectRes := func(rel string, lines ...string) {
+		data := lightThemeRead(t, res+rel)
+		for _, line := range lines {
+			if !strings.Contains(data, line) {
+				t.Errorf("%s lost %q", rel, line)
+			}
+		}
+	}
+	// the starting window: a day and night pair through 12L, dark from 13
+	expectRes("values/colors.xml",
+		`<color name="by_background">#DCDFE4</color>`,
+		`<color name="by_splash_dark">#101010</color>`,
+		`<color name="by_splash_light">#DCDFE4</color>`,
+		`<color name="by_splash_daynight">#DCDFE4</color>`)
+	expectRes("values-night/colors.xml",
+		`<color name="by_background">#101010</color>`,
+		`<color name="by_splash_daynight">#101010</color>`)
+	expectRes("values-v33/colors.xml", `<color name="by_background">#101010</color>`)
+	expectRes("values/bools.xml",
+		`<bool name="by_light_system_bars">true</bool>`,
+		`<bool name="by_splash_daynight_light_bars">true</bool>`)
+	expectRes("values-night/bools.xml",
+		`<bool name="by_light_system_bars">false</bool>`,
+		`<bool name="by_splash_daynight_light_bars">false</bool>`)
+	expectRes("values-v33/bools.xml", `<bool name="by_light_system_bars">false</bool>`)
+	// Auto's splash follows the device only: Android 13 never darkens it
+	if strings.Contains(lightThemeRead(t, res+"values-v33/colors.xml"), "by_splash") {
+		t.Error("values-v33 overrides a splash theme's color")
+	}
+	// the manifest's theme draws the starting window
+	expectRes("values/themes.xml",
+		`<item name="android:windowBackground">@color/by_background</item>`,
+		`<item name="android:windowLightStatusBar">@bool/by_light_system_bars</item>`)
+	themes := lightThemeRead(t, res+"values/themes.xml")
+	for _, splash := range []struct {
+		name  string
+		color string
+		bars  string
+	}{
+		{"Theme.BringYour.Splash.Dark", "@color/by_splash_dark", "false"},
+		{"Theme.BringYour.Splash.Light", "@color/by_splash_light", "true"},
+		{"Theme.BringYour.Splash.DayNight", "@color/by_splash_daynight", "@bool/by_splash_daynight_light_bars"},
+	} {
+		at := strings.Index(themes, `<style name="`+splash.name+`" parent="Theme.BringYour">`)
+		if at < 0 {
+			t.Errorf("themes.xml has no %s", splash.name)
+			continue
+		}
+		style := themes[at : at+strings.Index(themes[at:], "</style>")]
+		for _, line := range []string{
+			`<item name="android:windowBackground">` + splash.color + `</item>`,
+			`<item name="android:windowSplashScreenBackground" tools:targetApi="31">` + splash.color + `</item>`,
+			`<item name="android:windowLightStatusBar">` + splash.bars + `</item>`,
+		} {
+			if !strings.Contains(style, line) {
+				t.Errorf("%s lost %q", splash.name, line)
+			}
+		}
+	}
+	if !strings.Contains(lightThemeRead(t, "app/app/src/main/AndroidManifest.xml"), `android:theme="@style/Theme.BringYour"`) {
+		t.Error("the manifest's theme is not Theme.BringYour")
+	}
+
+	code := lightThemeKotlin(t, filepath.Join(lightThemeSourceRoot, "ui/theme/Appearance.kt"))
+	// a function's body, from its declaration to its closing brace
+	function := func(source string, declaration string) string {
+		at := strings.Index(source, declaration)
+		if at < 0 {
+			t.Fatalf("Appearance.kt has no %q", declaration)
+		}
+		rest := source[at:]
+		end := strings.Index(rest, "\n    }\n")
+		if end < 0 {
+			t.Fatalf("%q does not close", declaration)
+		}
+		return rest[:end]
+	}
+	// the splash theme of each appearance
+	for _, line := range []string{
+		"Appearance.Dark -> R.style.Theme_BringYour_Splash_Dark",
+		"Appearance.Light -> R.style.Theme_BringYour_Splash_Light",
+		"Appearance.Auto -> R.style.Theme_BringYour_Splash_DayNight",
+	} {
+		if !strings.Contains(code, line) {
+			t.Errorf("Appearance.kt lost %q", line)
+		}
+	}
+	splash := function(code, "private fun applySplash(activity: Activity, value: Appearance) {")
+	for _, line := range []string{
+		"if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {",
+		"activity.splashScreen.setSplashScreenTheme(splashTheme(value))",
+	} {
+		if !strings.Contains(splash, line) {
+			t.Errorf("applySplash lost %q", line)
+		}
+	}
+	// at each start, as an activity applies the setting, and on each change
+	apply := function(code, "fun apply(activity: Activity) {")
+	if !strings.Contains(apply, "applySplash(activity, appearance)") {
+		t.Error("an activity's start does not hand the system the setting's splash")
+	}
+	set := function(code, "fun set(context: Context, value: Appearance) {")
+	if !strings.Contains(set, "applySplash(activity, value)") {
+		t.Error("a change of the setting does not hand the system its splash")
+	}
+	// Android 12 and 12L: the per-app night mode, at the start and on change
+	night := function(code, "private fun applyNightMode(context: Context, value: Appearance) {")
+	if !strings.Contains(night, "if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {") || !strings.Contains(night, "uiModeManager.setApplicationNightMode(") {
+		t.Error("the per-app night mode is gone")
+	}
+	for _, at := range []string{"fun applyAtStart(context: Context) {", "fun set(context: Context, value: Appearance) {"} {
+		body := function(code, at)
+		if !strings.Contains(body, "applyNightMode(") {
+			t.Errorf("%s does not apply the night mode", at)
+		}
+	}
+	// the limit on Android 11 and earlier, where the setting is applied
+	raw := lightThemeRead(t, filepath.Join(lightThemeSourceRoot, "ui/theme/Appearance.kt"))
+	for _, line := range []string{"Android 13 and later", "Android 12 and 12L", "Android 11 and earlier"} {
+		if !strings.Contains(raw, line) {
+			t.Errorf("Appearance.kt no longer explains the splash on %s", line)
+		}
 	}
 }

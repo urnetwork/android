@@ -7,4 +7,29 @@
         <item name="android:windowLightStatusBar">@bool/by_light_system_bars</item>
         <item name="android:windowLightNavigationBar" tools:targetApi="27">@bool/by_light_system_bars</item>
     </style>
+
+    <!-- The launch splash of each appearance, on Android 13 and later: the
+         system draws the one AppAppearance hands it (SplashScreen
+         setSplashScreenTheme) from the next launch on, so the splash follows
+         the setting with no flash. Auto's follows the device's mode. -->
+    <style name="Theme.BringYour.Splash.Dark" parent="Theme.BringYour">
+        <item name="android:windowBackground">@color/by_splash_dark</item>
+        <item name="android:windowSplashScreenBackground" tools:targetApi="31">@color/by_splash_dark</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar" tools:targetApi="27">false</item>
+    </style>
+
+    <style name="Theme.BringYour.Splash.Light" parent="Theme.BringYour">
+        <item name="android:windowBackground">@color/by_splash_light</item>
+        <item name="android:windowSplashScreenBackground" tools:targetApi="31">@color/by_splash_light</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar" tools:targetApi="27">true</item>
+    </style>
+
+    <style name="Theme.BringYour.Splash.DayNight" parent="Theme.BringYour">
+        <item name="android:windowBackground">@color/by_splash_daynight</item>
+        <item name="android:windowSplashScreenBackground" tools:targetApi="31">@color/by_splash_daynight</item>
+        <item name="android:windowLightStatusBar">@bool/by_splash_daynight_light_bars</item>
+        <item name="android:windowLightNavigationBar" tools:targetApi="27">@bool/by_splash_daynight_light_bars</item>
+    </style>
 </resources>
