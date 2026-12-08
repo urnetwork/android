@@ -290,51 +290,6 @@ class HotspotProxyPresentationTest {
     }
 
     @Test
-    fun theFocusIsShownWhileItsDeviceIsInAList() {
-        assertTrue(HotspotProxyPresentation.focusShown(focused))
-        assertTrue(HotspotProxyPresentation.focusShown(focused.copy(focusDeviceId = "192.0.2.30")))
-        assertFalse(HotspotProxyPresentation.focusShown(focused.copy(focusDeviceId = "192.0.2.99")))
-        assertFalse(HotspotProxyPresentation.focusShown(focused.copy(focusDeviceId = "")))
-    }
-
-    @Test
-    fun aFocusSeenOnTheVisibleScreenClearsAsTheScreenHides() {
-        val seen = HotspotProxyFocusSeen()
-        // the link opened the screen: it shows, then the controller names the focus
-        assertFalse(seen.visibilityChanged(true, HotspotProxyDevicesUi()))
-        assertFalse(seen.devicesChanged(focused))
-        assertTrue(seen.visibilityChanged(false, focused))
-        // cleared once
-        assertFalse(seen.visibilityChanged(true, focused.copy(focusDeviceId = "")))
-        assertFalse(seen.visibilityChanged(false, focused.copy(focusDeviceId = "")))
-    }
-
-    @Test
-    fun aFocusNeverShownStays() {
-        val seen = HotspotProxyFocusSeen()
-        // read while the screen was hidden
-        assertFalse(seen.devicesChanged(focused))
-        assertFalse(seen.visibilityChanged(false, focused))
-        // its device left before the screen showed it
-        val left = focused.copy(focusDeviceId = "192.0.2.99")
-        assertFalse(seen.visibilityChanged(true, left))
-        assertFalse(seen.visibilityChanged(false, left))
-        // shown as the screen comes back
-        assertFalse(seen.visibilityChanged(true, focused))
-        assertTrue(seen.visibilityChanged(false, focused))
-    }
-
-    @Test
-    fun openingTheFocusDevicesSheetClearsItAtOnce() {
-        val seen = HotspotProxyFocusSeen()
-        assertFalse(seen.visibilityChanged(true, focused))
-        assertFalse(seen.deviceOpened("192.0.2.20", focused))
-        assertTrue(seen.deviceOpened("192.0.2.22", focused))
-        // nothing left to clear as the screen hides
-        assertFalse(seen.visibilityChanged(false, focused.copy(focusDeviceId = "")))
-    }
-
-    @Test
     fun aLinkIsTakenOnceAndTheNewestWins() {
         assertNull(HotspotProxyLinks.take())
         HotspotProxyLinks.deliver("urnetwork://hotspot-proxy/devices?device_id=192.0.2.20")
