@@ -303,8 +303,8 @@ class BlockActionsViewModel @Inject constructor(
         viewControllerDevice = device
         blockActionVc = vc
 
-        // one controller's readings: its rows when asked for since the last
-        // reading, else their exits only, and its counts
+        // one controller's readings: its rows or their exits when asked for
+        // since the last reading, and its counts
         val reader = BlockActionsReader(
             BlockActionsProjection(
                 readRows = { readBlockActions(vc) },
@@ -345,9 +345,10 @@ class BlockActionsViewModel @Inject constructor(
             while (true) {
                 delay(5_000L)
                 if (blockActions.isNotEmpty()) {
-                    // Only the live join changes on this timer: a reading that
-                    // asks no rows reads the exits only, not every SDK row or
-                    // its hostname collapse through JNI.
+                    // Only the live join changes on this timer: the reading
+                    // reads the exits only, not every SDK row or its hostname
+                    // collapse through JNI.
+                    reader.askExits()
                     liveSnapshot?.request()
                 }
             }

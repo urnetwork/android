@@ -94,7 +94,7 @@ class StatsReadsOffMainWiringTest {
         // a burst asks for the rows, the counts and the slow tick for a reading
         assertTrue(open, open.contains("reader.askRows() request()"))
         assertTrue(open, open.contains("subs.add(vc.addBlockActionStatsListener { request() })"))
-        assertTrue(open, open.contains("liveSnapshot?.request()"))
+        assertTrue(open, open.contains("reader.askExits() liveSnapshot?.request()"))
         assertFalse("the open reads on the main thread", open.contains("refreshRows()") || open.contains("refreshExits()"))
         // the window and its counts are read only by the reading
         val readLive = body(viewModel, "private fun readLive(")

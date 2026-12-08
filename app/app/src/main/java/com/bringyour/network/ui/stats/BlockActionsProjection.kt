@@ -56,20 +56,40 @@ internal class BlockActionsProjection(
  * One block action controller's readings (BlockActionsViewModel's
  * openLiveUpdates), each made off the main thread, one at a time
  * (ConflatedSnapshot): the rows when they were asked for since the last
- * reading ([askRows], a burst of routing decisions), else only their exits,
- * which the slow tick and the counts' reports refresh without reading every
- * row through the sdk and collapsing its hosts again. The first reading reads
- * the rows. [askRows] from any thread.
+ * reading ([askRows], a burst of routing decisions), else their exits when
+ * those were ([askExits], the slow tick), else the rows as last read (a
+ * report of the counts alone), so neither the tick nor the counts read every
+ * row through the sdk and collapse its hosts again. The first reading reads
+ * the rows. [askRows] and [askExits] from any thread.
  */
 internal class BlockActionsReader(private val projection: BlockActionsProjection) {
     private val rowsAsked = AtomicBoolean(true)
+    private val exitsAsked = AtomicBoolean(false)
 
-    /** The next reading reads the rows. */
+    // the rows of the last reading. Read thread only
+    private var rows = emptyList<BlockActionUi>()
+
+    /** The next reading reads the rows, and their exits. */
     fun askRows() {
         rowsAsked.set(true)
     }
 
+    /** The next reading reads the rows' exits. */
+    fun askExits() {
+        exitsAsked.set(true)
+    }
+
     /** The rows newest first, with their exits. */
-    fun read(): List<BlockActionUi> =
-        if (rowsAsked.getAndSet(false)) projection.refreshRows() else projection.refreshExits()
+    fun read(): List<BlockActionUi> {
+        rows = when {
+            rowsAsked.getAndSet(false) -> {
+                // the rows' reading reads their exits too
+                exitsAsked.set(false)
+                projection.refreshRows()
+            }
+            exitsAsked.getAndSet(false) -> projection.refreshExits()
+            else -> rows
+        }
+        return rows
+    }
 }

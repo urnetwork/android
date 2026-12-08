@@ -6,9 +6,9 @@ import org.junit.Test
 /**
  * One block action controller's readings, as BlockActionsViewModel makes
  * them off the main thread (BlockActionsReader, factury crash/android A12):
- * the first reading and each burst read the rows, the slow tick and the
- * counts' reports read only the exits, and a burst that comes during a
- * reading is read by the next one.
+ * the first reading and each burst read the rows, the slow tick only their
+ * exits, a report of the counts neither, and a burst or a tick that comes
+ * during a reading is read by the next one.
  */
 class BlockActionsReaderTest {
     private fun row(id: String) = BlockActionUi(
@@ -39,15 +39,28 @@ class BlockActionsReaderTest {
     }
 
     @Test
-    fun theFirstReadingReadsTheRowsAndTheNextOnlyTheExits() {
+    fun theFirstReadingReadsTheRowsWithTheirExits() {
         val fixture = Fixture()
         fixture.rows = listOf(row("a"))
         assertEquals(listOf("a"), fixture.reader.read().map { it.id })
         assertEquals(1, fixture.rowReads)
-        // the slow tick, a counts report
+        assertEquals(1, fixture.exitReads)
+    }
+
+    @Test
+    fun theTickReadsOnlyTheExitsAndTheCountsNeither() {
+        val fixture = Fixture()
+        fixture.rows = listOf(row("a"))
+        fixture.reader.read()
+        // the counts reported: the rows as last read
         repeat(3) { assertEquals(listOf("a"), fixture.reader.read().map { it.id }) }
         assertEquals(1, fixture.rowReads)
-        assertEquals(4, fixture.exitReads)
+        assertEquals(1, fixture.exitReads)
+        // the slow tick: the exits only
+        fixture.reader.askExits()
+        assertEquals(listOf("a"), fixture.reader.read().map { it.id })
+        assertEquals(1, fixture.rowReads)
+        assertEquals(2, fixture.exitReads)
     }
 
     @Test
@@ -57,9 +70,13 @@ class BlockActionsReaderTest {
         fixture.rows = listOf(row("b"), row("a"))
         fixture.reader.askRows()
         fixture.reader.askRows()
+        fixture.reader.askExits()
         assertEquals(listOf("b", "a"), fixture.reader.read().map { it.id })
         assertEquals(listOf("b", "a"), fixture.reader.read().map { it.id })
         assertEquals(2, fixture.rowReads)
+        // the rows' reading read their exits (the first, of no rows, had none
+        // to read), so the tick asked with it is spent
+        assertEquals(1, fixture.exitReads)
     }
 
     @Test
@@ -75,5 +92,17 @@ class BlockActionsReaderTest {
         // the burst's rows, not lost to the reading under way
         assertEquals(listOf("c", "a"), fixture.reader.read().map { it.id })
         assertEquals(2, fixture.rowReads)
+    }
+
+    @Test
+    fun aTickDuringARowsReadingIsReadByTheNextOne() {
+        val fixture = Fixture()
+        fixture.rows = listOf(row("a"))
+        fixture.duringRowRead = { fixture.reader.askExits() }
+        fixture.reader.read()
+        assertEquals(1, fixture.exitReads)
+        fixture.reader.read()
+        assertEquals(1, fixture.rowReads)
+        assertEquals(2, fixture.exitReads)
     }
 }
