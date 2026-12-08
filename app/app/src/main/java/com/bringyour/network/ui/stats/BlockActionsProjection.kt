@@ -1,8 +1,12 @@
 package com.bringyour.network.ui.stats
 
+import java.util.concurrent.atomic.AtomicBoolean
+
 /**
- * Main-thread UI projection. Exit changes do not invalidate the action snapshot
- * or its hostname display values. The memo only retains currently displayed rows.
+ * The block action rows as the local traffic list shows them, read off the
+ * main thread one reading at a time (BlockActionsReader). Exit changes do not
+ * invalidate the action snapshot or its hostname display values. The memo only
+ * retains currently displayed rows.
  */
 internal class BlockActionsProjection(
     private val readRows: () -> List<BlockActionUi>,
@@ -46,4 +50,26 @@ internal class BlockActionsProjection(
         if (updated != null) rows = updated
         return rows
     }
+}
+
+/**
+ * One block action controller's readings (BlockActionsViewModel's
+ * openLiveUpdates), each made off the main thread, one at a time
+ * (ConflatedSnapshot): the rows when they were asked for since the last
+ * reading ([askRows], a burst of routing decisions), else only their exits,
+ * which the slow tick and the counts' reports refresh without reading every
+ * row through the sdk and collapsing its hosts again. The first reading reads
+ * the rows. [askRows] from any thread.
+ */
+internal class BlockActionsReader(private val projection: BlockActionsProjection) {
+    private val rowsAsked = AtomicBoolean(true)
+
+    /** The next reading reads the rows. */
+    fun askRows() {
+        rowsAsked.set(true)
+    }
+
+    /** The rows newest first, with their exits. */
+    fun read(): List<BlockActionUi> =
+        if (rowsAsked.getAndSet(false)) projection.refreshRows() else projection.refreshExits()
 }

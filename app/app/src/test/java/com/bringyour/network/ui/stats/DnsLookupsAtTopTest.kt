@@ -114,13 +114,13 @@ class DnsLookupsAtTopTest {
         // back from the background, or the device changed
         val open = function(viewModel, "    private fun openLiveUpdates(")
         val told = open.indexOf("vc.setAtTop(atTop)")
-        val read = open.lastIndexOf("updateDnsLookups()")
-        assertTrue(open, 0 <= told && told < read)
+        val started = open.lastIndexOf("vc.start()")
+        assertTrue(open, 0 <= told && told < started)
     }
 
     @Test
     fun thePendingCountIsReadWithTheRows() {
-        val update = function(source("DnsLookupsViewModel.kt"), "    private fun updateDnsLookups() {")
+        val update = function(source("DnsLookupsViewModel.kt"), "    fun read(): DnsLookupsReading {")
         assertTrue(update, update.contains("pendingCount = vc.pendingCount().toInt()"))
     }
 }
