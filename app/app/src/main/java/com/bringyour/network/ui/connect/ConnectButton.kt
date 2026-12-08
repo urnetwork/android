@@ -56,6 +56,7 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.repeatOnLifecycle
 import com.bringyour.network.R
+import com.bringyour.network.ui.theme.FloatingHairline
 import com.bringyour.network.ui.theme.ConnectShapeHover
 import androidx.compose.material3.ripple
 import androidx.compose.foundation.interaction.collectIsHoveredAsState
@@ -144,6 +145,8 @@ fun ConnectButton(
         }
     }
 
+    val shapeSize = if (isTv()) 128.dp else 256.dp
+
     // the shape under the pointer: the ladder's top in the light theme (light
     // theme review, 2026-12-07), as it is in the dark theme; a press keeps
     // Material's ripple
@@ -152,7 +155,7 @@ fun ConnectButton(
 
     Box(
         modifier = Modifier
-            .size(if (isTv()) 128.dp else 256.dp)
+            .size(shapeSize)
 //            .widthIn(max = 256.dp)
 //            .heightIn(max = 256.dp)
             // the keyboard's focus: a ring around the graphic's round face,
@@ -277,6 +280,21 @@ fun ConnectButton(
                 .align(Alignment.Center)
                 .zIndex(1f)
         )
+
+        // the shape's outer edge: a hairline in the light theme, over the
+        // page's corners, around the shape and not the circle inside it
+        val outlineColor = FloatingHairline
+        if (outlineColor.alpha != 0f) {
+            val outlineWidth = 256f / shapeSize.value
+            val outline = remember(outlineColor, outlineWidth) { connectShapeOutline(outlineColor, outlineWidth) }
+            Image(
+                painter = rememberVectorPainter(outline),
+                contentDescription = null,
+                modifier = Modifier
+                    .matchParentSize()
+                    .zIndex(2f)
+            )
+        }
     }
 }
 
