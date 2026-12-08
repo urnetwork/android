@@ -122,6 +122,8 @@ fun LoginVerify(
         is VerifySendNotice.ServerMessage -> notice.message
     }
     val verifyErrMsg = stringResource(id = R.string.verify_error)
+    // a refused code's line, by the sdk's kind (verifyFailureMessage)
+    val verifyCodeErrMsg = stringResource(id = R.string.verify_input_invalid)
 
     val scope = rememberCoroutineScope()
 
@@ -187,8 +189,13 @@ fun LoginVerify(
                     scope.launch {
                         if (!application.ownsLoginRequest(request)) return@launch
                         verifyInProgress = false
-                        // never the call's own error (Sdk.signInErrorText)
-                        verifyError = signInFailureMessage(context, err, null, null, verifyErrMsg)
+                        // the sdk's kind, in this app's words (Sdk.verifyRefusalKindFor)
+                        verifyError = verifyFailureMessage(
+                            context,
+                            Sdk.verifyRefusalKindFor(err.message ?: err.toString(), false, "", ""),
+                            verifyErrMsg,
+                            verifyCodeErrMsg,
+                        )
                         code = List(codeLength) { "" }
                     }
                 } else if (result == null) {
@@ -199,7 +206,13 @@ fun LoginVerify(
                         code = List(codeLength) { "" }
                     }
                 } else if (result.error != null) {
-                    val errorMessage = signInFailureMessage(context, null, result.error.code, result.error.message, verifyErrMsg)
+                    // the sdk's kind, in this app's words, never the server's English
+                    val errorMessage = verifyFailureMessage(
+                        context,
+                        Sdk.verifyRefusalKindFor("", true, result.error.code ?: "", result.error.message ?: ""),
+                        verifyErrMsg,
+                        verifyCodeErrMsg,
+                    )
                     scope.launch {
                         if (!application.ownsLoginRequest(request)) return@launch
                         verifyInProgress = false
@@ -251,7 +264,8 @@ fun LoginVerify(
 
     LaunchedEffect(markResendAsSent) {
         if (markResendAsSent) {
-            delay(30000L)
+            // the sdk's hold, the same on every app (it was 30 s here, 15 s elsewhere)
+            delay(Sdk.defaultVerifyResendSettings().resendHoldMillis)
             markResendAsSent = false
         }
     }

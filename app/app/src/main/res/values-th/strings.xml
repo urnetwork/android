@@ -140,6 +140,7 @@
     <string name="balance_code_invalid_message">รหัสยอดคงเหลือนี้ไม่ถูกต้อง ตรวจสอบรหัสแล้วลองอีกครั้ง</string>
     <string name="balance_code_pro_year">Pro หนึ่งปี</string>
     <string name="balance_code_redeemed">แลกรหัสยอดเงินแล้ว</string>
+    <string name="balance_code_redeemed_elsewhere_message">รหัสนี้ถูกแลกโดยบัญชีอื่นไปแล้ว</string>
     <string name="balance_code_transport_error">เราติดต่อเซิร์ฟเวอร์ไม่ได้ — ตรวจสอบการเชื่อมต่อของคุณ หากคุณถูกเรียกเก็บเงินแล้ว รหัสอาจถูกใช้ไปแล้ว โปรดตรวจสอบยอดคงเหลือก่อนลองอีกครั้ง</string>
     <string name="balance_code_where_to_buy">ยังไม่มีโค้ด? ซื้อรหัสข้อมูลได้ที่ ur.io แล้วระบบจะส่งให้ทางอีเมล</string>
     <string name="balance_codes_link">รหัสยอดเงิน</string>
@@ -1347,6 +1348,7 @@
     <string name="referral_bonus_applied">โบนัสจากการแนะนำใช้งานเรียบร้อย</string>
     <string name="referral_code">รหัสการแนะนำ</string>
     <string name="referral_code_capped">โค้ดนี้ถูกใช้หมดแล้ว</string>
+    <string name="referral_code_check_failed">ตรวจสอบรหัสนี้ไม่ได้ ระบบจะตรวจสอบเมื่อคุณสร้างเครือข่าย</string>
     <string name="referral_code_optional">รหัสการแนะนำ (ไม่บังคับ)</string>
     <string name="referral_network">แนะนำเครือข่าย</string>
     <string name="referral_network_updated">อัปเดตเครือข่ายแนะนำแล้ว</string>
@@ -1355,7 +1357,7 @@
     <string name="referral_panel_none">ยังไม่มีเพื่อน แชร์รหัสของคุณแล้วดูมงกุฎปรากฏขึ้น 👑</string>
     <string name="referral_points">คะแนนแนะนำ</string>
     <string name="referral_royal_welcome">การต้อนรับระดับราชวงศ์!</string>
-    <string name="referral_royal_welcome_detail">ยืนยันการแนะนำแล้ว — คุณและเพื่อนจะได้รับข้อมูลฟรีคนละ +%1$d GiB/วัน ตลอดชีวิต</string>
+    <string name="referral_royal_welcome_bonuses">ยืนยันการแนะนำแล้ว — คุณจะได้รับข้อมูลฟรี +%1$d GiB/วัน และเพื่อนของคุณจะได้รับ +%2$d GiB/วัน ตลอดชีวิต</string>
     <string name="referral_royalty">คุณคือสุดยอดนักแนะนำ!</string>
     <string name="referral_share_message">มาร่วม URnetwork กับฉันสิ! ดาวน์โหลดแอปแล้วกรอกรหัสแนะนำ %1$s ตอนสมัคร</string>
     <string name="referrals">การแนะนำ</string>
@@ -1611,10 +1613,12 @@
     <string name="stay">อยู่ต่อ</string>
     <string name="stay_in_touch">ติดตามเรา</string>
     <string name="stay_on_this_exit">ใช้ทางออกนี้ต่อไป</string>
+    <string name="stay_on_this_exit_extender_note">คงที่อยู่ IP ของผู้ให้บริการนี้และตัวขยายไว้จนกว่าอย่างใดอย่างหนึ่งจะออฟไลน์</string>
     <string name="stay_on_this_exit_note">คงที่อยู่ IP ของผู้ให้บริการนี้ไว้จนกว่าจะออฟไลน์</string>
     <string name="stay_private">เป็นส่วนตัว\nอย่างแท้จริง\nไร้ตัวตน\nไร้การติดตาม</string>
     <string name="stay_private_description">เชื่อมต่อด้วยความปลอดภัย ไม่ทิ้งร่องรอยด้วย URnetwork</string>
     <string name="staying_on_this_exit">กำลังใช้ทางออกนี้ต่อไป หากออฟไลน์ ให้เลือกตำแหน่งอื่น</string>
+    <string name="staying_on_this_exit_through_extender">กำลังใช้ทางออกนี้ต่อไปผ่านตัวขยาย %1$s หากอย่างใดอย่างหนึ่งออฟไลน์ ให้เลือกตำแหน่งอื่น</string>
     <string name="step_in">ก้าวเข้าอินเทอร์เน็ตในแบบที่ควรจะเป็น</string>
     <string name="step_into_the_internet">ก้าวเข้าสู่อินเทอร์เน็ต\nอย่างที่ควรจะเป็น</string>
     <string name="step_one">ขั้นตอนที่ 1</string>
@@ -1738,6 +1742,7 @@
     <string name="verification_code_sent_2">ส่งรหัสยืนยันแล้ว</string>
     <string name="verified_project_on">โปรเจกต์ที่ได้รับการยืนยันบน %1$s</string>
     <string name="verify_error">มีบางอย่างผิดปกติ ลองใหม่อีกครั้ง</string>
+    <string name="verify_input_invalid">เกิดปัญหาในการตรวจสอบรหัสยืนยันของคุณ</string>
     <string name="verify_seeker">ยืนยัน Seeker</string>
     <string name="verify_seeker_token_btn">ยืนยัน Seeker Pre-Order Token</string>
     <string name="verify_send_error">ข้อผิดพลาด</string>
@@ -1779,6 +1784,7 @@
     <string name="vless_user_id">รหัสผู้ใช้ (UUID)</string>
     <string name="vpn_notification_protected">ได้รับการป้องกัน · %1$s</string>
     <string name="wait_for_refresh">รอการรีเฟรช</string>
+    <string name="waiting_for_this_exit_through_extender">กำลังรอทางออกนี้ผ่านตัวขยาย %1$s</string>
     <string name="wallet">กระเป๋า</string>
     <string name="wallet_blocked">ใช้กระเป๋าเงินนี้กับ URnetwork ไม่ได้</string>
     <string name="wallet_connected_to_protocol">เชื่อมต่อกับโปรโตคอล UR แล้ว รายการที่รับจะเข้ามาที่นี่ Alpha เริ่มสะสมตั้งแต่อีพอคถัดจากที่เชื่อมต่อ</string>

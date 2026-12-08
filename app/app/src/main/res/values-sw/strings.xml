@@ -140,6 +140,7 @@
     <string name="balance_code_invalid_message">Msimbo huo wa salio si sahihi. Kagua msimbo kisha ujaribu tena.</string>
     <string name="balance_code_pro_year">Mwaka mmoja wa Pro</string>
     <string name="balance_code_redeemed">Msimbo wa salio umetumika.</string>
+    <string name="balance_code_redeemed_elsewhere_message">Msimbo huu umeshakombolewa na akaunti nyingine.</string>
     <string name="balance_code_transport_error">Hatukuweza kufikia seva — kagua muunganisho wako. Ikiwa umetozwa, huenda msimbo umeshatumika; kagua salio lako kabla ya kujaribu tena.</string>
     <string name="balance_code_where_to_buy">Huna msimbo? Misimbo ya data inaweza kununuliwa kwenye ur.io na kutumwa kwako kwa barua pepe.</string>
     <string name="balance_codes_link">Misimbo ya salio</string>
@@ -1347,6 +1348,7 @@
     <string name="referral_bonus_applied">Bonasi ya rufaa imetumika</string>
     <string name="referral_code">Msimbo wa rufaa</string>
     <string name="referral_code_capped">Msimbo huu umetumika tayari</string>
+    <string name="referral_code_check_failed">Imeshindikana kukagua msimbo huu. Utakaguliwa utakapounda mtandao wako.</string>
     <string name="referral_code_optional">Msimbo wa rufaa (si lazima)</string>
     <string name="referral_network">Mtandao wa rufaa</string>
     <string name="referral_network_updated">Mtandao wa rufaa umesasishwa</string>
@@ -1355,7 +1357,7 @@
     <string name="referral_panel_none">Bado hakuna marafiki. Shiriki msimbo wako na utazame taji likitokea. 👑</string>
     <string name="referral_points">Pointi za marejeleo</string>
     <string name="referral_royal_welcome">Karibu ya kifalme!</string>
-    <string name="referral_royal_welcome_detail">Rufaa imethibitishwa — wewe na rafiki yako mtapata kila mmoja +%1$d GiB kwa siku za data bila malipo, maisha yote.</string>
+    <string name="referral_royal_welcome_bonuses">Rufaa imethibitishwa — unapata +%1$d GiB kwa siku na rafiki yako anapata +%2$d GiB kwa siku za data bila malipo, maisha yote.</string>
     <string name="referral_royalty">Wewe ni bingwa wa rufaa!</string>
     <string name="referral_share_message">Jiunge nami kwenye URnetwork! Pata programu na uweke msimbo wa rufaa %1$s unapojisajili.</string>
     <string name="referrals">Rufaa</string>
@@ -1611,10 +1613,12 @@
     <string name="stay">Baki</string>
     <string name="stay_in_touch">Kaa nasi</string>
     <string name="stay_on_this_exit">Baki kwenye njia hii ya kutoka</string>
+    <string name="stay_on_this_exit_extender_note">Huhifadhi anwani ya IP ya mtoa huduma huyu na kipanuzi hadi kimojawapo kitakapokuwa nje ya mtandao.</string>
     <string name="stay_on_this_exit_note">Huhifadhi anwani ya IP ya mtoa huduma huyu hadi atakapokuwa nje ya mtandao.</string>
     <string name="stay_private">Kaa\nkabisa\nfaragha na\nbila majina</string>
     <string name="stay_private_description">Kaa faragha kabisa na bila majina ukitumia URnetwork</string>
     <string name="staying_on_this_exit">Unabaki kwenye njia hii ya kutoka. Ikiwa itakuwa nje ya mtandao, chagua eneo lingine.</string>
+    <string name="staying_on_this_exit_through_extender">Unabaki kwenye njia hii ya kutoka kupitia kipanuzi %1$s. Ikiwa kimojawapo kitakuwa nje ya mtandao, chagua eneo lingine.</string>
     <string name="step_in">Ingia kwenye mtandao jinsi unavyopaswa kuwa.</string>
     <string name="step_into_the_internet">Ingia kwenye mtandao\nkama inavyopaswa kuwa.</string>
     <string name="step_one">Hatua ya 1</string>
@@ -1738,6 +1742,7 @@
     <string name="verification_code_sent_2">Nambari ya uthibitisho imetumwa.</string>
     <string name="verified_project_on">Mradi uliothibitishwa kwenye %1$s</string>
     <string name="verify_error">Kuna kitu kilienda vibaya. Jaribu tena.</string>
+    <string name="verify_input_invalid">Kulikuwa na tatizo katika kuthibitisha nambari yako ya uthibitisho.</string>
     <string name="verify_seeker">Thibitisha Seeker</string>
     <string name="verify_seeker_token_btn">Thibitisha Tokeni ya Agizo la Mapema la Seeker</string>
     <string name="verify_send_error">Hitilafu</string>
@@ -1779,6 +1784,7 @@
     <string name="vless_user_id">Kitambulisho cha mtumiaji (UUID)</string>
     <string name="vpn_notification_protected">Imelindwa · %1$s</string>
     <string name="wait_for_refresh">Subiri usasishaji</string>
+    <string name="waiting_for_this_exit_through_extender">Inasubiri njia hii ya kutoka kupitia kipanuzi %1$s.</string>
     <string name="wallet">Pochi</string>
     <string name="wallet_blocked">Pochi hii haiwezi kutumika na URnetwork.</string>
     <string name="wallet_connected_to_protocol">Imeunganishwa na itifaki ya UR. Madai huingia hapa. Alpha hulimbikizwa kuanzia kipindi kinachofuata baada ya kuunganisha.</string>

@@ -140,6 +140,7 @@
     <string name="balance_code_invalid_message">Αυτός ο κωδικός υπολοίπου δεν είναι έγκυρος. Ελέγξτε τον κωδικό και δοκιμάστε ξανά.</string>
     <string name="balance_code_pro_year">Ένα έτος Pro</string>
     <string name="balance_code_redeemed">Ο κωδικός υπολοίπου εξαργυρώθηκε.</string>
+    <string name="balance_code_redeemed_elsewhere_message">Αυτός ο κωδικός έχει ήδη εξαργυρωθεί από άλλον λογαριασμό.</string>
     <string name="balance_code_transport_error">Δεν μπορέσαμε να επικοινωνήσουμε με τον διακομιστή — ελέγξτε τη σύνδεσή σας. Αν χρεωθήκατε, ο κωδικός ίσως έχει ήδη εφαρμοστεί· ελέγξτε το υπόλοιπό σας πριν δοκιμάσετε ξανά.</string>
     <string name="balance_code_where_to_buy">Δεν έχετε κωδικό; Οι κωδικοί δεδομένων αγοράζονται στο ur.io και αποστέλλονται με email.</string>
     <string name="balance_codes_link">Κωδικοί υπολοίπου</string>
@@ -1347,6 +1348,7 @@
     <string name="referral_bonus_applied">Εφαρμόστηκε μπόνους παραπομπής</string>
     <string name="referral_code">Κωδικός παραπομπής</string>
     <string name="referral_code_capped">Αυτός ο κωδικός έχει εξαντληθεί</string>
+    <string name="referral_code_check_failed">Δεν ήταν δυνατός ο έλεγχος αυτού του κωδικού. Θα ελεγχθεί όταν δημιουργήσετε το δίκτυό σας.</string>
     <string name="referral_code_optional">Κωδικός παραπομπής (προαιρετικό)</string>
     <string name="referral_network">Δίκτυο παραπομπών</string>
     <string name="referral_network_updated">Το δίκτυο παραπομπών ενημερώθηκε</string>
@@ -1355,7 +1357,7 @@
     <string name="referral_panel_none">Δεν υπάρχουν ακόμη φίλοι. Μοιραστείτε τον κωδικό σας και δείτε το στέμμα να εμφανίζεται. 👑</string>
     <string name="referral_points">Πόντοι παραπομπών</string>
     <string name="referral_royal_welcome">Βασιλικό καλωσόρισμα!</string>
-    <string name="referral_royal_welcome_detail">Η παραπομπή επιβεβαιώθηκε — εσύ και ο φίλος σου παίρνετε από +%1$d GiB/ημέρα δωρεάν δεδομένα, για πάντα.</string>
+    <string name="referral_royal_welcome_bonuses">Η παραπομπή επιβεβαιώθηκε — παίρνεις +%1$d GiB/ημέρα και ο φίλος σου +%2$d GiB/ημέρα δωρεάν δεδομένα, για πάντα.</string>
     <string name="referral_royalty">Είστε αστέρι στις παραπομπές!</string>
     <string name="referral_share_message">Έλα μαζί μου στο URnetwork! Κατέβασε την εφαρμογή και βάλε τον κωδικό παραπομπής %1$s στην εγγραφή σου.</string>
     <string name="referrals">Παραπομπές</string>
@@ -1611,10 +1613,12 @@
     <string name="stay">Παραμονή</string>
     <string name="stay_in_touch">Μείνετε σε επαφή</string>
     <string name="stay_on_this_exit">Παραμονή σε αυτή την έξοδο</string>
+    <string name="stay_on_this_exit_extender_note">Διατηρεί τη διεύθυνση IP αυτού του παρόχου και τον επεκτατή μέχρι να αποσυνδεθεί κάποιος από τους δύο.</string>
     <string name="stay_on_this_exit_note">Διατηρεί τη διεύθυνση IP αυτού του παρόχου μέχρι να αποσυνδεθεί.</string>
     <string name="stay_private">Παραμείνετε\nεντελώς\nιδιωτικοί και\nανώνυμοι</string>
     <string name="stay_private_description">Παραμείνετε εντελώς ιδιωτικοί και ανώνυμοι με το URnetwork</string>
     <string name="staying_on_this_exit">Παραμένετε σε αυτή την έξοδο. Αν αποσυνδεθεί, επιλέξτε άλλη τοποθεσία.</string>
+    <string name="staying_on_this_exit_through_extender">Παραμένετε σε αυτή την έξοδο μέσω του επεκτατή %1$s. Αν αποσυνδεθεί κάποιος από τους δύο, επιλέξτε άλλη τοποθεσία.</string>
     <string name="step_in">Μπείτε στο διαδίκτυο όπως θα έπρεπε να είναι.</string>
     <string name="step_into_the_internet">Μπείτε στο διαδίκτυο\nόπως θα έπρεπε να είναι.</string>
     <string name="step_one">Βήμα 1</string>
@@ -1738,6 +1742,7 @@
     <string name="verification_code_sent_2">Ο κωδικός επαλήθευσης στάλθηκε.</string>
     <string name="verified_project_on">Επαληθευμένο έργο στο %1$s</string>
     <string name="verify_error">Κάτι πήγε στραβά. Δοκιμάστε ξανά.</string>
+    <string name="verify_input_invalid">Υπήρξε πρόβλημα με την επαλήθευση του κωδικού σας.</string>
     <string name="verify_seeker">Επαλήθευση Seeker</string>
     <string name="verify_seeker_token_btn">Επαληθεύστε το Seeker Pre-Order Token</string>
     <string name="verify_send_error">Σφάλμα</string>
@@ -1779,6 +1784,7 @@
     <string name="vless_user_id">Αναγνωριστικό χρήστη (UUID)</string>
     <string name="vpn_notification_protected">Προστατευμένο · %1$s</string>
     <string name="wait_for_refresh">Αναμονή για ανανέωση</string>
+    <string name="waiting_for_this_exit_through_extender">Αναμονή για αυτή την έξοδο μέσω του επεκτατή %1$s.</string>
     <string name="wallet">Πορτοφόλι</string>
     <string name="wallet_blocked">Αυτό το πορτοφόλι δεν μπορεί να χρησιμοποιηθεί με το URnetwork.</string>
     <string name="wallet_connected_to_protocol">Συνδέθηκε στο πρωτόκολλο UR. Οι διεκδικήσεις καταλήγουν εδώ. Το Alpha συσσωρεύεται από την εποχή μετά τη σύνδεση.</string>

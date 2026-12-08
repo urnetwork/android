@@ -140,6 +140,7 @@
     <string name="balance_code_invalid_message">Esse código de saldo não é válido. Verifique o código e tente novamente.</string>
     <string name="balance_code_pro_year">Um ano de Pro</string>
     <string name="balance_code_redeemed">Código de saldo resgatado.</string>
+    <string name="balance_code_redeemed_elsewhere_message">Este código já foi resgatado por outra conta.</string>
     <string name="balance_code_transport_error">Não conseguimos contactar o servidor — verifique a sua ligação. Se lhe foi cobrado, o código pode já ter sido aplicado; verifique o seu saldo antes de tentar novamente.</string>
     <string name="balance_code_where_to_buy">Não tem um código? Pode comprar códigos de dados em ur.io e recebê-los por e-mail.</string>
     <string name="balance_codes_link">Códigos de saldo</string>
@@ -1347,6 +1348,7 @@
     <string name="referral_bonus_applied">Bónus de referência aplicado</string>
     <string name="referral_code">Código de referência</string>
     <string name="referral_code_capped">Este código já foi utilizado</string>
+    <string name="referral_code_check_failed">Não foi possível verificar este código. Será verificado quando criar a sua rede.</string>
     <string name="referral_code_optional">Código de referência (opcional)</string>
     <string name="referral_network">Rede de referências</string>
     <string name="referral_network_updated">Rede de referências atualizada</string>
@@ -1355,7 +1357,7 @@
     <string name="referral_panel_none">Ainda não há amigos. Partilhe o seu código e veja a coroa aparecer. 👑</string>
     <string name="referral_points">Pontos de referência</string>
     <string name="referral_royal_welcome">Boas-vindas reais!</string>
-    <string name="referral_royal_welcome_detail">Referência confirmada — você e o seu amigo recebem, cada um, +%1$d GiB/dia de dados grátis, para toda a vida.</string>
+    <string name="referral_royal_welcome_bonuses">Referência confirmada — você recebe +%1$d GiB/dia e o seu amigo recebe +%2$d GiB/dia de dados grátis, para toda a vida.</string>
     <string name="referral_royalty">É uma estrela das referências!</string>
     <string name="referral_share_message">Junte-se a mim na URnetwork! Instale a aplicação e introduza o código de referência %1$s ao registar-se.</string>
     <string name="referrals">Referências</string>
@@ -1611,10 +1613,12 @@
     <string name="stay">Ficar</string>
     <string name="stay_in_touch">Manter contato</string>
     <string name="stay_on_this_exit">Ficar nesta saída</string>
+    <string name="stay_on_this_exit_extender_note">Mantém o endereço IP deste fornecedor e o extensor até um deles ficar offline.</string>
     <string name="stay_on_this_exit_note">Mantém o endereço IP deste fornecedor até ficar offline.</string>
     <string name="stay_private">Permanecer\ncompletamente\nprivado e\nanônimo</string>
     <string name="stay_private_description">Permanecer completamente privado e anônimo com a URnetwork</string>
     <string name="staying_on_this_exit">Está a ficar nesta saída. Se ficar offline, escolha outra localização.</string>
+    <string name="staying_on_this_exit_through_extender">Está a ficar nesta saída através do extensor %1$s. Se um deles ficar offline, escolha outra localização.</string>
     <string name="step_in">Acesse a internet como ela deveria ser.</string>
     <string name="step_into_the_internet">Entre na internet\ncomo ela deveria ser.</string>
     <string name="step_one">Etapa 1</string>
@@ -1738,6 +1742,7 @@
     <string name="verification_code_sent_2">Código de verificação enviado.</string>
     <string name="verified_project_on">Projeto verificado no %1$s</string>
     <string name="verify_error">Algo deu errado. Tente novamente.</string>
+    <string name="verify_input_invalid">Houve um problema ao autenticar seu código de verificação.</string>
     <string name="verify_seeker">Verificar Seeker</string>
     <string name="verify_seeker_token_btn">Verificar token de pré-venda Seeker</string>
     <string name="verify_send_error">Erro</string>
@@ -1779,6 +1784,7 @@
     <string name="vless_user_id">ID de utilizador (UUID)</string>
     <string name="vpn_notification_protected">Protegido · %1$s</string>
     <string name="wait_for_refresh">Aguardar a renovação</string>
+    <string name="waiting_for_this_exit_through_extender">A aguardar esta saída através do extensor %1$s.</string>
     <string name="wallet">Carteira</string>
     <string name="wallet_blocked">Esta carteira não pode ser usada com a URnetwork.</string>
     <string name="wallet_connected_to_protocol">Ligada ao protocolo UR. As reivindicações chegam aqui. O Alpha acumula a partir da época seguinte à ligação.</string>

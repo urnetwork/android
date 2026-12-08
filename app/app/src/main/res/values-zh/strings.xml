@@ -140,6 +140,7 @@
     <string name="balance_code_invalid_message">该余额码无效。请检查后重试。</string>
     <string name="balance_code_pro_year">一年 Pro</string>
     <string name="balance_code_redeemed">余额码已兑换。</string>
+    <string name="balance_code_redeemed_elsewhere_message">此兑换码已被其他账户兑换。</string>
     <string name="balance_code_transport_error">无法连接到服务器，请检查网络连接。如果您已被扣款，该余额码可能已生效；请先查看余额再重试。</string>
     <string name="balance_code_where_to_buy">没有余额码？可在 ur.io 购买，购买后会通过电子邮件发送给你。</string>
     <string name="balance_codes_link">余额码</string>
@@ -1347,6 +1348,7 @@
     <string name="referral_bonus_applied">已应用推荐奖励</string>
     <string name="referral_code">推荐码</string>
     <string name="referral_code_capped">此代码已被用完</string>
+    <string name="referral_code_check_failed">无法检查此代码。创建网络时会再次检查。</string>
     <string name="referral_code_optional">推荐码（可选）</string>
     <string name="referral_network">推荐网络</string>
     <string name="referral_network_updated">推荐网络已更新</string>
@@ -1355,7 +1357,7 @@
     <string name="referral_panel_none">还没有好友——分享你的推荐码，皇冠即将出现。👑</string>
     <string name="referral_points">推荐积分</string>
     <string name="referral_royal_welcome">王者般的欢迎！</string>
-    <string name="referral_royal_welcome_detail">推荐已确认——你和好友每人每天获得 +%1$d GiB 免费流量，终身有效。</string>
+    <string name="referral_royal_welcome_bonuses">推荐已确认——你每天获得 +%1$d GiB，好友每天获得 +%2$d GiB 免费流量，终身有效。</string>
     <string name="referral_royalty">你是推荐王者！</string>
     <string name="referral_share_message">快来 URnetwork 和我一起！下载应用，注册时输入推荐码 %1$s。</string>
     <string name="referrals">推荐</string>
@@ -1611,10 +1613,12 @@
     <string name="stay">留下</string>
     <string name="stay_in_touch">保持联系</string>
     <string name="stay_on_this_exit">固定使用此出口</string>
+    <string name="stay_on_this_exit_extender_note">保持使用此提供商的 IP 地址和扩展器，直到其中任一离线。</string>
     <string name="stay_on_this_exit_note">保持使用此提供商的 IP 地址，直到它离线。</string>
     <string name="stay_private">保持\n完全\n私密和\n匿名</string>
     <string name="stay_private_description">使用 URnetwork 保持完全私密和匿名</string>
     <string name="staying_on_this_exit">正在固定使用此出口。如果它离线，请选择其他位置。</string>
+    <string name="staying_on_this_exit_through_extender">正在通过扩展器 %1$s 固定使用此出口。如果其中任一离线，请选择其他位置。</string>
     <string name="step_in">进入互联网应有的样子</string>
     <string name="step_into_the_internet">踏入互联网\n如其本应如此。</string>
     <string name="step_one">步骤 1</string>
@@ -1738,6 +1742,7 @@
     <string name="verification_code_sent_2">验证码已发送。</string>
     <string name="verified_project_on">在 %1$s 上已验证的项目</string>
     <string name="verify_error">出了些问题。再试一次。</string>
+    <string name="verify_input_invalid">验证您的验证码时出现问题。</string>
     <string name="verify_seeker">验证 Seeker</string>
     <string name="verify_seeker_token_btn">验证 Seeker 预售代币</string>
     <string name="verify_send_error">错误</string>
@@ -1779,6 +1784,7 @@
     <string name="vless_user_id">用户 ID（UUID）</string>
     <string name="vpn_notification_protected">受保护 · %1$s</string>
     <string name="wait_for_refresh">等待更新</string>
+    <string name="waiting_for_this_exit_through_extender">正在通过扩展器 %1$s 等待此出口。</string>
     <string name="wallet">钱包</string>
     <string name="wallet_blocked">此钱包无法用于 URnetwork。</string>
     <string name="wallet_connected_to_protocol">已连接到 UR 协议。领取的收益将存入此处。Alpha 从连接后的下一个周期开始累积。</string>

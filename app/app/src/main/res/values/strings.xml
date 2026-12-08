@@ -142,6 +142,7 @@
     <string name="balance_code_invalid_message">That balance code isn\'t valid. Check the code and try again.</string>
     <string name="balance_code_pro_year">A year of Pro</string>
     <string name="balance_code_redeemed">Balance code redeemed.</string>
+    <string name="balance_code_redeemed_elsewhere_message">This code has already been redeemed by another account.</string>
     <string name="balance_code_transport_error">We couldn\'t reach the server — check your connection. If you were charged, the code may already be applied; check your balance before trying again.</string>
     <string name="balance_code_where_to_buy">Don\'t have a code? Data codes can be purchased at ur.io and emailed to you.</string>
     <string name="balance_codes_link">Balance codes</string>
@@ -1362,6 +1363,7 @@
     <string name="referral_bonus_applied">Referral bonus applied</string>
     <string name="referral_code">Referral code</string>
     <string name="referral_code_capped">This code has been used up</string>
+    <string name="referral_code_check_failed">Couldn\'t check this code. It will be checked when you create your network.</string>
     <string name="referral_code_optional">Referral code (optional)</string>
     <string name="referral_network">Referral network</string>
     <string name="referral_network_updated">Referral network updated</string>
@@ -1370,7 +1372,7 @@
     <string name="referral_panel_none">No friends yet. Share your code and watch the crown appear. 👑</string>
     <string name="referral_points">Referral points</string>
     <string name="referral_royal_welcome">A royal welcome!</string>
-    <string name="referral_royal_welcome_detail">Referral confirmed — you and your friend each get +%1$d GiB/day of free data, for life.</string>
+    <string name="referral_royal_welcome_bonuses">Referral confirmed — you get +%1$d GiB/day and your friend gets +%2$d GiB/day of free data, for life.</string>
     <string name="referral_royalty">You\'re referral royalty!</string>
     <string name="referral_share_message">Join me on URnetwork! Get the app and enter referral code %1$s when you sign up.</string>
     <string name="referrals">Referrals</string>
@@ -1630,10 +1632,12 @@
     <string name="stay">Stay</string>
     <string name="stay_in_touch">Stay in touch</string>
     <string name="stay_on_this_exit">Stay on this exit</string>
+    <string name="stay_on_this_exit_extender_note">Keeps this provider\'s IP address and extender until either goes offline.</string>
     <string name="stay_on_this_exit_note">Keeps this provider\'s IP address until it goes offline.</string>
     <string name="stay_private">Stay\ncompletely\nprivate and\nanonymous</string>
     <string name="stay_private_description">Stay completely private and anonymous with URnetwork</string>
     <string name="staying_on_this_exit">Staying on this exit. If it goes offline, choose another location.</string>
+    <string name="staying_on_this_exit_through_extender">Staying on this exit through extender %1$s. If either goes offline, choose another location.</string>
     <string name="step_in">Step into the internet as it should be.</string>
     <string name="step_into_the_internet">Step into the internet\nas it should be.</string>
     <string name="step_one">Step 1</string>
@@ -1757,6 +1761,7 @@
     <string name="verification_code_sent_2">Verification code sent.</string>
     <string name="verified_project_on">Verified project on %1$s</string>
     <string name="verify_error">Something went wrong. Try again.</string>
+    <string name="verify_input_invalid">There was a problem authenticating your verification code.</string>
     <string name="verify_seeker">Verify Seeker</string>
     <string name="verify_seeker_token_btn">Verify Seeker Pre-Order Token</string>
     <string name="verify_send_error">Error</string>
@@ -1806,6 +1811,7 @@
     <string name="vless_user_id">User ID (UUID)</string>
     <string name="vpn_notification_protected">Protected · %1$s</string>
     <string name="wait_for_refresh">Wait for refresh</string>
+    <string name="waiting_for_this_exit_through_extender">Waiting for this exit through extender %1$s.</string>
     <string name="wallet">Wallet</string>
     <string name="wallet_blocked">This wallet can\'t be used with URnetwork.</string>
     <string name="wallet_connected_to_protocol">Connected to the UR protocol. Claims land here. Alpha accrues from the next epoch after connecting.</string>

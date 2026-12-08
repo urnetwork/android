@@ -61,6 +61,19 @@ internal fun signInFailureWords(context: Context, err: Exception?, code: String?
     signInErrorMessage(context, code, null)
         ?: Sdk.signInErrorText(err?.let { it.message ?: it.toString() } ?: "", message ?: "").ifEmpty { null }
 
+/**
+ * The verify step's line for a failed verify, by the sdk's kind
+ * (Sdk.verifyRefusalKindFor, owner 2026-12-08): the session limit's line, the
+ * refused code's translated line ([codeRefused]), else [failed]. Never the
+ * server's English, which every other step shows when it has words.
+ */
+internal fun verifyFailureMessage(context: Context, kind: String, failed: String, codeRefused: String): String =
+    when (kind) {
+        Sdk.VerifyRefusalKindSessionLimit -> signInErrorMessage(context, Sdk.SessionErrorCodeLimitReached, null) ?: failed
+        Sdk.VerifyRefusalKindCode -> codeRefused
+        else -> failed
+    }
+
 /** [signInFailureWords], else [fallback], the screen's own line. */
 internal fun signInFailureMessage(context: Context, err: Exception?, code: String?, message: String?, fallback: String): String =
     signInFailureWords(context, err, code, message) ?: fallback

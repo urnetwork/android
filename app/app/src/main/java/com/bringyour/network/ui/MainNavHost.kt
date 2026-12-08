@@ -136,6 +136,7 @@ import com.bringyour.network.ui.components.rememberProFlightClock
 import com.bringyour.network.ui.components.overlays.FullScreenOverlay
 import com.bringyour.network.ui.components.overlays.WelcomeAnimatedMainOverlay
 import com.bringyour.network.ui.components.referral.LocalReferralCountLoad
+import com.bringyour.network.ui.components.referral.LocalReferralEarnedGibPerDay
 import com.bringyour.network.ui.components.referral.LocalReferralTerms
 import com.bringyour.network.ui.components.referral.ReferralRoyalToast
 import com.bringyour.network.ui.connect.ConnectScreen
@@ -236,6 +237,8 @@ fun MainNavHost(
     val referralTerms by referralCodeViewModel.terms.collectAsState()
     // the usage bar's referral figures wait for the same read
     val referralCountLoad by referralCodeViewModel.codeLoad.collectAsState()
+    // and the GiB per day the referrals earn, the snapshot's
+    val referralEarnedGibPerDay by referralCodeViewModel.earnedGibPerDay.collectAsState()
     // the window's size class and fold, for every layout below, its dialogs
     // and sheets included (ui/components/AdaptiveLayout.kt)
     val windowLayout = rememberWindowLayout()
@@ -246,6 +249,7 @@ fun MainNavHost(
     CompositionLocalProvider(
         LocalReferralTerms provides referralTerms,
         LocalReferralCountLoad provides referralCountLoad,
+        LocalReferralEarnedGibPerDay provides referralEarnedGibPerDay,
         LocalWindowLayout provides windowLayout,
         LocalDialogAnchor provides dialogAnchor,
     ) {
@@ -2091,7 +2095,7 @@ fun MainNavContent(
                 ) {
                     ReferralsScreen(
                         navController = navController,
-                        settingsViewModel = settingsViewModel,
+                        referralCodeViewModel = referralCodeViewModel,
                         referralCode = referralCodeViewModel.referralCode.collectAsState().value,
                         referralCodeLoad = referralCodeViewModel.codeLoad.collectAsState().value,
                         retryReferralCode = referralCodeViewModel.retryReferralCode,

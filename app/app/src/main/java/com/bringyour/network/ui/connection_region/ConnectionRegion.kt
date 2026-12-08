@@ -42,6 +42,12 @@ interface ConnectionRegionCatalog {
     fun countryCodes(): List<String>
     fun dohUrls(countryCode: String): List<String>
     fun plainDnsServers(countryCode: String): List<String>
+    /**
+     * The picker's codes in the sdk's order (`ConnectionRegionOrder`): Other /
+     * Undisclosed ("") first, then [codes] by [names], their names in the
+     * app's language paired by index, collated for it
+     */
+    fun order(codes: List<String>, names: List<String>): List<String>
 }
 
 /**
@@ -87,15 +93,18 @@ class ConnectionRegionModel(
 
     /**
      * "Other / Undisclosed" first, then exactly the regions with a
-     * recommendation, by localized name
+     * recommendation, by localized name: the sdk's order
+     * ([ConnectionRegionCatalog.order]) over the names the app gives
      */
     fun options(): List<ConnectionRegionOption> {
-        val regions = catalog.countryCodes()
-            .filter { it != UNDISCLOSED_REGION }
-            .distinct()
-            .map { ConnectionRegionOption(it, displayName(it)) }
-            .sortedBy { it.displayName }
-        return listOf(ConnectionRegionOption(UNDISCLOSED_REGION, null)) + regions
+        val codes = catalog.countryCodes()
+        return catalog.order(codes, codes.map { displayName(it) }).map { code ->
+            if (code == UNDISCLOSED_REGION) {
+                ConnectionRegionOption(UNDISCLOSED_REGION, null)
+            } else {
+                ConnectionRegionOption(code, displayName(code))
+            }
+        }
     }
 
     fun resolvers(countryCode: String = selected): ConnectionRegionResolvers {

@@ -140,6 +140,7 @@
     <string name="balance_code_invalid_message">Tento kód zůstatku není platný. Zkontrolujte kód a zkuste to znovu.</string>
     <string name="balance_code_pro_year">Rok Pro</string>
     <string name="balance_code_redeemed">Kód zůstatku uplatněn.</string>
+    <string name="balance_code_redeemed_elsewhere_message">Tento kód už uplatnil jiný účet.</string>
     <string name="balance_code_transport_error">Nepodařilo se spojit se serverem — zkontrolujte připojení. Pokud vám byla stržena platba, kód už možná byl uplatněn; než to zkusíte znovu, zkontrolujte zůstatek.</string>
     <string name="balance_code_where_to_buy">Nemáte kód? Datové kódy si můžete koupit na ur.io a přijdou vám e-mailem.</string>
     <string name="balance_codes_link">Kódy zůstatku</string>
@@ -1347,6 +1348,7 @@
     <string name="referral_bonus_applied">Uplatnění bonusu za doporučení</string>
     <string name="referral_code">Doporující kód</string>
     <string name="referral_code_capped">Tento kód byl již vyčerpán</string>
+    <string name="referral_code_check_failed">Tento kód se nepodařilo ověřit. Ověří se při vytvoření vaší sítě.</string>
     <string name="referral_code_optional">Doporučující kód (nepovinné)</string>
     <string name="referral_network">Síť doporučení</string>
     <string name="referral_network_updated">Síť doporučení byla aktualizována</string>
@@ -1355,7 +1357,7 @@
     <string name="referral_panel_none">Zatím žádní přátelé. Sdílejte svůj kód a sledujte, jak se objeví koruna. 👑</string>
     <string name="referral_points">Body za doporučení</string>
     <string name="referral_royal_welcome">Královské přivítání!</string>
-    <string name="referral_royal_welcome_detail">Doporučení potvrzeno — vy i váš přítel získáte každý +%1$d GiB/den dat zdarma, na celý život.</string>
+    <string name="referral_royal_welcome_bonuses">Doporučení potvrzeno — získáte +%1$d GiB/den a váš přítel získá +%2$d GiB/den dat zdarma, na celý život.</string>
     <string name="referral_royalty">Doporučujete po královsku!</string>
     <string name="referral_share_message">Přidejte se ke mně na URnetwork! Stáhněte si aplikaci a při registraci zadejte doporučující kód %1$s.</string>
     <string name="referrals">Doporučení</string>
@@ -1611,10 +1613,12 @@
     <string name="stay">Zůstat</string>
     <string name="stay_in_touch">Zůstaňte v kontaktu</string>
     <string name="stay_on_this_exit">Zůstat na tomto výstupu</string>
+    <string name="stay_on_this_exit_extender_note">Ponechá IP adresu tohoto poskytovatele i extender, dokud jeden z nich nepřejde do režimu offline.</string>
     <string name="stay_on_this_exit_note">Ponechá IP adresu tohoto poskytovatele, dokud nepřejde do režimu offline.</string>
     <string name="stay_private">Zůstaňte\nkompletně\nprivátní a\nanonymní</string>
     <string name="stay_private_description">Zůstaňte zcela soukromí a anonymní s URnetwork</string>
     <string name="staying_on_this_exit">Zůstáváte na tomto výstupu. Pokud přejde do režimu offline, vyberte jinou lokalitu.</string>
+    <string name="staying_on_this_exit_through_extender">Zůstáváte na tomto výstupu přes extender %1$s. Pokud jeden z nich přejde do režimu offline, vyberte jinou lokalitu.</string>
     <string name="step_in">Vstupte na internet, jak má být.</string>
     <string name="step_into_the_internet">Vstupte do internetu\njaký by měl být.</string>
     <string name="step_one">Krok 1</string>
@@ -1738,6 +1742,7 @@
     <string name="verification_code_sent_2">Ověřovací kód byl odeslán.</string>
     <string name="verified_project_on">Ověřený projekt na %1$s</string>
     <string name="verify_error">Něco se pokazilo. Zkuste to znovu.</string>
+    <string name="verify_input_invalid">Vyskytl se problém s ověřením vašeho ověřovacího kódu.</string>
     <string name="verify_seeker">Ověřit Seeker</string>
     <string name="verify_seeker_token_btn">Ověřte si žeton předběžné objednávky Seeker</string>
     <string name="verify_send_error">Chyba</string>
@@ -1779,6 +1784,7 @@
     <string name="vless_user_id">ID uživatele (UUID)</string>
     <string name="vpn_notification_protected">Chráněno · %1$s</string>
     <string name="wait_for_refresh">Počkat na obnovení</string>
+    <string name="waiting_for_this_exit_through_extender">Čeká se na tento výstup přes extender %1$s.</string>
     <string name="wallet">Peněženka</string>
     <string name="wallet_blocked">Tuto peněženku nelze s URnetwork používat.</string>
     <string name="wallet_connected_to_protocol">Připojeno k protokolu UR. Vyzvednuté nároky přicházejí sem. Alpha se připisuje od epochy následující po připojení.</string>
