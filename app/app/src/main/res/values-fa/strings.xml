@@ -56,6 +56,7 @@
     <string name="advanced_speed_connect_first">برای آزمایش ارائه‌دهندگان خود وصل شوید.</string>
     <string name="advanced_speed_no_answer">بدون پاسخ</string>
     <string name="advanced_speed_slow">کند</string>
+    <string name="advanced_speed_stop">توقف آزمایش</string>
     <string name="advanced_speed_testing_latency">در حال آزمایش تأخیر…</string>
     <string name="advanced_speed_testing_speed">در حال آزمایش سرعت…</string>
     <string name="advanced_speed_waiting">در انتظار</string>

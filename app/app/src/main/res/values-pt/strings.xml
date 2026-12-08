@@ -56,6 +56,7 @@
     <string name="advanced_speed_connect_first">Ligue-se para testar os seus fornecedores.</string>
     <string name="advanced_speed_no_answer">Sem resposta</string>
     <string name="advanced_speed_slow">Lento</string>
+    <string name="advanced_speed_stop">Parar o teste</string>
     <string name="advanced_speed_testing_latency">A testar a latência…</string>
     <string name="advanced_speed_testing_speed">A testar a velocidade…</string>
     <string name="advanced_speed_waiting">Em espera</string>

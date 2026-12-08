@@ -56,6 +56,7 @@
     <string name="advanced_speed_connect_first">Connect to test your providers.</string>
     <string name="advanced_speed_no_answer">No answer</string>
     <string name="advanced_speed_slow">Slow</string>
+    <string name="advanced_speed_stop">Stop testing</string>
     <string name="advanced_speed_testing_latency">Testing latency…</string>
     <string name="advanced_speed_testing_speed">Testing speed…</string>
     <string name="advanced_speed_waiting">Waiting</string>

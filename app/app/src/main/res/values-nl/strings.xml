@@ -56,6 +56,7 @@
     <string name="advanced_speed_connect_first">Maak verbinding om je providers te testen.</string>
     <string name="advanced_speed_no_answer">Geen antwoord</string>
     <string name="advanced_speed_slow">Traag</string>
+    <string name="advanced_speed_stop">Testen stoppen</string>
     <string name="advanced_speed_testing_latency">Latentie testen…</string>
     <string name="advanced_speed_testing_speed">Snelheid testen…</string>
     <string name="advanced_speed_waiting">Wachten</string>
