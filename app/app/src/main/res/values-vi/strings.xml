@@ -66,6 +66,7 @@
     <string name="advanced_unique_ip_note">Điểm thoát mà không thiết bị nào khác trong mạng của bạn sử dụng.</string>
     <string name="advanced_unique_rate_limited">Bạn đã đổi điểm thoát riêng biệt quá nhiều lần. Vui lòng thử lại sau.</string>
     <string name="advanced_unused_with_unique_ip">Không dùng khi IP riêng biệt đang bật.</string>
+    <string name="advanced_works_with_fixed_ip_on">Hoạt động khi bật IP cố định.</string>
     <string name="allow_local_connections">Cho phép kết nối cục bộ</string>
     <string name="allow_providing_cell">Cho phép cung cấp trên mạng di động</string>
     <string name="allowed">Được phép</string>

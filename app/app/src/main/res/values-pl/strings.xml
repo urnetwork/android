@@ -66,6 +66,7 @@
     <string name="advanced_unique_ip_note">Wyjście, którego nie używa żadne inne urządzenie w Twojej sieci.</string>
     <string name="advanced_unique_rate_limited">Zbyt wiele zmian unikalnego wyjścia. Spróbuj ponownie później.</string>
     <string name="advanced_unused_with_unique_ip">Nieużywane, gdy Unikalny adres IP jest włączony.</string>
+    <string name="advanced_works_with_fixed_ip_on">Działa, gdy Stały adres IP jest włączony.</string>
     <string name="allow_local_connections">Zezwalaj na lokalne połączenia</string>
     <string name="allow_providing_cell">Zezwól na udostępnianie w sieci komórkowej</string>
     <string name="allowed">Dozwolone</string>

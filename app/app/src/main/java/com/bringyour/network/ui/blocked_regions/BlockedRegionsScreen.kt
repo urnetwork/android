@@ -56,14 +56,12 @@ import com.bringyour.network.ui.theme.TextMuted
 import com.bringyour.network.ui.theme.TopBarTitleTextStyle
 import com.bringyour.network.ui.theme.PageBackground
 import com.bringyour.sdk.BlockedLocation
-import com.bringyour.sdk.ConnectLocation
 import com.bringyour.sdk.Id
 import kotlinx.coroutines.launch
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun BlockedRegionsScreen(
-    countries: List<ConnectLocation>,
     navController: NavController,
     getLocationColor: (String) -> Color,
     viewModel: BlockedRegionsViewModel = hiltViewModel()
@@ -150,14 +148,13 @@ fun BlockedRegionsScreen(
                     }
                 },
                 sheetState = sheetState,
-                countries = countries,
-                onSelect = {
-                    viewModel.blockRegion(
-                        it.connectLocationId.locationId,
-                        it.name,
-                        it.countryCode
-                    )
-                },
+                // the sdk's candidates: every provider country not blocked
+                // yet, matched by the sheet's search
+                candidates = viewModel.candidates.collectAsState().value,
+                candidatesNotice = viewModel.candidatesNotice.collectAsState().value,
+                setQuery = viewModel.setCandidateQuery,
+                retry = viewModel.fetchBlockedRegions,
+                onSelect = viewModel.blockLocation,
                 getLocationColor = getLocationColor
             )
         }

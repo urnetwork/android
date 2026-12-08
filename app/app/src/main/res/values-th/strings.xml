@@ -66,6 +66,7 @@
     <string name="advanced_unique_ip_note">ทางออกที่ไม่มีอุปกรณ์อื่นในเครือข่ายของคุณใช้</string>
     <string name="advanced_unique_rate_limited">เปลี่ยนทางออกที่ไม่ซ้ำบ่อยเกินไป โปรดลองอีกครั้งในภายหลัง</string>
     <string name="advanced_unused_with_unique_ip">ไม่ได้ใช้ขณะที่เปิด IP ที่ไม่ซ้ำ</string>
+    <string name="advanced_works_with_fixed_ip_on">ทำงานเมื่อเปิด IP แบบคงที่</string>
     <string name="allow_local_connections">เปิดให้เชื่อมต่อจากอุปกรณ์ในเครือข่ายเดียวกัน</string>
     <string name="allow_providing_cell">อนุญาตให้ให้บริการบนเครือข่ายมือถือ</string>
     <string name="allowed">อนุญาต</string>

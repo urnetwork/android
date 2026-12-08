@@ -66,6 +66,7 @@
     <string name="advanced_unique_ip_note">Выход, который не использует ни одно другое устройство в вашей сети.</string>
     <string name="advanced_unique_rate_limited">Слишком много смен уникального выхода. Повторите позже.</string>
     <string name="advanced_unused_with_unique_ip">Не используется, пока включён Уникальный IP.</string>
+    <string name="advanced_works_with_fixed_ip_on">Работает, когда включён «Фиксированный IP».</string>
     <string name="allow_local_connections">Разрешить локальные подключения</string>
     <string name="allow_providing_cell">Разрешить предоставление в сотовой сети</string>
     <string name="allowed">Разрешено</string>

@@ -265,7 +265,7 @@ interface EarningsProtocolSource {
 
     /** asks URnetwork to claim the coldkey's balance now (SnClaimNow) */
     suspend fun claimNow(coldkeySs58: String): SnClaimNowOutcome =
-        SnClaimNowOutcome.Failed(EarningsUnavailableException().message ?: "")
+        SnClaimNowOutcome.Failed(claimsReadFailureOf(null, EarningsUnavailableException().message ?: ""))
 
     /**
      * the capture the flag slots won and not claimed yet (SnCtfClient's

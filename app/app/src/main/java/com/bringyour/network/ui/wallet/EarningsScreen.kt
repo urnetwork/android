@@ -446,7 +446,7 @@ fun EarningsScreenContent(
     onDisconnectWallet: () -> Unit = {},
     claims: List<EpochClaim>,
     totalClaimableRao: Long,
-    claimsError: String?,
+    claimsError: ClaimsReadFailure?,
     onOpenClaim: () -> Unit,
     // the session's v1 claim is in flight: Claim opens it
     claimInFlight: Boolean = false,
@@ -1157,7 +1157,7 @@ internal fun WalletSection(
 @Composable
 private fun UnclaimedTile(
     totalClaimableRao: Long,
-    claimsError: String?,
+    claimsError: ClaimsReadFailure?,
     onOpenClaim: () -> Unit,
     // the session's v1 claim is in flight: Claim opens it whatever the read says
     claimInFlight: Boolean = false,

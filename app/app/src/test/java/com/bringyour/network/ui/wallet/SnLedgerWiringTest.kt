@@ -305,7 +305,7 @@ class SnLedgerWiringTest {
         assertTrue(read.contains(".onSuccess { if (gasReads.apply(gasRead)) _gasBalance.value = it }"))
         assertTrue(read.contains("val read = claimsReads.start()\n        s.claims()"))
         assertTrue(read.contains("if (claimsReads.apply(read)) {\n                    _claims.value = it.claims"))
-        assertTrue(read.contains("if (claimsReads.applies(read)) {\n                    _claimsError.value = claimsReadFailureMessage(it)"))
+        assertTrue(read.contains("if (claimsReads.applies(read)) {\n                    _claimsError.value = claimsReadFailure(it)"))
         assertTrue(read.trimEnd().endsWith("return read"))
         // no other way into the claims shown
         assertEquals(1, Regex("_claims\\.value = it\\.claims").findAll(model).count())
