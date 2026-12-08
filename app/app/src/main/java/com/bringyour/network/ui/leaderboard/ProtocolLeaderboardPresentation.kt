@@ -37,10 +37,6 @@ data class ProtocolLeaderboardSettings(
     val listRange: Long,
     // rows from the end of the loaded rows at which the next page is asked for
     val loadMoreThreshold: Int,
-    // within this fraction of the line a network is close to it: M of Q13,
-    // 20%. While every row reads "estimate" (Q17) the claim prompt's
-    // borderline warning goes by it; once labels switch on, by the label
-    val closeMargin: Double,
 )
 
 fun defaultProtocolLeaderboardSettings() = ProtocolLeaderboardSettings(
@@ -48,7 +44,6 @@ fun defaultProtocolLeaderboardSettings() = ProtocolLeaderboardSettings(
     seekPageSize = 200,
     listRange = 400,
     loadMoreThreshold = 10,
-    closeMargin = 0.20,
 )
 
 /** The recommendation label (server/LEADERTOP.md §5.6, Q13, Q17), by its wire value. */
@@ -148,6 +143,9 @@ data class ProtocolRow(
     // ask the network to claim: measurable, inside the head seats and not
     // claimed (the server's rule, which the app never recomputes)
     val claimPrompt: Boolean,
+    // close to the Top 200 line, the sdk's one rule (SnTopRow.closeToLine,
+    // SnTopCloseToLine): the claim prompt says so
+    val closeToLine: Boolean = false,
     // the authenticated caller's own row
     val isMe: Boolean,
     // empty when the network has not claimed
@@ -371,26 +369,20 @@ data class ProtocolLeaderboardUi(
  * The claim prompt for a row (Q5, Q13, Q16), the same on the card and on the
  * Earnings tile. Whether a network is asked to claim is the server's
  * claim_prompt alone (CONTRACT, amended 2026-10-29: measurable, inside the
- * head seats, and no claimed fleet); the app never decides it. The prompt is
- * close to the line when the label says borderline, or, while it still reads
- * "estimate" (Q17), when the margin is within `closeMargin` of the line.
+ * head seats, and no claimed fleet); the app never decides it. Nor whether it
+ * is close to the line: the sdk's one rule decides that (row.closeToLine;
+ * owner, 2026-12-08: "Fix now, through the SDK").
  */
 fun protocolClaimPrompt(
     row: ProtocolRow,
     snapshot: ProtocolSnapshot?,
-    closeMargin: Double = defaultProtocolLeaderboardSettings().closeMargin,
 ): ProtocolClaimPrompt? {
     if (!row.claimPrompt) {
         return null
     }
-    val close = when (row.label) {
-        ProtocolLabel.BORDERLINE -> true
-        ProtocolLabel.ESTIMATE, null -> Math.abs(row.margin) < closeMargin
-        else -> false
-    }
     return ProtocolClaimPrompt(
         bindingOpen = snapshot?.bindingOpen == true,
-        borderline = close,
+        borderline = row.closeToLine,
     )
 }
 
@@ -400,7 +392,6 @@ fun protocolClaimPrompt(
  */
 fun protocolCard(
     state: ProtocolLeaderboardState,
-    closeMargin: Double = defaultProtocolLeaderboardSettings().closeMargin,
 ): ProtocolCard {
     if (!state.signedIn) {
         return ProtocolCard.SignedOut
@@ -432,7 +423,7 @@ fun protocolCard(
     }
     val measurable = row.measurable && row.label != ProtocolLabel.NOT_MEASURABLE
     val headSeats = snapshot?.headSeats ?: 0L
-    val prompt = protocolClaimPrompt(row, snapshot, closeMargin)
+    val prompt = protocolClaimPrompt(row, snapshot)
     // after a change of the switch its value wins over a row read before it
     val name = when (state.namePublic) {
         false -> ""
@@ -507,7 +498,7 @@ fun protocolLeaderboardUi(state: ProtocolLeaderboardState, settings: ProtocolLea
     val listed = body == ProtocolListBody.Rows || body == ProtocolListBody.Empty
     return ProtocolLeaderboardUi(
         banners = protocolBanners(snapshot),
-        card = protocolCard(state, settings.closeMargin),
+        card = protocolCard(state),
         body = body,
         rows = rows,
         footer = when {

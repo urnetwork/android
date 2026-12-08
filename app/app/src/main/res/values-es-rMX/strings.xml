@@ -66,6 +66,7 @@
     <string name="advanced_unique_ip_note">Una salida que ningún otro dispositivo de tu red usa.</string>
     <string name="advanced_unique_rate_limited">Demasiados cambios de salida única. Vuelve a intentarlo más tarde.</string>
     <string name="advanced_unused_with_unique_ip">No se usa mientras la IP única esté activada.</string>
+    <string name="advanced_works_with_fixed_ip_on">Funciona con IP fija activada.</string>
     <string name="allow_local_connections">Permitir conexiones locales</string>
     <string name="allow_providing_cell">Permitir proporcionar en la red celular</string>
     <string name="allowed">Permitidas</string>

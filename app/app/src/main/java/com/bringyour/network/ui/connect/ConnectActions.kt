@@ -344,7 +344,6 @@ internal fun ConnectActions(
                 advanced = {
                     AdvancedSettingsRow(
                         navController = navController,
-                        fixedIp = fixedIpSize,
                         isPro = currentPlan == Plan.Supporter,
                     )
                 },

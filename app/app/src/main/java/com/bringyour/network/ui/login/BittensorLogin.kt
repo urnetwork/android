@@ -158,8 +158,9 @@ class BittensorLoginController(
                     proof = proof,
                     networkJwt = result?.network?.byJwt,
                     unlinkedWallet = result?.walletAuth != null,
-                    errorMessage = err?.message
-                        ?: result?.error?.let { signInErrorMessage(application, it.code, it.message) },
+                    // the server's words by the sdk's rule, never the call's
+                    // own error (Sdk.signInErrorText); null shows the screen's line
+                    errorMessage = signInFailureWords(application, err, result?.error?.code, result?.error?.message),
                     errorCode = result?.error?.code,
                 )
                 if (next is BittensorLoginNext.SignedIn) {

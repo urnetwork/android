@@ -2018,7 +2018,6 @@ fun MainNavContent(
                 ) {
                     BlockedRegionsScreen(
                         navController = navController,
-                        countries = locationsListViewModel.connectCountries,
                         getLocationColor = locationsListViewModel.getLocationColor
                     )
                 }

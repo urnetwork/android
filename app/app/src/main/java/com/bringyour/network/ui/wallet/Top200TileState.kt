@@ -5,7 +5,7 @@ import com.bringyour.network.ui.leaderboard.ProtocolFleet
 import com.bringyour.network.ui.leaderboard.ProtocolLabel
 import com.bringyour.network.ui.leaderboard.ProtocolText
 import com.bringyour.network.ui.leaderboard.ProtocolTopMe
-import com.bringyour.network.ui.leaderboard.protocolClaimPrompt
+import com.bringyour.sdk.Sdk
 
 /**
  * The Earnings page's Top 200 tile (apple/LEADERTOP.md §8), read from
@@ -29,7 +29,8 @@ sealed interface Top200TileState {
         val margin: Double,
         val label: ProtocolLabel?,
         val bindingOpen: Boolean,
-        // close to the line (protocolClaimPrompt): the "close to the line" warning
+        // close to the line, the sdk's rule (SnTopTile.closeToLine): the "close to
+        // the line" warning
         val borderline: Boolean,
     ) : Top200TileState
 
@@ -45,40 +46,40 @@ sealed interface Top200TileState {
         val fleets: List<ProtocolFleet>,
         // Sign fleet binding renews and extends the fleet, once binding is open
         val bindingOpen: Boolean,
-        // labeled borderline: close to the line, at risk of the spot
+        // close to the line, the sdk's rule (SnTopTile.closeToLine): at risk of the spot
         val nearLine: Boolean,
     ) : Top200TileState
 }
 
-/** The tile for an answer of /sn/top/me; null (not read yet, or failed) shows none. */
+/**
+ * The tile for an answer of /sn/top/me; null (not read yet, or failed) shows
+ * none. Which tile, what it offers and whether the network is close to the
+ * line are the sdk's (SnTopTile; owner, 2026-12-08: "Fix now, through the
+ * SDK"): a row the server prompts to claim is the claim flow whatever fleets it
+ * lists, one with fleets is claimed, and an unranked one has none.
+ */
 fun top200TileState(answer: ProtocolTopMe?): Top200TileState {
     val me = answer?.me ?: return Top200TileState.Hidden
+    val tile = answer.tile ?: return Top200TileState.Hidden
     val row = me.row
-    // /sn/top/me answers position 0 for a network without a rank: no tile, a
-    // claimed fleet or not, as the Protocol card shows no rank for it
-    if (row.position <= 0L) {
-        return Top200TileState.Hidden
-    }
-    val bindingOpen = answer.snapshot?.bindingOpen == true
-    if (row.fleets.isNotEmpty()) {
-        return Top200TileState.Claimed(
+    return when (tile.kind) {
+        Sdk.SnTopTileKindClaimed -> Top200TileState.Claimed(
             position = row.position,
             margin = row.margin,
             label = row.label,
             fleets = row.fleets.sortedBy { it.uid },
-            bindingOpen = bindingOpen,
-            nearLine = row.label == ProtocolLabel.BORDERLINE,
+            bindingOpen = tile.action == Sdk.SnTopTileActionSign,
+            nearLine = tile.closeToLine,
         )
+        Sdk.SnTopTileKindClaim -> Top200TileState.Projected(
+            position = row.position,
+            margin = row.margin,
+            label = row.label,
+            bindingOpen = tile.action == Sdk.SnTopTileActionClaim,
+            borderline = tile.closeToLine,
+        )
+        else -> Top200TileState.Hidden
     }
-    // the server's claim_prompt, as on the Protocol card: no tile where the card prompts nothing
-    val prompt = protocolClaimPrompt(row, answer.snapshot) ?: return Top200TileState.Hidden
-    return Top200TileState.Projected(
-        position = row.position,
-        margin = row.margin,
-        label = row.label,
-        bindingOpen = bindingOpen,
-        borderline = prompt.borderline,
-    )
 }
 
 /** "projected · +12%": the tile's line beside the position, the margin to the Top 200 line with its sign. */

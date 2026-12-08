@@ -178,8 +178,8 @@ sealed class SnClaimNowOutcome {
     /** not taken: an SnClaimNowReason* or SnClaimReason*, and when the coldkey's limit ends for a tap the limit refused */
     data class Refused(val reason: String, val nextAtMillis: Long) : SnClaimNowOutcome()
 
-    /** the sdk's "code: message", for claimsReadFailureText */
-    data class Failed(val message: String) : SnClaimNowOutcome()
+    /** why, in the sdk's kind of its error, which reads as a claims read's does (claimsReadFailureText) */
+    data class Failed(val failure: ClaimsReadFailure) : SnClaimNowOutcome()
 }
 
 /**
