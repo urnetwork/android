@@ -987,6 +987,8 @@ private fun AdvancedBackupPicker(
     locationsListViewModel: LocationsListViewModel = hiltViewModel(),
 ) {
     val fetchLocationsState by remember { locationsListViewModel.filterLocationsState }.collectAsState()
+    // what the list says over its rows, the sdk's, as the location chooser has it
+    val feedNotice by remember { locationsListViewModel.feedNotice }.collectAsState()
     val lazyListState = rememberLocationListState(rememberLocationListPosition())
     val keyboardController = LocalSoftwareKeyboardController.current
 
@@ -1022,6 +1024,7 @@ private fun AdvancedBackupPicker(
                 filterLocations = locationsListViewModel.filterLocations,
                 connect = choose,
                 fetchLocationsState = fetchLocationsState,
+                feedNotice = feedNotice,
                 searchQueryTextFieldValue = locationsListViewModel.searchQueryTextFieldValue,
                 setSearchQueryTextFieldValue = locationsListViewModel.setSearchQueryTextFieldValue,
                 currentSearchQuery = locationsListViewModel.currentSearchQuery,
