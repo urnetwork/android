@@ -6,6 +6,7 @@ import com.bringyour.sdk.ConnectLocation
 import com.bringyour.sdk.ConnectViewController
 import com.bringyour.sdk.ContractStatus
 import com.bringyour.sdk.DeviceLocal
+import com.bringyour.sdk.Sdk
 import com.bringyour.sdk.Sub
 import com.bringyour.sdk.TransportDelay
 
@@ -69,6 +70,14 @@ internal interface ConnectController {
      * while the connection is disconnected.
      */
     val killSwitchNoticeVisible: Boolean
+    /**
+     * The sdk snapshot's upgrade (owner, 2026-12-08: out of balance, the
+     * connect controls are "Insufficient balance", then upgrade, on every
+     * app): the main control's upgrade with nothing connected (the start
+     * gate's out of balance, or its last balance read with nothing left), or
+     * out of balance with a connection, which keeps its Disconnect beside it.
+     */
+    val outOfBalanceUpgrade: Boolean get() = false
 
     fun addGridListener(listener: () -> Unit): Sub
     fun addConnectionStatusListener(listener: () -> Unit): Sub
@@ -153,6 +162,10 @@ internal class SdkConnectController(val controller: ConnectViewController) : Con
     override val postQuantumUnavailableLocationName: String?
         get() = controller.postQuantumUnavailable?.let { it.location?.name ?: "" }
     override val killSwitchNoticeVisible: Boolean get() = controller.killSwitchNoticeVisible
+    override val outOfBalanceUpgrade: Boolean
+        get() = controller.snapshot?.let { snapshot ->
+            snapshot.outOfBalance || snapshot.mainControl?.action == Sdk.ConnectMainActionUpgrade
+        } ?: false
 
     override fun addGridListener(listener: () -> Unit): Sub =
         controller.addGridListener { listener() }

@@ -9,8 +9,10 @@ import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.ProcessLifecycleOwner
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.bringyour.network.ConflatedSnapshot
 import com.bringyour.network.DeviceManager
 import com.bringyour.network.ForegroundDeviceControllerOwner
+import com.bringyour.network.openLiveReadings
 import com.bringyour.sdk.ConnectLocation
 import com.bringyour.sdk.ConnectLocationId
 import com.bringyour.sdk.DeviceLocal
@@ -19,6 +21,7 @@ import com.bringyour.sdk.ProvideSecretKeyList
 import com.bringyour.sdk.Sdk
 import com.bringyour.sdk.Sub
 import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
@@ -43,10 +46,27 @@ data class NetworkPeerUi(
 }
 
 /**
+ * One reading of the peers controller and the device's provide state: the
+ * connectable peers, the connected count, and whether the device provides
+ * with a Network-mode key.
+ */
+private class NetworkPeersReading(
+    val peers: List<NetworkPeerUi>,
+    val connectedCount: Int,
+    val provideEnabled: Boolean,
+    val providerHasNetworkKey: Boolean,
+)
+
+/**
  * Publishes the connected network peers with provide enabled.
  *
- * Uses the change listener plus one initial get — no polling. Devices
+ * Uses the change listeners plus one opening reading — no polling. Devices
  * without a provider have no network peers and the list stays empty.
+ *
+ * Every reading is the peer list and the device's provide keys over JNI,
+ * which the open and each peers report made on the main thread: each is read
+ * off the main thread and published on it (openLiveReadings), as the
+ * throughput screen's are (factury crash/android A12).
  */
 @HiltViewModel
 class NetworkPeersViewModel @Inject constructor(
@@ -56,6 +76,8 @@ class NetworkPeersViewModel @Inject constructor(
     private val subs = mutableListOf<Sub>()
     private var viewControllerDevice: DeviceLocal? = null
     private var peerVc: PeerViewController? = null
+    // the open controller's readings, off the main thread
+    private var liveSnapshot: ConflatedSnapshot<NetworkPeersReading>? = null
     private var removeDeviceChangeListener: (() -> Unit)? = null
     private val processLifecycle = ProcessLifecycleOwner.get().lifecycle
     private val controllerOwner =
@@ -133,36 +155,28 @@ class NetworkPeersViewModel @Inject constructor(
         val vc = device.openPeerViewController()
         viewControllerDevice = device
         peerVc = vc
-        subs.add(vc.addPeersListener {
-            viewModelScope.launch {
-                update()
-            }
-        })
-        vc.start()
-
-        // discoverability signals for the line under the peers count
-        provideEnabled = device.provideEnabled
-        providerHasNetworkKey = keysContainNetwork(device.provideSecretKeys)
-        subs.add(device.addProvideChangeListener { enabled ->
-            viewModelScope.launch {
-                if (viewControllerDevice === device) {
-                    provideEnabled = enabled
-                }
-            }
-        })
-        subs.add(device.addProvideSecretKeysListener { keys ->
-            val hasNetworkKey = keysContainNetwork(keys)
-            viewModelScope.launch {
-                if (viewControllerDevice === device) {
-                    providerHasNetworkKey = hasNetworkKey
-                }
-            }
-        })
+        liveSnapshot = openLiveReadings(
+            scope = viewModelScope,
+            readContext = Dispatchers.Default,
+            read = { readPeers(device, vc) },
+            publish = { publish(it) },
+            subscribe = { request ->
+                subs.add(vc.addPeersListener { request() })
+                // discoverability signals for the line under the peers count
+                subs.add(device.addProvideChangeListener { request() })
+                subs.add(device.addProvideSecretKeysListener { request() })
+            },
+            start = { vc.start() },
+        )
         fetchDeviceName(device)
         return vc
     }
 
     private fun closePeerViewController(device: DeviceLocal, vc: PeerViewController) {
+        // a reading under way is not published; the closed controller still
+        // answers it
+        liveSnapshot?.close()
+        liveSnapshot = null
         subs.forEach { it.close() }
         subs.clear()
         vc.stop()
@@ -203,8 +217,11 @@ class NetworkPeersViewModel @Inject constructor(
         }
     }
 
-    private fun update() {
-        val vc = peerVc ?: return
+    /**
+     * One reading of the peers and the device's provide state. Off the main
+     * thread, one at a time.
+     */
+    private fun readPeers(device: DeviceLocal, vc: PeerViewController): NetworkPeersReading {
         val peers = mutableListOf<NetworkPeerUi>()
         val list = vc.peers
         if (list != null) {
@@ -222,8 +239,20 @@ class NetworkPeersViewModel @Inject constructor(
                 )
             }
         }
-        connectedProvidePeers = peers
-        connectedCount = vc.connectedCount.toInt()
+        return NetworkPeersReading(
+            peers = peers,
+            connectedCount = vc.connectedCount.toInt(),
+            provideEnabled = device.provideEnabled,
+            providerHasNetworkKey = keysContainNetwork(device.provideSecretKeys),
+        )
+    }
+
+    /** A reading, on the main thread. */
+    private fun publish(reading: NetworkPeersReading) {
+        connectedProvidePeers = reading.peers
+        connectedCount = reading.connectedCount
+        provideEnabled = reading.provideEnabled
+        providerHasNetworkKey = reading.providerHasNetworkKey
     }
 
     /**

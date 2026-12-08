@@ -140,6 +140,7 @@
     <string name="balance_code_invalid_message">Dieser Guthabencode ist ungültig. Überprüfe den Code und versuche es erneut.</string>
     <string name="balance_code_pro_year">Ein Jahr Pro</string>
     <string name="balance_code_redeemed">Guthabencode eingelöst.</string>
+    <string name="balance_code_redeemed_elsewhere_message">Dieser Code wurde bereits mit einem anderen Konto eingelöst.</string>
     <string name="balance_code_transport_error">Wir konnten den Server nicht erreichen — überprüfe deine Verbindung. Falls dir etwas berechnet wurde, ist der Code möglicherweise schon angewendet; prüfe dein Guthaben, bevor du es erneut versuchst.</string>
     <string name="balance_code_where_to_buy">Noch keinen Code? Datencodes kannst du auf ur.io kaufen und dir per E-Mail schicken lassen.</string>
     <string name="balance_codes_link">Guthabencodes</string>

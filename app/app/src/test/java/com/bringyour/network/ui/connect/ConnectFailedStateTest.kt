@@ -33,11 +33,13 @@ class ConnectFailedStateTest {
     @Test
     fun theStatusLineSaysCouldNotConnectWithTheCoralIndicator() {
         val indicator = source("ConnectStatusIndicator.kt")
+        // the line draws the sdk's display state, and the dot the sdk's tone:
+        // failed (and degraded) are the failure tone
         assertTrue(
-            indicator.contains("status == ConnectStatus.CONNECT_FAILED -> stringResource(id = R.string.conn_failed)"),
+            indicator.contains("displayState == ConnectDisplayState.FAILED -> stringResource(id = R.string.conn_failed)"),
         )
         assertTrue(
-            indicator.contains("status == ConnectStatus.CONNECT_FAILED -> R.drawable.circle_indicator_red"),
+            indicator.contains("ConnectDotTone.FAILURE -> R.drawable.circle_indicator_red"),
         )
         // the desktop apps' coral (windows kUrCoral, android Red)
         val drawable = moduleFile("src/main/res/drawable/circle_indicator_red.xml").readText()

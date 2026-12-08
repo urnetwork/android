@@ -140,6 +140,7 @@
     <string name="balance_code_invalid_message">유효하지 않은 잔액 코드입니다. 코드를 확인한 후 다시 시도하세요.</string>
     <string name="balance_code_pro_year">Pro 1년</string>
     <string name="balance_code_redeemed">잔액 코드를 사용했습니다.</string>
+    <string name="balance_code_redeemed_elsewhere_message">이 코드는 이미 다른 계정에서 사용되었습니다.</string>
     <string name="balance_code_transport_error">서버에 연결할 수 없습니다. 연결을 확인하세요. 요금이 청구되었다면 코드가 이미 적용되었을 수 있으니 다시 시도하기 전에 잔액을 확인하세요.</string>
     <string name="balance_code_where_to_buy">코드가 없으신가요? 데이터 코드는 ur.io에서 구매할 수 있으며 이메일로 전송됩니다.</string>
     <string name="balance_codes_link">잔액 코드</string>

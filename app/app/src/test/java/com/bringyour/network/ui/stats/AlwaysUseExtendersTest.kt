@@ -97,9 +97,12 @@ class AlwaysUseExtendersTest {
         val viewModel = source("ui/stats/ExtenderStatusViewModel.kt")
         val open = between(viewModel, "private fun openDeviceSubscription", "\n    }")
         assertTrue(open, open.contains("device.alwaysUseExtenders"))
-        assertTrue(open, open.contains("alwaysUseExtenders.seeded("))
-        // the seed comes before the status that update reads
-        assertTrue(open, open.indexOf("seeded(") < open.indexOf("update(device)"))
+        // the seed is read with the first status, off the main thread, and
+        // published before it
+        assertTrue(open, open.indexOf("device.alwaysUseExtenders") < open.indexOf("device.extenderStatus"))
+        val publish = between(viewModel, "private fun publish(reading: ExtenderStatusReading)", "\n    }")
+        assertTrue(publish, publish.contains("alwaysUseExtenders.seeded("))
+        assertTrue(publish, publish.indexOf("seeded(") < publish.indexOf("applyStatus("))
         val apply = between(viewModel, "private fun applyStatus(next: ExtenderPanelUi)", "\n    }")
         assertTrue(apply, apply.contains("alwaysUseExtenders.withStatus(next.alwaysUseExtenders)"))
         val write = between(viewModel, "val setAlwaysUseExtenders", "\n    }")

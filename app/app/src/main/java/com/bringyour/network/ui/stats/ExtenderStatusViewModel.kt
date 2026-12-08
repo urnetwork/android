@@ -9,13 +9,16 @@ import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.ProcessLifecycleOwner
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.bringyour.network.ConflatedSnapshot
 import com.bringyour.network.DeviceManager
 import com.bringyour.network.ForegroundDeviceControllerOwner
 import com.bringyour.sdk.DeviceLocal
 import com.bringyour.sdk.ExtenderStatus
 import com.bringyour.sdk.Sub
 import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import java.util.concurrent.atomic.AtomicBoolean
 import javax.inject.Inject
 
 /**
@@ -33,6 +36,11 @@ import javax.inject.Inject
  * saves the setting and applies it at once. It is always available: with no
  * device yet it shows and writes the account's saved setting, which the next
  * device starts with (DeviceManager.alwaysUseExtenders).
+ *
+ * The status, its extenders over JNI, was read on the main thread as the
+ * subscription opened: every reading, that one too, is read off the main
+ * thread and published on it (ConflatedSnapshot), as the throughput screen's
+ * are (factury crash/android A12).
  */
 @HiltViewModel
 class ExtenderStatusViewModel @Inject constructor(
@@ -41,6 +49,8 @@ class ExtenderStatusViewModel @Inject constructor(
 
     private val subs = mutableListOf<Sub>()
     private var subscribedDevice: DeviceLocal? = null
+    // the subscribed device's readings, off the main thread
+    private var liveSnapshot: ConflatedSnapshot<ExtenderStatusReading>? = null
     private var removeDeviceChangeListener: (() -> Unit)? = null
     private val processLifecycle = ProcessLifecycleOwner.get().lifecycle
     private val subscriptionOwner =
@@ -85,30 +95,31 @@ class ExtenderStatusViewModel @Inject constructor(
 
     private fun openDeviceSubscription(device: DeviceLocal) {
         subscribedDevice = device
-        // the switch's first value is the device's own answer, before any
-        // status (AlwaysUseExtendersUi)
-        val deviceAlwaysUseExtenders = device.alwaysUseExtenders
-        viewModelScope.launch {
-            if (subscribedDevice === device) {
-                alwaysUseExtenders = alwaysUseExtenders.seeded(deviceAlwaysUseExtenders)
-            }
-        }
-        subs.add(
-            device.addExtenderStatusChangeListener { status ->
-                // the sdk hands over a proxy of a value it already replaced;
-                // read it here rather than on the ui dispatcher
-                val next = extenderPanelUi(status)
-                viewModelScope.launch {
-                    if (subscribedDevice === device) {
-                        applyStatus(next)
-                    }
-                }
-            }
+        // the switch's first value is the device's own answer, read with the
+        // first status (AlwaysUseExtendersUi)
+        val seedPending = AtomicBoolean(true)
+        val snapshot = ConflatedSnapshot(
+            scope = viewModelScope,
+            readContext = Dispatchers.Default,
+            read = {
+                val seed = if (seedPending.getAndSet(false)) device.alwaysUseExtenders else null
+                // the device's status now: the one a change listener hands
+                // over is a proxy of a value the sdk already replaced
+                ExtenderStatusReading(panel = extenderPanelUi(device.extenderStatus), seed = seed)
+            },
+            publish = { publish(it) },
         )
-        update(device)
+        liveSnapshot = snapshot
+        subs.add(device.addExtenderStatusChangeListener { snapshot.request() })
+        snapshot.request()
     }
 
     private fun closeDeviceSubscription(device: DeviceLocal) {
+        if (subscribedDevice === device) {
+            // a reading under way is not published
+            liveSnapshot?.close()
+            liveSnapshot = null
+        }
         subs.forEach { it.close() }
         subs.clear()
         if (subscribedDevice === device) {
@@ -116,13 +127,10 @@ class ExtenderStatusViewModel @Inject constructor(
         }
     }
 
-    private fun update(device: DeviceLocal) {
-        val next = extenderPanelUi(device.extenderStatus)
-        viewModelScope.launch {
-            if (subscribedDevice === device) {
-                applyStatus(next)
-            }
-        }
+    /** A reading, on the main thread: the device's switch first, then the status. */
+    private fun publish(reading: ExtenderStatusReading) {
+        reading.seed?.let { alwaysUseExtenders = alwaysUseExtenders.seeded(it) }
+        applyStatus(reading.panel)
     }
 
     private fun applyStatus(next: ExtenderPanelUi) {
@@ -143,6 +151,12 @@ class ExtenderStatusViewModel @Inject constructor(
         super.onCleared()
     }
 }
+
+/** One reading of the device's extender status, with the device's switch value at the first. */
+private class ExtenderStatusReading(
+    val panel: ExtenderPanelUi,
+    val seed: Boolean?,
+)
 
 /**
  * The panel snapshot of one sdk status. A device that reports none — an older

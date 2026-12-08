@@ -140,6 +140,7 @@
     <string name="balance_code_invalid_message">Mã số dư đó không hợp lệ. Hãy kiểm tra mã và thử lại.</string>
     <string name="balance_code_pro_year">Một năm Pro</string>
     <string name="balance_code_redeemed">Đã sử dụng mã số dư.</string>
+    <string name="balance_code_redeemed_elsewhere_message">Mã này đã được đổi bởi một tài khoản khác.</string>
     <string name="balance_code_transport_error">Không thể kết nối tới máy chủ — hãy kiểm tra kết nối của bạn. Nếu bạn đã bị tính phí, mã có thể đã được áp dụng; hãy kiểm tra số dư trước khi thử lại.</string>
     <string name="balance_code_where_to_buy">Chưa có mã? Bạn có thể mua mã dữ liệu tại ur.io và nhận qua email.</string>
     <string name="balance_codes_link">Mã số dư</string>

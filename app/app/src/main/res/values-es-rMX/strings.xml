@@ -140,6 +140,7 @@
     <string name="balance_code_invalid_message">Ese código de saldo no es válido. Revisa el código e inténtalo de nuevo.</string>
     <string name="balance_code_pro_year">Un año de Pro</string>
     <string name="balance_code_redeemed">Código de saldo canjeado.</string>
+    <string name="balance_code_redeemed_elsewhere_message">Este código ya se canjeó con otra cuenta.</string>
     <string name="balance_code_transport_error">No pudimos comunicarnos con el servidor — revisa tu conexión. Si se te hizo un cargo, es posible que el código ya se haya aplicado; revisa tu saldo antes de volver a intentarlo.</string>
     <string name="balance_code_where_to_buy">¿No tienes un código? Puedes comprar códigos de datos en ur.io y te llegarán por correo electrónico.</string>
     <string name="balance_codes_link">Códigos de saldo</string>

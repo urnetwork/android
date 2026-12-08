@@ -32,3 +32,28 @@ enum class ConnectDisplayState {
         }
     }
 }
+
+/**
+ * The sdk's tone for the status dot (Sdk.connectDotToneFor), which the app
+ * draws in its own colour: degraded and failed in the failure colour on every
+ * app (owner, 2026-12-08), a purchase being confirmed in the connecting tone.
+ */
+enum class ConnectDotTone {
+    IDLE,
+    CONNECTING,
+    CONNECTED,
+    FAILURE;
+
+    companion object {
+        /** The sdk's ConnectDotTone* value; null for one this build does not know. */
+        fun fromString(value: String): ConnectDotTone? {
+            return when (value) {
+                "IDLE" -> IDLE
+                "CONNECTING" -> CONNECTING
+                "CONNECTED" -> CONNECTED
+                "FAILURE" -> FAILURE
+                else -> null
+            }
+        }
+    }
+}

@@ -26,12 +26,18 @@ sealed class RedeemBalanceCodeFailure {
     object Transport : RedeemBalanceCodeFailure()
 
     /**
-     * The code is already redeemed: a data code by this network (its data is already
-     * on the balance), or a code another network holds (the sdk's already_redeemed).
+     * The code is already redeemed by this network: a data code whose data is already
+     * on the balance (the sdk's already_redeemed).
      */
     object AlreadyRedeemed : RedeemBalanceCodeFailure()
 
-    /** Server answered: unknown/invalid code (or one another network redeemed). */
+    /**
+     * Another network redeemed the code (the sdk's redeemed_elsewhere): in practice a
+     * gift someone else used. Nothing changed here; never the data line above.
+     */
+    object RedeemedElsewhere : RedeemBalanceCodeFailure()
+
+    /** Server answered: unknown/invalid code (or a data code another network redeemed). */
     object Invalid : RedeemBalanceCodeFailure()
 
     /**
@@ -53,7 +59,7 @@ sealed class RedeemBalanceCodeFailure {
  * The year of Pro a gift code granted (the sdk classification's `pro`). It starts
  * at the redeem, or, when `queued`, after the network's current paid Pro period.
  * A time the answer leaves out is null. A gift the network already held, found on
- * its redeemed list after a lost answer, has only the end.
+ * its redeemed list after a lost answer, has the year the list gives (queued too).
  */
 data class RedeemedProGrant(
     val startTimeMillis: Long?,
@@ -127,6 +133,7 @@ internal fun redeemFailureForOutcome(outcome: String): RedeemBalanceCodeFailure?
     when (outcome) {
         Sdk.BalanceCodeRedeemOutcomeRedeemed -> null
         Sdk.BalanceCodeRedeemOutcomeAlreadyRedeemed -> RedeemBalanceCodeFailure.AlreadyRedeemed
+        Sdk.BalanceCodeRedeemOutcomeRedeemedElsewhere -> RedeemBalanceCodeFailure.RedeemedElsewhere
         Sdk.BalanceCodeRedeemOutcomeInvalid -> RedeemBalanceCodeFailure.Invalid
         Sdk.BalanceCodeRedeemOutcomeOwnGift -> RedeemBalanceCodeFailure.OwnGift
         Sdk.BalanceCodeRedeemOutcomeWelcomeOffer -> RedeemBalanceCodeFailure.WelcomeOffer

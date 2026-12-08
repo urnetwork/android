@@ -29,6 +29,7 @@ import androidx.compose.ui.unit.dp
 import com.bringyour.network.R
 import com.bringyour.network.ui.components.AnimatedEllipsis
 import com.bringyour.network.ui.shared.models.ConnectDisplayState
+import com.bringyour.network.ui.shared.models.ConnectDotTone
 import com.bringyour.network.ui.shared.models.ConnectStatus
 import com.bringyour.network.ui.shared.viewmodels.Plan
 import com.bringyour.network.ui.theme.URNetworkTheme
@@ -53,7 +54,11 @@ fun ConnectStatusIndicator(
     displayReconnectTunnel: Boolean,
     contractStatus: ContractStatus?,
     currentPlan: Plan,
-    isPollingSubscriptionBalance: Boolean,
+    // the sdk's processing notice (Sdk.connectStatusNoticeFor): a purchase is
+    // being confirmed, and every app's line says so
+    processing: Boolean,
+    // the sdk's tone for the dot (Sdk.connectDotToneFor)
+    dotTone: ConnectDotTone,
     // when set, the provider status label opens the provider locations detail:
     // "Connected to N providers" and "Connecting to providers" alike (the detail
     // shows whatever providers are known so far while connecting)
@@ -72,7 +77,7 @@ fun ConnectStatusIndicator(
     }
 
     val text = when {
-        isPollingSubscriptionBalance -> stringResource(id = R.string.processing_subscription_balance)
+        processing -> stringResource(id = R.string.processing_subscription_balance)
         dataLimitReached -> stringResource(id = R.string.data_limit_reached)
         contractStatus?.insufficientBalance == true && currentPlan != Plan.Supporter -> stringResource(id = R.string.insufficient_balance)
         displayReconnectTunnel -> stringResource(id = R.string.reconnect_tunnel_status_indicator)
@@ -103,17 +108,19 @@ fun ConnectStatusIndicator(
         else -> ""
     }
 
+    // this app's dot for each of the sdk's tones
+    val toneIndicatorId = when (dotTone) {
+        ConnectDotTone.CONNECTED -> R.drawable.circle_indicator_green
+        ConnectDotTone.CONNECTING -> R.drawable.circle_indicator_yellow
+        ConnectDotTone.FAILURE -> R.drawable.circle_indicator_red
+        ConnectDotTone.IDLE -> R.drawable.circle_indicator_blue
+    }
     val indicatorId = when {
-        displayReconnectTunnel || isPollingSubscriptionBalance || dataLimitReached || (contractStatus?.insufficientBalance == true && currentPlan != Plan.Supporter) -> R.drawable.circle_indicator_yellow
+        // the processing line, in its tone, over everything
+        processing -> toneIndicatorId
+        displayReconnectTunnel || dataLimitReached || (contractStatus?.insufficientBalance == true && currentPlan != Plan.Supporter) -> R.drawable.circle_indicator_yellow
         postQuantumUnavailable != null -> R.drawable.circle_indicator_red
-        displayState == ConnectDisplayState.CONNECTED -> R.drawable.circle_indicator_green
-        displayState == ConnectDisplayState.CONNECTING ||
-                displayState == ConnectDisplayState.FINDING_PROVIDERS -> R.drawable.circle_indicator_yellow
-        // the desktop apps' coral for a connection that was working and stopped
-        displayState == ConnectDisplayState.DEGRADED -> R.drawable.circle_indicator_red
-        displayState == ConnectDisplayState.FAILED -> R.drawable.circle_indicator_red
-        displayState == ConnectDisplayState.DISCONNECTED -> R.drawable.circle_indicator_blue
-        else -> R.drawable.circle_indicator_blue
+        else -> toneIndicatorId
     }
 
     // the device tests read the connected and disconnected states from this.
@@ -145,7 +152,7 @@ fun ConnectStatusIndicator(
         providerStatus &&
                 postQuantumUnavailable == null &&
                 !displayReconnectTunnel &&
-                !isPollingSubscriptionBalance &&
+                !processing &&
                 !dataLimitReached &&
                 !(contractStatus?.insufficientBalance == true && currentPlan != Plan.Supporter)
     }
@@ -223,7 +230,8 @@ fun ConnectStatusIndicatorDisconnected() {
             displayReconnectTunnel = false,
             contractStatus = null,
             currentPlan = Plan.Basic,
-            isPollingSubscriptionBalance = false
+            processing = false,
+            dotTone = ConnectDotTone.IDLE
         )
     }
 }
@@ -241,7 +249,8 @@ fun ConnectStatusIndicatorConnecting() {
             displayReconnectTunnel = false,
             contractStatus = null,
             currentPlan = Plan.Basic,
-            isPollingSubscriptionBalance = false
+            processing = false,
+            dotTone = ConnectDotTone.CONNECTING
         )
     }
 }
@@ -259,7 +268,8 @@ fun ConnectStatusIndicatorConnected() {
             displayReconnectTunnel = false,
             contractStatus = null,
             currentPlan = Plan.Basic,
-            isPollingSubscriptionBalance = false
+            processing = false,
+            dotTone = ConnectDotTone.CONNECTED
         )
     }
 }
@@ -277,7 +287,8 @@ fun ConnectStatusIndicatorConnectFailed() {
             displayReconnectTunnel = false,
             contractStatus = null,
             currentPlan = Plan.Basic,
-            isPollingSubscriptionBalance = false
+            processing = false,
+            dotTone = ConnectDotTone.FAILURE
         )
     }
 }
@@ -295,7 +306,8 @@ fun ConnectStatusIndicatorGuestMode() {
             displayReconnectTunnel = false,
             contractStatus = null,
             currentPlan = Plan.Basic,
-            isPollingSubscriptionBalance = false
+            processing = false,
+            dotTone = ConnectDotTone.IDLE
         )
     }
 }
@@ -313,7 +325,8 @@ fun ConnectStatusIndicatorReconnectTunnel() {
             displayReconnectTunnel = true,
             contractStatus = null,
             currentPlan = Plan.Basic,
-            isPollingSubscriptionBalance = false
+            processing = false,
+            dotTone = ConnectDotTone.CONNECTED
         )
     }
 }
@@ -331,7 +344,8 @@ fun ConnectStatusIndicatorPollingSubscriptionBalance() {
             displayReconnectTunnel = true,
             contractStatus = null,
             currentPlan = Plan.Basic,
-            isPollingSubscriptionBalance = true
+            processing = true,
+            dotTone = ConnectDotTone.CONNECTING
         )
     }
 }

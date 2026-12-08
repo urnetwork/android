@@ -399,7 +399,7 @@ class SnLedgerWiringTest {
         assertTrue(screen.contains("val epochClaimInFlight by earningsViewModel.epochClaimInFlight.collectAsState()"))
         assertTrue(screen.contains("onOpenClaim = { earningsViewModel.openClaimDialog() },\n        // while the session's v1 claim is in flight, Claim opens it whatever the read says\n        claimInFlight = epochClaimInFlight,"))
         assertTrue(between(screen, "UnclaimedTile(\n", "\n                    )").contains("claimInFlight = claimInFlight,"))
-        assertTrue(between(screen, "private fun UnclaimedTile(", "@Preview").contains("enabled = 0 < totalClaimableRao || claimInFlight"))
+        assertTrue(between(screen, "private fun UnclaimedTile(", "@Preview").contains("enabled = 0 < claimsTotal.claimableRao || claimInFlight"))
         // its dialog's figure while it runs: what it moves, never a zero (every app, 2026-11-12)
         val progress = between(source("ClaimDialog.kt"), "private fun ProgressContent(", "\n}\n")
         assertTrue(progress.contains("val movingRao = progress.sumOf { it.amountRao }\n        if (!finished && 0 < movingRao) {\n            Text(\n                formatAlpha(movingRao),"))

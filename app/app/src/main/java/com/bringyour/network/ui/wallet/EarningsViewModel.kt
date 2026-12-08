@@ -14,6 +14,7 @@ import androidx.lifecycle.viewModelScope
 import com.bringyour.network.DeviceManager
 import com.bringyour.sdk.DeviceLocal
 import com.bringyour.sdk.Sdk
+import com.bringyour.sdk.SnClaimsTotal
 import com.bringyour.sdk.VerifySeekerNftHolderArgs
 import com.solana.publickey.SolanaPublicKey
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -188,8 +189,10 @@ class EarningsViewModel @Inject constructor(
     private val _claims = MutableStateFlow<List<EpochClaim>>(emptyList())
     val claims: StateFlow<List<EpochClaim>> = _claims.asStateFlow()
 
-    private val _totalClaimableRao = MutableStateFlow(0L)
-    val totalClaimableRao: StateFlow<Long> = _totalClaimableRao.asStateFlow()
+    // the v1 claims total: unknown until a claims read answers (the sdk's
+    // SnClaimsTotal), drawn "-", never 0
+    private val _claimsTotal = MutableStateFlow(ClaimsTotal())
+    val claimsTotal: StateFlow<ClaimsTotal> = _claimsTotal.asStateFlow()
 
     // the newest claims read failed: why, in the sdk's kind; the claims shown
     // stay those of the last read that answered
@@ -457,7 +460,7 @@ class EarningsViewModel @Inject constructor(
             val read = claimsReads.start()
             claimsReads.apply(read)
             _claims.value = emptyList()
-            _totalClaimableRao.value = 0
+            _claimsTotal.value = ClaimsTotal()
             _schedule.value = null
             return read
         }
@@ -471,7 +474,7 @@ class EarningsViewModel @Inject constructor(
             .onSuccess {
                 if (claimsReads.apply(read)) {
                     _claims.value = it.claims
-                    _totalClaimableRao.value = it.totalClaimableRao
+                    _claimsTotal.value = claimsTotalAfterRead(_claimsTotal.value, answered = true, it.totalClaimableRao)
                     _schedule.value = it.schedule
                     _claimsError.value = null
                 }
@@ -480,6 +483,7 @@ class EarningsViewModel @Inject constructor(
                 Log.i(TAG, "claims: ${it.message}")
                 if (claimsReads.applies(read)) {
                     _claimsError.value = claimsReadFailure(it)
+                    _claimsTotal.value = claimsTotalAfterRead(_claimsTotal.value, answered = false, 0)
                 }
             }
         return read
@@ -551,7 +555,7 @@ class EarningsViewModel @Inject constructor(
         val ledgerClaimableRao = (ledgerFlow.load.value as? SnLedgerLoad.Loaded)?.accounts?.sumOf { it.claimableRao } ?: 0L
         keyModel.earningsRead(
             schedule = _schedule.value,
-            claimable = 0 < _totalClaimableRao.value || 0 < ledgerClaimableRao || 0 < (_claimStatus.value?.claimableRao ?: 0L),
+            claimable = 0 < _claimsTotal.value.claimableRao || 0 < ledgerClaimableRao || 0 < (_claimStatus.value?.claimableRao ?: 0L),
         )
     }
 
@@ -1079,7 +1083,7 @@ class EarningsViewModel @Inject constructor(
         _gasKey.value = null
         _gasBalance.value = null
         _claims.value = emptyList()
-        _totalClaimableRao.value = 0
+        _claimsTotal.value = ClaimsTotal()
         _claimsError.value = null
         _schedule.value = null
         // no answer of the last device's reads shows
@@ -1166,6 +1170,21 @@ class EarningsViewModel @Inject constructor(
  * claims last read.
  */
 data class ClaimsReadFailure(val kind: String, val detail: String)
+
+/**
+ * The v1 claims total once a claims read ends, by the sdk's rule
+ * (SnClaimsTotalAfterRead; owner, 2026-12-08: a total never read shows "-" on
+ * every app): an answer's total, or, for a failed read, the total before it,
+ * unknown until a read has answered. Android showed 0 before.
+ */
+fun claimsTotalAfterRead(before: ClaimsTotal, answered: Boolean, claimableRao: Long): ClaimsTotal {
+    val prior = SnClaimsTotal().apply {
+        known = before.known
+        this.claimableRao = before.claimableRao
+    }
+    val after = Sdk.snClaimsTotalAfterRead(prior, answered, claimableRao)
+    return ClaimsTotal(known = after.known, claimableRao = after.claimableRao)
+}
 
 /** The failure of an sdk error's code (null for none) and words, the sdk's kind of it. */
 fun claimsReadFailureOf(code: String?, detail: String): ClaimsReadFailure =
