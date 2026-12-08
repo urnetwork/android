@@ -16,20 +16,6 @@ data class ReferralTerms(
     val referredBonusGibPerDay: Int,
 ) {
 
-    /** How many of the network's referrals it is paid for. */
-    fun paidReferrals(totalReferrals: Long): Int {
-        if (totalReferrals <= 0L) {
-            return 0
-        }
-        if (0 < maxReferrals && maxReferrals.toLong() < totalReferrals) {
-            return maxReferrals
-        }
-        return totalReferrals.toInt()
-    }
-
-    /** The GiB/day the network earns from its referrals. */
-    fun earnedGibPerDay(totalReferrals: Long): Int = paidReferrals(totalReferrals) * bonusGibPerDay
-
     companion object {
         val Default = ReferralTerms(
             maxReferrals = REFERRAL_MAX_REFERRALS,
