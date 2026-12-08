@@ -181,6 +181,8 @@ fun ConnectScreen(
     // what the connect controls show: connecting from the tap, also while a
     // start waits on its balance (StartConnectAdmission)
     val displayConnectStatus by connectViewModel.displayConnectStatus.collectAsState()
+    // what the status line says of the connection: the sdk's display state
+    val displayState by connectViewModel.displayState.collectAsState()
     val contractStatus by connectViewModel.contractStatus.collectAsState()
     val transportDelay by connectViewModel.transportDelay.collectAsState()
     val killSwitchNoticeVisible by connectViewModel.killSwitchNoticeVisible.collectAsState()
@@ -388,6 +390,7 @@ fun ConnectScreen(
     val connectStatusIndicator: @Composable () -> Unit = {
         ConnectStatusIndicator(
             status = displayConnectStatus,
+            displayState = displayState,
             windowCurrentSize = connectViewModel.windowCurrentSize,
             networkName = networkUser?.networkName,
             guestMode = accountViewModel.loginMode == LoginMode.Guest,
@@ -866,6 +869,7 @@ fun ConnectScreen(
         ) {
             val keyboardController = LocalSoftwareKeyboardController.current
             val fetchLocationsState by remember { locationsViewModel.filterLocationsState }.collectAsState()
+            val feedNotice by remember { locationsViewModel.feedNotice }.collectAsState()
             val dialogListState = rememberLocationListState(locationListPosition)
             Column(modifier = Modifier.fillMaxSize()) {
                 Row(
@@ -895,6 +899,7 @@ fun ConnectScreen(
                     setSearchQueryTextFieldValue = locationsViewModel.setSearchQueryTextFieldValue,
                     searchQueryTextFieldValue = locationsViewModel.searchQueryTextFieldValue,
                     fetchLocationsState = fetchLocationsState,
+                    feedNotice = feedNotice,
                     // a pick updates the connect target in place
                     connect = {
                         connectViewModel.connect(it)

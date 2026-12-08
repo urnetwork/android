@@ -315,6 +315,7 @@
     <string name="community_edition">Community-editie</string>
     <string name="community_edition_details">Neem deel aan het netwerk en krijg gratis toegang tot de community-editie.</string>
     <string name="companion">Tegenpartij</string>
+    <string name="conn_degraded">Verbinding verslechterd – opnieuw verbinden</string>
     <string name="conn_failed">Kan geen verbinding maken</string>
     <string name="conn_finding_providers">Providers zoeken…</string>
     <string name="conn_not_protected">Je internetverkeer is niet beschermd.</string>

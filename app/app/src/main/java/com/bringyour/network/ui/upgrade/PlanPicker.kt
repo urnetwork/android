@@ -44,7 +44,7 @@ fun PlanPicker(
     // OfferSurface* -- where this picker is shown, for the events
     surface: String,
     experiment: Pair<String, String>,
-    freeTrialDays: Int = FREE_TRIAL_DAYS,
+    freeTrialDays: Int,
     countryName: String? = null,
     methodSlot: PlanMethodSlot? = null,
 ) {

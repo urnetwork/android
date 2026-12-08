@@ -315,6 +315,7 @@
     <string name="community_edition">ฉบับชุมชน</string>
     <string name="community_edition_details">เข้าร่วมเครือข่ายและรับสิทธิ์เข้าถึงฉบับชุมชนฟรี</string>
     <string name="companion">คู่สัญญา</string>
+    <string name="conn_degraded">การเชื่อมต่อลดคุณภาพลง — กำลังเชื่อมต่อใหม่</string>
     <string name="conn_failed">เชื่อมต่อไม่ได้</string>
     <string name="conn_finding_providers">กำลังค้นหาผู้ให้บริการ…</string>
     <string name="conn_not_protected">ทราฟฟิกอินเทอร์เน็ตของคุณไม่ได้รับการป้องกัน</string>

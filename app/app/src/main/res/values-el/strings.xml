@@ -315,6 +315,7 @@
     <string name="community_edition">Έκδοση κοινότητας</string>
     <string name="community_edition_details">Συμμετέχετε στο δίκτυο και αποκτήστε δωρεάν πρόσβαση στην έκδοση κοινότητας.</string>
     <string name="companion">Συμβαλλόμενος</string>
+    <string name="conn_degraded">Η σύνδεση υποβαθμίστηκε — γίνεται επανασύνδεση</string>
     <string name="conn_failed">Δεν ήταν δυνατή η σύνδεση</string>
     <string name="conn_finding_providers">Αναζήτηση παρόχων…</string>
     <string name="conn_not_protected">Η κίνηση του διαδικτύου σας δεν προστατεύεται.</string>

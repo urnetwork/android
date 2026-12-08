@@ -326,7 +326,7 @@ fun LoginCreateNetwork(
                     CantReachPrompt.shared.report(err)
                     scope.launch {
                         if (!application.ownsLoginRequest(request)) return@launch
-                        createNetworkError = err.message ?: createNetworkErrorMsg
+                        createNetworkError = signInFailureMessage(context, err, null, null, createNetworkErrorMsg)
                         inProgress = false
                     }
                 } else if (result == null) {

@@ -5,6 +5,7 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.text.input.TextFieldValue
+import com.bringyour.sdk.Sdk
 
 /** Where the feedback form's send is. */
 enum class FeedbackSendStatus {
@@ -31,12 +32,18 @@ fun interface FeedbackSender {
  * out, the overlay (`onSent`) and the clear wait for success, and a failure
  * keeps the message and shows an error, so Send is the retry.
  *
+ * Whether the form can be sent is the sdk's rule (`formSendable`,
+ * Sdk.feedbackSendEnabled): some text or a rating of 1 to 5 stars.
+ *
  * State is compose snapshot state, read by the feedback screen. Mutate it on
  * the main thread only; `post` moves a send's completion there.
  */
 class FeedbackSendFlow(
     private val sender: FeedbackSender,
     private val post: (() -> Unit) -> Unit,
+    private val formSendable: (text: String, starCount: Int) -> Boolean = { text, starCount ->
+        Sdk.feedbackSendEnabled(text, starCount.toLong())
+    },
 ) {
     var message by mutableStateOf(TextFieldValue())
         private set
@@ -54,7 +61,7 @@ class FeedbackSendFlow(
     val isSendEnabled: Boolean
         get() = status != FeedbackSendStatus.Sending &&
             !controllerSending &&
-            (message.text.isNotEmpty() || 0 < starCount)
+            formSendable(message.text, starCount)
 
     fun updateMessage(value: TextFieldValue) {
         if (value.text != message.text) {

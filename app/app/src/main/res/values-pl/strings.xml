@@ -315,6 +315,7 @@
     <string name="community_edition">Edycja społecznościowa</string>
     <string name="community_edition_details">Dołącz do sieci i uzyskaj bezpłatny dostęp do wersji społecznościowej.</string>
     <string name="companion">Partner</string>
+    <string name="conn_degraded">Połączenie pogorszone — ponowne łączenie</string>
     <string name="conn_failed">Nie udało się połączyć</string>
     <string name="conn_finding_providers">Szukanie dostawców…</string>
     <string name="conn_not_protected">Twój ruch internetowy nie jest chroniony.</string>

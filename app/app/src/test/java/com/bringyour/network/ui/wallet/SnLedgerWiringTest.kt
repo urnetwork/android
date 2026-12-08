@@ -155,7 +155,7 @@ class SnLedgerWiringTest {
         assertTrue(done.contains("readWinsAfterClaim(of.session, snLedgerClaimPaid(settled))"))
         assertTrue(ledger.contains("private val sleep: suspend (Long) -> Unit = { delay(it) },"))
         assertTrue(ledger.contains("override fun readWins() {\n            scope.launch { refreshWins() }"))
-        assertTrue(ledger.contains("_dialog.value = snLedgerClaimDialog(_load.value, s.gasKey(), gasTao, transferFloorRao())"))
+        assertTrue(ledger.contains("_dialog.value = snLedgerClaimDialog(_load.value, s.gasKey(), gasTao, claimGas.needsGas(false, gasTao), transferFloorRao())"))
         assertTrue(ledger.contains("if (ready.takes.isEmpty() || claims.claiming(owner)) {"))
     }
 

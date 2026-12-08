@@ -332,6 +332,34 @@ object EarningsFormat {
     }
 }
 
+/**
+ * The claim dialogs' gas, the sdk's rules (sdk sn_claim_gas.go; owner,
+ * 2026-12-08: "Hold only if one claim can't be paid"): whether a v1 or v2
+ * dialog shows the gas key's top-up and holds Claim, and the TAO the top-up
+ * asks for. An interface so the plain JVM tests, which cannot load the sdk,
+ * hand in their own answers.
+ */
+interface ClaimGasRules {
+    /**
+     * the top-up shows and Claim waits: a claim came back needs_gas, or the
+     * gas key's balance is known and pays for no claim; a balance that could
+     * not be read ([gasTao] null) never holds Claim
+     */
+    fun needsGas(claimNeededGas: Boolean, gasTao: Double?): Boolean
+
+    /** the TAO the top-up asks for: one claim's gas for each of [pendingClaimCount], at least one */
+    fun topUpTao(pendingClaimCount: Int): Double
+}
+
+/** The sdk's (Sdk.snClaimNeedsGas, Sdk.snClaimGasTopUpTao). */
+object SdkClaimGasRules : ClaimGasRules {
+    override fun needsGas(claimNeededGas: Boolean, gasTao: Double?): Boolean =
+        Sdk.snClaimNeedsGas(claimNeededGas, gasTao != null, gasTao ?: 0.0)
+
+    override fun topUpTao(pendingClaimCount: Int): Double =
+        Sdk.snClaimGasTopUpTao(pendingClaimCount.toLong())
+}
+
 /** No device (signed out): points-only, nothing protocol-side. */
 object NoProtocolSource : EarningsProtocolSource {
     override val available: Boolean = false

@@ -315,6 +315,7 @@
     <string name="community_edition">Topluluk sürümü</string>
     <string name="community_edition_details">Topluluk sürümüne ücretsiz erişin.</string>
     <string name="companion">Eşlik eden</string>
+    <string name="conn_degraded">Bağlantı zayıfladı — yeniden bağlanıyor</string>
     <string name="conn_failed">Bağlanılamadı</string>
     <string name="conn_finding_providers">Sağlayıcılar aranıyor…</string>
     <string name="conn_not_protected">İnternet trafiğiniz korunmuyor.</string>
