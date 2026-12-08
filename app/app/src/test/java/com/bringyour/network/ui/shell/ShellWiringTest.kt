@@ -94,7 +94,6 @@ class ShellWiringTest {
         assertTrue(leaderboard.contains("onProtocolTabShown = consumeProtocolTabRequest,"))
         // each area's coming screen with its back button
         for ((route, area) in listOf(
-            "ComputeBalance" to "COMPUTE_BALANCE",
             "Team" to "TEAM",
             "Bridge" to "BRIDGE",
             "Storage" to "STORAGE",
@@ -105,6 +104,11 @@ class ShellWiringTest {
                 .contains("SidecarAreaScreen(area = SidecarArea.$area, onBack = { navController.popBackStack() })"))
             assertTrue(route, destination.isNotEmpty())
         }
+        // Compute balance (T7) opens in the shell; outside it the route leaves at once
+        val computeBalance = between(accountGraph, "composable<Route.ComputeBalance>(", "composable<Route.Team>(")
+        val openComputeBalance = between(computeBalance, "if (sidecarShell) {", "} else {")
+        assertTrue(openComputeBalance.contains("ComputeBalanceScreen(onBack = { navController.popBackStack() })"))
+        assertTrue(computeBalance.contains("if (currentEntry === entry) navController.popBackStack()"))
         val connectedApps = between(accountGraph, "composable<Route.ConnectedApps>(", "composable<Route.Storage>(")
         val openConnectedApps = between(connectedApps, "if (sidecarShell) {", "} else {")
         assertTrue(openConnectedApps.contains("ConnectedAppsScreen("))
