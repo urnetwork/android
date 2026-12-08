@@ -1355,7 +1355,7 @@
     <string name="referral_panel_none">Zatím žádní přátelé. Sdílejte svůj kód a sledujte, jak se objeví koruna. 👑</string>
     <string name="referral_points">Body za doporučení</string>
     <string name="referral_royal_welcome">Královské přivítání!</string>
-    <string name="referral_royal_welcome_detail">Doporučení potvrzeno — vy i váš přítel získáte každý +%1$d GiB/den dat zdarma, na celý život.</string>
+    <string name="referral_royal_welcome_bonuses">Doporučení potvrzeno — získáte +%1$d GiB/den a váš přítel získá +%2$d GiB/den dat zdarma, na celý život.</string>
     <string name="referral_royalty">Doporučujete po královsku!</string>
     <string name="referral_share_message">Přidejte se ke mně na URnetwork! Stáhněte si aplikaci a při registraci zadejte doporučující kód %1$s.</string>
     <string name="referrals">Doporučení</string>

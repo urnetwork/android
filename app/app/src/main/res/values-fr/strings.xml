@@ -1355,7 +1355,7 @@
     <string name="referral_panel_none">Pas encore d’amis. Partagez votre code et regardez la couronne apparaître. 👑</string>
     <string name="referral_points">Points de parrainage</string>
     <string name="referral_royal_welcome">Un accueil royal !</string>
-    <string name="referral_royal_welcome_detail">Parrainage confirmé — vous et votre ami recevez chacun +%1$d GiB/jour de données gratuites, à vie.</string>
+    <string name="referral_royal_welcome_bonuses">Parrainage confirmé — vous recevez +%1$d GiB/jour et votre ami +%2$d GiB/jour de données gratuites, à vie.</string>
     <string name="referral_royalty">Vous êtes une star du parrainage !</string>
     <string name="referral_share_message">Rejoins-moi sur URnetwork ! Télécharge l\'application et entre le code de parrainage %1$s lors de ton inscription.</string>
     <string name="referrals">Parrainages</string>

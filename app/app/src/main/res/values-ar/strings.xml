@@ -1355,7 +1355,7 @@
     <string name="referral_panel_none">لا أصدقاء بعد. شارك رمزك وسيظهر التاج. 👑</string>
     <string name="referral_points">نقاط الإحالة</string>
     <string name="referral_royal_welcome">ترحيب ملكي!</string>
-    <string name="referral_royal_welcome_detail">تم تأكيد الإحالة — تحصل أنت وصديقك على +%1$d GiB يوميًا من البيانات المجانية، مدى الحياة.</string>
+    <string name="referral_royal_welcome_bonuses">تم تأكيد الإحالة — تحصل على +%1$d GiB يوميًا ويحصل صديقك على +%2$d GiB يوميًا من البيانات المجانية، مدى الحياة.</string>
     <string name="referral_royalty">أنت نجم الإحالات!</string>
     <string name="referral_share_message">انضم إليّ على URnetwork! حمّل التطبيق وأدخل رمز الإحالة %1$s عند التسجيل.</string>
     <string name="referrals">الإحالات</string>
