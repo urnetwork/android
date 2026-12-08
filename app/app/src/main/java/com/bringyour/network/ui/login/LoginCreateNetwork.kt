@@ -150,7 +150,7 @@ fun LoginCreateNetwork(
         params.referralCode?.let { code ->
             if (code.isNotEmpty()) {
                 referralInput.setCode(TextFieldValue(code))
-                referralInput.check {}
+                referralInput.check()
             }
         }
     }
@@ -187,7 +187,7 @@ fun LoginCreateNetwork(
         setNetworkNameSupportingText = loginCreateNetworkViewModel.setNetworkNameSupportingText,
         referralCode = referralInput.code,
         setReferralCode = referralInput.setCode,
-        checkReferralCode = { referralInput.check {} },
+        checkReferralCode = { referralInput.check() },
         isValidReferralCode = referralInput.isValid,
         isValidatingReferralCode = referralInput.isValidating,
         isReferralCodeRejected = referralInput.isRejected,
@@ -272,7 +272,7 @@ fun LoginCreateNetwork(
                     // an email address or a phone number the login sends
                     // (Sdk.classifyUserAuth, one rule on every app)
                     Sdk.classifyUserAuth(emailOrPhone.text).valid &&
-                    (password.text.length >= 12) &&
+                    Sdk.passwordLongEnough(password.text) &&
                     // the sdk's name check allows create (a failed check does too)
                     networkNameIsValid &&
                     termsAgreed

@@ -1611,10 +1611,12 @@
     <string name="stay">Zůstat</string>
     <string name="stay_in_touch">Zůstaňte v kontaktu</string>
     <string name="stay_on_this_exit">Zůstat na tomto výstupu</string>
+    <string name="stay_on_this_exit_extender_note">Ponechá IP adresu tohoto poskytovatele i extender, dokud jeden z nich nepřejde do režimu offline.</string>
     <string name="stay_on_this_exit_note">Ponechá IP adresu tohoto poskytovatele, dokud nepřejde do režimu offline.</string>
     <string name="stay_private">Zůstaňte\nkompletně\nprivátní a\nanonymní</string>
     <string name="stay_private_description">Zůstaňte zcela soukromí a anonymní s URnetwork</string>
     <string name="staying_on_this_exit">Zůstáváte na tomto výstupu. Pokud přejde do režimu offline, vyberte jinou lokalitu.</string>
+    <string name="staying_on_this_exit_through_extender">Zůstáváte na tomto výstupu přes extender %1$s. Pokud jeden z nich přejde do režimu offline, vyberte jinou lokalitu.</string>
     <string name="step_in">Vstupte na internet, jak má být.</string>
     <string name="step_into_the_internet">Vstupte do internetu\njaký by měl být.</string>
     <string name="step_one">Krok 1</string>
@@ -1738,6 +1740,7 @@
     <string name="verification_code_sent_2">Ověřovací kód byl odeslán.</string>
     <string name="verified_project_on">Ověřený projekt na %1$s</string>
     <string name="verify_error">Něco se pokazilo. Zkuste to znovu.</string>
+    <string name="verify_input_invalid">Vyskytl se problém s ověřením vašeho ověřovacího kódu.</string>
     <string name="verify_seeker">Ověřit Seeker</string>
     <string name="verify_seeker_token_btn">Ověřte si žeton předběžné objednávky Seeker</string>
     <string name="verify_send_error">Chyba</string>
@@ -1779,6 +1782,7 @@
     <string name="vless_user_id">ID uživatele (UUID)</string>
     <string name="vpn_notification_protected">Chráněno · %1$s</string>
     <string name="wait_for_refresh">Počkat na obnovení</string>
+    <string name="waiting_for_this_exit_through_extender">Čeká se na tento výstup přes extender %1$s.</string>
     <string name="wallet">Peněženka</string>
     <string name="wallet_blocked">Tuto peněženku nelze s URnetwork používat.</string>
     <string name="wallet_connected_to_protocol">Připojeno k protokolu UR. Vyzvednuté nároky přicházejí sem. Alpha se připisuje od epochy následující po připojení.</string>

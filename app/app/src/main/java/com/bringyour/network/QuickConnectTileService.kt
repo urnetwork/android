@@ -184,10 +184,10 @@ class QuickConnectTileService : TileService() {
             app.device?.addPostQuantumUnavailableChangeListener { statusCheck.request() },
         )
         render()
-        // a tap decides on a fresh balance: fetch it while the shade is open
-        // so the tap rarely has to wait for it
+        // the start gate decides a tap on a fresh balance: read it while the
+        // shade is open so the tap rarely has to wait for the gate's own read
         if (!QuickConnect.isConnected(app)) {
-            app.refreshStartConnectBalanceIfStale()
+            app.refreshAccountBalanceIfStale()
         }
     }
 

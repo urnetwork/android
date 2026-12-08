@@ -71,6 +71,15 @@ object SdkConnectionRegionCatalog : ConnectionRegionCatalog {
         sdkStringListToList(Sdk.ingressDohUrls(countryCode))
     override fun plainDnsServers(countryCode: String): List<String> =
         sdkStringListToList(Sdk.ingressPlainDnsServers(countryCode))
+    override fun order(codes: List<String>, names: List<String>): List<String> {
+        val sdkCodes = Sdk.newStringList()
+        codes.forEach { sdkCodes.add(it) }
+        val sdkNames = Sdk.newStringList()
+        names.forEach { sdkNames.add(it) }
+        return sdkStringListToList(
+            Sdk.connectionRegionOrder(sdkCodes, sdkNames, Locale.getDefault().toLanguageTag())
+        )
+    }
 }
 
 fun localizedCountryName(countryCode: String): String =

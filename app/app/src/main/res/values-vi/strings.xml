@@ -1611,10 +1611,12 @@
     <string name="stay">Ở lại</string>
     <string name="stay_in_touch">Giữ liên lạc</string>
     <string name="stay_on_this_exit">Giữ điểm thoát này</string>
+    <string name="stay_on_this_exit_extender_note">Giữ địa chỉ IP của nhà cung cấp này và bộ mở rộng cho đến khi một trong hai ngoại tuyến.</string>
     <string name="stay_on_this_exit_note">Giữ địa chỉ IP của nhà cung cấp này cho đến khi nhà cung cấp ngoại tuyến.</string>
     <string name="stay_private">Luôn\nhoàn toàn\nriêng tư và\nẩn danh</string>
     <string name="stay_private_description">Luôn hoàn toàn riêng tư và ẩn danh với URnetwork</string>
     <string name="staying_on_this_exit">Đang giữ điểm thoát này. Nếu điểm thoát ngoại tuyến, hãy chọn vị trí khác.</string>
+    <string name="staying_on_this_exit_through_extender">Đang giữ điểm thoát này qua bộ mở rộng %1$s. Nếu một trong hai ngoại tuyến, hãy chọn vị trí khác.</string>
     <string name="step_in">Bước vào internet như bản chất của nó.</string>
     <string name="step_into_the_internet">Bước vào internet\nnhư nó vốn phải thế.</string>
     <string name="step_one">Bước 1</string>
@@ -1738,6 +1740,7 @@
     <string name="verification_code_sent_2">Đã gửi mã xác minh.</string>
     <string name="verified_project_on">Dự án được xác minh trên %1$s</string>
     <string name="verify_error">Đã xảy ra sự cố. Thử lại.</string>
+    <string name="verify_input_invalid">Đã xảy ra sự cố khi xác thực mã xác minh của bạn.</string>
     <string name="verify_seeker">Xác minh Seeker</string>
     <string name="verify_seeker_token_btn">Xác minh token đặt trước Seeker</string>
     <string name="verify_send_error">Lỗi</string>
@@ -1779,6 +1782,7 @@
     <string name="vless_user_id">ID người dùng (UUID)</string>
     <string name="vpn_notification_protected">Được bảo vệ · %1$s</string>
     <string name="wait_for_refresh">Chờ làm mới</string>
+    <string name="waiting_for_this_exit_through_extender">Đang chờ điểm thoát này qua bộ mở rộng %1$s.</string>
     <string name="wallet">Ví</string>
     <string name="wallet_blocked">Ví này không thể dùng với URnetwork.</string>
     <string name="wallet_connected_to_protocol">Đã kết nối với giao thức UR. Các khoản nhận sẽ về đây. Alpha được tích lũy từ epoch sau khi kết nối.</string>

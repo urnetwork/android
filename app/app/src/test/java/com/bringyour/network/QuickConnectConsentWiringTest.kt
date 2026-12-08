@@ -106,15 +106,15 @@ class QuickConnectConsentWiringTest {
 
     /**
      * The request answers as before: a connect with the consent check, after
-     * its command is made; a disconnect, an upgrade, no device, a tap while a
-     * start waits and an ended start at once.
+     * its command is made; a disconnect, an upgrade, no device, and a start
+     * the sdk's gate ended (a newer connect, a disconnect, a sign out) at once.
      */
     @Test
     fun theRequestAnswersAsBefore() {
         val quickConnect = normalized(QUICK_CONNECT)
         val request = body(quickConnect, "fun setConnected(")
         assertTrue(request, request.startsWith("{ val device = app.device ?: return onResult(Result.NEEDS_APP)"))
-        assertTrue(request, request.contains("waiting = { now(Result.APPLIED) },"))
+        assertTrue(request, request.contains("gesture = com.bringyour.network.ui.connect.StartGateValues.GESTURE_TRAY,"))
         assertTrue(request, request.contains("ended = { now(Result.APPLIED) },"))
         assertTrue(request, request.contains("onResult = { answer -> answer.deliver(onResult) },"))
         val apply = body(quickConnect, "private fun apply(")

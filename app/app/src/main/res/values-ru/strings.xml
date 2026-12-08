@@ -1611,10 +1611,12 @@
     <string name="stay">Остаться</string>
     <string name="stay_in_touch">Оставайтесь на связи</string>
     <string name="stay_on_this_exit">Остаться на этом выходе</string>
+    <string name="stay_on_this_exit_extender_note">Сохраняет IP-адрес этого провайдера и экстендер, пока один из них не отключится.</string>
     <string name="stay_on_this_exit_note">Сохраняет IP-адрес этого провайдера, пока он не отключится.</string>
     <string name="stay_private">Оставайтесь\nполностью\nприватными и\nанонимными</string>
     <string name="stay_private_description">Оставайтесь полностью приватными и анонимными с URnetwork</string>
     <string name="staying_on_this_exit">Вы остаётесь на этом выходе. Если он отключится, выберите другую локацию.</string>
+    <string name="staying_on_this_exit_through_extender">Вы остаётесь на этом выходе через экстендер %1$s. Если один из них отключится, выберите другую локацию.</string>
     <string name="step_in">Откройте для себя интернет таким, каким он должен быть.</string>
     <string name="step_into_the_internet">Войдите в интернет\nтаким, каким он должен быть.</string>
     <string name="step_one">Шаг 1</string>
@@ -1738,6 +1740,7 @@
     <string name="verification_code_sent_2">Код подтверждения отправлен.</string>
     <string name="verified_project_on">Проверенный проект на %1$s</string>
     <string name="verify_error">Что-то пошло не так. Попробуйте еще раз.</string>
+    <string name="verify_input_invalid">Возникла проблема с подтверждением вашего кода.</string>
     <string name="verify_seeker">Подтвердить Seeker</string>
     <string name="verify_seeker_token_btn">Проверить токен Seeker Pre-Order</string>
     <string name="verify_send_error">Ошибка</string>
@@ -1779,6 +1782,7 @@
     <string name="vless_user_id">ID пользователя (UUID)</string>
     <string name="vpn_notification_protected">Защищено · %1$s</string>
     <string name="wait_for_refresh">Дождаться обновления</string>
+    <string name="waiting_for_this_exit_through_extender">Ожидание этого выхода через экстендер %1$s.</string>
     <string name="wallet">Кошелек</string>
     <string name="wallet_blocked">Этот кошелек нельзя использовать с URnetwork.</string>
     <string name="wallet_connected_to_protocol">Подключено к протоколу UR. Полученные средства поступают сюда. Alpha начисляется со следующей эпохи после подключения.</string>

@@ -62,7 +62,7 @@ import kotlinx.coroutines.launch
  * connect gate and the connect command queue through constructor arguments,
  * so tests run it on a fake sdk with a held gate and a held queue
  * (ConnectViewModelTest). The app's are the device manager's device,
- * ProcessLifecycleOwner, MainApplication.checkStartConnect and
+ * ProcessLifecycleOwner, the sdk's start gate (MainApplication.startConnect) and
  * MainApplication.connectCommands.
  *
  * Its connects and disconnects run on the connect command queue, off the main
@@ -97,7 +97,8 @@ internal constructor(
             }
         },
         startConnect = (appContext as? com.bringyour.network.MainApplication)?.startConnect
-            ?: StartConnect(check = { it(false) }, render = {}),
+            // only a test context has no app: no gate, every start is admitted
+            ?: StartConnect(gate = { null }, postMain = { it() }, render = {}),
         connectCommands = (appContext as? com.bringyour.network.MainApplication)?.connectCommands
             // only a test context has no app: commands run where they are made
             ?: ConnectCommands(execute = { it.run() }, postMain = { it.run() }),
@@ -326,7 +327,7 @@ internal constructor(
 
     /**
      * What the connect screen shows: the connecting state while a start waits
-     * on its balance, else [connectStatus] (StartConnectAdmission).
+     * on the sdk's balance read, else [connectStatus] (StartConnect).
      */
     val displayConnectStatus: StateFlow<ConnectStatus> = connectDisplay.displayStatus
 
@@ -339,11 +340,14 @@ internal constructor(
 
     /**
      * Every in-app connect (the connect button and drawer, a location pick, a
-     * link) passes the start connect gate: out of balance it opens the
-     * upgrade screen instead of starting the tunnel, and the connect waits on
-     * the balance to be retried by itself (MainApplication.startConnectBlocked).
-     * The gate may first fetch a fresh account balance, so the connect starts
-     * from its callback, and the screen shows the connecting state meanwhile.
+     * link) passes the sdk's start gate: out of balance it opens the upgrade
+     * screen instead of starting the tunnel, and the connect waits on the
+     * balance to be retried by itself (MainApplication.startConnectBlocked). A
+     * location picked while connected is a new connect too: out of balance it
+     * is blocked the same, and the connection stays as it is (owner,
+     * 2026-12-08). The sdk may first read a fresh account balance, so the
+     * connect starts from its callback, and the screen shows the connecting
+     * state meanwhile.
      */
     val connect: (ConnectLocation?) -> Unit = { location ->
         val app = appContext as? com.bringyour.network.MainApplication
@@ -352,6 +356,9 @@ internal constructor(
             startConnect.request(
                 connectEnabled = connectCommands.connectRequested(device),
                 connect = true,
+                // the kind names the surface in the sdk's log
+                gesture = if (location != null) StartGateValues.GESTURE_LOCATION else StartGateValues.GESTURE_CONNECT_BUTTON,
+                newConnect = true,
                 owner = this,
                 apply = { blocked ->
                     if (currentDevice?.identity === device.identity) {
@@ -366,7 +373,6 @@ internal constructor(
                         }
                     }
                 },
-                waiting = {},
                 ended = {},
                 onResult = {},
             )

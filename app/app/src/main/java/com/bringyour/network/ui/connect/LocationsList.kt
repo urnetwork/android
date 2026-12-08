@@ -73,9 +73,8 @@ fun LocationsList(
     favorites: List<ConnectLocation> = listOf(),
     isFavorite: (ConnectLocation) -> Boolean = { false },
     toggleFavorite: (ConnectLocation) -> Unit = {},
-    // what the list says over its rows, the sdk's (LocationsSnapshot); null
-    // for the one caller that does not pass it yet (BrowseLocations)
-    feedNotice: String? = null,
+    // what the list says over its rows, the sdk's (LocationsSnapshot.FeedNotice)
+    feedNotice: String,
 ) {
 
     // a row's context menu (Context_Menus): Connect, as its click, or
@@ -107,16 +106,11 @@ fun LocationsList(
     }
     val favoriteExitNote = stringResource(id = R.string.favorite_exit_note)
 
-    val noRows = connectCountries.isEmpty() &&
-        devices.isEmpty() &&
-        regions.isEmpty() &&
-        cities.isEmpty() &&
-        bestSearchMatches.isEmpty()
-    // the sdk's notice when the caller passes it: a failed query has the error
-    // card, an answer with no rows the "no locations" line, and loading the
-    // list with its refresh indicator, a cold load included
-    val failed = if (feedNotice != null) feedNotice == Sdk.LocationsFeedNoticeFailed else noRows && searchQuery.isEmpty()
-    val noResults = if (feedNotice != null) feedNotice == Sdk.LocationsFeedNoticeNoResults else noRows && searchQuery.isNotEmpty()
+    // the sdk's notice: a failed query has the error card, an answer with no
+    // rows the "no locations" line, and loading the list with its refresh
+    // indicator, a cold load included
+    val failed = feedNotice == Sdk.LocationsFeedNoticeFailed
+    val noResults = feedNotice == Sdk.LocationsFeedNoticeNoResults
     if (failed) {
         // the query's request failed, and no rows answer it
         Column(

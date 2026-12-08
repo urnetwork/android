@@ -129,23 +129,89 @@ func TestLocationListTakesTheSdkSnapshot(t *testing.T) {
 }
 
 func TestLocationScreensDrawTheSdkNotice(t *testing.T) {
-	for _, screen := range []string{"ConnectScreen.kt", "BrowseLocationsScreen.kt"} {
+	for _, screen := range []string{"ConnectScreen.kt", "BrowseLocationsScreen.kt", "AdvancedSettings.kt"} {
 		code := locationFeedKotlin(t, screen)
 		if !strings.Contains(code, ".feedNotice }.collectAsState()") || !strings.Contains(code, "feedNotice = feedNotice,") {
 			t.Errorf("%s no longer passes the sdk's notice to the location list", screen)
 		}
 	}
 	browse := locationFeedKotlin(t, "BrowseLocations.kt")
-	if !strings.Contains(browse, "if (if (feedNotice != null) feedNotice == Sdk.LocationsFeedNoticeFailed else") {
+	if !strings.Contains(browse, "if (feedNotice == Sdk.LocationsFeedNoticeFailed) {") {
 		t.Fatal("the browse screen no longer shows the error card from the sdk's notice")
 	}
 	list := locationFeedKotlin(t, "LocationsList.kt")
 	locationFeedInOrder(t, "LocationsList.kt", list,
-		"val failed = if (feedNotice != null) feedNotice == Sdk.LocationsFeedNoticeFailed else",
-		"val noResults = if (feedNotice != null) feedNotice == Sdk.LocationsFeedNoticeNoResults else",
+		"val failed = feedNotice == Sdk.LocationsFeedNoticeFailed",
+		"val noResults = feedNotice == Sdk.LocationsFeedNoticeNoResults",
 		"if (failed) {",
 		"FetchLocationsError(",
 		"} else if (noResults) {",
 		"NoLocationsFound()",
 	)
+}
+
+// Every location list draws the sdk's notice (the follow-up to
+// fix/location-feed-1208): the Advanced editor's backup picker reads the feed
+// as the location chooser does, so the notice is every caller's to pass, and
+// the list's older reading, kept only for that picker, is gone: no error card
+// from the old state, and no "no locations" line or error card guessed from
+// empty rows and the query.
+func TestEveryLocationListDrawsTheSdkNotice(t *testing.T) {
+	dir := filepath.Join(locationFeedRoot(t), locationFeedSourceRoot)
+	entries, err := os.ReadDir(dir)
+	if err != nil {
+		t.Fatal(err)
+	}
+	callers := 0
+	for _, entry := range entries {
+		if !strings.HasSuffix(entry.Name(), ".kt") {
+			continue
+		}
+		code := locationFeedKotlin(t, entry.Name())
+		for at := strings.Index(code, "BrowseLocations("); at >= 0; {
+			if !strings.HasSuffix(code[:at], "fun ") {
+				callers++
+				// the call's arguments, to its closing parenthesis
+				depth := 0
+				end := at
+				for i := at + len("BrowseLocations"); i < len(code); i++ {
+					if code[i] == '(' {
+						depth++
+					} else if code[i] == ')' {
+						depth--
+						if depth == 0 {
+							end = i
+							break
+						}
+					}
+				}
+				if !strings.Contains(code[at:end], "feedNotice = feedNotice,") {
+					t.Errorf("%s shows a location list without the sdk's notice", entry.Name())
+				}
+				if !strings.Contains(code, ".feedNotice }.collectAsState()") {
+					t.Errorf("%s does not read the sdk's notice", entry.Name())
+				}
+			}
+			next := strings.Index(code[at+1:], "BrowseLocations(")
+			if next < 0 {
+				break
+			}
+			at += 1 + next
+		}
+	}
+	if callers < 3 {
+		t.Fatalf("found %d location lists: the chooser, the dialog and the backup picker should each show one", callers)
+	}
+	browse := locationFeedKotlin(t, "BrowseLocations.kt")
+	list := locationFeedKotlin(t, "LocationsList.kt")
+	for name, code := range map[string]string{"BrowseLocations.kt": browse, "LocationsList.kt": list} {
+		if !strings.Contains(code, "feedNotice: String,") {
+			t.Errorf("%s takes the notice as optional", name)
+		}
+		for _, older := range []string{"feedNotice != null", "fetchLocationsState == FilterLocationsState.Error", "noRows", "feedNotice: String? = null"} {
+			if strings.Contains(code, older) {
+				t.Errorf("%s keeps the list's older reading (%s)", name, older)
+			}
+		}
+	}
 }

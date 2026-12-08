@@ -1611,10 +1611,12 @@
     <string name="stay">Baki</string>
     <string name="stay_in_touch">Kaa nasi</string>
     <string name="stay_on_this_exit">Baki kwenye njia hii ya kutoka</string>
+    <string name="stay_on_this_exit_extender_note">Huhifadhi anwani ya IP ya mtoa huduma huyu na kipanuzi hadi kimojawapo kitakapokuwa nje ya mtandao.</string>
     <string name="stay_on_this_exit_note">Huhifadhi anwani ya IP ya mtoa huduma huyu hadi atakapokuwa nje ya mtandao.</string>
     <string name="stay_private">Kaa\nkabisa\nfaragha na\nbila majina</string>
     <string name="stay_private_description">Kaa faragha kabisa na bila majina ukitumia URnetwork</string>
     <string name="staying_on_this_exit">Unabaki kwenye njia hii ya kutoka. Ikiwa itakuwa nje ya mtandao, chagua eneo lingine.</string>
+    <string name="staying_on_this_exit_through_extender">Unabaki kwenye njia hii ya kutoka kupitia kipanuzi %1$s. Ikiwa kimojawapo kitakuwa nje ya mtandao, chagua eneo lingine.</string>
     <string name="step_in">Ingia kwenye mtandao jinsi unavyopaswa kuwa.</string>
     <string name="step_into_the_internet">Ingia kwenye mtandao\nkama inavyopaswa kuwa.</string>
     <string name="step_one">Hatua ya 1</string>
@@ -1738,6 +1740,7 @@
     <string name="verification_code_sent_2">Nambari ya uthibitisho imetumwa.</string>
     <string name="verified_project_on">Mradi uliothibitishwa kwenye %1$s</string>
     <string name="verify_error">Kuna kitu kilienda vibaya. Jaribu tena.</string>
+    <string name="verify_input_invalid">Kulikuwa na tatizo katika kuthibitisha nambari yako ya uthibitisho.</string>
     <string name="verify_seeker">Thibitisha Seeker</string>
     <string name="verify_seeker_token_btn">Thibitisha Tokeni ya Agizo la Mapema la Seeker</string>
     <string name="verify_send_error">Hitilafu</string>
@@ -1779,6 +1782,7 @@
     <string name="vless_user_id">Kitambulisho cha mtumiaji (UUID)</string>
     <string name="vpn_notification_protected">Imelindwa · %1$s</string>
     <string name="wait_for_refresh">Subiri usasishaji</string>
+    <string name="waiting_for_this_exit_through_extender">Inasubiri njia hii ya kutoka kupitia kipanuzi %1$s.</string>
     <string name="wallet">Pochi</string>
     <string name="wallet_blocked">Pochi hii haiwezi kutumika na URnetwork.</string>
     <string name="wallet_connected_to_protocol">Imeunganishwa na itifaki ya UR. Madai huingia hapa. Alpha hulimbikizwa kuanzia kipindi kinachofuata baada ya kuunganisha.</string>

@@ -63,6 +63,7 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import com.bringyour.network.R
 import com.bringyour.network.ui.indexedLazyListKey
+import com.bringyour.network.ui.components.SectionLoadError
 import com.bringyour.network.ui.components.URSwitch
 import com.bringyour.network.ui.components.keyboardScrollable
 import com.bringyour.network.ui.theme.GreenStrong
@@ -71,6 +72,7 @@ import com.bringyour.network.ui.theme.MainTintedBackgroundBase
 import com.bringyour.network.ui.theme.TextMuted
 import com.bringyour.network.ui.theme.TextPrimary
 import com.bringyour.sdk.LeaderboardEarner
+import com.bringyour.sdk.Sdk
 import kotlinx.coroutines.launch
 
 /** the Data tab: the last-4-payments data leaderboard */
@@ -224,7 +226,12 @@ fun LeaderboardScreen(
                         )
                     }
                     else -> {
-                        if (leaderboardViewModel.isInitializing) {
+                        // the list's load is the sdk's: a failed read with
+                        // nothing shown is the failure with Try again, under
+                        // the header, never an empty list
+                        val listFailed = leaderboardViewModel.listLoad == Sdk.DataLeaderboardLoadFailed
+                        val listLoading = leaderboardViewModel.listLoad == Sdk.DataLeaderboardLoadLoading
+                        if (!listFailed && (leaderboardViewModel.isInitializing || listLoading)) {
 
                             Column(
                                 modifier = Modifier
@@ -241,7 +248,7 @@ fun LeaderboardScreen(
                              */
 
                             PullToRefreshBox(
-                                isRefreshing = leaderboardViewModel.isLoading,
+                                isRefreshing = leaderboardViewModel.isLoading || leaderboardViewModel.isRefreshingList,
                                 state = refreshState,
                                 onRefresh = {
                                     leaderboardViewModel.fetchLeaderboardData()
@@ -274,29 +281,38 @@ fun LeaderboardScreen(
                                         }
                                     }
 
-                                    itemsIndexed(
-                                        leaderboardEntries.value,
-                                        // the server blanks out network_id for networks that opted out
-                                        // of the public leaderboard, so private rows all share the
-                                        // same empty id; the indexed key keeps every row unique
-                                        key = { index, entry ->
-                                            indexedLazyListKey("leaderboard", index, entry.networkId)
-                                        },
-                                    ) { index, entry ->
-                                        Column {
-                                            HorizontalDivider()
-                                            LeaderboardEntry(
-                                                entry,
-                                                rank = index + 1,
-                                                netProvidedFormatted = remember(entry.netMiBCount) {
-                                                    leaderboardViewModel.formatDataProvided(entry.netMiBCount)
-                                                },
-                                                isNetworkRow = leaderboardViewModel.networkId == entry.networkId.toString()
+                                    if (listFailed) {
+                                        item(key = "leaderboard-failed") {
+                                            SectionLoadError(
+                                                onRetry = leaderboardViewModel::retryList,
+                                                modifier = Modifier.padding(horizontal = 16.dp),
                                             )
                                         }
-                                    }
-                                    item {
-                                        HorizontalDivider()
+                                    } else {
+                                        itemsIndexed(
+                                            leaderboardEntries.value,
+                                            // the server blanks out network_id for networks that opted out
+                                            // of the public leaderboard, so private rows all share the
+                                            // same empty id; the indexed key keeps every row unique
+                                            key = { index, entry ->
+                                                indexedLazyListKey("leaderboard", index, entry.networkId)
+                                            },
+                                        ) { index, entry ->
+                                            Column {
+                                                HorizontalDivider()
+                                                LeaderboardEntry(
+                                                    entry,
+                                                    rank = index + 1,
+                                                    netProvidedFormatted = remember(entry.netMiBCount) {
+                                                        leaderboardViewModel.formatDataProvided(entry.netMiBCount)
+                                                    },
+                                                    isNetworkRow = leaderboardViewModel.networkId == entry.networkId.toString()
+                                                )
+                                            }
+                                        }
+                                        item {
+                                            HorizontalDivider()
+                                        }
                                     }
 
                                 }

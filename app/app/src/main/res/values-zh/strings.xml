@@ -1611,10 +1611,12 @@
     <string name="stay">留下</string>
     <string name="stay_in_touch">保持联系</string>
     <string name="stay_on_this_exit">固定使用此出口</string>
+    <string name="stay_on_this_exit_extender_note">保持使用此提供商的 IP 地址和扩展器，直到其中任一离线。</string>
     <string name="stay_on_this_exit_note">保持使用此提供商的 IP 地址，直到它离线。</string>
     <string name="stay_private">保持\n完全\n私密和\n匿名</string>
     <string name="stay_private_description">使用 URnetwork 保持完全私密和匿名</string>
     <string name="staying_on_this_exit">正在固定使用此出口。如果它离线，请选择其他位置。</string>
+    <string name="staying_on_this_exit_through_extender">正在通过扩展器 %1$s 固定使用此出口。如果其中任一离线，请选择其他位置。</string>
     <string name="step_in">进入互联网应有的样子</string>
     <string name="step_into_the_internet">踏入互联网\n如其本应如此。</string>
     <string name="step_one">步骤 1</string>
@@ -1738,6 +1740,7 @@
     <string name="verification_code_sent_2">验证码已发送。</string>
     <string name="verified_project_on">在 %1$s 上已验证的项目</string>
     <string name="verify_error">出了些问题。再试一次。</string>
+    <string name="verify_input_invalid">验证您的验证码时出现问题。</string>
     <string name="verify_seeker">验证 Seeker</string>
     <string name="verify_seeker_token_btn">验证 Seeker 预售代币</string>
     <string name="verify_send_error">错误</string>
@@ -1779,6 +1782,7 @@
     <string name="vless_user_id">用户 ID（UUID）</string>
     <string name="vpn_notification_protected">受保护 · %1$s</string>
     <string name="wait_for_refresh">等待更新</string>
+    <string name="waiting_for_this_exit_through_extender">正在通过扩展器 %1$s 等待此出口。</string>
     <string name="wallet">钱包</string>
     <string name="wallet_blocked">此钱包无法用于 URnetwork。</string>
     <string name="wallet_connected_to_protocol">已连接到 UR 协议。领取的收益将存入此处。Alpha 从连接后的下一个周期开始累积。</string>

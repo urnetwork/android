@@ -1611,10 +1611,12 @@
     <string name="stay">البقاء</string>
     <string name="stay_in_touch">البقاء على اتصال</string>
     <string name="stay_on_this_exit">البقاء على هذا المخرج</string>
+    <string name="stay_on_this_exit_extender_note">يحتفظ بعنوان IP لهذا المزوّد وبالموسّع حتى يصبح أيٌّ منهما غير متصل.</string>
     <string name="stay_on_this_exit_note">يحتفظ بعنوان IP لهذا المزوّد حتى يصبح غير متصل.</string>
     <string name="stay_private">ابق\nخاصًا\nومجهول الهو\nتمامًا</string>
     <string name="stay_private_description">ابق خاصًا ومجهول الهوية تمامًا مع URnetwork</string>
     <string name="staying_on_this_exit">أنت باقٍ على هذا المخرج. إذا أصبح غير متصل، فاختر موقعًا آخر.</string>
+    <string name="staying_on_this_exit_through_extender">أنت باقٍ على هذا المخرج عبر الموسّع %1$s. إذا أصبح أيٌّ منهما غير متصل، فاختر موقعًا آخر.</string>
     <string name="step_in">انطلق إلى الإنترنت كما ينبغي أن يكون.</string>
     <string name="step_into_the_internet">"ادخل إلى الإنترنت\n كما يجب أن يكون."</string>
     <string name="step_one">الخطوة 1</string>
@@ -1738,6 +1740,7 @@
     <string name="verification_code_sent_2">تم إرسال رمز التحقق.</string>
     <string name="verified_project_on">مشروع موثّق على %1$s</string>
     <string name="verify_error">حدث خطأ ما. حاول مجددا.</string>
+    <string name="verify_input_invalid">حدثت مشكلة في التحقق من رمز التحقق الخاص بك.</string>
     <string name="verify_seeker">التحقق من Seeker</string>
     <string name="verify_seeker_token_btn">تحقق من رمز Seeker للطلب المسبق</string>
     <string name="verify_send_error">خطأ</string>
@@ -1779,6 +1782,7 @@
     <string name="vless_user_id">معرّف المستخدم (UUID)</string>
     <string name="vpn_notification_protected">محمي · %1$s</string>
     <string name="wait_for_refresh">انتظر التجديد</string>
+    <string name="waiting_for_this_exit_through_extender">في انتظار هذا المخرج عبر الموسّع %1$s.</string>
     <string name="wallet">المحفظة</string>
     <string name="wallet_blocked">لا يمكن استخدام هذه المحفظة مع URnetwork.</string>
     <string name="wallet_connected_to_protocol">متصل ببروتوكول UR. يصل ما تطالب به إلى هنا. يتراكم Alpha بدءًا من الفترة التالية بعد الاتصال.</string>

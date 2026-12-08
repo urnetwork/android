@@ -37,7 +37,6 @@ import com.bringyour.sdk.DeviceLocal
 import com.bringyour.sdk.GenerateSeedphraseArgs
 import com.bringyour.sdk.ProvideShareLimits
 import com.bringyour.sdk.ProvideShareStatus
-import com.bringyour.sdk.ReferralNetwork
 import com.bringyour.sdk.RegenerateSeedphraseArgs
 import com.bringyour.sdk.RemoveAuthArgs
 import com.bringyour.sdk.Sdk
@@ -82,9 +81,6 @@ class SettingsViewModel @Inject constructor(
 
     private val _providePaused = MutableStateFlow(false)
     val providePaused: StateFlow<Boolean> = _providePaused
-
-    private val _referralNetwork = MutableStateFlow<ReferralNetwork?>(null)
-    val referralNetwork: StateFlow<ReferralNetwork?> = _referralNetwork
 
     private val _showDeleteAccountDialog = MutableStateFlow(false)
     val showDeleteAccountDialog: StateFlow<Boolean> = _showDeleteAccountDialog
@@ -570,31 +566,6 @@ class SettingsViewModel @Inject constructor(
         _routeLocal.value = !currentRouteLocal
     }
 
-    val fetchReferralNetwork: () -> Unit = {
-
-        deviceManager.device?.api?.getReferralNetwork { result, error ->
-
-            if (error != null) {
-                Log.i(TAG, "Error fetching referral network: ${error.message}")
-                return@getReferralNetwork
-            }
-
-            if (result.error != null) {
-                Log.i(TAG, "Result error fetching referral network: ${result.error.message}")
-                viewModelScope.launch {
-                    _referralNetwork.value = result.network
-                }
-                return@getReferralNetwork
-            }
-
-            viewModelScope.launch {
-                _referralNetwork.value = result.network
-            }
-
-        }
-
-    }
-
     val authCodeCreate: () -> Unit = {
 
         if (!_isCreatingAuthCode.value) {
@@ -755,7 +726,6 @@ class SettingsViewModel @Inject constructor(
                 _provideMode.value = device?.provideMode ?: Sdk.ProvideModeNone
                 controllerOwner.setDevice(device)
                 if (device != null) {
-                    fetchReferralNetwork()
                     fetchStripeCustomerPortalUrl()
                 }
             }

@@ -1611,10 +1611,12 @@
     <string name="stay">यहीं रहें</string>
     <string name="stay_in_touch">संपर्क में रहें</string>
     <string name="stay_on_this_exit">इसी एग्ज़िट पर रहें</string>
+    <string name="stay_on_this_exit_extender_note">इस प्रदाता का IP पता और एक्सटेंडर तब तक बने रहते हैं जब तक इनमें से कोई ऑफ़लाइन न हो जाए।</string>
     <string name="stay_on_this_exit_note">इस प्रदाता का IP पता तब तक बना रहता है जब तक वह ऑफ़लाइन न हो जाए।</string>
     <string name="stay_private">पूरी तरह से\nनिजी और\nगुमनाम रहें</string>
     <string name="stay_private_description">URnetwork के साथ पूरी तरह से निजी और गुमनाम रहें</string>
     <string name="staying_on_this_exit">आप इसी एग्ज़िट पर बने हुए हैं। अगर यह ऑफ़लाइन हो जाए, तो कोई दूसरी लोकेशन चुनें।</string>
+    <string name="staying_on_this_exit_through_extender">आप एक्सटेंडर %1$s के ज़रिए इसी एग्ज़िट पर बने हुए हैं। अगर इनमें से कोई ऑफ़लाइन हो जाए, तो कोई दूसरी लोकेशन चुनें।</string>
     <string name="step_in">इंटरनेट में कदम रखें जैसा कि यह होना चाहिए</string>
     <string name="step_into_the_internet">इंटरनेट में कदम रखें\nजैसा कि होना चाहिए।</string>
     <string name="step_one">चरण 1</string>
@@ -1738,6 +1740,7 @@
     <string name="verification_code_sent_2">सत्यापन कोड भेजा गया।</string>
     <string name="verified_project_on">%1$s पर सत्यापित परियोजना</string>
     <string name="verify_error">कुछ गलत हो गया. पुनः प्रयास करें.</string>
+    <string name="verify_input_invalid">आपके सत्यापन कोड को प्रमाणित करने में समस्या हुई।</string>
     <string name="verify_seeker">Seeker सत्यापित करें</string>
     <string name="verify_seeker_token_btn">सीकर प्री-ऑर्डर टोकन सत्यापित करें</string>
     <string name="verify_send_error">त्रुटि</string>
@@ -1779,6 +1782,7 @@
     <string name="vless_user_id">यूज़र आईडी (UUID)</string>
     <string name="vpn_notification_protected">सुरक्षित · %1$s</string>
     <string name="wait_for_refresh">रीफ़्रेश की प्रतीक्षा करें</string>
+    <string name="waiting_for_this_exit_through_extender">एक्सटेंडर %1$s के ज़रिए इस एग्ज़िट का इंतज़ार किया जा रहा है।</string>
     <string name="wallet">वॉलेट</string>
     <string name="wallet_blocked">इस वॉलेट का इस्तेमाल URnetwork के साथ नहीं किया जा सकता।</string>
     <string name="wallet_connected_to_protocol">UR प्रोटोकॉल से कनेक्टेड। दावे यहीं आते हैं। Alpha कनेक्ट करने के बाद वाले एपोक से जमा होता है।</string>
