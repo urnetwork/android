@@ -67,7 +67,7 @@ import com.bringyour.network.ui.components.stackedSplit
 import com.bringyour.network.ui.stats.AppSplitRulesPanel
 import com.bringyour.network.ui.stats.ConnectStatsTiles
 import com.bringyour.network.ui.stats.dnsPresetName
-import com.bringyour.network.ui.theme.FloatingEdgeDrawn
+import com.bringyour.network.ui.theme.FloatingShadowDrawn
 import com.bringyour.network.ui.theme.Pink
 import com.bringyour.network.ui.theme.TopBarTitleTextStyle
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -1223,9 +1223,9 @@ fun ConnectActionsSheetScaffold(
                     },
                 shape = BottomSheetDefaults.ExpandedShape,
                 color = SheetBackground,
-                // the light theme's floating edge (on the modifier) in place of
-                // the dark theme's slight shadow
-                shadowElevation = if (FloatingEdgeDrawn) 0.dp else 1.dp,
+                // the floating edge (on the modifier): the light theme's shadow
+                // in place of the dark theme's slight one, which keeps it
+                shadowElevation = if (FloatingShadowDrawn) 0.dp else 1.dp,
             ) {
                 Column(modifier = Modifier.fillMaxWidth()) {
                     // the drag handle: the drawer's own drag target, grabbing the

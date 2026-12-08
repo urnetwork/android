@@ -44,9 +44,9 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.bringyour.network.R
-import com.bringyour.network.ui.theme.BlueMedium
+import com.bringyour.network.ui.theme.BlueDeep
+import com.bringyour.network.ui.theme.FaintMark
 import com.bringyour.network.ui.theme.Red
-import com.bringyour.network.ui.theme.TextFaint
 import com.bringyour.network.ui.theme.TextMuted
 import com.bringyour.network.ui.theme.URNetworkTheme
 import com.bringyour.network.utils.formatBalanceBytes
@@ -77,9 +77,10 @@ fun UsageBar(
     val totalBytes = usedBytes + pendingBytes + availableBytes
     val cornerRadius = 6.dp
 
-    val usedColor = BlueMedium
+    // the used series: the blue of dots and series, #2A60FF in the dark theme
+    val usedColor = BlueDeep
     val pendingColor = Red
-    val availableColor = TextFaint
+    val availableColor = FaintMark
 
     fun minNonZeroBytes(bytes: Long): Long {
 
@@ -112,7 +113,7 @@ fun UsageBar(
                         .weight(1f)
                         .fillMaxHeight()
                         .clip(RoundedCornerShape(cornerRadius))
-                        .background(TextFaint.copy(alpha = 0.3f))
+                        .background(FaintMark.copy(alpha = 0.3f))
                 )
             } else {
                 /**

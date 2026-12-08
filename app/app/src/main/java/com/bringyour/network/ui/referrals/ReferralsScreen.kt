@@ -61,10 +61,10 @@ import com.bringyour.network.ui.settings.SettingsViewModel
 import com.bringyour.network.ui.shared.models.SectionLoad
 import com.bringyour.network.ui.shared.models.referralStatLoads
 import com.bringyour.network.ui.settings.updateReferralNetworkBottomSheet.UpdateReferralNetworkBottomSheet
+import com.bringyour.network.ui.theme.FaintMark
 import com.bringyour.network.ui.theme.BlueMedium
 import com.bringyour.network.ui.theme.HeadingLargeCondensed
 import com.bringyour.network.ui.theme.MainTintedBackgroundBase
-import com.bringyour.network.ui.theme.TextFaint
 import com.bringyour.network.ui.theme.TextMuted
 import com.bringyour.network.ui.theme.TopBarTitleTextStyle
 import com.bringyour.network.ui.theme.URNetworkTheme
@@ -261,7 +261,7 @@ fun ReferralsScreenContent(
             }
 
             Spacer(modifier = Modifier.height(24.dp))
-            HorizontalDivider(color = TextFaint)
+            HorizontalDivider(color = FaintMark)
             Spacer(modifier = Modifier.height(16.dp))
 
             /**
@@ -346,7 +346,7 @@ private fun ReferralStatColumn(
             CircularProgressIndicator(
                 modifier = Modifier.size(16.dp),
                 color = TextMuted,
-                trackColor = TextFaint,
+                trackColor = FaintMark,
                 strokeWidth = 2.dp
             )
         }

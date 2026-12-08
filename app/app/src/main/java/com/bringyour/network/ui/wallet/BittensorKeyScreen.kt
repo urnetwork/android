@@ -79,11 +79,12 @@ import com.bringyour.network.ui.components.ButtonStyle
 import com.bringyour.network.ui.components.FoldSafeDialog
 import com.bringyour.network.ui.components.URButton
 import com.bringyour.network.ui.components.tabletReadableColumn
+import com.bringyour.network.ui.theme.ControlOutline
+import com.bringyour.network.ui.theme.FaintMark
 import com.bringyour.network.ui.theme.Amber
 import com.bringyour.network.ui.theme.BlueMedium
 import com.bringyour.network.ui.theme.MainTintedBackgroundBase
 import com.bringyour.network.ui.theme.Red
-import com.bringyour.network.ui.theme.TextFaint
 import com.bringyour.network.ui.theme.TextMuted
 import com.bringyour.network.ui.theme.TopBarTitleTextStyle
 import com.bringyour.network.ui.theme.PageBackground
@@ -761,7 +762,7 @@ private fun BittensorKeyWordField(
             field.setHintTextColor(TextMuted.toArgb())
             (field.background as? GradientDrawable)?.apply {
                 setColor(MainTintedBackgroundBase.toArgb())
-                setStroke(stroke, TextFaint.toArgb())
+                setStroke(stroke, ControlOutline.toArgb())
             }
         },
     )
@@ -803,7 +804,7 @@ private fun BittensorKeyNotice(
             CircularProgressIndicator(
                 modifier = Modifier.size(18.dp),
                 color = TextMuted,
-                trackColor = TextFaint,
+                trackColor = FaintMark,
                 strokeWidth = 2.dp,
             )
         } else if (icon != null) {

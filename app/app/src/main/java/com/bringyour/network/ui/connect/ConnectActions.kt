@@ -73,10 +73,10 @@ import com.bringyour.network.ui.stats.IpFamilyPoint
 import com.bringyour.network.ui.stats.DnsSettingsViewModel
 import com.bringyour.network.ui.stats.ThroughputViewModel
 import com.bringyour.network.ui.stats.dnsPresetName
+import com.bringyour.network.ui.theme.FaintMark
 import com.bringyour.network.ui.theme.Green
 import com.bringyour.network.ui.theme.Pink
 import com.bringyour.network.ui.theme.Amber
-import com.bringyour.network.ui.theme.TextFaint
 import com.bringyour.network.ui.theme.TextMuted
 import com.bringyour.network.ui.theme.RedIcon
 import com.bringyour.network.ui.theme.TextPrimary
@@ -968,7 +968,7 @@ internal fun ConnectPlanCard(
                                 .width(24.dp)
                                 .height(24.dp),
                             color = TextMuted,
-                            trackColor = TextFaint,
+                            trackColor = FaintMark,
                             strokeWidth = 2.dp
                         )
 

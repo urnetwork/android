@@ -75,13 +75,13 @@ import com.bringyour.network.ui.stats.ThroughputViewModel
 import com.bringyour.network.ui.shared.viewmodels.OverlayViewModel
 import com.bringyour.network.ui.stats.ProviderStatsSection
 import com.bringyour.network.ui.stats.ProviderStatusViewModel
+import com.bringyour.network.ui.theme.FaintMark
 import com.bringyour.network.ui.theme.Amber
 import com.bringyour.network.ui.theme.BlueMedium
 import com.bringyour.network.ui.theme.Green
 import com.bringyour.network.ui.theme.HeadingLargeCondensed
 import com.bringyour.network.ui.theme.MainTintedBackgroundBase
 import com.bringyour.network.ui.theme.Red
-import com.bringyour.network.ui.theme.TextFaint
 import com.bringyour.network.ui.theme.TextMuted
 import com.bringyour.network.ui.theme.TopBarTitleTextStyle
 import com.bringyour.network.ui.theme.URNetworkTheme
@@ -660,7 +660,7 @@ fun EarningsScreenContent(
                 }
 
                 Spacer(modifier = Modifier.height(24.dp))
-                HorizontalDivider(color = TextFaint)
+                HorizontalDivider(color = FaintMark)
                 Spacer(modifier = Modifier.height(16.dp))
 
                 // provider statistics follow the provide mode: with providing off
@@ -679,7 +679,7 @@ fun EarningsScreenContent(
                 )
 
                 Spacer(modifier = Modifier.height(24.dp))
-                HorizontalDivider(color = TextFaint)
+                HorizontalDivider(color = FaintMark)
                 Spacer(modifier = Modifier.height(16.dp))
 
                 EpochHistory(
@@ -722,7 +722,7 @@ private fun PointsHeadline(
             SectionLoadError(onRetry = onRetry)
             payoutLine?.let {
                 Spacer(modifier = Modifier.height(12.dp))
-                HorizontalDivider(color = TextFaint)
+                HorizontalDivider(color = FaintMark)
                 Spacer(modifier = Modifier.height(12.dp))
                 SnPayoutLineBlock(line = it, onClaim = onClaim, onSetColdkey = onSetColdkey)
             }
@@ -752,7 +752,7 @@ private fun PointsHeadline(
         )
 
         Spacer(modifier = Modifier.height(16.dp))
-        HorizontalDivider(color = TextFaint)
+        HorizontalDivider(color = FaintMark)
         Spacer(modifier = Modifier.height(12.dp))
 
         Row(
@@ -766,7 +766,7 @@ private fun PointsHeadline(
 
         if (isSeekerHolder) {
             Spacer(modifier = Modifier.height(12.dp))
-            HorizontalDivider(color = TextFaint)
+            HorizontalDivider(color = FaintMark)
             Spacer(modifier = Modifier.height(12.dp))
             /**
              * The badge and its two lines take whatever width the value leaves;
@@ -809,7 +809,7 @@ private fun PointsHeadline(
 
         payoutLine?.let {
             Spacer(modifier = Modifier.height(12.dp))
-            HorizontalDivider(color = TextFaint)
+            HorizontalDivider(color = FaintMark)
             Spacer(modifier = Modifier.height(12.dp))
             SnPayoutLineBlock(line = it, onClaim = onClaim, onSetColdkey = onSetColdkey)
         }
@@ -934,7 +934,7 @@ internal fun WalletSection(
             CircularProgressIndicator(
                 modifier = Modifier.size(16.dp),
                 color = TextMuted,
-                trackColor = TextFaint,
+                trackColor = FaintMark,
                 strokeWidth = 2.dp
             )
         }

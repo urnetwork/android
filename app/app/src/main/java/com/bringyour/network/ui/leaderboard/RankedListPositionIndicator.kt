@@ -51,8 +51,8 @@ import androidx.compose.ui.unit.dp
 import com.bringyour.network.R
 import com.bringyour.network.ui.components.focusRing
 import com.bringyour.network.ui.components.keyboardScrollFor
+import com.bringyour.network.ui.theme.FaintMark
 import com.bringyour.network.ui.theme.MainTintedBackgroundBase
-import com.bringyour.network.ui.theme.TextFaint
 import com.bringyour.network.ui.theme.TextMuted
 import com.bringyour.network.ui.theme.TextPrimary
 import com.bringyour.sdk.Sdk
@@ -162,7 +162,7 @@ internal fun RankedListPositionIndicator(
                 .align(Alignment.Center)
                 .fillMaxHeight()
                 .width(2.dp)
-                .background(TextFaint, RoundedCornerShape(1.dp))
+                .background(FaintMark, RoundedCornerShape(1.dp))
         )
 
         // the thumb: the full 24dp width is the hit target, the pill inside

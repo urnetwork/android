@@ -66,8 +66,8 @@ import com.bringyour.network.ui.components.tabletReadableColumn
 import com.bringyour.network.ui.connect.clientLimitMessageId
 import com.bringyour.network.ui.connect.proFeaturesMessageId
 import com.bringyour.network.ui.connect.proFeaturesTitleId
+import com.bringyour.network.ui.theme.FaintMark
 import com.bringyour.network.ui.theme.Red
-import com.bringyour.network.ui.theme.TextFaint
 import com.bringyour.network.ui.theme.TextMuted
 import com.bringyour.network.ui.theme.TopBarTitleTextStyle
 import com.bringyour.network.ui.theme.PageBackground
@@ -375,7 +375,7 @@ private fun ManageDevicesList(
                 ) {
                     CircularProgressIndicator(
                         color = TextMuted,
-                        trackColor = TextFaint,
+                        trackColor = FaintMark,
                         strokeWidth = 2.dp,
                         modifier = Modifier.size(16.dp)
                     )
@@ -413,7 +413,7 @@ private fun ManageDevicesList(
                 ) {
                     CircularProgressIndicator(
                         color = TextMuted,
-                        trackColor = TextFaint,
+                        trackColor = FaintMark,
                     )
                 }
             }
@@ -590,7 +590,7 @@ private fun ManagedDeviceRow(
             if (removing == device.clientId) {
                 CircularProgressIndicator(
                     color = TextMuted,
-                    trackColor = TextFaint,
+                    trackColor = FaintMark,
                     strokeWidth = 2.dp,
                     modifier = Modifier.size(20.dp)
                 )

@@ -72,6 +72,7 @@ import com.bringyour.network.ui.components.URLearnMoreText
 import com.bringyour.network.ui.connection_region.ConnectionRegionSettingsRow
 import com.bringyour.network.ui.components.URSwitch
 import com.bringyour.network.ui.components.URTextInput
+import com.bringyour.network.ui.theme.FaintMark
 import com.bringyour.network.ui.theme.Amber
 import com.bringyour.network.ui.theme.Green
 import com.bringyour.network.ui.theme.MainTintedBackgroundBase
@@ -1332,7 +1333,7 @@ private fun EditableValueList(
             Icon(
                 Icons.Filled.Add,
                 contentDescription = stringResource(id = R.string.add),
-                tint = if (canAdd) Green else TextFaint,
+                tint = if (canAdd) Green else FaintMark,
                 modifier = Modifier
                     .size(20.dp)
                     .clickable(enabled = canAdd) {

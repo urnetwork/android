@@ -49,6 +49,7 @@ import androidx.lifecycle.compose.LifecycleResumeEffect
 import com.bringyour.network.R
 import com.bringyour.network.ui.components.ButtonStyle
 import com.bringyour.network.ui.components.URButton
+import com.bringyour.network.ui.theme.FaintMark
 import com.bringyour.network.ui.theme.BlueMedium
 import com.bringyour.network.ui.theme.TextFaint
 import com.bringyour.network.ui.theme.TextMuted
@@ -134,7 +135,7 @@ fun CryptoInvoiceSheet(
                         .padding(vertical = 48.dp),
                     contentAlignment = Alignment.Center
                 ) {
-                    CircularProgressIndicator(color = TextMuted, trackColor = TextFaint)
+                    CircularProgressIndicator(color = TextMuted, trackColor = FaintMark)
                 }
             }
 
@@ -476,7 +477,7 @@ private fun InvoiceSteps(steps: List<CryptoInvoiceStep>) {
                             when {
                                 current -> BlueMedium
                                 reached -> TextMuted
-                                else -> TextFaint
+                                else -> FaintMark
                             }
                         )
                 )

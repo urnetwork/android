@@ -14,7 +14,7 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.unit.dp
 import com.bringyour.network.R
 import com.bringyour.network.ShownPlan
-import com.bringyour.network.ui.theme.TextFaint
+import com.bringyour.network.ui.theme.FaintMark
 import com.bringyour.network.ui.theme.TextMuted
 
 /**
@@ -38,7 +38,7 @@ fun ShownPlanName(
                 .width(24.dp)
                 .height(24.dp),
             color = TextMuted,
-            trackColor = TextFaint,
+            trackColor = FaintMark,
             strokeWidth = 2.dp
         )
         ShownPlan.Unreachable -> SectionLoadError(onRetry = retryPlan)

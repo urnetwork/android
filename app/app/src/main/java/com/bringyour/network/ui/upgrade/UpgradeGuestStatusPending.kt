@@ -23,7 +23,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.bringyour.network.R
 import com.bringyour.network.ui.components.SectionLoadError
-import com.bringyour.network.ui.theme.TextFaint
+import com.bringyour.network.ui.theme.FaintMark
 import com.bringyour.network.ui.theme.TextMuted
 import com.bringyour.network.ui.theme.PageBackground
 
@@ -79,7 +79,7 @@ fun UpgradeGuestStatusPending(
                         .width(24.dp)
                         .height(24.dp),
                     color = TextMuted,
-                    trackColor = TextFaint,
+                    trackColor = FaintMark,
                     strokeWidth = 2.dp
                 )
             }

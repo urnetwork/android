@@ -29,7 +29,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.bringyour.network.R
-import com.bringyour.network.ui.theme.TextFaint
+import com.bringyour.network.ui.theme.FaintMark
 import com.bringyour.network.ui.theme.TextMuted
 import com.bringyour.network.ui.theme.ppNeueBitBold
 import com.bringyour.network.ui.theme.TextPrimary
@@ -227,7 +227,7 @@ fun IpFamilyColumn.tagResId(): Int = when (this) {
 private fun IpFamilyTier.color(): Color = when (this) {
     IpFamilyTier.BEST -> TextPrimary
     IpFamilyTier.ACTIVE -> TextMuted
-    IpFamilyTier.UNAVAILABLE -> TextFaint
+    IpFamilyTier.UNAVAILABLE -> FaintMark
 }
 
 @Composable

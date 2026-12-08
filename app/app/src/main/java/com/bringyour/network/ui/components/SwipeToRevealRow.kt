@@ -44,9 +44,9 @@ import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.bringyour.network.R
+import com.bringyour.network.ui.theme.OnHueFill
 import com.bringyour.network.ui.theme.Red
 import com.bringyour.network.ui.theme.PageBackground
-import com.bringyour.network.ui.theme.OnAccent
 import kotlinx.coroutines.launch
 import kotlin.math.roundToInt
 
@@ -163,6 +163,9 @@ fun SwipeToRevealRow(
                             translationX = offsetX.value / 2f + size.width / 2f
                         }
                         .clip(CircleShape)
+                        // the action's coral, under the ink in the dark theme
+                        // (6.8:1, where white was 2.8:1) and white in the light
+                        // one (OnHueFill)
                         .background(Red)
                         // hidden until a swipe reveals it, and Tab never lands on
                         // what cannot be seen; read when focus moves, not composed
@@ -178,13 +181,13 @@ fun SwipeToRevealRow(
                         // the label names the button; the icon is decorative
                         actionIcon,
                         contentDescription = null,
-                        tint = OnAccent
+                        tint = OnHueFill
                     )
                     Spacer(modifier = Modifier.width(4.dp))
                     Text(
                         actionLabel,
                         style = TextStyle(fontSize = 12.sp, fontWeight = FontWeight.Medium),
-                        color = OnAccent,
+                        color = OnHueFill,
                         maxLines = 1
                     )
                 }

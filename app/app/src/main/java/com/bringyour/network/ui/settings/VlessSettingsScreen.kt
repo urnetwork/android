@@ -63,9 +63,9 @@ import com.bringyour.network.ui.components.URSwitch
 import com.bringyour.network.ui.components.URTextInput
 import com.bringyour.network.ui.components.URTextInputLabel
 import com.bringyour.network.ui.components.tabletReadableColumn
+import com.bringyour.network.ui.theme.FaintMark
 import com.bringyour.network.ui.theme.FloatingEdgeBorder
 import com.bringyour.network.ui.theme.MainTintedBackgroundBase
-import com.bringyour.network.ui.theme.TextFaint
 import com.bringyour.network.ui.theme.TextMuted
 import com.bringyour.network.ui.theme.TopBarTitleTextStyle
 import com.bringyour.network.ui.theme.PageBackground
@@ -504,7 +504,7 @@ private fun VlessPicker(
             ) {
                 Text(
                     vlessOptionText(selected, optionLabelResId),
-                    style = TextStyle(color = if (enabled) FieldText else TextFaint),
+                    style = TextStyle(color = if (enabled) FieldText else FaintMark),
                 )
                 Icon(
                     Icons.Filled.KeyboardArrowDown,
@@ -537,7 +537,7 @@ private fun VlessPicker(
             }
         }
 
-        HorizontalDivider(color = TextFaint, thickness = 1.dp)
+        HorizontalDivider(color = FaintMark, thickness = 1.dp)
 
         Spacer(modifier = Modifier.height(24.dp))
     }
