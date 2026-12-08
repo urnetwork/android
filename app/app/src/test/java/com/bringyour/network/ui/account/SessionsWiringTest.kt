@@ -117,7 +117,7 @@ class SessionsWiringTest {
     @Test
     fun theControllerIsBuiltOnTheApiAndTornDownListenerFirst() {
         val viewModel = source("ui/account/SessionsViewModel.kt")
-        assertTrue(viewModel.contains("SdkSessionsController(device.api, onChange)"))
+        assertTrue(viewModel.contains("SdkSessionsController(device.api, reads, onChange)"))
         assertTrue(viewModel.contains("private val controller = api.openClientSessionViewController()"))
         val close = between(viewModel, "override fun close() {", "}")
         val listener = close.indexOf("listenerSub.close()")
@@ -252,8 +252,14 @@ class SessionsWiringTest {
         for (field in listOf("kind = value.kind", "count = value.count", "expanded = value.expanded", "sessions = sessions(value.sessions)", "hasMore = value.hasMore")) {
             assertTrue(field, group.contains(field))
         }
-        assertTrue(viewModel.contains("override fun setGroupExpanded(kind: String, expanded: Boolean) = controller.setGroupExpanded(kind, expanded)"))
-        assertTrue(viewModel.contains("override fun showMoreSessions(kind: String) = controller.showMoreSessions(kind)"))
+        // the controller lays the rows out before it returns: the copy the
+        // model reads is read again on the tap (ConflatedReadCache.readNow)
+        val expand = between(viewModel, "override fun setGroupExpanded(kind: String, expanded: Boolean) {", "\n    }")
+        assertTrue(expand, expand.contains("controller.setGroupExpanded(kind, expanded)"))
+        assertTrue(expand, expand.indexOf("controller.setGroupExpanded(") < expand.indexOf("cache.readNow()"))
+        val more = between(viewModel, "override fun showMoreSessions(kind: String) {", "\n    }")
+        assertTrue(more, more.contains("controller.showMoreSessions(kind)"))
+        assertTrue(more, more.indexOf("controller.showMoreSessions(") < more.indexOf("cache.readNow()"))
     }
 
     @Test

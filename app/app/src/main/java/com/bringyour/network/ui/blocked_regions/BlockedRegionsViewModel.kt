@@ -2,9 +2,9 @@ package com.bringyour.network.ui.blocked_regions
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.bringyour.network.ConflatedSnapshot
 import com.bringyour.network.DeviceManager
 import com.bringyour.sdk.BlockedLocation
-import com.bringyour.sdk.BlockedLocationsSnapshot
 import com.bringyour.sdk.BlockedLocationsViewController
 import com.bringyour.sdk.ConnectLocation
 import com.bringyour.sdk.Id
@@ -14,7 +14,7 @@ import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
-import kotlinx.coroutines.launch
+import kotlinx.coroutines.Dispatchers
 import javax.inject.Inject
 
 /**
@@ -28,12 +28,32 @@ sealed class BlockedRegionsNotice {
 }
 
 /**
+ * One reading of the blocked locations controller's snapshot, its lists
+ * taken off the gomobile list objects.
+ */
+private class BlockedLocationsReading(
+    val blocked: List<BlockedLocation>,
+    val fetching: Boolean,
+    val processing: Boolean,
+    val candidates: List<ConnectLocation>,
+    val candidatesNotice: String,
+    val error: String,
+    val errorLocationName: String,
+)
+
+/**
  * The blocked locations screen, drawn from the sdk's
  * BlockedLocationsViewController: the network's blocked locations, the
  * countries a block can add (every provider country not blocked yet, matched
  * by the sheet's search, whatever the location list's search or post-quantum
  * filter), and the blocks and unblocks with their errors. The view model only
  * publishes the controller's snapshot.
+ *
+ * Every reading is the snapshot with the blocked locations and the
+ * candidate countries, every provider country not blocked yet, over JNI,
+ * which each change made on the main thread: each is read off the main
+ * thread and published on it (ConflatedSnapshot), as the throughput screen's
+ * are (factury crash/android A12).
  */
 @HiltViewModel
 class BlockedRegionsViewModel @Inject constructor(
@@ -42,6 +62,8 @@ class BlockedRegionsViewModel @Inject constructor(
 
     private var controller: BlockedLocationsViewController? = null
     private var controllerSub: Sub? = null
+    // the controller's readings, off the main thread
+    private var liveSnapshot: ConflatedSnapshot<BlockedLocationsReading?>? = null
 
     private val _blockedRegions = MutableStateFlow<List<BlockedLocation>>(emptyList())
     val blockedRegions: StateFlow<List<BlockedLocation>> = _blockedRegions.asStateFlow()
@@ -94,18 +116,36 @@ class BlockedRegionsViewModel @Inject constructor(
             ?.let { controller?.unblock(it) }
     }
 
-    private fun publish(snapshot: BlockedLocationsSnapshot) {
+    /**
+     * One reading of the controller's snapshot, or null while it has none.
+     * Off the main thread, one at a time.
+     */
+    private fun readSnapshot(vc: BlockedLocationsViewController): BlockedLocationsReading? {
+        val snapshot = vc.snapshot ?: return null
         val blocked = snapshot.blockedLocations
-        _blockedRegions.value = if (blocked == null) listOf() else (0 until blocked.len()).map { blocked.get(it) }
-        _isFetchingLocations.value = snapshot.blockedState == Sdk.BlockedLocationsStateLoading
-        _isProcessing.value = snapshot.processing
         val candidates = snapshot.candidates
-        _candidates.value = if (candidates == null) listOf() else (0 until candidates.len()).map { candidates.get(it) }
-        _candidatesNotice.value = snapshot.candidatesNotice
-        _notice.value = when (snapshot.error) {
+        return BlockedLocationsReading(
+            blocked = if (blocked == null) listOf() else (0 until blocked.len()).map { blocked.get(it) },
+            fetching = snapshot.blockedState == Sdk.BlockedLocationsStateLoading,
+            processing = snapshot.processing,
+            candidates = if (candidates == null) listOf() else (0 until candidates.len()).map { candidates.get(it) },
+            candidatesNotice = snapshot.candidatesNotice,
+            error = snapshot.error,
+            errorLocationName = snapshot.errorLocationName,
+        )
+    }
+
+    /** A reading, on the main thread. */
+    private fun publish(reading: BlockedLocationsReading) {
+        _blockedRegions.value = reading.blocked
+        _isFetchingLocations.value = reading.fetching
+        _isProcessing.value = reading.processing
+        _candidates.value = reading.candidates
+        _candidatesNotice.value = reading.candidatesNotice
+        _notice.value = when (reading.error) {
             Sdk.BlockedLocationsErrorLoadFailed -> BlockedRegionsNotice.LoadFailed
-            Sdk.BlockedLocationsErrorBlockFailed -> BlockedRegionsNotice.BlockFailed(snapshot.errorLocationName)
-            Sdk.BlockedLocationsErrorUnblockFailed -> BlockedRegionsNotice.UnblockFailed(snapshot.errorLocationName)
+            Sdk.BlockedLocationsErrorBlockFailed -> BlockedRegionsNotice.BlockFailed(reading.errorLocationName)
+            Sdk.BlockedLocationsErrorUnblockFailed -> BlockedRegionsNotice.UnblockFailed(reading.errorLocationName)
             else -> null
         }
     }
@@ -118,18 +158,21 @@ class BlockedRegionsViewModel @Inject constructor(
             _notice.value = BlockedRegionsNotice.LoadFailed
             _candidatesNotice.value = Sdk.LocationsFeedNoticeFailed
         } else {
-            controllerSub = vc.addBlockedLocationsListener {
-                viewModelScope.launch {
-                    if (controller === vc) {
-                        vc.snapshot?.let { publish(it) }
-                    }
-                }
-            }
+            val snapshot = ConflatedSnapshot(
+                scope = viewModelScope,
+                readContext = Dispatchers.Default,
+                read = { readSnapshot(vc) },
+                publish = { reading -> reading?.let { publish(it) } },
+            )
+            liveSnapshot = snapshot
+            controllerSub = vc.addBlockedLocationsListener { snapshot.request() }
             vc.start()
         }
     }
 
     override fun onCleared() {
+        liveSnapshot?.close()
+        liveSnapshot = null
         controllerSub?.close()
         controllerSub = null
         controller?.close()

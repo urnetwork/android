@@ -7,6 +7,7 @@ import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.ProcessLifecycleOwner
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.bringyour.network.ConflatedReadCache
 import com.bringyour.network.DeviceManager
 import com.bringyour.sdk.Api
 import com.bringyour.sdk.ClientSessionAction
@@ -20,6 +21,9 @@ import com.bringyour.sdk.NetworkSessionInfoList
 import com.bringyour.sdk.Sdk
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.launch
+import java.util.concurrent.Executor
+import java.util.concurrent.ExecutorService
+import java.util.concurrent.Executors
 import javax.inject.Inject
 
 private const val TAG = "SessionsViewModel"
@@ -36,6 +40,13 @@ private const val TAG = "SessionsViewModel"
  * SessionsScreen). The controller's changes arrive on sdk threads and are
  * posted to the main thread; teardown removes the listener, then closes the
  * controller, and nothing updates after.
+ *
+ * The controller's snapshot, the sessions on screen and the groups over JNI,
+ * is read off the main thread, on a thread of the view model's, as the
+ * controller opens and at each change (ConflatedReadCache), and the model
+ * reads the copy: each change and the polling while the screen shows read it
+ * on the main thread before (factury crash/android A12). An action that lays
+ * the rows out before it returns still reads them on its own thread.
  */
 @HiltViewModel
 class SessionsViewModel @Inject constructor(
@@ -43,8 +54,12 @@ class SessionsViewModel @Inject constructor(
 ) : ViewModel(), DefaultLifecycleObserver {
 
     private val processLifecycle = ProcessLifecycleOwner.get().lifecycle
+    // the controllers' snapshot reads, one at a time, off the main thread
+    private val reads: ExecutorService = Executors.newSingleThreadExecutor { work ->
+        Thread(work, "sessions-read").apply { isDaemon = true }
+    }
     private val model = SessionsScreenModel<DeviceLocal>(
-        openController = { device, onChange -> SdkSessionsController(device.api, onChange) },
+        openController = { device, onChange -> SdkSessionsController(device.api, reads, onChange) },
         post = { block -> viewModelScope.launch { block() } },
         clock = { System.currentTimeMillis() },
     )
@@ -92,6 +107,7 @@ class SessionsViewModel @Inject constructor(
         removeDeviceChangeListener = null
         processLifecycle.removeObserver(this)
         model.close()
+        reads.shutdown()
         super.onCleared()
     }
 }
@@ -99,18 +115,32 @@ class SessionsViewModel @Inject constructor(
 /**
  * SessionsController over the sdk's controller, built on the account api
  * (Api.openClientSessionViewController; gomobile binds no constructor that
- * takes a context). The listener fires on an sdk thread.
+ * takes a context). The listener fires on an sdk thread; the snapshot it
+ * changed is read on [reads] and then handed to [onChange], and [snapshot]
+ * answers the copy (ConflatedReadCache).
  */
 private class SdkSessionsController(
     api: Api,
+    reads: Executor,
     onChange: () -> Unit,
 ) : SessionsController {
     private val controller = api.openClientSessionViewController()
+    private val cache = ConflatedReadCache(
+        initial = SessionsSnapshot.Initial,
+        executor = reads,
+        read = { sessionsSnapshotFromSdk(controller.snapshot) },
+        changed = onChange,
+    )
     private val listenerSub = controller.addClientSessionListener(
-        ClientSessionListener { onChange() }
+        ClientSessionListener { cache.request() }
     )
 
-    override fun snapshot(): SessionsSnapshot = sessionsSnapshotFromSdk(controller.snapshot)
+    init {
+        // the opening read
+        cache.request()
+    }
+
+    override fun snapshot(): SessionsSnapshot = cache.get()
 
     override fun start() = controller.start()
 
@@ -120,9 +150,16 @@ private class SdkSessionsController(
 
     override fun refresh() = controller.refresh()
 
-    override fun setGroupExpanded(kind: String, expanded: Boolean) = controller.setGroupExpanded(kind, expanded)
+    // the controller lays the rows out before it returns: read now, on the tap
+    override fun setGroupExpanded(kind: String, expanded: Boolean) {
+        controller.setGroupExpanded(kind, expanded)
+        cache.readNow()
+    }
 
-    override fun showMoreSessions(kind: String) = controller.showMoreSessions(kind)
+    override fun showMoreSessions(kind: String) {
+        controller.showMoreSessions(kind)
+        cache.readNow()
+    }
 
     override fun revokeSession(sessionId: String) {
         val id = try {
@@ -132,12 +169,18 @@ private class SdkSessionsController(
             return
         }
         controller.revokeSession(id)
+        // the controller marks the action loading before it returns
+        cache.readNow()
     }
 
-    override fun revokeOtherSessions() = controller.revokeOtherSessions()
+    override fun revokeOtherSessions() {
+        controller.revokeOtherSessions()
+        cache.readNow()
+    }
 
     override fun close() {
         listenerSub.close()
+        cache.close()
         controller.close()
     }
 }

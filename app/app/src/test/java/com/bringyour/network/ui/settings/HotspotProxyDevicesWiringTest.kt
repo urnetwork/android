@@ -109,16 +109,18 @@ class HotspotProxyDevicesWiringTest {
             "controllerOwner.setEnabled(true)",
             "deviceManager.addDeviceChangeListener { device -> viewModelScope.launch { controllerOwner.setDevice(device) } }",
             "hotspotProxyManager.refresh()")
+        // each change and the open ask for a reading, made off the main
+        // thread (StatsReadsOffMainWiringTest)
         assertInOrder("openProxy", body(viewModel, "private fun openProxy("),
             "device.openProxyViewController()",
-            "vc.addProxyDevicesListener { viewModelScope.launch { update() } }",
+            "vc.addProxyDevicesListener { snapshot.request() }",
             "HotspotProxyLinks.take()?.let { vc.openLink(it) }",
             "systemNotificationsAllowed?.let { vc.setSystemNotificationsAllowed(it) }",
-            "update()")
+            "snapshot.request()")
         assertInOrder("closeProxy", body(viewModel, "private fun closeProxy("),
             "subs.forEach { it.close() }", "vc.stop()", "device.closeProxyViewController(vc)")
         // the status, the devices, the usage and the setting are the controller's copy
-        val update = body(viewModel, "private fun update(")
+        val update = body(viewModel, "private fun readProxy(")
         assertTrue(update.contains("status = vc.status?.let { hotspotProxyUi(it) } ?: HotspotProxyUi()"))
         assertTrue(update.contains("devices = hotspotProxyDevicesUi(vc)"))
         val devices = body(viewModel, "private fun hotspotProxyDevicesUi(")
@@ -375,6 +377,9 @@ class HotspotProxyDevicesWiringTest {
         assertTrue(body(viewModel, "fun setVisible(").contains("controllerOwner.setVisible(visible)"))
         assertEquals(0, count(viewModel, "setFocusDeviceId("))
         assertEquals(0, count(viewModel, "focusSeen"))
+        // the devices are read off the main thread and published
+        assertTrue(body(viewModel, "private fun readProxy(").contains("devices = hotspotProxyDevicesUi(vc)"))
+        assertTrue(body(viewModel, "private fun publish(").contains("devices = reading.devices"))
     }
 
     /**

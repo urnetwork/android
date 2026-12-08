@@ -9,6 +9,7 @@ import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.ProcessLifecycleOwner
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.bringyour.network.ConflatedSnapshot
 import com.bringyour.network.DeviceManager
 import com.bringyour.network.HotspotProxyManager
 import com.bringyour.network.VisibleDeviceControllerOwner
@@ -18,6 +19,7 @@ import com.bringyour.sdk.ProxyViewController
 import com.bringyour.sdk.Sdk
 import com.bringyour.sdk.Sub
 import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
@@ -38,6 +40,13 @@ import javax.inject.Inject
  * stop that ends the showing in which the screen showed it, and the screen's
  * last report of whether the system lets the app post notifications. Main
  * thread only.
+ *
+ * Every reading is the status and the connected and blocked devices over JNI,
+ * which the open and each change, about once a second while the screen
+ * shows, made on the main thread: each is read off the main thread and
+ * published on it (ConflatedSnapshot), as the throughput screen's are
+ * (factury crash/android A12). An edit shown at once is not overwritten by a
+ * reading that started before it (HotspotProxyEdits).
  */
 @HiltViewModel
 class HotspotProxyViewModel @Inject constructor(
@@ -56,6 +65,10 @@ class HotspotProxyViewModel @Inject constructor(
 
     private var proxyVc: ProxyViewController? = null
     private val subs = mutableListOf<Sub>()
+    // the open controller's readings, off the main thread
+    private var liveSnapshot: ConflatedSnapshot<HotspotProxyReading>? = null
+    // the edits shown before the controller confirms them
+    private val edits = HotspotProxyEdits()
     // the screen's last report, for the next controller; null before the first
     private var systemNotificationsAllowed: Boolean? = null
     private var removeDeviceChangeListener: (() -> Unit)? = null
@@ -159,8 +172,11 @@ class HotspotProxyViewModel @Inject constructor(
     /** Shown at once; the controller's next change confirms it. */
     fun setNotifyOnJoin(notifyOnJoin: Boolean) {
         val vc = proxyVc ?: return
+        edits.edited()
         devices = devices.copy(notifyOnJoin = notifyOnJoin)
         vc.setNotifyOnJoin(notifyOnJoin)
+        // a reading made before the edit is dropped; this one reads it
+        liveSnapshot?.request()
     }
 
     private fun apply(step: HotspotProxyDeviceSheetStep) {
@@ -177,21 +193,30 @@ class HotspotProxyViewModel @Inject constructor(
     private fun openProxy(device: DeviceLocal): ProxyViewController {
         val vc = device.openProxyViewController()
         proxyVc = vc
+        val snapshot = ConflatedSnapshot(
+            scope = viewModelScope,
+            readContext = Dispatchers.Default,
+            read = { readProxy(vc) },
+            publish = { publish(it) },
+        )
+        liveSnapshot = snapshot
         // on an sdk thread, for every change of what the getters answer
-        vc.addProxyDevicesListener {
-            viewModelScope.launch {
-                update()
-            }
-        }?.let { subs.add(it) }
+        vc.addProxyDevicesListener { snapshot.request() }?.let { subs.add(it) }
         // a link opens the screen on its device; it never acts on one
         HotspotProxyLinks.take()?.let { vc.openLink(it) }
         systemNotificationsAllowed?.let { vc.setSystemNotificationsAllowed(it) }
-        update()
+        snapshot.request()
         return vc
     }
 
     /** Stops following [vc], stops and closes it, and clears what it showed. */
     private fun closeProxy(device: DeviceLocal, vc: ProxyViewController) {
+        // a reading under way is not published; the closed controller still
+        // answers it
+        if (proxyVc === vc) {
+            liveSnapshot?.close()
+            liveSnapshot = null
+        }
         subs.forEach { it.close() }
         subs.clear()
         vc.stop()
@@ -204,11 +229,25 @@ class HotspotProxyViewModel @Inject constructor(
         }
     }
 
-    /** Reads the open controller's copy into the screen's values. */
-    private fun update() {
-        val vc = proxyVc ?: return
-        status = vc.status?.let { hotspotProxyUi(it) } ?: HotspotProxyUi()
-        devices = hotspotProxyDevicesUi(vc)
+    /** One reading of the open controller's copy. Off the main thread, one at a time. */
+    private fun readProxy(vc: ProxyViewController): HotspotProxyReading {
+        val taken = edits.take()
+        return HotspotProxyReading(
+            status = vc.status?.let { hotspotProxyUi(it) } ?: HotspotProxyUi(),
+            devices = hotspotProxyDevicesUi(vc),
+            edits = taken,
+        )
+    }
+
+    /** A reading into the screen's values, on the main thread. */
+    private fun publish(reading: HotspotProxyReading) {
+        // an edit shown since the reading started: the reading asked after
+        // it publishes instead
+        if (!edits.current(reading.edits)) {
+            return
+        }
+        status = reading.status
+        devices = reading.devices
         sheet = HotspotProxyDeviceSheetFlow.devicesChanged(
             sheet,
             devices.connected,
@@ -224,6 +263,13 @@ class HotspotProxyViewModel @Inject constructor(
         super.onCleared()
     }
 }
+
+/** One reading of the proxy controller: the status, the devices, and the edits it has seen. */
+private class HotspotProxyReading(
+    val status: HotspotProxyUi,
+    val devices: HotspotProxyDevicesUi,
+    val edits: Long,
+)
 
 private fun hotspotProxyUi(status: HotspotProxyStatus): HotspotProxyUi {
     val endpoints = status.endpoints
