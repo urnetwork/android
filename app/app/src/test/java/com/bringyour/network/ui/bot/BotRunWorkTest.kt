@@ -52,8 +52,9 @@ class BotRunWorkTest {
         assertEquals(run, event.run)
         assertEquals(2uL, event.revision)
         // a model wrote the goal and the titles
-        assertEquals("Fix it", event.work!!.goal)
-        assertEquals("Reproduce", event.work!!.steps.single().title)
+        val work = event.work!!
+        assertEquals("Fix it", work.goal)
+        assertEquals("Reproduce", work.steps.single().title)
         assertEquals(BotEvent.WorkUpdate(agent, run, 3uL, null), BotEvents.decode(cleared(3)))
         // withheld from this view, without its plan, or not holding together: no event
         assertNull(BotEvents.decode("""{"type":"work_update","agent":"$agent","run":"$run","revision":2,"withheld":true,"work":null}"""))
