@@ -9,6 +9,7 @@ import com.bringyour.sdk.SnTopMe
 import com.bringyour.sdk.SnTopMeResult
 import com.bringyour.sdk.SnTopRow
 import com.bringyour.sdk.SnTopSnapshot
+import com.bringyour.sdk.SnTopTile
 import com.bringyour.sdk.Time
 
 private const val TAG = "ProtocolLeaderboard"
@@ -119,8 +120,15 @@ internal fun protocolTopMeOf(result: SnTopMeResult): ProtocolTopMe {
     return ProtocolTopMe(
         snapshot = result.snapshot?.let(::protocolSnapshotOf),
         me = result.me?.let(::protocolMeOf),
+        tile = result.tile?.let(::protocolTileOf),
     )
 }
+
+internal fun protocolTileOf(tile: SnTopTile): ProtocolTile = ProtocolTile(
+    kind = tile.kind.orEmpty(),
+    action = tile.action.orEmpty(),
+    closeToLine = tile.closeToLine,
+)
 
 // a zero time is no time
 private fun millisOf(time: Time?): Long? = time?.unixMilli()?.takeIf { 0L < it }
@@ -163,6 +171,7 @@ internal fun protocolRowOf(row: SnTopRow): ProtocolRow {
         label = ProtocolLabel.fromWire(row.label.orEmpty()),
         measurable = row.measurable,
         claimPrompt = row.claimPrompt,
+        closeToLine = row.closeToLine,
         isMe = row.isMe,
         fleets = (0L until (fleets?.len() ?: 0L)).mapNotNull { i ->
             fleets?.get(i)?.let(::protocolFleetOf)
