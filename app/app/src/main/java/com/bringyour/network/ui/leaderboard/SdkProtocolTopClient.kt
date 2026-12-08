@@ -95,6 +95,7 @@ internal fun protocolTileOf(tile: SnTopTile): ProtocolTile = ProtocolTile(
     kind = tile.kind.orEmpty(),
     action = tile.action.orEmpty(),
     closeToLine = tile.closeToLine,
+    demotionWarning = tile.demotionWarning,
 )
 
 // a zero time is no time

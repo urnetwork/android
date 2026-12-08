@@ -15,7 +15,10 @@ import (
 // decodes GET /sn/top and /sn/top/me, with their tests in the sdk. Android
 // kept the margin rule itself (closeMargin), warned on a claimed tile only for
 // the borderline label, and put a row with both the claim prompt and fleets on
-// its fleets.
+// its fleets. A claimed tile's warning that its spot is at risk is the sdk's
+// too (SnTopTile.DemotionWarning: close to the line, or 20% or more below it;
+// owner, 2026-12-08: "Show the warning"), where Android warned only close to
+// the line.
 //
 // The app is Kotlin that can't run here, so these read it, with its comments
 // blanked so prose can't satisfy a check.
@@ -129,7 +132,7 @@ func TestTop200TileIsTheSdks(t *testing.T) {
 		"return when (tile.kind) {",
 		"Sdk.SnTopTileKindClaimed -> Top200TileState.Claimed(",
 		"bindingOpen = tile.action == Sdk.SnTopTileActionSign,",
-		"nearLine = tile.closeToLine,",
+		"nearLine = tile.demotionWarning,",
 		"Sdk.SnTopTileKindClaim -> Top200TileState.Projected(",
 		"bindingOpen = tile.action == Sdk.SnTopTileActionClaim,",
 		"borderline = tile.closeToLine,",
@@ -143,5 +146,23 @@ func TestTop200TileIsTheSdks(t *testing.T) {
 		if strings.Contains(tile, gone) {
 			t.Errorf("the tile decides for itself: %s", gone)
 		}
+	}
+}
+
+// A claimed tile warns that its spot is at risk when the sdk says so
+// (SnTopTile.DemotionWarning), never on closeness alone: far below the line it
+// warns too.
+func TestTop200ClaimedWarningIsTheSdks(t *testing.T) {
+	state := top200Read(t, "wallet/Top200TileState.kt")
+	claimed := top200Between(t, "Top200TileState.kt", state, "Sdk.SnTopTileKindClaimed -> Top200TileState.Claimed(", "\n        )")
+	if !strings.Contains(claimed, "nearLine = tile.demotionWarning,") {
+		t.Error("the claimed tile's warning is not the sdk's demotion warning")
+	}
+	if strings.Contains(claimed, "tile.closeToLine") || strings.Contains(claimed, "margin <") {
+		t.Error("the claimed tile decides its warning for itself")
+	}
+	client := top200Read(t, "leaderboard/SdkProtocolTopClient.kt")
+	if !strings.Contains(client, "demotionWarning = tile.demotionWarning,") {
+		t.Error("SdkProtocolTopClient.kt does not carry the sdk's demotion warning")
 	}
 }

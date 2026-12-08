@@ -1,7 +1,6 @@
 package com.bringyour.network.ui.components
 
 import com.bringyour.network.ui.components.referral.ReferralBonusLine
-import com.bringyour.network.ui.components.referral.ReferralTerms
 import com.bringyour.network.ui.components.referral.referralBonusLine
 import com.bringyour.network.ui.shared.models.SectionLoad
 import org.junit.Assert.assertEquals
@@ -14,13 +13,11 @@ import org.junit.Test
  */
 class ReferralBonusLineTest {
 
-    private val terms = ReferralTerms(maxReferrals = 20, bonusGibPerDay = 3, referredBonusGibPerDay = 3)
-
     @Test
     fun theBonusWaitsForTheReferralRead() {
         assertEquals(
             ReferralBonusLine.Loading,
-            referralBonusLine(load = SectionLoad.Loading, totalReferrals = 0, terms = terms),
+            referralBonusLine(load = SectionLoad.Loading, totalReferrals = 0, earnedGibPerDay = 0),
         )
     }
 
@@ -28,7 +25,7 @@ class ReferralBonusLineTest {
     fun aFailedReferralReadIsNotAZeroBonus() {
         assertEquals(
             ReferralBonusLine.Unavailable,
-            referralBonusLine(load = SectionLoad.Failed, totalReferrals = 0, terms = terms),
+            referralBonusLine(load = SectionLoad.Failed, totalReferrals = 0, earnedGibPerDay = 0),
         )
     }
 
@@ -36,20 +33,15 @@ class ReferralBonusLineTest {
     fun aLandedReadShowsTheEarnedBonus() {
         assertEquals(
             ReferralBonusLine.Earned(totalReferrals = 2, gibPerDay = 6),
-            referralBonusLine(load = SectionLoad.Loaded, totalReferrals = 2, terms = terms),
+            referralBonusLine(load = SectionLoad.Loaded, totalReferrals = 2, earnedGibPerDay = 6),
         )
         // a network with no referrals really earns nothing once the read says so
         assertEquals(
             ReferralBonusLine.Earned(totalReferrals = 0, gibPerDay = 0),
-            referralBonusLine(load = SectionLoad.Loaded, totalReferrals = 0, terms = terms),
+            referralBonusLine(load = SectionLoad.Loaded, totalReferrals = 0, earnedGibPerDay = 0),
         )
     }
 
-    @Test
-    fun theBonusIsCappedByTheTerms() {
-        assertEquals(
-            ReferralBonusLine.Earned(totalReferrals = 25, gibPerDay = 60),
-            referralBonusLine(load = SectionLoad.Loaded, totalReferrals = 25, terms = terms),
-        )
-    }
+    // the cap and the bonus per referral are the sdk's sum
+    // (ReferralSnapshot.EarnedGibPerDay, sdk TestReferralTermsDefaultsAndCounts)
 }

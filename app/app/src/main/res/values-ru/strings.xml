@@ -1347,6 +1347,7 @@
     <string name="referral_bonus_applied">Реферальный бонус применен</string>
     <string name="referral_code">Реферальный код</string>
     <string name="referral_code_capped">Этот код уже был использован</string>
+    <string name="referral_code_check_failed">Не удалось проверить этот код. Он будет проверен при создании вашей сети.</string>
     <string name="referral_code_optional">Реферальный код (необязательно)</string>
     <string name="referral_network">Реферальная сеть</string>
     <string name="referral_network_updated">Реферальная сеть обновлена</string>
@@ -1355,7 +1356,7 @@
     <string name="referral_panel_none">Пока нет друзей — поделитесь кодом, и появится корона. 👑</string>
     <string name="referral_points">Реферальные очки</string>
     <string name="referral_royal_welcome">Королевский приём!</string>
-    <string name="referral_royal_welcome_detail">Реферал подтверждён — вы и ваш друг получаете по +%1$d GiB бесплатных данных в день, навсегда.</string>
+    <string name="referral_royal_welcome_bonuses">Реферал подтверждён — вы получаете +%1$d GiB бесплатных данных в день, а ваш друг — +%2$d GiB в день, навсегда.</string>
     <string name="referral_royalty">Вы — звезда рефералов!</string>
     <string name="referral_share_message">Присоединяйтесь ко мне в URnetwork! Установите приложение и введите реферальный код %1$s при регистрации.</string>
     <string name="referrals">Рефералы</string>
