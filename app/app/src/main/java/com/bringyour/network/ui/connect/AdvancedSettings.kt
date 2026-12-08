@@ -319,22 +319,23 @@ fun AdvancedSettingsSheet(
                     )
                     AdvancedNote(stringResource(id = R.string.advanced_excluded_locations_note))
                 }
-                if (fixedIp) {
-                    AdvancedSection(title = stringResource(id = R.string.advanced_fixed_ip_backup)) {
-                        AdvancedLinkRow(
-                            label = stringResource(id = R.string.advanced_backup_exit),
-                            value = state.fixedIpBackup?.let { locationDisplayName(it) }
-                                ?: stringResource(id = R.string.none),
-                            onClick = { backupPickerOpen = true },
-                            // the sdk ignores the backup for a unique exit
-                            enabled = !state.uniqueIp,
+                // the Fixed IP backup in every mode (owner, 2026-12-07): its
+                // row works with Fixed IP on, and greys out otherwise, still
+                // showing the backup or None; the sdk ignores the backup for a
+                // unique exit, which has its own note
+                AdvancedSection(title = stringResource(id = R.string.advanced_fixed_ip_backup)) {
+                    AdvancedLinkRow(
+                        label = stringResource(id = R.string.advanced_backup_exit),
+                        value = state.fixedIpBackup?.let { locationDisplayName(it) }
+                            ?: stringResource(id = R.string.none),
+                        onClick = { backupPickerOpen = true },
+                        enabled = fixedIp && !state.uniqueIp,
+                    )
+                    AdvancedNote(
+                        stringResource(
+                            id = if (state.uniqueIp) R.string.advanced_unused_with_unique_ip else R.string.advanced_fixed_ip_backup_note
                         )
-                        AdvancedNote(
-                            stringResource(
-                                id = if (state.uniqueIp) R.string.advanced_unused_with_unique_ip else R.string.advanced_fixed_ip_backup_note
-                            )
-                        )
-                    }
+                    )
                 }
             }
         }
