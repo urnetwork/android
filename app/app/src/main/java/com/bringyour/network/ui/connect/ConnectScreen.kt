@@ -127,6 +127,7 @@ import com.bringyour.network.ui.components.PromptSolanaDAppStoreReview
 import com.bringyour.network.ui.components.overlays.OverlayMode
 import com.bringyour.network.ui.shared.managers.rememberReviewManager
 import com.bringyour.network.ui.shared.models.BundleStore
+import com.bringyour.network.ui.shared.models.ConnectDotTone
 import com.bringyour.network.ui.shared.models.ConnectStatus
 import com.bringyour.network.ui.shared.viewmodels.OverlayViewModel
 import com.bringyour.network.ui.shared.viewmodels.Plan
@@ -383,6 +384,13 @@ fun ConnectScreen(
         }
     }
 
+    // the status row's notice and the dot's tone are the sdk's (owner,
+    // 2026-12-08): every app shows the same processing line while a purchase
+    // is confirmed, and degraded takes the failure colour as failed does
+    val statusNotice = Sdk.connectStatusNoticeFor(subscriptionBalanceViewModel.isPollingSubscriptionBalance)
+    val dotTone = ConnectDotTone.fromString(Sdk.connectDotToneFor(displayState.name, statusNotice))
+        ?: ConnectDotTone.IDLE
+
     val connectStatusIndicator: @Composable () -> Unit = {
         ConnectStatusIndicator(
             status = displayConnectStatus,
@@ -393,7 +401,8 @@ fun ConnectScreen(
             displayReconnectTunnel = connectViewModel.displayReconnectTunnel,
             contractStatus = contractStatus,
             currentPlan = currentPlan,
-            isPollingSubscriptionBalance = subscriptionBalanceViewModel.isPollingSubscriptionBalance,
+            processing = statusNotice == Sdk.ConnectStatusNoticeProcessing,
+            dotTone = dotTone,
             onShowProviderLocations = { navController.navigate(Route.ProviderLocations) },
             dataLimitReached = dataLimitReached,
             postQuantumUnavailableLocationName = connectViewModel.postQuantumUnavailableLocationName,

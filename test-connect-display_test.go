@@ -247,3 +247,44 @@ func TestConnectDisplayStringsAreInEveryCatalog(t *testing.T) {
 		}
 	}
 }
+
+// The processing line and the dot's tone are the sdk's (owner, 2026-12-08:
+// every app shows the same "Processing subscription balance..." while a
+// purchase is confirmed, and degraded takes the failure colour as failed
+// does): the screen asks Sdk.connectStatusNoticeFor and Sdk.connectDotToneFor
+// with the display state the line shows, and the indicator draws each tone.
+func TestConnectDisplayProcessingAndToneAreTheSdks(t *testing.T) {
+	screen := connectDisplayKotlin(t, "ui/connect/ConnectScreen.kt")
+	connectDisplayInOrder(t, "ConnectScreen", screen,
+		"val displayState by connectViewModel.displayState.collectAsState()",
+		"val statusNotice = Sdk.connectStatusNoticeFor(subscriptionBalanceViewModel.isPollingSubscriptionBalance)",
+		"ConnectDotTone.fromString(Sdk.connectDotToneFor(displayState.name, statusNotice))",
+		"ConnectStatusIndicator(",
+		"processing = statusNotice == Sdk.ConnectStatusNoticeProcessing,",
+		"dotTone = dotTone,")
+
+	indicator := connectDisplayKotlin(t, "ui/connect/ConnectStatusIndicator.kt")
+	body := connectDisplayBody(t, "ConnectStatusIndicator.kt", indicator, "fun ConnectStatusIndicator(")
+	connectDisplayInOrder(t, "ConnectStatusIndicator", body,
+		"processing: Boolean,",
+		"dotTone: ConnectDotTone,",
+		"processing -> stringResource(id = R.string.processing_subscription_balance)",
+		"val toneIndicatorId = when (dotTone) {",
+		"ConnectDotTone.CONNECTED -> R.drawable.circle_indicator_green",
+		"ConnectDotTone.CONNECTING -> R.drawable.circle_indicator_yellow",
+		"ConnectDotTone.FAILURE -> R.drawable.circle_indicator_red",
+		"ConnectDotTone.IDLE -> R.drawable.circle_indicator_blue",
+		"processing -> toneIndicatorId",
+		"else -> toneIndicatorId")
+	// the display state no longer picks a dot of its own
+	connectDisplayNone(t, "ConnectStatusIndicator", body,
+		"isPollingSubscriptionBalance",
+		"displayState == ConnectDisplayState.CONNECTED -> R.drawable",
+		"displayState == ConnectDisplayState.DEGRADED -> R.drawable",
+		"displayState == ConnectDisplayState.FAILED -> R.drawable")
+
+	model := connectDisplayKotlin(t, "ui/shared/models/ConnectDisplayState.kt")
+	connectDisplayInOrder(t, "ConnectDisplayState.kt", model,
+		"enum class ConnectDotTone {", "IDLE,", "CONNECTING,", "CONNECTED,", "FAILURE;",
+		`"FAILURE" -> FAILURE`)
+}
