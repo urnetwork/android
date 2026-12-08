@@ -835,12 +835,14 @@ internal fun ConnectOptions(
              * Fixed IP Switch
              */
 
+            // on in every mode Fixed IP applies in, as the sdk says (Auto, Web
+            // and Streaming; owner 2026-12-08: "Allow it in Auto")
             URSwitch(
                 checked = fixedIpSize,
                 toggle = {
                     toggleFixedIpSize()
                 },
-                enabled = selectedWindowType != WindowType.AUTO
+                enabled = Sdk.canUseFixedIp(selectedWindowType.sdkWindowType)
             )
         }
 
