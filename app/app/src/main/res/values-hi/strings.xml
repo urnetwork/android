@@ -140,6 +140,7 @@
     <string name="balance_code_invalid_message">यह बैलेंस कोड मान्य नहीं है। कोड जाँचें और दोबारा कोशिश करें।</string>
     <string name="balance_code_pro_year">Pro का एक साल</string>
     <string name="balance_code_redeemed">बैलेंस कोड रिडीम कर लिया गया।</string>
+    <string name="balance_code_redeemed_elsewhere_message">यह कोड पहले ही किसी दूसरे खाते से रिडीम हो चुका है।</string>
     <string name="balance_code_transport_error">हम सर्वर तक नहीं पहुँच सके — अपना कनेक्शन जाँचें। अगर आपसे शुल्क लिया गया है, तो हो सकता है कोड पहले ही लागू हो चुका हो; दोबारा कोशिश करने से पहले अपना बैलेंस जाँचें।</string>
     <string name="balance_code_where_to_buy">कोड नहीं है? डेटा कोड ur.io पर खरीदे जा सकते हैं और आपको ईमेल कर दिए जाते हैं।</string>
     <string name="balance_codes_link">बैलेंस कोड्स</string>
@@ -1347,6 +1348,7 @@
     <string name="referral_bonus_applied">रेफरल बोनस लागू किया गया</string>
     <string name="referral_code">रेफरल कोड</string>
     <string name="referral_code_capped">यह कोड पहले ही उपयोग हो चुका है</string>
+    <string name="referral_code_check_failed">इस कोड की जाँच नहीं हो सकी। आपका नेटवर्क बनाते समय इसकी जाँच की जाएगी।</string>
     <string name="referral_code_optional">रेफरल कोड (वैकल्पिक)</string>
     <string name="referral_network">रेफ़रल नेटवर्क</string>
     <string name="referral_network_updated">रेफ़रल नेटवर्क अपडेट किया गया</string>

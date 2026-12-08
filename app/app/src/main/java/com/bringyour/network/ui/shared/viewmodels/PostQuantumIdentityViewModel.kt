@@ -22,36 +22,20 @@ import kotlinx.coroutines.launch
 import javax.inject.Inject
 
 /**
- * The canonical identity key hash display rule, shared by every platform:
- * split the 52-char hash into 4-char groups and show the first 4 groups, an
- * ellipsis, then the last 2 groups. Copy always uses the full un-grouped
- * hash, never this display form.
- */
-fun formatIdentityKeyHashForDisplay(hash: String): String {
-    val groups = hash.chunked(4)
-    if (groups.size <= 6) {
-        return groups.joinToString(" ")
-    }
-    return (groups.take(4) + "…" + groups.takeLast(2)).joinToString(" ")
-}
-
-/**
- * The full grouped hash for the share dialog: every 4-char group, nothing
- * truncated — the share dialog exists for reading, screenshots, and
- * side-channel verification.
- */
-fun formatIdentityKeyHashForShare(hash: String): String =
-    hash.chunked(4).joinToString(" ")
-
-/**
  * One identity row: a provider with an established, identity-verified e2e
  * session (the provider identities list and the panel deck), and also the
  * device's own identity on the panel's top row — same shape, same layout.
+ * The hash and its grouped forms are the sdk's (PostQuantumIdentityRow).
  */
 @Immutable
 class ProviderIdentityRowUi(
     val clientId: String,
+    // the canonical hash: what a copy puts on the clipboard, never a grouped form
     val publicKeyHash: String,
+    // the hash as a row shows it: the first 4 groups, an ellipsis, the last 2
+    val displayHash: String,
+    // every group of the hash, for the share dialog
+    val groupedHash: String,
     // the raw public identity key, for share-time rendering of the
     // canonical identicon png
     val publicKey: ByteArray,
@@ -102,7 +86,6 @@ class PostQuantumIdentityViewModel @Inject constructor(
     }
 
     private var removeDeviceChangeListener: (() -> Unit)? = null
-    private var viewControllerDevice: DeviceLocal? = null
     private var postQuantumIdentityVc: PostQuantumIdentityViewController? = null
     private val subs = mutableListOf<Sub>()
     private val processLifecycle = ProcessLifecycleOwner.get().lifecycle
@@ -157,7 +140,6 @@ class PostQuantumIdentityViewModel @Inject constructor(
         device: DeviceLocal
     ): PostQuantumIdentityViewController {
         val vc = device.openPostQuantumIdentityViewController()
-        viewControllerDevice = device
         postQuantumIdentityVc = vc
         subs.add(vc.addPostQuantumIdentityListener {
             // sdk thread -> main; re-read on every providerIdentitiesChanged
@@ -181,7 +163,6 @@ class PostQuantumIdentityViewModel @Inject constructor(
         device.closeViewController(vc)
         if (postQuantumIdentityVc === vc) {
             postQuantumIdentityVc = null
-            viewControllerDevice = null
         }
     }
 
@@ -199,22 +180,24 @@ class PostQuantumIdentityViewModel @Inject constructor(
     private fun update() {
         val vc = postQuantumIdentityVc ?: return
 
-        val hash = vc.publicIdentityKeyHash
-        val key = vc.publicIdentityKey
-        ownIdentity = if (key != null && !hash.isNullOrEmpty()) {
+        // the sdk's rows (PostQuantumIdentityRow): the canonical hash with the
+        // forms the screens show, and this device's own row with its client id
+        ownIdentity = vc.ownIdentity?.let { own ->
+            val key = own.publicKey ?: return@let null
+            val hash = own.publicKeyHash ?: return@let null
             ProviderIdentityRowUi(
-                clientId = viewControllerDevice?.clientId?.idStr ?: "",
+                clientId = own.clientId?.idStr ?: "",
                 publicKeyHash = hash,
+                displayHash = own.displayHash ?: "",
+                groupedHash = own.groupedHash ?: "",
                 publicKey = key,
                 identicon = identicon(key, hash, PANEL_IDENTICON_SIZE),
                 identiconSmall = null,
             )
-        } else {
-            null
         }
 
         val rows = mutableListOf<ProviderIdentityRowUi>()
-        val list = vc.providerIdentities
+        val list = vc.providerIdentityRows
         if (list != null) {
             val n = list.len()
             for (i in 0 until n) {
@@ -226,6 +209,8 @@ class PostQuantumIdentityViewModel @Inject constructor(
                     ProviderIdentityRowUi(
                         clientId = clientId,
                         publicKeyHash = keyHash,
+                        displayHash = identity.displayHash ?: "",
+                        groupedHash = identity.groupedHash ?: "",
                         publicKey = identityKey,
                         identicon = identicon(identityKey, keyHash, ROW_IDENTICON_SIZE),
                         identiconSmall = identicon(identityKey, keyHash, DECK_IDENTICON_SIZE),

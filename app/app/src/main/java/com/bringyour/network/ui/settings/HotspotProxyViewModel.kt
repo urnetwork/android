@@ -34,9 +34,10 @@ import javax.inject.Inject
  * (VisibleDeviceControllerOwner). A replaced device closes the former
  * device's controller. As a controller opens it takes the devices link that
  * opened the screen, if any (HotspotProxyLinks; vc.OpenLink), whose device
- * the screen shows first until it has been seen (HotspotProxyFocusSeen), and
- * the screen's last report of whether the system lets the app post
- * notifications. Main thread only.
+ * the screen shows first and marks until the controller clears it, at the
+ * stop that ends the showing in which the screen showed it, and the screen's
+ * last report of whether the system lets the app post notifications. Main
+ * thread only.
  */
 @HiltViewModel
 class HotspotProxyViewModel @Inject constructor(
@@ -55,7 +56,6 @@ class HotspotProxyViewModel @Inject constructor(
 
     private var proxyVc: ProxyViewController? = null
     private val subs = mutableListOf<Sub>()
-    private val focusSeen = HotspotProxyFocusSeen()
     // the screen's last report, for the next controller; null before the first
     private var systemNotificationsAllowed: Boolean? = null
     private var removeDeviceChangeListener: (() -> Unit)? = null
@@ -92,11 +92,12 @@ class HotspotProxyViewModel @Inject constructor(
         controllerOwner.setForeground(false)
     }
 
-    /** Whether the screen shows: the device pushes the usage only then. */
+    /**
+     * Whether the screen shows: the controller is started only then, so the
+     * device pushes the usage, and its stop as the screen hides clears a focus
+     * the screen showed (vc.GetFocusDeviceId).
+     */
     fun setVisible(visible: Boolean) {
-        if (focusSeen.visibilityChanged(visible, devices)) {
-            proxyVc?.setFocusDeviceId("")
-        }
         controllerOwner.setVisible(visible)
     }
 
@@ -120,9 +121,6 @@ class HotspotProxyViewModel @Inject constructor(
     }
 
     fun openDevice(device: HotspotProxyDeviceUi) {
-        if (focusSeen.deviceOpened(device.deviceId, devices)) {
-            proxyVc?.setFocusDeviceId("")
-        }
         sheet = HotspotProxyDeviceSheetFlow.opened(
             device,
             HotspotProxyPresentation.deviceActionsEnabled(status),
@@ -211,7 +209,6 @@ class HotspotProxyViewModel @Inject constructor(
         val vc = proxyVc ?: return
         status = vc.status?.let { hotspotProxyUi(it) } ?: HotspotProxyUi()
         devices = hotspotProxyDevicesUi(vc)
-        focusSeen.devicesChanged(devices)
         sheet = HotspotProxyDeviceSheetFlow.devicesChanged(
             sheet,
             devices.connected,

@@ -38,7 +38,6 @@ import androidx.compose.ui.unit.sp
 import com.bringyour.network.R
 import com.bringyour.network.ui.components.Identicon
 import com.bringyour.network.ui.shared.viewmodels.PostQuantumIdentityViewModel
-import com.bringyour.network.ui.shared.viewmodels.formatIdentityKeyHashForDisplay
 import com.bringyour.network.ui.theme.TextFaint
 import com.bringyour.network.ui.theme.TextMuted
 import com.bringyour.network.ui.theme.MainTintedBackgroundBase
@@ -121,7 +120,7 @@ fun PostQuantumIdentityPanel(
 
                 // the identity key hash, tap to copy the full hash
                 Text(
-                    formatIdentityKeyHashForDisplay(ownIdentity.publicKeyHash),
+                    ownIdentity.displayHash,
                     style = TextStyle(
                         fontSize = 13.sp,
                         fontWeight = FontWeight.Medium,

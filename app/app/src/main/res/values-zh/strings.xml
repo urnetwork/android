@@ -140,6 +140,7 @@
     <string name="balance_code_invalid_message">该余额码无效。请检查后重试。</string>
     <string name="balance_code_pro_year">一年 Pro</string>
     <string name="balance_code_redeemed">余额码已兑换。</string>
+    <string name="balance_code_redeemed_elsewhere_message">此兑换码已被其他账户兑换。</string>
     <string name="balance_code_transport_error">无法连接到服务器，请检查网络连接。如果您已被扣款，该余额码可能已生效；请先查看余额再重试。</string>
     <string name="balance_code_where_to_buy">没有余额码？可在 ur.io 购买，购买后会通过电子邮件发送给你。</string>
     <string name="balance_codes_link">余额码</string>
@@ -1347,6 +1348,7 @@
     <string name="referral_bonus_applied">已应用推荐奖励</string>
     <string name="referral_code">推荐码</string>
     <string name="referral_code_capped">此代码已被用完</string>
+    <string name="referral_code_check_failed">无法检查此代码。创建网络时会再次检查。</string>
     <string name="referral_code_optional">推荐码（可选）</string>
     <string name="referral_network">推荐网络</string>
     <string name="referral_network_updated">推荐网络已更新</string>
