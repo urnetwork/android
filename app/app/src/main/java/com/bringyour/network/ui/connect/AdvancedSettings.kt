@@ -38,7 +38,6 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
@@ -97,6 +96,8 @@ import com.bringyour.network.ui.theme.TextMuted
 import com.bringyour.network.ui.theme.TextPrimary
 import com.bringyour.network.ui.theme.TextSubtle
 import com.bringyour.network.ui.theme.labelOnButtonBlue
+import com.bringyour.sdk.AdvancedSettingsSnapshot
+import com.bringyour.sdk.AdvancedSpeedRow
 import com.bringyour.sdk.ConnectLocation
 import com.bringyour.sdk.Sdk
 import java.text.NumberFormat
@@ -114,15 +115,13 @@ private const val ADVANCED_DISABLED_ALPHA = 0.38f
 @Composable
 fun AdvancedSettingsRow(
     navController: NavController,
-    // Fixed IP is on: the editor offers its backup
+    // Fixed IP is on: the editor's backup row works
     fixedIp: Boolean,
     isPro: Boolean,
-    // where the connection draws its providers: the carrier list's
-    selectedLocation: ConnectLocation?,
     viewModel: AdvancedSettingsViewModel = hiltViewModel(),
 ) {
     var editorOpen by rememberSaveable { mutableStateOf(false) }
-    val chipTexts = viewModel.state?.chips.orEmpty().mapNotNull { advancedChipText(it) }
+    val chipTexts = viewModel.chips.mapNotNull { advancedChipText(it) }
 
     HorizontalDivider(color = MainBorderBase)
 
@@ -167,7 +166,6 @@ fun AdvancedSettingsRow(
             navController = navController,
             fixedIp = fixedIp,
             isPro = isPro,
-            selectedLocation = selectedLocation,
             onDismiss = { editorOpen = false },
         )
     }
@@ -211,10 +209,12 @@ private fun AdvancedChip(text: String) {
 
 /**
  * The Advanced editor (design, AdvancedEditor.dc.html): providers, exit type
- * (Pro), speed check, mobile carrier, excluded locations and, with Fixed IP
- * on, Fixed IP's backup; Reset to defaults and Done. Every value is the sdk's
- * and every change goes to it (AdvancedSettingsViewModel). Without Pro, turning
- * on an exit type opens the upgrade screen, as the app's other Pro features do.
+ * (Pro), speed check, mobile carrier, excluded locations and Fixed IP's
+ * backup; Reset to defaults and Done. It draws the sdk's Advanced panel
+ * (AdvancedSettingsViewController, through AdvancedSettingsViewModel), held
+ * while the editor shows: every value, bound, list and state is its
+ * snapshot's, and every change is its action. Without Pro, turning on an exit
+ * type opens the upgrade screen, as the app's other Pro features do.
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -223,7 +223,6 @@ fun AdvancedSettingsSheet(
     navController: NavController,
     fixedIp: Boolean,
     isPro: Boolean,
-    selectedLocation: ConnectLocation?,
     onDismiss: () -> Unit,
 ) {
     val sheetState = rememberFoldSafeSheetState()
@@ -238,12 +237,12 @@ fun AdvancedSettingsSheet(
     }
     var carrierPickerOpen by rememberSaveable { mutableStateOf(false) }
     var backupPickerOpen by rememberSaveable { mutableStateOf(false) }
-    val state = viewModel.state
+    val snapshot = viewModel.snapshot
 
-    // the speed check's view controller, while the editor is open
+    // the panel's controller, while the editor shows
     DisposableEffect(viewModel) {
-        viewModel.openSpeedCheck()
-        onDispose { viewModel.closeSpeedCheck() }
+        viewModel.openEditor()
+        onDispose { viewModel.closeEditor() }
     }
 
     FoldSafeModalBottomSheet(
@@ -275,11 +274,10 @@ fun AdvancedSettingsSheet(
                 .padding(horizontal = 16.dp, vertical = 8.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            if (state != null) {
-                AdvancedProvidersSection(state, viewModel)
+            if (snapshot != null) {
+                AdvancedProvidersSection(snapshot, viewModel)
                 AdvancedExitTypeSection(
-                    state = state,
-                    exitFilterStatus = viewModel.exitFilterStatus,
+                    snapshot = snapshot,
                     isPro = isPro,
                     setResidentialOnly = viewModel::setResidentialOnly,
                     setUniqueIp = viewModel::setUniqueIp,
@@ -289,29 +287,31 @@ fun AdvancedSettingsSheet(
                     },
                 )
                 AdvancedSpeedCheckSection(
-                    speedCheck = viewModel.speedCheck,
+                    snapshot = snapshot,
                     test = viewModel::testConnectedProviders,
-                    stop = viewModel::stopSpeedCheck,
+                    stop = viewModel::stopTest,
                     removeSlow = viewModel::removeSlowProviders,
-                    removeProvider = viewModel::removeSpeedCheckProvider,
+                    removeProvider = viewModel::removeProvider,
                 )
                 AdvancedSection(title = stringResource(id = R.string.advanced_mobile_carrier)) {
                     AdvancedLinkRow(
                         label = stringResource(id = R.string.advanced_carrier),
-                        value = state.carrierName.ifEmpty { stringResource(id = R.string.advanced_carrier_any) },
+                        value = snapshot.carrierName.ifEmpty { stringResource(id = R.string.advanced_carrier_any) },
                         onClick = { carrierPickerOpen = true },
-                        // the sdk ignores the carrier for a unique exit
-                        enabled = !state.uniqueIp,
+                        // a unique exit ignores the carrier (the snapshot has
+                        // no field of its own for it yet)
+                        enabled = !snapshot.uniqueIp,
                     )
-                    if (state.uniqueIp) {
+                    if (snapshot.uniqueIp) {
                         AdvancedNote(stringResource(id = R.string.advanced_unused_with_unique_ip))
-                    } else if (viewModel.exitFilterStatus == Sdk.ExitFilterStatusCarrierUnsupported) {
+                    } else if (snapshot.exitFilterStatus == Sdk.ExitFilterStatusCarrierUnsupported) {
                         // the server does not filter by carrier yet
                         AdvancedStatus(stringResource(id = R.string.advanced_carrier_note))
                     }
                 }
                 AdvancedSection(title = stringResource(id = R.string.advanced_excluded_locations)) {
-                    val excluded = state.chips.firstOrNull { it.kind == Sdk.AdvancedSummaryKindExcludedLocations }?.count ?: 0
+                    val excluded = advancedSummaryChips(snapshot.chips)
+                        .firstOrNull { it.kind == Sdk.AdvancedSummaryKindExcludedLocations }?.count ?: 0
                     AdvancedLinkRow(
                         label = stringResource(id = R.string.excluded_exit_locations),
                         value = excluded.toString(),
@@ -323,20 +323,21 @@ fun AdvancedSettingsSheet(
                     AdvancedNote(stringResource(id = R.string.advanced_excluded_locations_note))
                 }
                 // the Fixed IP backup in every mode (owner, 2026-12-07): its
-                // row works with Fixed IP on, and greys out otherwise, still
-                // showing the backup or None; the sdk ignores the backup for a
-                // unique exit, which has its own note
+                // row works where the sdk says the backup applies, with the
+                // drawer's Fixed IP on, and greys out otherwise, still showing
+                // the backup or None; a unique exit ignores the backup, with
+                // its own note
                 AdvancedSection(title = stringResource(id = R.string.advanced_fixed_ip_backup)) {
                     AdvancedLinkRow(
                         label = stringResource(id = R.string.advanced_backup_exit),
-                        value = state.fixedIpBackup?.let { locationDisplayName(it) }
+                        value = snapshot.fixedIpBackup?.let { locationDisplayName(it) }
                             ?: stringResource(id = R.string.none),
                         onClick = { backupPickerOpen = true },
-                        enabled = fixedIp && !state.uniqueIp,
+                        enabled = snapshot.fixedIpBackupAvailable && fixedIp && !snapshot.uniqueIp,
                     )
                     AdvancedNote(
                         stringResource(
-                            id = if (state.uniqueIp) R.string.advanced_unused_with_unique_ip else R.string.advanced_fixed_ip_backup_note
+                            id = if (snapshot.uniqueIp) R.string.advanced_unused_with_unique_ip else R.string.advanced_fixed_ip_backup_note
                         )
                     )
                 }
@@ -370,27 +371,25 @@ fun AdvancedSettingsSheet(
         }
     }
 
-    if (carrierPickerOpen && state != null) {
-        LaunchedEffect(selectedLocation) {
-            viewModel.loadCarriers(selectedLocation)
-        }
+    if (carrierPickerOpen && snapshot != null) {
         AdvancedCarrierPicker(
-            carrierId = state.carrierId,
-            carriers = viewModel.carriers,
-            choose = { carrier ->
-                viewModel.setCarrier(carrier.carrierId, carrier.carrierName)
+            snapshot = snapshot,
+            choose = { carrierId, carrierName ->
+                viewModel.setCarrier(carrierId, carrierName)
                 carrierPickerOpen = false
             },
+            reload = viewModel::reloadCarriers,
             onDismiss = { carrierPickerOpen = false },
         )
     }
 
-    if (backupPickerOpen && state != null) {
+    if (backupPickerOpen && snapshot != null) {
         AdvancedBackupPicker(
-            backup = state.fixedIpBackup,
+            backup = snapshot.fixedIpBackup,
+            // a location that cannot be a backup (best available) changes
+            // nothing: the sdk's
             choose = { location ->
-                // best available cannot be one: it leaves none
-                viewModel.setFixedIpBackup(location?.takeIf { viewModel.canBeFixedIpBackup(it) })
+                viewModel.setFixedIpBackup(location)
                 backupPickerOpen = false
             },
             onDismiss = { backupPickerOpen = false },
@@ -400,22 +399,22 @@ fun AdvancedSettingsSheet(
 
 @Composable
 private fun AdvancedProvidersSection(
-    state: AdvancedSettingsState,
+    snapshot: AdvancedSettingsSnapshot,
     viewModel: AdvancedSettingsViewModel,
 ) {
     AdvancedSection(title = stringResource(id = R.string.site_app_providers)) {
         AdvancedStepperRow(
             label = stringResource(id = R.string.advanced_min_providers),
-            value = state.minProviders,
-            canFewer = state.minProvidersLowerBound < state.minProviders,
-            canMore = state.minProviders < state.minProvidersUpperBound,
+            value = snapshot.minProviders.toInt(),
+            canFewer = snapshot.minProvidersLowerBound < snapshot.minProviders,
+            canMore = snapshot.minProviders < snapshot.minProvidersUpperBound,
             step = viewModel::stepMinProviders,
         )
         AdvancedStepperRow(
             label = stringResource(id = R.string.advanced_max_providers),
-            value = state.maxProviders,
-            canFewer = state.maxProvidersLowerBound < state.maxProviders,
-            canMore = state.maxProviders < state.maxProvidersUpperBound,
+            value = snapshot.maxProviders.toInt(),
+            canFewer = snapshot.maxProvidersLowerBound < snapshot.maxProviders,
+            canMore = snapshot.maxProviders < snapshot.maxProvidersUpperBound,
             step = viewModel::stepMaxProviders,
         )
         AdvancedNote(stringResource(id = R.string.advanced_providers_note))
@@ -424,8 +423,7 @@ private fun AdvancedProvidersSection(
 
 @Composable
 private fun AdvancedExitTypeSection(
-    state: AdvancedSettingsState,
-    exitFilterStatus: String,
+    snapshot: AdvancedSettingsSnapshot,
     isPro: Boolean,
     setResidentialOnly: (Boolean) -> Unit,
     setUniqueIp: (Boolean) -> Unit,
@@ -439,11 +437,11 @@ private fun AdvancedExitTypeSection(
         AdvancedSwitchRow(
             title = stringResource(id = R.string.advanced_residential_only),
             note = stringResource(id = R.string.advanced_residential_only_note),
-            checked = state.residentialOnly,
+            checked = snapshot.residentialOnly,
             // turning it off needs no Pro
             toggle = {
-                if (isPro || state.residentialOnly) {
-                    setResidentialOnly(!state.residentialOnly)
+                if (isPro || snapshot.residentialOnly) {
+                    setResidentialOnly(!snapshot.residentialOnly)
                 } else {
                     upgrade("")
                 }
@@ -452,17 +450,17 @@ private fun AdvancedExitTypeSection(
         AdvancedSwitchRow(
             title = stringResource(id = R.string.advanced_unique_ip),
             note = stringResource(id = R.string.advanced_unique_ip_note),
-            checked = state.uniqueIp,
+            checked = snapshot.uniqueIp,
             toggle = {
-                if (isPro || state.uniqueIp) {
-                    setUniqueIp(!state.uniqueIp)
+                if (isPro || snapshot.uniqueIp) {
+                    setUniqueIp(!snapshot.uniqueIp)
                 } else {
                     upgrade(Sdk.PaywallFeatureUniqueExit)
                 }
             },
         )
-        // why the exit type cannot be met (Device.GetExitFilterStatus)
-        when (exitFilterStatus) {
+        // why the exit type cannot be met (the snapshot's exit filter status)
+        when (snapshot.exitFilterStatus) {
             Sdk.ExitFilterStatusUpgradeRequired -> {
                 AdvancedStatus(stringResource(id = R.string.advanced_residential_requires_pro))
                 TextButton(onClick = { upgrade("") }) {
@@ -483,10 +481,15 @@ private fun AdvancedExitTypeSection(
     }
 }
 
+/**
+ * The speed check, as the snapshot has it: its button (Test connected
+ * providers, Stop testing while a test runs, or off), a row for every
+ * connected provider from the start in the sdk's order, and Remove slow
+ * providers once a test found some.
+ */
 @Composable
 private fun AdvancedSpeedCheckSection(
-    // null until the speed check's view controller answers
-    speedCheck: ProviderSpeedCheckState?,
+    snapshot: AdvancedSettingsSnapshot,
     test: () -> Unit,
     // stops the running test
     stop: () -> Unit,
@@ -494,63 +497,66 @@ private fun AdvancedSpeedCheckSection(
     // disconnects one provider by its client id: a row's remove
     removeProvider: (String) -> Unit,
 ) {
-    val running = speedCheck?.running == true
-    val connected = speedCheck?.connected == true
-    val rows = speedCheck?.rows.orEmpty()
+    val button = snapshot.speedButton
+    val stopping = button == Sdk.ProviderSpeedButtonStop
+    val rows = advancedSpeedRows(snapshot.speedRows)
     AdvancedSection(title = stringResource(id = R.string.advanced_speed_check)) {
         AdvancedNote(stringResource(id = R.string.advanced_speed_check_note))
         // Test connected providers, and while a test runs Stop testing in the
         // secondary style (owner, 2026-12-07: ""speed check" testing button
         // needs to turn into a "stop testing" when testing is running"), at
-        // the same place and size; a test needs a connection and its providers
+        // the same place and size; the sdk's button says which, or off
         val testing = stringResource(id = R.string.advanced_testing_providers)
         URButton(
-            onClick = if (running) stop else test,
-            style = if (running) ButtonStyle.SECONDARY else ButtonStyle.OUTLINE,
-            enabled = running || (speedCheck != null && connected && rows.isNotEmpty()),
+            onClick = if (stopping) stop else test,
+            style = if (stopping) ButtonStyle.SECONDARY else ButtonStyle.OUTLINE,
+            enabled = button != Sdk.ProviderSpeedButtonDisabled,
             borderColor = BlueMedium,
             modifier = Modifier
                 .fillMaxWidth()
                 // TalkBack hears that a test runs as the button's state
-                .semantics { if (running) stateDescription = testing },
+                .semantics { if (stopping) stateDescription = testing },
         ) { _ ->
             Text(
                 stringResource(
-                    id = if (running) R.string.advanced_speed_stop else R.string.advanced_test_providers
+                    id = if (stopping) R.string.advanced_speed_stop else R.string.advanced_test_providers
                 ),
                 style = MaterialTheme.typography.bodyMedium,
                 // the secondary style's ink on its fill
-                color = if (running) InkBlack else TextPrimary
+                color = if (stopping) InkBlack else TextPrimary
             )
         }
-        if (speedCheck == null) {
-            // the view controller has not answered yet: nothing to say
-        } else if (!connected) {
+        if (!snapshot.speedConnected) {
             AdvancedNote(stringResource(id = R.string.advanced_speed_connect_first))
         } else if (rows.isEmpty()) {
             AdvancedNote(stringResource(id = R.string.conn_finding_providers))
         } else {
             // a row for every connected provider from the start, in the sdk's
-            // order, each updating in place as the test reaches it. A row
-            // swipes to reveal its remove, as the provider list's rows do, and
-            // TalkBack offers the remove as the row's action.
+            // order, each updating in place as the test reaches it. A row the
+            // sdk can remove swipes to reveal its remove, as the provider
+            // list's rows do, and TalkBack offers it as the row's action.
             val removeLabel = stringResource(id = R.string.advanced_remove_provider)
             Column(modifier = Modifier.fillMaxWidth()) {
                 rows.forEach { row ->
-                    key(row.clientId) {
-                        SwipeToRevealRow(
-                            onAction = { removeProvider(row.clientId) },
-                            accessibilityLabel = removeLabel,
-                            mergeDescendants = true,
-                            containerColor = SheetCardBackground,
-                        ) {
-                            AdvancedSpeedRow(row, running)
+                    val clientId = row.clientId?.idStr.orEmpty()
+                    key(clientId) {
+                        if (row.removable) {
+                            SwipeToRevealRow(
+                                onAction = { removeProvider(clientId) },
+                                accessibilityLabel = removeLabel,
+                                mergeDescendants = true,
+                                containerColor = SheetCardBackground,
+                            ) {
+                                AdvancedSpeedCheckRow(row)
+                            }
+                        } else {
+                            AdvancedSpeedCheckRow(row)
                         }
                     }
                 }
             }
         }
-        val canRemove = speedCheck?.hasSlowProviders == true && !running
+        val canRemove = snapshot.speedHasSlowProviders
         TextButton(onClick = removeSlow, enabled = canRemove) {
             Text(
                 stringResource(id = R.string.advanced_remove_slow_providers),
@@ -570,35 +576,36 @@ private fun pendingValue(format: String): String = format.replace(Regex("%(\\d+\
 /**
  * A provider's row in the speed check (owner, 2026-12-07: "the latency and
  * speed should be combined into a single component with a single progress
- * spinner"): the place on its first line, named as the provider list names
- * it; its latency and speed on one line under it, in tabular figures, a
- * pending value a dash with its unit kept so nothing jumps; and one indicator
- * at the right edge, in a box always reserved (speedRowIndicator). The values
- * line is faint before any measure with no test running, and in the warning
- * color with Slow for a slow provider; No answer replaces it. TalkBack reads
- * the row as one item: the place, then the state or the values.
+ * spinner"), as the sdk draws it: the place on its first line; its latency
+ * and speed on one line under it, in tabular figures, a pending value a dash
+ * with its unit kept so nothing jumps, in the row's tone, with Slow for a
+ * slow provider and No answer in its place for one that answered no ping; and
+ * the row's indicator at the right edge, in a box always reserved: the ring
+ * with its progress, the spinner, a dash for a row the running test does not
+ * measure, or nothing. TalkBack reads the row as one item: the place, then
+ * the state or the values.
  */
 @Composable
-private fun AdvancedSpeedRow(row: ProviderSpeedRow, running: Boolean) {
+private fun AdvancedSpeedCheckRow(row: AdvancedSpeedRow) {
     val place = row.place.ifEmpty { stringResource(id = R.string.provider_location_unknown) }
-    val indicator = speedRowIndicator(row, running)
-    val tone = speedLineTone(row, running)
+    val noAnswer = row.state == Sdk.ProviderSpeedStateNoAnswer
+    val progress = row.indicatorProgress.toFloat()
 
-    val latencyValue = row.latencyMillis?.let { stringResource(id = R.string.dns_lookup_latency, it) }
-    val speedValue = row.speedMbps?.let { stringResource(id = R.string.provide_share_speed_mbps, it) }
+    val latencyValue = if (row.hasLatency) stringResource(id = R.string.dns_lookup_latency, row.latencyMillis.toInt()) else null
+    val speedValue = if (row.hasSpeed) stringResource(id = R.string.provide_share_speed_mbps, row.speedMbps.toInt()) else null
     val latencyText = latencyValue ?: pendingValue(stringResource(id = R.string.dns_lookup_latency))
     val speedText = speedValue ?: pendingValue(stringResource(id = R.string.provide_share_speed_mbps))
     val slow = stringResource(id = R.string.advanced_speed_slow)
-    val noAnswer = stringResource(id = R.string.advanced_speed_no_answer)
+    val noAnswerText = stringResource(id = R.string.advanced_speed_no_answer)
     val line = when {
-        row.state == ProviderSpeedRowState.NO_ANSWER -> noAnswer
-        row.state == ProviderSpeedRowState.DONE && row.slow -> "$latencyText · $speedText · $slow"
+        noAnswer -> noAnswerText
+        row.slow -> "$latencyText · $speedText · $slow"
         else -> "$latencyText · $speedText"
     }
-    val lineColor = when (tone) {
-        SpeedLineTone.WARNING -> Amber
-        SpeedLineTone.FAINT -> TextFaint
-        SpeedLineTone.NORMAL -> TextMuted
+    val lineColor = when (row.tone) {
+        Sdk.ProviderSpeedToneWarning -> Amber
+        Sdk.ProviderSpeedToneFaint -> TextFaint
+        else -> TextMuted
     }
 
     // what TalkBack reads: the place, then the state, then the values
@@ -609,20 +616,19 @@ private fun AdvancedSpeedRow(row: ProviderSpeedRow, running: Boolean) {
     val testingSpeed = stringResource(id = R.string.advanced_speed_testing_speed)
     val description = buildList {
         add(place)
-        when (indicator) {
-            is SpeedRowIndicator.Measuring -> {
-                val testing = if (indicator.metric == SpeedMetric.LATENCY) testingLatency else testingSpeed
-                add("$testing ${NumberFormat.getPercentInstance().format(indicator.progress.toDouble())}")
+        when (row.indicator) {
+            Sdk.ProviderSpeedIndicatorRing -> {
+                val testing = if (row.state == Sdk.ProviderSpeedStateTestingSpeed) testingSpeed else testingLatency
+                add("$testing ${NumberFormat.getPercentInstance().format(progress.toDouble())}")
             }
-            SpeedRowIndicator.Queued -> add(waiting)
-            SpeedRowIndicator.None -> {}
+            Sdk.ProviderSpeedIndicatorSpinner -> add(waiting)
         }
-        if (row.state == ProviderSpeedRowState.NO_ANSWER) {
-            add(noAnswer)
+        if (noAnswer) {
+            add(noAnswerText)
         } else {
             latencyValue?.let { add("$latencyLabel $it") }
             speedValue?.let { add("$speedLabel $it") }
-            if (row.state == ProviderSpeedRowState.DONE && row.slow) {
+            if (row.slow) {
                 add(slow)
             }
         }
@@ -655,21 +661,26 @@ private fun AdvancedSpeedRow(row: ProviderSpeedRow, running: Boolean) {
         }
         Spacer(modifier = Modifier.width(12.dp))
         Box(modifier = Modifier.size(SpeedIndicatorBox), contentAlignment = Alignment.Center) {
-            when (indicator) {
-                is SpeedRowIndicator.Measuring -> CircularProgressIndicator(
-                    progress = { indicator.progress },
+            when (row.indicator) {
+                Sdk.ProviderSpeedIndicatorRing -> CircularProgressIndicator(
+                    progress = { progress },
                     modifier = Modifier.size(SpeedIndicatorBox),
                     color = ButtonBlue,
                     strokeWidth = 2.dp,
                     trackColor = TextMuted.copy(alpha = 0.24f),
                 )
-                SpeedRowIndicator.Queued -> CircularProgressIndicator(
+                Sdk.ProviderSpeedIndicatorSpinner -> CircularProgressIndicator(
                     modifier = Modifier.size(SpeedIndicatorBox),
                     color = ButtonBlue,
                     strokeWidth = 2.dp,
                     trackColor = TextMuted.copy(alpha = 0.24f),
                 )
-                SpeedRowIndicator.None -> {}
+                Sdk.ProviderSpeedIndicatorDash -> Text(
+                    "—",
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = TextFaint,
+                )
+                // Sdk.ProviderSpeedIndicatorNone: the box stays empty
             }
         }
     }
@@ -839,15 +850,21 @@ private fun AdvancedLinkRow(
     }
 }
 
-/** Any carrier, or one of the sdk's carrier list. */
+/**
+ * Any carrier, or one of the carriers where the connection would draw, each
+ * with its providers and marked when it is the one chosen (the snapshot's);
+ * while they are asked for, a spinner, and when the ask failed, the shared
+ * error with Try again.
+ */
 @Composable
 private fun AdvancedCarrierPicker(
-    carrierId: String,
-    carriers: List<CarrierChoice>,
-    choose: (CarrierChoice) -> Unit,
+    snapshot: AdvancedSettingsSnapshot,
+    // a carrier's id and name, both empty for any carrier
+    choose: (String, String) -> Unit,
+    // asks for the carriers again
+    reload: () -> Unit,
     onDismiss: () -> Unit,
 ) {
-    val any = CarrierChoice(carrierId = "", carrierName = "", providerCount = 0)
     FoldSafeAlertDialog(
         onDismissRequest = onDismiss,
         title = { Text(stringResource(id = R.string.advanced_carrier)) },
@@ -857,31 +874,49 @@ private fun AdvancedCarrierPicker(
                     .heightIn(max = 480.dp)
                     .verticalScroll(rememberScrollState())
             ) {
-                for (carrier in listOf(any) + carriers) {
+                AdvancedCarrierChoice(
+                    name = stringResource(id = R.string.advanced_carrier_any),
+                    providerCount = null,
+                    // no carrier chosen
+                    selected = snapshot.carrierId.isEmpty(),
+                    choose = { choose("", "") },
+                )
+                for (carrier in advancedCarriers(snapshot.carriers)) {
+                    AdvancedCarrierChoice(
+                        name = carrier.name,
+                        providerCount = carrier.providerCount.toInt(),
+                        selected = carrier.selected,
+                        choose = { choose(carrier.carrierId, carrier.name) },
+                    )
+                }
+                if (snapshot.carriersLoading) {
                     Row(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .clickable { choose(carrier) },
-                        verticalAlignment = Alignment.CenterVertically
+                            .padding(vertical = 12.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(12.dp),
                     ) {
-                        RadioButton(
-                            selected = carrier.carrierId == carrierId,
-                            onClick = { choose(carrier) }
+                        CircularProgressIndicator(
+                            modifier = Modifier.size(SpeedIndicatorBox),
+                            color = ButtonBlue,
+                            strokeWidth = 2.dp,
                         )
-                        Column {
-                            Text(carrier.carrierName.ifEmpty { stringResource(id = R.string.advanced_carrier_any) })
-                            if (carrier.carrierId.isNotEmpty()) {
-                                Text(
-                                    pluralStringResource(
-                                        id = R.plurals.widget_provider_count,
-                                        count = carrier.providerCount,
-                                        carrier.providerCount
-                                    ),
-                                    style = MaterialTheme.typography.bodySmall,
-                                    color = TextMuted
-                                )
-                            }
-                        }
+                        Text(
+                            stringResource(id = R.string.loading),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = TextMuted
+                        )
+                    }
+                } else if (snapshot.carriersFailed) {
+                    Spacer(modifier = Modifier.height(8.dp))
+                    AdvancedStatus(stringResource(id = R.string.load_failed))
+                    TextButton(onClick = reload) {
+                        Text(
+                            stringResource(id = R.string.try_again),
+                            style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.SemiBold),
+                            color = Pink
+                        )
                     }
                 }
             }
@@ -892,6 +927,42 @@ private fun AdvancedCarrierPicker(
             }
         }
     )
+}
+
+/** One choice of the carrier picker: its name and, for a carrier, its providers. */
+@Composable
+private fun AdvancedCarrierChoice(
+    name: String,
+    // null for any carrier
+    providerCount: Int?,
+    selected: Boolean,
+    choose: () -> Unit,
+) {
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clickable { choose() },
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        RadioButton(
+            selected = selected,
+            onClick = choose
+        )
+        Column {
+            Text(name)
+            if (providerCount != null) {
+                Text(
+                    pluralStringResource(
+                        id = R.plurals.widget_provider_count,
+                        count = providerCount,
+                        providerCount
+                    ),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = TextMuted
+                )
+            }
+        }
+    }
 }
 
 /**

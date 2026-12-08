@@ -153,6 +153,19 @@ func advancedFunction(t *testing.T, source string, declaration string) string {
 	return source[at : advancedBlockEnd(t, source, end)+1]
 }
 
+// Whether source has name as a whole name: not inside a longer identifier
+// (loadCarriers is not in reloadCarriers).
+func advancedHasName(source string, name string) bool {
+	pattern := regexp.QuoteMeta(name)
+	if regexp.MustCompile(`^\w`).MatchString(name) {
+		pattern = `(^|[^\w])` + pattern
+	}
+	if regexp.MustCompile(`\w$`).MatchString(name) {
+		pattern += `($|[^\w])`
+	}
+	return regexp.MustCompile(pattern).MatchString(source)
+}
+
 func advancedContainsInOrder(t *testing.T, what string, source string, lines ...string) {
 	t.Helper()
 	last := 0
@@ -209,12 +222,14 @@ func TestAdvancedRowIsUnderTheDrawersControls(t *testing.T) {
 
 // The row: "Advanced", the summary's chips in its order, a chevron; a tap
 // opens the editor. A chip's words are the localizations' for its kind, and
-// a kind the app does not know shows none.
+// a kind the app does not know shows none. The row's chips keep the local
+// state's summary for now: the row shows with the editor closed, when no
+// panel controller is open.
 func TestAdvancedRowChips(t *testing.T) {
 	ui := advancedKotlin(t, "ui/connect/AdvancedSettings.kt")
 	row := advancedFunction(t, ui, "fun AdvancedSettingsRow(")
 	advancedContainsInOrder(t, "AdvancedSettingsRow", row,
-		"val chipTexts = viewModel.state?.chips.orEmpty().mapNotNull { advancedChipText(it) }",
+		"val chipTexts = viewModel.chips.mapNotNull { advancedChipText(it) }",
 		"HorizontalDivider(color = MainBorderBase)",
 		".clickable { editorOpen = true }",
 		"stringResource(id = R.string.advanced)",
@@ -243,39 +258,51 @@ func TestAdvancedRowChips(t *testing.T) {
 	}
 	// the chips are the sdk's summary, read whole: the app adds none of its own
 	model := advancedKotlin(t, "ui/connect/AdvancedSettingsViewModel.kt")
-	read := advancedFunction(t, model, "private fun read(")
+	read := advancedFunction(t, model, "fun advancedSummaryChips(")
 	advancedContainsInOrder(t, "the summary's read", read,
-		"val summary = localState.advancedSummary",
 		"for (i in 0 until (summary?.len() ?: 0L)) {",
 		"val item = summary?.get(i) ?: continue",
 		"kind = item.kind,",
-		"chips = chips,",
+		"return chips",
+	)
+	advancedContainsInOrder(t, "the row's chips", model,
+		"chipsSub = localState?.addAdvancedProviderSettingsChangeListener {",
+		"readChips()",
+		"val read = advancedSummaryChips(deviceManager.asyncLocalState?.localState?.advancedSummary)",
+		"chips = read",
 	)
 }
 
-// The editor: the mock's sections in order, Fixed IP's backup only with
-// Fixed IP on, then Reset to defaults and Done.
+// The editor: the mock's sections in order, then Reset to defaults and Done,
+// all drawn from the panel's snapshot (the sdk's AdvancedSettingsViewController,
+// open while the editor shows).
 func TestAdvancedEditorSections(t *testing.T) {
 	ui := advancedKotlin(t, "ui/connect/AdvancedSettings.kt")
 	sheet := advancedFunction(t, ui, "fun AdvancedSettingsSheet(")
 	advancedContainsInOrder(t, "the editor", sheet,
-		"viewModel.openSpeedCheck()",
-		"onDispose { viewModel.closeSpeedCheck() }",
+		"val snapshot = viewModel.snapshot",
+		"viewModel.openEditor()",
+		"onDispose { viewModel.closeEditor() }",
 		"containerColor = SheetBackground,",
 		"contentDescription = stringResource(id = R.string.close)",
 		"stringResource(id = R.string.advanced)",
-		"AdvancedProvidersSection(state, viewModel)",
+		"if (snapshot != null) {",
+		"AdvancedProvidersSection(snapshot, viewModel)",
 		"AdvancedExitTypeSection(",
 		"AdvancedSpeedCheckSection(",
-		"speedCheck = viewModel.speedCheck,",
+		"snapshot = snapshot,",
 		"test = viewModel::testConnectedProviders,",
+		"stop = viewModel::stopTest,",
 		"removeSlow = viewModel::removeSlowProviders,",
+		"removeProvider = viewModel::removeProvider,",
 		"R.string.advanced_mobile_carrier",
 		"R.string.advanced_carrier",
-		"R.string.advanced_carrier_any",
-		"if (viewModel.exitFilterStatus == Sdk.ExitFilterStatusCarrierUnsupported) {",
+		"value = snapshot.carrierName.ifEmpty { stringResource(id = R.string.advanced_carrier_any) },",
+		"} else if (snapshot.exitFilterStatus == Sdk.ExitFilterStatusCarrierUnsupported) {",
 		"R.string.advanced_carrier_note",
 		"R.string.advanced_excluded_locations",
+		"val excluded = advancedSummaryChips(snapshot.chips)",
+		".firstOrNull { it.kind == Sdk.AdvancedSummaryKindExcludedLocations }?.count ?: 0",
 		"R.string.excluded_exit_locations",
 		"navController.navigate(Route.ExcludedExitLocations)",
 		"R.string.advanced_excluded_locations_note",
@@ -287,19 +314,23 @@ func TestAdvancedEditorSections(t *testing.T) {
 		"R.string.advanced_reset_defaults",
 		"onClick = close,",
 		"R.string.done",
+		"AdvancedCarrierPicker(",
+		"choose = { carrierId, carrierName ->",
+		"viewModel.setCarrier(carrierId, carrierName)",
+		"reload = viewModel::reloadCarriers,",
 	)
 	providers := advancedFunction(t, ui, "private fun AdvancedProvidersSection(")
 	advancedContainsInOrder(t, "the providers section", providers,
 		"R.string.site_app_providers",
 		"R.string.advanced_min_providers",
-		"value = state.minProviders,",
-		"canFewer = state.minProvidersLowerBound < state.minProviders,",
-		"canMore = state.minProviders < state.minProvidersUpperBound,",
+		"value = snapshot.minProviders.toInt(),",
+		"canFewer = snapshot.minProvidersLowerBound < snapshot.minProviders,",
+		"canMore = snapshot.minProviders < snapshot.minProvidersUpperBound,",
 		"step = viewModel::stepMinProviders,",
 		"R.string.advanced_max_providers",
-		"value = state.maxProviders,",
-		"canFewer = state.maxProvidersLowerBound < state.maxProviders,",
-		"canMore = state.maxProviders < state.maxProvidersUpperBound,",
+		"value = snapshot.maxProviders.toInt(),",
+		"canFewer = snapshot.maxProvidersLowerBound < snapshot.maxProviders,",
+		"canMore = snapshot.maxProviders < snapshot.maxProvidersUpperBound,",
 		"step = viewModel::stepMaxProviders,",
 		"R.string.advanced_providers_note",
 	)
@@ -313,43 +344,59 @@ func TestAdvancedEditorSections(t *testing.T) {
 	)
 	speed := advancedFunction(t, ui, "private fun AdvancedSpeedCheckSection(")
 	advancedContainsInOrder(t, "the speed check", speed,
-		"val running = speedCheck?.running == true",
-		"val connected = speedCheck?.connected == true",
-		"val rows = speedCheck?.rows.orEmpty()",
+		"val button = snapshot.speedButton",
+		"val stopping = button == Sdk.ProviderSpeedButtonStop",
+		"val rows = advancedSpeedRows(snapshot.speedRows)",
 		"R.string.advanced_speed_check",
 		"R.string.advanced_speed_check_note",
-		"onClick = if (running) stop else test,",
-		"enabled = running || (speedCheck != null && connected && rows.isNotEmpty()),",
+		"onClick = if (stopping) stop else test,",
+		"enabled = button != Sdk.ProviderSpeedButtonDisabled,",
 		"R.string.advanced_speed_stop else R.string.advanced_test_providers",
-		"if (speedCheck == null) {",
-		"} else if (!connected) {",
+		"if (!snapshot.speedConnected) {",
 		"R.string.advanced_speed_connect_first",
 		"} else if (rows.isEmpty()) {",
 		"R.string.conn_finding_providers",
 		"} else {",
-		"AdvancedSpeedRow(row, running)",
-		"val canRemove = speedCheck?.hasSlowProviders == true && !running",
+		"AdvancedSpeedCheckRow(row)",
+		"val canRemove = snapshot.speedHasSlowProviders",
 		"TextButton(onClick = removeSlow, enabled = canRemove) {",
 		"R.string.advanced_remove_slow_providers",
 	)
-	// the carriers, with their providers
+	// the carriers: Any, then the snapshot's, each with its providers and
+	// marked when it is the one chosen; a spinner while they are asked for,
+	// and the shared error with Try again when the ask failed
 	carriers := advancedFunction(t, ui, "private fun AdvancedCarrierPicker(")
 	advancedContainsInOrder(t, "the carrier picker", carriers,
-		`val any = CarrierChoice(carrierId = "", carrierName = "", providerCount = 0)`,
-		"for (carrier in listOf(any) + carriers) {",
-		"selected = carrier.carrierId == carrierId,",
 		"R.string.advanced_carrier_any",
-		"id = R.plurals.widget_provider_count,",
-		"count = carrier.providerCount,",
+		"selected = snapshot.carrierId.isEmpty(),",
+		`choose = { choose("", "") },`,
+		"for (carrier in advancedCarriers(snapshot.carriers)) {",
+		"providerCount = carrier.providerCount.toInt(),",
+		"selected = carrier.selected,",
+		"choose = { choose(carrier.carrierId, carrier.name) },",
+		"if (snapshot.carriersLoading) {",
+		"R.string.loading",
+		"} else if (snapshot.carriersFailed) {",
+		"R.string.load_failed",
+		"TextButton(onClick = reload) {",
+		"R.string.try_again",
 	)
-	if !strings.Contains(sheet, "LaunchedEffect(selectedLocation) {\n            viewModel.loadCarriers(selectedLocation)") {
-		t.Error("the carrier picker does not ask for the carriers of the connection's location")
+	choice := advancedFunction(t, ui, "private fun AdvancedCarrierChoice(")
+	advancedContainsInOrder(t, "a carrier choice", choice,
+		"selected = selected,",
+		"if (providerCount != null) {",
+		"id = R.plurals.widget_provider_count,",
+		"count = providerCount,",
+	)
+	// the panel asks for the carriers of the connect location: the editor none
+	if advancedHasName(ui, "loadCarriers") || strings.Contains(ui, "LaunchedEffect(selectedLocation)") {
+		t.Error("the editor still asks for the carriers itself")
 	}
 }
 
 // Without Pro, turning on residential exits only or unique IP opens the
 // app's upgrade screen (its feature gate entry); turning one off needs no Pro.
-// The sdk's exit filter status explains an exit type it cannot meet.
+// The snapshot's exit filter status explains an exit type the sdk cannot meet.
 func TestAdvancedExitTypeIsPro(t *testing.T) {
 	ui := advancedKotlin(t, "ui/connect/AdvancedSettings.kt")
 	exit := advancedFunction(t, ui, "private fun AdvancedExitTypeSection(")
@@ -358,17 +405,17 @@ func TestAdvancedExitTypeIsPro(t *testing.T) {
 		"badge = { AdvancedProBadge() },",
 		"R.string.advanced_residential_only",
 		"R.string.advanced_residential_only_note",
-		"checked = state.residentialOnly,",
-		"if (isPro || state.residentialOnly) {",
-		"setResidentialOnly(!state.residentialOnly)",
+		"checked = snapshot.residentialOnly,",
+		"if (isPro || snapshot.residentialOnly) {",
+		"setResidentialOnly(!snapshot.residentialOnly)",
 		`upgrade("")`,
 		"R.string.advanced_unique_ip",
 		"R.string.advanced_unique_ip_note",
-		"checked = state.uniqueIp,",
-		"if (isPro || state.uniqueIp) {",
-		"setUniqueIp(!state.uniqueIp)",
+		"checked = snapshot.uniqueIp,",
+		"if (isPro || snapshot.uniqueIp) {",
+		"setUniqueIp(!snapshot.uniqueIp)",
 		"upgrade(Sdk.PaywallFeatureUniqueExit)",
-		"when (exitFilterStatus) {",
+		"when (snapshot.exitFilterStatus) {",
 		"Sdk.ExitFilterStatusUpgradeRequired -> {",
 		"AdvancedStatus(stringResource(id = R.string.advanced_residential_requires_pro))",
 		`TextButton(onClick = { upgrade("") }) {`,
@@ -388,14 +435,19 @@ func TestAdvancedExitTypeIsPro(t *testing.T) {
 	}
 }
 
-// Fixed IP's backup: None, or a place or exit from the locations list; the sdk
-// decides what can be one, and best available leaves none.
+// Fixed IP's backup: None, or a place or exit from the locations list; the
+// sdk decides what can be one (a location that cannot be one, best available,
+// changes nothing).
 func TestAdvancedFixedIpBackup(t *testing.T) {
 	ui := advancedKotlin(t, "ui/connect/AdvancedSettings.kt")
 	sheet := advancedFunction(t, ui, "fun AdvancedSettingsSheet(")
-	if !strings.Contains(sheet, "viewModel.setFixedIpBackup(location?.takeIf { viewModel.canBeFixedIpBackup(it) })") {
-		t.Error("the backup picker does not ask the sdk what can be Fixed IP's backup")
-	}
+	advancedContainsInOrder(t, "the backup's choice", sheet,
+		"AdvancedBackupPicker(",
+		"backup = snapshot.fixedIpBackup,",
+		"choose = { location ->",
+		"viewModel.setFixedIpBackup(location)",
+		"backupPickerOpen = false",
+	)
 	picker := advancedFunction(t, ui, "private fun AdvancedBackupPicker(")
 	advancedContainsInOrder(t, "the backup picker", picker,
 		"R.string.advanced_backup_exit",
@@ -406,48 +458,56 @@ func TestAdvancedFixedIpBackup(t *testing.T) {
 		"connect = choose,",
 	)
 	model := advancedKotlin(t, "ui/connect/AdvancedSettingsViewModel.kt")
-	if !strings.Contains(model, "fun canBeFixedIpBackup(location: ConnectLocation): Boolean = Sdk.canBeFixedIpBackup(location)") {
-		t.Error("the view model does not ask the sdk what can be Fixed IP's backup")
+	if !strings.Contains(advancedFunction(t, model, "fun setFixedIpBackup("), "controller?.setFixedIpBackup(location)") {
+		t.Error("Fixed IP's backup is not the panel's to set")
+	}
+	for name, source := range map[string]string{"AdvancedSettings.kt": ui, "AdvancedSettingsViewModel.kt": model} {
+		if strings.Contains(source, "canBeFixedIpBackup") {
+			t.Errorf("%s decides itself what can be Fixed IP's backup", name)
+		}
 	}
 }
 
-// Every value is the sdk's: each change is a LocalState call, off the main
-// thread, one at a time in order; a stepper step reads the stored count when
-// it runs. The state is read again when the sdk's listener fires and when the
-// device changes. The app keeps no count or bound of its own.
+// Every value is the panel's (the sdk's AdvancedSettingsViewController): each
+// change is its action, which returns at once and runs on its goroutine in
+// the order made, a stepper step counting from the count when it runs; each
+// snapshot reaches the main thread from its listener, and only the current
+// controller's. The app keeps no count or bound of its own.
 func TestAdvancedValuesAreTheSdks(t *testing.T) {
 	model := advancedKotlin(t, "ui/connect/AdvancedSettingsViewModel.kt")
+	actions := map[string]string{
+		"fun stepMinProviders(step: Int)":                        "controller?.stepMinProviders(step.toLong())",
+		"fun stepMaxProviders(step: Int)":                        "controller?.stepMaxProviders(step.toLong())",
+		"fun setResidentialOnly(residentialOnly: Boolean)":       "controller?.setResidentialOnly(residentialOnly)",
+		"fun setUniqueIp(uniqueIp: Boolean)":                     "controller?.setUniqueIp(uniqueIp)",
+		"fun setCarrier(carrierId: String, carrierName: String)": "controller?.setCarrier(carrierId, carrierName)",
+		"fun setFixedIpBackup(location: ConnectLocation?)":       "controller?.setFixedIpBackup(location)",
+		"fun resetToDefaults()":                                  "controller?.resetToDefaults()",
+		"fun reloadCarriers()":                                   "controller?.reloadCarriers()",
+		"fun testConnectedProviders()":                           "controller?.testConnectedProviders()",
+		"fun stopTest()":                                         "controller?.stopTest()",
+		"fun removeSlowProviders()":                              "controller?.removeSlowProviders()",
+		"fun removeProvider(clientId: String)":                   "controller?.removeProvider(clientId)",
+	}
+	for declaration, call := range actions {
+		body := advancedFunction(t, model, declaration)
+		if !strings.Contains(body, call) {
+			t.Errorf("%s is not the panel's action: %s", declaration, body)
+		}
+	}
 	for _, line := range []string{
-		"private val sdkWork = Channel<() -> Unit>(Channel.UNLIMITED)",
-		"viewModelScope.launch(Dispatchers.IO) {",
-		"for (work in sdkWork) {",
-		"deviceManager.asyncLocalState?.localState?.let(work)",
-		"localState?.addAdvancedProviderSettingsChangeListener {",
-		"reload()",
-		"removeDeviceChangeListener = deviceManager.addDeviceChangeListener {",
+		"val vc = device.openAdvancedSettingsViewController() ?: return",
+		"controllerSub = vc.addListener { next ->",
 		"viewModelScope.launch(Dispatchers.Main) {",
-		"localState.setMinProviders(localState.minProviders + step)",
-		"localState.setMaxProviders(localState.maxProviders + step)",
-		"localState.setResidentialOnly(residentialOnly)",
-		"localState.setUniqueIp(uniqueIp)",
-		"localState.setCarrier(carrierId, carrierName)",
-		"localState.setFixedIpBackup(location)",
-		"localState.resetAdvancedToDefaults()",
-		"minProviders = localState.minProviders.toInt(),",
-		"maxProviders = localState.maxProviders.toInt(),",
-		"minProvidersLowerBound = localState.minProvidersLowerBound.toInt(),",
-		"minProvidersUpperBound = localState.minProvidersUpperBound.toInt(),",
-		"maxProvidersLowerBound = localState.maxProvidersLowerBound.toInt(),",
-		"maxProvidersUpperBound = localState.maxProvidersUpperBound.toInt(),",
-		"residentialOnly = localState.residentialOnly,",
-		"uniqueIp = localState.uniqueIp,",
-		"carrierId = localState.carrierId,",
-		"carrierName = localState.carrierName,",
-		"fixedIpBackup = localState.fixedIpBackup,",
-		"advancedSub?.close()",
-		"exitFilterSub?.close()",
-		"closeSpeedCheck()",
-		"sdkWork.close()",
+		"if (controller === vc) {",
+		"snapshot = next",
+		"snapshot = vc.snapshot",
+		"removeDeviceChangeListener = deviceManager.addDeviceChangeListener {",
+		"if (editorOpen && deviceManager.device !== controllerDevice) {",
+		"controllerSub?.close()",
+		"vc.stop()",
+		"device?.closeViewController(vc)",
+		"chipReads.close()",
 	} {
 		if !strings.Contains(model, line) {
 			t.Errorf("AdvancedSettingsViewModel lost %q", line)
@@ -552,50 +612,6 @@ func TestAdvancedStringsAreInTheCatalogs(t *testing.T) {
 	}
 }
 
-// The sdk's milestone 2 (sdk b01066b9): the exit filter status from the device
-// and its listener, the carriers from Api.FindProviderCarriers for the
-// connection's location, and the speed check's view controller, held while
-// the editor is open and read again on every signal. The speed shows in Mbps
-// (bytes per second times 8 over a million); every rule (slow, what to remove)
-// is the sdk's.
-func TestAdvancedMilestoneTwo(t *testing.T) {
-	model := advancedKotlin(t, "ui/connect/AdvancedSettingsViewModel.kt")
-	for _, line := range []string{
-		"var exitFilterStatus by mutableStateOf(Sdk.ExitFilterStatusNone)",
-		"exitFilterSub = device?.addExitFilterStatusChangeListener { status ->",
-		"val status = device.exitFilterStatus",
-		"api.findProviderCarriers(Sdk.findProviderCarriersArgsForLocation(location)) { result, err ->",
-		"carrierName = carrier.name,",
-		"providerCount = carrier.providerCount.toInt(),",
-		"if (request == carriersRequest) {",
-		"val vc = device.openProviderSpeedCheckViewController() ?: return",
-		"speedCheckSub = vc.addListener {",
-		"reloadSpeedCheck(vc)",
-		"vc.start()",
-		"vc.stop()",
-		"device?.closeViewController(vc)",
-		"running = vc.running,",
-		"tested = vc.tested,",
-		"hasSlowProviders = vc.hasSlowProviders,",
-		"latencyMillis = if (result.hasLatency) result.latencyMillis.roundToInt() else null,",
-		"speedMbps = if (result.hasSpeed) (result.speedBytesPerSecond * 8 / 1e6).roundToInt() else null,",
-		"slow = result.slow,",
-		"sdkWork.trySend { vc.testConnectedProviders() }",
-		"sdkWork.trySend { vc.removeSlowProviders() }",
-	} {
-		if !strings.Contains(model, line) {
-			t.Errorf("AdvancedSettingsViewModel lost %q", line)
-		}
-	}
-	// both drawer arrangements give the editor the connection's location
-	actions := advancedKotlin(t, "ui/connect/ConnectActions.kt")
-	screen := advancedKotlin(t, "ui/connect/ConnectScreen.kt")
-	if !strings.Contains(actions, "selectedLocation = selectedLocation,\n                    )") ||
-		!strings.Contains(screen, "selectedLocation = connectViewModel.selectedLocation,") {
-		t.Error("the Advanced row does not get the connection's location")
-	}
-}
-
 // A removed provider's row is the sdk's to drop (support inbox 10222): the
 // provider list trims nothing of its own.
 func TestAdvancedRemovedProviderIsTheSdks(t *testing.T) {
@@ -609,11 +625,13 @@ func TestAdvancedRemovedProviderIsTheSdks(t *testing.T) {
 // Unique IP (sdk e51de52c): its two statuses, which the sdk puts ahead of the
 // residential and carrier ones, and the Carrier and Fixed IP backup rows
 // greyed out with a note while it is on, since the sdk ignores both then.
+// The snapshot has no field of its own for that yet, so the rows read its
+// UniqueIp.
 func TestAdvancedUniqueIp(t *testing.T) {
 	ui := advancedKotlin(t, "ui/connect/AdvancedSettings.kt")
 	exit := advancedFunction(t, ui, "private fun AdvancedExitTypeSection(")
 	advancedContainsInOrder(t, "the exit type's statuses", exit,
-		"when (exitFilterStatus) {",
+		"when (snapshot.exitFilterStatus) {",
 		"Sdk.ExitFilterStatusNoUniqueSupply ->",
 		"AdvancedStatus(stringResource(id = R.string.advanced_no_unique_supply))",
 		"Sdk.ExitFilterStatusUniqueRateLimited ->",
@@ -622,13 +640,13 @@ func TestAdvancedUniqueIp(t *testing.T) {
 	sheet := advancedFunction(t, ui, "fun AdvancedSettingsSheet(")
 	advancedContainsInOrder(t, "the carrier and the backup", sheet,
 		"label = stringResource(id = R.string.advanced_carrier),",
-		"enabled = !state.uniqueIp,",
-		"if (state.uniqueIp) {",
+		"enabled = !snapshot.uniqueIp,",
+		"if (snapshot.uniqueIp) {",
 		"AdvancedNote(stringResource(id = R.string.advanced_unused_with_unique_ip))",
-		"} else if (viewModel.exitFilterStatus == Sdk.ExitFilterStatusCarrierUnsupported) {",
+		"} else if (snapshot.exitFilterStatus == Sdk.ExitFilterStatusCarrierUnsupported) {",
 		"label = stringResource(id = R.string.advanced_backup_exit),",
-		"enabled = fixedIp && !state.uniqueIp,",
-		"if (state.uniqueIp) R.string.advanced_unused_with_unique_ip else R.string.advanced_fixed_ip_backup_note",
+		"enabled = snapshot.fixedIpBackupAvailable && fixedIp && !snapshot.uniqueIp,",
+		"if (snapshot.uniqueIp) R.string.advanced_unused_with_unique_ip else R.string.advanced_fixed_ip_backup_note",
 	)
 	row := advancedFunction(t, ui, "private fun AdvancedLinkRow(")
 	for _, line := range []string{
@@ -649,106 +667,57 @@ func TestAdvancedUniqueIp(t *testing.T) {
 // all the providers, and status updates in real time as the checks are
 // running. there should be a remove icon next to each result to remove that
 // provider, or use our normal swipe to reveal remove icon gesture on each
-// result"). The sdk (sdk 7118bd0a) has a row for every connected provider from
-// the start, in an order a test keeps, each with its state (waiting, testing
-// its latency, testing its speed, done, no answer) and its latency and speed
-// as they are measured; its listener fires on every change, and RemoveProvider
-// drops a row at once. The editor shows the rows as soon as it opens, named as
-// the provider list names a provider, each with its status until it is done
-// and then its latency and speed, in the sdk's order; a row swipes to reveal
+// result"). The panel's snapshot (sdk AdvancedSettingsViewController) has a
+// row for every connected provider from the start, in an order a test keeps,
+// each with its place (joined as the provider list joins it), its state, its
+// latency and speed as they are measured, and whether RemoveProvider applies;
+// RemoveProvider drops a row at once. The editor shows the rows as soon as it
+// opens, in the snapshot's order; a row the sdk can remove swipes to reveal
 // the provider list's remove, and TalkBack offers it as the row's action.
-// With no connection (the sdk's GetConnected, sdk b4eaf673) it says to connect
-// first, and while a connection finds its providers it says so; both in place
-// of the rows, with Test off.
+// With no connection it says to connect first, and while a connection finds
+// its providers it says so; both in place of the rows.
 func TestAdvancedSpeedCheckRows(t *testing.T) {
-	model := advancedKotlin(t, "ui/connect/AdvancedSettingsViewModel.kt")
-	advancedContainsInOrder(t, "the row states", model,
-		"enum class ProviderSpeedRowState {",
-		"WAITING,",
-		"TESTING_LATENCY,",
-		"TESTING_SPEED,",
-		"DONE,",
-		"NO_ANSWER,",
-		"fun providerSpeedRowState(state: String?): ProviderSpeedRowState = when (state) {",
-		"Sdk.ProviderSpeedStateTestingLatency -> ProviderSpeedRowState.TESTING_LATENCY",
-		"Sdk.ProviderSpeedStateTestingSpeed -> ProviderSpeedRowState.TESTING_SPEED",
-		"Sdk.ProviderSpeedStateDone -> ProviderSpeedRowState.DONE",
-		"Sdk.ProviderSpeedStateNoAnswer -> ProviderSpeedRowState.NO_ANSWER",
-		"else -> ProviderSpeedRowState.WAITING",
-		"data class ProviderSpeedRow(",
-		"val clientId: String,",
-		"val place: String,",
-		"val state: ProviderSpeedRowState,",
-		"data class ProviderSpeedCheckState(",
-		"val connected: Boolean,",
-	)
-	// not connected: the sdk's signal, read again on every change
-	if !strings.Contains(model, "connected = vc.connected,") {
-		t.Error("the speed check does not read the sdk's connected signal")
-	}
-	if strings.Contains(advancedKotlin(t, "ui/connect/AdvancedSettings.kt"), "advanced_speed_check_empty") {
+	ui := advancedKotlin(t, "ui/connect/AdvancedSettings.kt")
+	if strings.Contains(ui, "advanced_speed_check_empty") {
 		t.Error("the speed check still says to run a test before its rows show")
 	}
-	reload := advancedFunction(t, model, "private fun reloadSpeedCheck(")
-	advancedContainsInOrder(t, "the rows' read", reload,
-		"val results = vc.results",
-		"for (i in 0 until (results?.len() ?: 0L)) {",
-		"clientId = result.clientId?.idStr ?: continue,",
-		"place = providerPlaceLabel(",
-		"city = result.city.orEmpty(),",
-		"region = result.region.orEmpty(),",
-		"country = result.country.orEmpty(),",
-		"state = providerSpeedRowState(result.state),",
-		"latencyMillis = if (result.hasLatency) result.latencyMillis.roundToInt() else null,",
-	)
-	// the sdk's order, as it is: the rows never reorder
-	for _, reorder := range []string{"sorted", "sortBy", "sortWith", "reversed", "shuffled", "groupBy"} {
-		if strings.Contains(reload, reorder) {
-			t.Errorf("the speed check reorders its rows (%s)", reorder)
-		}
-	}
-	remove := advancedFunction(t, model, "fun removeSpeedCheckProvider(")
-	if !strings.Contains(remove, "fun removeSpeedCheckProvider(clientId: String)") || !strings.Contains(remove, "sdkWork.trySend { vc.removeProvider(clientId) }") {
-		t.Errorf("a row's remove is not the sdk's RemoveProvider: %s", remove)
-	}
-
-	// named as the provider list names a provider
-	list := advancedKotlin(t, "ui/connect/providerlocations/ProviderLocationsScreen.kt")
-	for _, line := range []string{
-		"fun placeLabel(row: ProviderLocationRow): String =\n    providerPlaceLabel(city = row.city, region = row.region, country = row.country)",
-		"fun providerPlaceLabel(city: String, region: String, country: String): String =\n    listOf(city, region, country)",
-		"placeLabel(row).ifEmpty { stringResource(R.string.provider_location_unknown) }",
-	} {
-		if !strings.Contains(list, line) {
-			t.Errorf("the provider list lost %q", line)
-		}
-	}
-
-	ui := advancedKotlin(t, "ui/connect/AdvancedSettings.kt")
 	speed := advancedFunction(t, ui, "private fun AdvancedSpeedCheckSection(")
 	// the rows show from the start, not once a test has run
 	if strings.Contains(speed, "tested") {
 		t.Error("the speed check waits for a test before it shows its rows")
 	}
 	advancedContainsInOrder(t, "the speed check's rows", speed,
+		"val rows = advancedSpeedRows(snapshot.speedRows)",
 		"val removeLabel = stringResource(id = R.string.advanced_remove_provider)",
 		"rows.forEach { row ->",
-		"key(row.clientId) {",
+		"val clientId = row.clientId?.idStr.orEmpty()",
+		"key(clientId) {",
+		"if (row.removable) {",
 		"SwipeToRevealRow(",
-		"onAction = { removeProvider(row.clientId) },",
+		"onAction = { removeProvider(clientId) },",
 		"accessibilityLabel = removeLabel,",
 		"mergeDescendants = true,",
 		"containerColor = SheetCardBackground,",
-		"AdvancedSpeedRow(row, running)",
+		"AdvancedSpeedCheckRow(row)",
 	)
-	if !strings.Contains(ui, "removeProvider = viewModel::removeSpeedCheckProvider,") {
+	// the snapshot's order, as it is: the rows never reorder
+	model := advancedKotlin(t, "ui/connect/AdvancedSettingsViewModel.kt")
+	if !strings.Contains(model, "fun advancedSpeedRows(rows: AdvancedSpeedRowList?): List<AdvancedSpeedRow> =\n    (0 until (rows?.len() ?: 0L)).mapNotNull { rows?.get(it) }") {
+		t.Error("the rows are not the snapshot's, whole and in its order")
+	}
+	for _, reorder := range []string{"sorted", "sortBy", "sortWith", "reversed", "shuffled", "groupBy"} {
+		if strings.Contains(speed, reorder) || strings.Contains(model, reorder) {
+			t.Errorf("the speed check reorders its rows (%s)", reorder)
+		}
+	}
+	if !strings.Contains(ui, "removeProvider = viewModel::removeProvider,") {
 		t.Error("the editor does not wire a row's remove")
 	}
-	row := advancedFunction(t, ui, "private fun AdvancedSpeedRow(")
+	row := advancedFunction(t, ui, "private fun AdvancedSpeedCheckRow(")
 	advancedContainsInOrder(t, "a speed check row", row,
 		"val place = row.place.ifEmpty { stringResource(id = R.string.provider_location_unknown) }",
-		"R.string.dns_lookup_latency, it",
-		"R.string.provide_share_speed_mbps, it",
+		"R.string.dns_lookup_latency, row.latencyMillis.toInt()",
+		"R.string.provide_share_speed_mbps, row.speedMbps.toInt()",
 		"R.string.advanced_speed_no_answer",
 		".heightIn(min = 48.dp)",
 	)
@@ -790,58 +759,26 @@ func TestAdvancedSpeedCheckRows(t *testing.T) {
 // there is no active measurement and a pending value, show the indefinite
 // spinner. the spinner should be aligned to the right side of the row. i
 // want a clean and thoughtful complete layout for both values"). The place on
-// line 1 in the primary text; "42 ms · 24 Mbps" on line 2 in the secondary
-// text with tabular figures, a pending value a dash with its unit kept;
-// faint before any measure with no test running; the warning color and Slow
-// for a slow provider; No answer in its place for a provider that answered no
-// ping. One indicator at the right edge in a 20dp box always reserved: a ring
-// with the measure's progress while it is taken, the spinner while a running
-// test has yet to take a value, and nothing otherwise. TalkBack reads the row
+// line 1 in the primary text; "42 ms · 24 Mbps" on line 2 in tabular figures,
+// a pending value a dash with its unit kept, in the row's tone; Slow for a
+// slow provider, and No answer in its place for a provider that answered no
+// ping. The indicator and the tone are the sdk's (the snapshot's Indicator,
+// IndicatorProgress and Tone): at the right edge in a 20dp box always
+// reserved, the ring with its progress, the indeterminate spinner, a dash for
+// a row the running test does not measure, or nothing. TalkBack reads the row
 // as one item, the place and then the state or the values, in the existing
-// strings. The per-measure rings and dashes are gone.
+// strings.
 func TestAdvancedSpeedCheckRowLayout(t *testing.T) {
 	model := advancedKotlin(t, "ui/connect/AdvancedSettingsViewModel.kt")
-	for _, gone := range []string{"SpeedMeasure", "fun latencyMeasure(", "fun speedMeasure("} {
-		if strings.Contains(model, gone) {
-			t.Errorf("AdvancedSettingsViewModel.kt still has the per-measure %q", gone)
+	ui := advancedKotlin(t, "ui/connect/AdvancedSettings.kt")
+	// no indicator or tone rule of the app's own
+	for _, gone := range []string{"SpeedMeasure", "fun latencyMeasure(", "fun speedMeasure(", "speedRowIndicator", "speedLineTone", "SpeedRowIndicator", "SpeedLineTone", "SpeedMetric"} {
+		for name, source := range map[string]string{"AdvancedSettingsViewModel.kt": model, "AdvancedSettings.kt": ui} {
+			if strings.Contains(source, gone) {
+				t.Errorf("%s still decides a row's drawing itself (%q)", name, gone)
+			}
 		}
 	}
-	// the indicator, one state at a time
-	advancedContainsInOrder(t, "the row's indicator", model,
-		"enum class SpeedMetric { LATENCY, SPEED }",
-		"sealed interface SpeedRowIndicator {",
-		"data class Measuring(val metric: SpeedMetric, val progress: Float) : SpeedRowIndicator",
-		"data object Queued : SpeedRowIndicator",
-		"data object None : SpeedRowIndicator",
-		"fun speedRowIndicator(row: ProviderSpeedRow, running: Boolean): SpeedRowIndicator = when {",
-		// testing its latency: the ring with the latency's progress
-		"row.state == ProviderSpeedRowState.TESTING_LATENCY ->",
-		"SpeedRowIndicator.Measuring(SpeedMetric.LATENCY, row.latencyProgress.coerceIn(0f, 1f))",
-		// testing its speed: the ring with the speed's progress
-		"row.state == ProviderSpeedRowState.TESTING_SPEED ->",
-		"SpeedRowIndicator.Measuring(SpeedMetric.SPEED, row.speedProgress.coerceIn(0f, 1f))",
-		// a running test, a value pending and no measure taken: the spinner
-		"running && row.state == ProviderSpeedRowState.WAITING && (row.latencyMillis == null || row.speedMbps == null) ->",
-		"SpeedRowIndicator.Queued",
-		// done, no answer, idle: nothing
-		"else -> SpeedRowIndicator.None",
-	)
-	// the values line's tone, one state at a time
-	advancedContainsInOrder(t, "the values line's tone", model,
-		"enum class SpeedLineTone { NORMAL, FAINT, WARNING }",
-		"fun speedLineTone(row: ProviderSpeedRow, running: Boolean): SpeedLineTone = when {",
-		"row.state == ProviderSpeedRowState.NO_ANSWER -> SpeedLineTone.WARNING",
-		"row.state == ProviderSpeedRowState.DONE && row.slow -> SpeedLineTone.WARNING",
-		"!running && row.latencyMillis == null && row.speedMbps == null &&",
-		"row.state != ProviderSpeedRowState.TESTING_LATENCY && row.state != ProviderSpeedRowState.TESTING_SPEED ->",
-		"SpeedLineTone.FAINT",
-		"else -> SpeedLineTone.NORMAL",
-	)
-	if !strings.Contains(model, "latencyProgress = result.latencyProgress.toFloat(),") || !strings.Contains(model, "speedProgress = result.speedProgress.toFloat(),") {
-		t.Error("the rows do not read the sdk's progress")
-	}
-
-	ui := advancedKotlin(t, "ui/connect/AdvancedSettings.kt")
 	for _, gone := range []string{"AdvancedSpeedMeasureCell", "SpeedIndicatorSize", "AdvancedTableHeading", "AdvancedTableCell"} {
 		if strings.Contains(ui, gone) {
 			t.Errorf("AdvancedSettings.kt still has %q", gone)
@@ -853,19 +790,20 @@ func TestAdvancedSpeedCheckRowLayout(t *testing.T) {
 	if !strings.Contains(ui, `private fun pendingValue(format: String): String = format.replace(Regex("%(\\d+\\$)?d"), "—")`) {
 		t.Error("a pending value is not a dash with its unit kept")
 	}
-	row := advancedFunction(t, ui, "private fun AdvancedSpeedRow(")
+	row := advancedFunction(t, ui, "private fun AdvancedSpeedCheckRow(")
 	advancedContainsInOrder(t, "the row's values line", row,
-		"val indicator = speedRowIndicator(row, running)",
-		"val tone = speedLineTone(row, running)",
+		"val noAnswer = row.state == Sdk.ProviderSpeedStateNoAnswer",
+		"val progress = row.indicatorProgress.toFloat()",
 		"val latencyText = latencyValue ?: pendingValue(stringResource(id = R.string.dns_lookup_latency))",
 		"val speedText = speedValue ?: pendingValue(stringResource(id = R.string.provide_share_speed_mbps))",
 		// no answer replaces the line; slow appends Slow; else the two values
-		"row.state == ProviderSpeedRowState.NO_ANSWER -> noAnswer",
-		`row.state == ProviderSpeedRowState.DONE && row.slow -> "$latencyText · $speedText · $slow"`,
+		"noAnswer -> noAnswerText",
+		`row.slow -> "$latencyText · $speedText · $slow"`,
 		`else -> "$latencyText · $speedText"`,
-		"SpeedLineTone.WARNING -> Amber",
-		"SpeedLineTone.FAINT -> TextFaint",
-		"SpeedLineTone.NORMAL -> TextMuted",
+		"val lineColor = when (row.tone) {",
+		"Sdk.ProviderSpeedToneWarning -> Amber",
+		"Sdk.ProviderSpeedToneFaint -> TextFaint",
+		"else -> TextMuted",
 	)
 	advancedContainsInOrder(t, "the row's spoken words", row,
 		"val latencyLabel = stringResource(id = R.string.advanced_latency)",
@@ -874,11 +812,12 @@ func TestAdvancedSpeedCheckRowLayout(t *testing.T) {
 		"val testingLatency = stringResource(id = R.string.advanced_speed_testing_latency)",
 		"val testingSpeed = stringResource(id = R.string.advanced_speed_testing_speed)",
 		"add(place)",
-		"is SpeedRowIndicator.Measuring -> {",
-		"val testing = if (indicator.metric == SpeedMetric.LATENCY) testingLatency else testingSpeed",
-		`add("$testing ${NumberFormat.getPercentInstance().format(indicator.progress.toDouble())}")`,
-		"SpeedRowIndicator.Queued -> add(waiting)",
-		"add(noAnswer)",
+		"when (row.indicator) {",
+		"Sdk.ProviderSpeedIndicatorRing -> {",
+		"val testing = if (row.state == Sdk.ProviderSpeedStateTestingSpeed) testingSpeed else testingLatency",
+		`add("$testing ${NumberFormat.getPercentInstance().format(progress.toDouble())}")`,
+		"Sdk.ProviderSpeedIndicatorSpinner -> add(waiting)",
+		"add(noAnswerText)",
 		`latencyValue?.let { add("$latencyLabel $it") }`,
 		`speedValue?.let { add("$speedLabel $it") }`,
 		"add(slow)",
@@ -903,35 +842,32 @@ func TestAdvancedSpeedCheckRowLayout(t *testing.T) {
 		// the indicator at the right edge, its box always there
 		"Spacer(modifier = Modifier.width(12.dp))",
 		"Box(modifier = Modifier.size(SpeedIndicatorBox), contentAlignment = Alignment.Center) {",
-		"is SpeedRowIndicator.Measuring -> CircularProgressIndicator(",
-		"progress = { indicator.progress },",
+		"when (row.indicator) {",
+		"Sdk.ProviderSpeedIndicatorRing -> CircularProgressIndicator(",
+		"progress = { progress },",
 		"color = ButtonBlue,",
 		"trackColor = TextMuted.copy(alpha = 0.24f),",
-		"SpeedRowIndicator.Queued -> CircularProgressIndicator(",
+		"Sdk.ProviderSpeedIndicatorSpinner -> CircularProgressIndicator(",
 		"color = ButtonBlue,",
 		"trackColor = TextMuted.copy(alpha = 0.24f),",
-		"SpeedRowIndicator.None -> {}",
+		"Sdk.ProviderSpeedIndicatorDash -> Text(",
+		"color = TextFaint,",
 	)
-	// the queued spinner is indeterminate
-	queuedAt := strings.Index(row, "SpeedRowIndicator.Queued -> CircularProgressIndicator(")
-	if queuedAt < 0 {
-		t.Fatal("the row has no queued spinner")
+	// the spinner is indeterminate
+	spinnerAt := strings.Index(row, "Sdk.ProviderSpeedIndicatorSpinner -> CircularProgressIndicator(")
+	dashAt := strings.Index(row, "Sdk.ProviderSpeedIndicatorDash -> Text(")
+	if spinnerAt < 0 || dashAt < spinnerAt {
+		t.Fatal("the row has no spinner before its dash")
 	}
-	queuedEnd := strings.Index(row[queuedAt:], "SpeedRowIndicator.None -> {}")
-	if queuedEnd < 0 {
-		t.Fatal("the row's indicator has no empty state")
-	}
-	queued := row[queuedAt : queuedAt+queuedEnd]
-	if strings.Contains(queued, "progress =") {
-		t.Error("the queued spinner shows progress")
+	if strings.Contains(row[spinnerAt:dashAt], "progress =") {
+		t.Error("the spinner shows progress")
 	}
 	// the place is always the primary text: a slow row says so on its values line
 	if strings.Contains(row, "if (row.slow) Amber else TextPrimary") {
 		t.Error("the place still turns the warning color for a slow provider")
 	}
-	// nothing after the indicator but the swipe's remove
 	section := advancedFunction(t, ui, "private fun AdvancedSpeedCheckSection(")
-	if !strings.Contains(section, "SwipeToRevealRow(") || !strings.Contains(section, "AdvancedSpeedRow(row, running)") {
+	if !strings.Contains(section, "SwipeToRevealRow(") || !strings.Contains(section, "AdvancedSpeedCheckRow(row)") {
 		t.Error("the rows lost their swipe-to-reveal remove")
 	}
 	if strings.Contains(section, "R.string.widget_provider") {
@@ -940,8 +876,9 @@ func TestAdvancedSpeedCheckRowLayout(t *testing.T) {
 }
 
 // The Fixed IP backup in every mode (owner, 2026-12-07): its section shows
-// whether Fixed IP is on or not, its row greyed out and not tappable without
-// Fixed IP, and still showing the backup or None, over the backup's note; a
+// whether Fixed IP is on or not, its row greyed out and not tappable unless
+// the snapshot says the backup applies to the mode and the drawer's Fixed IP
+// is on, and still showing the backup or None, over the backup's note; a
 // unique exit keeps its own note. No new strings.
 func TestAdvancedFixedIpBackupAlwaysShows(t *testing.T) {
 	ui := advancedKotlin(t, "ui/connect/AdvancedSettings.kt")
@@ -961,11 +898,11 @@ func TestAdvancedFixedIpBackupAlwaysShows(t *testing.T) {
 	}
 	advancedContainsInOrder(t, "the Fixed IP backup", sheet[at:],
 		"label = stringResource(id = R.string.advanced_backup_exit),",
-		"value = state.fixedIpBackup?.let { locationDisplayName(it) }",
+		"value = snapshot.fixedIpBackup?.let { locationDisplayName(it) }",
 		"?: stringResource(id = R.string.none),",
 		"onClick = { backupPickerOpen = true },",
-		"enabled = fixedIp && !state.uniqueIp,",
-		"if (state.uniqueIp) R.string.advanced_unused_with_unique_ip else R.string.advanced_fixed_ip_backup_note",
+		"enabled = snapshot.fixedIpBackupAvailable && fixedIp && !snapshot.uniqueIp,",
+		"if (snapshot.uniqueIp) R.string.advanced_unused_with_unique_ip else R.string.advanced_fixed_ip_backup_note",
 	)
 	// a disabled row greys out and takes no tap
 	row := advancedFunction(t, ui, "private fun AdvancedLinkRow(")
@@ -985,35 +922,34 @@ func TestAdvancedFixedIpBackupAlwaysShows(t *testing.T) {
 
 // Stop testing (owner, 2026-12-07: ""speed check" testing button needs to
 // turn into a "stop testing" when testing is running. There needs to be a way
-// to stop testing"): while a test runs (the sdk's GetRunning) the Test button
-// reads Stop testing in the secondary style and stops the test (the sdk's
-// StopTest); idle, it is the Test button as before, off without a connection
-// or its providers. It keeps its place and size: one button, its width the
-// card's and its height the buttons' least. TalkBack hears that a test runs
-// as its state.
+// to stop testing"): the snapshot's button says which: Stop while a test runs,
+// in the secondary style, which stops the test (the panel's StopTest); Test
+// otherwise, as before; or off without a connection or its providers. It keeps
+// its place and size: one button, its width the card's and its height the
+// buttons' least. TalkBack hears that a test runs as its state.
 func TestAdvancedSpeedCheckStop(t *testing.T) {
 	model := advancedKotlin(t, "ui/connect/AdvancedSettingsViewModel.kt")
-	stop := advancedFunction(t, model, "fun stopSpeedCheck(")
-	if !strings.Contains(stop, "val vc = speedCheckVc ?: return") || !strings.Contains(stop, "sdkWork.trySend { vc.stopTest() }") {
-		t.Errorf("Stop testing is not the sdk's StopTest: %s", stop)
+	stop := advancedFunction(t, model, "fun stopTest(")
+	if !strings.Contains(stop, "controller?.stopTest()") {
+		t.Errorf("Stop testing is not the panel's StopTest: %s", stop)
 	}
 	ui := advancedKotlin(t, "ui/connect/AdvancedSettings.kt")
-	if !strings.Contains(ui, "stop = viewModel::stopSpeedCheck,") {
+	if !strings.Contains(ui, "stop = viewModel::stopTest,") {
 		t.Error("the editor does not wire Stop testing")
 	}
 	section := advancedFunction(t, ui, "private fun AdvancedSpeedCheckSection(")
 	advancedContainsInOrder(t, "the test button", section,
-		"val running = speedCheck?.running == true",
+		"val button = snapshot.speedButton",
+		"val stopping = button == Sdk.ProviderSpeedButtonStop",
 		"val testing = stringResource(id = R.string.advanced_testing_providers)",
 		"URButton(",
-		"onClick = if (running) stop else test,",
-		"style = if (running) ButtonStyle.SECONDARY else ButtonStyle.OUTLINE,",
-		// idle, a test needs a connection and its providers; running, Stop is always on
-		"enabled = running || (speedCheck != null && connected && rows.isNotEmpty()),",
+		"onClick = if (stopping) stop else test,",
+		"style = if (stopping) ButtonStyle.SECONDARY else ButtonStyle.OUTLINE,",
+		"enabled = button != Sdk.ProviderSpeedButtonDisabled,",
 		".fillMaxWidth()",
-		".semantics { if (running) stateDescription = testing },",
-		"id = if (running) R.string.advanced_speed_stop else R.string.advanced_test_providers",
-		"color = if (running) InkBlack else TextPrimary",
+		".semantics { if (stopping) stateDescription = testing },",
+		"id = if (stopping) R.string.advanced_speed_stop else R.string.advanced_test_providers",
+		"color = if (stopping) InkBlack else TextPrimary",
 	)
 	// one button: the same one in both states, so nothing jumps
 	if strings.Count(section, "URButton(") != 1 {
@@ -1065,5 +1001,133 @@ func TestAdvancedFixedIpInEveryModeTheSdkAllows(t *testing.T) {
 		if regexp.MustCompile(`WindowType\.(AUTO|QUALITY|SPEED)\b|WindowType(Auto|Quality|Speed)\b`).MatchString(code) {
 			t.Errorf("%s decides Fixed IP by a mode of its own", name)
 		}
+	}
+}
+
+// The editor is the sdk's Advanced panel (the owner's standard, connect
+// CODESTYLE "## SDK"; sdk AdvancedSettingsViewController, 9f44b02a and
+// later). The app opens it as the editor shows and closes it as the editor
+// goes away; it draws only its snapshot and calls only its actions. The app's
+// own copies of its rules are gone:
+//   - the settings' and bounds' reads of the local state;
+//   - the exit filter status's and the speed check's subscriptions;
+//   - the carrier asks and their request counter;
+//   - the speed rows' indicator, tone, Mbps and place;
+//   - what can be Fixed IP's backup.
+//
+// Only the drawer row's chips keep the local state's summary, for now.
+func TestAdvancedEditorReadsOnlyTheController(t *testing.T) {
+	model := advancedKotlin(t, "ui/connect/AdvancedSettingsViewModel.kt")
+	ui := advancedKotlin(t, "ui/connect/AdvancedSettings.kt")
+	for _, gone := range []string{
+		"fun speedRowIndicator(", "fun speedLineTone(", "fun providerSpeedRowState(",
+		"fun loadCarriers(", "carriersRequest", "findProviderCarriers",
+		"fun openSpeedCheck(", "fun closeSpeedCheck(", "ProviderSpeedCheckViewController",
+		"addExitFilterStatusChangeListener", "exitFilterStatus",
+		"canBeFixedIpBackup",
+		"data class AdvancedSettingsState(", "data class ProviderSpeedRow(", "data class ProviderSpeedCheckState(", "data class CarrierChoice(",
+		"enum class ProviderSpeedRowState", "sealed interface SpeedRowIndicator", "enum class SpeedLineTone",
+		"minProvidersLowerBound", "minProvidersUpperBound", "maxProvidersLowerBound", "maxProvidersUpperBound", "sdkWork",
+		"* 8 / 1e6", "roundToInt", "providerPlaceLabel",
+	} {
+		if advancedHasName(model, gone) {
+			t.Errorf("AdvancedSettingsViewModel.kt keeps its own %q", gone)
+		}
+	}
+	for _, gone := range []string{
+		"speedRowIndicator", "speedLineTone", "SpeedRowIndicator", "SpeedLineTone", "ProviderSpeedRowState",
+		"CarrierChoice", "ProviderSpeedCheckState", "loadCarriers", "canBeFixedIpBackup",
+		"* 8 / 1e6", "roundToInt", "providerPlaceLabel",
+	} {
+		if advancedHasName(ui, gone) {
+			t.Errorf("AdvancedSettings.kt keeps its own %q", gone)
+		}
+	}
+
+	// the editor reads the panel's snapshot, and nothing else of the view model
+	sheet := advancedFunction(t, ui, "fun AdvancedSettingsSheet(")
+	allowed := map[string]bool{
+		"snapshot": true, "openEditor": true, "closeEditor": true,
+		"stepMinProviders": true, "stepMaxProviders": true, "setResidentialOnly": true, "setUniqueIp": true,
+		"setCarrier": true, "setFixedIpBackup": true, "resetToDefaults": true, "reloadCarriers": true,
+		"testConnectedProviders": true, "stopTest": true, "removeSlowProviders": true, "removeProvider": true,
+	}
+	for _, m := range regexp.MustCompile(`viewModel(?:\.|::)(\w+)`).FindAllStringSubmatch(sheet, -1) {
+		if !allowed[m[1]] {
+			t.Errorf("the editor reads the view model's %s, not the panel", m[1])
+		}
+	}
+	advancedContainsInOrder(t, "the editor's panel", sheet,
+		"val snapshot = viewModel.snapshot",
+		"DisposableEffect(viewModel) {",
+		"viewModel.openEditor()",
+		"onDispose { viewModel.closeEditor() }",
+	)
+
+	// the panel opens with the editor and closes as it goes
+	advancedContainsInOrder(t, "the panel's lifecycle", model,
+		"fun openEditor() {",
+		"editorOpen = true",
+		"openController()",
+		"fun closeEditor() {",
+		"editorOpen = false",
+		"closeController()",
+		"private fun openController() {",
+		"val vc = device.openAdvancedSettingsViewController() ?: return",
+		"controllerSub = vc.addListener { next ->",
+		"snapshot = next",
+		"vc.start()",
+		"snapshot = vc.snapshot",
+		"private fun closeController() {",
+		"controllerSub?.close()",
+		"snapshot = null",
+		"vc.stop()",
+		"device?.closeViewController(vc)",
+	)
+
+	// the local state only for the drawer row's chips: its summary and its listener
+	for _, m := range regexp.MustCompile(`(?i)localState\??\.(\w+)`).FindAllStringSubmatch(model, -1) {
+		switch m[1] {
+		case "localState", "advancedSummary", "addAdvancedProviderSettingsChangeListener":
+		default:
+			t.Errorf("AdvancedSettingsViewModel reads the local state's %s, beyond the row's chips", m[1])
+		}
+	}
+
+	// the panel asks for the connect location's carriers: the drawer passes the editor no location
+	for _, rel := range []string{"ui/connect/ConnectActions.kt", "ui/connect/ConnectScreen.kt"} {
+		source := advancedKotlin(t, rel)
+		at := strings.Index(source, "AdvancedSettingsRow(")
+		if at < 0 {
+			t.Fatalf("%s has no Advanced row", rel)
+		}
+		end := strings.Index(source[at:], ")")
+		if strings.Contains(source[at:at+end], "selectedLocation") {
+			t.Errorf("%s still gives the Advanced row the connection's location", rel)
+		}
+	}
+	row := advancedFunction(t, ui, "fun AdvancedSettingsRow(")
+	if strings.Contains(row, "selectedLocation") {
+		t.Error("the Advanced row still takes the connection's location")
+	}
+}
+
+// The editor draws the panel's readout as soon as the panel opens
+// (GetSnapshot right after opening), before its first event, so it never
+// opens empty; the sdk's first readout carries the local state's settings.
+// The listener's snapshots follow, each drawn as it is: the app gates none on
+// Loaded.
+func TestAdvancedEditorDrawsTheFirstSnapshotAtOnce(t *testing.T) {
+	model := advancedKotlin(t, "ui/connect/AdvancedSettingsViewModel.kt")
+	open := advancedFunction(t, model, "private fun openController(")
+	advancedContainsInOrder(t, "openController", open,
+		"val vc = device.openAdvancedSettingsViewController() ?: return",
+		"controllerSub = vc.addListener { next ->",
+		"snapshot = next",
+		"vc.start()",
+		"snapshot = vc.snapshot",
+	)
+	if strings.Contains(model, "it.loaded") || strings.Contains(model, ".loaded") {
+		t.Error("the editor waits for a loaded snapshot before it draws")
 	}
 }
