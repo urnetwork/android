@@ -56,6 +56,7 @@
     <string name="advanced_speed_connect_first">Kết nối để kiểm tra các nhà cung cấp của bạn.</string>
     <string name="advanced_speed_no_answer">Không phản hồi</string>
     <string name="advanced_speed_slow">Chậm</string>
+    <string name="advanced_speed_stop">Dừng kiểm tra</string>
     <string name="advanced_speed_testing_latency">Đang kiểm tra độ trễ…</string>
     <string name="advanced_speed_testing_speed">Đang kiểm tra tốc độ…</string>
     <string name="advanced_speed_waiting">Đang chờ</string>

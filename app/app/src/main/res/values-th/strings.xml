@@ -56,6 +56,7 @@
     <string name="advanced_speed_connect_first">เชื่อมต่อเพื่อทดสอบผู้ให้บริการของคุณ</string>
     <string name="advanced_speed_no_answer">ไม่มีการตอบสนอง</string>
     <string name="advanced_speed_slow">ช้า</string>
+    <string name="advanced_speed_stop">หยุดการทดสอบ</string>
     <string name="advanced_speed_testing_latency">กำลังทดสอบความหน่วง…</string>
     <string name="advanced_speed_testing_speed">กำลังทดสอบความเร็ว…</string>
     <string name="advanced_speed_waiting">กำลังรอ</string>

@@ -56,6 +56,7 @@
     <string name="advanced_speed_connect_first">Připojte se, abyste mohli otestovat poskytovatele.</string>
     <string name="advanced_speed_no_answer">Bez odpovědi</string>
     <string name="advanced_speed_slow">Pomalý</string>
+    <string name="advanced_speed_stop">Zastavit testování</string>
     <string name="advanced_speed_testing_latency">Testování latence…</string>
     <string name="advanced_speed_testing_speed">Testování rychlosti…</string>
     <string name="advanced_speed_waiting">Čeká</string>
