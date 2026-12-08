@@ -10,7 +10,6 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.bringyour.network.NetworkSpaceManagerProvider
 import com.bringyour.network.ui.components.referral.ReferralCodeInputController
-import com.bringyour.network.ui.components.referral.apiReferralCodeChecker
 import com.bringyour.sdk.NetworkCreateArgs
 import com.bringyour.sdk.NetworkNameCheckListener
 import com.bringyour.sdk.NetworkNameValidationViewController
@@ -101,12 +100,13 @@ class LoginCreateNetworkViewModel @Inject constructor(
     }
 
     /**
-     * The optional referral code, always visible above Continue: typing
-     * checks it, and the create call carries [ReferralCodeInputController.createCode].
+     * The optional referral code, always visible above Continue: the sdk
+     * checks it as it is typed, and the create call carries
+     * [ReferralCodeInputController.createCode].
      */
     val referralInput = ReferralCodeInputController(
         viewModelScope,
-        apiReferralCodeChecker { networkSpaceManagerProvider.getNetworkSpace()?.api },
+        networkSpaceManagerProvider.getNetworkSpace()?.api,
     )
 
     var networkNameSupportingText by mutableStateOf("")
@@ -152,9 +152,8 @@ class LoginCreateNetworkViewModel @Inject constructor(
         args.productUpdatesOptOut = !productUpdates
         args.verifyOtpNumeric = true
 
-        referralInput.createCode?.let { code ->
-            args.referralCode = code
-        }
+        // the sdk's code, as is: "" for none
+        args.referralCode = referralInput.createCode
 
         when(params) {
             is LoginCreateNetworkParams.LoginCreateUserAuthParams -> {
@@ -200,5 +199,6 @@ class LoginCreateNetworkViewModel @Inject constructor(
         super.onCleared()
         networkNameCheckSub?.close()
         networkNameValidationVc?.close()
+        referralInput.close()
     }
 }
