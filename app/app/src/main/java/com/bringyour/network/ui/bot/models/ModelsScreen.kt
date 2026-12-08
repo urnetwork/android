@@ -265,6 +265,7 @@ private fun ModelsTeeOnly(settings: ModelsSettings, changing: Boolean, actions: 
     }
 }
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun ModelsAllow(catalog: ModelsCatalog, settings: ModelsSettings, ui: ModelsUi, actions: ModelsActions) {
     val editing = ui.allowEdit
@@ -299,10 +300,11 @@ private fun ModelsAllow(catalog: ModelsCatalog, settings: ModelsSettings, ui: Mo
                         color = Amber,
                     )
                 }
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
-                    URButton(onClick = actions::saveAllow, enabled = !ui.changing && ui.allowOver == null, isProcessing = ui.changing) { style ->
-                        Text(stringResource(id = R.string.save), style = style)
-                    }
+                // Save fills its line (URButton's primary style): beside it the others had no width left, so they wrap below
+                URButton(onClick = actions::saveAllow, enabled = !ui.changing && ui.allowOver == null, isProcessing = ui.changing) { style ->
+                    Text(stringResource(id = R.string.save), style = style)
+                }
+                FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     TextButton(onClick = actions::allowEvery, enabled = !ui.changing) {
                         Text(stringResource(id = R.string.models_allow_every_action))
                     }

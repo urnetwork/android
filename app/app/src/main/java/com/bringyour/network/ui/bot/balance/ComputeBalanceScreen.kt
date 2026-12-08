@@ -882,10 +882,12 @@ private fun ComputeRedeemSheet(sheet: ComputeSheet.Redeem, actions: ComputeActio
         )
     }
     Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+        // weighted, the button leaves Cancel its width: unweighted, its fillMaxWidth took the whole row
         URButton(
             onClick = actions::redeem,
             enabled = !sheet.redeeming && sheet.code.isNotBlank(),
             isProcessing = sheet.redeeming,
+            modifier = Modifier.weight(1f),
         ) { style -> Text(stringResource(id = R.string.redeem), style = style) }
         Spacer(Modifier.width(4.dp))
         TextButton(onClick = actions::dismissSheet, enabled = !sheet.redeeming) { Text(stringResource(id = R.string.cancel)) }
@@ -940,6 +942,7 @@ private fun ComputeAutoRenewSheet(sheet: ComputeSheet.AutoRenew, actions: Comput
             onClick = actions::saveAutoRenew,
             enabled = !sheet.saving && sheet.check.amounts != null,
             isProcessing = sheet.saving,
+            modifier = Modifier.weight(1f),
         ) { style ->
             Text(stringResource(id = if (sheet.turningOn) R.string.compute_auto_renew_turn_on else R.string.save), style = style)
         }
