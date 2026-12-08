@@ -48,8 +48,8 @@ class Top200TileStateTest {
         incentiveStale = false,
     )
 
-    private fun tile(kind: String, action: String, closeToLine: Boolean = false) =
-        ProtocolTile(kind = kind, action = action, closeToLine = closeToLine)
+    private fun tile(kind: String, action: String, closeToLine: Boolean = false, demotionWarning: Boolean = false) =
+        ProtocolTile(kind = kind, action = action, closeToLine = closeToLine, demotionWarning = demotionWarning)
 
     private fun answer(
         position: Long,
@@ -126,12 +126,23 @@ class Top200TileStateTest {
                 answer(230, tile = tile(Sdk.SnTopTileKindClaimed, Sdk.SnTopTileActionNone), label = ProtocolLabel.UNLIKELY, fleets = listOf(fleet(212), fleet(81))),
             ),
         )
-        // close to the line, as the sdk says: the warning; binding open: Sign fleet binding
+        // the spot at risk, as the sdk says: the warning; binding open: Sign fleet binding
         val near = top200TileState(
-            answer(205, tile = tile(Sdk.SnTopTileKindClaimed, Sdk.SnTopTileActionSign, closeToLine = true), fleets = listOf(fleet(81))),
+            answer(205, tile = tile(Sdk.SnTopTileKindClaimed, Sdk.SnTopTileActionSign, closeToLine = true, demotionWarning = true), fleets = listOf(fleet(81))),
         )
         assertEquals(true, (near as Top200TileState.Claimed).nearLine)
         assertEquals(true, near.bindingOpen)
+        // far below the line, not close to it: the sdk warns (owner, 2026-12-08:
+        // "Show the warning"), and the tile draws its word, not closeness
+        val below = top200TileState(
+            answer(320, tile = tile(Sdk.SnTopTileKindClaimed, Sdk.SnTopTileActionNone, demotionWarning = true), label = ProtocolLabel.UNLIKELY, fleets = listOf(fleet(81))),
+        )
+        assertEquals(true, (below as Top200TileState.Claimed).nearLine)
+        // close to the line without the sdk's warning: none
+        val unwarned = top200TileState(
+            answer(205, tile = tile(Sdk.SnTopTileKindClaimed, Sdk.SnTopTileActionNone, closeToLine = true), fleets = listOf(fleet(81))),
+        )
+        assertEquals(false, (unwarned as Top200TileState.Claimed).nearLine)
     }
 
     @Test

@@ -219,51 +219,6 @@ internal object HotspotProxyPresentation {
         val focus = items.firstOrNull { isFocus(deviceId(it), focusDeviceId) } ?: return items
         return listOf(focus) + items.filter { it !== focus }
     }
-
-    /** The focus device is in one of the lists: a device that left shows nowhere. */
-    fun focusShown(devices: HotspotProxyDevicesUi): Boolean =
-        devices.connected.any { isFocus(it.deviceId, devices.focusDeviceId) } ||
-            devices.blocked.any { isFocus(it.deviceId, devices.focusDeviceId) }
-}
-
-/**
- * When the focus a link set (vc.GetFocusDeviceId) has been seen, so the screen
- * clears it (vc.SetFocusDeviceId("")): once the screen showed its device while
- * visible, it clears as the screen hides; a tap that opens the device's sheet
- * clears it at once. A focus that was never shown stays. Each method answers
- * whether to clear it now. Main thread only.
- */
-internal class HotspotProxyFocusSeen {
-    private var visible = false
-    private var seen = false
-
-    /** After each read of the controller. */
-    fun devicesChanged(devices: HotspotProxyDevicesUi): Boolean {
-        if (devices.focusDeviceId.isEmpty()) {
-            seen = false
-        } else if (visible && HotspotProxyPresentation.focusShown(devices)) {
-            seen = true
-        }
-        return false
-    }
-
-    fun visibilityChanged(visible: Boolean, devices: HotspotProxyDevicesUi): Boolean {
-        this.visible = visible
-        if (visible) {
-            return devicesChanged(devices)
-        }
-        val clear = seen
-        seen = false
-        return clear
-    }
-
-    fun deviceOpened(deviceId: String, devices: HotspotProxyDevicesUi): Boolean {
-        if (!HotspotProxyPresentation.isFocus(deviceId, devices.focusDeviceId)) {
-            return false
-        }
-        seen = false
-        return true
-    }
 }
 
 /**

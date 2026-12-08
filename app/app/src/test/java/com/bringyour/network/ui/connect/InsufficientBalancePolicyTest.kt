@@ -463,36 +463,6 @@ class InsufficientBalancePolicyTest {
     }
 
     @Test
-    fun accountBalanceOnlyGatesBeforeConnectIsRequested() {
-        // once connected, the held-traffic state follows the connection's own
-        // contract status; an exhausted account balance alone does not turn a
-        // live connection into the out of balance state
-        for (status in requestedStatuses) {
-            val insufficient = displayInsufficientBalance(
-                contractInsufficientBalance = false,
-                accountBalanceExhausted = true,
-                connectRequested = status != ConnectStatus.DISCONNECTED,
-            )
-            assertFalse("$status", insufficient)
-            val buttons = connectActionButtons(
-                insufficientBalance = insufficient,
-                currentPlan = Plan.Basic,
-                isPollingSubscriptionBalance = false,
-                connectStatus = status,
-                displayReconnectTunnel = false,
-            )
-            assertTrue("$status", buttons.disconnect)
-        }
-        assertTrue(
-            displayInsufficientBalance(
-                contractInsufficientBalance = false,
-                accountBalanceExhausted = true,
-                connectRequested = false,
-            ),
-        )
-    }
-
-    @Test
     fun connectedSessionIsNeverDroppedWhateverTheBalance() {
         // a requested connection stays as is with a fresh zero balance: the
         // quick surfaces never consult the gate for it, and a refusal would

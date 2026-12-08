@@ -140,6 +140,7 @@
     <string name="balance_code_invalid_message">この残高コードは無効です。コードを確認してもう一度お試しください。</string>
     <string name="balance_code_pro_year">Pro 1 年分</string>
     <string name="balance_code_redeemed">残高コードを利用しました。</string>
+    <string name="balance_code_redeemed_elsewhere_message">このコードはすでに別のアカウントで引き換えられています。</string>
     <string name="balance_code_transport_error">サーバーに接続できませんでした。接続を確認してください。請求済みの場合、コードはすでに適用されている可能性があります。もう一度試す前に残高を確認してください。</string>
     <string name="balance_code_where_to_buy">コードをお持ちでない方は、ur.ioでデータコードを購入すると、メールで届きます。</string>
     <string name="balance_codes_link">残高コード</string>
@@ -1347,6 +1348,7 @@
     <string name="referral_bonus_applied">紹介ボーナス適用済み</string>
     <string name="referral_code">紹介コード</string>
     <string name="referral_code_capped">このコードはすでに使われています</string>
+    <string name="referral_code_check_failed">このコードを確認できませんでした。ネットワークの作成時に確認されます。</string>
     <string name="referral_code_optional">紹介コード（任意）</string>
     <string name="referral_network">紹介ネットワーク</string>
     <string name="referral_network_updated">紹介ネットワークを更新しました</string>
@@ -1355,7 +1357,7 @@
     <string name="referral_panel_none">まだ友達はいません。コードを共有して、王冠が現れるのを見てみましょう。👑</string>
     <string name="referral_points">紹介ポイント</string>
     <string name="referral_royal_welcome">王室級の歓迎です！</string>
-    <string name="referral_royal_welcome_detail">紹介が確定しました。あなたと友達それぞれに毎日+%1$d GiBの無料データを一生プレゼント。</string>
+    <string name="referral_royal_welcome_bonuses">紹介が確定しました。あなたには毎日+%1$d GiB、友達には毎日+%2$d GiBの無料データを一生プレゼント。</string>
     <string name="referral_royalty">紹介の達人ですね！</string>
     <string name="referral_share_message">一緒にURnetworkを使いましょう！アプリをインストールして、登録時に紹介コード %1$s を入力してください。</string>
     <string name="referrals">紹介</string>
@@ -1740,6 +1742,7 @@
     <string name="verification_code_sent_2">確認コードを送信しました。</string>
     <string name="verified_project_on">%1$sで認証されたプロジェクト</string>
     <string name="verify_error">エラーが発生しました。もう一度お試しください。</string>
+    <string name="verify_input_invalid">認証コードの認証に問題が発生しました。</string>
     <string name="verify_seeker">Seeker を確認</string>
     <string name="verify_seeker_token_btn">シーカー事前予約トークンを認証</string>
     <string name="verify_send_error">エラー</string>

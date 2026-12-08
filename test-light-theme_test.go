@@ -1239,7 +1239,8 @@ func TestLightThemeConnectShapeIsWhiteWithDimDots(t *testing.T) {
 	}
 	// the status dot beside "Connected to N providers" is the added dots' role
 	indicator := lightThemeKotlin(t, filepath.Join(lightThemeSourceRoot, "ui/connect/ConnectStatusIndicator.kt"))
-	if !strings.Contains(indicator, "R.drawable.circle_indicator_green -> StatusGreen") || !strings.Contains(indicator, "displayState == ConnectDisplayState.CONNECTED -> R.drawable.circle_indicator_green") {
+	// (the dot is the sdk's tone, connected the tone's green; owner, 2026-12-08)
+	if !strings.Contains(indicator, "R.drawable.circle_indicator_green -> StatusGreen") || !strings.Contains(indicator, "ConnectDotTone.CONNECTED -> R.drawable.circle_indicator_green") {
 		t.Error("the connected status dot is not the status green of the grid's added dots")
 	}
 

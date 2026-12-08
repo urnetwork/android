@@ -127,6 +127,7 @@ import com.bringyour.network.ui.components.PromptSolanaDAppStoreReview
 import com.bringyour.network.ui.components.overlays.OverlayMode
 import com.bringyour.network.ui.shared.managers.rememberReviewManager
 import com.bringyour.network.ui.shared.models.BundleStore
+import com.bringyour.network.ui.shared.models.ConnectDotTone
 import com.bringyour.network.ui.shared.models.ConnectStatus
 import com.bringyour.network.ui.shared.viewmodels.OverlayViewModel
 import com.bringyour.network.ui.shared.viewmodels.Plan
@@ -199,27 +200,23 @@ fun ConnectScreen(
     val accountBalance = remember(balanceChanges) {
         com.bringyour.network.widgets.WidgetSnapshotStore.loadBalance(screenContext)
     }
-    val balanceExhausted = accountBalanceExhausted(accountBalance)
     // a connect insufficient balance blocked, waiting to be retried (BalanceRecovery)
     val balanceRecoveryState by (
         (screenContext.applicationContext as? MainApplication)?.balanceRecoveryState
             ?: kotlinx.coroutines.flow.MutableStateFlow(BalanceRecoveryState())
         ).collectAsState()
-    // upgrade shown in place of connect on the account balance alone: make
-    // sure that balance is current, so a stale zero does not hide connect
-    val balanceGatesConnect = balanceExhausted && displayConnectStatus == ConnectStatus.DISCONNECTED
-    LaunchedEffect(balanceGatesConnect, balanceChanges) {
-        if (balanceGatesConnect) {
+    // the upgrade in place of connect is the sdk's (the snapshot's main
+    // control, owner 2026-12-08): out of balance, or with nothing connected the
+    // last balance read with nothing left. A start waiting on its balance shows
+    // connecting, and the read decides it. A stale balance the upgrade rests on
+    // is read again by the sdk's start gate, so a stale zero does not hide
+    // connect for long.
+    val displayInsufficientBalance by connectViewModel.outOfBalanceUpgrade.collectAsState()
+    LaunchedEffect(displayInsufficientBalance) {
+        if (displayInsufficientBalance) {
             (screenContext.applicationContext as? MainApplication)?.refreshAccountBalanceIfStale()
         }
     }
-    // a start waiting on its balance shows connecting, not the account
-    // balance's upgrade; the gate refuses it if the fetched balance is out
-    val displayInsufficientBalance = com.bringyour.network.ui.connect.displayInsufficientBalance(
-        contractInsufficientBalance = contractStatus?.insufficientBalance == true,
-        accountBalanceExhausted = balanceExhausted,
-        connectRequested = displayConnectStatus != ConnectStatus.DISCONNECTED,
-    ) && !isPro
     // a paying account refused at a data limit (DataLimitGate), and whether a
     // tunnel is running, for what the alert says about the traffic
     val dataLimitReached = connectViewModel.dataLimitReached
@@ -387,6 +384,13 @@ fun ConnectScreen(
         }
     }
 
+    // the status row's notice and the dot's tone are the sdk's (owner,
+    // 2026-12-08): every app shows the same processing line while a purchase
+    // is confirmed, and degraded takes the failure colour as failed does
+    val statusNotice = Sdk.connectStatusNoticeFor(subscriptionBalanceViewModel.isPollingSubscriptionBalance)
+    val dotTone = ConnectDotTone.fromString(Sdk.connectDotToneFor(displayState.name, statusNotice))
+        ?: ConnectDotTone.IDLE
+
     val connectStatusIndicator: @Composable () -> Unit = {
         ConnectStatusIndicator(
             status = displayConnectStatus,
@@ -397,7 +401,8 @@ fun ConnectScreen(
             displayReconnectTunnel = connectViewModel.displayReconnectTunnel,
             contractStatus = contractStatus,
             currentPlan = currentPlan,
-            isPollingSubscriptionBalance = subscriptionBalanceViewModel.isPollingSubscriptionBalance,
+            processing = statusNotice == Sdk.ConnectStatusNoticeProcessing,
+            dotTone = dotTone,
             onShowProviderLocations = { navController.navigate(Route.ProviderLocations) },
             dataLimitReached = dataLimitReached,
             postQuantumUnavailableLocationName = connectViewModel.postQuantumUnavailableLocationName,
