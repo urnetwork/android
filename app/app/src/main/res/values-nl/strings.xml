@@ -140,6 +140,7 @@
     <string name="balance_code_invalid_message">Die tegoedcode is niet geldig. Controleer de code en probeer het opnieuw.</string>
     <string name="balance_code_pro_year">Een jaar Pro</string>
     <string name="balance_code_redeemed">Saldocode ingewisseld.</string>
+    <string name="balance_code_redeemed_elsewhere_message">Deze code is al ingewisseld door een ander account.</string>
     <string name="balance_code_transport_error">We konden de server niet bereiken — controleer je verbinding. Als er geld is afgeschreven, is de code misschien al toegepast; controleer je tegoed voordat je het opnieuw probeert.</string>
     <string name="balance_code_where_to_buy">Nog geen code? Datacodes koop je op ur.io en krijg je per e-mail toegestuurd.</string>
     <string name="balance_codes_link">Saldocodes</string>

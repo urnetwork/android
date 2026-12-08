@@ -140,6 +140,7 @@
     <string name="balance_code_invalid_message">این کد موجودی معتبر نیست. کد را بررسی کنید و دوباره امتحان کنید.</string>
     <string name="balance_code_pro_year">یک سال Pro</string>
     <string name="balance_code_redeemed">کد موجودی فعال شد.</string>
+    <string name="balance_code_redeemed_elsewhere_message">این کد قبلاً با حساب دیگری فعال شده است.</string>
     <string name="balance_code_transport_error">نتوانستیم به سرور دسترسی پیدا کنیم — اتصال خود را بررسی کنید. اگر هزینه‌ای از شما کسر شده است، ممکن است کد از قبل اعمال شده باشد؛ پیش از تلاش دوباره، موجودی خود را بررسی کنید.</string>
     <string name="balance_code_where_to_buy">کد ندارید؟ کدهای داده را می‌توانید از ur.io بخرید و از طریق ایمیل دریافت کنید.</string>
     <string name="balance_codes_link">کدهای موجودی</string>

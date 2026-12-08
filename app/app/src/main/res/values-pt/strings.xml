@@ -140,6 +140,7 @@
     <string name="balance_code_invalid_message">Esse código de saldo não é válido. Verifique o código e tente novamente.</string>
     <string name="balance_code_pro_year">Um ano de Pro</string>
     <string name="balance_code_redeemed">Código de saldo resgatado.</string>
+    <string name="balance_code_redeemed_elsewhere_message">Este código já foi resgatado por outra conta.</string>
     <string name="balance_code_transport_error">Não conseguimos contactar o servidor — verifique a sua ligação. Se lhe foi cobrado, o código pode já ter sido aplicado; verifique o seu saldo antes de tentar novamente.</string>
     <string name="balance_code_where_to_buy">Não tem um código? Pode comprar códigos de dados em ur.io e recebê-los por e-mail.</string>
     <string name="balance_codes_link">Códigos de saldo</string>
