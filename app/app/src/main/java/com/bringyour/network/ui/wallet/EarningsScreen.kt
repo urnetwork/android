@@ -136,7 +136,7 @@ fun EarningsScreen(
     val walletDisconnectRead by earningsViewModel.walletDisconnectRead.collectAsState()
     val walletDisconnectDialog by earningsViewModel.walletDisconnectDialog.collectAsState()
     val claims by earningsViewModel.claims.collectAsState()
-    val totalClaimableRao by earningsViewModel.totalClaimableRao.collectAsState()
+    val claimsTotal by earningsViewModel.claimsTotal.collectAsState()
     val claimsError by earningsViewModel.claimsError.collectAsState()
     val schedule by earningsViewModel.schedule.collectAsState()
     val epochs by earningsViewModel.epochs.collectAsState()
@@ -209,7 +209,7 @@ fun EarningsScreen(
     val payoutLine = snPayoutLine(
         walletKnown = earningsViewModel.protocolAvailable && walletLoaded && (hasColdkey || !walletFailed),
         hasColdkey = hasColdkey,
-        totalClaimableRao = totalClaimableRao,
+        totalClaimableRao = claimsTotal.claimableRao,
         schedule = schedule,
         nowMillis = System.currentTimeMillis(),
         formatTime = { formatSnPayoutTime(it, ZoneId.systemDefault(), locale) },
@@ -244,7 +244,7 @@ fun EarningsScreen(
         walletDisconnectRead = walletDisconnectRead,
         onDisconnectWallet = { earningsViewModel.openWalletDisconnect() },
         claims = claims,
-        totalClaimableRao = totalClaimableRao,
+        claimsTotal = claimsTotal,
         claimsError = claimsError,
         onOpenClaim = { earningsViewModel.openClaimDialog() },
         // while the session's v1 claim is in flight, Claim opens it whatever the read says
@@ -445,7 +445,7 @@ fun EarningsScreenContent(
     walletDisconnectRead: SnWalletDisconnectRead? = null,
     onDisconnectWallet: () -> Unit = {},
     claims: List<EpochClaim>,
-    totalClaimableRao: Long,
+    claimsTotal: ClaimsTotal,
     claimsError: ClaimsReadFailure?,
     onOpenClaim: () -> Unit,
     // the session's v1 claim is in flight: Claim opens it
@@ -603,7 +603,7 @@ fun EarningsScreenContent(
                 if (wallet != null) {
                     Spacer(modifier = Modifier.height(16.dp))
                     UnclaimedTile(
-                        totalClaimableRao = totalClaimableRao,
+                        claimsTotal = claimsTotal,
                         claimsError = claimsError,
                         onOpenClaim = onOpenClaim,
                         claimInFlight = claimInFlight,
@@ -1156,7 +1156,8 @@ internal fun WalletSection(
 
 @Composable
 private fun UnclaimedTile(
-    totalClaimableRao: Long,
+    // unknown until a claims read answers: "-", never 0
+    claimsTotal: ClaimsTotal,
     claimsError: ClaimsReadFailure?,
     onOpenClaim: () -> Unit,
     // the session's v1 claim is in flight: Claim opens it whatever the read says
@@ -1178,7 +1179,7 @@ private fun UnclaimedTile(
             color = TextMuted
         )
         Text(
-            formatAlpha(totalClaimableRao),
+            if (claimsTotal.known) formatAlpha(claimsTotal.claimableRao) else "-",
             style = TextStyle(
                 fontFamily = gravityCondensedFamily,
                 fontWeight = FontWeight(900),
@@ -1207,7 +1208,7 @@ private fun UnclaimedTile(
 
         URButton(
             onClick = onOpenClaim,
-            enabled = 0 < totalClaimableRao || claimInFlight
+            enabled = 0 < claimsTotal.claimableRao || claimInFlight
         ) { buttonTextStyle ->
             Text(stringResource(id = R.string.claim), style = buttonTextStyle)
         }
@@ -1242,7 +1243,7 @@ private fun EarningsScreenNoWalletPreview() {
             onContinueLooksNew = {},
             onDismissConnectState = {},
             claims = emptyList(),
-            totalClaimableRao = 0,
+            claimsTotal = ClaimsTotal(),
             claimsError = null,
             onOpenClaim = {},
             epochs = emptyList(),
@@ -1281,7 +1282,7 @@ private fun EarningsScreenWalletPreview() {
             claims = listOf(
                 EpochClaim(1218, 71, 3_241_000_000, EpochClaimStatus.CLAIMABLE, 0, 0, null),
             ),
-            totalClaimableRao = 3_241_000_000,
+            claimsTotal = ClaimsTotal(known = true, claimableRao = 3_241_000_000),
             claimsError = null,
             onOpenClaim = {},
             epochs = listOf(

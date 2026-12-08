@@ -132,7 +132,8 @@ func TestClaimsReadFailureKeepsTheClaims(t *testing.T) {
 	if !strings.Contains(failure, "_claimsError.value = claimsReadFailure(it)") {
 		t.Error("a failed read does not say why in the sdk's kind")
 	}
-	for _, cleared := range []string{"_claims.value", "_totalClaimableRao.value", "_schedule.value"} {
+	// the total it keeps is the sdk's (test-claims-total_test.go)
+	for _, cleared := range []string{"_claims.value", "answered = true", "_schedule.value"} {
 		if strings.Contains(failure, cleared) {
 			t.Errorf("a failed read changes what the last read listed: %s", cleared)
 		}
@@ -140,7 +141,7 @@ func TestClaimsReadFailureKeepsTheClaims(t *testing.T) {
 	// the tile keeps its figure and says why; the dialog says why
 	screen := claimsReadRead(t, "EarningsScreen.kt")
 	tile := claimsReadBetween(t, "EarningsScreen.kt", screen, "private fun UnclaimedTile(", "URButton(")
-	for _, want := range []string{"claimsError: ClaimsReadFailure?,", "formatAlpha(totalClaimableRao),", "claimsReadFailureText(claimsError),"} {
+	for _, want := range []string{"claimsError: ClaimsReadFailure?,", `if (claimsTotal.known) formatAlpha(claimsTotal.claimableRao) else "-",`, "claimsReadFailureText(claimsError),"} {
 		if !strings.Contains(tile, want) {
 			t.Errorf("the Unclaimed tile: %s", want)
 		}
