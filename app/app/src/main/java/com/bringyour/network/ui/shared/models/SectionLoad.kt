@@ -1,5 +1,7 @@
 package com.bringyour.network.ui.shared.models
 
+import com.bringyour.sdk.Sdk
+
 /**
  * A section's load: its spinner, its content, or an error with Try again.
  *
@@ -30,11 +32,15 @@ enum class SectionLoad {
 }
 
 /**
- * The account points section after a fetch. `failed` covers a transport
- * error and a missing api.
+ * The account points section for the sdk's load state (an
+ * Sdk.AccountPointsLoad*; AccountPointsLoadAfterRead decides it: a failed
+ * reload keeps the points shown).
  */
-fun accountPointsLoadAfterFetch(failed: Boolean, loadedBefore: Boolean): SectionLoad =
-    SectionLoad.afterFetch(failed = failed, hasContent = loadedBefore)
+fun accountPointsSectionLoad(load: String): SectionLoad = when (load) {
+    Sdk.AccountPointsLoadLoaded -> SectionLoad.Loaded
+    Sdk.AccountPointsLoadFailed -> SectionLoad.Failed
+    else -> SectionLoad.Loading
+}
 
 /** The Refer and earn screen's two stats. */
 data class ReferralStatLoads(
