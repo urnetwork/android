@@ -93,7 +93,7 @@ fun CreateNetworkInstant(
         isReferralCodeRejected = referralInput.isRejected,
         referralCodeInputSupportingTextRes = referralInput.supportingTextRes,
         checkReferralCode = {
-            createNetworkInstantViewModel.validateReferralCode {}
+            createNetworkInstantViewModel.validateReferralCode()
         },
     )
 }
