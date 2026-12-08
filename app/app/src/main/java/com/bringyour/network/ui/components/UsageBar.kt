@@ -49,6 +49,7 @@ import com.bringyour.network.ui.theme.FaintMark
 import com.bringyour.network.ui.theme.Red
 import com.bringyour.network.ui.theme.TextMuted
 import com.bringyour.network.ui.theme.URNetworkTheme
+import com.bringyour.network.ui.theme.TextFaint
 import com.bringyour.network.utils.formatBalanceBytes
 
 @Composable
@@ -337,7 +338,7 @@ fun UsageBar(
                     Icon(
                         Icons.AutoMirrored.Filled.KeyboardArrowRight,
                         contentDescription = null,
-                        tint = TextMuted,
+                        tint = TextFaint,
                         modifier = Modifier.size(16.dp)
                     )
                 }

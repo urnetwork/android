@@ -57,7 +57,6 @@ import com.bringyour.network.ui.components.expandableRow
 import com.bringyour.network.ui.components.tabletReadableColumn
 import com.bringyour.network.ui.theme.FaintMark
 import com.bringyour.network.ui.theme.TextFaint
-import com.bringyour.network.ui.theme.TextMuted
 import com.bringyour.network.ui.theme.TopBarTitleTextStyle
 import com.bringyour.network.ui.theme.PageBackground
 
@@ -252,7 +251,7 @@ fun ExtendersScreen(
                         Icons.Filled.KeyboardArrowDown
                     },
                     contentDescription = null,
-                    tint = TextMuted,
+                    tint = TextFaint,
                 )
             }
 
@@ -475,7 +474,7 @@ private fun ExtenderActionRow(
         Icon(
             Icons.AutoMirrored.Filled.KeyboardArrowRight,
             contentDescription = null,
-            tint = TextMuted,
+            tint = TextFaint,
         )
     }
 }

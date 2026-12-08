@@ -71,6 +71,7 @@ import com.bringyour.network.ui.theme.TopBarTitleTextStyle
 import com.bringyour.network.ui.theme.PageBackground
 import com.bringyour.network.ui.theme.FieldText
 import com.bringyour.network.ui.theme.TextPrimary
+import com.bringyour.network.ui.theme.TextFaint
 
 /**
  * Account > Settings > VLESS: the VLESS server of this network space
@@ -509,7 +510,7 @@ private fun VlessPicker(
                 Icon(
                     Icons.Filled.KeyboardArrowDown,
                     contentDescription = null,
-                    tint = TextMuted,
+                    tint = TextFaint,
                 )
             }
 

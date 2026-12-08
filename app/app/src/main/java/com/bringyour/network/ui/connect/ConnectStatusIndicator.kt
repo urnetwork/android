@@ -1,6 +1,5 @@
 package com.bringyour.network.ui.connect
 
-import com.bringyour.network.ui.theme.TextMuted
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.Icon
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
@@ -36,6 +35,7 @@ import com.bringyour.network.ui.theme.StatusBlue
 import com.bringyour.network.ui.theme.StatusGreen
 import com.bringyour.network.ui.theme.StatusYellow
 import com.bringyour.network.ui.theme.StatusRed
+import com.bringyour.network.ui.theme.TextFaint
 import com.bringyour.sdk.ContractStatus
 import androidx.compose.ui.graphics.ColorFilter
 
@@ -183,7 +183,7 @@ fun ConnectStatusIndicator(
                 Icon(
                     imageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight,
                     contentDescription = null,
-                    tint = TextMuted,
+                    tint = TextFaint,
                     modifier = Modifier.size(18.dp)
                 )
             }

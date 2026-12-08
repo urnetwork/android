@@ -28,6 +28,7 @@ import androidx.compose.ui.unit.dp
 import com.bringyour.network.R
 import com.bringyour.network.ui.theme.MainTintedBackgroundBase
 import com.bringyour.network.ui.theme.Pink
+import com.bringyour.network.ui.theme.TextFaint
 import com.bringyour.network.ui.theme.TextMuted
 import com.bringyour.network.ui.theme.URNetworkTheme
 
@@ -83,10 +84,11 @@ fun URNavListItem(
                 )
             }
         }
+        // the row's chevron, or its action, in the readable faint grey
         Icon(
             imageVector = actionIcon,
             contentDescription = null,
-            tint = TextMuted
+            tint = TextFaint
         )
     }
 }

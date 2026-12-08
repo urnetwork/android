@@ -156,7 +156,7 @@ fun AdvancedSettingsRow(
         Icon(
             Icons.AutoMirrored.Filled.KeyboardArrowRight,
             contentDescription = null,
-            tint = TextSubtle,
+            tint = TextFaint,
             modifier = Modifier.size(18.dp)
         )
     }
@@ -833,7 +833,7 @@ private fun AdvancedLinkRow(
         Icon(
             Icons.AutoMirrored.Filled.KeyboardArrowRight,
             contentDescription = null,
-            tint = TextSubtle,
+            tint = TextFaint,
             modifier = Modifier.size(18.dp)
         )
     }

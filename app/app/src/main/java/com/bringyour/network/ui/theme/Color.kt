@@ -222,6 +222,8 @@ class URColors(
     // the color scheme's on background
     val textOnBackground: Color,
     val textMuted: Color,
+    // faint text, and icons that carry meaning: every row's chevron, in both
+    // themes (owner, 2026-12-08: "Readable gray on all")
     val textFaint: Color,
     val textDanger: Color,
     // a disabled icon button's icon
@@ -278,8 +280,8 @@ class URColors(
     val switchHighlight: Color,
     // the Advanced row's chips (design, Drawer.dc.html)
     val chipBackground: Color,
-    // a quieter primary: the Advanced editor's section headings, row values
-    // and chevrons (design, AdvancedEditor.dc.html)
+    // a quieter primary: the Advanced editor's section headings and row
+    // values (design, AdvancedEditor.dc.html); its chevrons are textFaint
     val textSubtle: Color,
     // the Advanced editor's steppers
     val stepperOutline: Color,

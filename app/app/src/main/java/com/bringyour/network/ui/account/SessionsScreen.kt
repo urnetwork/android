@@ -99,6 +99,7 @@ import com.bringyour.network.ui.theme.PageBackground
 import com.bringyour.network.ui.theme.OnAccent
 import com.bringyour.network.ui.theme.TextPrimary
 import com.bringyour.network.ui.theme.themedDataColor
+import com.bringyour.network.ui.theme.TextFaint
 import com.bringyour.network.ui.wallet.BittensorKeySignOut
 import com.bringyour.network.utils.relativeTime
 import com.bringyour.sdk.Sdk
@@ -447,7 +448,7 @@ private fun SessionGroupHeader(
                     Icons.Filled.KeyboardArrowDown
                 },
                 contentDescription = null,
-                tint = TextMuted,
+                tint = TextFaint,
             )
         }
         HorizontalDivider()
