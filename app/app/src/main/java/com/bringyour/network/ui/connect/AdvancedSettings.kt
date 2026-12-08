@@ -86,7 +86,6 @@ import com.bringyour.network.ui.theme.ButtonBlue
 import com.bringyour.network.ui.theme.ChipBackground
 import com.bringyour.network.ui.theme.InkBlack
 import com.bringyour.network.ui.theme.MainBorderBase
-import com.bringyour.network.ui.theme.OnAccent
 import com.bringyour.network.ui.theme.Pink
 import com.bringyour.network.ui.theme.ProGold
 import com.bringyour.network.ui.theme.ReferralGoldInk
@@ -97,6 +96,7 @@ import com.bringyour.network.ui.theme.TextFaint
 import com.bringyour.network.ui.theme.TextMuted
 import com.bringyour.network.ui.theme.TextPrimary
 import com.bringyour.network.ui.theme.TextSubtle
+import com.bringyour.network.ui.theme.labelOnButtonBlue
 import com.bringyour.sdk.ConnectLocation
 import com.bringyour.sdk.Sdk
 import java.text.NumberFormat
@@ -361,7 +361,7 @@ fun AdvancedSettingsSheet(
             Spacer(modifier = Modifier.weight(1f))
             Button(
                 onClick = close,
-                colors = ButtonDefaults.buttonColors(containerColor = ButtonBlue, contentColor = OnAccent),
+                colors = ButtonDefaults.buttonColors(containerColor = ButtonBlue, contentColor = labelOnButtonBlue(buttonTextStyle)),
                 shape = RoundedCornerShape(12.dp),
                 modifier = Modifier.heightIn(min = 48.dp),
             ) {

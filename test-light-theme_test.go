@@ -1844,7 +1844,7 @@ func TestDarkThemeReviewComponents(t *testing.T) {
 	expect("ui/components/URButton.kt",
 		"val rippleConfiguration = if (style == ButtonStyle.PRIMARY) {",
 		".border(1.dp, borderColor ?: ControlOutline, RoundedCornerShape(12.dp))",
-		"color = if (style == ButtonStyle.PRIMARY) OnAccent else MaterialTheme.colorScheme.secondary,",
+		"color = if (style == ButtonStyle.PRIMARY) labelOnButtonBlue(buttonTextStyle) else MaterialTheme.colorScheme.secondary,",
 	)
 	if strings.Contains(read("ui/components/URSwitch.kt"), "copy(alpha = 0.5f)") {
 		t.Error("the switch's track still fades under the pointer")
@@ -2171,5 +2171,119 @@ func TestRowChevronsAreTheReadableGrey(t *testing.T) {
 	navRow := lightThemeKotlin(t, filepath.Join(lightThemeSourceRoot, "ui/components/URNavListItem.kt"))
 	if !strings.Contains(navRow, "imageVector = actionIcon,\n            contentDescription = null,\n            tint = TextFaint") {
 		t.Error("URNavListItem draws its chevron in another grey")
+	}
+}
+
+// ------------------------------------------------------ labels on the blue
+
+// A face's capital height over its em, from its OS/2 and head tables.
+func lightThemeCapHeight(t *testing.T, rel string) float64 {
+	t.Helper()
+	data := []byte(lightThemeRead(t, rel))
+	be16 := func(at int) int { return int(data[at])<<8 | int(data[at+1]) }
+	tables := map[string]int{}
+	for i := 0; i < be16(4); i++ {
+		at := 12 + 16*i
+		tables[string(data[at:at+4])] = int(data[at+8])<<24 | int(data[at+9])<<16 | int(data[at+10])<<8 | int(data[at+11])
+	}
+	head, okHead := tables["head"]
+	os2, okOs2 := tables["OS/2"]
+	if !okHead || !okOs2 || be16(os2) < 2 {
+		t.Fatalf("%s has no capital height", rel)
+	}
+	return float64(be16(os2+88)) / float64(be16(head+18))
+}
+
+// A label on the filled blue is white only when it is WCAG large text at the
+// size it draws (24 px and up, or 18.67 px and up in bold); else it is the hue
+// fill's label colour, #101010 on the dark theme's #638BFC, where white is
+// 3.17:1 (the phone check of the Advanced editor's Done, 2026-12-08). One
+// helper, labelOnButtonBlue, decides it for every button: PP NeueBit draws at
+// its capital height against the body face's, so the 24 sp button label is
+// 16.8 sp text, under both thresholds. Material's own filled buttons label the
+// primary blue with onPrimary, legible in both themes.
+func TestLabelsOnTheBlueByTheirSize(t *testing.T) {
+	palette := lightThemeLoadPalette(t)
+	for theme, values := range map[string]map[string]lightThemeColor{"dark": palette.dark, "light": palette.light} {
+		blue, label := values["buttonBlue"], values["onHueFill"]
+		if c := lightThemeContrast(label.argb, blue.argb); c < 4.5 {
+			t.Errorf("the %s theme's small label on the blue is %.2f:1", theme, c)
+		}
+	}
+	if c := lightThemeContrast(0xFFFFFFFF, palette.dark["buttonBlue"].argb); c >= 4.5 {
+		t.Errorf("white on the dark theme's blue is %.2f:1: the rule has nothing to guard", c)
+	}
+
+	neueBit := lightThemeCapHeight(t, "app/app/src/main/res/font/pp_neue_bit_bold.ttf")
+	montreal := lightThemeCapHeight(t, "app/app/src/main/res/font/pp_neue_montreal_regular.ttf")
+	rule := ""
+	if data, err := os.ReadFile(filepath.Join(lightThemeRoot(t), lightThemeSourceRoot, "ui/theme/LabelOnBlue.kt")); err != nil {
+		t.Error("the app has no labelOnButtonBlue (ui/theme/LabelOnBlue.kt)")
+	} else {
+		rule = lightThemeCode(string(data), false)
+	}
+	if scale := regexp.MustCompile(`private const val NeueBitDrawnScale = ([0-9.]+)f / ([0-9.]+)f`).FindStringSubmatch(rule); scale == nil {
+		t.Error("LabelOnBlue.kt has no NeueBit scale")
+	} else {
+		capital, _ := strconv.ParseFloat(scale[1], 64)
+		body, _ := strconv.ParseFloat(scale[2], 64)
+		if math.Abs(capital-neueBit) > 0.005 || math.Abs(body-montreal) > 0.005 {
+			t.Errorf("NeueBitDrawnScale is %s / %s, but the faces' capitals are %.3f and %.3f of their em", scale[1], scale[2], neueBit, montreal)
+		}
+	}
+	for _, line := range []string{
+		"if (style.fontFamily == ppNeueBitBold) size.value * NeueBitDrawnScale else size.value",
+		"val bold = style.fontFamily == ppNeueBitBold || (style.fontWeight ?: FontWeight.Normal) >= FontWeight.Bold",
+		"return drawn >= 24f || (bold && drawn >= 18.67f)",
+		"fun labelOnButtonBlue(style: TextStyle): Color = if (isLargeText(style)) OnAccent else OnHueFill",
+	} {
+		if !strings.Contains(rule, line) {
+			t.Errorf("LabelOnBlue.kt lost %q", line)
+		}
+	}
+	// the button label's own size: under both thresholds, so #101010 in dark
+	button := lightThemeKotlin(t, filepath.Join(lightThemeSourceRoot, "ui/components/URButton.kt"))
+	if !strings.Contains(button, "val buttonTextStyle = TextStyle(\n    fontFamily = ppNeueBitBold,\n    fontSize = 24.sp\n)") {
+		t.Error("the button label is no longer PP NeueBit at 24 sp: check its drawn size")
+	}
+	if drawn := 24 * neueBit / montreal; drawn >= 18.67 {
+		t.Errorf("the button label draws at %.1f sp, large text", drawn)
+	}
+	if !strings.Contains(button, "contentColor = labelOnButtonBlue(buttonTextStyle)") {
+		t.Error("URButton's primary label is not coloured by labelOnButtonBlue")
+	}
+	// every blue fill's label is the helper's, and white is only its answer
+	for _, rel := range lightThemeAppFiles(t) {
+		if lightThemeIsThemeFile(rel) {
+			continue
+		}
+		code := lightThemeCode(lightThemeRead(t, rel), true)
+		for _, m := range regexp.MustCompile(`containerColor = ButtonBlue(Pressed|Hover)?\b[^)]*`).FindAllString(code, -1) {
+			if !strings.Contains(m, "contentColor = labelOnButtonBlue(") {
+				t.Errorf("%s labels a blue fill without labelOnButtonBlue: %s", rel, m)
+			}
+		}
+		allowed := map[string]bool{
+			// the post-login overlay's close, on its illustration
+			"OverlayBackground.kt": true,
+			// a session's device, on its colour circle
+			"SessionsScreen.kt": true,
+		}
+		if regexp.MustCompile(`(^|[^\w.])OnAccent\b`).MatchString(code) && !allowed[filepath.Base(rel)] {
+			t.Errorf("%s draws white (OnAccent) itself, not by labelOnButtonBlue", rel)
+		}
+	}
+	// Material's filled buttons: the primary blue with onPrimary
+	theme := lightThemeKotlin(t, filepath.Join(lightThemeSourceRoot, "ui/theme/Theme.kt"))
+	for _, line := range []string{"primary = DarkURColors.blueMedium,\n    onPrimary = Color(0xFF101010),", "primary = LightURColors.blueMedium,\n    onPrimary = Color.White,"} {
+		if !strings.Contains(theme, line) {
+			t.Errorf("Theme.kt lost %q", line)
+		}
+	}
+	if c := lightThemeContrast(0xFF101010, palette.dark["blueMedium"].argb); c < 4.5 {
+		t.Errorf("Material's dark filled button label is %.2f:1", c)
+	}
+	if c := lightThemeContrast(0xFFFFFFFF, palette.light["blueMedium"].argb); c < 4.5 {
+		t.Errorf("Material's light filled button label is %.2f:1", c)
 	}
 }

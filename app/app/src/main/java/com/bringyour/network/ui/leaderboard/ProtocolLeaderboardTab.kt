@@ -103,7 +103,6 @@ import com.bringyour.network.ui.theme.TextMuted
 import com.bringyour.network.ui.theme.TextPrimary
 import com.bringyour.network.ui.theme.Green
 import com.bringyour.network.ui.theme.Sunken
-import com.bringyour.network.ui.theme.OnAccent
 import com.bringyour.sdk.Sdk
 import kotlinx.coroutines.flow.distinctUntilChanged
 import java.text.NumberFormat
@@ -717,7 +716,7 @@ private fun ProtocolClaimPromptView(
                 inside + " " + stringResource(id = R.string.leaderboard_protocol_claim_soon),
                 style = MaterialTheme.typography.bodyLarge,
                 fontWeight = FontWeight.Bold,
-                color = OnAccent,
+                color = TextPrimary,
             )
         }
         if (prompt.borderline) {

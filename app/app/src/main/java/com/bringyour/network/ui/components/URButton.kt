@@ -41,11 +41,11 @@ import com.bringyour.network.ui.theme.TextMuted
 import com.bringyour.network.ui.theme.URNetworkTheme
 import com.bringyour.network.ui.theme.ppNeueBitBold
 import com.bringyour.network.ui.theme.ButtonBlue
-import com.bringyour.network.ui.theme.OnAccent
 import com.bringyour.network.ui.theme.InkOnBright
 import com.bringyour.network.ui.theme.InkBlack
 import com.bringyour.network.ui.theme.CoralFill
 import com.bringyour.network.ui.theme.DarkURColors
+import com.bringyour.network.ui.theme.labelOnButtonBlue
 
 enum class ButtonStyle {
     PRIMARY, SECONDARY, OUTLINE, WARNING,
@@ -93,9 +93,11 @@ fun URButton(
     }
 
     val buttonColors = when (style) {
+        // the label's colour by its size (labelOnButtonBlue): #101010 on the
+        // dark theme's blue, white on the light theme's
         ButtonStyle.PRIMARY -> ButtonDefaults.buttonColors(
             containerColor = primaryContainer,
-            contentColor = OnAccent
+            contentColor = labelOnButtonBlue(buttonTextStyle)
         )
         // the app's own secondary button: white in the dark theme, the
         // ladder's top with a hairline in the light one (white belongs to the
@@ -139,8 +141,8 @@ fun URButton(
     }
 
     // the filled blue shows a pointer and a press by its color, darker in both
-    // themes, so Material's state layers, which lighten under its white label,
-    // would only wash it out
+    // themes, so Material's state layers, in its label's colour, would only
+    // wash it out
     val rippleConfiguration = if (style == ButtonStyle.PRIMARY) {
         FilledRippleConfiguration
     } else {
@@ -178,9 +180,9 @@ fun URButton(
                             .align(Alignment.CenterEnd)
                             .padding(end = 4.dp)
                             .size(24.dp),
-                        // on the primary button's blue fill, the same in both
-                        // themes; elsewhere, the theme's
-                        color = if (style == ButtonStyle.PRIMARY) OnAccent else MaterialTheme.colorScheme.secondary,
+                        // on the primary button's blue fill, its label's colour;
+                        // elsewhere, the theme's
+                        color = if (style == ButtonStyle.PRIMARY) labelOnButtonBlue(buttonTextStyle) else MaterialTheme.colorScheme.secondary,
                         trackColor = if (style == ButtonStyle.PRIMARY) DarkURColors.textMuted else TextMuted,
                     )
                 }
