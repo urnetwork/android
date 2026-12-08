@@ -371,8 +371,9 @@ class MainApplication : Application(), Configuration.Provider {
                                 getString(com.bringyour.network.ui.connect.clientLimitMessageId(offersUpgrade = true))
                             LoginStartupFailure.AUTH_CLIENT_LIMIT_EXCEEDED ->
                                 getString(com.bringyour.network.ui.connect.clientLimitMessageId(offersUpgrade = false))
-                            else -> com.bringyour.network.ui.login.signInErrorMessage(
+                            else -> com.bringyour.network.ui.login.signInFailureWords(
                                 this@MainApplication,
+                                null,
                                 resultError?.code,
                                 resultError?.message,
                             )
@@ -430,8 +431,9 @@ class MainApplication : Application(), Configuration.Provider {
                                         LoginStartupFailure.PASSWORD_AUTH_REJECTED
                                     },
                                     // the session limit's own message, never "incorrect password"
-                                    failureMessage = com.bringyour.network.ui.login.signInErrorMessage(
+                                    failureMessage = com.bringyour.network.ui.login.signInFailureWords(
                                         this@MainApplication,
+                                        null,
                                         resultError?.code,
                                         resultError?.message,
                                     ),

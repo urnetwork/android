@@ -187,7 +187,8 @@ fun LoginVerify(
                     scope.launch {
                         if (!application.ownsLoginRequest(request)) return@launch
                         verifyInProgress = false
-                        verifyError = err.message
+                        // never the call's own error (Sdk.signInErrorText)
+                        verifyError = signInFailureMessage(context, err, null, null, verifyErrMsg)
                         code = List(codeLength) { "" }
                     }
                 } else if (result == null) {
@@ -198,7 +199,7 @@ fun LoginVerify(
                         code = List(codeLength) { "" }
                     }
                 } else if (result.error != null) {
-                    val errorMessage = signInErrorMessage(context, result.error.code, result.error.message)
+                    val errorMessage = signInFailureMessage(context, null, result.error.code, result.error.message, verifyErrMsg)
                     scope.launch {
                         if (!application.ownsLoginRequest(request)) return@launch
                         verifyInProgress = false
