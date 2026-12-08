@@ -315,6 +315,7 @@
     <string name="community_edition">Édition communautaire</string>
     <string name="community_edition_details">Participez au réseau et obtenez un accès gratuit à l’édition communautaire.</string>
     <string name="companion">Partenaire</string>
+    <string name="conn_degraded">Connexion dégradée — reconnexion en cours</string>
     <string name="conn_failed">Connexion impossible</string>
     <string name="conn_finding_providers">Recherche de fournisseurs…</string>
     <string name="conn_not_protected">Votre trafic Internet n’est pas protégé.</string>

@@ -127,12 +127,14 @@ class ConnectViewModelTest {
         }
 
         override var connectionStatus: String? = "DISCONNECTED"
+        override val displayState: String? = null
         override val grid: ConnectGrid? = null
         override val selectedLocation: ConnectLocation? = null
         override val postQuantumUnavailableLocationName: String? = null
         override val killSwitchNoticeVisible: Boolean = false
 
         override fun addGridListener(listener: () -> Unit): Sub = FakeSub()
+        override fun addSnapshotListener(listener: () -> Unit): Sub = FakeSub()
         override fun addSelectedLocationListener(listener: () -> Unit): Sub = FakeSub()
         override fun addPostQuantumUnavailableListener(listener: () -> Unit): Sub = FakeSub()
         override fun addKillSwitchNoticeListener(listener: () -> Unit): Sub = FakeSub()

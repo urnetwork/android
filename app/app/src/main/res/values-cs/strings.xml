@@ -315,6 +315,7 @@
     <string name="community_edition">Komunitní edice</string>
     <string name="community_edition_details">Zapojte se do sítě a získejte bezplatný přístup k komunitní edici.</string>
     <string name="companion">Protějšek</string>
+    <string name="conn_degraded">Připojení zhoršené – znovu se připojuje</string>
     <string name="conn_failed">Nepodařilo se připojit</string>
     <string name="conn_finding_providers">Hledání poskytovatelů…</string>
     <string name="conn_not_protected">Váš internetový provoz není chráněn.</string>

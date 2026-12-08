@@ -315,6 +315,7 @@
     <string name="community_edition">نسخهٔ جامعه</string>
     <string name="community_edition_details">به نسخهٔ جامعه دسترسی رایگان داشته باشید.</string>
     <string name="companion">همراه</string>
+    <string name="conn_degraded">اتصال مختل شده — در حال اتصال مجدد</string>
     <string name="conn_failed">اتصال برقرار نشد</string>
     <string name="conn_finding_providers">در حال یافتن ارائه‌دهندگان…</string>
     <string name="conn_not_protected">ترافیک اینترنت شما محافظت نمی‌شود.</string>

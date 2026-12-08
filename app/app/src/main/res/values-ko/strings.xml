@@ -315,6 +315,7 @@
     <string name="community_edition">커뮤니티 에디션</string>
     <string name="community_edition_details">네트워크에 참여하고 커뮤니티 에디션을 무료로 이용하세요.</string>
     <string name="companion">상대방</string>
+    <string name="conn_degraded">연결 품질 저하 — 다시 연결 중</string>
     <string name="conn_failed">연결할 수 없습니다</string>
     <string name="conn_finding_providers">제공업체를 찾는 중…</string>
     <string name="conn_not_protected">인터넷 트래픽이 보호되지 않습니다.</string>
