@@ -2305,6 +2305,14 @@
         <item quantity="one">%1$d split rule</item>
         <item quantity="other">%1$d split rules</item>
     </plurals>
+    <plurals name="storage_sync_offline_waiting">
+        <item quantity="one">%1$s is offline · %2$d change waiting</item>
+        <item quantity="other">%1$s is offline · %2$d changes waiting</item>
+    </plurals>
+    <plurals name="storage_sync_waiting_for_holder">
+        <item quantity="one">%1$d change waiting for %2$s</item>
+        <item quantity="other">%1$d changes waiting for %2$s</item>
+    </plurals>
     <plurals name="support_attach_add">
         <item quantity="one">Add %1$d item</item>
         <item quantity="other">Add %1$d items</item>

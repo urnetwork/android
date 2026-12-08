@@ -2239,6 +2239,12 @@
     <plurals name="split_rule_count">
         <item quantity="other">%1$d quy tắc phân tách</item>
     </plurals>
+    <plurals name="storage_sync_offline_waiting">
+        <item quantity="other">%1$s đang ngoại tuyến · %2$d thay đổi đang chờ</item>
+    </plurals>
+    <plurals name="storage_sync_waiting_for_holder">
+        <item quantity="other">%1$d thay đổi đang chờ đồng bộ với %2$s</item>
+    </plurals>
     <plurals name="support_attach_add">
         <item quantity="other">Thêm %1$d mục</item>
     </plurals>

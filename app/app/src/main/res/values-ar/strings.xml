@@ -2424,6 +2424,22 @@
         <item quantity="many">%1$d قاعدة تقسيم</item>
         <item quantity="other">%1$d قاعدة تقسيم</item>
     </plurals>
+    <plurals name="storage_sync_offline_waiting">
+        <item quantity="zero">%1$s غير متصل · %2$d تغييرات في الانتظار</item>
+        <item quantity="one">%1$s غير متصل · %2$d تغيير في الانتظار</item>
+        <item quantity="two">%1$s غير متصل · تغييران (%2$d) في الانتظار</item>
+        <item quantity="few">%1$s غير متصل · %2$d تغييرات في الانتظار</item>
+        <item quantity="many">%1$s غير متصل · %2$d تغييرًا في الانتظار</item>
+        <item quantity="other">%1$s غير متصل · %2$d تغيير في الانتظار</item>
+    </plurals>
+    <plurals name="storage_sync_waiting_for_holder">
+        <item quantity="zero">%1$d تغييرات بانتظار %2$s</item>
+        <item quantity="one">%1$d تغيير بانتظار %2$s</item>
+        <item quantity="two">تغييران (%1$d) بانتظار %2$s</item>
+        <item quantity="few">%1$d تغييرات بانتظار %2$s</item>
+        <item quantity="many">%1$d تغييرًا بانتظار %2$s</item>
+        <item quantity="other">%1$d تغيير بانتظار %2$s</item>
+    </plurals>
     <plurals name="support_attach_add">
         <item quantity="zero">لا شيء لإضافته</item>
         <item quantity="one">إضافة عنصر واحد</item>

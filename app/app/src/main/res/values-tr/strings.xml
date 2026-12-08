@@ -2276,6 +2276,14 @@
         <item quantity="one">%1$d bölünmüş tünel kuralı</item>
         <item quantity="other">%1$d bölünmüş tünel kuralı</item>
     </plurals>
+    <plurals name="storage_sync_offline_waiting">
+        <item quantity="one">%1$s çevrimdışı · %2$d değişiklik bekliyor</item>
+        <item quantity="other">%1$s çevrimdışı · %2$d değişiklik bekliyor</item>
+    </plurals>
+    <plurals name="storage_sync_waiting_for_holder">
+        <item quantity="one">%1$d değişiklik %2$s için bekliyor</item>
+        <item quantity="other">%1$d değişiklik %2$s için bekliyor</item>
+    </plurals>
     <plurals name="support_attach_add">
         <item quantity="one">%1$d öğe ekle</item>
         <item quantity="other">%1$d öğe ekle</item>

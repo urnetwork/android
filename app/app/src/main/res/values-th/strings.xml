@@ -2239,6 +2239,12 @@
     <plurals name="split_rule_count">
         <item quantity="other">กฎแยกเส้นทาง %1$d ข้อ</item>
     </plurals>
+    <plurals name="storage_sync_offline_waiting">
+        <item quantity="other">%1$s ออฟไลน์ · การเปลี่ยนแปลง %2$d รายการกำลังรอ</item>
+    </plurals>
+    <plurals name="storage_sync_waiting_for_holder">
+        <item quantity="other">การเปลี่ยนแปลง %1$d รายการกำลังรอ %2$s</item>
+    </plurals>
     <plurals name="support_attach_add">
         <item quantity="other">เพิ่ม %1$d รายการ</item>
     </plurals>

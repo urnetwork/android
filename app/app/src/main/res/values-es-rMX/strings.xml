@@ -2276,6 +2276,14 @@
         <item quantity="one">%1$d regla de división</item>
         <item quantity="other">%1$d reglas de división</item>
     </plurals>
+    <plurals name="storage_sync_offline_waiting">
+        <item quantity="one">%1$s está sin conexión · %2$d cambio en espera</item>
+        <item quantity="other">%1$s está sin conexión · %2$d cambios en espera</item>
+    </plurals>
+    <plurals name="storage_sync_waiting_for_holder">
+        <item quantity="one">%1$d cambio en espera para %2$s</item>
+        <item quantity="other">%1$d cambios en espera para %2$s</item>
+    </plurals>
     <plurals name="support_attach_add">
         <item quantity="one">Agregar %1$d elemento</item>
         <item quantity="other">Agregar %1$d elementos</item>

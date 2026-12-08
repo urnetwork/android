@@ -2350,6 +2350,18 @@
         <item quantity="many">%1$d reguł podziału</item>
         <item quantity="other">%1$d reguły podziału</item>
     </plurals>
+    <plurals name="storage_sync_offline_waiting">
+        <item quantity="one">Urządzenie %1$s jest offline · %2$d zmiana czeka</item>
+        <item quantity="few">Urządzenie %1$s jest offline · %2$d zmiany czekają</item>
+        <item quantity="many">Urządzenie %1$s jest offline · %2$d zmian czeka</item>
+        <item quantity="other">Urządzenie %1$s jest offline · %2$d zmian czeka</item>
+    </plurals>
+    <plurals name="storage_sync_waiting_for_holder">
+        <item quantity="one">%1$d zmiana czeka na %2$s</item>
+        <item quantity="few">%1$d zmiany czekają na %2$s</item>
+        <item quantity="many">%1$d zmian czeka na %2$s</item>
+        <item quantity="other">%1$d zmian czeka na %2$s</item>
+    </plurals>
     <plurals name="support_attach_add">
         <item quantity="one">Dodaj %1$d element</item>
         <item quantity="few">Dodaj %1$d elementy</item>

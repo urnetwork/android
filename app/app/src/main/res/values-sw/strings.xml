@@ -2276,6 +2276,14 @@
         <item quantity="one">%1$d sheria ya mgawanyo</item>
         <item quantity="other">%1$d sheria za mgawanyo</item>
     </plurals>
+    <plurals name="storage_sync_offline_waiting">
+        <item quantity="one">%1$s hakijaunganishwa · Badiliko %2$d linasubiri</item>
+        <item quantity="other">%1$s hakijaunganishwa · Mabadiliko %2$d yanasubiri</item>
+    </plurals>
+    <plurals name="storage_sync_waiting_for_holder">
+        <item quantity="one">Badiliko %1$d linasubiri %2$s</item>
+        <item quantity="other">Mabadiliko %1$d yanasubiri %2$s</item>
+    </plurals>
     <plurals name="support_attach_add">
         <item quantity="one">Ongeza kipengee %1$d</item>
         <item quantity="other">Ongeza vipengee %1$d</item>

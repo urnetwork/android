@@ -2276,6 +2276,14 @@
         <item quantity="one">%1$d قانون تونل تفکیکی</item>
         <item quantity="other">%1$d قانون تونل تفکیکی</item>
     </plurals>
+    <plurals name="storage_sync_offline_waiting">
+        <item quantity="one">%1$s آفلاین است · %2$d تغییر در انتظار</item>
+        <item quantity="other">%1$s آفلاین است · %2$d تغییر در انتظار</item>
+    </plurals>
+    <plurals name="storage_sync_waiting_for_holder">
+        <item quantity="one">%1$d تغییر در انتظار %2$s</item>
+        <item quantity="other">%1$d تغییر در انتظار %2$s</item>
+    </plurals>
     <plurals name="support_attach_add">
         <item quantity="one">افزودن %1$d مورد</item>
         <item quantity="other">افزودن %1$d مورد</item>

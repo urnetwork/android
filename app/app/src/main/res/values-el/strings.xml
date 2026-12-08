@@ -2276,6 +2276,14 @@
         <item quantity="one">%1$d κανόνας διαχωρισμού</item>
         <item quantity="other">%1$d κανόνες διαχωρισμού</item>
     </plurals>
+    <plurals name="storage_sync_offline_waiting">
+        <item quantity="one">Η συσκευή %1$s είναι εκτός σύνδεσης · %2$d αλλαγή σε αναμονή</item>
+        <item quantity="other">Η συσκευή %1$s είναι εκτός σύνδεσης · %2$d αλλαγές σε αναμονή</item>
+    </plurals>
+    <plurals name="storage_sync_waiting_for_holder">
+        <item quantity="one">%1$d αλλαγή περιμένει το %2$s</item>
+        <item quantity="other">%1$d αλλαγές περιμένουν το %2$s</item>
+    </plurals>
     <plurals name="support_attach_add">
         <item quantity="one">Προσθήκη %1$d στοιχείου</item>
         <item quantity="other">Προσθήκη %1$d στοιχείων</item>

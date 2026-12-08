@@ -2239,6 +2239,12 @@
     <plurals name="split_rule_count">
         <item quantity="other">%1$d 条分流规则</item>
     </plurals>
+    <plurals name="storage_sync_offline_waiting">
+        <item quantity="other">%1$s 已离线 · %2$d 项更改正在等待同步</item>
+    </plurals>
+    <plurals name="storage_sync_waiting_for_holder">
+        <item quantity="other">%1$d 项更改正在等待同步到 %2$s</item>
+    </plurals>
     <plurals name="support_attach_add">
         <item quantity="other">添加 %1$d 项</item>
     </plurals>
