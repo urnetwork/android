@@ -433,6 +433,9 @@ internal data class BotWorkChangeCardModel(
     val target: BotWorkPlanRef,
     val counts: BotWorkChangeCounts,
     val steps: List<BotWorkStep>,
+    // the plan's goal, and whether this report began it: a new goal shows whole, with no counts of what changed
+    val goal: String = "",
+    val newGoal: Boolean = false,
 )
 
 /** The current-view presenter makes no cards. This projection requires separately supplied change evidence. */

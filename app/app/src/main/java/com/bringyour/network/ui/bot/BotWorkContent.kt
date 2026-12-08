@@ -67,6 +67,8 @@ internal data class BotWorkLabels(
     val change: (BotWorkChangeCounts) -> String,
     val stepState: (BotWorkStepState) -> String,
     val stepCounts: (BotWorkStep) -> String?,
+    // a card's title for a plan's first report of its goal
+    val newGoal: String = "",
 )
 
 /** One projection with the optional active batch from its own report. */
@@ -283,7 +285,14 @@ internal fun BotWorkChangeCard(
         border = if (focused) BorderStroke(layout.focusWidth, colors.primary) else BorderStroke(layout.outlineWidth, colors.outlineVariant),
     ) {
         Column(Modifier.padding(layout.cardPadding)) {
-            Text(labels.change(card.counts), style = MaterialTheme.typography.titleSmall)
+            Text(
+                if (card.newGoal) labels.newGoal else labels.change(card.counts),
+                style = MaterialTheme.typography.titleSmall,
+            )
+            // the goal as the program reported it, plain text
+            card.goal.takeIf { it.isNotBlank() }?.let { goal ->
+                Text(goal, style = MaterialTheme.typography.bodyMedium, maxLines = layout.summaryLines, overflow = TextOverflow.Ellipsis)
+            }
             card.steps.forEachIndexed { index, step ->
                 if (index > 0) HorizontalDivider(color = colors.outlineVariant)
                 Column(Modifier.fillMaxWidth().padding(vertical = layout.rowPadding), verticalArrangement = Arrangement.spacedBy(layout.spacing)) {

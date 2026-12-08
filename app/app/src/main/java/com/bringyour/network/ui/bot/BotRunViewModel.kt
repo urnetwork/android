@@ -26,6 +26,7 @@ import java.io.File
 import java.util.concurrent.ExecutorService
 import java.util.concurrent.Executors
 import javax.inject.Inject
+import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
 
 /**
@@ -41,8 +42,8 @@ import kotlinx.coroutines.launch
 @HiltViewModel
 class BotRunViewModel @Inject constructor(
     @ApplicationContext private val context: Context,
-    host: SidecarHost,
-    access: SidecarSdkAccess,
+    private val host: SidecarHost,
+    private val access: SidecarSdkAccess,
 ) : ViewModel() {
 
     internal val settings = BotRunSettings.default()
@@ -57,6 +58,9 @@ class BotRunViewModel @Inject constructor(
                 workspace = File(context.cacheDir, WORKSPACE_DIRECTORY),
                 languageTag = { context.resources.configuration.locales[0].toLanguageTag() },
                 listener = listener,
+                host = host,
+                access = access,
+                scope = viewModelScope,
             )
         },
         decode = BotEvents::decode,
@@ -66,6 +70,7 @@ class BotRunViewModel @Inject constructor(
 
     internal val ui: BotRunUi get() = model.ui
     val draft: String get() = model.draft
+    internal val work: BotWorkUi get() = model.work
 
     internal val actions: BotRunActions = object : BotRunActions {
         override fun retry() = model.retry()
@@ -83,6 +88,8 @@ class BotRunViewModel @Inject constructor(
         override fun answer(requestId: String, answer: BotUiAnswer) = model.answer(requestId, answer)
         override fun openDisclosure(requestId: String) = model.openDisclosure(requestId)
         override fun acknowledge() = model.acknowledge()
+        override fun openPlan(target: BotWorkPlanRef?) = model.openPlan(target)
+        override fun closePlan() = model.closePlan()
     }
 
     init {
@@ -125,6 +132,10 @@ internal interface BotRunActions {
     fun answer(requestId: String, answer: BotUiAnswer)
     fun openDisclosure(requestId: String)
     fun acknowledge()
+
+    // T25 for the session's plan: from the bar (null), or from a plan card, at the goal it shows
+    fun openPlan(target: BotWorkPlanRef?)
+    fun closePlan()
 }
 
 /**
@@ -140,12 +151,19 @@ private class SdkBotRunController(
     private val workspace: File,
     private val languageTag: () -> String,
     private val listener: BotRunListener,
+    private val host: SidecarHost,
+    private val access: SidecarSdkAccess,
+    private val scope: CoroutineScope,
 ) : BotRunController {
     private val subs = SidecarSubs()
 
     // set once, on the worker, by openHarness
     @Volatile
     private var harness: SidecarHarness? = null
+
+    // closed: the Work read through it shows no more
+    @Volatile
+    private var closed = false
 
     override val owner: String = runCatching { sidecar.sidecarId?.idStr }.getOrNull().orEmpty()
 
@@ -277,8 +295,23 @@ private class SdkBotRunController(
         }
     }
 
+    override fun work(pair: BotWorkPair, answer: (BotRunWorkSource?) -> Unit) {
+        val opened = harness
+        if (opened == null || closed) {
+            answer(null)
+            return
+        }
+        scope.launch {
+            val source = runCatching {
+                BotLocalWorkSource.open(sidecar, opened, pair, host, access, scope) { !closed && harness === opened }
+            }.getOrNull()
+            answer(source)
+        }
+    }
+
     // the Harness's agents end with the Sidecar
     override fun close() {
+        closed = true
         worker.executeOrDrop { subs.close() }
     }
 

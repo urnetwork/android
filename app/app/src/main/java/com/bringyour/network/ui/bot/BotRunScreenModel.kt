@@ -10,6 +10,7 @@ import com.bringyour.network.sidecar.sidecarStateWords
 import com.bringyour.network.sidecar.sidecarSurfaceForgets
 import com.bringyour.network.sidecar.sidecarSurfaceRuns
 import com.bringyour.network.sidecar.sidecarSurfaceShows
+import com.bringyour.network.ui.bot.plan.BotWorkPlanOwner
 
 /** What the run screen's body is. */
 internal sealed interface BotRunBody {
@@ -62,6 +63,14 @@ internal sealed interface BotRunSheet {
     ) : BotRunSheet
 }
 
+/** T25 over the run: the session's plan, opened from the bar or from a plan card. */
+internal class BotRunPlan(
+    // the plan's own observation of the session's Work
+    val owner: BotWorkPlanOwner,
+    // the goal a card showed, null for the bar's current plan
+    val target: BotWorkPlanRef?,
+)
+
 /** What failed. */
 internal enum class BotFailure { SEND, NEW_AGENT, MODEL, DECIDE, ANSWER }
 
@@ -104,6 +113,10 @@ internal data class BotRunUi(
     val answering: Set<String> = setOf(),
     // the disclosures, by id
     val disclosures: Map<String, BotDisclosure> = mapOf(),
+    // T25 over the run, null while the run shows
+    val plan: BotRunPlan? = null,
+    // the agent and run whose plan T25 can open: the session's Work as the bar reads it
+    val planOpens: BotWorkPair? = null,
 )
 
 /**
@@ -123,6 +136,11 @@ internal data class BotRunUi(
  * Deny only where GetPending offers this device the decision, with the text
  * that decision signs; a disclosure the run asks for shows its whole text at
  * the version asked, and is acknowledged as exactly that text.
+ *
+ * Under the session pill, the session's Work (Harness.Work of its agent and
+ * run) shows as a bar with its busy dot while the Sidecar's sign-in and
+ * member enrollment hold; the plan's changes show in the run as cards, and
+ * the bar and each card open the plan (T25).
  */
 internal class BotRunScreenModel<S : Any>(
     private val openController: (sidecar: S, listener: BotRunListener) -> BotRunController,
@@ -174,6 +192,18 @@ internal class BotRunScreenModel<S : Any>(
     private var notice: BotRunNotice? = null
     private var deciding = setOf<String>()
     private var answering = setOf<String>()
+
+    // the session's Work: the bar under the session pill, bound to its agent and run
+    private val workPresenter = BotWorkPresenter(post)
+    private var workPair: BotWorkPair? = null
+    private var workSource: BotRunWorkSource? = null
+    // which ask of the Work an answer is for, and whether the last one answered none
+    private var workAsk = 0L
+    private var workUnread = false
+    private var plan: OpenPlan? = null
+
+    /** The bar under the session pill. */
+    val work: BotWorkUi get() = workPresenter.state
 
     /** Where the sidecar host stands. */
     fun setHost(next: SidecarHostState) {
@@ -461,12 +491,35 @@ internal class BotRunScreenModel<S : Any>(
         }
     }
 
+    /** T25 for the session's plan: from the bar (null), or from a plan card, which names its goal. */
+    fun openPlan(target: BotWorkPlanRef?) {
+        val source = workSource ?: return
+        if (target != null && target.pair != source.pair) {
+            return
+        }
+        closePlanQuietly()
+        var observation: AutoCloseable? = null
+        val owner = BotWorkPlanOwner.bind(source.pair) { onState, onWithdraw ->
+            observation = runCatching { source.subscribeStates(onState, onWithdraw) }.getOrNull()
+        }
+        val opened = observation ?: return
+        plan = OpenPlan(BotRunPlan(owner, target), opened)
+        render()
+    }
+
+    /** Back from T25: the run where it was. */
+    fun closePlan() {
+        closePlanQuietly()
+        render()
+    }
+
     /** The screen is gone. */
     fun close() {
         if (closed) {
             return
         }
         closeController()
+        releaseWork()
         closed = true
     }
 
@@ -636,6 +689,7 @@ internal class BotRunScreenModel<S : Any>(
         answering = setOf()
         // what a sheet waits on went with the controller
         sheet = null
+        releaseWork()
         opened.close()
     }
 
@@ -655,6 +709,7 @@ internal class BotRunScreenModel<S : Any>(
         draft = ""
         sheet = null
         notice = null
+        releaseWork()
     }
 
     private fun onEvent(event: BotEvent) {
@@ -735,7 +790,12 @@ internal class BotRunScreenModel<S : Any>(
         }
         when (kind) {
             Read.AGENTS -> opened.harnessAgents { answer ->
-                done { if (answer is BotRead.Ok) harnessAgents = answer.value }
+                done {
+                    if (answer is BotRead.Ok) {
+                        harnessAgents = answer.value
+                        bindWork(again = true)
+                    }
+                }
             }
             Read.MODELS -> opened.models { answer ->
                 done {
@@ -767,10 +827,59 @@ internal class BotRunScreenModel<S : Any>(
         }
     }
 
+    // the session's Work follows its agent and the run Agents() names for it. A Work that could not be read (the
+    // sign-in or the enrollment not verified yet) is asked [again] at the next read of the agents
+    private fun bindWork(again: Boolean = false) {
+        val agent = session
+        val pair = harnessAgents.firstOrNull { it.agent == agent }?.takeIf { agent != null }
+            ?.let { BotWorkPair(it.agent, it.run) }
+            ?.takeIf { it.valid() && controller != null && harness == Harness.Open }
+        if (pair == workPair && !(again && workUnread)) {
+            return
+        }
+        releaseWork()
+        workPair = pair
+        val opened = controller ?: return
+        pair ?: return
+        val asked = generation
+        val ask = workAsk
+        opened.work(pair) { source ->
+            post {
+                if (asked == generation && ask == workAsk) {
+                    if (source != null && source.pair == pair) {
+                        workSource = source
+                        workPresenter.bind(source)
+                        // the bar and the cards open the plan from now on
+                        render()
+                    } else {
+                        workUnread = true
+                    }
+                }
+            }
+        }
+    }
+
+    private fun releaseWork() {
+        // an answer to an earlier ask is dropped
+        workAsk += 1
+        workPair = null
+        workSource = null
+        workUnread = false
+        workPresenter.close()
+        closePlanQuietly()
+    }
+
+    private fun closePlanQuietly() {
+        val open = plan ?: return
+        plan = null
+        runCatching { open.observation.close() }
+    }
+
     private fun render() {
         if (closed) {
             return
         }
+        bindWork()
         val shows = sidecarSurfaceShows(host)
         val body = when {
             !shows -> BotRunBody.Host(sidecarStateWords(host))
@@ -818,6 +927,8 @@ internal class BotRunScreenModel<S : Any>(
             deciding = deciding,
             answering = answering,
             disclosures = disclosures,
+            plan = plan?.view,
+            planOpens = workSource?.pair,
         )
     }
 
@@ -829,6 +940,8 @@ internal class BotRunScreenModel<S : Any>(
     }
 
     private enum class Read { AGENTS, MODELS, MEMBER_AGENTS, BALANCE, APPROVALS, DISCLOSURES }
+
+    private class OpenPlan(val view: BotRunPlan, val observation: AutoCloseable)
 
     private enum class Send { PROMPT, STEER, FOLLOW_UP }
 

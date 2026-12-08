@@ -9,7 +9,7 @@ package com.bringyour.network.ui.bot
  * what an event marks keep: false (a search's results) is never written
  * anywhere by the app.
  */
-data class BotRunSettings(
+internal data class BotRunSettings(
     // the entries one session's terminal holds: 400. Past it the oldest go,
     // with a line saying earlier output is not shown here
     val terminalEntryMaxCount: Int,
@@ -41,6 +41,11 @@ data class BotRunSettings(
     // the share Q-UI-37 compacts at (the core compacts at its own reserve
     // until AN-14)
     val contextWarnPercent: Int,
+    // a plan's size tiers (DESIGN-UI.md "Size tiers", Q-UI-93): through 12
+    // steps a plan card shows its whole checklist and the bar a segment for
+    // each step; from 13 a card shows only the steps that changed; past 100
+    // steps no card shows, and the bar is one
+    val workTiers: BotWorkTierSettings,
 ) {
     companion object {
         fun default() = BotRunSettings(
@@ -55,6 +60,7 @@ data class BotRunSettings(
             searchResultMaxCount = 10,
             promptMaxCharCount = 16 * 1024,
             contextWarnPercent = 90,
+            workTiers = BotWorkTierSettings(),
         )
     }
 }

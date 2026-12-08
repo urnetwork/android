@@ -21,6 +21,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.gestures.scrollBy
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
@@ -48,6 +49,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -93,6 +95,7 @@ fun BotRunScreen(viewModel: BotRunViewModel = hiltViewModel()) {
     val context = LocalContext.current
     BotRunContent(
         ui = viewModel.ui,
+        work = viewModel.work,
         draft = viewModel.draft,
         settings = viewModel.settings,
         actions = viewModel.actions,
@@ -113,9 +116,19 @@ internal fun BotRunContent(
     settings: BotRunSettings,
     actions: BotRunActions,
     openLink: (String) -> Unit,
+    work: BotWorkUi = BotWorkUi.Hidden,
 ) {
+    val workLabels = rememberBotWorkLabels()
+    // the run's place, kept while the plan shows over it
+    val terminalState = rememberLazyListState()
+    val follow = remember { mutableStateOf(true) }
+    val plan = ui.plan
+    if (plan != null) {
+        BotRunPlanContent(plan, rememberBotWorkPlanLabels(workLabels), settings.workTiers, actions::closePlan)
+        return
+    }
     Column(modifier = Modifier.fillMaxSize().background(Black).imePadding()) {
-        BotPills(ui)
+        BotPills(ui, work, workLabels, settings.workTiers, actions)
         Box(modifier = Modifier.weight(1f).fillMaxWidth()) {
             when (val body = ui.body) {
                 is BotRunBody.Host -> BotCentered {
@@ -145,7 +158,7 @@ internal fun BotRunContent(
                     }
                     OutlinedButton(onClick = actions::retry) { Text(stringResource(id = R.string.try_again)) }
                 }
-                BotRunBody.Open -> BotTerminalList(ui, settings, actions, openLink)
+                BotRunBody.Open -> BotTerminalList(ui, settings, actions, openLink, workLabels, terminalState, follow)
             }
         }
         BotNoticeLine(ui.notice, actions)
@@ -168,7 +181,13 @@ private fun BotCentered(content: @Composable () -> Unit) {
 }
 
 @Composable
-private fun BotPills(ui: BotRunUi) {
+private fun BotPills(
+    ui: BotRunUi,
+    work: BotWorkUi,
+    workLabels: BotWorkLabels,
+    tiers: BotWorkTierSettings,
+    actions: BotRunActions,
+) {
     Column(modifier = Modifier.fillMaxWidth().tabletReadableColumn().padding(horizontal = 16.dp, vertical = 8.dp)) {
         Row(
             modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
@@ -217,6 +236,15 @@ private fun BotPills(ui: BotRunUi) {
         }
         Spacer(Modifier.height(8.dp))
         BotSessionPillRow(ui.session)
+        // under the session pill, the session's Work: its bar and busy dot, which open its plan (T26)
+        BotRunWorkStrip(
+            work = work,
+            labels = workLabels,
+            opens = ui.planOpens != null,
+            onOpen = { actions.openPlan(null) },
+            modifier = Modifier.padding(top = 4.dp),
+            layout = BotWorkLayout(tiers = tiers),
+        )
     }
 }
 
@@ -284,12 +312,19 @@ private fun BotPillIcon(icon: androidx.compose.ui.graphics.vector.ImageVector, d
 }
 
 @Composable
-private fun BotTerminalList(ui: BotRunUi, settings: BotRunSettings, actions: BotRunActions, openLink: (String) -> Unit) {
+private fun BotTerminalList(
+    ui: BotRunUi,
+    settings: BotRunSettings,
+    actions: BotRunActions,
+    openLink: (String) -> Unit,
+    workLabels: BotWorkLabels,
+    state: LazyListState,
+    following: MutableState<Boolean>,
+) {
     val terminal = ui.terminal
-    val state = rememberLazyListState()
     // the list follows the newest output until the person scrolls up from
     // it, and again once they scroll back to its end
-    var follow by remember { mutableStateOf(true) }
+    var follow by following
     LaunchedEffect(state) {
         // each scroll's end; the first value is where the list starts, not a scroll
         snapshotFlow { state.isScrollInProgress }.drop(1).collect { scrolling ->
@@ -329,7 +364,7 @@ private fun BotTerminalList(ui: BotRunUi, settings: BotRunSettings, actions: Bot
             }
         }
         items(terminal.entries, key = { it.key }) { entry ->
-            BotTerminalEntryRow(entry, ui, settings, actions, openLink)
+            BotTerminalEntryRow(entry, ui, settings, actions, openLink, workLabels)
         }
     }
 }

@@ -16,7 +16,6 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.Flow
-import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.firstOrNull
 import kotlinx.coroutines.isActive
@@ -32,7 +31,7 @@ internal class BotLocalWorkSource private constructor(
     private val account: SidecarSignInBinding<Api>,
     private val enrollment: SidecarMemberEnrollment,
     private val hostChanges: Flow<Unit>,
-) : BotWorkSource {
+) : BotRunWorkSource {
     private val retired = AtomicBoolean(false)
 
     private fun inScope(): Boolean = !retired.get() && account.current && onOriginalSession()
@@ -45,13 +44,31 @@ internal class BotLocalWorkSource private constructor(
         inScope() && enrollment.verifiedForRead() && inScope()
     }.getOrDefault(false)
 
-    override fun subscribe(deliver: (BotWorkMessage) -> Unit): AutoCloseable {
+    override fun subscribe(deliver: (BotWorkMessage) -> Unit): AutoCloseable = observe { update, _ -> deliver(update) }
+
+    /** T25's own observation: the states as the sdk wrote them, under the same checks as the bar's. */
+    override fun subscribeStates(onState: (String) -> Unit, onWithdraw: () -> Unit): AutoCloseable =
+        observe { update, raw ->
+            when (update) {
+                BotWorkMessage.Refused -> onWithdraw()
+                // a failure the sdk did not write reads as one too
+                else -> onState(raw ?: "null")
+            }
+        }
+
+    // the subscription with each admitted update and the state it was read from, null for one of the app's own
+    private fun observe(deliver: (BotWorkMessage, String?) -> Unit): AutoCloseable {
+        // a refusal retires the source, and each observation of it hears its own once
+        val refused = AtomicBoolean(false)
         fun refuse() {
-            if (retired.compareAndSet(false, true)) deliver(BotWorkMessage.Refused)
+            retired.set(true)
+            if (refused.compareAndSet(false, true)) deliver(BotWorkMessage.Refused, null)
         }
         val ownerCancellation = watchBotWorkOwnerCancellation(scope, ::refuse)
         val job = scope.launch(Dispatchers.IO) {
             val pending = BotWorkInbox(pair)
+            // the states the pending snapshot and the pending end were read from
+            val states = arrayOfNulls<String>(2)
             val changed = Channel<Unit>(Channel.CONFLATED)
             fun closePending() {
                 pending.close()
@@ -85,13 +102,25 @@ internal class BotLocalWorkSource private constructor(
                 if (!admit()) return@launch
                 // The installed listener supplies the initial snapshot. Delivery can start before subscribe returns.
                 subscription = checkNotNull(work.subscribe(SidecarHarnessWorkListener { json ->
-                    if (!retired.get() && pending.offer(json)) changed.trySend(Unit)
+                    if (retired.get()) return@SidecarHarnessWorkListener
+                    val update = decodeBotWorkMessage(json.orEmpty())
+                    val offered = synchronized(states) {
+                        pending.offer(update).also { offered ->
+                            if (offered) states[if (update is BotWorkMessage.Snapshot) 0 else 1] = json
+                        }
+                    }
+                    if (offered) changed.trySend(Unit)
                 }))
                 if (!admit()) return@launch
                 for (signal in changed) {
-                    for (update in pending.drain()) {
+                    val drained = synchronized(states) {
+                        pending.drain().map { update ->
+                            update to states[if (update is BotWorkMessage.Snapshot) 0 else 1]
+                        }.also { states.fill(null) }
+                    }
+                    for ((update, state) in drained) {
                         if (!admit()) return@launch
-                        deliver(update)
+                        deliver(update, state)
                         if (update is BotWorkMessage.Closed) {
                             runCatching { subscription?.close() }
                             subscription = null
@@ -106,7 +135,7 @@ internal class BotLocalWorkSource private constructor(
             } catch (cancelled: CancellationException) {
                 throw cancelled
             } catch (_: Exception) {
-                deliver(BotWorkMessage.Failed)
+                deliver(BotWorkMessage.Failed, null)
             } finally {
                 watch.cancel()
                 closePending()
@@ -121,29 +150,32 @@ internal class BotLocalWorkSource private constructor(
         }
     }
 
-    /** T1 must eventually publish this tuple from the same held local session. */
-    private class HeldSelection(val sidecar: Sidecar, val harness: SidecarHarness, val pair: BotWorkPair)
-
-    private companion object {
-        /** The live factory remains private until T1 owns the matching Sidecar and local Harness. */
-        private suspend fun bind(
-            selection: StateFlow<HeldSelection?>,
+    companion object {
+        /**
+         * T1's session Work: [pair] of the Harness T1 opened on [sidecar], read while that Sidecar is the open
+         * one, the sidecar runs, the sign-in and member enrollment that opened it hold, and [held] says T1 still
+         * holds the Harness and the session. Null where any of them does not hold now.
+         */
+        suspend fun open(
+            sidecar: Sidecar,
+            harness: SidecarHarness,
+            pair: BotWorkPair,
             host: SidecarHost,
             access: SidecarSdkAccess,
             scope: CoroutineScope,
+            held: () -> Boolean,
         ): BotLocalWorkSource? = withContext(Dispatchers.IO) {
-            val held = selection.value ?: return@withContext null
             val current = {
-                scope.isActive && botWorkOwnerMatches(held, selection.value, held.sidecar, access.sidecar.value) &&
-                    sidecarSurfaceRuns(host.state.value)
+                scope.isActive && runCatching(held).getOrDefault(false) &&
+                    access.sidecar.value === sidecar && sidecarSurfaceRuns(host.state.value)
             }
-            if (!held.pair.valid() || !current()) return@withContext null
-            val account = access.teamSignIn(held.sidecar) ?: return@withContext null
-            val enrollment = access.memberEnrollment(held.sidecar) ?: return@withContext null
-            val changes = combine(host.state, access.sidecar, access.teamSignInChanges, access.memberEnrollmentChanges, selection) {
-                    _, _, _, _, _ -> Unit
+            if (!pair.valid() || !current()) return@withContext null
+            val account = access.teamSignIn(sidecar) ?: return@withContext null
+            val enrollment = access.memberEnrollment(sidecar) ?: return@withContext null
+            val changes = combine(host.state, access.sidecar, access.teamSignInChanges, access.memberEnrollmentChanges) {
+                    _, _, _, _ -> Unit
             }
-            BotLocalWorkSource(held.pair, held.harness, scope, current, account, enrollment, changes).takeIf { it.verified() }
+            BotLocalWorkSource(pair, harness, scope, current, account, enrollment, changes).takeIf { it.verified() }
         }
     }
 }

@@ -66,6 +66,7 @@ internal fun BotTerminalEntryRow(
     settings: BotRunSettings,
     actions: BotRunActions,
     openLink: (String) -> Unit,
+    workLabels: BotWorkLabels,
 ) {
     when (entry) {
         is BotTerminalEntry.Prompt -> BotPromptRow(entry)
@@ -75,6 +76,13 @@ internal fun BotTerminalEntryRow(
         is BotTerminalEntry.Approval -> BotApprovalCard(entry, ui, actions)
         is BotTerminalEntry.Request -> BotRequestCard(entry, ui, actions)
         is BotTerminalEntry.Line -> BotLineRow(entry)
+        is BotTerminalEntry.Plan -> BotPlanCardRow(
+            entry = entry,
+            labels = workLabels,
+            opens = entry.card.target.pair == ui.planOpens,
+            onOpen = actions::openPlan,
+            tiers = settings.workTiers,
+        )
     }
 }
 

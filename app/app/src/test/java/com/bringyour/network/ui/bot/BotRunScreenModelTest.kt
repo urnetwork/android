@@ -109,11 +109,37 @@ class BotRunScreenModelTest {
             acks += answer
         }
 
+        val workAsked = ArrayDeque<Pair<BotWorkPair, (BotRunWorkSource?) -> Unit>>()
+
+        override fun work(pair: BotWorkPair, answer: (BotRunWorkSource?) -> Unit) {
+            workAsked += pair to answer
+        }
+
         override fun close() {
             closed = true
         }
 
         fun emit(json: String) = listener.onEvent(json)
+    }
+
+    // a session's Work as the sdk's Harness.Work would give it: each observation held until the test answers it
+    private class FakeWorkSource(override val pair: BotWorkPair) : BotRunWorkSource {
+        val bars = mutableListOf<(BotWorkMessage) -> Unit>()
+        var barsClosed = 0
+        val plans = mutableListOf<(String) -> Unit>()
+        var plansClosed = 0
+
+        override fun current() = true
+
+        override fun subscribe(deliver: (BotWorkMessage) -> Unit): AutoCloseable {
+            bars += deliver
+            return AutoCloseable { barsClosed += 1 }
+        }
+
+        override fun subscribeStates(onState: (String) -> Unit, onWithdraw: () -> Unit): AutoCloseable {
+            plans += onState
+            return AutoCloseable { plansClosed += 1 }
+        }
     }
 
     private val settings = BotRunSettings.default()
@@ -427,5 +453,208 @@ class BotRunScreenModelTest {
         model.setHost(SidecarHostState.NotSignedIn)
         assertTrue(model.ui.body is BotRunBody.Host)
         assertNull(model.ui.balanceNanoUsd)
+    }
+
+    // the sdk's agents and runs are UUIDs; the Work of a session is read only for those
+    private val workAgent = "6f1d3c2a-8b4e-4f7a-9c1d-2e3f4a5b6c7d"
+    private val workRun = "0a9b8c7d-6e5f-4a3b-8c2d-1e0f9a8b7c6d"
+    private val workPair = BotWorkPair(workAgent, workRun)
+
+    private fun startWorkSession() {
+        model.editDraft("Fix the flaky limiter test")
+        model.send()
+        run()
+        controller.newAgents.removeFirst()(BotRead.Ok(workAgent))
+        run()
+        controller.agentsAsked.removeFirst()(
+            BotRead.Ok(listOf(agent(running = true).copy(agent = workAgent, run = workRun))),
+        )
+        controller.sends.removeFirst()(BotRead.Ok(Unit))
+        run()
+    }
+
+    private val snapshot = BotWorkSnapshot(
+        agent = workAgent,
+        run = workRun,
+        revision = 2uL,
+        progressRevision = 1uL,
+        work = BotWorkReport(
+            goal = "Fix the flaky limiter test",
+            goalRevision = 1uL,
+            revision = 2uL,
+            steps = listOf(
+                BotWorkStep("repro", "Reproduce the flake", BotWorkStepState.Done),
+                BotWorkStep("fix", "Use the fake clock", BotWorkStepState.Doing),
+            ),
+        ),
+        progress = BotWorkProgress(BotWorkKind.Steps, done = 1, failed = 0, skipped = 0, open = 1, total = 2, fraction = 0.5),
+        activity = BotWorkActivity(BotWorkBusy.Working, "running go test"),
+    )
+
+    @Test
+    fun aRunWhoseIdsAreNotTheSdksReadsNoWork() {
+        openRun()
+        startSession()
+        assertTrue(controller.workAsked.isEmpty())
+        assertEquals(BotWorkUi.Hidden, model.work)
+        assertNull(model.ui.planOpens)
+    }
+
+    @Test
+    fun theSessionsWorkIsReadForItsAgentAndTheRunAgentsNames() {
+        openRun()
+        startWorkSession()
+        val (asked, answer) = controller.workAsked.single()
+        assertEquals(workPair, asked)
+        assertEquals(BotWorkUi.Hidden, model.work)
+        val source = FakeWorkSource(workPair)
+        answer(source)
+        run()
+        assertEquals(BotWorkUi.Loading, model.work)
+        assertEquals(workPair, model.ui.planOpens)
+        source.bars.single()(BotWorkMessage.Snapshot(snapshot))
+        run()
+        assertEquals(BotWorkUi.Current(snapshot), model.work)
+        // the run's events and the reads after them ask nothing more while the session and its run hold
+        controller.emit("""{"type":"agent_start","agent":"$workAgent"}""")
+        run()
+        assertEquals(1, controller.workAsked.size)
+        assertEquals(1, source.bars.size)
+    }
+
+    @Test
+    fun aSourceForAnotherRunOrNoneShowsNoWork() {
+        openRun()
+        startWorkSession()
+        controller.workAsked.single().second(FakeWorkSource(BotWorkPair(workAgent, "1b2c3d4e-5f60-4718-8a9b-0c1d2e3f4a5b")))
+        run()
+        assertEquals(BotWorkUi.Hidden, model.work)
+        assertNull(model.ui.planOpens)
+    }
+
+    @Test
+    fun thePlanOpensFromTheBarOrACardOfThisRunAndEndsItsOwnObservation() {
+        openRun()
+        startWorkSession()
+        val source = FakeWorkSource(workPair)
+        controller.workAsked.single().second(source)
+        run()
+        // a card of another run opens nothing
+        model.openPlan(BotWorkPlanRef(BotWorkPair(workAgent, "1b2c3d4e-5f60-4718-8a9b-0c1d2e3f4a5b"), 1uL, 2uL))
+        assertNull(model.ui.plan)
+        assertTrue(source.plans.isEmpty())
+        val card = BotWorkPlanRef(workPair, 1uL, 2uL)
+        model.openPlan(card)
+        assertEquals(card, model.ui.plan!!.target)
+        assertEquals(workPair, model.ui.plan!!.owner.pair)
+        assertEquals(1, source.plans.size)
+        // the bar's opens the plan anew, and the card's observation ends
+        model.openPlan(null)
+        assertEquals(1, source.plansClosed)
+        assertEquals(2, source.plans.size)
+        assertNull(model.ui.plan!!.target)
+        model.closePlan()
+        assertNull(model.ui.plan)
+        assertEquals(2, source.plansClosed)
+        // the bar's own observation goes on
+        assertEquals(0, source.barsClosed)
+    }
+
+    @Test
+    fun aNewSessionReleasesTheWorkAndALateAnswerIsDropped() {
+        openRun()
+        startWorkSession()
+        val source = FakeWorkSource(workPair)
+        controller.workAsked.single().second(source)
+        run()
+        model.openPlan(null)
+        model.command(BotSlash.New)
+        assertEquals(BotWorkUi.Hidden, model.work)
+        assertNull(model.ui.plan)
+        assertNull(model.ui.planOpens)
+        assertEquals(1, source.barsClosed)
+        assertEquals(1, source.plansClosed)
+
+        // the next session's answer comes after that session ended too
+        model.editDraft("again")
+        model.send()
+        run()
+        controller.newAgents.removeFirst()(BotRead.Ok(workAgent))
+        run()
+        controller.agentsAsked.removeFirst()(
+            BotRead.Ok(listOf(agent(running = true).copy(agent = workAgent, run = workRun))),
+        )
+        run()
+        val late = controller.workAsked.last().second
+        model.command(BotSlash.New)
+        val dropped = FakeWorkSource(workPair)
+        late(dropped)
+        run()
+        assertTrue(dropped.bars.isEmpty())
+        assertEquals(BotWorkUi.Hidden, model.work)
+        assertNull(model.ui.planOpens)
+    }
+
+    @Test
+    fun aBackgroundOrTheScreenClosingReleasesTheWork() {
+        openRun()
+        startWorkSession()
+        val source = FakeWorkSource(workPair)
+        controller.workAsked.single().second(source)
+        run()
+        model.openPlan(null)
+        model.setForeground(false)
+        model.setHost(SidecarHostState.Paused)
+        model.setSidecar(null)
+        assertEquals(1, source.barsClosed)
+        assertEquals(1, source.plansClosed)
+        assertEquals(BotWorkUi.Hidden, model.work)
+        assertNull(model.ui.plan)
+
+        openRun()
+        startWorkSession()
+        val next = FakeWorkSource(workPair)
+        controller.workAsked.single().second(next)
+        run()
+        model.close()
+        assertEquals(1, next.barsClosed)
+    }
+
+    @Test
+    fun aWorkThatCouldNotBeReadIsAskedAgainAtTheNextAgentsRead() {
+        openRun()
+        startWorkSession()
+        controller.workAsked.removeFirst().second(null)
+        run()
+        assertEquals(BotWorkUi.Hidden, model.work)
+        assertNull(model.ui.planOpens)
+        // nothing asks again until the agents are read again: here, when an answer ends
+        model.editDraft("x")
+        model.editDraft("")
+        assertTrue(controller.workAsked.isEmpty())
+        controller.emit("""{"type":"message_end","agent":"$workAgent","message":{"role":"assistant","model":"chutes-qwen3.8-27b-medium","content":[{"type":"text","text":"On it."}]}}""")
+        run()
+        controller.agentsAsked.removeFirst()(
+            BotRead.Ok(listOf(agent(running = true).copy(agent = workAgent, run = workRun))),
+        )
+        run()
+        val (asked, answer) = controller.workAsked.single()
+        assertEquals(workPair, asked)
+        val source = FakeWorkSource(workPair)
+        answer(source)
+        run()
+        assertEquals(BotWorkUi.Loading, model.work)
+        assertEquals(workPair, model.ui.planOpens)
+        // a read Work is not asked again
+        controller.emit("""{"type":"message_end","agent":"$workAgent","message":{"role":"assistant","model":"chutes-qwen3.8-27b-medium","content":[{"type":"text","text":"Done."}]}}""")
+        run()
+        while (controller.agentsAsked.isNotEmpty()) {
+            controller.agentsAsked.removeFirst()(
+                BotRead.Ok(listOf(agent(running = true).copy(agent = workAgent, run = workRun))),
+            )
+            run()
+        }
+        assertEquals(1, controller.workAsked.size)
+        assertEquals(1, source.bars.size)
     }
 }

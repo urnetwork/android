@@ -7,9 +7,9 @@ import com.bringyour.network.sidecar.SidecarAnswer
  * Harness (the sdk's sidecar_harness.go, opened with NewHarness), the
  * person's models (Models().Settings and Catalog), the member's agents
  * (Agents().List), the balance (Compute().Balance), the approvals
- * (GetApprovals()) and the disclosures. Every call returns at once and
- * answers once, on any thread; [BotRunScreenModel] posts each answer to the
- * main thread.
+ * (GetApprovals()), the disclosures and the session's Work (Harness.Work).
+ * Every call returns at once and answers once, on any thread;
+ * [BotRunScreenModel] posts each answer to the main thread.
  *
  * Nothing here names a `com.bringyour.sdk` type, so a JVM test drives the
  * screen over a fake with a scripted model.
@@ -73,6 +73,10 @@ internal interface BotRunController {
 
     // the person acknowledged exactly this text after it showed in full
     fun ackDisclosureShown(disclosure: BotDisclosure, answer: (SidecarAnswer) -> Unit)
+
+    // the Work of one of this Harness's agents in its run (Harness.Work(agent, run)): the session's bar, busy
+    // dot and plan, read while this Sidecar's sign-in and member enrollment hold. Null where it can't be read
+    fun work(pair: BotWorkPair, answer: (BotRunWorkSource?) -> Unit)
 
     // ends its listeners; a call already made still answers
     fun close()

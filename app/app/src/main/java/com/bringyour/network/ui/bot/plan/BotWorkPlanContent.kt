@@ -118,7 +118,8 @@ internal fun BotWorkPlanContent(
     }
 
     BackHandler(onBack = onBack)
-    key(request) {
+    // a newer report of the same goal keeps the place, the open groups and the focus; another goal starts afresh
+    key(request.owner, request.reference?.pair, request.reference?.goalRevision) {
         val scroll = rememberScrollState()
         Column(modifier.tabletReadableColumn().fillMaxWidth()) {
             IconButton(

@@ -8,6 +8,7 @@ import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.booleanOrNull
 import kotlinx.serialization.json.contentOrNull
+import kotlinx.serialization.json.decodeFromJsonElement
 import kotlinx.serialization.json.doubleOrNull
 import kotlinx.serialization.json.longOrNull
 
@@ -149,6 +150,15 @@ internal sealed interface BotEvent {
 
     // a request ended, here or in another view: its dialog closes
     data class UiResponse(override val agent: String, val id: String) : BotEvent
+
+    // the agent's plan for its run at a report revision (work_update), null where the plan was cleared; a
+    // progress sample of the same report carries the same revision
+    data class WorkUpdate(
+        override val agent: String,
+        val run: String,
+        val revision: ULong,
+        val work: BotWorkReport?,
+    ) : BotEvent
 }
 
 /** A dialog a run asks of the person (ui_request). */
@@ -307,8 +317,41 @@ internal object BotEvents {
                 ),
             )
             "ui_response" -> BotEvent.UiResponse(agent, event.text("id").ifEmpty { return null })
+            "work_update" -> workUpdate(agent, event)
             else -> null
         }
+    }
+
+    // a plan as the core reported it (HarnessWorkUpdate): an exact report, or none. A view the person may not
+    // read has it withheld, and one that does not hold together is skipped, never guessed at
+    private fun workUpdate(agent: String, event: JsonObject): BotEvent? {
+        val revision = event.number("revision")?.takeIf { 0 < it }?.toULong() ?: return null
+        val run = event.text("run")
+        if (agent.isEmpty() || run.isEmpty() || event.flag("withheld") || !event.containsKey("work")) {
+            return null
+        }
+        val reported = event["work"]
+        if (reported is JsonNull) {
+            return BotEvent.WorkUpdate(agent, run, revision, null)
+        }
+        val work = runCatching { SidecarJson.decodeFromJsonElement<BotWorkReport>(reported as JsonObject) }.getOrNull()
+            ?: return null
+        if (work.revision != revision || work.goalRevision == 0uL || work.revision < work.goalRevision ||
+            work.steps.map { it.id }.toSet().size != work.steps.size) {
+            return null
+        }
+        // a model wrote the goal, the titles and the notes
+        return BotEvent.WorkUpdate(
+            agent = agent,
+            run = run,
+            revision = revision,
+            work = work.copy(
+                goal = botSanitize(work.goal),
+                steps = work.steps.map { step ->
+                    step.copy(title = step.title?.let(::botSanitize), note = step.note?.let(::botSanitize))
+                },
+            ),
+        )
     }
 
     // a message's content: a string, or blocks whose type's text is joined

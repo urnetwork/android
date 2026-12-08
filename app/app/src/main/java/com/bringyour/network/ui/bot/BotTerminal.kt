@@ -72,6 +72,9 @@ internal sealed interface BotTerminalEntry {
         val first: Long = 0,
         val second: Long = 0,
     ) : BotTerminalEntry
+
+    // the agent changed its plan (T26): what changed, or a new goal whole
+    data class Plan(override val key: Long, val card: BotWorkChangeCardModel) : BotTerminalEntry
 }
 
 internal enum class BotToolState { RUNNING, DONE, FAILED }
@@ -124,6 +127,8 @@ internal data class BotTerminal(
     val made: Long = 0,
     // the entries dropped from the front
     val trimmed: Long = 0,
+    // the last plan report of the agent's run, the next plan card's baseline; null before its first
+    val work: BotWorkCursor? = null,
 ) {
     /** The approvals still waiting. */
     val pendingApprovals: List<BotTerminalEntry.Approval>
@@ -259,6 +264,27 @@ internal data class BotTerminal(
         is BotEvent.UiResponse -> copy(entries = entries.map { entry ->
             if (entry is BotTerminalEntry.Request && entry.request.id == event.id) entry.copy(open = false) else entry
         })
+        is BotEvent.WorkUpdate -> changePlan(event, settings)
+    }
+
+    // a card for a report that follows the last one seen of the same run, the run's first report among them;
+    // the report becomes the next one's baseline either way
+    private fun changePlan(event: BotEvent.WorkUpdate, settings: BotRunSettings): BotTerminal {
+        val cursor = work
+        if (cursor != null && cursor.run == event.run && event.revision <= cursor.revision) {
+            // a progress sample of the report already seen, or an older one
+            return this
+        }
+        val next = copy(work = BotWorkCursor(event.run, event.revision, event.work))
+        val previous = when {
+            cursor != null && cursor.run == event.run && event.revision == cursor.revision + 1uL -> cursor.report
+            event.revision == 1uL -> null
+            // past a gap, what changed in this report is not known
+            else -> return next
+        }
+        val card = botWorkChangeCard(BotWorkPair(event.agent, event.run), previous, event.work, settings.workTiers)
+            ?: return next
+        return next.finishWriting().add(settings) { BotTerminalEntry.Plan(it, card) }
     }
 
     /** The session's agent ended with the Sidecar: what waited on it waits no more. */
