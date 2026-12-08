@@ -150,7 +150,7 @@ fun LoginCreateNetwork(
         params.referralCode?.let { code ->
             if (code.isNotEmpty()) {
                 referralInput.setCode(TextFieldValue(code))
-                referralInput.check {}
+                referralInput.check()
             }
         }
     }
@@ -187,7 +187,7 @@ fun LoginCreateNetwork(
         setNetworkNameSupportingText = loginCreateNetworkViewModel.setNetworkNameSupportingText,
         referralCode = referralInput.code,
         setReferralCode = referralInput.setCode,
-        checkReferralCode = { referralInput.check {} },
+        checkReferralCode = { referralInput.check() },
         isValidReferralCode = referralInput.isValid,
         isValidatingReferralCode = referralInput.isValidating,
         isReferralCodeRejected = referralInput.isRejected,

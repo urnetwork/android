@@ -1611,10 +1611,12 @@
     <string name="stay">とどまる</string>
     <string name="stay_in_touch">連絡を取り合う</string>
     <string name="stay_on_this_exit">この出口を使い続ける</string>
+    <string name="stay_on_this_exit_extender_note">このプロバイダーのIPアドレスとエクステンダーを、どちらかがオフラインになるまで使い続けます。</string>
     <string name="stay_on_this_exit_note">このプロバイダーがオフラインになるまで、そのIPアドレスを使い続けます。</string>
     <string name="stay_private">完全に\nプライベートで\n匿名性を\n保つ</string>
     <string name="stay_private_description">URnetworkで完全にプライベートで匿名性を保つ</string>
     <string name="staying_on_this_exit">この出口を使い続けています。オフラインになった場合は、別の場所を選択してください。</string>
+    <string name="staying_on_this_exit_through_extender">エクステンダー %1$s 経由でこの出口を使い続けています。どちらかがオフラインになった場合は、別の場所を選択してください。</string>
     <string name="step_in">本来あるべきインターネットへ</string>
     <string name="step_into_the_internet">本来あるべきインターネットへ\n踏み出そう。</string>
     <string name="step_one">ステップ1</string>
@@ -1779,6 +1781,7 @@
     <string name="vless_user_id">ユーザー ID（UUID）</string>
     <string name="vpn_notification_protected">保護中 · %1$s</string>
     <string name="wait_for_refresh">更新を待つ</string>
+    <string name="waiting_for_this_exit_through_extender">エクステンダー %1$s 経由でこの出口を待っています。</string>
     <string name="wallet">ウォレット</string>
     <string name="wallet_blocked">このウォレットは URnetwork では使用できません。</string>
     <string name="wallet_connected_to_protocol">UR プロトコルに接続済みです。受け取りはここに届きます。Alpha は接続後の次のエポックから貯まります。</string>
