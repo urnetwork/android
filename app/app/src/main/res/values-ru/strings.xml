@@ -644,12 +644,20 @@
     <string name="companion">Партнёр</string>
     <string name="compute_add_credit">Пополнить</string>
     <string name="compute_auto_renew">Автопополнение</string>
+    <string name="compute_auto_renew_below">Пополнять, когда баланс ниже</string>
+    <string name="compute_auto_renew_charges">Каждое пополнение списывается с карты, сохранённой для автопополнения.</string>
     <string name="compute_auto_renew_failed">Автопополнение не изменилось. Повторите попытку.</string>
+    <string name="compute_auto_renew_limit">Не более в месяц</string>
     <string name="compute_auto_renew_off_authentication">Автопополнение остановлено: владелец карты должен подтвердить платёж.</string>
     <string name="compute_auto_renew_off_failed">Автопополнение остановлено: последнее пополнение не прошло.</string>
     <string name="compute_auto_renew_off_payer_left">Автопополнение остановлено: плательщик покинул сеть.</string>
+    <string name="compute_auto_renew_pack">Сумма одного пополнения</string>
+    <string name="compute_auto_renew_range">От %1$s до %2$s</string>
+    <string name="compute_auto_renew_range_whole">Целые доллары, от %1$s до %2$s</string>
+    <string name="compute_auto_renew_refused_amounts">Эти суммы не приняты. Проверьте их и повторите попытку.</string>
     <string name="compute_auto_renew_stop_monthly">Отключить ежемесячный план</string>
     <string name="compute_auto_renew_threshold">Добавляет %1$s, когда баланс опускается ниже %2$s, не более %3$s в месяц</string>
+    <string name="compute_auto_renew_turn_on">Включить</string>
     <string name="compute_breakdown_empty">Нечего показать.</string>
     <string name="compute_by_agent">По агентам</string>
     <string name="compute_by_agent_week">По агентам показаны только последние 7 дней.</string>
@@ -657,11 +665,15 @@
     <string name="compute_by_service">По сервисам</string>
     <string name="compute_chart_day">%1$s: %2$s</string>
     <string name="compute_checkout_card_required">Чтобы включить автопополнение, купите кредит с включённой опцией: карта, которой вы платите, сохранится для этого.</string>
+    <string name="compute_checkout_card_required_change">Автопополнение списывается с карты другого участника. Чтобы изменить его, купите кредит с включённым автопополнением: тогда для него будет сохранена ваша карта.</string>
     <string name="compute_checkout_failed">Не удалось открыть оплату. Повторите попытку.</string>
     <string name="compute_checkout_opens">Оплата откроется в браузере. Баланс обновится здесь, когда вы вернётесь.</string>
     <string name="compute_checkout_threshold">Включить автопополнение с этой покупкой</string>
     <string name="compute_held">Зарезервировано для текущей работы</string>
     <string name="compute_may_not_buy">Пополнить баланс может только владелец или администратор оплаты.</string>
+    <string name="compute_monthly_app_store">Оплачивается через App Store: изменить или отключить его можно там.</string>
+    <string name="compute_monthly_change_coming">Изменить ежемесячную сумму пока нельзя.</string>
+    <string name="compute_monthly_google_play">Оплачивается через Google Play: изменить или отключить его можно там.</string>
     <string name="compute_monthly_plan">Ежемесячный план: %1$s в месяц</string>
     <string name="compute_no_charge">Загрузка веб-страниц, календари и подключённые сервисы: бесплатно.</string>
     <string name="compute_no_charges">Пока ничего не потрачено.</string>
@@ -2433,6 +2445,12 @@
         <item quantity="many">%1$d непрочитанных сообщений</item>
         <item quantity="other">%1$d непрочитанного сообщения</item>
     </plurals>
+    <plurals name="compute_at_risk_enclaves">
+        <item quantity="one">%1$d анклав остановится, если баланс закончится</item>
+        <item quantity="few">%1$d анклава остановятся, если баланс закончится</item>
+        <item quantity="many">%1$d анклавов остановятся, если баланс закончится</item>
+        <item quantity="other">%1$d анклава остановятся, если баланс закончится</item>
+    </plurals>
     <plurals name="compute_inference_models">
         <item quantity="one">Локальные модели бесплатно · %1$d удалённая модель</item>
         <item quantity="few">Локальные модели бесплатно · %1$d удалённые модели</item>
@@ -2516,6 +2534,12 @@
         <item quantity="few">%1$d модели</item>
         <item quantity="many">%1$d моделей</item>
         <item quantity="other">%1$d модели</item>
+    </plurals>
+    <plurals name="models_allow_too_many">
+        <item quantity="one">Отмеченные модели занимают %1$d имя (по одному на уровень усилий), а список вмещает не более %2$d. Отметьте меньше или разрешите все модели.</item>
+        <item quantity="few">Отмеченные модели занимают %1$d имени (по одному на уровень усилий), а список вмещает не более %2$d. Отметьте меньше или разрешите все модели.</item>
+        <item quantity="many">Отмеченные модели занимают %1$d имён (по одному на уровень усилий), а список вмещает не более %2$d. Отметьте меньше или разрешите все модели.</item>
+        <item quantity="other">Отмеченные модели занимают %1$d имени (по одному на уровень усилий), а список вмещает не более %2$d. Отметьте меньше или разрешите все модели.</item>
     </plurals>
     <plurals name="models_speed">
         <item quantity="one">Около %1$d токена в секунду на %2$s</item>

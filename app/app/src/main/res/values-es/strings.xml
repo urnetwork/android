@@ -644,12 +644,20 @@
     <string name="companion">Compañero</string>
     <string name="compute_add_credit">Añadir crédito</string>
     <string name="compute_auto_renew">Recarga automática</string>
+    <string name="compute_auto_renew_below">Recargar cuando el saldo baje de</string>
+    <string name="compute_auto_renew_charges">Cada recarga se cobra a la tarjeta guardada para la recarga automática.</string>
     <string name="compute_auto_renew_failed">La recarga automática no cambió. Inténtalo de nuevo.</string>
+    <string name="compute_auto_renew_limit">Como máximo al mes</string>
     <string name="compute_auto_renew_off_authentication">La recarga automática se detuvo: el titular de la tarjeta debe confirmar el cargo.</string>
     <string name="compute_auto_renew_off_failed">La recarga automática se detuvo: la última recarga falló.</string>
     <string name="compute_auto_renew_off_payer_left">La recarga automática se detuvo: la persona que la pagaba dejó la red.</string>
+    <string name="compute_auto_renew_pack">Cada recarga añade</string>
+    <string name="compute_auto_renew_range">De %1$s a %2$s</string>
+    <string name="compute_auto_renew_range_whole">Dólares enteros, de %1$s a %2$s</string>
+    <string name="compute_auto_renew_refused_amounts">No se aceptaron estos importes. Revísalos e inténtalo de nuevo.</string>
     <string name="compute_auto_renew_stop_monthly">Terminar el plan mensual</string>
     <string name="compute_auto_renew_threshold">Añade %1$s cuando el saldo baja de %2$s, hasta %3$s al mes</string>
+    <string name="compute_auto_renew_turn_on">Activar</string>
     <string name="compute_breakdown_empty">No hay nada que mostrar.</string>
     <string name="compute_by_agent">Por agente</string>
     <string name="compute_by_agent_week">Los agentes solo muestran sus últimos 7 días.</string>
@@ -657,11 +665,15 @@
     <string name="compute_by_service">Por servicio</string>
     <string name="compute_chart_day">%1$s: %2$s</string>
     <string name="compute_checkout_card_required">Para activar la recarga automática, compra crédito con ella activada: la tarjeta con la que pagues se guarda para eso.</string>
+    <string name="compute_checkout_card_required_change">La recarga automática se cobra a la tarjeta de otro miembro. Para cambiarla, compra crédito con la recarga automática activada: tu tarjeta se guardará para ella en su lugar.</string>
     <string name="compute_checkout_failed">No se abrió el pago. Inténtalo de nuevo.</string>
     <string name="compute_checkout_opens">El pago se abre en tu navegador. El saldo se actualiza aquí cuando vuelvas.</string>
     <string name="compute_checkout_threshold">Activar la recarga automática con esta compra</string>
     <string name="compute_held">Reservado para trabajo en curso</string>
     <string name="compute_may_not_buy">Solo un propietario o un administrador de facturación puede añadir crédito.</string>
+    <string name="compute_monthly_app_store">Se factura a través de App Store: cámbialo o termínalo allí.</string>
+    <string name="compute_monthly_change_coming">Aún no se puede cambiar el importe mensual.</string>
+    <string name="compute_monthly_google_play">Se factura a través de Google Play: cámbialo o termínalo allí.</string>
     <string name="compute_monthly_plan">Plan mensual: %1$s al mes</string>
     <string name="compute_no_charge">Lectura de páginas web, calendarios y servicios conectados: sin cargo.</string>
     <string name="compute_no_charges">Aún no se ha gastado nada.</string>
@@ -2397,6 +2409,10 @@
         <item quantity="one">%1$d mensaje sin leer</item>
         <item quantity="other">%1$d mensajes sin leer</item>
     </plurals>
+    <plurals name="compute_at_risk_enclaves">
+        <item quantity="one">%1$d enclave se detendría si se agota el saldo</item>
+        <item quantity="other">%1$d enclaves se detendrían si se agota el saldo</item>
+    </plurals>
     <plurals name="compute_inference_models">
         <item quantity="one">Modelos locales gratis · %1$d modelo remoto</item>
         <item quantity="other">Modelos locales gratis · %1$d modelos remotos</item>
@@ -2452,6 +2468,10 @@
     <plurals name="models_allow_some">
         <item quantity="one">%1$d modelo</item>
         <item quantity="other">%1$d modelos</item>
+    </plurals>
+    <plurals name="models_allow_too_many">
+        <item quantity="one">Los modelos marcados ocupan %1$d nombre (uno por nivel de esfuerzo), pero la lista admite como máximo %2$d. Marca menos o permite todos los modelos.</item>
+        <item quantity="other">Los modelos marcados ocupan %1$d nombres (uno por nivel de esfuerzo), pero la lista admite como máximo %2$d. Marca menos o permite todos los modelos.</item>
     </plurals>
     <plurals name="models_speed">
         <item quantity="one">Unos %1$d token por segundo en %2$s</item>

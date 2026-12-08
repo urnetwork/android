@@ -644,12 +644,20 @@
     <string name="companion">Partner</string>
     <string name="compute_add_credit">Dodaj środki</string>
     <string name="compute_auto_renew">Automatyczne doładowanie</string>
+    <string name="compute_auto_renew_below">Doładuj, gdy saldo spadnie poniżej</string>
+    <string name="compute_auto_renew_charges">Każde doładowanie obciąża kartę zapisaną dla automatycznego doładowania.</string>
     <string name="compute_auto_renew_failed">Automatyczne doładowanie się nie zmieniło. Spróbuj ponownie.</string>
+    <string name="compute_auto_renew_limit">Maksymalnie w miesiącu</string>
     <string name="compute_auto_renew_off_authentication">Automatyczne doładowanie zatrzymane: właściciel karty musi potwierdzić płatność.</string>
     <string name="compute_auto_renew_off_failed">Automatyczne doładowanie zatrzymane: ostatnie doładowanie się nie powiodło.</string>
     <string name="compute_auto_renew_off_payer_left">Automatyczne doładowanie zatrzymane: osoba, która za nie płaciła, opuściła sieć.</string>
+    <string name="compute_auto_renew_pack">Każde doładowanie dodaje</string>
+    <string name="compute_auto_renew_range">Od %1$s do %2$s</string>
+    <string name="compute_auto_renew_range_whole">Pełne dolary, od %1$s do %2$s</string>
+    <string name="compute_auto_renew_refused_amounts">Te kwoty nie zostały przyjęte. Sprawdź je i spróbuj ponownie.</string>
     <string name="compute_auto_renew_stop_monthly">Zakończ plan miesięczny</string>
     <string name="compute_auto_renew_threshold">Dodaje %1$s, gdy saldo spadnie poniżej %2$s, maksymalnie %3$s miesięcznie</string>
+    <string name="compute_auto_renew_turn_on">Włącz</string>
     <string name="compute_breakdown_empty">Brak danych do wyświetlenia.</string>
     <string name="compute_by_agent">Według agenta</string>
     <string name="compute_by_agent_week">Dla agentów widać tylko ostatnie 7 dni.</string>
@@ -657,11 +665,15 @@
     <string name="compute_by_service">Według usługi</string>
     <string name="compute_chart_day">%1$s: %2$s</string>
     <string name="compute_checkout_card_required">Aby włączyć automatyczne doładowanie, kup środki z włączoną opcją: karta, którą zapłacisz, zostanie do tego zapisana.</string>
+    <string name="compute_checkout_card_required_change">Automatyczne doładowanie obciąża kartę innego członka. Aby je zmienić, kup środki z włączonym automatycznym doładowaniem: wtedy zamiast niej zostanie zapisana Twoja karta.</string>
     <string name="compute_checkout_failed">Płatność się nie otworzyła. Spróbuj ponownie.</string>
     <string name="compute_checkout_opens">Płatność otworzy się w przeglądarce. Saldo zaktualizuje się tutaj po powrocie.</string>
     <string name="compute_checkout_threshold">Włącz automatyczne doładowanie przy tym zakupie</string>
     <string name="compute_held">Zarezerwowane na trwającą pracę</string>
     <string name="compute_may_not_buy">Środki może dodać tylko właściciel lub administrator rozliczeń.</string>
+    <string name="compute_monthly_app_store">Rozliczany przez App Store: zmień go lub zakończ tam.</string>
+    <string name="compute_monthly_change_coming">Zmiana kwoty miesięcznej nie jest jeszcze dostępna.</string>
+    <string name="compute_monthly_google_play">Rozliczany przez Google Play: zmień go lub zakończ tam.</string>
     <string name="compute_monthly_plan">Plan miesięczny: %1$s miesięcznie</string>
     <string name="compute_no_charge">Pobieranie stron, kalendarze i połączone usługi: bez opłat.</string>
     <string name="compute_no_charges">Jeszcze nic nie wydano.</string>
@@ -2433,6 +2445,12 @@
         <item quantity="many">%1$d nieprzeczytanych wiadomości</item>
         <item quantity="other">%1$d nieprzeczytanej wiadomości</item>
     </plurals>
+    <plurals name="compute_at_risk_enclaves">
+        <item quantity="one">%1$d enklawa zatrzyma się, gdy skończy się saldo</item>
+        <item quantity="few">%1$d enklawy zatrzymają się, gdy skończy się saldo</item>
+        <item quantity="many">%1$d enklaw zatrzyma się, gdy skończy się saldo</item>
+        <item quantity="other">%1$d enklawy zatrzyma się, gdy skończy się saldo</item>
+    </plurals>
     <plurals name="compute_inference_models">
         <item quantity="one">Modele lokalne za darmo · %1$d model zdalny</item>
         <item quantity="few">Modele lokalne za darmo · %1$d modele zdalne</item>
@@ -2516,6 +2534,12 @@
         <item quantity="few">%1$d modele</item>
         <item quantity="many">%1$d modeli</item>
         <item quantity="other">%1$d modelu</item>
+    </plurals>
+    <plurals name="models_allow_too_many">
+        <item quantity="one">Zaznaczone modele zajmują %1$d nazwę (po jednej na poziom wysiłku), a lista mieści najwyżej %2$d. Zaznacz mniej albo zezwól na wszystkie modele.</item>
+        <item quantity="few">Zaznaczone modele zajmują %1$d nazwy (po jednej na poziom wysiłku), a lista mieści najwyżej %2$d. Zaznacz mniej albo zezwól na wszystkie modele.</item>
+        <item quantity="many">Zaznaczone modele zajmują %1$d nazw (po jednej na poziom wysiłku), a lista mieści najwyżej %2$d. Zaznacz mniej albo zezwól na wszystkie modele.</item>
+        <item quantity="other">Zaznaczone modele zajmują %1$d nazwy (po jednej na poziom wysiłku), a lista mieści najwyżej %2$d. Zaznacz mniej albo zezwól na wszystkie modele.</item>
     </plurals>
     <plurals name="models_speed">
         <item quantity="one">Około %1$d token na sekundę na %2$s</item>

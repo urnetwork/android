@@ -644,12 +644,20 @@
     <string name="companion">Protějšek</string>
     <string name="compute_add_credit">Přidat kredit</string>
     <string name="compute_auto_renew">Automatické dobíjení</string>
+    <string name="compute_auto_renew_below">Dobít, když zůstatek klesne pod</string>
+    <string name="compute_auto_renew_charges">Každé dobití se strhne z karty uložené pro automatické dobíjení.</string>
     <string name="compute_auto_renew_failed">Automatické dobíjení se nezměnilo. Zkuste to znovu.</string>
+    <string name="compute_auto_renew_limit">Nejvýše za měsíc</string>
     <string name="compute_auto_renew_off_authentication">Automatické dobíjení se zastavilo: platbu musí potvrdit držitel karty.</string>
     <string name="compute_auto_renew_off_failed">Automatické dobíjení se zastavilo: poslední dobití selhalo.</string>
     <string name="compute_auto_renew_off_payer_left">Automatické dobíjení se zastavilo: osoba, která za něj platila, opustila síť.</string>
+    <string name="compute_auto_renew_pack">Každé dobití přidá</string>
+    <string name="compute_auto_renew_range">%1$s až %2$s</string>
+    <string name="compute_auto_renew_range_whole">Celé dolary, %1$s až %2$s</string>
+    <string name="compute_auto_renew_refused_amounts">Tyto částky nebyly přijaty. Zkontrolujte je a zkuste to znovu.</string>
     <string name="compute_auto_renew_stop_monthly">Ukončit měsíční plán</string>
     <string name="compute_auto_renew_threshold">Přidá %1$s, když zůstatek klesne pod %2$s, nejvýše %3$s měsíčně</string>
+    <string name="compute_auto_renew_turn_on">Zapnout</string>
     <string name="compute_breakdown_empty">Není co zobrazit.</string>
     <string name="compute_by_agent">Podle agenta</string>
     <string name="compute_by_agent_week">U agentů se zobrazuje jen posledních 7 dní.</string>
@@ -657,11 +665,15 @@
     <string name="compute_by_service">Podle služby</string>
     <string name="compute_chart_day">%1$s: %2$s</string>
     <string name="compute_checkout_card_required">Chcete-li zapnout automatické dobíjení, kupte kredit se zapnutým dobíjením: karta, kterou zaplatíte, se pro něj uloží.</string>
+    <string name="compute_checkout_card_required_change">Automatické dobíjení strhává platby z karty jiného člena. Chcete-li ho změnit, kupte kredit se zapnutým dobíjením: místo ní se pro něj uloží vaše karta.</string>
     <string name="compute_checkout_failed">Platba se neotevřela. Zkuste to znovu.</string>
     <string name="compute_checkout_opens">Platba se otevře v prohlížeči. Zůstatek se tu aktualizuje, až se vrátíte.</string>
     <string name="compute_checkout_threshold">Zapnout s tímto nákupem automatické dobíjení</string>
     <string name="compute_held">Blokováno pro probíhající práci</string>
     <string name="compute_may_not_buy">Kredit může přidat jen vlastník nebo správce fakturace.</string>
+    <string name="compute_monthly_app_store">Účtováno přes App Store: změňte nebo ukončete ho tam.</string>
+    <string name="compute_monthly_change_coming">Změna měsíční částky zatím není k dispozici.</string>
+    <string name="compute_monthly_google_play">Účtováno přes Google Play: změňte nebo ukončete ho tam.</string>
     <string name="compute_monthly_plan">Měsíční plán: %1$s měsíčně</string>
     <string name="compute_no_charge">Načítání webu, kalendáře a připojené služby: zdarma.</string>
     <string name="compute_no_charges">Zatím nic neutraceno.</string>
@@ -2433,6 +2445,12 @@
         <item quantity="many">%1$d nepřečtené zprávy</item>
         <item quantity="other">%1$d nepřečtených zpráv</item>
     </plurals>
+    <plurals name="compute_at_risk_enclaves">
+        <item quantity="one">Když dojde zůstatek, zastaví se %1$d enkláva</item>
+        <item quantity="few">Když dojde zůstatek, zastaví se %1$d enklávy</item>
+        <item quantity="many">Když dojde zůstatek, zastaví se %1$d enklávy</item>
+        <item quantity="other">Když dojde zůstatek, zastaví se %1$d enkláv</item>
+    </plurals>
     <plurals name="compute_inference_models">
         <item quantity="one">Místní modely zdarma · %1$d vzdálený model</item>
         <item quantity="few">Místní modely zdarma · %1$d vzdálené modely</item>
@@ -2516,6 +2534,12 @@
         <item quantity="few">%1$d modely</item>
         <item quantity="many">%1$d modelu</item>
         <item quantity="other">%1$d modelů</item>
+    </plurals>
+    <plurals name="models_allow_too_many">
+        <item quantity="one">Vybrané modely zabírají %1$d název (jeden pro každou úroveň úsilí), ale seznam pojme nejvýše %2$d. Vyberte méně, nebo povolte všechny modely.</item>
+        <item quantity="few">Vybrané modely zabírají %1$d názvy (jeden pro každou úroveň úsilí), ale seznam pojme nejvýše %2$d. Vyberte méně, nebo povolte všechny modely.</item>
+        <item quantity="many">Vybrané modely zabírají %1$d názvu (jeden pro každou úroveň úsilí), ale seznam pojme nejvýše %2$d. Vyberte méně, nebo povolte všechny modely.</item>
+        <item quantity="other">Vybrané modely zabírají %1$d názvů (jeden pro každou úroveň úsilí), ale seznam pojme nejvýše %2$d. Vyberte méně, nebo povolte všechny modely.</item>
     </plurals>
     <plurals name="models_speed">
         <item quantity="one">Asi %1$d token za sekundu na %2$s</item>

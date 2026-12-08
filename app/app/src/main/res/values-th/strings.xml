@@ -644,12 +644,20 @@
     <string name="companion">คู่สัญญา</string>
     <string name="compute_add_credit">เพิ่มเครดิต</string>
     <string name="compute_auto_renew">เติมเงินอัตโนมัติ</string>
+    <string name="compute_auto_renew_below">เติมเงินเมื่อยอดคงเหลือต่ำกว่า</string>
+    <string name="compute_auto_renew_charges">การเติมเงินแต่ละครั้งจะเรียกเก็บจากบัตรที่บันทึกไว้สำหรับการเติมเงินอัตโนมัติ</string>
     <string name="compute_auto_renew_failed">การเติมเงินอัตโนมัติไม่เปลี่ยน ลองอีกครั้ง</string>
+    <string name="compute_auto_renew_limit">สูงสุดต่อเดือน</string>
     <string name="compute_auto_renew_off_authentication">การเติมเงินอัตโนมัติหยุดแล้ว: เจ้าของบัตรต้องยืนยันการชำระเงิน</string>
     <string name="compute_auto_renew_off_failed">การเติมเงินอัตโนมัติหยุดแล้ว: การเติมเงินครั้งล่าสุดล้มเหลว</string>
     <string name="compute_auto_renew_off_payer_left">การเติมเงินอัตโนมัติหยุดแล้ว: ผู้ที่ชำระเงินออกจากเครือข่ายแล้ว</string>
+    <string name="compute_auto_renew_pack">เติมครั้งละ</string>
+    <string name="compute_auto_renew_range">%1$s ถึง %2$s</string>
+    <string name="compute_auto_renew_range_whole">ดอลลาร์เต็มจำนวน %1$s ถึง %2$s</string>
+    <string name="compute_auto_renew_refused_amounts">ไม่รับจำนวนเงินเหล่านี้ ตรวจสอบแล้วลองอีกครั้ง</string>
     <string name="compute_auto_renew_stop_monthly">ยกเลิกแผนรายเดือน</string>
     <string name="compute_auto_renew_threshold">เติม %1$s เมื่อยอดคงเหลือต่ำกว่า %2$s สูงสุด %3$s ต่อเดือน</string>
+    <string name="compute_auto_renew_turn_on">เปิด</string>
     <string name="compute_breakdown_empty">ไม่มีข้อมูลให้แสดง</string>
     <string name="compute_by_agent">ตามเอเจนต์</string>
     <string name="compute_by_agent_week">เอเจนต์แสดงเฉพาะ 7 วันที่ผ่านมา</string>
@@ -657,11 +665,15 @@
     <string name="compute_by_service">ตามบริการ</string>
     <string name="compute_chart_day">%1$s: %2$s</string>
     <string name="compute_checkout_card_required">หากต้องการเปิดการเติมเงินอัตโนมัติ ให้ซื้อเครดิตโดยเปิดตัวเลือกนี้ไว้ ระบบจะบันทึกบัตรที่ใช้ชำระไว้สำหรับการเติมเงิน</string>
+    <string name="compute_checkout_card_required_change">การเติมเงินอัตโนมัติเรียกเก็บจากบัตรของสมาชิกคนอื่น หากต้องการเปลี่ยน ให้ซื้อเครดิตโดยเปิดการเติมเงินอัตโนมัติ แล้วบัตรของคุณจะถูกบันทึกไว้แทน</string>
     <string name="compute_checkout_failed">เปิดหน้าชำระเงินไม่ได้ ลองอีกครั้ง</string>
     <string name="compute_checkout_opens">หน้าชำระเงินจะเปิดในเบราว์เซอร์ ยอดคงเหลือจะอัปเดตที่นี่เมื่อคุณกลับมา</string>
     <string name="compute_checkout_threshold">เปิดการเติมเงินอัตโนมัติพร้อมการซื้อนี้</string>
     <string name="compute_held">กันไว้สำหรับงานที่กำลังทำ</string>
     <string name="compute_may_not_buy">เฉพาะเจ้าของหรือผู้ดูแลการเรียกเก็บเงินเท่านั้นที่เพิ่มเครดิตได้</string>
+    <string name="compute_monthly_app_store">เรียกเก็บผ่าน App Store เปลี่ยนหรือยกเลิกได้ที่นั่น</string>
+    <string name="compute_monthly_change_coming">ยังเปลี่ยนจำนวนเงินรายเดือนไม่ได้</string>
+    <string name="compute_monthly_google_play">เรียกเก็บผ่าน Google Play เปลี่ยนหรือยกเลิกได้ที่นั่น</string>
     <string name="compute_monthly_plan">แผนรายเดือน: เดือนละ %1$s</string>
     <string name="compute_no_charge">การดึงหน้าเว็บ ปฏิทิน และบริการที่เชื่อมต่อ: ไม่มีค่าใช้จ่าย</string>
     <string name="compute_no_charges">ยังไม่มีการใช้จ่าย</string>
@@ -2379,6 +2391,9 @@
     <plurals name="burner_unread">
         <item quantity="other">ข้อความที่ยังไม่ได้อ่าน %1$d รายการ</item>
     </plurals>
+    <plurals name="compute_at_risk_enclaves">
+        <item quantity="other">enclave %1$d รายการจะหยุดทำงานหากยอดคงเหลือหมด</item>
+    </plurals>
     <plurals name="compute_inference_models">
         <item quantity="other">โมเดลในเครื่องฟรี · โมเดลระยะไกล %1$d รายการ</item>
     </plurals>
@@ -2420,6 +2435,9 @@
     </plurals>
     <plurals name="models_allow_some">
         <item quantity="other">%1$d โมเดล</item>
+    </plurals>
+    <plurals name="models_allow_too_many">
+        <item quantity="other">โมเดลที่เลือกใช้ชื่อ %1$d ชื่อ (หนึ่งชื่อต่อระดับความพยายาม) แต่รายการรับได้สูงสุด %2$d ชื่อ เลือกให้น้อยลง หรืออนุญาตทุกโมเดล</item>
     </plurals>
     <plurals name="models_speed">
         <item quantity="other">ประมาณ %1$d โทเค็นต่อวินาทีบน %2$s</item>

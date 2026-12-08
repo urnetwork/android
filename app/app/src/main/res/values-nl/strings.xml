@@ -644,12 +644,20 @@
     <string name="companion">Tegenpartij</string>
     <string name="compute_add_credit">Tegoed toevoegen</string>
     <string name="compute_auto_renew">Automatisch opwaarderen</string>
+    <string name="compute_auto_renew_below">Opwaarderen als het saldo lager is dan</string>
+    <string name="compute_auto_renew_charges">Elke opwaardering wordt afgeschreven van de kaart die voor automatisch opwaarderen is opgeslagen.</string>
     <string name="compute_auto_renew_failed">Automatisch opwaarderen is niet gewijzigd. Probeer het opnieuw.</string>
+    <string name="compute_auto_renew_limit">Hoogstens per maand</string>
     <string name="compute_auto_renew_off_authentication">Automatisch opwaarderen is gestopt: de kaarthouder moet de betaling bevestigen.</string>
     <string name="compute_auto_renew_off_failed">Automatisch opwaarderen is gestopt: de laatste opwaardering mislukte.</string>
     <string name="compute_auto_renew_off_payer_left">Automatisch opwaarderen is gestopt: de persoon die betaalde heeft het netwerk verlaten.</string>
+    <string name="compute_auto_renew_pack">Bedrag per opwaardering</string>
+    <string name="compute_auto_renew_range">%1$s tot %2$s</string>
+    <string name="compute_auto_renew_range_whole">Hele dollars, %1$s tot %2$s</string>
+    <string name="compute_auto_renew_refused_amounts">Deze bedragen zijn niet geaccepteerd. Controleer ze en probeer het opnieuw.</string>
     <string name="compute_auto_renew_stop_monthly">Maandplan beëindigen</string>
     <string name="compute_auto_renew_threshold">Voegt %1$s toe als het saldo onder %2$s zakt, tot %3$s per maand</string>
+    <string name="compute_auto_renew_turn_on">Inschakelen</string>
     <string name="compute_breakdown_empty">Niets om te tonen.</string>
     <string name="compute_by_agent">Per agent</string>
     <string name="compute_by_agent_week">Agents tonen alleen hun laatste 7 dagen.</string>
@@ -657,11 +665,15 @@
     <string name="compute_by_service">Per dienst</string>
     <string name="compute_chart_day">%1$s: %2$s</string>
     <string name="compute_checkout_card_required">Koop tegoed met automatisch opwaarderen aan om het in te schakelen: de kaart waarmee je betaalt wordt ervoor bewaard.</string>
+    <string name="compute_checkout_card_required_change">Automatisch opwaarderen wordt afgeschreven van de kaart van een ander lid. Om het te wijzigen, koop je tegoed met automatisch opwaarderen aan: dan wordt in plaats daarvan jouw kaart ervoor opgeslagen.</string>
     <string name="compute_checkout_failed">Afrekenen is niet geopend. Probeer het opnieuw.</string>
     <string name="compute_checkout_opens">Afrekenen opent in je browser. Het saldo wordt hier bijgewerkt als je terugkomt.</string>
     <string name="compute_checkout_threshold">Automatisch opwaarderen inschakelen met deze aankoop</string>
     <string name="compute_held">Gereserveerd voor lopend werk</string>
     <string name="compute_may_not_buy">Alleen een eigenaar of factuurbeheerder kan tegoed toevoegen.</string>
+    <string name="compute_monthly_app_store">Gefactureerd via de App Store: wijzig of beëindig het daar.</string>
+    <string name="compute_monthly_change_coming">Het maandbedrag wijzigen is nog niet beschikbaar.</string>
+    <string name="compute_monthly_google_play">Gefactureerd via Google Play: wijzig of beëindig het daar.</string>
     <string name="compute_monthly_plan">Maandplan: %1$s per maand</string>
     <string name="compute_no_charge">Webopvragen, agenda\'s en gekoppelde diensten: kosteloos.</string>
     <string name="compute_no_charges">Nog niets uitgegeven.</string>
@@ -2397,6 +2409,10 @@
         <item quantity="one">%1$d ongelezen bericht</item>
         <item quantity="other">%1$d ongelezen berichten</item>
     </plurals>
+    <plurals name="compute_at_risk_enclaves">
+        <item quantity="one">%1$d enclave zou stoppen als het saldo op is</item>
+        <item quantity="other">%1$d enclaves zouden stoppen als het saldo op is</item>
+    </plurals>
     <plurals name="compute_inference_models">
         <item quantity="one">Lokale modellen gratis · %1$d extern model</item>
         <item quantity="other">Lokale modellen gratis · %1$d externe modellen</item>
@@ -2452,6 +2468,10 @@
     <plurals name="models_allow_some">
         <item quantity="one">%1$d model</item>
         <item quantity="other">%1$d modellen</item>
+    </plurals>
+    <plurals name="models_allow_too_many">
+        <item quantity="one">De aangevinkte modellen nemen %1$d naam in (één per inspanningsniveau), maar de lijst bevat er hoogstens %2$d. Vink er minder aan of sta alle modellen toe.</item>
+        <item quantity="other">De aangevinkte modellen nemen %1$d namen in (één per inspanningsniveau), maar de lijst bevat er hoogstens %2$d. Vink er minder aan of sta alle modellen toe.</item>
     </plurals>
     <plurals name="models_speed">
         <item quantity="one">Ongeveer %1$d token per seconde op %2$s</item>

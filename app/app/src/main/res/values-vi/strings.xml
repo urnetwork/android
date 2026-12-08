@@ -644,12 +644,20 @@
     <string name="companion">Đối tác</string>
     <string name="compute_add_credit">Nạp thêm tín dụng</string>
     <string name="compute_auto_renew">Tự động nạp</string>
+    <string name="compute_auto_renew_below">Nạp khi số dư dưới</string>
+    <string name="compute_auto_renew_charges">Mỗi lần nạp sẽ trừ vào thẻ đã lưu cho tính năng tự động nạp.</string>
     <string name="compute_auto_renew_failed">Tự động nạp chưa thay đổi. Hãy thử lại.</string>
+    <string name="compute_auto_renew_limit">Tối đa mỗi tháng</string>
     <string name="compute_auto_renew_off_authentication">Tự động nạp đã dừng: chủ thẻ cần xác nhận khoản thanh toán.</string>
     <string name="compute_auto_renew_off_failed">Tự động nạp đã dừng: lần nạp gần nhất thất bại.</string>
     <string name="compute_auto_renew_off_payer_left">Tự động nạp đã dừng: người trả tiền đã rời mạng.</string>
+    <string name="compute_auto_renew_pack">Mỗi lần nạp thêm</string>
+    <string name="compute_auto_renew_range">Từ %1$s đến %2$s</string>
+    <string name="compute_auto_renew_range_whole">Đô la chẵn, từ %1$s đến %2$s</string>
+    <string name="compute_auto_renew_refused_amounts">Các số tiền này không được chấp nhận. Hãy kiểm tra rồi thử lại.</string>
     <string name="compute_auto_renew_stop_monthly">Kết thúc gói hằng tháng</string>
     <string name="compute_auto_renew_threshold">Nạp %1$s khi số dư xuống dưới %2$s, tối đa %3$s mỗi tháng</string>
+    <string name="compute_auto_renew_turn_on">Bật</string>
     <string name="compute_breakdown_empty">Không có gì để hiển thị.</string>
     <string name="compute_by_agent">Theo tác tử</string>
     <string name="compute_by_agent_week">Tác tử chỉ hiển thị 7 ngày qua.</string>
@@ -657,11 +665,15 @@
     <string name="compute_by_service">Theo dịch vụ</string>
     <string name="compute_chart_day">%1$s: %2$s</string>
     <string name="compute_checkout_card_required">Để bật tự động nạp, hãy mua tín dụng khi đã bật tùy chọn này: thẻ bạn dùng để thanh toán sẽ được lưu cho việc đó.</string>
+    <string name="compute_checkout_card_required_change">Tự động nạp đang trừ vào thẻ của thành viên khác. Để thay đổi, hãy mua tín dụng khi bật tự động nạp: thẻ của bạn sẽ được lưu thay thế.</string>
     <string name="compute_checkout_failed">Không mở được trang thanh toán. Hãy thử lại.</string>
     <string name="compute_checkout_opens">Trang thanh toán mở trong trình duyệt. Số dư sẽ cập nhật ở đây khi bạn quay lại.</string>
     <string name="compute_checkout_threshold">Bật tự động nạp với lần mua này</string>
     <string name="compute_held">Giữ lại cho công việc đang chạy</string>
     <string name="compute_may_not_buy">Chỉ Chủ sở hữu hoặc Quản trị viên thanh toán mới nạp được tín dụng.</string>
+    <string name="compute_monthly_app_store">Thanh toán qua App Store: hãy thay đổi hoặc kết thúc ở đó.</string>
+    <string name="compute_monthly_change_coming">Chưa thể thay đổi số tiền hằng tháng.</string>
+    <string name="compute_monthly_google_play">Thanh toán qua Google Play: hãy thay đổi hoặc kết thúc ở đó.</string>
     <string name="compute_monthly_plan">Gói hằng tháng: %1$s mỗi tháng</string>
     <string name="compute_no_charge">Tải trang web, lịch và dịch vụ đã kết nối: miễn phí.</string>
     <string name="compute_no_charges">Chưa chi tiêu gì.</string>
@@ -2379,6 +2391,9 @@
     <plurals name="burner_unread">
         <item quantity="other">%1$d thư chưa đọc</item>
     </plurals>
+    <plurals name="compute_at_risk_enclaves">
+        <item quantity="other">%1$d enclave sẽ dừng nếu hết số dư</item>
+    </plurals>
     <plurals name="compute_inference_models">
         <item quantity="other">Mô hình cục bộ miễn phí · %1$d mô hình từ xa</item>
     </plurals>
@@ -2420,6 +2435,9 @@
     </plurals>
     <plurals name="models_allow_some">
         <item quantity="other">%1$d mô hình</item>
+    </plurals>
+    <plurals name="models_allow_too_many">
+        <item quantity="other">Các mô hình đã đánh dấu chiếm %1$d tên (mỗi mức nỗ lực một tên), nhưng danh sách chỉ chứa tối đa %2$d. Hãy đánh dấu ít hơn hoặc cho phép mọi mô hình.</item>
     </plurals>
     <plurals name="models_speed">
         <item quantity="other">Khoảng %1$d token mỗi giây trên %2$s</item>

@@ -644,12 +644,20 @@
     <string name="companion">الطرف المقابل</string>
     <string name="compute_add_credit">إضافة رصيد</string>
     <string name="compute_auto_renew">التجديد التلقائي</string>
+    <string name="compute_auto_renew_below">اشحن عندما يقل الرصيد عن</string>
+    <string name="compute_auto_renew_charges">تُخصم كل عملية شحن من البطاقة المحفوظة للتجديد التلقائي.</string>
     <string name="compute_auto_renew_failed">لم يتغير التجديد التلقائي. حاول مرة أخرى.</string>
+    <string name="compute_auto_renew_limit">الحد الأقصى في الشهر</string>
     <string name="compute_auto_renew_off_authentication">توقف التجديد التلقائي: تحتاج البطاقة إلى تأكيد صاحبها للدفع.</string>
     <string name="compute_auto_renew_off_failed">توقف التجديد التلقائي: فشلت آخر عملية شحن.</string>
     <string name="compute_auto_renew_off_payer_left">توقف التجديد التلقائي: غادر الشخص الذي كان يدفع الشبكة.</string>
+    <string name="compute_auto_renew_pack">تضيف كل عملية شحن</string>
+    <string name="compute_auto_renew_range">من %1$s إلى %2$s</string>
+    <string name="compute_auto_renew_range_whole">دولارات كاملة، من %1$s إلى %2$s</string>
+    <string name="compute_auto_renew_refused_amounts">لم تُقبل هذه المبالغ. تحقق منها وحاول مرة أخرى.</string>
     <string name="compute_auto_renew_stop_monthly">إنهاء الخطة الشهرية</string>
     <string name="compute_auto_renew_threshold">يضيف %1$s عندما ينخفض الرصيد عن %2$s، بحد أقصى %3$s شهريًا</string>
+    <string name="compute_auto_renew_turn_on">تشغيل</string>
     <string name="compute_breakdown_empty">لا شيء لعرضه.</string>
     <string name="compute_by_agent">حسب الوكيل</string>
     <string name="compute_by_agent_week">يظهر إنفاق الوكلاء لآخر 7 أيام فقط.</string>
@@ -657,11 +665,15 @@
     <string name="compute_by_service">حسب الخدمة</string>
     <string name="compute_chart_day">%1$s: %2$s</string>
     <string name="compute_checkout_card_required">لتشغيل التجديد التلقائي، اشترِ رصيدًا وهو مُفعّل: تُحفظ البطاقة التي تدفع بها لذلك.</string>
+    <string name="compute_checkout_card_required_change">يُخصم التجديد التلقائي من بطاقة عضو آخر. لتغييره، اشترِ رصيدًا والتجديد التلقائي مُفعّل: تُحفظ بطاقتك له بدلًا منها.</string>
     <string name="compute_checkout_failed">لم تُفتح صفحة الدفع. حاول مرة أخرى.</string>
     <string name="compute_checkout_opens">تُفتح صفحة الدفع في متصفحك. يتحدّث الرصيد هنا عند عودتك.</string>
     <string name="compute_checkout_threshold">تشغيل التجديد التلقائي مع هذا الشراء</string>
     <string name="compute_held">محجوز لعمل جارٍ</string>
     <string name="compute_may_not_buy">يمكن للمالك أو مسؤول الفوترة فقط إضافة رصيد.</string>
+    <string name="compute_monthly_app_store">يُدفع عبر App Store: غيّره أو أنهِه من هناك.</string>
+    <string name="compute_monthly_change_coming">تغيير المبلغ الشهري غير متاح بعد.</string>
+    <string name="compute_monthly_google_play">يُدفع عبر Google Play: غيّره أو أنهِه من هناك.</string>
     <string name="compute_monthly_plan">الخطة الشهرية: %1$s شهريًا</string>
     <string name="compute_no_charge">جلب صفحات الويب والتقويمات والخدمات المتصلة: بلا رسوم.</string>
     <string name="compute_no_charges">لم يُنفق شيء بعد.</string>
@@ -2469,6 +2481,14 @@
         <item quantity="many">%1$d رسالة غير مقروءة</item>
         <item quantity="other">%1$d رسالة غير مقروءة</item>
     </plurals>
+    <plurals name="compute_at_risk_enclaves">
+        <item quantity="zero">سيتوقف %1$d إنكليف إذا نفد الرصيد</item>
+        <item quantity="one">سيتوقف إنكليف واحد إذا نفد الرصيد</item>
+        <item quantity="two">سيتوقف إنكليفان إذا نفد الرصيد</item>
+        <item quantity="few">ستتوقف %1$d إنكليفات إذا نفد الرصيد</item>
+        <item quantity="many">سيتوقف %1$d إنكليفًا إذا نفد الرصيد</item>
+        <item quantity="other">سيتوقف %1$d إنكليف إذا نفد الرصيد</item>
+    </plurals>
     <plurals name="compute_inference_models">
         <item quantity="zero">النماذج المحلية مجانية · %1$d نموذج بعيد</item>
         <item quantity="one">النماذج المحلية مجانية · نموذج بعيد واحد</item>
@@ -2580,6 +2600,14 @@
         <item quantity="few">%1$d نماذج</item>
         <item quantity="many">%1$d نموذجًا</item>
         <item quantity="other">%1$d نموذج</item>
+    </plurals>
+    <plurals name="models_allow_too_many">
+        <item quantity="zero">تأخذ النماذج المحددة %1$d اسم (اسم لكل مستوى جهد)، لكن القائمة تتسع لـ %2$d على الأكثر. اختر عددًا أقل، أو اسمح بكل النماذج.</item>
+        <item quantity="one">تأخذ النماذج المحددة اسمًا واحدًا (اسم لكل مستوى جهد)، لكن القائمة تتسع لـ %2$d على الأكثر. اختر عددًا أقل، أو اسمح بكل النماذج.</item>
+        <item quantity="two">تأخذ النماذج المحددة اسمين (اسم لكل مستوى جهد)، لكن القائمة تتسع لـ %2$d على الأكثر. اختر عددًا أقل، أو اسمح بكل النماذج.</item>
+        <item quantity="few">تأخذ النماذج المحددة %1$d أسماء (اسم لكل مستوى جهد)، لكن القائمة تتسع لـ %2$d على الأكثر. اختر عددًا أقل، أو اسمح بكل النماذج.</item>
+        <item quantity="many">تأخذ النماذج المحددة %1$d اسمًا (اسم لكل مستوى جهد)، لكن القائمة تتسع لـ %2$d على الأكثر. اختر عددًا أقل، أو اسمح بكل النماذج.</item>
+        <item quantity="other">تأخذ النماذج المحددة %1$d اسم (اسم لكل مستوى جهد)، لكن القائمة تتسع لـ %2$d على الأكثر. اختر عددًا أقل، أو اسمح بكل النماذج.</item>
     </plurals>
     <plurals name="models_speed">
         <item quantity="zero">نحو %1$d رمز في الثانية على %2$s</item>

@@ -644,12 +644,20 @@
     <string name="companion">همراه</string>
     <string name="compute_add_credit">افزودن اعتبار</string>
     <string name="compute_auto_renew">تمدید خودکار</string>
+    <string name="compute_auto_renew_below">شارژ وقتی موجودی کمتر شود از</string>
+    <string name="compute_auto_renew_charges">هر شارژ از کارتی که برای تمدید خودکار ذخیره شده کسر می‌شود.</string>
     <string name="compute_auto_renew_failed">تمدید خودکار تغییر نکرد. دوباره امتحان کنید.</string>
+    <string name="compute_auto_renew_limit">حداکثر در ماه</string>
     <string name="compute_auto_renew_off_authentication">تمدید خودکار متوقف شد: صاحب کارت باید پرداخت را تأیید کند.</string>
     <string name="compute_auto_renew_off_failed">تمدید خودکار متوقف شد: آخرین شارژ ناموفق بود.</string>
     <string name="compute_auto_renew_off_payer_left">تمدید خودکار متوقف شد: کسی که هزینه را می‌پرداخت شبکه را ترک کرد.</string>
+    <string name="compute_auto_renew_pack">هر شارژ اضافه می‌کند</string>
+    <string name="compute_auto_renew_range">از %1$s تا %2$s</string>
+    <string name="compute_auto_renew_range_whole">دلار کامل، از %1$s تا %2$s</string>
+    <string name="compute_auto_renew_refused_amounts">این مبالغ پذیرفته نشد. آن‌ها را بررسی کنید و دوباره امتحان کنید.</string>
     <string name="compute_auto_renew_stop_monthly">پایان دادن به طرح ماهانه</string>
     <string name="compute_auto_renew_threshold">وقتی موجودی کمتر از %2$s شود %1$s اضافه می‌کند، تا سقف %3$s در ماه</string>
+    <string name="compute_auto_renew_turn_on">روشن کردن</string>
     <string name="compute_breakdown_empty">چیزی برای نمایش نیست.</string>
     <string name="compute_by_agent">بر اساس عامل</string>
     <string name="compute_by_agent_week">برای عامل‌ها فقط ۷ روز گذشته نشان داده می‌شود.</string>
@@ -657,11 +665,15 @@
     <string name="compute_by_service">بر اساس سرویس</string>
     <string name="compute_chart_day">%1$s: %2$s</string>
     <string name="compute_checkout_card_required">برای روشن کردن تمدید خودکار، اعتبار را با این گزینه روشن بخرید: کارتی که با آن پرداخت می‌کنید برای آن ذخیره می‌شود.</string>
+    <string name="compute_checkout_card_required_change">تمدید خودکار از کارت عضو دیگری پرداخت می‌شود. برای تغییر آن، اعتبار را با تمدید خودکار روشن بخرید: آنگاه کارت شما به جای آن برایش ذخیره می‌شود.</string>
     <string name="compute_checkout_failed">صفحهٔ پرداخت باز نشد. دوباره امتحان کنید.</string>
     <string name="compute_checkout_opens">صفحهٔ پرداخت در مرورگر باز می‌شود. وقتی برگردید موجودی اینجا به‌روز می‌شود.</string>
     <string name="compute_checkout_threshold">روشن کردن تمدید خودکار با این خرید</string>
     <string name="compute_held">رزروشده برای کار در جریان</string>
     <string name="compute_may_not_buy">فقط مالک یا مدیر صورت‌حساب می‌تواند اعتبار اضافه کند.</string>
+    <string name="compute_monthly_app_store">از طریق App Store پرداخت می‌شود: آن را همان‌جا تغییر دهید یا پایان دهید.</string>
+    <string name="compute_monthly_change_coming">تغییر مبلغ ماهانه هنوز در دسترس نیست.</string>
+    <string name="compute_monthly_google_play">از طریق Google Play پرداخت می‌شود: آن را همان‌جا تغییر دهید یا پایان دهید.</string>
     <string name="compute_monthly_plan">طرح ماهانه: %1$s در ماه</string>
     <string name="compute_no_charge">دریافت صفحات وب، تقویم‌ها و سرویس‌های متصل: بدون هزینه.</string>
     <string name="compute_no_charges">هنوز چیزی خرج نشده است.</string>
@@ -2397,6 +2409,10 @@
         <item quantity="one">%1$d پیام خوانده‌نشده</item>
         <item quantity="other">%1$d پیام خوانده‌نشده</item>
     </plurals>
+    <plurals name="compute_at_risk_enclaves">
+        <item quantity="one">اگر موجودی تمام شود، %1$d انکلیو متوقف می‌شود</item>
+        <item quantity="other">اگر موجودی تمام شود، %1$d انکلیو متوقف می‌شود</item>
+    </plurals>
     <plurals name="compute_inference_models">
         <item quantity="one">مدل‌های محلی رایگان · %1$d مدل راه‌دور</item>
         <item quantity="other">مدل‌های محلی رایگان · %1$d مدل راه‌دور</item>
@@ -2452,6 +2468,10 @@
     <plurals name="models_allow_some">
         <item quantity="one">%1$d مدل</item>
         <item quantity="other">%1$d مدل</item>
+    </plurals>
+    <plurals name="models_allow_too_many">
+        <item quantity="one">مدل‌های علامت‌خورده %1$d نام می‌گیرند (یکی برای هر سطح تلاش)، اما فهرست حداکثر %2$d نام را جا می‌دهد. تعداد کمتری علامت بزنید یا همهٔ مدل‌ها را مجاز کنید.</item>
+        <item quantity="other">مدل‌های علامت‌خورده %1$d نام می‌گیرند (یکی برای هر سطح تلاش)، اما فهرست حداکثر %2$d نام را جا می‌دهد. تعداد کمتری علامت بزنید یا همهٔ مدل‌ها را مجاز کنید.</item>
     </plurals>
     <plurals name="models_speed">
         <item quantity="one">حدود %1$d توکن در ثانیه روی %2$s</item>

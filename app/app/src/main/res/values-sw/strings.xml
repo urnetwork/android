@@ -644,12 +644,20 @@
     <string name="companion">Mshirika</string>
     <string name="compute_add_credit">Ongeza salio</string>
     <string name="compute_auto_renew">Kujaza kiotomatiki</string>
+    <string name="compute_auto_renew_below">Jaza salio likiwa chini ya</string>
+    <string name="compute_auto_renew_charges">Kila ujazaji hutozwa kwenye kadi iliyohifadhiwa kwa kujaza kiotomatiki.</string>
     <string name="compute_auto_renew_failed">Kujaza kiotomatiki hakukubadilika. Jaribu tena.</string>
+    <string name="compute_auto_renew_limit">Kiwango cha juu kwa mwezi</string>
     <string name="compute_auto_renew_off_authentication">Kujaza kiotomatiki kumesimama: mwenye kadi anahitaji kuthibitisha malipo.</string>
     <string name="compute_auto_renew_off_failed">Kujaza kiotomatiki kumesimama: ujazaji wa mwisho haukufaulu.</string>
     <string name="compute_auto_renew_off_payer_left">Kujaza kiotomatiki kumesimama: aliyekuwa akilipia ameondoka kwenye mtandao.</string>
+    <string name="compute_auto_renew_pack">Kila ujazaji huongeza</string>
+    <string name="compute_auto_renew_range">%1$s hadi %2$s</string>
+    <string name="compute_auto_renew_range_whole">Dola kamili, %1$s hadi %2$s</string>
+    <string name="compute_auto_renew_refused_amounts">Kiasi hiki hakikukubaliwa. Kikague kisha ujaribu tena.</string>
     <string name="compute_auto_renew_stop_monthly">Maliza mpango wa kila mwezi</string>
     <string name="compute_auto_renew_threshold">Huongeza %1$s salio likishuka chini ya %2$s, hadi %3$s kwa mwezi</string>
+    <string name="compute_auto_renew_turn_on">Washa</string>
     <string name="compute_breakdown_empty">Hakuna cha kuonyesha.</string>
     <string name="compute_by_agent">Kwa wakala</string>
     <string name="compute_by_agent_week">Mawakala huonyesha siku 7 zilizopita pekee.</string>
@@ -657,11 +665,15 @@
     <string name="compute_by_service">Kwa huduma</string>
     <string name="compute_chart_day">%1$s: %2$s</string>
     <string name="compute_checkout_card_required">Ili kuwasha kujaza kiotomatiki, nunua salio kikiwa kimewashwa: kadi unayolipia nayo huhifadhiwa kwa ajili yake.</string>
+    <string name="compute_checkout_card_required_change">Kujaza kiotomatiki kunatoza kadi ya mwanachama mwingine. Ili kukubadilisha, nunua salio ukiwa umewasha kujaza kiotomatiki: kadi yako itahifadhiwa badala yake.</string>
     <string name="compute_checkout_failed">Malipo hayakufunguka. Jaribu tena.</string>
     <string name="compute_checkout_opens">Malipo hufunguka kwenye kivinjari chako. Salio husasishwa hapa ukirudi.</string>
     <string name="compute_checkout_threshold">Washa kujaza kiotomatiki kwa ununuzi huu</string>
     <string name="compute_held">Kimezuiliwa kwa kazi inayoendelea</string>
     <string name="compute_may_not_buy">Ni Mmiliki au msimamizi wa malipo pekee anayeweza kuongeza salio.</string>
+    <string name="compute_monthly_app_store">Hutozwa kupitia App Store: ubadilishe au uumalize huko.</string>
+    <string name="compute_monthly_change_coming">Kubadilisha kiasi cha kila mwezi bado hakupatikani.</string>
+    <string name="compute_monthly_google_play">Hutozwa kupitia Google Play: ubadilishe au uumalize huko.</string>
     <string name="compute_monthly_plan">Mpango wa kila mwezi: %1$s kwa mwezi</string>
     <string name="compute_no_charge">Kupakua kurasa za wavuti, kalenda na huduma zilizounganishwa: bila malipo.</string>
     <string name="compute_no_charges">Hakuna kilichotumika bado.</string>
@@ -2397,6 +2409,10 @@
         <item quantity="one">Ujumbe %1$d haujasomwa</item>
         <item quantity="other">Jumbe %1$d hazijasomwa</item>
     </plurals>
+    <plurals name="compute_at_risk_enclaves">
+        <item quantity="one">Enclave %1$d ingesimama salio likiisha</item>
+        <item quantity="other">Enclave %1$d zingesimama salio likiisha</item>
+    </plurals>
     <plurals name="compute_inference_models">
         <item quantity="one">Modeli za ndani bure · modeli %1$d ya mbali</item>
         <item quantity="other">Modeli za ndani bure · modeli %1$d za mbali</item>
@@ -2452,6 +2468,10 @@
     <plurals name="models_allow_some">
         <item quantity="one">modeli %1$d</item>
         <item quantity="other">modeli %1$d</item>
+    </plurals>
+    <plurals name="models_allow_too_many">
+        <item quantity="one">Modeli zilizowekwa alama zinachukua jina %1$d (moja kwa kila kiwango cha juhudi), lakini orodha inabeba hadi %2$d tu. Weka alama kwenye chache zaidi, au ruhusu kila modeli.</item>
+        <item quantity="other">Modeli zilizowekwa alama zinachukua majina %1$d (moja kwa kila kiwango cha juhudi), lakini orodha inabeba hadi %2$d tu. Weka alama kwenye chache zaidi, au ruhusu kila modeli.</item>
     </plurals>
     <plurals name="models_speed">
         <item quantity="one">Takriban tokeni %1$d kwa sekunde kwenye %2$s</item>

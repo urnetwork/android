@@ -644,12 +644,20 @@
     <string name="companion">Partenaire</string>
     <string name="compute_add_credit">Ajouter du crédit</string>
     <string name="compute_auto_renew">Recharge automatique</string>
+    <string name="compute_auto_renew_below">Recharger quand le solde passe sous</string>
+    <string name="compute_auto_renew_charges">Chaque recharge est débitée sur la carte enregistrée pour la recharge automatique.</string>
     <string name="compute_auto_renew_failed">La recharge automatique n’a pas changé. Réessayez.</string>
+    <string name="compute_auto_renew_limit">Au plus par mois</string>
     <string name="compute_auto_renew_off_authentication">La recharge automatique s’est arrêtée : le titulaire de la carte doit confirmer le paiement.</string>
     <string name="compute_auto_renew_off_failed">La recharge automatique s’est arrêtée : la dernière recharge a échoué.</string>
     <string name="compute_auto_renew_off_payer_left">La recharge automatique s’est arrêtée : la personne qui la payait a quitté le réseau.</string>
+    <string name="compute_auto_renew_pack">Chaque recharge ajoute</string>
+    <string name="compute_auto_renew_range">De %1$s à %2$s</string>
+    <string name="compute_auto_renew_range_whole">Dollars entiers, de %1$s à %2$s</string>
+    <string name="compute_auto_renew_refused_amounts">Ces montants n’ont pas été acceptés. Vérifiez-les et réessayez.</string>
     <string name="compute_auto_renew_stop_monthly">Arrêter le forfait mensuel</string>
     <string name="compute_auto_renew_threshold">Ajoute %1$s quand le solde passe sous %2$s, jusqu’à %3$s par mois</string>
+    <string name="compute_auto_renew_turn_on">Activer</string>
     <string name="compute_breakdown_empty">Rien à afficher.</string>
     <string name="compute_by_agent">Par agent</string>
     <string name="compute_by_agent_week">Les agents n’affichent que leurs 7 derniers jours.</string>
@@ -657,11 +665,15 @@
     <string name="compute_by_service">Par service</string>
     <string name="compute_chart_day">%1$s : %2$s</string>
     <string name="compute_checkout_card_required">Pour activer la recharge automatique, achetez du crédit avec l’option activée : la carte utilisée est enregistrée pour cela.</string>
+    <string name="compute_checkout_card_required_change">La recharge automatique est débitée sur la carte d’un autre membre. Pour la modifier, achetez du crédit avec la recharge automatique activée : votre carte sera alors enregistrée à sa place.</string>
     <string name="compute_checkout_failed">Le paiement ne s’est pas ouvert. Réessayez.</string>
     <string name="compute_checkout_opens">Le paiement s’ouvre dans votre navigateur. Le solde se met à jour ici à votre retour.</string>
     <string name="compute_checkout_threshold">Activer la recharge automatique avec cet achat</string>
     <string name="compute_held">Réservé pour le travail en cours</string>
     <string name="compute_may_not_buy">Seul un propriétaire ou un administrateur de facturation peut ajouter du crédit.</string>
+    <string name="compute_monthly_app_store">Facturé via l’App Store : modifiez-le ou arrêtez-le là-bas.</string>
+    <string name="compute_monthly_change_coming">La modification du montant mensuel n’est pas encore disponible.</string>
+    <string name="compute_monthly_google_play">Facturé via Google Play : modifiez-le ou arrêtez-le là-bas.</string>
     <string name="compute_monthly_plan">Forfait mensuel : %1$s par mois</string>
     <string name="compute_no_charge">Récupération web, agendas et services connectés : gratuit.</string>
     <string name="compute_no_charges">Rien n’a encore été dépensé.</string>
@@ -2397,6 +2409,10 @@
         <item quantity="one">%1$d message non lu</item>
         <item quantity="other">%1$d messages non lus</item>
     </plurals>
+    <plurals name="compute_at_risk_enclaves">
+        <item quantity="one">%1$d enclave s’arrêterait si le solde est épuisé</item>
+        <item quantity="other">%1$d enclaves s’arrêteraient si le solde est épuisé</item>
+    </plurals>
     <plurals name="compute_inference_models">
         <item quantity="one">Modèles locaux gratuits · %1$d modèle distant</item>
         <item quantity="other">Modèles locaux gratuits · %1$d modèles distants</item>
@@ -2452,6 +2468,10 @@
     <plurals name="models_allow_some">
         <item quantity="one">%1$d modèle</item>
         <item quantity="other">%1$d modèles</item>
+    </plurals>
+    <plurals name="models_allow_too_many">
+        <item quantity="one">Les modèles cochés occupent %1$d nom (un par niveau d’effort), mais la liste en contient au plus %2$d. Cochez-en moins ou autorisez tous les modèles.</item>
+        <item quantity="other">Les modèles cochés occupent %1$d noms (un par niveau d’effort), mais la liste en contient au plus %2$d. Cochez-en moins ou autorisez tous les modèles.</item>
     </plurals>
     <plurals name="models_speed">
         <item quantity="one">Environ %1$d jeton par seconde sur %2$s</item>

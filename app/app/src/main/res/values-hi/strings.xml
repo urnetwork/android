@@ -644,12 +644,20 @@
     <string name="companion">साथी</string>
     <string name="compute_add_credit">क्रेडिट जोड़ें</string>
     <string name="compute_auto_renew">ऑटो-रिन्यू</string>
+    <string name="compute_auto_renew_below">बैलेंस इससे कम होने पर टॉप-अप करें</string>
+    <string name="compute_auto_renew_charges">हर टॉप-अप का शुल्क ऑटो-रिन्यू के लिए सहेजे गए कार्ड से लिया जाता है।</string>
     <string name="compute_auto_renew_failed">ऑटो-रिन्यू नहीं बदला। फिर से कोशिश करें।</string>
+    <string name="compute_auto_renew_limit">महीने में अधिकतम</string>
     <string name="compute_auto_renew_off_authentication">ऑटो-रिन्यू रुक गया: कार्डधारक को भुगतान की पुष्टि करनी होगी।</string>
     <string name="compute_auto_renew_off_failed">ऑटो-रिन्यू रुक गया: पिछला टॉप-अप विफल रहा।</string>
     <string name="compute_auto_renew_off_payer_left">ऑटो-रिन्यू रुक गया: भुगतान करने वाले व्यक्ति ने नेटवर्क छोड़ दिया।</string>
+    <string name="compute_auto_renew_pack">हर टॉप-अप में जुड़ता है</string>
+    <string name="compute_auto_renew_range">%1$s से %2$s</string>
+    <string name="compute_auto_renew_range_whole">पूरे डॉलर, %1$s से %2$s</string>
+    <string name="compute_auto_renew_refused_amounts">ये राशियां स्वीकार नहीं हुईं। उन्हें जांचें और फिर से कोशिश करें।</string>
     <string name="compute_auto_renew_stop_monthly">मासिक प्लान बंद करें</string>
     <string name="compute_auto_renew_threshold">बैलेंस %2$s से कम होने पर %1$s जोड़ता है, महीने में अधिकतम %3$s</string>
+    <string name="compute_auto_renew_turn_on">चालू करें</string>
     <string name="compute_breakdown_empty">दिखाने के लिए कुछ नहीं।</string>
     <string name="compute_by_agent">एजेंट के अनुसार</string>
     <string name="compute_by_agent_week">एजेंटों के लिए केवल पिछले 7 दिन दिखते हैं।</string>
@@ -657,11 +665,15 @@
     <string name="compute_by_service">सेवा के अनुसार</string>
     <string name="compute_chart_day">%1$s: %2$s</string>
     <string name="compute_checkout_card_required">ऑटो-रिन्यू चालू करने के लिए इसे चालू रखकर क्रेडिट खरीदें: जिस कार्ड से आप भुगतान करते हैं, वह इसके लिए सहेजा जाता है।</string>
+    <string name="compute_checkout_card_required_change">ऑटो-रिन्यू किसी दूसरे सदस्य के कार्ड से शुल्क लेता है। इसे बदलने के लिए ऑटो-रिन्यू चालू रखकर क्रेडिट खरीदें: तब उसकी जगह आपका कार्ड इसके लिए सहेजा जाएगा।</string>
     <string name="compute_checkout_failed">चेकआउट नहीं खुला। फिर से कोशिश करें।</string>
     <string name="compute_checkout_opens">चेकआउट आपके ब्राउज़र में खुलता है। लौटने पर बैलेंस यहां अपडेट होगा।</string>
     <string name="compute_checkout_threshold">इस खरीद के साथ ऑटो-रिन्यू चालू करें</string>
     <string name="compute_held">चल रहे काम के लिए रोका गया</string>
     <string name="compute_may_not_buy">केवल स्वामी या बिलिंग एडमिन क्रेडिट जोड़ सकते हैं।</string>
+    <string name="compute_monthly_app_store">App Store के ज़रिए बिल किया जाता है: इसे वहीं बदलें या बंद करें।</string>
+    <string name="compute_monthly_change_coming">मासिक राशि बदलना अभी उपलब्ध नहीं है।</string>
+    <string name="compute_monthly_google_play">Google Play के ज़रिए बिल किया जाता है: इसे वहीं बदलें या बंद करें।</string>
     <string name="compute_monthly_plan">मासिक प्लान: %1$s प्रति माह</string>
     <string name="compute_no_charge">वेब फ़ेच, कैलेंडर और कनेक्टेड सेवाएं: कोई शुल्क नहीं।</string>
     <string name="compute_no_charges">अभी तक कुछ खर्च नहीं हुआ।</string>
@@ -2397,6 +2409,10 @@
         <item quantity="one">%1$d अपठित संदेश</item>
         <item quantity="other">%1$d अपठित संदेश</item>
     </plurals>
+    <plurals name="compute_at_risk_enclaves">
+        <item quantity="one">बैलेंस खत्म होने पर %1$d एन्क्लेव रुक जाएगा</item>
+        <item quantity="other">बैलेंस खत्म होने पर %1$d एन्क्लेव रुक जाएंगे</item>
+    </plurals>
     <plurals name="compute_inference_models">
         <item quantity="one">स्थानीय मॉडल मुफ़्त · %1$d रिमोट मॉडल</item>
         <item quantity="other">स्थानीय मॉडल मुफ़्त · %1$d रिमोट मॉडल</item>
@@ -2452,6 +2468,10 @@
     <plurals name="models_allow_some">
         <item quantity="one">%1$d मॉडल</item>
         <item quantity="other">%1$d मॉडल</item>
+    </plurals>
+    <plurals name="models_allow_too_many">
+        <item quantity="one">चुने गए मॉडल %1$d नाम लेते हैं (हर प्रयास स्तर के लिए एक), पर सूची में अधिकतम %2$d आ सकते हैं। कम चुनें, या सभी मॉडल की अनुमति दें।</item>
+        <item quantity="other">चुने गए मॉडल %1$d नाम लेते हैं (हर प्रयास स्तर के लिए एक), पर सूची में अधिकतम %2$d आ सकते हैं। कम चुनें, या सभी मॉडल की अनुमति दें।</item>
     </plurals>
     <plurals name="models_speed">
         <item quantity="one">%2$s पर लगभग %1$d टोकन प्रति सेकंड</item>

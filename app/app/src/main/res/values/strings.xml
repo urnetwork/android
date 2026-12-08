@@ -648,12 +648,20 @@
     <string name="companion">Companion</string>
     <string name="compute_add_credit">Add credit</string>
     <string name="compute_auto_renew">Auto-renew</string>
+    <string name="compute_auto_renew_below">Top up when the balance is under</string>
+    <string name="compute_auto_renew_charges">Each top-up charges the card saved for auto-renew.</string>
     <string name="compute_auto_renew_failed">Auto-renew didn\'t change. Try again.</string>
+    <string name="compute_auto_renew_limit">At most in a month</string>
     <string name="compute_auto_renew_off_authentication">Auto-renew stopped: the card\'s owner needs to confirm the charge.</string>
     <string name="compute_auto_renew_off_failed">Auto-renew stopped: the last top-up failed.</string>
     <string name="compute_auto_renew_off_payer_left">Auto-renew stopped: the person who paid for it left the network.</string>
+    <string name="compute_auto_renew_pack">Each top-up adds</string>
+    <string name="compute_auto_renew_range">%1$s to %2$s</string>
+    <string name="compute_auto_renew_range_whole">Whole dollars, %1$s to %2$s</string>
+    <string name="compute_auto_renew_refused_amounts">These amounts weren\'t taken. Check them and try again.</string>
     <string name="compute_auto_renew_stop_monthly">End the monthly plan</string>
     <string name="compute_auto_renew_threshold">Adds %1$s when the balance falls under %2$s, up to %3$s a month</string>
+    <string name="compute_auto_renew_turn_on">Turn on</string>
     <string name="compute_breakdown_empty">Nothing to show.</string>
     <string name="compute_by_agent">By agent</string>
     <string name="compute_by_agent_week">Agents show their last 7 days only.</string>
@@ -661,11 +669,15 @@
     <string name="compute_by_service">By service</string>
     <string name="compute_chart_day">%1$s: %2$s</string>
     <string name="compute_checkout_card_required">To turn auto-renew on, buy credit with it on: the card you pay with is saved for it.</string>
+    <string name="compute_checkout_card_required_change">Auto-renew charges another member\'s card. To change it, buy credit with auto-renew on: your card is then saved for it instead.</string>
     <string name="compute_checkout_failed">Checkout didn\'t open. Try again.</string>
     <string name="compute_checkout_opens">Checkout opens in your browser. The balance updates here when you come back.</string>
     <string name="compute_checkout_threshold">Turn on auto-renew with this purchase</string>
     <string name="compute_held">Held for work under way</string>
     <string name="compute_may_not_buy">Only an Owner or a Billing admin can add credit.</string>
+    <string name="compute_monthly_app_store">Billed through the App Store: change or end it there.</string>
+    <string name="compute_monthly_change_coming">Changing the monthly amount isn\'t available yet.</string>
+    <string name="compute_monthly_google_play">Billed through Google Play: change or end it there.</string>
     <string name="compute_monthly_plan">Monthly plan: %1$s a month</string>
     <string name="compute_no_charge">Web fetch, calendars and connected services: no charge.</string>
     <string name="compute_no_charges">Nothing spent yet.</string>
@@ -2427,6 +2439,10 @@
         <item quantity="one">%1$d unread message</item>
         <item quantity="other">%1$d unread messages</item>
     </plurals>
+    <plurals name="compute_at_risk_enclaves">
+        <item quantity="one">%1$d enclave would stop if the balance runs out</item>
+        <item quantity="other">%1$d enclaves would stop if the balance runs out</item>
+    </plurals>
     <plurals name="compute_inference_models">
         <item quantity="one">Local models free · %1$d remote model</item>
         <item quantity="other">Local models free · %1$d remote models</item>
@@ -2482,6 +2498,10 @@
     <plurals name="models_allow_some">
         <item quantity="one">%1$d model</item>
         <item quantity="other">%1$d models</item>
+    </plurals>
+    <plurals name="models_allow_too_many">
+        <item quantity="one">The models checked take %1$d name (one for each effort), but the list holds at most %2$d. Check fewer, or allow every model.</item>
+        <item quantity="other">The models checked take %1$d names (one for each effort), but the list holds at most %2$d. Check fewer, or allow every model.</item>
     </plurals>
     <plurals name="models_speed">
         <item quantity="one">About %1$d token a second on %2$s</item>

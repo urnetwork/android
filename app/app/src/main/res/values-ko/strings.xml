@@ -644,12 +644,20 @@
     <string name="companion">상대방</string>
     <string name="compute_add_credit">크레딧 추가</string>
     <string name="compute_auto_renew">자동 충전</string>
+    <string name="compute_auto_renew_below">잔액이 이 금액 미만이면 충전</string>
+    <string name="compute_auto_renew_charges">충전할 때마다 자동 충전용으로 저장된 카드로 결제됩니다.</string>
     <string name="compute_auto_renew_failed">자동 충전이 변경되지 않았습니다. 다시 시도하세요.</string>
+    <string name="compute_auto_renew_limit">월 최대 금액</string>
     <string name="compute_auto_renew_off_authentication">자동 충전이 중지되었습니다. 카드 소유자가 결제를 확인해야 합니다.</string>
     <string name="compute_auto_renew_off_failed">자동 충전이 중지되었습니다. 마지막 충전이 실패했습니다.</string>
     <string name="compute_auto_renew_off_payer_left">자동 충전이 중지되었습니다. 결제하던 사람이 네트워크를 떠났습니다.</string>
+    <string name="compute_auto_renew_pack">1회 충전 금액</string>
+    <string name="compute_auto_renew_range">%1$s~%2$s</string>
+    <string name="compute_auto_renew_range_whole">달러 단위, %1$s~%2$s</string>
+    <string name="compute_auto_renew_refused_amounts">이 금액이 적용되지 않았습니다. 확인 후 다시 시도하세요.</string>
     <string name="compute_auto_renew_stop_monthly">월간 플랜 종료</string>
     <string name="compute_auto_renew_threshold">잔액이 %2$s 미만이 되면 %1$s 추가, 월 최대 %3$s</string>
+    <string name="compute_auto_renew_turn_on">켜기</string>
     <string name="compute_breakdown_empty">표시할 내용이 없습니다.</string>
     <string name="compute_by_agent">에이전트별</string>
     <string name="compute_by_agent_week">에이전트는 최근 7일만 표시됩니다.</string>
@@ -657,11 +665,15 @@
     <string name="compute_by_service">서비스별</string>
     <string name="compute_chart_day">%1$s: %2$s</string>
     <string name="compute_checkout_card_required">자동 충전을 켜려면 이 옵션을 켠 상태로 크레딧을 구매하세요. 결제한 카드가 자동 충전용으로 저장됩니다.</string>
+    <string name="compute_checkout_card_required_change">자동 충전은 다른 멤버의 카드로 결제됩니다. 변경하려면 자동 충전을 켠 상태로 크레딧을 구매하세요. 그러면 대신 내 카드가 저장됩니다.</string>
     <string name="compute_checkout_failed">결제 화면이 열리지 않았습니다. 다시 시도하세요.</string>
     <string name="compute_checkout_opens">결제는 브라우저에서 열립니다. 돌아오면 여기에서 잔액이 업데이트됩니다.</string>
     <string name="compute_checkout_threshold">이번 구매로 자동 충전 켜기</string>
     <string name="compute_held">진행 중인 작업용으로 보류됨</string>
     <string name="compute_may_not_buy">소유자나 결제 관리자만 크레딧을 추가할 수 있습니다.</string>
+    <string name="compute_monthly_app_store">App Store를 통해 청구됩니다. 변경하거나 종료하려면 App Store에서 하세요.</string>
+    <string name="compute_monthly_change_coming">월 금액 변경은 아직 지원되지 않습니다.</string>
+    <string name="compute_monthly_google_play">Google Play를 통해 청구됩니다. 변경하거나 종료하려면 Google Play에서 하세요.</string>
     <string name="compute_monthly_plan">월간 플랜: 월 %1$s</string>
     <string name="compute_no_charge">웹 가져오기, 캘린더, 연결된 서비스: 무료.</string>
     <string name="compute_no_charges">아직 사용 내역이 없습니다.</string>
@@ -2379,6 +2391,9 @@
     <plurals name="burner_unread">
         <item quantity="other">읽지 않은 메시지 %1$d개</item>
     </plurals>
+    <plurals name="compute_at_risk_enclaves">
+        <item quantity="other">잔액이 소진되면 엔클레이브 %1$d개가 중지됩니다</item>
+    </plurals>
     <plurals name="compute_inference_models">
         <item quantity="other">로컬 모델 무료 · 원격 모델 %1$d개</item>
     </plurals>
@@ -2420,6 +2435,9 @@
     </plurals>
     <plurals name="models_allow_some">
         <item quantity="other">모델 %1$d개</item>
+    </plurals>
+    <plurals name="models_allow_too_many">
+        <item quantity="other">선택한 모델이 이름 %1$d개(추론 수준마다 1개)를 차지하지만 목록에는 최대 %2$d개까지 들어갑니다. 더 적게 선택하거나 모든 모델을 허용하세요.</item>
     </plurals>
     <plurals name="models_speed">
         <item quantity="other">%2$s에서 초당 약 %1$d토큰</item>

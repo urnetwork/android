@@ -644,12 +644,20 @@
     <string name="companion">Συμβαλλόμενος</string>
     <string name="compute_add_credit">Προσθήκη πίστωσης</string>
     <string name="compute_auto_renew">Αυτόματη ανανέωση</string>
+    <string name="compute_auto_renew_below">Ανανέωση όταν το υπόλοιπο πέσει κάτω από</string>
+    <string name="compute_auto_renew_charges">Κάθε ανανέωση χρεώνει την κάρτα που έχει αποθηκευτεί για την αυτόματη ανανέωση.</string>
     <string name="compute_auto_renew_failed">Η αυτόματη ανανέωση δεν άλλαξε. Δοκιμάστε ξανά.</string>
+    <string name="compute_auto_renew_limit">Το πολύ τον μήνα</string>
     <string name="compute_auto_renew_off_authentication">Η αυτόματη ανανέωση σταμάτησε: η χρέωση χρειάζεται επιβεβαίωση από τον κάτοχο της κάρτας.</string>
     <string name="compute_auto_renew_off_failed">Η αυτόματη ανανέωση σταμάτησε: η τελευταία φόρτιση απέτυχε.</string>
     <string name="compute_auto_renew_off_payer_left">Η αυτόματη ανανέωση σταμάτησε: το άτομο που πλήρωνε αποχώρησε από το δίκτυο.</string>
+    <string name="compute_auto_renew_pack">Κάθε ανανέωση προσθέτει</string>
+    <string name="compute_auto_renew_range">%1$s έως %2$s</string>
+    <string name="compute_auto_renew_range_whole">Ακέραια δολάρια, %1$s έως %2$s</string>
+    <string name="compute_auto_renew_refused_amounts">Αυτά τα ποσά δεν έγιναν δεκτά. Ελέγξτε τα και δοκιμάστε ξανά.</string>
     <string name="compute_auto_renew_stop_monthly">Τερματισμός μηνιαίου προγράμματος</string>
     <string name="compute_auto_renew_threshold">Προσθέτει %1$s όταν το υπόλοιπο πέσει κάτω από %2$s, έως %3$s τον μήνα</string>
+    <string name="compute_auto_renew_turn_on">Ενεργοποίηση</string>
     <string name="compute_breakdown_empty">Δεν υπάρχει κάτι για εμφάνιση.</string>
     <string name="compute_by_agent">Ανά πράκτορα</string>
     <string name="compute_by_agent_week">Για τους πράκτορες εμφανίζονται μόνο οι τελευταίες 7 ημέρες.</string>
@@ -657,11 +665,15 @@
     <string name="compute_by_service">Ανά υπηρεσία</string>
     <string name="compute_chart_day">%1$s: %2$s</string>
     <string name="compute_checkout_card_required">Για να ενεργοποιήσετε την αυτόματη ανανέωση, αγοράστε πίστωση με αυτήν ενεργή: η κάρτα πληρωμής αποθηκεύεται γι\' αυτήν.</string>
+    <string name="compute_checkout_card_required_change">Η αυτόματη ανανέωση χρεώνει την κάρτα άλλου μέλους. Για να την αλλάξετε, αγοράστε πίστωση με την αυτόματη ανανέωση ενεργή: τότε αποθηκεύεται η δική σας κάρτα στη θέση της.</string>
     <string name="compute_checkout_failed">Η πληρωμή δεν άνοιξε. Δοκιμάστε ξανά.</string>
     <string name="compute_checkout_opens">Η πληρωμή ανοίγει στο πρόγραμμα περιήγησης. Το υπόλοιπο ενημερώνεται εδώ όταν επιστρέψετε.</string>
     <string name="compute_checkout_threshold">Ενεργοποίηση αυτόματης ανανέωσης με αυτή την αγορά</string>
     <string name="compute_held">Δεσμευμένο για εργασία σε εξέλιξη</string>
     <string name="compute_may_not_buy">Μόνο ο Κάτοχος ή ένας Διαχειριστής χρεώσεων μπορεί να προσθέσει πίστωση.</string>
+    <string name="compute_monthly_app_store">Χρεώνεται μέσω του App Store: αλλάξτε ή τερματίστε το εκεί.</string>
+    <string name="compute_monthly_change_coming">Η αλλαγή του μηνιαίου ποσού δεν είναι ακόμη διαθέσιμη.</string>
+    <string name="compute_monthly_google_play">Χρεώνεται μέσω του Google Play: αλλάξτε ή τερματίστε το εκεί.</string>
     <string name="compute_monthly_plan">Μηνιαίο πρόγραμμα: %1$s τον μήνα</string>
     <string name="compute_no_charge">Λήψη ιστοσελίδων, ημερολόγια και συνδεδεμένες υπηρεσίες: χωρίς χρέωση.</string>
     <string name="compute_no_charges">Δεν έχει δαπανηθεί τίποτα ακόμα.</string>
@@ -2397,6 +2409,10 @@
         <item quantity="one">%1$d μη αναγνωσμένο μήνυμα</item>
         <item quantity="other">%1$d μη αναγνωσμένα μηνύματα</item>
     </plurals>
+    <plurals name="compute_at_risk_enclaves">
+        <item quantity="one">%1$d enclave θα σταματούσε αν εξαντληθεί το υπόλοιπο</item>
+        <item quantity="other">%1$d enclaves θα σταματούσαν αν εξαντληθεί το υπόλοιπο</item>
+    </plurals>
     <plurals name="compute_inference_models">
         <item quantity="one">Τοπικά μοντέλα δωρεάν · %1$d απομακρυσμένο μοντέλο</item>
         <item quantity="other">Τοπικά μοντέλα δωρεάν · %1$d απομακρυσμένα μοντέλα</item>
@@ -2452,6 +2468,10 @@
     <plurals name="models_allow_some">
         <item quantity="one">%1$d μοντέλο</item>
         <item quantity="other">%1$d μοντέλα</item>
+    </plurals>
+    <plurals name="models_allow_too_many">
+        <item quantity="one">Τα επιλεγμένα μοντέλα καταλαμβάνουν %1$d όνομα (ένα για κάθε επίπεδο προσπάθειας), αλλά η λίστα χωράει το πολύ %2$d. Επιλέξτε λιγότερα ή επιτρέψτε όλα τα μοντέλα.</item>
+        <item quantity="other">Τα επιλεγμένα μοντέλα καταλαμβάνουν %1$d ονόματα (ένα για κάθε επίπεδο προσπάθειας), αλλά η λίστα χωράει το πολύ %2$d. Επιλέξτε λιγότερα ή επιτρέψτε όλα τα μοντέλα.</item>
     </plurals>
     <plurals name="models_speed">
         <item quantity="one">Περίπου %1$d token το δευτερόλεπτο σε %2$s</item>

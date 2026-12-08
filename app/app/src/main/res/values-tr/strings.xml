@@ -644,12 +644,20 @@
     <string name="companion">Eşlik eden</string>
     <string name="compute_add_credit">Kredi ekle</string>
     <string name="compute_auto_renew">Otomatik yükleme</string>
+    <string name="compute_auto_renew_below">Bakiye bu tutarın altına düşünce yükle</string>
+    <string name="compute_auto_renew_charges">Her yükleme, otomatik yükleme için kaydedilen karttan tahsil edilir.</string>
     <string name="compute_auto_renew_failed">Otomatik yükleme değişmedi. Tekrar dene.</string>
+    <string name="compute_auto_renew_limit">Ayda en fazla</string>
     <string name="compute_auto_renew_off_authentication">Otomatik yükleme durdu: kart sahibinin ödemeyi onaylaması gerekiyor.</string>
     <string name="compute_auto_renew_off_failed">Otomatik yükleme durdu: son yükleme başarısız oldu.</string>
     <string name="compute_auto_renew_off_payer_left">Otomatik yükleme durdu: ödemeyi yapan kişi ağdan ayrıldı.</string>
+    <string name="compute_auto_renew_pack">Her yüklemede eklenen</string>
+    <string name="compute_auto_renew_range">%1$s ile %2$s arası</string>
+    <string name="compute_auto_renew_range_whole">Tam dolar, %1$s ile %2$s arası</string>
+    <string name="compute_auto_renew_refused_amounts">Bu tutarlar kabul edilmedi. Kontrol edip tekrar dene.</string>
     <string name="compute_auto_renew_stop_monthly">Aylık planı sonlandır</string>
     <string name="compute_auto_renew_threshold">Bakiye %2$s altına düşünce %1$s ekler, ayda en fazla %3$s</string>
+    <string name="compute_auto_renew_turn_on">Aç</string>
     <string name="compute_breakdown_empty">Gösterilecek bir şey yok.</string>
     <string name="compute_by_agent">Ajana göre</string>
     <string name="compute_by_agent_week">Ajanlar yalnızca son 7 günü gösterir.</string>
@@ -657,11 +665,15 @@
     <string name="compute_by_service">Hizmete göre</string>
     <string name="compute_chart_day">%1$s: %2$s</string>
     <string name="compute_checkout_card_required">Otomatik yüklemeyi açmak için açıkken kredi satın alın: ödeme yaptığınız kart bunun için kaydedilir.</string>
+    <string name="compute_checkout_card_required_change">Otomatik yükleme başka bir üyenin kartından tahsil ediliyor. Değiştirmek için otomatik yükleme açıkken kredi satın al: bunun yerine senin kartın kaydedilir.</string>
     <string name="compute_checkout_failed">Ödeme açılmadı. Tekrar dene.</string>
     <string name="compute_checkout_opens">Ödeme tarayıcınızda açılır. Geri döndüğünüzde bakiye burada güncellenir.</string>
     <string name="compute_checkout_threshold">Bu satın alımla otomatik yüklemeyi aç</string>
     <string name="compute_held">Süren iş için ayrıldı</string>
     <string name="compute_may_not_buy">Yalnızca sahip veya faturalandırma yöneticisi kredi ekleyebilir.</string>
+    <string name="compute_monthly_app_store">App Store üzerinden faturalandırılıyor: orada değiştir veya sonlandır.</string>
+    <string name="compute_monthly_change_coming">Aylık tutarı değiştirmek henüz mümkün değil.</string>
+    <string name="compute_monthly_google_play">Google Play üzerinden faturalandırılıyor: orada değiştir veya sonlandır.</string>
     <string name="compute_monthly_plan">Aylık plan: ayda %1$s</string>
     <string name="compute_no_charge">Web getirme, takvimler ve bağlı hizmetler: ücretsiz.</string>
     <string name="compute_no_charges">Henüz harcama yok.</string>
@@ -2397,6 +2409,10 @@
         <item quantity="one">%1$d okunmamış ileti</item>
         <item quantity="other">%1$d okunmamış ileti</item>
     </plurals>
+    <plurals name="compute_at_risk_enclaves">
+        <item quantity="one">Bakiye biterse %1$d enclave durur</item>
+        <item quantity="other">Bakiye biterse %1$d enclave durur</item>
+    </plurals>
     <plurals name="compute_inference_models">
         <item quantity="one">Yerel modeller ücretsiz · %1$d uzak model</item>
         <item quantity="other">Yerel modeller ücretsiz · %1$d uzak model</item>
@@ -2452,6 +2468,10 @@
     <plurals name="models_allow_some">
         <item quantity="one">%1$d model</item>
         <item quantity="other">%1$d model</item>
+    </plurals>
+    <plurals name="models_allow_too_many">
+        <item quantity="one">İşaretli modeller %1$d ad kaplıyor (her çaba düzeyi için bir), ancak liste en fazla %2$d ad alır. Daha azını işaretle veya tüm modellere izin ver.</item>
+        <item quantity="other">İşaretli modeller %1$d ad kaplıyor (her çaba düzeyi için bir), ancak liste en fazla %2$d ad alır. Daha azını işaretle veya tüm modellere izin ver.</item>
     </plurals>
     <plurals name="models_speed">
         <item quantity="one">%2$s üzerinde saniyede yaklaşık %1$d token</item>

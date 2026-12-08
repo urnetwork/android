@@ -644,12 +644,20 @@
     <string name="companion">Gegenstelle</string>
     <string name="compute_add_credit">Guthaben aufladen</string>
     <string name="compute_auto_renew">Automatisch aufladen</string>
+    <string name="compute_auto_renew_below">Aufladen bei Guthaben unter</string>
+    <string name="compute_auto_renew_charges">Jede Aufladung wird von der für automatisches Aufladen gespeicherten Karte abgebucht.</string>
     <string name="compute_auto_renew_failed">Automatisches Aufladen wurde nicht geändert. Versuche es erneut.</string>
+    <string name="compute_auto_renew_limit">Höchstens im Monat</string>
     <string name="compute_auto_renew_off_authentication">Automatisches Aufladen gestoppt: Die Zahlung muss vom Karteninhaber bestätigt werden.</string>
     <string name="compute_auto_renew_off_failed">Automatisches Aufladen gestoppt: Die letzte Aufladung ist fehlgeschlagen.</string>
     <string name="compute_auto_renew_off_payer_left">Automatisches Aufladen gestoppt: Die zahlende Person hat das Netzwerk verlassen.</string>
+    <string name="compute_auto_renew_pack">Betrag je Aufladung</string>
+    <string name="compute_auto_renew_range">%1$s bis %2$s</string>
+    <string name="compute_auto_renew_range_whole">Ganze Dollar, %1$s bis %2$s</string>
+    <string name="compute_auto_renew_refused_amounts">Diese Beträge wurden nicht übernommen. Prüfe sie und versuche es erneut.</string>
     <string name="compute_auto_renew_stop_monthly">Monatsplan beenden</string>
     <string name="compute_auto_renew_threshold">Lädt %1$s auf, wenn das Guthaben unter %2$s fällt, bis zu %3$s im Monat</string>
+    <string name="compute_auto_renew_turn_on">Einschalten</string>
     <string name="compute_breakdown_empty">Nichts anzuzeigen.</string>
     <string name="compute_by_agent">Nach Agent</string>
     <string name="compute_by_agent_week">Agenten zeigen nur die letzten 7 Tage.</string>
@@ -657,11 +665,15 @@
     <string name="compute_by_service">Nach Dienst</string>
     <string name="compute_chart_day">%1$s: %2$s</string>
     <string name="compute_checkout_card_required">Um automatisches Aufladen einzuschalten, kaufe Guthaben mit eingeschalteter Option: Die Karte, mit der du zahlst, wird dafür gespeichert.</string>
+    <string name="compute_checkout_card_required_change">Automatisches Aufladen bucht von der Karte eines anderen Mitglieds ab. Um es zu ändern, kaufe Guthaben mit eingeschaltetem Aufladen: Dann wird stattdessen deine Karte dafür gespeichert.</string>
     <string name="compute_checkout_failed">Die Zahlung wurde nicht geöffnet. Versuche es erneut.</string>
     <string name="compute_checkout_opens">Die Zahlung öffnet sich im Browser. Das Guthaben wird hier aktualisiert, wenn du zurückkommst.</string>
     <string name="compute_checkout_threshold">Mit diesem Kauf automatisches Aufladen einschalten</string>
     <string name="compute_held">Reserviert für laufende Arbeit</string>
     <string name="compute_may_not_buy">Nur Inhaber oder Abrechnungsadmins können Guthaben aufladen.</string>
+    <string name="compute_monthly_app_store">Abgerechnet über den App Store: Dort änderst oder beendest du ihn.</string>
+    <string name="compute_monthly_change_coming">Den Monatsbetrag zu ändern ist noch nicht möglich.</string>
+    <string name="compute_monthly_google_play">Abgerechnet über Google Play: Dort änderst oder beendest du ihn.</string>
     <string name="compute_monthly_plan">Monatsplan: %1$s im Monat</string>
     <string name="compute_no_charge">Webabrufe, Kalender und verbundene Dienste: kostenlos.</string>
     <string name="compute_no_charges">Noch nichts ausgegeben.</string>
@@ -2397,6 +2409,10 @@
         <item quantity="one">%1$d ungelesene Nachricht</item>
         <item quantity="other">%1$d ungelesene Nachrichten</item>
     </plurals>
+    <plurals name="compute_at_risk_enclaves">
+        <item quantity="one">%1$d Enklave würde anhalten, wenn das Guthaben aufgebraucht ist</item>
+        <item quantity="other">%1$d Enklaven würden anhalten, wenn das Guthaben aufgebraucht ist</item>
+    </plurals>
     <plurals name="compute_inference_models">
         <item quantity="one">Lokale Modelle kostenlos · %1$d entferntes Modell</item>
         <item quantity="other">Lokale Modelle kostenlos · %1$d entfernte Modelle</item>
@@ -2452,6 +2468,10 @@
     <plurals name="models_allow_some">
         <item quantity="one">%1$d Modell</item>
         <item quantity="other">%1$d Modelle</item>
+    </plurals>
+    <plurals name="models_allow_too_many">
+        <item quantity="one">Die gewählten Modelle belegen %1$d Namen (einen je Aufwandsstufe), die Liste fasst aber höchstens %2$d. Wähle weniger aus oder erlaube alle Modelle.</item>
+        <item quantity="other">Die gewählten Modelle belegen %1$d Namen (einen je Aufwandsstufe), die Liste fasst aber höchstens %2$d. Wähle weniger aus oder erlaube alle Modelle.</item>
     </plurals>
     <plurals name="models_speed">
         <item quantity="one">Etwa %1$d Token pro Sekunde auf %2$s</item>
