@@ -54,11 +54,12 @@ import androidx.compose.ui.unit.dp
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.rememberNavController
 import com.bringyour.network.R
+import com.bringyour.network.ui.components.SectionLoadError
 import com.bringyour.network.ui.components.URButton
 import com.bringyour.network.ui.components.URTextInputLabel
 import com.bringyour.network.ui.components.referral.ReferralGoldPanel
-import com.bringyour.network.ui.settings.SettingsViewModel
 import com.bringyour.network.ui.shared.models.SectionLoad
+import com.bringyour.network.ui.shared.viewmodels.ReferralCodeViewModel
 import com.bringyour.network.ui.shared.models.referralStatLoads
 import com.bringyour.network.ui.settings.updateReferralNetworkBottomSheet.UpdateReferralNetworkBottomSheet
 import com.bringyour.network.ui.theme.FaintMark
@@ -71,25 +72,37 @@ import com.bringyour.network.ui.theme.URNetworkTheme
 import com.bringyour.network.ui.theme.PageBackground
 import com.bringyour.network.ui.theme.TextPrimary
 import com.bringyour.network.ui.wallet.EarningsFormat
+import com.bringyour.sdk.Sdk
 import kotlinx.coroutines.launch
 
 internal const val ACCEPTANCE_REFERRALS_ADD_CODE_TAG = "acceptance.referrals.addCode"
 
 /** What the referral network row offers. */
 sealed interface ReferralNetworkAction {
+    /** The lookup has not answered yet: a spinner. */
+    data object Loading : ReferralNetworkAction
+
     /** No referral network: the primary "Add referral code" action. */
     data object AddCode : ReferralNetworkAction
 
     /** The network this one signed up with, and Update. */
     data class Update(val networkName: String) : ReferralNetworkAction
+
+    /**
+     * The lookup failed, so nothing is known: the failure with Try again, and
+     * neither Add referral code nor Update. A failed lookup used to read as
+     * no referral network.
+     */
+    data object Failed : ReferralNetworkAction
 }
 
-/** The action for the network this one signed up with: Add referral code when there is none. */
-internal fun referralNetworkAction(referralNetworkName: String?): ReferralNetworkAction =
-    if (referralNetworkName.isNullOrBlank()) {
-        ReferralNetworkAction.AddCode
-    } else {
-        ReferralNetworkAction.Update(referralNetworkName)
+/** The row for the sdk's referral network state (Sdk.ReferralNetworkState*). */
+internal fun referralNetworkAction(state: String, networkName: String): ReferralNetworkAction =
+    when (state) {
+        Sdk.ReferralNetworkStateNone -> ReferralNetworkAction.AddCode
+        Sdk.ReferralNetworkStateLinked -> ReferralNetworkAction.Update(networkName)
+        Sdk.ReferralNetworkStateFailed -> ReferralNetworkAction.Failed
+        else -> ReferralNetworkAction.Loading
     }
 
 /**
@@ -103,7 +116,7 @@ internal fun referralNetworkAction(referralNetworkName: String?): ReferralNetwor
 @Composable
 fun ReferralsScreen(
     navController: NavHostController,
-    settingsViewModel: SettingsViewModel,
+    referralCodeViewModel: ReferralCodeViewModel,
     referralCode: String,
     totalReferrals: Long,
     referralPoints: Double,
@@ -113,15 +126,23 @@ fun ReferralsScreen(
     retryReferralCode: () -> Unit = {},
 ) {
     val scope = rememberCoroutineScope()
-    val referralNetwork by settingsViewModel.referralNetwork.collectAsState()
+    val referralNetworkState by referralCodeViewModel.referralNetworkState.collectAsState()
+    val referralNetworkName by referralCodeViewModel.referralNetworkName.collectAsState()
     val snackbarHostState = remember { SnackbarHostState() }
 
     val updateReferralNetworkSheetState = rememberFoldSafeSheetState()
     var isPresentingUpdateReferralNetworkSheet by rememberSaveable { mutableStateOf(false) }
 
     LaunchedEffect(Unit) {
-        settingsViewModel.fetchReferralNetwork()
+        referralCodeViewModel.refreshReferralNetwork()
         fetchAccountPoints()
+    }
+
+    // the sheet offers Unlink only for a linked network
+    val linkedNetworkName = if (referralNetworkState == Sdk.ReferralNetworkStateLinked) {
+        referralNetworkName
+    } else {
+        null
     }
 
     ReferralsScreenContent(
@@ -133,13 +154,14 @@ fun ReferralsScreen(
         retryPoints = fetchAccountPoints,
         referralCodeLoad = referralCodeLoad,
         retryReferralCode = retryReferralCode,
-        referralNetworkName = referralNetwork?.name,
+        referralNetworkAction = referralNetworkAction(referralNetworkState, referralNetworkName),
         onUpdateReferralNetwork = {
             scope.launch {
                 updateReferralNetworkSheetState.expand()
                 isPresentingUpdateReferralNetworkSheet = true
             }
         },
+        onRetryReferralNetwork = { referralCodeViewModel.refreshReferralNetwork() },
         snackbarHostState = snackbarHostState,
     )
 
@@ -149,8 +171,8 @@ fun ReferralsScreen(
             sheetState = updateReferralNetworkSheetState,
             setIsPresenting = { isPresentingUpdateReferralNetworkSheet = it },
             onSuccess = {
+                // the sdk reads the referral network again itself
                 isPresentingUpdateReferralNetworkSheet = false
-                settingsViewModel.fetchReferralNetwork()
                 scope.launch {
                     snackbarHostState.showSnackbar(
                         message = referralNetworkUpdatedMessage,
@@ -168,7 +190,8 @@ fun ReferralsScreen(
                     )
                 }
             },
-            referralNetworkName = referralNetwork?.name
+            referralNetworkName = linkedNetworkName,
+            referralCodeViewModel = referralCodeViewModel,
         )
     }
 }
@@ -181,12 +204,13 @@ fun ReferralsScreenContent(
     totalReferrals: Long,
     referralPoints: Double,
     pointsLoad: SectionLoad,
-    referralNetworkName: String?,
+    referralNetworkAction: ReferralNetworkAction,
     onUpdateReferralNetwork: () -> Unit,
     snackbarHostState: SnackbarHostState,
     retryPoints: () -> Unit = {},
     referralCodeLoad: SectionLoad = SectionLoad.Loaded,
     retryReferralCode: () -> Unit = {},
+    onRetryReferralNetwork: () -> Unit = {},
 ) {
     val statLoads = referralStatLoads(codeLoad = referralCodeLoad, pointsLoad = pointsLoad)
 
@@ -270,7 +294,19 @@ fun ReferralsScreenContent(
              * field at sign-up adds the code here (support inbox 1698).
              */
             URTextInputLabel(stringResource(id = R.string.referral_network))
-            when (val action = referralNetworkAction(referralNetworkName)) {
+            when (val action = referralNetworkAction) {
+                ReferralNetworkAction.Loading -> {
+                    Spacer(modifier = Modifier.height(8.dp))
+                    CircularProgressIndicator(
+                        modifier = Modifier.size(16.dp),
+                        color = TextMuted,
+                        trackColor = FaintMark,
+                        strokeWidth = 2.dp
+                    )
+                }
+                ReferralNetworkAction.Failed -> {
+                    SectionLoadError(onRetry = onRetryReferralNetwork)
+                }
                 ReferralNetworkAction.AddCode -> {
                     Spacer(modifier = Modifier.height(8.dp))
                     URButton(
@@ -364,7 +400,7 @@ private fun ReferralsScreenPreview() {
             totalReferrals = 3,
             referralPoints = 668.0,
             pointsLoad = SectionLoad.Loaded,
-            referralNetworkName = "parent_network",
+            referralNetworkAction = ReferralNetworkAction.Update("parent_network"),
             onUpdateReferralNetwork = {},
             snackbarHostState = SnackbarHostState(),
         )
@@ -382,7 +418,7 @@ private fun ReferralsScreenNoReferralsPreview() {
             totalReferrals = 0,
             referralPoints = 0.0,
             pointsLoad = SectionLoad.Loading,
-            referralNetworkName = null,
+            referralNetworkAction = ReferralNetworkAction.AddCode,
             onUpdateReferralNetwork = {},
             snackbarHostState = SnackbarHostState(),
         )

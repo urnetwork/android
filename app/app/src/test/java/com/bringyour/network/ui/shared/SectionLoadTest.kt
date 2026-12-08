@@ -2,7 +2,6 @@ package com.bringyour.network.ui.shared
 
 import com.bringyour.network.ui.shared.models.SectionLoad
 import com.bringyour.network.ui.shared.models.accountPointsLoadAfterFetch
-import com.bringyour.network.ui.shared.models.referralCodeLoadAfterFetch
 import com.bringyour.network.ui.shared.models.referralStatLoads
 import com.bringyour.network.ui.wallet.EarningsProtocolSource
 import com.bringyour.network.ui.wallet.NoProtocolSource
@@ -16,7 +15,9 @@ import org.junit.Test
 /**
  * Reported defect: when their fetch failed, the account points, earnings
  * wallet and referral code sections showed an endless spinner or wrong data
- * (0 points, a "connect wallet" offer) with no error and no retry.
+ * (0 points, a "connect wallet" offer) with no error and no retry. The
+ * referral code's load is the sdk's now (ReferralCodeViewController), tested
+ * there.
  */
 class SectionLoadTest {
 
@@ -39,22 +40,6 @@ class SectionLoadTest {
     fun aFailedPointsRefreshKeepsThePointsShown() {
         assertEquals(SectionLoad.Loaded, accountPointsLoadAfterFetch(failed = true, loadedBefore = true))
         assertEquals(SectionLoad.Loaded, accountPointsLoadAfterFetch(failed = false, loadedBefore = false))
-    }
-
-    @Test
-    fun aFailedReferralCodeFetchEndsTheSpinner() {
-        assertEquals(SectionLoad.Failed, referralCodeLoadAfterFetch(failed = true, code = null, shownCode = ""))
-    }
-
-    @Test
-    fun aReferralReplyWithoutACodeEndsTheSpinner() {
-        assertEquals(SectionLoad.Failed, referralCodeLoadAfterFetch(failed = false, code = "", shownCode = ""))
-    }
-
-    @Test
-    fun aFailedReferralPollKeepsTheCodeShown() {
-        assertEquals(SectionLoad.Loaded, referralCodeLoadAfterFetch(failed = true, code = null, shownCode = "SYNTH1"))
-        assertEquals(SectionLoad.Loaded, referralCodeLoadAfterFetch(failed = false, code = "SYNTH1", shownCode = ""))
     }
 
     @Test

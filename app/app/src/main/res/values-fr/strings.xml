@@ -1611,10 +1611,12 @@
     <string name="stay">Rester</string>
     <string name="stay_in_touch">Rester en contact</string>
     <string name="stay_on_this_exit">Rester sur cette sortie</string>
+    <string name="stay_on_this_exit_extender_note">Conserve l\'adresse IP de ce fournisseur et l\'extendeur jusqu\'à ce que l\'un des deux se déconnecte.</string>
     <string name="stay_on_this_exit_note">Conserve l\'adresse IP de ce fournisseur jusqu\'à ce qu\'il se déconnecte.</string>
     <string name="stay_private">Restez\ntotalement\nprivé et\nanonyme</string>
     <string name="stay_private_description">Restez totalement privé et anonyme avec URnetwork</string>
     <string name="staying_on_this_exit">Vous restez sur cette sortie. Si elle se déconnecte, choisissez un autre emplacement.</string>
+    <string name="staying_on_this_exit_through_extender">Vous restez sur cette sortie via l\'extendeur %1$s. Si l\'un des deux se déconnecte, choisissez un autre emplacement.</string>
     <string name="step_in">Découvrez Internet tel qu\'il devrait être.</string>
     <string name="step_into_the_internet">Entrez dans Internet\ncomme il devrait être.</string>
     <string name="step_one">Étape 1</string>
@@ -1779,6 +1781,7 @@
     <string name="vless_user_id">ID utilisateur (UUID)</string>
     <string name="vpn_notification_protected">Protégé · %1$s</string>
     <string name="wait_for_refresh">Attendre le renouvellement</string>
+    <string name="waiting_for_this_exit_through_extender">En attente de cette sortie via l\'extendeur %1$s.</string>
     <string name="wallet">Portefeuille</string>
     <string name="wallet_blocked">Ce portefeuille ne peut pas être utilisé avec URnetwork.</string>
     <string name="wallet_connected_to_protocol">Connecté au protocole UR. Les réclamations arrivent ici. L’Alpha s’accumule à partir de l’époque qui suit la connexion.</string>
