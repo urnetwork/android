@@ -434,9 +434,9 @@ func TestLightThemeIsTheDimColumn(t *testing.T) {
 	expected := map[string]uint32{
 		// page background
 		"pageBackground": 0xFFDCDFE4,
-		// connect shape: the brand's light yellow, the owner's pick over the
-		// map's raised surface (2026-12-07)
-		"connectShape": 0xFFEFF7BB,
+		// connect shape: white on the grey page, the map's raised surface
+		// (the owner's pick after a try of the brand's yellow, 2026-12-07)
+		"connectShape": 0xFFE9EBEF,
 		// drawer sheet
 		"sheetBackground": 0xFFE9EBEF,
 		// card in drawer
@@ -949,9 +949,9 @@ func TestLightThemeConnectScreen(t *testing.T) {
 	for _, line := range []string{
 		".background(color = ConnectShape)",
 		"colorFilter = ColorFilter.tint(PageBackground),",
-		"drawCircle(color = BrandBlue, radius = 28.dp.toPx())",
+		"drawCircle(color = ButtonBlue, radius = 28.dp.toPx())",
 		"drawCircle(color = ConnectRingGap, radius = 26.dp.toPx())",
-		"drawCircle(color = BrandBlue, radius = 24.dp.toPx())",
+		"drawCircle(color = ButtonBlue, radius = 24.dp.toPx())",
 		"if (URTheme.colors.isDark) R.drawable.connector_globe else R.drawable.connector_globe_light",
 		"color = point.color(),",
 	} {
@@ -998,20 +998,23 @@ func TestLightThemeConnectScreen(t *testing.T) {
 	}
 }
 
-// The connect shape is the brand's light yellow in the light theme, on the
-// grey page beside the white drawer (owner, 2026-12-07: "connect shape is
-// yellow, background gray, outline of connect drawer is white"), and what is
-// drawn inside it takes the brand's own colors, the dark theme's values, in
-// every state ("use the real non dim brand colors for the connect shape, and
-// use light gray grid not dark"): the disconnected button's circle and ring,
-// the polling spinner, the connecting grid's dots and the connected button's
-// big dots. The globe's grid is light grey. Outside the shape the light values
-// hold: the drawer's Connect button keeps the button blue under white text.
-func TestLightThemeConnectShapeIsTheBrandYellow(t *testing.T) {
+// The connect shape is white on the grey page in the light theme, and what is
+// drawn inside it takes the theme's dim values (owner, 2026-12-07: "actually
+// use a white connector shape, and use the dimmer dot colors. below it use
+// the green dot next to "connected to N providers" should match the dot color
+// in the connector shape, dim green. only the cover colors should remain the
+// undimmed brand colors"): the disconnected button's circle, its ring and the
+// polling spinner in the button blue; the connecting grid's added dots in the
+// status green, the role of the status dot beside "Connected to N providers"
+// so the two cannot drift; its failed and removed dots in the status red; its
+// dots in evaluation and the globe's lines in the light grey. The connected
+// button's big dots, its cover colors, keep the brand's own colors, the dark
+// theme's values. The dark theme is as it was.
+func TestLightThemeConnectShapeIsWhiteWithDimDots(t *testing.T) {
 	palette := lightThemeLoadPalette(t)
 	shape := palette.light["connectShape"].argb
-	if shape != palette.named["Yellow200"].argb || shape != 0xFFEFF7BB {
-		t.Errorf("the light connect shape is %s, want the brand's light yellow #FFEFF7BB", palette.light["connectShape"])
+	if shape != 0xFFE9EBEF || shape != palette.named["Dim100"].argb {
+		t.Errorf("the light connect shape is %s, want white on the grey page #FFE9EBEF (Dim100)", palette.light["connectShape"])
 	}
 	// the ring between the circles is cut in the shape's own color
 	if palette.light["connectRingGap"].argb != shape {
@@ -1023,15 +1026,67 @@ func TestLightThemeConnectShapeIsTheBrandYellow(t *testing.T) {
 			t.Errorf("LightURColors.%s is #%08X, want #%08X", role, got, want)
 		}
 	}
-	// "Tap to connect" in the ink on the shape
-	if ratio := lightThemeContrast(palette.light["textPrimary"].argb, shape); ratio < 4.5 {
-		t.Errorf("the ink on the light connect shape is %.2f:1", ratio)
+	// the dim values on the shape: the ink, the circle, the green and the red
+	for role, want := range map[string]struct {
+		argb    uint32
+		minimum float64
+	}{
+		"textPrimary": {0xFF101010, 4.5},
+		"buttonBlue":  {0xFF2A60FF, 3},
+		"statusGreen": {0xFF1B8308, 3},
+		"statusRed":   {0xFFE5351D, 3},
+	} {
+		got := palette.light[role].argb
+		if got != want.argb {
+			t.Errorf("LightURColors.%s is #%08X, want #%08X", role, got, want.argb)
+		}
+		if ratio := lightThemeContrast(got, shape); ratio < want.minimum {
+			t.Errorf("LightURColors.%s on the light connect shape is %.2f:1", role, ratio)
+		}
 	}
 
-	// inside the shape: the brand's colors, the dark theme's values
+	button := lightThemeKotlin(t, filepath.Join(lightThemeSourceRoot, "ui/connect/ConnectButton.kt"))
+	for _, line := range []string{
+		"color = ButtonBlue.copy(alpha = frame.alpha),",
+		"drawCircle(color = ButtonBlue, radius = 28.dp.toPx())",
+		"drawCircle(color = ButtonBlue, radius = 24.dp.toPx())",
+		"CircularProgressIndicator(color = ButtonBlue)",
+	} {
+		if !strings.Contains(button, line) {
+			t.Errorf("ConnectButton.kt lost %q", line)
+		}
+	}
+	if regexp.MustCompile(`[^\w.]Brand\w+`).MatchString(button) {
+		t.Error("ConnectButton.kt draws inside the connect shape with the brand's undimmed colors")
+	}
+	model := lightThemeKotlin(t, filepath.Join(lightThemeSourceRoot, "ui/connect/ConnectViewModel.kt"))
+	stateColor := model[strings.Index(model, "val getStateColor: (ProviderPointState?) -> Color = { state ->"):]
+	stateColor = stateColor[:strings.Index(stateColor, "\n    }\n")]
+	for _, line := range []string{
+		"ProviderPointState.IN_EVALUATION -> ConnectGridEvaluating",
+		"ProviderPointState.EVALUATION_FAILED -> StatusRed",
+		"ProviderPointState.NOT_ADDED -> StatusRed",
+		"ProviderPointState.ADDED -> StatusGreen",
+		"ProviderPointState.REMOVED -> StatusRed",
+	} {
+		if !strings.Contains(stateColor, line) {
+			t.Errorf("the connecting grid's colors lost %q", line)
+		}
+	}
+	if strings.Contains(stateColor, "Brand") {
+		t.Error("the connecting grid's dots take the brand's undimmed colors")
+	}
+	// the status dot beside "Connected to N providers" is the added dots' role
+	indicator := lightThemeKotlin(t, filepath.Join(lightThemeSourceRoot, "ui/connect/ConnectStatusIndicator.kt"))
+	if !strings.Contains(indicator, "R.drawable.circle_indicator_green -> StatusGreen") || !strings.Contains(indicator, "status == ConnectStatus.CONNECTED -> R.drawable.circle_indicator_green") {
+		t.Error("the connected status dot is not the status green of the grid's added dots")
+	}
+
+	// the cover colors: the connected button's big dots keep the brand's own
+	// colors, the dark theme's values
 	brand := map[string]string{
-		"BrandBlue": "buttonBlue", "BrandRed": "red", "BrandPink": "pink",
-		"BrandGreen": "green", "BrandYellow": "yellow", "BrandBlueLight": "blueLight",
+		"BrandRed": "red", "BrandPink": "pink", "BrandGreen": "green",
+		"BrandYellow": "yellow", "BrandBlueLight": "blueLight",
 	}
 	for name, role := range brand {
 		got, ok := palette.named[name]
@@ -1039,30 +1094,7 @@ func TestLightThemeConnectShapeIsTheBrandYellow(t *testing.T) {
 			t.Errorf("%s is %s, not the dark theme's %s %s", name, got, role, palette.dark[role])
 		}
 	}
-	button := lightThemeKotlin(t, filepath.Join(lightThemeSourceRoot, "ui/connect/ConnectButton.kt"))
 	for _, line := range []string{
-		"color = BrandBlue.copy(alpha = frame.alpha),",
-		"drawCircle(color = BrandBlue, radius = 28.dp.toPx())",
-		"drawCircle(color = BrandBlue, radius = 24.dp.toPx())",
-		"CircularProgressIndicator(color = BrandBlue)",
-	} {
-		if !strings.Contains(button, line) {
-			t.Errorf("ConnectButton.kt lost %q", line)
-		}
-	}
-	if regexp.MustCompile(`[^\w.]ButtonBlue\b`).MatchString(button) {
-		t.Error("ConnectButton.kt draws inside the connect shape with the light theme's button blue")
-	}
-	if strings.Contains(button, "CircularProgressIndicator()") {
-		t.Error("the connect shape's spinner takes the theme's primary, not the brand's blue")
-	}
-	model := lightThemeKotlin(t, filepath.Join(lightThemeSourceRoot, "ui/connect/ConnectViewModel.kt"))
-	for _, line := range []string{
-		"ProviderPointState.IN_EVALUATION -> ConnectGridEvaluating",
-		"ProviderPointState.EVALUATION_FAILED -> BrandRed",
-		"ProviderPointState.NOT_ADDED -> BrandRed",
-		"ProviderPointState.ADDED -> BrandGreen",
-		"ProviderPointState.REMOVED -> BrandRed",
 		"color = { BrandRed },",
 		"color = { BrandPink },",
 		"color = { BrandGreen },",
@@ -1073,31 +1105,15 @@ func TestLightThemeConnectShapeIsTheBrandYellow(t *testing.T) {
 			t.Errorf("ConnectViewModel.kt lost %q", line)
 		}
 	}
-	for _, token := range []string{"Red", "Pink", "Green", "Yellow", "BlueLight"} {
-		if regexp.MustCompile(`color = \{ `+token+` \}`).MatchString(model) || regexp.MustCompile(`-> `+token+`\n`).MatchString(model) {
-			t.Errorf("ConnectViewModel.kt draws inside the connect shape with the theme's %s", token)
-		}
-	}
 
-	// the connecting grid's dots in evaluation are the theme's: the brand's
-	// yellow in the dark theme, and in the light one the grid's light grey,
-	// since the yellow is the shape's own color and a fresh connect would
-	// look empty
+	// the grid in evaluation: the brand's yellow in the dark theme, the light
+	// grey in the light one, as the globe's lines
 	if got, want := palette.dark["connectGridEvaluating"], palette.named["BrandYellow"]; got.expr != "" || got.argb != want.argb {
 		t.Errorf("DarkURColors.connectGridEvaluating is %s, want the brand's yellow %s", got, want)
 	}
 	if got := palette.light["connectGridEvaluating"]; got.expr != "" || got.argb != 0xFFC9CCD1 || got.argb != palette.named["Dim300"].argb {
 		t.Errorf("LightURColors.connectGridEvaluating is %s, want the grid's light grey #FFC9CCD1 (Dim300)", got)
 	}
-	if palette.light["connectGridEvaluating"].argb == shape {
-		t.Error("the light grid's dots in evaluation are the shape's own color")
-	}
-	if strings.Contains(model, "ProviderPointState.IN_EVALUATION -> BrandYellow") {
-		t.Error("the connecting grid's dots in evaluation are the brand's yellow in both themes")
-	}
-
-	// the globe's grid: light grey lines, lighter than the shape's ink and
-	// darker than the shape, so they read as a grid
 	globe := lightThemeRead(t, "app/app/src/main/res/drawable/connector_globe_light.xml")
 	strokes := regexp.MustCompile(`android:strokeColor="#([0-9A-Fa-f]{6})"`).FindAllStringSubmatch(globe, -1)
 	if len(strokes) == 0 {
@@ -1106,17 +1122,11 @@ func TestLightThemeConnectShapeIsTheBrandYellow(t *testing.T) {
 	for _, m := range strokes {
 		v, _ := strconv.ParseUint(m[1], 16, 32)
 		grid := 0xFF000000 | uint32(v)
-		if grid != 0xFFC9CCD1 || grid != palette.light["connectGridEvaluating"].argb {
-			t.Errorf("the light globe's grid is #%s, want the light grey #C9CCD1, as the grid's dots in evaluation", m[1])
+		if grid != palette.light["connectGridEvaluating"].argb {
+			t.Errorf("the light globe's grid is #%s, not the light grey of the grid's dots in evaluation", m[1])
 		}
 		if lightThemeLuminance(grid) <= lightThemeLuminance(palette.light["textMuted"].argb) || lightThemeContrast(grid, shape) < 1.2 {
 			t.Errorf("the light globe's grid #%s is dark, or does not read on the shape", m[1])
 		}
-	}
-
-	// the drawer's Connect button, outside the shape, keeps the light blue
-	// under white text
-	if ratio := lightThemeContrast(0xFFFFFFFF, palette.light["buttonBlue"].argb); palette.light["buttonBlue"].argb != 0xFF2A60FF || ratio < 4.5 {
-		t.Errorf("the light button blue is %s (white on it %.2f:1)", palette.light["buttonBlue"], ratio)
 	}
 }

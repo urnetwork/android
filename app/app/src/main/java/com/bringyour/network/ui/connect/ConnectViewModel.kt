@@ -24,6 +24,8 @@ import com.bringyour.network.TAG
 import com.bringyour.network.TransportDelayUi
 import com.bringyour.network.ui.shared.models.ConnectStatus
 import com.bringyour.network.ui.stats.IpFamilyPoint
+import com.bringyour.network.ui.theme.StatusRed
+import com.bringyour.network.ui.theme.StatusGreen
 import com.bringyour.network.ui.theme.BrandBlueLight
 import com.bringyour.network.ui.theme.BrandGreen
 import com.bringyour.network.ui.theme.BrandPink
@@ -261,8 +263,8 @@ internal constructor(
     val device: DeviceLocal?
         get() = (viewControllerDevice as? SdkConnectDevice)?.device ?: deviceManager.device
 
-    // the connected button's big dots, inside the connect shape: the brand's
-    // own colors in both themes (BrandRed, ...)
+    // the connected button's big dots, its cover colors: the brand's own
+    // colors in both themes (BrandRed, ...)
     val initSuccessPoints: (Float) -> Unit = { canvasSizePx ->
 
         successPoints.clear()
@@ -543,17 +545,18 @@ internal constructor(
         }
     }
 
-    // the connecting grid's dots, inside the connect shape: the brand's own
-    // colors in both themes, but in evaluation the theme's (the brand's yellow
-    // in the dark theme, the grid's light grey in the light one), read when a
-    // dot takes its color
+    // the connecting grid's dots, in the theme's colors, read when a dot takes
+    // its color: an added provider in the status green, as the status dot
+    // beside "Connected to N providers" (dim in the light theme), a failed or
+    // removed one in the status red, and one in evaluation in the brand's
+    // yellow in the dark theme, the grid's light grey in the light one
     val getStateColor: (ProviderPointState?) -> Color = { state ->
         when (state) {
             ProviderPointState.IN_EVALUATION -> ConnectGridEvaluating
-            ProviderPointState.EVALUATION_FAILED -> BrandRed
-            ProviderPointState.NOT_ADDED -> BrandRed
-            ProviderPointState.ADDED -> BrandGreen
-            ProviderPointState.REMOVED -> BrandRed
+            ProviderPointState.EVALUATION_FAILED -> StatusRed
+            ProviderPointState.NOT_ADDED -> StatusRed
+            ProviderPointState.ADDED -> StatusGreen
+            ProviderPointState.REMOVED -> StatusRed
             else -> Color.Transparent
         }
     }

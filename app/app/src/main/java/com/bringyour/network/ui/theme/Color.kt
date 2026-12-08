@@ -118,14 +118,10 @@ val ReferralCopiedInk = Color(0xFF08240F)
 val QuickTileOff = Color(0xFF3A3A3C)
 val QuickTileOffInk = Color(0xFFB8B8B8)
 
-// Inside the connect shape: the brand's own colors, the dark theme's values,
-// in both themes (owner, 2026-12-07: "use the real non dim brand colors for
-// the connect shape"). The disconnected button's circle and ring, the
-// connecting grid's added and failed dots and the connected button's big
-// dots. The grid's dots in evaluation are its grey (ConnectGridEvaluating).
-// Outside the shape the light values hold: the drawer's Connect button is
-// ButtonBlue, under white text.
-val BrandBlue = Blue400
+// The connected button's big dots, its cover colors: the brand's own colors,
+// the dark theme's values, in both themes (owner, 2026-12-07: "only the cover
+// colors should remain the undimmed brand colors"). Everything else in the
+// connect shape takes the theme's values: the dim ones in the light theme.
 val BrandRed = Red400
 val BrandPink = Pink300
 val BrandGreen = Green300
@@ -174,14 +170,13 @@ class URColors(
     // the navigation bar and rail
     val barBackground: Color,
     // the connect button's stepped shape: 4% white over the page in the dark
-    // theme, the brand's light yellow in the light one
+    // theme, a raised surface (white on the grey page) in the light one
     val connectShape: Color,
     // the connect button's ring between its two blue circles: the page in the
     // dark theme, the shape's own color in the light one
     val connectRingGap: Color,
     // the connecting grid's dots in evaluation: the brand's yellow in the dark
-    // theme, the grid's light grey in the light one, where the yellow is the
-    // shape's own color
+    // theme, the grid's light grey in the light one
     val connectGridEvaluating: Color,
     // a faint wash over whatever is behind (4%): pills, the connect shape's tint
     val subtleOverlay: Color,
@@ -365,12 +360,12 @@ val LightURColors = URColors(
     tintedBackground = Dim100,
     sheetCardBackground = Dim200,
     barBackground = Dim100,
-    // the brand's light yellow (owner, 2026-12-07: "connect shape is
-    // yellow, background gray, outline of connect drawer is white"): ink
-    // text on it 16.9:1; the brand's blue circle inside it (BrandBlue) 2.8:1,
-    // the owner's call
-    connectShape = Yellow200,
-    connectRingGap = Yellow200,
+    // white on the grey page (owner, 2026-12-07: "actually use a white
+    // connector shape, and use the dimmer dot colors"): ink text on it
+    // 15.9:1, the button blue circle 4.2:1, the status green 4.1:1, the
+    // status red 3.6:1
+    connectShape = Dim100,
+    connectRingGap = Dim100,
     connectGridEvaluating = Dim300,
     subtleOverlay = Color(0x0A101010),
     mediumOverlay = Color(0x1A101010),
