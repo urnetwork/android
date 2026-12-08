@@ -49,6 +49,12 @@ internal interface ConnectDevice {
 /** The sdk's connect view controller, as [ConnectDevice] describes. */
 internal interface ConnectController {
     val connectionStatus: String?
+    /**
+     * The sdk's display state (ConnectViewController.getSnapshot()'s
+     * displayState): what the status line says of the connection, the same
+     * on every app (owner, 2026-12-08: "Extras for all apps").
+     */
+    val displayState: String?
     val grid: ConnectGrid?
     val selectedLocation: ConnectLocation?
     /**
@@ -66,6 +72,11 @@ internal interface ConnectController {
 
     fun addGridListener(listener: () -> Unit): Sub
     fun addConnectionStatusListener(listener: () -> Unit): Sub
+    /**
+     * Reports each change of the controller's snapshot, the display state's
+     * included: its degrade hold runs out with no status or grid event.
+     */
+    fun addSnapshotListener(listener: () -> Unit): Sub
     fun addSelectedLocationListener(listener: () -> Unit): Sub
     fun addPostQuantumUnavailableListener(listener: () -> Unit): Sub
     fun addKillSwitchNoticeListener(listener: () -> Unit): Sub
@@ -136,6 +147,7 @@ internal fun transportDelayUi(delay: TransportDelay?): TransportDelayUi {
 /** A connect view controller an [SdkConnectDevice] opened. */
 internal class SdkConnectController(val controller: ConnectViewController) : ConnectController {
     override val connectionStatus: String? get() = controller.connectionStatus
+    override val displayState: String? get() = controller.snapshot?.displayState
     override val grid: ConnectGrid? get() = controller.grid
     override val selectedLocation: ConnectLocation? get() = controller.selectedLocation
     override val postQuantumUnavailableLocationName: String?
@@ -147,6 +159,9 @@ internal class SdkConnectController(val controller: ConnectViewController) : Con
 
     override fun addConnectionStatusListener(listener: () -> Unit): Sub =
         controller.addConnectionStatusListener { listener() }
+
+    override fun addSnapshotListener(listener: () -> Unit): Sub =
+        controller.addSnapshotListener { listener() }
 
     override fun addSelectedLocationListener(listener: () -> Unit): Sub =
         controller.addSelectedLocationListener { listener() }

@@ -315,6 +315,7 @@
     <string name="community_edition">Phiên bản cộng đồng</string>
     <string name="community_edition_details">Nhận quyền truy cập miễn phí vào phiên bản cộng đồng.</string>
     <string name="companion">Đối tác</string>
+    <string name="conn_degraded">Kết nối bị suy giảm — đang kết nối lại</string>
     <string name="conn_failed">Không thể kết nối</string>
     <string name="conn_finding_providers">Đang tìm nhà cung cấp…</string>
     <string name="conn_not_protected">Lưu lượng internet của bạn không được bảo vệ.</string>

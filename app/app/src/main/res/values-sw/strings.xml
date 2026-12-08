@@ -315,6 +315,7 @@
     <string name="community_edition">Toleo la jamii</string>
     <string name="community_edition_details">Shiriki katika mtandao na upate ufikiaji wa bure wa toleo la jamii.</string>
     <string name="companion">Mshirika</string>
+    <string name="conn_degraded">Muunganisho umedhoofika — unaunganisha upya</string>
     <string name="conn_failed">Imeshindwa kuunganisha</string>
     <string name="conn_finding_providers">Inatafuta watoa huduma…</string>
     <string name="conn_not_protected">Trafiki yako ya intaneti hailindwi.</string>

@@ -315,6 +315,7 @@
     <string name="community_edition">Версия для сообщества</string>
     <string name="community_edition_details">Получите бесплатный доступ к версии для сообщества.</string>
     <string name="companion">Партнёр</string>
+    <string name="conn_degraded">Соединение ухудшилось — переподключение</string>
     <string name="conn_failed">Не удалось подключиться</string>
     <string name="conn_finding_providers">Поиск провайдеров…</string>
     <string name="conn_not_protected">Ваш интернет-трафик не защищён.</string>
