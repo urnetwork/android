@@ -66,6 +66,7 @@
     <string name="advanced_unique_ip_note">Een exit die geen ander apparaat in je netwerk gebruikt.</string>
     <string name="advanced_unique_rate_limited">Te veel wijzigingen van de unieke exit. Probeer het later opnieuw.</string>
     <string name="advanced_unused_with_unique_ip">Niet gebruikt zolang Uniek IP-adres aan staat.</string>
+    <string name="advanced_works_with_fixed_ip_on">Werkt als Vast IP-adres aan staat.</string>
     <string name="allow_local_connections">Sta lokale verbindingen toe</string>
     <string name="allow_providing_cell">Toestaan op mobiel netwerk</string>
     <string name="allowed">Toegestaan</string>

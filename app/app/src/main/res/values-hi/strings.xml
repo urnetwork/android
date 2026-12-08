@@ -66,6 +66,7 @@
     <string name="advanced_unique_ip_note">ऐसा एग्ज़िट जिसे आपके नेटवर्क का कोई दूसरा डिवाइस इस्तेमाल नहीं करता।</string>
     <string name="advanced_unique_rate_limited">अद्वितीय एग्ज़िट में बहुत ज़्यादा बदलाव हो गए। कृपया बाद में फिर कोशिश करें।</string>
     <string name="advanced_unused_with_unique_ip">अद्वितीय IP चालू रहने पर इसका उपयोग नहीं होता।</string>
+    <string name="advanced_works_with_fixed_ip_on">स्थिर IP चालू होने पर काम करता है।</string>
     <string name="allow_local_connections">स्थानीय कनेक्शन की अनुमति दें</string>
     <string name="allow_providing_cell">सेलुलर नेटवर्क पर प्रदान करने की अनुमति दें</string>
     <string name="allowed">अनुमत</string>

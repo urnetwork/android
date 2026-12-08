@@ -66,6 +66,7 @@
     <string name="advanced_unique_ip_note">ネットワーク内の他のデバイスが使っていない出口です。</string>
     <string name="advanced_unique_rate_limited">固有の出口の変更が多すぎます。しばらくしてからもう一度お試しください。</string>
     <string name="advanced_unused_with_unique_ip">固有IPがオンの間は使用されません。</string>
+    <string name="advanced_works_with_fixed_ip_on">固定IPがオンのときに機能します。</string>
     <string name="allow_local_connections">ローカル接続を許可</string>
     <string name="allow_providing_cell">携帯ネットワークでの提供を許可する</string>
     <string name="allowed">許可</string>

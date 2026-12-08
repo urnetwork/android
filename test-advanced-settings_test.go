@@ -208,28 +208,28 @@ func TestAdvancedRowIsUnderTheDrawersControls(t *testing.T) {
 		"advanced = {",
 		"AdvancedSettingsRow(",
 		"navController = navController,",
-		"fixedIp = fixedIpSize,",
 		"isPro = currentPlan == Plan.Supporter,",
 	)
 	advancedContainsInOrder(t, "the stacked pane's options", screen,
 		"advanced = {",
 		"AdvancedSettingsRow(",
 		"navController = navController,",
-		"fixedIp = connectViewModel.fixedIpSize,",
 		"isPro = isPro,",
 	)
 }
 
 // The row: "Advanced", the summary's chips in its order, a chevron; a tap
 // opens the editor. A chip's words are the localizations' for its kind, and
-// a kind the app does not know shows none. The row's chips keep the local
-// state's summary for now: the row shows with the editor closed, when no
-// panel controller is open.
+// a kind the app does not know shows none. The chips are the panel
+// snapshot's (the sdk's AdvancedSettingsViewController), which the row holds
+// open.
 func TestAdvancedRowChips(t *testing.T) {
 	ui := advancedKotlin(t, "ui/connect/AdvancedSettings.kt")
 	row := advancedFunction(t, ui, "fun AdvancedSettingsRow(")
 	advancedContainsInOrder(t, "AdvancedSettingsRow", row,
-		"val chipTexts = viewModel.chips.mapNotNull { advancedChipText(it) }",
+		"viewModel.openPanel()",
+		"onDispose { viewModel.closePanel() }",
+		"val chipTexts = advancedSummaryChips(viewModel.snapshot?.chips).mapNotNull { advancedChipText(it) }",
 		"HorizontalDivider(color = MainBorderBase)",
 		".clickable { editorOpen = true }",
 		"stringResource(id = R.string.advanced)",
@@ -265,12 +265,7 @@ func TestAdvancedRowChips(t *testing.T) {
 		"kind = item.kind,",
 		"return chips",
 	)
-	advancedContainsInOrder(t, "the row's chips", model,
-		"chipsSub = localState?.addAdvancedProviderSettingsChangeListener {",
-		"readChips()",
-		"val read = advancedSummaryChips(deviceManager.asyncLocalState?.localState?.advancedSummary)",
-		"chips = read",
-	)
+	// the row's chips are the panel's, which the row holds open
 }
 
 // The editor: the mock's sections in order, then Reset to defaults and Done,
@@ -281,8 +276,6 @@ func TestAdvancedEditorSections(t *testing.T) {
 	sheet := advancedFunction(t, ui, "fun AdvancedSettingsSheet(")
 	advancedContainsInOrder(t, "the editor", sheet,
 		"val snapshot = viewModel.snapshot",
-		"viewModel.openEditor()",
-		"onDispose { viewModel.closeEditor() }",
 		"containerColor = SheetBackground,",
 		"contentDescription = stringResource(id = R.string.close)",
 		"stringResource(id = R.string.advanced)",
@@ -314,6 +307,10 @@ func TestAdvancedEditorSections(t *testing.T) {
 		"R.string.advanced_reset_defaults",
 		"onClick = close,",
 		"R.string.done",
+		"if (carrierPickerOpen && snapshot != null) {",
+		"DisposableEffect(viewModel) {",
+		"viewModel.setCarriersWanted(true)",
+		"onDispose { viewModel.setCarriersWanted(false) }",
 		"AdvancedCarrierPicker(",
 		"choose = { carrierId, carrierName ->",
 		"viewModel.setCarrier(carrierId, carrierName)",
@@ -503,11 +500,10 @@ func TestAdvancedValuesAreTheSdks(t *testing.T) {
 		"snapshot = next",
 		"snapshot = vc.snapshot",
 		"removeDeviceChangeListener = deviceManager.addDeviceChangeListener {",
-		"if (editorOpen && deviceManager.device !== controllerDevice) {",
+		"if (0 < holders && deviceManager.device !== controllerDevice) {",
 		"controllerSub?.close()",
 		"vc.stop()",
 		"device?.closeViewController(vc)",
-		"chipReads.close()",
 	} {
 		if !strings.Contains(model, line) {
 			t.Errorf("AdvancedSettingsViewModel lost %q", line)
@@ -623,10 +619,9 @@ func TestAdvancedRemovedProviderIsTheSdks(t *testing.T) {
 }
 
 // Unique IP (sdk e51de52c): its two statuses, which the sdk puts ahead of the
-// residential and carrier ones, and the Carrier and Fixed IP backup rows
-// greyed out with a note while it is on, since the sdk ignores both then.
-// The snapshot has no field of its own for that yet, so the rows read its
-// UniqueIp.
+// residential and carrier ones; while it is on, the panel greys the Carrier
+// and Fixed IP backup rows with Unique IP's reason (the sdk ignores both
+// then), and the note under each says so.
 func TestAdvancedUniqueIp(t *testing.T) {
 	ui := advancedKotlin(t, "ui/connect/AdvancedSettings.kt")
 	exit := advancedFunction(t, ui, "private fun AdvancedExitTypeSection(")
@@ -637,17 +632,10 @@ func TestAdvancedUniqueIp(t *testing.T) {
 		"Sdk.ExitFilterStatusUniqueRateLimited ->",
 		"AdvancedStatus(stringResource(id = R.string.advanced_unique_rate_limited))",
 	)
-	sheet := advancedFunction(t, ui, "fun AdvancedSettingsSheet(")
-	advancedContainsInOrder(t, "the carrier and the backup", sheet,
-		"label = stringResource(id = R.string.advanced_carrier),",
-		"enabled = !snapshot.uniqueIp,",
-		"if (snapshot.uniqueIp) {",
-		"AdvancedNote(stringResource(id = R.string.advanced_unused_with_unique_ip))",
-		"} else if (snapshot.exitFilterStatus == Sdk.ExitFilterStatusCarrierUnsupported) {",
-		"label = stringResource(id = R.string.advanced_backup_exit),",
-		"enabled = snapshot.fixedIpBackupAvailable && fixedIp && !snapshot.uniqueIp,",
-		"if (snapshot.uniqueIp) R.string.advanced_unused_with_unique_ip else R.string.advanced_fixed_ip_backup_note",
-	)
+	reason := advancedFunction(t, ui, "private fun advancedRowReasonText(")
+	if !strings.Contains(reason, "Sdk.AdvancedRowReasonUniqueIp -> stringResource(id = R.string.advanced_unused_with_unique_ip)") {
+		t.Error("Unique IP's reason does not read its note")
+	}
 	row := advancedFunction(t, ui, "private fun AdvancedLinkRow(")
 	for _, line := range []string{
 		"enabled: Boolean = true,",
@@ -877,9 +865,8 @@ func TestAdvancedSpeedCheckRowLayout(t *testing.T) {
 
 // The Fixed IP backup in every mode (owner, 2026-12-07): its section shows
 // whether Fixed IP is on or not, its row greyed out and not tappable unless
-// the snapshot says the backup applies to the mode and the drawer's Fixed IP
-// is on, and still showing the backup or None, over the backup's note; a
-// unique exit keeps its own note. No new strings.
+// the panel says it picks, and still showing the backup or None, over the
+// reason it is greyed or, picking, the backup's own note.
 func TestAdvancedFixedIpBackupAlwaysShows(t *testing.T) {
 	ui := advancedKotlin(t, "ui/connect/AdvancedSettings.kt")
 	sheet := advancedFunction(t, ui, "fun AdvancedSettingsSheet(")
@@ -901,8 +888,9 @@ func TestAdvancedFixedIpBackupAlwaysShows(t *testing.T) {
 		"value = snapshot.fixedIpBackup?.let { locationDisplayName(it) }",
 		"?: stringResource(id = R.string.none),",
 		"onClick = { backupPickerOpen = true },",
-		"enabled = snapshot.fixedIpBackupAvailable && fixedIp && !snapshot.uniqueIp,",
-		"if (snapshot.uniqueIp) R.string.advanced_unused_with_unique_ip else R.string.advanced_fixed_ip_backup_note",
+		"enabled = snapshot.fixedIpBackupEnabled,",
+		"advancedRowReasonText(snapshot.fixedIpBackupReason)",
+		"?: stringResource(id = R.string.advanced_fixed_ip_backup_note)",
 	)
 	// a disabled row greys out and takes no tap
 	row := advancedFunction(t, ui, "private fun AdvancedLinkRow(")
@@ -915,8 +903,14 @@ func TestAdvancedFixedIpBackupAlwaysShows(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if !strings.Contains(string(english), `<string name="advanced_fixed_ip_backup_note">Used only if the fixed exit goes offline. Works with Fixed IP on.</string>`) {
-		t.Error("the backup's note changed")
+	for _, line := range []string{
+		`<string name="advanced_fixed_ip_backup_note">Used only if the fixed exit goes offline. Works with Fixed IP on.</string>`,
+		`<string name="advanced_works_with_fixed_ip_on">Works with Fixed IP on.</string>`,
+		`<string name="advanced_unused_with_unique_ip">Not used while Unique IP is on.</string>`,
+	} {
+		if !strings.Contains(string(english), line) {
+			t.Errorf("strings.xml has no %s", line)
+		}
 	}
 }
 
@@ -1015,7 +1009,7 @@ func TestAdvancedFixedIpInEveryModeTheSdkAllows(t *testing.T) {
 //   - the speed rows' indicator, tone, Mbps and place;
 //   - what can be Fixed IP's backup.
 //
-// Only the drawer row's chips keep the local state's summary, for now.
+// The drawer row's chips are the panel's too (TestAdvancedChipsAreThePanels).
 func TestAdvancedEditorReadsOnlyTheController(t *testing.T) {
 	model := advancedKotlin(t, "ui/connect/AdvancedSettingsViewModel.kt")
 	ui := advancedKotlin(t, "ui/connect/AdvancedSettings.kt")
@@ -1047,7 +1041,7 @@ func TestAdvancedEditorReadsOnlyTheController(t *testing.T) {
 	// the editor reads the panel's snapshot, and nothing else of the view model
 	sheet := advancedFunction(t, ui, "fun AdvancedSettingsSheet(")
 	allowed := map[string]bool{
-		"snapshot": true, "openEditor": true, "closeEditor": true,
+		"snapshot": true, "setCarriersWanted": true,
 		"stepMinProviders": true, "stepMaxProviders": true, "setResidentialOnly": true, "setUniqueIp": true,
 		"setCarrier": true, "setFixedIpBackup": true, "resetToDefaults": true, "reloadCarriers": true,
 		"testConnectedProviders": true, "stopTest": true, "removeSlowProviders": true, "removeProvider": true,
@@ -1057,20 +1051,18 @@ func TestAdvancedEditorReadsOnlyTheController(t *testing.T) {
 			t.Errorf("the editor reads the view model's %s, not the panel", m[1])
 		}
 	}
-	advancedContainsInOrder(t, "the editor's panel", sheet,
-		"val snapshot = viewModel.snapshot",
-		"DisposableEffect(viewModel) {",
-		"viewModel.openEditor()",
-		"onDispose { viewModel.closeEditor() }",
-	)
+	// the row holds the panel open; the editor draws it
+	if !strings.Contains(sheet, "val snapshot = viewModel.snapshot") || strings.Contains(sheet, "openPanel") || strings.Contains(sheet, "closePanel") {
+		t.Error("the editor does not draw the panel the row holds")
+	}
 
-	// the panel opens with the editor and closes as it goes
+	// the panel opens with the row and closes as the last row goes
 	advancedContainsInOrder(t, "the panel's lifecycle", model,
-		"fun openEditor() {",
-		"editorOpen = true",
+		"fun openPanel() {",
+		"holders += 1",
 		"openController()",
-		"fun closeEditor() {",
-		"editorOpen = false",
+		"fun closePanel() {",
+		"if (holders == 0) {",
 		"closeController()",
 		"private fun openController() {",
 		"val vc = device.openAdvancedSettingsViewController() ?: return",
@@ -1085,13 +1077,9 @@ func TestAdvancedEditorReadsOnlyTheController(t *testing.T) {
 		"device?.closeViewController(vc)",
 	)
 
-	// the local state only for the drawer row's chips: its summary and its listener
-	for _, m := range regexp.MustCompile(`(?i)localState\??\.(\w+)`).FindAllStringSubmatch(model, -1) {
-		switch m[1] {
-		case "localState", "advancedSummary", "addAdvancedProviderSettingsChangeListener":
-		default:
-			t.Errorf("AdvancedSettingsViewModel reads the local state's %s, beyond the row's chips", m[1])
-		}
+	// no read of the local state at all: the row's chips are the panel's too
+	if m := regexp.MustCompile(`(?i)localState\??\.(\w+)`).FindStringSubmatch(model); m != nil {
+		t.Errorf("AdvancedSettingsViewModel reads the local state's %s", m[1])
 	}
 
 	// the panel asks for the connect location's carriers: the drawer passes the editor no location
@@ -1129,5 +1117,101 @@ func TestAdvancedEditorDrawsTheFirstSnapshotAtOnce(t *testing.T) {
 	)
 	if strings.Contains(model, "it.loaded") || strings.Contains(model, ".loaded") {
 		t.Error("the editor waits for a loaded snapshot before it draws")
+	}
+}
+
+// The drawer row's chips are the panel snapshot's (sdk 654649d9: a panel
+// kept open asks nothing of the network, and its first readout carries the
+// stored chips): the row holds the panel open while it shows, and nothing
+// reads the local state's summary any more. The carrier picker wants the
+// carriers while it shows (SetCarriersWanted), the panel's only network ask;
+// a panel opened again on a new device keeps that wish.
+func TestAdvancedChipsAreThePanels(t *testing.T) {
+	model := advancedKotlin(t, "ui/connect/AdvancedSettingsViewModel.kt")
+	for _, gone := range []string{"advancedSummary", "LocalState", "localState", "addAdvancedProviderSettingsChangeListener", "chipReads", "readChips", "followChips"} {
+		if advancedHasName(model, gone) {
+			t.Errorf("AdvancedSettingsViewModel still reads the local state (%s)", gone)
+		}
+	}
+	ui := advancedKotlin(t, "ui/connect/AdvancedSettings.kt")
+	row := advancedFunction(t, ui, "fun AdvancedSettingsRow(")
+	advancedContainsInOrder(t, "the row's panel", row,
+		"DisposableEffect(viewModel) {",
+		"viewModel.openPanel()",
+		"onDispose { viewModel.closePanel() }",
+		"val chipTexts = advancedSummaryChips(viewModel.snapshot?.chips).mapNotNull { advancedChipText(it) }",
+	)
+	advancedContainsInOrder(t, "the panel's holders", model,
+		"fun openPanel() {",
+		"holders += 1",
+		"openController()",
+		"fun closePanel() {",
+		"holders = maxOf(0, holders - 1)",
+		"if (holders == 0) {",
+		"closeController()",
+		"fun setCarriersWanted(wanted: Boolean) {",
+		"carriersWanted = wanted",
+		"controller?.setCarriersWanted(wanted)",
+		"private fun openController() {",
+		"vc.start()",
+		"if (carriersWanted) {",
+		"vc.setCarriersWanted(true)",
+		"snapshot = vc.snapshot",
+	)
+}
+
+// The Carrier and Fixed IP backup rows pick, or grey out with a note, as the
+// panel says (sdk 654649d9: CarrierEnabled and CarrierReason,
+// FixedIpBackupEnabled and FixedIpBackupReason). Each reason reads its own
+// note: Unique IP's "Not used while Unique IP is on." (which the sdk puts
+// first) and Fixed IP off's "Works with Fixed IP on." (the backup row's
+// only). The app's own rules are gone: no row reads Unique IP or the drawer's
+// Fixed IP switch to decide whether it picks.
+func TestAdvancedRowsFollowTheSnapshotsReasons(t *testing.T) {
+	ui := advancedKotlin(t, "ui/connect/AdvancedSettings.kt")
+	sheet := advancedFunction(t, ui, "fun AdvancedSettingsSheet(")
+	advancedContainsInOrder(t, "the carrier row", sheet,
+		"label = stringResource(id = R.string.advanced_carrier),",
+		"enabled = snapshot.carrierEnabled,",
+		"val carrierReason = advancedRowReasonText(snapshot.carrierReason)",
+		"if (carrierReason != null) {",
+		"AdvancedNote(carrierReason)",
+		"} else if (snapshot.exitFilterStatus == Sdk.ExitFilterStatusCarrierUnsupported) {",
+	)
+	advancedContainsInOrder(t, "the backup row", sheet,
+		"label = stringResource(id = R.string.advanced_backup_exit),",
+		"enabled = snapshot.fixedIpBackupEnabled,",
+		"advancedRowReasonText(snapshot.fixedIpBackupReason)",
+	)
+	if !strings.Contains(ui, "private fun advancedRowReasonText(") {
+		t.Fatal("the editor has no note for a greyed row's reason")
+	}
+	reason := advancedFunction(t, ui, "private fun advancedRowReasonText(")
+	advancedContainsInOrder(t, "the reasons' notes", reason,
+		"when (reason) {",
+		"Sdk.AdvancedRowReasonUniqueIp -> stringResource(id = R.string.advanced_unused_with_unique_ip)",
+		"Sdk.AdvancedRowReasonFixedIpOff -> stringResource(id = R.string.advanced_works_with_fixed_ip_on)",
+		"else -> null",
+	)
+	// no rule of the app's own: Unique IP only on its switch, no Fixed IP gate
+	exitAt := strings.Index(ui, "private fun AdvancedExitTypeSection(")
+	exitEnd := exitAt + len(advancedFunction(t, ui, "private fun AdvancedExitTypeSection("))
+	outside := ui[:exitAt] + ui[exitEnd:]
+	if strings.Contains(outside, "snapshot.uniqueIp") {
+		t.Error("a row still decides by Unique IP itself")
+	}
+	if strings.Contains(ui, "fixedIpBackupAvailable") || advancedHasName(ui, "fixedIp") {
+		t.Error("the backup row still decides by Fixed IP itself")
+	}
+	for _, rel := range []string{"ui/connect/ConnectActions.kt", "ui/connect/ConnectScreen.kt"} {
+		source := advancedKotlin(t, rel)
+		at := strings.Index(source, "AdvancedSettingsRow(")
+		if at < 0 {
+			t.Fatalf("%s has no Advanced row", rel)
+		}
+		end := strings.Index(source[at:], ")")
+		if strings.Contains(source[at:at+end], "fixedIp") {
+			t.Errorf("%s still gives the Advanced row the Fixed IP switch", rel)
+		}
 	}
 }

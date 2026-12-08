@@ -66,6 +66,7 @@
     <string name="advanced_unique_ip_note">مخرج لا يستخدمه أي جهاز آخر في شبكتك.</string>
     <string name="advanced_unique_rate_limited">تغييرات كثيرة جدًا للمخرج الفريد. يرجى المحاولة مرة أخرى لاحقًا.</string>
     <string name="advanced_unused_with_unique_ip">لا يُستخدم أثناء تشغيل IP فريد.</string>
+    <string name="advanced_works_with_fixed_ip_on">يعمل عند تفعيل «IP ثابت».</string>
     <string name="allow_local_connections">السماح بالاتصالات المحلية</string>
     <string name="allow_providing_cell">السماح بالتوفير على شبكة الجوال</string>
     <string name="allowed">مسموح</string>
