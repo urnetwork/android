@@ -1611,10 +1611,12 @@
     <string name="stay">Bleiben</string>
     <string name="stay_in_touch">In Kontakt bleiben</string>
     <string name="stay_on_this_exit">Bei diesem Exit bleiben</string>
+    <string name="stay_on_this_exit_extender_note">Behält die IP-Adresse dieses Anbieters und den Extender, bis einer von beiden offline geht.</string>
     <string name="stay_on_this_exit_note">Behält die IP-Adresse dieses Anbieters, bis er offline geht.</string>
     <string name="stay_private">Bleib\nabsolut\nprivat und\nanonym</string>
     <string name="stay_private_description">Bleib absolut privat und anonym mit URnetwork</string>
     <string name="staying_on_this_exit">Du bleibst bei diesem Exit. Wenn er offline geht, wähle einen anderen Standort.</string>
+    <string name="staying_on_this_exit_through_extender">Du bleibst bei diesem Exit über den Extender %1$s. Wenn einer von beiden offline geht, wähle einen anderen Standort.</string>
     <string name="step_in">Betritt das Internet, wie es sein sollte.</string>
     <string name="step_into_the_internet">Tauche ins Internet ein\nwie es sein sollte.</string>
     <string name="step_one">Schritt 1</string>
@@ -1779,6 +1781,7 @@
     <string name="vless_user_id">Benutzer-ID (UUID)</string>
     <string name="vpn_notification_protected">Geschützt · %1$s</string>
     <string name="wait_for_refresh">Auf Erneuerung warten</string>
+    <string name="waiting_for_this_exit_through_extender">Warte auf diesen Exit über den Extender %1$s.</string>
     <string name="wallet">Wallet</string>
     <string name="wallet_blocked">Diese Wallet kann nicht mit URnetwork verwendet werden.</string>
     <string name="wallet_connected_to_protocol">Mit dem UR-Protokoll verbunden. Einlösungen landen hier. Alpha sammelt sich ab der nächsten Epoche nach dem Verbinden an.</string>
