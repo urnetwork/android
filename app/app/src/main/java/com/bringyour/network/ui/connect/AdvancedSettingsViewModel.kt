@@ -100,7 +100,7 @@ class AdvancedSettingsViewModel @Inject constructor(
 
     /**
      * The editor's panel as the controller last read it: null while the
-     * editor is closed, and until the controller has read its sources. Main
+     * editor is closed; from the controller's opening, its readout. Main
      * thread.
      */
     var snapshot by mutableStateOf<AdvancedSettingsSnapshot?>(null)
@@ -185,13 +185,14 @@ class AdvancedSettingsViewModel @Inject constructor(
         controllerSub = vc.addListener { next ->
             viewModelScope.launch(Dispatchers.Main) {
                 if (controller === vc) {
-                    snapshot = next?.takeIf { it.loaded }
+                    snapshot = next
                 }
             }
         }
         vc.start()
-        // a readout the controller made before its listener was added
-        vc.snapshot?.takeIf { it.loaded }?.let { snapshot = it }
+        // what the controller holds as it opens, drawn before its first
+        // event, so the editor never opens empty
+        snapshot = vc.snapshot
     }
 
     private fun closeController() {
