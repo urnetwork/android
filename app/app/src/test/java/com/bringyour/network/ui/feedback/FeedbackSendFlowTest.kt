@@ -28,8 +28,12 @@ class FeedbackSendFlowTest {
         }
     }
 
-    private fun flow(sender: FeedbackSender) =
-        FeedbackSendFlow(sender = sender, post = { it() })
+    // stands in for the sdk's rule (Sdk.feedbackSendEnabled: some text or a
+    // 1 to 5 star rating), which needs the native library these tests lack
+    private fun flow(
+        sender: FeedbackSender,
+        formSendable: (String, Int) -> Boolean = { text, stars -> text.isNotBlank() || stars in 1..5 },
+    ) = FeedbackSendFlow(sender = sender, post = { it() }, formSendable = formSendable)
 
     @Test
     fun aFailedSendDoesNotConfirmAndKeepsTheMessage() {
@@ -97,6 +101,28 @@ class FeedbackSendFlowTest {
         assertEquals(0, confirmations)
         assertEquals("hello", flow.message.text)
         assertEquals(FeedbackSendStatus.Failed, flow.status)
+    }
+
+    /**
+     * Send is the sdk's answer for the form: the flow used to enable it on its
+     * own rule, and a form the rule refuses (no text, no rating) sends nothing.
+     */
+    @Test
+    fun sendFollowsTheSdksRuleForTheForm() {
+        val sender = HeldSender()
+        val asked = mutableListOf<Pair<String, Int>>()
+        val flow = flow(sender) { text, stars ->
+            asked.add(text to stars)
+            false
+        }
+        flow.updateMessage(TextFieldValue("hello"))
+        flow.updateStarCount(3)
+
+        assertFalse(flow.isSendEnabled)
+        flow.submit {}
+
+        assertEquals(0, sender.sends.size)
+        assertEquals("hello" to 3, asked.last())
     }
 
     @Test
