@@ -61,8 +61,9 @@ data class ProtocolTopMe(
 
 /**
  * The Earnings Top 200 tile as the sdk decides it (SnTopTile; owner,
- * 2026-12-08: "Fix now, through the SDK"): which tile, what it offers, and
- * whether the network is close to the Top 200 line.
+ * 2026-12-08: "Fix now, through the SDK"): which tile, what it offers,
+ * whether the network is close to the Top 200 line, and whether a claimed
+ * tile warns that its spot is at risk.
  */
 data class ProtocolTile(
     // an Sdk.SnTopTileKind*
@@ -70,6 +71,9 @@ data class ProtocolTile(
     // an Sdk.SnTopTileAction*
     val action: String,
     val closeToLine: Boolean,
+    // a claimed tile's warning: close to the line, or 20% or more below it
+    // (SnTopTile.demotionWarning; owner, 2026-12-08: "Show the warning")
+    val demotionWarning: Boolean = false,
 )
 
 /**
