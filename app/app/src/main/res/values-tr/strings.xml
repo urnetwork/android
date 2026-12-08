@@ -1432,6 +1432,26 @@
     <string name="processing_payment">Ödeme işleniyor</string>
     <string name="processing_subscription_balance">Abonelik bakiyesi işleniyor...</string>
     <string name="profile">Profil</string>
+    <string name="program_status_active_time">%1$s etkin</string>
+    <string name="program_status_count_with_unit">%1$s %2$s</string>
+    <string name="program_status_ended">Sona erdi</string>
+    <string name="program_status_failed_count">Başarısız: %1$s</string>
+    <string name="program_status_idle">Boşta</string>
+    <string name="program_status_loading">Program durumu yükleniyor</string>
+    <string name="program_status_needs_you">İlginiz gerekiyor (%1$s)</string>
+    <string name="program_status_no_goal">Hedef yok</string>
+    <string name="program_status_no_runs">Henüz çalıştırılmadı</string>
+    <string name="program_status_offline">Çevrimdışı</string>
+    <string name="program_status_open_steps">Açık: %1$s</string>
+    <string name="program_status_outcome_at_count">%2$s aşamasında %1$s</string>
+    <string name="program_status_progress_count">%2$s içinden %1$s</string>
+    <string name="program_status_progress_unavailable">İlerleme kullanılamıyor</string>
+    <string name="program_status_recent_steps">%2$s saatte tamamlanan: %1$s</string>
+    <string name="program_status_stopped">Durduruldu</string>
+    <string name="program_status_time_left">yaklaşık %1$s kaldı</string>
+    <string name="program_status_unavailable">Program durumu kullanılamıyor</string>
+    <string name="program_status_waiting">Bekliyor</string>
+    <string name="program_status_working">Çalışıyor</string>
     <string name="promoted_locations">Öne çıkan konumlar</string>
     <string name="provide_intro_bullet_devices">Cihazlarınızın interneti birbiriyle paylaşmasına izin verin</string>
     <string name="provide_intro_bullet_people">İnternetinizi başka insanlarla paylaşın ❤️</string>
@@ -2223,6 +2243,22 @@
     <plurals name="plus_n_more">
         <item quantity="one">+ %1$d daha</item>
         <item quantity="other">+ %1$d daha</item>
+    </plurals>
+    <plurals name="program_status_agents_running">
+        <item quantity="one">%1$d aracı çalışıyor</item>
+        <item quantity="other">%1$d aracı çalışıyor</item>
+    </plurals>
+    <plurals name="program_status_attention_requests">
+        <item quantity="one">İlginiz gerekiyor, %1$d istek</item>
+        <item quantity="other">İlginiz gerekiyor, %1$d istek</item>
+    </plurals>
+    <plurals name="program_status_extra_runs">
+        <item quantity="one">+%1$d çalıştırma</item>
+        <item quantity="other">+%1$d çalıştırma</item>
+    </plurals>
+    <plurals name="program_status_steps_done">
+        <item quantity="one">%2$d adımdan %1$s tamamlandı</item>
+        <item quantity="other">%2$d adımdan %1$s tamamlandı</item>
     </plurals>
     <plurals name="provider_count">
         <item quantity="one">%1$d sağlayıcı</item>

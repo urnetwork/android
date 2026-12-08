@@ -1432,6 +1432,26 @@
     <string name="processing_payment">Zahlung wird verarbeitet</string>
     <string name="processing_subscription_balance">Abonnementguthaben wird verarbeitet...</string>
     <string name="profile">Profil</string>
+    <string name="program_status_active_time">aktiv %1$s</string>
+    <string name="program_status_count_with_unit">%1$s %2$s</string>
+    <string name="program_status_ended">Beendet</string>
+    <string name="program_status_failed_count">%1$s fehlgeschlagen</string>
+    <string name="program_status_idle">Inaktiv</string>
+    <string name="program_status_loading">Programmstatus wird geladen</string>
+    <string name="program_status_needs_you">Deine Aufmerksamkeit ist gefragt (%1$s)</string>
+    <string name="program_status_no_goal">Kein Ziel</string>
+    <string name="program_status_no_runs">Noch keine Ausführungen</string>
+    <string name="program_status_offline">Offline</string>
+    <string name="program_status_open_steps">%1$s offen</string>
+    <string name="program_status_outcome_at_count">%1$s bei %2$s</string>
+    <string name="program_status_progress_count">%1$s von %2$s</string>
+    <string name="program_status_progress_unavailable">Fortschritt nicht verfügbar</string>
+    <string name="program_status_recent_steps">%1$s in %2$s Std. erledigt</string>
+    <string name="program_status_stopped">Gestoppt</string>
+    <string name="program_status_time_left">noch etwa %1$s</string>
+    <string name="program_status_unavailable">Programmstatus nicht verfügbar</string>
+    <string name="program_status_waiting">Ausstehend</string>
+    <string name="program_status_working">Arbeitet</string>
     <string name="promoted_locations">Beworbene Standorte</string>
     <string name="provide_intro_bullet_devices">Lass deine Geräte ihr Internet untereinander teilen</string>
     <string name="provide_intro_bullet_people">Teile dein Internet mit anderen Menschen ❤️</string>
@@ -2223,6 +2243,22 @@
     <plurals name="plus_n_more">
         <item quantity="one">+ %1$d weiterer</item>
         <item quantity="other">+ %1$d weitere</item>
+    </plurals>
+    <plurals name="program_status_agents_running">
+        <item quantity="one">%1$d Agent arbeitet</item>
+        <item quantity="other">%1$d Agenten arbeiten</item>
+    </plurals>
+    <plurals name="program_status_attention_requests">
+        <item quantity="one">Deine Aufmerksamkeit ist gefragt, %1$d Anfrage</item>
+        <item quantity="other">Deine Aufmerksamkeit ist gefragt, %1$d Anfragen</item>
+    </plurals>
+    <plurals name="program_status_extra_runs">
+        <item quantity="one">+%1$d Ausführung</item>
+        <item quantity="other">+%1$d Ausführungen</item>
+    </plurals>
+    <plurals name="program_status_steps_done">
+        <item quantity="one">%1$s von %2$d Schritt erledigt</item>
+        <item quantity="other">%1$s von %2$d Schritten erledigt</item>
     </plurals>
     <plurals name="provider_count">
         <item quantity="one">%1$d Anbieter</item>

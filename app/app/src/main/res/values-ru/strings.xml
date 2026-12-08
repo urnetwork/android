@@ -1432,6 +1432,26 @@
     <string name="processing_payment">Обработка платежа</string>
     <string name="processing_subscription_balance">Обработка баланса подписки...</string>
     <string name="profile">Профиль</string>
+    <string name="program_status_active_time">активность %1$s</string>
+    <string name="program_status_count_with_unit">%1$s %2$s</string>
+    <string name="program_status_ended">Завершено</string>
+    <string name="program_status_failed_count">С ошибками: %1$s</string>
+    <string name="program_status_idle">Бездействует</string>
+    <string name="program_status_loading">Загрузка состояния программы</string>
+    <string name="program_status_needs_you">Требуется ваше участие (%1$s)</string>
+    <string name="program_status_no_goal">Нет цели</string>
+    <string name="program_status_no_runs">Запусков ещё не было</string>
+    <string name="program_status_offline">Не в сети</string>
+    <string name="program_status_open_steps">Открыто: %1$s</string>
+    <string name="program_status_outcome_at_count">%1$s на %2$s</string>
+    <string name="program_status_progress_count">%1$s из %2$s</string>
+    <string name="program_status_progress_unavailable">Ход выполнения недоступен</string>
+    <string name="program_status_recent_steps">Завершено за %2$s ч: %1$s</string>
+    <string name="program_status_stopped">Остановлено</string>
+    <string name="program_status_time_left">осталось около %1$s</string>
+    <string name="program_status_unavailable">Состояние программы недоступно</string>
+    <string name="program_status_waiting">Ожидание</string>
+    <string name="program_status_working">Работает</string>
     <string name="promoted_locations">Продвигаемые локации</string>
     <string name="provide_intro_bullet_devices">Разрешите своим устройствам делиться интернетом друг с другом</string>
     <string name="provide_intro_bullet_people">Делитесь интернетом с другими людьми ❤️</string>
@@ -2271,6 +2291,30 @@
         <item quantity="few">+ ещё %1$d</item>
         <item quantity="many">+ ещё %1$d</item>
         <item quantity="other">+ ещё %1$d</item>
+    </plurals>
+    <plurals name="program_status_agents_running">
+        <item quantity="one">Работает %1$d агент</item>
+        <item quantity="few">Работают %1$d агента</item>
+        <item quantity="many">Работают %1$d агентов</item>
+        <item quantity="other">Работают %1$d агентов</item>
+    </plurals>
+    <plurals name="program_status_attention_requests">
+        <item quantity="one">Требуется ваше участие, %1$d запрос</item>
+        <item quantity="few">Требуется ваше участие, %1$d запроса</item>
+        <item quantity="many">Требуется ваше участие, %1$d запросов</item>
+        <item quantity="other">Требуется ваше участие, %1$d запросов</item>
+    </plurals>
+    <plurals name="program_status_extra_runs">
+        <item quantity="one">+%1$d запуск</item>
+        <item quantity="few">+%1$d запуска</item>
+        <item quantity="many">+%1$d запусков</item>
+        <item quantity="other">+%1$d запусков</item>
+    </plurals>
+    <plurals name="program_status_steps_done">
+        <item quantity="one">Выполнено %1$s из %2$d шага</item>
+        <item quantity="few">Выполнено %1$s из %2$d шагов</item>
+        <item quantity="many">Выполнено %1$s из %2$d шагов</item>
+        <item quantity="other">Выполнено %1$s из %2$d шагов</item>
     </plurals>
     <plurals name="provider_count">
         <item quantity="one">%1$d провайдер</item>

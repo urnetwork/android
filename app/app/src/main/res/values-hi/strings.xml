@@ -1432,6 +1432,26 @@
     <string name="processing_payment">भुगतान संसाधित हो रहा है</string>
     <string name="processing_subscription_balance">सदस्यता बैलेंस संसाधित किया जा रहा है...</string>
     <string name="profile">प्रोफ़ाइल</string>
+    <string name="program_status_active_time">%1$s सक्रिय था</string>
+    <string name="program_status_count_with_unit">%1$s %2$s</string>
+    <string name="program_status_ended">समाप्त</string>
+    <string name="program_status_failed_count">विफल: %1$s</string>
+    <string name="program_status_idle">निष्क्रिय</string>
+    <string name="program_status_loading">प्रोग्राम की स्थिति लोड हो रही है</string>
+    <string name="program_status_needs_you">आपका ध्यान चाहिए (%1$s)</string>
+    <string name="program_status_no_goal">कोई लक्ष्य नहीं</string>
+    <string name="program_status_no_runs">अभी तक कोई रन नहीं</string>
+    <string name="program_status_offline">ऑफ़लाइन</string>
+    <string name="program_status_open_steps">खुले: %1$s</string>
+    <string name="program_status_outcome_at_count">%2$s पर %1$s</string>
+    <string name="program_status_progress_count">%2$s में से %1$s</string>
+    <string name="program_status_progress_unavailable">प्रगति उपलब्ध नहीं है</string>
+    <string name="program_status_recent_steps">%2$s घंटे में पूरे हुए: %1$s</string>
+    <string name="program_status_stopped">रोक दिया गया</string>
+    <string name="program_status_time_left">लगभग %1$s बाकी</string>
+    <string name="program_status_unavailable">प्रोग्राम की स्थिति उपलब्ध नहीं है</string>
+    <string name="program_status_waiting">प्रतीक्षा में</string>
+    <string name="program_status_working">काम कर रहा है</string>
     <string name="promoted_locations">प्रचारित स्थान</string>
     <string name="provide_intro_bullet_devices">अपने डिवाइस को आपस में इंटरनेट शेयर करने दें</string>
     <string name="provide_intro_bullet_people">अपना इंटरनेट दूसरे लोगों के साथ शेयर करें ❤️</string>
@@ -2223,6 +2243,22 @@
     <plurals name="plus_n_more">
         <item quantity="one">+ %1$d और</item>
         <item quantity="other">+ %1$d और</item>
+    </plurals>
+    <plurals name="program_status_agents_running">
+        <item quantity="one">%1$d एजेंट चल रहा है</item>
+        <item quantity="other">%1$d एजेंट चल रहे हैं</item>
+    </plurals>
+    <plurals name="program_status_attention_requests">
+        <item quantity="one">आपका ध्यान चाहिए, %1$d अनुरोध</item>
+        <item quantity="other">आपका ध्यान चाहिए, %1$d अनुरोध</item>
+    </plurals>
+    <plurals name="program_status_extra_runs">
+        <item quantity="one">+%1$d रन</item>
+        <item quantity="other">+%1$d रन</item>
+    </plurals>
+    <plurals name="program_status_steps_done">
+        <item quantity="one">%2$d चरण में से %1$s पूरा</item>
+        <item quantity="other">%2$d चरणों में से %1$s पूरे</item>
     </plurals>
     <plurals name="provider_count">
         <item quantity="one">%1$d प्रदाता</item>

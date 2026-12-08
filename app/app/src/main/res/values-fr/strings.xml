@@ -1432,6 +1432,26 @@
     <string name="processing_payment">Traitement du paiement</string>
     <string name="processing_subscription_balance">Traitement du solde de l\'abonnement...</string>
     <string name="profile">Profil</string>
+    <string name="program_status_active_time">actif %1$s</string>
+    <string name="program_status_count_with_unit">%1$s %2$s</string>
+    <string name="program_status_ended">Terminé</string>
+    <string name="program_status_failed_count">Échecs : %1$s</string>
+    <string name="program_status_idle">Inactif</string>
+    <string name="program_status_loading">Chargement de l’état du programme</string>
+    <string name="program_status_needs_you">Votre attention est requise (%1$s)</string>
+    <string name="program_status_no_goal">Aucun objectif</string>
+    <string name="program_status_no_runs">Aucune exécution pour l’instant</string>
+    <string name="program_status_offline">Hors ligne</string>
+    <string name="program_status_open_steps">En cours ou à faire : %1$s</string>
+    <string name="program_status_outcome_at_count">%1$s à %2$s</string>
+    <string name="program_status_progress_count">%1$s sur %2$s</string>
+    <string name="program_status_progress_unavailable">Progression indisponible</string>
+    <string name="program_status_recent_steps">Terminés en %2$s h : %1$s</string>
+    <string name="program_status_stopped">Arrêté</string>
+    <string name="program_status_time_left">environ %1$s restantes</string>
+    <string name="program_status_unavailable">État du programme indisponible</string>
+    <string name="program_status_waiting">En attente</string>
+    <string name="program_status_working">En activité</string>
     <string name="promoted_locations">Emplacements promus</string>
     <string name="provide_intro_bullet_devices">Permettez à vos appareils de partager internet entre eux</string>
     <string name="provide_intro_bullet_people">Partagez votre internet avec d’autres personnes ❤️</string>
@@ -2223,6 +2243,22 @@
     <plurals name="plus_n_more">
         <item quantity="one">+ %1$d de plus</item>
         <item quantity="other">+ %1$d de plus</item>
+    </plurals>
+    <plurals name="program_status_agents_running">
+        <item quantity="one">%1$d agent actif</item>
+        <item quantity="other">%1$d agents actifs</item>
+    </plurals>
+    <plurals name="program_status_attention_requests">
+        <item quantity="one">Votre attention est requise, %1$d demande</item>
+        <item quantity="other">Votre attention est requise, %1$d demandes</item>
+    </plurals>
+    <plurals name="program_status_extra_runs">
+        <item quantity="one">+%1$d exécution</item>
+        <item quantity="other">+%1$d exécutions</item>
+    </plurals>
+    <plurals name="program_status_steps_done">
+        <item quantity="one">Sur %2$d étape, terminé : %1$s</item>
+        <item quantity="other">Sur %2$d étapes, terminé : %1$s</item>
     </plurals>
     <plurals name="provider_count">
         <item quantity="one">%1$d fournisseur</item>

@@ -1432,6 +1432,26 @@
     <string name="processing_payment">Betaling wordt verwerkt</string>
     <string name="processing_subscription_balance">Abonnementsaldo wordt verwerkt...</string>
     <string name="profile">Profiel</string>
+    <string name="program_status_active_time">actief %1$s</string>
+    <string name="program_status_count_with_unit">%1$s %2$s</string>
+    <string name="program_status_ended">Beëindigd</string>
+    <string name="program_status_failed_count">Mislukt: %1$s</string>
+    <string name="program_status_idle">Inactief</string>
+    <string name="program_status_loading">Programmastatus wordt geladen</string>
+    <string name="program_status_needs_you">Je aandacht is nodig (%1$s)</string>
+    <string name="program_status_no_goal">Geen doel</string>
+    <string name="program_status_no_runs">Nog geen uitvoeringen</string>
+    <string name="program_status_offline">Offline</string>
+    <string name="program_status_open_steps">Open: %1$s</string>
+    <string name="program_status_outcome_at_count">%1$s bij %2$s</string>
+    <string name="program_status_progress_count">%1$s van %2$s</string>
+    <string name="program_status_progress_unavailable">Voortgang niet beschikbaar</string>
+    <string name="program_status_recent_steps">Voltooid in %2$s uur: %1$s</string>
+    <string name="program_status_stopped">Gestopt</string>
+    <string name="program_status_time_left">nog ongeveer %1$s</string>
+    <string name="program_status_unavailable">Programmastatus niet beschikbaar</string>
+    <string name="program_status_waiting">Wachtend</string>
+    <string name="program_status_working">Aan het werk</string>
     <string name="promoted_locations">Uitgelichte locaties</string>
     <string name="provide_intro_bullet_devices">Laat je apparaten internet met elkaar delen</string>
     <string name="provide_intro_bullet_people">Deel je internet met andere mensen ❤️</string>
@@ -2223,6 +2243,22 @@
     <plurals name="plus_n_more">
         <item quantity="one">+ %1$d meer</item>
         <item quantity="other">+ %1$d meer</item>
+    </plurals>
+    <plurals name="program_status_agents_running">
+        <item quantity="one">%1$d agent actief</item>
+        <item quantity="other">%1$d agents actief</item>
+    </plurals>
+    <plurals name="program_status_attention_requests">
+        <item quantity="one">Je aandacht is nodig, %1$d verzoek</item>
+        <item quantity="other">Je aandacht is nodig, %1$d verzoeken</item>
+    </plurals>
+    <plurals name="program_status_extra_runs">
+        <item quantity="one">+%1$d uitvoering</item>
+        <item quantity="other">+%1$d uitvoeringen</item>
+    </plurals>
+    <plurals name="program_status_steps_done">
+        <item quantity="one">%1$s van %2$d stap voltooid</item>
+        <item quantity="other">%1$s van %2$d stappen voltooid</item>
     </plurals>
     <plurals name="provider_count">
         <item quantity="one">%1$d aanbieder</item>
