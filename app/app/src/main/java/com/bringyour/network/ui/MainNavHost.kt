@@ -1793,7 +1793,7 @@ fun MainNavContent(
                         com.bringyour.network.analytics.ClientEvents.paywallShown(
                             entryPoint = state.get<String>(UPGRADE_ENTRY_POINT) ?: com.bringyour.sdk.Sdk.PaywallEntryPointOther,
                             feature = state.get<String>(UPGRADE_FEATURE) ?: "",
-                            offer = subscriptionBalanceViewModel.onboardingOffer.value?.isActive == true,
+                            offer = subscriptionBalanceViewModel.onboardingOffer.value?.isRedeemable == true,
                         )
                     }
                 }

@@ -95,7 +95,7 @@ fun IntroductionInitial(
             ClientEvents.paywallShown(
                 Sdk.PaywallEntryPointOnboardingPlan,
                 "",
-                subscriptionBalanceViewModel.onboardingOffer.value?.isActive == true,
+                subscriptionBalanceViewModel.onboardingOffer.value?.isRedeemable == true,
             )
         }
     }

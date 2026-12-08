@@ -49,11 +49,16 @@ object PurchaseReporter {
      *  - report_terminal.<purchaseToken> -> the terminal status the server answered.
      *    Kept after the proof is cleared: it is what tells a token the server has
      *    seen from one acknowledged by a pre-report build (PurchaseReportPolicy).
+     *  - report_terminal_generation.<purchaseToken> -> the sdk's
+     *    PurchaseReportGeneration that answer was given under (none before the
+     *    generations: 0). When the server starts crediting what it refused, the
+     *    sdk's rule reports such a token once more (Sdk.playPurchaseReportAction).
      */
     private const val PREFS_NAME = "pending_purchase_reconcile"
     private const val KEY_PRODUCT_PREFIX = "report_product."
     private const val KEY_ATTEMPTS_PREFIX = "report_attempts."
     private const val KEY_TERMINAL_PREFIX = "report_terminal."
+    private const val KEY_TERMINAL_GENERATION_PREFIX = "report_terminal_generation."
 
     /**
      * Bounded in-session report attempts (initial + 2 retries at 1 s and 5 s backoff);
@@ -91,8 +96,9 @@ object PurchaseReporter {
 
         val invalid: Boolean get() = status == Sdk.PurchaseReportStatusInvalid
 
+        /** What the answer means for the screen: the sdk's classification. */
         internal val outcome: PurchaseReportPolicy.Outcome
-            get() = PurchaseReportPolicy.outcomeFor(credited, wrongNetwork, invalid, linkedToAccount)
+            get() = PurchaseReportPolicy.outcomeOf(Sdk.playPurchaseReportOutcome(status ?: "", linkedToAccount))
     }
 
     private fun prefs(context: Context) =
@@ -143,21 +149,32 @@ object PurchaseReporter {
             }
     }
 
-    /** The server answered this token with a terminal status at least once. */
-    fun isReportedTerminal(context: Context, purchaseToken: String): Boolean =
-        prefs(context).contains(KEY_TERMINAL_PREFIX + purchaseToken)
-
     /** The terminal status the server last answered for this token, if any. */
     fun reportedTerminalStatus(context: Context, purchaseToken: String): String? =
         prefs(context).getString(KEY_TERMINAL_PREFIX + purchaseToken, null)
 
-    /** What a reconcile must do with a purchase Play returned (PurchaseReportPolicy). */
+    /** The sdk generation that answer was given under, 0 when none was recorded. */
+    fun reportedTerminalGeneration(context: Context, purchaseToken: String): Int =
+        prefs(context).getInt(KEY_TERMINAL_GENERATION_PREFIX + purchaseToken, 0)
+
+    /**
+     * What a reconcile must do with a purchase Play returned: the sdk's rule
+     * (Sdk.playPurchaseReportAction). Besides the report path's cases, a purchase
+     * without an account id that the server answered invalid under an older
+     * generation is reported once more: the server now binds such a purchase (the
+     * Play Store's own pages, a promo code) to the network whose signed-in app
+     * reports it and credits it (owner 2026-12-08, "Yes, bind via signed-in app").
+     */
     internal fun actionFor(context: Context, purchase: Purchase): PurchaseReportPolicy.Action =
-        PurchaseReportPolicy.actionFor(
-            purchased = purchase.purchaseState == Purchase.PurchaseState.PURCHASED,
-            acknowledged = purchase.isAcknowledged,
-            hasPersistedProof = hasEntry(context, purchase.purchaseToken),
-            reportedTerminal = isReportedTerminal(context, purchase.purchaseToken),
+        PurchaseReportPolicy.actionOf(
+            Sdk.playPurchaseReportAction(
+                purchase.purchaseState == Purchase.PurchaseState.PURCHASED,
+                purchase.isAcknowledged,
+                isLinkedToAccount(purchase),
+                hasEntry(context, purchase.purchaseToken),
+                reportedTerminalStatus(context, purchase.purchaseToken) ?: "",
+                reportedTerminalGeneration(context, purchase.purchaseToken),
+            )
         )
 
     /**
@@ -190,6 +207,7 @@ object PurchaseReporter {
             prefs(context)
                 .edit()
                 .putString(KEY_TERMINAL_PREFIX + purchaseToken, status)
+                .putInt(KEY_TERMINAL_GENERATION_PREFIX + purchaseToken, Sdk.PurchaseReportGeneration)
                 .apply()
         }
     }
