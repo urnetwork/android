@@ -1740,6 +1740,7 @@
     <string name="verification_code_sent_2">सत्यापन कोड भेजा गया।</string>
     <string name="verified_project_on">%1$s पर सत्यापित परियोजना</string>
     <string name="verify_error">कुछ गलत हो गया. पुनः प्रयास करें.</string>
+    <string name="verify_input_invalid">आपके सत्यापन कोड को प्रमाणित करने में समस्या हुई।</string>
     <string name="verify_seeker">Seeker सत्यापित करें</string>
     <string name="verify_seeker_token_btn">सीकर प्री-ऑर्डर टोकन सत्यापित करें</string>
     <string name="verify_send_error">त्रुटि</string>

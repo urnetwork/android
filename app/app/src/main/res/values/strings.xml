@@ -1759,6 +1759,7 @@
     <string name="verification_code_sent_2">Verification code sent.</string>
     <string name="verified_project_on">Verified project on %1$s</string>
     <string name="verify_error">Something went wrong. Try again.</string>
+    <string name="verify_input_invalid">There was a problem authenticating your verification code.</string>
     <string name="verify_seeker">Verify Seeker</string>
     <string name="verify_seeker_token_btn">Verify Seeker Pre-Order Token</string>
     <string name="verify_send_error">Error</string>

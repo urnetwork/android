@@ -1740,6 +1740,7 @@
     <string name="verification_code_sent_2">Doğrulama kodu gönderildi.</string>
     <string name="verified_project_on">%1$s üzerinde doğrulanmış proje</string>
     <string name="verify_error">Bir sorun oluştu. Tekrar deneyin.</string>
+    <string name="verify_input_invalid">Doğrulama kodunuz kontrol edilirken bir sorun oluştu.</string>
     <string name="verify_seeker">Seeker cihazını doğrula</string>
     <string name="verify_seeker_token_btn">Seeker ön sipariş token\'ını doğrula</string>
     <string name="verify_send_error">Hata</string>

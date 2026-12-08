@@ -1740,6 +1740,7 @@
     <string name="verification_code_sent_2">Đã gửi mã xác minh.</string>
     <string name="verified_project_on">Dự án được xác minh trên %1$s</string>
     <string name="verify_error">Đã xảy ra sự cố. Thử lại.</string>
+    <string name="verify_input_invalid">Đã xảy ra sự cố khi xác thực mã xác minh của bạn.</string>
     <string name="verify_seeker">Xác minh Seeker</string>
     <string name="verify_seeker_token_btn">Xác minh token đặt trước Seeker</string>
     <string name="verify_send_error">Lỗi</string>

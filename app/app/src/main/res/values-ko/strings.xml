@@ -1740,6 +1740,7 @@
     <string name="verification_code_sent_2">인증 코드를 보냈습니다.</string>
     <string name="verified_project_on">%1$s에서 인증된 프로젝트</string>
     <string name="verify_error">문제가 발생했습니다. 다시 시도해 주세요.</string>
+    <string name="verify_input_invalid">인증 코드 인증에 문제가 발생했습니다.</string>
     <string name="verify_seeker">Seeker 인증</string>
     <string name="verify_seeker_token_btn">Seeker 선주문 토큰 확인</string>
     <string name="verify_send_error">오류</string>

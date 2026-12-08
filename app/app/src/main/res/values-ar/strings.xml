@@ -1740,6 +1740,7 @@
     <string name="verification_code_sent_2">تم إرسال رمز التحقق.</string>
     <string name="verified_project_on">مشروع موثّق على %1$s</string>
     <string name="verify_error">حدث خطأ ما. حاول مجددا.</string>
+    <string name="verify_input_invalid">حدثت مشكلة في التحقق من رمز التحقق الخاص بك.</string>
     <string name="verify_seeker">التحقق من Seeker</string>
     <string name="verify_seeker_token_btn">تحقق من رمز Seeker للطلب المسبق</string>
     <string name="verify_send_error">خطأ</string>
