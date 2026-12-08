@@ -95,6 +95,9 @@ class BotRunViewModel @Inject constructor(
         override fun closePlan() = model.closePlan()
     }
 
+    /** The sessions (T9) chose [agentId], an agent of this device's Harness, as the session. */
+    internal fun selectSession(agentId: String) = model.select(agentId)
+
     init {
         viewModelScope.launch { host.state.collect { model.setHost(it) } }
         viewModelScope.launch { access.sidecar.collect { model.setSidecar(it) } }

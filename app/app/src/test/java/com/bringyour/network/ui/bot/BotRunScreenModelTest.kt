@@ -657,4 +657,40 @@ class BotRunScreenModelTest {
         assertEquals(1, controller.workAsked.size)
         assertEquals(1, source.bars.size)
     }
+
+    // T9's choice (ui/bot/sessions): an agent of this device's Harness becomes T1's session
+    @Test
+    fun theSessionsScreenChoosesTheSession() {
+        openRun()
+        startSession()
+        assertEquals("a1", model.ui.sessionAgent)
+        val docs = BotHarnessAgent("a2", "docs-sync", "local-gemma-4-e2b-off", "r2", false, tainted = false, contextTokens = 1_000, contextWindow = 32_000)
+        model.select("a2")
+        assertEquals("a2", model.ui.sessionAgent)
+        // the chosen session's pill comes from the agents, read again
+        assertTrue(controller.agentsAsked.isNotEmpty())
+        while (controller.agentsAsked.isNotEmpty()) {
+            controller.agentsAsked.removeFirst()(BotRead.Ok(listOf(agent(running = true), docs)))
+            run()
+        }
+        assertEquals("docs-sync", model.ui.session?.name)
+        assertEquals(3, model.ui.session?.percent)
+        // the session it left keeps running, and choosing it again comes back to it
+        model.select("a1")
+        while (controller.agentsAsked.isNotEmpty()) {
+            controller.agentsAsked.removeFirst()(BotRead.Ok(listOf(agent(running = true), docs)))
+            run()
+        }
+        assertEquals("a1", model.ui.sessionAgent)
+        assertEquals("limiter-fix", model.ui.session?.name)
+    }
+
+    @Test
+    fun noSessionIsChosenBeforeTheHarnessOpens() {
+        model.select("a2")
+        assertNull(model.ui.sessionAgent)
+        openRun()
+        model.select("")
+        assertNull(model.ui.sessionAgent)
+    }
 }

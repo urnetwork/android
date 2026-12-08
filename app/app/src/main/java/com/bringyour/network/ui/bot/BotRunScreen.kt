@@ -31,8 +31,10 @@ import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ArrowUpward
+import androidx.compose.material.icons.filled.KeyboardArrowDown
 import androidx.compose.material.icons.filled.Stop
 import androidx.compose.material.icons.outlined.AccountBalanceWallet
+import androidx.compose.material.icons.outlined.AccountTree
 import androidx.compose.material.icons.outlined.Group
 import androidx.compose.material.icons.outlined.Memory
 import androidx.compose.material.icons.outlined.Psychology
@@ -90,8 +92,9 @@ import kotlinx.coroutines.flow.drop
  * The Bot tab's run (T1): the pills above (this device's harness, the model,
  * the agents, the balance, the session and its context), the run as a
  * terminal, the slash commands, and the composer. The model pill opens
- * [openModels] (T4), the agent pill [openAgents] (T5) and the balance pill
- * [openBalance] (T7), where given.
+ * [openModels] (T4), the agent pill [openAgents] (T5), the balance pill
+ * [openBalance] (T7), the harness pill [openHarnesses] (T2), the session pill
+ * [openSessions] (T9) and the programs pill [openPrograms] (T13), where given.
  */
 @Composable
 fun BotRunScreen(
@@ -99,6 +102,9 @@ fun BotRunScreen(
     openModels: (() -> Unit)? = null,
     openBalance: (() -> Unit)? = null,
     openAgents: (() -> Unit)? = null,
+    openSessions: (() -> Unit)? = null,
+    openHarnesses: (() -> Unit)? = null,
+    openPrograms: (() -> Unit)? = null,
 ) {
     val context = LocalContext.current
     BotRunContent(
@@ -117,6 +123,9 @@ fun BotRunScreen(
         openModels = openModels,
         openBalance = openBalance,
         openAgents = openAgents,
+        openSessions = openSessions,
+        openHarnesses = openHarnesses,
+        openPrograms = openPrograms,
     )
 }
 
@@ -131,6 +140,9 @@ internal fun BotRunContent(
     openModels: (() -> Unit)? = null,
     openBalance: (() -> Unit)? = null,
     openAgents: (() -> Unit)? = null,
+    openSessions: (() -> Unit)? = null,
+    openHarnesses: (() -> Unit)? = null,
+    openPrograms: (() -> Unit)? = null,
 ) {
     val workLabels = rememberBotWorkLabels()
     // the run's place, kept while the plan shows over it
@@ -142,7 +154,10 @@ internal fun BotRunContent(
         return
     }
     Column(modifier = Modifier.fillMaxSize().background(Black).imePadding()) {
-        BotPills(ui, work, workLabels, settings.workTiers, actions, openModels, openBalance, openAgents)
+        BotPills(
+            ui, work, workLabels, settings.workTiers, actions, openModels, openBalance, openAgents,
+            BotPillsOpen(sessions = openSessions, harnesses = openHarnesses, programs = openPrograms),
+        )
         Box(modifier = Modifier.weight(1f).fillMaxWidth()) {
             when (val body = ui.body) {
                 is BotRunBody.Host -> BotCentered {
@@ -204,6 +219,7 @@ private fun BotPills(
     openModels: (() -> Unit)?,
     openBalance: (() -> Unit)?,
     openAgents: (() -> Unit)?,
+    opens: BotPillsOpen,
 ) {
     Column(modifier = Modifier.fillMaxWidth().tabletReadableColumn().padding(horizontal = 16.dp, vertical = 8.dp)) {
         Row(
@@ -211,7 +227,7 @@ private fun BotPills(
             horizontalArrangement = Arrangement.spacedBy(8.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            BotPill(icon = { BotPillIcon(Icons.Outlined.Memory) }) {
+            BotPill(onClick = opens.harnesses, icon = { BotPillIcon(Icons.Outlined.Memory) }) {
                 Text(stringResource(id = R.string.bot_run_this_device), style = MaterialTheme.typography.labelMedium, color = OffWhite)
             }
             val model = ui.model
@@ -266,9 +282,15 @@ private fun BotPills(
             ) {
                 Text(ui.balanceNanoUsd?.let(::botUsd) ?: "—", style = MaterialTheme.typography.labelMedium, color = OffWhite)
             }
+            // T13's programs: coming until the sdk has Programs() (AN-19)
+            opens.programs?.let { openPrograms ->
+                BotPill(onClick = openPrograms, icon = { BotPillIcon(Icons.Outlined.AccountTree) }) {
+                    Text(stringResource(id = R.string.bot_programs_title), style = MaterialTheme.typography.labelMedium, color = OffWhite)
+                }
+            }
         }
         Spacer(Modifier.height(8.dp))
-        BotSessionPillRow(ui.session)
+        BotSessionPillRow(ui.session, opens.sessions)
         // under the session pill, the session's Work: its bar and busy dot, which open its plan (T26)
         BotRunWorkStrip(
             work = work,
@@ -281,12 +303,25 @@ private fun BotPills(
     }
 }
 
+/** The screens the pills open beside the model, agents and balance ones, each where given. */
+internal data class BotPillsOpen(
+    // T9, from the session pill
+    val sessions: (() -> Unit)? = null,
+    // T2, from the harness pill
+    val harnesses: (() -> Unit)? = null,
+    // T13, from the programs pill
+    val programs: (() -> Unit)? = null,
+)
+
 @Composable
-private fun BotSessionPillRow(session: BotSessionPill?) {
+private fun BotSessionPillRow(session: BotSessionPill?, openSessions: (() -> Unit)?) {
     Row(
         modifier = Modifier
             .fillMaxWidth()
+            // a control's 48 dp where it opens the sessions
+            .then(if (openSessions != null) Modifier.heightIn(min = 48.dp) else Modifier)
             .clip(RoundedCornerShape(10.dp))
+            .then(if (openSessions != null) Modifier.clickable(role = Role.Button, onClick = openSessions) else Modifier)
             .background(OffBlack)
             .padding(horizontal = 12.dp, vertical = 8.dp),
         verticalAlignment = Alignment.CenterVertically,
@@ -315,6 +350,16 @@ private fun BotSessionPillRow(session: BotSessionPill?) {
                 stringResource(id = R.string.bot_run_context_percent, percent),
                 style = MaterialTheme.typography.labelSmall,
                 color = if (session.warn) Amber else TextMuted,
+            )
+        }
+        if (openSessions != null) {
+            // the pill opens every session (T9)
+            Spacer(Modifier.width(4.dp))
+            Icon(
+                Icons.Filled.KeyboardArrowDown,
+                contentDescription = stringResource(id = R.string.bot_sessions_title),
+                tint = TextMuted,
+                modifier = Modifier.size(16.dp),
             )
         }
     }

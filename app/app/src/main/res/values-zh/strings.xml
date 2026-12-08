@@ -263,6 +263,16 @@
     <string name="bot_agents_too_long">内容太长，无法发送</string>
     <string name="bot_agents_unverified">未验证</string>
     <string name="bot_agents_you">你</string>
+    <string name="bot_harnesses_create">创建远程 harness</string>
+    <string name="bot_harnesses_create_line">在飞地中运行的 harness，使用你选择的机器和提供商，按小时计价。</string>
+    <string name="bot_harnesses_not_ready">未就绪</string>
+    <string name="bot_harnesses_others">你的其他设备和飞地</string>
+    <string name="bot_harnesses_others_line">每个 harness 的状态和智能体，以及切换到它。</string>
+    <string name="bot_harnesses_ready">就绪</string>
+    <string name="bot_harnesses_title">Harness</string>
+    <string name="bot_harnesses_working">工作中</string>
+    <string name="bot_programs_line">你的智能体运行的每个计划，以及它的来源、日程、进度和花费。</string>
+    <string name="bot_programs_title">计划</string>
     <string name="bot_run_agents_active">活跃的智能体：%1$d</string>
     <string name="bot_run_agents_waiting">活跃的智能体：%1$d。有一个在等你。</string>
     <string name="bot_run_answer_failed">你的回答未被采纳</string>
@@ -335,13 +345,19 @@
     <string name="bot_run_waiting_to_go">等待发送：%1$s</string>
     <string name="bot_runs">运行</string>
     <string name="bot_sessions_agent">代理 %1$s</string>
+    <string name="bot_sessions_another_device">其他设备</string>
     <string name="bot_sessions_current">当前</string>
     <string name="bot_sessions_earlier">更早</string>
+    <string name="bot_sessions_empty">还没有会话。在此设备上开始一个新会话。</string>
     <string name="bot_sessions_failed">无法搜索会话历史记录。</string>
     <string name="bot_sessions_group_count">%1$s（%2$d）</string>
     <string name="bot_sessions_history_unavailable">此设备上的会话历史记录不可用。</string>
+    <string name="bot_sessions_in_use_here">正在此设备上使用</string>
+    <string name="bot_sessions_join_coming">即将推出：加入其他 harness 正在使用的会话，并查看每个会话由哪些 harness 使用。</string>
     <string name="bot_sessions_last_active">上次活动：%1$s</string>
+    <string name="bot_sessions_list_failed">无法读取会话。</string>
     <string name="bot_sessions_loading">正在搜索会话</string>
+    <string name="bot_sessions_no_harness">此设备准备好运行智能体后，会话会显示在这里。</string>
     <string name="bot_sessions_no_matches">此设备上没有匹配的会话。</string>
     <string name="bot_sessions_partial">无法搜索部分会话历史记录。</string>
     <string name="bot_sessions_refused">会话历史记录的访问请求被拒绝。</string>
@@ -350,6 +366,21 @@
     <string name="bot_sessions_search_action">搜索</string>
     <string name="bot_sessions_search_field">搜索会话</string>
     <string name="bot_sessions_search_prompt">搜索此设备上的会话历史记录。</string>
+    <string name="bot_sessions_switch">切换</string>
+    <string name="bot_sessions_switch_action">将此设备切换到它</string>
+    <string name="bot_sessions_switch_cut">它的部分历史记录不在此设备上，因此会在缺少该部分的情况下继续。</string>
+    <string name="bot_sessions_switch_failed">无法在这里切换到此会话。</string>
+    <string name="bot_sessions_switch_from">来自</string>
+    <string name="bot_sessions_switch_limited">它包含限制使用的数据，因此会带着“限制使用”标记继续。</string>
+    <string name="bot_sessions_switch_line">此设备会从最后一条消息继续，历史记录保持不变。</string>
+    <string name="bot_sessions_switch_live">它的智能体仍在工作，因此在其停止前无法切换到它。</string>
+    <string name="bot_sessions_switch_live_unknown">无法读取它的智能体是否仍在工作，因此现在无法切换到它。</string>
+    <string name="bot_sessions_switch_model_elsewhere">它使用的是 %1$s，此设备无法运行。请选择此设备可以使用的模型。</string>
+    <string name="bot_sessions_switch_planning">正在读取会话…</string>
+    <string name="bot_sessions_switch_private">它包含保密数据，因此会带着“保密”标记继续。</string>
+    <string name="bot_sessions_switch_tainted">它读取过外部内容，因此会带着“受污染”标记继续：向外发送任何内容前都会先询问你。</string>
+    <string name="bot_sessions_switch_title">切换到 %1$s</string>
+    <string name="bot_sessions_switch_to">前往</string>
     <string name="bot_sessions_title">会话</string>
     <string name="bot_work_active_ago">%1$s活跃</string>
     <string name="bot_work_batch">%1$s：%2$d/%3$d</string>
@@ -2419,6 +2450,9 @@
     </plurals>
     <plurals name="bot_agents_more_replies">
         <item quantity="other">+另外 %1$d 条回复</item>
+    </plurals>
+    <plurals name="bot_harnesses_agents">
+        <item quantity="other">%1$d 个智能体</item>
     </plurals>
     <plurals name="bot_work_added">
         <item quantity="other">新增 %1$d 项</item>

@@ -263,6 +263,16 @@
     <string name="bot_agents_too_long">ยาวเกินกว่าจะส่งได้</string>
     <string name="bot_agents_unverified">ยังไม่ได้ยืนยัน</string>
     <string name="bot_agents_you">คุณ</string>
+    <string name="bot_harnesses_create">สร้าง harness ระยะไกล</string>
+    <string name="bot_harnesses_create_line">harness ใน enclave บนเครื่องและผู้ให้บริการที่คุณเลือก คิดราคาเป็นรายชั่วโมง</string>
+    <string name="bot_harnesses_not_ready">ยังไม่พร้อม</string>
+    <string name="bot_harnesses_others">อุปกรณ์อื่นและ enclave ของคุณ</string>
+    <string name="bot_harnesses_others_line">harness แต่ละตัวพร้อมสถานะและเอเจนต์ และการสลับไปยัง harness นั้น</string>
+    <string name="bot_harnesses_ready">พร้อม</string>
+    <string name="bot_harnesses_title">Harness</string>
+    <string name="bot_harnesses_working">กำลังทำงาน</string>
+    <string name="bot_programs_line">ทุกโปรแกรมที่เอเจนต์ของคุณเรียกใช้ พร้อมที่มา กำหนดการ ความคืบหน้า และค่าใช้จ่าย</string>
+    <string name="bot_programs_title">โปรแกรม</string>
     <string name="bot_run_agents_active">เอเจนต์ที่ทำงานอยู่: %1$d</string>
     <string name="bot_run_agents_waiting">เอเจนต์ที่ทำงานอยู่: %1$d มีหนึ่งตัวรอคุณอยู่</string>
     <string name="bot_run_answer_failed">ไม่ได้รับคำตอบของคุณ</string>
@@ -335,13 +345,19 @@
     <string name="bot_run_waiting_to_go">รอส่ง: %1$s</string>
     <string name="bot_runs">การรัน</string>
     <string name="bot_sessions_agent">เอเจนต์ %1$s</string>
+    <string name="bot_sessions_another_device">อุปกรณ์อื่น</string>
     <string name="bot_sessions_current">ปัจจุบัน</string>
     <string name="bot_sessions_earlier">ก่อนหน้านี้</string>
+    <string name="bot_sessions_empty">ยังไม่มีเซสชัน เริ่มเซสชันใหม่บนอุปกรณ์นี้</string>
     <string name="bot_sessions_failed">ไม่สามารถค้นหาประวัติเซสชันได้</string>
     <string name="bot_sessions_group_count">%1$s (%2$d)</string>
     <string name="bot_sessions_history_unavailable">ประวัติเซสชันไม่พร้อมใช้งานบนอุปกรณ์นี้</string>
+    <string name="bot_sessions_in_use_here">กำลังใช้งานบนอุปกรณ์นี้</string>
+    <string name="bot_sessions_join_coming">เร็วๆ นี้: เข้าร่วมเซสชันที่ harness อื่นกำลังใช้ และดูว่า harness ใดใช้แต่ละเซสชัน</string>
     <string name="bot_sessions_last_active">ใช้งานล่าสุด: %1$s</string>
+    <string name="bot_sessions_list_failed">อ่านเซสชันไม่ได้</string>
     <string name="bot_sessions_loading">กำลังค้นหาเซสชัน</string>
+    <string name="bot_sessions_no_harness">เซสชันจะแสดงที่นี่เมื่ออุปกรณ์นี้พร้อมเรียกใช้เอเจนต์</string>
     <string name="bot_sessions_no_matches">ไม่พบเซสชันที่ตรงกันบนอุปกรณ์นี้</string>
     <string name="bot_sessions_partial">ไม่สามารถค้นหาประวัติเซสชันบางส่วนได้</string>
     <string name="bot_sessions_refused">การเข้าถึงประวัติเซสชันถูกปฏิเสธ</string>
@@ -350,6 +366,21 @@
     <string name="bot_sessions_search_action">ค้นหา</string>
     <string name="bot_sessions_search_field">ค้นหาเซสชัน</string>
     <string name="bot_sessions_search_prompt">ค้นหาประวัติเซสชันบนอุปกรณ์นี้</string>
+    <string name="bot_sessions_switch">สลับ</string>
+    <string name="bot_sessions_switch_action">สลับอุปกรณ์นี้ไปยังเซสชันนี้</string>
+    <string name="bot_sessions_switch_cut">ประวัติบางส่วนไม่ได้เก็บไว้ในอุปกรณ์นี้ จึงทำต่อโดยไม่มีส่วนนั้น</string>
+    <string name="bot_sessions_switch_failed">สลับไปยังเซสชันนี้ที่นี่ไม่ได้</string>
+    <string name="bot_sessions_switch_from">จาก</string>
+    <string name="bot_sessions_switch_limited">เซสชันนี้มีข้อมูลที่จำกัดการใช้งาน จึงทำต่อโดยมีเครื่องหมายจำกัดการใช้งาน</string>
+    <string name="bot_sessions_switch_line">อุปกรณ์นี้จะทำต่อจากข้อความล่าสุด และประวัติจะคงเดิม</string>
+    <string name="bot_sessions_switch_live">เอเจนต์ของเซสชันนี้ยังทำงานอยู่ จึงสลับไปไม่ได้จนกว่าจะหยุด</string>
+    <string name="bot_sessions_switch_live_unknown">อ่านไม่ได้ว่าเอเจนต์ของเซสชันนี้ยังทำงานอยู่หรือไม่ จึงสลับไปตอนนี้ไม่ได้</string>
+    <string name="bot_sessions_switch_model_elsewhere">เซสชันนี้ใช้ %1$s ซึ่งอุปกรณ์นี้เรียกใช้ไม่ได้ เลือกโมเดลที่อุปกรณ์นี้ใช้ได้</string>
+    <string name="bot_sessions_switch_planning">กำลังอ่านเซสชัน…</string>
+    <string name="bot_sessions_switch_private">เซสชันนี้มีข้อมูลส่วนตัว จึงทำต่อโดยมีเครื่องหมายส่วนตัว</string>
+    <string name="bot_sessions_switch_tainted">เซสชันนี้อ่านเนื้อหาจากภายนอก จึงทำต่อโดยมีเครื่องหมายว่าปนเปื้อน: สิ่งที่ส่งออกไปจะถามคุณก่อน</string>
+    <string name="bot_sessions_switch_title">สลับไปที่ %1$s</string>
+    <string name="bot_sessions_switch_to">ไปยัง</string>
     <string name="bot_sessions_title">เซสชัน</string>
     <string name="bot_work_active_ago">ใช้งาน %1$s</string>
     <string name="bot_work_batch">%1$s: %2$d จาก %3$d</string>
@@ -2419,6 +2450,9 @@
     </plurals>
     <plurals name="bot_agents_more_replies">
         <item quantity="other">+อีก %1$d คำตอบ</item>
+    </plurals>
+    <plurals name="bot_harnesses_agents">
+        <item quantity="other">เอเจนต์ %1$d ตัว</item>
     </plurals>
     <plurals name="bot_work_added">
         <item quantity="other">เพิ่ม %1$d</item>

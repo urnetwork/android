@@ -31,9 +31,10 @@ import com.bringyour.network.ui.theme.MainBorderBase
 /**
  * The Bot tab's first screen, T1 (DESIGN-UI.md Bot): this device's Harness,
  * its run as a terminal and the composer (BotRunScreen), whose model pill
- * opens Models (T4), agent pill the agents (T5) and balance pill the compute
- * balance (T7). On a wide window the agents' feed (T5, [agentsPane]) shows
- * beside the run.
+ * opens Models (T4), agent pill the agents (T5), balance pill the compute
+ * balance (T7), harness pill the harnesses (T2), session pill the sessions
+ * (T9) and programs pill the programs (T13). On a wide window the agents'
+ * feed (T5, [agentsPane]) shows beside the run.
  */
 @Composable
 fun BotHomeScreen(
@@ -41,15 +42,26 @@ fun BotHomeScreen(
     openBalance: (() -> Unit)? = null,
     openAgents: (() -> Unit)? = null,
     agentsPane: (@Composable (Modifier) -> Unit)? = null,
+    openSessions: (() -> Unit)? = null,
+    openHarnesses: (() -> Unit)? = null,
+    openPrograms: (() -> Unit)? = null,
 ) {
     val window = LocalWindowLayout.current
+    val run = @Composable {
+        BotRunScreen(
+            openModels = openModels,
+            openBalance = openBalance,
+            openAgents = openAgents,
+            openSessions = openSessions,
+            openHarnesses = openHarnesses,
+            openPrograms = openPrograms,
+        )
+    }
     if (agentsPane == null || window.widthDp < WindowSizeClass.WIDTH_DP_EXPANDED_LOWER_BOUND) {
-        BotRunScreen(openModels = openModels, openBalance = openBalance, openAgents = openAgents)
+        run()
         return
     }
-    BotHomeSideBySide(agentsPane) {
-        BotRunScreen(openModels = openModels, openBalance = openBalance, openAgents = openAgents)
-    }
+    BotHomeSideBySide(agentsPane) { run() }
 }
 
 /**

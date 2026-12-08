@@ -263,6 +263,16 @@
     <string name="bot_agents_too_long">Quá dài để gửi</string>
     <string name="bot_agents_unverified">Chưa xác minh</string>
     <string name="bot_agents_you">Bạn</string>
+    <string name="bot_harnesses_create">Tạo harness từ xa</string>
+    <string name="bot_harnesses_create_line">Một harness trong enclave, trên máy và nhà cung cấp bạn chọn, tính giá theo giờ.</string>
+    <string name="bot_harnesses_not_ready">Chưa sẵn sàng</string>
+    <string name="bot_harnesses_others">Các thiết bị và enclave khác của bạn</string>
+    <string name="bot_harnesses_others_line">Từng harness cùng trạng thái và tác tử của nó, và việc chuyển sang harness đó.</string>
+    <string name="bot_harnesses_ready">Sẵn sàng</string>
+    <string name="bot_harnesses_title">Harness</string>
+    <string name="bot_harnesses_working">Đang làm việc</string>
+    <string name="bot_programs_line">Mọi chương trình tác tử của bạn chạy, kèm nguồn gốc, lịch chạy, tiến độ và chi tiêu.</string>
+    <string name="bot_programs_title">Chương trình</string>
     <string name="bot_run_agents_active">Tác tử đang hoạt động: %1$d</string>
     <string name="bot_run_agents_waiting">Tác tử đang hoạt động: %1$d. Một tác tử đang chờ bạn.</string>
     <string name="bot_run_answer_failed">Câu trả lời của bạn chưa được ghi nhận</string>
@@ -335,13 +345,19 @@
     <string name="bot_run_waiting_to_go">Đang chờ gửi: %1$s</string>
     <string name="bot_runs">Các lần chạy</string>
     <string name="bot_sessions_agent">Tác nhân %1$s</string>
+    <string name="bot_sessions_another_device">Thiết bị khác</string>
     <string name="bot_sessions_current">Hiện tại</string>
     <string name="bot_sessions_earlier">Trước đó</string>
+    <string name="bot_sessions_empty">Chưa có phiên nào. Hãy bắt đầu một phiên mới trên thiết bị này.</string>
     <string name="bot_sessions_failed">Không thể tìm kiếm lịch sử phiên.</string>
     <string name="bot_sessions_group_count">%1$s (%2$d)</string>
     <string name="bot_sessions_history_unavailable">Lịch sử phiên không có trên thiết bị này.</string>
+    <string name="bot_sessions_in_use_here">Đang dùng trên thiết bị này</string>
+    <string name="bot_sessions_join_coming">Sắp ra mắt: tham gia phiên mà harness khác đang dùng, và xem harness nào đang dùng từng phiên.</string>
     <string name="bot_sessions_last_active">Hoạt động gần nhất: %1$s</string>
+    <string name="bot_sessions_list_failed">Không thể đọc các phiên.</string>
     <string name="bot_sessions_loading">Đang tìm kiếm phiên</string>
+    <string name="bot_sessions_no_harness">Các phiên sẽ hiện ở đây khi thiết bị này sẵn sàng chạy tác tử.</string>
     <string name="bot_sessions_no_matches">Không có phiên nào khớp trên thiết bị này.</string>
     <string name="bot_sessions_partial">Không thể tìm kiếm một phần lịch sử phiên.</string>
     <string name="bot_sessions_refused">Quyền truy cập lịch sử phiên đã bị từ chối.</string>
@@ -350,6 +366,21 @@
     <string name="bot_sessions_search_action">Tìm kiếm</string>
     <string name="bot_sessions_search_field">Tìm kiếm phiên</string>
     <string name="bot_sessions_search_prompt">Tìm kiếm lịch sử phiên trên thiết bị này.</string>
+    <string name="bot_sessions_switch">Chuyển</string>
+    <string name="bot_sessions_switch_action">Chuyển thiết bị này sang phiên</string>
+    <string name="bot_sessions_switch_cut">Một phần lịch sử không được lưu trên thiết bị này, nên phiên tiếp tục mà không có phần đó.</string>
+    <string name="bot_sessions_switch_failed">Không thể chuyển sang phiên này ở đây.</string>
+    <string name="bot_sessions_switch_from">Từ</string>
+    <string name="bot_sessions_switch_limited">Phiên này chứa dữ liệu hạn chế sử dụng, nên tiếp tục với nhãn hạn chế sử dụng.</string>
+    <string name="bot_sessions_switch_line">Thiết bị này tiếp tục phiên từ tin nhắn cuối cùng, và lịch sử vẫn giữ nguyên.</string>
+    <string name="bot_sessions_switch_live">Tác tử của phiên vẫn đang làm việc, nên chưa thể chuyển sang cho đến khi nó dừng.</string>
+    <string name="bot_sessions_switch_live_unknown">Không đọc được tác tử của phiên còn đang làm việc hay không, nên hiện chưa thể chuyển sang.</string>
+    <string name="bot_sessions_switch_model_elsewhere">Phiên này dùng %1$s, mô hình mà thiết bị này không chạy được. Hãy chọn một mô hình thiết bị này được dùng.</string>
+    <string name="bot_sessions_switch_planning">Đang đọc phiên…</string>
+    <string name="bot_sessions_switch_private">Phiên này chứa dữ liệu riêng tư, nên tiếp tục với nhãn riêng tư.</string>
+    <string name="bot_sessions_switch_tainted">Phiên này đã đọc nội dung bên ngoài, nên tiếp tục với nhãn nhiễm bẩn: mọi thứ gửi ra ngoài sẽ hỏi bạn trước.</string>
+    <string name="bot_sessions_switch_title">Chuyển sang %1$s</string>
+    <string name="bot_sessions_switch_to">Đến</string>
     <string name="bot_sessions_title">Các phiên</string>
     <string name="bot_work_active_ago">hoạt động %1$s</string>
     <string name="bot_work_batch">%1$s: %2$d/%3$d</string>
@@ -2419,6 +2450,9 @@
     </plurals>
     <plurals name="bot_agents_more_replies">
         <item quantity="other">+%1$d phản hồi khác</item>
+    </plurals>
+    <plurals name="bot_harnesses_agents">
+        <item quantity="other">%1$d tác tử</item>
     </plurals>
     <plurals name="bot_work_added">
         <item quantity="other">đã thêm %1$d</item>

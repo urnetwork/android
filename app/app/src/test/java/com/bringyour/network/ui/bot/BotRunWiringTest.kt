@@ -34,8 +34,13 @@ class BotRunWiringTest {
 
     @Test
     fun theBotTabOpensTheRun() {
-        assertTrue(source("BotHomeScreen.kt").contains("BotRunScreen(openModels = openModels, openBalance = openBalance, openAgents = openAgents)"))
-        assertFalse(source("BotHomeScreen.kt").contains("SidecarAreaScreen"))
+        val home = source("BotHomeScreen.kt")
+        assertTrue(home.contains("BotRunScreen("))
+        // the pills' screens: T4, T7 and T5, and T9, T2 and T13 (ui/bot/sessions)
+        for (open in listOf("openModels", "openBalance", "openAgents", "openSessions", "openHarnesses", "openPrograms")) {
+            assertTrue(open, home.contains("$open = $open,"))
+        }
+        assertFalse(home.contains("SidecarAreaScreen"))
     }
 
     @Test
@@ -99,9 +104,13 @@ class BotRunWiringTest {
         // the session's Work: its bar, its plan cards and T25
         val work = used.filter { it.startsWith("bot_work_") }
         assertEquals(31, work.size)
-        // and the app's shared words, with the Models pill's T4 title and the agent pill's before its count is read
+        // and the app's shared words, with the Models pill's T4 title and the agent pill's before its count is read,
+        // the session pill's T9 title and the programs pill's T13 one
         assertEquals(
-            setOf("back", "cancel", "collapsed", "expanded", "models_title", "no", "send", "support_agents", "try_again", "yes"),
+            setOf(
+                "back", "bot_programs_title", "bot_sessions_title", "cancel", "collapsed", "expanded", "models_title", "no",
+                "send", "support_agents", "try_again", "yes",
+            ),
             used - own.toSet() - work.toSet(),
         )
         val base = catalogs.getValue("values")

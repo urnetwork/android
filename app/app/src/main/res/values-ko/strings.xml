@@ -263,6 +263,16 @@
     <string name="bot_agents_too_long">너무 길어서 보낼 수 없습니다</string>
     <string name="bot_agents_unverified">확인되지 않음</string>
     <string name="bot_agents_you">나</string>
+    <string name="bot_harnesses_create">원격 하네스 만들기</string>
+    <string name="bot_harnesses_create_line">선택한 머신과 공급자에서 실행되는 엔클레이브 안의 하네스로, 시간 단위로 요금이 매겨집니다.</string>
+    <string name="bot_harnesses_not_ready">준비되지 않음</string>
+    <string name="bot_harnesses_others">다른 기기와 엔클레이브</string>
+    <string name="bot_harnesses_others_line">각 하네스의 상태와 에이전트, 그리고 해당 하네스로 전환하는 기능.</string>
+    <string name="bot_harnesses_ready">준비됨</string>
+    <string name="bot_harnesses_title">하네스</string>
+    <string name="bot_harnesses_working">작업 중</string>
+    <string name="bot_programs_line">에이전트가 실행하는 모든 프로그램과 그 출처, 일정, 진행 상황, 지출.</string>
+    <string name="bot_programs_title">프로그램</string>
     <string name="bot_run_agents_active">활성 에이전트: %1$d</string>
     <string name="bot_run_agents_waiting">활성 에이전트: %1$d. 하나가 응답을 기다리고 있습니다.</string>
     <string name="bot_run_answer_failed">답변이 반영되지 않았습니다</string>
@@ -335,13 +345,19 @@
     <string name="bot_run_waiting_to_go">전송 대기 중: %1$s</string>
     <string name="bot_runs">실행</string>
     <string name="bot_sessions_agent">에이전트 %1$s</string>
+    <string name="bot_sessions_another_device">다른 기기</string>
     <string name="bot_sessions_current">현재</string>
     <string name="bot_sessions_earlier">이전</string>
+    <string name="bot_sessions_empty">아직 세션이 없습니다. 이 기기에서 새 세션을 시작하세요.</string>
     <string name="bot_sessions_failed">세션 기록을 검색하지 못했습니다.</string>
     <string name="bot_sessions_group_count">%1$s (%2$d)</string>
     <string name="bot_sessions_history_unavailable">이 기기에서 세션 기록을 사용할 수 없습니다.</string>
+    <string name="bot_sessions_in_use_here">이 기기에서 사용 중</string>
+    <string name="bot_sessions_join_coming">곧 제공 예정: 다른 하네스가 사용 중인 세션에 참여하고, 각 세션을 사용하는 하네스를 확인하는 기능.</string>
     <string name="bot_sessions_last_active">마지막 활동: %1$s</string>
+    <string name="bot_sessions_list_failed">세션을 읽을 수 없습니다.</string>
     <string name="bot_sessions_loading">세션 검색 중</string>
+    <string name="bot_sessions_no_harness">이 기기가 에이전트를 실행할 준비가 되면 여기에 세션이 표시됩니다.</string>
     <string name="bot_sessions_no_matches">이 기기에 일치하는 세션이 없습니다.</string>
     <string name="bot_sessions_partial">일부 세션 기록을 검색하지 못했습니다.</string>
     <string name="bot_sessions_refused">세션 기록에 대한 접근이 거부되었습니다.</string>
@@ -350,6 +366,21 @@
     <string name="bot_sessions_search_action">검색하기</string>
     <string name="bot_sessions_search_field">세션 검색</string>
     <string name="bot_sessions_search_prompt">이 기기의 세션 기록을 검색하세요.</string>
+    <string name="bot_sessions_switch">전환</string>
+    <string name="bot_sessions_switch_action">이 기기에서 전환</string>
+    <string name="bot_sessions_switch_cut">기록의 일부가 이 기기에 없으므로 그 부분 없이 계속됩니다.</string>
+    <string name="bot_sessions_switch_failed">여기에서는 이 세션으로 전환할 수 없습니다.</string>
+    <string name="bot_sessions_switch_from">이전 위치</string>
+    <string name="bot_sessions_switch_limited">사용이 제한된 데이터가 있으므로 제한된 사용으로 표시된 채 계속됩니다.</string>
+    <string name="bot_sessions_switch_line">이 기기가 마지막 메시지부터 이어서 진행하며, 기록은 그대로 유지됩니다.</string>
+    <string name="bot_sessions_switch_live">에이전트가 아직 작업 중이므로 멈출 때까지 전환할 수 없습니다.</string>
+    <string name="bot_sessions_switch_live_unknown">에이전트가 아직 작업 중인지 확인할 수 없어 지금은 전환할 수 없습니다.</string>
+    <string name="bot_sessions_switch_model_elsewhere">%1$s을(를) 사용했지만 이 기기에서는 실행할 수 없습니다. 이 기기에서 사용할 수 있는 모델을 선택하세요.</string>
+    <string name="bot_sessions_switch_planning">세션을 읽는 중…</string>
+    <string name="bot_sessions_switch_private">비공개 데이터가 있으므로 비공개로 표시된 채 계속됩니다.</string>
+    <string name="bot_sessions_switch_tainted">외부 콘텐츠를 읽었으므로 오염됨으로 표시된 채 계속됩니다. 외부로 보내는 내용은 먼저 확인을 요청합니다.</string>
+    <string name="bot_sessions_switch_title">%1$s(으)로 전환</string>
+    <string name="bot_sessions_switch_to">새 위치</string>
     <string name="bot_sessions_title">세션</string>
     <string name="bot_work_active_ago">%1$s 활동</string>
     <string name="bot_work_batch">%1$s: %2$d/%3$d</string>
@@ -2419,6 +2450,9 @@
     </plurals>
     <plurals name="bot_agents_more_replies">
         <item quantity="other">+답글 %1$d개 더</item>
+    </plurals>
+    <plurals name="bot_harnesses_agents">
+        <item quantity="other">에이전트 %1$d개</item>
     </plurals>
     <plurals name="bot_work_added">
         <item quantity="other">%1$d개 추가됨</item>

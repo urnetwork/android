@@ -203,7 +203,7 @@ private fun BotSessionsScreenContent(
                             Icon(Icons.AutoMirrored.Filled.KeyboardArrowLeft, stringResource(R.string.back))
                         }
                     },
-                    colors = TopAppBarDefaults.centerAlignedTopAppBarColors(containerColor = Black),
+                    colors = TopAppBarDefaults.topAppBarColors(containerColor = Black),
                 )
             },
         ) { padding ->
@@ -355,13 +355,12 @@ private fun BotSessionsGroupHeading(
                     stateDescription = expansion
                 },
         ) {
-            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                Text(label, Modifier.weight(1f))
-                Icon(
-                    if (expanded) Icons.Default.ExpandLess else Icons.Default.ExpandMore,
-                    contentDescription = null,
-                )
-            }
+            // the button's own row, which carries the state TalkBack reads
+            Text(label, Modifier.weight(1f))
+            Icon(
+                if (expanded) Icons.Default.ExpandLess else Icons.Default.ExpandMore,
+                contentDescription = null,
+            )
         }
     } else {
         // Keep the person's place when a focused compact disclosure becomes a static heading.

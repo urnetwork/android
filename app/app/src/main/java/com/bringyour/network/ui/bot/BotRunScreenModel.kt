@@ -117,6 +117,8 @@ internal data class BotRunUi(
     val plan: BotRunPlan? = null,
     // the agent and run whose plan T25 can open: the session's Work as the bar reads it
     val planOpens: BotWorkPair? = null,
+    // the session's agent, which the sessions (T9) mark current, null with no session
+    val sessionAgent: String? = null,
 )
 
 /**
@@ -303,6 +305,28 @@ internal class BotRunScreenModel<S : Any>(
                 }
             is BotSlash.Unknown -> notice = BotRunNotice.UnknownCommand(slash.command)
         }
+        render()
+    }
+
+    /**
+     * The sessions (T9) chose [agentId], an agent of this device's Harness: a
+     * session open here, or the one a Switch (T10) just continued here. It
+     * becomes the session, its terminal what this screen heard of it.
+     */
+    fun select(agentId: String) {
+        if (closed || controller == null || harness != Harness.Open || agentId.isEmpty()) {
+            return
+        }
+        if (session != agentId) {
+            session = agentId
+            nextModel = ""
+            terminals.getOrPut(agentId) { BotTerminal() }
+            boundTerminals()
+            idleTerminal = BotTerminal()
+            sheet = null
+            notice = null
+        }
+        read(Read.AGENTS)
         render()
     }
 
@@ -929,6 +953,7 @@ internal class BotRunScreenModel<S : Any>(
             disclosures = disclosures,
             plan = plan?.view,
             planOpens = workSource?.pair,
+            sessionAgent = agent,
         )
     }
 

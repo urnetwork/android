@@ -1,0 +1,195 @@
+package com.bringyour.network.ui.bot.sessions
+
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import com.bringyour.network.sidecar.SidecarHost
+import com.bringyour.network.sidecar.SidecarHostState
+import com.bringyour.network.sidecar.SidecarSdkAccess
+import com.bringyour.network.sidecar.executeOrDrop
+import com.bringyour.network.sidecar.sidecarSurfaceRuns
+import com.bringyour.network.ui.bot.BotHarnessAgent
+import com.bringyour.network.ui.bot.BotModels
+import com.bringyour.network.ui.bot.BotRead
+import com.bringyour.network.ui.bot.BotRunJson
+import com.bringyour.network.ui.bot.agents.BotHarnessHolder
+import com.bringyour.sdk.Sidecar
+import dagger.hilt.android.lifecycle.HiltViewModel
+import java.util.concurrent.ExecutorService
+import java.util.concurrent.Executors
+import javax.inject.Inject
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.launch
+
+/** What T9, T10 and T2 let the person do. */
+internal interface BotSessionListActions {
+    fun retry()
+    fun choose(row: BotSessionRow)
+    fun toggleModels()
+    fun chooseModel(name: String)
+    fun dismissSwitch()
+    fun switch()
+}
+
+/**
+ * The Bot's sessions (T9), Switch (T10) and harnesses (T2): binds
+ * [BotSessionListScreenModel] to the sidecar host and the open Sidecar under
+ * its current sign-in. Every call runs on a worker thread through the
+ * Harness the run screen (T1) opened (BotHarnessHolder); a read is taken only
+ * while the sign-in is current and the member enrollment verifies, checked
+ * before the call and again after it, and Switch only where it verifies
+ * first, as the agents' screens (T5, T8) check theirs.
+ *
+ * The sessions are this member's history as this device's Sidecar reads it.
+ * The native match of the vault's member to the app's sign-in, which a
+ * member-bound read would prove inside the sdk (as Calendar's will, AN-88),
+ * is not the sdk's yet: AN-110.
+ */
+@HiltViewModel
+class BotSessionListViewModel @Inject constructor(
+    private val host: SidecarHost,
+    private val access: SidecarSdkAccess,
+    private val harnesses: BotHarnessHolder,
+) : ViewModel() {
+    private val worker: ExecutorService = Executors.newCachedThreadPool { Thread(it, "bot-sessions") }
+
+    internal val settings = BotSessionListSettings.default()
+
+    internal val model = BotSessionListScreenModel(post = { block -> viewModelScope.launch { block() } })
+
+    internal val actions: BotSessionListActions = object : BotSessionListActions {
+        override fun retry() = model.retry()
+        override fun choose(row: BotSessionRow) = model.choose(row)
+        override fun toggleModels() = model.toggleModels()
+        override fun chooseModel(name: String) = model.chooseModel(name)
+        override fun dismissSwitch() = model.dismissSwitch()
+        override fun switch() = model.switch()
+    }
+
+    init {
+        viewModelScope.launch {
+            combine(host.state, access.sidecar, access.teamSignInChanges, access.memberEnrollmentChanges) { _, _, _, _ -> Unit }
+                .collect { bind() }
+        }
+    }
+
+    internal fun show(page: String) = model.show(page)
+
+    internal fun hide(page: String) = model.hide(page)
+
+    internal fun setCurrent(agentId: String?) = model.setCurrent(agentId)
+
+    internal fun selectedTaken() = model.selectedTaken()
+
+    private fun bind() {
+        val state = host.state.value
+        val sidecar = access.sidecar.value
+        val signIn = sidecar?.let { access.teamSignIn(it) }?.takeIf { it.current }
+        val target = when {
+            !sidecarSurfaceRuns(state) -> state
+            sidecar == null -> SidecarHostState.Starting
+            signIn == null -> SidecarHostState.NotSignedIn
+            else -> state
+        }
+        if (sidecar == null || signIn == null) {
+            model.setTarget(target, null, null)
+            return
+        }
+        model.setTarget(target, Binding(sidecar, signIn)) {
+            SdkBotSessionListController(sidecar, worker, harnesses) {
+                access.sidecar.value === sidecar && signIn.current && sidecarSurfaceRuns(host.state.value) &&
+                    access.memberEnrollment(sidecar)?.verifiedForRead() == true &&
+                    access.sidecar.value === sidecar && signIn.current
+            }
+        }
+    }
+
+    override fun onCleared() {
+        model.close()
+        worker.shutdown()
+        super.onCleared()
+    }
+
+    /** A Sidecar under one sign-in, the same only for the same two objects. */
+    private class Binding(val sidecar: Sidecar, val signIn: Any) {
+        override fun equals(other: Any?): Boolean = other is Binding && other.sidecar === sidecar && other.signIn === signIn
+
+        override fun hashCode(): Int = System.identityHashCode(sidecar) * 31 + System.identityHashCode(signIn)
+    }
+}
+
+/**
+ * [BotSessionListController] over the Harness T1 opened on [sidecar]: none
+ * is opened here, since NewHarness makes the Harness it opens the Sidecar's
+ * foreground one. An exception of the sdk's is a failure with its words;
+ * nothing of a session is logged.
+ */
+private class SdkBotSessionListController(
+    private val sidecar: Sidecar,
+    private val worker: ExecutorService,
+    private val harnesses: BotHarnessHolder,
+    private val verified: () -> Boolean,
+) : BotSessionListController {
+    @Volatile
+    private var closed = false
+
+    override val device: String = runCatching { sidecar.sidecarId?.idStr }.getOrNull().orEmpty()
+
+    override fun runs(answer: (BotRead<List<BotSessionRun>?>) -> Unit) = read(answer) {
+        harnesses.harnessOf(sidecar)?.let { BotSessionListJson.runs(it.runs(BotSessionListJson.RUNS_ALL)) }
+    }
+
+    override fun agents(answer: (BotRead<List<BotHarnessAgent>?>) -> Unit) = read(answer) {
+        harnesses.harnessOf(sidecar)?.let { BotRunJson.harnessAgents(it.agents()) }
+    }
+
+    override fun models(answer: (BotRead<BotModels>) -> Unit) = read(answer) {
+        val models = sidecar.models()
+        BotRunJson.models(models.settings(), models.catalog())
+    }
+
+    override fun continuePlan(spec: BotSessionSpec, answer: (BotRead<BotSessionPlan?>) -> Unit) = read(answer) {
+        harnesses.harnessOf(sidecar)?.let { BotSessionListJson.plan(it.continuePlan(BotSessionListJson.spec(spec))) }
+    }
+
+    // the person's Switch: verified before it is sent, and its answer given whatever follows, since it can't be taken back
+    override fun continueRun(spec: BotSessionSpec, answer: (BotRead<BotSessionContinued?>) -> Unit) {
+        worker.executeOrDrop {
+            val result: BotRead<BotSessionContinued?> = try {
+                val harness = harnesses.harnessOf(sidecar)
+                when {
+                    closed || !verified() -> BotRead.Failed("")
+                    harness == null -> BotRead.Ok(null)
+                    else -> {
+                        val runId = harness.continue_(BotSessionListJson.spec(spec)).orEmpty()
+                        val agents = runCatching { BotRunJson.harnessAgents(harness.agents()) }.getOrDefault(listOf())
+                        BotRead.Ok(BotSessionContinued(runId, BotSessionListJson.agentOf(agents, runId)))
+                    }
+                }
+            } catch (e: Throwable) {
+                BotRead.Failed(e.message.orEmpty())
+            }
+            runCatching { answer(result) }
+        }
+    }
+
+    override fun close() {
+        closed = true
+    }
+
+    // a read: verified before the call and again after it
+    private fun <T> read(answer: (BotRead<T>) -> Unit, call: () -> T) {
+        worker.executeOrDrop {
+            val result = try {
+                if (closed || !verified()) {
+                    BotRead.Failed("")
+                } else {
+                    val value = call()
+                    if (closed || !verified()) BotRead.Failed("") else BotRead.Ok(value)
+                }
+            } catch (e: Throwable) {
+                BotRead.Failed(e.message.orEmpty())
+            }
+            runCatching { answer(result) }
+        }
+    }
+}
