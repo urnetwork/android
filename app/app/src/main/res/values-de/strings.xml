@@ -1740,6 +1740,7 @@
     <string name="verification_code_sent_2">Bestätigungscode gesendet.</string>
     <string name="verified_project_on">Verifiziertes Projekt auf %1$s</string>
     <string name="verify_error">Etwas ist schiefgelaufen. Versuche es erneut.</string>
+    <string name="verify_input_invalid">Es gab ein Problem bei der Authentifizierung deines Bestätigungscodes.</string>
     <string name="verify_seeker">Seeker verifizieren</string>
     <string name="verify_seeker_token_btn">Seeker Vorbestellungs-Token verifizieren</string>
     <string name="verify_send_error">Fehler</string>

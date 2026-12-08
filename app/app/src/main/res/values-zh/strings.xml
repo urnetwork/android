@@ -1740,6 +1740,7 @@
     <string name="verification_code_sent_2">验证码已发送。</string>
     <string name="verified_project_on">在 %1$s 上已验证的项目</string>
     <string name="verify_error">出了些问题。再试一次。</string>
+    <string name="verify_input_invalid">验证您的验证码时出现问题。</string>
     <string name="verify_seeker">验证 Seeker</string>
     <string name="verify_seeker_token_btn">验证 Seeker 预售代币</string>
     <string name="verify_send_error">错误</string>

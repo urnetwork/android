@@ -1740,6 +1740,7 @@
     <string name="verification_code_sent_2">کد تأیید ارسال شد.</string>
     <string name="verified_project_on">پروژهٔ تأییدشده در %1$s</string>
     <string name="verify_error">مشکلی پیش آمد. دوباره امتحان کنید.</string>
+    <string name="verify_input_invalid">هنگام بررسی کد تأیید شما مشکلی پیش آمد.</string>
     <string name="verify_seeker">تأیید Seeker</string>
     <string name="verify_seeker_token_btn">تأیید توکن پیش‌خرید Seeker</string>
     <string name="verify_send_error">خطا</string>

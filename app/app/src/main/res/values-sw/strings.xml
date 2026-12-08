@@ -1740,6 +1740,7 @@
     <string name="verification_code_sent_2">Nambari ya uthibitisho imetumwa.</string>
     <string name="verified_project_on">Mradi uliothibitishwa kwenye %1$s</string>
     <string name="verify_error">Kuna kitu kilienda vibaya. Jaribu tena.</string>
+    <string name="verify_input_invalid">Kulikuwa na tatizo katika kuthibitisha nambari yako ya uthibitisho.</string>
     <string name="verify_seeker">Thibitisha Seeker</string>
     <string name="verify_seeker_token_btn">Thibitisha Tokeni ya Agizo la Mapema la Seeker</string>
     <string name="verify_send_error">Hitilafu</string>

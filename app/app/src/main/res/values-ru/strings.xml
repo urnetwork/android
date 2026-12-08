@@ -1740,6 +1740,7 @@
     <string name="verification_code_sent_2">Код подтверждения отправлен.</string>
     <string name="verified_project_on">Проверенный проект на %1$s</string>
     <string name="verify_error">Что-то пошло не так. Попробуйте еще раз.</string>
+    <string name="verify_input_invalid">Возникла проблема с подтверждением вашего кода.</string>
     <string name="verify_seeker">Подтвердить Seeker</string>
     <string name="verify_seeker_token_btn">Проверить токен Seeker Pre-Order</string>
     <string name="verify_send_error">Ошибка</string>

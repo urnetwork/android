@@ -1740,6 +1740,7 @@
     <string name="verification_code_sent_2">Kod weryfikacyjny został wysłany.</string>
     <string name="verified_project_on">Zweryfikowany projekt na %1$s</string>
     <string name="verify_error">Coś poszło nie tak. Spróbuj ponownie.</string>
+    <string name="verify_input_invalid">Wystąpił problem z uwierzytelnieniem twojego kodu weryfikacyjnego.</string>
     <string name="verify_seeker">Zweryfikuj Seeker</string>
     <string name="verify_seeker_token_btn">Zweryfikuj token zamówienia przedpremierowego Seeker</string>
     <string name="verify_send_error">Błąd</string>

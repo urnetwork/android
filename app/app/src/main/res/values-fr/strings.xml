@@ -1740,6 +1740,7 @@
     <string name="verification_code_sent_2">Code de vérification envoyé.</string>
     <string name="verified_project_on">Projet vérifié sur %1$s</string>
     <string name="verify_error">Quelque chose s\'est mal passé. Réessayez.</string>
+    <string name="verify_input_invalid">Un problème est survenu lors de l\'authentification de votre code de vérification.</string>
     <string name="verify_seeker">Vérifier Seeker</string>
     <string name="verify_seeker_token_btn">Vérifier le jeton de précommande Seeker</string>
     <string name="verify_send_error">Erreur</string>

@@ -1740,6 +1740,7 @@
     <string name="verification_code_sent_2">Ο κωδικός επαλήθευσης στάλθηκε.</string>
     <string name="verified_project_on">Επαληθευμένο έργο στο %1$s</string>
     <string name="verify_error">Κάτι πήγε στραβά. Δοκιμάστε ξανά.</string>
+    <string name="verify_input_invalid">Υπήρξε πρόβλημα με την επαλήθευση του κωδικού σας.</string>
     <string name="verify_seeker">Επαλήθευση Seeker</string>
     <string name="verify_seeker_token_btn">Επαληθεύστε το Seeker Pre-Order Token</string>
     <string name="verify_send_error">Σφάλμα</string>
