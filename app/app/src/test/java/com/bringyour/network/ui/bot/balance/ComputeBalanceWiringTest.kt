@@ -24,7 +24,9 @@ class ComputeBalanceWiringTest {
         assertTrue(screen.contains("LifecycleResumeEffect(viewModel) {"))
         assertTrue(screen.contains("viewModel.setVisible(true)"))
         assertTrue(screen.contains("onPauseOrDispose { viewModel.setVisible(false) }"))
-        assertTrue(screen.contains("ComputeBalanceCard(state, onRetry = viewModel::retry)"))
+        // T7's card shows the balance part of its state, with Try again over the reads that failed
+        assertTrue(screen.contains("ComputeBalanceCard(computeCardState(ui.account), onRetry = actions::retry, held = ui.account.heldAndPromo())"))
+        assertTrue(screen.contains("override fun retry() = model.retry()"))
         val card = screen.substringAfter("private fun ComputeBalanceCard(", "")
             .substringBefore("private fun ComputeBalanceUnavailable(")
         assertTrue(card.contains("R.string.account_compute_balance"))

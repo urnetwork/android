@@ -1,0 +1,370 @@
+package com.bringyour.network.ui.bot.balance
+
+import com.bringyour.network.sidecar.SidecarHostState
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
+import org.junit.Test
+
+/**
+ * T7's state machine over a fake Compute(): every call is recorded and
+ * answered by the test, and every answer reaches the model through the
+ * posted queue, as the main thread would run it. Nothing here loads the sdk.
+ */
+class ComputeScreenModelTest {
+
+    private class FakeCompute : ComputeController {
+        val calls = mutableListOf<String>()
+        private val pending = mutableMapOf<String, ArrayDeque<(ComputeRead<*>) -> Unit>>()
+
+        @Suppress("UNCHECKED_CAST")
+        private fun <T> hold(call: String, answer: (ComputeRead<T>) -> Unit) {
+            calls += call
+            pending.getOrPut(call) { ArrayDeque() }.addLast { answer(it as ComputeRead<T>) }
+        }
+
+        fun waiting(call: String): Int = pending[call]?.size ?: 0
+
+        fun answer(call: String, read: ComputeRead<*>) = pending.getValue(call).removeFirst()(read)
+
+        override fun balance(answer: (ComputeRead<ComputeAccount>) -> Unit) = hold("balance", answer)
+        override fun spend(by: String, answer: (ComputeRead<ComputeSpend>) -> Unit) = hold("spend:$by", answer)
+        override fun terms(answer: (ComputeRead<ComputeTerms>) -> Unit) = hold("terms", answer)
+        override fun packs(answer: (ComputeRead<List<ComputePack>>) -> Unit) = hold("packs", answer)
+        override fun checkout(request: ComputeCheckoutRequest, answer: (ComputeRead<String>) -> Unit) =
+            hold("checkout:$request", answer)
+        override fun redeem(code: String, answer: (ComputeRead<ComputeRedemption>) -> Unit) = hold("redeem:$code", answer)
+        override fun setThreshold(on: Boolean, answer: (ComputeRead<Unit>) -> Unit) = hold("threshold:$on", answer)
+        override fun stopMonthly(answer: (ComputeRead<Unit>) -> Unit) = hold("stopMonthly", answer)
+        override fun acceptTerms(version: Long, answer: (ComputeRead<Unit>) -> Unit) = hold("accept:$version", answer)
+        override fun close() {
+            calls += "close"
+        }
+    }
+
+    // posted blocks run in order when the test says, as the main thread would
+    private val posted = ArrayDeque<() -> Unit>()
+    private val model = ComputeScreenModel(post = { posted += it }, settings = ComputeScreenSettings(redeemCodeMaxCharCount = 12))
+
+    private fun drain() {
+        while (posted.isNotEmpty()) posted.removeFirst()()
+    }
+
+    private val days = listOf("2026-12-02", "2026-12-03", "2026-12-04", "2026-12-05", "2026-12-06", "2026-12-07", "2026-12-08")
+
+    private fun account(
+        mayBuy: Boolean = true,
+        salesOpen: Boolean = true,
+        threshold: ComputeThreshold? = ComputeThreshold(false, 5_000_000_000, 20, 100_000_000_000, ""),
+        monthly: ComputeMonthly? = null,
+    ) = ComputeAccount(
+        balanceNanoUsd = 12_400_000_000,
+        availableNanoUsd = 11_900_000_000,
+        heldNanoUsd = 500_000_000,
+        promoNanoUsd = 0,
+        state = ComputeAccountState.ACTIVE,
+        threshold = threshold,
+        monthly = monthly,
+        mayBuy = mayBuy,
+        salesOpen = salesOpen,
+        atRiskEnclaveCount = 0,
+    )
+
+    private val spend = ComputeSpend(days = days, firstChargeDay = "2026-11-20", heldNanoUsd = 0, lines = listOf())
+
+    private fun terms(mayAccept: Boolean = true, accepted: Boolean = false, current: Boolean = false) = ComputeTerms(
+        clauseVersion = 3,
+        clauseText = "Searches go to the search provider with the query alone.",
+        accepted = listOf(),
+        mayAccept = mayAccept,
+        searchAccepted = accepted,
+        searchCurrent = current,
+    )
+
+    // shown over compute, with every read answered
+    private fun ready(compute: FakeCompute, account: ComputeAccount = account(), terms: ComputeTerms = terms()) {
+        model.setTarget(SidecarHostState.Online, compute)
+        model.setVisible(true)
+        compute.answer("balance", ComputeRead.Ok(account))
+        compute.answer("spend:model", ComputeRead.Ok(spend))
+        compute.answer("spend:agent", ComputeRead.Ok(spend))
+        compute.answer("terms", ComputeRead.Ok(terms))
+        drain()
+        compute.calls.clear()
+    }
+
+    @Test
+    fun readsEverythingOnlyWhileItShowsAndAgainAtEachAppearance() {
+        val compute = FakeCompute()
+        model.setTarget(SidecarHostState.Online, compute)
+        // not shown: nothing is read
+        assertEquals(listOf<String>(), compute.calls)
+        model.setVisible(true)
+        assertEquals(listOf("balance", "spend:model", "spend:agent", "terms"), compute.calls)
+        assertEquals(ComputePart.Loading, model.ui.account)
+        compute.answer("balance", ComputeRead.Ok(account()))
+        compute.answer("spend:model", ComputeRead.Ok(spend))
+        compute.answer("spend:agent", ComputeRead.Failed(""))
+        compute.answer("terms", ComputeRead.Refused("forbidden"))
+        drain()
+        assertEquals(ComputePart.Ready(account()), model.ui.account)
+        assertEquals(ComputePart.Ready(spend), model.ui.spendByModel)
+        assertEquals(ComputePart.Failed(""), model.ui.spendByAgent)
+        assertEquals(ComputePart.Failed("forbidden"), model.ui.terms)
+        compute.calls.clear()
+        // a purchase in the browser shows when the person comes back (AN-7: no change listener)
+        model.setVisible(false)
+        assertEquals(listOf<String>(), compute.calls)
+        model.setVisible(true)
+        assertEquals(listOf("balance", "spend:model", "spend:agent", "terms"), compute.calls)
+        // what shows stays while it is read again; a failure shows loading on the way
+        assertEquals(ComputePart.Ready(account()), model.ui.account)
+        assertEquals(ComputePart.Loading, model.ui.spendByAgent)
+    }
+
+    @Test
+    fun retryReadsAgainOnlyWhatFailed() {
+        val compute = FakeCompute()
+        model.setTarget(SidecarHostState.Online, compute)
+        model.setVisible(true)
+        compute.answer("balance", ComputeRead.Failed(""))
+        compute.answer("spend:model", ComputeRead.Ok(spend))
+        compute.answer("spend:agent", ComputeRead.Ok(spend))
+        compute.answer("terms", ComputeRead.Ok(terms()))
+        drain()
+        compute.calls.clear()
+        model.retry()
+        assertEquals(listOf("balance"), compute.calls)
+        assertEquals(ComputePart.Loading, model.ui.account)
+        // a read on its way is not asked twice
+        model.retry()
+        assertEquals(listOf("balance"), compute.calls)
+    }
+
+    @Test
+    fun anAnswerForAnEarlierSidecarIsDropped() {
+        val first = FakeCompute()
+        val second = FakeCompute()
+        model.setTarget(SidecarHostState.Online, first)
+        model.setVisible(true)
+        model.setTarget(SidecarHostState.Online, second)
+        assertEquals(listOf("balance", "spend:model", "spend:agent", "terms"), second.calls)
+        first.answer("balance", ComputeRead.Ok(account()))
+        drain()
+        assertEquals(ComputePart.Loading, model.ui.account)
+        second.answer("balance", ComputeRead.Ok(account(mayBuy = false)))
+        drain()
+        assertEquals(ComputePart.Ready(account(mayBuy = false)), model.ui.account)
+    }
+
+    @Test
+    fun theHostsStateShowsAndASignOutForgetsWhatWasHeld() {
+        val compute = FakeCompute()
+        ready(compute)
+        // paused: what the screen holds stays under the host's words
+        model.setTarget(SidecarHostState.Paused, compute)
+        assertEquals(SidecarHostState.Paused, model.ui.host)
+        assertEquals(ComputePart.Ready(account()), model.ui.account)
+        // back: read again
+        model.setTarget(SidecarHostState.Online, compute)
+        assertNull(model.ui.host)
+        assertEquals(listOf("balance", "spend:model", "spend:agent", "terms"), compute.calls)
+        // signed out: nothing of the network's is kept
+        model.setTarget(SidecarHostState.NotSignedIn, null)
+        assertEquals(ComputeUi(host = SidecarHostState.NotSignedIn), model.ui)
+    }
+
+    @Test
+    fun addCreditOpensCheckoutsHttpsUrlOnce() {
+        val compute = FakeCompute()
+        ready(compute)
+        model.openAddCredit()
+        assertEquals(listOf("packs"), compute.calls)
+        val packs = listOf(ComputePack(10, false), ComputePack(25, false), ComputePack(25, true))
+        compute.answer("packs", ComputeRead.Ok(packs))
+        drain()
+        assertEquals(ComputeSheet.AddCredit(packs = ComputePart.Ready(packs)), model.ui.sheet)
+        // a pack not offered is not bought
+        model.checkout(ComputePack(500, false))
+        assertEquals(listOf("packs"), compute.calls)
+        // auto-renew turned on in the same act
+        model.setCheckoutThreshold(true)
+        model.checkout(ComputePack(10, false))
+        val request = ComputeCheckoutRequest.Pack(10, threshold = true)
+        assertEquals("checkout:$request", compute.calls.last())
+        assertEquals(true, (model.ui.sheet as ComputeSheet.AddCredit).opening)
+        // the sheet waits for the url: it does not close mid-way
+        model.dismissSheet()
+        assertTrue(model.ui.sheet is ComputeSheet.AddCredit)
+        compute.answer("checkout:$request", ComputeRead.Ok("https://checkout.test/pay/cs_test_1"))
+        drain()
+        assertNull(model.ui.sheet)
+        assertEquals("https://checkout.test/pay/cs_test_1", model.ui.openUrl)
+        model.urlOpened()
+        assertNull(model.ui.openUrl)
+        // the monthly plan is its own request
+        model.openAddCredit()
+        compute.answer("packs", ComputeRead.Ok(packs))
+        drain()
+        model.checkout(ComputePack(25, true))
+        assertEquals("checkout:${ComputeCheckoutRequest.Monthly(25)}", compute.calls.last())
+    }
+
+    @Test
+    fun aCheckoutUrlThatIsNotHttpsOrARefusalStaysOnTheSheet() {
+        val compute = FakeCompute()
+        ready(compute)
+        model.openAddCredit()
+        val packs = listOf(ComputePack(10, false))
+        compute.answer("packs", ComputeRead.Ok(packs))
+        drain()
+        val request = ComputeCheckoutRequest.Pack(10, threshold = false)
+        for (url in listOf("http://checkout.test/pay", "intent://checkout.test/pay", "https:///pay", "not a url")) {
+            model.checkout(ComputePack(10, false))
+            compute.answer("checkout:$request", ComputeRead.Ok(url))
+            drain()
+            assertEquals(url, ComputeSheet.AddCredit(packs = ComputePart.Ready(packs), error = ""), model.ui.sheet)
+            assertNull(model.ui.openUrl)
+        }
+        model.checkout(ComputePack(10, false))
+        compute.answer("checkout:$request", ComputeRead.Refused("sales_closed"))
+        drain()
+        assertEquals(ComputeSheet.AddCredit(packs = ComputePart.Ready(packs), error = "sales_closed"), model.ui.sheet)
+    }
+
+    @Test
+    fun oneWhoMayNotBuyIsOfferedNothingToBuyOrChange() {
+        for (account in listOf(account(mayBuy = false), account(salesOpen = false))) {
+            val compute = FakeCompute()
+            ready(compute, account = account)
+            model.openAddCredit()
+            model.openRedeem()
+            model.setThreshold(true)
+            model.stopMonthly()
+            assertNull(model.ui.sheet)
+            assertEquals(listOf<String>(), compute.calls)
+        }
+    }
+
+    @Test
+    fun redeemSendsTheCodeTrimmedAndReadsTheBalanceAndSpendAgain() {
+        val compute = FakeCompute()
+        ready(compute)
+        model.openRedeem()
+        // the field holds settings' longest code
+        model.editCode("SPRING-2026-EXTRA")
+        assertEquals("SPRING-2026-", (model.ui.sheet as ComputeSheet.Redeem).code)
+        model.editCode("  SPRING-26 ")
+        model.redeem()
+        assertEquals(listOf("redeem:SPRING-26"), compute.calls)
+        compute.answer("redeem:SPRING-26", ComputeRead.Refused("code_unknown"))
+        drain()
+        assertEquals(ComputeSheet.Redeem(code = "  SPRING-26 ", error = "code_unknown"), model.ui.sheet)
+        model.editCode("SPRING-27")
+        assertNull((model.ui.sheet as ComputeSheet.Redeem).error)
+        model.redeem()
+        val redemption = ComputeRedemption(creditNanoUsd = 5_000_000_000, expireTime = "2027-01-08T00:00:00Z")
+        compute.answer("redeem:SPRING-27", ComputeRead.Ok(redemption))
+        drain()
+        assertNull(model.ui.sheet)
+        assertEquals(ComputeNotice.Redeemed(redemption), model.ui.notice)
+        assertEquals(listOf("redeem:SPRING-26", "redeem:SPRING-27", "balance", "spend:model"), compute.calls)
+        // an empty code is not sent
+        model.openRedeem()
+        model.editCode("   ")
+        model.redeem()
+        assertEquals(4, compute.calls.size)
+    }
+
+    @Test
+    fun autoRenewWithoutASavedCardOpensAddCreditWithItOn() {
+        val compute = FakeCompute()
+        ready(compute)
+        model.setThreshold(true)
+        assertEquals(listOf("threshold:true"), compute.calls)
+        assertTrue(model.ui.changingAutoRenew)
+        // one change at a time
+        model.setThreshold(true)
+        assertEquals(1, compute.waiting("threshold:true"))
+        compute.answer("threshold:true", ComputeRead.Refused(ComputeJson.REFUSAL_CARD_REQUIRED))
+        drain()
+        assertEquals(ComputeSheet.AddCredit(threshold = true, cardRequired = true), model.ui.sheet)
+        assertEquals(listOf("threshold:true", "packs"), compute.calls)
+    }
+
+    @Test
+    fun anAutoRenewChangeRefusedOrTakenReadsTheBalanceAgain() {
+        val compute = FakeCompute()
+        ready(compute, account = account(threshold = ComputeThreshold(true, 5_000_000_000, 20, 100_000_000_000, "")))
+        model.setThreshold(false)
+        compute.answer("threshold:false", ComputeRead.Refused("forbidden"))
+        drain()
+        assertEquals(ComputeNotice.Refused(ComputeAct.AUTO_RENEW, "forbidden"), model.ui.notice)
+        assertEquals(listOf("threshold:false", "balance"), compute.calls)
+        compute.answer("balance", ComputeRead.Ok(account()))
+        drain()
+        model.setThreshold(true)
+        compute.answer("threshold:true", ComputeRead.Ok(Unit))
+        drain()
+        assertNull(model.ui.notice)
+        assertEquals("balance", compute.calls.last())
+    }
+
+    @Test
+    fun endingTheMonthlyPlanReadsTheBalanceAgain() {
+        val compute = FakeCompute()
+        ready(compute, account = account(monthly = ComputeMonthly(on = true, credits = 25)))
+        model.stopMonthly()
+        compute.answer("stopMonthly", ComputeRead.Failed(""))
+        drain()
+        assertEquals(ComputeNotice.Refused(ComputeAct.MONTHLY, ""), model.ui.notice)
+        assertEquals(listOf("stopMonthly", "balance"), compute.calls)
+        model.dismissNotice()
+        assertNull(model.ui.notice)
+    }
+
+    @Test
+    fun theSearchClauseIsAcceptedAtTheVersionShownByOneWhoMay() {
+        val compute = FakeCompute()
+        ready(compute)
+        model.acceptTerms()
+        assertEquals(listOf("accept:3"), compute.calls)
+        assertTrue(model.ui.accepting)
+        compute.answer("accept:3", ComputeRead.Refused(ComputeJson.REFUSAL_TERMS_CHANGED))
+        drain()
+        // changed meanwhile: the new text is read for the person to read first
+        assertEquals(ComputeNotice.Refused(ComputeAct.ACCEPT, ComputeJson.REFUSAL_TERMS_CHANGED), model.ui.notice)
+        assertEquals(listOf("accept:3", "terms"), compute.calls)
+        // a member who may not accept, and a clause accepted at this version, send nothing
+        for (shown in listOf(terms(mayAccept = false), terms(accepted = true, current = true))) {
+            val other = FakeCompute()
+            ready(other, terms = shown)
+            model.acceptTerms()
+            assertEquals(listOf<String>(), other.calls)
+        }
+    }
+
+    @Test
+    fun theSpendWindowIsThePersonsChoiceAndOutlivesASidecarChange() {
+        val compute = FakeCompute()
+        ready(compute)
+        model.setWindow(ComputeWindow.ALL)
+        model.setTarget(SidecarHostState.Online, FakeCompute())
+        assertEquals(ComputeWindow.ALL, model.ui.window)
+        assertEquals(ComputePart.Loading, model.ui.account)
+    }
+
+    @Test
+    fun aClosedModelAsksNothingAndDropsWhatArrives() {
+        val compute = FakeCompute()
+        model.setTarget(SidecarHostState.Online, compute)
+        model.setVisible(true)
+        model.close()
+        compute.answer("balance", ComputeRead.Ok(account()))
+        drain()
+        assertEquals(ComputePart.Loading, model.ui.account)
+        model.retry()
+        model.openRedeem()
+        assertEquals(4, compute.calls.size)
+    }
+}
