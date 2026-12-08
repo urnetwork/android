@@ -380,8 +380,10 @@ class HotspotProxyDevicesWiringTest {
         assertInOrder("openDevice", body(viewModel, "fun openDevice("),
             "if (focusSeen.deviceOpened(device.deviceId, devices)) { proxyVc?.setFocusDeviceId(\"\") }",
             "sheet = HotspotProxyDeviceSheetFlow.opened(")
-        assertInOrder("update", body(viewModel, "private fun update("),
-            "devices = hotspotProxyDevicesUi(vc)", "focusSeen.devicesChanged(devices)")
+        // read off the main thread, then published with the focus's check
+        assertTrue(body(viewModel, "private fun readProxy(").contains("devices = hotspotProxyDevicesUi(vc)"))
+        assertInOrder("publish", body(viewModel, "private fun publish("),
+            "devices = reading.devices", "focusSeen.devicesChanged(devices)")
         assertEquals(2, count(viewModel, "setFocusDeviceId("))
     }
 
