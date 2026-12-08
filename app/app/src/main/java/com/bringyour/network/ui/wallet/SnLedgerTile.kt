@@ -295,6 +295,8 @@ fun SnLedgerClaimDialog(
     formatAlpha: (Long) -> String,
     shortSs58: (String) -> String,
     explorerTxUrl: (String) -> String,
+    // the TAO the gas top-up asks for the claims still to send (EarningsViewModel.claimGasTopUpTao)
+    gasTopUpTao: (Int) -> Double,
     // every pool of the latest read (snLedgerPools), which names the rows as the tile does
     pools: List<SnLedgerPool> = emptyList(),
     // the session's v1 claim is in flight: Claim waits for it, as the gas key sends one
@@ -331,10 +333,11 @@ fun SnLedgerClaimDialog(
                     claimHeld = claimHeld
                 )
                 is SnLedgerClaimDialogState.NeedsGas -> NeedsGasContent(
-                    state = ClaimDialogState.NeedsGas(state.gasKey, state.gasTao, state.totalRao),
+                    state = ClaimDialogState.NeedsGas(state.gasKey, state.gasTao, state.totalRao, state.pendingClaimCount),
                     onDismiss = onDismiss,
                     onRetry = onRetry,
-                    formatAlpha = formatAlpha
+                    formatAlpha = formatAlpha,
+                    gasTopUpTao = gasTopUpTao
                 )
                 is SnLedgerClaimDialogState.Sending -> LedgerProgressContent(
                     progress = state.progress,
@@ -668,7 +671,8 @@ private fun SnLedgerClaimDialogSendingPreview() {
                 onRetry = {},
                 formatAlpha = { EarningsFormat.alpha(it) },
                 shortSs58 = { com.bringyour.network.utils.Ss58.short(it) },
-                explorerTxUrl = { "" }
+                explorerTxUrl = { "" },
+                gasTopUpTao = { 0.04 }
             )
         }
     }

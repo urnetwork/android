@@ -158,7 +158,7 @@ class SnLedgerClaimTest {
         clock: Clock = Clock(),
     ): SnLedgerFlow =
         CoroutineScope(Dispatchers.Unconfined).let { scope ->
-            SnLedgerFlow(scope, { hasWallet }, { transferFloorRao }, SnClaimHolder(scope, clock::sleep)).also { it.reset(source) }
+            SnLedgerFlow(scope, { hasWallet }, { transferFloorRao }, SnClaimHolder(scope, clock::sleep), TestClaimGasRules).also { it.reset(source) }
         }
 
     private fun pending(account: SnLedgerAccountState) =
@@ -279,7 +279,7 @@ class SnLedgerClaimTest {
             it.copy(status = SnLedgerClaimStatus.STILL_CLAIMABLE, message = "needs_gas: balance 0 below 0.0025 TAO")
         }
         assertEquals(
-            SnLedgerClaimDialogState.NeedsGas(gasKey, 0.0004, pool1.claimableRao + pool2.claimableRao),
+            SnLedgerClaimDialogState.NeedsGas(gasKey, 0.0004, pool1.claimableRao + pool2.claimableRao, 2),
             snLedgerClaimFinished(short, gasKey) { 0.0004 }
         )
         // one account through: the rows, not the top-up
@@ -315,12 +315,12 @@ class SnLedgerClaimTest {
         // UX-4
         assertEquals(
             SnLedgerClaimDialogState.Ready(listOf(pool1), pool1.claimableRao, gasKey, 0.124),
-            snLedgerClaimDialog(SnLedgerLoad.Loaded(listOf(pool1, paidUp)), gasKey, 0.124)
+            snLedgerClaimDialog(SnLedgerLoad.Loaded(listOf(pool1, paidUp)), gasKey, 0.124, needsGas = false)
         )
-        // the gas balance could not be read: the SDK's preflight decides
+        // the gas balance could not be read: the sdk holds nothing, and its preflight decides
         assertEquals(
             SnLedgerClaimDialogState.Ready(listOf(pool1), pool1.claimableRao, gasKey, null),
-            snLedgerClaimDialog(SnLedgerLoad.Loaded(listOf(pool1)), gasKey, null)
+            snLedgerClaimDialog(SnLedgerLoad.Loaded(listOf(pool1)), gasKey, null, TestClaimGasRules.needsGas(false, null))
         )
     }
 
@@ -328,21 +328,21 @@ class SnLedgerClaimTest {
     fun `a gas key that cannot pay opens on the top-up`() {
         // UX-4: the existing needs-gas flow, before anything is sent
         assertEquals(
-            SnLedgerClaimDialogState.NeedsGas(gasKey, 0.001, pool1.claimableRao),
-            snLedgerClaimDialog(SnLedgerLoad.Loaded(listOf(pool1)), gasKey, 0.001)
+            SnLedgerClaimDialogState.NeedsGas(gasKey, 0.001, pool1.claimableRao, 1),
+            snLedgerClaimDialog(SnLedgerLoad.Loaded(listOf(pool1)), gasKey, 0.001, needsGas = true)
         )
         // with nothing to claim there is nothing to pay for
         assertEquals(
             SnLedgerClaimDialogState.Ready(emptyList(), 0, gasKey, 0.001),
-            snLedgerClaimDialog(SnLedgerLoad.Loaded(listOf(paidUp)), gasKey, 0.001)
+            snLedgerClaimDialog(SnLedgerLoad.Loaded(listOf(paidUp)), gasKey, 0.001, needsGas = true)
         )
     }
 
     @Test
     fun `an unreadable ledger opens on unavailable`() {
         // UX-3
-        assertEquals(SnLedgerClaimDialogState.Unavailable, snLedgerClaimDialog(SnLedgerLoad.Unavailable, gasKey, 0.124))
-        assertEquals(SnLedgerClaimDialogState.Unavailable, snLedgerClaimDialog(SnLedgerLoad.Loading, gasKey, 0.124))
+        assertEquals(SnLedgerClaimDialogState.Unavailable, snLedgerClaimDialog(SnLedgerLoad.Unavailable, gasKey, 0.124, needsGas = false))
+        assertEquals(SnLedgerClaimDialogState.Unavailable, snLedgerClaimDialog(SnLedgerLoad.Loading, gasKey, 0.124, needsGas = false))
     }
 
     // ---- the flow
@@ -462,7 +462,7 @@ class SnLedgerClaimTest {
         source.gasTao = 0.0
         source.onEvent(SnLedgerClaimEvent.Failed(1, 42, "needs_gas: balance 0"))
         source.onEvent(SnLedgerClaimEvent.Done)
-        assertEquals(SnLedgerClaimDialogState.NeedsGas(gasKey, 0.0, pool1.claimableRao), flow.dialog.value)
+        assertEquals(SnLedgerClaimDialogState.NeedsGas(gasKey, 0.0, pool1.claimableRao, 1), flow.dialog.value)
 
         // the user funds the gas key and retries
         source.gasTao = 0.05
@@ -865,18 +865,18 @@ class SnLedgerClaimTest {
     fun `the dialog's total and gas are for what the claim moves`() {
         // CTF-6: the account under the floor is listed, and the total leaves it out
         val floor = ctf.claimableRao + 1
-        val ready = snLedgerClaimDialog(SnLedgerLoad.Loaded(listOf(pool1, ctf)), gasKey, 0.124, floor)
+        val ready = snLedgerClaimDialog(SnLedgerLoad.Loaded(listOf(pool1, ctf)), gasKey, 0.124, needsGas = false, transferFloorRao = floor)
         assertEquals(SnLedgerClaimDialogState.Ready(listOf(pool1, ctf), pool1.claimableRao, gasKey, 0.124, transferFloorRao = floor), ready)
         assertEquals(listOf(pool1), (ready as SnLedgerClaimDialogState.Ready).takes)
         // the gas top-up asks only for what can move
         assertEquals(
-            SnLedgerClaimDialogState.NeedsGas(gasKey, 0.001, pool1.claimableRao),
-            snLedgerClaimDialog(SnLedgerLoad.Loaded(listOf(pool1, ctf)), gasKey, 0.001, floor)
+            SnLedgerClaimDialogState.NeedsGas(gasKey, 0.001, pool1.claimableRao, 1),
+            snLedgerClaimDialog(SnLedgerLoad.Loaded(listOf(pool1, ctf)), gasKey, 0.001, needsGas = true, transferFloorRao = floor)
         )
         // with no price, the whole claimable, as before
         assertEquals(
             SnLedgerClaimDialogState.Ready(listOf(pool1, ctf), pool1.claimableRao + ctf.claimableRao, gasKey, 0.124),
-            snLedgerClaimDialog(SnLedgerLoad.Loaded(listOf(pool1, ctf)), gasKey, 0.124, 0)
+            snLedgerClaimDialog(SnLedgerLoad.Loaded(listOf(pool1, ctf)), gasKey, 0.124, needsGas = false, transferFloorRao = 0)
         )
     }
 
@@ -885,7 +885,7 @@ class SnLedgerClaimTest {
         // CTF-6: no claim the runtime would refuse, alone or beside another pool
         val small = pool1.copy(claimableRao = 48_025_660)
         for (accounts in listOf(listOf(small), listOf(small, ctf))) {
-            val ready = snLedgerClaimDialog(SnLedgerLoad.Loaded(accounts), gasKey, 0.001, 100_000_000)
+            val ready = snLedgerClaimDialog(SnLedgerLoad.Loaded(accounts), gasKey, 0.001, needsGas = true, transferFloorRao = 100_000_000)
             assertEquals(SnLedgerClaimDialogState.Ready(accounts, 0, gasKey, 0.001, transferFloorRao = 100_000_000), ready)
             assertEquals(emptyList<SnLedgerAccountState>(), (ready as SnLedgerClaimDialogState.Ready).takes)
         }
@@ -948,7 +948,7 @@ class SnLedgerClaimTest {
         val floor = pending(ctf).copy(status = SnLedgerClaimStatus.UNDER_FLOOR, message = "not_claimable: AmountTooLow: x")
         val unavailable = SnLedgerClaimProgress(2, 0, 0, SnLedgerClaimStatus.POOL_UNAVAILABLE, null, "ledger_unavailable: x")
         assertEquals(
-            SnLedgerClaimDialogState.NeedsGas(gasKey, 0.0004, pool1.claimableRao),
+            SnLedgerClaimDialogState.NeedsGas(gasKey, 0.0004, pool1.claimableRao, 1),
             snLedgerClaimFinished(listOf(short, floor, unavailable), gasKey) { 0.0004 }
         )
         // nothing the claim could take: the rows, not the top-up
@@ -964,12 +964,12 @@ class SnLedgerClaimTest {
         val unavailable = listOf(SnLedgerPool(ctfNoId))
         assertEquals(
             SnLedgerClaimDialogState.Ready(listOf(pool1), pool1.claimableRao, gasKey, 0.124, unavailable),
-            snLedgerClaimDialog(SnLedgerLoad.Loaded(listOf(pool1), unavailable), gasKey, 0.124)
+            snLedgerClaimDialog(SnLedgerLoad.Loaded(listOf(pool1), unavailable), gasKey, 0.124, needsGas = false)
         )
         // nothing readable to claim: the dialog still names them, and asks for no gas
         assertEquals(
             SnLedgerClaimDialogState.Ready(emptyList(), 0, gasKey, 0.001, unavailable),
-            snLedgerClaimDialog(SnLedgerLoad.Loaded(emptyList(), unavailable), gasKey, 0.001)
+            snLedgerClaimDialog(SnLedgerLoad.Loaded(emptyList(), unavailable), gasKey, 0.001, needsGas = true)
         )
     }
 
@@ -1400,7 +1400,7 @@ class SnLedgerClaimTest {
             SnLedgerClaimEvent.Failed(ctfNoId, 3, message),
         )
         assertEquals(
-            SnLedgerClaimDialogState.NeedsGas(gasKey, 0.004, pool1.claimableRao + ctf.claimableRao),
+            SnLedgerClaimDialogState.NeedsGas(gasKey, 0.004, pool1.claimableRao + ctf.claimableRao, 2),
             snLedgerClaimFinished(after, gasKey) { 0.004 }
         )
     }
@@ -1419,12 +1419,12 @@ class SnLedgerClaimTest {
             pending(ctf).copy(status = SnLedgerClaimStatus.STILL_CLAIMABLE, message = message),
         )
         assertEquals(
-            SnLedgerClaimDialogState.NeedsGas(gasKey, 0.004, pool1.claimableRao),
+            SnLedgerClaimDialogState.NeedsGas(gasKey, 0.004, pool1.claimableRao, 1),
             runBlocking { snLedgerClaimFinished(rows, gasKey, floor) { 0.004 } }
         )
         // without a floor every account counts, as before
         assertEquals(
-            SnLedgerClaimDialogState.NeedsGas(gasKey, 0.004, pool1.claimableRao + ctf.claimableRao),
+            SnLedgerClaimDialogState.NeedsGas(gasKey, 0.004, pool1.claimableRao + ctf.claimableRao, 2),
             runBlocking { snLedgerClaimFinished(rows, gasKey) { 0.004 } }
         )
 
@@ -1432,7 +1432,7 @@ class SnLedgerClaimTest {
         var relayFloor = floor
         val source = sourceWith(pool1, ctf)
         val flow = CoroutineScope(Dispatchers.Unconfined).let { scope ->
-            SnLedgerFlow(scope, { true }, { relayFloor }, SnClaimHolder(scope, Clock()::sleep)).also { it.reset(source) }
+            SnLedgerFlow(scope, { true }, { relayFloor }, SnClaimHolder(scope, Clock()::sleep), TestClaimGasRules).also { it.reset(source) }
         }
         flow.open()
         val ready = flow.dialog.value as SnLedgerClaimDialogState.Ready
@@ -1447,7 +1447,7 @@ class SnLedgerClaimTest {
         source.onEvent(SnLedgerClaimEvent.Failed(1, 42, message))
         source.onEvent(SnLedgerClaimEvent.Failed(ctfNoId, 3, message))
         source.onEvent(SnLedgerClaimEvent.Done)
-        assertEquals(SnLedgerClaimDialogState.NeedsGas(gasKey, 0.004, pool1.claimableRao), flow.dialog.value)
+        assertEquals(SnLedgerClaimDialogState.NeedsGas(gasKey, 0.004, pool1.claimableRao, 1), flow.dialog.value)
     }
 
     @Test
@@ -1501,7 +1501,7 @@ class SnLedgerClaimTest {
         ).fold(start) { rows, event -> snLedgerClaimProgressAfter(rows, event) }
         assertFalse(after.last().amountKnown)
         assertEquals(
-            SnLedgerClaimDialogState.NeedsGas(gasKey, 0.004, 0),
+            SnLedgerClaimDialogState.NeedsGas(gasKey, 0.004, 0, 1),
             runBlocking { snLedgerClaimFinished(after, gasKey) { 0.004 } }
         )
     }
@@ -1627,7 +1627,7 @@ class SnLedgerClaimTest {
         val device = Any()
         val source = sourceWith(pool1, ctf)
         val firstScope = CoroutineScope(Dispatchers.Unconfined)
-        val first = SnLedgerFlow(firstScope, { true }, { 0 }, claims).also { it.reset(source, device) }
+        val first = SnLedgerFlow(firstScope, { true }, { 0 }, claims, TestClaimGasRules).also { it.reset(source, device) }
         first.open()
         first.claim()
         assertEquals(1, source.claims)
@@ -1641,7 +1641,7 @@ class SnLedgerClaimTest {
         // finds it claimed)
         val next = sourceWith(pool1, ctf)
         next.winAnswers = listOf(listOf(win), listOf(win), emptyList())
-        val second = SnLedgerFlow(CoroutineScope(Dispatchers.Unconfined), { true }, { 0 }, claims).also { it.reset(next, device) }
+        val second = SnLedgerFlow(CoroutineScope(Dispatchers.Unconfined), { true }, { 0 }, claims, TestClaimGasRules).also { it.reset(next, device) }
         runBlocking {
             second.refresh()
             second.refreshWins()
@@ -1706,7 +1706,7 @@ class SnLedgerClaimTest {
         val device = Any()
         val source = sourceWith(pool1, ctf)
         val firstScope = CoroutineScope(Dispatchers.Unconfined)
-        val first = SnLedgerFlow(firstScope, { true }, { 0 }, claims).also { it.reset(source, device) }
+        val first = SnLedgerFlow(firstScope, { true }, { 0 }, claims, TestClaimGasRules).also { it.reset(source, device) }
         claimBothConfirmed(source, first)
         firstScope.cancel()
         // its Done while no activity is there: the claim is over, and the reads at Done and 30 s
@@ -1719,7 +1719,7 @@ class SnLedgerClaimTest {
         // win the claim paid, and the reads 60 and 120 s after Done are its own
         val next = sourceWith(pool1.copy(claimableRao = 0, paidRao = 5_120_000_000), ctf.copy(claimableRao = 0, paidRao = ctf.finalizedRao))
         next.winAnswers = listOf(listOf(win), emptyList())
-        val second = SnLedgerFlow(CoroutineScope(Dispatchers.Unconfined), { true }, { 0 }, claims).also { it.reset(next, device) }
+        val second = SnLedgerFlow(CoroutineScope(Dispatchers.Unconfined), { true }, { 0 }, claims, TestClaimGasRules).also { it.reset(next, device) }
         runBlocking { second.refreshWins() }
         assertEquals(listOf(win), second.wins.value)
         clock.next()
@@ -1740,12 +1740,12 @@ class SnLedgerClaimTest {
         val device = Any()
         val source = sourceWith(pool1, ctf)
         val firstScope = CoroutineScope(Dispatchers.Unconfined)
-        val first = SnLedgerFlow(firstScope, { true }, { 0 }, claims).also { it.reset(source, device) }
+        val first = SnLedgerFlow(firstScope, { true }, { 0 }, claims, TestClaimGasRules).also { it.reset(source, device) }
         first.open()
         first.claim()
         firstScope.cancel()
         // the next activity finds no one signed in, then another account's device
-        val second = SnLedgerFlow(CoroutineScope(Dispatchers.Unconfined), { true }, { 0 }, claims)
+        val second = SnLedgerFlow(CoroutineScope(Dispatchers.Unconfined), { true }, { 0 }, claims, TestClaimGasRules)
         second.reset(NoProtocolSource, null)
         assertNull(claims.inFlight(device))
         assertFalse(second.claimInFlight.value)
@@ -1939,7 +1939,7 @@ class SnLedgerClaimTest {
         val claims = SnClaimHolder(CoroutineScope(Dispatchers.Unconfined))
         val device = Any()
         val source = sourceWith(pool1, ctf)
-        val flow = SnLedgerFlow(CoroutineScope(Dispatchers.Unconfined), { true }, { 0 }, claims).also { it.reset(source, device) }
+        val flow = SnLedgerFlow(CoroutineScope(Dispatchers.Unconfined), { true }, { 0 }, claims, TestClaimGasRules).also { it.reset(source, device) }
         val rows = listOf(ClaimProgress(1_218, 3_241_000_000, ClaimProgressStatus.PENDING, null, null))
         assertTrue(claims.startEpochClaim(device, source, listOf(1_218), rows))
         // the tile's Claim opens the dialog on the accounts as read: no v2 claim is in flight
@@ -2032,7 +2032,7 @@ class SnLedgerClaimTest {
         val source = sourceWith(pool1, ctf)
         source.winAnswers = listOf(listOf(win, kenya))
         val firstScope = CoroutineScope(Dispatchers.Unconfined)
-        val first = SnLedgerFlow(firstScope, { true }, { 0 }, claims).also { it.reset(source, device) }
+        val first = SnLedgerFlow(firstScope, { true }, { 0 }, claims, TestClaimGasRules).also { it.reset(source, device) }
         runBlocking { first.refreshWins() }
         assertEquals(listOf(win, kenya), first.wins.value)
         firstScope.cancel()
@@ -2040,7 +2040,7 @@ class SnLedgerClaimTest {
         val next = sourceWith(pool1, ctf)
         next.winAnswers = listOf(listOf(win), null, emptyList())
         next.winClientFor[0] = "client-a"
-        val second = SnLedgerFlow(CoroutineScope(Dispatchers.Unconfined), { true }, { 0 }, claims).also { it.reset(next, device) }
+        val second = SnLedgerFlow(CoroutineScope(Dispatchers.Unconfined), { true }, { 0 }, claims, TestClaimGasRules).also { it.reset(next, device) }
         assertEquals(listOf(win, kenya), second.wins.value)
         // its first read fell back to the client token: the network's lines stay
         runBlocking { second.refreshWins() }
@@ -2131,10 +2131,10 @@ class SnLedgerClaimTest {
         val claims = SnClaimHolder(CoroutineScope(Dispatchers.Unconfined))
         val device = Any()
         val source = sourceWith(pool1)
-        val below = SnLedgerFlow(CoroutineScope(Dispatchers.Unconfined), { true }, { 0 }, claims).also { it.reset(source, device) }
+        val below = SnLedgerFlow(CoroutineScope(Dispatchers.Unconfined), { true }, { 0 }, claims, TestClaimGasRules).also { it.reset(source, device) }
         below.open()
         assertEquals(SnLedgerClaimDialogState.Ready(listOf(pool1), pool1.claimableRao, gasKey, 0.124), below.dialog.value)
-        val top = SnLedgerFlow(CoroutineScope(Dispatchers.Unconfined), { true }, { 0 }, claims).also { it.reset(source, device) }
+        val top = SnLedgerFlow(CoroutineScope(Dispatchers.Unconfined), { true }, { 0 }, claims, TestClaimGasRules).also { it.reset(source, device) }
         top.open()
         top.claim()
         assertEquals(1, source.claims)
@@ -2154,13 +2154,13 @@ class SnLedgerClaimTest {
         val claims = SnClaimHolder(CoroutineScope(Dispatchers.Unconfined))
         val device = Any()
         val source = sourceWith(pool1)
-        val below = SnLedgerFlow(CoroutineScope(Dispatchers.Unconfined), { true }, { 0 }, claims).also { it.reset(source, device) }
+        val below = SnLedgerFlow(CoroutineScope(Dispatchers.Unconfined), { true }, { 0 }, claims, TestClaimGasRules).also { it.reset(source, device) }
         // its dialog opens on a slow read: the ledger before the claim
         val before = CompletableDeferred<Unit>()
         source.ledgerGateFor[source.ledgerStarts] = before
         below.open()
         assertEquals(SnLedgerClaimDialogState.Loading, below.dialog.value)
-        val top = SnLedgerFlow(CoroutineScope(Dispatchers.Unconfined), { true }, { 0 }, claims).also { it.reset(source, device) }
+        val top = SnLedgerFlow(CoroutineScope(Dispatchers.Unconfined), { true }, { 0 }, claims, TestClaimGasRules).also { it.reset(source, device) }
         top.open()
         top.claim()
         source.onEvent(SnLedgerClaimEvent.Confirmed(1, 42, txHash1, pool1.claimableRao))

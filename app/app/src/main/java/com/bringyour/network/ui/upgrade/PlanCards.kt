@@ -56,7 +56,7 @@ fun PlanCards(
     presentation: PlanPresentation,
     selectedPlan: PlanType,
     setSelectedPlan: (PlanType) -> Unit,
-    freeTrialDays: Int = FREE_TRIAL_DAYS,
+    freeTrialDays: Int,
     // the regional tier names the country its price is for
     countryName: String? = null,
     // the final offer page shows the yearly (offer) card alone
@@ -266,7 +266,7 @@ fun formatOfferDeadline(expiresAtMillis: Long): String =
 fun PlanTermsLine(
     presentation: PlanPresentation,
     selectedPlan: PlanType,
-    freeTrialDays: Int = FREE_TRIAL_DAYS,
+    freeTrialDays: Int,
 ) {
     val offer = presentation.offer
     val winback = presentation.winback
