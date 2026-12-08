@@ -1347,6 +1347,7 @@
     <string name="referral_bonus_applied">Bonus de parrainage appliqué</string>
     <string name="referral_code">Code de parrainage</string>
     <string name="referral_code_capped">Ce code a déjà été utilisé</string>
+    <string name="referral_code_check_failed">Impossible de vérifier ce code. Il sera vérifié lors de la création de votre réseau.</string>
     <string name="referral_code_optional">Code de parrainage (facultatif)</string>
     <string name="referral_network">Réseau de parrainage</string>
     <string name="referral_network_updated">Réseau de parrainage mis à jour</string>

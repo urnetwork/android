@@ -1347,6 +1347,7 @@
     <string name="referral_bonus_applied">紹介ボーナス適用済み</string>
     <string name="referral_code">紹介コード</string>
     <string name="referral_code_capped">このコードはすでに使われています</string>
+    <string name="referral_code_check_failed">このコードを確認できませんでした。ネットワークの作成時に確認されます。</string>
     <string name="referral_code_optional">紹介コード（任意）</string>
     <string name="referral_network">紹介ネットワーク</string>
     <string name="referral_network_updated">紹介ネットワークを更新しました</string>

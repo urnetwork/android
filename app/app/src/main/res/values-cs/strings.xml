@@ -1347,6 +1347,7 @@
     <string name="referral_bonus_applied">Uplatnění bonusu za doporučení</string>
     <string name="referral_code">Doporující kód</string>
     <string name="referral_code_capped">Tento kód byl již vyčerpán</string>
+    <string name="referral_code_check_failed">Tento kód se nepodařilo ověřit. Ověří se při vytvoření vaší sítě.</string>
     <string name="referral_code_optional">Doporučující kód (nepovinné)</string>
     <string name="referral_network">Síť doporučení</string>
     <string name="referral_network_updated">Síť doporučení byla aktualizována</string>

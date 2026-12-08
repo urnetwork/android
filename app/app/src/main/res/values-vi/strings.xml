@@ -1347,6 +1347,7 @@
     <string name="referral_bonus_applied">Đã áp dụng thưởng giới thiệu</string>
     <string name="referral_code">Mã giới thiệu</string>
     <string name="referral_code_capped">Mã này đã được sử dụng hết</string>
+    <string name="referral_code_check_failed">Không thể kiểm tra mã này. Mã sẽ được kiểm tra khi bạn tạo mạng.</string>
     <string name="referral_code_optional">Mã giới thiệu (không bắt buộc)</string>
     <string name="referral_network">Mạng giới thiệu</string>
     <string name="referral_network_updated">Đã cập nhật mạng giới thiệu</string>

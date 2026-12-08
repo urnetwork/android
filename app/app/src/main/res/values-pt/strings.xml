@@ -1347,6 +1347,7 @@
     <string name="referral_bonus_applied">Bónus de referência aplicado</string>
     <string name="referral_code">Código de referência</string>
     <string name="referral_code_capped">Este código já foi utilizado</string>
+    <string name="referral_code_check_failed">Não foi possível verificar este código. Será verificado quando criar a sua rede.</string>
     <string name="referral_code_optional">Código de referência (opcional)</string>
     <string name="referral_network">Rede de referências</string>
     <string name="referral_network_updated">Rede de referências atualizada</string>

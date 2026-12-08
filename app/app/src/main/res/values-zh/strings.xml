@@ -1347,6 +1347,7 @@
     <string name="referral_bonus_applied">已应用推荐奖励</string>
     <string name="referral_code">推荐码</string>
     <string name="referral_code_capped">此代码已被用完</string>
+    <string name="referral_code_check_failed">无法检查此代码。创建网络时会再次检查。</string>
     <string name="referral_code_optional">推荐码（可选）</string>
     <string name="referral_network">推荐网络</string>
     <string name="referral_network_updated">推荐网络已更新</string>

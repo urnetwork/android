@@ -1347,6 +1347,7 @@
     <string name="referral_bonus_applied">Bonasi ya rufaa imetumika</string>
     <string name="referral_code">Msimbo wa rufaa</string>
     <string name="referral_code_capped">Msimbo huu umetumika tayari</string>
+    <string name="referral_code_check_failed">Imeshindikana kukagua msimbo huu. Utakaguliwa utakapounda mtandao wako.</string>
     <string name="referral_code_optional">Msimbo wa rufaa (si lazima)</string>
     <string name="referral_network">Mtandao wa rufaa</string>
     <string name="referral_network_updated">Mtandao wa rufaa umesasishwa</string>

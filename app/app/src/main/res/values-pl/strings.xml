@@ -1347,6 +1347,7 @@
     <string name="referral_bonus_applied">Zastosowano bonus polecający</string>
     <string name="referral_code">Kod polecający</string>
     <string name="referral_code_capped">Ten kod został już wykorzystany</string>
+    <string name="referral_code_check_failed">Nie udało się sprawdzić tego kodu. Zostanie sprawdzony podczas tworzenia sieci.</string>
     <string name="referral_code_optional">Kod polecający (opcjonalnie)</string>
     <string name="referral_network">Sieć poleceń</string>
     <string name="referral_network_updated">Zaktualizowano sieć poleceń</string>

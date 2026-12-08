@@ -1362,6 +1362,7 @@
     <string name="referral_bonus_applied">Referral bonus applied</string>
     <string name="referral_code">Referral code</string>
     <string name="referral_code_capped">This code has been used up</string>
+    <string name="referral_code_check_failed">Couldn\'t check this code. It will be checked when you create your network.</string>
     <string name="referral_code_optional">Referral code (optional)</string>
     <string name="referral_network">Referral network</string>
     <string name="referral_network_updated">Referral network updated</string>
