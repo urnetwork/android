@@ -286,6 +286,36 @@
     <string name="bot_run_unknown_command">%1$s nie jest tu poleceniem</string>
     <string name="bot_run_unknown_model">Żaden model nie nazywa się %1$s</string>
     <string name="bot_run_waiting_to_go">Czeka: %1$s</string>
+    <string name="bot_work_active_ago">aktywny %1$s</string>
+    <string name="bot_work_batch">%1$s: %2$d z %3$d</string>
+    <string name="bot_work_ended_at">Zakończono na %1$d z %2$d</string>
+    <string name="bot_work_failed_at">Niepowodzenie na %1$d z %2$d</string>
+    <string name="bot_work_final_unknown">Nie wiadomo, jak zakończyło się to uruchomienie</string>
+    <string name="bot_work_group">%1$s (%2$d)</string>
+    <string name="bot_work_idle">Bezczynny</string>
+    <string name="bot_work_last_observed">Ostatnio widziane: %1$s</string>
+    <string name="bot_work_loading">Wczytywanie planu…</string>
+    <string name="bot_work_needs_you">Czeka na ciebie (%1$d)</string>
+    <string name="bot_work_new_goal">Nowy cel</string>
+    <string name="bot_work_no_goal">Brak celu</string>
+    <string name="bot_work_no_goal_reported">Nie zgłoszono celu</string>
+    <string name="bot_work_of">%1$d z %2$d</string>
+    <string name="bot_work_offline">Offline</string>
+    <string name="bot_work_open_plan">Otwórz plan</string>
+    <string name="bot_work_plan_updated">Plan zaktualizowany</string>
+    <string name="bot_work_progress_unavailable">Postęp jest niedostępny</string>
+    <string name="bot_work_reported">Zgłoszone przez program</string>
+    <string name="bot_work_seen_ago">ostatnio widziany %1$s</string>
+    <string name="bot_work_step_blocked">Zablokowane</string>
+    <string name="bot_work_step_doing">W toku</string>
+    <string name="bot_work_step_done">Gotowe</string>
+    <string name="bot_work_step_failed">Niepowodzenie</string>
+    <string name="bot_work_step_skipped">Pominięto</string>
+    <string name="bot_work_step_todo">Do zrobienia</string>
+    <string name="bot_work_stopped_at">Zatrzymano na %1$d z %2$d</string>
+    <string name="bot_work_unavailable">Plan jest teraz niedostępny</string>
+    <string name="bot_work_waiting">Czeka</string>
+    <string name="bot_work_working">Pracuje</string>
     <string name="browse_locations">Przeglądaj lokalizacje</string>
     <string name="build_right">Buduj\ninternet we\nwłaściwy sposób</string>
     <string name="build_right_description">Buduj internet we właściwy sposób z URnetwork</string>
@@ -2202,6 +2232,66 @@
         <item quantity="few">%1$d uwzględnione aplikacje</item>
         <item quantity="many">%1$d uwzględnionych aplikacji</item>
         <item quantity="other">Uwzględnione aplikacje: %1$d</item>
+    </plurals>
+    <plurals name="bot_work_added">
+        <item quantity="one">%1$d dodany</item>
+        <item quantity="few">%1$d dodane</item>
+        <item quantity="many">%1$d dodanych</item>
+        <item quantity="other">%1$d dodanego</item>
+    </plurals>
+    <plurals name="bot_work_agents_running">
+        <item quantity="one">%1$d agent działa</item>
+        <item quantity="few">%1$d agenty działają</item>
+        <item quantity="many">%1$d agentów działa</item>
+        <item quantity="other">%1$d agenta działa</item>
+    </plurals>
+    <plurals name="bot_work_blocked">
+        <item quantity="one">%1$d zablokowany</item>
+        <item quantity="few">%1$d zablokowane</item>
+        <item quantity="many">%1$d zablokowanych</item>
+        <item quantity="other">%1$d zablokowanego</item>
+    </plurals>
+    <plurals name="bot_work_done_24h">
+        <item quantity="one">%1$d gotowy w 24 h</item>
+        <item quantity="few">%1$d gotowe w 24 h</item>
+        <item quantity="many">%1$d gotowych w 24 h</item>
+        <item quantity="other">%1$d gotowego w 24 h</item>
+    </plurals>
+    <plurals name="bot_work_done_count">
+        <item quantity="one">%1$d gotowy</item>
+        <item quantity="few">%1$d gotowe</item>
+        <item quantity="many">%1$d gotowych</item>
+        <item quantity="other">%1$d gotowego</item>
+    </plurals>
+    <plurals name="bot_work_failed">
+        <item quantity="one">%1$d nieudany</item>
+        <item quantity="few">%1$d nieudane</item>
+        <item quantity="many">%1$d nieudanych</item>
+        <item quantity="other">%1$d nieudanego</item>
+    </plurals>
+    <plurals name="bot_work_hours_left">
+        <item quantity="one">została ok. %1$d godz.</item>
+        <item quantity="few">zostały ok. %1$d godz.</item>
+        <item quantity="many">zostało ok. %1$d godz.</item>
+        <item quantity="other">zostało ok. %1$d godz.</item>
+    </plurals>
+    <plurals name="bot_work_minutes_left">
+        <item quantity="one">zostało ok. %1$d min</item>
+        <item quantity="few">zostały ok. %1$d min</item>
+        <item quantity="many">zostało ok. %1$d min</item>
+        <item quantity="other">zostało ok. %1$d min</item>
+    </plurals>
+    <plurals name="bot_work_open">
+        <item quantity="one">%1$d otwarty</item>
+        <item quantity="few">%1$d otwarte</item>
+        <item quantity="many">%1$d otwartych</item>
+        <item quantity="other">%1$d otwartego</item>
+    </plurals>
+    <plurals name="bot_work_skipped">
+        <item quantity="one">%1$d pominięty</item>
+        <item quantity="few">%1$d pominięte</item>
+        <item quantity="many">%1$d pominiętych</item>
+        <item quantity="other">%1$d pominiętego</item>
     </plurals>
     <plurals name="burner_attachments">
         <item quantity="one">%1$d załącznik</item>

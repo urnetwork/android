@@ -286,6 +286,36 @@
     <string name="bot_run_unknown_command">%1$s burada bir komut değil</string>
     <string name="bot_run_unknown_model">%1$s adında bir model yok</string>
     <string name="bot_run_waiting_to_go">Gönderilmeyi bekliyor: %1$s</string>
+    <string name="bot_work_active_ago">%1$s etkindi</string>
+    <string name="bot_work_batch">%1$s: %2$d/%3$d</string>
+    <string name="bot_work_ended_at">%1$d/%2$d noktasında sona erdi</string>
+    <string name="bot_work_failed_at">%1$d/%2$d noktasında başarısız oldu</string>
+    <string name="bot_work_final_unknown">Bu çalıştırmanın nasıl bittiği bilinmiyor</string>
+    <string name="bot_work_group">%1$s (%2$d)</string>
+    <string name="bot_work_idle">Boşta</string>
+    <string name="bot_work_last_observed">Son görülen: %1$s</string>
+    <string name="bot_work_loading">Plan yükleniyor…</string>
+    <string name="bot_work_needs_you">Sizi bekliyor (%1$d)</string>
+    <string name="bot_work_new_goal">Yeni hedef</string>
+    <string name="bot_work_no_goal">Hedef yok</string>
+    <string name="bot_work_no_goal_reported">Bildirilen hedef yok</string>
+    <string name="bot_work_of">%1$d/%2$d</string>
+    <string name="bot_work_offline">Çevrimdışı</string>
+    <string name="bot_work_open_plan">Planı aç</string>
+    <string name="bot_work_plan_updated">Plan güncellendi</string>
+    <string name="bot_work_progress_unavailable">İlerleme kullanılamıyor</string>
+    <string name="bot_work_reported">Program tarafından bildirildi</string>
+    <string name="bot_work_seen_ago">son görülme %1$s</string>
+    <string name="bot_work_step_blocked">Engellendi</string>
+    <string name="bot_work_step_doing">Yapılıyor</string>
+    <string name="bot_work_step_done">Tamamlandı</string>
+    <string name="bot_work_step_failed">Başarısız</string>
+    <string name="bot_work_step_skipped">Atlandı</string>
+    <string name="bot_work_step_todo">Yapılacak</string>
+    <string name="bot_work_stopped_at">%1$d/%2$d noktasında durduruldu</string>
+    <string name="bot_work_unavailable">Plan şu anda kullanılamıyor</string>
+    <string name="bot_work_waiting">Bekliyor</string>
+    <string name="bot_work_working">Çalışıyor</string>
     <string name="browse_locations">Konumlara göz at</string>
     <string name="build_right">İnterneti\ndoğru şekilde\ninşa edin</string>
     <string name="build_right_description">URnetwork ile interneti doğru şekilde inşa edin</string>
@@ -2198,6 +2228,46 @@
     <plurals name="apps_included_count">
         <item quantity="one">%1$d uygulama dahil edildi</item>
         <item quantity="other">%1$d uygulama dahil edildi</item>
+    </plurals>
+    <plurals name="bot_work_added">
+        <item quantity="one">%1$d eklendi</item>
+        <item quantity="other">%1$d eklendi</item>
+    </plurals>
+    <plurals name="bot_work_agents_running">
+        <item quantity="one">%1$d ajan çalışıyor</item>
+        <item quantity="other">%1$d ajan çalışıyor</item>
+    </plurals>
+    <plurals name="bot_work_blocked">
+        <item quantity="one">%1$d engellendi</item>
+        <item quantity="other">%1$d engellendi</item>
+    </plurals>
+    <plurals name="bot_work_done_24h">
+        <item quantity="one">24 saatte %1$d tamamlandı</item>
+        <item quantity="other">24 saatte %1$d tamamlandı</item>
+    </plurals>
+    <plurals name="bot_work_done_count">
+        <item quantity="one">%1$d tamamlandı</item>
+        <item quantity="other">%1$d tamamlandı</item>
+    </plurals>
+    <plurals name="bot_work_failed">
+        <item quantity="one">%1$d başarısız</item>
+        <item quantity="other">%1$d başarısız</item>
+    </plurals>
+    <plurals name="bot_work_hours_left">
+        <item quantity="one">yaklaşık %1$d sa kaldı</item>
+        <item quantity="other">yaklaşık %1$d sa kaldı</item>
+    </plurals>
+    <plurals name="bot_work_minutes_left">
+        <item quantity="one">yaklaşık %1$d dk kaldı</item>
+        <item quantity="other">yaklaşık %1$d dk kaldı</item>
+    </plurals>
+    <plurals name="bot_work_open">
+        <item quantity="one">%1$d açık</item>
+        <item quantity="other">%1$d açık</item>
+    </plurals>
+    <plurals name="bot_work_skipped">
+        <item quantity="one">%1$d atlandı</item>
+        <item quantity="other">%1$d atlandı</item>
     </plurals>
     <plurals name="burner_attachments">
         <item quantity="one">%1$d ek</item>

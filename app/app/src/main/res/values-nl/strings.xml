@@ -286,6 +286,36 @@
     <string name="bot_run_unknown_command">%1$s is hier geen opdracht</string>
     <string name="bot_run_unknown_model">Er is geen model met de naam %1$s</string>
     <string name="bot_run_waiting_to_go">Wacht: %1$s</string>
+    <string name="bot_work_active_ago">actief %1$s</string>
+    <string name="bot_work_batch">%1$s: %2$d van %3$d</string>
+    <string name="bot_work_ended_at">Geëindigd bij %1$d van %2$d</string>
+    <string name="bot_work_failed_at">Mislukt bij %1$d van %2$d</string>
+    <string name="bot_work_final_unknown">Hoe deze run eindigde, is niet bekend</string>
+    <string name="bot_work_group">%1$s (%2$d)</string>
+    <string name="bot_work_idle">Inactief</string>
+    <string name="bot_work_last_observed">Laatst gezien: %1$s</string>
+    <string name="bot_work_loading">Plan laden…</string>
+    <string name="bot_work_needs_you">Heeft je nodig (%1$d)</string>
+    <string name="bot_work_new_goal">Nieuw doel</string>
+    <string name="bot_work_no_goal">Geen doel</string>
+    <string name="bot_work_no_goal_reported">Geen doel gemeld</string>
+    <string name="bot_work_of">%1$d van %2$d</string>
+    <string name="bot_work_offline">Offline</string>
+    <string name="bot_work_open_plan">Plan openen</string>
+    <string name="bot_work_plan_updated">Plan bijgewerkt</string>
+    <string name="bot_work_progress_unavailable">Voortgang niet beschikbaar</string>
+    <string name="bot_work_reported">Gemeld door het programma</string>
+    <string name="bot_work_seen_ago">laatst gezien %1$s</string>
+    <string name="bot_work_step_blocked">Geblokkeerd</string>
+    <string name="bot_work_step_doing">Bezig</string>
+    <string name="bot_work_step_done">Klaar</string>
+    <string name="bot_work_step_failed">Mislukt</string>
+    <string name="bot_work_step_skipped">Overgeslagen</string>
+    <string name="bot_work_step_todo">Te doen</string>
+    <string name="bot_work_stopped_at">Gestopt bij %1$d van %2$d</string>
+    <string name="bot_work_unavailable">Het plan is nu niet beschikbaar</string>
+    <string name="bot_work_waiting">Wacht</string>
+    <string name="bot_work_working">Bezig</string>
     <string name="browse_locations">Locaties bekijken</string>
     <string name="build_right">Bouw het\ninternet op de\njuiste manier</string>
     <string name="build_right_description">Bouw het internet op de juiste manier met URnetwork</string>
@@ -2198,6 +2228,46 @@
     <plurals name="apps_included_count">
         <item quantity="one">%1$d app inbegrepen</item>
         <item quantity="other">%1$d apps inbegrepen</item>
+    </plurals>
+    <plurals name="bot_work_added">
+        <item quantity="one">%1$d toegevoegd</item>
+        <item quantity="other">%1$d toegevoegd</item>
+    </plurals>
+    <plurals name="bot_work_agents_running">
+        <item quantity="one">%1$d agent actief</item>
+        <item quantity="other">%1$d agents actief</item>
+    </plurals>
+    <plurals name="bot_work_blocked">
+        <item quantity="one">%1$d geblokkeerd</item>
+        <item quantity="other">%1$d geblokkeerd</item>
+    </plurals>
+    <plurals name="bot_work_done_24h">
+        <item quantity="one">%1$d klaar in 24 uur</item>
+        <item quantity="other">%1$d klaar in 24 uur</item>
+    </plurals>
+    <plurals name="bot_work_done_count">
+        <item quantity="one">%1$d klaar</item>
+        <item quantity="other">%1$d klaar</item>
+    </plurals>
+    <plurals name="bot_work_failed">
+        <item quantity="one">%1$d mislukt</item>
+        <item quantity="other">%1$d mislukt</item>
+    </plurals>
+    <plurals name="bot_work_hours_left">
+        <item quantity="one">nog ongeveer %1$d uur</item>
+        <item quantity="other">nog ongeveer %1$d uur</item>
+    </plurals>
+    <plurals name="bot_work_minutes_left">
+        <item quantity="one">nog ongeveer %1$d min</item>
+        <item quantity="other">nog ongeveer %1$d min</item>
+    </plurals>
+    <plurals name="bot_work_open">
+        <item quantity="one">%1$d open</item>
+        <item quantity="other">%1$d open</item>
+    </plurals>
+    <plurals name="bot_work_skipped">
+        <item quantity="one">%1$d overgeslagen</item>
+        <item quantity="other">%1$d overgeslagen</item>
     </plurals>
     <plurals name="burner_attachments">
         <item quantity="one">%1$d bijlage</item>

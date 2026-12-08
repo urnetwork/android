@@ -286,6 +286,36 @@
     <string name="bot_run_unknown_command">%1$s ليس أمرًا هنا</string>
     <string name="bot_run_unknown_model">لا يوجد نموذج باسم %1$s</string>
     <string name="bot_run_waiting_to_go">في انتظار الإرسال: %1$s</string>
+    <string name="bot_work_active_ago">نشط %1$s</string>
+    <string name="bot_work_batch">%1$s: %2$d من %3$d</string>
+    <string name="bot_work_ended_at">انتهى عند %1$d من %2$d</string>
+    <string name="bot_work_failed_at">فشل عند %1$d من %2$d</string>
+    <string name="bot_work_final_unknown">لا يُعرف كيف انتهى هذا التشغيل</string>
+    <string name="bot_work_group">%1$s (%2$d)</string>
+    <string name="bot_work_idle">خامل</string>
+    <string name="bot_work_last_observed">آخر ما شوهد: %1$s</string>
+    <string name="bot_work_loading">جارٍ تحميل الخطة…</string>
+    <string name="bot_work_needs_you">يحتاج إليك (%1$d)</string>
+    <string name="bot_work_new_goal">هدف جديد</string>
+    <string name="bot_work_no_goal">لا هدف</string>
+    <string name="bot_work_no_goal_reported">لم يُبلَّغ عن هدف</string>
+    <string name="bot_work_of">%1$d من %2$d</string>
+    <string name="bot_work_offline">غير متصل</string>
+    <string name="bot_work_open_plan">فتح الخطة</string>
+    <string name="bot_work_plan_updated">تم تحديث الخطة</string>
+    <string name="bot_work_progress_unavailable">التقدم غير متاح</string>
+    <string name="bot_work_reported">أبلغ عنه البرنامج</string>
+    <string name="bot_work_seen_ago">آخر ظهور %1$s</string>
+    <string name="bot_work_step_blocked">معلّق</string>
+    <string name="bot_work_step_doing">قيد التنفيذ</string>
+    <string name="bot_work_step_done">تم</string>
+    <string name="bot_work_step_failed">فشل</string>
+    <string name="bot_work_step_skipped">تم التخطي</string>
+    <string name="bot_work_step_todo">للتنفيذ</string>
+    <string name="bot_work_stopped_at">توقف عند %1$d من %2$d</string>
+    <string name="bot_work_unavailable">الخطة غير متاحة الآن</string>
+    <string name="bot_work_waiting">ينتظر</string>
+    <string name="bot_work_working">يعمل</string>
     <string name="browse_locations">تصفح المواقع</string>
     <string name="build_right">ابنِ\nالإنترنت\nبالطريقة الصحيحة</string>
     <string name="build_right_description">ابنِ الإنترنت بالطريقة الصحيحة مع URnetwork</string>
@@ -2206,6 +2236,86 @@
         <item quantity="few">%1$d تطبيقات مشمولة</item>
         <item quantity="many">%1$d تطبيقًا مشمولًا</item>
         <item quantity="other">%1$d تطبيق مشمول</item>
+    </plurals>
+    <plurals name="bot_work_added">
+        <item quantity="zero">أُضيف %1$d</item>
+        <item quantity="one">أُضيف %1$d</item>
+        <item quantity="two">أُضيف %1$d</item>
+        <item quantity="few">أُضيف %1$d</item>
+        <item quantity="many">أُضيف %1$d</item>
+        <item quantity="other">أُضيف %1$d</item>
+    </plurals>
+    <plurals name="bot_work_agents_running">
+        <item quantity="zero">لا وكلاء قيد التشغيل</item>
+        <item quantity="one">وكيل واحد قيد التشغيل</item>
+        <item quantity="two">وكيلان قيد التشغيل</item>
+        <item quantity="few">%1$d وكلاء قيد التشغيل</item>
+        <item quantity="many">%1$d وكيلًا قيد التشغيل</item>
+        <item quantity="other">%1$d وكيل قيد التشغيل</item>
+    </plurals>
+    <plurals name="bot_work_blocked">
+        <item quantity="zero">%1$d معلّقة</item>
+        <item quantity="one">%1$d معلّقة</item>
+        <item quantity="two">%1$d معلّقة</item>
+        <item quantity="few">%1$d معلّقة</item>
+        <item quantity="many">%1$d معلّقة</item>
+        <item quantity="other">%1$d معلّقة</item>
+    </plurals>
+    <plurals name="bot_work_done_24h">
+        <item quantity="zero">أُنجز %1$d خلال 24 ساعة</item>
+        <item quantity="one">أُنجز %1$d خلال 24 ساعة</item>
+        <item quantity="two">أُنجز %1$d خلال 24 ساعة</item>
+        <item quantity="few">أُنجز %1$d خلال 24 ساعة</item>
+        <item quantity="many">أُنجز %1$d خلال 24 ساعة</item>
+        <item quantity="other">أُنجز %1$d خلال 24 ساعة</item>
+    </plurals>
+    <plurals name="bot_work_done_count">
+        <item quantity="zero">أُنجز %1$d</item>
+        <item quantity="one">أُنجز %1$d</item>
+        <item quantity="two">أُنجز %1$d</item>
+        <item quantity="few">أُنجز %1$d</item>
+        <item quantity="many">أُنجز %1$d</item>
+        <item quantity="other">أُنجز %1$d</item>
+    </plurals>
+    <plurals name="bot_work_failed">
+        <item quantity="zero">فشل %1$d</item>
+        <item quantity="one">فشل %1$d</item>
+        <item quantity="two">فشل %1$d</item>
+        <item quantity="few">فشل %1$d</item>
+        <item quantity="many">فشل %1$d</item>
+        <item quantity="other">فشل %1$d</item>
+    </plurals>
+    <plurals name="bot_work_hours_left">
+        <item quantity="zero">تبقّى نحو %1$d ساعة</item>
+        <item quantity="one">تبقّى نحو ساعة واحدة</item>
+        <item quantity="two">تبقّى نحو ساعتين</item>
+        <item quantity="few">تبقّى نحو %1$d ساعات</item>
+        <item quantity="many">تبقّى نحو %1$d ساعة</item>
+        <item quantity="other">تبقّى نحو %1$d ساعة</item>
+    </plurals>
+    <plurals name="bot_work_minutes_left">
+        <item quantity="zero">تبقّى نحو %1$d دقيقة</item>
+        <item quantity="one">تبقّى نحو دقيقة واحدة</item>
+        <item quantity="two">تبقّى نحو دقيقتين</item>
+        <item quantity="few">تبقّى نحو %1$d دقائق</item>
+        <item quantity="many">تبقّى نحو %1$d دقيقة</item>
+        <item quantity="other">تبقّى نحو %1$d دقيقة</item>
+    </plurals>
+    <plurals name="bot_work_open">
+        <item quantity="zero">مفتوحة: %1$d</item>
+        <item quantity="one">مفتوحة: %1$d</item>
+        <item quantity="two">مفتوحة: %1$d</item>
+        <item quantity="few">مفتوحة: %1$d</item>
+        <item quantity="many">مفتوحة: %1$d</item>
+        <item quantity="other">مفتوحة: %1$d</item>
+    </plurals>
+    <plurals name="bot_work_skipped">
+        <item quantity="zero">تم تخطي %1$d</item>
+        <item quantity="one">تم تخطي %1$d</item>
+        <item quantity="two">تم تخطي %1$d</item>
+        <item quantity="few">تم تخطي %1$d</item>
+        <item quantity="many">تم تخطي %1$d</item>
+        <item quantity="other">تم تخطي %1$d</item>
     </plurals>
     <plurals name="burner_attachments">
         <item quantity="zero">لا مرفقات</item>

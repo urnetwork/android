@@ -286,6 +286,36 @@
     <string name="bot_run_unknown_command">%1$s здесь не команда</string>
     <string name="bot_run_unknown_model">Нет модели с именем %1$s</string>
     <string name="bot_run_waiting_to_go">Ожидает отправки: %1$s</string>
+    <string name="bot_work_active_ago">был активен %1$s</string>
+    <string name="bot_work_batch">%1$s: %2$d из %3$d</string>
+    <string name="bot_work_ended_at">Завершено на %1$d из %2$d</string>
+    <string name="bot_work_failed_at">Сбой на %1$d из %2$d</string>
+    <string name="bot_work_final_unknown">Неизвестно, чем закончился этот запуск</string>
+    <string name="bot_work_group">%1$s (%2$d)</string>
+    <string name="bot_work_idle">Простаивает</string>
+    <string name="bot_work_last_observed">Последнее известное: %1$s</string>
+    <string name="bot_work_loading">Загрузка плана…</string>
+    <string name="bot_work_needs_you">Ждёт вас (%1$d)</string>
+    <string name="bot_work_new_goal">Новая цель</string>
+    <string name="bot_work_no_goal">Нет цели</string>
+    <string name="bot_work_no_goal_reported">Цель не указана</string>
+    <string name="bot_work_of">%1$d из %2$d</string>
+    <string name="bot_work_offline">Не в сети</string>
+    <string name="bot_work_open_plan">Открыть план</string>
+    <string name="bot_work_plan_updated">План обновлён</string>
+    <string name="bot_work_progress_unavailable">Прогресс недоступен</string>
+    <string name="bot_work_reported">По данным программы</string>
+    <string name="bot_work_seen_ago">был в сети %1$s</string>
+    <string name="bot_work_step_blocked">Заблокировано</string>
+    <string name="bot_work_step_doing">Выполняется</string>
+    <string name="bot_work_step_done">Готово</string>
+    <string name="bot_work_step_failed">Сбой</string>
+    <string name="bot_work_step_skipped">Пропущено</string>
+    <string name="bot_work_step_todo">К выполнению</string>
+    <string name="bot_work_stopped_at">Остановлено на %1$d из %2$d</string>
+    <string name="bot_work_unavailable">План сейчас недоступен</string>
+    <string name="bot_work_waiting">Ожидает</string>
+    <string name="bot_work_working">Работает</string>
     <string name="browse_locations">Просмотр локаций</string>
     <string name="build_right">Стройте\nинтернет\nправильно</string>
     <string name="build_right_description">Стройте интернет правильно вместе с URnetwork</string>
@@ -2202,6 +2232,66 @@
         <item quantity="few">%1$d приложения включены</item>
         <item quantity="many">%1$d приложений включено</item>
         <item quantity="other">Включено приложений: %1$d</item>
+    </plurals>
+    <plurals name="bot_work_added">
+        <item quantity="one">добавлено: %1$d</item>
+        <item quantity="few">добавлено: %1$d</item>
+        <item quantity="many">добавлено: %1$d</item>
+        <item quantity="other">добавлено: %1$d</item>
+    </plurals>
+    <plurals name="bot_work_agents_running">
+        <item quantity="one">%1$d агент работает</item>
+        <item quantity="few">%1$d агента работают</item>
+        <item quantity="many">%1$d агентов работают</item>
+        <item quantity="other">%1$d агента работают</item>
+    </plurals>
+    <plurals name="bot_work_blocked">
+        <item quantity="one">заблокировано: %1$d</item>
+        <item quantity="few">заблокировано: %1$d</item>
+        <item quantity="many">заблокировано: %1$d</item>
+        <item quantity="other">заблокировано: %1$d</item>
+    </plurals>
+    <plurals name="bot_work_done_24h">
+        <item quantity="one">выполнено за 24 ч: %1$d</item>
+        <item quantity="few">выполнено за 24 ч: %1$d</item>
+        <item quantity="many">выполнено за 24 ч: %1$d</item>
+        <item quantity="other">выполнено за 24 ч: %1$d</item>
+    </plurals>
+    <plurals name="bot_work_done_count">
+        <item quantity="one">выполнено: %1$d</item>
+        <item quantity="few">выполнено: %1$d</item>
+        <item quantity="many">выполнено: %1$d</item>
+        <item quantity="other">выполнено: %1$d</item>
+    </plurals>
+    <plurals name="bot_work_failed">
+        <item quantity="one">%1$d сбой</item>
+        <item quantity="few">%1$d сбоя</item>
+        <item quantity="many">%1$d сбоев</item>
+        <item quantity="other">%1$d сбоя</item>
+    </plurals>
+    <plurals name="bot_work_hours_left">
+        <item quantity="one">осталось около %1$d ч</item>
+        <item quantity="few">осталось около %1$d ч</item>
+        <item quantity="many">осталось около %1$d ч</item>
+        <item quantity="other">осталось около %1$d ч</item>
+    </plurals>
+    <plurals name="bot_work_minutes_left">
+        <item quantity="one">осталось около %1$d мин</item>
+        <item quantity="few">осталось около %1$d мин</item>
+        <item quantity="many">осталось около %1$d мин</item>
+        <item quantity="other">осталось около %1$d мин</item>
+    </plurals>
+    <plurals name="bot_work_open">
+        <item quantity="one">открыто: %1$d</item>
+        <item quantity="few">открыто: %1$d</item>
+        <item quantity="many">открыто: %1$d</item>
+        <item quantity="other">открыто: %1$d</item>
+    </plurals>
+    <plurals name="bot_work_skipped">
+        <item quantity="one">пропущено: %1$d</item>
+        <item quantity="few">пропущено: %1$d</item>
+        <item quantity="many">пропущено: %1$d</item>
+        <item quantity="other">пропущено: %1$d</item>
     </plurals>
     <plurals name="burner_attachments">
         <item quantity="one">%1$d вложение</item>

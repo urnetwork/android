@@ -286,6 +286,36 @@
     <string name="bot_run_unknown_command">%1$s n’est pas une commande ici</string>
     <string name="bot_run_unknown_model">Aucun modèle ne s’appelle %1$s</string>
     <string name="bot_run_waiting_to_go">En attente : %1$s</string>
+    <string name="bot_work_active_ago">actif %1$s</string>
+    <string name="bot_work_batch">%1$s : %2$d sur %3$d</string>
+    <string name="bot_work_ended_at">Terminé à %1$d sur %2$d</string>
+    <string name="bot_work_failed_at">Échec à %1$d sur %2$d</string>
+    <string name="bot_work_final_unknown">On ne sait pas comment cette exécution s’est terminée</string>
+    <string name="bot_work_group">%1$s (%2$d)</string>
+    <string name="bot_work_idle">Inactif</string>
+    <string name="bot_work_last_observed">Dernier état vu : %1$s</string>
+    <string name="bot_work_loading">Chargement du plan…</string>
+    <string name="bot_work_needs_you">A besoin de vous (%1$d)</string>
+    <string name="bot_work_new_goal">Nouvel objectif</string>
+    <string name="bot_work_no_goal">Aucun objectif</string>
+    <string name="bot_work_no_goal_reported">Aucun objectif indiqué</string>
+    <string name="bot_work_of">%1$d sur %2$d</string>
+    <string name="bot_work_offline">Hors ligne</string>
+    <string name="bot_work_open_plan">Ouvrir le plan</string>
+    <string name="bot_work_plan_updated">Plan mis à jour</string>
+    <string name="bot_work_progress_unavailable">Progression indisponible</string>
+    <string name="bot_work_reported">Indiqué par le programme</string>
+    <string name="bot_work_seen_ago">vu pour la dernière fois %1$s</string>
+    <string name="bot_work_step_blocked">Bloqué</string>
+    <string name="bot_work_step_doing">En cours</string>
+    <string name="bot_work_step_done">Terminé</string>
+    <string name="bot_work_step_failed">Échec</string>
+    <string name="bot_work_step_skipped">Ignoré</string>
+    <string name="bot_work_step_todo">À faire</string>
+    <string name="bot_work_stopped_at">Arrêté à %1$d sur %2$d</string>
+    <string name="bot_work_unavailable">Le plan n’est pas disponible pour le moment</string>
+    <string name="bot_work_waiting">En attente</string>
+    <string name="bot_work_working">En cours</string>
     <string name="browse_locations">Parcourir les emplacements</string>
     <string name="build_right">Construire\nInternet de la\nbonne manière</string>
     <string name="build_right_description">Construisez Internet de la bonne manière avec URnetwork</string>
@@ -2198,6 +2228,46 @@
     <plurals name="apps_included_count">
         <item quantity="one">%1$d application incluse</item>
         <item quantity="other">%1$d applications incluses</item>
+    </plurals>
+    <plurals name="bot_work_added">
+        <item quantity="one">%1$d ajouté</item>
+        <item quantity="other">%1$d ajoutés</item>
+    </plurals>
+    <plurals name="bot_work_agents_running">
+        <item quantity="one">%1$d agent en cours</item>
+        <item quantity="other">%1$d agents en cours</item>
+    </plurals>
+    <plurals name="bot_work_blocked">
+        <item quantity="one">%1$d bloqué</item>
+        <item quantity="other">%1$d bloqués</item>
+    </plurals>
+    <plurals name="bot_work_done_24h">
+        <item quantity="one">%1$d terminé en 24 h</item>
+        <item quantity="other">%1$d terminés en 24 h</item>
+    </plurals>
+    <plurals name="bot_work_done_count">
+        <item quantity="one">%1$d terminé</item>
+        <item quantity="other">%1$d terminés</item>
+    </plurals>
+    <plurals name="bot_work_failed">
+        <item quantity="one">%1$d en échec</item>
+        <item quantity="other">%1$d en échec</item>
+    </plurals>
+    <plurals name="bot_work_hours_left">
+        <item quantity="one">environ %1$d h restante</item>
+        <item quantity="other">environ %1$d h restantes</item>
+    </plurals>
+    <plurals name="bot_work_minutes_left">
+        <item quantity="one">environ %1$d min restante</item>
+        <item quantity="other">environ %1$d min restantes</item>
+    </plurals>
+    <plurals name="bot_work_open">
+        <item quantity="one">%1$d ouvert</item>
+        <item quantity="other">%1$d ouverts</item>
+    </plurals>
+    <plurals name="bot_work_skipped">
+        <item quantity="one">%1$d ignoré</item>
+        <item quantity="other">%1$d ignorés</item>
     </plurals>
     <plurals name="burner_attachments">
         <item quantity="one">%1$d pièce jointe</item>

@@ -286,6 +286,36 @@
     <string name="bot_run_unknown_command">%1$s यहाँ कोई कमांड नहीं है</string>
     <string name="bot_run_unknown_model">%1$s नाम का कोई मॉडल नहीं है</string>
     <string name="bot_run_waiting_to_go">भेजे जाने की प्रतीक्षा में: %1$s</string>
+    <string name="bot_work_active_ago">%1$s सक्रिय</string>
+    <string name="bot_work_batch">%1$s: %3$d में से %2$d</string>
+    <string name="bot_work_ended_at">%2$d में से %1$d पर समाप्त</string>
+    <string name="bot_work_failed_at">%2$d में से %1$d पर विफल</string>
+    <string name="bot_work_final_unknown">पता नहीं कि यह रन कैसे समाप्त हुआ</string>
+    <string name="bot_work_group">%1$s (%2$d)</string>
+    <string name="bot_work_idle">निष्क्रिय</string>
+    <string name="bot_work_last_observed">आख़िरी बार देखा गया: %1$s</string>
+    <string name="bot_work_loading">योजना लोड हो रही है…</string>
+    <string name="bot_work_needs_you">आपकी ज़रूरत है (%1$d)</string>
+    <string name="bot_work_new_goal">नया लक्ष्य</string>
+    <string name="bot_work_no_goal">कोई लक्ष्य नहीं</string>
+    <string name="bot_work_no_goal_reported">कोई लक्ष्य नहीं बताया गया</string>
+    <string name="bot_work_of">%2$d में से %1$d</string>
+    <string name="bot_work_offline">ऑफ़लाइन</string>
+    <string name="bot_work_open_plan">योजना खोलें</string>
+    <string name="bot_work_plan_updated">योजना अपडेट हुई</string>
+    <string name="bot_work_progress_unavailable">प्रगति उपलब्ध नहीं है</string>
+    <string name="bot_work_reported">प्रोग्राम द्वारा बताया गया</string>
+    <string name="bot_work_seen_ago">%1$s आख़िरी बार देखा गया</string>
+    <string name="bot_work_step_blocked">अवरुद्ध</string>
+    <string name="bot_work_step_doing">चल रहा है</string>
+    <string name="bot_work_step_done">पूरा</string>
+    <string name="bot_work_step_failed">विफल</string>
+    <string name="bot_work_step_skipped">छोड़ा गया</string>
+    <string name="bot_work_step_todo">करना है</string>
+    <string name="bot_work_stopped_at">%2$d में से %1$d पर रोका गया</string>
+    <string name="bot_work_unavailable">योजना अभी उपलब्ध नहीं है</string>
+    <string name="bot_work_waiting">प्रतीक्षा में</string>
+    <string name="bot_work_working">काम कर रहा है</string>
     <string name="browse_locations">स्थान ब्राउज़ करें</string>
     <string name="build_right">इंटरनेट को\nसही तरीके से बनाएं</string>
     <string name="build_right_description">URnetwork के साथ इंटरनेट को सही तरीके से बनाएं</string>
@@ -2198,6 +2228,46 @@
     <plurals name="apps_included_count">
         <item quantity="one">%1$d ऐप शामिल</item>
         <item quantity="other">%1$d ऐप्स शामिल</item>
+    </plurals>
+    <plurals name="bot_work_added">
+        <item quantity="one">%1$d जोड़ा गया</item>
+        <item quantity="other">%1$d जोड़े गए</item>
+    </plurals>
+    <plurals name="bot_work_agents_running">
+        <item quantity="one">%1$d एजेंट चल रहा है</item>
+        <item quantity="other">%1$d एजेंट चल रहे हैं</item>
+    </plurals>
+    <plurals name="bot_work_blocked">
+        <item quantity="one">%1$d अवरुद्ध</item>
+        <item quantity="other">%1$d अवरुद्ध</item>
+    </plurals>
+    <plurals name="bot_work_done_24h">
+        <item quantity="one">24 घंटे में %1$d पूरा</item>
+        <item quantity="other">24 घंटे में %1$d पूरे</item>
+    </plurals>
+    <plurals name="bot_work_done_count">
+        <item quantity="one">%1$d पूरा</item>
+        <item quantity="other">%1$d पूरे</item>
+    </plurals>
+    <plurals name="bot_work_failed">
+        <item quantity="one">%1$d विफल</item>
+        <item quantity="other">%1$d विफल</item>
+    </plurals>
+    <plurals name="bot_work_hours_left">
+        <item quantity="one">लगभग %1$d घंटा बाकी</item>
+        <item quantity="other">लगभग %1$d घंटे बाकी</item>
+    </plurals>
+    <plurals name="bot_work_minutes_left">
+        <item quantity="one">लगभग %1$d मिनट बाकी</item>
+        <item quantity="other">लगभग %1$d मिनट बाकी</item>
+    </plurals>
+    <plurals name="bot_work_open">
+        <item quantity="one">%1$d खुला</item>
+        <item quantity="other">%1$d खुले</item>
+    </plurals>
+    <plurals name="bot_work_skipped">
+        <item quantity="one">%1$d छोड़ा गया</item>
+        <item quantity="other">%1$d छोड़े गए</item>
     </plurals>
     <plurals name="burner_attachments">
         <item quantity="one">%1$d अटैचमेंट</item>

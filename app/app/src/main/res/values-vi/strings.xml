@@ -286,6 +286,36 @@
     <string name="bot_run_unknown_command">%1$s không phải là lệnh ở đây</string>
     <string name="bot_run_unknown_model">Không có mô hình nào tên %1$s</string>
     <string name="bot_run_waiting_to_go">Đang chờ gửi: %1$s</string>
+    <string name="bot_work_active_ago">hoạt động %1$s</string>
+    <string name="bot_work_batch">%1$s: %2$d/%3$d</string>
+    <string name="bot_work_ended_at">Đã kết thúc ở %1$d/%2$d</string>
+    <string name="bot_work_failed_at">Thất bại ở %1$d/%2$d</string>
+    <string name="bot_work_final_unknown">Không rõ lần chạy này đã kết thúc thế nào</string>
+    <string name="bot_work_group">%1$s (%2$d)</string>
+    <string name="bot_work_idle">Rảnh</string>
+    <string name="bot_work_last_observed">Lần cuối thấy: %1$s</string>
+    <string name="bot_work_loading">Đang tải kế hoạch…</string>
+    <string name="bot_work_needs_you">Cần bạn (%1$d)</string>
+    <string name="bot_work_new_goal">Mục tiêu mới</string>
+    <string name="bot_work_no_goal">Không có mục tiêu</string>
+    <string name="bot_work_no_goal_reported">Không có mục tiêu nào được báo cáo</string>
+    <string name="bot_work_of">%1$d/%2$d</string>
+    <string name="bot_work_offline">Ngoại tuyến</string>
+    <string name="bot_work_open_plan">Mở kế hoạch</string>
+    <string name="bot_work_plan_updated">Đã cập nhật kế hoạch</string>
+    <string name="bot_work_progress_unavailable">Không có thông tin tiến độ</string>
+    <string name="bot_work_reported">Do chương trình báo cáo</string>
+    <string name="bot_work_seen_ago">thấy lần cuối %1$s</string>
+    <string name="bot_work_step_blocked">Bị chặn</string>
+    <string name="bot_work_step_doing">Đang làm</string>
+    <string name="bot_work_step_done">Xong</string>
+    <string name="bot_work_step_failed">Thất bại</string>
+    <string name="bot_work_step_skipped">Đã bỏ qua</string>
+    <string name="bot_work_step_todo">Cần làm</string>
+    <string name="bot_work_stopped_at">Đã dừng ở %1$d/%2$d</string>
+    <string name="bot_work_unavailable">Hiện không xem được kế hoạch</string>
+    <string name="bot_work_waiting">Đang chờ</string>
+    <string name="bot_work_working">Đang làm việc</string>
     <string name="browse_locations">Duyệt vị trí</string>
     <string name="build_right">Xây dựng\ninternet theo\ncách đúng đắn</string>
     <string name="build_right_description">Xây dựng internet theo cách đúng đắn cùng URnetwork</string>
@@ -2196,6 +2226,36 @@
     </plurals>
     <plurals name="apps_included_count">
         <item quantity="other">%1$d ứng dụng được bao gồm</item>
+    </plurals>
+    <plurals name="bot_work_added">
+        <item quantity="other">đã thêm %1$d</item>
+    </plurals>
+    <plurals name="bot_work_agents_running">
+        <item quantity="other">%1$d tác tử đang chạy</item>
+    </plurals>
+    <plurals name="bot_work_blocked">
+        <item quantity="other">%1$d bị chặn</item>
+    </plurals>
+    <plurals name="bot_work_done_24h">
+        <item quantity="other">%1$d xong trong 24 giờ</item>
+    </plurals>
+    <plurals name="bot_work_done_count">
+        <item quantity="other">%1$d xong</item>
+    </plurals>
+    <plurals name="bot_work_failed">
+        <item quantity="other">%1$d thất bại</item>
+    </plurals>
+    <plurals name="bot_work_hours_left">
+        <item quantity="other">còn khoảng %1$d giờ</item>
+    </plurals>
+    <plurals name="bot_work_minutes_left">
+        <item quantity="other">còn khoảng %1$d phút</item>
+    </plurals>
+    <plurals name="bot_work_open">
+        <item quantity="other">%1$d đang mở</item>
+    </plurals>
+    <plurals name="bot_work_skipped">
+        <item quantity="other">đã bỏ qua %1$d</item>
     </plurals>
     <plurals name="burner_attachments">
         <item quantity="other">%1$d tệp đính kèm</item>

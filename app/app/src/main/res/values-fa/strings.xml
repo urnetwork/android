@@ -286,6 +286,36 @@
     <string name="bot_run_unknown_command">%1$s اینجا فرمان نیست</string>
     <string name="bot_run_unknown_model">هیچ مدلی با نام %1$s وجود ندارد</string>
     <string name="bot_run_waiting_to_go">در انتظار ارسال: %1$s</string>
+    <string name="bot_work_active_ago">فعال %1$s</string>
+    <string name="bot_work_batch">%1$s: %2$d از %3$d</string>
+    <string name="bot_work_ended_at">در %1$d از %2$d پایان یافت</string>
+    <string name="bot_work_failed_at">در %1$d از %2$d ناموفق شد</string>
+    <string name="bot_work_final_unknown">معلوم نیست این اجرا چگونه پایان یافت</string>
+    <string name="bot_work_group">%1$s (%2$d)</string>
+    <string name="bot_work_idle">بیکار</string>
+    <string name="bot_work_last_observed">آخرین وضعیت دیده‌شده: %1$s</string>
+    <string name="bot_work_loading">در حال بارگیری طرح…</string>
+    <string name="bot_work_needs_you">به شما نیاز دارد (%1$d)</string>
+    <string name="bot_work_new_goal">هدف جدید</string>
+    <string name="bot_work_no_goal">بدون هدف</string>
+    <string name="bot_work_no_goal_reported">هدفی گزارش نشده است</string>
+    <string name="bot_work_of">%1$d از %2$d</string>
+    <string name="bot_work_offline">آفلاین</string>
+    <string name="bot_work_open_plan">باز کردن طرح</string>
+    <string name="bot_work_plan_updated">طرح به‌روز شد</string>
+    <string name="bot_work_progress_unavailable">پیشرفت در دسترس نیست</string>
+    <string name="bot_work_reported">گزارش‌شده توسط برنامه</string>
+    <string name="bot_work_seen_ago">آخرین بازدید %1$s</string>
+    <string name="bot_work_step_blocked">مسدود</string>
+    <string name="bot_work_step_doing">در حال انجام</string>
+    <string name="bot_work_step_done">انجام شد</string>
+    <string name="bot_work_step_failed">ناموفق</string>
+    <string name="bot_work_step_skipped">رد شد</string>
+    <string name="bot_work_step_todo">انجام‌نشده</string>
+    <string name="bot_work_stopped_at">در %1$d از %2$d متوقف شد</string>
+    <string name="bot_work_unavailable">طرح اکنون در دسترس نیست</string>
+    <string name="bot_work_waiting">در انتظار</string>
+    <string name="bot_work_working">در حال کار</string>
     <string name="browse_locations">مرور مکان‌ها</string>
     <string name="build_right">اینترنت را\nبه روش درست\nبسازید</string>
     <string name="build_right_description">با URnetwork اینترنت را به روش درست بسازید</string>
@@ -2198,6 +2228,46 @@
     <plurals name="apps_included_count">
         <item quantity="one">%1$d برنامهٔ شامل‌شده</item>
         <item quantity="other">%1$d برنامهٔ شامل‌شده</item>
+    </plurals>
+    <plurals name="bot_work_added">
+        <item quantity="one">%1$d اضافه شد</item>
+        <item quantity="other">%1$d اضافه شد</item>
+    </plurals>
+    <plurals name="bot_work_agents_running">
+        <item quantity="one">%1$d عامل در حال اجرا</item>
+        <item quantity="other">%1$d عامل در حال اجرا</item>
+    </plurals>
+    <plurals name="bot_work_blocked">
+        <item quantity="one">%1$d مسدود شد</item>
+        <item quantity="other">%1$d مسدود شد</item>
+    </plurals>
+    <plurals name="bot_work_done_24h">
+        <item quantity="one">%1$d انجام‌شده در 24 ساعت</item>
+        <item quantity="other">%1$d انجام‌شده در 24 ساعت</item>
+    </plurals>
+    <plurals name="bot_work_done_count">
+        <item quantity="one">%1$d انجام شد</item>
+        <item quantity="other">%1$d انجام شد</item>
+    </plurals>
+    <plurals name="bot_work_failed">
+        <item quantity="one">%1$d ناموفق</item>
+        <item quantity="other">%1$d ناموفق</item>
+    </plurals>
+    <plurals name="bot_work_hours_left">
+        <item quantity="one">حدود %1$d ساعت مانده</item>
+        <item quantity="other">حدود %1$d ساعت مانده</item>
+    </plurals>
+    <plurals name="bot_work_minutes_left">
+        <item quantity="one">حدود %1$d دقیقه مانده</item>
+        <item quantity="other">حدود %1$d دقیقه مانده</item>
+    </plurals>
+    <plurals name="bot_work_open">
+        <item quantity="one">%1$d باز</item>
+        <item quantity="other">%1$d باز</item>
+    </plurals>
+    <plurals name="bot_work_skipped">
+        <item quantity="one">%1$d رد شد</item>
+        <item quantity="other">%1$d رد شد</item>
     </plurals>
     <plurals name="burner_attachments">
         <item quantity="one">%1$d پیوست</item>

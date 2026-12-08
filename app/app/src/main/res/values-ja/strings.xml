@@ -286,6 +286,36 @@
     <string name="bot_run_unknown_command">%1$s はここでは使えないコマンドです</string>
     <string name="bot_run_unknown_model">%1$s という名前のモデルはありません</string>
     <string name="bot_run_waiting_to_go">送信待ち: %1$s</string>
+    <string name="bot_work_active_ago">%1$sに稼働</string>
+    <string name="bot_work_batch">%1$s: %2$d/%3$d</string>
+    <string name="bot_work_ended_at">%1$d/%2$d で終了</string>
+    <string name="bot_work_failed_at">%1$d/%2$d で失敗</string>
+    <string name="bot_work_final_unknown">この実行がどう終わったかは不明です</string>
+    <string name="bot_work_group">%1$s（%2$d）</string>
+    <string name="bot_work_idle">アイドル</string>
+    <string name="bot_work_last_observed">最後の確認: %1$s</string>
+    <string name="bot_work_loading">計画を読み込んでいます…</string>
+    <string name="bot_work_needs_you">対応が必要 (%1$d)</string>
+    <string name="bot_work_new_goal">新しい目標</string>
+    <string name="bot_work_no_goal">目標なし</string>
+    <string name="bot_work_no_goal_reported">目標の報告はありません</string>
+    <string name="bot_work_of">%1$d/%2$d</string>
+    <string name="bot_work_offline">オフライン</string>
+    <string name="bot_work_open_plan">計画を開く</string>
+    <string name="bot_work_plan_updated">計画を更新</string>
+    <string name="bot_work_progress_unavailable">進捗は表示できません</string>
+    <string name="bot_work_reported">プログラムによる報告</string>
+    <string name="bot_work_seen_ago">最終確認 %1$s</string>
+    <string name="bot_work_step_blocked">ブロック中</string>
+    <string name="bot_work_step_doing">進行中</string>
+    <string name="bot_work_step_done">完了</string>
+    <string name="bot_work_step_failed">失敗</string>
+    <string name="bot_work_step_skipped">スキップ</string>
+    <string name="bot_work_step_todo">未着手</string>
+    <string name="bot_work_stopped_at">%1$d/%2$d で停止</string>
+    <string name="bot_work_unavailable">現在、計画を表示できません</string>
+    <string name="bot_work_waiting">待機中</string>
+    <string name="bot_work_working">作業中</string>
     <string name="browse_locations">ロケーションを閲覧</string>
     <string name="build_right">正しい方法で\nインターネットを\n構築する</string>
     <string name="build_right_description">URnetworkで正しい方法でインターネットを構築する</string>
@@ -2196,6 +2226,36 @@
     </plurals>
     <plurals name="apps_included_count">
         <item quantity="other">%1$d個のアプリを含める</item>
+    </plurals>
+    <plurals name="bot_work_added">
+        <item quantity="other">%1$d 件追加</item>
+    </plurals>
+    <plurals name="bot_work_agents_running">
+        <item quantity="other">実行中のエージェント %1$d</item>
+    </plurals>
+    <plurals name="bot_work_blocked">
+        <item quantity="other">%1$d 件ブロック中</item>
+    </plurals>
+    <plurals name="bot_work_done_24h">
+        <item quantity="other">24 時間で %1$d 件完了</item>
+    </plurals>
+    <plurals name="bot_work_done_count">
+        <item quantity="other">%1$d 件完了</item>
+    </plurals>
+    <plurals name="bot_work_failed">
+        <item quantity="other">%1$d 件失敗</item>
+    </plurals>
+    <plurals name="bot_work_hours_left">
+        <item quantity="other">残り約 %1$d 時間</item>
+    </plurals>
+    <plurals name="bot_work_minutes_left">
+        <item quantity="other">残り約 %1$d 分</item>
+    </plurals>
+    <plurals name="bot_work_open">
+        <item quantity="other">未完了 %1$d</item>
+    </plurals>
+    <plurals name="bot_work_skipped">
+        <item quantity="other">%1$d 件スキップ</item>
     </plurals>
     <plurals name="burner_attachments">
         <item quantity="other">添付ファイル %1$d 件</item>

@@ -289,6 +289,37 @@
     <string name="bot_run_unknown_command">%1$s isn’t a command here</string>
     <string name="bot_run_unknown_model">No model is named %1$s</string>
     <string name="bot_run_waiting_to_go">Waiting to go: %1$s</string>
+    <string name="bot_work_active_ago">active %1$s</string>
+    <string name="bot_work_batch">%1$s: %2$d of %3$d</string>
+    <string name="bot_work_ended_at">Ended at %1$d of %2$d</string>
+    <string name="bot_work_failed_at">Failed at %1$d of %2$d</string>
+    <string name="bot_work_final_unknown">How this run ended isn\'t known</string>
+    <string name="bot_work_group">%1$s (%2$d)</string>
+    <string name="bot_work_idle">Idle</string>
+    <string name="bot_work_last_observed">Last seen: %1$s</string>
+    <string name="bot_work_loading">Loading the plan…</string>
+    <string name="bot_work_needs_you">Needs you (%1$d)</string>
+    <string name="bot_work_new_goal">New goal</string>
+    <string name="bot_work_no_goal">No goal</string>
+    <string name="bot_work_no_goal_reported">No goal reported</string>
+    <string name="bot_work_of">%1$d of %2$d</string>
+    <string name="bot_work_offline">Offline</string>
+    <string name="bot_work_open_plan">Open the plan</string>
+    <string name="bot_work_parts" translatable="false">%1$s · %2$s</string>
+    <string name="bot_work_plan_updated">Plan updated</string>
+    <string name="bot_work_progress_unavailable">Progress isn\'t available</string>
+    <string name="bot_work_reported">Reported by the program</string>
+    <string name="bot_work_seen_ago">last seen %1$s</string>
+    <string name="bot_work_step_blocked">Blocked</string>
+    <string name="bot_work_step_doing">Doing</string>
+    <string name="bot_work_step_done">Done</string>
+    <string name="bot_work_step_failed">Failed</string>
+    <string name="bot_work_step_skipped">Skipped</string>
+    <string name="bot_work_step_todo">To do</string>
+    <string name="bot_work_stopped_at">Stopped at %1$d of %2$d</string>
+    <string name="bot_work_unavailable">The plan isn\'t available right now</string>
+    <string name="bot_work_waiting">Waiting</string>
+    <string name="bot_work_working">Working</string>
     <string name="browse_locations">Browse Locations</string>
     <string name="build_right">Build the\ninternet the\nright way</string>
     <string name="build_right_description">Build the internet the right way with URnetwork</string>
@@ -2227,6 +2258,46 @@
     <plurals name="apps_included_count">
         <item quantity="one">%1$d app included</item>
         <item quantity="other">%1$d apps included</item>
+    </plurals>
+    <plurals name="bot_work_added">
+        <item quantity="one">%1$d added</item>
+        <item quantity="other">%1$d added</item>
+    </plurals>
+    <plurals name="bot_work_agents_running">
+        <item quantity="one">%1$d agent running</item>
+        <item quantity="other">%1$d agents running</item>
+    </plurals>
+    <plurals name="bot_work_blocked">
+        <item quantity="one">%1$d blocked</item>
+        <item quantity="other">%1$d blocked</item>
+    </plurals>
+    <plurals name="bot_work_done_24h">
+        <item quantity="one">%1$d done in 24 h</item>
+        <item quantity="other">%1$d done in 24 h</item>
+    </plurals>
+    <plurals name="bot_work_done_count">
+        <item quantity="one">%1$d done</item>
+        <item quantity="other">%1$d done</item>
+    </plurals>
+    <plurals name="bot_work_failed">
+        <item quantity="one">%1$d failed</item>
+        <item quantity="other">%1$d failed</item>
+    </plurals>
+    <plurals name="bot_work_hours_left">
+        <item quantity="one">about %1$d h left</item>
+        <item quantity="other">about %1$d h left</item>
+    </plurals>
+    <plurals name="bot_work_minutes_left">
+        <item quantity="one">about %1$d min left</item>
+        <item quantity="other">about %1$d min left</item>
+    </plurals>
+    <plurals name="bot_work_open">
+        <item quantity="one">%1$d open</item>
+        <item quantity="other">%1$d open</item>
+    </plurals>
+    <plurals name="bot_work_skipped">
+        <item quantity="one">%1$d skipped</item>
+        <item quantity="other">%1$d skipped</item>
     </plurals>
     <plurals name="burner_attachments">
         <item quantity="one">%1$d attachment</item>

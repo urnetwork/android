@@ -286,6 +286,36 @@
     <string name="bot_run_unknown_command">%1$s 不是此处的命令</string>
     <string name="bot_run_unknown_model">没有名为 %1$s 的模型</string>
     <string name="bot_run_waiting_to_go">等待发送：%1$s</string>
+    <string name="bot_work_active_ago">%1$s活跃</string>
+    <string name="bot_work_batch">%1$s：%2$d/%3$d</string>
+    <string name="bot_work_ended_at">在 %1$d/%2$d 处结束</string>
+    <string name="bot_work_failed_at">在 %1$d/%2$d 处失败</string>
+    <string name="bot_work_final_unknown">不清楚这次运行是如何结束的</string>
+    <string name="bot_work_group">%1$s（%2$d）</string>
+    <string name="bot_work_idle">空闲</string>
+    <string name="bot_work_last_observed">最后看到：%1$s</string>
+    <string name="bot_work_loading">正在加载计划…</string>
+    <string name="bot_work_needs_you">需要你处理（%1$d）</string>
+    <string name="bot_work_new_goal">新目标</string>
+    <string name="bot_work_no_goal">无目标</string>
+    <string name="bot_work_no_goal_reported">未报告目标</string>
+    <string name="bot_work_of">%1$d/%2$d</string>
+    <string name="bot_work_offline">离线</string>
+    <string name="bot_work_open_plan">打开计划</string>
+    <string name="bot_work_plan_updated">计划已更新</string>
+    <string name="bot_work_progress_unavailable">无法显示进度</string>
+    <string name="bot_work_reported">由程序报告</string>
+    <string name="bot_work_seen_ago">最后在线 %1$s</string>
+    <string name="bot_work_step_blocked">受阻</string>
+    <string name="bot_work_step_doing">进行中</string>
+    <string name="bot_work_step_done">已完成</string>
+    <string name="bot_work_step_failed">失败</string>
+    <string name="bot_work_step_skipped">已跳过</string>
+    <string name="bot_work_step_todo">待办</string>
+    <string name="bot_work_stopped_at">在 %1$d/%2$d 处停止</string>
+    <string name="bot_work_unavailable">计划暂时不可用</string>
+    <string name="bot_work_waiting">等待中</string>
+    <string name="bot_work_working">工作中</string>
     <string name="browse_locations">浏览位置</string>
     <string name="build_right">构建\n互联网\n正确的方式</string>
     <string name="build_right_description">使用 URnetwork 以正确的方式构建互联网</string>
@@ -2196,6 +2226,36 @@
     </plurals>
     <plurals name="apps_included_count">
         <item quantity="other">已包含 %1$d 个应用</item>
+    </plurals>
+    <plurals name="bot_work_added">
+        <item quantity="other">新增 %1$d 项</item>
+    </plurals>
+    <plurals name="bot_work_agents_running">
+        <item quantity="other">%1$d 个智能体正在运行</item>
+    </plurals>
+    <plurals name="bot_work_blocked">
+        <item quantity="other">%1$d 项受阻</item>
+    </plurals>
+    <plurals name="bot_work_done_24h">
+        <item quantity="other">24 小时内完成 %1$d 项</item>
+    </plurals>
+    <plurals name="bot_work_done_count">
+        <item quantity="other">完成 %1$d 项</item>
+    </plurals>
+    <plurals name="bot_work_failed">
+        <item quantity="other">%1$d 个失败</item>
+    </plurals>
+    <plurals name="bot_work_hours_left">
+        <item quantity="other">大约还剩 %1$d 小时</item>
+    </plurals>
+    <plurals name="bot_work_minutes_left">
+        <item quantity="other">大约还剩 %1$d 分钟</item>
+    </plurals>
+    <plurals name="bot_work_open">
+        <item quantity="other">%1$d 项未完成</item>
+    </plurals>
+    <plurals name="bot_work_skipped">
+        <item quantity="other">跳过 %1$d 项</item>
     </plurals>
     <plurals name="burner_attachments">
         <item quantity="other">%1$d 个附件</item>

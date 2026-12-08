@@ -286,6 +286,36 @@
     <string name="bot_run_unknown_command">%1$s si amri hapa</string>
     <string name="bot_run_unknown_model">Hakuna modeli inayoitwa %1$s</string>
     <string name="bot_run_waiting_to_go">Inasubiri kutumwa: %1$s</string>
+    <string name="bot_work_active_ago">ilikuwa hai %1$s</string>
+    <string name="bot_work_batch">%1$s: %2$d kati ya %3$d</string>
+    <string name="bot_work_ended_at">Iliisha kwenye %1$d kati ya %2$d</string>
+    <string name="bot_work_failed_at">Ilishindwa kwenye %1$d kati ya %2$d</string>
+    <string name="bot_work_final_unknown">Haijulikani jinsi uendeshaji huu ulivyoisha</string>
+    <string name="bot_work_group">%1$s (%2$d)</string>
+    <string name="bot_work_idle">Haifanyi kazi</string>
+    <string name="bot_work_last_observed">Ilionekana mwisho: %1$s</string>
+    <string name="bot_work_loading">Inapakia mpango…</string>
+    <string name="bot_work_needs_you">Inakuhitaji (%1$d)</string>
+    <string name="bot_work_new_goal">Lengo jipya</string>
+    <string name="bot_work_no_goal">Hakuna lengo</string>
+    <string name="bot_work_no_goal_reported">Hakuna lengo lililoripotiwa</string>
+    <string name="bot_work_of">%1$d kati ya %2$d</string>
+    <string name="bot_work_offline">Nje ya mtandao</string>
+    <string name="bot_work_open_plan">Fungua mpango</string>
+    <string name="bot_work_plan_updated">Mpango umesasishwa</string>
+    <string name="bot_work_progress_unavailable">Maendeleo hayapatikani</string>
+    <string name="bot_work_reported">Imeripotiwa na programu</string>
+    <string name="bot_work_seen_ago">ilionekana mwisho %1$s</string>
+    <string name="bot_work_step_blocked">Imezuiwa</string>
+    <string name="bot_work_step_doing">Inaendelea</string>
+    <string name="bot_work_step_done">Imekamilika</string>
+    <string name="bot_work_step_failed">Imeshindwa</string>
+    <string name="bot_work_step_skipped">Imerukwa</string>
+    <string name="bot_work_step_todo">Ya kufanya</string>
+    <string name="bot_work_stopped_at">Ilisimamishwa kwenye %1$d kati ya %2$d</string>
+    <string name="bot_work_unavailable">Mpango haupatikani kwa sasa</string>
+    <string name="bot_work_waiting">Inasubiri</string>
+    <string name="bot_work_working">Inafanya kazi</string>
     <string name="browse_locations">Vinjari maeneo</string>
     <string name="build_right">Jenga\nmtandao\nkwa njia sahihi</string>
     <string name="build_right_description">Jenga mtandao kwa njia sahihi ukitumia URnetwork</string>
@@ -2198,6 +2228,46 @@
     <plurals name="apps_included_count">
         <item quantity="one">%1$d programu imejumuishwa</item>
         <item quantity="other">%1$d programu zimejumuishwa</item>
+    </plurals>
+    <plurals name="bot_work_added">
+        <item quantity="one">%1$d imeongezwa</item>
+        <item quantity="other">%1$d zimeongezwa</item>
+    </plurals>
+    <plurals name="bot_work_agents_running">
+        <item quantity="one">wakala %1$d anaendesha</item>
+        <item quantity="other">mawakala %1$d wanaendesha</item>
+    </plurals>
+    <plurals name="bot_work_blocked">
+        <item quantity="one">%1$d imezuiwa</item>
+        <item quantity="other">%1$d zimezuiwa</item>
+    </plurals>
+    <plurals name="bot_work_done_24h">
+        <item quantity="one">%1$d imekamilika ndani ya saa 24</item>
+        <item quantity="other">%1$d zimekamilika ndani ya saa 24</item>
+    </plurals>
+    <plurals name="bot_work_done_count">
+        <item quantity="one">%1$d imekamilika</item>
+        <item quantity="other">%1$d zimekamilika</item>
+    </plurals>
+    <plurals name="bot_work_failed">
+        <item quantity="one">%1$d imeshindwa</item>
+        <item quantity="other">%1$d zimeshindwa</item>
+    </plurals>
+    <plurals name="bot_work_hours_left">
+        <item quantity="one">imebaki takriban saa %1$d</item>
+        <item quantity="other">zimebaki takriban saa %1$d</item>
+    </plurals>
+    <plurals name="bot_work_minutes_left">
+        <item quantity="one">zimebaki takriban dakika %1$d</item>
+        <item quantity="other">zimebaki takriban dakika %1$d</item>
+    </plurals>
+    <plurals name="bot_work_open">
+        <item quantity="one">%1$d wazi</item>
+        <item quantity="other">%1$d wazi</item>
+    </plurals>
+    <plurals name="bot_work_skipped">
+        <item quantity="one">%1$d imerukwa</item>
+        <item quantity="other">%1$d zimerukwa</item>
     </plurals>
     <plurals name="burner_attachments">
         <item quantity="one">Kiambatisho %1$d</item>
