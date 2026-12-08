@@ -36,7 +36,6 @@ import com.bringyour.network.ui.shared.enums.PlanType
 import com.bringyour.network.ui.theme.TextMuted
 import com.bringyour.network.ui.theme.ProGoldText
 import com.bringyour.network.ui.theme.ProGoldStrongText
-import com.bringyour.network.ui.upgrade.FREE_TRIAL_DAYS
 import com.bringyour.network.ui.upgrade.PlanCards
 import com.bringyour.network.ui.upgrade.PlanFinePrintLine
 import com.bringyour.network.ui.upgrade.PlanMethodSlot
@@ -81,7 +80,7 @@ fun IntroductionOffer(
     dismiss: () -> Unit,
     onBack: (() -> Unit)? = null,
     methodSlot: PlanMethodSlot? = null,
-    freeTrialDays: Int = FREE_TRIAL_DAYS,
+    freeTrialDays: Int,
 ) {
     val shownAt = remember { System.currentTimeMillis() }
     val offer = presentation.offer
@@ -233,7 +232,7 @@ fun IntroductionOffer(
 @Composable
 fun TrialTimeline(
     presentation: PlanPresentation,
-    freeTrialDays: Int = FREE_TRIAL_DAYS,
+    freeTrialDays: Int,
 ) {
     val chargeAmount = presentation.offer?.firstYearPrice ?: presentation.yearlyPrice
     Column {
