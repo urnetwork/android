@@ -470,6 +470,8 @@ class EarningsViewModel @Inject constructor(
             .onSuccess { if (gasReads.apply(gasRead)) _gasBalance.value = it }
             .onFailure { Log.i(TAG, "gas balance: ${it.message}") }
         val read = claimsReads.start()
+        // the read out keeps the last known total, the sdk's rule
+        _claimsTotal.value = claimsTotalReadStarted(_claimsTotal.value)
         s.claims()
             .onSuccess {
                 if (claimsReads.apply(read)) {
@@ -1177,14 +1179,25 @@ data class ClaimsReadFailure(val kind: String, val detail: String)
  * every app): an answer's total, or, for a failed read, the total before it,
  * unknown until a read has answered. Android showed 0 before.
  */
-fun claimsTotalAfterRead(before: ClaimsTotal, answered: Boolean, claimableRao: Long): ClaimsTotal {
-    val prior = SnClaimsTotal().apply {
-        known = before.known
-        this.claimableRao = before.claimableRao
-    }
-    val after = Sdk.snClaimsTotalAfterRead(prior, answered, claimableRao)
-    return ClaimsTotal(known = after.known, claimableRao = after.claimableRao)
+fun claimsTotalAfterRead(before: ClaimsTotal, answered: Boolean, claimableRao: Long): ClaimsTotal =
+    claimsTotalOf(Sdk.snClaimsTotalAfterRead(sdkClaimsTotal(before), answered, claimableRao))
+
+/**
+ * The v1 claims total while a claims read is out, by the sdk's rule
+ * (SnClaimsTotalReadStarted; owner, 2026-12-08, through the coordinator: no
+ * app blanks it during a re-read): the last known total, kept.
+ */
+fun claimsTotalReadStarted(before: ClaimsTotal): ClaimsTotal =
+    claimsTotalOf(Sdk.snClaimsTotalReadStarted(sdkClaimsTotal(before)))
+
+private fun sdkClaimsTotal(total: ClaimsTotal): SnClaimsTotal = SnClaimsTotal().apply {
+    known = total.known
+    claimableRao = total.claimableRao
+    reading = total.reading
 }
+
+private fun claimsTotalOf(total: SnClaimsTotal): ClaimsTotal =
+    ClaimsTotal(known = total.known, claimableRao = total.claimableRao, reading = total.reading)
 
 /** The failure of an sdk error's code (null for none) and words, the sdk's kind of it. */
 fun claimsReadFailureOf(code: String?, detail: String): ClaimsReadFailure =
