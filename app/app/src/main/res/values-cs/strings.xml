@@ -140,6 +140,7 @@
     <string name="balance_code_invalid_message">Tento kód zůstatku není platný. Zkontrolujte kód a zkuste to znovu.</string>
     <string name="balance_code_pro_year">Rok Pro</string>
     <string name="balance_code_redeemed">Kód zůstatku uplatněn.</string>
+    <string name="balance_code_redeemed_elsewhere_message">Tento kód už uplatnil jiný účet.</string>
     <string name="balance_code_transport_error">Nepodařilo se spojit se serverem — zkontrolujte připojení. Pokud vám byla stržena platba, kód už možná byl uplatněn; než to zkusíte znovu, zkontrolujte zůstatek.</string>
     <string name="balance_code_where_to_buy">Nemáte kód? Datové kódy si můžete koupit na ur.io a přijdou vám e-mailem.</string>
     <string name="balance_codes_link">Kódy zůstatku</string>

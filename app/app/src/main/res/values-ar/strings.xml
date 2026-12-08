@@ -140,6 +140,7 @@
     <string name="balance_code_invalid_message">رمز الرصيد هذا غير صالح. تحقق من الرمز وحاول مرة أخرى.</string>
     <string name="balance_code_pro_year">عام من Pro</string>
     <string name="balance_code_redeemed">تم استخدام رمز الرصيد.</string>
+    <string name="balance_code_redeemed_elsewhere_message">تم استرداد هذا الرمز بالفعل بواسطة حساب آخر.</string>
     <string name="balance_code_transport_error">تعذّر الوصول إلى الخادم — تحقق من اتصالك. إذا تم تحصيل رسوم منك، فربما تم تطبيق الرمز بالفعل؛ تحقق من رصيدك قبل المحاولة مرة أخرى.</string>
     <string name="balance_code_where_to_buy">ليس لديك رمز؟ يمكن شراء رموز البيانات من ur.io وإرسالها إلى بريدك الإلكتروني.</string>
     <string name="balance_codes_link">رموز الرصيد</string>

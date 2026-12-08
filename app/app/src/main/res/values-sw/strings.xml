@@ -140,6 +140,7 @@
     <string name="balance_code_invalid_message">Msimbo huo wa salio si sahihi. Kagua msimbo kisha ujaribu tena.</string>
     <string name="balance_code_pro_year">Mwaka mmoja wa Pro</string>
     <string name="balance_code_redeemed">Msimbo wa salio umetumika.</string>
+    <string name="balance_code_redeemed_elsewhere_message">Msimbo huu umeshakombolewa na akaunti nyingine.</string>
     <string name="balance_code_transport_error">Hatukuweza kufikia seva — kagua muunganisho wako. Ikiwa umetozwa, huenda msimbo umeshatumika; kagua salio lako kabla ya kujaribu tena.</string>
     <string name="balance_code_where_to_buy">Huna msimbo? Misimbo ya data inaweza kununuliwa kwenye ur.io na kutumwa kwako kwa barua pepe.</string>
     <string name="balance_codes_link">Misimbo ya salio</string>

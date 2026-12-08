@@ -140,6 +140,7 @@
     <string name="balance_code_invalid_message">Ten kod salda jest nieprawidłowy. Sprawdź kod i spróbuj ponownie.</string>
     <string name="balance_code_pro_year">Rok Pro</string>
     <string name="balance_code_redeemed">Kod salda zrealizowany.</string>
+    <string name="balance_code_redeemed_elsewhere_message">Ten kod został już wykorzystany na innym koncie.</string>
     <string name="balance_code_transport_error">Nie udało się połączyć z serwerem — sprawdź połączenie. Jeśli pobrano opłatę, kod mógł już zostać zastosowany; sprawdź saldo, zanim spróbujesz ponownie.</string>
     <string name="balance_code_where_to_buy">Nie masz kodu? Kody danych można kupić na ur.io i otrzymać e-mailem.</string>
     <string name="balance_codes_link">Kody salda</string>
