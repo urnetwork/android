@@ -164,7 +164,7 @@ class BotRunScreenModelTest {
 
     private val models = BotModels(
         defaultModel = "chutes-qwen3.8-27b-medium",
-        allow = listOf(),
+        allow = null,
         teeOnly = false,
         entries = listOf(
             BotModelEntry("chutes-qwen3.8-27b-medium", listOf("chutes-qwen3.8-27b-medium"), "chutes-qwen3.8-27b", "chutes", "A1", listOf("medium"), 128_000, "", ""),

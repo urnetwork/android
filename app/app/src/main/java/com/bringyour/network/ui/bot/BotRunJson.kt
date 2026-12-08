@@ -124,7 +124,8 @@ internal object BotRunJson {
     @Serializable
     private data class ModelsSettingsJson(
         val default: String = "",
-        val allow: List<String> = listOf(),
+        // null for every model, [] for none
+        val allow: List<String>? = null,
         @SerialName("tee_only") val teeOnly: Boolean = false,
     )
 

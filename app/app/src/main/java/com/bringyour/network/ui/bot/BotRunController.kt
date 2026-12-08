@@ -1,6 +1,7 @@
 package com.bringyour.network.ui.bot
 
 import com.bringyour.network.sidecar.SidecarAnswer
+import com.bringyour.network.ui.bot.models.modelsGlobMatch
 
 /**
  * What the Bot's run screen (T1) asks of one open Sidecar: this device's
@@ -132,24 +133,30 @@ internal data class BotModelEntry(
     val disclosureLine: String,
 ) {
     fun answers(model: String): Boolean = model.isNotEmpty() && (model == name || model == alias || model in names)
+
+    // a glob of the person's allow takes it where it matches one of its
+    // canonical names, as the core's gate matches it (harnessModelsGlobMatch);
+    // the alias is not one, so an alias in allow takes nothing
+    fun allowedBy(glob: String): Boolean =
+        (names + name).any { it.isNotEmpty() && modelsGlobMatch(glob, it) }
 }
 
 /** The person's models (Models().Settings with the catalog). */
 internal data class BotModels(
     // the default canonical name, "" for none
     val defaultModel: String,
-    // the names the person allows, empty for every one
-    val allow: List<String>,
+    // the globs the person allows: null for every model, empty for none (the models key's allow)
+    val allow: List<String>?,
     val teeOnly: Boolean,
     val entries: List<BotModelEntry>,
 ) {
     fun entry(model: String): BotModelEntry? = entries.firstOrNull { it.answers(model) }
 
-    // what /model offers: the usable entries the person allows
+    // what /model offers: the usable entries the person allows, tee_only a floor of AP as the core's gate keeps it
     val choices: List<BotModelEntry>
         get() = entries.filter { entry ->
-            entry.unavailable.isEmpty() && (allow.isEmpty() || allow.any(entry::answers)) &&
-                (!teeOnly || entry.label == LABEL_A1 || entry.label == LABEL_A2 || entry.label == LABEL_LOCAL)
+            entry.unavailable.isEmpty() && (allow == null || allow.any(entry::allowedBy)) &&
+                (!teeOnly || entry.label == LABEL_AP || entry.label == LABEL_A1 || entry.label == LABEL_A2 || entry.label == LABEL_LOCAL)
         }
 
     companion object {

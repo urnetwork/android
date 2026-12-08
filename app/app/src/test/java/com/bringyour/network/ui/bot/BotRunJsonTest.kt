@@ -31,7 +31,7 @@ class BotRunJsonTest {
     @Test
     fun theModelsAreTheSettingsWithTheCatalog() {
         val models = BotRunJson.models(
-            """{"default":"chutes-qwen3.8-27b-medium","allow":["chutes-qwen3.8-27b"],"tee_only":false,"harness":"","agents":[]}""",
+            """{"default":"chutes-qwen3.8-27b-medium","allow":["chutes-qwen3.8-27b-medium"],"tee_only":false,"harness":"","agents":[]}""",
             """{"entries":[
                 {"name":"chutes-qwen3.8-27b-medium","names":["chutes-qwen3.8-27b-low","chutes-qwen3.8-27b-medium"],"alias":"chutes-qwen3.8-27b","provider":"chutes","kind":"chat","label":"AP","efforts":["low","medium"],"context_window":128000,"disclosure_id":"model:chutes","disclosure_line":"Chutes reads this","signed":true},
                 {"name":"other-big-high","names":["other-big-high"],"provider":"other","label":"none","efforts":["high"],"context_window":64000,"unavailable":"no balance"}
@@ -43,8 +43,46 @@ class BotRunJsonTest {
         assertNull(models.entry("nothing"))
         // what /model offers: usable, and allowed
         assertEquals(listOf("chutes-qwen3.8-27b-medium"), models.choices.map { it.name })
-        // a person who allows TEE models only is offered none of these
-        assertEquals(listOf<String>(), models.copy(teeOnly = true).choices.map { it.name })
+        // tee_only is a floor of AP, as the core's gate keeps it: the AP model stays
+        assertEquals(listOf("chutes-qwen3.8-27b-medium"), models.copy(teeOnly = true).choices.map { it.name })
+        // the core matches allow against canonical names alone: the alias allows nothing
+        assertEquals(listOf<String>(), models.copy(allow = listOf("chutes-qwen3.8-27b")).choices.map { it.name })
+    }
+
+    @Test
+    fun aStarGlobInAllowTakesEveryModelItMatches() {
+        val catalog = """{"entries":[
+            {"name":"chutes-qwen3.8-27b-medium","names":["chutes-qwen3.8-27b-low","chutes-qwen3.8-27b-medium"],"provider":"chutes","label":"A1","efforts":["low","medium"],"context_window":128000},
+            {"name":"nearai-glm-5","names":["nearai-glm-5"],"provider":"nearai","label":"A2","efforts":[],"context_window":64000}
+           ],"recommended":""}"""
+        // T4's Allow every model writes ["*"]
+        val every = BotRunJson.models("""{"default":"","allow":["*"],"tee_only":false}""", catalog)
+        assertEquals(listOf("chutes-qwen3.8-27b-medium", "nearai-glm-5"), every.choices.map { it.name })
+        val chutes = BotRunJson.models("""{"default":"","allow":["chutes-*"],"tee_only":false}""", catalog)
+        assertEquals(listOf("chutes-qwen3.8-27b-medium"), chutes.choices.map { it.name })
+        // T4 saves each chosen model's every name: one effort's name allows the model
+        val low = BotRunJson.models("""{"default":"","allow":["chutes-qwen3.8-27b-low"],"tee_only":false}""", catalog)
+        assertEquals(listOf("chutes-qwen3.8-27b-medium"), low.choices.map { it.name })
+        val none = BotRunJson.models("""{"default":"","allow":["openrouter-*"],"tee_only":false}""", catalog)
+        assertEquals(listOf<String>(), none.choices.map { it.name })
+    }
+
+    @Test
+    fun allowNullIsEveryModelAndEmptyIsNone() {
+        val catalog = """{"entries":[
+            {"name":"chutes-qwen3.8-27b-medium","names":["chutes-qwen3.8-27b-medium"],"provider":"chutes","label":"A1","efforts":["medium"]},
+            {"name":"nearai-glm-5","names":["nearai-glm-5"],"provider":"nearai","label":"AP","efforts":[]},
+            {"name":"openrouter-kimi-k3","names":["openrouter-kimi-k3"],"provider":"openrouter","label":"none","efforts":[]}
+           ],"recommended":""}"""
+        // the models key as the sdk writes it with no allow set: every model
+        val every = BotRunJson.models("""{"default":"","allow":null,"tee_only":false,"sign_in_mail":""}""", catalog)
+        assertEquals(listOf("chutes-qwen3.8-27b-medium", "nearai-glm-5", "openrouter-kimi-k3"), every.choices.map { it.name })
+        assertEquals(every.choices, BotRunJson.models("""{"default":""}""", catalog).choices)
+        // an empty allow refuses every model, so /model offers none
+        val none = BotRunJson.models("""{"default":"","allow":[],"tee_only":false}""", catalog)
+        assertEquals(listOf<String>(), none.choices.map { it.name })
+        // tee_only keeps AP, A1, A2 and local, and leaves the direct model out
+        assertEquals(listOf("chutes-qwen3.8-27b-medium", "nearai-glm-5"), every.copy(teeOnly = true).choices.map { it.name })
     }
 
     @Test
