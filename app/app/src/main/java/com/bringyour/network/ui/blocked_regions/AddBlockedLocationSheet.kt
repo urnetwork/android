@@ -20,10 +20,13 @@ import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SheetState
 import androidx.compose.material3.Text
+import androidx.compose.foundation.layout.Box
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -32,8 +35,10 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.hilt.navigation.compose.hiltViewModel
 import com.bringyour.network.R
+import com.bringyour.network.ui.connect.FetchLocationsError
+import com.bringyour.network.ui.theme.TextMuted
+import com.bringyour.sdk.Sdk
 import com.bringyour.network.ui.components.FoldSafeModalBottomSheet
 import com.bringyour.network.ui.indexedLazyListKey
 import com.bringyour.network.ui.components.CircleImage
@@ -46,25 +51,28 @@ import com.bringyour.network.ui.theme.PageBackground
 fun AddBlockedLocationSheet(
     sheetState: SheetState,
     dismiss: () -> Unit,
-    countries: List<ConnectLocation>,
+    // the sdk's candidates (BlockedLocationsSnapshot), matched by the search,
+    // and what their list says over them (LocationsFeedNotice*)
+    candidates: List<ConnectLocation>,
+    candidatesNotice: String,
+    setQuery: (String) -> Unit,
+    retry: () -> Unit,
     onSelect: (ConnectLocation) -> Unit,
     getLocationColor: (String) -> Color,
-    viewModel: AddBlockedLocationViewModel = hiltViewModel()
 ) {
 
     val listState = rememberLazyListState()
     val keyboardController = LocalSoftwareKeyboardController.current
-    val searchTextField by viewModel.searchQueryTextFieldValue.collectAsState()
-    val filteredCountries by viewModel.filteredCountries.collectAsState()
-
-    LaunchedEffect(countries) {
-        viewModel.initCountries(countries)
+    var searchTextField by remember { mutableStateOf(TextFieldValue("")) }
+    val updateSearch: (TextFieldValue) -> Unit = { query ->
+        searchTextField = query
+        setQuery(query.text)
     }
 
     FoldSafeModalBottomSheet(
         onDismissRequest = {
             dismiss()
-            viewModel.updateSearchQuery(TextFieldValue(""))
+            updateSearch(TextFieldValue(""))
                            },
         sheetState = sheetState,
 
@@ -95,19 +103,18 @@ fun AddBlockedLocationSheet(
                             value = searchTextField,
                             onValueChange = { query ->
                                 if (query.text != searchTextField.text) {
-                                    viewModel.updateSearchQuery(query)
-                                    viewModel.filterLocations(query.text)
+                                    updateSearch(query)
+                                } else {
+                                    searchTextField = query
                                 }
                             },
                             onSearch = {
-                                viewModel.filterLocations(searchTextField.text)
                                 keyboardController?.hide()
                             },
                             placeholder = stringResource(id = R.string.search_placeholder),
                             keyboardController = keyboardController,
                             onClear = {
-                                viewModel.updateSearchQuery(TextFieldValue(""))
-                                viewModel.filterLocations("")
+                                updateSearch(TextFieldValue(""))
                                 keyboardController?.hide()
                             },
                         )
@@ -120,9 +127,33 @@ fun AddBlockedLocationSheet(
 
             }
 
+            // the sdk's notice over the candidates: loading, failed with a
+            // retry, or no country matching
+            item {
+                when (candidatesNotice) {
+                    Sdk.LocationsFeedNoticeLoading -> Box(
+                        modifier = Modifier.fillMaxWidth().padding(16.dp),
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        CircularProgressIndicator()
+                    }
+                    Sdk.LocationsFeedNoticeFailed -> Column(
+                        modifier = Modifier.padding(horizontal = 16.dp)
+                    ) {
+                        FetchLocationsError(onRefresh = retry)
+                    }
+                    Sdk.LocationsFeedNoticeNoResults -> Text(
+                        stringResource(id = R.string.no_locations_found),
+                        style = MaterialTheme.typography.bodyLarge,
+                        color = TextMuted,
+                        modifier = Modifier.padding(horizontal = 16.dp),
+                    )
+                    else -> {}
+                }
+            }
 
             itemsIndexed(
-                filteredCountries,
+                candidates,
                 key = { index, location ->
                     indexedLazyListKey(
                         "blocked-location-candidate",
@@ -141,7 +172,7 @@ fun AddBlockedLocationSheet(
                             .clickable {
                                 onSelect(location)
                                 dismiss()
-                                viewModel.updateSearchQuery(TextFieldValue(""))
+                                updateSearch(TextFieldValue(""))
                             }
                             .padding(horizontal = 16.dp),
                         verticalAlignment = Alignment.CenterVertically
