@@ -435,6 +435,13 @@
     <string name="default_daily_data">Standaard krijg je elke dag %1$s.</string>
     <string name="delete">Verwijderen</string>
     <string name="delete_account">Verwijder Account</string>
+    <string name="delete_account_subscription_app_store">Je App Store-abonnement wordt verlengd op %1$s.</string>
+    <string name="delete_account_subscription_cancelled">Als je je account verwijdert, wordt dit abonnement opgezegd en vervalt de resterende tijd.</string>
+    <string name="delete_account_subscription_google_play">Je Google Play-abonnement wordt verlengd op %1$s.</string>
+    <string name="delete_account_subscription_not_cancelled">Als je je account verwijdert, wordt dit abonnement niet opgezegd. Zeg het eerst op, anders blijf je ervoor betalen.</string>
+    <string name="delete_account_subscription_stripe">Je UR Pro-abonnement wordt verlengd op %1$s.</string>
+    <string name="delete_account_subscriptions_check_failed">Je abonnementen konden niet worden gecontroleerd. Als je je account verwijdert, wordt een App Store-abonnement niet opgezegd. Heb je er een, zeg het dan eerst op.</string>
+    <string name="delete_account_subscriptions_checking">Je abonnementen worden gecontroleerd…</string>
     <string name="delete_account_type_network_name">Typ %1$s om te bevestigen.</string>
     <string name="dev_affinity_max_time">Maximale affiniteitsleeftijd</string>
     <string name="dev_affinity_max_time_detail">Hergebruik voor gewone nieuwe verbindingen alleen een gezonde IP-/domeinexit als de tijd sinds het aanmaken van de oorspronkelijke verbinding korter is dan deze limiet. Standaard: 1 minuut. Nul of een negatieve waarde schakelt hergebruik uit. Gewaarschuwde of ongezonde exits leiden altijd tot een race. Bestaande verbindingen en expliciete pins blijven ongewijzigd.</string>
@@ -1529,6 +1536,7 @@
     <string name="site_payment_error_already_subscribed">Je hebt al Pro, dus er is niets in rekening gebracht. Beheer je abonnement via je account.</string>
     <string name="site_payment_error_plan_unavailable">Dit abonnement is nu niet beschikbaar. Probeer het later opnieuw.</string>
     <string name="site_save_your_seedphrase">Bewaar je seedphrase</string>
+    <string name="site_sub_cancel">Abonnement opzeggen</string>
     <string name="skip">Overslaan</string>
     <string name="slow_internet">Traag internet</string>
     <string name="slow_internet_body">Je netwerk vertraagt het verkeer. URnetwork is nog steeds verbonden.</string>
@@ -1631,6 +1639,7 @@
     <string name="strong_anonymization">Sterke anonimisering</string>
     <string name="strong_privacy_laws">Strenge privacywetgeving</string>
     <string name="subscribe">Abonneren</string>
+    <string name="subscription_portal_open_failed">Kan het abonnementsportaal niet openen. Probeer het opnieuw.</string>
     <string name="subscription_purchased_under_different_account">Je abonnement is gekocht met een ander account. Log in op dat account om het te gebruiken.</string>
     <string name="suggested_remote_dns_servers">Voorgestelde externe DNS-servers</string>
     <string name="suggested_remote_dns_servers_description">Suggesties voor het verbonden land zijn gemarkeerd met de kleur van dat land. Zet je er een aan, dan wordt die toegevoegd aan de externe DNS-servers.</string>

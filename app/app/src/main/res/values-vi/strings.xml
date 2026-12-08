@@ -435,6 +435,13 @@
     <string name="default_daily_data">Theo mặc định, bạn nhận được %1$s mỗi ngày.</string>
     <string name="delete">Xóa</string>
     <string name="delete_account">Xóa tài khoản</string>
+    <string name="delete_account_subscription_app_store">Gói đăng ký App Store của bạn sẽ gia hạn vào %1$s.</string>
+    <string name="delete_account_subscription_cancelled">Xóa tài khoản sẽ hủy gói đăng ký này, và thời gian còn lại sẽ mất.</string>
+    <string name="delete_account_subscription_google_play">Gói đăng ký Google Play của bạn sẽ gia hạn vào %1$s.</string>
+    <string name="delete_account_subscription_not_cancelled">Xóa tài khoản không hủy gói đăng ký này. Hãy hủy nó trước, nếu không bạn sẽ tiếp tục bị tính phí.</string>
+    <string name="delete_account_subscription_stripe">Gói đăng ký UR Pro của bạn sẽ gia hạn vào %1$s.</string>
+    <string name="delete_account_subscriptions_check_failed">Không thể kiểm tra các gói đăng ký của bạn. Xóa tài khoản không hủy gói đăng ký App Store, vì vậy nếu bạn có, hãy hủy nó trước.</string>
+    <string name="delete_account_subscriptions_checking">Đang kiểm tra các gói đăng ký của bạn…</string>
     <string name="delete_account_type_network_name">Nhập %1$s để xác nhận.</string>
     <string name="dev_affinity_max_time">Tuổi liên kết tối đa</string>
     <string name="dev_affinity_max_time_detail">Với kết nối mới thông thường, chỉ dùng lại điểm thoát IP/tên miền khỏe mạnh nếu thời gian kể từ khi tạo kết nối ban đầu còn nhỏ hơn giới hạn này. Mặc định: 1 phút. Số không hoặc giá trị âm tắt việc dùng lại. Điểm thoát có cảnh báo hoặc không khỏe luôn kích hoạt cuộc đua mới. Kết nối hiện có và các ghim rõ ràng không thay đổi.</string>
@@ -1529,6 +1536,7 @@
     <string name="site_payment_error_already_subscribed">Bạn đã có Pro nên không bị tính phí. Hãy quản lý gói đăng ký trong tài khoản của bạn.</string>
     <string name="site_payment_error_plan_unavailable">Gói này hiện không khả dụng. Hãy thử lại sau.</string>
     <string name="site_save_your_seedphrase">Lưu seedphrase của bạn</string>
+    <string name="site_sub_cancel">Hủy đăng ký</string>
     <string name="skip">Bỏ qua</string>
     <string name="slow_internet">Internet chậm</string>
     <string name="slow_internet_body">Mạng của bạn đang gây trễ lưu lượng. URnetwork vẫn đang kết nối.</string>
@@ -1631,6 +1639,7 @@
     <string name="strong_anonymization">Ẩn danh mạnh</string>
     <string name="strong_privacy_laws">Luật quyền riêng tư nghiêm ngặt</string>
     <string name="subscribe">Đăng ký</string>
+    <string name="subscription_portal_open_failed">Không thể mở cổng quản lý gói đăng ký. Vui lòng thử lại.</string>
     <string name="subscription_purchased_under_different_account">Gói đăng ký của bạn được mua bằng tài khoản khác. Hãy đăng nhập vào tài khoản đó để sử dụng.</string>
     <string name="suggested_remote_dns_servers">Máy chủ DNS từ xa được đề xuất</string>
     <string name="suggested_remote_dns_servers_description">Đề xuất cho quốc gia đang kết nối được đánh dấu bằng màu của quốc gia đó. Bật một đề xuất sẽ thêm nó vào máy chủ DNS từ xa.</string>

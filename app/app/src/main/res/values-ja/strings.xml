@@ -435,6 +435,13 @@
     <string name="default_daily_data">デフォルトでは、毎日 %1$s を受け取れます。</string>
     <string name="delete">削除</string>
     <string name="delete_account">アカウントを削除</string>
+    <string name="delete_account_subscription_app_store">App Store のサブスクリプションは %1$s に更新されます。</string>
+    <string name="delete_account_subscription_cancelled">アカウントを削除すると、このサブスクリプションは解約され、残りの期間は失われます。</string>
+    <string name="delete_account_subscription_google_play">Google Play のサブスクリプションは %1$s に更新されます。</string>
+    <string name="delete_account_subscription_not_cancelled">アカウントを削除しても、このサブスクリプションは解約されません。先に解約しないと、請求が続きます。</string>
+    <string name="delete_account_subscription_stripe">UR Pro のサブスクリプションは %1$s に更新されます。</string>
+    <string name="delete_account_subscriptions_check_failed">サブスクリプションを確認できませんでした。アカウントを削除しても App Store のサブスクリプションは解約されません。お持ちの場合は先に解約してください。</string>
+    <string name="delete_account_subscriptions_checking">サブスクリプションを確認しています…</string>
     <string name="delete_account_type_network_name">確認のため %1$s と入力してください。</string>
     <string name="dev_affinity_max_time">アフィニティの最大経過時間</string>
     <string name="dev_affinity_max_time_detail">通常の新しい接続では、元の接続の作成からの経過時間がこの上限未満の、正常な IP／ドメインの出口だけを再利用します。デフォルトは1分です。0または負の値で再利用を無効にします。警告のある出口や異常な出口では常にレースを行います。既存の接続と明示的な固定は変更しません。</string>
@@ -1529,6 +1536,7 @@
     <string name="site_payment_error_already_subscribed">すでに Pro をご利用中のため、請求は発生していません。サブスクリプションはアカウントから管理してください。</string>
     <string name="site_payment_error_plan_unavailable">このプランは現在ご利用いただけません。後でもう一度お試しください。</string>
     <string name="site_save_your_seedphrase">シードフレーズを保存</string>
+    <string name="site_sub_cancel">サブスクリプションを解約</string>
     <string name="skip">スキップ</string>
     <string name="slow_internet">通信速度の低下</string>
     <string name="slow_internet_body">お使いのネットワークで通信に遅延が発生しています。URnetwork は引き続き接続されています。</string>
@@ -1631,6 +1639,7 @@
     <string name="strong_anonymization">強力な匿名化</string>
     <string name="strong_privacy_laws">厳格なプライバシー法</string>
     <string name="subscribe">購読する</string>
+    <string name="subscription_portal_open_failed">サブスクリプションのポータルを開けませんでした。もう一度お試しください。</string>
     <string name="subscription_purchased_under_different_account">サブスクリプションは別のアカウントで購入されています。利用するにはそのアカウントでログインしてください。</string>
     <string name="suggested_remote_dns_servers">推奨リモートDNSサーバー</string>
     <string name="suggested_remote_dns_servers_description">接続中の国の候補にはその国の色が付いています。オンにするとリモートDNSサーバーに追加されます。</string>

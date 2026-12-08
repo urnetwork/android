@@ -435,6 +435,13 @@
     <string name="default_daily_data">По умолчанию вы получаете %1$s каждый день.</string>
     <string name="delete">Удалить</string>
     <string name="delete_account">Удалить аккаунт</string>
+    <string name="delete_account_subscription_app_store">Продление вашей подписки в App Store: %1$s.</string>
+    <string name="delete_account_subscription_cancelled">Удаление аккаунта отменяет эту подписку, а оставшееся время сгорает.</string>
+    <string name="delete_account_subscription_google_play">Продление вашей подписки в Google Play: %1$s.</string>
+    <string name="delete_account_subscription_not_cancelled">Удаление аккаунта не отменяет эту подписку. Сначала отмените её, иначе списания продолжатся.</string>
+    <string name="delete_account_subscription_stripe">Продление вашей подписки UR Pro: %1$s.</string>
+    <string name="delete_account_subscriptions_check_failed">Не удалось проверить ваши подписки. Удаление аккаунта не отменяет подписку в App Store, поэтому, если она у вас есть, сначала отмените её.</string>
+    <string name="delete_account_subscriptions_checking">Проверяем ваши подписки…</string>
     <string name="delete_account_type_network_name">Введите %1$s для подтверждения.</string>
     <string name="dev_affinity_max_time">Максимальный возраст привязки</string>
     <string name="dev_affinity_max_time_detail">Для обычных новых соединений повторно используйте только исправный выход IP/домена, если с момента создания исходного соединения прошло меньше времени, чем этот предел. По умолчанию: 1 минута. Ноль или отрицательное значение отключает повторное использование. Выходы с предупреждением или неисправные выходы всегда запускают гонку. Существующие соединения и явные закрепления не меняются.</string>
@@ -1529,6 +1536,7 @@
     <string name="site_payment_error_already_subscribed">У вас уже есть Pro, поэтому оплата не списана. Управляйте подпиской в своём аккаунте.</string>
     <string name="site_payment_error_plan_unavailable">Этот тариф сейчас недоступен. Попробуйте позже.</string>
     <string name="site_save_your_seedphrase">Сохраните сид-фразу</string>
+    <string name="site_sub_cancel">Отменить подписку</string>
     <string name="skip">Пропустить</string>
     <string name="slow_internet">Медленный интернет</string>
     <string name="slow_internet_body">Ваша сеть задерживает трафик. URnetwork по-прежнему подключён.</string>
@@ -1631,6 +1639,7 @@
     <string name="strong_anonymization">Усиленная анонимизация</string>
     <string name="strong_privacy_laws">Строгие законы о конфиденциальности</string>
     <string name="subscribe">Подписаться</string>
+    <string name="subscription_portal_open_failed">Не удалось открыть портал подписки. Попробуйте снова.</string>
     <string name="subscription_purchased_under_different_account">Ваша подписка была оформлена в другом аккаунте. Войдите в этот аккаунт, чтобы пользоваться ею.</string>
     <string name="suggested_remote_dns_servers">Рекомендуемые удалённые DNS-серверы</string>
     <string name="suggested_remote_dns_servers_description">Предложения для страны подключения отмечены её цветом. Включение добавляет сервер в список удалённых DNS.</string>

@@ -435,6 +435,13 @@
     <string name="default_daily_data">Por predefinição, recebe %1$s todos os dias.</string>
     <string name="delete">Eliminar</string>
     <string name="delete_account">Eliminar conta</string>
+    <string name="delete_account_subscription_app_store">A sua subscrição da App Store renova a %1$s.</string>
+    <string name="delete_account_subscription_cancelled">Eliminar a conta cancela esta subscrição, e o tempo restante perde-se.</string>
+    <string name="delete_account_subscription_google_play">A sua subscrição do Google Play renova a %1$s.</string>
+    <string name="delete_account_subscription_not_cancelled">Eliminar a conta não cancela esta subscrição. Cancele-a primeiro ou continuará a ser cobrado.</string>
+    <string name="delete_account_subscription_stripe">A sua subscrição do UR Pro renova a %1$s.</string>
+    <string name="delete_account_subscriptions_check_failed">Não foi possível verificar as suas subscrições. Eliminar a conta não cancela uma subscrição da App Store; se tiver uma, cancele-a primeiro.</string>
+    <string name="delete_account_subscriptions_checking">A verificar as suas subscrições…</string>
     <string name="delete_account_type_network_name">Escreva %1$s para confirmar.</string>
     <string name="dev_affinity_max_time">Idade máxima da afinidade</string>
     <string name="dev_affinity_max_time_detail">Para novas ligações comuns, reutiliza apenas uma saída IP/domínio saudável se o tempo desde a criação da ligação original for inferior a este limite. Predefinição: 1 minuto. Zero ou um valor negativo desativa a reutilização. Saídas com avisos ou sem saúde iniciam sempre uma corrida. As ligações existentes e as fixações explícitas não mudam.</string>
@@ -1529,6 +1536,7 @@
     <string name="site_payment_error_already_subscribed">Já tem o Pro, por isso não foi cobrado nada. Faça a gestão da sua subscrição na sua conta.</string>
     <string name="site_payment_error_plan_unavailable">Este plano não está disponível de momento. Tente novamente mais tarde.</string>
     <string name="site_save_your_seedphrase">Guarde a sua frase-semente</string>
+    <string name="site_sub_cancel">Cancelar subscrição</string>
     <string name="skip">Ignorar</string>
     <string name="slow_internet">Internet lenta</string>
     <string name="slow_internet_body">A sua rede está a atrasar o tráfego. A URnetwork continua ligada.</string>
@@ -1631,6 +1639,7 @@
     <string name="strong_anonymization">Anonimização forte</string>
     <string name="strong_privacy_laws">Leis de privacidade rigorosas</string>
     <string name="subscribe">Subscrever</string>
+    <string name="subscription_portal_open_failed">Não foi possível abrir o portal da assinatura. Tente novamente.</string>
     <string name="subscription_purchased_under_different_account">A sua assinatura foi comprada com outra conta. Inicie sessão nessa conta para a usar.</string>
     <string name="suggested_remote_dns_servers">Servidores DNS remotos sugeridos</string>
     <string name="suggested_remote_dns_servers_description">As sugestões para o país a que está ligado são marcadas com a respetiva cor. Ao ativar uma, esta é adicionada aos servidores DNS remotos.</string>

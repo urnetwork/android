@@ -435,6 +435,13 @@
     <string name="default_daily_data">기본적으로 매일 %1$s를 받습니다.</string>
     <string name="delete">삭제</string>
     <string name="delete_account">계정 삭제</string>
+    <string name="delete_account_subscription_app_store">App Store 구독이 %1$s에 갱신됩니다.</string>
+    <string name="delete_account_subscription_cancelled">계정을 삭제하면 이 구독이 취소되며 남은 기간은 사라집니다.</string>
+    <string name="delete_account_subscription_google_play">Google Play 구독이 %1$s에 갱신됩니다.</string>
+    <string name="delete_account_subscription_not_cancelled">계정을 삭제해도 이 구독은 취소되지 않습니다. 먼저 취소하지 않으면 계속 요금이 청구됩니다.</string>
+    <string name="delete_account_subscription_stripe">UR Pro 구독이 %1$s에 갱신됩니다.</string>
+    <string name="delete_account_subscriptions_check_failed">구독을 확인할 수 없습니다. 계정을 삭제해도 App Store 구독은 취소되지 않으니, 구독 중이라면 먼저 취소하세요.</string>
+    <string name="delete_account_subscriptions_checking">구독을 확인하는 중…</string>
     <string name="delete_account_type_network_name">확인하려면 %1$s을(를) 입력하세요.</string>
     <string name="dev_affinity_max_time">선호도 최대 유효 시간</string>
     <string name="dev_affinity_max_time_detail">일반적인 새 연결에서는 원래 연결 생성 후 경과 시간이 이 한도보다 짧은 정상 IP/도메인 출구만 재사용합니다. 기본값은 1분입니다. 0 또는 음수는 재사용을 끕니다. 경고가 있거나 비정상인 출구는 항상 새 경쟁을 시작합니다. 기존 연결과 명시적 고정은 변경하지 않습니다.</string>
@@ -1529,6 +1536,7 @@
     <string name="site_payment_error_already_subscribed">이미 Pro를 이용 중이므로 요금이 청구되지 않았습니다. 구독은 계정에서 관리하세요.</string>
     <string name="site_payment_error_plan_unavailable">이 요금제는 현재 이용할 수 없습니다. 나중에 다시 시도하세요.</string>
     <string name="site_save_your_seedphrase">시드 문구를 저장하세요</string>
+    <string name="site_sub_cancel">구독 해지</string>
     <string name="skip">건너뛰기</string>
     <string name="slow_internet">인터넷 속도 느림</string>
     <string name="slow_internet_body">사용 중인 네트워크에서 트래픽 지연이 발생하고 있습니다. URnetwork는 계속 연결되어 있습니다.</string>
@@ -1631,6 +1639,7 @@
     <string name="strong_anonymization">강력한 익명화</string>
     <string name="strong_privacy_laws">엄격한 개인정보 보호법</string>
     <string name="subscribe">구독하기</string>
+    <string name="subscription_portal_open_failed">구독 포털을 열 수 없습니다. 다시 시도하세요.</string>
     <string name="subscription_purchased_under_different_account">구독이 다른 계정으로 구매되었습니다. 사용하려면 그 계정으로 로그인하세요.</string>
     <string name="suggested_remote_dns_servers">추천 원격 DNS 서버</string>
     <string name="suggested_remote_dns_servers_description">연결된 국가의 추천 항목은 해당 국가의 색상으로 표시됩니다. 켜면 원격 DNS 서버에 추가됩니다.</string>

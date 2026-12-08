@@ -435,6 +435,13 @@
     <string name="default_daily_data">به‌طور پیش‌فرض، هر روز %1$s دریافت می‌کنید.</string>
     <string name="delete">حذف</string>
     <string name="delete_account">حذف حساب</string>
+    <string name="delete_account_subscription_app_store">اشتراک App Store شما در %1$s تمدید می‌شود.</string>
+    <string name="delete_account_subscription_cancelled">حذف حساب این اشتراک را لغو می‌کند و زمان باقی‌ماندهٔ آن از بین می‌رود.</string>
+    <string name="delete_account_subscription_google_play">اشتراک Google Play شما در %1$s تمدید می‌شود.</string>
+    <string name="delete_account_subscription_not_cancelled">حذف حساب، این اشتراک را لغو نمی‌کند. ابتدا آن را لغو کنید، وگرنه همچنان از شما هزینه دریافت می‌شود.</string>
+    <string name="delete_account_subscription_stripe">اشتراک UR Pro شما در %1$s تمدید می‌شود.</string>
+    <string name="delete_account_subscriptions_check_failed">بررسی اشتراک‌های شما ممکن نشد. حذف حساب، اشتراک App Store را لغو نمی‌کند؛ پس اگر چنین اشتراکی دارید، ابتدا آن را لغو کنید.</string>
+    <string name="delete_account_subscriptions_checking">در حال بررسی اشتراک‌های شما…</string>
     <string name="delete_account_type_network_name">برای تأیید، %1$s را تایپ کنید.</string>
     <string name="dev_affinity_max_time">حداکثر عمر وابستگی</string>
     <string name="dev_affinity_max_time_detail">برای اتصال‌های جدید عادی، فقط از خروجی سالم IP/دامنه دوباره استفاده می‌شود، آن هم فقط تا زمانی که عمر اتصال اصلی از زمان ایجادش کمتر از این حد باشد. پیش‌فرض: 1 دقیقه. مقدار صفر یا منفی استفادهٔ دوباره را غیرفعال می‌کند. خروجی‌های دارای هشدار یا ناسالم همیشه وارد رقابت می‌شوند. اتصال‌های موجود و پین‌های صریح تغییر نمی‌کنند.</string>
@@ -1529,6 +1536,7 @@
     <string name="site_payment_error_already_subscribed">شما از قبل Pro دارید، بنابراین هیچ مبلغی کسر نشد. اشتراکتان را از طریق حساب خود مدیریت کنید.</string>
     <string name="site_payment_error_plan_unavailable">این طرح در حال حاضر در دسترس نیست. بعداً دوباره امتحان کنید.</string>
     <string name="site_save_your_seedphrase">عبارت بازیابی خود را ذخیره کنید</string>
+    <string name="site_sub_cancel">لغو اشتراک</string>
     <string name="skip">رد شدن</string>
     <string name="slow_internet">اینترنت کند</string>
     <string name="slow_internet_body">شبکهٔ شما در ترافیک تأخیر ایجاد می‌کند. URnetwork همچنان متصل است.</string>
@@ -1631,6 +1639,7 @@
     <string name="strong_anonymization">ناشناس‌سازی قوی</string>
     <string name="strong_privacy_laws">قوانین سخت‌گیرانهٔ حریم خصوصی</string>
     <string name="subscribe">خرید اشتراک</string>
+    <string name="subscription_portal_open_failed">صفحهٔ مدیریت اشتراک باز نشد. لطفاً دوباره امتحان کنید.</string>
     <string name="subscription_purchased_under_different_account">اشتراک شما با حساب دیگری خریداری شده است. برای استفاده از آن، وارد همان حساب شوید.</string>
     <string name="suggested_remote_dns_servers">سرورهای DNS راه دور پیشنهادی</string>
     <string name="suggested_remote_dns_servers_description">پیشنهادهای مربوط به کشوری که به آن متصل هستید با رنگ همان کشور مشخص شده‌اند. روشن کردن هر کدام، آن را به سرورهای DNS راه دور اضافه می‌کند.</string>

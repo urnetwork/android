@@ -435,6 +435,13 @@
     <string name="default_daily_data">Kwa chaguomsingi, unapata %1$s kila siku.</string>
     <string name="delete">Futa</string>
     <string name="delete_account">Futa akaunti</string>
+    <string name="delete_account_subscription_app_store">Usajili wako wa App Store utasasishwa %1$s.</string>
+    <string name="delete_account_subscription_cancelled">Kufuta akaunti yako kunaghairi usajili huu, na muda wowote uliobaki unapotea.</string>
+    <string name="delete_account_subscription_google_play">Usajili wako wa Google Play utasasishwa %1$s.</string>
+    <string name="delete_account_subscription_not_cancelled">Kufuta akaunti yako hakughairi usajili huu. Ughairi kwanza, la sivyo utaendelea kutozwa.</string>
+    <string name="delete_account_subscription_stripe">Usajili wako wa UR Pro utasasishwa %1$s.</string>
+    <string name="delete_account_subscriptions_check_failed">Imeshindwa kukagua usajili wako. Kufuta akaunti yako hakughairi usajili wa App Store, kwa hivyo ikiwa unao, ughairi kwanza.</string>
+    <string name="delete_account_subscriptions_checking">Inakagua usajili wako…</string>
     <string name="delete_account_type_network_name">Andika %1$s ili kuthibitisha.</string>
     <string name="dev_affinity_max_time">Umri wa juu wa mshikamano</string>
     <string name="dev_affinity_max_time_detail">Kwa miunganisho mipya ya kawaida, tumia tena njia ya kutoka ya IP/kikoa iliyo salama tu ikiwa muda tangu kuundwa kwa muunganisho wa awali ni chini ya kikomo hiki. Chaguomsingi: dakika 1. Sifuri au thamani hasi huzima utumiaji tena. Njia zilizoonywa au zisizo salama daima huanzisha mashindano. Miunganisho iliyopo na ubanaji wazi havibadiliki.</string>
@@ -1529,6 +1536,7 @@
     <string name="site_payment_error_already_subscribed">Tayari una Pro, kwa hivyo hukutozwa chochote. Dhibiti usajili wako kutoka kwenye akaunti yako.</string>
     <string name="site_payment_error_plan_unavailable">Mpango huu haupatikani kwa sasa. Jaribu tena baadaye.</string>
     <string name="site_save_your_seedphrase">Hifadhi seedphrase yako</string>
+    <string name="site_sub_cancel">Ghairi usajili</string>
     <string name="skip">Ruka</string>
     <string name="slow_internet">Intaneti ya polepole</string>
     <string name="slow_internet_body">Mtandao wako unachelewesha trafiki. URnetwork bado imeunganishwa.</string>
@@ -1631,6 +1639,7 @@
     <string name="strong_anonymization">Ufichaji utambulisho mkubwa</string>
     <string name="strong_privacy_laws">Sheria kali za faragha</string>
     <string name="subscribe">Jisajili</string>
+    <string name="subscription_portal_open_failed">Imeshindwa kufungua lango la usajili. Tafadhali jaribu tena.</string>
     <string name="subscription_purchased_under_different_account">Usajili wako ulinunuliwa kwa akaunti tofauti. Ingia kwenye akaunti hiyo ili kuutumia.</string>
     <string name="suggested_remote_dns_servers">Seva za DNS za mbali zinazopendekezwa</string>
     <string name="suggested_remote_dns_servers_description">Mapendekezo ya nchi uliyounganishwa nayo yana alama ya rangi yake. Ukiwasha mojawapo, huongezwa kwenye seva za DNS za mbali.</string>

@@ -435,6 +435,13 @@
     <string name="default_daily_data">Domyślnie dostajesz %1$s każdego dnia.</string>
     <string name="delete">Usuń</string>
     <string name="delete_account">Usuń konto</string>
+    <string name="delete_account_subscription_app_store">Twoja subskrypcja w App Store odnowi się %1$s.</string>
+    <string name="delete_account_subscription_cancelled">Usunięcie konta anuluje tę subskrypcję, a pozostały czas przepada.</string>
+    <string name="delete_account_subscription_google_play">Twoja subskrypcja w Google Play odnowi się %1$s.</string>
+    <string name="delete_account_subscription_not_cancelled">Usunięcie konta nie anuluje tej subskrypcji. Najpierw ją anuluj, w przeciwnym razie opłaty będą dalej pobierane.</string>
+    <string name="delete_account_subscription_stripe">Twoja subskrypcja UR Pro odnowi się %1$s.</string>
+    <string name="delete_account_subscriptions_check_failed">Nie udało się sprawdzić Twoich subskrypcji. Usunięcie konta nie anuluje subskrypcji w App Store, więc jeśli ją masz, najpierw ją anuluj.</string>
+    <string name="delete_account_subscriptions_checking">Sprawdzanie Twoich subskrypcji…</string>
     <string name="delete_account_type_network_name">Wpisz %1$s, aby potwierdzić.</string>
     <string name="dev_affinity_max_time">Maksymalny wiek powinowactwa</string>
     <string name="dev_affinity_max_time_detail">Dla zwykłych nowych połączeń używaj ponownie tylko zdrowego wyjścia IP/domeny, jeśli czas od utworzenia pierwotnego połączenia jest krótszy niż ten limit. Domyślnie: 1 minuta. Zero lub wartość ujemna wyłącza ponowne użycie. Wyjścia z ostrzeżeniem lub niesprawne zawsze uruchamiają wyścig. Istniejące połączenia i jawne przypięcia nie zmieniają się.</string>
@@ -1529,6 +1536,7 @@
     <string name="site_payment_error_already_subscribed">Masz już Pro, więc nic nie zostało pobrane. Zarządzaj subskrypcją w swoim koncie.</string>
     <string name="site_payment_error_plan_unavailable">Ten plan jest teraz niedostępny. Spróbuj ponownie później.</string>
     <string name="site_save_your_seedphrase">Zapisz swoją seedphrase</string>
+    <string name="site_sub_cancel">Anuluj subskrypcję</string>
     <string name="skip">Pomiń</string>
     <string name="slow_internet">Wolny internet</string>
     <string name="slow_internet_body">Twoja sieć opóźnia ruch. URnetwork jest nadal połączony.</string>
@@ -1631,6 +1639,7 @@
     <string name="strong_anonymization">Silna anonimizacja</string>
     <string name="strong_privacy_laws">Surowe przepisy o ochronie prywatności</string>
     <string name="subscribe">Subskrybuj</string>
+    <string name="subscription_portal_open_failed">Nie udało się otworzyć portalu subskrypcji. Spróbuj ponownie.</string>
     <string name="subscription_purchased_under_different_account">Twoja subskrypcja została kupiona na innym koncie. Zaloguj się na tamto konto, aby z niej korzystać.</string>
     <string name="suggested_remote_dns_servers">Sugerowane zdalne serwery DNS</string>
     <string name="suggested_remote_dns_servers_description">Sugestie dla połączonego kraju są oznaczone jego kolorem. Włączenie jednej z nich dodaje ją do zdalnych serwerów DNS.</string>

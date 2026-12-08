@@ -16,6 +16,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -126,6 +127,7 @@ import com.bringyour.network.ui.theme.MediumOverlay
 import com.bringyour.network.ui.theme.TextPrimary
 import com.bringyour.network.ui.theme.TextFaint
 import com.bringyour.network.ui.upgrade.SubscriptionManageLine
+import com.bringyour.network.ui.upgrade.SubscriptionStateText
 import com.bringyour.network.ui.wallet.BittensorKeyScreenRequests
 import com.bringyour.network.ui.wallet.BittensorKeySignOut
 import com.bringyour.network.ui.wallet.EarningsViewModel
@@ -140,6 +142,7 @@ import com.solana.mobilewalletadapter.clientlib.successPayload
 import com.solana.publickey.SolanaPublicKey
 import kotlinx.coroutines.launch
 import java.util.Date
+import java.util.TimeZone
 import androidx.core.net.toUri
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
@@ -418,6 +421,8 @@ fun SettingsScreen(
         setShowDeleteAccountDialog = settingsViewModel.setShowDeleteAccountDialog,
         deleteAccount = settingsViewModel.deleteAccount,
         isDeletingAccount = settingsViewModel.isDeletingAccount.collectAsState().value,
+        deleteAccountWarning = settingsViewModel.deleteAccountWarning.collectAsState().value,
+        openSubscriptionCancelPage = settingsViewModel.openSubscriptionCancelPage,
         routeLocal = settingsViewModel.routeLocal.collectAsState().value,
         toggleRouteLocal = settingsViewModel.toggleRouteLocal,
         snackbarHostState = snackbarHostState,
@@ -725,6 +730,10 @@ private fun SettingsScreen(
     showDeleteAccountDialog: Boolean,
     deleteAccount: (onSuccess: (signedOutDevice: com.bringyour.sdk.DeviceLocal) -> Unit, onFailure: (DeleteAccountOutcome.Failed) -> Unit) -> Unit,
     isDeletingAccount: Boolean,
+    // the delete dialog's warning about store subscriptions, the sdk's
+    // (DeleteAccountWarning), and each subscription's cancel page
+    deleteAccountWarning: DeleteAccountWarning = DeleteAccountWarning(checking = false),
+    openSubscriptionCancelPage: (store: String, onPage: (String?) -> Unit) -> Unit = { _, onPage -> onPage(null) },
     routeLocal: Boolean,
     toggleRouteLocal: () -> Unit,
     snackbarHostState: SnackbarHostState,
@@ -2103,7 +2112,12 @@ private fun SettingsScreen(
                 },
             ) {
 
-                Column(modifier = Modifier.padding(16.dp)) {
+                // scrolls when the subscriptions' warning makes it taller than the screen
+                Column(
+                    modifier = Modifier
+                        .verticalScroll(rememberScrollState())
+                        .padding(16.dp)
+                ) {
 
 
                     Row {
@@ -2141,6 +2155,13 @@ private fun SettingsScreen(
                             )
                         }
                     }
+
+                    // the store subscriptions that will bill the network
+                    // again, before the confirmation
+                    DeleteAccountSubscriptionWarning(
+                        warning = deleteAccountWarning,
+                        openCancelPage = openSubscriptionCancelPage,
+                    )
 
                     if (requiresTypedName) {
                         Spacer(modifier = Modifier.height(12.dp))
@@ -2251,7 +2272,8 @@ private fun SettingsScreen(
                                 )
                             },
                             style = ButtonStyle.WARNING,
-                            enabled = deleteConfirmed && !isDeletingAccount,
+                            // waits while the sdk checks the subscriptions
+                            enabled = deleteConfirmed && !isDeletingAccount && !deleteAccountWarning.checking,
                             isProcessing = isDeletingAccount,
                             modifier = Modifier.weight(1f)
                         ) { buttonTextStyle ->
@@ -2267,6 +2289,93 @@ private fun SettingsScreen(
             }
         }
 
+    }
+}
+
+/**
+ * The delete dialog's warning about store subscriptions that will bill the
+ * network again, the sdk's (DeleteAccountWarning): "checking" while the
+ * delete button waits, the general caution when the check failed, and for
+ * each subscription when it renews, whether deleting the account cancels it,
+ * and its Cancel subscription link to the page the controller gives (a
+ * Stripe billing portal is made on tap).
+ */
+@Composable
+private fun DeleteAccountSubscriptionWarning(
+    warning: DeleteAccountWarning,
+    openCancelPage: (store: String, onPage: (String?) -> Unit) -> Unit,
+) {
+    val uriHandler = LocalUriHandler.current
+    val locale = LocalConfiguration.current.locales[0]
+    // the store whose page is on its way, and a page that did not open
+    var openingStore by remember { mutableStateOf<String?>(null) }
+    var openFailed by remember { mutableStateOf(false) }
+
+    if (warning.checking) {
+        Spacer(modifier = Modifier.height(8.dp))
+        Text(
+            stringResource(id = R.string.delete_account_subscriptions_checking),
+            style = MaterialTheme.typography.bodyMedium,
+            color = TextMuted
+        )
+        return
+    }
+    if (warning.checkFailed) {
+        Spacer(modifier = Modifier.height(8.dp))
+        Text(
+            stringResource(id = R.string.delete_account_subscriptions_check_failed),
+            style = MaterialTheme.typography.bodyMedium,
+            color = TextDanger
+        )
+        return
+    }
+    if (!warning.showWarning) {
+        return
+    }
+    warning.subscriptions.forEach { subscription ->
+        val date = remember(subscription.periodEndTime, locale) {
+            if (0 < subscription.periodEndTime) {
+                SubscriptionStateText.date(subscription.periodEndTime, locale, TimeZone.getDefault())
+            } else {
+                "—"
+            }
+        }
+        Spacer(modifier = Modifier.height(12.dp))
+        Text(
+            stringResource(id = subscription.lineRes, date),
+            style = MaterialTheme.typography.bodyLarge
+        )
+        Spacer(modifier = Modifier.height(4.dp))
+        Text(
+            stringResource(id = subscription.effectRes),
+            style = MaterialTheme.typography.bodyMedium,
+            color = if (subscription.deletionCancels) TextMuted else TextDanger
+        )
+        TextButton(
+            onClick = {
+                openingStore = subscription.store
+                openFailed = false
+                openCancelPage(subscription.store) { url ->
+                    openingStore = null
+                    if (url == null) {
+                        openFailed = true
+                    } else {
+                        runCatching { uriHandler.openUri(url) }.onFailure { openFailed = true }
+                    }
+                }
+            },
+            enabled = openingStore == null,
+            contentPadding = PaddingValues(horizontal = 0.dp, vertical = 4.dp),
+        ) {
+            Text(stringResource(id = R.string.site_sub_cancel))
+        }
+    }
+    if (openFailed) {
+        Text(
+            stringResource(id = R.string.subscription_portal_open_failed),
+            style = MaterialTheme.typography.bodyMedium,
+            color = TextDanger
+        )
     }
 }
 

@@ -435,6 +435,13 @@
     <string name="default_daily_data">Ve výchozím nastavení dostáváte každý den %1$s.</string>
     <string name="delete">Odstranit</string>
     <string name="delete_account">Odstranit účet</string>
+    <string name="delete_account_subscription_app_store">Vaše předplatné v App Storu se obnoví %1$s.</string>
+    <string name="delete_account_subscription_cancelled">Smazáním účtu se toto předplatné zruší a zbývající čas propadne.</string>
+    <string name="delete_account_subscription_google_play">Vaše předplatné v Google Play se obnoví %1$s.</string>
+    <string name="delete_account_subscription_not_cancelled">Smazáním účtu se toto předplatné nezruší. Nejdřív ho zrušte, jinak vám bude dál účtováno.</string>
+    <string name="delete_account_subscription_stripe">Vaše předplatné UR Pro se obnoví %1$s.</string>
+    <string name="delete_account_subscriptions_check_failed">Předplatná se nepodařilo zkontrolovat. Smazáním účtu se předplatné v App Storu nezruší, takže pokud nějaké máte, nejdřív ho zrušte.</string>
+    <string name="delete_account_subscriptions_checking">Kontrolujeme vaše předplatná…</string>
     <string name="delete_account_type_network_name">Pro potvrzení napište %1$s.</string>
     <string name="dev_affinity_max_time">Maximální stáří afinity</string>
     <string name="dev_affinity_max_time_detail">U běžných nových připojení znovu použijte jen zdravý výstup IP/domény, pokud je stáří původního připojení od jeho vytvoření pod tímto limitem. Výchozí: 1 minuta. Nula nebo záporná hodnota opětovné použití vypne. Výstupy s varováním nebo nezdravé výstupy vždy přejdou do závodu. Stávající připojení a explicitní připnutí se nemění.</string>
@@ -1529,6 +1536,7 @@
     <string name="site_payment_error_already_subscribed">Pro už máte, takže vám nebylo nic účtováno. Předplatné spravujte ve svém účtu.</string>
     <string name="site_payment_error_plan_unavailable">Tento tarif teď není k dispozici. Zkuste to později.</string>
     <string name="site_save_your_seedphrase">Uložte si seedphrase</string>
+    <string name="site_sub_cancel">Zrušit předplatné</string>
     <string name="skip">Přeskočit</string>
     <string name="slow_internet">Pomalý internet</string>
     <string name="slow_internet_body">Vaše síť zpožďuje provoz. URnetwork je stále připojen.</string>
@@ -1631,6 +1639,7 @@
     <string name="strong_anonymization">Silná anonymizace</string>
     <string name="strong_privacy_laws">Přísné zákony na ochranu soukromí</string>
     <string name="subscribe">Předplatit</string>
+    <string name="subscription_portal_open_failed">Portál předplatného se nepodařilo otevřít. Zkuste to prosím znovu.</string>
     <string name="subscription_purchased_under_different_account">Vaše předplatné bylo zakoupeno pod jiným účtem. Chcete-li ho používat, přihlaste se k tomuto účtu.</string>
     <string name="suggested_remote_dns_servers">Navrhované vzdálené servery DNS</string>
     <string name="suggested_remote_dns_servers_description">Návrhy pro připojenou zemi jsou označeny její barvou. Zapnutím se server přidá mezi vzdálené servery DNS.</string>
