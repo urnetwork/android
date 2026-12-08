@@ -132,4 +132,87 @@ class ComputePresentationTest {
         assertEquals(25_000_000_000L, computeCreditsNanoUsd(25))
         assertEquals(Long.MAX_VALUE, computeCreditsNanoUsd(Long.MAX_VALUE))
     }
+
+    @Test
+    fun aTypedAmountIsDollarsToTheCentInAnyDecimalSign() {
+        assertEquals(5_000_000_000L, computeParseUsd("5"))
+        assertEquals(5_500_000_000L, computeParseUsd("5.5"))
+        assertEquals(5_500_000_000L, computeParseUsd("5,50"))
+        assertEquals(5_050_000_000L, computeParseUsd(" \$5.05 "))
+        assertEquals(500_000_000L, computeParseUsd(".5"))
+        assertEquals(5_000_000_000L, computeParseUsd("5."))
+        // the Arabic decimal sign, and other scripts' digits
+        assertEquals(12_340_000_000L, computeParseUsd("١٢٫٣٤"))
+        assertEquals(7_000_000_000L, computeParseUsd("७"))
+        assertEquals(0L, computeParseUsd("0"))
+        // more than cents, a second sign (grouping reads differently by locale), a sign alone, and what is no number
+        for (text in listOf("5.555", "1,000.00", "1.000,00", "1 000", ".", "", "  ", "-5", "+5", "5e3", "five", "5$", "$")) {
+            assertNull(text, computeParseUsd(text))
+        }
+        // no amount past what nano-USD holds
+        assertNull(computeParseUsd("9223372037"))
+        assertEquals(9_223_372_035_990_000_000L, computeParseUsd("9223372035.99"))
+    }
+
+    @Test
+    fun anAmountShowsInItsFieldAsThePersonWouldTypeIt() {
+        assertEquals("5", computeAmountText(5_000_000_000, Locale.US))
+        assertEquals("5.50", computeAmountText(5_500_000_000, Locale.US))
+        assertEquals("5,50", computeAmountText(5_500_000_000, Locale.GERMANY))
+        assertEquals("10000", computeAmountText(10_000_000_000_000, Locale.GERMANY))
+        // to the cent, half up
+        assertEquals("0.01", computeAmountText(5_000_000, Locale.US))
+        // a locale whose sign is neither '.' nor ',' writes '.', which reads back
+        val arabic = Locale.forLanguageTag("ar-EG")
+        assertEquals(1_250_000_000L, computeParseUsd(computeAmountText(1_250_000_000, arabic)))
+        // what shows reads back as itself
+        for (locale in listOf(Locale.US, Locale.GERMANY, Locale.FRANCE, Locale.JAPAN, arabic)) {
+            for (amount in listOf(1_000_000_000L, 7_550_000_000L, 9_999_990_000_000L)) {
+                assertEquals("$locale $amount", amount, computeParseUsd(computeAmountText(amount, locale)))
+            }
+        }
+    }
+
+    @Test
+    fun autoRenewsAmountsAreCheckedAgainstTheLedgersBounds() {
+        val settings = ComputeScreenSettings.default()
+        val within = computeThresholdCheck("5", "20", "200", settings)
+        assertEquals(ComputeThresholdAmounts(5_000_000_000, 20, 200_000_000_000), within.amounts)
+        assertEquals(setOf<ComputeAmountField>(), within.outside)
+        // T from a cent to the cap; P whole credits from 1 to the largest pack; L from one top-up to the cap
+        assertEquals(ComputeAmountRange(10_000_000, 10_000_000_000_000, whole = false), within.ranges[ComputeAmountField.BELOW])
+        assertEquals(ComputeAmountRange(1_000_000_000, 500_000_000_000, whole = true), within.ranges[ComputeAmountField.PACK])
+        assertEquals(ComputeAmountRange(20_000_000_000, 10_000_000_000_000, whole = false), within.ranges[ComputeAmountField.LIMIT])
+        assertEquals(
+            ComputeThresholdAmounts(10_000_000, 500, 10_000_000_000_000),
+            computeThresholdCheck("0.01", "500", "10000", settings).amounts,
+        )
+        for ((fields, outside) in listOf(
+            Triple("0", "20", "200") to ComputeAmountField.BELOW,
+            Triple("10000.01", "20", "200") to ComputeAmountField.BELOW,
+            Triple("5", "0", "200") to ComputeAmountField.PACK,
+            Triple("5", "20.5", "200") to ComputeAmountField.PACK,
+            Triple("5", "501", "1000") to ComputeAmountField.PACK,
+            Triple("5", "20", "19.99") to ComputeAmountField.LIMIT,
+            Triple("5", "20", "10000.01") to ComputeAmountField.LIMIT,
+            Triple("5", "20", "") to ComputeAmountField.LIMIT,
+        )) {
+            val check = computeThresholdCheck(fields.first, fields.second, fields.third, settings)
+            assertEquals(fields.toString(), setOf(outside), check.outside)
+            assertNull(fields.toString(), check.amounts)
+        }
+        // while P is outside, L is held to a dollar at least
+        val noPack = computeThresholdCheck("5", "", "0.5", settings)
+        assertEquals(setOf(ComputeAmountField.PACK, ComputeAmountField.LIMIT), noPack.outside)
+        assertEquals(1_000_000_000L, noPack.ranges.getValue(ComputeAmountField.LIMIT).minNanoUsd)
+        // the bounds are settings'
+        val smaller = settings.copy(thresholdMaxNanoUsd = 100_000_000_000, thresholdPackMaxCredits = 50)
+        assertEquals(setOf(ComputeAmountField.PACK, ComputeAmountField.LIMIT), computeThresholdCheck("5", "100", "200", smaller).outside)
+    }
+
+    @Test
+    fun wholeDollarsShowWithoutCents() {
+        assertEquals("$500", computeWholeDollars(500_000_000_000, Locale.US))
+        assertEquals("$1", computeWholeDollars(1_000_000_000, Locale.US))
+    }
 }

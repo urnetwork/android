@@ -118,6 +118,9 @@ private class SdkComputeController(
     override fun setThreshold(on: Boolean, answer: (ComputeRead<Unit>) -> Unit) =
         act(answer) { it.autoRenew(ComputeJson.thresholdChange(on)); ComputeRead.Ok(Unit) }
 
+    override fun setThresholdAmounts(amounts: ComputeThresholdAmounts, answer: (ComputeRead<Unit>) -> Unit) =
+        act(answer) { it.autoRenew(ComputeJson.thresholdAmountsChange(amounts)); ComputeRead.Ok(Unit) }
+
     override fun stopMonthly(answer: (ComputeRead<Unit>) -> Unit) =
         act(answer) { it.autoRenew(ComputeJson.monthlyStop()); ComputeRead.Ok(Unit) }
 

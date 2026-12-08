@@ -5,6 +5,7 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
+import java.util.Locale
 
 /**
  * T7's state machine over a fake Compute(): every call is recorded and
@@ -35,6 +36,8 @@ class ComputeScreenModelTest {
             hold("checkout:$request", answer)
         override fun redeem(code: String, answer: (ComputeRead<ComputeRedemption>) -> Unit) = hold("redeem:$code", answer)
         override fun setThreshold(on: Boolean, answer: (ComputeRead<Unit>) -> Unit) = hold("threshold:$on", answer)
+        override fun setThresholdAmounts(amounts: ComputeThresholdAmounts, answer: (ComputeRead<Unit>) -> Unit) =
+            hold("amounts:$amounts", answer)
         override fun stopMonthly(answer: (ComputeRead<Unit>) -> Unit) = hold("stopMonthly", answer)
         override fun acceptTerms(version: Long, answer: (ComputeRead<Unit>) -> Unit) = hold("accept:$version", answer)
         override fun close() {
@@ -44,11 +47,14 @@ class ComputeScreenModelTest {
 
     // posted blocks run in order when the test says, as the main thread would
     private val posted = ArrayDeque<() -> Unit>()
-    private val model = ComputeScreenModel(post = { posted += it }, settings = ComputeScreenSettings(redeemCodeMaxCharCount = 12))
+    private val model = ComputeScreenModel(post = { posted += it }, settings = ComputeScreenSettings.default().copy(redeemCodeMaxCharCount = 12))
 
     private fun drain() {
         while (posted.isNotEmpty()) posted.removeFirst()()
     }
+
+    // the network's amounts in force: under $5 add 20 credits, at most $100 a month
+    private val inForce = ComputeThresholdAmounts(belowNanoUsd = 5_000_000_000, packCredits = 20, monthLimitNanoUsd = 100_000_000_000)
 
     private val days = listOf("2026-12-02", "2026-12-03", "2026-12-04", "2026-12-05", "2026-12-06", "2026-12-07", "2026-12-08")
 
@@ -183,14 +189,15 @@ class ComputeScreenModelTest {
         val packs = listOf(ComputePack(10, false), ComputePack(25, false), ComputePack(25, true))
         compute.answer("packs", ComputeRead.Ok(packs))
         drain()
-        assertEquals(ComputeSheet.AddCredit(packs = ComputePart.Ready(packs)), model.ui.sheet)
+        // auto-renew's amounts as the network holds them, for the card a purchase saves
+        assertEquals(ComputeSheet.AddCredit(packs = ComputePart.Ready(packs), amounts = inForce), model.ui.sheet)
         // a pack not offered is not bought
         model.checkout(ComputePack(500, false))
         assertEquals(listOf("packs"), compute.calls)
         // auto-renew turned on in the same act
         model.setCheckoutThreshold(true)
         model.checkout(ComputePack(10, false))
-        val request = ComputeCheckoutRequest.Pack(10, threshold = true)
+        val request = ComputeCheckoutRequest.Pack(10, threshold = true, amounts = inForce)
         assertEquals("checkout:$request", compute.calls.last())
         assertEquals(true, (model.ui.sheet as ComputeSheet.AddCredit).opening)
         // the sheet waits for the url: it does not close mid-way
@@ -223,13 +230,13 @@ class ComputeScreenModelTest {
             model.checkout(ComputePack(10, false))
             compute.answer("checkout:$request", ComputeRead.Ok(url))
             drain()
-            assertEquals(url, ComputeSheet.AddCredit(packs = ComputePart.Ready(packs), error = ""), model.ui.sheet)
+            assertEquals(url, ComputeSheet.AddCredit(packs = ComputePart.Ready(packs), error = "", amounts = inForce), model.ui.sheet)
             assertNull(model.ui.openUrl)
         }
         model.checkout(ComputePack(10, false))
         compute.answer("checkout:$request", ComputeRead.Refused("sales_closed"))
         drain()
-        assertEquals(ComputeSheet.AddCredit(packs = ComputePart.Ready(packs), error = "sales_closed"), model.ui.sheet)
+        assertEquals(ComputeSheet.AddCredit(packs = ComputePart.Ready(packs), error = "sales_closed", amounts = inForce), model.ui.sheet)
     }
 
     @Test
@@ -240,6 +247,8 @@ class ComputeScreenModelTest {
             model.openAddCredit()
             model.openRedeem()
             model.setThreshold(true)
+            model.openAutoRenew(Locale.US)
+            model.saveAutoRenew()
             model.stopMonthly()
             assertNull(model.ui.sheet)
             assertEquals(listOf<String>(), compute.calls)
@@ -288,8 +297,115 @@ class ComputeScreenModelTest {
         assertEquals(1, compute.waiting("threshold:true"))
         compute.answer("threshold:true", ComputeRead.Refused(ComputeJson.REFUSAL_CARD_REQUIRED))
         drain()
-        assertEquals(ComputeSheet.AddCredit(threshold = true, cardRequired = true), model.ui.sheet)
+        assertEquals(ComputeSheet.AddCredit(threshold = true, cardRequired = true, amounts = inForce), model.ui.sheet)
         assertEquals(listOf("threshold:true", "packs"), compute.calls)
+    }
+
+    @Test
+    fun autoRenewsAmountsShowAsTheNetworkHoldsThemAndGoOnlyWithinTheirBounds() {
+        val compute = FakeCompute()
+        val on = ComputeThreshold(true, 5_500_000_000, 20, 100_000_000_000, "")
+        ready(compute, account = account(threshold = on))
+        // in the locale's decimal sign, whole dollars bare
+        model.openAutoRenew(Locale.GERMANY)
+        val opened = model.ui.sheet as ComputeSheet.AutoRenew
+        assertEquals(listOf("5,50", "20", "100"), listOf(opened.below, opened.pack, opened.limit))
+        assertEquals(false, opened.turningOn)
+        assertEquals(on.amounts(), opened.check.amounts)
+        model.dismissSheet()
+        model.openAutoRenew(Locale.US)
+        assertEquals("5.50", (model.ui.sheet as ComputeSheet.AutoRenew).below)
+        // a T of nothing, a P of part of a credit and an L under a dollar are each outside: nothing is sent
+        model.editAutoRenew(ComputeAmountField.BELOW, "0")
+        model.editAutoRenew(ComputeAmountField.PACK, "20.5")
+        model.editAutoRenew(ComputeAmountField.LIMIT, "0.99")
+        val outside = model.ui.sheet as ComputeSheet.AutoRenew
+        assertEquals(setOf(ComputeAmountField.BELOW, ComputeAmountField.PACK, ComputeAmountField.LIMIT), outside.check.outside)
+        assertNull(outside.check.amounts)
+        model.saveAutoRenew()
+        assertEquals(listOf<String>(), compute.calls)
+        // within them: sent, the sheet held while it goes
+        model.editAutoRenew(ComputeAmountField.BELOW, "7.5")
+        model.editAutoRenew(ComputeAmountField.PACK, "50")
+        // the field holds settings' longest amount
+        model.editAutoRenew(ComputeAmountField.LIMIT, "300.00000000000")
+        assertEquals("300.00000000", (model.ui.sheet as ComputeSheet.AutoRenew).limit)
+        model.editAutoRenew(ComputeAmountField.LIMIT, "300")
+        model.saveAutoRenew()
+        val typed = ComputeThresholdAmounts(belowNanoUsd = 7_500_000_000, packCredits = 50, monthLimitNanoUsd = 300_000_000_000)
+        assertEquals(listOf("amounts:$typed"), compute.calls)
+        assertEquals(true, (model.ui.sheet as ComputeSheet.AutoRenew).saving)
+        model.saveAutoRenew()
+        model.editAutoRenew(ComputeAmountField.PACK, "10")
+        model.dismissSheet()
+        assertEquals(1, compute.waiting("amounts:$typed"))
+        assertEquals("50", (model.ui.sheet as ComputeSheet.AutoRenew).pack)
+        // out of the ledger's own bounds: said on the sheet, the fields kept
+        compute.answer("amounts:$typed", ComputeRead.Refused(ComputeJson.REFUSAL_BAD_REQUEST))
+        drain()
+        val refused = model.ui.sheet as ComputeSheet.AutoRenew
+        assertEquals(ComputeJson.REFUSAL_BAD_REQUEST, refused.error)
+        assertEquals(false, refused.saving)
+        assertEquals(listOf("amounts:$typed", "balance"), compute.calls)
+        compute.answer("balance", ComputeRead.Ok(account(threshold = on)))
+        drain()
+        // a failure is said too; an edit clears what was said
+        model.saveAutoRenew()
+        compute.answer("amounts:$typed", ComputeRead.Failed(""))
+        drain()
+        assertEquals("", (model.ui.sheet as ComputeSheet.AutoRenew).error)
+        model.editAutoRenew(ComputeAmountField.PACK, "50")
+        assertNull((model.ui.sheet as ComputeSheet.AutoRenew).error)
+        compute.answer("balance", ComputeRead.Ok(account(threshold = on)))
+        drain()
+        // taken: the sheet closes and the balance shows them
+        model.saveAutoRenew()
+        compute.answer("amounts:$typed", ComputeRead.Ok(Unit))
+        drain()
+        assertNull(model.ui.sheet)
+        assertEquals("balance", compute.calls.last())
+    }
+
+    @Test
+    fun turningAutoRenewOnWithAnothersCardOpensAddCreditAtTheAmountsTyped() {
+        val compute = FakeCompute()
+        ready(compute)
+        // off: its amounts show before it turns on
+        model.openAutoRenew(Locale.US)
+        val opened = model.ui.sheet as ComputeSheet.AutoRenew
+        assertEquals(true, opened.turningOn)
+        assertEquals(listOf("5", "20", "100"), listOf(opened.below, opened.pack, opened.limit))
+        model.editAutoRenew(ComputeAmountField.LIMIT, "250")
+        model.saveAutoRenew()
+        val typed = inForce.copy(monthLimitNanoUsd = 250_000_000_000)
+        // only the card's holder may: a purchase with it on saves the person's own, at what they typed
+        compute.answer("amounts:$typed", ComputeRead.Refused(ComputeJson.REFUSAL_CARD_REQUIRED))
+        drain()
+        assertEquals(ComputeSheet.AddCredit(threshold = true, cardRequired = true, amounts = typed), model.ui.sheet)
+        assertEquals(listOf("amounts:$typed", "packs", "balance"), compute.calls)
+        val packs = listOf(ComputePack(10, false))
+        compute.answer("packs", ComputeRead.Ok(packs))
+        drain()
+        model.checkout(packs[0])
+        assertEquals("checkout:${ComputeCheckoutRequest.Pack(10, threshold = true, amounts = typed)}", compute.calls.last())
+        // a network with no amounts yet opens empty, for the person to fill
+        val bare = FakeCompute()
+        ready(bare, account = account(threshold = null))
+        model.openAutoRenew(Locale.US)
+        val empty = model.ui.sheet as ComputeSheet.AutoRenew
+        assertEquals(listOf("", "", ""), listOf(empty.below, empty.pack, empty.limit))
+        assertNull(empty.check.amounts)
+    }
+
+    @Test
+    fun aStoresMonthlyPlanIsNotEndedHere() {
+        for (market in listOf(ComputeMarket.APP_STORE, ComputeMarket.GOOGLE_PLAY, ComputeMarket.OTHER)) {
+            val compute = FakeCompute()
+            ready(compute, account = account(monthly = ComputeMonthly(on = true, credits = 25, market = market)))
+            model.stopMonthly()
+            assertEquals(listOf<String>(), compute.calls)
+            assertEquals(false, model.ui.changingAutoRenew)
+        }
     }
 
     @Test

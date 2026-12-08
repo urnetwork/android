@@ -28,10 +28,23 @@ internal data class ComputeThreshold(
     val monthLimitNanoUsd: Long,
     // why it turned itself off: authentication_required, failed or payer_left; "" for none
     val offReason: String,
+) {
+    /** The amounts in force: the network's own, or the ledger's defaults where it set none. */
+    fun amounts() = ComputeThresholdAmounts(belowNanoUsd = belowNanoUsd, packCredits = packCredits, monthLimitNanoUsd = monthLimitNanoUsd)
+}
+
+/** The threshold mode's T, P and L (§9.8): top up P credits when the balance falls under T, at most L a month. */
+internal data class ComputeThresholdAmounts(
+    val belowNanoUsd: Long,
+    val packCredits: Long,
+    val monthLimitNanoUsd: Long,
 )
 
-/** §9.8's monthly plan: M credits a month. */
-internal data class ComputeMonthly(val on: Boolean, val credits: Long)
+/** Where a monthly plan is billed (§9.4's markets): only Stripe's is changed here, a store's in the store. */
+internal enum class ComputeMarket { STRIPE, APP_STORE, GOOGLE_PLAY, OTHER }
+
+/** §9.8's monthly plan: M credits a month, billed through market. */
+internal data class ComputeMonthly(val on: Boolean, val credits: Long, val market: ComputeMarket = ComputeMarket.STRIPE)
 
 /** The network's balance as the person may see it (§9.7, §9.10). */
 internal data class ComputeAccount(
@@ -53,8 +66,13 @@ internal data class ComputePack(val credits: Long, val monthly: Boolean)
 
 /** A purchase through Stripe Checkout (§9.5): a pack, or a monthly plan, with auto-renew turned on in the same act. */
 internal sealed interface ComputeCheckoutRequest {
-    // a pack of credits; threshold turns the threshold mode on at its defaults
-    data class Pack(val credits: Long, val threshold: Boolean) : ComputeCheckoutRequest
+    // a pack of credits; threshold turns the threshold mode on with the card paid with, at amounts, or at the
+    // ledger's defaults where it names none: the card's saving sets them, so the network's own are carried
+    data class Pack(
+        val credits: Long,
+        val threshold: Boolean,
+        val amounts: ComputeThresholdAmounts? = null,
+    ) : ComputeCheckoutRequest
 
     data class Monthly(val credits: Long) : ComputeCheckoutRequest
 }
@@ -149,6 +167,13 @@ internal interface ComputeController {
 
     /** Turns the threshold mode on or off at its amounts as they stand. */
     fun setThreshold(on: Boolean, answer: (ComputeRead<Unit>) -> Unit)
+
+    /**
+     * Turns the threshold mode on at amounts, or changes them while it is on:
+     * only its card's holder may (refused card_required otherwise), within the
+     * ledger's bounds (refused bad_request otherwise).
+     */
+    fun setThresholdAmounts(amounts: ComputeThresholdAmounts, answer: (ComputeRead<Unit>) -> Unit)
 
     /** Turns the monthly plan off. */
     fun stopMonthly(answer: (ComputeRead<Unit>) -> Unit)

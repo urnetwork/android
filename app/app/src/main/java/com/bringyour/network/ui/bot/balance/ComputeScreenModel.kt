@@ -7,14 +7,28 @@ import com.bringyour.network.sidecar.SidecarHostState
 import com.bringyour.network.sidecar.sidecarSurfaceForgets
 import com.bringyour.network.sidecar.sidecarSurfaceRuns
 import com.bringyour.network.sidecar.sidecarSurfaceShows
+import java.util.Locale
 
 /** T7's limits, a settings object rather than constants (QD-702). */
 internal data class ComputeScreenSettings(
     // the longest promotion code the field takes
     val redeemCodeMaxCharCount: Int,
+    // the longest text an auto-renew amount's field takes
+    val amountMaxCharCount: Int,
+    // the most auto-renew's T (the balance a top-up starts under) and L (its monthly limit) may be: the ledger's
+    // balance cap (ComputeLedgerSettings.BalanceCapNanoUsd), past which AutoRenew is refused bad_request; the
+    // ledger's default, mirrored here until the sdk answers the network's own (AN-100)
+    val thresholdMaxNanoUsd: Long,
+    // the most credits one top-up (P) may buy: the ledger's largest Stripe pack, mirrored as above (AN-100)
+    val thresholdPackMaxCredits: Long,
 ) {
     companion object {
-        fun default() = ComputeScreenSettings(redeemCodeMaxCharCount = 64)
+        fun default() = ComputeScreenSettings(
+            redeemCodeMaxCharCount = 64,
+            amountMaxCharCount = 12,
+            thresholdMaxNanoUsd = computeCreditsNanoUsd(10_000),
+            thresholdPackMaxCredits = 500,
+        )
     }
 }
 
@@ -38,9 +52,25 @@ internal sealed interface ComputeSheet {
         val packs: ComputePart<List<ComputePack>> = ComputePart.Loading,
         // turn the threshold mode on with the purchase
         val threshold: Boolean = false,
-        // auto-renew could not turn on without a card saved for it
+        // auto-renew could not turn on, or change, without a card the person saved for it
         val cardRequired: Boolean = false,
+        // the amounts threshold turns on at with the card paid with: the person's, or the network's in force
+        val amounts: ComputeThresholdAmounts? = null,
         val opening: Boolean = false,
+        // the refusal's code, "" for a failure
+        val error: String? = null,
+    ) : ComputeSheet
+
+    // auto-renew's amounts (§9.8's T, P and L), as the person types them in the locale's numbers
+    data class AutoRenew(
+        val below: String,
+        val pack: String,
+        val limit: String,
+        // auto-renew is off: saving turns it on at the amounts
+        val turningOn: Boolean,
+        // the fields against their bounds, as they read now
+        val check: ComputeAmountsCheck,
+        val saving: Boolean = false,
         // the refusal's code, "" for a failure
         val error: String? = null,
     ) : ComputeSheet
@@ -82,10 +112,11 @@ internal data class ComputeUi(
 
 /**
  * T7's state machine (DESIGN-UI T7, DESIGN-COMPUTE §15.4), main-thread
- * confined: the balance, auto-renew, Add credit and Redeem for one who may
- * buy, the spend view for the 7 days the sdk answers or since the first
- * charge, and the web search clause for an Owner or Admin. [post] brings each
- * answer to the main thread; an answer for an earlier target is dropped.
+ * confined: the balance, auto-renew and its amounts, Add credit and Redeem
+ * for one who may buy, the spend view for the 7 days the sdk answers or since
+ * the first charge, and the web search clause for an Owner or Admin. [post]
+ * brings each answer to the main thread; an answer for an earlier target is
+ * dropped.
  *
  * The screen reads everything each time it shows, and again after each act
  * of the person's; Compute() has no change listener (AN-7), so a purchase
@@ -158,16 +189,29 @@ internal class ComputeScreenModel(
 
     fun dismissSheet() {
         val sheet = ui.sheet
-        if (sheet is ComputeSheet.AddCredit && sheet.opening || sheet is ComputeSheet.Redeem && sheet.redeeming) return
+        if (sheet is ComputeSheet.AddCredit && sheet.opening || sheet is ComputeSheet.Redeem && sheet.redeeming ||
+            sheet is ComputeSheet.AutoRenew && sheet.saving
+        ) {
+            return
+        }
         ui = ui.copy(sheet = null)
     }
 
-    /** Add credit: Stripe's packs, read now. */
-    fun openAddCredit(threshold: Boolean = false, cardRequired: Boolean = false) {
+    /**
+     * Add credit: Stripe's packs, read now. Threshold turned on with the
+     * purchase tops up at amounts, or at the network's amounts in force: the
+     * card's saving sets them, and would set the ledger's defaults otherwise.
+     */
+    fun openAddCredit(threshold: Boolean = false, cardRequired: Boolean = false, amounts: ComputeThresholdAmounts? = null) {
         val opened = controller ?: return
         if (!mayBuy()) return
         val asked = generation
-        ui = ui.copy(sheet = ComputeSheet.AddCredit(threshold = threshold, cardRequired = cardRequired), notice = null)
+        val sheet = ComputeSheet.AddCredit(
+            threshold = threshold,
+            cardRequired = cardRequired,
+            amounts = amounts ?: amountsInForce(),
+        )
+        ui = ui.copy(sheet = sheet, notice = null)
         opened.packs { answer ->
             post {
                 val shown = ui.sheet as? ComputeSheet.AddCredit
@@ -192,7 +236,7 @@ internal class ComputeScreenModel(
         val request = if (pack.monthly) {
             ComputeCheckoutRequest.Monthly(pack.credits)
         } else {
-            ComputeCheckoutRequest.Pack(pack.credits, threshold = shown.threshold)
+            ComputeCheckoutRequest.Pack(pack.credits, threshold = shown.threshold, amounts = shown.amounts?.takeIf { shown.threshold })
         }
         val asked = generation
         ui = ui.copy(sheet = shown.copy(opening = true, error = null))
@@ -288,10 +332,79 @@ internal class ComputeScreenModel(
         }
     }
 
-    /** Ends the monthly plan. */
+    /**
+     * Auto-renew's amounts, the network's in force, written as locale writes
+     * a number: to change them while it is on, or to turn it on at them, so
+     * no top-up starts at amounts the person has not seen.
+     */
+    fun openAutoRenew(locale: Locale) {
+        if (controller == null || !mayBuy()) return
+        val inForce = amountsInForce()
+        val below = inForce?.let { computeAmountText(it.belowNanoUsd, locale) }.orEmpty()
+        val pack = inForce?.let { computeAmountText(computeCreditsNanoUsd(it.packCredits), locale) }.orEmpty()
+        val limit = inForce?.let { computeAmountText(it.monthLimitNanoUsd, locale) }.orEmpty()
+        ui = ui.copy(
+            sheet = ComputeSheet.AutoRenew(
+                below = below,
+                pack = pack,
+                limit = limit,
+                turningOn = readyAccount()?.threshold?.on != true,
+                check = computeThresholdCheck(below, pack, limit, settings),
+            ),
+            notice = null,
+        )
+    }
+
+    fun editAutoRenew(field: ComputeAmountField, text: String) {
+        val shown = ui.sheet as? ComputeSheet.AutoRenew ?: return
+        if (shown.saving) return
+        val typed = text.take(settings.amountMaxCharCount)
+        val edited = when (field) {
+            ComputeAmountField.BELOW -> shown.copy(below = typed, error = null)
+            ComputeAmountField.PACK -> shown.copy(pack = typed, error = null)
+            ComputeAmountField.LIMIT -> shown.copy(limit = typed, error = null)
+        }
+        ui = ui.copy(sheet = edited.copy(check = computeThresholdCheck(edited.below, edited.pack, edited.limit, settings)))
+    }
+
+    /**
+     * Turns auto-renew on at the amounts typed, or changes them; nothing is
+     * sent while one is outside its bounds. Only the holder of the card it
+     * charges may (R1-31): refused card_required, Add credit opens with it
+     * on at these amounts, so a purchase saves the person's own card for it.
+     */
+    fun saveAutoRenew() {
+        val opened = controller ?: return
+        val shown = ui.sheet as? ComputeSheet.AutoRenew ?: return
+        if (shown.saving || !mayBuy()) return
+        val amounts = computeThresholdCheck(shown.below, shown.pack, shown.limit, settings).amounts ?: return
+        val asked = generation
+        ui = ui.copy(sheet = shown.copy(saving = true, error = null), notice = null)
+        opened.setThresholdAmounts(amounts) { answer ->
+            post {
+                if (asked != generation) return@post
+                val now = ui.sheet as? ComputeSheet.AutoRenew
+                when (answer) {
+                    is ComputeRead.Ok -> if (now != null) ui = ui.copy(sheet = null)
+                    is ComputeRead.Refused ->
+                        if (answer.code == ComputeJson.REFUSAL_CARD_REQUIRED) {
+                            ui = ui.copy(sheet = null)
+                            openAddCredit(threshold = true, cardRequired = true, amounts = amounts)
+                        } else if (now != null) {
+                            ui = ui.copy(sheet = now.copy(saving = false, error = answer.code))
+                        }
+                    is ComputeRead.Failed -> if (now != null) ui = ui.copy(sheet = now.copy(saving = false, error = ""))
+                }
+                read(Read.BALANCE)
+            }
+        }
+    }
+
+    /** Ends the monthly plan: Stripe's alone, since a store's is ended in the store (refused store_subscription). */
     fun stopMonthly() {
         val opened = controller ?: return
         if (ui.changingAutoRenew || !mayBuy()) return
+        if (readyAccount()?.monthly?.market != ComputeMarket.STRIPE) return
         val asked = generation
         ui = ui.copy(changingAutoRenew = true, notice = null)
         opened.stopMonthly { answer ->
@@ -341,7 +454,14 @@ internal class ComputeScreenModel(
         readAgain.clear()
     }
 
-    private fun mayBuy(): Boolean = (ui.account as? ComputePart.Ready)?.value?.let { it.mayBuy && it.salesOpen } == true
+    private fun readyAccount(): ComputeAccount? = (ui.account as? ComputePart.Ready)?.value
+
+    // the threshold's amounts as the balance names them (the ledger's defaults where the network set none); null where
+    // it names none whole
+    private fun amountsInForce(): ComputeThresholdAmounts? =
+        readyAccount()?.threshold?.amounts()?.takeIf { 0 < it.belowNanoUsd && 0 < it.packCredits && 0 < it.monthLimitNanoUsd }
+
+    private fun mayBuy(): Boolean = readyAccount()?.let { it.mayBuy && it.salesOpen } == true
 
     private fun readAll() = Read.entries.forEach(::read)
 

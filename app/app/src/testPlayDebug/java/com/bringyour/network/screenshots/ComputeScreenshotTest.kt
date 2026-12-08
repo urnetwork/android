@@ -1,15 +1,28 @@
 package com.bringyour.network.screenshots
 
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
 import com.bringyour.network.ui.TopLevelScaffoldRoutes
 import com.bringyour.network.ui.bot.balance.ComputeAccount
 import com.bringyour.network.ui.bot.balance.ComputeAccountState
 import com.bringyour.network.ui.bot.balance.ComputeActions
+import com.bringyour.network.ui.bot.balance.ComputeAmountField
 import com.bringyour.network.ui.bot.balance.ComputeFigures
 import com.bringyour.network.ui.bot.balance.ComputeFrame
+import com.bringyour.network.ui.bot.balance.ComputeMarket
+import com.bringyour.network.ui.bot.balance.ComputeMonthly
 import com.bringyour.network.ui.bot.balance.ComputePack
 import com.bringyour.network.ui.bot.balance.ComputePart
 import com.bringyour.network.ui.bot.balance.ComputeRowName
+import com.bringyour.network.ui.bot.balance.ComputeScreenSettings
 import com.bringyour.network.ui.bot.balance.ComputeService
+import com.bringyour.network.ui.bot.balance.ComputeSheet
+import com.bringyour.network.ui.bot.balance.ComputeSheetBody
 import com.bringyour.network.ui.bot.balance.ComputeSpend
 import com.bringyour.network.ui.bot.balance.ComputeSpendLine
 import com.bringyour.network.ui.bot.balance.ComputeSpendRow
@@ -17,6 +30,9 @@ import com.bringyour.network.ui.bot.balance.ComputeTerms
 import com.bringyour.network.ui.bot.balance.ComputeThreshold
 import com.bringyour.network.ui.bot.balance.ComputeUi
 import com.bringyour.network.ui.bot.balance.ComputeWindow
+import com.bringyour.network.ui.bot.balance.computeThresholdCheck
+import com.bringyour.network.ui.theme.SheetBlack
+import java.util.Locale
 import java.util.TimeZone
 import org.junit.After
 import org.junit.Before
@@ -29,7 +45,9 @@ import org.robolectric.annotation.Config
  * credit apart, auto-renew on, Add credit and Redeem, the 7 days' spend by
  * service with its chart, by agent and by model, and the web search clause
  * for an Owner to accept. The content is drawn from a fixed state in UTC, not
- * the sdk: the view model's Compute() is the ScreenModel tests' to cover.
+ * the sdk: the view model's Compute() is the ScreenModel tests' to cover. At
+ * the compact width alone, a low balance with enclaves at risk and a store's
+ * monthly plan, and auto-renew's amounts with one outside its range.
  */
 class ComputeScreenshotTest : ScreenshotTest() {
 
@@ -48,6 +66,27 @@ class ComputeScreenshotTest : ScreenshotTest() {
     @Test
     @Config(qualifiers = WindowSizes.COMPACT_HEIGHT)
     fun compactHeight() = capture("compute-compact-height")
+
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun lowWithEnclavesAtRiskAndAStoresPlan() = capture("compute-low-compact", low)
+
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun autoRenewsAmounts() {
+        compose.setContent {
+            AppWindow(viewModels, TopLevelScaffoldRoutes.BOT_CONTAINER) {
+                // the sheet's content as it shows over the screen
+                Column(
+                    modifier = Modifier.fillMaxSize().background(SheetBlack).padding(horizontal = 20.dp, vertical = 8.dp),
+                    verticalArrangement = Arrangement.spacedBy(12.dp),
+                ) {
+                    ComputeSheetBody(amounts, (sample.account as ComputePart.Ready).value, noActions, Locale.US)
+                }
+            }
+        }
+        compose.captureWindow("compute-auto-renew-compact")
+    }
 
     // the window's bounds show in local time: the samples are drawn in UTC on every machine
     private var zone: TimeZone? = null
@@ -75,6 +114,9 @@ class ComputeScreenshotTest : ScreenshotTest() {
         override fun dismissSheet() = Unit
         override fun dismissNotice() = Unit
         override fun setThreshold(on: Boolean) = Unit
+        override fun openAutoRenew(locale: Locale) = Unit
+        override fun editAutoRenew(field: ComputeAmountField, text: String) = Unit
+        override fun saveAutoRenew() = Unit
         override fun stopMonthly() = Unit
         override fun acceptTerms() = Unit
     }
@@ -179,10 +221,41 @@ class ComputeScreenshotTest : ScreenshotTest() {
         window = ComputeWindow.WEEK,
     )
 
-    private fun capture(name: String) {
+    // the balance near its end: auto-renew turned itself off, two enclaves would stop, and the monthly plan is Play's
+    private val low = sample.copy(
+        account = ComputePart.Ready(
+            (sample.account as ComputePart.Ready).value.copy(
+                balanceNanoUsd = 180 * CENT,
+                availableNanoUsd = 130 * CENT,
+                heldNanoUsd = 50 * CENT,
+                promoNanoUsd = 0,
+                state = ComputeAccountState.LOW,
+                threshold = ComputeThreshold(
+                    on = false,
+                    belowNanoUsd = 500 * CENT,
+                    packCredits = 20,
+                    monthLimitNanoUsd = 10_000 * CENT,
+                    offReason = "authentication_required",
+                ),
+                monthly = ComputeMonthly(on = true, credits = 25, market = ComputeMarket.GOOGLE_PLAY),
+                atRiskEnclaveCount = 2,
+            ),
+        ),
+    )
+
+    // the amounts being changed: a monthly limit under one top-up, said beside its field
+    private val amounts = ComputeSheet.AutoRenew(
+        below = "5",
+        pack = "20",
+        limit = "10",
+        turningOn = false,
+        check = computeThresholdCheck("5", "20", "10", ComputeScreenSettings.default()),
+    )
+
+    private fun capture(name: String, ui: ComputeUi = sample) {
         compose.setContent {
             AppWindow(viewModels, TopLevelScaffoldRoutes.BOT_CONTAINER) {
-                ComputeFrame(ui = sample, actions = noActions, onBack = {})
+                ComputeFrame(ui = ui, actions = noActions, onBack = {})
             }
         }
         compose.captureWindow(name)

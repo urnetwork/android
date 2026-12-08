@@ -23,6 +23,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowLeft
@@ -61,9 +62,11 @@ import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.progressBarRangeInfo
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.unit.dp
-import androidx.hilt.navigation.compose.hiltViewModel
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import com.bringyour.network.R
 import com.bringyour.network.sidecar.sidecarStateWords
@@ -102,6 +105,9 @@ internal interface ComputeActions {
     fun dismissSheet()
     fun dismissNotice()
     fun setThreshold(on: Boolean)
+    fun openAutoRenew(locale: Locale)
+    fun editAutoRenew(field: ComputeAmountField, text: String)
+    fun saveAutoRenew()
     fun stopMonthly()
     fun acceptTerms()
 }
@@ -143,7 +149,7 @@ internal fun ComputeFrame(ui: ComputeUi, actions: ComputeActions, onBack: () -> 
                         Icon(Icons.AutoMirrored.Filled.KeyboardArrowLeft, stringResource(id = R.string.back))
                     }
                 },
-                colors = TopAppBarDefaults.centerAlignedTopAppBarColors(containerColor = Black),
+                colors = TopAppBarDefaults.topAppBarColors(containerColor = Black),
             )
         },
     ) { padding ->
@@ -164,6 +170,9 @@ internal fun computeActions(model: ComputeScreenModel): ComputeActions = object 
     override fun dismissSheet() = model.dismissSheet()
     override fun dismissNotice() = model.dismissNotice()
     override fun setThreshold(on: Boolean) = model.setThreshold(on)
+    override fun openAutoRenew(locale: Locale) = model.openAutoRenew(locale)
+    override fun editAutoRenew(field: ComputeAmountField, text: String) = model.editAutoRenew(field, text)
+    override fun saveAutoRenew() = model.saveAutoRenew()
     override fun stopMonthly() = model.stopMonthly()
     override fun acceptTerms() = model.acceptTerms()
 }
@@ -204,7 +213,7 @@ internal fun ComputeContent(ui: ComputeUi, actions: ComputeActions, modifier: Mo
         val terms = (ui.terms as? ComputePart.Ready)?.value
         if (terms != null) ComputeSearchTerms(terms, ui.accepting, actions, locale)
     }
-    ui.sheet?.let { ComputeSheetView(it, actions, locale) }
+    ui.sheet?.let { ComputeSheetView(it, (ui.account as? ComputePart.Ready)?.value, actions, locale) }
 }
 
 /** The balance card's state from the account's part. */
@@ -355,6 +364,14 @@ private fun ComputeAccountLines(account: ComputeAccount, ui: ComputeUi, actions:
             color = if (account.state == ComputeAccountState.LOW) Amber else Red,
         )
     }
+    // from low on, the enclaves a suspension would stop (§9.9)
+    if (0 < account.atRiskEnclaveCount) {
+        Text(
+            pluralStringResource(R.plurals.compute_at_risk_enclaves, account.atRiskEnclaveCount, account.atRiskEnclaveCount),
+            style = MaterialTheme.typography.bodyMedium,
+            color = Amber,
+        )
+    }
     val buys = account.mayBuy && account.salesOpen
     ComputeAutoRenew(account, buys, ui.changingAutoRenew, actions, locale)
     if (buys) {
@@ -387,6 +404,7 @@ internal fun computeStateLine(state: ComputeAccountState): Int? = when (state) {
 @Composable
 private fun ComputeAutoRenew(account: ComputeAccount, buys: Boolean, changing: Boolean, actions: ComputeActions, locale: Locale) {
     val threshold = account.threshold
+    val on = threshold?.on == true
     val monthly = account.monthly?.takeIf { it.on }
     Surface(shape = RoundedCornerShape(12.dp), color = OffBlack, modifier = Modifier.fillMaxWidth()) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -398,26 +416,32 @@ private fun ComputeAutoRenew(account: ComputeAccount, buys: Boolean, changing: B
                     modifier = Modifier.weight(1f),
                 )
                 if (buys) {
-                    URSwitch(checked = threshold?.on == true, enabled = !changing) { actions.setThreshold(threshold?.on != true) }
+                    // on, it turns off at once; off, its amounts show first, so no top-up starts at amounts not seen
+                    URSwitch(checked = on, enabled = !changing) {
+                        if (on) actions.setThreshold(false) else actions.openAutoRenew(locale)
+                    }
                 } else {
                     Text(
-                        stringResource(id = if (threshold?.on == true) R.string.on else R.string.off),
+                        stringResource(id = if (on) R.string.on else R.string.off),
                         style = MaterialTheme.typography.bodyMedium,
                         color = TextMuted,
                     )
                 }
             }
-            if (threshold?.on == true) {
-                Text(
-                    stringResource(
-                        id = R.string.compute_auto_renew_threshold,
-                        computeBalanceMoney(computeCreditsNanoUsd(threshold.packCredits), locale),
-                        computeBalanceMoney(threshold.belowNanoUsd, locale),
-                        computeBalanceMoney(threshold.monthLimitNanoUsd, locale),
-                    ),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = TextMuted,
-                )
+            if (threshold != null && on) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Text(
+                        computeThresholdLine(threshold.amounts(), locale),
+                        modifier = Modifier.weight(1f),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = TextMuted,
+                    )
+                    if (buys) {
+                        TextButton(onClick = { actions.openAutoRenew(locale) }, enabled = !changing) {
+                            Text(stringResource(id = R.string.change))
+                        }
+                    }
+                }
             }
             computeOffReasonLine(threshold?.takeIf { !it.on }?.offReason.orEmpty())?.let {
                 Text(stringResource(id = it), style = MaterialTheme.typography.bodySmall, color = Amber)
@@ -428,13 +452,40 @@ private fun ComputeAutoRenew(account: ComputeAccount, buys: Boolean, changing: B
                     style = MaterialTheme.typography.bodySmall,
                     color = TextMuted,
                 )
-                if (buys) {
-                    TextButton(onClick = actions::stopMonthly, enabled = !changing) {
-                        Text(stringResource(id = R.string.compute_auto_renew_stop_monthly))
-                    }
-                }
+                ComputeMonthlyPlanLines(monthly, buys, changing, actions)
             }
         }
+    }
+}
+
+/** The threshold mode's amounts in a line: "Adds $20.00 when the balance falls under $5.00, up to $200.00 a month". */
+@Composable
+private fun computeThresholdLine(amounts: ComputeThresholdAmounts, locale: Locale): String = stringResource(
+    id = R.string.compute_auto_renew_threshold,
+    computeBalanceMoney(computeCreditsNanoUsd(amounts.packCredits), locale),
+    computeBalanceMoney(amounts.belowNanoUsd, locale),
+    computeBalanceMoney(amounts.monthLimitNanoUsd, locale),
+)
+
+/**
+ * The monthly plan's acts: Stripe's ends here, its amount's change coming
+ * (a running plan's change of credits is refused not_built); a store's plan
+ * is changed and ended in its store, which keeps the subscription.
+ */
+@Composable
+private fun ComputeMonthlyPlanLines(monthly: ComputeMonthly, buys: Boolean, changing: Boolean, actions: ComputeActions) {
+    when (monthly.market) {
+        ComputeMarket.STRIPE -> if (buys) {
+            TextButton(onClick = actions::stopMonthly, enabled = !changing) {
+                Text(stringResource(id = R.string.compute_auto_renew_stop_monthly))
+            }
+            Text(stringResource(id = R.string.compute_monthly_change_coming), style = MaterialTheme.typography.labelSmall, color = TextFaint)
+        }
+        ComputeMarket.APP_STORE ->
+            Text(stringResource(id = R.string.compute_monthly_app_store), style = MaterialTheme.typography.bodySmall, color = TextMuted)
+        ComputeMarket.GOOGLE_PLAY ->
+            Text(stringResource(id = R.string.compute_monthly_google_play), style = MaterialTheme.typography.bodySmall, color = TextMuted)
+        ComputeMarket.OTHER -> Unit
     }
 }
 
@@ -697,7 +748,7 @@ private fun ComputeSearchTerms(terms: ComputeTerms, accepting: Boolean, actions:
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-private fun ComputeSheetView(sheet: ComputeSheet, actions: ComputeActions, locale: Locale) {
+private fun ComputeSheetView(sheet: ComputeSheet, account: ComputeAccount?, actions: ComputeActions, locale: Locale) {
     FoldSafeModalBottomSheet(onDismissRequest = actions::dismissSheet, containerColor = SheetBlack) {
         Column(
             modifier = Modifier
@@ -706,19 +757,37 @@ private fun ComputeSheetView(sheet: ComputeSheet, actions: ComputeActions, local
                 .padding(horizontal = 20.dp, vertical = 8.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            when (sheet) {
-                is ComputeSheet.AddCredit -> ComputeAddCreditSheet(sheet, actions, locale)
-                is ComputeSheet.Redeem -> ComputeRedeemSheet(sheet, actions)
-            }
+            ComputeSheetBody(sheet, account, actions, locale)
         }
     }
 }
 
+/** A sheet's content, drawn from state alone. */
 @Composable
-private fun ComputeAddCreditSheet(sheet: ComputeSheet.AddCredit, actions: ComputeActions, locale: Locale) {
+internal fun ComputeSheetBody(sheet: ComputeSheet, account: ComputeAccount?, actions: ComputeActions, locale: Locale) {
+    when (sheet) {
+        is ComputeSheet.AddCredit -> ComputeAddCreditSheet(sheet, account, actions, locale)
+        is ComputeSheet.Redeem -> ComputeRedeemSheet(sheet, actions)
+        is ComputeSheet.AutoRenew -> ComputeAutoRenewSheet(sheet, actions, locale)
+    }
+}
+
+@Composable
+private fun ComputeAddCreditSheet(sheet: ComputeSheet.AddCredit, account: ComputeAccount?, actions: ComputeActions, locale: Locale) {
     Text(stringResource(id = R.string.compute_add_credit), style = MaterialTheme.typography.titleMedium, color = OffWhite)
     if (sheet.cardRequired) {
-        Text(stringResource(id = R.string.compute_checkout_card_required), style = MaterialTheme.typography.bodySmall, color = Amber)
+        // on already, it charges another member's card, which only that member's change may (R1-31)
+        Text(
+            stringResource(
+                id = if (account?.threshold?.on == true) {
+                    R.string.compute_checkout_card_required_change
+                } else {
+                    R.string.compute_checkout_card_required
+                },
+            ),
+            style = MaterialTheme.typography.bodySmall,
+            color = Amber,
+        )
     }
     when (val packs = sheet.packs) {
         ComputePart.Loading -> Box(Modifier.fillMaxWidth().height(48.dp).clip(RoundedCornerShape(8.dp)).background(MainBorderBase).skeletonShimmer())
@@ -748,6 +817,11 @@ private fun ComputeAddCreditSheet(sheet: ComputeSheet.AddCredit, actions: Comput
                         color = OffWhite,
                     )
                     URSwitch(checked = sheet.threshold, enabled = !sheet.opening) { actions.setCheckoutThreshold(!sheet.threshold) }
+                }
+                // the amounts the card paid with tops up at
+                val amounts = sheet.amounts
+                if (sheet.threshold && amounts != null) {
+                    Text(computeThresholdLine(amounts, locale), style = MaterialTheme.typography.bodySmall, color = TextMuted)
                 }
                 ComputePackRow(once, sheet.opening, actions) { computeBalanceMoney(computeCreditsNanoUsd(it.credits), locale) }
             }
@@ -816,6 +890,78 @@ private fun ComputeRedeemSheet(sheet: ComputeSheet.Redeem, actions: ComputeActio
         Spacer(Modifier.width(4.dp))
         TextButton(onClick = actions::dismissSheet, enabled = !sheet.redeeming) { Text(stringResource(id = R.string.cancel)) }
     }
+}
+
+/**
+ * Auto-renew's amounts (§9.8): when a top-up starts, what it adds and the
+ * most it charges a month, each field with the range it takes beside it, red
+ * while what it holds is outside. Save sends nothing until all three are in.
+ */
+@Composable
+private fun ComputeAutoRenewSheet(sheet: ComputeSheet.AutoRenew, actions: ComputeActions, locale: Locale) {
+    Text(stringResource(id = R.string.compute_auto_renew), style = MaterialTheme.typography.titleMedium, color = OffWhite)
+    Text(stringResource(id = R.string.compute_auto_renew_charges), style = MaterialTheme.typography.bodySmall, color = TextMuted)
+    val fields = listOf(
+        Triple(ComputeAmountField.BELOW, sheet.below, R.string.compute_auto_renew_below),
+        Triple(ComputeAmountField.PACK, sheet.pack, R.string.compute_auto_renew_pack),
+        Triple(ComputeAmountField.LIMIT, sheet.limit, R.string.compute_auto_renew_limit),
+    )
+    Column {
+        fields.forEach { (field, text, label) ->
+            val range = sheet.check.ranges[field]
+            val last = field == ComputeAmountField.LIMIT
+            URTextInput(
+                value = TextFieldValue(text, selection = androidx.compose.ui.text.TextRange(text.length)),
+                onValueChange = { actions.editAutoRenew(field, it.text) },
+                onDone = actions::saveAutoRenew,
+                label = stringResource(id = label),
+                keyboardOptions = KeyboardOptions(
+                    keyboardType = if (field == ComputeAmountField.PACK) KeyboardType.Number else KeyboardType.Decimal,
+                    imeAction = if (last) ImeAction.Done else ImeAction.Next,
+                ),
+                isValid = field !in sheet.check.outside,
+                supportingText = range?.let { computeRangeText(it, locale) },
+                enabled = !sheet.saving,
+            )
+        }
+    }
+    sheet.error?.let { code ->
+        Text(
+            stringResource(
+                id = if (code == ComputeJson.REFUSAL_BAD_REQUEST) R.string.compute_auto_renew_refused_amounts else R.string.compute_auto_renew_failed,
+            ),
+            modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
+            style = MaterialTheme.typography.bodySmall,
+            color = Red,
+        )
+    }
+    Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+        URButton(
+            onClick = actions::saveAutoRenew,
+            enabled = !sheet.saving && sheet.check.amounts != null,
+            isProcessing = sheet.saving,
+        ) { style ->
+            Text(stringResource(id = if (sheet.turningOn) R.string.compute_auto_renew_turn_on else R.string.save), style = style)
+        }
+        Spacer(Modifier.width(4.dp))
+        TextButton(onClick = actions::dismissSheet, enabled = !sheet.saving) { Text(stringResource(id = R.string.cancel)) }
+    }
+}
+
+/** The range a field takes, in the locale's money: "$0.01 to $10,000.00", or whole dollars, "$1 to $500". */
+@Composable
+private fun computeRangeText(range: ComputeAmountRange, locale: Locale): String = if (range.whole) {
+    stringResource(
+        id = R.string.compute_auto_renew_range_whole,
+        computeWholeDollars(range.minNanoUsd, locale),
+        computeWholeDollars(range.maxNanoUsd, locale),
+    )
+} else {
+    stringResource(
+        id = R.string.compute_auto_renew_range,
+        computeBalanceMoney(range.minNanoUsd, locale),
+        computeBalanceMoney(range.maxNanoUsd, locale),
+    )
 }
 
 /** The words for a redemption's refusal (§9.11), "" for a failure. */

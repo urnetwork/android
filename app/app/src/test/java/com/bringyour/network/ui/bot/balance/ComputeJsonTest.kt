@@ -20,7 +20,7 @@ class ComputeJsonTest {
                 "threshold":{"on":false,"below_nano_usd":5000000000,"pack_credits":20,"month_limit_nano_usd":100000000000,
                     "off_reason":"authentication_required","payer_member_id":null,"top_ups_today":0,"failures_today":1,
                     "month_nano_usd":0},
-                "monthly":{"on":true,"credits":25,"market":"stripe","payer_member_id":"0193a2b4-5c6d-7e8f-9a0b-1c2d3e4f5a6b"}
+                "monthly":{"on":true,"credits":25,"market":1,"payer_member_id":"0193a2b4-5c6d-7e8f-9a0b-1c2d3e4f5a6b"}
             },
             "may_buy":true,"sales_open":true,
             "at_risk_enclave_ids":["0193a2b4-5c6d-7e8f-9a0b-1c2d3e4f5a6c","0193a2b4-5c6d-7e8f-9a0b-1c2d3e4f5a6d"],
@@ -41,7 +41,7 @@ class ComputeJsonTest {
                         monthLimitNanoUsd = 100_000_000_000,
                         offReason = "authentication_required",
                     ),
-                    monthly = ComputeMonthly(on = true, credits = 25),
+                    monthly = ComputeMonthly(on = true, credits = 25, market = ComputeMarket.STRIPE),
                     mayBuy = true,
                     salesOpen = true,
                     atRiskEnclaveCount = 2,
@@ -56,6 +56,26 @@ class ComputeJsonTest {
         assertNull(account.threshold)
         assertNull(account.monthly)
         assertEquals(false, account.mayBuy)
+    }
+
+    @Test
+    fun aMonthlyPlansMarketReadsAsTheBalanceWritesIt() {
+        fun market(written: String): ComputeMarket? {
+            val json = """{"balance_nano_usd":0,"available_nano_usd":0,"state":"active",
+                "auto_renew":{"threshold":null,"monthly":{"on":true,"credits":25$written,"payer_member_id":null}}}"""
+            return (ComputeJson.account(json) as ComputeRead.Ok).value.monthly?.market
+        }
+        // sidecar.ComputeMarket is written as its number
+        assertEquals(ComputeMarket.STRIPE, market(""","market":1"""))
+        assertEquals(ComputeMarket.APP_STORE, market(""","market":2"""))
+        assertEquals(ComputeMarket.GOOGLE_PLAY, market(""","market":3"""))
+        assertEquals(ComputeMarket.OTHER, market(""","market":0"""))
+        assertEquals(ComputeMarket.OTHER, market(""","market":4"""))
+        // or its word, as String() writes it
+        assertEquals(ComputeMarket.GOOGLE_PLAY, market(""","market":"google_play""""))
+        assertEquals(ComputeMarket.OTHER, market(""","market":"market9""""))
+        // absent, the one market the app ends a plan in
+        assertEquals(ComputeMarket.STRIPE, market(""))
     }
 
     @Test
@@ -100,11 +120,26 @@ class ComputeJsonTest {
             """{"auto_renew":"monthly","monthly_credits":25}""",
             ComputeJson.checkoutRequest(ComputeCheckoutRequest.Monthly(25)),
         )
+        // the amounts the saved card tops up at, as POST /compute/checkout names them
+        val amounts = ComputeThresholdAmounts(belowNanoUsd = 7_500_000_000, packCredits = 50, monthLimitNanoUsd = 300_000_000_000)
+        assertEquals(
+            """{"pack_credits":20,"auto_renew":"threshold","below_nano_usd":7500000000,"top_up_pack_credits":50,""" +
+                """"month_limit_nano_usd":300000000000}""",
+            ComputeJson.checkoutRequest(ComputeCheckoutRequest.Pack(20, threshold = true, amounts = amounts)),
+        )
+        // no amounts without the mode
+        assertEquals("""{"pack_credits":20}""", ComputeJson.checkoutRequest(ComputeCheckoutRequest.Pack(20, threshold = false, amounts = amounts)))
         assertEquals("""{"mode":"threshold","on":true}""", ComputeJson.thresholdChange(true))
+        // and as AutoRenew's change names them (sidecar.ComputeAutoRenewChange)
+        assertEquals(
+            """{"mode":"threshold","on":true,"below_nano_usd":7500000000,"pack_credits":50,"month_limit_nano_usd":300000000000}""",
+            ComputeJson.thresholdAmountsChange(amounts),
+        )
         assertEquals("""{"mode":"monthly","on":false}""", ComputeJson.monthlyStop())
         assertEquals("""{"by":"model"}""", ComputeJson.spendRequest("model"))
         // Checkout and AutoRenew answer a refusal as an error naming its code
         assertEquals("card_required", ComputeJson.refusalOfError("compute refused: card_required"))
+        assertEquals(ComputeJson.REFUSAL_BAD_REQUEST, ComputeJson.refusalOfError("compute refused: bad_request"))
         assertNull(ComputeJson.refusalOfError("context deadline exceeded"))
         assertNull(ComputeJson.refusalOfError("compute refused: "))
         assertNull(ComputeJson.refusalOfError(null))

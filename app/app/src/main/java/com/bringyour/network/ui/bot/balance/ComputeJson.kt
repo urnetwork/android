@@ -9,6 +9,7 @@ import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.buildJsonObject
 import kotlinx.serialization.json.contentOrNull
+import kotlinx.serialization.json.intOrNull
 import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.put
 
@@ -52,12 +53,30 @@ internal object ComputeJson {
                         offReason = it.offReason,
                     )
                 },
-                monthly = read.autoRenew?.monthly?.let { ComputeMonthly(on = it.on, credits = it.credits) },
+                monthly = read.autoRenew?.monthly?.let { ComputeMonthly(on = it.on, credits = it.credits, market = market(it.market)) },
                 mayBuy = read.mayBuy,
                 salesOpen = read.salesOpen,
                 atRiskEnclaveCount = read.atRiskEnclaveIds.size,
             ),
         )
+    }
+
+    // §9.4's market as the balance writes it, sidecar.ComputeMarket's number (stripe 1, app_store 2, google_play 3),
+    // or its word; absent for a plan's own default, Stripe's
+    private fun market(market: JsonPrimitive?): ComputeMarket = when {
+        market == null -> ComputeMarket.STRIPE
+        market.isString -> when (market.content) {
+            "stripe" -> ComputeMarket.STRIPE
+            "app_store" -> ComputeMarket.APP_STORE
+            "google_play" -> ComputeMarket.GOOGLE_PLAY
+            else -> ComputeMarket.OTHER
+        }
+        else -> when (market.intOrNull) {
+            1 -> ComputeMarket.STRIPE
+            2 -> ComputeMarket.APP_STORE
+            3 -> ComputeMarket.GOOGLE_PLAY
+            else -> ComputeMarket.OTHER
+        }
     }
 
     fun accountState(state: String): ComputeAccountState = when (state) {
@@ -89,7 +108,15 @@ internal object ComputeJson {
         when (request) {
             is ComputeCheckoutRequest.Pack -> {
                 put("pack_credits", request.credits)
-                if (request.threshold) put("auto_renew", "threshold")
+                if (request.threshold) {
+                    put("auto_renew", "threshold")
+                    // the amounts the saved card tops up at; a zero would take the ledger's default
+                    request.amounts?.let {
+                        put("below_nano_usd", it.belowNanoUsd)
+                        put("top_up_pack_credits", it.packCredits)
+                        put("month_limit_nano_usd", it.monthLimitNanoUsd)
+                    }
+                }
             }
             is ComputeCheckoutRequest.Monthly -> {
                 put("auto_renew", "monthly")
@@ -110,6 +137,15 @@ internal object ComputeJson {
     fun thresholdChange(on: Boolean): String = buildJsonObject {
         put("mode", "threshold")
         put("on", on)
+    }.toString()
+
+    /** AutoRenew's change turning the threshold mode on at amounts, each figure named: a zero would keep the one in force. */
+    fun thresholdAmountsChange(amounts: ComputeThresholdAmounts): String = buildJsonObject {
+        put("mode", "threshold")
+        put("on", true)
+        put("below_nano_usd", amounts.belowNanoUsd)
+        put("pack_credits", amounts.packCredits)
+        put("month_limit_nano_usd", amounts.monthLimitNanoUsd)
     }.toString()
 
     fun monthlyStop(): String = buildJsonObject {
@@ -190,6 +226,8 @@ internal object ComputeJson {
     const val REFUSAL_SALES_CLOSED = "sales_closed"
     const val REFUSAL_CARD_REQUIRED = "card_required"
     const val REFUSAL_TERMS_CHANGED = "terms_changed"
+    // an auto-renew change §9.8 does not take: amounts out of the ledger's bounds
+    const val REFUSAL_BAD_REQUEST = "bad_request"
 
     // the sdk's error for a refused Checkout or AutoRenew: "compute refused: <code>"
     private const val REFUSED_PREFIX = "compute refused:"
@@ -207,7 +245,7 @@ private data class ThresholdJson(
 )
 
 @Serializable
-private data class MonthlyJson(val on: Boolean = false, val credits: Long = 0)
+private data class MonthlyJson(val on: Boolean = false, val credits: Long = 0, val market: JsonPrimitive? = null)
 
 @Serializable
 private data class AutoRenewJson(val threshold: ThresholdJson? = null, val monthly: MonthlyJson? = null)
