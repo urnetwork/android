@@ -103,6 +103,8 @@ internal class ComputeScreenModel(
     // counts up at each new target: an answer of an earlier one is dropped
     private var generation = 0L
     private val reading = mutableSetOf<Read>()
+    // asked again while on its way: its answer may predate an act, so it is read once more after
+    private val readAgain = mutableSetOf<Read>()
 
     private enum class Read { BALANCE, SPEND_MODEL, SPEND_AGENT, TERMS }
 
@@ -115,6 +117,7 @@ internal class ComputeScreenModel(
         if (changed) {
             generation += 1
             reading.clear()
+            readAgain.clear()
             controller = next
             ui = ComputeUi(window = ui.window)
         }
@@ -335,6 +338,7 @@ internal class ComputeScreenModel(
         generation += 1
         controller = null
         reading.clear()
+        readAgain.clear()
     }
 
     private fun mayBuy(): Boolean = (ui.account as? ComputePart.Ready)?.value?.let { it.mayBuy && it.salesOpen } == true
@@ -343,7 +347,11 @@ internal class ComputeScreenModel(
 
     private fun read(kind: Read) {
         val opened = controller ?: return
-        if (ui.host != null || !reading.add(kind)) return
+        if (ui.host != null) return
+        if (!reading.add(kind)) {
+            readAgain.add(kind)
+            return
+        }
         val asked = generation
         // what shows stays while it is read again; a failure shows loading on the way
         ui = when (kind) {
@@ -357,6 +365,7 @@ internal class ComputeScreenModel(
                 if (asked != generation) return@post
                 reading.remove(kind)
                 ui = apply(answer.part())
+                if (readAgain.remove(kind)) read(kind)
             }
         }
         when (kind) {

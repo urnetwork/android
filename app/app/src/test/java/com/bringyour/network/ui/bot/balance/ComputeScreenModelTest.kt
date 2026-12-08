@@ -293,6 +293,35 @@ class ComputeScreenModelTest {
     }
 
     @Test
+    fun anActDuringAReadReadsOnceMoreAfterIt() {
+        val compute = FakeCompute()
+        ready(compute)
+        model.openRedeem()
+        model.editCode("SPRING-27")
+        model.redeem()
+        val redemption = ComputeRedemption(creditNanoUsd = 5_000_000_000, expireTime = "2027-01-08T00:00:00Z")
+        compute.answer("redeem:SPRING-27", ComputeRead.Ok(redemption))
+        drain()
+        assertEquals(1, compute.waiting("balance"))
+        // auto-renew turned on while that read is on its way, whose answer may predate it
+        model.setThreshold(true)
+        compute.answer("threshold:true", ComputeRead.Ok(Unit))
+        drain()
+        // not asked twice at once
+        assertEquals(1, compute.waiting("balance"))
+        compute.answer("balance", ComputeRead.Ok(account()))
+        drain()
+        // but once more after it
+        assertEquals(1, compute.waiting("balance"))
+        val on = account(threshold = ComputeThreshold(true, 5_000_000_000, 20, 100_000_000_000, ""))
+        compute.answer("balance", ComputeRead.Ok(on))
+        drain()
+        assertEquals(ComputePart.Ready(on), model.ui.account)
+        assertEquals(0, compute.waiting("balance"))
+        assertEquals(listOf("redeem:SPRING-27", "balance", "spend:model", "threshold:true", "balance"), compute.calls)
+    }
+
+    @Test
     fun anAutoRenewChangeRefusedOrTakenReadsTheBalanceAgain() {
         val compute = FakeCompute()
         ready(compute, account = account(threshold = ComputeThreshold(true, 5_000_000_000, 20, 100_000_000_000, "")))
