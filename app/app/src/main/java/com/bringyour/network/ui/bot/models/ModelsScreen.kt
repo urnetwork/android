@@ -1,0 +1,534 @@
+package com.bringyour.network.ui.bot.models
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.KeyboardArrowLeft
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.CenterAlignedTopAppBar
+import androidx.compose.material3.Checkbox
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.FilterChip
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.LinearProgressIndicator
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.SegmentedButton
+import androidx.compose.material3.SegmentedButtonDefaults
+import androidx.compose.material3.SingleChoiceSegmentedButtonRow
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.material3.TopAppBarDefaults
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.selected
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
+import androidx.hilt.navigation.compose.hiltViewModel
+import androidx.lifecycle.compose.LifecycleResumeEffect
+import com.bringyour.network.R
+import com.bringyour.network.sidecar.sidecarStateWords
+import com.bringyour.network.sidecar.sidecarSurfaceShows
+import com.bringyour.network.ui.components.URButton
+import com.bringyour.network.ui.components.URSwitch
+import com.bringyour.network.ui.components.focusRing
+import com.bringyour.network.ui.components.skeletonShimmer
+import com.bringyour.network.ui.components.tabletReadableColumn
+import com.bringyour.network.ui.theme.Amber
+import com.bringyour.network.ui.theme.Black
+import com.bringyour.network.ui.theme.BlueMedium
+import com.bringyour.network.ui.theme.MainBorderBase
+import com.bringyour.network.ui.theme.OffBlack
+import com.bringyour.network.ui.theme.OffWhite
+import com.bringyour.network.ui.theme.Pink
+import com.bringyour.network.ui.theme.Red
+import com.bringyour.network.ui.theme.TextFaint
+import com.bringyour.network.ui.theme.TextMuted
+import com.bringyour.network.ui.theme.TopBarTitleTextStyle
+import java.util.Locale
+
+/** What T4 lets the person do. */
+internal interface ModelsActions {
+    fun retry()
+    fun setMode(mode: ModelsMode)
+    fun choose(name: String)
+    fun setEffort(effort: String)
+    fun setTeeOnly(on: Boolean)
+    fun editAllow()
+    fun toggleAllow(name: String)
+    fun saveAllow()
+    fun cancelAllow()
+    fun allowEvery()
+    fun pull(name: String)
+    fun askRemove(name: String)
+    fun confirmRemove()
+    fun cancelRemove()
+    fun dismissFailure()
+}
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+internal fun ModelsScreen(
+    onBack: () -> Unit,
+    viewModel: ModelsViewModel = hiltViewModel(),
+) {
+    LifecycleResumeEffect(viewModel) {
+        viewModel.setVisible(true)
+        onPauseOrDispose { viewModel.setVisible(false) }
+    }
+    val model = viewModel.model
+    ModelsFrame(model.ui, modelsActions(model), model::choosable, onBack)
+}
+
+/** T4 in its frame, the top bar with Back over the body, drawn from state alone. */
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+internal fun ModelsFrame(ui: ModelsUi, actions: ModelsActions, choosable: (ModelEntry) -> Boolean, onBack: () -> Unit) {
+    Scaffold(
+        containerColor = Black,
+        topBar = {
+            CenterAlignedTopAppBar(
+                title = { Text(stringResource(id = R.string.models_title), style = TopBarTitleTextStyle) },
+                navigationIcon = {
+                    IconButton(onClick = onBack, modifier = Modifier.focusRing(shape = CircleShape)) {
+                        Icon(Icons.AutoMirrored.Filled.KeyboardArrowLeft, stringResource(id = R.string.back))
+                    }
+                },
+                colors = TopAppBarDefaults.centerAlignedTopAppBarColors(containerColor = Black),
+            )
+        },
+    ) { padding ->
+        ModelsContent(ui, actions, choosable, Modifier.padding(padding))
+    }
+}
+
+/** The screen's actions, the state machine's. */
+internal fun modelsActions(model: ModelsScreenModel): ModelsActions = object : ModelsActions {
+    override fun retry() = model.retry()
+    override fun setMode(mode: ModelsMode) = model.setMode(mode)
+    override fun choose(name: String) = model.choose(name)
+    override fun setEffort(effort: String) = model.setEffort(effort)
+    override fun setTeeOnly(on: Boolean) = model.setTeeOnly(on)
+    override fun editAllow() = model.editAllow()
+    override fun toggleAllow(name: String) = model.toggleAllow(name)
+    override fun saveAllow() = model.saveAllow()
+    override fun cancelAllow() = model.cancelAllow()
+    override fun allowEvery() = model.allowEvery()
+    override fun pull(name: String) = model.pull(name)
+    override fun askRemove(name: String) = model.askRemove(name)
+    override fun confirmRemove() = model.confirmRemove()
+    override fun cancelRemove() = model.cancelRemove()
+    override fun dismissFailure() = model.dismissFailure()
+}
+
+/** T4's body over ui, drawn from state alone. */
+@Composable
+internal fun ModelsContent(
+    ui: ModelsUi,
+    actions: ModelsActions,
+    choosable: (ModelEntry) -> Boolean,
+    modifier: Modifier = Modifier,
+) {
+    val locale = LocalConfiguration.current.locales[0]
+    Column(
+        modifier = modifier
+            .tabletReadableColumn()
+            .fillMaxSize()
+            .verticalScroll(rememberScrollState())
+            .padding(16.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp),
+    ) {
+        val host = ui.host
+        if (host != null) {
+            val words = sidecarStateWords(host)
+            Text(stringResource(id = words.lineId))
+            if (words.message.isNotBlank()) Text(words.message)
+            if (!sidecarSurfaceShows(host)) return@Column
+        }
+        val catalog = (ui.catalog as? ModelsPart.Ready)?.value
+        val settings = (ui.settings as? ModelsPart.Ready)?.value
+        if (ui.catalog is ModelsPart.Failed || ui.settings is ModelsPart.Failed) {
+            Text(stringResource(id = R.string.sidecar_state_unavailable), style = MaterialTheme.typography.bodyMedium)
+            URButton(onClick = actions::retry) { style -> Text(stringResource(id = R.string.try_again), style = style) }
+        }
+        if (catalog == null || settings == null) {
+            if (ui.catalog == ModelsPart.Loading || ui.settings == ModelsPart.Loading) {
+                repeat(3) {
+                    Box(Modifier.fillMaxWidth().height(56.dp).clip(RoundedCornerShape(10.dp)).background(MainBorderBase).skeletonShimmer())
+                }
+            }
+            return@Column
+        }
+        ui.failed?.let { act -> ModelsFailure(act, ui.pulls, actions) }
+        if (settings.unreadable) {
+            Text(stringResource(id = R.string.models_unreadable), style = MaterialTheme.typography.bodySmall, color = Amber)
+        }
+        ModelsTeeOnly(settings, ui.changing, actions)
+        ModelsAllow(catalog, settings, ui, actions)
+        ModelsModes(ui.mode, actions)
+        modelsEntryOf(catalog.entries, settings.defaultModel)?.takeIf { it.efforts.size > 1 }?.let { entry ->
+            ModelsEffort(entry, settings.defaultModel, ui.changing, actions)
+        }
+        val sections = modelsSections(catalog.entries, ui.mode)
+        sections.forEach { (kind, entries) ->
+            ModelsSectionHeading(
+                when (kind) {
+                    ModelKind.LOCAL -> R.string.models_section_local
+                    ModelKind.TEE -> R.string.models_section_tee
+                    else -> R.string.models_section_direct
+                },
+            )
+            entries.forEach { entry ->
+                ModelRow(entry, catalog, settings, ui, choosable(entry), actions, locale)
+            }
+        }
+        if (ui.mode == ModelsMode.ALL || ui.mode == ModelsMode.LOCAL) {
+            catalog.localUnavailable.takeIf { it.isNotEmpty() }?.let {
+                Text(it, style = MaterialTheme.typography.bodySmall, color = TextMuted)
+            }
+        }
+        if (ui.mode != ModelsMode.LOCAL) {
+            catalog.remoteUnavailable.takeIf { it.isNotEmpty() }?.let {
+                Text(it, style = MaterialTheme.typography.bodySmall, color = TextMuted)
+            }
+        }
+        if (sections.isEmpty()) {
+            Text(stringResource(id = R.string.bot_run_models_empty), style = MaterialTheme.typography.bodySmall, color = TextMuted)
+        }
+        // what the sdk does not list yet: web search's row (AN-15) and the harnesses' models (CO-52)
+        if (ui.mode == ModelsMode.ALL || ui.mode == ModelsMode.DIRECT) {
+            ModelsComing(R.string.compute_service_web_search, R.string.models_web_search_coming)
+        }
+        if (ui.mode == ModelsMode.ALL) {
+            ModelsComing(R.string.models_harnesses, R.string.models_harnesses_coming)
+        }
+    }
+    ui.confirmRemove?.let { name -> ModelsRemoveDialog(name, catalog = (ui.catalog as? ModelsPart.Ready)?.value, actions) }
+}
+
+@Composable
+private fun ModelsFailure(act: ModelsAct, pulls: Map<String, ModelPull>, actions: ModelsActions) {
+    val line = when (act) {
+        ModelsAct.PULL -> R.string.models_pull_failed
+        ModelsAct.REMOVE -> R.string.models_remove_failed
+        else -> R.string.models_change_failed
+    }
+    Row(
+        modifier = Modifier.fillMaxWidth().semantics { liveRegion = LiveRegionMode.Polite },
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Text(stringResource(id = line), modifier = Modifier.weight(1f), style = MaterialTheme.typography.bodySmall, color = Amber)
+        TextButton(onClick = actions::dismissFailure) { Text(stringResource(id = R.string.close)) }
+    }
+}
+
+@Composable
+private fun ModelsTeeOnly(settings: ModelsSettings, changing: Boolean, actions: ModelsActions) {
+    Surface(shape = RoundedCornerShape(12.dp), color = OffBlack, modifier = Modifier.fillMaxWidth()) {
+        Row(Modifier.padding(horizontal = 16.dp, vertical = 12.dp), verticalAlignment = Alignment.CenterVertically) {
+            Column(Modifier.weight(1f)) {
+                Text(stringResource(id = R.string.models_tee_only), style = MaterialTheme.typography.titleSmall, color = OffWhite)
+                Text(stringResource(id = R.string.models_tee_only_line), style = MaterialTheme.typography.bodySmall, color = TextMuted)
+            }
+            URSwitch(checked = settings.teeOnly, enabled = !changing) { actions.setTeeOnly(!settings.teeOnly) }
+        }
+    }
+}
+
+@Composable
+private fun ModelsAllow(catalog: ModelsCatalog, settings: ModelsSettings, ui: ModelsUi, actions: ModelsActions) {
+    val editing = ui.allowEdit
+    Surface(shape = RoundedCornerShape(12.dp), color = OffBlack, modifier = Modifier.fillMaxWidth()) {
+        Column(Modifier.padding(horizontal = 16.dp, vertical = 12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Column(Modifier.weight(1f)) {
+                    Text(stringResource(id = R.string.models_allow), style = MaterialTheme.typography.titleSmall, color = OffWhite)
+                    val allowed = catalog.entries.count { modelsAllowed(it, settings.allow) }
+                    Text(
+                        when {
+                            modelsAllowEvery(settings.allow) -> stringResource(id = R.string.models_allow_every)
+                            allowed == 0 -> stringResource(id = R.string.models_allow_none)
+                            else -> pluralStringResource(R.plurals.models_allow_some, allowed, allowed)
+                        },
+                        style = MaterialTheme.typography.bodySmall,
+                        color = TextMuted,
+                    )
+                }
+                if (editing == null) {
+                    TextButton(onClick = actions::editAllow, enabled = !ui.changing) { Text(stringResource(id = R.string.change)) }
+                }
+            }
+            if (editing != null) {
+                Text(stringResource(id = R.string.models_allow_line), style = MaterialTheme.typography.bodySmall, color = TextMuted)
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+                    URButton(onClick = actions::saveAllow, enabled = !ui.changing, isProcessing = ui.changing) { style ->
+                        Text(stringResource(id = R.string.save), style = style)
+                    }
+                    TextButton(onClick = actions::allowEvery, enabled = !ui.changing) {
+                        Text(stringResource(id = R.string.models_allow_every_action))
+                    }
+                    TextButton(onClick = actions::cancelAllow, enabled = !ui.changing) { Text(stringResource(id = R.string.cancel)) }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun ModelsModes(mode: ModelsMode, actions: ModelsActions) {
+    val modes = listOf(
+        ModelsMode.ALL to R.string.models_mode_all,
+        ModelsMode.LOCAL to R.string.models_mode_local,
+        ModelsMode.TEE to R.string.models_mode_tee,
+        ModelsMode.DIRECT to R.string.models_mode_direct,
+    )
+    SingleChoiceSegmentedButtonRow(modifier = Modifier.fillMaxWidth()) {
+        modes.forEachIndexed { index, (shown, label) ->
+            SegmentedButton(
+                shape = SegmentedButtonDefaults.itemShape(index = index, count = modes.size),
+                onClick = { actions.setMode(shown) },
+                selected = mode == shown,
+                label = { Text(stringResource(id = label), maxLines = 1) },
+            )
+        }
+    }
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun ModelsEffort(entry: ModelEntry, defaultModel: String, changing: Boolean, actions: ModelsActions) {
+    val current = modelsEffortOf(entry, defaultModel)
+    Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+        Text(stringResource(id = R.string.models_effort), style = MaterialTheme.typography.titleSmall, color = OffWhite)
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            entry.efforts.forEach { effort ->
+                FilterChip(
+                    selected = effort == current,
+                    onClick = { actions.setEffort(effort) },
+                    enabled = !changing,
+                    label = { Text(effort) },
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun ModelsSectionHeading(id: Int) {
+    Text(
+        stringResource(id = id),
+        modifier = Modifier.padding(top = 4.dp).semantics { heading() },
+        style = MaterialTheme.typography.titleSmall,
+        color = TextMuted,
+    )
+}
+
+@Composable
+private fun ModelRow(
+    entry: ModelEntry,
+    catalog: ModelsCatalog,
+    settings: ModelsSettings,
+    ui: ModelsUi,
+    choosable: Boolean,
+    actions: ModelsActions,
+    locale: Locale,
+) {
+    val isDefault = modelsEntryOf(listOf(entry), settings.defaultModel) != null
+    val editing = ui.allowEdit
+    val allowed = modelsAllowed(entry, settings.allow)
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(10.dp))
+            .background(if (isDefault) OffBlack else Color.Transparent)
+            .border(1.dp, if (isDefault) BlueMedium else MainBorderBase, RoundedCornerShape(10.dp))
+            .then(
+                when {
+                    editing != null -> Modifier.clickable(role = Role.Checkbox, enabled = !ui.changing) { actions.toggleAllow(entry.name) }
+                    choosable && !isDefault -> Modifier.clickable(role = Role.Button, enabled = !ui.changing) { actions.choose(entry.name) }
+                    else -> Modifier
+                },
+            )
+            .semantics { if (isDefault) selected = true }
+            .heightIn(min = 48.dp)
+            .padding(horizontal = 12.dp, vertical = 10.dp),
+        verticalArrangement = Arrangement.spacedBy(2.dp),
+    ) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            if (editing != null) {
+                Checkbox(checked = entry.name in editing, onCheckedChange = null)
+            }
+            Text(
+                modelsShownName(entry),
+                modifier = Modifier.weight(1f),
+                style = MaterialTheme.typography.bodyMedium,
+                color = OffWhite,
+                maxLines = 2,
+                overflow = TextOverflow.Ellipsis,
+            )
+            if (isDefault) {
+                Text(stringResource(id = R.string.models_default), style = MaterialTheme.typography.labelSmall, color = BlueMedium)
+            } else if (entry.name == catalog.recommended) {
+                Text(stringResource(id = R.string.models_recommended), style = MaterialTheme.typography.labelSmall, color = Pink)
+            }
+        }
+        val badge = when {
+            entry.kind == ModelKind.LOCAL -> R.string.bot_run_badge_local
+            entry.label == "AP" -> R.string.bot_run_badge_provider
+            entry.label == "A1" || entry.label == "A2" -> R.string.bot_run_badge_tee
+            else -> R.string.bot_run_badge_none
+        }
+        Text(
+            listOf(entry.provider, stringResource(id = badge)).filter { it.isNotEmpty() }.joinToString(" · "),
+            style = MaterialTheme.typography.labelSmall,
+            color = TextMuted,
+        )
+        entry.remote?.let { prices ->
+            Text(
+                stringResource(
+                    id = R.string.models_price,
+                    modelsPrice(prices.inputNanoUsdPerMillion, locale),
+                    modelsPrice(prices.outputNanoUsdPerMillion, locale),
+                ),
+                style = MaterialTheme.typography.labelSmall,
+                color = TextMuted,
+            )
+            if (prices.servingCodeUnmeasured) {
+                Text(stringResource(id = R.string.models_serving_unmeasured), style = MaterialTheme.typography.labelSmall, color = Amber)
+            }
+        }
+        entry.local?.let { local -> ModelLocalLines(entry, local, ui, actions, locale) }
+        if (entry.unavailable.isNotEmpty()) {
+            Text(entry.unavailable, style = MaterialTheme.typography.labelSmall, color = Amber)
+        } else if (!allowed || settings.teeOnly && !modelsTeeOnlyAllows(entry)) {
+            Text(stringResource(id = R.string.models_not_allowed), style = MaterialTheme.typography.labelSmall, color = Amber)
+        }
+        if (!entry.signed) {
+            Text(stringResource(id = R.string.models_unsigned), style = MaterialTheme.typography.labelSmall, color = Amber)
+        }
+        if (entry.disclosureLine.isNotEmpty()) {
+            Text(entry.disclosureLine, style = MaterialTheme.typography.labelSmall, color = TextFaint)
+        }
+    }
+}
+
+@Composable
+private fun ModelLocalLines(entry: ModelEntry, local: ModelLocal, ui: ModelsUi, actions: ModelsActions, locale: Locale) {
+    val facts = listOfNotNull(
+        local.byteCount.takeIf { it > 0 }?.let { modelsSize(it, locale) },
+        modelsFastestRate(local)?.let { rate ->
+            val perSecond = modelsTokensPerSecond(rate)
+            pluralStringResource(R.plurals.models_speed, perSecond.coerceAtMost(Int.MAX_VALUE.toLong()).toInt(), perSecond, rate.device)
+        },
+    )
+    if (facts.isNotEmpty()) {
+        Text(facts.joinToString(" · "), style = MaterialTheme.typography.labelSmall, color = TextMuted)
+    }
+    val pull = ui.pulls[entry.name]
+    val running = pull?.state == ModelPullState.RUNNING
+    if (running) {
+        val percent = modelsPullPercent(pull)
+        Text(
+            if (percent == null) stringResource(id = R.string.models_downloading) else stringResource(id = R.string.models_downloading_percent, percent),
+            modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
+            style = MaterialTheme.typography.labelSmall,
+            color = OffWhite,
+        )
+        if (percent == null) {
+            LinearProgressIndicator(modifier = Modifier.fillMaxWidth().height(4.dp), color = BlueMedium, trackColor = MainBorderBase)
+        } else {
+            LinearProgressIndicator(
+                progress = { percent / 100f },
+                modifier = Modifier.fillMaxWidth().height(4.dp),
+                color = BlueMedium,
+                trackColor = MainBorderBase,
+            )
+        }
+        return
+    }
+    if (pull?.state == ModelPullState.FAILED) {
+        Text(stringResource(id = modelsPullError(pull.errorCode)), style = MaterialTheme.typography.labelSmall, color = Red)
+    }
+    val removing = entry.name in ui.removing
+    Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+        when (local.state) {
+            ModelFileState.WHOLE -> Text(stringResource(id = R.string.models_downloaded), style = MaterialTheme.typography.labelSmall, color = TextMuted)
+            ModelFileState.PART -> Text(stringResource(id = R.string.models_part), style = MaterialTheme.typography.labelSmall, color = TextMuted)
+            ModelFileState.ABSENT -> Unit
+        }
+        if (local.state != ModelFileState.WHOLE && entry.unavailable.isEmpty()) {
+            OutlinedButton(onClick = { actions.pull(entry.name) }, enabled = !removing, modifier = Modifier.heightIn(min = 48.dp)) {
+                Text(stringResource(id = if (local.state == ModelFileState.PART) R.string.models_pull_resume else R.string.models_pull))
+            }
+        }
+        if (local.state != ModelFileState.ABSENT) {
+            TextButton(onClick = { actions.askRemove(entry.name) }, enabled = !removing) { Text(stringResource(id = R.string.remove)) }
+        }
+    }
+}
+
+/** The words for a pull's failure (CO-49). */
+internal fun modelsPullError(code: String): Int = when (code) {
+    "download_corrupt" -> R.string.models_pull_corrupt
+    "download_unavailable" -> R.string.models_pull_unavailable
+    "download_no_space" -> R.string.models_pull_no_space
+    "model_refused" -> R.string.models_pull_refused
+    else -> R.string.models_pull_failed
+}
+
+@Composable
+private fun ModelsComing(title: Int, line: Int) {
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .border(1.dp, MainBorderBase, RoundedCornerShape(10.dp))
+            .padding(horizontal = 12.dp, vertical = 10.dp),
+        verticalArrangement = Arrangement.spacedBy(2.dp),
+    ) {
+        Text(stringResource(id = title), style = MaterialTheme.typography.bodyMedium, color = TextMuted)
+        Text(stringResource(id = R.string.coming_soon), style = MaterialTheme.typography.labelSmall, color = Pink)
+        Text(stringResource(id = line), style = MaterialTheme.typography.labelSmall, color = TextFaint)
+    }
+}
+
+@Composable
+private fun ModelsRemoveDialog(name: String, catalog: ModelsCatalog?, actions: ModelsActions) {
+    val entry = catalog?.let { modelsEntryOf(it.entries, name) }
+    AlertDialog(
+        onDismissRequest = actions::cancelRemove,
+        title = { Text(stringResource(id = R.string.models_remove_title, entry?.let(::modelsShownName) ?: name)) },
+        text = { Text(stringResource(id = R.string.models_remove_line)) },
+        confirmButton = { TextButton(onClick = actions::confirmRemove) { Text(stringResource(id = R.string.remove), color = Red) } },
+        dismissButton = { TextButton(onClick = actions::cancelRemove) { Text(stringResource(id = R.string.cancel)) } },
+    )
+}

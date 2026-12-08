@@ -1,0 +1,194 @@
+package com.bringyour.network.ui.bot.models
+
+import com.bringyour.network.sidecar.SidecarJson
+import com.bringyour.network.ui.bot.botSanitize
+import kotlinx.serialization.SerialName
+import kotlinx.serialization.Serializable
+import kotlinx.serialization.decodeFromString
+import kotlinx.serialization.json.buildJsonObject
+import kotlinx.serialization.json.put
+import kotlinx.serialization.json.putJsonArray
+
+/*
+ * The JSON of Models()' answers T4 reads (sdk/sidecar_models.go), decoded
+ * through SidecarJson, and the changes it sends. Every text shown is
+ * sanitized; a model's name stays as the catalog wrote it, since it is what
+ * the person's choice sends back.
+ */
+internal object ModelsJson {
+
+    fun catalog(json: String): ModelsCatalog {
+        val read = SidecarJson.decodeFromString<CatalogJson>(json)
+        return ModelsCatalog(
+            entries = read.entries.filter { it.name.isNotEmpty() }.map { entry ->
+                ModelEntry(
+                    name = entry.name,
+                    names = entry.names.ifEmpty { listOf(entry.name) },
+                    alias = entry.alias,
+                    provider = entry.provider,
+                    kind = kind(entry.kind),
+                    label = entry.label,
+                    efforts = entry.efforts,
+                    defaultEffort = entry.defaultEffort,
+                    contextWindow = entry.contextWindow.coerceAtLeast(0),
+                    unavailable = botSanitize(entry.unavailable),
+                    disclosureLine = botSanitize(entry.disclosureLine),
+                    local = entry.local?.let { local ->
+                        ModelLocal(
+                            byteCount = local.byteCount.coerceAtLeast(0),
+                            state = fileState(local.state),
+                            minMemoryByteCount = local.minMemoryByteCount.coerceAtLeast(0),
+                            decodeRates = local.decodeRates
+                                .filter { it.tokensPerSecond > 0 && it.tokensPerSecond.isFinite() }
+                                .map { ModelDecodeRate(botSanitize(it.device), botSanitize(it.accelerator), it.tokensPerSecond) },
+                        )
+                    },
+                    remote = entry.remote?.let { remote ->
+                        ModelPrices(
+                            inputNanoUsdPerMillion = remote.inputNanoUsdPerMillion,
+                            outputNanoUsdPerMillion = remote.outputNanoUsdPerMillion,
+                            cachedInputNanoUsdPerMillion = remote.cachedInputNanoUsdPerMillion,
+                            servingCodeUnmeasured = remote.servingCodeUnmeasured,
+                        )
+                    },
+                    signed = entry.signed,
+                )
+            },
+            recommended = read.recommended,
+            localUnavailable = botSanitize(read.localUnavailable),
+            remoteUnavailable = botSanitize(read.remoteUnavailable),
+        )
+    }
+
+    fun settings(json: String): ModelsSettings {
+        val read = SidecarJson.decodeFromString<SettingsJson>(json)
+        return ModelsSettings(
+            defaultModel = read.default,
+            allow = read.allow,
+            teeOnly = read.teeOnly,
+            unreadable = read.unreadable,
+        )
+    }
+
+    /** One pull's status, as OnPull tells it and Pulls lists it; null where it names no model. */
+    fun pull(json: String): ModelPull? = runCatching { SidecarJson.decodeFromString<PullJson>(json) }.getOrNull()?.pull()
+
+    fun pulls(json: String): List<ModelPull> =
+        SidecarJson.decodeFromString<PullsJson>(json).pulls.mapNotNull { it.pull() }
+
+    fun change(change: ModelsChange): String = buildJsonObject {
+        when (change) {
+            is ModelsChange.Default -> put("default", change.name)
+            is ModelsChange.TeeOnly -> put("tee_only", change.on)
+            is ModelsChange.Allow -> putJsonArray("allow") { change.globs.forEach { add(kotlinx.serialization.json.JsonPrimitive(it)) } }
+        }
+    }.toString()
+
+    private fun kind(kind: String): ModelKind = when (kind) {
+        "local" -> ModelKind.LOCAL
+        "tee" -> ModelKind.TEE
+        "direct" -> ModelKind.DIRECT
+        else -> ModelKind.OTHER
+    }
+
+    private fun fileState(state: String): ModelFileState = when (state) {
+        "whole" -> ModelFileState.WHOLE
+        "part" -> ModelFileState.PART
+        else -> ModelFileState.ABSENT
+    }
+
+    private fun PullJson.pull(): ModelPull? {
+        if (name.isEmpty()) return null
+        return ModelPull(
+            name = name,
+            state = when (state) {
+                "done" -> ModelPullState.DONE
+                "failed" -> ModelPullState.FAILED
+                else -> ModelPullState.RUNNING
+            },
+            doneByteCount = progress?.doneByteCount?.coerceAtLeast(0) ?: 0,
+            byteCount = progress?.byteCount?.coerceAtLeast(0) ?: 0,
+            phase = progress?.phase.orEmpty(),
+            errorCode = error?.code.orEmpty().ifEmpty { if (state == "failed") "pull_failed" else "" },
+        )
+    }
+}
+
+@Serializable
+private data class DecodeRateJson(
+    val device: String = "",
+    val accelerator: String = "",
+    @SerialName("tokens_per_second") val tokensPerSecond: Double = 0.0,
+)
+
+@Serializable
+private data class LocalJson(
+    @SerialName("byte_count") val byteCount: Long = 0,
+    val state: String = "",
+    @SerialName("min_memory_byte_count") val minMemoryByteCount: Long = 0,
+    @SerialName("decode_rates") val decodeRates: List<DecodeRateJson> = listOf(),
+)
+
+@Serializable
+private data class RemoteJson(
+    @SerialName("input_nano_usd_per_million") val inputNanoUsdPerMillion: Long = 0,
+    @SerialName("output_nano_usd_per_million") val outputNanoUsdPerMillion: Long = 0,
+    @SerialName("cached_input_nano_usd_per_million") val cachedInputNanoUsdPerMillion: Long = 0,
+    @SerialName("serving_code_unmeasured") val servingCodeUnmeasured: Boolean = false,
+)
+
+@Serializable
+private data class EntryJson(
+    val name: String = "",
+    val names: List<String> = listOf(),
+    val alias: String = "",
+    val provider: String = "",
+    val kind: String = "",
+    val label: String = "",
+    val efforts: List<String> = listOf(),
+    @SerialName("default_effort") val defaultEffort: String = "",
+    @SerialName("context_window") val contextWindow: Long = 0,
+    val unavailable: String = "",
+    @SerialName("disclosure_line") val disclosureLine: String = "",
+    val local: LocalJson? = null,
+    val remote: RemoteJson? = null,
+    val signed: Boolean = false,
+)
+
+@Serializable
+private data class CatalogJson(
+    val entries: List<EntryJson> = listOf(),
+    val recommended: String = "",
+    @SerialName("local_unavailable") val localUnavailable: String = "",
+    @SerialName("remote_unavailable") val remoteUnavailable: String = "",
+)
+
+@Serializable
+private data class SettingsJson(
+    val default: String = "",
+    // null for every model, [] for none
+    val allow: List<String>? = null,
+    @SerialName("tee_only") val teeOnly: Boolean = false,
+    val unreadable: Boolean = false,
+)
+
+@Serializable
+private data class ProgressJson(
+    val phase: String = "",
+    @SerialName("byte_count") val byteCount: Long = 0,
+    @SerialName("done_byte_count") val doneByteCount: Long = 0,
+)
+
+@Serializable
+private data class PullErrorJson(val code: String = "")
+
+@Serializable
+private data class PullJson(
+    val name: String = "",
+    val state: String = "",
+    val progress: ProgressJson? = null,
+    val error: PullErrorJson? = null,
+)
+
+@Serializable
+private data class PullsJson(val pulls: List<PullJson> = listOf())
