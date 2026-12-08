@@ -78,7 +78,6 @@ import com.bringyour.network.ui.theme.DisabledIcon
 import com.bringyour.network.ui.theme.labelOnButtonBlue
 import com.bringyour.network.ui.wallet.bittensorSignatureMismatchText
 import com.bringyour.network.ui.wallet.bittensorSignatureMismatchWallet
-import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import com.bringyour.network.ui.components.overlays.WelcomeAnimatedOverlayLogin
@@ -175,6 +174,7 @@ fun LoginCreateNetwork(
         setNetworkName = loginCreateNetworkViewModel.setNetworkName,
         networkNameErrorExists = loginCreateNetworkViewModel.networkNameErrorExists,
         networkNameCheckFailed = loginCreateNetworkViewModel.networkNameCheckFailed,
+        networkNameTooShort = loginCreateNetworkViewModel.networkNameTooShort,
         password = loginCreateNetworkViewModel.password,
         setPassword = loginCreateNetworkViewModel.setPassword,
         termsAgreed = loginCreateNetworkViewModel.termsAgreed,
@@ -210,6 +210,7 @@ fun LoginCreateNetwork(
     setPassword: (TextFieldValue) -> Unit,
     networkNameErrorExists: Boolean,
     networkNameCheckFailed: Boolean = false,
+    networkNameTooShort: Boolean = false,
     termsAgreed: Boolean,
     setTermsAgreed: (Boolean) -> Unit,
     productUpdates: Boolean = true,
@@ -271,33 +272,27 @@ fun LoginCreateNetwork(
                     // an email address or a phone number the login sends
                     // (Sdk.classifyUserAuth, one rule on every app)
                     Sdk.classifyUserAuth(emailOrPhone.text).valid &&
-                    (networkName.text.length >= 6) &&
                     (password.text.length >= 12) &&
-                    !isValidatingNetworkName &&
-                    !networkNameErrorExists &&
+                    // the sdk's name check allows create (a failed check does too)
                     networkNameIsValid &&
                     termsAgreed
         }
         is LoginCreateNetworkParams.LoginCreateAuthJwtParams -> {
             !inProgress &&
                     Sdk.classifyUserAuth(params.userAuth).kind == Sdk.UserAuthKindEmail &&
-                    (networkName.text.length >= 6) &&
                     (params.authJwt.isNotEmpty()) &&
                     (params.authJwtType.isNotEmpty()) &&
-                    !isValidatingNetworkName &&
-                    !networkNameErrorExists &&
+                    // the sdk's name check allows create (a failed check does too)
                     networkNameIsValid &&
                     termsAgreed
         }
         is LoginCreateNetworkParams.LoginCreateWalletParams -> {
             !inProgress &&
-                (networkName.text.length >= 6) &&
                 (params.publicKey.isNotEmpty()) &&
                 (params.signature.isNotEmpty()) &&
                 (params.signedMessage.isNotEmpty()) &&
                 (params.blockchain.isNotEmpty()) &&
-                !isValidatingNetworkName &&
-                !networkNameErrorExists &&
+                // the sdk's name check allows create (a failed check does too)
                 networkNameIsValid &&
                 termsAgreed
         }
@@ -331,7 +326,7 @@ fun LoginCreateNetwork(
                     CantReachPrompt.shared.report(err)
                     scope.launch {
                         if (!application.ownsLoginRequest(request)) return@launch
-                        createNetworkError = err.message ?: createNetworkErrorMsg
+                        createNetworkError = signInFailureMessage(context, err, null, null, createNetworkErrorMsg)
                         inProgress = false
                     }
                 } else if (result == null) {
@@ -426,10 +421,10 @@ fun LoginCreateNetwork(
 
     val titleSize: TextUnit = dimensionResource(id = R.dimen.login_title_size).value.sp
 
-    LaunchedEffect(networkNameErrorExists, networkNameCheckFailed, networkNameIsValid, networkName.text) {
-        if (networkName.text.isEmpty()) {
-            setNetworkNameSupportingText("")
-        } else if (networkName.text.length < 6) {
+    // the sdk's name check, drawn with this app's strings: nothing for an
+    // empty name or while it checks
+    LaunchedEffect(networkNameTooShort, networkNameErrorExists, networkNameCheckFailed, networkNameIsValid) {
+        if (networkNameTooShort) {
             setNetworkNameSupportingText(invalidNetworkNameLength)
         } else if (networkNameErrorExists) {
             setNetworkNameSupportingText(networkNameUnavailable)
@@ -562,9 +557,6 @@ private fun NetworkCreateForm(
     createNetworkError: String?,
     clearCreateNetworkError: () -> Unit,
 ) {
-    var debounceJob by remember { mutableStateOf<Job?>(null) }
-    val coroutineScope = rememberCoroutineScope()
-
     Row(
         modifier = Modifier.fillMaxWidth(),
         horizontalArrangement = Arrangement.Center
@@ -608,11 +600,8 @@ private fun NetworkCreateForm(
                     setNetworkName(newNetworkName)
                     clearCreateNetworkError()
 
-                    debounceJob?.cancel()
-                    debounceJob = coroutineScope.launch {
-                        delay(500L)
-                        validateNetworkName(newNetworkName.text)
-                    }
+                    // the sdk's name check debounces it
+                    validateNetworkName(newNetworkName.text)
                 },
                 placeholder = stringResource(id = R.string.network_name_placeholder),
                 keyboardOptions = KeyboardOptions(
