@@ -611,6 +611,7 @@
     <string name="device_not_discoverable">فعّل وضع التوفير لجعل هذا الجهاز قابلاً للاكتشاف</string>
     <string name="device_spec_label">المواصفات</string>
     <string name="devices">الأجهزة</string>
+    <string name="dialog_pane_title">مربّع حوار</string>
     <string name="disable_ignore_battery_settings_hint">لإيقاف ذلك، اضغط على المفتاح لفتح قائمة تحسين البطارية في Android، وغيّر عامل التصفية إلى «كل التطبيقات»، ثم اختر URnetwork و«تحسين».</string>
     <string name="disconnect">قطع الاتصال</string>
     <string name="disconnected">غير متصل</string>

@@ -31,7 +31,6 @@ import androidx.compose.material.icons.filled.ArrowOutward
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Key
 import androidx.compose.material.icons.outlined.Delete
-import androidx.compose.material3.AlertDialogDefaults
 import androidx.compose.material3.CenterAlignedTopAppBar
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -40,7 +39,6 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBarDefaults
@@ -528,77 +526,72 @@ private fun ApiKeysCreateDialog(
             dismissOnClickOutside = !form.creating,
         ),
     ) {
-        Surface(
-            shape = MaterialTheme.shapes.large,
-            tonalElevation = AlertDialogDefaults.TonalElevation
+        Column(
+            modifier = Modifier
+                .verticalScroll(rememberScrollState())
+                .padding(16.dp)
         ) {
-            Column(
-                modifier = Modifier
-                    .verticalScroll(rememberScrollState())
-                    .padding(16.dp)
-            ) {
 
-                Text(
-                    stringResource(id = R.string.api_keys_create),
-                    style = MaterialTheme.typography.headlineSmall
-                )
+            Text(
+                stringResource(id = R.string.api_keys_create),
+                style = MaterialTheme.typography.headlineSmall
+            )
 
+            Spacer(modifier = Modifier.height(16.dp))
+
+            URTextInput(
+                value = name,
+                onValueChange = { value ->
+                    // one line, within the server's limit
+                    val input = apiKeyNameInput(value.text)
+                    name = if (input == value.text) value else value.copy(text = input)
+                },
+                label = stringResource(id = R.string.api_keys_name_label),
+                placeholder = stringResource(id = R.string.api_keys_name_placeholder),
+                // as typed: a key's name is often a host or a tool's name
+                keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
+                onDone = submit,
+                enabled = !form.creating,
+                modifier = Modifier.focusRequester(nameFocus),
+            )
+
+            if (form.failed) {
+                URInlineErrorText(message = stringResource(id = R.string.api_keys_create_failed))
                 Spacer(modifier = Modifier.height(16.dp))
+            }
 
-                URTextInput(
-                    value = name,
-                    onValueChange = { value ->
-                        // one line, within the server's limit
-                        val input = apiKeyNameInput(value.text)
-                        name = if (input == value.text) value else value.copy(text = input)
-                    },
-                    label = stringResource(id = R.string.api_keys_name_label),
-                    placeholder = stringResource(id = R.string.api_keys_name_placeholder),
-                    // as typed: a key's name is often a host or a tool's name
-                    keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
-                    onDone = submit,
+            Row(
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                URButton(
+                    onClick = onDismiss,
+                    style = ButtonStyle.OUTLINE,
                     enabled = !form.creating,
-                    modifier = Modifier.focusRequester(nameFocus),
-                )
-
-                if (form.failed) {
-                    URInlineErrorText(message = stringResource(id = R.string.api_keys_create_failed))
-                    Spacer(modifier = Modifier.height(16.dp))
+                    modifier = Modifier.weight(1f)
+                ) { buttonTextStyle ->
+                    Text(
+                        stringResource(id = R.string.cancel),
+                        style = buttonTextStyle
+                    )
                 }
 
-                Row(
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                    modifier = Modifier.fillMaxWidth()
-                ) {
-                    URButton(
-                        onClick = onDismiss,
-                        style = ButtonStyle.OUTLINE,
-                        enabled = !form.creating,
-                        modifier = Modifier.weight(1f)
-                    ) { buttonTextStyle ->
-                        Text(
-                            stringResource(id = R.string.cancel),
-                            style = buttonTextStyle
-                        )
-                    }
-
-                    URButton(
-                        onClick = submit,
-                        enabled = canCreate,
-                        isProcessing = form.creating,
-                        modifier = Modifier.weight(1f)
-                    ) { buttonTextStyle ->
-                        Text(
-                            stringResource(id = R.string.create),
-                            style = buttonTextStyle
-                        )
-                    }
+                URButton(
+                    onClick = submit,
+                    enabled = canCreate,
+                    isProcessing = form.creating,
+                    modifier = Modifier.weight(1f)
+                ) { buttonTextStyle ->
+                    Text(
+                        stringResource(id = R.string.create),
+                        style = buttonTextStyle
+                    )
                 }
+            }
 
-                // in the dialog's own composition, once the field is attached
-                LaunchedEffect(Unit) {
-                    nameFocus.requestFocus()
-                }
+            // in the dialog's own composition, once the field is attached
+            LaunchedEffect(Unit) {
+                nameFocus.requestFocus()
             }
         }
     }
@@ -658,101 +651,96 @@ private fun ApiKeysCreatedDialog(
             securePolicy = SecureFlagPolicy.SecureOn,
         ),
     ) {
-        Surface(
-            shape = MaterialTheme.shapes.large,
-            tonalElevation = AlertDialogDefaults.TonalElevation
+        Column(
+            modifier = Modifier
+                .verticalScroll(rememberScrollState())
+                .padding(16.dp)
         ) {
-            Column(
+
+            Text(
+                stringResource(id = R.string.api_keys_created_title),
+                style = MaterialTheme.typography.headlineSmall
+            )
+
+            Spacer(modifier = Modifier.height(4.dp))
+
+            Text(
+                created.name,
+                style = MaterialTheme.typography.bodyMedium,
+                color = TextMuted
+            )
+
+            Spacer(modifier = Modifier.height(16.dp))
+
+            Text(
+                created.apiKey,
+                style = MaterialTheme.typography.bodyMedium.copy(fontFamily = FontFamily.Monospace),
+                color = TextPrimary,
                 modifier = Modifier
-                    .verticalScroll(rememberScrollState())
-                    .padding(16.dp)
-            ) {
+                    .fillMaxWidth()
+                    .border(
+                        width = 1.dp,
+                        color = TextMuted.copy(alpha = 0.3f),
+                        shape = RoundedCornerShape(8.dp)
+                    )
+                    .padding(12.dp)
+            )
 
-                Text(
-                    stringResource(id = R.string.api_keys_created_title),
-                    style = MaterialTheme.typography.headlineSmall
-                )
+            Spacer(modifier = Modifier.height(12.dp))
 
-                Spacer(modifier = Modifier.height(4.dp))
+            Text(
+                stringResource(id = R.string.api_keys_created_warning),
+                style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Bold),
+                color = Yellow
+            )
 
-                Text(
-                    created.name,
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = TextMuted
-                )
+            Spacer(modifier = Modifier.height(16.dp))
 
-                Spacer(modifier = Modifier.height(16.dp))
-
-                Text(
-                    created.apiKey,
-                    style = MaterialTheme.typography.bodyMedium.copy(fontFamily = FontFamily.Monospace),
-                    color = TextPrimary,
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .border(
-                            width = 1.dp,
-                            color = TextMuted.copy(alpha = 0.3f),
-                            shape = RoundedCornerShape(8.dp)
-                        )
-                        .padding(12.dp)
-                )
-
-                Spacer(modifier = Modifier.height(12.dp))
-
-                Text(
-                    stringResource(id = R.string.api_keys_created_warning),
-                    style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Bold),
-                    color = Yellow
-                )
-
-                Spacer(modifier = Modifier.height(16.dp))
-
-                URButton(
-                    onClick = {
-                        val clip = sensitiveClip(clipLabel, created.apiKey)
-                        scope.launch {
-                            clipboard.setClipEntry(clip.toClipEntry())
-                        }
-                        copyCount += 1
-                    },
-                    // the one primary button is Done
-                    style = ButtonStyle.OUTLINE,
-                    modifier = Modifier.fillMaxWidth()
-                ) { buttonTextStyle ->
-                    if (copiedShown) {
-                        Icon(
-                            Icons.Filled.Check,
-                            contentDescription = null,
-                            modifier = Modifier.size(20.dp)
-                        )
-                    } else {
-                        Icon(
-                            painter = painterResource(id = R.drawable.content_copy),
-                            contentDescription = null,
-                            modifier = Modifier.size(20.dp)
-                        )
+            URButton(
+                onClick = {
+                    val clip = sensitiveClip(clipLabel, created.apiKey)
+                    scope.launch {
+                        clipboard.setClipEntry(clip.toClipEntry())
                     }
-                    Spacer(modifier = Modifier.width(8.dp))
-                    Text(
-                        stringResource(id = if (copiedShown) R.string.api_keys_copied else R.string.api_keys_copy),
-                        style = buttonTextStyle,
-                        // a screen reader hears Copied, as the system confirms
-                        // a copy only from android 13
-                        modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite }
+                    copyCount += 1
+                },
+                // the one primary button is Done
+                style = ButtonStyle.OUTLINE,
+                modifier = Modifier.fillMaxWidth()
+            ) { buttonTextStyle ->
+                if (copiedShown) {
+                    Icon(
+                        Icons.Filled.Check,
+                        contentDescription = null,
+                        modifier = Modifier.size(20.dp)
+                    )
+                } else {
+                    Icon(
+                        painter = painterResource(id = R.drawable.content_copy),
+                        contentDescription = null,
+                        modifier = Modifier.size(20.dp)
                     )
                 }
+                Spacer(modifier = Modifier.width(8.dp))
+                Text(
+                    stringResource(id = if (copiedShown) R.string.api_keys_copied else R.string.api_keys_copy),
+                    style = buttonTextStyle,
+                    // a screen reader hears Copied, as the system confirms
+                    // a copy only from android 13
+                    modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite }
+                )
+            }
 
-                Spacer(modifier = Modifier.height(8.dp))
+            Spacer(modifier = Modifier.height(8.dp))
 
-                URButton(
-                    onClick = onDone,
-                    modifier = Modifier.fillMaxWidth()
-                ) { buttonTextStyle ->
-                    Text(
-                        stringResource(id = R.string.done),
-                        style = buttonTextStyle
-                    )
-                }
+            URButton(
+                onClick = onDone,
+                modifier = Modifier.fillMaxWidth()
+            ) { buttonTextStyle ->
+                Text(
+                    stringResource(id = R.string.done),
+                    style = buttonTextStyle
+                )
             }
         }
     }
@@ -774,59 +762,54 @@ private fun ApiKeysConfirmDeleteDialog(
     FoldSafeBasicAlertDialog(
         onDismissRequest = onDismiss,
     ) {
-        Surface(
-            shape = MaterialTheme.shapes.large,
-            tonalElevation = AlertDialogDefaults.TonalElevation
-        ) {
-            Column(modifier = Modifier.padding(16.dp)) {
+        Column(modifier = Modifier.padding(16.dp)) {
 
-                Text(
-                    stringResource(id = R.string.api_keys_delete_confirm_title),
-                    style = MaterialTheme.typography.headlineSmall
-                )
+            Text(
+                stringResource(id = R.string.api_keys_delete_confirm_title),
+                style = MaterialTheme.typography.headlineSmall
+            )
 
-                Spacer(modifier = Modifier.height(8.dp))
+            Spacer(modifier = Modifier.height(8.dp))
 
-                Text(
-                    body,
-                    style = MaterialTheme.typography.bodyLarge
-                )
+            Text(
+                body,
+                style = MaterialTheme.typography.bodyLarge
+            )
 
-                Spacer(modifier = Modifier.height(16.dp))
+            Spacer(modifier = Modifier.height(16.dp))
 
-                Row(
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                    modifier = Modifier.fillMaxWidth()
-                ) {
-                    URButton(
-                        onClick = onDismiss,
-                        style = ButtonStyle.OUTLINE,
-                        modifier = Modifier
-                            .weight(1f)
-                            .focusRequester(cancelFocus)
-                    ) { buttonTextStyle ->
-                        Text(
-                            stringResource(id = R.string.cancel),
-                            style = buttonTextStyle
-                        )
-                    }
-
-                    URButton(
-                        onClick = onConfirm,
-                        style = ButtonStyle.WARNING,
-                        modifier = Modifier.weight(1f)
-                    ) { buttonTextStyle ->
-                        Text(
-                            stringResource(id = R.string.api_keys_delete),
-                            style = buttonTextStyle
-                        )
-                    }
+            Row(
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                URButton(
+                    onClick = onDismiss,
+                    style = ButtonStyle.OUTLINE,
+                    modifier = Modifier
+                        .weight(1f)
+                        .focusRequester(cancelFocus)
+                ) { buttonTextStyle ->
+                    Text(
+                        stringResource(id = R.string.cancel),
+                        style = buttonTextStyle
+                    )
                 }
 
-                // in the dialog's own composition, once Cancel is attached
-                LaunchedEffect(Unit) {
-                    cancelFocus.requestFocus()
+                URButton(
+                    onClick = onConfirm,
+                    style = ButtonStyle.WARNING,
+                    modifier = Modifier.weight(1f)
+                ) { buttonTextStyle ->
+                    Text(
+                        stringResource(id = R.string.api_keys_delete),
+                        style = buttonTextStyle
+                    )
                 }
+            }
+
+            // in the dialog's own composition, once Cancel is attached
+            LaunchedEffect(Unit) {
+                cancelFocus.requestFocus()
             }
         }
     }

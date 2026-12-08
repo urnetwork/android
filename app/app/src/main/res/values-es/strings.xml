@@ -611,6 +611,7 @@
     <string name="device_not_discoverable">Activa el modo de provisión para que este dispositivo sea detectable</string>
     <string name="device_spec_label">Modelo</string>
     <string name="devices">Dispositivos</string>
+    <string name="dialog_pane_title">Cuadro de diálogo</string>
     <string name="disable_ignore_battery_settings_hint">Para desactivarlo, toca el interruptor para abrir la lista de optimización de batería de Android, cambia el filtro a «Todas las aplicaciones» y luego elige URnetwork y «Optimizar».</string>
     <string name="disconnect">Desconectar</string>
     <string name="disconnected">Desconectado</string>

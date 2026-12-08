@@ -611,6 +611,7 @@
     <string name="device_not_discoverable">Activez le mode de fourniture pour rendre cet appareil détectable</string>
     <string name="device_spec_label">Modèle</string>
     <string name="devices">Appareils</string>
+    <string name="dialog_pane_title">Boîte de dialogue</string>
     <string name="disable_ignore_battery_settings_hint">Pour désactiver cette option, touchez l’interrupteur pour ouvrir la liste d’optimisation de la batterie d’Android, réglez le filtre sur « Toutes les applications », puis choisissez URnetwork et « Optimiser ».</string>
     <string name="disconnect">Déconnecter</string>
     <string name="disconnected">Déconnecté</string>

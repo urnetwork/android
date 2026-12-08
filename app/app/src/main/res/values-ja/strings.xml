@@ -611,6 +611,7 @@
     <string name="device_not_discoverable">提供モードを有効にすると、このデバイスが検出可能になります</string>
     <string name="device_spec_label">スペック</string>
     <string name="devices">デバイス</string>
+    <string name="dialog_pane_title">ダイアログ</string>
     <string name="disable_ignore_battery_settings_hint">オフにするには、スイッチをタップして Android の電池の最適化リストを開き、フィルタを「すべてのアプリ」に切り替えてから、URnetwork を選んで「最適化」を選択してください。</string>
     <string name="disconnect">切断する</string>
     <string name="disconnected">未接続</string>

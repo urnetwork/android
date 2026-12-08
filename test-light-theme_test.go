@@ -1449,7 +1449,8 @@ func TestLightThemeReviewComponents(t *testing.T) {
 			t.Errorf("%s opens a menu without the floating hairline", rel)
 		}
 	}
-	expect("ui/components/URDialog.kt", "Modifier.floatingEdge(shape)")
+	// every dialog's card (TestDialogsDrawTheAppsCard)
+	expect("ui/components/URDialog.kt", "if (FloatingShadowDrawn) {\n    this.floatingEdge(shape)")
 	expect("ui/components/FoldSafeDialogs.kt", "val edge = Modifier.floatingEdge(BottomSheetDefaults.ExpandedShape)")
 	expect("ui/components/AccountSwitcher.kt", ".floatingEdge(RoundedCornerShape(6.dp))")
 	expect("ui/connect/ConnectScreen.kt", ".floatingEdge(BottomSheetDefaults.ExpandedShape)", "shadowElevation = if (FloatingShadowDrawn) 0.dp else 1.dp,")
@@ -1876,6 +1877,241 @@ func TestDarkThemeReviewComponents(t *testing.T) {
 		for _, bad := range []string{"trackColor = TextFaint", "HorizontalDivider(color = TextFaint", "!enabled -> TextFaint"} {
 			if strings.Contains(code, bad) {
 				t.Errorf("%s still draws decoration in the faint text color (%s)", rel, bad)
+			}
+		}
+	}
+}
+
+// ----------------------------------------------------------- the dialog card
+
+// The index of the bracket that closes the one at open, in code whose
+// comments and strings are blanked; -1 when it is not closed.
+func lightThemeClose(code string, open int) int {
+	depth := 0
+	for i := open; i < len(code); i++ {
+		switch code[i] {
+		case '(', '{', '[':
+			depth++
+		case ')', '}', ']':
+			depth--
+			if depth == 0 {
+				return i
+			}
+		}
+	}
+	return -1
+}
+
+// The declaration decl ("fun URDialog(") through its body's closing brace,
+// in code whose comments and strings are blanked.
+func lightThemeFunction(t *testing.T, code string, decl string) string {
+	t.Helper()
+	start := strings.Index(code, decl)
+	if start < 0 {
+		t.Fatalf("no %s", decl)
+	}
+	params := lightThemeClose(code, start+len(decl)-1)
+	open := strings.Index(code[params:], "{")
+	if params < 0 || open < 0 {
+		t.Fatalf("%s has no body", decl)
+	}
+	end := lightThemeClose(code, params+open)
+	if end < 0 {
+		t.Fatalf("%s's body is not closed", decl)
+	}
+	return code[start : end+1]
+}
+
+// Each call of name in code (not its declaration, and not a longer name): its
+// arguments, and its trailing lambda's body, or "" without one.
+func lightThemeCalls(code string, name string) (calls [][2]string) {
+	pattern := regexp.MustCompile(`(^|[^\w.])` + name + `\(`)
+	for _, m := range pattern.FindAllStringIndex(code, -1) {
+		if strings.HasSuffix(code[:m[1]-len(name)-1], "fun ") {
+			continue
+		}
+		open := m[1] - 1
+		close := lightThemeClose(code, open)
+		if close < 0 {
+			continue
+		}
+		lambda := ""
+		rest := code[close+1:]
+		if trimmed := strings.TrimLeft(rest, " \t\n"); strings.HasPrefix(trimmed, "{") {
+			at := close + 1 + len(rest) - len(trimmed)
+			if end := lightThemeClose(code, at); end > 0 {
+				lambda = code[at+1 : end]
+			}
+		}
+		calls = append(calls, [2]string{code[open+1 : close], lambda})
+	}
+	return calls
+}
+
+// A call's named arguments, by name, each value as written.
+func lightThemeNamedArgs(args string) map[string]string {
+	named := map[string]string{}
+	depth := 0
+	start := 0
+	add := func(arg string) {
+		if eq := strings.Index(arg, "="); eq > 0 {
+			name := strings.TrimSpace(arg[:eq])
+			if regexp.MustCompile(`^\w+$`).MatchString(name) {
+				named[name] = strings.TrimSpace(arg[eq+1:])
+			}
+		}
+	}
+	for i := 0; i < len(args); i++ {
+		switch args[i] {
+		case '(', '{', '[':
+			depth++
+		case ')', '}', ']':
+			depth--
+		case ',':
+			if depth == 0 {
+				add(args[start:i])
+				start = i + 1
+			}
+		}
+	}
+	add(args[start:])
+	return named
+}
+
+// Every dialog in the app draws on one card (owner, 2026-12-08: "Yes, use our
+// own dialog", and it should not feel different): URDialog's, and the
+// Material dialogs' through FoldSafeAlertDialog and FoldSafeBasicAlertDialog,
+// which keep Material's window, width (its dialog box's 280 to 560 dp),
+// layout, text styles and TalkBack pane title. Only the card changes: the
+// dialog colour (the sheet's #151515 in dark), URDialog's corners and its
+// floating edge, whose hairline both themes draw. URDialog names its pane for
+// TalkBack as Material's dialogs do.
+func TestDialogsDrawTheAppsCard(t *testing.T) {
+	palette := lightThemeLoadPalette(t)
+	for theme, values := range map[string]map[string]lightThemeColor{"dark": palette.dark, "light": palette.light} {
+		if hairline := values["floatingHairline"]; hairline.expr != "" || hairline.argb>>24 == 0 {
+			t.Errorf("the %s theme draws no hairline around a dialog (%s)", theme, hairline)
+		}
+		if values["dialogBackground"] != values["sheetBackground"] {
+			t.Errorf("the %s theme's dialog is %s, not the sheet's %s", theme, values["dialogBackground"], values["sheetBackground"])
+		}
+		if overlay := values["dialogOverlay"]; overlay.expr != "" || overlay.argb>>24 != 0 {
+			t.Errorf("the %s theme tints the dialog's colour (%s)", theme, overlay)
+		}
+	}
+	if shadow := palette.light["floatingShadow"]; shadow.expr != "" || shadow.argb>>24 == 0 {
+		t.Errorf("the light theme draws no shadow under a dialog (%s)", shadow)
+	}
+
+	read := func(rel string) string {
+		return lightThemeCode(lightThemeRead(t, filepath.Join(lightThemeSourceRoot, rel)), true)
+	}
+	// no width or size of the wrappers' own, so Material's box keeps its bounds
+	sized := regexp.MustCompile(`(?i)width|height|size|fillMax`)
+	card := read("ui/components/URDialog.kt")
+	for _, line := range []string{
+		"val DialogShape: Shape\n    @Composable get() = CardDefaults.shape",
+		"val DialogColor: Color\n    get() = DialogOverlay.compositeOver(DialogBackground)",
+	} {
+		if !strings.Contains(card, line) {
+			t.Errorf("URDialog.kt lost %q", line)
+		}
+	}
+	if edgeAt := strings.Index(card, "fun Modifier.dialogEdge(shape: Shape): Modifier = if (FloatingShadowDrawn) {"); edgeAt < 0 {
+		t.Error("URDialog.kt has no dialogEdge drawn by the theme")
+	} else {
+		edge := card[edgeAt:]
+		edge = edge[:strings.Index(edge, "\n}\n")]
+		if strings.Count(edge, ".floatingEdge(shape)") != 2 {
+			t.Error("dialogEdge does not draw the floating edge in both themes")
+		}
+		for _, shadow := range []string{"spotColor = ShadowKey", "spotColor = ShadowAmbient", "spotColor = ShadowPenumbra"} {
+			if !strings.Contains(edge, shadow) {
+				t.Errorf("dialogEdge lost the dark theme's shadow %q", shadow)
+			}
+		}
+	}
+	urDialog := lightThemeFunction(t, card, "fun URDialog(")
+	for _, line := range []string{
+		"val shape = DialogShape",
+		".dialogEdge(shape)",
+		"shape = shape,",
+		".background(color = DialogColor)",
+		"val paneDescription = stringResource(id = R.string.dialog_pane_title)",
+		".semantics { paneTitle = paneDescription }",
+	} {
+		if !strings.Contains(urDialog, line) {
+			t.Errorf("URDialog lost %q", line)
+		}
+	}
+	if !strings.Contains(lightThemeRead(t, "app/app/src/main/res/values/strings.xml"), `<string name="dialog_pane_title">`) {
+		t.Error("the app has no dialog_pane_title string")
+	}
+
+	wrappers := read("ui/components/FoldSafeDialogs.kt")
+	alert := lightThemeFunction(t, wrappers, "fun FoldSafeAlertDialog(")
+	if !strings.Contains(alert, "val shape = DialogShape") {
+		t.Error("FoldSafeAlertDialog's card does not take URDialog's corners")
+	}
+	alerts := lightThemeCalls(alert, "AlertDialog")
+	if len(alerts) != 2 {
+		t.Errorf("FoldSafeAlertDialog opens Material's AlertDialog %d times, not once without a fold and once beside one", len(alerts))
+	}
+	for _, call := range alerts {
+		args := lightThemeNamedArgs(call[0])
+		if args["shape"] != "shape" || args["containerColor"] != "DialogColor" {
+			t.Errorf("a FoldSafeAlertDialog card is %q in %q, not the app's card", args["containerColor"], args["shape"])
+		}
+		modifier := args["modifier"]
+		if !strings.HasSuffix(modifier, ".dialogEdge(shape)") {
+			t.Errorf("a FoldSafeAlertDialog draws no floating edge: modifier = %s", modifier)
+		}
+		if sized.MatchString(modifier) {
+			t.Errorf("a FoldSafeAlertDialog sizes Material's box: modifier = %s", modifier)
+		}
+	}
+	basic := lightThemeFunction(t, wrappers, "fun FoldSafeBasicAlertDialog(")
+	basics := lightThemeCalls(basic, "BasicAlertDialog")
+	if len(basics) != 2 {
+		t.Errorf("FoldSafeBasicAlertDialog opens Material's BasicAlertDialog %d times, not once without a fold and once beside one", len(basics))
+	}
+	for _, call := range basics {
+		if strings.TrimSpace(call[1]) != "DialogCard(content)" {
+			t.Errorf("a FoldSafeBasicAlertDialog's content is not on the app's card: {%s}", call[1])
+		}
+		if modifier := lightThemeNamedArgs(call[0])["modifier"]; sized.MatchString(modifier) {
+			t.Errorf("a FoldSafeBasicAlertDialog sizes Material's box: modifier = %s", modifier)
+		}
+	}
+	if !strings.Contains(wrappers, "private fun DialogCard(") {
+		t.Error("FoldSafeDialogs.kt has no DialogCard")
+	} else {
+		dialogCard := lightThemeFunction(t, wrappers, "private fun DialogCard(")
+		surfaces := lightThemeCalls(dialogCard, "Surface")
+		if !strings.Contains(dialogCard, "val shape = DialogShape") || len(surfaces) != 1 {
+			t.Error("DialogCard is not one Surface in URDialog's corners")
+		} else if surface := lightThemeNamedArgs(surfaces[0][0]); surface["modifier"] != "Modifier.dialogEdge(shape)" || surface["shape"] != "shape" || surface["color"] != "DialogColor" {
+			t.Errorf("DialogCard is not the app's card: %v", surface)
+		}
+	}
+
+	// every other dialog opens through the wrappers or URDialog, and a basic
+	// dialog's content draws no card over the wrapper's
+	direct := regexp.MustCompile(`(^|[^\w.])(BasicAlertDialog|AlertDialog)\(|material3\.(BasicAlertDialog|AlertDialog)\b|AlertDialogDefaults\.(shape|containerColor|TonalElevation)`)
+	for _, rel := range lightThemeAppFiles(t) {
+		if filepath.Base(rel) == "FoldSafeDialogs.kt" {
+			continue
+		}
+		code := lightThemeCode(lightThemeRead(t, rel), true)
+		if m := direct.FindString(code); m != "" {
+			t.Errorf("%s opens or styles a Material dialog off the app's card (%s)", rel, strings.TrimSpace(m))
+		}
+		for _, call := range lightThemeCalls(code, "FoldSafeBasicAlertDialog") {
+			content := strings.TrimSpace(call[1])
+			for _, own := range []string{"Surface(", "Card(", "ElevatedCard(", "OutlinedCard("} {
+				if strings.HasPrefix(content, own) {
+					t.Errorf("%s draws a card of its own over its dialog's (%s)", rel, own)
+				}
 			}
 		}
 	}
