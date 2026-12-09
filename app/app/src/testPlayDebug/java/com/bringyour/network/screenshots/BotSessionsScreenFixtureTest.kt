@@ -1,4 +1,4 @@
-package com.bringyour.network.ui.bot.sessions
+package com.bringyour.network.screenshots
 
 import android.app.Application
 import androidx.compose.foundation.layout.Box
@@ -29,6 +29,16 @@ import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
+import com.bringyour.network.ui.bot.sessions.BOT_SESSIONS_STATUS_CARD_TAG
+import com.bringyour.network.ui.bot.sessions.BotSessionMatch
+import com.bringyour.network.ui.bot.sessions.BotSessionsFixture
+import com.bringyour.network.ui.bot.sessions.BotSessionsPresentation
+import com.bringyour.network.ui.bot.sessions.BotSessionsReply
+import com.bringyour.network.ui.bot.sessions.BotSessionsScreen
+import com.bringyour.network.ui.bot.sessions.BotSessionsSelection
+import com.bringyour.network.ui.bot.sessions.BotSessionsStatus
+import com.bringyour.network.ui.bot.sessions.BotSessionsUi
+import com.bringyour.network.ui.bot.sessions.sessionFixtureId
 import com.bringyour.network.ui.components.LocalWindowLayout
 import com.bringyour.network.ui.components.WindowLayout
 import com.bringyour.network.ui.theme.URNetworkTheme
