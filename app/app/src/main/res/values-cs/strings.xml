@@ -45,7 +45,7 @@
     <string name="advanced_no_unique_supply">Momentálně tu není k dispozici žádný unikátní výstup.</string>
     <string name="advanced_providers_note">Režimy Web a Streamování používají obě hodnoty. Režim Automaticky používá jen maximum.</string>
     <string name="advanced_remove_provider">Odebrat poskytovatele</string>
-    <string name="advanced_remove_slow_providers">Odebrat pomalé poskytovatele</string>
+    <string name="advanced_remove_slow_legacy_providers">Odebrat pomalé a zastaralé poskytovatele</string>
     <string name="advanced_reset_defaults">Obnovit výchozí nastavení</string>
     <string name="advanced_residential_only">Pouze rezidenční výstupy</string>
     <string name="advanced_residential_only_note">Domácí připojení k internetu ověřená během posledního dne. Stejné pravidlo jako u hostovaných proxy.</string>
@@ -55,6 +55,7 @@
     <string name="advanced_speed_check_note">Změřte latenci a rychlost přes každého připojeného poskytovatele a pak odeberte ty pomalé.</string>
     <string name="advanced_speed_connect_first">Připojte se, abyste mohli otestovat poskytovatele.</string>
     <string name="advanced_speed_no_answer">Bez odpovědi</string>
+    <string name="advanced_speed_not_supported">Test rychlosti není podporován</string>
     <string name="advanced_speed_slow">Pomalý</string>
     <string name="advanced_speed_stop">Zastavit testování</string>
     <string name="advanced_speed_testing_latency">Testování latence…</string>

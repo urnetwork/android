@@ -45,7 +45,7 @@
     <string name="advanced_no_unique_supply">Δεν υπάρχει διαθέσιμη μοναδική έξοδος εδώ αυτή τη στιγμή.</string>
     <string name="advanced_providers_note">Οι λειτουργίες Ιστός και Ροή χρησιμοποιούν και τα δύο. Η λειτουργία Αυτόματο χρησιμοποιεί μόνο το μέγιστο.</string>
     <string name="advanced_remove_provider">Αφαίρεση παρόχου</string>
-    <string name="advanced_remove_slow_providers">Αφαίρεση αργών παρόχων</string>
+    <string name="advanced_remove_slow_legacy_providers">Αφαίρεση αργών και παρωχημένων παρόχων</string>
     <string name="advanced_reset_defaults">Επαναφορά προεπιλογών</string>
     <string name="advanced_residential_only">Μόνο οικιακές έξοδοι</string>
     <string name="advanced_residential_only_note">Οικιακές συνδέσεις στο διαδίκτυο, ελεγμένες την τελευταία ημέρα. Ίδιος κανόνας με τους φιλοξενούμενους διακομιστές μεσολάβησης.</string>
@@ -55,6 +55,7 @@
     <string name="advanced_speed_check_note">Μετρήστε την καθυστέρηση και την ταχύτητα μέσω κάθε συνδεδεμένου παρόχου και, στη συνέχεια, αφαιρέστε τους αργούς.</string>
     <string name="advanced_speed_connect_first">Συνδεθείτε για να δοκιμάσετε τους παρόχους σας.</string>
     <string name="advanced_speed_no_answer">Καμία απάντηση</string>
+    <string name="advanced_speed_not_supported">Η δοκιμή ταχύτητας δεν υποστηρίζεται</string>
     <string name="advanced_speed_slow">Αργός</string>
     <string name="advanced_speed_stop">Διακοπή δοκιμής</string>
     <string name="advanced_speed_testing_latency">Δοκιμή καθυστέρησης…</string>

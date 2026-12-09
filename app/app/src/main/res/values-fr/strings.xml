@@ -45,7 +45,7 @@
     <string name="advanced_no_unique_supply">Aucune sortie unique n’est disponible ici pour le moment.</string>
     <string name="advanced_providers_note">Web et Streaming utilisent les deux. Automatique n’utilise que le maximum.</string>
     <string name="advanced_remove_provider">Retirer le fournisseur</string>
-    <string name="advanced_remove_slow_providers">Retirer les fournisseurs lents</string>
+    <string name="advanced_remove_slow_legacy_providers">Retirer les fournisseurs lents et obsolètes</string>
     <string name="advanced_reset_defaults">Rétablir les valeurs par défaut</string>
     <string name="advanced_residential_only">Sorties résidentielles uniquement</string>
     <string name="advanced_residential_only_note">Connexions internet domestiques, vérifiées au cours du dernier jour. Même règle que pour les proxys hébergés.</string>
@@ -55,6 +55,7 @@
     <string name="advanced_speed_check_note">Mesurez la latence et la vitesse via chaque fournisseur connecté, puis retirez les plus lents.</string>
     <string name="advanced_speed_connect_first">Connectez-vous pour tester vos fournisseurs.</string>
     <string name="advanced_speed_no_answer">Pas de réponse</string>
+    <string name="advanced_speed_not_supported">Test de vitesse non pris en charge</string>
     <string name="advanced_speed_slow">Lent</string>
     <string name="advanced_speed_stop">Arrêter le test</string>
     <string name="advanced_speed_testing_latency">Test de la latence…</string>

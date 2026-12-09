@@ -357,8 +357,11 @@ func TestAdvancedEditorSections(t *testing.T) {
 		"AdvancedSpeedCheckRow(row)",
 		"val canRemove = snapshot.speedHasSlowProviders",
 		"TextButton(onClick = removeSlow, enabled = canRemove) {",
-		"R.string.advanced_remove_slow_providers",
+		"R.string.advanced_remove_slow_legacy_providers",
 	)
+	if strings.Contains(ui, "R.string.advanced_remove_slow_providers") {
+		t.Error("the editor still reads Remove slow providers")
+	}
 	// the carriers: Any, then the snapshot's, each with its providers and
 	// marked when it is the one chosen; a spinner while they are asked for,
 	// and the shared error with Try again when the ask failed
@@ -734,6 +737,8 @@ func TestAdvancedSpeedCheckRows(t *testing.T) {
 		`<string name="advanced_speed_testing_speed">Testing speed…</string>`,
 		`<string name="advanced_speed_no_answer">No answer</string>`,
 		`<string name="advanced_remove_provider">Remove provider</string>`,
+		`<string name="advanced_remove_slow_legacy_providers">Remove slow and legacy providers</string>`,
+		`<string name="advanced_speed_not_supported">Speed test not supported</string>`,
 		`<string name="advanced_speed_connect_first">Connect to test your providers.</string>`,
 		`<string name="conn_finding_providers">Finding providers…</string>`,
 	} {
@@ -785,7 +790,11 @@ func TestAdvancedSpeedCheckRowLayout(t *testing.T) {
 		"val noAnswer = row.state == Sdk.ProviderSpeedStateNoAnswer",
 		"val progress = row.indicatorProgress.toFloat()",
 		"val latencyText = latencyValue ?: pendingValue(stringResource(id = R.string.dns_lookup_latency))",
-		"val speedText = speedValue ?: pendingValue(stringResource(id = R.string.provide_share_speed_mbps))",
+		// a legacy provider's speed: not supported (owner, 2026-12-09: "show
+		// them as speed test not supported"), its latency kept
+		"val notSupported = stringResource(id = R.string.advanced_speed_not_supported)",
+		"row.legacy -> notSupported",
+		"else -> speedValue ?: pendingValue(stringResource(id = R.string.provide_share_speed_mbps))",
 		// no answer replaces the line; slow appends Slow; else the two values
 		"noAnswer -> noAnswerText",
 		`row.slow -> "$latencyText · $speedText · $slow"`,
@@ -809,6 +818,8 @@ func TestAdvancedSpeedCheckRowLayout(t *testing.T) {
 		"Sdk.ProviderSpeedIndicatorSpinner -> add(waiting)",
 		"add(noAnswerText)",
 		`latencyValue?.let { add("$latencyLabel $it") }`,
+		"if (row.legacy) {",
+		"add(notSupported)",
 		`speedValue?.let { add("$speedLabel $it") }`,
 		"add(slow)",
 		`}.joinToString(", ")`,

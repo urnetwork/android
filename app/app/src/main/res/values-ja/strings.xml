@@ -45,7 +45,7 @@
     <string name="advanced_no_unique_supply">現在、ここで利用できる固有の出口はありません。</string>
     <string name="advanced_providers_note">「ウェブ」と「ストリーミング」は両方を使い、「自動」は最大数のみを使います。</string>
     <string name="advanced_remove_provider">プロバイダーを外す</string>
-    <string name="advanced_remove_slow_providers">遅いプロバイダーを外す</string>
+    <string name="advanced_remove_slow_legacy_providers">遅いプロバイダーと旧式のプロバイダーを外す</string>
     <string name="advanced_reset_defaults">デフォルトに戻す</string>
     <string name="advanced_residential_only">住宅用の出口のみ</string>
     <string name="advanced_residential_only_note">過去1日以内に確認された家庭用インターネット回線です。ホスト型プロキシと同じルールです。</string>
@@ -55,6 +55,7 @@
     <string name="advanced_speed_check_note">接続中の各プロバイダー経由でレイテンシと速度を測定し、遅いものを外します。</string>
     <string name="advanced_speed_connect_first">プロバイダーをテストするには接続してください。</string>
     <string name="advanced_speed_no_answer">応答なし</string>
+    <string name="advanced_speed_not_supported">速度テストに非対応</string>
     <string name="advanced_speed_slow">低速</string>
     <string name="advanced_speed_stop">テストを停止</string>
     <string name="advanced_speed_testing_latency">レイテンシをテスト中…</string>

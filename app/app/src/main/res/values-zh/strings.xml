@@ -45,7 +45,7 @@
     <string name="advanced_no_unique_supply">此位置目前没有可用的独立出口。</string>
     <string name="advanced_providers_note">网页和流媒体模式会同时使用这两项设置，自动模式只使用最多提供商数。</string>
     <string name="advanced_remove_provider">移除提供商</string>
-    <string name="advanced_remove_slow_providers">移除较慢的提供商</string>
+    <string name="advanced_remove_slow_legacy_providers">移除较慢和旧版的提供商</string>
     <string name="advanced_reset_defaults">恢复默认设置</string>
     <string name="advanced_residential_only">仅限住宅出口</string>
     <string name="advanced_residential_only_note">家庭宽带连接，已在过去一天内验证。规则与托管代理相同。</string>
@@ -55,6 +55,7 @@
     <string name="advanced_speed_check_note">通过每个已连接的提供商测量延迟和速度，然后移除较慢的提供商。</string>
     <string name="advanced_speed_connect_first">连接后即可测试你的提供商。</string>
     <string name="advanced_speed_no_answer">无响应</string>
+    <string name="advanced_speed_not_supported">不支持速度测试</string>
     <string name="advanced_speed_slow">较慢</string>
     <string name="advanced_speed_stop">停止测试</string>
     <string name="advanced_speed_testing_latency">正在测试延迟…</string>

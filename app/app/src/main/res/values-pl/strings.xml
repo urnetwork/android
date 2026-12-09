@@ -45,7 +45,7 @@
     <string name="advanced_no_unique_supply">W tej chwili nie ma tu dostępnego unikalnego wyjścia.</string>
     <string name="advanced_providers_note">Tryby WWW i Streaming używają obu wartości. Tryb Automatycznie używa tylko maksimum.</string>
     <string name="advanced_remove_provider">Usuń dostawcę</string>
-    <string name="advanced_remove_slow_providers">Usuń wolnych dostawców</string>
+    <string name="advanced_remove_slow_legacy_providers">Usuń wolnych i przestarzałych dostawców</string>
     <string name="advanced_reset_defaults">Przywróć domyślne</string>
     <string name="advanced_residential_only">Tylko wyjścia domowe</string>
     <string name="advanced_residential_only_note">Domowe łącza internetowe, sprawdzone w ciągu ostatniej doby. Ta sama zasada co w hostowanych serwerach proxy.</string>
@@ -55,6 +55,7 @@
     <string name="advanced_speed_check_note">Zmierz opóźnienie i prędkość przez każdego połączonego dostawcę, a potem usuń wolnych.</string>
     <string name="advanced_speed_connect_first">Połącz się, aby przetestować swoich dostawców.</string>
     <string name="advanced_speed_no_answer">Brak odpowiedzi</string>
+    <string name="advanced_speed_not_supported">Test prędkości nieobsługiwany</string>
     <string name="advanced_speed_slow">Wolny</string>
     <string name="advanced_speed_stop">Zatrzymaj testowanie</string>
     <string name="advanced_speed_testing_latency">Testowanie opóźnienia…</string>

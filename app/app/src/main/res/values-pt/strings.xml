@@ -45,7 +45,7 @@
     <string name="advanced_no_unique_supply">De momento, não há nenhuma saída única disponível aqui.</string>
     <string name="advanced_providers_note">Web e Streaming utilizam ambos. Automático utiliza apenas o máximo.</string>
     <string name="advanced_remove_provider">Remover fornecedor</string>
-    <string name="advanced_remove_slow_providers">Remover fornecedores lentos</string>
+    <string name="advanced_remove_slow_legacy_providers">Remover fornecedores lentos e obsoletos</string>
     <string name="advanced_reset_defaults">Repor predefinições</string>
     <string name="advanced_residential_only">Apenas saídas residenciais</string>
     <string name="advanced_residential_only_note">Ligações domésticas à internet, verificadas no último dia. A mesma regra dos proxies alojados.</string>
@@ -55,6 +55,7 @@
     <string name="advanced_speed_check_note">Meça a latência e a velocidade através de cada fornecedor ligado e depois retire os lentos.</string>
     <string name="advanced_speed_connect_first">Ligue-se para testar os seus fornecedores.</string>
     <string name="advanced_speed_no_answer">Sem resposta</string>
+    <string name="advanced_speed_not_supported">Teste de velocidade não suportado</string>
     <string name="advanced_speed_slow">Lento</string>
     <string name="advanced_speed_stop">Parar o teste</string>
     <string name="advanced_speed_testing_latency">A testar a latência…</string>

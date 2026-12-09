@@ -45,7 +45,7 @@
     <string name="advanced_no_unique_supply">Şu anda burada kullanılabilir benzersiz çıkış yok.</string>
     <string name="advanced_providers_note">Web ve Akış ikisini de kullanır. Otomatik yalnızca maksimumu kullanır.</string>
     <string name="advanced_remove_provider">Sağlayıcıyı kaldır</string>
-    <string name="advanced_remove_slow_providers">Yavaş sağlayıcıları kaldır</string>
+    <string name="advanced_remove_slow_legacy_providers">Yavaş ve eski sağlayıcıları kaldır</string>
     <string name="advanced_reset_defaults">Varsayılanlara sıfırla</string>
     <string name="advanced_residential_only">Yalnızca ev bağlantısı çıkışları</string>
     <string name="advanced_residential_only_note">Son bir gün içinde kontrol edilmiş ev internet bağlantıları. Barındırılan proxy\'lerle aynı kural.</string>
@@ -55,6 +55,7 @@
     <string name="advanced_speed_check_note">Bağlı her sağlayıcı üzerinden gecikmeyi ve hızı ölçün, ardından yavaş olanları çıkarın.</string>
     <string name="advanced_speed_connect_first">Sağlayıcılarınızı test etmek için bağlanın.</string>
     <string name="advanced_speed_no_answer">Yanıt yok</string>
+    <string name="advanced_speed_not_supported">Hız testi desteklenmiyor</string>
     <string name="advanced_speed_slow">Yavaş</string>
     <string name="advanced_speed_stop">Testi durdur</string>
     <string name="advanced_speed_testing_latency">Gecikme test ediliyor…</string>

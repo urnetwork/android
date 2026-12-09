@@ -45,7 +45,7 @@
     <string name="advanced_no_unique_supply">No unique exit is available here right now.</string>
     <string name="advanced_providers_note">Web and Streaming use both. Auto uses only the most.</string>
     <string name="advanced_remove_provider">Remove provider</string>
-    <string name="advanced_remove_slow_providers">Remove slow providers</string>
+    <string name="advanced_remove_slow_legacy_providers">Remove slow and legacy providers</string>
     <string name="advanced_reset_defaults">Reset to defaults</string>
     <string name="advanced_residential_only">Residential exits only</string>
     <string name="advanced_residential_only_note">Home internet connections, checked in the last day. Same rule as hosted proxies.</string>
@@ -55,6 +55,7 @@
     <string name="advanced_speed_check_note">Measure latency and speed through each connected provider, then drop the slow ones.</string>
     <string name="advanced_speed_connect_first">Connect to test your providers.</string>
     <string name="advanced_speed_no_answer">No answer</string>
+    <string name="advanced_speed_not_supported">Speed test not supported</string>
     <string name="advanced_speed_slow">Slow</string>
     <string name="advanced_speed_stop">Stop testing</string>
     <string name="advanced_speed_testing_latency">Testing latency…</string>

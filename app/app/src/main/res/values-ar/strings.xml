@@ -45,7 +45,7 @@
     <string name="advanced_no_unique_supply">لا يتوفر مخرج فريد هنا حاليًا.</string>
     <string name="advanced_providers_note">يستخدم «الويب» و«البث» كلا الحدّين. ويستخدم «تلقائي» الحد الأقصى فقط.</string>
     <string name="advanced_remove_provider">إزالة المزود</string>
-    <string name="advanced_remove_slow_providers">إزالة المزودين البطيئين</string>
+    <string name="advanced_remove_slow_legacy_providers">إزالة المزودين البطيئين والقدامى</string>
     <string name="advanced_reset_defaults">استعادة الإعدادات الافتراضية</string>
     <string name="advanced_residential_only">مخارج سكنية فقط</string>
     <string name="advanced_residential_only_note">اتصالات إنترنت منزلية، جرى التحقق منها خلال آخر يوم. القاعدة نفسها المطبّقة على الوكلاء المستضافين.</string>
@@ -55,6 +55,7 @@
     <string name="advanced_speed_check_note">قِس زمن الاستجابة والسرعة عبر كل مزود متصل، ثم أزِل المزودين البطيئين.</string>
     <string name="advanced_speed_connect_first">اتصل لاختبار المزودين.</string>
     <string name="advanced_speed_no_answer">لا استجابة</string>
+    <string name="advanced_speed_not_supported">اختبار السرعة غير مدعوم</string>
     <string name="advanced_speed_slow">بطيء</string>
     <string name="advanced_speed_stop">إيقاف الاختبار</string>
     <string name="advanced_speed_testing_latency">جارٍ اختبار زمن الاستجابة…</string>

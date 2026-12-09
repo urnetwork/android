@@ -45,7 +45,7 @@
     <string name="advanced_no_unique_supply">지금은 이곳에서 사용할 수 있는 고유 출구가 없습니다.</string>
     <string name="advanced_providers_note">\'웹\'과 \'스트리밍\'은 둘 다 사용하고, \'자동\'은 최대 수만 사용합니다.</string>
     <string name="advanced_remove_provider">제공자 제거</string>
-    <string name="advanced_remove_slow_providers">느린 제공자 제거</string>
+    <string name="advanced_remove_slow_legacy_providers">느린 제공자 및 구형 제공자 제거</string>
     <string name="advanced_reset_defaults">기본값으로 재설정</string>
     <string name="advanced_residential_only">주거용 출구만</string>
     <string name="advanced_residential_only_note">최근 하루 안에 확인된 가정용 인터넷 연결입니다. 호스팅 프록시와 같은 규칙입니다.</string>
@@ -55,6 +55,7 @@
     <string name="advanced_speed_check_note">연결된 각 제공자를 통해 지연 시간과 속도를 측정한 다음 느린 제공자를 제외합니다.</string>
     <string name="advanced_speed_connect_first">제공자를 테스트하려면 연결하세요.</string>
     <string name="advanced_speed_no_answer">응답 없음</string>
+    <string name="advanced_speed_not_supported">속도 테스트 미지원</string>
     <string name="advanced_speed_slow">느림</string>
     <string name="advanced_speed_stop">테스트 중지</string>
     <string name="advanced_speed_testing_latency">지연 시간 테스트 중…</string>

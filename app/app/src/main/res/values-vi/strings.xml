@@ -45,7 +45,7 @@
     <string name="advanced_no_unique_supply">Hiện không có điểm thoát riêng biệt nào ở đây.</string>
     <string name="advanced_providers_note">Web và Phát trực tuyến dùng cả hai. Tự động chỉ dùng mức tối đa.</string>
     <string name="advanced_remove_provider">Xóa nhà cung cấp</string>
-    <string name="advanced_remove_slow_providers">Xóa nhà cung cấp chậm</string>
+    <string name="advanced_remove_slow_legacy_providers">Xóa nhà cung cấp chậm và cũ</string>
     <string name="advanced_reset_defaults">Đặt lại về mặc định</string>
     <string name="advanced_residential_only">Chỉ điểm thoát dân cư</string>
     <string name="advanced_residential_only_note">Kết nối internet gia đình, đã được kiểm tra trong ngày qua. Cùng quy tắc với proxy được lưu trữ.</string>
@@ -55,6 +55,7 @@
     <string name="advanced_speed_check_note">Đo độ trễ và tốc độ qua từng nhà cung cấp đang kết nối, rồi bỏ những nhà cung cấp chậm.</string>
     <string name="advanced_speed_connect_first">Kết nối để kiểm tra các nhà cung cấp của bạn.</string>
     <string name="advanced_speed_no_answer">Không phản hồi</string>
+    <string name="advanced_speed_not_supported">Không hỗ trợ kiểm tra tốc độ</string>
     <string name="advanced_speed_slow">Chậm</string>
     <string name="advanced_speed_stop">Dừng kiểm tra</string>
     <string name="advanced_speed_testing_latency">Đang kiểm tra độ trễ…</string>

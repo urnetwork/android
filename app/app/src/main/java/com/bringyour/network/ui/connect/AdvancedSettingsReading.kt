@@ -69,6 +69,9 @@ data class AdvancedSpeedRowReading(
     val hasSpeed: Boolean,
     val speedMbps: Long,
     val slow: Boolean,
+    // too old to answer the speed test: "Speed test not supported" in place
+    // of its speed
+    val legacy: Boolean,
     val removable: Boolean,
     // one of Sdk.ProviderSpeedIndicator*
     val indicator: String,
@@ -124,6 +127,7 @@ internal fun readAdvancedSettings(vc: AdvancedSettingsViewController): AdvancedS
                 hasSpeed = row.hasSpeed,
                 speedMbps = row.speedMbps,
                 slow = row.slow,
+                legacy = row.legacy,
                 removable = row.removable,
                 indicator = row.indicator,
                 indicatorProgress = row.indicatorProgress,
