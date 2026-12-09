@@ -45,7 +45,7 @@
     <string name="advanced_no_unique_supply">Hier ist gerade kein eindeutiger Exit verfügbar.</string>
     <string name="advanced_providers_note">„Web“ und „Streaming“ nutzen beide Werte. „Automatisch“ nutzt nur die Höchstzahl.</string>
     <string name="advanced_remove_provider">Anbieter entfernen</string>
-    <string name="advanced_remove_slow_providers">Langsame Anbieter entfernen</string>
+    <string name="advanced_remove_slow_legacy_providers">Langsame und veraltete Anbieter entfernen</string>
     <string name="advanced_reset_defaults">Auf Standard zurücksetzen</string>
     <string name="advanced_residential_only">Nur Exits an Privatanschlüssen</string>
     <string name="advanced_residential_only_note">Internetanschlüsse von Privathaushalten, innerhalb des letzten Tages geprüft. Gleiche Regel wie bei gehosteten Proxys.</string>
@@ -55,6 +55,7 @@
     <string name="advanced_speed_check_note">Miss Latenz und Geschwindigkeit über jeden verbundenen Anbieter und entferne dann die langsamen.</string>
     <string name="advanced_speed_connect_first">Verbinde dich, um deine Anbieter zu testen.</string>
     <string name="advanced_speed_no_answer">Keine Antwort</string>
+    <string name="advanced_speed_not_supported">Geschwindigkeitstest nicht unterstützt</string>
     <string name="advanced_speed_slow">Langsam</string>
     <string name="advanced_speed_stop">Test beenden</string>
     <string name="advanced_speed_testing_latency">Latenz wird getestet…</string>

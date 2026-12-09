@@ -45,7 +45,7 @@
     <string name="advanced_no_unique_supply">Er is hier nu geen unieke exit beschikbaar.</string>
     <string name="advanced_providers_note">Web en Streamen gebruiken beide. Automatisch gebruikt alleen het maximum.</string>
     <string name="advanced_remove_provider">Provider verwijderen</string>
-    <string name="advanced_remove_slow_providers">Trage providers verwijderen</string>
+    <string name="advanced_remove_slow_legacy_providers">Trage en verouderde providers verwijderen</string>
     <string name="advanced_reset_defaults">Standaardwaarden herstellen</string>
     <string name="advanced_residential_only">Alleen residentiële exits</string>
     <string name="advanced_residential_only_note">Thuisinternetverbindingen, gecontroleerd in de afgelopen dag. Dezelfde regel als bij gehoste proxy\'s.</string>
@@ -55,6 +55,7 @@
     <string name="advanced_speed_check_note">Meet latentie en snelheid via elke verbonden provider en verwijder daarna de trage.</string>
     <string name="advanced_speed_connect_first">Maak verbinding om je providers te testen.</string>
     <string name="advanced_speed_no_answer">Geen antwoord</string>
+    <string name="advanced_speed_not_supported">Snelheidstest niet ondersteund</string>
     <string name="advanced_speed_slow">Traag</string>
     <string name="advanced_speed_stop">Testen stoppen</string>
     <string name="advanced_speed_testing_latency">Latentie testen…</string>

@@ -45,7 +45,7 @@
     <string name="advanced_no_unique_supply">Hakuna njia ya kipekee ya kutoka inayopatikana hapa kwa sasa.</string>
     <string name="advanced_providers_note">\"Wavuti\" na \"Utiririshaji\" hutumia zote mbili. \"Moja kwa moja\" hutumia idadi ya juu pekee.</string>
     <string name="advanced_remove_provider">Ondoa mtoa huduma</string>
-    <string name="advanced_remove_slow_providers">Ondoa watoa huduma walio polepole</string>
+    <string name="advanced_remove_slow_legacy_providers">Ondoa watoa huduma walio polepole na wa zamani</string>
     <string name="advanced_reset_defaults">Rejesha chaguomsingi</string>
     <string name="advanced_residential_only">Njia za kutoka za makazi pekee</string>
     <string name="advanced_residential_only_note">Miunganisho ya intaneti ya nyumbani, iliyokaguliwa ndani ya siku moja iliyopita. Kanuni ileile kama ya proksi zilizopangishwa.</string>
@@ -55,6 +55,7 @@
     <string name="advanced_speed_check_note">Pima muda wa kusubiri na kasi kupitia kila mtoa huduma aliyeunganishwa, kisha ondoa walio polepole.</string>
     <string name="advanced_speed_connect_first">Unganisha ili kujaribu watoa huduma wako.</string>
     <string name="advanced_speed_no_answer">Hakuna jibu</string>
+    <string name="advanced_speed_not_supported">Jaribio la kasi halitumiki</string>
     <string name="advanced_speed_slow">Polepole</string>
     <string name="advanced_speed_stop">Simamisha jaribio</string>
     <string name="advanced_speed_testing_latency">Inajaribu muda wa kusubiri…</string>

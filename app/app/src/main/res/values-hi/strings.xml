@@ -45,7 +45,7 @@
     <string name="advanced_no_unique_supply">यहाँ अभी कोई अद्वितीय एग्ज़िट उपलब्ध नहीं है।</string>
     <string name="advanced_providers_note">वेब और स्ट्रीमिंग दोनों का इस्तेमाल करते हैं। स्वचालित केवल अधिकतम का इस्तेमाल करता है।</string>
     <string name="advanced_remove_provider">प्रदाता हटाएँ</string>
-    <string name="advanced_remove_slow_providers">धीमे प्रदाता हटाएँ</string>
+    <string name="advanced_remove_slow_legacy_providers">धीमे और पुराने प्रदाता हटाएँ</string>
     <string name="advanced_reset_defaults">डिफ़ॉल्ट पर रीसेट करें</string>
     <string name="advanced_residential_only">केवल आवासीय एग्ज़िट</string>
     <string name="advanced_residential_only_note">घरेलू इंटरनेट कनेक्शन, जिनकी पिछले एक दिन में जाँच हुई है। होस्ट की गई प्रॉक्सी वाला ही नियम।</string>
@@ -55,6 +55,7 @@
     <string name="advanced_speed_check_note">हर कनेक्टेड प्रदाता के ज़रिए लेटेंसी और स्पीड मापें, फिर धीमे प्रदाता हटाएँ।</string>
     <string name="advanced_speed_connect_first">अपने प्रदाताओं का टेस्ट करने के लिए कनेक्ट करें।</string>
     <string name="advanced_speed_no_answer">कोई जवाब नहीं</string>
+    <string name="advanced_speed_not_supported">स्पीड टेस्ट समर्थित नहीं है</string>
     <string name="advanced_speed_slow">धीमा</string>
     <string name="advanced_speed_stop">टेस्ट रोकें</string>
     <string name="advanced_speed_testing_latency">लेटेंसी का टेस्ट हो रहा है…</string>

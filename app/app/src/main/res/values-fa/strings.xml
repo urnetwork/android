@@ -45,7 +45,7 @@
     <string name="advanced_no_unique_supply">در حال حاضر هیچ خروجی منحصربه‌فردی اینجا در دسترس نیست.</string>
     <string name="advanced_providers_note">«وب» و «استریم» از هر دو استفاده می‌کنند. «خودکار» فقط از حداکثر استفاده می‌کند.</string>
     <string name="advanced_remove_provider">حذف ارائه‌دهنده</string>
-    <string name="advanced_remove_slow_providers">حذف ارائه‌دهندگان کند</string>
+    <string name="advanced_remove_slow_legacy_providers">حذف ارائه‌دهندگان کند و قدیمی</string>
     <string name="advanced_reset_defaults">بازنشانی به پیش‌فرض‌ها</string>
     <string name="advanced_residential_only">فقط خروجی‌های خانگی</string>
     <string name="advanced_residential_only_note">اتصال‌های اینترنت خانگی که در یک روز گذشته بررسی شده‌اند. همان قاعدهٔ پروکسی‌های میزبانی‌شده.</string>
@@ -55,6 +55,7 @@
     <string name="advanced_speed_check_note">تأخیر و سرعت را از طریق هر ارائه‌دهندهٔ متصل اندازه بگیرید، سپس کندها را حذف کنید.</string>
     <string name="advanced_speed_connect_first">برای آزمایش ارائه‌دهندگان خود وصل شوید.</string>
     <string name="advanced_speed_no_answer">بدون پاسخ</string>
+    <string name="advanced_speed_not_supported">تست سرعت پشتیبانی نمی‌شود</string>
     <string name="advanced_speed_slow">کند</string>
     <string name="advanced_speed_stop">توقف آزمایش</string>
     <string name="advanced_speed_testing_latency">در حال آزمایش تأخیر…</string>

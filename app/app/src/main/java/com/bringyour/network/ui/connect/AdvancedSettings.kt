@@ -563,10 +563,12 @@ private fun AdvancedSpeedCheckSection(
                 }
             }
         }
+        // the slow and the legacy providers (owner, 2026-12-09: "Call it
+        // remove slow and legacy providers"), as the sdk decides
         val canRemove = snapshot.speedHasSlowProviders
         TextButton(onClick = removeSlow, enabled = canRemove) {
             Text(
-                stringResource(id = R.string.advanced_remove_slow_providers),
+                stringResource(id = R.string.advanced_remove_slow_legacy_providers),
                 style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.SemiBold),
                 color = if (canRemove) Pink else TextMuted
             )
@@ -586,7 +588,8 @@ private fun pendingValue(format: String): String = format.replace(Regex("%(\\d+\
  * spinner"), as the sdk draws it: the place on its first line; its latency
  * and speed on one line under it, in tabular figures, a pending value a dash
  * with its unit kept so nothing jumps, in the row's tone, with Slow for a
- * slow provider and No answer in its place for one that answered no ping; and
+ * slow provider, Speed test not supported in place of a legacy provider's
+ * speed, and No answer in its place for one that answered no ping; and
  * the row's indicator at the right edge, in a box always reserved: the ring
  * with its progress, the spinner, a dash for a row the running test does not
  * measure, or nothing. TalkBack reads the row as one item: the place, then
@@ -601,7 +604,11 @@ private fun AdvancedSpeedCheckRow(row: AdvancedSpeedRowReading) {
     val latencyValue = if (row.hasLatency) stringResource(id = R.string.dns_lookup_latency, row.latencyMillis.toInt()) else null
     val speedValue = if (row.hasSpeed) stringResource(id = R.string.provide_share_speed_mbps, row.speedMbps.toInt()) else null
     val latencyText = latencyValue ?: pendingValue(stringResource(id = R.string.dns_lookup_latency))
-    val speedText = speedValue ?: pendingValue(stringResource(id = R.string.provide_share_speed_mbps))
+    val notSupported = stringResource(id = R.string.advanced_speed_not_supported)
+    val speedText = when {
+        row.legacy -> notSupported
+        else -> speedValue ?: pendingValue(stringResource(id = R.string.provide_share_speed_mbps))
+    }
     val slow = stringResource(id = R.string.advanced_speed_slow)
     val noAnswerText = stringResource(id = R.string.advanced_speed_no_answer)
     val line = when {
@@ -634,7 +641,11 @@ private fun AdvancedSpeedCheckRow(row: AdvancedSpeedRowReading) {
             add(noAnswerText)
         } else {
             latencyValue?.let { add("$latencyLabel $it") }
-            speedValue?.let { add("$speedLabel $it") }
+            if (row.legacy) {
+                add(notSupported)
+            } else {
+                speedValue?.let { add("$speedLabel $it") }
+            }
             if (row.slow) {
                 add(slow)
             }
