@@ -1197,7 +1197,7 @@
     <string name="points_short">%1$s pkt</string>
     <string name="post_quantum_encryption">Szyfrowanie postkwantowe</string>
     <string name="post_quantum_encryption_fallback_note">Tryb awaryjny włączony (tymczasowo)</string>
-    <string name="post_quantum_identity">Postkwantowa tożsamość dostawcy</string>
+    <string name="post_quantum_identity">Klucz tożsamości</string>
     <string name="post_quantum_identity_explanation">Twój klucz tożsamości dostawcy jest przechowywany lokalnie na tym urządzeniu. Jeśli klucz któregoś z węzłów różni się od jego klucza zapisanego lokalnie, oznacza to, że operatorowi sieci nie można ufać.</string>
     <string name="post_quantum_no_exits">%1$s: obecnie brak wyjść postkwantowych</string>
     <string name="post_quantum_no_exits_pick_location">Wybierz inną lokalizację</string>

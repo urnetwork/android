@@ -1212,7 +1212,7 @@
     <string name="points_short">%1$s pts</string>
     <string name="post_quantum_encryption">Post Quantum Encryption</string>
     <string name="post_quantum_encryption_fallback_note">Fallback enabled (temporary)</string>
-    <string name="post_quantum_identity">Post Quantum Provider Identity</string>
+    <string name="post_quantum_identity">Identity key</string>
     <string name="post_quantum_identity_explanation">Your provider identity key is stored locally on this device. If any peer\'s key appears different than their locally stored key, it means the network operator cannot be trusted.</string>
     <string name="post_quantum_no_exits">No post-quantum exits in %1$s right now</string>
     <string name="post_quantum_no_exits_pick_location">Pick another location</string>

@@ -1197,7 +1197,7 @@
     <string name="points_short">%1$s puan</string>
     <string name="post_quantum_encryption">Kuantum Sonrası Şifreleme</string>
     <string name="post_quantum_encryption_fallback_note">Yedek mod etkin (geçici)</string>
-    <string name="post_quantum_identity">Kuantum sonrası sağlayıcı kimliği</string>
+    <string name="post_quantum_identity">Kimlik anahtarı</string>
     <string name="post_quantum_identity_explanation">Sağlayıcı kimlik anahtarınız bu cihazda yerel olarak saklanır. Herhangi bir eşin anahtarı, yerel olarak saklanan anahtarından farklı görünürse bu, ağ operatörüne güvenilemeyeceği anlamına gelir.</string>
     <string name="post_quantum_no_exits">%1$s için şu anda kuantum sonrası çıkış noktası yok</string>
     <string name="post_quantum_no_exits_pick_location">Başka bir konum seç</string>

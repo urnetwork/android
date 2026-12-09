@@ -1197,7 +1197,7 @@
     <string name="points_short">%1$s pts</string>
     <string name="post_quantum_encryption">Chiffrement post-quantique</string>
     <string name="post_quantum_encryption_fallback_note">Secours activé (temporaire)</string>
-    <string name="post_quantum_identity">Identité post-quantique du fournisseur</string>
+    <string name="post_quantum_identity">Clé d\'identité</string>
     <string name="post_quantum_identity_explanation">Votre clé d\'identité de fournisseur est stockée localement sur cet appareil. Si la clé d\'un pair diffère de sa clé stockée localement, cela signifie que l\'opérateur du réseau n\'est pas digne de confiance.</string>
     <string name="post_quantum_no_exits">%1$s : aucune sortie post-quantique pour le moment</string>
     <string name="post_quantum_no_exits_pick_location">Choisir un autre emplacement</string>

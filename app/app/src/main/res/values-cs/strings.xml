@@ -1197,7 +1197,7 @@
     <string name="points_short">%1$s b.</string>
     <string name="post_quantum_encryption">Postkvantové šifrování</string>
     <string name="post_quantum_encryption_fallback_note">Záložní režim zapnut (dočasně)</string>
-    <string name="post_quantum_identity">Postkvantová identita poskytovatele</string>
+    <string name="post_quantum_identity">Identitní klíč</string>
     <string name="post_quantum_identity_explanation">Váš identitní klíč poskytovatele je uložen lokálně v tomto zařízení. Pokud se klíč některého uzlu liší od jeho lokálně uloženého klíče, znamená to, že provozovateli sítě nelze důvěřovat.</string>
     <string name="post_quantum_no_exits">%1$s: momentálně žádné postkvantové výstupy</string>
     <string name="post_quantum_no_exits_pick_location">Vybrat jiné umístění</string>

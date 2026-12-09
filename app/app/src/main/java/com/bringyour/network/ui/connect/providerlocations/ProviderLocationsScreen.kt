@@ -315,7 +315,7 @@ private fun ProviderLocationRowItem(
     onSelect: () -> Unit,
     // a visible remove button at the end of the row, when non-null
     onRemove: (() -> Unit)? = null,
-    // the provider's post-quantum identity identicon at badge size, non-null
+    // the provider's identity key identicon at badge size, non-null
     // only when the provider has an identity-verified end-to-end encrypted
     // session; rendered as a small badge to the right of the client id
     pqIdenticon: ImageBitmap? = null,

@@ -1197,7 +1197,7 @@
     <string name="points_short">%1$s pts</string>
     <string name="post_quantum_encryption">Cifrado poscuántico</string>
     <string name="post_quantum_encryption_fallback_note">Reserva activada (temporal)</string>
-    <string name="post_quantum_identity">Identidad poscuántica del proveedor</string>
+    <string name="post_quantum_identity">Clave de identidad</string>
     <string name="post_quantum_identity_explanation">Tu clave de identidad de proveedor se guarda localmente en este dispositivo. Si la clave de algún par aparece distinta de la clave guardada localmente, significa que no se puede confiar en el operador de la red.</string>
     <string name="post_quantum_no_exits">No hay salidas poscuánticas en %1$s por ahora</string>
     <string name="post_quantum_no_exits_pick_location">Elegir otra ubicación</string>

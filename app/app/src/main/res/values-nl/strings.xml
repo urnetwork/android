@@ -1197,7 +1197,7 @@
     <string name="points_short">%1$s ptn</string>
     <string name="post_quantum_encryption">Post-quantumversleuteling</string>
     <string name="post_quantum_encryption_fallback_note">Fallback ingeschakeld (tijdelijk)</string>
-    <string name="post_quantum_identity">Post-quantum provideridentiteit</string>
+    <string name="post_quantum_identity">Identiteitssleutel</string>
     <string name="post_quantum_identity_explanation">Je provider-identiteitssleutel wordt lokaal op dit apparaat opgeslagen. Als de sleutel van een peer afwijkt van de lokaal opgeslagen sleutel, betekent dit dat de netwerkbeheerder niet te vertrouwen is.</string>
     <string name="post_quantum_no_exits">Op dit moment geen post-quantumexits in %1$s</string>
     <string name="post_quantum_no_exits_pick_location">Andere locatie kiezen</string>

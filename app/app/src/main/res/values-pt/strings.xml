@@ -1197,7 +1197,7 @@
     <string name="points_short">%1$s pts</string>
     <string name="post_quantum_encryption">Encriptação pós-quântica</string>
     <string name="post_quantum_encryption_fallback_note">Fallback ativado (temporário)</string>
-    <string name="post_quantum_identity">Identidade pós-quântica do fornecedor</string>
+    <string name="post_quantum_identity">Chave de identidade</string>
     <string name="post_quantum_identity_explanation">A sua chave de identidade de fornecedor é guardada localmente neste dispositivo. Se a chave de algum par surgir diferente da chave guardada localmente, significa que não se pode confiar no operador da rede.</string>
     <string name="post_quantum_no_exits">%1$s: de momento, sem saídas pós-quânticas</string>
     <string name="post_quantum_no_exits_pick_location">Escolher outra localização</string>
