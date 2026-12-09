@@ -726,6 +726,7 @@
     <string name="earning_multipliers">Hệ số nhân thu nhập</string>
     <string name="earnings">Thu nhập</string>
     <string name="earnings_address_placeholder">Nhập địa chỉ Bittensor</string>
+    <string name="earnings_emails_setting">Gửi email về thu nhập cho tôi</string>
     <string name="earnings_top200_body">Xếp hạng như Top 200 của trình xác thực SN25, dựa trên các tiền tố IP khác nhau mà thiết bị của bạn dùng để cung cấp. Các thợ đào dẫn đầu kiếm SN25α mỗi tempo.</string>
     <string name="earnings_top200_claiming_soon">Sắp mở giành chỗ</string>
     <string name="earnings_top200_claiming_soon_body">Chúng tôi sẽ báo cho bạn khi bạn có thể giành chỗ. Đội máy đã giành chỗ nhưng xếp hạng 201 trở xuống sẽ không kiếm được gì.</string>

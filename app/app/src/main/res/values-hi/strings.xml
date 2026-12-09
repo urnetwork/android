@@ -726,6 +726,7 @@
     <string name="earning_multipliers">कमाई गुणक</string>
     <string name="earnings">आय</string>
     <string name="earnings_address_placeholder">Bittensor पता डालें</string>
+    <string name="earnings_emails_setting">मुझे आय के ईमेल भेजें</string>
     <string name="earnings_top200_body">SN25 वैलिडेटर के टॉप 200 की तरह रैंक किया गया, उन अलग-अलग IP प्रीफ़िक्स के आधार पर जिनसे आपके डिवाइस प्रदान करते हैं। शीर्ष माइनर हर tempo में SN25α कमाते हैं।</string>
     <string name="earnings_top200_claiming_soon">जगह पक्की करना जल्द शुरू होगा</string>
     <string name="earnings_top200_claiming_soon_body">जब आप अपनी जगह पक्की कर सकेंगे, हम आपको बताएँगे। जगह पक्की कर चुका फ़्लीट अगर 201वें या उससे नीचे के स्थान पर है, तो उसे कुछ नहीं मिलता।</string>

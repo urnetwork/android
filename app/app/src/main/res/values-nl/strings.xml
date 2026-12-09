@@ -726,6 +726,7 @@
     <string name="earning_multipliers">Verdienvermenigvuldigers</string>
     <string name="earnings">Opbrengsten</string>
     <string name="earnings_address_placeholder">Voer een Bittensor-adres in</string>
+    <string name="earnings_emails_setting">Stuur mij e-mails over mijn opbrengsten</string>
     <string name="earnings_top200_body">Gerangschikt zoals de Top 200 van de SN25-validator, op de verschillende IP-prefixen waarvandaan je apparaten leveren. Topminers verdienen SN25α elke tempo.</string>
     <string name="earnings_top200_claiming_soon">Claimen kan binnenkort</string>
     <string name="earnings_top200_claiming_soon_body">We laten het je weten zodra je je plek kunt claimen. Een vloot met een geclaimde plek die op plaats 201 of lager eindigt, verdient niets.</string>

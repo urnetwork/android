@@ -726,6 +726,7 @@
     <string name="earning_multipliers">Verdienst-Multiplikatoren</string>
     <string name="earnings">Einnahmen</string>
     <string name="earnings_address_placeholder">Bittensor-Adresse eingeben</string>
+    <string name="earnings_emails_setting">Sende mir E-Mails zu meinen Einnahmen</string>
     <string name="earnings_top200_body">Gerankt wie die Top 200 des SN25-Validators, nach den verschiedenen IP-Präfixen, von denen deine Geräte bereitstellen. Head-Miner verdienen SN25α in jedem Tempo.</string>
     <string name="earnings_top200_claiming_soon">Bald kannst du Plätze sichern</string>
     <string name="earnings_top200_claiming_soon_body">Wir sagen dir Bescheid, sobald du dir deinen Platz sichern kannst. Eine Flotte mit gesichertem Platz, die auf Rang 201 oder tiefer landet, verdient nichts.</string>

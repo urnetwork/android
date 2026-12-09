@@ -726,6 +726,7 @@
     <string name="earning_multipliers">ตัวคูณรายได้</string>
     <string name="earnings">การสร้างรายได้</string>
     <string name="earnings_address_placeholder">ป้อนที่อยู่ Bittensor</string>
+    <string name="earnings_emails_setting">ส่งอีเมลรายได้มาที่ฉัน</string>
     <string name="earnings_top200_body">จัดอันดับแบบเดียวกับ Top 200 ของผู้ตรวจสอบ SN25 ตามพรีฟิกซ์ IP ที่ไม่ซ้ำกันที่อุปกรณ์ของคุณใช้ให้บริการ นักขุดชั้นนำได้รับ SN25α ทุก tempo</string>
     <string name="earnings_top200_claiming_soon">เปิดให้จองเร็วๆ นี้</string>
     <string name="earnings_top200_claiming_soon_body">เราจะแจ้งให้ทราบเมื่อคุณจองที่ได้ ฟลีตที่จองที่แล้วแต่อยู่อันดับ 201 หรือต่ำกว่าจะไม่ได้รับอะไรเลย</string>

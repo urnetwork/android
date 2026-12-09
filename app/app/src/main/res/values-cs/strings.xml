@@ -726,6 +726,7 @@
     <string name="earning_multipliers">Násobitele výdělku</string>
     <string name="earnings">Výdělky</string>
     <string name="earnings_address_placeholder">Zadejte adresu Bittensor</string>
+    <string name="earnings_emails_setting">Zasílat e-maily o výdělcích</string>
     <string name="earnings_top200_body">Pořadí jako u Top 200 validátoru SN25, podle různých IP prefixů, ze kterých vaše zařízení poskytují. Přední těžaři získávají SN25α v každém tempu.</string>
     <string name="earnings_top200_claiming_soon">Zajištění míst se brzy otevře</string>
     <string name="earnings_top200_claiming_soon_body">Dáme vám vědět, až si budete moct místo zajistit. Flotila se zajištěným místem, která skončí na 201. místě nebo níž, nevydělá nic.</string>

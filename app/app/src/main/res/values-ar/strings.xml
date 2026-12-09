@@ -726,6 +726,7 @@
     <string name="earning_multipliers">مضاعفات الأرباح</string>
     <string name="earnings">الأرباح</string>
     <string name="earnings_address_placeholder">أدخل عنوان Bittensor</string>
+    <string name="earnings_emails_setting">إرسال رسائل الأرباح إلى بريدي الإلكتروني</string>
     <string name="earnings_top200_body">مُرتَّب كترتيب أفضل 200 لدى مُدقِّق SN25، حسب بادئات IP المميزة التي توفّر منها أجهزتك. يكسب كبار المعدِّنين SN25α في كل tempo.</string>
     <string name="earnings_top200_claiming_soon">يُتاح الحجز قريبًا</string>
     <string name="earnings_top200_claiming_soon_body">سنُعلمك عندما يمكنك حجز مكانك. الأسطول الذي حجز مكانًا ويأتي في المرتبة 201 أو أدنى لا يكسب شيئًا.</string>

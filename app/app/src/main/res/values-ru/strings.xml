@@ -726,6 +726,7 @@
     <string name="earning_multipliers">Множители заработка</string>
     <string name="earnings">Заработок</string>
     <string name="earnings_address_placeholder">Введите адрес Bittensor</string>
+    <string name="earnings_emails_setting">Присылать мне письма о заработке</string>
     <string name="earnings_top200_body">Рейтинг как у Топ-200 валидатора SN25: по уникальным IP-префиксам, с которых ваши устройства предоставляют подключение. Ведущие майнеры получают SN25α в каждом tempo.</string>
     <string name="earnings_top200_claiming_soon">Занять место скоро будет можно</string>
     <string name="earnings_top200_claiming_soon_body">Мы сообщим, когда можно будет занять место. Парк, занявший место, но оказавшийся на 201-м месте или ниже, ничего не зарабатывает.</string>

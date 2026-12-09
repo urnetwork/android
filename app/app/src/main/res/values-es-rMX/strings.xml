@@ -726,6 +726,7 @@
     <string name="earning_multipliers">Multiplicadores de ganancias</string>
     <string name="earnings">Ganancias</string>
     <string name="earnings_address_placeholder">Ingresa una dirección de Bittensor</string>
+    <string name="earnings_emails_setting">Enviarme correos sobre mis ganancias</string>
     <string name="earnings_top200_body">Clasificación como la del Top 200 del validador de SN25, según los prefijos de IP distintos desde los que proveen tus dispositivos. Los mineros principales ganan SN25α en cada tempo.</string>
     <string name="earnings_top200_claiming_soon">Pronto podrás reclamar</string>
     <string name="earnings_top200_claiming_soon_body">Te avisaremos cuando puedas reclamar tu lugar. Una flota con lugar reclamado que quede en el lugar 201 o más abajo no gana nada.</string>

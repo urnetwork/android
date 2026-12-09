@@ -726,6 +726,7 @@
     <string name="earning_multipliers">ضریب‌های درآمد</string>
     <string name="earnings">درآمد</string>
     <string name="earnings_address_placeholder">یک آدرس Bittensor وارد کنید</string>
+    <string name="earnings_emails_setting">ایمیل‌های درآمد را برایم بفرستید</string>
     <string name="earnings_top200_body">رتبه‌بندی به روش Top 200 اعتبارسنج SN25 و بر اساس پیشوندهای IP متمایزی است که دستگاه‌های شما از آن‌ها ارائه می‌کنند. ماینرهای صدرنشین در هر tempo، SN25α کسب می‌کنند.</string>
     <string name="earnings_top200_claiming_soon">گرفتن جایگاه به‌زودی ممکن می‌شود</string>
     <string name="earnings_top200_claiming_soon_body">وقتی بتوانید جایگاه خود را تصاحب کنید، به شما خبر می‌دهیم. ناوگانی که جایگاه را تصاحب کرده اما رتبهٔ 201 یا پایین‌تری دارد، هیچ درآمدی کسب نمی‌کند.</string>

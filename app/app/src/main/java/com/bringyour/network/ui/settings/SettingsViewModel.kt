@@ -209,8 +209,20 @@ class SettingsViewModel @Inject constructor(
     var isUpdatingProductUpdates by mutableStateOf(false)
         private set
 
-    // the device the row was last read for: another account's row never
-    // shows, even until the first read
+    /**
+     * The account Settings earnings email row (EarningsEmailRow), as the
+     * sdk's account preferences controller has it: whether it is drawn, the
+     * switch, and a change on its way. Not drawn until the setting is read.
+     */
+    var earningsEmail by mutableStateOf(EarningsEmailRowState())
+        private set
+
+    /** The last change's error (Sdk.EarningsEmailError*), "" for none. */
+    var earningsEmailError by mutableStateOf("")
+        private set
+
+    // the device the product-updates and earnings email rows were last read
+    // for: another account's rows never show, even until the first read
     private var productUpdatesDevice: DeviceLocal? = null
 
     var provideControlMode by mutableStateOf(ProvideControlMode.NEVER)
@@ -446,9 +458,36 @@ class SettingsViewModel @Inject constructor(
         productUpdatesError = ""
     }
 
+    // every answer about the earnings email row: a read, a change on its
+    // way, and the change's answer or failure with the row as it was. The
+    // change on its way comes at once, on the caller's thread; the rest on
+    // the sdk's
+    private fun addEarningsEmailViewListener(vc: AccountPreferencesViewController) {
+        vc.addEarningsEmailViewListener { view, errorCode ->
+            val state = view?.toRowState() ?: return@addEarningsEmailViewListener
+            viewModelScope.launch {
+                if (accountPreferencesVc !== vc) {
+                    return@launch
+                }
+                earningsEmail = state
+                earningsEmailError = errorCode ?: ""
+            }
+        }?.let { subs.add(it) }
+    }
+
     /**
-     * Reads the row again whenever Settings shows, and when the app is back
-     * while it does: the address confirms from an email, outside the app.
+     * Turns the earnings email on or off. The sdk takes one change at a time,
+     * only while the row is drawn, and answers through the row's listener.
+     */
+    fun updateEarningsEmail(checked: Boolean) {
+        accountPreferencesVc?.updateEarningsEmail(checked)
+    }
+
+    /**
+     * Reads the rows again whenever Settings shows, and when the app is back
+     * while it does: the product-updates address confirms from an email, and
+     * the earnings email stops from its unsubscribe link, both outside the
+     * app.
      */
     fun refreshProductUpdates() {
         accountPreferencesVc?.refresh()
@@ -835,16 +874,20 @@ class SettingsViewModel @Inject constructor(
         // what a product-updates consent records besides its words: the
         // platform, version and language the product events report
         vc.setConsentContext(Sdk.EventPlatformAndroid, ClientEvents.appVersion, ClientEvents.locale)
-        // another account: its row starts as the plain tick until read. The
-        // same account keeps the row it had in the background until the read
-        // that starts the controller answers
+        // another account: its product-updates row starts as the plain tick,
+        // and its earnings email row not drawn, until read. The same account
+        // keeps the rows it had in the background until the reads that start
+        // the controller answer
         if (productUpdatesDevice !== device) {
             productUpdatesDevice = device
             productUpdates = ProductUpdatesRowState()
             productUpdatesError = ""
             isUpdatingProductUpdates = false
+            earningsEmail = EarningsEmailRowState()
+            earningsEmailError = ""
         }
         addProductUpdatesViewListener(vc)
+        addEarningsEmailViewListener(vc)
         addProvideEnabledListener(device, vc)
         addProvidePausedListener(device, vc)
         addProvideShareStatusListener(device, vc)

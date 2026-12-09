@@ -726,6 +726,7 @@
     <string name="earning_multipliers">Mnożniki zarobków</string>
     <string name="earnings">Zarobki</string>
     <string name="earnings_address_placeholder">Wpisz adres Bittensor</string>
+    <string name="earnings_emails_setting">Wysyłaj mi e-maile o zarobkach</string>
     <string name="earnings_top200_body">Ranking jak w Top 200 walidatora SN25, według różnych prefiksów IP, z których udostępniają twoje urządzenia. Czołowi górnicy zarabiają SN25α w każdym tempie.</string>
     <string name="earnings_top200_claiming_soon">Zajmowanie miejsc wkrótce</string>
     <string name="earnings_top200_claiming_soon_body">Damy ci znać, gdy będzie można zająć miejsce. Flota z zajętym miejscem, która jest na 201. miejscu lub niżej, nic nie zarabia.</string>
