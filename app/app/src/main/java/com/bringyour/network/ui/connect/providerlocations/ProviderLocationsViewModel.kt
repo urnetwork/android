@@ -2,6 +2,7 @@ package com.bringyour.network.ui.connect.providerlocations
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.bringyour.network.ConflatedSnapshot
 import com.bringyour.network.DeviceManager
 import com.bringyour.network.ui.connect.extenderColorArgb
 import com.bringyour.network.ui.connect.extenderCommaSeparatedValues
@@ -9,9 +10,9 @@ import com.bringyour.sdk.ConnectLocation
 import com.bringyour.sdk.DeviceLocal
 import com.bringyour.sdk.ProviderLocationsViewController
 import com.bringyour.sdk.Sdk
-import com.bringyour.sdk.StayOnExit
 import com.bringyour.sdk.Sub
 import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -64,6 +65,17 @@ data class ProviderExtender(
 )
 
 /**
+ * What a provider's row shows for "Stay on this exit": the sdk's answer
+ * (ProviderLocationsViewController.getStayOnExit) as a value the screen's state
+ * compares by its fields. [state] is one of Sdk.StayOnExit*, and [extenderIp]
+ * is the extender the stay goes through, "" for none.
+ */
+data class ProviderStay(
+    val state: String = Sdk.StayOnExitNone,
+    val extenderIp: String = "",
+)
+
+/**
  * Pairs the sdk's comma separated extender addresses and colors by index (K1,
  * K3). The sdk keeps the two lists the same length; if they ever differ, the
  * unpaired tail is dropped rather than drawn in a made-up color.
@@ -84,8 +96,29 @@ class ProviderLocationsViewModel @Inject constructor(
     private val _selectedClientId = MutableStateFlow<String?>(null)
     val selectedClientId: StateFlow<String?> = _selectedClientId.asStateFlow()
 
+    // "Stay on this exit" for each row, by client id, and the extender the
+    // current location's stay pins, "" for none: the sdk's answers, read again
+    // on every refresh (refreshStays)
+    private val _stays = MutableStateFlow<Map<String, ProviderStay>>(mapOf())
+    val stays: StateFlow<Map<String, ProviderStay>> = _stays.asStateFlow()
+
+    private val _stayingExtenderIp = MutableStateFlow("")
+    val stayingExtenderIp: StateFlow<String> = _stayingExtenderIp.asStateFlow()
+
     private var sub: Sub? = null
     private var selectedSub: Sub? = null
+    private var connectLocationSub: Sub? = null
+
+    /** One reading of the sdk's stay answers: each row's, by client id, and the current location's pin. */
+    private data class StayReading(
+        val stays: Map<String, ProviderStay>,
+        val stayingExtenderIp: String,
+    )
+
+    // reads the stays off the main thread, a call over JNI per row (factury
+    // crash/android A12), and publishes them on it; one per controller
+    private var staySnapshot: ConflatedSnapshot<StayReading>? = null
+
     // the scroll/selection logic lives in the sdk's shared
     // ProviderLocationsViewController; the vc must be closed on the device
     // that opened it, so the owner is tracked across device changes
@@ -103,14 +136,35 @@ class ProviderLocationsViewModel @Inject constructor(
     private fun attach(device: DeviceLocal?) {
         sub?.close()
         selectedSub?.close()
+        connectLocationSub?.close()
+        staySnapshot?.close()
         detachViewController()
         vcDevice = device
         vc = device?.openProviderLocationsViewController()
+        val controller = vc
+        val snapshot = if (controller == null) null else ConflatedSnapshot(
+            scope = viewModelScope,
+            readContext = Dispatchers.Default,
+            read = { readStays(controller) },
+            publish = { reading ->
+                _stays.value = reading.stays
+                _stayingExtenderIp.value = reading.stayingExtenderIp
+            },
+        )
+        staySnapshot = snapshot
+        if (snapshot == null) {
+            _stays.value = mapOf()
+            _stayingExtenderIp.value = ""
+        }
         sub = device?.addConnectedProviderLocationChangeListener {
             viewModelScope.launch { refresh() }
         }
         selectedSub = vc?.addSelectedProviderLocationChangeListener {
             viewModelScope.launch { refreshSelection() }
+        }
+        // the stay is decided from the device's connect location too
+        connectLocationSub = device?.addConnectLocationChangeListener {
+            snapshot?.request()
         }
         viewModelScope.launch {
             refresh()
@@ -132,6 +186,7 @@ class ProviderLocationsViewModel @Inject constructor(
      * one snapshot. The sdk re-emits fresh proxies
      * on every event, so the rows are compared by value and only assigned when
      * something actually changed (the same discipline the connect grid uses).
+     * The stays are read again whether or not the rows changed.
      */
     fun refresh() {
         val locations = vc?.providerLocations
@@ -180,6 +235,7 @@ class ProviderLocationsViewModel @Inject constructor(
         if (rows != _providerLocations.value) {
             _providerLocations.value = rows
         }
+        refreshStays()
     }
 
     // The vc keeps the selection pointed at a connected provider — the longest
@@ -187,6 +243,34 @@ class ProviderLocationsViewModel @Inject constructor(
     // leaves — so this only mirrors its state ("" = no providers at all).
     private fun refreshSelection() {
         _selectedClientId.value = vc?.selectedClientId?.takeIf { it.isNotEmpty() }
+        refreshStays()
+    }
+
+    /**
+     * Asks for a reading of the stays (readStays) on every refresh, selection
+     * change and connect location change. The app keeps no key of its own for
+     * when the sdk's answer changes, so a change only the sdk sees, such as
+     * the location's pin, is drawn too.
+     */
+    private fun refreshStays() {
+        staySnapshot?.request()
+    }
+
+    /**
+     * Reads "Stay on this exit" from the sdk for every row
+     * (ProviderLocationsViewController.getStayOnExit), and the extender the
+     * current location's stay pins: the selected row offers the stay, through
+     * the row's extender when the device keeps a pin (EXTENDER.md K10), and the
+     * provider the connection stays on says so. Off the main thread
+     * (staySnapshot).
+     */
+    private fun readStays(controller: ProviderLocationsViewController): StayReading {
+        val stays = mutableMapOf<String, ProviderStay>()
+        for (row in _providerLocations.value) {
+            val stay = controller.getStayOnExit(row.clientId) ?: continue
+            stays[row.clientId] = ProviderStay(state = stay.state, extenderIp = stay.extenderIp)
+        }
+        return StayReading(stays = stays, stayingExtenderIp = controller.stayingExtenderIp ?: "")
     }
 
     fun select(clientId: String?) {
@@ -217,14 +301,6 @@ class ProviderLocationsViewModel @Inject constructor(
     }
 
     /**
-     * What the provider's row shows for "Stay on this exit", as the sdk decides
-     * it (ProviderLocationsViewController.getStayOnExit): the selected row
-     * offers it, through the row's extender when the device keeps a pin
-     * (EXTENDER.md K10), and the provider the connection stays on says so.
-     */
-    fun stayOnExit(row: ProviderLocationRow): StayOnExit? = vc?.getStayOnExit(row.clientId)
-
-    /**
      * The location "Stay on this exit" connects to, the sdk's: this provider
      * alone, by client id, as a public exit, through the extender its offer
      * pins. Null when the row offers no stay.
@@ -232,15 +308,16 @@ class ProviderLocationsViewModel @Inject constructor(
     fun stayOnExitLocation(row: ProviderLocationRow): ConnectLocation? =
         vc?.getStayOnExitLocation(row.clientId)
 
-    /** The extender the current location's stay pins, "" for none. */
-    fun stayingExtenderIp(): String = vc?.stayingExtenderIp ?: ""
-
     override fun onCleared() {
         super.onCleared()
         sub?.close()
         sub = null
         selectedSub?.close()
         selectedSub = null
+        connectLocationSub?.close()
+        connectLocationSub = null
+        staySnapshot?.close()
+        staySnapshot = null
         detachViewController()
         removeDeviceChangeListener?.invoke()
         removeDeviceChangeListener = null
