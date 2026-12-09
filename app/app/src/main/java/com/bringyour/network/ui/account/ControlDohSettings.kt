@@ -138,12 +138,14 @@ fun ControlDohSettingsBlock(
 
         // each server typed whose resolver is not post-quantum, with its label
         for (dohUrl in text.lines().map { it.trim() }.filter { it.isNotEmpty() }.distinct()) {
-            val postQuantumLabel = dnsResolverPostQuantumLabel(dohUrl) ?: continue
-            Text(
-                "$dohUrl · $postQuantumLabel",
-                style = TextStyle(fontSize = 12.sp),
-                color = TextMuted,
-            )
+            val postQuantumLabel = dnsResolverPostQuantumLabel(dohUrl)
+            if (postQuantumLabel != null) {
+                Text(
+                    "$dohUrl · $postQuantumLabel",
+                    style = TextStyle(fontSize = 12.sp),
+                    color = TextMuted,
+                )
+            }
         }
 
         if (errorId.isNotEmpty()) {
