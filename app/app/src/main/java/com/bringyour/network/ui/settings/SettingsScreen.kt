@@ -218,7 +218,8 @@ fun SettingsScreen(
             if (event == Lifecycle.Event.ON_RESUME) {
                 mockLocationViewModel.refreshEligibility()
                 // as Settings shows, and as the app comes back while it does:
-                // the product-updates address confirms outside the app
+                // the product-updates address confirms outside the app, and
+                // the earnings email stops from its unsubscribe link
                 settingsViewModel.refreshProductUpdates()
             }
         }
@@ -405,6 +406,13 @@ fun SettingsScreen(
                 onEmailEdited = { settingsViewModel.clearProductUpdatesError() },
                 landHere = productUpdatesOpenedByPrompt && !productUpdatesLanded,
                 onLanded = { productUpdatesLanded = true },
+            )
+        },
+        earningsEmailRow = {
+            EarningsEmailRow(
+                state = settingsViewModel.earningsEmail,
+                errorCode = settingsViewModel.earningsEmailError,
+                onCheckedChange = { checked -> settingsViewModel.updateEarningsEmail(checked) },
             )
         },
         provideControlMode = settingsViewModel.provideControlMode,
@@ -718,6 +726,8 @@ private fun SettingsScreen(
     toggleConnectionReminders: () -> Unit = {},
     // the "Send me product updates" row under Stay in touch (ProductUpdatesRow)
     productUpdatesRow: @Composable () -> Unit = {},
+    // the "Send me earnings emails" row under it (EarningsEmailRow)
+    earningsEmailRow: @Composable () -> Unit = {},
     provideControlMode: ProvideControlMode,
     setProvideControlMode: (ProvideControlMode) -> Unit,
     deviceName: String = "",
@@ -1619,14 +1629,18 @@ private fun SettingsScreen(
 
             // product updates is an account email preference: a flag on the
             // network account, and for a network with no email login the
-            // address they go to, which the user types and confirms
+            // address they go to, which the user types and confirms. The
+            // earnings email under it is one too, drawn only for a network
+            // with an email login, where it goes
             URTextInputLabel(text = stringResource(id = R.string.stay_in_touch))
 
             productUpdatesRow()
 
-            // under the plain tick, the switch's 48 dp touch target fills the
-            // rest; 14 dp stays clear for the touch area of the 20 dp link
-            // button below
+            earningsEmailRow()
+
+            // under the plain tick or the earnings email row, the switch's
+            // 48 dp touch target fills the rest; 14 dp stays clear for the
+            // touch area of the 20 dp link button below
             Spacer(modifier = Modifier.height(14.dp))
 
             // one row per support contact; the email comes first since Discord is unreachable in some regions
