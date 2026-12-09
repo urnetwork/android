@@ -175,9 +175,11 @@ func TestStayOnExitIsReadOnEveryRefresh(t *testing.T) {
 	if !strings.Contains(stayFunction(model, "private fun refreshStays()"), "staySnapshot?.request()") {
 		t.Error("refreshStays does not ask for a reading of the stays")
 	}
-	refresh := stayFunction(model, "fun refresh()")
-	if !strings.HasSuffix(refresh, "_providerLocations.value = rows } refreshStays() }") {
-		t.Error("refresh does not read the stays again after every refresh, changed rows or not")
+	// every reading of the rows, published on the main thread, asks for the
+	// stays again (TestProviderLocationsAreReadOffTheMainThread)
+	publish := stayFunction(model, "private fun publishRows(rows: List<ProviderLocationRow>)")
+	if !strings.HasSuffix(publish, "_providerLocations.value = rows } refreshStays() }") {
+		t.Error("a refresh does not read the stays again after every reading of the rows, changed rows or not")
 	}
 	if !strings.Contains(stayFunction(model, "private fun refreshSelection()"), "refreshStays()") {
 		t.Error("a selection change does not read the stays again")
@@ -264,5 +266,38 @@ func TestStayOnExitKeepsNoCopyOfTheSdk(t *testing.T) {
 	}
 	if strings.Contains(route, "connectLocationId") {
 		t.Error("the provider locations route reads the current location's client id: which provider the connection stays on is the sdk's")
+	}
+}
+
+// The connected providers are read off the main thread too. refresh asks for
+// a reading, and readRows makes it on Dispatchers.Default (ConflatedSnapshot):
+// each provider is a dozen calls over JNI. publishRows publishes it on the
+// main thread. refresh used to read the whole list on the main thread at
+// every change of the connected providers, after the stays had moved off it
+// (factury crash/android A12; android a4cf2a93a for the stats view models).
+func TestProviderLocationsAreReadOffTheMainThread(t *testing.T) {
+	model := stayKotlin(t, stayDir+"ProviderLocationsViewModel.kt")
+	if refresh := stayFunction(model, "fun refresh()"); refresh != "{ rowsSnapshot?.request() }" {
+		t.Errorf("refresh reads the providers itself: %s", refresh)
+	}
+	attach := stayFunction(model, "private fun attach(device: DeviceLocal?)")
+	stayInOrder(t, "attach", attach,
+		"rowsSnapshot?.close()",
+		"val rowsReading = if (controller == null) null else ConflatedSnapshot(",
+		"readContext = Dispatchers.Default,",
+		"read = { readRows(controller) },",
+		"publish = { rows -> publishRows(rows) },",
+		"rowsSnapshot = rowsReading",
+		"sub = device?.addConnectedProviderLocationChangeListener { rowsReading?.request() }",
+	)
+	// the list and its values are read in readRows only
+	read := stayFunction(model, "private fun readRows(controller: ProviderLocationsViewController): List<ProviderLocationRow>")
+	for _, value := range []string{".providerLocations", "locations.len()", "locations.get(i)", "location.cityLat", "location.extenderIps"} {
+		if n := strings.Count(read, value); n == 0 || n != strings.Count(model, value) {
+			t.Errorf("%s is read outside readRows, on the main thread", value)
+		}
+	}
+	if !strings.Contains(stayFunction(model, "override fun onCleared()"), "rowsSnapshot?.close()") {
+		t.Error("onCleared leaves the rows' readings open")
 	}
 }

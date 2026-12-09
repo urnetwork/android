@@ -119,6 +119,11 @@ class ProviderLocationsViewModel @Inject constructor(
     // crash/android A12), and publishes them on it; one per controller
     private var staySnapshot: ConflatedSnapshot<StayReading>? = null
 
+    // reads the connected providers off the main thread, a dozen calls over
+    // JNI per provider (factury crash/android A12), and publishes them on it;
+    // one per controller
+    private var rowsSnapshot: ConflatedSnapshot<List<ProviderLocationRow>>? = null
+
     // the scroll/selection logic lives in the sdk's shared
     // ProviderLocationsViewController; the vc must be closed on the device
     // that opened it, so the owner is tracked across device changes
@@ -138,10 +143,21 @@ class ProviderLocationsViewModel @Inject constructor(
         selectedSub?.close()
         connectLocationSub?.close()
         staySnapshot?.close()
+        rowsSnapshot?.close()
         detachViewController()
         vcDevice = device
         vc = device?.openProviderLocationsViewController()
         val controller = vc
+        val rowsReading = if (controller == null) null else ConflatedSnapshot(
+            scope = viewModelScope,
+            readContext = Dispatchers.Default,
+            read = { readRows(controller) },
+            publish = { rows -> publishRows(rows) },
+        )
+        rowsSnapshot = rowsReading
+        if (rowsReading == null) {
+            _providerLocations.value = listOf()
+        }
         val snapshot = if (controller == null) null else ConflatedSnapshot(
             scope = viewModelScope,
             readContext = Dispatchers.Default,
@@ -157,7 +173,7 @@ class ProviderLocationsViewModel @Inject constructor(
             _stayingExtenderIp.value = ""
         }
         sub = device?.addConnectedProviderLocationChangeListener {
-            viewModelScope.launch { refresh() }
+            rowsReading?.request()
         }
         selectedSub = vc?.addSelectedProviderLocationChangeListener {
             viewModelScope.launch { refreshSelection() }
@@ -180,16 +196,35 @@ class ProviderLocationsViewModel @Inject constructor(
     }
 
     /**
-     * Re-reads the current connected providers, from the view controller
-     * rather than the device: same window, in the shared display order, and
-     * read from the controller so the rows and the selection always come from
-     * one snapshot. The sdk re-emits fresh proxies
-     * on every event, so the rows are compared by value and only assigned when
-     * something actually changed (the same discipline the connect grid uses).
-     * The stays are read again whether or not the rows changed.
+     * Asks for a reading of the current connected providers (readRows), from
+     * the view controller rather than the device: same window, in the shared
+     * display order, and read from the controller so the rows and the
+     * selection always come from one snapshot. The reading is made off the
+     * main thread and published on it (publishRows), one at a time, with the
+     * requests made during it making one more (rowsSnapshot): it is a dozen
+     * calls over JNI per provider, which every change of the connected
+     * providers made on the main thread (factury crash/android A12).
      */
     fun refresh() {
-        val locations = vc?.providerLocations
+        rowsSnapshot?.request()
+    }
+
+    /**
+     * The sdk re-emits fresh proxies on every event, so the rows are compared
+     * by value and only assigned when something actually changed (the same
+     * discipline the connect grid uses). The stays are read again whether or
+     * not the rows changed. Main thread.
+     */
+    private fun publishRows(rows: List<ProviderLocationRow>) {
+        if (rows != _providerLocations.value) {
+            _providerLocations.value = rows
+        }
+        refreshStays()
+    }
+
+    /** The controller's connected providers as rows. Off the main thread (rowsSnapshot). */
+    private fun readRows(controller: ProviderLocationsViewController): List<ProviderLocationRow> {
+        val locations = controller.providerLocations
         val rows = mutableListOf<ProviderLocationRow>()
         if (locations != null) {
             for (i in 0 until locations.len()) {
@@ -231,11 +266,7 @@ class ProviderLocationsViewModel @Inject constructor(
                 )
             }
         }
-
-        if (rows != _providerLocations.value) {
-            _providerLocations.value = rows
-        }
-        refreshStays()
+        return rows
     }
 
     // The vc keeps the selection pointed at a connected provider — the longest
@@ -318,6 +349,8 @@ class ProviderLocationsViewModel @Inject constructor(
         connectLocationSub = null
         staySnapshot?.close()
         staySnapshot = null
+        rowsSnapshot?.close()
+        rowsSnapshot = null
         detachViewController()
         removeDeviceChangeListener?.invoke()
         removeDeviceChangeListener = null
