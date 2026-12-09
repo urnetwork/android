@@ -164,7 +164,7 @@ private fun sharePostQuantumIdentity(context: Context, row: ProviderIdentityRowU
 
         val shareDir = File(context.cacheDir, "share")
         shareDir.mkdirs()
-        val file = File(shareDir, "post_quantum_identity.png")
+        val file = File(shareDir, "identity_key.png")
         file.writeBytes(png)
 
         val uri = FileProvider.getUriForFile(
