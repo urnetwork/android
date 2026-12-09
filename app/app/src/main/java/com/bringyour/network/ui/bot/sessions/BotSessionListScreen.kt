@@ -384,12 +384,11 @@ private fun BotSessionRowItem(
                         BotSessionsChip(stringResource(id = R.string.bot_run_this_device), Green, Modifier.semantics { contentDescription = inUse })
                         Spacer(Modifier.width(6.dp))
                     }
+                    // wraps rather than cut where the type is large: the time is what tells the sessions apart
                     Text(
                         listOfNotNull(where.takeIf { !row.inUseHere || !row.here }, ago).joinToString(" · "),
                         style = MaterialTheme.typography.labelSmall,
                         color = TextMuted,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
                     )
                 }
             }

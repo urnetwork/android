@@ -7,7 +7,9 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -50,6 +52,12 @@ import java.time.ZoneOffset
 import org.junit.Test
 import org.robolectric.annotation.Config
 
+// the compact window in Arabic, which the app ships and which reads right to left
+private const val RIGHT_TO_LEFT_COMPACT = "ar-ldrtl-" + WindowSizes.COMPACT
+
+// the largest font size Android's settings offer (200%, Android 14 on)
+private const val LARGEST_FONT_SCALE = 2.0f
+
 /**
  * The Bot's sessions (T9) at each window size, over sample sessions as the
  * design draws them: the current one with Compact and its context, one this
@@ -60,9 +68,10 @@ import org.robolectric.annotation.Config
  * models offered, and Switch refused while the agent works, each drawn in
  * place of the sheet (a modal sheet is not in the window's capture); the
  * harnesses (T2); programs coming (T13); and the run (T1) with the session,
- * harness and programs pills that open them. The content is drawn from a
- * fixed state, not the sdk: the Harness calls are the ScreenModel tests' to
- * cover.
+ * harness and programs pills that open them. T9, T10 and T2 again in Arabic,
+ * right to left, and at the largest font scale Android offers, both at the
+ * compact width. The content is drawn from a fixed state, not the sdk: the
+ * Harness calls are the ScreenModel tests' to cover.
  */
 class BotSessionsScreenshotTest : ScreenshotTest() {
 
@@ -109,6 +118,30 @@ class BotSessionsScreenshotTest : ScreenshotTest() {
     @Test
     @Config(qualifiers = WindowSizes.COMPACT)
     fun theRunsPillsOpenTheseScreens() = run("bot-run-pills-compact")
+
+    @Test
+    @Config(qualifiers = RIGHT_TO_LEFT_COMPACT)
+    fun rightToLeft() = list("bot-sessions-rtl-compact")
+
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT, fontScale = LARGEST_FONT_SCALE)
+    fun largestFont() = list("bot-sessions-large-font-compact")
+
+    @Test
+    @Config(qualifiers = RIGHT_TO_LEFT_COMPACT)
+    fun theSwitchRightToLeft() = switch("bot-switch-rtl-compact", carried, models = null)
+
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT, fontScale = LARGEST_FONT_SCALE)
+    fun theSwitchAtTheLargestFont() = switch("bot-switch-large-font-compact", carried, models = null)
+
+    @Test
+    @Config(qualifiers = RIGHT_TO_LEFT_COMPACT)
+    fun theHarnessesRightToLeft() = harnesses("bot-harnesses-rtl-compact")
+
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT, fontScale = LARGEST_FONT_SCALE)
+    fun theHarnessesAtTheLargestFont() = harnesses("bot-harnesses-large-font-compact")
 
     private val settings = BotSessionListSettings.default()
 
@@ -225,7 +258,7 @@ class BotSessionsScreenshotTest : ScreenshotTest() {
         entries = listOf(model("chutes-qwen3.8-27b", "chutes", BotModels.LABEL_AP), model("gemma-4-12b", "this device", BotModels.LABEL_LOCAL)),
     )
 
-    // the sheet's content where the sheet would be, over the list it opens from
+    // the sheet's content where the sheet would be, over the list it opens from, scrolling as the sheet does where it is tall
     private fun switch(name: String, sheet: BotSwitchUi, models: BotModels?) {
         compose.setContent {
             AppWindow(viewModels, TopLevelScaffoldRoutes.BOT_CONTAINER) {
@@ -236,6 +269,7 @@ class BotSessionsScreenshotTest : ScreenshotTest() {
                             .fillMaxWidth()
                             .clip(RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp))
                             .background(SheetBlack)
+                            .verticalScroll(rememberScrollState())
                             .padding(horizontal = 20.dp, vertical = 16.dp),
                         verticalArrangement = Arrangement.spacedBy(12.dp),
                     ) {
