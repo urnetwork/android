@@ -98,14 +98,28 @@ func blockedInOrder(t *testing.T, where, code string, parts ...string) {
 
 func TestBlockedLocationsScreenDrawsTheSdkController(t *testing.T) {
 	model := blockedKotlin(t, "ui/blocked_regions/BlockedRegionsViewModel.kt")
+	// each report asks for a reading, read off the main thread and published
+	// on it (ConflatedSnapshot), as the stats screens' are (factury
+	// crash/android A12; android a4cf2a93a): the snapshot with the blocked
+	// list and every candidate country is many calls over JNI
 	blockedInOrder(t, "BlockedRegionsViewModel.kt", model,
 		"val vc = deviceManager.device?.api?.openBlockedLocationsViewController()",
-		"vc.addBlockedLocationsListener {",
-		"vc.snapshot?.let { publish(it) }",
+		"val snapshot = ConflatedSnapshot(",
+		"scope = viewModelScope,",
+		"readContext = Dispatchers.Default,",
+		"read = { readSnapshot(vc) },",
+		"publish = { reading -> reading?.let { publish(it) } },",
+		"controllerSub = vc.addBlockedLocationsListener { snapshot.request() }",
 		"vc.start()",
 	)
+	// the snapshot is read in the reading only, never on the main thread
+	if n := strings.Count(model, "vc.snapshot"); n != 1 || !strings.Contains(model,
+		"private fun readSnapshot(vc: BlockedLocationsViewController): BlockedLocationsReading? { val snapshot = vc.snapshot ?: return null") {
+		t.Errorf("BlockedRegionsViewModel.kt reads the controller's snapshot outside its reading (%d reads)", n)
+	}
 	for _, part := range []string{
-		"_candidates.value = ", "snapshot.candidates", "_candidatesNotice.value = snapshot.candidatesNotice",
+		"_candidates.value = reading.candidates", "snapshot.candidates",
+		"candidatesNotice = snapshot.candidatesNotice", "_candidatesNotice.value = reading.candidatesNotice",
 		"Sdk.BlockedLocationsErrorBlockFailed", "Sdk.BlockedLocationsErrorUnblockFailed",
 		"controller?.block(location)", "controller?.unblock(it)", "controller?.setCandidateQuery(query)",
 	} {
