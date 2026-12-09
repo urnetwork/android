@@ -726,6 +726,7 @@
     <string name="earning_multipliers">獲得ポイントの倍率</string>
     <string name="earnings">収益</string>
     <string name="earnings_address_placeholder">Bittensor アドレスを入力</string>
+    <string name="earnings_emails_setting">収益のメールを受け取る</string>
     <string name="earnings_top200_body">SN25 のバリデーターのトップ 200 と同じく、お使いのデバイスが提供に使う異なる IP プレフィックスで順位を付けています。上位のマイナーは tempo ごとに SN25α を獲得します。</string>
     <string name="earnings_top200_claiming_soon">まもなく枠の確保が可能になります</string>
     <string name="earnings_top200_claiming_soon_body">枠を確保できるようになったらお知らせします。枠を確保したフリートでも、201 位以下なら報酬はゼロです。</string>

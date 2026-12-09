@@ -726,6 +726,7 @@
     <string name="earning_multipliers">Multiplicateurs de gains</string>
     <string name="earnings">Gains</string>
     <string name="earnings_address_placeholder">Saisissez une adresse Bittensor</string>
+    <string name="earnings_emails_setting">M\'envoyer des e-mails sur mes gains</string>
     <string name="earnings_top200_body">Classement établi comme le Top 200 du validateur SN25, selon les préfixes IP distincts depuis lesquels vos appareils fournissent. Les mineurs de tête gagnent des SN25α à chaque tempo.</string>
     <string name="earnings_top200_claiming_soon">Réservations bientôt ouvertes</string>
     <string name="earnings_top200_claiming_soon_body">Nous vous préviendrons dès que vous pourrez réserver votre place. Une flotte qui a réservé sa place et se classe 201e ou au-delà ne gagne rien.</string>

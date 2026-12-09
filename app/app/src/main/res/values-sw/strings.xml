@@ -726,6 +726,7 @@
     <string name="earning_multipliers">Vizidishi vya mapato</string>
     <string name="earnings">Mapato</string>
     <string name="earnings_address_placeholder">Weka anwani ya Bittensor</string>
+    <string name="earnings_emails_setting">Nitumie barua pepe za mapato</string>
     <string name="earnings_top200_body">Imepangwa kama Top 200 ya mthibitishaji wa SN25, kwa viambishi awali vya IP tofauti ambavyo vifaa vyako vinatolea huduma. Wachimbaji wa juu hupata SN25α kila tempo.</string>
     <string name="earnings_top200_claiming_soon">Kupata nafasi kutafunguliwa hivi karibuni</string>
     <string name="earnings_top200_claiming_soon_body">Tutakujulisha utakapoweza kupata nafasi yako. Kundi lililopata nafasi lakini likashika nafasi ya 201 au chini zaidi halipati chochote.</string>

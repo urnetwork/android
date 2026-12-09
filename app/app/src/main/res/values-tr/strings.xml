@@ -726,6 +726,7 @@
     <string name="earning_multipliers">Kazanç çarpanları</string>
     <string name="earnings">Kazançlar</string>
     <string name="earnings_address_placeholder">Bir Bittensor adresi girin</string>
+    <string name="earnings_emails_setting">Bana kazanç e-postaları gönder</string>
     <string name="earnings_top200_body">SN25 doğrulayıcısının Top 200\'ü belirlediği şekilde, cihazlarınızın sağlama yaptığı farklı IP öneklerine göre sıralanır. Baştaki madenciler her tempoda SN25α kazanır.</string>
     <string name="earnings_top200_claiming_soon">Talepler yakında açılıyor</string>
     <string name="earnings_top200_claiming_soon_body">Yerinizi talep edebileceğiniz zaman size haber vereceğiz. Yer talep etmiş ancak 201. sırada veya daha aşağıda kalan bir filo hiçbir şey kazanmaz.</string>

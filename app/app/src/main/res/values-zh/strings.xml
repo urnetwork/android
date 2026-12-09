@@ -726,6 +726,7 @@
     <string name="earning_multipliers">收益倍增器</string>
     <string name="earnings">收益</string>
     <string name="earnings_address_placeholder">输入 Bittensor 地址</string>
+    <string name="earnings_emails_setting">向我发送收益邮件</string>
     <string name="earnings_top200_body">排名方式与 SN25 验证者的前 200 名相同，按您的设备用于提供的不同 IP 前缀计算。头部矿工在每个 tempo 赚取 SN25α。</string>
     <string name="earnings_top200_claiming_soon">席位获取即将开放</string>
     <string name="earnings_top200_claiming_soon_body">可以获取席位时，我们会通知您。已获取席位的设备群如果排名在第 201 名或之后，将没有任何收益。</string>
