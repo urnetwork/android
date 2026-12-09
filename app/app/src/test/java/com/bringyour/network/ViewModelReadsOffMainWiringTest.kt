@@ -209,4 +209,18 @@ class ViewModelReadsOffMainWiringTest {
             assertFalse(gomobile, screen.contains(gomobile))
         }
     }
+
+    @Test
+    fun theProviderLocationsAreReadOffTheMainThread() {
+        val viewModel = normalized("connect/providerlocations/ProviderLocationsViewModel.kt")
+        val attach = body(viewModel, "private fun attach(")
+        assertTrue(attach, attach.contains("val rowsReading = if (controller == null) null else ConflatedSnapshot( scope = viewModelScope, readContext = Dispatchers.Default, read = { readRows(controller) }, publish = { rows -> publishRows(rows) }, )"))
+        assertTrue(attach, attach.contains("sub = device?.addConnectedProviderLocationChangeListener { rowsReading?.request() }"))
+        assertEquals("{ rowsSnapshot?.request() }", body(viewModel, "fun refresh("))
+        // the providers list and their values are read in the reading only
+        val read = body(viewModel, "private fun readRows(")
+        assertOnlyIn("controller.providerLocations", viewModel, read)
+        assertOnlyIn("locations.get(i)", viewModel, read)
+        assertTrue(body(viewModel, "override fun onCleared(").contains("rowsSnapshot?.close()"))
+    }
 }
