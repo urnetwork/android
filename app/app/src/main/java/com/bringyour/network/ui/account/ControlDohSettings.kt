@@ -45,6 +45,7 @@ import com.bringyour.network.ui.components.FoldSafeDialog
 import com.bringyour.network.ui.components.URButton
 import com.bringyour.network.ui.components.URInlineErrorText
 import com.bringyour.network.ui.components.URTextInput
+import com.bringyour.network.ui.stats.dnsResolverPostQuantumLabel
 import com.bringyour.network.ui.components.tabletReadableColumn
 import com.bringyour.network.ui.theme.TextFaint
 import com.bringyour.network.ui.theme.TextMuted
@@ -134,6 +135,16 @@ fun ControlDohSettingsBlock(
             style = TextStyle(fontSize = 12.sp),
             color = TextMuted,
         )
+
+        // each server typed whose resolver is not post-quantum, with its label
+        for (dohUrl in text.lines().map { it.trim() }.filter { it.isNotEmpty() }.distinct()) {
+            val postQuantumLabel = dnsResolverPostQuantumLabel(dohUrl) ?: continue
+            Text(
+                "$dohUrl · $postQuantumLabel",
+                style = TextStyle(fontSize = 12.sp),
+                color = TextMuted,
+            )
+        }
 
         if (errorId.isNotEmpty()) {
             Spacer(modifier = Modifier.height(8.dp))

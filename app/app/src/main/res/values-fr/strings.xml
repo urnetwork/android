@@ -647,6 +647,7 @@
     <string name="dns_lookups_empty">Les requêtes DNS apparaissent ici lorsque vous êtes connecté.</string>
     <string name="dns_lookups_note">Conservées uniquement sur cet appareil pendant quelques minutes. Jamais envoyées nulle part.</string>
     <string name="dns_lookups_title">Requêtes récentes</string>
+    <string name="dns_not_post_quantum">Sans chiffrement post-quantique</string>
     <string name="dns_over_https">DNS via HTTPS</string>
     <string name="dns_personal_id_block_response">Dans %1$s, gardez la réponse de blocage sur IP nulle (0.0.0.0, par défaut) ou NXDOMAIN. REFUSED et les autres réponses ressemblent à une panne.</string>
     <string name="dns_personal_id_dashboard_link">Ouvrir votre tableau de bord %1$s</string>

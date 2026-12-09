@@ -647,6 +647,7 @@
     <string name="dns_lookups_empty">پرس‌وجوهای DNS هنگام اتصال اینجا نمایش داده می‌شوند.</string>
     <string name="dns_lookups_note">فقط برای چند دقیقه روی همین دستگاه نگه داشته می‌شوند و به هیچ جا فرستاده نمی‌شوند.</string>
     <string name="dns_lookups_title">پرس‌وجوهای اخیر</string>
+    <string name="dns_not_post_quantum">بدون رمزنگاری پساکوانتومی</string>
     <string name="dns_over_https">DNS از طریق HTTPS</string>
     <string name="dns_personal_id_block_response">در %1$s، پاسخ مسدودسازی را روی IP صفر (0.0.0.0، پیش‌فرض) یا NXDOMAIN نگه دارید. REFUSED و پاسخ‌های دیگر مثل قطعی سرویس به نظر می‌رسند.</string>
     <string name="dns_personal_id_dashboard_link">باز کردن داشبورد %1$s</string>

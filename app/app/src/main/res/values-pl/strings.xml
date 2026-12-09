@@ -647,6 +647,7 @@
     <string name="dns_lookups_empty">Zapytania DNS pojawią się tutaj po połączeniu.</string>
     <string name="dns_lookups_note">Przechowywane tylko na tym urządzeniu przez kilka minut. Nigdy nigdzie nie są wysyłane.</string>
     <string name="dns_lookups_title">Ostatnie zapytania</string>
+    <string name="dns_not_post_quantum">Bez szyfrowania postkwantowego</string>
     <string name="dns_over_https">DNS przez HTTPS</string>
     <string name="dns_personal_id_block_response">W %1$s zostaw odpowiedź blokady na zerowym IP (0.0.0.0, domyślnie) lub NXDOMAIN. REFUSED i inne odpowiedzi wyglądają jak awaria.</string>
     <string name="dns_personal_id_dashboard_link">Otwórz panel %1$s</string>

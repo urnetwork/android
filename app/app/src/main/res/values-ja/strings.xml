@@ -647,6 +647,7 @@
     <string name="dns_lookups_empty">接続中にDNSの問い合わせがここに表示されます。</string>
     <string name="dns_lookups_note">このデバイスにのみ数分間保存され、どこにも送信されません。</string>
     <string name="dns_lookups_title">最近の問い合わせ</string>
+    <string name="dns_not_post_quantum">ポスト量子暗号なし</string>
     <string name="dns_over_https">DNS over HTTPS</string>
     <string name="dns_personal_id_block_response">%1$sでは、ブロック時の応答をゼロIP（0.0.0.0、デフォルト）またはNXDOMAINのままにしてください。REFUSEDなどの応答は障害のように見えます。</string>
     <string name="dns_personal_id_dashboard_link">%1$sのダッシュボードを開く</string>

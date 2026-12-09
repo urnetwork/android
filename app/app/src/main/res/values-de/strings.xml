@@ -647,6 +647,7 @@
     <string name="dns_lookups_empty">DNS-Abfragen erscheinen hier, während du verbunden bist.</string>
     <string name="dns_lookups_note">Nur auf diesem Gerät und nur für ein paar Minuten gespeichert. Wird nirgendwohin gesendet.</string>
     <string name="dns_lookups_title">Letzte Abfragen</string>
+    <string name="dns_not_post_quantum">Ohne Post-Quanten-Verschlüsselung</string>
     <string name="dns_over_https">DNS über HTTPS</string>
     <string name="dns_personal_id_block_response">Belass die Blockier-Antwort bei %1$s auf Null-IP (0.0.0.0, Standard) oder NXDOMAIN. REFUSED und andere Antworten wirken wie ein Ausfall.</string>
     <string name="dns_personal_id_dashboard_link">Dashboard von %1$s öffnen</string>

@@ -317,6 +317,7 @@ fun DnsSettingsScreen(
                                         // preset's does
                                         label = dnsPresetName(preset.name),
                                         copy = dnsKeyText(pick.copyKey, preset.providerName),
+                                        postQuantumLabel = dnsKeyText(pick.postQuantumKey),
                                         preset = preset,
                                         selected = selected,
                                         select = {
@@ -748,6 +749,8 @@ private fun DnsPickRow(
     selected: Boolean,
     select: () -> Unit,
     modifier: Modifier = Modifier,
+    // the label of a preset whose resolvers are not post-quantum, or null
+    postQuantumLabel: String? = null,
 ) {
     Row(
         modifier = modifier
@@ -772,6 +775,13 @@ private fun DnsPickRow(
             if (copy != null) {
                 Text(
                     copy,
+                    style = MaterialTheme.typography.bodySmall,
+                    color = TextMuted
+                )
+            }
+            if (postQuantumLabel != null) {
+                Text(
+                    postQuantumLabel,
                     style = MaterialTheme.typography.bodySmall,
                     color = TextMuted
                 )
@@ -1047,7 +1057,8 @@ private fun DnsCustomEditor(
             placeholder = "https://",
             onChange = { v4, v6 ->
                 onDraftChange(draft.copy(remoteDohUrlsIpv4 = v4, remoteDohUrlsIpv6 = v6))
-            }
+            },
+            note = { dnsResolverPostQuantumLabel(it) },
         )
 
         Spacer(modifier = Modifier.height(16.dp))
@@ -1060,7 +1071,8 @@ private fun DnsCustomEditor(
             placeholder = "https://",
             onChange = { v4, v6 ->
                 onDraftChange(draft.copy(localDohUrlsIpv4 = v4, localDohUrlsIpv6 = v6))
-            }
+            },
+            note = { dnsResolverPostQuantumLabel(it) },
         )
 
         Spacer(modifier = Modifier.height(16.dp))
@@ -1238,6 +1250,8 @@ private fun ServerListGroup(
     validate: (String) -> Boolean,
     placeholder: String,
     onChange: (List<String>, List<String>) -> Unit,
+    // the line under a value, or null for none
+    note: @Composable (String) -> String? = { null },
 ) {
     SettingsGroup(title = title) {
 
@@ -1246,7 +1260,8 @@ private fun ServerListGroup(
             values = ipv4,
             validate = validate,
             placeholder = placeholder,
-            onChange = { onChange(it, ipv6) }
+            onChange = { onChange(it, ipv6) },
+            note = note,
         )
 
         Spacer(modifier = Modifier.height(12.dp))
@@ -1256,7 +1271,8 @@ private fun ServerListGroup(
             values = ipv6,
             validate = validate,
             placeholder = placeholder,
-            onChange = { onChange(ipv4, it) }
+            onChange = { onChange(ipv4, it) },
+            note = note,
         )
 
     }
@@ -1272,6 +1288,9 @@ private fun EditableValueList(
     validate: (String) -> Boolean,
     placeholder: String,
     onChange: (List<String>) -> Unit,
+    // the line under a value, or null for none: the post-quantum label of a
+    // DoH server
+    note: @Composable (String) -> String? = { null },
 ) {
 
     var newValue by rememberSaveable(stateSaver = TextFieldValue.Saver) { mutableStateOf(TextFieldValue("")) }
@@ -1297,12 +1316,21 @@ private fun EditableValueList(
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                Text(
-                    value,
-                    style = TextStyle(fontSize = 13.sp, fontFamily = FontFamily.Monospace),
-                    color = TextPrimary,
-                    modifier = Modifier.weight(1f)
-                )
+                Column(modifier = Modifier.weight(1f)) {
+                    Text(
+                        value,
+                        style = TextStyle(fontSize = 13.sp, fontFamily = FontFamily.Monospace),
+                        color = TextPrimary,
+                    )
+                    val valueNote = note(value)
+                    if (valueNote != null) {
+                        Text(
+                            valueNote,
+                            style = MaterialTheme.typography.bodySmall,
+                            color = TextMuted
+                        )
+                    }
+                }
                 Icon(
                     Icons.Filled.Clear,
                     contentDescription = stringResource(id = R.string.remove),

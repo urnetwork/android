@@ -647,6 +647,7 @@
     <string name="dns_lookups_empty">연결 중에 DNS 조회가 여기에 표시됩니다.</string>
     <string name="dns_lookups_note">이 기기에만 몇 분 동안 보관되며 어디로도 전송되지 않습니다.</string>
     <string name="dns_lookups_title">최근 조회</string>
+    <string name="dns_not_post_quantum">포스트 양자 암호화 미사용</string>
     <string name="dns_over_https">DNS over HTTPS</string>
     <string name="dns_personal_id_block_response">%1$s에서 차단 응답을 제로 IP(0.0.0.0, 기본값) 또는 NXDOMAIN으로 유지하세요. REFUSED 등 다른 응답은 장애처럼 보입니다.</string>
     <string name="dns_personal_id_dashboard_link">%1$s 대시보드 열기</string>

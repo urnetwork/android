@@ -647,6 +647,7 @@
     <string name="dns_lookups_empty">连接后，DNS 查询会显示在这里。</string>
     <string name="dns_lookups_note">仅在此设备上保留几分钟，绝不会发送到任何地方。</string>
     <string name="dns_lookups_title">最近的查询</string>
+    <string name="dns_not_post_quantum">无后量子加密</string>
     <string name="dns_over_https">DNS over HTTPS</string>
     <string name="dns_personal_id_block_response">请在 %1$s 中将拦截响应保持为零 IP（0.0.0.0，默认）或 NXDOMAIN。REFUSED 等其他响应看起来像服务中断。</string>
     <string name="dns_personal_id_dashboard_link">打开您的 %1$s 控制台</string>

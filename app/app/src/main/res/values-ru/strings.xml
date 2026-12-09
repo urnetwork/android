@@ -647,6 +647,7 @@
     <string name="dns_lookups_empty">DNS-запросы появятся здесь при подключении.</string>
     <string name="dns_lookups_note">Хранятся только на этом устройстве несколько минут. Никуда не отправляются.</string>
     <string name="dns_lookups_title">Недавние запросы</string>
+    <string name="dns_not_post_quantum">Без постквантового шифрования</string>
     <string name="dns_over_https">DNS через HTTPS</string>
     <string name="dns_personal_id_block_response">В %1$s оставьте ответ на блокировку «нулевой IP» (0.0.0.0, по умолчанию) или NXDOMAIN. REFUSED и другие ответы выглядят как сбой.</string>
     <string name="dns_personal_id_dashboard_link">Открыть панель управления %1$s</string>

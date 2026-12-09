@@ -647,6 +647,7 @@
     <string name="dns_lookups_empty">Οι αναζητήσεις DNS εμφανίζονται εδώ όταν είστε συνδεδεμένοι.</string>
     <string name="dns_lookups_note">Διατηρούνται μόνο σε αυτήν τη συσκευή για λίγα λεπτά. Δεν αποστέλλονται πουθενά.</string>
     <string name="dns_lookups_title">Πρόσφατες αναζητήσεις</string>
+    <string name="dns_not_post_quantum">Χωρίς μετακβαντική κρυπτογράφηση</string>
     <string name="dns_over_https">DNS μέσω HTTPS</string>
     <string name="dns_personal_id_block_response">Στο %1$s, αφήστε την απόκριση αποκλεισμού σε μηδενική IP (0.0.0.0, η προεπιλογή) ή NXDOMAIN. Το REFUSED και άλλες αποκρίσεις μοιάζουν με διακοπή λειτουργίας.</string>
     <string name="dns_personal_id_dashboard_link">Άνοιγμα πίνακα ελέγχου %1$s</string>

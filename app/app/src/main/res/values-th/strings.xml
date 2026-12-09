@@ -647,6 +647,7 @@
     <string name="dns_lookups_empty">การค้นหา DNS จะแสดงที่นี่ขณะเชื่อมต่อ</string>
     <string name="dns_lookups_note">เก็บไว้ในอุปกรณ์นี้เท่านั้นเป็นเวลาไม่กี่นาที และจะไม่ถูกส่งไปที่ใด</string>
     <string name="dns_lookups_title">การค้นหาล่าสุด</string>
+    <string name="dns_not_post_quantum">ไม่มีการเข้ารหัสแบบโพสต์ควอนตัม</string>
     <string name="dns_over_https">DNS ผ่าน HTTPS</string>
     <string name="dns_personal_id_block_response">ใน %1$s ให้ตั้งการตอบกลับเมื่อบล็อกเป็น IP ศูนย์ (0.0.0.0 ซึ่งเป็นค่าเริ่มต้น) หรือ NXDOMAIN ส่วน REFUSED และการตอบกลับอื่นจะดูเหมือนบริการขัดข้อง</string>
     <string name="dns_personal_id_dashboard_link">เปิดแดชบอร์ด %1$s ของคุณ</string>
