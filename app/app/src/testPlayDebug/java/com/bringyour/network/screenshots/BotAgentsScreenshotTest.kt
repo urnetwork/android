@@ -1,5 +1,7 @@
 package com.bringyour.network.screenshots
 
+import androidx.compose.ui.test.hasScrollToIndexAction
+import androidx.compose.ui.test.performScrollToKey
 import com.bringyour.network.ui.TopLevelScaffoldRoutes
 import com.bringyour.network.ui.bot.BotAgentCount
 import com.bringyour.network.ui.bot.BotAssurance
@@ -51,7 +53,8 @@ import org.robolectric.annotation.Config
  * with the label of who receives it. On the expanded window the feed shows
  * beside the run (T1). At the compact width alone, the @mention picker open
  * over the input; the card of one agent at the compact and expanded widths,
- * each of its runs with Switch, which opens its session in the run (T1).
+ * and at the compact width scrolled to its runs, each with Switch, which
+ * opens its session in the run (T1).
  * The content is drawn from a fixed state, not the sdk: the view model's
  * agents() is the ScreenModel tests' to cover.
  */
@@ -84,6 +87,10 @@ class BotAgentsScreenshotTest : ScreenshotTest() {
     @Test
     @Config(qualifiers = WindowSizes.EXPANDED)
     fun anAgentsCardExpanded() = card("agents-card-expanded")
+
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun anAgentsCardAtItsRuns() = card("agents-card-runs-compact", scrollTo = "runs")
 
     private val settings = BotAgentsSettings.default()
 
@@ -287,7 +294,8 @@ class BotAgentsScreenshotTest : ScreenshotTest() {
         me = "me",
     )
 
-    private fun card(name: String) {
+    // [scrollTo] is the key of the card's section scrolled into view first
+    private fun card(name: String, scrollTo: String? = null) {
         compose.setContent {
             AppWindow(viewModels, TopLevelScaffoldRoutes.BOT_CONTAINER) {
                 BotAgentCardFrame(
@@ -295,6 +303,7 @@ class BotAgentsScreenshotTest : ScreenshotTest() {
                 )
             }
         }
+        if (scrollTo != null) compose.onNode(hasScrollToIndexAction()).performScrollToKey(scrollTo)
         compose.captureWindow(name)
     }
 }
