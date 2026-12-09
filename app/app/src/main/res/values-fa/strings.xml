@@ -1197,7 +1197,7 @@
     <string name="points_short">%1$s امتیاز</string>
     <string name="post_quantum_encryption">رمزنگاری پساکوانتومی</string>
     <string name="post_quantum_encryption_fallback_note">حالت جایگزین فعال است (موقت)</string>
-    <string name="post_quantum_identity">هویت پساکوانتومی ارائه‌دهنده</string>
+    <string name="post_quantum_identity">کلید هویت</string>
     <string name="post_quantum_identity_explanation">کلید هویت ارائه‌دهندهٔ شما به‌صورت محلی روی این دستگاه ذخیره می‌شود. اگر کلید هر یک از همتاها با کلیدی که به‌صورت محلی برایش ذخیره شده متفاوت به نظر برسد، یعنی نمی‌توان به اپراتور شبکه اعتماد کرد.</string>
     <string name="post_quantum_no_exits">در حال حاضر هیچ خروجی پساکوانتومی در %1$s وجود ندارد</string>
     <string name="post_quantum_no_exits_pick_location">انتخاب مکان دیگر</string>

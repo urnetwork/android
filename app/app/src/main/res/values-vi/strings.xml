@@ -1197,7 +1197,7 @@
     <string name="points_short">%1$s điểm</string>
     <string name="post_quantum_encryption">Mã hóa hậu lượng tử</string>
     <string name="post_quantum_encryption_fallback_note">Đã bật dự phòng (tạm thời)</string>
-    <string name="post_quantum_identity">Danh tính nhà cung cấp hậu lượng tử</string>
+    <string name="post_quantum_identity">Khóa danh tính</string>
     <string name="post_quantum_identity_explanation">Khóa danh tính nhà cung cấp của bạn được lưu cục bộ trên thiết bị này. Nếu khóa của bất kỳ nút ngang hàng nào khác với khóa đã lưu cục bộ, điều đó có nghĩa là không thể tin tưởng nhà vận hành mạng.</string>
     <string name="post_quantum_no_exits">Hiện không có điểm thoát hậu lượng tử tại %1$s</string>
     <string name="post_quantum_no_exits_pick_location">Chọn vị trí khác</string>

@@ -1197,7 +1197,7 @@
     <string name="points_short">%1$s점</string>
     <string name="post_quantum_encryption">포스트 양자 암호화</string>
     <string name="post_quantum_encryption_fallback_note">폴백 사용 중 (임시)</string>
-    <string name="post_quantum_identity">포스트 양자 제공업체 신원</string>
+    <string name="post_quantum_identity">신원 키</string>
     <string name="post_quantum_identity_explanation">제공업체 신원 키는 이 기기에 로컬로 저장됩니다. 어떤 피어의 키가 로컬에 저장된 키와 다르게 표시되면 네트워크 운영자를 신뢰할 수 없다는 뜻입니다.</string>
     <string name="post_quantum_no_exits">현재 %1$s에는 포스트 양자 출구가 없습니다</string>
     <string name="post_quantum_no_exits_pick_location">다른 위치 선택</string>

@@ -1197,7 +1197,7 @@
     <string name="points_short">%1$s คะแนน</string>
     <string name="post_quantum_encryption">การเข้ารหัสแบบโพสต์ควอนตัม</string>
     <string name="post_quantum_encryption_fallback_note">เปิดใช้โหมดสำรอง (ชั่วคราว)</string>
-    <string name="post_quantum_identity">ข้อมูลระบุตัวตนผู้ให้บริการแบบโพสต์ควอนตัม</string>
+    <string name="post_quantum_identity">คีย์ระบุตัวตน</string>
     <string name="post_quantum_identity_explanation">คีย์ระบุตัวตนผู้ให้บริการของคุณถูกเก็บไว้ในเครื่องนี้ หากคีย์ของเพียร์ใดแตกต่างจากคีย์ที่เก็บไว้ในเครื่อง แสดงว่าผู้ดำเนินการเครือข่ายไม่น่าเชื่อถือ</string>
     <string name="post_quantum_no_exits">ขณะนี้ไม่มีทางออกแบบโพสต์ควอนตัมใน %1$s</string>
     <string name="post_quantum_no_exits_pick_location">เลือกตำแหน่งอื่น</string>

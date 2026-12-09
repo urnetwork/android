@@ -1197,7 +1197,7 @@
     <string name="points_short">Pointi %1$s</string>
     <string name="post_quantum_encryption">Usimbaji fiche wa baada ya kwantamu</string>
     <string name="post_quantum_encryption_fallback_note">Mbadala umewashwa (kwa muda)</string>
-    <string name="post_quantum_identity">Utambulisho wa mtoa huduma wa baada ya kwantamu</string>
+    <string name="post_quantum_identity">Ufunguo wa utambulisho</string>
     <string name="post_quantum_identity_explanation">Ufunguo wako wa utambulisho wa mtoa huduma huhifadhiwa ndani ya kifaa hiki. Ikiwa ufunguo wa mshirika yeyote unaonekana tofauti na ufunguo wake uliohifadhiwa ndani ya kifaa, inamaanisha mwendeshaji wa mtandao hawezi kuaminiwa.</string>
     <string name="post_quantum_no_exits">Hakuna njia za kutoka za baada ya kwantamu katika %1$s kwa sasa</string>
     <string name="post_quantum_no_exits_pick_location">Chagua eneo lingine</string>
