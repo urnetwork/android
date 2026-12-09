@@ -24,10 +24,11 @@ internal sealed interface BotSessionPart<out T> {
     data class Ready<T>(val value: T) : BotSessionPart<T>
 }
 
-/** T10 over T9: one session's Switch, ContinuePlan's answer shown before Continue is asked. */
+/** T10 over T9 or T8: one session's Switch, ContinuePlan's answer shown before Continue is asked. */
 internal data class BotSwitchUi(
-    // the row it was opened from
+    // the row it was opened from, or the agent whose card named the run
     val label: String,
+    // where it last ran: the row's, then the plan's writer once the plan answers
     val here: Boolean,
     // what the plan shown is for, and what Switch sends
     val spec: BotSessionSpec,
@@ -41,6 +42,8 @@ internal data class BotSwitchUi(
     val switching: Boolean = false,
     // Continue failed: the sdk's words, "" for none
     val failed: String? = null,
+    // opened from an agent's card (T8) for one of its runs: which session holds the run is read before anything else
+    val resolving: Boolean = false,
 ) {
     // the model the old run used: the plan's own where no other was chosen
     val oldModel: String
@@ -68,20 +71,21 @@ internal data class BotSessionListUi(
     val switch: BotSwitchUi? = null,
     // the models T10 offers, null until read
     val models: BotModels? = null,
-    // an agent of this device's Harness the person chose: T1 takes it as its session, then T9 closes
+    // an agent of this device's Harness the person chose: T1 takes it as its session, then the page closes
     val selected: String? = null,
 ) {
     override fun toString(): String = "BotSessionListUi"
 }
 
 /**
- * The Bot's sessions (T9), Switch (T10) and this device's harness (T2):
- * main-thread confined, over [BotSessionListController]s that
- * BotSessionListViewModel opens per Sidecar and sign-in. A page's reads are
- * taken when it shows and when the person asks again, never polled: Runs
- * with no query runs the storage view, which syncs the history and checks
- * its caps (§24.10). An answer to a binding that has gone is dropped, and a
- * new binding forgets everything the last one showed.
+ * The Bot's sessions (T9), Switch (T10) and this device's harness (T2), and
+ * the session of a run an agent's card (T8) opens: main-thread confined, over
+ * [BotSessionListController]s that BotSessionListViewModel opens per Sidecar
+ * and sign-in. A page's reads are taken when it shows, when the person asks
+ * again and when the person opens a run from a card, never polled: Runs with
+ * no query runs the storage view, which syncs the history and checks its
+ * caps (§24.10). An answer to a binding that has gone is dropped, and a new
+ * binding forgets everything the last one showed.
  */
 internal class BotSessionListScreenModel(
     // runs a block on the main thread
@@ -106,6 +110,13 @@ internal class BotSessionListScreenModel(
     // which ask of a plan an answer is for
     private var planAsk = 0L
 
+    // each kind's reads, counted as they are asked, and the count of the newest one answered
+    private val readsAsked = mutableMapOf<Read, Long>()
+    private val readsAnswered = mutableMapOf<Read, Long>()
+
+    // a run an agent's card (T8) opened, waiting for Runs and Agents() asked after it to say which session holds it
+    private var opening: Opening? = null
+
     /**
      * The host's state and the binding it reads under: [next] identifies a
      * Sidecar under one sign-in, null where none is open or signed in, and
@@ -126,7 +137,11 @@ internal class BotSessionListScreenModel(
             // what the screen holds shows over a background, under the host's words; otherwise it goes
             forget()
         }
-        if (running && !was) readAll()
+        if (running && !was) {
+            readAll()
+            // a run opened before the sidecar paused is placed by what is read now
+            opening?.let { readFor(it.runId) }
+        }
         render()
     }
 
@@ -166,6 +181,22 @@ internal class BotSessionListScreenModel(
         }
     }
 
+    /**
+     * An agent's card (T8) opened [runId], one of the runs of the agent
+     * [label]: the run's session, the run itself or the newest run that
+     * continues it, becomes T1's where an agent of this device's Harness holds
+     * it, and T10 opens for it otherwise, ContinuePlan's answer shown first as
+     * from T9. Which session holds the run, and which agent holds that, is
+     * read anew: Runs and Agents() asked after this call answer it, the sheet
+     * saying it reads them until then.
+     */
+    fun openRun(runId: String, label: String) {
+        if (!running || runId.isEmpty() || ui.switch?.switching == true) return
+        planAsk += 1
+        ui = ui.copy(switch = BotSwitchUi(label = label, here = false, spec = BotSessionSpec(runId), resolving = true))
+        readFor(runId)
+    }
+
     /** T1 took the selected agent. */
     fun selectedTaken() {
         ui = ui.copy(selected = null)
@@ -174,7 +205,7 @@ internal class BotSessionListScreenModel(
     /** The list of models this device may use, opened or closed under the model. */
     fun toggleModels() {
         val sheet = ui.switch ?: return
-        if (sheet.switching) return
+        if (sheet.switching || sheet.resolving) return
         ui = ui.copy(switch = sheet.copy(choosing = !sheet.choosing))
         if (!sheet.choosing) read(Read.MODELS)
     }
@@ -182,7 +213,7 @@ internal class BotSessionListScreenModel(
     /** The person chose the model the session goes on with: the plan is read again for it. */
     fun chooseModel(name: String) {
         val sheet = ui.switch ?: return
-        if (sheet.switching || name.isEmpty()) return
+        if (sheet.switching || sheet.resolving || name.isEmpty()) return
         val spec = sheet.spec.copy(model = name)
         ui = ui.copy(switch = sheet.copy(spec = spec, plan = null, refusal = null, choosing = false, failed = null))
         plan(spec)
@@ -193,6 +224,7 @@ internal class BotSessionListScreenModel(
         // a Continue under way can't be taken back: the sheet stays until it answers
         if (sheet.switching) return
         planAsk += 1
+        opening = null
         ui = ui.copy(switch = null)
     }
 
@@ -236,14 +268,69 @@ internal class BotSessionListScreenModel(
         generation += 1
         reading.clear()
         readAgain.clear()
+        opening = null
     }
 
     private fun openSwitch(row: BotSessionRow) {
         if (!running) return
+        opening = null
         val spec = BotSessionSpec(row.runId)
         ui = ui.copy(switch = BotSwitchUi(label = row.label, here = row.here, spec = spec))
         read(Read.MODELS)
         plan(spec)
+    }
+
+    /**
+     * The opened run's session, once Runs and Agents() asked after the card
+     * opened it have answered: T1 takes the agent of this device's Harness
+     * that holds the session; else T10 opens for the session's newest run,
+     * or for the run itself where the history lists neither. Where Agents()
+     * couldn't be read or no Harness is open, or the history couldn't be read
+     * for a run no agent here holds, the sheet says it can't be switched
+     * into: nothing is guessed from an older read.
+     */
+    private fun resolveOpening() {
+        val waiting = opening ?: return
+        // nothing is opened while the sidecar doesn't run: the reads are asked again when it does
+        if (!running) return
+        val runsDone = (readsAnswered[Read.RUNS] ?: 0) > waiting.runsAfter
+        val agentsDone = (readsAnswered[Read.AGENTS] ?: 0) > waiting.agentsAfter
+        if (!runsDone || !agentsDone) return
+        opening = null
+        val sheet = ui.switch?.takeIf { it.resolving && it.spec.runId == waiting.runId } ?: return
+        val held = (agents as? BotSessionPart.Ready)?.value
+        val listed = (runs as? BotSessionPart.Ready)?.value
+        if (held == null) {
+            ui = ui.copy(switch = sheet.copy(resolving = false, refusal = ""))
+            return
+        }
+        // with no history, an agent here that runs the very run is still found
+        val rows = botSessionRows(listed.orEmpty(), held, currentAgent, controller?.device.orEmpty())
+        val row = botSessionRowFor(rows, listed.orEmpty(), waiting.runId)
+        val agentId = row?.agentId
+        when {
+            agentId != null -> ui = ui.copy(switch = null, selected = agentId)
+            listed == null -> ui = ui.copy(switch = sheet.copy(resolving = false, refusal = ""))
+            row != null -> openSwitch(row)
+            else -> {
+                ui = ui.copy(switch = sheet.copy(resolving = false))
+                read(Read.MODELS)
+                plan(sheet.spec)
+            }
+        }
+    }
+
+    // [runId] waits for Runs and Agents() asked from now on: only they say where it is
+    private fun readFor(runId: String) {
+        opening = Opening(runId, runsAfter = readsAsked[Read.RUNS] ?: 0, agentsAfter = readsAsked[Read.AGENTS] ?: 0)
+        read(Read.RUNS)
+        read(Read.AGENTS)
+    }
+
+    // where the session last ran: the plan's writer where it and this device's id are known, else what was shown
+    private fun hereOf(plan: BotSessionPlan, shown: Boolean): Boolean {
+        val device = controller?.device.orEmpty()
+        return if (plan.writer.isEmpty() || device.isEmpty()) shown else plan.writer == device
     }
 
     private fun plan(spec: BotSessionSpec) {
@@ -257,7 +344,8 @@ internal class BotSessionListScreenModel(
                 val sheet = ui.switch?.takeIf { it.spec == spec } ?: return@post
                 ui = ui.copy(
                     switch = when (answer) {
-                        is BotRead.Ok -> answer.value?.let { sheet.copy(plan = it, refusal = null) } ?: sheet.copy(refusal = "")
+                        is BotRead.Ok -> answer.value?.let { sheet.copy(plan = it, refusal = null, here = hereOf(it, sheet.here)) }
+                            ?: sheet.copy(refusal = "")
                         is BotRead.Failed -> sheet.copy(refusal = botSanitize(answer.message))
                     },
                 )
@@ -280,12 +368,16 @@ internal class BotSessionListScreenModel(
         }
         reading += kind
         val asked = generation
+        val number = (readsAsked[kind] ?: 0) + 1
+        readsAsked[kind] = number
         val done: (() -> Unit) -> Unit = { apply ->
             post {
                 if (asked == generation) {
                     reading -= kind
+                    readsAnswered[kind] = number
                     apply()
                     render()
+                    resolveOpening()
                     if (readAgain.remove(kind)) read(kind)
                 }
             }
@@ -312,6 +404,7 @@ internal class BotSessionListScreenModel(
         runs = BotSessionPart.Loading
         agents = BotSessionPart.Loading
         planAsk += 1
+        opening = null
         ui = BotSessionListUi()
     }
 
@@ -345,6 +438,11 @@ internal class BotSessionListScreenModel(
     }
 
     private enum class Read { RUNS, AGENTS, MODELS }
+
+    // a run a card opened, and the reads of each kind asked before it, whose answers can't say where it is now
+    private class Opening(val runId: String, val runsAfter: Long, val agentsAfter: Long) {
+        override fun toString(): String = "Opening"
+    }
 
     companion object {
         const val PAGE_LIST = "list"

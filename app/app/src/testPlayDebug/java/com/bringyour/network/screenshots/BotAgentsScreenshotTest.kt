@@ -50,7 +50,8 @@ import org.robolectric.annotation.Config
  * status, a summary, a launch and a message between agents), and the chat
  * with the label of who receives it. On the expanded window the feed shows
  * beside the run (T1). At the compact width alone, the @mention picker open
- * over the input; the card of one agent at the compact and expanded widths.
+ * over the input; the card of one agent at the compact and expanded widths,
+ * each of its runs with Switch, which opens its session in the run (T1).
  * The content is drawn from a fixed state, not the sdk: the view model's
  * agents() is the ScreenModel tests' to cover.
  */
@@ -106,6 +107,7 @@ class BotAgentsScreenshotTest : ScreenshotTest() {
         override fun retry() = Unit
         override fun openAgent(name: String) = Unit
         override fun message(name: String) = Unit
+        override fun openRun(run: String) = Unit
     }
 
     private val noRunActions = object : BotRunActions {

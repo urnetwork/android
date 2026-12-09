@@ -444,10 +444,10 @@ private fun BotSessionsChip(text: String, color: Color, modifier: Modifier = Mod
     )
 }
 
-/** T10 over T9, as a sheet. */
+/** T10 over T9, or over the agent's card (T8) a run was opened from, as a sheet. */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-private fun BotSwitchSheet(sheet: BotSwitchUi, models: BotModels?, settings: BotSessionListSettings, actions: BotSessionListActions) {
+internal fun BotSwitchSheet(sheet: BotSwitchUi, models: BotModels?, settings: BotSessionListSettings, actions: BotSessionListActions) {
     FoldSafeModalBottomSheet(onDismissRequest = actions::dismissSwitch, containerColor = SheetBlack) {
         Column(
             modifier = Modifier

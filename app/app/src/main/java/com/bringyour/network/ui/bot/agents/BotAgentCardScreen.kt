@@ -67,6 +67,9 @@ internal interface BotAgentCardActions {
 
     // T5's chat, addressed to this agent
     fun message(name: String)
+
+    // the run's session in the run screen (T1): taken where this device's Harness holds it, else Switch (T10) for it
+    fun openRun(run: String)
 }
 
 /**
@@ -234,7 +237,7 @@ private fun BotAgentCardBody(card: BotAgentCardUi.Ready, nowMillis: Long, action
                             // no Harness open on this device (T1 opens it): nothing to read runs through
                             listed == null -> BotCardQuiet(stringResource(id = R.string.sidecar_state_unavailable))
                             listed.isEmpty() -> BotCardQuiet(stringResource(id = R.string.bot_agent_no_runs))
-                            else -> for (run in listed) BotCardRun(run, nowMillis)
+                            else -> for (run in listed) BotCardRun(run, nowMillis, actions)
                         }
                     }
                 }
@@ -377,15 +380,19 @@ private fun BotCardStarted(agent: BotAgent, actions: BotAgentCardActions) {
     }
 }
 
+// a run, with Switch, which opens its session in the run screen (T1), through T10 where this device's Harness doesn't hold it
 @Composable
-private fun BotCardRun(run: BotAgentRun, nowMillis: Long) {
+private fun BotCardRun(run: BotAgentRun, nowMillis: Long, actions: BotAgentCardActions) {
     val about = listOfNotNull(
         stringResource(id = R.string.bot_agent_run_open).takeIf { run.open },
         pluralStringResource(id = R.plurals.bot_agent_run_entries, count = run.nodeCount, run.nodeCount),
         run.model.takeIf { it.isNotEmpty() },
     )
-    Column {
-        Text(botAgentsAgo(run.firstMillis, nowMillis), style = MaterialTheme.typography.bodyMedium, color = OffWhite)
-        Text(about.joinToString(" · "), style = MaterialTheme.typography.labelSmall, color = TextMuted, maxLines = 1, overflow = TextOverflow.Ellipsis)
+    Row(verticalAlignment = Alignment.CenterVertically) {
+        Column(modifier = Modifier.weight(1f).semantics(mergeDescendants = true) {}) {
+            Text(botAgentsAgo(run.firstMillis, nowMillis), style = MaterialTheme.typography.bodyMedium, color = OffWhite)
+            Text(about.joinToString(" · "), style = MaterialTheme.typography.labelSmall, color = TextMuted, maxLines = 1, overflow = TextOverflow.Ellipsis)
+        }
+        TextButton(onClick = { actions.openRun(run.run) }) { Text(stringResource(id = R.string.bot_sessions_switch)) }
     }
 }

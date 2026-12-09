@@ -114,6 +114,54 @@ class BotSessionListPresentationTest {
     }
 
     @Test
+    fun aRunACardOpensIsInTheSessionOfItsNewestContinuation() {
+        val runs = listOf(
+            run("r4", last = 40),
+            run("r3", continues = "r2", last = 30),
+            run("r2", continues = "r1", last = 20),
+            run("r1", last = 10),
+        )
+        val rows = botSessionRows(runs, listOf(), null, here)
+        assertEquals(listOf("r4", "r3"), rows.map { it.runId })
+        // any run of a conversation is in its newest run's session
+        for (id in listOf("r1", "r2", "r3")) assertEquals(id, "r3", botSessionRowFor(rows, runs, id)?.runId)
+        assertEquals("r4", botSessionRowFor(rows, runs, "r4")?.runId)
+        assertNull(botSessionRowFor(rows, runs, "r9"))
+    }
+
+    @Test
+    fun aRunThisHarnessHoldsIsItsOwnSessionThoughANewerRunContinuesIt() {
+        val runs = listOf(run("r2", continues = "r1", last = 20), run("r1", last = 10))
+        val rows = botSessionRows(runs, listOf(agent("a1", run = "r1")), null, here)
+        assertEquals("a1", botSessionRowFor(rows, runs, "r1")?.agentId)
+        assertNull(botSessionRowFor(rows, runs, "r2")?.agentId)
+    }
+
+    @Test
+    fun aBranchedConversationOpensItsNewestBranch() {
+        val runs = listOf(
+            run("r3", continues = "r1", last = 30),
+            run("r2", continues = "r1", last = 20),
+            run("r1", last = 10),
+        )
+        val rows = botSessionRows(runs, listOf(), null, here)
+        assertEquals(listOf("r3", "r2"), rows.map { it.runId })
+        assertEquals("r3", botSessionRowFor(rows, runs, "r1")?.runId)
+    }
+
+    @Test
+    fun aLoopInWhatTheRecordSaysEndsTheWalk() {
+        val runs = listOf(run("r2", continues = "r1", last = 20), run("r1", continues = "r2", last = 10), run("r5", last = 5))
+        val rows = botSessionRows(runs, listOf(), null, here)
+        // each continues the other, so neither is listed, and the walk from a listed run ends
+        assertEquals(listOf("r5"), rows.map { it.runId })
+        assertNull(botSessionRowFor(rows, runs, "r1"))
+        val looped = listOf(row("r2", 20)) + rows
+        assertEquals("r2", botSessionRowFor(looped, runs, "r1")?.runId)
+        assertNull(botSessionRowFor(looped, runs, "r9"))
+    }
+
+    @Test
     fun aShortListIsOneGroupWithNoHeading() {
         val rows = (1..settings.plainRowCount).map { row("r$it", millisOf(today.minusDays(it.toLong()))) }
         val groups = botSessionGroups(rows, today, zone, settings)

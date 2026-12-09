@@ -107,6 +107,29 @@ internal fun botSessionRows(
     return unlisted + history
 }
 
+/**
+ * The row of T9 whose session holds [runId], a run another page names (an
+ * agent's card, T8): the run's own row where it has one, else the newest row
+ * whose run continues it through any number of continuations, since a run
+ * and its continuations are one session. Null where no listed run is it or
+ * continues it.
+ */
+internal fun botSessionRowFor(rows: List<BotSessionRow>, runs: List<BotSessionRun>, runId: String): BotSessionRow? {
+    rows.firstOrNull { it.runId == runId }?.let { return it }
+    val continues = runs.associate { it.runId to it.continues }
+    return rows.firstOrNull { row ->
+        var at = continues[row.runId]
+        var steps = 0
+        // no chain is longer than the runs listed, so a loop in what the record says ends the walk
+        while (at != null && steps < runs.size) {
+            if (at == runId) return@firstOrNull true
+            at = continues[at]
+            steps += 1
+        }
+        false
+    }
+}
+
 private fun botSessionRow(
     runId: String,
     label: String,

@@ -12,6 +12,7 @@ import androidx.navigation.toRoute
 import androidx.window.core.layout.WindowSizeClass
 import com.bringyour.network.ui.NavigationAnimations
 import com.bringyour.network.ui.Route
+import com.bringyour.network.ui.bot.sessions.BotSessionOpener
 import com.bringyour.network.ui.components.LocalWindowLayout
 import kotlinx.serialization.Serializable
 
@@ -69,25 +70,30 @@ internal fun NavGraphBuilder.botAgentsScreens(navController: NavHostController) 
         val viewModel = botAgentsViewModel(navController)
         // on a wide window the chat is the pane beside the run, which Message returns to
         val besideTheRun = LocalWindowLayout.current.widthDp >= WindowSizeClass.WIDTH_DP_EXPANDED_LOWER_BOUND
-        BotAgentCardPage(
-            viewModel = viewModel,
-            name = name,
-            onBack = { navController.popBackStack() },
-            actions = object : BotAgentCardActions {
-                override fun retry() = viewModel.retryAgent()
+        // a run's session opens in the run screen (T1), through Switch (T10) where this device's Harness doesn't hold it
+        BotSessionOpener(navController) { open ->
+            BotAgentCardPage(
+                viewModel = viewModel,
+                name = name,
+                onBack = { navController.popBackStack() },
+                actions = object : BotAgentCardActions {
+                    override fun retry() = viewModel.retryAgent()
 
-                override fun openAgent(name: String) {
-                    navController.navigate(BotAgentCardRoute(name))
-                }
+                    override fun openAgent(name: String) {
+                        navController.navigate(BotAgentCardRoute(name))
+                    }
 
-                override fun message(name: String) {
-                    viewModel.messageAgent(name)
-                    if (navController.popBackStack(BotAgentsFeedRoute, inclusive = false)) return
-                    navController.popBackStack(Route.BotHome, inclusive = false)
-                    if (!besideTheRun) navController.navigate(BotAgentsFeedRoute)
-                }
-            },
-        )
+                    override fun message(name: String) {
+                        viewModel.messageAgent(name)
+                        if (navController.popBackStack(BotAgentsFeedRoute, inclusive = false)) return
+                        navController.popBackStack(Route.BotHome, inclusive = false)
+                        if (!besideTheRun) navController.navigate(BotAgentsFeedRoute)
+                    }
+
+                    override fun openRun(run: String) = open(run, name)
+                },
+            )
+        }
     }
 }
 

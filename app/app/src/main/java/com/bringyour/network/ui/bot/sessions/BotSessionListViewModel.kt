@@ -31,7 +31,8 @@ internal interface BotSessionListActions {
 }
 
 /**
- * The Bot's sessions (T9), Switch (T10) and harnesses (T2): binds
+ * The Bot's sessions (T9), Switch (T10) and harnesses (T2), and the session
+ * of a run an agent's card (T8) opens: binds
  * [BotSessionListScreenModel] to the sidecar host and the open Sidecar under
  * its current sign-in. Every call runs on a worker thread through the
  * Harness the run screen (T1) opened (BotHarnessHolder); a read is taken only
@@ -79,6 +80,9 @@ class BotSessionListViewModel @Inject constructor(
     internal fun setCurrent(agentId: String?) = model.setCurrent(agentId)
 
     internal fun selectedTaken() = model.selectedTaken()
+
+    /** An agent's card (T8) opened [runId], a run of the agent [label]: its session in T1, through T10 where it must. */
+    internal fun openRun(runId: String, label: String) = model.openRun(runId, label)
 
     private fun bind() {
         val state = host.state.value

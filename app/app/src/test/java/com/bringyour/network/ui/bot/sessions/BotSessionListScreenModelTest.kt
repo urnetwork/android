@@ -65,13 +65,13 @@ class BotSessionListScreenModelTest {
         model.setTarget(host, key) { FakeHarness(here).also { opened += it } }
     }
 
-    private fun run(id: String, device: String = elsewhere, label: String = "", last: Long = 1_000) = BotSessionRun(
+    private fun run(id: String, device: String = elsewhere, label: String = "", last: Long = 1_000, continues: String? = null) = BotSessionRun(
         runId = id,
         agentId = null,
         agentLabel = label,
         model = "gemma-4-12b",
         device = device,
-        continues = null,
+        continues = continues,
         firstMillis = 0,
         lastMillis = last,
         open = false,
@@ -456,6 +456,205 @@ class BotSessionListScreenModelTest {
         model.dismissSwitch()
         fake.answer("plan:r3:", BotRead.Ok(plan("r3")))
         drain()
+        assertNull(model.ui.switch)
+    }
+
+    // T8's runs (ui/bot/agents): a run an agent's card opens goes to its session
+
+    @Test
+    fun aRunACardOpensThatThisHarnessHoldsBecomesTheSessionWithNothingMoved() {
+        bind()
+        model.openRun("r2", "agent-a2")
+        val reading = model.ui.switch!!
+        assertTrue(reading.resolving)
+        assertEquals(BotSessionSpec("r2"), reading.spec)
+        assertEquals("agent-a2", reading.label)
+        assertFalse(reading.canSwitch)
+        assertEquals(listOf("runs", "agents"), fake.calls)
+        // while it reads, no model is chosen and no plan read
+        model.toggleModels()
+        model.chooseModel("other")
+        assertFalse(model.ui.switch!!.choosing)
+        assertEquals(BotSessionSpec("r2"), model.ui.switch!!.spec)
+
+        fake.answer("runs", BotRead.Ok(listOf(run("r1", device = here), run("r2"))))
+        drain()
+        // it waits for both reads
+        assertNull(model.ui.selected)
+        assertTrue(model.ui.switch!!.resolving)
+        fake.answer("agents", BotRead.Ok(listOf(agent("a1", run = "r1"), agent("a2", run = "r2"))))
+        drain()
+        assertEquals("a2", model.ui.selected)
+        assertNull(model.ui.switch)
+        assertEquals(listOf("runs", "agents"), fake.calls)
+    }
+
+    @Test
+    fun aRunACardOpensOpensSwitchForTheNewestRunOfItsSession() {
+        bind()
+        model.openRun("r1", "limiter-fix")
+        fake.answer("runs", BotRead.Ok(listOf(run("r3", label = "limiter-fix-2", continues = "r1"), run("r1", label = "limiter-fix"))))
+        fake.answer("agents", BotRead.Ok(listOf<BotHarnessAgent>()))
+        drain()
+        val sheet = model.ui.switch!!
+        assertFalse(sheet.resolving)
+        assertEquals(BotSessionSpec("r3"), sheet.spec)
+        assertEquals("limiter-fix-2", sheet.label)
+        assertTrue(fake.calls.containsAll(listOf("models", "plan:r3:")))
+        assertFalse(fake.calls.contains("plan:r1:"))
+        fake.answer("plan:r3:", BotRead.Ok(plan("r3")))
+        drain()
+        assertTrue(model.ui.switch!!.canSwitch)
+        model.switch()
+        fake.answer("continue:r3:", BotRead.Ok(BotSessionContinued("r4", "a9")))
+        drain()
+        assertNull(model.ui.switch)
+        assertEquals("a9", model.ui.selected)
+    }
+
+    @Test
+    fun anOpenedRunIsPlacedOnlyByReadsAskedAfterIt() {
+        bind()
+        model.show(BotSessionListScreenModel.PAGE_HARNESSES)
+        model.show(BotSessionListScreenModel.PAGE_LIST)
+        model.openRun("r2", "agent-a2")
+        // the reads under way were asked before it: each is asked again once it answers
+        assertEquals(1, fake.waiting("runs"))
+        assertEquals(1, fake.waiting("agents"))
+        fake.answer("runs", BotRead.Ok(listOf(run("r2"))))
+        fake.answer("agents", BotRead.Ok(listOf<BotHarnessAgent>()))
+        drain()
+        // the older reads say no agent here holds r2: nothing opens on them
+        assertTrue(model.ui.switch!!.resolving)
+        assertFalse(fake.calls.any { it.startsWith("plan:") })
+        assertEquals(1, fake.waiting("runs"))
+        assertEquals(1, fake.waiting("agents"))
+        fake.answer("runs", BotRead.Ok(listOf(run("r2"))))
+        fake.answer("agents", BotRead.Ok(listOf(agent("a2", run = "r2"))))
+        drain()
+        assertEquals("a2", model.ui.selected)
+        assertNull(model.ui.switch)
+    }
+
+    @Test
+    fun anOpenedRunWhoseAgentsOrHistoryCantBeReadCantBeSwitchedInto() {
+        bind()
+        model.openRun("r2", "agent-a2")
+        fake.answer("runs", BotRead.Ok(listOf(run("r2"))))
+        fake.answer("agents", BotRead.Failed("vault unreachable"))
+        drain()
+        val sheet = model.ui.switch!!
+        assertFalse(sheet.resolving)
+        assertEquals("", sheet.refusal)
+        assertFalse(sheet.canSwitch)
+        assertNull(model.ui.selected)
+
+        // no Harness open: the same
+        model.openRun("r2", "agent-a2")
+        fake.answer("runs", BotRead.Ok(null))
+        fake.answer("agents", BotRead.Ok(null))
+        drain()
+        assertEquals("", model.ui.switch!!.refusal)
+        assertNull(model.ui.selected)
+
+        // no history: an agent here that runs the very run is still taken, but no other is guessed
+        model.openRun("r2", "agent-a2")
+        fake.answer("runs", BotRead.Failed(""))
+        fake.answer("agents", BotRead.Ok(listOf(agent("a2", run = "r2"))))
+        drain()
+        assertEquals("a2", model.ui.selected)
+        model.selectedTaken()
+        model.openRun("r1", "agent-a1")
+        fake.answer("runs", BotRead.Failed(""))
+        fake.answer("agents", BotRead.Ok(listOf(agent("a2", run = "r2"))))
+        drain()
+        assertEquals("", model.ui.switch!!.refusal)
+        assertNull(model.ui.selected)
+        assertFalse(fake.calls.any { it.startsWith("plan:") || it.startsWith("continue:") })
+    }
+
+    @Test
+    fun anOpenedRunTheHistoryDoesNotListOpensSwitchForItself() {
+        bind()
+        model.openRun("r7", "limiter-fix")
+        fake.answer("runs", BotRead.Ok(listOf(run("r1"))))
+        fake.answer("agents", BotRead.Ok(listOf<BotHarnessAgent>()))
+        drain()
+        val sheet = model.ui.switch!!
+        assertFalse(sheet.resolving)
+        assertEquals(BotSessionSpec("r7"), sheet.spec)
+        assertEquals("limiter-fix", sheet.label)
+        assertTrue(fake.calls.containsAll(listOf("models", "plan:r7:")))
+    }
+
+    @Test
+    fun theSheetSaysWhereThePlanSaysTheSessionLastRan() {
+        bind()
+        model.openRun("r7", "limiter-fix")
+        fake.answer("runs", BotRead.Ok(listOf<BotSessionRun>()))
+        fake.answer("agents", BotRead.Ok(listOf<BotHarnessAgent>()))
+        drain()
+        assertFalse(model.ui.switch!!.here)
+        fake.answer("plan:r7:", BotRead.Ok(plan("r7").copy(writer = here)))
+        drain()
+        assertTrue(model.ui.switch!!.here)
+        // and on T9, a row's place gives way to the plan's
+        model.dismissSwitch()
+        showList()
+        assertTrue(row("r1").here)
+        model.choose(row("r3"))
+        fake.answer("plan:r3:", BotRead.Ok(plan("r3").copy(writer = here)))
+        drain()
+        assertTrue(model.ui.switch!!.here)
+    }
+
+    @Test
+    fun aDismissedOpeningOpensNothingWhenItsReadsAnswer() {
+        bind()
+        model.openRun("r2", "agent-a2")
+        model.dismissSwitch()
+        assertNull(model.ui.switch)
+        fake.answer("runs", BotRead.Ok(listOf(run("r2"))))
+        fake.answer("agents", BotRead.Ok(listOf(agent("a2", run = "r2"))))
+        drain()
+        assertNull(model.ui.selected)
+        assertNull(model.ui.switch)
+    }
+
+    @Test
+    fun aRunOpenedBeforeAPauseIsPlacedByWhatIsReadOnReturn() {
+        bind()
+        model.openRun("r2", "agent-a2")
+        model.setTarget(SidecarHostState.Paused, "s1") { error("the same binding opens nothing") }
+        fake.answer("runs", BotRead.Ok(listOf(run("r2"))))
+        fake.answer("agents", BotRead.Ok(listOf<BotHarnessAgent>()))
+        drain()
+        // nothing opens while the sidecar doesn't run, and nothing is opened from it
+        assertTrue(model.ui.switch!!.resolving)
+        assertFalse(fake.calls.any { it.startsWith("plan:") })
+        model.openRun("r9", "other")
+        assertEquals(BotSessionSpec("r2"), model.ui.switch!!.spec)
+
+        model.setTarget(SidecarHostState.Online, "s1") { error("the same binding opens nothing") }
+        assertEquals(1, fake.waiting("runs"))
+        assertEquals(1, fake.waiting("agents"))
+        fake.answer("runs", BotRead.Ok(listOf(run("r2"))))
+        fake.answer("agents", BotRead.Ok(listOf(agent("a2", run = "r2"))))
+        drain()
+        assertEquals("a2", model.ui.selected)
+        assertNull(model.ui.switch)
+    }
+
+    @Test
+    fun aSignOutDropsAnOpeningUnderWay() {
+        bind()
+        model.openRun("r2", "agent-a2")
+        model.setTarget(SidecarHostState.NotSignedIn, null, null)
+        assertNull(model.ui.switch)
+        fake.answer("runs", BotRead.Ok(listOf(run("r2"))))
+        fake.answer("agents", BotRead.Ok(listOf(agent("a2", run = "r2"))))
+        drain()
+        assertNull(model.ui.selected)
         assertNull(model.ui.switch)
     }
 
