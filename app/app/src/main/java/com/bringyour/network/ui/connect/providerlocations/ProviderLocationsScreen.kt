@@ -100,11 +100,11 @@ import kotlinx.coroutines.delay
  * in the top bar, matching the contract details screen.
  *
  * The selected row offers "Stay on this exit", as the sdk decides it
- * ([ProviderLocationsViewModel.stayOnExit]), which hands the provider's client
- * id location, through the row's extender when the stay pins it, to
- * [onStayOnExit]. [stayingClientId] is the client id of the current location
- * when it is one: the sdk reads the location itself, and a change of it draws
- * the rows again.
+ * ([ProviderLocationsViewModel.stays]), which hands the provider's client id
+ * location, through the row's extender when the stay pins it, to
+ * [onStayOnExit]. The view model reads the sdk's answers again on every
+ * refresh, selection and connect location change, and the screen draws what
+ * it read last.
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -115,13 +115,14 @@ fun ProviderLocationsScreen(
     getLocationColor: (String) -> Color,
     getLocationDataColor: (String) -> Color = getLocationColor,
     mockLocationSection: @Composable (() -> Unit)? = null,
-    stayingClientId: String? = null,
     onStayOnExit: ((ConnectLocation) -> Unit)? = null,
     viewModel: ProviderLocationsViewModel = hiltViewModel(),
     postQuantumIdentityViewModel: PostQuantumIdentityViewModel = hiltViewModel(),
 ) {
     val rows by viewModel.providerLocations.collectAsState()
     val selectedClientId by viewModel.selectedClientId.collectAsState()
+    val stays by viewModel.stays.collectAsState()
+    val stayingExtenderIp by viewModel.stayingExtenderIp.collectAsState()
     val listState = rememberLazyListState()
 
     // providers with an identity-verified e2e session, keyed by the same
@@ -233,11 +234,7 @@ fun ProviderLocationsScreen(
 
             if (rows.isEmpty()) {
                 // a stay pinned to an extender waits for the exit through it
-                val waitingExtenderIp = if (onStayOnExit != null) {
-                    remember(stayingClientId) { viewModel.stayingExtenderIp() }
-                } else {
-                    ""
-                }
+                val waitingExtenderIp = if (onStayOnExit != null) stayingExtenderIp else ""
                 Text(
                     if (waitingExtenderIp.isEmpty()) {
                         stringResource(R.string.provider_locations_empty)
@@ -266,11 +263,7 @@ fun ProviderLocationsScreen(
                         indexedLazyListKey("provider-location", index, row.clientId)
                     },
                 ) { _, row ->
-                    val stay = if (onStayOnExit != null) {
-                        remember(row, selectedClientId, stayingClientId) { viewModel.stayOnExit(row) }
-                    } else {
-                        null
-                    }
+                    val stay = if (onStayOnExit != null) stays[row.clientId] else null
                     val rowContent: @Composable () -> Unit = {
                         ProviderLocationRowItem(
                             row = row,
