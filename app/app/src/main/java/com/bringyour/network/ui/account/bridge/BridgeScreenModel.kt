@@ -28,6 +28,38 @@ internal class BridgeScreenModel(initialHost: SidecarHostState, private val inac
         private set
 
     private var source: BridgeScope? = null
+    var place by mutableStateOf<BridgePlace>(BridgePlace.Devices)
+        private set
+
+    fun navigate(next: BridgePlace) {
+        val live = source ?: return
+        if (!accepts(live)) return
+        val overview = (state as? BridgeState.Loaded)?.overview ?: return
+        if (next is BridgePlace.Device && overview.devices.none { it.sidecar == next.id }) return
+        if (next is BridgePlace.Blocked && (next.from != place || !displays(next.target) || overview.blocked(next.target) == null)) return
+        place = next
+    }
+
+    fun back(): Boolean {
+        if (place == BridgePlace.Devices) return false
+        place = (place as? BridgePlace.Blocked)?.from ?: BridgePlace.Devices
+        return true
+    }
+
+    fun endpoint(source: BridgeScope, target: BridgeTarget, action: BridgeEndpointAction): String? {
+        if (!accepts(source)) return null
+        if (!displays(target)) return null
+        val loaded = state as? BridgeState.Loaded ?: return null
+        if (loaded.reloadFailed) return null
+        return loaded.overview.endpoint(target, action)
+    }
+
+    private fun displays(target: BridgeTarget): Boolean = when (val visible = place) {
+        is BridgePlace.Device -> visible.id == target.deviceId
+        is BridgePlace.Endpoints -> (!visible.blockedOnly || target.entry.badge == "blocked") &&
+            (visible.kind == null || target.entry.kind == visible.kind)
+        BridgePlace.Devices, is BridgePlace.Blocked -> false
+    }
 
     fun begin(source: BridgeScope) {
         this.source = source
@@ -37,6 +69,7 @@ internal class BridgeScreenModel(initialHost: SidecarHostState, private val inac
     fun hide(host: BridgeState.Host, ownerChanged: Boolean = false) {
         source = null
         state = host
+        place = BridgePlace.Devices
         if (ownerChanged) scrollVersion += 1
     }
 
@@ -49,6 +82,10 @@ internal class BridgeScreenModel(initialHost: SidecarHostState, private val inac
             previous != null -> previous.copy(reloadFailed = true)
             else -> BridgeState.Failed
         }
+        val device = place as? BridgePlace.Device
+        if (overview != null && device != null && overview.devices.none { it.sidecar == device.id }) place = BridgePlace.Devices
+        val blocked = place as? BridgePlace.Blocked
+        if (overview != null && blocked != null && overview.blocked(blocked.target) == null) place = BridgePlace.Devices
         return true
     }
 

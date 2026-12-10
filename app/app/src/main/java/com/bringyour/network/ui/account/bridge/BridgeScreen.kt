@@ -2,7 +2,12 @@ package com.bringyour.network.ui.account.bridge
 
 import android.text.format.DateUtils
 import androidx.annotation.StringRes
+import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Spacer
@@ -23,13 +28,25 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.FilterChip
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBarDefaults
+import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalUriHandler
+import android.content.ClipData
+import android.content.ClipDescription
+import android.content.ClipboardManager
+import android.os.PersistableBundle
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.runtime.produceState
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
@@ -57,12 +74,14 @@ import com.bringyour.network.ui.theme.TopBarTitleTextStyle
 import com.bringyour.network.utils.relativeTime
 import kotlinx.coroutines.delay
 
-@OptIn(ExperimentalMaterial3Api::class)
+@OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
 @Composable
 internal fun BridgeScreen(viewModel: BridgeViewModel, onBack: () -> Unit) {
     val model = viewModel.model
     val state = model.state
-    val deviceScroll = key(viewModel, model.scrollVersion) { rememberLazyListState() }
+    val place = model.place
+    val deviceScroll = key(viewModel, model.scrollVersion, place) { rememberLazyListState() }
+    BackHandler(enabled = place != BridgePlace.Devices) { viewModel.back() }
     val statusScroll = rememberLazyListState()
     val showAges = (state as? BridgeState.Loaded)?.overview?.devices?.any { it.updatedAtMillis != null } == true
     val lifecycle = LocalLifecycleOwner.current.lifecycle
@@ -76,17 +95,19 @@ internal fun BridgeScreen(viewModel: BridgeViewModel, onBack: () -> Unit) {
             }
         }
     }
-    LifecycleResumeEffect(viewModel) {
-        viewModel.show()
+    val languageTag = LocalConfiguration.current.locales[0].toLanguageTag()
+    LifecycleResumeEffect(viewModel, languageTag) {
+        viewModel.show(languageTag)
         onPauseOrDispose { viewModel.hide() }
     }
+    BridgePublishingDialog(viewModel.publishing)
     Scaffold(
         containerColor = Black,
         topBar = {
             CenterAlignedTopAppBar(
                 title = { Text(stringResource(R.string.account_bridge), style = TopBarTitleTextStyle) },
                 navigationIcon = {
-                    IconButton(onClick = onBack, modifier = Modifier.focusRing(shape = CircleShape)) {
+                    IconButton(onClick = { if (!viewModel.back()) onBack() }, modifier = Modifier.focusRing(shape = CircleShape)) {
                         Icon(Icons.AutoMirrored.Filled.KeyboardArrowLeft, stringResource(R.string.back))
                     }
                 },
@@ -111,14 +132,80 @@ internal fun BridgeScreen(viewModel: BridgeViewModel, onBack: () -> Unit) {
         ) {
             when (state) {
                 is BridgeState.Loaded -> {
-                    state.overview.network?.let { network ->
-                        item(key = "network") { BridgeNetworkHeading(network) }
-                    }
                     if (state.reloadFailed) item(key = "reload") { BridgeLoadError(viewModel::reload) }
-                    if (state.overview.devices.isEmpty()) {
-                        item(key = "empty") { BridgeStatusLine(R.string.bridge_no_devices) }
+                    val overview = state.overview
+                    when (place) {
+                        BridgePlace.Devices -> {
+                            item(key = "publishing") { BridgePublishingControls(viewModel.publishing) }
+                            overview.network?.let { network -> item(key = "network") { BridgeNetworkHeading(network) } }
+                            item { TextButton(onClick = { viewModel.navigate(BridgePlace.Endpoints()) }) { Text(stringResource(R.string.bridge_endpoints)) } }
+                            if (overview.devices.isEmpty()) {
+                                item { BridgeStatusLine(R.string.bridge_no_devices) }
+                            }
+                            overview.devices.forEachIndexed { index, device ->
+                                bridgeDevice(index, device, nowMillis, open = { viewModel.navigate(BridgePlace.Device(device.sidecar)) })
+                            }
+                        }
+                        is BridgePlace.Device -> {
+                            overview.devices.singleOrNull { it.sidecar == place.id }?.let { device ->
+                                item { BridgeDeviceHeading(device, nowMillis) }
+                                if (device.truncated) item { BridgeStatusLine(R.string.bridge_list_truncated) }
+                                viewModel.localPage?.let { page -> item { key(page) { BridgeLocalControls(page) } } }
+                                itemsIndexed(device.entries) { _, entry ->
+                                    BridgeEndpointDetails(overview, device, entry, viewModel)
+                                }
+                            }
+                        }
+                        is BridgePlace.Blocked -> overview.blocked(place.target)?.let { entry ->
+                            item {
+                                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                                    BridgeIdentifier(entry.address.ifBlank { entry.name }, MaterialTheme.typography.titleMedium)
+                                    BridgeStatusLine(R.string.blocked)
+                                    if (entry.rule.isNotBlank()) {
+                                        Text(stringResource(R.string.rules))
+                                        BridgeIdentifier(entry.rule, MaterialTheme.typography.bodyMedium)
+                                    }
+                                    if (entry.ask) Text(stringResource(R.string.bridge_request_unavailable))
+                                    Text(stringResource(R.string.bridge_rule_coming))
+                                }
+                            }
+                        }
+                        is BridgePlace.Endpoints -> {
+                            item {
+                                Column {
+                                    Text(stringResource(R.string.bridge_endpoints), style = MaterialTheme.typography.titleMedium)
+                                    FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                        FilterChip(selected = place.blockedOnly,
+                                            onClick = { viewModel.navigate(place.copy(blockedOnly = !place.blockedOnly)) },
+                                            label = { Text(stringResource(R.string.blocked)) })
+                                        overview.devices.flatMap { it.entries }.map { it.kind }.distinct().forEach { kind ->
+                                            FilterChip(selected = place.kind == kind,
+                                                onClick = { viewModel.navigate(place.copy(kind = kind.takeUnless { it == place.kind })) },
+                                                label = { BridgeKindHeading(kind) })
+                                        }
+                                    }
+                                }
+                            }
+                            val endpoints = overview.devices.flatMap { device ->
+                                device.entries.filter { entry ->
+                                    (!place.blockedOnly || entry.badge == "blocked") && (place.kind == null || place.kind == entry.kind)
+                                }.map { entry -> device to entry }
+                            }
+                            if (endpoints.isEmpty()) item {
+                                BridgeStatusLine(if (overview.devices.all { it.hasCurrentEmptyList }) R.string.bridge_no_endpoints else R.string.bridge_no_matching)
+                            }
+                            if (overview.devices.any { it.truncated }) item { BridgeStatusLine(R.string.bridge_list_truncated) }
+                            endpoints.groupBy { it.second.kind }.forEach { (kind, entries) ->
+                                item { BridgeKindHeading(kind) }
+                                itemsIndexed(entries) { _, (device, entry) ->
+                                    Column {
+                                        Text(device.name.ifBlank { device.privateName.ifBlank { device.sidecar } })
+                                        BridgeEndpointDetails(overview, device, entry, viewModel)
+                                    }
+                                }
+                            }
+                        }
                     }
-                    state.overview.devices.forEachIndexed { index, device -> bridgeDevice(index, device, nowMillis) }
                 }
                 BridgeState.Loading -> item { BridgeLoading() }
                 BridgeState.Failed -> item { BridgeLoadError(viewModel::reload) }
@@ -145,11 +232,13 @@ private fun BridgeNetworkHeading(network: BridgeNetwork) {
     }
 }
 
-private fun LazyListScope.bridgeDevice(index: Int, device: BridgeDevice, nowMillis: Long) {
+private fun LazyListScope.bridgeDevice(index: Int, device: BridgeDevice, nowMillis: Long, open: () -> Unit) {
     item(key = "device:${device.sidecar}") {
         Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
             if (index > 0) HorizontalDivider(Modifier.padding(bottom = 8.dp))
-            BridgeDeviceHeading(device, nowMillis)
+            Column(Modifier.fillMaxWidth().clickable(onClick = open).heightIn(min = 48.dp).padding(vertical = 8.dp)) {
+                BridgeDeviceHeading(device, nowMillis)
+            }
         }
     }
     itemsIndexed(device.entries, key = { entryIndex, _ -> "endpoint:${device.sidecar}:$entryIndex" }) { _, entry ->
@@ -236,6 +325,65 @@ private fun BridgeEndpointRow(entry: BridgeEndpoint) {
             Text(detail, style = MaterialTheme.typography.bodySmall, color = TextMuted)
         }
         if (badge != null) BridgeStatusLine(badge)
+    }
+}
+
+@Composable
+private fun BridgeKindHeading(kind: String) {
+    val title = when (kind) {
+        "forward" -> stringResource(R.string.bridge_forward)
+        "map" -> stringResource(R.string.bridge_port_map)
+        "ssh", "tls" -> kind.uppercase()
+        else -> kind
+    }
+    if (title.isNotBlank()) Text(title, style = MaterialTheme.typography.titleSmall, modifier = Modifier.semantics { heading() })
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun BridgeEndpointDetails(overview: BridgeOverview, device: BridgeDevice, entry: BridgeEndpoint, viewModel: BridgeViewModel) {
+    val context = LocalContext.current
+    val uriHandler = LocalUriHandler.current
+    val target = BridgeTarget(device.sidecar, entry)
+    Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+        BridgeEndpointRow(entry)
+        listOf(R.string.name_label to entry.privateName, R.string.bridge_destination to entry.target,
+            R.string.bridge_destination to entry.to, R.string.expires to entry.until, R.string.rules to entry.rule)
+            .filter { (_, value) -> value.isNotBlank() && value != entry.address }.distinct().forEach { (label, value) ->
+                Text(stringResource(label), style = MaterialTheme.typography.labelSmall)
+                BridgeIdentifier(value, MaterialTheme.typography.bodySmall)
+            }
+        if (entry.kind == "tls") {
+            Text(stringResource(R.string.sign_in) + " · " + stringResource(R.string.coming_soon),
+                style = MaterialTheme.typography.bodySmall, color = TextMuted)
+        }
+        var failed by remember(target, viewModel.model.scrollVersion) { mutableStateOf(false) }
+        if (failed) BridgeStatusLine(R.string.something_went_wrong)
+        FlowRow {
+            if (overview.blocked(target) != null) {
+                TextButton(onClick = { viewModel.navigate(BridgePlace.Blocked(target, viewModel.model.place)) }) {
+                    Text(stringResource(R.string.blocked))
+                }
+            }
+            if (overview.endpoint(target, BridgeEndpointAction.Copy) != null) {
+                val label = stringResource(R.string.bridge_endpoints)
+                TextButton(onClick = {
+                    viewModel.useEndpoint(target, BridgeEndpointAction.Copy) { address ->
+                        val manager = context.getSystemService(ClipboardManager::class.java)
+                        val clip = ClipData.newPlainText(label, address)
+                        clip.description.extras = PersistableBundle().apply { putBoolean(ClipDescription.EXTRA_IS_SENSITIVE, true) }
+                        failed = runCatching { requireNotNull(manager).setPrimaryClip(clip) }.isFailure
+                    }
+                }) { Text(stringResource(R.string.copy)) }
+            }
+            if (overview.endpoint(target, BridgeEndpointAction.Open) != null) {
+                TextButton(onClick = {
+                    viewModel.useEndpoint(target, BridgeEndpointAction.Open) { url ->
+                        failed = runCatching { uriHandler.openUri(url) }.isFailure
+                    }
+                }) { Text(stringResource(R.string.widget_open)) }
+            }
+        }
     }
 }
 

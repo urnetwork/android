@@ -1,5 +1,8 @@
 package com.bringyour.network.ui.account.bridge
 
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.bringyour.network.DeviceManager
@@ -12,6 +15,7 @@ import com.bringyour.network.sidecar.sidecarSurfaceRuns
 import com.bringyour.sdk.Api
 import com.bringyour.sdk.DeviceLocal
 import com.bringyour.sdk.Sidecar
+import com.bringyour.sdk.SidecarListenersListener
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
 import kotlinx.coroutines.CancellationException
@@ -30,6 +34,10 @@ class BridgeViewModel @Inject constructor(
 ) : ViewModel() {
     internal val model = BridgeScreenModel(host.state.value, ::inactiveHost)
 
+    internal val publishing = BridgePublishing(viewModelScope, Dispatchers.IO) { session?.requests?.trySend(Unit) }
+    private var locale = ""
+
+    private var endpointJob: Job? = null
     private var visible = false
     private var owner: BridgeOwner? = null
     private var session: BridgeReadSession? = null
@@ -42,8 +50,10 @@ class BridgeViewModel @Inject constructor(
         }
     }
 
-    internal fun show() {
-        if (visible) return
+    internal fun show(languageTag: String) {
+        if (visible && locale == languageTag) return
+        if (visible) hide()
+        locale = languageTag
         visible = true
         bind()
     }
@@ -55,12 +65,52 @@ class BridgeViewModel @Inject constructor(
 
     internal fun reload() {
         if (!visible) return
+        if (publishing.state == BridgePublishingState.Live) {
+            publishing.refresh()
+            return
+        }
         val active = session
         if (active == null || !active.canContinue()) {
             bind()
         } else {
             active.requests.trySend(Unit)
         }
+    }
+
+    internal fun useEndpoint(target: BridgeTarget, action: BridgeEndpointAction, use: (String) -> Unit) {
+        val active = session ?: return
+        val expected = model.endpoint(active, target, action) ?: return
+        val place = model.place
+        endpointJob?.cancel()
+        endpointJob = viewModelScope.launch {
+            val fresh = withContext(Dispatchers.IO) {
+                runCatching { active.read()?.endpoint(target, action) }.getOrNull()
+            }
+            if (fresh == expected && visible && session === active && model.place == place &&
+                model.endpoint(active, target, action) == expected
+            ) use(expected)
+        }
+    }
+
+    internal var localPage by mutableStateOf<BridgeLocalPage?>(null)
+        private set
+
+    internal fun navigate(place: BridgePlace) {
+        retirePage()
+        model.navigate(place)
+        val active = session ?: return
+        val device = (model.state as? BridgeState.Loaded)?.overview?.devices?.singleOrNull {
+            place is BridgePlace.Device && it.sidecar == place.id && it.thisDevice
+        } ?: return
+        if (model.place == place) {
+            localPage = BridgeLocalPage(device.sidecar, active, viewModelScope) { active.requests.trySend(Unit) }.also { it.reload() }
+        }
+    }
+
+    internal fun back(): Boolean {
+        if (!model.back()) return false
+        navigate(model.place)
+        return true
     }
 
     private fun bind() {
@@ -102,7 +152,16 @@ class BridgeViewModel @Inject constructor(
         }.takeIf { it.current() }
     }
 
+    private fun retirePage() {
+        localPage?.close()
+        localPage = null
+        endpointJob?.cancel()
+        endpointJob = null
+    }
+
     private fun retire() {
+        retirePage()
+        publishing.bind(null, locale)
         session?.retire()
         reader?.cancel()
         session = null
@@ -119,6 +178,11 @@ class BridgeViewModel @Inject constructor(
                 model.unavailable(current)
                 return
             }
+            if (session !== current || !current.current()) {
+                model.unavailable(current)
+                return
+            }
+            publishing.bind(current, locale)
             for (ignored in current.requests) {
                 val snapshot = withContext(Dispatchers.IO) {
                     try {
@@ -129,7 +193,9 @@ class BridgeViewModel @Inject constructor(
                         null
                     }
                 }
+                val before = model.place
                 if (!model.publish(current, snapshot)) break
+                if (model.place != before) retirePage()
             }
         } catch (cancelled: CancellationException) {
             throw cancelled
@@ -138,6 +204,10 @@ class BridgeViewModel @Inject constructor(
         } finally {
             current.retire()
             if (session === current) {
+                model.unavailable(current)
+                localPage?.close()
+                localPage = null
+                publishing.bind(null, locale)
                 session = null
                 reader = null
             }
@@ -185,7 +255,7 @@ private class BridgeOwner(
 }
 
 /** Coalesces requests from the visible screen over the host's Sidecar. */
-private class BridgeReadSession(val owner: BridgeOwner, private val hostRuns: () -> Boolean) : BridgeScope {
+private class BridgeReadSession(val owner: BridgeOwner, private val hostRuns: () -> Boolean) : BridgePublishingSource, BridgeLocalSource {
     val requests = Channel<Unit>(Channel.CONFLATED).also { it.trySend(Unit) }
 
     @Volatile private var retired = false
@@ -197,7 +267,7 @@ private class BridgeReadSession(val owner: BridgeOwner, private val hostRuns: ()
 
     override fun current(): Boolean = ownerCurrent() && enrollment?.observationCurrent == true && ownerCurrent()
 
-    private fun verified(): Boolean {
+    override fun verified(): Boolean {
         if (current() && enrollment?.verifiedForRead() == true && current()) return true
         retire()
         return false
@@ -221,6 +291,54 @@ private class BridgeReadSession(val owner: BridgeOwner, private val hostRuns: ()
         }
         return overview.takeUnless { retired }
     }
+
+    override fun disclosure(locale: String): BridgeDisclosure {
+        owner.sidecar.setDisclosureLocale(locale)
+        return bridgeDisclosure(owner.sidecar.disclosures(), locale)
+    }
+
+    override fun open(shown: BridgeDisclosure) {
+        owner.sidecar.openDisclosureShown(shown.id, shown.version, shown.revision, shown.locale)
+    }
+
+    override fun acknowledge(shown: BridgeDisclosure) {
+        owner.sidecar.ackDisclosureShown(shown.id, shown.version, shown.revision, shown.locale)
+    }
+
+    override fun subscribe(registration: BridgeRegistration, changed: () -> Unit, policyChanged: () -> Unit, reviewRequested: () -> Unit) {
+        check(registration.current() && verified() && registration.current())
+        val policy = requireNotNull(owner.sidecar.addDisclosuresListener { if (registration.current()) policyChanged() })
+        registration.keep(AutoCloseable { policy.close() })
+        check(registration.current() && verified() && registration.current())
+        val live = requireNotNull(owner.sidecar.listeners().addListener(object : SidecarListenersListener {
+            override fun onListenersChanged() { if (registration.current()) changed() }
+            override fun onUiRequest(requestJson: String?) {
+                if (registration.current() && bridgePublishRequest(requestJson)) reviewRequested()
+            }
+        }))
+        registration.keep(AutoCloseable { live.close() })
+    }
+
+    override fun localDevice(id: String): BridgeLocalDevice? {
+        if (!verified()) return null
+        val localId = owner.sidecar.sidecarId?.idStr ?: return null
+        if (id != localId || !verified()) return null
+        val json = owner.sidecar.listeners().list("""{"include_own_view":true}""")
+        return bridgeLocalDevice(json, localId, id).takeIf { verified() }
+    }
+
+    override fun change(action: BridgeLocalAction, currentPage: () -> Boolean) {
+        val local = localDevice(action.id) ?: error("Device unavailable")
+        val api = owner.sidecar.listeners()
+        check(local.permits(action) && verified() && currentPage())
+        when (action) {
+            is BridgeLocalAction.Device -> api.hideDevice(action.hide)
+            is BridgeLocalAction.HidePort -> api.hide(action.local.port.number.toLong(), action.local.port.proto, action.hide)
+            is BridgeLocalAction.Label -> api.label(action.local.port.number.toLong(), action.local.port.proto, action.text, action.serviceType)
+        }
+    }
+
+    override fun refresh() = owner.sidecar.listeners().refresh("")
 
     fun retire() {
         retired = true

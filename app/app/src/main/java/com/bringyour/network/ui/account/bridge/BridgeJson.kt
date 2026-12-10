@@ -76,6 +76,14 @@ internal data class BridgeEndpoint(
     @SerialName("desc") val description: String = "",
     val badge: String = "",
     val hidden: Boolean = false,
+    @SerialName("open_url") val openUrl: String = "",
+    val openable: Boolean = false,
+    val rule: String = "",
+    val target: String = "",
+    val to: String = "",
+    val until: String = "",
+    val ask: Boolean = false,
+    @SerialName("desc_by") val descriptionSource: String = "",
 ) {
     val published: Boolean
         get() = !hidden && when (badge) {
@@ -86,6 +94,13 @@ internal data class BridgeEndpoint(
 
 /** Section 26.8's List answer. Its order already puts this device first. */
 internal fun decodeBridgeDevices(json: String): List<BridgeDevice> {
+    return rawBridgeDevices(json).map { device ->
+        val entries = if (device.suspended || device.withheld != null) emptyList() else device.entries.filter { it.published }
+        device.copy(entries = entries)
+    }
+}
+
+internal fun rawBridgeDevices(json: String): List<BridgeDevice> {
     val snapshot = SidecarJson.decodeFromString<BridgeListSnapshot>(json)
     if (snapshot.v != 1) throw SerializationException("Unsupported listeners list version")
     if (snapshot.devices.any { it.sidecar.isBlank() } ||
@@ -93,12 +108,5 @@ internal fun decodeBridgeDevices(json: String): List<BridgeDevice> {
     ) {
         throw SerializationException("Invalid listeners device identity")
     }
-    return snapshot.devices.map { device ->
-        val entries = if (device.suspended || device.withheld != null) {
-            emptyList()
-        } else {
-            device.entries.filter { endpoint -> endpoint.published }
-        }
-        device.copy(entries = entries)
-    }
+    return snapshot.devices
 }
