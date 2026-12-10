@@ -82,4 +82,20 @@ class AutomaticApprovalSettingsTest {
         assertTrue(screen.contains("onPauseOrDispose { viewModel.hide() }"))
         assertTrue(screen.contains("TextButton(onClick = openDisclosures)"))
     }
+
+    @Test fun settingsOpensTheScopedPreferenceAndDisclosureReviewReturnsToIt() {
+        val dir = listOf("", "app/", "app/app/").map { File(it + "src/main/java/com/bringyour/network/ui") }
+            .first { it.resolve("MainNavHost.kt").isFile }
+        val nav = dir.resolve("MainNavHost.kt").readText()
+        assertTrue(nav.contains("openAutomaticApprovals = if (sidecarShell)"))
+        val route = nav.substringAfter("composable<Route.AutomaticApprovals>(").substringBefore("composable<Route.")
+        assertTrue(route.contains("if (sidecarShell)"))
+        assertTrue(route.contains("AutomaticApprovalsScreen("))
+        assertTrue(route.contains("viewModel = hiltViewModel()"))
+        assertTrue(route.contains("onBack = { navController.popBackStack() }"))
+        assertTrue(route.contains("openDisclosures = { navController.navigate(Route.PersonalDisclosures) }"))
+        val settings = dir.resolve("settings/SettingsScreen.kt").readText()
+        assertTrue(settings.contains("openAutomaticApprovals = openAutomaticApprovals,"))
+        assertTrue(settings.contains("SidecarSettingsRow(R.string.settings_auto_approval_title, onClick = openAutomaticApprovals)"))
+    }
 }

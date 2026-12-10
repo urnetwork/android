@@ -202,6 +202,7 @@ fun SettingsScreen(
     // (Q-UI-16); null leaves the row out, as today's Support tab holds it
     openRateUrnetwork: (() -> Unit)? = null,
     openCalendarLinks: (() -> Unit)? = null,
+    openAutomaticApprovals: (() -> Unit)? = null,
     openPendingApprovals: (() -> Unit)? = null,
     openPersonalDisclosures: (() -> Unit)? = null,
     mockLocationViewModel: MockLocationViewModel = hiltViewModel(),
@@ -471,6 +472,7 @@ fun SettingsScreen(
         },
         openRateUrnetwork = openRateUrnetwork,
         openCalendarLinks = openCalendarLinks,
+        openAutomaticApprovals = openAutomaticApprovals,
         openPendingApprovals = openPendingApprovals,
         openPersonalDisclosures = openPersonalDisclosures,
     )
@@ -766,6 +768,7 @@ private fun SettingsScreen(
     // alone (Q-UI-16); null leaves it out
     openRateUrnetwork: (() -> Unit)? = null,
     openCalendarLinks: (() -> Unit)? = null,
+    openAutomaticApprovals: (() -> Unit)? = null,
     openPendingApprovals: (() -> Unit)? = null,
     openPersonalDisclosures: (() -> Unit)? = null,
 ) {
@@ -1066,6 +1069,9 @@ private fun SettingsScreen(
 
             if (openPendingApprovals != null) {
                 SidecarSettingsRow(R.string.settings_pending_approvals, onClick = openPendingApprovals)
+            }
+            if (openAutomaticApprovals != null) {
+                SidecarSettingsRow(R.string.settings_auto_approval_title, onClick = openAutomaticApprovals)
             }
             if (openPersonalDisclosures != null) {
                 SidecarSettingsRow(R.string.settings_personal_disclosures, onClick = openPersonalDisclosures)
