@@ -161,6 +161,7 @@ import com.bringyour.network.ui.bot.balance.computeBalanceRowValue
 import com.bringyour.network.ui.bot.models.ModelsScreen
 import com.bringyour.network.ui.burner.BurnerStartPanes
 import com.bringyour.network.ui.burner.burnerScreens
+import com.bringyour.network.ui.settings.approvals.PendingApprovalsScreen
 import com.bringyour.network.ui.settings.disclosures.PersonalDisclosuresScreen
 import com.bringyour.network.ui.burner.tools.CalendarLinksScreen
 import com.bringyour.network.ui.burner.tools.CalendarLinksViewModel
@@ -2062,6 +2063,9 @@ fun MainNavContent(
                         } else {
                             null
                         },
+                        openPendingApprovals = if (sidecarShell) {
+                            { navController.navigate(Route.PendingApprovals) }
+                        } else null,
                         openPersonalDisclosures = if (sidecarShell) {
                             { navController.navigate(Route.PersonalDisclosures) }
                         } else null,
@@ -2071,6 +2075,18 @@ fun MainNavContent(
                             null
                         },
                     )
+                }
+                composable<Route.PendingApprovals>(
+                    enterTransition = NavigationAnimations.enterTransition(),
+                    exitTransition = NavigationAnimations.exitTransition(),
+                    popEnterTransition = NavigationAnimations.popEnterTransition(),
+                    popExitTransition = NavigationAnimations.popExitTransition(),
+                ) {
+                    if (sidecarShell) {
+                        PendingApprovalsScreen(viewModel = hiltViewModel(), onBack = { navController.popBackStack() })
+                    } else {
+                        LaunchedEffect(navController) { navController.popBackStack() }
+                    }
                 }
                 composable<Route.PersonalDisclosures>(
                     enterTransition = NavigationAnimations.enterTransition(),

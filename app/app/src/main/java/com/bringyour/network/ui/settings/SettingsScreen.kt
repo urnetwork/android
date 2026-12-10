@@ -202,6 +202,7 @@ fun SettingsScreen(
     // (Q-UI-16); null leaves the row out, as today's Support tab holds it
     openRateUrnetwork: (() -> Unit)? = null,
     openCalendarLinks: (() -> Unit)? = null,
+    openPendingApprovals: (() -> Unit)? = null,
     openPersonalDisclosures: (() -> Unit)? = null,
     mockLocationViewModel: MockLocationViewModel = hiltViewModel(),
     logExportViewModel: LogExportViewModel = hiltViewModel(),
@@ -470,6 +471,7 @@ fun SettingsScreen(
         },
         openRateUrnetwork = openRateUrnetwork,
         openCalendarLinks = openCalendarLinks,
+        openPendingApprovals = openPendingApprovals,
         openPersonalDisclosures = openPersonalDisclosures,
     )
 
@@ -764,6 +766,7 @@ private fun SettingsScreen(
     // alone (Q-UI-16); null leaves it out
     openRateUrnetwork: (() -> Unit)? = null,
     openCalendarLinks: (() -> Unit)? = null,
+    openPendingApprovals: (() -> Unit)? = null,
     openPersonalDisclosures: (() -> Unit)? = null,
 ) {
 
@@ -1061,47 +1064,14 @@ private fun SettingsScreen(
              */
             AppLanguageSettingsRow()
 
-            if (openPersonalDisclosures != null) {
-                Row(
-                    modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).focusRing()
-                        .clickable(role = Role.Button, onClick = openPersonalDisclosures)
-                        .padding(vertical = 6.dp),
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    Text(
-                        stringResource(id = R.string.settings_personal_disclosures),
-                        style = MaterialTheme.typography.bodyMedium,
-                        modifier = Modifier.weight(1f),
-                    )
-                    Icon(
-                        Icons.AutoMirrored.Filled.KeyboardArrowRight,
-                        contentDescription = null,
-                        tint = TextMuted,
-                    )
-                }
+            if (openPendingApprovals != null) {
+                SidecarSettingsRow(R.string.settings_pending_approvals, onClick = openPendingApprovals)
             }
-
-
+            if (openPersonalDisclosures != null) {
+                SidecarSettingsRow(R.string.settings_personal_disclosures, onClick = openPersonalDisclosures)
+            }
             if (openCalendarLinks != null) {
-                Row(
-                    modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).focusRing()
-                        .clickable(role = Role.Button, onClick = openCalendarLinks)
-                        .padding(vertical = 6.dp),
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    Text(
-                        stringResource(id = R.string.calendar_links_title),
-                        style = MaterialTheme.typography.bodyMedium,
-                        modifier = Modifier.weight(1f),
-                    )
-                    Icon(
-                        Icons.AutoMirrored.Filled.KeyboardArrowRight,
-                        contentDescription = null,
-                        tint = TextMuted,
-                    )
-                }
+                SidecarSettingsRow(R.string.calendar_links_title, onClick = openCalendarLinks)
             }
 
             Spacer(modifier = Modifier.height(32.dp))
@@ -2604,4 +2574,15 @@ private fun SettingsScreenDeleteAccountDialogPreview() {
 
 private enum class SeedphraseAction { GENERATE, REGENERATE }
 
-
+@Composable
+private fun SidecarSettingsRow(@androidx.annotation.StringRes title: Int, onClick: () -> Unit) {
+    Row(
+        modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).focusRing()
+            .clickable(role = Role.Button, onClick = onClick).padding(vertical = 6.dp),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Text(stringResource(title), style = MaterialTheme.typography.bodyMedium, modifier = Modifier.weight(1f))
+        Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, contentDescription = null, tint = TextMuted)
+    }
+}
