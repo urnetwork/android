@@ -41,8 +41,8 @@ class BridgePublishingTest {
         override fun refresh() { events += "refresh"; refreshing() }
     }
 
-    private fun TestScope.screen(source: Source) = BridgePublishing(this, StandardTestDispatcher(testScheduler)) {}.also {
-        it.bind(source, "en")
+    private fun TestScope.screen(source: Source, locale: String = "en") = BridgePublishing(this, StandardTestDispatcher(testScheduler)) {}.also {
+        it.bind(source, locale)
     }
 
     private fun TestScope.review(screen: BridgePublishing): BridgeDisclosure {
@@ -170,10 +170,43 @@ class BridgePublishingTest {
     }
 
     @Test
+    fun siblingLanguageFallbackKeepsTheSignedTextAndRefusesAChangedSibling() = runTest {
+        val requested = "pt-PT"
+        val item = """{"id":"listeners:publish","version":2,"revision":3,"locale":"pt-BR","asks":true,"asks_text":"Antes","summary":"Resumo","exposed":["Visível"],"private":["Privado"],"scope":"person","acknowledged":0,"covered":false}"""
+        fun listFor(locale: String) = """{"locale":"$locale","disclosures":[$item]}"""
+        val wire = listFor(requested)
+        val signed = bridgeDisclosure(wire, requested)
+        assertEquals(BridgeDisclosure(BRIDGE_DISCLOSURE, 2, 3, "pt-BR", true, "Antes", "Resumo",
+            listOf("Visível"), listOf("Privado"), "person", 0, false), signed)
+        assertEquals(signed, bridgeDisclosure(listFor("pt-BR"), "pt-BR"))
+        assertEquals(signed.copy(locale = "pt"), bridgeDisclosure(wire.replace("pt-BR", "pt"), requested))
+        assertEquals(signed, bridgeDisclosure(listFor("pt"), "PT"))
+        assertTrue(runCatching { bridgeDisclosure(listFor("es-PT"), "es-PT") }.isFailure)
+        assertTrue(runCatching { bridgeDisclosure(listFor("pt-BR"), requested) }.isFailure)
+        assertTrue(runCatching { bridgeDisclosure(listFor(""), requested) }.isFailure)
+        for (malformed in listOf("pt--", "pt-💡")) {
+            assertTrue(runCatching { bridgeDisclosure(wire.replace("pt-BR", malformed), requested) }.isFailure)
+        }
+
+        val source = Source().also { it.shown = signed }
+        val screen = screen(source, requested)
+        val reviewed = review(screen)
+        assertEquals(signed, reviewed)
+        source.shown = bridgeDisclosure(wire.replace("pt-BR", "pt-AO"), requested)
+        screen.enable(reviewed)
+        runCurrent()
+        assertEquals(listOf("opened"), source.events)
+        assertEquals(BridgePublishingState.Unavailable, screen.state)
+        screen.stop()
+    }
+
+    @Test
     fun readsOnlyTheSignedScopedPublishTextAndRecognizesOnlyItsNativeRequest() {
         val item = """{"id":"listeners:publish","version":2,"revision":3,"locale":"en","asks":true,"asks_text":"before","summary":"summary","exposed":["one"],"private":["two"],"scope":"person","acknowledged":0,"covered":false}"""
-        fun parse(body: String) = bridgeDisclosure("""{"disclosures":[$body]}""", "de-DE")
+        fun parse(body: String) = bridgeDisclosure("""{"locale":"de-DE","disclosures":[$body]}""", "de-DE")
         assertEquals("en", parse(item).locale)
+        assertEquals("en", bridgeDisclosure("""{"locale":"","disclosures":[$item]}""", "en").locale)
+        assertTrue(runCatching { bridgeDisclosure("""{"disclosures":[$item]}""", "en") }.isFailure)
         for (invalid in listOf("$item,$item", item.replace("listeners:publish", "other"),
             item.replace("\"en\"", "\"fr\""), item.replace("\"person\"", "\"\""), item.replace("\"two\"", "\"\""))) {
             assertTrue(runCatching { parse(invalid) }.isFailure)
