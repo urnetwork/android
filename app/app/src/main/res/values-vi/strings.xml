@@ -509,13 +509,16 @@
     <string name="burner_group_add_people">Thêm người</string>
     <string name="burner_group_create">Tạo nhóm</string>
     <string name="burner_group_create_invite">Tạo lời mời</string>
+    <string name="burner_group_create_team_to_add_people">Tạo nhóm để thêm người</string>
     <string name="burner_group_created">Đã tạo nhóm</string>
     <string name="burner_group_delete">Xóa nhóm</string>
     <string name="burner_group_delete_line">Địa chỉ của nhóm sẽ ngừng nhận thư. Mọi người vẫn giữ được thư đã nhận.</string>
     <string name="burner_group_deleted">Đã xóa nhóm</string>
+    <string name="burner_group_if_personal">Nếu đây là mạng cá nhân</string>
     <string name="burner_group_invite">Mời người mới</string>
     <string name="burner_group_invite_code">Mã lời mời</string>
     <string name="burner_group_invite_line">Người đó tham gia mạng trước. Sau đó bạn có thể thêm họ vào nhóm này.</string>
+    <string name="burner_group_member_sign_in">Đăng nhập với tư cách thành viên nhóm để thêm người khác</string>
     <string name="burner_group_new_line">Một địa chỉ cho nhiều người. Mỗi thành viên có thể đọc thư của nhóm trên thiết bị của mình.</string>
     <string name="burner_group_nobody">Chưa có ai</string>
     <string name="burner_group_open">Mở nhóm</string>
@@ -523,6 +526,7 @@
     <string name="burner_group_people_heading">Thành viên</string>
     <string name="burner_group_private">Nhóm riêng tư</string>
     <string name="burner_group_remove_person_accessibility">Xóa %1$s khỏi nhóm</string>
+    <string name="burner_group_team_status_unavailable">Không xác định được trạng thái nhóm</string>
     <string name="burner_group_unavailable">Không thể dùng nhóm này.</string>
     <string name="burner_group_write_unknown">Không thể xác nhận thay đổi.</string>
     <string name="burner_group_you">bạn</string>

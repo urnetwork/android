@@ -509,13 +509,16 @@
     <string name="burner_group_add_people">Προσθήκη ατόμων</string>
     <string name="burner_group_create">Δημιουργία ομάδας</string>
     <string name="burner_group_create_invite">Δημιουργία πρόσκλησης</string>
+    <string name="burner_group_create_team_to_add_people">Δημιούργησε μια ομάδα για να προσθέσεις άτομα</string>
     <string name="burner_group_created">Η ομάδα δημιουργήθηκε</string>
     <string name="burner_group_delete">Διαγραφή ομάδας</string>
     <string name="burner_group_delete_line">Η διεύθυνσή της σταματά να λαμβάνει email. Όλοι κρατούν τα μηνύματα που έχουν ήδη.</string>
     <string name="burner_group_deleted">Η ομάδα διαγράφηκε</string>
+    <string name="burner_group_if_personal">Αν αυτό είναι προσωπικό δίκτυο</string>
     <string name="burner_group_invite">Πρόσκληση νέου ατόμου</string>
     <string name="burner_group_invite_code">Κωδικός πρόσκλησης</string>
     <string name="burner_group_invite_line">Το άτομο συνδέεται πρώτα στο δίκτυο. Έπειτα μπορείτε να το προσθέσετε στην ομάδα.</string>
+    <string name="burner_group_member_sign_in">Συνδεθείτε ως μέλος της ομάδας για να προσθέσετε άλλα άτομα</string>
     <string name="burner_group_new_line">Μία διεύθυνση για πολλά άτομα. Κάθε μέλος μπορεί να διαβάζει την αλληλογραφία της ομάδας στις δικές του συσκευές.</string>
     <string name="burner_group_nobody">Κανένα άτομο ακόμη</string>
     <string name="burner_group_open">Άνοιγμα ομάδας</string>
@@ -523,6 +526,7 @@
     <string name="burner_group_people_heading">Άτομα</string>
     <string name="burner_group_private">Ιδιωτική ομάδα</string>
     <string name="burner_group_remove_person_accessibility">Αφαίρεση του μέλους %1$s από την ομάδα</string>
+    <string name="burner_group_team_status_unavailable">Η κατάσταση της ομάδας δεν είναι διαθέσιμη</string>
     <string name="burner_group_unavailable">Η ομάδα δεν είναι διαθέσιμη.</string>
     <string name="burner_group_write_unknown">Δεν ήταν δυνατή η επιβεβαίωση της αλλαγής.</string>
     <string name="burner_group_you">εσείς</string>

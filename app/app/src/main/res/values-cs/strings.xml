@@ -509,13 +509,16 @@
     <string name="burner_group_add_people">Přidat lidi</string>
     <string name="burner_group_create">Vytvořit skupinu</string>
     <string name="burner_group_create_invite">Vytvořit pozvánku</string>
+    <string name="burner_group_create_team_to_add_people">Chcete-li přidat lidi, vytvořte tým</string>
     <string name="burner_group_created">Skupina byla vytvořena</string>
     <string name="burner_group_delete">Smazat skupinu</string>
     <string name="burner_group_delete_line">Její adresa přestane přijímat poštu. Každému zůstane pošta, kterou už má.</string>
     <string name="burner_group_deleted">Skupina byla smazána</string>
+    <string name="burner_group_if_personal">Pokud je toto osobní síť</string>
     <string name="burner_group_invite">Pozvat někoho nového</string>
     <string name="burner_group_invite_code">Kód pozvánky</string>
     <string name="burner_group_invite_line">Pozvaný se nejprve připojí k síti. Pak ho můžete přidat do této skupiny.</string>
+    <string name="burner_group_member_sign_in">Chcete-li přidat další lidi, přihlaste se jako člen týmu</string>
     <string name="burner_group_new_line">Jedna adresa pro více lidí. Každý ve skupině může číst její poštu na svých zařízeních.</string>
     <string name="burner_group_nobody">Zatím nikdo</string>
     <string name="burner_group_open">Otevřít skupinu</string>
@@ -523,6 +526,7 @@
     <string name="burner_group_people_heading">Lidé</string>
     <string name="burner_group_private">Soukromá skupina</string>
     <string name="burner_group_remove_person_accessibility">Odebrat %1$s ze skupiny</string>
+    <string name="burner_group_team_status_unavailable">Stav týmu není k dispozici</string>
     <string name="burner_group_unavailable">Skupina není dostupná.</string>
     <string name="burner_group_write_unknown">Změnu se nepodařilo potvrdit.</string>
     <string name="burner_group_you">vy</string>

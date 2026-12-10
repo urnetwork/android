@@ -22,7 +22,7 @@ class BurnerGroupJsonTest {
     @Test
     fun createsAGroupWithTheChosenMemberIdsAndKeepsThePartialReceipt() {
         // sdk/sidecar_mail_book_test.go, TestMailBookGroupActions.
-        val action = GroupAction.Create("cabin", "Cabin trip", false, listOf(member, refused))
+        val action = GroupAction.Create("cabin", "Cabin trip", false, listOf(member, refused), actorId = member)
         assertJson(
             """{"local_part":"cabin","display_name":"Cabin trip","private":false,"member_ids":["$member","$refused"]}""",
             BurnerGroupJson.request(action),
@@ -38,7 +38,7 @@ class BurnerGroupJsonTest {
 
     @Test
     fun aFailedMemberKeepsTheirApprovalAndOtherSuccessfulMembers() {
-        val action = GroupAction.Add(group, listOf(member, refused))
+        val action = GroupAction.Add(group, listOf(member, refused), actorId = member)
         assertJson("""{"group":"cabin","member_ids":["$member","$refused"]}""", BurnerGroupJson.request(action))
         val answer = BurnerGroupJson.result(
             action,

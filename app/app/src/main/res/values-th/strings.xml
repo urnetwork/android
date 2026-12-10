@@ -509,13 +509,16 @@
     <string name="burner_group_add_people">เพิ่มคน</string>
     <string name="burner_group_create">สร้างกลุ่ม</string>
     <string name="burner_group_create_invite">สร้างคำเชิญ</string>
+    <string name="burner_group_create_team_to_add_people">สร้างทีมเพื่อเพิ่มผู้คน</string>
     <string name="burner_group_created">สร้างกลุ่มแล้ว</string>
     <string name="burner_group_delete">ลบกลุ่ม</string>
     <string name="burner_group_delete_line">ที่อยู่ของกลุ่มจะหยุดรับเมล ทุกคนยังเก็บเมลที่มีอยู่แล้วได้</string>
     <string name="burner_group_deleted">ลบกลุ่มแล้ว</string>
+    <string name="burner_group_if_personal">หากนี่เป็นเครือข่ายส่วนตัว</string>
     <string name="burner_group_invite">เชิญคนใหม่</string>
     <string name="burner_group_invite_code">รหัสคำเชิญ</string>
     <string name="burner_group_invite_line">บุคคลนั้นต้องเข้าร่วมเครือข่ายก่อน จากนั้นคุณจึงเพิ่มเข้ากลุ่มนี้ได้</string>
+    <string name="burner_group_member_sign_in">ลงชื่อเข้าใช้ในฐานะสมาชิกทีมเพื่อเพิ่มผู้อื่น</string>
     <string name="burner_group_new_line">ที่อยู่เดียวสำหรับหลายคน ทุกคนในกลุ่มอ่านเมลของกลุ่มบนอุปกรณ์ของตนเองได้</string>
     <string name="burner_group_nobody">ยังไม่มีใคร</string>
     <string name="burner_group_open">เปิดกลุ่ม</string>
@@ -523,6 +526,7 @@
     <string name="burner_group_people_heading">สมาชิก</string>
     <string name="burner_group_private">กลุ่มส่วนตัว</string>
     <string name="burner_group_remove_person_accessibility">นำ %1$s ออกจากกลุ่ม</string>
+    <string name="burner_group_team_status_unavailable">ไม่สามารถตรวจสอบสถานะทีมได้</string>
     <string name="burner_group_unavailable">ไม่สามารถใช้กลุ่มนี้ได้</string>
     <string name="burner_group_write_unknown">ยืนยันการเปลี่ยนแปลงไม่ได้</string>
     <string name="burner_group_you">คุณ</string>

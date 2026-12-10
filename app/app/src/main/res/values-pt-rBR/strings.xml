@@ -509,13 +509,16 @@
     <string name="burner_group_add_people">Adicionar pessoas</string>
     <string name="burner_group_create">Criar grupo</string>
     <string name="burner_group_create_invite">Criar convite</string>
+    <string name="burner_group_create_team_to_add_people">Crie uma equipe para adicionar pessoas</string>
     <string name="burner_group_created">Grupo criado</string>
     <string name="burner_group_delete">Excluir grupo</string>
     <string name="burner_group_delete_line">O endereço para de receber e-mails. Todos mantêm as mensagens que já receberam.</string>
     <string name="burner_group_deleted">Grupo excluído</string>
+    <string name="burner_group_if_personal">Se esta for uma rede pessoal</string>
     <string name="burner_group_invite">Convidar uma nova pessoa</string>
     <string name="burner_group_invite_code">Código de convite</string>
     <string name="burner_group_invite_line">A pessoa entra primeiro na rede. Depois você pode adicioná-la a este grupo.</string>
+    <string name="burner_group_member_sign_in">Entre como membro da equipe para adicionar outras pessoas</string>
     <string name="burner_group_new_line">Um endereço para várias pessoas. Cada pessoa do grupo pode ler os e-mails nos próprios dispositivos.</string>
     <string name="burner_group_nobody">Ainda sem pessoas</string>
     <string name="burner_group_open">Abrir grupo</string>
@@ -523,6 +526,7 @@
     <string name="burner_group_people_heading">Pessoas</string>
     <string name="burner_group_private">Grupo privado</string>
     <string name="burner_group_remove_person_accessibility">Remover %1$s do grupo</string>
+    <string name="burner_group_team_status_unavailable">Status da equipe indisponível</string>
     <string name="burner_group_unavailable">O grupo não está disponível.</string>
     <string name="burner_group_write_unknown">Não foi possível confirmar a alteração.</string>
     <string name="burner_group_you">você</string>

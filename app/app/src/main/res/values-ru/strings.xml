@@ -509,13 +509,16 @@
     <string name="burner_group_add_people">Добавить людей</string>
     <string name="burner_group_create">Создать группу</string>
     <string name="burner_group_create_invite">Создать приглашение</string>
+    <string name="burner_group_create_team_to_add_people">Создайте команду, чтобы добавить людей</string>
     <string name="burner_group_created">Группа создана</string>
     <string name="burner_group_delete">Удалить группу</string>
     <string name="burner_group_delete_line">Адрес перестанет принимать письма. У каждого останутся уже полученные письма.</string>
     <string name="burner_group_deleted">Группа удалена</string>
+    <string name="burner_group_if_personal">Если это личная сеть</string>
     <string name="burner_group_invite">Пригласить нового человека</string>
     <string name="burner_group_invite_code">Код приглашения</string>
     <string name="burner_group_invite_line">Сначала человек присоединится к сети. После этого его можно добавить в эту группу.</string>
+    <string name="burner_group_member_sign_in">Войдите как участник команды, чтобы добавить других людей</string>
     <string name="burner_group_new_line">Один адрес для нескольких человек. Каждый участник может читать почту группы на своих устройствах.</string>
     <string name="burner_group_nobody">Пока никого</string>
     <string name="burner_group_open">Открыть группу</string>
@@ -523,6 +526,7 @@
     <string name="burner_group_people_heading">Люди</string>
     <string name="burner_group_private">Закрытая группа</string>
     <string name="burner_group_remove_person_accessibility">Удалить %1$s из группы</string>
+    <string name="burner_group_team_status_unavailable">Статус команды недоступен</string>
     <string name="burner_group_unavailable">Группа недоступна.</string>
     <string name="burner_group_write_unknown">Не удалось подтвердить изменение.</string>
     <string name="burner_group_you">вы</string>

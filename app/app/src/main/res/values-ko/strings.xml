@@ -509,13 +509,16 @@
     <string name="burner_group_add_people">사람 추가</string>
     <string name="burner_group_create">그룹 만들기</string>
     <string name="burner_group_create_invite">초대 만들기</string>
+    <string name="burner_group_create_team_to_add_people">사람을 추가하려면 팀을 만드세요</string>
     <string name="burner_group_created">그룹이 생성되었습니다</string>
     <string name="burner_group_delete">그룹 삭제</string>
     <string name="burner_group_delete_line">이 주소에서 메일을 더 이상 받지 않습니다. 이미 받은 메일은 각자 그대로 보관합니다.</string>
     <string name="burner_group_deleted">그룹이 삭제되었습니다</string>
+    <string name="burner_group_if_personal">개인 네트워크인 경우</string>
     <string name="burner_group_invite">새 사람 초대</string>
     <string name="burner_group_invite_code">초대 코드</string>
     <string name="burner_group_invite_line">상대방이 먼저 네트워크에 가입합니다. 이후 이 그룹에 추가할 수 있습니다.</string>
+    <string name="burner_group_member_sign_in">다른 사람을 추가하려면 팀 구성원으로 로그인하세요</string>
     <string name="burner_group_new_line">여러 사람이 하나의 주소를 사용합니다. 그룹의 각 구성원은 자신의 기기에서 그룹 메일을 읽을 수 있습니다.</string>
     <string name="burner_group_nobody">아직 아무도 없음</string>
     <string name="burner_group_open">그룹 열기</string>
@@ -523,6 +526,7 @@
     <string name="burner_group_people_heading">구성원</string>
     <string name="burner_group_private">비공개 그룹</string>
     <string name="burner_group_remove_person_accessibility">그룹에서 %1$s 삭제</string>
+    <string name="burner_group_team_status_unavailable">팀 상태를 확인할 수 없습니다</string>
     <string name="burner_group_unavailable">그룹을 사용할 수 없습니다.</string>
     <string name="burner_group_write_unknown">변경 사항을 확인할 수 없습니다.</string>
     <string name="burner_group_you">나</string>

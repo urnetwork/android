@@ -509,13 +509,16 @@
     <string name="burner_group_add_people">Ajouter des personnes</string>
     <string name="burner_group_create">Créer un groupe</string>
     <string name="burner_group_create_invite">Créer une invitation</string>
+    <string name="burner_group_create_team_to_add_people">Créez une équipe pour ajouter des personnes</string>
     <string name="burner_group_created">Groupe créé</string>
     <string name="burner_group_delete">Supprimer le groupe</string>
     <string name="burner_group_delete_line">Son adresse ne reçoit plus de messages. Chacun conserve le courrier déjà reçu.</string>
     <string name="burner_group_deleted">Groupe supprimé</string>
+    <string name="burner_group_if_personal">S’il s’agit d’un réseau personnel</string>
     <string name="burner_group_invite">Inviter une nouvelle personne</string>
     <string name="burner_group_invite_code">Code d’invitation</string>
     <string name="burner_group_invite_line">La personne rejoint d’abord le réseau. Vous pouvez ensuite l’ajouter à ce groupe.</string>
+    <string name="burner_group_member_sign_in">Connectez-vous en tant que membre de l’équipe pour ajouter d’autres personnes</string>
     <string name="burner_group_new_line">Une adresse pour plusieurs personnes. Les membres peuvent lire le courrier du groupe sur leurs propres appareils.</string>
     <string name="burner_group_nobody">Personne pour l’instant</string>
     <string name="burner_group_open">Ouvrir le groupe</string>
@@ -523,6 +526,7 @@
     <string name="burner_group_people_heading">Personnes</string>
     <string name="burner_group_private">Groupe privé</string>
     <string name="burner_group_remove_person_accessibility">Retirer %1$s du groupe</string>
+    <string name="burner_group_team_status_unavailable">État de l’équipe indisponible</string>
     <string name="burner_group_unavailable">Le groupe n’est pas disponible.</string>
     <string name="burner_group_write_unknown">Impossible de confirmer la modification.</string>
     <string name="burner_group_you">vous</string>

@@ -617,8 +617,8 @@ private fun LazyListScope.peoplePicker(ui: GroupUi, model: BurnerGroupScreenMode
         }
     }
     items(ui.candidates, key = { it.id }) { person ->
-        val chosen = person.id in ui.selected
-        val enabled = ui.ready && !ui.busy
+        val chosen = person.alreadyMember || person.id in ui.selected
+        val enabled = ui.ready && !ui.busy && !person.alreadyMember && ui.peopleScope != GroupPeopleScope.Unavailable
         Row(
             modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).toggleable(
                 value = chosen,
@@ -633,19 +633,23 @@ private fun LazyListScope.peoplePicker(ui: GroupUi, model: BurnerGroupScreenMode
         }
     }
     val directory = ui.directory
-    if (ui.canInvite || directory?.canInvite == true) {
+    if (ui.peopleScope == GroupPeopleScope.MemberTeam && directory?.canInvite == true) {
         item {
             TextButton(onClick = model::askInvite, enabled = ui.canInvite) {
                 Text(stringResource(id = R.string.burner_group_invite))
             }
         }
-    } else if (directory?.signedIn == true && !directory.team) {
+    } else if (ui.peopleScope == GroupPeopleScope.Memberless) {
         item {
-            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                Text(stringResource(id = R.string.burner_group_invite), Modifier.weight(1f))
-                Text(stringResource(id = R.string.coming_soon), color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Column {
+                Text(stringResource(R.string.burner_group_if_personal), color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Text(stringResource(R.string.burner_group_create_team_to_add_people))
             }
         }
+    } else if (ui.peopleScope == GroupPeopleScope.StandingTeam) {
+        item { Text(stringResource(R.string.burner_group_member_sign_in), color = MaterialTheme.colorScheme.onSurfaceVariant) }
+    } else if (ui.peopleScope == GroupPeopleScope.Unavailable) {
+        item { Text(stringResource(R.string.burner_group_team_status_unavailable), color = MaterialTheme.colorScheme.onSurfaceVariant) }
     }
 }
 

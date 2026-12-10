@@ -509,13 +509,16 @@
     <string name="burner_group_add_people">लोग जोड़ें</string>
     <string name="burner_group_create">समूह बनाएँ</string>
     <string name="burner_group_create_invite">निमंत्रण बनाएँ</string>
+    <string name="burner_group_create_team_to_add_people">लोगों को जोड़ने के लिए एक टीम बनाएँ</string>
     <string name="burner_group_created">समूह बन गया</string>
     <string name="burner_group_delete">समूह मिटाएँ</string>
     <string name="burner_group_delete_line">इस पते पर नए मेल आना बंद हो जाएँगे। सभी के पुराने मेल उनके पास रहेंगे।</string>
     <string name="burner_group_deleted">समूह मिटा दिया गया</string>
+    <string name="burner_group_if_personal">अगर यह एक निजी नेटवर्क है</string>
     <string name="burner_group_invite">किसी नए व्यक्ति को बुलाएँ</string>
     <string name="burner_group_invite_code">निमंत्रण कोड</string>
     <string name="burner_group_invite_line">वे पहले नेटवर्क में जुड़ेंगे। फिर आप उन्हें इस समूह में जोड़ सकते हैं।</string>
+    <string name="burner_group_member_sign_in">दूसरे लोगों को जोड़ने के लिए टीम के सदस्य के तौर पर साइन इन करें</string>
     <string name="burner_group_new_line">कई लोगों के लिए एक पता। समूह में हर व्यक्ति अपने डिवाइस पर इसका मेल पढ़ सकता है।</string>
     <string name="burner_group_nobody">अभी कोई नहीं</string>
     <string name="burner_group_open">समूह खोलें</string>
@@ -523,6 +526,7 @@
     <string name="burner_group_people_heading">लोग</string>
     <string name="burner_group_private">निजी समूह</string>
     <string name="burner_group_remove_person_accessibility">%1$s को समूह से हटाएँ</string>
+    <string name="burner_group_team_status_unavailable">टीम की स्थिति उपलब्ध नहीं है</string>
     <string name="burner_group_unavailable">समूह उपलब्ध नहीं है।</string>
     <string name="burner_group_write_unknown">बदलाव की पुष्टि नहीं हो सकी।</string>
     <string name="burner_group_you">आप</string>

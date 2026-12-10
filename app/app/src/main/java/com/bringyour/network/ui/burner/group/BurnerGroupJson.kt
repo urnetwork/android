@@ -41,7 +41,7 @@ internal object BurnerGroupJson {
 
     fun directory(json: String): GroupDirectory {
         val state = SidecarJson.decodeFromString<TeamState>(json)
-        return GroupDirectory(state.team, state.signedIn, state.role, emptyMap(), state.memberId)
+        return GroupDirectory(state.team, state.signedIn, state.role, emptyMap(), state.memberId, state.networkId)
     }
 
     fun members(json: String): BurnerRead<GroupMemberPage> = runCatching {
@@ -83,6 +83,7 @@ private class TeamState(
     val team: Boolean,
     @SerialName("signed_in") val signedIn: Boolean,
     @SerialName("member_id") val memberId: String = "",
+    @SerialName("network_id") val networkId: String = "",
     val role: String = "",
 )
 

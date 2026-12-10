@@ -3,6 +3,7 @@ package com.bringyour.network.ui.burner.group
 import com.bringyour.network.sidecar.SidecarAnswer
 import com.bringyour.network.ui.burner.BurnerAddressCheck
 import com.bringyour.network.ui.burner.BurnerBook
+import com.bringyour.network.ui.burner.BurnerBookPart
 import com.bringyour.network.ui.burner.BurnerCount
 import com.bringyour.network.ui.burner.BurnerFailure
 import com.bringyour.network.ui.burner.BurnerFolder
@@ -24,6 +25,7 @@ internal interface BurnerGroupController : BurnerSource {
 
     fun book(answer: (BurnerRead<BurnerBook>) -> Unit)
     fun check(localPart: String, answer: (BurnerRead<BurnerAddressCheck>) -> Unit)
+    fun peopleScope(expectedMemberId: String, answer: (GroupPeopleScope) -> Unit)
     fun directory(expectedMemberId: String, memberIds: Set<String>, answer: (BurnerRead<GroupDirectory>) -> Unit)
     fun preview(target: GroupTarget, answer: (BurnerRead<GroupPreview>) -> Unit)
     fun change(action: GroupAction, answer: (GroupResult) -> Unit)
@@ -41,11 +43,26 @@ internal data class GroupSettings(
 }
 
 internal sealed interface GroupAction {
-    data class Create(val localPart: String, val displayName: String, val isPrivate: Boolean, val memberIds: List<String>) : GroupAction
+    sealed interface People : GroupAction {
+        val actorId: String
+        val memberIds: List<String>
+        val dispatch: GroupDispatch
+    }
+    data class Create(
+        val localPart: String, val displayName: String, val isPrivate: Boolean,
+        override val memberIds: List<String>, override val actorId: String,
+    ) : People {
+        override val dispatch = GroupDispatch()
+    }
+
     sealed interface Existing : GroupAction {
         val target: GroupTarget
     }
-    data class Add(override val target: GroupTarget, val memberIds: List<String>) : Existing
+    data class Add(
+        override val target: GroupTarget, override val memberIds: List<String>, override val actorId: String,
+    ) : Existing, People {
+        override val dispatch = GroupDispatch()
+    }
     data class Remove(override val target: GroupTarget, val memberId: String) : Existing
     data class Delete(override val target: GroupTarget) : Existing
     class Invite(val memberId: String, val email: String) : GroupAction
@@ -55,12 +72,45 @@ internal data class GroupTarget(val address: String, val localPart: String, val 
 
 internal fun BurnerGroup.target() = GroupTarget(address, localPart, repoId)
 
+// Main-thread retirement is visible to the mail worker before entering a queued native mutation.
+internal class GroupDispatch {
+    @Volatile var active = true
+        private set
+
+    fun cancel() {
+        active = false
+    }
+}
+
+internal enum class GroupPeopleScope {
+    Unavailable, Memberless, StandingTeam, MemberTeam;
+
+    val canSelectPeers: Boolean get() = this == MemberTeam
+}
+
+internal fun BurnerBook.groupSelf(): String =
+    if (BurnerBookPart.PEOPLE in unavailable) "" else people.singleOrNull { it.me }?.memberId.orEmpty()
+
+internal fun BurnerBook.allowsGroupPeople(action: GroupAction.People, scope: GroupPeopleScope): Boolean {
+    if (!action.dispatch.active || scope == GroupPeopleScope.Unavailable ||
+        action.actorId.isEmpty() || action.actorId != groupSelf()
+    ) return false
+    val available = people.filter { scope.canSelectPeers || it.me }.map { it.memberId }.toSet()
+    if (!available.containsAll(action.memberIds)) return false
+    if (action is GroupAction.Add) {
+        val group = groups.singleOrNull { it.target() == action.target && it.manages } ?: return false
+        return action.memberIds.isNotEmpty() && group.members.none { it.memberId in action.memberIds }
+    }
+    return true
+}
+
 internal data class GroupDirectory(
     val team: Boolean,
     val signedIn: Boolean,
     val role: String,
     val people: Map<String, GroupTeamMember>,
     val memberId: String = "",
+    val networkId: String = "",
 ) {
     val canInvite: Boolean get() = signedIn && team && (role == "owner" || role == "admin")
 

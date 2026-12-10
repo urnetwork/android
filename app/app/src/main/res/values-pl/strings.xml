@@ -509,13 +509,16 @@
     <string name="burner_group_add_people">Dodaj osoby</string>
     <string name="burner_group_create">Utwórz grupę</string>
     <string name="burner_group_create_invite">Utwórz zaproszenie</string>
+    <string name="burner_group_create_team_to_add_people">Utwórz zespół, aby dodać osoby</string>
     <string name="burner_group_created">Utworzono grupę</string>
     <string name="burner_group_delete">Usuń grupę</string>
     <string name="burner_group_delete_line">Adres przestanie odbierać pocztę. Każdy zachowa już otrzymane wiadomości.</string>
     <string name="burner_group_deleted">Usunięto grupę</string>
+    <string name="burner_group_if_personal">Jeśli to sieć osobista</string>
     <string name="burner_group_invite">Zaproś nową osobę</string>
     <string name="burner_group_invite_code">Kod zaproszenia</string>
     <string name="burner_group_invite_line">Ta osoba najpierw dołączy do sieci. Potem możesz dodać ją do tej grupy.</string>
+    <string name="burner_group_member_sign_in">Zaloguj się jako członek zespołu, aby dodać inne osoby</string>
     <string name="burner_group_new_line">Jeden adres dla kilku osób. Każdy członek grupy może czytać jej pocztę na własnym urządzeniu.</string>
     <string name="burner_group_nobody">Jeszcze nikogo</string>
     <string name="burner_group_open">Otwórz grupę</string>
@@ -523,6 +526,7 @@
     <string name="burner_group_people_heading">Osoby</string>
     <string name="burner_group_private">Grupa prywatna</string>
     <string name="burner_group_remove_person_accessibility">Usuń członka %1$s z grupy</string>
+    <string name="burner_group_team_status_unavailable">Status zespołu jest niedostępny</string>
     <string name="burner_group_unavailable">Grupa jest niedostępna.</string>
     <string name="burner_group_write_unknown">Nie udało się potwierdzić zmiany.</string>
     <string name="burner_group_you">Ty</string>

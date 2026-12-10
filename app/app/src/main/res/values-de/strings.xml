@@ -509,13 +509,16 @@
     <string name="burner_group_add_people">Personen hinzufügen</string>
     <string name="burner_group_create">Gruppe erstellen</string>
     <string name="burner_group_create_invite">Einladung erstellen</string>
+    <string name="burner_group_create_team_to_add_people">Erstelle ein Team, um Personen hinzuzufügen</string>
     <string name="burner_group_created">Gruppe erstellt</string>
     <string name="burner_group_delete">Gruppe löschen</string>
     <string name="burner_group_delete_line">Die Adresse erhält keine neuen E-Mails mehr. Alle behalten ihre bisherigen E-Mails.</string>
     <string name="burner_group_deleted">Gruppe gelöscht</string>
+    <string name="burner_group_if_personal">Falls dies ein persönliches Netzwerk ist</string>
     <string name="burner_group_invite">Jemanden einladen</string>
     <string name="burner_group_invite_code">Einladungscode</string>
     <string name="burner_group_invite_line">Die Person tritt zuerst dem Netzwerk bei. Danach kannst du sie zu dieser Gruppe hinzufügen.</string>
+    <string name="burner_group_member_sign_in">Melde dich als Teammitglied an, um weitere Personen hinzuzufügen</string>
     <string name="burner_group_new_line">Eine Adresse für mehrere Personen. Alle Mitglieder können die E-Mails der Gruppe auf ihren eigenen Geräten lesen.</string>
     <string name="burner_group_nobody">Noch niemand</string>
     <string name="burner_group_open">Gruppe öffnen</string>
@@ -523,6 +526,7 @@
     <string name="burner_group_people_heading">Personen</string>
     <string name="burner_group_private">Private Gruppe</string>
     <string name="burner_group_remove_person_accessibility">%1$s aus der Gruppe entfernen</string>
+    <string name="burner_group_team_status_unavailable">Teamstatus nicht verfügbar</string>
     <string name="burner_group_unavailable">Die Gruppe ist nicht verfügbar.</string>
     <string name="burner_group_write_unknown">Die Änderung konnte nicht bestätigt werden.</string>
     <string name="burner_group_you">du</string>

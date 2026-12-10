@@ -509,13 +509,16 @@
     <string name="burner_group_add_people">Ongeza watu</string>
     <string name="burner_group_create">Unda kikundi</string>
     <string name="burner_group_create_invite">Unda mwaliko</string>
+    <string name="burner_group_create_team_to_add_people">Unda timu ili kuongeza watu</string>
     <string name="burner_group_created">Kikundi kimeundwa</string>
     <string name="burner_group_delete">Futa kikundi</string>
     <string name="burner_group_delete_line">Anwani yake itaacha kupokea barua. Kila mtu atahifadhi barua alizo nazo tayari.</string>
     <string name="burner_group_deleted">Kikundi kimefutwa</string>
+    <string name="burner_group_if_personal">Ikiwa huu ni mtandao binafsi</string>
     <string name="burner_group_invite">Alika mtu mpya</string>
     <string name="burner_group_invite_code">Msimbo wa mwaliko</string>
     <string name="burner_group_invite_line">Mtu huyo anajiunga na mtandao kwanza. Kisha unaweza kumuongeza kwenye kikundi hiki.</string>
+    <string name="burner_group_member_sign_in">Ingia kama mwanatimu ili kuongeza watu wengine</string>
     <string name="burner_group_new_line">Anwani moja kwa watu kadhaa. Kila mwanakikundi anaweza kusoma barua za kikundi kwenye vifaa vyake.</string>
     <string name="burner_group_nobody">Hakuna watu bado</string>
     <string name="burner_group_open">Fungua kikundi</string>
@@ -523,6 +526,7 @@
     <string name="burner_group_people_heading">Watu</string>
     <string name="burner_group_private">Kikundi cha faragha</string>
     <string name="burner_group_remove_person_accessibility">Ondoa %1$s kwenye kikundi</string>
+    <string name="burner_group_team_status_unavailable">Hali ya timu haipatikani</string>
     <string name="burner_group_unavailable">Kikundi hakipatikani.</string>
     <string name="burner_group_write_unknown">Imeshindikana kuthibitisha mabadiliko.</string>
     <string name="burner_group_you">wewe</string>

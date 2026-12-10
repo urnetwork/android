@@ -513,13 +513,16 @@
     <string name="burner_group_add_people">Add people</string>
     <string name="burner_group_create">Create group</string>
     <string name="burner_group_create_invite">Create invitation</string>
+    <string name="burner_group_create_team_to_add_people">Create a team to add people</string>
     <string name="burner_group_created">Group created</string>
     <string name="burner_group_delete">Delete group</string>
     <string name="burner_group_delete_line">Its address stops receiving mail. Everyone keeps the mail they already have.</string>
     <string name="burner_group_deleted">Group deleted</string>
+    <string name="burner_group_if_personal">If this is a personal network</string>
     <string name="burner_group_invite">Invite someone new</string>
     <string name="burner_group_invite_code">Invitation code</string>
     <string name="burner_group_invite_line">They join the network first. Then you can add them to this group.</string>
+    <string name="burner_group_member_sign_in">Sign in as a team member to add other people</string>
     <string name="burner_group_new_line">One address for several people. Everyone in the group can read its mail on their own devices.</string>
     <string name="burner_group_nobody">No people yet</string>
     <string name="burner_group_open">Open group</string>
@@ -527,6 +530,7 @@
     <string name="burner_group_people_heading">People</string>
     <string name="burner_group_private">Private group</string>
     <string name="burner_group_remove_person_accessibility">Remove %1$s from the group</string>
+    <string name="burner_group_team_status_unavailable">Team status unavailable</string>
     <string name="burner_group_unavailable">Group isn’t available.</string>
     <string name="burner_group_write_unknown">Couldn’t confirm the change.</string>
     <string name="burner_group_you">you</string>

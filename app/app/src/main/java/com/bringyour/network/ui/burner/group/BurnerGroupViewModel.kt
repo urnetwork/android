@@ -2,6 +2,9 @@ package com.bringyour.network.ui.burner.group
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.bringyour.network.DeviceManager
+import com.bringyour.network.sidecar.SidecarCredentialScope
+import com.bringyour.network.sidecar.sidecarCredentialMatchesScope
 import com.bringyour.network.sidecar.SidecarAnswer
 import com.bringyour.network.sidecar.SidecarAnswers
 import com.bringyour.network.sidecar.SidecarHost
@@ -21,7 +24,9 @@ import com.bringyour.network.ui.burner.BurnerMailSettings
 import com.bringyour.network.ui.burner.BurnerRead
 import com.bringyour.network.ui.burner.SdkBurnerMail
 import com.bringyour.network.ui.burner.burnerSchedule
+import com.bringyour.network.ui.account.team.isTeamMemberId
 import com.bringyour.sdk.Api
+import com.bringyour.sdk.DeviceLocal
 import com.bringyour.sdk.Sidecar
 import com.bringyour.sdk.SidecarTeam
 import com.bringyour.sdk.SidecarTeamListener
@@ -35,6 +40,7 @@ import javax.inject.Inject
 class BurnerGroupViewModel @Inject constructor(
     host: SidecarHost,
     access: SidecarSdkAccess,
+    deviceManager: DeviceManager,
 ) : ViewModel() {
     private val mailWorker = Executors.newSingleThreadExecutor { Thread(it, "burner-groups-mail") }
     private val teamWorker = Executors.newSingleThreadExecutor { Thread(it, "burner-groups-team") }
@@ -42,7 +48,8 @@ class BurnerGroupViewModel @Inject constructor(
     internal val model = BurnerGroupScreenModel<Sidecar>(
         openController = { sidecar, bookChanged, inboxChanged, teamChanged ->
             SdkGroupController(
-                sidecar, access.teamSignIn(sidecar), mailWorker, teamWorker, settings,
+                sidecar, access.teamSignIn(sidecar), deviceManager.device, access.teamNetworkId(sidecar),
+                mailWorker, teamWorker, settings,
                 bookChanged, inboxChanged, teamChanged,
             )
         },
@@ -69,6 +76,8 @@ class BurnerGroupViewModel @Inject constructor(
 private class SdkGroupController(
     private val sidecar: Sidecar,
     private val signIn: SidecarSignInBinding<Api>?,
+    private val device: DeviceLocal?,
+    private val networkId: String?,
     mailWorker: ExecutorService,
     private val teamWorker: ExecutorService,
     private val settings: GroupSettings,
@@ -97,9 +106,10 @@ private class SdkGroupController(
     private val mailSettings = BurnerMailSettings.default()
     private val teamSubs = SidecarSubs()
     private var team: SidecarTeam? = null
+    @Volatile private var closed = false
 
     override val owner: String get() = mail.owner
-    override val teamSignInCurrent: Boolean get() = signIn?.current == true
+    override val teamSignInCurrent: Boolean get() = !closed && signIn?.current == true
 
     override fun book(answer: (BurnerRead<BurnerBook>) -> Unit) =
         mail.read(answer) { BurnerJson.book(it.book().state()) }
@@ -107,11 +117,50 @@ private class SdkGroupController(
     override fun check(localPart: String, answer: (BurnerRead<BurnerAddressCheck>) -> Unit) =
         mail.read(answer) { BurnerJson.check(it.book().checkAddress(localPart)) }
 
+    // The network credential is retained beside the running device token. Read its typed
+    // claims and raw bytes from one snapshot on the worker, bound to the open app Sidecar.
+    private fun credential(): SidecarCredentialScope? {
+        val api = signIn?.api() ?: return null
+        if (!api.hasNetworkCredential() || api.hasAccountSignInNotice()) return null
+        val snapshot = device?.networkSpace?.asyncLocalState?.localState?.authStateSnapshot ?: return null
+        if (snapshot.accountSignInRequired) return null
+        val jwt = snapshot.parseByJwt() ?: return null
+        val network = jwt.networkId?.idStr?.takeIf { it == networkId && isTeamMemberId(it) } ?: return null
+        val user = jwt.userId?.idStr?.takeIf(::isTeamMemberId) ?: return null
+        val member = jwt.memberId?.let { it.idStr?.takeIf(::isTeamMemberId) ?: return null }
+        return SidecarCredentialScope(network, user, member).takeIf {
+            sidecarCredentialMatchesScope(snapshot.byJwt, it) && teamSignInCurrent
+        }
+    }
+
+    private fun readPeopleScope(expectedMemberId: String): GroupPeopleScope {
+        if (expectedMemberId.isEmpty()) return GroupPeopleScope.Unavailable
+        val claim = credential() ?: return GroupPeopleScope.Unavailable
+        if (claim.memberId != null) {
+            return if (claim.memberId == expectedMemberId) GroupPeopleScope.MemberTeam else GroupPeopleScope.Unavailable
+        }
+        // A standing directory proves Team. Its absence also occurs before a converted
+        // Team's directory is ready, so it cannot prove the network is personal (AN-117).
+        val standing = sidecar.directory != null
+        if (credential() != claim) return GroupPeopleScope.Unavailable
+        return if (standing) GroupPeopleScope.StandingTeam else GroupPeopleScope.Memberless
+    }
+
+    override fun peopleScope(expectedMemberId: String, answer: (GroupPeopleScope) -> Unit) {
+        teamWorker.executeOrDrop {
+            answer(runCatching { readPeopleScope(expectedMemberId) }.getOrDefault(GroupPeopleScope.Unavailable))
+        }
+    }
+
     override fun directory(expectedMemberId: String, memberIds: Set<String>, answer: (BurnerRead<GroupDirectory>) -> Unit) {
         teamWorker.executeOrDrop {
             val result = runCatching {
+                if (expectedMemberId.isEmpty() || credential()?.memberId != expectedMemberId) {
+                    return@runCatching BurnerRead.Failed(unavailable())
+                }
                 val controller = teamForSession() ?: return@runCatching BurnerRead.Failed(unavailable())
                 val state = BurnerGroupJson.directory(controller.state())
+                if (state.networkId != networkId) return@runCatching BurnerRead.Failed(unavailable())
                 // Only member-bound pages supply labels. State carries the cached role and identity.
                 readGroupDirectory(state, expectedMemberId, memberIds, settings.teamPageLimit) { after ->
                     if (teamSignInCurrent) {
@@ -161,16 +210,22 @@ private class SdkGroupController(
         }
         mail.ask(refuse = { answer(refused(it)) }) { opened ->
             val book = opened.book()
-            if (action is GroupAction.Existing) {
+            if (action is GroupAction.Existing || action is GroupAction.People) {
                 val current = (BurnerJson.book(book.state()) as? BurnerRead.Ok)?.value
-                if (current == null || BurnerBookPart.GROUPS in current.unavailable ||
-                    current.groups.none { it.manages && it.target() == action.target }
+                if (current == null ||
+                    (action is GroupAction.Existing && (BurnerBookPart.GROUPS in current.unavailable ||
+                        current.groups.none { it.manages && it.target() == action.target })) ||
+                    (action is GroupAction.People && !current.allowsGroupPeople(action, readPeopleScope(action.actorId)))
                 ) {
                     answer(refused(BurnerFailure("group_changed", "")))
                     return@ask
                 }
             }
             val request = BurnerGroupJson.request(action)
+            if (action is GroupAction.People && (!action.dispatch.active || !teamSignInCurrent)) {
+                answer(refused(BurnerFailure("session_changed", "")))
+                return@ask
+            }
             val response = when (action) {
                 is GroupAction.Create -> book.createGroup(request)
                 is GroupAction.Add -> book.addGroupMembers(request)
@@ -183,15 +238,17 @@ private class SdkGroupController(
     }
 
     override fun close() {
+        closed = true
         mail.close()
         inbox.close()
         teamWorker.executeOrDrop { teamSubs.close() }
     }
 
     private fun inviteFailure(controller: SidecarTeam, expectedMemberId: String): BurnerFailure? {
-        if (!teamSignInCurrent) return BurnerFailure("session_changed", "")
+        if (expectedMemberId.isEmpty() || credential()?.memberId != expectedMemberId) return BurnerFailure("session_changed", "")
         val state = BurnerGroupJson.directory(controller.state())
         val code = when {
+            state.networkId != networkId -> "wrong_network"
             !state.signedIn -> "signed_out"
             !state.belongsTo(expectedMemberId) -> "wrong_member"
             !state.canInvite -> "role"
