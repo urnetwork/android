@@ -10,6 +10,15 @@ class TeamOverviewModelTest {
     private class SignIn(var current: Boolean = true)
 
     @Test
+    fun `a standing team directory without a member claim cannot enter People Waiting or the personal plan`() {
+        val model = TeamOverviewModel(SignIn::current)
+        model.bind(SignIn(), TeamOverviewAccount.Standing("Converted"))
+        assertFalse(model.open(TeamSection.People))
+        assertFalse(model.open(TeamSection.Waiting))
+        assertFalse(model.open(TeamSection.Plan))
+    }
+
+    @Test
     fun `a signed team member lands on the overview and opens People explicitly`() {
         val model = TeamOverviewModel(SignIn::current)
         val member = TeamOverviewAccount.Member("Work")

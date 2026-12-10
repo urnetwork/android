@@ -23,13 +23,13 @@ internal fun AccountTeamCard(
 ) {
     val owner = LocalLifecycleOwner.current
     val destination = remember(owner) {
-        TeamPeopleDestination { owner.lifecycle.currentState == Lifecycle.State.RESUMED }
+        TeamPeopleDestination(teamDetails = false) { owner.lifecycle.currentState == Lifecycle.State.RESUMED }
     }
     LifecycleResumeEffect(viewModel, destination, lifecycleOwner = owner) {
         viewModel.show(destination)
         onPauseOrDispose { viewModel.hide(destination) }
     }
-    val team = viewModel.home.account as? TeamOverviewAccount.Member
+    val team = viewModel.home.account as? TeamOverviewAccount.Team
     if (team != null) {
         Column(Modifier.semantics(mergeDescendants = true) { isSensitiveData = true }) {
             Text(stringResource(R.string.account_team), style = MaterialTheme.typography.labelMedium)
@@ -37,6 +37,7 @@ internal fun AccountTeamCard(
                 Text(team.networkName, style = MaterialTheme.typography.titleMedium)
             }
             Text(stringResource(R.string.team_people_role_unavailable), style = MaterialTheme.typography.bodySmall)
+            TeamComingRow(R.string.team_network_switch)
         }
     }
 }

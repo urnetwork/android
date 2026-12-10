@@ -1,6 +1,9 @@
 package com.bringyour.network.ui.account.team
 
 import android.content.Context
+import android.icu.text.MeasureFormat
+import android.icu.util.Measure
+import android.icu.util.MeasureUnit
 import android.text.BidiFormatter
 import android.text.TextDirectionHeuristics
 import android.util.TypedValue
@@ -39,6 +42,9 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.SegmentedButton
+import androidx.compose.material3.SegmentedButtonDefaults
+import androidx.compose.material3.SingleChoiceSegmentedButtonRow
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBarDefaults
@@ -48,14 +54,18 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.runtime.saveable.LocalSaveableStateRegistry
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.graphics.toArgb
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.ProgressBarRangeInfo
@@ -80,11 +90,14 @@ import androidx.navigation.NavController
 import androidx.navigation.compose.currentBackStackEntryAsState
 import com.bringyour.network.R
 import com.bringyour.network.sidecar.sidecarStateWords
+import com.bringyour.network.ui.Route
 import com.bringyour.network.ui.components.SkeletonText
 import com.bringyour.network.ui.components.focusRing
 import com.bringyour.network.ui.components.tabletReadableColumn
 import com.bringyour.network.ui.theme.Black
 import com.bringyour.network.ui.theme.TopBarTitleTextStyle
+import java.text.NumberFormat
+import java.util.Currency
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -112,6 +125,7 @@ internal fun TeamScreen(
     }
     val ui = viewModel.ui
     val home = viewModel.home
+    val uriHandler = LocalUriHandler.current
     val back: () -> Unit = {
         if (viewModel.shellOpen.value && destination.current() && !viewModel.back()) {
             navController.popBackStack()
@@ -121,7 +135,9 @@ internal fun TeamScreen(
 
     val people = stringResource(R.string.team_people)
     val page = ui.page
-    val listState = remember(viewModel, ui.pageVersion) { LazyListState() }
+    val overviewList = remember(entry) { LazyListState() }
+    val pageList = remember(viewModel, ui.pageVersion) { LazyListState() }
+    val sectionList = remember(entry, home.section) { LazyListState() }
     Scaffold(
         containerColor = Black,
         topBar = {
@@ -131,6 +147,7 @@ internal fun TeamScreen(
                         label = when (home.section) {
                             TeamSection.Overview -> stringResource(R.string.account_team)
                             TeamSection.People -> people
+                            TeamSection.Waiting -> stringResource(R.string.waiting_for_approval)
                             TeamSection.Plan -> stringResource(R.string.team_plan_info)
                         },
                         style = TopBarTitleTextStyle,
@@ -155,16 +172,22 @@ internal fun TeamScreen(
         // Lazy item identity is the member ID. This subtree never participates in saved state.
         CompositionLocalProvider(LocalSaveableStateRegistry provides null) {
             LazyColumn(
-                state = if (ui.peopleOpen) listState else remember { LazyListState() },
+                state = when (home.section) {
+                    TeamSection.Overview -> overviewList
+                    TeamSection.People -> pageList
+                    TeamSection.Waiting, TeamSection.Plan -> sectionList
+                },
                 modifier = Modifier.padding(padding).tabletReadableColumn().fillMaxSize(),
                 contentPadding = PaddingValues(16.dp),
                 verticalArrangement = Arrangement.spacedBy(12.dp),
             ) {
-                if (home.section == TeamSection.Plan) {
+                if (home.section == TeamSection.Waiting) {
+                    teamWaitingItems(viewModel.waiting, viewModel::compareAdmission, viewModel::decideAdmission, viewModel::reloadWaiting)
+                } else if (home.section == TeamSection.Plan) {
                     item { TeamPlanInformation() }
                 } else if (home.section == TeamSection.Overview) {
                     when (val account = home.account) {
-                        is TeamOverviewAccount.Member -> {
+                        is TeamOverviewAccount.Team -> {
                             if (account.networkName.isNotBlank()) {
                                 item {
                                     Text(
@@ -175,15 +198,42 @@ internal fun TeamScreen(
                                 }
                             }
                             item {
-                                TeamPeopleEntrySlot(
-                                    focusRequest = home.peopleFocus,
-                                    current = {
-                                        viewModel.shellOpen.value && destination.current() &&
-                                            viewModel.home.section == TeamSection.Overview &&
-                                            viewModel.home.account is TeamOverviewAccount.Member
-                                    },
-                                    open = viewModel::openPeople,
-                                )
+                                TeamPeopleStatusText(R.string.team_people_role_unavailable)
+                                TeamComingRow(R.string.plan)
+                            }
+                            item {
+                                TeamPeopleButton(R.string.devices, {
+                                    if (destination.current() && viewModel.home.account is TeamOverviewAccount.Team) {
+                                        navController.navigate(Route.ManageDevices)
+                                    }
+                                }, enabled = true)
+                            }
+                            if (account is TeamOverviewAccount.Member) {
+                                item {
+                                    TeamPeopleButton(R.string.waiting_for_approval, viewModel::openWaiting, enabled = true)
+                                }
+                                item {
+                                    TeamPeopleEntrySlot(
+                                        focusRequest = home.peopleFocus,
+                                        current = {
+                                            viewModel.shellOpen.value && destination.current() &&
+                                                viewModel.home.section == TeamSection.Overview &&
+                                                viewModel.home.account is TeamOverviewAccount.Member
+                                        },
+                                        open = viewModel::openPeople,
+                                    )
+                                }
+                            }
+                            item { TeamComingRow(R.string.team_auth_keys) }
+                            item { TeamComingRow(R.string.team_oauth_clients) }
+                            item { TeamComingRow(R.string.team_roles_rules) }
+                            item { TeamComingRow(R.string.team_audit_log) }
+                            if (viewModel.showServices) {
+                                item {
+                                    TeamPeopleButton(R.string.team_plan_services, {
+                                        viewModel.openServices { uriHandler.openUri("https://ur.io/services") }
+                                    }, enabled = true)
+                                }
                             }
                         }
                         TeamOverviewAccount.Memberless -> item {
@@ -216,13 +266,55 @@ internal fun TeamScreen(
 }
 
 @Composable
+internal fun TeamComingRow(@StringRes title: Int) {
+    Column(Modifier.fillMaxWidth().semantics(mergeDescendants = true) {}) {
+        Text(stringResource(title), style = MaterialTheme.typography.bodyLarge)
+        Text(stringResource(R.string.coming_soon), style = MaterialTheme.typography.labelMedium)
+    }
+}
+
+private data class TeamPlanPrices(val monthlyUsd: Int, val yearlyUsd: Int) {
+    companion object {
+        fun default() = TeamPlanPrices(monthlyUsd = 10, yearlyUsd = 80)
+    }
+}
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
 private fun TeamPlanInformation() {
+    var yearly by remember { mutableStateOf(false) }
+    val locale = LocalConfiguration.current.locales[0]
+    val periods = remember(locale) {
+        val units = MeasureFormat.getInstance(locale, MeasureFormat.FormatWidth.WIDE)
+        listOf(units.format(Measure(1, MeasureUnit.MONTH)), units.format(Measure(1, MeasureUnit.YEAR)))
+    }
+    val price = remember(yearly, locale) {
+        val prices = TeamPlanPrices.default()
+        NumberFormat.getCurrencyInstance(locale).apply {
+            currency = Currency.getInstance("USD")
+            minimumFractionDigits = 0
+            maximumFractionDigits = 0
+        }.format(if (yearly) prices.yearlyUsd else prices.monthlyUsd)
+    }
     Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(16.dp)) {
         Text(stringResource(R.string.team_create_continuity))
         Text(stringResource(R.string.team_create_storage))
         Text(stringResource(R.string.team_create_credit))
+        SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth()) {
+            periods.forEachIndexed { index, label ->
+                SegmentedButton(
+                    selected = yearly == (index == 1),
+                    onClick = { yearly = index == 1 },
+                    shape = SegmentedButtonDefaults.itemShape(index, periods.size),
+                ) { Text(label) }
+            }
+        }
+        Text(
+            stringResource(if (yearly) R.string.plan_price_per_year else R.string.plan_price_per_month, price),
+            style = MaterialTheme.typography.headlineSmall,
+        )
         Text(stringResource(R.string.team_create_seats))
-        Text(stringResource(R.string.coming_team_line))
+        Text(stringResource(R.string.team_create_features))
         TeamPeopleButton(R.string.team_create_upgrade, {}, enabled = false, primary = true)
         TeamPeopleStatusText(R.string.coming_soon)
     }

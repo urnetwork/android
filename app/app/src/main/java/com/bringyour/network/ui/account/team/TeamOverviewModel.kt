@@ -5,13 +5,17 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 
 internal sealed interface TeamOverviewAccount {
-    data class Member(val networkName: String) : TeamOverviewAccount
+    sealed interface Team : TeamOverviewAccount {
+        val networkName: String
+    }
+    data class Member(override val networkName: String) : Team
+    data class Standing(override val networkName: String) : Team
 
     // The sign-in is valid. A network converted in place can still have a memberless credential.
     data object Memberless : TeamOverviewAccount
 }
 
-internal enum class TeamSection { Overview, People, Plan }
+internal enum class TeamSection { Overview, People, Waiting, Plan }
 
 internal data class TeamOverviewUi(
     val account: TeamOverviewAccount? = null,
@@ -42,7 +46,7 @@ internal class TeamOverviewModel<Scope : Any>(private val current: (Scope) -> Bo
         val home = ui
         if (home.section != TeamSection.Overview) return false
         val allowed = when (section) {
-            TeamSection.People -> home.account is TeamOverviewAccount.Member
+            TeamSection.People, TeamSection.Waiting -> home.account is TeamOverviewAccount.Member
             TeamSection.Plan -> home.account == TeamOverviewAccount.Memberless
             TeamSection.Overview -> false
         }
