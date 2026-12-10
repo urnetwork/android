@@ -1,5 +1,10 @@
 package com.bringyour.network.screenshots
 
+import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performSemanticsAction
+import androidx.compose.ui.text.TextLayoutResult
+
 import com.bringyour.network.ui.Route
 import com.bringyour.network.ui.TopLevelScaffoldRoutes
 import com.bringyour.network.ui.account.AccountSidecarRowsState
@@ -21,7 +26,10 @@ import com.bringyour.network.ui.account.team.TeamPerson
 import com.bringyour.network.ui.account.team.TeamScreenContent
 import com.bringyour.network.ui.account.team.TeamScreenController
 import com.bringyour.network.ui.account.team.TeamSection
+import com.bringyour.network.ui.components.LoginMode
 import org.junit.Test
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
 import org.robolectric.annotation.Config
 
 /** The normal Team content under the Account tab, driven by synthetic, in-memory screen state. */
@@ -60,21 +68,40 @@ class TeamScreenshotTest : ScreenshotTest() {
 
     @Test
     @Config(qualifiers = "ar-rEG-ldrtl-" + WindowSizes.COMPACT, fontScale = 1.5f)
-    fun compactWaitingLargeTextRtl() = capture(
-        "team-waiting-large-rtl",
-        Fixture(TeamSection.Waiting, waiting = TeamAdmissionsUi(rows = listOf(
-            TeamAdmission(
-                "00000000-0000-0000-0000-000000000030",
-                "00000000-0000-0000-0000-000000000040",
-                "00000000-0000-0000-0000-000000000010",
-                checkNotNull(teamSafetyNumber("0123456789".repeat(6), TeamSafetyNumberSettings.default())),
-                canApprove = true,
-                canRefuse = false,
-            ),
-        ))),
-    )
+    fun compactWaitingLargeTextRtl() {
+        val digits = (1..12).joinToString("") { group -> group.toString().padStart(5, '0') }
+        val number = checkNotNull(teamSafetyNumber(digits, TeamSafetyNumberSettings.default()))
+        capture(
+            "team-waiting-large-rtl",
+            Fixture(TeamSection.Waiting, waiting = TeamAdmissionsUi(rows = listOf(
+                TeamAdmission(
+                    "00000000-0000-0000-0000-000000000030",
+                    "00000000-0000-0000-0000-000000000040",
+                    "00000000-0000-0000-0000-000000000010",
+                    number,
+                    canApprove = true,
+                    canRefuse = false,
+                ),
+            ))),
+        )
+        val results = mutableListOf<TextLayoutResult>()
+        compose.onNodeWithText(number).performSemanticsAction(SemanticsActions.GetTextLayoutResult) {
+            assertTrue(it(results))
+        }
+        val layout = results.single()
+        assertEquals(3, layout.lineCount)
+        for (line in 0 until layout.lineCount) {
+            val offsets = (layout.getLineStart(line) until layout.getLineEnd(line, visibleEnd = true))
+                .filter { number[it].isDigit() }
+            assertEquals(20, offsets.size)
+            assertTrue("Safety digits on line ${line + 1} must read left to right", offsets.zipWithNext().all { (a, b) ->
+                layout.getBoundingBox(a).left < layout.getBoundingBox(b).left
+            })
+        }
+    }
 
     private fun capture(name: String, fixture: Fixture) {
+        viewModels.account.setLoginMode(LoginMode.Authenticated)
         compose.setContent {
             AppWindow(viewModels, TopLevelScaffoldRoutes.ACCOUNT_CONTAINER, tabs = TopLevelTabs.open) {
                 AccountListDetail(

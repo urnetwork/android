@@ -14,6 +14,7 @@ import androidx.compose.foundation.selection.toggleable
 import androidx.compose.material3.Button
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
@@ -28,6 +29,7 @@ import androidx.compose.ui.semantics.isSensitiveData
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import com.bringyour.network.R
@@ -91,7 +93,11 @@ private fun TeamAdmissionRow(
         if (row.safetyNumber == null) {
             Text(stringResource(R.string.sidecar_state_unavailable))
         } else {
-            Text(bidi.unicodeWrap(row.safetyNumber, TextDirectionHeuristics.LTR), fontFamily = FontFamily.Monospace)
+            Text(
+                row.safetyNumber,
+                style = LocalTextStyle.current.copy(textDirection = TextDirection.Ltr),
+                fontFamily = FontFamily.Monospace,
+            )
             if (row.canApprove) {
                 val checked = row.id in ui.compared
                 Row(
