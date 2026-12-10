@@ -8,8 +8,11 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.layout.sizeIn
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.wrapContentSize
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
@@ -64,7 +67,10 @@ fun AccountRootSubscription(
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .height(40.dp),
+                .then(
+                    if (loginMode == LoginMode.Guest) Modifier.heightIn(min = 48.dp)
+                    else Modifier.height(40.dp)
+                ),
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.Bottom
         ) {
@@ -119,10 +125,9 @@ fun AccountRootSubscription(
                         color = BlueMedium
                     ),
                     modifier = Modifier
-                        .offset(y = (-8).dp)
-                        .clickable {
-                            createAccount()
-                        }
+                        .clickable(role = Role.Button, onClick = createAccount)
+                        .sizeIn(minWidth = 48.dp, minHeight = 48.dp)
+                        .wrapContentSize(Alignment.Center)
                 )
             } else {
 
