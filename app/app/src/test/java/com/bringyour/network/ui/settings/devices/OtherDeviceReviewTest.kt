@@ -17,8 +17,9 @@ class OtherDeviceReviewTest {
     private val ssh = RevokeItem("key", "key", "ssh", "00ee", 9)
     private val token = RevokeItem("key", "key", "presence", "ff00", 10)
     private val stopped = RevokeItem("void", "key", "", "1122", 5)
+    private val standing = RevokeItem("stands", "revocation", "", peer.id.replace("-", ""), 5)
     private val plan = DevicePreview.Plan("00000000-0000-0000-0000-000000000003", peer.id, peer.name,
-        "lost", 0, 0, listOf(stopped, ssh, token), 2, true)
+        "lost", 0, 0, listOf(standing, ssh, token), 2, true)
 
     private inner class Reader : OtherDeviceReader() {
         override val thisDeviceId = self.id
@@ -67,10 +68,10 @@ class OtherDeviceReviewTest {
         model.preview(choose(model, reader), lost)
         val shown = model.page as DeviceReviewPage.Review
         assertEquals(listOf(peer to lost), reader.requests)
-        assertEquals(listOf(stopped, ssh, token), shown.plan.items)
+        assertEquals(listOf(standing, ssh, token), shown.plan.items)
         assertEquals(listOf(ssh, token), shown.selectedKeys)
         assertEquals(2, shown.plan.signatures)
-        model.setKey(shown, stopped, true)
+        model.setKey(shown, standing, true)
         model.setKey(shown, ssh.copy(), false)
         assertSame(shown, model.page)
         model.setKey(shown, ssh, false)
@@ -93,7 +94,7 @@ class OtherDeviceReviewTest {
         val reader = Reader().apply { answer = { plan.copy(presence = false) } }
         model.preview(choose(model, reader), lost)
         val shown = model.page as DeviceReviewPage.Review
-        assertEquals(listOf(stopped, ssh, token), shown.plan.items)
+        assertEquals(listOf(standing, ssh, token), shown.plan.items)
         assertTrue(shown.selectedKeys.isEmpty())
         model.setKey(shown, ssh, true)
         assertSame(shown, model.page)
@@ -107,9 +108,22 @@ class OtherDeviceReviewTest {
         for (invalid in listOf(plan.copy(id = ""), plan.copy(deviceId = self.id), plan.copy(deviceName = "Other"),
             plan.copy(reason = "compromise"), plan.copy(sinceN = 4), plan.copy(signatures = 0),
             plan.copy(items = listOf(ssh, ssh.copy(name = "different"))), plan.copy(items = listOf(ssh.copy(idHex = "x"))),
-            plan.copy(items = listOf(ssh.copy(kind = "device"))), plan.copy(items = listOf(stopped.copy(effect = "unknown"))))) {
+            plan.copy(items = listOf(ssh.copy(kind = "device"))), plan.copy(items = listOf(stopped)),
+            plan.copy(items = listOf(standing.copy(idHex = self.id.replace("-", "")))), plan.copy(items = listOf(stopped.copy(effect = "unknown"))))) {
             reader.answer = { invalid }
             model.preview(choose(model, reader), lost)
+            assertSame(DeviceReviewPage.Unavailable, model.page)
+        }
+    }
+
+    @Test fun aCompromisePreviewCannotParkSelfOrOfferToKeepAnAlreadyVoidedKey() = runBlocking {
+        val model = OtherDeviceReview()
+        val reader = Reader()
+        val loss = DeviceLoss(LossReason.Compromise, 42_000)
+        val selfPark = RevokeItem("park", "device", "", self.id.replace("-", ""), 5)
+        for (items in listOf(listOf(selfPark), listOf(stopped, ssh.copy(idHex = stopped.idHex)))) {
+            reader.answer = { plan.copy(reason = "compromise", sinceN = 3, items = items) }
+            model.preview(choose(model, reader), loss)
             assertSame(DeviceReviewPage.Unavailable, model.page)
         }
     }

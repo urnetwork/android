@@ -78,7 +78,7 @@ private fun otherDevices(rows: List<MemberDevice>, self: String): List<MemberDev
     return rows.filter { it.id != self }
 }
 
-private fun DevicePreview.Plan.matches(target: MemberDevice, loss: DeviceLoss): Boolean {
+private fun DevicePreview.Plan.matches(target: MemberDevice, loss: DeviceLoss, self: String): Boolean {
     if (!identifier(id) || deviceId != target.id || reason != loss.reason.wireName || signatures < 1 ||
         sinceN < 0 || sinceMillis < 0 || (target.name.isNotEmpty() && deviceName.isNotEmpty() && deviceName != target.name)
     ) return false
@@ -88,8 +88,15 @@ private fun DevicePreview.Plan.matches(target: MemberDevice, loss: DeviceLoss): 
             it.kind.isEmpty() || it.position < 0 || it.idHex.isEmpty() || it.idHex.length % 2 != 0 ||
             it.idHex.any { c -> c !in '0'..'9' && c !in 'a'..'f' } || (it.effect == "key" && it.kind != "key")
         }) return false
-    val offered = items.filter { it.effect == "key" }
-    return offered.map { it.idHex }.toSet().size == offered.size
+    val targetHex = target.id.replace("-", "")
+    if (loss.reason == LossReason.Lost && items.any {
+            it.effect != "key" && !(it.effect == "stands" && it.kind == "revocation" && it.idHex == targetHex)
+        }) return false
+    val selfHex = self.replace("-", "")
+    if (items.any { it.effect == "park" && it.kind == "device" && it.idHex == selfHex }) return false
+    val voidKeys = items.filter { it.effect == "void" && it.kind == "key" }.map { it.idHex }.toSet()
+    val offered = items.filter { it.effect == "key" }.map { it.idHex }
+    return offered.toSet().size == offered.size && offered.none { it in voidKeys }
 }
 
 /** Owned by one visible Settings entry, on the main thread. Page identity retires queued taps and late answers. */
@@ -132,7 +139,7 @@ internal class OtherDeviceReview {
             !reader.current -> DeviceReviewPage.Unavailable
             answer is DevicePreview.Refusal && answer.code.isNotBlank() && answer.parksSelfPosition >= 0 ->
                 DeviceReviewPage.Refused(shown.device, loss, answer)
-            answer is DevicePreview.Plan && answer.matches(shown.device, loss) -> {
+            answer is DevicePreview.Plan && answer.matches(shown.device, loss, reader.thisDeviceId) -> {
                 val plan = answer.copy(items = answer.items.toList())
                 DeviceReviewPage.Review(shown.device, loss, plan, plan.items.filter { plan.presence && it.effect == "key" })
             }
