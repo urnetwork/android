@@ -648,6 +648,7 @@
     <string name="dns_lookups_empty">تظهر عمليات بحث DNS هنا أثناء الاتصال.</string>
     <string name="dns_lookups_note">تُحفظ على هذا الجهاز فقط لبضع دقائق، ولا تُرسل إلى أي مكان.</string>
     <string name="dns_lookups_title">عمليات البحث الأخيرة</string>
+    <string name="dns_not_post_quantum">بدون التشفير ما بعد الكمومي</string>
     <string name="dns_over_https">DNS عبر HTTPS</string>
     <string name="dns_personal_id_block_response">في %1$s، أبقِ استجابة الحظر على IP صفري (0.0.0.0، وهو الافتراضي) أو NXDOMAIN. تبدو REFUSED والاستجابات الأخرى كأنها انقطاع في الخدمة.</string>
     <string name="dns_personal_id_dashboard_link">افتح لوحة تحكم %1$s</string>

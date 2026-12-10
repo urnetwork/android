@@ -648,6 +648,7 @@
     <string name="dns_lookups_empty">Las consultas DNS aparecen aquí mientras estás conectado.</string>
     <string name="dns_lookups_note">Se guardan solo en este dispositivo durante unos minutos. Nunca se envían a ningún sitio.</string>
     <string name="dns_lookups_title">Consultas recientes</string>
+    <string name="dns_not_post_quantum">Sin cifrado poscuántico</string>
     <string name="dns_over_https">DNS sobre HTTPS</string>
     <string name="dns_personal_id_block_response">En %1$s, deja la respuesta de bloqueo en IP cero (0.0.0.0, la predeterminada) o NXDOMAIN. REFUSED y otras respuestas parecen una caída del servicio.</string>
     <string name="dns_personal_id_dashboard_link">Abrir tu panel de %1$s</string>

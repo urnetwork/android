@@ -648,6 +648,7 @@
     <string name="dns_lookups_empty">Các truy vấn DNS xuất hiện ở đây khi đang kết nối.</string>
     <string name="dns_lookups_note">Chỉ được lưu trên thiết bị này trong vài phút. Không bao giờ được gửi đi đâu.</string>
     <string name="dns_lookups_title">Truy vấn gần đây</string>
+    <string name="dns_not_post_quantum">Không có mã hóa hậu lượng tử</string>
     <string name="dns_over_https">DNS qua HTTPS</string>
     <string name="dns_personal_id_block_response">Trong %1$s, hãy để phản hồi chặn ở IP 0 (0.0.0.0, mặc định) hoặc NXDOMAIN. REFUSED và các phản hồi khác trông như sự cố.</string>
     <string name="dns_personal_id_dashboard_link">Mở bảng điều khiển %1$s của bạn</string>

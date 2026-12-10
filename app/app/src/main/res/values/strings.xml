@@ -653,6 +653,7 @@
     <string name="dns_lookups_empty">DNS lookups appear here while connected.</string>
     <string name="dns_lookups_note">Kept only on this device for a few minutes. Never sent anywhere.</string>
     <string name="dns_lookups_title">Recent lookups</string>
+    <string name="dns_not_post_quantum">Not post-quantum</string>
     <string name="dns_over_https">DNS over HTTPS</string>
     <string name="dns_personal_id_block_response">In %1$s, keep the block response at zero IP (0.0.0.0, the default) or NXDOMAIN. REFUSED and other responses look like an outage.</string>
     <string name="dns_personal_id_dashboard_link">Open your %1$s dashboard</string>

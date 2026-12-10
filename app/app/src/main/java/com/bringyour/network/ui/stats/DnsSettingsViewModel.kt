@@ -317,6 +317,7 @@ class DnsSettingsViewModel @Inject constructor(
                         copyKey = pick.copyKey.orEmpty(),
                         countryCode = pick.countryCode.orEmpty(),
                         unencrypted = pick.unencrypted,
+                        postQuantumKey = pick.postQuantumKey.orEmpty(),
                         preset = pick.preset?.let { toPresetUi(it) },
                     )
                 )

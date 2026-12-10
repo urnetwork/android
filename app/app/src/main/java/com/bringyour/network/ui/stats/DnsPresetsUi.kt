@@ -1,8 +1,10 @@
 package com.bringyour.network.ui.stats
 
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.res.stringResource
 import com.bringyour.network.R
+import com.bringyour.sdk.Sdk
 
 /*
  * The DNS provider picker of connect ADBLOCK3RD (F1, F2) as plain data: the
@@ -94,6 +96,8 @@ data class DnsPickUi(
     // the country of a regional pick
     val countryCode: String = "",
     val unencrypted: Boolean = false,
+    // the label under a preset whose resolvers are not post-quantum, or empty
+    val postQuantumKey: String = "",
     val preset: DnsPresetUi? = null,
 )
 
@@ -255,6 +259,9 @@ fun dnsKeyResId(keyId: String): Int? = when (keyId) {
     "dns_summary_default" -> R.string.dns_summary_default
     "dns_summary_custom" -> R.string.dns_summary_custom
     "dns_summary_custom_unencrypted" -> R.string.dns_summary_custom_unencrypted
+    // under a preset, or a DoH server a user names, whose resolvers are not
+    // post-quantum (DnsPick.PostQuantumKey, GetDnsResolverPostQuantumKey)
+    "dns_not_post_quantum" -> R.string.dns_not_post_quantum
     "dns_summary_regional" -> R.string.dns_summary_regional
     // the status line and the line under it
     "dns_status_provider" -> R.string.dns_status_provider
@@ -315,6 +322,18 @@ internal fun dnsKeyText(keyId: String, vararg formatArgs: Any): String? {
         return text
     }
     return stringResource(resId, *formatArgs)
+}
+
+/**
+ * The label of a DoH server a user names whose resolver is not post-quantum
+ * (sdk GetDnsResolverPostQuantumKey), or null when it has none: its resolver
+ * settles on a hybrid key exchange, or this release does not know it. The
+ * sdk answers from a table, with no I/O; the key is remembered per url.
+ */
+@Composable
+internal fun dnsResolverPostQuantumLabel(dohUrl: String): String? {
+    val keyId = remember(dohUrl) { Sdk.getDnsResolverPostQuantumKey(dohUrl).orEmpty() }
+    return dnsKeyText(keyId)
 }
 
 /**
