@@ -1,10 +1,12 @@
 package com.bringyour.network.screenshots
 
+import android.app.Application
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.text.TextLayoutResult
-
+import androidx.test.core.app.ApplicationProvider
+import com.bringyour.network.R
 import com.bringyour.network.ui.Route
 import com.bringyour.network.ui.TopLevelScaffoldRoutes
 import com.bringyour.network.ui.account.AccountSidecarRowsState
@@ -106,7 +108,15 @@ class TeamScreenshotTest : ScreenshotTest() {
 
     @Test
     @Config(qualifiers = "ar-rEG-ldrtl-" + WindowSizes.MEDIUM, fontScale = 1.5f)
-    fun mediumTeamAdminMethodsRtl() = capture("team-admin-add-medium-rtl", Fixture(TeamSection.Add, hasAdminStanding = true))
+    fun mediumTeamAdminMethodsRtl() {
+        capture("team-admin-add-medium-rtl", Fixture(TeamSection.Add, hasAdminStanding = true))
+        val label = ApplicationProvider.getApplicationContext<Application>().getString(R.string.available_data_key)
+        val results = mutableListOf<TextLayoutResult>()
+        compose.onNodeWithText(label).performSemanticsAction(SemanticsActions.GetTextLayoutResult) {
+            assertTrue(it(results))
+        }
+        assertEquals("The Available legend label must move to a new row as one word", 1, results.single().lineCount)
+    }
 
     @Test
     @Config(qualifiers = WindowSizes.EXPANDED)

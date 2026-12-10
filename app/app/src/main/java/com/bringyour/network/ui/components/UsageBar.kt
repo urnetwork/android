@@ -10,6 +10,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
@@ -186,29 +187,26 @@ fun UsageBar(
         /**
          * Keys, Pending with what it means
          */
-        Row(
-            verticalAlignment = Alignment.CenterVertically
+        FlowRow(
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            itemVerticalAlignment = Alignment.CenterVertically,
         ) {
-
-            // used
             ChartKey(
                 label = stringResource(id = R.string.used_data_key),
                 color = usedColor
             )
 
-            Spacer(modifier = Modifier.width(8.dp))
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                // Measure Help first so a long label can wrap without crowding its touch target.
+                Box(Modifier.weight(1f, fill = false)) {
+                    ChartKey(
+                        label = stringResource(id = R.string.pending_data_key),
+                        color = pendingColor
+                    )
+                }
+                HelpButton(HelpTopic.Pending)
+            }
 
-            // pending
-            ChartKey(
-                label = stringResource(id = R.string.pending_data_key),
-                color = pendingColor
-            )
-
-            HelpButton(HelpTopic.Pending)
-
-            Spacer(modifier = Modifier.width(8.dp))
-
-            // available
             ChartKey(
                 label = stringResource(id = R.string.available_data_key),
                 color = availableColor
