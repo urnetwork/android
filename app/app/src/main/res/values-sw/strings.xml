@@ -2236,6 +2236,11 @@
     <string name="tao_amount_linux">%1$s TAO</string>
     <string name="tap_to_connect">Gusa ili kuunganisha</string>
     <string name="tap_to_refetch">Gusa ili kujaribu kupata eneo.</string>
+    <string name="team_create_continuity">Boresha mtandao wako binafsi bila kuubadilisha. Vifaa, anwani na barua zake hubaki humo, nawe unakuwa mmiliki wa kwanza.</string>
+    <string name="team_create_credit">Siku za Pro ambazo hazijatumika huwekwa kama salio mtandao binafsi unapoboreshwa.</string>
+    <string name="team_create_seats">Nafasi tatu zinagharimu dola 10 za Marekani kwa mwezi au 80 kwa mwaka kupitia Google Play. Nafasi za ziada zinauzwa kwenye ur.io.</string>
+    <string name="team_create_storage">Kwa mpango wa Community, kila kifaa kinaendelea kutumia hifadhi yake hadi uhamisho wake kwenda kwenye hifadhi inayopangishwa ya Team ukamilike.</string>
+    <string name="team_create_upgrade">Boresha hadi Team</string>
     <string name="team_people">Watu</string>
     <string name="team_people_empty">Hakuna watu wa kuonyesha</string>
     <string name="team_people_member_id">Kitambulisho cha mwanachama</string>
@@ -2253,6 +2258,7 @@
     <string name="team_people_role_unavailable">Jukumu halipatikani</string>
     <string name="team_people_signed_role">Jukumu lililotiwa saini</string>
     <string name="team_people_you">Wewe</string>
+    <string name="team_plan_info">Kuhusu mpango wa Team</string>
     <string name="test_animation">Jaribu uhuishaji</string>
     <string name="thanks_for_building_the_new_internet_with_us">Asante kwa kujenga intaneti mpya pamoja nasi</string>
     <string name="thanks_for_the_feedback">Asante kwa maoni yako!</string>

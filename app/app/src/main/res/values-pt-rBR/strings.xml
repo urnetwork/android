@@ -2236,6 +2236,11 @@
     <string name="tao_amount_linux">%1$s TAO</string>
     <string name="tap_to_connect">Toque para conectar</string>
     <string name="tap_to_refetch">Toque para tentar obter a localização.</string>
+    <string name="team_create_continuity">Atualize sua rede pessoal sem mudar de rede. Os dispositivos, endereços e e-mails são mantidos e você se torna o primeiro proprietário.</string>
+    <string name="team_create_credit">Os dias não utilizados do Pro viram crédito quando uma rede pessoal muda de plano.</string>
+    <string name="team_create_seats">Três vagas custam US$ 10 por mês ou US$ 80 por ano no Google Play. Vagas adicionais estão à venda em ur.io.</string>
+    <string name="team_create_storage">No plano Community, cada dispositivo continua usando seu próprio armazenamento até concluir a migração para o armazenamento hospedado do Team.</string>
+    <string name="team_create_upgrade">Mudar para o Team</string>
     <string name="team_people">Pessoas</string>
     <string name="team_people_empty">Nenhuma pessoa para mostrar</string>
     <string name="team_people_member_id">ID de membro</string>
@@ -2253,6 +2258,7 @@
     <string name="team_people_role_unavailable">Função indisponível</string>
     <string name="team_people_signed_role">Função assinada</string>
     <string name="team_people_you">Você</string>
+    <string name="team_plan_info">Sobre o plano Team</string>
     <string name="test_animation">Testar animação</string>
     <string name="thanks_for_building_the_new_internet_with_us">Obrigado por construir a nova internet conosco</string>
     <string name="thanks_for_the_feedback">Obrigado pelo feedback!</string>

@@ -42,6 +42,9 @@ interface SidecarSdkAccess {
     /** The network API and sign-in that opened this exact app Sidecar. */
     fun teamSignIn(sidecar: Sidecar): SidecarSignInBinding<Api>?
 
+    /** The network this exact app Sidecar was opened for. */
+    fun teamNetworkId(sidecar: Sidecar): String?
+
     /** Changes to the current app Sidecar's observed running enrollment. */
     val memberEnrollmentChanges: Flow<Unit>
 

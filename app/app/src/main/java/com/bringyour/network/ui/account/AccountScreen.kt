@@ -84,6 +84,7 @@ import com.bringyour.network.ui.theme.URNetworkTheme
 import com.bringyour.network.ui.upgrade.AccountPaymentNotices
 import com.bringyour.network.ui.upgrade.GiftPlanNotice
 import com.bringyour.network.ui.upgrade.PaymentPastDueNotice
+import com.bringyour.network.ui.account.team.AccountTeamCard
 import com.bringyour.network.ui.upgrade.TrialStatusLine
 import com.bringyour.network.utils.formatDecimalString
 import com.bringyour.sdk.Sdk
@@ -188,6 +189,9 @@ fun AccountScreen(
                         scope = scope,
                         networkName = networkUser?.networkName,
                         planAccountName = planAccountName,
+                        teamCard = {
+                            if (sidecarRows != null) AccountTeamCard(planAccountName = planAccountName)
+                        },
                         totalAccountPoints = totalAccountPoints,
                         accountPointsLoaded = accountPointsLoaded,
                         accountPointsFailed = accountPointsFailed,
@@ -301,6 +305,7 @@ fun AccountScreenContent(
     postQuantumIdentityViewModel: PostQuantumIdentityViewModel? = null,
     // the flavor's lines under the plan (AccountPaymentNotices)
     planNotices: @Composable () -> Unit = {},
+    teamCard: @Composable () -> Unit = {},
 ) {
 
     val context = LocalContext.current
@@ -365,6 +370,7 @@ fun AccountScreenContent(
 
                 // which account the plan is on, under every flavor's plan row
                 PlanAccountNameLine(name = planAccountName)
+                teamCard()
 
                 planNotices()
 

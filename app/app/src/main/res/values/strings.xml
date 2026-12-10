@@ -2258,6 +2258,11 @@
     <string name="tao_amount_linux">%1$s TAO</string>
     <string name="tap_to_connect">Tap to connect</string>
     <string name="tap_to_refetch">Tap to try and fetch location.</string>
+    <string name="team_create_continuity">Upgrade a personal network in place. Its devices, addresses and mail stay with it, and you become the first Owner.</string>
+    <string name="team_create_credit">Unused days on Pro are credited when a personal network upgrades.</string>
+    <string name="team_create_seats">Three seats cost US$10 a month or US$80 a year through Google Play. Additional seats are sold on ur.io.</string>
+    <string name="team_create_storage">On Community, each device keeps using its own storage until its move to hosted Team storage finishes.</string>
+    <string name="team_create_upgrade">Upgrade to Team</string>
     <string name="team_people">People</string>
     <string name="team_people_empty">No people to show</string>
     <string name="team_people_member_id">Member ID</string>
@@ -2275,6 +2280,7 @@
     <string name="team_people_role_unavailable">Role unavailable</string>
     <string name="team_people_signed_role">Signed role</string>
     <string name="team_people_you">You</string>
+    <string name="team_plan_info">About the Team plan</string>
     <string name="test_animation">Test animation</string>
     <string name="thanks_for_building_the_new_internet_with_us">Thanks for building the new internet with us</string>
     <string name="thanks_for_the_feedback">Thanks for the feedback!</string>

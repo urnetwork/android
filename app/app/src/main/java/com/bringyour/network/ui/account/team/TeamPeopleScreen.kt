@@ -88,7 +88,7 @@ import com.bringyour.network.ui.theme.TopBarTitleTextStyle
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-internal fun TeamPeopleScreen(
+internal fun TeamScreen(
     navController: NavController,
     entry: NavBackStackEntry,
     viewModel: TeamPeopleViewModel = hiltViewModel(entry),
@@ -111,12 +111,13 @@ internal fun TeamPeopleScreen(
         onPauseOrDispose { viewModel.hide(destination) }
     }
     val ui = viewModel.ui
+    val home = viewModel.home
     val back: () -> Unit = {
-        if (viewModel.shellOpen.value && destination.current() && !viewModel.closePeople()) {
+        if (viewModel.shellOpen.value && destination.current() && !viewModel.back()) {
             navController.popBackStack()
         }
     }
-    BackHandler(enabled = ui.peopleOpen, onBack = back)
+    BackHandler(enabled = home.section != TeamSection.Overview, onBack = back)
 
     val people = stringResource(R.string.team_people)
     val page = ui.page
@@ -127,7 +128,11 @@ internal fun TeamPeopleScreen(
             CenterAlignedTopAppBar(
                 title = {
                     TeamPeopleTextTarget(
-                        label = if (ui.peopleOpen) people else stringResource(R.string.account_team),
+                        label = when (home.section) {
+                            TeamSection.Overview -> stringResource(R.string.account_team)
+                            TeamSection.People -> people
+                            TeamSection.Plan -> stringResource(R.string.team_plan_info)
+                        },
                         style = TopBarTitleTextStyle,
                         font = R.font.pp_neue_bit_bold,
                         heading = true,
@@ -155,19 +160,39 @@ internal fun TeamPeopleScreen(
                 contentPadding = PaddingValues(16.dp),
                 verticalArrangement = Arrangement.spacedBy(12.dp),
             ) {
-                if (!ui.peopleOpen || page == null) {
-                    item {
-                        TeamPeopleEntrySlot(
-                            status = ui.status,
-                            focusRequest = ui.peopleRowFocus,
-                            current = {
-                                viewModel.shellOpen.value && destination.current() && !viewModel.ui.peopleOpen &&
-                                    viewModel.ui.status == TeamPeopleStatus.Ready
-                            },
-                            open = viewModel::openPeople,
-                            retry = viewModel::retry,
-                        )
+                if (home.section == TeamSection.Plan) {
+                    item { TeamPlanInformation() }
+                } else if (home.section == TeamSection.Overview) {
+                    when (val account = home.account) {
+                        is TeamOverviewAccount.Member -> {
+                            if (account.networkName.isNotBlank()) {
+                                item {
+                                    Text(
+                                        account.networkName,
+                                        modifier = Modifier.semantics { isSensitiveData = true },
+                                        style = MaterialTheme.typography.headlineSmall,
+                                    )
+                                }
+                            }
+                            item {
+                                TeamPeopleEntrySlot(
+                                    focusRequest = home.peopleFocus,
+                                    current = {
+                                        viewModel.shellOpen.value && destination.current() &&
+                                            viewModel.home.section == TeamSection.Overview &&
+                                            viewModel.home.account is TeamOverviewAccount.Member
+                                    },
+                                    open = viewModel::openPeople,
+                                )
+                            }
+                        }
+                        TeamOverviewAccount.Memberless -> item {
+                            TeamPeopleButton(R.string.team_plan_info, viewModel::openPlan, enabled = true)
+                        }
+                        null -> item { TeamEntryStatus(ui.status, viewModel::retry) }
                     }
+                } else if (page == null) {
+                    item { TeamEntryStatus(ui.status, viewModel::retry) }
                 } else {
                     if (page.people.isEmpty()) {
                         item {
@@ -191,72 +216,73 @@ internal fun TeamPeopleScreen(
 }
 
 @Composable
+private fun TeamPlanInformation() {
+    Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(16.dp)) {
+        Text(stringResource(R.string.team_create_continuity))
+        Text(stringResource(R.string.team_create_storage))
+        Text(stringResource(R.string.team_create_credit))
+        Text(stringResource(R.string.team_create_seats))
+        Text(stringResource(R.string.coming_team_line))
+        TeamPeopleButton(R.string.team_create_upgrade, {}, enabled = false, primary = true)
+        TeamPeopleStatusText(R.string.coming_soon)
+    }
+}
+
+@Composable
+private fun TeamEntryStatus(status: TeamPeopleStatus, retry: () -> Unit) {
+    when (status) {
+        TeamPeopleStatus.Loading -> {
+            val label = stringResource(R.string.loading)
+            SkeletonText(label, MaterialTheme.typography.bodyLarge, Modifier.teamPeopleProgress(label))
+        }
+        TeamPeopleStatus.RoleRefused -> TeamPeopleRoleRefusal()
+        is TeamPeopleStatus.Host -> TeamPeopleStatusText(sidecarStateWords(status.value).lineId)
+        TeamPeopleStatus.Ready, TeamPeopleStatus.Unavailable -> TeamPeopleRetry(retry)
+    }
+}
+
+@Composable
 private fun TeamPeopleEntrySlot(
-    status: TeamPeopleStatus,
     focusRequest: Long,
     current: () -> Boolean,
     open: () -> Unit,
-    retry: () -> Unit,
 ) {
-    val label = stringResource(R.string.team_people)
     Surface(shape = MaterialTheme.shapes.medium, color = MaterialTheme.colorScheme.surfaceVariant) {
-        Box(Modifier.fillMaxWidth()) {
-            Box(Modifier.teamPeopleMeasure()) {
-                TeamPeopleEntryRow(label)
-                TeamPeopleRetry({}, enabled = false)
-                TeamPeopleRoleRefusal()
-            }
-            when (status) {
-                TeamPeopleStatus.Ready -> TeamPeopleEntryRow(
-                    label = label,
-                    open = open,
-                    focusRequest = focusRequest.takeIf { it != 0L },
-                    current = current,
-                )
-                TeamPeopleStatus.Loading -> TeamPeopleEntryRow(label, Modifier.teamPeopleProgress(label), loading = true)
-                TeamPeopleStatus.Unavailable -> TeamPeopleRetry(retry)
-                TeamPeopleStatus.RoleRefused -> TeamPeopleRoleRefusal()
-                is TeamPeopleStatus.Host -> TeamPeopleStatusText(
-                    sidecarStateWords(status.value).lineId,
-                    Modifier.padding(16.dp),
-                )
-            }
-        }
+        TeamPeopleEntryRow(
+            label = stringResource(R.string.team_people),
+            open = open,
+            focusRequest = focusRequest.takeIf { it != 0L },
+            current = current,
+        )
     }
 }
 
 @Composable
 private fun TeamPeopleEntryRow(
     label: String,
-    modifier: Modifier = Modifier,
-    loading: Boolean = false,
-    open: (() -> Unit)? = null,
-    focusRequest: Long? = null,
-    current: () -> Boolean = { false },
+    open: () -> Unit,
+    focusRequest: Long?,
+    current: () -> Boolean,
 ) {
     Box(
-        modifier = modifier.fillMaxWidth().heightIn(min = 48.dp),
+        modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
         contentAlignment = Alignment.CenterStart,
     ) {
-        if (loading) {
-            SkeletonText(label, MaterialTheme.typography.bodyLarge, Modifier.padding(horizontal = 52.dp, vertical = 12.dp))
-        } else {
-            TeamPeopleTextTarget(
-                label = label,
-                style = MaterialTheme.typography.bodyLarge,
-                font = R.font.pp_neue_montreal_regular,
-                modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
-                open = open,
-                focusRequest = focusRequest,
-                current = current,
-            )
-            Icon(Icons.Outlined.Group, contentDescription = null, modifier = Modifier.padding(start = 16.dp))
-            Icon(
-                Icons.AutoMirrored.Filled.KeyboardArrowRight,
-                contentDescription = null,
-                modifier = Modifier.align(Alignment.CenterEnd).padding(end = 16.dp),
-            )
-        }
+        TeamPeopleTextTarget(
+            label = label,
+            style = MaterialTheme.typography.bodyLarge,
+            font = R.font.pp_neue_montreal_regular,
+            modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
+            open = open,
+            focusRequest = focusRequest,
+            current = current,
+        )
+        Icon(Icons.Outlined.Group, contentDescription = null, modifier = Modifier.padding(start = 16.dp))
+        Icon(
+            Icons.AutoMirrored.Filled.KeyboardArrowRight,
+            contentDescription = null,
+            modifier = Modifier.align(Alignment.CenterEnd).padding(end = 16.dp),
+        )
     }
 }
 
@@ -417,7 +443,14 @@ private fun TeamPeopleTextTarget(
     )
 }
 
+private data class TeamFocusSettings(val maxAttempts: Int) {
+    companion object {
+        fun default() = TeamFocusSettings(maxAttempts = 16)
+    }
+}
+
 private class TeamPeopleTextView(context: Context) : TextView(context) {
+    private val settings = TeamFocusSettings.default()
     private var request: Long? = null
     private var current: () -> Boolean = { false }
     private var keyboardDelivered = false
@@ -469,7 +502,7 @@ private class TeamPeopleTextView(context: Context) : TextView(context) {
         context.getSystemService(AccessibilityManager::class.java)?.isTouchExplorationEnabled == true
 
     private fun schedule() {
-        if (scheduled || attempts >= MAX_FOCUS_ATTEMPTS || !canDeliver()) return
+        if (scheduled || attempts >= settings.maxAttempts || !canDeliver()) return
         if (!needsKeyboardFocus() && !needsAccessibilityFocus()) return
         scheduled = true
         postOnAnimation(delivery)
@@ -489,9 +522,5 @@ private class TeamPeopleTextView(context: Context) : TextView(context) {
     private fun cancelDelivery() {
         removeCallbacks(delivery)
         scheduled = false
-    }
-
-    private companion object {
-        const val MAX_FOCUS_ATTEMPTS = 16
     }
 }

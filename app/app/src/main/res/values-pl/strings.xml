@@ -2236,6 +2236,11 @@
     <string name="tao_amount_linux">%1$s TAO</string>
     <string name="tap_to_connect">Dotknij, aby połączyć</string>
     <string name="tap_to_refetch">Dotknij, aby spróbować pobrać lokalizację.</string>
+    <string name="team_create_continuity">Zmień plan swojej sieci osobistej. Urządzenia, adresy i poczta pozostaną w sieci, a Ty zostaniesz jej pierwszym właścicielem.</string>
+    <string name="team_create_credit">Przy zmianie planu sieci osobistej wartość niewykorzystanych dni Pro jest zaliczana na poczet opłat.</string>
+    <string name="team_create_seats">Trzy miejsca w Google Play kosztują 10 USD miesięcznie lub 80 USD rocznie. Dodatkowe miejsca można kupić na ur.io.</string>
+    <string name="team_create_storage">W planie Community każde urządzenie korzysta z własnej pamięci do czasu zakończenia przenoszenia jego danych do hostowanej pamięci Team.</string>
+    <string name="team_create_upgrade">Przejdź na plan Team</string>
     <string name="team_people">Osoby</string>
     <string name="team_people_empty">Brak osób do wyświetlenia</string>
     <string name="team_people_member_id">Identyfikator członka</string>
@@ -2253,6 +2258,7 @@
     <string name="team_people_role_unavailable">Rola niedostępna</string>
     <string name="team_people_signed_role">Podpisana rola</string>
     <string name="team_people_you">Ty</string>
+    <string name="team_plan_info">O planie Team</string>
     <string name="test_animation">Testuj animację</string>
     <string name="thanks_for_building_the_new_internet_with_us">Dziękujemy za budowanie z nami nowego internetu</string>
     <string name="thanks_for_the_feedback">Dziękujemy za informację zwrotną!</string>

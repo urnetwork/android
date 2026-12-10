@@ -2236,6 +2236,11 @@
     <string name="tao_amount_linux">%1$s TAO</string>
     <string name="tap_to_connect">Нажмите для подключения</string>
     <string name="tap_to_refetch">Нажмите, чтобы повторить попытку получения локации.</string>
+    <string name="team_create_continuity">Обновите свою личную сеть. Устройства, адреса и почта останутся в ней, а вы станете её первым владельцем.</string>
+    <string name="team_create_credit">При обновлении личной сети стоимость неиспользованных дней Pro зачисляется в счёт оплаты.</string>
+    <string name="team_create_seats">Три места в Google Play стоят 10 долларов США в месяц или 80 в год. Дополнительные места продаются на ur.io.</string>
+    <string name="team_create_storage">На тарифе Community каждое устройство использует своё хранилище до завершения переноса в размещённое на сервере хранилище Team.</string>
+    <string name="team_create_upgrade">Перейти на Team</string>
     <string name="team_people">Участники</string>
     <string name="team_people_empty">Нет участников для отображения</string>
     <string name="team_people_member_id">Идентификатор участника</string>
@@ -2253,6 +2258,7 @@
     <string name="team_people_role_unavailable">Роль недоступна</string>
     <string name="team_people_signed_role">Подписанная роль</string>
     <string name="team_people_you">Вы</string>
+    <string name="team_plan_info">О тарифе Team</string>
     <string name="test_animation">Проверить анимацию</string>
     <string name="thanks_for_building_the_new_internet_with_us">Спасибо, что строите новый интернет вместе с нами</string>
     <string name="thanks_for_the_feedback">Спасибо за отзыв!</string>

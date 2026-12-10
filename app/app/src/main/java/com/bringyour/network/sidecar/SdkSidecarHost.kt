@@ -140,11 +140,16 @@ class SdkSidecarHost @Inject constructor(
 
     override val teamSignInChanges: Flow<Unit> get() = teamSignIns.changes
 
+    override fun teamNetworkId(sidecar: Sidecar): String? =
+        appSession.value?.takeIf { it.sidecar === sidecar && lifecycle.isCurrentSession(it) }?.networkId
+
     override fun teamSignIn(sidecar: Sidecar): SidecarSignInBinding<Api>? {
         val opened = appSession.value?.takeIf { it.sidecar === sidecar } ?: return null
         return teamSignIns.bind(
             device = opened.device,
-            stillOpen = { appSession.value === opened && deviceManager.device === opened.device },
+            stillOpen = {
+                lifecycle.isCurrentSession(opened) && appSession.value === opened && deviceManager.device === opened.device
+            },
             api = { it.api },
         )
     }

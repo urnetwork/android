@@ -39,7 +39,10 @@ internal class TeamPeopleViewModel @Inject constructor(
 
     private val visible = MutableStateFlow<TeamPeopleDestination?>(null)
     private val model = TeamPeopleModel(TeamPeopleProof::current)
+    private val overview = TeamOverviewModel<TeamPeopleOrigin> { it.current() && it.hasCurrentCredential() }
+    val home: TeamOverviewUi get() = overview.ui
     private var origin: TeamPeopleOrigin? = null
+    private var homeScope: SidecarCredentialScope? = null
     private var reader: Job? = null
 
     val ui: TeamPeopleUi get() = model.ui
@@ -62,11 +65,19 @@ internal class TeamPeopleViewModel @Inject constructor(
         release()
     }
 
-    fun openPeople() = request(model::openPeople)
+    fun openPeople() {
+        if (!destinationCurrent() || !overview.open(TeamSection.People)) return
+        request(model::start)
+    }
 
-    fun closePeople(): Boolean {
-        if (!destinationCurrent() || !model.ui.peopleOpen || !model.closePeople()) return false
+    fun openPlan() {
+        if (destinationCurrent()) overview.open(TeamSection.Plan)
+    }
+
+    fun back(): Boolean {
+        if (!destinationCurrent() || !overview.back()) return false
         reader?.cancel()
+        model.reset(TeamPeopleStatus.Ready)
         return true
     }
 
@@ -76,7 +87,7 @@ internal class TeamPeopleViewModel @Inject constructor(
 
     fun retry() {
         if (!destinationCurrent()) return
-        if (origin?.current() != true) bind() else request(model::retry)
+        if (home.section == TeamSection.People && origin?.current() == true) request(model::retry) else bind()
     }
 
     private fun request(start: () -> TeamPeopleRequest<TeamPeopleProof>?) {
@@ -100,7 +111,7 @@ internal class TeamPeopleViewModel @Inject constructor(
         val device = deviceManager.device
         val sidecar = access.sidecar.value
 
-        if (!sidecarSurfaceRuns(hostState)) {
+        if (!sidecarSurfaceRuns(hostState) && hostState !is SidecarHostState.Unenrolled) {
             val status = if (hostState == SidecarHostState.NotSignedIn && device != null && !currentNotice(device)) {
                 TeamPeopleStatus.Unavailable
             } else {
@@ -126,12 +137,35 @@ internal class TeamPeopleViewModel @Inject constructor(
             return
         }
 
-        val source = TeamPeopleOrigin(sidecar, device, signIn, api) {
+        val networkId = access.teamNetworkId(sidecar)
+        if (networkId == null) {
+            model.reset(TeamPeopleStatus.Unavailable)
+            return
+        }
+        val source = TeamPeopleOrigin(sidecar, device, signIn, api, networkId) {
             visible.value === destination && shellOpen.value && host.state.value == hostState &&
                 access.sidecar.value === sidecar && deviceManager.device === device
         }
         origin = source
-        read(source, model.start())
+        reader = viewModelScope.launch {
+            val identity = withContext(Dispatchers.IO) { source.credential() }
+            if (origin !== source || !destinationCurrent() || !source.current()) return@launch
+            when {
+                identity == TeamPeopleCredential.SignedOut || source.hasSignInNotice() ->
+                    model.reset(TeamPeopleStatus.Host(SidecarHostState.NotSignedIn))
+                identity is TeamPeopleCredential.Network && source.hasCurrentCredential() -> {
+                    val account = if (identity.claim.memberId == null) {
+                        TeamOverviewAccount.Memberless
+                    } else {
+                        TeamOverviewAccount.Member(identity.networkName)
+                    }
+                    homeScope = identity.claim
+                    overview.bind(source, account)
+                    model.reset(TeamPeopleStatus.Ready)
+                }
+                else -> model.reset(TeamPeopleStatus.Unavailable)
+            }
+        }
     }
 
     private fun currentNotice(device: DeviceLocal): Boolean =
@@ -143,7 +177,11 @@ internal class TeamPeopleViewModel @Inject constructor(
             val result = withContext(Dispatchers.IO) { source.read(request, access) }
             if (!request.active) return@launch
             if (!destinationCurrent() || origin !== source || !source.current()) {
-                if (origin === source) origin = null
+                if (origin === source) {
+                    overview.clear()
+                    homeScope = null
+                    origin = null
+                }
                 model.complete(request, TeamPeopleAnswer.ScopeLost)
                 return@launch
             }
@@ -158,15 +196,27 @@ internal class TeamPeopleViewModel @Inject constructor(
             }
             val currentAnswer = if (source.current() && destinationCurrent()) answer else TeamPeopleAnswer.ScopeLost
             model.complete(request, currentAnswer, result.proof)
-            if (currentAnswer == TeamPeopleAnswer.SignedOut || currentAnswer == TeamPeopleAnswer.ScopeLost ||
-                currentAnswer == TeamPeopleAnswer.RoleRefused
-            ) {
+            if (currentAnswer == TeamPeopleAnswer.ScopeLost) {
+                // Wipe the page before the local identity read. The request is retired now.
+                // Enrollment, directory access and the local sign-in can disappear independently.
+                val identity = withContext(Dispatchers.IO) { source.credential() } as? TeamPeopleCredential.Network
+                if (reader !== coroutineContext[Job] || origin !== source || !destinationCurrent()) return@launch
+                overview.directoryScopeLost(source, identity != null && identity.claim == homeScope)
+            }
+            if (currentAnswer is TeamPeopleAnswer.Page && home.section == TeamSection.People && !model.ui.peopleOpen) {
+                model.openPeople()
+            }
+            if (currentAnswer == TeamPeopleAnswer.SignedOut || home.account == null) {
+                overview.clear()
+                homeScope = null
                 origin = null
             }
         }
     }
 
     private fun release() {
+        overview.clear()
+        homeScope = null
         origin = null
         model.reset(TeamPeopleStatus.Loading)
         reader?.cancel()
@@ -199,6 +249,7 @@ private class TeamPeopleOrigin(
     private val device: DeviceLocal,
     private val signIn: SidecarSignInBinding<Api>,
     private val api: Api,
+    private val networkId: String,
     private val sameOwner: () -> Boolean,
 ) {
     // DeviceLocal's API is fixed at construction. Its freshly returned JNI proxies cannot
@@ -214,8 +265,8 @@ private class TeamPeopleOrigin(
         if (!request.active || !current()) return teamPeopleScopeLost
         val credential = credential()
         if (credential == TeamPeopleCredential.SignedOut) return TeamPeopleRead(TeamPeopleAnswer.SignedOut)
-        val claim = (credential as? TeamPeopleCredential.Member)?.claim ?: return teamPeopleScopeLost
-        val memberId = requireNotNull(claim.memberId)
+        val claim = (credential as? TeamPeopleCredential.Network)?.claim ?: return teamPeopleScopeLost
+        val memberId = claim.memberId ?: return teamPeopleScopeLost
 
         val previous = request.previousAuthority
         if (previous != null && previous.origin !== this) return teamPeopleScopeLost
@@ -239,29 +290,32 @@ private class TeamPeopleOrigin(
         if (answer == TeamPeopleAnswer.SignedOut || after == TeamPeopleCredential.SignedOut) {
             return TeamPeopleRead(TeamPeopleAnswer.SignedOut, proof)
         }
-        if (!verifiedAfter || (after as? TeamPeopleCredential.Member)?.claim != claim) return teamPeopleScopeLost
+        if (!verifiedAfter || (after as? TeamPeopleCredential.Network)?.claim != claim) return teamPeopleScopeLost
         return TeamPeopleRead(answer, proof)
     }
 
-    private fun credential(): TeamPeopleCredential = runCatching {
+    fun credential(): TeamPeopleCredential = runCatching {
         if (hasSignInNotice()) return TeamPeopleCredential.SignedOut
         val snapshot = device.networkSpace?.asyncLocalState?.localState?.authStateSnapshot
             ?: return TeamPeopleCredential.Unavailable
         if (snapshot.accountSignInRequired) return TeamPeopleCredential.SignedOut
         val jwt = snapshot.parseByJwt() ?: return TeamPeopleCredential.Unavailable
-        val network = jwt.networkId?.idStr?.takeIf(::isTeamMemberId) ?: return TeamPeopleCredential.Unavailable
+        val network = jwt.networkId?.idStr?.takeIf { it == networkId && isTeamMemberId(it) }
+            ?: return TeamPeopleCredential.Unavailable
         val user = jwt.userId?.idStr?.takeIf(::isTeamMemberId) ?: return TeamPeopleCredential.Unavailable
         // A converted Team can still have a sign-in without member_id. A user ID cannot
         // supply this claim, and absence alone does not establish a personal network.
-        val member = jwt.memberId?.idStr?.takeIf(::isTeamMemberId) ?: return TeamPeopleCredential.Unavailable
+        val member = jwt.memberId?.let { id ->
+            id.idStr?.takeIf(::isTeamMemberId) ?: return TeamPeopleCredential.Unavailable
+        }
         val claim = SidecarCredentialScope(network, user, member)
-        if (sidecarCredentialMatchesScope(snapshot.byJwt, claim)) TeamPeopleCredential.Member(claim)
-        else TeamPeopleCredential.Unavailable
+        if (!sidecarCredentialMatchesScope(snapshot.byJwt, claim) || !current()) return TeamPeopleCredential.Unavailable
+        TeamPeopleCredential.Network(claim, jwt.networkName.orEmpty())
     }.getOrDefault(TeamPeopleCredential.Unavailable)
 }
 
 private sealed interface TeamPeopleCredential {
-    class Member(val claim: SidecarCredentialScope) : TeamPeopleCredential
+    class Network(val claim: SidecarCredentialScope, val networkName: String) : TeamPeopleCredential
     data object SignedOut : TeamPeopleCredential
     data object Unavailable : TeamPeopleCredential
 }

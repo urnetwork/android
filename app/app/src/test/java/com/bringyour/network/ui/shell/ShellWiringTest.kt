@@ -96,9 +96,10 @@ class ShellWiringTest {
         assertTrue(leaderboard.contains("AccountLeaderboardScreen("))
         assertTrue(leaderboard.contains("onOpenEarnings = openEarningsTop200,"))
         assertTrue(leaderboard.contains("onProtocolTabShown = consumeProtocolTabRequest,"))
+        val team = between(accountGraph, "composable<Route.Team>(", "composable<Route.Bridge>(")
+        assertTrue(team.contains("TeamScreen(navController = navController, entry = entry)"))
         // each area's coming screen with its back button
         for ((route, area) in listOf(
-            "Team" to "TEAM",
             "Bridge" to "BRIDGE",
             "Storage" to "STORAGE",
         )) {

@@ -2236,6 +2236,11 @@
     <string name="tao_amount_linux">%1$s TAO</string>
     <string name="tap_to_connect">탭하여 연결</string>
     <string name="tap_to_refetch">위치를 가져오려면 탭하세요.</string>
+    <string name="team_create_continuity">기존 개인 네트워크를 그대로 업그레이드합니다. 기기, 주소, 메일은 유지되며 내가 첫 번째 소유자가 됩니다.</string>
+    <string name="team_create_credit">개인 네트워크를 업그레이드하면 사용하지 않은 Pro 이용 일수가 크레딧으로 적립됩니다.</string>
+    <string name="team_create_seats">Google Play에서 3석 요금은 월 10달러 또는 연 80달러(미화)입니다. 추가 좌석은 ur.io에서 구매할 수 있습니다.</string>
+    <string name="team_create_storage">Community에서는 각 기기가 Team 호스팅 저장소로 이전을 마칠 때까지 자체 저장소를 계속 사용합니다.</string>
+    <string name="team_create_upgrade">Team으로 업그레이드</string>
     <string name="team_people">구성원</string>
     <string name="team_people_empty">표시할 구성원이 없습니다</string>
     <string name="team_people_member_id">구성원 ID</string>
@@ -2253,6 +2258,7 @@
     <string name="team_people_role_unavailable">역할을 확인할 수 없음</string>
     <string name="team_people_signed_role">서명된 역할</string>
     <string name="team_people_you">나</string>
+    <string name="team_plan_info">Team 요금제 안내</string>
     <string name="test_animation">애니메이션 테스트</string>
     <string name="thanks_for_building_the_new_internet_with_us">저희와 함께 새로운 인터넷을 구축해 주셔서 감사합니다</string>
     <string name="thanks_for_the_feedback">피드백 감사합니다!</string>

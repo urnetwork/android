@@ -2236,6 +2236,11 @@
     <string name="tao_amount_linux">%1$s TAO</string>
     <string name="tap_to_connect">Bağlanmak için dokunun</string>
     <string name="tap_to_refetch">Konumu yeniden almayı denemek için dokunun.</string>
+    <string name="team_create_continuity">Mevcut kişisel ağını yükselt. Cihazlar, adresler ve postalar aynı ağda kalır ve ağın ilk sahibi olursun.</string>
+    <string name="team_create_credit">Kişisel ağ yükseltildiğinde kullanılmayan Pro günleri alacak olarak hesaba geçirilir.</string>
+    <string name="team_create_seats">Google Play üzerinden üç koltuk ayda 10 veya yılda 80 ABD dolarıdır. Ek koltuklar ur.io üzerinden satılır.</string>
+    <string name="team_create_storage">Community planında her cihaz, Team’in barındırılan depolamasına taşınması tamamlanana kadar kendi depolamasını kullanır.</string>
+    <string name="team_create_upgrade">Team planına yükselt</string>
     <string name="team_people">Kişiler</string>
     <string name="team_people_empty">Gösterilecek kişi yok</string>
     <string name="team_people_member_id">Üye kimliği</string>
@@ -2253,6 +2258,7 @@
     <string name="team_people_role_unavailable">Rol kullanılamıyor</string>
     <string name="team_people_signed_role">İmzalı rol</string>
     <string name="team_people_you">Siz</string>
+    <string name="team_plan_info">Team planı hakkında</string>
     <string name="test_animation">Animasyonu test et</string>
     <string name="thanks_for_building_the_new_internet_with_us">Yeni interneti bizimle birlikte kurduğunuz için teşekkürler</string>
     <string name="thanks_for_the_feedback">Geri bildiriminiz için teşekkürler!</string>

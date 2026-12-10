@@ -2236,6 +2236,11 @@
     <string name="tao_amount_linux">%1$s TAO</string>
     <string name="tap_to_connect">Πατήστε για σύνδεση</string>
     <string name="tap_to_refetch">Πατήστε για να προσπαθήσετε να εντοπίσετε την τοποθεσία.</string>
+    <string name="team_create_continuity">Αναβάθμισε το προσωπικό σου δίκτυο. Οι συσκευές, οι διευθύνσεις και η αλληλογραφία του παραμένουν σε αυτό και γίνεσαι ο πρώτος κάτοχος.</string>
+    <string name="team_create_credit">Κατά την αναβάθμιση προσωπικού δικτύου, οι αχρησιμοποίητες ημέρες Pro πιστώνονται.</string>
+    <string name="team_create_seats">Οι τρεις θέσεις κοστίζουν 10 δολάρια ΗΠΑ τον μήνα ή 80 τον χρόνο μέσω Google Play. Πρόσθετες θέσεις πωλούνται στο ur.io.</string>
+    <string name="team_create_storage">Στο πρόγραμμα Community κάθε συσκευή συνεχίζει να χρησιμοποιεί τον δικό της χώρο αποθήκευσης μέχρι να ολοκληρωθεί η μεταφορά της στον φιλοξενούμενο χώρο του Team.</string>
+    <string name="team_create_upgrade">Αναβάθμιση σε Team</string>
     <string name="team_people">Άτομα</string>
     <string name="team_people_empty">Δεν υπάρχουν άτομα για εμφάνιση</string>
     <string name="team_people_member_id">Αναγνωριστικό μέλους</string>
@@ -2253,6 +2258,7 @@
     <string name="team_people_role_unavailable">Ο ρόλος δεν είναι διαθέσιμος</string>
     <string name="team_people_signed_role">Υπογεγραμμένος ρόλος</string>
     <string name="team_people_you">Εσείς</string>
+    <string name="team_plan_info">Σχετικά με το πρόγραμμα Team</string>
     <string name="test_animation">Δοκιμή κινούμενης εικόνας</string>
     <string name="thanks_for_building_the_new_internet_with_us">Ευχαριστούμε που χτίζετε μαζί μας το νέο διαδίκτυο</string>
     <string name="thanks_for_the_feedback">Ευχαριστούμε για την ανατροφοδότηση!</string>
