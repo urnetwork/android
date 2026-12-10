@@ -202,6 +202,7 @@ fun SettingsScreen(
     // (Q-UI-16); null leaves the row out, as today's Support tab holds it
     openRateUrnetwork: (() -> Unit)? = null,
     openCalendarLinks: (() -> Unit)? = null,
+    openPersonalDisclosures: (() -> Unit)? = null,
     mockLocationViewModel: MockLocationViewModel = hiltViewModel(),
     logExportViewModel: LogExportViewModel = hiltViewModel(),
 ) {
@@ -469,6 +470,7 @@ fun SettingsScreen(
         },
         openRateUrnetwork = openRateUrnetwork,
         openCalendarLinks = openCalendarLinks,
+        openPersonalDisclosures = openPersonalDisclosures,
     )
 
     if (isPresentingRenameDevice) {
@@ -762,6 +764,7 @@ private fun SettingsScreen(
     // alone (Q-UI-16); null leaves it out
     openRateUrnetwork: (() -> Unit)? = null,
     openCalendarLinks: (() -> Unit)? = null,
+    openPersonalDisclosures: (() -> Unit)? = null,
 ) {
 
     val context = LocalContext.current
@@ -1057,6 +1060,28 @@ private fun SettingsScreen(
              * The app's language (Android 13 and later)
              */
             AppLanguageSettingsRow()
+
+            if (openPersonalDisclosures != null) {
+                Row(
+                    modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).focusRing()
+                        .clickable(role = Role.Button, onClick = openPersonalDisclosures)
+                        .padding(vertical = 6.dp),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Text(
+                        stringResource(id = R.string.settings_personal_disclosures),
+                        style = MaterialTheme.typography.bodyMedium,
+                        modifier = Modifier.weight(1f),
+                    )
+                    Icon(
+                        Icons.AutoMirrored.Filled.KeyboardArrowRight,
+                        contentDescription = null,
+                        tint = TextMuted,
+                    )
+                }
+            }
+
 
             if (openCalendarLinks != null) {
                 Row(

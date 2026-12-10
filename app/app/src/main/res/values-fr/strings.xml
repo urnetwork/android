@@ -2049,6 +2049,14 @@
     <string name="settings_add_quick_tile_description">Connectez-vous et déconnectez-vous depuis le panneau des Réglages rapides et l’écran de verrouillage.</string>
     <string name="settings_add_widgets">Ajouter des widgets à l’écran d’accueil</string>
     <string name="settings_add_widgets_description">Connexion rapide, solde de données, fournisseurs sur le globe et vos principaux contrats.</string>
+    <string name="settings_connected_services">Services connectés</string>
+    <string name="settings_disclosure_acknowledged">Version prise en compte : %1$s</string>
+    <string name="settings_disclosure_changed">Texte mis à jour</string>
+    <string name="settings_disclosure_previous">La confirmation précédente reste valable</string>
+    <string name="settings_disclosure_unacknowledged">La version actuelle doit être confirmée</string>
+    <string name="settings_disclosures_partial">L’état de certaines notices est indisponible.</string>
+    <string name="settings_no_personal_disclosures">Aucune notice personnelle.</string>
+    <string name="settings_personal_disclosures">Informations personnelles à consulter</string>
     <string name="settings_rate_urnetwork">Évaluer URnetwork</string>
     <string name="settings_trial_reminder">Rappel de fin d’essai</string>
     <string name="settings_trial_reminder_description">M’avertir 2 jours avant la fin de mon essai gratuit</string>

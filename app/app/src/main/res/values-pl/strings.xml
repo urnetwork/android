@@ -2049,6 +2049,14 @@
     <string name="settings_add_quick_tile_description">Łącz się i rozłączaj z panelu Szybkich ustawień i ekranu blokady.</string>
     <string name="settings_add_widgets">Dodaj widżety do ekranu głównego</string>
     <string name="settings_add_widgets_description">Szybkie połączenie, saldo danych, dostawcy na globusie i twoje główne kontrakty.</string>
+    <string name="settings_connected_services">Połączone usługi</string>
+    <string name="settings_disclosure_acknowledged">Potwierdzona wersja: %1$s</string>
+    <string name="settings_disclosure_changed">Zaktualizowana treść</string>
+    <string name="settings_disclosure_previous">Poprzednie potwierdzenie nadal obowiązuje</string>
+    <string name="settings_disclosure_unacknowledged">Aktualna wersja wymaga potwierdzenia</string>
+    <string name="settings_disclosures_partial">Stan niektórych informacji jest niedostępny.</string>
+    <string name="settings_no_personal_disclosures">Brak informacji dla użytkownika.</string>
+    <string name="settings_personal_disclosures">Informacje dla użytkownika</string>
     <string name="settings_rate_urnetwork">Oceń URnetwork</string>
     <string name="settings_trial_reminder">Przypomnienie o okresie próbnym</string>
     <string name="settings_trial_reminder_description">Powiadamiaj mnie 2 dni przed końcem mojego bezpłatnego okresu próbnego</string>

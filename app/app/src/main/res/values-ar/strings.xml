@@ -2049,6 +2049,14 @@
     <string name="settings_add_quick_tile_description">اتصل واقطع الاتصال من لوحة الإعدادات السريعة وشاشة القفل.</string>
     <string name="settings_add_widgets">إضافة أدوات إلى الشاشة الرئيسية</string>
     <string name="settings_add_widgets_description">الاتصال السريع، ورصيد البيانات، والمزودون على الكرة الأرضية، وأهم عقودك.</string>
+    <string name="settings_connected_services">الخدمات المتصلة</string>
+    <string name="settings_disclosure_acknowledged">الإصدار الذي تم الإقرار به: %1$s</string>
+    <string name="settings_disclosure_changed">نص محدّث</string>
+    <string name="settings_disclosure_previous">ما زال الإقرار السابق ساريًا</string>
+    <string name="settings_disclosure_unacknowledged">يحتاج الإصدار الحالي إلى إقرار</string>
+    <string name="settings_disclosures_partial">بعض حالات الإفصاح غير متاحة.</string>
+    <string name="settings_no_personal_disclosures">لا توجد إفصاحات شخصية.</string>
+    <string name="settings_personal_disclosures">إشعارات الإفصاح الشخصية</string>
     <string name="settings_rate_urnetwork">قيّم URnetwork</string>
     <string name="settings_trial_reminder">تذكير التجربة المجانية</string>
     <string name="settings_trial_reminder_description">نبّهني قبل يومين من انتهاء تجربتي المجانية</string>

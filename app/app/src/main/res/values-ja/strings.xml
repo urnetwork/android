@@ -2049,6 +2049,14 @@
     <string name="settings_add_quick_tile_description">クイック設定パネルとロック画面から接続・切断できます。</string>
     <string name="settings_add_widgets">ホーム画面にウィジェットを追加</string>
     <string name="settings_add_widgets_description">クイック接続、データ残高、地球儀上のプロバイダー、主要な契約。</string>
+    <string name="settings_connected_services">連携中のサービス</string>
+    <string name="settings_disclosure_acknowledged">確認済みのバージョン：%1$s</string>
+    <string name="settings_disclosure_changed">更新された文章</string>
+    <string name="settings_disclosure_previous">以前の確認は引き続き有効です</string>
+    <string name="settings_disclosure_unacknowledged">現在のバージョンの確認が必要です</string>
+    <string name="settings_disclosures_partial">一部の説明事項の状態を確認できません。</string>
+    <string name="settings_no_personal_disclosures">個人向けの説明事項はありません。</string>
+    <string name="settings_personal_disclosures">個人向けの説明事項</string>
     <string name="settings_rate_urnetwork">URnetwork を評価</string>
     <string name="settings_trial_reminder">無料トライアルのリマインダー</string>
     <string name="settings_trial_reminder_description">無料トライアル終了の2日前に通知する</string>

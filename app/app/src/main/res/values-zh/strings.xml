@@ -2049,6 +2049,14 @@
     <string name="settings_add_quick_tile_description">从快捷设置面板和锁定屏幕连接或断开连接。</string>
     <string name="settings_add_widgets">添加主屏幕小组件</string>
     <string name="settings_add_widgets_description">快速连接、流量余额、地球上的提供商以及您的主要合约。</string>
+    <string name="settings_connected_services">已连接的服务</string>
+    <string name="settings_disclosure_acknowledged">已确认的版本：%1$s</string>
+    <string name="settings_disclosure_changed">文本已更新</string>
+    <string name="settings_disclosure_previous">上次确认仍然有效</string>
+    <string name="settings_disclosure_unacknowledged">需要确认当前版本</string>
+    <string name="settings_disclosures_partial">部分披露说明的状态不可用。</string>
+    <string name="settings_no_personal_disclosures">没有个人披露说明。</string>
+    <string name="settings_personal_disclosures">个人披露说明</string>
     <string name="settings_rate_urnetwork">为 URnetwork 评分</string>
     <string name="settings_trial_reminder">试用提醒</string>
     <string name="settings_trial_reminder_description">在免费试用结束前 2 天通知我</string>

@@ -2049,6 +2049,14 @@
     <string name="settings_add_quick_tile_description">Verbinde und trenne dich über die Schnelleinstellungen und den Sperrbildschirm.</string>
     <string name="settings_add_widgets">Startbildschirm-Widgets hinzufügen</string>
     <string name="settings_add_widgets_description">Schnellverbindung, Datenguthaben, Anbieter auf dem Globus und deine wichtigsten Verträge.</string>
+    <string name="settings_connected_services">Verbundene Dienste</string>
+    <string name="settings_disclosure_acknowledged">Bestätigte Version: %1$s</string>
+    <string name="settings_disclosure_changed">Aktualisierter Text</string>
+    <string name="settings_disclosure_previous">Die vorherige Bestätigung gilt noch</string>
+    <string name="settings_disclosure_unacknowledged">Aktuelle Version muss bestätigt werden</string>
+    <string name="settings_disclosures_partial">Der Status einiger Hinweise ist nicht verfügbar.</string>
+    <string name="settings_no_personal_disclosures">Keine persönlichen Hinweise.</string>
+    <string name="settings_personal_disclosures">Persönliche Hinweise</string>
     <string name="settings_rate_urnetwork">URnetwork bewerten</string>
     <string name="settings_trial_reminder">Erinnerung an die Testphase</string>
     <string name="settings_trial_reminder_description">Mich 2 Tage vor Ende meiner kostenlosen Testphase benachrichtigen</string>

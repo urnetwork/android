@@ -2049,6 +2049,14 @@
     <string name="settings_add_quick_tile_description">Conecte e desconecte pelo painel de Configurações rápidas e pela tela de bloqueio.</string>
     <string name="settings_add_widgets">Adicionar widgets à tela inicial</string>
     <string name="settings_add_widgets_description">Conexão rápida, saldo de dados, provedores no globo e seus principais contratos.</string>
+    <string name="settings_connected_services">Serviços conectados</string>
+    <string name="settings_disclosure_acknowledged">Versão confirmada: %1$s</string>
+    <string name="settings_disclosure_changed">Texto atualizado</string>
+    <string name="settings_disclosure_previous">A confirmação anterior continua válida</string>
+    <string name="settings_disclosure_unacknowledged">É necessário confirmar a versão atual</string>
+    <string name="settings_disclosures_partial">O status de alguns avisos não está disponível.</string>
+    <string name="settings_no_personal_disclosures">Nenhum aviso pessoal.</string>
+    <string name="settings_personal_disclosures">Avisos pessoais</string>
     <string name="settings_rate_urnetwork">Avaliar o URnetwork</string>
     <string name="settings_trial_reminder">Lembrete do teste grátis</string>
     <string name="settings_trial_reminder_description">Avisar 2 dias antes do fim do meu teste grátis</string>

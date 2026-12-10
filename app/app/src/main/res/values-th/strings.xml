@@ -2049,6 +2049,14 @@
     <string name="settings_add_quick_tile_description">เชื่อมต่อและตัดการเชื่อมต่อจากแผงการตั้งค่าด่วนและหน้าจอล็อก</string>
     <string name="settings_add_widgets">เพิ่มวิดเจ็ตบนหน้าจอโฮม</string>
     <string name="settings_add_widgets_description">เชื่อมต่อด่วน ยอดข้อมูลคงเหลือ ผู้ให้บริการบนลูกโลก และสัญญาหลักของคุณ</string>
+    <string name="settings_connected_services">บริการที่เชื่อมต่อ</string>
+    <string name="settings_disclosure_acknowledged">เวอร์ชันที่รับทราบแล้ว: %1$s</string>
+    <string name="settings_disclosure_changed">ข้อความที่อัปเดต</string>
+    <string name="settings_disclosure_previous">การรับทราบครั้งก่อนยังมีผลอยู่</string>
+    <string name="settings_disclosure_unacknowledged">ต้องรับทราบเวอร์ชันปัจจุบัน</string>
+    <string name="settings_disclosures_partial">ไม่สามารถดูสถานะของประกาศบางรายการได้</string>
+    <string name="settings_no_personal_disclosures">ไม่มีประกาศส่วนบุคคล</string>
+    <string name="settings_personal_disclosures">ประกาศส่วนบุคคล</string>
     <string name="settings_rate_urnetwork">ให้คะแนน URnetwork</string>
     <string name="settings_trial_reminder">แจ้งเตือนช่วงทดลองใช้</string>
     <string name="settings_trial_reminder_description">แจ้งเตือนฉัน 2 วันก่อนช่วงทดลองใช้ฟรีสิ้นสุด</string>

@@ -2049,6 +2049,14 @@
     <string name="settings_add_quick_tile_description">빠른 설정 패널과 잠금 화면에서 연결하고 연결을 끊습니다.</string>
     <string name="settings_add_widgets">홈 화면에 위젯 추가</string>
     <string name="settings_add_widgets_description">빠른 연결, 데이터 잔액, 지구본 위의 제공자, 주요 계약.</string>
+    <string name="settings_connected_services">연결된 서비스</string>
+    <string name="settings_disclosure_acknowledged">확인한 버전: %1$s</string>
+    <string name="settings_disclosure_changed">업데이트된 내용</string>
+    <string name="settings_disclosure_previous">이전 확인이 아직 유효함</string>
+    <string name="settings_disclosure_unacknowledged">현재 버전 확인 필요</string>
+    <string name="settings_disclosures_partial">일부 고지 사항의 상태를 확인할 수 없습니다.</string>
+    <string name="settings_no_personal_disclosures">개인 고지 사항이 없습니다.</string>
+    <string name="settings_personal_disclosures">개인 고지 사항</string>
     <string name="settings_rate_urnetwork">URnetwork 평가하기</string>
     <string name="settings_trial_reminder">무료 체험 알림</string>
     <string name="settings_trial_reminder_description">무료 체험 종료 2일 전에 알림 받기</string>

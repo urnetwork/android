@@ -2049,6 +2049,14 @@
     <string name="settings_add_quick_tile_description">Подключайтесь и отключайтесь с панели быстрых настроек и экрана блокировки.</string>
     <string name="settings_add_widgets">Добавить виджеты на главный экран</string>
     <string name="settings_add_widgets_description">Быстрое подключение, баланс трафика, провайдеры на глобусе и ваши главные контракты.</string>
+    <string name="settings_connected_services">Подключённые сервисы</string>
+    <string name="settings_disclosure_acknowledged">Версия, с которой вы ознакомились: %1$s</string>
+    <string name="settings_disclosure_changed">Текст обновлён</string>
+    <string name="settings_disclosure_previous">Предыдущее подтверждение ещё действует</string>
+    <string name="settings_disclosure_unacknowledged">Требуется подтвердить ознакомление с текущей версией</string>
+    <string name="settings_disclosures_partial">Статус некоторых уведомлений недоступен.</string>
+    <string name="settings_no_personal_disclosures">Личных уведомлений нет.</string>
+    <string name="settings_personal_disclosures">Личные уведомления</string>
     <string name="settings_rate_urnetwork">Оцените URnetwork</string>
     <string name="settings_trial_reminder">Напоминание о пробном периоде</string>
     <string name="settings_trial_reminder_description">Уведомлять за 2 дня до окончания бесплатного пробного периода</string>

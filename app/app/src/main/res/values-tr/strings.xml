@@ -2049,6 +2049,14 @@
     <string name="settings_add_quick_tile_description">Hızlı Ayarlar panelinden ve kilit ekranından bağlanın ve bağlantıyı kesin.</string>
     <string name="settings_add_widgets">Ana ekran widget\'ları ekle</string>
     <string name="settings_add_widgets_description">Hızlı bağlan, veri bakiyesi, küre üzerindeki sağlayıcılar ve başlıca sözleşmeleriniz.</string>
+    <string name="settings_connected_services">Bağlı hizmetler</string>
+    <string name="settings_disclosure_acknowledged">Onaylanan sürüm: %1$s</string>
+    <string name="settings_disclosure_changed">Güncellenen metin</string>
+    <string name="settings_disclosure_previous">Önceki onay hâlâ geçerli</string>
+    <string name="settings_disclosure_unacknowledged">Geçerli sürümün onaylanması gerekiyor</string>
+    <string name="settings_disclosures_partial">Bazı bilgilendirmelerin durumu kullanılamıyor.</string>
+    <string name="settings_no_personal_disclosures">Kişisel bilgilendirme yok.</string>
+    <string name="settings_personal_disclosures">Kişisel bilgilendirmeler</string>
     <string name="settings_rate_urnetwork">URnetwork\'ü değerlendirin</string>
     <string name="settings_trial_reminder">Ücretsiz deneme hatırlatıcısı</string>
     <string name="settings_trial_reminder_description">Ücretsiz denemem bitmeden 2 gün önce bana bildir</string>
