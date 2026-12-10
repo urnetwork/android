@@ -156,18 +156,28 @@ class SdkSidecarHost @Inject constructor(
         }
 
     override fun memberEnrollment(sidecar: Sidecar): SidecarMemberEnrollment? {
-        val opened = appSession.value?.takeIf { it.sidecar === sidecar } ?: return null
+        val opened = appSession.value?.takeIf {
+            it.sidecar === sidecar && lifecycle.isCurrentSession(it)
+        } ?: return null
         val signIn = teamSignIn(sidecar) ?: return null
         val appApi = signIn.api() ?: return null
+        val observation = opened.runningEnrollment.value
         val claim = appMemberClaim(opened) ?: return null
         val generation = opened.verifiedMemberGeneration() ?: return null
         return SidecarMemberEnrollment(
             expectedMemberId = claim.memberId ?: claim.userId,
             isCurrent = {
-                signIn.current && opened.verifiedMemberGeneration() == generation &&
-                    runCatching { !appApi.hasAccountSignInNotice() }.getOrDefault(false)
+                lifecycle.isCurrentSession(opened) && signIn.current &&
+                    opened.verifiedMemberGeneration() == generation &&
+                    runCatching { !appApi.hasAccountSignInNotice() }.getOrDefault(false) &&
+                    lifecycle.isCurrentSession(opened)
             },
             sameCredentialMember = { appMemberClaim(opened) == claim },
+            // Use identity so returning to the same state cannot revive an older read.
+            isObservationCurrent = {
+                lifecycle.isCurrentSession(opened) && signIn.current &&
+                    opened.runningEnrollment.value === observation && lifecycle.isCurrentSession(opened)
+            },
         ).takeIf { it.current }
     }
 

@@ -1,0 +1,497 @@
+package com.bringyour.network.ui.account.team
+
+import android.content.Context
+import android.text.BidiFormatter
+import android.text.TextDirectionHeuristics
+import android.util.TypedValue
+import android.view.Gravity
+import android.view.PointerIcon
+import android.view.View
+import android.view.accessibility.AccessibilityManager
+import android.view.accessibility.AccessibilityNodeInfo
+import android.widget.Button as AndroidButton
+import android.widget.TextView
+import androidx.activity.compose.BackHandler
+import androidx.annotation.FontRes
+import androidx.annotation.StringRes
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyListState
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.KeyboardArrowLeft
+import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
+import androidx.compose.material.icons.outlined.Group
+import androidx.compose.material3.Button
+import androidx.compose.material3.CenterAlignedTopAppBar
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.material3.TopAppBarDefaults
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.LocalSaveableStateRegistry
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.graphics.toArgb
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.ProgressBarRangeInfo
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.hideFromAccessibility
+import androidx.compose.ui.semantics.isSensitiveData
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.progressBarRangeInfo
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.unit.LayoutDirection
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.viewinterop.AndroidView
+import androidx.core.view.ViewCompat
+import androidx.core.widget.TextViewCompat
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LifecycleResumeEffect
+import androidx.navigation.NavBackStackEntry
+import androidx.navigation.NavController
+import androidx.navigation.compose.currentBackStackEntryAsState
+import com.bringyour.network.R
+import com.bringyour.network.sidecar.sidecarStateWords
+import com.bringyour.network.ui.components.SkeletonText
+import com.bringyour.network.ui.components.focusRing
+import com.bringyour.network.ui.components.tabletReadableColumn
+import com.bringyour.network.ui.theme.Black
+import com.bringyour.network.ui.theme.TopBarTitleTextStyle
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+internal fun TeamPeopleScreen(
+    navController: NavController,
+    entry: NavBackStackEntry,
+    viewModel: TeamPeopleViewModel = hiltViewModel(entry),
+) {
+    val shellOpen by viewModel.shellOpen.collectAsState()
+    val top by navController.currentBackStackEntryAsState()
+    val destination = remember(navController, entry) {
+        TeamPeopleDestination {
+            navController.currentBackStackEntry === entry && entry.lifecycle.currentState == Lifecycle.State.RESUMED
+        }
+    }
+
+    LaunchedEffect(top, shellOpen) {
+        if (navController.currentBackStackEntry === entry && !viewModel.shellOpen.value) navController.popBackStack()
+    }
+    if (!shellOpen || top !== entry) return
+
+    LifecycleResumeEffect(destination, lifecycleOwner = entry) {
+        viewModel.show(destination)
+        onPauseOrDispose { viewModel.hide(destination) }
+    }
+    val ui = viewModel.ui
+    val back: () -> Unit = {
+        if (viewModel.shellOpen.value && destination.current() && !viewModel.closePeople()) {
+            navController.popBackStack()
+        }
+    }
+    BackHandler(enabled = ui.peopleOpen, onBack = back)
+
+    val people = stringResource(R.string.team_people)
+    val page = ui.page
+    val listState = remember(viewModel, ui.pageVersion) { LazyListState() }
+    Scaffold(
+        containerColor = Black,
+        topBar = {
+            CenterAlignedTopAppBar(
+                title = {
+                    TeamPeopleTextTarget(
+                        label = if (ui.peopleOpen) people else stringResource(R.string.account_team),
+                        style = TopBarTitleTextStyle,
+                        font = R.font.pp_neue_bit_bold,
+                        heading = true,
+                        focusRequest = ui.pageVersion.takeIf { ui.peopleOpen && page != null },
+                        current = {
+                            viewModel.shellOpen.value && destination.current() && viewModel.ui.peopleOpen &&
+                                viewModel.ui.pageVersion == ui.pageVersion
+                        },
+                    )
+                },
+                navigationIcon = {
+                    IconButton(onClick = back, modifier = Modifier.focusRing(shape = CircleShape)) {
+                        Icon(Icons.AutoMirrored.Filled.KeyboardArrowLeft, stringResource(R.string.back))
+                    }
+                },
+                colors = TopAppBarDefaults.centerAlignedTopAppBarColors(containerColor = Black),
+            )
+        },
+    ) { padding ->
+        // Lazy item identity is the member ID. This subtree never participates in saved state.
+        CompositionLocalProvider(LocalSaveableStateRegistry provides null) {
+            LazyColumn(
+                state = if (ui.peopleOpen) listState else remember { LazyListState() },
+                modifier = Modifier.padding(padding).tabletReadableColumn().fillMaxSize(),
+                contentPadding = PaddingValues(16.dp),
+                verticalArrangement = Arrangement.spacedBy(12.dp),
+            ) {
+                if (!ui.peopleOpen || page == null) {
+                    item {
+                        TeamPeopleEntrySlot(
+                            status = ui.status,
+                            focusRequest = ui.peopleRowFocus,
+                            current = {
+                                viewModel.shellOpen.value && destination.current() && !viewModel.ui.peopleOpen &&
+                                    viewModel.ui.status == TeamPeopleStatus.Ready
+                            },
+                            open = viewModel::openPeople,
+                            retry = viewModel::retry,
+                        )
+                    }
+                } else {
+                    if (page.people.isEmpty()) {
+                        item {
+                            TeamPeopleStatusText(
+                                if (ui.canGoBackPage) R.string.team_people_no_more else R.string.team_people_empty,
+                            )
+                        }
+                    }
+                    items(page.people, key = { it.id }) { person ->
+                        TeamPersonRow(person)
+                    }
+                    if (ui.canGoBackPage || page.next != null || ui.status != TeamPeopleStatus.Ready) {
+                        item {
+                            TeamPeoplePaging(ui, viewModel::previous, viewModel::next, viewModel::retry)
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun TeamPeopleEntrySlot(
+    status: TeamPeopleStatus,
+    focusRequest: Long,
+    current: () -> Boolean,
+    open: () -> Unit,
+    retry: () -> Unit,
+) {
+    val label = stringResource(R.string.team_people)
+    Surface(shape = MaterialTheme.shapes.medium, color = MaterialTheme.colorScheme.surfaceVariant) {
+        Box(Modifier.fillMaxWidth()) {
+            Box(Modifier.teamPeopleMeasure()) {
+                TeamPeopleEntryRow(label)
+                TeamPeopleRetry({}, enabled = false)
+                TeamPeopleRoleRefusal()
+            }
+            when (status) {
+                TeamPeopleStatus.Ready -> TeamPeopleEntryRow(
+                    label = label,
+                    open = open,
+                    focusRequest = focusRequest.takeIf { it != 0L },
+                    current = current,
+                )
+                TeamPeopleStatus.Loading -> TeamPeopleEntryRow(label, Modifier.teamPeopleProgress(label), loading = true)
+                TeamPeopleStatus.Unavailable -> TeamPeopleRetry(retry)
+                TeamPeopleStatus.RoleRefused -> TeamPeopleRoleRefusal()
+                is TeamPeopleStatus.Host -> TeamPeopleStatusText(
+                    sidecarStateWords(status.value).lineId,
+                    Modifier.padding(16.dp),
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun TeamPeopleEntryRow(
+    label: String,
+    modifier: Modifier = Modifier,
+    loading: Boolean = false,
+    open: (() -> Unit)? = null,
+    focusRequest: Long? = null,
+    current: () -> Boolean = { false },
+) {
+    Box(
+        modifier = modifier.fillMaxWidth().heightIn(min = 48.dp),
+        contentAlignment = Alignment.CenterStart,
+    ) {
+        if (loading) {
+            SkeletonText(label, MaterialTheme.typography.bodyLarge, Modifier.padding(horizontal = 52.dp, vertical = 12.dp))
+        } else {
+            TeamPeopleTextTarget(
+                label = label,
+                style = MaterialTheme.typography.bodyLarge,
+                font = R.font.pp_neue_montreal_regular,
+                modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
+                open = open,
+                focusRequest = focusRequest,
+                current = current,
+            )
+            Icon(Icons.Outlined.Group, contentDescription = null, modifier = Modifier.padding(start = 16.dp))
+            Icon(
+                Icons.AutoMirrored.Filled.KeyboardArrowRight,
+                contentDescription = null,
+                modifier = Modifier.align(Alignment.CenterEnd).padding(end = 16.dp),
+            )
+        }
+    }
+}
+
+@Composable
+private fun TeamPersonRow(person: TeamPerson) {
+    val rtl = LocalLayoutDirection.current == LayoutDirection.Rtl
+    val identifier = BidiFormatter.getInstance(rtl).unicodeWrap(person.email ?: person.id, TextDirectionHeuristics.LTR)
+    Column(Modifier.fillMaxWidth().semantics(mergeDescendants = true) { isSensitiveData = true }) {
+        Column(
+            modifier = Modifier.fillMaxWidth().padding(vertical = 8.dp),
+            verticalArrangement = Arrangement.spacedBy(4.dp),
+        ) {
+            if (person.email == null) {
+                Text(stringResource(R.string.team_people_member_id), style = MaterialTheme.typography.labelMedium)
+            }
+            Text(identifier, style = MaterialTheme.typography.bodyLarge)
+            if (person.me) Text(stringResource(R.string.team_people_you), style = MaterialTheme.typography.labelMedium)
+            Text(stringResource(person.role.label()), style = MaterialTheme.typography.bodyMedium)
+            if (person.roleSigned) {
+                Text(stringResource(R.string.team_people_signed_role), style = MaterialTheme.typography.labelMedium)
+            }
+            if (person.pending) {
+                Text(stringResource(R.string.team_people_pending), style = MaterialTheme.typography.labelMedium)
+            }
+        }
+        HorizontalDivider()
+    }
+}
+
+@StringRes
+private fun TeamPeopleRole?.label(): Int = when (this) {
+    TeamPeopleRole.Owner -> R.string.team_people_role_owner
+    TeamPeopleRole.Admin -> R.string.team_people_role_admin
+    TeamPeopleRole.NetworkAdmin -> R.string.team_people_role_network_admin
+    TeamPeopleRole.ItAdmin -> R.string.team_people_role_it_admin
+    TeamPeopleRole.BillingAdmin -> R.string.team_people_role_billing_admin
+    TeamPeopleRole.Auditor -> R.string.team_people_role_auditor
+    TeamPeopleRole.Member -> R.string.team_people_role_member
+    null -> R.string.team_people_role_unavailable
+}
+
+@Composable
+private fun TeamPeoplePaging(ui: TeamPeopleUi, previous: () -> Unit, next: () -> Unit, retry: () -> Unit) {
+    val label = stringResource(R.string.team_people)
+    val hasNext = ui.page?.next != null
+    Box(Modifier.fillMaxWidth()) {
+        Box(Modifier.teamPeopleMeasure()) {
+            TeamPeoplePageControls(ui.canGoBackPage, hasNext, {}, {}, enabled = false)
+            TeamPeopleRetry({}, enabled = false)
+        }
+        when (ui.status) {
+            TeamPeopleStatus.Ready -> TeamPeoplePageControls(ui.canGoBackPage, hasNext, previous, next)
+            TeamPeopleStatus.Loading -> Box(Modifier.fillMaxWidth().teamPeopleProgress(label).padding(16.dp)) {
+                SkeletonText(label, MaterialTheme.typography.bodyLarge)
+            }
+            TeamPeopleStatus.Unavailable -> TeamPeopleRetry(retry)
+            else -> Unit
+        }
+    }
+}
+
+@Composable
+private fun TeamPeoplePageControls(
+    hasPrevious: Boolean,
+    hasNext: Boolean,
+    previous: () -> Unit,
+    next: () -> Unit,
+    enabled: Boolean = true,
+) {
+    Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        if (hasPrevious) TeamPeopleButton(R.string.team_people_previous, previous, enabled)
+        if (hasNext) TeamPeopleButton(R.string.next, next, enabled, primary = true)
+    }
+}
+
+@Composable
+private fun TeamPeopleRetry(retry: () -> Unit, enabled: Boolean = true) {
+    Column(Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        TeamPeopleStatusText(R.string.sidecar_state_unavailable)
+        TeamPeopleButton(R.string.retry, retry, enabled, primary = true)
+    }
+}
+
+@Composable
+private fun TeamPeopleButton(@StringRes label: Int, click: () -> Unit, enabled: Boolean, primary: Boolean = false) {
+    val modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).focusRing(shape = CircleShape)
+    val text = stringResource(label)
+    if (primary) Button(onClick = click, enabled = enabled, modifier = modifier) { Text(text) }
+    else OutlinedButton(onClick = click, enabled = enabled, modifier = modifier) { Text(text) }
+}
+
+@Composable
+private fun TeamPeopleRoleRefusal() {
+    TeamPeopleStatusText(R.string.team_people_role_refused, Modifier.padding(16.dp))
+}
+
+@Composable
+private fun TeamPeopleStatusText(@StringRes label: Int, modifier: Modifier = Modifier) {
+    Text(
+        stringResource(label),
+        modifier = modifier.semantics { liveRegion = LiveRegionMode.Polite },
+        style = MaterialTheme.typography.bodyLarge,
+    )
+}
+
+private fun Modifier.teamPeopleMeasure(): Modifier =
+    fillMaxWidth().alpha(0f).clearAndSetSemantics { hideFromAccessibility() }
+
+private fun Modifier.teamPeopleProgress(label: String): Modifier = clearAndSetSemantics {
+    contentDescription = label
+    progressBarRangeInfo = ProgressBarRangeInfo.Indeterminate
+    liveRegion = LiveRegionMode.Polite
+}
+
+/** The visible label itself owns the platform accessibility focus and, for People, its click. */
+@Composable
+private fun TeamPeopleTextTarget(
+    label: String,
+    style: TextStyle,
+    @FontRes font: Int,
+    modifier: Modifier = Modifier,
+    heading: Boolean = false,
+    open: (() -> Unit)? = null,
+    focusRequest: Long? = null,
+    current: () -> Boolean,
+) {
+    val context = LocalContext.current
+    val typeface = remember(context, font) { context.resources.getFont(font) }
+    val density = LocalDensity.current
+    val horizontal = with(density) { if (heading) 0 else 52.dp.roundToPx() }
+    val vertical = with(density) { if (heading) 0 else 12.dp.roundToPx() }
+    val lineHeight = with(density) { style.lineHeight.roundToPx() }
+    val rtl = LocalLayoutDirection.current == LayoutDirection.Rtl
+    AndroidView(
+        modifier = modifier,
+        factory = ::TeamPeopleTextView,
+        update = { view ->
+            if (view.text.toString() != label) view.text = label
+            view.typeface = typeface
+            view.setTextSize(TypedValue.COMPLEX_UNIT_SP, style.fontSize.value)
+            view.setTextColor(style.color.toArgb())
+            TextViewCompat.setLineHeight(view, lineHeight)
+            view.layoutDirection = if (rtl) View.LAYOUT_DIRECTION_RTL else View.LAYOUT_DIRECTION_LTR
+            view.gravity = if (heading) Gravity.CENTER else Gravity.START or Gravity.CENTER_VERTICAL
+            view.setPaddingRelative(horizontal, vertical, horizontal, vertical)
+            view.importantForAccessibility = if (heading || open != null) {
+                View.IMPORTANT_FOR_ACCESSIBILITY_YES
+            } else {
+                View.IMPORTANT_FOR_ACCESSIBILITY_NO
+            }
+            ViewCompat.setAccessibilityHeading(view, heading)
+            view.setOnClickListener(open?.let { click -> View.OnClickListener { click() } })
+            view.isClickable = open != null
+            view.isFocusable = open != null
+            view.pointerIcon = open?.let { PointerIcon.getSystemIcon(context, PointerIcon.TYPE_HAND) }
+            view.updateFocus(focusRequest, current)
+        },
+    )
+}
+
+private class TeamPeopleTextView(context: Context) : TextView(context) {
+    private var request: Long? = null
+    private var current: () -> Boolean = { false }
+    private var keyboardDelivered = false
+    private var accessibilityDelivered = false
+    private var attempts = 0
+    private var scheduled = false
+    private val delivery = Runnable {
+        scheduled = false
+        deliver()
+    }
+
+    init {
+        includeFontPadding = false
+        isSaveEnabled = false
+        defaultFocusHighlightEnabled = true
+    }
+
+    override fun getAccessibilityClassName(): CharSequence =
+        if (isClickable) AndroidButton::class.java.name else super.getAccessibilityClassName()
+
+    override fun onLayout(changed: Boolean, left: Int, top: Int, right: Int, bottom: Int) {
+        super.onLayout(changed, left, top, right, bottom)
+        schedule()
+    }
+
+    override fun onDetachedFromWindow() {
+        cancelDelivery()
+        attempts = 0
+        super.onDetachedFromWindow()
+    }
+
+    fun updateFocus(request: Long?, current: () -> Boolean) {
+        if (this.request != request) {
+            cancelDelivery()
+            attempts = 0
+            keyboardDelivered = false
+            accessibilityDelivered = false
+        }
+        this.request = request
+        this.current = current
+        schedule()
+    }
+
+    private fun canDeliver(): Boolean = request != null && isAttachedToWindow && isShown && width > 0 && height > 0 && current()
+
+    private fun needsKeyboardFocus(): Boolean = isClickable && !isInTouchMode && !keyboardDelivered
+
+    private fun needsAccessibilityFocus(): Boolean = !accessibilityDelivered &&
+        context.getSystemService(AccessibilityManager::class.java)?.isTouchExplorationEnabled == true
+
+    private fun schedule() {
+        if (scheduled || attempts >= MAX_FOCUS_ATTEMPTS || !canDeliver()) return
+        if (!needsKeyboardFocus() && !needsAccessibilityFocus()) return
+        scheduled = true
+        postOnAnimation(delivery)
+    }
+
+    private fun deliver() {
+        if (!canDeliver()) return
+        if (needsKeyboardFocus()) keyboardDelivered = hasFocus() || requestFocus()
+        if (needsAccessibilityFocus()) {
+            accessibilityDelivered = isAccessibilityFocused ||
+                performAccessibilityAction(AccessibilityNodeInfo.ACTION_ACCESSIBILITY_FOCUS, null)
+        }
+        attempts++
+        schedule()
+    }
+
+    private fun cancelDelivery() {
+        removeCallbacks(delivery)
+        scheduled = false
+    }
+
+    private companion object {
+        const val MAX_FOCUS_ATTEMPTS = 16
+    }
+}

@@ -1,5 +1,8 @@
 package com.bringyour.network.sidecar
 
+import java.util.concurrent.CountDownLatch
+import java.util.concurrent.Executors
+import java.util.concurrent.TimeUnit
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
@@ -27,6 +30,7 @@ class SidecarLifecycleTest {
         val calls = mutableListOf<String>()
         val enrollAnswers = mutableListOf<(SidecarAnswer) -> Unit>()
         val unlockAnswers = mutableListOf<(SidecarAnswer) -> Unit>()
+        var onCloseEntry: (() -> Unit)? = null
         var closed = false
         // the close's settled callback, which the test calls as the runtime would
         var settle: (() -> Unit)? = null
@@ -54,6 +58,7 @@ class SidecarLifecycleTest {
         }
 
         override fun close(closed: () -> Unit) {
+            onCloseEntry?.invoke()
             this.closed = true
             settle = closed
             calls.add("close")
@@ -502,6 +507,60 @@ class SidecarLifecycleTest {
         host.lifecycle.setForeground(true)
         assertEquals(2, host.opens.size)
         assertEquals(SidecarHostState.Starting, host.state)
+    }
+
+    @Test
+    fun closingSessionRevokesAQueuedReadBeforeTheHandleIsCleared() {
+        val host = Host()
+        host.records.enrolled[networkId] = deviceClientId
+        host.runFor(Device("phone"))
+        val first = host.answerOpen(online)
+        val readReady = CountDownLatch(1)
+        val closeEntered = CountDownLatch(1)
+        val worker = Executors.newSingleThreadExecutor()
+        var reads = 0
+
+        try {
+            val queuedRead = worker.submit(Runnable {
+                val currentBeforeClose = host.lifecycle.isCurrentSession(first)
+                readReady.countDown()
+                assertTrue(currentBeforeClose)
+                assertTrue("close did not enter", closeEntered.await(5, TimeUnit.SECONDS))
+                assertSame(first, host.sessionChanges.last())
+                if (host.lifecycle.isCurrentSession(first)) {
+                    reads++
+                }
+            })
+            assertTrue("read was not queued", readReady.await(5, TimeUnit.SECONDS))
+            first.onCloseEntry = {
+                assertFalse(first.closed)
+                assertNull(first.settle)
+                closeEntered.countDown()
+                queuedRead.get(5, TimeUnit.SECONDS)
+                assertEquals(0, reads)
+            }
+
+            host.lifecycle.setForeground(false)
+            assertEquals(listOf(first, null), host.sessionChanges)
+            assertFalse(host.lifecycle.isCurrentSession(first))
+
+            host.lifecycle.setForeground(true)
+            assertEquals(1, host.opens.size)
+            first.settle!!()
+            assertEquals(1, host.opens.size)
+            host.runPosted()
+            assertEquals(2, host.opens.size)
+            assertEquals(host.opens.first().instance, host.opens.last().instance)
+            val replacement = host.answerOpen(online)
+            assertSame(replacement, host.sessionChanges.last())
+            assertTrue(host.lifecycle.isCurrentSession(replacement))
+            assertFalse(host.lifecycle.isCurrentSession(first))
+        } finally {
+            first.onCloseEntry = null
+            closeEntered.countDown()
+            worker.shutdownNow()
+            assertTrue("read worker did not stop", worker.awaitTermination(5, TimeUnit.SECONDS))
+        }
     }
 
     @Test

@@ -223,6 +223,9 @@ class SidecarLifecycle<D : Any>(
 
     val detail: StateFlow<SidecarHostDetail> = detailFlow.asStateFlow()
 
+    /** The lifecycle retires this exact handle at teardown entry, before the close settles. */
+    internal fun isCurrentSession(expected: SidecarSession<D>): Boolean = session === expected
+
     // the inputs
     private var gateOpen = false
     private var account: SidecarAccount<D>? = null
@@ -247,6 +250,7 @@ class SidecarLifecycle<D : Any>(
     // the runtime is opening it
     private var opening = false
     // the open session; null while waiting, opening, failed or closed
+    @Volatile
     private var session: SidecarSession<D>? = null
     // the instances with an open not yet answered or a close not yet settled,
     // with how many: none opens again until each has ended
