@@ -2061,6 +2061,13 @@
     <string name="settings_approvals_presence">Ombi hili linahitaji kifaa chenye ufunguo wa kuthibitisha uwepo.</string>
     <string name="settings_approvals_read_only">Hapa unaweza kutazama kipengee hiki pekee.</string>
     <string name="settings_approvals_recorded">Uamuzi umerekodiwa</string>
+    <string name="settings_auto_approval_acknowledged">Usomaji wa taarifa ya toleo la %1$s umethibitishwa.</string>
+    <string name="settings_auto_approval_ask">Uliza kila wakati</string>
+    <string name="settings_auto_approval_preference">Mapendeleo ya sasa</string>
+    <string name="settings_auto_approval_read_only">Mpangilio huu ni wa kusoma tu.</string>
+    <string name="settings_auto_approval_review">Pitia taarifa</string>
+    <string name="settings_auto_approval_title">Idhini za kiotomatiki</string>
+    <string name="settings_auto_approval_unacknowledged">Usomaji wa taarifa ya toleo la %1$s bado haujathibitishwa.</string>
     <string name="settings_calendar_all_day">Siku nzima</string>
     <string name="settings_calendar_attendees">Washiriki</string>
     <string name="settings_calendar_audience">Wanaoweza kuona matukio haya</string>

@@ -2061,6 +2061,13 @@
     <string name="settings_approvals_presence">Yêu cầu này cần thiết bị có khóa xác minh sự hiện diện.</string>
     <string name="settings_approvals_read_only">Bạn chỉ có thể xem mục này tại đây.</string>
     <string name="settings_approvals_recorded">Đã ghi nhận quyết định</string>
+    <string name="settings_auto_approval_acknowledged">Đã xác nhận đọc thông báo phiên bản %1$s.</string>
+    <string name="settings_auto_approval_ask">Luôn hỏi</string>
+    <string name="settings_auto_approval_preference">Tuỳ chọn hiện tại</string>
+    <string name="settings_auto_approval_read_only">Tuỳ chọn này ở chế độ chỉ đọc.</string>
+    <string name="settings_auto_approval_review">Xem thông báo</string>
+    <string name="settings_auto_approval_title">Phê duyệt tự động</string>
+    <string name="settings_auto_approval_unacknowledged">Chưa xác nhận đọc thông báo phiên bản %1$s.</string>
     <string name="settings_calendar_all_day">Cả ngày</string>
     <string name="settings_calendar_attendees">Người tham dự</string>
     <string name="settings_calendar_audience">Ai có thể xem các sự kiện này</string>

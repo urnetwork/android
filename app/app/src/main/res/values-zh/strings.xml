@@ -2061,6 +2061,13 @@
     <string name="settings_approvals_presence">此请求需要配有在场验证密钥的设备。</string>
     <string name="settings_approvals_read_only">此项目在这里仅供查看。</string>
     <string name="settings_approvals_recorded">决定已记录</string>
+    <string name="settings_auto_approval_acknowledged">已确认阅读第 %1$s 版披露说明。</string>
+    <string name="settings_auto_approval_ask">每次询问</string>
+    <string name="settings_auto_approval_preference">当前偏好设置</string>
+    <string name="settings_auto_approval_read_only">此偏好设置为只读。</string>
+    <string name="settings_auto_approval_review">查看披露说明</string>
+    <string name="settings_auto_approval_title">自动批准</string>
+    <string name="settings_auto_approval_unacknowledged">尚未确认阅读第 %1$s 版披露说明。</string>
     <string name="settings_calendar_all_day">全天</string>
     <string name="settings_calendar_attendees">参与者</string>
     <string name="settings_calendar_audience">谁可以查看这些日程</string>

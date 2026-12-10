@@ -2061,6 +2061,13 @@
     <string name="settings_approvals_presence">Το αίτημα απαιτεί συσκευή με κλειδί επαλήθευσης παρουσίας.</string>
     <string name="settings_approvals_read_only">Εδώ μπορείτε μόνο να δείτε αυτό το στοιχείο.</string>
     <string name="settings_approvals_recorded">Η απόφαση καταγράφηκε</string>
+    <string name="settings_auto_approval_acknowledged">Η ενημέρωση έκδοσης %1$s επιβεβαιώθηκε.</string>
+    <string name="settings_auto_approval_ask">Ερώτηση κάθε φορά</string>
+    <string name="settings_auto_approval_preference">Τρέχουσα προτίμηση</string>
+    <string name="settings_auto_approval_read_only">Αυτή η προτίμηση είναι μόνο για ανάγνωση.</string>
+    <string name="settings_auto_approval_review">Προβολή ενημερώσεων</string>
+    <string name="settings_auto_approval_title">Αυτόματες εγκρίσεις</string>
+    <string name="settings_auto_approval_unacknowledged">Η ενημέρωση έκδοσης %1$s δεν έχει επιβεβαιωθεί.</string>
     <string name="settings_calendar_all_day">Ολοήμερο</string>
     <string name="settings_calendar_attendees">Συμμετέχοντες</string>
     <string name="settings_calendar_audience">Ποιοι μπορούν να δουν αυτά τα συμβάντα</string>

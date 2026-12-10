@@ -2061,6 +2061,13 @@
     <string name="settings_approvals_presence">คำขอนี้ต้องใช้อุปกรณ์ที่มีคีย์ยืนยันการแสดงตน</string>
     <string name="settings_approvals_read_only">คุณดูรายการนี้ได้อย่างเดียวที่นี่</string>
     <string name="settings_approvals_recorded">บันทึกการตัดสินใจแล้ว</string>
+    <string name="settings_auto_approval_acknowledged">รับทราบคำชี้แจงฉบับ %1$s แล้ว</string>
+    <string name="settings_auto_approval_ask">ถามทุกครั้ง</string>
+    <string name="settings_auto_approval_preference">ค่ากำหนดปัจจุบัน</string>
+    <string name="settings_auto_approval_read_only">ค่ากำหนดนี้อ่านได้อย่างเดียว</string>
+    <string name="settings_auto_approval_review">ตรวจสอบคำชี้แจง</string>
+    <string name="settings_auto_approval_title">การอนุมัติอัตโนมัติ</string>
+    <string name="settings_auto_approval_unacknowledged">ยังไม่ได้รับทราบคำชี้แจงฉบับ %1$s</string>
     <string name="settings_calendar_all_day">ตลอดวัน</string>
     <string name="settings_calendar_attendees">ผู้เข้าร่วม</string>
     <string name="settings_calendar_audience">ผู้ที่ดูรายการเหล่านี้ได้</string>

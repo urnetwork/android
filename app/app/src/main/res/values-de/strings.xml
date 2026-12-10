@@ -2061,6 +2061,13 @@
     <string name="settings_approvals_presence">Diese Anfrage erfordert ein Gerät mit einem Schlüssel zur Anwesenheitsprüfung.</string>
     <string name="settings_approvals_read_only">Dieser Eintrag kann hier nur angezeigt werden.</string>
     <string name="settings_approvals_recorded">Entscheidung erfasst</string>
+    <string name="settings_auto_approval_acknowledged">Der Hinweis in Version %1$s wurde bestätigt.</string>
+    <string name="settings_auto_approval_ask">Jedes Mal fragen</string>
+    <string name="settings_auto_approval_preference">Aktuelle Einstellung</string>
+    <string name="settings_auto_approval_read_only">Diese Einstellung ist schreibgeschützt.</string>
+    <string name="settings_auto_approval_review">Hinweise ansehen</string>
+    <string name="settings_auto_approval_title">Automatische Genehmigungen</string>
+    <string name="settings_auto_approval_unacknowledged">Der Hinweis in Version %1$s wurde noch nicht bestätigt.</string>
     <string name="settings_calendar_all_day">Ganztägig</string>
     <string name="settings_calendar_attendees">Teilnehmende</string>
     <string name="settings_calendar_audience">Wer diese Termine sehen kann</string>

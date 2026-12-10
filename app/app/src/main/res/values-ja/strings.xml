@@ -2061,6 +2061,13 @@
     <string name="settings_approvals_presence">このリクエストには本人の立ち会いを確認する鍵を備えたデバイスが必要です。</string>
     <string name="settings_approvals_read_only">ここではこの項目を表示することだけができます。</string>
     <string name="settings_approvals_recorded">決定を記録しました</string>
+    <string name="settings_auto_approval_acknowledged">開示事項のバージョン %1$s は確認済みです。</string>
+    <string name="settings_auto_approval_ask">毎回確認する</string>
+    <string name="settings_auto_approval_preference">現在の設定</string>
+    <string name="settings_auto_approval_read_only">この設定は読み取り専用です。</string>
+    <string name="settings_auto_approval_review">開示事項を確認</string>
+    <string name="settings_auto_approval_title">自動承認</string>
+    <string name="settings_auto_approval_unacknowledged">開示事項のバージョン %1$s は未確認です。</string>
     <string name="settings_calendar_all_day">終日</string>
     <string name="settings_calendar_attendees">参加者</string>
     <string name="settings_calendar_audience">これらの予定を閲覧できる人</string>

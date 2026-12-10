@@ -2061,6 +2061,13 @@
     <string name="settings_approvals_presence">Esta solicitud requiere un dispositivo con una clave de presencia.</string>
     <string name="settings_approvals_read_only">Aquí solo puedes ver este elemento.</string>
     <string name="settings_approvals_recorded">Decisión registrada</string>
+    <string name="settings_auto_approval_acknowledged">Se ha confirmado la lectura del aviso de la versión %1$s.</string>
+    <string name="settings_auto_approval_ask">Preguntar siempre</string>
+    <string name="settings_auto_approval_preference">Preferencia actual</string>
+    <string name="settings_auto_approval_read_only">Esta preferencia es de solo lectura.</string>
+    <string name="settings_auto_approval_review">Revisar los avisos</string>
+    <string name="settings_auto_approval_title">Aprobaciones automáticas</string>
+    <string name="settings_auto_approval_unacknowledged">Aún no se ha confirmado la lectura del aviso de la versión %1$s.</string>
     <string name="settings_calendar_all_day">Todo el día</string>
     <string name="settings_calendar_attendees">Asistentes</string>
     <string name="settings_calendar_audience">Quién puede ver estos eventos</string>

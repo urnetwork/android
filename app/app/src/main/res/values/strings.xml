@@ -2077,6 +2077,13 @@
     <string name="settings_approvals_presence">This request needs a device with a presence key.</string>
     <string name="settings_approvals_read_only">This item can only be viewed here.</string>
     <string name="settings_approvals_recorded">Decision recorded</string>
+    <string name="settings_auto_approval_acknowledged">Disclosure version %1$s acknowledged.</string>
+    <string name="settings_auto_approval_ask">Ask every time</string>
+    <string name="settings_auto_approval_preference">Current preference</string>
+    <string name="settings_auto_approval_read_only">This preference is read-only.</string>
+    <string name="settings_auto_approval_review">Review disclosures</string>
+    <string name="settings_auto_approval_title">Automatic approvals</string>
+    <string name="settings_auto_approval_unacknowledged">Disclosure version %1$s has not been acknowledged.</string>
     <string name="settings_calendar_all_day">All day</string>
     <string name="settings_calendar_attendees">Attendees</string>
     <string name="settings_calendar_audience">Who can see these events</string>
