@@ -421,8 +421,10 @@
     <string name="bridge_list_truncated">कुछ एंडपॉइंट नहीं दिखाए गए हैं</string>
     <string name="bridge_list_unavailable">इस डिवाइस की सूची उपलब्ध नहीं है</string>
     <string name="bridge_listed">सूची में है</string>
+    <string name="bridge_listening_port">लिसनिंग पोर्ट</string>
     <string name="bridge_live_updates">लाइव अपडेट</string>
     <string name="bridge_member_device">सदस्य का डिवाइस</string>
+    <string name="bridge_named_socket">नामित सॉकेट</string>
     <string name="bridge_no_devices">कोई डिवाइस सूची में नहीं है</string>
     <string name="bridge_no_endpoints">कोई एंडपॉइंट सूची में नहीं है</string>
     <string name="bridge_no_matching">कोई मेल खाता प्रकाशित एंडपॉइंट नहीं है।</string>

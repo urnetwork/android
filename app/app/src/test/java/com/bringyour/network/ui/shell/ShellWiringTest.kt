@@ -98,17 +98,14 @@ class ShellWiringTest {
         assertTrue(leaderboard.contains("onProtocolTabShown = consumeProtocolTabRequest,"))
         val team = between(accountGraph, "composable<Route.Team>(", "composable<Route.Bridge>(")
         assertTrue(team.contains("TeamScreen(navController = navController, entry = entry)"))
-        // each area's coming screen with its back button
-        for ((route, area) in listOf(
-            "Bridge" to "BRIDGE",
-            "Storage" to "STORAGE",
-        )) {
-            val destination = between(accountGraph, "composable<Route.$route>(", "}\n")
-            assertTrue(route, accountGraph.contains("composable<Route.$route>("))
-            assertTrue(route, between(accountGraph, "composable<Route.$route>(", "\n                }\n")
-                .contains("SidecarAreaScreen(area = SidecarArea.$area, onBack = { navController.popBackStack() })"))
-            assertTrue(route, destination.isNotEmpty())
-        }
+        val bridge = between(accountGraph, "composable<Route.Bridge>(", "composable<Route.ConnectedApps>(")
+        val openBridge = between(bridge, "if (sidecarShell) {", "} else {")
+        assertTrue(openBridge.contains("BridgeScreen("))
+        assertTrue(openBridge.contains("viewModel = hiltViewModel(),"))
+        assertTrue(openBridge.contains("onBack = { navController.popBackStack() }"))
+        assertTrue(bridge.contains("LaunchedEffect(navController) { navController.popBackStack() }"))
+        val storage = between(accountGraph, "composable<Route.Storage>(", "\n                }\n")
+        assertTrue(storage.contains("SidecarAreaScreen(area = SidecarArea.STORAGE, onBack = { navController.popBackStack() })"))
         // Compute balance (T7) opens in the shell; outside it the route leaves at once
         val computeBalance = between(accountGraph, "composable<Route.ComputeBalance>(", "composable<Route.Team>(")
         val openComputeBalance = between(computeBalance, "if (sidecarShell) {", "} else {")

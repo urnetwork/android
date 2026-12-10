@@ -421,8 +421,10 @@
     <string name="bridge_list_truncated">Một số điểm cuối không được hiển thị</string>
     <string name="bridge_list_unavailable">Không xem được danh sách của thiết bị này</string>
     <string name="bridge_listed">Đã liệt kê</string>
+    <string name="bridge_listening_port">Cổng đang lắng nghe</string>
     <string name="bridge_live_updates">Cập nhật trực tiếp</string>
     <string name="bridge_member_device">Thiết bị của thành viên</string>
+    <string name="bridge_named_socket">Socket có tên</string>
     <string name="bridge_no_devices">Không có thiết bị nào trong danh sách</string>
     <string name="bridge_no_endpoints">Không có điểm cuối nào trong danh sách</string>
     <string name="bridge_no_matching">Không có điểm cuối đã công bố nào phù hợp.</string>

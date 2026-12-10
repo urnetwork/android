@@ -421,8 +421,10 @@
     <string name="bridge_list_truncated">No se muestran algunos puntos de conexión</string>
     <string name="bridge_list_unavailable">La lista de este dispositivo no está disponible</string>
     <string name="bridge_listed">En la lista</string>
+    <string name="bridge_listening_port">Puerto de escucha</string>
     <string name="bridge_live_updates">Actualizaciones en vivo</string>
     <string name="bridge_member_device">Dispositivo de un miembro</string>
+    <string name="bridge_named_socket">Socket con nombre</string>
     <string name="bridge_no_devices">No hay dispositivos en la lista</string>
     <string name="bridge_no_endpoints">No hay puntos de conexión en la lista</string>
     <string name="bridge_no_matching">No hay puntos de conexión publicados que coincidan.</string>

@@ -72,6 +72,7 @@ import com.bringyour.network.ui.theme.Black
 import com.bringyour.network.ui.theme.TextMuted
 import com.bringyour.network.ui.theme.TopBarTitleTextStyle
 import com.bringyour.network.utils.relativeTime
+import java.util.Locale
 import kotlinx.coroutines.delay
 
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
@@ -308,7 +309,7 @@ private fun BridgeEndpointRow(entry: BridgeEndpoint) {
         else -> ""
     }
     val protocol = entry.proto.takeIf { it == "tcp" || it == "udp" }?.uppercase().orEmpty()
-    val detail = listOf(kind, protocol, entry.description).filter { it.isNotBlank() }.joinToString(" · ")
+    val detail = listOf(kind, protocol, entry.serviceSummary).filter { it.isNotBlank() }.joinToString(" · ")
     val badge = when (entry.badge) {
         "listed" -> R.string.bridge_listed
         "reachable" -> R.string.bridge_reachable
@@ -330,13 +331,16 @@ private fun BridgeEndpointRow(entry: BridgeEndpoint) {
 
 @Composable
 private fun BridgeKindHeading(kind: String) {
-    val title = when (kind) {
-        "forward" -> stringResource(R.string.bridge_forward)
-        "map" -> stringResource(R.string.bridge_port_map)
-        "ssh", "tls" -> kind.uppercase()
-        else -> kind
+    val resource = when (kind) {
+        "forward" -> R.string.bridge_forward
+        "map" -> R.string.bridge_port_map
+        "socket" -> R.string.bridge_listening_port
+        "sock" -> R.string.bridge_named_socket
+        "ssh", "tls" -> null
+        else -> R.string.compute_service_other
     }
-    if (title.isNotBlank()) Text(title, style = MaterialTheme.typography.titleSmall, modifier = Modifier.semantics { heading() })
+    Text(resource?.let { stringResource(it) } ?: kind.uppercase(Locale.ROOT),
+        style = MaterialTheme.typography.titleSmall, modifier = Modifier.semantics { heading() })
 }
 
 @OptIn(ExperimentalLayoutApi::class)

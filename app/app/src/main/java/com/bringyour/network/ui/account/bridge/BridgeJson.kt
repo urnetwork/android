@@ -73,7 +73,7 @@ internal data class BridgeEndpoint(
     val address: String = "",
     @SerialName("private_name") val privateName: String = "",
     val name: String = "",
-    @SerialName("desc") val description: String = "",
+    @SerialName("desc") val serviceSummary: String = "",
     val badge: String = "",
     val hidden: Boolean = false,
     @SerialName("open_url") val openUrl: String = "",

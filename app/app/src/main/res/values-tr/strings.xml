@@ -421,8 +421,10 @@
     <string name="bridge_list_truncated">Bazı uç noktalar gösterilmiyor</string>
     <string name="bridge_list_unavailable">Bu cihazın listesi kullanılamıyor</string>
     <string name="bridge_listed">Listelendi</string>
+    <string name="bridge_listening_port">Dinleme bağlantı noktası</string>
     <string name="bridge_live_updates">Canlı güncellemeler</string>
     <string name="bridge_member_device">Üye cihazı</string>
+    <string name="bridge_named_socket">Adlandırılmış soket</string>
     <string name="bridge_no_devices">Listelenen cihaz yok</string>
     <string name="bridge_no_endpoints">Listelenen uç nokta yok</string>
     <string name="bridge_no_matching">Eşleşen yayımlanmış uç nokta yok.</string>

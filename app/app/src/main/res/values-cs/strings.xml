@@ -421,8 +421,10 @@
     <string name="bridge_list_truncated">Některé koncové body se nezobrazují</string>
     <string name="bridge_list_unavailable">Seznam tohoto zařízení není k dispozici</string>
     <string name="bridge_listed">V seznamu</string>
+    <string name="bridge_listening_port">Naslouchající port</string>
     <string name="bridge_live_updates">Živé aktualizace</string>
     <string name="bridge_member_device">Zařízení člena</string>
+    <string name="bridge_named_socket">Pojmenovaný soket</string>
     <string name="bridge_no_devices">V seznamu nejsou žádná zařízení</string>
     <string name="bridge_no_endpoints">V seznamu nejsou žádné koncové body</string>
     <string name="bridge_no_matching">Žádné odpovídající zveřejněné koncové body.</string>

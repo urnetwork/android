@@ -421,8 +421,10 @@
     <string name="bridge_list_truncated">Certains points de terminaison ne sont pas affichés</string>
     <string name="bridge_list_unavailable">Liste de cet appareil indisponible</string>
     <string name="bridge_listed">Répertorié</string>
+    <string name="bridge_listening_port">Port d’écoute</string>
     <string name="bridge_live_updates">Mises à jour en direct</string>
     <string name="bridge_member_device">Appareil d’un membre</string>
+    <string name="bridge_named_socket">Socket nommé</string>
     <string name="bridge_no_devices">Aucun appareil dans la liste</string>
     <string name="bridge_no_endpoints">Aucun point de terminaison dans la liste</string>
     <string name="bridge_no_matching">Aucun point de terminaison publié ne correspond.</string>

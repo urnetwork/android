@@ -421,8 +421,10 @@
     <string name="bridge_list_truncated">Некоторые конечные точки не отображаются</string>
     <string name="bridge_list_unavailable">Список этого устройства недоступен</string>
     <string name="bridge_listed">В списке</string>
+    <string name="bridge_listening_port">Прослушиваемый порт</string>
     <string name="bridge_live_updates">Обновления в реальном времени</string>
     <string name="bridge_member_device">Устройство участника</string>
+    <string name="bridge_named_socket">Именованный сокет</string>
     <string name="bridge_no_devices">Нет устройств в списке</string>
     <string name="bridge_no_endpoints">Нет конечных точек в списке</string>
     <string name="bridge_no_matching">Подходящих опубликованных конечных точек нет.</string>

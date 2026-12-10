@@ -46,7 +46,7 @@ internal fun BridgePublishingDialog(publishing: BridgePublishing) {
         title = { Text(stringResource(R.string.bridge_live_updates)) },
         text = {
             Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Text("${shown.id} · v${shown.version}")
+                Text(stringResource(R.string.support_notice_version, shown.id, shown.version.toString()))
                 if (shown.labelText.isNotBlank()) Text(shown.labelText)
                 Text(shown.asksText)
                 Text(shown.summary)

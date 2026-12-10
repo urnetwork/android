@@ -421,8 +421,10 @@
     <string name="bridge_list_truncated">Baadhi ya ncha hazionyeshwi</string>
     <string name="bridge_list_unavailable">Orodha ya kifaa hiki haipatikani</string>
     <string name="bridge_listed">Imeorodheshwa</string>
+    <string name="bridge_listening_port">Mlango unaosikiliza</string>
     <string name="bridge_live_updates">Masasisho ya moja kwa moja</string>
     <string name="bridge_member_device">Kifaa cha mwanachama</string>
+    <string name="bridge_named_socket">Soketi yenye jina</string>
     <string name="bridge_no_devices">Hakuna vifaa vilivyoorodheshwa</string>
     <string name="bridge_no_endpoints">Hakuna ncha zilizo kwenye orodha</string>
     <string name="bridge_no_matching">Hakuna ncha za mawasiliano zilizochapishwa zinazolingana.</string>

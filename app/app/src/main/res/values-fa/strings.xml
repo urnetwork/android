@@ -421,8 +421,10 @@
     <string name="bridge_list_truncated">برخی نقاط پایانی نمایش داده نمی‌شوند</string>
     <string name="bridge_list_unavailable">فهرست این دستگاه در دسترس نیست</string>
     <string name="bridge_listed">در فهرست</string>
+    <string name="bridge_listening_port">درگاه شنود</string>
     <string name="bridge_live_updates">به‌روزرسانی زنده</string>
     <string name="bridge_member_device">دستگاه یکی از اعضا</string>
+    <string name="bridge_named_socket">سوکت نام‌دار</string>
     <string name="bridge_no_devices">هیچ دستگاهی در فهرست نیست</string>
     <string name="bridge_no_endpoints">هیچ نقطه پایانی در فهرست نیست</string>
     <string name="bridge_no_matching">هیچ نقطهٔ پایانی منتشرشده‌ای مطابق نیست.</string>

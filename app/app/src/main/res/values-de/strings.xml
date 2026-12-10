@@ -421,8 +421,10 @@
     <string name="bridge_list_truncated">Einige Endpunkte werden nicht angezeigt</string>
     <string name="bridge_list_unavailable">Liste dieses Geräts nicht verfügbar</string>
     <string name="bridge_listed">Aufgelistet</string>
+    <string name="bridge_listening_port">Lauschender Port</string>
     <string name="bridge_live_updates">Live-Aktualisierungen</string>
     <string name="bridge_member_device">Gerät eines Mitglieds</string>
+    <string name="bridge_named_socket">Benannter Socket</string>
     <string name="bridge_no_devices">Keine Geräte aufgelistet</string>
     <string name="bridge_no_endpoints">Keine Endpunkte aufgelistet</string>
     <string name="bridge_no_matching">Keine passenden veröffentlichten Endpunkte.</string>

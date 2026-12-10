@@ -421,8 +421,10 @@
     <string name="bridge_list_truncated">一部のエンドポイントは表示されません</string>
     <string name="bridge_list_unavailable">このデバイスの一覧は利用できません</string>
     <string name="bridge_listed">一覧に掲載</string>
+    <string name="bridge_listening_port">待ち受けポート</string>
     <string name="bridge_live_updates">リアルタイム更新</string>
     <string name="bridge_member_device">メンバーのデバイス</string>
+    <string name="bridge_named_socket">名前付きソケット</string>
     <string name="bridge_no_devices">デバイスは一覧にありません</string>
     <string name="bridge_no_endpoints">エンドポイントは一覧にありません</string>
     <string name="bridge_no_matching">一致する公開済みエンドポイントはありません。</string>

@@ -421,8 +421,10 @@
     <string name="bridge_list_truncated">ปลายทางบางรายการไม่แสดง</string>
     <string name="bridge_list_unavailable">ไม่สามารถดูรายการของอุปกรณ์นี้ได้</string>
     <string name="bridge_listed">อยู่ในรายการ</string>
+    <string name="bridge_listening_port">พอร์ตที่รอรับการเชื่อมต่อ</string>
     <string name="bridge_live_updates">การอัปเดตแบบเรียลไทม์</string>
     <string name="bridge_member_device">อุปกรณ์ของสมาชิก</string>
+    <string name="bridge_named_socket">ซ็อกเก็ตที่มีชื่อ</string>
     <string name="bridge_no_devices">ไม่มีอุปกรณ์ในรายการ</string>
     <string name="bridge_no_endpoints">ไม่มีปลายทางในรายการ</string>
     <string name="bridge_no_matching">ไม่พบปลายทางที่เผยแพร่ซึ่งตรงกัน</string>

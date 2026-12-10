@@ -421,8 +421,10 @@
     <string name="bridge_list_truncated">部分端点未显示</string>
     <string name="bridge_list_unavailable">此设备的列表不可用</string>
     <string name="bridge_listed">已列出</string>
+    <string name="bridge_listening_port">监听端口</string>
     <string name="bridge_live_updates">实时更新</string>
     <string name="bridge_member_device">成员的设备</string>
+    <string name="bridge_named_socket">命名套接字</string>
     <string name="bridge_no_devices">未列出设备</string>
     <string name="bridge_no_endpoints">未列出端点</string>
     <string name="bridge_no_matching">没有匹配的已发布端点。</string>

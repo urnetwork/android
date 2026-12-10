@@ -421,8 +421,10 @@
     <string name="bridge_list_truncated">بعض نقاط النهاية غير معروضة</string>
     <string name="bridge_list_unavailable">قائمة هذا الجهاز غير متاحة</string>
     <string name="bridge_listed">مدرج</string>
+    <string name="bridge_listening_port">منفذ استماع</string>
     <string name="bridge_live_updates">تحديثات مباشرة</string>
     <string name="bridge_member_device">جهاز أحد الأعضاء</string>
+    <string name="bridge_named_socket">مقبس مسمّى</string>
     <string name="bridge_no_devices">لا توجد أجهزة مدرجة</string>
     <string name="bridge_no_endpoints">لا توجد نقاط نهاية مدرجة</string>
     <string name="bridge_no_matching">لا توجد نقاط نهاية منشورة مطابقة.</string>

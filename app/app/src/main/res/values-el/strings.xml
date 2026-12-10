@@ -421,8 +421,10 @@
     <string name="bridge_list_truncated">Ορισμένα τελικά σημεία δεν εμφανίζονται</string>
     <string name="bridge_list_unavailable">Η λίστα αυτής της συσκευής δεν είναι διαθέσιμη</string>
     <string name="bridge_listed">Στη λίστα</string>
+    <string name="bridge_listening_port">Θύρα ακρόασης</string>
     <string name="bridge_live_updates">Ζωντανές ενημερώσεις</string>
     <string name="bridge_member_device">Συσκευή μέλους</string>
+    <string name="bridge_named_socket">Επώνυμη υποδοχή</string>
     <string name="bridge_no_devices">Δεν εμφανίζονται συσκευές</string>
     <string name="bridge_no_endpoints">Δεν εμφανίζονται τελικά σημεία</string>
     <string name="bridge_no_matching">Δεν βρέθηκαν αντίστοιχα δημοσιευμένα τελικά σημεία.</string>

@@ -421,8 +421,10 @@
     <string name="bridge_list_truncated">일부 엔드포인트가 표시되지 않습니다</string>
     <string name="bridge_list_unavailable">이 기기의 목록을 사용할 수 없습니다</string>
     <string name="bridge_listed">목록에 표시됨</string>
+    <string name="bridge_listening_port">수신 대기 포트</string>
     <string name="bridge_live_updates">실시간 업데이트</string>
     <string name="bridge_member_device">구성원의 기기</string>
+    <string name="bridge_named_socket">이름이 지정된 소켓</string>
     <string name="bridge_no_devices">목록에 기기가 없습니다</string>
     <string name="bridge_no_endpoints">목록에 엔드포인트가 없습니다</string>
     <string name="bridge_no_matching">일치하는 공개 엔드포인트가 없습니다.</string>

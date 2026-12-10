@@ -421,8 +421,10 @@
     <string name="bridge_list_truncated">Sommige eindpunten worden niet weergegeven</string>
     <string name="bridge_list_unavailable">Lijst van dit apparaat niet beschikbaar</string>
     <string name="bridge_listed">Vermeld</string>
+    <string name="bridge_listening_port">Luisterpoort</string>
     <string name="bridge_live_updates">Live-updates</string>
     <string name="bridge_member_device">Apparaat van een lid</string>
+    <string name="bridge_named_socket">Benoemde socket</string>
     <string name="bridge_no_devices">Geen apparaten in de lijst</string>
     <string name="bridge_no_endpoints">Geen eindpunten in de lijst</string>
     <string name="bridge_no_matching">Geen overeenkomende gepubliceerde eindpunten.</string>

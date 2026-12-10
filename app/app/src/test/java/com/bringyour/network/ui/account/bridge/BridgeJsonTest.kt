@@ -40,7 +40,7 @@ class BridgeJsonTest {
         assertEquals("phone.net.ur.example", devices.first().privateName)
         assertEquals("100.64.0.2:3000", devices.first().entries.single().address)
         assertEquals("listed", devices.first().entries.single().badge)
-        assertEquals("postgres", devices[1].entries.single().description)
+        assertEquals("postgres", devices[1].entries.single().serviceSummary)
         assertEquals("blocked", devices[1].entries.single().badge)
         assertEquals("reachable", devices[2].entries.single().badge)
         assertEquals(listOf(BridgeDeviceStatus.Waiting, BridgeDeviceStatus.Waiting), devices.takeLast(2).map { it.status })
