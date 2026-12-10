@@ -122,7 +122,10 @@ internal fun BridgeScreen(viewModel: BridgeViewModel, onBack: () -> Unit) {
                 }
                 BridgeState.Loading -> item { BridgeLoading() }
                 BridgeState.Failed -> item { BridgeLoadError(viewModel::reload) }
-                is BridgeState.Host -> item { BridgeStatusLine(sidecarStateWords(state.state).lineId) }
+                is BridgeState.Host -> item {
+                    if (state.retryable) BridgeLoadError(viewModel::reload)
+                    else BridgeStatusLine(sidecarStateWords(state.state).lineId)
+                }
             }
         }
     }

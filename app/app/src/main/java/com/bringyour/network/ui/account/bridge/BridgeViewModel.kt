@@ -96,7 +96,8 @@ class BridgeViewModel @Inject constructor(
         val sidecar = access.sidecar.value ?: return null
         val device = devices.device ?: return null
         val signIn = access.teamSignIn(sidecar) ?: return null
-        return BridgeOwner(sidecar, device, signIn) {
+        val networkId = access.teamNetworkId(sidecar) ?: return null
+        return BridgeOwner(sidecar, device, signIn, networkId) {
             access.sidecar.value === sidecar && devices.device === device
         }.takeIf { it.current() }
     }
@@ -150,7 +151,7 @@ class BridgeViewModel @Inject constructor(
         if (sidecar != null && access.teamSignIn(sidecar)?.current != true) {
             return BridgeState.Host(SidecarHostState.NotSignedIn)
         }
-        return BridgeState.Host(SidecarHostState.Unavailable(SidecarHostState.UNAVAILABLE_UNKNOWN_STATE))
+        return BridgeState.Host(SidecarHostState.Unavailable(SidecarHostState.UNAVAILABLE_UNKNOWN_STATE), retryable = true)
     }
 
     override fun onCleared() {
@@ -162,6 +163,7 @@ private class BridgeOwner(
     val sidecar: Sidecar,
     private val device: DeviceLocal,
     private val signIn: SidecarSignInBinding<Api>,
+    private val networkId: String,
     private val stillOpen: () -> Boolean,
 ) {
     fun current(): Boolean = stillOpen() && signIn.current
@@ -170,7 +172,7 @@ private class BridgeOwner(
         val snapshot = device.networkSpace?.asyncLocalState?.localState?.authStateSnapshot ?: return null
         if (snapshot.accountSignInRequired) return null
         val credential = snapshot.parseByJwt() ?: return null
-        val networkId = credential.networkId?.idStr ?: return null
+        if (credential.networkId?.idStr != networkId) return null
         val status = device.bridgeStatus
         val roles = status?.networks
         val primaryMatches = roles != null && (0L until roles.len()).any { index ->
@@ -191,12 +193,12 @@ private class BridgeReadSession(val owner: BridgeOwner, private val hostRuns: ()
 
     private fun ownerCurrent(): Boolean = !retired && hostRuns() && owner.current()
 
-    fun canContinue(): Boolean = ownerCurrent() && enrollment?.current != false
+    fun canContinue(): Boolean = ownerCurrent() && enrollment?.observationCurrent != false
 
-    override fun current(): Boolean = ownerCurrent() && enrollment?.current == true && ownerCurrent()
+    override fun current(): Boolean = ownerCurrent() && enrollment?.observationCurrent == true && ownerCurrent()
 
     private fun verified(): Boolean {
-        if (ownerCurrent() && enrollment?.verifiedForRead() == true && ownerCurrent()) return true
+        if (current() && enrollment?.verifiedForRead() == true && current()) return true
         retire()
         return false
     }

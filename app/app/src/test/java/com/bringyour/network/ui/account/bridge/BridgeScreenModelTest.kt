@@ -13,6 +13,25 @@ class BridgeScreenModelTest {
     private val overview = BridgeOverview(BridgeNetwork("Test network", "100.64.0.0/16"), emptyList())
 
     @Test
+    fun unavailableEnrollmentCanRetryAndTheOldReadCannotReplaceTheNewOne() {
+        val unavailable = BridgeState.Host(SidecarHostState.Unavailable(SidecarHostState.UNAVAILABLE_UNKNOWN_STATE), retryable = true)
+        val model = BridgeScreenModel(SidecarHostState.Online) { unavailable }
+        val old = BridgeScope { false }
+        model.begin(old)
+        model.unavailable(old)
+        assertEquals(unavailable, model.state)
+        assertFalse(signedOut.retryable)
+
+        val next = BridgeScope { true }
+        model.begin(next)
+        model.unavailable(old)
+        assertFalse(model.publish(old, overview))
+        assertEquals(BridgeState.Loading, model.state)
+        assertTrue(model.publish(next, overview))
+        assertEquals(BridgeState.Loaded(overview), model.state)
+    }
+
+    @Test
     fun retainsSameOwnerSnapshotThroughReloadFailureAndRecovery() {
         val source = BridgeScope { true }
         model.begin(source)

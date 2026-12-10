@@ -10,7 +10,7 @@ internal data class BridgeNetwork(val name: String, val block: String)
 internal data class BridgeOverview(val network: BridgeNetwork?, val devices: List<BridgeDevice>)
 
 internal sealed interface BridgeState {
-    data class Host(val state: SidecarHostState) : BridgeState
+    data class Host(val state: SidecarHostState, val retryable: Boolean = false) : BridgeState
     data object Loading : BridgeState
     data object Failed : BridgeState
     data class Loaded(val overview: BridgeOverview, val reloadFailed: Boolean = false) : BridgeState
