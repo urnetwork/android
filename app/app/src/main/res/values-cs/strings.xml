@@ -2236,7 +2236,9 @@
     <string name="tao_amount_linux">%1$s TAO</string>
     <string name="tap_to_connect">Klepnout pro připojení</string>
     <string name="tap_to_refetch">Klepněte pro pokus o načtení polohy.</string>
+    <string name="team_add">Přidat do týmu</string>
     <string name="team_audit_log">Protokol auditu</string>
+    <string name="team_auth_key_options">Název klíče, role, rozsah adres, počet použití, vypršení platnosti, štítky a dočasná zařízení</string>
     <string name="team_auth_keys">Ověřovací klíče</string>
     <string name="team_create_continuity">Upgradujete svou stávající osobní síť. Její zařízení, adresy a pošta zůstanou zachovány a vy se stanete prvním vlastníkem.</string>
     <string name="team_create_credit">Při upgradu osobní sítě se nevyužité dny tarifu Pro započtou jako kredit.</string>
@@ -2244,6 +2246,12 @@
     <string name="team_create_seats">Předplatné Google Play zahrnuje tři místa. Další místa se kupují na ur.io.</string>
     <string name="team_create_storage">V tarifu Community každé zařízení používá vlastní úložiště až do dokončení přesunu do hostovaného úložiště Team.</string>
     <string name="team_create_upgrade">Upgradovat na Team</string>
+    <string name="team_custom_domain">Vlastní doména</string>
+    <string name="team_domain_options">Přidání, ověření nebo odebrání domény a zobrazení jejího DNS záznamu TXT</string>
+    <string name="team_identity_provider">Poskytovatel identity</string>
+    <string name="team_idp_options">Přihlášení OIDC, tokeny SCIM, změny adresáře a role skupin</string>
+    <string name="team_invite_email">Pozvat e-mailem</string>
+    <string name="team_mdm_profile">Profil MDM</string>
     <string name="team_network_switch">Přepnout síť</string>
     <string name="team_oauth_clients">Klienti OAuth</string>
     <string name="team_people">Lidé</string>
@@ -2265,6 +2273,8 @@
     <string name="team_people_you">Vy</string>
     <string name="team_plan_info">O tarifu Team</string>
     <string name="team_plan_services">Naplánujte to s námi</string>
+    <string name="team_preapproved_keys">Předem schválené klíče nejsou k dispozici.</string>
+    <string name="team_qr_code">QR kód</string>
     <string name="team_roles_rules">Role a pravidla přístupu</string>
     <string name="team_wait_all">Schválit vše</string>
     <string name="team_wait_compare">Porovnal(a) jsem bezpečnostní číslo s číslem na druhém zařízení.</string>

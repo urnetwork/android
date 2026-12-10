@@ -2236,7 +2236,9 @@
     <string name="tao_amount_linux">%1$s TAO</string>
     <string name="tap_to_connect">Dotknij, aby połączyć</string>
     <string name="tap_to_refetch">Dotknij, aby spróbować pobrać lokalizację.</string>
+    <string name="team_add">Dodaj do zespołu</string>
     <string name="team_audit_log">Dziennik audytu</string>
+    <string name="team_auth_key_options">Nazwa klucza, rola, zakres adresów, liczba użyć, termin ważności, tagi i urządzenia tymczasowe</string>
     <string name="team_auth_keys">Klucze uwierzytelniania</string>
     <string name="team_create_continuity">Zmień plan swojej sieci osobistej. Urządzenia, adresy i poczta pozostaną w sieci, a Ty zostaniesz jej pierwszym właścicielem.</string>
     <string name="team_create_credit">Przy zmianie planu sieci osobistej wartość niewykorzystanych dni Pro jest zaliczana na poczet opłat.</string>
@@ -2244,6 +2246,12 @@
     <string name="team_create_seats">Subskrypcja Google Play obejmuje trzy miejsca. Dodatkowe miejsca można kupić na ur.io.</string>
     <string name="team_create_storage">W planie Community każde urządzenie korzysta z własnej pamięci do czasu zakończenia przenoszenia jego danych do hostowanej pamięci Team.</string>
     <string name="team_create_upgrade">Przejdź na plan Team</string>
+    <string name="team_custom_domain">Domena niestandardowa</string>
+    <string name="team_domain_options">Dodanie, weryfikacja lub usunięcie domeny i wyświetlenie jej rekordu DNS TXT</string>
+    <string name="team_identity_provider">Dostawca tożsamości</string>
+    <string name="team_idp_options">Logowanie OIDC, tokeny SCIM, zmiany w katalogu i role grup</string>
+    <string name="team_invite_email">Zaproś e-mailem</string>
+    <string name="team_mdm_profile">Profil MDM</string>
     <string name="team_network_switch">Zmień sieć</string>
     <string name="team_oauth_clients">Klienci OAuth</string>
     <string name="team_people">Osoby</string>
@@ -2265,6 +2273,8 @@
     <string name="team_people_you">Ty</string>
     <string name="team_plan_info">O planie Team</string>
     <string name="team_plan_services">Zaplanuj to z nami</string>
+    <string name="team_preapproved_keys">Wstępnie zatwierdzone klucze są niedostępne.</string>
+    <string name="team_qr_code">Kod QR</string>
     <string name="team_roles_rules">Role i reguły dostępu</string>
     <string name="team_wait_all">Zatwierdź wszystkie</string>
     <string name="team_wait_compare">Numer bezpieczeństwa zgadza się z numerem na drugim urządzeniu.</string>

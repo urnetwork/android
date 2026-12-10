@@ -2236,7 +2236,9 @@
     <string name="tao_amount_linux">%1$s TAO</string>
     <string name="tap_to_connect">कनेक्ट करने के लिए टैप करें</string>
     <string name="tap_to_refetch">स्थान लाने के लिए टैप करें.</string>
+    <string name="team_add">टीम में जोड़ें</string>
     <string name="team_audit_log">ऑडिट लॉग</string>
+    <string name="team_auth_key_options">कुंजी का नाम, भूमिका, पता सीमा, उपयोग की संख्या, समाप्ति, टैग और अस्थायी डिवाइस</string>
     <string name="team_auth_keys">प्रमाणीकरण कुंजियाँ</string>
     <string name="team_create_continuity">अपना मौजूदा निजी नेटवर्क अपग्रेड करें। उसके डिवाइस, पते और मेल उसी में रहते हैं और आप पहले मालिक बनते हैं।</string>
     <string name="team_create_credit">निजी नेटवर्क अपग्रेड करने पर Pro के बचे हुए दिनों का क्रेडिट मिलता है।</string>
@@ -2244,6 +2246,12 @@
     <string name="team_create_seats">Google Play की सदस्यता में तीन सीटें शामिल हैं। अतिरिक्त सीटें ur.io पर मिलती हैं।</string>
     <string name="team_create_storage">Community प्लान में हर डिवाइस, Team के होस्टेड स्टोरेज में अपना डेटा स्थानांतरित होने तक, अपने स्टोरेज का इस्तेमाल करता है।</string>
     <string name="team_create_upgrade">Team पर अपग्रेड करें</string>
+    <string name="team_custom_domain">कस्टम डोमेन</string>
+    <string name="team_domain_options">डोमेन जोड़ें, सत्यापित करें या हटाएँ और उसका DNS TXT रिकॉर्ड देखें</string>
+    <string name="team_identity_provider">पहचान प्रदाता</string>
+    <string name="team_idp_options">OIDC साइन-इन, SCIM टोकन, डायरेक्टरी में बदलाव और समूह की भूमिकाएँ</string>
+    <string name="team_invite_email">ईमेल से आमंत्रित करें</string>
+    <string name="team_mdm_profile">MDM प्रोफ़ाइल</string>
     <string name="team_network_switch">नेटवर्क बदलें</string>
     <string name="team_oauth_clients">OAuth क्लाइंट</string>
     <string name="team_people">लोग</string>
@@ -2265,6 +2273,8 @@
     <string name="team_people_you">आप</string>
     <string name="team_plan_info">Team प्लान के बारे में</string>
     <string name="team_plan_services">हमारे साथ योजना बनाएँ</string>
+    <string name="team_preapproved_keys">पहले से स्वीकृत कुंजियाँ उपलब्ध नहीं हैं।</string>
+    <string name="team_qr_code">QR कोड</string>
     <string name="team_roles_rules">भूमिकाएँ और एक्सेस के नियम</string>
     <string name="team_wait_all">सभी को मंज़ूरी दें</string>
     <string name="team_wait_compare">मैंने सुरक्षा नंबर का दूसरे डिवाइस के नंबर से मिलान किया है।</string>

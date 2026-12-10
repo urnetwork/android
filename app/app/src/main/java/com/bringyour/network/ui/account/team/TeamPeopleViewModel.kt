@@ -43,15 +43,16 @@ internal class TeamPeopleViewModel @Inject constructor(
     private val visible = MutableStateFlow<TeamPeopleDestination?>(null)
     private val model = TeamPeopleModel(TeamPeopleProof::current)
     private val overview = TeamOverviewModel<TeamPeopleOrigin> { it.current() && it.hasCurrentCredential() }
-    override val home: TeamOverviewUi get() = overview.ui
+    override val home: TeamOverviewUi
+        get() = overview.ui.let { if (it.needsAdmin && !hasAdminStanding) it.overview() else it }
     private var origin: TeamPeopleOrigin? = null
     private var homeScope: SidecarCredentialScope? = null
     private val admissions = TeamAdmissionsModel()
     override val waiting: TeamAdmissionsUi get() = admissions.ui
     private var waitingJob: Job? = null
-    private var adminJob: Job? = null
+    private var standing: TeamAdminStanding<TeamPeopleProof>? = null
     private var adminProof by mutableStateOf<TeamPeopleProof?>(null)
-    override val showServices: Boolean get() = adminProof?.current() == true
+    override val hasAdminStanding: Boolean get() = adminProof?.current() == true
     private var reader: Job? = null
 
     override val ui: TeamPeopleUi get() = model.ui
@@ -65,7 +66,7 @@ internal class TeamPeopleViewModel @Inject constructor(
         viewModelScope.launch {
             host.events.collect { event ->
                 if (event.kind == "member_added" || event.kind == "member_removed") {
-                    refreshAdmin()
+                    standing?.refresh()
                 }
             }
         }
@@ -86,6 +87,16 @@ internal class TeamPeopleViewModel @Inject constructor(
         request(model::start)
     }
 
+    override fun openAdmin(section: TeamSection) {
+        val opening = home
+        if (!hasAdminStanding || !destinationCurrent()) return
+        standing?.refresh {
+            if (home === opening && overview.openAdmin(section, hasAdminStanding) && section == TeamSection.Waiting) {
+                reloadWaiting()
+            }
+        }
+    }
+
     override fun openWaiting() {
         if (destinationCurrent() && overview.open(TeamSection.Waiting)) reloadWaiting()
     }
@@ -95,9 +106,10 @@ internal class TeamPeopleViewModel @Inject constructor(
         val scope = homeScope ?: return
         if (!destinationCurrent() || home.section != TeamSection.Waiting || waitingJob?.isActive == true) return
         admissions.clear()
+        val opening = home
         waitingJob = viewModelScope.launch {
-            val controller = withContext(Dispatchers.IO) { source.admissions(access, scope) }
-            if (destinationCurrent() && origin === source && home.section == TeamSection.Waiting) admissions.open(controller)
+            val controller = withContext(Dispatchers.IO) { source.admissions(access, scope, opening.needsAdmin) }
+            if (destinationCurrent() && origin === source && home === opening) admissions.open(controller)
         }
     }
 
@@ -111,21 +123,30 @@ internal class TeamPeopleViewModel @Inject constructor(
     }
 
     override fun openServices(open: () -> Unit) {
-        if (showServices && home.section == TeamSection.Overview && destinationCurrent()) refreshAdmin(open)
+        val opening = home
+        if (hasAdminStanding && opening.section == TeamSection.Overview && destinationCurrent()) {
+            standing?.refresh { if (home === opening) open() }
+        }
     }
 
-    private fun refreshAdmin(open: (() -> Unit)? = null) {
-        adminJob?.cancel()
-        adminProof = null
-        val source = origin ?: return
-        val scope = homeScope ?: return
-        if (visible.value?.teamDetails != true || scope.memberId == null || !destinationCurrent()) return
-        adminJob = viewModelScope.launch {
+    private fun watchAdmin(source: TeamPeopleOrigin, scope: SidecarCredentialScope) {
+        if (visible.value?.teamDetails != true || scope.memberId == null) return
+        standing = TeamAdminStanding(viewModelScope, read = {
             val proof = withContext(Dispatchers.IO) { source.adminStanding(access, scope) }
-            if (origin === source && proof?.current() == true && destinationCurrent()) {
-                adminProof = proof
-                if (home.section == TeamSection.Overview) open?.invoke()
-            }
+            proof?.takeIf { origin === source && destinationCurrent() && it.current() }
+        }, publish = { proof ->
+            if (proof == null) withdrawAdmin() else adminProof = proof
+        }, visible = {
+            destinationCurrent() && (home.section == TeamSection.Overview || overview.ui.needsAdmin)
+        })
+    }
+
+    private fun withdrawAdmin() {
+        adminProof = null
+        if (overview.ui.needsAdmin) {
+            overview.leaveAdmin()
+            waitingJob?.cancel()
+            admissions.clear()
         }
     }
 
@@ -228,7 +249,7 @@ internal class TeamPeopleViewModel @Inject constructor(
                     homeScope = identity.claim
                     overview.bind(source, account)
                     model.reset(TeamPeopleStatus.Ready)
-                    refreshAdmin()
+                    watchAdmin(source, identity.claim)
                 }
                 else -> model.reset(TeamPeopleStatus.Unavailable)
             }
@@ -244,11 +265,7 @@ internal class TeamPeopleViewModel @Inject constructor(
             val result = withContext(Dispatchers.IO) { source.read(request, access) }
             if (!request.active) return@launch
             if (!destinationCurrent() || origin !== source || !source.current()) {
-                if (origin === source) {
-                    overview.clear()
-                    homeScope = null
-                    origin = null
-                }
+                if (origin === source) retireAccount()
                 model.complete(request, TeamPeopleAnswer.ScopeLost)
                 return@launch
             }
@@ -264,7 +281,7 @@ internal class TeamPeopleViewModel @Inject constructor(
             val currentAnswer = if (source.current() && destinationCurrent()) answer else TeamPeopleAnswer.ScopeLost
             model.complete(request, currentAnswer, result.proof)
             if (currentAnswer == TeamPeopleAnswer.RoleRefused) {
-                refreshAdmin()
+                standing?.refresh()
             }
             if (currentAnswer == TeamPeopleAnswer.ScopeLost) {
                 // Wipe the page before the local identity read. The request is retired now.
@@ -277,16 +294,14 @@ internal class TeamPeopleViewModel @Inject constructor(
                 model.openPeople()
             }
             if (currentAnswer == TeamPeopleAnswer.SignedOut || home.account == null) {
-                overview.clear()
-                homeScope = null
-                origin = null
+                retireAccount()
             }
         }
     }
 
-    private fun release() {
-        adminJob?.cancel()
-        adminJob = null
+    private fun retireAccount() {
+        standing?.close()
+        standing = null
         adminProof = null
         waitingJob?.cancel()
         waitingJob = null
@@ -294,6 +309,10 @@ internal class TeamPeopleViewModel @Inject constructor(
         overview.clear()
         homeScope = null
         origin = null
+    }
+
+    private fun release() {
+        retireAccount()
         model.reset(TeamPeopleStatus.Loading)
         reader?.cancel()
         reader = null
@@ -354,22 +373,26 @@ private class TeamPeopleOrigin(
         proof.current() && (credential() as? TeamPeopleCredential.Network)?.claim == expected &&
             proof.enrollment.verifiedForRead() && proof.current()
 
-    fun admissions(access: SidecarSdkAccess, expected: SidecarCredentialScope): TeamAdmissionsController? {
+    fun admissions(access: SidecarSdkAccess, expected: SidecarCredentialScope, adminEntry: Boolean): TeamAdmissionsController? {
         val proof = memberProof(access, expected) ?: return null
-        return SdkTeamAdmissions(sidecar, expected.memberId ?: return null, proof::current, { verified(proof, expected) })
+        return SdkTeamAdmissions(sidecar, expected.memberId ?: return null, proof::current, {
+            verified(proof, expected) && (!adminEntry || (signedAdmin(expected) && verified(proof, expected)))
+        })
     }
 
     fun adminStanding(access: SidecarSdkAccess, expected: SidecarCredentialScope): TeamPeopleProof? {
         val proof = memberProof(access, expected) ?: return null
-        val admin = runCatching {
+        return proof.takeIf { signedAdmin(expected) && verified(it, expected) }
+    }
+
+    private fun signedAdmin(expected: SidecarCredentialScope): Boolean =
+        runCatching {
             // Every feature carries the same Owner/Admin set from one verified network config.
-            val features = sidecar.authFeatures ?: return null
-            if (features.len() == 0L) return null
-            val ids = features.get(0L)?.adminMemberIds ?: return null
+            val features = sidecar.authFeatures ?: return@runCatching false
+            if (features.len() == 0L) return@runCatching false
+            val ids = features.get(0L)?.adminMemberIds ?: return@runCatching false
             (0L until ids.len()).any { ids.get(it)?.idStr == expected.memberId }
         }.getOrDefault(false)
-        return proof.takeIf { admin && verified(it, expected) }
-    }
 
     fun read(request: TeamPeopleRequest<TeamPeopleProof>, access: SidecarSdkAccess): TeamPeopleRead {
         if (!request.active || !current()) return teamPeopleScopeLost

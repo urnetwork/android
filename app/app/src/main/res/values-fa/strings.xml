@@ -2236,7 +2236,9 @@
     <string name="tao_amount_linux">%1$s TAO</string>
     <string name="tap_to_connect">برای اتصال ضربه بزنید</string>
     <string name="tap_to_refetch">برای دریافت دوبارهٔ مکان ضربه بزنید.</string>
+    <string name="team_add">افزودن به تیم</string>
     <string name="team_audit_log">گزارش ممیزی</string>
+    <string name="team_auth_key_options">نام کلید، نقش، بازهٔ نشانی‌ها، تعداد استفاده، انقضا، برچسب‌ها و دستگاه‌های موقت</string>
     <string name="team_auth_keys">کلیدهای احراز هویت</string>
     <string name="team_create_continuity">شبکهٔ شخصی خود را درجا ارتقا دهید. دستگاه‌ها، نشانی‌ها و ایمیل‌های آن حفظ می‌شوند و شما نخستین مالک می‌شوید.</string>
     <string name="team_create_credit">هنگام ارتقای شبکهٔ شخصی، روزهای استفاده‌نشدهٔ Pro به‌صورت اعتبار محاسبه می‌شوند.</string>
@@ -2244,6 +2246,12 @@
     <string name="team_create_seats">اشتراک Google Play شامل سه جایگاه است. جایگاه‌های بیشتر در ur.io فروخته می‌شوند.</string>
     <string name="team_create_storage">در طرح Community هر دستگاه تا پایان انتقال به فضای ذخیره‌سازی میزبانی‌شدهٔ Team از فضای خودش استفاده می‌کند.</string>
     <string name="team_create_upgrade">ارتقا به Team</string>
+    <string name="team_custom_domain">دامنهٔ سفارشی</string>
+    <string name="team_domain_options">افزودن، تأیید یا حذف دامنه و مشاهدهٔ رکورد DNS TXT آن</string>
+    <string name="team_identity_provider">ارائه‌دهندهٔ هویت</string>
+    <string name="team_idp_options">ورود با OIDC، توکن‌های SCIM، تغییرات دایرکتوری و نقش‌های گروه</string>
+    <string name="team_invite_email">دعوت با ایمیل</string>
+    <string name="team_mdm_profile">نمایهٔ MDM</string>
     <string name="team_network_switch">تغییر شبکه</string>
     <string name="team_oauth_clients">کلاینت‌های OAuth</string>
     <string name="team_people">افراد</string>
@@ -2265,6 +2273,8 @@
     <string name="team_people_you">شما</string>
     <string name="team_plan_info">دربارهٔ طرح Team</string>
     <string name="team_plan_services">با ما برنامه‌ریزی کنید</string>
+    <string name="team_preapproved_keys">کلیدهای از پیش تأییدشده در دسترس نیستند.</string>
+    <string name="team_qr_code">کد QR</string>
     <string name="team_roles_rules">نقش‌ها و قواعد دسترسی</string>
     <string name="team_wait_all">تأیید همه</string>
     <string name="team_wait_compare">شمارهٔ امنیتی را با شمارهٔ دستگاه دیگر مقایسه کردم.</string>

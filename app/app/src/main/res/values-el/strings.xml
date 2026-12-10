@@ -2236,7 +2236,9 @@
     <string name="tao_amount_linux">%1$s TAO</string>
     <string name="tap_to_connect">Πατήστε για σύνδεση</string>
     <string name="tap_to_refetch">Πατήστε για να προσπαθήσετε να εντοπίσετε την τοποθεσία.</string>
+    <string name="team_add">Προσθήκη στην ομάδα</string>
     <string name="team_audit_log">Αρχείο ελέγχου</string>
+    <string name="team_auth_key_options">Όνομα κλειδιού, ρόλος, εύρος διευθύνσεων, χρήσεις, λήξη, ετικέτες και προσωρινές συσκευές</string>
     <string name="team_auth_keys">Κλειδιά ελέγχου ταυτότητας</string>
     <string name="team_create_continuity">Αναβάθμισε το προσωπικό σου δίκτυο. Οι συσκευές, οι διευθύνσεις και η αλληλογραφία του παραμένουν σε αυτό και γίνεσαι ο πρώτος κάτοχος.</string>
     <string name="team_create_credit">Κατά την αναβάθμιση προσωπικού δικτύου, οι αχρησιμοποίητες ημέρες Pro πιστώνονται.</string>
@@ -2244,6 +2246,12 @@
     <string name="team_create_seats">Η συνδρομή Google Play περιλαμβάνει τρεις θέσεις. Πρόσθετες θέσεις πωλούνται στο ur.io.</string>
     <string name="team_create_storage">Στο πρόγραμμα Community κάθε συσκευή συνεχίζει να χρησιμοποιεί τον δικό της χώρο αποθήκευσης μέχρι να ολοκληρωθεί η μεταφορά της στον φιλοξενούμενο χώρο του Team.</string>
     <string name="team_create_upgrade">Αναβάθμιση σε Team</string>
+    <string name="team_custom_domain">Προσαρμοσμένος τομέας</string>
+    <string name="team_domain_options">Προσθήκη, επαλήθευση ή αφαίρεση τομέα και προβολή της εγγραφής DNS TXT</string>
+    <string name="team_identity_provider">Πάροχος ταυτότητας</string>
+    <string name="team_idp_options">Σύνδεση OIDC, διακριτικά SCIM, αλλαγές καταλόγου και ρόλοι ομάδων</string>
+    <string name="team_invite_email">Πρόσκληση μέσω email</string>
+    <string name="team_mdm_profile">Προφίλ MDM</string>
     <string name="team_network_switch">Αλλαγή δικτύου</string>
     <string name="team_oauth_clients">Πελάτες OAuth</string>
     <string name="team_people">Άτομα</string>
@@ -2265,6 +2273,8 @@
     <string name="team_people_you">Εσείς</string>
     <string name="team_plan_info">Σχετικά με το πρόγραμμα Team</string>
     <string name="team_plan_services">Σχεδιάστε το μαζί μας</string>
+    <string name="team_preapproved_keys">Τα προεγκεκριμένα κλειδιά δεν είναι διαθέσιμα.</string>
+    <string name="team_qr_code">Κωδικός QR</string>
     <string name="team_roles_rules">Ρόλοι και κανόνες πρόσβασης</string>
     <string name="team_wait_all">Έγκριση όλων</string>
     <string name="team_wait_compare">Συνέκρινα τον αριθμό ασφαλείας με εκείνον της άλλης συσκευής.</string>

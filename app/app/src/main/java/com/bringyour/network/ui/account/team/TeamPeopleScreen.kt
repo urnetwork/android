@@ -136,7 +136,8 @@ internal interface TeamScreenController {
     val ui: TeamPeopleUi
     val home: TeamOverviewUi
     val waiting: TeamAdmissionsUi
-    val showServices: Boolean
+    val hasAdminStanding: Boolean
+    fun openAdmin(section: TeamSection)
     fun openPeople()
     fun openWaiting()
     fun reloadWaiting()
@@ -184,6 +185,10 @@ internal fun TeamScreenContent(
                             TeamSection.People -> people
                             TeamSection.Waiting -> stringResource(R.string.waiting_for_approval)
                             TeamSection.Plan -> stringResource(R.string.team_plan_info)
+                            TeamSection.Add -> stringResource(R.string.team_add)
+                            TeamSection.AuthKeys -> stringResource(R.string.team_auth_keys)
+                            TeamSection.IdentityProvider -> stringResource(R.string.team_identity_provider)
+                            TeamSection.Domain -> stringResource(R.string.team_custom_domain)
                         },
                         style = TopBarTitleTextStyle,
                         font = R.font.pp_neue_bit_bold,
@@ -210,13 +215,29 @@ internal fun TeamScreenContent(
                 state = when (home.section) {
                     TeamSection.Overview -> overviewList
                     TeamSection.People -> pageList
-                    TeamSection.Waiting, TeamSection.Plan -> sectionList
+                    else -> sectionList
                 },
                 modifier = Modifier.padding(padding).tabletReadableColumn().fillMaxSize(),
                 contentPadding = PaddingValues(16.dp),
                 verticalArrangement = Arrangement.spacedBy(12.dp),
             ) {
-                if (home.section == TeamSection.Waiting) {
+                if (home.section == TeamSection.Add) {
+                    item { TeamComingRow(R.string.team_invite_email) }
+                    item { TeamPeopleButton(R.string.team_identity_provider, { viewModel.openAdmin(TeamSection.IdentityProvider) }, true) }
+                    item { TeamPeopleButton(R.string.waiting_for_approval, { viewModel.openAdmin(TeamSection.Waiting) }, true) }
+                    item { TeamComingRow(R.string.team_qr_code) }
+                    item { TeamComingRow(R.string.team_mdm_profile) }
+                    item { TeamPeopleButton(R.string.team_auth_keys, { viewModel.openAdmin(TeamSection.AuthKeys) }, true) }
+                    item { TeamComingRow(R.string.team_oauth_clients) }
+                    item { TeamComingRow(R.string.compute_service_enclaves) }
+                } else if (home.section == TeamSection.AuthKeys) {
+                    item { TeamComingRow(R.string.team_auth_key_options) }
+                    item { TeamPeopleStatusText(R.string.team_preapproved_keys) }
+                } else if (home.section == TeamSection.IdentityProvider) {
+                    item { TeamComingRow(R.string.team_idp_options) }
+                } else if (home.section == TeamSection.Domain) {
+                    item { TeamComingRow(R.string.team_domain_options) }
+                } else if (home.section == TeamSection.Waiting) {
                     teamWaitingItems(viewModel.waiting, viewModel::compareAdmission, viewModel::decideAdmission, viewModel::reloadWaiting)
                 } else if (home.section == TeamSection.Plan) {
                     item { TeamPlanInformation() }
@@ -259,11 +280,18 @@ internal fun TeamScreenContent(
                                     )
                                 }
                             }
-                            item { TeamComingRow(R.string.team_auth_keys) }
+                            if (viewModel.hasAdminStanding && account is TeamOverviewAccount.Member) {
+                                item { TeamPeopleButton(R.string.team_add, { viewModel.openAdmin(TeamSection.Add) }, true, primary = true) }
+                                item { TeamPeopleButton(R.string.team_auth_keys, { viewModel.openAdmin(TeamSection.AuthKeys) }, true) }
+                                item { TeamPeopleButton(R.string.team_identity_provider, { viewModel.openAdmin(TeamSection.IdentityProvider) }, true) }
+                                item { TeamPeopleButton(R.string.team_custom_domain, { viewModel.openAdmin(TeamSection.Domain) }, true) }
+                            } else {
+                                item { TeamComingRow(R.string.team_auth_keys) }
+                            }
                             item { TeamComingRow(R.string.team_oauth_clients) }
                             item { TeamComingRow(R.string.team_roles_rules) }
                             item { TeamComingRow(R.string.team_audit_log) }
-                            if (viewModel.showServices) {
+                            if (viewModel.hasAdminStanding) {
                                 item {
                                     TeamPeopleButton(R.string.team_plan_services, {
                                         viewModel.openServices { uriHandler.openUri("https://ur.io/services") }

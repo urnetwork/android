@@ -2236,7 +2236,9 @@
     <string name="tao_amount_linux">%1$s TAO</string>
     <string name="tap_to_connect">点击连接</string>
     <string name="tap_to_refetch">点击重试获取位置信息</string>
+    <string name="team_add">添加到团队</string>
     <string name="team_audit_log">审计日志</string>
+    <string name="team_auth_key_options">密钥名称、角色、地址范围、使用次数、有效期、标签和临时设备</string>
     <string name="team_auth_keys">认证密钥</string>
     <string name="team_create_continuity">就地升级现有个人网络。设备、地址和邮件都会保留，你将成为首位所有者。</string>
     <string name="team_create_credit">升级个人网络时，未使用的 Pro 天数会折算为抵扣额度。</string>
@@ -2244,6 +2246,12 @@
     <string name="team_create_seats">Google Play 订阅包含三个席位。可在 ur.io 购买额外席位。</string>
     <string name="team_create_storage">使用 Community 套餐时，每台设备都会继续使用自己的存储空间，直到迁移到 Team 托管存储完成。</string>
     <string name="team_create_upgrade">升级到 Team</string>
+    <string name="team_custom_domain">自定义域名</string>
+    <string name="team_domain_options">添加、验证或移除域名并查看其 DNS TXT 记录</string>
+    <string name="team_identity_provider">身份提供商</string>
+    <string name="team_idp_options">OIDC 登录、SCIM 令牌、目录更改和组角色</string>
+    <string name="team_invite_email">通过电子邮件邀请</string>
+    <string name="team_mdm_profile">MDM 描述文件</string>
     <string name="team_network_switch">切换网络</string>
     <string name="team_oauth_clients">OAuth 客户端</string>
     <string name="team_people">人员</string>
@@ -2265,6 +2273,8 @@
     <string name="team_people_you">你</string>
     <string name="team_plan_info">关于 Team 套餐</string>
     <string name="team_plan_services">与我们一起规划</string>
+    <string name="team_preapproved_keys">预先批准的密钥不可用。</string>
+    <string name="team_qr_code">二维码</string>
     <string name="team_roles_rules">角色和访问规则</string>
     <string name="team_wait_all">全部批准</string>
     <string name="team_wait_compare">我已与另一台设备显示的安全号码核对。</string>

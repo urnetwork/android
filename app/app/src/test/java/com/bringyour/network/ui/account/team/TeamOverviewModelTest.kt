@@ -10,6 +10,48 @@ class TeamOverviewModelTest {
     private class SignIn(var current: Boolean = true)
 
     @Test
+    fun `only a freshly verified admin in the opening membership may open Team admin methods`() {
+        val model = TeamOverviewModel(SignIn::current)
+        val signIn = SignIn()
+        model.bind(signIn, TeamOverviewAccount.Member("Work"))
+        assertFalse(model.open(TeamSection.Add))
+        assertFalse(model.openAdmin(TeamSection.Add, verified = false))
+        assertTrue(model.openAdmin(TeamSection.Add, verified = true))
+        assertTrue(model.ui.needsAdmin)
+        assertFalse(model.open(TeamSection.Waiting))
+        assertFalse(model.openAdmin(TeamSection.Waiting, verified = false))
+        assertTrue(model.openAdmin(TeamSection.Waiting, verified = true))
+        assertEquals(TeamSection.Add, model.ui.parent)
+        assertTrue(model.back())
+        assertEquals(TeamSection.Add, model.ui.section)
+        assertTrue(model.openAdmin(TeamSection.AuthKeys, verified = true))
+        model.leaveAdmin()
+        assertEquals(TeamSection.Overview, model.ui.section)
+        assertFalse(model.back())
+        assertTrue(model.openAdmin(TeamSection.IdentityProvider, verified = true))
+        assertTrue(model.back())
+        assertTrue(model.openAdmin(TeamSection.Domain, verified = true))
+        signIn.current = false
+        assertNull(model.ui.account)
+        assertFalse(model.openAdmin(TeamSection.Add, verified = true))
+    }
+
+    @Test
+    fun `admin entry never elevates a memberless or standing account and direct Waiting stays member scoped`() {
+        val model = TeamOverviewModel(SignIn::current)
+        for (account in listOf(TeamOverviewAccount.Memberless, TeamOverviewAccount.Standing("Team"))) {
+            model.bind(SignIn(), account)
+            assertFalse(model.openAdmin(TeamSection.Add, verified = true))
+        }
+        model.bind(SignIn(), TeamOverviewAccount.Member("Work"))
+        assertFalse(model.openAdmin(TeamSection.Waiting, verified = true))
+        assertTrue(model.open(TeamSection.Waiting))
+        assertFalse(model.ui.needsAdmin)
+        model.leaveAdmin()
+        assertEquals(TeamSection.Waiting, model.ui.section)
+    }
+
+    @Test
     fun `a standing team directory without a member claim cannot enter People Waiting or the personal plan`() {
         val model = TeamOverviewModel(SignIn::current)
         model.bind(SignIn(), TeamOverviewAccount.Standing("Converted"))

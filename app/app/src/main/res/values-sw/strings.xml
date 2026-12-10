@@ -2236,7 +2236,9 @@
     <string name="tao_amount_linux">%1$s TAO</string>
     <string name="tap_to_connect">Gusa ili kuunganisha</string>
     <string name="tap_to_refetch">Gusa ili kujaribu kupata eneo.</string>
+    <string name="team_add">Ongeza kwenye timu</string>
     <string name="team_audit_log">Kumbukumbu ya ukaguzi</string>
+    <string name="team_auth_key_options">Jina la ufunguo, jukumu, masafa ya anwani, idadi ya matumizi, muda wa kuisha, lebo na vifaa vya muda</string>
     <string name="team_auth_keys">Funguo za uthibitishaji</string>
     <string name="team_create_continuity">Boresha mtandao wako binafsi bila kuubadilisha. Vifaa, anwani na barua zake hubaki humo, nawe unakuwa mmiliki wa kwanza.</string>
     <string name="team_create_credit">Siku za Pro ambazo hazijatumika huwekwa kama salio mtandao binafsi unapoboreshwa.</string>
@@ -2244,6 +2246,12 @@
     <string name="team_create_seats">Usajili wa Google Play unajumuisha nafasi tatu. Nafasi za ziada zinauzwa kwenye ur.io.</string>
     <string name="team_create_storage">Kwa mpango wa Community, kila kifaa kinaendelea kutumia hifadhi yake hadi uhamisho wake kwenda kwenye hifadhi inayopangishwa ya Team ukamilike.</string>
     <string name="team_create_upgrade">Boresha hadi Team</string>
+    <string name="team_custom_domain">Kikoa maalum</string>
+    <string name="team_domain_options">Ongeza, thibitisha au ondoa kikoa na uangalie rekodi yake ya DNS TXT</string>
+    <string name="team_identity_provider">Mtoa huduma wa utambulisho</string>
+    <string name="team_idp_options">Kuingia kwa OIDC, tokeni za SCIM, mabadiliko ya saraka na majukumu ya vikundi</string>
+    <string name="team_invite_email">Alika kwa barua pepe</string>
+    <string name="team_mdm_profile">Wasifu wa MDM</string>
     <string name="team_network_switch">Badilisha mtandao</string>
     <string name="team_oauth_clients">Viteja vya OAuth</string>
     <string name="team_people">Watu</string>
@@ -2265,6 +2273,8 @@
     <string name="team_people_you">Wewe</string>
     <string name="team_plan_info">Kuhusu mpango wa Team</string>
     <string name="team_plan_services">Panga pamoja nasi</string>
+    <string name="team_preapproved_keys">Funguo zilizoidhinishwa mapema hazipatikani.</string>
+    <string name="team_qr_code">Msimbo wa QR</string>
     <string name="team_roles_rules">Majukumu na kanuni za ufikiaji</string>
     <string name="team_wait_all">Idhinisha vyote</string>
     <string name="team_wait_compare">Nimelinganisha namba ya usalama na ile iliyo kwenye kifaa kingine.</string>

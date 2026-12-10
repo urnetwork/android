@@ -2236,7 +2236,9 @@
     <string name="tao_amount_linux">%1$s TAO</string>
     <string name="tap_to_connect">Нажмите для подключения</string>
     <string name="tap_to_refetch">Нажмите, чтобы повторить попытку получения локации.</string>
-    <string name="team_audit_log">Журнал аудита</string>
+    <string name="team_add">Добавить в команду</string>
+    <string name="team_audit_log">Логи аудита</string>
+    <string name="team_auth_key_options">Имя ключа, роль, диапазон адресов, число использований, срок действия, метки и временные устройства</string>
     <string name="team_auth_keys">Ключи аутентификации</string>
     <string name="team_create_continuity">Обновите свою личную сеть. Устройства, адреса и почта останутся в ней, а вы станете её первым владельцем.</string>
     <string name="team_create_credit">При обновлении личной сети стоимость неиспользованных дней Pro зачисляется в счёт оплаты.</string>
@@ -2244,6 +2246,12 @@
     <string name="team_create_seats">Подписка в Google Play включает три места. Дополнительные места продаются на ur.io.</string>
     <string name="team_create_storage">На тарифе Community каждое устройство использует своё хранилище до завершения переноса в размещённое на сервере хранилище Team.</string>
     <string name="team_create_upgrade">Перейти на Team</string>
+    <string name="team_custom_domain">Свой домен</string>
+    <string name="team_domain_options">Добавление, проверка или удаление домена и просмотр его DNS-записи TXT</string>
+    <string name="team_identity_provider">Поставщик удостоверений</string>
+    <string name="team_idp_options">Вход через OIDC, токены SCIM, изменения каталога и роли групп</string>
+    <string name="team_invite_email">Пригласить по электронной почте</string>
+    <string name="team_mdm_profile">Профиль MDM</string>
     <string name="team_network_switch">Сменить сеть</string>
     <string name="team_oauth_clients">Клиенты OAuth</string>
     <string name="team_people">Участники</string>
@@ -2265,6 +2273,8 @@
     <string name="team_people_you">Вы</string>
     <string name="team_plan_info">О тарифе Team</string>
     <string name="team_plan_services">Спланируйте вместе с нами</string>
+    <string name="team_preapproved_keys">Предварительно одобренные ключи недоступны.</string>
+    <string name="team_qr_code">QR-код</string>
     <string name="team_roles_rules">Роли и правила доступа</string>
     <string name="team_wait_all">Одобрить все</string>
     <string name="team_wait_compare">Я сверил(а) номер безопасности с номером на другом устройстве.</string>

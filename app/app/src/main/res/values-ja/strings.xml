@@ -2236,7 +2236,9 @@
     <string name="tao_amount_linux">%1$s TAO</string>
     <string name="tap_to_connect">タップして接続</string>
     <string name="tap_to_refetch">タップして位置情報を取得します。</string>
+    <string name="team_add">チームに追加</string>
     <string name="team_audit_log">監査ログ</string>
+    <string name="team_auth_key_options">キー名、ロール、アドレス範囲、使用回数、有効期限、タグ、一時デバイス</string>
     <string name="team_auth_keys">認証キー</string>
     <string name="team_create_continuity">現在の個人ネットワークをそのままアップグレードします。端末、アドレス、メールは引き継がれ、あなたが最初のオーナーになります。</string>
     <string name="team_create_credit">個人ネットワークをアップグレードすると、Pro の未使用日数分がクレジットとなります。</string>
@@ -2244,6 +2246,12 @@
     <string name="team_create_seats">Google Play のサブスクリプションには3席含まれます。追加の席は ur.io で購入できます。</string>
     <string name="team_create_storage">Community では、Team のホスト型ストレージへの移行が完了するまで、各端末は自身のストレージを使い続けます。</string>
     <string name="team_create_upgrade">Team にアップグレード</string>
+    <string name="team_custom_domain">カスタムドメイン</string>
+    <string name="team_domain_options">ドメインの追加、検証、削除と DNS TXT レコードの表示</string>
+    <string name="team_identity_provider">ID プロバイダー</string>
+    <string name="team_idp_options">OIDC ログイン、SCIM トークン、ディレクトリの変更、グループのロール</string>
+    <string name="team_invite_email">メールで招待</string>
+    <string name="team_mdm_profile">MDM プロファイル</string>
     <string name="team_network_switch">ネットワークを切り替える</string>
     <string name="team_oauth_clients">OAuth クライアント</string>
     <string name="team_people">メンバー</string>
@@ -2265,6 +2273,8 @@
     <string name="team_people_you">あなた</string>
     <string name="team_plan_info">Team プランについて</string>
     <string name="team_plan_services">一緒に計画する</string>
+    <string name="team_preapproved_keys">事前承認済みキーは利用できません。</string>
+    <string name="team_qr_code">QR コード</string>
     <string name="team_roles_rules">ロールとアクセスルール</string>
     <string name="team_wait_all">すべて承認</string>
     <string name="team_wait_compare">もう一方の端末に表示された安全番号と照合しました。</string>

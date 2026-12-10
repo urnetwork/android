@@ -2236,7 +2236,9 @@
     <string name="tao_amount_linux">%1$s TAO</string>
     <string name="tap_to_connect">انقر للاتصال</string>
     <string name="tap_to_refetch">انقر للمحاولة وجلب الموقع</string>
+    <string name="team_add">إضافة إلى الفريق</string>
     <string name="team_audit_log">سجل التدقيق</string>
+    <string name="team_auth_key_options">اسم المفتاح والدور ونطاق العناوين وعدد الاستخدامات وانتهاء الصلاحية والوسوم والأجهزة المؤقتة</string>
     <string name="team_auth_keys">مفاتيح المصادقة</string>
     <string name="team_create_continuity">يمكنك ترقية شبكتك الشخصية كما هي. تبقى أجهزتها وعناوينها وبريدها معها وتصبح مالكها الأول.</string>
     <string name="team_create_credit">تُحتسب قيمة الأيام غير المستخدمة في Pro كرصيد عند ترقية شبكة شخصية.</string>
@@ -2244,6 +2246,12 @@
     <string name="team_create_seats">يتضمن اشتراك Google Play ثلاثة مقاعد. تتوفر مقاعد إضافية على ur.io.</string>
     <string name="team_create_storage">في خطة Community، يستمر كل جهاز في استخدام مساحة تخزينه إلى أن يكتمل نقله إلى مساحة تخزين Team المستضافة.</string>
     <string name="team_create_upgrade">الترقية إلى Team</string>
+    <string name="team_custom_domain">نطاق مخصّص</string>
+    <string name="team_domain_options">إضافة نطاق أو التحقّق منه أو إزالته وعرض سجل DNS TXT الخاص به</string>
+    <string name="team_identity_provider">موفّر الهوية</string>
+    <string name="team_idp_options">تسجيل الدخول عبر OIDC ورموز SCIM وتغييرات الدليل وأدوار المجموعات</string>
+    <string name="team_invite_email">دعوة بالبريد الإلكتروني</string>
+    <string name="team_mdm_profile">ملف تعريف MDM</string>
     <string name="team_network_switch">تبديل الشبكة</string>
     <string name="team_oauth_clients">عملاء OAuth</string>
     <string name="team_people">الأشخاص</string>
@@ -2265,6 +2273,8 @@
     <string name="team_people_you">أنت</string>
     <string name="team_plan_info">حول خطة Team</string>
     <string name="team_plan_services">خطّط معنا</string>
+    <string name="team_preapproved_keys">المفاتيح المعتمدة مسبقًا غير متاحة.</string>
+    <string name="team_qr_code">رمز QR</string>
     <string name="team_roles_rules">الأدوار وقواعد الوصول</string>
     <string name="team_wait_all">الموافقة على الكل</string>
     <string name="team_wait_compare">قارنت رقم الأمان بالرقم الظاهر على الجهاز الآخر.</string>

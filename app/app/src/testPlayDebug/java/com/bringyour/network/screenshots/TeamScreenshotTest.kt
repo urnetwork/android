@@ -100,6 +100,30 @@ class TeamScreenshotTest : ScreenshotTest() {
         }
     }
 
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun compactTeamAdminMethods() = capture("team-admin-add-compact", Fixture(TeamSection.Add, hasAdminStanding = true))
+
+    @Test
+    @Config(qualifiers = "ar-rEG-ldrtl-" + WindowSizes.MEDIUM, fontScale = 1.5f)
+    fun mediumTeamAdminMethodsRtl() = capture("team-admin-add-medium-rtl", Fixture(TeamSection.Add, hasAdminStanding = true))
+
+    @Test
+    @Config(qualifiers = WindowSizes.EXPANDED)
+    fun expandedTeamDomain() = capture("team-admin-domain-expanded", Fixture(TeamSection.Domain, hasAdminStanding = true))
+
+    @Test
+    @Config(qualifiers = WindowSizes.MEDIUM)
+    fun mediumTeamIdentityProvider() = capture(
+        "team-admin-idp-medium", Fixture(TeamSection.IdentityProvider, hasAdminStanding = true),
+    )
+
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT_HEIGHT)
+    fun compactHeightTeamAuthKeys() = capture(
+        "team-admin-keys-compact-height", Fixture(TeamSection.AuthKeys, hasAdminStanding = true),
+    )
+
     private fun capture(name: String, fixture: Fixture) {
         viewModels.account.setLoginMode(LoginMode.Authenticated)
         compose.setContent {
@@ -122,9 +146,10 @@ class TeamScreenshotTest : ScreenshotTest() {
         account: TeamOverviewAccount = TeamOverviewAccount.Member("Example Team"),
         override val ui: TeamPeopleUi = TeamPeopleUi(TeamPeopleStatus.Ready),
         override val waiting: TeamAdmissionsUi = TeamAdmissionsUi(),
+        override val hasAdminStanding: Boolean = false,
     ) : TeamScreenController {
         override val home = TeamOverviewUi(account, section)
-        override val showServices = false
+        override fun openAdmin(section: TeamSection) = Unit
         override fun openPeople() = Unit
         override fun openWaiting() = Unit
         override fun reloadWaiting() = Unit

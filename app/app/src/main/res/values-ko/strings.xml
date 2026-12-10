@@ -2236,7 +2236,9 @@
     <string name="tao_amount_linux">%1$s TAO</string>
     <string name="tap_to_connect">탭하여 연결</string>
     <string name="tap_to_refetch">위치를 가져오려면 탭하세요.</string>
+    <string name="team_add">팀에 추가</string>
     <string name="team_audit_log">감사 로그</string>
+    <string name="team_auth_key_options">키 이름, 역할, 주소 범위, 사용 횟수, 만료일, 태그 및 임시 기기</string>
     <string name="team_auth_keys">인증 키</string>
     <string name="team_create_continuity">기존 개인 네트워크를 그대로 업그레이드합니다. 기기, 주소, 메일은 유지되며 내가 첫 번째 소유자가 됩니다.</string>
     <string name="team_create_credit">개인 네트워크를 업그레이드하면 사용하지 않은 Pro 이용 일수가 크레딧으로 적립됩니다.</string>
@@ -2244,6 +2246,12 @@
     <string name="team_create_seats">Google Play 구독에는 3석이 포함됩니다. 추가 좌석은 ur.io에서 구매할 수 있습니다.</string>
     <string name="team_create_storage">Community에서는 각 기기가 Team 호스팅 저장소로 이전을 마칠 때까지 자체 저장소를 계속 사용합니다.</string>
     <string name="team_create_upgrade">Team으로 업그레이드</string>
+    <string name="team_custom_domain">사용자 지정 도메인</string>
+    <string name="team_domain_options">도메인을 추가, 확인 또는 삭제하고 DNS TXT 레코드 보기</string>
+    <string name="team_identity_provider">ID 공급자</string>
+    <string name="team_idp_options">OIDC 로그인, SCIM 토큰, 디렉터리 변경 사항 및 그룹 역할</string>
+    <string name="team_invite_email">이메일로 초대</string>
+    <string name="team_mdm_profile">MDM 프로필</string>
     <string name="team_network_switch">네트워크 전환</string>
     <string name="team_oauth_clients">OAuth 클라이언트</string>
     <string name="team_people">구성원</string>
@@ -2265,6 +2273,8 @@
     <string name="team_people_you">나</string>
     <string name="team_plan_info">Team 요금제 안내</string>
     <string name="team_plan_services">함께 계획하기</string>
+    <string name="team_preapproved_keys">사전 승인된 키는 사용할 수 없습니다.</string>
+    <string name="team_qr_code">QR 코드</string>
     <string name="team_roles_rules">역할 및 액세스 규칙</string>
     <string name="team_wait_all">모두 승인</string>
     <string name="team_wait_compare">다른 기기에 표시된 안전 번호와 대조했습니다.</string>

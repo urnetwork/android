@@ -15,13 +15,20 @@ internal sealed interface TeamOverviewAccount {
     data object Memberless : TeamOverviewAccount
 }
 
-internal enum class TeamSection { Overview, People, Waiting, Plan }
+internal enum class TeamSection { Overview, People, Waiting, Plan, Add, AuthKeys, IdentityProvider, Domain }
 
 internal data class TeamOverviewUi(
     val account: TeamOverviewAccount? = null,
     val section: TeamSection = TeamSection.Overview,
     val peopleFocus: Long = 0,
-)
+    val parent: TeamSection = TeamSection.Overview,
+) {
+    val needsAdmin: Boolean get() = section in teamAdminSections || parent == TeamSection.Add
+
+    fun overview() = copy(section = TeamSection.Overview, parent = TeamSection.Overview)
+}
+
+private val teamAdminSections = setOf(TeamSection.Add, TeamSection.AuthKeys, TeamSection.IdentityProvider, TeamSection.Domain)
 
 /** Scoped to the resumed Account → Team entry. Binding a network never opens a directory. */
 internal class TeamOverviewModel<Scope : Any>(private val current: (Scope) -> Boolean) {
@@ -48,17 +55,35 @@ internal class TeamOverviewModel<Scope : Any>(private val current: (Scope) -> Bo
         val allowed = when (section) {
             TeamSection.People, TeamSection.Waiting -> home.account is TeamOverviewAccount.Member
             TeamSection.Plan -> home.account == TeamOverviewAccount.Memberless
-            TeamSection.Overview -> false
+            else -> false
         }
         if (allowed) state = home.copy(section = section)
         return allowed
+    }
+
+    /** Only a fresh Owner/Admin check may open these destinations. Waiting still uses its own member authority. */
+    fun openAdmin(section: TeamSection, verified: Boolean): Boolean {
+        val home = ui
+        if (!verified || home.account !is TeamOverviewAccount.Member) return false
+        val allowed = when (home.section) {
+            TeamSection.Overview -> section in teamAdminSections
+            TeamSection.Add -> section == TeamSection.Waiting || section == TeamSection.AuthKeys ||
+                section == TeamSection.IdentityProvider
+            else -> false
+        }
+        if (allowed) state = home.copy(section = section, parent = home.section)
+        return allowed
+    }
+
+    fun leaveAdmin() {
+        if (state.needsAdmin) state = state.overview()
     }
 
     fun back(): Boolean {
         val leaving = ui
         if (leaving.section == TeamSection.Overview) return false
         val focus = if (leaving.section == TeamSection.People) leaving.peopleFocus + 1 else leaving.peopleFocus
-        state = leaving.copy(section = TeamSection.Overview, peopleFocus = focus)
+        state = leaving.copy(section = leaving.parent, parent = TeamSection.Overview, peopleFocus = focus)
         return true
     }
 

@@ -2258,7 +2258,9 @@
     <string name="tao_amount_linux">%1$s TAO</string>
     <string name="tap_to_connect">Tap to connect</string>
     <string name="tap_to_refetch">Tap to try and fetch location.</string>
+    <string name="team_add">Add to the team</string>
     <string name="team_audit_log">Audit log</string>
+    <string name="team_auth_key_options">Key name, role, address range, uses, expiry, tags and ephemeral devices</string>
     <string name="team_auth_keys">Auth keys</string>
     <string name="team_create_continuity">Upgrade a personal network in place. Its devices, addresses and mail stay with it, and you become the first Owner.</string>
     <string name="team_create_credit">Unused days on Pro are credited when a personal network upgrades.</string>
@@ -2266,6 +2268,12 @@
     <string name="team_create_seats">The Google Play subscription includes three seats. Additional seats are sold on ur.io.</string>
     <string name="team_create_storage">On Community, each device keeps using its own storage until its move to hosted Team storage finishes.</string>
     <string name="team_create_upgrade">Upgrade to Team</string>
+    <string name="team_custom_domain">Custom domain</string>
+    <string name="team_domain_options">Add, verify or remove a domain and view its DNS TXT record</string>
+    <string name="team_identity_provider">Identity provider</string>
+    <string name="team_idp_options">OIDC sign-in, SCIM tokens, directory changes and group roles</string>
+    <string name="team_invite_email">Invite by email</string>
+    <string name="team_mdm_profile">MDM profile</string>
     <string name="team_network_switch">Switch network</string>
     <string name="team_oauth_clients">OAuth clients</string>
     <string name="team_people">People</string>
@@ -2287,6 +2295,8 @@
     <string name="team_people_you">You</string>
     <string name="team_plan_info">About the Team plan</string>
     <string name="team_plan_services">Plan it with us</string>
+    <string name="team_preapproved_keys">Pre-approved keys are unavailable.</string>
+    <string name="team_qr_code">QR code</string>
     <string name="team_roles_rules">Roles and access rules</string>
     <string name="team_wait_all">Approve all</string>
     <string name="team_wait_compare">I compared the safety number with the other device.</string>

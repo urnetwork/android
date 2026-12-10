@@ -2236,7 +2236,9 @@
     <string name="tao_amount_linux">%1$s TAO</string>
     <string name="tap_to_connect">แตะเพื่อเชื่อมต่อ</string>
     <string name="tap_to_refetch">แตะเพื่อลองใหม่อีกครั้ง</string>
+    <string name="team_add">เพิ่มเข้าทีม</string>
     <string name="team_audit_log">บันทึกการตรวจสอบ</string>
+    <string name="team_auth_key_options">ชื่อคีย์ บทบาท ช่วงที่อยู่ จำนวนครั้งที่ใช้ วันหมดอายุ แท็ก และอุปกรณ์ชั่วคราว</string>
     <string name="team_auth_keys">คีย์การตรวจสอบสิทธิ์</string>
     <string name="team_create_continuity">อัปเกรดเครือข่ายส่วนบุคคลเดิม อุปกรณ์ ที่อยู่ และอีเมลยังคงอยู่ในเครือข่าย และคุณจะเป็นเจ้าของคนแรก</string>
     <string name="team_create_credit">เมื่ออัปเกรดเครือข่ายส่วนบุคคล ระบบจะคืนมูลค่าของวัน Pro ที่ยังไม่ได้ใช้เป็นเครดิต</string>
@@ -2244,6 +2246,12 @@
     <string name="team_create_seats">การสมัครผ่าน Google Play รวมสามที่นั่ง ซื้อที่นั่งเพิ่มได้ที่ ur.io</string>
     <string name="team_create_storage">ในแพ็กเกจ Community อุปกรณ์แต่ละเครื่องจะใช้พื้นที่จัดเก็บของตัวเองต่อไปจนกว่าจะย้ายไปยังพื้นที่จัดเก็บที่โฮสต์ของ Team เสร็จสิ้น</string>
     <string name="team_create_upgrade">อัปเกรดเป็น Team</string>
+    <string name="team_custom_domain">โดเมนที่กำหนดเอง</string>
+    <string name="team_domain_options">เพิ่ม ยืนยัน หรือลบโดเมน และดูระเบียน DNS TXT ของโดเมน</string>
+    <string name="team_identity_provider">ผู้ให้บริการข้อมูลประจำตัว</string>
+    <string name="team_idp_options">การลงชื่อเข้าใช้ OIDC โทเค็น SCIM การเปลี่ยนแปลงไดเรกทอรี และบทบาทของกลุ่ม</string>
+    <string name="team_invite_email">เชิญทางอีเมล</string>
+    <string name="team_mdm_profile">โปรไฟล์ MDM</string>
     <string name="team_network_switch">สลับเครือข่าย</string>
     <string name="team_oauth_clients">ไคลเอนต์ OAuth</string>
     <string name="team_people">ผู้คน</string>
@@ -2265,6 +2273,8 @@
     <string name="team_people_you">คุณ</string>
     <string name="team_plan_info">เกี่ยวกับแพ็กเกจ Team</string>
     <string name="team_plan_services">วางแผนกับเรา</string>
+    <string name="team_preapproved_keys">คีย์ที่อนุมัติล่วงหน้ายังไม่พร้อมใช้งาน</string>
+    <string name="team_qr_code">คิวอาร์โค้ด</string>
     <string name="team_roles_rules">บทบาทและกฎการเข้าถึง</string>
     <string name="team_wait_all">อนุมัติทั้งหมด</string>
     <string name="team_wait_compare">ฉันเปรียบเทียบหมายเลขความปลอดภัยกับอุปกรณ์อีกเครื่องแล้ว</string>
