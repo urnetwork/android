@@ -37,24 +37,24 @@ internal class TeamPeopleViewModel @Inject constructor(
     private val access: SidecarSdkAccess,
     private val deviceManager: DeviceManager,
     gate: SidecarAppGate,
-) : ViewModel() {
+) : ViewModel(), TeamScreenController {
     val shellOpen = gate.open
 
     private val visible = MutableStateFlow<TeamPeopleDestination?>(null)
     private val model = TeamPeopleModel(TeamPeopleProof::current)
     private val overview = TeamOverviewModel<TeamPeopleOrigin> { it.current() && it.hasCurrentCredential() }
-    val home: TeamOverviewUi get() = overview.ui
+    override val home: TeamOverviewUi get() = overview.ui
     private var origin: TeamPeopleOrigin? = null
     private var homeScope: SidecarCredentialScope? = null
     private val admissions = TeamAdmissionsModel()
-    val waiting: TeamAdmissionsUi get() = admissions.ui
+    override val waiting: TeamAdmissionsUi get() = admissions.ui
     private var waitingJob: Job? = null
     private var adminJob: Job? = null
     private var adminProof by mutableStateOf<TeamPeopleProof?>(null)
-    val showServices: Boolean get() = adminProof?.current() == true
+    override val showServices: Boolean get() = adminProof?.current() == true
     private var reader: Job? = null
 
-    val ui: TeamPeopleUi get() = model.ui
+    override val ui: TeamPeopleUi get() = model.ui
 
     init {
         viewModelScope.launch {
@@ -81,16 +81,16 @@ internal class TeamPeopleViewModel @Inject constructor(
         release()
     }
 
-    fun openPeople() {
+    override fun openPeople() {
         if (!destinationCurrent() || !overview.open(TeamSection.People)) return
         request(model::start)
     }
 
-    fun openWaiting() {
+    override fun openWaiting() {
         if (destinationCurrent() && overview.open(TeamSection.Waiting)) reloadWaiting()
     }
 
-    fun reloadWaiting() {
+    override fun reloadWaiting() {
         val source = origin ?: return
         val scope = homeScope ?: return
         if (!destinationCurrent() || home.section != TeamSection.Waiting || waitingJob?.isActive == true) return
@@ -101,16 +101,16 @@ internal class TeamPeopleViewModel @Inject constructor(
         }
     }
 
-    fun compareAdmission(row: TeamAdmission, checked: Boolean) {
+    override fun compareAdmission(row: TeamAdmission, checked: Boolean) {
         if (destinationCurrent() && home.section == TeamSection.Waiting) admissions.compare(row, checked)
     }
 
-    fun decideAdmission(row: TeamAdmission?, decision: AdmissionDecision) {
+    override fun decideAdmission(row: TeamAdmission?, decision: AdmissionDecision) {
         if (!destinationCurrent() || home.section != TeamSection.Waiting || waitingJob?.isActive == true) return
         waitingJob = viewModelScope.launch { admissions.decide(row, decision) }
     }
 
-    fun openServices(open: () -> Unit) {
+    override fun openServices(open: () -> Unit) {
         if (showServices && home.section == TeamSection.Overview && destinationCurrent()) refreshAdmin(open)
     }
 
@@ -129,11 +129,11 @@ internal class TeamPeopleViewModel @Inject constructor(
         }
     }
 
-    fun openPlan() {
+    override fun openPlan() {
         if (destinationCurrent()) overview.open(TeamSection.Plan)
     }
 
-    fun back(): Boolean {
+    override fun back(): Boolean {
         if (!destinationCurrent() || !overview.back()) return false
         reader?.cancel()
         waitingJob?.cancel()
@@ -142,11 +142,11 @@ internal class TeamPeopleViewModel @Inject constructor(
         return true
     }
 
-    fun next() = request(model::next)
+    override fun next() = request(model::next)
 
-    fun previous() = request(model::previous)
+    override fun previous() = request(model::previous)
 
-    fun retry() {
+    override fun retry() {
         if (!destinationCurrent()) return
         if (home.section == TeamSection.People && origin?.current() == true) request(model::retry) else bind()
     }

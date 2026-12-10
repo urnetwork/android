@@ -121,6 +121,7 @@ fun AccountScreen(
     // sidecar gate is closed
     sidecarRows: AccountSidecarRowsState? = null,
     postQuantumIdentityViewModel: PostQuantumIdentityViewModel = hiltViewModel(),
+    teamIdentity: @Composable (String) -> Unit = { AccountTeamCard(planAccountName = it) },
 ) {
 
     val scope = rememberCoroutineScope()
@@ -190,7 +191,7 @@ fun AccountScreen(
                         networkName = networkUser?.networkName,
                         planAccountName = planAccountName,
                         teamCard = {
-                            if (sidecarRows != null) AccountTeamCard(planAccountName = planAccountName)
+                            if (sidecarRows != null) teamIdentity(planAccountName)
                         },
                         totalAccountPoints = totalAccountPoints,
                         accountPointsLoaded = accountPointsLoaded,

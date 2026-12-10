@@ -20,7 +20,9 @@ import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.navigation.compose.rememberNavController
+import com.bringyour.network.ui.Route
 import com.bringyour.network.ui.TopLevelScaffoldRoutes
+import com.bringyour.network.ui.account.AccountSidecarRowsState
 import com.bringyour.network.ui.account.AccountDetailPlaceholder
 import com.bringyour.network.ui.account.AccountScreen
 import com.bringyour.network.ui.components.LocalWindowLayout
@@ -71,7 +73,13 @@ class AccountScreenshotTest : ScreenshotTest() {
  * mirrors MainNavContent's pane row: keep the two in step.
  */
 @Composable
-private fun AccountListDetail(viewModels: ScreenshotViewModels) {
+internal fun AccountListDetail(
+    viewModels: ScreenshotViewModels,
+    chosenRoute: Route? = null,
+    sidecarRows: AccountSidecarRowsState? = null,
+    teamIdentity: @Composable (String) -> Unit = {},
+    detail: (@Composable () -> Unit)? = null,
+) {
     val navController = rememberNavController()
     val windowLayout = LocalWindowLayout.current
     val listDetail = windowLayout.isMediumWidthOrWider
@@ -88,7 +96,9 @@ private fun AccountListDetail(viewModels: ScreenshotViewModels) {
             meanReliabilityWeight = 0.0,
             isPro = false,
             navigate = {},
-            chosenRoute = null,
+            chosenRoute = chosenRoute,
+            sidecarRows = sidecarRows,
+            teamIdentity = teamIdentity,
             isPresentingRedeemTransferBalanceSheet = false,
             setPresentingRedeemTransferBalanceSheet = {},
             postQuantumIdentityViewModel = viewModels.postQuantumIdentity,
@@ -127,10 +137,10 @@ private fun AccountListDetail(viewModels: ScreenshotViewModels) {
             )
         }
         Box(modifier = Modifier.weight(1f)) {
-            if (listDetail) {
-                AccountDetailPlaceholder()
-            } else {
-                accountScreen()
+            when {
+                detail != null -> detail()
+                listDetail -> AccountDetailPlaceholder()
+                else -> accountScreen()
             }
         }
     }

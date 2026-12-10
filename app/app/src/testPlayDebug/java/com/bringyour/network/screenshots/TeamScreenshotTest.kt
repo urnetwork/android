@@ -1,0 +1,113 @@
+package com.bringyour.network.screenshots
+
+import com.bringyour.network.ui.Route
+import com.bringyour.network.ui.TopLevelScaffoldRoutes
+import com.bringyour.network.ui.account.AccountSidecarRowsState
+import com.bringyour.network.ui.account.LeaderboardRowRank
+import com.bringyour.network.ui.account.team.AccountTeamIdentity
+import com.bringyour.network.ui.account.team.TeamSafetyNumberSettings
+import com.bringyour.network.ui.account.team.teamSafetyNumber
+import com.bringyour.network.ui.shell.TopLevelTabs
+import com.bringyour.network.ui.account.team.AdmissionDecision
+import com.bringyour.network.ui.account.team.TeamAdmission
+import com.bringyour.network.ui.account.team.TeamAdmissionsUi
+import com.bringyour.network.ui.account.team.TeamOverviewAccount
+import com.bringyour.network.ui.account.team.TeamOverviewUi
+import com.bringyour.network.ui.account.team.TeamPeoplePage
+import com.bringyour.network.ui.account.team.TeamPeopleRole
+import com.bringyour.network.ui.account.team.TeamPeopleStatus
+import com.bringyour.network.ui.account.team.TeamPeopleUi
+import com.bringyour.network.ui.account.team.TeamPerson
+import com.bringyour.network.ui.account.team.TeamScreenContent
+import com.bringyour.network.ui.account.team.TeamScreenController
+import com.bringyour.network.ui.account.team.TeamSection
+import org.junit.Test
+import org.robolectric.annotation.Config
+
+/** The normal Team content under the Account tab, driven by synthetic, in-memory screen state. */
+class TeamScreenshotTest : ScreenshotTest() {
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun compactTeamOverview() = capture("team-overview-compact", Fixture())
+
+    @Test
+    @Config(qualifiers = WindowSizes.MEDIUM)
+    fun mediumDirectoryRefusal() = capture(
+        "team-people-refused-medium",
+        Fixture(TeamSection.People, ui = TeamPeopleUi(TeamPeopleStatus.RoleRefused)),
+    )
+
+    @Test
+    @Config(qualifiers = WindowSizes.EXPANDED)
+    fun expandedDirectory() = capture(
+        "team-people-expanded",
+        Fixture(TeamSection.People, ui = TeamPeopleUi(
+            TeamPeopleStatus.Ready,
+            peopleOpen = true,
+            page = TeamPeoplePage(listOf(
+                TeamPerson("00000000-0000-0000-0000-000000000010", "alex@example.test", TeamPeopleRole.Owner, true, false, true),
+                TeamPerson("00000000-0000-0000-0000-000000000020", null, TeamPeopleRole.Member, false, true, false),
+            ), null),
+        )),
+    )
+
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT_HEIGHT)
+    fun compactHeightPlanInformation() = capture(
+        "team-plan-compact-height",
+        Fixture(TeamSection.Plan, TeamOverviewAccount.Memberless),
+    )
+
+    @Test
+    @Config(qualifiers = "ar-rEG-ldrtl-" + WindowSizes.COMPACT, fontScale = 1.5f)
+    fun compactWaitingLargeTextRtl() = capture(
+        "team-waiting-large-rtl",
+        Fixture(TeamSection.Waiting, waiting = TeamAdmissionsUi(rows = listOf(
+            TeamAdmission(
+                "00000000-0000-0000-0000-000000000030",
+                "00000000-0000-0000-0000-000000000040",
+                "00000000-0000-0000-0000-000000000010",
+                checkNotNull(teamSafetyNumber("0123456789".repeat(6), TeamSafetyNumberSettings.default())),
+                canApprove = true,
+                canRefuse = false,
+            ),
+        ))),
+    )
+
+    private fun capture(name: String, fixture: Fixture) {
+        compose.setContent {
+            AppWindow(viewModels, TopLevelScaffoldRoutes.ACCOUNT_CONTAINER, tabs = TopLevelTabs.open) {
+                AccountListDetail(
+                    viewModels,
+                    chosenRoute = Route.Team,
+                    sidecarRows = AccountSidecarRowsState(LeaderboardRowRank.None, setShown = {}),
+                    teamIdentity = { AccountTeamIdentity(fixture.home.account as? TeamOverviewAccount.Team, it) },
+                ) {
+                    TeamScreenContent(fixture, current = { true }, pop = {}, openDevices = {})
+                }
+            }
+        }
+        compose.captureWindow(name)
+    }
+
+    private class Fixture(
+        section: TeamSection = TeamSection.Overview,
+        account: TeamOverviewAccount = TeamOverviewAccount.Member("Example Team"),
+        override val ui: TeamPeopleUi = TeamPeopleUi(TeamPeopleStatus.Ready),
+        override val waiting: TeamAdmissionsUi = TeamAdmissionsUi(),
+    ) : TeamScreenController {
+        override val home = TeamOverviewUi(account, section)
+        override val showServices = false
+        override fun openPeople() = Unit
+        override fun openWaiting() = Unit
+        override fun reloadWaiting() = Unit
+        override fun compareAdmission(row: TeamAdmission, checked: Boolean) = Unit
+        override fun decideAdmission(row: TeamAdmission?, decision: AdmissionDecision) = Unit
+        override fun openServices(open: () -> Unit) = Unit
+        override fun openPlan() = Unit
+        override fun back() = false
+        override fun next() = Unit
+        override fun previous() = Unit
+        override fun retry() = Unit
+    }
+}

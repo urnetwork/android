@@ -217,7 +217,8 @@ class ShellWiringTest {
     @Test
     fun theScreenshotFrameKeepsTodaysFourTabs() {
         val frame = moduleFile("src/testPlayDebug/java/com/bringyour/network/screenshots/ScreenshotApp.kt").readText()
-        assertTrue(frame.contains("TopLevelTabs.closed.forEach { route ->"))
+        assertTrue(frame.contains("tabs: List<TopLevelScaffoldRoutes> = TopLevelTabs.closed"))
+        assertTrue(frame.contains("tabs.forEach { route ->"))
         assertFalse(frame.contains("TopLevelScaffoldRoutes.entries.forEach"))
     }
 }

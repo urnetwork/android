@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.StackedLineChart
 import androidx.compose.material3.Icon
+import androidx.compose.material3.Text
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.NavigationBarItemDefaults
 import androidx.compose.material3.NavigationDrawerItemDefaults
@@ -131,6 +132,7 @@ internal class ScreenshotViewModels(context: Context) : ViewModelStoreOwner {
 internal fun AppWindow(
     viewModels: ScreenshotViewModels,
     selected: TopLevelScaffoldRoutes,
+    tabs: List<TopLevelScaffoldRoutes> = TopLevelTabs.closed,
     screen: @Composable () -> Unit,
 ) {
     val windowLayout = rememberWindowLayout()
@@ -171,7 +173,8 @@ internal fun AppWindow(
                     navigationSuiteItems = {
                         // today's four tabs, as the app draws them with the
                         // sidecar gate closed (TopLevelTabs)
-                        TopLevelTabs.closed.forEach { route ->
+                        val titled = TopLevelTabs.titled(tabs == TopLevelTabs.open)
+                        tabs.forEach { route ->
                             item(
                                 icon = {
                                     if (route.route == Route.Leaderboard) {
@@ -184,10 +187,14 @@ internal fun AppWindow(
                                             painter = painterResource(
                                                 id = if (route == selected) route.selectedIcon else route.unselectedIcon
                                             ),
-                                            contentDescription = stringResource(id = route.descriptionId),
+                                            contentDescription = if (titled) null else stringResource(id = route.descriptionId),
                                         )
                                     }
                                 },
+                                label = if (titled) {
+                                    @Composable { Text(stringResource(id = route.descriptionId)) }
+                                } else null,
+                                alwaysShowLabel = true,
                                 selected = route == selected,
                                 onClick = {},
                                 colors = navItemColors,

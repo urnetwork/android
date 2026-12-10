@@ -29,7 +29,11 @@ internal fun AccountTeamCard(
         viewModel.show(destination)
         onPauseOrDispose { viewModel.hide(destination) }
     }
-    val team = viewModel.home.account as? TeamOverviewAccount.Team
+    AccountTeamIdentity(viewModel.home.account as? TeamOverviewAccount.Team, planAccountName)
+}
+
+@Composable
+internal fun AccountTeamIdentity(team: TeamOverviewAccount.Team?, planAccountName: String) {
     if (team != null) {
         Column(Modifier.semantics(mergeDescendants = true) { isSensitiveData = true }) {
             Text(stringResource(R.string.account_team), style = MaterialTheme.typography.labelMedium)

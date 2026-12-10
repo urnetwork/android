@@ -102,6 +102,21 @@ class TeamAdmissionsModelTest {
     }
 
     @Test
+    fun `a complete comparison admits only the offered devices and reads back the remaining queue`() = runBlocking {
+        val model = TeamAdmissionsModel()
+        val source = Controller(listOf(first, dismissOnly, second))
+        model.open(source)
+        model.compare(first, true)
+        model.compare(second, true)
+        model.decide(null, AdmissionDecision.Approve)
+        assertEquals(listOf(first.id to AdmissionDecision.Approve, second.id to AdmissionDecision.Approve), source.decisions)
+        assertEquals(listOf(dismissOnly), model.ui.rows)
+        assertTrue(model.ui.compared.isEmpty())
+        assertFalse(model.ui.failed)
+        assertFalse(model.ui.canApproveAll)
+    }
+
+    @Test
     fun `a changed safety number or a retiring scope stops a batch`() = runBlocking {
         val model = TeamAdmissionsModel()
         val source = Controller(listOf(first, second))

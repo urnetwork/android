@@ -123,21 +123,56 @@ internal fun TeamScreen(
         viewModel.show(destination)
         onPauseOrDispose { viewModel.hide(destination) }
     }
+    TeamScreenContent(
+        viewModel,
+        current = { viewModel.shellOpen.value && destination.current() },
+        pop = { navController.popBackStack() },
+        openDevices = { navController.navigate(Route.ManageDevices) },
+    )
+}
+
+/** The route owns the gate and lifecycle. Its content can also render fixed, native-free test accounts. */
+internal interface TeamScreenController {
+    val ui: TeamPeopleUi
+    val home: TeamOverviewUi
+    val waiting: TeamAdmissionsUi
+    val showServices: Boolean
+    fun openPeople()
+    fun openWaiting()
+    fun reloadWaiting()
+    fun compareAdmission(row: TeamAdmission, checked: Boolean)
+    fun decideAdmission(row: TeamAdmission?, decision: AdmissionDecision)
+    fun openServices(open: () -> Unit)
+    fun openPlan()
+    fun back(): Boolean
+    fun next()
+    fun previous()
+    fun retry()
+}
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+internal fun TeamScreenContent(
+    viewModel: TeamScreenController,
+    current: () -> Boolean,
+    pop: () -> Unit,
+    openDevices: () -> Unit,
+) {
     val ui = viewModel.ui
     val home = viewModel.home
     val uriHandler = LocalUriHandler.current
     val back: () -> Unit = {
-        if (viewModel.shellOpen.value && destination.current() && !viewModel.back()) {
-            navController.popBackStack()
+        if (current() && !viewModel.back()) {
+            pop()
         }
     }
     BackHandler(enabled = home.section != TeamSection.Overview, onBack = back)
 
     val people = stringResource(R.string.team_people)
     val page = ui.page
-    val overviewList = remember(entry) { LazyListState() }
+    val overviewList = remember(viewModel) { LazyListState() }
     val pageList = remember(viewModel, ui.pageVersion) { LazyListState() }
-    val sectionList = remember(entry, home.section) { LazyListState() }
+    val sectionList = remember(viewModel, home.section) { LazyListState() }
     Scaffold(
         containerColor = Black,
         topBar = {
@@ -155,7 +190,7 @@ internal fun TeamScreen(
                         heading = true,
                         focusRequest = ui.pageVersion.takeIf { ui.peopleOpen && page != null },
                         current = {
-                            viewModel.shellOpen.value && destination.current() && viewModel.ui.peopleOpen &&
+                            current() && viewModel.ui.peopleOpen &&
                                 viewModel.ui.pageVersion == ui.pageVersion
                         },
                     )
@@ -203,8 +238,8 @@ internal fun TeamScreen(
                             }
                             item {
                                 TeamPeopleButton(R.string.devices, {
-                                    if (destination.current() && viewModel.home.account is TeamOverviewAccount.Team) {
-                                        navController.navigate(Route.ManageDevices)
+                                    if (current() && viewModel.home.account is TeamOverviewAccount.Team) {
+                                        openDevices()
                                     }
                                 }, enabled = true)
                             }
@@ -216,7 +251,7 @@ internal fun TeamScreen(
                                     TeamPeopleEntrySlot(
                                         focusRequest = home.peopleFocus,
                                         current = {
-                                            viewModel.shellOpen.value && destination.current() &&
+                                            current() &&
                                                 viewModel.home.section == TeamSection.Overview &&
                                                 viewModel.home.account is TeamOverviewAccount.Member
                                         },
