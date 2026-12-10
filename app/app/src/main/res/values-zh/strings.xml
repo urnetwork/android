@@ -2049,6 +2049,13 @@
     <string name="settings_add_quick_tile_description">从快捷设置面板和锁定屏幕连接或断开连接。</string>
     <string name="settings_add_widgets">添加主屏幕小组件</string>
     <string name="settings_add_widgets_description">快速连接、流量余额、地球上的提供商以及您的主要合约。</string>
+    <string name="settings_auto_approval_acknowledged">已确认阅读第 %1$s 版披露说明。</string>
+    <string name="settings_auto_approval_ask">每次询问</string>
+    <string name="settings_auto_approval_preference">当前偏好设置</string>
+    <string name="settings_auto_approval_read_only">此偏好设置为只读。</string>
+    <string name="settings_auto_approval_review">查看披露说明</string>
+    <string name="settings_auto_approval_title">自动批准</string>
+    <string name="settings_auto_approval_unacknowledged">尚未确认阅读第 %1$s 版披露说明。</string>
     <string name="settings_rate_urnetwork">为 URnetwork 评分</string>
     <string name="settings_trial_reminder">试用提醒</string>
     <string name="settings_trial_reminder_description">在免费试用结束前 2 天通知我</string>

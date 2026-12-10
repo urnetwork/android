@@ -2049,6 +2049,13 @@
     <string name="settings_add_quick_tile_description">اتصل واقطع الاتصال من لوحة الإعدادات السريعة وشاشة القفل.</string>
     <string name="settings_add_widgets">إضافة أدوات إلى الشاشة الرئيسية</string>
     <string name="settings_add_widgets_description">الاتصال السريع، ورصيد البيانات، والمزودون على الكرة الأرضية، وأهم عقودك.</string>
+    <string name="settings_auto_approval_acknowledged">تم الإقرار بالإصدار %1$s من الإفصاح.</string>
+    <string name="settings_auto_approval_ask">السؤال في كل مرة</string>
+    <string name="settings_auto_approval_preference">التفضيل الحالي</string>
+    <string name="settings_auto_approval_read_only">هذا التفضيل للقراءة فقط.</string>
+    <string name="settings_auto_approval_review">مراجعة الإفصاحات</string>
+    <string name="settings_auto_approval_title">الموافقات التلقائية</string>
+    <string name="settings_auto_approval_unacknowledged">لم يتم الإقرار بالإصدار %1$s من الإفصاح.</string>
     <string name="settings_rate_urnetwork">قيّم URnetwork</string>
     <string name="settings_trial_reminder">تذكير التجربة المجانية</string>
     <string name="settings_trial_reminder_description">نبّهني قبل يومين من انتهاء تجربتي المجانية</string>

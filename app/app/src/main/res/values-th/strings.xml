@@ -2049,6 +2049,13 @@
     <string name="settings_add_quick_tile_description">เชื่อมต่อและตัดการเชื่อมต่อจากแผงการตั้งค่าด่วนและหน้าจอล็อก</string>
     <string name="settings_add_widgets">เพิ่มวิดเจ็ตบนหน้าจอโฮม</string>
     <string name="settings_add_widgets_description">เชื่อมต่อด่วน ยอดข้อมูลคงเหลือ ผู้ให้บริการบนลูกโลก และสัญญาหลักของคุณ</string>
+    <string name="settings_auto_approval_acknowledged">รับทราบคำชี้แจงฉบับ %1$s แล้ว</string>
+    <string name="settings_auto_approval_ask">ถามทุกครั้ง</string>
+    <string name="settings_auto_approval_preference">ค่ากำหนดปัจจุบัน</string>
+    <string name="settings_auto_approval_read_only">ค่ากำหนดนี้อ่านได้อย่างเดียว</string>
+    <string name="settings_auto_approval_review">ตรวจสอบคำชี้แจง</string>
+    <string name="settings_auto_approval_title">การอนุมัติอัตโนมัติ</string>
+    <string name="settings_auto_approval_unacknowledged">ยังไม่ได้รับทราบคำชี้แจงฉบับ %1$s</string>
     <string name="settings_rate_urnetwork">ให้คะแนน URnetwork</string>
     <string name="settings_trial_reminder">แจ้งเตือนช่วงทดลองใช้</string>
     <string name="settings_trial_reminder_description">แจ้งเตือนฉัน 2 วันก่อนช่วงทดลองใช้ฟรีสิ้นสุด</string>

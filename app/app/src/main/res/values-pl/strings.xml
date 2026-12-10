@@ -2049,6 +2049,13 @@
     <string name="settings_add_quick_tile_description">Łącz się i rozłączaj z panelu Szybkich ustawień i ekranu blokady.</string>
     <string name="settings_add_widgets">Dodaj widżety do ekranu głównego</string>
     <string name="settings_add_widgets_description">Szybkie połączenie, saldo danych, dostawcy na globusie i twoje główne kontrakty.</string>
+    <string name="settings_auto_approval_acknowledged">Potwierdzono zapoznanie się z informacją w wersji %1$s.</string>
+    <string name="settings_auto_approval_ask">Pytaj za każdym razem</string>
+    <string name="settings_auto_approval_preference">Bieżące ustawienie</string>
+    <string name="settings_auto_approval_read_only">To ustawienie jest tylko do odczytu.</string>
+    <string name="settings_auto_approval_review">Przejrzyj informacje</string>
+    <string name="settings_auto_approval_title">Automatyczne zatwierdzanie</string>
+    <string name="settings_auto_approval_unacknowledged">Nie potwierdzono zapoznania się z informacją w wersji %1$s.</string>
     <string name="settings_rate_urnetwork">Oceń URnetwork</string>
     <string name="settings_trial_reminder">Przypomnienie o okresie próbnym</string>
     <string name="settings_trial_reminder_description">Powiadamiaj mnie 2 dni przed końcem mojego bezpłatnego okresu próbnego</string>

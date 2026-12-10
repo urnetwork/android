@@ -2049,6 +2049,13 @@
     <string name="settings_add_quick_tile_description">빠른 설정 패널과 잠금 화면에서 연결하고 연결을 끊습니다.</string>
     <string name="settings_add_widgets">홈 화면에 위젯 추가</string>
     <string name="settings_add_widgets_description">빠른 연결, 데이터 잔액, 지구본 위의 제공자, 주요 계약.</string>
+    <string name="settings_auto_approval_acknowledged">안내문 버전 %1$s을 확인했습니다.</string>
+    <string name="settings_auto_approval_ask">매번 확인</string>
+    <string name="settings_auto_approval_preference">현재 설정</string>
+    <string name="settings_auto_approval_read_only">이 설정은 읽기 전용입니다.</string>
+    <string name="settings_auto_approval_review">안내문 검토</string>
+    <string name="settings_auto_approval_title">자동 승인</string>
+    <string name="settings_auto_approval_unacknowledged">안내문 버전 %1$s을 아직 확인하지 않았습니다.</string>
     <string name="settings_rate_urnetwork">URnetwork 평가하기</string>
     <string name="settings_trial_reminder">무료 체험 알림</string>
     <string name="settings_trial_reminder_description">무료 체험 종료 2일 전에 알림 받기</string>

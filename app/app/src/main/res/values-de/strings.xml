@@ -2049,6 +2049,13 @@
     <string name="settings_add_quick_tile_description">Verbinde und trenne dich über die Schnelleinstellungen und den Sperrbildschirm.</string>
     <string name="settings_add_widgets">Startbildschirm-Widgets hinzufügen</string>
     <string name="settings_add_widgets_description">Schnellverbindung, Datenguthaben, Anbieter auf dem Globus und deine wichtigsten Verträge.</string>
+    <string name="settings_auto_approval_acknowledged">Der Hinweis in Version %1$s wurde bestätigt.</string>
+    <string name="settings_auto_approval_ask">Jedes Mal fragen</string>
+    <string name="settings_auto_approval_preference">Aktuelle Einstellung</string>
+    <string name="settings_auto_approval_read_only">Diese Einstellung ist schreibgeschützt.</string>
+    <string name="settings_auto_approval_review">Hinweise ansehen</string>
+    <string name="settings_auto_approval_title">Automatische Genehmigungen</string>
+    <string name="settings_auto_approval_unacknowledged">Der Hinweis in Version %1$s wurde noch nicht bestätigt.</string>
     <string name="settings_rate_urnetwork">URnetwork bewerten</string>
     <string name="settings_trial_reminder">Erinnerung an die Testphase</string>
     <string name="settings_trial_reminder_description">Mich 2 Tage vor Ende meiner kostenlosen Testphase benachrichtigen</string>

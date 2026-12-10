@@ -2049,6 +2049,13 @@
     <string name="settings_add_quick_tile_description">क्विक सेटिंग पैनल और लॉक स्क्रीन से कनेक्ट और डिस्कनेक्ट करें।</string>
     <string name="settings_add_widgets">होम स्क्रीन पर विजेट जोड़ें</string>
     <string name="settings_add_widgets_description">क्विक कनेक्ट, डेटा बैलेंस, ग्लोब पर प्रदाता और आपके शीर्ष कॉन्ट्रैक्ट।</string>
+    <string name="settings_auto_approval_acknowledged">सूचना के संस्करण %1$s को पढ़ने की पुष्टि हो गई है।</string>
+    <string name="settings_auto_approval_ask">हर बार पूछें</string>
+    <string name="settings_auto_approval_preference">मौजूदा प्राथमिकता</string>
+    <string name="settings_auto_approval_read_only">इस प्राथमिकता को केवल देखा जा सकता है।</string>
+    <string name="settings_auto_approval_review">सूचनाएँ देखें</string>
+    <string name="settings_auto_approval_title">स्वचालित स्वीकृतियाँ</string>
+    <string name="settings_auto_approval_unacknowledged">सूचना के संस्करण %1$s को पढ़ने की पुष्टि नहीं हुई है।</string>
     <string name="settings_rate_urnetwork">URnetwork को रेट करें</string>
     <string name="settings_trial_reminder">ट्रायल रिमाइंडर</string>
     <string name="settings_trial_reminder_description">मेरा मुफ़्त ट्रायल खत्म होने से 2 दिन पहले मुझे सूचित करें</string>

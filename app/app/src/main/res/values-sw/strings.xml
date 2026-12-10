@@ -2049,6 +2049,13 @@
     <string name="settings_add_quick_tile_description">Unganisha na utenganishe kutoka kwenye paneli ya Mipangilio ya Haraka na skrini iliyofungwa.</string>
     <string name="settings_add_widgets">Ongeza wijeti kwenye Skrini ya Kwanza</string>
     <string name="settings_add_widgets_description">Kuunganisha haraka, salio la data, watoa huduma kwenye tufe na mikataba yako mikuu.</string>
+    <string name="settings_auto_approval_acknowledged">Usomaji wa taarifa ya toleo la %1$s umethibitishwa.</string>
+    <string name="settings_auto_approval_ask">Uliza kila wakati</string>
+    <string name="settings_auto_approval_preference">Mapendeleo ya sasa</string>
+    <string name="settings_auto_approval_read_only">Mpangilio huu ni wa kusoma tu.</string>
+    <string name="settings_auto_approval_review">Pitia taarifa</string>
+    <string name="settings_auto_approval_title">Idhini za kiotomatiki</string>
+    <string name="settings_auto_approval_unacknowledged">Usomaji wa taarifa ya toleo la %1$s bado haujathibitishwa.</string>
     <string name="settings_rate_urnetwork">Kadiria URnetwork</string>
     <string name="settings_trial_reminder">Kikumbusho cha jaribio la bila malipo</string>
     <string name="settings_trial_reminder_description">Niarifu siku 2 kabla ya jaribio langu la bila malipo kuisha</string>

@@ -2049,6 +2049,13 @@
     <string name="settings_add_quick_tile_description">اتصال و قطع اتصال از پانل «تنظیمات سریع» و صفحهٔ قفل.</string>
     <string name="settings_add_widgets">افزودن ابزارک‌ها به صفحهٔ اصلی</string>
     <string name="settings_add_widgets_description">اتصال سریع، موجودی داده، ارائه‌دهندگان روی کرهٔ زمین و قراردادهای برتر شما.</string>
+    <string name="settings_auto_approval_acknowledged">مطالعهٔ نسخهٔ %1$s اطلاعیه تأیید شده است.</string>
+    <string name="settings_auto_approval_ask">هر بار سؤال شود</string>
+    <string name="settings_auto_approval_preference">ترجیح فعلی</string>
+    <string name="settings_auto_approval_read_only">این ترجیح فقط خواندنی است.</string>
+    <string name="settings_auto_approval_review">مرور اطلاعیه‌ها</string>
+    <string name="settings_auto_approval_title">تأییدهای خودکار</string>
+    <string name="settings_auto_approval_unacknowledged">مطالعهٔ نسخهٔ %1$s اطلاعیه تأیید نشده است.</string>
     <string name="settings_rate_urnetwork">به URnetwork امتیاز دهید</string>
     <string name="settings_trial_reminder">یادآوری دورهٔ آزمایشی</string>
     <string name="settings_trial_reminder_description">اطلاع‌رسانی 2 روز پیش از پایان دورهٔ آزمایشی رایگان</string>

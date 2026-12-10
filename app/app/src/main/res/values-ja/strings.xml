@@ -2049,6 +2049,13 @@
     <string name="settings_add_quick_tile_description">クイック設定パネルとロック画面から接続・切断できます。</string>
     <string name="settings_add_widgets">ホーム画面にウィジェットを追加</string>
     <string name="settings_add_widgets_description">クイック接続、データ残高、地球儀上のプロバイダー、主要な契約。</string>
+    <string name="settings_auto_approval_acknowledged">開示事項のバージョン %1$s は確認済みです。</string>
+    <string name="settings_auto_approval_ask">毎回確認する</string>
+    <string name="settings_auto_approval_preference">現在の設定</string>
+    <string name="settings_auto_approval_read_only">この設定は読み取り専用です。</string>
+    <string name="settings_auto_approval_review">開示事項を確認</string>
+    <string name="settings_auto_approval_title">自動承認</string>
+    <string name="settings_auto_approval_unacknowledged">開示事項のバージョン %1$s は未確認です。</string>
     <string name="settings_rate_urnetwork">URnetwork を評価</string>
     <string name="settings_trial_reminder">無料トライアルのリマインダー</string>
     <string name="settings_trial_reminder_description">無料トライアル終了の2日前に通知する</string>

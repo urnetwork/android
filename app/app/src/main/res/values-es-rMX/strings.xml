@@ -2049,6 +2049,13 @@
     <string name="settings_add_quick_tile_description">Conéctate y desconéctate desde el panel de Configuración rápida y la pantalla de bloqueo.</string>
     <string name="settings_add_widgets">Agregar widgets a la pantalla de inicio</string>
     <string name="settings_add_widgets_description">Conexión rápida, saldo de datos, proveedores en el globo y tus contratos principales.</string>
+    <string name="settings_auto_approval_acknowledged">Se ha confirmado la lectura del aviso de la versión %1$s.</string>
+    <string name="settings_auto_approval_ask">Preguntar siempre</string>
+    <string name="settings_auto_approval_preference">Preferencia actual</string>
+    <string name="settings_auto_approval_read_only">Esta preferencia es de solo lectura.</string>
+    <string name="settings_auto_approval_review">Revisar los avisos</string>
+    <string name="settings_auto_approval_title">Aprobaciones automáticas</string>
+    <string name="settings_auto_approval_unacknowledged">Aún no se ha confirmado la lectura del aviso de la versión %1$s.</string>
     <string name="settings_rate_urnetwork">Califica URnetwork</string>
     <string name="settings_trial_reminder">Recordatorio de la prueba gratuita</string>
     <string name="settings_trial_reminder_description">Avisarme 2 días antes de que termine mi prueba gratuita</string>

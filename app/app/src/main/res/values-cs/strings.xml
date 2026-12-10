@@ -2049,6 +2049,13 @@
     <string name="settings_add_quick_tile_description">Připojujte se a odpojujte z panelu Rychlého nastavení a ze zamykací obrazovky.</string>
     <string name="settings_add_widgets">Přidat widgety na domovskou obrazovku</string>
     <string name="settings_add_widgets_description">Rychlé připojení, zůstatek dat, poskytovatelé na glóbu a vaše hlavní kontrakty.</string>
+    <string name="settings_auto_approval_acknowledged">Seznámení s oznámením verze %1$s bylo potvrzeno.</string>
+    <string name="settings_auto_approval_ask">Vždy se zeptat</string>
+    <string name="settings_auto_approval_preference">Aktuální předvolba</string>
+    <string name="settings_auto_approval_read_only">Tato předvolba je jen pro čtení.</string>
+    <string name="settings_auto_approval_review">Zobrazit oznámení</string>
+    <string name="settings_auto_approval_title">Automatická schválení</string>
+    <string name="settings_auto_approval_unacknowledged">Seznámení s oznámením verze %1$s nebylo potvrzeno.</string>
     <string name="settings_rate_urnetwork">Ohodnoťte URnetwork</string>
     <string name="settings_trial_reminder">Připomenutí zkušebního období</string>
     <string name="settings_trial_reminder_description">Upozornit mě 2 dny před koncem zkušebního období zdarma</string>

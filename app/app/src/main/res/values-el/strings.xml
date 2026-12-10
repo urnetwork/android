@@ -2049,6 +2049,13 @@
     <string name="settings_add_quick_tile_description">Συνδεθείτε και αποσυνδεθείτε από τον πίνακα Γρήγορων ρυθμίσεων και την οθόνη κλειδώματος.</string>
     <string name="settings_add_widgets">Προσθήκη γραφικών στοιχείων στην αρχική οθόνη</string>
     <string name="settings_add_widgets_description">Γρήγορη σύνδεση, υπόλοιπο δεδομένων, πάροχοι στην υδρόγειο και τα κορυφαία συμβόλαιά σας.</string>
+    <string name="settings_auto_approval_acknowledged">Η ενημέρωση έκδοσης %1$s επιβεβαιώθηκε.</string>
+    <string name="settings_auto_approval_ask">Ερώτηση κάθε φορά</string>
+    <string name="settings_auto_approval_preference">Τρέχουσα προτίμηση</string>
+    <string name="settings_auto_approval_read_only">Αυτή η προτίμηση είναι μόνο για ανάγνωση.</string>
+    <string name="settings_auto_approval_review">Προβολή ενημερώσεων</string>
+    <string name="settings_auto_approval_title">Αυτόματες εγκρίσεις</string>
+    <string name="settings_auto_approval_unacknowledged">Η ενημέρωση έκδοσης %1$s δεν έχει επιβεβαιωθεί.</string>
     <string name="settings_rate_urnetwork">Αξιολογήστε το URnetwork</string>
     <string name="settings_trial_reminder">Υπενθύμιση δωρεάν δοκιμής</string>
     <string name="settings_trial_reminder_description">Να ειδοποιούμαι 2 ημέρες πριν λήξει η δωρεάν δοκιμή μου</string>

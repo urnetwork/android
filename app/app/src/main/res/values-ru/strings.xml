@@ -2049,6 +2049,13 @@
     <string name="settings_add_quick_tile_description">Подключайтесь и отключайтесь с панели быстрых настроек и экрана блокировки.</string>
     <string name="settings_add_widgets">Добавить виджеты на главный экран</string>
     <string name="settings_add_widgets_description">Быстрое подключение, баланс трафика, провайдеры на глобусе и ваши главные контракты.</string>
+    <string name="settings_auto_approval_acknowledged">Прочтение уведомления версии %1$s подтверждено.</string>
+    <string name="settings_auto_approval_ask">Спрашивать каждый раз</string>
+    <string name="settings_auto_approval_preference">Текущая настройка</string>
+    <string name="settings_auto_approval_read_only">Эта настройка доступна только для чтения.</string>
+    <string name="settings_auto_approval_review">Просмотреть уведомления</string>
+    <string name="settings_auto_approval_title">Автоматические одобрения</string>
+    <string name="settings_auto_approval_unacknowledged">Прочтение уведомления версии %1$s ещё не подтверждено.</string>
     <string name="settings_rate_urnetwork">Оцените URnetwork</string>
     <string name="settings_trial_reminder">Напоминание о пробном периоде</string>
     <string name="settings_trial_reminder_description">Уведомлять за 2 дня до окончания бесплатного пробного периода</string>

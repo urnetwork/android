@@ -2065,6 +2065,13 @@
     <string name="settings_add_quick_tile_description">Connect and disconnect from the Quick Settings panel and the lock screen.</string>
     <string name="settings_add_widgets">Add Home Screen widgets</string>
     <string name="settings_add_widgets_description">Quick connect, transfer balance, providers on the globe and your top contracts.</string>
+    <string name="settings_auto_approval_acknowledged">Disclosure version %1$s acknowledged.</string>
+    <string name="settings_auto_approval_ask">Ask every time</string>
+    <string name="settings_auto_approval_preference">Current preference</string>
+    <string name="settings_auto_approval_read_only">This preference is read-only.</string>
+    <string name="settings_auto_approval_review">Review disclosures</string>
+    <string name="settings_auto_approval_title">Automatic approvals</string>
+    <string name="settings_auto_approval_unacknowledged">Disclosure version %1$s has not been acknowledged.</string>
     <string name="settings_rate_urnetwork">Rate URnetwork</string>
     <string name="settings_trial_reminder">Trial reminder</string>
     <string name="settings_trial_reminder_description">Notify me 2 days before my free trial ends</string>

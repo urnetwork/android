@@ -2049,6 +2049,13 @@
     <string name="settings_add_quick_tile_description">Verbind en verbreek de verbinding vanuit het paneel Snelle instellingen en het vergrendelscherm.</string>
     <string name="settings_add_widgets">Widgets aan startscherm toevoegen</string>
     <string name="settings_add_widgets_description">Snelverbinding, datategoed, providers op de wereldbol en je belangrijkste contracten.</string>
+    <string name="settings_auto_approval_acknowledged">De lezing van kennisgeving versie %1$s is bevestigd.</string>
+    <string name="settings_auto_approval_ask">Elke keer vragen</string>
+    <string name="settings_auto_approval_preference">Huidige voorkeur</string>
+    <string name="settings_auto_approval_read_only">Deze voorkeur is alleen-lezen.</string>
+    <string name="settings_auto_approval_review">Kennisgevingen bekijken</string>
+    <string name="settings_auto_approval_title">Automatische goedkeuringen</string>
+    <string name="settings_auto_approval_unacknowledged">De lezing van kennisgeving versie %1$s is nog niet bevestigd.</string>
     <string name="settings_rate_urnetwork">Beoordeel URnetwork</string>
     <string name="settings_trial_reminder">Herinnering aan proefperiode</string>
     <string name="settings_trial_reminder_description">Waarschuw me 2 dagen voordat mijn gratis proefperiode eindigt</string>

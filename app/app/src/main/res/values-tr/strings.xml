@@ -2049,6 +2049,13 @@
     <string name="settings_add_quick_tile_description">Hızlı Ayarlar panelinden ve kilit ekranından bağlanın ve bağlantıyı kesin.</string>
     <string name="settings_add_widgets">Ana ekran widget\'ları ekle</string>
     <string name="settings_add_widgets_description">Hızlı bağlan, veri bakiyesi, küre üzerindeki sağlayıcılar ve başlıca sözleşmeleriniz.</string>
+    <string name="settings_auto_approval_acknowledged">Bildirimin %1$s sürümünün okunduğu doğrulandı.</string>
+    <string name="settings_auto_approval_ask">Her seferinde sor</string>
+    <string name="settings_auto_approval_preference">Geçerli tercih</string>
+    <string name="settings_auto_approval_read_only">Bu tercih salt okunurdur.</string>
+    <string name="settings_auto_approval_review">Bildirimleri incele</string>
+    <string name="settings_auto_approval_title">Otomatik onaylar</string>
+    <string name="settings_auto_approval_unacknowledged">Bildirimin %1$s sürümünün okunduğu henüz doğrulanmadı.</string>
     <string name="settings_rate_urnetwork">URnetwork\'ü değerlendirin</string>
     <string name="settings_trial_reminder">Ücretsiz deneme hatırlatıcısı</string>
     <string name="settings_trial_reminder_description">Ücretsiz denemem bitmeden 2 gün önce bana bildir</string>
