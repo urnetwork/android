@@ -43,14 +43,22 @@ import kotlinx.coroutines.launch
 internal fun OtherDeviceReviewScreen(reader: OtherDeviceReader?, onBack: () -> Unit) {
     val lifecycle by LocalLifecycleOwner.current.lifecycle.currentStateFlow.collectAsState()
     val resumed = lifecycle == Lifecycle.State.RESUMED
-    val model = remember(reader, resumed) { OtherDeviceReview() }
+    key(reader?.scopeKey, resumed) {
+        OtherDeviceEntry(reader, resumed, onBack)
+    }
+}
+
+@Composable
+private fun OtherDeviceEntry(reader: OtherDeviceReader?, resumed: Boolean, onBack: () -> Unit) {
+    val model = remember { OtherDeviceReview() }
+    val active = reader?.active?.collectAsState()?.value == true
     val scope = rememberCoroutineScope()
     val change by model.pages.collectAsState()
     LaunchedEffect(model) { if (resumed) model.open(reader) }
     DisposableEffect(model) { onDispose { model.close() } }
     val page = when {
         reader == null -> DeviceReviewPage.Coming
-        !resumed || !reader.current -> DeviceReviewPage.Unavailable
+        !resumed || !active || !reader.current -> DeviceReviewPage.Unavailable
         change === DeviceReviewPage.Coming -> DeviceReviewPage.Loading()
         else -> change
     }
@@ -82,9 +90,21 @@ internal fun OtherDeviceReviewScreen(reader: OtherDeviceReader?, onBack: () -> U
             is DeviceReviewPage.Refused -> item {
                 DeviceHeading(page.target)
                 Text(page.refusal.code)
-                if (page.refusal.message.isNotEmpty()) Text(page.refusal.message)
+                val guidance = when (page.refusal.code) {
+                    "REVOKE_PARKS_SELF" -> R.string.other_device_parks_self
+                    "REVOKE_STALE" -> R.string.other_device_stale_plan
+                    "REVOKE_REFUSED" -> R.string.other_device_refused
+                    "UNAVAILABLE" -> R.string.other_device_unreachable
+                    else -> null
+                }
+                if (guidance != null) Text(stringResource(guidance))
+                if (page.refusal.message.isNotBlank() && page.refusal.message != page.refusal.code) Text(page.refusal.message)
                 if (page.refusal.parksSelfPosition > 0) Text("#" + page.refusal.parksSelfPosition)
-                TextButton(onClick = { model.changeReason(page) }) { Text(stringResource(R.string.retry)) }
+                TextButton(onClick = {
+                    if (page.refusal.code == "REVOKE_STALE" || page.refusal.code == "UNAVAILABLE") {
+                        scope.launch { model.open(reader) }
+                    } else model.changeReason(page)
+                }) { Text(stringResource(R.string.retry)) }
             }
             is DeviceReviewPage.Review, is DeviceReviewPage.Selected -> {
                 val review = if (page is DeviceReviewPage.Review) page else (page as DeviceReviewPage.Selected).review
@@ -104,6 +124,7 @@ internal fun OtherDeviceReviewScreen(reader: OtherDeviceReader?, onBack: () -> U
                         if (review.plan.sinceMillis > 0) Text(stringResource(R.string.compute_since, timeText(review.plan.sinceMillis)))
                     }
                     Text(stringResource(R.string.other_device_signatures) + " " + review.plan.signatures)
+                    if (review.plan.signatures > 1) Text(stringResource(R.string.other_device_admin_approval))
                     Text(stringResource(when {
                         !review.plan.presence -> R.string.other_device_no_presence
                         editing -> R.string.other_device_presence
@@ -165,7 +186,7 @@ private fun DeviceHeading(device: MemberDevice) {
             "revoked" -> R.string.other_device_revoked
             else -> R.string.other_device_live
         }))
-        Text(if (device.lastChangeMillis > 0) stringResource(R.string.manage_devices_last_seen, timeText(device.lastChangeMillis))
+        Text(if (device.lastChangeMillis > 0) stringResource(R.string.bot_sessions_last_active, timeText(device.lastChangeMillis))
             else stringResource(R.string.sessions_last_use_unavailable))
     }
 }

@@ -2,6 +2,7 @@ package com.bringyour.network.ui.settings.devices
 
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import java.util.UUID
 
@@ -39,13 +40,16 @@ internal sealed interface DevicePreview {
 
 /** A single native read scope proving that the opening sign-in owns the Core admission.
  * Implementations must discard answers when that scope changes, including on a same-handle re-pair.
- * The current mobile SDK's unscoped device reads do not implement this interface.
+ * The current mobile SDK's unscoped device reads cannot open such a scope.
  */
-internal interface OtherDeviceReader {
-    val thisDeviceId: String
-    val current: Boolean
-    suspend fun devices(): List<MemberDevice>?
-    suspend fun preview(target: MemberDevice, loss: DeviceLoss): DevicePreview?
+internal abstract class OtherDeviceReader {
+    val scopeKey = Any()
+    abstract val thisDeviceId: String
+    /** A native scope becomes inactive permanently and publishes its invalidation even while the page is idle. */
+    abstract val active: StateFlow<Boolean>
+    val current: Boolean get() = active.value
+    abstract suspend fun devices(): List<MemberDevice>?
+    abstract suspend fun preview(target: MemberDevice, loss: DeviceLoss): DevicePreview?
 }
 
 internal sealed interface DeviceReviewPage {

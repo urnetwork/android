@@ -3,6 +3,9 @@ package com.bringyour.network.ui.settings.devices
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.take
+import kotlinx.coroutines.flow.toList
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.*
 import org.junit.Test
@@ -17,9 +20,9 @@ class OtherDeviceReviewTest {
     private val plan = DevicePreview.Plan("00000000-0000-0000-0000-000000000003", peer.id, peer.name,
         "lost", 0, 0, listOf(stopped, ssh, token), 2, true)
 
-    private inner class Reader : OtherDeviceReader {
+    private inner class Reader : OtherDeviceReader() {
         override val thisDeviceId = self.id
-        override var current = true
+        override val active = MutableStateFlow(true)
         var list: suspend () -> List<MemberDevice>? = { listOf(self, peer) }
         var answer: suspend () -> DevicePreview? = { plan }
         val requests = mutableListOf<Pair<MemberDevice, DeviceLoss>>()
@@ -180,16 +183,29 @@ class OtherDeviceReviewTest {
         assertTrue(replacement.requests.isEmpty())
     }
 
+    @Test fun anIdleReviewObservesTerminalInvalidationAndSeparateOpeningsHaveDistinctCompositionKeys() = runBlocking {
+        val model = OtherDeviceReview()
+        val reader = Reader()
+        val updates = mutableListOf<Boolean>()
+        val watching = launch(start = CoroutineStart.UNDISPATCHED) { reader.active.take(2).toList(updates) }
+        model.preview(choose(model, reader), lost)
+        reader.active.value = false
+        watching.join()
+        assertEquals(listOf(true, false), updates)
+        assertSame(DeviceReviewPage.Unavailable, model.page)
+        assertNotSame(reader.scopeKey, Reader().scopeKey)
+    }
+
     @Test fun aLostAdmissionHidesAnAlreadyDisplayedSelectionAndDiscardsAReadInFlight() = runBlocking {
         val model = OtherDeviceReview()
         val reader = Reader()
         model.preview(choose(model, reader), lost)
         val shown = model.page as DeviceReviewPage.Review
-        reader.current = false
+        reader.active.value = false
         model.reviewSelection(shown)
         assertSame(DeviceReviewPage.Unavailable, model.page)
         val changed = Reader()
-        changed.answer = { changed.current = false; plan }
+        changed.answer = { changed.active.value = false; plan }
         model.preview(choose(model, changed), lost)
         assertSame(DeviceReviewPage.Unavailable, model.page)
     }
