@@ -1645,6 +1645,14 @@
     <string name="network_api_switched_to">Imebadilishwa hadi %1$s</string>
     <string name="network_api_use_default">Tumia mtandao wa chaguomsingi</string>
     <string name="network_create_bonus_message">Mtu fulani amekualika kujiunga 🥳\\nDai bonasi yako kwa kuunda mtandao!</string>
+    <string name="network_disclosures_access">Taarifa za mtandao hazipatikani. Mmiliki au msimamizi anahitaji kifaa kinachoweza kuidhinisha mabadiliko.</string>
+    <string name="network_disclosures_ack">Thibitisha kwa niaba ya mtandao huu</string>
+    <string name="network_disclosures_empty">Hakuna taarifa za mtandao.</string>
+    <string name="network_disclosures_policy">Sera %1$s · Marekebisho %2$s · %3$s</string>
+    <string name="network_disclosures_refused">Uthibitisho umekataliwa. Pakia upya ili ukague sera ya sasa.</string>
+    <string name="network_disclosures_saved">Uthibitisho wa mtandao umehifadhiwa.</string>
+    <string name="network_disclosures_title">Taarifa za mtandao</string>
+    <string name="network_disclosures_uncertain">Huenda uthibitisho umehifadhiwa. Pakia upya ili ukague kabla ya kujaribu tena.</string>
     <string name="network_menu_badge_no_address">Hakuna anwani</string>
     <string name="network_menu_badge_not_from_here">Haifikiki kutoka hapa</string>
     <string name="network_menu_badge_shared_port">Lango linaloshirikiwa</string>

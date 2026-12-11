@@ -1645,6 +1645,14 @@
     <string name="network_api_switched_to">Geçiş yapıldı: %1$s</string>
     <string name="network_api_use_default">Varsayılan ağı kullan</string>
     <string name="network_create_bonus_message">"Biri sizi katılmaya davet etti 🥳 \nBir ağ oluşturarak bonusunuzu alın!"</string>
+    <string name="network_disclosures_access">Ağ bildirimleri kullanılamıyor. Ağ sahibi veya yönetici, değişiklikleri onaylayabilen bir cihaz kullanmalıdır.</string>
+    <string name="network_disclosures_ack">Bu ağ adına onayla</string>
+    <string name="network_disclosures_empty">Ağ bildirimi yok.</string>
+    <string name="network_disclosures_policy">İlke %1$s · Düzeltme %2$s · %3$s</string>
+    <string name="network_disclosures_refused">Onay reddedildi. Güncel ilkeyi incelemek için yeniden yükleyin.</string>
+    <string name="network_disclosures_saved">Ağ onayı kaydedildi.</string>
+    <string name="network_disclosures_title">Ağ bildirimleri</string>
+    <string name="network_disclosures_uncertain">Onay kaydedilmiş olabilir. Tekrar denemeden önce yeniden yükleyip kontrol edin.</string>
     <string name="network_menu_badge_no_address">Adres yok</string>
     <string name="network_menu_badge_not_from_here">Buradan erişilemez</string>
     <string name="network_menu_badge_shared_port">Paylaşılan bağlantı noktası</string>

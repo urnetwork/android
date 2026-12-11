@@ -1645,6 +1645,14 @@
     <string name="network_api_switched_to">已切换到 %1$s</string>
     <string name="network_api_use_default">使用默认网络</string>
     <string name="network_create_bonus_message">"有人邀请你加入 🥳 \n创建网络即可领取你的奖励！"</string>
+    <string name="network_disclosures_access">无法查看网络披露事项。所有者或管理员需要使用能够批准更改的设备。</string>
+    <string name="network_disclosures_ack">代表此网络确认</string>
+    <string name="network_disclosures_empty">没有网络披露事项。</string>
+    <string name="network_disclosures_policy">政策 %1$s · 修订版 %2$s · %3$s</string>
+    <string name="network_disclosures_refused">确认已被拒绝。请重新加载以查看当前政策。</string>
+    <string name="network_disclosures_saved">已保存网络确认。</string>
+    <string name="network_disclosures_title">网络披露事项</string>
+    <string name="network_disclosures_uncertain">确认可能已保存。请先重新加载并检查，然后再试。</string>
     <string name="network_menu_badge_no_address">无地址</string>
     <string name="network_menu_badge_not_from_here">无法从此处访问</string>
     <string name="network_menu_badge_shared_port">共享端口</string>

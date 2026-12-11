@@ -1645,6 +1645,14 @@
     <string name="network_api_switched_to">تم التبديل إلى %1$s</string>
     <string name="network_api_use_default">استخدام الشبكة الافتراضية</string>
     <string name="network_create_bonus_message">شخص ما دعاك للانضمام 🥳\\nاحصل على مكافأتك عن طريق إنشاء شبكة!</string>
+    <string name="network_disclosures_access">إفصاحات الشبكة غير متاحة. يحتاج المالك أو المشرف إلى جهاز يمكنه الموافقة على التغييرات.</string>
+    <string name="network_disclosures_ack">الإقرار نيابة عن هذه الشبكة</string>
+    <string name="network_disclosures_empty">لا توجد إفصاحات للشبكة.</string>
+    <string name="network_disclosures_policy">السياسة %1$s · المراجعة %2$s · %3$s</string>
+    <string name="network_disclosures_refused">رُفض الإقرار. أعد التحميل لمراجعة السياسة الحالية.</string>
+    <string name="network_disclosures_saved">تم حفظ إقرار الشبكة.</string>
+    <string name="network_disclosures_title">إفصاحات الشبكة</string>
+    <string name="network_disclosures_uncertain">ربما حُفظ الإقرار. أعد التحميل للتحقق قبل المحاولة مجددًا.</string>
     <string name="network_menu_badge_no_address">لا يوجد عنوان</string>
     <string name="network_menu_badge_not_from_here">غير متاح من هنا</string>
     <string name="network_menu_badge_shared_port">منفذ مشترك</string>

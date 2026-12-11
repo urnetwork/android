@@ -1645,6 +1645,14 @@
     <string name="network_api_switched_to">Passé à %1$s</string>
     <string name="network_api_use_default">Utiliser le réseau par défaut</string>
     <string name="network_create_bonus_message">Quelqu\\\'un t\\\'a invité à rejoindre 🥳\\nRéclame ton bonus en créant un réseau !</string>
+    <string name="network_disclosures_access">Les avis du réseau sont indisponibles. Le propriétaire ou un administrateur doit utiliser un appareil pouvant approuver les modifications.</string>
+    <string name="network_disclosures_ack">Confirmer au nom de ce réseau</string>
+    <string name="network_disclosures_empty">Aucun avis du réseau.</string>
+    <string name="network_disclosures_policy">Politique %1$s · Révision %2$s · %3$s</string>
+    <string name="network_disclosures_refused">Confirmation refusée. Rechargez les avis pour consulter la politique en vigueur.</string>
+    <string name="network_disclosures_saved">La confirmation du réseau a été enregistrée.</string>
+    <string name="network_disclosures_title">Avis du réseau</string>
+    <string name="network_disclosures_uncertain">La confirmation a peut-être été enregistrée. Rechargez les avis avant de réessayer.</string>
     <string name="network_menu_badge_no_address">Aucune adresse</string>
     <string name="network_menu_badge_not_from_here">Inaccessible d’ici</string>
     <string name="network_menu_badge_shared_port">Port partagé</string>

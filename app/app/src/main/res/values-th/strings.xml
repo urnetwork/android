@@ -1645,6 +1645,14 @@
     <string name="network_api_switched_to">สลับไปที่ %1$s แล้ว</string>
     <string name="network_api_use_default">ใช้เครือข่ายเริ่มต้น</string>
     <string name="network_create_bonus_message">"มีใครบางคนเชิญคุณอยู่ 🥳 \nรับรางวัลโบนัสของคุณโดยการสร้างระบบเครือข่ายสิ!"</string>
+    <string name="network_disclosures_access">คำชี้แจงของเครือข่ายไม่พร้อมใช้งาน เจ้าของหรือผู้ดูแลระบบต้องใช้อุปกรณ์ที่อนุมัติการเปลี่ยนแปลงได้</string>
+    <string name="network_disclosures_ack">รับทราบในนามของเครือข่ายนี้</string>
+    <string name="network_disclosures_empty">ไม่มีคำชี้แจงของเครือข่าย</string>
+    <string name="network_disclosures_policy">นโยบาย %1$s · ฉบับแก้ไข %2$s · %3$s</string>
+    <string name="network_disclosures_refused">การรับทราบถูกปฏิเสธ โหลดใหม่เพื่อตรวจสอบนโยบายปัจจุบัน</string>
+    <string name="network_disclosures_saved">บันทึกการรับทราบของเครือข่ายแล้ว</string>
+    <string name="network_disclosures_title">คำชี้แจงของเครือข่าย</string>
+    <string name="network_disclosures_uncertain">อาจบันทึกการรับทราบแล้ว โหลดใหม่เพื่อตรวจสอบก่อนลองอีกครั้ง</string>
     <string name="network_menu_badge_no_address">ไม่มีที่อยู่</string>
     <string name="network_menu_badge_not_from_here">เข้าถึงจากที่นี่ไม่ได้</string>
     <string name="network_menu_badge_shared_port">พอร์ตที่ใช้ร่วมกัน</string>

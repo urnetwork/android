@@ -1645,6 +1645,14 @@
     <string name="network_api_switched_to">%1$s(으)로 전환했습니다</string>
     <string name="network_api_use_default">기본 네트워크 사용</string>
     <string name="network_create_bonus_message">누군가가 당신을 초대했어요 🥳\\n네트워크를 만들어 보너스를 받아보세요!</string>
+    <string name="network_disclosures_access">네트워크 고지 사항을 볼 수 없습니다. 소유자 또는 관리자가 변경을 승인할 수 있는 기기를 사용해야 합니다.</string>
+    <string name="network_disclosures_ack">이 네트워크를 대표하여 확인</string>
+    <string name="network_disclosures_empty">네트워크 고지 사항이 없습니다.</string>
+    <string name="network_disclosures_policy">정책 %1$s · 개정 %2$s · %3$s</string>
+    <string name="network_disclosures_refused">확인이 거부되었습니다. 새로고침하여 현재 정책을 검토하세요.</string>
+    <string name="network_disclosures_saved">네트워크 확인이 저장되었습니다.</string>
+    <string name="network_disclosures_title">네트워크 고지 사항</string>
+    <string name="network_disclosures_uncertain">확인이 저장되었을 수 있습니다. 다시 시도하기 전에 새로고침하여 확인하세요.</string>
     <string name="network_menu_badge_no_address">주소 없음</string>
     <string name="network_menu_badge_not_from_here">여기서 접근 불가</string>
     <string name="network_menu_badge_shared_port">공유 포트</string>

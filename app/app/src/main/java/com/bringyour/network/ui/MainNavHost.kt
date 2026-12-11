@@ -164,6 +164,9 @@ import com.bringyour.network.ui.burner.burnerScreens
 import com.bringyour.network.ui.settings.approvals.PendingApprovalsScreen
 import com.bringyour.network.ui.settings.automaticapprovals.AutomaticApprovalsScreen
 import com.bringyour.network.ui.settings.disclosures.PersonalDisclosuresScreen
+import com.bringyour.network.ui.settings.networkdisclosures.NetworkDisclosuresScreen
+import com.bringyour.network.ui.settings.networkdisclosures.rememberNetworkDisclosureNavigation
+import com.bringyour.network.ui.settings.networkdisclosures.networkDisclosureSettingsAction
 import com.bringyour.network.ui.burner.tools.CalendarLinksScreen
 import com.bringyour.network.ui.burner.tools.CalendarLinksViewModel
 import com.bringyour.network.ui.leaderboard.AccountLeaderboardScreen
@@ -1533,6 +1536,7 @@ fun MainNavContent(
     // the row shows, which it does only in the shell
     computeBalanceViewModel: ComputeBalanceViewModel = hiltViewModel<ComputeBalanceViewModel>(),
 ) {
+    val networkDisclosureNavigation = rememberNetworkDisclosureNavigation(navController, sidecarShell)
     val isGuestNetwork by subscriptionBalanceViewModel.isGuestNetwork.collectAsState()
     LaunchedEffect(isGuestNetwork) {
         accountViewModel.setGuestNetwork(isGuestNetwork)
@@ -2031,7 +2035,7 @@ fun MainNavContent(
                     exitTransition = NavigationAnimations.exitTransition(),
                     popEnterTransition = NavigationAnimations.popEnterTransition(),
                     popExitTransition = NavigationAnimations.popExitTransition()
-                ) {
+                ) { entry ->
                     // the plan row shows the trial: its details are read again
                     // (SubscriptionStateTracker.Refresh)
                     LaunchedEffect(Unit) {
@@ -2073,6 +2077,9 @@ fun MainNavContent(
                         } else null,
                         openPersonalDisclosures = if (sidecarShell) {
                             { navController.navigate(Route.PersonalDisclosures) }
+                        } else null,
+                        openNetworkDisclosures = if (sidecarShell) {
+                            networkDisclosureSettingsAction(navController, entry, networkDisclosureNavigation)
                         } else null,
                         openCalendarLinks = if (sidecarShell) {
                             { navController.navigate(Route.CalendarLinks) }
@@ -2124,6 +2131,23 @@ fun MainNavContent(
                         PersonalDisclosuresScreen(viewModel = hiltViewModel(), onBack = { navController.popBackStack() })
                     } else {
                         LaunchedEffect(navController) { navController.popBackStack() }
+                    }
+                }
+                composable<Route.NetworkDisclosures>(
+                    enterTransition = NavigationAnimations.enterTransition(),
+                    exitTransition = NavigationAnimations.exitTransition(),
+                    popEnterTransition = NavigationAnimations.popEnterTransition(),
+                    popExitTransition = NavigationAnimations.popExitTransition()
+                ) { entry ->
+                    if (sidecarShell) {
+                        NetworkDisclosuresScreen(networkDisclosureNavigation.routeFor(entry), onBack = {
+                            if (navController.currentBackStackEntry === entry) navController.popBackStack()
+                        })
+                    } else {
+                        val currentEntry by navController.currentBackStackEntryAsState()
+                        LaunchedEffect(currentEntry, entry) {
+                            if (currentEntry === entry) navController.popBackStack()
+                        }
                     }
                 }
                 composable<Route.CalendarLinks>(

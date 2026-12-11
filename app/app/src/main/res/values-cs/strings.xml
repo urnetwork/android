@@ -1645,6 +1645,14 @@
     <string name="network_api_switched_to">Přepnuto na %1$s</string>
     <string name="network_api_use_default">Použít výchozí síť</string>
     <string name="network_create_bonus_message">"Někdo vás pozval, abyste se připojili 🥳 \nZískejte svůj bonus vytvořením sítě!"</string>
+    <string name="network_disclosures_access">Informace nejsou dostupné. Vlastník nebo správce potřebuje zařízení, které může schvalovat změny.</string>
+    <string name="network_disclosures_ack">Potvrdit za tuto síť</string>
+    <string name="network_disclosures_empty">Síť nemá žádné informace ke sdílení dat.</string>
+    <string name="network_disclosures_policy">Zásady %1$s · Revize %2$s · %3$s</string>
+    <string name="network_disclosures_refused">Potvrzení bylo odmítnuto. Načtěte znovu aktuální zásady.</string>
+    <string name="network_disclosures_saved">Potvrzení sítě bylo uloženo.</string>
+    <string name="network_disclosures_title">Informace ke sdílení dat v síti</string>
+    <string name="network_disclosures_uncertain">Potvrzení se možná uložilo. Před dalším pokusem znovu načtěte stav.</string>
     <string name="network_menu_badge_no_address">Bez adresy</string>
     <string name="network_menu_badge_not_from_here">Odsud nedostupné</string>
     <string name="network_menu_badge_shared_port">Sdílený port</string>

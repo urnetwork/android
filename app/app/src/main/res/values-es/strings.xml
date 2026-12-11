@@ -1645,6 +1645,14 @@
     <string name="network_api_switched_to">Cambiado a %1$s</string>
     <string name="network_api_use_default">Usar red predeterminada</string>
     <string name="network_create_bonus_message">¡Alguien te invitó a unirte 🥳\\n¡Reclama tu bonificación creando una red!</string>
+    <string name="network_disclosures_access">Los avisos de la red no están disponibles. El propietario o un administrador necesita un dispositivo que pueda aprobar cambios.</string>
+    <string name="network_disclosures_ack">Confirmar en nombre de esta red</string>
+    <string name="network_disclosures_empty">No hay avisos de la red.</string>
+    <string name="network_disclosures_policy">Política %1$s · Revisión %2$s · %3$s</string>
+    <string name="network_disclosures_refused">Se rechazó la confirmación. Vuelve a cargar los avisos para revisar la política actual.</string>
+    <string name="network_disclosures_saved">Se ha guardado la confirmación de la red.</string>
+    <string name="network_disclosures_title">Avisos de la red</string>
+    <string name="network_disclosures_uncertain">Es posible que se haya guardado la confirmación. Vuelve a cargar los avisos antes de intentarlo de nuevo.</string>
     <string name="network_menu_badge_no_address">Sin dirección</string>
     <string name="network_menu_badge_not_from_here">No accesible desde aquí</string>
     <string name="network_menu_badge_shared_port">Puerto compartido</string>

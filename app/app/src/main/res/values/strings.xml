@@ -1654,6 +1654,14 @@
     <string name="network_api_switched_to">Switched to %1$s</string>
     <string name="network_api_use_default">Use default network</string>
     <string name="network_create_bonus_message">"Someone invited you to join 🥳 \nClaim your bonus by creating a network!"</string>
+    <string name="network_disclosures_access">Network disclosures are unavailable. An owner or admin needs a device that can approve changes.</string>
+    <string name="network_disclosures_ack">Acknowledge for this network</string>
+    <string name="network_disclosures_empty">No network disclosures.</string>
+    <string name="network_disclosures_policy">Policy %1$s · Revision %2$s · %3$s</string>
+    <string name="network_disclosures_refused">Acknowledgment declined. Reload to review the current policy.</string>
+    <string name="network_disclosures_saved">Network acknowledgment saved.</string>
+    <string name="network_disclosures_title">Network disclosures</string>
+    <string name="network_disclosures_uncertain">The acknowledgment may have been saved. Reload to check before trying again.</string>
     <string name="network_menu_badge_no_address">No address</string>
     <string name="network_menu_badge_not_from_here">Not from here</string>
     <string name="network_menu_badge_shared_port">Shared port</string>

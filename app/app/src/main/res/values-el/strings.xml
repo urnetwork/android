@@ -1645,6 +1645,14 @@
     <string name="network_api_switched_to">Έγινε εναλλαγή σε %1$s</string>
     <string name="network_api_use_default">Χρήση προεπιλεγμένου δικτύου</string>
     <string name="network_create_bonus_message">Κάποιος σε προσκάλεσε να συμμετάσχεις 🥳\\nΔιεκδίκησε το μπόνους σου δημιουργώντας ένα δίκτυο!</string>
+    <string name="network_disclosures_access">Οι ενημερώσεις δικτύου δεν είναι διαθέσιμες. Ο κάτοχος ή ο διαχειριστής χρειάζεται συσκευή που μπορεί να εγκρίνει αλλαγές.</string>
+    <string name="network_disclosures_ack">Επιβεβαίωση για αυτό το δίκτυο</string>
+    <string name="network_disclosures_empty">Δεν υπάρχουν ενημερώσεις δικτύου.</string>
+    <string name="network_disclosures_policy">Πολιτική %1$s · Αναθεώρηση %2$s · %3$s</string>
+    <string name="network_disclosures_refused">Η επιβεβαίωση απορρίφθηκε. Φορτώστε ξανά την τρέχουσα πολιτική.</string>
+    <string name="network_disclosures_saved">Η επιβεβαίωση δικτύου αποθηκεύτηκε.</string>
+    <string name="network_disclosures_title">Ενημερώσεις δικτύου</string>
+    <string name="network_disclosures_uncertain">Η επιβεβαίωση ενδέχεται να αποθηκεύτηκε. Φορτώστε ξανά πριν προσπαθήσετε πάλι.</string>
     <string name="network_menu_badge_no_address">Χωρίς διεύθυνση</string>
     <string name="network_menu_badge_not_from_here">Μη προσβάσιμο από εδώ</string>
     <string name="network_menu_badge_shared_port">Κοινόχρηστη θύρα</string>
