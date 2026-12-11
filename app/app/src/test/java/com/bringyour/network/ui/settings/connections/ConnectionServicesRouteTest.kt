@@ -50,8 +50,10 @@ class ConnectionServicesRouteTest {
         val row = rows.substringAfter("if (openConnectedServices != null)").substringBefore("Spacer(")
         assertTrue(rows.indexOf("R.string.calendar_links_title") in 0 until rows.indexOf("if (openConnectedServices != null)"))
         assertTrue(row.contains("R.string.settings_connected_services"))
-        assertTrue(row.contains(".heightIn(min = 48.dp).focusRing()"))
-        assertTrue(row.contains("role = Role.Button, onClick = openConnectedServices"))
+        assertTrue(row.contains("SidecarSettingsRow(R.string.settings_connected_services, onClick = openConnectedServices)"))
+        val sharedRow = source("ui/settings/SettingsScreen.kt").substringAfter("private fun SidecarSettingsRow(")
+        assertTrue(sharedRow.contains(".heightIn(min = 48.dp).focusRing()"))
+        assertTrue(sharedRow.contains("role = Role.Button, onClick = onClick"))
     }
 
     @Test
@@ -86,6 +88,7 @@ class ConnectionServicesRouteTest {
         assertTrue(adapter.contains("access.memberEnrollment(sidecar)"))
         assertTrue(adapter.contains("hasAccountSignInNotice = api::hasAccountSignInNotice"))
         assertTrue(adapter.contains("enrollment::verifiedForRead"))
+        assertTrue(adapter.contains("enrollmentObserved = { enrollment.observationCurrent }"))
         val directBinding = "sidecar.connections().servicesWithDisclosures(requestedTag)"
         assertEquals(1, Regex(Regex.escape(directBinding)).findAll(adapter).count())
         val model = connectionSource("ConnectionServicesRouteModel.kt")
@@ -202,6 +205,102 @@ class ConnectionServicesRouteTest {
         runCurrent()
         worker.runQueued()
         assertEquals(1, fixture.reads)
+    }
+
+    @Test
+    fun aReplacedEnrollmentObservationDiscardsAReplyAlreadyVerifiedOnTheWorker() = runTest {
+        val worker = QueuedWorker()
+        val fixture = Fixture(this, worker = worker)
+        fixture.showChooser()
+        runCurrent()
+        worker.runQueued()
+        runCurrent()
+        worker.runQueued()
+        fixture.complete(connectionServicesCatalogueFixture())
+        worker.runQueued()
+        assertEquals(3, fixture.verifications)
+
+        fixture.enrollmentObservation = Any()
+        runCurrent()
+        assertEquals(noAdmission, fixture.state)
+        assertNull(fixture.route.screen.preview)
+        assertEquals(1, fixture.reads)
+    }
+
+    @Test
+    fun anOpenPreviewRetiresOnObservationReplacementBeforeTheNextNotification() = runTest {
+        val fixture = Fixture(this)
+        val catalogue = connectionServicesCatalogueFixture()
+        fixture.showChooser()
+        runCurrent()
+        fixture.complete(catalogue)
+        runCurrent()
+        val row = (fixture.state as ConnectionServicesState.Loaded).rows.single()
+        fixture.route.screen.openDisclosure(row)
+        runCurrent()
+        fixture.complete(catalogue)
+        runCurrent()
+        assertEquals(row, fixture.route.screen.preview)
+
+        fixture.enrollmentObservation = Any()
+        assertNull(fixture.route.screen.preview)
+        assertEquals(noAdmission, fixture.state)
+        fixture.route.screen.openDisclosure(row)
+        runCurrent()
+        assertEquals(2, fixture.reads)
+
+        fixture.enrollmentGeneration.value += 1
+        runCurrent()
+        fixture.complete(catalogue)
+        runCurrent()
+        assertEquals(decodeConnectionServices(catalogue), fixture.state)
+        assertNull(fixture.route.screen.preview)
+    }
+
+    @Test
+    fun anOpenedPreviewRetiresWhenTheNativeNoticeChangesBeforeTheAppNotification() = runTest {
+        for (unreadable in listOf(false, true)) {
+            val fixture = Fixture(this)
+            val catalogue = connectionServicesCatalogueFixture()
+            fixture.showChooser()
+            runCurrent()
+            fixture.complete(catalogue)
+            runCurrent()
+            val row = (fixture.state as ConnectionServicesState.Loaded).rows.single()
+            fixture.route.screen.openDisclosure(row)
+            runCurrent()
+            fixture.complete(catalogue)
+            runCurrent()
+            assertEquals(row, fixture.route.screen.preview)
+
+            fixture.noticeReadFails = unreadable
+            fixture.accountSignInNotice = !unreadable
+            assertNull(fixture.route.screen.preview)
+            fixture.accountSignInNotice = false
+            fixture.noticeReadFails = false
+            assertEquals(noAdmission, fixture.state)
+            fixture.route.screen.openDisclosure(row)
+            runCurrent()
+            assertEquals(2, fixture.reads)
+        }
+    }
+
+    @Test
+    fun aNativeSignedSiblingLocaleIsKeptThroughSummaryRevalidation() = runTest {
+        val fixture = Fixture(this)
+        val catalogue = connectionServicesCatalogueFixture(locale = "fr-12")
+        fixture.showChooser("fr-CA")
+        runCurrent()
+        fixture.complete(catalogue)
+        runCurrent()
+        val row = (fixture.state as ConnectionServicesState.Loaded).rows.single()
+        assertEquals("fr-12", row.disclosure.locale)
+        fixture.route.screen.openDisclosure(row)
+        runCurrent()
+        fixture.complete(catalogue)
+        runCurrent()
+        assertEquals(listOf("fr-CA", "fr-CA"), fixture.requestedTags)
+        assertEquals(row, fixture.route.screen.preview)
     }
 
     @Test
@@ -515,6 +614,7 @@ class ConnectionServicesRouteTest {
         val enrollmentGeneration = MutableStateFlow(0)
         val requests = ArrayDeque<Continuation<String>>()
         val requestedTags = mutableListOf<String>()
+        var enrollmentObservation = Any()
         var enrolled = initialEnrollment
         var signedIn = true
         var credentialCurrent = true
@@ -546,8 +646,10 @@ class ConnectionServicesRouteTest {
             if (!enrolled) return ConnectionServicesAdmission.MissingEnrollment
             val signIn = signInGeneration.value
             val generation = enrollmentGeneration.value
+            val observation = enrollmentObservation
             return ConnectionServicesAdmission.Admitted(
                 signInCurrent = { signedIn && signInGeneration.value == signIn },
+                enrollmentObserved = { enrollmentObservation === observation },
                 hasAccountSignInNotice = {
                     noticeChecks += 1
                     check(!noticeReadFails)

@@ -296,6 +296,7 @@ class ConnectionServicesDisclosureDeviceTest {
                 captureAdmission = {
                     ConnectionServicesAdmission.Admitted(
                         signInCurrent = { true },
+                        enrollmentObserved = { true },
                         hasAccountSignInNotice = { false },
                         verifiedForRead = { true },
                         readCatalogue = { tag ->
@@ -324,12 +325,12 @@ class ConnectionServicesDisclosureDeviceTest {
         const val firstPrivate = "Other items"
         const val secondPrivate = "Account credentials"
         val zetaService = """
-            {"id":"zeta","name":"$zetaName","features":[{"name":"read","words":"$readWords"},{"name":"add","words":"$addWords"}],
+            {"id":"zeta","name":"$zetaName","policy_version":742,"features":[{"name":"read","words":"$readWords"},{"name":"add","words":"$addWords"}],
              "disclosure":{"id":"connect:zeta","version":2,"revision":0,"locale":"en","summary":"$zetaSummary",
                            "exposed":["$firstExposed","$secondExposed"],"private":["$firstPrivate","$secondPrivate"]}}
         """.trimIndent()
         val alphaService = """
-            {"id":"alpha","name":"Alpha","features":[{"name":"read","words":"Read selected notes"}],
+            {"id":"alpha","name":"Alpha","policy_version":742,"features":[{"name":"read","words":"Read selected notes"}],
              "disclosure":{"id":"connect:alpha","version":2,"revision":0,"locale":"en","summary":"$alphaSummary",
                            "exposed":[],"private":[]}}
         """.trimIndent()

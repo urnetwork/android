@@ -203,7 +203,7 @@ class ConnectionServicesScreenModelTest {
         model.show()
         assertEquals(ConnectionServicesState.Loading, model.state)
         runCurrent()
-        reader.complete("""[{"id":"zeta","name":"Zeta","features":[{"name":"read","words":"Read items"}]}]""")
+        reader.complete("""[{"id":"zeta","name":"Zeta","policy_version":742,"features":[{"name":"read","words":"Read items"}]}]""")
         runCurrent()
         assertEquals(ConnectionServicesState.Unavailable.InvalidCatalogue, model.state)
         model.retry()
@@ -257,8 +257,9 @@ class ConnectionServicesScreenModelTest {
     }
 
     @Test
-    fun aChangedRevisionOrTextRequiresAFreshTap() = runTest {
+    fun aChangedPolicyRevisionOrTextRequiresAFreshTap() = runTest {
         for (replacement in listOf(
+            connectionServicesCatalogueFixture(policyVersion = 743uL),
             connectionServicesCatalogueFixture(revision = 1),
             connectionServicesCatalogueFixture(summary = "New signed wording"),
         )) {
@@ -380,6 +381,7 @@ class ConnectionServicesScreenModelTest {
                     "Zeta",
                     listOf(ConnectionServiceFeature("read", "Read items")),
                     ConnectionServiceDisclosure("connect:zeta", 2u, 0u, "en", "Zeta disclosure", emptyList(), emptyList()),
+                    742uL,
                 ),
             ),
         )

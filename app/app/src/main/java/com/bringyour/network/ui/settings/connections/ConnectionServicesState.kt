@@ -2,8 +2,6 @@ package com.bringyour.network.ui.settings.connections
 
 import com.bringyour.network.sidecar.SidecarHostState
 import com.bringyour.network.sidecar.SidecarJson
-import java.util.IllformedLocaleException
-import java.util.Locale
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
@@ -28,6 +26,7 @@ internal data class ConnectionServiceRow(
     val name: String,
     val features: List<ConnectionServiceFeature>,
     val disclosure: ConnectionServiceDisclosure,
+    val policyVersion: ULong,
 )
 
 /** The signed disclosure as it accompanied this one service in the verified catalogue. */
@@ -57,10 +56,14 @@ internal fun decodeConnectionServices(catalogueJson: String): ConnectionServices
         val id = service.requiredString("id") ?: return invalid
         val name = service.requiredString("name") ?: return invalid
         val features = service.features() ?: return invalid
+        val policyVersion = (service["policy_version"] as? JsonPrimitive)?.takeUnless { it.isString }
+            ?.content?.toULongOrNull()?.takeIf { it > 0uL } ?: return invalid
         if (!serviceIds.add(id)) return invalid
         val disclosure = (service["disclosure"] as? JsonObject)?.disclosure(id) ?: return invalid
-        ConnectionServiceRow(id, name, features, disclosure)
+        ConnectionServiceRow(id, name, features, disclosure, policyVersion)
     }
+    val firstVersion = rows.first().policyVersion
+    if (rows.any { it.policyVersion != firstVersion }) return invalid
     return ConnectionServicesState.Loaded(rows)
 }
 
@@ -81,18 +84,15 @@ private fun JsonObject.disclosure(serviceId: String): ConnectionServiceDisclosur
     val id = requiredString("id")?.takeIf { it == "connect:$serviceId" } ?: return null
     val version = requiredUnsigned("version")?.takeIf { it > 0u } ?: return null
     val revision = requiredUnsigned("revision") ?: return null
-    val locale = requiredString("locale")?.takeIf { it.isLanguageTag() } ?: return null
+    val locale = requiredString("locale")?.takeIf { signedLocale.matches(it) } ?: return null
     val summary = requiredString("summary") ?: return null
     val exposed = requiredLines("exposed") ?: return null
     val privateLines = requiredLines("private") ?: return null
     return ConnectionServiceDisclosure(id, version, revision, locale, summary, exposed, privateLines)
 }
 
-private fun String.isLanguageTag(): Boolean = try {
-    Locale.Builder().setLanguageTag(this).build().language.isNotEmpty()
-} catch (_: IllformedLocaleException) {
-    false
-}
+// The signed policy's locale grammar includes native sibling tags such as fr-12.
+private val signedLocale = Regex("[a-z]{2,3}(-[A-Za-z0-9]{2,8})*")
 
 private fun JsonObject.requiredString(field: String): String? = (get(field) as? JsonPrimitive)?.requiredString()
 

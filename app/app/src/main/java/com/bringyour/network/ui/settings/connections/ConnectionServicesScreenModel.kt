@@ -24,7 +24,9 @@ internal class ConnectionServicesSource(
     val isCurrent: () -> Boolean,
     val canPublish: () -> Boolean = { true },
     val read: suspend () -> ConnectionServicesState,
-)
+) {
+    fun canPresent() = isCurrent() && canPublish() && isCurrent()
+}
 
 /** The route calls show on resume and hide on pause or disposal. The model's scope runs on Main. */
 @MainThread
@@ -38,17 +40,23 @@ internal class ConnectionServicesScreenModel(private val scope: CoroutineScope) 
     val state: ConnectionServicesState
         get() {
             val published = publishedState
-            return if (source?.isCurrent() == false) idleState() else published
+            val owner = source ?: return published
+            val current = when (published) {
+                is ConnectionServicesState.Loaded, ConnectionServicesState.Empty, is ConnectionServicesState.Unavailable ->
+                    owner.canPresent()
+                else -> owner.isCurrent()
+            }
+            return if (current) published else idleState()
         }
 
     val preview: ConnectionServiceRow?
         get() = (disclosureSelection as? DisclosureSelection.Preview)?.row?.takeIf {
-            source?.isCurrent() == true
+            source?.canPresent() == true
         }
 
     val revalidatingServiceId: String?
         get() = (disclosureSelection as? DisclosureSelection.Revalidating)?.row?.id?.takeIf {
-            source?.isCurrent() == true
+            source?.canPresent() == true
         }
 
     private var host: SidecarHostState = SidecarHostState.Off
@@ -139,7 +147,7 @@ internal class ConnectionServicesScreenModel(private val scope: CoroutineScope) 
                 null
             }
             if (pending !== request) return@launch
-            val canPublish = isActive && currentSource.isCurrent() && currentSource.canPublish()
+            val canPublish = isActive && currentSource.canPresent()
             if (pending !== request) return@launch
             if (!canPublish || !isActive || !currentSource.isCurrent()) {
                 clearResult()

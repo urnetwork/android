@@ -18,8 +18,8 @@ class ConnectionServicesStateTest {
         assertEquals(
             ConnectionServicesState.Loaded(
                 listOf(
-                    ConnectionServiceRow("zeta", "Zeta", features, frenchDisclosure("zeta", "Texte de Zeta.")),
-                    ConnectionServiceRow("alpha", "Alpha", features, frenchDisclosure("alpha", "Texte d’Alpha.")),
+                    ConnectionServiceRow("zeta", "Zeta", features, frenchDisclosure("zeta", "Texte de Zeta."), 742uL),
+                    ConnectionServiceRow("alpha", "Alpha", features, frenchDisclosure("alpha", "Texte d’Alpha."), 742uL),
                 ),
             ),
             decodeConnectionServices(json),
@@ -45,7 +45,7 @@ class ConnectionServicesStateTest {
     @Test
     fun malformedJsonAndNonArrayRootsAreUnavailable() {
         listOf("", "[{", "[] {}", "[{},]", """{"services":[]}""", "\"[]\"", "null", "[null]").forEach(::assertInvalid)
-        assertInvalid("""[{"id":"zeta","name":"Zeta","features":$featuresJson,"extra":undefined}]""")
+        assertInvalid("""[{"id":"zeta","name":"Zeta","policy_version":742,"features":$featuresJson,"extra":undefined}]""")
         assertInvalid(serviceWithFeature("{\"name\":\"read\",\"words\":\"Read\nitems\"}"))
     }
 
@@ -53,12 +53,13 @@ class ConnectionServicesStateTest {
     fun aRepeatedUnknownFieldCannotHideAnInvalidLiteral() {
         val valid = jsonObject(disclosureFields("zeta"))
         val disclosure = valid.dropLast(1) + ""","extra":undefined,"extra":null}"""
-        assertInvalid("""[{"id":"zeta","name":"Zeta","features":$featuresJson,"disclosure":$disclosure}]""")
+        assertInvalid("""[{"id":"zeta","name":"Zeta","policy_version":742,"features":$featuresJson,"disclosure":$disclosure}]""")
     }
 
     @Test
     fun serviceFieldsMustBePresentNonBlankAndCorrectlyTyped() {
         val valid = mapOf(
+            "policy_version" to "742",
             "id" to "\"zeta\"",
             "name" to "\"Zeta\"",
             "features" to featuresJson,
@@ -96,6 +97,22 @@ class ConnectionServicesStateTest {
     }
 
     @Test
+    fun acceptsOnlyOneCompleteUnsignedPolicyVersionAcrossTheCatalogue() {
+        val row = serviceJson()
+        val version = "\"policy_version\":742"
+        val valid = "[$row]"
+        val maximum = decodeConnectionServices(valid.replace(version, "\"policy_version\":${ULong.MAX_VALUE}"))
+            as ConnectionServicesState.Loaded
+        assertEquals(ULong.MAX_VALUE, maximum.rows.single().policyVersion)
+        assertInvalid(valid.replace("$version, ", ""))
+        for (value in listOf("0", "-1", "1.5", "\"742\"", "18446744073709551616", "null")) {
+            assertInvalid(valid.replace(version, "\"policy_version\":$value"))
+        }
+        val changed = serviceJson("alpha", "Alpha").replace(version, "\"policy_version\":743")
+        assertInvalid("[$row,$changed]")
+    }
+
+    @Test
     fun unknownFieldsAreIgnoredAndSignedTextIsPreserved() {
         val disclosure = jsonObject(disclosureFields("zeta") + ("summary" to "\" Texte signé. \""))
         val json = """
@@ -116,6 +133,7 @@ class ConnectionServicesStateTest {
                         "Zeta",
                         listOf(ConnectionServiceFeature("read", " Read  items & \"notes\". ")),
                         frenchDisclosure("zeta", " Texte signé. "),
+                        742uL,
                     ),
                 ),
             ),
@@ -138,7 +156,7 @@ class ConnectionServicesStateTest {
             alpha + ("summary" to "true"),
             alpha - "locale",
             alpha + ("locale" to "\"fr_CA\""),
-            alpha + ("locale" to "\"und\""),
+            alpha + ("locale" to "\"f\""),
             alpha + ("locale" to "\"fr--CA\""),
             alpha - "exposed",
             alpha - "private",
@@ -192,7 +210,7 @@ class ConnectionServicesStateTest {
         features: String = featuresJson,
         disclosure: Map<String, String>? = disclosureFields(id),
     ): String = jsonObject(
-        mapOf("id" to "\"$id\"", "name" to "\"$name\"", "features" to features) +
+        mapOf("id" to "\"$id\"", "name" to "\"$name\"", "features" to features, "policy_version" to "742") +
             (disclosure?.let { mapOf("disclosure" to jsonObject(it)) } ?: emptyMap()),
     )
 
@@ -219,9 +237,10 @@ internal fun connectionServicesCatalogueFixture(
     revision: Int = 0,
     serviceId: String = "zeta",
     serviceName: String = "Zeta",
+    policyVersion: ULong = 742uL,
 ): String = """
     [{
-      "id":"$serviceId","name":"$serviceName","features":[{"name":"read","words":"Read items"}],
+      "id":"$serviceId","name":"$serviceName","policy_version":$policyVersion,"features":[{"name":"read","words":"Read items"}],
       "disclosure":{"id":"connect:$serviceId","version":2,"revision":$revision,"locale":"$locale",
         "summary":"$summary","exposed":[],"private":[]}
     }]

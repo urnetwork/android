@@ -26,6 +26,7 @@ internal sealed interface ConnectionServicesAdmission {
     /** Main checks the app scope and in-memory notice. Enrollment verification and reading use the worker. */
     class Admitted(
         val signInCurrent: () -> Boolean,
+        val enrollmentObserved: () -> Boolean,
         val hasAccountSignInNotice: () -> Boolean,
         val verifiedForRead: () -> Boolean,
         val readCatalogue: suspend (requestedTag: String) -> String,
@@ -139,7 +140,9 @@ internal class ConnectionServicesRouteModel<Handle : Any>(
         requestedTag: String,
     ): ConnectionServicesSource {
         val retired = AtomicBoolean(false)
-        val isCurrent = { !retired.get() && current(scope) && admission.signInCurrent() }
+        val isCurrent = {
+            !retired.get() && current(scope) && admission.signInCurrent() && admission.enrollmentObserved()
+        }
         val canPublish = {
             // The SDK can set the notice before the app's sign-in listener runs on Main.
             val admitted = runCatching { !admission.hasAccountSignInNotice() }.getOrDefault(false)
@@ -172,7 +175,7 @@ internal class ConnectionServicesRouteModel<Handle : Any>(
             sidecars.value === scope.sidecar && admissionEpoch.value === scope.admissionEpoch
 
     private fun ConnectionServicesAdmission.Admitted.verified(): Boolean = try {
-        verifiedForRead()
+        enrollmentObserved() && verifiedForRead() && enrollmentObserved()
     } catch (cancelled: CancellationException) {
         throw cancelled
     } catch (_: Exception) {

@@ -31,6 +31,7 @@ class ConnectionServicesViewModel @Inject constructor(
                 ?: return@capture ConnectionServicesAdmission.MissingEnrollment
             ConnectionServicesAdmission.Admitted(
                 signInCurrent = { signIn.current },
+                enrollmentObserved = { enrollment.observationCurrent },
                 hasAccountSignInNotice = api::hasAccountSignInNotice,
                 verifiedForRead = enrollment::verifiedForRead,
                 readCatalogue = { requestedTag -> sidecar.connections().servicesWithDisclosures(requestedTag) },
