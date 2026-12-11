@@ -22,8 +22,16 @@ internal interface PendingApprovalsSource {
 internal class PendingApprovalSnapshot(
     val inventory: PendingApprovalInventory,
     val previousReviewCurrent: Boolean,
-    val stillCurrent: () -> Boolean,
-)
+    private val verify: () -> Boolean,
+) {
+    private var retired = false
+
+    fun stillCurrent(): Boolean {
+        if (!retired && verify()) return true
+        retired = true
+        return false
+    }
+}
 
 internal data class PendingApprovalSettings(val refreshMillis: Long) {
     companion object {
@@ -35,7 +43,7 @@ internal sealed interface ApprovalsPage {
     data class Host(val state: SidecarHostState) : ApprovalsPage
     data object Loading : ApprovalsPage
     data object Unavailable : ApprovalsPage
-    data class Inbox(val inventory: PendingApprovalInventory) : ApprovalsPage {
+    data class Inbox(val inventory: PendingApprovalInventory, val detail: ApprovalReview? = null) : ApprovalsPage {
         val rows get() = inventory.authority.orEmpty()
     }
 }
@@ -52,16 +60,19 @@ internal class PendingApprovalsModel(
     private var reads: Job? = null
     private var changes: Channel<Unit>? = null
     private var owned by mutableStateOf<ApprovalsPage>(ApprovalsPage.Loading, referentialEqualityPolicy())
-    val page get() = owned.takeIf { origin?.current() != false } ?: ApprovalsPage.Unavailable
+    val page: ApprovalsPage get() {
+        val shown = owned
+        if (origin?.current() == false || shown is ApprovalsPage.Inbox && published?.stillCurrent() != true) {
+            return ApprovalsPage.Unavailable
+        }
+        return shown
+    }
 
-    var review by mutableStateOf<ApprovalReview?>(null)
-        private set
     var changed by mutableStateOf(false)
         private set
 
     fun clear(next: ApprovalsPage) {
         session.active = false
-        back()
         reads?.cancel()
         changes?.close()
         changes = null
@@ -87,23 +98,19 @@ internal class PendingApprovalsModel(
                 if (!lease.active) break
                 published = null
                 if (!source.current()) {
-                    back()
                     owned = ApprovalsPage.Unavailable
                     break
                 }
                 if (snapshot == null || !snapshot.stillCurrent()) {
-                    back()
                     owned = ApprovalsPage.Unavailable
                 } else {
                     val inventory = snapshot.inventory
                     val rows = inventory.authority.orEmpty()
-                    val selected = review?.item
-                    if (selected != null && (!snapshot.previousReviewCurrent || !rows.matches(selected))) {
-                        back()
-                        changed = true
-                    }
+                    val detail = (owned as? ApprovalsPage.Inbox)?.detail
+                    val retained = detail?.takeIf { snapshot.previousReviewCurrent && rows.matches(it.item) }
+                    if (detail != null && retained == null) changed = true
                     published = snapshot
-                    owned = ApprovalsPage.Inbox(inventory)
+                    owned = ApprovalsPage.Inbox(inventory, retained)
                 }
             }
         }
@@ -112,31 +119,30 @@ internal class PendingApprovalsModel(
     fun reload() { changes?.trySend(Unit) }
 
     fun open(row: PendingApproval) {
-        val inbox = page as? ApprovalsPage.Inbox ?: return
-        if (inbox.rows.none { it === row }) return
+        val inbox = owned as? ApprovalsPage.Inbox ?: return
+        if (origin?.current() != true || inbox.rows.none { it === row }) return
         if (published?.stillCurrent() != true) {
-            back()
             published = null
             owned = ApprovalsPage.Unavailable
             reload()
             return
         }
-        back()
         changed = false
-        review = ApprovalReview(row)
+        owned = inbox.copy(detail = ApprovalReview(row))
     }
 
     fun back(): Boolean {
-        val wasOpen = review != null
-        review = null
-        return wasOpen
+        val inbox = owned as? ApprovalsPage.Inbox ?: return false
+        if (inbox.detail == null) return false
+        owned = inbox.copy(detail = null)
+        return true
     }
 
     fun selectEvent(item: PendingApproval, index: Long) {
-        val current = review ?: return
         val inbox = page as? ApprovalsPage.Inbox ?: return
+        val current = inbox.detail ?: return
         if (current.item != item || !inbox.rows.matches(item) ||
             !item.canSelectEvents || item.calendar?.events?.none { it.index == index } != false) return
-        review = current.copy(selected = if (index in current.selected) current.selected - index else current.selected + index)
+        owned = inbox.copy(detail = current.copy(selected = if (index in current.selected) current.selected - index else current.selected + index))
     }
 }

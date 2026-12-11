@@ -53,7 +53,7 @@ internal fun PendingApprovalsScreen(viewModel: PendingApprovalsViewModel, onBack
     }
     val model = viewModel.model
     val page = model.page
-    val review = model.review.takeIf { page is ApprovalsPage.Inbox }
+    val review = (page as? ApprovalsPage.Inbox)?.detail
     BackHandler(enabled = review != null) { model.back() }
     Scaffold(topBar = {
         CenterAlignedTopAppBar(title = { Text(stringResource(R.string.settings_pending_approvals)) }, navigationIcon = {

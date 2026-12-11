@@ -10,6 +10,7 @@ import org.junit.Test
 
 @OptIn(ExperimentalCoroutinesApi::class)
 class PendingApprovalsTest {
+    private val PendingApprovalsModel.detail get() = (page as? ApprovalsPage.Inbox)?.detail
     private val member = "00000000-1111-2222-3333-000000000001"
     private val other = "00000000-1111-2222-3333-000000000002"
     private val admission = PendingApproval("00000000-1111-2222-3333-000000000003", "admission", other, member,
@@ -67,15 +68,15 @@ class PendingApprovalsTest {
         runCurrent()
         model.open(request)
         model.selectEvent(request, 0)
-        assertEquals(setOf(1L), model.review!!.selected)
+        assertEquals(setOf(1L), model.detail!!.selected)
         model.selectEvent(request, 1)
-        assertTrue(model.review!!.selected.isEmpty())
+        assertTrue(model.detail!!.selected.isEmpty())
         model.clear(ApprovalsPage.Loading)
         model.reload()
         advanceTimeBy(120_000)
         runCurrent()
         assertEquals(1, source.reads)
-        assertNull(model.review)
+        assertNull(model.detail)
         assertEquals(ApprovalsPage.Loading, model.page)
     }
 
@@ -89,7 +90,7 @@ class PendingApprovalsTest {
         model.reload()
         runCurrent()
         assertNull((model.page as ApprovalsPage.Inbox).inventory.authority)
-        assertNull(model.review)
+        assertNull(model.detail)
         source.readable = false
         model.reload()
         runCurrent()
@@ -108,23 +109,39 @@ class PendingApprovalsTest {
         model.attach(source)
         runCurrent()
         model.open(admission)
-        assertEquals(admission, model.review!!.item)
+        assertEquals(admission, model.detail!!.item)
         val replacement = admission.copy()
         source.rows = listOf(replacement)
         source.previousCurrent = false
         model.reload()
         runCurrent()
-        assertNull(model.review)
+        assertNull(model.detail)
         assertTrue(model.changed)
         model.open(admission)
-        assertNull(model.review)
+        assertNull(model.detail)
         model.open(replacement)
-        assertEquals(replacement, model.review!!.item)
+        assertEquals(replacement, model.detail!!.item)
         source.currentAtPublication = false
         model.reload()
         runCurrent()
         assertEquals(ApprovalsPage.Unavailable, model.page)
-        assertNull(model.review)
+        assertNull(model.detail)
+        model.clear(ApprovalsPage.Loading)
+    }
+
+    @Test fun anOpenDetailRetiresOnTheNextRenderEvenBeforeAnotherPollOrTap() = runTest {
+        val model = PendingApprovalsModel(this, StandardTestDispatcher(testScheduler))
+        val source = Source()
+        model.attach(source)
+        runCurrent()
+        model.open(admission)
+        assertEquals(admission, model.detail!!.item)
+        source.currentAtPublication = false
+        assertEquals(ApprovalsPage.Unavailable, model.page)
+        assertNull(model.detail)
+        source.currentAtPublication = true
+        assertEquals(ApprovalsPage.Unavailable, model.page)
+        assertEquals(1, source.reads)
         model.clear(ApprovalsPage.Loading)
     }
 
@@ -135,7 +152,7 @@ class PendingApprovalsTest {
         runCurrent()
         source.currentAtPublication = false
         model.open(admission)
-        assertNull(model.review)
+        assertNull(model.detail)
         assertEquals(ApprovalsPage.Unavailable, model.page)
         runCurrent()
         assertEquals(2, source.reads)
@@ -159,7 +176,7 @@ class PendingApprovalsTest {
         assertEquals(ApprovalsPage.Unavailable, model.page)
         model.reload()
         runCurrent()
-        assertNull(model.review)
+        assertNull(model.detail)
         val readsAfterRetirement = source.reads
         advanceTimeBy(300)
         runCurrent()
