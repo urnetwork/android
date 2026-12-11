@@ -39,7 +39,8 @@ class PersonalDisclosuresTest {
             check(admitted && readable)
             val receiptId = ++reviewCount
             val snapshot = row.copy()
-            val catalogue = PersonalDisclosures(listOf(snapshot), false, version)
+            val rows = listOf(snapshot).filter { it.scope == "person" }
+            val catalogue = PersonalDisclosures(rows, snapshot.scope !in setOf("person", "network"), version)
             fun stamp(shown: PersonalDisclosure, active: () -> Boolean, act: String) {
                 check(active() && shown === snapshot && row.sameText(shown))
                 writes += act
@@ -199,6 +200,28 @@ class PersonalDisclosuresTest {
     }
 
     @Test
+    fun unknownCoverageAfterAnUncertainActWithdrawsTheRowAndItsConsentControl() = runTest {
+        val source = Source(first)
+        val model = screen(source)
+        model.presented(details(model))
+        runCurrent()
+        val original = (model.state as PersonalDisclosuresState.Detail).shown
+        source.afterAct = {
+            source.row = source.row.copy(scope = "", acknowledged = 0, covered = false)
+            error("member vault coverage unavailable after dispatch")
+        }
+        model.acknowledge(original)
+        runCurrent()
+        val actual = (model.state as PersonalDisclosuresState.List).catalogue
+        assertTrue(actual.scopeUnavailable)
+        assertTrue(actual.rows.isEmpty())
+        model.select(original)
+        model.acknowledge(original)
+        runCurrent()
+        assertEquals(listOf("open", "ack"), source.writes)
+    }
+
+    @Test
     fun aReopenedScreenReadsAfterAnAlreadyDispatchedAcknowledgmentHasReturned() = runBlocking {
         val worker = Executors.newFixedThreadPool(2).asCoroutineDispatcher()
         val entered = CountDownLatch(1)
@@ -280,6 +303,9 @@ class PersonalDisclosuresTest {
         val catalogue = personalDisclosures(list("$network,$item,$unknown"), "de-DE")
         assertEquals(listOf("harness:one"), catalogue.rows.map { it.id })
         assertTrue(catalogue.scopeUnavailable)
+        val missingScope = personalDisclosures(list(item.replace("\"scope\":\"person\",", "")), "de-DE")
+        assertTrue(missingScope.rows.isEmpty())
+        assertTrue(missingScope.scopeUnavailable)
         assertEquals("pt-BR", personalDisclosures(list(item.replace("\"en\"", "\"pt-BR\""), locale = "pt-PT"), "pt-PT").rows.single().locale)
         assertTrue(personalDisclosures(list(""), "de-DE").rows.isEmpty())
         for (invalid in listOf(list("", policy = 0), list("$item,$item"), list(item, locale = "ja"),
