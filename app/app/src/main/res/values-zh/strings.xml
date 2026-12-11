@@ -2063,9 +2063,13 @@
     <string name="settings_approvals_recorded">决定已记录</string>
     <string name="settings_auto_approval_acknowledged">已确认阅读第 %1$s 版披露说明。</string>
     <string name="settings_auto_approval_ask">每次询问</string>
+    <string name="settings_auto_approval_check_result">请检查当前偏好设置，确认更改是否已保存。</string>
+    <string name="settings_auto_approval_new">新偏好设置</string>
     <string name="settings_auto_approval_preference">当前偏好设置</string>
     <string name="settings_auto_approval_read_only">此偏好设置为只读。</string>
     <string name="settings_auto_approval_review">查看披露说明</string>
+    <string name="settings_auto_approval_review_changed">请再次查看当前偏好设置。其值或披露说明可能已更改。</string>
+    <string name="settings_auto_approval_revision">%1$s，修订 %2$s</string>
     <string name="settings_auto_approval_title">自动批准</string>
     <string name="settings_auto_approval_unacknowledged">尚未确认阅读第 %1$s 版披露说明。</string>
     <string name="settings_calendar_all_day">全天</string>

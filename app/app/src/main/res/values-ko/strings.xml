@@ -2063,9 +2063,13 @@
     <string name="settings_approvals_recorded">결정이 기록되었습니다</string>
     <string name="settings_auto_approval_acknowledged">안내문 버전 %1$s을 확인했습니다.</string>
     <string name="settings_auto_approval_ask">매번 확인</string>
+    <string name="settings_auto_approval_check_result">변경 사항이 저장되었는지 현재 설정을 확인하세요.</string>
+    <string name="settings_auto_approval_new">새 설정</string>
     <string name="settings_auto_approval_preference">현재 설정</string>
     <string name="settings_auto_approval_read_only">이 설정은 읽기 전용입니다.</string>
     <string name="settings_auto_approval_review">안내문 검토</string>
+    <string name="settings_auto_approval_review_changed">현재 설정을 다시 검토하세요. 값이나 안내문이 변경되었을 수 있습니다.</string>
+    <string name="settings_auto_approval_revision">%1$s, 개정 %2$s</string>
     <string name="settings_auto_approval_title">자동 승인</string>
     <string name="settings_auto_approval_unacknowledged">안내문 버전 %1$s을 아직 확인하지 않았습니다.</string>
     <string name="settings_calendar_all_day">종일</string>

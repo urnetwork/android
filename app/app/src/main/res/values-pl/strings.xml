@@ -2063,9 +2063,13 @@
     <string name="settings_approvals_recorded">Zapisano decyzję</string>
     <string name="settings_auto_approval_acknowledged">Potwierdzono zapoznanie się z informacją w wersji %1$s.</string>
     <string name="settings_auto_approval_ask">Pytaj za każdym razem</string>
+    <string name="settings_auto_approval_check_result">Sprawdź bieżące ustawienie, aby zobaczyć, czy zmiana została zapisana.</string>
+    <string name="settings_auto_approval_new">Nowe ustawienie</string>
     <string name="settings_auto_approval_preference">Bieżące ustawienie</string>
     <string name="settings_auto_approval_read_only">To ustawienie jest tylko do odczytu.</string>
     <string name="settings_auto_approval_review">Przejrzyj informacje</string>
+    <string name="settings_auto_approval_review_changed">Sprawdź ponownie bieżące ustawienie. Jego wartość lub treść informacji mogła się zmienić.</string>
+    <string name="settings_auto_approval_revision">%1$s, rewizja %2$s</string>
     <string name="settings_auto_approval_title">Automatyczne zatwierdzanie</string>
     <string name="settings_auto_approval_unacknowledged">Nie potwierdzono zapoznania się z informacją w wersji %1$s.</string>
     <string name="settings_calendar_all_day">Cały dzień</string>

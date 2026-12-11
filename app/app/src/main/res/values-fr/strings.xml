@@ -2063,9 +2063,13 @@
     <string name="settings_approvals_recorded">Décision enregistrée</string>
     <string name="settings_auto_approval_acknowledged">La lecture de la notice version %1$s a été confirmée.</string>
     <string name="settings_auto_approval_ask">Toujours demander</string>
+    <string name="settings_auto_approval_check_result">Vérifiez la préférence actuelle pour savoir si la modification a été enregistrée.</string>
+    <string name="settings_auto_approval_new">Nouvelle préférence</string>
     <string name="settings_auto_approval_preference">Préférence actuelle</string>
     <string name="settings_auto_approval_read_only">Cette préférence est en lecture seule.</string>
     <string name="settings_auto_approval_review">Consulter les notices</string>
+    <string name="settings_auto_approval_review_changed">Vérifiez à nouveau la préférence actuelle. Sa valeur ou la notice a peut-être changé.</string>
+    <string name="settings_auto_approval_revision">%1$s, révision %2$s</string>
     <string name="settings_auto_approval_title">Approbations automatiques</string>
     <string name="settings_auto_approval_unacknowledged">La lecture de la notice version %1$s n’a pas été confirmée.</string>
     <string name="settings_calendar_all_day">Toute la journée</string>
