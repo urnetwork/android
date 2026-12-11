@@ -2063,11 +2063,16 @@
     <string name="settings_approval_position">Pozycja w dzienniku</string>
     <string name="settings_approval_proposal">ID propozycji</string>
     <string name="settings_approval_uses">Liczba użyć</string>
+    <string name="settings_approvals_authority">Zatwierdzenia organu</string>
     <string name="settings_approvals_changed">Pozycja zmieniła się lub nie udało się jej zweryfikować. Sprawdź aktualną listę.</string>
     <string name="settings_approvals_confirm">Potwierdzić tę decyzję?</string>
-    <string name="settings_approvals_empty">To urządzenie nie zwróciło żadnych oczekujących pozycji.</string>
+    <string name="settings_approvals_details_unavailable">Szczegóły weryfikacji są niedostępne.</string>
+    <string name="settings_approvals_directory_unavailable">Zatwierdzenia z katalogu są niedostępne.</string>
+    <string name="settings_approvals_empty">Brak oczekujących zatwierdzeń organu.</string>
+    <string name="settings_approvals_no_directory">W tej sieci nie ma aktywnego katalogu.</string>
     <string name="settings_approvals_presence">To żądanie wymaga urządzenia z kluczem potwierdzającym obecność.</string>
     <string name="settings_approvals_read_only">Tutaj tę pozycję można tylko wyświetlić.</string>
+    <string name="settings_approvals_record_unavailable">Zatwierdzenia z rejestru są niedostępne.</string>
     <string name="settings_approvals_recorded">Zapisano decyzję</string>
     <string name="settings_auto_approval_acknowledged">Potwierdzono zapoznanie się z informacją w wersji %1$s.</string>
     <string name="settings_auto_approval_ask">Pytaj za każdym razem</string>

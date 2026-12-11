@@ -2063,11 +2063,16 @@
     <string name="settings_approval_position">ตำแหน่งในบันทึก</string>
     <string name="settings_approval_proposal">รหัสข้อเสนอ</string>
     <string name="settings_approval_uses">จำนวนครั้งที่ใช้</string>
+    <string name="settings_approvals_authority">การอนุมัติของหน่วยงานที่มีอำนาจ</string>
     <string name="settings_approvals_changed">รายการเปลี่ยนไปหรือยืนยันไม่ได้ โปรดตรวจสอบรายการปัจจุบัน</string>
     <string name="settings_approvals_confirm">ยืนยันการตัดสินใจนี้ไหม</string>
-    <string name="settings_approvals_empty">อุปกรณ์นี้ไม่ได้ส่งรายการที่รอการอนุมัติกลับมา</string>
+    <string name="settings_approvals_details_unavailable">ดูรายละเอียดการตรวจสอบไม่ได้</string>
+    <string name="settings_approvals_directory_unavailable">ดูการอนุมัติจากไดเรกทอรีไม่ได้</string>
+    <string name="settings_approvals_empty">ไม่มีรายการรออนุมัติจากหน่วยงานที่มีอำนาจ</string>
+    <string name="settings_approvals_no_directory">ไม่มีไดเรกทอรีที่ใช้งานอยู่ในเครือข่ายนี้</string>
     <string name="settings_approvals_presence">คำขอนี้ต้องใช้อุปกรณ์ที่มีคีย์ยืนยันการแสดงตน</string>
     <string name="settings_approvals_read_only">คุณดูรายการนี้ได้อย่างเดียวที่นี่</string>
+    <string name="settings_approvals_record_unavailable">ดูการอนุมัติจากบันทึกไม่ได้</string>
     <string name="settings_approvals_recorded">บันทึกการตัดสินใจแล้ว</string>
     <string name="settings_auto_approval_acknowledged">รับทราบคำชี้แจงฉบับ %1$s แล้ว</string>
     <string name="settings_auto_approval_ask">ถามทุกครั้ง</string>

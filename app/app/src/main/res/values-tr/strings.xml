@@ -2063,11 +2063,16 @@
     <string name="settings_approval_position">Günlük konumu</string>
     <string name="settings_approval_proposal">Öneri kimliği</string>
     <string name="settings_approval_uses">Kullanım sayısı</string>
+    <string name="settings_approvals_authority">Yetkili merci onayları</string>
     <string name="settings_approvals_changed">Öğe değişti veya doğrulanamadı. Güncel listeyi gözden geçirin.</string>
     <string name="settings_approvals_confirm">Bu karar onaylansın mı?</string>
-    <string name="settings_approvals_empty">Bu cihaz bekleyen öğe döndürmedi.</string>
+    <string name="settings_approvals_details_unavailable">İnceleme ayrıntıları kullanılamıyor.</string>
+    <string name="settings_approvals_directory_unavailable">Dizin onayları kullanılamıyor.</string>
+    <string name="settings_approvals_empty">Yetkili mercide bekleyen onay yok.</string>
+    <string name="settings_approvals_no_directory">Bu ağda etkin dizin yok.</string>
     <string name="settings_approvals_presence">Bu istek için kullanıcı varlığı anahtarı olan bir cihaz gerekir.</string>
     <string name="settings_approvals_read_only">Bu öğe burada yalnızca görüntülenebilir.</string>
+    <string name="settings_approvals_record_unavailable">Kayıt onayları kullanılamıyor.</string>
     <string name="settings_approvals_recorded">Karar kaydedildi</string>
     <string name="settings_auto_approval_acknowledged">Bildirimin %1$s sürümünün okunduğu doğrulandı.</string>
     <string name="settings_auto_approval_ask">Her seferinde sor</string>
