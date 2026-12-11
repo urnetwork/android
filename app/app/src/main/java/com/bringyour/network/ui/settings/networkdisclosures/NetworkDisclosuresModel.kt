@@ -12,6 +12,8 @@ import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 
+internal data class NetworkDisclosureSettings(val refreshMillis: Long = 5_000)
+
 internal interface NetworkDisclosureSource {
     fun current(): Boolean
     fun open(locale: String): NetworkDisclosureReview
@@ -35,7 +37,7 @@ internal sealed interface NetworkDisclosuresState {
 }
 
 // Serialize Settings reads with a possible in-flight acknowledgment from a previously closed route.
-private val networkDisclosureWork = Mutex()
+internal val networkDisclosureWork = Mutex()
 
 // UI transitions run on the screen coroutine scope. Native work runs on the supplied worker.
 internal class NetworkDisclosuresModel(

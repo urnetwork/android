@@ -1645,6 +1645,14 @@
     <string name="network_api_switched_to">Gewechselt zu %1$s</string>
     <string name="network_api_use_default">Standardnetzwerk verwenden</string>
     <string name="network_create_bonus_message">Jemand hat dich zum Mitmachen eingeladen 🥳\\nSichere dir deinen Bonus durch die Erstellung eines Netzwerks!</string>
+    <string name="network_disclosures_access">Netzwerkhinweise sind nicht verfügbar. Eigentümer oder Administratoren benötigen ein Gerät, das Änderungen genehmigen kann.</string>
+    <string name="network_disclosures_ack">Für dieses Netzwerk bestätigen</string>
+    <string name="network_disclosures_empty">Keine Netzwerkhinweise.</string>
+    <string name="network_disclosures_policy">Richtlinie %1$s · Revision %2$s · %3$s</string>
+    <string name="network_disclosures_refused">Bestätigung abgelehnt. Laden Sie die aktuellen Richtlinien erneut.</string>
+    <string name="network_disclosures_saved">Netzwerkbestätigung gespeichert.</string>
+    <string name="network_disclosures_title">Netzwerkhinweise</string>
+    <string name="network_disclosures_uncertain">Die Bestätigung wurde möglicherweise gespeichert. Laden Sie den Status vor einem erneuten Versuch neu.</string>
     <string name="network_menu_badge_no_address">Keine Adresse</string>
     <string name="network_menu_badge_not_from_here">Von hier nicht erreichbar</string>
     <string name="network_menu_badge_shared_port">Geteilter Port</string>

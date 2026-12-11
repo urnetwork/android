@@ -1645,6 +1645,14 @@
     <string name="network_api_switched_to">%1$s に切り替えました</string>
     <string name="network_api_use_default">デフォルトのネットワークを使用</string>
     <string name="network_create_bonus_message">誰かがあなたを招待しています 🥳\\nネットワークを作成してボーナスを獲得しましょう！</string>
+    <string name="network_disclosures_access">ネットワークの開示事項を表示できません。所有者または管理者が変更を承認できる端末を使用する必要があります。</string>
+    <string name="network_disclosures_ack">このネットワークを代表して確認</string>
+    <string name="network_disclosures_empty">ネットワークの開示事項はありません。</string>
+    <string name="network_disclosures_policy">ポリシー %1$s · 改訂 %2$s · %3$s</string>
+    <string name="network_disclosures_refused">確認が拒否されました。再読み込みして現在のポリシーを確認してください。</string>
+    <string name="network_disclosures_saved">ネットワークの確認を保存しました。</string>
+    <string name="network_disclosures_title">ネットワークの開示事項</string>
+    <string name="network_disclosures_uncertain">確認が保存された可能性があります。再試行する前に再読み込みして確認してください。</string>
     <string name="network_menu_badge_no_address">アドレスなし</string>
     <string name="network_menu_badge_not_from_here">このデバイスからは不可</string>
     <string name="network_menu_badge_shared_port">共有ポート</string>

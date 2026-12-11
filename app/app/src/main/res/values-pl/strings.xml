@@ -1645,6 +1645,14 @@
     <string name="network_api_switched_to">Przełączono na %1$s</string>
     <string name="network_api_use_default">Użyj domyślnej sieci</string>
     <string name="network_create_bonus_message">Ktoś zaprosił Cię do dołączenia 🥳\\nOdbierz swój bonus tworząc sieć!</string>
+    <string name="network_disclosures_access">Informacje są niedostępne. Właściciel lub administrator potrzebuje urządzenia, które może zatwierdzać zmiany.</string>
+    <string name="network_disclosures_ack">Potwierdź w imieniu tej sieci</string>
+    <string name="network_disclosures_empty">Brak informacji o ujawnianiu danych w sieci.</string>
+    <string name="network_disclosures_policy">Zasady %1$s · Rewizja %2$s · %3$s</string>
+    <string name="network_disclosures_refused">Odrzucono potwierdzenie. Odśwież, aby sprawdzić aktualne zasady.</string>
+    <string name="network_disclosures_saved">Zapisano potwierdzenie sieci.</string>
+    <string name="network_disclosures_title">Informacje o ujawnianiu danych w sieci</string>
+    <string name="network_disclosures_uncertain">Potwierdzenie mogło zostać zapisane. Odśwież i sprawdź przed ponowną próbą.</string>
     <string name="network_menu_badge_no_address">Brak adresu</string>
     <string name="network_menu_badge_not_from_here">Niedostępne stąd</string>
     <string name="network_menu_badge_shared_port">Współdzielony port</string>

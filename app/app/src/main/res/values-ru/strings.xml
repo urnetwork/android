@@ -1645,6 +1645,14 @@
     <string name="network_api_switched_to">Переключено на %1$s</string>
     <string name="network_api_use_default">Использовать сеть по умолчанию</string>
     <string name="network_create_bonus_message">"Кто-то пригласил вас присоединиться 🥳 \nПолучите свой бонус, создав сеть!"</string>
+    <string name="network_disclosures_access">Уведомления сети недоступны. Владельцу или администратору нужно устройство, с которого можно одобрять изменения.</string>
+    <string name="network_disclosures_ack">Подтвердить от имени этой сети</string>
+    <string name="network_disclosures_empty">У сети нет уведомлений.</string>
+    <string name="network_disclosures_policy">Политика %1$s · Редакция %2$s · %3$s</string>
+    <string name="network_disclosures_refused">Подтверждение отклонено. Обновите список, чтобы посмотреть действующую политику.</string>
+    <string name="network_disclosures_saved">Подтверждение сети сохранено.</string>
+    <string name="network_disclosures_title">Уведомления сети</string>
+    <string name="network_disclosures_uncertain">Возможно, подтверждение сохранено. Обновите список и проверьте перед повторной попыткой.</string>
     <string name="network_menu_badge_no_address">Нет адреса</string>
     <string name="network_menu_badge_not_from_here">Недоступно отсюда</string>
     <string name="network_menu_badge_shared_port">Общий порт</string>

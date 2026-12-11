@@ -1645,6 +1645,14 @@
     <string name="network_api_switched_to">Overgeschakeld naar %1$s</string>
     <string name="network_api_use_default">Standaardnetwerk gebruiken</string>
     <string name="network_create_bonus_message">Iemand heeft je uitgenodigd! 🥳\nOntvang je bonus door een netwerk aan te maken.</string>
+    <string name="network_disclosures_access">Netwerkmeldingen zijn niet beschikbaar. De eigenaar of een beheerder heeft een apparaat nodig dat wijzigingen kan goedkeuren.</string>
+    <string name="network_disclosures_ack">Namens dit netwerk bevestigen</string>
+    <string name="network_disclosures_empty">Geen netwerkmeldingen.</string>
+    <string name="network_disclosures_policy">Beleid %1$s · Revisie %2$s · %3$s</string>
+    <string name="network_disclosures_refused">Bevestiging geweigerd. Laad opnieuw om het huidige beleid te bekijken.</string>
+    <string name="network_disclosures_saved">Netwerkbevestiging opgeslagen.</string>
+    <string name="network_disclosures_title">Netwerkmeldingen</string>
+    <string name="network_disclosures_uncertain">De bevestiging is mogelijk opgeslagen. Laad opnieuw en controleer dit voordat je het nogmaals probeert.</string>
     <string name="network_menu_badge_no_address">Geen adres</string>
     <string name="network_menu_badge_not_from_here">Niet vanaf hier</string>
     <string name="network_menu_badge_shared_port">Gedeelde poort</string>

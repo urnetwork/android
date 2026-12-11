@@ -1645,6 +1645,14 @@
     <string name="network_api_switched_to">به %1$s تغییر کرد</string>
     <string name="network_api_use_default">استفاده از شبکهٔ پیش‌فرض</string>
     <string name="network_create_bonus_message">"کسی شما را به پیوستن دعوت کرده است 🥳 \nبا ایجاد یک شبکه، پاداش خود را دریافت کنید!"</string>
+    <string name="network_disclosures_access">اطلاعیه‌های شبکه در دسترس نیست. مالک یا مدیر به دستگاهی نیاز دارد که بتواند تغییرات را تأیید کند.</string>
+    <string name="network_disclosures_ack">تأیید از طرف این شبکه</string>
+    <string name="network_disclosures_empty">شبکه اطلاعیه‌ای ندارد.</string>
+    <string name="network_disclosures_policy">سیاست %1$s · بازبینی %2$s · %3$s</string>
+    <string name="network_disclosures_refused">تأیید رد شد. برای بررسی سیاست کنونی دوباره بارگیری کنید.</string>
+    <string name="network_disclosures_saved">تأیید شبکه ذخیره شد.</string>
+    <string name="network_disclosures_title">اطلاعیه‌های شبکه</string>
+    <string name="network_disclosures_uncertain">ممکن است تأیید ذخیره شده باشد. پیش از تلاش دوباره، برای بررسی مجدداً بارگیری کنید.</string>
     <string name="network_menu_badge_no_address">بدون نشانی</string>
     <string name="network_menu_badge_not_from_here">از اینجا در دسترس نیست</string>
     <string name="network_menu_badge_shared_port">پورت مشترک</string>

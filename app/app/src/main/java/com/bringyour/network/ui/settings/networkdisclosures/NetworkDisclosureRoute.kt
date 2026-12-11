@@ -43,24 +43,29 @@ internal class NetworkDisclosureRoute private constructor(
             entryCurrent: () -> Boolean,
         ): NetworkDisclosureRoute? {
             val sidecar = access.sidecar.value ?: return null
+            fun hostCurrent() = entryCurrent() && gate.open.value && sidecarSurfaceRuns(host.state.value) &&
+                access.sidecar.value === sidecar
+            if (!hostCurrent()) return null
             val signIn = access.teamSignIn(sidecar) ?: return null
+            if (!hostCurrent() || !signIn.current) return null
             val api = signIn.api() ?: return null
             val networkId = access.teamNetworkId(sidecar) ?: return null
+            fun signedIn() = hostCurrent() && signIn.current &&
+                runCatching { !api.hasAccountSignInNotice() }.getOrDefault(false)
+            if (!signedIn()) return null
             val enrollment = access.memberEnrollment(sidecar) ?: return null
             val retired = AtomicBoolean(false)
             fun scopeCurrent(): Boolean {
-                if (!retired.get() && entryCurrent() && gate.open.value && sidecarSurfaceRuns(host.state.value) &&
-                    access.sidecar.value === sidecar && signIn.current && enrollment.observationCurrent &&
-                    runCatching { !api.hasAccountSignInNotice() }.getOrDefault(false) && !retired.get()) return true
+                if (!retired.get() && enrollment.observationCurrent && signedIn() && !retired.get()) return true
                 retired.set(true)
                 return false
             }
-            if (!scopeCurrent() || !enrollment.verifiedForRead()) return null
+            if (!scopeCurrent() || !enrollment.verifiedForRead() || !scopeCurrent()) return null
             val committed = readSidecarCommittedEnrollment(sidecar.enrollment)?.takeIf {
                 it.version == 1 && it.enrolled && it.generation > 0 && it.parentClientId.isNotBlank()
             } ?: return null
             fun verified() = try {
-                scopeCurrent() && enrollment.verifiedForRead() &&
+                scopeCurrent() && enrollment.verifiedForRead() && scopeCurrent() &&
                     readSidecarCommittedEnrollment(sidecar.enrollment) == committed && scopeCurrent()
             } catch (_: Exception) {
                 false
@@ -73,6 +78,7 @@ internal class NetworkDisclosureRoute private constructor(
                     check(verified())
                     val native = sidecar.openNetworkDisclosureReview(api, networkId, enrollment.expectedMemberId,
                         committed.generation, locale)
+                    check(verified())
                     val result = native.disclosures()
                     val policy = readNetworkDisclosurePolicy(result, locale)
                     check(verified())
@@ -94,18 +100,45 @@ internal class NetworkDisclosureRoute private constructor(
             val changes = combine(host.state, gate.open, access.sidecar, access.teamSignInChanges,
                 access.memberEnrollmentChanges) { _, _, _, _, _ -> Unit }
             return NetworkDisclosureRoute(networkId, source, changes) { changed ->
-                val notice = checkNotNull(api.addAccountSignInRequiredListener {
-                    retired.set(true)
-                    changed()
-                })
-                try {
-                    val disclosures = checkNotNull(sidecar.addDisclosuresListener { changed() })
-                    AutoCloseable { try { disclosures.close() } finally { notice.close() } }
-                } catch (failure: Exception) {
-                    notice.close()
-                    throw failure
-                }
+                observeNetworkDisclosureChanges(
+                    current = ::scopeCurrent,
+                    observeAccount = {
+                        val notice = checkNotNull(api.addAccountSignInRequiredListener {
+                            retired.set(true)
+                            changed()
+                        })
+                        AutoCloseable { notice.close() }
+                    },
+                    observeDisclosures = {
+                        val disclosures = checkNotNull(sidecar.addDisclosuresListener { changed() })
+                        AutoCloseable { disclosures.close() }
+                    },
+                )
             }
         }
+    }
+}
+
+internal fun observeNetworkDisclosureChanges(
+    current: () -> Boolean,
+    observeAccount: () -> AutoCloseable,
+    observeDisclosures: () -> AutoCloseable,
+): AutoCloseable {
+    check(current())
+    val account = observeAccount()
+    try {
+        // Registering the account observer may immediately deliver an outstanding sign-in notice.
+        check(current())
+        val disclosures = observeDisclosures()
+        try {
+            check(current())
+        } catch (failure: Exception) {
+            disclosures.close()
+            throw failure
+        }
+        return AutoCloseable { try { disclosures.close() } finally { account.close() } }
+    } catch (failure: Exception) {
+        account.close()
+        throw failure
     }
 }

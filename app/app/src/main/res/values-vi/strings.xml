@@ -1645,6 +1645,14 @@
     <string name="network_api_switched_to">Đã chuyển sang %1$s</string>
     <string name="network_api_use_default">Dùng mạng mặc định</string>
     <string name="network_create_bonus_message">"Có người đã mời bạn tham gia 🥳 \nNhận thưởng bằng cách tạo mạng!"</string>
+    <string name="network_disclosures_access">Hiện không có quyền truy cập thông báo của mạng. Chủ sở hữu hoặc quản trị viên cần thiết bị có thể phê duyệt thay đổi.</string>
+    <string name="network_disclosures_ack">Xác nhận thay mặt mạng này</string>
+    <string name="network_disclosures_empty">Không có thông báo của mạng.</string>
+    <string name="network_disclosures_policy">Chính sách %1$s · Bản sửa đổi %2$s · %3$s</string>
+    <string name="network_disclosures_refused">Xác nhận bị từ chối. Hãy tải lại để xem chính sách hiện tại.</string>
+    <string name="network_disclosures_saved">Đã lưu xác nhận của mạng.</string>
+    <string name="network_disclosures_title">Thông báo của mạng</string>
+    <string name="network_disclosures_uncertain">Xác nhận có thể đã được lưu. Hãy tải lại và kiểm tra trước khi thử lại.</string>
     <string name="network_menu_badge_no_address">Chưa có địa chỉ</string>
     <string name="network_menu_badge_not_from_here">Không truy cập được từ đây</string>
     <string name="network_menu_badge_shared_port">Cổng dùng chung</string>

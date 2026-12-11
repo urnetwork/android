@@ -59,6 +59,7 @@ internal fun NetworkDisclosuresScreen(route: NetworkDisclosureRoute?, onBack: ()
     val lifecycle = LocalLifecycleOwner.current.lifecycle
     val phase by lifecycle.currentStateFlow.collectAsState()
     val locale = LocalConfiguration.current.locales[0].toLanguageTag()
+    val settings = remember { NetworkDisclosureSettings() }
     val context = LocalContext.current
     key(route, lifecycle, locale) {
         val scope = rememberCoroutineScope()
@@ -86,7 +87,7 @@ internal fun NetworkDisclosuresScreen(route: NetworkDisclosureRoute?, onBack: ()
                 model.refresh()
                 launch { route.changes.collect { model.revalidate() } }
                 while (true) {
-                    delay(5_000)
+                    delay(settings.refreshMillis)
                     model.revalidate()
                 }
             }

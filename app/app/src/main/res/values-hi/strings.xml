@@ -1645,6 +1645,14 @@
     <string name="network_api_switched_to">%1$s पर स्विच किया गया</string>
     <string name="network_api_use_default">डिफ़ॉल्ट नेटवर्क का उपयोग करें</string>
     <string name="network_create_bonus_message">किसी ने आपको जुड़ने के लिए आमंत्रित किया 🥳\\nनेटवर्क बनाकर अपना बोनस प्राप्त करें!</string>
+    <string name="network_disclosures_access">नेटवर्क की सूचनाएँ उपलब्ध नहीं हैं। मालिक या व्यवस्थापक को ऐसा डिवाइस चाहिए जो बदलाव मंज़ूर कर सके।</string>
+    <string name="network_disclosures_ack">इस नेटवर्क की ओर से पुष्टि करें</string>
+    <string name="network_disclosures_empty">नेटवर्क की कोई सूचना नहीं है।</string>
+    <string name="network_disclosures_policy">नीति %1$s · संशोधन %2$s · %3$s</string>
+    <string name="network_disclosures_refused">पुष्टि अस्वीकार हुई। मौजूदा नीति देखने के लिए फिर से लोड करें।</string>
+    <string name="network_disclosures_saved">नेटवर्क की पुष्टि सहेजी गई।</string>
+    <string name="network_disclosures_title">नेटवर्क की सूचनाएँ</string>
+    <string name="network_disclosures_uncertain">पुष्टि सहेजी गई हो सकती है। फिर कोशिश करने से पहले दोबारा लोड करके जाँचें।</string>
     <string name="network_menu_badge_no_address">कोई पता नहीं</string>
     <string name="network_menu_badge_not_from_here">यहाँ से उपलब्ध नहीं</string>
     <string name="network_menu_badge_shared_port">साझा पोर्ट</string>

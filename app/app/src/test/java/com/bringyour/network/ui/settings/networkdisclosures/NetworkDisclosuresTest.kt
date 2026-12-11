@@ -5,6 +5,8 @@ import java.util.concurrent.Executors
 import java.util.concurrent.TimeUnit
 import java.util.concurrent.atomic.AtomicInteger
 import kotlinx.coroutines.CompletableDeferred
+import kotlinx.coroutines.async
+import kotlinx.coroutines.flow.emptyFlow
 import kotlinx.coroutines.asCoroutineDispatcher
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
@@ -83,6 +85,79 @@ class NetworkDisclosuresTest {
         model.requestConfirmation(select(model, list))
         runCurrent()
         return model.state.value as NetworkDisclosuresState.Detail
+    }
+
+    @Test fun settingsTapRequiresTheSameAuthorizedReviewAndNeverAcknowledges() = runTest {
+        val source = Source(policy)
+        val opening = NetworkDisclosureOpening()
+        var change: () -> Unit = {}
+        var closes = 0
+        assertTrue(opening.observe { changed -> change = changed; AutoCloseable { closes++ } })
+        var tap: (() -> Unit)? = null
+        source.authorized = false
+        val accepted = async {
+            opening.awaitTap(source, emptyFlow(), "fr-CA", StandardTestDispatcher(testScheduler),
+                NetworkDisclosureSettings(), { true }) { tap = it }
+        }
+        runCurrent()
+        assertNull(tap)
+        source.authorized = true
+        change()
+        runCurrent()
+        val oldTap = checkNotNull(tap)
+        source.policy = policy
+        oldTap()
+        runCurrent()
+        assertFalse(accepted.isCompleted)
+        oldTap()
+        runCurrent()
+        assertFalse(accepted.isCompleted)
+        checkNotNull(tap).invoke()
+        runCurrent()
+        assertTrue(accepted.await())
+        assertTrue(source.calls.isEmpty())
+        assertTrue(opening.current())
+        assertEquals(0, closes)
+        opening.close()
+        opening.close()
+        assertFalse(opening.current())
+        assertEquals(1, closes)
+    }
+
+    @Test fun departingSettingsDuringTapDropsTheSelection() = runTest {
+        val source = Source(policy)
+        val opening = NetworkDisclosureOpening()
+        var visible = true
+        var tap: (() -> Unit)? = null
+        val accepted = async {
+            opening.awaitTap(source, emptyFlow(), "fr-CA", StandardTestDispatcher(testScheduler),
+                NetworkDisclosureSettings(), { visible }) { tap = it }
+        }
+        runCurrent()
+        source.duringPreflight = { visible = false }
+        checkNotNull(tap).invoke()
+        runCurrent()
+        assertFalse(accepted.await())
+        assertTrue(source.calls.isEmpty())
+        opening.close()
+    }
+
+    @Test fun observerRegistrationStopsAtActorLossAndClosesAcquiredSubscriptions() {
+        for (loss in 0..3) {
+            val registered = mutableListOf<String>()
+            val closed = mutableListOf<String>()
+            fun register(name: String): AutoCloseable {
+                registered += name
+                return AutoCloseable { closed += name }
+            }
+            val result = runCatching {
+                observeNetworkDisclosureChanges({ registered.size < loss }, { register("account") }, { register("policy") })
+            }
+            assertEquals(listOf("account", "policy").take(loss), registered)
+            assertEquals(loss == 3, result.isSuccess)
+            result.getOrNull()?.close()
+            assertEquals(registered.reversed(), closed)
+        }
     }
 
     @Test fun readsNativePolicyAndWholeSelectedLocalizedText() {
