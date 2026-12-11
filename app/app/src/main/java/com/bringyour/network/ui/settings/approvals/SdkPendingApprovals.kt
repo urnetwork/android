@@ -14,7 +14,6 @@ internal class SdkPendingApprovals(
 ) : PendingApprovalsSource {
     @Volatile private var retired = false
     fun close() { retired = true }
-    private var previous: SidecarPendingApprovalsReview? = null
     private val member get() = enrollment.expectedMemberId
     override fun current(): Boolean {
         if (!retired && owning() && enrollment.observationCurrent &&
@@ -36,15 +35,11 @@ internal class SdkPendingApprovals(
 
     override fun read(): PendingApprovalSnapshot? {
         if (!verify()) return null
-        val review = sidecar.getPendingForMemberWithApi(api, networkId, member) ?: return null
+        val review: SidecarPendingApprovalsReview = sidecar.getPendingForMemberWithApi(api, networkId, member) ?: return null
         val wire = review.json()
         val inventory = pendingApprovalInventory(wire)
-        // The previous handle also covers the opening native sign-in epoch and authority journal.
-        // An identical row from a replacement actor or journal must be opened again.
-        val sameReview = previous?.let { runCatching { it.json() }.isSuccess } ?: false
         if (!verify() || review.json() != wire || !current()) return null
-        previous = review
-        return PendingApprovalSnapshot(inventory, sameReview) {
+        return PendingApprovalSnapshot(inventory) {
             current() && runCatching { review.json() == wire }.getOrDefault(false) && current()
         }
     }

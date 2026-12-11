@@ -49,14 +49,15 @@ class PendingApprovalsTest {
         var readable = true
         var reads = 0
         var live = true
-        var previousCurrent = true
+        var epoch = 0
         var currentAtPublication = true
         override fun current() = live
         override fun read(): PendingApprovalSnapshot? {
             reads++
             if (!readable) return null
-            return PendingApprovalSnapshot(PendingApprovalInventory(rows, DirectoryCoverage.Unavailable), previousCurrent) {
-                currentAtPublication
+            val opening = epoch
+            return PendingApprovalSnapshot(PendingApprovalInventory(rows, DirectoryCoverage.Unavailable)) {
+                opening == epoch && currentAtPublication
             }
         }
     }
@@ -112,7 +113,7 @@ class PendingApprovalsTest {
         assertEquals(admission, model.detail!!.item)
         val replacement = admission.copy()
         source.rows = listOf(replacement)
-        source.previousCurrent = false
+        source.epoch++
         model.reload()
         runCurrent()
         assertNull(model.detail)
@@ -142,6 +143,10 @@ class PendingApprovalsTest {
         source.currentAtPublication = true
         assertEquals(ApprovalsPage.Unavailable, model.page)
         assertEquals(1, source.reads)
+        model.reload()
+        runCurrent()
+        assertTrue(model.page is ApprovalsPage.Inbox)
+        assertNull(model.detail)
         model.clear(ApprovalsPage.Loading)
     }
 

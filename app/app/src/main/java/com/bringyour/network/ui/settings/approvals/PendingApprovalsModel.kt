@@ -21,7 +21,6 @@ internal interface PendingApprovalsSource {
 
 internal class PendingApprovalSnapshot(
     val inventory: PendingApprovalInventory,
-    val previousReviewCurrent: Boolean,
     private val verify: () -> Boolean,
 ) {
     private var retired = false
@@ -92,10 +91,13 @@ internal class PendingApprovalsModel(
             while (lease.active) {
                 withTimeoutOrNull(settings.refreshMillis) { updates.receive() }
                 if (!lease.active) break
+                // The first hint can already be assigned to the suspended receive. Fold any buffered hint into this read.
+                updates.tryReceive()
                 val snapshot = try {
                     withContext(worker) { source.read() }
                 } catch (cancelled: CancellationException) { throw cancelled } catch (_: Exception) { null }
                 if (!lease.active) break
+                val previous = published
                 published = null
                 if (!source.current()) {
                     owned = ApprovalsPage.Unavailable
@@ -107,7 +109,7 @@ internal class PendingApprovalsModel(
                     val inventory = snapshot.inventory
                     val rows = inventory.authority.orEmpty()
                     val detail = (owned as? ApprovalsPage.Inbox)?.detail
-                    val retained = detail?.takeIf { snapshot.previousReviewCurrent && rows.matches(it.item) }
+                    val retained = detail?.takeIf { previous?.stillCurrent() == true && rows.matches(it.item) }
                     if (detail != null && retained == null) changed = true
                     published = snapshot
                     owned = ApprovalsPage.Inbox(inventory, retained)
