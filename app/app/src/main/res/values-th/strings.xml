@@ -2063,9 +2063,13 @@
     <string name="settings_approvals_recorded">บันทึกการตัดสินใจแล้ว</string>
     <string name="settings_auto_approval_acknowledged">รับทราบคำชี้แจงฉบับ %1$s แล้ว</string>
     <string name="settings_auto_approval_ask">ถามทุกครั้ง</string>
+    <string name="settings_auto_approval_check_result">ตรวจสอบค่ากำหนดปัจจุบันเพื่อดูว่าบันทึกการเปลี่ยนแปลงแล้วหรือไม่</string>
+    <string name="settings_auto_approval_new">ค่ากำหนดใหม่</string>
     <string name="settings_auto_approval_preference">ค่ากำหนดปัจจุบัน</string>
     <string name="settings_auto_approval_read_only">ค่ากำหนดนี้อ่านได้อย่างเดียว</string>
     <string name="settings_auto_approval_review">ตรวจสอบคำชี้แจง</string>
+    <string name="settings_auto_approval_review_changed">ตรวจสอบค่ากำหนดปัจจุบันอีกครั้ง ค่าหรือคำชี้แจงอาจมีการเปลี่ยนแปลง</string>
+    <string name="settings_auto_approval_revision">%1$s ฉบับแก้ไข %2$s</string>
     <string name="settings_auto_approval_title">การอนุมัติอัตโนมัติ</string>
     <string name="settings_auto_approval_unacknowledged">ยังไม่ได้รับทราบคำชี้แจงฉบับ %1$s</string>
     <string name="settings_calendar_all_day">ตลอดวัน</string>

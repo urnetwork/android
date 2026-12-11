@@ -2063,9 +2063,13 @@
     <string name="settings_approvals_recorded">Rozhodnutí zaznamenáno</string>
     <string name="settings_auto_approval_acknowledged">Seznámení s oznámením verze %1$s bylo potvrzeno.</string>
     <string name="settings_auto_approval_ask">Vždy se zeptat</string>
+    <string name="settings_auto_approval_check_result">Zkontrolujte aktuální předvolbu a ověřte, zda byla změna uložena.</string>
+    <string name="settings_auto_approval_new">Nová předvolba</string>
     <string name="settings_auto_approval_preference">Aktuální předvolba</string>
     <string name="settings_auto_approval_read_only">Tato předvolba je jen pro čtení.</string>
     <string name="settings_auto_approval_review">Zobrazit oznámení</string>
+    <string name="settings_auto_approval_review_changed">Znovu zkontrolujte aktuální předvolbu. Její hodnota nebo oznámení se mohly změnit.</string>
+    <string name="settings_auto_approval_revision">%1$s, revize %2$s</string>
     <string name="settings_auto_approval_title">Automatická schválení</string>
     <string name="settings_auto_approval_unacknowledged">Seznámení s oznámením verze %1$s nebylo potvrzeno.</string>
     <string name="settings_calendar_all_day">Celý den</string>

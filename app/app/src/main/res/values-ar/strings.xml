@@ -2063,9 +2063,13 @@
     <string name="settings_approvals_recorded">تم تسجيل القرار</string>
     <string name="settings_auto_approval_acknowledged">تم الإقرار بالإصدار %1$s من الإفصاح.</string>
     <string name="settings_auto_approval_ask">السؤال في كل مرة</string>
+    <string name="settings_auto_approval_check_result">تحقق من التفضيل الحالي لمعرفة ما إذا كان التغيير قد حُفظ.</string>
+    <string name="settings_auto_approval_new">التفضيل الجديد</string>
     <string name="settings_auto_approval_preference">التفضيل الحالي</string>
     <string name="settings_auto_approval_read_only">هذا التفضيل للقراءة فقط.</string>
     <string name="settings_auto_approval_review">مراجعة الإفصاحات</string>
+    <string name="settings_auto_approval_review_changed">راجع التفضيل الحالي مرة أخرى. ربما تغيرت قيمته أو إفصاحه.</string>
+    <string name="settings_auto_approval_revision">%1$s، المراجعة %2$s</string>
     <string name="settings_auto_approval_title">الموافقات التلقائية</string>
     <string name="settings_auto_approval_unacknowledged">لم يتم الإقرار بالإصدار %1$s من الإفصاح.</string>
     <string name="settings_calendar_all_day">طوال اليوم</string>

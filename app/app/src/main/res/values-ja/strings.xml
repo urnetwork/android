@@ -2063,9 +2063,13 @@
     <string name="settings_approvals_recorded">決定を記録しました</string>
     <string name="settings_auto_approval_acknowledged">開示事項のバージョン %1$s は確認済みです。</string>
     <string name="settings_auto_approval_ask">毎回確認する</string>
+    <string name="settings_auto_approval_check_result">現在の設定を見て、変更が保存されたか確認してください。</string>
+    <string name="settings_auto_approval_new">新しい設定</string>
     <string name="settings_auto_approval_preference">現在の設定</string>
     <string name="settings_auto_approval_read_only">この設定は読み取り専用です。</string>
     <string name="settings_auto_approval_review">開示事項を確認</string>
+    <string name="settings_auto_approval_review_changed">現在の設定をもう一度確認してください。設定値または開示事項が変更された可能性があります。</string>
+    <string name="settings_auto_approval_revision">%1$s、改訂 %2$s</string>
     <string name="settings_auto_approval_title">自動承認</string>
     <string name="settings_auto_approval_unacknowledged">開示事項のバージョン %1$s は未確認です。</string>
     <string name="settings_calendar_all_day">終日</string>

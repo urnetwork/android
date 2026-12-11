@@ -2063,9 +2063,13 @@
     <string name="settings_approvals_recorded">تصمیم ثبت شد</string>
     <string name="settings_auto_approval_acknowledged">مطالعهٔ نسخهٔ %1$s اطلاعیه تأیید شده است.</string>
     <string name="settings_auto_approval_ask">هر بار سؤال شود</string>
+    <string name="settings_auto_approval_check_result">برای اطلاع از ذخیره شدن تغییر، ترجیح فعلی را بررسی کنید.</string>
+    <string name="settings_auto_approval_new">ترجیح جدید</string>
     <string name="settings_auto_approval_preference">ترجیح فعلی</string>
     <string name="settings_auto_approval_read_only">این ترجیح فقط خواندنی است.</string>
     <string name="settings_auto_approval_review">مرور اطلاعیه‌ها</string>
+    <string name="settings_auto_approval_review_changed">ترجیح فعلی را دوباره بررسی کنید. ممکن است مقدار آن یا اطلاعیه تغییر کرده باشد.</string>
+    <string name="settings_auto_approval_revision">%1$s، بازبینی %2$s</string>
     <string name="settings_auto_approval_title">تأییدهای خودکار</string>
     <string name="settings_auto_approval_unacknowledged">مطالعهٔ نسخهٔ %1$s اطلاعیه تأیید نشده است.</string>
     <string name="settings_calendar_all_day">تمام روز</string>
