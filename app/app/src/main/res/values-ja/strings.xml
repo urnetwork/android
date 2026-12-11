@@ -2055,11 +2055,16 @@
     <string name="settings_approval_position">ログ内の位置</string>
     <string name="settings_approval_proposal">提案 ID</string>
     <string name="settings_approval_uses">使用回数</string>
+    <string name="settings_approvals_authority">認証機関の承認</string>
     <string name="settings_approvals_changed">項目が変更されたか、検証できませんでした。現在のリストを確認してください。</string>
     <string name="settings_approvals_confirm">この決定を確定しますか？</string>
-    <string name="settings_approvals_empty">このデバイスから保留中の項目は返されませんでした。</string>
+    <string name="settings_approvals_details_unavailable">審査の詳細は確認できません。</string>
+    <string name="settings_approvals_directory_unavailable">ディレクトリの承認は確認できません。</string>
+    <string name="settings_approvals_empty">認証機関で保留中の承認はありません。</string>
+    <string name="settings_approvals_no_directory">このネットワークには有効なディレクトリがありません。</string>
     <string name="settings_approvals_presence">このリクエストには本人の立ち会いを確認する鍵を備えたデバイスが必要です。</string>
     <string name="settings_approvals_read_only">ここではこの項目を表示することだけができます。</string>
+    <string name="settings_approvals_record_unavailable">記録の承認は確認できません。</string>
     <string name="settings_approvals_recorded">決定を記録しました</string>
     <string name="settings_auto_approval_acknowledged">開示事項のバージョン %1$s は確認済みです。</string>
     <string name="settings_auto_approval_ask">毎回確認する</string>

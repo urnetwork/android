@@ -2055,11 +2055,16 @@
     <string name="settings_approval_position">로그 위치</string>
     <string name="settings_approval_proposal">제안 ID</string>
     <string name="settings_approval_uses">사용 횟수</string>
+    <string name="settings_approvals_authority">권한 기관 승인</string>
     <string name="settings_approvals_changed">항목이 변경되었거나 확인할 수 없습니다. 현재 목록을 검토하세요.</string>
     <string name="settings_approvals_confirm">이 결정을 확인할까요?</string>
-    <string name="settings_approvals_empty">이 기기에서 반환한 대기 항목이 없습니다.</string>
+    <string name="settings_approvals_details_unavailable">검토 세부 정보를 확인할 수 없습니다.</string>
+    <string name="settings_approvals_directory_unavailable">디렉터리의 승인을 확인할 수 없습니다.</string>
+    <string name="settings_approvals_empty">권한 기관에 대기 중인 승인이 없습니다.</string>
+    <string name="settings_approvals_no_directory">이 네트워크에는 활성 디렉터리가 없습니다.</string>
     <string name="settings_approvals_presence">이 요청에는 사용자 현장 확인 키가 있는 기기가 필요합니다.</string>
     <string name="settings_approvals_read_only">여기에서는 이 항목을 볼 수만 있습니다.</string>
+    <string name="settings_approvals_record_unavailable">기록의 승인을 확인할 수 없습니다.</string>
     <string name="settings_approvals_recorded">결정이 기록되었습니다</string>
     <string name="settings_auto_approval_acknowledged">안내문 버전 %1$s을 확인했습니다.</string>
     <string name="settings_auto_approval_ask">매번 확인</string>

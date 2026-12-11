@@ -2055,11 +2055,16 @@
     <string name="settings_approval_position">Nafasi katika kumbukumbu</string>
     <string name="settings_approval_proposal">Kitambulisho cha pendekezo</string>
     <string name="settings_approval_uses">Idadi ya matumizi</string>
+    <string name="settings_approvals_authority">Idhini za mamlaka</string>
     <string name="settings_approvals_changed">Kipengee kimebadilika au hakikuweza kuthibitishwa. Kagua orodha ya sasa.</string>
     <string name="settings_approvals_confirm">Uthibitishe uamuzi huu?</string>
-    <string name="settings_approvals_empty">Kifaa hiki hakikurejesha kipengee chochote kinachosubiri.</string>
+    <string name="settings_approvals_details_unavailable">Maelezo ya ukaguzi hayapatikani.</string>
+    <string name="settings_approvals_directory_unavailable">Idhini za saraka hazipatikani.</string>
+    <string name="settings_approvals_empty">Hakuna idhini za mamlaka zinazosubiri.</string>
+    <string name="settings_approvals_no_directory">Hakuna saraka inayotumika katika mtandao huu.</string>
     <string name="settings_approvals_presence">Ombi hili linahitaji kifaa chenye ufunguo wa kuthibitisha uwepo.</string>
     <string name="settings_approvals_read_only">Hapa unaweza kutazama kipengee hiki pekee.</string>
+    <string name="settings_approvals_record_unavailable">Idhini za rekodi hazipatikani.</string>
     <string name="settings_approvals_recorded">Uamuzi umerekodiwa</string>
     <string name="settings_auto_approval_acknowledged">Usomaji wa taarifa ya toleo la %1$s umethibitishwa.</string>
     <string name="settings_auto_approval_ask">Uliza kila wakati</string>

@@ -2071,11 +2071,16 @@
     <string name="settings_approval_position">Log position</string>
     <string name="settings_approval_proposal">Proposal ID</string>
     <string name="settings_approval_uses">Number of uses</string>
+    <string name="settings_approvals_authority">Authority approvals</string>
     <string name="settings_approvals_changed">The item changed or could not be verified. Review the current list.</string>
     <string name="settings_approvals_confirm">Confirm this decision?</string>
-    <string name="settings_approvals_empty">This device returned no pending items.</string>
+    <string name="settings_approvals_details_unavailable">Review details are unavailable.</string>
+    <string name="settings_approvals_directory_unavailable">Directory approvals are unavailable.</string>
+    <string name="settings_approvals_empty">No pending authority approvals.</string>
+    <string name="settings_approvals_no_directory">No active directory in this network.</string>
     <string name="settings_approvals_presence">This request needs a device with a presence key.</string>
     <string name="settings_approvals_read_only">This item can only be viewed here.</string>
+    <string name="settings_approvals_record_unavailable">Record approvals are unavailable.</string>
     <string name="settings_approvals_recorded">Decision recorded</string>
     <string name="settings_auto_approval_acknowledged">Disclosure version %1$s acknowledged.</string>
     <string name="settings_auto_approval_ask">Ask every time</string>
