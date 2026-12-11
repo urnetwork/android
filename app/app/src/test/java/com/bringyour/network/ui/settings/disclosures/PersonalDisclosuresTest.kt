@@ -1,6 +1,16 @@
 package com.bringyour.network.ui.settings.disclosures
 
+import java.util.concurrent.CountDownLatch
+import java.util.concurrent.Executors
+import java.util.concurrent.TimeUnit
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.asCoroutineDispatcher
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.withContext
+import kotlinx.coroutines.withTimeout
+import kotlinx.coroutines.yield
 import kotlinx.coroutines.test.StandardTestDispatcher
 import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.runCurrent
@@ -16,19 +26,32 @@ class PersonalDisclosuresTest {
         "Signed summary", listOf("Data sent"), listOf("Kept private"), 0, false, true)
     private class Source(var row: PersonalDisclosure) : PersonalDisclosureSource {
         var admitted = true
-        val writes = mutableListOf<String>()
+        var readable = true
+        var version = 7uL
+        var reviewCount = 0
         var afterRead: () -> Unit = {}
+        var afterAct: (String) -> Unit = {}
+        val writes = mutableListOf<String>()
+        val receiptIds = mutableListOf<Int>()
+
         override fun current() = admitted
-        override fun read(): PersonalDisclosures = PersonalDisclosures(listOf(row), false).also { afterRead() }
-        override fun open(shown: PersonalDisclosure, active: () -> Boolean) {
-            check(active())
-            writes += "open"
-            row = row.copy(changed = false)
-        }
-        override fun acknowledge(shown: PersonalDisclosure, active: () -> Boolean) {
-            check(active())
-            writes += "ack"
-            row = row.copy(acknowledged = shown.version, covered = true)
+        override fun review(): PersonalDisclosureReceipt {
+            check(admitted && readable)
+            val receiptId = ++reviewCount
+            val snapshot = row.copy()
+            val catalogue = PersonalDisclosures(listOf(snapshot), false, version)
+            fun stamp(shown: PersonalDisclosure, active: () -> Boolean, act: String) {
+                check(active() && shown === snapshot && row.sameText(shown))
+                writes += act
+                receiptIds += receiptId
+                row = if (act == "open") row.copy(changed = false) else row.copy(acknowledged = shown.version, covered = true)
+                afterAct(act)
+            }
+            afterRead()
+            return PersonalDisclosureReceipt(catalogue,
+                open = { shown, active -> stamp(shown, active, "open") },
+                acknowledge = { shown, active -> stamp(shown, active, "ack") },
+            )
         }
     }
     private fun TestScope.screen(source: Source) =
@@ -78,7 +101,8 @@ class PersonalDisclosuresTest {
     @Test
     fun aNewRevisionLocaleScopeOrSignedLineInvalidatesTheReviewedNotice() = runTest {
         for (next in listOf(first.copy(revision = 5), first.copy(locale = "ja"), first.copy(scope = "network"),
-            first.copy(summary = "Changed"))) {
+            first.copy(summary = "Changed"), first.copy(signedLabel = "New provider label"),
+            first.copy(asks = false), first.copy(asksText = "Different condition"), first.copy(privateLines = listOf("New")))) {
             val source = Source(first)
             val screen = screen(source)
             screen.presented(details(screen))
@@ -111,6 +135,131 @@ class PersonalDisclosuresTest {
     }
 
     @Test
+    fun marksAndAcknowledgmentsUseTheReceiptThatProducedEachDisplayedRow() = runTest {
+        val source = Source(first.copy(locale = "pt-BR"))
+        val model = screen(source)
+        val detail = details(model)
+        val presenting = source.reviewCount
+        model.presented(detail)
+        runCurrent()
+        val opened = model.state as PersonalDisclosuresState.Detail
+        val confirming = source.reviewCount
+        model.acknowledge(opened.shown)
+        runCurrent()
+        assertEquals(listOf(presenting, confirming), source.receiptIds)
+        assertTrue(source.reviewCount > confirming)
+        assertEquals("pt-BR", opened.shown.locale)
+    }
+
+    @Test
+    fun aNewPolicyHeaderRestartsSelectionEvenWhenOneSignedRowIsIdentical() = runTest {
+        val source = Source(first)
+        val model = screen(source)
+        val row = details(model)
+        model.presented(row)
+        runCurrent()
+        val reviewed = model.state as PersonalDisclosuresState.Detail
+        source.version++
+        model.acknowledge(reviewed.shown)
+        runCurrent()
+        val list = model.state as PersonalDisclosuresState.List
+        assertEquals(source.version, list.catalogue.policyVersion)
+        assertEquals(listOf("open"), source.writes)
+        model.acknowledge(reviewed.shown)
+        runCurrent()
+        assertEquals(listOf("open"), source.writes)
+    }
+
+    @Test
+    fun anUncertainAcknowledgmentIsReadBackWithoutReusingOrReplayingTheOldConfirmation() = runTest {
+        for (readbackAvailable in listOf(true, false)) {
+            val source = Source(first)
+            val model = screen(source)
+            model.presented(details(model))
+            runCurrent()
+            val shown = (model.state as PersonalDisclosuresState.Detail).shown
+            source.afterAct = {
+                source.readable = readbackAvailable
+                error("native response lost after vault commit")
+            }
+            model.acknowledge(shown)
+            runCurrent()
+            if (!readbackAvailable) {
+                assertEquals(PersonalDisclosuresState.Unavailable, model.state)
+                source.readable = true
+                model.reload()
+                runCurrent()
+            }
+            val actual = (model.state as PersonalDisclosuresState.List).catalogue.rows.single()
+            assertEquals(shown.version, actual.acknowledged)
+            model.acknowledge(shown)
+            runCurrent()
+            assertEquals(listOf("open", "ack"), source.writes)
+        }
+    }
+
+    @Test
+    fun aReopenedScreenReadsAfterAnAlreadyDispatchedAcknowledgmentHasReturned() = runBlocking {
+        val worker = Executors.newFixedThreadPool(2).asCoroutineDispatcher()
+        val entered = CountDownLatch(1)
+        val finish = CountDownLatch(1)
+        val source = Source(first)
+        suspend fun until(condition: () -> Boolean) { while (!condition()) delay(1) }
+        try {
+            withTimeout(8_000) {
+                val old = PersonalDisclosuresModel(this, worker)
+                old.attach(source)
+                until { old.state is PersonalDisclosuresState.List }
+                old.select((old.state as PersonalDisclosuresState.List).catalogue.rows.single())
+                until { old.state is PersonalDisclosuresState.Detail }
+                old.presented((old.state as PersonalDisclosuresState.Detail).shown)
+                until { (old.state as? PersonalDisclosuresState.Detail)?.opened == true }
+                source.afterAct = {
+                    entered.countDown()
+                    check(finish.await(5, TimeUnit.SECONDS))
+                }
+                old.acknowledge((old.state as PersonalDisclosuresState.Detail).shown)
+                withContext(Dispatchers.IO) { check(entered.await(5, TimeUnit.SECONDS)) }
+                old.clear(PersonalDisclosuresState.Loading)
+                val reads = source.reviewCount
+                val reopened = PersonalDisclosuresModel(this, worker)
+                reopened.attach(source)
+                yield()
+                withContext(worker) {
+                    assertEquals(reads, source.reviewCount)
+                    assertEquals(PersonalDisclosuresState.Loading, reopened.state)
+                }
+                finish.countDown()
+                until { reopened.state is PersonalDisclosuresState.List }
+                val actual = (reopened.state as PersonalDisclosuresState.List).catalogue.rows.single()
+                assertEquals(actual.version, actual.acknowledged)
+                assertEquals(listOf("open", "ack"), source.writes)
+            }
+        } finally {
+            finish.countDown()
+            worker.close()
+        }
+    }
+
+    @Test
+    fun sameValuesAfterReplacingTheActorCannotReviveACollectedDetail() = runTest {
+        val source = Source(first)
+        val model = screen(source)
+        model.presented(details(model))
+        runCurrent()
+        val stale = (model.state as PersonalDisclosuresState.Detail).shown
+        source.admitted = false
+        assertEquals(PersonalDisclosuresState.Unavailable, model.state)
+        val replacement = Source(first)
+        model.attach(replacement)
+        runCurrent()
+        model.acknowledge(stale)
+        runCurrent()
+        assertTrue(replacement.writes.isEmpty())
+        assertEquals(listOf("open"), source.writes)
+    }
+
+    @Test
     fun anEarlierVersionRemainsRecordedAfterItsGraceExpires() {
         val withinGrace = first.copy(version = 5, acknowledged = 4, covered = true)
         assertEquals(PersonalDisclosure.Coverage.EarlierInGrace, withinGrace.coverage)
@@ -134,7 +283,8 @@ class PersonalDisclosuresTest {
         assertEquals("pt-BR", personalDisclosures(list(item.replace("\"en\"", "\"pt-BR\""), locale = "pt-PT"), "pt-PT").rows.single().locale)
         assertTrue(personalDisclosures(list(""), "de-DE").rows.isEmpty())
         for (invalid in listOf(list("", policy = 0), list("$item,$item"), list(item, locale = "ja"),
-            list(item.replace("\"en\"", "\"fr\"")), list(item.replace("Signed summary", "")))) {
+            list(item.replace("\"en\"", "\"fr\"")), list(item.replace("\"en\"", "\"de--DE\"")),
+            list(item.replace("Signed summary", "")))) {
             assertTrue(runCatching { personalDisclosures(invalid, "de-DE") }.isFailure)
         }
         assertTrue(first.copy(asks = false).canAcknowledge)
