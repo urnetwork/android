@@ -205,6 +205,7 @@ import com.bringyour.network.ui.widgets.WidgetsScreen
 import com.bringyour.network.ui.profile.ProfileScreen
 import com.bringyour.network.ui.profile.ProfileViewModel
 import com.bringyour.network.ui.settings.SettingsScreen
+import com.bringyour.network.ui.settings.connections.ConnectedServicesScreen
 import com.bringyour.network.ui.settings.VlessSettingsScreen
 import com.bringyour.network.ui.settings.HotspotProxyScreen
 import com.bringyour.network.ui.shared.viewmodels.SubscriptionBalanceViewModel
@@ -2078,6 +2079,11 @@ fun MainNavContent(
                         } else {
                             null
                         },
+                        openConnectedServices = if (sidecarShell) {
+                            { navController.navigate(Route.ConnectedServices) }
+                        } else {
+                            null
+                        },
                     )
                 }
                 composable<Route.AutomaticApprovals>(
@@ -2133,6 +2139,22 @@ fun MainNavContent(
                         )
                     } else {
                         LaunchedEffect(navController) { navController.popBackStack() }
+                    }
+                }
+
+                composable<Route.ConnectedServices>(
+                    enterTransition = NavigationAnimations.enterTransition(),
+                    exitTransition = NavigationAnimations.exitTransition(),
+                    popEnterTransition = NavigationAnimations.popEnterTransition(),
+                    popExitTransition = NavigationAnimations.popExitTransition(),
+                ) { entry ->
+                    if (sidecarShell) {
+                        ConnectedServicesScreen(onBack = { navController.popBackStack() })
+                    } else {
+                        val currentEntry by navController.currentBackStackEntryAsState()
+                        LaunchedEffect(currentEntry, entry) {
+                            if (currentEntry === entry) navController.popBackStack()
+                        }
                     }
                 }
 
