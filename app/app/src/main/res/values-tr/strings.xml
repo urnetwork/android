@@ -1213,9 +1213,9 @@
     <string name="private_network">Özel ağ</string>
     <string name="pro_benefits_simple">URnetwork\'ün en iyi sürümü.</string>
     <string name="pro_features_in_use">Pro özellikleri kullanımda</string>
-    <string name="pro_features_stopped">SOCKS ve WireGuard çalışmayı durdurdu</string>
-    <string name="pro_features_stopped_message">SOCKS ve WireGuard, Pro\'ya dahil olduğundan proxy\'lerinizde artık çalışmıyor. HTTP ve HTTPS çalışmaya devam ediyor. Bunları yeniden açmak için planınızı yükseltin. WireGuard\'ın yeniden bağlanması 30 dakikaya kadar sürebilir.</string>
-    <string name="pro_features_upgrade_message">SOCKS ve WireGuard proxy\'leri Pro\'ya dahildir. Kullanmaya devam etmek için planınızı yükseltin.</string>
+    <string name="pro_features_stopped">SOCKS, WireGuard ve OpenVPN çalışmayı durdurdu</string>
+    <string name="pro_features_stopped_message">SOCKS, WireGuard ve OpenVPN, Pro\'ya dahil olduğundan proxy\'lerinizde artık çalışmıyor. HTTP ve HTTPS çalışmaya devam ediyor. Bunları yeniden açmak için planınızı yükseltin. WireGuard\'ın yeniden bağlanması 30 dakikaya kadar sürebilir; OpenVPN cihazlarını ise yeniden bağlamanız gerekir.</string>
+    <string name="pro_features_upgrade_message">SOCKS, WireGuard ve OpenVPN proxy\'leri Pro\'ya dahildir. Kullanmaya devam etmek için planınızı yükseltin.</string>
     <string name="processing_payment">Ödeme işleniyor</string>
     <string name="processing_subscription_balance">Abonelik bakiyesi işleniyor...</string>
     <string name="product_updates_email_confirmed">Ürün güncellemeleri %1$s adresine gider.</string>

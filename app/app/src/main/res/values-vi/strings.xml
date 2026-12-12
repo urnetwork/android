@@ -1213,9 +1213,9 @@
     <string name="private_network">Mạng riêng tư</string>
     <string name="pro_benefits_simple">Phiên bản tốt nhất của URnetwork.</string>
     <string name="pro_features_in_use">Đang dùng tính năng Pro</string>
-    <string name="pro_features_stopped">SOCKS và WireGuard đã ngừng hoạt động</string>
-    <string name="pro_features_stopped_message">SOCKS và WireGuard thuộc gói Pro nên không còn hoạt động trên proxy của bạn. HTTP và HTTPS vẫn hoạt động. Hãy nâng cấp để bật lại. WireGuard có thể mất tới 30 phút để kết nối lại.</string>
-    <string name="pro_features_upgrade_message">Proxy SOCKS và WireGuard thuộc gói Pro. Hãy nâng cấp để tiếp tục sử dụng.</string>
+    <string name="pro_features_stopped">SOCKS, WireGuard và OpenVPN đã ngừng hoạt động</string>
+    <string name="pro_features_stopped_message">SOCKS, WireGuard và OpenVPN thuộc gói Pro nên không còn hoạt động trên proxy của bạn. HTTP và HTTPS vẫn hoạt động. Hãy nâng cấp để bật lại. WireGuard có thể mất tới 30 phút để kết nối lại, còn các thiết bị OpenVPN cần được kết nối lại.</string>
+    <string name="pro_features_upgrade_message">Proxy SOCKS, WireGuard và OpenVPN thuộc gói Pro. Hãy nâng cấp để tiếp tục sử dụng.</string>
     <string name="processing_payment">Đang xử lý thanh toán</string>
     <string name="processing_subscription_balance">Đang xử lý số dư đăng ký...</string>
     <string name="product_updates_email_confirmed">Cập nhật sản phẩm được gửi đến %1$s.</string>

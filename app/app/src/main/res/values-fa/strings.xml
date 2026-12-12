@@ -1213,9 +1213,9 @@
     <string name="private_network">شبکهٔ خصوصی</string>
     <string name="pro_benefits_simple">بهترین نسخهٔ URnetwork.</string>
     <string name="pro_features_in_use">از قابلیت‌های Pro استفاده می‌کنید</string>
-    <string name="pro_features_stopped">SOCKS و WireGuard دیگر کار نمی‌کنند</string>
-    <string name="pro_features_stopped_message">SOCKS و WireGuard بخشی از Pro هستند، به همین دلیل دیگر روی پروکسی‌های شما کار نمی‌کنند. HTTP و HTTPS همچنان کار می‌کنند. برای روشن کردن دوبارهٔ آن‌ها، حساب خود را ارتقا دهید. اتصال دوبارهٔ WireGuard ممکن است تا 30 دقیقه طول بکشد.</string>
-    <string name="pro_features_upgrade_message">پروکسی‌های SOCKS و WireGuard بخشی از Pro هستند. برای ادامهٔ استفاده از آن‌ها، حساب خود را ارتقا دهید.</string>
+    <string name="pro_features_stopped">SOCKS، WireGuard و OpenVPN دیگر کار نمی‌کنند</string>
+    <string name="pro_features_stopped_message">SOCKS، WireGuard و OpenVPN بخشی از Pro هستند، به همین دلیل دیگر روی پروکسی‌های شما کار نمی‌کنند. HTTP و HTTPS همچنان کار می‌کنند. برای روشن کردن دوبارهٔ آن‌ها، حساب خود را ارتقا دهید. اتصال دوبارهٔ WireGuard ممکن است تا 30 دقیقه طول بکشد و دستگاه‌های OpenVPN باید دوباره وصل شوند.</string>
+    <string name="pro_features_upgrade_message">پروکسی‌های SOCKS، WireGuard و OpenVPN بخشی از Pro هستند. برای ادامهٔ استفاده از آن‌ها، حساب خود را ارتقا دهید.</string>
     <string name="processing_payment">در حال پردازش پرداخت</string>
     <string name="processing_subscription_balance">در حال پردازش موجودی اشتراک...</string>
     <string name="product_updates_email_confirmed">به‌روزرسانی‌های محصول به %1$s ارسال می‌شود.</string>

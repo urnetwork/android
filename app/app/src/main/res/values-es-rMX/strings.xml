@@ -1213,9 +1213,9 @@
     <string name="private_network">Red privada</string>
     <string name="pro_benefits_simple">La mejor versión de URnetwork.</string>
     <string name="pro_features_in_use">Funciones Pro en uso</string>
-    <string name="pro_features_stopped">SOCKS y WireGuard dejaron de funcionar</string>
-    <string name="pro_features_stopped_message">SOCKS y WireGuard son parte de Pro, así que ya no funcionan en tus proxies. HTTP y HTTPS siguen funcionando. Mejora a Pro para volver a activarlos. WireGuard puede tardar hasta 30 minutos en volver a conectarse.</string>
-    <string name="pro_features_upgrade_message">Los proxies SOCKS y WireGuard son parte de Pro. Mejora a Pro para seguir usándolos.</string>
+    <string name="pro_features_stopped">SOCKS, WireGuard y OpenVPN dejaron de funcionar</string>
+    <string name="pro_features_stopped_message">SOCKS, WireGuard y OpenVPN son parte de Pro, así que ya no funcionan en tus proxies. HTTP y HTTPS siguen funcionando. Mejora a Pro para volver a activarlos. WireGuard puede tardar hasta 30 minutos en volver a conectarse, y los dispositivos con OpenVPN deben conectarse de nuevo.</string>
+    <string name="pro_features_upgrade_message">Los proxies SOCKS, WireGuard y OpenVPN son parte de Pro. Mejora a Pro para seguir usándolos.</string>
     <string name="processing_payment">Procesando el pago</string>
     <string name="processing_subscription_balance">Procesando el saldo de la suscripción...</string>
     <string name="product_updates_email_confirmed">Las novedades del producto llegan a %1$s.</string>
