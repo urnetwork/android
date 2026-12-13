@@ -169,8 +169,15 @@ class CloudSetupScreenModelTest {
 
     @Test
     fun `a refusal or pending approval wins over any attached offers`() {
-        val refused = read(SDK_CLOUDS.replaceFirst("{", """{"refusal":{"code":"locked","retry_after_ms":80},"message":"Locked","""))
-            as CloudSetupUi.Refused
+        // Compute refusals have their own envelope. Outer text belongs to
+        // the other answer shape and cannot supply the refusal's message.
+        val outer = """{"refusal":{"code":"locked","retry_after_ms":80},"message":"Locked","""
+        val missing = read(SDK_CLOUDS.replaceFirst("{", outer)) as CloudSetupUi.Refused
+        assertEquals("locked", missing.answer.code)
+        assertEquals("", missing.answer.message)
+        assertEquals(80L, missing.answer.retryAfterMillis)
+        val nested = """{"refusal":{"code":"locked","retry_after_ms":80,"message":"Locked"},"""
+        val refused = read(SDK_CLOUDS.replaceFirst("{", nested)) as CloudSetupUi.Refused
         assertEquals("locked", refused.answer.code)
         assertEquals("Locked", refused.answer.message)
         assertEquals(80L, refused.answer.retryAfterMillis)
