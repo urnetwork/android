@@ -3,6 +3,15 @@ package com.bringyour.network.ui.account.cloud
 import com.bringyour.network.sidecar.SidecarHostState
 import com.bringyour.network.sidecar.SidecarMemberEnrollment
 import com.bringyour.network.sidecar.SidecarSignIns
+import kotlin.coroutines.CoroutineContext
+import kotlinx.coroutines.CoroutineDispatcher
+import kotlinx.coroutines.CoroutineExceptionHandler
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.onCompletion
+import kotlinx.coroutines.flow.onStart
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
@@ -980,5 +989,300 @@ class CloudSetupScreenModelTest {
         assertTrue(h.main.isEmpty())
         assertTrue(h.worker.isEmpty())
         assertEquals(1, h.replies.size)
+    }
+
+    private class ListingMain : CoroutineDispatcher() {
+        val queue = ArrayDeque<Runnable>()
+
+        override fun dispatch(context: CoroutineContext, block: Runnable) {
+            queue.addLast(block)
+        }
+
+        fun drain() {
+            while (queue.isNotEmpty()) queue.removeFirst().run()
+        }
+    }
+
+    private class ObservedListing {
+        val main = ListingMain()
+        val lifetime = Job()
+        private var failure: Throwable? = null
+        private val scope = CoroutineScope(lifetime + main + CoroutineExceptionHandler { _, error -> failure = error })
+        val worker = ArrayDeque<Runnable>()
+        val first = Any()
+        val state = MutableStateFlow<SidecarHostState>(SidecarHostState.Online)
+        val device = MutableStateFlow<Any?>(first)
+        val signIns = SidecarSignIns<Any>().apply { set(first) }
+        val generation = MutableStateFlow(Any())
+        private var observingSignIn = 0
+        var resolvedFlows = 0
+        var posted = 0
+        var enrolled = true
+        var credentialMatches = true
+        var lookups = 0
+        var proofs = 0
+        val responses = mutableListOf<(String?) -> Unit>()
+
+        val admission = CloudListingAdmission<Any>(
+            post = { task ->
+                posted++
+                main.queue.addLast(Runnable { task() })
+            },
+            worker = { worker.addLast(it) },
+            state = { state.value },
+            device = { device.value },
+            network = { "network" },
+            signIn = { captured -> signIns.bind<Any>(captured, { device.value === captured }, { null }) },
+            enrollment = {
+                lookups++
+                val observed = generation.value
+                if (!enrolled) null else SidecarMemberEnrollment(
+                    expectedMemberId = "member",
+                    isCurrent = { true },
+                    sameCredentialMember = {
+                        proofs++
+                        credentialMatches
+                    },
+                    isObservationCurrent = { observed === generation.value },
+                )
+            },
+            changes = CloudListingChanges(
+                scope = scope,
+                main = main,
+                state = {
+                    resolvedFlows++
+                    state
+                },
+                device = {
+                    resolvedFlows++
+                    device
+                },
+                signIns = {
+                    resolvedFlows++
+                    signIns.changes.onStart { observingSignIn++ }.onCompletion { observingSignIn-- }
+                },
+                enrollments = {
+                    resolvedFlows++
+                    generation.map { Unit }
+                },
+            ),
+        )
+
+        private val read: (Any, (String?) -> Unit) -> Unit = { captured, copied ->
+            assertSame(first, captured)
+            responses.add(copied)
+        }
+
+        fun show(enabled: Boolean = true) {
+            admission.show(CloudEntry.INDEXER, "network", "member", { true }, if (enabled) read else null)
+        }
+
+        fun drain() {
+            main.drain()
+            assertNull(failure)
+        }
+
+        fun subscriptions(expected: Int) {
+            assertEquals(expected, lifetime.children.count())
+            assertEquals(expected, state.subscriptionCount.value)
+            assertEquals(expected, device.subscriptionCount.value)
+            assertEquals(expected, observingSignIn)
+            assertEquals(expected, generation.subscriptionCount.value)
+        }
+
+        fun work() = worker.removeFirst().run()
+
+        fun open() {
+            show()
+            drain()
+            subscriptions(1)
+            work()
+            drain()
+            work()
+        }
+
+        fun finish(): CloudRow {
+            responses.last()(SDK_CLOUDS)
+            work()
+            drain()
+            return (admission.ui as CloudSetupUi.Choices).rows.single()
+        }
+
+        fun load(): CloudRow {
+            open()
+            return finish()
+        }
+    }
+
+    @Test
+    fun `missing operation and canceled parent resolve no flows and admit no worker`() {
+        val h = ObservedListing()
+        h.show(enabled = false)
+        h.drain()
+        h.subscriptions(0)
+        h.lifetime.cancel()
+        h.show()
+        h.drain()
+        h.subscriptions(0)
+        assertEquals(0, h.resolvedFlows)
+        assertEquals(0, h.lookups)
+        assertTrue(h.worker.isEmpty())
+        assertSame(CloudSetupUi.Coming, h.admission.ui)
+    }
+
+    @Test
+    fun `cancellation before first dispatcher turn cleans the opening before enrollment runs`() {
+        val h = ObservedListing()
+        h.show()
+        h.lifetime.cancel()
+        h.drain()
+        h.subscriptions(0)
+        assertEquals(0, h.resolvedFlows)
+        assertEquals(1, h.posted)
+        h.work()
+        assertEquals(0, h.lookups)
+        assertTrue(h.main.queue.isEmpty())
+        assertSame(CloudSetupUi.Coming, h.admission.ui)
+    }
+
+    @Test
+    fun `initial flow deliveries and runnable state changes do not duplicate a listing`() {
+        val h = ObservedListing()
+        val row = h.load()
+        h.state.value = SidecarHostState.Offline("offline")
+        h.drain()
+        h.state.value = SidecarHostState.Online
+        h.drain()
+        h.subscriptions(1)
+        assertEquals(4, h.resolvedFlows)
+        assertEquals(1, h.lookups)
+        assertEquals(1, h.responses.size)
+        assertEquals(2, h.proofs)
+        assertEquals(CloudNext.MACHINE_CHOICES, h.admission.next(row))
+        h.admission.hide()
+        h.drain()
+        h.subscriptions(0)
+    }
+
+    @Test
+    fun `each real observer input retires a published row without a callback or tap`() {
+        for (input in listOf("state", "device", "signIn", "enrollment")) {
+            val h = ObservedListing()
+            val row = h.load()
+            when (input) {
+                "state" -> h.state.value = SidecarHostState.Revoked
+                "device" -> h.device.value = Any()
+                "signIn" -> {
+                    h.signIns.end(h.first)
+                    h.signIns.set(h.first)
+                }
+                "enrollment" -> h.generation.value = Any()
+            }
+            h.drain()
+            h.subscriptions(0)
+            assertEquals(1, h.responses.size)
+            assertTrue(h.worker.isEmpty())
+            assertSame(CloudSetupUi.Coming, h.admission.ui)
+            assertNull(h.admission.next(row))
+        }
+    }
+
+    @Test
+    fun `old observer completion on main cannot clear a replacement on the same device`() {
+        val h = ObservedListing()
+        val first = h.load()
+        h.open()
+        assertEquals(8, h.resolvedFlows)
+        assertSame(CloudSetupUi.Loading, h.admission.ui)
+        val replacement = h.finish()
+        assertNull(h.admission.next(first))
+        assertEquals(CloudNext.MACHINE_CHOICES, h.admission.next(replacement))
+        assertEquals(2, h.responses.size)
+        h.subscriptions(1)
+        h.lifetime.cancel()
+        h.drain()
+        h.subscriptions(0)
+        assertNull(h.admission.next(replacement))
+    }
+
+    @Test
+    fun `a delivered sign in replacement stops queued enrollment even after the device returns`() {
+        val h = ObservedListing()
+        h.show()
+        h.drain()
+        h.subscriptions(1)
+        h.signIns.end(h.first)
+        h.signIns.set(h.first)
+        h.drain()
+        h.subscriptions(0)
+        h.work()
+        assertEquals(0, h.lookups)
+        assertTrue(h.main.queue.isEmpty())
+        assertSame(CloudSetupUi.Coming, h.admission.ui)
+    }
+
+    @Test
+    fun `parent cancellation refuses a queued copied result before observer cleanup runs`() {
+        val h = ObservedListing()
+        h.open()
+        h.responses.single()(SDK_CLOUDS)
+        h.work()
+        h.lifetime.cancel()
+        // The model's publication was queued before coroutine cancellation.
+        h.main.queue.removeFirst().run()
+        assertSame(CloudSetupUi.Coming, h.admission.ui)
+        h.drain()
+        h.subscriptions(0)
+        assertEquals(2, h.proofs)
+        assertTrue(h.worker.isEmpty())
+        assertSame(CloudSetupUi.Coming, h.admission.ui)
+    }
+
+    @Test
+    fun `a missing enrollment releases every subscription and a fresh showing can retry`() {
+        val h = ObservedListing()
+        h.enrolled = false
+        h.show()
+        h.drain()
+        h.subscriptions(1)
+        h.work()
+        h.drain()
+        h.subscriptions(0)
+        assertTrue(h.worker.isEmpty())
+        assertTrue(h.responses.isEmpty())
+        h.enrolled = true
+        assertEquals("synthetic-project", h.load().account)
+        assertEquals(2, h.lookups)
+        h.admission.hide()
+        h.drain()
+        h.subscriptions(0)
+    }
+
+    @Test
+    fun `a failed post copy credential proof releases observers without another host emission`() {
+        val h = ObservedListing()
+        h.open()
+        h.responses.single()(SDK_CLOUDS)
+        h.credentialMatches = false
+        h.work()
+        h.drain()
+        h.subscriptions(0)
+        assertEquals(2, h.proofs)
+        assertTrue(h.worker.isEmpty())
+        assertSame(CloudSetupUi.Coming, h.admission.ui)
+    }
+
+    @Test
+    fun `withdrawing the operation hides the visit and detaches before a late answer`() {
+        val h = ObservedListing()
+        h.open()
+        h.show(enabled = false)
+        h.responses.single()(SDK_CLOUDS)
+        h.drain()
+        h.subscriptions(0)
+        assertEquals(4, h.resolvedFlows)
+        assertEquals(1, h.proofs)
+        assertTrue(h.worker.isEmpty())
+        assertSame(CloudSetupUi.Coming, h.admission.ui)
     }
 }

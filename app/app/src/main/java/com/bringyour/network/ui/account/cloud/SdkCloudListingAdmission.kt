@@ -7,12 +7,7 @@ import com.bringyour.sdk.SidecarBytesCallback
 import java.util.concurrent.Executor
 import kotlin.coroutines.EmptyCoroutineContext
 import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.Job
-import kotlinx.coroutines.flow.combine
-import kotlinx.coroutines.job
-import kotlinx.coroutines.launch
 
 /**
  * Owned by one visible route on main. The host owns the Sidecar. The route
@@ -21,9 +16,9 @@ import kotlinx.coroutines.launch
  * Until the real member-bound listing is available the read must remain null.
  */
 internal class SdkCloudListingAdmission(
-    private val scope: CoroutineScope,
-    private val host: SidecarHost,
-    private val access: SidecarSdkAccess,
+    scope: CoroutineScope,
+    host: SidecarHost,
+    access: SidecarSdkAccess,
 ) {
     private val admission = CloudListingAdmission<Sidecar>(
         post = { task -> Dispatchers.Main.dispatch(EmptyCoroutineContext, Runnable { task() }) },
@@ -33,19 +28,21 @@ internal class SdkCloudListingAdmission(
         network = access::teamNetworkId,
         signIn = access::teamSignIn,
         enrollment = access::memberEnrollment,
+        changes = CloudListingChanges(
+            scope = scope,
+            main = Dispatchers.Main,
+            state = { host.state },
+            device = { access.sidecar },
+            signIns = { access.teamSignInChanges },
+            enrollments = { access.memberEnrollmentChanges },
+        ),
     )
-    private var observer: Job? = null
 
     val ui: CloudSetupUi get() = admission.ui
 
     fun next(row: CloudRow): CloudNext? = admission.next(row)
 
-    fun hide() {
-        val previous = observer
-        observer = null
-        admission.hide()
-        previous?.cancel()
-    }
+    fun hide() = admission.hide()
 
     fun show(
         entry: CloudEntry,
@@ -54,27 +51,9 @@ internal class SdkCloudListingAdmission(
         destinationCurrent: () -> Boolean,
         read: ((Sidecar, SidecarBytesCallback) -> Unit)?,
     ) {
-        hide()
-        if (read == null || networkId.isBlank() || memberId.isBlank() || !destinationCurrent()) return
-        val watching = scope.launch(Dispatchers.Main, start = CoroutineStart.LAZY) {
-            val mine = coroutineContext.job
-            try {
-                combine(host.state, access.sidecar, access.teamSignInChanges, access.memberEnrollmentChanges) {
-                    _, _, _, _ -> Unit
-                }.collect {
-                    if (observer === mine) admission.observationChanged()
-                }
-            } finally {
-                if (observer === mine) hide()
-            }
+        val listing: ((Sidecar, (String?) -> Unit) -> Unit)? = read?.let { operation ->
+            { sidecar, copied -> operation(sidecar, sdkCloudListingCallback(copied)) }
         }
-        observer = watching
-        if (!watching.start()) {
-            hide()
-            return
-        }
-        admission.show(entry, networkId, memberId, { watching.isActive && destinationCurrent() }) { sidecar, copied ->
-            read(sidecar, sdkCloudListingCallback(copied))
-        }
+        admission.show(entry, networkId, memberId, destinationCurrent, listing)
     }
 }
