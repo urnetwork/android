@@ -1,5 +1,8 @@
 package com.bringyour.network.ui.account.cloud
 
+import com.bringyour.network.sidecar.SidecarHostState
+import com.bringyour.network.sidecar.SidecarMemberEnrollment
+import com.bringyour.network.sidecar.SidecarSignIns
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
@@ -629,5 +632,353 @@ class CloudSetupScreenModelTest {
             assertTrue(h.main.isEmpty())
             assertTrue(h.worker.isEmpty())
         }
+    }
+
+    private class AdmissionHarness {
+        val main = ArrayDeque<() -> Unit>()
+        val worker = ArrayDeque<Runnable>()
+        val calls = mutableListOf<String>()
+        val replies = mutableListOf<(String?) -> Unit>()
+        val first = Any()
+        val signIns = SidecarSignIns<Any>().apply { set(first) }
+        var state: SidecarHostState = SidecarHostState.Online
+        var device: Any? = first
+        var network = "network"
+        var member = "member"
+        var generation = Any()
+        var capable = true
+        var rejected = false
+        var hostQueries = 0
+        var retrieve: () -> Boolean = { true }
+        var credential: () -> Boolean = { true }
+        var current: () -> Boolean = { true }
+        private var working = false
+
+        private fun record(call: String) {
+            assertTrue(working)
+            calls.add(call)
+        }
+
+        val admission = CloudListingAdmission<Any>(
+            post = { main.addLast(it) },
+            worker = { task ->
+                if (rejected) throw java.util.concurrent.RejectedExecutionException()
+                worker.addLast(task)
+            },
+            state = {
+                hostQueries++
+                state
+            },
+            device = {
+                hostQueries++
+                device
+            },
+            network = {
+                hostQueries++
+                network
+            },
+            signIn = { captured ->
+                hostQueries++
+                signIns.bind<Any>(captured, { device === captured }, { error("no API lookup") })
+            },
+            enrollment = { captured ->
+                record("enroll")
+                assertSame(device, captured)
+                val observed = generation
+                if (!retrieve()) null else SidecarMemberEnrollment(
+                    expectedMemberId = member,
+                    isCurrent = {
+                        record("current")
+                        current()
+                    },
+                    sameCredentialMember = {
+                        record("credential")
+                        credential()
+                    },
+                    isObservationCurrent = { observed === generation },
+                )
+            },
+        )
+
+        private val read: (Any, (String?) -> Unit) -> Unit = { captured, copied ->
+            record("read")
+            assertSame(first, captured)
+            replies.add(copied)
+        }
+
+        fun show(enabled: Boolean = true, requestNetwork: String = "network", requestMember: String = "member") {
+            admission.show(CloudEntry.STORE, requestNetwork, requestMember, { capable }, if (enabled) read else null)
+        }
+
+        fun work() {
+            working = true
+            try {
+                worker.removeFirst().run()
+            } finally {
+                working = false
+            }
+        }
+
+        fun publish() = main.removeFirst().invoke()
+
+        fun open() {
+            show()
+            work()
+            publish()
+        }
+
+        fun load(): CloudRow {
+            open()
+            work()
+            replies.last()(SDK_CLOUDS)
+            work()
+            publish()
+            return (admission.ui as CloudSetupUi.Choices).rows.single()
+        }
+    }
+
+    @Test
+    fun `missing capability or route identity skips host access and admission`() {
+        val h = AdmissionHarness()
+        h.show(enabled = false)
+        h.show(requestNetwork = "")
+        h.show(requestMember = " ")
+        h.capable = false
+        h.show()
+        assertEquals(0, h.hostQueries)
+        assertTrue(h.worker.isEmpty())
+        assertTrue(h.calls.isEmpty())
+        assertSame(CloudSetupUi.Coming, h.admission.ui)
+    }
+
+    @Test
+    fun `the host must run with the exact signed in network before queuing enrollment`() {
+        val h = AdmissionHarness()
+        for (state in listOf(
+            SidecarHostState.Off, SidecarHostState.NotSignedIn, SidecarHostState.Paused,
+            SidecarHostState.Starting, SidecarHostState.Locked, SidecarHostState.Revoked,
+            SidecarHostState.Unenrolled("expired"), SidecarHostState.Unavailable("closed"),
+        )) {
+            h.state = state
+            h.show()
+        }
+        h.state = SidecarHostState.Online
+        h.show(requestNetwork = "another")
+        h.device = null
+        h.show()
+        h.device = h.first
+        h.signIns.end(h.first)
+        h.show()
+        assertTrue(h.worker.isEmpty())
+        assertTrue(h.calls.isEmpty())
+        assertSame(CloudSetupUi.Coming, h.admission.ui)
+    }
+
+    @Test
+    fun `real enrollment verifies the captured member on the read worker around the copied answer`() {
+        val h = AdmissionHarness()
+        h.state = SidecarHostState.Offline("offline")
+        h.show()
+        assertTrue(h.calls.isEmpty())
+        h.work()
+        assertEquals(listOf("enroll"), h.calls)
+        h.publish()
+        assertSame(CloudSetupUi.Loading, h.admission.ui)
+        h.work()
+        val before = listOf("enroll", "current", "credential", "current", "read")
+        assertEquals(before, h.calls)
+        val copied = cloudListingText(false) { CloudListingBytes(true, SDK_CLOUDS.encodeToByteArray(), "", "") }
+        h.replies.single()(copied)
+        assertEquals(before, h.calls)
+        h.work()
+        assertSame(CloudSetupUi.Loading, h.admission.ui)
+        h.publish()
+        val row = (h.admission.ui as CloudSetupUi.Choices).rows.single()
+        assertEquals("synthetic-project", row.account)
+        assertEquals(CloudNext.MACHINE_CHOICES, h.admission.next(row))
+        assertEquals(before + listOf("current", "credential", "current"), h.calls)
+    }
+
+    @Test
+    fun `an absent mismatched or closing enrollment never reaches the read`() {
+        for (mode in listOf("absent", "mismatch", "error", "replaced")) {
+            val h = AdmissionHarness()
+            when (mode) {
+                "absent" -> h.retrieve = { false }
+                "mismatch" -> h.member = "another"
+                "error" -> h.retrieve = { error("closed") }
+                "replaced" -> h.retrieve = {
+                    h.generation = Any()
+                    true
+                }
+            }
+            h.open()
+            assertEquals(listOf("enroll"), h.calls)
+            assertTrue(h.worker.isEmpty())
+            assertSame(CloudSetupUi.Coming, h.admission.ui)
+        }
+    }
+
+    @Test
+    fun `a fresh sign in on the same device supersedes enrollment still in the queue`() {
+        val h = AdmissionHarness()
+        h.show()
+        h.signIns.end(h.first)
+        h.signIns.set(h.first)
+        h.work()
+        h.publish()
+        assertTrue(h.calls.isEmpty())
+        assertTrue(h.worker.isEmpty())
+        assertSame(CloudSetupUi.Coming, h.admission.ui)
+    }
+
+    @Test
+    fun `a delivered loss while pending stays retired after the same network returns`() {
+        val h = AdmissionHarness()
+        h.show()
+        h.network = "another"
+        h.admission.observationChanged()
+        h.network = "network"
+        h.work()
+        assertTrue(h.calls.isEmpty())
+        assertTrue(h.main.isEmpty())
+        assertSame(CloudSetupUi.Coming, h.admission.ui)
+    }
+
+    @Test
+    fun `a replacement can publish before a previous enrollment without being cleared`() {
+        val h = AdmissionHarness()
+        h.show()
+        h.work()
+        h.show()
+        h.work()
+        h.main.removeLast().invoke()
+        h.publish()
+        assertSame(CloudSetupUi.Loading, h.admission.ui)
+        h.work()
+        assertEquals(1, h.replies.size)
+        assertTrue(h.worker.isEmpty())
+    }
+
+    @Test
+    fun `a new running enrollment between worker capture and main admission blocks dispatch`() {
+        val h = AdmissionHarness()
+        h.show()
+        h.work()
+        h.generation = Any()
+        h.publish()
+        h.publish()
+        assertSame(CloudSetupUi.Coming, h.admission.ui)
+        assertEquals(listOf("enroll"), h.calls)
+        assertTrue(h.worker.isEmpty())
+    }
+
+    @Test
+    fun `member credential changes before or after dispatch cannot admit a cloud listing`() {
+        for (afterCopy in listOf(false, true)) {
+            val h = AdmissionHarness()
+            h.open()
+            if (afterCopy) {
+                h.work()
+                h.replies.single()(SDK_CLOUDS)
+            }
+            h.credential = { false }
+            h.work()
+            h.publish()
+            assertSame(CloudSetupUi.Coming, h.admission.ui)
+            assertEquals(if (afterCopy) 1 else 0, h.replies.size)
+            assertEquals("credential", h.calls.last())
+            assertTrue(h.worker.isEmpty())
+        }
+    }
+
+    @Test
+    fun `a sign out while rechecking the copied reply retires the verified enrollment`() {
+        val h = AdmissionHarness()
+        h.open()
+        h.work()
+        h.replies.single()(SDK_CLOUDS)
+        h.credential = {
+            h.signIns.end(h.first)
+            h.signIns.set(h.first)
+            true
+        }
+        h.work()
+        h.publish()
+        assertSame(CloudSetupUi.Coming, h.admission.ui)
+        assertEquals(listOf("current", "credential", "current"), h.calls.takeLast(3))
+        assertTrue(h.worker.isEmpty())
+        assertTrue(h.main.isEmpty())
+    }
+
+    @Test
+    fun `a canceled opening cannot admit a captured member on the same host after reopening`() {
+        val h = AdmissionHarness()
+        h.show()
+        h.work()
+        h.admission.hide()
+        h.publish()
+        assertSame(CloudSetupUi.Coming, h.admission.ui)
+        assertTrue(h.worker.isEmpty())
+        assertEquals(listOf("enroll"), h.calls)
+        val row = h.load()
+        assertEquals(CloudNext.MACHINE_CHOICES, h.admission.next(row))
+        assertEquals(1, h.replies.size)
+    }
+
+    @Test
+    fun `host and enrollment replacements between copy and main publication discard the answer`() {
+        for (change in listOf("host", "signIn", "network", "device", "generation", "capability")) {
+            val h = AdmissionHarness()
+            h.open()
+            h.work()
+            h.replies.single()(SDK_CLOUDS)
+            h.work()
+            when (change) {
+                "host" -> h.state = SidecarHostState.Revoked
+                "signIn" -> h.signIns.set(h.first)
+                "network" -> h.network = "other"
+                "device" -> h.device = Any()
+                "generation" -> h.generation = Any()
+                "capability" -> h.capable = false
+            }
+            h.publish()
+            assertSame(CloudSetupUi.Coming, h.admission.ui)
+            h.publish()
+            assertTrue(h.worker.isEmpty())
+            assertTrue(h.main.isEmpty())
+        }
+    }
+
+    @Test
+    fun `a host observation retracts the displayed account without another answer or tap`() {
+        val h = AdmissionHarness()
+        val row = h.load()
+        h.admission.observationChanged()
+        assertEquals(CloudNext.MACHINE_CHOICES, h.admission.next(row))
+        h.state = SidecarHostState.Paused
+        h.admission.observationChanged()
+        h.state = SidecarHostState.Online
+        assertSame(CloudSetupUi.Coming, h.admission.ui)
+        assertNull(h.admission.next(row))
+        h.publish()
+        assertTrue(h.worker.isEmpty())
+        assertEquals(1, h.replies.size)
+    }
+
+    @Test
+    fun `rejected admission and lost capability clear previous rows without another lookup`() {
+        val h = AdmissionHarness()
+        val row = h.load()
+        val queries = h.hostQueries
+        h.show(enabled = false)
+        assertEquals(queries, h.hostQueries)
+        assertNull(h.admission.next(row))
+        h.rejected = true
+        h.show()
+        assertSame(CloudSetupUi.Coming, h.admission.ui)
+        assertTrue(h.main.isEmpty())
+        assertTrue(h.worker.isEmpty())
+        assertEquals(1, h.replies.size)
     }
 }
