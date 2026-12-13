@@ -290,4 +290,56 @@ class CloudSetupScreenModelTest {
         model.hide()
         assertNull(model.next(refreshed))
     }
+
+    @Test
+    fun `TestSidecarCloudsPairedNativeRead bytes reach the store entry without retaining the buffer`() {
+        val bytes = SDK_CLOUDS.encodeToByteArray()
+        model.show(CloudEntry.STORE, source)
+        val text = cloudListingText(failed = false) { CloudListingBytes(true, bytes, "", "") }
+        bytes.fill(0)
+        assertEquals(SDK_CLOUDS, text)
+        source.reads.single()(text)
+        assertSame(CloudSetupUi.Loading, model.ui)
+        main.removeFirst().invoke()
+        assertEquals("synthetic-project", row().account)
+        assertTrue(row().machines.single().canStore)
+    }
+
+    @Test
+    fun `transport error null result and closing access never publish usable bytes`() {
+        val failed = cloudListingText(failed = true) {
+            throw AssertionError("A transport error must skip the native result")
+        }
+        assertSame(CloudSetupUi.Unavailable, read(failed))
+        assertSame(CloudSetupUi.Unavailable, read(cloudListingText(false) { null }))
+        assertSame(CloudSetupUi.Unavailable, read(cloudListingText(false) { throw IllegalStateException() }))
+    }
+
+    @Test
+    fun `a negative byte callback preserves exact public text without accepting attached offers`() {
+        val reason = "Offline \"work\"\nRetry later"
+        val refusal = cloudListingText(false) {
+            CloudListingBytes(false, SDK_CLOUDS.encodeToByteArray(), "offline", reason)
+        }
+        assertFalse(requireNotNull(refusal).contains("synthetic-project"))
+        val state = read(refusal) as CloudSetupUi.Refused
+        assertEquals("offline", state.answer.code)
+        assertEquals(reason, state.answer.message)
+    }
+
+    @Test
+    fun `strict UTF8 and unambiguous success are required before rendering choices`() {
+        val valid = SDK_CLOUDS.encodeToByteArray()
+        val broken = valid.copyOf()
+        broken[SDK_CLOUDS.indexOf("synthetic-project")] = 0xff.toByte()
+        for (bad in listOf(
+            CloudListingBytes(true, null, null, null),
+            CloudListingBytes(true, byteArrayOf(), "", ""),
+            CloudListingBytes(true, broken, "", ""),
+            CloudListingBytes(true, valid, "closed", ""),
+            CloudListingBytes(true, valid, "", "Unavailable"),
+        )) {
+            assertSame(CloudSetupUi.Unavailable, read(cloudListingText(false) { bad }))
+        }
+    }
 }
