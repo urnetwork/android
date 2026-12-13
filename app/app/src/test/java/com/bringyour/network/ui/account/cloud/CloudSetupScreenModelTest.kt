@@ -1,0 +1,286 @@
+package com.bringyour.network.ui.account.cloud
+
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
+import org.junit.Assert.assertSame
+import org.junit.Assert.assertTrue
+import org.junit.Test
+
+private const val SDK_CLOUDS = """{"clouds":[{"cloud":"gcp","account":"synthetic-project","signed_in":true,"has_credential":false,"choices":[{"kind":"indexer_enclave","region":"us-central1-a","size":"cpu-2","confidential":"sev-snp","default_disk_byte_count":34359738368,"can_store":true}]}]}"""
+
+private class Listing : CloudSetupController {
+    var active = true
+    val reads = mutableListOf<(String?) -> Unit>()
+
+    override fun current() = active
+
+    override fun clouds(answer: (String?) -> Unit) {
+        reads.add(answer)
+    }
+}
+
+private fun choice(
+    kind: String = "indexer",
+    region: String = "us-east-2",
+    size: String = "cpu-2",
+    chip: String = "",
+    store: Boolean = false,
+): String = """{"kind":"$kind","region":"$region","size":"$size","confidential":"$chip","default_disk_byte_count":34359738368,"can_store":$store}"""
+
+private fun listing(
+    vararg choices: String,
+    cloud: String = "gcp",
+    account: String = "",
+    live: Boolean = false,
+    kept: Boolean = false,
+): String = """{"cloud":"$cloud","account":"$account","signed_in":$live,"has_credential":$kept,"choices":[${choices.joinToString()}]}"""
+
+private fun reply(vararg listings: String) = """{"clouds":[${listings.joinToString()}]}"""
+
+class CloudSetupScreenModelTest {
+    private val main = ArrayDeque<() -> Unit>()
+    private val model = CloudSetupScreenModel { main.addLast(it) }
+    private val source = Listing()
+
+    private fun read(json: String?, entry: CloudEntry = CloudEntry.INDEXER): CloudSetupUi {
+        model.show(entry, source)
+        assertSame(CloudSetupUi.Loading, model.ui)
+        source.reads.last()(json)
+        assertSame(CloudSetupUi.Loading, model.ui)
+        main.removeFirst().invoke()
+        return model.ui
+    }
+
+    private fun row() = (model.ui as CloudSetupUi.Choices).rows.single()
+
+    @Test
+    fun `TestSidecarCloudsSyntheticNativeReply`() {
+        read(SDK_CLOUDS)
+        val provider = row()
+        assertEquals(CloudProvider.GOOGLE, provider.provider)
+        assertEquals("synthetic-project", provider.account)
+        assertTrue(provider.signedIn)
+        assertFalse(provider.hasCredential)
+        assertEquals(CloudNext.MACHINE_CHOICES, model.next(provider))
+        assertEquals(
+            CloudMachine(CloudKind.INDEXER_ENCLAVE, "us-central1-a", "cpu-2", CloudChip.SEV_SNP, 34359738368L, true),
+            provider.machines.single(),
+        )
+        assertFalse(provider.toString().contains("synthetic-project"))
+    }
+
+    @Test
+    fun `missing or retired mobile capability stays Coming without a read`() {
+        model.show(CloudEntry.INDEXER, null)
+        assertSame(CloudSetupUi.Coming, model.ui)
+        source.active = false
+        model.show(CloudEntry.INDEXER, source)
+        assertSame(CloudSetupUi.Coming, model.ui)
+        assertTrue(source.reads.isEmpty())
+    }
+
+    @Test
+    fun `a narrow key never supplies the Google setup sign in`() {
+        read(reply(listing(choice(), account = "project", kept = true)))
+        assertEquals("project", row().account)
+        assertTrue(row().hasCredential)
+        assertFalse(row().signedIn)
+        assertEquals(CloudNext.GOOGLE_DISCLOSURE, model.next(row()))
+        read(reply(listing(choice())))
+        assertNull(row().account)
+        assertEquals(CloudNext.GOOGLE_DISCLOSURE, model.next(row()))
+        read(reply(listing(choice(), account = "project", kept = true, live = true)))
+        assertEquals(CloudNext.MACHINE_CHOICES, model.next(row()))
+    }
+
+    @Test
+    fun `AWS never needs in app sign in even for an existing account`() {
+        read(reply(listing(choice(region = "ca-central-1"), cloud = "aws", account = "tenant", kept = true)))
+        assertEquals(CloudProvider.AWS, row().provider)
+        assertEquals(CloudChip.NONE, row().machines.single().chip)
+        assertEquals(CloudNext.MACHINE_CHOICES, model.next(row()))
+        assertEquals(1, source.reads.size)
+    }
+
+    @Test
+    fun `store accepts only offered store choices and drops providers with none`() {
+        val json = reply(
+            listing(choice(), cloud = "aws"),
+            listing(choice(store = true), choice("indexer_enclave", chip = "tdx", store = true)),
+        )
+        read(json, CloudEntry.STORE)
+        assertEquals(CloudProvider.GOOGLE, row().provider)
+        assertEquals(setOf(CloudKind.INDEXER, CloudKind.INDEXER_ENCLAVE), row().machines.map { it.kind }.toSet())
+        read(json, CloudEntry.INDEXER)
+        val providers = (model.ui as CloudSetupUi.Choices).rows
+        assertEquals(listOf(CloudProvider.AWS, CloudProvider.GOOGLE), providers.map { it.provider })
+        assertFalse(providers.first().machines.single().canStore)
+    }
+
+    @Test
+    fun `agents and indexer routes never inherit one another's machines`() {
+        val json = reply(listing(choice(), choice("agents_enclave", chip = "sev-snp")))
+        read(json, CloudEntry.AGENTS)
+        assertEquals(CloudKind.AGENTS_ENCLAVE, row().machines.single().kind)
+        read(json, CloudEntry.INDEXER)
+        assertEquals(CloudKind.INDEXER, row().machines.single().kind)
+        assertSame(CloudSetupUi.Empty, read(json, CloudEntry.STORE))
+        assertSame(CloudSetupUi.Empty, read(SDK_CLOUDS, CloudEntry.AGENTS))
+    }
+
+    @Test
+    fun `Google TDX comes first while region and size stay paired`() {
+        read(reply(listing(
+            choice("indexer_enclave", "us-central1-a", "small", "sev-snp"),
+            choice("indexer_enclave", "us-east5-b", "large", "tdx"),
+            choice("indexer_enclave", "us-central1-a", "large", "sev-snp"),
+        )))
+        assertEquals(
+            listOf("us-east5-b" to "large", "us-central1-a" to "small", "us-central1-a" to "large"),
+            row().machines.map { it.region to it.size },
+        )
+    }
+
+    @Test
+    fun `AWS offers confidential machines only in Ohio and Ireland with SEV SNP`() {
+        read(reply(listing(
+            choice("agents_enclave", "us-east-2", chip = "sev-snp"),
+            choice("agents_enclave", "eu-west-1", chip = "sev-snp"),
+            cloud = "aws",
+        )), CloudEntry.AGENTS)
+        assertEquals(listOf("us-east-2", "eu-west-1"), row().machines.map { it.region })
+        for (bad in listOf(
+            choice("indexer_enclave", "eu-west-2", chip = "sev-snp"),
+            choice("indexer_enclave", "us-east-2", chip = "tdx"),
+            choice("agents_enclave", "us-east-1", chip = "sev-snp"),
+        )) {
+            assertSame(CloudSetupUi.Unavailable, read(reply(listing(choice(), bad, cloud = "aws"))))
+        }
+    }
+
+    @Test
+    fun `only an authoritative list may show no offers`() {
+        assertSame(CloudSetupUi.Empty, read(reply()))
+        for (json in listOf(null, "", "{}", "[]", """{"clouds":null}""", reply(listing()))) {
+            assertSame(CloudSetupUi.Unavailable, read(json))
+        }
+    }
+
+    @Test
+    fun `a refusal or pending approval wins over any attached offers`() {
+        val refused = read(SDK_CLOUDS.replaceFirst("{", """{"refusal":{"code":"locked","retry_after_ms":80},"message":"Locked","""))
+            as CloudSetupUi.Refused
+        assertEquals("locked", refused.answer.code)
+        assertEquals("Locked", refused.answer.message)
+        assertEquals(80L, refused.answer.retryAfterMillis)
+        val pending = read(SDK_CLOUDS.replaceFirst("{", """{"approval_id":"pending",""")) as CloudSetupUi.Pending
+        assertEquals("pending", pending.approvalId)
+        val blocked = read("""{"ok":false,"code":"offline","message":"Offline"}""") as CloudSetupUi.Refused
+        assertEquals("offline", blocked.answer.code)
+    }
+
+    @Test
+    fun `a new optional field cannot displace a required public field`() {
+        read(SDK_CLOUDS.replaceFirst("{", """{"future":{"extra":true},"""))
+        assertEquals("synthetic-project", row().account)
+        for (broken in listOf(
+            SDK_CLOUDS.replace("default_disk_byte_count", "unknown"),
+            SDK_CLOUDS.replace("34359738368", "0"),
+            SDK_CLOUDS.replace("34359738368", "9223372036854775808"),
+            SDK_CLOUDS.replace("34359738368", "\"34359738368\""),
+            SDK_CLOUDS.replace("true", "\"true\""),
+            SDK_CLOUDS.replace("can_store", "may_store"),
+            SDK_CLOUDS.replace("has_credential", "credential"),
+        )) {
+            assertSame(CloudSetupUi.Unavailable, read(broken))
+        }
+    }
+
+    @Test
+    fun `contradictory device access never exposes a provider`() {
+        for (bad in listOf(
+            listing(choice(), account = "stale"),
+            listing(choice(), kept = true),
+            listing(choice(), live = true),
+            listing(choice(), account = "tenant", cloud = "aws", live = true),
+            listing(choice(), account = " project", live = true),
+        )) {
+            assertSame(CloudSetupUi.Unavailable, read(reply(bad)))
+        }
+    }
+
+    @Test
+    fun `unknown duplicates and illegal choices refuse the entire snapshot before filtering`() {
+        for (bad in listOf(
+            reply(listing(choice(), cloud = "unknown")),
+            reply(listing(choice()), listing(choice(size = "large"))),
+            reply(listing(choice(), choice(store = true))),
+            reply(listing(choice("indexer_enclave", chip = "tdx"), choice("indexer_enclave", chip = "sev-snp"))),
+            reply(listing(choice("other"))),
+            reply(listing(choice(region = " "))),
+            reply(listing(choice(size = ""))),
+            reply(listing(choice(chip = "tdx"))),
+            reply(listing(choice("indexer_enclave"))),
+            reply(listing(choice("indexer_enclave", chip = "unknown"))),
+            reply(listing(choice(), choice("agents_enclave", chip = "tdx", store = true))),
+        )) {
+            assertSame(CloudSetupUi.Unavailable, read(bad))
+        }
+    }
+
+    @Test
+    fun `a duplicate callback cannot replace an already posted result`() {
+        model.show(CloudEntry.INDEXER, source)
+        val complete = source.reads.single()
+        complete(null)
+        complete(SDK_CLOUDS)
+        assertEquals(1, main.size)
+        main.removeFirst().invoke()
+        assertSame(CloudSetupUi.Unavailable, model.ui)
+        assertEquals(1, source.reads.size)
+    }
+
+    @Test
+    fun `leaving or replacing the page discards answers even on the same controller`() {
+        model.show(CloudEntry.INDEXER, source)
+        val old = source.reads.single()
+        model.show(CloudEntry.AGENTS, source)
+        old(SDK_CLOUDS)
+        main.removeFirst().invoke()
+        assertSame(CloudSetupUi.Loading, model.ui)
+        source.reads.last()(SDK_CLOUDS)
+        model.hide()
+        main.removeFirst().invoke()
+        assertSame(CloudSetupUi.Coming, model.ui)
+    }
+
+    @Test
+    fun `a device change between callback and publication discards the old account`() {
+        model.show(CloudEntry.INDEXER, source)
+        source.reads.single()(SDK_CLOUDS)
+        source.active = false
+        main.removeFirst().invoke()
+        assertSame(CloudSetupUi.Coming, model.ui)
+        val replacement = Listing()
+        model.show(CloudEntry.INDEXER, replacement)
+        replacement.reads.single()(reply(listing(choice())))
+        main.removeFirst().invoke()
+        assertNull(row().account)
+    }
+
+    @Test
+    fun `an old row cannot select any next page after refresh device loss or disposal`() {
+        read(SDK_CLOUDS)
+        val old = row()
+        read(SDK_CLOUDS)
+        assertNull(model.next(old))
+        val refreshed = row()
+        assertEquals(CloudNext.MACHINE_CHOICES, model.next(refreshed))
+        source.active = false
+        assertSame(CloudSetupUi.Coming, model.ui)
+        assertNull(model.next(refreshed))
+        model.hide()
+        assertNull(model.next(refreshed))
+    }
+}
