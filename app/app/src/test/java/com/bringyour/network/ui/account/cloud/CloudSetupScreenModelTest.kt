@@ -342,4 +342,292 @@ class CloudSetupScreenModelTest {
             assertSame(CloudSetupUi.Unavailable, read(cloudListingText(false) { bad }))
         }
     }
+
+    private data class Observation(val member: String)
+
+    private class VisitHarness {
+        val main = ArrayDeque<() -> Unit>()
+        val worker = ArrayDeque<Runnable>()
+        val replies = mutableListOf<(String?) -> Unit>()
+        var observed = Observation("A")
+        var capable = true
+        var reject = false
+        var proofs = 0
+        var proof: () -> Boolean = { true }
+        var dispatch: ((String?) -> Unit) -> Unit = { replies.add(it) }
+        val owner = CloudListingVisitOwner({ main.addLast(it) }) { task ->
+            if (reject) throw java.util.concurrent.RejectedExecutionException()
+            worker.addLast(task)
+        }
+
+        fun bind(): CloudListingBinding {
+            val opening = observed
+            return CloudListingBinding(
+                sameObservation = { capable && observed === opening },
+                verifiedForRead = {
+                    proofs++
+                    proof()
+                },
+                read = dispatch,
+            )
+        }
+
+        fun show(binding: CloudListingBinding? = bind()) = owner.show(CloudEntry.STORE, binding)
+        fun work() = worker.removeFirst().run()
+        fun publish() = main.removeFirst().invoke()
+        fun row() = (owner.ui as CloudSetupUi.Choices).rows.single()
+
+        fun load() {
+            show()
+            work()
+            replies.last()(SDK_CLOUDS)
+            work()
+            publish()
+        }
+    }
+
+    @Test
+    fun `a missing or already lost binding queues no worker read`() {
+        val h = VisitHarness()
+        h.show(null)
+        assertSame(CloudSetupUi.Coming, h.owner.ui)
+        h.capable = false
+        h.show()
+        h.capable = true
+        assertSame(CloudSetupUi.Coming, h.owner.ui)
+        h.publish()
+        assertTrue(h.worker.isEmpty())
+        assertEquals(0, h.proofs)
+        assertTrue(h.replies.isEmpty())
+    }
+
+    @Test
+    fun `only the worker verifies before dispatch and after the first copied answer`() {
+        val h = VisitHarness()
+        h.show()
+        assertEquals(0, h.proofs)
+        assertTrue(h.replies.isEmpty())
+        h.work()
+        assertEquals(1, h.proofs)
+        val bytes = SDK_CLOUDS.encodeToByteArray()
+        val answer = h.replies.single()
+        answer(cloudListingText(false) { CloudListingBytes(true, bytes, "", "") })
+        bytes.fill(0)
+        answer(null)
+        assertEquals(1, h.proofs)
+        assertTrue(h.main.isEmpty())
+        assertEquals(1, h.worker.size)
+        h.work()
+        assertEquals(2, h.proofs)
+        assertSame(CloudSetupUi.Loading, h.owner.ui)
+        h.publish()
+        assertEquals("synthetic-project", h.row().account)
+        assertEquals(CloudNext.MACHINE_CHOICES, h.owner.next(h.row()))
+        assertEquals(2, h.proofs)
+        assertTrue(h.main.isEmpty())
+    }
+
+    @Test
+    fun `an unobserved switch from A to B and back to A discards the queued publication`() {
+        val h = VisitHarness()
+        val opening = h.observed
+        h.show()
+        h.work()
+        h.replies.single()(SDK_CLOUDS)
+        h.work()
+        h.observed = Observation("B")
+        h.observed = Observation("A")
+        assertEquals(opening, h.observed)
+        assertFalse(opening === h.observed)
+        h.publish()
+        assertSame(CloudSetupUi.Coming, h.owner.ui)
+        h.publish()
+        assertSame(CloudSetupUi.Coming, h.owner.ui)
+        assertTrue(h.worker.isEmpty())
+    }
+
+    @Test
+    fun `a published account and selection stay retired even if the original scope returns`() {
+        val h = VisitHarness()
+        h.load()
+        val old = h.row()
+        val opening = h.observed
+        h.observed = Observation("B")
+        assertNull(h.owner.next(old))
+        h.observed = opening
+        assertSame(CloudSetupUi.Coming, h.owner.ui)
+        assertNull(h.owner.next(old))
+        h.publish()
+        assertSame(CloudSetupUi.Coming, h.owner.ui)
+        h.load()
+        assertNull(h.owner.next(old))
+        assertEquals(CloudNext.MACHINE_CHOICES, h.owner.next(h.row()))
+    }
+
+    @Test
+    fun `queued cleanup after capability loss cannot retire a replacement visit`() {
+        val h = VisitHarness()
+        h.load()
+        val first = h.row()
+        h.capable = false
+        assertSame(CloudSetupUi.Coming, h.owner.ui)
+        h.capable = true
+        h.show()
+        h.publish()
+        assertSame(CloudSetupUi.Loading, h.owner.ui)
+        h.work()
+        h.replies.last()(SDK_CLOUDS)
+        h.work()
+        h.publish()
+        assertNull(h.owner.next(first))
+        assertEquals("synthetic-project", h.row().account)
+    }
+
+    @Test
+    fun `hiding before dispatch during a read or after copying stops further verification`() {
+        val h = VisitHarness()
+        h.show()
+        h.owner.hide()
+        h.work()
+        assertEquals(0, h.proofs)
+        assertTrue(h.replies.isEmpty())
+        h.show()
+        h.work()
+        h.owner.hide()
+        h.replies.single()(SDK_CLOUDS)
+        assertTrue(h.worker.isEmpty())
+        h.show()
+        h.work()
+        h.replies.last()(SDK_CLOUDS)
+        h.owner.hide()
+        h.work()
+        assertEquals(2, h.proofs)
+        assertTrue(h.main.isEmpty())
+        assertSame(CloudSetupUi.Coming, h.owner.ui)
+    }
+
+    @Test
+    fun `replacement with the very same binding still retires its pending reply`() {
+        val h = VisitHarness()
+        val binding = h.bind()
+        h.show(binding)
+        h.work()
+        h.show(binding)
+        h.work()
+        h.replies.first()(SDK_CLOUDS)
+        assertTrue(h.worker.isEmpty())
+        assertSame(CloudSetupUi.Loading, h.owner.ui)
+        h.replies.last()(null)
+        h.work()
+        h.publish()
+        assertSame(CloudSetupUi.Unavailable, h.owner.ui)
+    }
+
+    @Test
+    fun `failed or throwing credential checks retire before dispatch and after copying`() {
+        for (afterCopy in listOf(false, true)) {
+            for (throws in listOf(false, true)) {
+                val h = VisitHarness()
+                h.show()
+                if (afterCopy) {
+                    h.work()
+                    h.replies.single()(SDK_CLOUDS)
+                }
+                h.proof = { if (throws) error("closed") else false }
+                h.work()
+                h.proof = { true }
+                assertEquals(if (afterCopy) 1 else 0, h.replies.size)
+                assertSame(CloudSetupUi.Coming, h.owner.ui)
+                h.publish()
+                assertTrue(h.main.isEmpty())
+                assertTrue(h.worker.isEmpty())
+                assertSame(CloudSetupUi.Coming, h.owner.ui)
+            }
+        }
+    }
+
+    @Test
+    fun `a replaced observation retires queued work before it can recheck credentials`() {
+        for (afterCopy in listOf(false, true)) {
+            val h = VisitHarness()
+            h.show()
+            if (afterCopy) {
+                h.work()
+                h.replies.single()(SDK_CLOUDS)
+            }
+            h.observed = Observation("B")
+            h.observed = Observation("A")
+            h.work()
+            assertEquals(if (afterCopy) 1 else 0, h.proofs)
+            assertEquals(if (afterCopy) 1 else 0, h.replies.size)
+            h.publish()
+            assertSame(CloudSetupUi.Coming, h.owner.ui)
+            assertTrue(h.main.isEmpty())
+            assertTrue(h.worker.isEmpty())
+        }
+    }
+
+    @Test
+    fun `the same observation is checked on both sides of each credential read`() {
+        for (afterCopy in listOf(false, true)) {
+            val h = VisitHarness()
+            h.show()
+            if (afterCopy) {
+                h.work()
+                h.replies.single()(SDK_CLOUDS)
+            }
+            h.proof = {
+                h.observed = Observation("A")
+                true
+            }
+            h.work()
+            assertEquals(if (afterCopy) 1 else 0, h.replies.size)
+            assertSame(CloudSetupUi.Coming, h.owner.ui)
+            h.publish()
+            assertTrue(h.main.isEmpty())
+        }
+    }
+
+    @Test
+    fun `a rejected worker cannot release the copied account or trigger another attempt`() {
+        for (afterCopy in listOf(false, true)) {
+            val h = VisitHarness()
+            h.reject = !afterCopy
+            h.show()
+            if (afterCopy) {
+                h.work()
+                h.reject = true
+                h.replies.single()(SDK_CLOUDS)
+            }
+            h.reject = false
+            h.publish()
+            assertSame(CloudSetupUi.Unavailable, h.owner.ui)
+            assertEquals(if (afterCopy) 1 else 0, h.proofs)
+            assertTrue(h.worker.isEmpty())
+            assertTrue(h.main.isEmpty())
+        }
+    }
+
+    @Test
+    fun `a synchronous read failure and a racing callback settle once in arrival order`() {
+        for (answered in listOf(false, true)) {
+            val h = VisitHarness()
+            h.dispatch = { callback ->
+                h.replies.add(callback)
+                if (answered) callback(SDK_CLOUDS)
+                error("closed")
+            }
+            h.show()
+            h.work()
+            h.replies.single()(SDK_CLOUDS)
+            assertEquals(1, h.worker.size)
+            h.work()
+            h.publish()
+            if (answered) assertEquals("synthetic-project", h.row().account)
+            else assertSame(CloudSetupUi.Unavailable, h.owner.ui)
+            assertEquals(2, h.proofs)
+            assertTrue(h.main.isEmpty())
+            assertTrue(h.worker.isEmpty())
+        }
+    }
 }
