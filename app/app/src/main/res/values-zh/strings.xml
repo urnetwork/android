@@ -572,10 +572,13 @@
     <string name="burner_inboxes">收件箱</string>
     <string name="burner_indexer">索引器</string>
     <string name="burner_indexer_ask">请让此网络的所有者或管理员设置一个。</string>
+    <string name="burner_indexer_busy">索引器忙</string>
     <string name="burner_indexer_not_set_up">未设置邮件索引器</string>
+    <string name="burner_indexer_online">索引器在线</string>
     <string name="burner_indexer_set_up">设置</string>
     <string name="burner_indexer_standing">索引器已设置</string>
     <string name="burner_indexer_unknown">无法检查是否有索引器</string>
+    <string name="burner_indexer_unreachable">无法连接索引器</string>
     <string name="burner_inside">在你的网络内</string>
     <string name="burner_inside_delivered">已送达</string>
     <string name="burner_inside_unsure">Burner 还无法得知他们中谁收到了。</string>
@@ -650,6 +653,7 @@
     <string name="burner_search_inboxes_categories">收件箱和类别</string>
     <string name="burner_search_indexer_answered">索引器已回应</string>
     <string name="burner_search_indexer_offline">索引器已离线</string>
+    <string name="burner_search_indexers">搜索索引器</string>
     <string name="burner_search_matches">显示的匹配项：%1$d</string>
     <string name="burner_search_metered">搜索更早的邮件需要通过此按流量计费的连接下载。</string>
     <string name="burner_search_no_matches">已搜索的邮件中没有匹配项。</string>

@@ -572,10 +572,13 @@
     <string name="burner_inboxes">Bandejas de entrada</string>
     <string name="burner_indexer">Indexador</string>
     <string name="burner_indexer_ask">Pide a un propietario o administrador de esta red que configure uno.</string>
+    <string name="burner_indexer_busy">Indexador ocupado</string>
     <string name="burner_indexer_not_set_up">No hay ningún indexador de correo configurado</string>
+    <string name="burner_indexer_online">Indexador en línea</string>
     <string name="burner_indexer_set_up">Configurar</string>
     <string name="burner_indexer_standing">Indexador configurado</string>
     <string name="burner_indexer_unknown">No se pudo comprobar si hay un indexador</string>
+    <string name="burner_indexer_unreachable">No se puede contactar con el indexador</string>
     <string name="burner_inside">Dentro de tu red</string>
     <string name="burner_inside_delivered">Entregado</string>
     <string name="burner_inside_unsure">Burner todavía no puede saber quién de ellos lo recibió.</string>
@@ -650,6 +653,7 @@
     <string name="burner_search_inboxes_categories">Bandejas y categorías</string>
     <string name="burner_search_indexer_answered">El indexador respondió</string>
     <string name="burner_search_indexer_offline">El indexador está sin conexión</string>
+    <string name="burner_search_indexers">Indexadores de búsqueda</string>
     <string name="burner_search_matches">Coincidencias mostradas: %1$d</string>
     <string name="burner_search_metered">Para buscar correo anterior se necesita una descarga a través de esta conexión de uso medido.</string>
     <string name="burner_search_no_matches">No hay coincidencias en el correo consultado.</string>

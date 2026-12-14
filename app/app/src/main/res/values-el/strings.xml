@@ -572,10 +572,13 @@
     <string name="burner_inboxes">Εισερχόμενα</string>
     <string name="burner_indexer">Ευρετηριαστής</string>
     <string name="burner_indexer_ask">Ζητήστε από έναν κάτοχο ή διαχειριστή του δικτύου να ρυθμίσει έναν.</string>
+    <string name="burner_indexer_busy">Ευρετηριαστής απασχολημένος</string>
     <string name="burner_indexer_not_set_up">Δεν έχει ρυθμιστεί ευρετηριαστής αλληλογραφίας</string>
+    <string name="burner_indexer_online">Ευρετηριαστής σε σύνδεση</string>
     <string name="burner_indexer_set_up">Ρύθμιση</string>
     <string name="burner_indexer_standing">Ο ευρετηριαστής έχει ρυθμιστεί</string>
     <string name="burner_indexer_unknown">Δεν ήταν δυνατός ο έλεγχος για ευρετηριαστή</string>
+    <string name="burner_indexer_unreachable">Ο ευρετηριαστής δεν είναι προσβάσιμος</string>
     <string name="burner_inside">Μέσα στο δίκτυό σας</string>
     <string name="burner_inside_delivered">Παραδόθηκε</string>
     <string name="burner_inside_unsure">Το Burner δεν μπορεί ακόμη να ξέρει ποιος από αυτούς το έλαβε.</string>
@@ -650,6 +653,7 @@
     <string name="burner_search_inboxes_categories">Εισερχόμενα και κατηγορίες</string>
     <string name="burner_search_indexer_answered">Ο ευρετηριαστής απάντησε</string>
     <string name="burner_search_indexer_offline">Ο ευρετηριαστής είναι εκτός σύνδεσης</string>
+    <string name="burner_search_indexers">Ευρετηριαστές αναζήτησης</string>
     <string name="burner_search_matches">Εμφανιζόμενες αντιστοιχίες: %1$d</string>
     <string name="burner_search_metered">Για αναζήτηση σε παλαιότερα μηνύματα απαιτείται λήψη μέσω αυτής της ογκοχρεωμένης σύνδεσης.</string>
     <string name="burner_search_no_matches">Δεν βρέθηκαν αντιστοιχίες στα μηνύματα που ελέγχθηκαν.</string>

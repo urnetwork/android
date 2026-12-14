@@ -572,10 +572,13 @@
     <string name="burner_inboxes">Gelen kutuları</string>
     <string name="burner_indexer">Dizinleyici</string>
     <string name="burner_indexer_ask">Bu ağın bir sahibinden veya yöneticisinden kurmasını isteyin.</string>
+    <string name="burner_indexer_busy">Dizinleyici meşgul</string>
     <string name="burner_indexer_not_set_up">Hiçbir posta dizinleyicisi kurulmamış</string>
+    <string name="burner_indexer_online">Dizinleyici çevrimiçi</string>
     <string name="burner_indexer_set_up">Kur</string>
     <string name="burner_indexer_standing">Dizinleyici kuruldu</string>
     <string name="burner_indexer_unknown">Dizinleyici olup olmadığı denetlenemedi</string>
+    <string name="burner_indexer_unreachable">Dizinleyiciye ulaşılamıyor</string>
     <string name="burner_inside">Ağınızın içinde</string>
     <string name="burner_inside_delivered">Teslim edildi</string>
     <string name="burner_inside_unsure">Burner, hangisinin aldığını henüz bilemiyor.</string>
@@ -650,6 +653,7 @@
     <string name="burner_search_inboxes_categories">Gelen kutuları ve kategoriler</string>
     <string name="burner_search_indexer_answered">Dizinleyici yanıt verdi</string>
     <string name="burner_search_indexer_offline">Dizinleyici çevrimdışı</string>
+    <string name="burner_search_indexers">Arama dizinleyicileri</string>
     <string name="burner_search_matches">Gösterilen eşleşmeler: %1$d</string>
     <string name="burner_search_metered">Daha eski postalarda arama yapmak için bu tarifeli bağlantı üzerinden indirme gerekiyor.</string>
     <string name="burner_search_no_matches">Aranan postalarda eşleşme bulunamadı.</string>

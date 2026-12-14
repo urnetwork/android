@@ -572,10 +572,13 @@
     <string name="burner_inboxes">Inboxen</string>
     <string name="burner_indexer">Indexer</string>
     <string name="burner_indexer_ask">Vraag een eigenaar of beheerder van dit netwerk er een in te stellen.</string>
+    <string name="burner_indexer_busy">Indexer bezet</string>
     <string name="burner_indexer_not_set_up">Er is geen mailindexer ingesteld</string>
+    <string name="burner_indexer_online">Indexer online</string>
     <string name="burner_indexer_set_up">Instellen</string>
     <string name="burner_indexer_standing">Indexer ingesteld</string>
     <string name="burner_indexer_unknown">Kon niet controleren of er een indexer is</string>
+    <string name="burner_indexer_unreachable">Indexer onbereikbaar</string>
     <string name="burner_inside">Binnen je netwerk</string>
     <string name="burner_inside_delivered">Afgeleverd</string>
     <string name="burner_inside_unsure">Burner kan nog niet zien wie van hen het heeft ontvangen.</string>
@@ -650,6 +653,7 @@
     <string name="burner_search_inboxes_categories">Postvakken en categorieën</string>
     <string name="burner_search_indexer_answered">Indexer heeft geantwoord</string>
     <string name="burner_search_indexer_offline">De indexer is offline</string>
+    <string name="burner_search_indexers">Zoekindexers</string>
     <string name="burner_search_matches">Getoonde overeenkomsten: %1$d</string>
     <string name="burner_search_metered">Voor zoeken in oudere e-mail is een download via deze verbinding met datalimiet nodig.</string>
     <string name="burner_search_no_matches">Geen overeenkomsten in de doorzochte e-mails.</string>

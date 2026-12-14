@@ -572,10 +572,13 @@
     <string name="burner_inboxes">Posteingänge</string>
     <string name="burner_indexer">Indexer</string>
     <string name="burner_indexer_ask">Bitte einen Inhaber oder Admin dieses Netzwerks, einen einzurichten.</string>
+    <string name="burner_indexer_busy">Indexer ausgelastet</string>
     <string name="burner_indexer_not_set_up">Es ist kein Mail-Indexer eingerichtet</string>
+    <string name="burner_indexer_online">Indexer online</string>
     <string name="burner_indexer_set_up">Einrichten</string>
     <string name="burner_indexer_standing">Indexer eingerichtet</string>
     <string name="burner_indexer_unknown">Es ließ sich nicht prüfen, ob es einen Indexer gibt</string>
+    <string name="burner_indexer_unreachable">Indexer nicht erreichbar</string>
     <string name="burner_inside">In deinem Netzwerk</string>
     <string name="burner_inside_delivered">Zugestellt</string>
     <string name="burner_inside_unsure">Burner kann noch nicht feststellen, wer davon sie erhalten hat.</string>
@@ -650,6 +653,7 @@
     <string name="burner_search_inboxes_categories">Posteingänge und Kategorien</string>
     <string name="burner_search_indexer_answered">Indexer hat geantwortet</string>
     <string name="burner_search_indexer_offline">Der Indexer ist offline</string>
+    <string name="burner_search_indexers">Suchindexer</string>
     <string name="burner_search_matches">Angezeigte Treffer: %1$d</string>
     <string name="burner_search_metered">Für die Suche in älteren E-Mails ist ein Download über diese getaktete Verbindung nötig.</string>
     <string name="burner_search_no_matches">Keine Treffer in den durchsuchten E-Mails.</string>

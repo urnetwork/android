@@ -572,10 +572,13 @@
     <string name="burner_inboxes">Skrzynki odbiorcze</string>
     <string name="burner_indexer">Indekser</string>
     <string name="burner_indexer_ask">Poproś właściciela lub administratora tej sieci o skonfigurowanie go.</string>
+    <string name="burner_indexer_busy">Indekser zajęty</string>
     <string name="burner_indexer_not_set_up">Nie skonfigurowano indeksera poczty</string>
+    <string name="burner_indexer_online">Indekser online</string>
     <string name="burner_indexer_set_up">Skonfiguruj</string>
     <string name="burner_indexer_standing">Indekser skonfigurowany</string>
     <string name="burner_indexer_unknown">Nie udało się sprawdzić, czy jest indekser</string>
+    <string name="burner_indexer_unreachable">Indekser nieosiągalny</string>
     <string name="burner_inside">W Twojej sieci</string>
     <string name="burner_inside_delivered">Dostarczono</string>
     <string name="burner_inside_unsure">Burner jeszcze nie wie, kto z nich ją otrzymał.</string>
@@ -650,6 +653,7 @@
     <string name="burner_search_inboxes_categories">Skrzynki odbiorcze i kategorie</string>
     <string name="burner_search_indexer_answered">Urządzenie indeksujące odpowiedziało</string>
     <string name="burner_search_indexer_offline">Urządzenie indeksujące jest offline</string>
+    <string name="burner_search_indexers">Indeksery wyszukiwania</string>
     <string name="burner_search_matches">Wyświetlone wyniki: %1$d</string>
     <string name="burner_search_metered">Przeszukanie starszej poczty wymaga pobrania danych przez to połączenie taryfowe.</string>
     <string name="burner_search_no_matches">Nie znaleziono wyników w przeszukanej poczcie.</string>

@@ -572,10 +572,13 @@
     <string name="burner_inboxes">इनबॉक्स</string>
     <string name="burner_indexer">इंडेक्सर</string>
     <string name="burner_indexer_ask">इस नेटवर्क के मालिक या एडमिन से इसे सेट करने को कहें।</string>
+    <string name="burner_indexer_busy">इंडेक्सर व्यस्त है</string>
     <string name="burner_indexer_not_set_up">कोई मेल इंडेक्सर सेट नहीं है</string>
+    <string name="burner_indexer_online">इंडेक्सर ऑनलाइन है</string>
     <string name="burner_indexer_set_up">सेट करें</string>
     <string name="burner_indexer_standing">इंडेक्सर सेट किया हुआ है</string>
     <string name="burner_indexer_unknown">इंडेक्सर है या नहीं, पता नहीं चल सका</string>
+    <string name="burner_indexer_unreachable">इंडेक्सर तक पहुँच नहीं है</string>
     <string name="burner_inside">आपके नेटवर्क के अंदर</string>
     <string name="burner_inside_delivered">पहुँच गया</string>
     <string name="burner_inside_unsure">Burner अभी नहीं बता सकता कि इनमें से किसे मिला।</string>
@@ -650,6 +653,7 @@
     <string name="burner_search_inboxes_categories">इनबॉक्स और श्रेणियाँ</string>
     <string name="burner_search_indexer_answered">इंडेक्सर से जवाब आया</string>
     <string name="burner_search_indexer_offline">इंडेक्सर ऑफ़लाइन है</string>
+    <string name="burner_search_indexers">खोज इंडेक्सर</string>
     <string name="burner_search_matches">दिखाए गए नतीजे: %1$d</string>
     <string name="burner_search_metered">पुराने मेल में खोजने के लिए इस मीटर्ड कनेक्शन पर डाउनलोड करना होगा।</string>
     <string name="burner_search_no_matches">जाँचे गए मेल में कोई नतीजा नहीं मिला।</string>

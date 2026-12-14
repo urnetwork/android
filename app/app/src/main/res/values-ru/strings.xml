@@ -572,10 +572,13 @@
     <string name="burner_inboxes">Входящие</string>
     <string name="burner_indexer">Индексатор</string>
     <string name="burner_indexer_ask">Попросите владельца или администратора этой сети его настроить.</string>
+    <string name="burner_indexer_busy">Индексатор занят</string>
     <string name="burner_indexer_not_set_up">Почтовый индексатор не настроен</string>
+    <string name="burner_indexer_online">Индексатор в сети</string>
     <string name="burner_indexer_set_up">Настроить</string>
     <string name="burner_indexer_standing">Индексатор настроен</string>
     <string name="burner_indexer_unknown">Не удалось проверить, есть ли индексатор</string>
+    <string name="burner_indexer_unreachable">Индексатор недоступен</string>
     <string name="burner_inside">Внутри вашей сети</string>
     <string name="burner_inside_delivered">Доставлено</string>
     <string name="burner_inside_unsure">Burner пока не знает, кто из них его получил.</string>
@@ -650,6 +653,7 @@
     <string name="burner_search_inboxes_categories">Входящие и категории</string>
     <string name="burner_search_indexer_answered">Индексатор ответил</string>
     <string name="burner_search_indexer_offline">Индексатор не в сети</string>
+    <string name="burner_search_indexers">Поисковые индексаторы</string>
     <string name="burner_search_matches">Показано совпадений: %1$d</string>
     <string name="burner_search_metered">Для поиска по старым письмам нужно скачать данные через это лимитное подключение.</string>
     <string name="burner_search_no_matches">В просмотренных письмах совпадений нет.</string>

@@ -572,10 +572,13 @@
     <string name="burner_inboxes">Hộp thư đến</string>
     <string name="burner_indexer">Trình lập chỉ mục</string>
     <string name="burner_indexer_ask">Hãy nhờ chủ sở hữu hoặc quản trị viên của mạng này thiết lập.</string>
+    <string name="burner_indexer_busy">Trình lập chỉ mục đang bận</string>
     <string name="burner_indexer_not_set_up">Chưa thiết lập trình lập chỉ mục thư</string>
+    <string name="burner_indexer_online">Trình lập chỉ mục đang trực tuyến</string>
     <string name="burner_indexer_set_up">Thiết lập</string>
     <string name="burner_indexer_standing">Đã thiết lập trình lập chỉ mục</string>
     <string name="burner_indexer_unknown">Không kiểm tra được có trình lập chỉ mục hay không</string>
+    <string name="burner_indexer_unreachable">Không kết nối được trình lập chỉ mục</string>
     <string name="burner_inside">Trong mạng của bạn</string>
     <string name="burner_inside_delivered">Đã chuyển đến</string>
     <string name="burner_inside_unsure">Burner chưa biết ai trong số họ đã nhận.</string>
@@ -650,6 +653,7 @@
     <string name="burner_search_inboxes_categories">Hộp thư đến và danh mục</string>
     <string name="burner_search_indexer_answered">Thiết bị lập chỉ mục đã phản hồi</string>
     <string name="burner_search_indexer_offline">Thiết bị lập chỉ mục đang ngoại tuyến</string>
+    <string name="burner_search_indexers">Trình lập chỉ mục tìm kiếm</string>
     <string name="burner_search_matches">Kết quả được hiển thị: %1$d</string>
     <string name="burner_search_metered">Tìm trong thư cũ hơn cần tải xuống qua kết nối có tính phí theo dung lượng này.</string>
     <string name="burner_search_no_matches">Không thấy kết quả khớp trong thư đã tìm.</string>

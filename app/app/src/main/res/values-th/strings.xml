@@ -572,10 +572,13 @@
     <string name="burner_inboxes">กล่องจดหมาย</string>
     <string name="burner_indexer">ตัวทำดัชนี</string>
     <string name="burner_indexer_ask">ขอให้เจ้าของหรือผู้ดูแลเครือข่ายนี้ตั้งค่าให้</string>
+    <string name="burner_indexer_busy">ตัวทำดัชนีไม่ว่าง</string>
     <string name="burner_indexer_not_set_up">ไม่มีตัวทำดัชนีอีเมลที่ตั้งค่าไว้</string>
+    <string name="burner_indexer_online">ตัวทำดัชนีออนไลน์อยู่</string>
     <string name="burner_indexer_set_up">ตั้งค่า</string>
     <string name="burner_indexer_standing">ตั้งค่าตัวทำดัชนีแล้ว</string>
     <string name="burner_indexer_unknown">ตรวจสอบไม่ได้ว่ามีตัวทำดัชนีหรือไม่</string>
+    <string name="burner_indexer_unreachable">ติดต่อตัวทำดัชนีไม่ได้</string>
     <string name="burner_inside">ภายในเครือข่ายของคุณ</string>
     <string name="burner_inside_delivered">ส่งถึงแล้ว</string>
     <string name="burner_inside_unsure">Burner ยังไม่ทราบว่าใครในกลุ่มนี้ได้รับแล้ว</string>
@@ -650,6 +653,7 @@
     <string name="burner_search_inboxes_categories">กล่องจดหมายและหมวดหมู่</string>
     <string name="burner_search_indexer_answered">ตัวทำดัชนีตอบกลับแล้ว</string>
     <string name="burner_search_indexer_offline">ตัวทำดัชนีออฟไลน์</string>
+    <string name="burner_search_indexers">ตัวทำดัชนีการค้นหา</string>
     <string name="burner_search_matches">ผลที่แสดง: %1$d</string>
     <string name="burner_search_metered">การค้นหาอีเมลเก่ากว่าต้องดาวน์โหลดผ่านการเชื่อมต่อแบบคิดตามปริมาณข้อมูลนี้</string>
     <string name="burner_search_no_matches">ไม่พบผลตรงกันในอีเมลที่ค้นหา</string>

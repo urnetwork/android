@@ -572,10 +572,13 @@
     <string name="burner_inboxes">صندوق‌های ورودی</string>
     <string name="burner_indexer">نمایه‌ساز</string>
     <string name="burner_indexer_ask">از مالک یا مدیر این شبکه بخواهید یکی راه‌اندازی کند.</string>
+    <string name="burner_indexer_busy">نمایه‌ساز مشغول است</string>
     <string name="burner_indexer_not_set_up">هیچ نمایه‌ساز ایمیلی راه‌اندازی نشده است</string>
+    <string name="burner_indexer_online">نمایه‌ساز آنلاین است</string>
     <string name="burner_indexer_set_up">راه‌اندازی</string>
     <string name="burner_indexer_standing">نمایه‌ساز راه‌اندازی شده است</string>
     <string name="burner_indexer_unknown">بررسی وجود نمایه‌ساز ممکن نشد</string>
+    <string name="burner_indexer_unreachable">نمایه‌ساز در دسترس نیست</string>
     <string name="burner_inside">داخل شبکهٔ شما</string>
     <string name="burner_inside_delivered">تحویل شد</string>
     <string name="burner_inside_unsure">Burner هنوز نمی‌داند کدام یک آن را گرفته است.</string>
@@ -650,6 +653,7 @@
     <string name="burner_search_inboxes_categories">صندوق‌های ورودی و دسته‌ها</string>
     <string name="burner_search_indexer_answered">نمایه‌ساز پاسخ داد</string>
     <string name="burner_search_indexer_offline">نمایه‌ساز آفلاین است</string>
+    <string name="burner_search_indexers">نمایه‌سازهای جستجو</string>
     <string name="burner_search_matches">موارد مطابق نمایش‌داده‌شده: %1$d</string>
     <string name="burner_search_metered">جستجوی ایمیل‌های قدیمی‌تر به دانلود از طریق این اتصال محدود نیاز دارد.</string>
     <string name="burner_search_no_matches">در ایمیل‌های بررسی‌شده مورد مطابقی پیدا نشد.</string>

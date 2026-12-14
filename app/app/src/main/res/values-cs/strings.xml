@@ -572,10 +572,13 @@
     <string name="burner_inboxes">Schránky</string>
     <string name="burner_indexer">Indexer</string>
     <string name="burner_indexer_ask">Požádejte vlastníka nebo správce této sítě, aby ho nastavil.</string>
+    <string name="burner_indexer_busy">Indexer je zaneprázdněný</string>
     <string name="burner_indexer_not_set_up">Není nastavený žádný indexer pošty</string>
+    <string name="burner_indexer_online">Indexer je online</string>
     <string name="burner_indexer_set_up">Nastavit</string>
     <string name="burner_indexer_standing">Indexer je nastavený</string>
     <string name="burner_indexer_unknown">Nepodařilo se ověřit, jestli je k dispozici indexer</string>
+    <string name="burner_indexer_unreachable">Indexer je nedostupný</string>
     <string name="burner_inside">Uvnitř vaší sítě</string>
     <string name="burner_inside_delivered">Doručeno</string>
     <string name="burner_inside_unsure">Burner zatím nepozná, kdo z nich ji dostal.</string>
@@ -650,6 +653,7 @@
     <string name="burner_search_inboxes_categories">Doručené pošty a kategorie</string>
     <string name="burner_search_indexer_answered">Indexovací zařízení odpovědělo</string>
     <string name="burner_search_indexer_offline">Indexovací zařízení je offline</string>
+    <string name="burner_search_indexers">Indexery vyhledávání</string>
     <string name="burner_search_matches">Zobrazené shody: %1$d</string>
     <string name="burner_search_metered">Hledání ve starší poště vyžaduje stahování přes toto měřené připojení.</string>
     <string name="burner_search_no_matches">V prohledané poště nejsou žádné shody.</string>

@@ -572,10 +572,13 @@
     <string name="burner_inboxes">Boîtes de réception</string>
     <string name="burner_indexer">Indexeur</string>
     <string name="burner_indexer_ask">Demandez à un propriétaire ou à un administrateur de ce réseau d’en configurer un.</string>
+    <string name="burner_indexer_busy">Indexeur occupé</string>
     <string name="burner_indexer_not_set_up">Aucun indexeur de messagerie n’est configuré</string>
+    <string name="burner_indexer_online">Indexeur en ligne</string>
     <string name="burner_indexer_set_up">Configurer</string>
     <string name="burner_indexer_standing">Indexeur configuré</string>
     <string name="burner_indexer_unknown">Impossible de vérifier s’il y a un indexeur</string>
+    <string name="burner_indexer_unreachable">Indexeur injoignable</string>
     <string name="burner_inside">Dans votre réseau</string>
     <string name="burner_inside_delivered">Remis</string>
     <string name="burner_inside_unsure">Burner ne peut pas encore dire qui d’entre eux l’a reçu.</string>
@@ -650,6 +653,7 @@
     <string name="burner_search_inboxes_categories">Boîtes de réception et catégories</string>
     <string name="burner_search_indexer_answered">L’indexeur a répondu</string>
     <string name="burner_search_indexer_offline">L’indexeur est hors ligne</string>
+    <string name="burner_search_indexers">Indexeurs de recherche</string>
     <string name="burner_search_matches">Résultats affichés : %1$d</string>
     <string name="burner_search_metered">La recherche dans les anciens e-mails nécessite un téléchargement sur cette connexion limitée.</string>
     <string name="burner_search_no_matches">Aucun résultat dans les e-mails parcourus.</string>

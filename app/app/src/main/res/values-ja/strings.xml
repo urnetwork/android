@@ -572,10 +572,13 @@
     <string name="burner_inboxes">受信トレイ</string>
     <string name="burner_indexer">インデクサー</string>
     <string name="burner_indexer_ask">このネットワークのオーナーか管理者に設定を依頼してください。</string>
+    <string name="burner_indexer_busy">インデクサーは処理中です</string>
     <string name="burner_indexer_not_set_up">メールインデクサーが設定されていません</string>
+    <string name="burner_indexer_online">インデクサーはオンラインです</string>
     <string name="burner_indexer_set_up">設定</string>
     <string name="burner_indexer_standing">インデクサーは設定済みです</string>
     <string name="burner_indexer_unknown">インデクサーの有無を確認できませんでした</string>
+    <string name="burner_indexer_unreachable">インデクサーに接続できません</string>
     <string name="burner_inside">ネットワーク内</string>
     <string name="burner_inside_delivered">配信済み</string>
     <string name="burner_inside_unsure">このうち誰に届いたかは、Burner にはまだわかりません。</string>
@@ -650,6 +653,7 @@
     <string name="burner_search_inboxes_categories">受信トレイとカテゴリ</string>
     <string name="burner_search_indexer_answered">インデクサーから応答がありました</string>
     <string name="burner_search_indexer_offline">インデクサーはオフラインです</string>
+    <string name="burner_search_indexers">検索インデクサー</string>
     <string name="burner_search_matches">表示した一致件数: %1$d 件</string>
     <string name="burner_search_metered">古いメールを検索するには、この従量制接続でダウンロードする必要があります。</string>
     <string name="burner_search_no_matches">検索したメールに一致するものはありません。</string>
