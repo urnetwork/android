@@ -1,0 +1,9 @@
+{
+  "v": 1,
+  "refusal": "release_off",
+  "detail": "support is not available in this release: reach support through the app's form",
+  "refused": {
+    "code": "release_off",
+    "reason": "release_off"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "v": 1,
+  "ok": true,
+  "used_at": [
+    {
+      "registrable_domain": "shop.example",
+      "first_millis": 10,
+      "last_millis": 20
+    }
+  ]
+}

@@ -145,6 +145,10 @@ class SupportJsonTest {
     @Test
     fun theNoticeIsSupportsOwnAndNoOthers() {
         val disclosure = value(SupportJson.disclosure(disclosures()))
+        fun versioned(field: String) = SupportJson.disclosure(disclosures().replaceFirst("{", "{$field,"))
+        assertEquals(disclosure, value(versioned("\"v\":1")))
+        failed(versioned("\"v\":2"))
+        failed(versioned("\"v\":1,\"v\":1"))
         assertEquals("support:urnetwork", disclosure.id)
         assertEquals(1L, disclosure.version)
         assertEquals(2L, disclosure.revision)

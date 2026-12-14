@@ -1,6 +1,7 @@
 package com.bringyour.network.ui.support
 
 import com.bringyour.network.sidecar.SidecarJson
+import com.bringyour.network.sidecar.checkedSidecarReply
 import kotlinx.serialization.ExperimentalSerializationApi
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
@@ -28,7 +29,7 @@ internal const val SUPPORT_DISCLOSURE_ID = "support:urnetwork"
 internal object SupportJson {
     /** Conversation's answer, in the sdk's order: newest first. */
     fun conversation(json: String): SupportRead<List<SupportItem>> = read {
-        SidecarJson.decodeFromString<ConversationJson>(json).items.orEmpty().mapNotNull { item ->
+        SidecarJson.decodeFromString<ConversationJson>(checkedSidecarReply(json)).items.orEmpty().mapNotNull { item ->
             val stub = item.stub ?: return@mapNotNull null
             SupportItem(
                 entry = stub.entry,
@@ -54,7 +55,7 @@ internal object SupportJson {
 
     /** support:urnetwork out of Disclosures' answer; failed where the policy carries none. */
     fun disclosure(json: String): SupportRead<SupportDisclosure> = read {
-        val view = SidecarJson.decodeFromString<DisclosuresJson>(json).disclosures.orEmpty()
+        val view = SidecarJson.decodeFromString<DisclosuresJson>(checkedSidecarReply(json)).disclosures.orEmpty()
             .firstOrNull { it.id == SUPPORT_DISCLOSURE_ID }
         // a text with no version, or with nothing in it, is none the person could have read
         requireNotNull(view) { "no $SUPPORT_DISCLOSURE_ID in the policy" }
@@ -74,7 +75,7 @@ internal object SupportJson {
 
     /** Send's answer. An answer with neither a result nor a refusal is unreadable: the message may have gone. */
     fun send(json: String): SupportSendAnswer {
-        val answer = runCatching { SidecarJson.decodeFromString<SendAnswerJson>(json) }.getOrNull()
+        val answer = runCatching { SidecarJson.decodeFromString<SendAnswerJson>(checkedSidecarReply(json)) }.getOrNull()
             ?: return SupportSendAnswer.Unreadable
         if (answer.refusal.isNotEmpty()) {
             return SupportSendAnswer.Refused(code = answer.refusal, detail = answer.detail)
@@ -89,7 +90,7 @@ internal object SupportJson {
 
     /** Logs' answer: the bundle's document, whole. */
     fun bundle(json: String): SupportRead<SupportBundle> = read {
-        val document = SidecarJson.decodeFromString<BundleJson>(json)
+        val document = SidecarJson.decodeFromString<BundleJson>(checkedSidecarReply(json))
         require(document.format == BUNDLE_FORMAT) { "not a support bundle" }
         val header = requireNotNull(document.header) { "a support bundle without its header" }
         SupportBundle(
@@ -119,7 +120,7 @@ internal object SupportJson {
 
     /** Settings' answer: the person's support key. */
     fun agents(json: String): SupportRead<SupportAgentSettings> = read {
-        val key = SidecarJson.decodeFromString<PersonKeyJson>(json)
+        val key = SidecarJson.decodeFromString<PersonKeyJson>(checkedSidecarReply(json))
         SupportAgentSettings(
             agents = requireNotNull(key.agents) { "a support key without agents" },
             agentLogs = requireNotNull(key.agentLogs) { "a support key without agent_logs" },

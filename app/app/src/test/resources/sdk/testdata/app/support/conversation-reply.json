@@ -1,0 +1,37 @@
+{
+  "v": 1,
+  "items": [
+    {
+      "stub": {
+        "entry": "100171",
+        "status": "in_progress",
+        "final": false,
+        "senders": [
+          "you"
+        ],
+        "messages": 1,
+        "replies": 1,
+        "unread_replies": 1,
+        "first_ms": 1000,
+        "updated_ms": 2000
+      },
+      "messages": [
+        {
+          "seq": 1,
+          "from": "you",
+          "tier": "human",
+          "text": "The app quit after sleep.",
+          "at_ms": 1000,
+          "reply": false
+        },
+        {
+          "seq": 2,
+          "from": "support",
+          "text": "We are looking into it.",
+          "at_ms": 2000,
+          "reply": true
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "v": 1,
+  "refusal": "disclosure_required",
+  "detail": "disclosure_required: support:urnetwork; the person reads it in the app's settings or with ur disclosures ack support:urnetwork",
+  "refused": {
+    "code": "disclosure_required",
+    "disclosure_id": "support:urnetwork"
+  }
+}
