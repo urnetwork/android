@@ -595,7 +595,10 @@
     <string name="burner_mail_off">Η αλληλογραφία δεν έχει ενεργοποιηθεί ακόμη για αυτό το δίκτυο</string>
     <string name="burner_mail_off_line">Η ενεργοποίηση από την εφαρμογή έρχεται σύντομα.</string>
     <string name="burner_mail_tools">Εργαλεία αλληλογραφίας</string>
+    <string name="burner_mail_tools_auto_report">Αυτόματη αναφορά ανεπιθύμητης αλληλογραφίας</string>
     <string name="burner_mail_tools_checking_access">Έλεγχος πρόσβασης στα εργαλεία αλληλογραφίας</string>
+    <string name="burner_mail_tools_events">Προσθήκη συμβάντων από email στο ημερολόγιο αυτόματα ή μετά από ερώτηση</string>
+    <string name="burner_mail_tools_unsubscribe">Κατάργηση εγγραφής με ένα πάτημα</string>
     <string name="burner_mark_spam">Σήμανση ως ανεπιθύμητο</string>
     <string name="burner_mark_unread">Σήμανση ως μη αναγνωσμένο</string>
     <string name="burner_maybe_sent">Αυτό το μήνυμα μπορεί να έχει ήδη σταλεί. Δείτε στα Απεσταλμένα πριν το στείλετε ξανά.</string>

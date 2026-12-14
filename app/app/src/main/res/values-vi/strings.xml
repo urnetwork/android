@@ -595,7 +595,10 @@
     <string name="burner_mail_off">Thư chưa được bật cho mạng này</string>
     <string name="burner_mail_off_line">Sắp có thể bật từ ứng dụng.</string>
     <string name="burner_mail_tools">Công cụ email</string>
+    <string name="burner_mail_tools_auto_report">Tự động báo cáo thư rác</string>
     <string name="burner_mail_tools_checking_access">Đang kiểm tra quyền truy cập công cụ email</string>
+    <string name="burner_mail_tools_events">Tự động thêm sự kiện từ email vào lịch hoặc hỏi trước</string>
+    <string name="burner_mail_tools_unsubscribe">Hủy đăng ký bằng một lần nhấn</string>
     <string name="burner_mark_spam">Đánh dấu là thư rác</string>
     <string name="burner_mark_unread">Đánh dấu chưa đọc</string>
     <string name="burner_maybe_sent">Thư này có thể đã được gửi. Hãy xem trong Đã gửi trước khi gửi lại.</string>

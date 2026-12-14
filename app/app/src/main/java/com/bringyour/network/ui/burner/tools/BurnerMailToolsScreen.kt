@@ -3,12 +3,14 @@ package com.bringyour.network.ui.burner.tools
 import androidx.annotation.StringRes
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowLeft
@@ -16,6 +18,7 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CenterAlignedTopAppBar
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -38,11 +41,13 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.bringyour.network.R
+import com.bringyour.network.ui.burner.BurnerComingRow
 import com.bringyour.network.ui.components.focusRing
 import com.bringyour.network.ui.components.skeletonShimmer
 import com.bringyour.network.ui.components.tabletReadableColumn
 import com.bringyour.network.ui.theme.Black
 import com.bringyour.network.ui.theme.MainBorderBase
+import com.bringyour.network.ui.theme.OffBlack
 import com.bringyour.network.ui.theme.TopBarTitleTextStyle
 
 @Composable
@@ -73,6 +78,23 @@ internal fun BurnerMailToolsScreen(
     BurnerMailToolsFrame(title = R.string.burner_mail_tools, onBack = onBack) {
         BurnerMailToolsAction(status = status, unavailable = unavailable) {
             if (review != null && check != null) viewModel.openCalendars(review, check, openCalendars)
+        }
+        if (status == BurnerMailToolsStatus.Available) {
+            Column(
+                modifier = Modifier
+                    .padding(top = 16.dp)
+                    .fillMaxWidth()
+                    .clip(RoundedCornerShape(16.dp))
+                    .background(OffBlack),
+            ) {
+                BurnerComingRow(titleId = R.string.burner_mail_tools_unsubscribe)
+                HorizontalDivider()
+                BurnerComingRow(titleId = R.string.burner_spam_model)
+                HorizontalDivider()
+                BurnerComingRow(titleId = R.string.burner_mail_tools_auto_report)
+                HorizontalDivider()
+                BurnerComingRow(titleId = R.string.burner_mail_tools_events)
+            }
         }
     }
 }
@@ -149,7 +171,7 @@ private fun BurnerMailToolsFrame(
             )
         },
     ) { padding ->
-        Box(
+        Column(
             Modifier.padding(padding).tabletReadableColumn().fillMaxSize()
                 .verticalScroll(rememberScrollState()).padding(16.dp),
         ) {

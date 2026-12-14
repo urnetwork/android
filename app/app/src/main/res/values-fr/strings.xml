@@ -595,7 +595,10 @@
     <string name="burner_mail_off">La messagerie n’est pas encore activée pour ce réseau</string>
     <string name="burner_mail_off_line">L’activation depuis l’application arrive bientôt.</string>
     <string name="burner_mail_tools">Outils de messagerie</string>
+    <string name="burner_mail_tools_auto_report">Signalement automatique du spam</string>
     <string name="burner_mail_tools_checking_access">Vérification de l’accès aux outils de messagerie</string>
+    <string name="burner_mail_tools_events">Ajouter les événements des e-mails au calendrier automatiquement ou demander d’abord</string>
+    <string name="burner_mail_tools_unsubscribe">Désabonnement en un geste</string>
     <string name="burner_mark_spam">Marquer comme spam</string>
     <string name="burner_mark_unread">Marquer comme non lu</string>
     <string name="burner_maybe_sent">Ce message a peut-être déjà été envoyé. Regardez dans Envoyés avant de l’envoyer à nouveau.</string>

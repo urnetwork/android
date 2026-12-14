@@ -595,7 +595,10 @@
     <string name="burner_mail_off">इस नेटवर्क के लिए मेल अभी चालू नहीं है</string>
     <string name="burner_mail_off_line">ऐप से इसे चालू करना जल्द आ रहा है।</string>
     <string name="burner_mail_tools">ईमेल टूल</string>
+    <string name="burner_mail_tools_auto_report">स्पैम की अपने आप रिपोर्ट करना</string>
     <string name="burner_mail_tools_checking_access">ईमेल टूल का ऐक्सेस जाँचा जा रहा है</string>
+    <string name="burner_mail_tools_events">ईमेल के इवेंट कैलेंडर में अपने आप जोड़ें या पहले पूछें</string>
+    <string name="burner_mail_tools_unsubscribe">एक टैप में सदस्यता छोड़ें</string>
     <string name="burner_mark_spam">स्पैम चिह्नित करें</string>
     <string name="burner_mark_unread">अपठित चिह्नित करें</string>
     <string name="burner_maybe_sent">हो सकता है यह संदेश भेजा जा चुका हो। दोबारा भेजने से पहले “भेजे गए” में देखें।</string>

@@ -595,7 +595,10 @@
     <string name="burner_mail_off">ยังไม่ได้เปิดใช้อีเมลสำหรับเครือข่ายนี้</string>
     <string name="burner_mail_off_line">การเปิดใช้จากแอปจะมาเร็ว ๆ นี้</string>
     <string name="burner_mail_tools">เครื่องมืออีเมล</string>
+    <string name="burner_mail_tools_auto_report">รายงานสแปมโดยอัตโนมัติ</string>
     <string name="burner_mail_tools_checking_access">กำลังตรวจสอบการเข้าถึงเครื่องมืออีเมล</string>
+    <string name="burner_mail_tools_events">เพิ่มกิจกรรมจากอีเมลลงในปฏิทินโดยอัตโนมัติหรือถามก่อน</string>
+    <string name="burner_mail_tools_unsubscribe">ยกเลิกการสมัครรับอีเมลด้วยการแตะครั้งเดียว</string>
     <string name="burner_mark_spam">ทำเครื่องหมายว่าเป็นสแปม</string>
     <string name="burner_mark_unread">ทำเครื่องหมายว่ายังไม่ได้อ่าน</string>
     <string name="burner_maybe_sent">ข้อความนี้อาจถูกส่งไปแล้ว ดูใน “ส่งแล้ว” ก่อนส่งอีกครั้ง</string>

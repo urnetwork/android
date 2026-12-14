@@ -595,7 +595,10 @@
     <string name="burner_mail_off">Mail staat nog niet aan voor dit netwerk</string>
     <string name="burner_mail_off_line">Aanzetten vanuit de app komt binnenkort.</string>
     <string name="burner_mail_tools">E-mailhulpmiddelen</string>
+    <string name="burner_mail_tools_auto_report">Spam automatisch melden</string>
     <string name="burner_mail_tools_checking_access">Toegang tot e-mailhulpmiddelen controleren</string>
+    <string name="burner_mail_tools_events">Afspraken uit e-mails automatisch aan je agenda toevoegen of het eerst vragen</string>
+    <string name="burner_mail_tools_unsubscribe">Afmelden met één tik</string>
     <string name="burner_mark_spam">Markeren als spam</string>
     <string name="burner_mark_unread">Markeren als ongelezen</string>
     <string name="burner_maybe_sent">Dit bericht is misschien al verzonden. Kijk bij Verzonden voordat je het opnieuw verzendt.</string>

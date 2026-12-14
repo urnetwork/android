@@ -595,7 +595,10 @@
     <string name="burner_mail_off">이 네트워크에서 아직 메일이 켜져 있지 않습니다</string>
     <string name="burner_mail_off_line">앱에서 켜는 기능이 곧 제공됩니다.</string>
     <string name="burner_mail_tools">메일 도구</string>
+    <string name="burner_mail_tools_auto_report">스팸 자동 신고</string>
     <string name="burner_mail_tools_checking_access">메일 도구 접근 권한 확인 중</string>
+    <string name="burner_mail_tools_events">이메일의 일정을 자동으로 또는 먼저 물어본 후 캘린더에 추가</string>
+    <string name="burner_mail_tools_unsubscribe">한 번의 탭으로 구독 취소</string>
     <string name="burner_mark_spam">스팸으로 표시</string>
     <string name="burner_mark_unread">읽지 않음으로 표시</string>
     <string name="burner_maybe_sent">이 메시지는 이미 보내졌을 수 있습니다. 다시 보내기 전에 보낸편지함을 확인하세요.</string>

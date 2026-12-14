@@ -595,7 +595,10 @@
     <string name="burner_mail_off">E-Mail ist für dieses Netzwerk noch nicht aktiviert</string>
     <string name="burner_mail_off_line">Das Aktivieren in der App kommt bald.</string>
     <string name="burner_mail_tools">E-Mail-Werkzeuge</string>
+    <string name="burner_mail_tools_auto_report">Automatische Spam-Meldungen</string>
     <string name="burner_mail_tools_checking_access">Zugriff auf E-Mail-Werkzeuge wird geprüft</string>
+    <string name="burner_mail_tools_events">Termine aus E-Mails automatisch in deinen Kalender eintragen oder vorher fragen</string>
+    <string name="burner_mail_tools_unsubscribe">Mit einem Tippen abbestellen</string>
     <string name="burner_mark_spam">Als Spam markieren</string>
     <string name="burner_mark_unread">Als ungelesen markieren</string>
     <string name="burner_maybe_sent">Diese Nachricht wurde vielleicht schon gesendet. Sieh unter „Gesendet“ nach, bevor du sie erneut sendest.</string>

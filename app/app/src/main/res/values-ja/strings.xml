@@ -595,7 +595,10 @@
     <string name="burner_mail_off">このネットワークではまだメールが有効ではありません</string>
     <string name="burner_mail_off_line">アプリから有効にする機能は近日公開です。</string>
     <string name="burner_mail_tools">メールツール</string>
+    <string name="burner_mail_tools_auto_report">迷惑メールの自動報告</string>
     <string name="burner_mail_tools_checking_access">メールツールへのアクセスを確認しています</string>
+    <string name="burner_mail_tools_events">メールの予定を自動で、または確認してからカレンダーに追加</string>
+    <string name="burner_mail_tools_unsubscribe">ワンタップで配信停止</string>
     <string name="burner_mark_spam">迷惑メールにする</string>
     <string name="burner_mark_unread">未読にする</string>
     <string name="burner_maybe_sent">このメッセージはすでに送信された可能性があります。もう一度送る前に「送信済み」を確認してください。</string>

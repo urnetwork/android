@@ -595,7 +595,10 @@
     <string name="burner_mail_off">Bu ağ için e-posta henüz açık değil</string>
     <string name="burner_mail_off_line">Uygulamadan açma özelliği yakında geliyor.</string>
     <string name="burner_mail_tools">E-posta araçları</string>
+    <string name="burner_mail_tools_auto_report">Otomatik spam bildirimi</string>
     <string name="burner_mail_tools_checking_access">E-posta araçlarına erişim denetleniyor</string>
+    <string name="burner_mail_tools_events">E-postalardaki etkinlikleri takvime otomatik olarak ekle veya önce sor</string>
+    <string name="burner_mail_tools_unsubscribe">Tek dokunuşla abonelikten çıkma</string>
     <string name="burner_mark_spam">Spam olarak işaretle</string>
     <string name="burner_mark_unread">Okunmadı olarak işaretle</string>
     <string name="burner_maybe_sent">Bu ileti zaten gönderilmiş olabilir. Yeniden göndermeden önce Gönderilenler’e bakın.</string>

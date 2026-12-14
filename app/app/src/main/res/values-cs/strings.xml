@@ -595,7 +595,10 @@
     <string name="burner_mail_off">Pošta pro tuto síť zatím není zapnutá</string>
     <string name="burner_mail_off_line">Zapnutí z aplikace bude brzy možné.</string>
     <string name="burner_mail_tools">Nástroje pošty</string>
+    <string name="burner_mail_tools_auto_report">Automatické hlášení spamu</string>
     <string name="burner_mail_tools_checking_access">Ověřuje se přístup k nástrojům pošty</string>
+    <string name="burner_mail_tools_events">Přidávat události z e-mailů do kalendáře automaticky nebo se nejdřív zeptat</string>
+    <string name="burner_mail_tools_unsubscribe">Odhlášení odběru jedním klepnutím</string>
     <string name="burner_mark_spam">Označit jako spam</string>
     <string name="burner_mark_unread">Označit jako nepřečtené</string>
     <string name="burner_maybe_sent">Tato zpráva už možná odešla. Než ji odešlete znovu, podívejte se do složky Odeslané.</string>

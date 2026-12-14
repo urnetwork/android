@@ -595,7 +595,10 @@
     <string name="burner_mail_off">ایمیل هنوز برای این شبکه روشن نشده است</string>
     <string name="burner_mail_off_line">روشن کردن آن از برنامه به‌زودی می‌آید.</string>
     <string name="burner_mail_tools">ابزارهای ایمیل</string>
+    <string name="burner_mail_tools_auto_report">گزارش خودکار هرزنامه</string>
     <string name="burner_mail_tools_checking_access">در حال بررسی دسترسی به ابزارهای ایمیل</string>
+    <string name="burner_mail_tools_events">افزودن رویدادهای ایمیل به تقویم به‌صورت خودکار یا پس از پرسیدن از شما</string>
+    <string name="burner_mail_tools_unsubscribe">لغو اشتراک با یک ضربه</string>
     <string name="burner_mark_spam">علامت‌گذاری به‌عنوان هرزنامه</string>
     <string name="burner_mark_unread">علامت‌گذاری به‌عنوان خوانده‌نشده</string>
     <string name="burner_maybe_sent">شاید این پیام فرستاده شده باشد. پیش از ارسال دوباره، «ارسال‌شده» را ببینید.</string>

@@ -599,7 +599,10 @@
     <string name="burner_mail_off">Mail isn’t on for this network yet</string>
     <string name="burner_mail_off_line">Turning it on from the app is coming soon.</string>
     <string name="burner_mail_tools">Mail tools</string>
+    <string name="burner_mail_tools_auto_report">Automatic spam reporting</string>
     <string name="burner_mail_tools_checking_access">Checking access to mail tools</string>
+    <string name="burner_mail_tools_events">Add events from mail to your calendar automatically or ask first</string>
+    <string name="burner_mail_tools_unsubscribe">One-tap unsubscribe</string>
     <string name="burner_mark_spam">Mark as spam</string>
     <string name="burner_mark_unread">Mark as unread</string>
     <string name="burner_maybe_sent">This may have been sent already. Look in Sent before you send it again.</string>

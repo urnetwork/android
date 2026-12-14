@@ -595,7 +595,10 @@
     <string name="burner_mail_off">Barua pepe bado haijawashwa kwa mtandao huu</string>
     <string name="burner_mail_off_line">Kuiwasha kutoka kwenye programu kunakuja hivi karibuni.</string>
     <string name="burner_mail_tools">Zana za barua pepe</string>
+    <string name="burner_mail_tools_auto_report">Kuripoti barua taka kiotomatiki</string>
     <string name="burner_mail_tools_checking_access">Inakagua ufikiaji wa zana za barua pepe</string>
+    <string name="burner_mail_tools_events">Ongeza matukio kutoka kwenye barua pepe kwenye kalenda kiotomatiki au uliza kwanza</string>
+    <string name="burner_mail_tools_unsubscribe">Jiondoe kwenye orodha ya barua kwa mguso mmoja</string>
     <string name="burner_mark_spam">Weka alama ya barua taka</string>
     <string name="burner_mark_unread">Weka alama haijasomwa</string>
     <string name="burner_maybe_sent">Huenda ujumbe huu tayari umetumwa. Angalia katika Zilizotumwa kabla ya kuutuma tena.</string>

@@ -595,7 +595,10 @@
     <string name="burner_mail_off">البريد غير مفعّل لهذه الشبكة بعد</string>
     <string name="burner_mail_off_line">سيتوفر تفعيله من التطبيق قريبًا.</string>
     <string name="burner_mail_tools">أدوات البريد</string>
+    <string name="burner_mail_tools_auto_report">الإبلاغ التلقائي عن البريد غير المرغوب فيه</string>
     <string name="burner_mail_tools_checking_access">جارٍ التحقق من الوصول إلى أدوات البريد</string>
+    <string name="burner_mail_tools_events">إضافة الأحداث من البريد إلى تقويمك تلقائيًا أو بعد طلب إذنك</string>
+    <string name="burner_mail_tools_unsubscribe">إلغاء الاشتراك بنقرة واحدة</string>
     <string name="burner_mark_spam">وضع علامة غير مرغوب فيه</string>
     <string name="burner_mark_unread">وضع علامة غير مقروءة</string>
     <string name="burner_maybe_sent">ربما أُرسلت هذه الرسالة بالفعل. انظر في «المرسلة» قبل إعادة إرسالها.</string>

@@ -595,7 +595,10 @@
     <string name="burner_mail_off">Poczta nie jest jeszcze włączona w tej sieci</string>
     <string name="burner_mail_off_line">Włączanie w aplikacji pojawi się wkrótce.</string>
     <string name="burner_mail_tools">Narzędzia poczty</string>
+    <string name="burner_mail_tools_auto_report">Automatyczne zgłaszanie spamu</string>
     <string name="burner_mail_tools_checking_access">Sprawdzanie dostępu do narzędzi poczty</string>
+    <string name="burner_mail_tools_events">Dodawanie wydarzeń z e-maili do kalendarza automatycznie lub po zapytaniu o zgodę</string>
+    <string name="burner_mail_tools_unsubscribe">Rezygnacja z subskrypcji jednym dotknięciem</string>
     <string name="burner_mark_spam">Oznacz jako spam</string>
     <string name="burner_mark_unread">Oznacz jako nieprzeczytane</string>
     <string name="burner_maybe_sent">Ta wiadomość mogła już zostać wysłana. Zanim wyślesz ją ponownie, zajrzyj do folderu Wysłane.</string>
