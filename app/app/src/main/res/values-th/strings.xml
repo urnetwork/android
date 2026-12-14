@@ -1379,6 +1379,7 @@
     <string name="release_notes">บันทึกประจำรุ่น</string>
     <string name="reliability">ความน่าเชื่อถือ</string>
     <string name="reliability_bonus">+%1$.3f GiB/วัน</string>
+    <string name="reliability_network_event_not_counted">เหตุการณ์ทั้งเครือข่าย ไม่นับรวม</string>
     <string name="reliability_settings">ร่วมแบ่งปันแบนด์วิดท์</string>
     <string name="reliability_weight">น้ำหนักความน่าเชื่อถือ</string>
     <string name="reliability_with_value">ความน่าเชื่อถือ: %1$.3f</string>

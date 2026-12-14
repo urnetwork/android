@@ -1379,6 +1379,7 @@
     <string name="release_notes">发行说明</string>
     <string name="reliability">可靠性</string>
     <string name="reliability_bonus">+%1$.3f GiB/天</string>
+    <string name="reliability_network_event_not_counted">全网事件，不计入</string>
     <string name="reliability_settings">贡献带宽</string>
     <string name="reliability_weight">可靠性权重</string>
     <string name="reliability_with_value">可靠性：%1$.3f</string>

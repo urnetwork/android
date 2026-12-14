@@ -1379,6 +1379,7 @@
     <string name="release_notes">Versionshinweise</string>
     <string name="reliability">Zuverlässigkeit</string>
     <string name="reliability_bonus">+%1$.3f GiB/Tag</string>
+    <string name="reliability_network_event_not_counted">Netzwerkweites Ereignis, nicht gewertet</string>
     <string name="reliability_settings">Bandbreite beisteuern</string>
     <string name="reliability_weight">Zuverlässigkeitsgewicht</string>
     <string name="reliability_with_value">Zuverlässigkeit: %1$.3f</string>

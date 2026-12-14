@@ -1379,6 +1379,7 @@
     <string name="release_notes">릴리스 노트</string>
     <string name="reliability">신뢰성</string>
     <string name="reliability_bonus">+%1$.3f GiB/일</string>
+    <string name="reliability_network_event_not_counted">네트워크 전체 이벤트, 집계 제외</string>
     <string name="reliability_settings">대역폭 기여</string>
     <string name="reliability_weight">신뢰성 가중치</string>
     <string name="reliability_with_value">신뢰성: %1$.3f</string>

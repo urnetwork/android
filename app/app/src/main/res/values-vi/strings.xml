@@ -1379,6 +1379,7 @@
     <string name="release_notes">Ghi chú phát hành</string>
     <string name="reliability">Độ tin cậy</string>
     <string name="reliability_bonus">+%1$.3f GiB/ngày</string>
+    <string name="reliability_network_event_not_counted">Sự kiện toàn mạng, không được tính</string>
     <string name="reliability_settings">Đóng góp băng thông</string>
     <string name="reliability_weight">Trọng số độ tin cậy</string>
     <string name="reliability_with_value">Độ tin cậy: %1$.3f</string>

@@ -1379,6 +1379,7 @@
     <string name="release_notes">रिलीज़ नोट्स</string>
     <string name="reliability">विश्वसनीयता</string>
     <string name="reliability_bonus">+%1$.3f GiB/दिन</string>
+    <string name="reliability_network_event_not_counted">पूरे नेटवर्क की घटना, गिनती में नहीं</string>
     <string name="reliability_settings">बैंडविड्थ का योगदान करें</string>
     <string name="reliability_weight">विश्वसनीयता भार</string>
     <string name="reliability_with_value">विश्वसनीयता: %1$.3f</string>

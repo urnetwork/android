@@ -1379,6 +1379,7 @@
     <string name="release_notes">Release-opmerkingen</string>
     <string name="reliability">Betrouwbaarheid</string>
     <string name="reliability_bonus">+%1$.3f GiB/dag</string>
+    <string name="reliability_network_event_not_counted">Netwerkbrede gebeurtenis, telt niet mee</string>
     <string name="reliability_settings">Bandbreedte bijdragen</string>
     <string name="reliability_weight">Betrouwbaarheidsgewicht</string>
     <string name="reliability_with_value">Betrouwbaarheid: %1$.3f</string>

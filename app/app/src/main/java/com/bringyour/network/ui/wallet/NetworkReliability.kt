@@ -25,6 +25,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.PathEffect
@@ -42,6 +43,7 @@ import com.bringyour.network.ui.components.ChartKey
 import com.bringyour.network.ui.components.buttonTextStyle
 import com.bringyour.network.ui.theme.Green
 import com.bringyour.network.ui.theme.HeadingLargeCondensed
+import com.bringyour.network.ui.theme.MainBorderBase
 import com.bringyour.network.ui.theme.MainTintedBackgroundBase
 import com.bringyour.network.ui.theme.Pink
 import com.bringyour.network.ui.theme.TextMuted
@@ -50,9 +52,13 @@ import com.bringyour.network.ui.theme.TextPrimary
 import com.bringyour.network.utils.sdkFloat64ListToArray
 import com.bringyour.network.utils.sdkIntListToArray
 import com.bringyour.sdk.CountryMultiplier
+import com.bringyour.sdk.ReliabilityChartRunList
 import com.bringyour.sdk.ReliabilityWindow
+import com.bringyour.sdk.Sdk
 import java.util.Locale
 import kotlin.math.ceil
+import kotlin.math.max
+import kotlin.math.min
 
 @Composable
 fun NetworkReliability(
@@ -202,12 +208,44 @@ private fun CountryMultipliers(
 
 }
 
+/**
+ * How the window's buckets draw (sdk ReliabilityChart), as ranges of bucket
+ * indexes: the stretches the lines draw, and the excused ones, a network-wide
+ * event that counts against no one, drawn as a gap under a band.
+ */
+private data class ReliabilityChartRuns(
+    val drawRuns: List<IntRange>,
+    val excusedRuns: List<IntRange>,
+    val showExcusedLegend: Boolean,
+)
+
+private fun reliabilityChartRanges(runs: ReliabilityChartRunList?): List<IntRange> {
+    val n = runs?.len() ?: 0L
+    val ranges = mutableListOf<IntRange>()
+    for (i in 0L until n) {
+        val run = runs?.get(i) ?: continue
+        ranges.add(run.startIndex.toInt() until run.endIndex.toInt())
+    }
+    return ranges
+}
+
 @Composable
 private fun NetworkReliabilityChart(reliabilityWindow: ReliabilityWindow) {
     val weights = remember { mutableStateListOf<Double>() }
     val averageWeightLine = remember { mutableStateListOf<Double>() }
     val mean = remember { mutableDoubleStateOf(0.0) }
     val clients = remember { mutableStateListOf<Long>() }
+
+    // keyed on the window, whose version changes with its lists; the chart's
+    // own equals cannot see a change of its runs
+    val chartRuns = remember(reliabilityWindow) {
+        val chart = Sdk.reliabilityChartOf(reliabilityWindow)
+        ReliabilityChartRuns(
+            drawRuns = reliabilityChartRanges(chart.drawRuns),
+            excusedRuns = reliabilityChartRanges(chart.excusedRuns),
+            showExcusedLegend = chart.showExcusedLegend,
+        )
+    }
 
     LaunchedEffect(reliabilityWindow) {
         mean.doubleValue = reliabilityWindow.meanReliabilityWeight
@@ -244,6 +282,8 @@ private fun NetworkReliabilityChart(reliabilityWindow: ReliabilityWindow) {
     val clientsColor = Green
     val gridLineColor = TextMuted.copy(alpha = 0.5f)
     val averageLineColor = TextMuted
+    // the band over an excused stretch: the hairline, subtle in both themes
+    val excusedBandColor = MainBorderBase
     val rightPadding = 50f
 
     val weightsData = remember(weights) { weights.map { it.toFloat() } }
@@ -299,6 +339,25 @@ private fun NetworkReliabilityChart(reliabilityWindow: ReliabilityWindow) {
                 // Single scale factor for both client and weight data
                 val scaleFactor = (size.height * 0.9f) / maxClientRounded
                 val pointSpacing = if (weightsData.size > 1) chartWidth / (weightsData.size - 1) else chartWidth
+
+                // each excused stretch: a band that fills the gap in the lines,
+                // from the last drawn bucket before it to the first after it,
+                // and wide enough to see when the buckets are a fraction of a
+                // pixel apart
+                val lastIndex = max(weightsData.size - 1, 0)
+                val minimumBandWidth = 3.dp.toPx()
+                for (run in chartRuns.excusedRuns) {
+                    val gapStart = max(run.first - 1, 0) * pointSpacing
+                    val gapEnd = min(run.last + 1, lastIndex) * pointSpacing
+                    val bandWidth = min(max(gapEnd - gapStart, minimumBandWidth), chartWidth)
+                    val bandStart = ((gapStart + gapEnd - bandWidth) / 2)
+                        .coerceIn(0f, max(chartWidth - bandWidth, 0f))
+                    drawRect(
+                        color = excusedBandColor,
+                        topLeft = Offset(bandStart, 0f),
+                        size = Size(bandWidth, size.height)
+                    )
+                }
 
                 // Draw grid lines and labels
                 for (i in 0..steps) {
@@ -373,37 +432,39 @@ private fun NetworkReliabilityChart(reliabilityWindow: ReliabilityWindow) {
                     )
                 }
 
-                // draw clients points
-                if (clientPoints.size > 1) {
-                    val clientPath = Path()
-                    clientPath.moveTo(clientPoints[0].x, clientPoints[0].y)
-
-                    for (i in 1 until clientPoints.size) {
-                        clientPath.lineTo(clientPoints[i].x, clientPoints[i].y)
+                // a series draws one line per draw run, so an excused bucket
+                // is a gap and never a point; a run of one bucket is a dot
+                val seriesPath = { points: List<Offset> ->
+                    val path = Path()
+                    for (run in chartRuns.drawRuns) {
+                        if (points.size <= run.first) {
+                            continue
+                        }
+                        val last = min(run.last, points.size - 1)
+                        path.moveTo(points[run.first].x, points[run.first].y)
+                        if (last == run.first) {
+                            path.lineTo(points[run.first].x, points[run.first].y)
+                        }
+                        for (i in run.first + 1..last) {
+                            path.lineTo(points[i].x, points[i].y)
+                        }
                     }
-
-                    drawPath(
-                        path = clientPath,
-                        color = clientsColor,
-                        style = Stroke(width = 5f, cap = StrokeCap.Round, join = StrokeJoin.Round)
-                    )
+                    path
                 }
+
+                // draw clients points
+                drawPath(
+                    path = seriesPath(clientPoints),
+                    color = clientsColor,
+                    style = Stroke(width = 5f, cap = StrokeCap.Round, join = StrokeJoin.Round)
+                )
 
                 // draw weights
-                if (weightPoints.size > 1) {
-                    val weightPath = Path()
-                    weightPath.moveTo(weightPoints[0].x, weightPoints[0].y)
-
-                    for (i in 1 until weightPoints.size) {
-                        weightPath.lineTo(weightPoints[i].x, weightPoints[i].y)
-                    }
-
-                    drawPath(
-                        path = weightPath,
-                        color = weightsColor,
-                        style = Stroke(width = 5f, cap = StrokeCap.Round, join = StrokeJoin.Round)
-                    )
-                }
+                drawPath(
+                    path = seriesPath(weightPoints),
+                    color = weightsColor,
+                    style = Stroke(width = 5f, cap = StrokeCap.Round, join = StrokeJoin.Round)
+                )
             }
         }
 
@@ -435,6 +496,16 @@ private fun NetworkReliabilityChart(reliabilityWindow: ReliabilityWindow) {
                         }
                     },
                 color = averageLineColor
+            )
+        }
+
+        // what the band means, only while the chart has one
+        if (chartRuns.showExcusedLegend) {
+            Spacer(modifier = Modifier.height(6.dp))
+
+            ChartKey(
+                label = stringResource(id = R.string.reliability_network_event_not_counted),
+                color = excusedBandColor
             )
         }
     }

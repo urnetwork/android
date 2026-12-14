@@ -1379,6 +1379,7 @@
     <string name="release_notes">Sürüm notları</string>
     <string name="reliability">Güvenilirlik</string>
     <string name="reliability_bonus">+%1$.3f GiB/gün</string>
+    <string name="reliability_network_event_not_counted">Ağ genelinde olay, hesaba katılmaz</string>
     <string name="reliability_settings">Bant genişliğiyle katkıda bulun</string>
     <string name="reliability_weight">Güvenilirlik ağırlığı</string>
     <string name="reliability_with_value">Güvenilirlik: %1$.3f</string>

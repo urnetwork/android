@@ -1379,6 +1379,7 @@
     <string name="release_notes">یادداشت‌های انتشار</string>
     <string name="reliability">پایداری</string>
     <string name="reliability_bonus">+%1$.3f GiB در روز</string>
+    <string name="reliability_network_event_not_counted">رویداد در کل شبکه، محاسبه نمی‌شود</string>
     <string name="reliability_settings">اشتراک‌گذاری پهنای باند</string>
     <string name="reliability_weight">وزن پایداری</string>
     <string name="reliability_with_value">پایداری: %1$.3f</string>

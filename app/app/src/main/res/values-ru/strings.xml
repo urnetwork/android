@@ -1379,6 +1379,7 @@
     <string name="release_notes">Примечания к выпуску</string>
     <string name="reliability">Надежность</string>
     <string name="reliability_bonus">+%1$.3f GiB/день</string>
+    <string name="reliability_network_event_not_counted">Событие во всей сети, не учитывается</string>
     <string name="reliability_settings">Поделиться пропускной способностью</string>
     <string name="reliability_weight">Вес надёжности</string>
     <string name="reliability_with_value">Надёжность: %1$.3f</string>

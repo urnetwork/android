@@ -1379,6 +1379,7 @@
     <string name="release_notes">Poznámky k verzi</string>
     <string name="reliability">Spolehlivost</string>
     <string name="reliability_bonus">+%1$.3f GiB/den</string>
+    <string name="reliability_network_event_not_counted">Událost v celé síti, nezapočítává se</string>
     <string name="reliability_settings">Přispět šířkou pásma</string>
     <string name="reliability_weight">Váha spolehlivosti</string>
     <string name="reliability_with_value">Spolehlivost: %1$.3f</string>
