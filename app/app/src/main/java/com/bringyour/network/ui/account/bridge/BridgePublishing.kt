@@ -4,6 +4,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import com.bringyour.network.sidecar.SidecarJson
+import com.bringyour.network.sidecar.checkedSidecarReply
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.CoroutineDispatcher
@@ -51,7 +52,7 @@ internal data class BridgeDisclosure(
 }
 
 internal fun bridgeDisclosure(json: String, requestedLocale: String): BridgeDisclosure {
-    val list = SidecarJson.parseToJsonElement(json) as JsonObject
+    val list = SidecarJson.parseToJsonElement(checkedSidecarReply(json)) as JsonObject
     // The Sidecar may serve another surface between setDisclosureLocale and disclosures.
     val listLocale = list["locale"] as? JsonPrimitive
     require(listLocale != null && listLocale.isString)

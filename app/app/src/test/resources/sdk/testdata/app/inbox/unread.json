@@ -1,0 +1,20 @@
+{
+  "v": 1,
+  "addresses": [
+    {
+      "address": "sam@net.example",
+      "kind": "id",
+      "unread": 5
+    }
+  ],
+  "burners": [
+    {
+      "label": "otter-4821",
+      "unread": 2
+    }
+  ],
+  "inboxes": 5,
+  "complete": true,
+  "newest_id": "202611/4d010000-0000-0000-0000-000000000000",
+  "newest_time_millis": 1794312000010
+}

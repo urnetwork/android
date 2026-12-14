@@ -121,6 +121,7 @@ class BurnerWiringTest {
         // something the person does with no mail there is refused, never taken for done
         val act = between(sdk, "fun act(", "\n    }\n")
         assertTrue(act.contains("SidecarAnswer.Refused(code = BurnerFailure.CODE_UNAVAILABLE, message = \"\")"))
+        assertTrue(act.contains("BurnerJson.action(call(mail))"))
     }
 
     @Test

@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "refusal": "hidden_text",
+  "detail": "hidden_text",
+  "refused": {
+    "code": "hidden_text"
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "v": 1,
+  "ok": false,
+  "code": "group_changed",
+  "message": "mail config: the selected group changed: evs: the path moved past the version the write was made on"
+}

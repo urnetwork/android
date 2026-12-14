@@ -1,0 +1,28 @@
+{
+  "v": 1,
+  "items": [
+    {
+      "stub": {
+        "entry": "100172",
+        "status": "fixed",
+        "fixed_in": "1.2.3",
+        "final": true,
+        "senders": [],
+        "messages": 0,
+        "replies": 0,
+        "unread_replies": 0,
+        "first_ms": 3000,
+        "updated_ms": 3000
+      },
+      "messages": [
+        {
+          "seq": 1,
+          "from": "support",
+          "text": "",
+          "at_ms": 3000,
+          "reply": true
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "policy_version": 3,
+  "locale": "",
+  "disclosures": [
+    {
+      "id": "inference:engy",
+      "version": 1,
+      "revision": 0,
+      "grace_days": 14,
+      "since_ms": 1796083200000,
+      "locale": "en",
+      "label": "none",
+      "label_text": "none: not in a TEE",
+      "asks": true,
+      "asks_text": "asks before the first call",
+      "summary": "Not in a TEE: engy reads this conversation.",
+      "exposed": [
+        "Everything you send."
+      ],
+      "private": [
+        "Your device."
+      ],
+      "scope": "person",
+      "acknowledged": 0,
+      "covered": false,
+      "changed": false
+    },
+    {
+      "id": "inference:local",
+      "version": 1,
+      "revision": 0,
+      "grace_days": 14,
+      "since_ms": 1796083200000,
+      "locale": "en",
+      "label": "local",
+      "asks": false,
+      "asks_text": "asks nothing",
+      "summary": "On this device.",
+      "exposed": [
+        "Anyone with this device unlocked."
+      ],
+      "private": [
+        "What you said."
+      ],
+      "scope": "person",
+      "acknowledged": 0,
+      "covered": true,
+      "changed": false
+    }
+  ]
+}

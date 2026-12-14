@@ -62,7 +62,7 @@ internal class SdkBurnerMail(
                     if (mail == null) {
                         SidecarAnswer.Refused(code = BurnerFailure.CODE_UNAVAILABLE, message = "")
                     } else {
-                        SidecarAnswers.ofJson(call(mail))
+                        BurnerJson.action(call(mail))
                     }
                 } catch (e: Throwable) {
                     SidecarAnswers.ofError(e.message)

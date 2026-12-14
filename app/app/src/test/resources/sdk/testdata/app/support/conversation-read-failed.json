@@ -1,0 +1,20 @@
+{
+  "v": 1,
+  "items": [
+    {
+      "stub": {
+        "entry": "100171",
+        "status": "in_progress",
+        "final": false,
+        "senders": [
+          "you"
+        ],
+        "messages": 1,
+        "replies": 1,
+        "unread_replies": 1,
+        "first_ms": 1000,
+        "updated_ms": 2000
+      }
+    }
+  ]
+}

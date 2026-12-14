@@ -1,0 +1,9 @@
+{
+  "v": 1,
+  "refusal": "support_paused",
+  "detail": "support_paused",
+  "refused": {
+    "code": "support_paused",
+    "reason": "paused"
+  }
+}

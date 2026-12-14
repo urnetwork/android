@@ -1,0 +1,54 @@
+{
+  "v": 1,
+  "items": [
+    {
+      "stub": {
+        "entry": "100171",
+        "status": "sending",
+        "final": false,
+        "senders": null,
+        "messages": 0,
+        "replies": 0,
+        "unread_replies": 0,
+        "first_ms": 0,
+        "updated_ms": 0,
+        "waiting": [
+          "01010101010101010101010101010101"
+        ],
+        "hold": "disclosure_required"
+      }
+    },
+    {
+      "stub": {
+        "entry": "",
+        "status": "sending",
+        "final": false,
+        "senders": null,
+        "messages": 0,
+        "replies": 0,
+        "unread_replies": 0,
+        "first_ms": 0,
+        "updated_ms": 0,
+        "approval_pending": [
+          "02020202020202020202020202020202"
+        ]
+      }
+    },
+    {
+      "stub": {
+        "entry": "",
+        "status": "not_sent",
+        "final": false,
+        "senders": null,
+        "messages": 0,
+        "replies": 0,
+        "unread_replies": 0,
+        "first_ms": 0,
+        "updated_ms": 0,
+        "not_sent": [
+          "03030303030303030303030303030303"
+        ]
+      }
+    }
+  ]
+}

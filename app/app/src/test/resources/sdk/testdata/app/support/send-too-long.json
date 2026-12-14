@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "refusal": "too_long",
+  "detail": "too_long",
+  "refused": {
+    "code": "too_long"
+  }
+}

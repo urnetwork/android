@@ -176,6 +176,10 @@ class BridgePublishingTest {
         fun listFor(locale: String) = """{"locale":"$locale","disclosures":[$item]}"""
         val wire = listFor(requested)
         val signed = bridgeDisclosure(wire, requested)
+        fun versioned(field: String) = bridgeDisclosure(wire.replaceFirst("{", "{$field,"), requested)
+        assertEquals(signed, versioned("\"v\":1"))
+        assertTrue(runCatching { versioned("\"v\":2") }.isFailure)
+        assertTrue(runCatching { versioned("\"v\":1,\"v\":1") }.isFailure)
         assertEquals(BridgeDisclosure(BRIDGE_DISCLOSURE, 2, 3, "pt-BR", true, "Antes", "Resumo",
             listOf("Visível"), listOf("Privado"), "person", 0, false), signed)
         assertEquals(signed, bridgeDisclosure(listFor("pt-BR"), "pt-BR"))

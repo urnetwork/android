@@ -1,0 +1,9 @@
+{
+  "v": 1,
+  "refusal": "rate_limited",
+  "detail": "rate_limited: retry after 5s",
+  "refused": {
+    "code": "rate_limited",
+    "retry_after_ms": 5000
+  }
+}

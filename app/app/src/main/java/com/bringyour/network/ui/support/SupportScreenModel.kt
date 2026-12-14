@@ -818,10 +818,15 @@ internal class SupportScreenModel<S : Any>(
     }
 
     private fun onImagesRead(read: List<SupportImage?>, limited: Boolean) = changeAttach {
-        val images = it.selection.images + read.filterNotNull()
+        val added = read.filterNotNull()
+        // A failed pick must not check screenshots the person unchecked.
+        val selection = if (added.isEmpty()) {
+            it.selection
+        } else {
+            it.selection.copy(images = it.selection.images + added, imagesChecked = true)
+        }
         it.copy(
-            // a chosen image is checked: choosing it was the person's act
-            selection = it.selection.copy(images = images, imagesChecked = images.isNotEmpty()),
+            selection = selection,
             readingImages = false,
             notice = when {
                 read.any { image -> image == null } -> SupportNotice.ImageRefused
