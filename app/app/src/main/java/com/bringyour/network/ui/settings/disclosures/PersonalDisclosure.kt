@@ -1,6 +1,7 @@
 package com.bringyour.network.ui.settings.disclosures
 
 import com.bringyour.network.sidecar.SidecarJson
+import com.bringyour.network.sidecar.checkedSidecarReply
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 
@@ -45,7 +46,7 @@ private data class DisclosureRegistry(
 internal data class PersonalDisclosures(val rows: List<PersonalDisclosure>, val scopeUnavailable: Boolean)
 
 internal fun personalDisclosures(json: String, requestedTag: String): PersonalDisclosures {
-    val result = SidecarJson.decodeFromString<DisclosureRegistry>(json)
+    val result = SidecarJson.decodeFromString<DisclosureRegistry>(checkedSidecarReply(json))
     require(result.policyVersion > 0UL && result.unavailable.isEmpty() && requestedTag.isNotBlank())
     require(result.locale.equals(requestedTag, true) || (result.locale.isEmpty() && requestedTag.equals("en", true)))
     require(result.disclosures.distinctBy { it.id }.size == result.disclosures.size)

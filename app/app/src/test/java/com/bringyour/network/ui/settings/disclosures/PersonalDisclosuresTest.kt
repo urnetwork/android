@@ -7,6 +7,7 @@ import kotlinx.coroutines.test.runCurrent
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertThrows
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
@@ -31,13 +32,56 @@ class PersonalDisclosuresTest {
             row = row.copy(acknowledged = shown.version, covered = true)
         }
     }
-    private fun TestScope.screen(source: Source) =
+    private fun TestScope.screen(source: PersonalDisclosureSource) =
         PersonalDisclosuresModel(this, StandardTestDispatcher(testScheduler)).also { it.attach(source); runCurrent() }
 
     private fun TestScope.details(model: PersonalDisclosuresModel): PersonalDisclosure {
         model.select((model.state as PersonalDisclosuresState.List).catalogue.rows.single())
         runCurrent()
         return (model.state as PersonalDisclosuresState.Detail).shown
+    }
+
+    private fun localizedReply() = checkNotNull(javaClass.getResourceAsStream("/sdk/testdata/app/disclosures/localized.json"))
+        .bufferedReader().use { it.readText() }
+
+    @Test
+    fun onlyTheSupportedReplyVersionAndTheLegacyEnvelopeCanShowSignedText() {
+        val reply = localizedReply()
+        val expected = personalDisclosures(reply, "de-AT")
+        assertEquals(listOf("de", "en"), expected.rows.map { it.locale })
+        assertEquals(expected, personalDisclosures(reply.replaceFirst("\"v\": 1,", ""), "de-AT"))
+        for (version in listOf("2", "\"1\"", "1, \"v\": 1")) {
+            assertThrows(IllegalArgumentException::class.java) {
+                personalDisclosures(reply.replaceFirst("\"v\": 1", "\"v\": $version"), "de-AT")
+            }
+        }
+    }
+
+    @Test fun anUnsupportedReplyPreventsOpening() = checkRevalidation(alreadyOpened = false)
+    @Test fun anUnsupportedReplyPreventsAcknowledging() = checkRevalidation(alreadyOpened = true)
+
+    private fun checkRevalidation(alreadyOpened: Boolean) = runTest {
+        var reply = localizedReply()
+        val writes = mutableListOf<String>()
+        val model = screen(object : PersonalDisclosureSource {
+            override fun current() = true
+            override fun read() = personalDisclosures(reply, "de-AT")
+            override fun open(shown: PersonalDisclosure, active: () -> Boolean) { writes += "open" }
+            override fun acknowledge(shown: PersonalDisclosure, active: () -> Boolean) { writes += "ack" }
+        })
+        model.select((model.state as PersonalDisclosuresState.List).catalogue.rows.first())
+        runCurrent()
+        if (alreadyOpened) {
+            model.presented((model.state as PersonalDisclosuresState.Detail).shown)
+            runCurrent()
+        }
+        val detail = model.state as PersonalDisclosuresState.Detail
+        assertEquals(alreadyOpened, detail.opened)
+        reply = reply.replaceFirst("\"v\": 1", "\"v\": 2")
+        if (alreadyOpened) model.acknowledge(detail.shown) else model.presented(detail.shown)
+        runCurrent()
+        assertEquals(if (alreadyOpened) listOf("open") else emptyList<String>(), writes)
+        assertEquals(PersonalDisclosuresState.Unavailable, model.state)
     }
 
     @Test
