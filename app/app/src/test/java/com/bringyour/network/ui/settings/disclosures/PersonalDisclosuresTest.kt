@@ -20,7 +20,7 @@ class PersonalDisclosuresTest {
         val writes = mutableListOf<String>()
         var afterRead: () -> Unit = {}
         override fun current() = admitted
-        override fun read(): PersonalDisclosures = PersonalDisclosures(listOf(row), false).also { afterRead() }
+        override fun read(): PersonalDisclosures = PersonalDisclosures(listOf(row), false, 1UL).also { afterRead() }
         override fun open(shown: PersonalDisclosure, active: () -> Boolean) {
             check(active())
             writes += "open"
@@ -82,6 +82,160 @@ class PersonalDisclosuresTest {
         runCurrent()
         assertEquals(if (alreadyOpened) listOf("open") else emptyList<String>(), writes)
         assertEquals(PersonalDisclosuresState.Unavailable, model.state)
+    }
+
+    private class Registry(var reply: String) : PersonalDisclosureSource {
+        val writes = mutableListOf<String>()
+        var beforeCommit: () -> Unit = {}
+        var afterCommit: () -> Unit = {}
+        var reads = 0
+        override fun current() = true
+        override fun read(): PersonalDisclosures {
+            reads++
+            return personalDisclosures(reply, "de-AT")
+        }
+        override fun open(shown: PersonalDisclosure, active: () -> Boolean) {
+            check(active())
+            writes += "open"
+        }
+        override fun acknowledge(shown: PersonalDisclosure, active: () -> Boolean) {
+            check(active())
+            writes += "ack"
+            beforeCommit()
+            reply = reply.replaceFirst("\"acknowledged\": 0", "\"acknowledged\": 1")
+                .replaceFirst("\"covered\": false", "\"covered\": true")
+            afterCommit()
+        }
+
+        fun replacePolicy() {
+            reply = reply.replaceFirst("\"policy_version\": 3", "\"policy_version\": 4")
+        }
+    }
+
+    private fun TestScope.openFirst(model: PersonalDisclosuresModel): PersonalDisclosure {
+        model.select((model.state as PersonalDisclosuresState.List).catalogue.rows.first())
+        runCurrent()
+        model.presented((model.state as PersonalDisclosuresState.Detail).shown)
+        runCurrent()
+        return (model.state as PersonalDisclosuresState.Detail).shown
+    }
+
+    @Test
+    fun aPolicyChangeBeforeSelectionRequiresASeparateTapEvenForIdenticalText() = runTest {
+        val source = Registry(localizedReply())
+        val model = screen(source)
+        val listed = (model.state as PersonalDisclosuresState.List).catalogue.rows.first()
+        source.replacePolicy()
+        model.select(listed)
+        runCurrent()
+        assertTrue(model.state is PersonalDisclosuresState.List)
+        model.select(listed)
+        runCurrent()
+        assertTrue(model.state is PersonalDisclosuresState.List)
+        assertTrue(source.writes.isEmpty())
+        openFirst(model)
+        assertEquals(listOf("open"), source.writes)
+    }
+
+    @Test
+    fun aPolicyChangeBeforePresentationDoesNotClearAnIdenticalRowsChangedMark() = runTest {
+        val source = Registry(localizedReply())
+        val model = screen(source)
+        model.select((model.state as PersonalDisclosuresState.List).catalogue.rows.first())
+        runCurrent()
+        val shown = (model.state as PersonalDisclosuresState.Detail).shown
+        source.replacePolicy()
+        model.presented(shown)
+        runCurrent()
+        assertTrue(source.writes.isEmpty())
+        assertTrue(model.state is PersonalDisclosuresState.List)
+    }
+
+    @Test
+    fun anIdenticalRowUnderANewPolicyCannotUseTheOldConfirmation() = runTest {
+        val source = Registry(localizedReply())
+        val model = screen(source)
+        val reviewed = openFirst(model)
+        source.replacePolicy()
+        model.acknowledge(reviewed)
+        runCurrent()
+        model.acknowledge(reviewed)
+        runCurrent()
+        assertEquals(listOf("open"), source.writes)
+        assertTrue(model.state is PersonalDisclosuresState.List)
+        model.acknowledge(openFirst(model))
+        runCurrent()
+        assertEquals(listOf("open", "open", "ack"), source.writes)
+    }
+
+    @Test
+    fun aNewPolicyDuringAcknowledgmentReturnsToTheListWithoutReplaying() = runTest {
+        val source = Registry(localizedReply())
+        val model = screen(source)
+        val reviewed = openFirst(model)
+        source.afterCommit = { source.replacePolicy() }
+        model.acknowledge(reviewed)
+        runCurrent()
+        assertTrue(model.state is PersonalDisclosuresState.List)
+        model.acknowledge(reviewed)
+        runCurrent()
+        assertEquals(listOf("open", "ack"), source.writes)
+    }
+
+    @Test
+    fun anUncertainConfirmationReadsBackOnceAndNeverReplays() = runTest {
+        for (available in listOf(true, false)) {
+            val source = Registry(localizedReply())
+            val model = screen(source)
+            val reviewed = openFirst(model)
+            source.afterCommit = {
+                if (!available) source.reply = ""
+                error("response lost")
+            }
+            val reads = source.reads
+            model.acknowledge(reviewed)
+            runCurrent()
+            assertEquals(reads + 2, source.reads)
+            if (available) {
+                val fresh = (model.state as PersonalDisclosuresState.List).catalogue.rows.first()
+                assertFalse(fresh.canAcknowledge)
+            } else assertEquals(PersonalDisclosuresState.Unavailable, model.state)
+            model.acknowledge(reviewed)
+            runCurrent()
+            assertEquals(listOf("open", "ack"), source.writes)
+        }
+    }
+
+    @Test
+    fun reopeningWhileAnAcknowledgmentIsDispatchedReadsOnlyTheCommittedResult() = runTest {
+        val source = Registry(localizedReply())
+        val model = screen(source)
+        val reviewed = openFirst(model)
+        val reopened = PersonalDisclosuresModel(this, StandardTestDispatcher(testScheduler))
+        var competingReads = -1
+        source.beforeCommit = {
+            model.clear(PersonalDisclosuresState.Loading)
+            val reads = source.reads
+            reopened.attach(source)
+            runCurrent()
+            competingReads = source.reads - reads
+        }
+        model.acknowledge(reviewed)
+        runCurrent()
+        assertEquals(0, competingReads)
+        assertEquals(PersonalDisclosuresState.Loading, model.state)
+        val fresh = (reopened.state as PersonalDisclosuresState.List).catalogue.rows.first()
+        assertFalse(fresh.canAcknowledge)
+        assertEquals(listOf("open", "ack"), source.writes)
+    }
+
+    @Test
+    fun aSignedLocaleMustUseThePolicyGrammarEvenWhenTheLanguageMatches() {
+        val original = localizedReply()
+        for (invalid in listOf("de-!", "de-", "de-a", "de--AT", "DE", "EN")) {
+            val modified = original.replaceFirst("\"locale\": \"de\"", "\"locale\": \"$invalid\"")
+            assertThrows(IllegalArgumentException::class.java) { personalDisclosures(modified, "de-AT") }
+        }
     }
 
     @Test

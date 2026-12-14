@@ -43,7 +43,13 @@ private data class DisclosureRegistry(
     val unavailable: String = "",
 )
 
-internal data class PersonalDisclosures(val rows: List<PersonalDisclosure>, val scopeUnavailable: Boolean)
+internal data class PersonalDisclosures(
+    val rows: List<PersonalDisclosure>,
+    val scopeUnavailable: Boolean,
+    val policyVersion: ULong,
+)
+
+private val signedLocale = Regex("[a-z]{2,3}(-[A-Za-z0-9]{2,8})*")
 
 internal fun personalDisclosures(json: String, requestedTag: String): PersonalDisclosures {
     val result = SidecarJson.decodeFromString<DisclosureRegistry>(checkedSidecarReply(json))
@@ -56,9 +62,9 @@ internal fun personalDisclosures(json: String, requestedTag: String): PersonalDi
             row.acknowledged in 0..0xffff_ffffL)
         // Core may select another regional variant of the requested language before falling back to English.
         val signedLanguage = row.locale.substringBefore('-')
-        require(row.locale.equals("en", true) ||
-            signedLanguage.isNotBlank() && requestedTag.substringBefore('-').equals(signedLanguage, true))
+        require(signedLocale.matches(row.locale) && (row.locale == "en" ||
+            requestedTag.substringBefore('-').equals(signedLanguage, true)))
         require(row.asksText.isNotBlank() && row.summary.isNotBlank() && (row.exposed + row.privateLines).none(String::isBlank))
     }
-    return PersonalDisclosures(rows, result.disclosures.any { it.scope !in setOf("person", "network") })
+    return PersonalDisclosures(rows, result.disclosures.any { it.scope !in setOf("person", "network") }, result.policyVersion)
 }

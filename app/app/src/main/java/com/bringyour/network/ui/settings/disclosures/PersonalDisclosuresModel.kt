@@ -9,6 +9,8 @@ import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 
 internal interface PersonalDisclosureSource {
@@ -18,12 +20,19 @@ internal interface PersonalDisclosureSource {
     fun acknowledge(shown: PersonalDisclosure, active: () -> Boolean)
 }
 
+// A dispatched JNI write can outlive this screen. A reopened screen must read after that write returns.
+private val personalDisclosureOperations = Mutex()
+
 internal sealed interface PersonalDisclosuresState {
     data class Host(val value: SidecarHostState) : PersonalDisclosuresState
     data object Loading : PersonalDisclosuresState
     data object Unavailable : PersonalDisclosuresState
     data class List(val catalogue: PersonalDisclosures) : PersonalDisclosuresState
-    data class Detail(val shown: PersonalDisclosure, val opened: Boolean = false) : PersonalDisclosuresState
+    data class Detail(
+        val shown: PersonalDisclosure,
+        val policyVersion: ULong,
+        val opened: Boolean = false,
+    ) : PersonalDisclosuresState
 }
 
 internal class PersonalDisclosuresModel(private val scope: CoroutineScope, private val worker: CoroutineDispatcher) {
@@ -72,8 +81,9 @@ internal class PersonalDisclosuresModel(private val scope: CoroutineScope, priva
         owned = PersonalDisclosuresState.Loading
         read { native, _ ->
             val fresh = native.read()
-            val shown = fresh.rows.singleOrNull { it.id == row.id && it.sameText(row) }
-            if (shown == null) PersonalDisclosuresState.List(fresh) else PersonalDisclosuresState.Detail(shown)
+            val shown = fresh.match(listed.catalogue.policyVersion, row)
+            if (shown == null) PersonalDisclosuresState.List(fresh)
+            else PersonalDisclosuresState.Detail(shown, fresh.policyVersion)
         }
     }
 
@@ -91,18 +101,30 @@ internal class PersonalDisclosuresModel(private val scope: CoroutineScope, priva
         if (busy || detail.shown !== row || detail.opened != acknowledge || acknowledge && !row.canAcknowledge) return
         read { native, active ->
             val before = native.read()
-            val fresh = before.rows.singleOrNull { it.id == row.id && it.sameText(row) }
-            if (fresh == null) return@read PersonalDisclosuresState.List(before)
-            if (acknowledge && !fresh.canAcknowledge) return@read PersonalDisclosuresState.Detail(fresh, true)
+            val fresh = before.match(detail.policyVersion, row) ?: return@read PersonalDisclosuresState.List(before)
+            if (acknowledge && !fresh.canAcknowledge) {
+                return@read PersonalDisclosuresState.Detail(fresh, before.policyVersion, opened = true)
+            }
             check(active())
-            if (acknowledge) native.acknowledge(row, active) else native.open(row, active)
+            try {
+                if (acknowledge) native.acknowledge(row, active) else native.open(row, active)
+            } catch (cancelled: CancellationException) {
+                throw cancelled
+            } catch (_: Exception) {
+                // The act may already have committed. Read once and require another review before any further act.
+                check(active())
+                return@read PersonalDisclosuresState.List(native.read())
+            }
+            check(active())
             val after = native.read()
-            val result = after.rows.singleOrNull { it.id == row.id && it.sameText(row) }
-            if (result == null) return@read PersonalDisclosuresState.List(after)
+            val result = after.match(detail.policyVersion, row) ?: return@read PersonalDisclosuresState.List(after)
             if (acknowledge) check(result.covered && result.acknowledged >= result.version)
-            PersonalDisclosuresState.Detail(result, opened = true)
+            PersonalDisclosuresState.Detail(result, after.policyVersion, opened = true)
         }
     }
+
+    private fun PersonalDisclosures.match(expectedPolicy: ULong, shown: PersonalDisclosure): PersonalDisclosure? =
+        if (policyVersion == expectedPolicy) rows.singleOrNull { it.sameText(shown) } else null
 
     private fun read(block: (PersonalDisclosureSource, () -> Boolean) -> PersonalDisclosuresState) {
         val native = source ?: return
@@ -116,8 +138,10 @@ internal class PersonalDisclosuresModel(private val scope: CoroutineScope, priva
         job = scope.launch {
             try {
                 val next = withContext(worker) {
-                    check(active())
-                    block(native, active).also { check(active()) }
+                    personalDisclosureOperations.withLock {
+                        check(active())
+                        block(native, active).also { check(active()) }
+                    }
                 }
                 if (active()) owned = next
             } catch (cancelled: CancellationException) {
