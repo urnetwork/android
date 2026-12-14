@@ -627,6 +627,31 @@ class BurnerHomeScreenModelTest {
     }
 
     @Test
+    fun anAttachmentWhileTheFirstReadsAreOutReadsThemOnceMoreWhenTheyAnswer() {
+        val model = shown()
+        events.clear()
+        // the sdk attaches mail while the first reads are out: they may have
+        // asked before it did, and nothing more is asked yet
+        controller.attached()
+        runPosted()
+        assertEquals(listOf<String>(), events)
+        // they asked before it attached and found no mail: each reads once more at once
+        failAll(noMail)
+        assertEquals(readsOf("a#1").toSet(), events.toSet())
+        assertEquals(BurnerBody.Loading, model.ui.body)
+        answerBook()
+        answerUnread()
+        answerStatus()
+        answerCodes()
+        assertEquals(5, (home(model).inboxes as BurnerSection.Rows).rows[0].unread?.number)
+        // mail is there: nothing waits for it, and nothing more is read on time
+        events.clear()
+        advance(settings.session.mailWaitMillis)
+        assertEquals(listOf<String>(), events)
+        assertTrue(model.ui.body is BurnerBody.Home)
+    }
+
+    @Test
     fun anAttachmentReadsAgainOnlyWhereMailWasMissingOnTheOpenSidecar() {
         val model = openModel()
         // mail was there: another component attaching reads nothing

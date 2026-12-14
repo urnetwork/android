@@ -664,6 +664,26 @@ class BurnerComposeScreenModelTest {
     }
 
     @Test
+    fun aReadThatFoundNoMailBeforeAnotherFoundItIsReadAgainAtOnce() {
+        val model = model()
+        model.setPlace(BurnerComposePlace.Reply("202611/4d01"))
+        open(model)
+        // the book asked before the sdk attached mail, and the message after
+        // it, past the attachment the sdk told
+        controller.books.removeFirst()(BurnerRead.Failed(BurnerFailure(BurnerFailure.CODE_NO_MAIL, "")))
+        runPosted()
+        assertEquals(BurnerComposeBody.Loading, model.ui.body)
+        assertTrue(controller.books.isEmpty())
+        answerMessage()
+        // mail is there: the book is read again at once, not when a wait runs out
+        assertEquals(1, controller.books.size)
+        assertTrue(timers.none { !it.cancelled && it.delayMillis == settings.mail.home.session.mailWaitMillis })
+        answerBook()
+        assertTrue(model.ui.body is BurnerComposeBody.Form)
+        assertEquals(listOf("dana@sender.example"), view(model).form.to.entered)
+    }
+
+    @Test
     fun aBackgroundKeepsWhatIsWrittenAndASignOutDropsIt() {
         val model = written()
         val first = controller
