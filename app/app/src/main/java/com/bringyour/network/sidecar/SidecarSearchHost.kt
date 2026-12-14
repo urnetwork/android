@@ -8,6 +8,7 @@ import androidx.lifecycle.DefaultLifecycleObserver
 import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.ProcessLifecycleOwner
 import com.bringyour.sdk.Sidecar
+import com.bringyour.sdk.SidecarComponentsListener
 import com.bringyour.sdk.SidecarSearch
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.CoroutineScope
@@ -45,10 +46,6 @@ import kotlin.coroutines.resume
  * defaults are [default]'s alone.
  */
 data class SidecarSearchHostSettings(
-    // the sdk attaches search a moment after the Sidecar opens or enrolls,
-    // and no call says when (AN-51): looked for again each second, 30 times
-    val attachRetryMillis: Long,
-    val attachRetryMaxCount: Int,
     // how long a window waits for its Sidecar and its search: a minute
     val windowOpenTimeoutMillis: Long,
     // one window's budget: 8 minutes, since WorkManager stops a worker at 10
@@ -61,8 +58,6 @@ data class SidecarSearchHostSettings(
 ) {
     companion object {
         fun default() = SidecarSearchHostSettings(
-            attachRetryMillis = 1_000,
-            attachRetryMaxCount = 30,
             windowOpenTimeoutMillis = 60_000,
             windowBudgetMillis = 8 * 60_000,
             windowGraceMillis = 30_000,
@@ -106,23 +101,27 @@ typealias SidecarSchedule = (delayMillis: Long, block: () -> Unit) -> SidecarTim
 
 /**
  * Keeps one open Sidecar's search told of the phone (the file's comment).
- * Main-thread confined; deterministic, so its test drives it with a fake
- * clock and fakes of the sdk.
+ * Main-thread confined; deterministic, so its test drives it with fakes of
+ * the sdk.
  *
  * The open Sidecar is the app's while it is in the foreground and a search
  * window's in the background; at most one is open. Its search is nil until
- * the sdk attaches it (AN-51), so it is looked for again each second a few
- * times, and again whenever the host's state changes, since an enrollment
- * attaches it too. Once found, it is told the conditions and then the
- * foreground, so the round the foreground starts reads the right conditions.
- * The conditions are read only while a Sidecar is open.
+ * the sdk attaches it, a moment after the Sidecar opens or enrolls, and the
+ * sdk says when (AN-51): the Sidecar's components are listened to before its
+ * search is first looked for, so no attachment between the two is missed,
+ * and it is looked for again at each attachment and whenever the host's
+ * state changes. Nothing is looked for on time. Once found, it is told the
+ * conditions and then the foreground, so the round the foreground starts
+ * reads the right conditions. The conditions are read only while a Sidecar
+ * is open.
  */
 internal class SidecarSearchReports<S : Any>(
     // the Sidecar's search, null while the sdk has none
     private val surfaceOf: (sidecar: S) -> SidecarSearchSurface?,
+    // calls changed on the main thread each time the sdk attaches a component
+    // to the Sidecar, until the answer is called
+    private val watchComponents: (sidecar: S, changed: () -> Unit) -> () -> Unit,
     private val conditionsSource: SidecarSearchConditionsSource,
-    private val schedule: SidecarSchedule,
-    private val settings: SidecarSearchHostSettings,
     // the open Sidecar's search as it changes: found, or none
     private val onSurfaceChanged: (SidecarSearchSurface?) -> Unit,
     // reported to the surface first, so a window sees the SDK's new conditions
@@ -132,8 +131,9 @@ internal class SidecarSearchReports<S : Any>(
     private var foreground = false
     private var conditions: SidecarSearchConditions? = null
     private var reading = false
-    private var tries = 0
-    private var timer: SidecarTimer? = null
+
+    // ends the listener on the open Sidecar's components
+    private var unwatch: (() -> Unit)? = null
 
     /** The open Sidecar's search, null while none is found. */
     var surface: SidecarSearchSurface? = null
@@ -145,9 +145,8 @@ internal class SidecarSearchReports<S : Any>(
             return
         }
         sidecar = next
-        stopTimer()
+        stopWatching()
         setSurface(null)
-        tries = 0
         if (next == null) {
             if (reading) {
                 reading = false
@@ -161,6 +160,11 @@ internal class SidecarSearchReports<S : Any>(
             reading = true
             conditionsSource.start(::onConditions)
         }
+        unwatch = watchComponents(next) {
+            if (sidecar === next) {
+                lookAgain()
+            }
+        }
         find()
     }
 
@@ -173,11 +177,9 @@ internal class SidecarSearchReports<S : Any>(
         surface?.setForeground(next)
     }
 
-    /** The host's state changed: a Sidecar without search may have one now. */
+    /** The host's state changed, or the sdk attached a component: a Sidecar without search may have one now. */
     fun lookAgain() {
         if (sidecar != null && surface == null) {
-            tries = 0
-            stopTimer()
             find()
         }
     }
@@ -193,19 +195,8 @@ internal class SidecarSearchReports<S : Any>(
 
     private fun find() {
         val open = sidecar ?: return
-        val found = surfaceOf(open)
-        if (found == null) {
-            if (tries < settings.attachRetryMaxCount) {
-                tries += 1
-                timer = schedule(settings.attachRetryMillis) {
-                    timer = null
-                    if (sidecar === open && surface == null) {
-                        find()
-                    }
-                }
-            }
-            return
-        }
+        // none yet: the sdk's next attachment looks again
+        val found = surfaceOf(open) ?: return
         // the conditions first: the foreground starts a round that reads them
         conditions?.let { found.setConditions(it) }
         found.setForeground(foreground)
@@ -220,9 +211,9 @@ internal class SidecarSearchReports<S : Any>(
         onSurfaceChanged(next)
     }
 
-    private fun stopTimer() {
-        timer?.cancel()
-        timer = null
+    private fun stopWatching() {
+        unwatch?.invoke()
+        unwatch = null
     }
 }
 
@@ -370,9 +361,17 @@ class SidecarSearchHost @Inject constructor(
 
     private val reports = SidecarSearchReports<Sidecar>(
         surfaceOf = { sidecar -> runCatching { sidecar.search }.getOrNull()?.let { SdkSidecarSearchSurface(it) } },
+        // the sdk calls the listener on a thread of its own: the reports hear
+        // it on the main thread, and nothing throws back across the binding
+        watchComponents = { sidecar, changed ->
+            val sub = runCatching {
+                sidecar.addComponentsListener(
+                    SidecarComponentsListener { runCatching { mainHandler.post { changed() } } },
+                )
+            }.getOrNull()
+            ({ runCatching { sub?.close() } })
+        },
         conditionsSource = AndroidSearchConditions(context, mainHandler),
-        schedule = schedule,
-        settings = settings,
         onSurfaceChanged = { surface -> windows.setSurface(surface) },
         onConditionsChanged = { conditions -> windows.setConditions(conditions) },
     )
