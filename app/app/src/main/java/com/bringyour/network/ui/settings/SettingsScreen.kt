@@ -10,6 +10,7 @@ import android.net.Uri
 import android.os.PowerManager
 import android.util.Base64
 import android.util.Log
+import androidx.activity.ComponentActivity
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -69,6 +70,7 @@ import androidx.compose.ui.platform.LocalClipboardManager
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -145,6 +147,7 @@ import androidx.core.net.toUri
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
+import androidx.lifecycle.findViewTreeLifecycleOwner
 import com.bringyour.network.TAG
 import com.bringyour.network.ui.components.ProvideCellPicker
 import com.bringyour.network.ui.components.ProvideControlModePicker
@@ -209,16 +212,18 @@ fun SettingsScreen(
     logExportViewModel: LogExportViewModel = hiltViewModel(),
 ) {
     val lifecycleOwner = LocalLifecycleOwner.current
+    val activity = LocalView.current.findViewTreeLifecycleOwner() as? ComponentActivity
     val mockLocationState by mockLocationViewModel.state.collectAsState()
 
     LaunchedEffect(Unit) {
         mockLocationViewModel.refreshEligibility()
     }
 
-    DisposableEffect(lifecycleOwner) {
+    DisposableEffect(lifecycleOwner, activity, settingsViewModel, mockLocationViewModel) {
         val observer = LifecycleEventObserver { _, event ->
             if (event == Lifecycle.Event.ON_RESUME) {
                 mockLocationViewModel.refreshEligibility()
+                activity?.let(settingsViewModel::checkPermissionStatus)
             }
         }
         lifecycleOwner.lifecycle.addObserver(observer)

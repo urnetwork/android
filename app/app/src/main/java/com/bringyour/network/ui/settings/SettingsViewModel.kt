@@ -10,6 +10,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.graphics.Color
+import androidx.core.app.NotificationManagerCompat
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.DefaultLifecycleObserver
 import androidx.lifecycle.Lifecycle
@@ -50,6 +51,31 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import javax.inject.Inject
+
+/** The values shown by the existing notification setting. */
+internal data class NotificationPermissionRead(
+    val notificationsAllowed: Boolean,
+    val requiresSystemSettings: Boolean,
+)
+
+/** Combines app-wide posting status with the runtime permission where Android requires it. */
+internal fun readNotificationPermission(
+    runtimePermissionGranted: Boolean?,
+    appNotificationsEnabled: Boolean,
+    permissionRequested: Boolean,
+    shouldShowRationale: () -> Boolean,
+): NotificationPermissionRead {
+    if (runtimePermissionGranted == false) {
+        return NotificationPermissionRead(
+            notificationsAllowed = false,
+            requiresSystemSettings = permissionRequested && !shouldShowRationale(),
+        )
+    }
+    return NotificationPermissionRead(
+        notificationsAllowed = appNotificationsEnabled,
+        requiresSystemSettings = !appNotificationsEnabled,
+    )
+}
 
 @HiltViewModel
 class SettingsViewModel @Inject constructor(
@@ -252,14 +278,9 @@ class SettingsViewModel @Inject constructor(
 
     fun onPermissionResult(isGranted: Boolean, activity: ComponentActivity? = null) {
         notificationPermissionRequested = true
-        _permissionGranted.value = isGranted
-        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU || isGranted) {
-            setNotificationsPermanentlyDenied(false)
-        } else {
-            val shouldShowRationale = activity?.shouldShowRequestPermissionRationale(
-                Manifest.permission.POST_NOTIFICATIONS
-            ) ?: true
-            setNotificationsPermanentlyDenied(!shouldShowRationale)
+        val runtimePermission = isGranted.takeIf { Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU }
+        updateNotificationPermissionRead(runtimePermission) {
+            activity?.shouldShowRequestPermissionRationale(Manifest.permission.POST_NOTIFICATIONS) ?: true
         }
     }
 
@@ -273,27 +294,31 @@ class SettingsViewModel @Inject constructor(
     }
 
     fun checkPermissionStatus(activity: ComponentActivity) {
-        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) {
-            _permissionGranted.value = true
-            setNotificationsPermanentlyDenied(false)
-            return
-        }
-
-        val isGranted = ContextCompat.checkSelfPermission(
-            context,
-            Manifest.permission.POST_NOTIFICATIONS
-        ) == PackageManager.PERMISSION_GRANTED
-
-        _permissionGranted.value = isGranted
-
-        if (isGranted) {
-            setNotificationsPermanentlyDenied(false)
+        val runtimePermission = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            ContextCompat.checkSelfPermission(
+                context,
+                Manifest.permission.POST_NOTIFICATIONS,
+            ) == PackageManager.PERMISSION_GRANTED
         } else {
-            val shouldShowRationale = activity.shouldShowRequestPermissionRationale(
-                Manifest.permission.POST_NOTIFICATIONS
-            )
-            setNotificationsPermanentlyDenied(notificationPermissionRequested && !shouldShowRationale)
+            null
         }
+        updateNotificationPermissionRead(runtimePermission) {
+            activity.shouldShowRequestPermissionRationale(Manifest.permission.POST_NOTIFICATIONS)
+        }
+    }
+
+    private fun updateNotificationPermissionRead(
+        runtimePermissionGranted: Boolean?,
+        shouldShowRationale: () -> Boolean,
+    ) {
+        val read = readNotificationPermission(
+            runtimePermissionGranted = runtimePermissionGranted,
+            appNotificationsEnabled = NotificationManagerCompat.from(context).areNotificationsEnabled(),
+            permissionRequested = notificationPermissionRequested,
+            shouldShowRationale = shouldShowRationale,
+        )
+        _permissionGranted.value = read.notificationsAllowed
+        setNotificationsPermanentlyDenied(read.requiresSystemSettings)
     }
 
     private fun addAllowProductUpdatesListener(vc: AccountPreferencesViewController) {
