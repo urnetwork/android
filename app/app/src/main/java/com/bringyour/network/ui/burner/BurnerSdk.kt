@@ -5,6 +5,7 @@ import com.bringyour.network.sidecar.SidecarAnswers
 import com.bringyour.network.sidecar.SidecarSubs
 import com.bringyour.network.sidecar.executeOrDrop
 import com.bringyour.sdk.Sidecar
+import com.bringyour.sdk.SidecarComponentsListener
 import com.bringyour.sdk.SidecarMail
 import com.bringyour.sdk.SidecarMailBookListener
 import com.bringyour.sdk.SidecarMailInboxListener
@@ -17,12 +18,12 @@ internal enum class BurnerHears { BOOK, INBOX }
 /**
  * One open Sidecar's mail, for the Burner screens' controllers: its calls
  * block (they read the sealed store and the network's mail config), so each
- * runs on [worker]. Mail is nil until the sdk attaches it, and nothing says
- * when (AN-51), so each call asks for it and the first that finds it starts
- * listening for what [hears] names. An exception of the sdk's is the call's
- * refusal, with its message as the sdk wrote it; a listener never throws back
- * across the binding, which would end the process. Nothing of an address, a
- * message, a code or an error is logged.
+ * runs on [worker]. Mail is nil until the sdk attaches it, which the sdk
+ * tells [watchComponents]' listeners (AN-51); each call asks for it, and the
+ * first that finds it starts listening for what [hears] names. An exception
+ * of the sdk's is the call's refusal, with its message as the sdk wrote it; a
+ * listener never throws back across the binding, which would end the
+ * process. Nothing of an address, a message, a code or an error is logged.
  */
 internal class SdkBurnerMail(
     private val sidecar: Sidecar,
@@ -93,6 +94,17 @@ internal class SdkBurnerMail(
 
     fun failed(e: Throwable): BurnerRead.Failed =
         BurnerRead.Failed(BurnerFailure(SidecarAnswers.CODE_ERROR, e.message.orEmpty()))
+
+    /**
+     * Calls [changed] on a thread of the sdk's own each time it attaches a
+     * component to this Sidecar (AN-51), until close. It listens before it
+     * returns, on the caller's thread (adding a listener reads nothing), so a
+     * read asked after it cannot miss an attachment, whichever thread of
+     * [worker] that read runs on.
+     */
+    fun watchComponents(changed: () -> Unit) {
+        subs.add { sidecar.addComponentsListener(SidecarComponentsListener { runCatching { changed() } }) }
+    }
 
     fun close() {
         worker.executeOrDrop { subs.close() }

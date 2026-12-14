@@ -135,6 +135,33 @@ class BurnerWiringTest {
     }
 
     @Test
+    fun theSdksAttachmentsAreHeardBeforeTheFirstReadThroughEveryController() {
+        val sdk = source("ui/burner/BurnerSdk.kt")
+        val watch = between(sdk, "fun watchComponents(", "\n    }\n")
+        // listened to on the caller's thread, so a read asked after it cannot
+        // miss an attachment: adding a listener reads nothing, and a worker
+        // pool may run the reads in any order
+        assertFalse(watch.contains("executeOrDrop"))
+        // the listener never throws back across the binding, and ends with the rest
+        assertTrue(watch.contains("subs.add { sidecar.addComponentsListener(SidecarComponentsListener { runCatching { changed() } }) }"))
+        // every controller over the sdk's mail passes it on, so no screen waits out its time instead
+        val controllers = Regex("""\) : Burner\w*Controller \{""")
+        val forwards = Regex("""override fun watchComponents\(changed: \(\) -> Unit\) = \w+\.watchComponents\(changed\)""")
+        val adapters = moduleFile("$SOURCE_DIR/ui/burner").walk()
+            .filter { it.extension == "kt" && it.name != "BurnerSdk.kt" && it.readText().contains("SdkBurnerMail(") }
+            .toList()
+        assertTrue(adapters.map { it.name }.toString(), 6 <= adapters.size)
+        for (file in adapters) {
+            val text = file.readText()
+            assertEquals(file.name, controllers.findAll(text).count(), forwards.findAll(text).count())
+        }
+        // and the session listens before its first read
+        val open = between(source("ui/burner/BurnerSession.kt"), "private fun open(next: S) {", "\n    }\n")
+        val listens = open.indexOf("nextController.watchComponents {")
+        assertTrue(0 <= listens && listens < open.indexOf("screen.refresh()"))
+    }
+
+    @Test
     fun anAddressIsMadeByThePersonsTwoButtonsAlone() {
         val callers = burnerFiles.filter { it.readText().contains(".createAddress(") }.map { it.name }
         // the adapter's call of the sdk, the model's of the controller, and

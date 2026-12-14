@@ -12,14 +12,13 @@ import kotlinx.coroutines.launch
  * defaults are [default]'s alone.
  */
 data class BurnerSessionSettings(
-    // the sdk's mail attaches a moment after the Sidecar opens, and no call
-    // says when (AN-51): tried again each second, 10 times, before a screen
-    // says mail is not ready
-    val mailRetryMillis: Long,
-    val mailRetryMaxCount: Int,
+    // the sdk's mail attaches a moment after the Sidecar opens or enrolls,
+    // and the sdk says when (AN-51): a screen reads again at once then, and
+    // says mail is not ready where it has not attached within 10 seconds
+    val mailWaitMillis: Long,
 ) {
     companion object {
-        fun default() = BurnerSessionSettings(mailRetryMillis = 1_000, mailRetryMaxCount = 10)
+        fun default() = BurnerSessionSettings(mailWaitMillis = 10_000)
     }
 }
 
@@ -28,6 +27,12 @@ internal interface BurnerSource {
     // this sidecar's id: whose mail it is. Another id is another sign-in's,
     // and nothing of one may show in the other
     val owner: String
+
+    // calls changed on any thread each time the sdk attaches a component to
+    // this sidecar (AN-51), until close, listening from before it returns.
+    // A source that cannot tell never calls it, and its screen waits out
+    // the settings' wait instead
+    fun watchComponents(changed: () -> Unit) {}
 
     // ends its listeners; a call already made still answers
     fun close()
@@ -62,10 +67,11 @@ internal interface BurnerSessionScreen {
  * sidecar: another one's id, a sign-out or a removal drops what the screen
  * holds of the first. A background keeps it.
  *
- * It reads only while the screen shows, everything at each appearance. The
- * sdk does not say when its mail attaches (AN-51), so a Sidecar with none yet
- * is asked again a few times. An answer that comes after its controller
- * closed is dropped.
+ * It reads only while the screen shows, everything at each appearance. A
+ * Sidecar with no mail yet is read again as soon as the sdk says it attached
+ * a component (AN-51), and the screen shows mail as coming until the
+ * settings' wait runs out; nothing is read on time meanwhile. An answer that
+ * comes after its controller closed is dropped.
  */
 internal class BurnerSession<S : Any, C : BurnerSource>(
     private val openController: (sidecar: S, turn: BurnerTurn) -> C,
@@ -96,7 +102,14 @@ internal class BurnerSession<S : Any, C : BurnerSource>(
 
     // counts up at each open and close: an answer of an earlier one is dropped
     private var generation = 0L
-    private var mailTries = 0
+
+    // a read found no mail on the open controller: the sdk's next attachment
+    // reads again
+    private var mailMissing = false
+
+    // the wait for the sdk's mail ran out: the screen says it is not ready
+    // until mail is found or the person tries again
+    private var mailWaitOver = false
     private var mailTimer: BurnerTimer? = null
     private val allReads = mutableListOf<Reads<*>>()
 
@@ -129,7 +142,8 @@ internal class BurnerSession<S : Any, C : BurnerSource>(
 
     /** Try again: reads everything again, and waits for the sdk's mail again. */
     fun retry() {
-        mailTries = 0
+        mailWaitOver = false
+        stopMailTimer()
         screen.refresh()
         screen.render()
     }
@@ -149,22 +163,32 @@ internal class BurnerSession<S : Any, C : BurnerSource>(
 
     /** Whether [failure] is a Sidecar with no mail yet, which the screen still waits for. */
     fun waitsForMail(failure: BurnerFailure?): Boolean =
-        failure?.code == BurnerFailure.CODE_NO_MAIL && mailTries < settings.mailRetryMaxCount
+        failure?.code == BurnerFailure.CODE_NO_MAIL && !mailWaitOver
 
     /** The sdk's mail is there. */
     fun mailFound() {
-        mailTries = 0
+        mailMissing = false
+        mailWaitOver = false
+        stopMailTimer()
     }
 
-    /** Reads everything again in a while where [failure] is a Sidecar with no mail yet. */
+    /**
+     * Where [failure] is a Sidecar with no mail yet: everything is read again
+     * once the sdk attaches a component, and once the settings' wait runs out,
+     * after which the screen says mail is not ready. A hidden screen waits on
+     * nothing.
+     */
     fun waitForMail(failure: BurnerFailure) {
-        if (!visible || !waitsForMail(failure)) {
+        if (!waitsForMail(failure)) {
             return
         }
-        mailTries += 1
-        stopMailTimer()
-        mailTimer = schedule(settings.mailRetryMillis) {
+        mailMissing = true
+        if (!visible || mailTimer != null) {
+            return
+        }
+        mailTimer = schedule(settings.mailWaitMillis) {
             mailTimer = null
+            mailWaitOver = true
             screen.refresh()
         }
     }
@@ -222,10 +246,22 @@ internal class BurnerSession<S : Any, C : BurnerSource>(
         val nextController = openController(next) { block -> post { if (opened == generation) block() } }
         controller = nextController
         openSidecar = next
-        mailTries = 0
+        mailMissing = false
+        mailWaitOver = false
         // a sidecar without an id could be anyone's
         if (nextController.owner.isEmpty() || nextController.owner != owner) {
             forget(nextController.owner)
+        }
+        // listened to before the first read, so an attachment between the two is not missed
+        nextController.watchComponents { post { if (opened == generation) onComponentsChanged() } }
+        screen.refresh()
+    }
+
+    // the sdk attached a component to the open sidecar: where a read found no
+    // mail, everything is read again
+    private fun onComponentsChanged() {
+        if (closed || !visible || !mailMissing) {
+            return
         }
         screen.refresh()
     }

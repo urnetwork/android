@@ -38,6 +38,16 @@ class BurnerMailListScreenModelTest {
         val lists = ArrayDeque<Pair<BurnerListRequest, (BurnerRead<BurnerMailPage>) -> Unit>>()
         var closed = false
 
+        // the session's listeners on the sdk's attachments (AN-51)
+        val watchers = mutableListOf<() -> Unit>()
+
+        override fun watchComponents(changed: () -> Unit) {
+            watchers.add(changed)
+        }
+
+        // the sdk attached a component: each listener is told, on the sdk's thread
+        fun attached() = watchers.toList().forEach { it() }
+
         override fun book(answer: (BurnerRead<BurnerBook>) -> Unit) = books.addLast(answer)
 
         override fun unread(answer: (BurnerRead<BurnerUnread>) -> Unit) = unreads.addLast(answer)
@@ -472,17 +482,39 @@ class BurnerMailListScreenModelTest {
     }
 
     @Test
-    fun theSdksMailThatAttachesLateIsAskedAgainAFewTimes() {
+    fun theSdksMailThatAttachesLateIsReadAsSoonAsTheSdkSaysSo() {
         val model = shown()
         val noMail = BurnerFailure(BurnerFailure.CODE_NO_MAIL, "")
-        repeat(settings.home.session.mailRetryMaxCount) {
-            failList(noMail)
-            assertEquals("$it", if (it < settings.home.session.mailRetryMaxCount - 1) BurnerMailBody.Loading else BurnerMailBody.NotReady, model.ui.body)
-            val timer = timers.last { timer -> !timer.cancelled }
-            assertEquals(settings.home.session.mailRetryMillis, timer.delay)
-            timer.block()
-        }
-        // the last try found it
+        failList(noMail)
+        assertEquals(BurnerMailBody.Loading, model.ui.body)
+        // one wait, and nothing read on time meanwhile
+        val wait = timers.last { timer -> !timer.cancelled }
+        assertEquals(settings.home.session.mailWaitMillis, wait.delay)
+        assertTrue(controller.lists.isEmpty())
+        // the sdk says it attached a component: the list is read again at once
+        controller.attached()
+        runPosted()
+        answerList(page(1))
+        assertEquals(listOf(1), ids(model))
+        // mail is there: the wait is over
+        assertTrue(wait.cancelled)
+    }
+
+    @Test
+    fun theSdksMailThatDoesNotAttachInTimeIsNotReadyUntilItDoes() {
+        val model = shown()
+        val noMail = BurnerFailure(BurnerFailure.CODE_NO_MAIL, "")
+        failList(noMail)
+        val wait = timers.last { timer -> !timer.cancelled }
+        assertEquals(settings.home.session.mailWaitMillis, wait.delay)
+        // the wait runs out: the list is read once more, and mail is not ready
+        wait.block()
+        failList(noMail)
+        assertEquals(BurnerMailBody.NotReady, model.ui.body)
+        assertTrue(timers.none { timer -> !timer.cancelled && timer !== wait && timer.delay == settings.home.session.mailWaitMillis })
+        // mail that attaches later is still read at once
+        controller.attached()
+        runPosted()
         answerList(page(1))
         assertEquals(listOf(1), ids(model))
     }

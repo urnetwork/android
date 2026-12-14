@@ -49,6 +49,23 @@ class BurnerHomeScreenModelTest {
         val creates = ArrayDeque<Pair<String, (SidecarAnswer) -> Unit>>()
         var closed = false
 
+        // the session's listeners on the sdk's attachments (AN-51), and how
+        // many reads it had asked when it first listened
+        val watchers = mutableListOf<() -> Unit>()
+        var readsAtFirstWatch = -1
+
+        override fun watchComponents(changed: () -> Unit) {
+            if (watchers.isEmpty()) {
+                readsAtFirstWatch = books.size + unreads.size + statuses.size + codeLists.size + checks.size
+            }
+            watchers.add(changed)
+        }
+
+        // the sdk attached a component: each listener is told, on the sdk's thread
+        fun attached() {
+            watchers.toList().forEach { it() }
+        }
+
         override fun book(answer: (BurnerRead<BurnerBook>) -> Unit) {
             events.add("$name:book")
             books.addLast(answer)
@@ -554,27 +571,31 @@ class BurnerHomeScreenModelTest {
     // ---- the sdk's mail that attaches late
 
     @Test
-    fun aSidecarWithNoMailYetIsAskedAgainThenSaysMailIsNotReady() {
+    fun aSidecarWithNoMailYetWaitsForTheSdkThenSaysMailIsNotReady() {
         val model = shown()
-        repeat(settings.session.mailRetryMaxCount) {
-            failAll(noMail)
-            if (it < settings.session.mailRetryMaxCount - 1) {
-                assertEquals("$it", BurnerBody.Loading, model.ui.body)
-            }
-            events.clear()
-            advance(settings.session.mailRetryMillis)
-            assertEquals("$it", readsOf("a#1").toSet(), events.toSet())
-        }
+        // the session listened to the sdk before it read anything
+        assertEquals(0, controller.readsAtFirstWatch)
+        failAll(noMail)
+        assertEquals(BurnerBody.Loading, model.ui.body)
+        // nothing is read on time while the sdk may still attach mail
+        events.clear()
+        advance(settings.session.mailWaitMillis - 1)
+        assertEquals(listOf<String>(), events)
+        assertEquals(BurnerBody.Loading, model.ui.body)
+        // the wait ran out: everything is read once more, and mail is not ready
+        advance(1)
+        assertEquals(readsOf("a#1").toSet(), events.toSet())
         failAll(noMail)
         assertEquals(BurnerBody.NotReady, model.ui.body)
         events.clear()
-        advance(settings.session.mailRetryMillis)
+        advance(settings.session.mailWaitMillis)
         assertEquals(listOf<String>(), events)
         // it is still asked, each minute
         advance(settings.statusRefreshMillis)
         assertEquals(readsOf("a#1").toSet(), events.toSet())
         failAll(noMail)
-        // and as often again once the person asks
+        assertEquals(BurnerBody.NotReady, model.ui.body)
+        // and waited for again once the person asks
         events.clear()
         model.retry()
         assertEquals(BurnerBody.Loading, model.ui.body)
@@ -583,17 +604,46 @@ class BurnerHomeScreenModelTest {
     }
 
     @Test
-    fun mailThatAttachesIsReadWhole() {
+    fun mailThatAttachesIsReadWholeAtOnce() {
         val model = shown()
         failAll(noMail)
-        advance(settings.session.mailRetryMillis)
+        events.clear()
+        // the sdk says it attached a component: read again then, not on time
+        controller.attached()
+        assertEquals(listOf<String>(), events)
+        runPosted()
+        assertEquals(readsOf("a#1").toSet(), events.toSet())
         answerBook()
         answerUnread()
         answerStatus()
         assertEquals(5, (home(model).inboxes as BurnerSection.Rows).rows[0].unread?.number)
         assertEquals(BurnerIndexerLine.Absent(BurnerIndexerAsk.SET_UP), home(model).indexer)
-        // no failure from before is kept as one
+        // no failure from before is kept as one, and the wait for mail is over
         assertNull(model.ui.banner)
+        events.clear()
+        advance(settings.session.mailWaitMillis)
+        assertEquals(listOf<String>(), events)
+        assertTrue(model.ui.body is BurnerBody.Home)
+    }
+
+    @Test
+    fun anAttachmentReadsAgainOnlyWhereMailWasMissingOnTheOpenSidecar() {
+        val model = openModel()
+        // mail was there: another component attaching reads nothing
+        controller.attached()
+        runPosted()
+        assertEquals(listOf<String>(), events)
+        // a listener of a Sidecar no longer open reads nothing either
+        val first = controller
+        model.setSidecar(FakeSidecar("a"))
+        failAll(noMail)
+        events.clear()
+        first.attached()
+        runPosted()
+        assertEquals(listOf<String>(), events)
+        controller.attached()
+        runPosted()
+        assertEquals(readsOf("a#2").toSet(), events.toSet())
     }
 
     @Test
@@ -603,8 +653,13 @@ class BurnerHomeScreenModelTest {
         model.setVisible(false)
         assertEquals(listOf<Timer>(), timers.filter { it.waits })
         events.clear()
-        advance(60 * settings.session.mailRetryMillis)
+        advance(60 * settings.session.mailWaitMillis)
+        controller.attached()
+        runPosted()
         assertEquals(listOf<String>(), events)
+        // its next appearance reads everything
+        model.setVisible(true)
+        assertEquals(readsOf("a#1").toSet(), events.toSet())
     }
 
     // ---- the codes
