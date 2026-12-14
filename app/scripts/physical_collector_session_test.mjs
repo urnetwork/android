@@ -1474,7 +1474,7 @@ test("egress worker stacks are default off and wired only to the nonqualifying d
     "only the explicit branch may assign the session and application diagnostic owners");
   assert.equal((request.match(/diagnosticWorkerStacks: Boolean = false/g) || []).length, 3);
   assert.match(request, /execute\(instrumentation, timeoutMillis, diagnosticWorkerStacks = diagnosticWorkerStacks\)/);
-  assert.match(request, /if \(diagnosticWorkerStacks && fixedResult == null && trafficBytes <= 0\) \{\s*putExtra\(EgressProbeActivity\.EXTRA_DIAGNOSTIC_WORKER_STACKS, true\)/);
+  assert.match(request, /if \(diagnosticWorkerStacks && fixedResult == null && trafficBytes <= 0 && reachAddress == null\) \{\s*putExtra\(EgressProbeActivity\.EXTRA_DIAGNOSTIC_WORKER_STACKS, true\)/);
   assert.match(activity, /getBooleanExtra\(EXTRA_DIAGNOSTIC_WORKER_STACKS, false\)/);
   assert.match(activity, /EgressProbeClient\.queryPublicIp\(diagnosticWorkerStacks\)/);
   assert.match(client, /static String queryPublicIp\(\) throws Exception \{\s*return queryPublicIp\(false\);/);
