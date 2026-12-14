@@ -49,6 +49,16 @@ class BurnerComposeScreenModelTest {
         val checks = ArrayDeque<Pair<BurnerDraft, (BurnerRead<List<BurnerDomainCheck>>) -> Unit>>()
         var closed = false
 
+        // the session's listeners on the sdk's attachments (AN-51)
+        val watchers = mutableListOf<() -> Unit>()
+
+        override fun watchComponents(changed: () -> Unit) {
+            watchers.add(changed)
+        }
+
+        // the sdk attached a component: each listener is told, on the sdk's thread
+        fun attached() = watchers.toList().forEach { it() }
+
         override fun book(answer: (BurnerRead<BurnerBook>) -> Unit) = books.addLast(answer)
 
         override fun read(id: String, answer: (BurnerRead<BurnerMessage>) -> Unit) = reads.addLast(id to answer)
@@ -618,16 +628,59 @@ class BurnerComposeScreenModelTest {
         val model = model()
         model.setPlace(BurnerComposePlace.New(""))
         open(model)
-        repeat(settings.mail.home.session.mailRetryMaxCount + 1) {
-            controller.books.removeFirst()(BurnerRead.Failed(BurnerFailure(BurnerFailure.CODE_NO_MAIL, "")))
-            runPosted()
-            runTimers()
-        }
+        val noMail = BurnerFailure(BurnerFailure.CODE_NO_MAIL, "")
+        val waits = { timers.count { !it.cancelled && it.delayMillis == settings.mail.home.session.mailWaitMillis } }
+        controller.books.removeFirst()(BurnerRead.Failed(noMail))
+        runPosted()
+        assertEquals(BurnerComposeBody.Loading, model.ui.body)
+        assertEquals(1, waits())
+        // the wait runs out: the book is read once more, and mail is not ready
+        runTimers()
+        controller.books.removeFirst()(BurnerRead.Failed(noMail))
+        runPosted()
         assertEquals(BurnerComposeBody.NotReady, model.ui.body)
+        assertEquals(0, waits())
         model.retry()
         assertEquals(BurnerComposeBody.Loading, model.ui.body)
         answerBook()
         assertTrue(model.ui.body is BurnerComposeBody.Form)
+    }
+
+    @Test
+    fun aMailTheSdkAttachesLateIsReadAtOnce() {
+        val model = model()
+        model.setPlace(BurnerComposePlace.New(""))
+        open(model)
+        controller.books.removeFirst()(BurnerRead.Failed(BurnerFailure(BurnerFailure.CODE_NO_MAIL, "")))
+        runPosted()
+        assertTrue(controller.books.isEmpty())
+        // the sdk says it attached a component: the book is read again at once
+        controller.attached()
+        runPosted()
+        answerBook()
+        assertTrue(model.ui.body is BurnerComposeBody.Form)
+        // mail is there: the wait is over
+        assertTrue(timers.none { !it.cancelled && it.delayMillis == settings.mail.home.session.mailWaitMillis })
+    }
+
+    @Test
+    fun aReadThatFoundNoMailBeforeAnotherFoundItIsReadAgainAtOnce() {
+        val model = model()
+        model.setPlace(BurnerComposePlace.Reply("202611/4d01"))
+        open(model)
+        // the book asked before the sdk attached mail, and the message after
+        // it, past the attachment the sdk told
+        controller.books.removeFirst()(BurnerRead.Failed(BurnerFailure(BurnerFailure.CODE_NO_MAIL, "")))
+        runPosted()
+        assertEquals(BurnerComposeBody.Loading, model.ui.body)
+        assertTrue(controller.books.isEmpty())
+        answerMessage()
+        // mail is there: the book is read again at once, not when a wait runs out
+        assertEquals(1, controller.books.size)
+        assertTrue(timers.none { !it.cancelled && it.delayMillis == settings.mail.home.session.mailWaitMillis })
+        answerBook()
+        assertTrue(model.ui.body is BurnerComposeBody.Form)
+        assertEquals(listOf("dana@sender.example"), view(model).form.to.entered)
     }
 
     @Test

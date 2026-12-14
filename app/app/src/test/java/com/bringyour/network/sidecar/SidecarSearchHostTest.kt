@@ -31,7 +31,7 @@ class SidecarSearchHostTest {
         SidecarTimer { timer.cancelled = true }
     }
 
-    private val settings = SidecarSearchHostSettings.default().copy(attachRetryMaxCount = 2)
+    private val settings = SidecarSearchHostSettings.default()
 
     private class FakeSurface : SidecarSearchSurface {
         val calls = mutableListOf<String>()
@@ -67,17 +67,37 @@ class SidecarSearchHostTest {
         }
     }
 
-    // a Sidecar whose search the test hands out once it is "attached"
-    private class FakeSidecar(var surface: SidecarSearchSurface? = null)
+    // a Sidecar whose search the test hands out once it is "attached", and
+    // whose components listeners the test calls as the sdk would (AN-51)
+    private class FakeSidecar(var surface: SidecarSearchSurface? = null) {
+        val listeners = mutableListOf<() -> Unit>()
+
+        // the sdk attached a component: each listener is told
+        fun attached() {
+            listeners.toList().forEach { it() }
+        }
+    }
 
     private val source = FakeSource()
     private val surfaces = mutableListOf<SidecarSearchSurface?>()
 
+    // what the reports asked of a Sidecar, in order: "listen", "look", "unlisten"
+    private val asked = mutableListOf<String>()
+
     private fun reports() = SidecarSearchReports<FakeSidecar>(
-        surfaceOf = { sidecar -> sidecar.surface },
+        surfaceOf = { sidecar ->
+            asked.add("look")
+            sidecar.surface
+        },
+        watchComponents = { sidecar, changed ->
+            asked.add("listen")
+            sidecar.listeners.add(changed)
+            ({
+                asked.add("unlisten")
+                sidecar.listeners.remove(changed)
+            })
+        },
         conditionsSource = source,
-        schedule = schedule,
-        settings = settings,
         onSurfaceChanged = { surfaces.add(it) },
     )
 
@@ -105,6 +125,7 @@ class SidecarSearchHostTest {
         assertEquals(0, source.starts)
         assertTrue(surfaces.isEmpty())
         assertTrue(timers.isEmpty())
+        assertTrue(asked.isEmpty())
     }
 
     @Test
@@ -134,23 +155,25 @@ class SidecarSearchHostTest {
         reports.setForeground(true)
         reports.setSidecar(sidecar)
         source.changed!!(wifiCharging)
-        // the sdk attaches search a moment later, and says not when (AN-51)
-        assertEquals(1000L, timers.single().delay)
+        // the sdk attaches search a moment later, and says so (AN-51)
         val surface = FakeSurface()
         sidecar.surface = surface
-        runTimers()
+        sidecar.attached()
         assertEquals(listOf("conditions:true,true,false", "foreground:true"), surface.calls)
+        assertSame(surface, reports.surface)
     }
 
     @Test
-    fun searchIsLookedForAFewTimesAndAgainAtEachChangeOfTheHost() {
+    fun searchIsLookedForAtEachAttachmentTheSdkTellsAndEachChangeOfTheHostAndNeverOnTime() {
         val reports = reports()
         val sidecar = FakeSidecar()
         reports.setSidecar(sidecar)
-        runTimers()
-        runTimers()
-        // the settings' two tries, then nothing on time
+        // listened to before the first look, so an attachment between the two is not missed
+        assertEquals(listOf("listen", "look"), asked)
         assertTrue(timers.isEmpty())
+        // another component attached first: search is looked for, and is not there yet
+        sidecar.attached()
+        assertEquals(listOf("listen", "look", "look"), asked)
         assertNull(reports.surface)
         // an enrollment attaches search: the host's state changes with it
         val surface = FakeSurface()
@@ -158,9 +181,13 @@ class SidecarSearchHostTest {
         reports.lookAgain()
         assertSame(surface, reports.surface)
         assertEquals(listOf("foreground:false"), surface.calls)
-        // once found, nothing looks again
+        // once found, neither an attachment nor the host looks again
+        asked.clear()
+        sidecar.attached()
         reports.lookAgain()
+        assertEquals(listOf<String>(), asked)
         assertTrue(timers.isEmpty())
+        assertEquals(listOf<SidecarSearchSurface?>(surface), surfaces)
     }
 
     @Test
@@ -196,11 +223,21 @@ class SidecarSearchHostTest {
         val reports = reports()
         val sidecar = FakeSidecar()
         reports.setSidecar(sidecar)
+        // a listener call the sdk made just before the close, heard after it
+        val late = sidecar.listeners.single()
         reports.setSidecar(null)
+        assertEquals(listOf("listen", "look", "unlisten"), asked)
+        assertTrue(sidecar.listeners.isEmpty())
         sidecar.surface = FakeSurface()
-        runTimers()
+        late()
         assertNull(reports.surface)
         assertTrue(surfaces.isEmpty())
+        // nor by a later Sidecar's listener once that one is open
+        val next = FakeSidecar()
+        reports.setSidecar(next)
+        late()
+        assertNull(reports.surface)
+        assertEquals(listOf("listen", "look", "unlisten", "listen", "look"), asked)
     }
 
     // ---- one background window
@@ -220,9 +257,8 @@ class SidecarSearchHostTest {
         windows.setConditions(null)
         val reports = SidecarSearchReports<FakeSidecar>(
             surfaceOf = { it.surface },
+            watchComponents = { _, _ -> {} },
             conditionsSource = source,
-            schedule = schedule,
-            settings = settings,
             onSurfaceChanged = windows::setSurface,
             onConditionsChanged = windows::setConditions,
         )
