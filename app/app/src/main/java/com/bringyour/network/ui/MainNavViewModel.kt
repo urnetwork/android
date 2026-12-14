@@ -147,6 +147,7 @@ sealed class Route {
     @Serializable object ApiKeys : Route()
     @Serializable object Settings : Route()
     @Serializable object CalendarLinks : Route()
+    @Serializable object ConnectedServices : Route()
     @Serializable object AutomaticApprovals : Route()
     @Serializable object PendingApprovals : Route()
     @Serializable object PersonalDisclosures : Route()

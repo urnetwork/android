@@ -205,6 +205,7 @@ fun SettingsScreen(
     // (Q-UI-16); null leaves the row out, as today's Support tab holds it
     openRateUrnetwork: (() -> Unit)? = null,
     openCalendarLinks: (() -> Unit)? = null,
+    openConnectedServices: (() -> Unit)? = null,
     openAutomaticApprovals: (() -> Unit)? = null,
     openPendingApprovals: (() -> Unit)? = null,
     openPersonalDisclosures: (() -> Unit)? = null,
@@ -477,6 +478,7 @@ fun SettingsScreen(
         },
         openRateUrnetwork = openRateUrnetwork,
         openCalendarLinks = openCalendarLinks,
+        openConnectedServices = openConnectedServices,
         openAutomaticApprovals = openAutomaticApprovals,
         openPendingApprovals = openPendingApprovals,
         openPersonalDisclosures = openPersonalDisclosures,
@@ -773,6 +775,7 @@ private fun SettingsScreen(
     // alone (Q-UI-16); null leaves it out
     openRateUrnetwork: (() -> Unit)? = null,
     openCalendarLinks: (() -> Unit)? = null,
+    openConnectedServices: (() -> Unit)? = null,
     openAutomaticApprovals: (() -> Unit)? = null,
     openPendingApprovals: (() -> Unit)? = null,
     openPersonalDisclosures: (() -> Unit)? = null,
@@ -1083,6 +1086,9 @@ private fun SettingsScreen(
             }
             if (openCalendarLinks != null) {
                 SidecarSettingsRow(R.string.calendar_links_title, onClick = openCalendarLinks)
+            }
+            if (openConnectedServices != null) {
+                SidecarSettingsRow(R.string.settings_connected_services, onClick = openConnectedServices)
             }
 
             Spacer(modifier = Modifier.height(32.dp))
