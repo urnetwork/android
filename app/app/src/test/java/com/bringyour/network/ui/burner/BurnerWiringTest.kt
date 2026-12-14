@@ -107,7 +107,17 @@ class BurnerWiringTest {
         assertTrue(card.contains(".focusRing(shape = BurnerIndexerShape)"))
         assertTrue(card.contains(".clickable(role = Role.Button) { open(BurnerRoute.Indexer) }"))
         val graph = source("ui/burner/BurnerNavGraph.kt")
-        assertTrue(graph.contains("burnerComingScreen<BurnerRoute.Indexer>(navController)"))
+        val route = between(graph, "burnerScreen<BurnerRoute.Indexer> { entry ->", "\n    }\n")
+        assertTrue(route.contains("BurnerIndexerStatusScreen("))
+        assertTrue(route.contains("viewModel = hiltViewModel()"))
+        assertTrue(route.contains("navController.currentBackStackEntry === entry"))
+        assertTrue(route.contains("navController.popBackStack<BurnerRoute.Indexer>(inclusive = true)"))
+        val status = source("ui/burner/tools/BurnerIndexerStatusScreen.kt")
+        val lifecycle = between(status, "LifecycleResumeEffect(viewModel) {", "\n    }\n")
+        assertTrue(lifecycle.contains("viewModel.show()"))
+        assertTrue(lifecycle.contains("onPauseOrDispose { viewModel.hide() }"))
+        val setup = between(status, "if (current == BurnerIndexerStatus.Setup) {", "\n    }\n")
+        assertTrue(setup.contains("BurnerComingScreen(route = BurnerRoute.Indexer, onBack = onBack)"))
     }
 
     @Test
@@ -195,7 +205,7 @@ class BurnerWiringTest {
         assertTrue(graph.contains("composable<Route.BurnerHome> {"))
         val built = listOf(
             "AllInboxes", "Inbox", "CategoryInbox", "Message", "Search", "Compose", "Reply", "Forward",
-            "Outbox", "Kept", "MailTools", "MailToolsCalendars",
+            "Outbox", "Kept", "MailTools", "MailToolsCalendars", "Indexer",
         )
         val categories = listOf("Category", "NewCategory", "CategoryLogin")
         val groups = listOf("Group", "NewGroup", "GroupPeople")
