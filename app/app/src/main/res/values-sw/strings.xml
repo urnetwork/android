@@ -1379,6 +1379,7 @@
     <string name="release_notes">Maelezo ya toleo</string>
     <string name="reliability">Uaminifu</string>
     <string name="reliability_bonus">+%1$.3f GiB/siku</string>
+    <string name="reliability_network_event_not_counted">Tukio la mtandao mzima, halihesabiwi</string>
     <string name="reliability_settings">Changia kipimo data</string>
     <string name="reliability_weight">Uzito wa uaminifu</string>
     <string name="reliability_with_value">Uaminifu: %1$.3f</string>

@@ -1394,6 +1394,7 @@
     <string name="release_notes">Release notes</string>
     <string name="reliability">Reliability</string>
     <string name="reliability_bonus">+%1$.3f GiB/Day</string>
+    <string name="reliability_network_event_not_counted">Network-wide event, not counted</string>
     <string name="reliability_settings">Contribute bandwidth</string>
     <string name="reliability_weight">Reliability Weight</string>
     <string name="reliability_with_value">Reliability: %1$.3f</string>

@@ -1379,6 +1379,7 @@
     <string name="release_notes">Informacje o wersji</string>
     <string name="reliability">Niezawodność</string>
     <string name="reliability_bonus">+%1$.3f GiB/dzień</string>
+    <string name="reliability_network_event_not_counted">Zdarzenie w całej sieci, nie jest liczone</string>
     <string name="reliability_settings">Udostępnij przepustowość</string>
     <string name="reliability_weight">Waga niezawodności</string>
     <string name="reliability_with_value">Niezawodność: %1$.3f</string>

@@ -1379,6 +1379,7 @@
     <string name="release_notes">Σημειώσεις έκδοσης</string>
     <string name="reliability">Αξιοπιστία</string>
     <string name="reliability_bonus">+%1$.3f GiB/ημέρα</string>
+    <string name="reliability_network_event_not_counted">Συμβάν σε όλο το δίκτυο, δεν προσμετράται</string>
     <string name="reliability_settings">Συνεισφορά εύρους ζώνης</string>
     <string name="reliability_weight">Βάρος αξιοπιστίας</string>
     <string name="reliability_with_value">Αξιοπιστία: %1$.3f</string>

@@ -1379,6 +1379,7 @@
     <string name="release_notes">Notas de la versión</string>
     <string name="reliability">Fiabilidad</string>
     <string name="reliability_bonus">+%1$.3f GiB/día</string>
+    <string name="reliability_network_event_not_counted">Evento en toda la red, no se tiene en cuenta</string>
     <string name="reliability_settings">Contribuir con ancho de banda</string>
     <string name="reliability_weight">Peso de fiabilidad</string>
     <string name="reliability_with_value">Fiabilidad: %1$.3f</string>
