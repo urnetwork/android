@@ -9,8 +9,11 @@ import com.bringyour.network.ui.bot.BotRead
  * nothing of the sdk.
  */
 
-/** The catalog's modes (§6.3): on this device, in a TEE, or direct to a provider without one. */
-internal enum class ModelKind { LOCAL, TEE, DIRECT, OTHER }
+/**
+ * The catalog's modes (§6.3): on this device, in a TEE, direct to a provider
+ * without one, or through the person's own ChatGPT or Grok plan (§30.7).
+ */
+internal enum class ModelKind { LOCAL, TEE, DIRECT, PLAN, OTHER }
 
 /** How far a local model's file is on this device. */
 internal enum class ModelFileState { WHOLE, PART, ABSENT }
@@ -78,6 +81,9 @@ internal data class ModelsSettings(
     val teeOnly: Boolean,
     // the key does not read: every model is refused under allow
     val unreadable: Boolean,
+    // where remote calls leave (§30.8, T24): the person's explicit choices, by "default" or a provider, each device,
+    // auto, auto:<country>, exit:<name> or enclave:<name>; none where the path's own default holds
+    val egress: Map<String, String> = mapOf(),
 )
 
 /** A change to the models key, the person's own act. */
@@ -88,6 +94,9 @@ internal sealed interface ModelsChange {
 
     // the globs allowed; ["*"] allows every model
     data class Allow(val globs: List<String>) : ModelsChange
+
+    // where one provider's calls, or every remote model's ("default"), leave (§30.8, T24)
+    data class Egress(val provider: String, val choice: String) : ModelsChange
 }
 
 internal enum class ModelPullState { RUNNING, DONE, FAILED }

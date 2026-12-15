@@ -67,6 +67,9 @@ internal object ModelsJson {
             allow = read.allow,
             teeOnly = read.teeOnly,
             unreadable = read.unreadable,
+            // a choice the screen shows is the core's own spelling, sanitized; an empty one is no choice
+            egress = read.egress.filter { (key, choice) -> key.isNotEmpty() && choice.isNotEmpty() }
+                .mapValues { (_, choice) -> botSanitize(choice) },
         )
     }
 
@@ -81,6 +84,14 @@ internal object ModelsJson {
             is ModelsChange.Default -> put("default", change.name)
             is ModelsChange.TeeOnly -> put("tee_only", change.on)
             is ModelsChange.Allow -> putJsonArray("allow") { change.globs.forEach { add(kotlinx.serialization.json.JsonPrimitive(it)) } }
+            // the root's InferModelEgressChange
+            is ModelsChange.Egress -> put(
+                "egress",
+                buildJsonObject {
+                    put("provider", change.provider)
+                    put("choice", change.choice)
+                },
+            )
         }
     }.toString()
 
@@ -88,6 +99,7 @@ internal object ModelsJson {
         "local" -> ModelKind.LOCAL
         "tee" -> ModelKind.TEE
         "direct" -> ModelKind.DIRECT
+        "plan" -> ModelKind.PLAN
         else -> ModelKind.OTHER
     }
 
@@ -170,6 +182,8 @@ private data class SettingsJson(
     val allow: List<String>? = null,
     @SerialName("tee_only") val teeOnly: Boolean = false,
     val unreadable: Boolean = false,
+    // the root's InferModelsSettings.Egress: "default" or a provider to its choice
+    val egress: Map<String, String> = mapOf(),
 )
 
 @Serializable

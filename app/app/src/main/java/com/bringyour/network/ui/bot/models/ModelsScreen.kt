@@ -59,6 +59,13 @@ import androidx.lifecycle.compose.LifecycleResumeEffect
 import com.bringyour.network.R
 import com.bringyour.network.sidecar.sidecarStateWords
 import com.bringyour.network.sidecar.sidecarSurfaceShows
+import com.bringyour.network.ui.bot.exits.ModelExitChoice
+import com.bringyour.network.ui.bot.exits.ModelExitsActions
+import com.bringyour.network.ui.bot.exits.ModelExitsRow
+import com.bringyour.network.ui.bot.exits.ModelExitsSheet
+import com.bringyour.network.ui.bot.exits.ModelExitsUi
+import com.bringyour.network.ui.bot.exits.modelExitProviders
+import com.bringyour.network.ui.bot.exits.modelExitsActions
 import com.bringyour.network.ui.components.URButton
 import com.bringyour.network.ui.components.URSwitch
 import com.bringyour.network.ui.components.focusRing
@@ -107,13 +114,23 @@ internal fun ModelsScreen(
         onPauseOrDispose { viewModel.setVisible(false) }
     }
     val model = viewModel.model
-    ModelsFrame(model.ui, modelsActions(model), model::choosable, onBack)
+    val exits = viewModel.exits
+    ModelsFrame(model.ui, modelsActions(model), model::choosable, onBack, exits.ui, modelExitsActions(exits), exits::choosable)
 }
 
 /** T4 in its frame, the top bar with Back over the body, drawn from state alone. */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-internal fun ModelsFrame(ui: ModelsUi, actions: ModelsActions, choosable: (ModelEntry) -> Boolean, onBack: () -> Unit) {
+internal fun ModelsFrame(
+    ui: ModelsUi,
+    actions: ModelsActions,
+    choosable: (ModelEntry) -> Boolean,
+    onBack: () -> Unit,
+    // T24's sheet, opened from the Leaves from row; none where the frame is drawn without it
+    exits: ModelExitsUi = ModelExitsUi(),
+    exitsActions: ModelExitsActions? = null,
+    exitChoosable: (ModelExitChoice) -> Boolean = { false },
+) {
     Scaffold(
         containerColor = Black,
         topBar = {
@@ -128,8 +145,25 @@ internal fun ModelsFrame(ui: ModelsUi, actions: ModelsActions, choosable: (Model
             )
         },
     ) { padding ->
-        ModelsContent(ui, actions, choosable, Modifier.padding(padding))
+        ModelsContent(ui, actions, choosable, Modifier.padding(padding), exitsActions)
     }
+    val settings = (ui.settings as? ModelsPart.Ready)?.value
+    val catalog = (ui.catalog as? ModelsPart.Ready)?.value
+    if (exitsActions != null && settings != null && catalog != null) {
+        ModelsExitsSheetOf(exits, settings, catalog, exitsActions, exitChoosable)
+    }
+}
+
+/** T24's sheet over the models key's ways and the catalog's remote providers. */
+@Composable
+private fun ModelsExitsSheetOf(
+    exits: ModelExitsUi,
+    settings: ModelsSettings,
+    catalog: ModelsCatalog,
+    actions: ModelExitsActions,
+    choosable: (ModelExitChoice) -> Boolean,
+) {
+    ModelExitsSheet(exits, settings.egress, modelExitProviders(catalog.entries), actions, choosable)
 }
 
 /** The screen's actions, the state machine's. */
@@ -158,6 +192,7 @@ internal fun ModelsContent(
     actions: ModelsActions,
     choosable: (ModelEntry) -> Boolean,
     modifier: Modifier = Modifier,
+    exitsActions: ModelExitsActions? = null,
 ) {
     val locale = LocalConfiguration.current.locales[0]
     Column(
@@ -195,19 +230,30 @@ internal fun ModelsContent(
         }
         ModelsTeeOnly(settings, ui.changing, actions)
         ModelsAllow(catalog, settings, ui, actions)
+        // T24: where remote calls leave, for every remote model or one provider
+        if (exitsActions != null && ui.mode != ModelsMode.LOCAL) {
+            ModelExitsRow(settings.egress, enabled = !ui.changing, onOpen = exitsActions::open)
+        }
         ModelsModes(ui.mode, actions)
         modelsEntryOf(catalog.entries, settings.defaultModel)?.takeIf { it.efforts.size > 1 }?.let { entry ->
             ModelsEffort(entry, settings.defaultModel, ui.changing, actions)
         }
         val sections = modelsSections(catalog.entries, ui.mode)
         sections.forEach { (kind, entries) ->
-            ModelsSectionHeading(
-                when (kind) {
-                    ModelKind.LOCAL -> R.string.models_section_local
-                    ModelKind.TEE -> R.string.models_section_tee
-                    else -> R.string.models_section_direct
-                },
-            )
+            if (kind == ModelKind.PLAN) {
+                // a plan's models, under "Your ChatGPT plan" or "Your Grok plan", with no price (§30.7)
+                ModelsSectionHeading(stringResource(id = R.string.models_section_plan, modelsPlanName(entries.first().provider)))
+            } else {
+                ModelsSectionHeading(
+                    stringResource(
+                        id = when (kind) {
+                            ModelKind.LOCAL -> R.string.models_section_local
+                            ModelKind.TEE -> R.string.models_section_tee
+                            else -> R.string.models_section_direct
+                        },
+                    ),
+                )
+            }
             entries.forEach { entry ->
                 ModelRow(entry, catalog, settings, ui, choosable(entry), actions, locale)
             }
@@ -355,9 +401,9 @@ private fun ModelsEffort(entry: ModelEntry, defaultModel: String, changing: Bool
 }
 
 @Composable
-private fun ModelsSectionHeading(id: Int) {
+private fun ModelsSectionHeading(text: String) {
     Text(
-        stringResource(id = id),
+        text,
         modifier = Modifier.padding(top = 4.dp).semantics { heading() },
         style = MaterialTheme.typography.titleSmall,
         color = TextMuted,
@@ -424,7 +470,7 @@ private fun ModelRow(
             style = MaterialTheme.typography.labelSmall,
             color = TextMuted,
         )
-        entry.remote?.let { prices ->
+        entry.remote?.takeIf { entry.kind != ModelKind.PLAN }?.let { prices ->
             Text(
                 stringResource(
                     id = R.string.models_price,
