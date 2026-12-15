@@ -1,5 +1,6 @@
 package com.bringyour.network.ui.shared.viewmodels
 
+import com.bringyour.network.ui.shared.models.ApiErrorClassifier
 import android.util.Log
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -20,8 +21,9 @@ import javax.inject.Inject
 typealias ResetPasswordFunction = (
     userAuth: String,
     onSuccess: () -> Unit,
-    // the server's send error, or null when the request failed
-    onError: (VerifySendError?) -> Unit,
+    // the server's send error, or null when the request failed; and whether
+    // the failed request's outcome is unknown, so the link may have been sent
+    onError: (sendError: VerifySendError?, outcomeUnknown: Boolean) -> Unit,
 ) -> Unit
 
 @HiltViewModel
@@ -49,10 +51,10 @@ class ResetPasswordViewModel @Inject constructor(
                     val error = result?.error?.toVerifySendError()
                     if (err != null || result == null) {
                         Log.i(TAG, "authPasswordReset error: ${err?.message}")
-                        onErr(null)
+                        onErr(null, ApiErrorClassifier.sdk.classify(err)?.outcomeUnknown == true)
                     } else if (passwordResetNotice(false, error) != VerifySendNotice.Sent) {
                         Log.i(TAG, "authPasswordReset not sent: ${error?.code}")
-                        onErr(error)
+                        onErr(error, false)
                     } else {
                         onSuccess()
                     }
@@ -62,7 +64,7 @@ class ResetPasswordViewModel @Inject constructor(
             }
         } else {
             isSendingResetPassLink = false
-            onErr(null)
+            onErr(null, false)
         }
     }
 

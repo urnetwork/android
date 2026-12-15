@@ -1,5 +1,6 @@
 package com.bringyour.network.ui.settings
 
+import com.bringyour.network.ui.shared.models.ApiErrorClassifier
 import com.bringyour.network.ui.components.FoldSafeModalBottomSheet
 import com.bringyour.network.ui.components.rememberFoldSafeSheetState
 import android.util.Log
@@ -134,9 +135,16 @@ fun AddAuthMethodSheet(
                     userAuth: String,
                     done: (transportError: Boolean, sendError: VerifySendError?) -> Unit,
                 ) {
+                    sendCodeWithOutcome(userAuth) { transportError, sendError, _ -> done(transportError, sendError) }
+                }
+
+                override fun sendCodeWithOutcome(
+                    userAuth: String,
+                    done: (transportError: Boolean, sendError: VerifySendError?, outcomeUnknown: Boolean) -> Unit,
+                ) {
                     val api = (context.applicationContext as? MainApplication)?.api
                     if (api == null) {
-                        done(true, null)
+                        done(true, null, false)
                         return
                     }
                     val args = AuthVerifySendArgs()
@@ -145,6 +153,8 @@ fun AddAuthMethodSheet(
                     // a rate limit or failed send comes back in `result.error`, with the retry time
                     args.resultErrors = true
                     api.authVerifySend(args) { result, err ->
+                        // a send whose outcome is unknown may have sent the code (the sdk's kind)
+                        val outcomeUnknown = ApiErrorClassifier.sdk.classify(err)?.outcomeUnknown == true
                         scope.launch {
                             val transportError = err != null || result == null
                             val sendError = result?.error?.toVerifySendError()
@@ -152,7 +162,7 @@ fun AddAuthMethodSheet(
                                 Toast.makeText(context, context.getString(R.string.verification_code_sent_2), Toast.LENGTH_SHORT).show()
                             }
                             resendRequested = false
-                            done(transportError, sendError)
+                            done(transportError, sendError, outcomeUnknown)
                         }
                     }
                 }
@@ -713,6 +723,7 @@ private fun AddedSignInVerifyStep(
     val noticeText = when (val notice = flow.noticeNow()) {
         null, VerifySendNotice.Sent -> null
         VerifySendNotice.SendFailed -> stringResource(id = R.string.error_sending_verification_code)
+        VerifySendNotice.Unconfirmed -> stringResource(id = R.string.verify_send_outcome_unknown)
         is VerifySendNotice.RateLimited -> pluralStringResource(
             id = R.plurals.verify_code_rate_limited,
             count = notice.minutes,

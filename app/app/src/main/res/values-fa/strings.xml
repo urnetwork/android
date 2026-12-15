@@ -82,6 +82,7 @@
     <string name="api_keys_copy">کپی کلید</string>
     <string name="api_keys_create">ایجاد کلید API</string>
     <string name="api_keys_create_failed">کلید API ایجاد نشد. دوباره امتحان کنید.</string>
+    <string name="api_keys_create_outcome_unknown">نتوانستیم ایجاد کلید API را تأیید کنیم. اگر کلید جدیدی در فهرست ظاهر شد، راز آن دیگر نمایش داده نمی‌شود: آن را حذف کنید و کلید دیگری بسازید.</string>
     <string name="api_keys_created_at">تاریخ ایجاد: %1$s</string>
     <string name="api_keys_created_title">کلید API جدید شما</string>
     <string name="api_keys_created_warning">این کلید را همین حالا کپی کنید. دوباره نمایش داده نمی‌شود و هر کسی که آن را داشته باشد، می‌تواند از حساب شما استفاده کند.</string>

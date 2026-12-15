@@ -82,6 +82,7 @@
     <string name="api_keys_copy">Schlüssel kopieren</string>
     <string name="api_keys_create">API-Schlüssel erstellen</string>
     <string name="api_keys_create_failed">Der API-Schlüssel konnte nicht erstellt werden. Versuche es erneut.</string>
+    <string name="api_keys_create_outcome_unknown">Wir konnten nicht bestätigen, dass der API-Schlüssel erstellt wurde. Wenn ein neuer Schlüssel in der Liste erscheint, kann sein Geheimnis nicht erneut angezeigt werden: Lösche ihn und erstelle einen neuen.</string>
     <string name="api_keys_created_at">Erstellt: %1$s</string>
     <string name="api_keys_created_title">Dein neuer API-Schlüssel</string>
     <string name="api_keys_created_warning">Kopiere diesen Schlüssel jetzt. Er wird nicht noch einmal angezeigt, und jeder, der ihn hat, kann dein Konto verwenden.</string>

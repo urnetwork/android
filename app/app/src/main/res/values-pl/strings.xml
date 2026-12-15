@@ -82,6 +82,7 @@
     <string name="api_keys_copy">Kopiuj klucz</string>
     <string name="api_keys_create">Utwórz klucz API</string>
     <string name="api_keys_create_failed">Nie udało się utworzyć klucza API. Spróbuj ponownie.</string>
+    <string name="api_keys_create_outcome_unknown">Nie udało się potwierdzić, że klucz API został utworzony. Jeśli na liście pojawi się nowy klucz, jego sekretu nie można ponownie wyświetlić: usuń go i utwórz inny.</string>
     <string name="api_keys_created_at">Utworzono: %1$s</string>
     <string name="api_keys_created_title">Twój nowy klucz API</string>
     <string name="api_keys_created_warning">Skopiuj ten klucz teraz. Nie zostanie pokazany ponownie, a każdy, kto go ma, może korzystać z Twojego konta.</string>

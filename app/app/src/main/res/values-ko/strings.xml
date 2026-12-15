@@ -82,6 +82,7 @@
     <string name="api_keys_copy">키 복사</string>
     <string name="api_keys_create">API 키 생성</string>
     <string name="api_keys_create_failed">API 키를 생성할 수 없습니다. 다시 시도하세요.</string>
+    <string name="api_keys_create_outcome_unknown">API 키가 생성되었는지 확인할 수 없습니다. 목록에 새 키가 나타나면 그 비밀 값은 다시 표시할 수 없습니다. 삭제하고 다른 키를 만드세요.</string>
     <string name="api_keys_created_at">생성일: %1$s</string>
     <string name="api_keys_created_title">새 API 키</string>
     <string name="api_keys_created_warning">지금 이 키를 복사하세요. 다시 표시되지 않으며, 키를 가진 사람은 누구나 계정을 사용할 수 있습니다.</string>

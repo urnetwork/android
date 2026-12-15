@@ -84,6 +84,7 @@
     <string name="api_keys_copy">Copy key</string>
     <string name="api_keys_create">Create API key</string>
     <string name="api_keys_create_failed">Couldn\'t create the API key. Try again.</string>
+    <string name="api_keys_create_outcome_unknown">We couldn\'t confirm the API key was created. If a new key appears in the list, its secret can\'t be shown again: delete it and create another.</string>
     <string name="api_keys_created_at">Created %1$s</string>
     <string name="api_keys_created_title">Your new API key</string>
     <string name="api_keys_created_warning">Copy this key now. It won\'t be shown again, and anyone who has it can use your account.</string>
@@ -850,6 +851,7 @@
     <string name="feedback_label">Feedback box</string>
     <string name="feedback_placeholder">Tell us how you really feel</string>
     <string name="feedback_send_failed">Your feedback wasn\'t sent. Check your connection and try again.</string>
+    <string name="feedback_send_outcome_unknown">We couldn\'t confirm your feedback was sent. It may have arrived, so check before sending it again.</string>
     <string name="feedback_sending">Sending…</string>
     <string name="feedback_submitted">Feedback submitted.</string>
     <string name="fixed_ip">Fixed IP</string>
@@ -1173,6 +1175,7 @@
     <string name="participate">Participate</string>
     <string name="participate_intro">Participate in the network and get free access to the community edition.</string>
     <string name="password_label">Password</string>
+    <string name="password_reset_outcome_unknown">We couldn\'t confirm the reset link was sent. Check your inbox before asking for another.</string>
     <string name="password_support_txt">Password must be at least 12 characters</string>
     <string name="paste_share_text">Paste share text</string>
     <string name="pay_method_bitcoin" translatable="false">Bitcoin</string>
@@ -1800,6 +1803,7 @@
     <string name="verify_seeker">Verify Seeker</string>
     <string name="verify_seeker_token_btn">Verify Seeker Pre-Order Token</string>
     <string name="verify_send_error">Error</string>
+    <string name="verify_send_outcome_unknown">We couldn\'t confirm the code was sent. Check your inbox before asking for another.</string>
     <string name="version_info">Version and build info</string>
     <string name="via_exit">via %1$s</string>
     <string name="view_logs">View Logs</string>

@@ -82,6 +82,7 @@
     <string name="api_keys_copy">Sleutel kopiëren</string>
     <string name="api_keys_create">API-sleutel maken</string>
     <string name="api_keys_create_failed">Kan de API-sleutel niet maken. Probeer het opnieuw.</string>
+    <string name="api_keys_create_outcome_unknown">We konden niet bevestigen dat de API-sleutel is gemaakt. Als er een nieuwe sleutel in de lijst verschijnt, kan het geheim ervan niet opnieuw worden getoond: verwijder hem en maak een andere.</string>
     <string name="api_keys_created_at">Aangemaakt: %1$s</string>
     <string name="api_keys_created_title">Je nieuwe API-sleutel</string>
     <string name="api_keys_created_warning">Kopieer deze sleutel nu. Hij wordt niet opnieuw getoond en iedereen die hem heeft, kan je account gebruiken.</string>

@@ -82,6 +82,7 @@
     <string name="api_keys_copy">Sao chép khóa</string>
     <string name="api_keys_create">Tạo khóa API</string>
     <string name="api_keys_create_failed">Không thể tạo khóa API. Hãy thử lại.</string>
+    <string name="api_keys_create_outcome_unknown">Chúng tôi không thể xác nhận khóa API đã được tạo. Nếu một khóa mới xuất hiện trong danh sách, bí mật của nó không thể hiển thị lại: hãy xóa nó và tạo khóa khác.</string>
     <string name="api_keys_created_at">Ngày tạo: %1$s</string>
     <string name="api_keys_created_title">Khóa API mới của bạn</string>
     <string name="api_keys_created_warning">Hãy sao chép khóa này ngay bây giờ. Khóa sẽ không được hiển thị lại và bất kỳ ai có khóa này đều có thể sử dụng tài khoản của bạn.</string>

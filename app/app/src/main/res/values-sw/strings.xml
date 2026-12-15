@@ -82,6 +82,7 @@
     <string name="api_keys_copy">Nakili ufunguo</string>
     <string name="api_keys_create">Tengeneza ufunguo wa API</string>
     <string name="api_keys_create_failed">Imeshindwa kutengeneza ufunguo wa API. Jaribu tena.</string>
+    <string name="api_keys_create_outcome_unknown">Hatukuweza kuthibitisha kuwa ufunguo wa API uliundwa. Ufunguo mpya ukionekana kwenye orodha, siri yake haiwezi kuonyeshwa tena: ufute na uunde mwingine.</string>
     <string name="api_keys_created_at">Uliundwa %1$s</string>
     <string name="api_keys_created_title">Ufunguo wako mpya wa API</string>
     <string name="api_keys_created_warning">Nakili ufunguo huu sasa. Hautaonyeshwa tena, na mtu yeyote aliye nao anaweza kutumia akaunti yako.</string>

@@ -82,6 +82,7 @@
     <string name="api_keys_copy">คัดลอกคีย์</string>
     <string name="api_keys_create">สร้างคีย์ API</string>
     <string name="api_keys_create_failed">สร้างคีย์ API ไม่ได้ ลองอีกครั้ง</string>
+    <string name="api_keys_create_outcome_unknown">เรายืนยันไม่ได้ว่าสร้างคีย์ API แล้ว หากมีคีย์ใหม่ปรากฏในรายการ จะแสดงความลับของคีย์นั้นอีกไม่ได้ ให้ลบคีย์นั้นแล้วสร้างคีย์ใหม่</string>
     <string name="api_keys_created_at">สร้างเมื่อ %1$s</string>
     <string name="api_keys_created_title">คีย์ API ใหม่ของคุณ</string>
     <string name="api_keys_created_warning">คัดลอกคีย์นี้ตอนนี้ คีย์จะไม่แสดงอีก และใครก็ตามที่มีคีย์นี้จะใช้บัญชีของคุณได้</string>

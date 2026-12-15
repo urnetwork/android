@@ -82,6 +82,7 @@
     <string name="api_keys_copy">कुंजी कॉपी करें</string>
     <string name="api_keys_create">API कुंजी बनाएँ</string>
     <string name="api_keys_create_failed">API कुंजी नहीं बनाई जा सकी। पुनः प्रयास करें।</string>
+    <string name="api_keys_create_outcome_unknown">हम पुष्टि नहीं कर सके कि API कुंजी बनाई गई। अगर सूची में कोई नई कुंजी दिखे, तो उसका सीक्रेट दोबारा नहीं दिखाया जा सकता: उसे हटाएं और दूसरी बनाएं।</string>
     <string name="api_keys_created_at">बनाई गई: %1$s</string>
     <string name="api_keys_created_title">आपकी नई API कुंजी</string>
     <string name="api_keys_created_warning">यह कुंजी अभी कॉपी करें। यह दोबारा नहीं दिखाई जाएगी, और जिसके पास भी यह हो, वह आपके खाते का उपयोग कर सकता है।</string>

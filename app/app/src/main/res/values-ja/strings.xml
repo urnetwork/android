@@ -82,6 +82,7 @@
     <string name="api_keys_copy">キーをコピー</string>
     <string name="api_keys_create">APIキーを作成</string>
     <string name="api_keys_create_failed">APIキーを作成できませんでした。もう一度お試しください。</string>
+    <string name="api_keys_create_outcome_unknown">APIキーが作成されたか確認できませんでした。一覧に新しいキーが表示された場合、そのシークレットは再表示できません。削除して別のキーを作成してください。</string>
     <string name="api_keys_created_at">作成日: %1$s</string>
     <string name="api_keys_created_title">新しいAPIキー</string>
     <string name="api_keys_created_warning">今すぐこのキーをコピーしてください。キーは二度と表示されません。また、キーを持っている人は誰でもアカウントを使用できます。</string>

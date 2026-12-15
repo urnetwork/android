@@ -82,6 +82,7 @@
     <string name="api_keys_copy">Kopírovat klíč</string>
     <string name="api_keys_create">Vytvořit klíč API</string>
     <string name="api_keys_create_failed">Klíč API se nepodařilo vytvořit. Zkuste to znovu.</string>
+    <string name="api_keys_create_outcome_unknown">Nepodařilo se ověřit, zda byl klíč API vytvořen. Pokud se v seznamu objeví nový klíč, jeho tajný kód už nelze znovu zobrazit: smažte ho a vytvořte jiný.</string>
     <string name="api_keys_created_at">Vytvořeno: %1$s</string>
     <string name="api_keys_created_title">Váš nový klíč API</string>
     <string name="api_keys_created_warning">Zkopírujte si tento klíč hned teď. Znovu se už nezobrazí a kdokoli, kdo ho má, může používat váš účet.</string>

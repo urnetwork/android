@@ -82,6 +82,7 @@
     <string name="api_keys_copy">Copiar clave</string>
     <string name="api_keys_create">Crear clave de API</string>
     <string name="api_keys_create_failed">No se pudo crear la clave de API. Inténtalo de nuevo.</string>
+    <string name="api_keys_create_outcome_unknown">No pudimos confirmar que se creó la clave de API. Si aparece una clave nueva en la lista, su secreto no se puede volver a mostrar: elimínala y crea otra.</string>
     <string name="api_keys_created_at">Creada: %1$s</string>
     <string name="api_keys_created_title">Tu nueva clave de API</string>
     <string name="api_keys_created_warning">Copia esta clave ahora. No se volverá a mostrar y cualquiera que la tenga puede usar tu cuenta.</string>

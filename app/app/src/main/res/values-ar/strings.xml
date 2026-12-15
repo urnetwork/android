@@ -82,6 +82,7 @@
     <string name="api_keys_copy">نسخ المفتاح</string>
     <string name="api_keys_create">إنشاء مفتاح API</string>
     <string name="api_keys_create_failed">تعذّر إنشاء مفتاح API. حاول مرة أخرى.</string>
+    <string name="api_keys_create_outcome_unknown">تعذّر علينا التأكد من إنشاء مفتاح API. إذا ظهر مفتاح جديد في القائمة، فلا يمكن عرض سرّه مرة أخرى: احذفه وأنشئ مفتاحًا آخر.</string>
     <string name="api_keys_created_at">تاريخ الإنشاء: %1$s</string>
     <string name="api_keys_created_title">مفتاح API الجديد</string>
     <string name="api_keys_created_warning">انسخ هذا المفتاح الآن. لن يظهر مرة أخرى، ويمكن لأي شخص يملكه استخدام حسابك.</string>

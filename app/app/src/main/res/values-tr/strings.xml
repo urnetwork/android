@@ -82,6 +82,7 @@
     <string name="api_keys_copy">Anahtarı kopyala</string>
     <string name="api_keys_create">API anahtarı oluştur</string>
     <string name="api_keys_create_failed">API anahtarı oluşturulamadı. Tekrar deneyin.</string>
+    <string name="api_keys_create_outcome_unknown">API anahtarının oluşturulduğunu doğrulayamadık. Listede yeni bir anahtar görünürse gizli değeri tekrar gösterilemez: onu silip başka bir anahtar oluşturun.</string>
     <string name="api_keys_created_at">Oluşturulma tarihi: %1$s</string>
     <string name="api_keys_created_title">Yeni API anahtarınız</string>
     <string name="api_keys_created_warning">Bu anahtarı şimdi kopyalayın. Anahtar bir daha gösterilmeyecek ve ona sahip olan herkes hesabınızı kullanabilir.</string>

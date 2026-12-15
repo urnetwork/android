@@ -82,6 +82,7 @@
     <string name="api_keys_copy">复制密钥</string>
     <string name="api_keys_create">创建 API 密钥</string>
     <string name="api_keys_create_failed">无法创建 API 密钥。请重试。</string>
+    <string name="api_keys_create_outcome_unknown">无法确认 API 密钥是否已创建。如果列表中出现新密钥，其密钥值无法再次显示：请删除它并创建另一个。</string>
     <string name="api_keys_created_at">创建于 %1$s</string>
     <string name="api_keys_created_title">您的新 API 密钥</string>
     <string name="api_keys_created_warning">请立即复制此密钥。它不会再次显示，任何持有它的人都可以使用您的账户。</string>

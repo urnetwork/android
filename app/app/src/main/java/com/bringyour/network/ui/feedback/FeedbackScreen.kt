@@ -189,6 +189,10 @@ fun FeedbackScreen(
                     URInlineErrorText(stringResource(id = R.string.feedback_send_failed))
                     Spacer(modifier = Modifier.height(8.dp))
                 }
+                if (sendStatus == FeedbackSendStatus.Unconfirmed) {
+                    URInlineErrorText(stringResource(id = R.string.feedback_send_outcome_unknown))
+                    Spacer(modifier = Modifier.height(8.dp))
+                }
 
                 URButton(
                     onClick = {

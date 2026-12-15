@@ -1,5 +1,6 @@
 package com.bringyour.network.ui.login
 
+import com.bringyour.network.ui.shared.models.ApiErrorClassifier
 import com.bringyour.network.ui.connection_region.CantReachPrompt
 import com.bringyour.network.ui.components.tabletForm
 import android.widget.Toast
@@ -114,6 +115,7 @@ fun LoginVerify(
     val sendNoticeText = when (val notice = sendNotice.at(resendCooldown, nowMillis)) {
         VerifySendNotice.Sent -> null
         VerifySendNotice.SendFailed -> stringResource(id = R.string.error_sending_verification_code)
+        VerifySendNotice.Unconfirmed -> stringResource(id = R.string.verify_send_outcome_unknown)
         is VerifySendNotice.RateLimited -> pluralStringResource(
             id = R.plurals.verify_code_rate_limited,
             count = notice.minutes,
@@ -147,7 +149,12 @@ fun LoginVerify(
                 resendInProgress = false
 
                 val error = result?.error?.toVerifySendError()
-                sendNotice = VerifySendNotice.from(err != null || result == null, error)
+                sendNotice = VerifySendNotice.from(
+                    err != null || result == null,
+                    error,
+                    // a send whose outcome is unknown may have sent the code (the sdk's kind)
+                    outcomeUnknown = ApiErrorClassifier.sdk.classify(err)?.outcomeUnknown == true,
+                )
                 nowMillis = System.currentTimeMillis()
                 resendCooldown = ResendCooldown.after(error, nowMillis)
                 if (sendNotice == VerifySendNotice.Sent) {

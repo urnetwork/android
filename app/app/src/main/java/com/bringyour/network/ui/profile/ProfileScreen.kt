@@ -368,10 +368,12 @@ fun ProfileScreen(
                                         Toast.LENGTH_LONG
                                     ).show()
                                 },
-                                { sendError ->
+                                { sendError, outcomeUnknown ->
                                     resetNowMillis = System.currentTimeMillis()
                                     resetCooldown = ResendCooldown.after(sendError, resetNowMillis)
-                                    val message = when (val notice = passwordResetNotice(sendError == null, sendError)) {
+                                    val message = when (val notice = passwordResetNotice(sendError == null, sendError, outcomeUnknown)) {
+                                        // the link may have been sent: check the inbox first (AND-12)
+                                        VerifySendNotice.Unconfirmed -> context.getString(R.string.password_reset_outcome_unknown)
                                         is VerifySendNotice.RateLimited -> context.resources.getQuantityString(
                                             R.plurals.reset_link_rate_limited,
                                             notice.minutes,

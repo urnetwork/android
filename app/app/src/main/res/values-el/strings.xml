@@ -82,6 +82,7 @@
     <string name="api_keys_copy">Αντιγραφή κλειδιού</string>
     <string name="api_keys_create">Δημιουργία κλειδιού API</string>
     <string name="api_keys_create_failed">Δεν ήταν δυνατή η δημιουργία του κλειδιού API. Δοκιμάστε ξανά.</string>
+    <string name="api_keys_create_outcome_unknown">Δεν ήταν δυνατό να επιβεβαιωθεί ότι δημιουργήθηκε το κλειδί API. Αν εμφανιστεί νέο κλειδί στη λίστα, το μυστικό του δεν μπορεί να εμφανιστεί ξανά: διαγράψτε το και δημιουργήστε άλλο.</string>
     <string name="api_keys_created_at">Δημιουργήθηκε: %1$s</string>
     <string name="api_keys_created_title">Το νέο σας κλειδί API</string>
     <string name="api_keys_created_warning">Αντιγράψτε αυτό το κλειδί τώρα. Δεν θα εμφανιστεί ξανά και όποιος το έχει μπορεί να χρησιμοποιήσει τον λογαριασμό σας.</string>
