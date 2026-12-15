@@ -1,5 +1,6 @@
 package com.bringyour.network.ui.wallet
 
+import com.bringyour.network.ui.components.StillWorkingText
 import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
@@ -9,6 +10,7 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -28,6 +30,7 @@ import com.bringyour.network.ui.components.URInlineErrorText
 import com.bringyour.network.ui.components.URTextInput
 import com.bringyour.sdk.Sdk
 import com.bringyour.network.ui.theme.TextPrimary
+import kotlinx.coroutines.delay
 
 /*
  * Disconnecting the payout wallet from the Earnings screen's wallet card
@@ -54,6 +57,12 @@ sealed class WalletDisconnectDialogState {
         val sentTo: List<String>,
         val disconnecting: Boolean = false,
         val error: WalletDisconnectError? = null,
+        // the code's request had no answer: a code may arrive, and a new one may
+        // be asked for from `resendAtMillis` on
+        val codeUnconfirmed: Boolean = false,
+        val resendAtMillis: Long? = null,
+        // a new code is being asked for
+        val sending: Boolean = false,
     ) : WalletDisconnectDialogState()
 }
 
@@ -69,6 +78,15 @@ data class WalletDisconnectError(
     companion object {
         // a request that failed, with no answer to word
         val generic = WalletDisconnectError(messageRes = R.string.something_went_wrong)
+
+        // the disconnect may have taken effect, and the wallet's read can't tell
+        val outcomeUnknown = WalletDisconnectError(messageRes = R.string.wallet_disconnect_outcome_unknown)
+
+        // the server is busy; nothing ran
+        val busy = WalletDisconnectError(messageRes = R.string.api_error_busy)
+
+        // the call needs the network credential
+        val signInAgain = WalletDisconnectError(messageRes = R.string.api_error_sign_in_again)
 
         fun of(refused: SnWalletDisconnectAnswer.Refused) = WalletDisconnectError(
             messageRes = walletDisconnectRefusalRes(refused.code),
@@ -139,12 +157,19 @@ fun WalletDisconnectDialog(
                     ) { buttonTextStyle ->
                         Text(stringResource(id = R.string.wallet_disconnect_send_code), style = buttonTextStyle)
                     }
+                    // a keyed call past about 10 s says so; nothing ends it but the sdk's deadline (decision 8)
+                    StillWorkingText(active = state.sending)
                 }
                 is WalletDisconnectDialogState.EnterCode -> {
                     // kept through a wrong code; a new code request starts it empty
                     var code by remember { mutableStateOf(TextFieldValue("")) }
                     Text(
-                        stringResource(id = R.string.wallet_disconnect_code_sent, state.sentTo.joinToString(", ")),
+                        if (state.codeUnconfirmed) {
+                            // the code's request had no answer: one may still arrive
+                            stringResource(id = R.string.wallet_disconnect_code_outcome_unknown)
+                        } else {
+                            stringResource(id = R.string.wallet_disconnect_code_sent, state.sentTo.joinToString(", "))
+                        },
                         style = MaterialTheme.typography.bodyMedium,
                         color = TextPrimary
                     )
@@ -172,6 +197,31 @@ fun WalletDisconnectDialog(
                         isProcessing = state.disconnecting,
                     ) { buttonTextStyle ->
                         Text(stringResource(id = R.string.wallet_disconnect), style = buttonTextStyle)
+                    }
+                    // a keyed call past about 10 s says so; nothing ends it but the sdk's deadline (decision 8)
+                    StillWorkingText(active = state.disconnecting || state.sending)
+                    if (state.codeUnconfirmed) {
+                        // a new code voids one still on its way, so it waits a minute
+                        var resendReady by remember(state.resendAtMillis) {
+                            mutableStateOf((state.resendAtMillis ?: 0L) <= System.currentTimeMillis())
+                        }
+                        LaunchedEffect(state.resendAtMillis) {
+                            val wait = (state.resendAtMillis ?: 0L) - System.currentTimeMillis()
+                            if (0 < wait) {
+                                delay(wait)
+                            }
+                            resendReady = true
+                        }
+                        Spacer(modifier = Modifier.height(8.dp))
+                        URButton(
+                            onClick = onSendCode,
+                            style = ButtonStyle.OUTLINE,
+                            enabled = resendReady && !state.disconnecting,
+                            isProcessing = state.sending,
+                            modifier = Modifier.fillMaxWidth()
+                        ) { buttonTextStyle ->
+                            Text(stringResource(id = R.string.wallet_disconnect_send_again), style = buttonTextStyle)
+                        }
                     }
                 }
             }

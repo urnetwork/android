@@ -151,24 +151,24 @@ func TestSignInErrorWordsSharedScreens(t *testing.T) {
 		},
 		{
 			rel:   "ui/login/LoginCreateNetwork.kt",
-			wants: []string{"createNetworkError = signInFailureMessage(context, err, null, null, createNetworkErrorMsg)"},
-			raws:  []string{"createNetworkError = err.message"},
+			wants: []string{"is CreateNetworkLine.CallFailed -> signInFailureMessage(context, line.error, null, null, generic)"},
+			raws:  []string{"createNetworkError = err.message", "line.error.message"},
 		},
 		{
-			rel: "ui/login/CreateNetworkInstantViewModel.kt",
+			rel: "ui/login/CreateNetworkInstant.kt",
 			wants: []string{
-				"_error.value = signInFailureMessage(context, err, null, null, ",
-				"_error.value = signInFailureMessage(context, null, result.error.code, result.error.message, ",
+				"is InstantSignUpLine.CallFailed -> signInFailureMessage(context, line.error, null, null, ",
+				"is InstantSignUpLine.Refused -> signInFailureMessage(context, null, line.code, line.message, ",
 			},
-			raws: []string{"_error.value = err.message"},
+			raws: []string{"_error.value = err.message", "line.error.message"},
 		},
 		{
-			rel: "ui/login/AuthCodeLoginSheetViewModel.kt",
+			rel: "ui/login/AuthCodeLoginSheet.kt",
 			wants: []string{
-				"signInFailureMessage(context, error, null, null, context.getString(R.string.auth_code_error))",
-				"signInFailureMessage(context, null, result.error.code, result.error.message, context.getString(R.string.auth_code_error))",
+				"signInFailureMessage(context, line.error, null, null, context.getString(R.string.auth_code_error))",
+				"signInFailureMessage(context, null, line.code, line.message, context.getString(R.string.auth_code_error))",
 			},
-			raws: []string{"authCodeLoginError = error.message", "onErr(error.message)"},
+			raws: []string{"authCodeLoginError = error.message", "onErr(error.message)", "line.error.message"},
 		},
 		{
 			rel:   "ui/login/BittensorLogin.kt",

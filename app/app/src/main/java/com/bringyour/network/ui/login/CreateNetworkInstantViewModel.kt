@@ -7,43 +7,44 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.bringyour.network.NetworkSpaceManagerProvider
 import com.bringyour.network.LoginRequest
+import com.bringyour.network.MainApplication
 import com.bringyour.network.SignupAcquisition
 import com.bringyour.network.ui.components.referral.ReferralCodeInputController
 import com.bringyour.sdk.NetworkCreateArgs
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
-import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.launch
 import java.util.UUID
 import java.util.concurrent.atomic.AtomicBoolean
 import javax.inject.Inject
 
 /**
- * Owns the instant (seedphrase-backed) account creation flow.
- *
- * The account and its seedphrase exist server side the moment networkCreate
- * returns, and the phrase is only ever returned once, so both the request and
- * its result live here rather than in composition state: a rotation or a back
- * press must not be able to lose the only copy. The session is persisted
- * before the phrase is published. If another sign-in superseded this request,
- * the one-time phrase is still published for recovery without replacing it.
+ * Owns the instant (seedphrase-backed) account creation flow: the screen's
+ * state lives in [InstantSignUpFlow], so a rotation or a back press can't lose
+ * the only copy of the phrase, and the create's answer is handled even after
+ * this view model is cleared.
  */
 @HiltViewModel
 class CreateNetworkInstantViewModel @Inject constructor(
     private val networkSpaceManagerProvider: NetworkSpaceManagerProvider,
-    // the refusal's message at the network's cap of active sessions
+    // where the install came from, and the refusal's message at the network's cap of active sessions
     @ApplicationContext private val context: Context,
 ): ViewModel() {
 
-    private val _inProgress = MutableStateFlow(false)
-    val inProgress: StateFlow<Boolean> = _inProgress
+    private val flow = InstantSignUpFlow()
 
-    private val _error = MutableStateFlow<String?>(null)
-    val error: StateFlow<String?> = _error
+    val inProgress: StateFlow<Boolean> = flow.inProgress
 
-    private val _seedphrase = MutableStateFlow<String?>(null)
-    val seedphrase: StateFlow<String?> = _seedphrase
+    val line: StateFlow<InstantSignUpLine?> = flow.line
+
+    val seedphrase: StateFlow<String?> = flow.seedphrase
+
+    /** a sign-up whose outcome is unknown waits, with its details as they were */
+    val pending: StateFlow<Boolean> = flow.pending
+
+    /** the waiting sign-up's details, which the form shows and holds; null for none */
+    val pendingDetails: StateFlow<InstantSignUpArgs?> = flow.pendingDetails
+
     var loginRequest: LoginRequest? = null
         private set
 
@@ -72,6 +73,39 @@ class CreateNetworkInstantViewModel @Inject constructor(
         validateReferralCode()
     }
 
+    /** Milliseconds until Create may run again, null when it may now. */
+    fun holdWaitMillis(): Long? = flow.holdWaitMillis()
+
+    /** Milliseconds until the waiting sign-up no longer resumes and the form unlocks, null for none. */
+    fun pendingWaitMillis(): Long? = flow.pendingWaitMillis()
+
+    // the network space's api, the one whose sign-ups the sdk keeps across a restart
+    private val signUpApi get() = networkSpaceManagerProvider.getNetworkSpace()?.api
+
+    /**
+     * The recovery-phrase sign-up the sdk keeps to resume (Api.pendingSignUp),
+     * across a restart too, as the screen opens: the form holds its details
+     * (the contract's item 6), and the referral field shows its code.
+     */
+    private fun resumeWaiting() {
+        val waiting = signUpApi?.pendingSignUp(true) ?: return
+        val details = InstantSignUpArgs(
+            // a sign-up was only ever sent with the terms agreed
+            terms = true,
+            productUpdatesOptOut = waiting.productUpdatesOptOut,
+            referralCode = waiting.referralCode.orEmpty(),
+        )
+        flow.resumeWaiting(InstantSignUpWaiting(details, waiting.remainingMillis))
+        if (flow.pendingDetails.value == details && details.referralCode.isNotEmpty()) {
+            referralInput.setCode(TextFieldValue(details.referralCode))
+            validateReferralCode()
+        }
+    }
+
+    init {
+        resumeWaiting()
+    }
+
     fun createNetwork(
         request: LoginRequest,
         termsAgreed: Boolean,
@@ -83,30 +117,42 @@ class CreateNetworkInstantViewModel @Inject constructor(
             completion: (Boolean) -> Unit,
         ) -> Unit,
     ) {
-        if (_inProgress.value || _seedphrase.value != null) {
+        if (inProgress.value || seedphrase.value != null) {
             return
         }
-
-        val api = request.api
         loginRequest = request
+        val details = InstantSignUpArgs(
+            terms = termsAgreed,
+            // the sign-up page's "Periodic product updates" line; false here keeps the preference on
+            productUpdatesOptOut = !productUpdates,
+            // the sdk's code, as is: "" for none
+            referralCode = referralInput.createCode,
+        )
+        flow.create(
+            details,
+            requester = { sent, done -> networkCreate(request, sent, done) },
+            // persisted before the one-time phrase is handed to UI-owned state;
+            // this must stay effective after onCleared
+            persist = { byJwt, done -> appLogin(request, byJwt, true, done) },
+            // how much longer the sdk keeps a sign-up whose outcome is unknown
+            waitingAfter = { request.api.pendingSignUp(true)?.remainingMillis },
+        )
+    }
 
-        _inProgress.value = true
-        _error.value = null
-
+    // the instant sign-up's networkCreate, on the request's api
+    private fun networkCreate(request: LoginRequest, details: InstantSignUpArgs, done: (InstantSignUpAnswer) -> Unit) {
+        val api = request.api
         val args = NetworkCreateArgs()
         // Main still validates this field. Newer servers generate their own
         // instant-account name and safely ignore this compatibility fallback.
         args.networkName = "guest-${UUID.randomUUID()}"
         // no guestMode: the server dropped guest_mode from network create with
         // the seedphrase path and ignores it; this is a seedphrase account
-        args.terms = termsAgreed
-        // the sign-up page's "Periodic product updates" line; false here keeps the preference on
-        args.productUpdatesOptOut = !productUpdates
+        args.terms = details.terms
+        args.productUpdatesOptOut = details.productUpdatesOptOut
         // no userAuth, userName, password or walletAuth -- the server reads that
         // as the seedphrase path and returns a generated phrase with the network
-
-        // the sdk's code, as is: "" for none
-        args.referralCode = referralInput.createCode
+        args.referralCode = details.referralCode
         // where this install came from, if Play told us (SignupAcquisition)
         SignupAcquisition.pending(context)?.let { acquisition ->
             args.acquisition = acquisition
@@ -115,43 +161,26 @@ class CreateNetworkInstantViewModel @Inject constructor(
         val completed = AtomicBoolean(false)
         api.networkCreate(args) { result, err ->
             if (!completed.compareAndSet(false, true)) return@networkCreate
-            val createdSeedphrase = if (err == null && result?.error == null) {
-                result?.seedphrase?.takeIf(String::isNotEmpty)
-            } else {
-                null
+            if (err != null) {
+                CantReachPrompt.shared.report(err)
             }
-            val byJwt = if (createdSeedphrase != null) {
-                result?.network?.byJwt?.takeIf(String::isNotEmpty)
-            } else {
-                null
+            // read off the sdk's objects here, on its thread
+            val seedphrase = result?.seedphrase?.takeIf(String::isNotEmpty)
+            val byJwt = result?.network?.byJwt?.takeIf(String::isNotEmpty)
+            // the new account's token is saved at once, marked "phrase not yet
+            // confirmed", before the phrase is shown and whatever the screen does
+            // meanwhile; the phrase itself is never written (owner decision 10)
+            if (err == null && result?.error == null && seedphrase != null && byJwt != null) {
+                (context.applicationContext as? MainApplication)?.pendingAccounts?.created(byJwt, recoveryPhrase = true)
             }
-            if (byJwt != null) {
-                // Persist before handing the one-time phrase back to UI-owned
-                // state. This callback must remain effective after onCleared.
-                appLogin(request, byJwt, true) { persisted ->
-                    _inProgress.value = false
-                    // The account exists even if a newer login superseded this
-                    // one. Keep its one-time recovery phrase available.
-                    _seedphrase.value = createdSeedphrase
-                    if (!persisted) _error.value = "Sign-in changed. Keep this recovery phrase to access the created account."
+            done(
+                when {
+                    err != null -> InstantSignUpAnswer.CallFailed(err)
+                    result?.error != null -> InstantSignUpAnswer.Refused(result.error.code, result.error.message)
+                    seedphrase != null && byJwt != null -> InstantSignUpAnswer.Created(byJwt, seedphrase)
+                    else -> InstantSignUpAnswer.NoAnswer
                 }
-                return@networkCreate
-            }
-            viewModelScope.launch {
-                _inProgress.value = false
-
-                if (err != null) {
-                    CantReachPrompt.shared.report(err)
-                    _error.value = signInFailureMessage(context, err, null, null, "Unable to connect. Please try again.")
-                    return@launch
-                }
-                if (result?.error != null) {
-                    _error.value = signInFailureMessage(context, null, result.error.code, result.error.message, "Failed to create account")
-                    return@launch
-                }
-
-                _error.value = "Failed to create account"
-            }
+            )
         }
     }
 

@@ -157,9 +157,20 @@ class EarningsViewModel @Inject constructor(
     private val _walletDisconnectRead = MutableStateFlow<SnWalletDisconnectRead?>(null)
     val walletDisconnectRead: StateFlow<SnWalletDisconnectRead?> = _walletDisconnectRead.asStateFlow()
 
+    // the disconnect's dialog (WalletDisconnectFlow), on this device's source
+    private val walletDisconnectFlow = WalletDisconnectFlow(viewModelScope, { source }).apply {
+        onDisconnected = {
+            _connectState.value = WalletConnectState.Disconnected
+            // the card's wallet, and everything it changes, read again
+            viewModelScope.launch { refreshAll(userInitiated = false) }
+        }
+        onWalletGone = {
+            viewModelScope.launch { refreshAll(userInitiated = false) }
+        }
+    }
+
     // the disconnect's dialog, null while it is closed
-    private val _walletDisconnectDialog = MutableStateFlow<WalletDisconnectDialogState?>(null)
-    val walletDisconnectDialog: StateFlow<WalletDisconnectDialogState?> = _walletDisconnectDialog.asStateFlow()
+    val walletDisconnectDialog: StateFlow<WalletDisconnectDialogState?> = walletDisconnectFlow.dialog
 
     // set when the bridge returns; the nav host opens the earnings screen and clears it
     private val _pendingEarningsNavigation = MutableStateFlow(false)
@@ -536,6 +547,10 @@ class EarningsViewModel @Inject constructor(
             }
             _claimNowOutcome.value = outcome
             _isClaimingNow.value = false
+            // a claim that may still be being asked for is read again after a moment
+            if ((outcome as? SnClaimNowOutcome.Failed)?.failure?.code == Sdk.SnErrorCodeInProgress) {
+                delay(CLAIM_NOW_IN_PROGRESS_RECHECK_MILLIS)
+            }
             refreshClaimStatus()
         }
     }
@@ -719,92 +734,21 @@ class EarningsViewModel @Inject constructor(
 
     /** The card's Disconnect wallet: the confirmation first. */
     fun openWalletDisconnect() {
-        _walletDisconnectDialog.value = WalletDisconnectDialogState.Confirm()
+        walletDisconnectFlow.open()
     }
 
     fun closeWalletDisconnect() {
-        _walletDisconnectDialog.value = null
+        walletDisconnectFlow.close()
     }
 
     /** Email me a code, from the confirmation, or again once the code expired. */
     fun sendWalletDisconnectCode() {
-        val dialog = _walletDisconnectDialog.value as? WalletDisconnectDialogState.Confirm ?: return
-        if (dialog.sending) {
-            return
-        }
-        _walletDisconnectDialog.value = WalletDisconnectDialogState.Confirm(sending = true)
-        val s = source
-        viewModelScope.launch {
-            val answer = s.walletDisconnectCode()
-            // a dialog closed meanwhile, or another device's, takes no answer
-            if (s !== source || _walletDisconnectDialog.value !is WalletDisconnectDialogState.Confirm) {
-                return@launch
-            }
-            answer
-                .onSuccess { walletDisconnectAnswered(it) }
-                .onFailure {
-                    Log.i(TAG, "wallet disconnect code: ${it.message}")
-                    _walletDisconnectDialog.value = WalletDisconnectDialogState.Confirm(error = WalletDisconnectError.generic)
-                }
-        }
+        walletDisconnectFlow.sendCode()
     }
 
     /** The dialog's Disconnect wallet, with the emailed code. */
     fun disconnectWallet(code: String) {
-        val dialog = _walletDisconnectDialog.value as? WalletDisconnectDialogState.EnterCode ?: return
-        if (dialog.disconnecting || code.isBlank()) {
-            return
-        }
-        _walletDisconnectDialog.value = dialog.copy(disconnecting = true, error = null)
-        val s = source
-        viewModelScope.launch {
-            val answer = s.walletDisconnect(code)
-            if (s !== source || _walletDisconnectDialog.value !is WalletDisconnectDialogState.EnterCode) {
-                return@launch
-            }
-            answer
-                .onSuccess { walletDisconnectAnswered(it) }
-                .onFailure {
-                    Log.i(TAG, "wallet disconnect: ${it.message}")
-                    _walletDisconnectDialog.value = dialog.copy(disconnecting = false, error = WalletDisconnectError.generic)
-                }
-        }
-    }
-
-    // a disconnect step's answer: the code's step, the card read again, or the refusal's words
-    private fun walletDisconnectAnswered(answer: SnWalletDisconnectAnswer) {
-        val dialog = _walletDisconnectDialog.value ?: return
-        when (answer) {
-            is SnWalletDisconnectAnswer.CodeSent -> {
-                _walletDisconnectDialog.value = WalletDisconnectDialogState.EnterCode(sentTo = answer.sentTo)
-            }
-            SnWalletDisconnectAnswer.Disconnected -> {
-                _walletDisconnectDialog.value = null
-                _connectState.value = WalletConnectState.Disconnected
-                // the card's wallet, and everything it changes, read again
-                viewModelScope.launch { refreshAll(userInitiated = false) }
-            }
-            is SnWalletDisconnectAnswer.Refused -> when (answer.code) {
-                // no wallet to disconnect: the card reads the wallet again
-                Sdk.SnWalletDisconnectErrorCodeNoWallet -> {
-                    _walletDisconnectDialog.value = null
-                    viewModelScope.launch { refreshAll(userInitiated = false) }
-                }
-                // no code is waiting: ask for a new one
-                Sdk.SnWalletDisconnectErrorCodeCodeExpired -> {
-                    _walletDisconnectDialog.value = WalletDisconnectDialogState.Confirm(error = WalletDisconnectError.of(answer))
-                }
-                // the step stays; a wrong code stays in its field
-                else -> {
-                    _walletDisconnectDialog.value = when (dialog) {
-                        is WalletDisconnectDialogState.Confirm ->
-                            dialog.copy(sending = false, error = WalletDisconnectError.of(answer))
-                        is WalletDisconnectDialogState.EnterCode ->
-                            dialog.copy(disconnecting = false, error = WalletDisconnectError.of(answer))
-                    }
-                }
-            }
-        }
+        walletDisconnectFlow.disconnect(code)
     }
 
     // ---- manual address entry (validated, then proven by a signature for that address)
@@ -1081,7 +1025,7 @@ class EarningsViewModel @Inject constructor(
         _walletFailed.value = false
         // the last device's wallet read and its disconnect
         _walletDisconnectRead.value = null
-        _walletDisconnectDialog.value = null
+        walletDisconnectFlow.reset()
         _gasKey.value = null
         _gasBalance.value = null
         _claims.value = emptyList()
@@ -1143,6 +1087,10 @@ class EarningsViewModel @Inject constructor(
     companion object {
         private const val TAG = "EarningsViewModel"
 
+        // a Claim now that may still be being asked for (SnErrorCodeInProgress)
+        // is read again after this long
+        const val CLAIM_NOW_IN_PROGRESS_RECHECK_MILLIS = 5_000L
+
         // SDK error codes (sdk/sn_util.go); the store has a string under the same name for each
         const val SN_CODE_NEEDS_GAS = "needs_gas"
         const val SN_CODE_EXPIRED = "claims_for_epoch_expired"
@@ -1171,7 +1119,12 @@ class EarningsViewModel @Inject constructor(
  * the error's own words, which the other kind shows. A failed read keeps the
  * claims last read.
  */
-data class ClaimsReadFailure(val kind: String, val detail: String)
+data class ClaimsReadFailure(
+    val kind: String,
+    val detail: String,
+    // the SnError's code, "" for an exception's
+    val code: String = "",
+)
 
 /**
  * The v1 claims total once a claims read ends, by the sdk's rule
@@ -1201,7 +1154,7 @@ private fun claimsTotalOf(total: SnClaimsTotal): ClaimsTotal =
 
 /** The failure of an sdk error's code (null for none) and words, the sdk's kind of it. */
 fun claimsReadFailureOf(code: String?, detail: String): ClaimsReadFailure =
-    ClaimsReadFailure(Sdk.snClaimsReadErrorKind(code.orEmpty(), detail), detail)
+    ClaimsReadFailure(Sdk.snClaimsReadErrorKind(code.orEmpty(), detail), detail, code.orEmpty())
 
 /** A failed claims read: its SnError's code and words, or an exception's words. */
 fun claimsReadFailure(error: Throwable): ClaimsReadFailure =
@@ -1215,6 +1168,25 @@ fun claimsReadFailureRes(kind: String): Int? = when (kind) {
     Sdk.SnClaimsReadErrorKindUnreachable -> R.string.chain_rpc_unreachable
     Sdk.SnClaimsReadErrorKindConnectWallet -> R.string.connect_wallet_first
     else -> null
+}
+
+/**
+ * The string a Claim now failure says (SnClaimNowOutcome.Failed); null shows
+ * the failure's own words.
+ *
+ * The sdk words a claim call that failed by its kind (SnClaimNow's
+ * SnErrorCode*, android audit AND-11): one whose outcome is unknown says it
+ * couldn't confirm the claim while the status is read again, and a second
+ * tap is safe, since the money route deduplicates; not_sent says to sign in
+ * again, retry_shortly that the service is busy. A call that failed any
+ * other way (server_error) carries the call's text, which is never shown.
+ */
+fun snClaimNowFailureRes(failure: ClaimsReadFailure): Int? = when (failure.code) {
+    Sdk.SnErrorCodeOutcomeUnknown, Sdk.SnErrorCodeInProgress -> R.string.sn_claim_now_outcome_unknown
+    Sdk.SnErrorCodeNotSent -> R.string.api_error_sign_in_again
+    Sdk.SnErrorCodeRetryShortly -> R.string.api_error_busy
+    Sdk.SnErrorCodeServer -> R.string.sn_claim_now_failed
+    else -> claimsReadFailureRes(failure.kind)
 }
 
 /** The wallet section after a read: the wallet to show and whether it failed. */

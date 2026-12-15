@@ -58,6 +58,7 @@ import com.bringyour.network.ui.login.requestBittensorChallenge
 import com.bringyour.network.ui.login.signInClientFailureMessage
 import com.bringyour.network.ui.login.signInErrorMessage
 import com.bringyour.network.ui.login.signInFailureMessage
+import com.bringyour.network.ui.login.signInUnknownOutcomeLine
 import com.bringyour.network.ui.login.signInRefusalLine
 import com.bringyour.network.ui.login.signInRefusalMessage
 import com.bringyour.network.ui.wallet.SnWalletConnectExtras
@@ -423,6 +424,8 @@ class LoginActivity : AppCompatActivity() {
                     // the session limit says what to do on the sign-in screen's
                     // error line; any other failure shows nothing here, as before
                     val sessionLimitMessage = signInErrorMessage(this@LoginActivity, result?.error?.code, null)
+                        // a code the sign-in may have used: ask for a new one (AND-10)
+                        ?: signInUnknownOutcomeLine(err, getString(R.string.auth_code_outcome_unknown))
                     app.dispatchLoginResult(request) {
                         isLoadingAuthCode = false
                         sessionLimitMessage?.let { loginViewModel.setLoginError(it) }
@@ -759,7 +762,9 @@ class LoginActivity : AppCompatActivity() {
 
                     if (err != null) {
                         isLoadingAuthCode = false
-                        loginViewModel.setLoginError(signInFailureMessage(this@LoginActivity, err, null, null, getString(R.string.login_error)))
+                        // a wallet sign-in whose outcome is unknown spent its challenge: sign again (AND-10)
+                        loginViewModel.setLoginError(signInUnknownOutcomeLine(err, getString(R.string.wallet_sign_in_outcome_unknown))
+                            ?: signInFailureMessage(this@LoginActivity, err, null, null, getString(R.string.login_error)))
                     } else if (resultError != null) {
                         isLoadingAuthCode = false
                         loginViewModel.setLoginError(signInFailureMessage(this@LoginActivity, null, resultError.code, resultError.message, getString(R.string.login_error)))

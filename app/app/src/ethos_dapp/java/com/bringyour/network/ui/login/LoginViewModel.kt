@@ -356,7 +356,9 @@ class LoginViewModel @Inject constructor(
 
                         if (err != null) {
                             CantReachPrompt.shared.report(err)
-                            setLoginError(signInFailureMessage(ctx, err, null, null, ctx.getString(R.string.login_error)))
+                            // a wallet sign-in whose outcome is unknown spent its challenge: sign again (AND-10)
+                            setLoginError(signInUnknownOutcomeLine(err, ctx.getString(R.string.wallet_sign_in_outcome_unknown))
+                                ?: signInFailureMessage(ctx, err, null, null, ctx.getString(R.string.login_error)))
                             setSolanaAuthInProgress(false)
                         } else if (result.error != null) {
                             setLoginError(signInFailureMessage(ctx, null, result.error.code, result.error.message, ctx.getString(R.string.login_error)))
@@ -434,7 +436,9 @@ class LoginViewModel @Inject constructor(
 
                         if (err != null) {
                             CantReachPrompt.shared.report(err)
-                            setLoginError(signInFailureMessage(ctx, err, null, null, ctx.getString(R.string.login_error)))
+                            // a wallet sign-in whose outcome is unknown spent its challenge: sign again (AND-10)
+                            setLoginError(signInUnknownOutcomeLine(err, ctx.getString(R.string.wallet_sign_in_outcome_unknown))
+                                ?: signInFailureMessage(ctx, err, null, null, ctx.getString(R.string.login_error)))
                             setEthOsAuthInProgress(false)
                         } else if (result.error != null) {
                             setLoginError(signInFailureMessage(ctx, null, result.error.code, result.error.message, ctx.getString(R.string.login_error)))

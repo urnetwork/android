@@ -382,6 +382,8 @@ class LoginStartupStateTest {
             LoginStartupFailure.AUTH_CLIENT_REQUEST_FAILED,
             (completion as LoginClientCompletion.Failed).failure,
         )
+        // the exception's own text never reaches a screen (owner decision 5)
+        assertEquals(null, (completion as LoginClientCompletion.Failed).message)
         assertEquals(
             LoginStartupFailure.AUTH_CLIENT_REQUEST_FAILED,
             (tracker.state.value as LoginStartupState.Failed).failure,

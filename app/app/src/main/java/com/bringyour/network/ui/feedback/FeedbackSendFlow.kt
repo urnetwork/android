@@ -13,15 +13,25 @@ enum class FeedbackSendStatus {
     Sending,
     Sent,
     Failed,
+    // the send's outcome is unknown: the feedback may have arrived (android audit AND-12)
+    Unconfirmed,
+}
+
+/** How one feedback's send ended. */
+enum class FeedbackSendResult {
+    Sent,
+    Failed,
+    // the send's outcome is unknown (the sdk's outcome_unknown or in_progress)
+    Unconfirmed,
 }
 
 /**
- * Sends one feedback. `done` runs once, on any thread, with whether the send
- * failed. Returns false, without calling `done`, when there is no api to send
+ * Sends one feedback. `done` runs once, on any thread, with how the send
+ * ended. Returns false, without calling `done`, when there is no api to send
  * with.
  */
 fun interface FeedbackSender {
-    fun send(text: String, starCount: Int, done: (failed: Boolean) -> Unit): Boolean
+    fun send(text: String, starCount: Int, done: (result: FeedbackSendResult) -> Unit): Boolean
 }
 
 /**
@@ -30,7 +40,9 @@ fun interface FeedbackSender {
  * finished, so a failed send was lost without a word and Send showed no
  * progress. Now Send is disabled and reads as sending while the request is
  * out, the overlay (`onSent`) and the clear wait for success, and a failure
- * keeps the message and shows an error, so Send is the retry.
+ * keeps the message and shows an error, so Send is the retry. A send whose
+ * outcome is unknown keeps the message too, and says the feedback may have
+ * arrived, since a second send is a second feedback.
  *
  * Whether the form can be sent is the sdk's rule (`formSendable`,
  * Sdk.feedbackSendEnabled): some text or a rating of 1 to 5 stars.
@@ -87,15 +99,17 @@ class FeedbackSendFlow(
             return
         }
         status = FeedbackSendStatus.Sending
-        val started = sender.send(message.text, starCount) { failed ->
+        val started = sender.send(message.text, starCount) { result ->
             post {
-                if (failed) {
-                    status = FeedbackSendStatus.Failed
-                } else {
-                    status = FeedbackSendStatus.Sent
-                    message = TextFieldValue()
-                    starCount = 0
-                    onSent()
+                when (result) {
+                    FeedbackSendResult.Failed -> status = FeedbackSendStatus.Failed
+                    FeedbackSendResult.Unconfirmed -> status = FeedbackSendStatus.Unconfirmed
+                    FeedbackSendResult.Sent -> {
+                        status = FeedbackSendStatus.Sent
+                        message = TextFieldValue()
+                        starCount = 0
+                        onSent()
+                    }
                 }
             }
         }

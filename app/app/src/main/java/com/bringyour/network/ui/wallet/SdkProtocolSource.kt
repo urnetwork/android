@@ -1,5 +1,7 @@
 package com.bringyour.network.ui.wallet
 
+import com.bringyour.network.ui.shared.models.ApiErrorClassifier
+import com.bringyour.network.ui.shared.models.ApiFailure
 import com.bringyour.network.ui.leaderboard.ProtocolTopMe
 import com.bringyour.network.ui.leaderboard.protocolTopMeOf
 import com.bringyour.network.utils.sdkStringListToList
@@ -240,7 +242,8 @@ class SdkProtocolSource private constructor(
                 }
                 val refusal = result?.error
                 when {
-                    err != null -> continuation.resume(Result.failure(err))
+                    // the request's kind, read off its Go error: a code may be on its way
+                    err != null -> continuation.resume(Result.success(walletDisconnectFailure(err)))
                     result == null -> continuation.resume(Result.failure(IllegalStateException("empty disconnect code")))
                     refusal != null -> continuation.resume(
                         Result.success(SnWalletDisconnectAnswer.Refused(refusal.code, refusal.message))
@@ -259,19 +262,27 @@ class SdkProtocolSource private constructor(
                 continuation.resume(Result.failure(IllegalStateException("no api")))
                 return@suspendCancellableCoroutine
             }
-            api.snWalletDisconnect(code) { result, err ->
+            // the disconnect, which reads the wallet when its outcome is unknown:
+            // a wallet gone is a disconnect, never "code expired"
+            api.snWalletDisconnectAndRecheck(code) { recheck, _ ->
                 if (!continuation.isActive) {
-                    return@snWalletDisconnect
+                    return@snWalletDisconnectAndRecheck
                 }
+                val result = recheck?.result
                 val refusal = result?.error
+                val errorKind = recheck?.errorKind.orEmpty().ifEmpty { Sdk.ApiErrorKindFailed }
+                val retryAfterMillis = recheck?.retryAfterMillis ?: 0
                 when {
-                    err != null -> continuation.resume(Result.failure(err))
-                    result == null -> continuation.resume(Result.failure(IllegalStateException("empty disconnect")))
+                    recheck == null -> continuation.resume(Result.failure(IllegalStateException("empty disconnect")))
+                    recheck.outcome == Sdk.RecheckOutcomeDone -> continuation.resume(Result.success(SnWalletDisconnectAnswer.Disconnected))
+                    recheck.outcome == Sdk.RecheckOutcomeUnknown -> continuation.resume(
+                        Result.success(SnWalletDisconnectAnswer.OutcomeUnknown(errorKind, retryAfterMillis))
+                    )
                     refusal != null -> continuation.resume(
                         Result.success(SnWalletDisconnectAnswer.Refused(refusal.code, refusal.message))
                     )
-                    result.disconnected -> continuation.resume(Result.success(SnWalletDisconnectAnswer.Disconnected))
-                    else -> continuation.resume(Result.failure(IllegalStateException("the wallet was not disconnected")))
+                    // not done: the call's failure changed nothing, or the read showed no change
+                    else -> continuation.resume(Result.success(SnWalletDisconnectAnswer.Failed(errorKind, retryAfterMillis)))
                 }
             }
         }
@@ -491,13 +502,14 @@ class SdkProtocolSource private constructor(
             device.snClaimNow(coldkeySs58) { result, err ->
                 val outcome = runCatching {
                     when {
-                        err != null -> SnClaimNowOutcome.Failed(claimsReadFailureOf(null, err.message ?: ""))
+                        // the sdk's code for the call's kind, never the call's own text
+                        err != null -> SnClaimNowOutcome.Failed(claimsReadFailureOf(snClaimNowCodeFor(err), ""))
                         result == null -> SnClaimNowOutcome.Failed(claimsReadFailureOf(null, ""))
                         result.error != null -> SnClaimNowOutcome.Failed(claimsReadFailureOf(result.error.code, result.error.message))
                         result.requested -> SnClaimNowOutcome.Requested
                         else -> SnClaimNowOutcome.Refused(result.reason, result.nextAtMillis)
                     }
-                }.getOrElse { SnClaimNowOutcome.Failed(claimsReadFailureOf(null, it.message ?: "")) }
+                }.getOrElse { SnClaimNowOutcome.Failed(claimsReadFailureOf(Sdk.SnErrorCodeServer, "")) }
                 if (continuation.isActive) {
                     continuation.resume(outcome)
                 }
@@ -592,4 +604,33 @@ class SdkProtocolSource private constructor(
     override fun explorerTxUrl(txHash: String): String =
         device.snChainSettings?.explorerUrlForTx(txHash)?.ifBlank { null }
             ?: String.format(EarningsFormat.EXPLORER_TX_URL, txHash)
+}
+
+/**
+ * A disconnect step's call that failed, by the sdk's kind of its Go error:
+ * an outcome that is unknown, or a failure that changed nothing.
+ */
+private fun walletDisconnectFailure(err: Exception): SnWalletDisconnectAnswer {
+    val failure = ApiErrorClassifier.sdk.classify(err) ?: ApiFailure(Sdk.ApiErrorKindFailed)
+    return if (failure.outcomeUnknown) {
+        SnWalletDisconnectAnswer.OutcomeUnknown(failure.kind, failure.retryAfterMillis)
+    } else {
+        SnWalletDisconnectAnswer.Failed(failure.kind, failure.retryAfterMillis)
+    }
+}
+
+/**
+ * The SnError code SnClaimNow answers for a call that failed (the sdk words
+ * its own call errors so); an error it handed over itself reads the same by
+ * the sdk's kind.
+ */
+private fun snClaimNowCodeFor(err: Exception): String {
+    val failure = ApiErrorClassifier.sdk.classify(err)
+    return when (failure?.kind) {
+        Sdk.ApiErrorKindOutcomeUnknown -> Sdk.SnErrorCodeOutcomeUnknown
+        Sdk.ApiErrorKindInProgress -> Sdk.SnErrorCodeInProgress
+        Sdk.ApiErrorKindNotSent -> Sdk.SnErrorCodeNotSent
+        Sdk.ApiErrorKindRetryShortly -> Sdk.SnErrorCodeRetryShortly
+        else -> Sdk.SnErrorCodeServer
+    }
 }

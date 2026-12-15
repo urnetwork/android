@@ -47,6 +47,8 @@ import com.bringyour.network.ui.components.URDialog
 import com.bringyour.network.ui.components.URInlineErrorText
 import com.bringyour.network.ui.components.URTextInput
 import com.bringyour.network.ui.settings.VlessSettingsDialog
+import com.bringyour.network.ui.shared.models.ApiErrorClassifier
+import com.bringyour.network.ui.shared.models.apiFailureCommonLineRes
 import com.bringyour.network.ui.theme.FaintMark
 import com.bringyour.network.ui.theme.BlueMedium
 import com.bringyour.network.ui.theme.TextMuted
@@ -133,6 +135,21 @@ internal fun derivedServiceUrl(
     }
     return "$scheme://$serviceHostName"
 }
+
+/**
+ * The dialog's status line when switching the network space threw [err]
+ * (NetworkSpaceManager.updateNetworkSpace). It read "Failed: " with the
+ * exception's own text, Go's words in English; owner 2026-12-15, decision 5:
+ * no raw error text is shown. The sdk's kind of the error picks the line:
+ * busy or sign in again where those apply, else something_went_wrong.
+ * `stringOf` reads a string resource with its format arguments, and
+ * `classifier` is the sdk's; tests pass their own.
+ */
+internal fun networkApiSwitchFailureText(
+    err: Exception,
+    stringOf: (Int, Array<out Any>) -> String,
+    classifier: ApiErrorClassifier = ApiErrorClassifier.sdk,
+): String = stringOf(apiFailureCommonLineRes(classifier.classify(err)) ?: R.string.something_went_wrong, emptyArray())
 
 @Composable
 fun NetworkServerSelector(
@@ -265,7 +282,7 @@ fun NetworkServerSelector(
                 isPresenting = false
             } catch (e: Exception) {
                 Log.e(context.TAG, "Failed to switch Network API", e)
-                setStatus(context.getString(R.string.network_api_failed, e.message ?: "unknown error"))
+                setStatus(networkApiSwitchFailureText(e, { res, args -> context.getString(res, *args) }))
             }
         }
     )

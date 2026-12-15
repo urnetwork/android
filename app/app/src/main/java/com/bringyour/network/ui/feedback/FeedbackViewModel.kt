@@ -1,5 +1,6 @@
 package com.bringyour.network.ui.feedback
 
+import com.bringyour.network.ui.shared.models.ApiErrorClassifier
 import android.util.Log
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -113,7 +114,14 @@ class FeedbackViewModel @Inject constructor(
             )
             if (errorKind.isNotEmpty()) {
                 Log.i(TAG, "error sending feedback: $errorKind ${err?.message}")
-                done(true)
+                // a send whose outcome is unknown may have arrived: a second is a second feedback
+                done(
+                    if (ApiErrorClassifier.sdk.classify(err)?.outcomeUnknown == true) {
+                        FeedbackSendResult.Unconfirmed
+                    } else {
+                        FeedbackSendResult.Failed
+                    }
+                )
                 return@sendFeedback
             }
 
@@ -139,14 +147,14 @@ class FeedbackViewModel @Inject constructor(
                         if (uploadError != null) {
                             Log.i(TAG, "error uploading logs: ${uploadError.message}")
                         }
-                        done(false)
+                        done(FeedbackSendResult.Sent)
                     }
                 } catch (e: Exception) {
                     Log.i(TAG, "could not start uploading logs: ${e.message}")
-                    done(false)
+                    done(FeedbackSendResult.Sent)
                 }
             } else {
-                done(false)
+                done(FeedbackSendResult.Sent)
             }
         }
         true

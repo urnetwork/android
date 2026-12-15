@@ -395,7 +395,13 @@ class MainApplication : Application(), Configuration.Provider {
                                     failureMessage = failureMessage,
                                 )
                             },
-                            error?.message,
+                            // the words the sign-in screens show for the failed call
+                            error?.let {
+                                com.bringyour.network.ui.login.authClientCallFailureWords(
+                                    it,
+                                    com.bringyour.network.ui.shared.models.ApiErrorClassifier.sdk,
+                                ) { id -> getString(id) }
+                            },
                         )
                     }
                 }
@@ -988,6 +994,37 @@ class MainApplication : Application(), Configuration.Provider {
      * sign-out and a new sign-in drop it.
      */
     val signInNotices = SignInNotices()
+
+    /**
+     * New accounts whose sign-in isn't finished, saved in the Keystore-sealed
+     * store the moment their network is created (owner decision 10): Finish
+     * signing in on the sign-in screens, Show recovery phrase in Settings.
+     */
+    val pendingAccounts: PendingAccounts by lazy { PendingAccounts(AndroidPendingAccountStore(this)) }
+
+    /**
+     * Settings' recovery phrase actions, the app's rather than the screen's:
+     * a call goes on when Settings closes, and its phrase is still shown when
+     * it opens again (owner decision 8). A sign-out resets them.
+     */
+    /**
+     * The email change sheet's flow, the app's while its request runs: the
+     * sheet closing doesn't drop a late answer, and the next open shows where
+     * it left the change (owner decision 8). A sign-out resets it.
+     */
+    val emailChangeFlows: com.bringyour.network.ui.settings.EmailChangeFlowHolder by lazy {
+        com.bringyour.network.ui.settings.EmailChangeFlowHolder {
+            com.bringyour.network.ui.settings.EmailChangeFlow(
+                com.bringyour.network.ui.settings.EmailChangeAppSession(this) { action -> dispatchLoginAction(action) },
+            )
+        }
+    }
+
+    val seedphraseActions: com.bringyour.network.ui.settings.SeedphraseActions by lazy {
+        com.bringyour.network.ui.settings.SeedphraseActions(
+            com.bringyour.network.ui.settings.AppSeedphraseSession({ device?.api }) { action -> dispatchLoginAction(action) },
+        )
+    }
 
     /**
      * What the main screen says when the account's sign-in ended while this
@@ -3007,6 +3044,21 @@ class MainApplication : Application(), Configuration.Provider {
         }
     }
 
+    /**
+     * Finish signing in (owner decision 10): a new account whose token was
+     * saved but whose client step never finished signs in again with that
+     * token, on a sign-in request of its own. Only the client step runs; the
+     * account is never created again. [completion] answers on the main thread.
+     */
+    internal fun finishSigningIn(byJwt: String, completion: (LoginRequest?, LoginClientCompletion) -> Unit) {
+        val request = beginLoginRequest()
+        if (request == null) {
+            completion(null, LoginClientCompletion.Failed(LoginStartupFailure.STALE_ATTEMPT))
+            return
+        }
+        authenticateNetworkSession(request, byJwt, newNetwork = true) { completion(request, it) }
+    }
+
     fun login(byJwt: String, newNetwork: Boolean = false): Boolean {
         val request = beginLoginRequest() ?: return false
         return login(request, byJwt, newNetwork)
@@ -3033,6 +3085,8 @@ class MainApplication : Application(), Configuration.Provider {
             localState.canPromptIntroFunnel = newNetwork
             currentApi.byJwt = byJwt
         }.isSuccess
+        // the network this request signs in to, for its client step's end
+        request.byJwt = byJwt
         if (!persisted) {
             // An operational write failure is not proof that the saved session
             // is stale. Preserve its keys, settings and any accepted credential.
@@ -3071,6 +3125,8 @@ class MainApplication : Application(), Configuration.Provider {
             if (completion is LoginClientCompletion.Ready) {
                 // signed in: URnetwork was reached, and any can't-reach prompt is over
                 com.bringyour.network.ui.connection_region.CantReachPrompt.shared.dismiss()
+                // a new account's client step is done (owner decision 10)
+                request.byJwt?.let { pendingAccounts.clientReady(it) }
             }
             callback(completion)
         }
@@ -3169,6 +3225,12 @@ class MainApplication : Application(), Configuration.Provider {
         }
         // the user signed out: the sign-in screen has nothing to explain
         signInNotices.clear()
+        // nor a new account's sign-in left to finish
+        pendingAccounts.signedOut()
+        // nor the signed-out account's recovery phrase, or one still on its way,
+        // nor its email change
+        seedphraseActions.reset()
+        emailChangeFlows.reset()
         loginStartupTracker.loggedOut()
         activeLoginRequest = null
         logoutInternal()

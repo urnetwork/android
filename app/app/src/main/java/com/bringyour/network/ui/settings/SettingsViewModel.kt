@@ -1,5 +1,12 @@
 package com.bringyour.network.ui.settings
 
+import com.bringyour.network.PendingAccountOffer
+import com.bringyour.network.MainApplication
+import com.bringyour.network.R
+import androidx.annotation.StringRes
+import com.bringyour.network.ui.shared.models.apiFailureCommonLineRes
+import com.bringyour.network.ui.shared.models.ApiFailure
+import com.bringyour.network.ui.shared.models.ApiErrorClassifier
 import android.Manifest
 import android.content.Context
 import android.content.pm.PackageManager
@@ -37,10 +44,8 @@ import com.bringyour.sdk.AccountPreferencesViewController
 import com.bringyour.sdk.AddAuthArgs
 import com.bringyour.sdk.AuthCodeCreateArgs
 import com.bringyour.sdk.DeviceLocal
-import com.bringyour.sdk.GenerateSeedphraseArgs
 import com.bringyour.sdk.ProvideShareLimits
 import com.bringyour.sdk.ProvideShareStatus
-import com.bringyour.sdk.RegenerateSeedphraseArgs
 import com.bringyour.sdk.RemoveAuthArgs
 import com.bringyour.sdk.Sdk
 import com.bringyour.sdk.StripeCreateCustomerPortalArgs
@@ -348,6 +353,10 @@ class SettingsViewModel @Inject constructor(
     private val _authCode = MutableStateFlow<String?>(null)
     val authCode: StateFlow<String?> = _authCode
 
+    // the auth code dialog's line when no code came (a string resource), null for none
+    private val _authCodeError = MutableStateFlow<Int?>(null)
+    val authCodeError: StateFlow<Int?> = _authCodeError
+
     private val _isFetchingStripePortal = MutableStateFlow(false)
     val isFetchingStripePortal: StateFlow<Boolean> = _isFetchingStripePortal
 
@@ -574,8 +583,18 @@ class SettingsViewModel @Inject constructor(
     private val _isAddingAuth = MutableStateFlow(false)
     val isAddingAuth: StateFlow<Boolean> = _isAddingAuth
 
+    // an add or remove whose outcome is unknown: the screen reads the
+    // account's sign-in methods again, so the list its line points to is
+    // current (owner decision 5)
+    private var onSignInMethodsUnsure: (() -> Unit)? = null
+
+    fun setOnSignInMethodsUnsure(onUnsure: () -> Unit) {
+        onSignInMethodsUnsure = onUnsure
+    }
+
     // the refusal carries the server's code: a pasted Bittensor signature from
-    // another account has its own words (AddAuthMethodSheet)
+    // another account has its own words (AddAuthMethodSheet). A failure is
+    // worded by signInMethodFailure, never by the call's own text
     val addAuth: (
         args: AddAuthArgs,
         onSuccess: () -> Unit,
@@ -588,19 +607,24 @@ class SettingsViewModel @Inject constructor(
             viewModelScope.launch {
                 _isAddingAuth.value = false
 
-                if (err != null) {
-                    onError(AddAuthRefusal(err.message ?: "Failed to add sign-in method"))
-                } else if (result?.error != null) {
-                    onError(AddAuthRefusal(result.error.message ?: "Failed to add sign-in method", result.error.code))
-                } else if (result != null) {
+                if (err == null && result != null && result.error == null) {
                     onSuccess()
                 } else {
-                    onError(AddAuthRefusal("Failed to add sign-in method"))
+                    val failure = signInMethodFailure(
+                        err,
+                        result?.error?.message,
+                        context.getString(R.string.sign_in_method_add_failed),
+                        stringOf = { res -> context.getString(res) },
+                    )
+                    if (failure.recheck) {
+                        onSignInMethodsUnsure?.invoke()
+                    }
+                    onError(AddAuthRefusal(failure.text, if (err == null) result?.error?.code else null))
                 }
             }
         } ?: run {
             _isAddingAuth.value = false
-            onError(AddAuthRefusal("Unable to connect. Please try again."))
+            onError(AddAuthRefusal(context.getString(R.string.sign_in_method_add_failed)))
         }
     }
 
@@ -622,81 +646,92 @@ class SettingsViewModel @Inject constructor(
             viewModelScope.launch {
                 _isRemovingAuth.value = false
 
-                if (err != null) {
-                    onError(err.message ?: "Failed to remove sign-in method")
-                } else if (result?.error != null) {
-                    onError(result.error.message ?: "Failed to remove sign-in method")
-                } else if (result != null) {
+                if (err == null && result != null && result.error == null) {
                     onSuccess()
                 } else {
-                    onError("Failed to remove sign-in method")
+                    val failure = signInMethodFailure(
+                        err,
+                        result?.error?.message,
+                        context.getString(R.string.sign_in_method_remove_failed),
+                        stringOf = { res -> context.getString(res) },
+                    )
+                    if (failure.recheck) {
+                        onSignInMethodsUnsure?.invoke()
+                    }
+                    onError(failure.text)
                 }
             }
         } ?: run {
             _isRemovingAuth.value = false
-            onError("Unable to connect. Please try again.")
+            onError(context.getString(R.string.sign_in_method_remove_failed))
         }
     }
 
-    private val _generatedSeedphrase = MutableStateFlow<String?>(null)
-    val generatedSeedphrase: StateFlow<String?> = _generatedSeedphrase
+    // the recovery phrase actions, on this device's api; answers on the main thread
+    // the recovery phrase actions, the app's: a phrase answered after this
+    // screen closed is still shown when it opens again (owner decision 8)
+    private val seedphraseActions = (context.applicationContext as MainApplication).seedphraseActions
 
-    private val _isGeneratingSeedphrase = MutableStateFlow(false)
-    val isGeneratingSeedphrase: StateFlow<Boolean> = _isGeneratingSeedphrase
+    val generatedSeedphrase: StateFlow<String?> = seedphraseActions.phrase
 
-    private val _isRegeneratingSeedphrase = MutableStateFlow(false)
-    val isRegeneratingSeedphrase: StateFlow<Boolean> = _isRegeneratingSeedphrase
+    // owner decision 10: a new account, signed in here, whose recovery phrase
+    // was never confirmed saved: Settings offers Show recovery phrase
+    private val _showRecoveryPhraseOffered = MutableStateFlow(false)
+    val showRecoveryPhraseOffered: StateFlow<Boolean> = _showRecoveryPhraseOffered
 
-    val generateSeedphrase: (onError: (String) -> Unit) -> Unit = { onError ->
+    private val pendingAccounts get() = (context.applicationContext as? MainApplication)?.pendingAccounts
 
-        _isGeneratingSeedphrase.value = true
+    // the signed-in network, as the pending account names it
+    private fun sessionNetworkId(): String? = deviceManager.jwtFlow.value?.networkId?.toString()
 
-        deviceManager.device?.api?.generateSeedphrase(GenerateSeedphraseArgs()) { result, err ->
-            viewModelScope.launch {
-                _isGeneratingSeedphrase.value = false
-
-                if (err != null) {
-                    onError(err.message ?: "Failed to generate seedphrase")
-                } else if (result?.error != null) {
-                    onError(result.error.message ?: "Failed to generate seedphrase")
-                } else if (result != null && result.seedphrase.isNotEmpty()) {
-                    _generatedSeedphrase.value = result.seedphrase
-                } else {
-                    onError("Failed to generate seedphrase")
-                }
+    /** Reads whether the signed-in account's phrase waits to be confirmed; the store is read off the main thread. */
+    fun refreshRecoveryPhraseOffer() {
+        val networkId = sessionNetworkId()
+        viewModelScope.launch {
+            _showRecoveryPhraseOffered.value = networkId != null && withContext(Dispatchers.IO) {
+                pendingAccounts?.offer(networkId) == PendingAccountOffer.ShowRecoveryPhrase
             }
-        } ?: run {
-            _isGeneratingSeedphrase.value = false
-            onError("Unable to connect. Please try again.")
         }
     }
 
-    val regenerateSeedphrase: (onError: (String) -> Unit) -> Unit = { onError ->
-
-        _isRegeneratingSeedphrase.value = true
-
-        deviceManager.device?.api?.regenerateSeedphrase(RegenerateSeedphraseArgs()) { result, err ->
-            viewModelScope.launch {
-                _isRegeneratingSeedphrase.value = false
-
-                if (err != null) {
-                    onError(err.message ?: "Failed to regenerate seedphrase")
-                } else if (result?.error != null) {
-                    onError(result.error.message ?: "Failed to regenerate seedphrase")
-                } else if (result != null && result.seedphrase.isNotEmpty()) {
-                    _generatedSeedphrase.value = result.seedphrase
-                } else {
-                    onError("Failed to regenerate seedphrase")
-                }
-            }
-        } ?: run {
-            _isRegeneratingSeedphrase.value = false
-            onError("Unable to connect. Please try again.")
+    /** A recovery phrase was shown and confirmed saved. */
+    fun seedphraseConfirmed() {
+        val networkId = sessionNetworkId() ?: return
+        _showRecoveryPhraseOffered.value = false
+        viewModelScope.launch(Dispatchers.IO) {
+            pendingAccounts?.phraseConfirmed(networkId)
         }
+    }
+
+    val isGeneratingSeedphrase: StateFlow<Boolean> = seedphraseActions.generating
+
+    val isRegeneratingSeedphrase: StateFlow<Boolean> = seedphraseActions.regenerating
+
+    /** the recovery phrase dialog's error line, null for none */
+    val seedphraseLine: StateFlow<SeedphraseLine?> = seedphraseActions.line
+
+    /** the network user may have changed: the screen reads it again */
+    fun setOnSeedphraseUserChanged(onChanged: () -> Unit) {
+        seedphraseActions.onUserChanged = onChanged
+    }
+
+    /** Milliseconds until the dialog's action may run again, null when it may now. */
+    fun seedphraseHoldWaitMillis(): Long? = seedphraseActions.holdWaitMillis()
+
+    fun generateSeedphrase() {
+        seedphraseActions.generate()
+    }
+
+    fun regenerateSeedphrase() {
+        seedphraseActions.regenerate()
+    }
+
+    fun clearSeedphraseLine() {
+        seedphraseActions.clearLine()
     }
 
     val dismissSeedphraseDisplay: () -> Unit = {
-        _generatedSeedphrase.value = null
+        seedphraseActions.dismissPhrase()
     }
 
     val toggleRouteLocal: () -> Unit = {
@@ -705,27 +740,43 @@ class SettingsViewModel @Inject constructor(
         _routeLocal.value = !currentRouteLocal
     }
 
-    val authCodeCreate: () -> Unit = {
+    val authCodeCreate: () -> Unit = create@{
 
         if (!_isCreatingAuthCode.value) {
 
             _authCode.value = null
+            _authCodeError.value = null
+
+            val api = deviceManager.device?.api
+            // the route needs the network credential: without it nothing is sent (AND-13)
+            if (api == null || !api.hasNetworkCredential()) {
+                _authCodeError.value = authCodeCreateErrorRes(ApiFailure(Sdk.ApiErrorKindNotSent))
+                return@create
+            }
             _isCreatingAuthCode.value = true
 
             val args = AuthCodeCreateArgs()
             args.durationMinutes = 5.0
             args.uses = 1
-            deviceManager.device?.api?.authCodeCreate(args) { result, error ->
+            api.authCodeCreate(args) { result, error ->
 
                 if (error != null) {
                     Log.i(TAG, "error creating auth code: ${error.message}")
-                    viewModelScope.launch { _isCreatingAuthCode.value = false }
+                    // the sdk's kind of the call's error, never its text
+                    val failure = ApiErrorClassifier.sdk.classify(error)
+                    viewModelScope.launch {
+                        _authCodeError.value = authCodeCreateErrorRes(failure)
+                        _isCreatingAuthCode.value = false
+                    }
                     return@authCodeCreate
                 }
 
                 if (result.error != null) {
                     Log.i(TAG, "result error creating auth code: ${result.error.message}")
-                    viewModelScope.launch { _isCreatingAuthCode.value = false }
+                    viewModelScope.launch {
+                        _authCodeError.value = authCodeCreateErrorRes(ApiFailure(Sdk.ApiErrorKindFailed))
+                        _isCreatingAuthCode.value = false
+                    }
                     return@authCodeCreate
                 }
 
@@ -850,6 +901,9 @@ class SettingsViewModel @Inject constructor(
         // the switch as the sdk has it now
         reengage?.refreshRemindersEnabled()
 
+        // a new account's phrase never confirmed saved (owner decision 10)
+        refreshRecoveryPhraseOffer()
+
         viewModelScope.launch {
             _releaseNotes.value = withContext(Dispatchers.IO) { ReleaseNotes.loadBundled(context) }
         }
@@ -932,4 +986,28 @@ class SettingsViewModel @Inject constructor(
         super.onCleared()
     }
 
+}
+
+/**
+ * A recovery phrase call's answer, read off the sdk's result where it arrived:
+ * `refusal` is the result error's message ("" for one with none), null for no
+ * error.
+ */
+internal fun seedphraseAnswerOf(err: Exception?, refusal: String?, seedphrase: String?): SeedphraseAnswer = when {
+    err != null -> SeedphraseAnswer.CallFailed(err)
+    refusal != null -> SeedphraseAnswer.Refused(refusal.ifEmpty { null })
+    !seedphrase.isNullOrEmpty() -> SeedphraseAnswer.Phrase(seedphrase)
+    else -> SeedphraseAnswer.NoAnswer
+}
+
+/**
+ * The auth code dialog's line when no code came: sign in again for a call
+ * never sent, busy for a busy server, couldn't confirm for an unknown outcome
+ * (a code the call may have made expires unused; another is safe), else the
+ * create failed. Never the call's own text (android audit AND-12, AND-13).
+ */
+@StringRes
+internal fun authCodeCreateErrorRes(failure: ApiFailure?): Int = when {
+    failure?.outcomeUnknown == true -> R.string.auth_code_create_outcome_unknown
+    else -> apiFailureCommonLineRes(failure) ?: R.string.auth_code_create_failed
 }

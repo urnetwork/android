@@ -1,5 +1,6 @@
 package com.bringyour.network.ui.settings
 
+import com.bringyour.network.ui.components.StillWorkingText
 import com.bringyour.network.ui.components.URSnackbarHost
 import com.bringyour.network.ui.components.FoldSafeBasicAlertDialog
 import com.bringyour.network.ui.components.tabletReadableColumn
@@ -53,6 +54,7 @@ import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -140,6 +142,7 @@ import com.solana.mobilewalletadapter.clientlib.Solana
 import com.solana.mobilewalletadapter.clientlib.TransactionResult
 import com.solana.mobilewalletadapter.clientlib.successPayload
 import com.solana.publickey.SolanaPublicKey
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import java.util.Date
 import java.util.TimeZone
@@ -255,7 +258,30 @@ fun SettingsScreen(
     val isRegeneratingSeedphrase = settingsViewModel.isRegeneratingSeedphrase.collectAsState().value
 
     var pendingSeedphraseAction by remember { mutableStateOf<SeedphraseAction?>(null) }
-    var seedphraseActionError by remember { mutableStateOf<String?>(null) }
+    val seedphraseLine = settingsViewModel.seedphraseLine.collectAsState().value
+    // a phrase generate made but couldn't show: the dialog turns to Regenerate
+    // and stays so, while its request runs and after it
+    LaunchedEffect(seedphraseLine) {
+        if (seedphraseLine == SeedphraseLine.GenerateMade && pendingSeedphraseAction == SeedphraseAction.GENERATE) {
+            pendingSeedphraseAction = SeedphraseAction.REGENERATE
+        }
+    }
+    // a first copy that may still run, or a busy server: the dialog's action waits a few seconds
+    var seedphraseHoldTick by remember { mutableIntStateOf(0) }
+    @Suppress("UNUSED_VARIABLE") val observedSeedphraseHoldTick = seedphraseHoldTick
+    val seedphraseHeld = settingsViewModel.seedphraseHoldWaitMillis() != null
+    LaunchedEffect(seedphraseLine, seedphraseHoldTick) {
+        settingsViewModel.seedphraseHoldWaitMillis()?.let { wait ->
+            delay(wait)
+            seedphraseHoldTick += 1
+        }
+    }
+    // a phrase may exist now, or a sign-in method's change couldn't be
+    // confirmed: the account's sign-in methods are read again
+    LaunchedEffect(Unit) {
+        settingsViewModel.setOnSeedphraseUserChanged { accountViewModel.refreshNetworkUser() }
+        settingsViewModel.setOnSignInMethodsUnsure { accountViewModel.refreshNetworkUser() }
+    }
 
     // Close the confirm dialog only once the request actually succeeds (mirrors
     // the remove-sign-in-method dialog, which closes on its onSuccess callback,
@@ -466,6 +492,7 @@ fun SettingsScreen(
         emailChangeAvailable = emailChangeAvailable,
         onChangeEmailClick = { presentEmailChangeSheet = true },
         hasSeedphrase = authMethods.contains("seedphrase"),
+        showRecoveryPhraseOffered = settingsViewModel.showRecoveryPhraseOffered.collectAsState().value,
         isGeneratingSeedphrase = isGeneratingSeedphrase,
         isRegeneratingSeedphrase = isRegeneratingSeedphrase,
         onSeedphraseActionClick = { action -> pendingSeedphraseAction = action },
@@ -548,6 +575,7 @@ fun SettingsScreen(
     if (isPresentingAuthCodeDialog) {
         AuthCodeCreateDialog(
             authCode = authCode,
+            errorText = settingsViewModel.authCodeError.collectAsState().value?.let { stringResource(id = it) },
             onDismissRequest = {
                 settingsViewModel.setIsPresentingAuthCodeDialog(false)
             },
@@ -640,14 +668,20 @@ fun SettingsScreen(
         visible = pendingSeedphraseAction != null,
         onDismiss = {
             pendingSeedphraseAction = null
-            seedphraseActionError = null
+            settingsViewModel.clearSeedphraseLine()
         }
     ) {
         Column(modifier = Modifier.fillMaxWidth()) {
-            val isRegenerate = pendingSeedphraseAction == SeedphraseAction.REGENERATE
+            val isShow = pendingSeedphraseAction == SeedphraseAction.SHOW
+            val isRegenerate = pendingSeedphraseAction == SeedphraseAction.REGENERATE || isShow
+            val seedphraseActionError = seedphraseLine?.let { seedphraseLineText(context, it) }
             Text(
                 stringResource(
-                    id = if (isRegenerate) R.string.regenerate_seedphrase_title else R.string.generate_a_recovery_seedphrase
+                    id = when {
+                        isShow -> R.string.seedphrase_show
+                        isRegenerate -> R.string.regenerate_seedphrase_title
+                        else -> R.string.generate_a_recovery_seedphrase
+                    }
                 ),
                 style = MaterialTheme.typography.headlineSmall,
                 color = TextPrimary
@@ -655,10 +689,11 @@ fun SettingsScreen(
             Spacer(modifier = Modifier.height(8.dp))
             Text(
                 stringResource(
-                    id = if (isRegenerate) {
-                        R.string.regenerate_seedphrase_body
-                    } else {
-                        R.string.a_seedphrase_lets_you_recover_your_account_2
+                    id = when {
+                        // a new phrase will be made and shown once, and any saved before stops working
+                        isShow -> R.string.seedphrase_show_warning
+                        isRegenerate -> R.string.regenerate_seedphrase_body
+                        else -> R.string.a_seedphrase_lets_you_recover_your_account_2
                     }
                 ),
                 style = MaterialTheme.typography.bodyMedium,
@@ -671,19 +706,19 @@ fun SettingsScreen(
             Spacer(modifier = Modifier.height(16.dp))
             URButton(
                 onClick = {
-                    seedphraseActionError = null
-                    val onError: (String) -> Unit = { msg -> seedphraseActionError = msg }
                     if (isRegenerate) {
-                        settingsViewModel.regenerateSeedphrase(onError)
+                        settingsViewModel.regenerateSeedphrase()
                     } else {
-                        settingsViewModel.generateSeedphrase(onError)
+                        settingsViewModel.generateSeedphrase()
                     }
                 },
-                enabled = !isGeneratingSeedphrase && !isRegeneratingSeedphrase,
+                enabled = !isGeneratingSeedphrase && !isRegeneratingSeedphrase && !seedphraseHeld,
                 isProcessing = isGeneratingSeedphrase || isRegeneratingSeedphrase
             ) { buttonTextStyle ->
                 Text(stringResource(id = if (isRegenerate) R.string.regenerate else R.string.generate), style = buttonTextStyle)
             }
+            // a keyed call past about 10 s says so; nothing ends it but the sdk's deadline (decision 8)
+            StillWorkingText(active = isGeneratingSeedphrase || isRegeneratingSeedphrase)
         }
     }
 
@@ -691,6 +726,8 @@ fun SettingsScreen(
         SeedphraseDisplayScreen(
             seedphrase = generatedSeedphrase,
             onConfirmed = {
+                // a phrase confirmed saved: a new account's phrase is no longer pending (owner decision 10)
+                settingsViewModel.seedphraseConfirmed()
                 settingsViewModel.dismissSeedphraseDisplay()
                 accountViewModel.refreshNetworkUser()
             },
@@ -783,6 +820,8 @@ private fun SettingsScreen(
     emailChangeAvailable: Boolean = false,
     onChangeEmailClick: () -> Unit = {},
     hasSeedphrase: Boolean,
+    // a new account's recovery phrase was never confirmed saved (owner decision 10)
+    showRecoveryPhraseOffered: Boolean = false,
     isGeneratingSeedphrase: Boolean,
     isRegeneratingSeedphrase: Boolean,
     onSeedphraseActionClick: (SeedphraseAction) -> Unit,
@@ -992,6 +1031,18 @@ private fun SettingsScreen(
                 style = MaterialTheme.typography.bodySmall,
                 color = TextMuted
             )
+            if (showRecoveryPhraseOffered) {
+                // the first phrase isn't kept: a new one, through Regenerate (owner decision 10)
+                Spacer(modifier = Modifier.height(8.dp))
+                Text(
+                    stringResource(id = R.string.seedphrase_unconfirmed),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = TextPrimary
+                )
+                TextButton(onClick = { onSeedphraseActionClick(SeedphraseAction.SHOW) }) {
+                    Text(stringResource(id = R.string.seedphrase_show), color = BlueMedium)
+                }
+            }
 
             Spacer(modifier = Modifier.height(32.dp))
 
@@ -2693,6 +2744,19 @@ private fun SettingsScreenDeleteAccountDialogPreview() {
     }
 }
 
-private enum class SeedphraseAction { GENERATE, REGENERATE }
+// SHOW: Show recovery phrase, which regenerates (owner decision 10)
+private enum class SeedphraseAction { GENERATE, REGENERATE, SHOW }
 
-
+/** The recovery phrase dialog's line in this app's words, never a call's own text. */
+internal fun seedphraseLineText(context: Context, line: SeedphraseLine): String = when (line) {
+    // the server's refusal
+    is SeedphraseLine.Words -> line.text
+    SeedphraseLine.GenerateFailed -> context.getString(R.string.seedphrase_generate_failed)
+    SeedphraseLine.RegenerateFailed -> context.getString(R.string.seedphrase_regenerate_failed)
+    SeedphraseLine.NoApi -> context.getString(R.string.seedphrase_unable_to_connect)
+    SeedphraseLine.RegenerateOutcomeUnknown -> context.getString(R.string.seedphrase_regenerate_outcome_unknown)
+    SeedphraseLine.GenerateMade -> context.getString(R.string.seedphrase_generate_outcome_made)
+    SeedphraseLine.GenerateOutcomeUnknown -> context.getString(R.string.seedphrase_generate_outcome_unknown)
+    SeedphraseLine.Busy -> context.getString(R.string.api_error_busy)
+    SeedphraseLine.SignInAgain -> context.getString(R.string.api_error_sign_in_again)
+}

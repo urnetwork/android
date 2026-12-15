@@ -16,9 +16,9 @@ class FeedbackSendFlowTest {
     /** Records sends and holds each completion until the test releases it. */
     private class HeldSender(val available: Boolean = true) : FeedbackSender {
         val sends = mutableListOf<Pair<String, Int>>()
-        val completions = mutableListOf<(Boolean) -> Unit>()
+        val completions = mutableListOf<(FeedbackSendResult) -> Unit>()
 
-        override fun send(text: String, starCount: Int, done: (failed: Boolean) -> Unit): Boolean {
+        override fun send(text: String, starCount: Int, done: (result: FeedbackSendResult) -> Unit): Boolean {
             if (!available) {
                 return false
             }
@@ -35,6 +35,23 @@ class FeedbackSendFlowTest {
         formSendable: (String, Int) -> Boolean = { text, stars -> text.isNotBlank() || stars in 1..5 },
     ) = FeedbackSendFlow(sender = sender, post = { it() }, formSendable = formSendable)
 
+    // a send whose outcome is unknown (android audit AND-12) may have arrived:
+    // the form says so, keeps the message, and confirms nothing
+    @Test
+    fun anUnconfirmedSendSaysItMayHaveArrivedAndKeepsTheMessage() {
+        val sender = HeldSender()
+        val flow = flow(sender)
+        flow.updateMessage(TextFieldValue("the app is great"))
+        var confirmations = 0
+
+        flow.submit { confirmations++ }
+        sender.completions.single()(FeedbackSendResult.Unconfirmed)
+
+        assertEquals(0, confirmations)
+        assertEquals(FeedbackSendStatus.Unconfirmed, flow.status)
+        assertEquals("the app is great", flow.message.text)
+    }
+
     @Test
     fun aFailedSendDoesNotConfirmAndKeepsTheMessage() {
         val sender = HeldSender()
@@ -44,7 +61,7 @@ class FeedbackSendFlowTest {
         var confirmations = 0
 
         flow.submit { confirmations++ }
-        sender.completions.single()(true)
+        sender.completions.single()(FeedbackSendResult.Failed)
 
         assertEquals(0, confirmations)
         assertEquals("the app is great", flow.message.text)
@@ -66,7 +83,7 @@ class FeedbackSendFlowTest {
         assertEquals(0, confirmations)
         assertEquals("hello", flow.message.text)
 
-        sender.completions.single()(false)
+        sender.completions.single()(FeedbackSendResult.Sent)
 
         assertEquals(1, confirmations)
         assertEquals("", flow.message.text)
@@ -131,7 +148,7 @@ class FeedbackSendFlowTest {
         val flow = flow(sender)
         flow.updateMessage(TextFieldValue("hello"))
         flow.submit {}
-        sender.completions.single()(true)
+        sender.completions.single()(FeedbackSendResult.Failed)
 
         flow.updateMessage(TextFieldValue("hello again"))
         assertEquals(FeedbackSendStatus.Idle, flow.status)

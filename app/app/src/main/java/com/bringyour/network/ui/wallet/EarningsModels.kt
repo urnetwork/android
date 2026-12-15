@@ -55,6 +55,10 @@ sealed class SnWalletDisconnectAnswer {
     object Disconnected : SnWalletDisconnectAnswer()
     // the server's refusal: an SnWalletDisconnectErrorCode*, or a newer code, with its message
     data class Refused(val code: String, val message: String) : SnWalletDisconnectAnswer()
+    // the call failed and nothing changed: its kind (Sdk.ApiErrorKind*) and the server's wait
+    data class Failed(val errorKind: String, val retryAfterMillis: Long = 0) : SnWalletDisconnectAnswer()
+    // the call may or may not have taken effect, and nothing could tell: its kind and the server's wait
+    data class OutcomeUnknown(val errorKind: String, val retryAfterMillis: Long = 0) : SnWalletDisconnectAnswer()
 }
 
 /** The SDK-generated EVM key that only ever pays gas. Fund it by sending TAO to the mirror. */

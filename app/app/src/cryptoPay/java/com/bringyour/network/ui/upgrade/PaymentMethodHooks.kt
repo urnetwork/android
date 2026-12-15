@@ -124,6 +124,17 @@ fun CryptoInvoiceHost(
             CryptoStartRefusal.AddSignInMethod -> subscriptionBalanceViewModel.guestSignInRequired()
             CryptoStartRefusal.AccountNotReady ->
                 planViewModel.setChangePlanError(context.getString(R.string.account_isn_t_ready_for_purchases))
+            // the screen's line alone, never the call's text: busy and sign in
+            // again say what to do, and starting again returns an invoice that opened
+            is CryptoStartRefusal.CallFailed -> planViewModel.setChangePlanError(
+                context.getString(
+                    when (refusal.errorKind) {
+                        Sdk.ApiErrorKindRetryShortly -> R.string.api_error_busy
+                        Sdk.ApiErrorKindNotSent -> R.string.api_error_sign_in_again
+                        else -> R.string.payment_not_completed
+                    }
+                )
+            )
             is CryptoStartRefusal.Refused -> planViewModel.setChangePlanError(
                 // worded as a refused card checkout is: a line of its own, or the screen's line with the words
                 CheckoutRefusal.refusedMessage(

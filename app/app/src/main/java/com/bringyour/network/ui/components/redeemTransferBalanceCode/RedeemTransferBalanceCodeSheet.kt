@@ -112,6 +112,8 @@ fun RedeemTransferBalanceCodeSheet(
                         { failure ->
                             val msg = when (failure) {
                                 is RedeemBalanceCodeFailure.Transport -> transportErrorMsg
+                                is RedeemBalanceCodeFailure.Busy -> context.getString(R.string.api_error_busy)
+                                is RedeemBalanceCodeFailure.SignInAgain -> context.getString(R.string.api_error_sign_in_again)
                                 is RedeemBalanceCodeFailure.AlreadyRedeemed -> alreadyRedeemedMsg
                                 is RedeemBalanceCodeFailure.RedeemedElsewhere -> redeemedElsewhereMsg
                                 is RedeemBalanceCodeFailure.Invalid -> invalidCodeMsg

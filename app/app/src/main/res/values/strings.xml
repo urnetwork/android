@@ -77,11 +77,14 @@
     <string name="always_use_extenders_help">Connect only through extenders, never directly.</string>
     <string name="amount">Amount</string>
     <string name="anonymous">Anonymous</string>
+    <string name="api_error_busy">The service is busy right now. Try again in a moment.</string>
     <string name="api_error_contact">If the problem persists, contact us at %1$s or join our %2$s for direct support.</string>
+    <string name="api_error_sign_in_again">Sign in again, then try once more.</string>
     <string name="api_keys_copied">Copied</string>
     <string name="api_keys_copy">Copy key</string>
     <string name="api_keys_create">Create API key</string>
     <string name="api_keys_create_failed">Couldn\'t create the API key. Try again.</string>
+    <string name="api_keys_create_outcome_unknown">We couldn\'t confirm the API key was created. If a new key appears in the list, its secret can\'t be shown again: delete it and create another.</string>
     <string name="api_keys_created_at">Created %1$s</string>
     <string name="api_keys_created_title">Your new API key</string>
     <string name="api_keys_created_warning">Copy this key now. It won\'t be shown again, and anyone who has it can use your account.</string>
@@ -122,12 +125,15 @@
     <string name="are_you_sure_you_want_to_remove">Are you sure you want to remove %1$s as a sign-in method?</string>
     <string name="asset_statements" translatable="false">[{ \"include\": \"https://ur.io/.well-known/assetlinks.json\" }]</string>
     <string name="auth_code">Auth code</string>
+    <string name="auth_code_create_failed">We couldn\'t create an auth code. Try again.</string>
+    <string name="auth_code_create_outcome_unknown">We couldn\'t confirm the code was created. Create another: a code that isn\'t used expires on its own.</string>
     <string name="auth_code_created">Auth code created</string>
     <string name="auth_code_error">Error authenticating code. Please try again or generate a new code.</string>
     <string name="auth_code_expires">Auth code expires after 5 minutes</string>
     <string name="auth_code_loading">Auth code loading</string>
     <string name="auth_code_login_button_text">Log in with Auth Code</string>
     <string name="auth_code_login_sheet_header">Auth code login</string>
+    <string name="auth_code_outcome_unknown">We couldn\'t confirm the sign-in. The code may have been used: get a new code and try again.</string>
     <string name="authentication">Authentication</string>
     <string name="authentication_code">Authentication code</string>
     <string name="authentication_code_input_placeholder">Enter your one-time auth code</string>
@@ -378,7 +384,15 @@
     <string name="create_account">Create account</string>
     <string name="create_account_2">Create Account</string>
     <string name="create_instant_account">Create Instant Account</string>
+    <string name="create_instant_outcome_unknown">We couldn\'t confirm your account was created. Try again now without changing anything: if it was created, its recovery phrase will be shown.</string>
+    <string name="create_instant_sign_in_changed">Sign-in changed. Keep this recovery phrase to access the created account.</string>
+    <string name="create_instant_unable_to_connect">Unable to connect. Please try again.</string>
+    <string name="create_instant_waiting">Your account may already be created. To finish, try again without changing anything: its recovery phrase will be shown.</string>
+    <string name="create_network_account_may_exist">Your account may already have been created. Sign in to continue.</string>
     <string name="create_network_error">Something went wrong. Try again.</string>
+    <string name="create_network_outcome_unknown">We couldn\'t confirm your account was created. Try again without changing anything: if it was created, you\'ll be signed in to it.</string>
+    <string name="create_network_waiting">Your account may already be created. To finish, enter the same password and continue.</string>
+    <string name="create_network_wallet_sign_in_again">Your account may already have been created. Sign in with your wallet again to continue.</string>
     <string name="crypto_does_not_renew">Does not renew. Pay again when it ends.</string>
     <string name="crypto_fine_print_data">A one-time payment. The data stays valid for a year.</string>
     <string name="crypto_fine_print_yearly">A one-time payment for a year of Pro. It doesn\'t renew, and there\'s no free trial.</string>
@@ -752,6 +766,8 @@
     <string name="email_change_body">Enter your new email. We\'ll send a code to your current email and another to the new one. Your email changes when you enter both. Your password stays the same.</string>
     <string name="email_change_code_sent_to">Code sent to %1$s</string>
     <string name="email_change_codes_sent">We sent a code to %1$s and another to %2$s.</string>
+    <string name="email_change_confirm_again">Your email isn\'t changed yet. Try again: a code that wasn\'t used still works.</string>
+    <string name="email_change_confirm_outcome_unknown">We couldn\'t confirm the change yet. Wait a moment, then try again: a code that wasn\'t used still works.</string>
     <string name="email_change_done">Your email is now %1$s.</string>
     <string name="email_change_email_in_use">Another account already uses that email.</string>
     <string name="email_change_email_unverified">Verify your current email before you change it.</string>
@@ -763,6 +779,7 @@
     <string name="email_change_others_signed_out">Your other devices were signed out.</string>
     <string name="email_change_same_email">That\'s already your email.</string>
     <string name="email_change_send_codes">Send codes</string>
+    <string name="email_change_send_outcome_unknown">We couldn\'t confirm the codes were sent. Check your inbox, and wait a moment before asking again: a new request makes the first codes stop working.</string>
     <string name="email_change_sign_in_required">Sign in again to change your email.</string>
     <string name="email_change_title">Change your email</string>
     <string name="email_change_too_many_tries">Too many wrong codes. Start again.</string>
@@ -839,8 +856,11 @@
     <string name="feedback_label">Feedback box</string>
     <string name="feedback_placeholder">Tell us how you really feel</string>
     <string name="feedback_send_failed">Your feedback wasn\'t sent. Check your connection and try again.</string>
+    <string name="feedback_send_outcome_unknown">We couldn\'t confirm your feedback was sent. It may have arrived, so check before sending it again.</string>
     <string name="feedback_sending">Sending…</string>
     <string name="feedback_submitted">Feedback submitted.</string>
+    <string name="finish_signing_in">Finish signing in</string>
+    <string name="finish_signing_in_notice">This device hasn\'t finished signing in to your account.</string>
     <string name="fixed_ip">Fixed IP</string>
     <string name="fixed_ip_subtitle">Keeps one exit for the session; changes only if that provider goes offline.</string>
     <string name="forget_password">Forget your password?</string>
@@ -920,6 +940,7 @@
     <string name="include_extender_settings">Include extender settings</string>
     <string name="included">Included</string>
     <string name="includes_free_trial_days">Includes %1$d day free trial</string>
+    <string name="instant_account_failed">Could not create the account. Please try again.</string>
     <string name="instant_account_no_email_password">No email or password needed. Your account is secured by a seedphrase.</string>
     <string name="insufficient_balance">Insufficient balance</string>
     <string name="insufficient_balance_disconnect_first_kill_switch">To upgrade, press Disconnect first, and turn off the kill switch if it\'s on. Payment can\'t get through until you do.</string>
@@ -1029,6 +1050,7 @@
     <string name="local_provider_safety_description">A local provider will run when you are connected to the network. There are over 30k providers today, and we have zero known security or ISP incidents. We value the ability for people to participate without issues, and have built the protocol to put safety first.</string>
     <string name="local_statistics">Local statistics</string>
     <string name="login_client_error">Something went wrong authenticating the client. Try again.</string>
+    <string name="login_client_outcome_unknown">We couldn\'t confirm this device was signed in. Try again.</string>
     <string name="login_error">Something went wrong. Try again.</string>
     <string name="login_error_auth_allowed">Please login with one of: %1$s.</string>
     <string name="login_password_header">It\'s nice to\nsee you again</string>
@@ -1168,6 +1190,7 @@
     <string name="participate">Participate</string>
     <string name="participate_intro">Participate in the network and get free access to the community edition.</string>
     <string name="password_label">Password</string>
+    <string name="password_reset_outcome_unknown">We couldn\'t confirm the reset link was sent. Check your inbox before asking for another.</string>
     <string name="password_support_txt">Password must be at least 12 characters</string>
     <string name="paste_share_text">Paste share text</string>
     <string name="pay_method_bitcoin" translatable="false">Bitcoin</string>
@@ -1250,6 +1273,7 @@
     <string name="product_updates_email_consent">We\'ll email product news and tips to this address once you confirm it from the link we send. Unsubscribe anytime.</string>
     <string name="product_updates_email_empty">Enter your email address to turn this on.</string>
     <string name="product_updates_email_failed">Couldn\'t save. Check your connection and try again.</string>
+    <string name="product_updates_email_outcome_unknown">We couldn\'t confirm the change. This shows what\'s saved.</string>
     <string name="product_updates_email_pending">Check %1$s and tap the link to confirm. Nothing is sent until you do.</string>
     <string name="product_updates_email_rate_limited">We\'ve sent several links already. Try again later.</string>
     <string name="product_updates_email_resend">Send the link again</string>
@@ -1449,11 +1473,20 @@
     <string name="see_world_content_description">See all the world\'s content with URnetwork</string>
     <string name="seedphrase">Seedphrase</string>
     <string name="seedphrase_copied_to_clipboard">Seedphrase copied to clipboard</string>
+    <string name="seedphrase_generate_failed">Couldn\'t make a recovery phrase. Try again.</string>
+    <string name="seedphrase_generate_outcome_made">A recovery phrase was made, but it couldn\'t be shown. Make a new one now to see it.</string>
+    <string name="seedphrase_generate_outcome_unknown">We couldn\'t confirm whether a recovery phrase was made. Wait a moment, then check this screen before trying again: if it offers Regenerate, one was made.</string>
     <string name="seedphrase_invalid_word_count">Seedphrase must be 12 or 24 words</string>
     <string name="seedphrase_leave_confirm_body">Are you sure? This is the ONLY time you\'ll see your seedphrase. Make sure you\'ve saved it before going back.</string>
     <string name="seedphrase_only_time">⚠️ This is the ONLY time you\'ll see this.</string>
     <string name="seedphrase_paste_hint">Paste your 12 or 24-word seedphrase here</string>
+    <string name="seedphrase_regenerate_failed">Couldn\'t make a new recovery phrase. Try again.</string>
+    <string name="seedphrase_regenerate_outcome_unknown">We couldn\'t confirm whether a new recovery phrase was made. Your previous phrase may no longer work. Make a new one now.</string>
     <string name="seedphrase_required">Please enter a seedphrase</string>
+    <string name="seedphrase_show">Show recovery phrase</string>
+    <string name="seedphrase_show_warning">Your recovery phrase can\'t be shown again, so a new one will be made and shown once. Any recovery phrase you saved before will stop working.</string>
+    <string name="seedphrase_unable_to_connect">Unable to connect. Please try again.</string>
+    <string name="seedphrase_unconfirmed">You haven\'t confirmed that you saved your recovery phrase. Without it, you can\'t recover this account.</string>
     <string name="seeker_multiplier_benefit">Doubles your points, free daily data and referral data.</string>
     <string name="seeker_token_not_found">No Seeker or Saga token found in wallet …%1$s</string>
     <string name="seeker_token_verified">Seeker Token Verified!</string>
@@ -1551,7 +1584,10 @@
     <string name="show_on_points_leaderboard">Show my network name</string>
     <string name="sign_in">Sign in</string>
     <string name="sign_in_dgen1">Sign in with dGEN1</string>
+    <string name="sign_in_method_add_failed">We couldn\'t add the sign-in method. Try again.</string>
     <string name="sign_in_method_added_successfully">Sign-in method added successfully</string>
+    <string name="sign_in_method_outcome_unknown">We couldn\'t confirm the change to your sign-in methods. Check the list before trying again.</string>
+    <string name="sign_in_method_remove_failed">We couldn\'t remove the sign-in method. Try again.</string>
     <string name="sign_in_methods">Sign-In Methods</string>
     <string name="sign_in_with_apple">Sign in with Apple</string>
     <string name="sign_in_with_google">Sign in with Google</string>
@@ -1585,6 +1621,8 @@
     <string name="slow_internet_still_connected">URnetwork is still connected</string>
     <string name="slow_internet_upload_delay">Upload delay</string>
     <string name="sn_alpha_symbol" translatable="false">SN25α</string>
+    <string name="sn_claim_now_failed">The claim couldn\'t be asked for. Try again later.</string>
+    <string name="sn_claim_now_outcome_unknown">We couldn\'t confirm the claim. Checking its status.</string>
     <string name="sn_claim_relay_again_on">Your next Claim now opens on %1$s.</string>
     <string name="sn_claim_relay_cap">Today\'s claim budget is used up, so this waits. The budget renews each day at 00:00 UTC. Nothing is lost: this credit never expires.</string>
     <string name="sn_claim_relay_claim_now">Claim now</string>
@@ -1669,6 +1707,7 @@
     <string name="step_into_the_internet">Step into the internet\nas it should be.</string>
     <string name="step_one">Step 1</string>
     <string name="step_two">Step 2</string>
+    <string name="still_working">Still working…</string>
     <string name="store_paywall_pay_crypto">Pay with crypto on ur.io</string>
     <string name="store_paywall_redeem_gift_code">Redeem a gift code</string>
     <string name="store_paywall_russia">Google Play can\'t take payments in Russia.</string>
@@ -1791,6 +1830,7 @@
     <string name="verify_seeker">Verify Seeker</string>
     <string name="verify_seeker_token_btn">Verify Seeker Pre-Order Token</string>
     <string name="verify_send_error">Error</string>
+    <string name="verify_send_outcome_unknown">We couldn\'t confirm the code was sent. Check your inbox before asking for another.</string>
     <string name="version_info">Version and build info</string>
     <string name="via_exit">via %1$s</string>
     <string name="view_logs">View Logs</string>
@@ -1844,9 +1884,12 @@
     <string name="wallet_connected_to_protocol">Connected to the UR protocol. Claims land here. Alpha accrues from the next epoch after connecting.</string>
     <string name="wallet_disconnect">Disconnect wallet</string>
     <string name="wallet_disconnect_body">With no payout wallet, your earnings can\'t be paid out. Earnings already paid stay claimable by the wallet they were paid to. To confirm, we\'ll email a code to your account.</string>
+    <string name="wallet_disconnect_code_outcome_unknown">We couldn\'t confirm a code was sent. If one arrives, enter it. Otherwise, ask for a new one in a minute.</string>
     <string name="wallet_disconnect_code_sent">We sent a code to %1$s. Enter it to disconnect the wallet.</string>
     <string name="wallet_disconnect_consent_in_force">Your signed payout consent sends your earnings to this wallet, and only another signed consent can replace it. Use Change wallet instead.</string>
     <string name="wallet_disconnect_email_required">Add an email sign-in to your account first. The confirmation code is sent to it.</string>
+    <string name="wallet_disconnect_outcome_unknown">We couldn\'t confirm the wallet was disconnected. Try again: the code still works if it wasn\'t used.</string>
+    <string name="wallet_disconnect_send_again">Send a new code</string>
     <string name="wallet_disconnect_send_code">Email me a code</string>
     <string name="wallet_disconnect_title">Disconnect your payout wallet?</string>
     <string name="wallet_disconnected">Wallet disconnected. Your earnings can\'t be paid out until you connect a payout wallet.</string>
@@ -1854,6 +1897,7 @@
     <string name="wallet_none_no_payout">No payout wallet. Your earnings can\'t be paid out until you connect one.</string>
     <string name="wallet_not_retroactive">Connect a wallet to earn SN25α from the next epoch. Earlier epochs are not settled retroactively.</string>
     <string name="wallet_sign_in_method_added">Wallet sign-in method added</string>
+    <string name="wallet_sign_in_outcome_unknown">We couldn\'t confirm the sign-in. Sign with your wallet again.</string>
     <string name="welcome_offer_eyebrow">Welcome offer</string>
     <string name="welcome_to_urnetwork">Welcome to URnetwork</string>
     <string name="when_you_refer_a_friend">When you refer a friend:</string>

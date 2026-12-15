@@ -100,7 +100,7 @@ func claimsReadBetween(t *testing.T, where, code, from, to string) string {
 func TestClaimsReadFailureKindIsTheSdks(t *testing.T) {
 	model := claimsReadRead(t, "EarningsViewModel.kt")
 	for _, call := range []string{
-		"ClaimsReadFailure(Sdk.snClaimsReadErrorKind(code.orEmpty(), detail), detail)",
+		"ClaimsReadFailure(Sdk.snClaimsReadErrorKind(code.orEmpty(), detail), detail, code.orEmpty())",
 		"claimsReadFailureOf((error as? SnProtocolException)?.code, error.message.orEmpty())",
 	} {
 		if !strings.Contains(model, call) {

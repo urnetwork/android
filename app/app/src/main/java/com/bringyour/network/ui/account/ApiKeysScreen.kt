@@ -1,5 +1,7 @@
 package com.bringyour.network.ui.account
 
+import com.bringyour.network.ui.components.StillWorkingText
+import com.bringyour.sdk.Sdk
 import android.annotation.SuppressLint
 import android.content.ClipData
 import android.content.ClipDescription
@@ -556,9 +558,21 @@ private fun ApiKeysCreateDialog(
             )
 
             if (form.failed) {
-                URInlineErrorText(message = stringResource(id = R.string.api_keys_create_failed))
+                URInlineErrorText(
+                    message = stringResource(
+                        id = when (form.failureKind) {
+                            // a key may have been made: its secret can't be shown again
+                            Sdk.ApiErrorKindOutcomeUnknown, Sdk.ApiErrorKindInProgress -> R.string.api_keys_create_outcome_unknown
+                            Sdk.ApiErrorKindNotSent -> R.string.api_error_sign_in_again
+                            Sdk.ApiErrorKindRetryShortly -> R.string.api_error_busy
+                            else -> R.string.api_keys_create_failed
+                        }
+                    )
+                )
                 Spacer(modifier = Modifier.height(16.dp))
             }
+            // a keyed call past about 10 s says so; nothing ends it but the sdk's deadline (decision 8)
+            StillWorkingText(active = form.creating)
 
             Row(
                 horizontalArrangement = Arrangement.spacedBy(8.dp),

@@ -1,6 +1,7 @@
 package com.bringyour.network.ui.login
 
 import android.content.Context
+import com.bringyour.network.ui.shared.models.ApiErrorClassifier
 import com.bringyour.sdk.Sdk
 
 // A refused sign-in's line, on the sign-in screen, the sign-up and in Add a
@@ -77,3 +78,18 @@ internal fun verifyFailureMessage(context: Context, kind: String, failed: String
 /** [signInFailureWords], else [fallback], the screen's own line. */
 internal fun signInFailureMessage(context: Context, err: Exception?, code: String?, message: String?, fallback: String): String =
     signInFailureWords(context, err, code, message) ?: fallback
+
+/**
+ * [proofLine] for a sign-in call whose outcome is unknown (the sdk's
+ * outcome_unknown or in_progress, Sdk.apiErrorKindFor), else null, the
+ * call's usual words. For a sign-in whose proof a retry can't send again: a
+ * wallet's signature over a spent challenge, a single-use code the first copy
+ * may have used (android audit AND-10). The line says to sign again or get a
+ * new code, which starts that sign-in over. [err] is the call's own error,
+ * as the sdk handed it over.
+ */
+internal fun signInUnknownOutcomeLine(
+    err: Exception?,
+    proofLine: String,
+    classifier: ApiErrorClassifier = ApiErrorClassifier.sdk,
+): String? = classifier.classify(err)?.takeIf { it.outcomeUnknown }?.let { proofLine }

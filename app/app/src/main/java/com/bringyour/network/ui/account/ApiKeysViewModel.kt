@@ -1,5 +1,6 @@
 package com.bringyour.network.ui.account
 
+import com.bringyour.network.ui.shared.models.ApiErrorClassifier
 import android.util.Log
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
@@ -122,7 +123,9 @@ private class SdkApiKeysClient(
             done(
                 runCatching {
                     if (err != null) {
-                        throw err
+                        Log.i(TAG, "create api key: ${err.message}")
+                        // the sdk's kind of the call's error, never its text
+                        throw ApiKeysCallFailure(ApiErrorClassifier.sdk.classify(err)?.kind ?: Sdk.ApiErrorKindFailed)
                     }
                     checkNotNull(result) { "no answer" }
                     result.error?.let { throw ApiKeysException(it.message.orEmpty()) }

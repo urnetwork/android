@@ -70,14 +70,29 @@ object CryptoPayment {
      * coin says so under the row and stays selectable for a retry; a guest
      * network adds a sign-in method first, as every purchase of a guest does
      * (GuestAccount.purchaseRefusal); anything else is the surface's error
-     * line, worded the way a refused card checkout is (CheckoutRefusal). A
-     * transport failure has no code, only words.
+     * line, worded the way a refused card checkout is (CheckoutRefusal).
+     *
+     * A start whose call failed carries the sdk's kind of the failure as its
+     * code (Sdk.ApiErrorKind*; sdk CryptoInvoiceState.errorCode), and "" an
+     * answer that could not be read. Its words are the call's text, which is
+     * never shown (android audit AND-11).
      */
     fun startRefusal(code: String, words: String): CryptoStartRefusal = when {
         code == Sdk.PurchaseErrorCodeAssetUnavailable -> CryptoStartRefusal.Unavailable
         GuestAccount.purchaseRefusal(code) == PurchaseRefusal.AddSignInMethod -> CryptoStartRefusal.AddSignInMethod
+        code.isEmpty() -> CryptoStartRefusal.CallFailed(Sdk.ApiErrorKindFailed)
+        code in callFailureKinds -> CryptoStartRefusal.CallFailed(code)
         else -> CryptoStartRefusal.Refused(code = code, words = words)
     }
+
+    // the sdk's kinds of a failed call (ApiErrorKindFor), which no refusal code shares
+    private val callFailureKinds = setOf(
+        Sdk.ApiErrorKindOutcomeUnknown,
+        Sdk.ApiErrorKindInProgress,
+        Sdk.ApiErrorKindNotSent,
+        Sdk.ApiErrorKindRetryShortly,
+        Sdk.ApiErrorKindFailed,
+    )
 
     /**
      * The plan an offer or purchase event names. The events know yearly and
@@ -261,8 +276,14 @@ sealed interface CryptoStartRefusal {
     /** No device or api to start the invoice on (PurchaseStart.AccountNotReady). */
     data object AccountNotReady : CryptoStartRefusal
 
-    /** Any other refusal: its code ("" for a transport failure) and the words, for CheckoutRefusal. */
+    /** Any other refusal: its code and the words, for CheckoutRefusal. */
     data class Refused(val code: String, val words: String) : CryptoStartRefusal
+
+    /**
+     * The start's call failed: the sdk's kind (Sdk.ApiErrorKind*). An invoice
+     * whose start had no answer may have opened; starting again returns it.
+     */
+    data class CallFailed(val errorKind: String) : CryptoStartRefusal
 }
 
 /**

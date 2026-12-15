@@ -1,5 +1,6 @@
 package com.bringyour.network.ui.login
 
+import com.bringyour.network.ui.shared.models.ApiErrorClassifier
 import com.bringyour.network.ui.connection_region.CantReachPrompt
 import com.bringyour.network.ui.components.tabletForm
 import androidx.compose.foundation.layout.Arrangement
@@ -98,7 +99,10 @@ fun LoginPasswordResetAfterSend(
                 inProgress = false
 
                 val error = result?.error?.toVerifySendError()
-                if (err != null) {
+                if (err != null && ApiErrorClassifier.sdk.classify(err)?.outcomeUnknown == true) {
+                    // the link may have been sent: check the inbox before asking again (AND-12)
+                    resetNotice = passwordResetNotice(true, null, outcomeUnknown = true)
+                } else if (err != null) {
                     CantReachPrompt.shared.report(err)
                     // never the call's own error (Sdk.signInErrorText)
                     passwordResetError = signInErrorLine(err.message, null, passwordResetErrorMsg)
