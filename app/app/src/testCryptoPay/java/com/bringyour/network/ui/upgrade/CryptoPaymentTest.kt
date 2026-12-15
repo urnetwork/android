@@ -130,10 +130,26 @@ class CryptoPaymentTest {
         for (code in listOf("rate_limited", "offer_unavailable", "start_failed", "plan_unavailable", "invalid_request", "item_unavailable")) {
             assertEquals(CryptoStartRefusal.Refused(code, "words"), CryptoPayment.startRefusal(code, "words"))
         }
-        // a transport failure has no code, only the transport's words
-        assertEquals(CryptoStartRefusal.Refused("", "i/o timeout"), CryptoPayment.startRefusal("", "i/o timeout"))
+        // an answer that could not be read has no code, and its words are not shown
+        assertEquals(CryptoStartRefusal.CallFailed(Sdk.ApiErrorKindFailed), CryptoPayment.startRefusal("", "i/o timeout"))
         // codes compare exactly
         assertEquals(CryptoStartRefusal.Refused("ASSET_UNAVAILABLE", ""), CryptoPayment.startRefusal("ASSET_UNAVAILABLE", ""))
+    }
+
+    // a start whose call failed carries the sdk's kind as its code (android audit
+    // AND-11): never the call's Go or JSON text under the screen's line
+    @Test
+    fun aStartWhoseCallFailedIsWordedByItsKind() {
+        val busyBody = "503 Service Unavailable: {\"error\":\"Temporarily unavailable. Retry shortly with the same idempotency key.\"}"
+        for (kind in listOf(
+            Sdk.ApiErrorKindOutcomeUnknown,
+            Sdk.ApiErrorKindInProgress,
+            Sdk.ApiErrorKindNotSent,
+            Sdk.ApiErrorKindRetryShortly,
+            Sdk.ApiErrorKindFailed,
+        )) {
+            assertEquals(CryptoStartRefusal.CallFailed(kind), CryptoPayment.startRefusal(kind, busyBody))
+        }
     }
 
     // the store is the coin's market, the sdk's CryptoAssetMarket
