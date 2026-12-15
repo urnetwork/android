@@ -14,4 +14,8 @@ class LoginRequest internal constructor(
 ) {
     internal val resultConsumed = AtomicBoolean(false)
     internal val sessionStarted = AtomicBoolean(false)
+
+    // the network token this request signed in with, once it did
+    @Volatile
+    internal var byJwt: String? = null
 }

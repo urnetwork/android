@@ -261,7 +261,7 @@ fun SettingsScreen(
     // a phrase generate made but couldn't show: the dialog turns to Regenerate
     // and stays so, while its request runs and after it
     LaunchedEffect(seedphraseLine) {
-        if (seedphraseLine == SeedphraseLine.GenerateMade && pendingSeedphraseAction != null) {
+        if (seedphraseLine == SeedphraseLine.GenerateMade && pendingSeedphraseAction == SeedphraseAction.GENERATE) {
             pendingSeedphraseAction = SeedphraseAction.REGENERATE
         }
     }
@@ -487,6 +487,7 @@ fun SettingsScreen(
         emailChangeAvailable = emailChangeAvailable,
         onChangeEmailClick = { presentEmailChangeSheet = true },
         hasSeedphrase = authMethods.contains("seedphrase"),
+        showRecoveryPhraseOffered = settingsViewModel.showRecoveryPhraseOffered.collectAsState().value,
         isGeneratingSeedphrase = isGeneratingSeedphrase,
         isRegeneratingSeedphrase = isRegeneratingSeedphrase,
         onSeedphraseActionClick = { action -> pendingSeedphraseAction = action },
@@ -666,11 +667,16 @@ fun SettingsScreen(
         }
     ) {
         Column(modifier = Modifier.fillMaxWidth()) {
-            val isRegenerate = pendingSeedphraseAction == SeedphraseAction.REGENERATE
+            val isShow = pendingSeedphraseAction == SeedphraseAction.SHOW
+            val isRegenerate = pendingSeedphraseAction == SeedphraseAction.REGENERATE || isShow
             val seedphraseActionError = seedphraseLine?.let { seedphraseLineText(context, it) }
             Text(
                 stringResource(
-                    id = if (isRegenerate) R.string.regenerate_seedphrase_title else R.string.generate_a_recovery_seedphrase
+                    id = when {
+                        isShow -> R.string.seedphrase_show
+                        isRegenerate -> R.string.regenerate_seedphrase_title
+                        else -> R.string.generate_a_recovery_seedphrase
+                    }
                 ),
                 style = MaterialTheme.typography.headlineSmall,
                 color = TextPrimary
@@ -678,10 +684,11 @@ fun SettingsScreen(
             Spacer(modifier = Modifier.height(8.dp))
             Text(
                 stringResource(
-                    id = if (isRegenerate) {
-                        R.string.regenerate_seedphrase_body
-                    } else {
-                        R.string.a_seedphrase_lets_you_recover_your_account_2
+                    id = when {
+                        // a new phrase will be made and shown once, and any saved before stops working
+                        isShow -> R.string.seedphrase_show_warning
+                        isRegenerate -> R.string.regenerate_seedphrase_body
+                        else -> R.string.a_seedphrase_lets_you_recover_your_account_2
                     }
                 ),
                 style = MaterialTheme.typography.bodyMedium,
@@ -712,6 +719,8 @@ fun SettingsScreen(
         SeedphraseDisplayScreen(
             seedphrase = generatedSeedphrase,
             onConfirmed = {
+                // a phrase confirmed saved: a new account's phrase is no longer pending (owner decision 10)
+                settingsViewModel.seedphraseConfirmed()
                 settingsViewModel.dismissSeedphraseDisplay()
                 accountViewModel.refreshNetworkUser()
             },
@@ -801,6 +810,8 @@ private fun SettingsScreen(
     emailChangeAvailable: Boolean = false,
     onChangeEmailClick: () -> Unit = {},
     hasSeedphrase: Boolean,
+    // a new account's recovery phrase was never confirmed saved (owner decision 10)
+    showRecoveryPhraseOffered: Boolean = false,
     isGeneratingSeedphrase: Boolean,
     isRegeneratingSeedphrase: Boolean,
     onSeedphraseActionClick: (SeedphraseAction) -> Unit,
@@ -1010,6 +1021,18 @@ private fun SettingsScreen(
                 style = MaterialTheme.typography.bodySmall,
                 color = TextMuted
             )
+            if (showRecoveryPhraseOffered) {
+                // the first phrase isn't kept: a new one, through Regenerate (owner decision 10)
+                Spacer(modifier = Modifier.height(8.dp))
+                Text(
+                    stringResource(id = R.string.seedphrase_unconfirmed),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = TextPrimary
+                )
+                TextButton(onClick = { onSeedphraseActionClick(SeedphraseAction.SHOW) }) {
+                    Text(stringResource(id = R.string.seedphrase_show), color = BlueMedium)
+                }
+            }
 
             Spacer(modifier = Modifier.height(32.dp))
 
@@ -2674,7 +2697,8 @@ private fun SettingsScreenDeleteAccountDialogPreview() {
     }
 }
 
-private enum class SeedphraseAction { GENERATE, REGENERATE }
+// SHOW: Show recovery phrase, which regenerates (owner decision 10)
+private enum class SeedphraseAction { GENERATE, REGENERATE, SHOW }
 
 /** The recovery phrase dialog's line in this app's words, never a call's own text. */
 internal fun seedphraseLineText(context: Context, line: SeedphraseLine): String = when (line) {

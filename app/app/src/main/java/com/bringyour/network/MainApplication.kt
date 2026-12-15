@@ -961,6 +961,13 @@ class MainApplication : Application(), Configuration.Provider {
     val signInNotices = SignInNotices()
 
     /**
+     * New accounts whose sign-in isn't finished, saved in the Keystore-sealed
+     * store the moment their network is created (owner decision 10): Finish
+     * signing in on the sign-in screens, Show recovery phrase in Settings.
+     */
+    val pendingAccounts: PendingAccounts by lazy { PendingAccounts(AndroidPendingAccountStore(this)) }
+
+    /**
      * What the main screen says when the account's sign-in ended while this
      * device stays signed in: the sdk's AccountSignInRequired leaves the
      * notice its cause has (AccountSignInNotice), the connect screen shows it
@@ -2971,6 +2978,21 @@ class MainApplication : Application(), Configuration.Provider {
         }
     }
 
+    /**
+     * Finish signing in (owner decision 10): a new account whose token was
+     * saved but whose client step never finished signs in again with that
+     * token, on a sign-in request of its own. Only the client step runs; the
+     * account is never created again. [completion] answers on the main thread.
+     */
+    internal fun finishSigningIn(byJwt: String, completion: (LoginRequest?, LoginClientCompletion) -> Unit) {
+        val request = beginLoginRequest()
+        if (request == null) {
+            completion(null, LoginClientCompletion.Failed(LoginStartupFailure.STALE_ATTEMPT))
+            return
+        }
+        authenticateNetworkSession(request, byJwt, newNetwork = true) { completion(request, it) }
+    }
+
     fun login(byJwt: String, newNetwork: Boolean = false): Boolean {
         val request = beginLoginRequest() ?: return false
         return login(request, byJwt, newNetwork)
@@ -2997,6 +3019,8 @@ class MainApplication : Application(), Configuration.Provider {
             localState.canPromptIntroFunnel = newNetwork
             currentApi.byJwt = byJwt
         }.isSuccess
+        // the network this request signs in to, for its client step's end
+        request.byJwt = byJwt
         if (!persisted) {
             // An operational write failure is not proof that the saved session
             // is stale. Preserve its keys, settings and any accepted credential.
@@ -3035,6 +3059,8 @@ class MainApplication : Application(), Configuration.Provider {
             if (completion is LoginClientCompletion.Ready) {
                 // signed in: URnetwork was reached, and any can't-reach prompt is over
                 com.bringyour.network.ui.connection_region.CantReachPrompt.shared.dismiss()
+                // a new account's client step is done (owner decision 10)
+                request.byJwt?.let { pendingAccounts.clientReady(it) }
             }
             callback(completion)
         }
@@ -3133,6 +3159,8 @@ class MainApplication : Application(), Configuration.Provider {
         }
         // the user signed out: the sign-in screen has nothing to explain
         signInNotices.clear()
+        // nor a new account's sign-in left to finish
+        pendingAccounts.signedOut()
         loginStartupTracker.loggedOut()
         activeLoginRequest = null
         logoutInternal()

@@ -533,6 +533,13 @@ private class CreateNetworkAppSession(
         val sentMillis = System.currentTimeMillis()
         request.api.networkCreate(args) { result, err ->
             keepWalletRequest(args, result, err, sentMillis)
+            // a created network's token is saved at once, wherever this screen
+            // is by now, so the account is never lost (owner decisions 8, 10)
+            if (err == null && result?.error == null) {
+                result?.network?.byJwt?.takeIf(String::isNotEmpty)?.let { byJwt ->
+                    app.pendingAccounts.created(byJwt, recoveryPhrase = false)
+                }
+            }
             app.dispatchLoginResult(request) {
                 if (err != null) {
                     CantReachPrompt.shared.report(err)

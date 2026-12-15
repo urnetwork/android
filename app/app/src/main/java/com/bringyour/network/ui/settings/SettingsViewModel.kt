@@ -1,5 +1,7 @@
 package com.bringyour.network.ui.settings
 
+import com.bringyour.network.PendingAccountOffer
+import com.bringyour.network.MainApplication
 import com.bringyour.network.R
 import androidx.annotation.StringRes
 import com.bringyour.network.ui.shared.models.apiFailureCommonLineRes
@@ -667,6 +669,35 @@ class SettingsViewModel @Inject constructor(
 
     val generatedSeedphrase: StateFlow<String?> = seedphraseActions.phrase
 
+    // owner decision 10: a new account, signed in here, whose recovery phrase
+    // was never confirmed saved: Settings offers Show recovery phrase
+    private val _showRecoveryPhraseOffered = MutableStateFlow(false)
+    val showRecoveryPhraseOffered: StateFlow<Boolean> = _showRecoveryPhraseOffered
+
+    private val pendingAccounts get() = (context.applicationContext as? MainApplication)?.pendingAccounts
+
+    // the signed-in network, as the pending account names it
+    private fun sessionNetworkId(): String? = deviceManager.jwtFlow.value?.networkId?.toString()
+
+    /** Reads whether the signed-in account's phrase waits to be confirmed; the store is read off the main thread. */
+    fun refreshRecoveryPhraseOffer() {
+        val networkId = sessionNetworkId()
+        viewModelScope.launch {
+            _showRecoveryPhraseOffered.value = networkId != null && withContext(Dispatchers.IO) {
+                pendingAccounts?.offer(networkId) == PendingAccountOffer.ShowRecoveryPhrase
+            }
+        }
+    }
+
+    /** A recovery phrase was shown and confirmed saved. */
+    fun seedphraseConfirmed() {
+        val networkId = sessionNetworkId() ?: return
+        _showRecoveryPhraseOffered.value = false
+        viewModelScope.launch(Dispatchers.IO) {
+            pendingAccounts?.phraseConfirmed(networkId)
+        }
+    }
+
     val isGeneratingSeedphrase: StateFlow<Boolean> = seedphraseActions.generating
 
     val isRegeneratingSeedphrase: StateFlow<Boolean> = seedphraseActions.regenerating
@@ -864,6 +895,9 @@ class SettingsViewModel @Inject constructor(
 
         // the switch as the sdk has it now
         reengage?.refreshRemindersEnabled()
+
+        // a new account's phrase never confirmed saved (owner decision 10)
+        refreshRecoveryPhraseOffer()
 
         viewModelScope.launch {
             _releaseNotes.value = withContext(Dispatchers.IO) { ReleaseNotes.loadBundled(context) }

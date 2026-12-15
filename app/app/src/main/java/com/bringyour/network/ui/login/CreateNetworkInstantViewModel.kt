@@ -7,6 +7,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.bringyour.network.NetworkSpaceManagerProvider
 import com.bringyour.network.LoginRequest
+import com.bringyour.network.MainApplication
 import com.bringyour.network.SignupAcquisition
 import com.bringyour.network.ui.components.referral.ReferralCodeInputController
 import com.bringyour.sdk.NetworkCreateArgs
@@ -166,6 +167,12 @@ class CreateNetworkInstantViewModel @Inject constructor(
             // read off the sdk's objects here, on its thread
             val seedphrase = result?.seedphrase?.takeIf(String::isNotEmpty)
             val byJwt = result?.network?.byJwt?.takeIf(String::isNotEmpty)
+            // the new account's token is saved at once, marked "phrase not yet
+            // confirmed", before the phrase is shown and whatever the screen does
+            // meanwhile; the phrase itself is never written (owner decision 10)
+            if (err == null && result?.error == null && seedphrase != null && byJwt != null) {
+                (context.applicationContext as? MainApplication)?.pendingAccounts?.created(byJwt, recoveryPhrase = true)
+            }
             done(
                 when {
                     err != null -> InstantSignUpAnswer.CallFailed(err)
