@@ -228,18 +228,30 @@ func TestReferralSignupCreateCodeIsTheEntrys(t *testing.T) {
 }
 
 func TestReferralSignupFormsSendTheEntrysCode(t *testing.T) {
-	for _, name := range []string{
-		"ui/login/LoginCreateNetworkViewModel.kt",
-		"ui/login/CreateNetworkInstantViewModel.kt",
+	for _, c := range []struct {
+		name  string
+		sends []string
+	}{
+		{
+			name:  "ui/login/LoginCreateNetworkViewModel.kt",
+			sends: []string{"args.referralCode = referralInput.createCode\n"},
+		},
+		{
+			// the instant sign-up's details carry the code to its create
+			// (InstantSignUpFlow), which a resumed sign-up sends again
+			name:  "ui/login/CreateNetworkInstantViewModel.kt",
+			sends: []string{"referralCode = referralInput.createCode,\n", "args.referralCode = details.referralCode\n"},
+		},
 	} {
+		name := c.name
 		model := referralSignupKotlin(t, name)
 		referralSignupHas(t, name, model,
 			// one entry per create form, over the api with no session yet
 			"ReferralCodeInputController(\n        viewModelScope,\n        networkSpaceManagerProvider.getNetworkSpace()?.api,\n    )",
-			// network create sends the entry's code, always, as is
-			"args.referralCode = referralInput.createCode\n",
 			"referralInput.close()",
 		)
+		// network create sends the entry's code, always, as is
+		referralSignupHas(t, name, model, c.sends...)
 		referralSignupNone(t, name, model, "createCode?.", "apiReferralCodeChecker")
 		cleared := referralSignupBody(t, name, model, "override fun onCleared(")
 		referralSignupHas(t, name+".onCleared", cleared, "referralInput.close()")

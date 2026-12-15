@@ -1,5 +1,6 @@
 package com.bringyour.network.ui.login
 
+import android.content.Context
 import com.bringyour.network.ui.components.tabletForm
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -31,6 +32,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.TextFieldValue
@@ -69,8 +71,10 @@ fun CreateNetworkInstant(
 ) {
     var termsAgreed by rememberSaveable { mutableStateOf(false) }
     var productUpdates by rememberSaveable { mutableStateOf(true) }
+    val context = LocalContext.current
     val inProgress by createNetworkInstantViewModel.inProgress.collectAsState()
-    val error by createNetworkInstantViewModel.error.collectAsState()
+    val line by createNetworkInstantViewModel.line.collectAsState()
+    val error = line?.let { instantSignUpLineText(context, it) }
     val referralInput = createNetworkInstantViewModel.referralInput
 
     CreateNetworkInstantContent(
@@ -236,4 +240,14 @@ internal fun CreateNetworkInstantError(error: String) {
         error,
         Modifier.testTag(ACCEPTANCE_INSTANT_ERROR_TAG),
     )
+}
+
+/** The instant sign-up's error line in this app's words. */
+internal fun instantSignUpLineText(context: Context, line: InstantSignUpLine): String = when (line) {
+    InstantSignUpLine.Generic -> "Failed to create account"
+    is InstantSignUpLine.CallFailed -> signInFailureMessage(context, line.error, null, null, "Unable to connect. Please try again.")
+    is InstantSignUpLine.Refused -> signInFailureMessage(context, null, line.code, line.message, "Failed to create account")
+    InstantSignUpLine.SignInChanged -> "Sign-in changed. Keep this recovery phrase to access the created account."
+    InstantSignUpLine.OutcomeUnknown,
+    InstantSignUpLine.Busy -> "Unable to connect. Please try again."
 }

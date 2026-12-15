@@ -155,12 +155,12 @@ func TestSignInErrorWordsSharedScreens(t *testing.T) {
 			raws:  []string{"createNetworkError = err.message", "line.error.message"},
 		},
 		{
-			rel: "ui/login/CreateNetworkInstantViewModel.kt",
+			rel: "ui/login/CreateNetworkInstant.kt",
 			wants: []string{
-				"_error.value = signInFailureMessage(context, err, null, null, ",
-				"_error.value = signInFailureMessage(context, null, result.error.code, result.error.message, ",
+				"is InstantSignUpLine.CallFailed -> signInFailureMessage(context, line.error, null, null, ",
+				"is InstantSignUpLine.Refused -> signInFailureMessage(context, null, line.code, line.message, ",
 			},
-			raws: []string{"_error.value = err.message"},
+			raws: []string{"_error.value = err.message", "line.error.message"},
 		},
 		{
 			rel: "ui/login/AuthCodeLoginSheetViewModel.kt",

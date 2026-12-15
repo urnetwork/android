@@ -173,7 +173,7 @@ class SessionLimitSignInTest {
             // the sign-up's refusal: the limit's line, else the server's words (SignInRefusal.kt)
             "ui/login/LoginCreateNetwork.kt" to "signInRefusalMessage(context, line.code, line.message, generic)",
             "ui/login/SignInRefusal.kt" to "signInErrorMessage(context, code, null) ?: signInRefusalLine(message, fallback)",
-            "ui/login/CreateNetworkInstantViewModel.kt" to "signInFailureMessage(context, null, result.error.code, result.error.message, \"Failed to create account\")",
+            "ui/login/CreateNetworkInstant.kt" to "is InstantSignUpLine.Refused -> signInFailureMessage(context, null, line.code, line.message, ",
             "ui/login/AuthCodeLoginSheetViewModel.kt" to "signInFailureMessage(context, null, result.error.code, result.error.message, context.getString(R.string.auth_code_error))",
             "ui/login/BittensorLogin.kt" to "signInFailureWords(application, err, result?.error?.code, result?.error?.message)",
             // a signed-in device: the signed-in line (sessions_limit_reached)
