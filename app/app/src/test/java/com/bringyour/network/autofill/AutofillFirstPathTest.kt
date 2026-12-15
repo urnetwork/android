@@ -64,7 +64,7 @@ class AutofillFirstPathTest {
         private val posted = ArrayDeque<() -> Unit>()
         private val reads = ArrayDeque<() -> Unit>()
         var now = 1_796_083_200_000L
-        var mail: FixtureBook? = null
+        var mail: AutofillBook? = null
         var componentsChanged: (() -> Unit)? = null
         var closed = false
         val book = FixtureBook { now }
