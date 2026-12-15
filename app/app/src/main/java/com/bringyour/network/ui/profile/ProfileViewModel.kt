@@ -9,6 +9,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.bringyour.network.DeviceManager
 import com.bringyour.network.NetworkSpaceManagerProvider
+import com.bringyour.network.R
 import com.bringyour.network.ui.settings.authTypesContains
 import com.bringyour.sdk.ChangeNetworkNameArgs
 import com.bringyour.sdk.ClaimNetworkNameArgs
@@ -114,10 +115,11 @@ class ProfileViewModel @Inject constructor(
                 _isSavingNetworkName.value = false
 
                 if (err != null || result?.error != null) {
+                    // never the call's own text (owner decision 5)
                     val msg = networkNameChangeFailureText(
                         err,
                         result?.error?.message,
-                        "Failed to change network name",
+                        context.getString(R.string.something_went_wrong),
                         { res -> context.getString(res) },
                     )
                     _networkNameError.value = msg
@@ -129,7 +131,8 @@ class ProfileViewModel @Inject constructor(
             }
         } ?: run {
             _isSavingNetworkName.value = false
-            val msg = "Unable to connect. Please try again."
+            // no api, so nothing was sent: the screen's own line
+            val msg = context.getString(R.string.something_went_wrong)
             _networkNameError.value = msg
             onError(msg)
         }
@@ -152,10 +155,11 @@ class ProfileViewModel @Inject constructor(
                 _isSavingNetworkName.value = false
 
                 if (err != null || result?.error != null) {
+                    // never the call's own text (owner decision 5)
                     val msg = networkNameChangeFailureText(
                         err,
                         result?.error?.message,
-                        "Failed to claim network name",
+                        context.getString(R.string.something_went_wrong),
                         { res -> context.getString(res) },
                     )
                     _networkNameError.value = msg
@@ -167,7 +171,8 @@ class ProfileViewModel @Inject constructor(
             }
         } ?: run {
             _isSavingNetworkName.value = false
-            val msg = "Unable to connect. Please try again."
+            // no api, so nothing was sent: the screen's own line
+            val msg = context.getString(R.string.something_went_wrong)
             _networkNameError.value = msg
             onError(msg)
         }
