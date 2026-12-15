@@ -395,7 +395,13 @@ class MainApplication : Application(), Configuration.Provider {
                                     failureMessage = failureMessage,
                                 )
                             },
-                            error?.message,
+                            // the words the sign-in screens show for the failed call
+                            error?.let {
+                                com.bringyour.network.ui.login.authClientCallFailureWords(
+                                    it,
+                                    com.bringyour.network.ui.shared.models.ApiErrorClassifier.sdk,
+                                ) { id -> getString(id) }
+                            },
                         )
                     }
                 }

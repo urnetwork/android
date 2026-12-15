@@ -171,7 +171,7 @@ class SessionLimitSignInTest {
         val shown = mapOf(
             "ui/login/LoginVerify.kt" to "Sdk.verifyRefusalKindFor(\"\", true, result.error.code ?: \"\", result.error.message ?: \"\")",
             // the sign-up's refusal: the limit's line, else the server's words (SignInRefusal.kt)
-            "ui/login/LoginCreateNetwork.kt" to "signInRefusalMessage(context, result.error.code, result.error.message, createNetworkErrorMsg)",
+            "ui/login/LoginCreateNetwork.kt" to "signInRefusalMessage(context, line.code, line.message, generic)",
             "ui/login/SignInRefusal.kt" to "signInErrorMessage(context, code, null) ?: signInRefusalLine(message, fallback)",
             "ui/login/CreateNetworkInstantViewModel.kt" to "signInFailureMessage(context, null, result.error.code, result.error.message, \"Failed to create account\")",
             "ui/login/AuthCodeLoginSheetViewModel.kt" to "signInFailureMessage(context, null, result.error.code, result.error.message, context.getString(R.string.auth_code_error))",

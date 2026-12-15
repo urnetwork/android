@@ -151,8 +151,8 @@ func TestSignInErrorWordsSharedScreens(t *testing.T) {
 		},
 		{
 			rel:   "ui/login/LoginCreateNetwork.kt",
-			wants: []string{"createNetworkError = signInFailureMessage(context, err, null, null, createNetworkErrorMsg)"},
-			raws:  []string{"createNetworkError = err.message"},
+			wants: []string{"is CreateNetworkLine.CallFailed -> signInFailureMessage(context, line.error, null, null, generic)"},
+			raws:  []string{"createNetworkError = err.message", "line.error.message"},
 		},
 		{
 			rel: "ui/login/CreateNetworkInstantViewModel.kt",

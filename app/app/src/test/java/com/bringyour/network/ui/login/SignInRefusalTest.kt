@@ -131,9 +131,10 @@ class SignInRefusalTest {
     fun theSignUpAndTheAddSheetShowTheServersWords() {
         // the sign-up's NetworkCreate refusal; a Bittensor signature from another account keeps its words
         val create = source("main", "ui/login/LoginCreateNetwork.kt")
-        val refused = between(create, "} else if (result.error != null) {", "inProgress = false")
-        assertTrue(refused.contains("mismatchWallet?.let { bittensorSignatureMismatchText(context, it) }"))
-        assertTrue(refused.contains("?: signInRefusalMessage(context, result.error.code, result.error.message, createNetworkErrorMsg)"))
+        val refused = between(create, "is CreateNetworkLine.Refused -> ", "is CreateNetworkLine.ClientFailed -> ")
+        assertTrue(refused.contains("bittensorSignatureMismatchWallet("))
+        assertTrue(refused.contains("?.let { bittensorSignatureMismatchText(context, it) }"))
+        assertTrue(refused.contains("?: signInRefusalMessage(context, line.code, line.message, generic)"))
 
         // Add a sign-in method: AddAuth's refusal of Apple, Google (both ways),
         // Microsoft and X, and Apple's and Google's browser returns
