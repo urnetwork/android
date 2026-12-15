@@ -1839,6 +1839,30 @@
     <string name="processing_payment">Processing payment</string>
     <string name="processing_subscription_balance">Processing subscription balance...</string>
     <string name="profile">Profile</string>
+    <string name="program_status_active_time">active %1$s</string>
+    <string name="program_status_completed">Done</string>
+    <string name="program_status_count_with_unit">%1$s %2$s</string>
+    <string name="program_status_ended">Ended</string>
+    <string name="program_status_failed">Failed</string>
+    <string name="program_status_failed_count">%1$s failed</string>
+    <string name="program_status_idle">Idle</string>
+    <string name="program_status_loading">Loading program status</string>
+    <string name="program_status_needs_you">Needs you (%1$s)</string>
+    <string name="program_status_no_end">no end set</string>
+    <string name="program_status_no_goal">No goal</string>
+    <string name="program_status_no_runs">No runs yet</string>
+    <string name="program_status_offline">Offline</string>
+    <string name="program_status_open_steps">%1$s open</string>
+    <string name="program_status_outcome_at_count">%1$s at %2$s</string>
+    <string name="program_status_progress_count">%1$s of %2$s</string>
+    <string name="program_status_progress_label">Progress: %1$s</string>
+    <string name="program_status_progress_unavailable">Progress unavailable</string>
+    <string name="program_status_recent_steps">%1$s done in %2$s h</string>
+    <string name="program_status_stopped">Stopped</string>
+    <string name="program_status_time_left">about %1$s left</string>
+    <string name="program_status_unavailable">Program status unavailable</string>
+    <string name="program_status_waiting">Waiting</string>
+    <string name="program_status_working">Working</string>
     <string name="promoted_locations">Promoted Locations</string>
     <string name="provide_intro_bullet_devices">Allow your devices to share internet with each other</string>
     <string name="provide_intro_bullet_people">Share your internet with other people ❤️</string>
@@ -2824,6 +2848,22 @@
     <plurals name="plus_n_more">
         <item quantity="one">+ %1$d more</item>
         <item quantity="other">+ %1$d more</item>
+    </plurals>
+    <plurals name="program_status_agents_running">
+        <item quantity="one">%1$d agent running</item>
+        <item quantity="other">%1$d agents running</item>
+    </plurals>
+    <plurals name="program_status_attention_requests">
+        <item quantity="one">Needs you, %1$d request</item>
+        <item quantity="other">Needs you, %1$d requests</item>
+    </plurals>
+    <plurals name="program_status_extra_runs">
+        <item quantity="one">+%1$d run</item>
+        <item quantity="other">+%1$d runs</item>
+    </plurals>
+    <plurals name="program_status_steps_done">
+        <item quantity="one">%1$s of %2$d step done</item>
+        <item quantity="other">%1$s of %2$d steps done</item>
     </plurals>
     <plurals name="provider_count">
         <item quantity="one">%1$d provider</item>

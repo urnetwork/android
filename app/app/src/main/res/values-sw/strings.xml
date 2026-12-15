@@ -1822,6 +1822,30 @@
     <string name="processing_payment">Inashughulikia malipo</string>
     <string name="processing_subscription_balance">Inachakata salio la usajili...</string>
     <string name="profile">Wasifu</string>
+    <string name="program_status_active_time">ilitumika %1$s</string>
+    <string name="program_status_completed">Imekamilika</string>
+    <string name="program_status_count_with_unit">%1$s %2$s</string>
+    <string name="program_status_ended">Imeisha</string>
+    <string name="program_status_failed">Imeshindwa</string>
+    <string name="program_status_failed_count">Zilizoshindwa: %1$s</string>
+    <string name="program_status_idle">Haitumiki</string>
+    <string name="program_status_loading">Inapakia hali ya programu</string>
+    <string name="program_status_needs_you">Inahitaji umakini wako (%1$s)</string>
+    <string name="program_status_no_end">mwisho haujawekwa</string>
+    <string name="program_status_no_goal">Hakuna lengo</string>
+    <string name="program_status_no_runs">Bado haijaendeshwa</string>
+    <string name="program_status_offline">Nje ya mtandao</string>
+    <string name="program_status_open_steps">Zilizo wazi: %1$s</string>
+    <string name="program_status_outcome_at_count">%1$s kwenye %2$s</string>
+    <string name="program_status_progress_count">%1$s kati ya %2$s</string>
+    <string name="program_status_progress_label">Maendeleo: %1$s</string>
+    <string name="program_status_progress_unavailable">Maendeleo hayapatikani</string>
+    <string name="program_status_recent_steps">Zilizokamilika kwa saa %2$s: %1$s</string>
+    <string name="program_status_stopped">Imesimamishwa</string>
+    <string name="program_status_time_left">takriban %1$s zimesalia</string>
+    <string name="program_status_unavailable">Hali ya programu haipatikani</string>
+    <string name="program_status_waiting">Inasubiri</string>
+    <string name="program_status_working">Inafanya kazi</string>
     <string name="promoted_locations">Maeneo Yaliyopendekezwa</string>
     <string name="provide_intro_bullet_devices">Ruhusu vifaa vyako vishiriki intaneti kati yao</string>
     <string name="provide_intro_bullet_people">Shiriki intaneti yako na watu wengine ❤️</string>
@@ -2793,6 +2817,22 @@
     <plurals name="plus_n_more">
         <item quantity="one">+ %1$d zaidi</item>
         <item quantity="other">+ %1$d zaidi</item>
+    </plurals>
+    <plurals name="program_status_agents_running">
+        <item quantity="one">Wakala %1$d anafanya kazi</item>
+        <item quantity="other">Mawakala %1$d wanafanya kazi</item>
+    </plurals>
+    <plurals name="program_status_attention_requests">
+        <item quantity="one">Inahitaji umakini wako, ombi %1$d</item>
+        <item quantity="other">Inahitaji umakini wako, maombi %1$d</item>
+    </plurals>
+    <plurals name="program_status_extra_runs">
+        <item quantity="one">+utekelezaji %1$d</item>
+        <item quantity="other">+utekelezaji %1$d</item>
+    </plurals>
+    <plurals name="program_status_steps_done">
+        <item quantity="one">Hatua %1$s kati ya %2$d zimekamilika</item>
+        <item quantity="other">Hatua %1$s kati ya %2$d zimekamilika</item>
     </plurals>
     <plurals name="provider_count">
         <item quantity="one">%1$d mtoa huduma</item>

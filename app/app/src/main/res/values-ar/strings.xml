@@ -1822,6 +1822,30 @@
     <string name="processing_payment">جارٍ معالجة الدفع</string>
     <string name="processing_subscription_balance">جارٍ معالجة رصيد الاشتراك...</string>
     <string name="profile">الملف الشخصي</string>
+    <string name="program_status_active_time">نشط %1$s</string>
+    <string name="program_status_completed">اكتمل</string>
+    <string name="program_status_count_with_unit">%1$s %2$s</string>
+    <string name="program_status_ended">انتهى</string>
+    <string name="program_status_failed">فشل</string>
+    <string name="program_status_failed_count">الإخفاقات: %1$s</string>
+    <string name="program_status_idle">خامل</string>
+    <string name="program_status_loading">جارٍ تحميل حالة البرنامج</string>
+    <string name="program_status_needs_you">يحتاج إلى تدخلك (%1$s)</string>
+    <string name="program_status_no_end">بلا نهاية محددة</string>
+    <string name="program_status_no_goal">بلا هدف</string>
+    <string name="program_status_no_runs">لم يُشغَّل بعد</string>
+    <string name="program_status_offline">غير متصل</string>
+    <string name="program_status_open_steps">المفتوحة: %1$s</string>
+    <string name="program_status_outcome_at_count">%1$s عند %2$s</string>
+    <string name="program_status_progress_count">%1$s من %2$s</string>
+    <string name="program_status_progress_label">التقدم: %1$s</string>
+    <string name="program_status_progress_unavailable">التقدم غير متاح</string>
+    <string name="program_status_recent_steps">المكتملة خلال %2$s ساعة: %1$s</string>
+    <string name="program_status_stopped">متوقف</string>
+    <string name="program_status_time_left">متبقٍ نحو %1$s</string>
+    <string name="program_status_unavailable">حالة البرنامج غير متاحة</string>
+    <string name="program_status_waiting">قيد الانتظار</string>
+    <string name="program_status_working">يعمل</string>
     <string name="promoted_locations">المواقع المميزة</string>
     <string name="provide_intro_bullet_devices">اسمح لأجهزتك بمشاركة الإنترنت فيما بينها</string>
     <string name="provide_intro_bullet_people">شارك الإنترنت لديك مع أشخاص آخرين ❤️</string>
@@ -2973,6 +2997,38 @@
         <item quantity="few">+ %1$d أخرى</item>
         <item quantity="many">+ %1$d أخرى</item>
         <item quantity="other">+ %1$d أخرى</item>
+    </plurals>
+    <plurals name="program_status_agents_running">
+        <item quantity="zero">عدد الوكلاء العاملين: %1$d</item>
+        <item quantity="one">%1$d وكيل يعمل</item>
+        <item quantity="two">%1$d وكيلان يعملان</item>
+        <item quantity="few">%1$d وكلاء يعملون</item>
+        <item quantity="many">عدد الوكلاء العاملين: %1$d</item>
+        <item quantity="other">عدد الوكلاء العاملين: %1$d</item>
+    </plurals>
+    <plurals name="program_status_attention_requests">
+        <item quantity="zero">يحتاج إلى تدخلك، الطلبات: %1$d</item>
+        <item quantity="one">يحتاج إلى تدخلك، %1$d طلب</item>
+        <item quantity="two">يحتاج إلى تدخلك، طلبان (%1$d)</item>
+        <item quantity="few">يحتاج إلى تدخلك، %1$d طلبات</item>
+        <item quantity="many">يحتاج إلى تدخلك، الطلبات: %1$d</item>
+        <item quantity="other">يحتاج إلى تدخلك، الطلبات: %1$d</item>
+    </plurals>
+    <plurals name="program_status_extra_runs">
+        <item quantity="zero">تشغيلات إضافية: %1$d</item>
+        <item quantity="one">+%1$d تشغيل</item>
+        <item quantity="two">+%1$d تشغيلان</item>
+        <item quantity="few">+%1$d تشغيلات</item>
+        <item quantity="many">تشغيلات إضافية: %1$d</item>
+        <item quantity="other">تشغيلات إضافية: %1$d</item>
+    </plurals>
+    <plurals name="program_status_steps_done">
+        <item quantity="zero">المكتمل: %1$s من %2$d خطوة</item>
+        <item quantity="one">المكتمل: %1$s من %2$d خطوة</item>
+        <item quantity="two">المكتمل: %1$s من خطوتين (%2$d)</item>
+        <item quantity="few">المكتمل: %1$s من %2$d خطوات</item>
+        <item quantity="many">المكتمل: %1$s من %2$d خطوة</item>
+        <item quantity="other">المكتمل: %1$s من %2$d خطوة</item>
     </plurals>
     <plurals name="provider_count">
         <item quantity="zero">%1$d مزود</item>

@@ -1822,6 +1822,30 @@
     <string name="processing_payment">결제 처리 중</string>
     <string name="processing_subscription_balance">구독 잔액 처리 중...</string>
     <string name="profile">프로필</string>
+    <string name="program_status_active_time">마지막 활동: %1$s</string>
+    <string name="program_status_completed">완료됨</string>
+    <string name="program_status_count_with_unit">%1$s%2$s</string>
+    <string name="program_status_ended">종료됨</string>
+    <string name="program_status_failed">실패함</string>
+    <string name="program_status_failed_count">실패: %1$s</string>
+    <string name="program_status_idle">유휴</string>
+    <string name="program_status_loading">프로그램 상태를 불러오는 중</string>
+    <string name="program_status_needs_you">확인이 필요합니다(%1$s)</string>
+    <string name="program_status_no_end">종료 조건 없음</string>
+    <string name="program_status_no_goal">목표 없음</string>
+    <string name="program_status_no_runs">아직 실행 기록이 없습니다</string>
+    <string name="program_status_offline">오프라인</string>
+    <string name="program_status_open_steps">미완료: %1$s</string>
+    <string name="program_status_outcome_at_count">%2$s에서 %1$s</string>
+    <string name="program_status_progress_count">%2$s 중 %1$s</string>
+    <string name="program_status_progress_label">진행 상황: %1$s</string>
+    <string name="program_status_progress_unavailable">진행률을 사용할 수 없습니다</string>
+    <string name="program_status_recent_steps">%2$s시간 내 완료: %1$s</string>
+    <string name="program_status_stopped">중지됨</string>
+    <string name="program_status_time_left">약 %1$s 남음</string>
+    <string name="program_status_unavailable">프로그램 상태를 사용할 수 없습니다</string>
+    <string name="program_status_waiting">대기 중</string>
+    <string name="program_status_working">작업 중</string>
     <string name="promoted_locations">추천 위치</string>
     <string name="provide_intro_bullet_devices">내 기기끼리 인터넷을 공유하도록 허용</string>
     <string name="provide_intro_bullet_people">다른 사람들과 인터넷 공유하기 ❤️</string>
@@ -2748,6 +2772,18 @@
     </plurals>
     <plurals name="plus_n_more">
         <item quantity="other">+ %1$d개 더</item>
+    </plurals>
+    <plurals name="program_status_agents_running">
+        <item quantity="other">에이전트 %1$d개 실행 중</item>
+    </plurals>
+    <plurals name="program_status_attention_requests">
+        <item quantity="other">확인이 필요한 요청 %1$d개</item>
+    </plurals>
+    <plurals name="program_status_extra_runs">
+        <item quantity="other">실행 +%1$d개</item>
+    </plurals>
+    <plurals name="program_status_steps_done">
+        <item quantity="other">%2$d단계 중 %1$s단계 완료</item>
     </plurals>
     <plurals name="provider_count">
         <item quantity="other">%1$d개 제공자</item>

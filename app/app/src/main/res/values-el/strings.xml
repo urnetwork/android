@@ -1822,6 +1822,30 @@
     <string name="processing_payment">Επεξεργασία πληρωμής</string>
     <string name="processing_subscription_balance">Επεξεργασία υπολοίπου συνδρομής...</string>
     <string name="profile">Προφίλ</string>
+    <string name="program_status_active_time">ενεργό %1$s</string>
+    <string name="program_status_completed">Ολοκληρώθηκε</string>
+    <string name="program_status_count_with_unit">%1$s %2$s</string>
+    <string name="program_status_ended">Τερματίστηκε</string>
+    <string name="program_status_failed">Απέτυχε</string>
+    <string name="program_status_failed_count">Αποτυχίες: %1$s</string>
+    <string name="program_status_idle">Αδρανές</string>
+    <string name="program_status_loading">Φόρτωση κατάστασης προγράμματος</string>
+    <string name="program_status_needs_you">Χρειάζεται την προσοχή σας (%1$s)</string>
+    <string name="program_status_no_end">χωρίς καθορισμένο τέλος</string>
+    <string name="program_status_no_goal">Χωρίς στόχο</string>
+    <string name="program_status_no_runs">Δεν έχει εκτελεστεί ακόμη</string>
+    <string name="program_status_offline">Εκτός σύνδεσης</string>
+    <string name="program_status_open_steps">Ανοιχτά: %1$s</string>
+    <string name="program_status_outcome_at_count">%1$s στο %2$s</string>
+    <string name="program_status_progress_count">%1$s από %2$s</string>
+    <string name="program_status_progress_label">Πρόοδος: %1$s</string>
+    <string name="program_status_progress_unavailable">Η πρόοδος δεν είναι διαθέσιμη</string>
+    <string name="program_status_recent_steps">Ολοκληρώθηκαν σε %2$s ώρες: %1$s</string>
+    <string name="program_status_stopped">Διακόπηκε</string>
+    <string name="program_status_time_left">απομένουν περίπου %1$s</string>
+    <string name="program_status_unavailable">Η κατάσταση του προγράμματος δεν είναι διαθέσιμη</string>
+    <string name="program_status_waiting">Σε αναμονή</string>
+    <string name="program_status_working">Εργάζεται</string>
     <string name="promoted_locations">Προωθούμενες τοποθεσίες</string>
     <string name="provide_intro_bullet_devices">Επιτρέψτε στις συσκευές σας να μοιράζονται το διαδίκτυο μεταξύ τους</string>
     <string name="provide_intro_bullet_people">Μοιραστείτε το διαδίκτυό σας με άλλους ανθρώπους ❤️</string>
@@ -2793,6 +2817,22 @@
     <plurals name="plus_n_more">
         <item quantity="one">+ %1$d ακόμη</item>
         <item quantity="other">+ %1$d ακόμη</item>
+    </plurals>
+    <plurals name="program_status_agents_running">
+        <item quantity="one">Εκτελείται %1$d πράκτορας</item>
+        <item quantity="other">Εκτελούνται %1$d πράκτορες</item>
+    </plurals>
+    <plurals name="program_status_attention_requests">
+        <item quantity="one">Χρειάζεται την προσοχή σας, %1$d αίτημα</item>
+        <item quantity="other">Χρειάζεται την προσοχή σας, %1$d αιτήματα</item>
+    </plurals>
+    <plurals name="program_status_extra_runs">
+        <item quantity="one">+%1$d εκτέλεση</item>
+        <item quantity="other">+%1$d εκτελέσεις</item>
+    </plurals>
+    <plurals name="program_status_steps_done">
+        <item quantity="one">Ολοκληρώθηκαν %1$s από %2$d βήμα</item>
+        <item quantity="other">Ολοκληρώθηκαν %1$s από %2$d βήματα</item>
     </plurals>
     <plurals name="provider_count">
         <item quantity="one">%1$d πάροχος</item>

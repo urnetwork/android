@@ -1822,6 +1822,30 @@
     <string name="processing_payment">Zpracovává se platba</string>
     <string name="processing_subscription_balance">Zpracování zůstatku předplatného...</string>
     <string name="profile">Profil</string>
+    <string name="program_status_active_time">aktivní %1$s</string>
+    <string name="program_status_completed">Dokončeno</string>
+    <string name="program_status_count_with_unit">%1$s %2$s</string>
+    <string name="program_status_ended">Ukončeno</string>
+    <string name="program_status_failed">Selhalo</string>
+    <string name="program_status_failed_count">Selhání: %1$s</string>
+    <string name="program_status_idle">Nečinný</string>
+    <string name="program_status_loading">Načítá se stav programu</string>
+    <string name="program_status_needs_you">Vyžaduje vaši pozornost (%1$s)</string>
+    <string name="program_status_no_end">bez určeného konce</string>
+    <string name="program_status_no_goal">Bez cíle</string>
+    <string name="program_status_no_runs">Zatím bez spuštění</string>
+    <string name="program_status_offline">Offline</string>
+    <string name="program_status_open_steps">Otevřeno: %1$s</string>
+    <string name="program_status_outcome_at_count">%1$s při %2$s</string>
+    <string name="program_status_progress_count">%1$s z %2$s</string>
+    <string name="program_status_progress_label">Průběh: %1$s</string>
+    <string name="program_status_progress_unavailable">Průběh není k dispozici</string>
+    <string name="program_status_recent_steps">Dokončeno za %2$s h: %1$s</string>
+    <string name="program_status_stopped">Zastaveno</string>
+    <string name="program_status_time_left">zbývá asi %1$s</string>
+    <string name="program_status_unavailable">Stav programu není k dispozici</string>
+    <string name="program_status_waiting">Čeká se</string>
+    <string name="program_status_working">Pracuje</string>
     <string name="promoted_locations">Propagované lokace</string>
     <string name="provide_intro_bullet_devices">Dovolte svým zařízením sdílet internet mezi sebou</string>
     <string name="provide_intro_bullet_people">Sdílejte svůj internet s dalšími lidmi ❤️</string>
@@ -2883,6 +2907,30 @@
         <item quantity="few">+ %1$d další</item>
         <item quantity="many">+ %1$d dalšího</item>
         <item quantity="other">+ %1$d dalších</item>
+    </plurals>
+    <plurals name="program_status_agents_running">
+        <item quantity="one">Běží %1$d agent</item>
+        <item quantity="few">Běží %1$d agenti</item>
+        <item quantity="many">Běží %1$d agentů</item>
+        <item quantity="other">Běží %1$d agentů</item>
+    </plurals>
+    <plurals name="program_status_attention_requests">
+        <item quantity="one">Vyžaduje vaši pozornost, %1$d požadavek</item>
+        <item quantity="few">Vyžaduje vaši pozornost, %1$d požadavky</item>
+        <item quantity="many">Vyžaduje vaši pozornost, %1$d požadavků</item>
+        <item quantity="other">Vyžaduje vaši pozornost, %1$d požadavků</item>
+    </plurals>
+    <plurals name="program_status_extra_runs">
+        <item quantity="one">+%1$d spuštění</item>
+        <item quantity="few">+%1$d spuštění</item>
+        <item quantity="many">+%1$d spuštění</item>
+        <item quantity="other">+%1$d spuštění</item>
+    </plurals>
+    <plurals name="program_status_steps_done">
+        <item quantity="one">Dokončeno %1$s z %2$d kroku</item>
+        <item quantity="few">Dokončeno %1$s ze %2$d kroků</item>
+        <item quantity="many">Dokončeno %1$s z %2$d kroků</item>
+        <item quantity="other">Dokončeno %1$s z %2$d kroků</item>
     </plurals>
     <plurals name="provider_count">
         <item quantity="one">%1$d poskytovatel</item>

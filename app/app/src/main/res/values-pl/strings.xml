@@ -1822,6 +1822,30 @@
     <string name="processing_payment">Przetwarzanie płatności</string>
     <string name="processing_subscription_balance">Przetwarzanie salda subskrypcji...</string>
     <string name="profile">Profil</string>
+    <string name="program_status_active_time">aktywny %1$s</string>
+    <string name="program_status_completed">Ukończono</string>
+    <string name="program_status_count_with_unit">%1$s %2$s</string>
+    <string name="program_status_ended">Zakończono</string>
+    <string name="program_status_failed">Niepowodzenie</string>
+    <string name="program_status_failed_count">Niepowodzenia: %1$s</string>
+    <string name="program_status_idle">Bezczynny</string>
+    <string name="program_status_loading">Wczytywanie stanu programu</string>
+    <string name="program_status_needs_you">Wymaga Twojej uwagi (%1$s)</string>
+    <string name="program_status_no_end">nie określono końca</string>
+    <string name="program_status_no_goal">Brak celu</string>
+    <string name="program_status_no_runs">Brak uruchomień</string>
+    <string name="program_status_offline">Offline</string>
+    <string name="program_status_open_steps">Otwarte: %1$s</string>
+    <string name="program_status_outcome_at_count">%1$s przy %2$s</string>
+    <string name="program_status_progress_count">%1$s z %2$s</string>
+    <string name="program_status_progress_label">Postęp: %1$s</string>
+    <string name="program_status_progress_unavailable">Postęp jest niedostępny</string>
+    <string name="program_status_recent_steps">Ukończone w ciągu %2$s godz.: %1$s</string>
+    <string name="program_status_stopped">Zatrzymano</string>
+    <string name="program_status_time_left">pozostało około %1$s</string>
+    <string name="program_status_unavailable">Stan programu jest niedostępny</string>
+    <string name="program_status_waiting">Oczekuje</string>
+    <string name="program_status_working">Pracuje</string>
     <string name="promoted_locations">Promowane lokalizacje</string>
     <string name="provide_intro_bullet_devices">Pozwól swoim urządzeniom dzielić się internetem</string>
     <string name="provide_intro_bullet_people">Dziel się internetem z innymi ludźmi ❤️</string>
@@ -2883,6 +2907,30 @@
         <item quantity="few">+ jeszcze %1$d</item>
         <item quantity="many">+ jeszcze %1$d</item>
         <item quantity="other">+ jeszcze %1$d</item>
+    </plurals>
+    <plurals name="program_status_agents_running">
+        <item quantity="one">Działa %1$d agent</item>
+        <item quantity="few">Działa %1$d agentów</item>
+        <item quantity="many">Działa %1$d agentów</item>
+        <item quantity="other">Działa %1$d agentów</item>
+    </plurals>
+    <plurals name="program_status_attention_requests">
+        <item quantity="one">Wymaga Twojej uwagi, %1$d prośba</item>
+        <item quantity="few">Wymaga Twojej uwagi, %1$d prośby</item>
+        <item quantity="many">Wymaga Twojej uwagi, %1$d próśb</item>
+        <item quantity="other">Wymaga Twojej uwagi, %1$d próśb</item>
+    </plurals>
+    <plurals name="program_status_extra_runs">
+        <item quantity="one">+%1$d uruchomienie</item>
+        <item quantity="few">+%1$d uruchomienia</item>
+        <item quantity="many">+%1$d uruchomień</item>
+        <item quantity="other">+%1$d uruchomień</item>
+    </plurals>
+    <plurals name="program_status_steps_done">
+        <item quantity="one">Ukończono %1$s z %2$d kroku</item>
+        <item quantity="few">Ukończono %1$s z %2$d kroków</item>
+        <item quantity="many">Ukończono %1$s z %2$d kroków</item>
+        <item quantity="other">Ukończono %1$s z %2$d kroków</item>
     </plurals>
     <plurals name="provider_count">
         <item quantity="one">%1$d dostawca</item>

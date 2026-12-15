@@ -1822,6 +1822,30 @@
     <string name="processing_payment">正在处理付款</string>
     <string name="processing_subscription_balance">正在处理订阅余额...</string>
     <string name="profile">个人资料</string>
+    <string name="program_status_active_time">%1$s活跃</string>
+    <string name="program_status_completed">已完成</string>
+    <string name="program_status_count_with_unit">%1$s%2$s</string>
+    <string name="program_status_ended">已结束</string>
+    <string name="program_status_failed">运行失败</string>
+    <string name="program_status_failed_count">失败：%1$s</string>
+    <string name="program_status_idle">空闲</string>
+    <string name="program_status_loading">正在加载程序状态</string>
+    <string name="program_status_needs_you">需要你处理（%1$s）</string>
+    <string name="program_status_no_end">没有设定结束条件</string>
+    <string name="program_status_no_goal">无目标</string>
+    <string name="program_status_no_runs">尚未运行</string>
+    <string name="program_status_offline">离线</string>
+    <string name="program_status_open_steps">未完成：%1$s</string>
+    <string name="program_status_outcome_at_count">%2$s 时%1$s</string>
+    <string name="program_status_progress_count">%1$s/%2$s</string>
+    <string name="program_status_progress_label">进度：%1$s</string>
+    <string name="program_status_progress_unavailable">进度不可用</string>
+    <string name="program_status_recent_steps">%2$s 小时内完成：%1$s</string>
+    <string name="program_status_stopped">已停止</string>
+    <string name="program_status_time_left">约剩 %1$s</string>
+    <string name="program_status_unavailable">程序状态不可用</string>
+    <string name="program_status_waiting">等待中</string>
+    <string name="program_status_working">正在工作</string>
     <string name="promoted_locations">推荐地点</string>
     <string name="provide_intro_bullet_devices">允许您的设备彼此共享网络</string>
     <string name="provide_intro_bullet_people">与他人共享您的网络 ❤️</string>
@@ -2748,6 +2772,18 @@
     </plurals>
     <plurals name="plus_n_more">
         <item quantity="other">+ 另外 %1$d 个</item>
+    </plurals>
+    <plurals name="program_status_agents_running">
+        <item quantity="other">%1$d 个代理正在运行</item>
+    </plurals>
+    <plurals name="program_status_attention_requests">
+        <item quantity="other">有 %1$d 个请求需要你处理</item>
+    </plurals>
+    <plurals name="program_status_extra_runs">
+        <item quantity="other">+%1$d 次运行</item>
+    </plurals>
+    <plurals name="program_status_steps_done">
+        <item quantity="other">已完成 %1$s 步，共 %2$d 步</item>
     </plurals>
     <plurals name="provider_count">
         <item quantity="other">%1$d 个提供商</item>

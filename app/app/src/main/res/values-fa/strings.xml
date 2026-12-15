@@ -1822,6 +1822,30 @@
     <string name="processing_payment">در حال پردازش پرداخت</string>
     <string name="processing_subscription_balance">در حال پردازش موجودی اشتراک...</string>
     <string name="profile">نمایه</string>
+    <string name="program_status_active_time">فعال در %1$s</string>
+    <string name="program_status_completed">تکمیل شد</string>
+    <string name="program_status_count_with_unit">%1$s %2$s</string>
+    <string name="program_status_ended">پایان یافت</string>
+    <string name="program_status_failed">ناموفق بود</string>
+    <string name="program_status_failed_count">ناموفق: %1$s</string>
+    <string name="program_status_idle">بیکار</string>
+    <string name="program_status_loading">در حال بارگیری وضعیت برنامه</string>
+    <string name="program_status_needs_you">به توجه شما نیاز دارد (%1$s)</string>
+    <string name="program_status_no_end">پایانی تعیین نشده است</string>
+    <string name="program_status_no_goal">بدون هدف</string>
+    <string name="program_status_no_runs">هنوز اجرایی انجام نشده است</string>
+    <string name="program_status_offline">آفلاین</string>
+    <string name="program_status_open_steps">باز: %1$s</string>
+    <string name="program_status_outcome_at_count">%1$s در %2$s</string>
+    <string name="program_status_progress_count">%1$s از %2$s</string>
+    <string name="program_status_progress_label">پیشرفت: %1$s</string>
+    <string name="program_status_progress_unavailable">پیشرفت در دسترس نیست</string>
+    <string name="program_status_recent_steps">انجام‌شده در %2$s ساعت: %1$s</string>
+    <string name="program_status_stopped">متوقف شد</string>
+    <string name="program_status_time_left">حدود %1$s باقی مانده</string>
+    <string name="program_status_unavailable">وضعیت برنامه در دسترس نیست</string>
+    <string name="program_status_waiting">در انتظار</string>
+    <string name="program_status_working">در حال کار</string>
     <string name="promoted_locations">مکان‌های ویژه</string>
     <string name="provide_intro_bullet_devices">اجازه دهید دستگاه‌هایتان اینترنت را با یکدیگر به اشتراک بگذارند</string>
     <string name="provide_intro_bullet_people">اینترنت خود را با دیگران به اشتراک بگذارید ❤️</string>
@@ -2793,6 +2817,22 @@
     <plurals name="plus_n_more">
         <item quantity="one">+ %1$d مورد دیگر</item>
         <item quantity="other">+ %1$d مورد دیگر</item>
+    </plurals>
+    <plurals name="program_status_agents_running">
+        <item quantity="one">%1$d عامل در حال اجراست</item>
+        <item quantity="other">%1$d عامل در حال اجرا هستند</item>
+    </plurals>
+    <plurals name="program_status_attention_requests">
+        <item quantity="one">به توجه شما نیاز دارد، %1$d درخواست</item>
+        <item quantity="other">به توجه شما نیاز دارد، %1$d درخواست</item>
+    </plurals>
+    <plurals name="program_status_extra_runs">
+        <item quantity="one">+%1$d اجرا</item>
+        <item quantity="other">+%1$d اجرا</item>
+    </plurals>
+    <plurals name="program_status_steps_done">
+        <item quantity="one">%1$s از %2$d مرحله انجام شد</item>
+        <item quantity="other">%1$s از %2$d مرحله انجام شد</item>
     </plurals>
     <plurals name="provider_count">
         <item quantity="one">%1$d ارائه‌دهنده</item>

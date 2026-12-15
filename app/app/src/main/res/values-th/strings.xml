@@ -1822,6 +1822,30 @@
     <string name="processing_payment">กำลังดำเนินการชำระเงิน</string>
     <string name="processing_subscription_balance">กำลังประมวลผลยอดเงินสำหรับการสมัครสมาชิก...</string>
     <string name="profile">โปรไฟล์</string>
+    <string name="program_status_active_time">ทำงานล่าสุด %1$s</string>
+    <string name="program_status_completed">เสร็จสมบูรณ์</string>
+    <string name="program_status_count_with_unit">%1$s %2$s</string>
+    <string name="program_status_ended">สิ้นสุดแล้ว</string>
+    <string name="program_status_failed">ล้มเหลว</string>
+    <string name="program_status_failed_count">ล้มเหลว: %1$s</string>
+    <string name="program_status_idle">ไม่ได้ทำงาน</string>
+    <string name="program_status_loading">กำลังโหลดสถานะโปรแกรม</string>
+    <string name="program_status_needs_you">ต้องการให้คุณดำเนินการ (%1$s)</string>
+    <string name="program_status_no_end">ไม่ได้กำหนดจุดสิ้นสุด</string>
+    <string name="program_status_no_goal">ไม่มีเป้าหมาย</string>
+    <string name="program_status_no_runs">ยังไม่เคยทำงาน</string>
+    <string name="program_status_offline">ออฟไลน์</string>
+    <string name="program_status_open_steps">ยังไม่เสร็จ: %1$s</string>
+    <string name="program_status_outcome_at_count">%1$s ที่ %2$s</string>
+    <string name="program_status_progress_count">%1$s จาก %2$s</string>
+    <string name="program_status_progress_label">ความคืบหน้า: %1$s</string>
+    <string name="program_status_progress_unavailable">ไม่สามารถดูความคืบหน้าได้</string>
+    <string name="program_status_recent_steps">เสร็จใน %2$s ชม.: %1$s</string>
+    <string name="program_status_stopped">หยุดแล้ว</string>
+    <string name="program_status_time_left">เหลือประมาณ %1$s</string>
+    <string name="program_status_unavailable">สถานะโปรแกรมไม่พร้อมใช้งาน</string>
+    <string name="program_status_waiting">กำลังรอ</string>
+    <string name="program_status_working">กำลังทำงาน</string>
     <string name="promoted_locations">พื้นที่ที่ได้รับการโปรโมท</string>
     <string name="provide_intro_bullet_devices">ให้อุปกรณ์ของคุณแชร์อินเทอร์เน็ตกันเอง</string>
     <string name="provide_intro_bullet_people">แชร์อินเทอร์เน็ตของคุณกับผู้อื่น ❤️</string>
@@ -2748,6 +2772,18 @@
     </plurals>
     <plurals name="plus_n_more">
         <item quantity="other">+ อีก %1$d รายการ</item>
+    </plurals>
+    <plurals name="program_status_agents_running">
+        <item quantity="other">เอเจนต์กำลังทำงาน %1$d ตัว</item>
+    </plurals>
+    <plurals name="program_status_attention_requests">
+        <item quantity="other">ต้องการให้คุณดำเนินการ %1$d คำขอ</item>
+    </plurals>
+    <plurals name="program_status_extra_runs">
+        <item quantity="other">+%1$d การเรียกใช้</item>
+    </plurals>
+    <plurals name="program_status_steps_done">
+        <item quantity="other">เสร็จแล้ว %1$s จาก %2$d ขั้นตอน</item>
     </plurals>
     <plurals name="provider_count">
         <item quantity="other">%1$d ผู้ให้บริการ</item>
