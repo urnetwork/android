@@ -2,6 +2,7 @@ package com.bringyour.network.ui.login
 
 import com.bringyour.network.LoginClientCompletion
 import com.bringyour.network.ui.shared.models.ApiErrorClassifier
+import com.bringyour.network.ui.shared.models.apiFailureHoldMillis
 
 /** What networkCreate answered, read off the sdk's result. */
 sealed class CreateNetworkAnswer {
@@ -92,7 +93,25 @@ internal interface CreateNetworkSession<A> {
  * network, then signs this device in to it. Its line is null while there is
  * nothing to say.
  *
- * Not thread safe: driven from the main thread.
+ * - Once the network is created, Continue only signs in again with its token
+ *   (android audit AND-1). The create's idempotency key was retired by its
+ *   success, so a second create would be a new sign-up, which the server
+ *   refuses for the person's own account (the name is taken).
+ * - A create whose outcome is unknown (Sdk.ApiErrorKindOutcomeUnknown or
+ *   InProgress) says it couldn't confirm the account was created (AND-2).
+ *   Continue again with the same details resumes it: the sdk resends the first
+ *   request with its key for a few minutes, and the server answers with what
+ *   the first copy did. While the first copy may still run (in progress), and
+ *   while the server is busy (retry shortly), Continue waits a few seconds.
+ * - A refusal after an unknown outcome may be about the person's own new
+ *   account (after the sdk's resume window, a create is a new sign-up), so the
+ *   discovery sign-in checks the identity first: an account that signs in
+ *   with a password goes to that sign-in, a single sign-on account signs in,
+ *   a wallet signs again. Only when no account has the identity is the
+ *   refusal shown.
+ *
+ * Times come from `nowMillis` so tests inject the clock. Not thread safe:
+ * driven from the main thread.
  */
 internal class CreateNetworkFlow<A>(
     private val session: CreateNetworkSession<A>,
@@ -120,8 +139,17 @@ internal class CreateNetworkFlow<A>(
     var line: CreateNetworkLine? = null
         private set
 
+    // the created network's token: Continue signs in with it, and never creates again
+    private var createdByJwt: String? = null
+
+    // a create's outcome was unknown on this screen, so a refusal may be about its account
+    private var outcomeWasUnknown = false
+
+    // Continue waits until then: a first copy may still run, or the server is busy
+    private var holdUntilMillis: Long? = null
+
     /** Milliseconds until Continue may run again, null when it may now. */
-    fun holdWaitMillis(): Long? = null
+    fun holdWaitMillis(): Long? = holdUntilMillis?.let { it - nowMillis() }?.takeIf { 0 < it }
 
     /** The form changed: its line goes. */
     fun clearLine() {
@@ -131,21 +159,34 @@ internal class CreateNetworkFlow<A>(
         }
     }
 
-    /** Continue, with the form's details as `args` reads them. */
+    /**
+     * Continue, with the form's details as `args` reads them: the create, or,
+     * once the network exists, only the sign-in to it.
+     */
     fun continueTapped(args: () -> A) {
-        if (inProgress) {
+        if (inProgress || holdWaitMillis() != null) {
             return
         }
         line = null
         inProgress = true
         changed()
-        session.create(args()) { answer -> answered(answer) }
+        createdByJwt?.let { byJwt ->
+            authenticate(byJwt)
+            return
+        }
+        val createArgs = args()
+        session.create(createArgs) { answer -> answered(createArgs, answer) }
     }
 
-    private fun answered(answer: CreateNetworkAnswer) {
+    private fun answered(args: A, answer: CreateNetworkAnswer) {
         when (answer) {
-            is CreateNetworkAnswer.Created -> authenticate(answer.byJwt)
+            is CreateNetworkAnswer.Created -> {
+                outcomeWasUnknown = false
+                createdByJwt = answer.byJwt
+                authenticate(answer.byJwt)
+            }
             is CreateNetworkAnswer.VerificationRequired -> {
+                outcomeWasUnknown = false
                 inProgress = false
                 val userAuth = answer.userAuth
                 if (userAuth == null) {
@@ -156,9 +197,49 @@ internal class CreateNetworkFlow<A>(
                     onVerificationRequired(userAuth, answer.sendError)
                 }
             }
-            is CreateNetworkAnswer.Refused -> fail(CreateNetworkLine.Refused(answer.code, answer.message))
-            is CreateNetworkAnswer.CallFailed -> fail(CreateNetworkLine.CallFailed(answer.error))
+            is CreateNetworkAnswer.Refused -> if (outcomeWasUnknown) {
+                discover(args, answer)
+            } else {
+                fail(CreateNetworkLine.Refused(answer.code, answer.message))
+            }
+            is CreateNetworkAnswer.CallFailed -> {
+                val failure = classifier.classify(answer.error)
+                holdUntilMillis = apiFailureHoldMillis(failure).takeIf { 0 < it }?.let { nowMillis() + it }
+                when {
+                    failure?.outcomeUnknown == true -> {
+                        outcomeWasUnknown = true
+                        fail(CreateNetworkLine.OutcomeUnknown)
+                    }
+                    failure?.retryShortly == true -> fail(CreateNetworkLine.Busy)
+                    else -> fail(CreateNetworkLine.CallFailed(answer.error))
+                }
+            }
             CreateNetworkAnswer.NoAnswer -> fail(CreateNetworkLine.Generic)
+        }
+    }
+
+    // a refusal after an unknown outcome: whose account is it?
+    private fun discover(args: A, refused: CreateNetworkAnswer.Refused) {
+        session.discover(args) { discovery ->
+            outcomeWasUnknown = false
+            when (discovery) {
+                is CreateNetworkDiscovery.PasswordSignIn -> {
+                    fail(CreateNetworkLine.AccountMayExist)
+                    onPasswordSignIn(discovery.userAuth)
+                }
+                is CreateNetworkDiscovery.SignedIn -> {
+                    createdByJwt = discovery.byJwt
+                    authenticate(discovery.byJwt)
+                }
+                CreateNetworkDiscovery.AccountExists -> fail(CreateNetworkLine.AccountMayExist)
+                CreateNetworkDiscovery.WalletSignIn -> fail(CreateNetworkLine.WalletSignInAgain)
+                CreateNetworkDiscovery.NoAccount -> fail(CreateNetworkLine.Refused(refused.code, refused.message))
+                CreateNetworkDiscovery.Unknown -> {
+                    // still can't tell: the next refusal is checked again
+                    outcomeWasUnknown = true
+                    fail(CreateNetworkLine.AccountMayExist)
+                }
+            }
         }
     }
 

@@ -380,7 +380,10 @@
     <string name="create_account">Create account</string>
     <string name="create_account_2">Create Account</string>
     <string name="create_instant_account">Create Instant Account</string>
+    <string name="create_network_account_may_exist">Your account may already have been created. Sign in to continue before creating it again.</string>
     <string name="create_network_error">Something went wrong. Try again.</string>
+    <string name="create_network_outcome_unknown">We couldn\'t confirm your account was created. Tap Continue again without changing anything: if it was created, you\'ll be signed in to it.</string>
+    <string name="create_network_wallet_sign_in_again">Your account may already have been created. Sign in with your wallet again to continue.</string>
     <string name="crypto_does_not_renew">Does not renew. Pay again when it ends.</string>
     <string name="crypto_fine_print_data">A one-time payment. The data stays valid for a year.</string>
     <string name="crypto_fine_print_yearly">A one-time payment for a year of Pro. It doesn\'t renew, and there\'s no free trial.</string>
@@ -1029,6 +1032,7 @@
     <string name="local_provider_safety_description">A local provider will run when you are connected to the network. There are over 30k providers today, and we have zero known security or ISP incidents. We value the ability for people to participate without issues, and have built the protocol to put safety first.</string>
     <string name="local_statistics">Local statistics</string>
     <string name="login_client_error">Something went wrong authenticating the client. Try again.</string>
+    <string name="login_client_outcome_unknown">We couldn\'t confirm this device was signed in. Try again.</string>
     <string name="login_error">Something went wrong. Try again.</string>
     <string name="login_error_auth_allowed">Please login with one of: %1$s.</string>
     <string name="login_password_header">It\'s nice to\nsee you again</string>

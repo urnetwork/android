@@ -2,6 +2,7 @@ package com.bringyour.network.ui.login
 
 import android.content.Context
 import android.net.Uri
+import android.widget.Toast
 import com.bringyour.network.ui.connection_region.CantReachPrompt
 import com.bringyour.network.ui.components.tabletForm
 import androidx.compose.animation.AnimatedVisibility
@@ -58,6 +59,7 @@ import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.navigation.NavController
 import androidx.navigation.compose.rememberNavController
+import com.bringyour.sdk.AuthLoginArgs
 import com.bringyour.sdk.NetworkCreateArgs
 import com.bringyour.sdk.NetworkCreateResult
 import com.bringyour.sdk.Sdk
@@ -272,6 +274,7 @@ fun LoginCreateNetwork(
         navController.navigate(verifyRoute(userAuth, sendError))
     }
     flow.onPasswordSignIn = { userAuth ->
+        Toast.makeText(context, context.getString(R.string.create_network_account_may_exist), Toast.LENGTH_LONG).show()
         navController.navigate("login-password/${Uri.encode(userAuth)}")
     }
     flow.onClientFailed = {
@@ -281,6 +284,14 @@ fun LoginCreateNetwork(
     }
     @Suppress("UNUSED_VARIABLE") val observedFlowVersion = flowVersion
     val inProgress = flow.inProgress
+    // a first copy that may still run, or a busy server: Continue waits a few seconds
+    val held = flow.holdWaitMillis() != null
+    LaunchedEffect(flowVersion) {
+        flow.holdWaitMillis()?.let { wait ->
+            delay(wait)
+            flowVersion += 1
+        }
+    }
 
     // This is intentionally a plain `val`, recomputed on every recomposition,
     // and not wrapped in `remember { derivedStateOf { ... } }`.
@@ -339,7 +350,7 @@ fun LoginCreateNetwork(
     val createNetworkError = flow.line?.let { createNetworkLineText(context, it, params, createNetworkErrorMsg) }
 
     val createNetwork: () -> Unit = createNetwork@{
-        if (!isBtnEnabled || inProgress) {
+        if (!isBtnEnabled || inProgress || held) {
             return@createNetwork
         }
         flow.continueTapped {
@@ -438,7 +449,7 @@ fun LoginCreateNetwork(
                     setTermsAgreed = setTermsAgreed,
                     productUpdates = productUpdates,
                     setProductUpdates = setProductUpdates,
-                    isBtnEnabled = isBtnEnabled,
+                    isBtnEnabled = isBtnEnabled && !held,
                     onCreateNetwork = {
                         createNetwork()
                     },
@@ -530,8 +541,49 @@ private class CreateNetworkAppSession(
         }
     }
 
+    /**
+     * The email-first sign-in's discovery for the sign-up's identity, on a
+     * sign-in request of its own, which a single sign-on account's sign-in
+     * then continues. A wallet's challenge was spent by the create, so only
+     * a new wallet sign-in can tell.
+     */
     override fun discover(args: NetworkCreateArgs, done: (CreateNetworkDiscovery) -> Unit) {
-        done(CreateNetworkDiscovery.Unknown)
+        val authArgs = AuthLoginArgs()
+        when (params) {
+            is LoginCreateNetworkParams.LoginCreateUserAuthParams -> authArgs.userAuth = args.userAuth
+            is LoginCreateNetworkParams.LoginCreateAuthJwtParams -> {
+                authArgs.authJwt = params.authJwt
+                authArgs.authJwtType = params.authJwtType
+            }
+            is LoginCreateNetworkParams.LoginCreateWalletParams -> {
+                done(CreateNetworkDiscovery.WalletSignIn)
+                return
+            }
+        }
+        val app = application
+        val request = app?.beginLoginRequest()
+        if (app == null || request == null) {
+            done(CreateNetworkDiscovery.Unknown)
+            return
+        }
+        createRequest = request
+        this.request = request
+        request.api.authLogin(authArgs) { result, err ->
+            app.dispatchLoginResult(request) {
+                val discovery = when {
+                    err != null || result == null || result.error != null -> CreateNetworkDiscovery.Unknown
+                    result.network?.byJwt?.isNotEmpty() == true -> CreateNetworkDiscovery.SignedIn(result.network.byJwt)
+                    result.authAllowed?.contains("password") == true ->
+                        CreateNetworkDiscovery.PasswordSignIn(authArgs.userAuth)
+                    result.authAllowed != null && 0 < result.authAllowed.len() -> CreateNetworkDiscovery.AccountExists
+                    else -> CreateNetworkDiscovery.NoAccount
+                }
+                scope.launch {
+                    if (!app.ownsLoginRequest(request)) return@launch
+                    done(discovery)
+                }
+            }
+        }
     }
 }
 
@@ -573,11 +625,12 @@ private fun createNetworkLineText(
         (params as? LoginCreateNetworkParams.LoginCreateWalletParams)?.manualWalletId,
     )?.let { bittensorSignatureMismatchText(context, it) }
         ?: signInRefusalMessage(context, line.code, line.message, generic)
-    is CreateNetworkLine.ClientFailed -> line.completion.message ?: generic
-    CreateNetworkLine.OutcomeUnknown,
-    CreateNetworkLine.Busy,
-    CreateNetworkLine.AccountMayExist,
-    CreateNetworkLine.WalletSignInAgain -> generic
+    // the client step's words: a refusal's, or the call's kind (authClientCallFailureWords)
+    is CreateNetworkLine.ClientFailed -> line.completion.message ?: context.getString(R.string.login_client_error)
+    CreateNetworkLine.OutcomeUnknown -> context.getString(R.string.create_network_outcome_unknown)
+    CreateNetworkLine.Busy -> context.getString(R.string.api_error_busy)
+    CreateNetworkLine.AccountMayExist -> context.getString(R.string.create_network_account_may_exist)
+    CreateNetworkLine.WalletSignInAgain -> context.getString(R.string.create_network_wallet_sign_in_again)
 }
 
 @Composable

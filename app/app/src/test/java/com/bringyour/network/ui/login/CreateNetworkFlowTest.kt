@@ -1,0 +1,306 @@
+package com.bringyour.network.ui.login
+
+import com.bringyour.network.LoginClientCompletion
+import com.bringyour.network.LoginStartupFailure
+import com.bringyour.network.R
+import com.bringyour.network.ui.shared.models.API_IN_PROGRESS_HOLD_MILLIS
+import com.bringyour.network.ui.shared.models.API_RETRY_SHORTLY_HOLD_MILLIS
+import com.bringyour.network.ui.shared.models.ApiErrorClassifier
+import com.bringyour.network.ui.shared.models.ApiFailure
+import com.bringyour.sdk.Sdk
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
+import org.junit.Test
+
+/**
+ * The sign-up screen's flow (android audit AND-1, AND-2; owner 2026-12-14).
+ *
+ * AND-1: once networkCreate made the network, a failed client step was
+ * retried by creating the network again, a new sign-up the server refuses
+ * for the person's own account; Continue must only sign in again.
+ *
+ * AND-2: a create whose answer was lost read as a plain failure, and the
+ * retry after the sdk's resume window was refused ("name not available")
+ * about the person's own account. An unknown outcome says it couldn't
+ * confirm, Continue resumes with the same details, a refusal after it is
+ * checked by the discovery sign-in, and a busy server or a first copy still
+ * running holds Continue.
+ *
+ * The session answers by hand and records its calls; the classifier stands
+ * in for the sdk's (its kinds are the sdk's inlined constants), so no native
+ * sdk loads. The clock is injected.
+ */
+class CreateNetworkFlowTest {
+
+    // answers in order; one not scripted is an empty answer, so a call the
+    // flow should not make shows in `calls` rather than as a crash
+    private class FakeSession : CreateNetworkSession<String> {
+        val calls = mutableListOf<String>()
+        val createAnswers = ArrayDeque<CreateNetworkAnswer>()
+        val authenticateAnswers = ArrayDeque<LoginClientCompletion>()
+        val discoveries = ArrayDeque<CreateNetworkDiscovery>()
+
+        override fun create(args: String, done: (CreateNetworkAnswer) -> Unit) {
+            calls += "create:$args"
+            done(createAnswers.removeFirstOrNull() ?: CreateNetworkAnswer.NoAnswer)
+        }
+
+        override fun authenticate(byJwt: String, done: (LoginClientCompletion) -> Unit) {
+            calls += "authenticate:$byJwt"
+            done(authenticateAnswers.removeFirstOrNull() ?: LoginClientCompletion.Failed(LoginStartupFailure.STALE_ATTEMPT))
+        }
+
+        override fun discover(args: String, done: (CreateNetworkDiscovery) -> Unit) {
+            calls += "discover:$args"
+            done(discoveries.removeFirstOrNull() ?: CreateNetworkDiscovery.Unknown)
+        }
+    }
+
+    private class Clock(var nowMillis: Long = 1_000_000L)
+
+    // the call errors, each the kind the sdk's classifier reads off its Go error
+    private val outcomeUnknown = Exception(
+        "the operation failed and may or may not have taken effect: 409 Conflict: " +
+            "{\"error\":\"A request with this idempotency key ended without an answer.\",\"code\":\"idempotency_outcome_unknown\"}"
+    )
+    private val inProgress = Exception(
+        "the operation failed and may or may not have taken effect: Post \"https://api.example/auth/network-create\": context deadline exceeded"
+    )
+    private val busy = Exception(
+        "503 Service Unavailable: {\"error\":\"Temporarily unavailable. Retry shortly with the same idempotency key.\",\"code\":\"idempotency_unavailable\"}"
+    )
+    private val offline = Exception("Post \"https://api.example/auth/network-create\": dial tcp 192.0.2.1:443: connect: network is unreachable")
+
+    private val classifier = ApiErrorClassifier { err ->
+        when (err) {
+            null -> null
+            outcomeUnknown -> ApiFailure(Sdk.ApiErrorKindOutcomeUnknown)
+            inProgress -> ApiFailure(Sdk.ApiErrorKindInProgress, 1_000)
+            busy -> ApiFailure(Sdk.ApiErrorKindRetryShortly, 1_000)
+            else -> ApiFailure(Sdk.ApiErrorKindFailed)
+        }
+    }
+
+    private val nameTaken = CreateNetworkAnswer.Refused("", "Network name not available.")
+
+    private fun flow(session: FakeSession, clock: Clock = Clock()) =
+        CreateNetworkFlow(session, classifier) { clock.nowMillis }
+
+    @Test
+    fun aFailedClientStepSignsInAgainAndNeverCreatesTheNetworkAgain() {
+        val session = FakeSession()
+        val flow = flow(session)
+        var signedIn = 0
+        flow.onSignedIn = { signedIn += 1 }
+        val failed = LoginClientCompletion.Failed(
+            LoginStartupFailure.AUTH_CLIENT_REQUEST_FAILED,
+            "We couldn't confirm this device was signed in. Try again.",
+        )
+        session.createAnswers += CreateNetworkAnswer.Created("network-jwt")
+        session.authenticateAnswers += failed
+        session.authenticateAnswers += LoginClientCompletion.Ready("client-1")
+
+        flow.continueTapped { "args" }
+        assertEquals(CreateNetworkLine.ClientFailed(failed), flow.line)
+        assertFalse(flow.inProgress)
+
+        flow.continueTapped { "args" }
+
+        assertEquals(
+            "a retry after the client step must not create the network again",
+            listOf("create:args", "authenticate:network-jwt", "authenticate:network-jwt"),
+            session.calls,
+        )
+        assertEquals(1, signedIn)
+        assertNull(flow.line)
+    }
+
+    @Test
+    fun aClientCallThatFailedIsWordedByItsKindNeverItsText() {
+        val text: (Int) -> String = { "string resource $it" }
+        assertEquals(
+            "string resource ${R.string.login_client_outcome_unknown}",
+            authClientCallFailureWords(outcomeUnknown, classifier, text),
+        )
+        assertEquals(
+            "string resource ${R.string.login_client_outcome_unknown}",
+            authClientCallFailureWords(inProgress, classifier, text),
+        )
+        assertEquals("string resource ${R.string.api_error_busy}", authClientCallFailureWords(busy, classifier, text))
+        assertEquals("string resource ${R.string.login_client_error}", authClientCallFailureWords(offline, classifier, text))
+    }
+
+    @Test
+    fun anUnknownOutcomeSaysItCouldNotConfirmAndContinueResumesTheSameSignUp() {
+        val session = FakeSession()
+        val flow = flow(session)
+        var signedIn = 0
+        flow.onSignedIn = { signedIn += 1 }
+        session.createAnswers += CreateNetworkAnswer.CallFailed(outcomeUnknown)
+        // the sdk resends the first request with its key: the server answers with the first copy's network
+        session.createAnswers += CreateNetworkAnswer.Created("network-jwt")
+        session.authenticateAnswers += LoginClientCompletion.Ready("client-1")
+
+        flow.continueTapped { "args" }
+
+        assertEquals(CreateNetworkLine.OutcomeUnknown, flow.line)
+        assertFalse(flow.inProgress)
+        assertNull("nothing holds a retry once no copy can still run", flow.holdWaitMillis())
+        assertEquals("nothing is sent again on its own", listOf("create:args"), session.calls)
+
+        flow.continueTapped { "args" }
+
+        assertEquals(listOf("create:args", "create:args", "authenticate:network-jwt"), session.calls)
+        assertEquals(1, signedIn)
+    }
+
+    @Test
+    fun aRefusalAfterAnUnknownOutcomeChecksTheAccountFirst() {
+        val session = FakeSession()
+        val flow = flow(session)
+        val passwordSignIns = mutableListOf<String>()
+        flow.onPasswordSignIn = { passwordSignIns += it }
+        session.createAnswers += CreateNetworkAnswer.CallFailed(outcomeUnknown)
+        // past the sdk's resume window the retry is a new sign-up, refused for the person's own network
+        session.createAnswers += nameTaken
+        session.discoveries += CreateNetworkDiscovery.PasswordSignIn("user@example.com")
+
+        flow.continueTapped { "args" }
+        flow.continueTapped { "args" }
+
+        assertEquals(listOf("create:args", "create:args", "discover:args"), session.calls)
+        assertEquals(CreateNetworkLine.AccountMayExist, flow.line)
+        assertEquals(listOf("user@example.com"), passwordSignIns)
+    }
+
+    @Test
+    fun aSingleSignOnAccountTheDiscoveryFindsSignsIn() {
+        val session = FakeSession()
+        val flow = flow(session)
+        var signedIn = 0
+        flow.onSignedIn = { signedIn += 1 }
+        session.createAnswers += CreateNetworkAnswer.CallFailed(outcomeUnknown)
+        session.createAnswers += nameTaken
+        session.discoveries += CreateNetworkDiscovery.SignedIn("found-jwt")
+        session.authenticateAnswers += LoginClientCompletion.Ready("client-1")
+
+        flow.continueTapped { "sso-args" }
+        flow.continueTapped { "sso-args" }
+
+        assertEquals(
+            listOf("create:sso-args", "create:sso-args", "discover:sso-args", "authenticate:found-jwt"),
+            session.calls,
+        )
+        assertEquals(1, signedIn)
+    }
+
+    @Test
+    fun aRefusalIsShownWhenNoAccountHasTheIdentity() {
+        val session = FakeSession()
+        val flow = flow(session)
+        session.createAnswers += CreateNetworkAnswer.CallFailed(outcomeUnknown)
+        session.createAnswers += nameTaken
+        session.discoveries += CreateNetworkDiscovery.NoAccount
+        session.createAnswers += nameTaken
+
+        flow.continueTapped { "args" }
+        flow.continueTapped { "args" }
+        assertEquals(CreateNetworkLine.Refused(nameTaken.code, nameTaken.message), flow.line)
+
+        // checked once: the next refusal is the server's own
+        flow.continueTapped { "args" }
+        assertEquals(listOf("create:args", "create:args", "discover:args", "create:args"), session.calls)
+        assertEquals(CreateNetworkLine.Refused(nameTaken.code, nameTaken.message), flow.line)
+    }
+
+    @Test
+    fun aDiscoveryThatCannotTellNeverShowsTheRefusal() {
+        val session = FakeSession()
+        val flow = flow(session)
+        session.createAnswers += CreateNetworkAnswer.CallFailed(outcomeUnknown)
+        session.createAnswers += nameTaken
+        session.discoveries += CreateNetworkDiscovery.Unknown
+
+        flow.continueTapped { "args" }
+        flow.continueTapped { "args" }
+
+        assertEquals(CreateNetworkLine.AccountMayExist, flow.line)
+    }
+
+    @Test
+    fun aWalletSignUpSignsAgain() {
+        val session = FakeSession()
+        val flow = flow(session)
+        session.createAnswers += CreateNetworkAnswer.CallFailed(outcomeUnknown)
+        session.createAnswers += CreateNetworkAnswer.Refused("", "That signature was already used.")
+        session.discoveries += CreateNetworkDiscovery.WalletSignIn
+
+        flow.continueTapped { "wallet-args" }
+        flow.continueTapped { "wallet-args" }
+
+        assertEquals(CreateNetworkLine.WalletSignInAgain, flow.line)
+    }
+
+    @Test
+    fun aRefusalWithNoUnknownOutcomeBeforeItIsShownAsIs() {
+        val session = FakeSession()
+        val flow = flow(session)
+        session.createAnswers += nameTaken
+
+        flow.continueTapped { "args" }
+
+        assertEquals(listOf("create:args"), session.calls)
+        assertEquals(CreateNetworkLine.Refused(nameTaken.code, nameTaken.message), flow.line)
+    }
+
+    @Test
+    fun aBusyServerHoldsContinue() {
+        val session = FakeSession()
+        val clock = Clock()
+        val flow = flow(session, clock)
+        session.createAnswers += CreateNetworkAnswer.CallFailed(busy)
+        session.createAnswers += CreateNetworkAnswer.VerificationRequired("user@example.com", null)
+
+        flow.continueTapped { "args" }
+        assertEquals(CreateNetworkLine.Busy, flow.line)
+        assertEquals(API_RETRY_SHORTLY_HOLD_MILLIS, flow.holdWaitMillis())
+
+        flow.continueTapped { "args" }
+        assertEquals("a tap while the server is busy sends nothing", listOf("create:args"), session.calls)
+
+        clock.nowMillis += API_RETRY_SHORTLY_HOLD_MILLIS
+        assertNull(flow.holdWaitMillis())
+        flow.continueTapped { "args" }
+        assertEquals(listOf("create:args", "create:args"), session.calls)
+    }
+
+    @Test
+    fun aFirstCopyThatMayStillRunHoldsContinue() {
+        val session = FakeSession()
+        val clock = Clock()
+        val flow = flow(session, clock)
+        session.createAnswers += CreateNetworkAnswer.CallFailed(inProgress)
+
+        flow.continueTapped { "args" }
+
+        assertEquals(CreateNetworkLine.OutcomeUnknown, flow.line)
+        assertEquals(API_IN_PROGRESS_HOLD_MILLIS, flow.holdWaitMillis())
+        flow.continueTapped { "args" }
+        assertEquals(listOf("create:args"), session.calls)
+        assertTrue(flow.holdWaitMillis() != null)
+    }
+
+    @Test
+    fun aPlainFailureKeepsTheSdkWording() {
+        val session = FakeSession()
+        val flow = flow(session)
+        session.createAnswers += CreateNetworkAnswer.CallFailed(offline)
+
+        flow.continueTapped { "args" }
+
+        assertEquals(CreateNetworkLine.CallFailed(offline), flow.line)
+        assertNull(flow.holdWaitMillis())
+    }
+}
