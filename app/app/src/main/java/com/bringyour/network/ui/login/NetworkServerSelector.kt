@@ -47,6 +47,7 @@ import com.bringyour.network.ui.components.URDialog
 import com.bringyour.network.ui.components.URInlineErrorText
 import com.bringyour.network.ui.components.URTextInput
 import com.bringyour.network.ui.settings.VlessSettingsDialog
+import com.bringyour.network.ui.shared.models.ApiErrorClassifier
 import com.bringyour.network.ui.theme.FaintMark
 import com.bringyour.network.ui.theme.BlueMedium
 import com.bringyour.network.ui.theme.TextMuted
@@ -133,6 +134,18 @@ internal fun derivedServiceUrl(
     }
     return "$scheme://$serviceHostName"
 }
+
+/**
+ * The dialog's status line when switching the network space threw [err]
+ * (NetworkSpaceManager.updateNetworkSpace). `stringOf` reads a string
+ * resource with its format arguments, and `classifier` is the sdk's; tests
+ * pass their own.
+ */
+internal fun networkApiSwitchFailureText(
+    err: Exception,
+    stringOf: (Int, Array<out Any>) -> String,
+    @Suppress("UNUSED_PARAMETER") classifier: ApiErrorClassifier = ApiErrorClassifier.sdk,
+): String = stringOf(R.string.network_api_failed, arrayOf(err.message ?: "unknown error"))
 
 @Composable
 fun NetworkServerSelector(
@@ -265,7 +278,7 @@ fun NetworkServerSelector(
                 isPresenting = false
             } catch (e: Exception) {
                 Log.e(context.TAG, "Failed to switch Network API", e)
-                setStatus(context.getString(R.string.network_api_failed, e.message ?: "unknown error"))
+                setStatus(networkApiSwitchFailureText(e, { res, args -> context.getString(res, *args) }))
             }
         }
     )
