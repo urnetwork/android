@@ -19,8 +19,8 @@ enum class AutofillRefusal {
     // the request is this app's own
     OWN_APP,
 
-    // a native app: nothing yet ties an app to a site
-    // (question android-ui-autofill-native-apps)
+    // a native app: QD-1828 ties an app to a site through the picked
+    // login's site's Digital Asset Links, which is not built yet
     APP_NOT_VERIFIED,
 
     // a web page in a browser the settings do not trust

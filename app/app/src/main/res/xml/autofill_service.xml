@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Burner's autofill service (autofill/BurnerAutofillService). No settings
      activity and no compatibility-mode browsers: which browsers' web domains
-     it believes is AutofillSettings.trustedBrowsers (question
-     android-ui-autofill-trusted-browsers). -->
+     it believes is the pinned privileged-browser list (QD-1829,
+     res/raw/autofill_privileged_browsers.json). -->
 <autofill-service xmlns:android="http://schemas.android.com/apk/res/android" />

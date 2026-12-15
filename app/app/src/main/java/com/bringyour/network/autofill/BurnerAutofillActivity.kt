@@ -33,7 +33,7 @@ class BurnerAutofillActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setResult(RESULT_CANCELED)
-        val settings = viewModel.settings
+        val settings = autofillAppSettings(this)
         val structure = assistStructureOf(intent)
         if (structure == null) {
             finish()
@@ -47,7 +47,7 @@ class BurnerAutofillActivity : ComponentActivity() {
             return
         }
         val form = parse.form
-        viewModel.start(check.site, form.roles)
+        viewModel.start(check.site, form.roles, settings)
         val model = viewModel.model
         if (model == null) {
             finish()

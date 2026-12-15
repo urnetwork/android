@@ -28,12 +28,11 @@ class AutofillFillViewModel @Inject constructor(
     private val access: SidecarSdkAccess,
 ) : ViewModel() {
     private val worker = Executors.newSingleThreadExecutor { Thread(it, "burner-autofill") }
-    internal val settings = AutofillSettings.default()
     internal var model: AutofillFillModel<Sidecar>? = null
         private set
 
-    /** Fills [roles] for [site]. Once; a second call keeps the first fill. */
-    internal fun start(site: AutofillSite, roles: Set<AutofillRole>) {
+    /** Fills [roles] for [site] under [settings]. Once; a second call keeps the first fill. */
+    internal fun start(site: AutofillSite, roles: Set<AutofillRole>, settings: AutofillSettings) {
         if (model != null) {
             return
         }

@@ -1,8 +1,8 @@
 package com.bringyour.network.autofill
 
 /**
- * A browser whose reported web domain the fill believes (question
- * android-ui-autofill-trusted-browsers): its package and the SHA-256 of each
+ * A browser whose reported web domain the fill believes (QD-1829,
+ * AutofillPrivilegedBrowsers): its package and the SHA-256 of each
  * certificate that signs it now, as lowercase hex without separators. A
  * browser is believed only while every certificate signing it is one of
  * these.
@@ -17,10 +17,9 @@ data class AutofillTrustedBrowser(
  * defaults are [default]'s alone.
  */
 data class AutofillSettings(
-    // The browsers whose web domain a fill believes. None by default: which
-    // browsers, and from what source, is question
-    // android-ui-autofill-trusted-browsers, and until it is answered no web
-    // form is offered a fill.
+    // The browsers whose web domain a fill believes. None by default, so a
+    // fill given no list believes no browser; the app's settings
+    // (autofillAppSettings) carry QD-1829's pinned privileged-browser list.
     val trustedBrowsers: List<AutofillTrustedBrowser>,
     // The requesting window's views the parse reads. A window with more is
     // offered nothing: a form past this many views is not one the fill can

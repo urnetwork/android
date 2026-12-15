@@ -44,7 +44,7 @@ class BurnerAutofillService : AutofillService() {
     @Inject
     lateinit var gate: SidecarAppGate
 
-    private val settings = AutofillSettings.default()
+    private val settings by lazy { autofillAppSettings(this) }
 
     override fun onFillRequest(
         request: FillRequest,
