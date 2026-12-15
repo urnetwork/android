@@ -528,6 +528,8 @@
     <string name="burner_edit_message">メッセージを編集</string>
     <string name="burner_files_stay">一緒に届いたファイルは、まだ転送されません。</string>
     <string name="burner_fill_passwords">Burner でパスワードを自動入力</string>
+    <string name="burner_fill_passwords_turn_on">オンにする</string>
+    <string name="burner_fill_passwords_unsupported">このスマートフォンでは使用できません</string>
     <string name="burner_flag">フラグを付ける</string>
     <string name="burner_flagged">フラグ付き</string>
     <string name="burner_folder_archive">アーカイブ</string>

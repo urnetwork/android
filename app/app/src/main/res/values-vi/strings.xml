@@ -528,6 +528,8 @@
     <string name="burner_edit_message">Sửa thư</string>
     <string name="burner_files_stay">Các tệp đi kèm chưa được gửi theo.</string>
     <string name="burner_fill_passwords">Dùng Burner để điền mật khẩu</string>
+    <string name="burner_fill_passwords_turn_on">Bật</string>
+    <string name="burner_fill_passwords_unsupported">Không khả dụng trên điện thoại này</string>
     <string name="burner_flag">Gắn cờ</string>
     <string name="burner_flagged">Đã gắn cờ</string>
     <string name="burner_folder_archive">Lưu trữ</string>

@@ -528,6 +528,8 @@
     <string name="burner_edit_message">Editar mensagem</string>
     <string name="burner_files_stay">Os ficheiros que vieram com ela ainda não seguem.</string>
     <string name="burner_fill_passwords">Usar o Burner para preencher palavras-passe</string>
+    <string name="burner_fill_passwords_turn_on">Ativar</string>
+    <string name="burner_fill_passwords_unsupported">Indisponível neste telemóvel</string>
     <string name="burner_flag">Sinalizar</string>
     <string name="burner_flagged">Sinalizado</string>
     <string name="burner_folder_archive">Arquivo</string>

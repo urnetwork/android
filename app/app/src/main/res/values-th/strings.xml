@@ -528,6 +528,8 @@
     <string name="burner_edit_message">แก้ไขข้อความ</string>
     <string name="burner_files_stay">ไฟล์ที่มาพร้อมกันยังไม่ถูกส่งไปด้วย</string>
     <string name="burner_fill_passwords">ใช้ Burner กรอกรหัสผ่าน</string>
+    <string name="burner_fill_passwords_turn_on">เปิด</string>
+    <string name="burner_fill_passwords_unsupported">ไม่พร้อมใช้งานบนโทรศัพท์เครื่องนี้</string>
     <string name="burner_flag">ปักธง</string>
     <string name="burner_flagged">ปักธงไว้</string>
     <string name="burner_folder_archive">ที่เก็บถาวร</string>

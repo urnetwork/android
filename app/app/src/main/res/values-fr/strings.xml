@@ -528,6 +528,8 @@
     <string name="burner_edit_message">Modifier le message</string>
     <string name="burner_files_stay">Les fichiers joints ne partent pas encore avec lui.</string>
     <string name="burner_fill_passwords">Utiliser Burner pour remplir les mots de passe</string>
+    <string name="burner_fill_passwords_turn_on">Activer</string>
+    <string name="burner_fill_passwords_unsupported">Non disponible sur ce téléphone</string>
     <string name="burner_flag">Marquer d’un drapeau</string>
     <string name="burner_flagged">Marqué d’un drapeau</string>
     <string name="burner_folder_archive">Archives</string>

@@ -528,6 +528,8 @@
     <string name="burner_edit_message">संदेश बदलें</string>
     <string name="burner_files_stay">इसके साथ आई फ़ाइलें अभी साथ नहीं जातीं।</string>
     <string name="burner_fill_passwords">पासवर्ड भरने के लिए Burner का इस्तेमाल करें</string>
+    <string name="burner_fill_passwords_turn_on">चालू करें</string>
+    <string name="burner_fill_passwords_unsupported">इस फ़ोन पर उपलब्ध नहीं</string>
     <string name="burner_flag">फ़्लैग करें</string>
     <string name="burner_flagged">फ़्लैग किया गया</string>
     <string name="burner_folder_archive">संग्रह</string>

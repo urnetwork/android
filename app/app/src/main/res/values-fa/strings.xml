@@ -528,6 +528,8 @@
     <string name="burner_edit_message">ویرایش پیام</string>
     <string name="burner_files_stay">پرونده‌های همراه آن هنوز فرستاده نمی‌شوند.</string>
     <string name="burner_fill_passwords">پر کردن گذرواژه‌ها با Burner</string>
+    <string name="burner_fill_passwords_turn_on">روشن کردن</string>
+    <string name="burner_fill_passwords_unsupported">در این گوشی در دسترس نیست</string>
     <string name="burner_flag">پرچم زدن</string>
     <string name="burner_flagged">پرچم‌دار</string>
     <string name="burner_folder_archive">بایگانی</string>

@@ -263,15 +263,42 @@ class BurnerWiringTest {
         for (id in listOf("burner_inbox_name", "burner_inbox_in_all", "burner_inbox_notify")) {
             assertTrue(id, fields.contains("BurnerComingRow(titleId = R.string.$id)"))
         }
-        // the password manager (AN-8), another device's mail and the sync
-        // status (AN-16)
+        // another device's mail and the sync status (AN-16)
         val screen = source("ui/burner/BurnerHomeScreen.kt")
-        for (id in listOf("burner_fill_passwords", "burner_other_devices", "burner_sync_status")) {
+        for (id in listOf("burner_other_devices", "burner_sync_status")) {
             assertTrue(id, screen.contains("BurnerComingRow(titleId = R.string.$id)"))
         }
+        assertFalse(screen.contains("BurnerComingRow(titleId = R.string.burner_fill_passwords)"))
         val coming = between(source("ui/burner/BurnerComingScreen.kt"), "internal fun BurnerComingScreen(", "\n}\n")
         assertEquals(1, Regex("""onClick""").findAll(coming).count())
         assertTrue(coming.contains("IconButton(onClick = onBack)"))
+    }
+
+    @Test
+    fun whetherBurnerFillsPasswordsIsAndroidsSelectionReadAgainAtEachReturn() {
+        val screen = source("ui/burner/BurnerHomeScreen.kt")
+        assertTrue(screen.contains("BurnerFillPasswordsRow()"))
+        val row = source("ui/burner/BurnerFillRow.kt")
+        val state = between(row, "internal fun burnerFillStateOf(", "\n}\n")
+        assertTrue(state.contains("manager.isAutofillSupported, manager.hasEnabledAutofillServices()"))
+        val composable = between(row, "internal fun BurnerFillPasswordsRow(", "\n}\n")
+        // read on each resume and on the selection's result
+        assertTrue(composable.contains("LifecycleResumeEffect(context) {\n        state = burnerFillStateOf(context)"))
+        assertTrue(composable.contains("rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) {\n        state = burnerFillStateOf(context)"))
+        // Android's own selection, for this package, started for a result
+        assertTrue(composable.contains("Intent(Settings.ACTION_REQUEST_SET_AUTOFILL_SERVICE, Uri.parse(\"package:${'$'}{context.packageName}\"))"))
+        assertTrue(composable.contains("request.launch(intent)"))
+        // pressable only while Android fills with another app or none
+        assertTrue(composable.contains("if (state == BurnerFillState.OFF) Modifier.clickable(role = Role.Button, onClick = turnOn) else Modifier"))
+        assertEquals(1, Regex("""clickable\(""").findAll(composable).count())
+    }
+
+    @Test
+    fun theRowSaysOnOnlyWhileAndroidSaysBurnerIsTheOne() {
+        assertEquals(BurnerFillState.ON, burnerFillState(supported = true, selected = true))
+        assertEquals(BurnerFillState.OFF, burnerFillState(supported = true, selected = false))
+        assertEquals(BurnerFillState.UNSUPPORTED, burnerFillState(supported = false, selected = false))
+        assertEquals(BurnerFillState.UNSUPPORTED, burnerFillState(supported = false, selected = true))
     }
 
     @Test

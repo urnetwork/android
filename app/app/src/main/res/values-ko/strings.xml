@@ -528,6 +528,8 @@
     <string name="burner_edit_message">메시지 수정</string>
     <string name="burner_files_stay">함께 온 파일은 아직 전달되지 않습니다.</string>
     <string name="burner_fill_passwords">Burner로 비밀번호 자동 입력</string>
+    <string name="burner_fill_passwords_turn_on">켜기</string>
+    <string name="burner_fill_passwords_unsupported">이 휴대전화에서 사용할 수 없음</string>
     <string name="burner_flag">플래그 지정</string>
     <string name="burner_flagged">플래그 지정됨</string>
     <string name="burner_folder_archive">보관함</string>

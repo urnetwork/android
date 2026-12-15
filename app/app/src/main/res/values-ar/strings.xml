@@ -528,6 +528,8 @@
     <string name="burner_edit_message">تعديل الرسالة</string>
     <string name="burner_files_stay">الملفات التي جاءت معها لا تُرسل معها بعد.</string>
     <string name="burner_fill_passwords">استخدم Burner لملء كلمات المرور</string>
+    <string name="burner_fill_passwords_turn_on">تشغيل</string>
+    <string name="burner_fill_passwords_unsupported">غير متاح على هذا الهاتف</string>
     <string name="burner_flag">وضع علامة</string>
     <string name="burner_flagged">مميزة بعلامة</string>
     <string name="burner_folder_archive">الأرشيف</string>

@@ -528,6 +528,8 @@
     <string name="burner_edit_message">Edytuj wiadomość</string>
     <string name="burner_files_stay">Dołączone do niej pliki nie są jeszcze przesyłane.</string>
     <string name="burner_fill_passwords">Wypełniaj hasła za pomocą Burner</string>
+    <string name="burner_fill_passwords_turn_on">Włącz</string>
+    <string name="burner_fill_passwords_unsupported">Niedostępne na tym telefonie</string>
     <string name="burner_flag">Oflaguj</string>
     <string name="burner_flagged">Oflagowane</string>
     <string name="burner_folder_archive">Archiwum</string>

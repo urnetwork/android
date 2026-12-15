@@ -528,6 +528,8 @@
     <string name="burner_edit_message">Изменить письмо</string>
     <string name="burner_files_stay">Файлы, пришедшие с ним, пока не пересылаются.</string>
     <string name="burner_fill_passwords">Заполнять пароли с помощью Burner</string>
+    <string name="burner_fill_passwords_turn_on">Включить</string>
+    <string name="burner_fill_passwords_unsupported">Недоступно на этом телефоне</string>
     <string name="burner_flag">Пометить флажком</string>
     <string name="burner_flagged">Помечено флажком</string>
     <string name="burner_folder_archive">Архив</string>

@@ -528,6 +528,8 @@
     <string name="burner_edit_message">Bericht bewerken</string>
     <string name="burner_files_stay">De meegestuurde bestanden gaan nog niet mee.</string>
     <string name="burner_fill_passwords">Burner gebruiken om wachtwoorden in te vullen</string>
+    <string name="burner_fill_passwords_turn_on">Inschakelen</string>
+    <string name="burner_fill_passwords_unsupported">Niet beschikbaar op deze telefoon</string>
     <string name="burner_flag">Markeren</string>
     <string name="burner_flagged">Gemarkeerd</string>
     <string name="burner_folder_archive">Archief</string>

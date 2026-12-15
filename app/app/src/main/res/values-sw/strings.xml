@@ -528,6 +528,8 @@
     <string name="burner_edit_message">Hariri ujumbe</string>
     <string name="burner_files_stay">Faili zilizokuja nao bado hazitumwi pamoja.</string>
     <string name="burner_fill_passwords">Tumia Burner kujaza manenosiri</string>
+    <string name="burner_fill_passwords_turn_on">Washa</string>
+    <string name="burner_fill_passwords_unsupported">Haipatikani kwenye simu hii</string>
     <string name="burner_flag">Weka bendera</string>
     <string name="burner_flagged">Imewekwa alama</string>
     <string name="burner_folder_archive">Kumbukumbu</string>

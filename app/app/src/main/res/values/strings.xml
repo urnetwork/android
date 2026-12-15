@@ -532,6 +532,8 @@
     <string name="burner_edit_message">Edit message</string>
     <string name="burner_files_stay">The files that came with it don’t go along yet.</string>
     <string name="burner_fill_passwords">Use Burner to fill passwords</string>
+    <string name="burner_fill_passwords_turn_on">Turn on</string>
+    <string name="burner_fill_passwords_unsupported">Not available on this phone</string>
     <string name="burner_flag">Flag</string>
     <string name="burner_flagged">Flagged</string>
     <string name="burner_folder_archive">Archive</string>

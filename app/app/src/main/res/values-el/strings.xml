@@ -528,6 +528,8 @@
     <string name="burner_edit_message">Επεξεργασία μηνύματος</string>
     <string name="burner_files_stay">Τα αρχεία που ήρθαν μαζί του δεν στέλνονται ακόμη.</string>
     <string name="burner_fill_passwords">Συμπλήρωση κωδικών με το Burner</string>
+    <string name="burner_fill_passwords_turn_on">Ενεργοποίηση</string>
+    <string name="burner_fill_passwords_unsupported">Δεν είναι διαθέσιμο σε αυτό το τηλέφωνο</string>
     <string name="burner_flag">Σήμανση με σημαία</string>
     <string name="burner_flagged">Με σημαία</string>
     <string name="burner_folder_archive">Αρχείο</string>

@@ -528,6 +528,8 @@
     <string name="burner_edit_message">Upravit zprávu</string>
     <string name="burner_files_stay">Soubory, které s ní přišly, se zatím neposílají.</string>
     <string name="burner_fill_passwords">Vyplňovat hesla pomocí Burner</string>
+    <string name="burner_fill_passwords_turn_on">Zapnout</string>
+    <string name="burner_fill_passwords_unsupported">Na tomto telefonu není k dispozici</string>
     <string name="burner_flag">Označit vlaječkou</string>
     <string name="burner_flagged">Označeno vlaječkou</string>
     <string name="burner_folder_archive">Archiv</string>

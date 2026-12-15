@@ -528,6 +528,8 @@
     <string name="burner_edit_message">İletiyi düzenle</string>
     <string name="burner_files_stay">Onunla gelen dosyalar henüz birlikte gitmiyor.</string>
     <string name="burner_fill_passwords">Parolaları doldurmak için Burner’ı kullan</string>
+    <string name="burner_fill_passwords_turn_on">Aç</string>
+    <string name="burner_fill_passwords_unsupported">Bu telefonda kullanılamıyor</string>
     <string name="burner_flag">Bayrak ekle</string>
     <string name="burner_flagged">İşaretlendi</string>
     <string name="burner_folder_archive">Arşiv</string>

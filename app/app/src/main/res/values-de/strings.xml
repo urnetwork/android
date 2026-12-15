@@ -528,6 +528,8 @@
     <string name="burner_edit_message">Nachricht bearbeiten</string>
     <string name="burner_files_stay">Die mitgeschickten Dateien werden noch nicht weitergeleitet.</string>
     <string name="burner_fill_passwords">Passwörter mit Burner ausfüllen</string>
+    <string name="burner_fill_passwords_turn_on">Einschalten</string>
+    <string name="burner_fill_passwords_unsupported">Auf diesem Telefon nicht verfügbar</string>
     <string name="burner_flag">Markieren</string>
     <string name="burner_flagged">Markiert</string>
     <string name="burner_folder_archive">Archiv</string>

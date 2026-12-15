@@ -528,6 +528,8 @@
     <string name="burner_edit_message">编辑邮件</string>
     <string name="burner_files_stay">随它一起来的文件暂时不会一并转发。</string>
     <string name="burner_fill_passwords">使用 Burner 填充密码</string>
+    <string name="burner_fill_passwords_turn_on">开启</string>
+    <string name="burner_fill_passwords_unsupported">此手机不支持</string>
     <string name="burner_flag">加旗标</string>
     <string name="burner_flagged">已标旗</string>
     <string name="burner_folder_archive">归档</string>
