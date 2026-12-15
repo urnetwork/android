@@ -2,7 +2,6 @@ package com.bringyour.network.ui.login
 
 import android.content.Context
 import android.util.Log
-import com.bringyour.network.TAG
 import com.bringyour.network.ui.connection_region.CantReachPrompt
 import com.bringyour.sdk.AuthCodeLoginArgs
 import com.bringyour.network.ui.components.FoldSafeModalBottomSheet
@@ -40,6 +39,9 @@ import com.bringyour.network.ui.theme.TextMuted
 import com.bringyour.network.ui.theme.URNetworkTheme
 import com.bringyour.network.ui.theme.InkOnBright
 import kotlinx.coroutines.launch
+
+// the requester's lines keep the tag they logged under in the view model
+private const val TAG = "AuthCodeLoginSheetViewModel"
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
