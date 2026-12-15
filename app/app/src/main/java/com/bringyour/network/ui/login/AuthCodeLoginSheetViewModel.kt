@@ -63,6 +63,12 @@ typealias AuthCodeLoginFunction = (
  * The sign-in with an auth code sheet (AuthCodeLoginSheet): the code, its
  * sign-in, and the line for a sign-in that failed, which the sheet words.
  * Answers are handled on the main thread (viewModelScope).
+ *
+ * A sign-in whose outcome is unknown (the sdk's outcome_unknown or
+ * in_progress) may have used the code: a single-use code is then refused as
+ * used, and a multi-use one makes a second session (android audit AND-10).
+ * So the sheet says it couldn't confirm the sign-in and clears the code for
+ * a new one, rather than inviting the same code again.
  */
 @HiltViewModel
 class AuthCodeLoginSheetViewModel @Inject constructor(): ViewModel() {
@@ -109,9 +115,20 @@ class AuthCodeLoginSheetViewModel @Inject constructor(): ViewModel() {
 
                 viewModelScope.launch {
                     val line = when (answer) {
-                        is AuthCodeLoginAnswer.CallFailed -> AuthCodeLoginLine.CallFailed(answer.error)
+                        is AuthCodeLoginAnswer.CallFailed -> {
+                            val failure = classifier.classify(answer.error)
+                            when {
+                                failure?.outcomeUnknown == true -> AuthCodeLoginLine.OutcomeUnknown
+                                failure?.retryShortly == true -> AuthCodeLoginLine.Busy
+                                else -> AuthCodeLoginLine.CallFailed(answer.error)
+                            }
+                        }
                         is AuthCodeLoginAnswer.Refused -> AuthCodeLoginLine.Refused(answer.code, answer.message)
                         else -> null
+                    }
+                    if (line == AuthCodeLoginLine.OutcomeUnknown) {
+                        // the code may be spent: a new one signs in
+                        authCode = TextFieldValue()
                     }
                     if (line != null) {
                         authCodeLoginLine = line

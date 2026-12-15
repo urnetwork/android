@@ -244,6 +244,6 @@ internal fun authCodeLoginLineText(context: Context, line: AuthCodeLoginLine): S
     is AuthCodeLoginLine.CallFailed -> signInFailureMessage(context, line.error, null, null, context.getString(R.string.auth_code_error))
     is AuthCodeLoginLine.Refused -> signInFailureMessage(context, null, line.code, line.message, context.getString(R.string.auth_code_error))
     AuthCodeLoginLine.Generic -> context.getString(R.string.auth_code_error)
-    AuthCodeLoginLine.OutcomeUnknown,
-    AuthCodeLoginLine.Busy -> context.getString(R.string.auth_code_error)
+    AuthCodeLoginLine.OutcomeUnknown -> context.getString(R.string.auth_code_outcome_unknown)
+    AuthCodeLoginLine.Busy -> context.getString(R.string.api_error_busy)
 }

@@ -130,6 +130,7 @@
     <string name="auth_code_loading">Auth code loading</string>
     <string name="auth_code_login_button_text">Log in with Auth Code</string>
     <string name="auth_code_login_sheet_header">Auth code login</string>
+    <string name="auth_code_outcome_unknown">We couldn\'t confirm the sign-in. The code may have been used: get a new code and try again.</string>
     <string name="authentication">Authentication</string>
     <string name="authentication_code">Authentication code</string>
     <string name="authentication_code_input_placeholder">Enter your one-time auth code</string>
@@ -1862,6 +1863,7 @@
     <string name="wallet_none_no_payout">No payout wallet. Your earnings can\'t be paid out until you connect one.</string>
     <string name="wallet_not_retroactive">Connect a wallet to earn SN25α from the next epoch. Earlier epochs are not settled retroactively.</string>
     <string name="wallet_sign_in_method_added">Wallet sign-in method added</string>
+    <string name="wallet_sign_in_outcome_unknown">We couldn\'t confirm the sign-in. Sign with your wallet again.</string>
     <string name="welcome_offer_eyebrow">Welcome offer</string>
     <string name="welcome_to_urnetwork">Welcome to URnetwork</string>
     <string name="when_you_refer_a_friend">When you refer a friend:</string>

@@ -3,6 +3,7 @@ package com.bringyour.network.ui.login
 import android.util.Log
 import com.bringyour.network.LoginRequest
 import com.bringyour.network.MainApplication
+import com.bringyour.network.R
 import com.bringyour.network.ui.wallet.BittensorProof
 import com.bringyour.network.ui.wallet.BittensorProofFlow
 import com.bringyour.network.ui.wallet.BittensorProofRequest
@@ -153,6 +154,8 @@ class BittensorLoginController(
         // result.error.code (a 401 error otherwise)
         args.resultErrors = true
         api.authLogin(args) { result, err ->
+            // a sign-in whose outcome is unknown spent the challenge: sign again (AND-10)
+            val unknownOutcome = signInUnknownOutcomeLine(err, application.getString(R.string.wallet_sign_in_outcome_unknown))
             application.dispatchLoginResult(request) {
                 val next = bittensorLoginNext(
                     proof = proof,
@@ -175,7 +178,7 @@ class BittensorLoginController(
                             flow.openForWallet(next.walletId, BittensorWallets.PURPOSE_CREATE, next.address)
                                 ?.let { startSession(it) }
                         }
-                        is BittensorLoginNext.Failed -> setLoginError(next.message ?: defaultError())
+                        is BittensorLoginNext.Failed -> setLoginError(unknownOutcome ?: next.message ?: defaultError())
                         is BittensorLoginNext.SignatureMismatch -> setLoginError(signatureMismatchText(next.walletId))
                         else -> {}
                     }
