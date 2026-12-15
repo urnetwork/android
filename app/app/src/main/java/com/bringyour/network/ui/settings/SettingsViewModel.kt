@@ -582,14 +582,16 @@ class SettingsViewModel @Inject constructor(
             viewModelScope.launch {
                 _isAddingAuth.value = false
 
-                if (err != null) {
-                    onError(AddAuthRefusal(err.message ?: "Failed to add sign-in method"))
-                } else if (result?.error != null) {
-                    onError(AddAuthRefusal(result.error.message ?: "Failed to add sign-in method", result.error.code))
-                } else if (result != null) {
+                if (err == null && result != null && result.error == null) {
                     onSuccess()
                 } else {
-                    onError(AddAuthRefusal("Failed to add sign-in method"))
+                    val failure = signInMethodFailure(
+                        err,
+                        result?.error?.message,
+                        "Failed to add sign-in method",
+                        stringOf = { res -> context.getString(res) },
+                    )
+                    onError(AddAuthRefusal(failure.text, if (err == null) result?.error?.code else null))
                 }
             }
         } ?: run {
@@ -616,14 +618,16 @@ class SettingsViewModel @Inject constructor(
             viewModelScope.launch {
                 _isRemovingAuth.value = false
 
-                if (err != null) {
-                    onError(err.message ?: "Failed to remove sign-in method")
-                } else if (result?.error != null) {
-                    onError(result.error.message ?: "Failed to remove sign-in method")
-                } else if (result != null) {
+                if (err == null && result != null && result.error == null) {
                     onSuccess()
                 } else {
-                    onError("Failed to remove sign-in method")
+                    val failure = signInMethodFailure(
+                        err,
+                        result?.error?.message,
+                        "Failed to remove sign-in method",
+                        stringOf = { res -> context.getString(res) },
+                    )
+                    onError(failure.text)
                 }
             }
         } ?: run {
