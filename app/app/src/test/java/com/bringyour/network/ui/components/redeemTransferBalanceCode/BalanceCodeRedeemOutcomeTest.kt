@@ -1,5 +1,6 @@
 package com.bringyour.network.ui.components.redeemTransferBalanceCode
 
+import com.bringyour.sdk.Sdk
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Test
@@ -156,5 +157,17 @@ class BalanceCodeRedeemOutcomeTest {
             proQueuedText,
         )
         assertEquals("A year of Pro is yours.", message)
+    }
+
+    // an unknown redeem whose call ran nothing (the classification's errorKind,
+    // sdk B-6) says why; one that may have committed still asks to check the
+    // balance before trying again
+    @Test
+    fun anUnknownRedeemThatRanNothingSaysWhy() {
+        assertEquals(RedeemBalanceCodeFailure.Busy, redeemFailureForOutcome("unknown", Sdk.ApiErrorKindRetryShortly))
+        assertEquals(RedeemBalanceCodeFailure.SignInAgain, redeemFailureForOutcome("unknown", Sdk.ApiErrorKindNotSent))
+        for (kind in listOf(Sdk.ApiErrorKindOutcomeUnknown, Sdk.ApiErrorKindInProgress, Sdk.ApiErrorKindFailed, "")) {
+            assertEquals(kind, RedeemBalanceCodeFailure.Transport, redeemFailureForOutcome("unknown", kind))
+        }
     }
 }

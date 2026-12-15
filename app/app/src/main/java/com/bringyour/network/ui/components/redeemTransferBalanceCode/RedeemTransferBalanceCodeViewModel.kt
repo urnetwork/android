@@ -25,6 +25,12 @@ sealed class RedeemBalanceCodeFailure {
     /** No server answer (network failure, device/api not up). The redeem may have committed. */
     object Transport : RedeemBalanceCodeFailure()
 
+    /** The server could not take the redeem now (the sdk's retry_shortly): nothing ran. */
+    object Busy : RedeemBalanceCodeFailure()
+
+    /** The redeem was never sent, for want of the network credential (not_sent): nothing ran. */
+    object SignInAgain : RedeemBalanceCodeFailure()
+
     /**
      * The code is already redeemed by this network: a data code whose data is already
      * on the balance (the sdk's already_redeemed).
@@ -125,11 +131,13 @@ internal fun balanceCodeRedeemedMessage(
 /**
  * The UI result for an SDK BalanceCodeRedeemOutcome* value; null is success.
  * `unknown` (the call failed and the redeemed-code list does not show the code)
- * stays a transport failure: the redeem may still have committed. A discounted
+ * stays a transport failure: the redeem may still have committed. Unless the
+ * call's kind (the classification's errorKind, sdk B-6) says nothing ran: a
+ * busy server, or a call never sent, which say so. A discounted
  * gift pack's year that the server refused (`own_gift`, `welcome_offer`) gets
  * its own words, never the invalid code's: the code is good, for someone else.
  */
-internal fun redeemFailureForOutcome(outcome: String): RedeemBalanceCodeFailure? =
+internal fun redeemFailureForOutcome(outcome: String, errorKind: String = ""): RedeemBalanceCodeFailure? =
     when (outcome) {
         Sdk.BalanceCodeRedeemOutcomeRedeemed -> null
         Sdk.BalanceCodeRedeemOutcomeAlreadyRedeemed -> RedeemBalanceCodeFailure.AlreadyRedeemed
@@ -137,7 +145,11 @@ internal fun redeemFailureForOutcome(outcome: String): RedeemBalanceCodeFailure?
         Sdk.BalanceCodeRedeemOutcomeInvalid -> RedeemBalanceCodeFailure.Invalid
         Sdk.BalanceCodeRedeemOutcomeOwnGift -> RedeemBalanceCodeFailure.OwnGift
         Sdk.BalanceCodeRedeemOutcomeWelcomeOffer -> RedeemBalanceCodeFailure.WelcomeOffer
-        else -> RedeemBalanceCodeFailure.Transport
+        else -> when (errorKind) {
+            Sdk.ApiErrorKindRetryShortly -> RedeemBalanceCodeFailure.Busy
+            Sdk.ApiErrorKindNotSent -> RedeemBalanceCodeFailure.SignInAgain
+            else -> RedeemBalanceCodeFailure.Transport
+        }
     }
 
 /**
@@ -210,7 +222,9 @@ class RedeemTransferBalanceCodeViewModel @Inject constructor(
                             )
                         },
                     )
-                    val failure = redeemFailureForOutcome(outcome) ?: RedeemBalanceCodeFailure.Transport
+                    // the call's own kind says when nothing ran (busy, never sent)
+                    val errorKind = classification?.errorKind.orEmpty()
+                    val failure = redeemFailureForOutcome(outcome, errorKind) ?: RedeemBalanceCodeFailure.Transport
                     viewModelScope.launch {
                         _isLoading.value = false
                         if (redeemed != null) onSuccess(redeemed) else onError(failure)

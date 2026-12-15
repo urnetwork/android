@@ -90,7 +90,7 @@ func TestRedeemViewModelMapsTheSdksOutcome(t *testing.T) {
 		"api.redeemBalanceCodeAndClassify(code.text.trim()) { classification, _ ->",
 		"val outcome = classification?.outcome ?: Sdk.BalanceCodeRedeemOutcomeUnknown",
 		"val redeemed = redeemedBalanceCodeFor(",
-		"val failure = redeemFailureForOutcome(outcome) ?: RedeemBalanceCodeFailure.Transport",
+		"val failure = redeemFailureForOutcome(outcome, errorKind) ?: RedeemBalanceCodeFailure.Transport",
 		"if (redeemed != null) onSuccess(redeemed) else onError(failure)",
 		"if (outcome == Sdk.BalanceCodeRedeemOutcomeRedeemed) RedeemedBalanceCode(addedByteCount, pro) else null",
 		"): Boolean = isFormatValid(typed)",
