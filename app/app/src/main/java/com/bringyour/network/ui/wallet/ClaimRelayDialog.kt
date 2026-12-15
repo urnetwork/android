@@ -637,7 +637,8 @@ fun ClaimRelayDialog(
                             eachColdkey = true,
                         )
                         is SnClaimNowOutcome.Failed -> Text(
-                            claimsReadFailureText(outcome.failure),
+                            snClaimNowFailureRes(outcome.failure)?.let { stringResource(id = it) }
+                                ?: outcome.failure.detail,
                             style = MaterialTheme.typography.bodyMedium,
                             color = Red
                         )

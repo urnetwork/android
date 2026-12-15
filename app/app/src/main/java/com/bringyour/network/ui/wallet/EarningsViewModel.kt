@@ -1111,7 +1111,12 @@ class EarningsViewModel @Inject constructor(
  * the error's own words, which the other kind shows. A failed read keeps the
  * claims last read.
  */
-data class ClaimsReadFailure(val kind: String, val detail: String)
+data class ClaimsReadFailure(
+    val kind: String,
+    val detail: String,
+    // the SnError's code, "" for an exception's
+    val code: String = "",
+)
 
 /**
  * The v1 claims total once a claims read ends, by the sdk's rule
@@ -1141,7 +1146,7 @@ private fun claimsTotalOf(total: SnClaimsTotal): ClaimsTotal =
 
 /** The failure of an sdk error's code (null for none) and words, the sdk's kind of it. */
 fun claimsReadFailureOf(code: String?, detail: String): ClaimsReadFailure =
-    ClaimsReadFailure(Sdk.snClaimsReadErrorKind(code.orEmpty(), detail), detail)
+    ClaimsReadFailure(Sdk.snClaimsReadErrorKind(code.orEmpty(), detail), detail, code.orEmpty())
 
 /** A failed claims read: its SnError's code and words, or an exception's words. */
 fun claimsReadFailure(error: Throwable): ClaimsReadFailure =
@@ -1156,6 +1161,12 @@ fun claimsReadFailureRes(kind: String): Int? = when (kind) {
     Sdk.SnClaimsReadErrorKindConnectWallet -> R.string.connect_wallet_first
     else -> null
 }
+
+/**
+ * The string a Claim now failure says (SnClaimNowOutcome.Failed); null shows
+ * the failure's own words.
+ */
+fun snClaimNowFailureRes(failure: ClaimsReadFailure): Int? = claimsReadFailureRes(failure.kind)
 
 /** The wallet section after a read: the wallet to show and whether it failed. */
 data class WalletLoad(
