@@ -384,15 +384,14 @@
     <string name="create_account">Create account</string>
     <string name="create_account_2">Create Account</string>
     <string name="create_instant_account">Create Instant Account</string>
-    <string name="create_instant_failed">We couldn\'t create your account. Try again.</string>
-    <string name="create_instant_outcome_unknown">We couldn\'t confirm your account was created. Tap Create Account again now, without changing anything: if it was created, its recovery phrase will be shown.</string>
+    <string name="create_instant_outcome_unknown">We couldn\'t confirm your account was created. Try again now without changing anything: if it was created, its recovery phrase will be shown.</string>
     <string name="create_instant_sign_in_changed">Sign-in changed. Keep this recovery phrase to access the created account.</string>
     <string name="create_instant_unable_to_connect">Unable to connect. Please try again.</string>
-    <string name="create_instant_waiting">Your account may already be created. Tap Create Account to finish: its recovery phrase will be shown.</string>
-    <string name="create_network_account_may_exist">Your account may already have been created. Sign in to continue before creating it again.</string>
+    <string name="create_instant_waiting">Your account may already be created. To finish, try again without changing anything: its recovery phrase will be shown.</string>
+    <string name="create_network_account_may_exist">Your account may already have been created. Sign in to continue.</string>
     <string name="create_network_error">Something went wrong. Try again.</string>
-    <string name="create_network_outcome_unknown">We couldn\'t confirm your account was created. Tap Continue again without changing anything: if it was created, you\'ll be signed in to it.</string>
-    <string name="create_network_waiting">Your account may already be created. Enter the same password and tap Continue to finish.</string>
+    <string name="create_network_outcome_unknown">We couldn\'t confirm your account was created. Try again without changing anything: if it was created, you\'ll be signed in to it.</string>
+    <string name="create_network_waiting">Your account may already be created. To finish, enter the same password and continue.</string>
     <string name="create_network_wallet_sign_in_again">Your account may already have been created. Sign in with your wallet again to continue.</string>
     <string name="crypto_does_not_renew">Does not renew. Pay again when it ends.</string>
     <string name="crypto_fine_print_data">A one-time payment. The data stays valid for a year.</string>
@@ -765,8 +764,8 @@
     <string name="email_change_body">Enter your new email. We\'ll send a code to your current email and another to the new one. Your email changes when you enter both. Your password stays the same.</string>
     <string name="email_change_code_sent_to">Code sent to %1$s</string>
     <string name="email_change_codes_sent">We sent a code to %1$s and another to %2$s.</string>
-    <string name="email_change_confirm_again">Your email isn\'t changed yet. Tap Change email again: a code that wasn\'t used still works.</string>
-    <string name="email_change_confirm_outcome_unknown">We couldn\'t confirm the change yet. Wait a moment, then tap Change email again: a code that wasn\'t used still works.</string>
+    <string name="email_change_confirm_again">Your email isn\'t changed yet. Try again: a code that wasn\'t used still works.</string>
+    <string name="email_change_confirm_outcome_unknown">We couldn\'t confirm the change yet. Wait a moment, then try again: a code that wasn\'t used still works.</string>
     <string name="email_change_done">Your email is now %1$s.</string>
     <string name="email_change_email_in_use">Another account already uses that email.</string>
     <string name="email_change_email_unverified">Verify your current email before you change it.</string>
@@ -858,6 +857,8 @@
     <string name="feedback_send_outcome_unknown">We couldn\'t confirm your feedback was sent. It may have arrived, so check before sending it again.</string>
     <string name="feedback_sending">Sending…</string>
     <string name="feedback_submitted">Feedback submitted.</string>
+    <string name="finish_signing_in">Finish signing in</string>
+    <string name="finish_signing_in_notice">This device hasn\'t finished signing in to your account.</string>
     <string name="fixed_ip">Fixed IP</string>
     <string name="fixed_ip_subtitle">Keeps one exit for the session; changes only if that provider goes offline.</string>
     <string name="forget_password">Forget your password?</string>
@@ -937,6 +938,7 @@
     <string name="include_extender_settings">Include extender settings</string>
     <string name="included">Included</string>
     <string name="includes_free_trial_days">Includes %1$d day free trial</string>
+    <string name="instant_account_failed">Could not create the account. Please try again.</string>
     <string name="instant_account_no_email_password">No email or password needed. Your account is secured by a seedphrase.</string>
     <string name="insufficient_balance">Insufficient balance</string>
     <string name="insufficient_balance_disconnect_first_kill_switch">To upgrade, press Disconnect first, and turn off the kill switch if it\'s on. Payment can\'t get through until you do.</string>
@@ -1467,7 +1469,10 @@
     <string name="seedphrase_regenerate_failed">Couldn\'t make a new recovery phrase. Try again.</string>
     <string name="seedphrase_regenerate_outcome_unknown">We couldn\'t confirm whether a new recovery phrase was made. Your previous phrase may no longer work. Make a new one now.</string>
     <string name="seedphrase_required">Please enter a seedphrase</string>
+    <string name="seedphrase_show">Show recovery phrase</string>
+    <string name="seedphrase_show_warning">Your recovery phrase can\'t be shown again, so a new one will be made and shown once. Any recovery phrase you saved before will stop working.</string>
     <string name="seedphrase_unable_to_connect">Unable to connect. Please try again.</string>
+    <string name="seedphrase_unconfirmed">You haven\'t confirmed that you saved your recovery phrase. Without it, you can\'t recover this account.</string>
     <string name="seeker_multiplier_benefit">Doubles your points, free daily data and referral data.</string>
     <string name="seeker_token_not_found">No Seeker or Saga token found in wallet …%1$s</string>
     <string name="seeker_token_verified">Seeker Token Verified!</string>
@@ -1683,6 +1688,7 @@
     <string name="step_into_the_internet">Step into the internet\nas it should be.</string>
     <string name="step_one">Step 1</string>
     <string name="step_two">Step 2</string>
+    <string name="still_working">Still working…</string>
     <string name="store_paywall_pay_crypto">Pay with crypto on ur.io</string>
     <string name="store_paywall_redeem_gift_code">Redeem a gift code</string>
     <string name="store_paywall_russia">Google Play can\'t take payments in Russia.</string>

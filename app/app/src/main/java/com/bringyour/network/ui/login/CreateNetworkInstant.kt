@@ -276,9 +276,9 @@ internal fun CreateNetworkInstantError(error: String) {
 
 /** The instant sign-up's error line in this app's words, never a call's own text. */
 internal fun instantSignUpLineText(context: Context, line: InstantSignUpLine): String = when (line) {
-    InstantSignUpLine.Generic -> context.getString(R.string.create_instant_failed)
+    InstantSignUpLine.Generic -> context.getString(R.string.instant_account_failed)
     is InstantSignUpLine.CallFailed -> signInFailureMessage(context, line.error, null, null, context.getString(R.string.create_instant_unable_to_connect))
-    is InstantSignUpLine.Refused -> signInFailureMessage(context, null, line.code, line.message, context.getString(R.string.create_instant_failed))
+    is InstantSignUpLine.Refused -> signInFailureMessage(context, null, line.code, line.message, context.getString(R.string.instant_account_failed))
     InstantSignUpLine.SignInChanged -> context.getString(R.string.create_instant_sign_in_changed)
     InstantSignUpLine.OutcomeUnknown -> context.getString(R.string.create_instant_outcome_unknown)
     InstantSignUpLine.Busy -> context.getString(R.string.api_error_busy)
