@@ -1802,6 +1802,7 @@
     <string name="plans_disconnect_title">%1$s قطع شود؟</string>
     <string name="plans_failed">طرح‌های شما خوانده نشد.</string>
     <string name="plans_gateway_none">هیچ برنامهٔ دیگری نمی‌تواند از آن استفاده کند. می‌توانید در «طرح‌ها» روی رایانه‌تان به یکی اجازه دهید.</string>
+    <string name="plans_gateway_recorded">URnetwork یک نسخهٔ کامل و رمزگذاری‌شده از این درخواست‌ها را در گاوصندوق خود شما نگه می‌دارد.</string>
     <string name="plans_gateway_row">%1$s روی %2$s</string>
     <string name="plans_gateway_title">برنامه‌های دیگری که می‌توانند از آن استفاده کنند</string>
     <string name="plans_gateway_warning">%1$s این ورود را به یک برنامه می‌دهد و ممکن است به خاطر استفاده از آن در برنامه‌ای دیگر، حساب شما را مسدود کند.</string>

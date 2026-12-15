@@ -1819,6 +1819,7 @@
     <string name="plans_disconnect_title">Disconnect %1$s?</string>
     <string name="plans_failed">Your plans couldn\'t be read.</string>
     <string name="plans_gateway_none">No other app may use it. You can allow one in Plans on your computer.</string>
+    <string name="plans_gateway_recorded">URnetwork keeps a full, encrypted copy of these calls in your own vault.</string>
     <string name="plans_gateway_row">%1$s on %2$s</string>
     <string name="plans_gateway_title">Other apps that may use it</string>
     <string name="plans_gateway_warning">%1$s gives this login to one app, and may block your account for using it in another.</string>

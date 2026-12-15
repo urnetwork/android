@@ -1802,6 +1802,7 @@
     <string name="plans_disconnect_title">%1$s ontkoppelen?</string>
     <string name="plans_failed">Je abonnementen konden niet worden gelezen.</string>
     <string name="plans_gateway_none">Geen andere app mag het gebruiken. Je kunt er een toestaan onder Abonnementen op je computer.</string>
+    <string name="plans_gateway_recorded">URnetwork bewaart een volledige, versleutelde kopie van deze aanroepen in je eigen kluis.</string>
     <string name="plans_gateway_row">%1$s op %2$s</string>
     <string name="plans_gateway_title">Andere apps die het mogen gebruiken</string>
     <string name="plans_gateway_warning">%1$s geeft deze aanmelding aan één app en kan je account blokkeren als je hem in een andere gebruikt.</string>

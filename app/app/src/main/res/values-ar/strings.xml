@@ -1802,6 +1802,7 @@
     <string name="plans_disconnect_title">هل تريد فصل %1$s؟</string>
     <string name="plans_failed">تعذّرت قراءة خططك.</string>
     <string name="plans_gateway_none">لا يمكن لأي تطبيق آخر استخدامها. يمكنك السماح لتطبيق من «الخطط» على حاسوبك.</string>
+    <string name="plans_gateway_recorded">تحتفظ URnetwork بنسخة كاملة ومشفّرة من هذه الطلبات في خزنتك الخاصة.</string>
     <string name="plans_gateway_row">%1$s على %2$s</string>
     <string name="plans_gateway_title">تطبيقات أخرى يمكنها استخدامها</string>
     <string name="plans_gateway_warning">تمنح %1$s تسجيل الدخول هذا لتطبيق واحد، وقد تحظر حسابك إذا استُخدم في تطبيق آخر.</string>

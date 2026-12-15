@@ -1802,6 +1802,7 @@
     <string name="plans_disconnect_title">%1$s trennen?</string>
     <string name="plans_failed">Ihre Abos konnten nicht gelesen werden.</string>
     <string name="plans_gateway_none">Keine andere App darf es nutzen. Sie können eine unter „Abos“ auf Ihrem Computer erlauben.</string>
+    <string name="plans_gateway_recorded">URnetwork bewahrt eine vollständige, verschlüsselte Kopie dieser Anfragen in Ihrem eigenen Tresor auf.</string>
     <string name="plans_gateway_row">%1$s auf %2$s</string>
     <string name="plans_gateway_title">Andere Apps, die es nutzen dürfen</string>
     <string name="plans_gateway_warning">%1$s gibt diese Anmeldung einer einzigen App und kann Ihr Konto sperren, wenn Sie sie in einer anderen nutzen.</string>

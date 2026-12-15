@@ -1802,6 +1802,7 @@
     <string name="plans_disconnect_title">Ungependa kutenganisha %1$s?</string>
     <string name="plans_failed">Imeshindwa kusoma mipango yako.</string>
     <string name="plans_gateway_none">Hakuna programu nyingine inayoweza kuutumia. Unaweza kuruhusu moja kwenye Mipango kwenye kompyuta yako.</string>
+    <string name="plans_gateway_recorded">URnetwork huhifadhi nakala kamili iliyosimbwa ya maombi haya kwenye hazina yako mwenyewe.</string>
     <string name="plans_gateway_row">%1$s kwenye %2$s</string>
     <string name="plans_gateway_title">Programu nyingine zinazoweza kuutumia</string>
     <string name="plans_gateway_warning">%1$s hutoa kuingia huku kwa programu moja tu, na inaweza kuzuia akaunti yako kikitumika katika programu nyingine.</string>

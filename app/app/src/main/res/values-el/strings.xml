@@ -1802,6 +1802,7 @@
     <string name="plans_disconnect_title">Αποσύνδεση του %1$s;</string>
     <string name="plans_failed">Δεν ήταν δυνατή η ανάγνωση των προγραμμάτων σας.</string>
     <string name="plans_gateway_none">Καμία άλλη εφαρμογή δεν μπορεί να το χρησιμοποιεί. Μπορείτε να επιτρέψετε μία από τα Προγράμματα στον υπολογιστή σας.</string>
+    <string name="plans_gateway_recorded">Το URnetwork κρατά πλήρες, κρυπτογραφημένο αντίγραφο αυτών των κλήσεων στο δικό σας θησαυροφυλάκιο.</string>
     <string name="plans_gateway_row">%1$s στη συσκευή %2$s</string>
     <string name="plans_gateway_title">Άλλες εφαρμογές που μπορούν να το χρησιμοποιούν</string>
     <string name="plans_gateway_warning">Η %1$s δίνει αυτή τη σύνδεση σε μία εφαρμογή και μπορεί να αποκλείσει τον λογαριασμό σας αν τη χρησιμοποιήσετε σε άλλη.</string>

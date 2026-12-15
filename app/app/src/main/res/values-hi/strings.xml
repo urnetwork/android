@@ -1802,6 +1802,7 @@
     <string name="plans_disconnect_title">%1$s डिस्कनेक्ट करें?</string>
     <string name="plans_failed">आपके प्लान पढ़े नहीं जा सके।</string>
     <string name="plans_gateway_none">कोई अन्य ऐप इसका उपयोग नहीं कर सकता। आप अपने कंप्यूटर पर प्लान में किसी एक को अनुमति दे सकते हैं।</string>
+    <string name="plans_gateway_recorded">URnetwork इन कॉल की पूरी, एन्क्रिप्ट की हुई कॉपी आपकी अपनी तिजोरी में रखता है।</string>
     <string name="plans_gateway_row">%2$s पर %1$s</string>
     <string name="plans_gateway_title">अन्य ऐप जो इसका उपयोग कर सकते हैं</string>
     <string name="plans_gateway_warning">%1$s यह साइन-इन एक ही ऐप को देती है, और इसे किसी दूसरे ऐप में इस्तेमाल करने पर आपका खाता ब्लॉक कर सकती है।</string>

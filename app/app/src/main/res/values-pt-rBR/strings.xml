@@ -1802,6 +1802,7 @@
     <string name="plans_disconnect_title">Desconectar o %1$s?</string>
     <string name="plans_failed">Não foi possível ler seus planos.</string>
     <string name="plans_gateway_none">Nenhum outro app pode usá-lo. Você pode permitir um em Planos no seu computador.</string>
+    <string name="plans_gateway_recorded">O URnetwork guarda uma cópia completa e criptografada dessas chamadas no seu próprio cofre.</string>
     <string name="plans_gateway_row">%1$s em %2$s</string>
     <string name="plans_gateway_title">Outros apps que podem usá-lo</string>
     <string name="plans_gateway_warning">A %1$s concede este login a um app e pode bloquear sua conta se você o usar em outro.</string>

@@ -1802,6 +1802,7 @@
     <string name="plans_disconnect_title">ยกเลิกการเชื่อมต่อ %1$s ไหม</string>
     <string name="plans_failed">อ่านแพ็กเกจของคุณไม่ได้</string>
     <string name="plans_gateway_none">ยังไม่มีแอปอื่นใช้แพ็กเกจนี้ได้ คุณอนุญาตแอปได้ในแพ็กเกจบนคอมพิวเตอร์ของคุณ</string>
+    <string name="plans_gateway_recorded">URnetwork เก็บสำเนาการเรียกเหล่านี้แบบเต็มและเข้ารหัสไว้ในห้องนิรภัยของคุณเอง</string>
     <string name="plans_gateway_row">%1$s บน %2$s</string>
     <string name="plans_gateway_title">แอปอื่นที่ใช้แพ็กเกจนี้ได้</string>
     <string name="plans_gateway_warning">%1$s ให้การลงชื่อเข้าใช้นี้กับแอปเดียว และอาจบล็อกบัญชีของคุณหากใช้ในแอปอื่น</string>
