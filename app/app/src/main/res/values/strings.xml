@@ -1848,9 +1848,12 @@
     <string name="wallet_connected_to_protocol">Connected to the UR protocol. Claims land here. Alpha accrues from the next epoch after connecting.</string>
     <string name="wallet_disconnect">Disconnect wallet</string>
     <string name="wallet_disconnect_body">With no payout wallet, your earnings can\'t be paid out. Earnings already paid stay claimable by the wallet they were paid to. To confirm, we\'ll email a code to your account.</string>
+    <string name="wallet_disconnect_code_outcome_unknown">We couldn\'t confirm a code was sent. If one arrives, enter it. Otherwise, ask for a new one in a minute.</string>
     <string name="wallet_disconnect_code_sent">We sent a code to %1$s. Enter it to disconnect the wallet.</string>
     <string name="wallet_disconnect_consent_in_force">Your signed payout consent sends your earnings to this wallet, and only another signed consent can replace it. Use Change wallet instead.</string>
     <string name="wallet_disconnect_email_required">Add an email sign-in to your account first. The confirmation code is sent to it.</string>
+    <string name="wallet_disconnect_outcome_unknown">We couldn\'t confirm the wallet was disconnected. Try again: the code still works if it wasn\'t used.</string>
+    <string name="wallet_disconnect_send_again">Send a new code</string>
     <string name="wallet_disconnect_send_code">Email me a code</string>
     <string name="wallet_disconnect_title">Disconnect your payout wallet?</string>
     <string name="wallet_disconnected">Wallet disconnected. Your earnings can\'t be paid out until you connect a payout wallet.</string>

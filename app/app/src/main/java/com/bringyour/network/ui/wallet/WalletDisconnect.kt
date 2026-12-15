@@ -54,6 +54,12 @@ sealed class WalletDisconnectDialogState {
         val sentTo: List<String>,
         val disconnecting: Boolean = false,
         val error: WalletDisconnectError? = null,
+        // the code's request had no answer: a code may arrive, and a new one may
+        // be asked for from `resendAtMillis` on
+        val codeUnconfirmed: Boolean = false,
+        val resendAtMillis: Long? = null,
+        // a new code is being asked for
+        val sending: Boolean = false,
     ) : WalletDisconnectDialogState()
 }
 
@@ -69,6 +75,15 @@ data class WalletDisconnectError(
     companion object {
         // a request that failed, with no answer to word
         val generic = WalletDisconnectError(messageRes = R.string.something_went_wrong)
+
+        // the disconnect may have taken effect, and the wallet's read can't tell
+        val outcomeUnknown = WalletDisconnectError(messageRes = R.string.wallet_disconnect_outcome_unknown)
+
+        // the server is busy; nothing ran
+        val busy = WalletDisconnectError(messageRes = R.string.api_error_busy)
+
+        // the call needs the network credential
+        val signInAgain = WalletDisconnectError(messageRes = R.string.api_error_sign_in_again)
 
         fun of(refused: SnWalletDisconnectAnswer.Refused) = WalletDisconnectError(
             messageRes = walletDisconnectRefusalRes(refused.code),
