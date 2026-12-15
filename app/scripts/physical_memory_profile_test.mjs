@@ -48,6 +48,27 @@ test("v1 remains 20/32/28 and requires an explicit historical profile selection"
   assert.equal(evaluateMemoryProfile(ready(), { profile: "private-canary" }).eligible, false);
 });
 
+test("v3 is 24/32/32 and requires its own explicit selection", () => {
+  const mib = 1024 * 1024;
+  assert.deepEqual(MEMORY_AUDIT_PROFILES["ios-memory-audit-v3"], { deviceTargetBytes: 24 * mib,
+    goMemoryLimitBytes: 32 * mib, goRuntimeLimitBytes: 32 * mib });
+  assert.deepEqual(MEMORY_AUDIT_PROFILES["ios-memory-audit-v2"], { deviceTargetBytes: 32 * mib,
+    goMemoryLimitBytes: 32 * mib, goRuntimeLimitBytes: 32 * mib });
+  const ios24 = { ...ready(), memoryProfile: "ios-memory-audit-v3", trackedMemory: { targetBytes: 24 * mib } };
+  assert.equal(evaluateMemoryProfile(ios24).eligible, false, "the default v2 gate cannot admit a v3 capture");
+  const explicit = evaluateMemoryProfile(ios24, { profile: "ios-memory-audit-v3" });
+  assert.equal(explicit.eligible, true);
+  assert.equal(explicit.requiredDeviceTargetBytes, 24 * mib);
+  assert.equal(explicit.requiredGoMemoryLimitBytes, 32 * mib);
+  assert.equal(explicit.requiredGoRuntimeLimitBytes, 32 * mib);
+  assert.equal(evaluateMemoryProfile(ready(), { profile: "ios-memory-audit-v3" }).eligible, false, "a v2 capture is not v3");
+  for (const targetBytes of [32 * mib, 28 * mib, 24 * mib - 1, 24 * mib + 1, String(24 * mib), null]) {
+    assert.equal(evaluateMemoryProfile({ ...ios24, trackedMemory: { targetBytes } }, { profile: "ios-memory-audit-v3" }).eligible, false);
+  }
+  assert.equal(evaluateMemoryProfile({ ...ios24, goMemoryLimitBytes: 24 * mib }, { profile: "ios-memory-audit-v3" }).eligible, false);
+  assert.equal(parseMemoryProfileArgs(["--status", "private.json", "--profile", "ios-memory-audit-v3"]).profile, "ios-memory-audit-v3");
+});
+
 test("explicit Android policy requires exact 64 MiB target and soft limit in both measurement modes", () => {
   const limit = 64 * 1024 * 1024;
   const status = { ...ready(), memoryProfile: "android", goMemoryLimitBytes: limit, trackedMemory: { targetBytes: limit } };
@@ -74,7 +95,7 @@ test("explicit Android policy requires exact 64 MiB target and soft limit in bot
 
 test("profile policies are immutable and proof binding rejects identity and numeric borrowing", () => {
   assert.equal(Object.isFrozen(MEMORY_AUDIT_PROFILES), true);
-  for (const profile of ["ios-memory-audit-v1", "ios-memory-audit-v2", "android"]) {
+  for (const profile of ["ios-memory-audit-v1", "ios-memory-audit-v2", "ios-memory-audit-v3", "android"]) {
     assert.equal(Object.isFrozen(memoryAuditPolicy(profile)), true);
     assert.throws(() => { memoryAuditPolicy(profile).goRuntimeLimitBytes = 1; }, TypeError);
     const proof = memoryProfileRequirements(profile);
@@ -85,7 +106,7 @@ test("profile policies are immutable and proof binding rejects identity and nume
       delete changed[key];
       assert.equal(matchesMemoryProfileProof(changed, profile), false, `${profile}:${key}:missing`);
     }
-    for (const other of ["ios-memory-audit-v1", "ios-memory-audit-v2", "android"]) {
+    for (const other of ["ios-memory-audit-v1", "ios-memory-audit-v2", "ios-memory-audit-v3", "android"]) {
       if (other !== profile) assert.equal(matchesMemoryProfileProof(proof, other), false, `${profile}:${other}`);
     }
   }
