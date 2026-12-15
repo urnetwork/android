@@ -502,13 +502,14 @@ class SdkProtocolSource private constructor(
             device.snClaimNow(coldkeySs58) { result, err ->
                 val outcome = runCatching {
                     when {
-                        err != null -> SnClaimNowOutcome.Failed(claimsReadFailureOf(null, err.message ?: ""))
+                        // the sdk's code for the call's kind, never the call's own text
+                        err != null -> SnClaimNowOutcome.Failed(claimsReadFailureOf(snClaimNowCodeFor(err), ""))
                         result == null -> SnClaimNowOutcome.Failed(claimsReadFailureOf(null, ""))
                         result.error != null -> SnClaimNowOutcome.Failed(claimsReadFailureOf(result.error.code, result.error.message))
                         result.requested -> SnClaimNowOutcome.Requested
                         else -> SnClaimNowOutcome.Refused(result.reason, result.nextAtMillis)
                     }
-                }.getOrElse { SnClaimNowOutcome.Failed(claimsReadFailureOf(null, it.message ?: "")) }
+                }.getOrElse { SnClaimNowOutcome.Failed(claimsReadFailureOf(Sdk.SnErrorCodeServer, "")) }
                 if (continuation.isActive) {
                     continuation.resume(outcome)
                 }
@@ -615,5 +616,21 @@ private fun walletDisconnectFailure(err: Exception): SnWalletDisconnectAnswer {
         SnWalletDisconnectAnswer.OutcomeUnknown(failure.kind, failure.retryAfterMillis)
     } else {
         SnWalletDisconnectAnswer.Failed(failure.kind, failure.retryAfterMillis)
+    }
+}
+
+/**
+ * The SnError code SnClaimNow answers for a call that failed (the sdk words
+ * its own call errors so); an error it handed over itself reads the same by
+ * the sdk's kind.
+ */
+private fun snClaimNowCodeFor(err: Exception): String {
+    val failure = ApiErrorClassifier.sdk.classify(err)
+    return when (failure?.kind) {
+        Sdk.ApiErrorKindOutcomeUnknown -> Sdk.SnErrorCodeOutcomeUnknown
+        Sdk.ApiErrorKindInProgress -> Sdk.SnErrorCodeInProgress
+        Sdk.ApiErrorKindNotSent -> Sdk.SnErrorCodeNotSent
+        Sdk.ApiErrorKindRetryShortly -> Sdk.SnErrorCodeRetryShortly
+        else -> Sdk.SnErrorCodeServer
     }
 }

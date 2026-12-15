@@ -547,6 +547,10 @@ class EarningsViewModel @Inject constructor(
             }
             _claimNowOutcome.value = outcome
             _isClaimingNow.value = false
+            // a claim that may still be being asked for is read again after a moment
+            if ((outcome as? SnClaimNowOutcome.Failed)?.failure?.code == Sdk.SnErrorCodeInProgress) {
+                delay(CLAIM_NOW_IN_PROGRESS_RECHECK_MILLIS)
+            }
             refreshClaimStatus()
         }
     }
@@ -1083,6 +1087,10 @@ class EarningsViewModel @Inject constructor(
     companion object {
         private const val TAG = "EarningsViewModel"
 
+        // a Claim now that may still be being asked for (SnErrorCodeInProgress)
+        // is read again after this long
+        const val CLAIM_NOW_IN_PROGRESS_RECHECK_MILLIS = 5_000L
+
         // SDK error codes (sdk/sn_util.go); the store has a string under the same name for each
         const val SN_CODE_NEEDS_GAS = "needs_gas"
         const val SN_CODE_EXPIRED = "claims_for_epoch_expired"
@@ -1165,8 +1173,21 @@ fun claimsReadFailureRes(kind: String): Int? = when (kind) {
 /**
  * The string a Claim now failure says (SnClaimNowOutcome.Failed); null shows
  * the failure's own words.
+ *
+ * The sdk words a claim call that failed by its kind (SnClaimNow's
+ * SnErrorCode*, android audit AND-11): one whose outcome is unknown says it
+ * couldn't confirm the claim while the status is read again, and a second
+ * tap is safe, since the money route deduplicates; not_sent says to sign in
+ * again, retry_shortly that the service is busy. A call that failed any
+ * other way (server_error) carries the call's text, which is never shown.
  */
-fun snClaimNowFailureRes(failure: ClaimsReadFailure): Int? = claimsReadFailureRes(failure.kind)
+fun snClaimNowFailureRes(failure: ClaimsReadFailure): Int? = when (failure.code) {
+    Sdk.SnErrorCodeOutcomeUnknown, Sdk.SnErrorCodeInProgress -> R.string.sn_claim_now_outcome_unknown
+    Sdk.SnErrorCodeNotSent -> R.string.api_error_sign_in_again
+    Sdk.SnErrorCodeRetryShortly -> R.string.api_error_busy
+    Sdk.SnErrorCodeServer -> R.string.sn_claim_now_failed
+    else -> claimsReadFailureRes(failure.kind)
+}
 
 /** The wallet section after a read: the wallet to show and whether it failed. */
 data class WalletLoad(

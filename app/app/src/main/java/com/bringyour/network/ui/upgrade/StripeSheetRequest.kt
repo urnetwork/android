@@ -37,8 +37,9 @@ object StripeSheetRequest {
         args.stripeVersion = STRIPE_VERSION
         api.stripePaymentSheet(args) { result, err ->
             when {
-                err != null -> callback(null, StripeSheetFailure.NoAnswer(err.message ?: "network"), PurchaseRefusal.PaymentError)
-                result == null -> callback(null, StripeSheetFailure.NoAnswer("empty"), PurchaseRefusal.PaymentError)
+                // the sdk's kind of the call's own error, never its text
+                err != null -> callback(null, StripeSheetFailure.NoAnswer(Sdk.apiErrorKindFor(err)), PurchaseRefusal.PaymentError)
+                result == null -> callback(null, StripeSheetFailure.NoAnswer(Sdk.ApiErrorKindFailed), PurchaseRefusal.PaymentError)
                 result.error != null -> callback(
                     null,
                     StripeSheetFailure.Refused(result.error.code ?: "", result.error.message ?: ""),

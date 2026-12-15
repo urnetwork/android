@@ -1,6 +1,7 @@
 package com.bringyour.network.ui.upgrade
 
 import com.bringyour.network.R
+import com.bringyour.sdk.Sdk
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Test
@@ -83,13 +84,20 @@ class CheckoutRefusalTest {
         }
     }
 
+    // no answer (android audit AND-11): the screen's line alone, never the
+    // call's Go or JSON text; a sheet whose outcome is unknown is safe to ask
+    // for again, since nothing is charged until the person confirms
     @Test
-    fun noAnswerReadsAsBefore() {
-        assertEquals("$screenLine\nnetwork", shown(StripeSheetFailure.NoAnswer("network")))
-        assertEquals(
-            "$screenLine\nPost \"https://api.example/subscription/stripe/payment-sheet\": i/o timeout",
-            shown(StripeSheetFailure.NoAnswer("Post \"https://api.example/subscription/stripe/payment-sheet\": i/o timeout")),
-        )
+    fun noAnswerReadsTheScreenLineAlone() {
+        assertEquals(screenLine, shown(StripeSheetFailure.NoAnswer(Sdk.ApiErrorKindOutcomeUnknown)))
+        assertEquals(screenLine, shown(StripeSheetFailure.NoAnswer(Sdk.ApiErrorKindInProgress)))
+        assertEquals(screenLine, shown(StripeSheetFailure.NoAnswer(Sdk.ApiErrorKindFailed)))
+    }
+
+    // a busy server ran nothing: say so, so the person tries again in a moment
+    @Test
+    fun noAnswerFromABusyServerSaysSo() {
+        assertEquals("string resource ${R.string.api_error_busy}", shown(StripeSheetFailure.NoAnswer(Sdk.ApiErrorKindRetryShortly)))
     }
 
     // the card purchase report's refusal (StripePurchaseReport): a yearly trial

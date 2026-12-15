@@ -1590,6 +1590,8 @@
     <string name="slow_internet_still_connected">URnetwork is still connected</string>
     <string name="slow_internet_upload_delay">Upload delay</string>
     <string name="sn_alpha_symbol" translatable="false">SN25α</string>
+    <string name="sn_claim_now_failed">The claim couldn\'t be asked for. Try again later.</string>
+    <string name="sn_claim_now_outcome_unknown">We couldn\'t confirm the claim. Checking its status.</string>
     <string name="sn_claim_relay_again_on">Your next Claim now opens on %1$s.</string>
     <string name="sn_claim_relay_cap">Today\'s claim budget is used up, so this waits. The budget renews each day at 00:00 UTC. Nothing is lost: this credit never expires.</string>
     <string name="sn_claim_relay_claim_now">Claim now</string>
