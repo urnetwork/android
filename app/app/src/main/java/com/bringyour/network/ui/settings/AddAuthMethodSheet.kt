@@ -183,7 +183,13 @@ fun AddAuthMethodSheet(
                         scope.launch {
                             done(
                                 when {
-                                    err != null -> err.message ?: verifyErrMsg
+                                    // the call's own error is never shown (owner decision 5)
+                                    err != null -> signInMethodFailure(
+                                        err,
+                                        null,
+                                        verifyErrMsg,
+                                        stringOf = { res -> context.getString(res) },
+                                    ).text
                                     result == null -> verifyErrMsg
                                     result.error != null ->
                                         signedInErrorMessage(context, result.error.code, result.error.message) ?: verifyErrMsg

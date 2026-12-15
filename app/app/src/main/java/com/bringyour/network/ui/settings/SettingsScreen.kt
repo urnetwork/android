@@ -276,9 +276,11 @@ fun SettingsScreen(
             seedphraseHoldTick += 1
         }
     }
-    // a phrase may exist now: the account's sign-in methods are read again
+    // a phrase may exist now, or a sign-in method's change couldn't be
+    // confirmed: the account's sign-in methods are read again
     LaunchedEffect(Unit) {
         settingsViewModel.setOnSeedphraseUserChanged { accountViewModel.refreshNetworkUser() }
+        settingsViewModel.setOnSignInMethodsUnsure { accountViewModel.refreshNetworkUser() }
     }
 
     // Close the confirm dialog only once the request actually succeeds (mirrors

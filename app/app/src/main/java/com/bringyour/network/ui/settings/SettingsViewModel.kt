@@ -568,8 +568,18 @@ class SettingsViewModel @Inject constructor(
     private val _isAddingAuth = MutableStateFlow(false)
     val isAddingAuth: StateFlow<Boolean> = _isAddingAuth
 
+    // an add or remove whose outcome is unknown: the screen reads the
+    // account's sign-in methods again, so the list its line points to is
+    // current (owner decision 5)
+    private var onSignInMethodsUnsure: (() -> Unit)? = null
+
+    fun setOnSignInMethodsUnsure(onUnsure: () -> Unit) {
+        onSignInMethodsUnsure = onUnsure
+    }
+
     // the refusal carries the server's code: a pasted Bittensor signature from
-    // another account has its own words (AddAuthMethodSheet)
+    // another account has its own words (AddAuthMethodSheet). A failure is
+    // worded by signInMethodFailure, never by the call's own text
     val addAuth: (
         args: AddAuthArgs,
         onSuccess: () -> Unit,
@@ -588,15 +598,18 @@ class SettingsViewModel @Inject constructor(
                     val failure = signInMethodFailure(
                         err,
                         result?.error?.message,
-                        "Failed to add sign-in method",
+                        context.getString(R.string.sign_in_method_add_failed),
                         stringOf = { res -> context.getString(res) },
                     )
+                    if (failure.recheck) {
+                        onSignInMethodsUnsure?.invoke()
+                    }
                     onError(AddAuthRefusal(failure.text, if (err == null) result?.error?.code else null))
                 }
             }
         } ?: run {
             _isAddingAuth.value = false
-            onError(AddAuthRefusal("Unable to connect. Please try again."))
+            onError(AddAuthRefusal(context.getString(R.string.sign_in_method_add_failed)))
         }
     }
 
@@ -624,15 +637,18 @@ class SettingsViewModel @Inject constructor(
                     val failure = signInMethodFailure(
                         err,
                         result?.error?.message,
-                        "Failed to remove sign-in method",
+                        context.getString(R.string.sign_in_method_remove_failed),
                         stringOf = { res -> context.getString(res) },
                     )
+                    if (failure.recheck) {
+                        onSignInMethodsUnsure?.invoke()
+                    }
                     onError(failure.text)
                 }
             }
         } ?: run {
             _isRemovingAuth.value = false
-            onError("Unable to connect. Please try again.")
+            onError(context.getString(R.string.sign_in_method_remove_failed))
         }
     }
 
