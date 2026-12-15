@@ -85,7 +85,7 @@ function instrumentationFixture(t) {
       if (pid === process.pid) return psRow(pid, "/node /fixture/retained-supervisor.mjs");
       assert.equal(pid, f.child.pid);
       return psRow(pid, adbCommand.replace("com.bringyour.network.test/androidx.test.runner.AndroidJUnitRunner",
-        `${options["hosted-transport-policy"] === undefined ? "" : `-e hostedTransportPolicy ${options["hosted-transport-policy"]} `}${options["qualification-scope"] === undefined ? "" : `-e qualificationScope ${options["qualification-scope"]} `}${options.component ?? "com.bringyour.network.test/androidx.test.runner.AndroidJUnitRunner"}`));
+        `${options["connect-storm"] === "1" ? "-e connectStorm 1 " : ""}${options["hosted-transport-policy"] === undefined ? "" : `-e hostedTransportPolicy ${options["hosted-transport-policy"]} `}${options["qualification-scope"] === undefined ? "" : `-e qualificationScope ${options["qualification-scope"]} `}${options.component ?? "com.bringyour.network.test/androidx.test.runner.AndroidJUnitRunner"}`));
     },
     async start(dependencies = {}) {
       f.result = runInstrumentationSession(options, { foreground: () => foreground, signals, hostProcess: f.hostProcess, ...dependencies,
@@ -95,6 +95,7 @@ function instrumentationFixture(t) {
             "com.bringyour.network.acceptance.PhysicalLowbarSessionTest", "-e", "acceptanceBuildId", "fixture",
             ...(options["launch-id"] === undefined ? [] : ["-e", "acceptanceLaunchId", options["launch-id"]]),
             ...(options["io-loop-diagnostic"] === "1" ? ["-e", "ioLoopDiagnostic", "1"] : []),
+            ...(options["connect-storm"] === "1" ? ["-e", "connectStorm", "1"] : []),
             ...(options["hosted-transport-policy"] === undefined ? [] : ["-e", "hostedTransportPolicy", options["hosted-transport-policy"]]),
             ...(options["qualification-scope"] === undefined ? [] : ["-e", "qualificationScope", options["qualification-scope"]]),
             options.component ?? "com.bringyour.network.test/androidx.test.runner.AndroidJUnitRunner"]);
@@ -1808,4 +1809,57 @@ test("scoped real owner waits for actual app scope and retains nonfull eligibili
   assert.equal(terminal.qualificationScope, scopedH1Scope);
   assert.equal(terminal.scopedQualificationEligible, true);
   assert.equal(terminal.qualificationEligible, false);
+});
+
+test("connect storm opt-in reaches the actual AM argv of the unscoped hosted H1 launch", async (t) => {
+  const f = boundInstrumentationFixture(t);
+  Object.assign(f.options, { component: hostedH1Runner, "hosted-transport-policy": hostedH1Policy, "connect-storm": "1" });
+  await f.start();
+  await f.boundBind({ adb: roleAdb([{ ...disconnectedStatus, hostedTransportPolicy: hostedH1Policy, apiAltEnabled: false }]) });
+  f.stop(); assert.equal(await f.result, 0);
+});
+
+test("connect storm cannot spawn under the scoped policy, a default runner, diagnostics or another value", async (t) => {
+  const base = ["run-instrumentation", "--owner", "/fixture/owner.json", "--stdout", "/fixture/stdout",
+    "--stderr", "/fixture/stderr", "--serial", "fake-device", "--label", "fixture", "--build-id", "fixture",
+    "--native-inputs", "/fixture/native.json", "--launch-id", "abcdef0123456789abcdef0123456789"];
+  const hosted = [...base, "--component", hostedH1Runner, "--hosted-transport-policy", hostedH1Policy];
+  assert.equal(parseArgs([...hosted, "--connect-storm", "1"])["connect-storm"], "1");
+  for (const args of [
+    [...base, "--connect-storm", "1"],
+    [...hosted, "--connect-storm", "0"],
+    [...hosted, "--connect-storm", "true"],
+    [...hosted, "--connect-storm", "1", "--connect-storm", "1"],
+    [...hosted, "--connect-storm", "1", "--io-loop-diagnostic", "1"],
+    [...base, "--component", hostedH1Runner, "--hosted-transport-policy", scopedH1Policy,
+      "--qualification-scope", scopedH1Scope, "--connect-storm", "1"],
+  ]) assert.throws(() => parseArgs(args), /invalid-(connect-storm-launch|session-arguments|scoped-hosted-h1-diagnostic)/);
+  for (const change of [
+    { "connect-storm": "1" },
+    { component: hostedH1Runner, "hosted-transport-policy": hostedH1Policy, "connect-storm": "2" },
+    { component: hostedH1Runner, "hosted-transport-policy": hostedH1Policy, "connect-storm": "1", "io-loop-diagnostic": "1" },
+    { component: hostedH1Runner, "hosted-transport-policy": scopedH1Policy, "qualification-scope": scopedH1Scope, "connect-storm": "1" },
+  ]) {
+    const f = boundInstrumentationFixture(t);
+    Object.assign(f.options, change);
+    await assert.rejects(runInstrumentationSession(f.options, {
+      foreground: () => assert.fail("invalid storm launch cannot inspect processes"),
+      spawn: () => assert.fail("invalid storm launch cannot spawn"),
+    }), /invalid-connect-storm-launch-no-spawn/);
+    assert.equal(existsSync(f.options.owner), false);
+  }
+});
+
+test("connect storm process identity requires the unscoped hosted H1 policy", () => {
+  const valid = adbCommand.replace("com.bringyour.network.test/androidx.test.runner.AndroidJUnitRunner",
+    `-e connectStorm 1 -e hostedTransportPolicy ${hostedH1Policy} ${hostedH1Runner}`);
+  assert.match(instrumentationProcessIdentity(psRow(4321, valid), "fake-device", 4321), /^[a-f0-9]{64}$/);
+  for (const command of [
+    valid.replace("-e connectStorm 1", "-e connectStorm 2"),
+    valid.replace("-e connectStorm 1", "-e connectStorm 1 -e connectStorm 1"),
+    valid.replace("-e connectStorm 1", "-e connectStorm 1 -e ioLoopDiagnostic 1"),
+    valid.replace(`-e hostedTransportPolicy ${hostedH1Policy}`, `-e hostedTransportPolicy ${scopedH1Policy} -e qualificationScope ${scopedH1Scope}`),
+    adbCommand.replace("-e class", "-e connectStorm 1 -e class"),
+  ]) assert.throws(() => instrumentationProcessIdentity(psRow(4321, command), "fake-device", 4321),
+    /retained-adb-hosted-h1-policy-required/);
 });
