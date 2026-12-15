@@ -37,6 +37,21 @@ ABBA order on both phones and underlays; see
 The one-invocation arm below stays fixed to v2. Its limits now come from that
 profile's policy rather than literals.
 
+A debug `HostedH1PhysicalRunner` launch with `-e connectStorm 1` under the
+unscoped hosted policy `hosted-h1-api-alt-off-v1` (collector option
+`--connect-storm 1`) enables two storm commands. `storm-sampler start|stop`
+runs a separate 250 ms thread. It writes one existing `Sdk.getMemoryStats()`
+read per row (`goRuntimeBytes`, goroutines, soft limit, connected, tunnel
+started, phase) to `files/acceptance/physical-storm-memory.ndjson`; `finish`
+also stops it. `storm-reconnect` calls `DeviceLocal.reconnect` to the installed
+destination. The ready status reports `connectStorm:true`. The scoped policy,
+the native-loop diagnostic and release builds refuse the option, and without it
+both commands are refused. The primary memory stream and every gate are
+unchanged. The runner's `scoped-hosted-h1 memsteady-storm` collection
+([RUN-MAIN](../../../tests/runner/RUN-MAIN.md#connect-storm-collection)) drives
+these commands, together with the existing `connect h1`, `disconnect`,
+`free-memory`, `probe` and underlay control.
+
 ## Canonical scoped H1 iOS-profile arm
 
 For the scoped Wikipedia/Fast.com qualification, Terra should use

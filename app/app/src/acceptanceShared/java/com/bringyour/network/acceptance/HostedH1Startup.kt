@@ -17,6 +17,11 @@ internal fun requireHostedH1Startup(argument: (String) -> String?) {
     if (policy == HOSTED_H1_SCOPED_POLICY) {
         require(argument("ioLoopDiagnostic") == null) { "scoped H1 cannot enable diagnostic commands" }
     }
+    argument(CONNECT_STORM_ARGUMENT)?.let {
+        require(it == "1" && policy == HOSTED_H1_POLICY && argument("ioLoopDiagnostic") == null) {
+            "connect storm requires the unscoped hosted H1 policy"
+        }
+    }
     require(argument("class") == HOSTED_H1_SESSION_CLASS) { "hosted H1 session class is required" }
     require(!argument("acceptanceBuildId").isNullOrBlank()) { "hosted H1 build identity is required" }
 }

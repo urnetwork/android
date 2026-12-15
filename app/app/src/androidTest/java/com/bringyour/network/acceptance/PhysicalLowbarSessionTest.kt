@@ -80,6 +80,16 @@ class PhysicalLowbarSessionTest {
     private val hostedTransportPolicy = InstrumentationRegistry.getArguments().getString(HOSTED_H1_POLICY_ARGUMENT).orEmpty().also {
         requireHostedH1Scope(it, qualificationScope)
     }
+    // The connect storm verbs and their fast sampler exist only in a debug
+    // unscoped hosted H1 session launched with them.
+    private val connectStorm = physicalConnectStormRequested(
+        InstrumentationRegistry.getArguments().getString(CONNECT_STORM_ARGUMENT), hostedTransportPolicy, BuildConfig.DEBUG,
+    )
+    private val stormSamplesFile = File(acceptanceDir, "physical-storm-memory.ndjson")
+    private val stormSamplerState = PhysicalStormSamplerState()
+    private val stormSamplerStopped = AtomicBoolean(false)
+    private val stormSamplerFailed = AtomicBoolean(false)
+    @Volatile private var stormSampler: Thread? = null
     private val privateRelayOnly = requirePrivateRelayOnly(
         InstrumentationRegistry.getArguments().getString("privateRelayOnly"), hostedTransportPolicy,
     )
@@ -840,6 +850,7 @@ class PhysicalLowbarSessionTest {
             .put("commandId", id)
             .put("commandSequence", peerTimingEvidence.commandSequence)
             .apply { if (ioLoopDiagnostics != null) put("ioLoopDiagnosticEnabled", true) }
+            .apply { if (connectStorm) put("connectStorm", true) }
             .put("state", state)
             .put("extra", extra)
         val timingStatus = peerTimingEvidence.snapshot(
@@ -886,6 +897,54 @@ class PhysicalLowbarSessionTest {
         val extra = JSONObject(failure.statusFields())
         if (cleanupOnly) extra.put("cleanupOnly", true)
         status(id, "error", application, startElapsedMs, extra, failure.phase)
+    }
+
+    /**
+     * The storm stream: one existing runtime read every 250 ms, tagged with the
+     * current phase, in its own file. It never enters the primary memory stream,
+     * its counts or the teardown replay.
+     */
+    private fun startStormSampler(application: MainApplication, startElapsedMs: Long) {
+        stormSamplerState.start()
+        stormSampler = thread(name = "physical-storm-memory", isDaemon = true) {
+            runCatching {
+                FileOutputStream(stormSamplesFile, false).bufferedWriter().use { writer ->
+                    var sequence = 0L
+                    var nextSample = SystemClock.elapsedRealtime()
+                    while (!stormSamplerStopped.get()) {
+                        val stats = Sdk.getMemoryStats()
+                        val device = application.device
+                        sequence += 1
+                        val row = JSONObject()
+                            .put("type", "storm-sample").put("sequence", sequence)
+                            .put("elapsedMs", SystemClock.elapsedRealtime() - startElapsedMs)
+                            .put("timeUnixMs", System.currentTimeMillis()).put("phase", phase)
+                            .put("pid", Process.myPid()).put("sessionId", memorySessionId)
+                            .put("buildId", BuildConfig.URNETWORK_ACCEPTANCE_BUILD_ID)
+                            .put("memoryProfile", MainApplication.MEMORY_PROFILE_NAME)
+                            .put("goRuntimeBytes", stats.totalRuntimeByteCount)
+                            .put("goroutines", stats.goroutineCount)
+                            .put("goMemoryLimitBytes", stats.memoryLimitByteCount)
+                            .put("connected", device?.connectEnabled == true)
+                            .put("tunnelStarted", device?.tunnelStarted == true)
+                        writer.append(row.toString()).append('\n')
+                        writer.flush()
+                        nextSample += STORM_SAMPLE_INTERVAL_MILLIS
+                        val sleepMillis = nextSample - SystemClock.elapsedRealtime()
+                        if (sleepMillis > 0) SystemClock.sleep(sleepMillis)
+                    }
+                }
+            }.onFailure { stormSamplerFailed.set(true) }
+        }
+    }
+
+    private fun stopStormSampler() {
+        stormSamplerState.stop()
+        stormSamplerStopped.set(true)
+        val sampler = checkNotNull(stormSampler) { "storm sampler is not running" }
+        sampler.join(5_000)
+        check(!sampler.isAlive) { "storm sampler did not join" }
+        check(!stormSamplerFailed.get()) { "storm sampler failed" }
     }
 
     private fun stopClient(connectVc: ConnectViewController, device: DeviceLocal) {
@@ -1124,6 +1183,7 @@ class PhysicalLowbarSessionTest {
         require(id.matches(Regex("[A-Za-z0-9._-]+"))) { "invalid physical command ID" }
         require(argument.matches(Regex("[A-Za-z0-9._-]*"))) { "invalid physical command argument" }
         requireScopedHostedH1Command(hostedTransportPolicy, qualificationScope, verb, argument)
+        requirePhysicalConnectStormCommand(connectStorm, verb, argument)
         peerTimingEvidence.beginCommand()
         commandStartedAtMillis = SystemClock.elapsedRealtime()
         if (verb == "peer-connect" || verb == "peer-platform-connect") {
@@ -1278,7 +1338,13 @@ class PhysicalLowbarSessionTest {
                 return false
             }
             "snapshot" -> Unit
+            "storm-sampler" -> if (argument == "start") startStormSampler(application, startElapsedMs) else stopStormSampler()
+            // Rebuild every window to the installed destination, as a user's reconnect does.
+            "storm-reconnect" -> device.reconnect(checkNotNull(device.connectLocation) { "storm reconnect requires a destination" })
             "finish" -> {
+                // The storm sampler joins before the memory teardown begins. Only
+                // its explicit stop is checked; finish must still reach teardown.
+                if (stormSamplerState.running()) runCatching { stopStormSampler() }
                 beginMemoryTeardown(device, id)
                 stopClient(connectVc, device)
                 stopProvider(application, device)
