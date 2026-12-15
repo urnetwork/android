@@ -14,10 +14,12 @@ import org.junit.Test
  * it, through the request's check, the app's Sidecar opening, the sdk's
  * Book answers as JSON text (State, Entry, Codes in the sdk's shapes) read
  * through the app's own controller and decoders, the person's pick of one
- * of two logins for the site, to the values for exactly that form's fields.
- * The platform's binding (BurnerAutofillService, BurnerAutofillActivity) and
- * the sdk itself are the parts a JVM cannot run: a device run is the review
- * phase's.
+ * of two logins for the site, to the values for exactly that form's fields;
+ * and a native app's form (QD-1828) through the vault's search, the picked
+ * login's site's assetlinks.json read by the app's own fetcher over a fake
+ * https connection, to the values or to nothing. The platform's binding
+ * (BurnerAutofillService, BurnerAutofillActivity), the network and the sdk
+ * itself are the parts a JVM cannot run: a device run is the review phase's.
  */
 class AutofillFirstPathTest {
     private val browserCert = "c3".repeat(32)
@@ -60,16 +62,24 @@ class AutofillFirstPathTest {
         }
     }
 
-    private class Run(settings: AutofillSettings, form: AutofillForm<String>, site: AutofillSite) {
+    private class Run(
+        settings: AutofillSettings,
+        form: AutofillForm<String>,
+        target: AutofillTarget,
+        // the site's answer to a fetch of its assetlinks.json
+        assetLinks: (url: String) -> FakeHttpsConnection = { error("a site's fill fetches nothing") },
+    ) {
         private val posted = ArrayDeque<() -> Unit>()
         private val reads = ArrayDeque<() -> Unit>()
+        private val fetches = ArrayDeque<() -> Unit>()
         var now = 1_796_083_200_000L
         var mail: AutofillBook? = null
         var componentsChanged: (() -> Unit)? = null
         var closed = false
         val book = FixtureBook { now }
+        val fetched = mutableListOf<String>()
         val model = AutofillFillModel<String>(
-            site = site,
+            target = target,
             roles = form.roles,
             openController = { owner ->
                 AutofillBookController(
@@ -80,16 +90,23 @@ class AutofillFirstPathTest {
                     onClose = { closed = true },
                 )
             },
+            appLinks = AutofillAppLinksFetcher(
+                settings,
+                runFetch = { fetches.addLast(it) },
+                open = { url -> fetched.add(url); assetLinks(url) },
+                nanoTime = { 0L },
+            ),
             post = { posted.addLast(it) },
             schedule = { _, _ -> BurnerTimer {} },
             nowMillis = { now },
             settings = settings,
         )
 
-        // the reads' thread and the main thread, until neither has work
+        // the reads' and the fetches' threads and the main thread, until none has work
         fun settle() {
-            while (reads.isNotEmpty() || posted.isNotEmpty()) {
+            while (reads.isNotEmpty() || fetches.isNotEmpty() || posted.isNotEmpty()) {
                 while (reads.isNotEmpty()) reads.removeFirst()()
+                while (fetches.isNotEmpty()) fetches.removeFirst()()
                 while (posted.isNotEmpty()) posted.removeFirst()()
             }
         }
@@ -105,7 +122,7 @@ class AutofillFirstPathTest {
         assertEquals(setOf(AutofillRole.USERNAME, AutofillRole.PASSWORD), form.roles)
 
         // the person picked Fill with Burner: the app opens, then its Sidecar, then the sdk attaches mail
-        val run = Run(settings, form, (check as AutofillSiteCheck.Verified).site)
+        val run = Run(settings, form, check as AutofillSiteCheck.Verified)
         run.model.start()
         run.model.setHost(SidecarHostState.Starting)
         run.model.setSidecar("alice")
@@ -155,7 +172,7 @@ class AutofillFirstPathTest {
             children = page.children + AutofillNode(id = "otp", text = true, htmlTag = "input", htmlAttributes = mapOf("autocomplete" to "one-time-code")),
         )
         val parse = parseAutofillForm(withCode, settings)
-        val site = (checkAutofillSite(parse, AutofillRequester("org.example.browser", listOf(browserCert)), "com.bringyour.network", settings) as AutofillSiteCheck.Verified).site
+        val site = checkAutofillSite(parse, AutofillRequester("org.example.browser", listOf(browserCert)), "com.bringyour.network", settings) as AutofillSiteCheck.Verified
         val form = (parse as AutofillParse.Form).form
         val run = Run(settings, form, site)
         run.mail = run.book
@@ -175,7 +192,7 @@ class AutofillFirstPathTest {
     }
 
     @Test
-    fun anUntrustedBrowserOrANativeAppGetsNoFillAndNoReadHappens() {
+    fun anUntrustedBrowserGetsNoFillAndAnAppThePlatformWillNotDescribeNone() {
         val parse = parseAutofillForm(page, settings)
         assertEquals(
             AutofillSiteCheck.Refused(AutofillRefusal.BROWSER_NOT_TRUSTED),
@@ -184,15 +201,81 @@ class AutofillFirstPathTest {
         val app = parseAutofillForm(page.copy(webDomain = null, webScheme = null), settings)
         assertEquals(
             AutofillSiteCheck.Refused(AutofillRefusal.APP_NOT_VERIFIED),
-            checkAutofillSite(app, AutofillRequester("org.example.browser", listOf(browserCert)), "com.bringyour.network", settings),
+            checkAutofillSite(app, AutofillRequester("org.example.bank", emptyList()), "com.bringyour.network", settings),
         )
+    }
+
+    // a native app's sign-in screen, as AssistStructure reports its views: no web domain, declared hints
+    private val appScreen = AutofillNode<String>(
+        children = listOf(
+            AutofillNode(id = "user", text = true, hints = listOf("emailAddress")),
+            AutofillNode(id = "pass", text = true, hints = listOf("password")),
+            AutofillNode(id = "go", text = false),
+        ),
+    )
+    private val bankCert = "d4".repeat(32)
+    private val bankApp = AutofillRequester("org.example.bank", listOf(bankCert))
+
+    private fun assetLinks(packageName: String, cert: String) =
+        """[{"relation":["delegate_permission/common.get_login_creds"],"target":{"namespace":"android_app",""" +
+            """"package_name":"$packageName","sha256_cert_fingerprints":["${cert.chunked(2).joinToString(":") { it.uppercase() }}"]}}]"""
+
+    private fun appRun(links: String): Pair<Run, AutofillForm<String>> {
+        val parse = parseAutofillForm(appScreen, settings)
+        val check = checkAutofillSite(parse, bankApp, "com.bringyour.network", settings)
+        assertEquals(AutofillSiteCheck.App(bankApp), check)
+        val form = (parse as AutofillParse.Form).form
+        val run = Run(settings, form, check as AutofillSiteCheck.App) { url ->
+            FakeHttpsConnection(url, body = links.toByteArray())
+        }
+        run.mail = run.book
+        run.model.setHost(SidecarHostState.Online)
+        run.model.setSidecar("alice")
+        run.model.start()
+        run.settle()
+        return run to form
+    }
+
+    @Test
+    fun aNativeAppsFormFillsThePickedLoginOnceItsSiteNamesTheAppAndItsSigner() {
+        val (run, form) = appRun(assetLinks("org.example.bank", bankCert))
+        // the vault's logins, searchable, before anything is fetched or any entry read
+        val all = run.model.ui as AutofillFillUi.Searching
+        assertEquals(4, all.choices.size)
+        assertTrue(run.fetched.isEmpty())
+        run.model.search("bank")
+        assertEquals(
+            AutofillFillUi.Searching("bank", listOf(AutofillChoice(AutofillFixtures.mainLogin, "a login for the main address", "sam@net.example", "bank.example")), false),
+            run.model.ui,
+        )
+        run.model.choose(AutofillFixtures.mainLogin)
+        assertEquals(AutofillFillUi.Checking("bank.example"), run.model.ui)
+        assertEquals(listOf("state"), run.book.calls)
+        run.settle()
+        // one fetch, of the picked login's site alone, then its entry alone
+        assertEquals(listOf("https://bank.example/.well-known/assetlinks.json"), run.fetched)
+        assertEquals(listOf("state", "entry ${AutofillFixtures.mainLogin}"), run.book.calls)
+        val values = autofillValues(form, (run.model.ui as AutofillFillUi.Filled).fill)
+        assertEquals(mapOf("user" to "sam@net.example", "pass" to "a synthetic bank password"), values)
+    }
+
+    @Test
+    fun aNativeAppTheSiteDoesNotNameGetsNothingAndNoEntryIsRead() {
+        // the site delegates to the app's package under another signer: a lookalike build
+        val (run, _) = appRun(assetLinks("org.example.bank", "e5".repeat(32)))
+        run.model.choose(AutofillFixtures.mainLogin)
+        run.settle()
+        assertEquals(listOf("https://bank.example/.well-known/assetlinks.json"), run.fetched)
+        assertEquals(AutofillFillUi.AppNotLinked("bank.example"), run.model.ui)
+        assertEquals(listOf("state"), run.book.calls)
+        assertTrue(run.closed)
     }
 
     @Test
     fun aDeviceThatIsNotConsentedFillsNothing() {
         val parse = parseAutofillForm(page, settings)
         val form = (parse as AutofillParse.Form).form
-        val run = Run(settings, form, AutofillSite("shop.example"))
+        val run = Run(settings, form, AutofillSiteCheck.Verified(AutofillSite("shop.example")))
         run.mail = object : AutofillBook {
             override fun state() =
                 """{"coverage":"none","addresses":[],"groups":[],"categories":[],"people":[],"unavailable":[{"part":"vault","code":"MAIL_NOT_CONSENTED","message":"not one of the owner's consented devices"}]}"""

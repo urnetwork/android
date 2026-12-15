@@ -453,10 +453,16 @@
     <string name="burner_archive">В архив</string>
     <string name="burner_attachment">Вложение</string>
     <string name="burner_attachments_coming">Открытие вложений скоро появится.</string>
+    <string name="burner_autofill_app_not_linked">%1$s не подтвердил, что этому приложению можно использовать его данные для входа, поэтому Burner не будет его заполнять.</string>
+    <string name="burner_autofill_checking">Проверка на %1$s…</string>
     <string name="burner_autofill_choose">Выберите данные для входа на %1$s</string>
+    <string name="burner_autofill_choose_app">Выберите данные для входа в это приложение</string>
     <string name="burner_autofill_fill">Заполнить с помощью Burner</string>
     <string name="burner_autofill_no_login">В Burner нет данных для входа на %1$s.</string>
     <string name="burner_autofill_opening">Открытие Burner…</string>
+    <string name="burner_autofill_search">Поиск данных для входа</string>
+    <string name="burner_autofill_search_more">Подходят и другие данные для входа. Введите больше, чтобы сузить список.</string>
+    <string name="burner_autofill_search_none">Подходящих данных для входа нет.</string>
     <string name="burner_autofill_unavailable">Burner сейчас не может заполнить. Откройте URnetwork и повторите попытку.</string>
     <string name="burner_bad_address">Проверьте этот адрес: %1$s</string>
     <string name="burner_bcc">Скрытая копия</string>

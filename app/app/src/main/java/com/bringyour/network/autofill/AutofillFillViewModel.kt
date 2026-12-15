@@ -18,9 +18,10 @@ import javax.inject.Inject
 
 /**
  * The fill's view model: [AutofillFillModel] over the app's open Sidecar
- * (SidecarSdkAccess), whose book it reads on a thread of its own. It starts
- * once the activity has checked the request ([start]); until then nothing
- * is read.
+ * (SidecarSdkAccess), whose book it reads on a thread of its own, and a
+ * native app's Digital Asset Links, fetched on another so a slow site holds
+ * up no read. It starts once the activity has checked the request
+ * ([start]); until then nothing is read or fetched.
  */
 @HiltViewModel
 class AutofillFillViewModel @Inject constructor(
@@ -28,18 +29,20 @@ class AutofillFillViewModel @Inject constructor(
     private val access: SidecarSdkAccess,
 ) : ViewModel() {
     private val worker = Executors.newSingleThreadExecutor { Thread(it, "burner-autofill") }
+    private val fetcher = Executors.newSingleThreadExecutor { Thread(it, "burner-autofill-links") }
     internal var model: AutofillFillModel<Sidecar>? = null
         private set
 
-    /** Fills [roles] for [site] under [settings]. Once; a second call keeps the first fill. */
-    internal fun start(site: AutofillSite, roles: Set<AutofillRole>, settings: AutofillSettings) {
+    /** Fills [roles] for [target] under [settings]. Once; a second call keeps the first fill. */
+    internal fun start(target: AutofillTarget, roles: Set<AutofillRole>, settings: AutofillSettings) {
         if (model != null) {
             return
         }
         val started = AutofillFillModel<Sidecar>(
-            site = site,
+            target = target,
             roles = roles,
             openController = { sidecar -> sdkAutofillController(sidecar, worker) },
+            appLinks = AutofillAppLinksFetcher(settings, runFetch = { block -> fetcher.executeOrDrop(block) }),
             post = { block -> viewModelScope.launch { block() } },
             schedule = burnerSchedule(viewModelScope),
             nowMillis = System::currentTimeMillis,
@@ -54,6 +57,8 @@ class AutofillFillViewModel @Inject constructor(
     override fun onCleared() {
         model?.close()
         worker.shutdown()
+        // a fetch under way ends within its settings' time; its answer is dropped
+        fetcher.shutdown()
         super.onCleared()
     }
 }

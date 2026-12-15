@@ -453,10 +453,16 @@
     <string name="burner_archive">보관</string>
     <string name="burner_attachment">첨부파일</string>
     <string name="burner_attachments_coming">첨부파일 열기는 곧 제공됩니다.</string>
+    <string name="burner_autofill_app_not_linked">%1$s에서 이 앱이 로그인을 사용해도 된다고 확인하지 않아 Burner가 입력하지 않습니다.</string>
+    <string name="burner_autofill_checking">%1$s에 확인하는 중…</string>
     <string name="burner_autofill_choose">%1$s의 로그인 선택</string>
+    <string name="burner_autofill_choose_app">이 앱의 로그인 선택</string>
     <string name="burner_autofill_fill">Burner로 채우기</string>
     <string name="burner_autofill_no_login">Burner에 %1$s의 로그인이 없습니다.</string>
     <string name="burner_autofill_opening">Burner 여는 중…</string>
+    <string name="burner_autofill_search">로그인 검색</string>
+    <string name="burner_autofill_search_more">일치하는 로그인이 더 있습니다. 더 입력해 목록을 좁히세요.</string>
+    <string name="burner_autofill_search_none">일치하는 로그인이 없습니다.</string>
     <string name="burner_autofill_unavailable">Burner가 지금은 채울 수 없습니다. URnetwork를 열고 다시 시도하세요.</string>
     <string name="burner_bad_address">이 주소를 확인하세요: %1$s</string>
     <string name="burner_bcc">숨은참조</string>

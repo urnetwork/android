@@ -6,7 +6,6 @@ import com.bringyour.network.sidecar.SidecarJson
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 import java.security.MessageDigest
-import java.util.Locale
 
 /**
  * The browsers Burner's fill believes (QD-1829): the privileged-browser list Android's
@@ -48,27 +47,14 @@ internal object AutofillPrivilegedBrowsers {
                 val packageName = app.info?.packageName.orEmpty()
                 val certs = app.info?.signatures.orEmpty()
                     .filter { it.build == BUILD_RELEASE }
-                    .mapNotNull { certSha256Of(it.certFingerprintSha256) }
+                    .mapNotNull { autofillCertSha256Of(it.certFingerprintSha256) }
                     .toSet()
                 if (packageName.isEmpty() || certs.isEmpty()) null else AutofillTrustedBrowser(packageName, certs)
             }
     }
 
-    // "F0:FD:...:83" as "f0fd...83"; null for anything but 32 colon-separated bytes
-    private fun certSha256Of(fingerprint: String): String? {
-        val bytes = fingerprint.split(':')
-        if (bytes.size != SHA256_BYTE_COUNT || bytes.any { it.length != 2 || !it.all(Char::isLetterOrDigit) }) {
-            return null
-        }
-        val hex = bytes.joinToString("").lowercase(Locale.ROOT)
-        return hex.takeIf { it.all { c -> c in '0'..'9' || c in 'a'..'f' } }
-    }
-
     private const val TYPE_ANDROID = "android"
     private const val BUILD_RELEASE = "release"
-
-    // SHA-256's digest size: an identifier of the format, not a limit
-    private const val SHA256_BYTE_COUNT = 32
 
     @Volatile
     private var appBrowsers: List<AutofillTrustedBrowser>? = null

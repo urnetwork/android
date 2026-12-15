@@ -66,11 +66,39 @@ class AutofillSiteTest {
     }
 
     @Test
-    fun aNativeAppIsNotTiedToAnySiteYet() {
+    fun aNativeAppNamesNoSiteButItsPackageAndSignersForTheFillToTie() {
         val app = parseAutofillForm(AutofillNode(children = login()), settings)
+        // QD-1828: no site is verified here; the fill asks the picked login's site
         assertEquals(
-            AutofillRefusal.APP_NOT_VERIFIED,
-            refusal(checkAutofillSite(app, AutofillRequester("org.example.shop", listOf(otherCert)), "com.bringyour.network", settings)),
+            AutofillSiteCheck.App(AutofillRequester("org.example.shop", listOf(otherCert))),
+            checkAutofillSite(app, AutofillRequester("org.example.shop", listOf(otherCert.uppercase())), "com.bringyour.network", settings),
+        )
+        // even a trusted browser's own native form is only an app
+        assertEquals(
+            AutofillSiteCheck.App(browser),
+            checkAutofillSite(app, browser, "com.bringyour.network", settings),
+        )
+    }
+
+    @Test
+    fun aNativeAppThePlatformWouldNotDescribeIsRefused() {
+        val app = parseAutofillForm(AutofillNode(children = login()), settings)
+        for (signers in listOf(emptyList(), listOf("a1"), listOf(otherCert, "not hex".padEnd(64, 'x')))) {
+            assertEquals(
+                "$signers",
+                AutofillRefusal.APP_NOT_VERIFIED,
+                refusal(checkAutofillSite(app, AutofillRequester("org.example.shop", signers), "com.bringyour.network", settings)),
+            )
+        }
+        assertEquals(
+            AutofillRefusal.OWN_APP,
+            refusal(checkAutofillSite(app, AutofillRequester("com.bringyour.network", listOf(otherCert)), "com.bringyour.network", settings)),
+        )
+        // a sign-up in an app is still refused
+        val signUp = parseAutofillForm(AutofillNode(children = login() + AutofillNode(id = "new", text = true, hints = listOf("newPassword"))), settings)
+        assertEquals(
+            AutofillRefusal.ASKS_NEW_PASSWORD,
+            refusal(checkAutofillSite(signUp, AutofillRequester("org.example.shop", listOf(otherCert)), "com.bringyour.network", settings)),
         )
     }
 
@@ -131,6 +159,15 @@ class AutofillSiteTest {
         assertNull(autofillStoredHostOf("https://shop.example:8443/"))
         assertNull(autofillStoredHostOf("https://user@shop.example/"))
         assertNull(autofillStoredHostOf("ftp://shop.example/"))
+    }
+
+    @Test
+    fun aLoginsSitesAreItsReadableHostsInOrderEachOnce() {
+        assertEquals(
+            listOf("shop.example", "login.shop.example"),
+            autofillStoredHostsOf(listOf("http://plain.example/", "https://shop.example/a", "shop.example", "https://login.shop.example/", "not a host")),
+        )
+        assertEquals(emptyList<String>(), autofillStoredHostsOf(emptyList()))
     }
 
     @Test

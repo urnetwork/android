@@ -12,7 +12,9 @@ import org.junit.Test
  * run: the manifest's service and activity, that the service is off unless
  * the gate opens it, that a request is checked before anything is offered
  * and again in the activity, that only the activity's view model reaches the
- * sdk, and that nothing of a form or a login is logged.
+ * sdk, that a native app's site is fetched on a thread of its own, that the
+ * sheet's loading slot stands still under reduced motion, and that nothing
+ * of a form or a login is logged.
  */
 class AutofillWiringTest {
     companion object {
@@ -70,7 +72,8 @@ class AutofillWiringTest {
         val check = respond.indexOf("checkAutofillSite(")
         val offer = respond.indexOf("Dataset.Builder(")
         assertTrue(0 <= gate && gate < check && check < offer)
-        assertTrue(respond.contains("if (check !is AutofillSiteCheck.Verified)"))
+        // a verified site and a native app the platform describes are offered the entry; nothing else is
+        assertTrue(respond.contains("if (check is AutofillSiteCheck.Refused)"))
         // the offer carries no value: only its authentication fills
         assertTrue(respond.contains("setValue(field.id, null)"))
         assertTrue(respond.contains("setAuthentication(pending.intentSender)"))
@@ -80,6 +83,31 @@ class AutofillWiringTest {
         val create = between(activity, "override fun onCreate(", "\n    }\n")
         assertTrue(create.indexOf("checkAutofillSite(") < create.indexOf("viewModel.start("))
         assertTrue(create.contains("setResult(RESULT_CANCELED)"))
+        val refused = between(create, "is AutofillSiteCheck.Refused -> {", "}")
+        assertTrue(refused.contains("finish()") && refused.contains("return"))
+    }
+
+    @Test
+    fun aNativeAppsSiteIsFetchedOnAThreadOfItsOwnAndOnlyByTheFetcher() {
+        val viewModel = source("autofill/AutofillFillViewModel.kt")
+        assertTrue(viewModel.contains("Executors.newSingleThreadExecutor { Thread(it, \"burner-autofill-links\") }"))
+        assertTrue(viewModel.contains("AutofillAppLinksFetcher(settings, runFetch = { block -> fetcher.executeOrDrop(block) })"))
+        assertTrue(viewModel.contains("fetcher.shutdown()"))
+        // the one place the fill opens a connection
+        val opening = autofillFiles.filter { Regex("""openConnection\(|HttpURLConnection|java\.net\.Socket""").containsMatchIn(it.readText()) }
+        assertEquals(listOf("AutofillAppLinks.kt"), opening.map { it.name })
+    }
+
+    @Test
+    fun theSheetsLoadingSlotStandsStillUnderReducedMotion() {
+        val screen = source("autofill/AutofillFillScreen.kt")
+        val progress = between(screen, "private fun AutofillProgress(", "\n}\n")
+        val reduced = progress.indexOf("if (rememberReducedMotion())")
+        val spinner = progress.indexOf("CircularProgressIndicator(")
+        assertTrue(0 <= reduced && reduced < spinner)
+        assertTrue(progress.contains("progressBarRangeInfo = ProgressBarRangeInfo.Indeterminate"))
+        // the sheet has no other spinner
+        assertEquals(1, Regex("""CircularProgressIndicator\(""").findAll(screen).count())
     }
 
     @Test

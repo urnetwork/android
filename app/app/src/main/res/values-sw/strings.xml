@@ -453,10 +453,16 @@
     <string name="burner_archive">Weka kumbukumbu</string>
     <string name="burner_attachment">Kiambatisho</string>
     <string name="burner_attachments_coming">Kufungua viambatisho kunakuja hivi karibuni.</string>
+    <string name="burner_autofill_app_not_linked">%1$s haikuthibitisha kwamba programu hii inaweza kutumia maelezo yake ya kuingia, kwa hivyo Burner haitaijaza.</string>
+    <string name="burner_autofill_checking">Inakagua na %1$s…</string>
     <string name="burner_autofill_choose">Chagua kuingia kwa %1$s</string>
+    <string name="burner_autofill_choose_app">Chagua maelezo ya kuingia ya programu hii</string>
     <string name="burner_autofill_fill">Jaza kwa Burner</string>
     <string name="burner_autofill_no_login">Burner haina kuingia kwa %1$s.</string>
     <string name="burner_autofill_opening">Inafungua Burner…</string>
+    <string name="burner_autofill_search">Tafuta maelezo ya kuingia</string>
+    <string name="burner_autofill_search_more">Maelezo zaidi ya kuingia yanalingana. Andika zaidi ili kupunguza orodha.</string>
+    <string name="burner_autofill_search_none">Hakuna maelezo ya kuingia yanayolingana.</string>
     <string name="burner_autofill_unavailable">Burner haiwezi kujaza sasa hivi. Fungua URnetwork kisha ujaribu tena.</string>
     <string name="burner_bad_address">Angalia anwani hii: %1$s</string>
     <string name="burner_bcc">Nakala fiche</string>

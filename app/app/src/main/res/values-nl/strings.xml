@@ -453,10 +453,16 @@
     <string name="burner_archive">Archiveren</string>
     <string name="burner_attachment">Bijlage</string>
     <string name="burner_attachments_coming">Bijlagen openen komt binnenkort.</string>
+    <string name="burner_autofill_app_not_linked">%1$s heeft niet bevestigd dat deze app zijn logins mag gebruiken, dus Burner vult niets in.</string>
+    <string name="burner_autofill_checking">Controleren bij %1$s…</string>
     <string name="burner_autofill_choose">Kies een login voor %1$s</string>
+    <string name="burner_autofill_choose_app">Kies de login voor deze app</string>
     <string name="burner_autofill_fill">Invullen met Burner</string>
     <string name="burner_autofill_no_login">Burner heeft geen login voor %1$s.</string>
     <string name="burner_autofill_opening">Burner openen…</string>
+    <string name="burner_autofill_search">Logins zoeken</string>
+    <string name="burner_autofill_search_more">Er komen meer logins overeen. Typ meer om de lijst te verkleinen.</string>
+    <string name="burner_autofill_search_none">Geen login komt overeen.</string>
     <string name="burner_autofill_unavailable">Burner kan nu niet invullen. Open URnetwork en probeer het opnieuw.</string>
     <string name="burner_bad_address">Controleer dit adres: %1$s</string>
     <string name="burner_bcc">Bcc</string>

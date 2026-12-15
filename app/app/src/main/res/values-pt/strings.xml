@@ -453,10 +453,16 @@
     <string name="burner_archive">Arquivar</string>
     <string name="burner_attachment">Anexo</string>
     <string name="burner_attachments_coming">Abrir anexos chega em breve.</string>
+    <string name="burner_autofill_app_not_linked">%1$s não confirmou que esta app pode usar os seus inícios de sessão, por isso o Burner não a vai preencher.</string>
+    <string name="burner_autofill_checking">A verificar com %1$s…</string>
     <string name="burner_autofill_choose">Escolha um início de sessão para %1$s</string>
+    <string name="burner_autofill_choose_app">Escolha o início de sessão para esta app</string>
     <string name="burner_autofill_fill">Preencher com o Burner</string>
     <string name="burner_autofill_no_login">O Burner não tem nenhum início de sessão para %1$s.</string>
     <string name="burner_autofill_opening">A abrir o Burner…</string>
+    <string name="burner_autofill_search">Pesquisar inícios de sessão</string>
+    <string name="burner_autofill_search_more">Há mais inícios de sessão correspondentes. Escreva mais para restringir a lista.</string>
+    <string name="burner_autofill_search_none">Nenhum início de sessão corresponde.</string>
     <string name="burner_autofill_unavailable">O Burner não consegue preencher agora. Abra o URnetwork e tente novamente.</string>
     <string name="burner_bad_address">Verifique este endereço: %1$s</string>
     <string name="burner_bcc">Bcc</string>

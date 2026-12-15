@@ -453,10 +453,16 @@
     <string name="burner_archive">أرشفة</string>
     <string name="burner_attachment">مرفق</string>
     <string name="burner_attachments_coming">فتح المرفقات قريبًا.</string>
+    <string name="burner_autofill_app_not_linked">لم يؤكد %1$s أن هذا التطبيق يمكنه استخدام بيانات تسجيل الدخول الخاصة به، لذلك لن يملأه Burner.</string>
+    <string name="burner_autofill_checking">جارٍ التحقق مع %1$s…</string>
     <string name="burner_autofill_choose">اختر بيانات تسجيل دخول لـ %1$s</string>
+    <string name="burner_autofill_choose_app">اختر بيانات تسجيل الدخول لهذا التطبيق</string>
     <string name="burner_autofill_fill">املأ باستخدام Burner</string>
     <string name="burner_autofill_no_login">لا يحتوي Burner على بيانات تسجيل دخول لـ %1$s.</string>
     <string name="burner_autofill_opening">جارٍ فتح Burner…</string>
+    <string name="burner_autofill_search">البحث في بيانات تسجيل الدخول</string>
+    <string name="burner_autofill_search_more">تتطابق بيانات تسجيل دخول أخرى. اكتب المزيد لتضييق القائمة.</string>
+    <string name="burner_autofill_search_none">لا توجد بيانات تسجيل دخول مطابقة.</string>
     <string name="burner_autofill_unavailable">لا يمكن لـ Burner الملء الآن. افتح URnetwork وحاول مرة أخرى.</string>
     <string name="burner_bad_address">تحقق من هذا العنوان: %1$s</string>
     <string name="burner_bcc">نسخة مخفية</string>

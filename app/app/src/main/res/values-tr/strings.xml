@@ -453,10 +453,16 @@
     <string name="burner_archive">Arşivle</string>
     <string name="burner_attachment">Ek</string>
     <string name="burner_attachments_coming">Ekleri açma yakında.</string>
+    <string name="burner_autofill_app_not_linked">%1$s, bu uygulamanın girişlerini kullanabileceğini onaylamadı; bu yüzden Burner doldurmayacak.</string>
+    <string name="burner_autofill_checking">%1$s ile kontrol ediliyor…</string>
     <string name="burner_autofill_choose">%1$s için bir giriş seçin</string>
+    <string name="burner_autofill_choose_app">Bu uygulama için girişi seçin</string>
     <string name="burner_autofill_fill">Burner ile doldur</string>
     <string name="burner_autofill_no_login">Burner’da %1$s için giriş yok.</string>
     <string name="burner_autofill_opening">Burner açılıyor…</string>
+    <string name="burner_autofill_search">Girişlerde ara</string>
+    <string name="burner_autofill_search_more">Daha fazla giriş eşleşiyor. Listeyi daraltmak için daha fazla yazın.</string>
+    <string name="burner_autofill_search_none">Eşleşen giriş yok.</string>
     <string name="burner_autofill_unavailable">Burner şu anda dolduramıyor. URnetwork’ü açıp yeniden deneyin.</string>
     <string name="burner_bad_address">Bu adresi kontrol edin: %1$s</string>
     <string name="burner_bcc">Bcc</string>

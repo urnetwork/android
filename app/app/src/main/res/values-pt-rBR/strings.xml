@@ -453,10 +453,16 @@
     <string name="burner_archive">Arquivar</string>
     <string name="burner_attachment">Anexo</string>
     <string name="burner_attachments_coming">Abrir anexos chega em breve.</string>
+    <string name="burner_autofill_app_not_linked">%1$s não confirmou que este app pode usar os logins dele, então o Burner não vai preenchê-lo.</string>
+    <string name="burner_autofill_checking">Verificando com %1$s…</string>
     <string name="burner_autofill_choose">Escolha um login para %1$s</string>
+    <string name="burner_autofill_choose_app">Escolha o login para este app</string>
     <string name="burner_autofill_fill">Preencher com o Burner</string>
     <string name="burner_autofill_no_login">O Burner não tem nenhum login para %1$s.</string>
     <string name="burner_autofill_opening">Abrindo o Burner…</string>
+    <string name="burner_autofill_search">Pesquisar logins</string>
+    <string name="burner_autofill_search_more">Há mais logins correspondentes. Digite mais para restringir a lista.</string>
+    <string name="burner_autofill_search_none">Nenhum login corresponde.</string>
     <string name="burner_autofill_unavailable">O Burner não consegue preencher agora. Abra o URnetwork e tente novamente.</string>
     <string name="burner_bad_address">Confira este endereço: %1$s</string>
     <string name="burner_bcc">Cco</string>

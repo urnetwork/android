@@ -28,7 +28,8 @@ data class AutofillSettings(
     // The fields one fill sets. A form with more is offered nothing.
     val maxFieldCount: Int,
     // The logins the chooser lists for one site; past this many the fill
-    // refuses rather than show a part as the whole.
+    // refuses rather than show a part as the whole. A native app's search
+    // shows this many of its matches, and says when more match.
     val maxLoginCount: Int,
     // How long the fill waits for the app's Sidecar and its mail once the
     // person picked Fill with Burner: the app opened for it and opens its
@@ -39,6 +40,23 @@ data class AutofillSettings(
     // A login's one-time code with less than this left is not filled: the
     // site would see it end before the person sends the form.
     val codeMinRemainingMillis: Long,
+    // A native app's fill (QD-1828) asks the picked login's sites, in its
+    // order, whether they let the app use their logins, until one does. A
+    // login naming more sites than this is asked of its first ones alone.
+    val maxAppSiteCount: Int,
+    // How long the whole of that asking may take once the person picked a
+    // login; past it nothing fills.
+    val appCheckWaitMillis: Long,
+    // One site's assetlinks.json: how long its connection may take to open,
+    val appLinkConnectMillis: Int,
+    // how long any one read of it may stall,
+    val appLinkReadMillis: Int,
+    // how long the whole fetch may take,
+    val appLinkFetchMillis: Long,
+    // how many bytes it may have (a longer file proves nothing),
+    val appLinkMaxByteCount: Int,
+    // and how many statements (a longer list proves nothing).
+    val appLinkMaxStatementCount: Int,
 ) {
     companion object {
         fun default() = AutofillSettings(
@@ -49,6 +67,13 @@ data class AutofillSettings(
             sidecarWaitMillis = 30_000,
             readWaitMillis = 20_000,
             codeMinRemainingMillis = 5_000,
+            maxAppSiteCount = 4,
+            appCheckWaitMillis = 30_000,
+            appLinkConnectMillis = 5_000,
+            appLinkReadMillis = 5_000,
+            appLinkFetchMillis = 10_000,
+            appLinkMaxByteCount = 262_144,
+            appLinkMaxStatementCount = 1_024,
         )
     }
 }

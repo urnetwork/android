@@ -453,10 +453,16 @@
     <string name="burner_archive">Αρχειοθέτηση</string>
     <string name="burner_attachment">Συνημμένο</string>
     <string name="burner_attachments_coming">Το άνοιγμα συνημμένων έρχεται σύντομα.</string>
+    <string name="burner_autofill_app_not_linked">Το %1$s δεν επιβεβαίωσε ότι αυτή η εφαρμογή μπορεί να χρησιμοποιεί τα στοιχεία σύνδεσής του, οπότε το Burner δεν θα τη συμπληρώσει.</string>
+    <string name="burner_autofill_checking">Έλεγχος με το %1$s…</string>
     <string name="burner_autofill_choose">Επιλέξτε στοιχεία σύνδεσης για το %1$s</string>
+    <string name="burner_autofill_choose_app">Επιλέξτε τα στοιχεία σύνδεσης για αυτή την εφαρμογή</string>
     <string name="burner_autofill_fill">Συμπλήρωση με το Burner</string>
     <string name="burner_autofill_no_login">Το Burner δεν έχει στοιχεία σύνδεσης για το %1$s.</string>
     <string name="burner_autofill_opening">Άνοιγμα του Burner…</string>
+    <string name="burner_autofill_search">Αναζήτηση στοιχείων σύνδεσης</string>
+    <string name="burner_autofill_search_more">Ταιριάζουν περισσότερα στοιχεία σύνδεσης. Πληκτρολογήστε περισσότερα για να περιορίσετε τη λίστα.</string>
+    <string name="burner_autofill_search_none">Κανένα στοιχείο σύνδεσης δεν ταιριάζει.</string>
     <string name="burner_autofill_unavailable">Το Burner δεν μπορεί να συμπληρώσει τώρα. Ανοίξτε το URnetwork και δοκιμάστε ξανά.</string>
     <string name="burner_bad_address">Ελέγξτε αυτή τη διεύθυνση: %1$s</string>
     <string name="burner_bcc">Κρυφή κοιν.</string>

@@ -26,14 +26,16 @@ import javax.inject.Inject
  * answers nothing while it is closed.
  *
  * A request reads no vault. It reads the window's form, checks who asked
- * (checkAutofillSite: a verified https page in a trusted browser; nothing
- * for a native app or any other browser yet), and offers one entry, Fill
- * with Burner, whose authentication is [BurnerAutofillActivity]. Picking it
- * is the person's act: the app opens for that one request, opens its
- * Sidecar as any foreground does (owner decision 197), reads the matching
- * login and hands its values back for this form's fields alone, then
- * closes. So no account name, password or code reaches the platform's
- * chooser, and nothing of the vault stays with Android.
+ * (checkAutofillSite: a verified https page in a trusted browser, or a
+ * native app the platform names with its signers; nothing for any other
+ * browser), and offers one entry, Fill with Burner, whose authentication is
+ * [BurnerAutofillActivity]. Picking it is the person's act: the app opens
+ * for that one request, opens its Sidecar as any foreground does (owner
+ * decision 197), reads the matching login (for a native app, only once the
+ * picked login's site has named the app, QD-1828) and hands its values back
+ * for this form's fields alone, then closes. So no account name, password
+ * or code reaches the platform's chooser or an app the fill has not tied to
+ * a site, and nothing of the vault stays with Android.
  *
  * Saving a new login (B8's sign-up) asks no save here: no SaveInfo is set,
  * so onSaveRequest is never called. Passkeys (Android 14's credential
@@ -74,7 +76,7 @@ class BurnerAutofillService : AutofillService() {
         val parse = parseAutofillForm(autofillNodesOf(structure, settings), settings)
         val requester = autofillRequesterOf(packageManager, structure.activityComponent.packageName)
         val check = checkAutofillSite(parse, requester, packageName, settings)
-        if (check !is AutofillSiteCheck.Verified) {
+        if (check is AutofillSiteCheck.Refused) {
             return null
         }
         val form = (parse as AutofillParse.Form).form

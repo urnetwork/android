@@ -453,10 +453,16 @@
     <string name="burner_archive">संग्रहित करें</string>
     <string name="burner_attachment">अटैचमेंट</string>
     <string name="burner_attachments_coming">अटैचमेंट खोलना जल्द आ रहा है।</string>
+    <string name="burner_autofill_app_not_linked">%1$s ने पुष्टि नहीं की कि यह ऐप उसके लॉगिन इस्तेमाल कर सकता है, इसलिए Burner इसे नहीं भरेगा।</string>
+    <string name="burner_autofill_checking">%1$s से जाँच हो रही है…</string>
     <string name="burner_autofill_choose">%1$s के लिए लॉगिन चुनें</string>
+    <string name="burner_autofill_choose_app">इस ऐप के लिए लॉगिन चुनें</string>
     <string name="burner_autofill_fill">Burner से भरें</string>
     <string name="burner_autofill_no_login">Burner में %1$s के लिए कोई लॉगिन नहीं है।</string>
     <string name="burner_autofill_opening">Burner खुल रहा है…</string>
+    <string name="burner_autofill_search">लॉगिन खोजें</string>
+    <string name="burner_autofill_search_more">और लॉगिन मेल खाते हैं। सूची छोटी करने के लिए और लिखें।</string>
+    <string name="burner_autofill_search_none">कोई लॉगिन मेल नहीं खाता।</string>
     <string name="burner_autofill_unavailable">Burner अभी नहीं भर सकता। URnetwork खोलें और फिर से कोशिश करें।</string>
     <string name="burner_bad_address">यह पता जाँचें: %1$s</string>
     <string name="burner_bcc">Bcc</string>

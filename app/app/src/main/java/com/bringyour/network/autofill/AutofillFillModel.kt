@@ -10,6 +10,7 @@ import com.bringyour.network.ui.burner.BurnerFailure
 import com.bringyour.network.ui.burner.BurnerRead
 import com.bringyour.network.ui.burner.BurnerSchedule
 import com.bringyour.network.ui.burner.BurnerTimer
+import java.util.Locale
 
 /**
  * What the fill asks of one open Sidecar's mail (the sdk's SidecarMailBook:
@@ -36,8 +37,8 @@ internal interface AutofillFillController {
     fun close()
 }
 
-/** One login as the chooser shows it: no secret. */
-data class AutofillChoice(val entryId: String, val title: String, val username: String)
+/** One login as the chooser shows it: no secret. A native app's search also shows the site it is for. */
+data class AutofillChoice(val entryId: String, val title: String, val username: String, val site: String = "")
 
 /** What a fill sets, by what each field takes. Never logged, and dropped once handed to the platform. */
 class AutofillFill(val values: Map<AutofillRole, String>) {
@@ -51,6 +52,17 @@ internal sealed interface AutofillFillUi {
 
     // more than one login for the site: the person picks one
     data class Choosing(val choices: List<AutofillChoice>) : AutofillFillUi
+
+    // a native app's form, which names no site: the person searches the
+    // vault and picks the app's login; [more] when more match than are shown
+    data class Searching(val query: String, val choices: List<AutofillChoice>, val more: Boolean) : AutofillFillUi
+
+    // asking [site], the picked login's, whether it lets the app use its logins (QD-1828)
+    data class Checking(val site: String) : AutofillFillUi
+
+    // none of the picked login's sites showed that it lets the app use its
+    // logins, or none could be asked in time: nothing fills ([site] is its first)
+    data class AppNotLinked(val site: String) : AutofillFillUi
 
     // reading the chosen login
     data object Reading : AutofillFillUi
@@ -72,27 +84,37 @@ internal sealed interface AutofillFillUi {
 }
 
 /**
- * One fill of one form, for one verified site (the activity Android starts
- * when the person picks Fill with Burner). Main-thread confined;
- * deterministic: no clock or thread of its own, so its test drives it over
- * fakes.
+ * One fill of one form (the activity Android starts when the person picks
+ * Fill with Burner), for a verified site or a native app. Main-thread
+ * confined; deterministic: no clock or thread of its own, so its test
+ * drives it over fakes.
  *
  * It waits for the app's Sidecar (open while the app shows, owner decision
- * 197) and its mail, reads the vault's logins without their secrets, and
- * keeps those for [site] alone: a login stored for exactly its host. With
- * one it reads that one; with several the person picks. Only the chosen
- * login's password is read, only when the form has a password field, and
- * only its own one-time code is taken, never a message's code, which an
- * address shares across sites. A login whose entry no longer names the site
- * fills nothing. Each answer belongs to the Sidecar and the fill that asked:
- * one that comes after the Sidecar changed, the wait ran out, the person
- * canceled or the fill was handed over is dropped, so nothing late reaches
- * the form.
+ * 197) and its mail, and reads the vault's logins without their secrets.
+ * For a site it keeps those for that site alone: a login stored for exactly
+ * its host. With one it reads that one; with several the person picks.
+ *
+ * A native app's form names no site (QD-1828): the person searches the
+ * vault's logins and picks the app's. Before anything of that login is
+ * read, the fill asks its sites in turn ([AutofillAppLinks], at most the
+ * settings' count, within their wait) whether their Digital Asset Links let
+ * this app use their logins; the first that does is the fill's site, and
+ * with none nothing fills. The person's pick alone ties no app to a site.
+ *
+ * Only the chosen login's password is read, only when the form has a
+ * password field, and only its own one-time code is taken, never a
+ * message's code, which an address shares across sites. A login whose entry
+ * no longer names the site fills nothing. Each answer belongs to the Sidecar
+ * and the fill that asked: one that comes after the Sidecar changed, the
+ * wait ran out, the person canceled or the fill was handed over is dropped,
+ * so nothing late reaches the form.
  */
 internal class AutofillFillModel<S : Any>(
-    private val site: AutofillSite,
+    private val target: AutofillTarget,
     private val roles: Set<AutofillRole>,
     private val openController: (sidecar: S) -> AutofillFillController,
+    // asks a site whether it lets the native app use its logins; a site's fill never asks
+    private val appLinks: AutofillAppLinks,
     // runs the block on the main thread, after what is running there now
     private val post: (() -> Unit) -> Unit,
     private val schedule: BurnerSchedule,
@@ -102,9 +124,17 @@ internal class AutofillFillModel<S : Any>(
     var ui: AutofillFillUi by mutableStateOf<AutofillFillUi>(AutofillFillUi.Waiting)
         private set
 
-    private enum class Phase { WAITING, CHOOSING, READING, DONE }
+    private enum class Phase { WAITING, CHOOSING, SEARCHING, CHECKING, READING, DONE }
 
     private var phase = Phase.WAITING
+
+    // the site the fill is for: a verified page's from the start, a native
+    // app's once one of the picked login's sites delegated to it
+    private var site: AutofillSite? = (target as? AutofillSiteCheck.Verified)?.site
+
+    // what the person typed into a native app's search
+    private var query = ""
+
     private var started = false
     private var host: SidecarHostState = SidecarHostState.Off
     private var sidecar: S? = null
@@ -152,7 +182,7 @@ internal class AutofillFillModel<S : Any>(
         }
         sidecar = next
         closeController()
-        if (phase == Phase.CHOOSING || phase == Phase.READING) {
+        if (phase == Phase.CHOOSING || phase == Phase.SEARCHING || phase == Phase.CHECKING || phase == Phase.READING) {
             // what was listed is another Sidecar's: nothing of it fills
             end(AutofillFillUi.Unavailable(""))
             return
@@ -167,12 +197,23 @@ internal class AutofillFillModel<S : Any>(
         list()
     }
 
-    /** The person picked a login of the chooser's. */
+    /** The person picked a login of the chooser's, or of a native app's search. */
     fun choose(entryId: String) {
-        if (phase != Phase.CHOOSING) {
+        val login = listed.firstOrNull { it.entryId == entryId } ?: return
+        when (phase) {
+            Phase.CHOOSING -> read(login)
+            Phase.SEARCHING -> check(login)
+            else -> Unit
+        }
+    }
+
+    /** The person typed into a native app's search. */
+    fun search(next: String) {
+        if (phase != Phase.SEARCHING) {
             return
         }
-        listed.firstOrNull { it.entryId == entryId }?.let { read(it) }
+        query = next
+        showSearch()
     }
 
     /** The person canceled: nothing fills, and nothing late does. */
@@ -233,8 +274,16 @@ internal class AutofillFillModel<S : Any>(
             }
             is BurnerRead.Ok -> answer.value
         }
-        val forSite = logins.filter { login ->
-            autofillMatches(login.urls, site) && (roles != setOf(AutofillRole.CODE) || login.hasCode)
+        val forSite = when (target) {
+            is AutofillSiteCheck.Verified -> logins.filter { login -> autofillMatches(login.urls, target.site) && fits(login) }
+            is AutofillSiteCheck.App -> {
+                // a login with no site an app could be tied to is no answer for one
+                listed = logins.filter { login -> autofillStoredHostsOf(login.urls).isNotEmpty() && fits(login) }
+                cancelTimer()
+                phase = Phase.SEARCHING
+                showSearch()
+                return
+            }
         }
         when {
             forSite.isEmpty() -> end(AutofillFillUi.NoLogin)
@@ -253,8 +302,82 @@ internal class AutofillFillModel<S : Any>(
         }
     }
 
+    // a code-only form takes a login with a code alone
+    private fun fits(login: AutofillLogin): Boolean = roles != setOf(AutofillRole.CODE) || login.hasCode
+
+    private fun showSearch() {
+        val words = query.trim().lowercase(Locale.ROOT)
+        val matches = if (words.isEmpty()) {
+            listed
+        } else {
+            listed.filter { login ->
+                login.title.lowercase(Locale.ROOT).contains(words) ||
+                    login.username.lowercase(Locale.ROOT).contains(words) ||
+                    autofillStoredHostsOf(login.urls).any { it.contains(words) }
+            }
+        }
+        ui = AutofillFillUi.Searching(
+            query = query,
+            choices = matches.take(settings.maxLoginCount).map { login ->
+                AutofillChoice(login.entryId, login.title, login.username, autofillStoredHostsOf(login.urls).first())
+            },
+            more = settings.maxLoginCount < matches.size,
+        )
+    }
+
+    // asks the picked login's sites, in turn, whether they let the native app use their logins
+    private fun check(login: AutofillLogin) {
+        val requester = (target as? AutofillSiteCheck.App)?.requester ?: return
+        val hosts = autofillStoredHostsOf(login.urls).take(settings.maxAppSiteCount)
+        if (hosts.isEmpty() || controller == null) {
+            return end(AutofillFillUi.Unavailable(""))
+        }
+        cancelTimer()
+        phase = Phase.CHECKING
+        val checkGeneration = generation
+        timer = schedule(settings.appCheckWaitMillis) {
+            if (checkGeneration == generation && phase == Phase.CHECKING) {
+                end(AutofillFillUi.AppNotLinked(hosts.first()))
+            }
+        }
+        ask(checkGeneration, login, requester, hosts, 0)
+    }
+
+    private fun ask(checkGeneration: Long, login: AutofillLogin, requester: AutofillRequester, hosts: List<String>, index: Int) {
+        val host = hosts[index]
+        ui = AutofillFillUi.Checking(host)
+        appLinks.check(host, requester) { link ->
+            post { onAppLink(checkGeneration, login, requester, hosts, index, link) }
+        }
+    }
+
+    private fun onAppLink(
+        checkGeneration: Long,
+        login: AutofillLogin,
+        requester: AutofillRequester,
+        hosts: List<String>,
+        index: Int,
+        link: AutofillAppLink,
+    ) {
+        if (checkGeneration != generation || phase != Phase.CHECKING) {
+            return
+        }
+        when {
+            link == AutofillAppLink.LINKED -> {
+                site = AutofillSite(hosts[index])
+                read(login)
+            }
+            index + 1 < hosts.size -> ask(checkGeneration, login, requester, hosts, index + 1)
+            else -> end(AutofillFillUi.AppNotLinked(hosts.first()))
+        }
+    }
+
     private fun read(login: AutofillLogin) {
         val opened = controller ?: return end(AutofillFillUi.Unavailable(""))
+        if (site == null) {
+            // no site is proven: nothing of the login is read
+            return end(AutofillFillUi.Unavailable(""))
+        }
         cancelTimer()
         phase = Phase.READING
         ui = AutofillFillUi.Reading
@@ -279,7 +402,8 @@ internal class AutofillFillModel<S : Any>(
             is BurnerRead.Failed -> return end(AutofillFillUi.Refused(shown(answer.failure)))
             is BurnerRead.Ok -> answer.value
         }
-        if (secret.entryId != login.entryId || !autofillMatches(secret.urls, site)) {
+        val proven = site ?: return end(AutofillFillUi.Unavailable(""))
+        if (secret.entryId != login.entryId || !autofillMatches(secret.urls, proven)) {
             // the login moved to another site since it was listed
             return end(AutofillFillUi.Refused(BurnerFailure(CODE_SITE_CHANGED, "")))
         }

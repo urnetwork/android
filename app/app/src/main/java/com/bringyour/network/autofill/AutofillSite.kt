@@ -19,8 +19,8 @@ enum class AutofillRefusal {
     // the request is this app's own
     OWN_APP,
 
-    // a native app: QD-1828 ties an app to a site through the picked
-    // login's site's Digital Asset Links, which is not built yet
+    // a native app the platform would not describe: no signer of it is
+    // known, so no site's Digital Asset Links could name it (QD-1828)
     APP_NOT_VERIFIED,
 
     // a web page in a browser the settings do not trust
@@ -45,8 +45,20 @@ enum class AutofillRefusal {
     TOO_LARGE,
 }
 
+/** Whom a fill that may go ahead is for: a verified site, or a native app still to be tied to one. */
+sealed interface AutofillTarget
+
 sealed interface AutofillSiteCheck {
-    data class Verified(val site: AutofillSite) : AutofillSiteCheck
+    data class Verified(val site: AutofillSite) : AutofillSiteCheck, AutofillTarget
+
+    /**
+     * A native app's form, which names no site. It is no verification: the
+     * fill searches the vault, and the picked login fills only once one of
+     * its sites' Digital Asset Links delegates get_login_creds to this
+     * package and every signer it has now (QD-1828, autofillAppLinkOf).
+     * Nothing of a login reaches the app before that.
+     */
+    data class App(val requester: AutofillRequester) : AutofillSiteCheck, AutofillTarget
 
     data class Refused(val refusal: AutofillRefusal) : AutofillSiteCheck
 }
@@ -55,10 +67,12 @@ sealed interface AutofillSiteCheck {
  * Whether [requester]'s form may be offered a fill, and for which site. It
  * fails closed: a site is named only for a page on one https host, reported
  * by a browser the settings trust, signed now by exactly the certificates
- * they list. A native app's form, any other browser's, a WebView's in an
- * app, and a window with views from more than one site are refused. The
- * displayed host, the app's name or the person's choice never stand in for
- * this check.
+ * they list. Any other browser's page, a WebView's in an app, and a window
+ * with views from more than one site are refused. A native app's form (no
+ * web origin at all) names no site: it is [AutofillSiteCheck.App], which
+ * the fill must still tie to the picked login's site (QD-1828), and is
+ * refused when the platform gives no signer for it. The displayed host,
+ * the app's name or the person's choice never stand in for this check.
  */
 fun checkAutofillSite(
     parse: AutofillParse<*>,
@@ -80,7 +94,11 @@ fun checkAutofillSite(
         return AutofillSiteCheck.Refused(AutofillRefusal.NOTHING_TO_FILL)
     }
     if (form.webOrigins.isEmpty()) {
-        return AutofillSiteCheck.Refused(AutofillRefusal.APP_NOT_VERIFIED)
+        val signers = requester.signingCertSha256.map { it.lowercase(Locale.ROOT) }
+        if (requester.packageName.isEmpty() || signers.isEmpty() || signers.any { !isSha256Hex(it) }) {
+            return AutofillSiteCheck.Refused(AutofillRefusal.APP_NOT_VERIFIED)
+        }
+        return AutofillSiteCheck.App(requester.copy(signingCertSha256 = signers))
     }
     val browser = settings.trustedBrowsers.firstOrNull { it.packageName == requester.packageName }
     val signers = requester.signingCertSha256.map { it.lowercase(Locale.ROOT) }
@@ -162,7 +180,30 @@ fun autofillStoredHostOf(url: String): String? {
 fun autofillMatches(urls: List<String>, site: AutofillSite): Boolean =
     urls.any { autofillStoredHostOf(it) == site.host }
 
+/** The hosts a login stored for [urls] names, in their order, each once; a url naming none is left out. */
+fun autofillStoredHostsOf(urls: List<String>): List<String> = urls.mapNotNull { autofillStoredHostOf(it) }.distinct()
+
+/**
+ * A certificate's SHA-256 as Digital Asset Links and the privileged-apps
+ * list write it ("F0:FD:...:83"), as lowercase hex without separators; null
+ * for anything but 32 colon-separated bytes of hex.
+ */
+fun autofillCertSha256Of(fingerprint: String): String? {
+    val bytes = fingerprint.trim().split(':')
+    if (bytes.size != SHA256_BYTE_COUNT || bytes.any { byte -> byte.length != 2 || !byte.all { it in HEX_CHARACTERS } }) {
+        return null
+    }
+    return bytes.joinToString("").lowercase(Locale.ROOT)
+}
+
+private fun isSha256Hex(text: String): Boolean = text.length == SHA256_BYTE_COUNT * 2 && text.all { it in HEX_CHARACTERS }
+
 private const val SCHEME_HTTPS = "https"
 private const val HTTPS_PORT = "443"
 
 private val HOST_CHARACTERS = ('a'..'z').toSet() + ('0'..'9').toSet() + '-'
+
+private val HEX_CHARACTERS = ('0'..'9').toSet() + ('a'..'f').toSet() + ('A'..'F').toSet()
+
+// SHA-256's digest size: an identifier of the format, not a limit
+private const val SHA256_BYTE_COUNT = 32

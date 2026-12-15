@@ -12,8 +12,9 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 /**
- * One fill over a fake of the sdk's book: which login it reads, what it
- * fills, and that nothing late, foreign or another site's reaches the form.
+ * One fill over a fake of the sdk's book and of the sites a native app's
+ * fill asks: which login it reads, what it fills, and that nothing late,
+ * foreign, another site's or an app's that no site named reaches the form.
  * Posted work and timers run only when the test says.
  */
 class AutofillFillModelTest {
@@ -56,20 +57,31 @@ class AutofillFillModelTest {
     }
 
     private class Fixture(
-        site: AutofillSite,
+        target: AutofillTarget,
         roles: Set<AutofillRole>,
         host: SidecarHostState = SidecarHostState.Online,
         sidecar: String? = "alice",
     ) {
+        constructor(
+            site: AutofillSite,
+            roles: Set<AutofillRole>,
+            host: SidecarHostState = SidecarHostState.Online,
+            sidecar: String? = "alice",
+        ) : this(AutofillSiteCheck.Verified(site), roles, host, sidecar)
+
         private val queue = ArrayDeque<() -> Unit>()
         val controllers = mutableMapOf<String, FakeController>()
         val timers = ArrayDeque<Later>()
+
+        // each site asked, with whom for, and its answer still to give
+        val asked = ArrayDeque<Triple<String, AutofillRequester, (AutofillAppLink) -> Unit>>()
         var now = 1_000_000L
         val settings = AutofillSettings.default()
         val model = AutofillFillModel<String>(
-            site = site,
+            target = target,
             roles = roles,
             openController = { id -> FakeController(id).also { controllers[id] = it } },
+            appLinks = { host, requester, answer -> asked.addLast(Triple(host, requester, answer)) },
             post = { queue.addLast(it) },
             schedule = { delay, run ->
                 val timer = Later(delay, run)
@@ -100,6 +112,14 @@ class AutofillFillModelTest {
             val timer = timers.last { !it.cancelled }
             assertEquals(delay, timer.delay)
             timer.run()
+        }
+
+        // the site asked first answers
+        fun link(answer: AutofillAppLink): String {
+            val (host, _, reply) = asked.removeFirst()
+            reply(answer)
+            posted()
+            return host
         }
     }
 
@@ -354,6 +374,192 @@ class AutofillFillModelTest {
         fixture.list(heron)
         assertTrue(fixture.controller.secrets.isEmpty())
         assertEquals(mapOf(AutofillRole.USERNAME to "orders@heron.example"), filled(fixture.model.ui))
+    }
+
+    private val requester = AutofillRequester("org.example.shop", listOf("a1".repeat(32)))
+    private val app = AutofillSiteCheck.App(requester)
+
+    // a login of two sites, and one whose site is no host a fill can ask
+    private val wren = AutofillLogin("wren", "Wren", "wren@wren.example", listOf("https://a.example/", "b.example"), hasPassword = true, hasCode = false)
+    private val plain = AutofillLogin("plain", "plain.example", "me@plain.example", listOf("http://plain.example/"), hasPassword = true, hasCode = false)
+
+    private fun searching(ui: AutofillFillUi): AutofillFillUi.Searching {
+        assertTrue("$ui", ui is AutofillFillUi.Searching)
+        return ui as AutofillFillUi.Searching
+    }
+
+    @Test
+    fun aNativeAppsFormSearchesTheVaultAndFillsOnlyOnceThePickedLoginsSiteNamesTheApp() {
+        val fixture = Fixture(app, setOf(AutofillRole.USERNAME, AutofillRole.PASSWORD))
+        fixture.list(otter, news, plain, heron)
+        // every login a site could be asked about, with its site; nothing read, no site asked
+        assertEquals(
+            AutofillFillUi.Searching(
+                query = "",
+                choices = listOf(
+                    AutofillChoice("otter", "shop.example", "shop@otter.example", "shop.example"),
+                    AutofillChoice("news", "news.example", "news@heron.example", "news.example"),
+                    AutofillChoice("heron", "shop.example", "orders@heron.example", "shop.example"),
+                ),
+                more = false,
+            ),
+            fixture.model.ui,
+        )
+        assertTrue(fixture.controller.secrets.isEmpty())
+        assertTrue(fixture.asked.isEmpty())
+        // the search reads the title, the username and the site, in any case
+        fixture.model.search("NEWS")
+        assertEquals(listOf("news"), searching(fixture.model.ui).choices.map { it.entryId })
+        fixture.model.search("orders@")
+        assertEquals(listOf("heron"), searching(fixture.model.ui).choices.map { it.entryId })
+        assertEquals("orders@", searching(fixture.model.ui).query)
+        // a login with no site a fill could ask about is no choice
+        fixture.model.choose("plain")
+        assertTrue(fixture.asked.isEmpty())
+
+        fixture.model.choose("heron")
+        assertEquals(AutofillFillUi.Checking("shop.example"), fixture.model.ui)
+        assertEquals(requester, fixture.asked.single().second)
+        assertTrue(fixture.controller.secrets.isEmpty())
+        // a second pick asks nothing more
+        fixture.model.choose("otter")
+        assertEquals(1, fixture.asked.size)
+
+        assertEquals("shop.example", fixture.link(AutofillAppLink.LINKED))
+        assertEquals(AutofillFillUi.Reading, fixture.model.ui)
+        val (entryId, answer) = fixture.controller.secrets.single()
+        assertEquals("heron", entryId)
+        answer(secret(heron, "heron password"))
+        fixture.posted()
+        assertEquals(
+            mapOf(AutofillRole.USERNAME to "orders@heron.example", AutofillRole.PASSWORD to "heron password"),
+            filled(fixture.model.ui),
+        )
+    }
+
+    @Test
+    fun noSiteOfThePickedLoginNamingTheAppFillsNothingAndReadsNothing() {
+        val fixture = Fixture(app, setOf(AutofillRole.USERNAME, AutofillRole.PASSWORD))
+        fixture.list(wren)
+        fixture.model.choose("wren")
+        assertEquals(AutofillFillUi.Checking("a.example"), fixture.model.ui)
+        assertEquals("a.example", fixture.link(AutofillAppLink.NOT_LINKED))
+        assertEquals(AutofillFillUi.Checking("b.example"), fixture.model.ui)
+        assertEquals("b.example", fixture.link(AutofillAppLink.UNREADABLE))
+        assertEquals(AutofillFillUi.AppNotLinked("a.example"), fixture.model.ui)
+        assertTrue(fixture.controller.secrets.isEmpty())
+        assertTrue(fixture.controller.closed)
+        assertTrue(fixture.asked.isEmpty())
+    }
+
+    @Test
+    fun theFirstSiteThatNamesTheAppIsTheFillsAndTheEntryMustStillNameIt() {
+        val linked = Fixture(app, setOf(AutofillRole.PASSWORD))
+        linked.list(wren)
+        linked.model.choose("wren")
+        linked.link(AutofillAppLink.NOT_LINKED)
+        linked.link(AutofillAppLink.LINKED)
+        linked.controller.secrets.removeFirst().second(secret(wren, "wren password"))
+        linked.posted()
+        assertEquals(mapOf(AutofillRole.PASSWORD to "wren password"), filled(linked.model.ui))
+
+        // the entry no longer names b.example, the site that named the app
+        val moved = Fixture(app, setOf(AutofillRole.PASSWORD))
+        moved.list(wren)
+        moved.model.choose("wren")
+        moved.link(AutofillAppLink.NOT_LINKED)
+        moved.link(AutofillAppLink.LINKED)
+        moved.controller.secrets.removeFirst().second(secret(wren, "wren password", urls = listOf("https://a.example/")))
+        moved.posted()
+        assertEquals(AutofillFillUi.Refused(BurnerFailure(AutofillFillModel.CODE_SITE_CHANGED, "")), moved.model.ui)
+    }
+
+    @Test
+    fun onlyTheSettingsCountOfALoginsSitesIsAsked() {
+        val fixture = Fixture(app, setOf(AutofillRole.PASSWORD))
+        val hosts = (1..fixture.settings.maxAppSiteCount + 2).map { "s$it.example" }
+        fixture.list(wren.copy(urls = hosts))
+        fixture.model.choose("wren")
+        val asked = (1..fixture.settings.maxAppSiteCount).map { fixture.link(AutofillAppLink.NOT_LINKED) }
+        assertEquals(hosts.take(fixture.settings.maxAppSiteCount), asked)
+        assertEquals(AutofillFillUi.AppNotLinked("s1.example"), fixture.model.ui)
+        assertTrue(fixture.asked.isEmpty())
+    }
+
+    @Test
+    fun aCheckThatRunsOutOfTimeFillsNothingEvenLater() {
+        val fixture = Fixture(app, setOf(AutofillRole.PASSWORD))
+        fixture.list(heron)
+        fixture.model.choose("heron")
+        val late = fixture.asked.removeFirst().third
+        fixture.fire(fixture.settings.appCheckWaitMillis)
+        assertEquals(AutofillFillUi.AppNotLinked("shop.example"), fixture.model.ui)
+        late(AutofillAppLink.LINKED)
+        fixture.posted()
+        assertEquals(AutofillFillUi.AppNotLinked("shop.example"), fixture.model.ui)
+        assertTrue(fixture.controller.secrets.isEmpty())
+    }
+
+    @Test
+    fun anotherSidecarOrACancelWhileSearchingOrCheckingEndsTheFill() {
+        val searching = Fixture(app, setOf(AutofillRole.PASSWORD))
+        searching.list(heron)
+        searching.model.setSidecar("bob")
+        assertEquals(AutofillFillUi.Unavailable(""), searching.model.ui)
+        searching.model.choose("heron")
+        assertTrue(searching.asked.isEmpty())
+
+        val checking = Fixture(app, setOf(AutofillRole.PASSWORD))
+        checking.list(heron)
+        checking.model.choose("heron")
+        val alice = checking.controller
+        checking.model.setSidecar(null)
+        checking.link(AutofillAppLink.LINKED)
+        assertEquals(AutofillFillUi.Unavailable(""), checking.model.ui)
+        assertTrue(alice.secrets.isEmpty())
+
+        val canceled = Fixture(app, setOf(AutofillRole.PASSWORD))
+        canceled.list(heron)
+        canceled.model.choose("heron")
+        canceled.model.cancel()
+        canceled.link(AutofillAppLink.LINKED)
+        assertEquals(AutofillFillUi.Ended, canceled.model.ui)
+        assertTrue(canceled.controller.secrets.isEmpty())
+    }
+
+    @Test
+    fun theSearchShowsTheSettingsCountAndSaysWhenMoreMatch() {
+        val fixture = Fixture(app, setOf(AutofillRole.PASSWORD))
+        val many = (0..fixture.settings.maxLoginCount).map { heron.copy(entryId = "h$it", title = "shop $it") }
+        fixture.list(*many.toTypedArray())
+        val all = searching(fixture.model.ui)
+        assertEquals(fixture.settings.maxLoginCount, all.choices.size)
+        assertTrue(all.more)
+        fixture.model.search("shop 7")
+        assertEquals(listOf("h7"), searching(fixture.model.ui).choices.map { it.entryId })
+        assertFalse(searching(fixture.model.ui).more)
+        fixture.model.search("nothing like it")
+        assertEquals(AutofillFillUi.Searching("nothing like it", emptyList(), false), fixture.model.ui)
+    }
+
+    @Test
+    fun aNativeAppsCodeOnlyFormListsOnlyLoginsWithACode() {
+        val fixture = Fixture(app, setOf(AutofillRole.CODE))
+        fixture.list(heron, otter)
+        assertEquals(listOf("otter"), searching(fixture.model.ui).choices.map { it.entryId })
+    }
+
+    @Test
+    fun aSitesFillNeverAsksAboutAnApp() {
+        val fixture = Fixture(site, setOf(AutofillRole.USERNAME, AutofillRole.PASSWORD))
+        fixture.list(otter, heron)
+        fixture.model.search("otter")
+        assertTrue(fixture.model.ui is AutofillFillUi.Choosing)
+        fixture.model.choose("otter")
+        fixture.controller.secrets.removeFirst().second(secret(otter, "otter password"))
+        fixture.posted()
+        assertEquals("otter password", filled(fixture.model.ui)[AutofillRole.PASSWORD])
+        assertTrue(fixture.asked.isEmpty())
     }
 
     @Test

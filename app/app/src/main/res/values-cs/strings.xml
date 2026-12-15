@@ -453,10 +453,16 @@
     <string name="burner_archive">Archivovat</string>
     <string name="burner_attachment">Příloha</string>
     <string name="burner_attachments_coming">Otevírání příloh přijde brzy.</string>
+    <string name="burner_autofill_app_not_linked">%1$s nepotvrdil, že tato aplikace smí používat jeho přihlášení, takže ji Burner nevyplní.</string>
+    <string name="burner_autofill_checking">Ověřování u %1$s…</string>
     <string name="burner_autofill_choose">Vyberte přihlášení pro %1$s</string>
+    <string name="burner_autofill_choose_app">Vyberte přihlášení pro tuto aplikaci</string>
     <string name="burner_autofill_fill">Vyplnit pomocí Burner</string>
     <string name="burner_autofill_no_login">Burner nemá žádné přihlášení pro %1$s.</string>
     <string name="burner_autofill_opening">Otevírání Burner…</string>
+    <string name="burner_autofill_search">Hledat přihlášení</string>
+    <string name="burner_autofill_search_more">Odpovídá více přihlášení. Pište dál a seznam se zúží.</string>
+    <string name="burner_autofill_search_none">Žádné přihlášení neodpovídá.</string>
     <string name="burner_autofill_unavailable">Burner teď nemůže vyplňovat. Otevřete URnetwork a zkuste to znovu.</string>
     <string name="burner_bad_address">Zkontrolujte tuto adresu: %1$s</string>
     <string name="burner_bcc">Skrytá kopie</string>
