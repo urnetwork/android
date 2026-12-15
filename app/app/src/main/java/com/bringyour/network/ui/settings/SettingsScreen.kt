@@ -255,7 +255,7 @@ fun SettingsScreen(
     val isRegeneratingSeedphrase = settingsViewModel.isRegeneratingSeedphrase.collectAsState().value
 
     var pendingSeedphraseAction by remember { mutableStateOf<SeedphraseAction?>(null) }
-    var seedphraseActionError by remember { mutableStateOf<String?>(null) }
+    val seedphraseLine = settingsViewModel.seedphraseLine.collectAsState().value
 
     // Close the confirm dialog only once the request actually succeeds (mirrors
     // the remove-sign-in-method dialog, which closes on its onSuccess callback,
@@ -638,11 +638,12 @@ fun SettingsScreen(
         visible = pendingSeedphraseAction != null,
         onDismiss = {
             pendingSeedphraseAction = null
-            seedphraseActionError = null
+            settingsViewModel.clearSeedphraseLine()
         }
     ) {
         Column(modifier = Modifier.fillMaxWidth()) {
             val isRegenerate = pendingSeedphraseAction == SeedphraseAction.REGENERATE
+            val seedphraseActionError = seedphraseLine?.let { seedphraseLineText(context, it) }
             Text(
                 stringResource(
                     id = if (isRegenerate) R.string.regenerate_seedphrase_title else R.string.generate_a_recovery_seedphrase
@@ -669,12 +670,10 @@ fun SettingsScreen(
             Spacer(modifier = Modifier.height(16.dp))
             URButton(
                 onClick = {
-                    seedphraseActionError = null
-                    val onError: (String) -> Unit = { msg -> seedphraseActionError = msg }
                     if (isRegenerate) {
-                        settingsViewModel.regenerateSeedphrase(onError)
+                        settingsViewModel.regenerateSeedphrase()
                     } else {
-                        settingsViewModel.generateSeedphrase(onError)
+                        settingsViewModel.generateSeedphrase()
                     }
                 },
                 enabled = !isGeneratingSeedphrase && !isRegeneratingSeedphrase,
@@ -2653,4 +2652,15 @@ private fun SettingsScreenDeleteAccountDialogPreview() {
 
 private enum class SeedphraseAction { GENERATE, REGENERATE }
 
-
+/** The recovery phrase dialog's line in this app's words. */
+internal fun seedphraseLineText(context: Context, line: SeedphraseLine): String = when (line) {
+    is SeedphraseLine.Words -> line.text
+    SeedphraseLine.GenerateFailed -> "Failed to generate seedphrase"
+    SeedphraseLine.RegenerateFailed -> "Failed to regenerate seedphrase"
+    SeedphraseLine.NoApi -> "Unable to connect. Please try again."
+    SeedphraseLine.RegenerateOutcomeUnknown,
+    SeedphraseLine.GenerateMade,
+    SeedphraseLine.GenerateOutcomeUnknown,
+    SeedphraseLine.Busy,
+    SeedphraseLine.SignInAgain -> context.getString(R.string.something_went_wrong)
+}

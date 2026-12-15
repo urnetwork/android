@@ -623,65 +623,70 @@ class SettingsViewModel @Inject constructor(
         }
     }
 
-    private val _generatedSeedphrase = MutableStateFlow<String?>(null)
-    val generatedSeedphrase: StateFlow<String?> = _generatedSeedphrase
+    // the recovery phrase actions, on this device's api; answers on the main thread
+    private val seedphraseActions = SeedphraseActions(object : SeedphraseSession {
+        override fun hasNetworkCredential(): Boolean = deviceManager.device?.api?.hasNetworkCredential() == true
 
-    private val _isGeneratingSeedphrase = MutableStateFlow(false)
-    val isGeneratingSeedphrase: StateFlow<Boolean> = _isGeneratingSeedphrase
-
-    private val _isRegeneratingSeedphrase = MutableStateFlow(false)
-    val isRegeneratingSeedphrase: StateFlow<Boolean> = _isRegeneratingSeedphrase
-
-    val generateSeedphrase: (onError: (String) -> Unit) -> Unit = { onError ->
-
-        _isGeneratingSeedphrase.value = true
-
-        deviceManager.device?.api?.generateSeedphrase(GenerateSeedphraseArgs()) { result, err ->
-            viewModelScope.launch {
-                _isGeneratingSeedphrase.value = false
-
-                if (err != null) {
-                    onError(err.message ?: "Failed to generate seedphrase")
-                } else if (result?.error != null) {
-                    onError(result.error.message ?: "Failed to generate seedphrase")
-                } else if (result != null && result.seedphrase.isNotEmpty()) {
-                    _generatedSeedphrase.value = result.seedphrase
-                } else {
-                    onError("Failed to generate seedphrase")
-                }
+        override fun generate(done: (SeedphraseAnswer) -> Unit) {
+            val api = deviceManager.device?.api ?: return done(SeedphraseAnswer.NoApi)
+            api.generateSeedphrase(GenerateSeedphraseArgs()) { result, err ->
+                val answer = seedphraseAnswerOf(err, result?.error?.let { it.message ?: "" }, result?.seedphrase)
+                viewModelScope.launch { done(answer) }
             }
-        } ?: run {
-            _isGeneratingSeedphrase.value = false
-            onError("Unable to connect. Please try again.")
         }
+
+        override fun regenerate(done: (SeedphraseAnswer) -> Unit) {
+            val api = deviceManager.device?.api ?: return done(SeedphraseAnswer.NoApi)
+            api.regenerateSeedphrase(RegenerateSeedphraseArgs()) { result, err ->
+                val answer = seedphraseAnswerOf(err, result?.error?.let { it.message ?: "" }, result?.seedphrase)
+                viewModelScope.launch { done(answer) }
+            }
+        }
+
+        override fun hasSeedphrase(done: (Boolean?) -> Unit) {
+            val api = deviceManager.device?.api ?: return done(null)
+            api.getNetworkUser { result, err ->
+                val has = if (err == null && result?.error == null) {
+                    result?.networkUser?.let { parseAuthMethods(it).contains("seedphrase") }
+                } else {
+                    null
+                }
+                viewModelScope.launch { done(has) }
+            }
+        }
+    })
+
+    val generatedSeedphrase: StateFlow<String?> = seedphraseActions.phrase
+
+    val isGeneratingSeedphrase: StateFlow<Boolean> = seedphraseActions.generating
+
+    val isRegeneratingSeedphrase: StateFlow<Boolean> = seedphraseActions.regenerating
+
+    /** the recovery phrase dialog's error line, null for none */
+    val seedphraseLine: StateFlow<SeedphraseLine?> = seedphraseActions.line
+
+    /** the network user may have changed: the screen reads it again */
+    fun setOnSeedphraseUserChanged(onChanged: () -> Unit) {
+        seedphraseActions.onUserChanged = onChanged
     }
 
-    val regenerateSeedphrase: (onError: (String) -> Unit) -> Unit = { onError ->
+    /** Milliseconds until the dialog's action may run again, null when it may now. */
+    fun seedphraseHoldWaitMillis(): Long? = seedphraseActions.holdWaitMillis()
 
-        _isRegeneratingSeedphrase.value = true
+    fun generateSeedphrase() {
+        seedphraseActions.generate()
+    }
 
-        deviceManager.device?.api?.regenerateSeedphrase(RegenerateSeedphraseArgs()) { result, err ->
-            viewModelScope.launch {
-                _isRegeneratingSeedphrase.value = false
+    fun regenerateSeedphrase() {
+        seedphraseActions.regenerate()
+    }
 
-                if (err != null) {
-                    onError(err.message ?: "Failed to regenerate seedphrase")
-                } else if (result?.error != null) {
-                    onError(result.error.message ?: "Failed to regenerate seedphrase")
-                } else if (result != null && result.seedphrase.isNotEmpty()) {
-                    _generatedSeedphrase.value = result.seedphrase
-                } else {
-                    onError("Failed to regenerate seedphrase")
-                }
-            }
-        } ?: run {
-            _isRegeneratingSeedphrase.value = false
-            onError("Unable to connect. Please try again.")
-        }
+    fun clearSeedphraseLine() {
+        seedphraseActions.clearLine()
     }
 
     val dismissSeedphraseDisplay: () -> Unit = {
-        _generatedSeedphrase.value = null
+        seedphraseActions.dismissPhrase()
     }
 
     val toggleRouteLocal: () -> Unit = {
@@ -917,4 +922,16 @@ class SettingsViewModel @Inject constructor(
         super.onCleared()
     }
 
+}
+
+/**
+ * A recovery phrase call's answer, read off the sdk's result where it arrived:
+ * `refusal` is the result error's message ("" for one with none), null for no
+ * error.
+ */
+internal fun seedphraseAnswerOf(err: Exception?, refusal: String?, seedphrase: String?): SeedphraseAnswer = when {
+    err != null -> SeedphraseAnswer.CallFailed(err)
+    refusal != null -> SeedphraseAnswer.Refused(refusal.ifEmpty { null })
+    !seedphrase.isNullOrEmpty() -> SeedphraseAnswer.Phrase(seedphrase)
+    else -> SeedphraseAnswer.NoAnswer
 }
