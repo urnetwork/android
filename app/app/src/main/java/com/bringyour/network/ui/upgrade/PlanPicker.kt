@@ -90,15 +90,23 @@ fun PlanPicker(
             Spacer(modifier = Modifier.height(16.dp))
         }
 
+        // the free plan's out-of-data screen counts its button's taps (owner D2)
+        val outOfDataTapped = LocalOutOfDataUpsellTapped.current
         Row(modifier = Modifier.fillMaxWidth()) {
             URButton(
-                // a method other than the card starts its own purchase, with its own events
-                onClick = alternative?.start ?: {
-                    val plan = if (yearlySelected) Sdk.PlanYearly else Sdk.PlanMonthly
-                    if (offer != null) {
-                        ClientEvents.offerCtaTapped(plan, purchaser.store)
+                onClick = {
+                    outOfDataTapped?.invoke()
+                    // a method other than the card starts its own purchase, with its own events
+                    val start = alternative?.start
+                    if (start != null) {
+                        start()
+                    } else {
+                        val plan = if (yearlySelected) Sdk.PlanYearly else Sdk.PlanMonthly
+                        if (offer != null) {
+                            ClientEvents.offerCtaTapped(plan, purchaser.store)
+                        }
+                        purchaser.purchase(selectedPlan, presentation)
                     }
-                    purchaser.purchase(selectedPlan, presentation)
                 },
                 enabled = !upgradeInProgress,
                 isProcessing = alternative?.inProgress ?: upgradeInProgress

@@ -432,6 +432,8 @@
     <string name="data_info_why">Kwa nini?</string>
     <string name="data_limit_held_notice">Trafiki yako imeshikiliwa ndani ya handaki hadi data zaidi ipatikane au utenganishe.</string>
     <string name="data_limit_reached">Kikomo cha data kimefikiwa</string>
+    <string name="data_low_body">Zimebaki %1$s. Data ya bure itasasishwa baada ya %2$s. UR Pro inaongeza 10 TiB kwa mwezi.</string>
+    <string name="data_low_title">Sehemu kubwa ya data ya bure ya leo imetumika</string>
     <string name="data_usage">Matumizi ya data</string>
     <string name="default_daily_data">Kwa chaguomsingi, unapata %1$s kila siku.</string>
     <string name="delete">Futa</string>
@@ -1124,6 +1126,7 @@
     <string name="no_wallets_found_alert_content">Hakuna pochi za Solana zilizopatikana zimewekwa kwenye kifaa hiki. Tafadhali sakinisha pochi na ujaribu tena.</string>
     <string name="none">Hakuna</string>
     <string name="not_now">Si sasa</string>
+    <string name="notification_channel_data_plan_alerts">Arifa za data na mpango</string>
     <string name="notification_channel_trial_reminders">Vikumbusho vya jaribio la bila malipo</string>
     <string name="notifications_label">Arifa</string>
     <string name="of_total">kati ya %1$s</string>
@@ -1147,6 +1150,12 @@
     <string name="one_gib_per_day">1 GiB/siku</string>
     <string name="open_nested_link">Unganisha kwa %1$s na ufungue kiungo %2$s</string>
     <string name="or">au</string>
+    <string name="out_of_data_buy_data">Nunua data</string>
+    <string name="out_of_data_buy_data_disconnect_note">Utatenganishwa ili ukurasa uweze kupakia.</string>
+    <string name="out_of_data_buy_data_kill_switch_note">Kill switch imewashwa, kwa hivyo ukurasa huu hauwezi kupakia hapa. Izime kwenye Mipangilio, au fungua ur.io/buy-data kwenye kifaa kingine.</string>
+    <string name="out_of_data_free_body">UR Pro inaongeza 10 TiB kwa mwezi, daraja la ubora la watoa huduma, na wasifu wa WireGuard, OpenVPN na SOCKS.</string>
+    <string name="out_of_data_free_title">Umetumia data ya bure ya leo</string>
+    <string name="out_of_data_pro_body">Umetumia data ya mpango wako. Kifurushi cha data kinakuweka umeunganishwa na kinadumu kwa mwaka mmoja.</string>
     <string name="paid_in_usdc_on_solana">Hulipwa kwa USDC kwenye Solana.</string>
     <string name="participate">Shiriki</string>
     <string name="participate_intro">Shiriki katika mtandao na upate ufikiaji wa bure wa toleo la jamii.</string>
@@ -1212,6 +1221,10 @@
     <string name="private_extender_secret">Siri</string>
     <string name="private_network">Mtandao wa kibinafsi</string>
     <string name="pro_benefits_simple">Toleo bora zaidi la URnetwork.</string>
+    <string name="pro_benefits_tooltip">UR Pro inaongeza 10 TiB kwa mwezi, daraja la ubora la watoa huduma, wasifu wa WireGuard, OpenVPN na SOCKS, na proksi zaidi zilizopangishwa.</string>
+    <string name="pro_ending_body">Hausasishwi wenyewe. Sasisha ili uendelee na Pro.</string>
+    <string name="pro_ending_renew">Sasisha</string>
+    <string name="pro_ending_title">Mwaka wako wa Pro unaisha %1$s</string>
     <string name="pro_features_in_use">Vipengele vya Pro vinatumika</string>
     <string name="pro_features_stopped">SOCKS, WireGuard na OpenVPN zimeacha kufanya kazi</string>
     <string name="pro_features_stopped_message">SOCKS, WireGuard na OpenVPN ni sehemu ya Pro, kwa hiyo hazifanyi kazi tena kwenye proksi zako. HTTP na HTTPS bado zinafanya kazi. Pandisha daraja ili kuziwasha tena. WireGuard inaweza kuchukua hadi dakika 30 kuunganika tena, na vifaa vya OpenVPN vinahitaji kuunganishwa upya.</string>
@@ -1505,6 +1518,8 @@
     <string name="settings_add_quick_tile_description">Unganisha na utenganishe kutoka kwenye paneli ya Mipangilio ya Haraka na skrini iliyofungwa.</string>
     <string name="settings_add_widgets">Ongeza wijeti kwenye Skrini ya Kwanza</string>
     <string name="settings_add_widgets_description">Kuunganisha haraka, salio la data, watoa huduma kwenye tufe na mikataba yako mikuu.</string>
+    <string name="settings_data_plan_alerts">Arifa za data na mpango</string>
+    <string name="settings_data_plan_alerts_description">Nijulishe data ya bure ya leo inapokaribia kwisha, au mwaka wa Pro unapokaribia kuisha.</string>
     <string name="settings_trial_reminder">Kikumbusho cha jaribio la bila malipo</string>
     <string name="settings_trial_reminder_description">Niarifu siku 2 kabla ya jaribio langu la bila malipo kuisha</string>
     <string name="share">Shiriki</string>
@@ -1730,8 +1745,6 @@
     <string name="unlink_alert_description">Ukiondoa kiungo cha mtandao wako wa rufaa, hutaweza tena kupata pointi kutoka %1$s</string>
     <string name="unlink_alert_description_unnamed">Ukiondoa kiungo cha mtandao wako wa rufaa, hutaweza tena kupata pointi kutoka mtandao huo</string>
     <string name="unlink_referral_network">Ondoa kiungo cha mtandao wa rufaa</string>
-    <string name="unlock_speed">Utafungua kasi ya haraka zaidi, na dibs za kwanza kwenye vipengele vipya kama vile hatua thabiti za kupambana na udhibiti na udhibiti wa data.</string>
-    <string name="unlock_supporter_tooltip">Fungua kasi ya haraka zaidi na upate vipengele vipya kwanza.</string>
     <string name="unpaid_data_provided">Data isiyolipiwa imetolewa</string>
     <string name="unpaid_data_provided_help">Data ambayo SN25 ilihesabu katika kipindi %1$d lakini haikulipa, kwa sababu hakuna pochi ya malipo iliyounganishwa. Hii ni data, si pesa unazodai.</string>
     <string name="unstable_connection">Muunganisho usio thabiti</string>
@@ -1744,8 +1757,8 @@
     <string name="usdc_solana_network_only">Tuma USDC kwenye mtandao wa Solana pekee. USDC zilizotumwa kwenye mtandao mwingine hazitafika.</string>
     <string name="use_extender_settings">Tumia mipangilio ya kipanuzi</string>
     <string name="use_most_stable_provider">Hutumia mtoa huduma thabiti zaidi</string>
-    <string name="use_wireguard_socks_https_proxy">Tumia proksi ya WireGuard / SOCKS / HTTPS</string>
-    <string name="use_wireguard_socks_https_proxy_note">Hufungua ur.io kwenye kivinjari chako. SOCKS na WireGuard zinahitaji Pro.</string>
+    <string name="use_on_tv_console_router">Tumia kwenye TV, konsoli au ruta</string>
+    <string name="use_on_tv_console_router_note">Hufungua ur.io kwenye kivinjari chako. WireGuard, OpenVPN na SOCKS zinahitaji Pro; HTTPS haihitaji.</string>
     <string name="used_data_key">Imetumika</string>
     <string name="user_auth_label">Barua pepe au simu</string>
     <string name="user_auth_phone_format">Kagua muundo wa nambari ya simu. Tumia msimbo wa nchi na tarakimu pekee, kwa mfano +15551234567.</string>

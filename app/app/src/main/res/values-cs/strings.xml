@@ -432,6 +432,8 @@
     <string name="data_info_why">Proč?</string>
     <string name="data_limit_held_notice">Váš provoz zůstává zadržen v tunelu, dokud nebudou k dispozici další data nebo se neodpojíte.</string>
     <string name="data_limit_reached">Dosažen limit dat</string>
+    <string name="data_low_body">Zbývá %1$s. Data zdarma se obnoví za %2$s. UR Pro přidává 10 TiB měsíčně.</string>
+    <string name="data_low_title">Většina dnešních dat zdarma je využita</string>
     <string name="data_usage">Využití dat</string>
     <string name="default_daily_data">Ve výchozím nastavení dostáváte každý den %1$s.</string>
     <string name="delete">Odstranit</string>
@@ -1124,6 +1126,7 @@
     <string name="no_wallets_found_alert_content">V tomto zařízení nebyly nalezeny žádné peněženky Solana. Nainstalujte prosím peněženku a zkuste to znovu.</string>
     <string name="none">Žádné</string>
     <string name="not_now">Teď ne</string>
+    <string name="notification_channel_data_plan_alerts">Upozornění na data a plán</string>
     <string name="notification_channel_trial_reminders">Připomenutí zkušebního období</string>
     <string name="notifications_label">Oznámení</string>
     <string name="of_total">z %1$s</string>
@@ -1147,6 +1150,12 @@
     <string name="one_gib_per_day">1 GiB/den</string>
     <string name="open_nested_link">Připojit k %1$s a otevřít odkaz %2$s</string>
     <string name="or">nebo</string>
+    <string name="out_of_data_buy_data">Koupit data</string>
+    <string name="out_of_data_buy_data_disconnect_note">Připojení se přeruší, aby se stránka mohla načíst.</string>
+    <string name="out_of_data_buy_data_kill_switch_note">Kill switch je zapnutý, takže se tato stránka tady nenačte. Vypněte ho v Nastavení, nebo otevřete ur.io/buy-data na jiném zařízení.</string>
+    <string name="out_of_data_free_body">UR Pro přidává 10 TiB měsíčně, kvalitní úroveň poskytovatelů a profily WireGuard, OpenVPN a SOCKS.</string>
+    <string name="out_of_data_free_title">Využili jste dnešní data zdarma</string>
+    <string name="out_of_data_pro_body">Využili jste data svého plánu. Datový balíček vás udrží připojené a platí jeden rok.</string>
     <string name="paid_in_usdc_on_solana">Platba v USDC na síti Solana.</string>
     <string name="participate">Zapojit se</string>
     <string name="participate_intro">Zapojte se do sítě a získejte bezplatný přístup k komunitní edici.</string>
@@ -1212,6 +1221,10 @@
     <string name="private_extender_secret">Tajný klíč</string>
     <string name="private_network">Soukromá síť</string>
     <string name="pro_benefits_simple">Nejlepší verze URnetwork.</string>
+    <string name="pro_benefits_tooltip">UR Pro přidává 10 TiB měsíčně, kvalitní úroveň poskytovatelů, profily WireGuard, OpenVPN a SOCKS a více hostovaných proxy.</string>
+    <string name="pro_ending_body">Neobnovuje se automaticky. Prodlužte ho, abyste si Pro ponechali.</string>
+    <string name="pro_ending_renew">Prodloužit</string>
+    <string name="pro_ending_title">Váš rok Pro končí %1$s</string>
     <string name="pro_features_in_use">Používáte funkce Pro</string>
     <string name="pro_features_stopped">SOCKS, WireGuard a OpenVPN přestaly fungovat</string>
     <string name="pro_features_stopped_message">SOCKS, WireGuard a OpenVPN jsou součástí Pro, takže na vašich proxy už nefungují. HTTP a HTTPS fungují dál. Přejděte na Pro a znovu je zapněte. Opětovné připojení WireGuard může trvat až 30 minut a zařízení s OpenVPN je potřeba připojit znovu.</string>
@@ -1505,6 +1518,8 @@
     <string name="settings_add_quick_tile_description">Připojujte se a odpojujte z panelu Rychlého nastavení a ze zamykací obrazovky.</string>
     <string name="settings_add_widgets">Přidat widgety na domovskou obrazovku</string>
     <string name="settings_add_widgets_description">Rychlé připojení, zůstatek dat, poskytovatelé na glóbu a vaše hlavní kontrakty.</string>
+    <string name="settings_data_plan_alerts">Upozornění na data a plán</string>
+    <string name="settings_data_plan_alerts_description">Upozornit mě, když jsou dnešní data zdarma téměř vyčerpaná nebo když se blíží konec roku Pro.</string>
     <string name="settings_trial_reminder">Připomenutí zkušebního období</string>
     <string name="settings_trial_reminder_description">Upozornit mě 2 dny před koncem zkušebního období zdarma</string>
     <string name="share">Sdílet</string>
@@ -1730,8 +1745,6 @@
     <string name="unlink_alert_description">Po zrušení propojení sítě doporučení již nebudete moci získávat body z %1$s.</string>
     <string name="unlink_alert_description_unnamed">Po zrušení propojení sítě doporučení již nebudete moci získávat body z této sítě.</string>
     <string name="unlink_referral_network">Odpojení od referenční sítě</string>
-    <string name="unlock_speed">Získáte ještě vyšší rychlosti a jako první budete mít přístup k novým funkcím, jako jsou robustní opatření proti cenzuře a kontrola dat.</string>
-    <string name="unlock_supporter_tooltip">Odemkněte si ještě vyšší rychlost a přednostní právo na nové funkce.</string>
     <string name="unpaid_data_provided">Poskytnuté neplacené data</string>
     <string name="unpaid_data_provided_help">Data, která SN25 započítala v epoše %1$d, ale nevyplatila, protože nebyla připojena výplatní peněženka. Jde o data, ne o dlužné peníze.</string>
     <string name="unstable_connection">Nestabilní připojení</string>
@@ -1744,8 +1757,8 @@
     <string name="usdc_solana_network_only">USDC posílejte pouze v síti Solana. USDC odeslané v jiné síti nedorazí.</string>
     <string name="use_extender_settings">Použít nastavení extenderu</string>
     <string name="use_most_stable_provider">Používá nejstabilnějšího poskytovatele</string>
-    <string name="use_wireguard_socks_https_proxy">Použít proxy WireGuard / SOCKS / HTTPS</string>
-    <string name="use_wireguard_socks_https_proxy_note">Otevře ur.io v prohlížeči. SOCKS a WireGuard vyžadují Pro.</string>
+    <string name="use_on_tv_console_router">Použít na televizi, konzoli nebo routeru</string>
+    <string name="use_on_tv_console_router_note">Otevře ur.io v prohlížeči. WireGuard, OpenVPN a SOCKS vyžadují Pro, HTTPS ne.</string>
     <string name="used_data_key">Použité</string>
     <string name="user_auth_label">Email nebo telefon</string>
     <string name="user_auth_phone_format">Zkontrolujte formát telefonního čísla. Použijte předvolbu země a pouze číslice, například +15551234567.</string>

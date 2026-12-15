@@ -432,6 +432,8 @@
     <string name="data_info_why">Γιατί;</string>
     <string name="data_limit_held_notice">Η κίνησή σας παραμένει στη σήραγγα μέχρι να υπάρξουν περισσότερα δεδομένα ή να αποσυνδεθείτε.</string>
     <string name="data_limit_reached">Συμπληρώθηκε το όριο δεδομένων</string>
+    <string name="data_low_body">Απομένουν %1$s. Τα δωρεάν δεδομένα ανανεώνονται σε %2$s. Το UR Pro προσθέτει 10 TiB τον μήνα.</string>
+    <string name="data_low_title">Τα περισσότερα σημερινά δωρεάν δεδομένα έχουν χρησιμοποιηθεί</string>
     <string name="data_usage">Χρήση δεδομένων</string>
     <string name="default_daily_data">Από προεπιλογή, λαμβάνετε %1$s κάθε μέρα.</string>
     <string name="delete">Διαγραφή</string>
@@ -1124,6 +1126,7 @@
     <string name="no_wallets_found_alert_content">Δεν βρέθηκαν πορτοφόλια Solana εγκατεστημένα σε αυτήν τη συσκευή. Εγκαταστήστε ένα πορτοφόλι και δοκιμάστε ξανά.</string>
     <string name="none">Κανένα</string>
     <string name="not_now">Όχι τώρα</string>
+    <string name="notification_channel_data_plan_alerts">Ειδοποιήσεις δεδομένων και προγράμματος</string>
     <string name="notification_channel_trial_reminders">Υπενθυμίσεις δωρεάν δοκιμής</string>
     <string name="notifications_label">Ειδοποιήσεις</string>
     <string name="of_total">από %1$s</string>
@@ -1147,6 +1150,12 @@
     <string name="one_gib_per_day">1 GiB/ημέρα</string>
     <string name="open_nested_link">Σύνδεση με %1$s και άνοιγμα συνδέσμου %2$s</string>
     <string name="or">ή</string>
+    <string name="out_of_data_buy_data">Αγορά δεδομένων</string>
+    <string name="out_of_data_buy_data_disconnect_note">Θα αποσυνδεθείτε για να μπορέσει να φορτώσει η σελίδα.</string>
+    <string name="out_of_data_buy_data_kill_switch_note">Το Kill switch είναι ενεργό, οπότε αυτή η σελίδα δεν μπορεί να φορτώσει εδώ. Απενεργοποιήστε το στις Ρυθμίσεις ή ανοίξτε το ur.io/buy-data σε άλλη συσκευή.</string>
+    <string name="out_of_data_free_body">Το UR Pro προσθέτει 10 TiB τον μήνα, τη βαθμίδα ποιότητας των παρόχων και προφίλ WireGuard, OpenVPN και SOCKS.</string>
+    <string name="out_of_data_free_title">Χρησιμοποιήσατε τα σημερινά δωρεάν δεδομένα</string>
+    <string name="out_of_data_pro_body">Χρησιμοποιήσατε τα δεδομένα του προγράμματός σας. Ένα πακέτο δεδομένων σάς κρατά συνδεδεμένους και ισχύει για ένα έτος.</string>
     <string name="paid_in_usdc_on_solana">Πληρωμή σε USDC στο Solana.</string>
     <string name="participate">Συμμετοχή</string>
     <string name="participate_intro">Συμμετέχετε στο δίκτυο και αποκτήστε δωρεάν πρόσβαση στην έκδοση κοινότητας.</string>
@@ -1212,6 +1221,10 @@
     <string name="private_extender_secret">Μυστικό</string>
     <string name="private_network">Ιδιωτικό δίκτυο</string>
     <string name="pro_benefits_simple">Η καλύτερη έκδοση του URnetwork.</string>
+    <string name="pro_benefits_tooltip">Το UR Pro προσθέτει 10 TiB τον μήνα, τη βαθμίδα ποιότητας των παρόχων, προφίλ WireGuard, OpenVPN και SOCKS, και περισσότερους φιλοξενούμενους διακομιστές μεσολάβησης.</string>
+    <string name="pro_ending_body">Δεν ανανεώνεται αυτόματα. Ανανεώστε για να κρατήσετε το Pro.</string>
+    <string name="pro_ending_renew">Ανανέωση</string>
+    <string name="pro_ending_title">Ο χρόνος σας με Pro λήγει στις %1$s</string>
     <string name="pro_features_in_use">Χρησιμοποιούνται λειτουργίες Pro</string>
     <string name="pro_features_stopped">Τα SOCKS, WireGuard και OpenVPN σταμάτησαν να λειτουργούν</string>
     <string name="pro_features_stopped_message">Τα SOCKS, WireGuard και OpenVPN είναι μέρος του Pro, οπότε δεν λειτουργούν πια στους διακομιστές μεσολάβησής σας. Τα HTTP και HTTPS εξακολουθούν να λειτουργούν. Αναβαθμίστε για να τα ενεργοποιήσετε ξανά. Η επανασύνδεση του WireGuard μπορεί να διαρκέσει έως 30 λεπτά, ενώ οι συσκευές OpenVPN πρέπει να συνδεθούν ξανά.</string>
@@ -1505,6 +1518,8 @@
     <string name="settings_add_quick_tile_description">Συνδεθείτε και αποσυνδεθείτε από τον πίνακα Γρήγορων ρυθμίσεων και την οθόνη κλειδώματος.</string>
     <string name="settings_add_widgets">Προσθήκη γραφικών στοιχείων στην αρχική οθόνη</string>
     <string name="settings_add_widgets_description">Γρήγορη σύνδεση, υπόλοιπο δεδομένων, πάροχοι στην υδρόγειο και τα κορυφαία συμβόλαιά σας.</string>
+    <string name="settings_data_plan_alerts">Ειδοποιήσεις δεδομένων και προγράμματος</string>
+    <string name="settings_data_plan_alerts_description">Ειδοποίησέ με όταν τα σημερινά δωρεάν δεδομένα έχουν σχεδόν εξαντληθεί ή όταν ένας χρόνος Pro πλησιάζει στο τέλος του.</string>
     <string name="settings_trial_reminder">Υπενθύμιση δωρεάν δοκιμής</string>
     <string name="settings_trial_reminder_description">Να ειδοποιούμαι 2 ημέρες πριν λήξει η δωρεάν δοκιμή μου</string>
     <string name="share">Κοινή χρήση</string>
@@ -1730,8 +1745,6 @@
     <string name="unlink_alert_description">Όταν αποσυνδέετε το δίκτυο παραπομπών σας, δεν θα μπορείτε πλέον να κερδίζετε πόντους από το %1$s</string>
     <string name="unlink_alert_description_unnamed">Όταν αποσυνδέετε το δίκτυο παραπομπών σας, δεν θα μπορείτε πλέον να κερδίζετε πόντους από αυτό το δίκτυο</string>
     <string name="unlink_referral_network">Αποσύνδεση δικτύου παραπομπών</string>
-    <string name="unlock_speed">Θα ξεκλειδώσετε ακόμη πιο γρήγορες ταχύτητες και θα έχετε προτεραιότητα σε νέες δυνατότητες όπως ισχυρά μέτρα κατά της λογοκρισίας και έλεγχο δεδομένων.</string>
-    <string name="unlock_supporter_tooltip">Ξεκλειδώστε ακόμη μεγαλύτερες ταχύτητες και αποκτήστε πρώιμη πρόσβαση σε νέες δυνατότητες.</string>
     <string name="unpaid_data_provided">Παρέχονται μη πληρωμένα δεδομένα</string>
     <string name="unpaid_data_provided_help">Δεδομένα που μέτρησε το SN25 στην εποχή %1$d αλλά δεν πλήρωσε, επειδή δεν είχε συνδεθεί πορτοφόλι πληρωμής. Πρόκειται για δεδομένα, όχι για οφειλόμενα χρήματα.</string>
     <string name="unstable_connection">Ασταθής σύνδεση</string>
@@ -1744,8 +1757,8 @@
     <string name="usdc_solana_network_only">Στείλτε USDC μόνο στο δίκτυο Solana. Τα USDC που στέλνονται σε άλλο δίκτυο δεν θα φτάσουν.</string>
     <string name="use_extender_settings">Χρήση ρυθμίσεων επεκτατή</string>
     <string name="use_most_stable_provider">Χρησιμοποιεί τον πιο σταθερό πάροχο</string>
-    <string name="use_wireguard_socks_https_proxy">Χρήση διακομιστή μεσολάβησης WireGuard / SOCKS / HTTPS</string>
-    <string name="use_wireguard_socks_https_proxy_note">Ανοίγει το ur.io στο πρόγραμμα περιήγησης. Τα SOCKS και WireGuard απαιτούν Pro.</string>
+    <string name="use_on_tv_console_router">Χρήση σε τηλεόραση, κονσόλα ή δρομολογητή</string>
+    <string name="use_on_tv_console_router_note">Ανοίγει το ur.io στο πρόγραμμα περιήγησης. Τα WireGuard, OpenVPN και SOCKS απαιτούν Pro· το HTTPS όχι.</string>
     <string name="used_data_key">Χρησιμοποιημένα</string>
     <string name="user_auth_label">Email ή τηλέφωνο</string>
     <string name="user_auth_phone_format">Ελέγξτε τη μορφή του αριθμού τηλεφώνου. Χρησιμοποιήστε τον κωδικό χώρας και μόνο ψηφία, για παράδειγμα +15551234567.</string>

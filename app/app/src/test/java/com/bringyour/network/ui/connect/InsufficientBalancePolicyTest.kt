@@ -845,7 +845,8 @@ class InsufficientBalancePolicyTest {
         val application = mainSource("MainApplication.kt")
         assertFalse(application.contains("R.string.insufficient_balance_held_notice"))
         assertTrue(application.contains(".refusedTrafficTextId(dataLimit, traffic)"))
-        assertTrue(application.contains("if (dataLimit) R.string.data_limit_reached else R.string.insufficient_balance"))
+        // parity P17: the out-of-data title, never "Insufficient balance"
+        assertTrue(application.contains("if (dataLimit) R.string.data_limit_reached else R.string.out_of_data_free_title"))
         assertTrue(application.contains("internal val dataLimitGate by lazy"))
 
         val actions = mainSource("ui/connect/ConnectActions.kt")

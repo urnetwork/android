@@ -554,6 +554,11 @@ class MainApplication : Application(), Configuration.Provider {
     @Inject
     lateinit var trialReminders: com.bringyour.network.ui.upgrade.TrialReminders
 
+    // the data and plan alerts (owner D4): the low-data and Pro-ending
+    // banners and their notifications, withdrawn at a sign-out
+    @Inject
+    lateinit var dataPlanAlerts: DataPlanAlerts
+
     var vpnRequestStart: Boolean = false
         private set
 
@@ -3167,6 +3172,8 @@ class MainApplication : Application(), Configuration.Provider {
         )
         // and its trial reminder, scheduled or shown, with the switch back on
         trialReminders.signedOut()
+        // and its data and plan alerts, banners and notifications, likewise
+        dataPlanAlerts.signedOut()
 
         // the pending product events can only be sent while the jwt is still
         // set; give the queue a bounded moment to drain before it is cleared
@@ -4135,8 +4142,9 @@ class MainApplication : Application(), Configuration.Provider {
                 MainService.NOTIFICATION_CHANNEL_ID,
             )
                 .setSmallIcon(R.drawable.ic_status)
+                // parity P17: the out-of-data title, never "Insufficient balance"
                 .setContentTitle(
-                    getString(if (dataLimit) R.string.data_limit_reached else R.string.insufficient_balance)
+                    getString(if (dataLimit) R.string.data_limit_reached else R.string.out_of_data_free_title)
                 )
                 .setContentText(message)
                 .setStyle(androidx.core.app.NotificationCompat.BigTextStyle().bigText(message))
@@ -4169,6 +4177,11 @@ class MainApplication : Application(), Configuration.Provider {
      */
     fun showLowDataWarningForBalance(result: com.bringyour.sdk.SubscriptionBalanceResult) {
         val signedInDevice = device ?: return
+        // the free plan's low data is the data and plan alerts' banner (owner
+        // D4), under their Settings switch: the sdk still records its warning,
+        // and only a Pro plan shows it
+        dataPlanAlerts.balanceRead(result)
+        val freePlan = result.currentSubscription == null
         val localState = deviceManager.asyncLocalState?.localState
         val warning = Sdk.lowDataWarningForBalance(localState, result)
         // asked after the warning: a warning this balance returned is not over
@@ -4178,7 +4191,7 @@ class MainApplication : Application(), Configuration.Provider {
             // a warning for a sign-in that has ended since says nothing
             if (device === signedInDevice) {
                 if (warning != null) {
-                    showLowDataWarning(warning)
+                    if (!freePlan) showLowDataWarning(warning)
                 } else {
                     dismissLowDataWarning()
                 }

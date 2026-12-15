@@ -177,6 +177,9 @@ const val UPGRADE_OPENED_BY_BALANCE_BLOCK = "upgrade_opened_by_balance_block"
 const val UPGRADE_ENTRY_POINT = "upgrade_entry_point"
 const val UPGRADE_FEATURE = "upgrade_feature"
 const val UPGRADE_PAYWALL_SHOWN = "upgrade_paywall_shown"
+// Marked once a free plan's out-of-data screen issued the welcome offer and
+// sent its upsell.out_of_data.shown (owner D2), for the same reason.
+const val UPGRADE_OUT_OF_DATA_SHOWN = "upgrade_out_of_data_shown"
 
 /**
  * Opens the upgrade screen from [entryPoint] (Sdk.PaywallEntryPoint*; for
@@ -189,6 +192,18 @@ fun NavController.navigateToUpgrade(entryPoint: String, feature: String = "") {
         state[UPGRADE_ENTRY_POINT] = entryPoint
         state[UPGRADE_FEATURE] = feature
     }
+}
+
+// Set on the Route.Upgrade destination's saved state when the low-data
+// banner's Get Pro opened it: the same entry point and offer as running out
+// (owner D2), but not the out-of-data moment, so no upsell.out_of_data.*
+// events (parity P1; alert.data_low.shown covers the banner).
+const val UPGRADE_OPENED_BY_LOW_DATA = "upgrade_opened_by_low_data"
+
+/** Opens the upgrade screen for the low-data banner's Get Pro (DataPlanAlertNotices). */
+fun NavController.navigateToUpgradeForLowData() {
+    navigateToUpgrade(com.bringyour.sdk.Sdk.PaywallEntryPointOutOfData)
+    currentBackStackEntry?.savedStateHandle?.set(UPGRADE_OPENED_BY_LOW_DATA, true)
 }
 
 /**

@@ -432,6 +432,8 @@
     <string name="data_info_why">¿Por qué?</string>
     <string name="data_limit_held_notice">Tu tráfico se mantiene en el túnel hasta que haya más datos disponibles o te desconectes.</string>
     <string name="data_limit_reached">Límite de datos alcanzado</string>
+    <string name="data_low_body">Quedan %1$s. Los datos gratis se renuevan en %2$s. UR Pro agrega 10 TiB al mes.</string>
+    <string name="data_low_title">Ya se usó la mayor parte de los datos gratis de hoy</string>
     <string name="data_usage">Uso de datos</string>
     <string name="default_daily_data">De forma predeterminada, recibes %1$s cada día.</string>
     <string name="delete">Eliminar</string>
@@ -1124,6 +1126,7 @@
     <string name="no_wallets_found_alert_content">No se encontraron billeteras de Solana instaladas en este dispositivo. Instale una billetera e intente nuevamente.</string>
     <string name="none">Ninguno</string>
     <string name="not_now">Ahora no</string>
+    <string name="notification_channel_data_plan_alerts">Alertas de datos y plan</string>
     <string name="notification_channel_trial_reminders">Recordatorios de la prueba gratuita</string>
     <string name="notifications_label">Notificaciones</string>
     <string name="of_total">de %1$s</string>
@@ -1147,6 +1150,12 @@
     <string name="one_gib_per_day">1 GiB/día</string>
     <string name="open_nested_link">Conectar a %1$s y abrir enlace %2$s</string>
     <string name="or">o</string>
+    <string name="out_of_data_buy_data">Comprar datos</string>
+    <string name="out_of_data_buy_data_disconnect_note">Se cerrará la conexión para que la página pueda cargarse.</string>
+    <string name="out_of_data_buy_data_kill_switch_note">El Kill switch está activado, así que esta página no puede cargarse aquí. Desactívalo en Ajustes o abre ur.io/buy-data en otro dispositivo.</string>
+    <string name="out_of_data_free_body">UR Pro agrega 10 TiB al mes, el nivel de calidad de proveedores y perfiles de WireGuard, OpenVPN y SOCKS.</string>
+    <string name="out_of_data_free_title">Usaste los datos gratis de hoy</string>
+    <string name="out_of_data_pro_body">Usaste los datos de tu plan. Un paquete de datos te mantiene conectado y es válido por un año.</string>
     <string name="paid_in_usdc_on_solana">Se paga en USDC en Solana.</string>
     <string name="participate">Participar</string>
     <string name="participate_intro">Participa en la red y obtén acceso gratuito a la edición comunitaria.</string>
@@ -1212,6 +1221,10 @@
     <string name="private_extender_secret">Secreto</string>
     <string name="private_network">Red privada</string>
     <string name="pro_benefits_simple">La mejor versión de URnetwork.</string>
+    <string name="pro_benefits_tooltip">UR Pro agrega 10 TiB al mes, el nivel de calidad de proveedores, perfiles de WireGuard, OpenVPN y SOCKS, y más proxies alojados.</string>
+    <string name="pro_ending_body">No se renueva solo. Renueva para seguir con Pro.</string>
+    <string name="pro_ending_renew">Renovar</string>
+    <string name="pro_ending_title">Tu año de Pro termina el %1$s</string>
     <string name="pro_features_in_use">Funciones Pro en uso</string>
     <string name="pro_features_stopped">SOCKS, WireGuard y OpenVPN dejaron de funcionar</string>
     <string name="pro_features_stopped_message">SOCKS, WireGuard y OpenVPN son parte de Pro, así que ya no funcionan en tus proxies. HTTP y HTTPS siguen funcionando. Mejora a Pro para volver a activarlos. WireGuard puede tardar hasta 30 minutos en volver a conectarse, y los dispositivos con OpenVPN deben conectarse de nuevo.</string>
@@ -1505,6 +1518,8 @@
     <string name="settings_add_quick_tile_description">Conéctate y desconéctate desde el panel de Configuración rápida y la pantalla de bloqueo.</string>
     <string name="settings_add_widgets">Agregar widgets a la pantalla de inicio</string>
     <string name="settings_add_widgets_description">Conexión rápida, saldo de datos, proveedores en el globo y tus contratos principales.</string>
+    <string name="settings_data_plan_alerts">Alertas de datos y plan</string>
+    <string name="settings_data_plan_alerts_description">Avisarme cuando los datos gratis de hoy estén por agotarse o cuando un año de Pro esté por terminar.</string>
     <string name="settings_trial_reminder">Recordatorio de la prueba gratuita</string>
     <string name="settings_trial_reminder_description">Avisarme 2 días antes de que termine mi prueba gratuita</string>
     <string name="share">Comparte</string>
@@ -1730,8 +1745,6 @@
     <string name="unlink_alert_description">Al desvincular tu red de referidos, ya no podrás ganar puntos de %1$s</string>
     <string name="unlink_alert_description_unnamed">Al desvincular tu red de referidos, ya no podrás ganar puntos de esa red</string>
     <string name="unlink_referral_network">Desvincular red de referidos</string>
-    <string name="unlock_speed">Desbloquearás velocidades aún más rápidas y tendrás prioridad en las nuevas funciones, como medidas anti-censura robustas y control de datos.</string>
-    <string name="unlock_supporter_tooltip">Desbloquea velocidades aún más rápidas y obtén acceso prioritario a nuevas funciones.</string>
     <string name="unpaid_data_provided">Datos no pagados proporcionados</string>
     <string name="unpaid_data_provided_help">Datos que SN25 contó en la época %1$d pero no pagó, porque no había una cartera de pago conectada. Son datos, no dinero que se te deba.</string>
     <string name="unstable_connection">Conexión inestable</string>
@@ -1744,8 +1757,8 @@
     <string name="usdc_solana_network_only">Envía USDC solo por la red Solana. Los USDC enviados por cualquier otra red no llegarán.</string>
     <string name="use_extender_settings">Usar la configuración del extensor</string>
     <string name="use_most_stable_provider">Usa el proveedor más estable</string>
-    <string name="use_wireguard_socks_https_proxy">Usar proxy WireGuard / SOCKS / HTTPS</string>
-    <string name="use_wireguard_socks_https_proxy_note">Abre ur.io en tu navegador. SOCKS y WireGuard requieren Pro.</string>
+    <string name="use_on_tv_console_router">Usar en una TV, consola o router</string>
+    <string name="use_on_tv_console_router_note">Abre ur.io en tu navegador. WireGuard, OpenVPN y SOCKS requieren Pro; HTTPS no.</string>
     <string name="used_data_key">Usado</string>
     <string name="user_auth_label">Correo electrónico o teléfono</string>
     <string name="user_auth_phone_format">Revisa el formato del número de teléfono. Usa el código de país y solo dígitos, por ejemplo +15551234567.</string>

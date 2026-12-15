@@ -31,7 +31,8 @@ fun connectButtonDescriptionId(
 ): Int? = when {
     insufficientBalance && isPollingSubscriptionBalance -> R.string.processing_subscription_balance
     dataLimitReached -> R.string.data_limit_reached
-    insufficientBalance -> R.string.insufficient_balance
+    // parity P17: the out-of-data title, never "Insufficient balance"
+    insufficientBalance -> R.string.out_of_data_free_title
     postQuantumUnavailable -> R.string.post_quantum_no_exits
     status == ConnectStatus.CONNECT_FAILED -> R.string.conn_failed
     displayReconnectTunnel -> R.string.reconnect_tunnel_status_indicator

@@ -432,6 +432,8 @@
     <string name="data_info_why">Neden?</string>
     <string name="data_limit_held_notice">Daha fazla veri kullanılabilir olana ya da siz bağlantıyı kesene kadar trafiğiniz tünelde bekletilir.</string>
     <string name="data_limit_reached">Veri sınırına ulaşıldı</string>
+    <string name="data_low_body">%1$s kaldı. Ücretsiz veri %2$s sonra yenilenir. UR Pro ayda 10 TiB ekler.</string>
+    <string name="data_low_title">Bugünkü ücretsiz verinizin çoğu kullanıldı</string>
     <string name="data_usage">Veri kullanımı</string>
     <string name="default_daily_data">Varsayılan olarak her gün %1$s alırsınız.</string>
     <string name="delete">Sil</string>
@@ -1124,6 +1126,7 @@
     <string name="no_wallets_found_alert_content">Bu cihazda yüklü Solana cüzdanı bulunamadı. Lütfen bir cüzdan yükleyip tekrar deneyin.</string>
     <string name="none">Yok</string>
     <string name="not_now">Şimdi değil</string>
+    <string name="notification_channel_data_plan_alerts">Veri ve plan uyarıları</string>
     <string name="notification_channel_trial_reminders">Ücretsiz deneme hatırlatıcıları</string>
     <string name="notifications_label">Bildirimler</string>
     <string name="of_total">toplam %1$s</string>
@@ -1147,6 +1150,12 @@
     <string name="one_gib_per_day">1 GiB/gün</string>
     <string name="open_nested_link">%1$s konumuna bağlan ve %2$s bağlantısını aç</string>
     <string name="or">veya</string>
+    <string name="out_of_data_buy_data">Veri satın al</string>
+    <string name="out_of_data_buy_data_disconnect_note">Sayfanın yüklenebilmesi için bağlantınız kesilecek.</string>
+    <string name="out_of_data_buy_data_kill_switch_note">Kill switch açık, bu yüzden bu sayfa burada yüklenemiyor. Ayarlar\'dan kapatın veya ur.io/buy-data adresini başka bir cihazda açın.</string>
+    <string name="out_of_data_free_body">UR Pro; ayda 10 TiB, sağlayıcıların kalite kademesini ve WireGuard, OpenVPN ve SOCKS profillerini ekler.</string>
+    <string name="out_of_data_free_title">Bugünkü ücretsiz verinizi kullandınız</string>
+    <string name="out_of_data_pro_body">Planınızın verisini kullandınız. Bir veri paketiyle bağlı kalırsınız ve paket bir yıl geçerlidir.</string>
     <string name="paid_in_usdc_on_solana">Solana üzerinde USDC ile ödenir.</string>
     <string name="participate">Katıl</string>
     <string name="participate_intro">Ağa katılın ve topluluk sürümüne ücretsiz erişin.</string>
@@ -1212,6 +1221,10 @@
     <string name="private_extender_secret">Gizli anahtar</string>
     <string name="private_network">Özel ağ</string>
     <string name="pro_benefits_simple">URnetwork\'ün en iyi sürümü.</string>
+    <string name="pro_benefits_tooltip">UR Pro; ayda 10 TiB, sağlayıcıların kalite kademesini, WireGuard, OpenVPN ve SOCKS profillerini ve daha fazla barındırılan proxy ekler.</string>
+    <string name="pro_ending_body">Kendiliğinden yenilenmez. Pro\'yu korumak için yenileyin.</string>
+    <string name="pro_ending_renew">Yenile</string>
+    <string name="pro_ending_title">Pro yılınız %1$s tarihinde sona eriyor</string>
     <string name="pro_features_in_use">Pro özellikleri kullanımda</string>
     <string name="pro_features_stopped">SOCKS, WireGuard ve OpenVPN çalışmayı durdurdu</string>
     <string name="pro_features_stopped_message">SOCKS, WireGuard ve OpenVPN, Pro\'ya dahil olduğundan proxy\'lerinizde artık çalışmıyor. HTTP ve HTTPS çalışmaya devam ediyor. Bunları yeniden açmak için planınızı yükseltin. WireGuard\'ın yeniden bağlanması 30 dakikaya kadar sürebilir; OpenVPN cihazlarını ise yeniden bağlamanız gerekir.</string>
@@ -1505,6 +1518,8 @@
     <string name="settings_add_quick_tile_description">Hızlı Ayarlar panelinden ve kilit ekranından bağlanın ve bağlantıyı kesin.</string>
     <string name="settings_add_widgets">Ana ekran widget\'ları ekle</string>
     <string name="settings_add_widgets_description">Hızlı bağlan, veri bakiyesi, küre üzerindeki sağlayıcılar ve başlıca sözleşmeleriniz.</string>
+    <string name="settings_data_plan_alerts">Veri ve plan uyarıları</string>
+    <string name="settings_data_plan_alerts_description">Bugünkü ücretsiz veri neredeyse bittiğinde veya bir Pro yılı sona ermek üzereyken bana bildir.</string>
     <string name="settings_trial_reminder">Ücretsiz deneme hatırlatıcısı</string>
     <string name="settings_trial_reminder_description">Ücretsiz denemem bitmeden 2 gün önce bana bildir</string>
     <string name="share">Paylaş</string>
@@ -1730,8 +1745,6 @@
     <string name="unlink_alert_description">Davet ağınızın bağlantısını kaldırırsanız artık %1$s ağından puan kazanamazsınız</string>
     <string name="unlink_alert_description_unnamed">Davet ağınızın bağlantısını kaldırırsanız artık o ağdan puan kazanamazsınız</string>
     <string name="unlink_referral_network">Davet ağının bağlantısını kaldır</string>
-    <string name="unlock_speed">Daha da yüksek hızların kilidini açacak ve güçlü sansür karşıtı önlemler ile veri kontrolü gibi yeni özelliklere ilk siz erişeceksiniz.</string>
-    <string name="unlock_supporter_tooltip">Daha da yüksek hızların kilidini açın ve yeni özelliklere ilk siz erişin.</string>
     <string name="unpaid_data_provided">Henüz ödenmemiş sağlanan veri</string>
     <string name="unpaid_data_provided_help">SN25\'in %1$d döneminde saydığı ancak bağlı bir ödeme cüzdanı olmadığı için ödemediği veri. Bu bir veridir, borçlu olunan para değildir.</string>
     <string name="unstable_connection">Kararsız bağlantı</string>
@@ -1744,8 +1757,8 @@
     <string name="usdc_solana_network_only">USDC\'yi yalnızca Solana ağında gönderin. Başka herhangi bir ağda gönderilen USDC yerine ulaşmaz.</string>
     <string name="use_extender_settings">Genişletici ayarlarını kullan</string>
     <string name="use_most_stable_provider">En kararlı sağlayıcı kullanılıyor</string>
-    <string name="use_wireguard_socks_https_proxy">WireGuard / SOCKS / HTTPS proxy kullan</string>
-    <string name="use_wireguard_socks_https_proxy_note">ur.io\'yu tarayıcınızda açar. SOCKS ve WireGuard için Pro gerekir.</string>
+    <string name="use_on_tv_console_router">TV, konsol veya yönlendiricide kullan</string>
+    <string name="use_on_tv_console_router_note">ur.io\'yu tarayıcınızda açar. WireGuard, OpenVPN ve SOCKS için Pro gerekir; HTTPS için gerekmez.</string>
     <string name="used_data_key">Kullanılan</string>
     <string name="user_auth_label">E-posta veya telefon</string>
     <string name="user_auth_phone_format">Telefon numarasının biçimini kontrol edin. Ülke kodunu ve yalnızca rakam kullanın, örneğin +15551234567.</string>

@@ -394,6 +394,8 @@ fun SettingsScreen(
         setTrialReminderEnabled = setTrialReminderEnabled,
         connectionReminders = settingsViewModel.connectionReminders.collectAsState().value,
         toggleConnectionReminders = settingsViewModel.toggleConnectionReminders,
+        dataPlanAlerts = settingsViewModel.dataPlanAlertsEnabled.collectAsState().value,
+        toggleDataPlanAlerts = settingsViewModel.toggleDataPlanAlerts,
         productUpdatesRow = {
             ProductUpdatesRow(
                 state = settingsViewModel.productUpdates,
@@ -724,6 +726,9 @@ private fun SettingsScreen(
     // the Connection reminders switch (ReengageInAppOwner), in every arm of their test
     connectionReminders: Boolean = true,
     toggleConnectionReminders: () -> Unit = {},
+    // the "Data and plan alerts" switch (DataPlanAlerts): their notifications, not their banners
+    dataPlanAlerts: Boolean = true,
+    toggleDataPlanAlerts: () -> Unit = {},
     // the "Send me product updates" row under Stay in touch (ProductUpdatesRow)
     productUpdatesRow: @Composable () -> Unit = {},
     // the "Send me earnings emails" row under it (EarningsEmailRow)
@@ -1484,10 +1489,11 @@ private fun SettingsScreen(
             }
 
             // Run URnetwork as a cloud proxy instead of the VPN (P150): opens
-            // ur.io/app/proxies, where the HTTPS proxy is always on and SOCKS and
-            // WireGuard are available on Pro. Hidden for guests (no account). The
-            // title and note are the other apps' proxies row strings, so the entry
-            // reads the same on every platform.
+            // ur.io/app/proxies, where the HTTPS proxy is always on and the
+            // WireGuard, OpenVPN and SOCKS profiles are available on Pro. Hidden
+            // for guests (no account). "Use on a TV, console or router" (owner
+            // D7, 2026-12-15): the title and note are the other apps' proxies row
+            // strings, so the entry reads the same on every platform.
             if (showCloudProxyEntry) {
                 Spacer(modifier = Modifier.height(18.dp))
 
@@ -1501,7 +1507,7 @@ private fun SettingsScreen(
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Text(
-                            stringResource(id = R.string.use_wireguard_socks_https_proxy),
+                            stringResource(id = R.string.use_on_tv_console_router),
                             style = MaterialTheme.typography.bodyMedium,
                             color = TextPrimary,
                             modifier = Modifier.testTag("acceptance.cloud_proxy_entry")
@@ -1516,7 +1522,7 @@ private fun SettingsScreen(
                     }
 
                     Text(
-                        stringResource(id = R.string.use_wireguard_socks_https_proxy_note),
+                        stringResource(id = R.string.use_on_tv_console_router_note),
                         style = MaterialTheme.typography.bodySmall,
                         color = TextMuted
                     )
@@ -1624,6 +1630,42 @@ private fun SettingsScreen(
                 style = MaterialTheme.typography.bodySmall,
                 color = TextMuted
             )
+
+            Spacer(modifier = Modifier.height(12.dp))
+
+            // Data and plan alerts (DataPlanAlerts, owner D4): a
+            // notification when today's free data is nearly used, and when a
+            // year of Pro that will not renew is 14 days from its end. On
+            // unless turned off here; it never asks for the permission
+            // above, and the connect screen's banners show either way
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Column(modifier = Modifier.weight(1f)) {
+                    Text(
+                        stringResource(id = R.string.settings_data_plan_alerts),
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = TextPrimary
+                    )
+                    Text(
+                        stringResource(id = R.string.settings_data_plan_alerts_description),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = TextMuted
+                    )
+                }
+
+                Spacer(modifier = Modifier.width(16.dp))
+
+                URSwitch(
+                    checked = dataPlanAlerts,
+                    toggle = {
+                        toggleDataPlanAlerts()
+                    },
+                )
+            }
 
             Spacer(modifier = Modifier.height(32.dp))
 
@@ -1781,7 +1823,7 @@ private fun SettingsScreen(
                             Column() {
 
                                 Text(
-                                    stringResource(id = R.string.unlock_supporter_tooltip),
+                                    stringResource(id = R.string.pro_benefits_tooltip),
                                     style = MaterialTheme.typography.bodySmall,
                                     color = BlueLight
                                 )

@@ -508,6 +508,21 @@ class SettingsViewModel @Inject constructor(
         reengage?.setRemindersEnabled(!connectionReminders.value)
     }
 
+    // the data and plan alerts (MainApplication.dataPlanAlerts); none without the app
+    private val dataPlanAlerts = (context as? com.bringyour.network.MainApplication)?.dataPlanAlerts
+
+    /**
+     * The "Data and plan alerts" switch (owner D4): on unless the user turned
+     * it off. It controls the alerts' notifications only; the banners show
+     * either way.
+     */
+    val dataPlanAlertsEnabled: StateFlow<Boolean> = dataPlanAlerts?.enabled ?: MutableStateFlow(true)
+
+    /** Turns the alerts' notifications on or off. */
+    val toggleDataPlanAlerts: () -> Unit = {
+        dataPlanAlerts?.setEnabled(!dataPlanAlertsEnabled.value)
+    }
+
     val setProvideControlMode: (ProvideControlMode) -> Unit = { mode ->
         deviceManager.provideControlMode = mode
         this.provideControlMode = mode

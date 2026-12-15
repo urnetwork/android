@@ -1,543 +1,453 @@
 {
-  "version": "2026.11",
-  "date": "2026-11-19",
+  "version": "2026.12",
+  "date": "2026-12-16",
   "locales": {
     "en": {
       "title": "What's new",
-      "intro": "This release is named Champion. It includes major new features and continual bug fixes and improvements to:",
       "sections": [
         {
           "items": [
-            "Post quantum",
-            "Packet flow performance, including optimizations for diverse network conditions",
-            "Extenders and VLESS support, to make the network more accessible",
-            "Memory and CPU optimizations",
-            "Expanded DNS options",
-            "SN25/ur.xyz earnings integration",
-            "Improved session management",
-            "Bug fixes"
+            "Steadier connections on slow and unstable mobile networks",
+            "“Poor signal” no longer shows for a slow but steady connection",
+            "With Post Quantum Encryption on, no fallback to a classical key exchange, and post-quantum DNS by default",
+            "Appearance setting: Dark, Light or Auto",
+            "Sign in with X",
+            "Fewer freezes on Android, and a crash on Mac fixed"
           ]
         }
       ]
     },
     "ar": {
       "title": "ما الجديد",
-      "intro": "يحمل هذا الإصدار اسم Champion، ويتضمن ميزات جديدة رئيسية وإصلاحات مستمرة للأخطاء وتحسينات في:",
       "sections": [
         {
           "items": [
-            "التشفير ما بعد الكمومي",
-            "أداء تدفق الحزم، بما في ذلك تحسينات تناسب ظروف الشبكة المتنوعة",
-            "الموسّعات ودعم VLESS، لجعل الشبكة أسهل وصولًا",
-            "تحسينات الذاكرة ووحدة المعالجة المركزية",
-            "خيارات DNS موسّعة",
-            "تكامل أرباح SN25/ur.xyz",
-            "إدارة محسّنة للجلسات",
-            "إصلاحات الأخطاء"
+            "اتصالات أكثر ثباتًا على شبكات الجوال البطيئة وغير المستقرة",
+            "لم تعد «إشارة ضعيفة» تظهر عند اتصال بطيء لكنه ثابت",
+            "عند تشغيل التشفير ما بعد الكمومي: لا رجوع إلى تبادل مفاتيح تقليدي، وDNS ما بعد كمومي افتراضيًا",
+            "إعداد المظهر: داكن أو فاتح أو تلقائي",
+            "تسجيل الدخول باستخدام X",
+            "تجمّد أقل على Android، وإصلاح تعطّل على Mac"
           ]
         }
       ]
     },
     "cs": {
       "title": "Co je nového",
-      "intro": "Tato verze nese název Champion. Obsahuje významné nové funkce a průběžné opravy chyb a vylepšení v oblastech:",
       "sections": [
         {
           "items": [
-            "Postkvantové šifrování",
-            "Výkon toku paketů, včetně optimalizací pro různé síťové podmínky",
-            "Extendery a podpora VLESS, aby byla síť dostupnější",
-            "Optimalizace paměti a CPU",
-            "Rozšířené možnosti DNS",
-            "Integrace výdělků SN25/ur.xyz",
-            "Vylepšená správa relací",
-            "Opravy chyb"
+            "Stabilnější připojení v pomalých a nestabilních mobilních sítích",
+            "„Slabý signál“ se už nezobrazuje u pomalého, ale stabilního připojení",
+            "Se zapnutým postkvantovým šifrováním žádný návrat ke klasické výměně klíčů a ve výchozím stavu postkvantové DNS",
+            "Nastavení vzhledu: Tmavý, Světlý nebo Automaticky",
+            "Přihlášení pomocí X",
+            "Méně zamrzání v Androidu a opravený pád na Macu"
           ]
         }
       ]
     },
     "de": {
       "title": "Neuigkeiten",
-      "intro": "Diese Version heißt Champion. Sie enthält wichtige neue Funktionen sowie fortlaufende Fehlerbehebungen und Verbesserungen bei:",
       "sections": [
         {
           "items": [
-            "Post-Quanten-Verschlüsselung",
-            "Leistung des Paketflusses, einschließlich Optimierungen für unterschiedliche Netzwerkbedingungen",
-            "Extender und VLESS-Unterstützung, um das Netzwerk zugänglicher zu machen",
-            "Speicher- und CPU-Optimierungen",
-            "Erweiterte DNS-Optionen",
-            "Integration der SN25/ur.xyz-Einnahmen",
-            "Verbesserte Sitzungsverwaltung",
-            "Fehlerbehebungen"
+            "Stabilere Verbindungen in langsamen und instabilen Mobilfunknetzen",
+            "„Schwaches Signal“ erscheint nicht mehr bei einer langsamen, aber stabilen Verbindung",
+            "Mit eingeschalteter Post-Quanten-Verschlüsselung kein Rückfall auf einen klassischen Schlüsselaustausch, und standardmäßig Post-Quanten-DNS",
+            "Einstellung Erscheinungsbild: Dunkel, Hell oder Automatisch",
+            "Mit X anmelden",
+            "Weniger Hänger unter Android und ein behobener Absturz auf dem Mac"
           ]
         }
       ]
     },
     "el": {
       "title": "Τι νέο υπάρχει",
-      "intro": "Αυτή η έκδοση ονομάζεται Champion. Περιλαμβάνει σημαντικές νέες λειτουργίες, καθώς και συνεχείς διορθώσεις σφαλμάτων και βελτιώσεις σε:",
       "sections": [
         {
           "items": [
-            "Μετακβαντική κρυπτογράφηση",
-            "Απόδοση ροής πακέτων, με βελτιστοποιήσεις για ποικίλες συνθήκες δικτύου",
-            "Επεκτατές και υποστήριξη VLESS, για να γίνει το δίκτυο πιο προσβάσιμο",
-            "Βελτιστοποιήσεις μνήμης και CPU",
-            "Διευρυμένες επιλογές DNS",
-            "Ενσωμάτωση κερδών SN25/ur.xyz",
-            "Βελτιωμένη διαχείριση συνεδριών",
-            "Διορθώσεις σφαλμάτων"
+            "Πιο σταθερές συνδέσεις σε αργά και ασταθή δίκτυα κινητής",
+            "Το «Ασθενές σήμα» δεν εμφανίζεται πλέον σε μια αργή αλλά σταθερή σύνδεση",
+            "Με ενεργή τη μετακβαντική κρυπτογράφηση, καμία επιστροφή σε κλασική ανταλλαγή κλειδιών και μετακβαντικό DNS από προεπιλογή",
+            "Ρύθμιση Εμφάνισης: Σκούρο, Φωτεινό ή Αυτόματο",
+            "Σύνδεση με X",
+            "Λιγότερα κολλήματα στο Android και διόρθωση μιας κατάρρευσης στο Mac"
           ]
         }
       ]
     },
     "es": {
       "title": "Novedades",
-      "intro": "Esta versión se llama Champion. Incluye importantes funciones nuevas y continuas correcciones de errores y mejoras en:",
       "sections": [
         {
           "items": [
-            "Cifrado poscuántico",
-            "Rendimiento del flujo de paquetes, incluidas optimizaciones para distintas condiciones de red",
-            "Extensores y compatibilidad con VLESS, para que la red sea más accesible",
-            "Optimizaciones de memoria y CPU",
-            "Más opciones de DNS",
-            "Integración de ganancias de SN25/ur.xyz",
-            "Gestión de sesiones mejorada",
-            "Corrección de errores"
+            "Conexiones más estables en redes móviles lentas e inestables",
+            "«Señal débil» ya no aparece con una conexión lenta pero estable",
+            "Con el cifrado poscuántico activado, sin retroceso a un intercambio de claves clásico y con DNS poscuántico por defecto",
+            "Ajuste de apariencia: Oscuro, Claro o Automático",
+            "Inicio de sesión con X",
+            "Menos bloqueos en Android y un cierre inesperado corregido en Mac"
           ]
         }
       ]
     },
     "es-419": {
       "title": "Novedades",
-      "intro": "Esta versión se llama Champion. Incluye importantes funciones nuevas y continuas correcciones de errores y mejoras en:",
       "sections": [
         {
           "items": [
-            "Cifrado poscuántico",
-            "Rendimiento del flujo de paquetes, incluidas optimizaciones para distintas condiciones de red",
-            "Extensores y compatibilidad con VLESS, para que la red sea más accesible",
-            "Optimizaciones de memoria y CPU",
-            "Más opciones de DNS",
-            "Integración de ganancias de SN25/ur.xyz",
-            "Administración de sesiones mejorada",
-            "Corrección de errores"
+            "Conexiones más estables en redes móviles lentas e inestables",
+            "“Señal débil” ya no aparece con una conexión lenta pero estable",
+            "Con el cifrado poscuántico activado, sin regresar a un intercambio de claves clásico y con DNS poscuántico de forma predeterminada",
+            "Configuración de apariencia: Oscuro, Claro o Automático",
+            "Inicio de sesión con X",
+            "Menos bloqueos en Android y un cierre inesperado corregido en Mac"
           ]
         }
       ]
     },
     "es-MX": {
       "title": "Novedades",
-      "intro": "Esta versión se llama Champion. Incluye importantes funciones nuevas y continuas correcciones de errores y mejoras en:",
       "sections": [
         {
           "items": [
-            "Cifrado poscuántico",
-            "Rendimiento del flujo de paquetes, incluidas optimizaciones para distintas condiciones de red",
-            "Extensores y compatibilidad con VLESS, para que la red sea más accesible",
-            "Optimizaciones de memoria y CPU",
-            "Más opciones de DNS",
-            "Integración de ganancias de SN25/ur.xyz",
-            "Administración de sesiones mejorada",
-            "Corrección de errores"
+            "Conexiones más estables en redes móviles lentas e inestables",
+            "“Señal débil” ya no aparece con una conexión lenta pero estable",
+            "Con el cifrado poscuántico activado, sin regresar a un intercambio de claves clásico y con DNS poscuántico de forma predeterminada",
+            "Configuración de apariencia: Oscuro, Claro o Automático",
+            "Inicio de sesión con X",
+            "Menos bloqueos en Android y un cierre inesperado corregido en Mac"
           ]
         }
       ]
     },
     "fa": {
       "title": "تازه‌ها",
-      "intro": "نام این نسخه Champion است. این نسخه ویژگی‌های جدید مهم و رفع مداوم اشکالات و بهبودهایی را در این موارد دربر دارد:",
       "sections": [
         {
           "items": [
-            "رمزنگاری پساکوانتومی",
-            "عملکرد جریان بسته‌ها، از جمله بهینه‌سازی برای شرایط گوناگون شبکه",
-            "گسترش‌دهنده‌ها و پشتیبانی از VLESS، برای دسترسی‌پذیرتر کردن شبکه",
-            "بهینه‌سازی حافظه و CPU",
-            "گزینه‌های بیشتر برای DNS",
-            "یکپارچه‌سازی درآمد SN25/ur.xyz",
-            "مدیریت بهتر نشست‌ها",
-            "رفع اشکالات"
+            "اتصال پایدارتر در شبکه‌های موبایل کند و ناپایدار",
+            "«سیگنال ضعیف» دیگر برای اتصالی کند اما پایدار نشان داده نمی‌شود",
+            "با روشن بودن رمزنگاری پساکوانتومی، بازگشتی به تبادل کلید کلاسیک نیست و DNS پساکوانتومی پیش‌فرض است",
+            "تنظیم ظاهر: تیره، روشن یا خودکار",
+            "ورود با X",
+            "هنگ کمتر در Android و رفع یک خرابی در Mac"
           ]
         }
       ]
     },
     "fr": {
       "title": "Nouveautés",
-      "intro": "Cette version s'appelle Champion. Elle apporte d'importantes nouvelles fonctionnalités, ainsi que des corrections de bugs et des améliorations continues dans les domaines suivants :",
       "sections": [
         {
           "items": [
-            "Chiffrement post-quantique",
-            "Performances du flux de paquets, avec des optimisations pour des conditions réseau variées",
-            "Extendeurs et prise en charge de VLESS, pour rendre le réseau plus accessible",
-            "Optimisations de la mémoire et du processeur",
-            "Options DNS étendues",
-            "Intégration des gains SN25/ur.xyz",
-            "Gestion des sessions améliorée",
-            "Corrections de bugs"
+            "Des connexions plus stables sur les réseaux mobiles lents et instables",
+            "« Signal faible » ne s'affiche plus pour une connexion lente mais stable",
+            "Avec le chiffrement post-quantique activé, plus de repli sur un échange de clés classique, et un DNS post-quantique par défaut",
+            "Réglage Apparence : Sombre, Clair ou Automatique",
+            "Connexion avec X",
+            "Moins de blocages sur Android et un plantage corrigé sur Mac"
           ]
         }
       ]
     },
     "he": {
       "title": "מה חדש",
-      "intro": "הגרסה הזו נקראת Champion. היא כוללת תכונות חדשות משמעותיות, וגם תיקוני באגים ושיפורים שוטפים ב:",
       "sections": [
         {
           "items": [
-            "הצפנה פוסט-קוונטית",
-            "ביצועי זרימת החבילות, כולל אופטימיזציות לתנאי רשת מגוונים",
-            "מרחיבים ותמיכה ב-VLESS, כדי להנגיש את הרשת",
-            "אופטימיזציות של זיכרון ומעבד",
-            "אפשרויות DNS מורחבות",
-            "שילוב רווחי SN25/ur.xyz",
-            "ניהול הפעלות משופר",
-            "תיקוני באגים"
+            "חיבורים יציבים יותר ברשתות סלולריות איטיות ולא יציבות",
+            "“אות חלש” כבר לא מוצג בחיבור איטי אך יציב",
+            "כשהצפנה פוסט-קוונטית פועלת: אין חזרה להחלפת מפתחות קלאסית, ו-DNS פוסט-קוונטי כברירת מחדל",
+            "הגדרת מראה: כהה, בהיר או אוטומטי",
+            "התחברות עם X",
+            "פחות קפיאות ב-Android ותיקון קריסה ב-Mac"
           ]
         }
       ]
     },
     "hi": {
       "title": "नया क्या है",
-      "intro": "इस रिलीज़ का नाम Champion है। इसमें प्रमुख नई सुविधाएँ, साथ ही इन क्षेत्रों में लगातार बग फ़िक्स और सुधार शामिल हैं:",
       "sections": [
         {
           "items": [
-            "पोस्ट-क्वांटम एन्क्रिप्शन",
-            "पैकेट फ़्लो का प्रदर्शन, जिसमें अलग-अलग नेटवर्क स्थितियों के लिए ऑप्टिमाइज़ेशन शामिल हैं",
-            "एक्सटेंडर और VLESS सपोर्ट, ताकि नेटवर्क ज़्यादा सुलभ हो",
-            "मेमोरी और CPU ऑप्टिमाइज़ेशन",
-            "DNS के ज़्यादा विकल्प",
-            "SN25/ur.xyz आय का इंटीग्रेशन",
-            "बेहतर सत्र प्रबंधन",
-            "बग फ़िक्स"
+            "धीमे और अस्थिर मोबाइल नेटवर्क पर ज़्यादा स्थिर कनेक्शन",
+            "धीमे लेकिन स्थिर कनेक्शन पर अब “कमज़ोर सिग्नल” नहीं दिखता",
+            "पोस्ट-क्वांटम एन्क्रिप्शन चालू होने पर क्लासिकल की एक्सचेंज पर वापसी नहीं, और डिफ़ॉल्ट रूप से पोस्ट-क्वांटम DNS",
+            "रूप-रंग सेटिंग: गहरा, हल्का या स्वचालित",
+            "X से साइन इन",
+            "Android पर कम फ़्रीज़, और Mac पर एक क्रैश ठीक किया गया"
           ]
         }
       ]
     },
     "id": {
       "title": "Yang baru",
-      "intro": "Rilis ini bernama Champion. Rilis ini mencakup fitur-fitur baru utama, serta perbaikan bug dan peningkatan berkelanjutan pada:",
       "sections": [
         {
           "items": [
-            "Enkripsi pasca-kuantum",
-            "Performa aliran paket, termasuk optimasi untuk beragam kondisi jaringan",
-            "Extender dan dukungan VLESS, agar jaringan lebih mudah diakses",
-            "Optimasi memori dan CPU",
-            "Opsi DNS yang lebih lengkap",
-            "Integrasi pendapatan SN25/ur.xyz",
-            "Pengelolaan sesi yang lebih baik",
-            "Perbaikan bug"
+            "Koneksi lebih stabil di jaringan seluler yang lambat dan tidak stabil",
+            "“Sinyal lemah” tidak lagi muncul untuk koneksi yang lambat tetapi stabil",
+            "Dengan enkripsi pasca-kuantum aktif, tidak ada lagi fallback ke pertukaran kunci klasik, dan DNS pasca-kuantum secara default",
+            "Pengaturan tampilan: Gelap, Terang, atau Otomatis",
+            "Masuk dengan X",
+            "Lebih jarang macet di Android, dan crash di Mac diperbaiki"
           ]
         }
       ]
     },
     "it": {
       "title": "Novità",
-      "intro": "Questa versione si chiama Champion. Include importanti nuove funzionalità e continue correzioni di bug e miglioramenti a:",
       "sections": [
         {
           "items": [
-            "Crittografia post-quantistica",
-            "Prestazioni del flusso di pacchetti, con ottimizzazioni per condizioni di rete diverse",
-            "Extender e supporto VLESS, per rendere la rete più accessibile",
-            "Ottimizzazioni di memoria e CPU",
-            "Opzioni DNS ampliate",
-            "Integrazione dei guadagni SN25/ur.xyz",
-            "Gestione delle sessioni migliorata",
-            "Correzioni di bug"
+            "Connessioni più stabili sulle reti mobili lente e instabili",
+            "«Segnale debole» non compare più con una connessione lenta ma stabile",
+            "Con la crittografia post-quantistica attiva, nessun ritorno a uno scambio di chiavi classico e DNS post-quantistico come predefinito",
+            "Impostazione Aspetto: Scuro, Chiaro o Automatico",
+            "Accesso con X",
+            "Meno blocchi su Android e un arresto anomalo corretto su Mac"
           ]
         }
       ]
     },
     "ja": {
       "title": "新機能",
-      "intro": "このリリースの名前は Champion です。主要な新機能に加え、次の分野での継続的なバグ修正と改善が含まれています：",
       "sections": [
         {
           "items": [
-            "ポスト量子暗号",
-            "パケットフローのパフォーマンス（さまざまなネットワーク環境向けの最適化を含む）",
-            "エクステンダーと VLESS への対応により、ネットワークをより利用しやすく",
-            "メモリと CPU の最適化",
-            "DNS オプションの拡充",
-            "SN25/ur.xyz の収益との連携",
-            "セッション管理の改善",
-            "バグ修正"
+            "低速で不安定なモバイルネットワークでの接続がより安定",
+            "低速でも安定した接続では「通信状態が悪い」が表示されなくなりました",
+            "ポスト量子暗号がオンのときは従来の鍵交換にフォールバックせず、DNS も既定でポスト量子対応に",
+            "外観の設定：ダーク、ライト、自動",
+            "X でサインイン",
+            "Android でのフリーズを減らし、Mac でのクラッシュを修正"
           ]
         }
       ]
     },
     "ko": {
       "title": "새로운 기능",
-      "intro": "이번 릴리스의 이름은 Champion입니다. 주요 신규 기능과 함께 다음 영역의 지속적인 버그 수정 및 개선 사항이 포함되어 있습니다:",
       "sections": [
         {
           "items": [
-            "포스트 양자 암호화",
-            "다양한 네트워크 환경에 맞춘 최적화를 포함한 패킷 흐름 성능",
-            "네트워크를 더 쉽게 이용할 수 있도록 익스텐더 및 VLESS 지원",
-            "메모리 및 CPU 최적화",
-            "DNS 옵션 확대",
-            "SN25/ur.xyz 수익 연동",
-            "세션 관리 개선",
-            "버그 수정"
+            "느리고 불안정한 모바일 네트워크에서 더 안정적인 연결",
+            "느리지만 안정적인 연결에서는 더 이상 ‘신호 약함’이 표시되지 않음",
+            "포스트 양자 암호화가 켜져 있으면 기존 키 교환으로 대체하지 않으며, 기본적으로 포스트 양자 DNS 사용",
+            "모양 설정: 다크, 라이트 또는 자동",
+            "X로 로그인",
+            "Android의 멈춤 현상 감소 및 Mac의 충돌 수정"
           ]
         }
       ]
     },
     "nl": {
       "title": "Wat is er nieuw",
-      "intro": "Deze release heet Champion. Ze bevat belangrijke nieuwe functies en doorlopende bugfixes en verbeteringen in:",
       "sections": [
         {
           "items": [
-            "Post-quantumversleuteling",
-            "Prestaties van de pakketstroom, inclusief optimalisaties voor uiteenlopende netwerkomstandigheden",
-            "Extenders en ondersteuning voor VLESS, om het netwerk toegankelijker te maken",
-            "Optimalisaties voor geheugen en CPU",
-            "Uitgebreide DNS-opties",
-            "Integratie van SN25/ur.xyz-opbrengsten",
-            "Verbeterd sessiebeheer",
-            "Bugfixes"
+            "Stabielere verbindingen op trage en instabiele mobiele netwerken",
+            "‘Zwak signaal’ verschijnt niet meer bij een trage maar stabiele verbinding",
+            "Met post-quantumversleuteling aan geen terugval naar een klassieke sleuteluitwisseling, en standaard post-quantum-DNS",
+            "Instelling Weergave: Donker, Licht of Automatisch",
+            "Inloggen met X",
+            "Minder vastlopers op Android en een crash op Mac opgelost"
           ]
         }
       ]
     },
     "pl": {
       "title": "Co nowego",
-      "intro": "Ta wersja nosi nazwę Champion. Zawiera ważne nowe funkcje oraz ciągłe poprawki błędów i ulepszenia w obszarach:",
       "sections": [
         {
           "items": [
-            "Szyfrowanie postkwantowe",
-            "Wydajność przepływu pakietów, w tym optymalizacje pod różne warunki sieciowe",
-            "Extendery i obsługa VLESS, aby sieć była bardziej dostępna",
-            "Optymalizacje pamięci i procesora",
-            "Rozszerzone opcje DNS",
-            "Integracja zarobków SN25/ur.xyz",
-            "Ulepszone zarządzanie sesjami",
-            "Poprawki błędów"
+            "Stabilniejsze połączenia w wolnych i niestabilnych sieciach komórkowych",
+            "„Słaby sygnał” nie pojawia się już przy wolnym, ale stabilnym połączeniu",
+            "Przy włączonym szyfrowaniu postkwantowym brak powrotu do klasycznej wymiany kluczy i domyślnie postkwantowy DNS",
+            "Ustawienie wyglądu: Ciemny, Jasny lub Automatycznie",
+            "Logowanie przez X",
+            "Mniej zawieszeń na Androidzie i naprawiona awaria na Macu"
           ]
         }
       ]
     },
     "pt": {
       "title": "Novidades",
-      "intro": "Esta versão chama-se Champion. Inclui novas funcionalidades importantes, bem como correções de erros e melhorias contínuas em:",
       "sections": [
         {
           "items": [
-            "Encriptação pós-quântica",
-            "Desempenho do fluxo de pacotes, incluindo otimizações para diferentes condições de rede",
-            "Extensores e suporte para VLESS, para tornar a rede mais acessível",
-            "Otimizações de memória e CPU",
-            "Mais opções de DNS",
-            "Integração dos ganhos SN25/ur.xyz",
-            "Gestão de sessões melhorada",
-            "Correções de erros"
+            "Ligações mais estáveis em redes móveis lentas e instáveis",
+            "«Sinal fraco» deixa de aparecer numa ligação lenta mas estável",
+            "Com a encriptação pós-quântica ativada, sem recurso a uma troca de chaves clássica e com DNS pós-quântico por predefinição",
+            "Definição de aparência: Escuro, Claro ou Automático",
+            "Iniciar sessão com X",
+            "Menos bloqueios no Android e uma falha corrigida no Mac"
           ]
         }
       ]
     },
     "pt-BR": {
       "title": "Novidades",
-      "intro": "Esta versão se chama Champion. Ela inclui novos recursos importantes, além de correções de bugs e melhorias contínuas em:",
       "sections": [
         {
           "items": [
-            "Criptografia pós-quântica",
-            "Desempenho do fluxo de pacotes, incluindo otimizações para diferentes condições de rede",
-            "Extensores e suporte a VLESS, para tornar a rede mais acessível",
-            "Otimizações de memória e CPU",
-            "Mais opções de DNS",
-            "Integração de ganhos SN25/ur.xyz",
-            "Gerenciamento de sessões aprimorado",
-            "Correções de bugs"
+            "Conexões mais estáveis em redes móveis lentas e instáveis",
+            "“Sinal fraco” não aparece mais em uma conexão lenta, mas estável",
+            "Com a criptografia pós-quântica ativada, sem fallback para uma troca de chaves clássica e com DNS pós-quântico por padrão",
+            "Configuração de aparência: Escuro, Claro ou Automático",
+            "Entrar com X",
+            "Menos travamentos no Android e uma falha corrigida no Mac"
           ]
         }
       ]
     },
     "pt-PT": {
       "title": "Novidades",
-      "intro": "Esta versão chama-se Champion. Inclui novas funcionalidades importantes, bem como correções de erros e melhorias contínuas em:",
       "sections": [
         {
           "items": [
-            "Encriptação pós-quântica",
-            "Desempenho do fluxo de pacotes, incluindo otimizações para diferentes condições de rede",
-            "Extensores e suporte para VLESS, para tornar a rede mais acessível",
-            "Otimizações de memória e CPU",
-            "Mais opções de DNS",
-            "Integração dos ganhos SN25/ur.xyz",
-            "Gestão de sessões melhorada",
-            "Correções de erros"
+            "Ligações mais estáveis em redes móveis lentas e instáveis",
+            "«Sinal fraco» deixa de aparecer numa ligação lenta mas estável",
+            "Com a encriptação pós-quântica ativada, sem recurso a uma troca de chaves clássica e com DNS pós-quântico por predefinição",
+            "Definição de aspeto: Escuro, Claro ou Automático",
+            "Iniciar sessão com X",
+            "Menos bloqueios no Android e uma falha corrigida no Mac"
           ]
         }
       ]
     },
     "ru": {
       "title": "Что нового",
-      "intro": "Этот выпуск называется Champion. В него вошли важные новые функции, а также постоянные исправления ошибок и улучшения в следующих областях:",
       "sections": [
         {
           "items": [
-            "Постквантовое шифрование",
-            "Производительность потока пакетов, включая оптимизации для разных условий сети",
-            "Экстендеры и поддержка VLESS, чтобы сеть была доступнее",
-            "Оптимизация памяти и процессора",
-            "Расширенные настройки DNS",
-            "Интеграция заработка SN25/ur.xyz",
-            "Улучшенное управление сеансами",
-            "Исправления ошибок"
+            "Более стабильное соединение в медленных и нестабильных мобильных сетях",
+            "«Слабый сигнал» больше не появляется при медленном, но стабильном соединении",
+            "При включённом постквантовом шифровании нет отката к классическому обмену ключами, а DNS по умолчанию постквантовый",
+            "Настройка оформления: Тёмное, Светлое или Авто",
+            "Вход через X",
+            "Меньше зависаний на Android и исправлен сбой на Mac"
           ]
         }
       ]
     },
     "sv": {
       "title": "Nyheter",
-      "intro": "Den här versionen heter Champion. Den innehåller viktiga nya funktioner och löpande buggfixar och förbättringar av:",
       "sections": [
         {
           "items": [
-            "Postkvantkryptering",
-            "Prestanda för paketflödet, inklusive optimeringar för varierande nätverksförhållanden",
-            "Extendrar och stöd för VLESS, för att göra nätverket mer tillgängligt",
-            "Optimeringar av minne och CPU",
-            "Utökade DNS-alternativ",
-            "Integrering av intäkter från SN25/ur.xyz",
-            "Förbättrad sessionshantering",
-            "Buggfixar"
+            "Stabilare anslutningar i långsamma och instabila mobilnät",
+            "”Svag signal” visas inte längre för en långsam men stabil anslutning",
+            "Med postkvantkryptering på faller anslutningen inte tillbaka till ett klassiskt nyckelutbyte, och postkvant-DNS används som standard",
+            "Inställningen Utseende: Mörkt, Ljust eller Auto",
+            "Logga in med X",
+            "Färre frysningar på Android och en krasch på Mac åtgärdad"
           ]
         }
       ]
     },
     "sw": {
       "title": "Kipya ni nini",
-      "intro": "Toleo hili linaitwa Champion. Linajumuisha vipengele vipya muhimu, pamoja na marekebisho ya hitilafu na maboresho endelevu katika:",
       "sections": [
         {
           "items": [
-            "Usimbaji fiche wa baada ya kwantamu",
-            "Utendaji wa mtiririko wa pakiti, ikiwa ni pamoja na uboreshaji kwa hali mbalimbali za mtandao",
-            "Vipanuzi na usaidizi wa VLESS, ili kufanya mtandao ufikike kwa urahisi zaidi",
-            "Uboreshaji wa kumbukumbu na CPU",
-            "Chaguo zaidi za DNS",
-            "Ujumuishaji wa mapato ya SN25/ur.xyz",
-            "Usimamizi bora wa vipindi",
-            "Marekebisho ya hitilafu"
+            "Miunganisho thabiti zaidi kwenye mitandao ya simu iliyo polepole na isiyo thabiti",
+            "“Mtandao dhaifu” hauonyeshwi tena kwa muunganisho wa polepole lakini thabiti",
+            "Usimbaji fiche wa baada ya kwantamu ukiwa umewashwa, hakuna kurudi kwenye ubadilishanaji wa funguo wa kawaida, na DNS ya baada ya kwantamu kwa chaguomsingi",
+            "Mpangilio wa mwonekano: Giza, Mwanga au Moja kwa moja",
+            "Ingia na X",
+            "Programu kukwama mara chache kwenye Android, na hitilafu ya kuacha kufanya kazi kwenye Mac imerekebishwa"
           ]
         }
       ]
     },
     "th": {
       "title": "มีอะไรใหม่",
-      "intro": "รุ่นนี้มีชื่อว่า Champion ซึ่งมาพร้อมฟีเจอร์ใหม่ที่สำคัญ พร้อมทั้งการแก้ไขข้อบกพร่องและการปรับปรุงอย่างต่อเนื่องในด้านต่อไปนี้:",
       "sections": [
         {
           "items": [
-            "การเข้ารหัสแบบโพสต์ควอนตัม",
-            "ประสิทธิภาพของการไหลของแพ็กเก็ต รวมถึงการปรับแต่งสำหรับสภาพเครือข่ายที่หลากหลาย",
-            "ตัวขยายและการรองรับ VLESS เพื่อให้เข้าถึงเครือข่ายได้ง่ายขึ้น",
-            "การปรับแต่งหน่วยความจำและ CPU",
-            "ตัวเลือก DNS ที่มากขึ้น",
-            "การผสานรวมรายได้จาก SN25/ur.xyz",
-            "การจัดการเซสชันที่ดีขึ้น",
-            "การแก้ไขข้อบกพร่อง"
+            "การเชื่อมต่อเสถียรขึ้นบนเครือข่ายมือถือที่ช้าและไม่เสถียร",
+            "“สัญญาณอ่อน” จะไม่แสดงอีกต่อไปเมื่อการเชื่อมต่อช้าแต่เสถียร",
+            "เมื่อเปิดการเข้ารหัสแบบโพสต์ควอนตัม จะไม่ถอยกลับไปใช้การแลกเปลี่ยนคีย์แบบดั้งเดิม และใช้ DNS แบบโพสต์ควอนตัมเป็นค่าเริ่มต้น",
+            "การตั้งค่าลักษณะที่ปรากฏ: มืด สว่าง หรืออัตโนมัติ",
+            "เข้าสู่ระบบด้วย X",
+            "ค้างน้อยลงบน Android และแก้ไขปัญหาแอปขัดข้องบน Mac"
           ]
         }
       ]
     },
     "tr": {
       "title": "Yenilikler",
-      "intro": "Bu sürümün adı Champion. Önemli yeni özelliklerin yanı sıra sürekli hata düzeltmeleri ve şu alanlarda iyileştirmeler içeriyor:",
       "sections": [
         {
           "items": [
-            "Kuantum sonrası şifreleme",
-            "Farklı ağ koşulları için optimizasyonlar dahil paket akışı performansı",
-            "Ağı daha erişilebilir kılmak için genişleticiler ve VLESS desteği",
-            "Bellek ve CPU optimizasyonları",
-            "Genişletilmiş DNS seçenekleri",
-            "SN25/ur.xyz kazanç entegrasyonu",
-            "Geliştirilmiş oturum yönetimi",
-            "Hata düzeltmeleri"
+            "Yavaş ve kararsız mobil ağlarda daha kararlı bağlantılar",
+            "Yavaş ama kararlı bir bağlantıda artık “Zayıf sinyal” gösterilmiyor",
+            "Kuantum Sonrası Şifreleme açıkken klasik anahtar değişimine geri dönüş yok ve varsayılan olarak kuantum sonrası DNS",
+            "Görünüm ayarı: Koyu, Açık veya Otomatik",
+            "X ile giriş",
+            "Android'de daha az donma ve Mac'te bir çökme düzeltildi"
           ]
         }
       ]
     },
     "uk": {
       "title": "Що нового",
-      "intro": "Цей випуск називається Champion. Він містить важливі нові функції, а також постійні виправлення помилок і покращення в таких сферах:",
       "sections": [
         {
           "items": [
-            "Постквантове шифрування",
-            "Продуктивність потоку пакетів, зокрема оптимізації для різних умов мережі",
-            "Екстендери та підтримка VLESS, щоб мережа була доступнішою",
-            "Оптимізація пам'яті та процесора",
-            "Розширені налаштування DNS",
-            "Інтеграція заробітку SN25/ur.xyz",
-            "Покращене керування сеансами",
-            "Виправлення помилок"
+            "Стабільніше з'єднання в повільних і нестабільних мобільних мережах",
+            "«Слабкий сигнал» більше не з'являється при повільному, але стабільному з'єднанні",
+            "З увімкненим постквантовим шифруванням немає відкату до класичного обміну ключами, а DNS за замовчуванням постквантовий",
+            "Налаштування оформлення: Темне, Світле або Авто",
+            "Вхід через X",
+            "Менше зависань на Android і виправлено збій на Mac"
           ]
         }
       ]
     },
     "vi": {
       "title": "Có gì mới",
-      "intro": "Bản phát hành này có tên Champion. Bản này gồm các tính năng mới quan trọng, cùng các bản sửa lỗi và cải tiến liên tục về:",
       "sections": [
         {
           "items": [
-            "Mã hóa hậu lượng tử",
-            "Hiệu năng luồng gói tin, bao gồm các tối ưu cho nhiều điều kiện mạng khác nhau",
-            "Bộ mở rộng và hỗ trợ VLESS, giúp mạng dễ tiếp cận hơn",
-            "Tối ưu bộ nhớ và CPU",
-            "Mở rộng tùy chọn DNS",
-            "Tích hợp thu nhập SN25/ur.xyz",
-            "Cải thiện quản lý phiên đăng nhập",
-            "Sửa lỗi"
+            "Kết nối ổn định hơn trên mạng di động chậm và không ổn định",
+            "“Tín hiệu yếu” không còn hiện khi kết nối chậm nhưng ổn định",
+            "Khi bật mã hóa hậu lượng tử, không còn quay về trao đổi khóa cổ điển và dùng DNS hậu lượng tử theo mặc định",
+            "Cài đặt giao diện: Tối, Sáng hoặc Tự động",
+            "Đăng nhập bằng X",
+            "Ít bị treo hơn trên Android và đã sửa lỗi ứng dụng bị đóng trên Mac"
           ]
         }
       ]
     },
     "zh": {
       "title": "新功能",
-      "intro": "此版本名为 Champion，包含重大新功能，以及在以下方面持续的错误修复和改进：",
       "sections": [
         {
           "items": [
-            "后量子加密",
-            "数据包流性能，包括针对各种网络条件的优化",
-            "扩展器和 VLESS 支持，让网络更易于访问",
-            "内存和 CPU 优化",
-            "更多 DNS 选项",
-            "SN25/ur.xyz 收益集成",
-            "改进的登录会话管理",
-            "错误修复"
+            "在缓慢和不稳定的移动网络上连接更稳定",
+            "连接较慢但稳定时，不再显示“信号差”",
+            "开启后量子加密后，不再回退到传统密钥交换，并默认使用后量子 DNS",
+            "外观设置：深色、浅色或自动",
+            "使用 X 登录",
+            "减少 Android 上的卡顿，并修复 Mac 上的一个崩溃问题"
           ]
         }
       ]
     },
     "zh-HK": {
       "title": "新功能",
-      "intro": "此版本名為 Champion，包含重大新功能，以及在以下方面持續的錯誤修正及改進：",
       "sections": [
         {
           "items": [
-            "後量子加密",
-            "數據包流量效能，包括針對各種網絡狀況的優化",
-            "擴展器及 VLESS 支援，讓網絡更易於使用",
-            "記憶體及 CPU 優化",
-            "更多 DNS 選項",
-            "SN25/ur.xyz 收益整合",
-            "改進的登入工作階段管理",
-            "錯誤修正"
+            "在緩慢及不穩定的流動網絡上連線更穩定",
+            "連線較慢但穩定時，不再顯示「訊號差」",
+            "開啟後量子加密後，不再退回傳統密鑰交換，並預設使用後量子 DNS",
+            "外觀設定：深色、淺色或自動",
+            "使用 X 登入",
+            "減少 Android 上的卡頓，並修正 Mac 上的一個當機問題"
           ]
         }
       ]
