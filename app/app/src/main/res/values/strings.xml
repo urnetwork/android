@@ -77,7 +77,9 @@
     <string name="always_use_extenders_help">Connect only through extenders, never directly.</string>
     <string name="amount">Amount</string>
     <string name="anonymous">Anonymous</string>
+    <string name="api_error_busy">The service is busy right now. Try again in a moment.</string>
     <string name="api_error_contact">If the problem persists, contact us at %1$s or join our %2$s for direct support.</string>
+    <string name="api_error_sign_in_again">Sign in again, then try once more.</string>
     <string name="api_keys_copied">Copied</string>
     <string name="api_keys_copy">Copy key</string>
     <string name="api_keys_create">Create API key</string>
