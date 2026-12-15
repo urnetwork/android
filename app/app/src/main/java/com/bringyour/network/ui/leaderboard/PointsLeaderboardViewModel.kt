@@ -102,7 +102,7 @@ class PointsLeaderboardViewModel @Inject constructor(
     var hasLoaded by mutableStateOf(false)
         private set
 
-    /** the controller's last request error; empty when the last page landed */
+    /** the list's line for the controller's last request error, never its text; empty when the last page landed */
     var errorMessage by mutableStateOf("")
         private set
 
@@ -310,7 +310,8 @@ class PointsLeaderboardViewModel @Inject constructor(
     /**
      * Opts the network in or out through the controller: the one "show my
      * network name" switch of every tab. `onDone` gets null once the change
-     * landed, or the error's message, on the main thread, after the
+     * landed, or the line for its failure in the app's words
+     * (pointsLeaderboardChangeFailureText), on the main thread, after the
      * controller's state changed (the switch reads it from `me`). False, with
      * no callback, while a change is on its way or with no controller.
      */
@@ -319,10 +320,11 @@ class PointsLeaderboardViewModel @Inject constructor(
         return openVc.setPublic(public) { result, error ->
             // never throw inside a gomobile callback: the exception cannot
             // cross JNI and ART aborts the process
+            // never the call's own text (owner decision 5)
             val message = when {
                 error != null || result?.error != null ->
-                    pointsLeaderboardChangeFailureText(error, result?.error?.message, "error", { res -> context.getString(res) })
-                result == null -> "set points leaderboard public: result is null"
+                    pointsLeaderboardChangeFailureText(error, result?.error?.message, changeFailedText(), { res -> context.getString(res) })
+                result == null -> changeFailedText()
                 else -> null
             }
             viewModelScope.launch { onDone(message) }
@@ -331,7 +333,7 @@ class PointsLeaderboardViewModel @Inject constructor(
 
     fun togglePointsPublic() {
         if (vc == null) {
-            actionError = "Device or API is null"
+            actionError = changeFailedText()
             return
         }
         setPointsPublic(!isPointsPublic) { error ->
@@ -344,25 +346,29 @@ class PointsLeaderboardViewModel @Inject constructor(
     /**
      * Stores the tag (already normalized by `Sdk.validateEmojiTag`), or an
      * empty string to clear it, through the controller. `onDone` gets the
-     * server's message on failure, null once stored. Nothing happens while a
-     * save is on its way.
+     * line for a failure in the app's words (pointsLeaderboardChangeFailureText),
+     * null once stored. Nothing happens while a save is on its way.
      */
     fun saveEmojiTag(tag: String, onDone: (String?) -> Unit) {
         val openVc = vc
         if (openVc == null) {
-            onDone("Device or API is null")
+            onDone(changeFailedText())
             return
         }
         openVc.setEmojiTag(tag) { result, error ->
+            // never the call's own text (owner decision 5)
             val message = when {
                 error != null || result?.error != null ->
-                    pointsLeaderboardChangeFailureText(error, result?.error?.message, "error", { res -> context.getString(res) })
-                result == null -> "set emoji tag: result is null"
+                    pointsLeaderboardChangeFailureText(error, result?.error?.message, changeFailedText(), { res -> context.getString(res) })
+                result == null -> changeFailedText()
                 else -> null
             }
             viewModelScope.launch { onDone(message) }
         }
     }
+
+    // the screen's own line for a change that didn't land
+    private fun changeFailedText(): String = context.getString(R.string.something_went_wrong)
 
     override fun onCleared() {
         super.onCleared()
