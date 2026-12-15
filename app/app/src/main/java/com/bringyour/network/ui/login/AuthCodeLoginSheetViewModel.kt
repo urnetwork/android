@@ -1,109 +1,126 @@
 package com.bringyour.network.ui.login
 
-import com.bringyour.network.ui.connection_region.CantReachPrompt
-import android.content.Context
-import android.util.Log
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.bringyour.network.R
-import com.bringyour.network.TAG
-import com.bringyour.sdk.Api
-import com.bringyour.sdk.AuthCodeLoginArgs
+import com.bringyour.network.ui.shared.models.ApiErrorClassifier
 import com.bringyour.sdk.AuthCodeLoginResult
 import dagger.hilt.android.lifecycle.HiltViewModel
-import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
+/** What authCodeLogin answered, read off the sdk's result where it arrived. */
+sealed class AuthCodeLoginAnswer {
+    // the code signed in: the result, with its network token
+    data class SignedIn(val result: AuthCodeLoginResult) : AuthCodeLoginAnswer()
+
+    // the server refused the code: its code and words
+    data class Refused(val code: String?, val message: String?) : AuthCodeLoginAnswer()
+
+    // the call failed: its own error, which only the classifier reads and no screen shows
+    data class CallFailed(val error: Exception) : AuthCodeLoginAnswer()
+
+    // an answer with nothing to act on
+    object NoAnswer : AuthCodeLoginAnswer()
+}
+
+/**
+ * The code sign-in's call (authCodeLogin) for [authCode], on the request's
+ * api; [done] runs once, on any thread. False when no call could be made.
+ */
+fun interface AuthCodeLoginRequester {
+    fun login(authCode: String, done: (AuthCodeLoginAnswer) -> Unit): Boolean
+}
+
+/** The code sign-in sheet's error line; the sheet words each with its strings. */
+sealed class AuthCodeLoginLine {
+    // a failed call, worded by the sdk's sign-in rule, which never shows the call's text
+    data class CallFailed(val error: Exception) : AuthCodeLoginLine()
+
+    // the server's refusal
+    data class Refused(val code: String?, val message: String?) : AuthCodeLoginLine()
+
+    // the screen's own line
+    object Generic : AuthCodeLoginLine()
+
+    // the sign-in may have used the code: a new code signs in
+    object OutcomeUnknown : AuthCodeLoginLine()
+
+    // the server is busy; nothing ran
+    object Busy : AuthCodeLoginLine()
+}
+
 typealias AuthCodeLoginFunction = (
-    api: Api?,
-    onError: (String?) -> Unit,
+    requester: AuthCodeLoginRequester,
+    onError: (AuthCodeLoginLine?) -> Unit,
     onSuccess: (AuthCodeLoginResult) -> Unit
 ) -> Unit
 
+/**
+ * The sign-in with an auth code sheet (AuthCodeLoginSheet): the code, its
+ * sign-in, and the line for a sign-in that failed, which the sheet words.
+ * Answers are handled on the main thread (viewModelScope).
+ */
 @HiltViewModel
-class AuthCodeLoginSheetViewModel @Inject constructor(
-    // the refusal's message at the network's cap of active sessions
-    @ApplicationContext private val context: Context,
-): ViewModel() {
+class AuthCodeLoginSheetViewModel @Inject constructor(): ViewModel() {
+
+    // the sdk's classifier of a call's error; tests set their own
+    internal var classifier: ApiErrorClassifier = ApiErrorClassifier.sdk
 
     var authCode by mutableStateOf(TextFieldValue())
         private set
 
     val setAuthCode: (TextFieldValue) -> Unit = {
         authCode = it
-        authCodeLoginError = null
+        authCodeLoginLine = null
     }
 
     var isLoading by mutableStateOf(false)
         private set
 
-    var authCodeLoginError by mutableStateOf<String?>(null)
+    var authCodeLoginLine by mutableStateOf<AuthCodeLoginLine?>(null)
         private set
 
-    val setAuthCodeLoginError: (String?) -> Unit = { message ->
-        authCodeLoginError = message
+    val setAuthCodeLoginLine: (AuthCodeLoginLine?) -> Unit = { line ->
+        authCodeLoginLine = line
     }
 
     fun clearAuthCode() {
         authCode = TextFieldValue()
-        authCodeLoginError = null
+        authCodeLoginLine = null
     }
 
-    val authCodeLogin: AuthCodeLoginFunction = { api, onErr, onSuccess ->
+    val authCodeLogin: AuthCodeLoginFunction = { requester, onErr, onSuccess ->
 
         if (!isLoading) {
 
             isLoading = true
-            authCodeLoginError = null
+            authCodeLoginLine = null
 
-            val authCodeLoginArgs = AuthCodeLoginArgs()
-            authCodeLoginArgs.authCode = authCode.text
-
-            api?.authCodeLogin(authCodeLoginArgs) { result, error ->
-                val loginJwt = if (error == null && result?.error == null) {
-                    result?.jwt?.takeIf(String::isNotEmpty)
-                } else {
-                    null
-                }
-                if (loginJwt != null && result != null) {
-                    onSuccess(result)
+            val sent = requester.login(authCode.text) { answer ->
+                if (answer is AuthCodeLoginAnswer.SignedIn) {
+                    onSuccess(answer.result)
                     viewModelScope.launch { isLoading = false }
-                    return@authCodeLogin
+                    return@login
                 }
 
                 viewModelScope.launch {
-
-                    if (error != null) {
-                        CantReachPrompt.shared.report(error)
-                        Log.i(TAG, "authCodeLogin err: ${error.message}")
-                        // never the call's own error (Sdk.signInErrorText)
-                        val errorMessage = signInFailureMessage(context, error, null, null, context.getString(R.string.auth_code_error))
-                        authCodeLoginError = errorMessage
-                        onErr(errorMessage)
-                        isLoading = false
-                        return@launch
+                    val line = when (answer) {
+                        is AuthCodeLoginAnswer.CallFailed -> AuthCodeLoginLine.CallFailed(answer.error)
+                        is AuthCodeLoginAnswer.Refused -> AuthCodeLoginLine.Refused(answer.code, answer.message)
+                        else -> null
                     }
-
-                    if (result.error != null) {
-                        Log.i(TAG, "authCodeLogin result.err: ${result.error.message}")
-                        val errorMessage = signInFailureMessage(context, null, result.error.code, result.error.message, context.getString(R.string.auth_code_error))
-                        authCodeLoginError = errorMessage
-                        onErr(errorMessage)
-                        isLoading = false
-                        return@launch
+                    if (line != null) {
+                        authCodeLoginLine = line
                     }
-
-                    onErr(null)
+                    onErr(line)
                     isLoading = false
-
                 }
-            } ?: run {
-                Log.i(TAG, "authCodeLogin api not found")
+            }
+            if (!sent) {
                 isLoading = false
                 onErr(null)
             }

@@ -163,12 +163,12 @@ func TestSignInErrorWordsSharedScreens(t *testing.T) {
 			raws: []string{"_error.value = err.message", "line.error.message"},
 		},
 		{
-			rel: "ui/login/AuthCodeLoginSheetViewModel.kt",
+			rel: "ui/login/AuthCodeLoginSheet.kt",
 			wants: []string{
-				"signInFailureMessage(context, error, null, null, context.getString(R.string.auth_code_error))",
-				"signInFailureMessage(context, null, result.error.code, result.error.message, context.getString(R.string.auth_code_error))",
+				"signInFailureMessage(context, line.error, null, null, context.getString(R.string.auth_code_error))",
+				"signInFailureMessage(context, null, line.code, line.message, context.getString(R.string.auth_code_error))",
 			},
-			raws: []string{"authCodeLoginError = error.message", "onErr(error.message)"},
+			raws: []string{"authCodeLoginError = error.message", "onErr(error.message)", "line.error.message"},
 		},
 		{
 			rel:   "ui/login/BittensorLogin.kt",

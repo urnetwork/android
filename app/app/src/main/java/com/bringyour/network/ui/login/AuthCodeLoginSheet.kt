@@ -1,5 +1,10 @@
 package com.bringyour.network.ui.login
 
+import android.content.Context
+import android.util.Log
+import com.bringyour.network.TAG
+import com.bringyour.network.ui.connection_region.CantReachPrompt
+import com.bringyour.sdk.AuthCodeLoginArgs
 import com.bringyour.network.ui.components.FoldSafeModalBottomSheet
 import com.bringyour.network.ui.components.rememberFoldSafeSheetState
 import androidx.compose.foundation.layout.Arrangement
@@ -52,25 +57,25 @@ fun AuthCodeLoginSheet(
         }
     }
 
-    val authCodeErrorText = stringResource(id = R.string.auth_code_error)
+    val context = LocalContext.current
 
     AuthCodeLoginSheet(
         isPresenting = isPresenting,
         setIsPresenting = setIsPresenting,
         authCode = viewModel.authCode,
         setAuthCode = viewModel.setAuthCode,
-        authCodeLogin = { api, onError, onSuccess ->
+        authCodeLogin = { requester, onError, onSuccess ->
             viewModel.authCodeLogin(
-                api,
-                { message ->
-                    viewModel.setAuthCodeLoginError(message ?: authCodeErrorText)
-                    onError(message)
+                requester,
+                { line ->
+                    viewModel.setAuthCodeLoginLine(line ?: AuthCodeLoginLine.Generic)
+                    onError(line)
                 },
                 onSuccess
             )
         },
         authCodeLoginLoading = viewModel.isLoading,
-        authCodeLoginError = viewModel.authCodeLoginError,
+        authCodeLoginError = viewModel.authCodeLoginLine?.let { authCodeLoginLineText(context, it) },
         sheetState = sheetState,
         onLogin = onLogin
     )
@@ -136,7 +141,7 @@ fun AuthCodeLoginSheet(
                     onClick = {
                         val request = application?.beginLoginRequest() ?: return@URButton
                         authCodeLogin(
-                            request.api,
+                            authCodeLoginRequester(request),
                             {},
                             { result ->
                                 application.dispatchLoginResult(request) {
@@ -202,4 +207,43 @@ private fun AuthCodeLoginSheetPreview() {
             }
         }
     }
+}
+
+/** The code sign-in on the request's api, read off the sdk's objects where its answer arrives. */
+private fun authCodeLoginRequester(request: LoginRequest) = AuthCodeLoginRequester { authCode, done ->
+    val args = AuthCodeLoginArgs()
+    args.authCode = authCode
+    request.api.authCodeLogin(args) { result, error ->
+        val loginJwt = if (error == null && result?.error == null) {
+            result?.jwt?.takeIf(String::isNotEmpty)
+        } else {
+            null
+        }
+        done(
+            when {
+                loginJwt != null && result != null -> AuthCodeLoginAnswer.SignedIn(result)
+                error != null -> {
+                    CantReachPrompt.shared.report(error)
+                    Log.i(TAG, "authCodeLogin err: ${error.message}")
+                    AuthCodeLoginAnswer.CallFailed(error)
+                }
+                result?.error != null -> {
+                    Log.i(TAG, "authCodeLogin result.err: ${result.error.message}")
+                    AuthCodeLoginAnswer.Refused(result.error.code, result.error.message)
+                }
+                else -> AuthCodeLoginAnswer.NoAnswer
+            }
+        )
+    }
+    true
+}
+
+/** The code sign-in sheet's line in this app's words, never a call's own text. */
+internal fun authCodeLoginLineText(context: Context, line: AuthCodeLoginLine): String = when (line) {
+    // never the call's own error (Sdk.signInErrorText)
+    is AuthCodeLoginLine.CallFailed -> signInFailureMessage(context, line.error, null, null, context.getString(R.string.auth_code_error))
+    is AuthCodeLoginLine.Refused -> signInFailureMessage(context, null, line.code, line.message, context.getString(R.string.auth_code_error))
+    AuthCodeLoginLine.Generic -> context.getString(R.string.auth_code_error)
+    AuthCodeLoginLine.OutcomeUnknown,
+    AuthCodeLoginLine.Busy -> context.getString(R.string.auth_code_error)
 }
