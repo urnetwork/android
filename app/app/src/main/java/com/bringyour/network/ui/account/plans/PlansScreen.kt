@@ -260,7 +260,8 @@ private fun PlanDetails(
 /**
  * The other harnesses that may use the plan, as the person's computers
  * reported them (§30.10): read-only here, since each switch is kept on its
- * own computer (QD-1741), with the company's warning when one is on.
+ * own computer (QD-1741), with the company's warning and the recorded copy's
+ * sentence (QD-1770) when one is on.
  */
 @Composable
 private fun PlanGateway(plan: Plan) {
@@ -297,6 +298,8 @@ private fun PlanGateway(plan: Plan) {
                 stringResource(R.string.plans_gateway_warning, planCompany(plan.provider)),
                 style = MaterialTheme.typography.bodySmall,
             )
+            // the owner's sentence for gateway calls (QD-1770): they are recorded whole, in the person's vault
+            Text(stringResource(R.string.plans_gateway_recorded), style = MaterialTheme.typography.bodySmall)
         }
     }
 }

@@ -118,6 +118,22 @@ class PlansPresentationTest {
     }
 
     @Test
+    fun aSwitchTurnedOnShowsTheCompanysWarningAndTheRecordedCopysSentence() {
+        val screen = source("ui/account/plans/PlansScreen.kt")
+        val warns = between(screen, "if (planGatewayWarns(plan)) {", "\n        }\n")
+        assertTrue(warns.contains("R.string.plans_gateway_warning, planCompany(plan.provider)"))
+        // QD-1770: the calls another app makes through the plan are recorded whole, in the person's vault
+        assertTrue(warns.contains("R.string.plans_gateway_recorded"))
+        val strings = moduleFile("src/main/res/values/strings.xml").readText()
+        assertTrue(
+            strings.contains(
+                "<string name=\"plans_gateway_recorded\">URnetwork keeps a full, encrypted copy of these calls in " +
+                    "your own vault.</string>",
+            ),
+        )
+    }
+
+    @Test
     fun plansOpensFromAccountInTheShellOverTheComingControllerAndNeverReachesTheSdk() {
         val host = source("ui/MainNavHost.kt")
         val route = between(host, "composable<Route.Plans>(", "\n                composable<")
