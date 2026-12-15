@@ -26,8 +26,11 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -47,6 +50,7 @@ import com.bringyour.network.ui.components.URInlineErrorText
 import com.bringyour.network.ui.components.referral.ReferralAppliedChip
 import com.bringyour.network.ui.components.referral.ReferralCodeInput
 import com.bringyour.network.ui.theme.PageBackground
+import kotlinx.coroutines.delay
 
 internal const val ACCEPTANCE_INSTANT_TERMS_TAG = "acceptance.instant.terms"
 internal const val ACCEPTANCE_INSTANT_CREATE_TAG = "acceptance.instant.create"
@@ -75,6 +79,18 @@ fun CreateNetworkInstant(
     val inProgress by createNetworkInstantViewModel.inProgress.collectAsState()
     val line by createNetworkInstantViewModel.line.collectAsState()
     val error = line?.let { instantSignUpLineText(context, it) }
+    // a sign-up whose outcome is unknown waits with its details, which stay as they were
+    val pending by createNetworkInstantViewModel.pending.collectAsState()
+    // a first copy that may still run, or a busy server: Create waits a few seconds
+    var holdTick by remember { mutableIntStateOf(0) }
+    @Suppress("UNUSED_VARIABLE") val observedHoldTick = holdTick
+    val held = createNetworkInstantViewModel.holdWaitMillis() != null
+    LaunchedEffect(line, holdTick) {
+        createNetworkInstantViewModel.holdWaitMillis()?.let { wait ->
+            delay(wait)
+            holdTick += 1
+        }
+    }
     val referralInput = createNetworkInstantViewModel.referralInput
 
     CreateNetworkInstantContent(
@@ -84,6 +100,8 @@ fun CreateNetworkInstant(
         onProductUpdatesChanged = { productUpdates = it },
         inProgress = inProgress,
         error = error,
+        detailsLocked = pending,
+        createHeld = held,
         onCreate = {
             beginLoginRequest()?.let { request ->
                 createNetworkInstantViewModel.createNetwork(request, termsAgreed, productUpdates, appLogin)
@@ -117,6 +135,10 @@ internal fun CreateNetworkInstantContent(
     error: String?,
     onCreate: () -> Unit,
     onBack: () -> Unit,
+    // a sign-up whose outcome is unknown waits: its details can't change
+    detailsLocked: Boolean = false,
+    // Create waits a few seconds
+    createHeld: Boolean = false,
     referralCode: TextFieldValue = TextFieldValue(""),
     setReferralCode: (TextFieldValue) -> Unit = {},
     isValidatingReferralCode: Boolean = false,
@@ -178,7 +200,7 @@ internal fun CreateNetworkInstantContent(
                 TermsCheckbox(
                     checked = termsAgreed,
                     onCheckChanged = onTermsAgreedChanged,
-                    enabled = !inProgress,
+                    enabled = !inProgress && !detailsLocked,
                     checkboxModifier = Modifier.testTag(ACCEPTANCE_INSTANT_TERMS_TAG),
                 )
 
@@ -187,7 +209,7 @@ internal fun CreateNetworkInstantContent(
                 ProductUpdatesOptOutRow(
                     checked = productUpdates,
                     onCheckedChanged = onProductUpdatesChanged,
-                    enabled = !inProgress,
+                    enabled = !inProgress && !detailsLocked,
                 )
 
                 // the switch's 48 dp touch target fills the rest
@@ -200,7 +222,7 @@ internal fun CreateNetworkInstantContent(
                     isRejected = isReferralCodeRejected,
                     supportingTextRes = referralCodeInputSupportingTextRes,
                     onDone = checkReferralCode,
-                    enabled = !inProgress,
+                    enabled = !inProgress && !detailsLocked,
                     modifier = Modifier.testTag(ACCEPTANCE_INSTANT_REFERRAL_TAG),
                 )
 
@@ -217,7 +239,7 @@ internal fun CreateNetworkInstantContent(
 
                 URButton(
                     onClick = onCreate,
-                    enabled = termsAgreed && !inProgress,
+                    enabled = termsAgreed && !inProgress && !createHeld,
                     isProcessing = inProgress,
                     modifier = Modifier.testTag(ACCEPTANCE_INSTANT_CREATE_TAG),
                 ) { buttonTextStyle ->
@@ -242,12 +264,12 @@ internal fun CreateNetworkInstantError(error: String) {
     )
 }
 
-/** The instant sign-up's error line in this app's words. */
+/** The instant sign-up's error line in this app's words, never a call's own text. */
 internal fun instantSignUpLineText(context: Context, line: InstantSignUpLine): String = when (line) {
-    InstantSignUpLine.Generic -> "Failed to create account"
-    is InstantSignUpLine.CallFailed -> signInFailureMessage(context, line.error, null, null, "Unable to connect. Please try again.")
-    is InstantSignUpLine.Refused -> signInFailureMessage(context, null, line.code, line.message, "Failed to create account")
-    InstantSignUpLine.SignInChanged -> "Sign-in changed. Keep this recovery phrase to access the created account."
-    InstantSignUpLine.OutcomeUnknown,
-    InstantSignUpLine.Busy -> "Unable to connect. Please try again."
+    InstantSignUpLine.Generic -> context.getString(R.string.create_instant_failed)
+    is InstantSignUpLine.CallFailed -> signInFailureMessage(context, line.error, null, null, context.getString(R.string.create_instant_unable_to_connect))
+    is InstantSignUpLine.Refused -> signInFailureMessage(context, null, line.code, line.message, context.getString(R.string.create_instant_failed))
+    InstantSignUpLine.SignInChanged -> context.getString(R.string.create_instant_sign_in_changed)
+    InstantSignUpLine.OutcomeUnknown -> context.getString(R.string.create_instant_outcome_unknown)
+    InstantSignUpLine.Busy -> context.getString(R.string.api_error_busy)
 }

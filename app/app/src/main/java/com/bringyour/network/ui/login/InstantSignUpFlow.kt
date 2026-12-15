@@ -1,6 +1,7 @@
 package com.bringyour.network.ui.login
 
 import com.bringyour.network.ui.shared.models.ApiErrorClassifier
+import com.bringyour.network.ui.shared.models.apiFailureHoldMillis
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -65,8 +66,20 @@ sealed class InstantSignUpLine {
  * published, and when another sign-in superseded this one the phrase is still
  * published for recovery.
  *
+ * A create whose outcome is unknown (Sdk.ApiErrorKindOutcomeUnknown or
+ * InProgress) may have made the account, whose phrase was only in the lost
+ * answer (android audit AND-7). The sdk keeps such a sign-up's key and, for a
+ * few minutes, resends its first request when the same sign-up is created
+ * again, so the server answers with the first copy's account and phrase (owner
+ * decision 2: no second account and no lost phrase). So the screen says it
+ * couldn't confirm, and the sign-up's details are kept: Create sends them
+ * again, whatever the form says, because changed details would be a new
+ * sign-up, a second account, and the first phrase lost. They are kept until a
+ * definitive answer. While a first copy may still run, and while the server
+ * is busy, Create waits a few seconds.
+ *
  * Safe from any thread: answers arrive on the sdk's, and the state is in
- * state flows.
+ * state flows. Times come from `nowMillis` so tests inject the clock.
  */
 class InstantSignUpFlow(
     private val classifier: ApiErrorClassifier = ApiErrorClassifier.sdk,
@@ -88,41 +101,80 @@ class InstantSignUpFlow(
     /** A sign-up whose outcome is unknown waits: its details are kept and the form's stay as they are. */
     val pending: StateFlow<Boolean> = _pending.asStateFlow()
 
+    // the waiting sign-up's details, which Create sends again
+    private var pendingArgs: InstantSignUpArgs? = null
+
+    // Create waits until then: a first copy may still run, or the server is busy
+    private var holdUntilMillis: Long? = null
+
     /** Milliseconds until Create may run again, null when it may now. */
-    fun holdWaitMillis(): Long? = null
+    fun holdWaitMillis(): Long? = synchronized(stateLock) { holdWaitMillisWithLock() }
+
+    private fun holdWaitMillisWithLock(): Long? = holdUntilMillis?.let { it - nowMillis() }?.takeIf { 0 < it }
 
     /**
-     * Create, with the form's [args]. [persist] signs in with the new
-     * network's token and answers whether it did; it runs even after the
-     * screen is gone.
+     * Create, with the form's [args], or the waiting sign-up's. [persist]
+     * signs in with the new network's token and answers whether it did; it
+     * runs even after the screen is gone.
      */
     fun create(
         args: InstantSignUpArgs,
         requester: InstantSignUpRequester,
         persist: (byJwt: String, done: (persisted: Boolean) -> Unit) -> Unit,
     ) {
-        synchronized(stateLock) {
-            if (_inProgress.value || _seedphrase.value != null) {
+        val sent = synchronized(stateLock) {
+            if (_inProgress.value || _seedphrase.value != null || holdWaitMillisWithLock() != null) {
                 return
             }
             _inProgress.value = true
             _line.value = null
+            pendingArgs ?: args
         }
-        requester.create(args) { answer ->
+        requester.create(sent) { answer ->
             when (answer) {
-                is InstantSignUpAnswer.Created -> persist(answer.byJwt) { persisted ->
-                    _inProgress.value = false
-                    // the account exists even if a newer sign-in superseded this
-                    // one: its one-time recovery phrase stays available
-                    _seedphrase.value = answer.seedphrase
-                    if (!persisted) {
-                        _line.value = InstantSignUpLine.SignInChanged
+                is InstantSignUpAnswer.Created -> {
+                    settled()
+                    persist(answer.byJwt) { persisted ->
+                        _inProgress.value = false
+                        // the account exists even if a newer sign-in superseded this
+                        // one: its one-time recovery phrase stays available
+                        _seedphrase.value = answer.seedphrase
+                        if (!persisted) {
+                            _line.value = InstantSignUpLine.SignInChanged
+                        }
                     }
                 }
-                is InstantSignUpAnswer.Refused -> fail(InstantSignUpLine.Refused(answer.code, answer.message))
-                is InstantSignUpAnswer.CallFailed -> fail(InstantSignUpLine.CallFailed(answer.error))
+                is InstantSignUpAnswer.Refused -> {
+                    settled()
+                    fail(InstantSignUpLine.Refused(answer.code, answer.message))
+                }
+                is InstantSignUpAnswer.CallFailed -> {
+                    val failure = classifier.classify(answer.error)
+                    synchronized(stateLock) {
+                        holdUntilMillis = apiFailureHoldMillis(failure).takeIf { 0 < it }?.let { nowMillis() + it }
+                        if (failure?.outcomeUnknown == true) {
+                            pendingArgs = sent
+                            _pending.value = true
+                        }
+                    }
+                    fail(
+                        when {
+                            failure?.outcomeUnknown == true -> InstantSignUpLine.OutcomeUnknown
+                            failure?.retryShortly == true -> InstantSignUpLine.Busy
+                            else -> InstantSignUpLine.CallFailed(answer.error)
+                        }
+                    )
+                }
                 InstantSignUpAnswer.NoAnswer -> fail(InstantSignUpLine.Generic)
             }
+        }
+    }
+
+    // a definitive answer: no sign-up waits
+    private fun settled() {
+        synchronized(stateLock) {
+            pendingArgs = null
+            _pending.value = false
         }
     }
 
