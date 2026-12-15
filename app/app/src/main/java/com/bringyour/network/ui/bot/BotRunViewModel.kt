@@ -13,6 +13,9 @@ import com.bringyour.network.sidecar.SidecarSubs
 import com.bringyour.network.sidecar.executeOrDrop
 import com.bringyour.network.sidecar.sidecarAnswerOf
 import com.bringyour.network.ui.bot.agents.BotHarnessHolder
+import com.bringyour.network.ui.bot.limit.ComingPlanLimitController
+import com.bringyour.network.ui.bot.limit.PlanLimitController
+import com.bringyour.network.ui.bot.limit.PlanLimitScreenModel
 import com.bringyour.sdk.Sdk
 import com.bringyour.sdk.Sidecar
 import com.bringyour.sdk.SidecarAgentsListener
@@ -71,6 +74,12 @@ class BotRunViewModel @Inject constructor(
         settings = settings,
     )
 
+    // T23's cards: a plan's limit that stopped a run, read while the run shows
+    internal val limits = PlanLimitScreenModel(post = { block -> viewModelScope.launch { block() } })
+
+    // the open Sidecar's limits, closed with it
+    private var boundLimits: PlanLimitController? = null
+
     internal val ui: BotRunUi get() = model.ui
     val draft: String get() = model.draft
     internal val work: BotWorkUi get() = model.work
@@ -100,7 +109,12 @@ class BotRunViewModel @Inject constructor(
 
     init {
         viewModelScope.launch { host.state.collect { model.setHost(it) } }
-        viewModelScope.launch { access.sidecar.collect { model.setSidecar(it) } }
+        viewModelScope.launch {
+            access.sidecar.collect {
+                model.setSidecar(it)
+                bindLimits(it)
+            }
+        }
         viewModelScope.launch {
             ProcessLifecycleOwner.get().lifecycle.currentStateFlow.collect {
                 model.setForeground(it.isAtLeast(Lifecycle.State.STARTED))
@@ -108,8 +122,17 @@ class BotRunViewModel @Inject constructor(
         }
     }
 
+    // the limits follow the open Sidecar: the sdk reports no plan's limit yet (AN-133), so the run draws no card
+    private fun bindLimits(sidecar: Sidecar?) {
+        boundLimits?.close()
+        boundLimits = sidecar?.let { ComingPlanLimitController() }
+        limits.setTarget(boundLimits)
+    }
+
     override fun onCleared() {
         model.close()
+        limits.close()
+        boundLimits?.close()
         // what is under way ends with its answer dropped
         worker.shutdown()
         super.onCleared()

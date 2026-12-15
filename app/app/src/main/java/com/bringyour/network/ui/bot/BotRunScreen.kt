@@ -73,7 +73,12 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
+import androidx.lifecycle.compose.LifecycleResumeEffect
 import com.bringyour.network.R
+import com.bringyour.network.ui.bot.limit.PlanLimitActions
+import com.bringyour.network.ui.bot.limit.PlanLimitCards
+import com.bringyour.network.ui.bot.limit.PlanLimitUi
+import com.bringyour.network.ui.bot.limit.planLimitActions
 import com.bringyour.network.ui.components.FoldSafeModalBottomSheet
 import com.bringyour.network.ui.components.tabletReadableColumn
 import com.bringyour.network.ui.theme.Amber
@@ -86,6 +91,7 @@ import com.bringyour.network.ui.theme.Red
 import com.bringyour.network.ui.theme.SheetBlack
 import com.bringyour.network.ui.theme.TextFaint
 import com.bringyour.network.ui.theme.TextMuted
+import java.time.ZoneId
 import kotlinx.coroutines.flow.drop
 
 /**
@@ -107,6 +113,11 @@ fun BotRunScreen(
     openPrograms: (() -> Unit)? = null,
 ) {
     val context = LocalContext.current
+    // T23: a plan's limit that arrived while the run was away is read when it shows again
+    LifecycleResumeEffect(viewModel) {
+        viewModel.limits.setVisible(true)
+        onPauseOrDispose { viewModel.limits.setVisible(false) }
+    }
     BotRunContent(
         ui = viewModel.ui,
         work = viewModel.work,
@@ -126,6 +137,8 @@ fun BotRunScreen(
         openSessions = openSessions,
         openHarnesses = openHarnesses,
         openPrograms = openPrograms,
+        limits = viewModel.limits.ui,
+        limitActions = planLimitActions(viewModel.limits),
     )
 }
 
@@ -143,6 +156,9 @@ internal fun BotRunContent(
     openSessions: (() -> Unit)? = null,
     openHarnesses: (() -> Unit)? = null,
     openPrograms: (() -> Unit)? = null,
+    // T23's cards, a plan's limit each, where given
+    limits: PlanLimitUi = PlanLimitUi(),
+    limitActions: PlanLimitActions? = null,
 ) {
     val workLabels = rememberBotWorkLabels()
     // the run's place, kept while the plan shows over it
@@ -189,6 +205,16 @@ internal fun BotRunContent(
                 }
                 BotRunBody.Open -> BotTerminalList(ui, settings, actions, openLink, workLabels, terminalState, follow)
             }
+        }
+        // T23: a plan's limit stopped the run; nothing runs or is charged until the person picks
+        limitActions?.let { limitActs ->
+            PlanLimitCards(
+                limits,
+                limitActs,
+                nowMillis = System.currentTimeMillis(),
+                zone = ZoneId.systemDefault(),
+                modifier = Modifier.fillMaxWidth().tabletReadableColumn().padding(horizontal = 16.dp, vertical = 6.dp),
+            )
         }
         BotNoticeLine(ui.notice, actions)
         BotQueueLines(ui.terminal)
