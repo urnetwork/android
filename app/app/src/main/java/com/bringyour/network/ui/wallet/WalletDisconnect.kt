@@ -9,6 +9,7 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -28,6 +29,7 @@ import com.bringyour.network.ui.components.URInlineErrorText
 import com.bringyour.network.ui.components.URTextInput
 import com.bringyour.sdk.Sdk
 import com.bringyour.network.ui.theme.TextPrimary
+import kotlinx.coroutines.delay
 
 /*
  * Disconnecting the payout wallet from the Earnings screen's wallet card
@@ -159,7 +161,12 @@ fun WalletDisconnectDialog(
                     // kept through a wrong code; a new code request starts it empty
                     var code by remember { mutableStateOf(TextFieldValue("")) }
                     Text(
-                        stringResource(id = R.string.wallet_disconnect_code_sent, state.sentTo.joinToString(", ")),
+                        if (state.codeUnconfirmed) {
+                            // the code's request had no answer: one may still arrive
+                            stringResource(id = R.string.wallet_disconnect_code_outcome_unknown)
+                        } else {
+                            stringResource(id = R.string.wallet_disconnect_code_sent, state.sentTo.joinToString(", "))
+                        },
                         style = MaterialTheme.typography.bodyMedium,
                         color = TextPrimary
                     )
@@ -187,6 +194,29 @@ fun WalletDisconnectDialog(
                         isProcessing = state.disconnecting,
                     ) { buttonTextStyle ->
                         Text(stringResource(id = R.string.wallet_disconnect), style = buttonTextStyle)
+                    }
+                    if (state.codeUnconfirmed) {
+                        // a new code voids one still on its way, so it waits a minute
+                        var resendReady by remember(state.resendAtMillis) {
+                            mutableStateOf((state.resendAtMillis ?: 0L) <= System.currentTimeMillis())
+                        }
+                        LaunchedEffect(state.resendAtMillis) {
+                            val wait = (state.resendAtMillis ?: 0L) - System.currentTimeMillis()
+                            if (0 < wait) {
+                                delay(wait)
+                            }
+                            resendReady = true
+                        }
+                        Spacer(modifier = Modifier.height(8.dp))
+                        URButton(
+                            onClick = onSendCode,
+                            style = ButtonStyle.OUTLINE,
+                            enabled = resendReady && !state.disconnecting,
+                            isProcessing = state.sending,
+                            modifier = Modifier.fillMaxWidth()
+                        ) { buttonTextStyle ->
+                            Text(stringResource(id = R.string.wallet_disconnect_send_again), style = buttonTextStyle)
+                        }
                     }
                 }
             }
