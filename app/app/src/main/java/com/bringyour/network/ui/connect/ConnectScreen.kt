@@ -244,6 +244,12 @@ fun ConnectScreen(
         connectStatus == ConnectStatus.CONNECTED,
     )
 
+    // the VPN keeps stopping as it starts: the lost-tunnel line says so
+    val tunnelKeepsStopping by (
+        application?.tunnelKeepsStopping
+            ?: kotlinx.coroutines.flow.MutableStateFlow(false)
+        ).collectAsState()
+
     val promptReview = {
         val activity = context as? android.app.Activity
         activity?.let {
@@ -406,6 +412,7 @@ fun ConnectScreen(
             onShowProviderLocations = { navController.navigate(Route.ProviderLocations) },
             dataLimitReached = dataLimitReached,
             postQuantumUnavailableLocationName = connectViewModel.postQuantumUnavailableLocationName,
+            tunnelKeepsStopping = tunnelKeepsStopping,
         )
     }
 

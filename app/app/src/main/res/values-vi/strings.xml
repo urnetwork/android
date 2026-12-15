@@ -1795,6 +1795,7 @@
     <string name="vless_short_id">ID ngắn</string>
     <string name="vless_user_id">ID người dùng (UUID)</string>
     <string name="vpn_notification_protected">Được bảo vệ · %1$s</string>
+    <string name="vpn_tunnel_keeps_stopping">VPN cứ dừng lại mỗi khi khởi động. URnetwork sẽ tiếp tục thử, thưa hơn.</string>
     <string name="wait_for_refresh">Chờ làm mới</string>
     <string name="waiting_for_this_exit_through_extender">Đang chờ điểm thoát này qua bộ mở rộng %1$s.</string>
     <string name="wallet">Ví</string>

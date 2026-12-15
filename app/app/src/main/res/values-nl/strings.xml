@@ -1795,6 +1795,7 @@
     <string name="vless_short_id">Korte ID</string>
     <string name="vless_user_id">Gebruikers-ID (UUID)</string>
     <string name="vpn_notification_protected">Beschermd · %1$s</string>
+    <string name="vpn_tunnel_keeps_stopping">De VPN stopt steeds bij het starten. URnetwork blijft het proberen, minder vaak.</string>
     <string name="wait_for_refresh">Wachten op vernieuwing</string>
     <string name="waiting_for_this_exit_through_extender">Wachten op deze exit via extender %1$s.</string>
     <string name="wallet">Wallet</string>
