@@ -1,5 +1,6 @@
 package com.bringyour.network.ui.settings
 
+import com.bringyour.network.ui.components.StillWorkingText
 import android.content.Context
 import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.Column
@@ -48,7 +49,6 @@ import com.bringyour.sdk.AuthEmailChangeArgs
 import com.bringyour.sdk.AuthEmailChangeConfirmArgs
 import com.bringyour.sdk.AuthEmailChangeConfirmResult
 import com.bringyour.sdk.Sdk
-import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
@@ -118,11 +118,13 @@ fun EmailChangeSheet(
 
     // the flow's state, read through this counter, which every change bumps
     var flowVersion by remember { mutableIntStateOf(0) }
+    // the app's flow: one whose request ran on after the sheet closed opens
+    // where its answer left it (owner decision 8)
+    val flows = (context.applicationContext as? MainApplication)?.emailChangeFlows
     val flow = remember {
-        EmailChangeFlow(EmailChangeAppSession(context, scope)).apply {
-            onChanged = { flowVersion += 1 }
-        }
+        flows?.open() ?: EmailChangeFlow(EmailChangeAppSession(context) { action -> scope.launch { action() } })
     }
+    flow.onChanged = { flowVersion += 1 }
     flow.onEmailChanged = onChanged
     @Suppress("UNUSED_VARIABLE") val observedFlowVersion = flowVersion
 
@@ -195,6 +197,8 @@ fun EmailChangeSheet(
     // closing the sheet while its codes wait ends the change, so they stop working
     val close: () -> Unit = {
         flow.close()
+        // a request still out keeps the flow for its answer and the next open
+        flows?.closed()
         onDismiss()
     }
 
@@ -246,6 +250,8 @@ fun EmailChangeSheet(
                     ) { buttonTextStyle ->
                         Text(stringResource(id = R.string.email_change_send_codes), style = buttonTextStyle)
                     }
+                    // a keyed call past about 10 s says so; nothing ends it but the sdk's deadline (decision 8)
+                    StillWorkingText(active = busy)
                 }
                 EmailChangeStep.ENTER_CODES -> {
                     Text(
@@ -286,6 +292,7 @@ fun EmailChangeSheet(
                     ) { buttonTextStyle ->
                         Text(stringResource(id = R.string.email_change), style = buttonTextStyle)
                     }
+                    StillWorkingText(active = busy)
                     Spacer(modifier = Modifier.height(8.dp))
                     URButton(
                         onClick = close,
@@ -371,11 +378,13 @@ private fun EmailChangeCodeField(
 /**
  * The email change sheet's session (EmailChangeFlow) on the app's api, with
  * the network credential the sdk sends. Answers are read off the sdk's
- * objects where they arrive and reach the flow on the main thread.
+ * objects where they arrive and reach the flow on the main thread, whether
+ * or not the sheet still shows (MainApplication.emailChangeFlows).
  */
-private class EmailChangeAppSession(
+internal class EmailChangeAppSession(
     private val context: Context,
-    private val scope: CoroutineScope,
+    // runs an answer on the main thread
+    private val post: (() -> Unit) -> Unit,
 ) : EmailChangeSession {
     private val api get() = (context.applicationContext as? MainApplication)?.api
 
@@ -396,7 +405,7 @@ private class EmailChangeAppSession(
                 errorKind = if (recheck == null) Sdk.ApiErrorKindFailed else recheck.errorKind.orEmpty(),
                 retryAfterMillis = recheck?.retryAfterMillis ?: 0,
             )
-            scope.launch { done(answer) }
+            post { done(answer) }
         }
     }
 
@@ -413,7 +422,7 @@ private class EmailChangeAppSession(
             } else {
                 emailChangeConfirmAnswerOf(recheck.outcome, recheck.result, recheck.errorKind.orEmpty(), recheck.retryAfterMillis)
             }
-            scope.launch { done(answer) }
+            post { done(answer) }
         }
     }
 
@@ -425,7 +434,7 @@ private class EmailChangeAppSession(
         val api = api ?: return done(null)
         api.getNetworkUser { result, err ->
             val email = if (err == null && result?.error == null) result?.networkUser?.emailSignIn() else null
-            scope.launch { done(email) }
+            post { done(email) }
         }
     }
 }

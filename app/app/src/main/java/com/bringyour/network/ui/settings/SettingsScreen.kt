@@ -1,5 +1,6 @@
 package com.bringyour.network.ui.settings
 
+import com.bringyour.network.ui.components.StillWorkingText
 import com.bringyour.network.ui.components.URSnackbarHost
 import com.bringyour.network.ui.components.FoldSafeBasicAlertDialog
 import com.bringyour.network.ui.components.tabletReadableColumn
@@ -712,6 +713,8 @@ fun SettingsScreen(
             ) { buttonTextStyle ->
                 Text(stringResource(id = if (isRegenerate) R.string.regenerate else R.string.generate), style = buttonTextStyle)
             }
+            // a keyed call past about 10 s says so; nothing ends it but the sdk's deadline (decision 8)
+            StillWorkingText(active = isGeneratingSeedphrase || isRegeneratingSeedphrase)
         }
     }
 

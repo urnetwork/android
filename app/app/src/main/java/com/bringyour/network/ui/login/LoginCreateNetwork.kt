@@ -1,5 +1,6 @@
 package com.bringyour.network.ui.login
 
+import com.bringyour.network.ui.components.StillWorkingText
 import com.bringyour.network.ui.shared.models.ApiErrorClassifier
 import android.content.Context
 import android.net.Uri
@@ -880,6 +881,8 @@ private fun NetworkCreateForm(
                 )
             }
 
+            // a keyed call past about 10 s says so; nothing ends it but the sdk's deadline (decision 8)
+            StillWorkingText(active = isInProgress)
             Spacer(modifier = Modifier.height(8.dp))
             URInlineErrorText(
                 createNetworkError,

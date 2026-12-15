@@ -44,10 +44,8 @@ import com.bringyour.sdk.AccountPreferencesViewController
 import com.bringyour.sdk.AddAuthArgs
 import com.bringyour.sdk.AuthCodeCreateArgs
 import com.bringyour.sdk.DeviceLocal
-import com.bringyour.sdk.GenerateSeedphraseArgs
 import com.bringyour.sdk.ProvideShareLimits
 import com.bringyour.sdk.ProvideShareStatus
-import com.bringyour.sdk.RegenerateSeedphraseArgs
 import com.bringyour.sdk.RemoveAuthArgs
 import com.bringyour.sdk.Sdk
 import com.bringyour.sdk.StripeCreateCustomerPortalArgs
@@ -635,37 +633,9 @@ class SettingsViewModel @Inject constructor(
     }
 
     // the recovery phrase actions, on this device's api; answers on the main thread
-    private val seedphraseActions = SeedphraseActions(object : SeedphraseSession {
-        override fun hasNetworkCredential(): Boolean = deviceManager.device?.api?.hasNetworkCredential() == true
-
-        override fun generate(done: (SeedphraseAnswer) -> Unit) {
-            val api = deviceManager.device?.api ?: return done(SeedphraseAnswer.NoApi)
-            api.generateSeedphrase(GenerateSeedphraseArgs()) { result, err ->
-                val answer = seedphraseAnswerOf(err, result?.error?.let { it.message ?: "" }, result?.seedphrase)
-                viewModelScope.launch { done(answer) }
-            }
-        }
-
-        override fun regenerate(done: (SeedphraseAnswer) -> Unit) {
-            val api = deviceManager.device?.api ?: return done(SeedphraseAnswer.NoApi)
-            api.regenerateSeedphrase(RegenerateSeedphraseArgs()) { result, err ->
-                val answer = seedphraseAnswerOf(err, result?.error?.let { it.message ?: "" }, result?.seedphrase)
-                viewModelScope.launch { done(answer) }
-            }
-        }
-
-        override fun hasSeedphrase(done: (Boolean?) -> Unit) {
-            val api = deviceManager.device?.api ?: return done(null)
-            api.getNetworkUser { result, err ->
-                val has = if (err == null && result?.error == null) {
-                    result?.networkUser?.let { parseAuthMethods(it).contains("seedphrase") }
-                } else {
-                    null
-                }
-                viewModelScope.launch { done(has) }
-            }
-        }
-    })
+    // the recovery phrase actions, the app's: a phrase answered after this
+    // screen closed is still shown when it opens again (owner decision 8)
+    private val seedphraseActions = (context.applicationContext as MainApplication).seedphraseActions
 
     val generatedSeedphrase: StateFlow<String?> = seedphraseActions.phrase
 

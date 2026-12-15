@@ -1,5 +1,6 @@
 package com.bringyour.network.ui.login
 
+import com.bringyour.network.ui.components.StillWorkingText
 import android.content.Context
 import com.bringyour.network.ui.components.tabletForm
 import androidx.compose.foundation.layout.Arrangement
@@ -255,6 +256,8 @@ internal fun CreateNetworkInstantContent(
                 ) { buttonTextStyle ->
                     Text(stringResource(id = R.string.create_account_2), style = buttonTextStyle)
                 }
+                // a keyed call past about 10 s says so; nothing ends it but the sdk's deadline (decision 8)
+                StillWorkingText(active = inProgress)
 
                 error?.let { refusal ->
                     Spacer(modifier = Modifier.height(8.dp))

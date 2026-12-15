@@ -85,6 +85,10 @@ sealed class SeedphraseLine {
  * action a few seconds. Without the network credential the call is never
  * sent: the person signs in again (AND-13).
  *
+ * The app owns one (MainApplication.seedphraseActions), so a call goes on
+ * when Settings closes and its answer is still shown when it opens again
+ * (owner decision 8); a sign-out resets it.
+ *
  * Not thread safe: driven from the main thread. Times come from `nowMillis`
  * so tests inject the clock.
  */
@@ -111,6 +115,9 @@ class SeedphraseActions(
     // the actions wait until then: a first copy may still run, or the server is busy
     private var holdUntilMillis: Long? = null
 
+    // a sign-out's count: an answer for an earlier account is dropped
+    private var generation = 0
+
     /** Milliseconds until an action may run again, null when it may now. */
     fun holdWaitMillis(): Long? = holdUntilMillis?.let { it - nowMillis() }?.takeIf { 0 < it }
 
@@ -119,7 +126,11 @@ class SeedphraseActions(
             return
         }
         _generating.value = true
+        val asked = generation
         session.generate { answer ->
+            if (asked != generation) {
+                return@generate
+            }
             when (answer) {
                 is SeedphraseAnswer.CallFailed -> generateFailed(answer.error)
                 else -> {
@@ -135,7 +146,11 @@ class SeedphraseActions(
             return
         }
         _regenerating.value = true
+        val asked = generation
         session.regenerate { answer ->
+            if (asked != generation) {
+                return@regenerate
+            }
             _regenerating.value = false
             when (answer) {
                 is SeedphraseAnswer.CallFailed -> {
@@ -159,6 +174,19 @@ class SeedphraseActions(
         _phrase.value = null
     }
 
+    /**
+     * A sign-out: the signed-out account's phrase, line and hold go, and an
+     * answer still on its way for it is dropped.
+     */
+    fun reset() {
+        generation += 1
+        _phrase.value = null
+        _line.value = null
+        _generating.value = false
+        _regenerating.value = false
+        holdUntilMillis = null
+    }
+
     // no action runs or waits; the call needs the network credential
     private fun canStart(): Boolean {
         if (_generating.value || _regenerating.value || holdWaitMillis() != null) {
@@ -180,7 +208,11 @@ class SeedphraseActions(
             _line.value = commonLine(failure) ?: SeedphraseLine.GenerateFailed
             return
         }
+        val asked = generation
         session.hasSeedphrase { has ->
+            if (asked != generation) {
+                return@hasSeedphrase
+            }
             _generating.value = false
             _line.value = when {
                 has == true -> SeedphraseLine.GenerateMade

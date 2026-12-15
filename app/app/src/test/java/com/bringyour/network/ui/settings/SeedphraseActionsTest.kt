@@ -200,4 +200,25 @@ class SeedphraseActionsTest {
 
         assertEquals(SeedphraseLine.Words("A recovery phrase already exists."), actions.line.value)
     }
+
+    // the app owns the actions, so a call goes on when Settings closes (owner
+    // decision 8); a sign-out drops what was asked for the signed-out account
+    @Test
+    fun aSignOutDropsAPhraseStillOnItsWay() {
+        val held = mutableListOf<(SeedphraseAnswer) -> Unit>()
+        val session = object : SeedphraseSession {
+            override fun hasNetworkCredential() = true
+            override fun generate(done: (SeedphraseAnswer) -> Unit) { held += done }
+            override fun regenerate(done: (SeedphraseAnswer) -> Unit) { held += done }
+            override fun hasSeedphrase(done: (Boolean?) -> Unit) {}
+        }
+        val actions = SeedphraseActions(session, classifier) { 0L }
+
+        actions.regenerate()
+        actions.reset()
+        held.single()(SeedphraseAnswer.Phrase("abandon ability able"))
+
+        assertNull(actions.phrase.value)
+        assertFalse(actions.regenerating.value)
+    }
 }

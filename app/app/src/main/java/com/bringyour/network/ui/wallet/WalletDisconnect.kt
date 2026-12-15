@@ -1,5 +1,6 @@
 package com.bringyour.network.ui.wallet
 
+import com.bringyour.network.ui.components.StillWorkingText
 import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
@@ -156,6 +157,8 @@ fun WalletDisconnectDialog(
                     ) { buttonTextStyle ->
                         Text(stringResource(id = R.string.wallet_disconnect_send_code), style = buttonTextStyle)
                     }
+                    // a keyed call past about 10 s says so; nothing ends it but the sdk's deadline (decision 8)
+                    StillWorkingText(active = state.sending)
                 }
                 is WalletDisconnectDialogState.EnterCode -> {
                     // kept through a wrong code; a new code request starts it empty
@@ -195,6 +198,8 @@ fun WalletDisconnectDialog(
                     ) { buttonTextStyle ->
                         Text(stringResource(id = R.string.wallet_disconnect), style = buttonTextStyle)
                     }
+                    // a keyed call past about 10 s says so; nothing ends it but the sdk's deadline (decision 8)
+                    StillWorkingText(active = state.disconnecting || state.sending)
                     if (state.codeUnconfirmed) {
                         // a new code voids one still on its way, so it waits a minute
                         var resendReady by remember(state.resendAtMillis) {

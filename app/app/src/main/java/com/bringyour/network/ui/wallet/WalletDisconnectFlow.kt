@@ -49,8 +49,25 @@ class WalletDisconnectFlow(
         const val CODE_RESEND_AFTER_UNKNOWN_MILLIS = 60_000L
     }
 
+    // the dialog's step; it runs on while hidden, so a late answer still applies
+    private var state: WalletDisconnectDialogState? = null
+
+    // the dialog was closed while its request ran: its answer applies, and the
+    // next open shows where it left the dialog (owner decision 8)
+    private var hidden = false
+
     private val _dialog = MutableStateFlow<WalletDisconnectDialogState?>(null)
+
+    /** The dialog as it shows, null while closed. */
     val dialog: StateFlow<WalletDisconnectDialogState?> = _dialog.asStateFlow()
+
+    private fun setState(next: WalletDisconnectDialogState?) {
+        state = next
+        if (next == null) {
+            hidden = false
+        }
+        _dialog.value = if (hidden) null else next
+    }
 
     // the network has no payout wallet now: the card says so and reads everything again
     var onDisconnected: () -> Unit = {}
@@ -64,14 +81,43 @@ class WalletDisconnectFlow(
     // the next request waits until then: a first copy may still run, or the server is busy
     private var holdUntilMillis: Long? = null
 
-    /** The card's Disconnect wallet: the confirmation first. */
+    /**
+     * The card's Disconnect wallet: the confirmation first, or the step a
+     * request that ran on after the dialog closed left it at.
+     */
     fun open() {
+        if (hidden && state != null) {
+            hidden = false
+            _dialog.value = state
+            return
+        }
         disconnectWasUnknown = false
-        _dialog.value = WalletDisconnectDialogState.Confirm()
+        setState(WalletDisconnectDialogState.Confirm())
     }
 
+    /**
+     * Cancel, or a tap outside. A request that runs goes on: leaving doesn't
+     * cancel it, and its answer still applies (owner decision 8): a
+     * disconnect reads the card again, and a sent code waits for the next
+     * open.
+     */
     fun close() {
-        _dialog.value = null
+        val current = state
+        val running = (current as? WalletDisconnectDialogState.Confirm)?.sending == true ||
+            (current as? WalletDisconnectDialogState.EnterCode)?.let { it.sending || it.disconnecting } == true
+        if (running) {
+            hidden = true
+            _dialog.value = null
+        } else {
+            setState(null)
+        }
+    }
+
+    /** Another device, or none: nothing of the last one's dialog stays. */
+    fun reset() {
+        hidden = false
+        disconnectWasUnknown = false
+        setState(null)
     }
 
     /** Milliseconds until the dialog's request may go again, null when it may now. */
@@ -82,7 +128,7 @@ class WalletDisconnectFlow(
      * from a code step whose code may not come, once its wait passed.
      */
     fun sendCode() {
-        val dialog = _dialog.value ?: return
+        val dialog = state ?: return
         val asking = when (dialog) {
             is WalletDisconnectDialogState.Confirm -> if (dialog.sending) null else dialog.copy(sending = true, error = null)
             is WalletDisconnectDialogState.EnterCode -> {
@@ -103,11 +149,11 @@ class WalletDisconnectFlow(
             stay(dialog, WalletDisconnectError.signInAgain)
             return
         }
-        _dialog.value = asking
+        setState(asking)
         scope.launch {
             val answer = s.walletDisconnectCode()
             // a dialog closed meanwhile, or another device's, takes no answer
-            if (s !== sourceOf() || _dialog.value != asking) {
+            if (s !== sourceOf() || state != asking) {
                 return@launch
             }
             answer
@@ -121,7 +167,7 @@ class WalletDisconnectFlow(
 
     /** The dialog's Disconnect wallet, with the emailed code. */
     fun disconnect(code: String) {
-        val dialog = _dialog.value as? WalletDisconnectDialogState.EnterCode ?: return
+        val dialog = state as? WalletDisconnectDialogState.EnterCode ?: return
         if (dialog.disconnecting || dialog.sending || code.isBlank() || holdWaitMillis() != null) {
             return
         }
@@ -131,10 +177,10 @@ class WalletDisconnectFlow(
             return
         }
         val disconnecting = dialog.copy(disconnecting = true, error = null)
-        _dialog.value = disconnecting
+        setState(disconnecting)
         scope.launch {
             val answer = s.walletDisconnect(code)
-            if (s !== sourceOf() || _dialog.value != disconnecting) {
+            if (s !== sourceOf() || state != disconnecting) {
                 return@launch
             }
             answer
@@ -148,16 +194,16 @@ class WalletDisconnectFlow(
 
     // the code request's answer
     private fun codeAnswered(answer: SnWalletDisconnectAnswer) {
-        val dialog = _dialog.value ?: return
+        val dialog = state ?: return
         when (answer) {
             is SnWalletDisconnectAnswer.OutcomeUnknown -> {
                 hold(answer.errorKind, answer.retryAfterMillis)
                 // a code may be on its way: enter it if it comes, or ask again later
-                _dialog.value = WalletDisconnectDialogState.EnterCode(
+                setState(WalletDisconnectDialogState.EnterCode(
                     sentTo = emptyList(),
                     codeUnconfirmed = true,
                     resendAtMillis = nowMillis() + CODE_RESEND_AFTER_UNKNOWN_MILLIS,
-                )
+                ))
             }
             else -> answered(dialog, answer)
         }
@@ -181,13 +227,13 @@ class WalletDisconnectFlow(
                 disconnectWasUnknown -> {
                 // the first copy may have used the code up in its disconnect: read the wallet first
                 s.fetchWallet()
-                if (s !== sourceOf() || _dialog.value != dialog) {
+                if (s !== sourceOf() || state != dialog) {
                     return
                 }
                 val read = s.walletDisconnectRead()
                 when {
                     read != null && !read.disconnectable -> answered(dialog, SnWalletDisconnectAnswer.Disconnected)
-                    read == null -> _dialog.value = WalletDisconnectDialogState.Confirm(error = WalletDisconnectError.outcomeUnknown)
+                    read == null -> setState(WalletDisconnectDialogState.Confirm(error = WalletDisconnectError.outcomeUnknown))
                     else -> answered(dialog, answer)
                 }
             }
@@ -199,24 +245,24 @@ class WalletDisconnectFlow(
     private fun answered(dialog: WalletDisconnectDialogState, answer: SnWalletDisconnectAnswer) {
         when (answer) {
             is SnWalletDisconnectAnswer.CodeSent -> {
-                _dialog.value = WalletDisconnectDialogState.EnterCode(sentTo = answer.sentTo)
+                setState(WalletDisconnectDialogState.EnterCode(sentTo = answer.sentTo))
             }
             SnWalletDisconnectAnswer.Disconnected -> {
                 disconnectWasUnknown = false
-                _dialog.value = null
+                setState(null)
                 onDisconnected()
             }
             is SnWalletDisconnectAnswer.Refused -> when (answer.code) {
                 // no wallet to disconnect: the card reads the wallet again
                 Sdk.SnWalletDisconnectErrorCodeNoWallet -> {
                     disconnectWasUnknown = false
-                    _dialog.value = null
+                    setState(null)
                     onWalletGone()
                 }
                 // no code is waiting: ask for a new one
                 Sdk.SnWalletDisconnectErrorCodeCodeExpired -> {
                     disconnectWasUnknown = false
-                    _dialog.value = WalletDisconnectDialogState.Confirm(error = WalletDisconnectError.of(answer))
+                    setState(WalletDisconnectDialogState.Confirm(error = WalletDisconnectError.of(answer)))
                 }
                 // the step stays; a wrong code stays in its field
                 else -> stay(dialog, WalletDisconnectError.of(answer))
@@ -244,9 +290,9 @@ class WalletDisconnectFlow(
 
     // the step stays, with its error
     private fun stay(dialog: WalletDisconnectDialogState, error: WalletDisconnectError) {
-        _dialog.value = when (dialog) {
+        setState(when (dialog) {
             is WalletDisconnectDialogState.Confirm -> dialog.copy(sending = false, error = error)
             is WalletDisconnectDialogState.EnterCode -> dialog.copy(disconnecting = false, sending = false, error = error)
-        }
+        })
     }
 }

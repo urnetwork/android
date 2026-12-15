@@ -1,5 +1,6 @@
 package com.bringyour.network.ui.account
 
+import com.bringyour.network.ui.components.StillWorkingText
 import com.bringyour.sdk.Sdk
 import android.annotation.SuppressLint
 import android.content.ClipData
@@ -570,6 +571,8 @@ private fun ApiKeysCreateDialog(
                 )
                 Spacer(modifier = Modifier.height(16.dp))
             }
+            // a keyed call past about 10 s says so; nothing ends it but the sdk's deadline (decision 8)
+            StillWorkingText(active = form.creating)
 
             Row(
                 horizontalArrangement = Arrangement.spacedBy(8.dp),

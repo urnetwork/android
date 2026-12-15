@@ -1025,7 +1025,7 @@ class EarningsViewModel @Inject constructor(
         _walletFailed.value = false
         // the last device's wallet read and its disconnect
         _walletDisconnectRead.value = null
-        walletDisconnectFlow.close()
+        walletDisconnectFlow.reset()
         _gasKey.value = null
         _gasBalance.value = null
         _claims.value = emptyList()

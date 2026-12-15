@@ -338,3 +338,29 @@ class EmailChangeFlow(
         onChanged()
     }
 }
+
+/**
+ * The app's email change flow (MainApplication.emailChangeFlows), so the
+ * sheet's request goes on when the sheet closes, and its late answer still
+ * applies (owner decision 8): the next open shows the step the answer left,
+ * such as the codes the server sent, rather than a new request that would
+ * void them. A flow with no request out goes with its sheet. Main thread.
+ */
+class EmailChangeFlowHolder(private val newFlow: () -> EmailChangeFlow) {
+    private var kept: EmailChangeFlow? = null
+
+    /** The sheet opens: the flow a closed sheet left running, or a new one. */
+    fun open(): EmailChangeFlow = kept ?: newFlow().also { kept = it }
+
+    /** The sheet closed: a flow with a request out stays for its answer and the next open. */
+    fun closed() {
+        if (kept?.busy != true) {
+            kept = null
+        }
+    }
+
+    /** A sign-out: nothing of the last account's change stays. */
+    fun reset() {
+        kept = null
+    }
+}
