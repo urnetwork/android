@@ -1,5 +1,6 @@
 package com.bringyour.network.ui.leaderboard
 
+import android.content.Context
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -7,12 +8,14 @@ import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.bringyour.network.DeviceManager
+import com.bringyour.network.R
 import com.bringyour.sdk.DeviceLocal
 import com.bringyour.sdk.PointsLeaderboardRow
 import com.bringyour.sdk.PointsLeaderboardViewController
 import com.bringyour.sdk.Sdk
 import com.bringyour.sdk.Sub
 import dagger.hilt.android.lifecycle.HiltViewModel
+import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -71,6 +74,7 @@ data class PointsLeaderboardMeUi(
 @HiltViewModel
 class PointsLeaderboardViewModel @Inject constructor(
     private val deviceManager: DeviceManager,
+    @ApplicationContext private val context: Context,
 ) : ViewModel() {
 
     private val _rows = MutableStateFlow<List<PointsLeaderboardRowUi>>(emptyList())
@@ -226,7 +230,7 @@ class PointsLeaderboardViewModel @Inject constructor(
         sort = openVc.sort ?: Sdk.PointsLeaderboardSortPoints
         isLoading = openVc.isLoading
         isEndReached = openVc.isEndReached
-        errorMessage = openVc.errorMessage ?: ""
+        errorMessage = pointsLeaderboardLoadErrorText(openVc.errorMessage ?: "", context.getString(R.string.load_failed))
         totalRanked = openVc.totalRanked
         firstLoadedPosition = openVc.firstLoadedPosition()
         lastLoadedPosition = openVc.lastLoadedPosition()
@@ -316,9 +320,9 @@ class PointsLeaderboardViewModel @Inject constructor(
             // never throw inside a gomobile callback: the exception cannot
             // cross JNI and ART aborts the process
             val message = when {
-                error != null -> error.message ?: "error"
+                error != null || result?.error != null ->
+                    pointsLeaderboardChangeFailureText(error, result?.error?.message, "error", { res -> context.getString(res) })
                 result == null -> "set points leaderboard public: result is null"
-                result.error != null -> result.error.message ?: "error"
                 else -> null
             }
             viewModelScope.launch { onDone(message) }
@@ -351,9 +355,9 @@ class PointsLeaderboardViewModel @Inject constructor(
         }
         openVc.setEmojiTag(tag) { result, error ->
             val message = when {
-                error != null -> error.message ?: ""
+                error != null || result?.error != null ->
+                    pointsLeaderboardChangeFailureText(error, result?.error?.message, "error", { res -> context.getString(res) })
                 result == null -> "set emoji tag: result is null"
-                result.error != null -> result.error.message ?: "error"
                 else -> null
             }
             viewModelScope.launch { onDone(message) }
