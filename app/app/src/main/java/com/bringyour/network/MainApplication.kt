@@ -2784,19 +2784,26 @@ class MainApplication : Application(), Configuration.Provider {
      * provider card's idle reason.
      */
     private fun updateProvidePaused() {
-        val decision = providePauseDecision(
-            ProvidePauseFacts(
-                networkAvailable = provideNetworkAvailable,
-                powerSave = powerSaveMode,
-                charging = provideBattery.charging,
-                batteryPct = provideBattery.batteryPct,
-                mode = providePauseState.powerMode.value,
-            )
+        val facts = ProvidePauseFacts(
+            networkAvailable = provideNetworkAvailable,
+            powerSave = powerSaveMode,
+            charging = provideBattery.charging,
+            batteryPct = provideBattery.batteryPct,
+            mode = providePauseState.powerMode.value,
         )
+        val decision = providePauseDecision(facts)
         if (providePauseState.decision.value != decision) {
+            // whether this device provides at all leads the line: the pause is
+            // decided whatever the provide mode (providePauseLogLine)
+            val currentDevice = device
             Log.i(
                 TAG,
-                "provide pause paused=${decision.paused} reason=${decision.reason} network=$provideNetworkAvailable powerSave=$powerSaveMode charging=${provideBattery.charging} battery=${provideBattery.batteryPct} mode=${providePauseState.powerMode.value}",
+                providePauseLogLine(
+                    provideControlMode = currentDevice?.provideControlMode,
+                    provideMode = currentDevice?.provideMode ?: Sdk.ProvideModeNone,
+                    decision = decision,
+                    facts = facts,
+                ),
             )
         }
         providePauseState.publishDecision(decision)

@@ -63,6 +63,27 @@ internal fun providePauseDecision(facts: ProvidePauseFacts): ProvidePauseDecisio
 }
 
 /**
+ * The provide pause's log line, written when the decision changes. It leads
+ * with whether this device provides at all: the provide control mode
+ * ([provideControlMode], "none" without a device) and the effective sdk
+ * provide mode ([provideMode], 0 none). The pause is decided whatever the mode
+ * (providePauseDecision), so "paused=false" with a matching network reads as
+ * providing on a device that never provides. The network fact is named
+ * networkCanProvide: whether a network the provide network mode allows is up,
+ * not whether this device provides; and the power mode is powerMode, apart
+ * from the provide mode.
+ */
+internal fun providePauseLogLine(
+    provideControlMode: String?,
+    provideMode: Long,
+    decision: ProvidePauseDecision,
+    facts: ProvidePauseFacts,
+): String =
+    "provide pause provideControlMode=${provideControlMode?.ifEmpty { null } ?: "none"} provideMode=$provideMode " +
+        "paused=${decision.paused} reason=${decision.reason} networkCanProvide=${facts.networkAvailable} " +
+        "powerSave=${facts.powerSave} charging=${facts.charging} battery=${facts.batteryPct} powerMode=${facts.mode}"
+
+/**
  * The power facts in the sticky `ACTION_BATTERY_CHANGED`.
  */
 internal data class BatteryPowerFacts(
