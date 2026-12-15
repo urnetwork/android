@@ -27,10 +27,11 @@ import javax.inject.Singleton
  * closed the host opens no Sidecar, so nothing is posted and every wake ends
  * [SidecarWakeEnd.OFF].
  *
- * The vendor's side, the play flavor's messaging service that hands
- * [onVendorWake] each data message and the source each new token, waits for
- * the owner's Firebase project and Firebase Messaging in the build; until
- * then every flavor's source answers none, and no wake comes.
+ * The vendor's side is the play flavor's: its messaging service tells the
+ * source each new token and hands each data message to a wake's work, which
+ * calls [onVendorWake] (SidecarMessagingService, SidecarWakeWorker). It needs
+ * the owner's Firebase project in the build; until then the play flavor's
+ * source answers none, as every other flavor's does, and no wake comes.
  */
 @Singleton
 class SidecarPushHost @Inject constructor(

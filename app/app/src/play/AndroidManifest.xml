@@ -5,4 +5,32 @@
     <uses-permission
         android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS"
         tools:node="remove" />
+
+    <application>
+        <!--
+             FCM wake pushes (ANDROID-UI.md L26). Firebase starts only from the
+             app's own code, with the owner's project values from BuildConfig
+             (SidecarFirebase), never from the init provider, which looks for
+             the google-services plugin's resources. No token is made at
+             startup: the push token source asks for one once the app's Sidecar
+             runs, and only with the owner's project in the build.
+        -->
+        <provider
+            android:name="com.google.firebase.provider.FirebaseInitProvider"
+            android:authorities="${applicationId}.firebaseinitprovider"
+            tools:node="remove" />
+
+        <meta-data
+            android:name="firebase_messaging_auto_init_enabled"
+            android:value="false" />
+
+        <!-- the vendor's data messages and new tokens (SidecarMessagingService) -->
+        <service
+            android:name="com.bringyour.network.sidecar.SidecarMessagingService"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="com.google.firebase.MESSAGING_EVENT" />
+            </intent-filter>
+        </service>
+    </application>
 </manifest>

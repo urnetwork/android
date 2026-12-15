@@ -532,8 +532,8 @@ class MainApplication : Application(), Configuration.Provider {
 
     // posts the flavor's push token through the open Sidecar and runs each
     // vendor wake in the Sidecar open for it; every flavor's source answers
-    // none until the play flavor has Firebase Messaging, and with the gate
-    // closed it does nothing
+    // none but the play flavor's with the owner's Firebase project in its
+    // build, and with the gate closed it does nothing
     @Inject
     lateinit var sidecarPushHost: com.bringyour.network.sidecar.SidecarPushHost
 

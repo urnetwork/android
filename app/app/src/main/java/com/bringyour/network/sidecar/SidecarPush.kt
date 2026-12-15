@@ -74,7 +74,7 @@ sealed interface SidecarPushToken {
     data object Deleted : SidecarPushToken
 }
 
-/** The flavor's vendor push registration: Firebase Messaging on the play flavor, once it is in the build. */
+/** The flavor's vendor push registration: Firebase Messaging on the play flavor, with the owner's project in its build. */
 interface SidecarPushTokenSource {
     // the sdk's name of the vendor, "fcm" (Sdk.SidecarPushPlatformFcm); "" for
     // a source with no vendor, which is never asked for a token
@@ -100,8 +100,9 @@ class NoSidecarPushTokens(private val reason: String) : SidecarPushTokenSource {
         // a flavor that ships without Play services (github, the dapps)
         const val REASON_NO_PUSH_SERVICE = "no_push_service"
 
-        // the play flavor before the owner's Firebase project and Firebase
-        // Messaging are in its build (ANDROID-UI.md section 8's owner steps)
+        // the play flavor built without the owner's Firebase project (its
+        // google-services.json values; ANDROID-UI.md section 8's owner steps):
+        // Firebase Messaging is in its build, but no token is made
         const val REASON_NO_FIREBASE = "no_firebase"
     }
 }

@@ -20,8 +20,10 @@ import org.junit.Test
  * window Sidecar for this sign-in's enrolled sidecar, wakes Support there,
  * shows the reply its read raised as the app's own notification over the
  * item's number, and closes the window. The vendor's side, Firebase
- * Messaging's service and token, is not in the build (an owner step): its
- * source and its data message are the fixture's.
+ * Messaging's service and token, is the play flavor's alone and needs the
+ * owner's Firebase project (testPlay's SidecarFirebasePushTest drives it
+ * without Firebase running): its source and its data message are the
+ * fixture's here.
  */
 class SidecarPushFirstPathTest {
 
@@ -83,7 +85,7 @@ class SidecarPushFirstPathTest {
 
     private class Opening(val kind: SidecarSessionKind, val answer: (SidecarOpenResult<Device>) -> Unit)
 
-    // the play flavor's source once Firebase Messaging is in the build: one registration token
+    // the play flavor's source with the owner's Firebase project in the build: one registration token
     private class PlayTokens(private val token: String) : SidecarPushTokenSource {
         override val platform = "fcm"
 
