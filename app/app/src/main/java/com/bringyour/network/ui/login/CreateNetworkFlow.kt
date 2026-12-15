@@ -123,8 +123,16 @@ internal interface CreateNetworkSession<A> {
 internal class CreateNetworkFlow<A>(
     private val session: CreateNetworkSession<A>,
     private val classifier: ApiErrorClassifier = ApiErrorClassifier.sdk,
+    // how long the sdk resends a sign-up whose outcome is unknown with its key
+    // (Sdk.defaultSignUpResumeSettings().resumeTimeoutMillis)
+    private val resumeWindowMillis: Long = SIGN_UP_RESUME_WINDOW_MILLIS,
     private val nowMillis: () -> Long = System::currentTimeMillis,
 ) {
+    companion object {
+        // the sdk's default resume window (DefaultSignUpResumeSettings), four minutes
+        const val SIGN_UP_RESUME_WINDOW_MILLIS = 240_000L
+    }
+
     // called after every state change
     var onChanged: () -> Unit = {}
 
@@ -163,6 +171,10 @@ internal class CreateNetworkFlow<A>(
 
     /** Milliseconds the form still holds a waiting sign-up's details, null when it doesn't. */
     fun detailsLockedMillis(): Long? = detailsLockedUntilMillis?.let { it - nowMillis() }?.takeIf { 0 < it }
+
+    /** The password field holds too; it never does yet. */
+    val passwordLocked: Boolean
+        get() = false
 
     /**
      * A sign-up of this identity waits from before the screen opened, for
