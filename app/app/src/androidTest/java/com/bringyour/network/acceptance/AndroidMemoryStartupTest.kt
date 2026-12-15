@@ -36,7 +36,10 @@ class AndroidMemoryStartupTest {
         val profile = BuildConfig.URNETWORK_MEMORY_PROFILE
         assertTrue(
             "explicit supported profile required",
-            profile in setOf("android", "ios-memory-audit-v1", "ios-memory-audit-v2", "ios-memory-audit-v3"),
+            profile in setOf(
+                "android", "ios-memory-audit-v1", "ios-memory-audit-v2", "ios-memory-audit-v3", "ios-memory-audit-v4",
+                "ios-memory-audit-v5",
+            ),
         )
         assertEquals(profile, MainApplication.MEMORY_PROFILE_NAME)
         val configuredCapMib = if (profile == "android") 64L else 32L
@@ -53,10 +56,15 @@ class AndroidMemoryStartupTest {
         val expectedTargetBytes = when (profile) {
             "ios-memory-audit-v1" -> minOf(20L * 1024 * 1024, expectedLimitBytes)
             "ios-memory-audit-v3" -> minOf(24L * 1024 * 1024, expectedLimitBytes)
+            "ios-memory-audit-v4", "ios-memory-audit-v5" -> minOf(28L * 1024 * 1024, expectedLimitBytes)
             else -> expectedLimitBytes
         }
         assertEquals(expectedTargetBytes, configuredTargetBytes)
         assertEquals(expectedLimitBytes, MainApplication.SDK_EFFECTIVE_PROCESS_MEMORY_LIMIT_MIB * 1024 * 1024)
+        // only v4 and v5 run the iOS memory policy (28/32 plus the policy)
+        assertEquals(profile in setOf("ios-memory-audit-v4", "ios-memory-audit-v5"), MainApplication.IOS_MEMORY_POLICY)
+        // only v5 starts goroutines at the minimum stack
+        assertEquals(profile == "ios-memory-audit-v5", MainApplication.MINIMUM_STACK_START)
 
         instrumentation.sendStatus(0, Bundle().apply {
             putString("memoryProfile", profile)

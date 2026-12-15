@@ -5,7 +5,8 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import test from "node:test";
 import { DEVICE_MEMORY_TARGET_BYTES, DIAGNOSTIC_PROFILE_RATE_BYTES, evaluateMemoryProfile,
-  GO_MEMORY_LIMIT_BYTES, matchesMemoryProfileProof, memoryAuditPolicy, memoryProfileRequirements,
+  GO_MEMORY_LIMIT_BYTES, matchesMemoryProfileProof, memoryAuditIosPolicy, memoryAuditMinimumStackStart, memoryAuditPolicy,
+  memoryProfileRequirements,
   MEMORY_AUDIT_PROFILES, parseMemoryProfileArgs } from "./physical_memory_profile.mjs";
 
 const ready = () => ({ type: "status", state: "ready", pid: 42,
@@ -69,6 +70,78 @@ test("v3 is 24/32/32 and requires its own explicit selection", () => {
   assert.equal(parseMemoryProfileArgs(["--status", "private.json", "--profile", "ios-memory-audit-v3"]).profile, "ios-memory-audit-v3");
 });
 
+test("v4 is 28/32/32 with the iOS memory policy, bound by name, target and the app's report", () => {
+  const mib = 1024 * 1024;
+  assert.deepEqual(MEMORY_AUDIT_PROFILES["ios-memory-audit-v4"], { deviceTargetBytes: 28 * mib,
+    goMemoryLimitBytes: 32 * mib, goRuntimeLimitBytes: 32 * mib });
+  assert.deepEqual(MEMORY_AUDIT_PROFILES["ios-memory-audit-v2"], { deviceTargetBytes: 32 * mib,
+    goMemoryLimitBytes: 32 * mib, goRuntimeLimitBytes: 32 * mib });
+  for (const profile of ["ios-memory-audit-v1", "ios-memory-audit-v2", "ios-memory-audit-v3", "android", "private-canary"]) {
+    assert.equal(memoryAuditIosPolicy(profile), false, profile);
+  }
+  assert.equal(memoryAuditIosPolicy("ios-memory-audit-v4"), true);
+  const policyStatus = { ...ready(), memoryProfile: "ios-memory-audit-v4", iosMemoryPolicy: true,
+    trackedMemory: { targetBytes: 28 * mib } };
+  assert.equal(evaluateMemoryProfile(policyStatus).eligible, false, "the default v2 gate cannot admit a v4 capture");
+  const explicit = evaluateMemoryProfile(policyStatus, { profile: "ios-memory-audit-v4" });
+  assert.equal(explicit.eligible, true);
+  assert.equal(explicit.requiredProfile, "ios-memory-audit-v4");
+  assert.equal(explicit.requiredDeviceTargetBytes, 28 * mib);
+  for (const targetBytes of [32 * mib, 24 * mib, 28 * mib - 1, 28 * mib + 1, String(28 * mib), null]) {
+    assert.equal(evaluateMemoryProfile({ ...policyStatus, trackedMemory: { targetBytes } }, { profile: "ios-memory-audit-v4" }).eligible, false);
+  }
+  // a v4 capture whose app did not run the policy is not v4
+  for (const iosMemoryPolicy of [undefined, false, "true", 1]) {
+    const result = evaluateMemoryProfile({ ...policyStatus, iosMemoryPolicy }, { profile: "ios-memory-audit-v4" });
+    assert.equal(result.eligible, false);
+    assert.ok(result.reasons.includes("ios-memory-policy-not-reported"));
+  }
+  // a v2 capture is not v4, and a v2 capture reporting the policy is not v2
+  assert.equal(evaluateMemoryProfile(ready(), { profile: "ios-memory-audit-v4" }).eligible, false);
+  const reported = evaluateMemoryProfile({ ...ready(), iosMemoryPolicy: true });
+  assert.equal(reported.eligible, false);
+  assert.ok(reported.reasons.includes("ios-memory-policy-unexpected"));
+  assert.equal(evaluateMemoryProfile(ready()).eligible, true);
+  // a proof cannot move between the two
+  assert.equal(matchesMemoryProfileProof(memoryProfileRequirements("ios-memory-audit-v2"), "ios-memory-audit-v4"), false);
+  assert.equal(matchesMemoryProfileProof(memoryProfileRequirements("ios-memory-audit-v4"), "ios-memory-audit-v2"), false);
+  assert.equal(parseMemoryProfileArgs(["--status", "private.json", "--profile", "ios-memory-audit-v4"]).profile, "ios-memory-audit-v4");
+});
+
+test("v5 is v4 with minimum goroutine stacks, told apart only by name and the runtime's report", () => {
+  const mib = 1024 * 1024;
+  assert.deepEqual(MEMORY_AUDIT_PROFILES["ios-memory-audit-v5"], MEMORY_AUDIT_PROFILES["ios-memory-audit-v4"]);
+  assert.equal(memoryAuditIosPolicy("ios-memory-audit-v5"), true);
+  assert.equal(memoryAuditMinimumStackStart("ios-memory-audit-v5"), true);
+  for (const profile of ["ios-memory-audit-v1", "ios-memory-audit-v2", "ios-memory-audit-v3", "ios-memory-audit-v4", "android"]) {
+    assert.equal(memoryAuditMinimumStackStart(profile), false, profile);
+  }
+  const minstack = { ...ready(), memoryProfile: "ios-memory-audit-v5", iosMemoryPolicy: true, adaptiveStackStart: false,
+    trackedMemory: { targetBytes: 28 * mib } };
+  const explicit = evaluateMemoryProfile(minstack, { profile: "ios-memory-audit-v5" });
+  assert.equal(explicit.eligible, true);
+  assert.equal(explicit.requiredDeviceTargetBytes, 28 * mib);
+  // a v5 capture whose runtime did not report the minimum start is not v5
+  for (const adaptiveStackStart of [undefined, true, "false", 0]) {
+    const result = evaluateMemoryProfile({ ...minstack, adaptiveStackStart }, { profile: "ios-memory-audit-v5" });
+    assert.equal(result.eligible, false);
+    assert.ok(result.reasons.includes("minimum-stack-start-not-reported"));
+  }
+  // v5 also needs the policy report, and neither v4 nor v2 may claim the minimum start
+  assert.equal(evaluateMemoryProfile({ ...minstack, iosMemoryPolicy: undefined }, { profile: "ios-memory-audit-v5" }).eligible, false);
+  const v4Claiming = evaluateMemoryProfile({ ...minstack, memoryProfile: "ios-memory-audit-v4" }, { profile: "ios-memory-audit-v4" });
+  assert.equal(v4Claiming.eligible, false);
+  assert.ok(v4Claiming.reasons.includes("minimum-stack-start-unexpected"));
+  assert.equal(evaluateMemoryProfile({ ...ready(), adaptiveStackStart: false }).eligible, false);
+  assert.equal(evaluateMemoryProfile({ ...minstack, memoryProfile: "ios-memory-audit-v4", adaptiveStackStart: undefined },
+    { profile: "ios-memory-audit-v4" }).eligible, true);
+  for (const other of ["ios-memory-audit-v2", "ios-memory-audit-v4"]) {
+    assert.equal(matchesMemoryProfileProof(memoryProfileRequirements(other), "ios-memory-audit-v5"), false, other);
+    assert.equal(matchesMemoryProfileProof(memoryProfileRequirements("ios-memory-audit-v5"), other), false, other);
+  }
+  assert.equal(parseMemoryProfileArgs(["--status", "private.json", "--profile", "ios-memory-audit-v5"]).profile, "ios-memory-audit-v5");
+});
+
 test("explicit Android policy requires exact 64 MiB target and soft limit in both measurement modes", () => {
   const limit = 64 * 1024 * 1024;
   const status = { ...ready(), memoryProfile: "android", goMemoryLimitBytes: limit, trackedMemory: { targetBytes: limit } };
@@ -95,7 +168,8 @@ test("explicit Android policy requires exact 64 MiB target and soft limit in bot
 
 test("profile policies are immutable and proof binding rejects identity and numeric borrowing", () => {
   assert.equal(Object.isFrozen(MEMORY_AUDIT_PROFILES), true);
-  for (const profile of ["ios-memory-audit-v1", "ios-memory-audit-v2", "ios-memory-audit-v3", "android"]) {
+  for (const profile of ["ios-memory-audit-v1", "ios-memory-audit-v2", "ios-memory-audit-v3", "ios-memory-audit-v4",
+    "ios-memory-audit-v5", "android"]) {
     assert.equal(Object.isFrozen(memoryAuditPolicy(profile)), true);
     assert.throws(() => { memoryAuditPolicy(profile).goRuntimeLimitBytes = 1; }, TypeError);
     const proof = memoryProfileRequirements(profile);
@@ -106,7 +180,8 @@ test("profile policies are immutable and proof binding rejects identity and nume
       delete changed[key];
       assert.equal(matchesMemoryProfileProof(changed, profile), false, `${profile}:${key}:missing`);
     }
-    for (const other of ["ios-memory-audit-v1", "ios-memory-audit-v2", "ios-memory-audit-v3", "android"]) {
+    for (const other of ["ios-memory-audit-v1", "ios-memory-audit-v2", "ios-memory-audit-v3", "ios-memory-audit-v4",
+      "ios-memory-audit-v5", "android"]) {
       if (other !== profile) assert.equal(matchesMemoryProfileProof(proof, other), false, `${profile}:${other}`);
     }
   }

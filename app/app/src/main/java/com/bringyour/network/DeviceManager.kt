@@ -152,6 +152,8 @@ class DeviceManager @Inject constructor(
             MainApplication.IOS_MEMORY_AUDIT_PROFILE -> 32L
             MainApplication.LEGACY_IOS_MEMORY_AUDIT_PROFILE -> 20L
             MainApplication.IOS24_MEMORY_AUDIT_PROFILE -> 24L
+            MainApplication.IOS_POLICY_MEMORY_AUDIT_PROFILE -> 28L
+            MainApplication.IOS_POLICY_MINSTACK_MEMORY_AUDIT_PROFILE -> 28L
             else -> 64L
         } * 1024 * 1024
         internal fun effectiveDeviceMemoryTargetByteCount(profile: String, processLimitMib: Long): Long =
@@ -687,6 +689,11 @@ class DeviceManager @Inject constructor(
         val newDevice = when (creation) {
             is DeviceCreationResult.Created -> creation.value
             is DeviceCreationResult.Failed -> return failed(creation.failure)
+        }
+        // the debug v4 iOS surrogate's memory brake samples its stand-in for
+        // the extension's phys_footprint (no release build runs the policy)
+        if (MainApplication.IOS_MEMORY_POLICY) {
+            newDevice.setPhysicalFootprintSource(IosSurrogateFootprintSource)
         }
 
         val configuration = configureCreatedDevice(

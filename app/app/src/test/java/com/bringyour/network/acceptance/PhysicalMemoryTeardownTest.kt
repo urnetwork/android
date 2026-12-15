@@ -15,7 +15,10 @@ class PhysicalMemoryTeardownTest {
         assertEquals(32L * 1024 * 1024, physicalMemoryRuntimeThresholdBytes("ios-memory-audit-v1"))
         // v3 lowers admission to 28 MiB but keeps the 32 MiB runtime gate.
         assertEquals(32L * 1024 * 1024, physicalMemoryRuntimeThresholdBytes("ios-memory-audit-v3"))
-        for (profile in listOf("ios-memory-audit-v2", "ios-memory-audit-v3", "android")) {
+        // v4 adds the iOS memory policy to v2's 32/32 and keeps its 32 MiB gate.
+        assertEquals(32L * 1024 * 1024, physicalMemoryRuntimeThresholdBytes("ios-memory-audit-v4"))
+        assertEquals(32L * 1024 * 1024, physicalMemoryRuntimeThresholdBytes("ios-memory-audit-v5"))
+        for (profile in listOf("ios-memory-audit-v2", "ios-memory-audit-v3", "ios-memory-audit-v4", "ios-memory-audit-v5", "android")) {
             val threshold = physicalMemoryRuntimeThresholdBytes(profile)
             val retainedValues = listOf(threshold - 1, threshold, threshold + 1, threshold - 1)
             assertEquals(1, retainedValues.count { it > threshold })
@@ -25,7 +28,7 @@ class PhysicalMemoryTeardownTest {
         assertEquals(false, betweenProfiles > physicalMemoryRuntimeThresholdBytes("android"))
         assertThrows(IllegalStateException::class.java) { physicalMemoryRuntimeThresholdBytes("") }
         assertThrows(IllegalStateException::class.java) { physicalMemoryRuntimeThresholdBytes("android-override") }
-        assertThrows(IllegalStateException::class.java) { physicalMemoryRuntimeThresholdBytes("ios-memory-audit-v4") }
+        assertThrows(IllegalStateException::class.java) { physicalMemoryRuntimeThresholdBytes("ios-memory-audit-v6") }
     }
 
     @Test

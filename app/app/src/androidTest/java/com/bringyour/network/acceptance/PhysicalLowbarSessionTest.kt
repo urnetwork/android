@@ -434,6 +434,16 @@ class PhysicalLowbarSessionTest {
                     .put("totalBytes", tracked.totalByteCount))
                 .put("packets", packetJson(device.packetStats))
                 .put("providerPackets", packetJson(device.providerPacketStats))
+                .apply {
+                    // the device's own evidence of the iOS memory policy (v4 only):
+                    // its connect ledger, which only the policy builds
+                    if (MainApplication.IOS_MEMORY_POLICY) {
+                        put("iosMemoryPolicyLedger", JSONObject()
+                            .put("dialLedgerBudgetBytes", tracked.dialLedgerBudgetByteCount)
+                            .put("dialLedgerUsedBytes", tracked.dialLedgerUsedByteCount)
+                            .put("transferRootBudgetBytes", tracked.transferRootBudgetByteCount))
+                    }
+                }
 
             val exits = device.exits
             var liveExitCount = 0
@@ -852,6 +862,10 @@ class PhysicalLowbarSessionTest {
             .put("commandSequence", peerTimingEvidence.commandSequence)
             .apply { if (ioLoopDiagnostics != null) put("ioLoopDiagnosticEnabled", true) }
             .apply { if (connectStorm) put("connectStorm", true) }
+            // present only when the debug v4 profile runs the iOS memory policy
+            .apply { if (MainApplication.IOS_MEMORY_POLICY) put("iosMemoryPolicy", true) }
+            // present only when the debug v5 profile's runtime starts goroutines at the minimum stack
+            .apply { if (MainApplication.MINIMUM_STACK_START) put("adaptiveStackStart", false) }
             .put("state", state)
             .put("extra", extra)
         val timingStatus = peerTimingEvidence.snapshot(
@@ -925,6 +939,7 @@ class PhysicalLowbarSessionTest {
                             .put("memoryProfile", MainApplication.MEMORY_PROFILE_NAME)
                             .put("goRuntimeBytes", stats.totalRuntimeByteCount)
                             .put("goroutines", stats.goroutineCount)
+                            .put("goStackStartingBytes", stats.stackStartingByteCount)
                             .put("goMemoryLimitBytes", stats.memoryLimitByteCount)
                             .put("connected", device?.connectEnabled == true)
                             .put("tunnelStarted", device?.tunnelStarted == true)

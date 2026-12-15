@@ -8,6 +8,10 @@ internal fun physicalMemoryRuntimeThresholdBytes(profile: String): Long = when (
     "ios-memory-audit-v2", "ios-memory-audit-v1" -> 32L * 1024 * 1024
     // v3 lowers only admission to 24 MiB; its runtime gate stays 32 MiB.
     "ios-memory-audit-v3" -> 32L * 1024 * 1024
+    // v4 is 28/32/32 with the iOS memory policy on top; its runtime gate stays 32 MiB.
+    "ios-memory-audit-v4" -> 32L * 1024 * 1024
+    // v5 is v4 with minimum goroutine stacks; same runtime gate.
+    "ios-memory-audit-v5" -> 32L * 1024 * 1024
     else -> error("physical-memory-profile-unsupported")
 }
 

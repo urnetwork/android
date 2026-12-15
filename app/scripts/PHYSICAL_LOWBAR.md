@@ -52,6 +52,61 @@ unchanged. The runner's `scoped-hosted-h1 memsteady-storm` collection
 these commands, together with the existing `connect h1`, `disconnect`,
 `free-memory`, `probe` and underlay control.
 
+`ios-memory-audit-v4` ("ios-policy") is a separate debug-only surrogate
+profile for the iOS candidate (owner 2026-12-15): 28-MiB DeviceLocal admission,
+32-MiB Go soft limit and 32-MiB observed `goRuntimeBytes` gate (28/32/32,
+carrier root 7 MiB), plus the iOS packet tunnel's own memory policy, taken from
+the sdk as it is tuned: the connect ledger of carrier dials and API answers,
+the runtime reserve inside the target and the footprint brake (engage at
+42 MiB, release at 38). `MainApplication` turns it on with the sdk's
+test-only `Sdk.setIosMemoryPolicyForTesting(true)` before the first device,
+and `DeviceManager` gives each device `IosSurrogateFootprintSource` as the
+brake's footprint. That source is the Go runtime's mapped memory less its
+released heap (`Sdk.getTotalRuntimeByteCount`), not a whole-process count:
+the app's own PSS (about 400 MiB) and even Go plus the native heap pass the
+42-MiB threshold in every sample, so a whole-process source would hold the
+brake engaged throughout. It leaves out the extension's non-Go native memory,
+so this brake engages later than the extension's would. Build it with
+`-PurnetworkMemoryProfile=ios-memory-audit-v4`. Only a debug build can select
+it (`MEMORY_PROFILE_NAME` is `android` in release builds, and
+`MainApplication.IOS_MEMORY_POLICY` also requires `BuildConfig.DEBUG`). Its
+ready status must report `memoryProfile=ios-memory-audit-v4`,
+`trackedMemory.targetBytes=29360128`, `goMemoryLimitBytes=33554432`, rate zero
+and `iosMemoryPolicy:true`, with the device's own ledger under
+`iosMemoryPolicyLedger` (`dialLedgerBudgetBytes` non-zero). Every other profile
+omits `iosMemoryPolicy`, and `physical_memory_profile.mjs` refuses a v4 capture
+without it and any other capture with it, so the policy, not only the numbers,
+binds the profile.
+Pass `--profile ios-memory-audit-v4` to `physical_memory_profile.mjs` and
+`physical_quiet_gate.mjs`. The native writer accepts it, and the Kotlin teardown
+threshold for it is 32 MiB. v4 evidence cannot qualify v2, v3 or v1, and the
+reverse holds too. Full PERF does not use v4, and v2 is unchanged. The Go runner
+measures it only in the fixed three-arm storm selector `scoped-hosted-h1
+memsteady-storm-policy-arms` (v2, v4 and v5 below, counterbalanced on both
+phones and underlays, from one build; see
+[RUN-MAIN](../../../tests/runner/RUN-MAIN.md#connect-storm-policy-arms)).
+
+`ios-memory-audit-v5` ("ios-policy-minstack") is v4 with the Go runtime's
+`adaptivestackstart=0`: new goroutines start at the minimum stack instead of
+the average a GC measured (owner 2026-12-15). It cannot be set when the app
+starts. The app process is forked from zygote with no launch environment, a
+GODEBUG set before `libgojni` loads is invisible to a Go c-shared runtime
+(which reads the environment of the process's start), and the runtime reads
+this setting only at its own start. So v5's native sdk links it as a runtime
+default: `build.gradle` passes `MOBILE_RUNTIME_GODEBUG_EXTRA=adaptivestackstart=0`
+to the sdk build only for v5, and the sdk Makefile accepts no other value. Every
+other profile, and every release library, links none. A v5 build is a native
+build of its own, and its library differs from v4's. Build it with
+`-PurnetworkMemoryProfile=ios-memory-audit-v5`. Its statuses report v4's fields
+and `adaptiveStackStart:false`. Every other profile omits that field, and
+`physical_memory_profile.mjs` refuses a v5 capture without it and any other
+capture with it. Every storm row of every profile carries
+`goStackStartingBytes`, the runtime's starting stack size
+(`MemoryStats.stackStartingByteCount`): a v5 session stays at the 2048-byte
+minimum throughout, and the others rise at GCs. The native writer accepts v5,
+its Kotlin teardown threshold is 32 MiB, and its evidence qualifies no other
+profile.
+
 A public, peer or provider connect fails fast when Android's VPN consent is
 missing. After its consent step (`clickVerifiedVpnConsentIfPresent`), the
 session requires `VpnService.prepare` to report consent within 3 s. Otherwise
