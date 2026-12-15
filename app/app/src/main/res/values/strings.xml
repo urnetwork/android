@@ -1445,11 +1445,17 @@
     <string name="see_world_content_description">See all the world\'s content with URnetwork</string>
     <string name="seedphrase">Seedphrase</string>
     <string name="seedphrase_copied_to_clipboard">Seedphrase copied to clipboard</string>
+    <string name="seedphrase_generate_failed">Couldn\'t make a recovery phrase. Try again.</string>
+    <string name="seedphrase_generate_outcome_made">A recovery phrase was made, but it couldn\'t be shown. Make a new one now to see it.</string>
+    <string name="seedphrase_generate_outcome_unknown">We couldn\'t confirm whether a recovery phrase was made. Wait a moment, then check this screen before trying again: if it offers Regenerate, one was made.</string>
     <string name="seedphrase_invalid_word_count">Seedphrase must be 12 or 24 words</string>
     <string name="seedphrase_leave_confirm_body">Are you sure? This is the ONLY time you\'ll see your seedphrase. Make sure you\'ve saved it before going back.</string>
     <string name="seedphrase_only_time">⚠️ This is the ONLY time you\'ll see this.</string>
     <string name="seedphrase_paste_hint">Paste your 12 or 24-word seedphrase here</string>
+    <string name="seedphrase_regenerate_failed">Couldn\'t make a new recovery phrase. Try again.</string>
+    <string name="seedphrase_regenerate_outcome_unknown">We couldn\'t confirm whether a new recovery phrase was made. Your previous phrase may no longer work. Make a new one now.</string>
     <string name="seedphrase_required">Please enter a seedphrase</string>
+    <string name="seedphrase_unable_to_connect">Unable to connect. Please try again.</string>
     <string name="seeker_multiplier_benefit">Doubles your points, free daily data and referral data.</string>
     <string name="seeker_token_not_found">No Seeker or Saga token found in wallet …%1$s</string>
     <string name="seeker_token_verified">Seeker Token Verified!</string>

@@ -53,6 +53,7 @@ import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -140,6 +141,7 @@ import com.solana.mobilewalletadapter.clientlib.Solana
 import com.solana.mobilewalletadapter.clientlib.TransactionResult
 import com.solana.mobilewalletadapter.clientlib.successPayload
 import com.solana.publickey.SolanaPublicKey
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import java.util.Date
 import java.util.TimeZone
@@ -256,6 +258,27 @@ fun SettingsScreen(
 
     var pendingSeedphraseAction by remember { mutableStateOf<SeedphraseAction?>(null) }
     val seedphraseLine = settingsViewModel.seedphraseLine.collectAsState().value
+    // a phrase generate made but couldn't show: the dialog turns to Regenerate
+    // and stays so, while its request runs and after it
+    LaunchedEffect(seedphraseLine) {
+        if (seedphraseLine == SeedphraseLine.GenerateMade && pendingSeedphraseAction != null) {
+            pendingSeedphraseAction = SeedphraseAction.REGENERATE
+        }
+    }
+    // a first copy that may still run, or a busy server: the dialog's action waits a few seconds
+    var seedphraseHoldTick by remember { mutableIntStateOf(0) }
+    @Suppress("UNUSED_VARIABLE") val observedSeedphraseHoldTick = seedphraseHoldTick
+    val seedphraseHeld = settingsViewModel.seedphraseHoldWaitMillis() != null
+    LaunchedEffect(seedphraseLine, seedphraseHoldTick) {
+        settingsViewModel.seedphraseHoldWaitMillis()?.let { wait ->
+            delay(wait)
+            seedphraseHoldTick += 1
+        }
+    }
+    // a phrase may exist now: the account's sign-in methods are read again
+    LaunchedEffect(Unit) {
+        settingsViewModel.setOnSeedphraseUserChanged { accountViewModel.refreshNetworkUser() }
+    }
 
     // Close the confirm dialog only once the request actually succeeds (mirrors
     // the remove-sign-in-method dialog, which closes on its onSuccess callback,
@@ -676,7 +699,7 @@ fun SettingsScreen(
                         settingsViewModel.generateSeedphrase()
                     }
                 },
-                enabled = !isGeneratingSeedphrase && !isRegeneratingSeedphrase,
+                enabled = !isGeneratingSeedphrase && !isRegeneratingSeedphrase && !seedphraseHeld,
                 isProcessing = isGeneratingSeedphrase || isRegeneratingSeedphrase
             ) { buttonTextStyle ->
                 Text(stringResource(id = if (isRegenerate) R.string.regenerate else R.string.generate), style = buttonTextStyle)
@@ -2652,15 +2675,16 @@ private fun SettingsScreenDeleteAccountDialogPreview() {
 
 private enum class SeedphraseAction { GENERATE, REGENERATE }
 
-/** The recovery phrase dialog's line in this app's words. */
+/** The recovery phrase dialog's line in this app's words, never a call's own text. */
 internal fun seedphraseLineText(context: Context, line: SeedphraseLine): String = when (line) {
+    // the server's refusal
     is SeedphraseLine.Words -> line.text
-    SeedphraseLine.GenerateFailed -> "Failed to generate seedphrase"
-    SeedphraseLine.RegenerateFailed -> "Failed to regenerate seedphrase"
-    SeedphraseLine.NoApi -> "Unable to connect. Please try again."
-    SeedphraseLine.RegenerateOutcomeUnknown,
-    SeedphraseLine.GenerateMade,
-    SeedphraseLine.GenerateOutcomeUnknown,
-    SeedphraseLine.Busy,
-    SeedphraseLine.SignInAgain -> context.getString(R.string.something_went_wrong)
+    SeedphraseLine.GenerateFailed -> context.getString(R.string.seedphrase_generate_failed)
+    SeedphraseLine.RegenerateFailed -> context.getString(R.string.seedphrase_regenerate_failed)
+    SeedphraseLine.NoApi -> context.getString(R.string.seedphrase_unable_to_connect)
+    SeedphraseLine.RegenerateOutcomeUnknown -> context.getString(R.string.seedphrase_regenerate_outcome_unknown)
+    SeedphraseLine.GenerateMade -> context.getString(R.string.seedphrase_generate_outcome_made)
+    SeedphraseLine.GenerateOutcomeUnknown -> context.getString(R.string.seedphrase_generate_outcome_unknown)
+    SeedphraseLine.Busy -> context.getString(R.string.api_error_busy)
+    SeedphraseLine.SignInAgain -> context.getString(R.string.api_error_sign_in_again)
 }

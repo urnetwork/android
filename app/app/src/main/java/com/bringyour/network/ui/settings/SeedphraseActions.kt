@@ -1,6 +1,8 @@
 package com.bringyour.network.ui.settings
 
 import com.bringyour.network.ui.shared.models.ApiErrorClassifier
+import com.bringyour.network.ui.shared.models.ApiFailure
+import com.bringyour.network.ui.shared.models.apiFailureHoldMillis
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -70,7 +72,21 @@ sealed class SeedphraseLine {
  * Settings' recovery phrase actions: Generate for an account without a
  * phrase, Regenerate to replace it. The phrase is shown once.
  *
- * Not thread safe: driven from the main thread.
+ * A call whose outcome is unknown (Sdk.ApiErrorKindOutcomeUnknown or
+ * InProgress) may have taken effect, and its phrase was only in the lost
+ * answer (android audit AND-3). No screen shows the call's text:
+ * - Regenerate: only one phrase is live, so the one the person wrote down may
+ *   already have stopped working, and nothing the app can read tells. The
+ *   dialog says so and offers Regenerate again, which makes and shows a new one.
+ * - Generate: the network user tells whether a phrase exists. If one does,
+ *   the dialog turns to Regenerate and says why; if none does and no copy can
+ *   still run, generate did not happen; otherwise it couldn't confirm.
+ * A busy server (retry shortly) and a first copy that may still run hold the
+ * action a few seconds. Without the network credential the call is never
+ * sent: the person signs in again (AND-13).
+ *
+ * Not thread safe: driven from the main thread. Times come from `nowMillis`
+ * so tests inject the clock.
  */
 class SeedphraseActions(
     private val session: SeedphraseSession,
@@ -92,30 +108,46 @@ class SeedphraseActions(
     // the network user may have changed: the screen reads it again
     var onUserChanged: () -> Unit = {}
 
+    // the actions wait until then: a first copy may still run, or the server is busy
+    private var holdUntilMillis: Long? = null
+
     /** Milliseconds until an action may run again, null when it may now. */
-    fun holdWaitMillis(): Long? = null
+    fun holdWaitMillis(): Long? = holdUntilMillis?.let { it - nowMillis() }?.takeIf { 0 < it }
 
     fun generate() {
-        if (_generating.value || _regenerating.value) {
+        if (!canStart()) {
             return
         }
-        _line.value = null
         _generating.value = true
         session.generate { answer ->
-            _generating.value = false
-            answered(answer, "Failed to generate seedphrase")
+            when (answer) {
+                is SeedphraseAnswer.CallFailed -> generateFailed(answer.error)
+                else -> {
+                    _generating.value = false
+                    answered(answer, SeedphraseLine.GenerateFailed)
+                }
+            }
         }
     }
 
     fun regenerate() {
-        if (_generating.value || _regenerating.value) {
+        if (!canStart()) {
             return
         }
-        _line.value = null
         _regenerating.value = true
         session.regenerate { answer ->
             _regenerating.value = false
-            answered(answer, "Failed to regenerate seedphrase")
+            when (answer) {
+                is SeedphraseAnswer.CallFailed -> {
+                    val failure = hold(answer.error)
+                    _line.value = when {
+                        // the previous phrase may no longer work: make a new one now
+                        failure?.outcomeUnknown == true -> SeedphraseLine.RegenerateOutcomeUnknown
+                        else -> commonLine(failure) ?: SeedphraseLine.RegenerateFailed
+                    }
+                }
+                else -> answered(answer, SeedphraseLine.RegenerateFailed)
+            }
         }
     }
 
@@ -127,13 +159,60 @@ class SeedphraseActions(
         _phrase.value = null
     }
 
-    private fun answered(answer: SeedphraseAnswer, failed: String) {
+    // no action runs or waits; the call needs the network credential
+    private fun canStart(): Boolean {
+        if (_generating.value || _regenerating.value || holdWaitMillis() != null) {
+            return false
+        }
+        if (!session.hasNetworkCredential()) {
+            _line.value = SeedphraseLine.SignInAgain
+            return false
+        }
+        _line.value = null
+        return true
+    }
+
+    // generate's outcome may be unknown: the network user tells whether a phrase exists
+    private fun generateFailed(error: Exception) {
+        val failure = hold(error)
+        if (failure?.outcomeUnknown != true) {
+            _generating.value = false
+            _line.value = commonLine(failure) ?: SeedphraseLine.GenerateFailed
+            return
+        }
+        session.hasSeedphrase { has ->
+            _generating.value = false
+            _line.value = when {
+                has == true -> SeedphraseLine.GenerateMade
+                // no copy can still run, and none made a phrase
+                has == false && failure?.inProgress != true -> SeedphraseLine.GenerateFailed
+                else -> SeedphraseLine.GenerateOutcomeUnknown
+            }
+            if (has == true) {
+                onUserChanged()
+            }
+        }
+    }
+
+    // classifies a call's error and holds the actions for as long as it asks
+    private fun hold(error: Exception) = classifier.classify(error).also { failure ->
+        holdUntilMillis = apiFailureHoldMillis(failure).takeIf { 0 < it }?.let { nowMillis() + it }
+    }
+
+    private fun commonLine(failure: ApiFailure?): SeedphraseLine? = when {
+        failure?.retryShortly == true -> SeedphraseLine.Busy
+        failure?.notSent == true -> SeedphraseLine.SignInAgain
+        else -> null
+    }
+
+    private fun answered(answer: SeedphraseAnswer, failed: SeedphraseLine) {
         when (answer) {
             is SeedphraseAnswer.Phrase -> _phrase.value = answer.seedphrase
-            is SeedphraseAnswer.Refused -> _line.value = SeedphraseLine.Words(answer.message ?: failed)
-            is SeedphraseAnswer.CallFailed -> _line.value = SeedphraseLine.Words(answer.error.message ?: failed)
-            SeedphraseAnswer.NoAnswer -> _line.value = SeedphraseLine.Words(failed)
-            SeedphraseAnswer.NoApi -> _line.value = SeedphraseLine.Words("Unable to connect. Please try again.")
+            // the server's words, else the action's own line
+            is SeedphraseAnswer.Refused -> _line.value = answer.message?.takeIf { it.isNotBlank() }?.let { SeedphraseLine.Words(it) } ?: failed
+            is SeedphraseAnswer.CallFailed -> _line.value = failed
+            SeedphraseAnswer.NoAnswer -> _line.value = failed
+            SeedphraseAnswer.NoApi -> _line.value = SeedphraseLine.NoApi
         }
     }
 }
