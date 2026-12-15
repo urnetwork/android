@@ -1250,6 +1250,7 @@
     <string name="product_updates_email_consent">We\'ll email product news and tips to this address once you confirm it from the link we send. Unsubscribe anytime.</string>
     <string name="product_updates_email_empty">Enter your email address to turn this on.</string>
     <string name="product_updates_email_failed">Couldn\'t save. Check your connection and try again.</string>
+    <string name="product_updates_email_outcome_unknown">We couldn\'t confirm the change. This shows what\'s saved.</string>
     <string name="product_updates_email_pending">Check %1$s and tap the link to confirm. Nothing is sent until you do.</string>
     <string name="product_updates_email_rate_limited">We\'ve sent several links already. Try again later.</string>
     <string name="product_updates_email_resend">Send the link again</string>

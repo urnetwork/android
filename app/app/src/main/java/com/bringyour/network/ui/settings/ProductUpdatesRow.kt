@@ -103,6 +103,12 @@ internal fun ProductUpdatesView.toRowState(): ProductUpdatesRowState = ProductUp
  * The line for a change's refusal (Sdk.ProductUpdatesEmailError*). Null for
  * none, and for an email login, after which the row only shows the server's
  * answer; a code this build has no words for reads as the change failing.
+ *
+ * The sdk's view controller re-reads the row when a change's outcome is
+ * unknown (android audit AND-9): a read that shows the change is no error,
+ * and one that doesn't is outcome_unknown, which says the row shows what's
+ * saved rather than that the change failed. not_sent and retry_shortly
+ * changed nothing.
  */
 @StringRes
 internal fun productUpdatesErrorTextId(errorCode: String): Int? = when (errorCode) {
@@ -110,6 +116,9 @@ internal fun productUpdatesErrorTextId(errorCode: String): Int? = when (errorCod
     Sdk.ProductUpdatesEmailErrorEmpty -> R.string.product_updates_email_empty
     Sdk.ProductUpdatesEmailErrorInvalid -> R.string.email_change_invalid_email
     Sdk.ProductUpdatesEmailErrorRateLimited -> R.string.product_updates_email_rate_limited
+    Sdk.ProductUpdatesEmailErrorOutcomeUnknown -> R.string.product_updates_email_outcome_unknown
+    Sdk.ProductUpdatesEmailErrorNotSent -> R.string.api_error_sign_in_again
+    Sdk.ProductUpdatesEmailErrorRetryShortly -> R.string.api_error_busy
     else -> R.string.product_updates_email_failed
 }
 
