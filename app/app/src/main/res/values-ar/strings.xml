@@ -453,6 +453,11 @@
     <string name="burner_archive">أرشفة</string>
     <string name="burner_attachment">مرفق</string>
     <string name="burner_attachments_coming">فتح المرفقات قريبًا.</string>
+    <string name="burner_autofill_choose">اختر بيانات تسجيل دخول لـ %1$s</string>
+    <string name="burner_autofill_fill">املأ باستخدام Burner</string>
+    <string name="burner_autofill_no_login">لا يحتوي Burner على بيانات تسجيل دخول لـ %1$s.</string>
+    <string name="burner_autofill_opening">جارٍ فتح Burner…</string>
+    <string name="burner_autofill_unavailable">لا يمكن لـ Burner الملء الآن. افتح URnetwork وحاول مرة أخرى.</string>
     <string name="burner_bad_address">تحقق من هذا العنوان: %1$s</string>
     <string name="burner_bcc">نسخة مخفية</string>
     <string name="burner_categories">الفئات</string>

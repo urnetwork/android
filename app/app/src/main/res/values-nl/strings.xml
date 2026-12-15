@@ -453,6 +453,11 @@
     <string name="burner_archive">Archiveren</string>
     <string name="burner_attachment">Bijlage</string>
     <string name="burner_attachments_coming">Bijlagen openen komt binnenkort.</string>
+    <string name="burner_autofill_choose">Kies een login voor %1$s</string>
+    <string name="burner_autofill_fill">Invullen met Burner</string>
+    <string name="burner_autofill_no_login">Burner heeft geen login voor %1$s.</string>
+    <string name="burner_autofill_opening">Burner openen…</string>
+    <string name="burner_autofill_unavailable">Burner kan nu niet invullen. Open URnetwork en probeer het opnieuw.</string>
     <string name="burner_bad_address">Controleer dit adres: %1$s</string>
     <string name="burner_bcc">Bcc</string>
     <string name="burner_categories">Categorieën</string>

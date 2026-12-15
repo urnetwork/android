@@ -453,6 +453,11 @@
     <string name="burner_archive">بایگانی کردن</string>
     <string name="burner_attachment">پیوست</string>
     <string name="burner_attachments_coming">باز کردن پیوست‌ها به‌زودی.</string>
+    <string name="burner_autofill_choose">یک ورود برای %1$s انتخاب کنید</string>
+    <string name="burner_autofill_fill">پر کردن با Burner</string>
+    <string name="burner_autofill_no_login">Burner هیچ ورودی برای %1$s ندارد.</string>
+    <string name="burner_autofill_opening">در حال باز کردن Burner…</string>
+    <string name="burner_autofill_unavailable">Burner الان نمی‌تواند پر کند. URnetwork را باز کنید و دوباره امتحان کنید.</string>
     <string name="burner_bad_address">این نشانی را بررسی کنید: %1$s</string>
     <string name="burner_bcc">رونوشت مخفی</string>
     <string name="burner_categories">دسته‌ها</string>

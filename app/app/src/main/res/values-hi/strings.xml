@@ -453,6 +453,11 @@
     <string name="burner_archive">संग्रहित करें</string>
     <string name="burner_attachment">अटैचमेंट</string>
     <string name="burner_attachments_coming">अटैचमेंट खोलना जल्द आ रहा है।</string>
+    <string name="burner_autofill_choose">%1$s के लिए लॉगिन चुनें</string>
+    <string name="burner_autofill_fill">Burner से भरें</string>
+    <string name="burner_autofill_no_login">Burner में %1$s के लिए कोई लॉगिन नहीं है।</string>
+    <string name="burner_autofill_opening">Burner खुल रहा है…</string>
+    <string name="burner_autofill_unavailable">Burner अभी नहीं भर सकता। URnetwork खोलें और फिर से कोशिश करें।</string>
     <string name="burner_bad_address">यह पता जाँचें: %1$s</string>
     <string name="burner_bcc">Bcc</string>
     <string name="burner_categories">श्रेणियाँ</string>

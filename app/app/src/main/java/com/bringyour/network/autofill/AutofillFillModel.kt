@@ -1,0 +1,381 @@
+package com.bringyour.network.autofill
+
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import com.bringyour.network.sidecar.SidecarAnswers
+import com.bringyour.network.sidecar.SidecarHostState
+import com.bringyour.network.ui.burner.BurnerCode
+import com.bringyour.network.ui.burner.BurnerFailure
+import com.bringyour.network.ui.burner.BurnerRead
+import com.bringyour.network.ui.burner.BurnerSchedule
+import com.bringyour.network.ui.burner.BurnerTimer
+
+/**
+ * What the fill asks of one open Sidecar's mail (the sdk's SidecarMailBook:
+ * State, Entry and Codes). Each answer comes once, on any thread.
+ */
+internal interface AutofillFillController {
+    // this sidecar's id: whose vault it is
+    val owner: String
+
+    // calls changed on any thread each time the sdk attaches a component to
+    // this Sidecar (AN-51), until close
+    fun watchComponents(changed: () -> Unit)
+
+    // the vault's logins, without their secrets
+    fun logins(answer: (BurnerRead<List<AutofillLogin>>) -> Unit)
+
+    // one login's username and password
+    fun secret(entryId: String, answer: (BurnerRead<AutofillSecret>) -> Unit)
+
+    // the one-time codes the core keeps
+    fun codes(answer: (BurnerRead<List<BurnerCode>>) -> Unit)
+
+    // ends its listeners; a call already made still answers, and is dropped
+    fun close()
+}
+
+/** One login as the chooser shows it: no secret. */
+data class AutofillChoice(val entryId: String, val title: String, val username: String)
+
+/** What a fill sets, by what each field takes. Never logged, and dropped once handed to the platform. */
+class AutofillFill(val values: Map<AutofillRole, String>) {
+    override fun toString(): String = "AutofillFill${values.keys}"
+}
+
+/** The fill's screen. */
+internal sealed interface AutofillFillUi {
+    // waiting for the app's Sidecar, its mail and the vault's logins
+    data object Waiting : AutofillFillUi
+
+    // more than one login for the site: the person picks one
+    data class Choosing(val choices: List<AutofillChoice>) : AutofillFillUi
+
+    // reading the chosen login
+    data object Reading : AutofillFillUi
+
+    // ready to hand to the platform, for the form's fields alone
+    data class Filled(val fill: AutofillFill) : AutofillFillUi
+
+    // the vault holds no login for the site
+    data object NoLogin : AutofillFillUi
+
+    // the sidecar did not open, or not in time: the host's words, if any
+    data class Unavailable(val message: String) : AutofillFillUi
+
+    // the sdk refused a read, with its code and its words for a person
+    data class Refused(val failure: BurnerFailure) : AutofillFillUi
+
+    // canceled, or handed over: nothing more happens
+    data object Ended : AutofillFillUi
+}
+
+/**
+ * One fill of one form, for one verified site (the activity Android starts
+ * when the person picks Fill with Burner). Main-thread confined;
+ * deterministic: no clock or thread of its own, so its test drives it over
+ * fakes.
+ *
+ * It waits for the app's Sidecar (open while the app shows, owner decision
+ * 197) and its mail, reads the vault's logins without their secrets, and
+ * keeps those for [site] alone: a login stored for exactly its host. With
+ * one it reads that one; with several the person picks. Only the chosen
+ * login's password is read, only when the form has a password field, and
+ * only its own one-time code is taken, never a message's code, which an
+ * address shares across sites. A login whose entry no longer names the site
+ * fills nothing. Each answer belongs to the Sidecar and the fill that asked:
+ * one that comes after the Sidecar changed, the wait ran out, the person
+ * canceled or the fill was handed over is dropped, so nothing late reaches
+ * the form.
+ */
+internal class AutofillFillModel<S : Any>(
+    private val site: AutofillSite,
+    private val roles: Set<AutofillRole>,
+    private val openController: (sidecar: S) -> AutofillFillController,
+    // runs the block on the main thread, after what is running there now
+    private val post: (() -> Unit) -> Unit,
+    private val schedule: BurnerSchedule,
+    private val nowMillis: () -> Long,
+    private val settings: AutofillSettings,
+) {
+    var ui: AutofillFillUi by mutableStateOf<AutofillFillUi>(AutofillFillUi.Waiting)
+        private set
+
+    private enum class Phase { WAITING, CHOOSING, READING, DONE }
+
+    private var phase = Phase.WAITING
+    private var started = false
+    private var host: SidecarHostState = SidecarHostState.Off
+    private var sidecar: S? = null
+    private var controller: AutofillFillController? = null
+
+    // counts up at each controller and at the end: an answer of an earlier one is dropped
+    private var generation = 0L
+    private var listing = false
+    private var mailMissing = false
+    private var listed: List<AutofillLogin> = emptyList()
+    private var timer: BurnerTimer? = null
+
+    /** Starts the wait. Once. */
+    fun start() {
+        if (started || phase == Phase.DONE) {
+            return
+        }
+        started = true
+        timer = schedule(settings.sidecarWaitMillis) {
+            if (phase == Phase.WAITING) {
+                end(AutofillFillUi.Unavailable(hostMessage()))
+            }
+        }
+        list()
+    }
+
+    /** Where the sidecar host stands. */
+    fun setHost(next: SidecarHostState) {
+        host = next
+        if (phase != Phase.WAITING) {
+            return
+        }
+        when (next) {
+            // nothing the wait would change
+            SidecarHostState.Revoked,
+            is SidecarHostState.Unavailable -> end(AutofillFillUi.Unavailable(hostMessage()))
+            else -> list()
+        }
+    }
+
+    /** The app's open Sidecar, or null with none. */
+    fun setSidecar(next: S?) {
+        if (sidecar === next) {
+            return
+        }
+        sidecar = next
+        closeController()
+        if (phase == Phase.CHOOSING || phase == Phase.READING) {
+            // what was listed is another Sidecar's: nothing of it fills
+            end(AutofillFillUi.Unavailable(""))
+            return
+        }
+        if (phase != Phase.WAITING || next == null) {
+            return
+        }
+        val opened = openController(next)
+        controller = opened
+        val openGeneration = generation
+        opened.watchComponents { post { if (openGeneration == generation) onComponentsChanged() } }
+        list()
+    }
+
+    /** The person picked a login of the chooser's. */
+    fun choose(entryId: String) {
+        if (phase != Phase.CHOOSING) {
+            return
+        }
+        listed.firstOrNull { it.entryId == entryId }?.let { read(it) }
+    }
+
+    /** The person canceled: nothing fills, and nothing late does. */
+    fun cancel() {
+        if (phase != Phase.DONE) {
+            end(AutofillFillUi.Ended)
+        } else if (ui is AutofillFillUi.Filled) {
+            ui = AutofillFillUi.Ended
+        }
+    }
+
+    /** The fill went to the platform: its values are dropped here. */
+    fun delivered() {
+        if (ui is AutofillFillUi.Filled) {
+            ui = AutofillFillUi.Ended
+        }
+    }
+
+    /** The screen is gone. */
+    fun close() {
+        cancel()
+        closeController()
+    }
+
+    private fun onComponentsChanged() {
+        if (mailMissing) {
+            list()
+        }
+    }
+
+    private fun mayRead(): Boolean = host == SidecarHostState.Online || host is SidecarHostState.Offline
+
+    private fun list() {
+        val opened = controller ?: return
+        if (!started || phase != Phase.WAITING || listing || !mayRead()) {
+            return
+        }
+        listing = true
+        mailMissing = false
+        val readGeneration = generation
+        opened.logins { answer -> post { onLogins(readGeneration, answer) } }
+    }
+
+    private fun onLogins(readGeneration: Long, answer: BurnerRead<List<AutofillLogin>>) {
+        if (readGeneration != generation || phase != Phase.WAITING) {
+            return
+        }
+        listing = false
+        val logins = when (answer) {
+            is BurnerRead.Failed -> {
+                if (answer.failure.code == BurnerFailure.CODE_NO_MAIL) {
+                    // the sdk attaches mail a moment after the Sidecar opens: its next attachment lists again
+                    mailMissing = true
+                } else {
+                    end(AutofillFillUi.Refused(shown(answer.failure)))
+                }
+                return
+            }
+            is BurnerRead.Ok -> answer.value
+        }
+        val forSite = logins.filter { login ->
+            autofillMatches(login.urls, site) && (roles != setOf(AutofillRole.CODE) || login.hasCode)
+        }
+        when {
+            forSite.isEmpty() -> end(AutofillFillUi.NoLogin)
+            settings.maxLoginCount < forSite.size ->
+                end(AutofillFillUi.Refused(BurnerFailure(CODE_TOO_MANY_LOGINS, "")))
+            forSite.size == 1 -> {
+                listed = forSite
+                read(forSite.single())
+            }
+            else -> {
+                listed = forSite
+                cancelTimer()
+                phase = Phase.CHOOSING
+                ui = AutofillFillUi.Choosing(forSite.map { AutofillChoice(it.entryId, it.title, it.username) })
+            }
+        }
+    }
+
+    private fun read(login: AutofillLogin) {
+        val opened = controller ?: return end(AutofillFillUi.Unavailable(""))
+        cancelTimer()
+        phase = Phase.READING
+        ui = AutofillFillUi.Reading
+        val readGeneration = generation
+        timer = schedule(settings.readWaitMillis) {
+            if (readGeneration == generation && phase == Phase.READING) {
+                end(AutofillFillUi.Unavailable(""))
+            }
+        }
+        if (AutofillRole.PASSWORD in roles && login.hasPassword) {
+            opened.secret(login.entryId) { answer -> post { onSecret(readGeneration, login, answer) } }
+        } else {
+            codesOrFinish(readGeneration, login, null)
+        }
+    }
+
+    private fun onSecret(readGeneration: Long, login: AutofillLogin, answer: BurnerRead<AutofillSecret>) {
+        if (readGeneration != generation || phase != Phase.READING) {
+            return
+        }
+        val secret = when (answer) {
+            is BurnerRead.Failed -> return end(AutofillFillUi.Refused(shown(answer.failure)))
+            is BurnerRead.Ok -> answer.value
+        }
+        if (secret.entryId != login.entryId || !autofillMatches(secret.urls, site)) {
+            // the login moved to another site since it was listed
+            return end(AutofillFillUi.Refused(BurnerFailure(CODE_SITE_CHANGED, "")))
+        }
+        codesOrFinish(readGeneration, login, secret)
+    }
+
+    private fun codesOrFinish(readGeneration: Long, login: AutofillLogin, secret: AutofillSecret?) {
+        val opened = controller
+        if (AutofillRole.CODE !in roles || !login.hasCode || opened == null) {
+            return finish(login, secret, null)
+        }
+        opened.codes { answer -> post { onCodes(readGeneration, login, secret, answer) } }
+    }
+
+    private fun onCodes(
+        readGeneration: Long,
+        login: AutofillLogin,
+        secret: AutofillSecret?,
+        answer: BurnerRead<List<BurnerCode>>,
+    ) {
+        if (readGeneration != generation || phase != Phase.READING) {
+            return
+        }
+        val codes = when (answer) {
+            is BurnerRead.Failed -> {
+                if (roles == setOf(AutofillRole.CODE)) {
+                    return end(AutofillFillUi.Refused(shown(answer.failure)))
+                }
+                // the sign-in fills without its code, which the person can still type
+                return finish(login, secret, null)
+            }
+            is BurnerRead.Ok -> answer.value
+        }
+        val now = nowMillis()
+        val code = codes.firstOrNull {
+            it.fromLogin && it.entryId == login.entryId && 0 < it.expiresMillis &&
+                settings.codeMinRemainingMillis <= it.expiresMillis - now
+        }
+        finish(login, secret, code?.code)
+    }
+
+    private fun finish(login: AutofillLogin, secret: AutofillSecret?, code: String?) {
+        val values = mutableMapOf<AutofillRole, String>()
+        if (AutofillRole.USERNAME in roles) {
+            (secret?.username ?: login.username).takeIf { it.isNotEmpty() }?.let { values[AutofillRole.USERNAME] = it }
+        }
+        if (AutofillRole.PASSWORD in roles) {
+            secret?.password?.takeIf { it.isNotEmpty() }?.let { values[AutofillRole.PASSWORD] = it }
+        }
+        if (AutofillRole.CODE in roles && code != null) {
+            values[AutofillRole.CODE] = code
+        }
+        if (values.isEmpty()) {
+            end(AutofillFillUi.Refused(BurnerFailure(CODE_NOTHING_TO_FILL, "")))
+        } else {
+            end(AutofillFillUi.Filled(AutofillFill(values)))
+        }
+    }
+
+    private fun end(next: AutofillFillUi) {
+        phase = Phase.DONE
+        generation += 1
+        listing = false
+        listed = emptyList()
+        cancelTimer()
+        closeController()
+        ui = next
+    }
+
+    private fun closeController() {
+        val closing = controller ?: return
+        controller = null
+        generation += 1
+        listing = false
+        closing.close()
+    }
+
+    private fun cancelTimer() {
+        timer?.cancel()
+        timer = null
+    }
+
+    private fun hostMessage(): String = (host as? SidecarHostState.Unavailable)?.message.orEmpty()
+
+    // an exception's words can quote what the sdk was reading: they are not shown
+    private fun shown(failure: BurnerFailure): BurnerFailure =
+        if (failure.code == SidecarAnswers.CODE_ERROR) failure.copy(message = "") else failure
+
+    companion object {
+        // the app's own codes for a fill that stopped
+        const val CODE_TOO_MANY_LOGINS = "autofill_too_many_logins"
+        const val CODE_SITE_CHANGED = "autofill_site_changed"
+        const val CODE_NOTHING_TO_FILL = "autofill_nothing_to_fill"
+    }
+}
+
+/** Each field of [form] with the value [fill] has for what it takes; a field with none is left alone. */
+fun <K : Any> autofillValues(form: AutofillForm<K>, fill: AutofillFill): Map<K, String> =
+    form.fields.mapNotNull { field -> fill.values[field.role]?.let { field.id to it } }.toMap()

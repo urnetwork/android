@@ -453,6 +453,11 @@
     <string name="burner_archive">เก็บถาวร</string>
     <string name="burner_attachment">ไฟล์แนบ</string>
     <string name="burner_attachments_coming">การเปิดไฟล์แนบจะมาเร็ว ๆ นี้</string>
+    <string name="burner_autofill_choose">เลือกข้อมูลเข้าสู่ระบบสำหรับ %1$s</string>
+    <string name="burner_autofill_fill">กรอกด้วย Burner</string>
+    <string name="burner_autofill_no_login">Burner ไม่มีข้อมูลเข้าสู่ระบบสำหรับ %1$s</string>
+    <string name="burner_autofill_opening">กำลังเปิด Burner…</string>
+    <string name="burner_autofill_unavailable">Burner กรอกข้อมูลไม่ได้ในตอนนี้ เปิด URnetwork แล้วลองอีกครั้ง</string>
     <string name="burner_bad_address">ตรวจสอบที่อยู่นี้: %1$s</string>
     <string name="burner_bcc">สำเนาลับ</string>
     <string name="burner_categories">หมวดหมู่</string>

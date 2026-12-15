@@ -530,6 +530,11 @@ class MainApplication : Application(), Configuration.Provider {
     @Inject
     lateinit var sidecarSearchHost: com.bringyour.network.sidecar.SidecarSearchHost
 
+    // enables Burner's autofill service while the sidecar gate is open and
+    // disables it as the gate closes; with the gate closed there is none
+    @Inject
+    lateinit var autofillServiceSwitch: com.bringyour.network.autofill.AutofillServiceSwitch
+
     var vpnRequestStart: Boolean = false
         private set
 
@@ -1576,6 +1581,7 @@ class MainApplication : Application(), Configuration.Provider {
         sidecarHost.start()
         // after the host, so it reports a background before the host closes the Sidecar
         sidecarSearchHost.start()
+        autofillServiceSwitch.start()
 
         // The mobile network's country, followed from here: its first report
         // came before the network space manager built its spaces

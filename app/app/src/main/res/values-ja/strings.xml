@@ -453,6 +453,11 @@
     <string name="burner_archive">アーカイブする</string>
     <string name="burner_attachment">添付ファイル</string>
     <string name="burner_attachments_coming">添付ファイルを開く機能は近日対応予定です。</string>
+    <string name="burner_autofill_choose">%1$s のログインを選択</string>
+    <string name="burner_autofill_fill">Burner で入力</string>
+    <string name="burner_autofill_no_login">Burner に %1$s のログインはありません。</string>
+    <string name="burner_autofill_opening">Burner を開いています…</string>
+    <string name="burner_autofill_unavailable">Burner は今は入力できません。URnetwork を開いてもう一度お試しください。</string>
     <string name="burner_bad_address">このアドレスを確認してください: %1$s</string>
     <string name="burner_bcc">Bcc</string>
     <string name="burner_categories">カテゴリ</string>

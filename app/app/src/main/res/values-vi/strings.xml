@@ -453,6 +453,11 @@
     <string name="burner_archive">Lưu trữ</string>
     <string name="burner_attachment">Tệp đính kèm</string>
     <string name="burner_attachments_coming">Sắp có tính năng mở tệp đính kèm.</string>
+    <string name="burner_autofill_choose">Chọn thông tin đăng nhập cho %1$s</string>
+    <string name="burner_autofill_fill">Điền bằng Burner</string>
+    <string name="burner_autofill_no_login">Burner không có thông tin đăng nhập cho %1$s.</string>
+    <string name="burner_autofill_opening">Đang mở Burner…</string>
+    <string name="burner_autofill_unavailable">Burner không thể điền lúc này. Hãy mở URnetwork rồi thử lại.</string>
     <string name="burner_bad_address">Kiểm tra địa chỉ này: %1$s</string>
     <string name="burner_bcc">Bcc</string>
     <string name="burner_categories">Danh mục</string>

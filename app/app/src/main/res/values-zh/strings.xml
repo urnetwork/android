@@ -453,6 +453,11 @@
     <string name="burner_archive">归档</string>
     <string name="burner_attachment">附件</string>
     <string name="burner_attachments_coming">即将支持打开附件。</string>
+    <string name="burner_autofill_choose">选择 %1$s 的登录信息</string>
+    <string name="burner_autofill_fill">使用 Burner 填充</string>
+    <string name="burner_autofill_no_login">Burner 中没有 %1$s 的登录信息。</string>
+    <string name="burner_autofill_opening">正在打开 Burner…</string>
+    <string name="burner_autofill_unavailable">Burner 现在无法填充。请打开 URnetwork 后重试。</string>
     <string name="burner_bad_address">请检查此地址：%1$s</string>
     <string name="burner_bcc">密送</string>
     <string name="burner_categories">类别</string>

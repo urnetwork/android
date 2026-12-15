@@ -453,6 +453,11 @@
     <string name="burner_archive">Archivovat</string>
     <string name="burner_attachment">Příloha</string>
     <string name="burner_attachments_coming">Otevírání příloh přijde brzy.</string>
+    <string name="burner_autofill_choose">Vyberte přihlášení pro %1$s</string>
+    <string name="burner_autofill_fill">Vyplnit pomocí Burner</string>
+    <string name="burner_autofill_no_login">Burner nemá žádné přihlášení pro %1$s.</string>
+    <string name="burner_autofill_opening">Otevírání Burner…</string>
+    <string name="burner_autofill_unavailable">Burner teď nemůže vyplňovat. Otevřete URnetwork a zkuste to znovu.</string>
     <string name="burner_bad_address">Zkontrolujte tuto adresu: %1$s</string>
     <string name="burner_bcc">Skrytá kopie</string>
     <string name="burner_categories">Kategorie</string>

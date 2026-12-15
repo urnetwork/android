@@ -296,6 +296,33 @@
 
         </service>
 
+        <!-- Burner as Android's autofill service (B8, QD-1705): declared
+             disabled, and enabled only while the sidecar gate is open
+             (autofill/AutofillServiceSwitch), so a build whose gate stays
+             closed offers no autofill service. Its one entry's
+             authentication is BurnerAutofillActivity, which only the
+             service's PendingIntent starts. -->
+        <service
+            android:name=".autofill.BurnerAutofillService"
+            android:enabled="false"
+            android:exported="true"
+            android:label="@string/tab_burner"
+            android:permission="android.permission.BIND_AUTOFILL_SERVICE">
+            <intent-filter>
+                <action android:name="android.service.autofill.AutofillService" />
+            </intent-filter>
+            <meta-data
+                android:name="android.autofill"
+                android:resource="@xml/autofill_service" />
+        </service>
+
+        <activity
+            android:name=".autofill.BurnerAutofillActivity"
+            android:exported="false"
+            android:excludeFromRecents="true"
+            android:taskAffinity=""
+            android:windowSoftInputMode="adjustResize" />
+
         <service
             android:name=".QuickConnectTileService"
             android:exported="true"

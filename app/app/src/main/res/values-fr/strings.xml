@@ -453,6 +453,11 @@
     <string name="burner_archive">Archiver</string>
     <string name="burner_attachment">Pièce jointe</string>
     <string name="burner_attachments_coming">L’ouverture des pièces jointes arrive bientôt.</string>
+    <string name="burner_autofill_choose">Choisissez un identifiant pour %1$s</string>
+    <string name="burner_autofill_fill">Remplir avec Burner</string>
+    <string name="burner_autofill_no_login">Burner n’a aucun identifiant pour %1$s.</string>
+    <string name="burner_autofill_opening">Ouverture de Burner…</string>
+    <string name="burner_autofill_unavailable">Burner ne peut pas remplir pour le moment. Ouvrez URnetwork et réessayez.</string>
     <string name="burner_bad_address">Vérifiez cette adresse : %1$s</string>
     <string name="burner_bcc">Cci</string>
     <string name="burner_categories">Catégories</string>

@@ -453,6 +453,11 @@
     <string name="burner_archive">Αρχειοθέτηση</string>
     <string name="burner_attachment">Συνημμένο</string>
     <string name="burner_attachments_coming">Το άνοιγμα συνημμένων έρχεται σύντομα.</string>
+    <string name="burner_autofill_choose">Επιλέξτε στοιχεία σύνδεσης για το %1$s</string>
+    <string name="burner_autofill_fill">Συμπλήρωση με το Burner</string>
+    <string name="burner_autofill_no_login">Το Burner δεν έχει στοιχεία σύνδεσης για το %1$s.</string>
+    <string name="burner_autofill_opening">Άνοιγμα του Burner…</string>
+    <string name="burner_autofill_unavailable">Το Burner δεν μπορεί να συμπληρώσει τώρα. Ανοίξτε το URnetwork και δοκιμάστε ξανά.</string>
     <string name="burner_bad_address">Ελέγξτε αυτή τη διεύθυνση: %1$s</string>
     <string name="burner_bcc">Κρυφή κοιν.</string>
     <string name="burner_categories">Κατηγορίες</string>

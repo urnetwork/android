@@ -453,6 +453,11 @@
     <string name="burner_archive">Arquivar</string>
     <string name="burner_attachment">Anexo</string>
     <string name="burner_attachments_coming">Abrir anexos chega em breve.</string>
+    <string name="burner_autofill_choose">Escolha um início de sessão para %1$s</string>
+    <string name="burner_autofill_fill">Preencher com o Burner</string>
+    <string name="burner_autofill_no_login">O Burner não tem nenhum início de sessão para %1$s.</string>
+    <string name="burner_autofill_opening">A abrir o Burner…</string>
+    <string name="burner_autofill_unavailable">O Burner não consegue preencher agora. Abra o URnetwork e tente novamente.</string>
     <string name="burner_bad_address">Verifique este endereço: %1$s</string>
     <string name="burner_bcc">Bcc</string>
     <string name="burner_categories">Categorias</string>
