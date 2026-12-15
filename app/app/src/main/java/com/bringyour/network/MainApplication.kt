@@ -562,7 +562,6 @@ class MainApplication : Application(), Configuration.Provider {
     private var vpnStartAttemptGeneration: Long = 0
     private var vpnStartAdoptionWatchdog: Runnable? = null
     private var vpnStartRetryRunnable: Runnable? = null
-    private var vpnStartFailureCount: Int = 0
     // SDK state changes arrive in bursts for one logical connect transition.
     // Coalesce them on the main looper and make the service start idempotent.
     private var vpnServiceUpdatePosted: Boolean = false
@@ -632,8 +631,39 @@ class MainApplication : Application(), Configuration.Provider {
     // Timing lives on these settings, with the shipped values as defaults;
     // nothing in the recovery or tunnel path reads a timing constant.
     private val tunnelRecoveryPolicy = TunnelRecoveryPolicy(TunnelRecoverySettings())
-    /** Read by MainService for its TUN retries and here for the Always-on connect retry. */
+    /** Read by MainService for the Always-on guard's retries and here for the Always-on connect retry. */
     internal val vpnTunnelTimingSettings = VpnTunnelTimingSettings()
+
+    /**
+     * The pace at which the app starts the VPN again on its own, the rule
+     * every app shares (the sdk's TunnelStartBackoff): a start that does not
+     * stay connected for minutes is a failure, and each failure in a row makes
+     * the next start wait longer, while the VPN stays wanted and is never
+     * disconnected for the user. One for both restart loops, the service start
+     * retry here and MainService's tunnel retry, since one stop is seen by
+     * both. Each loop had reset its count on every start Android accepted, so
+     * a tunnel that stopped as it started was retried at the first, shortest
+     * step forever.
+     *
+     * The app notes what it does and sees (noteTunnelStart, noteTunnelConnected,
+     * noteTunnelStopped, the user's intent at each reconcile, the user's
+     * Reconnect), and waits tunnelStartDelayMillis before a start it makes on
+     * its own. Made at the first start or intent noted, always after the sdk
+     * has loaded: before first unlock no sdk object may load, and the notes a
+     * guard-only service makes then find nothing to do. Main thread.
+     */
+    private val tunnelStartBackoffLazy = lazy { Sdk.newTunnelStartBackoffWithDefaults() }
+    private val tunnelStartBackoff: com.bringyour.sdk.TunnelStartBackoff by tunnelStartBackoffLazy
+    // the connect request at the last reconcile, to see the user's connect
+    private var tunnelStartConnectRequested = false
+    private val tunnelKeepsStoppingState = kotlinx.coroutines.flow.MutableStateFlow(false)
+
+    /**
+     * Whether the VPN keeps stopping as it starts (TunnelStartBackoff.failing):
+     * the connect screen says so in place of its lost-tunnel line, beside the
+     * Reconnect that starts it now.
+     */
+    val tunnelKeepsStopping: kotlinx.coroutines.flow.StateFlow<Boolean> = tunnelKeepsStoppingState
     private var pendingTransportRecovery: Runnable? = null
     private var pendingWakeStart: Runnable? = null
     private var pendingWakeHealthAudit: Runnable? = null
@@ -2784,19 +2814,26 @@ class MainApplication : Application(), Configuration.Provider {
      * provider card's idle reason.
      */
     private fun updateProvidePaused() {
-        val decision = providePauseDecision(
-            ProvidePauseFacts(
-                networkAvailable = provideNetworkAvailable,
-                powerSave = powerSaveMode,
-                charging = provideBattery.charging,
-                batteryPct = provideBattery.batteryPct,
-                mode = providePauseState.powerMode.value,
-            )
+        val facts = ProvidePauseFacts(
+            networkAvailable = provideNetworkAvailable,
+            powerSave = powerSaveMode,
+            charging = provideBattery.charging,
+            batteryPct = provideBattery.batteryPct,
+            mode = providePauseState.powerMode.value,
         )
+        val decision = providePauseDecision(facts)
         if (providePauseState.decision.value != decision) {
+            // whether this device provides at all leads the line: the pause is
+            // decided whatever the provide mode (providePauseLogLine)
+            val currentDevice = device
             Log.i(
                 TAG,
-                "provide pause paused=${decision.paused} reason=${decision.reason} network=$provideNetworkAvailable powerSave=$powerSaveMode charging=${provideBattery.charging} battery=${provideBattery.batteryPct} mode=${providePauseState.powerMode.value}",
+                providePauseLogLine(
+                    provideControlMode = currentDevice?.provideControlMode,
+                    provideMode = currentDevice?.provideMode ?: Sdk.ProvideModeNone,
+                    decision = decision,
+                    facts = facts,
+                ),
             )
         }
         providePauseState.publishDecision(decision)
@@ -3622,7 +3659,9 @@ class MainApplication : Application(), Configuration.Provider {
         )
         val routeLocal = device.routeLocal
 
-        if (systemAlwaysOnVpn || vpnServiceRequired(provideEnabled, connectEnabled, routeLocal)) {
+        val wanted = systemAlwaysOnVpn || vpnServiceRequired(provideEnabled, connectEnabled, routeLocal)
+        noteTunnelStartWanted(wanted, connectRequested = connectEnabled)
+        if (wanted) {
             startVpnService()
         } else {
             stopVpnService()
@@ -3641,6 +3680,15 @@ class MainApplication : Application(), Configuration.Provider {
         if (serviceActive || vpnStartPending) {
             // starting or running: nothing to ask Android
             launchVpnService(vpnPermissionRequired = false)
+            return
+        }
+        // A start the app makes on its own waits out the restart pace
+        // (tunnelStartBackoff), through the start retry, so a started Activity
+        // still supplies the foreground-service start exemption. The user's
+        // connect and Reconnect start the pace over first, so theirs start now.
+        if (0 < tunnelStartDelayMillis()) {
+            vpnRequestStart = true
+            scheduleVpnStartRetry()
             return
         }
         // A cold start asks Android whether this app is still the prepared
@@ -3672,11 +3720,11 @@ class MainApplication : Application(), Configuration.Provider {
                 )
             ) {
                 VpnServiceLaunchDecision.ALREADY_RUNNING -> {
-                    cancelVpnStartRetry(resetFailureCount = service?.get() != null)
+                    cancelVpnStartRetry()
                     service?.get()?.onDeviceAvailable()
                 }
                 VpnServiceLaunchDecision.REQUEST_VPN_PERMISSION -> {
-                    cancelVpnStartRetry(resetFailureCount = false)
+                    cancelVpnStartRetry()
                     // declined, and no connect requested since: the app's own
                     // start does not ask again (vpnPermissionDeclined)
                     val connectRequested = device?.let {
@@ -3692,10 +3740,14 @@ class MainApplication : Application(), Configuration.Provider {
                 VpnServiceLaunchDecision.START_FOREGROUND -> {
                     // Every live VPN is an FGS on API 26+. POST_NOTIFICATIONS
                     // controls drawer visibility only and must never gate this.
-                    cancelVpnStartRetry(resetFailureCount = false)
+                    cancelVpnStartRetry()
                     serviceActive = true
                     vpnRequestStart = false
                     vpnStartPending = true
+                    // the app starts the VPN: a run judged by how long its
+                    // tunnel stays up, or a failure if the service never runs
+                    // (vpnServiceDidNotStart)
+                    noteTunnelStart()
                     val vpnIntent = Intent(this, MainService::class.java).apply {
                         putExtra("source", "app")
                         putExtra("command_version", VPN_SERVICE_COMMAND_VERSION)
@@ -3760,6 +3812,7 @@ class MainApplication : Application(), Configuration.Provider {
         Log.e(TAG, "Unable to prepare VPN service start: ${e.message}", e)
         vpnStartPending = false
         vpnRequestStart = true
+        noteTunnelStartFailed()
         scheduleVpnStartRetry()
     }
 
@@ -3776,6 +3829,9 @@ class MainApplication : Application(), Configuration.Provider {
         }
         if (device == null) return
 
+        // the user asks for a start now: the restart pace starts over, so
+        // neither the service start nor the tunnel's rebuild waits it out
+        resetTunnelStartBackoff()
         // VpnService.prepare off the main thread, as for a start
         vpnStartPrepare.ask { answer ->
             if (device == null) return@ask
@@ -3800,7 +3856,7 @@ class MainApplication : Application(), Configuration.Provider {
                 )
             ) {
                 VpnServiceLaunchDecision.REQUEST_VPN_PERMISSION -> {
-                    cancelVpnStartRetry(resetFailureCount = false)
+                    cancelVpnStartRetry()
                     vpnRequestStart = true
                     vpnRequestStartListener?.invoke()
                 }
@@ -3810,7 +3866,7 @@ class MainApplication : Application(), Configuration.Provider {
                         // a start in flight adopts the device when it lands
                         startVpnService()
                     } else {
-                        cancelVpnStartRetry(resetFailureCount = true)
+                        cancelVpnStartRetry()
                         running.rebuildTunnelNow("user-reconnect")
                     }
                 }
@@ -3857,12 +3913,13 @@ class MainApplication : Application(), Configuration.Provider {
      * has a started Activity. If the app is backgrounded, retain
      * [vpnRequestStart] and let MainActivity.onStart use the next real
      * user-visible eligibility window instead of repeatedly violating Android's
-     * background-start restriction.
+     * background-start restriction. The wait is the restart pace's
+     * (tunnelStartBackoff), with the failure or stop that asked for the retry
+     * already noted.
      */
     private fun scheduleVpnStartRetry() {
         vpnStartRetryRunnable?.let(mainHandler::removeCallbacks)
-        val delayMillis = vpnServiceStartRetryDelayMillis(vpnStartFailureCount)
-        if (vpnStartFailureCount < Int.MAX_VALUE) vpnStartFailureCount += 1
+        val delayMillis = tunnelStartDelayMillis()
         lateinit var retry: Runnable
         retry = Runnable {
             if (vpnStartRetryRunnable !== retry) return@Runnable
@@ -3879,14 +3936,11 @@ class MainApplication : Application(), Configuration.Provider {
             ) {
                 return@Runnable
             }
-            Log.i(
-                TAG,
-                "Retrying VPN foreground service after failure delayMillis=$delayMillis " +
-                    "failureCount=$vpnStartFailureCount",
-            )
+            Log.i(TAG, "Retrying VPN foreground service after failure delayMillis=$delayMillis")
             runCatching { retryListener?.invoke() }
                 .onFailure {
                     Log.e(TAG, "Unable to request VPN foreground retry: ${it.message}", it)
+                    noteTunnelStartFailed()
                     scheduleVpnStartRetry()
                 }
         }
@@ -3894,10 +3948,79 @@ class MainApplication : Application(), Configuration.Provider {
         mainHandler.postDelayed(retry, delayMillis)
     }
 
-    private fun cancelVpnStartRetry(resetFailureCount: Boolean = true) {
+    private fun cancelVpnStartRetry() {
         vpnStartRetryRunnable?.let(mainHandler::removeCallbacks)
         vpnStartRetryRunnable = null
-        if (resetFailureCount) vpnStartFailureCount = 0
+    }
+
+    /**
+     * The user's intent for the VPN, at each reconcile: a change starts the
+     * restart pace over, and so does the user's connect while the VPN already
+     * runs for another reason (provide, the kill switch), so it starts now.
+     */
+    private fun noteTunnelStartWanted(wanted: Boolean, connectRequested: Boolean) {
+        val connectAsked = connectRequested && !tunnelStartConnectRequested
+        tunnelStartConnectRequested = connectRequested
+        // not made yet: nothing was started, and it starts unwanted
+        if (!wanted && !tunnelStartBackoffLazy.isInitialized()) return
+        if (connectAsked) tunnelStartBackoff.reset()
+        tunnelStartBackoff.setWanted(wanted)
+        publishTunnelKeepsStopping()
+    }
+
+    /** The user asked for a start now (their Reconnect). */
+    private fun resetTunnelStartBackoff() {
+        if (!tunnelStartBackoffLazy.isInitialized()) return
+        tunnelStartBackoff.reset()
+        publishTunnelKeepsStopping()
+    }
+
+    /**
+     * The app starts the VPN: the service here, or MainService the tunnel
+     * again after a stop. A run, judged when it stops. Main thread.
+     */
+    internal fun noteTunnelStart() {
+        tunnelStartBackoff.started(System.currentTimeMillis())
+        publishTunnelKeepsStopping()
+    }
+
+    /**
+     * The tunnel is up (MainService): its interface is established and its
+     * packet flow runs. Repeats are no-ops. Main thread.
+     */
+    internal fun noteTunnelConnected() {
+        if (!tunnelStartBackoffLazy.isInitialized()) return
+        tunnelStartBackoff.connected(System.currentTimeMillis())
+        publishTunnelKeepsStopping()
+    }
+
+    /**
+     * The tunnel stopped: its packet flow ended, a start failed, or the
+     * service stopped. Repeats are no-ops. Nothing to end before any start was
+     * noted, which also keeps a guard-only service before first unlock off the
+     * sdk. Main thread.
+     */
+    internal fun noteTunnelStopped() {
+        if (!tunnelStartBackoffLazy.isInitialized()) return
+        tunnelStartBackoff.stopped(System.currentTimeMillis())
+        publishTunnelKeepsStopping()
+    }
+
+    /** A start that ended before any service ran: one more failure in a row. Main thread. */
+    private fun noteTunnelStartFailed() {
+        noteTunnelStart()
+        noteTunnelStopped()
+    }
+
+    /** How long a start the app makes on its own waits, in milliseconds; 0 starts now. Main thread. */
+    internal fun tunnelStartDelayMillis(): Long {
+        // not made yet: nothing has failed
+        if (!tunnelStartBackoffLazy.isInitialized()) return 0L
+        return tunnelStartBackoff.startDelayMillis(System.currentTimeMillis())
+    }
+
+    private fun publishTunnelKeepsStopping() {
+        tunnelKeepsStoppingState.value = tunnelStartBackoff.failing(System.currentTimeMillis())
     }
 
     /** Called from the earliest service callback, before command admission. */
@@ -3907,7 +4030,7 @@ class MainApplication : Application(), Configuration.Provider {
             return
         }
         cancelVpnStartAdoptionWatchdog()
-        cancelVpnStartRetry(resetFailureCount = false)
+        cancelVpnStartRetry()
         vpnStartPending = false
     }
 
@@ -3927,6 +4050,8 @@ class MainApplication : Application(), Configuration.Provider {
         serviceActive = false
         vpnStartPending = false
         vpnRequestStart = retryRequested
+        // the start launchVpnService noted did not run
+        noteTunnelStopped()
         if (retryRequested) {
             scheduleVpnStartRetry()
         } else {
@@ -4680,6 +4805,9 @@ class MainApplication : Application(), Configuration.Provider {
     }
 
     private fun stopVpnService() {
+        // the app no longer wants the VPN (a sign-out too): the stop below is
+        // not a failure, and the next start begins the restart pace over
+        noteTunnelStartWanted(wanted = false, connectRequested = false)
         cancelVpnStartAdoptionWatchdog()
         cancelVpnStartRetry()
         // a start's or a reconnect's prepare in flight: its answer starts nothing
@@ -4718,12 +4846,16 @@ class MainApplication : Application(), Configuration.Provider {
     /**
      * MainService calls this when Android (or an internal tunnel failure)
      * destroys the active instance. Clear optimistic start state so the
-     * tunnel-change listener can actually restart it.
+     * tunnel-change listener can actually restart it, at the restart pace: a
+     * service that stops as it starts is started again less and less often
+     * (startVpnService, scheduleVpnStartRetry).
      */
     fun vpnServiceDidStop(stoppedService: MainService) {
         if (service?.get() != stoppedService) {
             return
         }
+        // the service stopping ends its run, before the retry waits by it
+        noteTunnelStopped()
         // Capture durable app intent before clearing the adopted instance. An
         // OEM can destroy an adopted service before a PacketFlow ever flips
         // tunnelStarted, so relying only on that SDK listener leaves no event

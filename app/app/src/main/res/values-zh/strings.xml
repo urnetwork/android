@@ -1796,6 +1796,7 @@
     <string name="vless_short_id">短 ID</string>
     <string name="vless_user_id">用户 ID（UUID）</string>
     <string name="vpn_notification_protected">受保护 · %1$s</string>
+    <string name="vpn_tunnel_keeps_stopping">VPN 每次启动都会停止。URnetwork 会继续尝试，但频率降低。</string>
     <string name="wait_for_refresh">等待更新</string>
     <string name="waiting_for_this_exit_through_extender">正在通过扩展器 %1$s 等待此出口。</string>
     <string name="wallet">钱包</string>

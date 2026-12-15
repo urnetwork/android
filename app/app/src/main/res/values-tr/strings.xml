@@ -1796,6 +1796,7 @@
     <string name="vless_short_id">Kısa kimlik</string>
     <string name="vless_user_id">Kullanıcı kimliği (UUID)</string>
     <string name="vpn_notification_protected">Korunuyor · %1$s</string>
+    <string name="vpn_tunnel_keeps_stopping">VPN her başlatıldığında duruyor. URnetwork daha seyrek olarak denemeye devam edecek.</string>
     <string name="wait_for_refresh">Yenilenmeyi bekle</string>
     <string name="waiting_for_this_exit_through_extender">%1$s adresli genişletici üzerinden bu çıkış bekleniyor.</string>
     <string name="wallet">Cüzdan</string>

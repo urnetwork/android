@@ -227,7 +227,9 @@ import com.bringyour.network.ui.theme.DarkURColors
     private var tunnelRetryKind: TunnelRetryKind? = null
     private var tunnelRetryConfiguration: VpnPacketFlowConfiguration? = null
     private var tunnelRetryRunnable: Runnable? = null
-    private var tunnelRetryFailureCount = 0
+    // the Always-on guard's failures in a row (alwaysOnGuardRetryDelayMillis);
+    // the tunnel's own restarts follow the app's TunnelStartBackoff
+    private var alwaysOnGuardRetryFailureCount = 0
 
         private var offline: Boolean = false
 
@@ -593,10 +595,10 @@ import com.bringyour.network.ui.theme.DarkURColors
     /**
      * The user's Reconnect (MainApplication.reconnectVpnService): rebuild the
      * tunnel now. reconcilePfd defers a rebuild to a scheduled TUN retry, whose
-     * backoff reaches 30 s after a few failed establishes, so a Reconnect tapped
+     * backoff reaches minutes after a few failed starts, so a Reconnect tapped
      * during it did nothing (support inbox 7814). The user asking is new
-     * information: the backoff and its failure count start over, and the rebuild
-     * runs on this call.
+     * information: the app's TunnelStartBackoff starts over (the caller resets
+     * it), the scheduled retry is dropped, and the rebuild runs on this call.
      */
     fun rebuildTunnelNow(reason: String) {
         if (Looper.myLooper() != mainLooper) {
@@ -607,6 +609,9 @@ import com.bringyour.network.ui.theme.DarkURColors
         if (stopping || app.service?.get() !== this) return
         Log.i(TAG, "[service] tunnel rebuild requested reason=$reason")
         cancelTunnelRetry(resetFailureCount = true)
+        // a tunnel that is down is started again by this rebuild; one that is
+        // up is only reconfigured, if at all, and its run goes on
+        if (packetFlow?.isActive() != true) app.noteTunnelStart()
         attachToCurrentDevice()
         reconcilePfd()
     }
@@ -679,6 +684,9 @@ import com.bringyour.network.ui.theme.DarkURColors
             tunnelRetryConfiguration != desired
         ) {
             cancelTunnelRetry()
+            // the retry's start, brought forward by the change: a tunnel that
+            // is down starts with the establish below, and its run is judged
+            if (packetFlow?.isActive() != true) app.noteTunnelStart()
         }
         if (vpnPacketFlowNeedsRebuild(
                 packetFlow?.isActive() ?: false,
@@ -711,11 +719,25 @@ import com.bringyour.network.ui.theme.DarkURColors
         }
         if (tunnelRetryRunnable != null) return
 
-        val delayMillis = tunnelRetryDelayMillis(
-            (application as MainApplication).vpnTunnelTimingSettings,
-            tunnelRetryFailureCount,
-        )
-        if (tunnelRetryFailureCount < Int.MAX_VALUE) tunnelRetryFailureCount += 1
+        val delayMillis = when (kind) {
+            TunnelRetryKind.ALWAYS_ON_GUARD -> {
+                // before first unlock no sdk object may load: the guard keeps
+                // its own steps (VpnTunnelTimingSettings)
+                alwaysOnGuardRetryDelayMillis(
+                    (application as MainApplication).vpnTunnelTimingSettings,
+                    alwaysOnGuardRetryFailureCount,
+                ).also {
+                    if (alwaysOnGuardRetryFailureCount < Int.MAX_VALUE) alwaysOnGuardRetryFailureCount += 1
+                }
+            }
+            // The app's TunnelStartBackoff, with the stop or failure that asked
+            // for this retry already noted: a tunnel that stops as it starts
+            // waits longer each time (from 5 s to 5 min), and is never given up
+            // while the service runs. A first stop after a run that stayed up
+            // (a network change, a transient rebuild failure) still waits 0, so
+            // that path stays as fast as the 250 ms step it replaces.
+            TunnelRetryKind.CONFIGURATION -> (application as MainApplication).tunnelStartDelayMillis()
+        }
         val retryDevice = boundDevice
         lateinit var runnable: Runnable
         runnable = Runnable {
@@ -733,6 +755,9 @@ import com.bringyour.network.ui.theme.DarkURColors
                     }
                 }
                 TunnelRetryKind.CONFIGURATION -> {
+                    // the app starts the tunnel again on its own, after the
+                    // stop or failure that scheduled this retry
+                    app.noteTunnelStart()
                     if (boundDevice !== retryDevice || configuration == null) {
                         cancelTunnelRetry()
                         reconcilePfd()
@@ -751,18 +776,18 @@ import com.bringyour.network.ui.theme.DarkURColors
         tunnelRetryRunnable = runnable
         Log.i(
             TAG,
-            "[service] scheduling TUN retry kind=$kind failure=$tunnelRetryFailureCount " +
-                "delayMillis=$delayMillis reason=$reason",
+            "[service] scheduling TUN retry kind=$kind delayMillis=$delayMillis reason=$reason",
         )
         mainHandler.postDelayed(runnable, delayMillis)
     }
 
+    /** Drops a scheduled retry; [resetFailureCount] starts the guard's steps over. */
     private fun cancelTunnelRetry(resetFailureCount: Boolean = true) {
         tunnelRetryRunnable?.let(mainHandler::removeCallbacks)
         tunnelRetryRunnable = null
         tunnelRetryKind = null
         tunnelRetryConfiguration = null
-        if (resetFailureCount) tunnelRetryFailureCount = 0
+        if (resetFailureCount) alwaysOnGuardRetryFailureCount = 0
     }
 
     private fun updatePfd(configuration: VpnPacketFlowConfiguration) {
@@ -843,6 +868,8 @@ import com.bringyour.network.ui.theme.DarkURColors
         }
         val pfd = answer.getOrElse { e ->
             Log.i(TAG, "[service]WARNING tunnel handover failed; retaining the existing interface: ${e.message}")
+            // a failed start, so that a start that keeps failing backs off
+            app.noteTunnelStopped()
             scheduleTunnelRetry(
                 TunnelRetryKind.CONFIGURATION,
                 configuration,
@@ -860,6 +887,12 @@ import com.bringyour.network.ui.theme.DarkURColors
                             packetFlow = null
                             if (app.service?.get() == this@MainService) {
                                 device.tunnelStarted = false
+                                // the tunnel stopped on its own: noted before
+                                // the retry, which waits by it. A flow that
+                                // ended as it started was retried at the first
+                                // 250 ms step forever, because each establish
+                                // that came up had reset the count
+                                app.noteTunnelStopped()
                                 scheduleTunnelRetry(
                                     TunnelRetryKind.CONFIGURATION,
                                     desiredTunnelConfiguration(),
@@ -872,6 +905,7 @@ import com.bringyour.network.ui.theme.DarkURColors
             } catch (e: Exception) {
                 runCatching { descriptor.close() }
                 Log.e(TAG, "[service] PacketFlow creation failed: ${e.message}", e)
+                app.noteTunnelStopped()
                 scheduleTunnelRetry(
                     TunnelRetryKind.CONFIGURATION,
                     configuration,
@@ -898,6 +932,12 @@ import com.bringyour.network.ui.theme.DarkURColors
             )
             if (app.service?.get() == this@MainService) {
                 device.tunnelStarted = true
+                // Connected for the restart pace: the interface is established
+                // and its packet flow runs, the moment the app says the tunnel
+                // is up. Not the window's providers: a tunnel with none still
+                // holds the traffic, and its stopping is what the pace is for.
+                // A rebuild of a tunnel that is up repeats it, which is a no-op
+                app.noteTunnelConnected()
                 // the configuration may have moved on while this one was
                 // established, back to the one applied before it: no establish
                 // was asked for that, so reconcile once
@@ -910,6 +950,7 @@ import com.bringyour.network.ui.theme.DarkURColors
             }
         } ?: run {
             Log.i(TAG, "[service]WARNING tunnel was not started. Another existing tunnel may be blocking the start.")
+            app.noteTunnelStopped()
             scheduleTunnelRetry(
                 TunnelRetryKind.CONFIGURATION,
                 configuration,
@@ -1571,6 +1612,11 @@ private fun createPacketFlow(
 ): PacketFlow = PacketFlow(
     createIoLoop = { done ->
         val doneCallback = com.bringyour.sdk.IoLoopDoneCallback { done() }
+        // The detached fd is the io loop's from the call on, which closes it
+        // when it ends. newIoLoop returns no error, so nothing throws between
+        // the detach and the hand-off (a Go panic ends the process): the
+        // caller's close on a creation failure covers a throw before the
+        // detach, when the descriptor still owns the fd.
         val ioLoop = if (diagnostic == null) {
             Sdk.newIoLoop(deviceLocal, pfd.detachFd(), doneCallback)
         } else {

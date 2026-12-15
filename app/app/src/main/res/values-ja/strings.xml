@@ -1796,6 +1796,7 @@
     <string name="vless_short_id">ショート ID</string>
     <string name="vless_user_id">ユーザー ID（UUID）</string>
     <string name="vpn_notification_protected">保護中 · %1$s</string>
+    <string name="vpn_tunnel_keeps_stopping">VPN が起動するたびに停止しています。URnetwork は間隔を空けて再試行を続けます。</string>
     <string name="wait_for_refresh">更新を待つ</string>
     <string name="waiting_for_this_exit_through_extender">エクステンダー %1$s 経由でこの出口を待っています。</string>
     <string name="wallet">ウォレット</string>

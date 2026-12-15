@@ -1796,6 +1796,7 @@
     <string name="vless_short_id">शॉर्ट आईडी</string>
     <string name="vless_user_id">यूज़र आईडी (UUID)</string>
     <string name="vpn_notification_protected">सुरक्षित · %1$s</string>
+    <string name="vpn_tunnel_keeps_stopping">VPN शुरू होते ही बार-बार रुक जाता है। URnetwork कोशिश करता रहेगा, पर कम बार।</string>
     <string name="wait_for_refresh">रीफ़्रेश की प्रतीक्षा करें</string>
     <string name="waiting_for_this_exit_through_extender">एक्सटेंडर %1$s के ज़रिए इस एग्ज़िट का इंतज़ार किया जा रहा है।</string>
     <string name="wallet">वॉलेट</string>

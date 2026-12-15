@@ -1796,6 +1796,7 @@
     <string name="vless_short_id">짧은 ID</string>
     <string name="vless_user_id">사용자 ID(UUID)</string>
     <string name="vpn_notification_protected">보호됨 · %1$s</string>
+    <string name="vpn_tunnel_keeps_stopping">VPN이 시작될 때마다 계속 멈춥니다. URnetwork가 간격을 늘려 계속 다시 시도합니다.</string>
     <string name="wait_for_refresh">갱신 기다리기</string>
     <string name="waiting_for_this_exit_through_extender">익스텐더 %1$s를 통해 이 출구를 기다리는 중입니다.</string>
     <string name="wallet">지갑</string>

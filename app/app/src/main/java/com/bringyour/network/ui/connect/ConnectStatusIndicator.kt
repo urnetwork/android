@@ -70,6 +70,11 @@ fun ConnectStatusIndicator(
     // ellipsis, since nothing connects until the user picks another location
     // or turns post-quantum off (PostQuantumUnavailableNotice)
     postQuantumUnavailableLocationName: String? = null,
+    // the sdk's TunnelStartBackoff.failing (MainApplication.tunnelKeepsStopping):
+    // the tunnel stopped as it started several times in a row, and the app
+    // starts it again less often; the lost-tunnel line says so, and the
+    // Reconnect beside it starts it now
+    tunnelKeepsStopping: Boolean = false,
 ) {
 
     val postQuantumUnavailable = postQuantumUnavailableLocationName?.takeIf {
@@ -80,7 +85,9 @@ fun ConnectStatusIndicator(
         processing -> stringResource(id = R.string.processing_subscription_balance)
         dataLimitReached -> stringResource(id = R.string.data_limit_reached)
         contractStatus?.insufficientBalance == true && currentPlan != Plan.Supporter -> stringResource(id = R.string.insufficient_balance)
-        displayReconnectTunnel -> stringResource(id = R.string.reconnect_tunnel_status_indicator)
+        displayReconnectTunnel -> stringResource(
+            id = if (tunnelKeepsStopping) R.string.vpn_tunnel_keeps_stopping else R.string.reconnect_tunnel_status_indicator,
+        )
         postQuantumUnavailable != null -> stringResource(id = R.string.post_quantum_no_exits, postQuantumUnavailable)
         // the sdk holds connected for a few seconds after the window drops
         // below its minimum, when no provider may be active for the count
