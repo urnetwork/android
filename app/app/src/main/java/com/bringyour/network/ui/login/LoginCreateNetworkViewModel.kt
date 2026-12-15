@@ -143,6 +143,9 @@ class LoginCreateNetworkViewModel @Inject constructor(
         validateNetworkName(name)
     }
 
+    /** how long the sdk resends a sign-up whose outcome is unknown (its SignUpResumeSettings) */
+    val signUpResumeWindowMillis: Long by lazy { Sdk.defaultSignUpResumeSettings().resumeTimeoutMillis }
+
     /**
      * The sign-up the sdk keeps to resume (Api.pendingSignUp(false)), when it
      * is this email's or phone's: the form takes its details, which it then
@@ -193,11 +196,22 @@ class LoginCreateNetworkViewModel @Inject constructor(
             }
             is LoginCreateNetworkParams.LoginCreateWalletParams -> {
                 val walletAuth = WalletAuthArgs()
-                walletAuth.publicKey = Uri.decode(params.publicKey)
-                walletAuth.signature = Uri.decode(params.signature)
-                walletAuth.message = Uri.decode(params.signedMessage)
+                val blockchain = Uri.decode(params.blockchain)
+                val publicKey = Uri.decode(params.publicKey)
+                // a signed request this wallet's sign-up already sent, while the sdk
+                // resends it with its key: sent again unchanged, never signed again
+                // (owner decision 6)
+                val kept = WalletSignUpRequests.shared.kept(
+                    blockchain,
+                    publicKey,
+                    System.currentTimeMillis(),
+                    signUpResumeWindowMillis,
+                )
+                walletAuth.publicKey = publicKey
+                walletAuth.signature = kept?.signature ?: Uri.decode(params.signature)
+                walletAuth.message = kept?.message ?: Uri.decode(params.signedMessage)
                 // walletAuth.blockchain = "solana"
-                walletAuth.blockchain = Uri.decode(params.blockchain)
+                walletAuth.blockchain = blockchain
                 args.walletAuth = walletAuth
                 // a signature from another account than the address comes back
                 // as result.error.code (a 401 error otherwise)

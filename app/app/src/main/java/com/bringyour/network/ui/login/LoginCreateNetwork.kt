@@ -1,5 +1,6 @@
 package com.bringyour.network.ui.login
 
+import com.bringyour.network.ui.shared.models.ApiErrorClassifier
 import android.content.Context
 import android.net.Uri
 import android.widget.Toast
@@ -202,6 +203,7 @@ fun LoginCreateNetwork(
         isReferralCodeRejected = referralInput.isRejected,
         referralCodeInputSupportingTextRes = referralInput.supportingTextRes,
         holdToWaitingSignUp = loginCreateNetworkViewModel::holdToWaitingSignUp,
+        signUpResumeWindowMillis = loginCreateNetworkViewModel.signUpResumeWindowMillis,
    )
 }
 
@@ -239,6 +241,8 @@ fun LoginCreateNetwork(
     // the sign-up the sdk keeps to resume, when it is this identity's: the form
     // takes its details; how much longer it waits, null for none
     holdToWaitingSignUp: (LoginCreateNetworkParams) -> Long? = { null },
+    // how long the sdk resends a sign-up whose outcome is unknown
+    signUpResumeWindowMillis: Long = CreateNetworkFlow.SIGN_UP_RESUME_WINDOW_MILLIS,
 ) {
     val context = LocalContext.current
     val application = context.applicationContext as? MainApplication
@@ -260,9 +264,9 @@ fun LoginCreateNetwork(
 
     // the flow's state, read through this counter, which every change bumps
     var flowVersion by remember { mutableIntStateOf(0) }
-    val session = remember { CreateNetworkAppSession(application, loginActivity, params, scope) }
+    val session = remember { CreateNetworkAppSession(application, loginActivity, params, scope, signUpResumeWindowMillis) }
     val flow = remember {
-        CreateNetworkFlow(session).apply {
+        CreateNetworkFlow(session, resumeWindowMillis = signUpResumeWindowMillis).apply {
             onChanged = { flowVersion += 1 }
         }
     }
@@ -480,6 +484,7 @@ fun LoginCreateNetwork(
                     referralCodeInputSupportingTextRes = referralCodeInputSupportingTextRes,
                     isInProgress = inProgress,
                     detailsLocked = detailsLocked,
+                    passwordLocked = flow.passwordLocked,
                     createNetworkError = createNetworkError,
                     clearCreateNetworkError = {
                         flow.clearLine()
@@ -507,6 +512,7 @@ private class CreateNetworkAppSession(
     private val loginActivity: LoginActivity?,
     private val params: LoginCreateNetworkParams,
     private val scope: CoroutineScope,
+    private val resumeWindowMillis: Long,
 ) : CreateNetworkSession<NetworkCreateArgs> {
     // the last create's request, until its sign-in takes it
     private var createRequest: LoginRequest? = null
@@ -524,7 +530,9 @@ private class CreateNetworkAppSession(
         }
         createRequest = request
         this.request = request
+        val sentMillis = System.currentTimeMillis()
         request.api.networkCreate(args) { result, err ->
+            keepWalletRequest(args, result, err, sentMillis)
             app.dispatchLoginResult(request) {
                 if (err != null) {
                     CantReachPrompt.shared.report(err)
@@ -535,6 +543,32 @@ private class CreateNetworkAppSession(
                     done(answer)
                 }
             }
+        }
+    }
+
+    /**
+     * A wallet's signed request, kept while the sdk resends the sign-up (a
+     * create whose outcome is unknown, or a busy server), and let go at a
+     * definitive answer (owner decision 6). Read off the sdk's objects where
+     * the answer arrives, whatever screen is showing.
+     */
+    private fun keepWalletRequest(args: NetworkCreateArgs, result: NetworkCreateResult?, err: Exception?, sentMillis: Long) {
+        val walletAuth = args.walletAuth ?: return
+        val blockchain = walletAuth.blockchain.orEmpty()
+        val publicKey = walletAuth.publicKey.orEmpty()
+        val failure = ApiErrorClassifier.sdk.classify(err)
+        when {
+            failure?.outcomeUnknown == true || failure?.retryShortly == true -> WalletSignUpRequests.shared.keep(
+                WalletSignUpRequests.Signed(
+                    blockchain = blockchain,
+                    publicKey = publicKey,
+                    message = walletAuth.message.orEmpty(),
+                    signature = walletAuth.signature.orEmpty(),
+                    firstSentMillis = sentMillis,
+                ),
+                resumeWindowMillis,
+            )
+            err == null && result != null -> WalletSignUpRequests.shared.clear(blockchain, publicKey)
         }
     }
 
@@ -672,6 +706,8 @@ private fun NetworkCreateForm(
     isInProgress: Boolean,
     // a waiting sign-up's details: they stay as they are
     detailsLocked: Boolean = false,
+    // and its password, when it was typed for it on this screen
+    passwordLocked: Boolean = false,
     onCreateNetwork: () -> Unit,
     referralCode: TextFieldValue,
     setReferralCode: (TextFieldValue) -> Unit,
@@ -756,7 +792,7 @@ private fun NetworkCreateForm(
                     ),
                     isPassword = true,
                     supportingText = stringResource(id = R.string.password_support_txt),
-                    enabled = !isInProgress,
+                    enabled = !isInProgress && !passwordLocked,
                     modifier = Modifier.testTag("acceptance.create.password")
                 )
             }

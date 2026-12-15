@@ -157,9 +157,10 @@ class CreateNetworkFlowTest {
     }
 
     @Test
-    fun aRefusalAfterAnUnknownOutcomeChecksTheAccountFirst() {
+    fun aRefusalPastTheResumeWindowChecksTheAccountFirst() {
         val session = FakeSession()
-        val flow = flow(session)
+        val clock = Clock()
+        val flow = flow(session, clock)
         val passwordSignIns = mutableListOf<String>()
         flow.onPasswordSignIn = { passwordSignIns += it }
         session.createAnswers += CreateNetworkAnswer.CallFailed(outcomeUnknown)
@@ -168,6 +169,7 @@ class CreateNetworkFlowTest {
         session.discoveries += CreateNetworkDiscovery.PasswordSignIn("user@example.com")
 
         flow.continueTapped { "args" }
+        clock.nowMillis += CreateNetworkFlow.SIGN_UP_RESUME_WINDOW_MILLIS
         flow.continueTapped { "args" }
 
         assertEquals(listOf("create:args", "create:args", "discover:args"), session.calls)
@@ -178,7 +180,8 @@ class CreateNetworkFlowTest {
     @Test
     fun aSingleSignOnAccountTheDiscoveryFindsSignsIn() {
         val session = FakeSession()
-        val flow = flow(session)
+        val clock = Clock()
+        val flow = flow(session, clock)
         var signedIn = 0
         flow.onSignedIn = { signedIn += 1 }
         session.createAnswers += CreateNetworkAnswer.CallFailed(outcomeUnknown)
@@ -187,6 +190,7 @@ class CreateNetworkFlowTest {
         session.authenticateAnswers += LoginClientCompletion.Ready("client-1")
 
         flow.continueTapped { "sso-args" }
+        clock.nowMillis += CreateNetworkFlow.SIGN_UP_RESUME_WINDOW_MILLIS
         flow.continueTapped { "sso-args" }
 
         assertEquals(
@@ -199,13 +203,15 @@ class CreateNetworkFlowTest {
     @Test
     fun aRefusalIsShownWhenNoAccountHasTheIdentity() {
         val session = FakeSession()
-        val flow = flow(session)
+        val clock = Clock()
+        val flow = flow(session, clock)
         session.createAnswers += CreateNetworkAnswer.CallFailed(outcomeUnknown)
         session.createAnswers += nameTaken
         session.discoveries += CreateNetworkDiscovery.NoAccount
         session.createAnswers += nameTaken
 
         flow.continueTapped { "args" }
+        clock.nowMillis += CreateNetworkFlow.SIGN_UP_RESUME_WINDOW_MILLIS
         flow.continueTapped { "args" }
         assertEquals(CreateNetworkLine.Refused(nameTaken.code, nameTaken.message), flow.line)
 
@@ -218,29 +224,78 @@ class CreateNetworkFlowTest {
     @Test
     fun aDiscoveryThatCannotTellNeverShowsTheRefusal() {
         val session = FakeSession()
-        val flow = flow(session)
+        val clock = Clock()
+        val flow = flow(session, clock)
         session.createAnswers += CreateNetworkAnswer.CallFailed(outcomeUnknown)
         session.createAnswers += nameTaken
         session.discoveries += CreateNetworkDiscovery.Unknown
 
         flow.continueTapped { "args" }
+        clock.nowMillis += CreateNetworkFlow.SIGN_UP_RESUME_WINDOW_MILLIS
         flow.continueTapped { "args" }
 
         assertEquals(CreateNetworkLine.AccountMayExist, flow.line)
     }
 
+    // owner decision 6: within the sdk's resume window a wallet sign-up sends
+    // its signed request again unchanged and never asks the wallet to sign
+    // again; the resend is answered with the first copy's own answer
     @Test
-    fun aWalletSignUpSignsAgain() {
+    fun aWalletSignUpWithinTheWindowResendsItsSignedRequestAndNeverAsksToSignAgain() {
         val session = FakeSession()
-        val flow = flow(session)
+        val clock = Clock()
+        val flow = flow(session, clock)
+        session.createAnswers += CreateNetworkAnswer.CallFailed(outcomeUnknown)
+        session.createAnswers += CreateNetworkAnswer.Refused("", "That wallet is already linked to another account.")
+        session.discoveries += CreateNetworkDiscovery.WalletSignIn
+
+        flow.continueTapped { "wallet-signed-request" }
+        clock.nowMillis += CreateNetworkFlow.SIGN_UP_RESUME_WINDOW_MILLIS - 1
+        flow.continueTapped { "wallet-signed-request" }
+
+        assertEquals(
+            "within the window nothing asks the wallet to sign again",
+            listOf("create:wallet-signed-request", "create:wallet-signed-request"),
+            session.calls,
+        )
+        assertEquals(CreateNetworkLine.Refused("", "That wallet is already linked to another account."), flow.line)
+    }
+
+    // past the window a create is a new sign-up: the discovery for a wallet is
+    // a new wallet sign-in, with a new challenge
+    @Test
+    fun aWalletSignUpPastTheWindowSignsAgain() {
+        val session = FakeSession()
+        val clock = Clock()
+        val flow = flow(session, clock)
         session.createAnswers += CreateNetworkAnswer.CallFailed(outcomeUnknown)
         session.createAnswers += CreateNetworkAnswer.Refused("", "That signature was already used.")
         session.discoveries += CreateNetworkDiscovery.WalletSignIn
 
-        flow.continueTapped { "wallet-args" }
-        flow.continueTapped { "wallet-args" }
+        flow.continueTapped { "wallet-signed-request" }
+        clock.nowMillis += CreateNetworkFlow.SIGN_UP_RESUME_WINDOW_MILLIS
+        flow.continueTapped { "wallet-signed-request" }
 
         assertEquals(CreateNetworkLine.WalletSignInAgain, flow.line)
+    }
+
+    // while the sdk resends the sign-up the form holds its details and the
+    // password typed for it, so the resend is the same request
+    @Test
+    fun theFormHoldsTheSignUpWhileItResumes() {
+        val session = FakeSession()
+        val clock = Clock()
+        val flow = flow(session, clock)
+        session.createAnswers += CreateNetworkAnswer.CallFailed(outcomeUnknown)
+        session.createAnswers += CreateNetworkAnswer.VerificationRequired("user@example.com", null)
+
+        flow.continueTapped { "args" }
+        assertEquals(CreateNetworkFlow.SIGN_UP_RESUME_WINDOW_MILLIS, flow.detailsLockedMillis())
+        assertTrue(flow.passwordLocked)
+
+        flow.continueTapped { "args" }
+        assertNull("a definitive answer frees the form", flow.detailsLockedMillis())
+        assertFalse(flow.passwordLocked)
     }
 
     @Test
@@ -309,7 +364,7 @@ class CreateNetworkFlowTest {
     // until it no longer resumes, Continue finishes it, and a refusal is
     // checked by the discovery first
     @Test
-    fun aSignUpWaitingWhenTheScreenOpensIsFinishedOrCheckedFirst() {
+    fun aSignUpWaitingWhenTheScreenOpensIsHeldThenCheckedFirst() {
         val session = FakeSession()
         val clock = Clock()
         val flow = flow(session, clock)
@@ -321,12 +376,14 @@ class CreateNetworkFlowTest {
         flow.waiting(60_000)
         assertEquals(CreateNetworkLine.Waiting, flow.line)
         assertEquals(60_000L, flow.detailsLockedMillis())
+        // the app never keeps the password: it is typed again
+        assertFalse(flow.passwordLocked)
+
+        clock.nowMillis += 60_000
+        assertNull("past the resume window the form unlocks", flow.detailsLockedMillis())
 
         flow.continueTapped { "args" }
         assertEquals(listOf("create:args", "discover:args"), session.calls)
         assertEquals(listOf("user@example.com"), passwordSignIns)
-
-        clock.nowMillis += 60_000
-        assertNull("past the resume window the form unlocks", flow.detailsLockedMillis())
     }
 }

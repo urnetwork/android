@@ -106,16 +106,21 @@ internal interface CreateNetworkSession<A> {
  *   request with its key for a few minutes, and the server answers with what
  *   the first copy did. While the first copy may still run (in progress), and
  *   while the server is busy (retry shortly), Continue waits a few seconds.
- * - A refusal after an unknown outcome may be about the person's own new
- *   account (after the sdk's resume window, a create is a new sign-up), so the
- *   discovery sign-in checks the identity first: an account that signs in
- *   with a password goes to that sign-in, a single sign-on account signs in,
- *   a wallet signs again. Only when no account has the identity is the
- *   refusal shown.
+ * - Within the sdk's resume window ([resumeWindowMillis], the sdk's
+ *   SignUpResumeSettings) the form holds the waiting sign-up's details, the
+ *   password included, so Continue resends the same request: a wallet's signed
+ *   request (its challenge and signature) is sent again unchanged, never
+ *   signed again (owner decision 6). A refusal then is the first copy's own
+ *   answer, and is shown.
+ * - Past the window a create is a new sign-up, so a refusal may be about the
+ *   person's own new account: the discovery sign-in checks the identity
+ *   first. An account that signs in with a password goes to that sign-in, a
+ *   single sign-on account signs in, and a wallet signs a new challenge (its
+ *   discovery). Only when no account has the identity is the refusal shown.
  * - A sign-up of this identity that waits from before the screen opened
  *   (Api.pendingSignUp) is offered to finish ([waiting]): the form holds its
- *   details until it no longer resumes, and a refusal is checked as after an
- *   unknown outcome.
+ *   details, but for the password, which the app never keeps, until it no
+ *   longer resumes.
  *
  * Times come from `nowMillis` so tests inject the clock. Not thread safe:
  * driven from the main thread.
@@ -160,6 +165,12 @@ internal class CreateNetworkFlow<A>(
     // a create's outcome was unknown on this screen, so a refusal may be about its account
     private var outcomeWasUnknown = false
 
+    // the sdk resends the waiting sign-up with its key until then; past it, a create is a new sign-up
+    private var resumesUntilMillis: Long? = null
+
+    // the waiting sign-up is from before the screen opened: its password is typed again
+    private var waitingFromBefore = false
+
     // Continue waits until then: a first copy may still run, or the server is busy
     private var holdUntilMillis: Long? = null
 
@@ -172,9 +183,12 @@ internal class CreateNetworkFlow<A>(
     /** Milliseconds the form still holds a waiting sign-up's details, null when it doesn't. */
     fun detailsLockedMillis(): Long? = detailsLockedUntilMillis?.let { it - nowMillis() }?.takeIf { 0 < it }
 
-    /** The password field holds too; it never does yet. */
+    /** The password field holds too: it was typed for the waiting sign-up on this screen. */
     val passwordLocked: Boolean
-        get() = false
+        get() = detailsLockedMillis() != null && !waitingFromBefore
+
+    // the sdk still resends the waiting sign-up with its key
+    private fun resumes(): Boolean = resumesUntilMillis?.let { nowMillis() < it } == true
 
     /**
      * A sign-up of this identity waits from before the screen opened, for
@@ -186,7 +200,9 @@ internal class CreateNetworkFlow<A>(
             return
         }
         outcomeWasUnknown = true
-        detailsLockedUntilMillis = nowMillis() + remainingMillis
+        waitingFromBefore = true
+        resumesUntilMillis = nowMillis() + remainingMillis
+        detailsLockedUntilMillis = resumesUntilMillis
         line = CreateNetworkLine.Waiting
         changed()
     }
@@ -221,12 +237,12 @@ internal class CreateNetworkFlow<A>(
     private fun answered(args: A, answer: CreateNetworkAnswer) {
         when (answer) {
             is CreateNetworkAnswer.Created -> {
-                outcomeWasUnknown = false
+                settled()
                 createdByJwt = answer.byJwt
                 authenticate(answer.byJwt)
             }
             is CreateNetworkAnswer.VerificationRequired -> {
-                outcomeWasUnknown = false
+                settled()
                 inProgress = false
                 val userAuth = answer.userAuth
                 if (userAuth == null) {
@@ -237,9 +253,12 @@ internal class CreateNetworkFlow<A>(
                     onVerificationRequired(userAuth, answer.sendError)
                 }
             }
-            is CreateNetworkAnswer.Refused -> if (outcomeWasUnknown) {
+            // within the window the resend got the first copy's own refusal;
+            // past it, the refusal may be about the account the first copy made
+            is CreateNetworkAnswer.Refused -> if (outcomeWasUnknown && !resumes()) {
                 discover(args, answer)
             } else {
+                settled()
                 fail(CreateNetworkLine.Refused(answer.code, answer.message))
             }
             is CreateNetworkAnswer.CallFailed -> {
@@ -247,6 +266,12 @@ internal class CreateNetworkFlow<A>(
                 holdUntilMillis = apiFailureHoldMillis(failure).takeIf { 0 < it }?.let { nowMillis() + it }
                 when {
                     failure?.outcomeUnknown == true -> {
+                        if (!outcomeWasUnknown || !resumes()) {
+                            // the sdk keeps this sign-up, with its key, for the window from now
+                            resumesUntilMillis = nowMillis() + resumeWindowMillis
+                            detailsLockedUntilMillis = resumesUntilMillis
+                            waitingFromBefore = false
+                        }
                         outcomeWasUnknown = true
                         fail(CreateNetworkLine.OutcomeUnknown)
                     }
@@ -258,10 +283,18 @@ internal class CreateNetworkFlow<A>(
         }
     }
 
-    // a refusal after an unknown outcome: whose account is it?
+    // a definitive answer: no sign-up waits, and the form is free
+    private fun settled() {
+        outcomeWasUnknown = false
+        resumesUntilMillis = null
+        detailsLockedUntilMillis = null
+        waitingFromBefore = false
+    }
+
+    // a refusal past the resume window, after an unknown outcome: whose account is it?
     private fun discover(args: A, refused: CreateNetworkAnswer.Refused) {
         session.discover(args) { discovery ->
-            outcomeWasUnknown = false
+            settled()
             when (discovery) {
                 is CreateNetworkDiscovery.PasswordSignIn -> {
                     fail(CreateNetworkLine.AccountMayExist)
