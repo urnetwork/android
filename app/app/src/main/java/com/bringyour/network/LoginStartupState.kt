@@ -536,11 +536,13 @@ internal class LoginClientCoordinator(
         } catch (error: Throwable) {
             if (completed.compareAndSet(false, true)) {
                 dispatch {
+                    // an exception's own text is never a screen's words
+                    // (owner decision 5): the screens word the failure
                     fail(
                         attemptId,
                         LoginStartupStage.AUTH_CLIENT,
                         LoginStartupFailure.AUTH_CLIENT_REQUEST_FAILED,
-                        error.message,
+                        null,
                         null,
                         completion,
                     )
