@@ -530,6 +530,13 @@ class MainApplication : Application(), Configuration.Provider {
     @Inject
     lateinit var sidecarSearchHost: com.bringyour.network.sidecar.SidecarSearchHost
 
+    // posts the flavor's push token through the open Sidecar and runs each
+    // vendor wake in the Sidecar open for it; every flavor's source answers
+    // none until the play flavor has Firebase Messaging, and with the gate
+    // closed it does nothing
+    @Inject
+    lateinit var sidecarPushHost: com.bringyour.network.sidecar.SidecarPushHost
+
     // enables Burner's autofill service while the sidecar gate is open and
     // disables it as the gate closes; with the gate closed there is none
     @Inject
@@ -1581,6 +1588,7 @@ class MainApplication : Application(), Configuration.Provider {
         sidecarHost.start()
         // after the host, so it reports a background before the host closes the Sidecar
         sidecarSearchHost.start()
+        sidecarPushHost.start()
         autofillServiceSwitch.start()
 
         // The mobile network's country, followed from here: its first report

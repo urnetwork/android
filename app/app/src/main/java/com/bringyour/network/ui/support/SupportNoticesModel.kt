@@ -44,8 +44,8 @@ internal interface SupportNotifier {
  * conversation, one read at a time. A notification is the app's own words
  * over an item's number, never a reply's text. The sidecar runs only while
  * the app is in the foreground (owner decision 197), so these come while the
- * app is open on another tab; with the app closed they wait for
- * android-ui-push.
+ * app is open on another tab; with the app closed a vendor wake's window
+ * shows them ([SupportWakeHandler]), once the play flavor has a push service.
  */
 internal class SupportNoticesModel<S : Any>(
     private val openController: (sidecar: S, listener: SupportNoticesListener) -> SupportNoticesController,

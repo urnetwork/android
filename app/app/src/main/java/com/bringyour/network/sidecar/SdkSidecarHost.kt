@@ -56,13 +56,15 @@ private const val TAG = "SdkSidecarHost"
  * the process is in the foreground and the user has unlocked the device since
  * it started, and closes it otherwise, keeping its state (owner decision 197:
  * the android host class never runs because the VPN runs). In the background
- * only a search window the OS granted opens it, with evs and mail alone
- * ([setSearchWindow]), and hands it to [windowSidecar].
+ * only a window the OS granted opens it: a search window, with evs and mail
+ * alone ([setSearchWindow]), handed to [windowSidecar], or a vendor wake's,
+ * the core alone ([setWakeWindow]), handed to [wakeWindowSidecar].
  *
  * Its key store is [AndroidSidecarKeyStore]. It hands no presence signer
- * (another device approves until android-ui-presence) and no push token
- * (android-ui-push). The open Sidecar goes to the screens' sdk adapters
- * through [SidecarSdkAccess].
+ * (another device approves until android-ui-presence). The app's open
+ * Sidecar takes its push token from [SidecarPushHost] through [pushTarget].
+ * The open Sidecar goes to the screens' sdk adapters through
+ * [SidecarSdkAccess].
  *
  * Made when the application is injected, which can be before the user
  * unlocks (Direct Boot): nothing of the sdk, the key store or credential
@@ -92,6 +94,8 @@ class SdkSidecarHost @Inject constructor(
     private val teamSignIns = SidecarSignIns<DeviceLocal>()
 
     private val windowSidecarFlow = MutableStateFlow<Sidecar?>(null)
+    private val wakeWindowSidecarFlow = MutableStateFlow<Sidecar?>(null)
+    private val pushTargetFlow = MutableStateFlow<SidecarPushTarget?>(null)
 
     // opens each Sidecar off the main thread, one at a time
     private val openExecutor: ExecutorService by lazy {
@@ -126,8 +130,12 @@ class SdkSidecarHost @Inject constructor(
             val opened = session as? SdkSidecarSession
             appSession.value = opened
             sidecarFlow.value = opened?.sidecar
+            pushTargetFlow.value = opened
         },
         onWindowSessionChanged = { session -> windowSidecarFlow.value = (session as? SdkSidecarSession)?.sidecar },
+        onWakeWindowSessionChanged = { session ->
+            wakeWindowSidecarFlow.value = (session as? SdkSidecarSession)?.sidecar
+        },
     )
 
     override val state: StateFlow<SidecarHostState> get() = lifecycle.state
@@ -215,6 +223,15 @@ class SdkSidecarHost @Inject constructor(
      */
     internal val windowSidecar: StateFlow<Sidecar?> = windowSidecarFlow.asStateFlow()
 
+    /**
+     * The Sidecar a vendor wake's window holds open in the background, or
+     * null while none does: SidecarPushHost's alone, never a screen's.
+     */
+    internal val wakeWindowSidecar: StateFlow<Sidecar?> = wakeWindowSidecarFlow.asStateFlow()
+
+    /** The app's open Sidecar as the push token's target, or null while none is open. */
+    internal val pushTarget: StateFlow<SidecarPushTarget?> = pushTargetFlow.asStateFlow()
+
     private var started = false
 
     // the signed-in device as the device listener last gave it
@@ -263,6 +280,9 @@ class SdkSidecarHost @Inject constructor(
 
     /** A search window the OS granted opened, or ended (§18.7). Main thread. */
     internal fun setSearchWindow(open: Boolean) = lifecycle.setSearchWindow(open)
+
+    /** A vendor wake's window the OS granted opened, or ended (§18.7's wake pushes). Main thread. */
+    internal fun setWakeWindow(open: Boolean) = lifecycle.setWakeWindow(open)
 
     // the account the signed-in device carries: its network, as its own local
     // state's jwt names it, and its client, both read off the one device, so
@@ -340,10 +360,19 @@ internal val SIDECAR_WINDOW_COMPONENTS = listOf(
     Sdk.SidecarComponentMail,
 )
 
+/**
+ * A vendor wake's window runs the core alone: Support's Wake reads the
+ * conversation through the core's support client, which no component
+ * carries, and nothing else of the app runs in the background (owner
+ * decision 197).
+ */
+internal val SIDECAR_WAKE_COMPONENTS = listOf<String>()
+
 /** The components of a Sidecar open for [kind]. */
 internal fun sidecarComponents(kind: SidecarSessionKind): List<String> = when (kind) {
     SidecarSessionKind.APP -> SIDECAR_APP_COMPONENTS
     SidecarSessionKind.SEARCH_WINDOW -> SIDECAR_WINDOW_COMPONENTS
+    SidecarSessionKind.WAKE_WINDOW -> SIDECAR_WAKE_COMPONENTS
 }
 
 /** The directory under noBackupFilesDir that holds each instance's StateDir. */
@@ -425,7 +454,7 @@ internal class SdkSidecarSession(
     val device: DeviceLocal,
     val networkId: String,
     private val parentClientId: String?,
-) : SidecarSession<DeviceLocal> {
+) : SidecarSession<DeviceLocal>, SidecarPushTarget {
     private val runningEnrollmentFlow = MutableStateFlow<SidecarRunningEnrollment?>(null)
     val runningEnrollment: StateFlow<SidecarRunningEnrollment?> = runningEnrollmentFlow.asStateFlow()
 
@@ -495,6 +524,13 @@ internal class SdkSidecarSession(
 
     override fun checkClock() {
         sidecar.checkClock()
+    }
+
+    // the token goes to the sdk alone: nothing here logs or keeps it (I-7)
+    override fun setPushToken(platform: String, token: String, answer: (SidecarAnswer) -> Unit) {
+        runCatching {
+            sidecar.setPushToken(platform, token) { result, error -> answer(sidecarAnswerOf(result, error)) }
+        }.onFailure { answer(SidecarAnswers.ofError(it.javaClass.simpleName)) }
     }
 
     override fun close(closed: () -> Unit) {
