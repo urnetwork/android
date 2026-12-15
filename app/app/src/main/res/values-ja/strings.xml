@@ -1553,7 +1553,10 @@
     <string name="show_on_points_leaderboard">ネットワーク名を表示</string>
     <string name="sign_in">サインイン</string>
     <string name="sign_in_dgen1">dGEN1でサインイン</string>
+    <string name="sign_in_method_add_failed">サインイン方法を追加できませんでした。もう一度お試しください。</string>
     <string name="sign_in_method_added_successfully">サインイン方法が正常に追加されました</string>
+    <string name="sign_in_method_outcome_unknown">サインイン方法の変更を確認できませんでした。もう一度試す前に一覧を確認してください。</string>
+    <string name="sign_in_method_remove_failed">サインイン方法を削除できませんでした。もう一度お試しください。</string>
     <string name="sign_in_methods">サインイン方法</string>
     <string name="sign_in_with_apple">Apple でサインイン</string>
     <string name="sign_in_with_google">Google でサインイン</string>

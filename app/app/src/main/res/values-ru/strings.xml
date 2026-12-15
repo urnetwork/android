@@ -1553,7 +1553,10 @@
     <string name="show_on_points_leaderboard">Показывать название моей сети</string>
     <string name="sign_in">Войти</string>
     <string name="sign_in_dgen1">Войти с помощью dGEN1</string>
+    <string name="sign_in_method_add_failed">Не удалось добавить способ входа. Попробуйте ещё раз.</string>
     <string name="sign_in_method_added_successfully">Способ входа успешно добавлен</string>
+    <string name="sign_in_method_outcome_unknown">Не удалось подтвердить изменение способов входа. Проверьте список, прежде чем пробовать снова.</string>
+    <string name="sign_in_method_remove_failed">Не удалось удалить способ входа. Попробуйте ещё раз.</string>
     <string name="sign_in_methods">Способы входа</string>
     <string name="sign_in_with_apple">Войти через Apple</string>
     <string name="sign_in_with_google">Войти через Google</string>

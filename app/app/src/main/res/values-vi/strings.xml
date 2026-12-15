@@ -1553,7 +1553,10 @@
     <string name="show_on_points_leaderboard">Hiển thị tên mạng của tôi</string>
     <string name="sign_in">Đăng nhập</string>
     <string name="sign_in_dgen1">Đăng nhập bằng dGEN1</string>
+    <string name="sign_in_method_add_failed">Chúng tôi không thể thêm phương thức đăng nhập. Hãy thử lại.</string>
     <string name="sign_in_method_added_successfully">Đã thêm phương thức đăng nhập thành công</string>
+    <string name="sign_in_method_outcome_unknown">Chúng tôi không thể xác nhận thay đổi đối với phương thức đăng nhập của bạn. Hãy kiểm tra danh sách trước khi thử lại.</string>
+    <string name="sign_in_method_remove_failed">Chúng tôi không thể xóa phương thức đăng nhập. Hãy thử lại.</string>
     <string name="sign_in_methods">Phương thức đăng nhập</string>
     <string name="sign_in_with_apple">Đăng nhập bằng Apple</string>
     <string name="sign_in_with_google">Đăng nhập bằng Google</string>

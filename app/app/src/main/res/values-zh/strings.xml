@@ -1553,7 +1553,10 @@
     <string name="show_on_points_leaderboard">显示我的网络名称</string>
     <string name="sign_in">登录</string>
     <string name="sign_in_dgen1">使用 dGEN1 登录</string>
+    <string name="sign_in_method_add_failed">无法添加登录方式。请重试。</string>
     <string name="sign_in_method_added_successfully">登录方式添加成功</string>
+    <string name="sign_in_method_outcome_unknown">无法确认登录方式的更改。请先查看列表，再重试。</string>
+    <string name="sign_in_method_remove_failed">无法移除登录方式。请重试。</string>
     <string name="sign_in_methods">登录方式</string>
     <string name="sign_in_with_apple">使用 Apple 登录</string>
     <string name="sign_in_with_google">使用 Google 登录</string>

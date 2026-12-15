@@ -1553,7 +1553,10 @@
     <string name="show_on_points_leaderboard">Mijn netwerknaam tonen</string>
     <string name="sign_in">Log in</string>
     <string name="sign_in_dgen1">Inloggen met dGEN1</string>
+    <string name="sign_in_method_add_failed">We konden de inlogmethode niet toevoegen. Probeer het opnieuw.</string>
     <string name="sign_in_method_added_successfully">Inlogmethode succesvol toegevoegd</string>
+    <string name="sign_in_method_outcome_unknown">We konden de wijziging in je inlogmethoden niet bevestigen. Controleer de lijst voordat je het opnieuw probeert.</string>
+    <string name="sign_in_method_remove_failed">We konden de inlogmethode niet verwijderen. Probeer het opnieuw.</string>
     <string name="sign_in_methods">Inlogmethoden</string>
     <string name="sign_in_with_apple">Inloggen met Apple</string>
     <string name="sign_in_with_google">Log in met Google</string>

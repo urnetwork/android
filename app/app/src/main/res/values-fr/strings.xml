@@ -1553,7 +1553,10 @@
     <string name="show_on_points_leaderboard">Afficher le nom de mon réseau</string>
     <string name="sign_in">Se connecter</string>
     <string name="sign_in_dgen1">Se connecter avec dGEN1</string>
+    <string name="sign_in_method_add_failed">Nous n’avons pas pu ajouter la méthode de connexion. Réessayez.</string>
     <string name="sign_in_method_added_successfully">Méthode de connexion ajoutée avec succès</string>
+    <string name="sign_in_method_outcome_unknown">Nous n’avons pas pu confirmer la modification de vos méthodes de connexion. Vérifiez la liste avant de réessayer.</string>
+    <string name="sign_in_method_remove_failed">Nous n’avons pas pu supprimer la méthode de connexion. Réessayez.</string>
     <string name="sign_in_methods">Méthodes de connexion</string>
     <string name="sign_in_with_apple">Se connecter avec Apple</string>
     <string name="sign_in_with_google">Se connecter avec Google</string>

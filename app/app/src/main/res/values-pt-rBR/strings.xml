@@ -1553,7 +1553,10 @@
     <string name="show_on_points_leaderboard">Mostrar o nome da minha rede</string>
     <string name="sign_in">Entrar</string>
     <string name="sign_in_dgen1">Entrar com dGEN1</string>
+    <string name="sign_in_method_add_failed">Não conseguimos adicionar o método de login. Tente novamente.</string>
     <string name="sign_in_method_added_successfully">Método de login adicionado com sucesso</string>
+    <string name="sign_in_method_outcome_unknown">Não conseguimos confirmar a alteração nos seus métodos de login. Confira a lista antes de tentar de novo.</string>
+    <string name="sign_in_method_remove_failed">Não conseguimos remover o método de login. Tente novamente.</string>
     <string name="sign_in_methods">Métodos de login</string>
     <string name="sign_in_with_apple">Entrar com a Apple</string>
     <string name="sign_in_with_google">Entrar com Google</string>

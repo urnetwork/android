@@ -1553,7 +1553,10 @@
     <string name="show_on_points_leaderboard">Zobrazit název mé sítě</string>
     <string name="sign_in">Přihlásit se</string>
     <string name="sign_in_dgen1">Přihlásit se pomocí dGEN1</string>
+    <string name="sign_in_method_add_failed">Způsob přihlášení se nepodařilo přidat. Zkuste to znovu.</string>
     <string name="sign_in_method_added_successfully">Způsob přihlášení byl úspěšně přidán</string>
+    <string name="sign_in_method_outcome_unknown">Nepodařilo se ověřit změnu vašich způsobů přihlášení. Než to zkusíte znovu, zkontrolujte seznam.</string>
+    <string name="sign_in_method_remove_failed">Způsob přihlášení se nepodařilo odstranit. Zkuste to znovu.</string>
     <string name="sign_in_methods">Způsoby přihlášení</string>
     <string name="sign_in_with_apple">Přihlásit se přes Apple</string>
     <string name="sign_in_with_google">Přihlásit se pomocí Google</string>

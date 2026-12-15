@@ -1553,7 +1553,10 @@
     <string name="show_on_points_leaderboard">Meinen Netzwerknamen anzeigen</string>
     <string name="sign_in">Anmelden</string>
     <string name="sign_in_dgen1">Mit dGEN1 anmelden</string>
+    <string name="sign_in_method_add_failed">Wir konnten die Anmeldemethode nicht hinzufügen. Versuche es erneut.</string>
     <string name="sign_in_method_added_successfully">Anmeldemethode erfolgreich hinzugefügt</string>
+    <string name="sign_in_method_outcome_unknown">Wir konnten die Änderung an deinen Anmeldemethoden nicht bestätigen. Sieh in der Liste nach, bevor du es erneut versuchst.</string>
+    <string name="sign_in_method_remove_failed">Wir konnten die Anmeldemethode nicht entfernen. Versuche es erneut.</string>
     <string name="sign_in_methods">Anmeldemethoden</string>
     <string name="sign_in_with_apple">Mit Apple anmelden</string>
     <string name="sign_in_with_google">Mit Google anmelden</string>

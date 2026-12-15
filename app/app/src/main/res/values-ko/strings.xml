@@ -1553,7 +1553,10 @@
     <string name="show_on_points_leaderboard">내 네트워크 이름 표시</string>
     <string name="sign_in">로그인</string>
     <string name="sign_in_dgen1">dGEN1로 로그인</string>
+    <string name="sign_in_method_add_failed">로그인 방법을 추가할 수 없습니다. 다시 시도하세요.</string>
     <string name="sign_in_method_added_successfully">로그인 방법이 성공적으로 추가되었습니다</string>
+    <string name="sign_in_method_outcome_unknown">로그인 방법 변경을 확인할 수 없습니다. 다시 시도하기 전에 목록을 확인하세요.</string>
+    <string name="sign_in_method_remove_failed">로그인 방법을 제거할 수 없습니다. 다시 시도하세요.</string>
     <string name="sign_in_methods">로그인 방법</string>
     <string name="sign_in_with_apple">Apple로 로그인</string>
     <string name="sign_in_with_google">Google로 로그인</string>

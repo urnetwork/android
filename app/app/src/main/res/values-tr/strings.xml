@@ -1553,7 +1553,10 @@
     <string name="show_on_points_leaderboard">Ağ adımı göster</string>
     <string name="sign_in">Giriş yap</string>
     <string name="sign_in_dgen1">dGEN1 ile giriş yap</string>
+    <string name="sign_in_method_add_failed">Giriş yöntemini ekleyemedik. Tekrar deneyin.</string>
     <string name="sign_in_method_added_successfully">Giriş yöntemi başarıyla eklendi</string>
+    <string name="sign_in_method_outcome_unknown">Giriş yöntemlerinizdeki değişikliği doğrulayamadık. Tekrar denemeden önce listeyi kontrol edin.</string>
+    <string name="sign_in_method_remove_failed">Giriş yöntemini kaldıramadık. Tekrar deneyin.</string>
     <string name="sign_in_methods">Giriş yöntemleri</string>
     <string name="sign_in_with_apple">Apple ile giriş yap</string>
     <string name="sign_in_with_google">Google ile giriş yap</string>

@@ -1553,7 +1553,10 @@
     <string name="show_on_points_leaderboard">نمایش نام شبکهٔ من</string>
     <string name="sign_in">ورود</string>
     <string name="sign_in_dgen1">ورود با dGEN1</string>
+    <string name="sign_in_method_add_failed">نتوانستیم روش ورود را اضافه کنیم. دوباره امتحان کنید.</string>
     <string name="sign_in_method_added_successfully">روش ورود با موفقیت اضافه شد</string>
+    <string name="sign_in_method_outcome_unknown">نتوانستیم تغییر در روش‌های ورود شما را تأیید کنیم. پیش از تلاش دوباره، فهرست را بررسی کنید.</string>
+    <string name="sign_in_method_remove_failed">نتوانستیم روش ورود را حذف کنیم. دوباره امتحان کنید.</string>
     <string name="sign_in_methods">روش‌های ورود</string>
     <string name="sign_in_with_apple">ورود با Apple</string>
     <string name="sign_in_with_google">ورود با Google</string>

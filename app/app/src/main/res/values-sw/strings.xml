@@ -1553,7 +1553,10 @@
     <string name="show_on_points_leaderboard">Onyesha jina la mtandao wangu</string>
     <string name="sign_in">Ingia</string>
     <string name="sign_in_dgen1">Ingia kwa dGEN1</string>
+    <string name="sign_in_method_add_failed">Hatukuweza kuongeza njia ya kuingia. Jaribu tena.</string>
     <string name="sign_in_method_added_successfully">Njia ya kuingia imeongezwa kwa mafanikio</string>
+    <string name="sign_in_method_outcome_unknown">Hatukuweza kuthibitisha mabadiliko ya njia zako za kuingia. Angalia orodha kabla ya kujaribu tena.</string>
+    <string name="sign_in_method_remove_failed">Hatukuweza kuondoa njia ya kuingia. Jaribu tena.</string>
     <string name="sign_in_methods">Njia za Kuingia</string>
     <string name="sign_in_with_apple">Ingia kwa Apple</string>
     <string name="sign_in_with_google">Ingia na Google</string>

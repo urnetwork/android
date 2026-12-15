@@ -1553,7 +1553,10 @@
     <string name="show_on_points_leaderboard">Pokaż nazwę mojej sieci</string>
     <string name="sign_in">Zaloguj się</string>
     <string name="sign_in_dgen1">Zaloguj się za pomocą dGEN1</string>
+    <string name="sign_in_method_add_failed">Nie udało się dodać metody logowania. Spróbuj ponownie.</string>
     <string name="sign_in_method_added_successfully">Pomyślnie dodano metodę logowania</string>
+    <string name="sign_in_method_outcome_unknown">Nie udało się potwierdzić zmiany metod logowania. Sprawdź listę, zanim spróbujesz ponownie.</string>
+    <string name="sign_in_method_remove_failed">Nie udało się usunąć metody logowania. Spróbuj ponownie.</string>
     <string name="sign_in_methods">Metody logowania</string>
     <string name="sign_in_with_apple">Zaloguj się przez Apple</string>
     <string name="sign_in_with_google">Zaloguj się przez Google</string>

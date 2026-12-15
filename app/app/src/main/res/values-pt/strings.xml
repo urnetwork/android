@@ -1553,7 +1553,10 @@
     <string name="show_on_points_leaderboard">Mostrar o nome da minha rede</string>
     <string name="sign_in">Iniciar sessão</string>
     <string name="sign_in_dgen1">Iniciar sessão com dGEN1</string>
+    <string name="sign_in_method_add_failed">Não foi possível adicionar o método de início de sessão. Tente novamente.</string>
     <string name="sign_in_method_added_successfully">Método de início de sessão adicionado com sucesso</string>
+    <string name="sign_in_method_outcome_unknown">Não foi possível confirmar a alteração aos seus métodos de início de sessão. Verifique a lista antes de tentar novamente.</string>
+    <string name="sign_in_method_remove_failed">Não foi possível remover o método de início de sessão. Tente novamente.</string>
     <string name="sign_in_methods">Métodos de início de sessão</string>
     <string name="sign_in_with_apple">Iniciar sessão com a Apple</string>
     <string name="sign_in_with_google">Iniciar sessão com Google</string>
