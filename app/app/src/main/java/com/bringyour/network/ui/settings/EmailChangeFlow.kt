@@ -1,5 +1,9 @@
 package com.bringyour.network.ui.settings
 
+import com.bringyour.network.ui.shared.models.ApiFailure
+import com.bringyour.network.ui.shared.models.apiFailureHoldMillis
+import com.bringyour.sdk.Sdk
+
 /**
  * What the email change request answered: the sdk's re-check shape
  * (AuthEmailChangeRecheck), read off its objects where it arrived.
@@ -89,11 +93,32 @@ sealed class EmailChangeLine {
 /**
  * The account's verified email change (EmailChangeSheet): the new address,
  * then the code sent to each address, then done. The email sign-in changes
- * only once both codes are confirmed. `onChanged` runs once the change
+ * only once both codes are confirmed. `onEmailChanged` runs once the change
  * completed, so the network user is read again; the sheet stays on its done
  * step. Closing the sheet while its codes wait cancels the change.
  *
- * Not thread safe: driven from the main thread.
+ * Both steps are keyed, and the session makes them with the sdk's re-check
+ * helpers (authEmailChangeAndRecheck, authEmailChangeConfirmAndRecheck),
+ * which read the change's status, and the network user's email, when a
+ * call's outcome is unknown, and answer what the call did (android audit
+ * AND-4, AND-5; owner 2026-12-14). The sheet words those answers:
+ * - a request the re-check found waiting goes to the code step with the
+ *   status's addresses, and never sends again, which would void the codes
+ *   already on their way, owe a second notice and spend a daily change;
+ * - a confirmation the re-check found complete is done, never "ended";
+ * - one it found still waiting stays on the code step with the sides the
+ *   status confirmed, since a code that wasn't used still works;
+ * - when the re-check can't tell, the sheet says it couldn't confirm, holds
+ *   the next request a few seconds, and closing the sheet cancels a change
+ *   that may wait;
+ * - a server answer that the change ended (no_change) after a confirmation
+ *   whose outcome was unknown reads the network user first: the change the
+ *   first copy made is done, not ended;
+ * - a busy server holds the next request, and a call without the network
+ *   credential says to sign in again.
+ *
+ * Not thread safe: driven from the main thread. Times come from `nowMillis`
+ * so tests inject the clock.
  */
 class EmailChangeFlow(
     private val session: EmailChangeSession,
@@ -137,8 +162,17 @@ class EmailChangeFlow(
     var codesGeneration: Int = 0
         private set
 
+    // a request whose outcome is unknown may have left a change waiting
+    private var sendWasUnknown = false
+
+    // a confirmation whose outcome is unknown may have made the change
+    private var confirmWasUnknown = false
+
+    // the next request waits until then: a first copy may still run, or the server is busy
+    private var holdUntilMillis: Long? = null
+
     /** Milliseconds until a request may go again, null when it may now. */
-    fun holdWaitMillis(): Long? = null
+    fun holdWaitMillis(): Long? = holdUntilMillis?.let { it - nowMillis() }?.takeIf { 0 < it }
 
     /** A line the sheet decided itself, such as an address the sdk's check refused. */
     fun showLine(shown: EmailChangeLine?) {
@@ -148,7 +182,7 @@ class EmailChangeFlow(
 
     /** Send codes, for [address], which the sheet already checked. */
     fun send(address: String) {
-        if (busy) {
+        if (busy || holdWaitMillis() != null) {
             return
         }
         line = null
@@ -156,12 +190,19 @@ class EmailChangeFlow(
         changed()
         session.send(address) { answer ->
             busy = false
-            if (answer.errorKind.isNotEmpty()) {
-                line = EmailChangeLine.SomethingWentWrong
-            } else if (answer.refusalCode != null) {
-                line = EmailChangeLine.Refused(answer.refusalCode, answer.refusalMessage)
-            } else {
-                codesStep(answer.currentEmail, answer.newEmail)
+            hold(answer.outcome, answer.errorKind, answer.retryAfterMillis)
+            when (answer.outcome) {
+                // answered, or the re-check found the change waiting for this address
+                Sdk.RecheckOutcomeDone -> {
+                    sendWasUnknown = false
+                    codesStep(answer.currentEmail, answer.newEmail)
+                }
+                Sdk.RecheckOutcomeUnknown -> {
+                    sendWasUnknown = true
+                    line = EmailChangeLine.SendOutcomeUnknown
+                }
+                else -> line = answer.refusalCode?.let { EmailChangeLine.Refused(it, answer.refusalMessage) }
+                    ?: failedLine(answer.errorKind)
             }
             changed()
         }
@@ -169,7 +210,7 @@ class EmailChangeFlow(
 
     /** Confirm, with the codes the fields hold. */
     fun confirm(currentCode: String, newCode: String) {
-        if (busy || !codesEntered(currentCode, newCode)) {
+        if (busy || holdWaitMillis() != null || !codesEntered(currentCode, newCode)) {
             return
         }
         line = null
@@ -181,9 +222,8 @@ class EmailChangeFlow(
             if (needsNewCode) newCode else "",
             newEmailSent,
         ) { answer ->
-            busy = false
+            hold(answer.outcome, answer.errorKind, answer.retryAfterMillis)
             confirmed(answer)
-            changed()
         }
     }
 
@@ -193,36 +233,89 @@ class EmailChangeFlow(
             (!needsCurrentCode || currentCode.isNotBlank()) &&
             (!needsNewCode || newCode.isNotBlank())
 
-    /** The sheet closes: a change whose codes wait is cancelled, so they stop working. */
+    /**
+     * The sheet closes: a change whose codes wait is cancelled, so they stop
+     * working, and so is one a request whose outcome is unknown may have left.
+     */
     fun close() {
-        if (step == EmailChangeStep.ENTER_CODES) {
+        if (step == EmailChangeStep.ENTER_CODES || (step == EmailChangeStep.ENTER_EMAIL && sendWasUnknown)) {
             session.cancel()
         }
     }
 
     private fun confirmed(answer: EmailChangeConfirmAnswer) {
-        if (answer.errorKind.isNotEmpty()) {
-            line = EmailChangeLine.SomethingWentWrong
-            return
-        }
         val refusal = answer.refusalCode
-        if (refusal != null && answer.endsRequest) {
-            // the request ended (expired, too many wrong codes, or the new
-            // address was taken meanwhile): start again from the new address
-            line = EmailChangeLine.Refused(refusal, answer.refusalMessage)
-            step = EmailChangeStep.ENTER_EMAIL
-            return
+        when {
+            // answered complete, or the re-check found the email changed
+            answer.outcome == Sdk.RecheckOutcomeDone && answer.complete -> {
+                confirmWasUnknown = false
+                finish { done(answer.email, answer.otherSessionsSignedOut) }
+            }
+            answer.outcome == Sdk.RecheckOutcomeUnknown -> {
+                confirmWasUnknown = true
+                finish { line = EmailChangeLine.ConfirmOutcomeUnknown }
+            }
+            // the server says the change ended, after a confirmation that may have made it
+            refusal == Sdk.AuthEmailChangeErrorCodeNoChange && answer.errorKind.isEmpty() && confirmWasUnknown ->
+                session.signInEmail { email ->
+                    confirmWasUnknown = false
+                    finish {
+                        when {
+                            email != null && email.equals(newEmailSent, ignoreCase = true) -> done(email, false)
+                            email == null -> {
+                                confirmWasUnknown = true
+                                line = EmailChangeLine.ConfirmOutcomeUnknown
+                            }
+                            else -> ended(Sdk.AuthEmailChangeErrorCodeNoChange, answer.refusalMessage)
+                        }
+                    }
+                }
+            refusal != null && answer.endsRequest -> finish {
+                confirmWasUnknown = false
+                ended(refusal, answer.refusalMessage)
+            }
+            else -> finish {
+                // a right code confirmed its side, which stays done; a wrong one keeps
+                // its field; a re-check reads the sides from the change's status
+                if (answer.answered) {
+                    needsCurrentCode = needsCurrentCode && answer.needsCurrentCode
+                    needsNewCode = needsNewCode && answer.needsNewCode
+                }
+                line = when {
+                    refusal != null -> EmailChangeLine.Refused(refusal, answer.refusalMessage)
+                    answer.errorKind == Sdk.ApiErrorKindOutcomeUnknown || answer.errorKind == Sdk.ApiErrorKindInProgress ->
+                        EmailChangeLine.ConfirmAgain
+                    answer.errorKind.isNotEmpty() -> failedLine(answer.errorKind)
+                    else -> null
+                }
+            }
         }
-        if (answer.complete) {
-            done(answer.email, answer.otherSessionsSignedOut)
-            return
-        }
-        // a right code confirmed its side, which stays done; a wrong one keeps its field
-        needsCurrentCode = needsCurrentCode && answer.needsCurrentCode
-        needsNewCode = needsNewCode && answer.needsNewCode
-        if (refusal != null) {
-            line = EmailChangeLine.Refused(refusal, answer.refusalMessage)
-        }
+    }
+
+    // the request ended (expired, too many wrong codes, or the new address was
+    // taken meanwhile): start again from the new address
+    private fun ended(code: String, message: String) {
+        line = EmailChangeLine.Refused(code, message)
+        step = EmailChangeStep.ENTER_EMAIL
+    }
+
+    private fun finish(update: () -> Unit) {
+        busy = false
+        update()
+        changed()
+    }
+
+    // a call whose failure changed nothing
+    private fun failedLine(errorKind: String): EmailChangeLine = when (errorKind) {
+        Sdk.ApiErrorKindNotSent -> EmailChangeLine.SignInRequired
+        Sdk.ApiErrorKindRetryShortly -> EmailChangeLine.Busy
+        else -> EmailChangeLine.SomethingWentWrong
+    }
+
+    // a step that didn't happen holds the next for as long as its failure asks
+    private fun hold(outcome: String, errorKind: String, retryAfterMillis: Long) {
+        val failure = if (outcome == Sdk.RecheckOutcomeDone) null else ApiFailure.ofKind(errorKind, retryAfterMillis)
+        holdUntilMillis = apiFailureHoldMillis(failure).takeIf { 0 < it }?.let { nowMillis() + it }
     }
 
     private fun codesStep(currentEmail: String, newEmail: String) {

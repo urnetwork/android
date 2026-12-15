@@ -759,6 +759,8 @@
     <string name="email_change_body">Enter your new email. We\'ll send a code to your current email and another to the new one. Your email changes when you enter both. Your password stays the same.</string>
     <string name="email_change_code_sent_to">Code sent to %1$s</string>
     <string name="email_change_codes_sent">We sent a code to %1$s and another to %2$s.</string>
+    <string name="email_change_confirm_again">Your email isn\'t changed yet. Tap Change email again: a code that wasn\'t used still works.</string>
+    <string name="email_change_confirm_outcome_unknown">We couldn\'t confirm the change yet. Wait a moment, then tap Change email again: a code that wasn\'t used still works.</string>
     <string name="email_change_done">Your email is now %1$s.</string>
     <string name="email_change_email_in_use">Another account already uses that email.</string>
     <string name="email_change_email_unverified">Verify your current email before you change it.</string>
@@ -770,6 +772,7 @@
     <string name="email_change_others_signed_out">Your other devices were signed out.</string>
     <string name="email_change_same_email">That\'s already your email.</string>
     <string name="email_change_send_codes">Send codes</string>
+    <string name="email_change_send_outcome_unknown">We couldn\'t confirm the codes were sent. Check your inbox, and wait a moment before asking again: a new request makes the first codes stop working.</string>
     <string name="email_change_sign_in_required">Sign in again to change your email.</string>
     <string name="email_change_title">Change your email</string>
     <string name="email_change_too_many_tries">Too many wrong codes. Start again.</string>

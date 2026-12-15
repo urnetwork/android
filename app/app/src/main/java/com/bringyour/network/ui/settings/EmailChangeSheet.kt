@@ -18,6 +18,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -48,6 +49,7 @@ import com.bringyour.sdk.AuthEmailChangeConfirmArgs
 import com.bringyour.sdk.AuthEmailChangeConfirmResult
 import com.bringyour.sdk.Sdk
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
 /*
@@ -58,8 +60,10 @@ import kotlinx.coroutines.launch
  * confirmed; the password stays the same. The sdk checks the new address
  * (ValidateEmailChangeAddress), sends the routes with the network credential
  * and normalizes the codes; the sheet only words the server's refusals
- * (emailChangeRefusalRes). Closing the sheet while its codes wait cancels the
- * change (fire and forget), so those codes stop working.
+ * (emailChangeRefusalRes). Closing the sheet while its codes wait, or after a
+ * request whose outcome is unknown, cancels the change (fire and forget), so
+ * those codes stop working. Unknown outcomes are re-checked by the sdk and
+ * worded by EmailChangeFlow.
  */
 
 /** The email change sheet's steps. */
@@ -138,6 +142,15 @@ fun EmailChangeSheet(
     var newCode by remember(flow.codesGeneration) { mutableStateOf(TextFieldValue("")) }
 
     val codesEntered = flow.codesEntered(currentCode.text, newCode.text)
+
+    // a first copy that may still run, or a busy server: the next request waits a few seconds
+    val held = flow.holdWaitMillis() != null
+    LaunchedEffect(flowVersion) {
+        flow.holdWaitMillis()?.let { wait ->
+            delay(wait)
+            flowVersion += 1
+        }
+    }
 
     val sendCodes: () -> Unit = sendCodes@{
         if (busy) {
@@ -228,7 +241,7 @@ fun EmailChangeSheet(
                     Spacer(modifier = Modifier.height(16.dp))
                     URButton(
                         onClick = sendCodes,
-                        enabled = !busy && newEmail.text.isNotBlank(),
+                        enabled = !busy && !held && newEmail.text.isNotBlank(),
                         isProcessing = busy
                     ) { buttonTextStyle ->
                         Text(stringResource(id = R.string.email_change_send_codes), style = buttonTextStyle)
@@ -268,7 +281,7 @@ fun EmailChangeSheet(
                     Spacer(modifier = Modifier.height(16.dp))
                     URButton(
                         onClick = confirmCodes,
-                        enabled = !busy && codesEntered,
+                        enabled = !busy && !held && codesEntered,
                         isProcessing = busy
                     ) { buttonTextStyle ->
                         Text(stringResource(id = R.string.email_change), style = buttonTextStyle)
@@ -366,25 +379,23 @@ private class EmailChangeAppSession(
 ) : EmailChangeSession {
     private val api get() = (context.applicationContext as? MainApplication)?.api
 
+    // the request, which reads the change's status when its outcome is unknown
     override fun send(newEmail: String, done: (EmailChangeSendAnswer) -> Unit) {
         val api = api ?: return done(EmailChangeSendAnswer(Sdk.RecheckOutcomeNotDone, errorKind = Sdk.ApiErrorKindFailed))
         val args = AuthEmailChangeArgs()
         args.newEmail = newEmail
-        api.authEmailChange(args) { result, err ->
+        api.authEmailChangeAndRecheck(args) { recheck, _ ->
+            val result = recheck?.result
             val refusal = result?.error
-            val answer = when {
-                err != null || result == null -> EmailChangeSendAnswer(Sdk.RecheckOutcomeNotDone, errorKind = Sdk.ApiErrorKindFailed)
-                refusal != null -> EmailChangeSendAnswer(
-                    Sdk.RecheckOutcomeNotDone,
-                    refusalCode = refusal.code,
-                    refusalMessage = refusal.message,
-                )
-                else -> EmailChangeSendAnswer(
-                    Sdk.RecheckOutcomeDone,
-                    currentEmail = result.currentEmail,
-                    newEmail = result.newEmail,
-                )
-            }
+            val answer = EmailChangeSendAnswer(
+                outcome = recheck?.outcome ?: Sdk.RecheckOutcomeNotDone,
+                currentEmail = result?.currentEmail.orEmpty(),
+                newEmail = result?.newEmail.orEmpty(),
+                refusalCode = refusal?.code,
+                refusalMessage = refusal?.message.orEmpty(),
+                errorKind = if (recheck == null) Sdk.ApiErrorKindFailed else recheck.errorKind.orEmpty(),
+                retryAfterMillis = recheck?.retryAfterMillis ?: 0,
+            )
             scope.launch { done(answer) }
         }
     }
@@ -394,11 +405,13 @@ private class EmailChangeAppSession(
         val args = AuthEmailChangeConfirmArgs()
         args.currentCode = currentCode
         args.newCode = newCode
-        api.authEmailChangeConfirm(args) { result, err ->
-            val answer = if (err != null || result == null) {
+        // the confirmation, which reads the change's status, then the email
+        // sign-in, when its outcome is unknown
+        api.authEmailChangeConfirmAndRecheck(args, newEmail) { recheck, _ ->
+            val answer = if (recheck == null) {
                 EmailChangeConfirmAnswer(Sdk.RecheckOutcomeNotDone, errorKind = Sdk.ApiErrorKindFailed)
             } else {
-                emailChangeConfirmAnswerOf(if (result.complete) Sdk.RecheckOutcomeDone else Sdk.RecheckOutcomeNotDone, result, "", 0)
+                emailChangeConfirmAnswerOf(recheck.outcome, recheck.result, recheck.errorKind.orEmpty(), recheck.retryAfterMillis)
             }
             scope.launch { done(answer) }
         }
@@ -441,13 +454,13 @@ private fun emailChangeConfirmAnswerOf(
     )
 }
 
-/** The email change sheet's line in this app's words. */
+/** The email change sheet's line in this app's words, never a call's own text. */
 private fun emailChangeLineText(context: Context, line: EmailChangeLine): String = when (line) {
     EmailChangeLine.SomethingWentWrong -> context.getString(R.string.something_went_wrong)
     is EmailChangeLine.Refused -> emailChangeRefusalText(context, line.code, line.message)
     EmailChangeLine.SignInRequired -> context.getString(R.string.email_change_sign_in_required)
-    EmailChangeLine.Busy,
-    EmailChangeLine.SendOutcomeUnknown,
-    EmailChangeLine.ConfirmOutcomeUnknown,
-    EmailChangeLine.ConfirmAgain -> context.getString(R.string.something_went_wrong)
+    EmailChangeLine.Busy -> context.getString(R.string.api_error_busy)
+    EmailChangeLine.SendOutcomeUnknown -> context.getString(R.string.email_change_send_outcome_unknown)
+    EmailChangeLine.ConfirmOutcomeUnknown -> context.getString(R.string.email_change_confirm_outcome_unknown)
+    EmailChangeLine.ConfirmAgain -> context.getString(R.string.email_change_confirm_again)
 }
