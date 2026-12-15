@@ -135,6 +135,7 @@ import com.bringyour.network.ui.account.ApiKeysScreen
 import com.bringyour.network.ui.account.ShareExtendersScreen
 import com.bringyour.network.ui.account.bridge.BridgeScreen
 import com.bringyour.network.ui.account.connected.ConnectedAppsScreen
+import com.bringyour.network.ui.account.plans.PlansScreen
 import com.bringyour.network.ui.components.ProSunglassesFlight
 import com.bringyour.network.ui.components.proFlightPixelation
 import com.bringyour.network.ui.components.rememberProFlightClock
@@ -2251,6 +2252,21 @@ fun MainNavContent(
                     popExitTransition = NavigationAnimations.popExitTransition()
                 ) {
                     SidecarAreaScreen(area = SidecarArea.STORAGE, onBack = { navController.popBackStack() })
+                }
+                composable<Route.Plans>(
+                    enterTransition = NavigationAnimations.enterTransition(),
+                    exitTransition = NavigationAnimations.exitTransition(),
+                    popEnterTransition = NavigationAnimations.popEnterTransition(),
+                    popExitTransition = NavigationAnimations.popExitTransition()
+                ) {
+                    if (sidecarShell) {
+                        PlansScreen(
+                            viewModel = hiltViewModel(),
+                            onBack = { navController.popBackStack() },
+                        )
+                    } else {
+                        LaunchedEffect(navController) { navController.popBackStack() }
+                    }
                 }
 
                 composable<Route.Vless>(
