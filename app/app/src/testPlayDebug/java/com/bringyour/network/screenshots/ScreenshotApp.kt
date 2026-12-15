@@ -34,6 +34,7 @@ import androidx.lifecycle.ViewModelStore
 import androidx.lifecycle.ViewModelStoreOwner
 import androidx.lifecycle.viewmodel.compose.LocalViewModelStoreOwner
 import androidx.test.core.app.ApplicationProvider
+import com.bringyour.network.DataPlanAlerts
 import com.bringyour.network.DeviceManager
 import com.bringyour.network.JwtManager
 import com.bringyour.network.NetworkSpaceManagerProvider
@@ -97,7 +98,7 @@ internal class ScreenshotViewModels(context: Context) : ViewModelStoreOwner {
     val connect = keep(ConnectViewModel(deviceManager, context))
     val overlay = keep(OverlayViewModel())
     val locations = keep(LocationsListViewModel(deviceManager))
-    val subscriptionBalance = keep(SubscriptionBalanceViewModel(deviceManager, jwtManager, context, TrialReminders(context)))
+    val subscriptionBalance = keep(SubscriptionBalanceViewModel(deviceManager, jwtManager, context, TrialReminders(context), DataPlanAlerts(context)))
     val plan = keep(PlanViewModel(context))
     val account = keep(AccountViewModel(deviceManager, networkSpaceManagerProvider))
     val throughput = keep(ThroughputViewModel(deviceManager, ProvidePauseState(context)))

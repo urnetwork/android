@@ -432,6 +432,8 @@
     <string name="data_info_why">لماذا؟</string>
     <string name="data_limit_held_notice">تبقى حركة بياناتك محتجزة داخل النفق حتى تتوفر بيانات إضافية أو تقوم بقطع الاتصال.</string>
     <string name="data_limit_reached">تم بلوغ حد البيانات</string>
+    <string name="data_low_body">المتبقي: %1$s. تتجدد البيانات المجانية بعد %2$s. يضيف UR Pro مساحة 10 TiB شهريًا.</string>
+    <string name="data_low_title">استُخدم معظم بيانات اليوم المجانية</string>
     <string name="data_usage">استخدام البيانات</string>
     <string name="default_daily_data">افتراضيًا، تحصل على %1$s كل يوم.</string>
     <string name="delete">حذف</string>
@@ -1124,6 +1126,7 @@
     <string name="no_wallets_found_alert_content">لم يتم العثور على أي محافظ Solana مثبتة على هذا الجهاز. يرجى تثبيت محفظة والمحاولة مرة أخرى.</string>
     <string name="none">لا يوجد</string>
     <string name="not_now">ليس الآن</string>
+    <string name="notification_channel_data_plan_alerts">تنبيهات البيانات والخطة</string>
     <string name="notification_channel_trial_reminders">تذكيرات التجربة المجانية</string>
     <string name="notifications_label">الإشعارات</string>
     <string name="of_total">من %1$s</string>
@@ -1147,6 +1150,12 @@
     <string name="one_gib_per_day">1 GiB/يوم</string>
     <string name="open_nested_link">الاتصال بـ %1$s وفتح الرابط %2$s</string>
     <string name="or">أو</string>
+    <string name="out_of_data_buy_data">شراء بيانات</string>
+    <string name="out_of_data_buy_data_disconnect_note">سيُقطع اتصالك حتى تتمكن الصفحة من التحميل.</string>
+    <string name="out_of_data_buy_data_kill_switch_note">«مفتاح الإيقاف» مفعّل، لذا لا يمكن تحميل هذه الصفحة هنا. عطّله من الإعدادات، أو افتح ur.io/buy-data على جهاز آخر.</string>
+    <string name="out_of_data_free_body">يضيف UR Pro مساحة 10 TiB شهريًا، وفئة الجودة من المزوّدين، وملفات تعريف WireGuard وOpenVPN وSOCKS.</string>
+    <string name="out_of_data_free_title">لقد استخدمت بيانات اليوم المجانية</string>
+    <string name="out_of_data_pro_body">لقد استخدمت بيانات خطتك. تبقيك حزمة البيانات متصلًا، وتظل صالحة لمدة عام.</string>
     <string name="paid_in_usdc_on_solana">يُدفع بعملة USDC على Solana.</string>
     <string name="participate">شارك</string>
     <string name="participate_intro">شارك في الشبكة واحصل على وصول مجاني إلى إصدار المجتمع.</string>
@@ -1212,6 +1221,10 @@
     <string name="private_extender_secret">السر</string>
     <string name="private_network">شبكة خاصة</string>
     <string name="pro_benefits_simple">أفضل نسخة من URnetwork.</string>
+    <string name="pro_benefits_tooltip">يضيف UR Pro مساحة 10 TiB شهريًا، وفئة الجودة من المزوّدين، وملفات تعريف WireGuard وOpenVPN وSOCKS، والمزيد من الوكلاء المستضافين.</string>
+    <string name="pro_ending_body">لا يتجدد تلقائيًا. جدّد للاحتفاظ بـ Pro.</string>
+    <string name="pro_ending_renew">تجديد</string>
+    <string name="pro_ending_title">تنتهي سنة Pro الخاصة بك في %1$s</string>
     <string name="pro_features_in_use">ميزات Pro قيد الاستخدام</string>
     <string name="pro_features_stopped">توقف SOCKS وWireGuard وOpenVPN عن العمل</string>
     <string name="pro_features_stopped_message">SOCKS وWireGuard وOpenVPN جزء من Pro، لذا لم تعد تعمل على وكلائك. لا يزال HTTP وHTTPS يعملان. قم بالترقية لتشغيلها من جديد. قد يستغرق WireGuard ما يصل إلى 30 دقيقة لإعادة الاتصال، ويجب إعادة توصيل أجهزة OpenVPN.</string>
@@ -1506,6 +1519,8 @@
     <string name="settings_add_quick_tile_description">اتصل واقطع الاتصال من لوحة الإعدادات السريعة وشاشة القفل.</string>
     <string name="settings_add_widgets">إضافة أدوات إلى الشاشة الرئيسية</string>
     <string name="settings_add_widgets_description">الاتصال السريع، ورصيد البيانات، والمزودون على الكرة الأرضية، وأهم عقودك.</string>
+    <string name="settings_data_plan_alerts">تنبيهات البيانات والخطة</string>
+    <string name="settings_data_plan_alerts_description">أعلمني عندما تقترب بيانات اليوم المجانية من النفاد، أو عندما توشك سنة Pro على الانتهاء.</string>
     <string name="settings_trial_reminder">تذكير التجربة المجانية</string>
     <string name="settings_trial_reminder_description">نبّهني قبل يومين من انتهاء تجربتي المجانية</string>
     <string name="share">شارك</string>
@@ -1731,8 +1746,6 @@
     <string name="unlink_alert_description">عند فك ارتباط شبكة الإحالة الخاصة بك، لن تتمكن بعد الآن من كسب النقاط من %1$s</string>
     <string name="unlink_alert_description_unnamed">عند فك ارتباط شبكة الإحالة الخاصة بك، لن تتمكن بعد الآن من كسب النقاط من تلك الشبكة</string>
     <string name="unlink_referral_network">فك ارتباط شبكة الإحالة</string>
-    <string name="unlock_speed">ستفتح سرعات أعلى وستحصل على أولوية الوصول إلى ميزات جديدة مثل تدابير قوية لمكافحة الرقابة والتحكم في البيانات.</string>
-    <string name="unlock_supporter_tooltip">افتح سرعات أعلى واحصل على أولوية الوصول إلى الميزات الجديدة.</string>
     <string name="unpaid_data_provided">تم توفير بيانات غير مدفوعة</string>
     <string name="unpaid_data_provided_help">بيانات احتسبتها SN25 في الفترة %1$d لكنها لم تدفع مقابلها، لأنه لم تكن هناك محفظة دفع متصلة. هذه بيانات، وليست أموالًا مستحقة.</string>
     <string name="unstable_connection">اتصال غير مستقر</string>
@@ -1745,8 +1758,8 @@
     <string name="usdc_solana_network_only">أرسل USDC على شبكة Solana فقط. لن تصل عملات USDC المُرسَلة عبر أي شبكة أخرى.</string>
     <string name="use_extender_settings">استخدام إعدادات الموسّع</string>
     <string name="use_most_stable_provider">استخدام مزود الخدمة الأكثر استقرارًا</string>
-    <string name="use_wireguard_socks_https_proxy">استخدام وكيل WireGuard / SOCKS / HTTPS</string>
-    <string name="use_wireguard_socks_https_proxy_note">يفتح ur.io في متصفحك. يتطلب SOCKS وWireGuard اشتراك Pro.</string>
+    <string name="use_on_tv_console_router">استخدمه على تلفاز أو جهاز ألعاب أو راوتر</string>
+    <string name="use_on_tv_console_router_note">يفتح ur.io في متصفحك. يتطلب WireGuard وOpenVPN وSOCKS اشتراك Pro، ولا يتطلبه HTTPS.</string>
     <string name="used_data_key">مستخدم</string>
     <string name="user_auth_label">البريد الإلكتروني أو الهاتف</string>
     <string name="user_auth_phone_format">تحقق من تنسيق رقم الهاتف. استخدم رمز البلد والأرقام فقط، مثل +15551234567.</string>

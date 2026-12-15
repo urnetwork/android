@@ -134,6 +134,7 @@ import com.bringyour.network.ui.shared.viewmodels.Plan
 import com.bringyour.network.ui.shared.viewmodels.PlanViewModel
 import com.bringyour.network.ui.shared.viewmodels.SubscriptionBalanceViewModel
 import com.bringyour.network.ui.upgrade.PaymentPastDueNotice
+import com.bringyour.network.ui.upgrade.rememberUpdatePaymentAction
 import com.bringyour.network.ui.theme.SheetBackground
 import com.bringyour.network.ui.theme.PageBackground
 import com.bringyour.network.ui.theme.DragHandle
@@ -445,6 +446,10 @@ fun ConnectScreen(
         connectStatus = displayConnectStatus,
         displayReconnectTunnel = connectViewModel.displayReconnectTunnel,
     )
+    // the Pro-ending banner's Renew for a card or App Store window: ur.io's
+    // Manage subscription, signed in, where the flavor may link to it (null
+    // on Play, which links to no billing outside Play Billing)
+    val openManageSubscription = rememberUpdatePaymentAction(subscriptionBalanceViewModel)
     // the connect buttons with their notices, at the foot of a pane
     val paneActions: @Composable () -> Unit = {
         Column(modifier = Modifier.fillMaxWidth()) {
@@ -459,6 +464,8 @@ fun ConnectScreen(
                 privateDnsStrictHost = privateDnsStrictHost,
                 privateDnsPresetName = dnsSettingsViewModel.selectedPresetName?.let { dnsPresetName(it) },
                 showDataInfo = { dataInfoPresented = true },
+                refreshBalance = subscriptionBalanceViewModel.fetchSubscriptionBalance,
+                disconnect = connectViewModel.disconnect,
             )
             // the selected location has no post-quantum exits right now:
             // another location or post-quantum off
@@ -474,6 +481,9 @@ fun ConnectScreen(
             ProFeaturesNotice(navController = navController)
             // the account's sign-in ended while this device stays signed in
             AccountSignInNotice()
+            // little of today's free data left, or a year of Pro that will
+            // not renew ending soon (DataPlanAlerts)
+            DataPlanAlertNotices(navController = navController, openManageSubscription = openManageSubscription)
             Spacer(modifier = Modifier.height(12.dp))
             ConnectActionButtonRow(
                 actionButtons = actionButtons,
@@ -555,6 +565,8 @@ fun ConnectScreen(
                 },
                 postQuantumUnavailableLocationName = connectViewModel.postQuantumUnavailableLocationName,
                 turnOffPostQuantum = { connectViewModel.setPostQuantumEncryption(false) },
+                refreshBalance = subscriptionBalanceViewModel.fetchSubscriptionBalance,
+                openManageSubscription = openManageSubscription,
                 // a payment that did not go through, under the plan card's plan
                 planNotices = {
                     PaymentPastDueNotice(

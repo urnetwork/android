@@ -436,6 +436,8 @@
     <string name="data_info_why">Why?</string>
     <string name="data_limit_held_notice">Your traffic is held in the tunnel until more data is available or you disconnect.</string>
     <string name="data_limit_reached">Data limit reached</string>
+    <string name="data_low_body">%1$s left. Free data refreshes in %2$s. UR Pro adds 10 TiB a month.</string>
+    <string name="data_low_title">Most of today\'s free data is used</string>
     <string name="data_usage">Data usage</string>
     <string name="default_daily_data">By default, you get %1$s every day.</string>
     <string name="delete">Delete</string>
@@ -1132,6 +1134,7 @@
     <string name="no_wallets_found_alert_content">No Solana wallets were found installed on this device. Please install a wallet and try again.</string>
     <string name="none">None</string>
     <string name="not_now">Not now</string>
+    <string name="notification_channel_data_plan_alerts">Data and plan alerts</string>
     <string name="notification_channel_trial_reminders">Trial reminders</string>
     <string name="notifications_label">Notifications</string>
     <string name="of_total">of %1$s</string>
@@ -1155,6 +1158,12 @@
     <string name="one_gib_per_day">1 GiB/Day</string>
     <string name="open_nested_link">Connect to %1$s and open link %2$s</string>
     <string name="or">or</string>
+    <string name="out_of_data_buy_data">Buy data</string>
+    <string name="out_of_data_buy_data_disconnect_note">You\'ll be disconnected so the page can load.</string>
+    <string name="out_of_data_buy_data_kill_switch_note">The kill switch is on, so this page can\'t load here. Turn it off in Settings, or open ur.io/buy-data on another device.</string>
+    <string name="out_of_data_free_body">UR Pro adds 10 TiB a month, the quality tier of providers, and WireGuard, OpenVPN and SOCKS profiles.</string>
+    <string name="out_of_data_free_title">You\'ve used today\'s free data</string>
+    <string name="out_of_data_pro_body">You\'ve used your plan\'s data. A data pack keeps you connected and stays valid for a year.</string>
     <string name="paid_in_usdc_on_solana">Paid in USDC on Solana.</string>
     <string name="participate">Participate</string>
     <string name="participate_intro">Participate in the network and get free access to the community edition.</string>
@@ -1227,6 +1236,10 @@
     <string name="private_extender_secret">Secret</string>
     <string name="private_network">Private Network</string>
     <string name="pro_benefits_simple">The best version of URnetwork.</string>
+    <string name="pro_benefits_tooltip">UR Pro adds 10 TiB a month, the quality tier of providers, WireGuard, OpenVPN and SOCKS profiles, and more hosted proxies.</string>
+    <string name="pro_ending_body">It doesn\'t renew on its own. Renew to keep Pro.</string>
+    <string name="pro_ending_renew">Renew</string>
+    <string name="pro_ending_title">Your year of Pro ends %1$s</string>
     <string name="pro_features_in_use">Pro features in use</string>
     <string name="pro_features_stopped">SOCKS, WireGuard and OpenVPN stopped working</string>
     <string name="pro_features_stopped_message">SOCKS, WireGuard and OpenVPN are part of Pro, so they no longer work on your proxies. HTTP and HTTPS still work. Upgrade to turn them back on. WireGuard can take up to 30 minutes to reconnect, and OpenVPN devices need to connect again.</string>
@@ -1521,6 +1534,8 @@
     <string name="settings_add_quick_tile_description">Connect and disconnect from the Quick Settings panel and the lock screen.</string>
     <string name="settings_add_widgets">Add Home Screen widgets</string>
     <string name="settings_add_widgets_description">Quick connect, transfer balance, providers on the globe and your top contracts.</string>
+    <string name="settings_data_plan_alerts">Data and plan alerts</string>
+    <string name="settings_data_plan_alerts_description">Notify me when today\'s free data is nearly used, or when a year of Pro is about to end.</string>
     <string name="settings_trial_reminder">Trial reminder</string>
     <string name="settings_trial_reminder_description">Notify me 2 days before my free trial ends</string>
     <string name="share">Share</string>
@@ -1750,8 +1765,6 @@
     <string name="unlink_alert_description">When unlinking your referral network, you will no longer be able to earn points from %1$s</string>
     <string name="unlink_alert_description_unnamed">When unlinking your referral network, you will no longer be able to earn points from that network</string>
     <string name="unlink_referral_network">Unlink referral network</string>
-    <string name="unlock_speed">You’ll unlock even faster speeds, and first dibs on new features like robust anti-censorship measures and data control.</string>
-    <string name="unlock_supporter_tooltip">Unlock even faster speeds and first dibs on new features.</string>
     <string name="unpaid_data_provided">Unpaid data provided</string>
     <string name="unpaid_data_provided_help">Data SN25 counted in epoch %1$d but did not pay, because no payout wallet was connected. This is data, not money owed.</string>
     <string name="unstable_connection">Unstable connection</string>
@@ -1764,8 +1777,8 @@
     <string name="usdc_solana_network_only">Send USDC on the Solana network only. USDC sent on any other network will not arrive.</string>
     <string name="use_extender_settings">Use extender settings</string>
     <string name="use_most_stable_provider">Use most stable provider</string>
-    <string name="use_wireguard_socks_https_proxy">Use WireGuard / SOCKS / HTTPS proxy</string>
-    <string name="use_wireguard_socks_https_proxy_note">Opens ur.io in your browser. SOCKS and WireGuard need Pro.</string>
+    <string name="use_on_tv_console_router">Use on a TV, console or router</string>
+    <string name="use_on_tv_console_router_note">Opens ur.io in your browser. WireGuard, OpenVPN and SOCKS need Pro; HTTPS doesn\'t.</string>
     <string name="used_data_key">Used</string>
     <string name="user_auth_label">Email or phone</string>
     <string name="user_auth_phone_format">Check the phone number format. Use the country code and digits only, as in +15551234567.</string>

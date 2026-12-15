@@ -1796,6 +1796,44 @@ fun MainNavContent(
                         )
                     }
                 }
+                // a free plan out of data, or nearly (the low-data banner's Get
+                // Pro): Pro first, with the welcome offer, issued now for a
+                // network never issued one (owner D2), else the regular trial
+                val outOfDataFree = !isPro &&
+                    backStackEntry.savedStateHandle.get<String>(UPGRADE_ENTRY_POINT) == com.bringyour.sdk.Sdk.PaywallEntryPointOutOfData
+                // the out-of-data moment alone sends upsell.out_of_data.*: never
+                // the low-data banner's opening (parity P1)
+                val outOfDataMoment = outOfDataFree &&
+                    backStackEntry.savedStateHandle.get<Boolean>(UPGRADE_OPENED_BY_LOW_DATA) != true
+                val outOfDataOffer = {
+                    com.bringyour.network.ui.upgrade.outOfDataFreeOffer(
+                        subscriptionBalanceViewModel.onboardingOffer.value?.isRedeemable == true
+                    )
+                }
+                LaunchedEffect(backStackEntry, outOfDataFree) {
+                    val state = backStackEntry.savedStateHandle
+                    if (outOfDataFree && state.get<Boolean>(UPGRADE_OUT_OF_DATA_SHOWN) != true) {
+                        state[UPGRADE_OUT_OF_DATA_SHOWN] = true
+                        subscriptionBalanceViewModel.issueOutOfDataOffer(isPro = false) {
+                            if (outOfDataMoment) {
+                                com.bringyour.network.analytics.ClientEvents.upsellOutOfDataShown(
+                                    com.bringyour.network.analytics.ClientEvents.UPSELL_PLAN_FREE,
+                                    outOfDataOffer(),
+                                )
+                            }
+                        }
+                    }
+                }
+                val outOfDataTapped: (() -> Unit)? = if (outOfDataMoment) {
+                    {
+                        com.bringyour.network.analytics.ClientEvents.upsellOutOfDataTapped(
+                            com.bringyour.network.analytics.ClientEvents.UPSELL_PLAN_FREE,
+                            outOfDataOffer(),
+                        )
+                    }
+                } else {
+                    null
+                }
                 // opened by a blocked start connect: the header leads with when the
                 // free data refreshes and offers Wait for refresh, which closes it
                 val openedByBalanceBlock =
@@ -1806,7 +1844,10 @@ fun MainNavContent(
                     } else {
                         null
                     }
-                CompositionLocalProvider(LocalUpgradeWaitForRefresh provides waitForRefresh) {
+                CompositionLocalProvider(
+                    LocalUpgradeWaitForRefresh provides waitForRefresh,
+                    com.bringyour.network.ui.upgrade.LocalOutOfDataUpsellTapped provides outOfDataTapped,
+                ) {
                     UpgradeScreen(
                         navController = navController,
                         planViewModel = planViewModel,

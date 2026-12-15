@@ -153,7 +153,7 @@ private fun InfoPopupPreview() {
                     Column() {
                         Row {
                             Text(
-                                stringResource(id = R.string.unlock_supporter_tooltip),
+                                stringResource(id = R.string.pro_benefits_tooltip),
                                 style = MaterialTheme.typography.bodySmall,
                                 color = BlueLight
                             )

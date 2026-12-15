@@ -432,6 +432,8 @@
     <string name="data_info_why">为什么？</string>
     <string name="data_limit_held_notice">在有更多可用数据或你断开连接之前，你的流量会保留在隧道中。</string>
     <string name="data_limit_reached">已达到数据上限</string>
+    <string name="data_low_body">剩余 %1$s。免费数据将在 %2$s 后更新。UR Pro 每月额外提供 10 TiB。</string>
+    <string name="data_low_title">今天的免费数据已用掉大部分</string>
     <string name="data_usage">数据使用量</string>
     <string name="default_daily_data">默认情况下，您每天可获得 %1$s。</string>
     <string name="delete">删除</string>
@@ -1124,6 +1126,7 @@
     <string name="no_wallets_found_alert_content">在此设备上未找到已安装的 Solana 钱包。请安装一个钱包，然后重试。</string>
     <string name="none">无</string>
     <string name="not_now">以后再说</string>
+    <string name="notification_channel_data_plan_alerts">数据和计划提醒</string>
     <string name="notification_channel_trial_reminders">试用提醒</string>
     <string name="notifications_label">通知</string>
     <string name="of_total">/ %1$s</string>
@@ -1147,6 +1150,12 @@
     <string name="one_gib_per_day">1 GiB/天</string>
     <string name="open_nested_link">连接到 %1$s 并打开链接 %2$s</string>
     <string name="or">或</string>
+    <string name="out_of_data_buy_data">购买数据</string>
+    <string name="out_of_data_buy_data_disconnect_note">将断开连接，以便页面可以加载。</string>
+    <string name="out_of_data_buy_data_kill_switch_note">断网保护已开启，因此无法在这里加载此页面。请在“设置”中将其关闭，或在其他设备上打开 ur.io/buy-data。</string>
+    <string name="out_of_data_free_body">UR Pro 额外提供每月 10 TiB、质量层级的提供者，以及 WireGuard、OpenVPN 和 SOCKS 配置文件。</string>
+    <string name="out_of_data_free_title">你已用完今天的免费数据</string>
+    <string name="out_of_data_pro_body">你已用完计划内的数据。数据包可让你保持连接，有效期为一年。</string>
     <string name="paid_in_usdc_on_solana">使用 Solana 上的 USDC 支付。</string>
     <string name="participate">参与</string>
     <string name="participate_intro">参与网络并免费获得社区版的访问权限。</string>
@@ -1212,6 +1221,10 @@
     <string name="private_extender_secret">密钥</string>
     <string name="private_network">私有网络</string>
     <string name="pro_benefits_simple">URnetwork 的最佳版本。</string>
+    <string name="pro_benefits_tooltip">UR Pro 额外提供每月 10 TiB、质量层级的提供者、WireGuard、OpenVPN 和 SOCKS 配置文件，以及更多托管代理。</string>
+    <string name="pro_ending_body">它不会自动续订。续订即可保留 Pro。</string>
+    <string name="pro_ending_renew">续订</string>
+    <string name="pro_ending_title">你的一年 Pro 将于 %1$s 结束</string>
     <string name="pro_features_in_use">正在使用 Pro 功能</string>
     <string name="pro_features_stopped">SOCKS、WireGuard 和 OpenVPN 已停止工作</string>
     <string name="pro_features_stopped_message">SOCKS、WireGuard 和 OpenVPN 属于 Pro 功能，因此已无法在您的代理上使用。HTTP 和 HTTPS 仍可正常使用。升级即可重新启用。WireGuard 最多可能需要 30 分钟才能重新连接，OpenVPN 设备则需要重新连接。</string>
@@ -1506,6 +1519,8 @@
     <string name="settings_add_quick_tile_description">从快捷设置面板和锁定屏幕连接或断开连接。</string>
     <string name="settings_add_widgets">添加主屏幕小组件</string>
     <string name="settings_add_widgets_description">快速连接、流量余额、地球上的提供商以及您的主要合约。</string>
+    <string name="settings_data_plan_alerts">数据和计划提醒</string>
+    <string name="settings_data_plan_alerts_description">在今天的免费数据即将用完，或一年的 Pro 即将结束时通知我。</string>
     <string name="settings_trial_reminder">试用提醒</string>
     <string name="settings_trial_reminder_description">在免费试用结束前 2 天通知我</string>
     <string name="share">分享</string>
@@ -1731,8 +1746,6 @@
     <string name="unlink_alert_description">解除推荐网络关联后，您将无法再从%1$s获得积分</string>
     <string name="unlink_alert_description_unnamed">解除推荐网络关联后，您将无法再从该网络获得积分</string>
     <string name="unlink_referral_network">解除推荐网络关联</string>
-    <string name="unlock_speed">您将解锁更快的速度，并首先获得强大的反审查措施和数据控制等新功能。</string>
-    <string name="unlock_supporter_tooltip">解锁更快的速度并首先获得新功能。</string>
     <string name="unpaid_data_provided">提供了未付费数据</string>
     <string name="unpaid_data_provided_help">SN25 在周期 %1$d 中计入但未支付的数据，因为当时没有连接支付钱包。这是数据，不是应付的钱款。</string>
     <string name="unstable_connection">连接不稳定</string>
@@ -1745,8 +1758,8 @@
     <string name="usdc_solana_network_only">请仅在 Solana 网络上发送 USDC。通过其他网络发送的 USDC 将无法到账。</string>
     <string name="use_extender_settings">使用扩展器设置</string>
     <string name="use_most_stable_provider">使用最稳定的提供商</string>
-    <string name="use_wireguard_socks_https_proxy">使用 WireGuard / SOCKS / HTTPS 代理</string>
-    <string name="use_wireguard_socks_https_proxy_note">在浏览器中打开 ur.io。SOCKS 和 WireGuard 需要 Pro。</string>
+    <string name="use_on_tv_console_router">在电视、游戏机或路由器上使用</string>
+    <string name="use_on_tv_console_router_note">在浏览器中打开 ur.io。WireGuard、OpenVPN 和 SOCKS 需要 Pro；HTTPS 不需要。</string>
     <string name="used_data_key">已用</string>
     <string name="user_auth_label">电子邮件或电话</string>
     <string name="user_auth_phone_format">请检查手机号码格式。请使用国家代码，并且只输入数字，例如 +15551234567。</string>

@@ -84,7 +84,8 @@ fun ConnectStatusIndicator(
     val text = when {
         processing -> stringResource(id = R.string.processing_subscription_balance)
         dataLimitReached -> stringResource(id = R.string.data_limit_reached)
-        contractStatus?.insufficientBalance == true && currentPlan != Plan.Supporter -> stringResource(id = R.string.insufficient_balance)
+        // parity P17: the out-of-data title, never "Insufficient balance"
+        contractStatus?.insufficientBalance == true && currentPlan != Plan.Supporter -> stringResource(id = R.string.out_of_data_free_title)
         displayReconnectTunnel -> stringResource(
             id = if (tunnelKeepsStopping) R.string.vpn_tunnel_keeps_stopping else R.string.reconnect_tunnel_status_indicator,
         )

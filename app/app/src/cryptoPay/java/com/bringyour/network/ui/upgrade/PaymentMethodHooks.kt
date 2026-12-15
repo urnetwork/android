@@ -65,6 +65,14 @@ import java.util.Date
  */
 internal const val CRYPTO_PAY_SUPPORTED = true
 
+/**
+ * The coin-paid term of a plan response, for the Pro-ending alert
+ * (DataPlanAlerts, D4 addendum): its banner waits for the paid term to end
+ * and gives way to the term's own notice (CryptoTermNotice).
+ */
+internal fun cryptoTermWindowOf(result: com.bringyour.sdk.SubscriptionBalanceResult): com.bringyour.network.CryptoTermWindow? =
+    result.cryptoTerm?.let { com.bringyour.network.cryptoTermWindow(it.termEndTime, it.graceEndTime) }
+
 /** The activity's crypto invoice, for the hooks below; provided by [PaymentMethodsScope]. */
 val LocalCryptoPay = staticCompositionLocalOf<CryptoPayViewModel?> { null }
 
