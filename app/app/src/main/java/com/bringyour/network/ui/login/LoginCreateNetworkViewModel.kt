@@ -143,6 +143,33 @@ class LoginCreateNetworkViewModel @Inject constructor(
         validateNetworkName(name)
     }
 
+    /**
+     * The sign-up the sdk keeps to resume (Api.pendingSignUp(false)), when it
+     * is this email's or phone's: the form takes its details, which it then
+     * holds (the contract's item 6). The password is never kept, so the person
+     * types the same one. Answers how much longer it waits, null for none.
+     * A provider's or a wallet's sign-up carries a fresh token or signature,
+     * so it never resumes from another visit.
+     */
+    fun holdToWaitingSignUp(params: LoginCreateNetworkParams): Long? {
+        val userAuth = (params as? LoginCreateNetworkParams.LoginCreateUserAuthParams)?.userAuth?.trim() ?: return null
+        val waiting = networkSpaceManagerProvider.getNetworkSpace()?.api?.pendingSignUp(false) ?: return null
+        if (waiting.remainingMillis <= 0 || !waiting.userAuth.orEmpty().equals(userAuth, ignoreCase = true)) {
+            return null
+        }
+        val name = waiting.networkName.orEmpty()
+        // not checked again: the name is the waiting sign-up's own, and if its
+        // first request made the network the check would call it taken
+        networkName = TextFieldValue(name, selection = TextRange(name.length))
+        termsAgreed = true
+        productUpdates = !waiting.productUpdatesOptOut
+        waiting.referralCode.orEmpty().takeIf { it.isNotEmpty() }?.let { code ->
+            referralInput.setCode(TextFieldValue(code))
+            referralInput.check()
+        }
+        return waiting.remainingMillis
+    }
+
     val createNetworkArgs: (LoginCreateNetworkParams) -> NetworkCreateArgs = { params ->
         val args = NetworkCreateArgs()
 

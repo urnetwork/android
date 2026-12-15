@@ -41,6 +41,9 @@ class CreateNetworkInstantViewModel @Inject constructor(
     /** a sign-up whose outcome is unknown waits, with its details as they were */
     val pending: StateFlow<Boolean> = flow.pending
 
+    /** the waiting sign-up's details, which the form shows and holds; null for none */
+    val pendingDetails: StateFlow<InstantSignUpArgs?> = flow.pendingDetails
+
     var loginRequest: LoginRequest? = null
         private set
 
@@ -72,6 +75,36 @@ class CreateNetworkInstantViewModel @Inject constructor(
     /** Milliseconds until Create may run again, null when it may now. */
     fun holdWaitMillis(): Long? = flow.holdWaitMillis()
 
+    /** Milliseconds until the waiting sign-up no longer resumes and the form unlocks, null for none. */
+    fun pendingWaitMillis(): Long? = flow.pendingWaitMillis()
+
+    // the network space's api, the one whose sign-ups the sdk keeps across a restart
+    private val signUpApi get() = networkSpaceManagerProvider.getNetworkSpace()?.api
+
+    /**
+     * The recovery-phrase sign-up the sdk keeps to resume (Api.pendingSignUp),
+     * across a restart too, as the screen opens: the form holds its details
+     * (the contract's item 6), and the referral field shows its code.
+     */
+    private fun resumeWaiting() {
+        val waiting = signUpApi?.pendingSignUp(true) ?: return
+        val details = InstantSignUpArgs(
+            // a sign-up was only ever sent with the terms agreed
+            terms = true,
+            productUpdatesOptOut = waiting.productUpdatesOptOut,
+            referralCode = waiting.referralCode.orEmpty(),
+        )
+        flow.resumeWaiting(InstantSignUpWaiting(details, waiting.remainingMillis))
+        if (flow.pendingDetails.value == details && details.referralCode.isNotEmpty()) {
+            referralInput.setCode(TextFieldValue(details.referralCode))
+            validateReferralCode()
+        }
+    }
+
+    init {
+        resumeWaiting()
+    }
+
     fun createNetwork(
         request: LoginRequest,
         termsAgreed: Boolean,
@@ -100,6 +133,8 @@ class CreateNetworkInstantViewModel @Inject constructor(
             // persisted before the one-time phrase is handed to UI-owned state;
             // this must stay effective after onCleared
             persist = { byJwt, done -> appLogin(request, byJwt, true, done) },
+            // how much longer the sdk keeps a sign-up whose outcome is unknown
+            waitingAfter = { request.api.pendingSignUp(true)?.remainingMillis },
         )
     }
 

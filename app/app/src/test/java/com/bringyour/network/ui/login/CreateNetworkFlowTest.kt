@@ -303,4 +303,30 @@ class CreateNetworkFlowTest {
         assertEquals(CreateNetworkLine.CallFailed(offline), flow.line)
         assertNull(flow.holdWaitMillis())
     }
+
+    // a sign-up of this email from before the screen opened waits in the sdk
+    // (Api.pendingSignUp, the contract's item 6): the form holds its details
+    // until it no longer resumes, Continue finishes it, and a refusal is
+    // checked by the discovery first
+    @Test
+    fun aSignUpWaitingWhenTheScreenOpensIsFinishedOrCheckedFirst() {
+        val session = FakeSession()
+        val clock = Clock()
+        val flow = flow(session, clock)
+        val passwordSignIns = mutableListOf<String>()
+        flow.onPasswordSignIn = { passwordSignIns += it }
+        session.createAnswers += nameTaken
+        session.discoveries += CreateNetworkDiscovery.PasswordSignIn("user@example.com")
+
+        flow.waiting(60_000)
+        assertEquals(CreateNetworkLine.Waiting, flow.line)
+        assertEquals(60_000L, flow.detailsLockedMillis())
+
+        flow.continueTapped { "args" }
+        assertEquals(listOf("create:args", "discover:args"), session.calls)
+        assertEquals(listOf("user@example.com"), passwordSignIns)
+
+        clock.nowMillis += 60_000
+        assertNull("past the resume window the form unlocks", flow.detailsLockedMillis())
+    }
 }

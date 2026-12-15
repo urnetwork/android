@@ -201,6 +201,7 @@ fun LoginCreateNetwork(
         isValidatingReferralCode = referralInput.isValidating,
         isReferralCodeRejected = referralInput.isRejected,
         referralCodeInputSupportingTextRes = referralInput.supportingTextRes,
+        holdToWaitingSignUp = loginCreateNetworkViewModel::holdToWaitingSignUp,
    )
 }
 
@@ -234,7 +235,10 @@ fun LoginCreateNetwork(
     isValidReferralCode: Boolean,
     isValidatingReferralCode: Boolean,
     isReferralCodeRejected: Boolean,
-    referralCodeInputSupportingTextRes: Int?
+    referralCodeInputSupportingTextRes: Int?,
+    // the sign-up the sdk keeps to resume, when it is this identity's: the form
+    // takes its details; how much longer it waits, null for none
+    holdToWaitingSignUp: (LoginCreateNetworkParams) -> Long? = { null },
 ) {
     val context = LocalContext.current
     val application = context.applicationContext as? MainApplication
@@ -292,6 +296,18 @@ fun LoginCreateNetwork(
             flowVersion += 1
         }
     }
+    // a sign-up of this identity from before (Api.pendingSignUp) is offered to finish,
+    // and the form holds its details until it no longer resumes
+    LaunchedEffect(Unit) {
+        holdToWaitingSignUp(params)?.let { remaining -> flow.waiting(remaining) }
+    }
+    val detailsLocked = flow.detailsLockedMillis() != null
+    LaunchedEffect(flowVersion, detailsLocked) {
+        flow.detailsLockedMillis()?.let { wait ->
+            delay(wait)
+            flowVersion += 1
+        }
+    }
 
     // This is intentionally a plain `val`, recomputed on every recomposition,
     // and not wrapped in `remember { derivedStateOf { ... } }`.
@@ -321,8 +337,9 @@ fun LoginCreateNetwork(
                     // (Sdk.classifyUserAuth, one rule on every app)
                     Sdk.classifyUserAuth(emailOrPhone.text).valid &&
                     Sdk.passwordLongEnough(password.text) &&
-                    // the sdk's name check allows create (a failed check does too)
-                    networkNameIsValid &&
+                    // the sdk's name check allows create (a failed check does too);
+                    // a waiting sign-up's held name is its own and is not checked
+                    (networkNameIsValid || detailsLocked) &&
                     termsAgreed
         }
         is LoginCreateNetworkParams.LoginCreateAuthJwtParams -> {
@@ -462,6 +479,7 @@ fun LoginCreateNetwork(
                     isReferralCodeRejected = isReferralCodeRejected,
                     referralCodeInputSupportingTextRes = referralCodeInputSupportingTextRes,
                     isInProgress = inProgress,
+                    detailsLocked = detailsLocked,
                     createNetworkError = createNetworkError,
                     clearCreateNetworkError = {
                         flow.clearLine()
@@ -631,6 +649,7 @@ private fun createNetworkLineText(
     CreateNetworkLine.Busy -> context.getString(R.string.api_error_busy)
     CreateNetworkLine.AccountMayExist -> context.getString(R.string.create_network_account_may_exist)
     CreateNetworkLine.WalletSignInAgain -> context.getString(R.string.create_network_wallet_sign_in_again)
+    CreateNetworkLine.Waiting -> context.getString(R.string.create_network_waiting)
 }
 
 @Composable
@@ -651,6 +670,8 @@ private fun NetworkCreateForm(
     setProductUpdates: (Boolean) -> Unit = {},
     isBtnEnabled: Boolean,
     isInProgress: Boolean,
+    // a waiting sign-up's details: they stay as they are
+    detailsLocked: Boolean = false,
     onCreateNetwork: () -> Unit,
     referralCode: TextFieldValue,
     setReferralCode: (TextFieldValue) -> Unit,
@@ -716,7 +737,7 @@ private fun NetworkCreateForm(
                 isValidating = isValidatingNetworkName,
                 isValid = !networkNameErrorExists,
                 supportingText = networkNameSupportingText,
-                enabled = !isInProgress,
+                enabled = !isInProgress && !detailsLocked,
                 modifier = Modifier.testTag("acceptance.create.network")
             )
 
@@ -751,7 +772,7 @@ private fun NetworkCreateForm(
                         setTermsAgreed(checked)
                         clearCreateNetworkError()
                     },
-                    enabled = !isInProgress,
+                    enabled = !isInProgress && !detailsLocked,
                     checkboxModifier = Modifier.testTag("acceptance.create.terms")
                 )
 
@@ -762,7 +783,7 @@ private fun NetworkCreateForm(
             ProductUpdatesOptOutRow(
                 checked = productUpdates,
                 onCheckedChanged = setProductUpdates,
-                enabled = !isInProgress,
+                enabled = !isInProgress && !detailsLocked,
             )
 
             // the switch's 48 dp touch target fills the rest
@@ -778,7 +799,7 @@ private fun NetworkCreateForm(
                 isRejected = isReferralCodeRejected,
                 supportingTextRes = referralCodeInputSupportingTextRes,
                 onDone = checkReferralCode,
-                enabled = !isInProgress,
+                enabled = !isInProgress && !detailsLocked,
                 modifier = Modifier.testTag("acceptance.create.referral")
             )
 

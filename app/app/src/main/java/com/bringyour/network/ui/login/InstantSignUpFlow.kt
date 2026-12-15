@@ -17,6 +17,16 @@ data class InstantSignUpArgs(
     val referralCode: String,
 )
 
+/**
+ * The instant sign-up that waits to resume, as the sdk keeps it
+ * (Api.pendingSignUp(true)), across a restart too: its details, and how much
+ * longer a create of the same details resumes it.
+ */
+data class InstantSignUpWaiting(
+    val details: InstantSignUpArgs,
+    val remainingMillis: Long,
+)
+
 /** What networkCreate answered an instant sign-up. */
 sealed class InstantSignUpAnswer {
     // the account exists: its network's token and its one-time recovery phrase
@@ -54,6 +64,9 @@ sealed class InstantSignUpLine {
     // the create may have taken effect: Create again resumes it
     object OutcomeUnknown : InstantSignUpLine()
 
+    // a sign-up from before (a restart, or another visit) waits: Create finishes it
+    object Waiting : InstantSignUpLine()
+
     // the server is busy; nothing ran
     object Busy : InstantSignUpLine()
 }
@@ -75,8 +88,13 @@ sealed class InstantSignUpLine {
  * couldn't confirm, and the sign-up's details are kept: Create sends them
  * again, whatever the form says, because changed details would be a new
  * sign-up, a second account, and the first phrase lost. They are kept until a
- * definitive answer. While a first copy may still run, and while the server
- * is busy, Create waits a few seconds.
+ * definitive answer, or until the sdk's resume window passes, after which a
+ * create is a new sign-up anyway. While a first copy may still run, and while
+ * the server is busy, Create waits a few seconds.
+ *
+ * The sdk keeps a waiting sign-up across a restart (Api.pendingSignUp), so
+ * the screen asks it when it opens ([resumeWaiting]) and holds the form to
+ * the waiting sign-up's details, with a line that Create finishes it.
  *
  * Safe from any thread: answers arrive on the sdk's, and the state is in
  * state flows. Times come from `nowMillis` so tests inject the clock.
@@ -104,11 +122,66 @@ class InstantSignUpFlow(
     // the waiting sign-up's details, which Create sends again
     private var pendingArgs: InstantSignUpArgs? = null
 
+    // past then, the waiting sign-up no longer resumes; null while the sdk didn't say
+    private var pendingUntilMillis: Long? = null
+
+    private val _pendingDetails = MutableStateFlow<InstantSignUpArgs?>(null)
+
+    /** The waiting sign-up's details, which the form shows and holds; null for none. */
+    val pendingDetails: StateFlow<InstantSignUpArgs?> = _pendingDetails.asStateFlow()
+
     // Create waits until then: a first copy may still run, or the server is busy
     private var holdUntilMillis: Long? = null
 
     /** Milliseconds until Create may run again, null when it may now. */
     fun holdWaitMillis(): Long? = synchronized(stateLock) { holdWaitMillisWithLock() }
+
+    /**
+     * Milliseconds until the waiting sign-up no longer resumes, when the form
+     * unlocks; null for none waiting, or none the sdk timed.
+     */
+    fun pendingWaitMillis(): Long? = synchronized(stateLock) {
+        expireWithLock()
+        pendingUntilMillis?.let { it - nowMillis() }
+    }
+
+    /**
+     * The sign-up the sdk says waits ([waiting], Api.pendingSignUp(true)), as
+     * the screen opens: the form holds its details, and Create finishes it.
+     * None waiting leaves the form as it is.
+     */
+    fun resumeWaiting(waiting: InstantSignUpWaiting?) {
+        synchronized(stateLock) {
+            if (waiting == null || waiting.remainingMillis <= 0 || _inProgress.value || _seedphrase.value != null) {
+                return
+            }
+            pendWithLock(waiting.details, waiting.remainingMillis)
+            if (_line.value == null) {
+                _line.value = InstantSignUpLine.Waiting
+            }
+        }
+    }
+
+    private fun pendWithLock(details: InstantSignUpArgs, remainingMillis: Long?) {
+        pendingArgs = details
+        pendingUntilMillis = remainingMillis?.let { nowMillis() + it }
+        _pendingDetails.value = details
+        _pending.value = true
+    }
+
+    // past the resume window a create is a new sign-up: the form unlocks
+    private fun expireWithLock() {
+        val until = pendingUntilMillis ?: return
+        if (until <= nowMillis()) {
+            pendingArgs = null
+            pendingUntilMillis = null
+            _pendingDetails.value = null
+            _pending.value = false
+            if (_line.value == InstantSignUpLine.Waiting) {
+                _line.value = null
+            }
+        }
+    }
 
     private fun holdWaitMillisWithLock(): Long? = holdUntilMillis?.let { it - nowMillis() }?.takeIf { 0 < it }
 
@@ -121,11 +194,15 @@ class InstantSignUpFlow(
         args: InstantSignUpArgs,
         requester: InstantSignUpRequester,
         persist: (byJwt: String, done: (persisted: Boolean) -> Unit) -> Unit,
+        // how much longer the sdk keeps the sign-up to resume after an unknown
+        // outcome (Api.pendingSignUp(true)), read then; null when it can't say
+        waitingAfter: () -> Long? = { null },
     ) {
         val sent = synchronized(stateLock) {
             if (_inProgress.value || _seedphrase.value != null || holdWaitMillisWithLock() != null) {
                 return
             }
+            expireWithLock()
             _inProgress.value = true
             _line.value = null
             pendingArgs ?: args
@@ -150,11 +227,12 @@ class InstantSignUpFlow(
                 }
                 is InstantSignUpAnswer.CallFailed -> {
                     val failure = classifier.classify(answer.error)
+                    // how much longer the sdk keeps it to resume, read outside the lock
+                    val remainingMillis = if (failure?.outcomeUnknown == true) waitingAfter() else null
                     synchronized(stateLock) {
                         holdUntilMillis = apiFailureHoldMillis(failure).takeIf { 0 < it }?.let { nowMillis() + it }
                         if (failure?.outcomeUnknown == true) {
-                            pendingArgs = sent
-                            _pending.value = true
+                            pendWithLock(sent, remainingMillis)
                         }
                     }
                     fail(
@@ -174,6 +252,8 @@ class InstantSignUpFlow(
     private fun settled() {
         synchronized(stateLock) {
             pendingArgs = null
+            pendingUntilMillis = null
+            _pendingDetails.value = null
             _pending.value = false
         }
     }

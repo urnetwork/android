@@ -385,12 +385,14 @@
     <string name="create_account_2">Create Account</string>
     <string name="create_instant_account">Create Instant Account</string>
     <string name="create_instant_failed">We couldn\'t create your account. Try again.</string>
-    <string name="create_instant_outcome_unknown">We couldn\'t confirm your account was created. Tap Create account again now, without changing anything: if it was created, its recovery phrase will be shown.</string>
+    <string name="create_instant_outcome_unknown">We couldn\'t confirm your account was created. Tap Create Account again now, without changing anything: if it was created, its recovery phrase will be shown.</string>
     <string name="create_instant_sign_in_changed">Sign-in changed. Keep this recovery phrase to access the created account.</string>
     <string name="create_instant_unable_to_connect">Unable to connect. Please try again.</string>
+    <string name="create_instant_waiting">Your account may already be created. Tap Create Account to finish: its recovery phrase will be shown.</string>
     <string name="create_network_account_may_exist">Your account may already have been created. Sign in to continue before creating it again.</string>
     <string name="create_network_error">Something went wrong. Try again.</string>
     <string name="create_network_outcome_unknown">We couldn\'t confirm your account was created. Tap Continue again without changing anything: if it was created, you\'ll be signed in to it.</string>
+    <string name="create_network_waiting">Your account may already be created. Enter the same password and tap Continue to finish.</string>
     <string name="create_network_wallet_sign_in_again">Your account may already have been created. Sign in with your wallet again to continue.</string>
     <string name="crypto_does_not_renew">Does not renew. Pay again when it ends.</string>
     <string name="crypto_fine_print_data">A one-time payment. The data stays valid for a year.</string>

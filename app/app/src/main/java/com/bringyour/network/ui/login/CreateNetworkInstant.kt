@@ -79,8 +79,17 @@ fun CreateNetworkInstant(
     val inProgress by createNetworkInstantViewModel.inProgress.collectAsState()
     val line by createNetworkInstantViewModel.line.collectAsState()
     val error = line?.let { instantSignUpLineText(context, it) }
-    // a sign-up whose outcome is unknown waits with its details, which stay as they were
+    // a sign-up whose outcome is unknown waits with its details, which stay as they were;
+    // one from before this screen (a restart) shows its details (Api.pendingSignUp)
     val pending by createNetworkInstantViewModel.pending.collectAsState()
+    val pendingDetails by createNetworkInstantViewModel.pendingDetails.collectAsState()
+    // the form unlocks once the waiting sign-up no longer resumes
+    LaunchedEffect(pending) {
+        createNetworkInstantViewModel.pendingWaitMillis()?.let { wait ->
+            delay(wait.coerceAtLeast(0))
+            createNetworkInstantViewModel.pendingWaitMillis()
+        }
+    }
     // a first copy that may still run, or a busy server: Create waits a few seconds
     var holdTick by remember { mutableIntStateOf(0) }
     @Suppress("UNUSED_VARIABLE") val observedHoldTick = holdTick
@@ -94,9 +103,10 @@ fun CreateNetworkInstant(
     val referralInput = createNetworkInstantViewModel.referralInput
 
     CreateNetworkInstantContent(
-        termsAgreed = termsAgreed,
+        // a waiting sign-up was sent with the terms agreed, and its tick
+        termsAgreed = termsAgreed || pendingDetails?.terms == true,
         onTermsAgreedChanged = { termsAgreed = it },
-        productUpdates = productUpdates,
+        productUpdates = pendingDetails?.let { !it.productUpdatesOptOut } ?: productUpdates,
         onProductUpdatesChanged = { productUpdates = it },
         inProgress = inProgress,
         error = error,
@@ -104,7 +114,7 @@ fun CreateNetworkInstant(
         createHeld = held,
         onCreate = {
             beginLoginRequest()?.let { request ->
-                createNetworkInstantViewModel.createNetwork(request, termsAgreed, productUpdates, appLogin)
+                createNetworkInstantViewModel.createNetwork(request, termsAgreed || pendingDetails?.terms == true, productUpdates, appLogin)
             }
         },
         onBack = onBack,
@@ -272,4 +282,5 @@ internal fun instantSignUpLineText(context: Context, line: InstantSignUpLine): S
     InstantSignUpLine.SignInChanged -> context.getString(R.string.create_instant_sign_in_changed)
     InstantSignUpLine.OutcomeUnknown -> context.getString(R.string.create_instant_outcome_unknown)
     InstantSignUpLine.Busy -> context.getString(R.string.api_error_busy)
+    InstantSignUpLine.Waiting -> context.getString(R.string.create_instant_waiting)
 }

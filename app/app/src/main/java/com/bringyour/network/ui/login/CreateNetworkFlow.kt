@@ -68,6 +68,9 @@ internal sealed class CreateNetworkLine {
 
     // the account may exist: sign with the wallet again
     object WalletSignInAgain : CreateNetworkLine()
+
+    // a sign-up of this identity from before waits: Continue with the same details finishes it
+    object Waiting : CreateNetworkLine()
 }
 
 /**
@@ -109,6 +112,10 @@ internal interface CreateNetworkSession<A> {
  *   with a password goes to that sign-in, a single sign-on account signs in,
  *   a wallet signs again. Only when no account has the identity is the
  *   refusal shown.
+ * - A sign-up of this identity that waits from before the screen opened
+ *   (Api.pendingSignUp) is offered to finish ([waiting]): the form holds its
+ *   details until it no longer resumes, and a refusal is checked as after an
+ *   unknown outcome.
  *
  * Times come from `nowMillis` so tests inject the clock. Not thread safe:
  * driven from the main thread.
@@ -148,8 +155,29 @@ internal class CreateNetworkFlow<A>(
     // Continue waits until then: a first copy may still run, or the server is busy
     private var holdUntilMillis: Long? = null
 
+    // the form holds a waiting sign-up's details until then
+    private var detailsLockedUntilMillis: Long? = null
+
     /** Milliseconds until Continue may run again, null when it may now. */
     fun holdWaitMillis(): Long? = holdUntilMillis?.let { it - nowMillis() }?.takeIf { 0 < it }
+
+    /** Milliseconds the form still holds a waiting sign-up's details, null when it doesn't. */
+    fun detailsLockedMillis(): Long? = detailsLockedUntilMillis?.let { it - nowMillis() }?.takeIf { 0 < it }
+
+    /**
+     * A sign-up of this identity waits from before the screen opened, for
+     * [remainingMillis] more (Api.pendingSignUp): the form holds its details,
+     * which the screen filled in, and Continue finishes it.
+     */
+    fun waiting(remainingMillis: Long) {
+        if (inProgress || createdByJwt != null || remainingMillis <= 0) {
+            return
+        }
+        outcomeWasUnknown = true
+        detailsLockedUntilMillis = nowMillis() + remainingMillis
+        line = CreateNetworkLine.Waiting
+        changed()
+    }
 
     /** The form changed: its line goes. */
     fun clearLine() {

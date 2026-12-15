@@ -178,9 +178,59 @@ class InstantSignUpFlowTest {
         val flow = InstantSignUpFlow(classifier) { 0L }
         server.answers += InstantSignUpAnswer.Created("network-jwt", phrase)
 
-        flow.create(first, server.requester) { _, done -> done(false) }
+        flow.create(first, server.requester, persist = { _, done -> done(false) })
 
         assertEquals(phrase, flow.seedphrase.value)
         assertEquals(InstantSignUpLine.SignInChanged, flow.line.value)
+    }
+
+    // the sdk keeps a recovery-phrase sign-up across a restart (Api.pendingSignUp,
+    // the contract's item 6): the screen opens on it, holds the form to its
+    // details, and Create resumes it, whatever the fresh form says
+    @Test
+    fun aSignUpWaitingFromARestartIsHeldAndResumed() {
+        val server = FakeServer()
+        val clock = Clock()
+        val flow = InstantSignUpFlow(classifier) { clock.nowMillis }
+        server.answers += InstantSignUpAnswer.Created("network-jwt", phrase)
+
+        flow.resumeWaiting(InstantSignUpWaiting(first, remainingMillis = 120_000))
+
+        assertEquals(InstantSignUpLine.Waiting, flow.line.value)
+        assertTrue(flow.pending.value)
+        assertEquals(first, flow.pendingDetails.value)
+        assertEquals(120_000L, flow.pendingWaitMillis())
+
+        flow.create(changed, server.requester, server.persist)
+        assertEquals(listOf(first), server.sent)
+        assertEquals(phrase, flow.seedphrase.value)
+        assertNull(flow.pendingDetails.value)
+    }
+
+    @Test
+    fun theWaitEndsWithTheResumeWindow() {
+        val server = FakeServer()
+        val clock = Clock()
+        val flow = InstantSignUpFlow(classifier) { clock.nowMillis }
+        server.answers += InstantSignUpAnswer.CallFailed(outcomeUnknown)
+
+        flow.create(first, server.requester, server.persist, waitingAfter = { 240_000L })
+        assertEquals(240_000L, flow.pendingWaitMillis())
+
+        clock.nowMillis += 240_000
+        assertNull(flow.pendingWaitMillis())
+        assertFalse("past the window a create is a new sign-up: the form unlocks", flow.pending.value)
+        flow.create(changed, server.requester, server.persist)
+        assertEquals(listOf(first, changed), server.sent)
+    }
+
+    @Test
+    fun noSignUpWaitingLeavesTheFormAsItIs() {
+        val flow = InstantSignUpFlow(classifier) { 0L }
+
+        flow.resumeWaiting(null)
+
+        assertFalse(flow.pending.value)
+        assertNull(flow.line.value)
     }
 }
