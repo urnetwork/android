@@ -292,12 +292,14 @@ class SidecarPushRegistration(
     }
 }
 
-/** Whether a wake may open a Sidecar: the gate is open and a network is signed in. */
-internal fun sidecarWakeMayRun(host: SidecarHostState): Boolean = when (host) {
-    SidecarHostState.Off,
-    SidecarHostState.NotSignedIn -> false
-    else -> true
-}
+/**
+ * Whether a wake may ask for a Sidecar: the gate is open. A wake that starts
+ * the app's process comes before the host has the signed-in device back, so
+ * no sign-in yet is no answer: the wake waits for its window, which opens once
+ * the device is back if this sign-in's sidecar is enrolled, and ends
+ * NOT_OPENED otherwise.
+ */
+internal fun sidecarWakeMayRun(host: SidecarHostState): Boolean = host != SidecarHostState.Off
 
 /** How a vendor wake ended. */
 enum class SidecarWakeEnd {
@@ -310,7 +312,7 @@ enum class SidecarWakeEnd {
     // its class has no call in the sdk yet (AN-135): nothing ran
     NOT_BUILT,
 
-    // the sidecar does not run here: the gate is closed, or no network is signed in
+    // the sidecar does not run here: the gate is closed
     OFF,
 
     // the call answered a refusal
@@ -382,7 +384,7 @@ internal class SidecarWakes<S : Any>(
     private var windowSidecar: S? = null
     private var wake: Wake? = null
 
-    /** Whether the sidecar may run here: the gate open and a network signed in. */
+    /** Whether the sidecar may run here (sidecarWakeMayRun): the gate is open. */
     fun setHostRuns(next: Boolean) {
         hostRuns = next
         if (!next) {

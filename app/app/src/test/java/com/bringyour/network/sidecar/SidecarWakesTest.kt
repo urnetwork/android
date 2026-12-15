@@ -247,6 +247,24 @@ class SidecarWakesTest {
     }
 
     @Test
+    fun onlyAClosedGateEndsAWakeAtOnceSinceAColdStartHasNoSignInYet() {
+        assertEquals(false, sidecarWakeMayRun(SidecarHostState.Off))
+        // the process a wake starts has not got its device back yet
+        assertEquals(true, sidecarWakeMayRun(SidecarHostState.NotSignedIn))
+        assertEquals(true, sidecarWakeMayRun(SidecarHostState.Paused))
+        assertEquals(true, sidecarWakeMayRun(SidecarHostState.Online))
+
+        // so a wake then waits for its window, which opens once the device is back
+        val fixture = Fixture()
+        fixture.wakes.setHostRuns(sidecarWakeMayRun(SidecarHostState.NotSignedIn))
+        fixture.wake(supportWake)
+        assertEquals(listOf(true), fixture.windows)
+        fixture.wakes.setWindowSidecar(Sidecar("window"))
+        fixture.answer(SidecarAnswer.Done("0"))
+        assertEquals(listOf(SidecarWakeEnd.RAN), fixture.ends)
+    }
+
+    @Test
     fun theSidecarGoingOffEndsTheRunningWake() {
         val fixture = Fixture()
         fixture.wake(supportWake)
