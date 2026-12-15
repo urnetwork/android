@@ -1795,6 +1795,7 @@
     <string name="vless_short_id">Kitambulisho kifupi</string>
     <string name="vless_user_id">Kitambulisho cha mtumiaji (UUID)</string>
     <string name="vpn_notification_protected">Imelindwa · %1$s</string>
+    <string name="vpn_tunnel_keeps_stopping">VPN inaendelea kusimama kila inapoanza. URnetwork itaendelea kujaribu, mara chache zaidi.</string>
     <string name="wait_for_refresh">Subiri usasishaji</string>
     <string name="waiting_for_this_exit_through_extender">Inasubiri njia hii ya kutoka kupitia kipanuzi %1$s.</string>
     <string name="wallet">Pochi</string>
