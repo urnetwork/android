@@ -13,10 +13,7 @@ import androidx.work.WorkManager
 import androidx.work.WorkerParameters
 import com.bringyour.network.MainApplication
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlinx.coroutines.withContext
-import kotlin.coroutines.CoroutineContext
-import kotlin.coroutines.resume
 
 /**
  * A vendor wake's window on the play flavor (ANDROID-UI.md L26): one-time
@@ -71,29 +68,5 @@ class SidecarWakeWorker(
             Log.w(TAG, "[push]could not ask for a wake's work: ${it.message}")
             false
         }
-    }
-}
-
-/** A wake's data fields back from its work's input: its string values alone. */
-internal fun sidecarWakeDataOf(input: Map<String, Any?>): Map<String, String> =
-    input.mapNotNull { (key, value) -> (value as? String)?.let { key to it } }.toMap()
-
-/**
- * Runs one wake through [start] on [main], the thread SidecarWakes is confined
- * to, and answers how it ended. Cancelled, as when the OS stops the work, it
- * stops the wake through the returned timer, on [post]'s thread.
- */
-internal suspend fun runSidecarWake(
-    main: CoroutineContext,
-    post: (() -> Unit) -> Unit,
-    start: (done: (SidecarWakeEnd) -> Unit) -> SidecarTimer,
-): SidecarWakeEnd = withContext(main) {
-    suspendCancellableCoroutine { continuation ->
-        val timer = start { end ->
-            if (continuation.isActive) {
-                continuation.resume(end)
-            }
-        }
-        continuation.invokeOnCancellation { post { timer.cancel() } }
     }
 }

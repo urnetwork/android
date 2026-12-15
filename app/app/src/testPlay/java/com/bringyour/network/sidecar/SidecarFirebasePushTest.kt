@@ -13,13 +13,13 @@ import org.junit.Test
 import kotlin.coroutines.EmptyCoroutineContext
 
 /**
- * The play flavor's FCM side (SidecarPushSupport.kt, SidecarMessagingService,
- * SidecarWakeWorker) without Firebase or WorkManager running: that it fails
- * closed without the owner's project, what a token request answers, that a
- * new token reaches the watchers, and that a vendor message of the wake form
- * reaches the wake router through its work and holds the work until the wake
- * ends. A real token and a real message need the owner's Firebase project and
- * a device.
+ * The play flavor's FCM side (SidecarFirebasePush.kt, under
+ * SidecarPushSupport.kt, SidecarMessagingService and SidecarWakeWorker)
+ * without Firebase or WorkManager running: that it fails closed without the
+ * owner's project, what a token request answers, that a new token reaches the
+ * watchers, and that a vendor message of the wake form reaches the wake
+ * router through its work and holds the work until the wake ends. A real
+ * token and a real message need the owner's Firebase project and a device.
  */
 class SidecarFirebasePushTest {
 
@@ -82,7 +82,7 @@ class SidecarFirebasePushTest {
         assertTrue(token is SidecarPushToken.Token)
         assertEquals("registration-token", (token as SidecarPushToken.Token).value)
         assertFalse(token.toString().contains("registration-token"))
-        val unavailable = SidecarPushToken.None(FirebasePushTokens.REASON_FCM_UNAVAILABLE)
+        val unavailable = SidecarPushToken.None(REASON_FCM_UNAVAILABLE)
         assertEquals(unavailable, fcmTokenAnswer(true, ""))
         assertEquals(unavailable, fcmTokenAnswer(true, null))
         assertEquals(unavailable, fcmTokenAnswer(false, null))
