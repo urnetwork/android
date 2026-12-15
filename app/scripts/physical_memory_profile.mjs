@@ -8,10 +8,13 @@ import { pathToFileURL } from "node:url";
 
 // Versioned policies must never requalify an old capture under a new ceiling.
 // The Android surrogate qualifies Go accounting only, never iOS phys_footprint.
+// v3 mirrors the iOS 24-MiB admission: v2's soft limit and gate, lower target.
 export const MEMORY_AUDIT_PROFILES = Object.freeze({
   "ios-memory-audit-v1": Object.freeze({ deviceTargetBytes: 20 * 1024 * 1024,
     goMemoryLimitBytes: 32 * 1024 * 1024, goRuntimeLimitBytes: 28 * 1024 * 1024 }),
   "ios-memory-audit-v2": Object.freeze({ deviceTargetBytes: 32 * 1024 * 1024,
+    goMemoryLimitBytes: 32 * 1024 * 1024, goRuntimeLimitBytes: 32 * 1024 * 1024 }),
+  "ios-memory-audit-v3": Object.freeze({ deviceTargetBytes: 24 * 1024 * 1024,
     goMemoryLimitBytes: 32 * 1024 * 1024, goRuntimeLimitBytes: 32 * 1024 * 1024 }),
   "android": Object.freeze({ deviceTargetBytes: 64 * 1024 * 1024,
     goMemoryLimitBytes: 64 * 1024 * 1024, goRuntimeLimitBytes: 64 * 1024 * 1024 }),

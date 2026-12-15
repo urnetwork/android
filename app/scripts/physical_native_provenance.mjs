@@ -27,7 +27,7 @@ const FILE_FIELDS = ["GoFiles", "CgoFiles", "CFiles", "CXXFiles", "MFiles", "HFi
   "SwigFiles", "SwigCXXFiles", "SysoFiles", "EmbedFiles"];
 const TOOL_NAMES = ["go", "gomobile", "gobind", "checksec", "compile", "link", "asm", "cgo"];
 // Keep writer selection inside the source-hashed provenance module.
-const WRITER_MEMORY_PROFILES = Object.freeze(["android", "ios-memory-audit-v1", "ios-memory-audit-v2"]);
+const WRITER_MEMORY_PROFILES = Object.freeze(["android", "ios-memory-audit-v1", "ios-memory-audit-v2", "ios-memory-audit-v3"]);
 const SELF = fileURLToPath(import.meta.url);
 const validHash = (value) => typeof value === "string" && /^[a-f0-9]{64}$/.test(value);
 const validLabel = (value) => typeof value === "string" && /^[A-Za-z0-9][A-Za-z0-9._:-]{0,199}$/.test(value);

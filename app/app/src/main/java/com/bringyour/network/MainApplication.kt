@@ -116,18 +116,24 @@ class MainApplication : Application(), Configuration.Provider {
         const val CLIENT_INFO_DEVICE_TYPE = "android"
         // Admission scales with the effective process allowance. The debug
         // iOS surrogate mirrors the extension's 32/32-MiB target/soft limit;
-        // v1 remains an explicit historical 20/32-MiB comparison profile.
+        // v1 remains an explicit historical 20/32-MiB comparison profile, and
+        // v3 mirrors the iOS 24-MiB admission inside the 32-MiB soft limit.
         const val IOS_MEMORY_AUDIT_PROFILE = "ios-memory-audit-v2"
         const val LEGACY_IOS_MEMORY_AUDIT_PROFILE = "ios-memory-audit-v1"
+        const val IOS24_MEMORY_AUDIT_PROFILE = "ios-memory-audit-v3"
+        private val IOS_MEMORY_AUDIT_PROFILES = setOf(
+            IOS_MEMORY_AUDIT_PROFILE,
+            LEGACY_IOS_MEMORY_AUDIT_PROFILE,
+            IOS24_MEMORY_AUDIT_PROFILE,
+        )
         val MEMORY_PROFILE_NAME: String
-            get() = if (BuildConfig.DEBUG && (BuildConfig.URNETWORK_MEMORY_PROFILE == IOS_MEMORY_AUDIT_PROFILE ||
-                BuildConfig.URNETWORK_MEMORY_PROFILE == LEGACY_IOS_MEMORY_AUDIT_PROFILE)) {
+            get() = if (BuildConfig.DEBUG && BuildConfig.URNETWORK_MEMORY_PROFILE in IOS_MEMORY_AUDIT_PROFILES) {
                 BuildConfig.URNETWORK_MEMORY_PROFILE
             } else {
                 "android"
             }
         internal fun processMemoryLimitMib(profile: String): Long =
-            if (profile == IOS_MEMORY_AUDIT_PROFILE || profile == LEGACY_IOS_MEMORY_AUDIT_PROFILE) 32L else 64L
+            if (profile in IOS_MEMORY_AUDIT_PROFILES) 32L else 64L
         internal fun effectiveProcessMemoryLimitMib(profile: String, memoryClassMib: Int?): Long {
             val maxMemoryMib = memoryClassMib?.takeIf { it > 0 }?.toLong() ?: 32L
             return min((3 * maxMemoryMib) / 4, processMemoryLimitMib(profile))

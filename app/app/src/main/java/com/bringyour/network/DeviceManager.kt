@@ -151,6 +151,7 @@ class DeviceManager @Inject constructor(
         internal fun deviceMemoryTargetByteCount(profile: String): Long = when (profile) {
             MainApplication.IOS_MEMORY_AUDIT_PROFILE -> 32L
             MainApplication.LEGACY_IOS_MEMORY_AUDIT_PROFILE -> 20L
+            MainApplication.IOS24_MEMORY_AUDIT_PROFILE -> 24L
             else -> 64L
         } * 1024 * 1024
         internal fun effectiveDeviceMemoryTargetByteCount(profile: String, processLimitMib: Long): Long =

@@ -19,6 +19,24 @@ purpose. They are not the full dual-profile campaign and cannot promote an old
 single-profile receipt or baseline. The signed physical-iOS footprint gate is
 not measured by either Android profile.
 
+`ios-memory-audit-v3` ("ios24") is a separate debug-only surrogate profile:
+24-MiB DeviceLocal admission (`DeviceManager`), 32-MiB Go soft limit
+(`MainApplication`) and the same 32-MiB observed `goRuntimeBytes` gate in every
+phase and teardown (24/32/32). It mirrors the iOS extension's 24-MiB admission
+inside the unchanged 32-MiB soft limit (apple 580b180c, owner 2026-12-15). Build it with
+`-PurnetworkMemoryProfile=ios-memory-audit-v3`. Its ready status must report
+`memoryProfile=ios-memory-audit-v3`, `trackedMemory.targetBytes=25165824`,
+`goMemoryLimitBytes=33554432` and rate zero. Pass `--profile
+ios-memory-audit-v3` to `physical_memory_profile.mjs` and
+`physical_quiet_gate.mjs`. The native writer accepts it, and the Kotlin teardown
+threshold for it is 32 MiB. v3 evidence cannot qualify v2 or v1, and the reverse
+holds too. Full PERF does not use v3. The Go runner measures it only in the fixed
+paired selector `scoped-hosted-h1 memsteady-ios-pair` (ios32 against ios24 in
+ABBA order on both phones and underlays; see
+[RUN-MAIN](../../../tests/runner/RUN-MAIN.md#paired-ios32ios24-memsteady-collection)).
+The one-invocation arm below stays fixed to v2. Its limits now come from that
+profile's policy rather than literals.
+
 ## Canonical scoped H1 iOS-profile arm
 
 For the scoped Wikipedia/Fast.com qualification, Terra should use
@@ -100,7 +118,8 @@ fake ADB executable, rather than only accepting a fake schedule step.
 Every iOS-profile runtime sample, including teardown, must remain at or below
 **32 MiB (33,554,432 bytes)** for `ios-memory-audit-v2`, with 32-MiB admission
 and 32-MiB Go soft limit. Historical v1 retains its 20/32/28-MiB contract;
-old measurements cannot qualify v2. This Android proxy supplies no signed-iOS
+old measurements cannot qualify v2; v3 keeps this 32-MiB gate with 24-MiB
+admission (see above). This Android proxy supplies no signed-iOS
 proof of the separate kernel-peak `phys_footprint <50 MiB` requirement.
 An arm's successful memory result is not a full campaign verdict or statistical
 baseline promotion; retain its Fast.com 40-Mbit/s goal result separately and

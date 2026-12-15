@@ -34,7 +34,10 @@ class AndroidMemoryStartupTest {
         // the startup sets the limits on its own thread (MainApplication's applicationStartup)
         assertTrue("application startup did not end", (context.applicationContext as MainApplication).awaitApplicationStateReady())
         val profile = BuildConfig.URNETWORK_MEMORY_PROFILE
-        assertTrue("explicit supported profile required", profile in setOf("android", "ios-memory-audit-v1", "ios-memory-audit-v2"))
+        assertTrue(
+            "explicit supported profile required",
+            profile in setOf("android", "ios-memory-audit-v1", "ios-memory-audit-v2", "ios-memory-audit-v3"),
+        )
         assertEquals(profile, MainApplication.MEMORY_PROFILE_NAME)
         val configuredCapMib = if (profile == "android") 64L else 32L
         assertEquals(configuredCapMib, MainApplication.SDK_PROCESS_MEMORY_LIMIT_MIB)
@@ -47,7 +50,11 @@ class AndroidMemoryStartupTest {
         val actualLimitBytes = Sdk.getMemoryStats().memoryLimitByteCount
         val configuredTargetBytes = DeviceManager.DEVICE_MEMORY_TARGET_BYTE_COUNT
         assertEquals(expectedLimitBytes, actualLimitBytes)
-        val expectedTargetBytes = if (profile == "ios-memory-audit-v1") minOf(20L * 1024 * 1024, expectedLimitBytes) else expectedLimitBytes
+        val expectedTargetBytes = when (profile) {
+            "ios-memory-audit-v1" -> minOf(20L * 1024 * 1024, expectedLimitBytes)
+            "ios-memory-audit-v3" -> minOf(24L * 1024 * 1024, expectedLimitBytes)
+            else -> expectedLimitBytes
+        }
         assertEquals(expectedTargetBytes, configuredTargetBytes)
         assertEquals(expectedLimitBytes, MainApplication.SDK_EFFECTIVE_PROCESS_MEMORY_LIMIT_MIB * 1024 * 1024)
 

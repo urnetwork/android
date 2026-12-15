@@ -76,6 +76,29 @@ class MobileMemoryPolicyTest {
     }
 
     @Test
+    fun ios24AuditLowersOnlyAdmissionBelowTheSoftLimit() {
+        val profile = MainApplication.IOS24_MEMORY_AUDIT_PROFILE
+        assertEquals("ios-memory-audit-v3", profile)
+        assertEquals(24L * 1024 * 1024, DeviceManager.deviceMemoryTargetByteCount(profile))
+        assertEquals(32L, MainApplication.processMemoryLimitMib(profile))
+        // The memory class clamp still bounds both inputs; 24 binds from 32 MiB up.
+        for ((memoryClass, limit, target) in listOf(
+            Triple(null, 24L, 24L),
+            Triple(31, 23L, 23L),
+            Triple(32, 24L, 24L),
+            Triple(38, 28L, 24L),
+            Triple(43, 32L, 24L),
+            Triple(256, 32L, 24L),
+        )) {
+            assertEquals("iOS28 memoryClass=$memoryClass", limit, MainApplication.effectiveProcessMemoryLimitMib(profile, memoryClass))
+            assertEquals(target * 1024 * 1024, DeviceManager.effectiveDeviceMemoryTargetByteCount(profile, limit))
+        }
+        // The earlier versioned profiles keep their own values.
+        assertEquals(32L * 1024 * 1024, DeviceManager.deviceMemoryTargetByteCount(MainApplication.IOS_MEMORY_AUDIT_PROFILE))
+        assertEquals(20L * 1024 * 1024, DeviceManager.deviceMemoryTargetByteCount(MainApplication.LEGACY_IOS_MEMORY_AUDIT_PROFILE))
+    }
+
+    @Test
     fun selectedBuildProfileControlsBothMemoryInputs() {
         val profile = MainApplication.MEMORY_PROFILE_NAME
         assertEquals(
