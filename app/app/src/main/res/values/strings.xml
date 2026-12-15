@@ -125,6 +125,8 @@
     <string name="are_you_sure_you_want_to_remove">Are you sure you want to remove %1$s as a sign-in method?</string>
     <string name="asset_statements" translatable="false">[{ \"include\": \"https://ur.io/.well-known/assetlinks.json\" }]</string>
     <string name="auth_code">Auth code</string>
+    <string name="auth_code_create_failed">We couldn\'t create an auth code. Try again.</string>
+    <string name="auth_code_create_outcome_unknown">We couldn\'t confirm the code was created. Create another: a code that isn\'t used expires on its own.</string>
     <string name="auth_code_created">Auth code created</string>
     <string name="auth_code_error">Error authenticating code. Please try again or generate a new code.</string>
     <string name="auth_code_expires">Auth code expires after 5 minutes</string>

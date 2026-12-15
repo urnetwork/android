@@ -1,5 +1,10 @@
 package com.bringyour.network.ui.settings
 
+import com.bringyour.network.R
+import androidx.annotation.StringRes
+import com.bringyour.network.ui.shared.models.apiFailureCommonLineRes
+import com.bringyour.network.ui.shared.models.ApiFailure
+import com.bringyour.network.ui.shared.models.ApiErrorClassifier
 import android.Manifest
 import android.content.Context
 import android.content.pm.PackageManager
@@ -348,6 +353,10 @@ class SettingsViewModel @Inject constructor(
     private val _authCode = MutableStateFlow<String?>(null)
     val authCode: StateFlow<String?> = _authCode
 
+    // the auth code dialog's line when no code came (a string resource), null for none
+    private val _authCodeError = MutableStateFlow<Int?>(null)
+    val authCodeError: StateFlow<Int?> = _authCodeError
+
     private val _isFetchingStripePortal = MutableStateFlow(false)
     val isFetchingStripePortal: StateFlow<Boolean> = _isFetchingStripePortal
 
@@ -695,27 +704,43 @@ class SettingsViewModel @Inject constructor(
         _routeLocal.value = !currentRouteLocal
     }
 
-    val authCodeCreate: () -> Unit = {
+    val authCodeCreate: () -> Unit = create@{
 
         if (!_isCreatingAuthCode.value) {
 
             _authCode.value = null
+            _authCodeError.value = null
+
+            val api = deviceManager.device?.api
+            // the route needs the network credential: without it nothing is sent (AND-13)
+            if (api == null || !api.hasNetworkCredential()) {
+                _authCodeError.value = authCodeCreateErrorRes(ApiFailure(Sdk.ApiErrorKindNotSent))
+                return@create
+            }
             _isCreatingAuthCode.value = true
 
             val args = AuthCodeCreateArgs()
             args.durationMinutes = 5.0
             args.uses = 1
-            deviceManager.device?.api?.authCodeCreate(args) { result, error ->
+            api.authCodeCreate(args) { result, error ->
 
                 if (error != null) {
                     Log.i(TAG, "error creating auth code: ${error.message}")
-                    viewModelScope.launch { _isCreatingAuthCode.value = false }
+                    // the sdk's kind of the call's error, never its text
+                    val failure = ApiErrorClassifier.sdk.classify(error)
+                    viewModelScope.launch {
+                        _authCodeError.value = authCodeCreateErrorRes(failure)
+                        _isCreatingAuthCode.value = false
+                    }
                     return@authCodeCreate
                 }
 
                 if (result.error != null) {
                     Log.i(TAG, "result error creating auth code: ${result.error.message}")
-                    viewModelScope.launch { _isCreatingAuthCode.value = false }
+                    viewModelScope.launch {
+                        _authCodeError.value = authCodeCreateErrorRes(ApiFailure(Sdk.ApiErrorKindFailed))
+                        _isCreatingAuthCode.value = false
+                    }
                     return@authCodeCreate
                 }
 
@@ -934,4 +959,16 @@ internal fun seedphraseAnswerOf(err: Exception?, refusal: String?, seedphrase: S
     refusal != null -> SeedphraseAnswer.Refused(refusal.ifEmpty { null })
     !seedphrase.isNullOrEmpty() -> SeedphraseAnswer.Phrase(seedphrase)
     else -> SeedphraseAnswer.NoAnswer
+}
+
+/**
+ * The auth code dialog's line when no code came: sign in again for a call
+ * never sent, busy for a busy server, couldn't confirm for an unknown outcome
+ * (a code the call may have made expires unused; another is safe), else the
+ * create failed. Never the call's own text (android audit AND-12, AND-13).
+ */
+@StringRes
+internal fun authCodeCreateErrorRes(failure: ApiFailure?): Int = when {
+    failure?.outcomeUnknown == true -> R.string.auth_code_create_outcome_unknown
+    else -> apiFailureCommonLineRes(failure) ?: R.string.auth_code_create_failed
 }

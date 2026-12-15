@@ -23,7 +23,9 @@ import com.bringyour.network.ui.theme.FaintMark
 fun AuthCodeCreateDialog(
     onDismissRequest: () -> Unit,
     copyAuthCode: () -> Unit,
-    authCode: String?
+    authCode: String?,
+    // the line when no code came, in place of the spinner; null while one may
+    errorText: String? = null,
 ) {
 
     FoldSafeAlertDialog(
@@ -47,6 +49,8 @@ fun AuthCodeCreateDialog(
                         )
                         .padding(horizontal = 8.dp)
                 )
+            } else if (errorText != null) {
+                Text(text = errorText)
             } else {
                 CircularProgressIndicator(
                     modifier = Modifier.width(16.dp)

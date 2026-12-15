@@ -569,6 +569,7 @@ fun SettingsScreen(
     if (isPresentingAuthCodeDialog) {
         AuthCodeCreateDialog(
             authCode = authCode,
+            errorText = settingsViewModel.authCodeError.collectAsState().value?.let { stringResource(id = it) },
             onDismissRequest = {
                 settingsViewModel.setIsPresentingAuthCodeDialog(false)
             },
