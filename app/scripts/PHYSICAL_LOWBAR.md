@@ -52,6 +52,20 @@ unchanged. The runner's `scoped-hosted-h1 memsteady-storm` collection
 these commands, together with the existing `connect h1`, `disconnect`,
 `free-memory`, `probe` and underlay control.
 
+A public, peer or provider connect fails fast when Android's VPN consent is
+missing. After its consent step (`clickVerifiedVpnConsentIfPresent`), the
+session requires `VpnService.prepare` to report consent within 3 s. Otherwise
+the command fails with `stage:"vpn-consent"` and
+`failure:"vpn-consent-missing"`, not as a 120-s readiness timeout. A fresh
+install has no consent, and an app that is not in front opens no consent
+dialog (`MainActivity.onStop` clears the start listener). The runner therefore
+grants `appops ACTIVATE_VPN allow` before every session. A readiness timeout's
+`extra.publicReadiness` keeps the last observation. It adds `vpnRequestStart`
+(the app asked for consent and is still waiting) and `neverTrue`: the readiness
+conditions that held in no observation of the wait, in the order `connected`,
+`tunnel-started`, `generation`, `min-providers`, `not-failed` and
+`us-providers`.
+
 ## Canonical scoped H1 iOS-profile arm
 
 For the scoped Wikipedia/Fast.com qualification, Terra should use

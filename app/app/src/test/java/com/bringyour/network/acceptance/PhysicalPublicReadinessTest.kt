@@ -210,6 +210,9 @@ class PhysicalPublicReadinessTest {
             "failed" to true,
             "providerCount" to 2,
             "usProvidersValid" to false,
+            "vpnRequestStart" to false,
+            // every other condition held in the first two reads
+            "neverTrue" to listOf("min-providers"),
         )
         assertEquals("timeout lost its last successful route read", expected, fields["publicReadiness"])
         assertFalse(fields.toString().contains("synthetic-provider"))
@@ -290,9 +293,80 @@ class PhysicalPublicReadinessTest {
         val observation = PhysicalFailureEvidence().capture(error, "connect-h3", 1_000, clock.now)
             .statusFields()["publicReadiness"] as? Map<*, *>
         assertNotNull("full startup timeout omitted its final observation", observation)
-        assertEquals(12, observation!!.size)
+        assertEquals(14, observation!!.size)
         assertEquals(1_200L, observation["observationIndex"])
         assertEquals(119_900L, observation["elapsedMs"])
-        assertTrue(observation.values.all { it is Number || it is Boolean })
+        // one fixed-size summary beside the last read, not a history
+        assertEquals(listOf("min-providers"), observation["neverTrue"])
+        assertTrue(observation.filterKeys { it != "neverTrue" }.values.all { it is Number || it is Boolean })
+    }
+
+    @Test fun `timeout names the readiness conditions no observation satisfied`() {
+        // The 2026-12-15 storm's first connect: consent pending and the tunnel
+        // never started, while the other conditions came and went.
+        val clock = Clock()
+        var reads = 0
+        val error = assertThrows(PhysicalWaitTimeout::class.java) {
+            runPhysicalPublicEgress(7, 1_000, { clock.now }, clock::sleep, {
+                reads++
+                when (reads % 3) {
+                    0 -> ready().copy(tunnelStarted = false, minSatisfied = false, vpnRequestStart = true)
+                    1 -> ready().copy(tunnelStarted = false, controllerConnected = false, failed = true, vpnRequestStart = true)
+                    else -> ready().copy(tunnelStarted = false, generationAfter = 8, providers = emptyList(), vpnRequestStart = true)
+                }
+            }, { fail("an unready route must not launch a probe") })
+        }
+        val observation = PhysicalFailureEvidence().capture(error, "connect-h1", 1_000, clock.now)
+            .statusFields()["publicReadiness"] as Map<*, *>
+        assertEquals(listOf("tunnel-started"), observation["neverTrue"])
+        assertEquals(true, observation["vpnRequestStart"])
+        assertEquals(false, observation["tunnelStarted"])
+    }
+
+    @Test fun `every condition missing from every read is named in wire order`() {
+        val clock = Clock()
+        val error = assertThrows(PhysicalWaitTimeout::class.java) {
+            runPhysicalPublicEgress(7, 300, { clock.now }, clock::sleep, {
+                PhysicalPublicRouteState(false, true, false, 6, 6, false, true, emptyList())
+            }, { fail("an unready route must not launch a probe") })
+        }
+        assertEquals(
+            PhysicalPublicReadinessCondition.entries,
+            error.publicReadiness!!.neverTrue,
+        )
+        assertEquals(
+            listOf("connected", "tunnel-started", "generation", "min-providers", "not-failed", "us-providers"),
+            error.publicReadiness!!.statusFields()["neverTrue"],
+        )
+    }
+
+    @Test fun `the ready predicate is all six conditions in one read`() {
+        assertEquals(
+            PhysicalPublicReadinessCondition.entries.toSet(),
+            physicalPublicReadinessConditions(ready(), 7, true),
+        )
+        for ((state, missing) in listOf(
+            ready().copy(connectEnabled = false) to PhysicalPublicReadinessCondition.CONNECTED,
+            ready().copy(controllerConnected = false) to PhysicalPublicReadinessCondition.CONNECTED,
+            ready().copy(tunnelStarted = false) to PhysicalPublicReadinessCondition.TUNNEL_STARTED,
+            ready().copy(generationBefore = 6) to PhysicalPublicReadinessCondition.GENERATION,
+            ready().copy(generationAfter = 8) to PhysicalPublicReadinessCondition.GENERATION,
+            ready().copy(minSatisfied = false) to PhysicalPublicReadinessCondition.MIN_PROVIDERS,
+            ready().copy(failed = true) to PhysicalPublicReadinessCondition.NOT_FAILED,
+        )) {
+            assertEquals(
+                PhysicalPublicReadinessCondition.entries.toSet() - missing,
+                physicalPublicReadinessConditions(state, 7, true),
+            )
+        }
+        assertEquals(
+            PhysicalPublicReadinessCondition.entries.toSet() - PhysicalPublicReadinessCondition.US_PROVIDERS,
+            physicalPublicReadinessConditions(ready(), 7, false),
+        )
+        // consent pending is evidence, not a readiness condition
+        assertEquals(
+            PhysicalPublicReadinessCondition.entries.toSet(),
+            physicalPublicReadinessConditions(ready().copy(vpnRequestStart = true), 7, true),
+        )
     }
 }

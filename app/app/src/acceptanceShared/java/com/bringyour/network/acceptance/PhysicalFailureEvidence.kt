@@ -83,6 +83,11 @@ internal class PhysicalFailureEvidence {
                 timeoutMillis = error.timeoutMillis
                 publicReadiness = error.publicReadiness
             }
+            is PhysicalVpnConsentMissing -> {
+                stage = "vpn-consent"
+                failure = "vpn-consent-missing"
+                timeoutMillis = error.settleMillis
+            }
             is CleanupLedgerFailureException -> {
                 stage = "client-allocation"
                 failure = "cleanup-ledger-persistence-failed"

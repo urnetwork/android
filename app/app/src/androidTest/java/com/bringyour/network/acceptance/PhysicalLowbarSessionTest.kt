@@ -1,6 +1,7 @@
 package com.bringyour.network.acceptance
 
 import android.content.Intent
+import android.net.VpnService
 import android.os.Debug
 import android.os.Process
 import android.os.SystemClock
@@ -947,6 +948,15 @@ class PhysicalLowbarSessionTest {
         check(!stormSamplerFailed.get()) { "storm sampler failed" }
     }
 
+    /** After the consent step the app must hold Android's VPN consent, or the command fails now as vpn-consent-missing. */
+    private fun requireVpnConsent() {
+        requirePhysicalVpnConsent(
+            settleMillis = PHYSICAL_VPN_CONSENT_SETTLE_MILLIS,
+            nowMillis = SystemClock::elapsedRealtime,
+            sleepMillis = SystemClock::sleep,
+        ) { VpnService.prepare(context) != null }
+    }
+
     private fun stopClient(connectVc: ConnectViewController, device: DeviceLocal) {
         if (device.connectEnabled || connectVc.connected) {
             connectVc.disconnect()
@@ -1011,6 +1021,7 @@ class PhysicalLowbarSessionTest {
             device.closeLocationsViewController(locationsVc)
         }
         uiDevice.clickVerifiedVpnConsentIfPresent()
+        requireVpnConsent()
         runPhysicalPublicEgress(
             expectedConnectionGeneration = expectedConnectionGeneration,
             timeoutMillis = CONNECT_TIMEOUT_MILLIS,
@@ -1032,6 +1043,7 @@ class PhysicalLowbarSessionTest {
                     providers = providers,
                     windowBefore = publicWindowSnapshot(before),
                     windowAfter = publicWindowSnapshot(after),
+                    vpnRequestStart = application.vpnRequestStart,
                 )
             },
             // Byte progress is proved only after independent window admission.
@@ -1073,6 +1085,7 @@ class PhysicalLowbarSessionTest {
         application.deviceManager.provideControlMode = ProvideControlMode.NETWORK
         device.providePaused = false
         uiDevice.clickVerifiedVpnConsentIfPresent()
+        requireVpnConsent()
         waitFor(PhysicalWaitStage.SAME_NETWORK_PROVIDER, CONNECT_TIMEOUT_MILLIS) {
             device.provideEnabled &&
                 device.provideMode == Sdk.ProvideModeNetwork &&
@@ -1148,6 +1161,7 @@ class PhysicalLowbarSessionTest {
             prepareConnection = {
                 connectVc.connect(selectedPeer)
                 uiDevice.clickVerifiedVpnConsentIfPresent()
+                requireVpnConsent()
             },
             routeState = {
                 PhysicalPeerRouteState(
