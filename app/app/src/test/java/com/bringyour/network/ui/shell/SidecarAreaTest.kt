@@ -52,7 +52,7 @@ class SidecarAreaTest {
         // their tabs draw their own screens, in every state of the host
         // (ui/support, ui/burner)
         assertEquals(
-            listOf("BOT", "COMPUTE_BALANCE", "TEAM", "BRIDGE", "CONNECTED_APPS", "STORAGE"),
+            listOf("BOT", "COMPUTE_BALANCE", "TEAM", "BRIDGE", "CONNECTED_APPS", "PLANS", "STORAGE"),
             SidecarArea.entries.map { it.name },
         )
     }
@@ -66,6 +66,7 @@ class SidecarAreaTest {
                 AccountSidecarRow.TEAM,
                 AccountSidecarRow.BRIDGE,
                 AccountSidecarRow.CONNECTED_APPS,
+                AccountSidecarRow.PLANS,
                 AccountSidecarRow.STORAGE,
             ),
             AccountSidecarRow.entries,
@@ -83,6 +84,7 @@ class SidecarAreaTest {
             AccountSidecarRow.TEAM to (Route.Team to SidecarArea.TEAM),
             AccountSidecarRow.BRIDGE to (Route.Bridge to SidecarArea.BRIDGE),
             AccountSidecarRow.CONNECTED_APPS to (Route.ConnectedApps to SidecarArea.CONNECTED_APPS),
+            AccountSidecarRow.PLANS to (Route.Plans to SidecarArea.PLANS),
             AccountSidecarRow.STORAGE to (Route.Storage to SidecarArea.STORAGE),
         )
         for ((row, routeAndArea) in expected) {
