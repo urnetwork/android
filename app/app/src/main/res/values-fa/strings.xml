@@ -425,6 +425,9 @@
     <string name="crypto_network_zcash">Zcash، محافظت‌شده</string>
     <string name="crypto_pay_button">پرداخت با %1$s</string>
     <string name="crypto_payment_in_progress">پرداخت در حال انجام</string>
+    <string name="crypto_refund_code_label">کد استرداد وجه شما</string>
+    <string name="crypto_refund_code_save">ذخیره به‌صورت فایل متنی</string>
+    <string name="crypto_refund_code_why">آن را نگه دارید. این تنها راه دریافت استرداد وجه است: وقتی پرداخت شما نهایی شد، به حساب شما پیوند ندارد.</string>
     <string name="crypto_status_confirming">در حال تأیید: %1$d از %2$d</string>
     <string name="crypto_status_paid">پرداخت شد. سپاسگزاریم!</string>
     <string name="crypto_status_review">پرداختی دریافت کردیم که نیاز به بررسی دستی دارد. با پشتیبانی تماس بگیرید تا موضوع را حل کنیم.</string>

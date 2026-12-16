@@ -425,6 +425,9 @@
     <string name="crypto_network_zcash">Zcash, शील्डेड</string>
     <string name="crypto_pay_button">%1$s से भुगतान करें</string>
     <string name="crypto_payment_in_progress">भुगतान जारी है</string>
+    <string name="crypto_refund_code_label">आपका रिफ़ंड कोड</string>
+    <string name="crypto_refund_code_save">टेक्स्ट फ़ाइल के रूप में सहेजें</string>
+    <string name="crypto_refund_code_why">इसे संभालकर रखें। रिफ़ंड पाने का यही एकमात्र तरीका है: आपका भुगतान अंतिम हो जाने के बाद वह आपके खाते से जुड़ा नहीं रहता।</string>
     <string name="crypto_status_confirming">पुष्टि हो रही है: %2$d में से %1$d</string>
     <string name="crypto_status_paid">भुगतान हो गया। धन्यवाद!</string>
     <string name="crypto_status_review">हमें एक भुगतान मिला है जिसकी मैन्युअल जाँच ज़रूरी है। सपोर्ट से संपर्क करें, हम इसे सुलझा देंगे।</string>

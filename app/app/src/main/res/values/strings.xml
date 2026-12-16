@@ -429,6 +429,9 @@
     <string name="crypto_network_zcash">Zcash, shielded</string>
     <string name="crypto_pay_button">Pay with %1$s</string>
     <string name="crypto_payment_in_progress">Payment in progress</string>
+    <string name="crypto_refund_code_label">Your refund code</string>
+    <string name="crypto_refund_code_save">Save as a text file</string>
+    <string name="crypto_refund_code_why">Keep it. It\'s the only way to get a refund: once your payment is final, it isn\'t linked to your account.</string>
     <string name="crypto_status_confirming">Confirming: %1$d of %2$d</string>
     <string name="crypto_status_paid">Paid. Thank you!</string>
     <string name="crypto_status_review">We received a payment that needs a manual check. Contact support and we\'ll sort it out.</string>

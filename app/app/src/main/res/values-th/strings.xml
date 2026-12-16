@@ -425,6 +425,9 @@
     <string name="crypto_network_zcash">Zcash แบบชิลด์</string>
     <string name="crypto_pay_button">ชำระด้วย %1$s</string>
     <string name="crypto_payment_in_progress">การชำระเงินกำลังดำเนินการ</string>
+    <string name="crypto_refund_code_label">รหัสคืนเงินของคุณ</string>
+    <string name="crypto_refund_code_save">บันทึกเป็นไฟล์ข้อความ</string>
+    <string name="crypto_refund_code_why">โปรดเก็บรักษาไว้ เพราะเป็นวิธีเดียวที่จะได้รับเงินคืน เมื่อการชำระเงินของคุณได้รับการยืนยันขั้นสุดท้ายแล้ว จะไม่เชื่อมกับบัญชีของคุณ</string>
     <string name="crypto_status_confirming">กำลังยืนยัน: %1$d จาก %2$d</string>
     <string name="crypto_status_paid">ชำระเงินแล้ว ขอบคุณ!</string>
     <string name="crypto_status_review">เราได้รับการชำระเงินที่ต้องตรวจสอบด้วยตนเอง โปรดติดต่อฝ่ายสนับสนุน แล้วเราจะจัดการให้</string>

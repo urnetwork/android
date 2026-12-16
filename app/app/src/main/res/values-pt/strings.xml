@@ -425,6 +425,9 @@
     <string name="crypto_network_zcash">Zcash, blindado</string>
     <string name="crypto_pay_button">Pagar com %1$s</string>
     <string name="crypto_payment_in_progress">Pagamento em curso</string>
+    <string name="crypto_refund_code_label">O seu código de reembolso</string>
+    <string name="crypto_refund_code_save">Guardar como ficheiro de texto</string>
+    <string name="crypto_refund_code_why">Guarde-o. É a única forma de obter um reembolso: quando o seu pagamento for definitivo, deixa de estar associado à sua conta.</string>
     <string name="crypto_status_confirming">A confirmar: %1$d de %2$d</string>
     <string name="crypto_status_paid">Pago. Obrigado!</string>
     <string name="crypto_status_review">Recebemos um pagamento que precisa de uma verificação manual. Contacte o suporte e resolveremos a situação.</string>

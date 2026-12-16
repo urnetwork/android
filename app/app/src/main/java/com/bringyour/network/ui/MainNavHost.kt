@@ -1189,12 +1189,15 @@ private fun MainNavHostContent(
      * purchase does once it is done: the server confirms and the overlay
      * celebrates (purchaseConfirmedSequence), and the surface that sold it
      * closes -- the intro funnel, or Get Pro if it is still the screen shown.
+     * The host starts the confirmation (confirmPurchase) the moment the
+     * invoice is paid. A paid invoice with a refund code first stays on the
+     * sheet as its paid confirmation, which shows the code: the celebration
+     * and onPaid wait for its Done.
      */
     CryptoInvoiceHost(
         subscriptionBalanceViewModel = subscriptionBalanceViewModel,
         planViewModel = planViewModel,
         onPaid = {
-            subscriptionBalanceViewModel.confirmPurchase()
             if (mainNavViewModel.displayIntroFunnel.value) {
                 mainNavViewModel.setDisplayIntroFunnel(false)
             } else if (navController.currentDestination?.hasRoute<Route.Upgrade>() == true) {

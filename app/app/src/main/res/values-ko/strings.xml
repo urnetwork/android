@@ -425,6 +425,9 @@
     <string name="crypto_network_zcash">Zcash(차폐)</string>
     <string name="crypto_pay_button">%1$s(으)로 결제</string>
     <string name="crypto_payment_in_progress">결제 진행 중</string>
+    <string name="crypto_refund_code_label">환불 코드</string>
+    <string name="crypto_refund_code_save">텍스트 파일로 저장</string>
+    <string name="crypto_refund_code_why">꼭 보관해 두세요. 환불을 받을 수 있는 방법은 이 코드뿐입니다. 결제가 확정되면 계정에 연결되지 않습니다.</string>
     <string name="crypto_status_confirming">확인 중: %1$d/%2$d</string>
     <string name="crypto_status_paid">결제가 완료되었습니다. 감사합니다!</string>
     <string name="crypto_status_review">수동 확인이 필요한 결제를 받았습니다. 지원팀에 문의하시면 해결해 드리겠습니다.</string>
