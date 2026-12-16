@@ -19,7 +19,9 @@ import org.junit.Assert.assertSame
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
-private const val SDK_CLOUDS = """{"clouds":[{"cloud":"gcp","account":"synthetic-project","signed_in":true,"has_credential":false,"choices":[{"kind":"indexer_enclave","region":"us-central1-a","size":"cpu-2","confidential":"sev-snp","default_disk_byte_count":34359738368,"can_store":true}]}]}"""
+// One Google Cloud offer in the shape of the sdk's CloudSetup().Clouds (sdk testdata/app/cloud/clouds.json, whose whole
+// bytes CloudSetupFirstPathTest reads).
+private const val SDK_CLOUDS = """[{"cloud":"gcp","kinds":["indexer","indexer_enclave"],"kind_regions":{"indexer":["us-central1"],"indexer_enclave":["us-central1"]},"shapes":["cpu-2"],"sign_in":true}]"""
 
 private class Listing : CloudSetupController {
     var active = true
@@ -32,23 +34,18 @@ private class Listing : CloudSetupController {
     }
 }
 
-private fun choice(
-    kind: String = "indexer",
-    region: String = "us-east-2",
-    size: String = "cpu-2",
-    chip: String = "",
-    store: Boolean = false,
-): String = """{"kind":"$kind","region":"$region","size":"$size","confidential":"$chip","default_disk_byte_count":34359738368,"can_store":$store}"""
+private fun regions(vararg kinds: Pair<String, List<String>>): String =
+    kinds.joinToString(prefix = "{", postfix = "}") { (kind, list) -> "\"$kind\":${list.joinToString(prefix = "[", postfix = "]") { "\"$it\"" }}" }
 
-private fun listing(
-    vararg choices: String,
+private fun offer(
     cloud: String = "gcp",
-    account: String = "",
-    live: Boolean = false,
-    kept: Boolean = false,
-): String = """{"cloud":"$cloud","account":"$account","signed_in":$live,"has_credential":$kept,"choices":[${choices.joinToString()}]}"""
+    kinds: List<String> = listOf("indexer"),
+    kindRegions: String = regions(*kinds.map { it to listOf(if (cloud == "aws") "us-east-2" else "us-central1") }.toTypedArray()),
+    shapes: List<String> = listOf("cpu-2"),
+    signIn: String = "true",
+): String = """{"cloud":"$cloud","kinds":${kinds.joinToString(prefix = "[", postfix = "]") { "\"$it\"" }},"kind_regions":$kindRegions,"shapes":${shapes.joinToString(prefix = "[", postfix = "]") { "\"$it\"" }},"sign_in":$signIn}"""
 
-private fun reply(vararg listings: String) = """{"clouds":[${listings.joinToString()}]}"""
+private fun offers(vararg offers: String) = offers.joinToString(prefix = "[", postfix = "]")
 
 class CloudSetupScreenModelTest {
     private val main = ArrayDeque<() -> Unit>()
@@ -64,22 +61,21 @@ class CloudSetupScreenModelTest {
         return model.ui
     }
 
-    private fun row() = (model.ui as CloudSetupUi.Choices).rows.single()
+    private fun rows() = (model.ui as CloudSetupUi.Choices).rows
+
+    private fun row() = rows().single()
 
     @Test
-    fun `TestSidecarCloudsSyntheticNativeReply`() {
+    fun `the sdk's offer shape reads as one row per cloud`() {
         read(SDK_CLOUDS)
-        val provider = row()
-        assertEquals(CloudProvider.GOOGLE, provider.provider)
-        assertEquals("synthetic-project", provider.account)
-        assertTrue(provider.signedIn)
-        assertFalse(provider.hasCredential)
-        assertEquals(CloudNext.MACHINE_CHOICES, model.next(provider))
+        val google = row()
+        assertEquals(CloudProvider.GOOGLE, google.provider)
         assertEquals(
-            CloudMachine(CloudKind.INDEXER_ENCLAVE, "us-central1-a", "cpu-2", CloudChip.SEV_SNP, 34359738368L, true),
-            provider.machines.single(),
+            listOf(CloudKindOffer(CloudKind.INDEXER, listOf("us-central1")), CloudKindOffer(CloudKind.INDEXER_ENCLAVE, listOf("us-central1"))),
+            google.kinds,
         )
-        assertFalse(provider.toString().contains("synthetic-project"))
+        assertEquals(listOf("cpu-2"), google.shapes)
+        assertEquals(CloudNext.GOOGLE_DISCLOSURE, model.next(google))
     }
 
     @Test
@@ -93,158 +89,132 @@ class CloudSetupScreenModelTest {
     }
 
     @Test
-    fun `a narrow key never supplies the Google setup sign in`() {
-        read(reply(listing(choice(), account = "project", kept = true)))
-        assertEquals("project", row().account)
-        assertTrue(row().hasCredential)
-        assertFalse(row().signedIn)
-        assertEquals(CloudNext.GOOGLE_DISCLOSURE, model.next(row()))
-        read(reply(listing(choice())))
-        assertNull(row().account)
-        assertEquals(CloudNext.GOOGLE_DISCLOSURE, model.next(row()))
-        read(reply(listing(choice(), account = "project", kept = true, live = true)))
+    fun `Google always signs in first and AWS goes to the machine`() {
+        read(offers(offer("aws"), offer()))
+        val (google, aws) = rows()
+        assertEquals(CloudProvider.GOOGLE, google.provider)
+        assertEquals(CloudProvider.AWS, aws.provider)
+        assertEquals(CloudNext.GOOGLE_DISCLOSURE, model.next(google))
+        assertEquals(CloudNext.MACHINE_CHOICES, model.next(aws))
+        // AWS never signs in in the app, whatever its adapter offers
+        read(offers(offer("aws", signIn = "false")))
         assertEquals(CloudNext.MACHINE_CHOICES, model.next(row()))
     }
 
     @Test
-    fun `AWS never needs in app sign in even for an existing account`() {
-        read(reply(listing(choice(region = "ca-central-1"), cloud = "aws", account = "tenant", kept = true)))
+    fun `a Google offer this device cannot sign in to is not offered`() {
+        assertSame(CloudSetupUi.Empty, read(offers(offer(signIn = "false"))))
+        read(offers(offer(signIn = "false"), offer("aws")))
         assertEquals(CloudProvider.AWS, row().provider)
-        assertEquals(CloudChip.NONE, row().machines.single().chip)
-        assertEquals(CloudNext.MACHINE_CHOICES, model.next(row()))
-        assertEquals(1, source.reads.size)
     }
 
     @Test
-    fun `store accepts only offered store choices and drops providers with none`() {
-        val json = reply(
-            listing(choice(), cloud = "aws"),
-            listing(choice(store = true), choice("indexer_enclave", chip = "tdx", store = true)),
+    fun `each entry shows only its kinds and drops a cloud with none`() {
+        val json = offers(
+            offer("aws", kinds = listOf("indexer", "indexer_enclave")),
+            offer(kinds = listOf("agents_enclave", "indexer_enclave", "indexer")),
         )
+        read(json, CloudEntry.INDEXER)
+        assertEquals(listOf(CloudProvider.GOOGLE, CloudProvider.AWS), rows().map { it.provider })
+        // in CL4's order, whatever the sdk's
+        assertEquals(listOf(CloudKind.INDEXER, CloudKind.INDEXER_ENCLAVE), rows().first().kinds.map { it.kind })
         read(json, CloudEntry.STORE)
-        assertEquals(CloudProvider.GOOGLE, row().provider)
-        assertEquals(setOf(CloudKind.INDEXER, CloudKind.INDEXER_ENCLAVE), row().machines.map { it.kind }.toSet())
-        read(json, CloudEntry.INDEXER)
-        val providers = (model.ui as CloudSetupUi.Choices).rows
-        assertEquals(listOf(CloudProvider.AWS, CloudProvider.GOOGLE), providers.map { it.provider })
-        assertFalse(providers.first().machines.single().canStore)
-    }
-
-    @Test
-    fun `agents and indexer routes never inherit one another's machines`() {
-        val json = reply(listing(choice(), choice("agents_enclave", chip = "sev-snp")))
+        assertEquals(listOf(CloudKind.INDEXER, CloudKind.INDEXER_ENCLAVE), rows().last().kinds.map { it.kind })
         read(json, CloudEntry.AGENTS)
-        assertEquals(CloudKind.AGENTS_ENCLAVE, row().machines.single().kind)
-        read(json, CloudEntry.INDEXER)
-        assertEquals(CloudKind.INDEXER, row().machines.single().kind)
-        assertSame(CloudSetupUi.Empty, read(json, CloudEntry.STORE))
+        assertEquals(CloudProvider.GOOGLE, row().provider)
+        assertEquals(listOf(CloudKind.AGENTS_ENCLAVE), row().kinds.map { it.kind })
         assertSame(CloudSetupUi.Empty, read(SDK_CLOUDS, CloudEntry.AGENTS))
     }
 
     @Test
-    fun `Google TDX comes first while region and size stay paired`() {
-        read(reply(listing(
-            choice("indexer_enclave", "us-central1-a", "small", "sev-snp"),
-            choice("indexer_enclave", "us-east5-b", "large", "tdx"),
-            choice("indexer_enclave", "us-central1-a", "large", "sev-snp"),
-        )))
-        assertEquals(
-            listOf("us-east5-b" to "large", "us-central1-a" to "small", "us-central1-a" to "large"),
-            row().machines.map { it.region to it.size },
-        )
+    fun `a kind with no region runs nowhere and a cloud with no shape makes nothing`() {
+        read(offers(offer(kinds = listOf("indexer", "indexer_enclave"), kindRegions = regions("indexer" to listOf("us-central1")))))
+        assertEquals(listOf(CloudKind.INDEXER), row().kinds.map { it.kind })
+        read(offers(offer(kinds = listOf("indexer", "indexer_enclave"), kindRegions = regions("indexer" to listOf("us-central1"), "indexer_enclave" to emptyList()))))
+        assertEquals(listOf(CloudKind.INDEXER), row().kinds.map { it.kind })
+        assertSame(CloudSetupUi.Empty, read(offers(offer(kindRegions = "{}"))))
+        assertSame(CloudSetupUi.Empty, read(offers(offer(shapes = emptyList()))))
+        // a region row for a kind not offered is no offer of it
+        read(offers(offer(kindRegions = regions("indexer" to listOf("us-central1"), "agents_enclave" to listOf("us-central1")))))
+        assertEquals(listOf(CloudKind.INDEXER), row().kinds.map { it.kind })
+        assertSame(CloudSetupUi.Empty, read(offers(offer(kindRegions = regions("agents_enclave" to listOf("us-central1")))), CloudEntry.AGENTS))
     }
 
     @Test
-    fun `AWS offers confidential machines only in Ohio and Ireland with SEV SNP`() {
-        read(reply(listing(
-            choice("agents_enclave", "us-east-2", chip = "sev-snp"),
-            choice("agents_enclave", "eu-west-1", chip = "sev-snp"),
-            cloud = "aws",
-        )), CloudEntry.AGENTS)
-        assertEquals(listOf("us-east-2", "eu-west-1"), row().machines.map { it.region })
+    fun `AWS's enclaves run only in Ohio and Ireland`() {
+        read(offers(offer("aws", kinds = listOf("agents_enclave"), kindRegions = regions("agents_enclave" to listOf("us-east-2", "eu-west-1")))), CloudEntry.AGENTS)
+        assertEquals(listOf("us-east-2", "eu-west-1"), row().kinds.single().regions)
+        // an indexer is a plain VM, which AWS may run anywhere it offers one
+        read(offers(offer("aws", kinds = listOf("indexer"), kindRegions = regions("indexer" to listOf("ca-central-1")))))
+        assertEquals(listOf("ca-central-1"), row().kinds.single().regions)
         for (bad in listOf(
-            choice("indexer_enclave", "eu-west-2", chip = "sev-snp"),
-            choice("indexer_enclave", "us-east-2", chip = "tdx"),
-            choice("agents_enclave", "us-east-1", chip = "sev-snp"),
+            offer("aws", kinds = listOf("indexer", "indexer_enclave"), kindRegions = regions("indexer" to listOf("us-east-2"), "indexer_enclave" to listOf("eu-west-2"))),
+            offer("aws", kinds = listOf("agents_enclave"), kindRegions = regions("agents_enclave" to listOf("us-east-2", "us-east-1"))),
+            // the whole offer is checked, not only what the entry shows
+            offer("aws", kinds = listOf("indexer", "agents_enclave"), kindRegions = regions("indexer" to listOf("us-east-2"), "agents_enclave" to listOf("us-west-2"))),
         )) {
-            assertSame(CloudSetupUi.Unavailable, read(reply(listing(choice(), bad, cloud = "aws"))))
+            assertSame(CloudSetupUi.Unavailable, read(offers(bad)))
         }
     }
 
     @Test
-    fun `only an authoritative list may show no offers`() {
-        assertSame(CloudSetupUi.Empty, read(reply()))
-        for (json in listOf(null, "", "{}", "[]", """{"clouds":null}""", reply(listing()))) {
-            assertSame(CloudSetupUi.Unavailable, read(json))
+    fun `only the sdk's empty list shows no offers`() {
+        assertSame(CloudSetupUi.Empty, read("[]"))
+        assertSame(CloudSetupUi.Empty, read(" [ ] "))
+        for (json in listOf(null, "", "{}", "null", "[null]", "\"[]\"", """{"clouds":[]}""", """{"ok":true}""", "[", "[]]")) {
+            assertSame(json, CloudSetupUi.Unavailable, read(json))
         }
     }
 
     @Test
-    fun `a refusal or pending approval wins over any attached offers`() {
-        // Compute refusals have their own envelope. Outer text belongs to
-        // the other answer shape and cannot supply the refusal's message.
-        val outer = """{"refusal":{"code":"locked","retry_after_ms":80},"message":"Locked","""
-        val missing = read(SDK_CLOUDS.replaceFirst("{", outer)) as CloudSetupUi.Refused
-        assertEquals("locked", missing.answer.code)
-        assertEquals("", missing.answer.message)
-        assertEquals(80L, missing.answer.retryAfterMillis)
-        val nested = """{"refusal":{"code":"locked","retry_after_ms":80,"message":"Locked"},"""
-        val refused = read(SDK_CLOUDS.replaceFirst("{", nested)) as CloudSetupUi.Refused
-        assertEquals("locked", refused.answer.code)
-        assertEquals("Locked", refused.answer.message)
-        assertEquals(80L, refused.answer.retryAfterMillis)
-        val pending = read(SDK_CLOUDS.replaceFirst("{", """{"approval_id":"pending",""")) as CloudSetupUi.Pending
-        assertEquals("pending", pending.approvalId)
-        val blocked = read("""{"ok":false,"code":"offline","message":"Offline"}""") as CloudSetupUi.Refused
-        assertEquals("offline", blocked.answer.code)
+    fun `a refusal keeps the sdk's code and words`() {
+        val refused = read("""{"ok":false,"code":"CLOUD_NO_CORE","message":"CLOUD_NO_CORE: no core"}""") as CloudSetupUi.Refused
+        assertEquals("CLOUD_NO_CORE", refused.answer.code)
+        assertEquals("CLOUD_NO_CORE: no core", refused.answer.message)
+        val nested = read("""{"refusal":{"code":"locked","retry_after_ms":80,"message":"Locked"}}""") as CloudSetupUi.Refused
+        assertEquals("locked", nested.answer.code)
+        assertEquals(80L, nested.answer.retryAfterMillis)
+        // a read waits on no approval: an approval id is no listing
+        assertSame(CloudSetupUi.Unavailable, read("""{"approval_id":"pending"}"""))
+        assertSame(CloudSetupUi.Unavailable, read("""{"ok":"false","code":"x"}"""))
     }
 
     @Test
-    fun `a new optional field cannot displace a required public field`() {
+    fun `a new field is skipped and a missing or mistyped one refuses the listing`() {
         read(SDK_CLOUDS.replaceFirst("{", """{"future":{"extra":true},"""))
-        assertEquals("synthetic-project", row().account)
+        assertEquals(CloudProvider.GOOGLE, row().provider)
         for (broken in listOf(
-            SDK_CLOUDS.replace("default_disk_byte_count", "unknown"),
-            SDK_CLOUDS.replace("34359738368", "0"),
-            SDK_CLOUDS.replace("34359738368", "9223372036854775808"),
-            SDK_CLOUDS.replace("34359738368", "\"34359738368\""),
-            SDK_CLOUDS.replace("true", "\"true\""),
-            SDK_CLOUDS.replace("can_store", "may_store"),
-            SDK_CLOUDS.replace("has_credential", "credential"),
+            SDK_CLOUDS.replace("\"sign_in\":true", "\"sign_in\":\"true\""),
+            SDK_CLOUDS.replace("\"sign_in\":true", "\"sign_in\":null"),
+            SDK_CLOUDS.replace("\"sign_in\":true", "\"sign_in\":1"),
+            SDK_CLOUDS.replace(",\"sign_in\":true", ""),
+            SDK_CLOUDS.replace("kind_regions", "regions"),
+            SDK_CLOUDS.replace("\"shapes\":[\"cpu-2\"]", "\"shapes\":null"),
+            SDK_CLOUDS.replace("\"kinds\":[\"indexer\",\"indexer_enclave\"]", "\"kinds\":null"),
+            SDK_CLOUDS.replace("\"indexer\":[\"us-central1\"]", "\"indexer\":null"),
+            SDK_CLOUDS.replace("\"cloud\":\"gcp\"", "\"cloud\":7"),
         )) {
-            assertSame(CloudSetupUi.Unavailable, read(broken))
+            assertSame(broken, CloudSetupUi.Unavailable, read(broken))
         }
     }
 
     @Test
-    fun `contradictory device access never exposes a provider`() {
+    fun `unknown duplicate and ill formed names refuse the entire snapshot before filtering`() {
         for (bad in listOf(
-            listing(choice(), account = "stale"),
-            listing(choice(), kept = true),
-            listing(choice(), live = true),
-            listing(choice(), account = "tenant", cloud = "aws", live = true),
-            listing(choice(), account = " project", live = true),
+            offers(offer(cloud = "azure")),
+            offers(offer(), offer()),
+            offers(offer(kinds = listOf("indexer", "indexer"))),
+            offers(offer(kinds = listOf("indexer", "other"))),
+            offers(offer(kindRegions = regions("indexer" to listOf("us-central1"), "other" to listOf("us-central1")))),
+            offers(offer(kindRegions = regions("indexer" to listOf("us-central1", "us-central1")))),
+            offers(offer(kindRegions = regions("indexer" to listOf(" us-central1")))),
+            offers(offer(kindRegions = regions("indexer" to listOf("")))),
+            offers(offer(shapes = listOf("cpu-2", "cpu-2"))),
+            offers(offer(shapes = listOf("cpu-2\n"))),
+            // a malformed Google offer this device could not sign in to still refuses the listing
+            offers(offer(signIn = "false", kinds = listOf("other")), offer("aws")),
         )) {
-            assertSame(CloudSetupUi.Unavailable, read(reply(bad)))
-        }
-    }
-
-    @Test
-    fun `unknown duplicates and illegal choices refuse the entire snapshot before filtering`() {
-        for (bad in listOf(
-            reply(listing(choice(), cloud = "unknown")),
-            reply(listing(choice()), listing(choice(size = "large"))),
-            reply(listing(choice(), choice(store = true))),
-            reply(listing(choice("indexer_enclave", chip = "tdx"), choice("indexer_enclave", chip = "sev-snp"))),
-            reply(listing(choice("other"))),
-            reply(listing(choice(region = " "))),
-            reply(listing(choice(size = ""))),
-            reply(listing(choice(chip = "tdx"))),
-            reply(listing(choice("indexer_enclave"))),
-            reply(listing(choice("indexer_enclave", chip = "unknown"))),
-            reply(listing(choice(), choice("agents_enclave", chip = "tdx", store = true))),
-        )) {
-            assertSame(CloudSetupUi.Unavailable, read(bad))
+            assertSame(bad, CloudSetupUi.Unavailable, read(bad, CloudEntry.AGENTS))
         }
     }
 
@@ -275,7 +245,7 @@ class CloudSetupScreenModelTest {
     }
 
     @Test
-    fun `a device change between callback and publication discards the old account`() {
+    fun `a device change between callback and publication discards the old listing`() {
         model.show(CloudEntry.INDEXER, source)
         source.reads.single()(SDK_CLOUDS)
         source.active = false
@@ -283,9 +253,9 @@ class CloudSetupScreenModelTest {
         assertSame(CloudSetupUi.Coming, model.ui)
         val replacement = Listing()
         model.show(CloudEntry.INDEXER, replacement)
-        replacement.reads.single()(reply(listing(choice())))
+        replacement.reads.single()(offers(offer("aws")))
         main.removeFirst().invoke()
-        assertNull(row().account)
+        assertEquals(CloudProvider.AWS, row().provider)
     }
 
     @Test
@@ -295,7 +265,7 @@ class CloudSetupScreenModelTest {
         read(SDK_CLOUDS)
         assertNull(model.next(old))
         val refreshed = row()
-        assertEquals(CloudNext.MACHINE_CHOICES, model.next(refreshed))
+        assertEquals(CloudNext.GOOGLE_DISCLOSURE, model.next(refreshed))
         source.active = false
         assertSame(CloudSetupUi.Coming, model.ui)
         assertNull(model.next(refreshed))
@@ -304,7 +274,7 @@ class CloudSetupScreenModelTest {
     }
 
     @Test
-    fun `TestSidecarCloudsPairedNativeRead bytes reach the store entry without retaining the buffer`() {
+    fun `copied bytes reach the store entry without retaining the buffer`() {
         val bytes = SDK_CLOUDS.encodeToByteArray()
         model.show(CloudEntry.STORE, source)
         val text = cloudListingText(failed = false) { CloudListingBytes(true, bytes, "", "") }
@@ -313,8 +283,7 @@ class CloudSetupScreenModelTest {
         source.reads.single()(text)
         assertSame(CloudSetupUi.Loading, model.ui)
         main.removeFirst().invoke()
-        assertEquals("synthetic-project", row().account)
-        assertTrue(row().machines.single().canStore)
+        assertEquals(listOf(CloudKind.INDEXER, CloudKind.INDEXER_ENCLAVE), row().kinds.map { it.kind })
     }
 
     @Test
@@ -333,7 +302,7 @@ class CloudSetupScreenModelTest {
         val refusal = cloudListingText(false) {
             CloudListingBytes(false, SDK_CLOUDS.encodeToByteArray(), "offline", reason)
         }
-        assertFalse(requireNotNull(refusal).contains("synthetic-project"))
+        assertFalse(requireNotNull(refusal).contains("us-central1"))
         val state = read(refusal) as CloudSetupUi.Refused
         assertEquals("offline", state.answer.code)
         assertEquals(reason, state.answer.message)
@@ -343,7 +312,7 @@ class CloudSetupScreenModelTest {
     fun `strict UTF8 and unambiguous success are required before rendering choices`() {
         val valid = SDK_CLOUDS.encodeToByteArray()
         val broken = valid.copyOf()
-        broken[SDK_CLOUDS.indexOf("synthetic-project")] = 0xff.toByte()
+        broken[SDK_CLOUDS.indexOf("us-central1")] = 0xff.toByte()
         for (bad in listOf(
             CloudListingBytes(true, null, null, null),
             CloudListingBytes(true, byteArrayOf(), "", ""),
@@ -433,8 +402,8 @@ class CloudSetupScreenModelTest {
         assertEquals(2, h.proofs)
         assertSame(CloudSetupUi.Loading, h.owner.ui)
         h.publish()
-        assertEquals("synthetic-project", h.row().account)
-        assertEquals(CloudNext.MACHINE_CHOICES, h.owner.next(h.row()))
+        assertEquals(CloudProvider.GOOGLE, h.row().provider)
+        assertEquals(CloudNext.GOOGLE_DISCLOSURE, h.owner.next(h.row()))
         assertEquals(2, h.proofs)
         assertTrue(h.main.isEmpty())
     }
@@ -459,7 +428,7 @@ class CloudSetupScreenModelTest {
     }
 
     @Test
-    fun `a published account and selection stay retired even if the original scope returns`() {
+    fun `a published listing and selection stay retired even if the original scope returns`() {
         val h = VisitHarness()
         h.load()
         val old = h.row()
@@ -473,7 +442,7 @@ class CloudSetupScreenModelTest {
         assertSame(CloudSetupUi.Coming, h.owner.ui)
         h.load()
         assertNull(h.owner.next(old))
-        assertEquals(CloudNext.MACHINE_CHOICES, h.owner.next(h.row()))
+        assertEquals(CloudNext.GOOGLE_DISCLOSURE, h.owner.next(h.row()))
     }
 
     @Test
@@ -492,7 +461,7 @@ class CloudSetupScreenModelTest {
         h.work()
         h.publish()
         assertNull(h.owner.next(first))
-        assertEquals("synthetic-project", h.row().account)
+        assertEquals(CloudProvider.GOOGLE, h.row().provider)
     }
 
     @Test
@@ -601,7 +570,7 @@ class CloudSetupScreenModelTest {
     }
 
     @Test
-    fun `a rejected worker cannot release the copied account or trigger another attempt`() {
+    fun `a rejected worker cannot release the copied listing or trigger another attempt`() {
         for (afterCopy in listOf(false, true)) {
             val h = VisitHarness()
             h.reject = !afterCopy
@@ -635,7 +604,7 @@ class CloudSetupScreenModelTest {
             assertEquals(1, h.worker.size)
             h.work()
             h.publish()
-            if (answered) assertEquals("synthetic-project", h.row().account)
+            if (answered) assertEquals(CloudProvider.GOOGLE, h.row().provider)
             else assertSame(CloudSetupUi.Unavailable, h.owner.ui)
             assertEquals(2, h.proofs)
             assertTrue(h.main.isEmpty())
@@ -804,8 +773,8 @@ class CloudSetupScreenModelTest {
         assertSame(CloudSetupUi.Loading, h.admission.ui)
         h.publish()
         val row = (h.admission.ui as CloudSetupUi.Choices).rows.single()
-        assertEquals("synthetic-project", row.account)
-        assertEquals(CloudNext.MACHINE_CHOICES, h.admission.next(row))
+        assertEquals(CloudProvider.GOOGLE, row.provider)
+        assertEquals(CloudNext.GOOGLE_DISCLOSURE, h.admission.next(row))
         assertEquals(before + listOf("current", "credential", "current"), h.calls)
     }
 
@@ -932,7 +901,7 @@ class CloudSetupScreenModelTest {
         assertTrue(h.worker.isEmpty())
         assertEquals(listOf("enroll"), h.calls)
         val row = h.load()
-        assertEquals(CloudNext.MACHINE_CHOICES, h.admission.next(row))
+        assertEquals(CloudNext.GOOGLE_DISCLOSURE, h.admission.next(row))
         assertEquals(1, h.replies.size)
     }
 
@@ -961,11 +930,11 @@ class CloudSetupScreenModelTest {
     }
 
     @Test
-    fun `a host observation retracts the displayed account without another answer or tap`() {
+    fun `a host observation retracts the displayed listing without another answer or tap`() {
         val h = AdmissionHarness()
         val row = h.load()
         h.admission.observationChanged()
-        assertEquals(CloudNext.MACHINE_CHOICES, h.admission.next(row))
+        assertEquals(CloudNext.GOOGLE_DISCLOSURE, h.admission.next(row))
         h.state = SidecarHostState.Paused
         h.admission.observationChanged()
         h.state = SidecarHostState.Online
@@ -1160,7 +1129,7 @@ class CloudSetupScreenModelTest {
         assertEquals(1, h.lookups)
         assertEquals(1, h.responses.size)
         assertEquals(2, h.proofs)
-        assertEquals(CloudNext.MACHINE_CHOICES, h.admission.next(row))
+        assertEquals(CloudNext.GOOGLE_DISCLOSURE, h.admission.next(row))
         h.admission.hide()
         h.drain()
         h.subscriptions(0)
@@ -1198,7 +1167,7 @@ class CloudSetupScreenModelTest {
         assertSame(CloudSetupUi.Loading, h.admission.ui)
         val replacement = h.finish()
         assertNull(h.admission.next(first))
-        assertEquals(CloudNext.MACHINE_CHOICES, h.admission.next(replacement))
+        assertEquals(CloudNext.GOOGLE_DISCLOSURE, h.admission.next(replacement))
         assertEquals(2, h.responses.size)
         h.subscriptions(1)
         h.lifetime.cancel()
@@ -1253,7 +1222,7 @@ class CloudSetupScreenModelTest {
         assertTrue(h.worker.isEmpty())
         assertTrue(h.responses.isEmpty())
         h.enrolled = true
-        assertEquals("synthetic-project", h.load().account)
+        assertEquals(CloudProvider.GOOGLE, h.load().provider)
         assertEquals(2, h.lookups)
         h.admission.hide()
         h.drain()
