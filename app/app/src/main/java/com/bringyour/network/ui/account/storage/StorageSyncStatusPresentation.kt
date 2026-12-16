@@ -1,4 +1,4 @@
-package com.bringyour.network.ui.storage
+package com.bringyour.network.ui.account.storage
 
 internal enum class StorageHolderReachability { Reachable, Offline }
 
@@ -22,15 +22,7 @@ internal fun presentStorageSyncStatus(input: StorageSyncStatusInput?): StorageSy
         (input.holderReachability == StorageHolderReachability.Reachable && input.queuedCount == 0)
     ) return null
 
-    val holder = buildString {
-        for (character in input.holderName) {
-            when {
-                character in '\u202a'..'\u202e' || character in '\u2066'..'\u2069' -> Unit
-                character.isISOControl() || character == '\u2028' || character == '\u2029' -> append(' ')
-                else -> append(character)
-            }
-        }
-    }.trim()
+    val holder = storagePlainName(input.holderName)
     if (holder.isEmpty()) return null
 
     return when (input.holderReachability) {

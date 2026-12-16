@@ -1,0 +1,165 @@
+package com.bringyour.network.ui.account.storage
+
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+
+/** The storage as the screen last read it. */
+internal sealed interface StorageView {
+    data object Loading : StorageView
+
+    // the sdk offers no Storage() yet: the screen is its coming state
+    data object Coming : StorageView
+
+    // the sdk's answer did not decode: drawn as unread, with Retry
+    data object Unreadable : StorageView
+
+    data class Ready(val state: StorageState) : StorageView
+}
+
+/** What the person may change here (ST3, ST4). */
+internal enum class StorageAct { BACKUP, CAP, CACHE_CAP }
+
+/** Where one act stands: the screen holds at most one at a time. */
+internal sealed interface StorageStep {
+    val act: StorageAct
+
+    // the act is on its way
+    data class Sending(override val act: StorageAct) : StorageStep
+
+    // the act did not take: the refusal's words, shown as the sdk wrote them
+    data class Refused(override val act: StorageAct, val code: String, val message: String) : StorageStep
+}
+
+/** Account › Storage as the person sees it. */
+internal data class StorageUi(
+    val view: StorageView = StorageView.Loading,
+    val step: StorageStep? = null,
+)
+
+/**
+ * Account › Storage's state machine (DESIGN-UI ST3, ST4; ST1's and ST2's lines
+ * read the same state), main-thread confined. It reads Storage().State() each
+ * time the screen shows and each time the listener says it changed, and asks
+ * for a fresh read as the screen appears. An act sends the person's choice and
+ * shows the sdk's refusal in its own words; the state that follows an act
+ * arrives through the listener, never as a guess of what it changed. [post]
+ * brings each answer to the main thread; an answer for an earlier target, or
+ * for an act the person left, is dropped.
+ */
+internal class StorageScreenModel(
+    private val post: (() -> Unit) -> Unit,
+) {
+    var ui by mutableStateOf(StorageUi())
+        private set
+
+    private var controller: StorageController? = null
+    private var visible = false
+    private var generation = 0L
+    private var actGeneration = 0L
+
+    /** Told by Storage(): the state is read again while the screen shows, else at its next appearance. */
+    val listener = object : StorageListener {
+        override fun onStorageChanged() = post {
+            if (visible) read()
+        }
+    }
+
+    fun setTarget(next: StorageController?) {
+        if (next === controller) return
+        controller?.setListener(null)
+        generation += 1
+        actGeneration += 1
+        controller = next
+        ui = StorageUi()
+        next?.setListener(listener)
+        if (visible) appear()
+    }
+
+    fun setVisible(next: Boolean) {
+        if (visible == next) return
+        visible = next
+        if (next) appear()
+    }
+
+    fun retry() {
+        if (ui.view == StorageView.Unreadable) appear()
+    }
+
+    /** "Include in this phone's backup" (Q-UI-72): only where the state offers it. */
+    fun setBackup(enabled: Boolean) {
+        val status = (ui.view as? StorageView.Ready)?.state?.status
+        if (!storageOffersBackup(status) || status?.backup == enabled) return
+        send(StorageAct.BACKUP) { target, answer -> target.setBackup(enabled, answer) }
+    }
+
+    /** This device's cap on the store it holds: 0 none (ST4). */
+    fun setCap(byteCount: Long) {
+        if (byteCount < 0) return
+        val part = storageDevicePart((ui.view as? StorageView.Ready)?.state?.status)
+        if (part !is StorageDevicePart.Holder) return
+        send(StorageAct.CAP) { target, answer -> target.setCap(byteCount, answer) }
+    }
+
+    /** This device's cache cap: 0 none, [STORAGE_CACHE_CAP_DEFAULT] the phone's default (ST4). */
+    fun setCacheCap(byteCount: Long) {
+        if (byteCount < 0 && byteCount != STORAGE_CACHE_CAP_DEFAULT) return
+        val part = storageDevicePart((ui.view as? StorageView.Ready)?.state?.status)
+        if (part !is StorageDevicePart.Cache) return
+        send(StorageAct.CACHE_CAP) { target, answer -> target.setCacheCap(byteCount, answer) }
+    }
+
+    fun dismissRefusal() {
+        if (ui.step is StorageStep.Refused) ui = ui.copy(step = null)
+    }
+
+    fun close() {
+        controller?.setListener(null)
+        controller = null
+        generation += 1
+        actGeneration += 1
+    }
+
+    // a fresh read in the background, and the state as last read at once
+    private fun appear() {
+        controller?.refresh()
+        read()
+    }
+
+    private fun read() {
+        val target = controller ?: return
+        val readGeneration = generation
+        target.read { answer ->
+            post {
+                if (readGeneration != generation) return@post
+                ui = ui.copy(
+                    view = when (answer) {
+                        StorageRead.Coming -> StorageView.Coming
+                        StorageRead.Unreadable -> StorageView.Unreadable
+                        is StorageRead.Ready -> StorageView.Ready(answer.state)
+                    },
+                )
+            }
+        }
+    }
+
+    private fun send(act: StorageAct, call: (StorageController, (StorageAnswer) -> Unit) -> Unit) {
+        val target = controller ?: return
+        if (ui.step is StorageStep.Sending) return
+        actGeneration += 1
+        val sent = actGeneration
+        ui = ui.copy(step = StorageStep.Sending(act))
+        call(target) { answer ->
+            post {
+                if (sent != actGeneration) return@post
+                ui = ui.copy(
+                    step = when (answer) {
+                        StorageAnswer.Done -> null
+                        is StorageAnswer.Refused -> StorageStep.Refused(act, answer.code, answer.message)
+                    },
+                )
+                if (answer == StorageAnswer.Done && visible) read()
+            }
+        }
+    }
+}

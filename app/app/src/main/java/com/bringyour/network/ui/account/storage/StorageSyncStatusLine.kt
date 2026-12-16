@@ -1,4 +1,4 @@
-package com.bringyour.network.ui.storage
+package com.bringyour.network.ui.account.storage
 
 import android.text.BidiFormatter
 import androidx.compose.material3.MaterialTheme

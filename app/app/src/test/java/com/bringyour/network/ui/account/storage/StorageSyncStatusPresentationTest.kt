@@ -1,4 +1,4 @@
-package com.bringyour.network.ui.storage
+package com.bringyour.network.ui.account.storage
 
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
