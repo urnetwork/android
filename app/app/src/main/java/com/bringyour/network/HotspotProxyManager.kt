@@ -88,16 +88,23 @@ class HotspotProxyManager @Inject constructor(
                     onTetheredInterfaces(activeTetheredInterfaceNames(intent))
                 }
             }
-            val current = ContextCompat.registerReceiver(
-                context,
-                receiver,
-                IntentFilter(ACTION_TETHER_STATE_CHANGED),
-                null,
-                handler,
-                // a protected system broadcast: an exported context receiver
-                // accepts the framework sender and no app can send it
-                ContextCompat.RECEIVER_EXPORTED,
-            )
+            // every process starts this, on this thread, where a throw kills
+            // the process: a framework that refuses the registration leaves
+            // the proxy with no tethered interface (factury crash C17's sweep)
+            val current = runCatching {
+                ContextCompat.registerReceiver(
+                    context,
+                    receiver,
+                    IntentFilter(ACTION_TETHER_STATE_CHANGED),
+                    null,
+                    handler,
+                    // a protected system broadcast: an exported context receiver
+                    // accepts the framework sender and no app can send it
+                    ContextCompat.RECEIVER_EXPORTED,
+                )
+            }.onFailure {
+                Log.w(TAG, "tether state receiver unavailable: $it")
+            }.getOrNull()
             tetheredInterfaceNames = activeTetheredInterfaceNames(current)
             deviceManager.addDeviceChangeListener { next ->
                 handler.post { onDevice(next) }
@@ -110,8 +117,12 @@ class HotspotProxyManager @Inject constructor(
         handler.post { report() }
     }
 
+    // the extras unparcel here, on this thread: a vendor extra the app cannot
+    // unparcel reads as no tethered interface rather than killing the process
     private fun activeTetheredInterfaceNames(intent: Intent?): List<String> =
-        intent?.getStringArrayListExtra(EXTRA_ACTIVE_TETHER)?.filterNotNull()?.distinct() ?: emptyList()
+        runCatching {
+            intent?.getStringArrayListExtra(EXTRA_ACTIVE_TETHER)?.filterNotNull()?.distinct()
+        }.getOrNull() ?: emptyList()
 
     private fun onTetheredInterfaces(names: List<String>) {
         tetheredInterfaceNames = names
