@@ -1579,6 +1579,12 @@
     <string name="microsoft">Microsoft</string>
     <string name="microsoft_sign_in_method_added">Método de inicio de sesión de Microsoft añadido</string>
     <string name="microsoft_sign_in_unavailable">Iniciar sesión con Microsoft aún no está disponible. Prueba otra forma de iniciar sesión.</string>
+    <string name="migration_bar_move">Mover</string>
+    <string name="migration_bar_moving">Moviendo a %1$s: %2$s de %3$s</string>
+    <string name="migration_bar_open">Abrir</string>
+    <string name="migration_bar_outside">%1$s aún no está en el almacenamiento actual de tu red</string>
+    <string name="migration_bar_review">Revisar</string>
+    <string name="migration_bar_skipped">%1$s sigue solo en %2$s</string>
     <string name="mock_location_active">Sincronizando con %1$s</string>
     <string name="mock_location_disclosure_detectable">Las aplicaciones pueden detectar que la ubicación es simulada. Las aplicaciones de banca, transporte, reparto y algunos juegos pueden negarse a funcionar mientras esté activado.</string>
     <string name="mock_location_disclosure_device_wide">Esto cambia la ubicación que se comunica a todas las aplicaciones de tu dispositivo, no solo a URnetwork.</string>
@@ -2350,6 +2356,28 @@
     <string name="step_into_the_internet">Entra a Internet\ncomo debería ser.</string>
     <string name="step_one">Paso 1</string>
     <string name="step_two">Paso 2</string>
+    <string name="storage_act_refused">Ese cambio no se aplicó.</string>
+    <string name="storage_backup_line">La copia de seguridad con Google solo guarda copias selladas, y las claves solo van con ella si la copia de tu teléfono las incluye.</string>
+    <string name="storage_backup_switch">Incluir en la copia de seguridad de este teléfono</string>
+    <string name="storage_cache_cap">Caché de este dispositivo: %1$s de %2$s</string>
+    <string name="storage_cache_cap_none">Caché de este dispositivo: %1$s, sin límite</string>
+    <string name="storage_cloud_vm_memory_aws">AWS puede leer la memoria de esa VM, como la de cualquier servidor alquilado, mientras lo que almacena sigue sellado.</string>
+    <string name="storage_cloud_vm_memory_gcp">Google Cloud puede leer la memoria de esa VM, como la de cualquier servidor alquilado, mientras lo que almacena sigue sellado.</string>
+    <string name="storage_enclave_cloud_aws">Tus datos están en tu VM confidencial de la cuenta de AWS %1$s. Están sellados: Amazon ve sus tamaños y tiempos, nunca su contenido.</string>
+    <string name="storage_enclave_cloud_gcp">Tus datos están en tu VM confidencial del proyecto de Google Cloud %1$s. Están sellados: Google ve sus tamaños y tiempos, nunca su contenido.</string>
+    <string name="storage_enclave_provider">Tus datos están en tu enclave indexador, en su disco en %1$s. Están sellados: %1$s ve sus tamaños y tiempos, nunca su contenido.</string>
+    <string name="storage_full_on_holder">Almacenamiento lleno en %1$s</string>
+    <string name="storage_hosted_line">Pro y Team guardan una copia alojada de tu almacenamiento, cifrada para que solo tus dispositivos puedan leerla.</string>
+    <string name="storage_on_cloud_vm_aws">En %1$s, tu VM en la cuenta de AWS %2$s</string>
+    <string name="storage_on_cloud_vm_gcp">En %1$s, tu VM en el proyecto de Google Cloud %2$s</string>
+    <string name="storage_on_indexer">En %1$s, tu indexador de almacenamiento</string>
+    <string name="storage_on_this_device">En este dispositivo</string>
+    <string name="storage_part_unread">No se pudo leer parte de tu almacenamiento.</string>
+    <string name="storage_size_and_room">%1$s almacenados · %2$s libres en su disco</string>
+    <string name="storage_store_cap">Este dispositivo guarda %1$s, con un límite de %2$s</string>
+    <string name="storage_store_cap_none">Este dispositivo guarda %1$s, sin límite</string>
+    <string name="storage_unread">No se pudo leer tu almacenamiento.</string>
+    <string name="storage_where_devices">Tus datos están en tus dispositivos y, si la copia de seguridad está activada, en la copia cifrada de tu teléfono con Apple o Google.</string>
     <string name="store_paywall_pay_crypto">Pagar con criptomonedas en ur.io</string>
     <string name="store_paywall_redeem_gift_code">Canjear un código de regalo</string>
     <string name="store_paywall_russia">Google Play no puede aceptar pagos en Rusia.</string>
@@ -2821,6 +2849,10 @@
     <plurals name="ip_family_connecting_count">
         <item quantity="one">%1$d conectándose</item>
         <item quantity="other">%1$d conectándose</item>
+    </plurals>
+    <plurals name="migration_bar_waiting">
+        <item quantity="one">%1$d repositorio, %2$s en %3$s aún no está en %4$s</item>
+        <item quantity="other">%1$d repositorios, %2$s en %3$s aún no están en %4$s</item>
     </plurals>
     <plurals name="models_allow_some">
         <item quantity="one">%1$d modelo</item>

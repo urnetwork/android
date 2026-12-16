@@ -1579,6 +1579,12 @@
     <string name="microsoft">Microsoft</string>
     <string name="microsoft_sign_in_method_added">Microsoft ile giriş yöntemi eklendi</string>
     <string name="microsoft_sign_in_unavailable">Microsoft ile giriş henüz kullanılamıyor. Başka bir giriş yöntemi deneyin.</string>
+    <string name="migration_bar_move">Taşı</string>
+    <string name="migration_bar_moving">%1$s cihazına taşınıyor: %3$s içinden %2$s</string>
+    <string name="migration_bar_open">Aç</string>
+    <string name="migration_bar_outside">%1$s henüz ağınızın geçerli deposunda değil</string>
+    <string name="migration_bar_review">İncele</string>
+    <string name="migration_bar_skipped">%1$s hâlâ yalnızca %2$s üzerinde</string>
     <string name="mock_location_active">%1$s ile senkronize ediliyor</string>
     <string name="mock_location_disclosure_detectable">Uygulamalar konumun simüle edildiğini anlayabilir. Bu özellik açıkken bankacılık, araç çağırma, teslimat ve bazı oyun uygulamaları çalışmayı reddedebilir.</string>
     <string name="mock_location_disclosure_device_wide">Bu, yalnızca URnetwork\'e değil, cihazınızdaki tüm uygulamalara bildirilen konumu değiştirir.</string>
@@ -2350,6 +2356,28 @@
     <string name="step_into_the_internet">Olması gerektiği gibi\nbir internete adım atın.</string>
     <string name="step_one">Adım 1</string>
     <string name="step_two">Adım 2</string>
+    <string name="storage_act_refused">Bu değişiklik uygulanamadı.</string>
+    <string name="storage_backup_line">Google\'daki yedek yalnızca mühürlü kopyaları tutar; anahtarlar ancak telefonunuzun yedeği onları taşıyorsa onunla gider.</string>
+    <string name="storage_backup_switch">Bu telefonun yedeğine dahil et</string>
+    <string name="storage_cache_cap">Bu cihazın önbelleği: %2$s içinden %1$s</string>
+    <string name="storage_cache_cap_none">Bu cihazın önbelleği: %1$s, sınır yok</string>
+    <string name="storage_cloud_vm_memory_aws">AWS, kiralık her sunucuda olduğu gibi o VM\'nin belleğini okuyabilir; ancak depoladıkları mühürlü kalır.</string>
+    <string name="storage_cloud_vm_memory_gcp">Google Cloud, kiralık her sunucuda olduğu gibi o VM\'nin belleğini okuyabilir; ancak depoladıkları mühürlü kalır.</string>
+    <string name="storage_enclave_cloud_aws">Verileriniz AWS hesabı %1$s içindeki gizli VM\'nizde durur. Mühürlüdür: Amazon boyutlarını ve zamanlamasını görür, içeriğini asla görmez.</string>
+    <string name="storage_enclave_cloud_gcp">Verileriniz Google Cloud projesi %1$s içindeki gizli VM\'nizde durur. Mühürlüdür: Google boyutlarını ve zamanlamasını görür, içeriğini asla görmez.</string>
+    <string name="storage_enclave_provider">Verileriniz dizinleyici enklavınızda, %1$s üzerindeki diskinde durur. Mühürlüdür: %1$s boyutlarını ve zamanlamasını görür, içeriğini asla görmez.</string>
+    <string name="storage_full_on_holder">%1$s üzerinde depolama dolu</string>
+    <string name="storage_hosted_line">Pro ve Team, depolamanızın barındırılan bir kopyasını yalnızca cihazlarınızın okuyabileceği şekilde şifreli tutar.</string>
+    <string name="storage_on_cloud_vm_aws">%1$s üzerinde, AWS hesabı %2$s içindeki VM\'nizde</string>
+    <string name="storage_on_cloud_vm_gcp">%1$s üzerinde, Google Cloud projesi %2$s içindeki VM\'nizde</string>
+    <string name="storage_on_indexer">%1$s üzerinde, depo dizinleyicinizde</string>
+    <string name="storage_on_this_device">Bu cihazda</string>
+    <string name="storage_part_unread">Depolamanızın bir kısmı okunamadı.</string>
+    <string name="storage_size_and_room">%1$s depolandı · diskinde %2$s boş</string>
+    <string name="storage_store_cap">Bu cihaz %1$s tutuyor, sınır %2$s</string>
+    <string name="storage_store_cap_none">Bu cihaz %1$s tutuyor, sınır yok</string>
+    <string name="storage_unread">Depolamanız okunamadı.</string>
+    <string name="storage_where_devices">Verileriniz cihazlarınızda ve yedekleme açıksa telefonunuzun Apple veya Google\'daki şifreli yedeğinde durur.</string>
     <string name="store_paywall_pay_crypto">ur.io\'da kriptoyla öde</string>
     <string name="store_paywall_redeem_gift_code">Hediye kodu kullan</string>
     <string name="store_paywall_russia">Google Play, Rusya\'da ödeme alamıyor.</string>
@@ -2821,6 +2849,10 @@
     <plurals name="ip_family_connecting_count">
         <item quantity="one">%1$d bağlanıyor</item>
         <item quantity="other">%1$d bağlanıyor</item>
+    </plurals>
+    <plurals name="migration_bar_waiting">
+        <item quantity="one">%1$d depo, %3$s üzerindeki %2$s henüz %4$s üzerinde değil</item>
+        <item quantity="other">%1$d depo, %3$s üzerindeki %2$s henüz %4$s üzerinde değil</item>
     </plurals>
     <plurals name="models_allow_some">
         <item quantity="one">%1$d model</item>

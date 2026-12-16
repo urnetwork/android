@@ -1579,6 +1579,12 @@
     <string name="microsoft">Microsoft</string>
     <string name="microsoft_sign_in_method_added">تمت إضافة طريقة تسجيل الدخول عبر Microsoft</string>
     <string name="microsoft_sign_in_unavailable">تسجيل الدخول باستخدام Microsoft غير متاح بعد. جرّب طريقة أخرى لتسجيل الدخول.</string>
+    <string name="migration_bar_move">نقل</string>
+    <string name="migration_bar_moving">جارٍ النقل إلى %1$s: %2$s من %3$s</string>
+    <string name="migration_bar_open">فتح</string>
+    <string name="migration_bar_outside">%1$s ليست في مخزن شبكتك الحالي بعد</string>
+    <string name="migration_bar_review">مراجعة</string>
+    <string name="migration_bar_skipped">%1$s لا يزال على %2$s فقط</string>
     <string name="mock_location_active">تتم المزامنة مع %1$s</string>
     <string name="mock_location_disclosure_detectable">يمكن للتطبيقات معرفة أن الموقع وهمي. قد ترفض تطبيقات البنوك وطلب سيارات الأجرة والتوصيل وبعض الألعاب العمل أثناء تفعيل هذه الميزة.</string>
     <string name="mock_location_disclosure_device_wide">يؤدي هذا إلى تغيير الموقع الذي يظهر لجميع التطبيقات على جهازك، وليس URnetwork فقط.</string>
@@ -2350,6 +2356,28 @@
     <string name="step_into_the_internet">"ادخل إلى الإنترنت\n كما يجب أن يكون."</string>
     <string name="step_one">الخطوة 1</string>
     <string name="step_two">الخطوة2</string>
+    <string name="storage_act_refused">لم يتم تطبيق هذا التغيير.</string>
+    <string name="storage_backup_line">تحتفظ النسخة الاحتياطية بنسخ مختومة فقط لدى Google، ولا تنتقل المفاتيح معها إلا إذا حملتها النسخة الاحتياطية لهاتفك.</string>
+    <string name="storage_backup_switch">تضمين في النسخة الاحتياطية لهذا الهاتف</string>
+    <string name="storage_cache_cap">ذاكرة التخزين المؤقت لهذا الجهاز: %1$s من %2$s</string>
+    <string name="storage_cache_cap_none">ذاكرة التخزين المؤقت لهذا الجهاز: %1$s، بلا حدّ أقصى</string>
+    <string name="storage_cloud_vm_memory_aws">يمكن لـ AWS قراءة ذاكرة ذلك الجهاز الافتراضي، كأي خادم مستأجر، بينما يبقى ما يخزّنه مختومًا.</string>
+    <string name="storage_cloud_vm_memory_gcp">يمكن لـ Google Cloud قراءة ذاكرة ذلك الجهاز الافتراضي، كأي خادم مستأجر، بينما يبقى ما يخزّنه مختومًا.</string>
+    <string name="storage_enclave_cloud_aws">بياناتك موجودة على جهازك الافتراضي السري في حساب AWS %1$s. إنها مختومة: ترى Amazon أحجامها وتوقيتها، ولا ترى محتواها أبدًا.</string>
+    <string name="storage_enclave_cloud_gcp">بياناتك موجودة على جهازك الافتراضي السري في مشروع Google Cloud %1$s. إنها مختومة: ترى Google أحجامها وتوقيتها، ولا ترى محتواها أبدًا.</string>
+    <string name="storage_enclave_provider">بياناتك موجودة على جيب المُفهرِس لديك، على قرصه لدى %1$s. إنها مختومة: يرى %1$s أحجامها وتوقيتها، ولا يرى محتواها أبدًا.</string>
+    <string name="storage_full_on_holder">التخزين ممتلئ على %1$s</string>
+    <string name="storage_hosted_line">تحتفظ خطتا Pro وTeam بنسخة مستضافة من مساحة التخزين لديك، مشفّرة بحيث لا تقرؤها إلا أجهزتك.</string>
+    <string name="storage_on_cloud_vm_aws">على %1$s، جهازك الافتراضي في حساب AWS %2$s</string>
+    <string name="storage_on_cloud_vm_gcp">على %1$s، جهازك الافتراضي في مشروع Google Cloud %2$s</string>
+    <string name="storage_on_indexer">على %1$s، مُفهرِس التخزين لديك</string>
+    <string name="storage_on_this_device">على هذا الجهاز</string>
+    <string name="storage_part_unread">تعذّرت قراءة جزء من مساحة التخزين لديك.</string>
+    <string name="storage_size_and_room">%1$s مخزّنة · %2$s متاحة على قرصه</string>
+    <string name="storage_store_cap">يحتفظ هذا الجهاز بـ %1$s، بحدّ أقصى %2$s</string>
+    <string name="storage_store_cap_none">يحتفظ هذا الجهاز بـ %1$s، بلا حدّ أقصى</string>
+    <string name="storage_unread">تعذّرت قراءة مساحة التخزين لديك.</string>
+    <string name="storage_where_devices">بياناتك موجودة على أجهزتك، وفي النسخة الاحتياطية المشفّرة لهاتفك لدى Apple أو Google إذا كان النسخ الاحتياطي مفعّلًا.</string>
     <string name="store_paywall_pay_crypto">ادفع بالعملات المشفرة على ur.io</string>
     <string name="store_paywall_redeem_gift_code">استرداد رمز هدية</string>
     <string name="store_paywall_russia">لا يستطيع Google Play استلام المدفوعات في روسيا.</string>
@@ -2969,6 +2997,14 @@
         <item quantity="few">%1$d قيد الاتصال</item>
         <item quantity="many">%1$d قيد الاتصال</item>
         <item quantity="other">%1$d قيد الاتصال</item>
+    </plurals>
+    <plurals name="migration_bar_waiting">
+        <item quantity="zero">%1$d مستودعات، %2$s على %3$s لم تُنقل إلى %4$s بعد</item>
+        <item quantity="one">مستودع واحد، %2$s على %3$s لم يُنقل إلى %4$s بعد</item>
+        <item quantity="two">مستودعان، %2$s على %3$s لم يُنقلا إلى %4$s بعد</item>
+        <item quantity="few">%1$d مستودعات، %2$s على %3$s لم تُنقل إلى %4$s بعد</item>
+        <item quantity="many">%1$d مستودعًا، %2$s على %3$s لم تُنقل إلى %4$s بعد</item>
+        <item quantity="other">%1$d مستودع، %2$s على %3$s لم تُنقل إلى %4$s بعد</item>
     </plurals>
     <plurals name="models_allow_some">
         <item quantity="zero">%1$d نموذج</item>

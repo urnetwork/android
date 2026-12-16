@@ -1579,6 +1579,12 @@
     <string name="microsoft">Microsoft</string>
     <string name="microsoft_sign_in_method_added">Méthode de connexion Microsoft ajoutée</string>
     <string name="microsoft_sign_in_unavailable">La connexion avec Microsoft n\'est pas encore disponible. Essayez un autre moyen de vous connecter.</string>
+    <string name="migration_bar_move">Déplacer</string>
+    <string name="migration_bar_moving">Déplacement vers %1$s : %2$s sur %3$s</string>
+    <string name="migration_bar_open">Ouvrir</string>
+    <string name="migration_bar_outside">%1$s ne sont pas encore dans le stockage actuel de votre réseau</string>
+    <string name="migration_bar_review">Vérifier</string>
+    <string name="migration_bar_skipped">%1$s est toujours uniquement sur %2$s</string>
     <string name="mock_location_active">Synchronisation avec %1$s</string>
     <string name="mock_location_disclosure_detectable">Les applications peuvent détecter que la position est fictive. Les applications bancaires, de VTC, de livraison et certains jeux peuvent refuser de fonctionner tant que cette option est activée.</string>
     <string name="mock_location_disclosure_device_wide">Cela modifie la position communiquée à toutes les applications de votre appareil, pas seulement à URnetwork.</string>
@@ -2350,6 +2356,28 @@
     <string name="step_into_the_internet">Entrez dans Internet\ncomme il devrait être.</string>
     <string name="step_one">Étape 1</string>
     <string name="step_two">Étape 2</string>
+    <string name="storage_act_refused">Cette modification n\'a pas été appliquée.</string>
+    <string name="storage_backup_line">La sauvegarde chez Google ne contient que des copies scellées, et les clés ne la suivent que si la sauvegarde de votre téléphone les contient.</string>
+    <string name="storage_backup_switch">Inclure dans la sauvegarde de ce téléphone</string>
+    <string name="storage_cache_cap">Cache de cet appareil : %1$s sur %2$s</string>
+    <string name="storage_cache_cap_none">Cache de cet appareil : %1$s, sans plafond</string>
+    <string name="storage_cloud_vm_memory_aws">AWS peut lire la mémoire de cette VM, comme celle de tout serveur loué, tandis que ce qu\'elle stocke reste scellé.</string>
+    <string name="storage_cloud_vm_memory_gcp">Google Cloud peut lire la mémoire de cette VM, comme celle de tout serveur loué, tandis que ce qu\'elle stocke reste scellé.</string>
+    <string name="storage_enclave_cloud_aws">Vos données sont sur votre VM confidentielle du compte AWS %1$s. Elles sont scellées : Amazon voit leurs tailles et leur rythme, jamais leur contenu.</string>
+    <string name="storage_enclave_cloud_gcp">Vos données sont sur votre VM confidentielle du projet Google Cloud %1$s. Elles sont scellées : Google voit leurs tailles et leur rythme, jamais leur contenu.</string>
+    <string name="storage_enclave_provider">Vos données sont sur votre enclave d\'indexation, sur son disque chez %1$s. Elles sont scellées : %1$s voit leurs tailles et leur rythme, jamais leur contenu.</string>
+    <string name="storage_full_on_holder">Stockage plein sur %1$s</string>
+    <string name="storage_hosted_line">Pro et Team conservent une copie hébergée de votre stockage, chiffrée pour que seuls vos appareils puissent la lire.</string>
+    <string name="storage_on_cloud_vm_aws">Sur %1$s, votre VM dans le compte AWS %2$s</string>
+    <string name="storage_on_cloud_vm_gcp">Sur %1$s, votre VM dans le projet Google Cloud %2$s</string>
+    <string name="storage_on_indexer">Sur %1$s, votre indexeur de stockage</string>
+    <string name="storage_on_this_device">Sur cet appareil</string>
+    <string name="storage_part_unread">Une partie de votre stockage n\'a pas pu être lue.</string>
+    <string name="storage_size_and_room">%1$s stockés · %2$s libres sur son disque</string>
+    <string name="storage_store_cap">Cet appareil conserve %1$s, plafonné à %2$s</string>
+    <string name="storage_store_cap_none">Cet appareil conserve %1$s, sans plafond</string>
+    <string name="storage_unread">Impossible de lire votre stockage.</string>
+    <string name="storage_where_devices">Vos données sont sur vos appareils et, si la sauvegarde est activée, dans la sauvegarde chiffrée de votre téléphone chez Apple ou Google.</string>
     <string name="store_paywall_pay_crypto">Payer en cryptomonnaie sur ur.io</string>
     <string name="store_paywall_redeem_gift_code">Utiliser un code cadeau</string>
     <string name="store_paywall_russia">Google Play ne peut pas accepter de paiements en Russie.</string>
@@ -2821,6 +2849,10 @@
     <plurals name="ip_family_connecting_count">
         <item quantity="one">%1$d en connexion</item>
         <item quantity="other">%1$d en connexion</item>
+    </plurals>
+    <plurals name="migration_bar_waiting">
+        <item quantity="one">%1$d dépôt, %2$s sur %3$s n\'est pas encore sur %4$s</item>
+        <item quantity="other">%1$d dépôts, %2$s sur %3$s ne sont pas encore sur %4$s</item>
     </plurals>
     <plurals name="models_allow_some">
         <item quantity="one">%1$d modèle</item>

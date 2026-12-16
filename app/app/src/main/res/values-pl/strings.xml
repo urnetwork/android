@@ -1579,6 +1579,12 @@
     <string name="microsoft">Microsoft</string>
     <string name="microsoft_sign_in_method_added">Dodano metodę logowania Microsoft</string>
     <string name="microsoft_sign_in_unavailable">Logowanie przez Microsoft nie jest jeszcze dostępne. Spróbuj zalogować się w inny sposób.</string>
+    <string name="migration_bar_move">Przenieś</string>
+    <string name="migration_bar_moving">Przenoszenie na %1$s: %2$s z %3$s</string>
+    <string name="migration_bar_open">Otwórz</string>
+    <string name="migration_bar_outside">%1$s nie ma jeszcze w bieżącym magazynie Twojej sieci</string>
+    <string name="migration_bar_review">Przejrzyj</string>
+    <string name="migration_bar_skipped">%1$s jest nadal tylko na %2$s</string>
     <string name="mock_location_active">Synchronizacja z: %1$s</string>
     <string name="mock_location_disclosure_detectable">Aplikacje mogą wykryć, że lokalizacja jest symulowana. Aplikacje bankowe, przewozowe, dostawcze i niektóre gry mogą odmówić działania, gdy ta opcja jest włączona.</string>
     <string name="mock_location_disclosure_device_wide">Zmienia to lokalizację przekazywaną wszystkim aplikacjom na Twoim urządzeniu, nie tylko URnetwork.</string>
@@ -2350,6 +2356,28 @@
     <string name="step_into_the_internet">Wejdź do internetu\ntakiego, jakim powinien być.</string>
     <string name="step_one">Krok 1</string>
     <string name="step_two">Krok 2</string>
+    <string name="storage_act_refused">Ta zmiana nie została wprowadzona.</string>
+    <string name="storage_backup_line">Kopia zapasowa w Google zawiera tylko zapieczętowane kopie, a klucze trafiają do niej tylko wtedy, gdy zawiera je kopia zapasowa telefonu.</string>
+    <string name="storage_backup_switch">Uwzględnij w kopii zapasowej tego telefonu</string>
+    <string name="storage_cache_cap">Pamięć podręczna tego urządzenia: %1$s z %2$s</string>
+    <string name="storage_cache_cap_none">Pamięć podręczna tego urządzenia: %1$s, bez limitu</string>
+    <string name="storage_cloud_vm_memory_aws">AWS może odczytać pamięć tej maszyny wirtualnej, jak każdego wynajętego serwera, a to, co przechowuje, pozostaje zapieczętowane.</string>
+    <string name="storage_cloud_vm_memory_gcp">Google Cloud może odczytać pamięć tej maszyny wirtualnej, jak każdego wynajętego serwera, a to, co przechowuje, pozostaje zapieczętowane.</string>
+    <string name="storage_enclave_cloud_aws">Twoje dane są na Twojej poufnej maszynie wirtualnej na koncie AWS %1$s. Są zapieczętowane: Amazon widzi ich rozmiar i czas, nigdy zawartość.</string>
+    <string name="storage_enclave_cloud_gcp">Twoje dane są na Twojej poufnej maszynie wirtualnej w projekcie Google Cloud %1$s. Są zapieczętowane: Google widzi ich rozmiar i czas, nigdy zawartość.</string>
+    <string name="storage_enclave_provider">Twoje dane są w enklawie indeksera, na jej dysku w %1$s. Są zapieczętowane: %1$s widzi ich rozmiar i czas, nigdy zawartość.</string>
+    <string name="storage_full_on_holder">Pamięć na %1$s jest pełna</string>
+    <string name="storage_hosted_line">Pro i Team przechowują hostowaną kopię Twojej pamięci, zaszyfrowaną tak, by mogły ją odczytać tylko Twoje urządzenia.</string>
+    <string name="storage_on_cloud_vm_aws">Na %1$s, Twojej maszynie wirtualnej na koncie AWS %2$s</string>
+    <string name="storage_on_cloud_vm_gcp">Na %1$s, Twojej maszynie wirtualnej w projekcie Google Cloud %2$s</string>
+    <string name="storage_on_indexer">Na %1$s, Twoim indekserze magazynu</string>
+    <string name="storage_on_this_device">Na tym urządzeniu</string>
+    <string name="storage_part_unread">Nie udało się odczytać części pamięci.</string>
+    <string name="storage_size_and_room">%1$s zapisane · %2$s wolne na dysku</string>
+    <string name="storage_store_cap">To urządzenie przechowuje %1$s, z limitem %2$s</string>
+    <string name="storage_store_cap_none">To urządzenie przechowuje %1$s, bez limitu</string>
+    <string name="storage_unread">Nie udało się odczytać pamięci.</string>
+    <string name="storage_where_devices">Twoje dane są na Twoich urządzeniach, a jeśli kopia zapasowa jest włączona, także w zaszyfrowanej kopii telefonu w Apple lub Google.</string>
     <string name="store_paywall_pay_crypto">Zapłać kryptowalutą na ur.io</string>
     <string name="store_paywall_redeem_gift_code">Zrealizuj kod podarunkowy</string>
     <string name="store_paywall_russia">Google Play nie może przyjmować płatności w Rosji.</string>
@@ -2895,6 +2923,12 @@
         <item quantity="few">Łączenie: %1$d</item>
         <item quantity="many">Łączenie: %1$d</item>
         <item quantity="other">Łączenie: %1$d</item>
+    </plurals>
+    <plurals name="migration_bar_waiting">
+        <item quantity="one">%1$d repozytorium, %2$s na %3$s nie jest jeszcze na %4$s</item>
+        <item quantity="few">%1$d repozytoria, %2$s na %3$s nie są jeszcze na %4$s</item>
+        <item quantity="many">%1$d repozytoriów, %2$s na %3$s nie jest jeszcze na %4$s</item>
+        <item quantity="other">%1$d repozytorium, %2$s na %3$s nie jest jeszcze na %4$s</item>
     </plurals>
     <plurals name="models_allow_some">
         <item quantity="one">%1$d model</item>

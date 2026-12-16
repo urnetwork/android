@@ -1579,6 +1579,12 @@
     <string name="microsoft">Microsoft</string>
     <string name="microsoft_sign_in_method_added">Đã thêm phương thức đăng nhập Microsoft</string>
     <string name="microsoft_sign_in_unavailable">Đăng nhập bằng Microsoft chưa khả dụng. Hãy thử cách đăng nhập khác.</string>
+    <string name="migration_bar_move">Di chuyển</string>
+    <string name="migration_bar_moving">Đang chuyển sang %1$s: %2$s / %3$s</string>
+    <string name="migration_bar_open">Mở</string>
+    <string name="migration_bar_outside">%1$s chưa có trong kho lưu trữ hiện tại của mạng bạn</string>
+    <string name="migration_bar_review">Xem lại</string>
+    <string name="migration_bar_skipped">%1$s vẫn chỉ có trên %2$s</string>
     <string name="mock_location_active">Đang đồng bộ với %1$s</string>
     <string name="mock_location_disclosure_detectable">Các ứng dụng có thể phát hiện vị trí là mô phỏng. Ứng dụng ngân hàng, gọi xe, giao hàng và một số trò chơi có thể từ chối hoạt động khi tính năng này đang bật.</string>
     <string name="mock_location_disclosure_device_wide">Điều này thay đổi vị trí được báo cho mọi ứng dụng trên thiết bị của bạn, không chỉ URnetwork.</string>
@@ -2350,6 +2356,28 @@
     <string name="step_into_the_internet">Bước vào internet\nnhư nó vốn phải thế.</string>
     <string name="step_one">Bước 1</string>
     <string name="step_two">Bước 2</string>
+    <string name="storage_act_refused">Thay đổi đó chưa được áp dụng.</string>
+    <string name="storage_backup_line">Bản sao lưu với Google chỉ giữ các bản sao đã niêm phong, và khóa chỉ đi kèm nếu bản sao lưu của điện thoại bạn chứa chúng.</string>
+    <string name="storage_backup_switch">Đưa vào bản sao lưu của điện thoại này</string>
+    <string name="storage_cache_cap">Bộ nhớ đệm của thiết bị này: %1$s / %2$s</string>
+    <string name="storage_cache_cap_none">Bộ nhớ đệm của thiết bị này: %1$s, không giới hạn</string>
+    <string name="storage_cloud_vm_memory_aws">AWS có thể đọc bộ nhớ của VM đó, như mọi máy chủ thuê, còn dữ liệu nó lưu vẫn được niêm phong.</string>
+    <string name="storage_cloud_vm_memory_gcp">Google Cloud có thể đọc bộ nhớ của VM đó, như mọi máy chủ thuê, còn dữ liệu nó lưu vẫn được niêm phong.</string>
+    <string name="storage_enclave_cloud_aws">Dữ liệu của bạn nằm trên VM bảo mật của bạn trong tài khoản AWS %1$s. Dữ liệu được niêm phong: Amazon chỉ thấy kích thước và thời điểm, không bao giờ thấy nội dung.</string>
+    <string name="storage_enclave_cloud_gcp">Dữ liệu của bạn nằm trên VM bảo mật của bạn trong dự án Google Cloud %1$s. Dữ liệu được niêm phong: Google chỉ thấy kích thước và thời điểm, không bao giờ thấy nội dung.</string>
+    <string name="storage_enclave_provider">Dữ liệu của bạn nằm trên enclave lập chỉ mục của bạn, trên đĩa của nó tại %1$s. Dữ liệu được niêm phong: %1$s chỉ thấy kích thước và thời điểm, không bao giờ thấy nội dung.</string>
+    <string name="storage_full_on_holder">Bộ nhớ trên %1$s đã đầy</string>
+    <string name="storage_hosted_line">Pro và Team giữ một bản sao được lưu trữ của bộ nhớ của bạn, được mã hóa để chỉ thiết bị của bạn đọc được.</string>
+    <string name="storage_on_cloud_vm_aws">Trên %1$s, VM của bạn trong tài khoản AWS %2$s</string>
+    <string name="storage_on_cloud_vm_gcp">Trên %1$s, VM của bạn trong dự án Google Cloud %2$s</string>
+    <string name="storage_on_indexer">Trên %1$s, trình lập chỉ mục lưu trữ của bạn</string>
+    <string name="storage_on_this_device">Trên thiết bị này</string>
+    <string name="storage_part_unread">Không thể đọc một phần bộ nhớ của bạn.</string>
+    <string name="storage_size_and_room">Đã lưu %1$s · còn trống %2$s trên đĩa</string>
+    <string name="storage_store_cap">Thiết bị này giữ %1$s, giới hạn %2$s</string>
+    <string name="storage_store_cap_none">Thiết bị này giữ %1$s, không giới hạn</string>
+    <string name="storage_unread">Không thể đọc bộ nhớ của bạn.</string>
+    <string name="storage_where_devices">Dữ liệu của bạn nằm trên các thiết bị của bạn và trong bản sao lưu đã mã hóa của điện thoại với Apple hoặc Google nếu bật sao lưu.</string>
     <string name="store_paywall_pay_crypto">Thanh toán bằng tiền mã hóa trên ur.io</string>
     <string name="store_paywall_redeem_gift_code">Đổi mã quà tặng</string>
     <string name="store_paywall_russia">Google Play không thể nhận thanh toán tại Nga.</string>
@@ -2784,6 +2812,9 @@
     </plurals>
     <plurals name="ip_family_connecting_count">
         <item quantity="other">%1$d đang kết nối</item>
+    </plurals>
+    <plurals name="migration_bar_waiting">
+        <item quantity="other">%1$d kho, %2$s trên %3$s chưa có trên %4$s</item>
     </plurals>
     <plurals name="models_allow_some">
         <item quantity="other">%1$d mô hình</item>

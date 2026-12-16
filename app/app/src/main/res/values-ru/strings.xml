@@ -1579,6 +1579,12 @@
     <string name="microsoft">Microsoft</string>
     <string name="microsoft_sign_in_method_added">Способ входа через Microsoft добавлен</string>
     <string name="microsoft_sign_in_unavailable">Вход через Microsoft пока недоступен. Попробуйте другой способ входа.</string>
+    <string name="migration_bar_move">Перенести</string>
+    <string name="migration_bar_moving">Перенос на %1$s: %2$s из %3$s</string>
+    <string name="migration_bar_open">Открыть</string>
+    <string name="migration_bar_outside">%1$s ещё не в текущем хранилище вашей сети</string>
+    <string name="migration_bar_review">Проверить</string>
+    <string name="migration_bar_skipped">%1$s по-прежнему только на %2$s</string>
     <string name="mock_location_active">Синхронизация: %1$s</string>
     <string name="mock_location_disclosure_detectable">Приложения могут определить, что местоположение фиктивное. Банковские приложения, сервисы такси и доставки, а также некоторые игры могут отказаться работать, пока эта функция включена.</string>
     <string name="mock_location_disclosure_device_wide">Это изменяет местоположение, которое видят все приложения на вашем устройстве, а не только URnetwork.</string>
@@ -2350,6 +2356,28 @@
     <string name="step_into_the_internet">Войдите в интернет\nтаким, каким он должен быть.</string>
     <string name="step_one">Шаг 1</string>
     <string name="step_two">Шаг 2</string>
+    <string name="storage_act_refused">Это изменение не применилось.</string>
+    <string name="storage_backup_line">Резервная копия у Google содержит только запечатанные копии, а ключи попадают в неё, только если их сохраняет резервная копия телефона.</string>
+    <string name="storage_backup_switch">Включать в резервную копию этого телефона</string>
+    <string name="storage_cache_cap">Кеш этого устройства: %1$s из %2$s</string>
+    <string name="storage_cache_cap_none">Кеш этого устройства: %1$s, без ограничения</string>
+    <string name="storage_cloud_vm_memory_aws">AWS может читать память этой ВМ, как любого арендованного сервера, но то, что она хранит, остаётся запечатанным.</string>
+    <string name="storage_cloud_vm_memory_gcp">Google Cloud может читать память этой ВМ, как любого арендованного сервера, но то, что она хранит, остаётся запечатанным.</string>
+    <string name="storage_enclave_cloud_aws">Ваши данные хранятся на вашей конфиденциальной ВМ в аккаунте AWS %1$s. Они запечатаны: Amazon видит размеры и время, но не содержимое.</string>
+    <string name="storage_enclave_cloud_gcp">Ваши данные хранятся на вашей конфиденциальной ВМ в проекте Google Cloud %1$s. Они запечатаны: Google видит размеры и время, но не содержимое.</string>
+    <string name="storage_enclave_provider">Ваши данные хранятся в анклаве вашего индексатора, на его диске у %1$s. Они запечатаны: %1$s видит размеры и время, но не содержимое.</string>
+    <string name="storage_full_on_holder">Хранилище на %1$s заполнено</string>
+    <string name="storage_hosted_line">Pro и Team хранят размещённую копию вашего хранилища, зашифрованную так, что прочитать её могут только ваши устройства.</string>
+    <string name="storage_on_cloud_vm_aws">На %1$s, вашей ВМ в аккаунте AWS %2$s</string>
+    <string name="storage_on_cloud_vm_gcp">На %1$s, вашей ВМ в проекте Google Cloud %2$s</string>
+    <string name="storage_on_indexer">На %1$s, вашем индексаторе хранилища</string>
+    <string name="storage_on_this_device">На этом устройстве</string>
+    <string name="storage_part_unread">Не удалось прочитать часть хранилища.</string>
+    <string name="storage_size_and_room">Хранится %1$s · свободно на диске %2$s</string>
+    <string name="storage_store_cap">Это устройство хранит %1$s, ограничение %2$s</string>
+    <string name="storage_store_cap_none">Это устройство хранит %1$s, без ограничения</string>
+    <string name="storage_unread">Не удалось прочитать хранилище.</string>
+    <string name="storage_where_devices">Ваши данные хранятся на ваших устройствах, а если резервное копирование включено, — ещё и в зашифрованной резервной копии телефона у Apple или Google.</string>
     <string name="store_paywall_pay_crypto">Оплатить криптовалютой на ur.io</string>
     <string name="store_paywall_redeem_gift_code">Активировать подарочный код</string>
     <string name="store_paywall_russia">Google Play не принимает платежи в России.</string>
@@ -2895,6 +2923,12 @@
         <item quantity="few">%1$d подключаются</item>
         <item quantity="many">%1$d подключаются</item>
         <item quantity="other">%1$d подключаются</item>
+    </plurals>
+    <plurals name="migration_bar_waiting">
+        <item quantity="one">%1$d репозиторий, %2$s на %3$s ещё не на %4$s</item>
+        <item quantity="few">%1$d репозитория, %2$s на %3$s ещё не на %4$s</item>
+        <item quantity="many">%1$d репозиториев, %2$s на %3$s ещё не на %4$s</item>
+        <item quantity="other">%1$d репозитория, %2$s на %3$s ещё не на %4$s</item>
     </plurals>
     <plurals name="models_allow_some">
         <item quantity="one">%1$d модель</item>
