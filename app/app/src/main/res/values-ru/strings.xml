@@ -425,6 +425,9 @@
     <string name="crypto_network_zcash">Zcash, экранированный</string>
     <string name="crypto_pay_button">Оплатить в %1$s</string>
     <string name="crypto_payment_in_progress">Платёж в процессе</string>
+    <string name="crypto_refund_code_label">Ваш код возврата</string>
+    <string name="crypto_refund_code_save">Сохранить как текстовый файл</string>
+    <string name="crypto_refund_code_why">Сохраните его. Это единственный способ получить возврат средств: когда платёж станет окончательным, он не будет привязан к вашему аккаунту.</string>
     <string name="crypto_status_confirming">Подтверждение: %1$d из %2$d</string>
     <string name="crypto_status_paid">Оплачено. Спасибо!</string>
     <string name="crypto_status_review">Мы получили платёж, который нужно проверить вручную. Обратитесь в поддержку, и мы всё уладим.</string>

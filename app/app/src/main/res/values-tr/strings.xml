@@ -425,6 +425,9 @@
     <string name="crypto_network_zcash">Zcash, korumalı</string>
     <string name="crypto_pay_button">%1$s ile öde</string>
     <string name="crypto_payment_in_progress">Devam eden ödeme</string>
+    <string name="crypto_refund_code_label">İade kodunuz</string>
+    <string name="crypto_refund_code_save">Metin dosyası olarak kaydet</string>
+    <string name="crypto_refund_code_why">Saklayın. İade almanın tek yolu budur: ödemeniz kesinleştiğinde hesabınıza bağlı olmaz.</string>
     <string name="crypto_status_confirming">Onaylanıyor: %1$d/%2$d</string>
     <string name="crypto_status_paid">Ödendi. Teşekkür ederiz!</string>
     <string name="crypto_status_review">Elle kontrol edilmesi gereken bir ödeme aldık. Destek ekibiyle iletişime geçin, biz de durumu çözüme kavuşturalım.</string>

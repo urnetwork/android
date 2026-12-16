@@ -425,6 +425,9 @@
     <string name="crypto_network_zcash">Zcash, được che chắn</string>
     <string name="crypto_pay_button">Thanh toán bằng %1$s</string>
     <string name="crypto_payment_in_progress">Thanh toán đang diễn ra</string>
+    <string name="crypto_refund_code_label">Mã hoàn tiền của bạn</string>
+    <string name="crypto_refund_code_save">Lưu thành tệp văn bản</string>
+    <string name="crypto_refund_code_why">Hãy giữ mã này. Đây là cách duy nhất để được hoàn tiền: khi khoản thanh toán của bạn đã được xác nhận cuối cùng, nó không còn liên kết với tài khoản của bạn.</string>
     <string name="crypto_status_confirming">Đang xác nhận: %1$d/%2$d</string>
     <string name="crypto_status_paid">Đã thanh toán. Cảm ơn bạn!</string>
     <string name="crypto_status_review">Chúng tôi đã nhận được một khoản thanh toán cần kiểm tra thủ công. Hãy liên hệ bộ phận hỗ trợ, chúng tôi sẽ xử lý.</string>

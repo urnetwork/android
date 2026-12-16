@@ -425,6 +425,9 @@
     <string name="crypto_network_zcash">Zcash, blindé</string>
     <string name="crypto_pay_button">Payer en %1$s</string>
     <string name="crypto_payment_in_progress">Paiement en cours</string>
+    <string name="crypto_refund_code_label">Votre code de remboursement</string>
+    <string name="crypto_refund_code_save">Enregistrer en fichier texte</string>
+    <string name="crypto_refund_code_why">Conservez-le. C’est le seul moyen d’obtenir un remboursement : une fois votre paiement définitif, il n’est pas lié à votre compte.</string>
     <string name="crypto_status_confirming">Confirmation : %1$d sur %2$d</string>
     <string name="crypto_status_paid">Payé. Merci !</string>
     <string name="crypto_status_review">Nous avons reçu un paiement qui nécessite une vérification manuelle. Contactez l’assistance et nous réglerons le problème.</string>

@@ -425,6 +425,9 @@
     <string name="crypto_network_zcash">Zcash, iliyolindwa</string>
     <string name="crypto_pay_button">Lipa kwa %1$s</string>
     <string name="crypto_payment_in_progress">Malipo yanaendelea</string>
+    <string name="crypto_refund_code_label">Msimbo wako wa kurejeshewa pesa</string>
+    <string name="crypto_refund_code_save">Hifadhi kama faili la maandishi</string>
+    <string name="crypto_refund_code_why">Hifadhi msimbo huu. Ndiyo njia pekee ya kurejeshewa pesa: malipo yako yakishakamilika, hayajaunganishwa na akaunti yako.</string>
     <string name="crypto_status_confirming">Inathibitishwa: %1$d kati ya %2$d</string>
     <string name="crypto_status_paid">Imelipwa. Asante!</string>
     <string name="crypto_status_review">Tumepokea malipo yanayohitaji kukaguliwa kwa mkono. Wasiliana na usaidizi nasi tutalitatua.</string>

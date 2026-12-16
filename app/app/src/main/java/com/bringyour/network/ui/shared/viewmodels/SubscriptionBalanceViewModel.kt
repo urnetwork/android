@@ -508,7 +508,10 @@ class SubscriptionBalanceViewModel @Inject constructor(
                 // the overlay's premium copy reads this; the fetch below refreshes the rest
                 _hasActiveSubscription.value = true
             }
-            _purchaseConfirmedSequence.update { it + 1L }
+            // the overlay celebrates now, or once a held celebration is released
+            if (celebrationHold.confirmed()) {
+                _purchaseConfirmedSequence.update { it + 1L }
+            }
             fetchSubscriptionBalance()
             createBackgroundPollingJob()
         },
@@ -519,6 +522,30 @@ class SubscriptionBalanceViewModel @Inject constructor(
             createBackgroundPollingJob()
         },
     )
+
+    /** Whether the overlay celebrates a confirmed purchase now, or once what it waits for is put away. */
+    private val celebrationHold = PurchaseCelebrationHold()
+
+    /**
+     * The purchase about to be confirmed shows something the buyer must read
+     * first (a coin payment's refund code, on its paid confirmation): its
+     * celebration waits for [releasePurchaseCelebration]. The confirmation
+     * and the balance refresh do not wait.
+     */
+    fun holdPurchaseCelebration() {
+        celebrationHold.hold()
+    }
+
+    /**
+     * What held the celebration was put away: with [celebrate] (Done), a
+     * purchase the server confirmed meanwhile celebrates now, and one still to
+     * be confirmed celebrates once it is; without it (a sign-out), it does not.
+     */
+    fun releasePurchaseCelebration(celebrate: Boolean) {
+        if (celebrationHold.release(celebrate)) {
+            _purchaseConfirmedSequence.update { it + 1L }
+        }
+    }
 
     /** The server confirmed a purchase handed to confirmPurchase: the overlay may celebrate. */
     private val _purchaseConfirmedSequence = MutableStateFlow(0L)

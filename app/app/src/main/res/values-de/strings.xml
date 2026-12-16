@@ -425,6 +425,9 @@
     <string name="crypto_network_zcash">Zcash, abgeschirmt</string>
     <string name="crypto_pay_button">Mit %1$s bezahlen</string>
     <string name="crypto_payment_in_progress">Zahlung läuft</string>
+    <string name="crypto_refund_code_label">Dein Rückerstattungscode</string>
+    <string name="crypto_refund_code_save">Als Textdatei speichern</string>
+    <string name="crypto_refund_code_why">Bewahre ihn auf. Nur mit ihm bekommst du eine Rückerstattung: Sobald deine Zahlung endgültig ist, ist sie nicht mit deinem Konto verknüpft.</string>
     <string name="crypto_status_confirming">Wird bestätigt: %1$d von %2$d</string>
     <string name="crypto_status_paid">Bezahlt. Danke!</string>
     <string name="crypto_status_review">Wir haben eine Zahlung erhalten, die manuell geprüft werden muss. Wende dich an den Support, dann klären wir das.</string>

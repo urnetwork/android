@@ -425,6 +425,9 @@
     <string name="crypto_network_zcash">Zcash, osłonięty</string>
     <string name="crypto_pay_button">Zapłać w %1$s</string>
     <string name="crypto_payment_in_progress">Płatność w toku</string>
+    <string name="crypto_refund_code_label">Twój kod zwrotu</string>
+    <string name="crypto_refund_code_save">Zapisz jako plik tekstowy</string>
+    <string name="crypto_refund_code_why">Zachowaj go. To jedyny sposób na uzyskanie zwrotu: gdy Twoja płatność stanie się ostateczna, nie jest powiązana z Twoim kontem.</string>
     <string name="crypto_status_confirming">Potwierdzanie: %1$d z %2$d</string>
     <string name="crypto_status_paid">Opłacono. Dziękujemy!</string>
     <string name="crypto_status_review">Otrzymaliśmy płatność, która wymaga ręcznego sprawdzenia. Skontaktuj się z pomocą techniczną, a wszystko wyjaśnimy.</string>

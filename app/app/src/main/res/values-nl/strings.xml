@@ -425,6 +425,9 @@
     <string name="crypto_network_zcash">Zcash, afgeschermd</string>
     <string name="crypto_pay_button">Betalen met %1$s</string>
     <string name="crypto_payment_in_progress">Lopende betaling</string>
+    <string name="crypto_refund_code_label">Je terugbetalingscode</string>
+    <string name="crypto_refund_code_save">Opslaan als tekstbestand</string>
+    <string name="crypto_refund_code_why">Bewaar hem goed. Het is de enige manier om je geld terug te krijgen: zodra je betaling definitief is, is die niet aan je account gekoppeld.</string>
     <string name="crypto_status_confirming">Bevestigen: %1$d van %2$d</string>
     <string name="crypto_status_paid">Betaald. Bedankt!</string>
     <string name="crypto_status_review">We hebben een betaling ontvangen die handmatig gecontroleerd moet worden. Neem contact op met support, dan lossen we het op.</string>

@@ -38,6 +38,12 @@ import javax.inject.Inject
  * invoice's payment once each, for CryptoInvoiceHost to route the way the
  * surface routes a card purchase's.
  *
+ * Every invoice it starts asks the server for a refund code (the controller's
+ * SetShowsRefundCode, set once it opens), which the sheet shows while the
+ * invoice is open and on its paid confirmation ([paidConfirmation]), kept here
+ * in memory from the moment the invoice turns paid until Done. The code is
+ * never logged and never put in an event.
+ *
  * Activity scoped (PaymentMethodsScope provides it), so one invoice is shared
  * by every surface and outlives the screen that opened it. Nothing here keeps
  * state of its own across a sign-out: the activity ends with it.
@@ -100,10 +106,49 @@ class CryptoPayViewModel @Inject constructor(
     private var refusedSequence = 0L
     private var consumedRefusedSequence = 0L
 
-    /** A paid invoice, once per invoice (consumePaid). */
+    /**
+     * The paid invoice the sheet keeps on screen as its paid confirmation
+     * (CryptoPayment.keepsPaidConfirmation): the invoice as it was when it
+     * turned paid, with its refund code, read before the controller lets it
+     * go. In memory only, until Done (or the sheet's own close), a sign-out
+     * or another network; the controller's saved invoice goes as it always
+     * did. Null while there is none.
+     */
+    private val _paidConfirmation = MutableStateFlow<CryptoInvoiceSnapshot?>(null)
+    val paidConfirmation: StateFlow<CryptoInvoiceSnapshot?> = _paidConfirmation.asStateFlow()
+
+    /**
+     * A paid invoice credited, once per invoice (consumeCredited), the moment
+     * it turns paid: the balance refresh and the server's confirmation start
+     * then, whether or not the sheet keeps a paid confirmation.
+     * [Credited.holdsConfirmation]: the sheet shows its refund code until
+     * Done, and the celebration waits for it.
+     */
+    class Credited(val sequence: Long, val holdsConfirmation: Boolean)
+
+    private val _credited = MutableStateFlow<Credited?>(null)
+    val credited: StateFlow<Credited?> = _credited.asStateFlow()
+    private var creditedSequence = 0L
+    private var consumedCreditedSequence = 0L
+
+    /**
+     * A paid invoice, once per invoice (consumePaid): at once for one without
+     * a refund code, and once its paid confirmation closes (Done) for one with
+     * a code, so the celebration and the selling surface closing do not happen
+     * under the sheet that shows the code.
+     */
     private val _paidSequence = MutableStateFlow(0L)
     val paidSequence: StateFlow<Long> = _paidSequence.asStateFlow()
     private var consumedPaidSequence = 0L
+
+    /**
+     * A paid confirmation dropped without Done (a sign-out, another network),
+     * once each (consumeDroppedConfirmation): the celebration it held is
+     * dropped with it.
+     */
+    private val _droppedConfirmationSequence = MutableStateFlow(0L)
+    val droppedConfirmationSequence: StateFlow<Long> = _droppedConfirmationSequence.asStateFlow()
+    private var consumedDroppedConfirmationSequence = 0L
 
     private class StartRequest(val asset: String, val plan: String)
 
@@ -124,6 +169,14 @@ class CryptoPayViewModel @Inject constructor(
             return
         }
         controller = opened
+        // the invoice sheet shows every invoice's refund code (CryptoInvoiceSheet,
+        // RefundCodeBlock), from the moment it exists and again once paid. So the
+        // controller tells the server so (shows_refund_code) on every start, before
+        // the first: the server makes a code for each invoice and unlinks the
+        // payment from its account once it is credited and final on its chain, and
+        // the code is then the only way to a refund. Set here only: nothing else in
+        // the app shows an invoice, and Play compiles none of this
+        opened.setShowsRefundCode(true)
         // the controller calls back on the thread of the call that changed it,
         // or on a Go thread: always handled later, on the main thread
         listenerSub = opened.addCryptoInvoiceListener(CryptoInvoiceListener {
@@ -153,6 +206,12 @@ class CryptoPayViewModel @Inject constructor(
         startRequest = null
         endPurchase { it.abandon() }
         paidIntentId = null
+        // a paid confirmation belonged to the network that left: its code goes
+        // with it, and the celebration it held is dropped
+        if (_paidConfirmation.value != null) {
+            _paidConfirmation.value = null
+            _droppedConfirmationSequence.update { it + 1L }
+        }
         _invoice.value = CryptoInvoiceSnapshot()
         _sheetVisible.value = false
         _unavailable.value = emptySet()
@@ -206,6 +265,11 @@ class CryptoPayViewModel @Inject constructor(
      */
     fun startInvoice(asset: String, plan: String, storefrontCountry: String): Boolean {
         if (startRequest != null) {
+            return false
+        }
+        // a paid confirmation still on show: it shows again, and Done is the way on
+        if (_paidConfirmation.value != null) {
+            _sheetVisible.value = true
             return false
         }
         val opened = controller ?: run {
@@ -264,6 +328,11 @@ class CryptoPayViewModel @Inject constructor(
      * screen shows it as a payment in progress until it is paid.
      */
     fun close() {
+        // the paid confirmation's own close is its Done
+        if (_paidConfirmation.value != null) {
+            done()
+            return
+        }
         val current = _invoice.value
         startRequest = null
         _sheetVisible.value = false
@@ -275,6 +344,21 @@ class CryptoPayViewModel @Inject constructor(
         }
         controller?.dismiss()
         refresh()
+    }
+
+    /**
+     * Done on the paid confirmation: the sheet goes with the refund code it
+     * showed, and what waited for it follows (paidSequence: the celebration,
+     * and the surface that sold it closes). The balance refresh started when
+     * the invoice turned paid (credited).
+     */
+    fun done() {
+        if (_paidConfirmation.value == null) {
+            return
+        }
+        _paidConfirmation.value = null
+        _sheetVisible.value = false
+        _paidSequence.update { it + 1L }
     }
 
     /** "Pay another way": closes the invoice and puts the row back on the card. */
@@ -314,6 +398,22 @@ class CryptoPayViewModel @Inject constructor(
             return false
         }
         consumedRefusedSequence = sequence
+        return true
+    }
+
+    fun consumeCredited(sequence: Long): Boolean {
+        if (sequence == 0L || sequence <= consumedCreditedSequence) {
+            return false
+        }
+        consumedCreditedSequence = sequence
+        return true
+    }
+
+    fun consumeDroppedConfirmation(sequence: Long): Boolean {
+        if (sequence == 0L || sequence <= consumedDroppedConfirmationSequence) {
+            return false
+        }
+        consumedDroppedConfirmationSequence = sequence
         return true
     }
 
@@ -440,8 +540,9 @@ class CryptoPayViewModel @Inject constructor(
 
         if (CryptoPayment.isPaid(next) && next.intentId.isNotEmpty() && next.intentId != paidIntentId) {
             paidIntentId = next.intentId
-            // a coin's purchase names no store record (the payment's link to the
-            // account is kept 30 days only). An invoice an earlier session started
+            // a coin's purchase names no store record, nor its refund code (the
+            // payment's link to the account ends once it is final, or 30 days
+            // after its credit for an invoice without a code). An invoice an earlier session started
             // has no attempt here: it completes without one, as it always did
             val attempt = purchaseAttempt
             if (attempt != null) {
@@ -451,13 +552,27 @@ class CryptoPayViewModel @Inject constructor(
                     ClientEvents.purchaseCompleted(store, product, CryptoPayment.eventPlan(next.plan), false, next.priceUsd, USD)
                 }
             }
-            _sheetVisible.value = false
-            _paidSequence.update { it + 1L }
+            val holdsConfirmation = CryptoPayment.keepsPaidConfirmation(next)
+            if (holdsConfirmation) {
+                // its refund code, read before the controller lets it go: the
+                // sheet stays on its paid confirmation until Done (done()),
+                // which then lets the celebration and the selling surface go
+                _paidConfirmation.value = next
+                _sheetVisible.value = true
+            } else {
+                _sheetVisible.value = false
+            }
+            // credited: the balance refresh starts now, with or without a confirmation on show
+            creditedSequence += 1L
+            _credited.value = Credited(sequence = creditedSequence, holdsConfirmation = holdsConfirmation)
+            if (!holdsConfirmation) {
+                _paidSequence.update { it + 1L }
+            }
             // delivered: the controller lets the paid invoice go
             dismiss = true
         }
 
-        if (next.phase == Sdk.CryptoInvoicePhaseNone && startRequest == null) {
+        if (next.phase == Sdk.CryptoInvoicePhaseNone && startRequest == null && _paidConfirmation.value == null) {
             _sheetVisible.value = false
         }
 
@@ -503,6 +618,7 @@ internal fun snapshotOf(state: CryptoInvoiceState): CryptoInvoiceSnapshot = Cryp
     confirmations = state.confirmations,
     confirmationsRequired = state.confirmationsRequired,
     steps = state.steps?.toCryptoInvoiceSteps() ?: emptyList(),
+    refundCode = state.refundCode ?: "",
     refreshing = state.refreshing,
     errorCode = state.errorCode ?: "",
     errorMessage = state.errorMessage ?: "",

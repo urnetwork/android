@@ -425,6 +425,9 @@
     <string name="crypto_network_zcash">Zcash（シールド）</string>
     <string name="crypto_pay_button">%1$s で支払う</string>
     <string name="crypto_payment_in_progress">支払い手続き中</string>
+    <string name="crypto_refund_code_label">返金コード</string>
+    <string name="crypto_refund_code_save">テキストファイルとして保存</string>
+    <string name="crypto_refund_code_why">大切に保管してください。返金を受ける方法はこのコードしかありません。支払いが確定すると、アカウントには紐付けられません。</string>
     <string name="crypto_status_confirming">承認中：%1$d / %2$d</string>
     <string name="crypto_status_paid">お支払いが完了しました。ありがとうございます！</string>
     <string name="crypto_status_review">手動での確認が必要なお支払いを受け取りました。サポートにお問い合わせいただければ対応いたします。</string>

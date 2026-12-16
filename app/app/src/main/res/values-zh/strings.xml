@@ -425,6 +425,9 @@
     <string name="crypto_network_zcash">Zcash（屏蔽）</string>
     <string name="crypto_pay_button">使用 %1$s 支付</string>
     <string name="crypto_payment_in_progress">付款进行中</string>
+    <string name="crypto_refund_code_label">您的退款码</string>
+    <string name="crypto_refund_code_save">保存为文本文件</string>
+    <string name="crypto_refund_code_why">请妥善保存。这是获得退款的唯一方式：付款最终确认后，它不会关联您的账户。</string>
     <string name="crypto_status_confirming">确认中：%1$d/%2$d</string>
     <string name="crypto_status_paid">已付款。谢谢！</string>
     <string name="crypto_status_review">我们收到了一笔需要人工核查的付款。请联系客户支持，我们会为您处理。</string>
