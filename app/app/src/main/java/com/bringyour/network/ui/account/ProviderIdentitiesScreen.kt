@@ -133,6 +133,12 @@ fun ProviderIdentitiesScreen(
                 row.publicKeyHash,
                 PostQuantumIdentityViewModel.SHARE_IDENTICON_SIZE
             ),
+            sharePng = {
+                viewModel.identiconPng(
+                    row.publicKey,
+                    PostQuantumIdentityViewModel.SHARE_IDENTICON_SIZE
+                )
+            },
             onDismiss = {
                 presentingRow = null
             }
