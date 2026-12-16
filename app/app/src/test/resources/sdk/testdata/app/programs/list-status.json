@@ -1,0 +1,351 @@
+{
+  "running": [
+    {
+      "id": "00000000-0000-4000-8000-000000000101",
+      "name": "Repo migration",
+      "kind": "prompt",
+      "favorite": false,
+      "trusted": true,
+      "agents_running": 1,
+      "agents_total": 1,
+      "places": [
+        {
+          "kind": "this_device",
+          "sidecar_id": "00000000-0000-4000-8000-0000000000a1",
+          "running": 1
+        }
+      ],
+      "spend_today_nano_usd": 0,
+      "status": {
+        "v": 1,
+        "program": "00000000-0000-4000-8000-000000000101",
+        "run": "00000000-0000-4000-8000-000000000401",
+        "runs_running": 1,
+        "busy": "working",
+        "activity": "running go test",
+        "last_active": "2026-12-15T12:00:00Z",
+        "needs_you": 1,
+        "devices_offline": 0,
+        "progress": {
+          "kind": "steps",
+          "goal": "Migrate the repos",
+          "done": 1,
+          "failed": 0,
+          "skipped": 0,
+          "open": 1,
+          "total": 2,
+          "fraction": 0.5,
+          "unit": null,
+          "added": 0,
+          "done_24h": null,
+          "time_left_s": null,
+          "ended": null,
+          "source": "agent",
+          "updated": "2026-12-15T11:59:00Z"
+        }
+      }
+    }
+  ],
+  "scheduled": [],
+  "favorites": [
+    {
+      "id": "00000000-0000-4000-8000-000000000102",
+      "name": "Weekly report",
+      "kind": "prompt",
+      "favorite": true,
+      "trusted": true,
+      "agents_running": 0,
+      "agents_total": 1,
+      "places": [],
+      "spend_today_nano_usd": 0,
+      "status": {
+        "v": 1,
+        "program": "00000000-0000-4000-8000-000000000102",
+        "run": null,
+        "runs_running": 0,
+        "busy": "idle",
+        "activity": "",
+        "last_active": null,
+        "needs_you": 0,
+        "devices_offline": 0,
+        "progress": {
+          "kind": "none",
+          "goal": null,
+          "done": 0,
+          "failed": 0,
+          "skipped": 0,
+          "open": 0,
+          "total": 0,
+          "fraction": null,
+          "unit": null,
+          "added": 0,
+          "done_24h": null,
+          "time_left_s": null,
+          "ended": null,
+          "source": null,
+          "updated": null
+        }
+      }
+    }
+  ],
+  "recent": [
+    {
+      "id": "00000000-0000-4000-8000-000000000103",
+      "name": "Support mail",
+      "kind": "prompt",
+      "favorite": false,
+      "trusted": true,
+      "agents_running": 0,
+      "agents_total": 1,
+      "places": [],
+      "spend_today_nano_usd": 0,
+      "last_run": "2026-12-15T11:00:00Z",
+      "status": {
+        "v": 1,
+        "program": "00000000-0000-4000-8000-000000000103",
+        "run": "00000000-0000-4000-8000-000000000403",
+        "runs_running": 0,
+        "busy": "idle",
+        "activity": "",
+        "last_active": "2026-12-15T11:55:00Z",
+        "needs_you": 0,
+        "devices_offline": 0,
+        "progress": {
+          "kind": "none",
+          "goal": null,
+          "done": 0,
+          "failed": 0,
+          "skipped": 0,
+          "open": 0,
+          "total": 0,
+          "fraction": null,
+          "unit": null,
+          "added": 0,
+          "done_24h": null,
+          "time_left_s": null,
+          "ended": null,
+          "source": null,
+          "updated": null
+        }
+      }
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000101",
+      "name": "Repo migration",
+      "kind": "prompt",
+      "favorite": false,
+      "trusted": true,
+      "agents_running": 1,
+      "agents_total": 1,
+      "places": [
+        {
+          "kind": "this_device",
+          "sidecar_id": "00000000-0000-4000-8000-0000000000a1",
+          "running": 1
+        }
+      ],
+      "spend_today_nano_usd": 0,
+      "status": {
+        "v": 1,
+        "program": "00000000-0000-4000-8000-000000000101",
+        "run": "00000000-0000-4000-8000-000000000401",
+        "runs_running": 1,
+        "busy": "working",
+        "activity": "running go test",
+        "last_active": "2026-12-15T12:00:00Z",
+        "needs_you": 1,
+        "devices_offline": 0,
+        "progress": {
+          "kind": "steps",
+          "goal": "Migrate the repos",
+          "done": 1,
+          "failed": 0,
+          "skipped": 0,
+          "open": 1,
+          "total": 2,
+          "fraction": 0.5,
+          "unit": null,
+          "added": 0,
+          "done_24h": null,
+          "time_left_s": null,
+          "ended": null,
+          "source": "agent",
+          "updated": "2026-12-15T11:59:00Z"
+        }
+      }
+    }
+  ],
+  "all": [
+    {
+      "id": "00000000-0000-4000-8000-000000000104",
+      "name": "Nightly review",
+      "kind": "prompt",
+      "favorite": false,
+      "trusted": true,
+      "agents_running": 0,
+      "agents_total": 1,
+      "places": [],
+      "spend_today_nano_usd": 0,
+      "status": {
+        "v": 1,
+        "program": "00000000-0000-4000-8000-000000000104",
+        "run": "00000000-0000-4000-8000-000000000404",
+        "runs_running": 0,
+        "busy": "idle",
+        "activity": "running go test",
+        "last_active": "2026-12-15T11:00:00Z",
+        "needs_you": 0,
+        "devices_offline": 0,
+        "progress": {
+          "kind": "steps",
+          "goal": "Review the night's changes",
+          "done": 12,
+          "failed": 0,
+          "skipped": 0,
+          "open": 8,
+          "total": 20,
+          "fraction": 0.6,
+          "unit": null,
+          "added": 0,
+          "done_24h": null,
+          "time_left_s": null,
+          "ended": "stopped",
+          "source": "agent",
+          "updated": "2026-12-15T11:59:00Z"
+        }
+      }
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000101",
+      "name": "Repo migration",
+      "kind": "prompt",
+      "favorite": false,
+      "trusted": true,
+      "agents_running": 1,
+      "agents_total": 1,
+      "places": [
+        {
+          "kind": "this_device",
+          "sidecar_id": "00000000-0000-4000-8000-0000000000a1",
+          "running": 1
+        }
+      ],
+      "spend_today_nano_usd": 0,
+      "status": {
+        "v": 1,
+        "program": "00000000-0000-4000-8000-000000000101",
+        "run": "00000000-0000-4000-8000-000000000401",
+        "runs_running": 1,
+        "busy": "working",
+        "activity": "running go test",
+        "last_active": "2026-12-15T12:00:00Z",
+        "needs_you": 1,
+        "devices_offline": 0,
+        "progress": {
+          "kind": "steps",
+          "goal": "Migrate the repos",
+          "done": 1,
+          "failed": 0,
+          "skipped": 0,
+          "open": 1,
+          "total": 2,
+          "fraction": 0.5,
+          "unit": null,
+          "added": 0,
+          "done_24h": null,
+          "time_left_s": null,
+          "ended": null,
+          "source": "agent",
+          "updated": "2026-12-15T11:59:00Z"
+        }
+      }
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000103",
+      "name": "Support mail",
+      "kind": "prompt",
+      "favorite": false,
+      "trusted": true,
+      "agents_running": 0,
+      "agents_total": 1,
+      "places": [],
+      "spend_today_nano_usd": 0,
+      "last_run": "2026-12-15T11:00:00Z",
+      "status": {
+        "v": 1,
+        "program": "00000000-0000-4000-8000-000000000103",
+        "run": "00000000-0000-4000-8000-000000000403",
+        "runs_running": 0,
+        "busy": "idle",
+        "activity": "",
+        "last_active": "2026-12-15T11:55:00Z",
+        "needs_you": 0,
+        "devices_offline": 0,
+        "progress": {
+          "kind": "none",
+          "goal": null,
+          "done": 0,
+          "failed": 0,
+          "skipped": 0,
+          "open": 0,
+          "total": 0,
+          "fraction": null,
+          "unit": null,
+          "added": 0,
+          "done_24h": null,
+          "time_left_s": null,
+          "ended": null,
+          "source": null,
+          "updated": null
+        }
+      }
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000102",
+      "name": "Weekly report",
+      "kind": "prompt",
+      "favorite": true,
+      "trusted": true,
+      "agents_running": 0,
+      "agents_total": 1,
+      "places": [],
+      "spend_today_nano_usd": 0,
+      "status": {
+        "v": 1,
+        "program": "00000000-0000-4000-8000-000000000102",
+        "run": null,
+        "runs_running": 0,
+        "busy": "idle",
+        "activity": "",
+        "last_active": null,
+        "needs_you": 0,
+        "devices_offline": 0,
+        "progress": {
+          "kind": "none",
+          "goal": null,
+          "done": 0,
+          "failed": 0,
+          "skipped": 0,
+          "open": 0,
+          "total": 0,
+          "fraction": null,
+          "unit": null,
+          "added": 0,
+          "done_24h": null,
+          "time_left_s": null,
+          "ended": null,
+          "source": null,
+          "updated": null
+        }
+      }
+    }
+  ],
+  "external": [],
+  "unavailable": [
+    {
+      "source": "schedules",
+      "reason": "not_built"
+    }
+  ],
+  "now": "2026-12-15T12:00:00Z"
+}

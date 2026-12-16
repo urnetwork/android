@@ -1879,6 +1879,22 @@
     <string name="program_status_unavailable">プログラムの状態を利用できません</string>
     <string name="program_status_waiting">待機中</string>
     <string name="program_status_working">作業中</string>
+    <string name="programs_actions_coming">プログラムを開く機能、インポート、各プログラムの操作は近日対応予定です。</string>
+    <string name="programs_empty">まだプログラムはありません</string>
+    <string name="programs_failed">プログラムを読み込めませんでした。</string>
+    <string name="programs_favorite">お気に入り</string>
+    <string name="programs_partial">プログラムの一部の詳細を読み取れませんでした。</string>
+    <string name="programs_place_device">別のデバイス</string>
+    <string name="programs_place_enclave">エンクレーブ</string>
+    <string name="programs_place_this_device">このデバイス</string>
+    <string name="programs_row_next_run">次回の実行 %1$s</string>
+    <string name="programs_row_schedule_paused">スケジュールは一時停止中</string>
+    <string name="programs_row_spend_today">今日 %1$s</string>
+    <string name="programs_section_favorites">お気に入り</string>
+    <string name="programs_section_other">その他のプログラム</string>
+    <string name="programs_section_recent">最近</string>
+    <string name="programs_section_running">実行中</string>
+    <string name="programs_section_scheduled">スケジュール済み</string>
     <string name="promoted_locations">プロモーションロケーション</string>
     <string name="provide_intro_bullet_devices">自分のデバイス同士でインターネットを共有できるようにする</string>
     <string name="provide_intro_bullet_people">インターネットをほかの人と共有する ❤️</string>
@@ -2851,6 +2867,9 @@
     </plurals>
     <plurals name="program_status_steps_done">
         <item quantity="other">%2$d ステップ中 %1$s ステップ完了</item>
+    </plurals>
+    <plurals name="programs_row_agents">
+        <item quantity="other">%2$d 個中 %1$d 個のエージェントが実行中</item>
     </plurals>
     <plurals name="provider_count">
         <item quantity="other">%1$d プロバイダー</item>

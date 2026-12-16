@@ -1879,6 +1879,22 @@
     <string name="program_status_unavailable">Stav programu není k dispozici</string>
     <string name="program_status_waiting">Čeká se</string>
     <string name="program_status_working">Pracuje</string>
+    <string name="programs_actions_coming">Otevření programu, import a akce jednotlivých programů budou brzy k dispozici.</string>
+    <string name="programs_empty">Zatím žádné programy</string>
+    <string name="programs_failed">Vaše programy se nepodařilo načíst.</string>
+    <string name="programs_favorite">Oblíbený</string>
+    <string name="programs_partial">Některé podrobnosti o vašich programech se nepodařilo načíst.</string>
+    <string name="programs_place_device">Jiné zařízení</string>
+    <string name="programs_place_enclave">Enkláva</string>
+    <string name="programs_place_this_device">Toto zařízení</string>
+    <string name="programs_row_next_run">Další spuštění %1$s</string>
+    <string name="programs_row_schedule_paused">Plán je pozastaven</string>
+    <string name="programs_row_spend_today">%1$s dnes</string>
+    <string name="programs_section_favorites">Oblíbené</string>
+    <string name="programs_section_other">Další programy</string>
+    <string name="programs_section_recent">Nedávné</string>
+    <string name="programs_section_running">Spuštěné</string>
+    <string name="programs_section_scheduled">Naplánované</string>
     <string name="promoted_locations">Propagované lokace</string>
     <string name="provide_intro_bullet_devices">Dovolte svým zařízením sdílet internet mezi sebou</string>
     <string name="provide_intro_bullet_people">Sdílejte svůj internet s dalšími lidmi ❤️</string>
@@ -3001,6 +3017,12 @@
         <item quantity="few">Dokončeno %1$s ze %2$d kroků</item>
         <item quantity="many">Dokončeno %1$s z %2$d kroků</item>
         <item quantity="other">Dokončeno %1$s z %2$d kroků</item>
+    </plurals>
+    <plurals name="programs_row_agents">
+        <item quantity="one">Běží %1$d z %2$d agenta</item>
+        <item quantity="few">Běží %1$d z %2$d agentů</item>
+        <item quantity="many">Běží %1$d z %2$d agentů</item>
+        <item quantity="other">Běží %1$d z %2$d agentů</item>
     </plurals>
     <plurals name="provider_count">
         <item quantity="one">%1$d poskytovatel</item>

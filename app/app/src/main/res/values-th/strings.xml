@@ -1879,6 +1879,22 @@
     <string name="program_status_unavailable">สถานะโปรแกรมไม่พร้อมใช้งาน</string>
     <string name="program_status_waiting">กำลังรอ</string>
     <string name="program_status_working">กำลังทำงาน</string>
+    <string name="programs_actions_coming">การเปิดโปรแกรม การนำเข้า และการดำเนินการของแต่ละโปรแกรมจะพร้อมใช้งานเร็วๆ นี้</string>
+    <string name="programs_empty">ยังไม่มีโปรแกรม</string>
+    <string name="programs_failed">โหลดโปรแกรมของคุณไม่ได้</string>
+    <string name="programs_favorite">รายการโปรด</string>
+    <string name="programs_partial">อ่านรายละเอียดบางส่วนของโปรแกรมของคุณไม่ได้</string>
+    <string name="programs_place_device">อุปกรณ์อื่น</string>
+    <string name="programs_place_enclave">เอนเคลฟ</string>
+    <string name="programs_place_this_device">อุปกรณ์นี้</string>
+    <string name="programs_row_next_run">เรียกใช้ครั้งถัดไป %1$s</string>
+    <string name="programs_row_schedule_paused">หยุดกำหนดเวลาชั่วคราว</string>
+    <string name="programs_row_spend_today">วันนี้ %1$s</string>
+    <string name="programs_section_favorites">รายการโปรด</string>
+    <string name="programs_section_other">โปรแกรมอื่นๆ</string>
+    <string name="programs_section_recent">ล่าสุด</string>
+    <string name="programs_section_running">กำลังทำงาน</string>
+    <string name="programs_section_scheduled">ตามกำหนดเวลา</string>
     <string name="promoted_locations">พื้นที่ที่ได้รับการโปรโมท</string>
     <string name="provide_intro_bullet_devices">ให้อุปกรณ์ของคุณแชร์อินเทอร์เน็ตกันเอง</string>
     <string name="provide_intro_bullet_people">แชร์อินเทอร์เน็ตของคุณกับผู้อื่น ❤️</string>
@@ -2851,6 +2867,9 @@
     </plurals>
     <plurals name="program_status_steps_done">
         <item quantity="other">เสร็จแล้ว %1$s จาก %2$d ขั้นตอน</item>
+    </plurals>
+    <plurals name="programs_row_agents">
+        <item quantity="other">เอเจนต์ที่ทำงานอยู่ %1$d จาก %2$d ตัว</item>
     </plurals>
     <plurals name="provider_count">
         <item quantity="other">%1$d ผู้ให้บริการ</item>

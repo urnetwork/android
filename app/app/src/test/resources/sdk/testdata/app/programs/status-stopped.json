@@ -1,0 +1,28 @@
+{
+  "v": 1,
+  "program": "00000000-0000-4000-8000-000000000104",
+  "run": "00000000-0000-4000-8000-000000000404",
+  "runs_running": 0,
+  "busy": "idle",
+  "activity": "running go test",
+  "last_active": "2026-12-15T11:00:00Z",
+  "needs_you": 0,
+  "devices_offline": 0,
+  "progress": {
+    "kind": "steps",
+    "goal": "Review the night's changes",
+    "done": 12,
+    "failed": 0,
+    "skipped": 0,
+    "open": 8,
+    "total": 20,
+    "fraction": 0.6,
+    "unit": null,
+    "added": 0,
+    "done_24h": null,
+    "time_left_s": null,
+    "ended": "stopped",
+    "source": "agent",
+    "updated": "2026-12-15T11:59:00Z"
+  }
+}

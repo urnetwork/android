@@ -1879,6 +1879,22 @@
     <string name="program_status_unavailable">Состояние программы недоступно</string>
     <string name="program_status_waiting">Ожидание</string>
     <string name="program_status_working">Работает</string>
+    <string name="programs_actions_coming">Открытие программы, импорт и действия с каждой программой скоро появятся.</string>
+    <string name="programs_empty">Программ пока нет</string>
+    <string name="programs_failed">Не удалось загрузить ваши программы.</string>
+    <string name="programs_favorite">Избранное</string>
+    <string name="programs_partial">Не удалось прочитать некоторые сведения о ваших программах.</string>
+    <string name="programs_place_device">Другое устройство</string>
+    <string name="programs_place_enclave">Анклав</string>
+    <string name="programs_place_this_device">Это устройство</string>
+    <string name="programs_row_next_run">Следующий запуск: %1$s</string>
+    <string name="programs_row_schedule_paused">Расписание приостановлено</string>
+    <string name="programs_row_spend_today">%1$s сегодня</string>
+    <string name="programs_section_favorites">Избранное</string>
+    <string name="programs_section_other">Другие программы</string>
+    <string name="programs_section_recent">Недавние</string>
+    <string name="programs_section_running">Запущенные</string>
+    <string name="programs_section_scheduled">По расписанию</string>
     <string name="promoted_locations">Продвигаемые локации</string>
     <string name="provide_intro_bullet_devices">Разрешите своим устройствам делиться интернетом друг с другом</string>
     <string name="provide_intro_bullet_people">Делитесь интернетом с другими людьми ❤️</string>
@@ -3001,6 +3017,12 @@
         <item quantity="few">Выполнено %1$s из %2$d шагов</item>
         <item quantity="many">Выполнено %1$s из %2$d шагов</item>
         <item quantity="other">Выполнено %1$s из %2$d шагов</item>
+    </plurals>
+    <plurals name="programs_row_agents">
+        <item quantity="one">Работающие агенты: %1$d из %2$d</item>
+        <item quantity="few">Работающие агенты: %1$d из %2$d</item>
+        <item quantity="many">Работающие агенты: %1$d из %2$d</item>
+        <item quantity="other">Работающие агенты: %1$d из %2$d</item>
     </plurals>
     <plurals name="provider_count">
         <item quantity="one">%1$d провайдер</item>

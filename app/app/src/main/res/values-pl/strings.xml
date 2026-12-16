@@ -1879,6 +1879,22 @@
     <string name="program_status_unavailable">Stan programu jest niedostępny</string>
     <string name="program_status_waiting">Oczekuje</string>
     <string name="program_status_working">Pracuje</string>
+    <string name="programs_actions_coming">Otwieranie programu, import i działania każdego programu będą dostępne wkrótce.</string>
+    <string name="programs_empty">Nie ma jeszcze programów</string>
+    <string name="programs_failed">Nie udało się wczytać Twoich programów.</string>
+    <string name="programs_favorite">Ulubiony</string>
+    <string name="programs_partial">Nie udało się odczytać niektórych szczegółów Twoich programów.</string>
+    <string name="programs_place_device">Inne urządzenie</string>
+    <string name="programs_place_enclave">Enklawa</string>
+    <string name="programs_place_this_device">To urządzenie</string>
+    <string name="programs_row_next_run">Następne uruchomienie: %1$s</string>
+    <string name="programs_row_schedule_paused">Harmonogram wstrzymany</string>
+    <string name="programs_row_spend_today">%1$s dzisiaj</string>
+    <string name="programs_section_favorites">Ulubione</string>
+    <string name="programs_section_other">Inne programy</string>
+    <string name="programs_section_recent">Ostatnie</string>
+    <string name="programs_section_running">Uruchomione</string>
+    <string name="programs_section_scheduled">Zaplanowane</string>
     <string name="promoted_locations">Promowane lokalizacje</string>
     <string name="provide_intro_bullet_devices">Pozwól swoim urządzeniom dzielić się internetem</string>
     <string name="provide_intro_bullet_people">Dziel się internetem z innymi ludźmi ❤️</string>
@@ -3001,6 +3017,12 @@
         <item quantity="few">Ukończono %1$s z %2$d kroków</item>
         <item quantity="many">Ukończono %1$s z %2$d kroków</item>
         <item quantity="other">Ukończono %1$s z %2$d kroków</item>
+    </plurals>
+    <plurals name="programs_row_agents">
+        <item quantity="one">Działające agenty: %1$d z %2$d</item>
+        <item quantity="few">Działające agenty: %1$d z %2$d</item>
+        <item quantity="many">Działające agenty: %1$d z %2$d</item>
+        <item quantity="other">Działające agenty: %1$d z %2$d</item>
     </plurals>
     <plurals name="provider_count">
         <item quantity="one">%1$d dostawca</item>

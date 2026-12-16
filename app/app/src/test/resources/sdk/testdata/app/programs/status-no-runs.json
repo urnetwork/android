@@ -1,0 +1,28 @@
+{
+  "v": 1,
+  "program": "00000000-0000-4000-8000-000000000102",
+  "run": null,
+  "runs_running": 0,
+  "busy": "idle",
+  "activity": "",
+  "last_active": null,
+  "needs_you": 0,
+  "devices_offline": 0,
+  "progress": {
+    "kind": "none",
+    "goal": null,
+    "done": 0,
+    "failed": 0,
+    "skipped": 0,
+    "open": 0,
+    "total": 0,
+    "fraction": null,
+    "unit": null,
+    "added": 0,
+    "done_24h": null,
+    "time_left_s": null,
+    "ended": null,
+    "source": null,
+    "updated": null
+  }
+}

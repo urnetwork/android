@@ -1879,6 +1879,22 @@
     <string name="program_status_unavailable">프로그램 상태를 사용할 수 없습니다</string>
     <string name="program_status_waiting">대기 중</string>
     <string name="program_status_working">작업 중</string>
+    <string name="programs_actions_coming">프로그램 열기, 가져오기 및 각 프로그램의 작업은 곧 제공됩니다.</string>
+    <string name="programs_empty">아직 프로그램이 없습니다</string>
+    <string name="programs_failed">프로그램을 불러올 수 없습니다.</string>
+    <string name="programs_favorite">즐겨찾기</string>
+    <string name="programs_partial">프로그램의 일부 정보를 읽을 수 없습니다.</string>
+    <string name="programs_place_device">다른 기기</string>
+    <string name="programs_place_enclave">엔클레이브</string>
+    <string name="programs_place_this_device">이 기기</string>
+    <string name="programs_row_next_run">다음 실행 %1$s</string>
+    <string name="programs_row_schedule_paused">일정 일시중지됨</string>
+    <string name="programs_row_spend_today">오늘 %1$s</string>
+    <string name="programs_section_favorites">즐겨찾기</string>
+    <string name="programs_section_other">기타 프로그램</string>
+    <string name="programs_section_recent">최근</string>
+    <string name="programs_section_running">실행 중</string>
+    <string name="programs_section_scheduled">예약됨</string>
     <string name="promoted_locations">추천 위치</string>
     <string name="provide_intro_bullet_devices">내 기기끼리 인터넷을 공유하도록 허용</string>
     <string name="provide_intro_bullet_people">다른 사람들과 인터넷 공유하기 ❤️</string>
@@ -2851,6 +2867,9 @@
     </plurals>
     <plurals name="program_status_steps_done">
         <item quantity="other">%2$d단계 중 %1$s단계 완료</item>
+    </plurals>
+    <plurals name="programs_row_agents">
+        <item quantity="other">에이전트 %2$d개 중 %1$d개 실행 중</item>
     </plurals>
     <plurals name="provider_count">
         <item quantity="other">%1$d개 제공자</item>

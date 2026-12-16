@@ -1879,6 +1879,22 @@
     <string name="program_status_unavailable">État du programme indisponible</string>
     <string name="program_status_waiting">En attente</string>
     <string name="program_status_working">En activité</string>
+    <string name="programs_actions_coming">L\'ouverture d\'un programme, l\'importation et les actions de chaque programme arrivent bientôt.</string>
+    <string name="programs_empty">Aucun programme pour l\'instant</string>
+    <string name="programs_failed">Impossible de charger vos programmes.</string>
+    <string name="programs_favorite">Favori</string>
+    <string name="programs_partial">Certains détails de vos programmes n\'ont pas pu être lus.</string>
+    <string name="programs_place_device">Autre appareil</string>
+    <string name="programs_place_enclave">Enclave</string>
+    <string name="programs_place_this_device">Cet appareil</string>
+    <string name="programs_row_next_run">Prochaine exécution : %1$s</string>
+    <string name="programs_row_schedule_paused">Planification en pause</string>
+    <string name="programs_row_spend_today">%1$s aujourd\'hui</string>
+    <string name="programs_section_favorites">Favoris</string>
+    <string name="programs_section_other">Autres programmes</string>
+    <string name="programs_section_recent">Récents</string>
+    <string name="programs_section_running">En cours</string>
+    <string name="programs_section_scheduled">Planifiés</string>
     <string name="promoted_locations">Emplacements promus</string>
     <string name="provide_intro_bullet_devices">Permettez à vos appareils de partager internet entre eux</string>
     <string name="provide_intro_bullet_people">Partagez votre internet avec d’autres personnes ❤️</string>
@@ -2901,6 +2917,10 @@
     <plurals name="program_status_steps_done">
         <item quantity="one">Sur %2$d étape, terminé : %1$s</item>
         <item quantity="other">Sur %2$d étapes, terminé : %1$s</item>
+    </plurals>
+    <plurals name="programs_row_agents">
+        <item quantity="one">Agents actifs : %1$d sur %2$d</item>
+        <item quantity="other">Agents actifs : %1$d sur %2$d</item>
     </plurals>
     <plurals name="provider_count">
         <item quantity="one">%1$d fournisseur</item>

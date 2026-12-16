@@ -1879,6 +1879,22 @@
     <string name="program_status_unavailable">Programmastatus niet beschikbaar</string>
     <string name="program_status_waiting">Wachtend</string>
     <string name="program_status_working">Aan het werk</string>
+    <string name="programs_actions_coming">Een programma openen, Importeren en de acties van elk programma komen binnenkort.</string>
+    <string name="programs_empty">Nog geen programma\'s</string>
+    <string name="programs_failed">Je programma\'s konden niet worden geladen.</string>
+    <string name="programs_favorite">Favoriet</string>
+    <string name="programs_partial">Sommige gegevens van je programma\'s konden niet worden gelezen.</string>
+    <string name="programs_place_device">Ander apparaat</string>
+    <string name="programs_place_enclave">Enclave</string>
+    <string name="programs_place_this_device">Dit apparaat</string>
+    <string name="programs_row_next_run">Volgende run %1$s</string>
+    <string name="programs_row_schedule_paused">Schema gepauzeerd</string>
+    <string name="programs_row_spend_today">%1$s vandaag</string>
+    <string name="programs_section_favorites">Favorieten</string>
+    <string name="programs_section_other">Andere programma\'s</string>
+    <string name="programs_section_recent">Recent</string>
+    <string name="programs_section_running">Actief</string>
+    <string name="programs_section_scheduled">Gepland</string>
     <string name="promoted_locations">Uitgelichte locaties</string>
     <string name="provide_intro_bullet_devices">Laat je apparaten internet met elkaar delen</string>
     <string name="provide_intro_bullet_people">Deel je internet met andere mensen ❤️</string>
@@ -2901,6 +2917,10 @@
     <plurals name="program_status_steps_done">
         <item quantity="one">%1$s van %2$d stap voltooid</item>
         <item quantity="other">%1$s van %2$d stappen voltooid</item>
+    </plurals>
+    <plurals name="programs_row_agents">
+        <item quantity="one">%1$d van %2$d agent actief</item>
+        <item quantity="other">%1$d van %2$d agents actief</item>
     </plurals>
     <plurals name="provider_count">
         <item quantity="one">%1$d aanbieder</item>
