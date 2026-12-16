@@ -266,8 +266,8 @@
     <string name="bot_agents_you">Vy</string>
     <string name="bot_harnesses_create">Vytvořit vzdálený harness</string>
     <string name="bot_harnesses_create_line">Harness v enklávě, na stroji a u poskytovatele podle vašeho výběru, s hodinovou cenou.</string>
+    <string name="bot_harnesses_enclaves">Vaše enklávy</string>
     <string name="bot_harnesses_not_ready">Nepřipraveno</string>
-    <string name="bot_harnesses_others">Vaše další zařízení a enklávy</string>
     <string name="bot_harnesses_others_line">Každý harness s jeho stavem a agenty a přepnutí na něj.</string>
     <string name="bot_harnesses_ready">Připraveno</string>
     <string name="bot_harnesses_title">Harnessy</string>
@@ -2028,6 +2028,15 @@
     <string name="remote">Vzdáleně</string>
     <string name="remote_dns_servers">Vzdálené servery DNS</string>
     <string name="remote_doh_urls">Vzdálené adresy URL DoH</string>
+    <string name="remote_harnesses_attach_coming">Již brzy: zda každé zařízení odpovídá, jeho agenti a připojení k němu.</string>
+    <string name="remote_harnesses_devices">Vaše další zařízení</string>
+    <string name="remote_harnesses_failed">Vaše další zařízení se nepodařilo načíst.</string>
+    <string name="remote_harnesses_none">Na žádném z vašich dalších zařízení neběží ur.</string>
+    <string name="remote_harnesses_refused">Vaše další zařízení teď nelze pro tento účet zobrazit.</string>
+    <string name="remote_harnesses_state_not_answering">Neodpovídá</string>
+    <string name="remote_harnesses_state_reachable">Dostupné</string>
+    <string name="remote_harnesses_state_unknown">Stav neznámý</string>
+    <string name="remote_harnesses_unnamed">Nepojmenované zařízení</string>
     <string name="remote_lowercase">vzdáleně</string>
     <string name="remove">Odstranit</string>
     <string name="remove_from_favorites">Odebrat z oblíbených</string>

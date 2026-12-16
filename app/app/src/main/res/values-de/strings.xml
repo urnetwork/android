@@ -266,8 +266,8 @@
     <string name="bot_agents_you">Du</string>
     <string name="bot_harnesses_create">Remote-Harness erstellen</string>
     <string name="bot_harnesses_create_line">Ein Harness in einer Enklave, auf der Maschine und beim Anbieter deiner Wahl, mit Stundenpreis.</string>
+    <string name="bot_harnesses_enclaves">Deine Enklaven</string>
     <string name="bot_harnesses_not_ready">Nicht bereit</string>
-    <string name="bot_harnesses_others">Deine anderen Geräte und Enklaven</string>
     <string name="bot_harnesses_others_line">Jeder Harness mit seinem Status und seinen Agenten, und der Wechsel zu ihm.</string>
     <string name="bot_harnesses_ready">Bereit</string>
     <string name="bot_harnesses_title">Harnesses</string>
@@ -2028,6 +2028,15 @@
     <string name="remote">Extern</string>
     <string name="remote_dns_servers">Externe DNS-Server</string>
     <string name="remote_doh_urls">Externe DoH-URLs</string>
+    <string name="remote_harnesses_attach_coming">Demnächst: ob jedes Gerät antwortet, seine Agenten und das Verbinden damit.</string>
+    <string name="remote_harnesses_devices">Deine anderen Geräte</string>
+    <string name="remote_harnesses_failed">Deine anderen Geräte konnten nicht geladen werden.</string>
+    <string name="remote_harnesses_none">Auf keinem deiner anderen Geräte läuft ur.</string>
+    <string name="remote_harnesses_refused">Deine anderen Geräte können für dieses Konto gerade nicht angezeigt werden.</string>
+    <string name="remote_harnesses_state_not_answering">Antwortet nicht</string>
+    <string name="remote_harnesses_state_reachable">Erreichbar</string>
+    <string name="remote_harnesses_state_unknown">Status unbekannt</string>
+    <string name="remote_harnesses_unnamed">Unbenanntes Gerät</string>
     <string name="remote_lowercase">extern</string>
     <string name="remove">Entferne</string>
     <string name="remove_from_favorites">Aus Favoriten entfernen</string>
