@@ -755,6 +755,24 @@ class MainApplication : Application(), Configuration.Provider {
     private val applicationStartupSettings = ApplicationStartupSettings()
 
     /**
+     * The broadcasts held for the application state, never past their bound
+     * (whenApplicationStateReadyForBroadcast,
+     * restoreVpnServiceFromSystemEventWhenReady). Main thread.
+     */
+    private val broadcastHoldSettings = BroadcastHoldSettings()
+    private val broadcastHold by lazy(LazyThreadSafetyMode.NONE) {
+        BroadcastHold(
+            settings = broadcastHoldSettings,
+            whenReady = { block -> whenApplicationStateReady(null, block) },
+            postDelayed = { delayMillis, work ->
+                val runnable = Runnable { work() }
+                mainHandler.postDelayed(runnable, delayMillis)
+                ({ mainHandler.removeCallbacks(runnable) })
+            },
+        )
+    }
+
+    /**
      * The devices built and configured off the main thread and published on
      * it (DeviceRestore): the saved sessions' (restoreSavedSession), the
      * startup's and a network space change's, and a sign-in's (initDevice).
@@ -1419,6 +1437,19 @@ class MainApplication : Application(), Configuration.Provider {
     }
 
     /**
+     * Runs [work] for a broadcast receiver once the application state is
+     * ready: at once when it is, else once the startup has ended, however long
+     * that takes. [release], which finishes the receiver's pending result, runs
+     * once: after [work], or at the broadcast's bound, whichever comes first
+     * (BroadcastHold). A broadcast held until the startup had ended outlasted
+     * its deadline on a phone that had just booted (crash cause A20). Main
+     * thread.
+     */
+    fun whenApplicationStateReadyForBroadcast(release: () -> Unit, work: () -> Unit) {
+        broadcastHold.start(work = work, release = release)
+    }
+
+    /**
      * Waits for the application state on a worker thread, at most
      * ApplicationStartupSettings.workerReadyTimeoutMillis; whether it is ready.
      * The main thread never waits: it reads whether the state is ready, and
@@ -1470,7 +1501,7 @@ class MainApplication : Application(), Configuration.Provider {
         }
         if (isCredentialStorageUnlocked()) {
             // not held for the startup: BOOT_COMPLETED follows, and holds its
-            // broadcast for the same restore (StartReceiver)
+            // broadcast, up to its bound, for the same restore (StartReceiver)
             restoreVpnServiceFromSystemEventWhenReady(source) {}
             return
         }
@@ -4871,25 +4902,37 @@ class MainApplication : Application(), Configuration.Provider {
     }
 
     /**
-     * [restoreVpnServiceFromSystemEvent] for a broadcast receiver, without
-     * holding the main thread while the startup runs (applicationStartup): at
-     * once when the state is ready or the storage is locked, else once the
+     * [restoreVpnServiceFromSystemEvent] for a broadcast receiver. It holds
+     * neither the main thread nor the broadcast while the startup runs
+     * (applicationStartup, BroadcastHold). The restore runs at once when
+     * the state is ready or the storage is locked. Otherwise it runs once the
      * startup has ended, so a VPN service started at the same time promotes in
-     * time. [done] runs after the restore. Main thread.
+     * time, unless that takes longer than the restore's own bound.
+     *
+     * [release] runs once: after the restore, or at the broadcast's bound,
+     * whichever comes first. A broadcast's pending result is never held past
+     * its deadline: on a phone that has just booted the startup can outlast it
+     * (crash cause A20). Main thread.
      */
-    fun restoreVpnServiceFromSystemEventWhenReady(source: String?, done: () -> Unit) {
-        val restore = {
+    fun restoreVpnServiceFromSystemEventWhenReady(source: String?, release: () -> Unit) {
+        if (!isCredentialStorageUnlocked()) {
             try {
                 restoreVpnServiceFromSystemEvent(source)
             } finally {
-                done()
+                release()
             }
-        }
-        if (!isCredentialStorageUnlocked()) {
-            restore()
             return
         }
-        whenApplicationStateReady(null) { restore() }
+        broadcastHold.start(
+            work = { restoreVpnServiceFromSystemEvent(source) },
+            release = release,
+            workTimeoutMillis = broadcastHoldSettings.systemEventRestoreTimeoutMillis,
+            onDropped = {
+                // the completion reconciles the VPN service when it restores
+                // the device (deviceInitialized)
+                Log.i(TAG, "restore after system event=$source dropped: the startup was not ready in time")
+            },
+        )
     }
 
     fun restoreVpnServiceFromSystemEvent(source: String?) {

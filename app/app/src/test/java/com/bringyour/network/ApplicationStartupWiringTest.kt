@@ -66,6 +66,36 @@ class ApplicationStartupWiringTest {
         assertFalse(receive, receive.contains("app.restoreVpnServiceFromSystemEvent("))
     }
 
+    /**
+     * Nor holds its broadcast for the whole startup: the release is bounded
+     * (BroadcastHold, run by BroadcastHoldTest). Play Android vitals, 12-10 to
+     * 12-16 (crash cause A20): BOOT_COMPLETED ANRs while the receiver's pending
+     * result waited for the startup to end.
+     */
+    @Test
+    fun noBroadcastIsHeldForTheWholeStartup() {
+        val restore = function("MainApplication.kt", "    fun restoreVpnServiceFromSystemEventWhenReady(")
+        assertTrue(restore, restore.contains("broadcastHold.start("))
+        assertTrue(restore, restore.contains("release = release,"))
+        assertTrue(restore, restore.contains("workTimeoutMillis = broadcastHoldSettings.systemEventRestoreTimeoutMillis,"))
+        assertFalse(restore, restore.contains("whenApplicationStateReady("))
+        val forBroadcast = function("MainApplication.kt", "    fun whenApplicationStateReadyForBroadcast(")
+        assertTrue(forBroadcast, forBroadcast.contains("broadcastHold.start(work = work, release = release)"))
+        val application = source("main/java/com/bringyour/network/MainApplication.kt")
+        val wiring = application.substring(application.indexOf("private val broadcastHold by lazy"))
+        assertTrue(wiring, wiring.contains("whenReady = { block -> whenApplicationStateReady(null, block) },"))
+
+        // every receiver that holds its broadcast releases it through the hold
+        val receivers = listOf("StartReceiver.kt", "NotificationDisconnectReceiver.kt")
+        for (receiver in receivers) {
+            val receive = function(receiver, "    override fun onReceive(")
+            assertTrue(receive, receive.contains("goAsync()"))
+            assertFalse(receive, receive.contains("whenApplicationStateReady("))
+        }
+        val disconnect = function("NotificationDisconnectReceiver.kt", "    override fun onReceive(")
+        assertTrue(disconnect, disconnect.contains("app.whenApplicationStateReadyForBroadcast(release = { pending.finish() }) {"))
+    }
+
     @Test
     fun theUnlockRestoreWaitsWithoutTheMainThread() {
         val restore = function("MainApplication.kt", "    private fun completeDirectBootRestore(")
@@ -148,7 +178,7 @@ class ApplicationStartupWiringTest {
         assertTrue(tap, tap.contains("app.whenApplicationStateReady(null) {\n            toggle()\n        }"))
         val disconnect = function("NotificationDisconnectReceiver.kt", "    override fun onReceive(")
         assertTrue(disconnect, disconnect.contains("val pending = goAsync()"))
-        assertTrue(disconnect, disconnect.contains("app.whenApplicationStateReady(null) {"))
+        assertTrue(disconnect, disconnect.contains("app.whenApplicationStateReadyForBroadcast(release = { pending.finish() }) {"))
         for (wait in waits) {
             for ((name, body) in listOf("shortcut" to shortcut, "tile" to tap, "notification" to disconnect)) {
                 assertFalse("$name $wait", body.contains(wait))
