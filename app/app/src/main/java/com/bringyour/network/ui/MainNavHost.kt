@@ -166,6 +166,7 @@ import com.bringyour.network.ui.settings.approvals.PendingApprovalsScreen
 import com.bringyour.network.ui.settings.automaticapprovals.AutomaticApprovalsScreen
 import com.bringyour.network.ui.settings.disclosures.PersonalDisclosuresScreen
 import com.bringyour.network.ui.settings.networkdisclosures.NetworkDisclosuresScreen
+import com.bringyour.network.ui.settings.devices.OtherDeviceReviewRoute
 import com.bringyour.network.ui.settings.networkdisclosures.rememberNetworkDisclosureNavigation
 import com.bringyour.network.ui.settings.networkdisclosures.networkDisclosureSettingsAction
 import com.bringyour.network.ui.burner.tools.CalendarLinksScreen
@@ -2082,6 +2083,9 @@ fun MainNavContent(
                         openNetworkDisclosures = if (sidecarShell) {
                             networkDisclosureSettingsAction(navController, entry, networkDisclosureNavigation)
                         } else null,
+                        openOtherDevices = if (sidecarShell) {
+                            { navController.navigate(Route.OtherDevices) }
+                        } else null,
                         openCalendarLinks = if (sidecarShell) {
                             { navController.navigate(Route.CalendarLinks) }
                         } else {
@@ -2130,6 +2134,18 @@ fun MainNavContent(
                 ) {
                     if (sidecarShell) {
                         PersonalDisclosuresScreen(viewModel = hiltViewModel(), onBack = { navController.popBackStack() })
+                    } else {
+                        LaunchedEffect(navController) { navController.popBackStack() }
+                    }
+                }
+                composable<Route.OtherDevices>(
+                    enterTransition = NavigationAnimations.enterTransition(),
+                    exitTransition = NavigationAnimations.exitTransition(),
+                    popEnterTransition = NavigationAnimations.popEnterTransition(),
+                    popExitTransition = NavigationAnimations.popExitTransition(),
+                ) {
+                    if (sidecarShell) {
+                        OtherDeviceReviewRoute(viewModel = hiltViewModel(), onBack = { navController.popBackStack() })
                     } else {
                         LaunchedEffect(navController) { navController.popBackStack() }
                     }

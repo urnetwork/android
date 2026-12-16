@@ -152,6 +152,7 @@ sealed class Route {
     @Serializable object PendingApprovals : Route()
     @Serializable object PersonalDisclosures : Route()
     @Serializable object NetworkDisclosures : Route()
+    @Serializable object OtherDevices : Route()
     // Settings -> Manage devices, and the client limit notice's Manage devices:
     // the network's devices, each removable to free a slot (ManageDevicesScreen)
     @Serializable object ManageDevices : Route()
