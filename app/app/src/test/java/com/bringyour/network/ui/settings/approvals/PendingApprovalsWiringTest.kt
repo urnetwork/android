@@ -9,7 +9,7 @@ class PendingApprovalsWiringTest {
     private fun source(path: String) = listOf("", "app/", "app/app/")
         .map { File(it + "src/main/java/com/bringyour/network/ui/" + path) }.first { it.isFile }.readText()
 
-    @Test fun settingsOwnsTheEnrollmentScopedRouteAndForegroundListener() {
+    @Test fun settingsOwnsTheEnrollmentScopedRouteAndSignInObserver() {
         val nav = source("MainNavHost.kt")
         assertTrue(nav.contains("openPendingApprovals = if (sidecarShell)"))
         val route = nav.substringAfter("composable<Route.PendingApprovals>(").substringBefore("composable<Route.")
@@ -17,22 +17,33 @@ class PendingApprovalsWiringTest {
         assertTrue(route.contains("PendingApprovalsScreen(viewModel = hiltViewModel()"))
         val screen = source("settings/approvals/PendingApprovalsScreen.kt")
         assertTrue(screen.contains("onPauseOrDispose { viewModel.hide() }"))
-        assertTrue(screen.contains("onClick = { model.confirm(confirm) }"))
+        assertTrue(screen.contains("R.string.settings_approvals_read_only"))
         assertTrue(screen.contains("textDirection = TextDirection.Ltr"))
         val native = source("settings/approvals/SdkPendingApprovals.kt")
         assertTrue(native.contains("enrollment.verifiedForRead()"))
-        assertTrue(native.contains("addPendingListener"))
-        assertTrue(native.contains("rows.hasMemberWitness(member)"))
-        assertTrue(native.contains("return { sub.close() }"))
+        assertTrue(native.contains("sidecar.getPendingForMemberWithApi(api, networkId, member)"))
+        assertTrue(native.contains("!verify() || review.json() != wire || !current()"))
+        assertTrue(native.contains("api.addAccountSignInRequiredListener"))
+        assertFalse(native.contains("sidecar.approvals.pending"))
+        assertFalse(native.contains("addPendingListener"))
+        val binding = source("settings/approvals/PendingApprovalsViewModel.kt")
+        assertTrue(binding.contains("signIn.api()"))
+        assertTrue(binding.contains("access.teamNetworkId(sidecar)"))
+        assertTrue(binding.contains("access.memberEnrollment(sidecar)"))
+        assertTrue(binding.indexOf("source.observeSignOut") < binding.indexOf("model.attach(source)"))
+        assertTrue(binding.contains("subscription.close()"))
+        assertTrue(screen.contains("if (page.inventory.authority == null)"))
+        assertTrue(screen.contains("R.string.settings_approvals_record_unavailable"))
+        assertTrue(screen.contains("DirectoryCoverage.NotApplicable -> R.string.settings_approvals_no_directory"))
     }
 
-    @Test fun theOnlyNativeDecisionIsTheConfirmedSubjectBoundAdmission() {
+    @Test fun pendingDetailsNeverDispatchThroughTheLegacyCrossSourceExecutor() {
         val native = source("settings/approvals/SdkPendingApprovals.kt")
-        assertTrue(native.contains("read()?.matches(review.item) != true"))
-        assertTrue(native.contains("!review.canAdmit(member)"))
-        assertTrue(native.contains("approvals.decide(id, \"approve\")"))
+        assertFalse(native.contains("sidecar.approvals"))
+        assertFalse(native.contains(".decide("))
         assertFalse(native.contains(".decideEvents("))
-        assertFalse(native.contains(".book("))
-        assertFalse(native.contains("ackNetworkDisclosure"))
+        val viewModel = source("settings/approvals/PendingApprovalsViewModel.kt")
+        assertTrue(viewModel.contains("if (pendingApprovalEvent(event.kind)) model.reload()"))
+        assertFalse(viewModel.contains("event.fields"))
     }
 }

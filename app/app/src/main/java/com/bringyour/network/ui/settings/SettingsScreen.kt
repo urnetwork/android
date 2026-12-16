@@ -211,6 +211,7 @@ fun SettingsScreen(
     openPersonalDisclosures: (() -> Unit)? = null,
     mockLocationViewModel: MockLocationViewModel = hiltViewModel(),
     logExportViewModel: LogExportViewModel = hiltViewModel(),
+    openNetworkDisclosures: (() -> Unit)? = null,
 ) {
     val lifecycleOwner = LocalLifecycleOwner.current
     val activity = LocalView.current.findViewTreeLifecycleOwner() as? ComponentActivity
@@ -482,6 +483,7 @@ fun SettingsScreen(
         openAutomaticApprovals = openAutomaticApprovals,
         openPendingApprovals = openPendingApprovals,
         openPersonalDisclosures = openPersonalDisclosures,
+        openNetworkDisclosures = openNetworkDisclosures,
     )
 
     if (isPresentingRenameDevice) {
@@ -779,6 +781,7 @@ private fun SettingsScreen(
     openAutomaticApprovals: (() -> Unit)? = null,
     openPendingApprovals: (() -> Unit)? = null,
     openPersonalDisclosures: (() -> Unit)? = null,
+    openNetworkDisclosures: (() -> Unit)? = null,
 ) {
 
     val context = LocalContext.current
@@ -1083,6 +1086,9 @@ private fun SettingsScreen(
             }
             if (openPersonalDisclosures != null) {
                 SidecarSettingsRow(R.string.settings_personal_disclosures, onClick = openPersonalDisclosures)
+            }
+            if (openNetworkDisclosures != null) {
+                SidecarSettingsRow(R.string.network_disclosures_title, onClick = openNetworkDisclosures)
             }
             if (openCalendarLinks != null) {
                 SidecarSettingsRow(R.string.calendar_links_title, onClick = openCalendarLinks)

@@ -7,7 +7,6 @@ import android.graphics.ImageDecoder
 import android.net.Uri
 import android.os.Build
 import com.bringyour.network.sidecar.executeOrDrop
-import java.io.ByteArrayOutputStream
 import java.util.concurrent.ExecutorService
 import kotlin.math.max
 
@@ -60,20 +59,12 @@ internal class SupportImageFiles(
     }
 
     private fun encode(bitmap: Bitmap): SupportImage? {
-        encode(bitmap, Bitmap.CompressFormat.PNG, 100)?.let { return named(it, "png") }
-        for (quality in settings.imageJpegQualities) {
-            encode(bitmap, Bitmap.CompressFormat.JPEG, quality)?.let { return named(it, "jpg") }
-        }
-        return null
-    }
-
-    // the bytes, or null past the bound
-    private fun encode(bitmap: Bitmap, format: Bitmap.CompressFormat, quality: Int): ByteArray? {
-        val out = ByteArrayOutputStream()
-        if (!bitmap.compress(format, quality, out) || settings.imageMaxByteCount < out.size()) {
-            return null
-        }
-        return out.toByteArray()
+        val image = encodeSupportImage(
+            settings,
+            png = { out -> bitmap.compress(Bitmap.CompressFormat.PNG, 100, out) },
+            jpeg = { quality, out -> bitmap.compress(Bitmap.CompressFormat.JPEG, quality, out) },
+        ) ?: return null
+        return named(image.bytes, image.extension)
     }
 
     // a name of the app's own, never the file's
