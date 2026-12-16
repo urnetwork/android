@@ -1,0 +1,120 @@
+package com.bringyour.network.sidecar
+
+import android.content.Context
+import android.os.Handler
+import android.os.Looper
+import android.util.Log
+import com.bringyour.network.ui.support.SdkSupportWakeSurface
+import com.bringyour.network.ui.support.SupportReplyNotification
+import com.bringyour.network.ui.support.SupportWakeHandler
+import com.bringyour.sdk.Sidecar
+import dagger.hilt.android.qualifiers.ApplicationContext
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.launch
+import java.util.concurrent.ExecutorService
+import java.util.concurrent.Executors
+import javax.inject.Inject
+import javax.inject.Singleton
+
+/**
+ * The app's wake pushes (SidecarPush.kt's comment), over the sidecar host: the
+ * flavor's token source ([sidecarPushTokenSource]) posted through the app's
+ * open Sidecar, and each vendor wake run in the Sidecar open for it. A Hilt
+ * singleton the application starts after the sidecar host. With the gate
+ * closed the host opens no Sidecar, so nothing is posted and every wake ends
+ * [SidecarWakeEnd.OFF].
+ *
+ * The vendor's side is the play flavor's: its messaging service tells the
+ * source each new token and hands each data message to a wake's work, which
+ * calls [onVendorWake] (SidecarMessagingService, SidecarWakeWorker). It needs
+ * the owner's Firebase project in the build; until then the play flavor's
+ * source answers none, as every other flavor's does, and no wake comes.
+ */
+@Singleton
+class SidecarPushHost @Inject constructor(
+    @ApplicationContext private val context: Context,
+    private val host: SdkSidecarHost,
+) {
+    private val settings = SidecarPushSettings.default()
+
+    private val mainHandler = Handler(Looper.getMainLooper())
+
+    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
+
+    private val post: (() -> Unit) -> Unit = { block -> mainHandler.post(block) }
+
+    private val schedule: SidecarSchedule = { delayMillis, block ->
+        val runnable = Runnable { block() }
+        mainHandler.postDelayed(runnable, delayMillis)
+        SidecarTimer { mainHandler.removeCallbacks(runnable) }
+    }
+
+    // the sdk's support calls of a wake, one at a time, off the main thread
+    private val worker: ExecutorService by lazy {
+        Executors.newSingleThreadExecutor { Thread(it, "sidecar-push") }
+    }
+
+    private val registration = SidecarPushRegistration(
+        source = sidecarPushTokenSource(context),
+        post = post,
+        onStatus = { status -> Log.i(TAG, "[push]token: ${status.javaClass.simpleName}") },
+    )
+
+    private val wakes = SidecarWakes<Sidecar>(
+        handlers = mapOf(
+            WakeClass.SUPPORT to SupportWakeHandler<Sidecar>(
+                surfaceOf = { sidecar -> SdkSupportWakeSurface(sidecar, worker) },
+                notifier = SupportReplyNotification(context),
+                schedule = schedule,
+                post = post,
+                settings = settings,
+            ),
+        ),
+        setWindow = { open -> host.setWakeWindow(open) },
+        schedule = schedule,
+        post = post,
+        settings = settings,
+    )
+
+    private var started = false
+
+    /** Follows the host's open Sidecars and state from now on. Main thread; once, after the sidecar host's start. */
+    fun start() {
+        check(Looper.myLooper() == Looper.getMainLooper()) { "the push host starts on the main thread" }
+        if (started) {
+            return
+        }
+        started = true
+        scope.launch { host.pushTarget.collect { target -> registration.setTarget(target) } }
+        scope.launch {
+            host.state.collect { state ->
+                registration.setRuns(sidecarSurfaceRuns(state))
+                wakes.setHostRuns(sidecarWakeMayRun(state))
+            }
+        }
+        scope.launch { host.sidecar.collect { sidecar -> wakes.setAppSidecar(sidecar) } }
+        // a search window's Sidecar runs the core too, so a wake uses it where one is open
+        scope.launch {
+            combine(host.windowSidecar, host.wakeWindowSidecar) { search, wake -> search ?: wake }
+                .collect { sidecar -> wakes.setWindowSidecar(sidecar) }
+        }
+    }
+
+    /**
+     * A vendor message's data fields, from the flavor's messaging service, on
+     * the main thread; [done] says how its wake ended, once. The returned
+     * timer stops it, as when the OS takes the window back.
+     */
+    internal fun onVendorWake(data: Map<String, String>, done: (SidecarWakeEnd) -> Unit): SidecarTimer =
+        wakes.wake(data) { end ->
+            Log.i(TAG, "[push]wake ended: $end")
+            done(end)
+        }
+
+    private companion object {
+        const val TAG = "SidecarPushHost"
+    }
+}

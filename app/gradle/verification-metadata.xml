@@ -1,0 +1,1911 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<verification-metadata xmlns="https://schema.gradle.org/dependency-verification" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="https://schema.gradle.org/dependency-verification https://schema.gradle.org/dependency-verification/dependency-verification-1.3.xsd">
+   <configuration>
+      <verify-metadata>true</verify-metadata>
+      <verify-signatures>false</verify-signatures>
+      <trusted-artifacts>
+         <trust group="^(?!(?:androidx\.activity|androidx\.annotation|androidx\.arch\.core|androidx\.collection|androidx\.compose\.animation|androidx\.compose\.foundation|androidx\.compose\.material|androidx\.compose\.material3|androidx\.compose\.runtime|androidx\.compose\.ui|androidx\.concurrent|androidx\.core|androidx\.customview|androidx\.databinding|androidx\.datastore|androidx\.drawerlayout|androidx\.dynamicanimation|androidx\.emoji2|androidx\.fragment|androidx\.lifecycle|androidx\.navigationevent|androidx\.profileinstaller|androidx\.recyclerview|androidx\.savedstate|androidx\.transition|androidx\.viewpager2|androidx\.window|com\.google\.android\.datatransport|com\.google\.android\.gms|com\.google\.errorprone|com\.google\.firebase|com\.google\.guava|com\.squareup\.okio|org\.checkerframework|org\.hamcrest|org\.jetbrains\.kotlin|org\.jetbrains\.kotlinx|org\.sonatype\.oss)$).*$" regex="true" reason="These rules trust every file but those of the module versions new to the build that the one Firebase Messaging download (QD-1833, 2026-12-15) brought, which the components below check: every other file comes from the read-only dependency cache the build already used, which no verification covered before." />
+         <trust group="^androidx\.activity$" name="^(?!(?:activity|activity\-compose|activity\-ktx)$).*$" regex="true" />
+         <trust group="^androidx\.activity$" name="^activity$" version="^(?!(?:1\.12\.4|1\.2\.1|1\.8\.0|1\.9\.0)$).*$" regex="true" />
+         <trust group="^androidx\.activity$" name="^activity$" version="^1\.12\.4$" file="^(?!(?:activity\-1\.12\.4\.aar|activity\-1\.12\.4\.module|activity\-1\.12\.4\.pom)$).*$" regex="true" />
+         <trust group="^androidx\.activity$" name="^activity$" version="^1\.2\.1$" file="^(?!(?:activity\-1\.2\.1\.module|activity\-1\.2\.1\.pom)$).*$" regex="true" />
+         <trust group="^androidx\.activity$" name="^activity$" version="^1\.8\.0$" file="^(?!(?:activity\-1\.8\.0\.module|activity\-1\.8\.0\.pom)$).*$" regex="true" />
+         <trust group="^androidx\.activity$" name="^activity$" version="^1\.9\.0$" file="^(?!(?:activity\-1\.9\.0\.module|activity\-1\.9\.0\.pom)$).*$" regex="true" />
+         <trust group="^androidx\.activity$" name="^activity\-compose$" version="^(?!(?:1\.12\.4|1\.7\.0|1\.8\.0|1\.8\.2)$).*$" regex="true" />
+         <trust group="^androidx\.activity$" name="^activity\-compose$" version="^1\.12\.4$" file="^(?!(?:activity\-compose\-1\.12\.4\.aar|activity\-compose\-1\.12\.4\.module|activity\-compose\-1\.12\.4\.pom)$).*$" regex="true" />
+         <trust group="^androidx\.activity$" name="^activity\-compose$" version="^1\.7\.0$" file="^(?!(?:activity\-compose\-1\.7\.0\.module|activity\-compose\-1\.7\.0\.pom)$).*$" regex="true" />
+         <trust group="^androidx\.activity$" name="^activity\-compose$" version="^1\.8\.0$" file="^(?!(?:activity\-compose\-1\.8\.0\.module|activity\-compose\-1\.8\.0\.pom)$).*$" regex="true" />
+         <trust group="^androidx\.activity$" name="^activity\-compose$" version="^1\.8\.2$" file="^(?!(?:activity\-compose\-1\.8\.2\.module|activity\-compose\-1\.8\.2\.pom)$).*$" regex="true" />
+         <trust group="^androidx\.activity$" name="^activity\-ktx$" version="^(?!(?:1\.12\.4)$).*$" regex="true" />
+         <trust group="^androidx\.activity$" name="^activity\-ktx$" version="^1\.12\.4$" file="^(?!(?:activity\-ktx\-1\.12\.4\.aar|activity\-ktx\-1\.12\.4\.module|activity\-ktx\-1\.12\.4\.pom)$).*$" regex="true" />
+         <trust group="^androidx\.annotation$" name="^(?!(?:annotation|annotation\-experimental)$).*$" regex="true" />
+         <trust group="^androidx\.annotation$" name="^annotation$" version="^(?!(?:1\.0\.0|1\.3\.0|1\.8\.1|1\.9\.1)$).*$" regex="true" />
+         <trust group="^androidx\.annotation$" name="^annotation$" version="^1\.0\.0$" file="^(?!(?:annotation\-1\.0\.0\.pom)$).*$" regex="true" />
+         <trust group="^androidx\.annotation$" name="^annotation$" version="^1\.3\.0$" file="^(?!(?:annotation\-1\.3\.0\.module|annotation\-1\.3\.0\.pom)$).*$" regex="true" />
+         <trust group="^androidx\.annotation$" name="^annotation$" version="^1\.8\.1$" file="^(?!(?:annotation\-1\.8\.1\.module|annotation\-1\.8\.1\.pom)$).*$" regex="true" />
+         <trust group="^androidx\.annotation$" name="^annotation$" version="^1\.9\.1$" file="^(?!(?:annotation\-1\.9\.1\.module|annotation\-1\.9\.1\.pom)$).*$" regex="true" />
+         <trust group="^androidx\.annotation$" name="^annotation\-experimental$" version="^(?!(?:1\.4\.0|1\.4\.1)$).*$" regex="true" />
+         <trust group="^androidx\.annotation$" name="^annotation\-experimental$" version="^1\.4\.0$" file="^(?!(?:annotation\-experimental\-1\.4\.0\.module|annotation\-experimental\-1\.4\.0\.pom)$).*$" regex="true" />
+         <trust group="^androidx\.annotation$" name="^annotation\-experimental$" version="^1\.4\.1$" file="^(?!(?:annotation\-experimental\-1\.4\.1\.module|annotation\-experimental\-1\.4\.1\.pom)$).*$" regex="true" />
+         <trust group="^androidx\.arch\.core$" name="^(?!(?:core\-common)$).*$" regex="true" />
+         <trust group="^androidx\.arch\.core$" name="^core\-common$" version="^(?!(?:2\.1\.0)$).*$" regex="true" />
+         <trust group="^androidx\.arch\.core$" name="^core\-common$" version="^2\.1\.0$" file="^(?!(?:core\-common\-2\.1\.0\.pom)$).*$" regex="true" />
+         <trust group="^androidx\.collection$" name="^(?!(?:collection|collection\-ktx)$).*$" regex="true" />
+         <trust group="^androidx\.collection$" name="^collection$" version="^(?!(?:1\.0\.0|1\.1\.0|1\.4\.2|1\.4\.3|1\.4\.5|1\.5\.0)$).*$" regex="true" />
+         <trust group="^androidx\.collection$" name="^collection$" version="^1\.0\.0$" file="^(?!(?:collection\-1\.0\.0\.pom)$).*$" regex="true" />
+         <trust group="^androidx\.collection$" name="^collection$" version="^1\.1\.0$" file="^(?!(?:collection\-1\.1\.0\.pom)$).*$" regex="true" />
+         <trust group="^androidx\.collection$" name="^collection$" version="^1\.4\.2$" file="^(?!(?:collection\-1\.4\.2\.module|collection\-1\.4\.2\.pom)$).*$" regex="true" />
+         <trust group="^androidx\.collection$" name="^collection$" version="^1\.4\.3$" file="^(?!(?:collection\-1\.4\.3\.module|collection\-1\.4\.3\.pom)$).*$" regex="true" />
+         <trust group="^androidx\.collection$" name="^collection$" version="^1\.4\.5$" file="^(?!(?:collection\-1\.4\.5\.module|collection\-1\.4\.5\.pom)$).*$" regex="true" />
+         <trust group="^androidx\.collection$" name="^collection$" version="^1\.5\.0$" file="^(?!(?:collection\-1\.5\.0\.module|collection\-1\.5\.0\.pom)$).*$" regex="true" />
+         <trust group="^androidx\.collection$" name="^collection\-ktx$" version="^(?!(?:1\.4\.3)$).*$" regex="true" />
+         <trust group="^androidx\.collection$" name="^collection\-ktx$" version="^1\.4\.3$" file="^(?!(?:collection\-ktx\-1\.4\.3\.module|collection\-ktx\-1\.4\.3\.pom)$).*$" regex="true" />
+         <trust group="^androidx\.compose\.animation$" name="^(?!(?:animation|animation\-core)$).*$" regex="true" />
+         <trust group="^androidx\.compose\.animation$" name="^animation$" version="^(?!(?:1\.11\.2)$).*$" regex="true" />
+         <trust group="^androidx\.compose\.animation$" name="^animation$" version="^1\.11\.2$" file="^(?!(?:animation\-1\.11\.2\.module|animation\-1\.11\.2\.pom)$).*$" regex="true" />
+         <trust group="^androidx\.compose\.animation$" name="^animation\-core$" version="^(?!(?:1\.11\.2)$).*$" regex="true" />
+         <trust group="^androidx\.compose\.animation$" name="^animation\-core$" version="^1\.11\.2$" file="^(?!(?:animation\-core\-1\.11\.2\.module|animation\-core\-1\.11\.2\.pom)$).*$" regex="true" />
+         <trust group="^androidx\.compose\.foundation$" name="^(?!(?:foundation|foundation\-layout)$).*$" regex="true" />
+         <trust group="^androidx\.compose\.foundation$" name="^foundation$" version="^(?!(?:1\.10\.6|1\.11\.2)$).*$" regex="true" />
+         <trust group="^androidx\.compose\.foundation$" name="^foundation$" version="^1\.10\.6$" file="^(?!(?:foundation\-1\.10\.6\.module|foundation\-1\.10\.6\.pom)$).*$" regex="true" />
+         <trust group="^androidx\.compose\.foundation$" name="^foundation$" version="^1\.11\.2$" file="^(?!(?:foundation\-1\.11\.2\.module|foundation\-1\.11\.2\.pom)$).*$" regex="true" />
+         <trust group="^androidx\.compose\.foundation$" name="^foundation\-layout$" version="^(?!(?:1\.11\.2)$).*$" regex="true" />
+         <trust group="^androidx\.compose\.foundation$" name="^foundation\-layout$" version="^1\.11\.2$" file="^(?!(?:foundation\-layout\-1\.11\.2\.module|foundation\-layout\-1\.11\.2\.pom)$).*$" regex="true" />
+         <trust group="^androidx\.compose\.material$" name="^(?!(?:material\-ripple)$).*$" regex="true" />
+         <trust group="^androidx\.compose\.material$" name="^material\-ripple$" version="^(?!(?:1\.11\.2)$).*$" regex="true" />
+         <trust group="^androidx\.compose\.material$" name="^material\-ripple$" version="^1\.11\.2$" file="^(?!(?:material\-ripple\-1\.11\.2\.module|material\-ripple\-1\.11\.2\.pom)$).*$" regex="true" />
+         <trust group="^androidx\.compose\.material3$" name="^(?!(?:material3)$).*$" regex="true" />
+         <trust group="^androidx\.compose\.material3$" name="^material3$" version="^(?!(?:1\.4\.0)$).*$" regex="true" />
+         <trust group="^androidx\.compose\.material3$" name="^material3$" version="^1\.4\.0$" file="^(?!(?:material3\-1\.4\.0\.module|material3\-1\.4\.0\.pom)$).*$" regex="true" />
+         <trust group="^androidx\.compose\.runtime$" name="^(?!(?:runtime|runtime\-annotation|runtime\-retain|runtime\-saveable)$).*$" regex="true" />
+         <trust group="^androidx\.compose\.runtime$" name="^runtime$" version="^(?!(?:1\.11\.2|1\.8\.2)$).*$" regex="true" />
+         <trust group="^androidx\.compose\.runtime$" name="^runtime$" version="^1\.11\.2$" file="^(?!(?:runtime\-1\.11\.2\.module|runtime\-1\.11\.2\.pom)$).*$" regex="true" />
+         <trust group="^androidx\.compose\.runtime$" name="^runtime$" version="^1\.8\.2$" file="^(?!(?:runtime\-1\.8\.2\.module|runtime\-1\.8\.2\.pom)$).*$" regex="true" />
+         <trust group="^androidx\.compose\.runtime$" name="^runtime\-annotation$" version="^(?!(?:1\.11\.2)$).*$" regex="true" />
+         <trust group="^androidx\.compose\.runtime$" name="^runtime\-annotation$" version="^1\.11\.2$" file="^(?!(?:runtime\-annotation\-1\.11\.2\.module|runtime\-annotation\-1\.11\.2\.pom)$).*$" regex="true" />
+         <trust group="^androidx\.compose\.runtime$" name="^runtime\-retain$" version="^(?!(?:1\.11\.2)$).*$" regex="true" />
+         <trust group="^androidx\.compose\.runtime$" name="^runtime\-retain$" version="^1\.11\.2$" file="^(?!(?:runtime\-retain\-1\.11\.2\.module|runtime\-retain\-1\.11\.2\.pom)$).*$" regex="true" />
+         <trust group="^androidx\.compose\.runtime$" name="^runtime\-saveable$" version="^(?!(?:1\.11\.2)$).*$" regex="true" />
+         <trust group="^androidx\.compose\.runtime$" name="^runtime\-saveable$" version="^1\.11\.2$" file="^(?!(?:runtime\-saveable\-1\.11\.2\.module|runtime\-saveable\-1\.11\.2\.pom)$).*$" regex="true" />
+         <trust group="^androidx\.compose\.ui$" name="^(?!(?:ui|ui\-geometry|ui\-graphics|ui\-test|ui\-test\-junit4|ui\-text|ui\-tooling|ui\-tooling\-data|ui\-tooling\-preview|ui\-unit|ui\-util|ui\-viewbinding)$).*$" regex="true" />
+         <trust group="^androidx\.compose\.ui$" name="^ui$" version="^(?!(?:1\.10\.6|1\.11\.2|1\.8\.2)$).*$" regex="true" />
+         <trust group="^androidx\.compose\.ui$" name="^ui$" version="^1\.10\.6$" file="^(?!(?:ui\-1\.10\.6\.module|ui\-1\.10\.6\.pom)$).*$" regex="true" />
+         <trust group="^androidx\.compose\.ui$" name="^ui$" version="^1\.11\.2$" file="^(?!(?:ui\-1\.11\.2\.module|ui\-1\.11\.2\.pom)$).*$" regex="true" />
+         <trust group="^androidx\.compose\.ui$" name="^ui$" version="^1\.8\.2$" file="^(?!(?:ui\-1\.8\.2\.module|ui\-1\.8\.2\.pom)$).*$" regex="true" />
+         <trust group="^androidx\.compose\.ui$" name="^ui\-geometry$" version="^(?!(?:1\.11\.2)$).*$" regex="true" />
+         <trust group="^androidx\.compose\.ui$" name="^ui\-geometry$" version="^1\.11\.2$" file="^(?!(?:ui\-geometry\-1\.11\.2\.module|ui\-geometry\-1\.11\.2\.pom)$).*$" regex="true" />
+         <trust group="^androidx\.compose\.ui$" name="^ui\-graphics$" version="^(?!(?:1\.11\.2)$).*$" regex="true" />
+         <trust group="^androidx\.compose\.ui$" name="^ui\-graphics$" version="^1\.11\.2$" file="^(?!(?:ui\-graphics\-1\.11\.2\.module|ui\-graphics\-1\.11\.2\.pom)$).*$" regex="true" />
+         <trust group="^androidx\.compose\.ui$" name="^ui\-test$" version="^(?!(?:1\.11\.2)$).*$" regex="true" />
+         <trust group="^androidx\.compose\.ui$" name="^ui\-test$" version="^1\.11\.2$" file="^(?!(?:ui\-test\-1\.11\.2\.module|ui\-test\-1\.11\.2\.pom)$).*$" regex="true" />
+         <trust group="^androidx\.compose\.ui$" name="^ui\-test\-junit4$" version="^(?!(?:1\.11\.2)$).*$" regex="true" />
+         <trust group="^androidx\.compose\.ui$" name="^ui\-test\-junit4$" version="^1\.11\.2$" file="^(?!(?:ui\-test\-junit4\-1\.11\.2\.module|ui\-test\-junit4\-1\.11\.2\.pom)$).*$" regex="true" />
+         <trust group="^androidx\.compose\.ui$" name="^ui\-text$" version="^(?!(?:1\.11\.2)$).*$" regex="true" />
+         <trust group="^androidx\.compose\.ui$" name="^ui\-text$" version="^1\.11\.2$" file="^(?!(?:ui\-text\-1\.11\.2\.module|ui\-text\-1\.11\.2\.pom)$).*$" regex="true" />
+         <trust group="^androidx\.compose\.ui$" name="^ui\-tooling$" version="^(?!(?:1\.11\.2)$).*$" regex="true" />
+         <trust group="^androidx\.compose\.ui$" name="^ui\-tooling$" version="^1\.11\.2$" file="^(?!(?:ui\-tooling\-1\.11\.2\.module|ui\-tooling\-1\.11\.2\.pom)$).*$" regex="true" />
+         <trust group="^androidx\.compose\.ui$" name="^ui\-tooling\-data$" version="^(?!(?:1\.11\.2)$).*$" regex="true" />
+         <trust group="^androidx\.compose\.ui$" name="^ui\-tooling\-data$" version="^1\.11\.2$" file="^(?!(?:ui\-tooling\-data\-1\.11\.2\.module|ui\-tooling\-data\-1\.11\.2\.pom)$).*$" regex="true" />
+         <trust group="^androidx\.compose\.ui$" name="^ui\-tooling\-preview$" version="^(?!(?:1\.11\.2)$).*$" regex="true" />
+         <trust group="^androidx\.compose\.ui$" name="^ui\-tooling\-preview$" version="^1\.11\.2$" file="^(?!(?:ui\-tooling\-preview\-1\.11\.2\.module|ui\-tooling\-preview\-1\.11\.2\.pom)$).*$" regex="true" />
+         <trust group="^androidx\.compose\.ui$" name="^ui\-unit$" version="^(?!(?:1\.11\.2)$).*$" regex="true" />
+         <trust group="^androidx\.compose\.ui$" name="^ui\-unit$" version="^1\.11\.2$" file="^(?!(?:ui\-unit\-1\.11\.2\.module|ui\-unit\-1\.11\.2\.pom)$).*$" regex="true" />
+         <trust group="^androidx\.compose\.ui$" name="^ui\-util$" version="^(?!(?:1\.11\.2)$).*$" regex="true" />
+         <trust group="^androidx\.compose\.ui$" name="^ui\-util$" version="^1\.11\.2$" file="^(?!(?:ui\-util\-1\.11\.2\.module|ui\-util\-1\.11\.2\.pom)$).*$" regex="true" />
+         <trust group="^androidx\.compose\.ui$" name="^ui\-viewbinding$" version="^(?!(?:1\.11\.2)$).*$" regex="true" />
+         <trust group="^androidx\.compose\.ui$" name="^ui\-viewbinding$" version="^1\.11\.2$" file="^(?!(?:ui\-viewbinding\-1\.11\.2\.aar|ui\-viewbinding\-1\.11\.2\.module|ui\-viewbinding\-1\.11\.2\.pom)$).*$" regex="true" />
+         <trust group="^androidx\.concurrent$" name="^(?!(?:concurrent\-futures\-ktx)$).*$" regex="true" />
+         <trust group="^androidx\.concurrent$" name="^concurrent\-futures\-ktx$" version="^(?!(?:1\.1\.0)$).*$" regex="true" />
+         <trust group="^androidx\.concurrent$" name="^concurrent\-futures\-ktx$" version="^1\.1\.0$" file="^(?!(?:concurrent\-futures\-ktx\-1\.1\.0\.module|concurrent\-futures\-ktx\-1\.1\.0\.pom)$).*$" regex="true" />
+         <trust group="^androidx\.core$" name="^(?!(?:core)$).*$" regex="true" />
+         <trust group="^androidx\.core$" name="^core$" version="^(?!(?:1\.13\.0|1\.15\.0)$).*$" regex="true" />
+         <trust group="^androidx\.core$" name="^core$" version="^1\.13\.0$" file="^(?!(?:core\-1\.13\.0\.module|core\-1\.13\.0\.pom)$).*$" regex="true" />
+         <trust group="^androidx\.core$" name="^core$" version="^1\.15\.0$" file="^(?!(?:core\-1\.15\.0\.module|core\-1\.15\.0\.pom)$).*$" regex="true" />
+         <trust group="^androidx\.customview$" name="^(?!(?:customview)$).*$" regex="true" />
+         <trust group="^androidx\.customview$" name="^customview$" version="^(?!(?:1\.1\.0)$).*$" regex="true" />
+         <trust group="^androidx\.customview$" name="^customview$" version="^1\.1\.0$" file="^(?!(?:customview\-1\.1\.0\.aar|customview\-1\.1\.0\.pom)$).*$" regex="true" />
+         <trust group="^androidx\.databinding$" name="^(?!(?:viewbinding)$).*$" regex="true" />
+         <trust group="^androidx\.databinding$" name="^viewbinding$" version="^(?!(?:8\.13\.2)$).*$" regex="true" />
+         <trust group="^androidx\.databinding$" name="^viewbinding$" version="^8\.13\.2$" file="^(?!(?:viewbinding\-8\.13\.2\.aar|viewbinding\-8\.13\.2\.module|viewbinding\-8\.13\.2\.pom)$).*$" regex="true" />
+         <trust group="^androidx\.datastore$" name="^(?!(?:datastore|datastore\-android|datastore\-core|datastore\-core\-android|datastore\-core\-okio|datastore\-core\-okio\-jvm|datastore\-preferences|datastore\-preferences\-android|datastore\-preferences\-core|datastore\-preferences\-core\-jvm|datastore\-preferences\-external\-protobuf|datastore\-preferences\-proto)$).*$" regex="true" />
+         <trust group="^androidx\.datastore$" name="^datastore$" version="^(?!(?:1\.1\.3)$).*$" regex="true" />
+         <trust group="^androidx\.datastore$" name="^datastore$" version="^1\.1\.3$" file="^(?!(?:datastore\-1\.1\.3\.module|datastore\-1\.1\.3\.pom)$).*$" regex="true" />
+         <trust group="^androidx\.datastore$" name="^datastore\-android$" version="^(?!(?:1\.1\.3)$).*$" regex="true" />
+         <trust group="^androidx\.datastore$" name="^datastore\-android$" version="^1\.1\.3$" file="^(?!(?:datastore\-android\-1\.1\.3\.module|datastore\-android\-1\.1\.3\.pom|datastore\-release\.aar)$).*$" regex="true" />
+         <trust group="^androidx\.datastore$" name="^datastore\-core$" version="^(?!(?:1\.1\.3)$).*$" regex="true" />
+         <trust group="^androidx\.datastore$" name="^datastore\-core$" version="^1\.1\.3$" file="^(?!(?:datastore\-core\-1\.1\.3\.module|datastore\-core\-1\.1\.3\.pom)$).*$" regex="true" />
+         <trust group="^androidx\.datastore$" name="^datastore\-core\-android$" version="^(?!(?:1\.1\.3)$).*$" regex="true" />
+         <trust group="^androidx\.datastore$" name="^datastore\-core\-android$" version="^1\.1\.3$" file="^(?!(?:datastore\-core\-android\-1\.1\.3\.module|datastore\-core\-android\-1\.1\.3\.pom|datastore\-core\-release\.aar)$).*$" regex="true" />
+         <trust group="^androidx\.datastore$" name="^datastore\-core\-okio$" version="^(?!(?:1\.1\.3)$).*$" regex="true" />
+         <trust group="^androidx\.datastore$" name="^datastore\-core\-okio$" version="^1\.1\.3$" file="^(?!(?:datastore\-core\-okio\-1\.1\.3\.module|datastore\-core\-okio\-1\.1\.3\.pom)$).*$" regex="true" />
+         <trust group="^androidx\.datastore$" name="^datastore\-core\-okio\-jvm$" version="^(?!(?:1\.1\.3)$).*$" regex="true" />
+         <trust group="^androidx\.datastore$" name="^datastore\-core\-okio\-jvm$" version="^1\.1\.3$" file="^(?!(?:datastore\-core\-okio\-jvm\-1\.1\.3\.jar|datastore\-core\-okio\-jvm\-1\.1\.3\.module|datastore\-core\-okio\-jvm\-1\.1\.3\.pom)$).*$" regex="true" />
+         <trust group="^androidx\.datastore$" name="^datastore\-preferences$" version="^(?!(?:1\.1\.3)$).*$" regex="true" />
+         <trust group="^androidx\.datastore$" name="^datastore\-preferences$" version="^1\.1\.3$" file="^(?!(?:datastore\-preferences\-1\.1\.3\.module|datastore\-preferences\-1\.1\.3\.pom)$).*$" regex="true" />
+         <trust group="^androidx\.datastore$" name="^datastore\-preferences\-android$" version="^(?!(?:1\.1\.3)$).*$" regex="true" />
+         <trust group="^androidx\.datastore$" name="^datastore\-preferences\-android$" version="^1\.1\.3$" file="^(?!(?:datastore\-preferences\-android\-1\.1\.3\.module|datastore\-preferences\-android\-1\.1\.3\.pom|datastore\-preferences\-release\.aar)$).*$" regex="true" />
+         <trust group="^androidx\.datastore$" name="^datastore\-preferences\-core$" version="^(?!(?:1\.1\.3)$).*$" regex="true" />
+         <trust group="^androidx\.datastore$" name="^datastore\-preferences\-core$" version="^1\.1\.3$" file="^(?!(?:datastore\-preferences\-core\-1\.1\.3\.module|datastore\-preferences\-core\-1\.1\.3\.pom)$).*$" regex="true" />
+         <trust group="^androidx\.datastore$" name="^datastore\-preferences\-core\-jvm$" version="^(?!(?:1\.1\.3)$).*$" regex="true" />
+         <trust group="^androidx\.datastore$" name="^datastore\-preferences\-core\-jvm$" version="^1\.1\.3$" file="^(?!(?:datastore\-preferences\-core\-jvm\-1\.1\.3\.jar|datastore\-preferences\-core\-jvm\-1\.1\.3\.module|datastore\-preferences\-core\-jvm\-1\.1\.3\.pom)$).*$" regex="true" />
+         <trust group="^androidx\.datastore$" name="^datastore\-preferences\-external\-protobuf$" version="^(?!(?:1\.1\.3)$).*$" regex="true" />
+         <trust group="^androidx\.datastore$" name="^datastore\-preferences\-external\-protobuf$" version="^1\.1\.3$" file="^(?!(?:datastore\-preferences\-external\-protobuf\-1\.1\.3\.jar|datastore\-preferences\-external\-protobuf\-1\.1\.3\.module|datastore\-preferences\-external\-protobuf\-1\.1\.3\.pom)$).*$" regex="true" />
+         <trust group="^androidx\.datastore$" name="^datastore\-preferences\-proto$" version="^(?!(?:1\.1\.3)$).*$" regex="true" />
+         <trust group="^androidx\.datastore$" name="^datastore\-preferences\-proto$" version="^1\.1\.3$" file="^(?!(?:datastore\-preferences\-proto\-1\.1\.3\.jar|datastore\-preferences\-proto\-1\.1\.3\.module|datastore\-preferences\-proto\-1\.1\.3\.pom)$).*$" regex="true" />
+         <trust group="^androidx\.drawerlayout$" name="^(?!(?:drawerlayout)$).*$" regex="true" />
+         <trust group="^androidx\.drawerlayout$" name="^drawerlayout$" version="^(?!(?:1\.1\.1)$).*$" regex="true" />
+         <trust group="^androidx\.drawerlayout$" name="^drawerlayout$" version="^1\.1\.1$" file="^(?!(?:drawerlayout\-1\.1\.1\.aar|drawerlayout\-1\.1\.1\.pom)$).*$" regex="true" />
+         <trust group="^androidx\.dynamicanimation$" name="^(?!(?:dynamicanimation)$).*$" regex="true" />
+         <trust group="^androidx\.dynamicanimation$" name="^dynamicanimation$" version="^(?!(?:1\.1\.0)$).*$" regex="true" />
+         <trust group="^androidx\.dynamicanimation$" name="^dynamicanimation$" version="^1\.1\.0$" file="^(?!(?:dynamicanimation\-1\.1\.0\.aar|dynamicanimation\-1\.1\.0\.module|dynamicanimation\-1\.1\.0\.pom)$).*$" regex="true" />
+         <trust group="^androidx\.emoji2$" name="^(?!(?:emoji2|emoji2\-views\-helper)$).*$" regex="true" />
+         <trust group="^androidx\.emoji2$" name="^emoji2$" version="^(?!(?:1\.3\.0)$).*$" regex="true" />
+         <trust group="^androidx\.emoji2$" name="^emoji2$" version="^1\.3\.0$" file="^(?!(?:emoji2\-1\.3\.0\.module|emoji2\-1\.3\.0\.pom)$).*$" regex="true" />
+         <trust group="^androidx\.emoji2$" name="^emoji2\-views\-helper$" version="^(?!(?:1\.2\.0)$).*$" regex="true" />
+         <trust group="^androidx\.emoji2$" name="^emoji2\-views\-helper$" version="^1\.2\.0$" file="^(?!(?:emoji2\-views\-helper\-1\.2\.0\.module|emoji2\-views\-helper\-1\.2\.0\.pom)$).*$" regex="true" />
+         <trust group="^androidx\.fragment$" name="^(?!(?:fragment|fragment\-ktx)$).*$" regex="true" />
+         <trust group="^androidx\.fragment$" name="^fragment$" version="^(?!(?:1\.8\.9)$).*$" regex="true" />
+         <trust group="^androidx\.fragment$" name="^fragment$" version="^1\.8\.9$" file="^(?!(?:fragment\-1\.8\.9\.aar|fragment\-1\.8\.9\.module|fragment\-1\.8\.9\.pom)$).*$" regex="true" />
+         <trust group="^androidx\.fragment$" name="^fragment\-ktx$" version="^(?!(?:1\.8\.9)$).*$" regex="true" />
+         <trust group="^androidx\.fragment$" name="^fragment\-ktx$" version="^1\.8\.9$" file="^(?!(?:fragment\-ktx\-1\.8\.9\.aar|fragment\-ktx\-1\.8\.9\.module|fragment\-ktx\-1\.8\.9\.pom)$).*$" regex="true" />
+         <trust group="^androidx\.lifecycle$" name="^(?!(?:lifecycle\-common|lifecycle\-livedata|lifecycle\-livedata\-core|lifecycle\-livedata\-ktx|lifecycle\-runtime|lifecycle\-runtime\-compose|lifecycle\-runtime\-ktx|lifecycle\-viewmodel|lifecycle\-viewmodel\-compose|lifecycle\-viewmodel\-savedstate)$).*$" regex="true" />
+         <trust group="^androidx\.lifecycle$" name="^lifecycle\-common$" version="^(?!(?:2\.1\.0|2\.10\.0|2\.3\.1|2\.5\.1)$).*$" regex="true" />
+         <trust group="^androidx\.lifecycle$" name="^lifecycle\-common$" version="^2\.1\.0$" file="^(?!(?:lifecycle\-common\-2\.1\.0\.pom)$).*$" regex="true" />
+         <trust group="^androidx\.lifecycle$" name="^lifecycle\-common$" version="^2\.10\.0$" file="^(?!(?:lifecycle\-common\-2\.10\.0\.module|lifecycle\-common\-2\.10\.0\.pom)$).*$" regex="true" />
+         <trust group="^androidx\.lifecycle$" name="^lifecycle\-common$" version="^2\.3\.1$" file="^(?!(?:lifecycle\-common\-2\.3\.1\.module|lifecycle\-common\-2\.3\.1\.pom)$).*$" regex="true" />
+         <trust group="^androidx\.lifecycle$" name="^lifecycle\-common$" version="^2\.5\.1$" file="^(?!(?:lifecycle\-common\-2\.5\.1\.module|lifecycle\-common\-2\.5\.1\.pom)$).*$" regex="true" />
+         <trust group="^androidx\.lifecycle$" name="^lifecycle\-livedata$" version="^(?!(?:2\.1\.0|2\.3\.1)$).*$" regex="true" />
+         <trust group="^androidx\.lifecycle$" name="^lifecycle\-livedata$" version="^2\.1\.0$" file="^(?!(?:lifecycle\-livedata\-2\.1\.0\.pom)$).*$" regex="true" />
+         <trust group="^androidx\.lifecycle$" name="^lifecycle\-livedata$" version="^2\.3\.1$" file="^(?!(?:lifecycle\-livedata\-2\.3\.1\.module|lifecycle\-livedata\-2\.3\.1\.pom)$).*$" regex="true" />
+         <trust group="^androidx\.lifecycle$" name="^lifecycle\-livedata\-core$" version="^(?!(?:2\.3\.1)$).*$" regex="true" />
+         <trust group="^androidx\.lifecycle$" name="^lifecycle\-livedata\-core$" version="^2\.3\.1$" file="^(?!(?:lifecycle\-livedata\-core\-2\.3\.1\.module|lifecycle\-livedata\-core\-2\.3\.1\.pom)$).*$" regex="true" />
+         <trust group="^androidx\.lifecycle$" name="^lifecycle\-livedata\-ktx$" version="^(?!(?:2\.10\.0)$).*$" regex="true" />
+         <trust group="^androidx\.lifecycle$" name="^lifecycle\-livedata\-ktx$" version="^2\.10\.0$" file="^(?!(?:lifecycle\-livedata\-ktx\-2\.10\.0\.aar|lifecycle\-livedata\-ktx\-2\.10\.0\.module|lifecycle\-livedata\-ktx\-2\.10\.0\.pom)$).*$" regex="true" />
+         <trust group="^androidx\.lifecycle$" name="^lifecycle\-runtime$" version="^(?!(?:2\.10\.0|2\.6\.1)$).*$" regex="true" />
+         <trust group="^androidx\.lifecycle$" name="^lifecycle\-runtime$" version="^2\.10\.0$" file="^(?!(?:lifecycle\-runtime\-2\.10\.0\.module|lifecycle\-runtime\-2\.10\.0\.pom)$).*$" regex="true" />
+         <trust group="^androidx\.lifecycle$" name="^lifecycle\-runtime$" version="^2\.6\.1$" file="^(?!(?:lifecycle\-runtime\-2\.6\.1\.module|lifecycle\-runtime\-2\.6\.1\.pom)$).*$" regex="true" />
+         <trust group="^androidx\.lifecycle$" name="^lifecycle\-runtime\-compose$" version="^(?!(?:2\.10\.0)$).*$" regex="true" />
+         <trust group="^androidx\.lifecycle$" name="^lifecycle\-runtime\-compose$" version="^2\.10\.0$" file="^(?!(?:lifecycle\-runtime\-compose\-2\.10\.0\.module|lifecycle\-runtime\-compose\-2\.10\.0\.pom)$).*$" regex="true" />
+         <trust group="^androidx\.lifecycle$" name="^lifecycle\-runtime\-ktx$" version="^(?!(?:2\.10\.0)$).*$" regex="true" />
+         <trust group="^androidx\.lifecycle$" name="^lifecycle\-runtime\-ktx$" version="^2\.10\.0$" file="^(?!(?:lifecycle\-runtime\-ktx\-2\.10\.0\.module|lifecycle\-runtime\-ktx\-2\.10\.0\.pom)$).*$" regex="true" />
+         <trust group="^androidx\.lifecycle$" name="^lifecycle\-viewmodel$" version="^(?!(?:2\.6\.1)$).*$" regex="true" />
+         <trust group="^androidx\.lifecycle$" name="^lifecycle\-viewmodel$" version="^2\.6\.1$" file="^(?!(?:lifecycle\-viewmodel\-2\.6\.1\.module|lifecycle\-viewmodel\-2\.6\.1\.pom)$).*$" regex="true" />
+         <trust group="^androidx\.lifecycle$" name="^lifecycle\-viewmodel\-compose$" version="^(?!(?:2\.10\.0|2\.9\.1)$).*$" regex="true" />
+         <trust group="^androidx\.lifecycle$" name="^lifecycle\-viewmodel\-compose$" version="^2\.10\.0$" file="^(?!(?:lifecycle\-viewmodel\-compose\-2\.10\.0\.module|lifecycle\-viewmodel\-compose\-2\.10\.0\.pom)$).*$" regex="true" />
+         <trust group="^androidx\.lifecycle$" name="^lifecycle\-viewmodel\-compose$" version="^2\.9\.1$" file="^(?!(?:lifecycle\-viewmodel\-compose\-2\.9\.1\.module|lifecycle\-viewmodel\-compose\-2\.9\.1\.pom)$).*$" regex="true" />
+         <trust group="^androidx\.lifecycle$" name="^lifecycle\-viewmodel\-savedstate$" version="^(?!(?:2\.5\.1)$).*$" regex="true" />
+         <trust group="^androidx\.lifecycle$" name="^lifecycle\-viewmodel\-savedstate$" version="^2\.5\.1$" file="^(?!(?:lifecycle\-viewmodel\-savedstate\-2\.5\.1\.module|lifecycle\-viewmodel\-savedstate\-2\.5\.1\.pom)$).*$" regex="true" />
+         <trust group="^androidx\.navigationevent$" name="^(?!(?:navigationevent|navigationevent\-android|navigationevent\-compose|navigationevent\-compose\-android)$).*$" regex="true" />
+         <trust group="^androidx\.navigationevent$" name="^navigationevent$" version="^(?!(?:1\.0\.2)$).*$" regex="true" />
+         <trust group="^androidx\.navigationevent$" name="^navigationevent$" version="^1\.0\.2$" file="^(?!(?:navigationevent\-1\.0\.2\.module|navigationevent\-1\.0\.2\.pom)$).*$" regex="true" />
+         <trust group="^androidx\.navigationevent$" name="^navigationevent\-android$" version="^(?!(?:1\.0\.2)$).*$" regex="true" />
+         <trust group="^androidx\.navigationevent$" name="^navigationevent\-android$" version="^1\.0\.2$" file="^(?!(?:navigationevent\-android\-1\.0\.2\.module|navigationevent\-android\-1\.0\.2\.pom|navigationevent\.aar)$).*$" regex="true" />
+         <trust group="^androidx\.navigationevent$" name="^navigationevent\-compose$" version="^(?!(?:1\.0\.2)$).*$" regex="true" />
+         <trust group="^androidx\.navigationevent$" name="^navigationevent\-compose$" version="^1\.0\.2$" file="^(?!(?:navigationevent\-compose\-1\.0\.2\.module|navigationevent\-compose\-1\.0\.2\.pom)$).*$" regex="true" />
+         <trust group="^androidx\.navigationevent$" name="^navigationevent\-compose\-android$" version="^(?!(?:1\.0\.2)$).*$" regex="true" />
+         <trust group="^androidx\.navigationevent$" name="^navigationevent\-compose\-android$" version="^1\.0\.2$" file="^(?!(?:navigationevent\-compose\-android\-1\.0\.2\.module|navigationevent\-compose\-android\-1\.0\.2\.pom|navigationevent\-compose\.aar)$).*$" regex="true" />
+         <trust group="^androidx\.profileinstaller$" name="^(?!(?:profileinstaller)$).*$" regex="true" />
+         <trust group="^androidx\.profileinstaller$" name="^profileinstaller$" version="^(?!(?:1\.3\.1)$).*$" regex="true" />
+         <trust group="^androidx\.profileinstaller$" name="^profileinstaller$" version="^1\.3\.1$" file="^(?!(?:profileinstaller\-1\.3\.1\.module|profileinstaller\-1\.3\.1\.pom)$).*$" regex="true" />
+         <trust group="^androidx\.recyclerview$" name="^(?!(?:recyclerview)$).*$" regex="true" />
+         <trust group="^androidx\.recyclerview$" name="^recyclerview$" version="^(?!(?:1\.4\.0)$).*$" regex="true" />
+         <trust group="^androidx\.recyclerview$" name="^recyclerview$" version="^1\.4\.0$" file="^(?!(?:recyclerview\-1\.4\.0\.aar|recyclerview\-1\.4\.0\.module|recyclerview\-1\.4\.0\.pom)$).*$" regex="true" />
+         <trust group="^androidx\.savedstate$" name="^(?!(?:savedstate|savedstate\-compose|savedstate\-compose\-android|savedstate\-ktx)$).*$" regex="true" />
+         <trust group="^androidx\.savedstate$" name="^savedstate$" version="^(?!(?:1\.2\.1|1\.3\.0)$).*$" regex="true" />
+         <trust group="^androidx\.savedstate$" name="^savedstate$" version="^1\.2\.1$" file="^(?!(?:savedstate\-1\.2\.1\.module|savedstate\-1\.2\.1\.pom)$).*$" regex="true" />
+         <trust group="^androidx\.savedstate$" name="^savedstate$" version="^1\.3\.0$" file="^(?!(?:savedstate\-1\.3\.0\.module|savedstate\-1\.3\.0\.pom)$).*$" regex="true" />
+         <trust group="^androidx\.savedstate$" name="^savedstate\-compose$" version="^(?!(?:1\.3\.0|1\.3\.1|1\.3\.2|1\.4\.0)$).*$" regex="true" />
+         <trust group="^androidx\.savedstate$" name="^savedstate\-compose$" version="^1\.3\.0$" file="^(?!(?:savedstate\-compose\-1\.3\.0\.module|savedstate\-compose\-1\.3\.0\.pom)$).*$" regex="true" />
+         <trust group="^androidx\.savedstate$" name="^savedstate\-compose$" version="^1\.3\.1$" file="^(?!(?:savedstate\-compose\-1\.3\.1\.module|savedstate\-compose\-1\.3\.1\.pom)$).*$" regex="true" />
+         <trust group="^androidx\.savedstate$" name="^savedstate\-compose$" version="^1\.3\.2$" file="^(?!(?:savedstate\-compose\-1\.3\.2\.module|savedstate\-compose\-1\.3\.2\.pom)$).*$" regex="true" />
+         <trust group="^androidx\.savedstate$" name="^savedstate\-compose$" version="^1\.4\.0$" file="^(?!(?:savedstate\-compose\-1\.4\.0\.module|savedstate\-compose\-1\.4\.0\.pom)$).*$" regex="true" />
+         <trust group="^androidx\.savedstate$" name="^savedstate\-compose\-android$" version="^(?!(?:1\.3\.0)$).*$" regex="true" />
+         <trust group="^androidx\.savedstate$" name="^savedstate\-compose\-android$" version="^1\.3\.0$" file="^(?!(?:savedstate\-compose\-android\-1\.3\.0\.module|savedstate\-compose\-android\-1\.3\.0\.pom)$).*$" regex="true" />
+         <trust group="^androidx\.savedstate$" name="^savedstate\-ktx$" version="^(?!(?:1\.2\.1|1\.3\.1)$).*$" regex="true" />
+         <trust group="^androidx\.savedstate$" name="^savedstate\-ktx$" version="^1\.2\.1$" file="^(?!(?:savedstate\-ktx\-1\.2\.1\.module|savedstate\-ktx\-1\.2\.1\.pom)$).*$" regex="true" />
+         <trust group="^androidx\.savedstate$" name="^savedstate\-ktx$" version="^1\.3\.1$" file="^(?!(?:savedstate\-ktx\-1\.3\.1\.module|savedstate\-ktx\-1\.3\.1\.pom)$).*$" regex="true" />
+         <trust group="^androidx\.transition$" name="^(?!(?:transition)$).*$" regex="true" />
+         <trust group="^androidx\.transition$" name="^transition$" version="^(?!(?:1\.5\.0)$).*$" regex="true" />
+         <trust group="^androidx\.transition$" name="^transition$" version="^1\.5\.0$" file="^(?!(?:transition\-1\.5\.0\.module|transition\-1\.5\.0\.pom)$).*$" regex="true" />
+         <trust group="^androidx\.viewpager2$" name="^(?!(?:viewpager2)$).*$" regex="true" />
+         <trust group="^androidx\.viewpager2$" name="^viewpager2$" version="^(?!(?:1\.1\.0\-beta02)$).*$" regex="true" />
+         <trust group="^androidx\.viewpager2$" name="^viewpager2$" version="^1\.1\.0\-beta02$" file="^(?!(?:viewpager2\-1\.1\.0\-beta02\.aar|viewpager2\-1\.1\.0\-beta02\.module|viewpager2\-1\.1\.0\-beta02\.pom)$).*$" regex="true" />
+         <trust group="^androidx\.window$" name="^(?!(?:window\-core|window\-core\-android)$).*$" regex="true" />
+         <trust group="^androidx\.window$" name="^window\-core$" version="^(?!(?:1\.4\.0|1\.5\.0)$).*$" regex="true" />
+         <trust group="^androidx\.window$" name="^window\-core$" version="^1\.4\.0$" file="^(?!(?:window\-core\-1\.4\.0\.module|window\-core\-1\.4\.0\.pom)$).*$" regex="true" />
+         <trust group="^androidx\.window$" name="^window\-core$" version="^1\.5\.0$" file="^(?!(?:window\-core\-1\.5\.0\.module|window\-core\-1\.5\.0\.pom)$).*$" regex="true" />
+         <trust group="^androidx\.window$" name="^window\-core\-android$" version="^(?!(?:1\.4\.0)$).*$" regex="true" />
+         <trust group="^androidx\.window$" name="^window\-core\-android$" version="^1\.4\.0$" file="^(?!(?:window\-core\-android\-1\.4\.0\.module|window\-core\-android\-1\.4\.0\.pom)$).*$" regex="true" />
+         <trust group="^com\.google\.android\.datatransport$" name="^(?!(?:transport\-api|transport\-backend\-cct|transport\-runtime)$).*$" regex="true" />
+         <trust group="^com\.google\.android\.datatransport$" name="^transport\-api$" version="^(?!(?:3\.1\.0)$).*$" regex="true" />
+         <trust group="^com\.google\.android\.datatransport$" name="^transport\-api$" version="^3\.1\.0$" file="^(?!(?:transport\-api\-3\.1\.0\.aar|transport\-api\-3\.1\.0\.pom)$).*$" regex="true" />
+         <trust group="^com\.google\.android\.datatransport$" name="^transport\-backend\-cct$" version="^(?!(?:3\.1\.9)$).*$" regex="true" />
+         <trust group="^com\.google\.android\.datatransport$" name="^transport\-backend\-cct$" version="^3\.1\.9$" file="^(?!(?:transport\-backend\-cct\-3\.1\.9\.aar|transport\-backend\-cct\-3\.1\.9\.pom)$).*$" regex="true" />
+         <trust group="^com\.google\.android\.datatransport$" name="^transport\-runtime$" version="^(?!(?:3\.1\.9)$).*$" regex="true" />
+         <trust group="^com\.google\.android\.datatransport$" name="^transport\-runtime$" version="^3\.1\.9$" file="^(?!(?:transport\-runtime\-3\.1\.9\.aar|transport\-runtime\-3\.1\.9\.pom)$).*$" regex="true" />
+         <trust group="^com\.google\.android\.gms$" name="^(?!(?:play\-services\-basement|play\-services\-cloud\-messaging|play\-services\-stats)$).*$" regex="true" />
+         <trust group="^com\.google\.android\.gms$" name="^play\-services\-basement$" version="^(?!(?:18\.4\.0|18\.5\.0)$).*$" regex="true" />
+         <trust group="^com\.google\.android\.gms$" name="^play\-services\-basement$" version="^18\.4\.0$" file="^(?!(?:play\-services\-basement\-18\.4\.0\.pom)$).*$" regex="true" />
+         <trust group="^com\.google\.android\.gms$" name="^play\-services\-basement$" version="^18\.5\.0$" file="^(?!(?:play\-services\-basement\-18\.5\.0\.pom)$).*$" regex="true" />
+         <trust group="^com\.google\.android\.gms$" name="^play\-services\-cloud\-messaging$" version="^(?!(?:17\.2\.0)$).*$" regex="true" />
+         <trust group="^com\.google\.android\.gms$" name="^play\-services\-cloud\-messaging$" version="^17\.2\.0$" file="^(?!(?:play\-services\-cloud\-messaging\-17\.2\.0\.aar|play\-services\-cloud\-messaging\-17\.2\.0\.pom)$).*$" regex="true" />
+         <trust group="^com\.google\.android\.gms$" name="^play\-services\-stats$" version="^(?!(?:17\.0\.2)$).*$" regex="true" />
+         <trust group="^com\.google\.android\.gms$" name="^play\-services\-stats$" version="^17\.0\.2$" file="^(?!(?:play\-services\-stats\-17\.0\.2\.aar|play\-services\-stats\-17\.0\.2\.pom)$).*$" regex="true" />
+         <trust group="^com\.google\.errorprone$" name="^(?!(?:error_prone_annotations|error_prone_parent)$).*$" regex="true" />
+         <trust group="^com\.google\.errorprone$" name="^error_prone_annotations$" version="^(?!(?:2\.18\.0|2\.26\.0|2\.28\.0|2\.3\.1)$).*$" regex="true" />
+         <trust group="^com\.google\.errorprone$" name="^error_prone_annotations$" version="^2\.18\.0$" file="^(?!(?:error_prone_annotations\-2\.18\.0\.pom)$).*$" regex="true" />
+         <trust group="^com\.google\.errorprone$" name="^error_prone_annotations$" version="^2\.26\.0$" file="^(?!(?:error_prone_annotations\-2\.26\.0\.jar|error_prone_annotations\-2\.26\.0\.pom)$).*$" regex="true" />
+         <trust group="^com\.google\.errorprone$" name="^error_prone_annotations$" version="^2\.28\.0$" file="^(?!(?:error_prone_annotations\-2\.28\.0\.jar|error_prone_annotations\-2\.28\.0\.pom)$).*$" regex="true" />
+         <trust group="^com\.google\.errorprone$" name="^error_prone_annotations$" version="^2\.3\.1$" file="^(?!(?:error_prone_annotations\-2\.3\.1\.pom)$).*$" regex="true" />
+         <trust group="^com\.google\.errorprone$" name="^error_prone_parent$" version="^(?!(?:2\.18\.0|2\.23\.0|2\.26\.0|2\.27\.0|2\.28\.0|2\.3\.1|2\.30\.0)$).*$" regex="true" />
+         <trust group="^com\.google\.errorprone$" name="^error_prone_parent$" version="^2\.18\.0$" file="^(?!(?:error_prone_parent\-2\.18\.0\.pom)$).*$" regex="true" />
+         <trust group="^com\.google\.errorprone$" name="^error_prone_parent$" version="^2\.23\.0$" file="^(?!(?:error_prone_parent\-2\.23\.0\.pom)$).*$" regex="true" />
+         <trust group="^com\.google\.errorprone$" name="^error_prone_parent$" version="^2\.26\.0$" file="^(?!(?:error_prone_parent\-2\.26\.0\.pom)$).*$" regex="true" />
+         <trust group="^com\.google\.errorprone$" name="^error_prone_parent$" version="^2\.27\.0$" file="^(?!(?:error_prone_parent\-2\.27\.0\.pom)$).*$" regex="true" />
+         <trust group="^com\.google\.errorprone$" name="^error_prone_parent$" version="^2\.28\.0$" file="^(?!(?:error_prone_parent\-2\.28\.0\.pom)$).*$" regex="true" />
+         <trust group="^com\.google\.errorprone$" name="^error_prone_parent$" version="^2\.3\.1$" file="^(?!(?:error_prone_parent\-2\.3\.1\.pom)$).*$" regex="true" />
+         <trust group="^com\.google\.errorprone$" name="^error_prone_parent$" version="^2\.30\.0$" file="^(?!(?:error_prone_parent\-2\.30\.0\.pom)$).*$" regex="true" />
+         <trust group="^com\.google\.firebase$" name="^(?!(?:firebase\-annotations|firebase\-bom|firebase\-common|firebase\-components|firebase\-datatransport|firebase\-iid\-interop|firebase\-installations|firebase\-installations\-interop|firebase\-measurement\-connector|firebase\-messaging)$).*$" regex="true" />
+         <trust group="^com\.google\.firebase$" name="^firebase\-annotations$" version="^(?!(?:17\.0\.0)$).*$" regex="true" />
+         <trust group="^com\.google\.firebase$" name="^firebase\-annotations$" version="^17\.0\.0$" file="^(?!(?:firebase\-annotations\-17\.0\.0\.jar|firebase\-annotations\-17\.0\.0\.module|firebase\-annotations\-17\.0\.0\.pom)$).*$" regex="true" />
+         <trust group="^com\.google\.firebase$" name="^firebase\-bom$" version="^(?!(?:34\.0\.0)$).*$" regex="true" />
+         <trust group="^com\.google\.firebase$" name="^firebase\-bom$" version="^34\.0\.0$" file="^(?!(?:firebase\-bom\-34\.0\.0\.pom)$).*$" regex="true" />
+         <trust group="^com\.google\.firebase$" name="^firebase\-common$" version="^(?!(?:22\.0\.0)$).*$" regex="true" />
+         <trust group="^com\.google\.firebase$" name="^firebase\-common$" version="^22\.0\.0$" file="^(?!(?:firebase\-common\-22\.0\.0\.aar|firebase\-common\-22\.0\.0\.pom)$).*$" regex="true" />
+         <trust group="^com\.google\.firebase$" name="^firebase\-components$" version="^(?!(?:19\.0\.0)$).*$" regex="true" />
+         <trust group="^com\.google\.firebase$" name="^firebase\-components$" version="^19\.0\.0$" file="^(?!(?:firebase\-components\-19\.0\.0\.aar|firebase\-components\-19\.0\.0\.pom)$).*$" regex="true" />
+         <trust group="^com\.google\.firebase$" name="^firebase\-datatransport$" version="^(?!(?:18\.2\.0)$).*$" regex="true" />
+         <trust group="^com\.google\.firebase$" name="^firebase\-datatransport$" version="^18\.2\.0$" file="^(?!(?:firebase\-datatransport\-18\.2\.0\.aar|firebase\-datatransport\-18\.2\.0\.pom)$).*$" regex="true" />
+         <trust group="^com\.google\.firebase$" name="^firebase\-iid\-interop$" version="^(?!(?:17\.1\.0)$).*$" regex="true" />
+         <trust group="^com\.google\.firebase$" name="^firebase\-iid\-interop$" version="^17\.1\.0$" file="^(?!(?:firebase\-iid\-interop\-17\.1\.0\.aar|firebase\-iid\-interop\-17\.1\.0\.pom)$).*$" regex="true" />
+         <trust group="^com\.google\.firebase$" name="^firebase\-installations$" version="^(?!(?:19\.0\.0)$).*$" regex="true" />
+         <trust group="^com\.google\.firebase$" name="^firebase\-installations$" version="^19\.0\.0$" file="^(?!(?:firebase\-installations\-19\.0\.0\.aar|firebase\-installations\-19\.0\.0\.pom)$).*$" regex="true" />
+         <trust group="^com\.google\.firebase$" name="^firebase\-installations\-interop$" version="^(?!(?:17\.1\.0|17\.1\.1)$).*$" regex="true" />
+         <trust group="^com\.google\.firebase$" name="^firebase\-installations\-interop$" version="^17\.1\.0$" file="^(?!(?:firebase\-installations\-interop\-17\.1\.0\.pom)$).*$" regex="true" />
+         <trust group="^com\.google\.firebase$" name="^firebase\-installations\-interop$" version="^17\.1\.1$" file="^(?!(?:firebase\-installations\-interop\-17\.1\.1\.aar|firebase\-installations\-interop\-17\.1\.1\.pom)$).*$" regex="true" />
+         <trust group="^com\.google\.firebase$" name="^firebase\-measurement\-connector$" version="^(?!(?:19\.0\.0)$).*$" regex="true" />
+         <trust group="^com\.google\.firebase$" name="^firebase\-measurement\-connector$" version="^19\.0\.0$" file="^(?!(?:firebase\-measurement\-connector\-19\.0\.0\.aar|firebase\-measurement\-connector\-19\.0\.0\.pom)$).*$" regex="true" />
+         <trust group="^com\.google\.firebase$" name="^firebase\-messaging$" version="^(?!(?:25\.0\.0)$).*$" regex="true" />
+         <trust group="^com\.google\.firebase$" name="^firebase\-messaging$" version="^25\.0\.0$" file="^(?!(?:firebase\-messaging\-25\.0\.0\.aar|firebase\-messaging\-25\.0\.0\.pom)$).*$" regex="true" />
+         <trust group="^com\.google\.guava$" name="^(?!(?:failureaccess|guava|guava\-parent|listenablefuture)$).*$" regex="true" />
+         <trust group="^com\.google\.guava$" name="^failureaccess$" version="^(?!(?:1\.0\.1)$).*$" regex="true" />
+         <trust group="^com\.google\.guava$" name="^failureaccess$" version="^1\.0\.1$" file="^(?!(?:failureaccess\-1\.0\.1\.jar|failureaccess\-1\.0\.1\.pom)$).*$" regex="true" />
+         <trust group="^com\.google\.guava$" name="^guava$" version="^(?!(?:32\.0\.1\-jre)$).*$" regex="true" />
+         <trust group="^com\.google\.guava$" name="^guava$" version="^32\.0\.1\-jre$" file="^(?!(?:guava\-32\.0\.1\-jre\.jar|guava\-32\.0\.1\-jre\.pom)$).*$" regex="true" />
+         <trust group="^com\.google\.guava$" name="^guava\-parent$" version="^(?!(?:26\.0\-android|32\.0\.1\-jre|33\.0\.0\-android|33\.0\.0\-jre|33\.3\.1\-jre)$).*$" regex="true" />
+         <trust group="^com\.google\.guava$" name="^guava\-parent$" version="^26\.0\-android$" file="^(?!(?:guava\-parent\-26\.0\-android\.pom)$).*$" regex="true" />
+         <trust group="^com\.google\.guava$" name="^guava\-parent$" version="^32\.0\.1\-jre$" file="^(?!(?:guava\-parent\-32\.0\.1\-jre\.pom)$).*$" regex="true" />
+         <trust group="^com\.google\.guava$" name="^guava\-parent$" version="^33\.0\.0\-android$" file="^(?!(?:guava\-parent\-33\.0\.0\-android\.pom)$).*$" regex="true" />
+         <trust group="^com\.google\.guava$" name="^guava\-parent$" version="^33\.0\.0\-jre$" file="^(?!(?:guava\-parent\-33\.0\.0\-jre\.pom)$).*$" regex="true" />
+         <trust group="^com\.google\.guava$" name="^guava\-parent$" version="^33\.3\.1\-jre$" file="^(?!(?:guava\-parent\-33\.3\.1\-jre\.pom)$).*$" regex="true" />
+         <trust group="^com\.google\.guava$" name="^listenablefuture$" version="^(?!(?:1\.0)$).*$" regex="true" />
+         <trust group="^com\.google\.guava$" name="^listenablefuture$" version="^1\.0$" file="^(?!(?:listenablefuture\-1\.0\.pom)$).*$" regex="true" />
+         <trust group="^com\.squareup\.okio$" name="^(?!(?:okio)$).*$" regex="true" />
+         <trust group="^com\.squareup\.okio$" name="^okio$" version="^(?!(?:2\.8\.0)$).*$" regex="true" />
+         <trust group="^com\.squareup\.okio$" name="^okio$" version="^2\.8\.0$" file="^(?!(?:okio\-2\.8\.0\.module|okio\-2\.8\.0\.pom|okio\-jvm\-2\.8\.0\.jar)$).*$" regex="true" />
+         <trust group="^org\.checkerframework$" name="^(?!(?:checker\-qual)$).*$" regex="true" />
+         <trust group="^org\.checkerframework$" name="^checker\-qual$" version="^(?!(?:2\.5\.8|3\.33\.0)$).*$" regex="true" />
+         <trust group="^org\.checkerframework$" name="^checker\-qual$" version="^2\.5\.8$" file="^(?!(?:checker\-qual\-2\.5\.8\.pom)$).*$" regex="true" />
+         <trust group="^org\.checkerframework$" name="^checker\-qual$" version="^3\.33\.0$" file="^(?!(?:checker\-qual\-3\.33\.0\.jar|checker\-qual\-3\.33\.0\.module|checker\-qual\-3\.33\.0\.pom)$).*$" regex="true" />
+         <trust group="^org\.hamcrest$" name="^(?!(?:hamcrest\-parent)$).*$" regex="true" />
+         <trust group="^org\.hamcrest$" name="^hamcrest\-parent$" version="^(?!(?:1\.3)$).*$" regex="true" />
+         <trust group="^org\.hamcrest$" name="^hamcrest\-parent$" version="^1\.3$" file="^(?!(?:hamcrest\-parent\-1\.3\.pom)$).*$" regex="true" />
+         <trust group="^org\.jetbrains\.kotlin$" name="^(?!(?:kotlin\-android\-extensions\-runtime|kotlin\-parcelize\-runtime|kotlin\-stdlib|kotlin\-stdlib\-common|kotlin\-stdlib\-jdk7|kotlin\-stdlib\-jdk8)$).*$" regex="true" />
+         <trust group="^org\.jetbrains\.kotlin$" name="^kotlin\-android\-extensions\-runtime$" version="^(?!(?:1\.9\.22)$).*$" regex="true" />
+         <trust group="^org\.jetbrains\.kotlin$" name="^kotlin\-android\-extensions\-runtime$" version="^1\.9\.22$" file="^(?!(?:kotlin\-android\-extensions\-runtime\-1\.9\.22\.jar|kotlin\-android\-extensions\-runtime\-1\.9\.22\.pom)$).*$" regex="true" />
+         <trust group="^org\.jetbrains\.kotlin$" name="^kotlin\-parcelize\-runtime$" version="^(?!(?:1\.9\.22|2\.2\.21)$).*$" regex="true" />
+         <trust group="^org\.jetbrains\.kotlin$" name="^kotlin\-parcelize\-runtime$" version="^1\.9\.22$" file="^(?!(?:kotlin\-parcelize\-runtime\-1\.9\.22\.jar|kotlin\-parcelize\-runtime\-1\.9\.22\.pom)$).*$" regex="true" />
+         <trust group="^org\.jetbrains\.kotlin$" name="^kotlin\-parcelize\-runtime$" version="^2\.2\.21$" file="^(?!(?:kotlin\-parcelize\-runtime\-2\.2\.21\.jar|kotlin\-parcelize\-runtime\-2\.2\.21\.pom)$).*$" regex="true" />
+         <trust group="^org\.jetbrains\.kotlin$" name="^kotlin\-stdlib$" version="^(?!(?:1\.8\.21|1\.9\.0|2\.1\.21)$).*$" regex="true" />
+         <trust group="^org\.jetbrains\.kotlin$" name="^kotlin\-stdlib$" version="^1\.8\.21$" file="^(?!(?:kotlin\-stdlib\-1\.8\.21\.jar|kotlin\-stdlib\-1\.8\.21\.pom)$).*$" regex="true" />
+         <trust group="^org\.jetbrains\.kotlin$" name="^kotlin\-stdlib$" version="^1\.9\.0$" file="^(?!(?:kotlin\-stdlib\-1\.9\.0\.jar|kotlin\-stdlib\-1\.9\.0\.pom)$).*$" regex="true" />
+         <trust group="^org\.jetbrains\.kotlin$" name="^kotlin\-stdlib$" version="^2\.1\.21$" file="^(?!(?:kotlin\-stdlib\-2\.1\.21\.jar|kotlin\-stdlib\-2\.1\.21\.module|kotlin\-stdlib\-2\.1\.21\.pom)$).*$" regex="true" />
+         <trust group="^org\.jetbrains\.kotlin$" name="^kotlin\-stdlib\-common$" version="^(?!(?:1\.8\.21|1\.9\.0|2\.1\.20|2\.3\.21)$).*$" regex="true" />
+         <trust group="^org\.jetbrains\.kotlin$" name="^kotlin\-stdlib\-common$" version="^1\.8\.21$" file="^(?!(?:kotlin\-stdlib\-common\-1\.8\.21\.jar|kotlin\-stdlib\-common\-1\.8\.21\.pom)$).*$" regex="true" />
+         <trust group="^org\.jetbrains\.kotlin$" name="^kotlin\-stdlib\-common$" version="^1\.9\.0$" file="^(?!(?:kotlin\-stdlib\-common\-1\.9\.0\.jar|kotlin\-stdlib\-common\-1\.9\.0\.pom)$).*$" regex="true" />
+         <trust group="^org\.jetbrains\.kotlin$" name="^kotlin\-stdlib\-common$" version="^2\.1\.20$" file="^(?!(?:kotlin\-stdlib\-common\-2\.1\.20\.module|kotlin\-stdlib\-common\-2\.1\.20\.pom)$).*$" regex="true" />
+         <trust group="^org\.jetbrains\.kotlin$" name="^kotlin\-stdlib\-common$" version="^2\.3\.21$" file="^(?!(?:kotlin\-stdlib\-common\-2\.3\.21\.module|kotlin\-stdlib\-common\-2\.3\.21\.pom)$).*$" regex="true" />
+         <trust group="^org\.jetbrains\.kotlin$" name="^kotlin\-stdlib\-jdk7$" version="^(?!(?:1\.8\.20)$).*$" regex="true" />
+         <trust group="^org\.jetbrains\.kotlin$" name="^kotlin\-stdlib\-jdk7$" version="^1\.8\.20$" file="^(?!(?:kotlin\-stdlib\-jdk7\-1\.8\.20\.jar|kotlin\-stdlib\-jdk7\-1\.8\.20\.pom)$).*$" regex="true" />
+         <trust group="^org\.jetbrains\.kotlin$" name="^kotlin\-stdlib\-jdk8$" version="^(?!(?:1\.8\.22)$).*$" regex="true" />
+         <trust group="^org\.jetbrains\.kotlin$" name="^kotlin\-stdlib\-jdk8$" version="^1\.8\.22$" file="^(?!(?:kotlin\-stdlib\-jdk8\-1\.8\.22\.jar|kotlin\-stdlib\-jdk8\-1\.8\.22\.pom)$).*$" regex="true" />
+         <trust group="^org\.jetbrains\.kotlinx$" name="^(?!(?:kotlinx\-coroutines\-android|kotlinx\-coroutines\-bom|kotlinx\-coroutines\-core|kotlinx\-coroutines\-core\-jvm|kotlinx\-coroutines\-guava|kotlinx\-coroutines\-play\-services|kotlinx\-coroutines\-test|kotlinx\-coroutines\-test\-jvm|kotlinx\-serialization\-bom|kotlinx\-serialization\-core)$).*$" regex="true" />
+         <trust group="^org\.jetbrains\.kotlinx$" name="^kotlinx\-coroutines\-android$" version="^(?!(?:1\.10\.2|1\.7\.3|1\.8\.0|1\.8\.1)$).*$" regex="true" />
+         <trust group="^org\.jetbrains\.kotlinx$" name="^kotlinx\-coroutines\-android$" version="^1\.10\.2$" file="^(?!(?:kotlinx\-coroutines\-android\-1\.10\.2\.jar|kotlinx\-coroutines\-android\-1\.10\.2\.module|kotlinx\-coroutines\-android\-1\.10\.2\.pom)$).*$" regex="true" />
+         <trust group="^org\.jetbrains\.kotlinx$" name="^kotlinx\-coroutines\-android$" version="^1\.7\.3$" file="^(?!(?:kotlinx\-coroutines\-android\-1\.7\.3\.module|kotlinx\-coroutines\-android\-1\.7\.3\.pom)$).*$" regex="true" />
+         <trust group="^org\.jetbrains\.kotlinx$" name="^kotlinx\-coroutines\-android$" version="^1\.8\.0$" file="^(?!(?:kotlinx\-coroutines\-android\-1\.8\.0\.module|kotlinx\-coroutines\-android\-1\.8\.0\.pom)$).*$" regex="true" />
+         <trust group="^org\.jetbrains\.kotlinx$" name="^kotlinx\-coroutines\-android$" version="^1\.8\.1$" file="^(?!(?:kotlinx\-coroutines\-android\-1\.8\.1\.module|kotlinx\-coroutines\-android\-1\.8\.1\.pom)$).*$" regex="true" />
+         <trust group="^org\.jetbrains\.kotlinx$" name="^kotlinx\-coroutines\-bom$" version="^(?!(?:1\.10\.1|1\.10\.2|1\.6\.4|1\.7\.3|1\.8\.0|1\.8\.1|1\.9\.0)$).*$" regex="true" />
+         <trust group="^org\.jetbrains\.kotlinx$" name="^kotlinx\-coroutines\-bom$" version="^1\.10\.1$" file="^(?!(?:kotlinx\-coroutines\-bom\-1\.10\.1\.pom)$).*$" regex="true" />
+         <trust group="^org\.jetbrains\.kotlinx$" name="^kotlinx\-coroutines\-bom$" version="^1\.10\.2$" file="^(?!(?:kotlinx\-coroutines\-bom\-1\.10\.2\.pom)$).*$" regex="true" />
+         <trust group="^org\.jetbrains\.kotlinx$" name="^kotlinx\-coroutines\-bom$" version="^1\.6\.4$" file="^(?!(?:kotlinx\-coroutines\-bom\-1\.6\.4\.pom)$).*$" regex="true" />
+         <trust group="^org\.jetbrains\.kotlinx$" name="^kotlinx\-coroutines\-bom$" version="^1\.7\.3$" file="^(?!(?:kotlinx\-coroutines\-bom\-1\.7\.3\.pom)$).*$" regex="true" />
+         <trust group="^org\.jetbrains\.kotlinx$" name="^kotlinx\-coroutines\-bom$" version="^1\.8\.0$" file="^(?!(?:kotlinx\-coroutines\-bom\-1\.8\.0\.pom)$).*$" regex="true" />
+         <trust group="^org\.jetbrains\.kotlinx$" name="^kotlinx\-coroutines\-bom$" version="^1\.8\.1$" file="^(?!(?:kotlinx\-coroutines\-bom\-1\.8\.1\.pom)$).*$" regex="true" />
+         <trust group="^org\.jetbrains\.kotlinx$" name="^kotlinx\-coroutines\-bom$" version="^1\.9\.0$" file="^(?!(?:kotlinx\-coroutines\-bom\-1\.9\.0\.pom)$).*$" regex="true" />
+         <trust group="^org\.jetbrains\.kotlinx$" name="^kotlinx\-coroutines\-core$" version="^(?!(?:1\.10\.2|1\.6\.4|1\.7\.3|1\.8\.0|1\.8\.1|1\.9\.0)$).*$" regex="true" />
+         <trust group="^org\.jetbrains\.kotlinx$" name="^kotlinx\-coroutines\-core$" version="^1\.10\.2$" file="^(?!(?:kotlinx\-coroutines\-core\-1\.10\.2\.module|kotlinx\-coroutines\-core\-1\.10\.2\.pom)$).*$" regex="true" />
+         <trust group="^org\.jetbrains\.kotlinx$" name="^kotlinx\-coroutines\-core$" version="^1\.6\.4$" file="^(?!(?:kotlinx\-coroutines\-core\-1\.6\.4\.module|kotlinx\-coroutines\-core\-1\.6\.4\.pom)$).*$" regex="true" />
+         <trust group="^org\.jetbrains\.kotlinx$" name="^kotlinx\-coroutines\-core$" version="^1\.7\.3$" file="^(?!(?:kotlinx\-coroutines\-core\-1\.7\.3\.module|kotlinx\-coroutines\-core\-1\.7\.3\.pom)$).*$" regex="true" />
+         <trust group="^org\.jetbrains\.kotlinx$" name="^kotlinx\-coroutines\-core$" version="^1\.8\.0$" file="^(?!(?:kotlinx\-coroutines\-core\-1\.8\.0\.module|kotlinx\-coroutines\-core\-1\.8\.0\.pom)$).*$" regex="true" />
+         <trust group="^org\.jetbrains\.kotlinx$" name="^kotlinx\-coroutines\-core$" version="^1\.8\.1$" file="^(?!(?:kotlinx\-coroutines\-core\-1\.8\.1\.module|kotlinx\-coroutines\-core\-1\.8\.1\.pom)$).*$" regex="true" />
+         <trust group="^org\.jetbrains\.kotlinx$" name="^kotlinx\-coroutines\-core$" version="^1\.9\.0$" file="^(?!(?:kotlinx\-coroutines\-core\-1\.9\.0\.module|kotlinx\-coroutines\-core\-1\.9\.0\.pom)$).*$" regex="true" />
+         <trust group="^org\.jetbrains\.kotlinx$" name="^kotlinx\-coroutines\-core\-jvm$" version="^(?!(?:1\.10\.2|1\.6\.4|1\.7\.3|1\.8\.1)$).*$" regex="true" />
+         <trust group="^org\.jetbrains\.kotlinx$" name="^kotlinx\-coroutines\-core\-jvm$" version="^1\.10\.2$" file="^(?!(?:kotlinx\-coroutines\-core\-jvm\-1\.10\.2\.jar|kotlinx\-coroutines\-core\-jvm\-1\.10\.2\.module|kotlinx\-coroutines\-core\-jvm\-1\.10\.2\.pom)$).*$" regex="true" />
+         <trust group="^org\.jetbrains\.kotlinx$" name="^kotlinx\-coroutines\-core\-jvm$" version="^1\.6\.4$" file="^(?!(?:kotlinx\-coroutines\-core\-jvm\-1\.6\.4\.module|kotlinx\-coroutines\-core\-jvm\-1\.6\.4\.pom)$).*$" regex="true" />
+         <trust group="^org\.jetbrains\.kotlinx$" name="^kotlinx\-coroutines\-core\-jvm$" version="^1\.7\.3$" file="^(?!(?:kotlinx\-coroutines\-core\-jvm\-1\.7\.3\.jar|kotlinx\-coroutines\-core\-jvm\-1\.7\.3\.module|kotlinx\-coroutines\-core\-jvm\-1\.7\.3\.pom)$).*$" regex="true" />
+         <trust group="^org\.jetbrains\.kotlinx$" name="^kotlinx\-coroutines\-core\-jvm$" version="^1\.8\.1$" file="^(?!(?:kotlinx\-coroutines\-core\-jvm\-1\.8\.1\.module|kotlinx\-coroutines\-core\-jvm\-1\.8\.1\.pom)$).*$" regex="true" />
+         <trust group="^org\.jetbrains\.kotlinx$" name="^kotlinx\-coroutines\-guava$" version="^(?!(?:1\.10\.2|1\.7\.3|1\.8\.1)$).*$" regex="true" />
+         <trust group="^org\.jetbrains\.kotlinx$" name="^kotlinx\-coroutines\-guava$" version="^1\.10\.2$" file="^(?!(?:kotlinx\-coroutines\-guava\-1\.10\.2\.jar|kotlinx\-coroutines\-guava\-1\.10\.2\.module|kotlinx\-coroutines\-guava\-1\.10\.2\.pom)$).*$" regex="true" />
+         <trust group="^org\.jetbrains\.kotlinx$" name="^kotlinx\-coroutines\-guava$" version="^1\.7\.3$" file="^(?!(?:kotlinx\-coroutines\-guava\-1\.7\.3\.module|kotlinx\-coroutines\-guava\-1\.7\.3\.pom)$).*$" regex="true" />
+         <trust group="^org\.jetbrains\.kotlinx$" name="^kotlinx\-coroutines\-guava$" version="^1\.8\.1$" file="^(?!(?:kotlinx\-coroutines\-guava\-1\.8\.1\.module|kotlinx\-coroutines\-guava\-1\.8\.1\.pom)$).*$" regex="true" />
+         <trust group="^org\.jetbrains\.kotlinx$" name="^kotlinx\-coroutines\-play\-services$" version="^(?!(?:1\.10\.1|1\.10\.2|1\.8\.0|1\.8\.1)$).*$" regex="true" />
+         <trust group="^org\.jetbrains\.kotlinx$" name="^kotlinx\-coroutines\-play\-services$" version="^1\.10\.1$" file="^(?!(?:kotlinx\-coroutines\-play\-services\-1\.10\.1\.module|kotlinx\-coroutines\-play\-services\-1\.10\.1\.pom)$).*$" regex="true" />
+         <trust group="^org\.jetbrains\.kotlinx$" name="^kotlinx\-coroutines\-play\-services$" version="^1\.10\.2$" file="^(?!(?:kotlinx\-coroutines\-play\-services\-1\.10\.2\.jar|kotlinx\-coroutines\-play\-services\-1\.10\.2\.module|kotlinx\-coroutines\-play\-services\-1\.10\.2\.pom)$).*$" regex="true" />
+         <trust group="^org\.jetbrains\.kotlinx$" name="^kotlinx\-coroutines\-play\-services$" version="^1\.8\.0$" file="^(?!(?:kotlinx\-coroutines\-play\-services\-1\.8\.0\.module|kotlinx\-coroutines\-play\-services\-1\.8\.0\.pom)$).*$" regex="true" />
+         <trust group="^org\.jetbrains\.kotlinx$" name="^kotlinx\-coroutines\-play\-services$" version="^1\.8\.1$" file="^(?!(?:kotlinx\-coroutines\-play\-services\-1\.8\.1\.module|kotlinx\-coroutines\-play\-services\-1\.8\.1\.pom)$).*$" regex="true" />
+         <trust group="^org\.jetbrains\.kotlinx$" name="^kotlinx\-coroutines\-test$" version="^(?!(?:1\.10\.2|1\.9\.0)$).*$" regex="true" />
+         <trust group="^org\.jetbrains\.kotlinx$" name="^kotlinx\-coroutines\-test$" version="^1\.10\.2$" file="^(?!(?:kotlinx\-coroutines\-test\-1\.10\.2\.module|kotlinx\-coroutines\-test\-1\.10\.2\.pom)$).*$" regex="true" />
+         <trust group="^org\.jetbrains\.kotlinx$" name="^kotlinx\-coroutines\-test$" version="^1\.9\.0$" file="^(?!(?:kotlinx\-coroutines\-test\-1\.9\.0\.module|kotlinx\-coroutines\-test\-1\.9\.0\.pom)$).*$" regex="true" />
+         <trust group="^org\.jetbrains\.kotlinx$" name="^kotlinx\-coroutines\-test\-jvm$" version="^(?!(?:1\.10\.2)$).*$" regex="true" />
+         <trust group="^org\.jetbrains\.kotlinx$" name="^kotlinx\-coroutines\-test\-jvm$" version="^1\.10\.2$" file="^(?!(?:kotlinx\-coroutines\-test\-jvm\-1\.10\.2\.jar|kotlinx\-coroutines\-test\-jvm\-1\.10\.2\.module|kotlinx\-coroutines\-test\-jvm\-1\.10\.2\.pom)$).*$" regex="true" />
+         <trust group="^org\.jetbrains\.kotlinx$" name="^kotlinx\-serialization\-bom$" version="^(?!(?:1\.11\.0)$).*$" regex="true" />
+         <trust group="^org\.jetbrains\.kotlinx$" name="^kotlinx\-serialization\-bom$" version="^1\.11\.0$" file="^(?!(?:kotlinx\-serialization\-bom\-1\.11\.0\.pom)$).*$" regex="true" />
+         <trust group="^org\.jetbrains\.kotlinx$" name="^kotlinx\-serialization\-core$" version="^(?!(?:1\.11\.0)$).*$" regex="true" />
+         <trust group="^org\.jetbrains\.kotlinx$" name="^kotlinx\-serialization\-core$" version="^1\.11\.0$" file="^(?!(?:kotlinx\-serialization\-core\-1\.11\.0\.module|kotlinx\-serialization\-core\-1\.11\.0\.pom)$).*$" regex="true" />
+         <trust group="^org\.sonatype\.oss$" name="^(?!(?:oss\-parent)$).*$" regex="true" />
+         <trust group="^org\.sonatype\.oss$" name="^oss\-parent$" version="^(?!(?:7|9)$).*$" regex="true" />
+         <trust group="^org\.sonatype\.oss$" name="^oss\-parent$" version="^7$" file="^(?!(?:oss\-parent\-7\.pom)$).*$" regex="true" />
+         <trust group="^org\.sonatype\.oss$" name="^oss\-parent$" version="^9$" file="^(?!(?:oss\-parent\-9\.pom)$).*$" regex="true" />
+      </trusted-artifacts>
+   </configuration>
+   <components>
+      <component group="androidx.activity" name="activity" version="1.12.4">
+         <artifact name="activity-1.12.4.aar">
+            <sha256 value="9919aced580e70e45a79969baf58a007cdf233117565320753cad82181cee8ca" origin="Generated by Gradle" />
+         </artifact>
+         <artifact name="activity-1.12.4.module">
+            <sha256 value="40ff2dc67bfcaf30acaae9fa1b9d9a893eed7819c5bdda2c8b9d8fc3849bd72f" origin="Generated by Gradle" />
+         </artifact>
+         <artifact name="activity-1.12.4.pom">
+            <sha256 value="f4adb17c4df4f16c2bab4f76c47405a8f7556daee8ed5f109601dc6c6c48c43f" origin="Computed from the QD-1833 fetch leg cache" />
+         </artifact>
+      </component>
+      <component group="androidx.activity" name="activity" version="1.2.1">
+         <artifact name="activity-1.2.1.module">
+            <sha256 value="7e8cd74c2fa8166d82663f75a65c8375d4fdec6f1ba880b526dae4192a29a2c9" origin="Generated by Gradle" />
+         </artifact>
+         <artifact name="activity-1.2.1.pom">
+            <sha256 value="9edbb5f2e96cadc0e1ca045b27e78c64a21a90e479b3fd06833dee7cd0b2efbe" origin="Computed from the QD-1833 fetch leg cache" />
+         </artifact>
+      </component>
+      <component group="androidx.activity" name="activity" version="1.8.0">
+         <artifact name="activity-1.8.0.module">
+            <sha256 value="d145d8b53cfd11fd26e47e7dd45c007133ef96ea24f6715cb653c737645d1df6" origin="Generated by Gradle" />
+         </artifact>
+         <artifact name="activity-1.8.0.pom">
+            <sha256 value="65131285f53cb042e8ffd189e705dafc9b8ae6d62435e8778ac9ab3b8e3f756f" origin="Computed from the QD-1833 fetch leg cache" />
+         </artifact>
+      </component>
+      <component group="androidx.activity" name="activity" version="1.9.0">
+         <artifact name="activity-1.9.0.module">
+            <sha256 value="0750e6ebaaeee0fe793eb51a73691df0ddfa68b543e53e714be6e46c37f6a404" origin="Generated by Gradle" />
+         </artifact>
+         <artifact name="activity-1.9.0.pom">
+            <sha256 value="09f2c38bf03a476f69edd798e8c3e0f391cb6ce58b1fc9e28ab7552285365cf0" origin="Computed from the QD-1833 fetch leg cache" />
+         </artifact>
+      </component>
+      <component group="androidx.activity" name="activity-compose" version="1.12.4">
+         <artifact name="activity-compose-1.12.4.aar">
+            <sha256 value="c499b660a06da6ee1b3f0f35753dff3058dfd3c5871d6e5e3984d93af31c4ddd" origin="Generated by Gradle" />
+         </artifact>
+         <artifact name="activity-compose-1.12.4.module">
+            <sha256 value="0d0f68aa2021a1f4f74497a66abb116a44ebc731f38cfebd5a37b082a048b831" origin="Generated by Gradle" />
+         </artifact>
+         <artifact name="activity-compose-1.12.4.pom">
+            <sha256 value="32143979b8cf42473ad25ce42a3ed749ec900e039c65adc6517e28019a3436c9" origin="Computed from the QD-1833 fetch leg cache" />
+         </artifact>
+      </component>
+      <component group="androidx.activity" name="activity-compose" version="1.7.0">
+         <artifact name="activity-compose-1.7.0.module">
+            <sha256 value="f7a29bcba338575dcf89a553cff9cfad3f140340eaf2b56fd0193244da602c0a" origin="Generated by Gradle" />
+         </artifact>
+         <artifact name="activity-compose-1.7.0.pom">
+            <sha256 value="90f32e60dcb83add1aff051ee8709023123d524cc3f6390fff6a4a31c20d9798" origin="Computed from the QD-1833 fetch leg cache" />
+         </artifact>
+      </component>
+      <component group="androidx.activity" name="activity-compose" version="1.8.0">
+         <artifact name="activity-compose-1.8.0.module">
+            <sha256 value="3ba7e92f92e94d349193c2c6e166084684e72fe1ff3e066ed4faebc707f9bc1f" origin="Generated by Gradle" />
+         </artifact>
+         <artifact name="activity-compose-1.8.0.pom">
+            <sha256 value="227770d7e01f06f4c0b9eccdfd3d3913b75ec41e7080912966fd22bb6d1f7205" origin="Computed from the QD-1833 fetch leg cache" />
+         </artifact>
+      </component>
+      <component group="androidx.activity" name="activity-compose" version="1.8.2">
+         <artifact name="activity-compose-1.8.2.module">
+            <sha256 value="0460c0a46ba9a74f92b180e4a78751745384a78f462de2cc240f32da4cefcf46" origin="Generated by Gradle" />
+         </artifact>
+         <artifact name="activity-compose-1.8.2.pom">
+            <sha256 value="26b69d9149961c0e6eb4f7c649d617b35d75ba41e13eaad02e375d030613bb79" origin="Computed from the QD-1833 fetch leg cache" />
+         </artifact>
+      </component>
+      <component group="androidx.activity" name="activity-ktx" version="1.12.4">
+         <artifact name="activity-ktx-1.12.4.aar">
+            <sha256 value="def5e67999cdbadc86f5b2703738c6ed2a04d26bd30359ee2fef98ca0bd47883" origin="Generated by Gradle" />
+         </artifact>
+         <artifact name="activity-ktx-1.12.4.module">
+            <sha256 value="f15d61c5ac073de1be56ba17bd0fae9e8e0a54217b0f205372c3d318a2796a5d" origin="Generated by Gradle" />
+         </artifact>
+         <artifact name="activity-ktx-1.12.4.pom">
+            <sha256 value="40ba55bfabb19bc558a119ec6ed3751a948d4d5a192eaecc5fe96b5e7b8d3bd5" origin="Computed from the QD-1833 fetch leg cache" />
+         </artifact>
+      </component>
+      <component group="androidx.annotation" name="annotation" version="1.0.0">
+         <artifact name="annotation-1.0.0.pom">
+            <sha256 value="a179c12db43d9c0300c9db63f4811db496504be5401b951d422b78490ad1e5b4" origin="Generated by Gradle" />
+         </artifact>
+      </component>
+      <component group="androidx.annotation" name="annotation" version="1.3.0">
+         <artifact name="annotation-1.3.0.module">
+            <sha256 value="9516c2ae44284ea0bd3d0eade0ee638879b708cbe31e3af92ba96c300604ebc3" origin="Generated by Gradle" />
+         </artifact>
+         <artifact name="annotation-1.3.0.pom">
+            <sha256 value="049517c5256a4bbc8529fcdc90c4eaaf358180ac205c91660767df26465efbb0" origin="Computed from the QD-1833 fetch leg cache" />
+         </artifact>
+      </component>
+      <component group="androidx.annotation" name="annotation" version="1.8.1">
+         <artifact name="annotation-1.8.1.module">
+            <sha256 value="e6386e85afdd865044e216575e493ed39a63a6325bd925379a21429c3941c8b5" origin="Generated by Gradle" />
+         </artifact>
+         <artifact name="annotation-1.8.1.pom">
+            <sha256 value="b71225974ec087eb96c25ef6819f55b1c22f530e85ca446ba735fb66ed04ff5c" origin="Computed from the QD-1833 fetch leg cache" />
+         </artifact>
+      </component>
+      <component group="androidx.annotation" name="annotation" version="1.9.1">
+         <artifact name="annotation-1.9.1.module">
+            <sha256 value="f204b05b728a97561718bc716242e47c629c0085a80ee74fca53d4d638bcbe3f" origin="Generated by Gradle" />
+         </artifact>
+         <artifact name="annotation-1.9.1.pom">
+            <sha256 value="c733881c2e17d5f7c8661cc02a9159cb160b7b2094a27d593916c87d3e250636" origin="Computed from the QD-1833 fetch leg cache" />
+         </artifact>
+      </component>
+      <component group="androidx.annotation" name="annotation-experimental" version="1.4.0">
+         <artifact name="annotation-experimental-1.4.0.module">
+            <sha256 value="5930ea7f21fcb6d0deb2ba32748a0ef7c8fd2c42384860582ba7cd20deb90379" origin="Generated by Gradle" />
+         </artifact>
+         <artifact name="annotation-experimental-1.4.0.pom">
+            <sha256 value="41d2b9d879fc9221acda8e873ec7d26b153b9b8e04770ac79491e0576baef038" origin="Computed from the QD-1833 fetch leg cache" />
+         </artifact>
+      </component>
+      <component group="androidx.annotation" name="annotation-experimental" version="1.4.1">
+         <artifact name="annotation-experimental-1.4.1.module">
+            <sha256 value="2ac2f7106e12f263425b4a4dfc80989447fb895675fe902d86759aa74fd12b7d" origin="Generated by Gradle" />
+         </artifact>
+         <artifact name="annotation-experimental-1.4.1.pom">
+            <sha256 value="fe57b228417f4d7c677903dc61fb4a7cf993d603499de26d8d8113e477cc4f1b" origin="Computed from the QD-1833 fetch leg cache" />
+         </artifact>
+      </component>
+      <component group="androidx.arch.core" name="core-common" version="2.1.0">
+         <artifact name="core-common-2.1.0.pom">
+            <sha256 value="83bbb3960eaabc600ac366c94cb59414e441532a1d6aa9388b0b8bfface5cf01" origin="Generated by Gradle" />
+         </artifact>
+      </component>
+      <component group="androidx.collection" name="collection" version="1.0.0">
+         <artifact name="collection-1.0.0.pom">
+            <sha256 value="a7913a5275ad68e555d2612ebe8c14c367b153e14ca48a1872a64899020e54ef" origin="Generated by Gradle" />
+         </artifact>
+      </component>
+      <component group="androidx.collection" name="collection" version="1.1.0">
+         <artifact name="collection-1.1.0.pom">
+            <sha256 value="67e9066ca4acfdc6e3cc508293c31ba0398057ff118e4f70b1e1813c9a3456d1" origin="Generated by Gradle" />
+         </artifact>
+      </component>
+      <component group="androidx.collection" name="collection" version="1.4.2">
+         <artifact name="collection-1.4.2.module">
+            <sha256 value="0326d2cf5adbe592312810ca1f71c6c0cc30f753c43f07c7402361b788a7784c" origin="Generated by Gradle" />
+         </artifact>
+         <artifact name="collection-1.4.2.pom">
+            <sha256 value="4f2615a17aeacfe12b68298214a19f2a19c68c66d590075bdbbfb659ebce2b7f" origin="Computed from the QD-1833 fetch leg cache" />
+         </artifact>
+      </component>
+      <component group="androidx.collection" name="collection" version="1.4.3">
+         <artifact name="collection-1.4.3.module">
+            <sha256 value="9a1549dbf05ece9ea1b53d8f29ad3e899b918693a5366b2b734c459d96d4053e" origin="Generated by Gradle" />
+         </artifact>
+         <artifact name="collection-1.4.3.pom">
+            <sha256 value="afcc55f163a8ff5be1ffd916086db94bd0445cb81a94d19853646cc509b9bf14" origin="Computed from the QD-1833 fetch leg cache" />
+         </artifact>
+      </component>
+      <component group="androidx.collection" name="collection" version="1.4.5">
+         <artifact name="collection-1.4.5.module">
+            <sha256 value="237e1efc56a3e25a8ea4ceec26558c299844bfc53aad06ff3f53ca1c835e28c8" origin="Generated by Gradle" />
+         </artifact>
+         <artifact name="collection-1.4.5.pom">
+            <sha256 value="0c0dfdce57da50b7e9ca27d3b19bffbe3b98f31ddc7e03cd584cf77809a7b349" origin="Computed from the QD-1833 fetch leg cache" />
+         </artifact>
+      </component>
+      <component group="androidx.collection" name="collection" version="1.5.0">
+         <artifact name="collection-1.5.0.module">
+            <sha256 value="bfeb7bd84f3f7dda7bd73b6709d4a1f61f5a37f843728bae08a067e3df9a0aef" origin="Generated by Gradle" />
+         </artifact>
+         <artifact name="collection-1.5.0.pom">
+            <sha256 value="2d65c8d0b36d4b4faadc44aff9bade23d871d7159eedf2b3f02d802b34b77a57" origin="Computed from the QD-1833 fetch leg cache" />
+         </artifact>
+      </component>
+      <component group="androidx.collection" name="collection-ktx" version="1.4.3">
+         <artifact name="collection-ktx-1.4.3.module">
+            <sha256 value="c03b29cf21f8cd9eab34776e99ef6e59ee29bd3b690ef5cf9000f501c51a78f5" origin="Generated by Gradle" />
+         </artifact>
+         <artifact name="collection-ktx-1.4.3.pom">
+            <sha256 value="db8cf4057ed5b5b6edf819606e16fb360cfafa04f03b52415c61fd2fbfa39d33" origin="Computed from the QD-1833 fetch leg cache" />
+         </artifact>
+      </component>
+      <component group="androidx.compose.animation" name="animation" version="1.11.2">
+         <artifact name="animation-1.11.2.module">
+            <sha256 value="348b1b7922258223a17b6763ef5732b007a9bd99a4d436f914fd312c898e75ca" origin="Generated by Gradle" />
+         </artifact>
+         <artifact name="animation-1.11.2.pom">
+            <sha256 value="c90fb602ccc5dbe4e20e87411c025b0de2b842d93d093f9ce2f9366a5a9de7eb" origin="Computed from the QD-1833 fetch leg cache" />
+         </artifact>
+      </component>
+      <component group="androidx.compose.animation" name="animation-core" version="1.11.2">
+         <artifact name="animation-core-1.11.2.module">
+            <sha256 value="c275bccc4e0ad1820984cfd3b6adae49bc2e5450f496696f74cf5c7fecc276ae" origin="Generated by Gradle" />
+         </artifact>
+         <artifact name="animation-core-1.11.2.pom">
+            <sha256 value="10e8559823f3857c5c24643bbc7bdb8273073751906c03d3557ec54847e1f216" origin="Computed from the QD-1833 fetch leg cache" />
+         </artifact>
+      </component>
+      <component group="androidx.compose.foundation" name="foundation" version="1.10.6">
+         <artifact name="foundation-1.10.6.module">
+            <sha256 value="a535abfcd91829f1a32915a4ecb949829c21613531018c4f058e79c8c0586b63" origin="Generated by Gradle" />
+         </artifact>
+         <artifact name="foundation-1.10.6.pom">
+            <sha256 value="694ab510048fce813415799c2f4b3c3720806c93b3d24d9a449a9decb773d6fa" origin="Computed from the QD-1833 fetch leg cache" />
+         </artifact>
+      </component>
+      <component group="androidx.compose.foundation" name="foundation" version="1.11.2">
+         <artifact name="foundation-1.11.2.module">
+            <sha256 value="4280f6af8d553324f5b5d28135a0c1ad007dfc4b4c8d05abbf8233a62c94459e" origin="Generated by Gradle" />
+         </artifact>
+         <artifact name="foundation-1.11.2.pom">
+            <sha256 value="04e46daa443b881a8bf45ea4f94914d3a2b046df222529c4dc3ce26acd803bee" origin="Computed from the QD-1833 fetch leg cache" />
+         </artifact>
+      </component>
+      <component group="androidx.compose.foundation" name="foundation-layout" version="1.11.2">
+         <artifact name="foundation-layout-1.11.2.module">
+            <sha256 value="9f55ce69e94bab32f6897125bf79be24451377ba496a211f799343d9409353c7" origin="Generated by Gradle" />
+         </artifact>
+         <artifact name="foundation-layout-1.11.2.pom">
+            <sha256 value="9c2b7eb61d1b38e88e5a51a443fa663871595f21c54316c5c2eab5fa413a073b" origin="Computed from the QD-1833 fetch leg cache" />
+         </artifact>
+      </component>
+      <component group="androidx.compose.material" name="material-ripple" version="1.11.2">
+         <artifact name="material-ripple-1.11.2.module">
+            <sha256 value="4edd8b958ab1b68dca18d56beb361a488b689c936bddfd1948ccd07b0ef9a9ae" origin="Generated by Gradle" />
+         </artifact>
+         <artifact name="material-ripple-1.11.2.pom">
+            <sha256 value="c71bf83241dd7f389307729f8a1e5f06d602f7bfec9c6b96d5ee7ab67757302c" origin="Computed from the QD-1833 fetch leg cache" />
+         </artifact>
+      </component>
+      <component group="androidx.compose.material3" name="material3" version="1.4.0">
+         <artifact name="material3-1.4.0.module">
+            <sha256 value="757081d128daf8801c1dd9acc431fa5269e656b28a0a490ae98ccee68e9c3452" origin="Generated by Gradle" />
+         </artifact>
+         <artifact name="material3-1.4.0.pom">
+            <sha256 value="672b431f59c8e0a8522690b2f46f1b7966710638893c60c31c5f19f8472d62cc" origin="Computed from the QD-1833 fetch leg cache" />
+         </artifact>
+      </component>
+      <component group="androidx.compose.runtime" name="runtime" version="1.11.2">
+         <artifact name="runtime-1.11.2.module">
+            <sha256 value="68bae2b9a500ae63809b8e47ff1499727bc14a424048e05532e9b9e563aaa06d" origin="Generated by Gradle" />
+         </artifact>
+         <artifact name="runtime-1.11.2.pom">
+            <sha256 value="66ab2bcb63327fab82f388ed06f816fc22327e175211a89b1483cde4298b800a" origin="Computed from the QD-1833 fetch leg cache" />
+         </artifact>
+      </component>
+      <component group="androidx.compose.runtime" name="runtime" version="1.8.2">
+         <artifact name="runtime-1.8.2.module">
+            <sha256 value="2137c9a8000687e558f1d8cf170871ac3321b30ea5ca200a42c607720c8212e3" origin="Generated by Gradle" />
+         </artifact>
+         <artifact name="runtime-1.8.2.pom">
+            <sha256 value="557fc79a6c8bb09235323167d130923456035dd4e014e8236e4fe2cb9fb8c67f" origin="Computed from the QD-1833 fetch leg cache" />
+         </artifact>
+      </component>
+      <component group="androidx.compose.runtime" name="runtime-annotation" version="1.11.2">
+         <artifact name="runtime-annotation-1.11.2.module">
+            <sha256 value="3614a93fa41e3e7b3b7527e37fae305e1b30a23cb2285face36f305dbb82f459" origin="Generated by Gradle" />
+         </artifact>
+         <artifact name="runtime-annotation-1.11.2.pom">
+            <sha256 value="4a6776fad84a25e4fdb0fdc068b8808a572e5cc0e9bec712b2294c1e39ac0936" origin="Computed from the QD-1833 fetch leg cache" />
+         </artifact>
+      </component>
+      <component group="androidx.compose.runtime" name="runtime-retain" version="1.11.2">
+         <artifact name="runtime-retain-1.11.2.module">
+            <sha256 value="cdeb680a22a0127d9063d863d6cc98a22e8121721e18709961d53d129cad1872" origin="Generated by Gradle" />
+         </artifact>
+         <artifact name="runtime-retain-1.11.2.pom">
+            <sha256 value="1fd3a973d766506a6f3bdb5cf34058ef1212295df6d7d5cd7923d6b645cfa19c" origin="Computed from the QD-1833 fetch leg cache" />
+         </artifact>
+      </component>
+      <component group="androidx.compose.runtime" name="runtime-saveable" version="1.11.2">
+         <artifact name="runtime-saveable-1.11.2.module">
+            <sha256 value="2f4b92f3e71ba67439ad5236b207bd596626ccd55bee70d811f2d4d7e080a64d" origin="Generated by Gradle" />
+         </artifact>
+         <artifact name="runtime-saveable-1.11.2.pom">
+            <sha256 value="ef48596026e339884f35d69c52988c42ac966f4bc83516bf5f7cf213287ca227" origin="Computed from the QD-1833 fetch leg cache" />
+         </artifact>
+      </component>
+      <component group="androidx.compose.ui" name="ui" version="1.10.6">
+         <artifact name="ui-1.10.6.module">
+            <sha256 value="ae4a7d269780acd8287d0ea5cddf4b6d59d8ee3fc7fc8885675dc92e7aa250d0" origin="Generated by Gradle" />
+         </artifact>
+         <artifact name="ui-1.10.6.pom">
+            <sha256 value="54b6c198f1f8f75e6a90ec088ecd30dd91392ac28077168777e13baca11c7283" origin="Computed from the QD-1833 fetch leg cache" />
+         </artifact>
+      </component>
+      <component group="androidx.compose.ui" name="ui" version="1.11.2">
+         <artifact name="ui-1.11.2.module">
+            <sha256 value="ed64ffb05968b6a5bab1e5a1e50ab03d59c7cdbd462ef6d2ec031105e72ea660" origin="Generated by Gradle" />
+         </artifact>
+         <artifact name="ui-1.11.2.pom">
+            <sha256 value="4f0a6cd87cfc49775099d29cf8e57e23ebc47a62a1887bd9ab27ae938f9c514c" origin="Computed from the QD-1833 fetch leg cache" />
+         </artifact>
+      </component>
+      <component group="androidx.compose.ui" name="ui" version="1.8.2">
+         <artifact name="ui-1.8.2.module">
+            <sha256 value="088ab462d63f18d717a85771f9bbd3b3a54066d539aaf21399ec9d12f0458d1b" origin="Generated by Gradle" />
+         </artifact>
+         <artifact name="ui-1.8.2.pom">
+            <sha256 value="84634536c74f57ddafbd2ccdacb0f7742ef9de705c845a056d72b9179cdd4ee0" origin="Computed from the QD-1833 fetch leg cache" />
+         </artifact>
+      </component>
+      <component group="androidx.compose.ui" name="ui-geometry" version="1.11.2">
+         <artifact name="ui-geometry-1.11.2.module">
+            <sha256 value="a87bbbbe13af56b9c0c514d25ffb8bccdc419f58eb3ac745b44b2f0835cf3b6a" origin="Generated by Gradle" />
+         </artifact>
+         <artifact name="ui-geometry-1.11.2.pom">
+            <sha256 value="780c4434fe4d5c17697a8794ab5bda0c7616f23739c5ff639aa3996d7172cb2d" origin="Computed from the QD-1833 fetch leg cache" />
+         </artifact>
+      </component>
+      <component group="androidx.compose.ui" name="ui-graphics" version="1.11.2">
+         <artifact name="ui-graphics-1.11.2.module">
+            <sha256 value="30f5ee1d4795440243d39cd1c85abdfaf7425eaa6117d3f7680acf666fff326f" origin="Generated by Gradle" />
+         </artifact>
+         <artifact name="ui-graphics-1.11.2.pom">
+            <sha256 value="48a5fab8013045529a0b9a90ed90bb102c2f0d7755ef8b09b3262acac27b8acf" origin="Computed from the QD-1833 fetch leg cache" />
+         </artifact>
+      </component>
+      <component group="androidx.compose.ui" name="ui-test" version="1.11.2">
+         <artifact name="ui-test-1.11.2.module">
+            <sha256 value="d0b4803f74878d3ad166b1d4c0be56814d0862e9de955ca8799f613ea35cbf5c" origin="Generated by Gradle" />
+         </artifact>
+         <artifact name="ui-test-1.11.2.pom">
+            <sha256 value="791080217f933786d0dd814cb70a57adc2792773ed2c33e030c6d47564f728a6" origin="Computed from the QD-1833 fetch leg cache" />
+         </artifact>
+      </component>
+      <component group="androidx.compose.ui" name="ui-test-junit4" version="1.11.2">
+         <artifact name="ui-test-junit4-1.11.2.module">
+            <sha256 value="3e5ff4a143dac6c2a5994d38466c839e3ce6e73d0534869455425b853d949533" origin="Generated by Gradle" />
+         </artifact>
+         <artifact name="ui-test-junit4-1.11.2.pom">
+            <sha256 value="6b60d92ce0be446d607ceeea962874af7511e2db7aa83db9b338de926a740adc" origin="Computed from the QD-1833 fetch leg cache" />
+         </artifact>
+      </component>
+      <component group="androidx.compose.ui" name="ui-text" version="1.11.2">
+         <artifact name="ui-text-1.11.2.module">
+            <sha256 value="11104b57efb7717238b11daba2d6f090e4cf3781bfcb952f79c9d45bb9dffb3c" origin="Generated by Gradle" />
+         </artifact>
+         <artifact name="ui-text-1.11.2.pom">
+            <sha256 value="ee9a1056b5225c95473ef01e0ae69d4cbbcbc27ce49d61f8f66328cb793ea9c4" origin="Computed from the QD-1833 fetch leg cache" />
+         </artifact>
+      </component>
+      <component group="androidx.compose.ui" name="ui-tooling" version="1.11.2">
+         <artifact name="ui-tooling-1.11.2.module">
+            <sha256 value="f33a66960c396ff6df2cbe52e9a627f124e7319d630fea82958d10065236cd37" origin="Generated by Gradle" />
+         </artifact>
+         <artifact name="ui-tooling-1.11.2.pom">
+            <sha256 value="93edbfee4454cc8ba39485f3bb66fbd92e1caa7da0b76535b2b31c660df363f9" origin="Computed from the QD-1833 fetch leg cache" />
+         </artifact>
+      </component>
+      <component group="androidx.compose.ui" name="ui-tooling-data" version="1.11.2">
+         <artifact name="ui-tooling-data-1.11.2.module">
+            <sha256 value="483ef9777a86fc59845212e920742ee0f30a1519e0940fb3eeb458ffe564a53a" origin="Generated by Gradle" />
+         </artifact>
+         <artifact name="ui-tooling-data-1.11.2.pom">
+            <sha256 value="000f866f8932d4fdaee74cd00c0dbd049b9d2fcb4ff1471a834c16cae5952102" origin="Computed from the QD-1833 fetch leg cache" />
+         </artifact>
+      </component>
+      <component group="androidx.compose.ui" name="ui-tooling-preview" version="1.11.2">
+         <artifact name="ui-tooling-preview-1.11.2.module">
+            <sha256 value="a275dee76d3a8452676c170586db713c1b62377b5e7d60b6faa89d0ab4c9c0a9" origin="Generated by Gradle" />
+         </artifact>
+         <artifact name="ui-tooling-preview-1.11.2.pom">
+            <sha256 value="3a9163d6be1d9059875db4a2ff8b45c974b73fc0c674847c4d0af836c3173d2f" origin="Computed from the QD-1833 fetch leg cache" />
+         </artifact>
+      </component>
+      <component group="androidx.compose.ui" name="ui-unit" version="1.11.2">
+         <artifact name="ui-unit-1.11.2.module">
+            <sha256 value="9dc285e5cce4f7dd8f1d1ea6d2b2d3e29e8dcdd157989fb43ca08f8ce97d08ac" origin="Generated by Gradle" />
+         </artifact>
+         <artifact name="ui-unit-1.11.2.pom">
+            <sha256 value="49fedda5417c51deabcbda5b18513af72da8cec0802b1ecb218ac1f0097780e7" origin="Computed from the QD-1833 fetch leg cache" />
+         </artifact>
+      </component>
+      <component group="androidx.compose.ui" name="ui-util" version="1.11.2">
+         <artifact name="ui-util-1.11.2.module">
+            <sha256 value="63dadf4c632629e07e468296ee614976bb4851b850292df6ba606ef1101ed5a1" origin="Generated by Gradle" />
+         </artifact>
+         <artifact name="ui-util-1.11.2.pom">
+            <sha256 value="2fc20f16c9e85dfdeab1497a4be11c44bdfbd036b3355463b525769c946d7661" origin="Computed from the QD-1833 fetch leg cache" />
+         </artifact>
+      </component>
+      <component group="androidx.compose.ui" name="ui-viewbinding" version="1.11.2">
+         <artifact name="ui-viewbinding-1.11.2.aar">
+            <sha256 value="9b9c02580f3de06ebc252bc1e8662c0f36021e49e23e73ae6343b0cd7e3d93c3" origin="Generated by Gradle" />
+         </artifact>
+         <artifact name="ui-viewbinding-1.11.2.module">
+            <sha256 value="5a2419f929d479e1168dd20b608769b4b87a7447c903a94b787a4154e2521410" origin="Generated by Gradle" />
+         </artifact>
+         <artifact name="ui-viewbinding-1.11.2.pom">
+            <sha256 value="1a5da5e4a974dd1a30394e1c3869f3df0710fbd8090cfd96e6fdb53de0d2c2c6" origin="Computed from the QD-1833 fetch leg cache" />
+         </artifact>
+      </component>
+      <component group="androidx.concurrent" name="concurrent-futures-ktx" version="1.1.0">
+         <artifact name="concurrent-futures-ktx-1.1.0.module">
+            <sha256 value="69b79724566d49140846700690b8d2165231c577e93e66726a443e8f976bbe19" origin="Generated by Gradle" />
+         </artifact>
+         <artifact name="concurrent-futures-ktx-1.1.0.pom">
+            <sha256 value="c903f8f51e3f4ea5e7e1f0a6fe3be873c357221227d103d08d7fd042f4b7570c" origin="Computed from the QD-1833 fetch leg cache" />
+         </artifact>
+      </component>
+      <component group="androidx.core" name="core" version="1.13.0">
+         <artifact name="core-1.13.0.module">
+            <sha256 value="2e0e6e5c1205b7462a0c5c3e32b58c2e525435812ed89946c7be6737493b51e3" origin="Generated by Gradle" />
+         </artifact>
+         <artifact name="core-1.13.0.pom">
+            <sha256 value="4502e4ed8b59122021ac9a1c1312e2326e4b0f43f7ecbbbc9b50ee77429574d4" origin="Computed from the QD-1833 fetch leg cache" />
+         </artifact>
+      </component>
+      <component group="androidx.core" name="core" version="1.15.0">
+         <artifact name="core-1.15.0.module">
+            <sha256 value="e8a6c386e1765d870012fed2221173d4a2e8d2fd5aec732c51afb4a9f4684519" origin="Generated by Gradle" />
+         </artifact>
+         <artifact name="core-1.15.0.pom">
+            <sha256 value="e168ae56064b8e5a40bce415ef95ffd5a813abb5456d2775f0fef426ed49e35a" origin="Computed from the QD-1833 fetch leg cache" />
+         </artifact>
+      </component>
+      <component group="androidx.customview" name="customview" version="1.1.0">
+         <artifact name="customview-1.1.0.aar">
+            <sha256 value="01f76ab043770a97b054046f9815717b82ce0355c02967d16c61981359dc189a" origin="Generated by Gradle" />
+         </artifact>
+         <artifact name="customview-1.1.0.pom">
+            <sha256 value="c814d435f73e9e6d169886d0eb96b5c5361feb48449fbbb315c908c03c588c94" origin="Generated by Gradle" />
+         </artifact>
+      </component>
+      <component group="androidx.databinding" name="viewbinding" version="8.13.2">
+         <artifact name="viewbinding-8.13.2.aar">
+            <sha256 value="b9a3ae329638ab623dc1daff2ac07489e0e4dbcf90d77ce2d8759f767cd7a135" origin="Generated by Gradle" />
+         </artifact>
+         <artifact name="viewbinding-8.13.2.module">
+            <sha256 value="87860af46e89ee0fafb1e751bd1c0dde6d9bfed04c1f241ba81d2db3720206d3" origin="Generated by Gradle" />
+         </artifact>
+         <artifact name="viewbinding-8.13.2.pom">
+            <sha256 value="6b225c77d08b14914bbbab6aa08051c755fee85eb4be8d8fef914fa6a87be1c1" origin="Computed from the QD-1833 fetch leg cache" />
+         </artifact>
+      </component>
+      <component group="androidx.datastore" name="datastore" version="1.1.3">
+         <artifact name="datastore-1.1.3.module">
+            <sha256 value="50405598395899e5b08e26c340f95368839df648617a3d6148bc51830bc6ca74" origin="Generated by Gradle" />
+         </artifact>
+         <artifact name="datastore-1.1.3.pom">
+            <sha256 value="1be2e7ac84bd398b7c6af56f30539d9414a5e5f23f5c81dd1b2ee87f2ed1ded6" origin="Computed from the QD-1833 fetch leg cache" />
+         </artifact>
+      </component>
+      <component group="androidx.datastore" name="datastore-android" version="1.1.3">
+         <artifact name="datastore-android-1.1.3.module">
+            <sha256 value="21af00a639a0100f09783621d04c2cfaff771024c2e2561baa3a7cf26509be42" origin="Generated by Gradle" />
+         </artifact>
+         <artifact name="datastore-android-1.1.3.pom">
+            <sha256 value="52810a12bb94bab98227c6188b1285c9da30268d5fb8b83822389ad78dc14268" origin="Computed from the QD-1833 fetch leg cache" />
+         </artifact>
+         <artifact name="datastore-release.aar">
+            <sha256 value="7a9d6f60218d775fec39a8584043359dfb6a635a61d68617aa6e9826d89a013b" origin="Generated by Gradle" />
+         </artifact>
+      </component>
+      <component group="androidx.datastore" name="datastore-core" version="1.1.3">
+         <artifact name="datastore-core-1.1.3.module">
+            <sha256 value="f259b969fa4366bc5ed164f40259e08f6ddedb9acb0fed44dc10a54a7674a7d6" origin="Generated by Gradle" />
+         </artifact>
+         <artifact name="datastore-core-1.1.3.pom">
+            <sha256 value="474bcaa0bb08cc960177e5711b9b0a687a8ca3f11974b3120ce2c053d0a60e52" origin="Computed from the QD-1833 fetch leg cache" />
+         </artifact>
+      </component>
+      <component group="androidx.datastore" name="datastore-core-android" version="1.1.3">
+         <artifact name="datastore-core-android-1.1.3.module">
+            <sha256 value="93a112ede8c2163fa0cbb3d5bd1c0523b804bf0d1c6cb6720877d59bdaa61fea" origin="Generated by Gradle" />
+         </artifact>
+         <artifact name="datastore-core-android-1.1.3.pom">
+            <sha256 value="f41e249886f96d63ed0b8fa05853db4834520166fb4d4142cba1ccd1590ebf34" origin="Computed from the QD-1833 fetch leg cache" />
+         </artifact>
+         <artifact name="datastore-core-release.aar">
+            <sha256 value="b0af78f90883407ae63fd14857c4e62e771f3e9e3f82e097715b4da9388de0f2" origin="Generated by Gradle" />
+         </artifact>
+      </component>
+      <component group="androidx.datastore" name="datastore-core-okio" version="1.1.3">
+         <artifact name="datastore-core-okio-1.1.3.module">
+            <sha256 value="496bef0b7f18fd93ddd3e8ff9ab76f5aae1874336b4a9c1eee7ed882305d63ec" origin="Generated by Gradle" />
+         </artifact>
+         <artifact name="datastore-core-okio-1.1.3.pom">
+            <sha256 value="a8d88eec7310a217c3cb39408c0add3aec9dfa2b8a25a89af1abfe1d13147a09" origin="Computed from the QD-1833 fetch leg cache" />
+         </artifact>
+      </component>
+      <component group="androidx.datastore" name="datastore-core-okio-jvm" version="1.1.3">
+         <artifact name="datastore-core-okio-jvm-1.1.3.jar">
+            <sha256 value="291506b4fce398249793e327207635bd4df25181d9539808d7181a4abd0875f5" origin="Generated by Gradle" />
+         </artifact>
+         <artifact name="datastore-core-okio-jvm-1.1.3.module">
+            <sha256 value="cd598ab8980114fb24add5f27cac5595dc311b6822ee3527542dc5c05716735b" origin="Generated by Gradle" />
+         </artifact>
+         <artifact name="datastore-core-okio-jvm-1.1.3.pom">
+            <sha256 value="03a6d8aec66d48ea6fd554bfa74bf1efba4e048900d568a9340a14f2a572dd1c" origin="Computed from the QD-1833 fetch leg cache" />
+         </artifact>
+      </component>
+      <component group="androidx.datastore" name="datastore-preferences" version="1.1.3">
+         <artifact name="datastore-preferences-1.1.3.module">
+            <sha256 value="ef37e7952e4c10dd9328c77d0470a611737980a58deaed0631bdb27b4d1fc2fc" origin="Generated by Gradle" />
+         </artifact>
+         <artifact name="datastore-preferences-1.1.3.pom">
+            <sha256 value="be44d748ba13a9c77b531a16d565d40cf599f87284a4d3e6df19d2bbc464dc41" origin="Computed from the QD-1833 fetch leg cache" />
+         </artifact>
+      </component>
+      <component group="androidx.datastore" name="datastore-preferences-android" version="1.1.3">
+         <artifact name="datastore-preferences-android-1.1.3.module">
+            <sha256 value="c1ade0af85dbd593ce20c1a944f42bf6d316f7ee2b080292f64327796944e74f" origin="Generated by Gradle" />
+         </artifact>
+         <artifact name="datastore-preferences-android-1.1.3.pom">
+            <sha256 value="d808e9cf56d503eff9451039866964b07481f3f0ea3fc7e010cc0761278dd6eb" origin="Computed from the QD-1833 fetch leg cache" />
+         </artifact>
+         <artifact name="datastore-preferences-release.aar">
+            <sha256 value="90db5c04b1486fad2a0fe29020fe3944c0fa0c5d36f1411edea19900742a4513" origin="Generated by Gradle" />
+         </artifact>
+      </component>
+      <component group="androidx.datastore" name="datastore-preferences-core" version="1.1.3">
+         <artifact name="datastore-preferences-core-1.1.3.module">
+            <sha256 value="ff5817079f823028f2015a4d90ff65998b8600df5eea622fd431c7c54cbef35f" origin="Generated by Gradle" />
+         </artifact>
+         <artifact name="datastore-preferences-core-1.1.3.pom">
+            <sha256 value="e09431a96081283f38d6f9ed5d42301a11d1b713e6b83000035065fa107667b8" origin="Computed from the QD-1833 fetch leg cache" />
+         </artifact>
+      </component>
+      <component group="androidx.datastore" name="datastore-preferences-core-jvm" version="1.1.3">
+         <artifact name="datastore-preferences-core-jvm-1.1.3.jar">
+            <sha256 value="cb39e1223b4324d730c573a2bcea3a35309ebd9358fbe630899705a3fbcacaf6" origin="Generated by Gradle" />
+         </artifact>
+         <artifact name="datastore-preferences-core-jvm-1.1.3.module">
+            <sha256 value="8d4baec72dd700355c4adff7353f7574c94729ad28a15fd9e1508f62596c48ba" origin="Generated by Gradle" />
+         </artifact>
+         <artifact name="datastore-preferences-core-jvm-1.1.3.pom">
+            <sha256 value="40f77b99ca431d359e6b91b51606fc12295aa8e266b1082ed19a540a2128bc08" origin="Computed from the QD-1833 fetch leg cache" />
+         </artifact>
+      </component>
+      <component group="androidx.datastore" name="datastore-preferences-external-protobuf" version="1.1.3">
+         <artifact name="datastore-preferences-external-protobuf-1.1.3.jar">
+            <sha256 value="fcb3f373cf743426c85ebb0d3cc644aefaf26f39b7fa55bb90238d41b689eca7" origin="Generated by Gradle" />
+         </artifact>
+         <artifact name="datastore-preferences-external-protobuf-1.1.3.module">
+            <sha256 value="04dfdd602d8301c1bf22237e9f120ef9226fbc02a2fce51219fb31986ae30080" origin="Generated by Gradle" />
+         </artifact>
+         <artifact name="datastore-preferences-external-protobuf-1.1.3.pom">
+            <sha256 value="0cc951e64389d0c7910c26b7d978307aa3c88cc0cbb63e6bdddf29b8d1fa31e1" origin="Computed from the QD-1833 fetch leg cache" />
+         </artifact>
+      </component>
+      <component group="androidx.datastore" name="datastore-preferences-proto" version="1.1.3">
+         <artifact name="datastore-preferences-proto-1.1.3.jar">
+            <sha256 value="63686a612f39b8ca603bebe3376d55fb6c9ee28a4a5173efa49c89cbcca8a127" origin="Generated by Gradle" />
+         </artifact>
+         <artifact name="datastore-preferences-proto-1.1.3.module">
+            <sha256 value="94e74db44f8bd58990a49104facb84eea78e43fc5d606dce5852781033b4278b" origin="Generated by Gradle" />
+         </artifact>
+         <artifact name="datastore-preferences-proto-1.1.3.pom">
+            <sha256 value="ff8596d18f5d7d856ff40b6f1b984244dcc861d736f20c9d6ad17847223ac1a2" origin="Computed from the QD-1833 fetch leg cache" />
+         </artifact>
+      </component>
+      <component group="androidx.drawerlayout" name="drawerlayout" version="1.1.1">
+         <artifact name="drawerlayout-1.1.1.aar">
+            <sha256 value="2c5f0dca378eb78ca2c4403f9889c77daa3059302260f26a07fe9f63c08926fe" origin="Generated by Gradle" />
+         </artifact>
+         <artifact name="drawerlayout-1.1.1.pom">
+            <sha256 value="c12fa903ba53005962a72405f37896608718f41673fc4a62312e4536132f6f45" origin="Generated by Gradle" />
+         </artifact>
+      </component>
+      <component group="androidx.dynamicanimation" name="dynamicanimation" version="1.1.0">
+         <artifact name="dynamicanimation-1.1.0.aar">
+            <sha256 value="9062cc6637136a49ad17f8603c72519052ff9a569e617fc1b6db7086304da88f" origin="Generated by Gradle" />
+         </artifact>
+         <artifact name="dynamicanimation-1.1.0.module">
+            <sha256 value="9f5f44254b5ec6b17b4965b8b641851d2888dbd474c6ca81a9caf512718f0262" origin="Generated by Gradle" />
+         </artifact>
+         <artifact name="dynamicanimation-1.1.0.pom">
+            <sha256 value="caecb7b379585d8e4070ebafae3974a137c6689de8077f9165935b3605784a93" origin="Computed from the QD-1833 fetch leg cache" />
+         </artifact>
+      </component>
+      <component group="androidx.emoji2" name="emoji2" version="1.3.0">
+         <artifact name="emoji2-1.3.0.module">
+            <sha256 value="ddc851edba65fd15a7a1bc3ad18648e2f732dd5ad8ef3602224bce0647f5b4d1" origin="Generated by Gradle" />
+         </artifact>
+         <artifact name="emoji2-1.3.0.pom">
+            <sha256 value="14ebbea8234f013211965fdd08b42ee907ce0075af321018c8c2865c2e5db0eb" origin="Computed from the QD-1833 fetch leg cache" />
+         </artifact>
+      </component>
+      <component group="androidx.emoji2" name="emoji2-views-helper" version="1.2.0">
+         <artifact name="emoji2-views-helper-1.2.0.module">
+            <sha256 value="a3a9db581abf1787b01ff15c40f059530e8e64f3937caa2d788f42eb39893268" origin="Generated by Gradle" />
+         </artifact>
+         <artifact name="emoji2-views-helper-1.2.0.pom">
+            <sha256 value="db59052e89d13b79464b04bd1f874d797f1d97d83f4937f669a53e1f68a80237" origin="Computed from the QD-1833 fetch leg cache" />
+         </artifact>
+      </component>
+      <component group="androidx.fragment" name="fragment" version="1.8.9">
+         <artifact name="fragment-1.8.9.aar">
+            <sha256 value="12de5b89ab6641c1d8da82b63dc816652622b06d2781b949b6fbd2dff9fac492" origin="Generated by Gradle" />
+         </artifact>
+         <artifact name="fragment-1.8.9.module">
+            <sha256 value="67af03fb14d0e2bae2a7c62185d3a5607a915ed1fc494952afb165cd12b00b7c" origin="Generated by Gradle" />
+         </artifact>
+         <artifact name="fragment-1.8.9.pom">
+            <sha256 value="8135a58b3ec9379c8afb4acce863f35e7654fddf1c602191f8d3feec13afed36" origin="Computed from the QD-1833 fetch leg cache" />
+         </artifact>
+      </component>
+      <component group="androidx.fragment" name="fragment-ktx" version="1.8.9">
+         <artifact name="fragment-ktx-1.8.9.aar">
+            <sha256 value="078ad5877b04f4bf7350198579d81f9c8796fa20e46b4ade3f231a370456c5ad" origin="Generated by Gradle" />
+         </artifact>
+         <artifact name="fragment-ktx-1.8.9.module">
+            <sha256 value="4e66c1b0f47b94d3e0dc41607d3af6b292996e98f065debedcbf8c791400081f" origin="Generated by Gradle" />
+         </artifact>
+         <artifact name="fragment-ktx-1.8.9.pom">
+            <sha256 value="3f49efd6a604e2990d4baa332079c1f6b539891ea03026f1d673ca5dcf7f034f" origin="Computed from the QD-1833 fetch leg cache" />
+         </artifact>
+      </component>
+      <component group="androidx.lifecycle" name="lifecycle-common" version="2.1.0">
+         <artifact name="lifecycle-common-2.1.0.pom">
+            <sha256 value="692c2a60437a95220c8fbb6e8943196f255f535d1a7c58714e6c46530782f276" origin="Generated by Gradle" />
+         </artifact>
+      </component>
+      <component group="androidx.lifecycle" name="lifecycle-common" version="2.10.0">
+         <artifact name="lifecycle-common-2.10.0.module">
+            <sha256 value="5d1247b1edfbdc9ddedcbe525c9d2629567b1c538cb7a9c620cd044a124b5c73" origin="Generated by Gradle" />
+         </artifact>
+         <artifact name="lifecycle-common-2.10.0.pom">
+            <sha256 value="1004f4df05118b13c2a909846badc66646ed277944706a604e4dd8284d53548b" origin="Computed from the QD-1833 fetch leg cache" />
+         </artifact>
+      </component>
+      <component group="androidx.lifecycle" name="lifecycle-common" version="2.3.1">
+         <artifact name="lifecycle-common-2.3.1.module">
+            <sha256 value="5fb7c8514d8c56cada5e29ef89dc0289e71942ab4cb0b2e6dca137b9dcb8fdd4" origin="Generated by Gradle" />
+         </artifact>
+         <artifact name="lifecycle-common-2.3.1.pom">
+            <sha256 value="8cd23d889a14095c6ce16840d29b1a6388fa5e115144c1309d4d6d469c1bc351" origin="Computed from the QD-1833 fetch leg cache" />
+         </artifact>
+      </component>
+      <component group="androidx.lifecycle" name="lifecycle-common" version="2.5.1">
+         <artifact name="lifecycle-common-2.5.1.module">
+            <sha256 value="7d4bc2961cd5bd399e3621d434f0c453dd6cadf891f917a946cc291abdda8f1a" origin="Generated by Gradle" />
+         </artifact>
+         <artifact name="lifecycle-common-2.5.1.pom">
+            <sha256 value="82d2192e3de9fdd7f45b9088e27315e7dbec02d094632faa6a39251690d28cc0" origin="Computed from the QD-1833 fetch leg cache" />
+         </artifact>
+      </component>
+      <component group="androidx.lifecycle" name="lifecycle-livedata" version="2.1.0">
+         <artifact name="lifecycle-livedata-2.1.0.pom">
+            <sha256 value="1e4c580c995e41cd18455cfb87e3e43955be9db9ec63a8fb3c7259f01b7c4e3c" origin="Generated by Gradle" />
+         </artifact>
+      </component>
+      <component group="androidx.lifecycle" name="lifecycle-livedata" version="2.3.1">
+         <artifact name="lifecycle-livedata-2.3.1.module">
+            <sha256 value="93494e78d5049dff897fde50f477e7b965e9a3de4a1ed453b5f0cbc409eb4e4c" origin="Generated by Gradle" />
+         </artifact>
+         <artifact name="lifecycle-livedata-2.3.1.pom">
+            <sha256 value="f8effc901d00ad433f3692b6cc22c792c2c5fbe0ac7bdab4c4da04b9b714510c" origin="Computed from the QD-1833 fetch leg cache" />
+         </artifact>
+      </component>
+      <component group="androidx.lifecycle" name="lifecycle-livedata-core" version="2.3.1">
+         <artifact name="lifecycle-livedata-core-2.3.1.module">
+            <sha256 value="b1e095d550d39a7d6c815761d6dbe3fd64eb31a39dc28146e78bbf2c01ba8f41" origin="Generated by Gradle" />
+         </artifact>
+         <artifact name="lifecycle-livedata-core-2.3.1.pom">
+            <sha256 value="fb996222e3de47f1bdeb8b36590b8c11898a4f72f9138da187365d3103a143fb" origin="Computed from the QD-1833 fetch leg cache" />
+         </artifact>
+      </component>
+      <component group="androidx.lifecycle" name="lifecycle-livedata-ktx" version="2.10.0">
+         <artifact name="lifecycle-livedata-ktx-2.10.0.aar">
+            <sha256 value="3b42f425ab72b1d142ada7e075d78d9ab1500703729c1a342148eff4c0c23dcf" origin="Generated by Gradle" />
+         </artifact>
+         <artifact name="lifecycle-livedata-ktx-2.10.0.module">
+            <sha256 value="4d37fcd30801b06d5c508914b01154ee397071b0d5fcd634a48a45ded2dee09e" origin="Generated by Gradle" />
+         </artifact>
+         <artifact name="lifecycle-livedata-ktx-2.10.0.pom">
+            <sha256 value="7af2b719de003f8a0259af8ae19faf3ff777430d96bb7ec7248d180ae3e464af" origin="Computed from the QD-1833 fetch leg cache" />
+         </artifact>
+      </component>
+      <component group="androidx.lifecycle" name="lifecycle-runtime" version="2.10.0">
+         <artifact name="lifecycle-runtime-2.10.0.module">
+            <sha256 value="da805fa017a4acce13f501469a75a3f306248eebc58f5bcc28019b0015dfba65" origin="Generated by Gradle" />
+         </artifact>
+         <artifact name="lifecycle-runtime-2.10.0.pom">
+            <sha256 value="4a8b5eec54d5ecdf099ea53b2e4e9f24db2967ea5d393097b6a6c549ed69308d" origin="Computed from the QD-1833 fetch leg cache" />
+         </artifact>
+      </component>
+      <component group="androidx.lifecycle" name="lifecycle-runtime" version="2.6.1">
+         <artifact name="lifecycle-runtime-2.6.1.module">
+            <sha256 value="a4cbb01a42d07047bd8d870017c96a1b0b7b4673320e86b66317a13be2ec10c7" origin="Generated by Gradle" />
+         </artifact>
+         <artifact name="lifecycle-runtime-2.6.1.pom">
+            <sha256 value="41e71d003d437f169d4e8ada59cb1982f1b47b7d25c23010b8fc81d528a740d5" origin="Computed from the QD-1833 fetch leg cache" />
+         </artifact>
+      </component>
+      <component group="androidx.lifecycle" name="lifecycle-runtime-compose" version="2.10.0">
+         <artifact name="lifecycle-runtime-compose-2.10.0.module">
+            <sha256 value="632ba85b243a0404f6f33ad6e7c996f7ba9a42f377db084734ae7a318eaa6ec8" origin="Generated by Gradle" />
+         </artifact>
+         <artifact name="lifecycle-runtime-compose-2.10.0.pom">
+            <sha256 value="0f790ce151911010d537cd20452675017ff25fdff1fb5cdf499bf3a05ad42caa" origin="Computed from the QD-1833 fetch leg cache" />
+         </artifact>
+      </component>
+      <component group="androidx.lifecycle" name="lifecycle-runtime-ktx" version="2.10.0">
+         <artifact name="lifecycle-runtime-ktx-2.10.0.module">
+            <sha256 value="556f15957376858b6e3abc08fb3df566ea5eb4067149253194bf2a049606db4e" origin="Generated by Gradle" />
+         </artifact>
+         <artifact name="lifecycle-runtime-ktx-2.10.0.pom">
+            <sha256 value="060ad1753381e7af9d7a5b89829f394ef6fd47f77e31ba4c812462bc37bda618" origin="Computed from the QD-1833 fetch leg cache" />
+         </artifact>
+      </component>
+      <component group="androidx.lifecycle" name="lifecycle-viewmodel" version="2.6.1">
+         <artifact name="lifecycle-viewmodel-2.6.1.module">
+            <sha256 value="2b406faea5c12f2b8df4b7a60931f846648f2e1f4d78361e198d1184f19a4797" origin="Generated by Gradle" />
+         </artifact>
+         <artifact name="lifecycle-viewmodel-2.6.1.pom">
+            <sha256 value="dc2e8e65db53d21659a27ed93b966dee336c1c2e8e872861677389a99b8b9134" origin="Computed from the QD-1833 fetch leg cache" />
+         </artifact>
+      </component>
+      <component group="androidx.lifecycle" name="lifecycle-viewmodel-compose" version="2.10.0">
+         <artifact name="lifecycle-viewmodel-compose-2.10.0.module">
+            <sha256 value="27c1036d01cc82d0142b04e0d4d7db3c99100472a592beaf758bc2e8659f2ee7" origin="Generated by Gradle" />
+         </artifact>
+         <artifact name="lifecycle-viewmodel-compose-2.10.0.pom">
+            <sha256 value="480b70b66c935a1f492742ef5ae16df974d7b4957a011f2795002072d5ed5259" origin="Computed from the QD-1833 fetch leg cache" />
+         </artifact>
+      </component>
+      <component group="androidx.lifecycle" name="lifecycle-viewmodel-compose" version="2.9.1">
+         <artifact name="lifecycle-viewmodel-compose-2.9.1.module">
+            <sha256 value="dfdb95a6a544e2c19671380c855ea3cb1668c01aca36c32421aac5d14f540899" origin="Generated by Gradle" />
+         </artifact>
+         <artifact name="lifecycle-viewmodel-compose-2.9.1.pom">
+            <sha256 value="6fffd5f8f1ce9501f29db3fd7c45a378bfccff962c9c57f2658fd381a73667d2" origin="Computed from the QD-1833 fetch leg cache" />
+         </artifact>
+      </component>
+      <component group="androidx.lifecycle" name="lifecycle-viewmodel-savedstate" version="2.5.1">
+         <artifact name="lifecycle-viewmodel-savedstate-2.5.1.module">
+            <sha256 value="29acd5fe614b3f89123eb838f688d625eaa8b422c8d1905b48ad8e760cd7ad8b" origin="Generated by Gradle" />
+         </artifact>
+         <artifact name="lifecycle-viewmodel-savedstate-2.5.1.pom">
+            <sha256 value="3d77fa3b0e026d86b723bbc134742e232e8f99ce18a11df5b789562e9a6c0a6f" origin="Computed from the QD-1833 fetch leg cache" />
+         </artifact>
+      </component>
+      <component group="androidx.navigationevent" name="navigationevent" version="1.0.2">
+         <artifact name="navigationevent-1.0.2.module">
+            <sha256 value="840d93b05b827906e165f717a0378a0ecccdeb3e0d11490ea14d5ab5b1082627" origin="Generated by Gradle" />
+         </artifact>
+         <artifact name="navigationevent-1.0.2.pom">
+            <sha256 value="1b042a07aa22d54f06685c37f093dea4f26d9efae5b2010394b0c6584e888143" origin="Computed from the QD-1833 fetch leg cache" />
+         </artifact>
+      </component>
+      <component group="androidx.navigationevent" name="navigationevent-android" version="1.0.2">
+         <artifact name="navigationevent-android-1.0.2.module">
+            <sha256 value="427d2d0606554f10030bc8986ee8e3ecdb9f90a799f75c7d80f17c347868f554" origin="Generated by Gradle" />
+         </artifact>
+         <artifact name="navigationevent-android-1.0.2.pom">
+            <sha256 value="ea1c8f593b94772d6a953af6a3734690ef928bdf41f6385c3ede0b2cae7637d3" origin="Computed from the QD-1833 fetch leg cache" />
+         </artifact>
+         <artifact name="navigationevent.aar">
+            <sha256 value="3fa191e3da2f6b601e944fb03a09a12278e49418dd1a9b22cd6b99f66e4283fd" origin="Generated by Gradle" />
+         </artifact>
+      </component>
+      <component group="androidx.navigationevent" name="navigationevent-compose" version="1.0.2">
+         <artifact name="navigationevent-compose-1.0.2.module">
+            <sha256 value="a44b15fe38b694a81b3317e25ee204ea4fceba8f9f83eb842a09a4beef8f2998" origin="Generated by Gradle" />
+         </artifact>
+         <artifact name="navigationevent-compose-1.0.2.pom">
+            <sha256 value="0a584cb25afe0de10b8ade9a0d514f7af53a2469f32300a7629ace160638e308" origin="Computed from the QD-1833 fetch leg cache" />
+         </artifact>
+      </component>
+      <component group="androidx.navigationevent" name="navigationevent-compose-android" version="1.0.2">
+         <artifact name="navigationevent-compose-android-1.0.2.module">
+            <sha256 value="b2c0c9389144e661ac0e732fb26da1f782a15d6ba575ab8b11c721a7d81d81a2" origin="Generated by Gradle" />
+         </artifact>
+         <artifact name="navigationevent-compose-android-1.0.2.pom">
+            <sha256 value="1f880fadcc77d281ebb1cbca9a7d4cf242d81a89afd334feebb4d43135b326c5" origin="Computed from the QD-1833 fetch leg cache" />
+         </artifact>
+         <artifact name="navigationevent-compose.aar">
+            <sha256 value="6064ee738c2f3c99e1754f6aa380aabb57bf1ba973a4566276a3ecbbd2eaa3d0" origin="Generated by Gradle" />
+         </artifact>
+      </component>
+      <component group="androidx.profileinstaller" name="profileinstaller" version="1.3.1">
+         <artifact name="profileinstaller-1.3.1.module">
+            <sha256 value="cc7eed0ed4b669de84b852f78797a50018a4f30002e1e38aaa668af22ca5b460" origin="Generated by Gradle" />
+         </artifact>
+         <artifact name="profileinstaller-1.3.1.pom">
+            <sha256 value="08263eb70a814a7cb26d11d3a83825f84c29f3e4b59f9134724e0e02e2bbd768" origin="Computed from the QD-1833 fetch leg cache" />
+         </artifact>
+      </component>
+      <component group="androidx.recyclerview" name="recyclerview" version="1.4.0">
+         <artifact name="recyclerview-1.4.0.aar">
+            <sha256 value="0f32ccaffcda74c3f87f0b4cfe6ae78e8aa4eb3ad7dda4f2edf06eedc947a5cf" origin="Generated by Gradle" />
+         </artifact>
+         <artifact name="recyclerview-1.4.0.module">
+            <sha256 value="631d996322198595129c1d02805346361d811c06f25545fa8bbca567355f6f98" origin="Generated by Gradle" />
+         </artifact>
+         <artifact name="recyclerview-1.4.0.pom">
+            <sha256 value="d551d4343861814e05380f67f8c2e63140b84df37435ffd2eb53528a96045d63" origin="Computed from the QD-1833 fetch leg cache" />
+         </artifact>
+      </component>
+      <component group="androidx.savedstate" name="savedstate" version="1.2.1">
+         <artifact name="savedstate-1.2.1.module">
+            <sha256 value="5bb656fc760d9e3996b535160cbb4106033c9f736e9089e6ef4eb0c669785066" origin="Generated by Gradle" />
+         </artifact>
+         <artifact name="savedstate-1.2.1.pom">
+            <sha256 value="0d33bc285df1e12f22780f1624a6f0b38ea2a6181b0955ec6641caf620c50cbf" origin="Computed from the QD-1833 fetch leg cache" />
+         </artifact>
+      </component>
+      <component group="androidx.savedstate" name="savedstate" version="1.3.0">
+         <artifact name="savedstate-1.3.0.module">
+            <sha256 value="19d2501e044c61f224e24fec5869cbc9dbf2010920f64765905ef4d1941a5e6b" origin="Generated by Gradle" />
+         </artifact>
+         <artifact name="savedstate-1.3.0.pom">
+            <sha256 value="dc5a6c42f3f4ecd3747f6dfece0cdf68b67842c70945686af17c74030df9e515" origin="Computed from the QD-1833 fetch leg cache" />
+         </artifact>
+      </component>
+      <component group="androidx.savedstate" name="savedstate-compose" version="1.3.0">
+         <artifact name="savedstate-compose-1.3.0.module">
+            <sha256 value="15a07a0fdb8ed58a48ca21e981d38ab72b2bbfd96463c33a7050df1c27699a75" origin="Generated by Gradle" />
+         </artifact>
+         <artifact name="savedstate-compose-1.3.0.pom">
+            <sha256 value="de0d5abbaa76bc12e2b400d2a856b1565ee6a3c2ffdb8dae995e5f0d88132296" origin="Computed from the QD-1833 fetch leg cache" />
+         </artifact>
+      </component>
+      <component group="androidx.savedstate" name="savedstate-compose" version="1.3.1">
+         <artifact name="savedstate-compose-1.3.1.module">
+            <sha256 value="23c1fa4559a0fcb59beab64e4e70ad7be45930607e0e2f4f2751529b8d3371c7" origin="Generated by Gradle" />
+         </artifact>
+         <artifact name="savedstate-compose-1.3.1.pom">
+            <sha256 value="065babb8a5a72cd04b3de9a2b86679a7d558450a49f92379b18661f42ebd09b5" origin="Computed from the QD-1833 fetch leg cache" />
+         </artifact>
+      </component>
+      <component group="androidx.savedstate" name="savedstate-compose" version="1.3.2">
+         <artifact name="savedstate-compose-1.3.2.module">
+            <sha256 value="3e4b8353f8b738e7bf497b8a15631bf5fdf6abd09dcd125c13aeb5048fa6bc13" origin="Generated by Gradle" />
+         </artifact>
+         <artifact name="savedstate-compose-1.3.2.pom">
+            <sha256 value="95ffc22b591ec37aeab8c7738f434d0ecd8831da2084f207396839a7f71c0083" origin="Computed from the QD-1833 fetch leg cache" />
+         </artifact>
+      </component>
+      <component group="androidx.savedstate" name="savedstate-compose" version="1.4.0">
+         <artifact name="savedstate-compose-1.4.0.module">
+            <sha256 value="7275211901a07ee3973e40a3455e8ad12955d1d234dc2489f8686fcfc820b8a8" origin="Generated by Gradle" />
+         </artifact>
+         <artifact name="savedstate-compose-1.4.0.pom">
+            <sha256 value="b15f47b42585442c9b6a9d416afc30782c69dbf9a5760a2c37175f0024f0d17e" origin="Computed from the QD-1833 fetch leg cache" />
+         </artifact>
+      </component>
+      <component group="androidx.savedstate" name="savedstate-compose-android" version="1.3.0">
+         <artifact name="savedstate-compose-android-1.3.0.module">
+            <sha256 value="823a95006413fc1fd7676241df3a60e0e7102ede3b73a0a1514dfb82b4a6f018" origin="Generated by Gradle" />
+         </artifact>
+         <artifact name="savedstate-compose-android-1.3.0.pom">
+            <sha256 value="4da17fbd1db36fa931fbdbf873ada793a16d76138fd4446517d8172aa21eaf31" origin="Computed from the QD-1833 fetch leg cache" />
+         </artifact>
+      </component>
+      <component group="androidx.savedstate" name="savedstate-ktx" version="1.2.1">
+         <artifact name="savedstate-ktx-1.2.1.module">
+            <sha256 value="94359184b2ba51c0f498a2b9055d37b372231ef9bcc54a4972ac99f0303afff1" origin="Generated by Gradle" />
+         </artifact>
+         <artifact name="savedstate-ktx-1.2.1.pom">
+            <sha256 value="d09553211f6703b19aefd608d6007c77132d27a281556a8e689d92764ec27d3b" origin="Computed from the QD-1833 fetch leg cache" />
+         </artifact>
+      </component>
+      <component group="androidx.savedstate" name="savedstate-ktx" version="1.3.1">
+         <artifact name="savedstate-ktx-1.3.1.module">
+            <sha256 value="59007d8d33cf166fdfd1a9bf56ccfd212e9822c04b3a741966face5918610655" origin="Generated by Gradle" />
+         </artifact>
+         <artifact name="savedstate-ktx-1.3.1.pom">
+            <sha256 value="14cec91f73dde4d4c7a11ec660b6c5d083dddf30ef412cf6a1743dc10a62a5b8" origin="Computed from the QD-1833 fetch leg cache" />
+         </artifact>
+      </component>
+      <component group="androidx.transition" name="transition" version="1.5.0">
+         <artifact name="transition-1.5.0.module">
+            <sha256 value="ad433467f5ede87ad2b3c59f7fe063984cf0720cdacd10591f5d8f84e3a4e095" origin="Generated by Gradle" />
+         </artifact>
+         <artifact name="transition-1.5.0.pom">
+            <sha256 value="db6c7497f0f094ff2eecfb329e1700658f0d6c56fb088482f7e9b774de9ad53f" origin="Computed from the QD-1833 fetch leg cache" />
+         </artifact>
+      </component>
+      <component group="androidx.viewpager2" name="viewpager2" version="1.1.0-beta02">
+         <artifact name="viewpager2-1.1.0-beta02.aar">
+            <sha256 value="bafac3ca991ed68a2c7ca6ff352966d200b12e66a342d10f497cb8168f59054a" origin="Generated by Gradle" />
+         </artifact>
+         <artifact name="viewpager2-1.1.0-beta02.module">
+            <sha256 value="1dd2ebd9c18d7299ac9c8d331ae39f2a38fa0c9ed32d6606e041ac34d0c38a3d" origin="Generated by Gradle" />
+         </artifact>
+         <artifact name="viewpager2-1.1.0-beta02.pom">
+            <sha256 value="1c2485aab537e5e9cc6fbeb289f0422c0ba89b44a78d5ebcf2cdc27c51f0f503" origin="Computed from the QD-1833 fetch leg cache" />
+         </artifact>
+      </component>
+      <component group="androidx.window" name="window-core" version="1.4.0">
+         <artifact name="window-core-1.4.0.module">
+            <sha256 value="2bfe555d7fea5456c5cb6d4d140ac88d8dcb6dbbd284443a8d2376eaa1de09ba" origin="Generated by Gradle" />
+         </artifact>
+         <artifact name="window-core-1.4.0.pom">
+            <sha256 value="f9e5abee2bb8ac832492449a581ebf9b945013d29fe2abd82a74793031658a99" origin="Computed from the QD-1833 fetch leg cache" />
+         </artifact>
+      </component>
+      <component group="androidx.window" name="window-core" version="1.5.0">
+         <artifact name="window-core-1.5.0.module">
+            <sha256 value="595604f055a12508ec3c774f2d90c5e56414ba6246c754172d9c95c8a00ec04f" origin="Generated by Gradle" />
+         </artifact>
+         <artifact name="window-core-1.5.0.pom">
+            <sha256 value="e38a30fe9a9ccb575531b265fec8e23207bda9818977aae495f3fe74b9c9e1f3" origin="Computed from the QD-1833 fetch leg cache" />
+         </artifact>
+      </component>
+      <component group="androidx.window" name="window-core-android" version="1.4.0">
+         <artifact name="window-core-android-1.4.0.module">
+            <sha256 value="ff8230297fa7779d90c4e016571139dc06cac39429267d4c630dad36f486e631" origin="Generated by Gradle" />
+         </artifact>
+         <artifact name="window-core-android-1.4.0.pom">
+            <sha256 value="0242044ca971c4167a099421a63064f1322163257a2392a8ef502dbf5f08fd91" origin="Computed from the QD-1833 fetch leg cache" />
+         </artifact>
+      </component>
+      <component group="com.google.android.datatransport" name="transport-api" version="3.1.0">
+         <artifact name="transport-api-3.1.0.aar">
+            <sha256 value="7dafc39f0ea835473366acc346f7e67fc8443f4c645d999c3e987bcad6b88c7b" origin="Generated by Gradle" />
+         </artifact>
+         <artifact name="transport-api-3.1.0.pom">
+            <sha256 value="2560c245693d1f2d619903b6dd1b7cf9df11f774180bc3f09c21598e186f8648" origin="Generated by Gradle" />
+         </artifact>
+      </component>
+      <component group="com.google.android.datatransport" name="transport-backend-cct" version="3.1.9">
+         <artifact name="transport-backend-cct-3.1.9.aar">
+            <sha256 value="07a32025a65b08ee7e11d14dc539a758b66713f0c1d13900a81599ceadbaf44d" origin="Generated by Gradle" />
+         </artifact>
+         <artifact name="transport-backend-cct-3.1.9.pom">
+            <sha256 value="3ce9eb56f52c15e96683030fffc8db553bc41d1e999e207cb904cbec45d4fd49" origin="Generated by Gradle" />
+         </artifact>
+      </component>
+      <component group="com.google.android.datatransport" name="transport-runtime" version="3.1.9">
+         <artifact name="transport-runtime-3.1.9.aar">
+            <sha256 value="41745c5b8f427d24439015b84f651ad420718991867d2afc262c264009b802c1" origin="Generated by Gradle" />
+         </artifact>
+         <artifact name="transport-runtime-3.1.9.pom">
+            <sha256 value="86f452b74551062623fad0b0bb6bc4dc2a6ba9f44a99834d0e50fb047051357b" origin="Generated by Gradle" />
+         </artifact>
+      </component>
+      <component group="com.google.android.gms" name="play-services-basement" version="18.4.0">
+         <artifact name="play-services-basement-18.4.0.pom">
+            <sha256 value="05ca7c0ace0d6260931f97ed32c60ce598071ff560d3fa44f49e6f0695d2b687" origin="Generated by Gradle" />
+         </artifact>
+      </component>
+      <component group="com.google.android.gms" name="play-services-basement" version="18.5.0">
+         <artifact name="play-services-basement-18.5.0.pom">
+            <sha256 value="8a01dc8f3de942394c50b30145d4ad98f00bc19c1a9bcd08e1199b167d29ce81" origin="Generated by Gradle" />
+         </artifact>
+      </component>
+      <component group="com.google.android.gms" name="play-services-cloud-messaging" version="17.2.0">
+         <artifact name="play-services-cloud-messaging-17.2.0.aar">
+            <sha256 value="27255e7fe9706483816b158db25cf319f6a26a0566feff41597ce8807a350e37" origin="Generated by Gradle" />
+         </artifact>
+         <artifact name="play-services-cloud-messaging-17.2.0.pom">
+            <sha256 value="65f5833e621368dfb0eb203dcafcf070c5cece5a60ca18842ce7081d440e0419" origin="Generated by Gradle" />
+         </artifact>
+      </component>
+      <component group="com.google.android.gms" name="play-services-stats" version="17.0.2">
+         <artifact name="play-services-stats-17.0.2.aar">
+            <sha256 value="dd4314a53f49a378ec146103d36232b96c75454d29526336ccbdf132941764d3" origin="Generated by Gradle" />
+         </artifact>
+         <artifact name="play-services-stats-17.0.2.pom">
+            <sha256 value="68bb2bc131c0939858e3166f777c63903b990c7fcae3c1dea70a312937f6a73f" origin="Generated by Gradle" />
+         </artifact>
+      </component>
+      <component group="com.google.errorprone" name="error_prone_annotations" version="2.18.0">
+         <artifact name="error_prone_annotations-2.18.0.pom">
+            <sha256 value="920135797dcca5917b5a5c017642a58d340a4cd1bcd12f56f892a5663bd7bddc" origin="Generated by Gradle" />
+         </artifact>
+      </component>
+      <component group="com.google.errorprone" name="error_prone_annotations" version="2.26.0">
+         <artifact name="error_prone_annotations-2.26.0.jar">
+            <sha256 value="53cdfc0beb2d766fe03b78f0b11d020554cd419879d20380c38fa1dcf2ba1b50" origin="Generated by Gradle" />
+         </artifact>
+         <artifact name="error_prone_annotations-2.26.0.pom">
+            <sha256 value="c35a2780423fc7e535922a1a6f7e754728e6f9adaa26ada4c37f7d9d356b9e43" origin="Generated by Gradle" />
+         </artifact>
+      </component>
+      <component group="com.google.errorprone" name="error_prone_annotations" version="2.28.0">
+         <artifact name="error_prone_annotations-2.28.0.jar">
+            <sha256 value="f3fc8a3a0a4020706a373b00e7f57c2512dd26d1f83d28c7d38768f8682b231e" origin="Generated by Gradle" />
+         </artifact>
+         <artifact name="error_prone_annotations-2.28.0.pom">
+            <sha256 value="0ce909f13a568148476e5ee200f380f98c75ba08971aaf15db295eb77598ef3a" origin="Generated by Gradle" />
+         </artifact>
+      </component>
+      <component group="com.google.errorprone" name="error_prone_annotations" version="2.3.1">
+         <artifact name="error_prone_annotations-2.3.1.pom">
+            <sha256 value="3edce6b711ba368efe16b9b7aacb0214fbd648414cb9b965953a2e7ed89a819a" origin="Generated by Gradle" />
+         </artifact>
+      </component>
+      <component group="com.google.errorprone" name="error_prone_parent" version="2.18.0">
+         <artifact name="error_prone_parent-2.18.0.pom">
+            <sha256 value="47f22e99c7bf466391def16f8377985e5d3ba6f5bbcf65853644805513e15fad" origin="Generated by Gradle" />
+         </artifact>
+      </component>
+      <component group="com.google.errorprone" name="error_prone_parent" version="2.23.0">
+         <artifact name="error_prone_parent-2.23.0.pom">
+            <sha256 value="f5470a4b3104fe309fbe94a80d16c3c54d20f748f4c5de4f68a428688f30cbd4" origin="Generated by Gradle" />
+         </artifact>
+      </component>
+      <component group="com.google.errorprone" name="error_prone_parent" version="2.26.0">
+         <artifact name="error_prone_parent-2.26.0.pom">
+            <sha256 value="2c62b2aa68a899821d87ae83be0410badd4e7488172dece8b34e224675d6e936" origin="Generated by Gradle" />
+         </artifact>
+      </component>
+      <component group="com.google.errorprone" name="error_prone_parent" version="2.27.0">
+         <artifact name="error_prone_parent-2.27.0.pom">
+            <sha256 value="fa81829d049559df6927f9c9a6fd6bbd09f8b50e6d4736ae72c8300b6c3d7654" origin="Generated by Gradle" />
+         </artifact>
+      </component>
+      <component group="com.google.errorprone" name="error_prone_parent" version="2.28.0">
+         <artifact name="error_prone_parent-2.28.0.pom">
+            <sha256 value="accefdbb5416cef5fcd2ddc37db4f1fcb34a2193cc1a55dfe5970a131b3e7683" origin="Generated by Gradle" />
+         </artifact>
+      </component>
+      <component group="com.google.errorprone" name="error_prone_parent" version="2.3.1">
+         <artifact name="error_prone_parent-2.3.1.pom">
+            <sha256 value="767525d9a81129cd081968382980336327be4162b1e2251a182911daa733c123" origin="Generated by Gradle" />
+         </artifact>
+      </component>
+      <component group="com.google.errorprone" name="error_prone_parent" version="2.30.0">
+         <artifact name="error_prone_parent-2.30.0.pom">
+            <sha256 value="5e8834ccc0e5ed0c72f306c250b518e6ad10d075a9b7b910cf695cba1ee02a2d" origin="Generated by Gradle" />
+         </artifact>
+      </component>
+      <component group="com.google.firebase" name="firebase-annotations" version="17.0.0">
+         <artifact name="firebase-annotations-17.0.0.jar">
+            <sha256 value="f80305e6f7b5d111278d4df9504f51f7230e06c6457a0fa7c16e236c7613cc71" origin="Generated by Gradle" />
+         </artifact>
+         <artifact name="firebase-annotations-17.0.0.module">
+            <sha256 value="675f71742599d8ca6e86e20b972fc3439755a4c603108d85525f2aacfadb2337" origin="Generated by Gradle" />
+         </artifact>
+         <artifact name="firebase-annotations-17.0.0.pom">
+            <sha256 value="7ac92dfc3fbbdf6d68c8068edfc47505e8c737fee58946788cf14148c17f76d2" origin="Computed from the QD-1833 fetch leg cache" />
+         </artifact>
+      </component>
+      <component group="com.google.firebase" name="firebase-bom" version="34.0.0">
+         <artifact name="firebase-bom-34.0.0.pom">
+            <sha256 value="14cc003db5d9ba6c579f9375103771136d6df6c8ecbee9d7672ba91cd5695ab2" origin="Generated by Gradle" />
+         </artifact>
+      </component>
+      <component group="com.google.firebase" name="firebase-common" version="22.0.0">
+         <artifact name="firebase-common-22.0.0.aar">
+            <sha256 value="ff501c55351c8ac2a672cd3037dfecf5edd0eacf96ddf78f074cff9d82baddfb" origin="Generated by Gradle" />
+         </artifact>
+         <artifact name="firebase-common-22.0.0.pom">
+            <sha256 value="315dab435f072ac6af363c9effd1e98db1683d2f87a607f00d503c02cd847b1b" origin="Generated by Gradle" />
+         </artifact>
+      </component>
+      <component group="com.google.firebase" name="firebase-components" version="19.0.0">
+         <artifact name="firebase-components-19.0.0.aar">
+            <sha256 value="5d79597f7774b2f68ad57e91c2592e89ecef4d09a5f1c5c03c75f573f00cb3e4" origin="Generated by Gradle" />
+         </artifact>
+         <artifact name="firebase-components-19.0.0.pom">
+            <sha256 value="45fd1e8fd3e8d43a868948ee31771b78d2e5fc281b77254d90a995e14e299691" origin="Generated by Gradle" />
+         </artifact>
+      </component>
+      <component group="com.google.firebase" name="firebase-datatransport" version="18.2.0">
+         <artifact name="firebase-datatransport-18.2.0.aar">
+            <sha256 value="b2b28f6ba173f5e0c4fe3d36a2d7ee5239c7acbf4143b549ecf031a3485b35bb" origin="Generated by Gradle" />
+         </artifact>
+         <artifact name="firebase-datatransport-18.2.0.pom">
+            <sha256 value="b8be11825ba56c04de8374094840b56383df24634931802668d70268d0c7bbe8" origin="Generated by Gradle" />
+         </artifact>
+      </component>
+      <component group="com.google.firebase" name="firebase-iid-interop" version="17.1.0">
+         <artifact name="firebase-iid-interop-17.1.0.aar">
+            <sha256 value="0b7c3721c84b62e70415307239ed4a7f998989084bf2833f90b9f5bea3095a05" origin="Generated by Gradle" />
+         </artifact>
+         <artifact name="firebase-iid-interop-17.1.0.pom">
+            <sha256 value="53f269f5e127ac21eba2d80a985abc8d2c8f24cdca9be0284448ee9ea343e34b" origin="Generated by Gradle" />
+         </artifact>
+      </component>
+      <component group="com.google.firebase" name="firebase-installations" version="19.0.0">
+         <artifact name="firebase-installations-19.0.0.aar">
+            <sha256 value="b60c42eed676f9a78d34b5d55c784473b96c99c295aa8f1aa86c5e4ebe1ec7a8" origin="Generated by Gradle" />
+         </artifact>
+         <artifact name="firebase-installations-19.0.0.pom">
+            <sha256 value="79d42b3b5d911976fa6ddf7527c885f28f0a81bd5a945ad9483036b2a7cfa226" origin="Generated by Gradle" />
+         </artifact>
+      </component>
+      <component group="com.google.firebase" name="firebase-installations-interop" version="17.1.0">
+         <artifact name="firebase-installations-interop-17.1.0.pom">
+            <sha256 value="d136fc08269596e50858ada73ddd6a48095bbe8ad69a7718d62dd73899fb44ca" origin="Generated by Gradle" />
+         </artifact>
+      </component>
+      <component group="com.google.firebase" name="firebase-installations-interop" version="17.1.1">
+         <artifact name="firebase-installations-interop-17.1.1.aar">
+            <sha256 value="fac650680f7921f4ab92f0bb21a09234b12cdaefab2cf70188281d7ea52b8dad" origin="Generated by Gradle" />
+         </artifact>
+         <artifact name="firebase-installations-interop-17.1.1.pom">
+            <sha256 value="9e11fa12d1e36351fab18527d18f8a771cb3b5e6e793f20ccfaca157260ecaa8" origin="Generated by Gradle" />
+         </artifact>
+      </component>
+      <component group="com.google.firebase" name="firebase-measurement-connector" version="19.0.0">
+         <artifact name="firebase-measurement-connector-19.0.0.aar">
+            <sha256 value="dba74d6bf94647ee397bf7afb2ab07f6fe8d13157e56785fa540a2a13ed82c99" origin="Generated by Gradle" />
+         </artifact>
+         <artifact name="firebase-measurement-connector-19.0.0.pom">
+            <sha256 value="9544235442a95b542eed5f63e3dfe786e3ed0bf26a1f6031dab4dfa965a4cc1a" origin="Generated by Gradle" />
+         </artifact>
+      </component>
+      <component group="com.google.firebase" name="firebase-messaging" version="25.0.0">
+         <artifact name="firebase-messaging-25.0.0.aar">
+            <sha256 value="2479ce1c052fd17becea1f48c27330cd45ab648d972e0bb5aabd4a5f1317c867" origin="Generated by Gradle" />
+         </artifact>
+         <artifact name="firebase-messaging-25.0.0.pom">
+            <sha256 value="19a818325bc01961ff343ce9c10ea852c4ccd389a70f8194b80bd8968fdbddf1" origin="Generated by Gradle" />
+         </artifact>
+      </component>
+      <component group="com.google.guava" name="failureaccess" version="1.0.1">
+         <artifact name="failureaccess-1.0.1.jar">
+            <sha256 value="a171ee4c734dd2da837e4b16be9df4661afab72a41adaf31eb84dfdaf936ca26" origin="Generated by Gradle" />
+         </artifact>
+         <artifact name="failureaccess-1.0.1.pom">
+            <sha256 value="e96042ce78fecba0da2be964522947c87b40a291b5fd3cd672a434924103c4b9" origin="Generated by Gradle" />
+         </artifact>
+      </component>
+      <component group="com.google.guava" name="guava" version="32.0.1-jre">
+         <artifact name="guava-32.0.1-jre.jar">
+            <sha256 value="bd7fa227591fb8509677d0d1122cf95158f3b8a9f45653f58281d879f6dc48c5" origin="Generated by Gradle" />
+         </artifact>
+         <artifact name="guava-32.0.1-jre.pom">
+            <sha256 value="42c257f7f736d377b31afeeee978ab26d730cd70af60dde7662e182352e2482a" origin="Generated by Gradle" />
+         </artifact>
+      </component>
+      <component group="com.google.guava" name="guava-parent" version="26.0-android">
+         <artifact name="guava-parent-26.0-android.pom">
+            <sha256 value="f8698ab46ca996ce889c1afc8ca4f25eb8ac6b034dc898d4583742360016cc04" origin="Generated by Gradle" />
+         </artifact>
+      </component>
+      <component group="com.google.guava" name="guava-parent" version="32.0.1-jre">
+         <artifact name="guava-parent-32.0.1-jre.pom">
+            <sha256 value="43ed0e36b353f41e5eb75cd756667c9e2df97cef06eb16066967158a1d034d2a" origin="Generated by Gradle" />
+         </artifact>
+      </component>
+      <component group="com.google.guava" name="guava-parent" version="33.0.0-android">
+         <artifact name="guava-parent-33.0.0-android.pom">
+            <sha256 value="5af483b78c49de78c49faedd2a58752784a44c8363f5e25e52e297814c09177a" origin="Generated by Gradle" />
+         </artifact>
+      </component>
+      <component group="com.google.guava" name="guava-parent" version="33.0.0-jre">
+         <artifact name="guava-parent-33.0.0-jre.pom">
+            <sha256 value="040cc88c680b413d70ba9fc8371b36093021b10996aa3598621de767d418229a" origin="Generated by Gradle" />
+         </artifact>
+      </component>
+      <component group="com.google.guava" name="guava-parent" version="33.3.1-jre">
+         <artifact name="guava-parent-33.3.1-jre.pom">
+            <sha256 value="55441db27e8869dfefe053059bdf478bdc7e95585642bf391f0023345fd56287" origin="Generated by Gradle" />
+         </artifact>
+      </component>
+      <component group="com.google.guava" name="listenablefuture" version="1.0">
+         <artifact name="listenablefuture-1.0.pom">
+            <sha256 value="53873caf26bc1ed8a567ea6c939ab2aaa3f47a5e32d5cade95ddf5080d23238a" origin="Generated by Gradle" />
+         </artifact>
+      </component>
+      <component group="com.squareup.okio" name="okio" version="2.8.0">
+         <artifact name="okio-2.8.0.module">
+            <sha256 value="17baab7270389a5fa63ab12811864d0a00f381611bc4eb042fa1bd5918ed0965" origin="Generated by Gradle" />
+         </artifact>
+         <artifact name="okio-2.8.0.pom">
+            <sha256 value="26214068fd4c7f437ac8fe8576802a9a9dc151c457582807ad9af2af2e8c9481" origin="Computed from the QD-1833 fetch leg cache" />
+         </artifact>
+         <artifact name="okio-jvm-2.8.0.jar">
+            <sha256 value="4496b06e73982fcdd8a5393f46e5df2ce2fa4465df5895454cac68a32f09bbc8" origin="Generated by Gradle" />
+         </artifact>
+      </component>
+      <component group="org.checkerframework" name="checker-qual" version="2.5.8">
+         <artifact name="checker-qual-2.5.8.pom">
+            <sha256 value="33ac6a0f1341ae96647c7d4465f4aa3d24fe97d2697bcee2ceae6fc8b5ef2c3c" origin="Generated by Gradle" />
+         </artifact>
+      </component>
+      <component group="org.checkerframework" name="checker-qual" version="3.33.0">
+         <artifact name="checker-qual-3.33.0.jar">
+            <sha256 value="e316255bbfcd9fe50d165314b85abb2b33cb2a66a93c491db648e498a82c2de1" origin="Generated by Gradle" />
+         </artifact>
+         <artifact name="checker-qual-3.33.0.module">
+            <sha256 value="e8521d75625d41272c767d262a153ac163cc505b66644a2ef705fa8949ffb4e5" origin="Generated by Gradle" />
+         </artifact>
+         <artifact name="checker-qual-3.33.0.pom">
+            <sha256 value="f55a922027a78fdd8b3ea15a0d8bfe3fec6a5ceac30c86aa8afa4a5b9b0df603" origin="Computed from the QD-1833 fetch leg cache" />
+         </artifact>
+      </component>
+      <component group="org.hamcrest" name="hamcrest-parent" version="1.3">
+         <artifact name="hamcrest-parent-1.3.pom">
+            <sha256 value="6d535f94efb663bdb682c9f27a50335394688009642ba7a9677504bc1be4129b" origin="Generated by Gradle" />
+         </artifact>
+      </component>
+      <component group="org.jetbrains.kotlin" name="kotlin-android-extensions-runtime" version="1.9.22">
+         <artifact name="kotlin-android-extensions-runtime-1.9.22.jar">
+            <sha256 value="f00537c7023e604933f6a9563b1bb3b83e61fbfd2cc3d0e9900d616bab6862a4" origin="Generated by Gradle" />
+         </artifact>
+         <artifact name="kotlin-android-extensions-runtime-1.9.22.pom">
+            <sha256 value="73bc8813701afeca3706d55e264ce0ee4125ccfb38dfd82a0cfc05f75c3950ce" origin="Generated by Gradle" />
+         </artifact>
+      </component>
+      <component group="org.jetbrains.kotlin" name="kotlin-parcelize-runtime" version="1.9.22">
+         <artifact name="kotlin-parcelize-runtime-1.9.22.jar">
+            <sha256 value="f0077f35ec828e148ac92d0c6aa141a732b5eb7a4a391679aeefa59fa9a1a5cc" origin="Generated by Gradle" />
+         </artifact>
+         <artifact name="kotlin-parcelize-runtime-1.9.22.pom">
+            <sha256 value="ab8fc408b4a72aa5e3687bbcd5acdde84c84cc1828bcfe4ea5c71e8671fa94b4" origin="Generated by Gradle" />
+         </artifact>
+      </component>
+      <component group="org.jetbrains.kotlin" name="kotlin-parcelize-runtime" version="2.2.21">
+         <artifact name="kotlin-parcelize-runtime-2.2.21.jar">
+            <sha256 value="b441b7dbf84158b8ec50011d51be5b55014170e2ddc6ebb0d47212874665a886" origin="Generated by Gradle" />
+         </artifact>
+         <artifact name="kotlin-parcelize-runtime-2.2.21.pom">
+            <sha256 value="e8380e2a808a10c4516a1eb177b21ebb86ffc162cf2b6b01e8cf28f412d348c2" origin="Generated by Gradle" />
+         </artifact>
+      </component>
+      <component group="org.jetbrains.kotlin" name="kotlin-stdlib" version="1.8.21">
+         <artifact name="kotlin-stdlib-1.8.21.jar">
+            <sha256 value="042a1cd1ac976cdcfe5eb63f1d8e0b0b892c9248e15a69c8cfba495d546ea52a" origin="Generated by Gradle" />
+         </artifact>
+         <artifact name="kotlin-stdlib-1.8.21.pom">
+            <sha256 value="fe0cd9e32193e453333fd2b1f577e662fb5abc6907102bb967817bc131280fd7" origin="Generated by Gradle" />
+         </artifact>
+      </component>
+      <component group="org.jetbrains.kotlin" name="kotlin-stdlib" version="1.9.0">
+         <artifact name="kotlin-stdlib-1.9.0.jar">
+            <sha256 value="35aeffbe2db5aa446072cee50fcee48b7fa9e2fc51ca37c0cc7d7d0bc39d952e" origin="Generated by Gradle" />
+         </artifact>
+         <artifact name="kotlin-stdlib-1.9.0.pom">
+            <sha256 value="37752263f62cc3e3250856e288ee4a73d4102d726a77627034f94806c8c10aca" origin="Generated by Gradle" />
+         </artifact>
+      </component>
+      <component group="org.jetbrains.kotlin" name="kotlin-stdlib" version="2.1.21">
+         <artifact name="kotlin-stdlib-2.1.21.jar">
+            <sha256 value="263bdc679e1f62012db7b091796279b6d71cf36f4797a98ff1ace05835f201c8" origin="Generated by Gradle" />
+         </artifact>
+         <artifact name="kotlin-stdlib-2.1.21.module">
+            <sha256 value="0d3735043d68b7a5afb44d27de65f80a9d2b208462709c2edbb48fd5b395ad8a" origin="Generated by Gradle" />
+         </artifact>
+         <artifact name="kotlin-stdlib-2.1.21.pom">
+            <sha256 value="c5524086ca3e49a67986df8fdccd66037baf5f3c5a358b76f9dd609bee7bb638" origin="Computed from the QD-1833 fetch leg cache" />
+         </artifact>
+      </component>
+      <component group="org.jetbrains.kotlin" name="kotlin-stdlib-common" version="1.8.21">
+         <artifact name="kotlin-stdlib-common-1.8.21.jar">
+            <sha256 value="6a44c9ecc9d7754d9e943fb1e3588c74d4a3f1785be51074f49d6c5723682a73" origin="Generated by Gradle" />
+         </artifact>
+         <artifact name="kotlin-stdlib-common-1.8.21.pom">
+            <sha256 value="e19a5577cbcea89728970db5333c8264c8c69ae722eeb79cbf41d5f0b0c9ae65" origin="Generated by Gradle" />
+         </artifact>
+      </component>
+      <component group="org.jetbrains.kotlin" name="kotlin-stdlib-common" version="1.9.0">
+         <artifact name="kotlin-stdlib-common-1.9.0.jar">
+            <sha256 value="283274204bd7c020789ec46f8f8e72af4244d7f550b3392a57e5ca006ad7aa2c" origin="Generated by Gradle" />
+         </artifact>
+         <artifact name="kotlin-stdlib-common-1.9.0.pom">
+            <sha256 value="3660d36a70feb3abe49f11b90633e41d36273576f071b0e109da9b3a0df082a5" origin="Generated by Gradle" />
+         </artifact>
+      </component>
+      <component group="org.jetbrains.kotlin" name="kotlin-stdlib-common" version="2.1.20">
+         <artifact name="kotlin-stdlib-common-2.1.20.module">
+            <sha256 value="94d0ad2b2319b85c40351cf9ee7077da12dd3850392e6cf10a3fe8159fbc73f7" origin="Generated by Gradle" />
+         </artifact>
+         <artifact name="kotlin-stdlib-common-2.1.20.pom">
+            <sha256 value="d622e30005660629744268fa89128fb7ded4d42e174ceb081f67f7056ac9a8bb" origin="Computed from the QD-1833 fetch leg cache" />
+         </artifact>
+      </component>
+      <component group="org.jetbrains.kotlin" name="kotlin-stdlib-common" version="2.3.21">
+         <artifact name="kotlin-stdlib-common-2.3.21.module">
+            <sha256 value="6ad2f57891a54d96a6922112f758df957ce1ab8a3d5a57215cb74fa3e105e255" origin="Generated by Gradle" />
+         </artifact>
+         <artifact name="kotlin-stdlib-common-2.3.21.pom">
+            <sha256 value="de4cff379db628537daf6d1a61f02a20bf185480f120cab4214fee3dc333a3e8" origin="Computed from the QD-1833 fetch leg cache" />
+         </artifact>
+      </component>
+      <component group="org.jetbrains.kotlin" name="kotlin-stdlib-jdk7" version="1.8.20">
+         <artifact name="kotlin-stdlib-jdk7-1.8.20.jar">
+            <sha256 value="af1ec40c3b951afdcc0c2a0173c7b81763c5281c2d5bafbf0a8544a24c5dcc0c" origin="Generated by Gradle" />
+         </artifact>
+         <artifact name="kotlin-stdlib-jdk7-1.8.20.pom">
+            <sha256 value="3622d106578cddcc0a9ec20f8ce815f7f49ff542f640228d2141fcaf80616b06" origin="Generated by Gradle" />
+         </artifact>
+      </component>
+      <component group="org.jetbrains.kotlin" name="kotlin-stdlib-jdk8" version="1.8.22">
+         <artifact name="kotlin-stdlib-jdk8-1.8.22.jar">
+            <sha256 value="4198b0eaf090a4f25b6f7e5a59581f4314ba8c9f6cd1d13ee9d348e65ed8f707" origin="Generated by Gradle" />
+         </artifact>
+         <artifact name="kotlin-stdlib-jdk8-1.8.22.pom">
+            <sha256 value="928f2187217476313cb816d48070bc7654aa3b9a5ae81d3fc5f8c279cc8f8d9e" origin="Generated by Gradle" />
+         </artifact>
+      </component>
+      <component group="org.jetbrains.kotlinx" name="kotlinx-coroutines-android" version="1.10.2">
+         <artifact name="kotlinx-coroutines-android-1.10.2.jar">
+            <sha256 value="e713f1f874244115a07571065cffa0f24f5e78300e9720fea16de3af1d75fd41" origin="Generated by Gradle" />
+         </artifact>
+         <artifact name="kotlinx-coroutines-android-1.10.2.module">
+            <sha256 value="092fe38103eec62e94540ca0cd61039ef8f7d8e46694ec033be1f63f0ea2013d" origin="Generated by Gradle" />
+         </artifact>
+         <artifact name="kotlinx-coroutines-android-1.10.2.pom">
+            <sha256 value="b92d3672e7f9e8f4c4e2ab187c3e31fecc506496396f4a5f27ee1c957a42b319" origin="Computed from the QD-1833 fetch leg cache" />
+         </artifact>
+      </component>
+      <component group="org.jetbrains.kotlinx" name="kotlinx-coroutines-android" version="1.7.3">
+         <artifact name="kotlinx-coroutines-android-1.7.3.module">
+            <sha256 value="48dfd8139edee5481bcc8b25e24d7586aca615f0d1ed2beb242dc7478ed4cee0" origin="Generated by Gradle" />
+         </artifact>
+         <artifact name="kotlinx-coroutines-android-1.7.3.pom">
+            <sha256 value="020515246d19e176d5626eb118f80f97f7876d1accd8cec15b1a4159257d5054" origin="Computed from the QD-1833 fetch leg cache" />
+         </artifact>
+      </component>
+      <component group="org.jetbrains.kotlinx" name="kotlinx-coroutines-android" version="1.8.0">
+         <artifact name="kotlinx-coroutines-android-1.8.0.module">
+            <sha256 value="d1adb8d090f4c7818ca76f7bbadce312548a87f62201e8093e2962e5b5d1b217" origin="Generated by Gradle" />
+         </artifact>
+         <artifact name="kotlinx-coroutines-android-1.8.0.pom">
+            <sha256 value="ba93fb4acbaf090ef15d52d899fcd05944c8ae2edac34dfc04560620699a8d8a" origin="Computed from the QD-1833 fetch leg cache" />
+         </artifact>
+      </component>
+      <component group="org.jetbrains.kotlinx" name="kotlinx-coroutines-android" version="1.8.1">
+         <artifact name="kotlinx-coroutines-android-1.8.1.module">
+            <sha256 value="f00af0920cb7dc4611205ff592eec5aa0071bc959b3797026abfe43cf14bfad4" origin="Generated by Gradle" />
+         </artifact>
+         <artifact name="kotlinx-coroutines-android-1.8.1.pom">
+            <sha256 value="88e8c7ede4d29b8027a2da6ea9e3ce550c556a4213633f8f6de28bb9fb201c90" origin="Computed from the QD-1833 fetch leg cache" />
+         </artifact>
+      </component>
+      <component group="org.jetbrains.kotlinx" name="kotlinx-coroutines-bom" version="1.10.1">
+         <artifact name="kotlinx-coroutines-bom-1.10.1.pom">
+            <sha256 value="9cbd04ba63e7399856745713e312d2f2161a1d44eda506ded47c8d56daf8461f" origin="Generated by Gradle" />
+         </artifact>
+      </component>
+      <component group="org.jetbrains.kotlinx" name="kotlinx-coroutines-bom" version="1.10.2">
+         <artifact name="kotlinx-coroutines-bom-1.10.2.pom">
+            <sha256 value="faf0c6538e53ddc0499a63664d8e763c216580b2e18e722ccbdf1b431a6afe26" origin="Generated by Gradle" />
+         </artifact>
+      </component>
+      <component group="org.jetbrains.kotlinx" name="kotlinx-coroutines-bom" version="1.6.4">
+         <artifact name="kotlinx-coroutines-bom-1.6.4.pom">
+            <sha256 value="ab2614855fba66aa8a42514dbe3d5a884315ffe1ed63f5932e710a8006245ce1" origin="Generated by Gradle" />
+         </artifact>
+      </component>
+      <component group="org.jetbrains.kotlinx" name="kotlinx-coroutines-bom" version="1.7.3">
+         <artifact name="kotlinx-coroutines-bom-1.7.3.pom">
+            <sha256 value="4e5d1900e6379ef3f5970d04a8f30529adc82f859e8cc107c21ce8149ef666c4" origin="Generated by Gradle" />
+         </artifact>
+      </component>
+      <component group="org.jetbrains.kotlinx" name="kotlinx-coroutines-bom" version="1.8.0">
+         <artifact name="kotlinx-coroutines-bom-1.8.0.pom">
+            <sha256 value="1239e9dbe1397cd5971342956b2511bc3ace7b641842e4372a088dcfa8b9ad55" origin="Generated by Gradle" />
+         </artifact>
+      </component>
+      <component group="org.jetbrains.kotlinx" name="kotlinx-coroutines-bom" version="1.8.1">
+         <artifact name="kotlinx-coroutines-bom-1.8.1.pom">
+            <sha256 value="563e4aa29fa8fe09a6e1746d0a5b51308f7c7dedc468dc5a0ca810a485877030" origin="Generated by Gradle" />
+         </artifact>
+      </component>
+      <component group="org.jetbrains.kotlinx" name="kotlinx-coroutines-bom" version="1.9.0">
+         <artifact name="kotlinx-coroutines-bom-1.9.0.pom">
+            <sha256 value="bea5511e9001f2c593ab5080df131b219ab5e2085cc5979ce583eacd4946fd78" origin="Generated by Gradle" />
+         </artifact>
+      </component>
+      <component group="org.jetbrains.kotlinx" name="kotlinx-coroutines-core" version="1.10.2">
+         <artifact name="kotlinx-coroutines-core-1.10.2.module">
+            <sha256 value="8fe254177e711a7cd18a3c06d8242fce945f41c2cca13dc19b33ae42a5435016" origin="Generated by Gradle" />
+         </artifact>
+         <artifact name="kotlinx-coroutines-core-1.10.2.pom">
+            <sha256 value="519da5400096f3462a4dae80783ad050413d4bc81ec7ae53fae76aef0ccbed4c" origin="Computed from the QD-1833 fetch leg cache" />
+         </artifact>
+      </component>
+      <component group="org.jetbrains.kotlinx" name="kotlinx-coroutines-core" version="1.6.4">
+         <artifact name="kotlinx-coroutines-core-1.6.4.module">
+            <sha256 value="a6eed4a1835588e7c84fcd7b0475fce9a7b3444c870ebc797b88ba64ccf4576b" origin="Generated by Gradle" />
+         </artifact>
+         <artifact name="kotlinx-coroutines-core-1.6.4.pom">
+            <sha256 value="136b4edb87a47e15251f0842f3189fa31979eb4ab51acfb4239b4bf8d16d4588" origin="Computed from the QD-1833 fetch leg cache" />
+         </artifact>
+      </component>
+      <component group="org.jetbrains.kotlinx" name="kotlinx-coroutines-core" version="1.7.3">
+         <artifact name="kotlinx-coroutines-core-1.7.3.module">
+            <sha256 value="7fb162396594ec28e1b6a4411b457949a7670f5e12019176774e1fd6b9471bbf" origin="Generated by Gradle" />
+         </artifact>
+         <artifact name="kotlinx-coroutines-core-1.7.3.pom">
+            <sha256 value="ed6eb0398717035e29f1c1d60a4e3ddbb89858f3db9e07b57ad759d374dae829" origin="Computed from the QD-1833 fetch leg cache" />
+         </artifact>
+      </component>
+      <component group="org.jetbrains.kotlinx" name="kotlinx-coroutines-core" version="1.8.0">
+         <artifact name="kotlinx-coroutines-core-1.8.0.module">
+            <sha256 value="144eecd5365de3e30d7b46226c058051e39955b5c189e31fa4c7cffb99d620ba" origin="Generated by Gradle" />
+         </artifact>
+         <artifact name="kotlinx-coroutines-core-1.8.0.pom">
+            <sha256 value="ca095a4bf88b474fadace8332c10970b79cb801bbf5df047a393afe10976f321" origin="Computed from the QD-1833 fetch leg cache" />
+         </artifact>
+      </component>
+      <component group="org.jetbrains.kotlinx" name="kotlinx-coroutines-core" version="1.8.1">
+         <artifact name="kotlinx-coroutines-core-1.8.1.module">
+            <sha256 value="08cbaf3325b54e0f8ef8da85e4eb596f7d946f843e5d1600385463f3268a4ef0" origin="Generated by Gradle" />
+         </artifact>
+         <artifact name="kotlinx-coroutines-core-1.8.1.pom">
+            <sha256 value="f88918dbfa8787c4d171ab02553a14ad1def8aa9b0c5c2c20cc99455d3241e22" origin="Computed from the QD-1833 fetch leg cache" />
+         </artifact>
+      </component>
+      <component group="org.jetbrains.kotlinx" name="kotlinx-coroutines-core" version="1.9.0">
+         <artifact name="kotlinx-coroutines-core-1.9.0.module">
+            <sha256 value="ad534034a953b4e12cbeeb874c66adf8b1ca14df15fe0d2e6547aa34e86dfeca" origin="Generated by Gradle" />
+         </artifact>
+         <artifact name="kotlinx-coroutines-core-1.9.0.pom">
+            <sha256 value="770f2793d05e2b027b9c799938ec1d2d4ef141ce5819c780c32c3995cadb0a47" origin="Computed from the QD-1833 fetch leg cache" />
+         </artifact>
+      </component>
+      <component group="org.jetbrains.kotlinx" name="kotlinx-coroutines-core-jvm" version="1.10.2">
+         <artifact name="kotlinx-coroutines-core-jvm-1.10.2.jar">
+            <sha256 value="5ca175b38df331fd64155b35cd8cae1251fa9ee369709b36d42e0a288ccce3fd" origin="Generated by Gradle" />
+         </artifact>
+         <artifact name="kotlinx-coroutines-core-jvm-1.10.2.module">
+            <sha256 value="e9e4a74b4dbfe0f5ebeed88d49f3546c3ec3089419b20e5250403135c2c64c53" origin="Generated by Gradle" />
+         </artifact>
+         <artifact name="kotlinx-coroutines-core-jvm-1.10.2.pom">
+            <sha256 value="658f576b96c832e7382406adb197d64d8e2e97de10e96dfa3700decfa2a60def" origin="Computed from the QD-1833 fetch leg cache" />
+         </artifact>
+      </component>
+      <component group="org.jetbrains.kotlinx" name="kotlinx-coroutines-core-jvm" version="1.6.4">
+         <artifact name="kotlinx-coroutines-core-jvm-1.6.4.module">
+            <sha256 value="0d94c8a41483e7c2707ebd693e1b1357a84152998ce85550ebbc54ca4321a3a7" origin="Generated by Gradle" />
+         </artifact>
+         <artifact name="kotlinx-coroutines-core-jvm-1.6.4.pom">
+            <sha256 value="09d960f85922903c2e52e126b17e9fa5020b425c469ec61944b3c01835547224" origin="Computed from the QD-1833 fetch leg cache" />
+         </artifact>
+      </component>
+      <component group="org.jetbrains.kotlinx" name="kotlinx-coroutines-core-jvm" version="1.7.3">
+         <artifact name="kotlinx-coroutines-core-jvm-1.7.3.jar">
+            <sha256 value="1ab3acc38f3e7355c4f9d1ec62107a46fa73c899f3070d055e5d4373dfe67e12" origin="Generated by Gradle" />
+         </artifact>
+         <artifact name="kotlinx-coroutines-core-jvm-1.7.3.module">
+            <sha256 value="34d6ee99b76ac062b51555b4a70be18349fe5566da79a190614f171c80b6538e" origin="Generated by Gradle" />
+         </artifact>
+         <artifact name="kotlinx-coroutines-core-jvm-1.7.3.pom">
+            <sha256 value="753858753decbbb2397343e2b871f062f697812e9422e41c9ee46a66b93eee30" origin="Computed from the QD-1833 fetch leg cache" />
+         </artifact>
+      </component>
+      <component group="org.jetbrains.kotlinx" name="kotlinx-coroutines-core-jvm" version="1.8.1">
+         <artifact name="kotlinx-coroutines-core-jvm-1.8.1.module">
+            <sha256 value="09b81c9d11c2deebf133ad87b707927c1f04099cb611ef008c7725b3eb308329" origin="Generated by Gradle" />
+         </artifact>
+         <artifact name="kotlinx-coroutines-core-jvm-1.8.1.pom">
+            <sha256 value="47c6a50b14151e8faf7f350a95235c37d12abc38bfb055b668974293172daf2c" origin="Computed from the QD-1833 fetch leg cache" />
+         </artifact>
+      </component>
+      <component group="org.jetbrains.kotlinx" name="kotlinx-coroutines-guava" version="1.10.2">
+         <artifact name="kotlinx-coroutines-guava-1.10.2.jar">
+            <sha256 value="d54c4c9f9f2d3612afa5801daf70a7b68687f78d8936360341f1a89b535abfee" origin="Generated by Gradle" />
+         </artifact>
+         <artifact name="kotlinx-coroutines-guava-1.10.2.module">
+            <sha256 value="1756cc9c86e87aa4e8852c55caec44194f050428f3281b8d94bf47aeb67f6b8e" origin="Generated by Gradle" />
+         </artifact>
+         <artifact name="kotlinx-coroutines-guava-1.10.2.pom">
+            <sha256 value="126d860e3963148b36c180a04220401867b15703e71df201d4c89b3081456e3c" origin="Computed from the QD-1833 fetch leg cache" />
+         </artifact>
+      </component>
+      <component group="org.jetbrains.kotlinx" name="kotlinx-coroutines-guava" version="1.7.3">
+         <artifact name="kotlinx-coroutines-guava-1.7.3.module">
+            <sha256 value="2bdd149cc1f866b5d7a7b01a33d9fbd69a02b15400e019aa6c4cb673201831dd" origin="Generated by Gradle" />
+         </artifact>
+         <artifact name="kotlinx-coroutines-guava-1.7.3.pom">
+            <sha256 value="269cdf54f03445d680328bde54bb3e53932e35dd8051d7df1acb874126fbb24f" origin="Computed from the QD-1833 fetch leg cache" />
+         </artifact>
+      </component>
+      <component group="org.jetbrains.kotlinx" name="kotlinx-coroutines-guava" version="1.8.1">
+         <artifact name="kotlinx-coroutines-guava-1.8.1.module">
+            <sha256 value="52c70f479b62e6e119a465a06f0d18d1518c10ea5f5ec861799b1b9a7c25c962" origin="Generated by Gradle" />
+         </artifact>
+         <artifact name="kotlinx-coroutines-guava-1.8.1.pom">
+            <sha256 value="c8fed25075202900c5c34d54117bd4350819160bf45a69b3ea14cb9df6f2399b" origin="Computed from the QD-1833 fetch leg cache" />
+         </artifact>
+      </component>
+      <component group="org.jetbrains.kotlinx" name="kotlinx-coroutines-play-services" version="1.10.1">
+         <artifact name="kotlinx-coroutines-play-services-1.10.1.module">
+            <sha256 value="b23b89f232fda0ca6d9929de3fbf32b8d44116e4ffb76394ff31760c9ecbd147" origin="Generated by Gradle" />
+         </artifact>
+         <artifact name="kotlinx-coroutines-play-services-1.10.1.pom">
+            <sha256 value="7597a11ea5d11efb93cf579204d12bbaa195b74a49bcbcc1dddbabd60ea223d8" origin="Computed from the QD-1833 fetch leg cache" />
+         </artifact>
+      </component>
+      <component group="org.jetbrains.kotlinx" name="kotlinx-coroutines-play-services" version="1.10.2">
+         <artifact name="kotlinx-coroutines-play-services-1.10.2.jar">
+            <sha256 value="a84469d683cffc4427270b7144c62047d2a71ece703e063a4880c8dcc42caf72" origin="Generated by Gradle" />
+         </artifact>
+         <artifact name="kotlinx-coroutines-play-services-1.10.2.module">
+            <sha256 value="da262c1a35229c46c0b2e055e82406de860ce1a42659a3a17f932c7ab39550ff" origin="Generated by Gradle" />
+         </artifact>
+         <artifact name="kotlinx-coroutines-play-services-1.10.2.pom">
+            <sha256 value="8d38059aff23e1b2ac216dedaccb1ba15dc7d14c80615244de091cc61332096a" origin="Computed from the QD-1833 fetch leg cache" />
+         </artifact>
+      </component>
+      <component group="org.jetbrains.kotlinx" name="kotlinx-coroutines-play-services" version="1.8.0">
+         <artifact name="kotlinx-coroutines-play-services-1.8.0.module">
+            <sha256 value="e6ca6a18c12ac757a5c292e41d089813ba45553bea46d0677f03af29b9e9f047" origin="Generated by Gradle" />
+         </artifact>
+         <artifact name="kotlinx-coroutines-play-services-1.8.0.pom">
+            <sha256 value="24c0562127c57b2da136acd4890a2425febad8adc3ec9da10577735bb998e57f" origin="Computed from the QD-1833 fetch leg cache" />
+         </artifact>
+      </component>
+      <component group="org.jetbrains.kotlinx" name="kotlinx-coroutines-play-services" version="1.8.1">
+         <artifact name="kotlinx-coroutines-play-services-1.8.1.module">
+            <sha256 value="2eb0b5c00791576c33079a0750ef3ded335c180f60043d51a19c799f8b737bc5" origin="Generated by Gradle" />
+         </artifact>
+         <artifact name="kotlinx-coroutines-play-services-1.8.1.pom">
+            <sha256 value="ab0d50d001356434264dfab3f170ece27dc52363da32bd0c171cf530d3a9c043" origin="Computed from the QD-1833 fetch leg cache" />
+         </artifact>
+      </component>
+      <component group="org.jetbrains.kotlinx" name="kotlinx-coroutines-test" version="1.10.2">
+         <artifact name="kotlinx-coroutines-test-1.10.2.module">
+            <sha256 value="422072cee3b69f68d5b1503bb6651be78946b04c39284a1cc026cce8bdf1f806" origin="Generated by Gradle" />
+         </artifact>
+         <artifact name="kotlinx-coroutines-test-1.10.2.pom">
+            <sha256 value="bf25c8df0ec9f3eac7bbee539b601b6019b7e99f5f3f3011e2e8178b140750db" origin="Computed from the QD-1833 fetch leg cache" />
+         </artifact>
+      </component>
+      <component group="org.jetbrains.kotlinx" name="kotlinx-coroutines-test" version="1.9.0">
+         <artifact name="kotlinx-coroutines-test-1.9.0.module">
+            <sha256 value="3a5f38700b2a4eb290e3507a0e3e4f9cc0bd63e70cca7f15e911dbf37c4f44ca" origin="Generated by Gradle" />
+         </artifact>
+         <artifact name="kotlinx-coroutines-test-1.9.0.pom">
+            <sha256 value="e6b4aae143750cb1b64e0397d4b96dc6135ba6ab2c337386df54df0d98cdf121" origin="Computed from the QD-1833 fetch leg cache" />
+         </artifact>
+      </component>
+      <component group="org.jetbrains.kotlinx" name="kotlinx-coroutines-test-jvm" version="1.10.2">
+         <artifact name="kotlinx-coroutines-test-jvm-1.10.2.jar">
+            <sha256 value="590a549f8c1db590c9d98a8a20424a1f581a34162a369e6a6bd884ce7d36d3d7" origin="Generated by Gradle" />
+         </artifact>
+         <artifact name="kotlinx-coroutines-test-jvm-1.10.2.module">
+            <sha256 value="56b20817cc51ad88bdb59c01216b09897cd4fa698d517bb477d92a972a7a1aaf" origin="Generated by Gradle" />
+         </artifact>
+         <artifact name="kotlinx-coroutines-test-jvm-1.10.2.pom">
+            <sha256 value="63deb2a868abcbe2488ebcebaa75e731b2ef2104103b81738e7637fc9a25a5f3" origin="Computed from the QD-1833 fetch leg cache" />
+         </artifact>
+      </component>
+      <component group="org.jetbrains.kotlinx" name="kotlinx-serialization-bom" version="1.11.0">
+         <artifact name="kotlinx-serialization-bom-1.11.0.pom">
+            <sha256 value="3be221b6da86dcda51cac6c4b2404b89e95ab09cc8d06a05689be2ef36735dec" origin="Generated by Gradle" />
+         </artifact>
+      </component>
+      <component group="org.jetbrains.kotlinx" name="kotlinx-serialization-core" version="1.11.0">
+         <artifact name="kotlinx-serialization-core-1.11.0.module">
+            <sha256 value="4e011406f2c2285a5a9ba8c3b6471ac168f6e82af82b1a93b71a0731d270364e" origin="Generated by Gradle" />
+         </artifact>
+         <artifact name="kotlinx-serialization-core-1.11.0.pom">
+            <sha256 value="3133773fbcf9822a7f3a5e85ab19941e67bd289bf5fc3182d9db4d1cab86eb22" origin="Computed from the QD-1833 fetch leg cache" />
+         </artifact>
+      </component>
+      <component group="org.sonatype.oss" name="oss-parent" version="7">
+         <artifact name="oss-parent-7.pom">
+            <sha256 value="b51f8867c92b6a722499557fc3a1fdea77bdf9ef574722fe90ce436a29559454" origin="Generated by Gradle" />
+         </artifact>
+      </component>
+      <component group="org.sonatype.oss" name="oss-parent" version="9">
+         <artifact name="oss-parent-9.pom">
+            <sha256 value="fb40265f982548212ff82e362e59732b2187ec6f0d80182885c14ef1f982827a" origin="Generated by Gradle" />
+         </artifact>
+      </component>
+   </components>
+</verification-metadata>

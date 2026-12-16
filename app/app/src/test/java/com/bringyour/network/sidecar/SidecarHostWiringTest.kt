@@ -49,6 +49,9 @@ class SidecarHostWiringTest {
         // listens or is served in the background (§18.7)
         assertEquals(listOf("evs", "mail"), SIDECAR_WINDOW_COMPONENTS)
         assertEquals(SIDECAR_WINDOW_COMPONENTS, sidecarComponents(SidecarSessionKind.SEARCH_WINDOW))
+        // a vendor wake's window runs the core alone: Support's read needs no component
+        assertEquals(listOf<String>(), SIDECAR_WAKE_COMPONENTS)
+        assertEquals(SIDECAR_WAKE_COMPONENTS, sidecarComponents(SidecarSessionKind.WAKE_WINDOW))
         val host = source("sidecar/SdkSidecarHost.kt")
         assertFalse(host.contains("SidecarComponentBridge"))
         assertTrue(host.contains("this.components = Sdk.newStringList().also { list -> sidecarComponents(kind).forEach(list::add) }"))
@@ -123,5 +126,21 @@ class SidecarHostWiringTest {
         // its labels are the store's, not English literals
         assertFalse(developer.contains("\"Sidecar (debug)\""))
         assertTrue(developer.contains("R.string.dev_sidecar_debug"))
+    }
+
+    @Test
+    fun thePushTokenGoesToTheSdkAloneAndThePushHostStartsAfterTheSearchHost() {
+        val session = between(source("sidecar/SdkSidecarHost.kt"), "internal class SdkSidecarSession(", "\n}\n")
+        val push = between(session, "override fun setPushToken(", "\n    }")
+        assertTrue(push.contains("sidecar.setPushToken(platform, token) { result, error -> answer(sidecarAnswerOf(result, error)) }"))
+        // no log line in the push files, the host's or the session's, can name a token (I-7)
+        assertFalse(push.contains("Log."))
+        val pushHost = source("sidecar/SidecarPushHost.kt")
+        assertTrue(pushHost.contains("Log.i(TAG, \"[push]token: \${status.javaClass.simpleName}\")"))
+        assertFalse(pushHost.contains("value"))
+        val initialize = between(source("MainApplication.kt"), "private fun initializeApplicationState() {", "\n    }\n")
+        val search = initialize.indexOf("sidecarSearchHost.start()")
+        assertTrue(0 <= search)
+        assertTrue(search < initialize.indexOf("sidecarPushHost.start()"))
     }
 }

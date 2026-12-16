@@ -1,0 +1,87 @@
+package com.bringyour.network.sidecar
+
+import android.content.Context
+import com.bringyour.network.BuildConfig
+import com.bringyour.sdk.Sdk
+import com.google.firebase.FirebaseApp
+import com.google.firebase.FirebaseOptions
+import com.google.firebase.messaging.FirebaseMessaging
+
+/*
+ * The play flavor's vendor push (ANDROID-UI.md L26; QD-1833): FCM through
+ * Firebase Messaging, which only this flavor carries. Firebase starts from
+ * the owner's project values in BuildConfig (build.gradle's firebaseProject,
+ * read from the owner's google-services.json), never from the google-services
+ * plugin or its init provider (src/play/AndroidManifest.xml removes it).
+ *
+ * Until the owner's project is in the build those values are empty, and this
+ * flavor fails closed as the flavors without Play services do: the source
+ * answers none (NoSidecarPushTokens.REASON_NO_FIREBASE), no token is made or
+ * posted, no wake can come, and SidecarMessagingService drops anything it is
+ * handed. The token itself goes only to the sdk's SetPushToken
+ * (SidecarPushRegistration): nothing here prints, logs or keeps it.
+ */
+
+/** The flavor's source: Firebase Messaging's with the owner's project in the build, else none. */
+internal fun sidecarPushTokenSource(context: Context): SidecarPushTokenSource =
+    sidecarPushTokenSourceFor(sidecarFirebaseProject()) { project ->
+        FirebasePushTokens(SidecarFirebase(context.applicationContext, project), SidecarPushTokenEvents.fcm)
+    }
+
+/** This build's Firebase project, null where the owner's google-services.json was not in place. */
+internal fun sidecarFirebaseProject(): SidecarFirebaseProject? = SidecarFirebaseProject.of(
+    BuildConfig.BRINGYOUR_BUNDLE_FIREBASE_APPLICATION_ID,
+    BuildConfig.BRINGYOUR_BUNDLE_FIREBASE_API_KEY,
+    BuildConfig.BRINGYOUR_BUNDLE_FIREBASE_PROJECT_ID,
+    BuildConfig.BRINGYOUR_BUNDLE_FIREBASE_SENDER_ID,
+)
+
+/** Firebase in this process, started with the owner's project the first time it is asked for. */
+internal class SidecarFirebase(
+    private val context: Context,
+    private val project: SidecarFirebaseProject,
+) {
+    /** Firebase Messaging, or null where Firebase would not start. Any thread. */
+    fun messaging(): FirebaseMessaging? = runCatching {
+        synchronized(startLock) {
+            if (FirebaseApp.getApps(context).none { it.name == FirebaseApp.DEFAULT_APP_NAME }) {
+                FirebaseApp.initializeApp(
+                    context,
+                    FirebaseOptions.Builder()
+                        .setApplicationId(project.applicationId)
+                        .setApiKey(project.apiKey)
+                        .setProjectId(project.projectId)
+                        .setGcmSenderId(project.senderId)
+                        .build(),
+                )
+            }
+        }
+        FirebaseMessaging.getInstance()
+    }.getOrNull()
+
+    private companion object {
+        // one start per process, whichever source or service asks first
+        val startLock = Any()
+    }
+}
+
+/** The play flavor's source: Firebase Messaging's registration token. */
+internal class FirebasePushTokens(
+    private val firebase: SidecarFirebase,
+    private val events: SidecarPushTokenEvents,
+) : SidecarPushTokenSource {
+    override val platform: String = Sdk.SidecarPushPlatformFcm
+
+    override fun token(answer: (SidecarPushToken) -> Unit) {
+        val messaging = firebase.messaging()
+        if (messaging == null) {
+            answer(SidecarPushToken.None(REASON_FCM_UNAVAILABLE))
+            return
+        }
+        messaging.token.addOnCompleteListener { task ->
+            answer(fcmTokenAnswer(task.isSuccessful, if (task.isSuccessful) task.result else null))
+        }
+    }
+
+    override fun watch(changed: () -> Unit): () -> Unit = events.watch(changed)
+}

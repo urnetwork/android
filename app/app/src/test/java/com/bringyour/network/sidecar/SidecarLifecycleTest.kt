@@ -90,6 +90,7 @@ class SidecarLifecycleTest {
         val events = mutableListOf<SidecarHostEvent>()
         val sessionChanges = mutableListOf<SidecarSession<Device>?>()
         val windowChanges = mutableListOf<SidecarSession<Device>?>()
+        val wakeWindowChanges = mutableListOf<SidecarSession<Device>?>()
         val lifecycle = SidecarLifecycle(
             runtime = object : SidecarRuntime<Device> {
                 override fun open(
@@ -107,6 +108,7 @@ class SidecarLifecycleTest {
             onEvent = { event -> events.add(event) },
             onSessionChanged = { session -> sessionChanges.add(session) },
             onWindowSessionChanged = { session -> windowChanges.add(session) },
+            onWakeWindowSessionChanged = { session -> wakeWindowChanges.add(session) },
         )
 
         fun runPosted() {
@@ -863,5 +865,96 @@ class SidecarLifecycleTest {
         val late = host.answerOpen(online)
         assertTrue(late.closed)
         assertTrue(host.windowChanges.isEmpty())
+    }
+
+    // ---- a vendor wake's window the OS granted (§18.7's wake pushes)
+
+    @Test
+    fun aWakeWindowOpensTheCoreAloneInTheBackgroundThatNoScreenSees() {
+        val host = Host()
+        host.enrolledInTheBackground(Device("phone"))
+        host.lifecycle.setWakeWindow(true)
+        val open = host.opens.single()
+        assertEquals(SidecarSessionKind.WAKE_WINDOW, open.kind)
+        assertEquals("2f0c9a4e7b1d4c3a9e5f0a1b2c3d4e5f", open.instance)
+        val session = host.answerOpen(online)
+
+        // only the wake hears of it; the person's state stays paused
+        assertEquals(listOf<SidecarSession<Device>?>(session), host.wakeWindowChanges)
+        assertTrue(host.windowChanges.isEmpty())
+        assertTrue(host.sessionChanges.isEmpty())
+        assertEquals(SidecarHostState.Paused, host.state)
+        // not handed the VPN component, enrolled, unlocked or told of the clock
+        assertTrue(session.calls.isEmpty())
+        session.listener.onEvent(stateEvent("offline"))
+        host.runPosted()
+        assertTrue(host.events.isEmpty())
+
+        // the wake's end closes it, keeping its state
+        host.lifecycle.setWakeWindow(false)
+        assertTrue(session.closed)
+        assertEquals(listOf(session, null), host.wakeWindowChanges)
+        assertEquals(listOf("close"), session.calls)
+    }
+
+    @Test
+    fun aWakeWindowOpensNothingForASidecarThisSignInDidNotEnrollOrWithTheGateClosed() {
+        val host = Host()
+        host.enrolledInTheBackground(Device("phone"))
+        host.records.enrolled[networkId] = newDeviceClientId
+        host.lifecycle.setWakeWindow(true)
+        assertTrue(host.opens.isEmpty())
+        host.records.enrolled.clear()
+        host.lifecycle.setWakeWindow(false)
+        host.lifecycle.setWakeWindow(true)
+        assertTrue(host.opens.isEmpty())
+        host.records.enrolled[networkId] = deviceClientId
+        host.lifecycle.setGateOpen(false)
+        host.lifecycle.setWakeWindow(false)
+        host.lifecycle.setWakeWindow(true)
+        assertTrue(host.opens.isEmpty())
+        assertEquals(SidecarHostState.Off, host.state)
+    }
+
+    @Test
+    fun inTheForegroundAWakeWindowChangesNothing() {
+        val host = Host()
+        host.records.enrolled[networkId] = deviceClientId
+        host.runFor(Device("phone"))
+        val session = host.answerOpen(online)
+        host.lifecycle.setWakeWindow(true)
+        host.lifecycle.setWakeWindow(false)
+        assertEquals(SidecarSessionKind.APP, host.opens.single().kind)
+        assertFalse(session.closed)
+        assertTrue(host.wakeWindowChanges.isEmpty())
+    }
+
+    @Test
+    fun anOpenSearchWindowServesAWakeAndOneThatOpensDuringAWakeWindowReplacesIt() {
+        val host = Host()
+        host.enrolledInTheBackground(Device("phone"))
+        // a search window first: the wake's window opens nothing more
+        host.lifecycle.setSearchWindow(true)
+        val search = host.answerOpen(online)
+        host.lifecycle.setWakeWindow(true)
+        assertEquals(1, host.opens.size)
+        assertFalse(search.closed)
+        assertTrue(host.wakeWindowChanges.isEmpty())
+        // the search window's end leaves the wake's: its own Sidecar opens once the search one settles
+        host.lifecycle.setSearchWindow(false)
+        assertTrue(search.closed)
+        search.settle!!()
+        host.runPosted()
+        assertEquals(SidecarSessionKind.WAKE_WINDOW, host.opens.last().kind)
+        val wake = host.answerOpen(online)
+        assertEquals(listOf<SidecarSession<Device>?>(wake), host.wakeWindowChanges)
+
+        // a search window during the wake's replaces its Sidecar, as any change of kind
+        host.lifecycle.setSearchWindow(true)
+        assertTrue(wake.closed)
+        assertEquals(listOf(wake, null), host.wakeWindowChanges)
+        wake.settle!!()
+        host.runPosted()
+        assertEquals(SidecarSessionKind.SEARCH_WINDOW, host.opens.last().kind)
     }
 }
