@@ -2,6 +2,7 @@ package com.bringyour.network.ui.shared.viewmodels
 
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.graphics.ImageBitmap
@@ -13,12 +14,14 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.bringyour.network.DeviceManager
 import com.bringyour.network.ForegroundDeviceControllerOwner
-import com.bringyour.network.ui.components.renderIdenticon
+import com.bringyour.network.ui.components.decodeIdenticonPng
 import com.bringyour.sdk.DeviceLocal
 import com.bringyour.sdk.PostQuantumIdentityViewController
 import com.bringyour.sdk.Sub
 import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import javax.inject.Inject
 
 /**
@@ -36,8 +39,7 @@ class ProviderIdentityRowUi(
     val displayHash: String,
     // every group of the hash, for the share dialog
     val groupedHash: String,
-    // the raw public identity key, for share-time rendering of the
-    // canonical identicon png
+    // the raw public identity key, which the identicons are asked for by
     val publicKey: ByteArray,
     // list-row size raster (panel size for the own-identity row)
     val identicon: ImageBitmap?,
@@ -48,11 +50,17 @@ class ProviderIdentityRowUi(
     val identiconBadge: ImageBitmap? = null,
 ) {
     // the identicons derive from the public key, which the hash captures, and
-    // are cached per (key hash, size) -- so value equality is the ids and the hash
+    // are cached per (key hash, size) -- so value equality is the ids, the hash
+    // and the identity of the rasters: a raster that lands after the row was
+    // first shown changes the row, and an unchanged row stays equal
     override fun equals(other: Any?): Boolean {
         if (this === other) return true
         if (other !is ProviderIdentityRowUi) return false
-        return clientId == other.clientId && publicKeyHash == other.publicKeyHash
+        return clientId == other.clientId &&
+            publicKeyHash == other.publicKeyHash &&
+            identicon === other.identicon &&
+            identiconSmall === other.identiconSmall &&
+            identiconBadge === other.identiconBadge
     }
 
     override fun hashCode(): Int = 31 * clientId.hashCode() + publicKeyHash.hashCode()
@@ -64,6 +72,12 @@ class ProviderIdentityRowUi(
  * state comes from the SDK PostQuantumIdentityViewController, shared by
  * every platform; this view model maps it onto UI types and re-reads on
  * every `providerIdentitiesChanged`.
+ *
+ * The identicons render in the controller (GetIdenticonPng), on its own
+ * goroutine, and decode here on a background dispatcher: never on the main
+ * thread, where the render and decode held the input past its deadline
+ * (Play Android vitals; factury crash/android A22). A raster shows the
+ * placeholder until it is ready.
  */
 @HiltViewModel
 class PostQuantumIdentityViewModel @Inject constructor(
@@ -95,8 +109,22 @@ class PostQuantumIdentityViewModel @Inject constructor(
             close = { device, vc -> closePostQuantumIdentityViewController(device, vc) },
         )
 
-    // identicon raster cache, keyed by (key hash, dp size)
-    private val identiconCache = mutableMapOf<String, ImageBitmap>()
+    // an identicon a screen asked for: its key and display dp size
+    private class IdenticonAsk(val key: ByteArray, val sizeDp: Int)
+
+    // the identicons the screens asked for, by (key hash, dp size). The
+    // controller renders each and tells the listener once ready (update)
+    private val identiconAsks = mutableMapOf<String, IdenticonAsk>()
+
+    // the decoded rasters, by (key hash, dp size). Compose state, so a screen
+    // that drew the placeholder redraws when its raster lands
+    private val identiconImages = mutableStateMapOf<String, ImageBitmap>()
+
+    // (key hash, dp size) taken for a decode, so each raster decodes once
+    private val identiconDecodes = mutableSetOf<String>()
+
+    // a new device drops the decodes made for the one before it
+    private var identiconGeneration = 0
 
     // the device's own identity (key hash + identicon + client id), shaped
     // like a provider identities row so the panel renders it identically
@@ -132,7 +160,10 @@ class PostQuantumIdentityViewModel @Inject constructor(
     private fun setupDevice(device: DeviceLocal?) {
         ownIdentity = null
         providerIdentities = listOf()
-        identiconCache.clear()
+        identiconAsks.clear()
+        identiconImages.clear()
+        identiconDecodes.clear()
+        identiconGeneration += 1
         controllerOwner.setDevice(device)
     }
 
@@ -167,14 +198,77 @@ class PostQuantumIdentityViewModel @Inject constructor(
     }
 
     /**
-     * the canonical identicon raster for `key`, cached per (key hash, dp size)
+     * The canonical identicon raster for `key` at `sizeDp`, rendered at 2x
+     * (the raster convention shared with every platform), or null until it is
+     * ready. Neither renders nor decodes on the calling (main) thread: the
+     * first ask queues the render in the controller, which tells the listener
+     * once it is ready, and the png then decodes on a background dispatcher.
+     * A composable that reads this redraws when the raster lands.
      */
     fun identicon(key: ByteArray, hash: String, sizeDp: Int): ImageBitmap? {
         val cacheKey = "$hash:$sizeDp"
-        identiconCache[cacheKey]?.let { return it }
-        val image = renderIdenticon(key, sizeDp) ?: return null
-        identiconCache[cacheKey] = image
-        return image
+        identiconImages[cacheKey]?.let { return it }
+        if (!identiconAsks.containsKey(cacheKey)) {
+            identiconAsks[cacheKey] = IdenticonAsk(key, sizeDp)
+            // queues the render; the png is here at once only when the
+            // controller rendered it for an earlier ask
+            postQuantumIdentityVc?.getIdenticonPng(key, (sizeDp * 2).toLong())?.let { png ->
+                decodeIdenticons(mapOf(cacheKey to png))
+            }
+        }
+        return null
+    }
+
+    /**
+     * The canonical identicon png for `key` at `sizeDp` (rendered at 2x), the
+     * bytes a share sends, or null until the controller rendered it. Ask
+     * `identicon` first: that queues the render.
+     */
+    fun identiconPng(key: ByteArray, sizeDp: Int): ByteArray? {
+        return postQuantumIdentityVc?.getIdenticonPng(key, (sizeDp * 2).toLong())
+    }
+
+    // Decodes the asked rasters the controller has rendered and not yet
+    // decoded here. Run at each update, which the controller's notify starts.
+    private fun decodeRenderedIdenticons() {
+        val vc = postQuantumIdentityVc ?: return
+        val pngs = mutableMapOf<String, ByteArray>()
+        for ((cacheKey, ask) in identiconAsks) {
+            if (identiconDecodes.contains(cacheKey)) {
+                continue
+            }
+            val png = vc.getIdenticonPng(ask.key, (ask.sizeDp * 2).toLong()) ?: continue
+            pngs[cacheKey] = png
+        }
+        decodeIdenticons(pngs)
+    }
+
+    // Decodes `pngs` on a background dispatcher, then publishes the rasters
+    // and re-reads, so the rows carry them. A raster that fails to decode
+    // keeps the placeholder and is not decoded again.
+    private fun decodeIdenticons(pngs: Map<String, ByteArray>) {
+        val decodePngs = mutableMapOf<String, ByteArray>()
+        for ((cacheKey, png) in pngs) {
+            if (identiconDecodes.add(cacheKey)) {
+                decodePngs[cacheKey] = png
+            }
+        }
+        if (decodePngs.isEmpty()) {
+            return
+        }
+        val generation = identiconGeneration
+        viewModelScope.launch {
+            val images = withContext(Dispatchers.Default) {
+                decodePngs.mapNotNull { (cacheKey, png) ->
+                    decodeIdenticonPng(png)?.let { image -> cacheKey to image }
+                }
+            }
+            if (generation != identiconGeneration) {
+                return@launch
+            }
+            identiconImages.putAll(images)
+            update()
+        }
     }
 
     private fun update() {
@@ -220,6 +314,8 @@ class PostQuantumIdentityViewModel @Inject constructor(
             }
         }
         providerIdentities = rows
+
+        decodeRenderedIdenticons()
     }
 
     override fun onCleared() {

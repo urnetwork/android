@@ -218,6 +218,12 @@ fun PostQuantumIdentityPanel(
                 ownIdentity.publicKeyHash,
                 PostQuantumIdentityViewModel.SHARE_IDENTICON_SIZE
             ),
+            sharePng = {
+                viewModel.identiconPng(
+                    ownIdentity.publicKey,
+                    PostQuantumIdentityViewModel.SHARE_IDENTICON_SIZE
+                )
+            },
             onDismiss = {
                 isPresentingShareDialog = false
             }
