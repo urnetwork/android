@@ -64,6 +64,34 @@ ext.signingSecret = { key ->
     }
 }
 
+// The play flavor's Firebase project, for FCM wake pushes (ANDROID-UI.md L26,
+// QD-1833): the owner's google-services.json for the app, read here for its
+// four values instead of through the google-services plugin. Without the file
+// every value is empty, and the play flavor's push token source answers none:
+// no token is posted and no wake comes. A file that names no complete client
+// for the app fails the build, rather than shipping without push unnoticed.
+ext.firebaseProject = { String packageName ->
+    def path = (project.findProperty('urnetworkGoogleServicesJson') ?:
+            "${warpHomeDir}/release/android/firebase/google-services.json").toString()
+    def configFile = file(path)
+    if (!configFile.exists()) {
+        return [applicationId: '', apiKey: '', projectId: '', senderId: '']
+    }
+    def json = new groovy.json.JsonSlurper().parse(configFile)
+    def client = json?.client?.find { it?.client_info?.android_client_info?.package_name == packageName }
+    def values = [
+            applicationId: client?.client_info?.mobilesdk_app_id,
+            apiKey: client?.api_key?.find { it?.current_key }?.current_key,
+            projectId: json?.project_info?.project_id,
+            senderId: json?.project_info?.project_number,
+    ]
+    // each value lands in a Java string literal of BuildConfig
+    if (values.values().any { !(it instanceof String) || !(it ==~ /[A-Za-z0-9:._-]+/) }) {
+        throw new GradleException("${configFile} names no complete Firebase client for ${packageName}")
+    }
+    values
+}
+
 ext.warpctlPath = { ->
     def osName = ''
     def osArch = ''
@@ -361,6 +389,15 @@ android {
             // filtering, personal IDs and Custom stay. MainApplication hands it
             // to Sdk.setDnsPresetsHideAdBlocking before any device is built.
             buildConfigField "boolean", "BRINGYOUR_BUNDLE_DNS_PRESETS_HIDE_AD_BLOCKING", 'false'
+
+            // the owner's Firebase project for FCM wake pushes (firebaseProject
+            // above): empty until its google-services.json is in place, which
+            // keeps the push token source closed (sidecar/SidecarPushSupport.kt)
+            def firebase = firebaseProject('com.bringyour.network')
+            buildConfigField "String", "BRINGYOUR_BUNDLE_FIREBASE_APPLICATION_ID", "\"${firebase.applicationId}\""
+            buildConfigField "String", "BRINGYOUR_BUNDLE_FIREBASE_API_KEY", "\"${firebase.apiKey}\""
+            buildConfigField "String", "BRINGYOUR_BUNDLE_FIREBASE_PROJECT_ID", "\"${firebase.projectId}\""
+            buildConfigField "String", "BRINGYOUR_BUNDLE_FIREBASE_SENDER_ID", "\"${firebase.senderId}\""
 
             ndk {
                 abiFilters = ['x86_64', 'armeabi-v7a', 'arm64-v8a']
@@ -818,6 +855,22 @@ dependencies {
     // see https://developer.android.com/google/play/billing/integrate#groovy
 /*build:google*/    playImplementation "com.android.billingclient:billing:9.0.0"
 /*build:google*/    playImplementation "com.android.billingclient:billing-ktx:9.0.0"
+
+    // FCM wake pushes (ANDROID-UI.md L26): Firebase Messaging through the
+    // Firebase BoM, on the play flavor alone (QD-1833, the owner's one
+    // download). gradle/verification-metadata.xml holds the checksum of every
+    // file of the module versions that download brought into the build, and
+    // Gradle checks them at each build; every other file is trusted, as before
+    // the file existed. Offline builds need a dependency cache that holds that
+    // download (see the file's first trust rule). While the file is there,
+    // Gradle also counts a module as not cached when its .pom or .module file
+    // is missing from the cache, trusted or not, so an offline build from a
+    // cache kept without them (parsed metadata alone) must run with
+    // --dependency-verification=off and check the recorded files against the
+    // cache some other way. Without the owner's project (firebaseProject
+    // above) no token is made.
+/*build:google*/    playImplementation platform('com.google.firebase:firebase-bom:34.0.0')
+/*build:google*/    playImplementation 'com.google.firebase:firebase-messaging'
 }
 
 // solana dapp

@@ -266,8 +266,8 @@
     <string name="bot_agents_you">आप</string>
     <string name="bot_harnesses_create">रिमोट हार्नेस बनाएं</string>
     <string name="bot_harnesses_create_line">एक एन्क्लेव में हार्नेस, आपकी चुनी मशीन और प्रदाता पर, घंटे के हिसाब से कीमत के साथ।</string>
+    <string name="bot_harnesses_enclaves">आपके एन्क्लेव</string>
     <string name="bot_harnesses_not_ready">तैयार नहीं</string>
-    <string name="bot_harnesses_others">आपके दूसरे डिवाइस और एन्क्लेव</string>
     <string name="bot_harnesses_others_line">हर हार्नेस अपनी स्थिति और एजेंटों के साथ, और उस पर स्विच करना।</string>
     <string name="bot_harnesses_ready">तैयार</string>
     <string name="bot_harnesses_title">हार्नेस</string>
@@ -2036,6 +2036,15 @@
     <string name="remote">रिमोट</string>
     <string name="remote_dns_servers">रिमोट DNS सर्वर</string>
     <string name="remote_doh_urls">रिमोट DoH URLs</string>
+    <string name="remote_harnesses_attach_coming">जल्द आ रहा है: हर डिवाइस जवाब देता है या नहीं, उसके एजेंट, और उससे जुड़ना।</string>
+    <string name="remote_harnesses_devices">आपके दूसरे डिवाइस</string>
+    <string name="remote_harnesses_failed">आपके दूसरे डिवाइस लोड नहीं हो सके।</string>
+    <string name="remote_harnesses_none">आपके किसी भी दूसरे डिवाइस पर ur नहीं चल रहा है।</string>
+    <string name="remote_harnesses_refused">इस खाते के लिए अभी आपके दूसरे डिवाइस नहीं दिखाए जा सकते।</string>
+    <string name="remote_harnesses_state_not_answering">जवाब नहीं दे रहा</string>
+    <string name="remote_harnesses_state_reachable">पहुंच योग्य</string>
+    <string name="remote_harnesses_state_unknown">स्थिति अज्ञात</string>
+    <string name="remote_harnesses_unnamed">बिना नाम का डिवाइस</string>
     <string name="remote_lowercase">रिमोट</string>
     <string name="remove">हटाएं</string>
     <string name="remove_from_favorites">पसंदीदा से हटाएँ</string>
