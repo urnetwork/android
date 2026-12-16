@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "format": "urnetwork-support-log-bundle-v1",
+  "header": {
+    "version": "1.2.3",
+    "channel": "",
+    "os": "linux",
+    "arch": "arm64",
+    "harness_version": "",
+    "gateway_version": "",
+    "registry": 1,
+    "first": 10,
+    "last": 10,
+    "events": 1
+  },
+  "events": [
+    {
+      "t": 10,
+      "component": "app",
+      "code": "started",
+      "severity": "info",
+      "fields": {
+        "release": "1.2.3"
+      }
+    }
+  ]
+}

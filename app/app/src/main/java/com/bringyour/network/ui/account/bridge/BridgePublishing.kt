@@ -4,6 +4,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import com.bringyour.network.sidecar.SidecarJson
+import com.bringyour.network.sidecar.checkedSidecarReply
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.CoroutineDispatcher
@@ -22,6 +23,8 @@ import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.decodeFromJsonElement
 
 internal const val BRIDGE_DISCLOSURE = "listeners:publish"
+// The locale grammar for signed disclosure entries in Core's compute policy.
+private val bridgeSignedLocale = Regex("[a-z]{2,3}(-[A-Za-z0-9]{2,8})*")
 
 @Serializable
 internal data class BridgeDisclosure(
@@ -49,12 +52,20 @@ internal data class BridgeDisclosure(
 }
 
 internal fun bridgeDisclosure(json: String, requestedLocale: String): BridgeDisclosure {
-    val views = (SidecarJson.parseToJsonElement(json) as JsonObject)["disclosures"] as JsonArray
+    val list = SidecarJson.parseToJsonElement(checkedSidecarReply(json)) as JsonObject
+    // The Sidecar may serve another surface between setDisclosureLocale and disclosures.
+    val listLocale = list["locale"] as? JsonPrimitive
+    require(listLocale != null && listLocale.isString)
+    val actualRequest = listLocale.content
+    require(actualRequest.equals(requestedLocale, ignoreCase = true) ||
+        (actualRequest.isEmpty() && requestedLocale.equals("en", ignoreCase = true)))
+    val views = list["disclosures"] as JsonArray
     val item = views.filterIsInstance<JsonObject>().single { (it["id"] as? JsonPrimitive)?.content == BRIDGE_DISCLOSURE }
     val view = SidecarJson.decodeFromJsonElement<BridgeDisclosure>(item)
     require(view.version in 1..0xffff_ffffL && view.revision in 0..0xffff_ffffL && view.acknowledged in 0..0xffff_ffffL)
-    require(view.locale.isNotBlank() && (view.locale.equals("en", true) || requestedLocale.equals(view.locale, true) ||
-        requestedLocale.startsWith(view.locale + "-", ignoreCase = true)))
+    // Core selects the signed text: exact tag, bare language, first sibling, or English.
+    require(bridgeSignedLocale.matches(view.locale) && (view.locale == "en" ||
+        view.locale.substringBefore('-').equals(actualRequest.substringBefore('-'), ignoreCase = true)))
     require(view.scope == "person" || view.scope == "network")
     require(view.summary.isNotBlank() && view.asksText.isNotBlank())
     require((view.exposed + view.privateLines).none(String::isBlank))

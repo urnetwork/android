@@ -107,7 +107,17 @@ class BurnerWiringTest {
         assertTrue(card.contains(".focusRing(shape = BurnerIndexerShape)"))
         assertTrue(card.contains(".clickable(role = Role.Button) { open(BurnerRoute.Indexer) }"))
         val graph = source("ui/burner/BurnerNavGraph.kt")
-        assertTrue(graph.contains("burnerComingScreen<BurnerRoute.Indexer>(navController)"))
+        val route = between(graph, "burnerScreen<BurnerRoute.Indexer> { entry ->", "\n    }\n")
+        assertTrue(route.contains("BurnerIndexerStatusScreen("))
+        assertTrue(route.contains("viewModel = hiltViewModel()"))
+        assertTrue(route.contains("navController.currentBackStackEntry === entry"))
+        assertTrue(route.contains("navController.popBackStack<BurnerRoute.Indexer>(inclusive = true)"))
+        val status = source("ui/burner/tools/BurnerIndexerStatusScreen.kt")
+        val lifecycle = between(status, "LifecycleResumeEffect(viewModel) {", "\n    }\n")
+        assertTrue(lifecycle.contains("viewModel.show()"))
+        assertTrue(lifecycle.contains("onPauseOrDispose { viewModel.hide() }"))
+        val setup = between(status, "if (current == BurnerIndexerStatus.Setup) {", "\n    }\n")
+        assertTrue(setup.contains("BurnerComingScreen(route = BurnerRoute.Indexer, onBack = onBack)"))
     }
 
     @Test
@@ -121,6 +131,34 @@ class BurnerWiringTest {
         // something the person does with no mail there is refused, never taken for done
         val act = between(sdk, "fun act(", "\n    }\n")
         assertTrue(act.contains("SidecarAnswer.Refused(code = BurnerFailure.CODE_UNAVAILABLE, message = \"\")"))
+        assertTrue(act.contains("BurnerJson.action(call(mail))"))
+    }
+
+    @Test
+    fun theSdksAttachmentsAreHeardBeforeTheFirstReadThroughEveryController() {
+        val sdk = source("ui/burner/BurnerSdk.kt")
+        val watch = between(sdk, "fun watchComponents(", "\n    }\n")
+        // listened to on the caller's thread, so a read asked after it cannot
+        // miss an attachment: adding a listener reads nothing, and a worker
+        // pool may run the reads in any order
+        assertFalse(watch.contains("executeOrDrop"))
+        // the listener never throws back across the binding, and ends with the rest
+        assertTrue(watch.contains("subs.add { sidecar.addComponentsListener(SidecarComponentsListener { runCatching { changed() } }) }"))
+        // every controller over the sdk's mail passes it on, so no screen waits out its time instead
+        val controllers = Regex("""\) : Burner\w*Controller \{""")
+        val forwards = Regex("""override fun watchComponents\(changed: \(\) -> Unit\) = \w+\.watchComponents\(changed\)""")
+        val adapters = moduleFile("$SOURCE_DIR/ui/burner").walk()
+            .filter { it.extension == "kt" && it.name != "BurnerSdk.kt" && it.readText().contains("SdkBurnerMail(") }
+            .toList()
+        assertTrue(adapters.map { it.name }.toString(), 6 <= adapters.size)
+        for (file in adapters) {
+            val text = file.readText()
+            assertEquals(file.name, controllers.findAll(text).count(), forwards.findAll(text).count())
+        }
+        // and the session listens before its first read
+        val open = between(source("ui/burner/BurnerSession.kt"), "private fun open(next: S) {", "\n    }\n")
+        val listens = open.indexOf("nextController.watchComponents {")
+        assertTrue(0 <= listens && listens < open.indexOf("screen.refresh()"))
     }
 
     @Test
@@ -194,7 +232,7 @@ class BurnerWiringTest {
         assertTrue(graph.contains("composable<Route.BurnerHome> {"))
         val built = listOf(
             "AllInboxes", "Inbox", "CategoryInbox", "Message", "Search", "Compose", "Reply", "Forward",
-            "Outbox", "Kept", "MailTools", "MailToolsCalendars",
+            "Outbox", "Kept", "MailTools", "MailToolsCalendars", "Indexer",
         )
         val categories = listOf("Category", "NewCategory", "CategoryLogin")
         val groups = listOf("Group", "NewGroup", "GroupPeople")
@@ -225,15 +263,42 @@ class BurnerWiringTest {
         for (id in listOf("burner_inbox_name", "burner_inbox_in_all", "burner_inbox_notify")) {
             assertTrue(id, fields.contains("BurnerComingRow(titleId = R.string.$id)"))
         }
-        // the password manager (AN-8), another device's mail and the sync
-        // status (AN-16)
+        // another device's mail and the sync status (AN-16)
         val screen = source("ui/burner/BurnerHomeScreen.kt")
-        for (id in listOf("burner_fill_passwords", "burner_other_devices", "burner_sync_status")) {
+        for (id in listOf("burner_other_devices", "burner_sync_status")) {
             assertTrue(id, screen.contains("BurnerComingRow(titleId = R.string.$id)"))
         }
+        assertFalse(screen.contains("BurnerComingRow(titleId = R.string.burner_fill_passwords)"))
         val coming = between(source("ui/burner/BurnerComingScreen.kt"), "internal fun BurnerComingScreen(", "\n}\n")
         assertEquals(1, Regex("""onClick""").findAll(coming).count())
         assertTrue(coming.contains("IconButton(onClick = onBack)"))
+    }
+
+    @Test
+    fun whetherBurnerFillsPasswordsIsAndroidsSelectionReadAgainAtEachReturn() {
+        val screen = source("ui/burner/BurnerHomeScreen.kt")
+        assertTrue(screen.contains("BurnerFillPasswordsRow()"))
+        val row = source("ui/burner/BurnerFillRow.kt")
+        val state = between(row, "internal fun burnerFillStateOf(", "\n}\n")
+        assertTrue(state.contains("manager.isAutofillSupported, manager.hasEnabledAutofillServices()"))
+        val composable = between(row, "internal fun BurnerFillPasswordsRow(", "\n}\n")
+        // read on each resume and on the selection's result
+        assertTrue(composable.contains("LifecycleResumeEffect(context) {\n        state = burnerFillStateOf(context)"))
+        assertTrue(composable.contains("rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) {\n        state = burnerFillStateOf(context)"))
+        // Android's own selection, for this package, started for a result
+        assertTrue(composable.contains("Intent(Settings.ACTION_REQUEST_SET_AUTOFILL_SERVICE, Uri.parse(\"package:${'$'}{context.packageName}\"))"))
+        assertTrue(composable.contains("request.launch(intent)"))
+        // pressable only while Android fills with another app or none
+        assertTrue(composable.contains("if (state == BurnerFillState.OFF) Modifier.clickable(role = Role.Button, onClick = turnOn) else Modifier"))
+        assertEquals(1, Regex("""clickable\(""").findAll(composable).count())
+    }
+
+    @Test
+    fun theRowSaysOnOnlyWhileAndroidSaysBurnerIsTheOne() {
+        assertEquals(BurnerFillState.ON, burnerFillState(supported = true, selected = true))
+        assertEquals(BurnerFillState.OFF, burnerFillState(supported = true, selected = false))
+        assertEquals(BurnerFillState.UNSUPPORTED, burnerFillState(supported = false, selected = false))
+        assertEquals(BurnerFillState.UNSUPPORTED, burnerFillState(supported = false, selected = true))
     }
 
     @Test

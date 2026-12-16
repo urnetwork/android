@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "result": {
+    "outcome": "queued",
+    "client_ref": "01010101010101010101010101010101",
+    "entry": "100171",
+    "manifest": {
+      "events": 1,
+      "first": 10,
+      "last": 10,
+      "bytes": 200,
+      "sha256": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+      "codes": [
+        {
+          "component": "app",
+          "code": "started",
+          "count": 1
+        }
+      ]
+    }
+  }
+}

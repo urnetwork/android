@@ -1,0 +1,28 @@
+{
+  "v": 1,
+  "program": "00000000-0000-4000-8000-000000000101",
+  "run": "00000000-0000-4000-8000-000000000401",
+  "runs_running": 1,
+  "busy": "working",
+  "activity": "running go test",
+  "last_active": "2026-12-15T12:00:00Z",
+  "needs_you": 1,
+  "devices_offline": 0,
+  "progress": {
+    "kind": "steps",
+    "goal": "Migrate the repos",
+    "done": 1,
+    "failed": 0,
+    "skipped": 0,
+    "open": 1,
+    "total": 2,
+    "fraction": 0.5,
+    "unit": null,
+    "added": 0,
+    "done_24h": null,
+    "time_left_s": null,
+    "ended": null,
+    "source": "agent",
+    "updated": "2026-12-15T11:59:00Z"
+  }
+}

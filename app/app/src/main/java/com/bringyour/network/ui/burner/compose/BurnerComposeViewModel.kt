@@ -159,6 +159,8 @@ private class SdkBurnerComposeController(
 
     override val owner: String get() = sdk.owner
 
+    override fun watchComponents(changed: () -> Unit) = sdk.watchComponents(changed)
+
     override fun book(answer: (BurnerRead<BurnerBook>) -> Unit) =
         sdk.read(answer) { mail -> BurnerJson.book(mail.book().state()) }
 
@@ -185,6 +187,8 @@ private class SdkBurnerSendsController(
     private val sdk = SdkBurnerMail(sidecar, worker, listener = null)
 
     override val owner: String get() = sdk.owner
+
+    override fun watchComponents(changed: () -> Unit) = sdk.watchComponents(changed)
 
     override fun send(draft: BurnerDraft, answer: (SidecarAnswer) -> Unit) =
         sdk.ask(refuse = { answer(SidecarAnswer.Refused(code = it.code, message = it.message)) }) { mail ->

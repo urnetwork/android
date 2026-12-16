@@ -53,9 +53,10 @@ class BurnerStringsTest {
             .associate { it.name to catalog(File(it, "strings.xml")) }
     }
 
-    // the ids Burner's sources use
+    // the ids Burner's sources use: the tab's, and its autofill service's (B8's sign-in)
     private fun used(kind: String): Set<String> =
-        moduleDirectory("src/main/java/com/bringyour/network/ui/burner").walkTopDown()
+        listOf("src/main/java/com/bringyour/network/ui/burner", "src/main/java/com/bringyour/network/autofill")
+            .flatMap { moduleDirectory(it).walkTopDown().toList() }
             .filter { it.extension == "kt" }
             .flatMap { Regex("""R\.$kind\.(\w+)""").findAll(it.readText()).map { match -> match.groupValues[1] } }
             .toSet()

@@ -1,0 +1,11 @@
+{
+  "v": 1,
+  "ok": false,
+  "failed": [
+    {
+      "member_id": "09000000-0000-0000-0000-000000000000",
+      "code": "MAIL_REFUSED",
+      "message": "mail config: the group is full"
+    }
+  ]
+}

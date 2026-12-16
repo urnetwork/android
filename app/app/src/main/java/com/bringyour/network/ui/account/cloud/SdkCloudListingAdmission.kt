@@ -1,0 +1,59 @@
+package com.bringyour.network.ui.account.cloud
+
+import com.bringyour.network.sidecar.SidecarHost
+import com.bringyour.network.sidecar.SidecarSdkAccess
+import com.bringyour.sdk.Sidecar
+import com.bringyour.sdk.SidecarBytesCallback
+import java.util.concurrent.Executor
+import kotlin.coroutines.EmptyCoroutineContext
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+
+/**
+ * Owned by one visible route on main. The host owns the Sidecar. The route
+ * must hide on departure or capability loss. Its current predicate must be
+ * thread-safe and check destination and capability identity without native work.
+ * Until the real member-bound listing is available the read must remain null.
+ */
+internal class SdkCloudListingAdmission(
+    scope: CoroutineScope,
+    host: SidecarHost,
+    access: SidecarSdkAccess,
+) {
+    private val admission = CloudListingAdmission<Sidecar>(
+        post = { task -> Dispatchers.Main.dispatch(EmptyCoroutineContext, Runnable { task() }) },
+        worker = Executor { task -> Dispatchers.IO.dispatch(EmptyCoroutineContext, task) },
+        state = { host.state.value },
+        device = { access.sidecar.value },
+        network = access::teamNetworkId,
+        signIn = access::teamSignIn,
+        enrollment = access::memberEnrollment,
+        changes = CloudListingChanges(
+            scope = scope,
+            main = Dispatchers.Main,
+            state = { host.state },
+            device = { access.sidecar },
+            signIns = { access.teamSignInChanges },
+            enrollments = { access.memberEnrollmentChanges },
+        ),
+    )
+
+    val ui: CloudSetupUi get() = admission.ui
+
+    fun next(row: CloudRow): CloudNext? = admission.next(row)
+
+    fun hide() = admission.hide()
+
+    fun show(
+        entry: CloudEntry,
+        networkId: String,
+        memberId: String,
+        destinationCurrent: () -> Boolean,
+        read: ((Sidecar, SidecarBytesCallback) -> Unit)?,
+    ) {
+        val listing: ((Sidecar, (String?) -> Unit) -> Unit)? = read?.let { operation ->
+            { sidecar, copied -> operation(sidecar, sdkCloudListingCallback(copied)) }
+        }
+        admission.show(entry, networkId, memberId, destinationCurrent, listing)
+    }
+}

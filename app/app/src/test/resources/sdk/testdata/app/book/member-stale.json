@@ -1,0 +1,11 @@
+{
+  "v": 1,
+  "ok": false,
+  "failed": [
+    {
+      "member_id": "02000000-0000-0000-0000-000000000000",
+      "code": "group_changed",
+      "message": "mail config: the selected group changed: evs: the path moved past the version the write was made on"
+    }
+  ]
+}

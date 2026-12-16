@@ -60,6 +60,11 @@ enum class SidecarSessionKind {
     // an OS-granted search window, with the app in the background (§18.7):
     // search, with the mail component it needs to read mail's flags
     SEARCH_WINDOW,
+
+    // the window a vendor wake grants, with the app in the background (§18.7's
+    // wake pushes; owner decision 783): the core alone, no component, for the
+    // read the wake asks for, such as Support's
+    WAKE_WINDOW,
 }
 
 /** The core's state and reason as GetState and GetStateReason name them. */
@@ -180,6 +185,12 @@ fun sidecarInstanceForNetwork(networkId: String): String? {
  *   enrolled, and neither enrolls, unlocks nor hands over the VPN component,
  *   which are the open app's. The app coming to the foreground closes it and
  *   opens its own, as any other close and open.
+ * - A vendor wake's window ([setWakeWindow]; §18.7's wake pushes) opens one the
+ *   same way, the core alone ([SidecarSessionKind.WAKE_WINDOW]), under the
+ *   same rules, and goes to [onWakeWindowSessionChanged]. An open search
+ *   window serves a wake too, since its Sidecar runs the core; one that opens
+ *   during a wake's window replaces that window's Sidecar, as any change of
+ *   kind closes and opens.
  * - An instance opens only while nothing else of it is in flight: no open
  *   not yet answered, and no close not yet settled (the session's closed
  *   callback), so two cores never run on one state directory. A Sidecar that
@@ -215,6 +226,8 @@ class SidecarLifecycle<D : Any>(
     private val onSessionChanged: (SidecarSession<D>?) -> Unit,
     // a search window's open session as it changes: opened, or none
     private val onWindowSessionChanged: (SidecarSession<D>?) -> Unit = {},
+    // a wake window's open session as it changes: opened, or none
+    private val onWakeWindowSessionChanged: (SidecarSession<D>?) -> Unit = {},
 ) {
     private val stateFlow = MutableStateFlow<SidecarHostState>(SidecarHostState.Off)
     private val detailFlow = MutableStateFlow(SidecarHostDetail())
@@ -233,6 +246,8 @@ class SidecarLifecycle<D : Any>(
     private var userUnlocked = false
     // the OS granted a search window
     private var searchWindow = false
+    // the OS granted a vendor wake's window
+    private var wakeWindow = false
     // the host itself ended: nothing opens again
     private var ended = false
 
@@ -327,6 +342,15 @@ class SidecarLifecycle<D : Any>(
         reconcile()
     }
 
+    /** Whether a vendor wake's window the OS granted is open. In the foreground it changes nothing. */
+    fun setWakeWindow(open: Boolean) {
+        if (wakeWindow == open) {
+            return
+        }
+        wakeWindow = open
+        reconcile()
+    }
+
     /** Ends the host: the Sidecar closes, keeping its state, and nothing opens again. */
     fun end() {
         ended = true
@@ -365,11 +389,16 @@ class SidecarLifecycle<D : Any>(
     private fun wantedKind(target: SidecarAccount<D>): SidecarSessionKind? = when {
         ended || !gateOpen || !userUnlocked -> null
         foreground -> SidecarSessionKind.APP
-        // a window is no time to enroll: there is nothing to search before
-        searchWindow && records.enrolledUnder(target.networkId) == target.deviceClientId ->
-            SidecarSessionKind.SEARCH_WINDOW
+        // a window is no time to enroll: there is nothing to search or wake before
+        !windowEnrolled(target) -> null
+        searchWindow -> SidecarSessionKind.SEARCH_WINDOW
+        wakeWindow -> SidecarSessionKind.WAKE_WINDOW
         else -> null
     }
+
+    // a background window opens only where this sign-in's sidecar is enrolled
+    private fun windowEnrolled(target: SidecarAccount<D>): Boolean =
+        (searchWindow || wakeWindow) && records.enrolledUnder(target.networkId) == target.deviceClientId
 
     private fun startSession(target: SidecarAccount<D>, kind: SidecarSessionKind) {
         generation += 1
@@ -428,6 +457,7 @@ class SidecarLifecycle<D : Any>(
                         readState()
                     }
                     SidecarSessionKind.SEARCH_WINDOW -> onWindowSessionChanged(opened)
+                    SidecarSessionKind.WAKE_WINDOW -> onWakeWindowSessionChanged(opened)
                 }
             }
             is SidecarOpenResult.Failed -> openFailure = result.message
@@ -574,6 +604,7 @@ class SidecarLifecycle<D : Any>(
             when (kind) {
                 SidecarSessionKind.APP -> onSessionChanged(null)
                 SidecarSessionKind.SEARCH_WINDOW -> onWindowSessionChanged(null)
+                SidecarSessionKind.WAKE_WINDOW -> onWakeWindowSessionChanged(null)
             }
         }
     }

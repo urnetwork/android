@@ -296,6 +296,33 @@
 
         </service>
 
+        <!-- Burner as Android's autofill service (B8, QD-1705): declared
+             disabled, and enabled only while the sidecar gate is open
+             (autofill/AutofillServiceSwitch), so a build whose gate stays
+             closed offers no autofill service. Its one entry's
+             authentication is BurnerAutofillActivity, which only the
+             service's PendingIntent starts. -->
+        <service
+            android:name=".autofill.BurnerAutofillService"
+            android:enabled="false"
+            android:exported="true"
+            android:label="@string/tab_burner"
+            android:permission="android.permission.BIND_AUTOFILL_SERVICE">
+            <intent-filter>
+                <action android:name="android.service.autofill.AutofillService" />
+            </intent-filter>
+            <meta-data
+                android:name="android.autofill"
+                android:resource="@xml/autofill_service" />
+        </service>
+
+        <activity
+            android:name=".autofill.BurnerAutofillActivity"
+            android:exported="false"
+            android:excludeFromRecents="true"
+            android:taskAffinity=""
+            android:windowSoftInputMode="adjustResize" />
+
         <service
             android:name=".QuickConnectTileService"
             android:exported="true"
@@ -357,4 +384,77 @@
         </intent>
     </queries>
 
+    <!-- Burner's autofill reads the signers of each browser whose web domain it believes
+         (QD-1829: res/raw/autofill_privileged_browsers.json, the privileged-browser list, release
+         certificates only): one entry per package of that list with a release certificate, in its
+         order; AutofillWiringTest keeps the two equal -->
+    <queries>
+        <package android:name="com.android.chrome" />
+        <package android:name="com.chrome.beta" />
+        <package android:name="com.chrome.dev" />
+        <package android:name="com.chrome.canary" />
+        <package android:name="org.chromium.chrome" />
+        <package android:name="org.mozilla.firefox" />
+        <package android:name="org.mozilla.firefox_beta" />
+        <package android:name="org.mozilla.focus" />
+        <package android:name="org.mozilla.fennec_aurora" />
+        <package android:name="org.mozilla.rocket" />
+        <package android:name="org.mozilla.fenix" />
+        <package android:name="org.mozilla.focus.beta" />
+        <package android:name="org.mozilla.focus.nightly" />
+        <package android:name="org.mozilla.klar" />
+        <package android:name="org.mozilla.reference.browser" />
+        <package android:name="com.microsoft.emmx.canary" />
+        <package android:name="com.microsoft.emmx.dev" />
+        <package android:name="com.microsoft.emmx.beta" />
+        <package android:name="com.microsoft.emmx" />
+        <package android:name="com.brave.browser" />
+        <package android:name="com.brave.browser_beta" />
+        <package android:name="com.brave.browser_nightly" />
+        <package android:name="app.vanadium.browser" />
+        <package android:name="com.vivaldi.browser" />
+        <package android:name="com.vivaldi.browser.snapshot" />
+        <package android:name="com.vivaldi.browser.sopranos" />
+        <package android:name="com.citrix.Receiver" />
+        <package android:name="com.android.browser" />
+        <package android:name="com.sec.android.app.sbrowser" />
+        <package android:name="com.sec.android.app.sbrowser.beta" />
+        <package android:name="com.google.android.gms" />
+        <package android:name="com.yandex.browser" />
+        <package android:name="com.yandex.browser.beta" />
+        <package android:name="com.yandex.browser.alpha" />
+        <package android:name="com.yandex.browser.corp" />
+        <package android:name="com.yandex.browser.canary" />
+        <package android:name="com.yandex.browser.broteam" />
+        <package android:name="com.talonsec.talon" />
+        <package android:name="com.talonsec.talon_beta" />
+        <package android:name="com.talonsec.intune.talon" />
+        <package android:name="com.duckduckgo.mobile.android.debug" />
+        <package android:name="com.duckduckgo.mobile.android" />
+        <package android:name="com.naver.whale" />
+        <package android:name="com.fido.fido2client" />
+        <package android:name="com.heytap.browser" />
+        <package android:name="com.oplus.credential" />
+        <package android:name="io.island.Island" />
+        <package android:name="io.island.IslandCanary" />
+        <package android:name="io.island.IslandBeta" />
+        <package android:name="io.island.island.intune" />
+        <package android:name="io.island.island.canary.intune" />
+        <package android:name="io.island.island.beta.intune" />
+        <package android:name="net.quetta.browser" />
+        <package android:name="cz.seznam.sbrowser" />
+        <package android:name="com.opera.mini.native" />
+        <package android:name="com.opera.mini.native.beta" />
+        <package android:name="com.zoho.primeum.stable" />
+        <package android:name="ai.perplexity.comet" />
+        <package android:name="com.amazon.cloud9" />
+        <package android:name="net.waterfox.android.release" />
+        <package android:name="com.opera.browser" />
+        <package android:name="com.opera.browser.beta" />
+        <package android:name="com.wsapp.browser" />
+        <package android:name="io.github.jqssun.helium" />
+        <package android:name="com.norton.neo" />
+        <package android:name="com.netskope.browser" />
+        <package android:name="org.barebrowser" />
+    </queries>
 </manifest>

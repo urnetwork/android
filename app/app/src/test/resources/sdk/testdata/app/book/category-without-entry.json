@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "ok": true,
+  "message": "the burner was made but its vault entry was not written: make it again for the same site to write it",
+  "address": "store@heron-0937.net.example",
+  "label": "heron-0937",
+  "no_vault_entry": true
+}

@@ -147,6 +147,10 @@ sealed class Route {
     @Serializable object ApiKeys : Route()
     @Serializable object Settings : Route()
     @Serializable object CalendarLinks : Route()
+    @Serializable object ConnectedServices : Route()
+    @Serializable object AutomaticApprovals : Route()
+    @Serializable object PendingApprovals : Route()
+    @Serializable object PersonalDisclosures : Route()
     // Settings -> Manage devices, and the client limit notice's Manage devices:
     // the network's devices, each removable to free a slot (ManageDevicesScreen)
     @Serializable object ManageDevices : Route()
@@ -199,11 +203,13 @@ sealed class Route {
     @Serializable object AccountLeaderboard : Route()
     // Account's rows that open an area the sdk does not serve yet (A1), each
     // its coming screen until the area's track builds it: Compute balance
-    // (T7), Team (TM1), Bridge (BR1), Connected apps (A5), Storage (ST3)
+    // (T7), Team (TM1), Bridge (BR1), Connected apps (A5), Plans (A6),
+    // Storage (ST3)
     @Serializable object ComputeBalance : Route()
     @Serializable object Team : Route()
     @Serializable object Bridge : Route()
     @Serializable object ConnectedApps : Route()
+    @Serializable object Plans : Route()
     @Serializable object Storage : Route()
     // Account -> Settings -> Rate URnetwork: the feedback survey, which leaves
     // the tab bar in the shell (Q-UI-16)

@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "refusal": "file_refused",
+  "detail": "file_refused",
+  "refused": {
+    "code": "file_refused"
+  }
+}

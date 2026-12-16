@@ -104,6 +104,8 @@ private class SdkBurnerHomeController(
 
     override val owner: String get() = sdk.owner
 
+    override fun watchComponents(changed: () -> Unit) = sdk.watchComponents(changed)
+
     override fun book(answer: (BurnerRead<BurnerBook>) -> Unit) =
         sdk.read(answer) { mail -> BurnerJson.book(mail.book().state()) }
 

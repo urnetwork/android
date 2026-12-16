@@ -111,6 +111,8 @@ private class SdkGroupController(
     override val owner: String get() = mail.owner
     override val teamSignInCurrent: Boolean get() = !closed && signIn?.current == true
 
+    override fun watchComponents(changed: () -> Unit) = mail.watchComponents(changed)
+
     override fun book(answer: (BurnerRead<BurnerBook>) -> Unit) =
         mail.read(answer) { BurnerJson.book(it.book().state()) }
 
