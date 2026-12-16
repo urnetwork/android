@@ -104,7 +104,8 @@ class ProgramsJsonTest {
             """{"id":"$migration","name":"  ","agents_running":0,"agents_total":0}""",
             """{"id":"$migration","name":"C","agents_total":1}""",
             """{"id":"$migration","name":"D","agents_running":2,"agents_total":1}""",
-            """{"id":"${migration.uppercase()}","name":"E","agents_running":0,"agents_total":0}""",
+            // an id spelled other than the sdk's canonical lowercase
+            """{"id":"0F5B4A96-8B12-4ECF-9A7B-5C6D7E8F90A1","name":"E","agents_running":0,"agents_total":0}""",
         )
         val list = ProgramsJson.list("""{"all":[${rows.joinToString(",")}]}""", withStatus = false)
         assertTrue(list.sections.isEmpty())
