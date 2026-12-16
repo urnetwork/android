@@ -11,7 +11,7 @@ class PhysicalCommandOwnerTest {
         val events = mutableListOf<String>()
         var now = 0L
         var probes = 0
-        var retained: PhysicalWaitTimeout? = null
+        var retained: PhysicalCommandFailure? = null
         val error = assertThrows(PhysicalWaitTimeout::class.java) {
             try {
                 assertFalse(owner.run(finish = false, command = {
@@ -50,7 +50,7 @@ class PhysicalCommandOwnerTest {
         val timeout = PhysicalWaitTimeout(PhysicalWaitStage.PUBLIC_VPN_CONNECTION, 120_000, null)
         var calls = 0
         var errors = 0
-        val failed: (PhysicalWaitTimeout) -> Unit = { assertSame(timeout, it); errors++ }
+        val failed: (PhysicalCommandFailure) -> Unit = { assertSame(timeout, it); errors++ }
         assertFalse(owner.run(false, { calls++; throw timeout }, failed))
         repeat(3) { assertFalse(owner.run(false, { calls++; true }, failed)) }
         assertEquals(1, calls)
@@ -110,6 +110,53 @@ class PhysicalCommandOwnerTest {
         }
         assertSame(publicationFailure, error)
         assertSame(timeout, owner.failure)
+    }
+
+    /**
+     * A connect whose route was ready but whose egress probe failed is the
+     * app's failure: the owner publishes it with the readiness observation
+     * that let the probe run, admits only finish, and finish still completes.
+     * Before, the probe's assertion unwound the instrumentation without its
+     * finish and the runner read custody loss.
+     */
+    @Test fun `a failed egress probe after readiness ends the command and keeps finish`() {
+        val owner = PhysicalCommandOwner()
+        val evidence = PhysicalFailureEvidence()
+        var now = 0L
+        var published: Map<String, Any>? = null
+        assertFalse(owner.run(finish = false, command = {
+            runPhysicalPublicEgress(
+                expectedConnectionGeneration = 7,
+                timeoutMillis = 120_000,
+                nowMillis = { now },
+                sleepMillis = { now += it },
+                routeState = { PhysicalPublicRouteState(true, true, true, 7, 7, true, false, listOf(PhysicalProviderEvidence("synthetic-provider", "US", true))) },
+                egressProof = { throw AssertionError("egress probe failed: synthetic") },
+            )
+        }, failed = { published = evidence.capture(it, "connect-h1", 1_000, now).statusFields() }))
+        val failure = owner.failure as PhysicalEgressProbeFailure
+        assertEquals("egress probe failed: synthetic", failure.cause?.message)
+        val fields = checkNotNull(published)
+        assertEquals("PhysicalEgressProbeFailure", fields["errorType"])
+        assertEquals("egress-probe", fields["stage"])
+        assertEquals("egress-probe-failed", fields["failure"])
+        @Suppress("UNCHECKED_CAST")
+        val readiness = fields["publicReadiness"] as Map<String, Any>
+        assertEquals(true, readiness["tunnelStarted"])
+        assertEquals(7L, readiness["expectedConnectionGeneration"])
+        assertFalse(owner.run(finish = false, command = { fail("a failed owner ran another command"); false }, failed = {}))
+        assertTrue(owner.run(finish = true, command = { true }, failed = { fail("finish published the old error") }))
+
+        // a typed failure inside the probe passes as itself; cancellation still unwinds
+        val timeout = PhysicalWaitTimeout(PhysicalWaitStage.PEER_TRAFFIC_COUNTERS, 30_000, null)
+        assertSame(timeout, assertThrows(PhysicalWaitTimeout::class.java) {
+            runPhysicalPublicEgress(7, 120_000, { 0 }, {}, { PhysicalPublicRouteState(true, true, true, 7, 7, true, false, listOf(PhysicalProviderEvidence("synthetic-provider", "US", true))) },
+                { throw timeout })
+        })
+        assertThrows(InterruptedException::class.java) {
+            runPhysicalPublicEgress(7, 120_000, { 0 }, {}, { PhysicalPublicRouteState(true, true, true, 7, 7, true, false, listOf(PhysicalProviderEvidence("synthetic-provider", "US", true))) },
+                { throw InterruptedException("synthetic cancel") })
+        }
     }
 
     @Test fun `healthy commands and finish retain their original result`() {
