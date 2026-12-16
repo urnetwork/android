@@ -4,6 +4,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.bringyour.network.sidecar.SidecarAppGate
 import com.bringyour.network.sidecar.SidecarHost
+import com.bringyour.network.sidecar.SidecarHostEvent
 import com.bringyour.network.sidecar.SidecarHostState
 import com.bringyour.network.sidecar.SidecarSdkAccess
 import com.bringyour.network.sidecar.sidecarSurfaceRuns
@@ -11,7 +12,9 @@ import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -70,23 +73,60 @@ class PendingApprovalsViewModel @Inject constructor(
         model.clear(ApprovalsPage.Loading)
         opening = viewModelScope.launch {
             try {
-                val enrollment = withContext(Dispatchers.IO) { access.memberEnrollment(sidecar) }
-                if (enrollment == null) {
+                val source = withContext(Dispatchers.IO) {
+                    val api = signIn.api() ?: return@withContext null
+                    val network = access.teamNetworkId(sidecar) ?: return@withContext null
+                    val enrollment = access.memberEnrollment(sidecar) ?: return@withContext null
+                    SdkPendingApprovals(sidecar, api, network, enrollment) {
+                        gate.open.value && sidecarSurfaceRuns(host.state.value) &&
+                            access.sidecar.value === sidecar && signIn.current
+                    }
+                }
+                if (source == null || !source.current()) {
                     model.clear(ApprovalsPage.Unavailable)
                     return@launch
                 }
-                val source = SdkPendingApprovals(sidecar, enrollment) {
-                    gate.open.value && sidecarSurfaceRuns(host.state.value) && access.sidecar.value === sidecar && signIn.current
+                admitted = source
+                withContext(Dispatchers.IO) {
+                    val subscription = source.observeSignOut {
+                        viewModelScope.launch {
+                            if (admitted === source) {
+                                retire()
+                                model.clear(ApprovalsPage.Host(SidecarHostState.NotSignedIn))
+                            }
+                        }
+                    }
+                    try {
+                        withContext(Dispatchers.Main.immediate) {
+                            if (admitted === source) {
+                                if (source.current()) {
+                                    model.attach(source)
+                                    host.events.collect { event ->
+                                        if (pendingApprovalEvent(event.kind)) model.reload()
+                                    }
+                                } else model.clear(ApprovalsPage.Unavailable)
+                            }
+                        }
+                    } finally {
+                        withContext(NonCancellable) { runCatching { subscription.close() } }
+                    }
                 }
-                if (source.current()) {
-                    admitted = source
-                    model.attach(source)
-                } else model.clear(ApprovalsPage.Unavailable)
             } catch (cancelled: CancellationException) { throw cancelled } catch (_: Exception) {
+                ensureActive()
+                retire()
                 model.clear(ApprovalsPage.Unavailable)
             }
         }
     }
 
     override fun onCleared() = hide()
+}
+
+
+// A host event only wakes the foreground reader. Its fields never supply a pending row.
+internal fun pendingApprovalEvent(kind: String): Boolean = when (kind) {
+    SidecarHostEvent.KIND_STATE, SidecarHostEvent.KIND_APPROVAL_PENDING, "admission_alarm",
+    "recovery_rebind", "recovery_window", "recovery_unseen", "admissions_near_cap",
+    "access_request", "access_decided" -> true
+    else -> false
 }

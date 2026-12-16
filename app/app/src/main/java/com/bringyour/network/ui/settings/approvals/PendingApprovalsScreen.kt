@@ -18,8 +18,6 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowLeft
 import androidx.compose.material.icons.filled.Refresh
-import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.Button
 import androidx.compose.material3.CenterAlignedTopAppBar
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.CircularProgressIndicator
@@ -42,7 +40,6 @@ import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import com.bringyour.network.R
-import com.bringyour.network.sidecar.SidecarAnswer
 import com.bringyour.network.sidecar.sidecarStateWords
 import com.bringyour.network.ui.components.focusRing
 import com.bringyour.network.ui.components.tabletReadableColumn
@@ -56,7 +53,7 @@ internal fun PendingApprovalsScreen(viewModel: PendingApprovalsViewModel, onBack
     }
     val model = viewModel.model
     val page = model.page
-    val review = model.review.takeIf { page is ApprovalsPage.Inbox }
+    val review = (page as? ApprovalsPage.Inbox)?.detail
     BackHandler(enabled = review != null) { model.back() }
     Scaffold(topBar = {
         CenterAlignedTopAppBar(title = { Text(stringResource(R.string.settings_pending_approvals)) }, navigationIcon = {
@@ -79,11 +76,21 @@ internal fun PendingApprovalsScreen(viewModel: PendingApprovalsViewModel, onBack
             }
             is ApprovalsPage.Inbox -> if (review == null) {
                 LazyColumn(pane, verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                    item { ApprovalResult(model) }
-                    if (page.rows.isEmpty()) item { Text(stringResource(R.string.settings_approvals_empty)) }
+                    if (model.changed) item { Text(stringResource(R.string.settings_approvals_changed)) }
+                    item { Text(stringResource(R.string.settings_approvals_record_unavailable)) }
+                    item { Text(stringResource(when (page.inventory.directory) {
+                        DirectoryCoverage.Unavailable -> R.string.settings_approvals_directory_unavailable
+                        DirectoryCoverage.NotApplicable -> R.string.settings_approvals_no_directory
+                    })) }
+                    item { Text(stringResource(R.string.settings_approvals_authority), style = MaterialTheme.typography.titleMedium) }
+                    if (page.inventory.authority == null) {
+                        item { Text(stringResource(R.string.sidecar_state_unavailable)) }
+                    } else if (page.rows.isEmpty()) {
+                        item { Text(stringResource(R.string.settings_approvals_empty)) }
+                    }
                     items(page.rows) { row ->
                         Column(Modifier.fillMaxWidth().heightIn(min = 48.dp).focusRing()
-                            .clickable(enabled = !model.busy, role = Role.Button) { model.open(row) }.padding(vertical = 8.dp)) {
+                            .clickable(role = Role.Button) { model.open(row) }.padding(vertical = 8.dp)) {
                             ApprovalTitle(row)
                             row.device?.let { Text(stringResource(R.string.dev_sidecar_id, it)) }
                             if (row.refusal.isNotBlank()) Text(row.refusal)
@@ -93,7 +100,6 @@ internal fun PendingApprovalsScreen(viewModel: PendingApprovalsViewModel, onBack
             } else key(review.item) {
                 val row = review.item
                 val unique = page.rows.matches(row)
-                val canAdmit = unique && row.canAdmit(page.member)
                 Column(pane.verticalScroll(rememberScrollState()).padding(vertical = 12.dp),
                     verticalArrangement = Arrangement.spacedBy(12.dp)) {
                     ApprovalTitle(row)
@@ -101,57 +107,22 @@ internal fun PendingApprovalsScreen(viewModel: PendingApprovalsViewModel, onBack
                     row.device?.let { Text(stringResource(R.string.dev_sidecar_id, it)) }
                     Field(R.string.team_people_member_id, row.member)
                     Field(R.string.settings_approval_proposal, row.proposal)
-                    if (row.position > 0) Field(R.string.settings_approval_position, row.position.toString())
+                    if (row.position > 0uL) Field(R.string.settings_approval_position, row.position.toString())
                     if (row.kind == "request") {
                         Field(R.string.settings_approval_channel, row.channel)
                         if (row.uses > 0) Field(R.string.settings_approval_uses, row.uses.toString())
                     }
                     if (row.text.isNotBlank()) Text(row.text)
                     if (row.refusal.isNotBlank()) Text(row.refusal)
+                    if (row.detailsUnavailable) Text(stringResource(R.string.settings_approvals_details_unavailable))
                     SafetyNumber(row.number)
-                    if (canAdmit) Choice(stringResource(R.string.team_wait_compare),
-                        review.compared, !model.busy) { model.compare(row, it) }
-                    row.calendar?.let { CalendarCards(it, review.selected, unique && row.canSelectEvents && !model.busy) { index ->
+                    row.calendar?.let { CalendarCards(it, review.selected, unique && row.canSelectEvents) { index ->
                         model.selectEvent(row, index)
                     } }
-                    if (!canAdmit) Text(stringResource(if (row.kind == "request" && row.channel == "presence")
-                        R.string.settings_approvals_presence else R.string.settings_approvals_read_only))
-                    if (model.busy) CircularProgressIndicator()
-                    if (canAdmit) {
-                        Button(onClick = { model.ask(review) }, enabled = !model.busy && review.canAdmit(page.member)) {
-                            Text(stringResource(R.string.bot_run_approve))
-                        }
-                    }
-                }
-                model.confirmation?.let { confirm ->
-                    AlertDialog(onDismissRequest = model::dismiss,
-                        title = { Text(stringResource(R.string.settings_approvals_confirm)) },
-                        text = { Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                            ApprovalTitle(confirm.review.item)
-                            Field(R.string.settings_approval_id, confirm.review.item.id)
-                            SafetyNumber(confirm.review.item.number)
-                        } },
-                        confirmButton = { TextButton(onClick = { model.confirm(confirm) }) { Text(stringResource(R.string.bot_run_approve)) } },
-                        dismissButton = { TextButton(onClick = model::dismiss) { Text(stringResource(R.string.cancel)) } })
+                    Text(stringResource(R.string.settings_approvals_read_only))
                 }
             }
         }
-    }
-}
-
-@Composable
-private fun ApprovalResult(model: PendingApprovalsModel) {
-    if (model.changed) Text(stringResource(R.string.settings_approvals_changed))
-    when (val answer = model.answer) {
-        is SidecarAnswer.Done -> Text(stringResource(R.string.settings_approvals_recorded))
-        is SidecarAnswer.Refused -> {
-            Text(stringResource(R.string.bot_run_decide_failed))
-            if (answer.code.isNotBlank()) Text(answer.code)
-            if (answer.message.isNotBlank()) Text(answer.message)
-        }
-        is SidecarAnswer.ApprovalPending -> { Text(stringResource(R.string.waiting_for_approval)); Text(answer.approvalId) }
-        is SidecarAnswer.CosignsPending -> { Text(stringResource(R.string.waiting_for_approval)); Text(answer.proposalId) }
-        null -> Unit
     }
 }
 

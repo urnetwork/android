@@ -55,6 +55,7 @@ interface SidecarSdkAccess {
 /** The app's sign-in and Sidecar enrollment, checked against the same handle while it stays open. */
 class SidecarMemberEnrollment internal constructor(
     internal val expectedMemberId: String,
+    internal val generation: Long,
     private val isCurrent: () -> Boolean,
     private val sameCredentialMember: () -> Boolean,
     private val isObservationCurrent: () -> Boolean = { false },

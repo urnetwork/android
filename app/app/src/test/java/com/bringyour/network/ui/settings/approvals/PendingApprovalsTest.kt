@@ -1,9 +1,8 @@
 package com.bringyour.network.ui.settings.approvals
 
-import com.bringyour.network.sidecar.SidecarAnswer
-import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.test.StandardTestDispatcher
+import kotlinx.coroutines.test.advanceTimeBy
 import kotlinx.coroutines.test.runCurrent
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.*
@@ -11,37 +10,17 @@ import org.junit.Test
 
 @OptIn(ExperimentalCoroutinesApi::class)
 class PendingApprovalsTest {
+    private val PendingApprovalsModel.detail get() = (page as? ApprovalsPage.Inbox)?.detail
     private val member = "00000000-1111-2222-3333-000000000001"
     private val other = "00000000-1111-2222-3333-000000000002"
     private val admission = PendingApproval("00000000-1111-2222-3333-000000000003", "admission", other, member,
-        1, 2, null, "12345 ".repeat(12).trim(), "", false, 0, "", "", "", listOf("approve", "deny"), null)
+        1u, 2, null, "12345 ".repeat(12).trim(), "", false, 0, "", "", "", listOf("approve", "deny"), null)
     private val fields = ApprovalEventFields("Meeting", "", "", "", false, "", "", emptyList(), emptyList(), "")
     private val event = ApprovalEvent(0, true, "add", "uid", "", "", fields, null, emptyList(), "", "", "", "", emptyList())
     private val batch = ApprovalCalendar("link", "host", "name", "account", "audience", "", emptyList(),
         listOf(event, event.copy(index = 1, uid = "second")))
     private val request = admission.copy(id = "00000000-1111-2222-3333-000000000004", kind = "request", number = null,
         member = null, channel = "device", action = "calendar_write", uses = 1, text = "Signed action", calendar = batch)
-
-    @Test fun nativePositiveAdmissionWitnessMustIdentifyOneExpectedMember() {
-        assertTrue(listOf(admission, request).hasMemberWitness(member))
-        assertTrue(listOf(admission.copy(kind = "admission_alarm")).hasMemberWitness(member))
-        assertFalse(listOf(request).hasMemberWitness(member))
-        assertFalse(listOf(admission.copy(member = other)).hasMemberWitness(member))
-        assertFalse(listOf(admission, admission.copy(member = other)).hasMemberWitness(member))
-        assertFalse(listOf(admission.copy(offered = listOf("deny"))).hasMemberWitness(member))
-        assertFalse(listOf(admission.copy(device = null)).hasMemberWitness(member))
-    }
-
-    @Test fun onlyAMemberBoundComparedAdmissionCanBeConfirmed() {
-        val compared = ApprovalReview(admission, compared = true)
-        assertTrue(compared.canAdmit(member))
-        assertFalse(compared.canAdmit(other))
-        assertFalse(compared.copy(compared = false).canAdmit(member))
-        listOf(admission.copy(kind = "admission_alarm"), request, admission.copy(number = null),
-            admission.copy(refusal = "refused"), admission.copy(offered = listOf("deny"))).forEach {
-            assertFalse(ApprovalReview(it, compared = true).canAdmit(member))
-        }
-    }
 
     @Test fun changedOrDuplicatePendingIdsDoNotMatchTheShownCard() {
         assertTrue(listOf(admission, request).matches(admission))
@@ -66,112 +45,147 @@ class PendingApprovalsTest {
     }
 
     private inner class Source : PendingApprovalsSource {
-        override val member = this@PendingApprovalsTest.member
         var rows: List<PendingApproval>? = listOf(admission, request)
-        var changed: (() -> Unit)? = null
-        var closed = 0
-        var calls = 0
+        var readable = true
+        var reads = 0
         var live = true
-        var finish: CompletableDeferred<Unit>? = null
+        var epoch = 0
+        var currentAtPublication = true
         override fun current() = live
-        override fun read() = rows
-        override fun listen(changed: () -> Unit): () -> Unit {
-            this.changed = changed
-            return { closed++ }
-        }
-        override suspend fun admit(review: ApprovalReview, active: () -> Boolean): SidecarAnswer? {
-            if (!active() || rows?.matches(review.item) != true) return null
-            calls++
-            finish?.await()
-            return SidecarAnswer.Done("")
+        override fun read(): PendingApprovalSnapshot? {
+            reads++
+            if (!readable) return null
+            val opening = epoch
+            return PendingApprovalSnapshot(PendingApprovalInventory(rows, DirectoryCoverage.Unavailable)) {
+                opening == epoch && currentAtPublication
+            }
         }
     }
 
-    @Test fun selectionIsAPreviewAndNeverDispatchesARecordDecision() = runTest {
+    @Test fun calendarSelectionIsOnlyAPreviewAndExitingStopsTheReader() = runTest {
         val model = PendingApprovalsModel(this, StandardTestDispatcher(testScheduler))
         val source = Source()
         model.attach(source)
         runCurrent()
         model.open(request)
         model.selectEvent(request, 0)
-        assertEquals(setOf(1L), model.review!!.selected)
+        assertEquals(setOf(1L), model.detail!!.selected)
         model.selectEvent(request, 1)
-        assertTrue(model.review!!.selected.isEmpty())
-        model.ask(model.review!!)
-        assertNull(model.confirmation)
-        assertEquals(0, source.calls)
+        assertTrue(model.detail!!.selected.isEmpty())
         model.clear(ApprovalsPage.Loading)
+        model.reload()
+        advanceTimeBy(120_000)
         runCurrent()
-        assertEquals(1, source.closed)
+        assertEquals(1, source.reads)
+        assertNull(model.detail)
+        assertEquals(ApprovalsPage.Loading, model.page)
     }
 
-    @Test fun explicitConfirmationIsConsumedOnceAndFreshReadCanRefuse() = runTest {
+    @Test fun unavailableAuthorityIsDistinctFromEmptyAndFromAnUnreadableReview() = runTest {
         val model = PendingApprovalsModel(this, StandardTestDispatcher(testScheduler))
         val source = Source()
         model.attach(source)
         runCurrent()
         model.open(admission)
-        model.ask(model.review!!)
-        assertNull(model.confirmation)
-        model.compare(admission, true)
-        model.ask(model.review!!)
-        val confirmation = model.confirmation!!
-        source.rows = listOf(admission.copy(member = other))
-        model.confirm(confirmation)
-        model.confirm(confirmation)
-        runCurrent()
-        assertEquals(0, source.calls)
-        assertTrue(model.changed)
-        model.clear(ApprovalsPage.Loading)
-        runCurrent()
-    }
-
-    @Test fun listenerInvalidatesConfirmationAndNullIsUnknown() = runTest {
-        val model = PendingApprovalsModel(this, StandardTestDispatcher(testScheduler))
-        val source = Source()
-        model.attach(source)
-        runCurrent()
-        model.open(admission)
-        model.compare(admission, true)
-        model.ask(model.review!!)
-        val old = model.confirmation!!
         source.rows = null
-        source.changed!!.invoke()
+        model.reload()
         runCurrent()
-        model.confirm(old)
+        assertNull((model.page as ApprovalsPage.Inbox).inventory.authority)
+        assertNull(model.detail)
+        source.readable = false
+        model.reload()
+        runCurrent()
         assertEquals(ApprovalsPage.Unavailable, model.page)
-        assertNull(model.review)
-        assertEquals(0, source.calls)
+        source.readable = true
         source.rows = emptyList()
         model.reload()
         runCurrent()
-        assertTrue((model.page as ApprovalsPage.Inbox).rows.isEmpty())
+        assertEquals(emptyList<PendingApproval>(), (model.page as ApprovalsPage.Inbox).inventory.authority)
         model.clear(ApprovalsPage.Loading)
-        runCurrent()
     }
 
-    @Test fun leavingTheDetailOrSessionCannotPublishAnOldReceipt() = runTest {
+    @Test fun nativeScopeChangeRetiresAnIdenticalDetailAndLateCard() = runTest {
         val model = PendingApprovalsModel(this, StandardTestDispatcher(testScheduler))
-        val source = Source().apply { finish = CompletableDeferred() }
+        val source = Source()
         model.attach(source)
         runCurrent()
         model.open(admission)
-        model.compare(admission, true)
-        model.ask(model.review!!)
-        val confirmed = model.confirmation!!
-        model.confirm(confirmed)
-        model.confirm(confirmed)
+        assertEquals(admission, model.detail!!.item)
+        val replacement = admission.copy()
+        source.rows = listOf(replacement)
+        source.epoch++
+        model.reload()
         runCurrent()
-        assertEquals(1, source.calls)
-        model.back()
-        source.finish!!.complete(Unit)
+        assertNull(model.detail)
+        assertTrue(model.changed)
+        model.open(admission)
+        assertNull(model.detail)
+        model.open(replacement)
+        assertEquals(replacement, model.detail!!.item)
+        source.currentAtPublication = false
+        model.reload()
         runCurrent()
-        assertNull(model.answer)
-        val late = source.changed!!
+        assertEquals(ApprovalsPage.Unavailable, model.page)
+        assertNull(model.detail)
         model.clear(ApprovalsPage.Loading)
-        late()
+    }
+
+    @Test fun anOpenDetailRetiresOnTheNextRenderEvenBeforeAnotherPollOrTap() = runTest {
+        val model = PendingApprovalsModel(this, StandardTestDispatcher(testScheduler))
+        val source = Source()
+        model.attach(source)
         runCurrent()
-        assertEquals(1, source.closed)
-        assertEquals(ApprovalsPage.Loading, model.page)
+        model.open(admission)
+        assertEquals(admission, model.detail!!.item)
+        source.currentAtPublication = false
+        assertEquals(ApprovalsPage.Unavailable, model.page)
+        assertNull(model.detail)
+        source.currentAtPublication = true
+        assertEquals(ApprovalsPage.Unavailable, model.page)
+        assertEquals(1, source.reads)
+        model.reload()
+        runCurrent()
+        assertTrue(model.page is ApprovalsPage.Inbox)
+        assertNull(model.detail)
+        model.clear(ApprovalsPage.Loading)
+    }
+
+    @Test fun aRowInvalidatedBetweenPublicationAndOpeningCannotShowItsDetail() = runTest {
+        val model = PendingApprovalsModel(this, StandardTestDispatcher(testScheduler))
+        val source = Source()
+        model.attach(source)
+        runCurrent()
+        source.currentAtPublication = false
+        model.open(admission)
+        assertNull(model.detail)
+        assertEquals(ApprovalsPage.Unavailable, model.page)
+        runCurrent()
+        assertEquals(2, source.reads)
+        model.clear(ApprovalsPage.Loading)
+    }
+
+    @Test fun foregroundRefreshCoalescesAndRetirementStopsPolling() = runTest {
+        val settings = PendingApprovalSettings(refreshMillis = 100)
+        val model = PendingApprovalsModel(this, StandardTestDispatcher(testScheduler), settings)
+        val source = Source()
+        model.attach(source)
+        runCurrent()
+        repeat(3) { model.reload() }
+        runCurrent()
+        assertEquals(2, source.reads)
+        advanceTimeBy(100)
+        runCurrent()
+        assertEquals(3, source.reads)
+        model.open(admission)
+        source.live = false
+        assertEquals(ApprovalsPage.Unavailable, model.page)
+        model.reload()
+        runCurrent()
+        assertNull(model.detail)
+        val readsAfterRetirement = source.reads
+        advanceTimeBy(300)
+        runCurrent()
+        assertEquals(readsAfterRetirement, source.reads)
+        model.clear(ApprovalsPage.Loading)
     }
 }
