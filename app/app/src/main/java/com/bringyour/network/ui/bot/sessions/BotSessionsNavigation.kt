@@ -110,6 +110,7 @@ internal fun NavGraphBuilder.botSessionsScreens(navController: NavHostController
     ) {
         BotHarnessesPage(
             viewModel = hiltViewModel(),
+            remote = hiltViewModel(),
             onBack = { navController.popBackStack() },
             onCreate = { navController.navigate(BotCreateHarnessRoute) },
         )

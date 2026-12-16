@@ -266,8 +266,8 @@
     <string name="bot_agents_you">Εσείς</string>
     <string name="bot_harnesses_create">Δημιουργία απομακρυσμένου harness</string>
     <string name="bot_harnesses_create_line">Ένα harness σε θύλακα, στο μηχάνημα και στον πάροχο που επιλέγετε, με χρέωση ανά ώρα.</string>
+    <string name="bot_harnesses_enclaves">Οι θύλακές σας</string>
     <string name="bot_harnesses_not_ready">Δεν είναι έτοιμο</string>
-    <string name="bot_harnesses_others">Οι άλλες συσκευές και οι θύλακές σας</string>
     <string name="bot_harnesses_others_line">Κάθε harness με την κατάστασή του και τους πράκτορές του, και η μετάβαση σε αυτό.</string>
     <string name="bot_harnesses_ready">Έτοιμο</string>
     <string name="bot_harnesses_title">Harness</string>
@@ -2044,6 +2044,15 @@
     <string name="remote">Απομακρυσμένο</string>
     <string name="remote_dns_servers">Απομακρυσμένοι διακομιστές DNS</string>
     <string name="remote_doh_urls">Απομακρυσμένα URL DoH</string>
+    <string name="remote_harnesses_attach_coming">Σύντομα: αν αποκρίνεται κάθε συσκευή, οι πράκτορές της και η σύνδεση σε αυτήν.</string>
+    <string name="remote_harnesses_devices">Οι άλλες συσκευές σας</string>
+    <string name="remote_harnesses_failed">Δεν ήταν δυνατή η φόρτωση των άλλων συσκευών σας.</string>
+    <string name="remote_harnesses_none">Το ur δεν εκτελείται σε καμία από τις άλλες συσκευές σας.</string>
+    <string name="remote_harnesses_refused">Οι άλλες συσκευές σας δεν μπορούν να εμφανιστούν για αυτόν τον λογαριασμό αυτή τη στιγμή.</string>
+    <string name="remote_harnesses_state_not_answering">Δεν αποκρίνεται</string>
+    <string name="remote_harnesses_state_reachable">Προσβάσιμη</string>
+    <string name="remote_harnesses_state_unknown">Άγνωστη κατάσταση</string>
+    <string name="remote_harnesses_unnamed">Συσκευή χωρίς όνομα</string>
     <string name="remote_lowercase">απομακρυσμένο</string>
     <string name="remove">Αφαίρεση</string>
     <string name="remove_from_favorites">Αφαίρεση από τα αγαπημένα</string>
