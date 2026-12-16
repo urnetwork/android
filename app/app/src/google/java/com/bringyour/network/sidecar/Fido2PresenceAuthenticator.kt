@@ -87,8 +87,10 @@ internal fun sidecarPresenceAssertionOf(resultCode: Int, data: Intent?): Sidecar
     val bytes = data.getByteArrayExtra(Fido.FIDO2_KEY_CREDENTIAL_EXTRA) ?: return null
     val credential = PublicKeyCredential.deserializeFromBytes(bytes)
     val response = credential.response as? AuthenticatorAssertionResponse ?: return null
-    val keyId = response.keyHandle
-    if (!credential.rawId.contentEquals(keyId)) {
+    // the credential's id, the key id its registration named (the response's
+    // own keyHandle is the same bytes, deprecated in favor of this)
+    val keyId = credential.rawId ?: return null
+    if (keyId.isEmpty()) {
         return null
     }
     return SidecarPresenceAssertion(

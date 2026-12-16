@@ -284,11 +284,11 @@ class SidecarPresenceTest {
         // shown only while the process is in the foreground, one at a time
         assertTrue(play.contains("isAtLeast(Lifecycle.State.STARTED)"))
         assertTrue(play.contains("oneAtATime.tryLock("))
-        // a result is an assertion only for RESULT_OK with an assertion response of the credential it names
+        // a result is an assertion only for RESULT_OK with an assertion response and the credential's id
         val result = play.substringAfter("internal fun sidecarPresenceAssertionOf(").substringBefore("\n}\n")
         assertTrue(result.contains("resultCode != Activity.RESULT_OK"))
         assertTrue(result.contains("credential.response as? AuthenticatorAssertionResponse ?: return null"))
-        assertTrue(result.contains("credential.rawId.contentEquals(keyId)"))
+        assertTrue(result.contains("val keyId = credential.rawId ?: return null"))
         val manifest = moduleFile("src/play/AndroidManifest.xml").readText()
         val activity = manifest.substringAfter("android:name=\"com.bringyour.network.sidecar.SidecarPresenceActivity\"").substringBefore("/>")
         assertTrue(activity.contains("android:exported=\"false\""))
