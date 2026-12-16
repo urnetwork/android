@@ -866,6 +866,10 @@ class PhysicalLowbarSessionTest {
             .apply { if (MainApplication.IOS_MEMORY_POLICY) put("iosMemoryPolicy", true) }
             // present only when the debug v5 profile's runtime starts goroutines at the minimum stack
             .apply { if (MainApplication.MINIMUM_STACK_START) put("adaptiveStackStart", false) }
+            // the GODEBUG this process was started with: a runner that launches the
+            // app through the debuggable wrap property (wrap.<package>) sets it, so
+            // the Go runtime read it at its start; absent for a zygote-forked process
+            .apply { System.getenv("GODEBUG")?.let { put("goDebugEnvironment", it) } }
             .put("state", state)
             .put("extra", extra)
         val timingStatus = peerTimingEvidence.snapshot(
