@@ -5,4 +5,13 @@
     <uses-permission
         android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS"
         tools:node="remove" />
+
+    <application>
+        <!-- the sidecar's presence check: one FIDO2 sign ceremony over the app (android-ui-presence) -->
+        <activity
+            android:name="com.bringyour.network.sidecar.SidecarPresenceActivity"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+    </application>
 </manifest>
