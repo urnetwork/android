@@ -2860,6 +2860,12 @@
     <plurals name="split_rule_count">
         <item quantity="other">%1$d件の分割ルール</item>
     </plurals>
+    <plurals name="storage_sync_offline_waiting">
+        <item quantity="other">%1$s はオフラインです · 待機中の変更: %2$d 件</item>
+    </plurals>
+    <plurals name="storage_sync_waiting_for_holder">
+        <item quantity="other">%2$s への同期を待機中の変更: %1$d 件</item>
+    </plurals>
     <plurals name="support_attach_add">
         <item quantity="other">%1$d 件を追加</item>
     </plurals>

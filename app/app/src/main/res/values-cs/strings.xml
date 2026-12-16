@@ -3046,6 +3046,18 @@
         <item quantity="many">%1$d pravidla rozdělení</item>
         <item quantity="other">%1$d pravidel rozdělení</item>
     </plurals>
+    <plurals name="storage_sync_offline_waiting">
+        <item quantity="one">%1$s je offline · %2$d změna čeká</item>
+        <item quantity="few">%1$s je offline · %2$d změny čekají</item>
+        <item quantity="many">%1$s je offline · %2$d změn čeká</item>
+        <item quantity="other">%1$s je offline · %2$d změn čeká</item>
+    </plurals>
+    <plurals name="storage_sync_waiting_for_holder">
+        <item quantity="one">%1$d změna čeká na %2$s</item>
+        <item quantity="few">%1$d změny čekají na %2$s</item>
+        <item quantity="many">%1$d změn čeká na %2$s</item>
+        <item quantity="other">%1$d změn čeká na %2$s</item>
+    </plurals>
     <plurals name="support_attach_add">
         <item quantity="one">Přidat %1$d položku</item>
         <item quantity="few">Přidat %1$d položky</item>

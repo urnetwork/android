@@ -3046,6 +3046,18 @@
         <item quantity="many">%1$d правил разделения</item>
         <item quantity="other">%1$d правила разделения</item>
     </plurals>
+    <plurals name="storage_sync_offline_waiting">
+        <item quantity="one">Устройство %1$s не в сети · %2$d изменение ожидает</item>
+        <item quantity="few">Устройство %1$s не в сети · %2$d изменения ожидают</item>
+        <item quantity="many">Устройство %1$s не в сети · %2$d изменений ожидают</item>
+        <item quantity="other">Устройство %1$s не в сети · %2$d изменений ожидают</item>
+    </plurals>
+    <plurals name="storage_sync_waiting_for_holder">
+        <item quantity="one">%1$d изменение ждёт синхронизации с %2$s</item>
+        <item quantity="few">%1$d изменения ждут синхронизации с %2$s</item>
+        <item quantity="many">%1$d изменений ждут синхронизации с %2$s</item>
+        <item quantity="other">%1$d изменений ждут синхронизации с %2$s</item>
+    </plurals>
     <plurals name="support_attach_add">
         <item quantity="one">Добавить %1$d элемент</item>
         <item quantity="few">Добавить %1$d элемента</item>

@@ -2860,6 +2860,12 @@
     <plurals name="split_rule_count">
         <item quantity="other">분할 규칙 %1$d개</item>
     </plurals>
+    <plurals name="storage_sync_offline_waiting">
+        <item quantity="other">%1$s 기기가 오프라인 상태입니다 · 대기 중인 변경사항 %2$d개</item>
+    </plurals>
+    <plurals name="storage_sync_waiting_for_holder">
+        <item quantity="other">%2$s에 동기화 대기 중인 변경사항 %1$d개</item>
+    </plurals>
     <plurals name="support_attach_add">
         <item quantity="other">%1$d개 추가</item>
     </plurals>
