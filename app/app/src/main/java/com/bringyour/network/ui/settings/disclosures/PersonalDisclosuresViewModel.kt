@@ -8,13 +8,17 @@ import com.bringyour.network.sidecar.SidecarHostState
 import com.bringyour.network.sidecar.SidecarMemberEnrollment
 import com.bringyour.network.sidecar.SidecarSdkAccess
 import com.bringyour.network.sidecar.sidecarSurfaceRuns
+import com.bringyour.sdk.Api
 import com.bringyour.sdk.Sidecar
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.NonCancellable
+import kotlinx.coroutines.awaitCancellation
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
@@ -84,27 +88,48 @@ class PersonalDisclosuresViewModel @Inject constructor(
             return
         }
         model.clear(PersonalDisclosuresState.Loading)
+        fun ownerCurrent() = gate.open.value && sidecarSurfaceRuns(host.state.value) && access.sidecar.value === sidecar &&
+            signIn.current && language().equals(tag, true)
+
         opening = viewModelScope.launch {
             try {
-                val enrollment = withContext(Dispatchers.IO) { access.memberEnrollment(sidecar) }
-                if (enrollment == null) {
+                val source = withContext(Dispatchers.IO) {
+                    val api = signIn.api() ?: return@withContext null
+                    val network = access.teamNetworkId(sidecar) ?: return@withContext null
+                    val enrollment = access.memberEnrollment(sidecar) ?: return@withContext null
+                    NativePersonalDisclosures(sidecar, api, network, enrollment, tag, ::ownerCurrent)
+                }
+                if (source == null || !source.current()) {
                     model.clear(PersonalDisclosuresState.Unavailable)
                     return@launch
                 }
-                val source = NativePersonalDisclosures(sidecar, enrollment, tag,
-                    owner = {
-                        gate.open.value && sidecarSurfaceRuns(host.state.value) && access.sidecar.value === sidecar &&
-                            signIn.current && language().equals(tag, true)
-                    },
-                )
-                if (source.current()) {
-                    admitted = source
-                    model.attach(source)
-                } else model.clear(PersonalDisclosuresState.Unavailable)
+                admitted = source
+                withContext(Dispatchers.IO) {
+                    val subscription = source.observeNotice {
+                        viewModelScope.launch {
+                            if (admitted === source) {
+                                retire()
+                                model.clear(PersonalDisclosuresState.Host(SidecarHostState.NotSignedIn))
+                            }
+                        }
+                    }
+                    try {
+                        withContext(Dispatchers.Main.immediate) {
+                            if (admitted === source && source.current()) model.attach(source)
+                            else if (admitted === source) model.clear(PersonalDisclosuresState.Unavailable)
+                        }
+                        awaitCancellation()
+                    } finally {
+                        withContext(NonCancellable) { runCatching { subscription.close() } }
+                    }
+                }
             } catch (cancelled: CancellationException) {
                 throw cancelled
             } catch (_: Exception) {
-                model.clear(PersonalDisclosuresState.Unavailable)
+                if (isActive) {
+                    admitted?.close()
+                    model.clear(PersonalDisclosuresState.Unavailable)
+                }
             }
         }
     }
@@ -114,13 +139,25 @@ class PersonalDisclosuresViewModel @Inject constructor(
 
 private class NativePersonalDisclosures(
     private val sidecar: Sidecar,
+    private val api: Api,
+    private val network: String,
     private val enrollment: SidecarMemberEnrollment,
     private val tag: String,
     private val owner: () -> Boolean,
 ) : PersonalDisclosureSource {
     @Volatile private var retired = false
     fun close() { retired = true }
-    override fun current() = !retired && owner() && enrollment.observationCurrent && !retired
+    fun observeNotice(notify: () -> Unit) = checkNotNull(api.addAccountSignInRequiredListener {
+        close()
+        notify()
+    })
+
+    override fun current(): Boolean {
+        if (!retired && owner() && enrollment.observationCurrent &&
+            runCatching { !api.hasAccountSignInNotice() }.getOrDefault(false) && !retired) return true
+        close()
+        return false
+    }
 
     private fun verify() {
         if (current() && enrollment.verifiedForRead() && current()) return
@@ -128,26 +165,24 @@ private class NativePersonalDisclosures(
         error("Disclosure scope unavailable")
     }
 
-    override fun read(): PersonalDisclosures {
+    override fun review(): PersonalDisclosureReceipt {
         verify()
-        sidecar.setDisclosureLocale(tag)
+        val receipt = sidecar.openPersonalDisclosureReview(api, network, enrollment.expectedMemberId, enrollment.generation, tag)
+        val catalogue = personalDisclosures(receipt.disclosures(), tag)
         verify()
-        val answer = personalDisclosures(sidecar.disclosures(), tag)
-        verify()
-        return answer
-    }
-
-    override fun open(shown: PersonalDisclosure, active: () -> Boolean) {
-        verify()
-        check(active() && shown.scope == "person")
-        sidecar.openDisclosureShown(shown.id, shown.version, shown.revision, shown.locale)
-        verify()
-    }
-
-    override fun acknowledge(shown: PersonalDisclosure, active: () -> Boolean) {
-        verify()
-        check(active() && shown.canAcknowledge)
-        sidecar.ackDisclosureShown(shown.id, shown.version, shown.revision, shown.locale)
-        verify()
+        return PersonalDisclosureReceipt(catalogue,
+            open = { shown, active ->
+                verify()
+                check(active())
+                receipt.openShown(shown.id, shown.version, shown.revision, shown.locale)
+                verify()
+            },
+            acknowledge = { shown, active ->
+                verify()
+                check(active())
+                receipt.ackShown(shown.id, shown.version, shown.revision, shown.locale)
+                verify()
+            },
+        )
     }
 }
