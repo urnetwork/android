@@ -862,8 +862,13 @@ dependencies {
     // file of the module versions that download brought into the build, and
     // Gradle checks them at each build; every other file is trusted, as before
     // the file existed. Offline builds need a dependency cache that holds that
-    // download (see the file's first trust rule). Without the owner's project
-    // (firebaseProject above) no token is made.
+    // download (see the file's first trust rule). While the file is there,
+    // Gradle also counts a module as not cached when its .pom or .module file
+    // is missing from the cache, trusted or not, so an offline build from a
+    // cache kept without them (parsed metadata alone) must run with
+    // --dependency-verification=off and check the recorded files against the
+    // cache some other way. Without the owner's project (firebaseProject
+    // above) no token is made.
 /*build:google*/    playImplementation platform('com.google.firebase:firebase-bom:34.0.0')
 /*build:google*/    playImplementation 'com.google.firebase:firebase-messaging'
 }
