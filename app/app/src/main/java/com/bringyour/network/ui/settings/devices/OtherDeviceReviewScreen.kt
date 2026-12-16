@@ -39,18 +39,23 @@ import java.util.Calendar
 import java.util.Date
 import kotlinx.coroutines.launch
 
-/** The route supplies one actor-bound reader and removes it as soon as its sign-in or enrollment changes. */
+/**
+ * The route supplies one actor-bound reader and removes it as soon as its sign-in or enrollment changes. Without a
+ * reader, a route that can [retry] shows its opening or that none opened; with neither, the review is coming.
+ */
 @Composable
-internal fun OtherDeviceReviewScreen(reader: OtherDeviceReader?, onBack: () -> Unit) {
+internal fun OtherDeviceReviewScreen(
+    reader: OtherDeviceReader?, onBack: () -> Unit, retry: (() -> Unit)? = null, opening: Boolean = false,
+) {
     val lifecycle by LocalLifecycleOwner.current.lifecycle.currentStateFlow.collectAsState()
     val resumed = lifecycle == Lifecycle.State.RESUMED
     key(reader?.scopeKey, resumed) {
-        OtherDeviceEntry(reader, resumed, onBack)
+        OtherDeviceEntry(reader, resumed, onBack, retry, opening)
     }
 }
 
 @Composable
-private fun OtherDeviceEntry(reader: OtherDeviceReader?, resumed: Boolean, onBack: () -> Unit) {
+private fun OtherDeviceEntry(reader: OtherDeviceReader?, resumed: Boolean, onBack: () -> Unit, retry: (() -> Unit)?, opening: Boolean) {
     val model = remember { OtherDeviceReview() }
     val active = reader?.active?.collectAsState()?.value == true
     val scope = rememberCoroutineScope()
@@ -58,7 +63,9 @@ private fun OtherDeviceEntry(reader: OtherDeviceReader?, resumed: Boolean, onBac
     LaunchedEffect(model) { if (resumed) model.open(reader) }
     DisposableEffect(model) { onDispose { model.close() } }
     val page = when {
-        reader == null -> DeviceReviewPage.Coming
+        reader == null && retry == null -> DeviceReviewPage.Coming
+        reader == null && opening -> DeviceReviewPage.Loading()
+        reader == null -> DeviceReviewPage.Unavailable
         !resumed || !active || !reader.current -> DeviceReviewPage.Unavailable
         change === DeviceReviewPage.Coming -> DeviceReviewPage.Loading()
         else -> change
@@ -73,7 +80,10 @@ private fun OtherDeviceEntry(reader: OtherDeviceReader?, resumed: Boolean, onBac
             DeviceReviewPage.Coming -> item { Text(stringResource(R.string.coming_soon)) }
             DeviceReviewPage.Unavailable -> item {
                 Text(stringResource(R.string.manage_devices_load_failed))
-                TextButton(onClick = { scope.launch { model.open(reader) } }) { Text(stringResource(R.string.retry)) }
+                TextButton(onClick = {
+                    retry?.invoke()
+                    scope.launch { model.open(reader) }
+                }) { Text(stringResource(R.string.retry)) }
             }
             is DeviceReviewPage.Loading -> item { Text(stringResource(R.string.loading)) }
             is DeviceReviewPage.Devices -> {
