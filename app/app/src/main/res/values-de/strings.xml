@@ -1873,6 +1873,22 @@
     <string name="program_status_unavailable">Programmstatus nicht verfügbar</string>
     <string name="program_status_waiting">Ausstehend</string>
     <string name="program_status_working">Arbeitet</string>
+    <string name="programs_actions_coming">Programme öffnen, Importieren und die Aktionen jedes Programms kommen bald.</string>
+    <string name="programs_empty">Noch keine Programme</string>
+    <string name="programs_failed">Deine Programme konnten nicht geladen werden.</string>
+    <string name="programs_favorite">Favorit</string>
+    <string name="programs_partial">Einige Angaben zu deinen Programmen konnten nicht gelesen werden.</string>
+    <string name="programs_place_device">Anderes Gerät</string>
+    <string name="programs_place_enclave">Enklave</string>
+    <string name="programs_place_this_device">Dieses Gerät</string>
+    <string name="programs_row_next_run">Nächster Lauf %1$s</string>
+    <string name="programs_row_schedule_paused">Zeitplan pausiert</string>
+    <string name="programs_row_spend_today">%1$s heute</string>
+    <string name="programs_section_favorites">Favoriten</string>
+    <string name="programs_section_other">Weitere Programme</string>
+    <string name="programs_section_recent">Zuletzt</string>
+    <string name="programs_section_running">Laufend</string>
+    <string name="programs_section_scheduled">Geplant</string>
     <string name="promoted_locations">Beworbene Standorte</string>
     <string name="provide_intro_bullet_devices">Lass deine Geräte ihr Internet untereinander teilen</string>
     <string name="provide_intro_bullet_people">Teile dein Internet mit anderen Menschen ❤️</string>
@@ -2860,6 +2876,10 @@
     <plurals name="program_status_steps_done">
         <item quantity="one">%1$s von %2$d Schritt erledigt</item>
         <item quantity="other">%1$s von %2$d Schritten erledigt</item>
+    </plurals>
+    <plurals name="programs_row_agents">
+        <item quantity="one">%1$d von %2$d Agent aktiv</item>
+        <item quantity="other">%1$d von %2$d Agenten aktiv</item>
     </plurals>
     <plurals name="provider_count">
         <item quantity="one">%1$d Anbieter</item>

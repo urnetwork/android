@@ -13,6 +13,7 @@ import com.bringyour.network.ui.NavigationAnimations
 import com.bringyour.network.ui.Route
 import com.bringyour.network.ui.bot.BotRunViewModel
 import com.bringyour.network.ui.bot.BotSlash
+import com.bringyour.network.ui.bot.programs.ProgramsPage
 import kotlinx.serialization.Serializable
 
 /** T9, opened from T1's session pill. */
@@ -27,7 +28,7 @@ internal data object BotHarnessesRoute
 @Serializable
 internal data object BotCreateHarnessRoute
 
-/** T13, opened from T1's programs pill: coming (AN-19). */
+/** T13, opened from T1's programs pill (ProgramsPage; a program's page and its acts are coming, AN-19). */
 @Serializable
 internal data object BotProgramsRoute
 
@@ -72,7 +73,7 @@ internal fun BotSessionOpener(
     ui.switch?.let { BotSwitchSheet(it, ui.models, viewModel.settings, viewModel.actions) }
 }
 
-/** The routes of T9, T2, T3 and T13's entry, in the Bot tab's graph. */
+/** The routes of T9, T2, T3 and T13, in the Bot tab's graph. */
 internal fun NavGraphBuilder.botSessionsScreens(navController: NavHostController) {
     composable<BotSessionListRoute>(
         enterTransition = NavigationAnimations.enterTransition(),
@@ -127,6 +128,6 @@ internal fun NavGraphBuilder.botSessionsScreens(navController: NavHostController
         popEnterTransition = NavigationAnimations.popEnterTransition(),
         popExitTransition = NavigationAnimations.popExitTransition(),
     ) {
-        BotComingFrame(R.string.bot_programs_title, R.string.bot_programs_line, onBack = { navController.popBackStack() })
+        ProgramsPage(viewModel = hiltViewModel(), onBack = { navController.popBackStack() })
     }
 }

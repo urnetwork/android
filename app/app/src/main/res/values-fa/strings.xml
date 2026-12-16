@@ -1873,6 +1873,22 @@
     <string name="program_status_unavailable">وضعیت برنامه در دسترس نیست</string>
     <string name="program_status_waiting">در انتظار</string>
     <string name="program_status_working">در حال کار</string>
+    <string name="programs_actions_coming">باز کردن برنامه، وارد کردن و اقدامات هر برنامه به‌زودی ارائه می‌شوند.</string>
+    <string name="programs_empty">هنوز برنامه‌ای وجود ندارد</string>
+    <string name="programs_failed">برنامه‌های شما بارگیری نشد.</string>
+    <string name="programs_favorite">برگزیده</string>
+    <string name="programs_partial">برخی از جزئیات برنامه‌های شما خوانده نشد.</string>
+    <string name="programs_place_device">دستگاهی دیگر</string>
+    <string name="programs_place_enclave">محفظه امن</string>
+    <string name="programs_place_this_device">این دستگاه</string>
+    <string name="programs_row_next_run">اجرای بعدی %1$s</string>
+    <string name="programs_row_schedule_paused">زمان‌بندی متوقف شده است</string>
+    <string name="programs_row_spend_today">%1$s امروز</string>
+    <string name="programs_section_favorites">برگزیده‌ها</string>
+    <string name="programs_section_other">برنامه‌های دیگر</string>
+    <string name="programs_section_recent">اخیر</string>
+    <string name="programs_section_running">در حال اجرا</string>
+    <string name="programs_section_scheduled">زمان‌بندی‌شده</string>
     <string name="promoted_locations">مکان‌های ویژه</string>
     <string name="provide_intro_bullet_devices">اجازه دهید دستگاه‌هایتان اینترنت را با یکدیگر به اشتراک بگذارند</string>
     <string name="provide_intro_bullet_people">اینترنت خود را با دیگران به اشتراک بگذارید ❤️</string>
@@ -2860,6 +2876,10 @@
     <plurals name="program_status_steps_done">
         <item quantity="one">%1$s از %2$d مرحله انجام شد</item>
         <item quantity="other">%1$s از %2$d مرحله انجام شد</item>
+    </plurals>
+    <plurals name="programs_row_agents">
+        <item quantity="one">%1$d از %2$d عامل در حال اجرا</item>
+        <item quantity="other">%1$d از %2$d عامل در حال اجرا</item>
     </plurals>
     <plurals name="provider_count">
         <item quantity="one">%1$d ارائه‌دهنده</item>

@@ -1873,6 +1873,22 @@
     <string name="program_status_unavailable">程序状态不可用</string>
     <string name="program_status_waiting">等待中</string>
     <string name="program_status_working">正在工作</string>
+    <string name="programs_actions_coming">打开程序、导入以及每个程序的操作即将推出。</string>
+    <string name="programs_empty">还没有程序</string>
+    <string name="programs_failed">无法加载你的程序。</string>
+    <string name="programs_favorite">已收藏</string>
+    <string name="programs_partial">无法读取你的程序的部分详情。</string>
+    <string name="programs_place_device">其他设备</string>
+    <string name="programs_place_enclave">飞地</string>
+    <string name="programs_place_this_device">此设备</string>
+    <string name="programs_row_next_run">下次运行 %1$s</string>
+    <string name="programs_row_schedule_paused">排程已暂停</string>
+    <string name="programs_row_spend_today">今天 %1$s</string>
+    <string name="programs_section_favorites">收藏</string>
+    <string name="programs_section_other">其他程序</string>
+    <string name="programs_section_recent">最近</string>
+    <string name="programs_section_running">正在运行</string>
+    <string name="programs_section_scheduled">已排程</string>
     <string name="promoted_locations">推荐地点</string>
     <string name="provide_intro_bullet_devices">允许您的设备彼此共享网络</string>
     <string name="provide_intro_bullet_people">与他人共享您的网络 ❤️</string>
@@ -2811,6 +2827,9 @@
     </plurals>
     <plurals name="program_status_steps_done">
         <item quantity="other">已完成 %1$s 步，共 %2$d 步</item>
+    </plurals>
+    <plurals name="programs_row_agents">
+        <item quantity="other">%2$d 个代理中有 %1$d 个正在运行</item>
     </plurals>
     <plurals name="provider_count">
         <item quantity="other">%1$d 个提供商</item>

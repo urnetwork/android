@@ -1890,6 +1890,22 @@
     <string name="program_status_unavailable">Program status unavailable</string>
     <string name="program_status_waiting">Waiting</string>
     <string name="program_status_working">Working</string>
+    <string name="programs_actions_coming">Opening a program, Import and each program\'s actions are coming soon.</string>
+    <string name="programs_empty">No programs yet</string>
+    <string name="programs_failed">Couldn\'t load your programs.</string>
+    <string name="programs_favorite">Favorite</string>
+    <string name="programs_partial">Some details of your programs couldn\'t be read.</string>
+    <string name="programs_place_device">Another device</string>
+    <string name="programs_place_enclave">Enclave</string>
+    <string name="programs_place_this_device">This device</string>
+    <string name="programs_row_next_run">Next run %1$s</string>
+    <string name="programs_row_schedule_paused">Schedule paused</string>
+    <string name="programs_row_spend_today">%1$s today</string>
+    <string name="programs_section_favorites">Favorites</string>
+    <string name="programs_section_other">Other programs</string>
+    <string name="programs_section_recent">Recent</string>
+    <string name="programs_section_running">Running</string>
+    <string name="programs_section_scheduled">Scheduled</string>
     <string name="promoted_locations">Promoted Locations</string>
     <string name="provide_intro_bullet_devices">Allow your devices to share internet with each other</string>
     <string name="provide_intro_bullet_people">Share your internet with other people ❤️</string>
@@ -2891,6 +2907,10 @@
     <plurals name="program_status_steps_done">
         <item quantity="one">%1$s of %2$d step done</item>
         <item quantity="other">%1$s of %2$d steps done</item>
+    </plurals>
+    <plurals name="programs_row_agents">
+        <item quantity="one">%1$d of %2$d agent running</item>
+        <item quantity="other">%1$d of %2$d agents running</item>
     </plurals>
     <plurals name="provider_count">
         <item quantity="one">%1$d provider</item>

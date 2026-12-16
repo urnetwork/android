@@ -1873,6 +1873,22 @@
     <string name="program_status_unavailable">प्रोग्राम की स्थिति उपलब्ध नहीं है</string>
     <string name="program_status_waiting">प्रतीक्षा में</string>
     <string name="program_status_working">काम कर रहा है</string>
+    <string name="programs_actions_coming">प्रोग्राम खोलना, इम्पोर्ट और हर प्रोग्राम की कार्रवाइयाँ जल्द आ रही हैं।</string>
+    <string name="programs_empty">अभी कोई प्रोग्राम नहीं है</string>
+    <string name="programs_failed">आपके प्रोग्राम लोड नहीं हो सके।</string>
+    <string name="programs_favorite">पसंदीदा</string>
+    <string name="programs_partial">आपके प्रोग्रामों के कुछ विवरण पढ़े नहीं जा सके।</string>
+    <string name="programs_place_device">दूसरा डिवाइस</string>
+    <string name="programs_place_enclave">एन्क्लेव</string>
+    <string name="programs_place_this_device">यह डिवाइस</string>
+    <string name="programs_row_next_run">अगला रन %1$s</string>
+    <string name="programs_row_schedule_paused">शेड्यूल रुका हुआ है</string>
+    <string name="programs_row_spend_today">आज %1$s</string>
+    <string name="programs_section_favorites">पसंदीदा</string>
+    <string name="programs_section_other">अन्य प्रोग्राम</string>
+    <string name="programs_section_recent">हाल के</string>
+    <string name="programs_section_running">चल रहे</string>
+    <string name="programs_section_scheduled">शेड्यूल किए गए</string>
     <string name="promoted_locations">प्रचारित स्थान</string>
     <string name="provide_intro_bullet_devices">अपने डिवाइस को आपस में इंटरनेट शेयर करने दें</string>
     <string name="provide_intro_bullet_people">अपना इंटरनेट दूसरे लोगों के साथ शेयर करें ❤️</string>
@@ -2860,6 +2876,10 @@
     <plurals name="program_status_steps_done">
         <item quantity="one">%2$d चरण में से %1$s पूरा</item>
         <item quantity="other">%2$d चरणों में से %1$s पूरे</item>
+    </plurals>
+    <plurals name="programs_row_agents">
+        <item quantity="one">चल रहे एजेंट: %2$d में से %1$d</item>
+        <item quantity="other">चल रहे एजेंट: %2$d में से %1$d</item>
     </plurals>
     <plurals name="provider_count">
         <item quantity="one">%1$d प्रदाता</item>
