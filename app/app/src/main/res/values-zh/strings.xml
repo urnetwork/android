@@ -1579,6 +1579,12 @@
     <string name="microsoft">Microsoft</string>
     <string name="microsoft_sign_in_method_added">已添加 Microsoft 登录方式</string>
     <string name="microsoft_sign_in_unavailable">Microsoft 登录暂不可用。请尝试其他登录方式。</string>
+    <string name="migration_bar_move">移动</string>
+    <string name="migration_bar_moving">正在移动到 %1$s：%2$s / %3$s</string>
+    <string name="migration_bar_open">打开</string>
+    <string name="migration_bar_outside">%1$s 尚未在你网络当前的存储中</string>
+    <string name="migration_bar_review">查看</string>
+    <string name="migration_bar_skipped">%1$s 仍然只在 %2$s 上</string>
     <string name="mock_location_active">正在与 %1$s 同步</string>
     <string name="mock_location_disclosure_detectable">应用能够识别出位置是模拟的。银行、打车、外卖和部分游戏应用在此功能开启期间可能拒绝运行。</string>
     <string name="mock_location_disclosure_device_wide">这会更改设备上所有应用看到的位置，而不仅仅是 URnetwork。</string>
@@ -2410,6 +2416,28 @@
     <string name="step_into_the_internet">踏入互联网\n如其本应如此。</string>
     <string name="step_one">步骤 1</string>
     <string name="step_two">步骤 2</string>
+    <string name="storage_act_refused">该更改未能生效。</string>
+    <string name="storage_backup_line">Google 上的备份只保存密封的副本；只有当你手机的备份包含密钥时，密钥才会一同备份。</string>
+    <string name="storage_backup_switch">包含在此手机的备份中</string>
+    <string name="storage_cache_cap">此设备的缓存：%1$s / %2$s</string>
+    <string name="storage_cache_cap_none">此设备的缓存：%1$s，无上限</string>
+    <string name="storage_cloud_vm_memory_aws">与任何租用的服务器一样，AWS 可以读取该虚拟机的内存，而它存储的内容仍保持密封。</string>
+    <string name="storage_cloud_vm_memory_gcp">与任何租用的服务器一样，Google Cloud 可以读取该虚拟机的内存，而它存储的内容仍保持密封。</string>
+    <string name="storage_enclave_cloud_aws">你的数据保存在你在 AWS 账户 %1$s 中的机密虚拟机上。它是密封的：Amazon 只能看到大小和时间，看不到内容。</string>
+    <string name="storage_enclave_cloud_gcp">你的数据保存在你在 Google Cloud 项目 %1$s 中的机密虚拟机上。它是密封的：Google 只能看到大小和时间，看不到内容。</string>
+    <string name="storage_enclave_provider">你的数据保存在你的索引器安全飞地上，位于 %1$s 的磁盘中。它是密封的：%1$s 只能看到大小和时间，看不到内容。</string>
+    <string name="storage_full_on_holder">%1$s 上的存储空间已满</string>
+    <string name="storage_hosted_line">Pro 和 Team 会保留一份托管的存储副本，经过加密，只有你的设备能读取。</string>
+    <string name="storage_on_cloud_vm_aws">在 %1$s 上，你在 AWS 账户 %2$s 中的虚拟机</string>
+    <string name="storage_on_cloud_vm_gcp">在 %1$s 上，你在 Google Cloud 项目 %2$s 中的虚拟机</string>
+    <string name="storage_on_indexer">在 %1$s 上，你的存储索引器</string>
+    <string name="storage_on_this_device">在此设备上</string>
+    <string name="storage_part_unread">无法读取你的部分存储。</string>
+    <string name="storage_size_and_room">已存储 %1$s · 磁盘剩余 %2$s</string>
+    <string name="storage_store_cap">此设备保存 %1$s，上限为 %2$s</string>
+    <string name="storage_store_cap_none">此设备保存 %1$s，无上限</string>
+    <string name="storage_unread">无法读取你的存储。</string>
+    <string name="storage_where_devices">你的数据保存在你的设备上；如果开启了备份，也保存在你手机在 Apple 或 Google 的加密备份中。</string>
     <string name="store_paywall_pay_crypto">在 ur.io 上用加密货币支付</string>
     <string name="store_paywall_redeem_gift_code">兑换礼品码</string>
     <string name="store_paywall_russia">Google Play 无法在俄罗斯收款。</string>
@@ -2845,6 +2873,9 @@
     <plurals name="ip_family_connecting_count">
         <item quantity="other">正在连接 %1$d 个</item>
     </plurals>
+    <plurals name="migration_bar_waiting">
+        <item quantity="other">%1$d 个仓库（%3$s 上的 %2$s）尚未在 %4$s 上</item>
+    </plurals>
     <plurals name="models_allow_some">
         <item quantity="other">%1$d 个模型</item>
     </plurals>
@@ -2922,6 +2953,12 @@
     </plurals>
     <plurals name="split_rule_count">
         <item quantity="other">%1$d 条分流规则</item>
+    </plurals>
+    <plurals name="storage_sync_offline_waiting">
+        <item quantity="other">%1$s 已离线 · %2$d 项更改正在等待同步</item>
+    </plurals>
+    <plurals name="storage_sync_waiting_for_holder">
+        <item quantity="other">%1$d 项更改正在等待同步到 %2$s</item>
     </plurals>
     <plurals name="support_attach_add">
         <item quantity="other">添加 %1$d 项</item>

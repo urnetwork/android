@@ -105,7 +105,7 @@ class ShellWiringTest {
         assertTrue(openBridge.contains("onBack = { navController.popBackStack() }"))
         assertTrue(bridge.contains("LaunchedEffect(navController) { navController.popBackStack() }"))
         val storage = between(accountGraph, "composable<Route.Storage>(", "\n                }\n")
-        assertTrue(storage.contains("SidecarAreaScreen(area = SidecarArea.STORAGE, onBack = { navController.popBackStack() })"))
+        assertTrue(storage.contains("StorageScreen(viewModel = hiltViewModel(), onBack = { navController.popBackStack() })"))
         // Compute balance (T7) opens in the shell; outside it the route leaves at once
         val computeBalance = between(accountGraph, "composable<Route.ComputeBalance>(", "composable<Route.Team>(")
         val openComputeBalance = between(computeBalance, "if (sidecarShell) {", "} else {")
@@ -139,7 +139,14 @@ class ShellWiringTest {
         val settings = source("ui/settings/SettingsScreen.kt")
         assertTrue(between(settings, "if (openRateUrnetwork != null) {", "Spacer(").contains("R.string.settings_rate_urnetwork"))
         // the migration bar's slot (ST1)
-        assertTrue(between(host, "Column {", "MainNavContent(").contains("if (sidecarShell) {\n                                MigrationBarSlot(bar = migrationBar)"))
+        // its Move, Open and Review open Account › Storage until the wizard (ST7) exists
+        assertTrue(
+            between(host, "Column {", "MainNavContent(").contains(
+                "if (sidecarShell) {\n                                MigrationBarSlot(\n" +
+                    "                                    bar = migrationBar,\n" +
+                    "                                    onOpen = { navController.navigate(Route.Storage) },\n",
+            ),
+        )
     }
 
     @Test
@@ -186,7 +193,8 @@ class ShellWiringTest {
         // android-ui-host's host, which opens the sdk's Sidecar behind the gate
         assertTrue(module.contains("abstract fun bindSidecarHost(host: SdkSidecarHost): SidecarHost"))
         assertTrue(module.contains("abstract fun bindSidecarSdkAccess(host: SdkSidecarHost): SidecarSdkAccess"))
-        assertTrue(module.contains("abstract fun bindStorageBarSource(source: NoStorageBarSource): StorageBarSource"))
+        // the migration bar over the sdk's Storage() (android-ui-storage)
+        assertTrue(module.contains("abstract fun bindStorageBarSource(source: SdkStorageBarSource): StorageBarSource"))
         // nothing of the shell, or of the host's seams and rules, reaches the
         // sdk, so a JVM test loads none of its gomobile classes
         for (path in listOf(
@@ -205,6 +213,12 @@ class ShellWiringTest {
             "ui/shell/MigrationBarSlot.kt",
             "ui/account/AccountSidecarRows.kt",
             "ui/account/AccountLeaderboardRankModel.kt",
+            "ui/account/storage/StorageController.kt",
+            "ui/account/storage/StorageJson.kt",
+            "ui/account/storage/StoragePresentation.kt",
+            "ui/account/storage/StorageScreenModel.kt",
+            "ui/account/storage/StorageBarReader.kt",
+            "ui/account/storage/StorageSyncStatusPresentation.kt",
         )) {
             // any reference to an sdk type or member, imported or qualified
             assertFalse(path, Regex("""com\.bringyour\.sdk\.\w""").containsMatchIn(source(path)))

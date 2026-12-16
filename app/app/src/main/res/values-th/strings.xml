@@ -1579,6 +1579,12 @@
     <string name="microsoft">Microsoft</string>
     <string name="microsoft_sign_in_method_added">เพิ่มวิธีลงชื่อเข้าใช้ Microsoft แล้ว</string>
     <string name="microsoft_sign_in_unavailable">การเข้าสู่ระบบด้วย Microsoft ยังไม่พร้อมใช้งาน โปรดลองวิธีอื่น</string>
+    <string name="migration_bar_move">ย้าย</string>
+    <string name="migration_bar_moving">กำลังย้ายไปที่ %1$s: %2$s จาก %3$s</string>
+    <string name="migration_bar_open">เปิด</string>
+    <string name="migration_bar_outside">%1$s ยังไม่อยู่ในที่จัดเก็บปัจจุบันของเครือข่ายคุณ</string>
+    <string name="migration_bar_review">ตรวจสอบ</string>
+    <string name="migration_bar_skipped">%1$s ยังอยู่บน %2$s เท่านั้น</string>
     <string name="mock_location_active">กำลังซิงค์กับ %1$s</string>
     <string name="mock_location_disclosure_detectable">แอปสามารถรู้ได้ว่าตำแหน่งเป็นตำแหน่งจำลอง แอปธนาคาร เรียกรถ ส่งของ และเกมบางแอปอาจไม่ยอมทำงานขณะที่เปิดใช้อยู่</string>
     <string name="mock_location_disclosure_device_wide">การตั้งค่านี้จะเปลี่ยนตำแหน่งที่รายงานให้ทุกแอปในอุปกรณ์ของคุณ ไม่ใช่เฉพาะ URnetwork</string>
@@ -2410,6 +2416,28 @@
     <string name="step_into_the_internet">ก้าวเข้าสู่อินเทอร์เน็ต\nอย่างที่ควรจะเป็น</string>
     <string name="step_one">ขั้นตอนที่ 1</string>
     <string name="step_two">ขั้นตอนที่ 2</string>
+    <string name="storage_act_refused">การเปลี่ยนแปลงนั้นไม่สำเร็จ</string>
+    <string name="storage_backup_line">ข้อมูลสำรองกับ Google เก็บเฉพาะสำเนาที่ปิดผนึก และกุญแจจะไปด้วยก็ต่อเมื่อข้อมูลสำรองของโทรศัพท์คุณเก็บกุญแจไว้</string>
+    <string name="storage_backup_switch">รวมไว้ในข้อมูลสำรองของโทรศัพท์นี้</string>
+    <string name="storage_cache_cap">แคชของอุปกรณ์นี้: %1$s จาก %2$s</string>
+    <string name="storage_cache_cap_none">แคชของอุปกรณ์นี้: %1$s ไม่มีขีดจำกัด</string>
+    <string name="storage_cloud_vm_memory_aws">AWS อ่านหน่วยความจำของ VM นั้นได้ เช่นเดียวกับเซิร์ฟเวอร์เช่าทั่วไป แต่สิ่งที่จัดเก็บไว้ยังคงถูกปิดผนึก</string>
+    <string name="storage_cloud_vm_memory_gcp">Google Cloud อ่านหน่วยความจำของ VM นั้นได้ เช่นเดียวกับเซิร์ฟเวอร์เช่าทั่วไป แต่สิ่งที่จัดเก็บไว้ยังคงถูกปิดผนึก</string>
+    <string name="storage_enclave_cloud_aws">ข้อมูลของคุณอยู่บน Confidential VM ของคุณในบัญชี AWS %1$s ข้อมูลถูกปิดผนึก: Amazon เห็นแค่ขนาดและเวลา ไม่เห็นเนื้อหาเลย</string>
+    <string name="storage_enclave_cloud_gcp">ข้อมูลของคุณอยู่บน Confidential VM ของคุณในโปรเจกต์ Google Cloud %1$s ข้อมูลถูกปิดผนึก: Google เห็นแค่ขนาดและเวลา ไม่เห็นเนื้อหาเลย</string>
+    <string name="storage_enclave_provider">ข้อมูลของคุณอยู่บนเอนเคลฟตัวทำดัชนีของคุณ บนดิสก์ที่ %1$s ข้อมูลถูกปิดผนึก: %1$s เห็นแค่ขนาดและเวลา ไม่เห็นเนื้อหาเลย</string>
+    <string name="storage_full_on_holder">พื้นที่จัดเก็บบน %1$s เต็มแล้ว</string>
+    <string name="storage_hosted_line">Pro และ Team เก็บสำเนาที่จัดเก็บของคุณไว้บนโฮสต์ โดยเข้ารหัสให้มีเพียงอุปกรณ์ของคุณที่อ่านได้</string>
+    <string name="storage_on_cloud_vm_aws">บน %1$s VM ของคุณในบัญชี AWS %2$s</string>
+    <string name="storage_on_cloud_vm_gcp">บน %1$s VM ของคุณในโปรเจกต์ Google Cloud %2$s</string>
+    <string name="storage_on_indexer">บน %1$s ตัวทำดัชนีที่จัดเก็บของคุณ</string>
+    <string name="storage_on_this_device">บนอุปกรณ์นี้</string>
+    <string name="storage_part_unread">อ่านพื้นที่จัดเก็บบางส่วนของคุณไม่ได้</string>
+    <string name="storage_size_and_room">จัดเก็บ %1$s · ว่างบนดิสก์ %2$s</string>
+    <string name="storage_store_cap">อุปกรณ์นี้เก็บ %1$s จำกัดที่ %2$s</string>
+    <string name="storage_store_cap_none">อุปกรณ์นี้เก็บ %1$s โดยไม่มีขีดจำกัด</string>
+    <string name="storage_unread">อ่านพื้นที่จัดเก็บของคุณไม่ได้</string>
+    <string name="storage_where_devices">ข้อมูลของคุณอยู่บนอุปกรณ์ของคุณ และอยู่ในข้อมูลสำรองที่เข้ารหัสของโทรศัพท์คุณกับ Apple หรือ Google หากเปิดการสำรองข้อมูลไว้</string>
     <string name="store_paywall_pay_crypto">ชำระด้วยคริปโตบน ur.io</string>
     <string name="store_paywall_redeem_gift_code">แลกรหัสของขวัญ</string>
     <string name="store_paywall_russia">Google Play ไม่สามารถรับชำระเงินในรัสเซียได้</string>
@@ -2845,6 +2873,9 @@
     <plurals name="ip_family_connecting_count">
         <item quantity="other">กำลังเชื่อมต่อ %1$d</item>
     </plurals>
+    <plurals name="migration_bar_waiting">
+        <item quantity="other">%1$d รีโพ (%2$s บน %3$s) ยังไม่อยู่บน %4$s</item>
+    </plurals>
     <plurals name="models_allow_some">
         <item quantity="other">%1$d โมเดล</item>
     </plurals>
@@ -2922,6 +2953,12 @@
     </plurals>
     <plurals name="split_rule_count">
         <item quantity="other">กฎแยกเส้นทาง %1$d ข้อ</item>
+    </plurals>
+    <plurals name="storage_sync_offline_waiting">
+        <item quantity="other">%1$s ออฟไลน์ · การเปลี่ยนแปลง %2$d รายการกำลังรอ</item>
+    </plurals>
+    <plurals name="storage_sync_waiting_for_holder">
+        <item quantity="other">การเปลี่ยนแปลง %1$d รายการกำลังรอ %2$s</item>
     </plurals>
     <plurals name="support_attach_add">
         <item quantity="other">เพิ่ม %1$d รายการ</item>

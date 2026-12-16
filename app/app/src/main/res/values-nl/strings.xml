@@ -1579,6 +1579,12 @@
     <string name="microsoft">Microsoft</string>
     <string name="microsoft_sign_in_method_added">Microsoft-inlogmethode toegevoegd</string>
     <string name="microsoft_sign_in_unavailable">Inloggen met Microsoft is nog niet beschikbaar. Probeer een andere manier om in te loggen.</string>
+    <string name="migration_bar_move">Verplaatsen</string>
+    <string name="migration_bar_moving">Verplaatsen naar %1$s: %2$s van %3$s</string>
+    <string name="migration_bar_open">Openen</string>
+    <string name="migration_bar_outside">%1$s staat nog niet in de huidige opslag van je netwerk</string>
+    <string name="migration_bar_review">Bekijken</string>
+    <string name="migration_bar_skipped">%1$s staat nog steeds alleen op %2$s</string>
     <string name="mock_location_active">Synchroniseren met %1$s</string>
     <string name="mock_location_disclosure_detectable">Apps kunnen merken dat de locatie gesimuleerd is. Bank-, taxi-, bezorg- en sommige game-apps werken mogelijk niet zolang dit aanstaat.</string>
     <string name="mock_location_disclosure_device_wide">Dit verandert de locatie die aan elke app op je apparaat wordt doorgegeven, niet alleen aan URnetwork.</string>
@@ -2410,6 +2416,28 @@
     <string name="step_into_the_internet">Stap het internet in\nzoals het hoort te zijn.</string>
     <string name="step_one">Stap 1</string>
     <string name="step_two">Stap 2</string>
+    <string name="storage_act_refused">Die wijziging is niet doorgevoerd.</string>
+    <string name="storage_backup_line">De back-up bij Google bevat alleen verzegelde kopieën, en de sleutels gaan alleen mee als de back-up van je telefoon ze bevat.</string>
+    <string name="storage_backup_switch">Opnemen in de back-up van deze telefoon</string>
+    <string name="storage_cache_cap">Cache van dit apparaat: %1$s van %2$s</string>
+    <string name="storage_cache_cap_none">Cache van dit apparaat: %1$s, zonder limiet</string>
+    <string name="storage_cloud_vm_memory_aws">AWS kan het geheugen van die VM lezen, zoals van elke gehuurde server, terwijl wat erop staat verzegeld blijft.</string>
+    <string name="storage_cloud_vm_memory_gcp">Google Cloud kan het geheugen van die VM lezen, zoals van elke gehuurde server, terwijl wat erop staat verzegeld blijft.</string>
+    <string name="storage_enclave_cloud_aws">Je gegevens staan op je vertrouwelijke VM in AWS-account %1$s. Ze zijn verzegeld: Amazon ziet de grootte en timing, nooit de inhoud.</string>
+    <string name="storage_enclave_cloud_gcp">Je gegevens staan op je vertrouwelijke VM in Google Cloud-project %1$s. Ze zijn verzegeld: Google ziet de grootte en timing, nooit de inhoud.</string>
+    <string name="storage_enclave_provider">Je gegevens staan op je indexer-enclave, op de schijf ervan bij %1$s. Ze zijn verzegeld: %1$s ziet de grootte en timing, nooit de inhoud.</string>
+    <string name="storage_full_on_holder">Opslag vol op %1$s</string>
+    <string name="storage_hosted_line">Pro en Team bewaren een gehoste kopie van je opslag, zo versleuteld dat alleen je apparaten hem kunnen lezen.</string>
+    <string name="storage_on_cloud_vm_aws">Op %1$s, je VM in AWS-account %2$s</string>
+    <string name="storage_on_cloud_vm_gcp">Op %1$s, je VM in Google Cloud-project %2$s</string>
+    <string name="storage_on_indexer">Op %1$s, je opslagindexer</string>
+    <string name="storage_on_this_device">Op dit apparaat</string>
+    <string name="storage_part_unread">Een deel van je opslag kon niet worden gelezen.</string>
+    <string name="storage_size_and_room">%1$s opgeslagen · %2$s vrij op de schijf</string>
+    <string name="storage_store_cap">Dit apparaat bewaart %1$s, met een limiet van %2$s</string>
+    <string name="storage_store_cap_none">Dit apparaat bewaart %1$s, zonder limiet</string>
+    <string name="storage_unread">Je opslag kon niet worden gelezen.</string>
+    <string name="storage_where_devices">Je gegevens staan op je apparaten en, als de back-up aan staat, in de versleutelde back-up van je telefoon bij Apple of Google.</string>
     <string name="store_paywall_pay_crypto">Betaal met crypto op ur.io</string>
     <string name="store_paywall_redeem_gift_code">Cadeaucode inwisselen</string>
     <string name="store_paywall_russia">Google Play kan in Rusland geen betalingen aannemen.</string>
@@ -2882,6 +2910,10 @@
         <item quantity="one">%1$d verbinden</item>
         <item quantity="other">%1$d verbinden</item>
     </plurals>
+    <plurals name="migration_bar_waiting">
+        <item quantity="one">%1$d repo, %2$s op %3$s staat nog niet op %4$s</item>
+        <item quantity="other">%1$d repo\'s, %2$s op %3$s staan nog niet op %4$s</item>
+    </plurals>
     <plurals name="models_allow_some">
         <item quantity="one">%1$d model</item>
         <item quantity="other">%1$d modellen</item>
@@ -2985,6 +3017,14 @@
     <plurals name="split_rule_count">
         <item quantity="one">%1$d splitsregel</item>
         <item quantity="other">%1$d splitsregels</item>
+    </plurals>
+    <plurals name="storage_sync_offline_waiting">
+        <item quantity="one">%1$s is offline · %2$d wijziging wacht</item>
+        <item quantity="other">%1$s is offline · %2$d wijzigingen wachten</item>
+    </plurals>
+    <plurals name="storage_sync_waiting_for_holder">
+        <item quantity="one">%1$d wijziging wacht op %2$s</item>
+        <item quantity="other">%1$d wijzigingen wachten op %2$s</item>
     </plurals>
     <plurals name="support_attach_add">
         <item quantity="one">%1$d item toevoegen</item>

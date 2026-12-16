@@ -136,6 +136,7 @@ import com.bringyour.network.ui.account.ShareExtendersScreen
 import com.bringyour.network.ui.account.bridge.BridgeScreen
 import com.bringyour.network.ui.account.connected.ConnectedAppsScreen
 import com.bringyour.network.ui.account.plans.PlansScreen
+import com.bringyour.network.ui.account.storage.StorageScreen
 import com.bringyour.network.ui.components.ProSunglassesFlight
 import com.bringyour.network.ui.components.proFlightPixelation
 import com.bringyour.network.ui.components.rememberProFlightClock
@@ -174,8 +175,6 @@ import com.bringyour.network.ui.burner.tools.CalendarLinksViewModel
 import com.bringyour.network.ui.leaderboard.AccountLeaderboardScreen
 import com.bringyour.network.ui.shell.LinkLanding
 import com.bringyour.network.ui.shell.MigrationBarSlot
-import com.bringyour.network.ui.shell.SidecarArea
-import com.bringyour.network.ui.shell.SidecarAreaScreen
 import com.bringyour.network.ui.shell.TabSelection
 import com.bringyour.network.ui.shell.TopLevelTabs
 import com.bringyour.network.ui.shell.feedbackSurvey
@@ -1176,7 +1175,10 @@ private fun MainNavHostContent(
                             // content in the shell (ST1); it takes no room
                             // while there is no bar
                             if (sidecarShell) {
-                                MigrationBarSlot(bar = migrationBar)
+                                MigrationBarSlot(
+                                    bar = migrationBar,
+                                    onOpen = { navController.navigate(Route.Storage) },
+                                )
                             }
                             MainNavContent(
                                 settingsViewModel = settingsViewModel,
@@ -2291,7 +2293,7 @@ fun MainNavContent(
                     popEnterTransition = NavigationAnimations.popEnterTransition(),
                     popExitTransition = NavigationAnimations.popExitTransition()
                 ) {
-                    SidecarAreaScreen(area = SidecarArea.STORAGE, onBack = { navController.popBackStack() })
+                    StorageScreen(viewModel = hiltViewModel(), onBack = { navController.popBackStack() })
                 }
                 composable<Route.Plans>(
                     enterTransition = NavigationAnimations.enterTransition(),
