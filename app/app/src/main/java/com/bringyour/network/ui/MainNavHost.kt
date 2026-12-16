@@ -384,7 +384,7 @@ private fun MainNavHostContent(
                 mainNavViewModel.setCurrentTopLevelRoute(TopLevelScaffoldRoutes.ACCOUNT_CONTAINER)
             }
 
-            mainNavViewModel.setCurrentRoute(Route.fromString(destination.route ?: ""))
+            mainNavViewModel.setCurrentRoute(route)
         }
 
         navController.addOnDestinationChangedListener(listener)
@@ -1272,7 +1272,7 @@ fun IntroNavHost(
     val introEntry by introNavController.currentBackStackEntryAsState()
     LaunchedEffect(introEntry) {
         val route = introEntry?.destination?.route ?: return@LaunchedEffect
-        introConnector.inHeader = !route.contains(IntroRoute.IntroductionInitial::class.qualifiedName.toString())
+        introConnector.inHeader = !route.contains(IntroRoute.IntroductionInitial.serializer().descriptor.serialName)
     }
 
     // The onboarding plan data: the tier, the welcome offer and the experiment
@@ -1383,7 +1383,7 @@ fun IntroNavHost(
                 // the closing button continues to the offer page; the holdout,
                 // and where the store cannot sell, leave here
                 next = {
-                    introSteps.completed(IntroRoute.IntroductionQuickConnect::class.qualifiedName.toString())
+                    introSteps.completed(IntroRoute.IntroductionQuickConnect.serializer().descriptor.serialName)
                     if (noOfferPage) dismiss() else introNavController.navigate(IntroRoute.IntroductionOffer)
                 }
             )

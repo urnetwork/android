@@ -9,7 +9,8 @@ object IntroSkip {
     enum class Action { GO_TO_OFFER, DISMISS }
 
     fun decide(currentRoute: String, offerHoldout: Boolean): Action {
-        val onOffer = currentRoute.contains(com.bringyour.network.ui.IntroRoute.IntroductionOffer::class.qualifiedName.toString())
+        // the offer page's route name from its serializer, not its KClass (kotlin-reflect)
+        val onOffer = currentRoute.contains(com.bringyour.network.ui.IntroRoute.IntroductionOffer.serializer().descriptor.serialName)
         return if (offerHoldout || onOffer) Action.DISMISS else Action.GO_TO_OFFER
     }
 }
