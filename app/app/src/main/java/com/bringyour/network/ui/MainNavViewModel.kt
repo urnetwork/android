@@ -213,6 +213,9 @@ sealed class Route {
     @Serializable object ConnectedApps : Route()
     @Serializable object Plans : Route()
     @Serializable object Storage : Route()
+    // The cloud setup wizard's first screen (CL1), from B10's indexer setup,
+    // ST6's store indexer or T3's remote harness: entry is a CloudEntry's name
+    @Serializable data class CloudSetup(val entry: String) : Route()
     // Account -> Settings -> Rate URnetwork: the feedback survey, which leaves
     // the tab bar in the shell (Q-UI-16)
     @Serializable object RateUrnetwork : Route()
