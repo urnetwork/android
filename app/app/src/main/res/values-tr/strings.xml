@@ -1873,6 +1873,22 @@
     <string name="program_status_unavailable">Program durumu kullanılamıyor</string>
     <string name="program_status_waiting">Bekliyor</string>
     <string name="program_status_working">Çalışıyor</string>
+    <string name="programs_actions_coming">Program açma, İçe aktarma ve her programın işlemleri yakında geliyor.</string>
+    <string name="programs_empty">Henüz program yok</string>
+    <string name="programs_failed">Programlarınız yüklenemedi.</string>
+    <string name="programs_favorite">Favori</string>
+    <string name="programs_partial">Programlarınızın bazı ayrıntıları okunamadı.</string>
+    <string name="programs_place_device">Başka bir cihaz</string>
+    <string name="programs_place_enclave">Enclave</string>
+    <string name="programs_place_this_device">Bu cihaz</string>
+    <string name="programs_row_next_run">Sonraki çalıştırma: %1$s</string>
+    <string name="programs_row_schedule_paused">Zamanlama duraklatıldı</string>
+    <string name="programs_row_spend_today">Bugün %1$s</string>
+    <string name="programs_section_favorites">Favoriler</string>
+    <string name="programs_section_other">Diğer programlar</string>
+    <string name="programs_section_recent">Son kullanılanlar</string>
+    <string name="programs_section_running">Çalışanlar</string>
+    <string name="programs_section_scheduled">Zamanlanmış</string>
     <string name="promoted_locations">Öne çıkan konumlar</string>
     <string name="provide_intro_bullet_devices">Cihazlarınızın interneti birbiriyle paylaşmasına izin verin</string>
     <string name="provide_intro_bullet_people">İnternetinizi başka insanlarla paylaşın ❤️</string>
@@ -2869,6 +2885,10 @@
     <plurals name="program_status_steps_done">
         <item quantity="one">%2$d adımdan %1$s tamamlandı</item>
         <item quantity="other">%2$d adımdan %1$s tamamlandı</item>
+    </plurals>
+    <plurals name="programs_row_agents">
+        <item quantity="one">%2$d aracıdan %1$d tanesi çalışıyor</item>
+        <item quantity="other">%2$d aracıdan %1$d tanesi çalışıyor</item>
     </plurals>
     <plurals name="provider_count">
         <item quantity="one">%1$d sağlayıcı</item>

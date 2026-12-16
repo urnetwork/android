@@ -1873,6 +1873,22 @@
     <string name="program_status_unavailable">Không có thông tin trạng thái chương trình</string>
     <string name="program_status_waiting">Đang chờ</string>
     <string name="program_status_working">Đang làm việc</string>
+    <string name="programs_actions_coming">Mở chương trình, Nhập và các thao tác của từng chương trình sẽ sớm ra mắt.</string>
+    <string name="programs_empty">Chưa có chương trình nào</string>
+    <string name="programs_failed">Không thể tải các chương trình của bạn.</string>
+    <string name="programs_favorite">Yêu thích</string>
+    <string name="programs_partial">Không thể đọc một số chi tiết về chương trình của bạn.</string>
+    <string name="programs_place_device">Thiết bị khác</string>
+    <string name="programs_place_enclave">Vùng bảo mật</string>
+    <string name="programs_place_this_device">Thiết bị này</string>
+    <string name="programs_row_next_run">Lần chạy tiếp theo %1$s</string>
+    <string name="programs_row_schedule_paused">Lịch đã tạm dừng</string>
+    <string name="programs_row_spend_today">%1$s hôm nay</string>
+    <string name="programs_section_favorites">Yêu thích</string>
+    <string name="programs_section_other">Chương trình khác</string>
+    <string name="programs_section_recent">Gần đây</string>
+    <string name="programs_section_running">Đang chạy</string>
+    <string name="programs_section_scheduled">Đã lên lịch</string>
     <string name="promoted_locations">Vị trí nổi bật</string>
     <string name="provide_intro_bullet_devices">Cho phép các thiết bị của bạn chia sẻ internet với nhau</string>
     <string name="provide_intro_bullet_people">Chia sẻ internet của bạn với người khác ❤️</string>
@@ -2820,6 +2836,9 @@
     </plurals>
     <plurals name="program_status_steps_done">
         <item quantity="other">Đã xong %1$s trên %2$d bước</item>
+    </plurals>
+    <plurals name="programs_row_agents">
+        <item quantity="other">%1$d/%2$d tác nhân đang chạy</item>
     </plurals>
     <plurals name="provider_count">
         <item quantity="other">%1$d nhà cung cấp</item>

@@ -1873,6 +1873,22 @@
     <string name="program_status_unavailable">Η κατάσταση του προγράμματος δεν είναι διαθέσιμη</string>
     <string name="program_status_waiting">Σε αναμονή</string>
     <string name="program_status_working">Εργάζεται</string>
+    <string name="programs_actions_coming">Το άνοιγμα προγράμματος, η εισαγωγή και οι ενέργειες κάθε προγράμματος έρχονται σύντομα.</string>
+    <string name="programs_empty">Δεν υπάρχουν ακόμη προγράμματα</string>
+    <string name="programs_failed">Δεν ήταν δυνατή η φόρτωση των προγραμμάτων σας.</string>
+    <string name="programs_favorite">Αγαπημένο</string>
+    <string name="programs_partial">Δεν ήταν δυνατή η ανάγνωση ορισμένων λεπτομερειών των προγραμμάτων σας.</string>
+    <string name="programs_place_device">Άλλη συσκευή</string>
+    <string name="programs_place_enclave">Enclave</string>
+    <string name="programs_place_this_device">Αυτή η συσκευή</string>
+    <string name="programs_row_next_run">Επόμενη εκτέλεση %1$s</string>
+    <string name="programs_row_schedule_paused">Το χρονοδιάγραμμα έχει τεθεί σε παύση</string>
+    <string name="programs_row_spend_today">%1$s σήμερα</string>
+    <string name="programs_section_favorites">Αγαπημένα</string>
+    <string name="programs_section_other">Άλλα προγράμματα</string>
+    <string name="programs_section_recent">Πρόσφατα</string>
+    <string name="programs_section_running">Σε λειτουργία</string>
+    <string name="programs_section_scheduled">Προγραμματισμένα</string>
     <string name="promoted_locations">Προωθούμενες τοποθεσίες</string>
     <string name="provide_intro_bullet_devices">Επιτρέψτε στις συσκευές σας να μοιράζονται το διαδίκτυο μεταξύ τους</string>
     <string name="provide_intro_bullet_people">Μοιραστείτε το διαδίκτυό σας με άλλους ανθρώπους ❤️</string>
@@ -2869,6 +2885,10 @@
     <plurals name="program_status_steps_done">
         <item quantity="one">Ολοκληρώθηκαν %1$s από %2$d βήμα</item>
         <item quantity="other">Ολοκληρώθηκαν %1$s από %2$d βήματα</item>
+    </plurals>
+    <plurals name="programs_row_agents">
+        <item quantity="one">%1$d από %2$d πράκτορα σε λειτουργία</item>
+        <item quantity="other">%1$d από %2$d πράκτορες σε λειτουργία</item>
     </plurals>
     <plurals name="provider_count">
         <item quantity="one">%1$d πάροχος</item>

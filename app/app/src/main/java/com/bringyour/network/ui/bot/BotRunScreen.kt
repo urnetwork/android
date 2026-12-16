@@ -308,7 +308,7 @@ private fun BotPills(
             ) {
                 Text(ui.balanceNanoUsd?.let(::botUsd) ?: "—", style = MaterialTheme.typography.labelMedium, color = OffWhite)
             }
-            // T13's programs: coming until the sdk has Programs() (AN-19)
+            // T13, the programs over the sdk's Programs() (ProgramsPage)
             opens.programs?.let { openPrograms ->
                 BotPill(onClick = openPrograms, icon = { BotPillIcon(Icons.Outlined.AccountTree) }) {
                     Text(stringResource(id = R.string.bot_programs_title), style = MaterialTheme.typography.labelMedium, color = OffWhite)

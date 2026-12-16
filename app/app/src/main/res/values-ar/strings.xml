@@ -1873,6 +1873,22 @@
     <string name="program_status_unavailable">حالة البرنامج غير متاحة</string>
     <string name="program_status_waiting">قيد الانتظار</string>
     <string name="program_status_working">يعمل</string>
+    <string name="programs_actions_coming">فتح برنامج والاستيراد وإجراءات كل برنامج ستتوفر قريبًا.</string>
+    <string name="programs_empty">لا توجد برامج بعد</string>
+    <string name="programs_failed">تعذّر تحميل برامجك.</string>
+    <string name="programs_favorite">مفضّل</string>
+    <string name="programs_partial">تعذّرت قراءة بعض تفاصيل برامجك.</string>
+    <string name="programs_place_device">جهاز آخر</string>
+    <string name="programs_place_enclave">بيئة معزولة</string>
+    <string name="programs_place_this_device">هذا الجهاز</string>
+    <string name="programs_row_next_run">التشغيل التالي %1$s</string>
+    <string name="programs_row_schedule_paused">الجدول متوقف مؤقتًا</string>
+    <string name="programs_row_spend_today">%1$s اليوم</string>
+    <string name="programs_section_favorites">المفضلة</string>
+    <string name="programs_section_other">برامج أخرى</string>
+    <string name="programs_section_recent">الأخيرة</string>
+    <string name="programs_section_running">قيد التشغيل</string>
+    <string name="programs_section_scheduled">مجدولة</string>
     <string name="promoted_locations">المواقع المميزة</string>
     <string name="provide_intro_bullet_devices">اسمح لأجهزتك بمشاركة الإنترنت فيما بينها</string>
     <string name="provide_intro_bullet_people">شارك الإنترنت لديك مع أشخاص آخرين ❤️</string>
@@ -3065,6 +3081,14 @@
         <item quantity="few">المكتمل: %1$s من %2$d خطوات</item>
         <item quantity="many">المكتمل: %1$s من %2$d خطوة</item>
         <item quantity="other">المكتمل: %1$s من %2$d خطوة</item>
+    </plurals>
+    <plurals name="programs_row_agents">
+        <item quantity="zero">الوكلاء العاملون: %1$d من %2$d</item>
+        <item quantity="one">الوكلاء العاملون: %1$d من %2$d</item>
+        <item quantity="two">الوكلاء العاملون: %1$d من %2$d</item>
+        <item quantity="few">الوكلاء العاملون: %1$d من %2$d</item>
+        <item quantity="many">الوكلاء العاملون: %1$d من %2$d</item>
+        <item quantity="other">الوكلاء العاملون: %1$d من %2$d</item>
     </plurals>
     <plurals name="provider_count">
         <item quantity="zero">%1$d مزود</item>

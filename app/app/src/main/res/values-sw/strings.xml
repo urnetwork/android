@@ -1873,6 +1873,22 @@
     <string name="program_status_unavailable">Hali ya programu haipatikani</string>
     <string name="program_status_waiting">Inasubiri</string>
     <string name="program_status_working">Inafanya kazi</string>
+    <string name="programs_actions_coming">Kufungua programu, Kuingiza na vitendo vya kila programu vinakuja hivi karibuni.</string>
+    <string name="programs_empty">Bado hakuna programu</string>
+    <string name="programs_failed">Imeshindwa kupakia programu zako.</string>
+    <string name="programs_favorite">Kipendwa</string>
+    <string name="programs_partial">Baadhi ya maelezo ya programu zako hayakuweza kusomwa.</string>
+    <string name="programs_place_device">Kifaa kingine</string>
+    <string name="programs_place_enclave">Enclave</string>
+    <string name="programs_place_this_device">Kifaa hiki</string>
+    <string name="programs_row_next_run">Uendeshaji ujao %1$s</string>
+    <string name="programs_row_schedule_paused">Ratiba imesitishwa</string>
+    <string name="programs_row_spend_today">%1$s leo</string>
+    <string name="programs_section_favorites">Vipendwa</string>
+    <string name="programs_section_other">Programu nyingine</string>
+    <string name="programs_section_recent">Za hivi karibuni</string>
+    <string name="programs_section_running">Zinazoendeshwa</string>
+    <string name="programs_section_scheduled">Zilizoratibiwa</string>
     <string name="promoted_locations">Maeneo Yaliyopendekezwa</string>
     <string name="provide_intro_bullet_devices">Ruhusu vifaa vyako vishiriki intaneti kati yao</string>
     <string name="provide_intro_bullet_people">Shiriki intaneti yako na watu wengine ❤️</string>
@@ -2869,6 +2885,10 @@
     <plurals name="program_status_steps_done">
         <item quantity="one">Hatua %1$s kati ya %2$d zimekamilika</item>
         <item quantity="other">Hatua %1$s kati ya %2$d zimekamilika</item>
+    </plurals>
+    <plurals name="programs_row_agents">
+        <item quantity="one">Mawakala wanaofanya kazi: %1$d kati ya %2$d</item>
+        <item quantity="other">Mawakala wanaofanya kazi: %1$d kati ya %2$d</item>
     </plurals>
     <plurals name="provider_count">
         <item quantity="one">%1$d mtoa huduma</item>

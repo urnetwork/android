@@ -10,7 +10,7 @@ import org.w3c.dom.Element
 
 /**
  * T9, T10, T2 and T13's entry, read from their sources: the Bot tab routes
- * them, an agent's card (T8) opens a run's session through them, only the
+ * them (T13's page itself is ui/bot/programs), an agent's card (T8) opens a run's session through them, only the
  * list's view model reaches the sdk and only through the Harness T1 opened,
  * Continue is asked from one place, and each word they show is in every
  * catalog the app ships with the English's placeholders.
@@ -82,7 +82,8 @@ class BotSessionsWiringTest {
     private fun uses(kind: String): Set<String> =
         sessionsSources.flatMap { Regex("""R\.$kind\.(\w+)""").findAll(it.readText()).map { m -> m.groupValues[1] } }.toSet()
 
-    private fun ownWord(id: String) = id.startsWith("bot_sessions_") || id.startsWith("bot_harnesses_") || id.startsWith("bot_programs_")
+    // T13's words are its own page's (ui/bot/programs, ProgramsWiringTest); its route stays registered here
+    private fun ownWord(id: String) = id.startsWith("bot_sessions_") || id.startsWith("bot_harnesses_")
 
     @Test
     fun everyWordOfTheSessionsIsInEveryCatalogWithItsPlaceholders() {
