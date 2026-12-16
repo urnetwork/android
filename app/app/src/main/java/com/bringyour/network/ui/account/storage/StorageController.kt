@@ -1,5 +1,7 @@
 package com.bringyour.network.ui.account.storage
 
+import com.bringyour.network.sidecar.SidecarAnswer
+
 /*
  * Account › Storage's seam (DESIGN-UI ST1 to ST18; DESIGN §18.5's Storage(),
  * owner decision 816; D-SDK-33, D-SDK-34, D-SDK-40): the storage as the sdk's
@@ -7,8 +9,9 @@ package com.bringyour.network.ui.account.storage
  * and its tests load nothing of the sdk (ANDROID-UI.md 1.4). The screens draw
  * what it reports and nothing more: no count, size or name here is ever made
  * up, and a part the sdk could not read is drawn as unread, never as empty.
- * The sdk's Storage() is storage-sdk's (AN-16); until the app's AAR carries
- * it the controller is [ComingStorageController].
+ * [SdkStorageController] is the controller over the sdk's Storage()
+ * (storage-sdk, landed 2026-12-16); [ComingStorageController] answers where
+ * an app has none.
  */
 
 /** Where a network's content lives (§5.4's SidecarStorageState.Mode). */
@@ -288,6 +291,21 @@ internal class ComingStorageController : StorageController {
 
 // the refusal's code where the sdk offers no Storage() (AN-16)
 internal const val STORAGE_NOT_BUILT = "not_built"
+
+// the refusal's code where the Sidecar holds no Storage() now: closed, or evs not running yet
+internal const val STORAGE_UNAVAILABLE = "UNAVAILABLE"
+
+/**
+ * An act's answer, from the sdk's SidecarResult as [SidecarAnswers] reads it.
+ * Storage()'s acts are the person's own Confirm acts (D-CORE-13), which answer
+ * done or refused; an approval or cosigns answer is no outcome they have, so
+ * it is drawn as a refusal, never as done.
+ */
+internal fun storageAnswerOf(answer: SidecarAnswer): StorageAnswer = when (answer) {
+    is SidecarAnswer.Done -> StorageAnswer.Done
+    is SidecarAnswer.Refused -> StorageAnswer.Refused(answer.code, answer.message)
+    is SidecarAnswer.ApprovalPending, is SidecarAnswer.CosignsPending -> StorageAnswer.Refused(STORAGE_UNAVAILABLE, "")
+}
 
 // SetCacheCap's count for the host class's default: 2 GiB on phones (ST4)
 internal const val STORAGE_CACHE_CAP_DEFAULT = -1L

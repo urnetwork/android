@@ -73,9 +73,9 @@ interface StorageBarSource {
 }
 
 /**
- * The shell's source: no Storage() to read, so no bar, never a made-up count
- * of repos or bytes. A source over Storage() takes its place once the app's
- * AAR carries Storage() (storage-sdk; AN-16).
+ * A source with no Storage() to read, so no bar, never a made-up count of
+ * repos or bytes. The app binds ui/account/storage's SdkStorageBarSource
+ * (sidecar/SidecarModule.kt).
  */
 @Singleton
 class NoStorageBarSource @Inject constructor() : StorageBarSource {

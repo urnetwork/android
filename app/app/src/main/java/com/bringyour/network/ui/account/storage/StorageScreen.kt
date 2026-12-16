@@ -58,9 +58,9 @@ import com.bringyour.network.ui.theme.URNetworkTheme
 /**
  * Account › Storage (ST3): where the network's data lives, the quiet sync
  * status (ST2), "Storage full" (ST2), this device's part with its cap or its
- * cache (ST4), and a phone island's backup switch (Q-UI-72). While the sdk
- * offers no Storage() the screen is its area's coming state (AN-16). Not yet
- * here: Choose a store indexer (ST6), Export (ST5) and Import (ST16), Paired
+ * cache (ST4), and a phone island's backup switch (Q-UI-72), over the sdk's
+ * Storage(); a controller that answers Coming draws the area's coming state.
+ * Not yet here: Choose a store indexer (ST6), Export (ST5) and Import (ST16), Paired
  * devices (ST18), the repos by size with Keep offline, a grace's days and
  * Move now (ST14), an enclave's countdown (ST17) and the cap editor (ST4).
  */
