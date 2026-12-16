@@ -88,7 +88,7 @@ internal object ProgramsJson {
             ProgramsSection.OTHER to view.all,
         ).mapNotNull { (section, rows) ->
             val taken = rows.orEmpty().mapNotNull { row ->
-                val program = row(row) ?: return@mapNotNull null
+                val program = rowOf(row) ?: return@mapNotNull null
                 if (!seen.add(program.programId)) return@mapNotNull null
                 if (withStatus) {
                     statuses[program.programId] = row.status?.let { status(it) }
@@ -144,7 +144,7 @@ internal object ProgramsJson {
         ended = progress.text("ended"),
     )
 
-    private fun row(row: Row): ProgramRow? {
+    private fun rowOf(row: Row): ProgramRow? {
         val programId = row.id?.takeIf(::validId) ?: return null
         val name = row.name?.let(::botSanitize)?.takeIf { it.isNotBlank() } ?: return null
         val running = row.agentsRunning?.takeIf { it >= 0 } ?: return null
