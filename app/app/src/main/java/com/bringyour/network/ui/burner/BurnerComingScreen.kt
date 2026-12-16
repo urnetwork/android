@@ -2,6 +2,7 @@ package com.bringyour.network.ui.burner
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
@@ -36,13 +37,15 @@ import com.bringyour.network.ui.theme.URNetworkTheme
  * A Burner screen that is not built yet, as ui/shell/ComingScreen.kt draws an
  * area: its name, which address or category it is for, that it is coming, and
  * one line on what it will do. Nothing on it looks like data or like a
- * control that should work.
+ * control that should work. [built] draws, under that line, a part of the
+ * screen that is built (B10's In your own cloud).
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 internal fun BurnerComingScreen(
     route: BurnerRoute,
     onBack: () -> Unit,
+    built: @Composable ColumnScope.() -> Unit = {},
 ) {
     // a screen that is built draws itself
     val coming = burnerComing(route) ?: return
@@ -98,6 +101,7 @@ internal fun BurnerComingScreen(
                 style = MaterialTheme.typography.bodyLarge,
                 color = TextMuted,
             )
+            built()
         }
     }
 }

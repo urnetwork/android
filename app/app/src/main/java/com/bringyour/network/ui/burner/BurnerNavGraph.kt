@@ -14,6 +14,7 @@ import androidx.navigation.compose.composable
 import androidx.navigation.toRoute
 import com.bringyour.network.ui.NavigationAnimations
 import com.bringyour.network.ui.Route
+import com.bringyour.network.ui.account.cloud.CloudEntry
 import com.bringyour.network.ui.burner.compose.BurnerComposePlace
 import com.bringyour.network.ui.burner.compose.BurnerComposeScreen
 import com.bringyour.network.ui.burner.compose.BurnerOutboxScreen
@@ -130,6 +131,11 @@ internal fun NavGraphBuilder.burnerScreens(
             onBack = {
                 if (navController.currentBackStackEntry === entry) {
                     navController.popBackStack<BurnerRoute.Indexer>(inclusive = true)
+                }
+            },
+            onOwnCloud = {
+                if (navController.currentBackStackEntry === entry) {
+                    navController.navigate(Route.CloudSetup(CloudEntry.INDEXER.name))
                 }
             },
         )

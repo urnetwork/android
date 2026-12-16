@@ -10,9 +10,11 @@ import java.util.Collections
 import java.util.concurrent.atomic.AtomicBoolean
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+import kotlinx.serialization.builtins.ListSerializer
+import kotlinx.serialization.json.JsonArray
+import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.boolean
-import kotlinx.serialization.json.longOrNull
 
 /** One read-only visit. Its owner retires it permanently on a change of device,
  * member, network or capability and hides the page on the main thread. */
@@ -22,27 +24,19 @@ internal interface CloudSetupController {
     fun clouds(answer: (String?) -> Unit)
 }
 
+/** Where CL1 was opened from (D-UI-10): B10's indexer setup, ST6's store indexer, T3's remote harness. */
 internal enum class CloudEntry { INDEXER, STORE, AGENTS }
 internal enum class CloudProvider { GOOGLE, AWS }
 internal enum class CloudKind { INDEXER, INDEXER_ENCLAVE, AGENTS_ENCLAVE }
-internal enum class CloudChip { NONE, TDX, SEV_SNP }
 
-internal data class CloudMachine(
-    val kind: CloudKind,
-    val region: String,
-    val size: String,
-    val chip: CloudChip,
-    val defaultDiskByteCount: Long,
-    val canStore: Boolean,
-)
+/** A kind a cloud makes here, with the regions it runs in, in the sdk's order. */
+internal data class CloudKindOffer(val kind: CloudKind, val regions: List<String>)
 
-// Account and access belong only to the device that answered this listing.
+/** What one cloud offers this entry (CL1). No account, credential, plan or price is part of the listing. */
 internal class CloudRow(
     val provider: CloudProvider,
-    val account: String?,
-    val signedIn: Boolean,
-    val hasCredential: Boolean,
-    val machines: List<CloudMachine>,
+    val kinds: List<CloudKindOffer>,
+    val shapes: List<String>,
 )
 
 internal sealed interface CloudSetupUi {
@@ -51,14 +45,14 @@ internal sealed interface CloudSetupUi {
     data object Unavailable : CloudSetupUi
     data object Empty : CloudSetupUi
     class Refused(val answer: SidecarAnswer.Refused) : CloudSetupUi
-    class Pending(val approvalId: String) : CloudSetupUi
     class Choices(val rows: List<CloudRow>) : CloudSetupUi
 }
 
+/** The page a row leads to: Google's sign-in disclosure (CL2), or on AWS, which signs in only at Create, the machine (CL4). */
 internal enum class CloudNext { GOOGLE_DISCLOSURE, MACHINE_CHOICES }
 
-/** CL1. Only the callback runs off the main thread. The production routes
- * stay on Coming until a member-bound mobile Clouds read is available. */
+/** CL1. Only the callback runs off the main thread. A route without a
+ * member-bound CloudSetup().Clouds read stays on Coming. */
 internal class CloudSetupScreenModel(private val post: (() -> Unit) -> Unit) {
     private class Visit(val controller: CloudSetupController)
 
@@ -94,118 +88,106 @@ internal class CloudSetupScreenModel(private val post: (() -> Unit) -> Unit) {
         }
     }
 
-    // A choice of next page only. A retained key cannot sign in to create a
-    // machine. AWS waits for explicit quick-create much later in setup.
+    // A choice of next page only: Google always signs in on this device first
+    // (no kept key makes anything new); AWS waits for its quick-create at Create.
     fun next(row: CloudRow): CloudNext? {
         val choices = ui as? CloudSetupUi.Choices ?: return null
         if (choices.rows.none { it === row }) return null
-        return if (row.provider == CloudProvider.GOOGLE && !row.signedIn) {
-            CloudNext.GOOGLE_DISCLOSURE
-        } else {
-            CloudNext.MACHINE_CHOICES
+        return when (row.provider) {
+            CloudProvider.GOOGLE -> CloudNext.GOOGLE_DISCLOSURE
+            CloudProvider.AWS -> CloudNext.MACHINE_CHOICES
         }
     }
 }
 
-private fun cloudChoices(entry: CloudEntry, text: String?): CloudSetupUi {
+// AWS's enclaves run in US East (Ohio) and Europe (Ireland) alone (DESIGN-COMPUTE §11.3), as CL1 says.
+private val awsEnclaveRegions = setOf("us-east-2", "eu-west-1")
+
+/**
+ * The sdk's answer as cloudListingText copied it: Clouds' Data, a JSON array
+ * of the wizard's offers (sdk testdata/app/cloud), or the refusal's
+ * {"ok": false, "code", "message"}. Anything else, or an offer out of shape,
+ * is Unavailable, never an empty or partial list.
+ */
+internal fun cloudChoices(entry: CloudEntry, text: String?): CloudSetupUi {
     if (text == null) return CloudSetupUi.Unavailable
-    return when (val answer = SidecarAnswers.ofJson(text)) {
-        is SidecarAnswer.ApprovalPending -> CloudSetupUi.Pending(answer.approvalId)
-        is SidecarAnswer.Refused -> if (answer.code == SidecarAnswers.CODE_MALFORMED_ANSWER) {
-            CloudSetupUi.Unavailable
-        } else {
+    val parsed = runCatching { SidecarJson.parseToJsonElement(text) }.getOrNull() ?: return CloudSetupUi.Unavailable
+    if (parsed is JsonObject) {
+        val answer = SidecarAnswers.ofJson(text)
+        return if (answer is SidecarAnswer.Refused && answer.code != SidecarAnswers.CODE_MALFORMED_ANSWER) {
             CloudSetupUi.Refused(answer)
-        }
-        is SidecarAnswer.CosignsPending -> CloudSetupUi.Unavailable
-        is SidecarAnswer.Done -> try {
-            val reply = SidecarJson.decodeFromString<CloudReply>(answer.value)
-            val seen = mutableSetOf<CloudProvider>()
-            val rows = reply.clouds.mapNotNull {
-                val provider = when (it.cloud) {
-                    "gcp" -> CloudProvider.GOOGLE
-                    "aws" -> CloudProvider.AWS
-                    else -> return CloudSetupUi.Unavailable
-                }
-                require(seen.add(provider))
-                it.row(provider, entry)
-            }
-            if (rows.isEmpty()) CloudSetupUi.Empty else CloudSetupUi.Choices(Collections.unmodifiableList(rows))
-        } catch (_: IllegalArgumentException) {
+        } else {
+            // a read waits on no approval, and answers its offers only as an array
             CloudSetupUi.Unavailable
         }
     }
-}
-
-// The public fields of TestSidecarCloudsSyntheticNativeReply. No plan,
-// credential, session or price is part of the listing.
-@Serializable
-private class CloudReply(val clouds: List<CloudListing>)
-
-@Serializable
-private class CloudListing(
-    val cloud: String,
-    val account: String,
-    @SerialName("signed_in") val signedIn: JsonPrimitive,
-    @SerialName("has_credential") val hasCredential: JsonPrimitive,
-    val choices: List<CloudChoice>,
-) {
-    fun row(provider: CloudProvider, entry: CloudEntry): CloudRow? {
-        val live = signedIn.flag()
-        val kept = hasCredential.flag()
-        require(!live || provider == CloudProvider.GOOGLE)
-        require(account.isNotEmpty() == (live || kept))
-        if (account.isNotEmpty()) require(account.validLabel())
-        require(choices.isNotEmpty())
-        val keys = mutableSetOf<Triple<CloudKind, String, String>>()
-        val machines = choices.map { choice ->
-            val machine = choice.machine(provider)
-            require(keys.add(Triple(machine.kind, machine.region, machine.size)))
-            machine
-        }.filter { machine ->
-            when (entry) {
-                CloudEntry.INDEXER -> machine.kind != CloudKind.AGENTS_ENCLAVE
-                CloudEntry.STORE -> machine.canStore
-                CloudEntry.AGENTS -> machine.kind == CloudKind.AGENTS_ENCLAVE
+    if (parsed !is JsonArray) return CloudSetupUi.Unavailable
+    return try {
+        val offers = SidecarJson.decodeFromJsonElement(ListSerializer(CloudOfferWire.serializer()), parsed)
+        val seen = mutableSetOf<CloudProvider>()
+        val rows = offers.mapNotNull { offer ->
+            val provider = when (offer.cloud) {
+                "gcp" -> CloudProvider.GOOGLE
+                "aws" -> CloudProvider.AWS
+                else -> throw IllegalArgumentException()
             }
-        }.sortedByDescending { it.chip == CloudChip.TDX }
-        if (machines.isEmpty()) return null
-        return CloudRow(provider, account.ifEmpty { null }, live, kept, Collections.unmodifiableList(machines))
+            require(seen.add(provider))
+            offer.row(provider, entry)
+        }.sortedBy { it.provider.ordinal }
+        if (rows.isEmpty()) CloudSetupUi.Empty else CloudSetupUi.Choices(Collections.unmodifiableList(rows))
+    } catch (_: IllegalArgumentException) {
+        // kotlinx's SerializationException is one too
+        CloudSetupUi.Unavailable
     }
 }
 
+// The sdk's sidecar.CloudOffer, as Clouds marshals it.
 @Serializable
-private class CloudChoice(
-    val kind: String,
-    val region: String,
-    val size: String,
-    val confidential: String,
-    @SerialName("default_disk_byte_count") val disk: JsonPrimitive,
-    @SerialName("can_store") val canStore: JsonPrimitive,
+private class CloudOfferWire(
+    val cloud: String,
+    val kinds: List<String>,
+    @SerialName("kind_regions") val kindRegions: Map<String, List<String>>,
+    val shapes: List<String>,
+    @SerialName("sign_in") val signIn: JsonPrimitive,
 ) {
-    fun machine(provider: CloudProvider): CloudMachine {
-        require(region.validLabel() && size.validLabel())
-        val bytes = requireNotNull(disk.longOrNull)
-        require(!disk.isString && bytes > 0 && disk.content == bytes.toString())
-        val store = canStore.flag()
-        val type = when (kind) {
-            "indexer" -> CloudKind.INDEXER
-            "indexer_enclave" -> CloudKind.INDEXER_ENCLAVE
-            "agents_enclave" -> CloudKind.AGENTS_ENCLAVE
-            else -> throw IllegalArgumentException()
+    // The offer is checked whole before the entry's filter, so a malformed
+    // kind the entry does not show still refuses the listing.
+    fun row(provider: CloudProvider, entry: CloudEntry): CloudRow? {
+        val signsIn = signIn.flag()
+        val offered = kinds.map(::cloudKindOf)
+        require(offered.toSet().size == offered.size)
+        val regions = kindRegions.entries.associate { (name, list) ->
+            require(list.all { it.validLabel() } && list.toSet().size == list.size)
+            cloudKindOf(name) to list
         }
-        val chip = when (confidential) {
-            "" -> CloudChip.NONE
-            "tdx" -> CloudChip.TDX
-            "sev-snp" -> CloudChip.SEV_SNP
-            else -> throw IllegalArgumentException()
+        require(shapes.all { it.validLabel() } && shapes.toSet().size == shapes.size)
+        if (provider == CloudProvider.AWS) {
+            for (kind in listOf(CloudKind.INDEXER_ENCLAVE, CloudKind.AGENTS_ENCLAVE)) {
+                require(awsEnclaveRegions.containsAll(regions[kind].orEmpty()))
+            }
         }
-        require(!store || type != CloudKind.AGENTS_ENCLAVE)
-        require((type == CloudKind.INDEXER) == (chip == CloudChip.NONE))
-        if (provider == CloudProvider.AWS && chip != CloudChip.NONE) {
-            require(chip == CloudChip.SEV_SNP && (region == "us-east-2" || region == "eu-west-1"))
+        // no Google path starts without this device's own sign-in (CL2)
+        if (provider == CloudProvider.GOOGLE && !signsIn) return null
+        if (shapes.isEmpty()) return null
+        val shown = offered.filter { kind ->
+            when (entry) {
+                CloudEntry.INDEXER, CloudEntry.STORE -> kind != CloudKind.AGENTS_ENCLAVE
+                CloudEntry.AGENTS -> kind == CloudKind.AGENTS_ENCLAVE
+            }
+        }.sortedBy { it.ordinal }.mapNotNull { kind ->
+            // a kind with no region runs nowhere
+            regions[kind]?.takeIf { it.isNotEmpty() }?.let { CloudKindOffer(kind, Collections.unmodifiableList(it)) }
         }
-        return CloudMachine(type, region, size, chip, bytes, store)
+        if (shown.isEmpty()) return null
+        return CloudRow(provider, Collections.unmodifiableList(shown), Collections.unmodifiableList(shapes))
     }
+}
+
+private fun cloudKindOf(name: String): CloudKind = when (name) {
+    "indexer" -> CloudKind.INDEXER
+    "indexer_enclave" -> CloudKind.INDEXER_ENCLAVE
+    "agents_enclave" -> CloudKind.AGENTS_ENCLAVE
+    else -> throw IllegalArgumentException()
 }
 
 private fun String.validLabel() = isNotEmpty() && trim() == this && none { it.isISOControl() }

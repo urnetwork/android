@@ -136,6 +136,8 @@ import com.bringyour.network.ui.account.ShareExtendersScreen
 import com.bringyour.network.ui.account.bridge.BridgeScreen
 import com.bringyour.network.ui.account.connected.ConnectedAppsScreen
 import com.bringyour.network.ui.account.plans.PlansScreen
+import com.bringyour.network.ui.account.cloud.CloudEntry
+import com.bringyour.network.ui.account.cloud.CloudSetupScreen
 import com.bringyour.network.ui.account.storage.StorageScreen
 import com.bringyour.network.ui.components.ProSunglassesFlight
 import com.bringyour.network.ui.components.proFlightPixelation
@@ -2294,6 +2296,23 @@ fun MainNavContent(
                     popExitTransition = NavigationAnimations.popExitTransition()
                 ) {
                     StorageScreen(viewModel = hiltViewModel(), onBack = { navController.popBackStack() })
+                }
+                composable<Route.CloudSetup>(
+                    enterTransition = NavigationAnimations.enterTransition(),
+                    exitTransition = NavigationAnimations.exitTransition(),
+                    popEnterTransition = NavigationAnimations.popEnterTransition(),
+                    popExitTransition = NavigationAnimations.popExitTransition()
+                ) { entry ->
+                    val opened = CloudEntry.entries.firstOrNull { it.name == entry.toRoute<Route.CloudSetup>().entry }
+                    if (sidecarShell && opened != null) {
+                        CloudSetupScreen(
+                            viewModel = hiltViewModel(),
+                            entry = opened,
+                            onBack = { navController.popBackStack() },
+                        )
+                    } else {
+                        LaunchedEffect(navController) { navController.popBackStack() }
+                    }
                 }
                 composable<Route.Plans>(
                     enterTransition = NavigationAnimations.enterTransition(),

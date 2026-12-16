@@ -1,0 +1,64 @@
+[
+  {
+    "cloud": "aws",
+    "kinds": [
+      "indexer",
+      "indexer_enclave",
+      "agents_enclave"
+    ],
+    "kind_regions": {
+      "agents_enclave": [
+        "us-east-2",
+        "eu-west-1"
+      ],
+      "indexer": [
+        "us-east-2",
+        "eu-west-1"
+      ],
+      "indexer_enclave": [
+        "us-east-2",
+        "eu-west-1"
+      ]
+    },
+    "shapes": [
+      "cpu-2",
+      "cpu-4",
+      "cpu-8"
+    ],
+    "sign_in": true
+  },
+  {
+    "cloud": "gcp",
+    "kinds": [
+      "indexer",
+      "indexer_enclave",
+      "agents_enclave"
+    ],
+    "kind_regions": {
+      "agents_enclave": [
+        "us-central1",
+        "europe-west3",
+        "europe-west4",
+        "asia-southeast1"
+      ],
+      "indexer": [
+        "us-central1",
+        "europe-west3",
+        "europe-west4",
+        "asia-southeast1"
+      ],
+      "indexer_enclave": [
+        "us-central1",
+        "europe-west3",
+        "europe-west4",
+        "asia-southeast1"
+      ]
+    },
+    "shapes": [
+      "cpu-2",
+      "cpu-4",
+      "cpu-8"
+    ],
+    "sign_in": true
+  }
+]

@@ -8,6 +8,8 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
@@ -42,6 +44,7 @@ import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.bringyour.network.R
 import com.bringyour.network.sidecar.sidecarStateWords
+import com.bringyour.network.ui.account.cloud.CloudSetupEntry
 import com.bringyour.network.ui.burner.BurnerComingScreen
 import com.bringyour.network.ui.burner.BurnerIndexerState
 import com.bringyour.network.ui.burner.BurnerRoute
@@ -56,6 +59,8 @@ import com.bringyour.network.ui.theme.TopBarTitleTextStyle
 internal fun BurnerIndexerStatusScreen(
     viewModel: BurnerIndexerStatusViewModel,
     onBack: () -> Unit,
+    // B10's In your own cloud, which opens the cloud setup wizard (CL1)
+    onOwnCloud: (() -> Unit)? = null,
 ) {
     val status by viewModel.status.collectAsStateWithLifecycle()
     LifecycleResumeEffect(viewModel) {
@@ -65,7 +70,12 @@ internal fun BurnerIndexerStatusScreen(
 
     val current = status
     if (current == BurnerIndexerStatus.Setup) {
-        BurnerComingScreen(route = BurnerRoute.Indexer, onBack = onBack)
+        BurnerComingScreen(route = BurnerRoute.Indexer, onBack = onBack) {
+            if (onOwnCloud != null) {
+                Spacer(modifier = Modifier.height(24.dp))
+                CloudSetupEntry(onOpen = onOwnCloud)
+            }
+        }
         return
     }
 
