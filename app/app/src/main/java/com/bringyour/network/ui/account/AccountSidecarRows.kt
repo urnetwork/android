@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Apps
+import androidx.compose.material.icons.outlined.CardMembership
 import androidx.compose.material.icons.outlined.Groups
 import androidx.compose.material.icons.outlined.Hub
 import androidx.compose.material.icons.outlined.Leaderboard
@@ -36,7 +37,7 @@ import com.bringyour.network.ui.theme.URNetworkTheme
 
 /**
  * The rows the five-tab shell adds at the top of Account's list (A1; the
- * mockup's order, then A5 and ST3): Leaderboard, moved in from the tab bar
+ * mockup's order, then A5, A6 and ST3): Leaderboard, moved in from the tab bar
  * and opening today's screen (A2), then the areas the sdk does not serve the
  * app yet, each opening its coming screen. Shown only while the sidecar gate
  * is open; today's list is unchanged below them.
@@ -52,6 +53,7 @@ enum class AccountSidecarRow(
     TEAM(Route.Team, R.string.account_team, SidecarArea.TEAM),
     BRIDGE(Route.Bridge, R.string.account_bridge, SidecarArea.BRIDGE),
     CONNECTED_APPS(Route.ConnectedApps, R.string.account_connected_apps, SidecarArea.CONNECTED_APPS),
+    PLANS(Route.Plans, R.string.account_plans, SidecarArea.PLANS),
     STORAGE(Route.Storage, R.string.account_storage, SidecarArea.STORAGE),
 }
 
@@ -104,6 +106,7 @@ fun AccountSidecarRows(
                 AccountSidecarRow.TEAM -> Icons.Outlined.Groups
                 AccountSidecarRow.BRIDGE -> Icons.Outlined.Hub
                 AccountSidecarRow.CONNECTED_APPS -> Icons.Outlined.Apps
+                AccountSidecarRow.PLANS -> Icons.Outlined.CardMembership
                 AccountSidecarRow.STORAGE -> Icons.Outlined.Storage
             },
             text = stringResource(id = row.titleId),
