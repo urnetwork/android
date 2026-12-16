@@ -1,0 +1,12 @@
+{
+  "v": 1,
+  "ok": true,
+  "status": {
+    "enabled": false,
+    "receiving": false,
+    "listening": false,
+    "serving": false,
+    "mail_indexer": false,
+    "mail_indexer_known": false
+  }
+}

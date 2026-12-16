@@ -1,0 +1,10 @@
+{
+  "v": 1,
+  "refusal": "secret_warned",
+  "detail": "secret_warned: github-pat at byte 12 of the text",
+  "refused": {
+    "code": "secret_warned",
+    "secret_class": "github-pat",
+    "secret_offset": 12
+  }
+}

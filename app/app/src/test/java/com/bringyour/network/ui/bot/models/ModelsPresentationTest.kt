@@ -104,6 +104,31 @@ class ModelsPresentationTest {
     }
 
     @Test
+    fun aPlansModelsShowUnderTheirCompanysPlanAfterTheRest() {
+        val gpt = entry("chatgpt-gpt-6-high", ModelKind.PLAN, "none").copy(provider = "chatgpt")
+        val gptLow = entry("chatgpt-gpt-6-low", ModelKind.PLAN, "none").copy(provider = "chatgpt")
+        val grok = entry("grok-grok-5-high", ModelKind.PLAN, "none").copy(provider = "grok")
+        val withPlans = listOf(grok, gemma, gpt, kimi, gptLow)
+        // §30.7: beside the rest, one section a company, in the catalog's order
+        assertEquals(
+            listOf(
+                ModelKind.LOCAL to listOf(gemma),
+                ModelKind.DIRECT to listOf(kimi),
+                ModelKind.PLAN to listOf(grok),
+                ModelKind.PLAN to listOf(gpt, gptLow),
+            ),
+            modelsSections(withPlans, ModelsMode.ALL),
+        )
+        // a plan's calls leave the device for the company's host, so they show with the direct ones, never as local or TEE
+        assertEquals(listOf(grok, gpt, kimi, gptLow), modelsInMode(withPlans, ModelsMode.DIRECT))
+        assertEquals(listOf(gemma), modelsInMode(withPlans, ModelsMode.LOCAL))
+        assertEquals(listOf<ModelEntry>(), modelsInMode(withPlans, ModelsMode.TEE))
+        assertEquals("ChatGPT", modelsPlanName("chatgpt"))
+        assertEquals("Grok", modelsPlanName("grok"))
+        assertEquals("later", modelsPlanName("later"))
+    }
+
+    @Test
     fun aModelIsFoundByItsNameAliasOrAnyNameAndRunsAtAnEffort() {
         assertEquals(qwen, modelsEntryOf(entries, "chutes-qwen3.8-27b-low"))
         assertEquals(qwen, modelsEntryOf(entries, "qwen3.8-27b"))

@@ -50,16 +50,30 @@ internal fun modelsInMode(entries: List<ModelEntry>, mode: ModelsMode): List<Mod
     ModelsMode.ALL -> entries
     ModelsMode.LOCAL -> entries.filter { it.kind == ModelKind.LOCAL }
     ModelsMode.TEE -> entries.filter { it.kind == ModelKind.TEE }
-    ModelsMode.DIRECT -> entries.filter { it.kind == ModelKind.DIRECT || it.kind == ModelKind.OTHER }
+    // a plan's models leave the device for the company's own host, as direct ones do (§30.7)
+    ModelsMode.DIRECT -> entries.filter { it.kind == ModelKind.DIRECT || it.kind == ModelKind.OTHER || it.kind == ModelKind.PLAN }
 }
 
-/** The sections mode shows, each kind's entries apart, local first, then TEE, then direct. */
+/**
+ * The sections mode shows, each kind's entries apart, local first, then TEE,
+ * then direct, then each plan's own, one section a company, in the catalog's
+ * order (§30.7: "your ChatGPT plan", "your Grok plan").
+ */
 internal fun modelsSections(entries: List<ModelEntry>, mode: ModelsMode): List<Pair<ModelKind, List<ModelEntry>>> {
     val shown = modelsInMode(entries, mode)
-    return listOf(ModelKind.LOCAL, ModelKind.TEE, ModelKind.DIRECT).mapNotNull { kind ->
+    val kinds = listOf(ModelKind.LOCAL, ModelKind.TEE, ModelKind.DIRECT).mapNotNull { kind ->
         val inKind = shown.filter { it.kind == kind || kind == ModelKind.DIRECT && it.kind == ModelKind.OTHER }
         if (inKind.isEmpty()) null else kind to inKind
     }
+    val plans = shown.filter { it.kind == ModelKind.PLAN }.groupBy { it.provider }.values.map { ModelKind.PLAN to it }
+    return kinds + plans
+}
+
+/** A plan's company as its section names it: ChatGPT for chatgpt, Grok for grok, else the provider as written. */
+internal fun modelsPlanName(provider: String): String = when (provider) {
+    "chatgpt" -> "ChatGPT"
+    "grok" -> "Grok"
+    else -> provider
 }
 
 /** The entry whose names hold model, null for none. */

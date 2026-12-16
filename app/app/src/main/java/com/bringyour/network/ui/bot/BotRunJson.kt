@@ -1,6 +1,7 @@
 package com.bringyour.network.ui.bot
 
 import com.bringyour.network.sidecar.SidecarJson
+import com.bringyour.network.sidecar.checkedSidecarReply
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.decodeFromString
 import kotlinx.serialization.Serializable
@@ -71,7 +72,7 @@ internal object BotRunJson {
 
     /** Disclosures(). */
     fun disclosures(json: String): List<BotDisclosure> =
-        SidecarJson.decodeFromString<DisclosuresJson>(json).disclosures.map {
+        SidecarJson.decodeFromString<DisclosuresJson>(checkedSidecarReply(json)).disclosures.map {
             BotDisclosure(
                 id = it.id,
                 version = it.version,

@@ -45,11 +45,26 @@ class SupportWiringTest {
     }
 
     @Test
-    fun onlyTheTwoViewModelsReachTheSdk() {
+    fun onlyTheTwoViewModelsAndTheWakeSurfaceReachTheSdk() {
         val reaching = supportFiles
             .filter { Regex("""com\.bringyour\.sdk\.\w""").containsMatchIn(it.readText()) }
             .map { it.name }
-        assertEquals(listOf("SupportNoticesViewModel.kt", "SupportViewModel.kt"), reaching)
+        assertEquals(listOf("SdkSupportWakeSurface.kt", "SupportNoticesViewModel.kt", "SupportViewModel.kt"), reaching)
+    }
+
+    @Test
+    fun aWakesCallsAreTheSdksOnTheSurfacesWorker() {
+        // a vendor wake's Support (android-ui-push): SupportWakeHandler, which
+        // names no sdk type, asks this surface to listen and then to wake
+        val surface = source("ui/support/SdkSupportWakeSurface.kt")
+        for (call in listOf("override fun listen(", "override fun wake(", "override fun close(")) {
+            assertTrue(call, between(surface, call, "\n    }\n").contains("worker.executeOrDrop {"))
+        }
+        assertTrue(between(surface, "override fun listen(", "\n    }\n").contains("sidecar.support().addNotificationListener("))
+        assertTrue(between(surface, "override fun wake(", "\n    }\n").contains("sidecar.support().wake { result, error ->"))
+        // a listener of the sdk's never throws back across the binding
+        assertTrue(surface.contains("runCatching { json?.let { SupportJson.notification(it) }?.let(onNotification) }"))
+        assertFalse(Regex("""com\.bringyour\.sdk\.\w""").containsMatchIn(source("ui/support/SupportWakeHandler.kt")))
     }
 
     @Test

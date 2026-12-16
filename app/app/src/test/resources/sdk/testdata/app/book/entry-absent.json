@@ -1,0 +1,6 @@
+{
+  "v": 1,
+  "ok": false,
+  "code": "MAIL_INVALID",
+  "message": "mail vault: no such entry"
+}

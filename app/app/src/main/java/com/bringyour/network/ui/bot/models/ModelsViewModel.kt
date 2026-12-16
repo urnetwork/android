@@ -9,6 +9,9 @@ import com.bringyour.network.sidecar.SidecarSubs
 import com.bringyour.network.sidecar.executeOrDrop
 import com.bringyour.network.sidecar.sidecarSurfaceRuns
 import com.bringyour.network.ui.bot.BotRead
+import com.bringyour.network.ui.bot.exits.ComingModelExitsController
+import com.bringyour.network.ui.bot.exits.ModelExitsController
+import com.bringyour.network.ui.bot.exits.ModelExitsScreenModel
 import com.bringyour.sdk.Sidecar
 import com.bringyour.sdk.SidecarModels
 import com.bringyour.sdk.SidecarModelsListener
@@ -36,7 +39,13 @@ class ModelsViewModel @Inject constructor(
 
     internal val model = ModelsScreenModel(post = { block -> viewModelScope.launch { block() } }, settings = ModelsScreenSettings.default())
 
+    // T24's sheet: the ways stay coming until the sdk lists them (AN-132), the saved way shows from the models key
+    internal val exits = ModelExitsScreenModel(post = { block -> viewModelScope.launch { block() } })
+
     private var bound: SdkModelsController? = null
+    private var boundExits: ModelExitsController? = null
+    // the models' binding the sheet's controller belongs to
+    private var boundModels: SdkModelsController? = null
 
     init {
         viewModelScope.launch {
@@ -63,6 +72,7 @@ class ModelsViewModel @Inject constructor(
                 bound = null
             }
             model.setTarget(target, bound)
+            bindExits(null)
             return
         }
         val held = bound
@@ -75,10 +85,26 @@ class ModelsViewModel @Inject constructor(
             }
         }
         model.setTarget(target, bound)
+        bindExits(bound)
+    }
+
+    // the sheet follows the models' binding: a new sign-in or Sidecar closes it
+    private fun bindExits(models: SdkModelsController?) {
+        if (models == null) {
+            boundExits?.close()
+            boundExits = null
+        } else if (boundExits == null || boundModels !== models) {
+            boundExits?.close()
+            boundExits = ComingModelExitsController()
+        }
+        boundModels = models
+        exits.setTarget(boundExits)
     }
 
     override fun onCleared() {
         model.close()
+        exits.close()
+        boundExits?.close()
         bound?.close()
         worker.shutdown()
         super.onCleared()

@@ -3,6 +3,7 @@ package com.bringyour.network.ui.burner.group
 import com.bringyour.network.sidecar.SidecarAnswer
 import com.bringyour.network.sidecar.SidecarAnswers
 import com.bringyour.network.sidecar.SidecarJson
+import com.bringyour.network.sidecar.checkedSidecarReply
 import com.bringyour.network.ui.burner.BurnerFailure
 import com.bringyour.network.ui.burner.BurnerRead
 import kotlinx.serialization.SerialName
@@ -51,6 +52,8 @@ internal object BurnerGroupJson {
     }.getOrElse { BurnerRead.Failed(BurnerFailure(SidecarAnswers.CODE_MALFORMED_ANSWER, "")) }
 
     fun result(action: GroupAction, json: String): GroupResult = runCatching {
+        // Invite is a Team reply. The other actions are Mail Book replies.
+        if (action !is GroupAction.Invite) checkedSidecarReply(json)
         val wire = SidecarJson.decodeFromString<ActionReply>(json)
         val answer = SidecarAnswers.ofJson(json)
         val outcome = if (answer is SidecarAnswer.Done) SidecarAnswer.Done("") else answer

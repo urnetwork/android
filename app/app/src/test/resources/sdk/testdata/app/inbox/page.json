@@ -1,0 +1,28 @@
+{
+  "v": 1,
+  "ok": true,
+  "messages": [
+    {
+      "id": "202611/4d010000-0000-0000-0000-000000000000",
+      "repo_id": "0b000000-0000-0000-0000-000000000000",
+      "address": "sam@net.example",
+      "address_kind": "id",
+      "time_millis": 1794312000010,
+      "from": "Dana \u003cdana@sender.example\u003e",
+      "subject": "Saturday plans",
+      "snippet": "",
+      "byte_count": 0,
+      "attachment_count": 0,
+      "seen": false,
+      "flagged": false,
+      "trash": false,
+      "archived": false,
+      "labels": [],
+      "spam": false,
+      "spam_score": 0,
+      "trust": "untrusted",
+      "tls_label": "validated"
+    }
+  ],
+  "unreadable": 0
+}

@@ -77,6 +77,8 @@ private class SdkBurnerSearchController(
     )
     override val owner: String get() = mail.owner
 
+    override fun watchComponents(changed: () -> Unit) = mail.watchComponents(changed)
+
     override fun book(answer: (BurnerRead<BurnerSearchBook>) -> Unit) =
         mail.read(answer) { BurnerSearchJson.book(it.book().state()) }
 

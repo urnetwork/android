@@ -22,6 +22,7 @@ import com.bringyour.network.ui.burner.category.BurnerCategoryScreen
 import com.bringyour.network.ui.burner.category.CategoryPlace
 import com.bringyour.network.ui.burner.group.BurnerGroupScreen
 import com.bringyour.network.ui.burner.group.GroupPlace
+import com.bringyour.network.ui.burner.tools.BurnerIndexerStatusScreen
 import com.bringyour.network.ui.burner.tools.BurnerMailToolsLaunch
 import com.bringyour.network.ui.burner.tools.BurnerMailToolsOffer
 import com.bringyour.network.ui.burner.tools.BurnerMailToolsScreen
@@ -123,7 +124,16 @@ internal fun NavGraphBuilder.burnerScreens(
             CalendarLinksScreen(viewModel = hiltViewModel<CalendarLinksViewModel>(), onBack = onBack, launch = launch)
         }
     }
-    burnerComingScreen<BurnerRoute.Indexer>(navController)
+    burnerScreen<BurnerRoute.Indexer> { entry ->
+        BurnerIndexerStatusScreen(
+            viewModel = hiltViewModel(),
+            onBack = {
+                if (navController.currentBackStackEntry === entry) {
+                    navController.popBackStack<BurnerRoute.Indexer>(inclusive = true)
+                }
+            },
+        )
+    }
     burnerScreen<BurnerRoute.Compose> { entry ->
         BurnerWritingPlace<BurnerRoute.Compose>(navController, BurnerComposePlace.New(entry.toRoute<BurnerRoute.Compose>().from))
     }
@@ -281,13 +291,4 @@ private inline fun <reified T : BurnerRoute> NavGraphBuilder.burnerScreen(
         popExitTransition = NavigationAnimations.popExitTransition(),
         content = content,
     )
-}
-
-private inline fun <reified T : BurnerRoute> NavGraphBuilder.burnerComingScreen(navController: NavController) {
-    burnerScreen<T> { entry ->
-        BurnerComingScreen(
-            route = entry.toRoute<T>(),
-            onBack = { navController.popBackStack() },
-        )
-    }
 }

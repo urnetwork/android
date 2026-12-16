@@ -905,6 +905,85 @@ class SupportScreenModelTest {
     }
 
     @Test
+    fun aFailedPickCannotCheckAnEarlierScreenshotAgain() {
+        val model = openModel()
+        model.openAttach()
+        val earlier = image()
+        chosen(model, earlier)
+        model.setImagesChecked(false)
+        model.addSelection()
+
+        model.openAttach()
+        chosen(model, null)
+        assertEquals(SupportNotice.ImageRefused, attach(model).notice)
+        assertSame(earlier, attach(model).selection.images.single())
+        model.addSelection()
+        model.editDraft("synthetic")
+        model.send()
+        val message = answerSend(SupportSendAnswer.Queued("ref"))
+        assertFalse(SupportJson.sendRequest(message).contains("\"files\""))
+        assertTrue(message.images.isEmpty())
+    }
+
+    @Test
+    fun aFailedPickLeavesTheCheckedPreviewAndBundleAlone() {
+        val model = openModel()
+        model.openAttach()
+        val earlier = image()
+        chosen(model, earlier)
+        model.setBundleChecked(true)
+        chosen(model, null)
+        assertEquals(SupportNotice.ImageRefused, attach(model).notice)
+        assertEquals(2, attach(model).selection.checkedCount)
+        model.addSelection()
+        model.editDraft("synthetic")
+        model.send()
+        val sent = answerSend(SupportSendAnswer.Queued("ref"))
+        assertSame(earlier, sent.images.single())
+        assertTrue(sent.logs)
+    }
+
+    @Test
+    fun confirmingAWarningSendsTheSamePreviewAndThenReleasesTheSelection() {
+        val model = openModel()
+        model.openAttach()
+        val preview = image()
+        chosen(model, preview)
+        model.addSelection()
+        model.editDraft("synthetic")
+        model.send()
+        val warning = answerSend(SupportSendAnswer.Refused("secret_warned", "synthetic"))
+        val first = SupportJson.sendRequest(warning)
+        assertSame(preview, warning.images.single())
+        assertFalse(first.contains("content://"))
+        assertEquals(0, imageReads.size)
+        model.sendAnyway()
+        val confirmed = answerSend(SupportSendAnswer.Queued("ref"))
+        assertTrue(confirmed.secretConfirmed)
+        assertEquals(first, SupportJson.sendRequest(confirmed.copy(secretConfirmed = false)))
+        assertSame(preview, confirmed.images.single())
+        assertEquals(0, imageReads.size)
+        assertEquals(SupportAttachments(), model.ui.attachments)
+    }
+
+    @Test
+    fun aPendingPreviewCannotMoveToAnotherSignIn() {
+        val model = openModel()
+        model.openAttach()
+        model.chooseImages(listOf("content://synthetic"))
+        model.setSidecar(FakeSidecar("other"))
+        answerConversation()
+        answerNotice()
+        answerWake()
+        answerConversation()
+        model.openAttach()
+        imageReads.removeFirst().second(listOf(image()))
+        runPosted()
+        assertTrue(attach(model).selection.images.isEmpty())
+        assertEquals(SupportAttachments(), model.ui.attachments)
+    }
+
+    @Test
     fun imagesReadForASheetThatClosedAreDropped() {
         val model = openModel()
         model.openAttach()

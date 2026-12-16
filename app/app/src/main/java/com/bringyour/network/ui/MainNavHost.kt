@@ -135,6 +135,7 @@ import com.bringyour.network.ui.account.ApiKeysScreen
 import com.bringyour.network.ui.account.ShareExtendersScreen
 import com.bringyour.network.ui.account.bridge.BridgeScreen
 import com.bringyour.network.ui.account.connected.ConnectedAppsScreen
+import com.bringyour.network.ui.account.plans.PlansScreen
 import com.bringyour.network.ui.components.ProSunglassesFlight
 import com.bringyour.network.ui.components.proFlightPixelation
 import com.bringyour.network.ui.components.rememberProFlightClock
@@ -161,6 +162,9 @@ import com.bringyour.network.ui.bot.balance.computeBalanceRowValue
 import com.bringyour.network.ui.bot.models.ModelsScreen
 import com.bringyour.network.ui.burner.BurnerStartPanes
 import com.bringyour.network.ui.burner.burnerScreens
+import com.bringyour.network.ui.settings.approvals.PendingApprovalsScreen
+import com.bringyour.network.ui.settings.automaticapprovals.AutomaticApprovalsScreen
+import com.bringyour.network.ui.settings.disclosures.PersonalDisclosuresScreen
 import com.bringyour.network.ui.burner.tools.CalendarLinksScreen
 import com.bringyour.network.ui.burner.tools.CalendarLinksViewModel
 import com.bringyour.network.ui.leaderboard.AccountLeaderboardScreen
@@ -202,6 +206,7 @@ import com.bringyour.network.ui.widgets.WidgetsScreen
 import com.bringyour.network.ui.profile.ProfileScreen
 import com.bringyour.network.ui.profile.ProfileViewModel
 import com.bringyour.network.ui.settings.SettingsScreen
+import com.bringyour.network.ui.settings.connections.ConnectedServicesScreen
 import com.bringyour.network.ui.settings.VlessSettingsScreen
 import com.bringyour.network.ui.settings.HotspotProxyScreen
 import com.bringyour.network.ui.shared.viewmodels.SubscriptionBalanceViewModel
@@ -2061,12 +2066,66 @@ fun MainNavContent(
                         } else {
                             null
                         },
+                        openAutomaticApprovals = if (sidecarShell) {
+                            { navController.navigate(Route.AutomaticApprovals) }
+                        } else null,
+                        openPendingApprovals = if (sidecarShell) {
+                            { navController.navigate(Route.PendingApprovals) }
+                        } else null,
+                        openPersonalDisclosures = if (sidecarShell) {
+                            { navController.navigate(Route.PersonalDisclosures) }
+                        } else null,
                         openCalendarLinks = if (sidecarShell) {
                             { navController.navigate(Route.CalendarLinks) }
                         } else {
                             null
                         },
+                        openConnectedServices = if (sidecarShell) {
+                            { navController.navigate(Route.ConnectedServices) }
+                        } else {
+                            null
+                        },
                     )
+                }
+                composable<Route.AutomaticApprovals>(
+                    enterTransition = NavigationAnimations.enterTransition(),
+                    exitTransition = NavigationAnimations.exitTransition(),
+                    popEnterTransition = NavigationAnimations.popEnterTransition(),
+                    popExitTransition = NavigationAnimations.popExitTransition(),
+                ) {
+                    if (sidecarShell) {
+                        AutomaticApprovalsScreen(
+                            viewModel = hiltViewModel(),
+                            onBack = { navController.popBackStack() },
+                            openDisclosures = { navController.navigate(Route.PersonalDisclosures) },
+                        )
+                    } else {
+                        LaunchedEffect(navController) { navController.popBackStack() }
+                    }
+                }
+                composable<Route.PendingApprovals>(
+                    enterTransition = NavigationAnimations.enterTransition(),
+                    exitTransition = NavigationAnimations.exitTransition(),
+                    popEnterTransition = NavigationAnimations.popEnterTransition(),
+                    popExitTransition = NavigationAnimations.popExitTransition(),
+                ) {
+                    if (sidecarShell) {
+                        PendingApprovalsScreen(viewModel = hiltViewModel(), onBack = { navController.popBackStack() })
+                    } else {
+                        LaunchedEffect(navController) { navController.popBackStack() }
+                    }
+                }
+                composable<Route.PersonalDisclosures>(
+                    enterTransition = NavigationAnimations.enterTransition(),
+                    exitTransition = NavigationAnimations.exitTransition(),
+                    popEnterTransition = NavigationAnimations.popEnterTransition(),
+                    popExitTransition = NavigationAnimations.popExitTransition(),
+                ) {
+                    if (sidecarShell) {
+                        PersonalDisclosuresScreen(viewModel = hiltViewModel(), onBack = { navController.popBackStack() })
+                    } else {
+                        LaunchedEffect(navController) { navController.popBackStack() }
+                    }
                 }
                 composable<Route.CalendarLinks>(
                     enterTransition = NavigationAnimations.enterTransition(),
@@ -2081,6 +2140,22 @@ fun MainNavContent(
                         )
                     } else {
                         LaunchedEffect(navController) { navController.popBackStack() }
+                    }
+                }
+
+                composable<Route.ConnectedServices>(
+                    enterTransition = NavigationAnimations.enterTransition(),
+                    exitTransition = NavigationAnimations.exitTransition(),
+                    popEnterTransition = NavigationAnimations.popEnterTransition(),
+                    popExitTransition = NavigationAnimations.popExitTransition(),
+                ) { entry ->
+                    if (sidecarShell) {
+                        ConnectedServicesScreen(onBack = { navController.popBackStack() })
+                    } else {
+                        val currentEntry by navController.currentBackStackEntryAsState()
+                        LaunchedEffect(currentEntry, entry) {
+                            if (currentEntry === entry) navController.popBackStack()
+                        }
                     }
                 }
 
@@ -2177,6 +2252,21 @@ fun MainNavContent(
                     popExitTransition = NavigationAnimations.popExitTransition()
                 ) {
                     SidecarAreaScreen(area = SidecarArea.STORAGE, onBack = { navController.popBackStack() })
+                }
+                composable<Route.Plans>(
+                    enterTransition = NavigationAnimations.enterTransition(),
+                    exitTransition = NavigationAnimations.exitTransition(),
+                    popEnterTransition = NavigationAnimations.popEnterTransition(),
+                    popExitTransition = NavigationAnimations.popExitTransition()
+                ) {
+                    if (sidecarShell) {
+                        PlansScreen(
+                            viewModel = hiltViewModel(),
+                            onBack = { navController.popBackStack() },
+                        )
+                    } else {
+                        LaunchedEffect(navController) { navController.popBackStack() }
+                    }
                 }
 
                 composable<Route.Vless>(

@@ -124,9 +124,10 @@ import kotlinx.coroutines.delay
  * address, which asks them to make one. Each row opens its screen
  * (BurnerNavGraph.kt).
  *
+ * Whether Burner fills passwords is Android's own selection, which its row
+ * offers to make and reads again at each return (BurnerFillPasswordsRow).
  * What the sdk does not offer yet is a row that says Coming soon, with no
- * control: whether Burner fills passwords (AN-8), mail another device
- * receives and the sync status (AN-16).
+ * control: mail another device receives and the sync status (AN-16).
  */
 @Composable
 internal fun BurnerHomeScreen(
@@ -478,6 +479,19 @@ private fun BurnerHomeList(
             }
         }
 
+        item(key = "fill") {
+            // whether Android fills with Burner: Android's selection, read again at each return
+            Spacer(modifier = Modifier.height(20.dp))
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .clip(RoundedCornerShape(16.dp))
+                    .background(OffBlack),
+            ) {
+                BurnerFillPasswordsRow()
+            }
+        }
+
         item(key = "coming") {
             // coming: what the sdk does not offer yet, with nothing to press
             Spacer(modifier = Modifier.height(20.dp))
@@ -487,8 +501,6 @@ private fun BurnerHomeList(
                     .clip(RoundedCornerShape(16.dp))
                     .background(OffBlack),
             ) {
-                BurnerComingRow(titleId = R.string.burner_fill_passwords)
-                HorizontalDivider()
                 BurnerComingRow(titleId = R.string.burner_other_devices)
                 HorizontalDivider()
                 BurnerComingRow(titleId = R.string.burner_sync_status)

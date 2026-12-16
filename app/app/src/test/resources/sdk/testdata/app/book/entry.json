@@ -1,0 +1,16 @@
+{
+  "v": 1,
+  "ok": true,
+  "entry": {
+    "entry_id": "21000000-0000-0000-0000-000000000000",
+    "address": "shop@otter-4821.net.example",
+    "title": "shop.example",
+    "username": "shop@otter-4821.net.example",
+    "urls": [
+      "https://shop.example/login"
+    ],
+    "has_totp": true,
+    "created_millis": 1100,
+    "state": "live"
+  }
+}

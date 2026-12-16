@@ -1,0 +1,13 @@
+{
+  "v": 1,
+  "ok": true,
+  "status": {
+    "enabled": true,
+    "receiving": true,
+    "listening": false,
+    "serving": false,
+    "mail_indexer": false,
+    "mail_indexer_known": true,
+    "prompt": "A phone alone cannot reliably receive mail: an indexer, an always-on device (a desktop ur daemon, a NAS or VPS), is needed; time-sensitive codes may not arrive"
+  }
+}

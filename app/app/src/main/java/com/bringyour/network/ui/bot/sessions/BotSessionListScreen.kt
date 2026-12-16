@@ -69,6 +69,10 @@ import com.bringyour.network.ui.bot.BotModelEntry
 import com.bringyour.network.ui.bot.BotModels
 import com.bringyour.network.ui.bot.agents.botAgentsAgo
 import com.bringyour.network.ui.bot.botModelShortName
+import com.bringyour.network.ui.bot.harnesses.RemoteHarnessesActions
+import com.bringyour.network.ui.bot.harnesses.RemoteHarnessesSection
+import com.bringyour.network.ui.bot.harnesses.RemoteHarnessesUi
+import com.bringyour.network.ui.bot.harnesses.RemoteHarnessesViewModel
 import com.bringyour.network.ui.components.FoldSafeModalBottomSheet
 import com.bringyour.network.ui.components.URButton
 import com.bringyour.network.ui.components.expandableRow
@@ -627,20 +631,40 @@ private fun BotSwitchWhy(icon: ImageVector, tint: Color, @StringRes textId: Int)
     }
 }
 
-/** T2 (DESIGN-UI T2) over [viewModel]: this device's harness, the others coming, and Create remote harness (T3). */
+/**
+ * T2 (DESIGN-UI T2) over [viewModel] and [remote]: this device's harness, the
+ * member's other devices from RemoteHarnesses() (RemoteHarnessesViewModel),
+ * enclaves coming, and Create remote harness (T3).
+ */
 @Composable
-internal fun BotHarnessesPage(viewModel: BotSessionListViewModel, onBack: () -> Unit, onCreate: () -> Unit) {
-    LifecycleResumeEffect(viewModel) {
+internal fun BotHarnessesPage(
+    viewModel: BotSessionListViewModel,
+    remote: RemoteHarnessesViewModel,
+    onBack: () -> Unit,
+    onCreate: () -> Unit,
+) {
+    LifecycleResumeEffect(viewModel, remote) {
         viewModel.show(BotSessionListScreenModel.PAGE_HARNESSES)
-        onPauseOrDispose { viewModel.hide(BotSessionListScreenModel.PAGE_HARNESSES) }
+        remote.show()
+        onPauseOrDispose {
+            viewModel.hide(BotSessionListScreenModel.PAGE_HARNESSES)
+            remote.hide()
+        }
     }
-    BotHarnessesFrame(viewModel.model.ui, viewModel.actions, onBack, onCreate)
+    BotHarnessesFrame(viewModel.model.ui, viewModel.actions, onBack, onCreate, remote.model.ui, remote.model)
 }
 
 /** T2 in its frame, drawn from state alone. */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-internal fun BotHarnessesFrame(ui: BotSessionListUi, actions: BotSessionListActions, onBack: () -> Unit, onCreate: () -> Unit) {
+internal fun BotHarnessesFrame(
+    ui: BotSessionListUi,
+    actions: BotSessionListActions,
+    onBack: () -> Unit,
+    onCreate: () -> Unit,
+    remote: RemoteHarnessesUi = RemoteHarnessesUi(),
+    remoteActions: RemoteHarnessesActions = RemoteHarnessesActions {},
+) {
     val host = ui.host
     Scaffold(
         containerColor = Black,
@@ -664,8 +688,11 @@ internal fun BotHarnessesFrame(ui: BotSessionListUi, actions: BotSessionListActi
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             BotThisHarness(ui.harness, actions)
-            // the member's other devices and enclaves: RemoteHarnesses() is not built (AN-18), nor Enclaves() (AN-17)
-            BotSessionsComingRow(Icons.Outlined.Memory, R.string.bot_harnesses_others, R.string.bot_harnesses_others_line)
+            RemoteHarnessesSection(remote, remoteActions)
+            if (!remote.enclavesListed) {
+                // the member's enclaves: Enclaves() is not built (AN-17), and RemoteHarnesses() lists none yet
+                BotSessionsComingRow(Icons.Outlined.Memory, R.string.bot_harnesses_enclaves, R.string.bot_harnesses_others_line)
+            }
         }
     }
 }

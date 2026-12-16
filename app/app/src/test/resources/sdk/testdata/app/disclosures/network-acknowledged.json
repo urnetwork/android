@@ -1,0 +1,63 @@
+{
+  "v": 1,
+  "policy_version": 3,
+  "locale": "de-AT",
+  "disclosures": [
+    {
+      "id": "inference:engy",
+      "version": 1,
+      "revision": 0,
+      "grace_days": 14,
+      "since_ms": 1796083200000,
+      "locale": "de",
+      "label": "none",
+      "label_text": "none: not in a TEE",
+      "asks": true,
+      "asks_text": "asks before the first call",
+      "summary": "Nicht in einer TEE: engy liest dieses Gespräch.",
+      "exposed": [
+        "Alles."
+      ],
+      "private": [
+        "Dein Gerät."
+      ],
+      "scope": "person",
+      "acknowledged": 0,
+      "covered": false,
+      "changed": false,
+      "network": {
+        "id": "inference:engy",
+        "version": 1,
+        "locale": "de",
+        "member_id": "0a010000-0000-0000-0000-000000000000",
+        "sidecar_id": "0a020000-0000-0000-0000-000000000000",
+        "pin_version": 40,
+        "signed_at_ms": 1796083200000,
+        "taken": true,
+        "stands": true
+      }
+    },
+    {
+      "id": "inference:local",
+      "version": 1,
+      "revision": 0,
+      "grace_days": 14,
+      "since_ms": 1796083200000,
+      "locale": "en",
+      "label": "local",
+      "asks": false,
+      "asks_text": "asks nothing",
+      "summary": "On this device.",
+      "exposed": [
+        "Anyone with this device unlocked."
+      ],
+      "private": [
+        "What you said."
+      ],
+      "scope": "person",
+      "acknowledged": 0,
+      "covered": true,
+      "changed": false
+    }
+  ]
+}

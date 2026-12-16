@@ -3,6 +3,7 @@ package com.bringyour.network.ui.burner
 import com.bringyour.network.sidecar.SidecarAnswer
 import com.bringyour.network.sidecar.SidecarAnswers
 import com.bringyour.network.sidecar.SidecarJson
+import com.bringyour.network.sidecar.checkedSidecarReply
 import kotlinx.serialization.DeserializationStrategy
 import kotlinx.serialization.ExperimentalSerializationApi
 import kotlinx.serialization.SerialName
@@ -26,7 +27,7 @@ import kotlinx.serialization.json.put
 internal object BurnerJson {
     /** Book().State. */
     fun book(json: String): BurnerRead<BurnerBook> = read {
-        val state = SidecarJson.decodeFromString<BookJson>(json)
+        val state = SidecarJson.decodeFromString<BookJson>(checkedSidecarReply(json))
         require(state.coverage.isNotEmpty()) { "a book without its coverage" }
         BurnerBook(
             coverage = when (state.coverage) {
@@ -112,7 +113,7 @@ internal object BurnerJson {
     /** Inbox().State: the counts, or why they could not be read. */
     fun unread(json: String): BurnerRead<BurnerUnread> {
         val state = try {
-            SidecarJson.decodeFromString<UnreadJson>(json)
+            SidecarJson.decodeFromString<UnreadJson>(checkedSidecarReply(json))
         } catch (e: Exception) {
             return malformed(e)
         }
@@ -170,9 +171,17 @@ internal object BurnerJson {
         put("local_part", localPart)
     }.toString()
 
+    // Both the reads below and SdkBurnerMail.act classify a refusal or
+    // approval before any method-specific payload is read.
+    fun action(json: String): SidecarAnswer = try {
+        SidecarAnswers.ofJson(checkedSidecarReply(json))
+    } catch (_: IllegalArgumentException) {
+        SidecarAnswer.Refused(SidecarAnswers.CODE_MALFORMED_ANSWER, "")
+    }
+
     // an answer whose refusal is {"ok": false, "code", "message"}
     internal fun <T> answer(json: String, decode: () -> T): BurnerRead<T> =
-        when (val answer = SidecarAnswers.ofJson(json)) {
+        when (val answer = action(json)) {
             is SidecarAnswer.Done -> read(decode)
             is SidecarAnswer.Refused -> BurnerRead.Failed(BurnerFailure(answer.code, answer.message))
             // a read that waits on people is none the sdk documents

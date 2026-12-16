@@ -10,6 +10,7 @@ import android.net.Uri
 import android.os.PowerManager
 import android.util.Base64
 import android.util.Log
+import androidx.activity.ComponentActivity
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -69,6 +70,7 @@ import androidx.compose.ui.platform.LocalClipboardManager
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -145,6 +147,7 @@ import androidx.core.net.toUri
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
+import androidx.lifecycle.findViewTreeLifecycleOwner
 import com.bringyour.network.TAG
 import com.bringyour.network.ui.components.ProvideCellPicker
 import com.bringyour.network.ui.components.ProvideControlModePicker
@@ -202,20 +205,26 @@ fun SettingsScreen(
     // (Q-UI-16); null leaves the row out, as today's Support tab holds it
     openRateUrnetwork: (() -> Unit)? = null,
     openCalendarLinks: (() -> Unit)? = null,
+    openConnectedServices: (() -> Unit)? = null,
+    openAutomaticApprovals: (() -> Unit)? = null,
+    openPendingApprovals: (() -> Unit)? = null,
+    openPersonalDisclosures: (() -> Unit)? = null,
     mockLocationViewModel: MockLocationViewModel = hiltViewModel(),
     logExportViewModel: LogExportViewModel = hiltViewModel(),
 ) {
     val lifecycleOwner = LocalLifecycleOwner.current
+    val activity = LocalView.current.findViewTreeLifecycleOwner() as? ComponentActivity
     val mockLocationState by mockLocationViewModel.state.collectAsState()
 
     LaunchedEffect(Unit) {
         mockLocationViewModel.refreshEligibility()
     }
 
-    DisposableEffect(lifecycleOwner) {
+    DisposableEffect(lifecycleOwner, activity, settingsViewModel, mockLocationViewModel) {
         val observer = LifecycleEventObserver { _, event ->
             if (event == Lifecycle.Event.ON_RESUME) {
                 mockLocationViewModel.refreshEligibility()
+                activity?.let(settingsViewModel::checkPermissionStatus)
             }
         }
         lifecycleOwner.lifecycle.addObserver(observer)
@@ -469,6 +478,10 @@ fun SettingsScreen(
         },
         openRateUrnetwork = openRateUrnetwork,
         openCalendarLinks = openCalendarLinks,
+        openConnectedServices = openConnectedServices,
+        openAutomaticApprovals = openAutomaticApprovals,
+        openPendingApprovals = openPendingApprovals,
+        openPersonalDisclosures = openPersonalDisclosures,
     )
 
     if (isPresentingRenameDevice) {
@@ -762,6 +775,10 @@ private fun SettingsScreen(
     // alone (Q-UI-16); null leaves it out
     openRateUrnetwork: (() -> Unit)? = null,
     openCalendarLinks: (() -> Unit)? = null,
+    openConnectedServices: (() -> Unit)? = null,
+    openAutomaticApprovals: (() -> Unit)? = null,
+    openPendingApprovals: (() -> Unit)? = null,
+    openPersonalDisclosures: (() -> Unit)? = null,
 ) {
 
     val context = LocalContext.current
@@ -1058,25 +1075,20 @@ private fun SettingsScreen(
              */
             AppLanguageSettingsRow()
 
+            if (openPendingApprovals != null) {
+                SidecarSettingsRow(R.string.settings_pending_approvals, onClick = openPendingApprovals)
+            }
+            if (openAutomaticApprovals != null) {
+                SidecarSettingsRow(R.string.settings_auto_approval_title, onClick = openAutomaticApprovals)
+            }
+            if (openPersonalDisclosures != null) {
+                SidecarSettingsRow(R.string.settings_personal_disclosures, onClick = openPersonalDisclosures)
+            }
             if (openCalendarLinks != null) {
-                Row(
-                    modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).focusRing()
-                        .clickable(role = Role.Button, onClick = openCalendarLinks)
-                        .padding(vertical = 6.dp),
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    Text(
-                        stringResource(id = R.string.calendar_links_title),
-                        style = MaterialTheme.typography.bodyMedium,
-                        modifier = Modifier.weight(1f),
-                    )
-                    Icon(
-                        Icons.AutoMirrored.Filled.KeyboardArrowRight,
-                        contentDescription = null,
-                        tint = TextMuted,
-                    )
-                }
+                SidecarSettingsRow(R.string.calendar_links_title, onClick = openCalendarLinks)
+            }
+            if (openConnectedServices != null) {
+                SidecarSettingsRow(R.string.settings_connected_services, onClick = openConnectedServices)
             }
 
             Spacer(modifier = Modifier.height(32.dp))
@@ -2579,4 +2591,15 @@ private fun SettingsScreenDeleteAccountDialogPreview() {
 
 private enum class SeedphraseAction { GENERATE, REGENERATE }
 
-
+@Composable
+private fun SidecarSettingsRow(@androidx.annotation.StringRes title: Int, onClick: () -> Unit) {
+    Row(
+        modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).focusRing()
+            .clickable(role = Role.Button, onClick = onClick).padding(vertical = 6.dp),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Text(stringResource(title), style = MaterialTheme.typography.bodyMedium, modifier = Modifier.weight(1f))
+        Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, contentDescription = null, tint = TextMuted)
+    }
+}
