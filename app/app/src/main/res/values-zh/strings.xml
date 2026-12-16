@@ -450,6 +450,7 @@
     <string name="data_limit_held_notice">在有更多可用数据或你断开连接之前，你的流量会保留在隧道中。</string>
     <string name="data_limit_reached">已达到数据上限</string>
     <string name="data_low_body">剩余 %1$s。免费数据将在 %2$s 后更新。UR Pro 每月额外提供 10 TiB。</string>
+    <string name="data_low_notification_body">剩余 %1$s。免费数据将在 %2$s 后更新。</string>
     <string name="data_low_title">今天的免费数据已用掉大部分</string>
     <string name="data_usage">数据使用量</string>
     <string name="default_daily_data">默认情况下，您每天可获得 %1$s。</string>
@@ -1375,7 +1376,7 @@
     <string name="reengage_auto_connect_android_action">打开 VPN 设置</string>
     <string name="reengage_auto_connect_title">要自动连接吗？</string>
     <string name="reengage_reminder_connection_fixes">自你上次连接以来，%1$s 上的连接变得更可靠了。</string>
-    <string name="reengage_reminder_connection_region">新的“连接地区”设置可帮助你在中国大陆连接。</string>
+    <string name="reengage_reminder_connection_region">之前连接不上？试试“自定义 DNS”中新的“连接地区”设置。</string>
     <string name="reengage_reminder_neutral">需要时 URnetwork 随时可用，轻点一下即可连接。</string>
     <string name="reengage_reminder_post_quantum">“后量子加密”已可使用。在“连接”页面的连接选项中开启它。</string>
     <string name="reengage_reminders_channel_name">提醒</string>
@@ -1386,9 +1387,9 @@
     <string name="reengage_welcome_back_reasons_title">你为什么不用了？</string>
     <string name="reengage_welcome_back_thanks">感谢告诉我们。</string>
     <string name="reengage_welcome_back_title">欢迎回来</string>
-    <string name="refer_and_earn">推荐并赚取</string>
+    <string name="refer_and_earn">邀请好友</string>
     <string name="refer_friends_code_hint">分享你的推荐码。朋友注册时输入即可。</string>
-    <string name="refer_friends_detail">更多连接可以帮助我们的社区保持匿名（并帮助您赚钱！）</string>
+    <string name="refer_friends_detail">邀请好友：好友使用应用满 2 天后，你们每人每天多得 3 GiB。</string>
     <string name="refer_friends_header">推荐朋友</string>
     <string name="refer_friends_increase_free_data">推荐一些朋友，看看你的免费流量如何增加。</string>
     <string name="refer_friends_perks">你获得 +%1$s GiB/天，终身享有</string>

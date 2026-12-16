@@ -450,6 +450,7 @@
     <string name="data_limit_held_notice">Seu tráfego fica retido no túnel até haver mais dados disponíveis ou você desconectar.</string>
     <string name="data_limit_reached">Limite de dados atingido</string>
     <string name="data_low_body">Restam %1$s. Os dados grátis são renovados em %2$s. O UR Pro acrescenta 10 TiB por mês.</string>
+    <string name="data_low_notification_body">Restam %1$s. Os dados grátis são renovados em %2$s.</string>
     <string name="data_low_title">A maior parte dos dados gratuitos de hoje já foi utilizada</string>
     <string name="data_usage">Utilização de dados</string>
     <string name="default_daily_data">Por predefinição, recebe %1$s todos os dias.</string>
@@ -1375,7 +1376,7 @@
     <string name="reengage_auto_connect_android_action">Abrir definições de VPN</string>
     <string name="reengage_auto_connect_title">Ligar automaticamente?</string>
     <string name="reengage_reminder_connection_fixes">Desde a sua última ligação, as ligações no %1$s ficaram mais fiáveis.</string>
-    <string name="reengage_reminder_connection_region">A nova definição Região de ligação ajuda-o a ligar-se a partir da China continental.</string>
+    <string name="reengage_reminder_connection_region">Teve dificuldades em ligar-se antes? Experimente a nova definição Região de ligação em DNS personalizado.</string>
     <string name="reengage_reminder_neutral">O URnetwork está pronto quando precisar. Basta um toque para se ligar.</string>
     <string name="reengage_reminder_post_quantum">A Encriptação pós-quântica está pronta a usar. Ative-a nas opções de conexão do ecrã Ligar.</string>
     <string name="reengage_reminders_channel_name">Lembretes</string>
@@ -1386,9 +1387,9 @@
     <string name="reengage_welcome_back_reasons_title">Porque deixou de usar?</string>
     <string name="reengage_welcome_back_thanks">Obrigado por nos dizer.</string>
     <string name="reengage_welcome_back_title">Olá de novo</string>
-    <string name="refer_and_earn">Indique e ganhe</string>
+    <string name="refer_and_earn">Convidar amigos</string>
     <string name="refer_friends_code_hint">Partilhe o seu código. Os amigos introduzem-no ao criar a conta.</string>
-    <string name="refer_friends_detail">Mais conexões ajudam nossa comunidade a permanecer anônima (e ajudam você a ganhar!)</string>
+    <string name="refer_friends_detail">Convide um amigo: cada um recebe mais 3 GiB por dia depois de ele usar a app em 2 dias.</string>
     <string name="refer_friends_header">Indicar amigos</string>
     <string name="refer_friends_increase_free_data">Recomende alguns amigos e veja os seus dados gratuitos aumentarem.</string>
     <string name="refer_friends_perks">Recebe +%1$s GiB/dia para sempre</string>

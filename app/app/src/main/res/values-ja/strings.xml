@@ -450,6 +450,7 @@
     <string name="data_limit_held_notice">追加のデータが利用可能になるか切断するまで、通信はトンネル内に保持されます。</string>
     <string name="data_limit_reached">データ上限に達しました</string>
     <string name="data_low_body">残り %1$s。無料データはあと %2$s で更新されます。UR Pro なら毎月 10 TiB が追加されます。</string>
+    <string name="data_low_notification_body">残り %1$s。無料データはあと %2$s で更新されます。</string>
     <string name="data_low_title">今日の無料データの大半を使用しました</string>
     <string name="data_usage">データ使用量</string>
     <string name="default_daily_data">デフォルトでは、毎日 %1$s を受け取れます。</string>
@@ -1375,7 +1376,7 @@
     <string name="reengage_auto_connect_android_action">VPN の設定を開く</string>
     <string name="reengage_auto_connect_title">自動で接続しますか？</string>
     <string name="reengage_reminder_connection_fixes">前回の接続以降、%1$s での接続の信頼性が向上しました。</string>
-    <string name="reengage_reminder_connection_region">新しい「接続地域」設定で、中国本土から接続しやすくなりました。</string>
+    <string name="reengage_reminder_connection_region">これまで接続しづらかった場合は、「カスタムDNS」にある新しい「接続地域」設定をお試しください。</string>
     <string name="reengage_reminder_neutral">URnetwork は必要なときにいつでも使えます。タップひとつで接続できます。</string>
     <string name="reengage_reminder_post_quantum">「ポスト量子暗号」が使えるようになりました。「接続」画面の接続オプションでオンにできます。</string>
     <string name="reengage_reminders_channel_name">リマインダー</string>
@@ -1386,9 +1387,9 @@
     <string name="reengage_welcome_back_reasons_title">使わなくなった理由は？</string>
     <string name="reengage_welcome_back_thanks">教えてくださりありがとうございます。</string>
     <string name="reengage_welcome_back_title">おかえりなさい</string>
-    <string name="refer_and_earn">紹介して稼ぐ</string>
+    <string name="refer_and_earn">友達を招待</string>
     <string name="refer_friends_code_hint">コードを共有しましょう。友達が登録時に入力します。</string>
-    <string name="refer_friends_detail">より多くの接続はコミュニティの匿名性を保つのに役立ちます（そしてあなたの収益にも！）</string>
+    <string name="refer_friends_detail">友達を招待：友達がアプリを2日間使うと、お二人とも1日あたり3 GiB多くもらえます。</string>
     <string name="refer_friends_header">友達を紹介する</string>
     <string name="refer_friends_increase_free_data">友達を紹介して、無料データが増えるのを見ましょう。</string>
     <string name="refer_friends_perks">あなたは一生 +%1$s GiB/日 を獲得できます</string>

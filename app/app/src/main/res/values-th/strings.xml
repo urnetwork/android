@@ -450,6 +450,7 @@
     <string name="data_limit_held_notice">ทราฟฟิกของคุณถูกกักไว้ในอุโมงค์จนกว่าจะมีข้อมูลเพิ่มหรือคุณตัดการเชื่อมต่อ</string>
     <string name="data_limit_reached">ถึงขีดจำกัดข้อมูลแล้ว</string>
     <string name="data_low_body">เหลือ %1$s ข้อมูลฟรีจะรีเฟรชในอีก %2$s UR Pro เพิ่ม 10 TiB ต่อเดือน</string>
+    <string name="data_low_notification_body">เหลือ %1$s ข้อมูลฟรีจะรีเฟรชในอีก %2$s</string>
     <string name="data_low_title">ใช้ข้อมูลฟรีของวันนี้ไปเป็นส่วนใหญ่แล้ว</string>
     <string name="data_usage">การใช้ข้อมูล</string>
     <string name="default_daily_data">ตามค่าเริ่มต้น คุณจะได้รับ %1$s ทุกวัน</string>
@@ -1375,7 +1376,7 @@
     <string name="reengage_auto_connect_android_action">เปิดการตั้งค่า VPN</string>
     <string name="reengage_auto_connect_title">เชื่อมต่ออัตโนมัติไหม</string>
     <string name="reengage_reminder_connection_fixes">ตั้งแต่คุณเชื่อมต่อครั้งล่าสุด การเชื่อมต่อบน %1$s เสถียรขึ้นแล้ว</string>
-    <string name="reengage_reminder_connection_region">การตั้งค่า “ภูมิภาคการเชื่อมต่อ” ใหม่ช่วยให้คุณเชื่อมต่อจากจีนแผ่นดินใหญ่ได้</string>
+    <string name="reengage_reminder_connection_region">เคยเชื่อมต่อไม่ได้มาก่อนใช่ไหม ลองใช้การตั้งค่า “ภูมิภาคการเชื่อมต่อ” ใหม่ใน “DNS ที่กำหนดเอง”</string>
     <string name="reengage_reminder_neutral">URnetwork พร้อมเสมอเมื่อคุณต้องการ แตะครั้งเดียวก็เชื่อมต่อได้</string>
     <string name="reengage_reminder_post_quantum">“การเข้ารหัสแบบโพสต์ควอนตัม” พร้อมใช้งานแล้ว เปิดใช้ได้ในตัวเลือกการเชื่อมต่อบนหน้าจอ “เชื่อมต่อ”</string>
     <string name="reengage_reminders_channel_name">การเตือน</string>
@@ -1386,9 +1387,9 @@
     <string name="reengage_welcome_back_reasons_title">ทำไมคุณถึงหยุดใช้</string>
     <string name="reengage_welcome_back_thanks">ขอบคุณที่บอกเรา</string>
     <string name="reengage_welcome_back_title">ยินดีต้อนรับกลับมา</string>
-    <string name="refer_and_earn">แนะนำและรับรางวัล</string>
+    <string name="refer_and_earn">ชวนเพื่อน</string>
     <string name="refer_friends_code_hint">แชร์โค้ดของคุณ เพื่อนกรอกโค้ดนี้ตอนสมัคร</string>
-    <string name="refer_friends_detail">การเชื่อมต่อที่เยอะขึ้น จะช่วยขับเคลื่อนชุมชนของพวกเราให้มีความเป็นส่วนตัวมากขึ้น (และยังทำให้คุณมีรายได้ด้วย!)</string>
+    <string name="refer_friends_detail">ชวนเพื่อน: เมื่อเพื่อนใช้แอปครบ 2 วัน คุณทั้งคู่จะได้รับเพิ่มวันละ 3 GiB</string>
     <string name="refer_friends_header">แนะนำเพื่อน</string>
     <string name="refer_friends_increase_free_data">แนะนำเพื่อนสักสองสามคนแล้วดูว่าข้อมูลฟรีของคุณเพิ่มขึ้นอย่างไร</string>
     <string name="refer_friends_perks">คุณได้รับ +%1$s GiB/วันตลอดชีวิต</string>

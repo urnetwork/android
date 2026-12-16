@@ -450,6 +450,7 @@
     <string name="data_limit_held_notice">Η κίνησή σας παραμένει στη σήραγγα μέχρι να υπάρξουν περισσότερα δεδομένα ή να αποσυνδεθείτε.</string>
     <string name="data_limit_reached">Συμπληρώθηκε το όριο δεδομένων</string>
     <string name="data_low_body">Απομένουν %1$s. Τα δωρεάν δεδομένα ανανεώνονται σε %2$s. Το UR Pro προσθέτει 10 TiB τον μήνα.</string>
+    <string name="data_low_notification_body">Απομένουν %1$s. Τα δωρεάν δεδομένα ανανεώνονται σε %2$s.</string>
     <string name="data_low_title">Τα περισσότερα σημερινά δωρεάν δεδομένα έχουν χρησιμοποιηθεί</string>
     <string name="data_usage">Χρήση δεδομένων</string>
     <string name="default_daily_data">Από προεπιλογή, λαμβάνετε %1$s κάθε μέρα.</string>
@@ -1375,7 +1376,7 @@
     <string name="reengage_auto_connect_android_action">Άνοιγμα ρυθμίσεων VPN</string>
     <string name="reengage_auto_connect_title">Αυτόματη σύνδεση;</string>
     <string name="reengage_reminder_connection_fixes">Από την τελευταία σου σύνδεση, οι συνδέσεις στο %1$s έγιναν πιο αξιόπιστες.</string>
-    <string name="reengage_reminder_connection_region">Η νέα ρύθμιση Περιοχή σύνδεσης σε βοηθά να συνδέεσαι από την ηπειρωτική Κίνα.</string>
+    <string name="reengage_reminder_connection_region">Είχες πρόβλημα σύνδεσης στο παρελθόν; Δοκίμασε τη νέα ρύθμιση Περιοχή σύνδεσης στο Προσαρμοσμένο DNS.</string>
     <string name="reengage_reminder_neutral">Το URnetwork είναι έτοιμο όποτε το χρειαστείς. Ένα πάτημα σε συνδέει.</string>
     <string name="reengage_reminder_post_quantum">Η Μετακβαντική κρυπτογράφηση είναι έτοιμη για χρήση. Ενεργοποίησέ την στις επιλογές σύνδεσης, στην οθόνη Σύνδεση.</string>
     <string name="reengage_reminders_channel_name">Υπενθυμίσεις</string>
@@ -1386,9 +1387,9 @@
     <string name="reengage_welcome_back_reasons_title">Γιατί σταμάτησες;</string>
     <string name="reengage_welcome_back_thanks">Ευχαριστούμε που μας το είπες.</string>
     <string name="reengage_welcome_back_title">Καλώς ήρθες ξανά</string>
-    <string name="refer_and_earn">Παραπομπή και κέρδη</string>
+    <string name="refer_and_earn">Πρόσκληση φίλων</string>
     <string name="refer_friends_code_hint">Μοιραστείτε τον κωδικό σας. Οι φίλοι σας τον εισάγουν κατά την εγγραφή.</string>
-    <string name="refer_friends_detail">Περισσότερες συνδέσεις βοηθούν την κοινότητά μας να παραμένει ανώνυμη (και σας βοηθούν να κερδίσετε χρήματα!)</string>
+    <string name="refer_friends_detail">Προσκαλέστε έναν φίλο: μόλις χρησιμοποιήσει την εφαρμογή σε 2 ημέρες, παίρνετε και οι δύο 3 GiB επιπλέον την ημέρα.</string>
     <string name="refer_friends_header">Προσκαλέστε φίλους</string>
     <string name="refer_friends_increase_free_data">Προτείνετε μερικούς φίλους και δείτε τα δωρεάν δεδομένα σας να αυξάνονται.</string>
     <string name="refer_friends_perks">Παίρνεις +%1$s GiB/ημέρα για πάντα</string>

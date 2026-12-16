@@ -450,6 +450,7 @@
     <string name="data_limit_held_notice">Twój ruch jest zatrzymany w tunelu, dopóki nie będzie dostępnych więcej danych lub się nie rozłączysz.</string>
     <string name="data_limit_reached">Osiągnięto limit danych</string>
     <string name="data_low_body">Pozostało %1$s. Darmowe dane odnowią się za %2$s. UR Pro dodaje 10 TiB miesięcznie.</string>
+    <string name="data_low_notification_body">Pozostało %1$s. Darmowe dane odnowią się za %2$s.</string>
     <string name="data_low_title">Większość dzisiejszych darmowych danych została wykorzystana</string>
     <string name="data_usage">Zużycie danych</string>
     <string name="default_daily_data">Domyślnie dostajesz %1$s każdego dnia.</string>
@@ -1375,7 +1376,7 @@
     <string name="reengage_auto_connect_android_action">Otwórz ustawienia VPN</string>
     <string name="reengage_auto_connect_title">Łączyć automatycznie?</string>
     <string name="reengage_reminder_connection_fixes">Od twojego ostatniego połączenia aplikacja na platformie %1$s łączy się niezawodniej.</string>
-    <string name="reengage_reminder_connection_region">Nowe ustawienie Region połączenia pomaga łączyć się z Chin kontynentalnych.</string>
+    <string name="reengage_reminder_connection_region">Wcześniej były problemy z połączeniem? Wypróbuj nowe ustawienie Region połączenia w sekcji Własny DNS.</string>
     <string name="reengage_reminder_neutral">URnetwork jest gotowy, kiedy go potrzebujesz. Jedno dotknięcie i masz połączenie.</string>
     <string name="reengage_reminder_post_quantum">Szyfrowanie postkwantowe jest gotowe do użycia. Włącz je w opcjach połączenia na ekranie Połącz.</string>
     <string name="reengage_reminders_channel_name">Przypomnienia</string>
@@ -1386,9 +1387,9 @@
     <string name="reengage_welcome_back_reasons_title">Co skłoniło cię do przerwy?</string>
     <string name="reengage_welcome_back_thanks">Dziękujemy za informację.</string>
     <string name="reengage_welcome_back_title">Witaj ponownie</string>
-    <string name="refer_and_earn">Poleć i zarabiaj</string>
+    <string name="refer_and_earn">Zaproś znajomych</string>
     <string name="refer_friends_code_hint">Udostępnij swój kod. Znajomi wpisują go przy rejestracji.</string>
-    <string name="refer_friends_detail">Więcej połączeń pomaga naszej społeczności zachować anonimowość (i pomaga ci zarabiać!)</string>
+    <string name="refer_friends_detail">Zaproś znajomego: gdy skorzysta z aplikacji przez 2 dni, każde z was dostanie 3 GiB więcej dziennie.</string>
     <string name="refer_friends_header">Poleć znajomych</string>
     <string name="refer_friends_increase_free_data">Poleć kilku znajomych i zobacz, jak rosną Twoje darmowe dane.</string>
     <string name="refer_friends_perks">Otrzymujesz +%1$s GiB/dzień na całe życie</string>

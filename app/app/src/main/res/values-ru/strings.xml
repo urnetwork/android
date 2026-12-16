@@ -450,6 +450,7 @@
     <string name="data_limit_held_notice">Ваш трафик удерживается в туннеле, пока не появятся дополнительные данные или вы не отключитесь.</string>
     <string name="data_limit_reached">Достигнут лимит данных</string>
     <string name="data_low_body">Осталось %1$s. Бесплатные данные обновятся через %2$s. UR Pro добавляет 10 TiB в месяц.</string>
+    <string name="data_low_notification_body">Осталось %1$s. Бесплатные данные обновятся через %2$s.</string>
     <string name="data_low_title">Большая часть бесплатных данных на сегодня израсходована</string>
     <string name="data_usage">Использование данных</string>
     <string name="default_daily_data">По умолчанию вы получаете %1$s каждый день.</string>
@@ -1375,7 +1376,7 @@
     <string name="reengage_auto_connect_android_action">Открыть настройки VPN</string>
     <string name="reengage_auto_connect_title">Подключаться автоматически?</string>
     <string name="reengage_reminder_connection_fixes">С вашего последнего подключения соединения на %1$s стали надёжнее.</string>
-    <string name="reengage_reminder_connection_region">Новая настройка «Регион подключения» помогает подключаться из материкового Китая.</string>
+    <string name="reengage_reminder_connection_region">Раньше не удавалось подключиться? Попробуйте новую настройку «Регион подключения» в разделе «Пользовательский DNS».</string>
     <string name="reengage_reminder_neutral">URnetwork готов, когда он вам нужен. Подключение — одним касанием.</string>
     <string name="reengage_reminder_post_quantum">«Постквантовое шифрование» готово к работе. Включите его в параметрах подключения на экране «Подключить».</string>
     <string name="reengage_reminders_channel_name">Напоминания</string>
@@ -1386,9 +1387,9 @@
     <string name="reengage_welcome_back_reasons_title">Почему вы перестали?</string>
     <string name="reengage_welcome_back_thanks">Спасибо, что рассказали.</string>
     <string name="reengage_welcome_back_title">С возвращением</string>
-    <string name="refer_and_earn">Приглашайте и зарабатывайте</string>
+    <string name="refer_and_earn">Пригласить друзей</string>
     <string name="refer_friends_code_hint">Поделитесь своим кодом. Друзья вводят его при регистрации.</string>
-    <string name="refer_friends_detail">Больше подключений помогает нашему сообществу оставаться анонимным (и помогает вам зарабатывать!)</string>
+    <string name="refer_friends_detail">Пригласите друга: вы оба будете получать на 3 GiB больше в день, когда он воспользуется приложением в 2 разных дня.</string>
     <string name="refer_friends_header">Пригласить друзей</string>
     <string name="refer_friends_increase_free_data">Пригласите друзей и наблюдайте, как увеличивается ваш бесплатный трафик.</string>
     <string name="refer_friends_perks">Вы получаете +%1$s GiB/день навсегда</string>

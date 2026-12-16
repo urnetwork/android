@@ -450,6 +450,7 @@
     <string name="data_limit_held_notice">Daha fazla veri kullanılabilir olana ya da siz bağlantıyı kesene kadar trafiğiniz tünelde bekletilir.</string>
     <string name="data_limit_reached">Veri sınırına ulaşıldı</string>
     <string name="data_low_body">%1$s kaldı. Ücretsiz veri %2$s sonra yenilenir. UR Pro ayda 10 TiB ekler.</string>
+    <string name="data_low_notification_body">%1$s kaldı. Ücretsiz veri %2$s sonra yenilenir.</string>
     <string name="data_low_title">Bugünkü ücretsiz verinizin çoğu kullanıldı</string>
     <string name="data_usage">Veri kullanımı</string>
     <string name="default_daily_data">Varsayılan olarak her gün %1$s alırsınız.</string>
@@ -1375,7 +1376,7 @@
     <string name="reengage_auto_connect_android_action">VPN ayarlarını aç</string>
     <string name="reengage_auto_connect_title">Otomatik bağlanılsın mı?</string>
     <string name="reengage_reminder_connection_fixes">Son bağlandığınızdan beri %1$s üzerindeki bağlantılar daha güvenilir hale geldi.</string>
-    <string name="reengage_reminder_connection_region">Yeni Bağlantı bölgesi ayarı, Çin anakarasından bağlanmanıza yardımcı olur.</string>
+    <string name="reengage_reminder_connection_region">Daha önce bağlanmakta sorun mu yaşadınız? Özel DNS bölümündeki yeni Bağlantı bölgesi ayarını deneyin.</string>
     <string name="reengage_reminder_neutral">URnetwork ihtiyacınız olduğunda hazır. Tek dokunuşla bağlanırsınız.</string>
     <string name="reengage_reminder_post_quantum">Kuantum Sonrası Şifreleme kullanıma hazır. “Bağlan” ekranındaki bağlantı seçeneklerinden açın.</string>
     <string name="reengage_reminders_channel_name">Hatırlatıcılar</string>
@@ -1386,9 +1387,9 @@
     <string name="reengage_welcome_back_reasons_title">Neden bıraktınız?</string>
     <string name="reengage_welcome_back_thanks">Bize bildirdiğiniz için teşekkürler.</string>
     <string name="reengage_welcome_back_title">Tekrar hoş geldiniz</string>
-    <string name="refer_and_earn">Davet et ve kazan</string>
+    <string name="refer_and_earn">Arkadaşlarını davet et</string>
     <string name="refer_friends_code_hint">Kodunuzu paylaşın. Arkadaşlarınız kaydolurken bu kodu girer.</string>
-    <string name="refer_friends_detail">Daha fazla bağlantı, topluluğumuzun anonim kalmasına yardımcı olur (ve kazanmanıza da yardımcı olur!)</string>
+    <string name="refer_friends_detail">Bir arkadaşınızı davet edin: Arkadaşınız uygulamayı 2 gün kullandıktan sonra ikiniz de günde 3 GiB daha fazla alırsınız.</string>
     <string name="refer_friends_header">Arkadaşlarını davet et</string>
     <string name="refer_friends_increase_free_data">Birkaç arkadaşınızı davet edin ve ücretsiz verinizin arttığını görün.</string>
     <string name="refer_friends_perks">Ömür boyu +%1$s GiB/gün kazanırsınız</string>

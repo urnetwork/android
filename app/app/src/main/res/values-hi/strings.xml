@@ -450,6 +450,7 @@
     <string name="data_limit_held_notice">जब तक और डेटा उपलब्ध नहीं होता या आप डिस्कनेक्ट नहीं करते, आपका ट्रैफ़िक टनल में रोका रहता है।</string>
     <string name="data_limit_reached">डेटा सीमा पूरी हो गई</string>
     <string name="data_low_body">%1$s बचा है। निःशुल्क डेटा %2$s में रीफ़्रेश होगा। UR Pro हर महीने 10 TiB जोड़ता है।</string>
+    <string name="data_low_notification_body">%1$s बचा है। निःशुल्क डेटा %2$s में रीफ़्रेश होगा।</string>
     <string name="data_low_title">आज का ज़्यादातर मुफ़्त डेटा इस्तेमाल हो चुका है</string>
     <string name="data_usage">डेटा उपयोग</string>
     <string name="default_daily_data">डिफ़ॉल्ट रूप से, आपको हर दिन %1$s मिलता है।</string>
@@ -1375,7 +1376,7 @@
     <string name="reengage_auto_connect_android_action">VPN सेटिंग खोलें</string>
     <string name="reengage_auto_connect_title">अपने-आप कनेक्ट करें?</string>
     <string name="reengage_reminder_connection_fixes">आपके पिछली बार कनेक्ट होने के बाद से %1$s पर कनेक्शन ज़्यादा भरोसेमंद हो गए हैं।</string>
-    <string name="reengage_reminder_connection_region">नई “कनेक्शन क्षेत्र” सेटिंग मुख्य भूमि चीन से कनेक्ट करने में आपकी मदद करती है।</string>
+    <string name="reengage_reminder_connection_region">पहले कनेक्ट करने में दिक्कत हुई थी? “कस्टम DNS” में नई “कनेक्शन क्षेत्र” सेटिंग आज़माएँ।</string>
     <string name="reengage_reminder_neutral">जब भी ज़रूरत हो, URnetwork तैयार है। एक टैप से कनेक्ट हो जाइए।</string>
     <string name="reengage_reminder_post_quantum">“पोस्ट-क्वांटम एन्क्रिप्शन” इस्तेमाल के लिए तैयार है। इसे “कनेक्ट करें” स्क्रीन पर कनेक्शन विकल्पों में चालू करें।</string>
     <string name="reengage_reminders_channel_name">रिमाइंडर</string>
@@ -1386,9 +1387,9 @@
     <string name="reengage_welcome_back_reasons_title">आपने इस्तेमाल क्यों बंद किया?</string>
     <string name="reengage_welcome_back_thanks">हमें बताने के लिए धन्यवाद।</string>
     <string name="reengage_welcome_back_title">फिर से स्वागत है</string>
-    <string name="refer_and_earn">रेफ़र करें और कमाएँ</string>
+    <string name="refer_and_earn">दोस्तों को आमंत्रित करें</string>
     <string name="refer_friends_code_hint">अपना कोड शेयर करें। दोस्त साइन अप करते समय इसे डालते हैं।</string>
-    <string name="refer_friends_detail">अधिक कनेक्शन हमारे समुदाय को गुमनाम रहने में मदद करते हैं (और आपको पैसे कमाने में मदद करते हैं!)</string>
+    <string name="refer_friends_detail">किसी दोस्त को आमंत्रित करें: जब वे 2 दिन ऐप इस्तेमाल कर लें, तो आप दोनों को हर दिन 3 GiB ज़्यादा मिलेगा।</string>
     <string name="refer_friends_header">दोस्तों को रेफ़र करें</string>
     <string name="refer_friends_increase_free_data">कुछ दोस्तों को रेफ़र करें और अपनी मुफ्त डेटा को बढ़ते हुए देखें।</string>
     <string name="refer_friends_perks">आपको जीवनभर +%1$s GiB/दिन मिलेगा</string>

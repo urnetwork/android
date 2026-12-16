@@ -170,6 +170,20 @@ class DataPlanAlertsWiringTest {
     }
 
     @Test
+    fun `the low data notification states the balance and the refresh, and the banner keeps Get Pro`() {
+        // owner decision 12 (2026-12-16): the notification has its own body, with no Pro line
+        val notice = source("DataPlanAlerts.kt")
+            .substringAfter("private fun postLowDataNotice(")
+            .substringBefore("private fun withdrawLowDataNotice(")
+        assertTrue(notice.contains("context.getString(R.string.data_low_notification_body, formatBalanceBytes(alert.availableByteCount), time),"))
+        assertFalse(notice.contains("R.string.data_low_body"))
+        // the banner the tap opens keeps its words and its Get Pro
+        val banner = source("ui/connect/DataPlanAlertNotices.kt")
+        assertTrue(banner.contains("id = R.string.data_low_body,"))
+        assertTrue(banner.contains("navController.navigateToUpgradeForLowData()"))
+    }
+
+    @Test
     fun `the alerts never ask for the notification permission`() {
         for (path in listOf("DataPlanAlerts.kt", "ui/connect/DataPlanAlertNotices.kt")) {
             val text = source(path)
