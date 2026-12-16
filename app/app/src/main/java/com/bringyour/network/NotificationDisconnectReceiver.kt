@@ -19,16 +19,14 @@ class NotificationDisconnectReceiver : BroadcastReceiver() {
             return
         }
         // the disconnect acts on the device: in a process just started for
-        // this tap it runs once the startup has restored the device, the
-        // broadcast held until then, without holding the main thread
-        // (MainApplication's applicationStartup)
+        // this tap it runs once the startup has restored the device, without
+        // holding the main thread (MainApplication's applicationStartup). The
+        // broadcast is held until then, but never past its bound
+        // (BroadcastHold): the startup can outlast a broadcast's deadline
+        // (crash cause A20), and the disconnect then runs after the release.
         val pending = goAsync()
-        app.whenApplicationStateReady(null) {
-            try {
-                app.disconnectVpnConnection("notification")
-            } finally {
-                pending.finish()
-            }
+        app.whenApplicationStateReadyForBroadcast(release = { pending.finish() }) {
+            app.disconnectVpnConnection("notification")
         }
     }
 }
