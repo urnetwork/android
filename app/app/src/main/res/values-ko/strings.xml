@@ -447,6 +447,7 @@
     <string name="data_limit_held_notice">추가 데이터를 사용할 수 있게 되거나 연결을 해제할 때까지 트래픽이 터널 안에 보류됩니다.</string>
     <string name="data_limit_reached">데이터 한도에 도달했습니다</string>
     <string name="data_low_body">%1$s 남았습니다. 무료 데이터는 %2$s 후에 갱신됩니다. UR Pro는 매달 10 TiB를 추가로 제공합니다.</string>
+    <string name="data_low_notification_body">%1$s 남았습니다. 무료 데이터는 %2$s 후에 갱신됩니다.</string>
     <string name="data_low_title">오늘의 무료 데이터를 대부분 사용했습니다</string>
     <string name="data_usage">데이터 사용량</string>
     <string name="default_daily_data">기본적으로 매일 %1$s를 받습니다.</string>
@@ -1372,7 +1373,7 @@
     <string name="reengage_auto_connect_android_action">VPN 설정 열기</string>
     <string name="reengage_auto_connect_title">자동으로 연결할까요?</string>
     <string name="reengage_reminder_connection_fixes">마지막으로 연결한 이후 %1$s에서 연결이 더 안정적으로 바뀌었습니다.</string>
-    <string name="reengage_reminder_connection_region">새 \'연결 지역\' 설정이 중국 본토에서의 연결을 도와줍니다.</string>
+    <string name="reengage_reminder_connection_region">이전에 연결이 잘 안 되셨나요? \'사용자 지정 DNS\'에서 새 \'연결 지역\' 설정을 사용해 보세요.</string>
     <string name="reengage_reminder_neutral">URnetwork는 필요할 때 언제든 준비되어 있습니다. 한 번만 탭하면 연결됩니다.</string>
     <string name="reengage_reminder_post_quantum">\'포스트 양자 암호화\'를 사용할 수 있습니다. 연결 화면의 연결 옵션에서 켜세요.</string>
     <string name="reengage_reminders_channel_name">리마인더</string>
@@ -1383,9 +1384,9 @@
     <string name="reengage_welcome_back_reasons_title">왜 사용을 멈추셨나요?</string>
     <string name="reengage_welcome_back_thanks">알려 주셔서 감사합니다.</string>
     <string name="reengage_welcome_back_title">다시 오신 것을 환영합니다</string>
-    <string name="refer_and_earn">추천하고 수익 얻기</string>
+    <string name="refer_and_earn">친구 초대</string>
     <string name="refer_friends_code_hint">코드를 공유하세요. 친구가 가입할 때 입력하면 됩니다.</string>
-    <string name="refer_friends_detail">더 많은 연결은 우리 커뮤니티가 익명성을 유지하는 데 도움이 됩니다 (그리고 당신의 수익에도 도움이 됩니다!)</string>
+    <string name="refer_friends_detail">친구 초대: 친구가 앱을 2일 동안 사용하면 두 분 모두 하루에 3 GiB를 더 받습니다.</string>
     <string name="refer_friends_header">친구 추천하기</string>
     <string name="refer_friends_increase_free_data">친구를 추천하고 무료 데이터가 늘어나는 것을 확인하세요.</string>
     <string name="refer_friends_perks">평생 +%1$s GiB/일을 받습니다</string>

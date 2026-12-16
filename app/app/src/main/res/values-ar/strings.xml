@@ -447,6 +447,7 @@
     <string name="data_limit_held_notice">تبقى حركة بياناتك محتجزة داخل النفق حتى تتوفر بيانات إضافية أو تقوم بقطع الاتصال.</string>
     <string name="data_limit_reached">تم بلوغ حد البيانات</string>
     <string name="data_low_body">المتبقي: %1$s. تتجدد البيانات المجانية بعد %2$s. يضيف UR Pro مساحة 10 TiB شهريًا.</string>
+    <string name="data_low_notification_body">المتبقي: %1$s. تتجدد البيانات المجانية بعد %2$s.</string>
     <string name="data_low_title">استُخدم معظم بيانات اليوم المجانية</string>
     <string name="data_usage">استخدام البيانات</string>
     <string name="default_daily_data">افتراضيًا، تحصل على %1$s كل يوم.</string>
@@ -1372,7 +1373,7 @@
     <string name="reengage_auto_connect_android_action">فتح إعدادات VPN</string>
     <string name="reengage_auto_connect_title">الاتصال تلقائيًا؟</string>
     <string name="reengage_reminder_connection_fixes">أصبحت الاتصالات على %1$s أكثر موثوقية منذ آخر اتصال لك.</string>
-    <string name="reengage_reminder_connection_region">يساعدك إعداد «منطقة الاتصال» الجديد على الاتصال من البر الرئيسي للصين.</string>
+    <string name="reengage_reminder_connection_region">هل واجهت صعوبة في الاتصال من قبل؟ جرّب إعداد «منطقة الاتصال» الجديد في «DNS مخصص».</string>
     <string name="reengage_reminder_neutral">URnetwork جاهز متى احتجت إليه. نقرة واحدة تكفي للاتصال.</string>
     <string name="reengage_reminder_post_quantum">«التشفير ما بعد الكمومي» جاهز للاستخدام. فعّله من خيارات الاتصال في شاشة «اربط».</string>
     <string name="reengage_reminders_channel_name">التذكيرات</string>
@@ -1383,9 +1384,9 @@
     <string name="reengage_welcome_back_reasons_title">لماذا توقفت؟</string>
     <string name="reengage_welcome_back_thanks">شكرًا لإخبارنا.</string>
     <string name="reengage_welcome_back_title">مرحبًا بعودتك</string>
-    <string name="refer_and_earn">الإحالة والربح</string>
+    <string name="refer_and_earn">دعوة الأصدقاء</string>
     <string name="refer_friends_code_hint">شارك رمزك. يدخله أصدقاؤك عند التسجيل.</string>
-    <string name="refer_friends_detail">المزيد من الاتصالات يساعد مجتمعنا على البقاء مجهول الهوية (ويساعدك على كسب المال!)</string>
+    <string name="refer_friends_detail">ادعُ صديقًا: يحصل كلٌّ منكما على 3 GiB إضافية يوميًا بعد أن يستخدم صديقك التطبيق في يومين.</string>
     <string name="refer_friends_header">إحالة الأصدقاء</string>
     <string name="refer_friends_increase_free_data">قم بإحالة بعض الأصدقاء وشاهد بياناتك المجانية تزداد.</string>
     <string name="refer_friends_perks">تحصل على +%1$s GiB/يوم مدى الحياة</string>

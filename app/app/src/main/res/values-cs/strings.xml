@@ -447,6 +447,7 @@
     <string name="data_limit_held_notice">Váš provoz zůstává zadržen v tunelu, dokud nebudou k dispozici další data nebo se neodpojíte.</string>
     <string name="data_limit_reached">Dosažen limit dat</string>
     <string name="data_low_body">Zbývá %1$s. Data zdarma se obnoví za %2$s. UR Pro přidává 10 TiB měsíčně.</string>
+    <string name="data_low_notification_body">Zbývá %1$s. Data zdarma se obnoví za %2$s.</string>
     <string name="data_low_title">Většina dnešních dat zdarma je využita</string>
     <string name="data_usage">Využití dat</string>
     <string name="default_daily_data">Ve výchozím nastavení dostáváte každý den %1$s.</string>
@@ -1372,7 +1373,7 @@
     <string name="reengage_auto_connect_android_action">Otevřít nastavení VPN</string>
     <string name="reengage_auto_connect_title">Připojovat automaticky?</string>
     <string name="reengage_reminder_connection_fixes">Od vašeho posledního připojení jsou připojení na platformě %1$s spolehlivější.</string>
-    <string name="reengage_reminder_connection_region">Nové nastavení Oblast připojení vám pomůže připojit se z pevninské Číny.</string>
+    <string name="reengage_reminder_connection_region">Měli jste dříve potíže s připojením? Vyzkoušejte nové nastavení Oblast připojení v části Vlastní DNS.</string>
     <string name="reengage_reminder_neutral">URnetwork je připravený, kdykoli ho budete potřebovat. Připojíte se jedním klepnutím.</string>
     <string name="reengage_reminder_post_quantum">Postkvantové šifrování je připravené k použití. Zapněte ho v možnostech připojení na obrazovce Připojit.</string>
     <string name="reengage_reminders_channel_name">Připomenutí</string>
@@ -1383,9 +1384,9 @@
     <string name="reengage_welcome_back_reasons_title">Proč jste přestali?</string>
     <string name="reengage_welcome_back_thanks">Děkujeme, že jste nám to řekli.</string>
     <string name="reengage_welcome_back_title">Vítejte zpět</string>
-    <string name="refer_and_earn">Doporuč a získej</string>
+    <string name="refer_and_earn">Pozvat přátele</string>
     <string name="refer_friends_code_hint">Sdílejte svůj kód. Přátelé ho zadají při registraci.</string>
-    <string name="refer_friends_detail">Více připojení pomáhá naší komunitě zůstat anonymní (a pomáhá vám vydělávat!)</string>
+    <string name="refer_friends_detail">Pozvěte přítele: jakmile aplikaci použije ve 2 dnech, oba dostanete o 3 GiB denně více.</string>
     <string name="refer_friends_header">Doporučte přátele</string>
     <string name="refer_friends_increase_free_data">Doporučte pár přátel a sledujte, jak vaše bezplatná data rostou.</string>
     <string name="refer_friends_perks">Získáte +%1$s GiB/den na celý život</string>

@@ -447,6 +447,7 @@
     <string name="data_limit_held_notice">Dein Datenverkehr wird im Tunnel gehalten, bis wieder Daten verfügbar sind oder du die Verbindung trennst.</string>
     <string name="data_limit_reached">Datenlimit erreicht</string>
     <string name="data_low_body">Noch %1$s übrig. Kostenlose Daten werden in %2$s erneuert. UR Pro bietet zusätzlich 10 TiB pro Monat.</string>
+    <string name="data_low_notification_body">Noch %1$s übrig. Kostenlose Daten werden in %2$s erneuert.</string>
     <string name="data_low_title">Die meisten kostenlosen Daten für heute sind verbraucht</string>
     <string name="data_usage">Datennutzung</string>
     <string name="default_daily_data">Standardmäßig erhältst du jeden Tag %1$s.</string>
@@ -1372,7 +1373,7 @@
     <string name="reengage_auto_connect_android_action">VPN-Einstellungen öffnen</string>
     <string name="reengage_auto_connect_title">Automatisch verbinden?</string>
     <string name="reengage_reminder_connection_fixes">Seit deiner letzten Verbindung sind die Verbindungen unter %1$s zuverlässiger geworden.</string>
-    <string name="reengage_reminder_connection_region">Die neue Einstellung „Verbindungsregion“ hilft dir, dich aus Festlandchina zu verbinden.</string>
+    <string name="reengage_reminder_connection_region">Hattest du bisher Probleme beim Verbinden? Probier die neue Einstellung „Verbindungsregion“ unter „Eigenes DNS“ aus.</string>
     <string name="reengage_reminder_neutral">URnetwork ist bereit, wenn du es brauchst. Ein Tippen verbindet dich.</string>
     <string name="reengage_reminder_post_quantum">Die „Post-Quanten-Verschlüsselung“ ist bereit. Schalte sie in den Verbindungsoptionen auf dem Bildschirm „Verbinde“ ein.</string>
     <string name="reengage_reminders_channel_name">Erinnerungen</string>
@@ -1383,9 +1384,9 @@
     <string name="reengage_welcome_back_reasons_title">Warum hast du aufgehört?</string>
     <string name="reengage_welcome_back_thanks">Danke, dass du es uns gesagt hast.</string>
     <string name="reengage_welcome_back_title">Willkommen zurück</string>
-    <string name="refer_and_earn">Werben und verdienen</string>
+    <string name="refer_and_earn">Freunde einladen</string>
     <string name="refer_friends_code_hint">Teile deinen Code. Freunde geben ihn bei der Anmeldung ein.</string>
-    <string name="refer_friends_detail">Mehr Verbindungen helfen unserer Community, anonym zu bleiben (und helfen dir, Geld zu verdienen!)</string>
+    <string name="refer_friends_detail">Lade einen Freund ein: Ihr bekommt beide 3 GiB mehr pro Tag, sobald er die App an 2 Tagen genutzt hat.</string>
     <string name="refer_friends_header">Freunde werben</string>
     <string name="refer_friends_increase_free_data">Empfehle ein paar Freunde und sieh zu, wie dein kostenloses Datenvolumen steigt.</string>
     <string name="refer_friends_perks">Du erhältst +%1$s GiB/Tag – ein Leben lang</string>

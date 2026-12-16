@@ -447,6 +447,7 @@
     <string name="data_limit_held_notice">Je verkeer wordt in de tunnel vastgehouden totdat er meer data beschikbaar is of je de verbinding verbreekt.</string>
     <string name="data_limit_reached">Datalimiet bereikt</string>
     <string name="data_low_body">Nog %1$s over. Gratis data wordt over %2$s vernieuwd. UR Pro voegt 10 TiB per maand toe.</string>
+    <string name="data_low_notification_body">Nog %1$s over. Gratis data wordt over %2$s vernieuwd.</string>
     <string name="data_low_title">Het grootste deel van de gratis data van vandaag is gebruikt</string>
     <string name="data_usage">Dataverbruik</string>
     <string name="default_daily_data">Standaard krijg je elke dag %1$s.</string>
@@ -1372,7 +1373,7 @@
     <string name="reengage_auto_connect_android_action">VPN-instellingen openen</string>
     <string name="reengage_auto_connect_title">Automatisch verbinden?</string>
     <string name="reengage_reminder_connection_fixes">Sinds je laatste verbinding zijn verbindingen op %1$s betrouwbaarder geworden.</string>
-    <string name="reengage_reminder_connection_region">De nieuwe instelling Verbindingsregio helpt je om verbinding te maken vanuit het vasteland van China.</string>
+    <string name="reengage_reminder_connection_region">Had je eerder moeite met verbinden? Probeer de nieuwe instelling Verbindingsregio onder Aangepaste DNS.</string>
     <string name="reengage_reminder_neutral">URnetwork staat klaar wanneer je het nodig hebt. Eén tik en je bent verbonden.</string>
     <string name="reengage_reminder_post_quantum">Post-quantumversleuteling is klaar voor gebruik. Zet die aan in de verbindingsopties op het scherm Verbinden.</string>
     <string name="reengage_reminders_channel_name">Herinneringen</string>
@@ -1383,9 +1384,9 @@
     <string name="reengage_welcome_back_reasons_title">Waarom ben je gestopt?</string>
     <string name="reengage_welcome_back_thanks">Bedankt dat je het ons laat weten.</string>
     <string name="reengage_welcome_back_title">Welkom terug</string>
-    <string name="refer_and_earn">Verwijs door en verdien</string>
+    <string name="refer_and_earn">Vrienden uitnodigen</string>
     <string name="refer_friends_code_hint">Deel je code. Vrienden voeren hem in bij het aanmelden.</string>
-    <string name="refer_friends_detail">Meer verbindingen helpen onze community anoniem te blijven (en helpen je verdienen!)</string>
+    <string name="refer_friends_detail">Nodig een vriend uit: jullie krijgen allebei 3 GiB extra per dag zodra die de app op 2 dagen heeft gebruikt.</string>
     <string name="refer_friends_header">Vrienden doorverwijzen</string>
     <string name="refer_friends_increase_free_data">Verwijs wat vrienden door en zie je gratis data stijgen.</string>
     <string name="refer_friends_perks">Jij krijgt +%1$s GiB/dag voor altijd</string>

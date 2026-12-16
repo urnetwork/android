@@ -526,7 +526,8 @@ class DataPlanAlerts @Inject constructor(
             context,
             LOW_DATA_NOTIFICATION_ID,
             context.getString(R.string.data_low_title),
-            context.getString(R.string.data_low_body, formatBalanceBytes(alert.availableByteCount), time),
+            // the balance and the refresh only: Get Pro is the banner's, which the tap opens (owner decision 12)
+            context.getString(R.string.data_low_notification_body, formatBalanceBytes(alert.availableByteCount), time),
             // it says nothing once the free data refreshes
             timeoutAfterMillis = nextFreeRefreshMillis(nowMillis) - nowMillis,
         )
@@ -653,6 +654,8 @@ class DataPlanAlerts @Inject constructor(
                 .setStyle(NotificationCompat.BigTextStyle().bigText(body))
                 .setContentIntent(open)
                 .setAutoCancel(true)
+                // the lock screen shows "URnetwork" alone where the user hides sensitive content
+                .privateOnLockScreen(context, CHANNEL_ID)
                 .apply { timeoutAfterMillis?.takeIf { 0L < it }?.let { setTimeoutAfter(it) } }
                 .build()
             NotificationManagerCompat.from(context).notify(id, notification)

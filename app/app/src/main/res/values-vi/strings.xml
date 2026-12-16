@@ -447,6 +447,7 @@
     <string name="data_limit_held_notice">Lưu lượng của bạn được giữ trong đường hầm cho đến khi có thêm dữ liệu hoặc bạn ngắt kết nối.</string>
     <string name="data_limit_reached">Đã đạt giới hạn dữ liệu</string>
     <string name="data_low_body">Còn %1$s. Dữ liệu miễn phí sẽ được làm mới sau %2$s. UR Pro bổ sung 10 TiB mỗi tháng.</string>
+    <string name="data_low_notification_body">Còn %1$s. Dữ liệu miễn phí sẽ được làm mới sau %2$s.</string>
     <string name="data_low_title">Phần lớn dữ liệu miễn phí hôm nay đã được dùng</string>
     <string name="data_usage">Mức sử dụng dữ liệu</string>
     <string name="default_daily_data">Theo mặc định, bạn nhận được %1$s mỗi ngày.</string>
@@ -1372,7 +1373,7 @@
     <string name="reengage_auto_connect_android_action">Mở cài đặt VPN</string>
     <string name="reengage_auto_connect_title">Tự động kết nối?</string>
     <string name="reengage_reminder_connection_fixes">Từ lần kết nối gần nhất của bạn, kết nối trên %1$s đã ổn định hơn.</string>
-    <string name="reengage_reminder_connection_region">Cài đặt “Khu vực kết nối” mới giúp bạn kết nối từ Trung Quốc đại lục.</string>
+    <string name="reengage_reminder_connection_region">Trước đây khó kết nối? Hãy thử cài đặt “Khu vực kết nối” mới trong “DNS tùy chỉnh”.</string>
     <string name="reengage_reminder_neutral">URnetwork luôn sẵn sàng khi bạn cần. Chỉ một chạm là kết nối.</string>
     <string name="reengage_reminder_post_quantum">“Mã hóa hậu lượng tử” đã sẵn sàng. Hãy bật nó trong tùy chọn kết nối trên màn hình “Kết nối”.</string>
     <string name="reengage_reminders_channel_name">Lời nhắc</string>
@@ -1383,9 +1384,9 @@
     <string name="reengage_welcome_back_reasons_title">Vì sao bạn ngừng dùng?</string>
     <string name="reengage_welcome_back_thanks">Cảm ơn bạn đã cho chúng tôi biết.</string>
     <string name="reengage_welcome_back_title">Chào mừng bạn trở lại</string>
-    <string name="refer_and_earn">Giới thiệu và kiếm tiền</string>
+    <string name="refer_and_earn">Mời bạn bè</string>
     <string name="refer_friends_code_hint">Chia sẻ mã của bạn. Bạn bè nhập mã khi đăng ký.</string>
-    <string name="refer_friends_detail">Nhiều kết nối hơn giúp cộng đồng của chúng ta ẩn danh (và giúp bạn kiếm tiền!)</string>
+    <string name="refer_friends_detail">Mời một người bạn: khi bạn ấy đã dùng ứng dụng trong 2 ngày, cả hai sẽ nhận thêm 3 GiB mỗi ngày.</string>
     <string name="refer_friends_header">Giới thiệu bạn bè</string>
     <string name="refer_friends_increase_free_data">Giới thiệu bạn bè và xem dữ liệu miễn phí của bạn tăng lên.</string>
     <string name="refer_friends_perks">Bạn nhận được +%1$s GiB/ngày trọn đời</string>

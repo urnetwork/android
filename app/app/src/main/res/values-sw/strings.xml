@@ -447,6 +447,7 @@
     <string name="data_limit_held_notice">Trafiki yako imeshikiliwa ndani ya handaki hadi data zaidi ipatikane au utenganishe.</string>
     <string name="data_limit_reached">Kikomo cha data kimefikiwa</string>
     <string name="data_low_body">Zimebaki %1$s. Data ya bure itasasishwa baada ya %2$s. UR Pro inaongeza 10 TiB kwa mwezi.</string>
+    <string name="data_low_notification_body">Zimebaki %1$s. Data ya bure itasasishwa baada ya %2$s.</string>
     <string name="data_low_title">Sehemu kubwa ya data ya bure ya leo imetumika</string>
     <string name="data_usage">Matumizi ya data</string>
     <string name="default_daily_data">Kwa chaguomsingi, unapata %1$s kila siku.</string>
@@ -1372,7 +1373,7 @@
     <string name="reengage_auto_connect_android_action">Fungua mipangilio ya VPN</string>
     <string name="reengage_auto_connect_title">Unganisha kiotomatiki?</string>
     <string name="reengage_reminder_connection_fixes">Tangu ulipounganisha mara ya mwisho, miunganisho kwenye %1$s imekuwa ya kuaminika zaidi.</string>
-    <string name="reengage_reminder_connection_region">Mpangilio mpya wa “Eneo la muunganisho” unakusaidia kuunganisha ukiwa China bara.</string>
+    <string name="reengage_reminder_connection_region">Ulikuwa na shida ya kuunganisha awali? Jaribu mpangilio mpya wa “Eneo la muunganisho” katika “DNS maalum”.</string>
     <string name="reengage_reminder_neutral">URnetwork iko tayari unapoihitaji. Mguso mmoja unakuunganisha.</string>
     <string name="reengage_reminder_post_quantum">“Usimbaji fiche wa baada ya kwantamu” uko tayari kutumika. Uwashe katika chaguo za kuunganisha kwenye skrini ya “Unganisha”.</string>
     <string name="reengage_reminders_channel_name">Vikumbusho</string>
@@ -1383,9 +1384,9 @@
     <string name="reengage_welcome_back_reasons_title">Kwa nini uliacha?</string>
     <string name="reengage_welcome_back_thanks">Asante kwa kutuambia.</string>
     <string name="reengage_welcome_back_title">Karibu tena</string>
-    <string name="refer_and_earn">Rejelea na upate</string>
+    <string name="refer_and_earn">Alika marafiki</string>
     <string name="refer_friends_code_hint">Shiriki msimbo wako. Marafiki wanauweka wanapojisajili.</string>
-    <string name="refer_friends_detail">Miunganisho zaidi husaidia jumuiya yetu kubaki bila majina (na kukusaidia kupata!)</string>
+    <string name="refer_friends_detail">Alika rafiki: kila mmoja wenu atapata 3 GiB zaidi kwa siku baada ya rafiki yako kutumia programu kwa siku 2.</string>
     <string name="refer_friends_header">Rejelea marafiki</string>
     <string name="refer_friends_increase_free_data">Rejelea marafiki na uone data yako ya bure ikiongezeka.</string>
     <string name="refer_friends_perks">Unapata +%1$s GiB/siku maisha yote</string>

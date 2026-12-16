@@ -447,6 +447,7 @@
     <string name="data_limit_held_notice">ترافیک شما در تونل نگه داشته می‌شود تا زمانی که دادهٔ بیشتری در دسترس قرار گیرد یا اتصال را قطع کنید.</string>
     <string name="data_limit_reached">به سقف داده رسیده‌اید</string>
     <string name="data_low_body">%1$s باقی مانده است. دادهٔ رایگان %2$s دیگر تجدید می‌شود. UR Pro ماهانه 10 TiB اضافه می‌کند.</string>
+    <string name="data_low_notification_body">%1$s باقی مانده است. دادهٔ رایگان %2$s دیگر تجدید می‌شود.</string>
     <string name="data_low_title">بیشتر دادهٔ رایگان امروز مصرف شده است</string>
     <string name="data_usage">مصرف داده</string>
     <string name="default_daily_data">به‌طور پیش‌فرض، هر روز %1$s دریافت می‌کنید.</string>
@@ -1372,7 +1373,7 @@
     <string name="reengage_auto_connect_android_action">باز کردن تنظیمات VPN</string>
     <string name="reengage_auto_connect_title">اتصال خودکار؟</string>
     <string name="reengage_reminder_connection_fixes">از آخرین اتصال شما، اتصال‌ها در %1$s پایدارتر شده‌اند.</string>
-    <string name="reengage_reminder_connection_region">تنظیم جدید «منطقهٔ اتصال» به شما کمک می‌کند از سرزمین اصلی چین وصل شوید.</string>
+    <string name="reengage_reminder_connection_region">قبلاً در اتصال مشکل داشتید؟ تنظیم جدید «منطقهٔ اتصال» را در «DNS سفارشی» امتحان کنید.</string>
     <string name="reengage_reminder_neutral">URnetwork هر وقت لازمش داشته باشید آماده است. با یک ضربه وصل می‌شوید.</string>
     <string name="reengage_reminder_post_quantum">«رمزنگاری پساکوانتومی» آمادهٔ استفاده است. آن را در گزینه‌های اتصال در صفحهٔ «اتصال» روشن کنید.</string>
     <string name="reengage_reminders_channel_name">یادآورها</string>
@@ -1383,9 +1384,9 @@
     <string name="reengage_welcome_back_reasons_title">چرا کنار گذاشتید؟</string>
     <string name="reengage_welcome_back_thanks">ممنون که به ما گفتید.</string>
     <string name="reengage_welcome_back_title">خوش برگشتید</string>
-    <string name="refer_and_earn">دعوت کنید و درآمد کسب کنید</string>
+    <string name="refer_and_earn">دعوت از دوستان</string>
     <string name="refer_friends_code_hint">کد خود را به اشتراک بگذارید. دوستانتان هنگام ثبت‌نام آن را وارد می‌کنند.</string>
-    <string name="refer_friends_detail">اتصال‌های بیشتر به ناشناس ماندن جامعهٔ ما کمک می‌کنند (و به کسب درآمد شما هم!)</string>
+    <string name="refer_friends_detail">یک دوست را دعوت کنید: وقتی دوستتان در 2 روز از برنامه استفاده کند، هر دوی شما روزانه 3 GiB بیشتر می‌گیرید.</string>
     <string name="refer_friends_header">دعوت از دوستان</string>
     <string name="refer_friends_increase_free_data">چند دوست را دعوت کنید و افزایش دادهٔ رایگانتان را ببینید.</string>
     <string name="refer_friends_perks">شما برای همیشه +%1$s GiB در روز دریافت می‌کنید</string>
