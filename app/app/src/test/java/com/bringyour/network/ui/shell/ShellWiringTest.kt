@@ -139,7 +139,14 @@ class ShellWiringTest {
         val settings = source("ui/settings/SettingsScreen.kt")
         assertTrue(between(settings, "if (openRateUrnetwork != null) {", "Spacer(").contains("R.string.settings_rate_urnetwork"))
         // the migration bar's slot (ST1)
-        assertTrue(between(host, "Column {", "MainNavContent(").contains("if (sidecarShell) {\n                                MigrationBarSlot(bar = migrationBar)"))
+        // its Move, Open and Review open Account › Storage until the wizard (ST7) exists
+        assertTrue(
+            between(host, "Column {", "MainNavContent(").contains(
+                "if (sidecarShell) {\n                                MigrationBarSlot(\n" +
+                    "                                    bar = migrationBar,\n" +
+                    "                                    onOpen = { navController.navigate(Route.Storage) },\n",
+            ),
+        )
     }
 
     @Test
