@@ -778,7 +778,10 @@ If the user has **Settings → Location** turned **off**, the mock provider is r
 disabled and no app receives the fixes, even though every API call succeeds. Detect with
 `LocationManager.isLocationEnabled()` (API 28+) and surface it in the setup guide with a
 link to `Settings.ACTION_LOCATION_SOURCE_SETTINGS`. On API 26–27 fall back to
-`isProviderEnabled(GPS_PROVIDER) || isProviderEnabled(NETWORK_PROVIDER)`.
+`isProviderEnabled(GPS_PROVIDER) || isProviderEnabled(NETWORK_PROVIDER)`. When that read
+throws, read `Settings.Secure.LOCATION_MODE` instead: the platform stores the switch there.
+A Galaxy S23 FE on Android 16 throws `NoSuchMethodError` from inside `isLocationEnabled()`
+(factury crash C17).
 
 ### 6.7 The exit-target grace window
 
@@ -1154,6 +1157,7 @@ detectable, and still taints fixes as mock.
 | **User turns Developer options off entirely** | Same as deselection (Settings resets the op via `onDeveloperOptionsDisabled`). Same `ORPHANED` handling. |
 | **Another mock app is selected** | Implicit deselection → `ORPHANED`; also treat "op ALLOWED but our providers were replaced by theirs" as a normal loss and just report `NEEDS_SELECTION`. |
 | **Location master switch off** | All calls succeed, nothing is delivered. Detect with `isLocationEnabled()` (28+) and gate into `NEEDS_LOCATION_ON`. |
+| **A vendor framework throws from a setup-signal read** | A Galaxy S23 FE on Android 16 throws `NoSuchMethodError` from inside `isLocationEnabled()` (factury crash C17). That is an `Error`, and on the controller's thread it killed the process. So every signal read catches `Throwable` (`readMockLocationSignal`), logs the failure, and reads as not set up; location services falls back to `Settings.Secure.LOCATION_MODE` first. A process start reads the signals only when the toggle is on. With the toggle off, the feature's screens read them when they show. |
 | **Multi-user / work profile** | The op is per-uid-per-user; the picker only lists apps in the current user. Nothing special to do, but don't assume a single global state. |
 | **Direct boot / pre-unlock** | Don't attempt anything before user unlock; `LocationManagerService`'s provider set is still settling during boot. Arm from the existing post-unlock VPN startup path. |
 | **API 26–30 device** | No `fused` mocking (pointless pre-31 anyway); legacy `addTestProvider` overload; must remove-before-add; `isLocationEnabled()` unavailable on 26–27 → fall back to `isProviderEnabled`. |
