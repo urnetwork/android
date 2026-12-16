@@ -266,8 +266,8 @@
     <string name="bot_agents_you">あなた</string>
     <string name="bot_harnesses_create">リモートハーネスを作成</string>
     <string name="bot_harnesses_create_line">選んだマシンとプロバイダーで動く、エンクレーブ内のハーネス。料金は時間単位です。</string>
+    <string name="bot_harnesses_enclaves">エンクレーブ</string>
     <string name="bot_harnesses_not_ready">準備ができていません</string>
-    <string name="bot_harnesses_others">ほかのデバイスとエンクレーブ</string>
     <string name="bot_harnesses_others_line">各ハーネスの状態とエージェント、そのハーネスへの切り替え。</string>
     <string name="bot_harnesses_ready">準備完了</string>
     <string name="bot_harnesses_title">ハーネス</string>
@@ -2028,6 +2028,15 @@
     <string name="remote">リモート</string>
     <string name="remote_dns_servers">リモートDNSサーバー</string>
     <string name="remote_doh_urls">リモートDoH URL</string>
+    <string name="remote_harnesses_attach_coming">近日公開: 各デバイスが応答するかどうか、そのエージェント、そのデバイスへの接続。</string>
+    <string name="remote_harnesses_devices">ほかのデバイス</string>
+    <string name="remote_harnesses_failed">ほかのデバイスを読み込めませんでした。</string>
+    <string name="remote_harnesses_none">ほかのデバイスで ur は動いていません。</string>
+    <string name="remote_harnesses_refused">現在、このアカウントではほかのデバイスを一覧表示できません。</string>
+    <string name="remote_harnesses_state_not_answering">応答なし</string>
+    <string name="remote_harnesses_state_reachable">接続可能</string>
+    <string name="remote_harnesses_state_unknown">状態不明</string>
+    <string name="remote_harnesses_unnamed">名前のないデバイス</string>
     <string name="remote_lowercase">リモート</string>
     <string name="remove">削除</string>
     <string name="remove_from_favorites">お気に入りから削除</string>
