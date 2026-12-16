@@ -15,12 +15,25 @@ import kotlinx.coroutines.withContext
 
 internal interface PersonalDisclosureSource {
     fun current(): Boolean
-    fun read(): PersonalDisclosures
-    fun open(shown: PersonalDisclosure, active: () -> Boolean)
-    fun acknowledge(shown: PersonalDisclosure, active: () -> Boolean)
+    fun review(): PersonalDisclosureReceipt
 }
 
-// A dispatched JNI write can outlive this screen. A reopened screen must read after that write returns.
+/** These operations retain the native review that produced this catalogue. */
+internal class PersonalDisclosureReceipt(
+    val catalogue: PersonalDisclosures,
+    private val open: (PersonalDisclosure, () -> Boolean) -> Unit,
+    private val acknowledge: (PersonalDisclosure, () -> Boolean) -> Unit,
+) {
+    fun apply(shown: PersonalDisclosure, acknowledgment: Boolean, active: () -> Boolean) {
+        check(active() && catalogue.rows.any { it === shown } && shown.scope == "person")
+        if (acknowledgment) {
+            check(shown.canAcknowledge)
+            acknowledge(shown, active)
+        } else open(shown, active)
+    }
+}
+
+// An already-dispatched JNI write may outlive its navigation entry. The next read must observe its outcome.
 private val personalDisclosureOperations = Mutex()
 
 internal sealed interface PersonalDisclosuresState {
@@ -28,9 +41,9 @@ internal sealed interface PersonalDisclosuresState {
     data object Loading : PersonalDisclosuresState
     data object Unavailable : PersonalDisclosuresState
     data class List(val catalogue: PersonalDisclosures) : PersonalDisclosuresState
-    data class Detail(
+    class Detail(
         val shown: PersonalDisclosure,
-        val policyVersion: ULong,
+        val receipt: PersonalDisclosureReceipt,
         val opened: Boolean = false,
     ) : PersonalDisclosuresState
 }
@@ -71,7 +84,7 @@ internal class PersonalDisclosuresModel(private val scope: CoroutineScope, priva
     fun reload() {
         retirePage()
         owned = PersonalDisclosuresState.Loading
-        read { native, _ -> PersonalDisclosuresState.List(native.read()) }
+        read { native, _ -> PersonalDisclosuresState.List(native.review().catalogue) }
     }
 
     fun select(row: PersonalDisclosure) {
@@ -80,10 +93,9 @@ internal class PersonalDisclosuresModel(private val scope: CoroutineScope, priva
         retirePage()
         owned = PersonalDisclosuresState.Loading
         read { native, _ ->
-            val fresh = native.read()
-            val shown = fresh.match(listed.catalogue.policyVersion, row)
-            if (shown == null) PersonalDisclosuresState.List(fresh)
-            else PersonalDisclosuresState.Detail(shown, fresh.policyVersion)
+            val fresh = native.review()
+            val shown = fresh.match(listed.catalogue, row)
+            if (shown == null) PersonalDisclosuresState.List(fresh.catalogue) else PersonalDisclosuresState.Detail(shown, fresh)
         }
     }
 
@@ -100,31 +112,31 @@ internal class PersonalDisclosuresModel(private val scope: CoroutineScope, priva
         val detail = state as? PersonalDisclosuresState.Detail ?: return
         if (busy || detail.shown !== row || detail.opened != acknowledge || acknowledge && !row.canAcknowledge) return
         read { native, active ->
-            val before = native.read()
-            val fresh = before.match(detail.policyVersion, row) ?: return@read PersonalDisclosuresState.List(before)
-            if (acknowledge && !fresh.canAcknowledge) {
-                return@read PersonalDisclosuresState.Detail(fresh, before.policyVersion, opened = true)
-            }
-            check(active())
+            val before = native.review()
+            val fresh = before.match(detail.receipt.catalogue, row)
+                ?: return@read PersonalDisclosuresState.List(before.catalogue)
+            if (acknowledge && !fresh.canAcknowledge) return@read PersonalDisclosuresState.Detail(fresh, before, true)
             try {
-                if (acknowledge) native.acknowledge(row, active) else native.open(row, active)
+                detail.receipt.apply(row, acknowledge, active)
             } catch (cancelled: CancellationException) {
                 throw cancelled
             } catch (_: Exception) {
-                // The act may already have committed. Read once and require another review before any further act.
+                // The native act may already have committed. Reconcile into a fresh list; another act needs a new review.
                 check(active())
-                return@read PersonalDisclosuresState.List(native.read())
+                return@read PersonalDisclosuresState.List(native.review().catalogue)
             }
             check(active())
-            val after = native.read()
-            val result = after.match(detail.policyVersion, row) ?: return@read PersonalDisclosuresState.List(after)
-            if (acknowledge) check(result.covered && result.acknowledged >= result.version)
-            PersonalDisclosuresState.Detail(result, after.policyVersion, opened = true)
+            val after = native.review()
+            val result = after.match(detail.receipt.catalogue, row) ?: return@read PersonalDisclosuresState.List(after.catalogue)
+            if (acknowledge && !(result.covered && result.acknowledged >= result.version)) {
+                return@read PersonalDisclosuresState.List(after.catalogue)
+            }
+            PersonalDisclosuresState.Detail(result, after, opened = true)
         }
     }
 
-    private fun PersonalDisclosures.match(expectedPolicy: ULong, shown: PersonalDisclosure): PersonalDisclosure? =
-        if (policyVersion == expectedPolicy) rows.singleOrNull { it.sameText(shown) } else null
+    private fun PersonalDisclosureReceipt.match(prior: PersonalDisclosures, shown: PersonalDisclosure): PersonalDisclosure? =
+        if (catalogue.policyVersion == prior.policyVersion) catalogue.rows.singleOrNull { it.sameText(shown) } else null
 
     private fun read(block: (PersonalDisclosureSource, () -> Boolean) -> PersonalDisclosuresState) {
         val native = source ?: return

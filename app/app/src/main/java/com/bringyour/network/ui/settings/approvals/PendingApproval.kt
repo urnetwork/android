@@ -5,14 +5,11 @@ import com.bringyour.network.ui.account.team.isTeamMemberId
 /** Values copied from one native read. Equality includes warnings, the complete render and event order. */
 internal data class PendingApproval(
     val id: String?, val kind: String, val device: String?, val member: String?,
-    val position: Long, val raisedMillis: Long, val proposal: String?, val number: String?,
+    val position: ULong, val raisedMillis: Long, val proposal: String?, val number: String?,
     val action: String, val template: Boolean, val uses: Long, val channel: String,
     val text: String, val refusal: String, val offered: List<String>, val calendar: ApprovalCalendar?,
+    val detailsUnavailable: Boolean = false,
 ) {
-    fun canAdmit(owner: String) = kind == "admission" && id != null && isTeamMemberId(id) &&
-        device != null && isTeamMemberId(device) && member == owner && number != null &&
-        refusal.isBlank() && "approve" in offered
-
     val canSelectEvents get() = kind == "request" && action == "calendar_write" && channel == "device" &&
         id != null && isTeamMemberId(id) && device != null && isTeamMemberId(device) &&
         text.isNotBlank() && refusal.isBlank() && "approve" in offered &&
@@ -46,19 +43,7 @@ internal data class ApprovalEventFields(
 
 internal data class ApprovalReview(
     val item: PendingApproval, val selected: Set<Long> = item.calendar?.events.orEmpty().filter { it.on }.map { it.index }.toSet(),
-    val compared: Boolean = false,
-) {
-    fun canAdmit(owner: String) = compared && item.canAdmit(owner)
-}
-
-/** A positive ownership offer is issued only to a consented device of its signed subject member.
- * The subject of an arbitrary item, or an admission's universal dismiss offer, proves nothing. */
-internal fun List<PendingApproval>.hasMemberWitness(member: String): Boolean {
-    val subjects = filter { it.kind in setOf("admission", "admission_alarm") && "approve" in it.offered &&
-        it.id != null && isTeamMemberId(it.id) && it.device != null && isTeamMemberId(it.device) && it.refusal.isEmpty() }
-        .map { it.member }.toSet()
-    return subjects == setOf(member)
-}
+)
 
 internal fun List<PendingApproval>.matches(reviewed: PendingApproval): Boolean =
     reviewed.id != null && singleOrNull { it.id == reviewed.id } == reviewed

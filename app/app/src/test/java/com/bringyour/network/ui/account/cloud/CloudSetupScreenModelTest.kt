@@ -696,6 +696,7 @@ class CloudSetupScreenModelTest {
                 val observed = generation
                 if (!retrieve()) null else SidecarMemberEnrollment(
                     expectedMemberId = member,
+                    generation = 1L,
                     isCurrent = {
                         record("current")
                         current()
@@ -1038,6 +1039,7 @@ class CloudSetupScreenModelTest {
                 val observed = generation.value
                 if (!enrolled) null else SidecarMemberEnrollment(
                     expectedMemberId = "member",
+                    generation = 1L,
                     isCurrent = { true },
                     sameCredentialMember = {
                         proofs++
