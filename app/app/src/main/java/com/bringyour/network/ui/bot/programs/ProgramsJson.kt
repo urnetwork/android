@@ -117,14 +117,14 @@ internal object ProgramsJson {
         val run = status["run"]
         return ProgramStatusReport(
             programId = programId,
-            version = status.int("v"),
+            version = status.intOf("v"),
             run = status.text("run")?.takeIf(::validId),
             // "run": null is the sdk's word that no run was seen; a run that is no id reads as left out
             runStated = run == JsonNull || status.text("run")?.let(::validId) == true,
-            runsRunning = status.int("runs_running"),
+            runsRunning = status.intOf("runs_running"),
             busy = status.text("busy"),
             lastActiveMillis = status.text("last_active")?.let(::millisOf),
-            needsYou = status.int("needs_you"),
+            needsYou = status.intOf("needs_you"),
             progress = (status["progress"] as? JsonObject)?.let(::progress),
         )
     }
@@ -132,15 +132,15 @@ internal object ProgramsJson {
     private fun progress(progress: JsonObject): ProgramStatusProgressReport = ProgramStatusProgressReport(
         kind = progress.text("kind"),
         goal = progress.text("goal")?.let(::botSanitize),
-        done = progress.long("done"),
-        failed = progress.long("failed"),
-        skipped = progress.long("skipped"),
-        open = progress.long("open"),
-        total = progress.long("total"),
+        done = progress.longOf("done"),
+        failed = progress.longOf("failed"),
+        skipped = progress.longOf("skipped"),
+        open = progress.longOf("open"),
+        total = progress.longOf("total"),
         fraction = (progress["fraction"] as? JsonPrimitive)?.takeUnless { it.isString }?.doubleOrNull,
         unit = progress.text("unit")?.let(::botSanitize),
-        done24h = progress.long("done_24h"),
-        timeLeftSeconds = progress.long("time_left_s"),
+        done24h = progress.longOf("done_24h"),
+        timeLeftSeconds = progress.longOf("time_left_s"),
         ended = progress.text("ended"),
     )
 
@@ -175,11 +175,12 @@ internal object ProgramsJson {
         return ProgramPlace(kind, place.name?.let(::botSanitize).orEmpty(), running)
     }
 
+    // named apart from Java's keywords: kapt's stubs of this object are Java
     private fun JsonObject.text(key: String): String? = (get(key) as? JsonPrimitive)?.takeIf { it.isString }?.content
 
-    private fun JsonObject.int(key: String): Int? = (get(key) as? JsonPrimitive)?.takeUnless { it.isString }?.intOrNull
+    private fun JsonObject.intOf(key: String): Int? = (get(key) as? JsonPrimitive)?.takeUnless { it.isString }?.intOrNull
 
-    private fun JsonObject.long(key: String): Long? = (get(key) as? JsonPrimitive)?.takeUnless { it.isString }?.longOrNull
+    private fun JsonObject.longOf(key: String): Long? = (get(key) as? JsonPrimitive)?.takeUnless { it.isString }?.longOrNull
 
     // a canonical id, never the zero one
     private fun validId(value: String): Boolean = runCatching { UUID.fromString(value) }.getOrNull()?.let { id ->
