@@ -74,18 +74,8 @@ class MainNavViewModel @Inject constructor(
 
 }
 
-/**
- * The route a navigation destination's route string names, or null. It reads
- * Route's subclasses through kotlin-reflect, which can fail to load its own
- * metadata on a device (Play Android vitals, 60 days to 12-01:
- * IllegalStateException in Route.fromString): the route is then unknown, as
- * for a string that names none, rather than a crash.
- */
-private fun routeFromString(route: String): Route? = runCatching {
-    Route::class.sealedSubclasses.firstOrNull {
-        route.contains(it.qualifiedName.toString())
-    }?.objectInstance
-}.getOrNull()
+// Route.fromString and IntroRoute.fromString look the route up in RouteLookup.kt's
+// table, never through kotlin-reflect. A route added below belongs in that table.
 
 @Serializable
 sealed class IntroRoute {
