@@ -55,14 +55,17 @@ class SidecarHostWiringTest {
     }
 
     @Test
-    fun theSidecarOpensAsTheAndroidClassInTheNoBackupDirectoryWithNoPresenceSigner() {
+    fun theSidecarOpensAsTheAndroidClassInTheNoBackupDirectoryWithTheSourcesPresenceSigner() {
         val open = between(source("sidecar/SdkSidecarHost.kt"), "private fun openNow(", "\n    }\n")
         // each instance's StateDir under noBackupFilesDir/sidecar, which Auto Backup leaves out
         assertTrue(open.contains("File(File(context.noBackupFilesDir, SIDECAR_STATE_DIRECTORY_NAME), instance)"))
         assertTrue(open.contains("this.instance = instance"))
         assertTrue(open.contains("this.hostClass = Sdk.SidecarHostClassAndroid"))
-        // another device approves until android-ui-presence
-        assertTrue(open.contains("Sdk.newSidecarLocal(networkSpace, keyStore(), null, sidecarSettings)"))
+        // the app's own Sidecar takes the source's signer for its instance; a
+        // search window, in the background, none
+        assertTrue(open.contains("val presence = if (kind == SidecarSessionKind.APP) presenceSigner(instance) else null"))
+        assertTrue(open.contains("Sdk.newSidecarLocal(networkSpace, keyStore(), presence, sidecarSettings)"))
+        assertFalse(open.contains("keyStore(), null,"))
         assertTrue(open.contains("account.device.networkSpace"))
         val host = source("sidecar/SdkSidecarHost.kt")
         assertTrue(host.contains("File(context.noBackupFilesDir, AndroidSidecarKeyStore.DIRECTORY_NAME)"))

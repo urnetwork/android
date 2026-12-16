@@ -19,6 +19,7 @@ import com.bringyour.sdk.DeviceLocal
 import com.bringyour.sdk.Sdk
 import com.bringyour.sdk.Sidecar
 import com.bringyour.sdk.SidecarKeyStore
+import com.bringyour.sdk.SidecarPresenceSigner
 import com.bringyour.sdk.SidecarResult
 import com.bringyour.sdk.Sub
 import dagger.hilt.android.qualifiers.ApplicationContext
@@ -59,10 +60,13 @@ private const val TAG = "SdkSidecarHost"
  * only a search window the OS granted opens it, with evs and mail alone
  * ([setSearchWindow]), and hands it to [windowSidecar].
  *
- * Its key store is [AndroidSidecarKeyStore]. It hands no presence signer
- * (another device approves until android-ui-presence) and no push token
- * (android-ui-push). The open Sidecar goes to the screens' sdk adapters
- * through [SidecarSdkAccess].
+ * Its key store is [AndroidSidecarKeyStore]. Its presence signer is the one
+ * [SidecarPresenceSignerSource] makes (android-ui-presence): none, so
+ * another device approves, until the play flavor's build carries §16.6's
+ * release origin (K-104), and it refuses before any prompt until a presence
+ * key is registered here (AN-137). It hands no push token (android-ui-push).
+ * The open Sidecar goes to the screens' sdk adapters through
+ * [SidecarSdkAccess].
  *
  * Made when the application is injected, which can be before the user
  * unlocks (Direct Boot): nothing of the sdk, the key store or credential
@@ -108,10 +112,21 @@ class SdkSidecarHost @Inject constructor(
         )
     }
 
+    private val presenceSigners = SidecarPresenceSignerSource(
+        settings = SidecarPresenceSettings.default(),
+        appOrigin = { appSigningOrigin(context) },
+        authenticators = sidecarPresenceAuthenticators(context),
+        keys = NoRegisteredPresenceKeys,
+        encoder = { keyId, authenticatorData, clientDataJson, signature ->
+            Sdk.presenceEvidenceFromWebAuthnAssertion(keyId, authenticatorData, clientDataJson, signature)
+        },
+    )
+
     private val lifecycle = SidecarLifecycle(
         runtime = SdkSidecarRuntime(
             context = context,
             keyStore = { keyStore },
+            presenceSigner = { instance -> presenceSigners.signingFor(instance)?.let(::PlayPresenceSigner) },
             settings = settings,
             executor = { openExecutor },
             // the sdk's Close does not wait for the core's teardown and no
@@ -351,7 +366,9 @@ internal const val SIDECAR_STATE_DIRECTORY_NAME = "sidecar"
 
 /**
  * [SidecarRuntime] over the sdk: Sdk.newSidecarLocal on [executor], with
- * the app's key store and no presence signer, for the device's own network
+ * the app's key store and, for the app's own Sidecar, [presenceSigner]'s
+ * signer for the instance (a search window's gets none: no prompt shows in
+ * the background), for the device's own network
  * space (its api and services' urls). A session's close is settled by
  * [settleClose], which calls back once another Sidecar of the instance may
  * open.
@@ -359,6 +376,7 @@ internal const val SIDECAR_STATE_DIRECTORY_NAME = "sidecar"
 internal class SdkSidecarRuntime(
     private val context: Context,
     private val keyStore: () -> SidecarKeyStore,
+    private val presenceSigner: (instance: String) -> SidecarPresenceSigner?,
     private val settings: SidecarHostSettings,
     private val executor: () -> ExecutorService,
     private val settleClose: (() -> Unit) -> Unit,
@@ -392,7 +410,8 @@ internal class SdkSidecarRuntime(
             this.hostClass = Sdk.SidecarHostClassAndroid
             this.memoryBudgetByteCount = settings.memoryBudgetByteCount
         }
-        val sidecar = Sdk.newSidecarLocal(networkSpace, keyStore(), null, sidecarSettings)
+        val presence = if (kind == SidecarSessionKind.APP) presenceSigner(instance) else null
+        val sidecar = Sdk.newSidecarLocal(networkSpace, keyStore(), presence, sidecarSettings)
         try {
             SidecarOpenResult.Opened(
                 SdkSidecarSession(
