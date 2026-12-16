@@ -5,7 +5,8 @@ import { evaluateAuxiliaryRuntimeValues, evaluateMemoryTeardown, memoryEvidenceP
 // Synthetic process/session identities and controlled observed bytes only.
 function evidence(profile = "ios-memory-audit-v2") {
   const limitBytes = (profile === "android" ? 64 : 32) * 1024 * 1024;
-  const targetBytes = { "ios-memory-audit-v1": 20 * 1024 * 1024, "ios-memory-audit-v3": 24 * 1024 * 1024 }[profile] ?? limitBytes;
+  const targetBytes = { "ios-memory-audit-v1": 20 * 1024 * 1024, "ios-memory-audit-v3": 24 * 1024 * 1024,
+    "ios-memory-audit-v4": 28 * 1024 * 1024, "ios-memory-audit-v5": 28 * 1024 * 1024 }[profile] ?? limitBytes;
   const runtimeLimitBytes = profile === "ios-memory-audit-v1" ? 28 * 1024 * 1024 : limitBytes;
   const policy = { memoryProfile: profile, goRuntimeBytes: 20000000,
     goMemoryLimitBytes: limitBytes, goMemoryProfileRateBytes: 0, goMemStatsRuntimeBytes: 20000000,
@@ -89,7 +90,7 @@ test("each explicit profile applies its exact runtime ceiling to every retained 
     ["nested-producer", (input, bytes) => { input.teardown.producerSummary.peakGoRuntimeBytes = bytes; }, false],
     ["standalone-producer", (input, bytes) => { input.producerSummary.peakGoRuntimeBytes = bytes; }, false],
   ];
-  for (const [profile, mib] of [["ios-memory-audit-v1", 28], ["ios-memory-audit-v2", 32], ["ios-memory-audit-v3", 32], ["android", 64]]) {
+  for (const [profile, mib] of [["ios-memory-audit-v1", 28], ["ios-memory-audit-v2", 32], ["ios-memory-audit-v3", 32], ["ios-memory-audit-v4", 32], ["ios-memory-audit-v5", 32], ["android", 64]]) {
     const limit = mib * 1024 * 1024;
     for (const [scope, change, primary] of scopes) {
       const input = evidence(profile);

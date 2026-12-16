@@ -116,15 +116,23 @@ class MainApplication : Application(), Configuration.Provider {
         const val CLIENT_INFO_DEVICE_TYPE = "android"
         // Admission scales with the effective process allowance. The debug
         // iOS surrogate mirrors the extension's 32/32-MiB target/soft limit;
-        // v1 remains an explicit historical 20/32-MiB comparison profile, and
-        // v3 mirrors the iOS 24-MiB admission inside the 32-MiB soft limit.
+        // v1 remains an explicit historical 20/32-MiB comparison profile,
+        // v3 mirrors the iOS 24-MiB admission inside the 32-MiB soft limit,
+        // v4 is the iOS candidate, 28-MiB admission inside the 32-MiB soft
+        // limit with the iOS tunnel's own memory policy on top
+        // (iosMemoryPolicyProfile), and v5 is v4 with goroutines started at
+        // the minimum stack (minimumStackStartProfile).
         const val IOS_MEMORY_AUDIT_PROFILE = "ios-memory-audit-v2"
         const val LEGACY_IOS_MEMORY_AUDIT_PROFILE = "ios-memory-audit-v1"
         const val IOS24_MEMORY_AUDIT_PROFILE = "ios-memory-audit-v3"
+        const val IOS_POLICY_MEMORY_AUDIT_PROFILE = "ios-memory-audit-v4"
+        const val IOS_POLICY_MINSTACK_MEMORY_AUDIT_PROFILE = "ios-memory-audit-v5"
         private val IOS_MEMORY_AUDIT_PROFILES = setOf(
             IOS_MEMORY_AUDIT_PROFILE,
             LEGACY_IOS_MEMORY_AUDIT_PROFILE,
             IOS24_MEMORY_AUDIT_PROFILE,
+            IOS_POLICY_MEMORY_AUDIT_PROFILE,
+            IOS_POLICY_MINSTACK_MEMORY_AUDIT_PROFILE,
         )
         val MEMORY_PROFILE_NAME: String
             get() = if (BuildConfig.DEBUG && BuildConfig.URNETWORK_MEMORY_PROFILE in IOS_MEMORY_AUDIT_PROFILES) {
@@ -132,6 +140,22 @@ class MainApplication : Application(), Configuration.Provider {
             } else {
                 "android"
             }
+        // Whether a profile runs the iOS packet tunnel's memory policy: the
+        // 1-MiB connect ledger, the 12-MiB runtime reserve and the footprint
+        // brake (Sdk.setIosMemoryPolicyForTesting), its brake fed by
+        // IosSurrogateFootprintSource. Only v4 and v5; MEMORY_PROFILE_NAME is
+        // "android" in a release build, so no release build runs it.
+        internal fun iosMemoryPolicyProfile(profile: String): Boolean =
+            profile == IOS_POLICY_MEMORY_AUDIT_PROFILE || profile == IOS_POLICY_MINSTACK_MEMORY_AUDIT_PROFILE
+        val IOS_MEMORY_POLICY: Boolean
+            get() = BuildConfig.DEBUG && iosMemoryPolicyProfile(MEMORY_PROFILE_NAME)
+        // Whether a profile's native sdk links adaptivestackstart=0, so new
+        // goroutines start at the minimum stack (build.gradle passes it to the
+        // sdk build). Only v5. The app reads the effect, not the setting:
+        // MemoryStats.stackStartingByteCount stays at the minimum.
+        internal fun minimumStackStartProfile(profile: String): Boolean = profile == IOS_POLICY_MINSTACK_MEMORY_AUDIT_PROFILE
+        val MINIMUM_STACK_START: Boolean
+            get() = BuildConfig.DEBUG && minimumStackStartProfile(MEMORY_PROFILE_NAME)
         internal fun processMemoryLimitMib(profile: String): Long =
             if (profile in IOS_MEMORY_AUDIT_PROFILES) 32L else 64L
         internal fun effectiveProcessMemoryLimitMib(profile: String, memoryClassMib: Int?): Long {
@@ -1668,6 +1692,13 @@ class MainApplication : Application(), Configuration.Provider {
         val sdkMemoryMib = effectiveProcessMemoryLimitMib(MEMORY_PROFILE_NAME, activityManager?.memoryClass)
         Sdk.setMemoryLimit(sdkMemoryMib * 1024 * 1024)
         SDK_EFFECTIVE_PROCESS_MEMORY_LIMIT_MIB = sdkMemoryMib
+
+        // The debug v4 iOS surrogate builds its devices with the iOS tunnel's
+        // memory policy: process-wide, so before any device is built. No
+        // release build calls it (IOS_MEMORY_POLICY).
+        if (IOS_MEMORY_POLICY) {
+            Sdk.setIosMemoryPolicyForTesting(true)
+        }
 
         // The DNS preset catalog of this flavor (connect ADBLOCK3RD O15, H4):
         // every flavor offers every preset, and the play flavor's switch hides

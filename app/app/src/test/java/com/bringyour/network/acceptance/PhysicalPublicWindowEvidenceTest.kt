@@ -55,7 +55,10 @@ class PhysicalPublicWindowEvidenceTest {
             "providerStateInEvaluation" to 9L, "providerStateEvaluationFailed" to 2L,
             "providerStateNotAdded" to 3L, "providerStateAdded" to 0L, "providerStateRemoved" to 5L,
         ), fields["windowAfter"])
-        assertEquals(14, fields.size)
+        // the last read's 12 values, vpnRequestStart, neverTrue and the window pair
+        assertEquals(16, fields.size)
+        // no provider list in these reads, so the US providers never held either
+        assertEquals(listOf("min-providers", "us-providers"), fields["neverTrue"])
     }
 
     @Test fun `later read failures preserve preceding window counters and exact cause`() {
@@ -122,13 +125,15 @@ class PhysicalPublicWindowEvidenceTest {
         val fields = checkNotNull(error.publicReadiness).statusFields()
         assertEquals(1_200L, fields["observationIndex"])
         assertEquals(119_900L, fields["elapsedMs"])
-        assertEquals(14, fields.size)
+        assertEquals(16, fields.size)
         val before = fields["windowBefore"] as Map<*, *>
         val after = fields["windowAfter"] as Map<*, *>
         assertEquals(7, before.size)
         assertEquals(7, after.size)
         assertEquals(1_200L, before["providerStateInEvaluation"])
         assertEquals(1_201L, after["providerStateInEvaluation"])
-        assertFalse(fields.values.any { it is Collection<*> })
+        // the only list is the bounded set of conditions that never held, not a history
+        assertFalse(fields.filterKeys { it != "neverTrue" }.values.any { it is Collection<*> })
+        assertEquals(listOf("min-providers", "us-providers"), fields["neverTrue"])
     }
 }

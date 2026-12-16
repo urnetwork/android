@@ -1,6 +1,7 @@
 package com.bringyour.network.acceptance
 
 import android.content.Intent
+import android.net.VpnService
 import android.os.Debug
 import android.os.Process
 import android.os.SystemClock
@@ -433,6 +434,16 @@ class PhysicalLowbarSessionTest {
                     .put("totalBytes", tracked.totalByteCount))
                 .put("packets", packetJson(device.packetStats))
                 .put("providerPackets", packetJson(device.providerPacketStats))
+                .apply {
+                    // the device's own evidence of the iOS memory policy (v4 only):
+                    // its connect ledger, which only the policy builds
+                    if (MainApplication.IOS_MEMORY_POLICY) {
+                        put("iosMemoryPolicyLedger", JSONObject()
+                            .put("dialLedgerBudgetBytes", tracked.dialLedgerBudgetByteCount)
+                            .put("dialLedgerUsedBytes", tracked.dialLedgerUsedByteCount)
+                            .put("transferRootBudgetBytes", tracked.transferRootBudgetByteCount))
+                    }
+                }
 
             val exits = device.exits
             var liveExitCount = 0
@@ -851,6 +862,14 @@ class PhysicalLowbarSessionTest {
             .put("commandSequence", peerTimingEvidence.commandSequence)
             .apply { if (ioLoopDiagnostics != null) put("ioLoopDiagnosticEnabled", true) }
             .apply { if (connectStorm) put("connectStorm", true) }
+            // present only when the debug v4 profile runs the iOS memory policy
+            .apply { if (MainApplication.IOS_MEMORY_POLICY) put("iosMemoryPolicy", true) }
+            // present only when the debug v5 profile's runtime starts goroutines at the minimum stack
+            .apply { if (MainApplication.MINIMUM_STACK_START) put("adaptiveStackStart", false) }
+            // the GODEBUG this process was started with: a runner that launches the
+            // app through the debuggable wrap property (wrap.<package>) sets it, so
+            // the Go runtime read it at its start; absent for a zygote-forked process
+            .apply { System.getenv("GODEBUG")?.let { put("goDebugEnvironment", it) } }
             .put("state", state)
             .put("extra", extra)
         val timingStatus = peerTimingEvidence.snapshot(
@@ -924,6 +943,7 @@ class PhysicalLowbarSessionTest {
                             .put("memoryProfile", MainApplication.MEMORY_PROFILE_NAME)
                             .put("goRuntimeBytes", stats.totalRuntimeByteCount)
                             .put("goroutines", stats.goroutineCount)
+                            .put("goStackStartingBytes", stats.stackStartingByteCount)
                             .put("goMemoryLimitBytes", stats.memoryLimitByteCount)
                             .put("connected", device?.connectEnabled == true)
                             .put("tunnelStarted", device?.tunnelStarted == true)
@@ -945,6 +965,15 @@ class PhysicalLowbarSessionTest {
         sampler.join(5_000)
         check(!sampler.isAlive) { "storm sampler did not join" }
         check(!stormSamplerFailed.get()) { "storm sampler failed" }
+    }
+
+    /** After the consent step the app must hold Android's VPN consent, or the command fails now as vpn-consent-missing. */
+    private fun requireVpnConsent() {
+        requirePhysicalVpnConsent(
+            settleMillis = PHYSICAL_VPN_CONSENT_SETTLE_MILLIS,
+            nowMillis = SystemClock::elapsedRealtime,
+            sleepMillis = SystemClock::sleep,
+        ) { VpnService.prepare(context) != null }
     }
 
     private fun stopClient(connectVc: ConnectViewController, device: DeviceLocal) {
@@ -1011,6 +1040,7 @@ class PhysicalLowbarSessionTest {
             device.closeLocationsViewController(locationsVc)
         }
         uiDevice.clickVerifiedVpnConsentIfPresent()
+        requireVpnConsent()
         runPhysicalPublicEgress(
             expectedConnectionGeneration = expectedConnectionGeneration,
             timeoutMillis = CONNECT_TIMEOUT_MILLIS,
@@ -1032,6 +1062,7 @@ class PhysicalLowbarSessionTest {
                     providers = providers,
                     windowBefore = publicWindowSnapshot(before),
                     windowAfter = publicWindowSnapshot(after),
+                    vpnRequestStart = application.vpnRequestStart,
                 )
             },
             // Byte progress is proved only after independent window admission.
@@ -1073,6 +1104,7 @@ class PhysicalLowbarSessionTest {
         application.deviceManager.provideControlMode = ProvideControlMode.NETWORK
         device.providePaused = false
         uiDevice.clickVerifiedVpnConsentIfPresent()
+        requireVpnConsent()
         waitFor(PhysicalWaitStage.SAME_NETWORK_PROVIDER, CONNECT_TIMEOUT_MILLIS) {
             device.provideEnabled &&
                 device.provideMode == Sdk.ProvideModeNetwork &&
@@ -1148,6 +1180,7 @@ class PhysicalLowbarSessionTest {
             prepareConnection = {
                 connectVc.connect(selectedPeer)
                 uiDevice.clickVerifiedVpnConsentIfPresent()
+                requireVpnConsent()
             },
             routeState = {
                 PhysicalPeerRouteState(
