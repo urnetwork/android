@@ -67,6 +67,20 @@ class SettingsEditorWiringTest {
         assertFalse(viewModel, viewModel.contains("DnsResolverSettings()"))
     }
 
+    /**
+     * Custom's Update saved a draft with every resolver toggle off, which
+     * answered no lookup: Connected with nothing loading. Update stays off
+     * while the sdk says the draft names no resolver.
+     */
+    @Test
+    fun theDnsUpdateNeedsAResolver() {
+        val screen = source("DnsSettingsScreen.kt")
+        assertTrue(screen, screen.contains("enabled = isDirty && draftHasResolver"))
+        assertTrue(screen, screen.contains("remember(draft) { draft?.let { dnsSettingsViewModel.hasResolver(it) } == true }"))
+        val hasResolver = between(source("DnsSettingsViewModel.kt"), "    fun hasResolver(draft: DnsSettingsUi): Boolean {", "\n    }\n")
+        assertTrue(hasResolver, hasResolver.contains("Sdk.dnsResolverSettingsHasResolver(sdkSettings)"))
+    }
+
     /** A pick keeps Fast DNS on connect and the mask, and the toggle keeps the selection. */
     @Test
     fun everyDnsSaveStartsFromAnSdkHelper() {
