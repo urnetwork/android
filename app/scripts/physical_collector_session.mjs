@@ -106,6 +106,12 @@ export function instrumentationProcessIdentity(result, serial, pid) {
   const scopes = args.flatMap((arg, index) => arg === "-e" && args[index + 1] === "qualificationScope"
     ? [args[index + 2]] : []);
   const storms = args.flatMap((arg, index) => arg === "-e" && args[index + 1] === "connectStorm" ? [args[index + 2]] : []);
+  const peaks = args.flatMap((arg, index) => arg === "-e" && args[index + 1] === "stormPeakProfile" ? [args[index + 2]] : []);
+  const thresholds = args.flatMap((arg, index) => arg === "-e" && args[index + 1] === "stormPeakThresholdBytes" ? [args[index + 2]] : []);
+  if (peaks.length > 1 || thresholds.length > 1 || peaks.length === 1 && (peaks[0] !== "1" || storms.length !== 1) ||
+      thresholds.length === 1 && (peaks.length !== 1 || !stormPeakThresholdValid(thresholds[0]))) {
+    fail("retained-adb-hosted-h1-policy-required");
+  }
   if (policies.length > 1 || scopes.length > 1 ||
       policies[0] === scopedHostedH1Policy && args.some((arg, index) => arg === "-e" && args[index + 1] === "ioLoopDiagnostic") ||
       storms.length > 1 || storms.length === 1 && (storms[0] !== "1" || policies[0] !== hostedH1Policy ||
@@ -510,11 +516,24 @@ export async function runInstrumentationSession(options, dependencies = {}) {
 
 // The connect storm commands exist only in an unscoped hosted H1 session that
 // asked for them at launch; the scoped qualification keeps its command set.
+// The profiled storm's peak captures exist only in a storm launch, with an
+// optional threshold of 16 to 128 MiB.
 function requireConnectStormLaunch(options) {
   if (options["connect-storm"] !== undefined && (options["connect-storm"] !== "1" ||
       options["hosted-transport-policy"] !== hostedH1Policy || options["io-loop-diagnostic"] !== undefined)) {
     fail("invalid-connect-storm-launch-no-spawn");
   }
+  if (options["storm-peak-profile"] !== undefined && (options["storm-peak-profile"] !== "1" || options["connect-storm"] !== "1") ||
+      options["storm-peak-threshold-bytes"] !== undefined && (options["storm-peak-profile"] !== "1" ||
+        !stormPeakThresholdValid(options["storm-peak-threshold-bytes"]))) {
+    fail("invalid-storm-peak-profile-launch-no-spawn");
+  }
+}
+
+// A peak threshold in bytes, 16 to 128 MiB (PhysicalStormPeakProfile.kt).
+function stormPeakThresholdValid(value) {
+  return typeof value === "string" && /^[1-9][0-9]{0,9}$/.test(value) &&
+    Number(value) >= 16 * 1024 * 1024 && Number(value) <= 128 * 1024 * 1024;
 }
 
 async function runInstrumentationSessionOwned(options, dependencies = {}) {
@@ -604,6 +623,8 @@ async function runInstrumentationSessionOwned(options, dependencies = {}) {
       ...(launchId === undefined ? [] : ["-e", "acceptanceLaunchId", launchId]),
       ...(options["io-loop-diagnostic"] === "1" ? ["-e", "ioLoopDiagnostic", "1"] : []),
       ...(options["connect-storm"] === "1" ? ["-e", "connectStorm", "1"] : []),
+      ...(options["storm-peak-profile"] === "1" ? ["-e", "stormPeakProfile", "1"] : []),
+      ...(options["storm-peak-threshold-bytes"] === undefined ? [] : ["-e", "stormPeakThresholdBytes", options["storm-peak-threshold-bytes"]]),
       ...(options["hosted-transport-policy"] === undefined ? [] : ["-e", "hostedTransportPolicy", options["hosted-transport-policy"]]),
       ...(options["qualification-scope"] === undefined ? [] : ["-e", "qualificationScope", options["qualification-scope"]]), component],
     { stdio: ["ignore", output, errors] });
@@ -762,7 +783,7 @@ export function parseArgs(argv) {
   const roleArguments = ["session-mode", "connect-command-id", "instrumentation-owner"];
   const allowed = mode === "run" ? ["owner", "stdout", "stderr", "launch-id", ...roleArguments] :
     mode === "check" ? ["owner", "timeout-ms", "launch-id", "launcher-pid"] : mode === "check-role" ? ["serial", ...roleArguments] :
-      mode === "run-instrumentation" ? ["owner", "stdout", "stderr", "serial", "label", "build-id", "component", "artifact-dir", "native-inputs", "native-input-dir", "credential-ownership", "launch-id", "io-loop-diagnostic", "connect-storm", "hosted-transport-policy", "qualification-scope"] :
+      mode === "run-instrumentation" ? ["owner", "stdout", "stderr", "serial", "label", "build-id", "component", "artifact-dir", "native-inputs", "native-input-dir", "credential-ownership", "launch-id", "io-loop-diagnostic", "connect-storm", "storm-peak-profile", "storm-peak-threshold-bytes", "hosted-transport-policy", "qualification-scope"] :
         mode === "bind-instrumentation-ready" ? ["owner", "serial", "launch-id", "launcher-pid", "timeout-ms"] : [];
   if (!allowed.length) fail("run-check-or-check-role-required");
   const options = { mode, captureArgs: separator < 0 ? [] : rest.slice(separator + 1) };

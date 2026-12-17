@@ -303,7 +303,9 @@ class SnLedgerWiringTest {
         val gasRead = read.indexOf("val gasRead = gasReads.start()")
         assertTrue(0 <= gasRead && gasRead < read.indexOf("s.gasBalance()"))
         assertTrue(read.contains(".onSuccess { if (gasReads.apply(gasRead)) _gasBalance.value = it }"))
-        assertTrue(read.contains("val read = claimsReads.start()\n        s.claims()"))
+        // the claims read numbered after the gas read and before it is asked
+        val claimsRead = read.indexOf("val read = claimsReads.start()", gasRead)
+        assertTrue(gasRead < claimsRead && claimsRead < read.indexOf("s.claims()"))
         assertTrue(read.contains("if (claimsReads.apply(read)) {\n                    _claims.value = it.claims"))
         assertTrue(read.contains("if (claimsReads.applies(read)) {\n                    _claimsError.value = claimsReadFailure(it)"))
         assertTrue(read.trimEnd().endsWith("return read"))

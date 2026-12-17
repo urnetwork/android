@@ -50,7 +50,41 @@ both commands are refused. The primary memory stream and every gate are
 unchanged. The runner's `scoped-hosted-h1 memsteady-storm` collection
 ([RUN-MAIN](../../../tests/runner/RUN-MAIN.md#connect-storm-collection)) drives
 these commands, together with the existing `connect h1`, `disconnect`,
-`free-memory`, `probe` and underlay control.
+`free-memory`, `probe` and underlay control. The storm launch also admits
+`link-https`: before the storm's first connect, the app fetches its platform
+API's `<apiUrl>/status` and dns.google's JSON resolver over TCP and TLS, over
+IPv4 and IPv6, and its complete status carries `linkHttps`, per target and
+family the address, the resolve, connect, TLS and first-byte times, the status
+code, whether the certificate verified, and the failing step (record only; the
+command always completes).
+
+A connect whose route was ready but whose second-UID egress probe failed, and
+a failed `probe` command, are the app's typed command failure
+(`PhysicalEgressProbeFailure`, stage `egress-probe`, failure
+`egress-probe-failed`, the connect's readiness observation in
+`publicReadiness`), like a readiness timeout: the app publishes its error with
+`cleanupOnly`, admits only `finish`, and the session closes through the exact
+finish, rather than its assertion ending the instrumentation.
+
+The profiled storm (`--storm-peak-profile 1`, optional
+`--storm-peak-threshold-bytes`, 16 to 128 MiB, 40 MiB by default; collector
+options, as `-e stormPeakProfile 1 -e stormPeakThresholdBytes <bytes>`) requires
+the storm launch, a debug build and the diagnostic Go heap profile rate 65536
+the build linked. Its storm sampler captures, on its own thread, at the first
+sample at or above the threshold and at each later new maximum (10 s apart at
+least, five at most, none while one is in flight), after the runner's
+`storm-peak-capture baseline` arms it: the runtime/metrics memory classes, the
+allocator's MemStats fields, `DeviceLocal.memoryUsed()`'s ledger and the sdk's
+brake report first, then `Sdk.writeGoroutineProfile` (debug=1) and
+`Sdk.writeHeapProfile` (forced collection), into `physical-peak-<label>.json`,
+`.heap.pprof` and `.goroutines.txt`, indexed in `physical-peak-index.ndjson`.
+`storm-sampler stop` and `finish` let a capture in flight finish. Every status
+of an iOS policy session carries `memoryBrake`, the sdk's own brake report
+(`DeviceLocal.memoryBrakeJson()`: state, counters and its last 64 transitions
+with their times), and every storm row `brakeState`. The runner's
+`scoped-hosted-h1 memsteady-storm-peak-profile`
+([RUN-MAIN](../../../tests/runner/RUN-MAIN.md#connect-storm-peak-profile)) drives
+it, and `physical_storm_peak_report.mjs` renders the pulled captures.
 
 `ios-memory-audit-v4` ("ios-policy") is a separate debug-only surrogate
 profile for the iOS candidate (owner 2026-12-15): 28-MiB DeviceLocal admission,

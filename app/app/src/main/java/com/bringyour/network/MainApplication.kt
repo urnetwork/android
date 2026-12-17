@@ -665,6 +665,10 @@ class MainApplication : Application(), Configuration.Provider {
     // the app's own starts do not ask again (vpnPermissionDeclined)
     private val vpnConsentRequests = VpnConsentRequests()
 
+    // Android's VPN connection request while it is up: a main screen shows
+    // one at a time (askVpnConsent), whichever start asked for it
+    internal val vpnConsentLaunch = VpnConsentLaunch()
+
     // whether the system's Always-on VPN is this app's: Android tells the app
     // nothing when it is turned off in Settings, so it is asked again, on the
     // VPN start queue, before the app acts on it (confirmSystemAlwaysOnVpn)

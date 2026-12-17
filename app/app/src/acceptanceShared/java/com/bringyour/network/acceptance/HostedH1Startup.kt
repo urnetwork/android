@@ -22,6 +22,13 @@ internal fun requireHostedH1Startup(argument: (String) -> String?) {
             "connect storm requires the unscoped hosted H1 policy"
         }
     }
+    // the profiled storm's peak captures exist only in a storm launch
+    argument(STORM_PEAK_PROFILE_ARGUMENT)?.let {
+        require(it == "1" && argument(CONNECT_STORM_ARGUMENT) == "1") { "storm peak profile requires the connect storm launch" }
+    }
+    argument(STORM_PEAK_THRESHOLD_ARGUMENT)?.let {
+        require(argument(STORM_PEAK_PROFILE_ARGUMENT) == "1") { "a storm peak threshold requires the storm peak profile" }
+    }
     require(argument("class") == HOSTED_H1_SESSION_CLASS) { "hosted H1 session class is required" }
     require(!argument("acceptanceBuildId").isNullOrBlank()) { "hosted H1 build identity is required" }
 }
