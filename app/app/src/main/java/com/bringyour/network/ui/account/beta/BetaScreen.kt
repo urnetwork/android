@@ -72,6 +72,7 @@ import java.util.Date
 // what the screen tests find; never shown or read out
 internal const val BETA_REQUEST_TAG = "beta.request"
 internal const val BETA_LEAVE_TAG = "beta.leave"
+internal const val BETA_CONFIRM_LEAVE_TAG = "beta.confirm_leave"
 internal const val BETA_PLACE_TAG = "beta.place"
 internal const val BETA_LINK_TAG = "beta.link"
 internal const val BETA_CREATE_ACCOUNT_TAG = "beta.create_account"
@@ -201,7 +202,7 @@ internal fun BetaFrame(
                 Text(stringResource(if (member) R.string.beta_leave_beta_confirm else R.string.beta_leave_waitlist_confirm))
             },
             confirmButton = {
-                TextButton(onClick = onLeave) {
+                TextButton(onClick = onLeave, modifier = Modifier.testTag(BETA_CONFIRM_LEAVE_TAG)) {
                     Text(stringResource(if (member) R.string.beta_leave_beta else R.string.beta_leave_waitlist))
                 }
             },

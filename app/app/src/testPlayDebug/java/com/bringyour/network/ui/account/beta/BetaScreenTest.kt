@@ -6,6 +6,7 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertTextEquals
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onAllNodesWithText
@@ -165,7 +166,7 @@ class BetaScreenTest {
         compose.onNodeWithText("Cancel").performClick()
         assertEquals(1, calls.cancelLeave)
         // the dialog's own button, not the card's
-        compose.onAllNodesWithText("Leave the waitlist")[1].performClick()
+        compose.onNodeWithTag(BETA_CONFIRM_LEAVE_TAG).assertTextEquals("Leave the waitlist").performClick()
         assertEquals(1, calls.leave)
     }
 
@@ -338,7 +339,7 @@ class BetaScreenTest {
             }
         }
         compose.onNodeWithTag(BETA_LEAVE_TAG).performScrollTo().performClick()
-        compose.onAllNodesWithText("Leave the beta")[1].performClick()
+        compose.onNodeWithTag(BETA_CONFIRM_LEAVE_TAG).assertTextEquals("Leave the beta").performClick()
         compose.runOnIdle { sdk.leaves.removeAt(0)(BetaCallResult.TAKEN) }
         compose.waitForIdle()
 
