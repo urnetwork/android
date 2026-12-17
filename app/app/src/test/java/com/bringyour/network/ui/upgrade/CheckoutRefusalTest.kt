@@ -100,6 +100,15 @@ class CheckoutRefusalTest {
         assertEquals("string resource ${R.string.api_error_busy}", shown(StripeSheetFailure.NoAnswer(Sdk.ApiErrorKindRetryShortly)))
     }
 
+    // a sheet refused before it was sent (not_sent): the network credential it
+    // needs was dropped after the server rejected it at a renewal, and every
+    // retry is refused the same way until the person signs in again, so say
+    // that, as the Windows and Linux apps do (it read the screen's line)
+    @Test
+    fun noAnswerWithoutTheNetworkCredentialSaysSignInAgain() {
+        assertEquals("string resource ${R.string.api_error_sign_in_again}", shown(StripeSheetFailure.NoAnswer(Sdk.ApiErrorKindNotSent)))
+    }
+
     // the card purchase report's refusal (StripePurchaseReport): a yearly trial
     // whose card failed its CVC check, worded by the shared store key, never the
     // server's English
