@@ -30,6 +30,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -52,6 +53,13 @@ import com.bringyour.network.ui.theme.URNetworkTheme
 import com.bringyour.network.ui.theme.TextFaint
 import com.bringyour.network.utils.formatBalanceBytes
 
+/**
+ * The balance figures' load (SubscriptionBalanceViewModel.balanceFiguresLoad),
+ * provided with the referral read's at the root of the signed-in UI. Loaded
+ * where none is provided.
+ */
+val LocalBalanceFiguresLoad = compositionLocalOf { SectionLoad.Loaded }
+
 @Composable
 fun UsageBar(
     usedBytes: Long,
@@ -69,6 +77,12 @@ fun UsageBar(
     // the data sheet says when the free data refreshes; off for Pro, which
     // gets no free daily grant (see dataInfoShowsFreeRefresh)
     showFreeRefresh: Boolean = true,
+    // the figures' load: before a balance loaded the daily balance shows a
+    // spinner, or nothing once the read failed, never "0 B" (monitor alert 213)
+    figuresLoad: SectionLoad = LocalBalanceFiguresLoad.current,
+    // Try again for the figures' failed read (balanceFiguresOfferRetry); null
+    // where the plan above shows its own
+    retryFigures: (() -> Unit)? = null,
 ) {
     
     // the "About your data" sheet, opened from the info button by the daily
@@ -251,11 +265,25 @@ fun UsageBar(
             }
 
             
-            Text(
-                formatBalanceBytes(dailyByteCount),
-                style = MaterialTheme.typography.bodyMedium,
-                color = TextMuted
-            )
+            when (figuresLoad) {
+                SectionLoad.Loaded -> Text(
+                    formatBalanceBytes(dailyByteCount),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = TextMuted
+                )
+                // the first balance read is on its way: not "0 B"
+                SectionLoad.Loading -> CircularProgressIndicator(
+                    modifier = Modifier.size(12.dp),
+                    color = TextMuted,
+                    strokeWidth = 1.5.dp,
+                )
+                // the read failed: Try again is below, or on the plan above
+                SectionLoad.Failed -> {}
+            }
+        }
+
+        if (figuresLoad == SectionLoad.Failed && retryFigures != null) {
+            SectionLoadError(onRetry = retryFigures)
         }
 
         DataInfoSheet(

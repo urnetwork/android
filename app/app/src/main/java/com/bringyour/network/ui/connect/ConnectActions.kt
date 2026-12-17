@@ -1052,6 +1052,8 @@ internal fun ConnectPlanCard(
             onReferralClick = onReferralClick,
             // the free plan's refresh, once the server said Free
             showFreeRefresh = shownPlan == ShownPlan.Free && dataInfoShowsFreeRefresh(currentPlan),
+            // the plan above shows its own Try again for a failed read
+            retryFigures = retryPlan.takeIf { shownPlan != ShownPlan.Unreachable },
         )
 
     }

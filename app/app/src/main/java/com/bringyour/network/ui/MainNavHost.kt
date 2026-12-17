@@ -17,6 +17,7 @@ import androidx.navigation.NavDestination.Companion.hierarchy
 import com.bringyour.network.ui.account.AccountDetailPlaceholder
 import com.bringyour.network.ui.components.ConnectArrangement
 import com.bringyour.network.ui.components.DialogAnchor
+import com.bringyour.network.ui.components.LocalBalanceFiguresLoad
 import com.bringyour.network.ui.components.LocalDialogAnchor
 import com.bringyour.network.ui.components.LocalWindowLayout
 import com.bringyour.network.ui.components.NavigationLayout
@@ -239,6 +240,9 @@ fun MainNavHost(
     val referralCountLoad by referralCodeViewModel.codeLoad.collectAsState()
     // and the GiB per day the referrals earn, the snapshot's
     val referralEarnedGibPerDay by referralCodeViewModel.earnedGibPerDay.collectAsState()
+    // the usage bar's balance figures: a spinner or the failure before a
+    // balance loaded, never "0 B" (monitor alert 213)
+    val balanceFiguresLoad by subscriptionBalanceViewModel.balanceFiguresLoad.collectAsState()
     // the window's size class and fold, for every layout below, its dialogs
     // and sheets included (ui/components/AdaptiveLayout.kt)
     val windowLayout = rememberWindowLayout()
@@ -249,6 +253,7 @@ fun MainNavHost(
     CompositionLocalProvider(
         LocalReferralTerms provides referralTerms,
         LocalReferralCountLoad provides referralCountLoad,
+        LocalBalanceFiguresLoad provides balanceFiguresLoad,
         LocalReferralEarnedGibPerDay provides referralEarnedGibPerDay,
         LocalWindowLayout provides windowLayout,
         LocalDialogAnchor provides dialogAnchor,
