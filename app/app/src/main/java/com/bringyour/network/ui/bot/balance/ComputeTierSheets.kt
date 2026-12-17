@@ -314,7 +314,7 @@ private fun ComputeInvoice(invoice: ComputeCoinInvoice) {
 @Composable
 private fun ComputeWebLink(raise: Boolean) {
     val context = LocalContext.current
-    TextButton(onClick = { openCheckout(context, "https://ur.io/compute") }) {
+    TextButton(onClick = { openCheckout(context, "https://ur.io/app/account/compute") }) {
         Text(stringResource(if (raise) R.string.compute_tier_raise else R.string.compute_tier_paygo))
     }
 }
