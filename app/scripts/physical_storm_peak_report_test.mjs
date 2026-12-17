@@ -76,7 +76,7 @@ function receiptFixture(t) {
   const capture = (label, kind, objects, stacks, goroutines, brake) => {
     const manifest = file(`${label}.json`, JSON.stringify({ type: "physical-storm-peak-capture", label, kind,
       before: { memoryClasses: classes(objects, stacks, 2 * MIB), ledger: { transferRootUsedBytes: 3 * MIB, dialLedgerUsedBytes: MIB / 2,
-        platformTransportUsedCount: 5 }, memStats: { gcSystemBytes: 3 * MIB, goroutines: 100 }, memoryBrake: { state: brake } } }));
+        platformTransportUsedCount: 5, localNat: { flows: kind === "peak" ? 4 : 0, tcpFlowRefusals: kind === "peak" ? 2 : 0 } }, memStats: { gcSystemBytes: 3 * MIB, goroutines: 100 }, memoryBrake: { state: brake } } }));
     return { label, kind, phase: kind === "peak" ? "storm-c-underlay" : "storm-peak-capture-baseline",
       trigger_go_runtime_bytes: kind === "peak" ? 41 * MIB : 0, before_go_runtime_bytes: 30 * MIB, after_go_runtime_bytes: 28 * MIB,
       brake_state: brake, manifest: { path: manifest }, heap_profile: { path: file(`${label}.heap.pprof`, "pprof") },
@@ -109,6 +109,9 @@ test("a session's report names the brake's transitions, the classes, the ledger,
   assert.match(report, /\| heap_stacks \| 4\.00 \| 7\.00 \(\+3\.00\) \|/);
   assert.match(report, /\| transferRootUsedBytes \| 3\.00 \| 3\.00 \|/);
   assert.match(report, /\| platformTransportUsedCount \| 5 \| 5 \|/);
+  assert.match(report, /\| localNat\.flows \| 0 \| 4 \|/);
+  assert.match(report, /\| localNat\.tcpFlowRefusals \| 0 \| 2 \|/);
+  assert.match(report, /\| localNat\.parentRefusals \| - \| - \|/);
   assert.match(report, /\| x\.dial \| 0 \| 3 \| \+3 \|/);
   assert.equal(calls.length, 2);
   assert.equal(calls[0].at(-1), row.peak_profile.peaks[0].heap_profile.path);

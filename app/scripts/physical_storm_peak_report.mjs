@@ -29,8 +29,13 @@ export const MEMORY_CLASSES = ["heap_objects", "heap_unused", "heap_free", "heap
 // The ledger fields the app records (PhysicalLowbarSessionTest.stormPeakCapturer).
 export const LEDGER_FIELDS = ["targetBytes", "totalBytes", "dnsBytes", "transferRootBudgetBytes", "transferRootUsedBytes",
   "dialLedgerBudgetBytes", "dialLedgerUsedBytes", "dialLedgerResponseBodyOverflowBytes", "clientTransferUsedBytes",
-  "providerTransferUsedBytes", "natUsedBytes", "packQueueUsedBytes", "platformTransportBudgetBytes",
+  "providerTransferUsedBytes", "natBudgetBytes", "natUsedBytes", "packQueueUsedBytes", "platformTransportBudgetBytes",
   "platformTransportUsedBytes", "platformTransportUsedCount", "platformTransportPendingH1Count"];
+
+// The local route's nat the app records in the ledger (PhysicalLocalNatSample): its flows now and at most,
+// the ledger's refusals, the flow caps' evictions and the drops while it was not admitted. Counts as counts.
+export const LOCAL_NAT_FIELDS = ["flows", "udpFlows", "tcpFlows", "peakFlows", "udpFlowRefusals", "tcpFlowRefusals",
+  "icmpFlowRefusals", "packetRefusals", "parentRefusals", "udpEvictions", "tcpEvictions", "unadmittedDrops"];
 
 const mib = (value) => Number.isFinite(value) ? (value / MIB).toFixed(2) : "-";
 const signedMib = (value) => Number.isFinite(value) ? `${value >= 0 ? "+" : ""}${(value / MIB).toFixed(2)}` : "-";
@@ -200,6 +205,10 @@ export function sessionReport(row, index, dependencies = {}) {
   }
   ledgerRows.push(["goroutines", baseline?.before?.memStats?.goroutines ?? "-",
     ...peaks.map(({ manifest }) => manifest?.before?.memStats?.goroutines ?? "-")]);
+  for (const name of LOCAL_NAT_FIELDS) {
+    const value = (manifest) => manifest?.before?.ledger?.localNat?.[name] ?? "-";
+    ledgerRows.push([`localNat.${name}`, value(baseline), ...peaks.map(({ manifest }) => value(manifest))]);
+  }
   lines.push(table(["field", "baseline", ...peaks.map(({ capture }) => capture.label)], ledgerRows));
   lines.push("");
 
