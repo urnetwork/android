@@ -97,7 +97,7 @@ class PaymentPastDueNoticeWiringTest {
         // the screen hands the lines on and renders them under the plan row's manage line
         val settings = code(src("main/java/com/bringyour/network/ui/settings/SettingsScreen.kt"))
         assertTrue(settings.contains("planNotices = planNotices,"))
-        val manageLine = settings.indexOf("SubscriptionManageLine(currentStore = currentStore, stripePortalUrl = stripePortalUrl)")
+        val manageLine = settings.indexOf("SubscriptionManageLine(currentStore = currentStore, openStripePortal = openStripePortal)")
         val rendered = settings.indexOf("planNotices()")
         assertTrue(0 <= manageLine && manageLine < rendered)
         assertTrue(rendered < settings.indexOf("R.string.developer"))

@@ -165,18 +165,19 @@ class SettingsViewModel @Inject constructor(
 
     /**
      * The page that cancels the store's subscription, the controller's
-     * CancelPage: `onPage` gets its url on the main thread, or null when none
-     * could be made. A Stripe billing portal link expires minutes after it is
-     * made, so the dialog opens it at once.
+     * CancelPage: `onPage` gets it on the main thread, or the line that says
+     * why there is none (PortalPages.cancelPage: sign in again when the
+     * network credential stops the portal). A Stripe billing portal link
+     * expires minutes after it is made, so the dialog opens it at once.
      */
-    val openSubscriptionCancelPage: (store: String, onPage: (String?) -> Unit) -> Unit = { store, onPage ->
+    val openSubscriptionCancelPage: (store: String, onPage: (PortalPage) -> Unit) -> Unit = { store, onPage ->
         val vc = accountDeletionVc
         if (vc == null) {
-            onPage(null)
+            PortalPages.unavailable(onPage)
         } else {
             vc.cancelPage(store) { url, errorId ->
                 viewModelScope.launch {
-                    onPage(if (errorId == Sdk.AccountDeletionCancelPageErrorNone && !url.isNullOrEmpty()) url else null)
+                    onPage(PortalPages.cancelPage(url, errorId))
                 }
             }
         }
@@ -356,12 +357,6 @@ class SettingsViewModel @Inject constructor(
     // the auth code dialog's line when no code came (a string resource), null for none
     private val _authCodeError = MutableStateFlow<Int?>(null)
     val authCodeError: StateFlow<Int?> = _authCodeError
-
-    private val _isFetchingStripePortal = MutableStateFlow(false)
-    val isFetchingStripePortal: StateFlow<Boolean> = _isFetchingStripePortal
-
-    private val _stripePortalUrl = MutableStateFlow<String?>(null)
-    val stripePortalUrl: StateFlow<String?> = _stripePortalUrl
 
 
     private val _isPresentingAuthCodeDialog = MutableStateFlow(false)
@@ -791,39 +786,31 @@ class SettingsViewModel @Inject constructor(
 
     }
 
-    val fetchStripeCustomerPortalUrl: () -> Unit = {
-
-        if (!_isFetchingStripePortal.value) {
-
-            _isFetchingStripePortal.value = true
-
-
-            val args = StripeCreateCustomerPortalArgs()
-            deviceManager.device?.api?.stripeCreateCustomerPortal(args) { result, err ->
-
-                viewModelScope.launch {
-
-                    if (err != null) {
-                        Log.i(TAG, "fetchStripeCustomerPortalUrl err is: ${err.toString()}")
-                        _isFetchingStripePortal.value = false
-                        return@launch
-                    }
-
-                    if (result.error != null) {
-                        Log.i(TAG, "fetchStripeCustomerPortalUrl result err is: ${result.error.message}")
-                        _isFetchingStripePortal.value = false
-                        return@launch
-                    }
-                    
-                    _stripePortalUrl.value = result.url
-                    _isFetchingStripePortal.value = false
-
+    /**
+     * Manage subscription's Stripe billing portal, made on the tap: a portal
+     * link expires minutes after it is made, so the button opens it at once.
+     * `onPage` gets the page on the main thread, or the line that says why
+     * there is none (PortalPages.customerPortal): the call's failure by the
+     * sdk's kind, read from the error this callback was handed (sign in again
+     * for a portal refused before it was sent, busy), never its text. It used
+     * to be fetched once when the device appeared, so a tap opened a link that
+     * may have expired, and did nothing when that fetch had failed.
+     */
+    val openStripePortal: (onPage: (PortalPage) -> Unit) -> Unit = { onPage ->
+        val api = deviceManager.device?.api
+        if (api == null) {
+            PortalPages.unavailable(onPage)
+        } else {
+            api.stripeCreateCustomerPortal(StripeCreateCustomerPortalArgs()) { result, err ->
+                // the kind of the very error this callback was handed
+                val failure = ApiErrorClassifier.sdk.classify(err)
+                val page = PortalPages.customerPortal(result?.url, result?.error != null, failure)
+                if (failure != null) {
+                    Log.i(TAG, "stripe customer portal failed (${failure.kind})")
                 }
-
+                viewModelScope.launch { onPage(page) }
             }
-
         }
-
     }
 
     private fun addProvideEnabledListener(
@@ -918,9 +905,6 @@ class SettingsViewModel @Inject constructor(
                 _providePaused.value = device?.providePaused == true
                 _provideMode.value = device?.provideMode ?: Sdk.ProvideModeNone
                 controllerOwner.setDevice(device)
-                if (device != null) {
-                    fetchStripeCustomerPortalUrl()
-                }
             }
         }
     }

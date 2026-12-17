@@ -2,6 +2,7 @@ package com.bringyour.network.ui.upgrade
 
 import androidx.compose.runtime.Composable
 import com.bringyour.network.ui.settings.ManageSubscriptionButton
+import com.bringyour.network.ui.settings.PortalPage
 import com.bringyour.network.ui.shared.enums.PlanType
 import com.bringyour.network.ui.shared.viewmodels.PlanViewModel
 import com.bringyour.network.ui.shared.viewmodels.SubscriptionBalanceViewModel
@@ -73,11 +74,11 @@ fun AccountPaymentNotices(
  * so; any other keeps this flavor's manage button, as before.
  */
 @Composable
-fun SubscriptionManageLine(currentStore: String?, stripePortalUrl: String?) {
+fun SubscriptionManageLine(currentStore: String?, openStripePortal: (onPage: (PortalPage) -> Unit) -> Unit) {
     if (isGiftStore(currentStore)) {
         GiftDoesNotRenewLine()
     } else {
-        ManageSubscriptionButton(stripePortalUrl)
+        ManageSubscriptionButton(openStripePortal)
     }
 }
 

@@ -483,7 +483,7 @@ fun SettingsScreen(
         setDisplayAuthCodeDialog = settingsViewModel.setIsPresentingAuthCodeDialog,
         provideIndicatorColor = settingsViewModel.provideIndicatorColor,
         provideIndicatorRingColor = settingsViewModel.provideIndicatorRingColor,
-        stripePortalUrl = settingsViewModel.stripePortalUrl.collectAsState().value,
+        openStripePortal = settingsViewModel.openStripePortal,
         currentStore = currentStore,
         planNotices = planNotices,
         authMethods = authMethods,
@@ -785,7 +785,7 @@ private fun SettingsScreen(
     // the delete dialog's warning about store subscriptions, the sdk's
     // (DeleteAccountWarning), and each subscription's cancel page
     deleteAccountWarning: DeleteAccountWarning = DeleteAccountWarning(checking = false),
-    openSubscriptionCancelPage: (store: String, onPage: (String?) -> Unit) -> Unit = { _, onPage -> onPage(null) },
+    openSubscriptionCancelPage: (store: String, onPage: (PortalPage) -> Unit) -> Unit = { _, onPage -> PortalPages.unavailable(onPage) },
     routeLocal: Boolean,
     toggleRouteLocal: () -> Unit,
     snackbarHostState: SnackbarHostState,
@@ -809,7 +809,8 @@ private fun SettingsScreen(
     setDisplayAuthCodeDialog: (Boolean) -> Unit,
     provideIndicatorColor: Color,
     provideIndicatorRingColor: Color? = null,
-    stripePortalUrl: String?,
+    // Manage subscription's billing portal, made on the tap (PortalPage)
+    openStripePortal: (onPage: (PortalPage) -> Unit) -> Unit = PortalPages.unavailable,
     currentStore: String? = null,
     // the lines under the plan row (PaymentPastDueNotice, TrialStatusLine)
     planNotices: @Composable () -> Unit = {},
@@ -1925,7 +1926,7 @@ private fun SettingsScreen(
 
                     // a one-time crypto payment does not renew and has nothing to manage
                     // (src/cryptoPay); otherwise the flavor's manage button
-                    SubscriptionManageLine(currentStore = currentStore, stripePortalUrl = stripePortalUrl)
+                    SubscriptionManageLine(currentStore = currentStore, openStripePortal = openStripePortal)
 
                 }
             }
@@ -2410,13 +2411,14 @@ private fun SettingsScreen(
 @Composable
 private fun DeleteAccountSubscriptionWarning(
     warning: DeleteAccountWarning,
-    openCancelPage: (store: String, onPage: (String?) -> Unit) -> Unit,
+    openCancelPage: (store: String, onPage: (PortalPage) -> Unit) -> Unit,
 ) {
     val uriHandler = LocalUriHandler.current
     val locale = LocalConfiguration.current.locales[0]
-    // the store whose page is on its way, and a page that did not open
+    // the store whose page is on its way, and the line of a page that did not
+    // open (sign in again when the network credential stops the portal)
     var openingStore by remember { mutableStateOf<String?>(null) }
-    var openFailed by remember { mutableStateOf(false) }
+    var openFailedLine by remember { mutableStateOf<Int?>(null) }
 
     if (warning.checking) {
         Spacer(modifier = Modifier.height(8.dp))
@@ -2461,13 +2463,14 @@ private fun DeleteAccountSubscriptionWarning(
         TextButton(
             onClick = {
                 openingStore = subscription.store
-                openFailed = false
-                openCancelPage(subscription.store) { url ->
+                openFailedLine = null
+                openCancelPage(subscription.store) { page ->
                     openingStore = null
-                    if (url == null) {
-                        openFailed = true
-                    } else {
-                        runCatching { uriHandler.openUri(url) }.onFailure { openFailed = true }
+                    when (page) {
+                        is PortalPage.Failed -> openFailedLine = page.line
+                        is PortalPage.Opened -> runCatching { uriHandler.openUri(page.url) }.onFailure {
+                            openFailedLine = R.string.subscription_portal_open_failed
+                        }
                     }
                 }
             },
@@ -2477,9 +2480,9 @@ private fun DeleteAccountSubscriptionWarning(
             Text(stringResource(id = R.string.site_sub_cancel))
         }
     }
-    if (openFailed) {
+    openFailedLine?.let { line ->
         Text(
-            stringResource(id = R.string.subscription_portal_open_failed),
+            stringResource(id = line),
             style = MaterialTheme.typography.bodyMedium,
             color = TextDanger
         )
@@ -2527,7 +2530,6 @@ private fun SettingsScreenPreview() {
             isCreatingAuthCode = false,
             setDisplayAuthCodeDialog = {},
             provideIndicatorColor = Green,
-            stripePortalUrl = null,
             authMethods = listOf("email"),
             onRemoveAuthMethod = {},
             onAddAuthMethodClick = {},
@@ -2602,7 +2604,6 @@ private fun SettingsScreenSupporterPreview() {
             isCreatingAuthCode = false,
             setDisplayAuthCodeDialog = {},
             provideIndicatorColor = Green,
-            stripePortalUrl = null,
             authMethods = listOf("email"),
             onRemoveAuthMethod = {},
             onAddAuthMethodClick = {},
@@ -2645,7 +2646,6 @@ private fun SettingsScreenNotificationsDisabledPreview() {
             isCreatingAuthCode = false,
             setDisplayAuthCodeDialog = {},
             provideIndicatorColor = Green,
-            stripePortalUrl = null,
             authMethods = listOf("email"),
             onRemoveAuthMethod = {},
             onAddAuthMethodClick = {},
@@ -2688,7 +2688,6 @@ private fun SettingsScreenNotificationsAllowedPreview() {
             isCreatingAuthCode = false,
             setDisplayAuthCodeDialog = {},
             provideIndicatorColor = Green,
-            stripePortalUrl = null,
             authMethods = listOf("email"),
             onRemoveAuthMethod = {},
             onAddAuthMethodClick = {},
@@ -2732,7 +2731,6 @@ private fun SettingsScreenDeleteAccountDialogPreview() {
             isCreatingAuthCode = false,
             setDisplayAuthCodeDialog = {},
             provideIndicatorColor = Green,
-            stripePortalUrl = null,
             authMethods = listOf("email"),
             onRemoveAuthMethod = {},
             onAddAuthMethodClick = {},

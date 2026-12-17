@@ -40,6 +40,7 @@ import androidx.lifecycle.compose.LifecycleResumeEffect
 import com.bringyour.network.R
 import com.bringyour.network.analytics.ClientEvents
 import com.bringyour.network.ui.settings.ManageSubscriptionButton
+import com.bringyour.network.ui.settings.PortalPage
 import com.bringyour.network.ui.shared.enums.PlanType
 import com.bringyour.network.ui.shared.viewmodels.PlanViewModel
 import com.bringyour.network.ui.shared.viewmodels.SubscriptionBalanceViewModel
@@ -339,7 +340,7 @@ fun AccountPaymentNotices(
  * manage, so each says so; any other keeps the flavor's manage link.
  */
 @Composable
-fun SubscriptionManageLine(currentStore: String?, stripePortalUrl: String?) {
+fun SubscriptionManageLine(currentStore: String?, openStripePortal: (onPage: (PortalPage) -> Unit) -> Unit) {
     if (isGiftStore(currentStore)) {
         GiftDoesNotRenewLine()
     } else if (isOneTimeCryptoStore(currentStore)) {
@@ -352,7 +353,7 @@ fun SubscriptionManageLine(currentStore: String?, stripePortalUrl: String?) {
             modifier = Modifier.padding(start = 16.dp)
         )
     } else {
-        ManageSubscriptionButton(stripePortalUrl)
+        ManageSubscriptionButton(openStripePortal)
     }
 }
 
