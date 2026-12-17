@@ -26,6 +26,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -41,7 +42,9 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import com.bringyour.network.BuildConfig
+import com.bringyour.network.ProWindow
 import com.bringyour.network.R
+import com.bringyour.network.ui.shared.viewmodels.SubscriptionBalanceViewModel
 import com.bringyour.network.ui.upgrade.buyDataLinkAllowed
 import java.math.BigDecimal
 import java.text.DateFormat
@@ -51,19 +54,32 @@ import java.util.Date
 import java.util.Locale
 
 /** Descendants can request a sheet only inside the enrolled shell. */
+private val LocalStore = staticCompositionLocalOf<ComputePlanStore?> { null }
+private val LocalProWindows = staticCompositionLocalOf<List<ProWindow>> { emptyList() }
 internal val LocalComputePlans = staticCompositionLocalOf<ComputePlanViewModel?> { null }
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-internal fun ComputePlanHost(enabled: Boolean, switchTab: (Boolean) -> Unit, content: @Composable () -> Unit) {
+internal fun ComputePlanHost(
+    enabled: Boolean,
+    balance: SubscriptionBalanceViewModel,
+    switchTab: (Boolean) -> Unit,
+    content: @Composable () -> Unit,
+) {
     val plans = if (enabled) hiltViewModel<ComputePlanViewModel>() else null
     if (plans == null) {
         content()
         return
     }
-    DisposableEffect(plans) {
+    val pro by balance.computeProWindows.collectAsState()
+    val store = rememberComputePlanStore(balance)
+    DisposableEffect(plans, store) {
+        plans.store = store
         plans.showShell(true)
-        onDispose { plans.showShell(false) }
+        onDispose {
+            plans.showShell(false)
+            plans.store = null
+        }
     }
     CompositionLocalProvider(LocalComputePlans provides plans, LocalSuggestionTab provides switchTab) { content() }
     val ui = plans.ui
@@ -77,7 +93,9 @@ internal fun ComputePlanHost(enabled: Boolean, switchTab: (Boolean) -> Unit, con
     }
     if (ui.prompt != null) {
         ModalBottomSheet(onDismissRequest = plans::dismiss) {
-            ComputeTierSheet(ui, plans, BuildConfig.BRINGYOUR_BUNDLE_DISTRIBUTION)
+            CompositionLocalProvider(LocalStore provides store, LocalProWindows provides pro.orEmpty()) {
+                ComputeTierSheet(ui, plans, BuildConfig.BRINGYOUR_BUNDLE_DISTRIBUTION)
+            }
         }
     }
 }
@@ -102,6 +120,7 @@ internal fun ComputeTierSheet(ui: ComputePlanUi, actions: ComputePlanActions, di
                 Text(listOf(actionTitle(ui.action), plans.plan(prompt.plan)?.name ?: stringResource(R.string.compute_add_credit)).joinToString(" · "))
                 Button(onClick = actions::request, enabled = !ui.busy) { Text(stringResource(R.string.send)) }
             }
+            "pending" -> Text(stringResource(R.string.purchase_pending_body))
             "sent" -> Text(stringResource(R.string.sent))
             "done" -> Text(stringResource(R.string.done))
             "enclave", "task" -> if (plans != null) {
@@ -117,7 +136,7 @@ internal fun ComputeTierSheet(ui: ComputePlanUi, actions: ComputePlanActions, di
         if (prompt.raiseCap && plans?.mayBuy == true && buyDataLinkAllowed(distribution)) ComputeWebLink(raise = true)
         if (ui.busy) CircularProgressIndicator()
         if (ui.failed) Text(stringResource(R.string.plans_failed))
-        val complete = prompt.sheet in setOf("sent", "done", "storage", "invoice")
+        val complete = prompt.sheet in setOf("sent", "done", "storage", "invoice", "pending")
         TextButton(onClick = actions::dismiss, enabled = !ui.busy) {
             Text(stringResource(if (complete) R.string.done else R.string.not_now))
         }
@@ -173,6 +192,11 @@ private fun ComputeTiers(
     busy: Boolean,
 ) {
     val upgrade = prompt.sheet == "upgrade"
+    val store = LocalStore.current
+    if (store?.beta == true) {
+        Text(stringResource(R.string.compute_tier_why))
+        return
+    }
     var selected by remember(plans, prompt) { mutableStateOf(prompt.plan) }
     if (upgrade) ComputeCurrentPlan(plans) else Text(stringResource(R.string.compute_tier_why), style = MaterialTheme.typography.titleMedium)
     val rows = if (upgrade) listOfNotNull(plans.plan(prompt.plan)) else plans.plans
@@ -198,7 +222,19 @@ private fun ComputeTiers(
         }
     }
     if (!upgrade) ComputeComparison(plans)
-    if (plans.subscribe(distribution, selected)) {
+    if (plans.paid == null && plans.networkPlan == "network_pro") {
+        for (window in LocalProWindows.current.filter { it.renews }) {
+            val message = when (window.store) {
+                "apple" -> R.string.delete_account_subscription_app_store
+                "google" -> if (store == null) R.string.delete_account_subscription_google_play else null
+                "stripe" -> if (store != null) R.string.delete_account_subscription_stripe else null
+                else -> null
+            }
+            if (message != null) Text(stringResource(message, date(window.endTimeMillis)))
+        }
+    }
+    val play = store != null && plans.playOffer(selected, distribution, store.beta) != null
+    if (play || plans.subscribe(distribution, selected)) {
         if (upgrade) {
             val difference = (plans.plan(selected)?.monthNanoUsd ?: 0) - (plans.plan(plans.current)?.monthNanoUsd ?: 0)
             Text(stringResource(R.string.compute_tier_prorated, money(difference)))

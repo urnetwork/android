@@ -37,6 +37,7 @@ class ComputePlanViewModel @Inject constructor(
 ) : ViewModel(), ComputePlanActions {
     internal var ui by mutableStateOf(ComputePlanUi())
         private set
+    @Volatile internal var store: ComputePlanStore? = null
     private val distribution = BuildConfig.BRINGYOUR_BUNDLE_DISTRIBUTION
     private var serial = 0L
     internal var session by mutableStateOf(0L)
@@ -133,7 +134,7 @@ class ComputePlanViewModel @Inject constructor(
         withDevice { sidecar, verify -> operation(this, sidecar.compute(), verify) }
     }
 
-    private fun withDevice(operation: ComputePlanUi.(Sidecar, () -> Unit) -> ComputePlanUi) {
+    private fun withDevice(operation: suspend ComputePlanUi.(Sidecar, () -> Unit) -> ComputePlanUi) {
         if (ui.busy || !visible) return
         val sidecar = access.sidecar.value ?: return
         val binding = access.teamSignIn(sidecar) ?: return
@@ -220,10 +221,31 @@ class ComputePlanViewModel @Inject constructor(
     }
 
     override fun subscribe(plan: String) {
-        run { compute, verify ->
+        val selectedStore = store
+        withDevice { device, verify ->
+            val compute = device.compute()
             val fresh = ComputePlans.decode(compute.tiers())
-            check(fresh.plan(plan) == catalog?.plan(plan) && fresh.paid == catalog?.paid && fresh.subscribe(distribution, plan))
+            check(fresh.plan(plan) == catalog?.plan(plan) && fresh.paid == catalog?.paid)
             verify()
+            if (distribution == "play") {
+                val play = checkNotNull(selectedStore)
+                check(fresh.playOffer(plan, distribution, play.beta) != null)
+                val network = checkNotNull(access.teamNetworkId(device))
+                val owner = checkNotNull(access.teamSignIn(device))
+                val enrollment = checkNotNull(access.memberEnrollment(device))
+                val api = checkNotNull(owner.api())
+                val result = play.purchase(fresh, plan, network, api, verify) {
+                    visible && gate.open.value && store === play && access.sidecar.value === device &&
+                        owner.current && enrollment.observationCurrent && sidecarSurfaceRuns(host.state.value)
+                }
+                verify()
+                return@withDevice when (result) {
+                    ComputeStoreResult.CREDITED -> copy(catalog = ComputePlans.decode(compute.tiers()), prompt = ComputePrompt("done"))
+                    ComputeStoreResult.CANCELLED -> this
+                    ComputeStoreResult.PENDING -> copy(prompt = ComputePrompt("pending"))
+                }
+            }
+            check(fresh.subscribe(distribution, plan))
             val url = compute.subscribe(plan)
             if (url.isEmpty()) {
                 verify()

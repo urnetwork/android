@@ -1205,6 +1205,7 @@ private fun MainNavHostContent(
                             }
                             com.bringyour.network.ui.bot.balance.ComputePlanHost(
                                 enabled = sidecarShell,
+                                balance = subscriptionBalanceViewModel,
                                 switchTab = { burner ->
                                     selectTopLevelRoute(
                                         if (burner) TopLevelScaffoldRoutes.BURNER_CONTAINER else TopLevelScaffoldRoutes.BOT_CONTAINER,
