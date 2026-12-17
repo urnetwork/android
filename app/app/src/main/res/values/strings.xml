@@ -949,6 +949,7 @@
     <string name="compute_tier_bot">Try Bot on this device for free with a local model</string>
     <string name="compute_tier_burner">Set up Burner to use your address on your devices</string>
     <string name="compute_tier_cache">Cached %1$s · %2$s tokens written to cache</string>
+    <string name="compute_tier_charge_now">Continuing may charge a prorated amount immediately.</string>
     <string name="compute_tier_compare">Compare plans and see what credits buy</string>
     <string name="compute_tier_credits">%1$s credits</string>
     <string name="compute_tier_expiry">Credits last a year from the last time you add any.</string>

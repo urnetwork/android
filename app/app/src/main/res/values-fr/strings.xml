@@ -943,6 +943,7 @@
     <string name="compute_tier_bot">Essayer Bot gratuitement sur cet appareil avec un modèle local</string>
     <string name="compute_tier_burner">Configurer Burner pour utiliser votre adresse sur vos appareils</string>
     <string name="compute_tier_cache">En cache %1$s · %2$s jetons écrits en cache</string>
+    <string name="compute_tier_charge_now">Si vous continuez, un montant au prorata pourra être débité immédiatement.</string>
     <string name="compute_tier_compare">Comparer les offres et les usages des crédits</string>
     <string name="compute_tier_credits">%1$s crédits</string>
     <string name="compute_tier_expiry">Les crédits sont valables un an après le dernier ajout.</string>

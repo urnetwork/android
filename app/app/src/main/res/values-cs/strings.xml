@@ -943,6 +943,7 @@
     <string name="compute_tier_bot">Vyzkoušejte Bot zdarma na tomto zařízení s místním modelem</string>
     <string name="compute_tier_burner">Nastavte Burner pro svou adresu na svých zařízeních</string>
     <string name="compute_tier_cache">V mezipaměti %1$s · Zapsáno tokenů %2$s</string>
+    <string name="compute_tier_charge_now">Po pokračování může být okamžitě účtována poměrná částka.</string>
     <string name="compute_tier_compare">Porovnat tarify a využití kreditů</string>
     <string name="compute_tier_credits">Kredity · %1$s</string>
     <string name="compute_tier_expiry">Kredity platí rok od posledního dobití.</string>

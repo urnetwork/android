@@ -943,6 +943,7 @@
     <string name="compute_tier_bot">Δοκιμάστε το Bot δωρεάν με τοπικό μοντέλο σε αυτή τη συσκευή</string>
     <string name="compute_tier_burner">Ρυθμίστε το Burner για τη διεύθυνσή σας στις συσκευές σας</string>
     <string name="compute_tier_cache">Στην κρυφή μνήμη %1$s · Γράφτηκαν %2$s διακριτικά</string>
+    <string name="compute_tier_charge_now">Αν συνεχίσετε, μπορεί να χρεωθείτε αμέσως το αναλογικό ποσό.</string>
     <string name="compute_tier_compare">Συγκρίνετε προγράμματα και δείτε τι καλύπτουν οι μονάδες</string>
     <string name="compute_tier_credits">%1$s μονάδες</string>
     <string name="compute_tier_expiry">Οι μονάδες ισχύουν για ένα έτος από την τελευταία προσθήκη.</string>

@@ -943,6 +943,7 @@
     <string name="compute_tier_bot">在此设备上用本地模型免费试用 Bot</string>
     <string name="compute_tier_burner">设置 Burner，在各台设备上使用你的地址</string>
     <string name="compute_tier_cache">已缓存 %1$s · 写入缓存 %2$s 个词元</string>
+    <string name="compute_tier_charge_now">继续后，系统可能会立即按比例扣费。</string>
     <string name="compute_tier_compare">比较方案并查看点数用途</string>
     <string name="compute_tier_credits">%1$s 点</string>
     <string name="compute_tier_expiry">点数从上次充值起一年内有效。</string>

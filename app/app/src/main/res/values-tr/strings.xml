@@ -943,6 +943,7 @@
     <string name="compute_tier_bot">Bot’u bu cihazda yerel bir modelle ücretsiz dene</string>
     <string name="compute_tier_burner">Adresini cihazlarında kullanmak için Burner’ı ayarla</string>
     <string name="compute_tier_cache">Önbellekte %1$s · Önbelleğe %2$s belirteç yazıldı</string>
+    <string name="compute_tier_charge_now">Devam ederseniz süreyle orantılı tutar hemen tahsil edilebilir.</string>
     <string name="compute_tier_compare">Planları karşılaştır ve kredilerin neleri karşıladığını gör</string>
     <string name="compute_tier_credits">%1$s kredi</string>
     <string name="compute_tier_expiry">Krediler son yüklemeden itibaren bir yıl geçerlidir.</string>

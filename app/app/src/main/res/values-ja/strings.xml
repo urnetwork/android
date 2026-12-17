@@ -943,6 +943,7 @@
     <string name="compute_tier_bot">この端末のローカルモデルで Bot を無料で試す</string>
     <string name="compute_tier_burner">Burner を設定し、各端末で自分のアドレスを使う</string>
     <string name="compute_tier_cache">キャッシュ済み %1$s · 書き込み %2$s トークン</string>
+    <string name="compute_tier_charge_now">続行すると、日割り料金がすぐに請求される場合があります。</string>
     <string name="compute_tier_compare">プランを比較してクレジットの用途を見る</string>
     <string name="compute_tier_credits">%1$s クレジット</string>
     <string name="compute_tier_expiry">クレジットの有効期限は最後の追加から 1 年間です。</string>

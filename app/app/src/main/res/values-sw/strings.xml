@@ -943,6 +943,7 @@
     <string name="compute_tier_bot">Jaribu Bot bila malipo kwa modeli ya ndani kwenye kifaa hiki</string>
     <string name="compute_tier_burner">Weka Burner ili utumie anwani yako kwenye vifaa vyako</string>
     <string name="compute_tier_cache">Kwenye akiba %1$s · Tokeni %2$s zimeandikwa kwenye akiba</string>
+    <string name="compute_tier_charge_now">Ukiendelea, unaweza kutozwa mara moja kulingana na muda uliobaki.</string>
     <string name="compute_tier_compare">Linganisha mipango na uone matumizi ya salio</string>
     <string name="compute_tier_credits">Salio la vitengo %1$s</string>
     <string name="compute_tier_expiry">Salio hudumu mwaka mmoja tangu ulipoliongeza mara ya mwisho.</string>

@@ -943,6 +943,7 @@
     <string name="compute_tier_bot">Bot kostenlos mit einem lokalen Modell auf diesem Gerät ausprobieren</string>
     <string name="compute_tier_burner">Burner für deine Adresse auf deinen Geräten einrichten</string>
     <string name="compute_tier_cache">Im Cache %1$s · %2$s Token geschrieben</string>
+    <string name="compute_tier_charge_now">Beim Fortfahren kann sofort ein anteiliger Betrag berechnet werden.</string>
     <string name="compute_tier_compare">Tarife und Leistungen für Guthaben vergleichen</string>
     <string name="compute_tier_credits">%1$s Guthabenpunkte</string>
     <string name="compute_tier_expiry">Guthaben ist ab der letzten Aufladung ein Jahr gültig.</string>

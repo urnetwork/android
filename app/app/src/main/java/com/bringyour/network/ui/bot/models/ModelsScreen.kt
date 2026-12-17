@@ -210,8 +210,8 @@ internal fun ModelsContent(
             if (words.message.isNotBlank()) Text(words.message)
             if (!sidecarSurfaceShows(host)) return@Column
         }
-        com.bringyour.network.ui.bot.balance.ComputeModelCache()
         val catalog = (ui.catalog as? ModelsPart.Ready)?.value
+        com.bringyour.network.ui.bot.balance.ComputeModelCache(catalog?.cacheShares.orEmpty())
         val settings = (ui.settings as? ModelsPart.Ready)?.value
         if (ui.catalog is ModelsPart.Failed || ui.settings is ModelsPart.Failed) {
             Text(stringResource(id = R.string.sidecar_state_unavailable), style = MaterialTheme.typography.bodyMedium)

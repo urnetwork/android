@@ -943,6 +943,7 @@
     <string name="compute_tier_bot">ลองใช้ Bot ฟรีกับโมเดลในเครื่องบนอุปกรณ์นี้</string>
     <string name="compute_tier_burner">ตั้งค่า Burner เพื่อใช้ที่อยู่ของคุณบนอุปกรณ์ต่าง ๆ</string>
     <string name="compute_tier_cache">แคชแล้ว %1$s · เขียนลงแคช %2$s โทเค็น</string>
+    <string name="compute_tier_charge_now">หากดำเนินการต่อ อาจมีการเรียกเก็บเงินตามสัดส่วนทันที</string>
     <string name="compute_tier_compare">เปรียบเทียบแผนและดูว่าใช้เครดิตทำอะไรได้บ้าง</string>
     <string name="compute_tier_credits">%1$s เครดิต</string>
     <string name="compute_tier_expiry">เครดิตมีอายุหนึ่งปีนับจากการเติมครั้งล่าสุด</string>

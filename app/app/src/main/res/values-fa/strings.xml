@@ -943,6 +943,7 @@
     <string name="compute_tier_bot">Bot را با مدل محلی روی این دستگاه رایگان امتحان کنید</string>
     <string name="compute_tier_burner">Burner را برای استفاده از نشانی در دستگاه‌هایتان تنظیم کنید</string>
     <string name="compute_tier_cache">ذخیره در حافظهٔ نهان %1$s · %2$s توکن نوشته شد</string>
+    <string name="compute_tier_charge_now">اگر ادامه دهید، ممکن است مبلغ متناسب با دوره بلافاصله کسر شود.</string>
     <string name="compute_tier_compare">طرح‌ها و کاربرد اعتبار را مقایسه کنید</string>
     <string name="compute_tier_credits">%1$s اعتبار</string>
     <string name="compute_tier_expiry">اعتبار تا یک سال پس از آخرین افزایش موجودی معتبر است.</string>

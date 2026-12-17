@@ -9,6 +9,19 @@ import org.junit.Test
 
 /** TIER-1 through TIER-4, TIER-15, TIER-18, TIER-29 and CACHE-4 on both distributions. */
 class ComputePlanTest {
+    @Test
+    fun aShortfallCanFollowItsEstimateWithoutDismissingAnotherPurchase() {
+        val empty = ComputePlanUi()
+        val estimate = empty.copy(prompt = ComputePrompt("storage"), busy = true)
+        assertTrue(empty.acceptsEvent("storage"))
+        assertTrue(estimate.acceptsEvent("storage"))
+        assertFalse(estimate.acceptsEvent("model"))
+        assertFalse(estimate.acceptsEvent("40000000000"))
+        for (active in listOf("invoice", "review", "pending", "request", "credits")) {
+            assertFalse(estimate.copy(prompt = ComputePrompt(active)).acceptsEvent("storage"))
+        }
+    }
+
     private val direct = "android_direct"
     private val tiers = """
         {"network_plan":"team","sales_open":true,"may_buy":true,"plans":[
@@ -36,6 +49,26 @@ class ComputePlanTest {
         assertFalse(mini.copy(mayBuy = false).subscribe(direct, "pro"))
         assertFalse(mini.copy(period = active.copy(market = "app_store")).subscribe(direct, "pro"))
         assertTrue(runCatching { ComputePlans.decode(tiers.replace("\"plan\":\"team\"", "\"plan\":\"ultra\"")) }.isFailure)
+    }
+
+    @Test
+    fun continueCannotMoveToANewNetworkPriceOrPeriod() {
+        val period = ComputePaidPeriod("mini", "active", "stripe", 25L, 10L)
+        val reviewed = ComputePlans.decode(tiers).copy(period = period, networkId = "chosen")
+        assertTrue(reviewed.matchesReview(reviewed, "pro"))
+        assertFalse(reviewed.matchesReview(reviewed, "unknown"))
+        assertFalse(reviewed.matchesReview(reviewed, "community"))
+        val reprice = reviewed.plans.map { if (it.plan == "pro") it.copy(monthNanoUsd = it.monthNanoUsd + 1) else it }
+        for (fresh in listOf(
+            reviewed.copy(networkId = null),
+            reviewed.copy(networkId = "other"),
+            reviewed.copy(networkPlan = "community"),
+            reviewed.copy(period = period.copy(startMs = 11L)),
+            reviewed.copy(period = period.copy(market = "app_store")),
+            reviewed.copy(plans = reprice),
+        )) {
+            assertFalse(fresh.matchesReview(reviewed, "pro"))
+        }
     }
 
     @Test

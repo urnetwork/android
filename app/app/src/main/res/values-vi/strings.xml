@@ -943,6 +943,7 @@
     <string name="compute_tier_bot">Dùng thử Bot miễn phí với mô hình cục bộ trên thiết bị này</string>
     <string name="compute_tier_burner">Thiết lập Burner để dùng địa chỉ trên các thiết bị của bạn</string>
     <string name="compute_tier_cache">Đã lưu đệm %1$s · Đã ghi %2$s token vào bộ nhớ đệm</string>
+    <string name="compute_tier_charge_now">Nếu tiếp tục, bạn có thể bị tính phí ngay theo tỷ lệ thời gian.</string>
     <string name="compute_tier_compare">So sánh gói và xem tín dụng dùng được việc gì</string>
     <string name="compute_tier_credits">%1$s tín dụng</string>
     <string name="compute_tier_expiry">Tín dụng có hiệu lực một năm kể từ lần nạp gần nhất.</string>

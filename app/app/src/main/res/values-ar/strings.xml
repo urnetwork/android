@@ -943,6 +943,7 @@
     <string name="compute_tier_bot">جرّب Bot مجانًا على هذا الجهاز بنموذج محلي</string>
     <string name="compute_tier_burner">أعدّ Burner لاستخدام عنوانك على أجهزتك</string>
     <string name="compute_tier_cache">المخزّن مؤقتًا %1$s · كُتب %2$s رمز في الذاكرة المؤقتة</string>
+    <string name="compute_tier_charge_now">عند المتابعة، قد تُفرض رسوم نسبية فورًا.</string>
     <string name="compute_tier_compare">قارن الخطط واعرف ما تشتريه بالأرصدة</string>
     <string name="compute_tier_credits">%1$s وحدة رصيد</string>
     <string name="compute_tier_expiry">يسري الرصيد لسنة من آخر إضافة.</string>

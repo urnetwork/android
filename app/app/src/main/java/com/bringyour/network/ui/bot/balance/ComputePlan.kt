@@ -24,6 +24,7 @@ internal data class ComputePaidPeriod(
     val state: String,
     val market: String,
     @SerialName("end_ms") val endMs: Long,
+    @SerialName("start_ms") val startMs: Long = 0,
 )
 
 @Serializable
@@ -86,6 +87,7 @@ internal data class ComputePlans(
     val period: ComputePaidPeriod? = null,
     val paygo: ComputePaygoState? = null,
     val requests: List<ComputeRequestRow>? = null,
+    @SerialName("network_id") val networkId: String? = null,
 ) {
     val paid get() = period?.takeUnless { it.state == "ended" }
     val current get() = paid?.tier ?: networkPlan
@@ -107,6 +109,13 @@ internal data class ComputePlans(
     }
 
     fun direct(distribution: String?) = mayBuy && salesOpen && buyDataLinkAllowed(distribution)
+
+    /** Continue applies to the displayed tier on this network and period (QD-1983). */
+    fun matchesReview(reviewed: ComputePlans, tier: String): Boolean {
+        val offer = plan(tier) ?: return false
+        return offer.tier == tier && offer == reviewed.plan(tier) && networkId == reviewed.networkId &&
+            networkPlan == reviewed.networkPlan && period == reviewed.period
+    }
 
     fun subscribe(distribution: String?, tier: String): Boolean {
         if (!direct(distribution) || (period != null && period.market != "stripe")) return false
@@ -249,12 +258,12 @@ internal data class ComputePlanUi(
     val prompt: ComputePrompt? = null,
     val action: String = "",
     val estimate: ComputeStorageEstimate? = null,
+    val estimatedBytes: Long? = null,
     val receipt: ComputeReceipt? = null,
     val cards: List<ComputeEnclaveCard> = emptyList(),
     val review: ComputeEnclaveReview? = null,
     val disclosure: ComputeLaunchDisclosure? = null,
     val disclosureOpened: Boolean = false,
-    val models: List<ComputeBreakdownRow> = emptyList(),
     val busy: Boolean = false,
     val failed: Boolean = false,
 )
@@ -272,6 +281,11 @@ internal interface ComputePlanActions {
     fun launch()
     fun refresh()
 }
+
+/** A refusal can follow its own estimate before the estimate finishes rendering.
+ * Preserve any unrelated purchase, review or disclosure already in progress. */
+internal fun ComputePlanUi.acceptsEvent(action: String): Boolean =
+    prompt == null || (prompt.sheet == "storage" && action == "storage")
 
 internal fun computeEventAction(kind: String, value: String?, eventGeneration: Long, generation: Long): String? {
     if (generation <= 0 || eventGeneration != generation) return null

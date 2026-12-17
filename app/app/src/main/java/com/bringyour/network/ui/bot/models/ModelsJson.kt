@@ -57,6 +57,14 @@ internal object ModelsJson {
             recommended = read.recommended,
             localUnavailable = botSanitize(read.localUnavailable),
             remoteUnavailable = botSanitize(read.remoteUnavailable),
+            cacheShares = read.cacheShares.mapNotNull { row ->
+                val name = botSanitize(row.model)
+                if (name.isBlank() || row.input <= 0 || row.cached !in 0..row.input || row.writes !in 0..(row.input - row.cached)) {
+                    null
+                } else {
+                    ModelCacheShare(name, row.input, row.cached, row.writes)
+                }
+            },
         )
     }
 
@@ -168,7 +176,16 @@ private data class EntryJson(
 )
 
 @Serializable
+private data class CacheShareJson(
+    val model: String = "",
+    @SerialName("input_tokens") val input: Long = 0,
+    @SerialName("cached_tokens") val cached: Long = 0,
+    @SerialName("cache_write_tokens") val writes: Long = 0,
+)
+
+@Serializable
 private data class CatalogJson(
+    @SerialName("cache_shares") val cacheShares: List<CacheShareJson> = emptyList(),
     val entries: List<EntryJson> = listOf(),
     val recommended: String = "",
     @SerialName("local_unavailable") val localUnavailable: String = "",

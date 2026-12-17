@@ -943,6 +943,7 @@
     <string name="compute_tier_bot">Probeer Bot gratis met een lokaal model op dit apparaat</string>
     <string name="compute_tier_burner">Stel Burner in voor je adres op je apparaten</string>
     <string name="compute_tier_cache">In cache %1$s · %2$s tokens naar cache geschreven</string>
+    <string name="compute_tier_charge_now">Als je doorgaat, kan er direct een evenredig bedrag worden afgeschreven.</string>
     <string name="compute_tier_compare">Vergelijk abonnementen en bekijk wat je met tegoed kunt doen</string>
     <string name="compute_tier_credits">%1$s credits</string>
     <string name="compute_tier_expiry">Credits blijven een jaar geldig na de laatste opwaardering.</string>

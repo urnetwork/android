@@ -943,6 +943,7 @@
     <string name="compute_tier_bot">Experimentar o Bot gratuitamente neste dispositivo com um modelo local</string>
     <string name="compute_tier_burner">Configurar o Burner para usar o seu endereço nos seus dispositivos</string>
     <string name="compute_tier_cache">Em cache %1$s · %2$s tokens escritos na cache</string>
+    <string name="compute_tier_charge_now">Ao continuar, poderá ser cobrado imediatamente um valor proporcional.</string>
     <string name="compute_tier_compare">Comparar planos e ver o que os créditos cobrem</string>
     <string name="compute_tier_credits">%1$s créditos</string>
     <string name="compute_tier_expiry">Os créditos são válidos durante um ano após o último carregamento.</string>

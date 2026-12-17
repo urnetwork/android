@@ -137,7 +137,7 @@ class ComputeTierScreenshotTest : ScreenshotTest() {
     @Test
     fun estimate() = capture("estimate") {
         val estimate = ComputeStorageEstimate(1_972_602_740, 2_000_000_000)
-        ComputeTierSheet(ComputePlanUi(plans, prompt = ComputePrompt("storage"), estimate = estimate), actions, direct)
+        ComputeTierSheet(ComputePlanUi(plans, prompt = ComputePrompt("storage"), estimate = estimate, estimatedBytes = 40_000_000_000), actions, direct)
     }
 
     @Test

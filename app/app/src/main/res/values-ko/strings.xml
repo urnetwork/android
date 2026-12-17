@@ -943,6 +943,7 @@
     <string name="compute_tier_bot">이 기기에서 로컬 모델로 Bot 무료 체험</string>
     <string name="compute_tier_burner">기기에서 내 주소를 사용하도록 Burner 설정</string>
     <string name="compute_tier_cache">캐시됨 %1$s · 캐시에 토큰 %2$s개 기록</string>
+    <string name="compute_tier_charge_now">계속하면 일할 계산된 금액이 즉시 청구될 수 있습니다.</string>
     <string name="compute_tier_compare">요금제 비교 및 크레딧 용도 보기</string>
     <string name="compute_tier_credits">크레딧 %1$s개</string>
     <string name="compute_tier_expiry">크레딧은 마지막 충전 후 1년간 유효합니다.</string>

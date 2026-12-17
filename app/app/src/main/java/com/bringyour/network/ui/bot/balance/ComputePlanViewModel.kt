@@ -62,8 +62,10 @@ internal class ComputePlanViewModel @Inject constructor(
                 val enrollment = access.memberEnrollment(sidecar) ?: return@collect
                 if (!visible || !enrollment.observationCurrent) return@collect
                 val action = computeEventAction(event.kind, event.fields[SidecarHostEvent.FIELD_OUTCOME], event.generation, enrollment.generation) ?: return@collect
-                if (ui.prompt != null) return@collect
-                if (ui.busy) pending = event.generation to action else openEvent(action)
+                if (!ui.acceptsEvent(action)) return@collect
+                if (ui.busy) {
+                    if (pending?.second != "storage") pending = event.generation to action
+                } else openEvent(action)
             }
         }
     }
@@ -124,7 +126,7 @@ internal class ComputePlanViewModel @Inject constructor(
         } else {
             run { compute, _ ->
                 val estimate = SidecarJson.decodeFromString<ComputeStorageEstimate>(compute.storageEstimate(bytes))
-                copy(estimate = estimate, prompt = ComputePrompt("storage"))
+                copy(estimate = estimate, estimatedBytes = bytes, prompt = ComputePrompt("storage"))
             }
         }
     }
@@ -170,15 +172,7 @@ internal class ComputePlanViewModel @Inject constructor(
             ui = result
             val queued = pending
             pending = null
-            if (queued != null && queued.first == enrollment.generation && ui.prompt == null) openEvent(queued.second)
-        }
-    }
-
-    internal fun loadModelSpend() {
-        run { compute, _ ->
-            val reply = ComputeJson.spend(compute.spend(ComputeJson.spendRequest("model")))
-            val spend = (reply as? ComputeRead.Ok)?.value ?: return@run copy(models = emptyList())
-            copy(models = computeBreakdown(spend.lines.filter { it.service == ComputeService.INFERENCE }, ComputeWindow.MONTH))
+            if (queued != null && queued.first == enrollment.generation && ui.acceptsEvent(queued.second)) openEvent(queued.second)
         }
     }
 
@@ -237,7 +231,8 @@ internal class ComputePlanViewModel @Inject constructor(
                 check(ComputeJson.refusal(balance) == null)
                 SidecarJson.decodeFromString<ComputeReservations>(balance)
             } else reservations
-            copy(catalog = catalog, reservations = current, action = action, prompt = prompt.takeIf { it.sheet.isNotEmpty() },
+            val next = prompt.takeIf { it.sheet.isNotEmpty() } ?: this.prompt?.takeIf { it.sheet == "storage" }
+            copy(catalog = catalog, reservations = current, action = action, prompt = next,
                 cards = cards, review = null, disclosure = null, disclosureOpened = false)
         }
     }
@@ -247,7 +242,8 @@ internal class ComputePlanViewModel @Inject constructor(
         withDevice { device, verify ->
             val compute = device.compute()
             val fresh = ComputePlans.decode(compute.tiers())
-            check(fresh.plan(plan) == catalog?.plan(plan) && fresh.paid == catalog?.paid)
+            val reviewed = checkNotNull(catalog)
+            check(fresh.matchesReview(reviewed, plan))
             verify()
             if (distribution == "play") {
                 val play = checkNotNull(selectedStore)
@@ -391,7 +387,7 @@ internal class ComputePlanViewModel @Inject constructor(
     override fun dismiss() {
         if (ui.busy) return
         val action = ui.action.takeIf { ui.prompt?.sheet in setOf("tiers", "credits", "renewal", "request", "upgrade") }
-        ui = ui.copy(prompt = null, action = "", estimate = null, receipt = null, failed = false,
+        ui = ui.copy(prompt = null, action = "", estimate = null, estimatedBytes = null, receipt = null, failed = false,
             cards = emptyList(), review = null, disclosure = null, disclosureOpened = false)
         if (!action.isNullOrEmpty()) run { compute, _ -> compute.notNow(action); this }
     }

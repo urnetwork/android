@@ -943,6 +943,7 @@
     <string name="compute_tier_bot">Wypróbuj Bot za darmo z lokalnym modelem na tym urządzeniu</string>
     <string name="compute_tier_burner">Skonfiguruj Burner dla swojego adresu na swoich urządzeniach</string>
     <string name="compute_tier_cache">W pamięci podręcznej %1$s · Zapisane tokeny %2$s</string>
+    <string name="compute_tier_charge_now">Po kontynuowaniu może zostać natychmiast pobrana proporcjonalna opłata.</string>
     <string name="compute_tier_compare">Porównaj plany i sprawdź, na co wystarczą środki</string>
     <string name="compute_tier_credits">Liczba kredytów · %1$s</string>
     <string name="compute_tier_expiry">Kredyty są ważne przez rok od ostatniego doładowania.</string>

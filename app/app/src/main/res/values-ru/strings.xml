@@ -943,6 +943,7 @@
     <string name="compute_tier_bot">Попробуйте Bot бесплатно с локальной моделью на этом устройстве</string>
     <string name="compute_tier_burner">Настройте Burner для своего адреса на своих устройствах</string>
     <string name="compute_tier_cache">В кэше %1$s · Записано токенов в кэш %2$s</string>
+    <string name="compute_tier_charge_now">Если продолжить, сумма за часть периода может быть списана сразу.</string>
     <string name="compute_tier_compare">Сравнить тарифы и узнать, на что хватит кредитов</string>
     <string name="compute_tier_credits">Кредитов · %1$s</string>
     <string name="compute_tier_expiry">Кредиты действуют год с последнего пополнения.</string>

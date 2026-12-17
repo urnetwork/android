@@ -109,6 +109,18 @@ internal fun ComputeTierSheet(ui: ComputePlanUi, actions: ComputePlanActions, di
         modifier = Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(20.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
+        if (prompt.sheet == "storage" || (ui.action == "storage" && prompt.sheet in setOf("tiers", "upgrade", "credits", "request", "renewal"))) {
+            ui.estimate?.let {
+                ui.estimatedBytes?.let { bytes ->
+                    val amount = NumberFormat.getNumberInstance(LocalConfiguration.current.locales[0])
+                        .format(BigDecimal.valueOf(bytes, 9))
+                    Text(stringResource(R.string.account_storage) + " · " + amount + " GB")
+                }
+                Text(stringResource(R.string.compute_tier_storage, credits(it.reserve)))
+                Text(stringResource(R.string.compute_tier_monthly, credits(it.month)))
+                Text(stringResource(R.string.compute_tier_retention))
+            }
+        }
         when (prompt.sheet) {
             "tiers", "upgrade" -> if (plans != null) ComputeTiers(plans, prompt, actions, distribution, ui.busy)
             "credits" -> if (plans != null) ComputeCreditPurchase(plans, actions, distribution, ui.busy)
@@ -127,11 +139,6 @@ internal fun ComputeTierSheet(ui: ComputePlanUi, actions: ComputePlanActions, di
                 ComputeEnclaveChoice(ui, plans, indexer = prompt.sheet == "enclave", actions)
             }
             "review" -> ComputeReview(ui, actions)
-            "storage" -> ui.estimate?.let {
-                Text(stringResource(R.string.compute_tier_storage, credits(it.reserve)))
-                Text(stringResource(R.string.compute_per_month, money(it.month)))
-                Text(stringResource(R.string.compute_tier_retention))
-            }
         }
         if (prompt.raiseCap && plans?.mayBuy == true && buyDataLinkAllowed(distribution)) ComputeWebLink(raise = true)
         if (ui.busy) CircularProgressIndicator()
@@ -239,6 +246,7 @@ private fun ComputeTiers(
             val difference = (plans.plan(selected)?.monthNanoUsd ?: 0) - (plans.plan(plans.current)?.monthNanoUsd ?: 0)
             Text(stringResource(R.string.compute_tier_prorated, money(difference)))
         }
+        if (!play) Text(stringResource(R.string.compute_tier_charge_now))
         Button(onClick = { actions.subscribe(selected) }, enabled = !busy) {
             Text(stringResource(if (upgrade) R.string.upgrade_now else R.string.continue_txt))
         }
@@ -541,18 +549,13 @@ internal fun ComputeEnclaveOffer(indexer: Boolean) {
 }
 
 @Composable
-internal fun ComputeModelCache() {
-    val plans = LocalComputePlans.current ?: return
-    LifecycleResumeEffect(plans, plans.session) {
-        plans.loadModelSpend()
-        onPauseOrDispose {}
-    }
-    val models = plans.ui.models.filter { it.figures.input > 0 }
+internal fun ComputeModelCache(models: List<com.bringyour.network.ui.bot.models.ModelCacheShare>) {
     if (models.isEmpty()) return
     Text(stringResource(R.string.compute_window_month), style = MaterialTheme.typography.titleMedium)
     for (model in models) {
-        Text(model.name.text.takeIf { model.name.known } ?: stringResource(R.string.unknown))
-        ComputeCacheLine(model.figures, LocalConfiguration.current.locales[0])
+        Text(model.model)
+        val figures = ComputeFigures(input = model.input, cached = model.cached, writes = model.writes)
+        ComputeCacheLine(figures, LocalConfiguration.current.locales[0])
     }
 }
 

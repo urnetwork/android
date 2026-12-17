@@ -943,6 +943,7 @@
     <string name="compute_tier_bot">Prueba Bot gratis en este dispositivo con un modelo local</string>
     <string name="compute_tier_burner">Configura Burner para usar tu dirección en tus dispositivos</string>
     <string name="compute_tier_cache">En caché %1$s · %2$s tokens escritos en caché</string>
+    <string name="compute_tier_charge_now">Si continúas, se podría cobrar un importe prorrateado de inmediato.</string>
     <string name="compute_tier_compare">Compara planes y consulta qué cubren los créditos</string>
     <string name="compute_tier_credits">%1$s créditos</string>
     <string name="compute_tier_expiry">Los créditos duran un año desde la última recarga.</string>
