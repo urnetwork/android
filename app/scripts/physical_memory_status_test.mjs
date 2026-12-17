@@ -11,7 +11,7 @@ function evidence() {
   const status = (elapsedMs, commandId) => ({ hostTimeUnixMs: base + elapsedMs, workloads,
     status: { type: "status", state: "complete", phase, pid: 42, commandId, elapsedMs,
       memoryProfile: "ios-memory-audit-v2", goMemoryLimitBytes: 33554432, goMemoryProfileRateBytes: 0,
-      trackedMemory: { targetBytes: 33554432 }, goRuntimeBytes: 33554433,
+      adaptiveStackStart: false, trackedMemory: { targetBytes: 33554432 }, goRuntimeBytes: 33554433,
       connected: true, tunnelStarted: true, provideEnabled: false } });
   return { role: "client", phase, underlay: "wifi", start: status(0, "start"), end: status(300000, "end"),
     memory: Array.from({ length: 21 }, (_, i) => ({ type: "sample", phase, elapsedMs: i * 15000,

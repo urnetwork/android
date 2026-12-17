@@ -25,9 +25,10 @@ function evidence(role = "client", durationMs = REQUIRED_QUIET_MS, profile = "io
       memoryProfile: profile,
       goMemoryProfileRateBytes: 0,
       goMemoryLimitBytes: limitBytes, trackedMemory: { targetBytes },
-      // only v4 runs the iOS memory policy, and its app says so
+      // only v4 and v5 run the iOS memory policy, and their app says so
       ...(["ios-memory-audit-v4", "ios-memory-audit-v5"].includes(profile) ? { iosMemoryPolicy: true } : {}),
-      ...(profile === "ios-memory-audit-v5" ? { adaptiveStackStart: false } : {}),
+      // every profile starts goroutines at the minimum stack, and its app says so
+      adaptiveStackStart: false,
       elapsedMs, connected: role === "client", tunnelStarted: role !== "direct",
       provideEnabled: role === "provider" },
   });

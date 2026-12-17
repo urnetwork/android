@@ -120,7 +120,6 @@ class MobileMemoryPolicyTest {
         }
         // only v4 and v5 run the iOS memory policy; the earlier versions keep their values
         assertTrue(MainApplication.iosMemoryPolicyProfile(profile))
-        assertFalse(MainApplication.minimumStackStartProfile(profile))
         for (other in listOf(
             "android",
             MainApplication.IOS_MEMORY_AUDIT_PROFILE,
@@ -135,7 +134,7 @@ class MobileMemoryPolicyTest {
     }
 
     @Test
-    fun iosPolicyMinstackAuditIsV4WithMinimumGoroutineStacks() {
+    fun iosPolicyMinstackAuditRunsExactlyAsV4() {
         val profile = MainApplication.IOS_POLICY_MINSTACK_MEMORY_AUDIT_PROFILE
         assertEquals("ios-memory-audit-v5", profile)
         // v4's 28 MiB admission, 32 MiB soft limit and policy, under the same clamp
@@ -150,17 +149,9 @@ class MobileMemoryPolicyTest {
             )
         }
         assertTrue(MainApplication.iosMemoryPolicyProfile(profile))
-        // only v5 links the minimum goroutine stack start
-        assertTrue(MainApplication.minimumStackStartProfile(profile))
-        for (other in listOf(
-            "android",
-            MainApplication.IOS_MEMORY_AUDIT_PROFILE,
-            MainApplication.LEGACY_IOS_MEMORY_AUDIT_PROFILE,
-            MainApplication.IOS24_MEMORY_AUDIT_PROFILE,
-            MainApplication.IOS_POLICY_MEMORY_AUDIT_PROFILE,
-        )) {
-            assertFalse(other, MainApplication.minimumStackStartProfile(other))
-        }
+        // the minimum goroutine stack start that told v5 from v4 is every
+        // profile's now: every mobile library links adaptivestackstart=0
+        assertTrue(MainApplication.MINIMUM_STACK_START)
     }
 
     @Test
@@ -173,10 +164,8 @@ class MobileMemoryPolicyTest {
             ),
             MainApplication.IOS_MEMORY_POLICY,
         )
-        assertEquals(
-            BuildConfig.DEBUG && profile == MainApplication.IOS_POLICY_MINSTACK_MEMORY_AUDIT_PROFILE,
-            MainApplication.MINIMUM_STACK_START,
-        )
+        // every profile, release builds included, starts goroutines at the minimum stack
+        assertTrue(MainApplication.MINIMUM_STACK_START)
     }
 
     @Test

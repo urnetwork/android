@@ -51,13 +51,10 @@ def urnetworkMemoryProfile =
 if (!(urnetworkMemoryProfile in ['android', 'ios-memory-audit-v1', 'ios-memory-audit-v2', 'ios-memory-audit-v3', 'ios-memory-audit-v4', 'ios-memory-audit-v5'])) {
     throw new GradleException('urnetworkMemoryProfile must be android, ios-memory-audit-v1, ios-memory-audit-v2, ios-memory-audit-v3, ios-memory-audit-v4 or ios-memory-audit-v5')
 }
-// v5's native sdk links the Go runtime with adaptivestackstart=0, so new
-// goroutines start at the minimum stack. A Go runtime reads it only at its own
-// start, and the app process has no launch environment, so it is a link-time
-// default (the sdk Makefile's MOBILE_RUNTIME_GODEBUG_EXTRA). Every other
-// profile, and every release library, links none.
-def urnetworkRuntimeGodebugExtra =
-        urnetworkMemoryProfile == 'ios-memory-audit-v5' ? 'adaptivestackstart=0' : ''
+// Every profile's native sdk, and every release library, starts goroutines at
+// the minimum stack: the sdk Makefile links adaptivestackstart=0 into every
+// mobile library (sdk 18434d1d, owner 2026-12-17), so the app passes no runtime
+// setting (MOBILE_RUNTIME_GODEBUG_EXTRA) for any profile, v5 included.
 
 ext.signingSecret = { key ->
     def signingPropertiesFile = file("${warpHomeDir}/release/android/signing/app.properties")
@@ -644,7 +641,6 @@ android {
         environment 'WARP_VERSION', "${appVersion()}+${appVersionCode()}"
         environment 'ANDROID_NDK_HOME', android.ndkDirectory
         environment 'MOBILE_MEMORY_PROFILE_RATE', urnetworkMemoryProfileRateBytes
-        environment 'MOBILE_RUNTIME_GODEBUG_EXTRA', urnetworkRuntimeGodebugExtra
     }
 
     tasks.register('goclientBuild') {

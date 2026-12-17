@@ -120,8 +120,10 @@ class MainApplication : Application(), Configuration.Provider {
         // v3 mirrors the iOS 24-MiB admission inside the 32-MiB soft limit,
         // v4 is the iOS candidate, 28-MiB admission inside the 32-MiB soft
         // limit with the iOS tunnel's own memory policy on top
-        // (iosMemoryPolicyProfile), and v5 is v4 with goroutines started at
-        // the minimum stack (minimumStackStartProfile).
+        // (iosMemoryPolicyProfile). v5 was v4 with goroutines started at the
+        // minimum stack; every profile starts them there now
+        // (MINIMUM_STACK_START), so v5 runs exactly as v4 and only its name
+        // differs.
         const val IOS_MEMORY_AUDIT_PROFILE = "ios-memory-audit-v2"
         const val LEGACY_IOS_MEMORY_AUDIT_PROFILE = "ios-memory-audit-v1"
         const val IOS24_MEMORY_AUDIT_PROFILE = "ios-memory-audit-v3"
@@ -149,13 +151,13 @@ class MainApplication : Application(), Configuration.Provider {
             profile == IOS_POLICY_MEMORY_AUDIT_PROFILE || profile == IOS_POLICY_MINSTACK_MEMORY_AUDIT_PROFILE
         val IOS_MEMORY_POLICY: Boolean
             get() = BuildConfig.DEBUG && iosMemoryPolicyProfile(MEMORY_PROFILE_NAME)
-        // Whether a profile's native sdk links adaptivestackstart=0, so new
-        // goroutines start at the minimum stack (build.gradle passes it to the
-        // sdk build). Only v5. The app reads the effect, not the setting:
-        // MemoryStats.stackStartingByteCount stays at the minimum.
-        internal fun minimumStackStartProfile(profile: String): Boolean = profile == IOS_POLICY_MINSTACK_MEMORY_AUDIT_PROFILE
-        val MINIMUM_STACK_START: Boolean
-            get() = BuildConfig.DEBUG && minimumStackStartProfile(MEMORY_PROFILE_NAME)
+        // Whether new goroutines start at the minimum stack: always. The sdk
+        // links adaptivestackstart=0 into every mobile library (sdk 18434d1d,
+        // owner 2026-12-17), so every profile, and every release build,
+        // starts each goroutine at the minimum stack. The app reads the
+        // effect, not the setting: MemoryStats.stackStartingByteCount stays at
+        // the minimum.
+        const val MINIMUM_STACK_START = true
         internal fun processMemoryLimitMib(profile: String): Long =
             if (profile in IOS_MEMORY_AUDIT_PROFILES) 32L else 64L
         internal fun effectiveProcessMemoryLimitMib(profile: String, memoryClassMib: Int?): Long {

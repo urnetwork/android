@@ -12,8 +12,10 @@ import { pathToFileURL } from "node:url";
 // v4 is the iOS candidate: 28-MiB admission inside the 32-MiB soft limit and
 // gate, with the iOS tunnel's memory policy on top (the connect ledger, the
 // runtime reserve and the footprint brake; the app reports iosMemoryPolicy).
-// v5 is v4 with its runtime linked to start goroutines at the minimum stack
-// (adaptiveStackStart: false); only its name and that report tell it from v4.
+// v5 was v4 with its runtime linked to start goroutines at the minimum stack.
+// Every profile's runtime starts them there now (the sdk links
+// adaptivestackstart=0 into every mobile library, sdk 18434d1d, owner
+// 2026-12-17), so v5 runs exactly as v4 and only its name tells them apart.
 export const MEMORY_AUDIT_PROFILES = Object.freeze({
   "ios-memory-audit-v1": Object.freeze({ deviceTargetBytes: 20 * 1024 * 1024,
     goMemoryLimitBytes: 32 * 1024 * 1024, goRuntimeLimitBytes: 28 * 1024 * 1024 }),
@@ -43,10 +45,11 @@ export function memoryAuditIosPolicy(profile = MEMORY_AUDIT_PROFILE) {
   return profile === IOS_POLICY_MEMORY_AUDIT_PROFILE || profile === IOS_POLICY_MINSTACK_MEMORY_AUDIT_PROFILE;
 }
 
-// Whether the selected profile's runtime starts goroutines at the minimum stack
-// (only v5). The app reports adaptiveStackStart: false then and omits it otherwise.
+// Whether the selected profile's runtime starts goroutines at the minimum stack:
+// every profile's, since every mobile library links adaptivestackstart=0. The
+// app reports adaptiveStackStart: false in every status.
 export function memoryAuditMinimumStackStart(profile = MEMORY_AUDIT_PROFILE) {
-  return profile === IOS_POLICY_MINSTACK_MEMORY_AUDIT_PROFILE;
+  return memoryAuditPolicy(profile) !== null;
 }
 
 // Only the caller selects a policy; observed rows and numeric overrides cannot.
@@ -88,9 +91,9 @@ export function evaluateMemoryProfile(record, { mode = "qualification", profile 
   if (memoryAuditIosPolicy(profile) ? status?.iosMemoryPolicy !== true : status?.iosMemoryPolicy !== undefined) {
     reasons.push(memoryAuditIosPolicy(profile) ? "ios-memory-policy-not-reported" : "ios-memory-policy-unexpected");
   }
-  // v4 and v5 share every number too: the runtime's stack report tells them apart
-  if (memoryAuditMinimumStackStart(profile) ? status?.adaptiveStackStart !== false : status?.adaptiveStackStart !== undefined) {
-    reasons.push(memoryAuditMinimumStackStart(profile) ? "minimum-stack-start-not-reported" : "minimum-stack-start-unexpected");
+  // every profile's runtime starts goroutines at the minimum stack, and its app says so
+  if (memoryAuditMinimumStackStart(profile) && status?.adaptiveStackStart !== false) {
+    reasons.push("minimum-stack-start-not-reported");
   }
   if (!policy || status?.goMemoryLimitBytes !== policy.goMemoryLimitBytes) reasons.push(policy ?
     `go-memory-limit-not-${policy.goMemoryLimitBytes / (1024 * 1024)}-mib` : "go-memory-limit-profile-invalid");

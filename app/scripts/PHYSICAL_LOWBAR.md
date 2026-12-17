@@ -121,9 +121,11 @@ stack start below, all launched wrapped and counterbalanced on both phones and
 underlays, from one build; see
 [RUN-MAIN](../../../tests/runner/RUN-MAIN.md#connect-storm-policy-arms)).
 
-The storm's third arm is v4 with the Go runtime's `adaptivestackstart=0`:
+The storm's third arm was v4 with the Go runtime's `adaptivestackstart=0`:
 new goroutines start at the minimum stack instead of the average a GC measured
-(owner 2026-12-15). The runtime reads it only at its own start, from the
+(owner 2026-12-15). The wrap arm described here is retired (a phone that is not
+rooted refuses `setprop wrap.*`), and every profile now links the setting
+(v5, below). The runtime reads it only at its own start, from the
 environment the process started with. A zygote-forked app process has none of
 its own, and a GODEBUG set before `libgojni` loads is invisible to a Go
 c-shared runtime. The runner therefore starts the debug APK through Android's
@@ -138,22 +140,24 @@ against the wrap it set. Android's minimum goroutine stack is 2 KiB and iOS
 arm64's is 4 KiB, so the surrogate overstates the iOS gain of the minimum
 start.
 
-`ios-memory-audit-v5` ("ios-policy-minstack") is the fallback when the wrap
-property cannot be used: v4 with the setting linked in. Its native sdk links it
-as a runtime default: `build.gradle` passes `MOBILE_RUNTIME_GODEBUG_EXTRA=adaptivestackstart=0`
-to the sdk build only for v5, and the sdk Makefile accepts no other value. Every
-other profile, and every release library, links none. A v5 build is a native
-build of its own, and its library differs from v4's. Build it with
-`-PurnetworkMemoryProfile=ios-memory-audit-v5`. Its statuses report v4's fields
-and `adaptiveStackStart:false`. Every other profile omits that field, and
-`physical_memory_profile.mjs` refuses a v5 capture without it and any other
-capture with it. Every storm row of every profile carries
-`goStackStartingBytes`, the runtime's starting stack size
-(`MemoryStats.stackStartingByteCount`): a v5 session stays at the 2048-byte
-minimum throughout, and the others rise at GCs. In the wrapped storm this
-holds for the `adaptivestackstart=0` arm. The native writer accepts v5, its
-Kotlin teardown threshold is 32 MiB, and its evidence qualifies no other
-profile. The runner's three-arm selector uses the wrapped v4 arm, not v5.
+`ios-memory-audit-v5` ("ios-policy-minstack") was the fallback when the wrap
+property cannot be used: v4 with the setting linked in as a runtime default.
+Since sdk 18434d1d (owner 2026-12-17) the sdk Makefile links
+`adaptivestackstart=0` into every mobile library (Android, the iOS app and the
+iOS extension), so every profile, release builds included, starts each
+goroutine at the minimum stack, and `build.gradle` passes no
+`MOBILE_RUNTIME_GODEBUG_EXTRA` for any profile. v5 therefore runs exactly as
+v4: the same numbers, iOS memory policy and native runtime; only its name
+differs. Build it with `-PurnetworkMemoryProfile=ios-memory-audit-v5`. Every
+status of every profile reports `adaptiveStackStart:false`
+(`MainApplication.MINIMUM_STACK_START`), and `physical_memory_profile.mjs`
+refuses a capture of any profile without it. Every storm row of every profile
+carries `goStackStartingBytes`, the runtime's starting stack size
+(`MemoryStats.stackStartingByteCount`), which stays at the 2048-byte minimum
+throughout every session; only a process wrapped with
+`GODEBUG=adaptivestackstart=1` would rise at GCs. The native writer accepts
+v5, its Kotlin teardown threshold is 32 MiB, and its evidence qualifies no
+other profile.
 
 A public, peer or provider connect fails fast when Android's VPN consent is
 missing. After its consent step (`clickVerifiedVpnConsentIfPresent`), the

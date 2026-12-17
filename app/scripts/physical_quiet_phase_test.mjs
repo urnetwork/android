@@ -21,7 +21,7 @@ function fixture(t, base = 1_000_000) {
   let current = { ...identity, type: "status", state: "complete", commandId: "traffic-end", phase: "traffic",
     goRuntimeBytes: 20 * 1024 * 1024,
     memoryProfile: "ios-memory-audit-v2",
-    goMemoryProfileRateBytes: 0,
+    goMemoryProfileRateBytes: 0, adaptiveStackStart: false,
     goMemoryLimitBytes: 32 * 1024 * 1024, trackedMemory: { targetBytes: 32 * 1024 * 1024 },
     elapsedMs: 1000, connected: true, tunnelStarted: true, provideEnabled: false };
   const calls = [];
