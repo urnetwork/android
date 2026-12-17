@@ -121,7 +121,7 @@ internal fun NavGraphBuilder.botSessionsScreens(navController: NavHostController
         popEnterTransition = NavigationAnimations.popEnterTransition(),
         popExitTransition = NavigationAnimations.popExitTransition(),
     ) {
-        BotComingFrame(R.string.bot_harnesses_create, R.string.bot_harnesses_create_line, onBack = { navController.popBackStack() })
+        BotCreateHarnessFrame(R.string.bot_harnesses_create, R.string.bot_harnesses_create_line, onBack = { navController.popBackStack() })
     }
     composable<BotProgramsRoute>(
         enterTransition = NavigationAnimations.enterTransition(),

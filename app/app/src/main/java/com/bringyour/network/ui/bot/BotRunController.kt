@@ -2,6 +2,20 @@ package com.bringyour.network.ui.bot
 
 import com.bringyour.network.sidecar.SidecarAnswer
 import com.bringyour.network.ui.bot.models.modelsGlobMatch
+import kotlinx.serialization.SerialName
+import kotlinx.serialization.Serializable
+
+/** The price of switching this run, without a transcript or prompt. */
+@Serializable
+internal data class BotModelSwitch(
+    val from: String,
+    val to: String,
+    @SerialName("context_tokens") val tokens: Long,
+    @SerialName("cached_percent") val cached: Int,
+    @SerialName("write_nano_usd") val write: Long,
+    @SerialName("read_nano_usd") val read: Long,
+)
+
 
 /**
  * What the Bot's run screen (T1) asks of one open Sidecar: this device's
@@ -44,6 +58,8 @@ internal interface BotRunController {
 
     // ends the agent's turn: its run settles aborted
     fun abort(agentId: String)
+
+    fun modelSwitchCost(agentId: String, model: String, answer: (BotRead<BotModelSwitch>) -> Unit)
 
     fun setModel(agentId: String, model: String, answer: (BotRead<Unit>) -> Unit)
 

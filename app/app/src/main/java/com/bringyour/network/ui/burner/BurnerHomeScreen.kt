@@ -21,6 +21,10 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
+import kotlinx.coroutines.launch
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.foundation.relocation.BringIntoViewRequester
+import androidx.compose.foundation.relocation.bringIntoViewRequester
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.rememberScrollState
@@ -361,6 +365,8 @@ private fun BurnerHomeList(
     chosen: BurnerRoute?,
     outbox: BurnerOutboxLine?,
 ) {
+    val firstAddress = remember { BringIntoViewRequester() }
+    val scroll = rememberCoroutineScope()
     val categories = home?.categories
     val anyCode = categories is BurnerSection.Rows && categories.rows.any { it.codes.isNotEmpty() }
     // the codes' countdown; it stands still while there is none
@@ -376,6 +382,11 @@ private fun BurnerHomeList(
         if (home == null) {
             item(key = "home-loading") { BurnerHomeRowsLoading() }
             return@LazyColumn
+        }
+        item(key = "suggestions") {
+            com.bringyour.network.ui.bot.balance.ComputeFirstSuggestion(burner = true, used = home.create == null) {
+                scroll.launch { firstAddress.bringIntoView() }
+            }
         }
         if (home.storageFull) {
             item(key = "storage-full") {
@@ -416,7 +427,9 @@ private fun BurnerHomeList(
         home.create?.let { form ->
             item(key = "create") {
                 Spacer(modifier = Modifier.height(if (home.inboxes is BurnerSection.Rows && home.inboxes.rows.isEmpty()) 0.dp else 10.dp))
-                BurnerCreateCard(form = form, adminStays = home.showsAdmin, open = ready, actions = actions)
+                Column(Modifier.bringIntoViewRequester(firstAddress)) {
+                    BurnerCreateCard(form = form, adminStays = home.showsAdmin, open = ready, actions = actions)
+                }
             }
         }
 

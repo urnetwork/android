@@ -7,6 +7,8 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.bringyour.network.sidecar.SidecarAnswer
 import com.bringyour.network.sidecar.SidecarAnswers
+import kotlinx.serialization.decodeFromString
+import com.bringyour.network.sidecar.SidecarJson
 import com.bringyour.network.sidecar.SidecarHost
 import com.bringyour.network.sidecar.SidecarSdkAccess
 import com.bringyour.network.sidecar.SidecarSubs
@@ -257,6 +259,12 @@ private class SdkBotRunController(
 
     override fun abort(agentId: String) {
         worker.executeOrDrop { runCatching { harness?.abort(agentId) } }
+    }
+
+    override fun modelSwitchCost(agentId: String, model: String, answer: (BotRead<BotModelSwitch>) -> Unit) = read(answer) {
+        val estimate = SidecarJson.decodeFromString<BotModelSwitch>(opened().modelSwitchCost(agentId, model))
+        check(estimate.to == model && estimate.cached in 0..100 && estimate.tokens >= 0 && estimate.write >= 0 && estimate.read >= 0)
+        BotRead.Ok(estimate)
     }
 
     override fun setModel(agentId: String, model: String, answer: (BotRead<Unit>) -> Unit) =

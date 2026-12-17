@@ -1,0 +1,260 @@
+package com.bringyour.network.ui.bot.balance
+
+import com.bringyour.network.sidecar.SidecarJson
+import com.bringyour.network.ui.upgrade.buyDataLinkAllowed
+import kotlinx.serialization.SerialName
+import kotlinx.serialization.Serializable
+import kotlinx.serialization.decodeFromString
+import kotlinx.serialization.encodeToString
+
+/** Display data for T63–T67. Only a complete ordered catalog can offer a purchase. */
+@Serializable
+internal data class ComputePlan(
+    val plan: String,
+    val name: String,
+    @SerialName("month_nano_usd") val monthNanoUsd: Long,
+    @SerialName("compute_credits") val credits: Long = 0,
+    @SerialName("play_product_id") val playProductId: String = "",
+    val tier: String = "",
+)
+
+@Serializable
+internal data class ComputePaidPeriod(
+    val tier: String,
+    val state: String,
+    val market: String,
+    @SerialName("end_ms") val endMs: Long,
+)
+
+@Serializable
+internal data class ComputePaygoState(
+    val state: String,
+    @SerialName("cap_nano_usd") val cap: Long = 0,
+    @SerialName("block_nano_usd") val block: Long = 0,
+    @SerialName("period_blocks_nano_usd") val charged: Long = 0,
+)
+
+@Serializable
+internal data class ComputeSeller(
+    @SerialName("shape_id") val shape: String,
+    val provider: String,
+    @SerialName("hour_nano_usd") val hour: Long,
+    @SerialName("month_nano_usd") val month: Long,
+)
+
+@Serializable
+internal data class ComputePrices(
+    val credits: ComputeCreditLimits? = null,
+    val enclaves: List<ComputeSeller>? = null,
+    @SerialName("storage_gb_month_nano_usd") val storage: Long = 0,
+    @SerialName("search_nano_usd") val search: Long = 0,
+) {
+    /** A quote must agree with the full 30 days named on the approval. */
+    fun sellers(shape: String): List<ComputeSeller> = enclaves.orEmpty().filter {
+        it.shape == shape && it.provider.isNotBlank() && it.hour in 1..Long.MAX_VALUE / MONTH_HOURS &&
+            it.month == it.hour * MONTH_HOURS
+    }.sortedBy { it.month }
+
+    private companion object {
+        const val MONTH_HOURS = 30L * 24
+    }
+}
+
+@Serializable
+internal data class ComputeRequestRow(
+    @SerialName("member_id") val memberId: String,
+    val action: String,
+    val plan: String,
+)
+
+@Serializable
+internal data class ComputePlans(
+    val plans: List<ComputePlan>,
+    @SerialName("network_plan") val networkPlan: String,
+    @SerialName("price_list") val prices: ComputePrices,
+    @SerialName("sales_open") val salesOpen: Boolean = false,
+    @SerialName("may_buy") val mayBuy: Boolean = false,
+    val period: ComputePaidPeriod? = null,
+    val paygo: ComputePaygoState? = null,
+    val requests: List<ComputeRequestRow>? = null,
+) {
+    val paid get() = period?.takeUnless { it.state == "ended" }
+    val current get() = paid?.tier ?: networkPlan
+    fun plan(name: String) = plans.singleOrNull { it.plan == name }
+
+    fun direct(distribution: String?) = mayBuy && salesOpen && buyDataLinkAllowed(distribution)
+
+    fun subscribe(distribution: String?, tier: String): Boolean {
+        if (!direct(distribution) || (period != null && period.market != "stripe")) return false
+        val chosen = plan(tier) ?: return false
+        if (chosen.tier.isEmpty()) return false
+        return paid == null || chosen.monthNanoUsd > (plan(current)?.monthNanoUsd ?: return false)
+    }
+
+    /** No store distribution gets a credit purchase, link or invoice. */
+    fun amounts(distribution: String?, asset: String): List<Long> {
+        if (!direct(distribution)) return emptyList()
+        val limits = prices.credits ?: return emptyList()
+        val card = limits.offers().map { it.credits }
+        if (asset == "card") return card
+        if (asset !in assets || limits.cryptoMin <= 0 || limits.cryptoMax < limits.cryptoMin) return emptyList()
+        return card.filter { it * NANO_USD in limits.cryptoMin..limits.cryptoMax }
+    }
+
+    companion object {
+        const val NANO_USD = 1_000_000_000L
+        val assets = listOf("usdc_solana", "zec", "xmr", "tao", "btc", "eth", "sol")
+        private val order = listOf("community", "network_pro", "mini", "pro", "ultra", "team")
+
+        fun decode(word: String): ComputePlans {
+            val answer = SidecarJson.decodeFromString<ComputePlans>(word)
+            require(answer.plans.map { it.plan } == order)
+            require(answer.plans.all { it.name.isNotBlank() && it.monthNanoUsd >= 0 })
+            require(answer.plans.filter { it.tier.isNotEmpty() }.map { it.plan } == order.subList(2, 5))
+            require(answer.plans.all { it.tier.isEmpty() || (it.plan == it.tier && it.monthNanoUsd > 0 && it.credits > 0) })
+            require(answer.plan(answer.current) != null)
+            return answer
+        }
+    }
+}
+
+@Serializable
+internal data class ComputeReserveRow(
+    @SerialName("enclave_id") val enclave: String,
+    @SerialName("period_end_ms") val endMs: Long,
+    @SerialName("left_nano_usd") val left: Long,
+    val renew: Boolean,
+    val open: Boolean,
+)
+
+@Serializable
+internal data class ComputeRetention(
+    @SerialName("amount_nano_usd") val amount: Long,
+    @SerialName("held_bytes") val bytes: Long,
+    @SerialName("target_nano_usd") val target: Long,
+    val funded: Boolean,
+)
+
+@Serializable
+internal data class ComputeReservations(
+    @SerialName("storage_reserve") val storage: ComputeRetention? = null,
+    @SerialName("credit_expire_time") val expiry: String? = null,
+    val reserves: List<ComputeReserveRow>? = null,
+)
+
+@Serializable
+internal data class ComputeStorageEstimate(
+    @SerialName("retention_nano_usd") val reserve: Long,
+    @SerialName("month_nano_usd") val month: Long,
+)
+
+@Serializable
+internal data class ComputeCoinInvoice(
+    val asset: String,
+    val network: String,
+    @SerialName("network_warning") val warning: String,
+    val amount: String,
+    val address: String,
+    val memo: String = "",
+    @SerialName("expires_at") val expiry: String,
+)
+
+@Serializable
+internal data class ComputeReason(
+    val action: String,
+    val reason: String = "balance",
+    @SerialName("can_buy_credits") val canBuy: Boolean,
+    @SerialName("can_link") val canLink: Boolean,
+) {
+    fun encode() = SidecarJson.encodeToString(this)
+}
+
+@Serializable
+internal data class ComputePrompt(
+    val sheet: String,
+    val plan: String = "",
+    @SerialName("raise_cap") val raiseCap: Boolean = false,
+)
+
+@Serializable
+internal data class ComputePlanCheckout(val url: String)
+
+@Serializable
+internal data class ComputeReserveReply(val unfunded: Boolean)
+
+/** Re-read rights, distribution, fees and eligibility at the instant of checkout. */
+internal fun computePurchase(
+    catalog: ComputePlans,
+    distribution: String?,
+    amount: Long,
+    method: String,
+    buy: (Long, String) -> String,
+): ComputeReceipt {
+    require(amount in catalog.amounts(distribution, method))
+    val result = buy(amount, method)
+    if (method == "card") {
+        return computeCheckoutReceipt(SidecarJson.decodeFromString<ComputePlanCheckout>(result).url)
+    }
+    val invoice = SidecarJson.decodeFromString<ComputeCoinInvoice>(result)
+    require(invoice.asset == method && invoice.network.isNotBlank() && invoice.amount.isNotBlank() &&
+        invoice.address.isNotBlank() && invoice.expiry.isNotBlank())
+    return ComputeReceipt(invoice = invoice)
+}
+
+internal data class ComputeReceipt(val url: String? = null, val invoice: ComputeCoinInvoice? = null)
+
+internal fun computeCheckoutReceipt(url: String): ComputeReceipt {
+    require(computeCheckoutUrlOpens(url))
+    return ComputeReceipt(url = url)
+}
+
+/** A completed first action skips the other introduction. Neither introduction mentions plans. */
+internal enum class ComputeSuggestion {
+    BURNER, BOT, COMPUTE, DONE;
+
+    fun after(used: Boolean) = when {
+        this == DONE || this == COMPUTE -> DONE
+        used || this == BOT -> COMPUTE
+        else -> BOT
+    }
+}
+
+internal data class ComputePlanUi(
+    val catalog: ComputePlans? = null,
+    val reservations: ComputeReservations? = null,
+    val prompt: ComputePrompt? = null,
+    val action: String = "",
+    val estimate: ComputeStorageEstimate? = null,
+    val receipt: ComputeReceipt? = null,
+    val cards: List<ComputeEnclaveCard> = emptyList(),
+    val review: ComputeEnclaveReview? = null,
+    val disclosure: ComputeLaunchDisclosure? = null,
+    val disclosureOpened: Boolean = false,
+    val models: List<ComputeBreakdownRow> = emptyList(),
+    val busy: Boolean = false,
+    val failed: Boolean = false,
+)
+
+/** All sheet choices caused by a refusal come from Compute().Upsell. */
+internal interface ComputePlanActions {
+    fun open(action: String, sheet: String = "")
+    fun dismiss()
+    fun subscribe(plan: String)
+    fun buy(amount: Long, method: String)
+    fun request()
+    fun reserve(enclave: String, on: Boolean)
+    fun preview(name: String, seller: ComputeSeller, reserve: Boolean, card: ComputeEnclaveCard?)
+    fun disclosure(shown: ComputeLaunchDisclosure, acknowledge: Boolean)
+    fun launch()
+    fun refresh()
+}
+
+internal fun computeEventAction(kind: String, value: String?, eventGeneration: Long, generation: Long): String? {
+    if (generation <= 0 || eventGeneration != generation) return null
+    if (value == null) return null
+    return when (kind) {
+        "compute_needed" -> value.takeIf { it in setOf("model", "enclave", "search", "storage") }
+        "storage_estimate" -> value.takeIf { (it.toLongOrNull() ?: 0L) > 0 }
+        else -> null
+    }
+}

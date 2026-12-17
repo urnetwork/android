@@ -1,0 +1,499 @@
+package com.bringyour.network.ui.bot.balance
+
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.text.selection.SelectionContainer
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.Button
+import androidx.compose.material3.Card
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.ModalBottomSheet
+import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.RadioButton
+import androidx.compose.material3.Switch
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.staticCompositionLocalOf
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.unit.dp
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
+import androidx.lifecycle.compose.LifecycleResumeEffect
+import com.bringyour.network.BuildConfig
+import com.bringyour.network.R
+import com.bringyour.network.ui.upgrade.buyDataLinkAllowed
+import java.math.BigDecimal
+import java.text.DateFormat
+import java.text.NumberFormat
+import java.util.Currency
+import java.util.Date
+import java.util.Locale
+
+/** Descendants can request a sheet only inside the enrolled shell. */
+internal val LocalComputePlans = staticCompositionLocalOf<ComputePlanViewModel?> { null }
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+internal fun ComputePlanHost(enabled: Boolean, switchTab: (Boolean) -> Unit, content: @Composable () -> Unit) {
+    val plans = if (enabled) hiltViewModel<ComputePlanViewModel>() else null
+    if (plans == null) {
+        content()
+        return
+    }
+    DisposableEffect(plans) {
+        plans.showShell(true)
+        onDispose { plans.showShell(false) }
+    }
+    CompositionLocalProvider(LocalComputePlans provides plans, LocalSuggestionTab provides switchTab) { content() }
+    val ui = plans.ui
+    val context = LocalContext.current
+    val url = ui.receipt?.url
+    LaunchedEffect(url) {
+        if (url != null) {
+            plans.checkoutOpened()
+            openCheckout(context, url)
+        }
+    }
+    if (ui.prompt != null) {
+        ModalBottomSheet(onDismissRequest = plans::dismiss) {
+            ComputeTierSheet(ui, plans, BuildConfig.BRINGYOUR_BUNDLE_DISTRIBUTION)
+        }
+    }
+}
+
+/** T63 through T67, also rendered by the screenshot tests. */
+@Composable
+internal fun ComputeTierSheet(ui: ComputePlanUi, actions: ComputePlanActions, distribution: String?) {
+    val prompt = ui.prompt ?: return
+    val plans = ui.catalog
+    Column(
+        modifier = Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(20.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp),
+    ) {
+        when (prompt.sheet) {
+            "tiers", "upgrade" -> if (plans != null) ComputeTiers(plans, prompt, actions, distribution, ui.busy)
+            "credits" -> if (plans != null) ComputeCreditPurchase(plans, actions, distribution, ui.busy)
+            "invoice" -> ui.receipt?.invoice?.let { ComputeInvoice(it) }
+            "renewal" -> if (plans != null) ComputeCurrentPlan(plans)
+            "request" -> if (plans != null && !plans.mayBuy) {
+                Text(stringResource(R.string.compute_tier_ask), style = MaterialTheme.typography.titleLarge)
+                Text(stringResource(R.string.compute_may_not_buy))
+                Text(listOf(actionTitle(ui.action), plans.plan(prompt.plan)?.name ?: stringResource(R.string.compute_add_credit)).joinToString(" · "))
+                Button(onClick = actions::request, enabled = !ui.busy) { Text(stringResource(R.string.send)) }
+            }
+            "sent" -> Text(stringResource(R.string.sent))
+            "done" -> Text(stringResource(R.string.done))
+            "enclave", "task" -> if (plans != null) {
+                ComputeEnclaveChoice(ui, plans, indexer = prompt.sheet == "enclave", actions)
+            }
+            "review" -> ComputeReview(ui, actions)
+            "storage" -> ui.estimate?.let {
+                Text(stringResource(R.string.compute_tier_storage, credits(it.reserve)))
+                Text(stringResource(R.string.compute_per_month, money(it.month)))
+                Text(stringResource(R.string.compute_tier_retention))
+            }
+        }
+        if (prompt.raiseCap && plans?.mayBuy == true && buyDataLinkAllowed(distribution)) ComputeWebLink(raise = true)
+        if (ui.busy) CircularProgressIndicator()
+        if (ui.failed) Text(stringResource(R.string.plans_failed))
+        val complete = prompt.sheet in setOf("sent", "done", "storage", "invoice")
+        TextButton(onClick = actions::dismiss, enabled = !ui.busy) {
+            Text(stringResource(if (complete) R.string.done else R.string.not_now))
+        }
+    }
+}
+
+@Composable
+private fun actionTitle(name: String): String = stringResource(
+    when (name) {
+        "model" -> R.string.compute_inference_models
+        "storage" -> R.string.account_storage
+        "search" -> R.string.compute_service_web_search
+        else -> R.string.compute_service_enclaves
+    },
+)
+
+@Composable
+private fun money(value: Long): String {
+    val locale = LocalConfiguration.current.locales[0]
+    return NumberFormat.getCurrencyInstance(locale).apply {
+        currency = Currency.getInstance("USD")
+        minimumFractionDigits = 2
+        maximumFractionDigits = 9
+    }.format(BigDecimal.valueOf(value, 9))
+}
+
+@Composable
+private fun credits(value: Long) = computeAmountText(value, LocalConfiguration.current.locales[0])
+
+@Composable
+private fun date(value: Long): String =
+    DateFormat.getDateInstance(DateFormat.MEDIUM, LocalConfiguration.current.locales[0]).format(Date(value))
+
+@Composable
+private fun ComputeCurrentPlan(plans: ComputePlans) {
+    val current = plans.plan(plans.current) ?: return
+    Text(current.name, style = MaterialTheme.typography.titleLarge)
+    if (current.credits > 0) Text(stringResource(R.string.compute_tier_monthly, current.credits.toString()))
+    val period = plans.paid ?: return
+    Text(stringResource(R.string.compute_tier_renews, date(period.endMs)))
+    when (period.market) {
+        "app_store" -> Text(stringResource(R.string.compute_monthly_app_store))
+        "google_play", "play" -> Text(stringResource(R.string.compute_monthly_google_play))
+    }
+}
+
+@Composable
+private fun ComputeTiers(
+    plans: ComputePlans,
+    prompt: ComputePrompt,
+    actions: ComputePlanActions,
+    distribution: String?,
+    busy: Boolean,
+) {
+    val upgrade = prompt.sheet == "upgrade"
+    var selected by remember(plans, prompt) { mutableStateOf(prompt.plan) }
+    if (upgrade) ComputeCurrentPlan(plans) else Text(stringResource(R.string.compute_tier_why), style = MaterialTheme.typography.titleMedium)
+    val rows = if (upgrade) listOfNotNull(plans.plan(prompt.plan)) else plans.plans
+    for (row in rows) {
+        val current = row.plan == plans.current
+        val title = if (current) "✓  " + row.name else row.name
+        val price = stringResource(R.string.compute_per_month, money(row.monthNanoUsd))
+        if (row.tier.isBlank()) {
+            Text("$title · $price", style = MaterialTheme.typography.bodyMedium)
+        } else {
+            val chosen = selected == row.tier
+            Card(Modifier.fillMaxWidth().selectable(chosen, role = Role.RadioButton) { selected = row.tier }) {
+                Row(Modifier.padding(12.dp), verticalAlignment = Alignment.CenterVertically) {
+                    RadioButton(chosen, onClick = null)
+                    Column(Modifier.padding(start = 12.dp)) {
+                        Text(title, style = MaterialTheme.typography.titleMedium)
+                        Text(price)
+                        Text(stringResource(R.string.compute_tier_includes))
+                        Text(stringResource(R.string.compute_tier_monthly, row.credits.toString()))
+                    }
+                }
+            }
+        }
+    }
+    if (!upgrade) ComputeComparison(plans)
+    if (plans.subscribe(distribution, selected)) {
+        if (upgrade) {
+            val difference = (plans.plan(selected)?.monthNanoUsd ?: 0) - (plans.plan(plans.current)?.monthNanoUsd ?: 0)
+            Text(stringResource(R.string.compute_tier_prorated, money(difference)))
+        }
+        Button(onClick = { actions.subscribe(selected) }, enabled = !busy) {
+            Text(stringResource(if (upgrade) R.string.upgrade_now else R.string.continue_txt))
+        }
+    } else if (plans.paid == null) {
+        Text(stringResource(R.string.compute_sales_closed))
+    }
+    if (plans.amounts(distribution, "card").isNotEmpty()) {
+        OutlinedButton(onClick = { actions.open("enclave", "credits") }, enabled = !busy) {
+            Text(stringResource(R.string.compute_add_credit))
+        }
+    }
+}
+
+@Composable
+private fun ComputeComparison(plans: ComputePlans) {
+    var showing by remember { mutableStateOf(false) }
+    TextButton(onClick = { showing = !showing }) { Text(stringResource(R.string.compute_tier_compare)) }
+    if (!showing) return
+    Text(stringResource(R.string.compute_tier_shared))
+    Text("Community · Pro")
+    Text(stringResource(R.string.compute_tier_local))
+    Text(plans.plans.filter { it.tier.isNotEmpty() }.joinToString(" · ") { it.name })
+    Text(stringResource(R.string.compute_tier_includes))
+    Text(stringResource(R.string.compute_tier_team))
+    if (plans.prices.search > 0) Text(stringResource(R.string.compute_service_web_search) + " · " + money(plans.prices.search))
+    if (plans.prices.storage > 0) {
+        Text(stringResource(R.string.account_storage) + " · " + stringResource(R.string.compute_per_month, money(plans.prices.storage) + "/GB"))
+    }
+    plans.prices.sellers("cpu-1").firstOrNull()?.let {
+        Text("cpu-1 · " + stringResource(R.string.compute_per_month, money(it.month)))
+    }
+}
+
+@Composable
+private fun ComputeCreditPurchase(plans: ComputePlans, actions: ComputePlanActions, distribution: String?, busy: Boolean) {
+    var method by remember { mutableStateOf("card") }
+    var index by remember(method) { mutableStateOf(0) }
+    val amounts = plans.amounts(distribution, method)
+    val amount = amounts.getOrNull(index) ?: return
+    Text(stringResource(R.string.compute_add_credit), style = MaterialTheme.typography.titleLarge)
+    Row(verticalAlignment = Alignment.CenterVertically) {
+        OutlinedButton(onClick = { index-- }, enabled = !busy && index > 0) { Text("−") }
+        Text(money(computeCreditsNanoUsd(amount)) + " · " + stringResource(R.string.compute_tier_credits, amount.toString()), Modifier.padding(10.dp))
+        OutlinedButton(onClick = { index++ }, enabled = !busy && index < amounts.lastIndex) { Text("+") }
+    }
+    Text(stringResource(R.string.compute_tier_expiry))
+    Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+        for (asset in listOf("card") + ComputePlans.assets) {
+            if (plans.amounts(distribution, asset).isEmpty()) continue
+            val label = if (asset == "card") stringResource(R.string.pay_method_card) else asset.replace('_', ' ').uppercase(Locale.ROOT)
+            OutlinedButton(onClick = { method = asset }, enabled = !busy) {
+                Text(if (method == asset) "✓ $label" else label)
+            }
+        }
+    }
+    Button(onClick = { actions.buy(amount, method) }, enabled = !busy) { Text(stringResource(R.string.continue_txt)) }
+}
+
+@Composable
+private fun ComputeInvoice(invoice: ComputeCoinInvoice) {
+    Text(invoice.network, style = MaterialTheme.typography.titleMedium)
+    Text(invoice.warning)
+    SelectionContainer {
+        Column {
+            Text(invoice.amount + " " + invoice.asset.uppercase(Locale.ROOT))
+            Text(invoice.address)
+            if (invoice.memo.isNotEmpty()) Text(stringResource(R.string.crypto_invoice_memo) + " · " + invoice.memo)
+        }
+    }
+    Text(stringResource(R.string.expires) + " · " + invoice.expiry)
+}
+
+@Composable
+private fun ComputeWebLink(raise: Boolean) {
+    val context = LocalContext.current
+    TextButton(onClick = { openCheckout(context, "https://ur.io/compute") }) {
+        Text(stringResource(if (raise) R.string.compute_tier_raise else R.string.compute_tier_paygo))
+    }
+}
+
+/** Refresh on return from a browser as well as when the screen first appears. */
+@Composable
+internal fun ComputePlanSummary(storageOnly: Boolean = false) {
+    val controller = LocalComputePlans.current ?: return
+    LifecycleResumeEffect(controller, controller.session) {
+        controller.refresh()
+        onPauseOrDispose {}
+    }
+    ComputePlanSummaryBody(controller.ui, controller, BuildConfig.BRINGYOUR_BUNDLE_DISTRIBUTION, storageOnly)
+}
+
+@Composable
+internal fun ComputePlanSummaryBody(
+    ui: ComputePlanUi,
+    actions: ComputePlanActions,
+    distribution: String?,
+    storageOnly: Boolean = false,
+) {
+    if (ui.failed && ui.prompt == null) {
+        TextButton(onClick = actions::refresh) { Text(stringResource(R.string.retry)) }
+    }
+    ui.reservations?.storage?.let {
+        Text(stringResource(R.string.compute_tier_storage, credits(it.amount)))
+        if (storageOnly) {
+            Text(NumberFormat.getIntegerInstance().format(it.bytes) + " B")
+            Text(stringResource(R.string.compute_tier_retention))
+        }
+        if (!it.funded) {
+            Text(stringResource(R.string.compute_tier_paused))
+            TextButton(onClick = { actions.open("storage") }, enabled = !ui.busy) { Text(stringResource(R.string.plan)) }
+        }
+    }
+    if (storageOnly) return
+    val plans = ui.catalog ?: return
+    ComputeCurrentPlan(plans)
+    ui.reservations?.expiry?.let { Text(stringResource(R.string.expires) + " · " + it.substringBefore("T")) }
+    for (row in ui.reservations?.reserves.orEmpty().filter { it.open }) {
+        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+            Column(Modifier.weight(1f)) {
+                Text(row.enclave, style = MaterialTheme.typography.labelMedium)
+                Text(stringResource(R.string.compute_tier_reserved, date(row.endMs), money(row.left)))
+            }
+            Switch(checked = row.renew, onCheckedChange = { actions.reserve(row.enclave, it) }, enabled = !ui.busy)
+        }
+    }
+    for (row in plans.requests.orEmpty()) {
+        Text(row.memberId + " · " + actionTitle(row.action) + " · " + (plans.plan(row.plan)?.name ?: stringResource(R.string.compute_add_credit)))
+    }
+    plans.paygo?.let {
+        Text(stringResource(R.string.compute_tier_paygo) + " · " + it.state)
+        if (it.state == "on") Text(money(it.block) + " · " + money(it.charged) + " / " + money(it.cap))
+    }
+    if (plans.mayBuy && buyDataLinkAllowed(distribution)) ComputeWebLink(raise = false)
+    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        OutlinedButton(
+            onClick = { actions.open("enclave", if (plans.paid == null) "tiers" else "") },
+            enabled = !ui.busy,
+        ) {
+            Text(stringResource(if (plans.paid == null) R.string.compute_tier_plans else R.string.change))
+        }
+        if (plans.amounts(distribution, "card").isNotEmpty()) {
+            Button(onClick = { actions.open("enclave", "credits") }, enabled = !ui.busy) {
+                Text(stringResource(R.string.compute_add_credit))
+            }
+        }
+    }
+}
+
+/** T2 and T3 use saved terms for a restart. B10 always uses cpu-1. */
+@Composable
+private fun ComputeEnclaveChoice(ui: ComputePlanUi, plans: ComputePlans, indexer: Boolean, actions: ComputePlanActions) {
+    val shapes = if (indexer) listOf("cpu-1") else plans.prices.enclaves.orEmpty().map { it.shape }
+        .distinct().filter { plans.prices.sellers(it).isNotEmpty() }
+    var selected by remember(ui.cards) { mutableStateOf<ComputeEnclaveCard?>(null) }
+    val card = selected
+    var name by remember(indexer) { mutableStateOf(if (indexer) "mail-indexer" else "") }
+    var shape by remember(shapes) { mutableStateOf(shapes.firstOrNull().orEmpty()) }
+    Text(
+        stringResource(if (indexer) R.string.cloud_kind_indexer_enclave else R.string.cloud_kind_agents_enclave),
+        style = MaterialTheme.typography.titleLarge,
+    )
+    if (ui.cards.isNotEmpty()) {
+        Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+            OutlinedButton(onClick = { selected = null }, enabled = !ui.busy && card != null) { Text(stringResource(R.string.create)) }
+            for (item in ui.cards) {
+                OutlinedButton(onClick = { selected = item }, enabled = !ui.busy && card != item) {
+                    Text(stringResource(R.string.settings_calendar_start) + " · " + item.name)
+                }
+            }
+        }
+    }
+    if (card == null) {
+        OutlinedTextField(value = name, onValueChange = { name = it }, enabled = !ui.busy,
+            label = { Text(stringResource(R.string.compute_service_enclaves)) }, singleLine = true)
+        if (shapes.size > 1) {
+            Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                for (item in shapes) {
+                    OutlinedButton(onClick = { shape = item }, enabled = !ui.busy && item != shape) { Text(item) }
+                }
+            }
+        }
+    } else Text(card.name)
+    val choice = card?.name ?: name.trim()
+    ComputeEnclaveQuote(
+        plans, card?.shape ?: shape, indexer, card, !ui.busy && choice.isNotEmpty(),
+    ) { seller, reserve -> actions.preview(choice, seller, reserve, card) }
+}
+
+/** Only an offer from the verified price list supplies a quote. */
+@Composable
+internal fun ComputeEnclaveQuote(
+    plans: ComputePlans,
+    shape: String,
+    indexer: Boolean,
+    card: ComputeEnclaveCard?,
+    enabled: Boolean,
+    onStart: (ComputeSeller, Boolean) -> Unit,
+) {
+    val offers = plans.prices.sellers(shape)
+    val sellers = offers.filter { card == null || card.provider == it.provider }
+    var seller by remember(sellers, card) { mutableStateOf(sellers.firstOrNull()) }
+    var reserve by remember(indexer, card) { mutableStateOf(indexer || card?.keeper != null) }
+    Text(shape, style = MaterialTheme.typography.titleLarge)
+    for (row in sellers) {
+        Row(Modifier.fillMaxWidth().selectable(row == seller, role = Role.RadioButton) { seller = row }, verticalAlignment = Alignment.CenterVertically) {
+            RadioButton(row == seller, onClick = null)
+            Column(Modifier.padding(8.dp)) {
+                Text(row.provider + " · " + money(row.hour) + "/h")
+                if (row.month > offers.first().month) {
+                    Text(stringResource(R.string.compute_tier_more, money(row.month - offers.first().month)))
+                }
+            }
+        }
+    }
+    val quote = seller
+    if (quote == null) {
+        Text(stringResource(R.string.compute_sales_closed))
+        return
+    }
+    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+        Text(stringResource(R.string.compute_tier_reserve, money(quote.month)), Modifier.weight(1f))
+        Switch(reserve, onCheckedChange = { reserve = it })
+    }
+    Text(stringResource(R.string.compute_tier_return))
+    Button(onClick = { onStart(quote, reserve) }, enabled = enabled) { Text(stringResource(R.string.support_preview)) }
+}
+
+@Composable
+private fun ComputeReview(ui: ComputePlanUi, actions: ComputePlanActions) {
+    val preview = ui.review ?: return
+    val terms = preview.terms
+    Text(terms.name, style = MaterialTheme.typography.titleLarge)
+    Text(stringResource(if (terms.role == "indexer") R.string.cloud_kind_indexer_enclave else R.string.cloud_kind_agents_enclave))
+    Text(listOf(terms.shape, terms.provider, terms.label, terms.egress).filter { it.isNotEmpty() }.joinToString(" · "))
+    Text(money(terms.hour) + "/h")
+    Text(stringResource(R.string.compute_tier_reserve, money(terms.amount)))
+    val shown = ui.disclosure
+    if (shown != null) {
+        LaunchedEffect(shown) { if (!ui.disclosureOpened) actions.disclosure(shown, acknowledge = false) }
+        Text(stringResource(R.string.support_notice_version, shown.id, shown.version.toString()), style = MaterialTheme.typography.titleMedium)
+        if (shown.label.isNotBlank()) Text(shown.label)
+        Text(shown.asksText)
+        Text(shown.summary)
+        if (shown.exposed.isNotEmpty()) Text(stringResource(R.string.bot_run_exposed), style = MaterialTheme.typography.titleMedium)
+        shown.exposed.forEach { Text(it) }
+        if (shown.privateLines.isNotEmpty()) Text(stringResource(R.string.bot_run_private), style = MaterialTheme.typography.titleMedium)
+        shown.privateLines.forEach { Text(it) }
+        Button(onClick = { actions.disclosure(shown, acknowledge = true) }, enabled = ui.disclosureOpened && !ui.busy) {
+            Text(stringResource(R.string.bot_run_understand))
+        }
+    } else {
+        Button(onClick = actions::launch, enabled = !ui.busy) {
+            Text(stringResource(if (preview.start) R.string.settings_calendar_start else R.string.create))
+        }
+    }
+}
+
+@Composable
+internal fun ComputeEnclaveOffer(indexer: Boolean) {
+    val plans = LocalComputePlans.current ?: return
+    OutlinedButton(onClick = { plans.open("enclave", if (indexer) "enclave" else "task") }, enabled = !plans.ui.busy) {
+        Text(if (indexer) stringResource(R.string.compute_tier_indexer) else stringResource(R.string.compute_service_enclaves))
+    }
+}
+
+@Composable
+internal fun ComputeModelCache() {
+    val plans = LocalComputePlans.current ?: return
+    LifecycleResumeEffect(plans, plans.session) {
+        plans.loadModelSpend()
+        onPauseOrDispose {}
+    }
+    val models = plans.ui.models.filter { it.figures.input > 0 }
+    if (models.isEmpty()) return
+    Text(stringResource(R.string.compute_window_month), style = MaterialTheme.typography.titleMedium)
+    for (model in models) {
+        Text(model.name.text.takeIf { model.name.known } ?: stringResource(R.string.unknown))
+        ComputeCacheLine(model.figures, LocalConfiguration.current.locales[0])
+    }
+}
+
+@Composable
+internal fun ComputeCacheLine(figures: ComputeFigures, locale: Locale) {
+    val share = computeCacheShare(figures, locale) ?: return
+    val writes = NumberFormat.getIntegerInstance(locale).format(figures.writes)
+    Text(stringResource(R.string.compute_tier_cache, share, writes), style = MaterialTheme.typography.bodySmall)
+}
+
+@Composable
+internal fun ComputeSwitchCost(cost: com.bringyour.network.ui.bot.BotModelSwitch) {
+    Text(cost.from + " → " + cost.to, style = MaterialTheme.typography.titleMedium)
+    val share = NumberFormat.getPercentInstance().format(BigDecimal.valueOf(cost.cached.toLong(), 2))
+    Text(stringResource(R.string.compute_tier_switch, cost.tokens.toString(), money(cost.write), money(cost.read), share))
+}

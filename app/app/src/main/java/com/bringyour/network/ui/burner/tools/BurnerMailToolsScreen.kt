@@ -87,6 +87,11 @@ internal fun BurnerMailToolsScreen(
                     .clip(RoundedCornerShape(16.dp))
                     .background(MainTintedBackgroundBase),
             ) {
+                Text(
+                    text = stringResource(R.string.team_custom_domain) + " · " + stringResource(R.string.included),
+                    modifier = Modifier.padding(16.dp),
+                )
+                HorizontalDivider()
                 BurnerComingRow(titleId = R.string.burner_mail_tools_unsubscribe)
                 HorizontalDivider()
                 BurnerComingRow(titleId = R.string.burner_spam_model)

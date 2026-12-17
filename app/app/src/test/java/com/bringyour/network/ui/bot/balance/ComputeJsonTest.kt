@@ -187,7 +187,7 @@ class ComputeJsonTest {
         assertEquals(40_000_000L, spend.heldNanoUsd)
         val inference = spend.lines[0]
         assertEquals(ComputeService.INFERENCE, inference.service)
-        assertEquals(ComputeFigures(9_000_000_000, 100_000_000, 12, 0), inference.total)
+        assertEquals(ComputeFigures(9_000_000_000, 100_000_000, 12, 0, input = 1), inference.total)
         // a day the answer left out or wrote null is nothing spent, so every line has the window's days
         assertEquals(
             listOf(ComputeFigures(1_000_000_000, 0, 2, 0), ComputeFigures(), ComputeFigures(2_000_000_000, 0, 3, 0)),

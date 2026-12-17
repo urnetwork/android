@@ -179,7 +179,7 @@ internal fun computeActions(model: ComputeScreenModel): ComputeActions = object 
 }
 
 // Stripe Checkout in a Custom Tab, else the person's browser; the url is not logged
-private fun openCheckout(context: Context, url: String) {
+internal fun openCheckout(context: Context, url: String) {
     val uri = Uri.parse(url)
     runCatching { CustomTabsIntent.Builder().build().launchUrl(context, uri) }
         .onFailure { runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, uri)) } }
@@ -207,6 +207,7 @@ internal fun ComputeContent(ui: ComputeUi, actions: ComputeActions, modifier: Mo
         ComputeBalanceCard(computeCardState(ui.account), onRetry = actions::retry, held = ui.account.heldAndPromo())
         val account = (ui.account as? ComputePart.Ready)?.value
         if (account != null) {
+            ComputePlanSummary()
             ComputeAccountLines(account, ui, actions, locale)
         }
         ui.notice?.let { ComputeNoticeLine(it, actions, locale) }
@@ -377,7 +378,7 @@ private fun ComputeAccountLines(account: ComputeAccount, ui: ComputeUi, actions:
     if (ui.recurringControls) ComputeAutoRenew(account, buys, ui.changingAutoRenew, actions, locale)
     if (buys) {
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            if (BUY_DATA_LINK_ALLOWED) URButton(onClick = actions::openAddCredit, modifier = Modifier.weight(1f)) { style ->
+            if (BUY_DATA_LINK_ALLOWED && LocalComputePlans.current == null) URButton(onClick = actions::openAddCredit, modifier = Modifier.weight(1f)) { style ->
                 Text(stringResource(id = R.string.compute_add_credit), style = style, maxLines = 1)
             }
             OutlinedButton(onClick = actions::openRedeem, modifier = Modifier.weight(1f).heightIn(min = 48.dp)) {
@@ -533,7 +534,7 @@ private fun ComputeNoticeLine(notice: ComputeNotice, actions: ComputeActions, lo
 private fun ComputeSpendCard(ui: ComputeUi, actions: ComputeActions, locale: Locale) {
     Surface(shape = RoundedCornerShape(12.dp), color = MainTintedBackgroundBase, modifier = Modifier.fillMaxWidth()) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-            val windows = listOf(ComputeWindow.WEEK to R.string.compute_window_week, ComputeWindow.ALL to R.string.compute_window_all)
+            val windows = listOf(ComputeWindow.MONTH to R.string.compute_window_month, ComputeWindow.ALL to R.string.compute_window_all)
             SingleChoiceSegmentedButtonRow(modifier = Modifier.fillMaxWidth()) {
                 windows.forEachIndexed { index, (window, label) ->
                     SegmentedButton(
@@ -571,7 +572,7 @@ private fun ComputeSpendBody(spend: ComputeSpend, ui: ComputeUi, locale: Locale)
             color = TextMuted,
         )
     }
-    if (window == ComputeWindow.WEEK) {
+    if (window == ComputeWindow.MONTH) {
         computeWindowDays(spend, locale)?.let { (first, last) ->
             Text(stringResource(id = R.string.compute_window_days, first, last), style = MaterialTheme.typography.bodySmall, color = TextMuted)
         }
@@ -602,11 +603,11 @@ private fun ComputeSpendBody(spend: ComputeSpend, ui: ComputeUi, locale: Locale)
         ComputePart.Loading -> Box(Modifier.fillMaxWidth().height(24.dp).clip(RoundedCornerShape(6.dp)).background(MainBorderBase).skeletonShimmer())
         is ComputePart.Failed -> Text(stringResource(id = R.string.sidecar_state_unavailable), style = MaterialTheme.typography.bodySmall, color = TextMuted)
         is ComputePart.Ready -> {
-            // an agent's figures hold its 7 days alone (§9.13)
+            // an agent's figures hold its 30 days alone (§9.13)
             if (window == ComputeWindow.ALL) {
-                Text(stringResource(id = R.string.compute_by_agent_week), style = MaterialTheme.typography.labelSmall, color = TextFaint)
+                Text(stringResource(id = R.string.compute_by_agent_month), style = MaterialTheme.typography.labelSmall, color = TextFaint)
             }
-            ComputeBreakdownRows(computeBreakdown(agents.value.lines, ComputeWindow.WEEK), locale)
+            ComputeBreakdownRows(computeBreakdown(agents.value.lines, ComputeWindow.MONTH), locale)
         }
     }
     ComputeHeading(R.string.compute_by_model)
@@ -677,10 +678,11 @@ private fun ComputeBreakdownRows(rows: List<ComputeBreakdownRow>, locale: Locale
             )
             Text(computeBalanceMoney(row.figures.amountNanoUsd, locale), style = MaterialTheme.typography.bodySmall, color = TextOnBackground)
         }
+        ComputeCacheLine(row.figures, locale)
     }
 }
 
-/** The 7 days' bars, every service together, each read aloud with its day and amount. */
+/** The 30 days' bars, every service together, each read aloud with its day and amount. */
 @Composable
 private fun ComputeDailyChart(spend: ComputeSpend, locale: Locale) {
     val amounts = computeDailyAmounts(spend)

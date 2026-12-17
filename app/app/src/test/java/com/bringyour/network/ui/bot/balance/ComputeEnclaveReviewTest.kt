@@ -1,0 +1,78 @@
+package com.bringyour.network.ui.bot.balance
+
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
+import org.junit.Test
+
+class ComputeEnclaveReviewTest {
+    private val seller = ComputeSeller("cpu-1", "cathedral", 6_000_000, 4_320_000_000)
+    private val prices = ComputePrices(enclaves = listOf(seller))
+    private val original = """{
+        "spec":{"name":"mail-indexer","provider":"cathedral","reserve_month":true},
+        "review":{"name":"mail-indexer","enclave_id":"a","incarnation":1,"shape":"cpu-1","role":"indexer",
+        "provider":"cathedral","label":"","egress":"auto","keeper":false,"hour_nano_usd":6000000,
+        "reserve_month":true,"reserve_nano_usd":4320000000,"disclosure_version":2,"needs_disclosure":false},
+        "unknown_member":"kept"
+    }""".trimIndent()
+
+    @Test
+    fun createConfirmsTheEntireUnmodifiedPreviewIncludingTheReserve() {
+        val review = prices.preview("mail-indexer", seller, indexer = true, reserve = true, card = null) { spec ->
+            assertTrue(spec.contains(""""provider":"cathedral""""))
+            assertTrue(spec.contains(""""reserve_month":true"""))
+            assertFalse(spec.contains("start_id"))
+            original
+        }
+        assertEquals(4_320_000_000L, review.terms.amount)
+        var calls = 0
+        review.submit(create = {
+            calls++
+            assertEquals(original, it)
+            """{"enclave_id":"a"}"""
+        }, restart = { error("unexpected restart") })
+        assertEquals(1, calls)
+    }
+
+    @Test
+    fun aRestartLeavesTheSellerToTheSavedSettingsAndMayTurnOffTheMonth() {
+        val card = ComputeEnclaveCard("a", "mail-indexer", "stopped", 1, "indexer", "cpu-1", "cathedral", keeper = "k")
+        val reply = original.replace(""""incarnation":1""", """"incarnation":2""")
+            .replace(""""keeper":false""", """"keeper":true""").replace(""""reserve_month":true""", """"reserve_month":false""")
+            .replace("4320000000", "0")
+        val review = prices.preview(card.name, seller, true, false, card) {
+            assertTrue(it.contains(""""start_id":"a""""))
+            assertFalse(it.contains("provider"))
+            assertFalse(it.contains("shape"))
+            reply
+        }
+        assertEquals(0L, review.terms.amount)
+        review.submit(create = { error("unexpected create") }, restart = {
+            assertEquals(reply, it)
+            """{"enclave_id":"a"}"""
+        })
+        for (changed in listOf(card.copy(state = "running"), card.copy(incarnation = 2), card.copy(provider = "other"))) {
+            assertTrue(runCatching { prices.preview(changed.name, seller, true, false, changed) { reply } }.isFailure)
+        }
+    }
+
+    @Test
+    fun aChangedQuoteOrStaleDisclosureNeverReachesConfirmation() {
+        for (reply in listOf(
+            original.replace("cathedral", "other"),
+            original.replace("6000000", "6000001"),
+            original.replace("4320000000", "4320000001"),
+            original.replace("cpu-1", "cpu-2"),
+            original.replace(""""reserve_month":true""", """"reserve_month":false"""),
+            original.replace(""""disclosure_version":2""", """"disclosure_version":1"""),
+            original.replace(""""label":"""", """"label":"AP"""),
+            original.replace("indexer", "agents"),
+        )) {
+            assertTrue(runCatching { prices.preview("mail-indexer", seller, true, true, null) { reply } }.isFailure)
+        }
+        var calls = 0
+        val changed = seller.copy(hour = 7_000_000)
+        assertTrue(runCatching { prices.preview("a", changed, false, false, null) { calls++; original } }.isFailure)
+        assertEquals(0, calls)
+    }
+}

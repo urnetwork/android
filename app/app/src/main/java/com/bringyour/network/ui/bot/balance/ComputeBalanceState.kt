@@ -8,13 +8,14 @@ import com.bringyour.network.sidecar.SidecarJson
 import java.math.BigDecimal
 import java.math.RoundingMode
 import java.text.NumberFormat
+import java.time.Instant
 import java.util.Currency
 import java.util.Locale
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.longOrNull
 
-internal data class ComputeBalanceAmounts(val balanceNanoUsd: Long, val availableNanoUsd: Long)
+internal data class ComputeBalanceAmounts(val balanceNanoUsd: Long, val availableNanoUsd: Long, val creditExpiry: Instant? = null)
 
 internal sealed interface ComputeBalanceState {
     data class Host(val state: SidecarHostState) : ComputeBalanceState
@@ -53,7 +54,10 @@ internal fun readComputeBalance(source: String): ComputeBalanceAmounts? {
     if ("refusal" in reply) return null
     val balance = reply.nanoUsd("balance_nano_usd") ?: return null
     val available = reply.nanoUsd("available_nano_usd") ?: return null
-    return ComputeBalanceAmounts(balanceNanoUsd = balance, availableNanoUsd = available)
+    val expiry = (reply["credit_expire_time"] as? JsonPrimitive)?.takeIf { it.isString }?.content?.let {
+        runCatching { Instant.parse(it) }.getOrNull()
+    }
+    return ComputeBalanceAmounts(balanceNanoUsd = balance, availableNanoUsd = available, creditExpiry = expiry)
 }
 
 internal fun loadComputeBalance(verified: () -> Boolean, read: () -> String): ComputeBalanceAmounts? {

@@ -170,6 +170,11 @@ internal fun BotRunContent(
         return
     }
     Column(modifier = Modifier.fillMaxSize().background(PageBackground).imePadding()) {
+        if (ui.body == BotRunBody.Open) {
+            com.bringyour.network.ui.bot.balance.ComputeFirstSuggestion(burner = false, used = ui.sessionAgent != null) {
+                openModels?.invoke()
+            }
+        }
         BotPills(
             ui, work, workLabels, settings.workTiers, actions, openModels, openBalance, openAgents,
             BotPillsOpen(sessions = openSessions, harnesses = openHarnesses, programs = openPrograms),
@@ -692,6 +697,13 @@ private fun BotCompactSheet(sheet: BotRunSheet.Compact, settings: BotRunSettings
 @Composable
 private fun BotModelsSheet(sheet: BotRunSheet.Models, actions: BotRunActions) {
     Text(stringResource(id = R.string.bot_run_models_title), style = MaterialTheme.typography.titleMedium, color = TextOnBackground)
+    sheet.quote?.let { quote ->
+        com.bringyour.network.ui.bot.balance.ComputeSwitchCost(quote)
+        OutlinedButton(onClick = { actions.chooseModel(quote.to) }, enabled = !sheet.choosing) {
+            Text(stringResource(R.string.continue_txt))
+        }
+        return
+    }
     if (sheet.choices.isEmpty()) {
         Text(stringResource(id = R.string.bot_run_models_empty), style = MaterialTheme.typography.bodySmall, color = TextMuted)
     }

@@ -42,7 +42,7 @@ import org.robolectric.annotation.Config
 /**
  * The Bot tab's compute balance (T7) at each window size, over a sample as
  * the design draws it: the balance with what is held and the promotional
- * credit apart, auto-renew on, Add credit and Redeem, the 7 days' spend by
+ * credit apart, auto-renew on, Add credit and Redeem, the 30 days' spend by
  * service with its chart, by agent and by model, and the web search clause
  * for an Owner to accept. The content is drawn from a fixed state in UTC, not
  * the sdk: the view model's Compute() is the ScreenModel tests' to cover. At
@@ -218,7 +218,7 @@ class ComputeScreenshotTest : ScreenshotTest() {
                 searchCurrent = false,
             ),
         ),
-        window = ComputeWindow.WEEK,
+        window = ComputeWindow.MONTH,
     )
 
     // the balance near its end: auto-renew turned itself off, two enclaves would stop, and the monthly plan is Play's

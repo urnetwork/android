@@ -1203,6 +1203,14 @@ private fun MainNavHostContent(
                                     onOpen = { navController.navigate(Route.Storage) },
                                 )
                             }
+                            com.bringyour.network.ui.bot.balance.ComputePlanHost(
+                                enabled = sidecarShell,
+                                switchTab = { burner ->
+                                    selectTopLevelRoute(
+                                        if (burner) TopLevelScaffoldRoutes.BURNER_CONTAINER else TopLevelScaffoldRoutes.BOT_CONTAINER,
+                                    )
+                                },
+                            ) {
                             MainNavContent(
                                 settingsViewModel = settingsViewModel,
                                 planViewModel = planViewModel,
@@ -1247,6 +1255,7 @@ private fun MainNavHostContent(
                                 sidecarShell = sidecarShell,
                                 openFeedbackSurvey = openFeedbackSurvey,
                             )
+                            }
                             }
                         }
                     }

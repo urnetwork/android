@@ -43,9 +43,9 @@ class ComputePresentationTest {
 
     @Test
     fun theWindowsTotalsAreTheDaysOrSinceTheFirstCharge() {
-        assertEquals(figures(3_000_000_000, count = 2), computeLineFigures(inference, ComputeWindow.WEEK))
+        assertEquals(figures(3_000_000_000, count = 2), computeLineFigures(inference, ComputeWindow.MONTH))
         assertEquals(inference.total, computeLineFigures(inference, ComputeWindow.ALL))
-        assertEquals(3_030_000_000L, computeSpendTotal(spend, ComputeWindow.WEEK).amountNanoUsd)
+        assertEquals(3_030_000_000L, computeSpendTotal(spend, ComputeWindow.MONTH).amountNanoUsd)
         assertEquals(9_060_000_000L, computeSpendTotal(spend, ComputeWindow.ALL).amountNanoUsd)
         assertEquals(100_000_000L, computeSpendTotal(spend, ComputeWindow.ALL).refundedNanoUsd)
         assertEquals(listOf(1_000_000_000L, 10_000_000L, 2_020_000_000L), computeDailyAmounts(spend))
@@ -64,10 +64,10 @@ class ComputePresentationTest {
         )
         assertEquals(ComputeService.ADJUSTMENTS, computeServices(adjusted, ComputeWindow.ALL).last().service)
         // an adjustment line with nothing in the window does not show
-        assertEquals(3, computeServices(adjusted, ComputeWindow.WEEK).size)
-        // in the 7 days, the one model charged in them
+        assertEquals(3, computeServices(adjusted, ComputeWindow.MONTH).size)
+        // in the 30 days, the one model charged in them
         val week = spend.copy(lines = listOf(inference.copy(rows = listOf(inference.rows[1]))))
-        assertEquals(1, computeServices(week, ComputeWindow.WEEK)[1].modelCount)
+        assertEquals(1, computeServices(week, ComputeWindow.MONTH)[1].modelCount)
     }
 
     @Test
@@ -79,8 +79,8 @@ class ComputePresentationTest {
             ),
             computeBreakdown(listOf(inference), ComputeWindow.ALL),
         )
-        // in the 7 days Qwen's 1.00 + 0.50 ties Kimi's 1.50: a tie keeps the view's order
-        val week = computeBreakdown(listOf(inference), ComputeWindow.WEEK)
+        // in the 30 days Qwen's 1.00 + 0.50 ties Kimi's 1.50: a tie keeps the view's order
+        val week = computeBreakdown(listOf(inference), ComputeWindow.MONTH)
         assertEquals(listOf(1_500_000_000L, 1_500_000_000L), week.map { it.figures.amountNanoUsd })
         assertEquals(listOf("Qwen", "Kimi"), week.map { it.name.text })
         // one key across two lines (an enclave's run and its disk) is one row, its known name kept
