@@ -3353,6 +3353,11 @@ class MainApplication : Application(), Configuration.Provider {
         trialReminders.signedOut()
         // and its data and plan alerts, banners and notifications, likewise
         dataPlanAlerts.signedOut()
+        // and a system stop of its session: the next account's kill switch and
+        // provide hold the VPN service as they say
+        if (isCredentialStorageUnlocked()) {
+            vpnSystemStop.signedOut()
+        }
 
         // the pending product events can only be sent while the jwt is still
         // set; give the queue a bounded moment to drain before it is cleared

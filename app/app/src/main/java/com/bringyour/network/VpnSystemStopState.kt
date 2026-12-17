@@ -33,11 +33,18 @@ internal class VpnSystemStopState(private val context: Context) {
         context.getSharedPreferences(VPN_SYSTEM_STOP_PREFERENCES, Context.MODE_PRIVATE)
     }
 
-    private val stop: VpnSystemStop by lazy {
-        Sdk.newVpnSystemStop(preferences.getBoolean(VPN_SYSTEM_STOPPED_KEY, false)).also {
-            _stopped.value = it.stopped()
+    // the sdk's stop, loaded from the persisted value at the first read, and
+    // replaced by a sign-out ([signedOut])
+    @Volatile
+    private var loadedStop: VpnSystemStop? = null
+
+    private val stop: VpnSystemStop
+        get() = loadedStop ?: synchronized(this) {
+            loadedStop ?: Sdk.newVpnSystemStop(preferences.getBoolean(VPN_SYSTEM_STOPPED_KEY, false)).also {
+                loadedStop = it
+                _stopped.value = it.stopped()
+            }
         }
-    }
 
     private val _stopped = MutableStateFlow(false)
 
@@ -67,6 +74,18 @@ internal class VpnSystemStopState(private val context: Context) {
         if (stop.connectChanged(connectRequested)) {
             changed()
         }
+    }
+
+    /**
+     * The account signed out: a stop belonged to its session, so the next
+     * account starts with none, and its kill switch and provide hold the VPN
+     * service as they say.
+     */
+    fun signedOut() {
+        synchronized(this) {
+            loadedStop = Sdk.newVpnSystemStop(false)
+        }
+        changed()
     }
 
     private fun changed() {
