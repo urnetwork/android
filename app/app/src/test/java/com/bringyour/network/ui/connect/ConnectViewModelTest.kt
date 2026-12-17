@@ -15,6 +15,7 @@ import com.bringyour.network.ui.shared.models.ConnectStatus
 import com.bringyour.sdk.ConnectGrid
 import com.bringyour.sdk.ConnectLocation
 import com.bringyour.sdk.ContractStatus
+import com.bringyour.sdk.PerformanceProfile
 import com.bringyour.sdk.Sub
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -226,8 +227,12 @@ class ConnectViewModelTest {
         }
     }
 
-    /** The view model with the app around it replaced: the gate, the devices, the process lifecycle. */
-    private class Harness {
+    /**
+     * The view model with the app around it replaced: the gate, the devices,
+     * the process lifecycle, and the sdk's fixed IP rule, which is native: no
+     * profile keeps a fixed IP unless the test says so.
+     */
+    private class Harness(isFixedIpProfile: (PerformanceProfile?) -> Boolean = { false }) {
         val gate = HeldGate()
         val queue = HeldQueue()
         val startConnect = StartConnect(gate = { gate }, postMain = { it() }, render = {})
@@ -256,6 +261,7 @@ class ConnectViewModelTest {
             },
             startConnect = startConnect,
             connectCommands = commands,
+            isFixedIpProfile = isFixedIpProfile,
         )
 
         val displayed: ConnectStatus get() = viewModel.displayConnectStatus.value
@@ -791,5 +797,24 @@ class ConnectViewModelTest {
         // shown again: read at once
         harness.viewModel.setSlowInternetPillVisible(true)
         assertEquals(900L, harness.viewModel.transportDelay.value.downQueueDelayMillis)
+    }
+
+    @Test
+    fun theFixedIpSizeIsTheRulesAnswerForTheProfile() {
+        // the rule is asked for the device manager's profile (none here, the
+        // sdk's default) when the view model starts, and again for each device
+        val asked = mutableListOf<PerformanceProfile?>()
+        var fixedIp = true
+        val harness = Harness(isFixedIpProfile = { profile ->
+            asked.add(profile)
+            fixedIp
+        })
+        assertEquals(listOf<PerformanceProfile?>(null), asked)
+        assertTrue(harness.viewModel.fixedIpSize)
+
+        fixedIp = false
+        harness.publish(FakeDevice())
+        assertEquals(listOf<PerformanceProfile?>(null, null), asked)
+        assertFalse(harness.viewModel.fixedIpSize)
     }
 }

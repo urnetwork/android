@@ -40,6 +40,7 @@ import com.bringyour.sdk.ConnectLocation
 import com.bringyour.sdk.ContractStatus
 import com.bringyour.sdk.DeviceLocal
 import com.bringyour.sdk.Id
+import com.bringyour.sdk.PerformanceProfile
 import com.bringyour.sdk.ProviderGridPoint
 import com.bringyour.sdk.Sdk
 import com.bringyour.sdk.Sub
@@ -60,11 +61,13 @@ import kotlinx.coroutines.launch
  *
  * It reaches the sdk through [ConnectDevice] and [ConnectController], the
  * device changes through `deviceChanges`, the process lifecycle, the start
- * connect gate and the connect command queue through constructor arguments,
- * so tests run it on a fake sdk with a held gate and a held queue
- * (ConnectViewModelTest). The app's are the device manager's device,
- * ProcessLifecycleOwner, the sdk's start gate (MainApplication.startConnect) and
- * MainApplication.connectCommands.
+ * connect gate, the connect command queue and the sdk's fixed IP rule for a
+ * profile through constructor arguments, so tests run it on a fake sdk with a
+ * held gate and a held queue (ConnectViewModelTest), without the native
+ * library, which JVM tests do not have. The app's are the device manager's
+ * device, ProcessLifecycleOwner, the sdk's start gate
+ * (MainApplication.startConnect), MainApplication.connectCommands and
+ * Sdk.isFixedIpPerformanceProfile.
  *
  * Its connects and disconnects run on the connect command queue, off the main
  * thread ([ConnectCommands]), and the screen shows each tap's state from the
@@ -82,6 +85,8 @@ internal constructor(
         deviceChanges: (listener: (ConnectDevice?) -> Unit) -> (() -> Unit),
         private val startConnect: StartConnect,
         private val connectCommands: ConnectCommands,
+        // whether a profile (null: the sdk's default) keeps a fixed IP
+        private val isFixedIpProfile: (PerformanceProfile?) -> Boolean,
 ) : ViewModel(), DefaultLifecycleObserver {
 
     @Inject
@@ -103,6 +108,7 @@ internal constructor(
         connectCommands = (appContext as? com.bringyour.network.MainApplication)?.connectCommands
             // only a test context has no app: commands run where they are made
             ?: ConnectCommands(execute = { it.run() }, postMain = { it.run() }),
+        isFixedIpProfile = { Sdk.isFixedIpPerformanceProfile(it) },
     )
 
     private var connectVc: ConnectController? = null
@@ -856,7 +862,7 @@ internal constructor(
         allowDirect = performanceProfile?.allowDirect ?: false
         postQuantumEncryption =
             performanceProfile?.postQuantumEncryption ?: Sdk.DefaultPostQuantumEncryption
-        fixedIpSize = Sdk.isFixedIpPerformanceProfile(performanceProfile)
+        fixedIpSize = isFixedIpProfile(performanceProfile)
         followAdvancedProviderSettings()
     }
 
