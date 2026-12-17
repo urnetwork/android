@@ -974,7 +974,6 @@
     <string name="kill_switch_exception_smtp_detail">وقتی VPN متصل است، IPv6 نیز مانند IPv4 از طریق URnetwork مسیریابی می‌شود. SMTP خروجی روی پورت TCP 25، حتی وقتی کلید قطع اضطراری روشن است، VPN را دور می‌زند و ممکن است IP عمومی محلی شما را برای آن سرورهای ایمیل آشکار کند. SMTP روی پورت‌های 465 و 587 در VPN باقی می‌ماند و باید TLS برقرار کند.</string>
     <string name="kill_switch_exception_unrecognized_encrypted">وقتی کلید قطع اضطراری خاموش است، ترافیکی که قوانین ایمنی URnetwork آن را از شبکه دور نگه می‌دارند، مانند پروتکل‌های رمزنگاری‌شدهٔ شناسایی‌نشده، VPN را دور می‌زند و از IP عمومی محلی شما استفاده می‌کند. وقتی کلید قطع اضطراری روشن است، این ترافیک مسدود می‌شود.</string>
     <string name="kill_switch_notice">کلید قطع اضطراری روشن است</string>
-    <string name="system_stop_notice">VPN توسط Android متوقف شد</string>
     <string name="launch">ورود</string>
     <string name="leaderboard">جدول امتیازات</string>
     <string name="leaderboard_description">جدول امتیازات، مجموع 4 پرداخت آخر را نشان می‌دهد. این جدول در هر چرخهٔ پرداخت به‌روزرسانی می‌شود.</string>
@@ -1594,6 +1593,7 @@
     <string name="site_app_phone">تلفن</string>
     <string name="site_app_providers">ارائه‌دهندگان</string>
     <string name="site_payment_error_already_subscribed">شما از قبل Pro دارید، بنابراین هیچ مبلغی کسر نشد. اشتراکتان را از طریق حساب خود مدیریت کنید.</string>
+    <string name="site_payment_error_network">اتصال برقرار نشد. اتصال اینترنت خود را بررسی کنید و دوباره امتحان کنید.</string>
     <string name="site_payment_error_plan_unavailable">این طرح در حال حاضر در دسترس نیست. بعداً دوباره امتحان کنید.</string>
     <string name="site_save_your_seedphrase">عبارت بازیابی خود را ذخیره کنید</string>
     <string name="site_sub_cancel">لغو اشتراک</string>
@@ -1713,6 +1713,7 @@
     <string name="switch_account_details">می‌خواهید اتصال به %1$s را قطع کنید و حساب را تغییر دهید؟</string>
     <string name="sync_device_location_with_oldest_provider">همگام‌سازی مکان دستگاه با قدیمی‌ترین ارائه‌دهنده</string>
     <string name="sync_device_location_with_provider">همگام‌سازی مکان دستگاه با ارائه‌دهنده</string>
+    <string name="system_stop_notice">VPN توسط Android متوقف شد</string>
     <string name="tao_amount_linux">%1$s TAO</string>
     <string name="tap_to_connect">برای اتصال ضربه بزنید</string>
     <string name="tap_to_refetch">برای دریافت دوبارهٔ مکان ضربه بزنید.</string>

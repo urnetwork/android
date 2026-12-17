@@ -974,7 +974,6 @@
     <string name="kill_switch_exception_smtp_detail">ขณะที่ VPN เชื่อมต่ออยู่ IPv6 จะถูกส่งผ่าน URnetwork เช่นเดียวกับ IPv4 ส่วน SMTP ขาออกบนพอร์ต TCP 25 จะข้าม VPN แม้เปิดสวิตช์หยุดการเชื่อมต่ออยู่ ซึ่งอาจเปิดเผย IP สาธารณะในพื้นที่ของคุณต่อเซิร์ฟเวอร์อีเมลเหล่านั้น SMTP บนพอร์ต 465 และ 587 จะอยู่ใน VPN และต้องสร้าง TLS</string>
     <string name="kill_switch_exception_unrecognized_encrypted">เมื่อปิดสวิตช์หยุดการเชื่อมต่อ ทราฟฟิกที่กฎความปลอดภัยของ URnetwork กันไว้นอกเครือข่าย เช่น โปรโตคอลเข้ารหัสที่ไม่รู้จัก จะข้าม VPN และใช้ IP สาธารณะในพื้นที่ของคุณ เมื่อเปิดสวิตช์หยุดการเชื่อมต่อ ทราฟฟิกนั้นจะถูกบล็อก</string>
     <string name="kill_switch_notice">สวิตช์หยุดการเชื่อมต่อเปิดอยู่</string>
-    <string name="system_stop_notice">Android หยุด VPN แล้ว</string>
     <string name="launch">เปิดใช้งาน</string>
     <string name="leaderboard">กระดานจัดอันดับ</string>
     <string name="leaderboard_description">กระดานจัดอันดับจะรวมยอดจาก 4 ยอดนำจ่ายล่าสุด และจะอัพเดตแต่ละรอบการนำจ่าย</string>
@@ -1594,6 +1593,7 @@
     <string name="site_app_phone">โทรศัพท์</string>
     <string name="site_app_providers">ผู้ให้บริการ</string>
     <string name="site_payment_error_already_subscribed">คุณมี Pro อยู่แล้ว จึงไม่มีการเรียกเก็บเงิน จัดการการสมัครสมาชิกได้จากบัญชีของคุณ</string>
+    <string name="site_payment_error_network">เชื่อมต่อไม่ได้ เช็คการเชื่อมต่ออินเทอร์เน็ตของคุณแล้วลองอีกครั้ง</string>
     <string name="site_payment_error_plan_unavailable">แพ็กเกจนี้ไม่พร้อมใช้งานในขณะนี้ โปรดลองอีกครั้งภายหลัง</string>
     <string name="site_save_your_seedphrase">บันทึกซีดเฟรสของคุณ</string>
     <string name="site_sub_cancel">ยกเลิกการสมัคร</string>
@@ -1713,6 +1713,7 @@
     <string name="switch_account_details">คุณต้องการยกเลิกเชื่อมต่อกับ %1$s และสลับบัญชีหรือไม่?</string>
     <string name="sync_device_location_with_oldest_provider">ซิงค์ตำแหน่งอุปกรณ์กับผู้ให้บริการที่เชื่อมต่อนานที่สุด</string>
     <string name="sync_device_location_with_provider">ซิงค์ตำแหน่งอุปกรณ์กับผู้ให้บริการ</string>
+    <string name="system_stop_notice">Android หยุด VPN แล้ว</string>
     <string name="tao_amount_linux">%1$s TAO</string>
     <string name="tap_to_connect">แตะเพื่อเชื่อมต่อ</string>
     <string name="tap_to_refetch">แตะเพื่อลองใหม่อีกครั้ง</string>

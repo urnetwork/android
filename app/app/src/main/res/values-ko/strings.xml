@@ -974,7 +974,6 @@
     <string name="kill_switch_exception_smtp_detail">VPN이 연결되어 있는 동안 IPv6도 IPv4처럼 URnetwork를 통해 라우팅됩니다. TCP 포트 25의 발신 SMTP는 킬 스위치가 켜져 있어도 VPN을 우회하므로, 해당 메일 서버에 로컬 공인 IP가 노출될 수 있습니다. 포트 465와 587의 SMTP는 VPN 안에 머물며 TLS를 설정해야 합니다.</string>
     <string name="kill_switch_exception_unrecognized_encrypted">킬 스위치가 꺼져 있으면, 인식할 수 없는 암호화 프로토콜처럼 URnetwork 안전 규칙이 네트워크에서 차단하는 트래픽은 VPN을 우회해 로컬 공인 IP를 사용합니다. 킬 스위치가 켜져 있으면 그 트래픽은 차단됩니다.</string>
     <string name="kill_switch_notice">킬 스위치 켜짐</string>
-    <string name="system_stop_notice">Android에서 VPN을 중지함</string>
     <string name="launch">실행</string>
     <string name="leaderboard">리더보드</string>
     <string name="leaderboard_description">리더보드는 최근 4번의 결제 합계입니다. 각 결제 주기마다 업데이트됩니다.</string>
@@ -1594,6 +1593,7 @@
     <string name="site_app_phone">전화번호</string>
     <string name="site_app_providers">제공자</string>
     <string name="site_payment_error_already_subscribed">이미 Pro를 이용 중이므로 요금이 청구되지 않았습니다. 구독은 계정에서 관리하세요.</string>
+    <string name="site_payment_error_network">연결할 수 없습니다. 인터넷 연결을 확인한 후 다시 시도하세요.</string>
     <string name="site_payment_error_plan_unavailable">이 요금제는 현재 이용할 수 없습니다. 나중에 다시 시도하세요.</string>
     <string name="site_save_your_seedphrase">시드 문구를 저장하세요</string>
     <string name="site_sub_cancel">구독 해지</string>
@@ -1713,6 +1713,7 @@
     <string name="switch_account_details">%1$s에서 연결을 끊고 계정을 전환하시겠습니까?</string>
     <string name="sync_device_location_with_oldest_provider">기기 위치를 가장 오래 연결된 제공업체와 동기화</string>
     <string name="sync_device_location_with_provider">기기 위치를 제공업체와 동기화</string>
+    <string name="system_stop_notice">Android에서 VPN을 중지함</string>
     <string name="tao_amount_linux">%1$s TAO</string>
     <string name="tap_to_connect">탭하여 연결</string>
     <string name="tap_to_refetch">위치를 가져오려면 탭하세요.</string>

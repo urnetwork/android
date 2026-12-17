@@ -974,7 +974,6 @@
     <string name="kill_switch_exception_smtp_detail">أثناء اتصال VPN، يُوجَّه IPv6 عبر URnetwork مثل IPv4. يتجاوز SMTP الصادر عبر منفذ TCP رقم 25 شبكة VPN، حتى عند تشغيل مفتاح الإيقاف، وقد يكشف ذلك عنوان IP العام المحلي لديك لخوادم البريد تلك. يبقى SMTP على المنفذين 465 و587 داخل VPN ويجب أن يُنشئ اتصال TLS.</string>
     <string name="kill_switch_exception_unrecognized_encrypted">عند تعطيل مفتاح الإيقاف، تتجاوز حركة المرور التي تُبقيها قواعد أمان URnetwork خارج الشبكة، مثل البروتوكولات المشفرة غير المعروفة، شبكة VPN وتستخدم عنوان IP العام المحلي لديك. عند تشغيل مفتاح الإيقاف، تُحظر حركة المرور هذه.</string>
     <string name="kill_switch_notice">مفتاح الإيقاف مفعّل</string>
-    <string name="system_stop_notice">أوقف Android شبكة VPN</string>
     <string name="launch">تشغيل</string>
     <string name="leaderboard">لوحة الصدارة</string>
     <string name="leaderboard_description">لوحة الصدارة هي مجموع آخر 4 دفعات. يتم تحديثها كل دورة دفع.</string>
@@ -1594,6 +1593,7 @@
     <string name="site_app_phone">الهاتف</string>
     <string name="site_app_providers">المزوّدون</string>
     <string name="site_payment_error_already_subscribed">لديك Pro بالفعل، لذا لم يتم تحصيل أي مبلغ. يمكنك إدارة اشتراكك من حسابك.</string>
+    <string name="site_payment_error_network">تعذّر الاتصال. تحقق من اتصالك بالإنترنت وحاول مرة أخرى.</string>
     <string name="site_payment_error_plan_unavailable">هذه الخطة غير متاحة حاليًا. حاول مرة أخرى لاحقًا.</string>
     <string name="site_save_your_seedphrase">احفظ عبارة الاسترداد</string>
     <string name="site_sub_cancel">إلغاء الاشتراك</string>
@@ -1713,6 +1713,7 @@
     <string name="switch_account_details">هل تريد قطع الاتصال من %1$s والتبديل بين الحسابات؟</string>
     <string name="sync_device_location_with_oldest_provider">مزامنة موقع الجهاز مع أقدم مزود خدمة متصل</string>
     <string name="sync_device_location_with_provider">مزامنة موقع الجهاز مع مزود الخدمة</string>
+    <string name="system_stop_notice">أوقف Android شبكة VPN</string>
     <string name="tao_amount_linux">%1$s TAO</string>
     <string name="tap_to_connect">انقر للاتصال</string>
     <string name="tap_to_refetch">انقر للمحاولة وجلب الموقع</string>

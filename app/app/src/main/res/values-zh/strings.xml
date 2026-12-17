@@ -974,7 +974,6 @@
     <string name="kill_switch_exception_smtp_detail">VPN 连接期间，IPv6 与 IPv4 一样经由 URnetwork 路由。即使开启了断网保护，通过 TCP 端口 25 的出站 SMTP 也会绕过 VPN，这可能会向相应邮件服务器暴露您本地的公网 IP。端口 465 和 587 上的 SMTP 仍在 VPN 内，并且必须建立 TLS。</string>
     <string name="kill_switch_exception_unrecognized_encrypted">关闭断网保护时，被 URnetwork 安全规则挡在网络之外的流量（例如无法识别的加密协议）会绕过 VPN 并使用您本地的公网 IP。开启断网保护时，这些流量会被阻止。</string>
     <string name="kill_switch_notice">断网保护已开启</string>
-    <string name="system_stop_notice">VPN 已被 Android 停止</string>
     <string name="launch">启动</string>
     <string name="leaderboard">排行榜</string>
     <string name="leaderboard_description">排行榜是最近 4 次付款的总和。它会在每个付款周期更新。</string>
@@ -1594,6 +1593,7 @@
     <string name="site_app_phone">电话</string>
     <string name="site_app_providers">提供者</string>
     <string name="site_payment_error_already_subscribed">您已拥有 Pro，因此未扣款。请在您的账户中管理订阅。</string>
+    <string name="site_payment_error_network">无法连接。请检查您的网络连接后重试。</string>
     <string name="site_payment_error_plan_unavailable">此方案暂不可用。请稍后重试。</string>
     <string name="site_save_your_seedphrase">保存你的助记词</string>
     <string name="site_sub_cancel">取消订阅</string>
@@ -1713,6 +1713,7 @@
     <string name="switch_account_details">您要断开与 %1$s 的连接并切换账户吗？</string>
     <string name="sync_device_location_with_oldest_provider">将设备位置与连接时间最长的提供商同步</string>
     <string name="sync_device_location_with_provider">将设备位置与提供商同步</string>
+    <string name="system_stop_notice">VPN 已被 Android 停止</string>
     <string name="tao_amount_linux">%1$s TAO</string>
     <string name="tap_to_connect">点击连接</string>
     <string name="tap_to_refetch">点击重试获取位置信息</string>
