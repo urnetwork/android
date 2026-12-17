@@ -38,7 +38,7 @@ class DeleteAccountSignOutWiringTest {
     @Test
     fun theDeletionSignsOutOnlyItsDevice() {
         val screen = source("ui/settings/SettingsScreen.kt")
-        val from = screen.indexOf("                                    deleteAccount(")
+        val from = screen.indexOf("deleteAccount(\n")
         assertTrue(0 <= from)
         val call = screen.substring(from, screen.indexOf("{ failed ->", from))
         assertTrue(call, call.contains("application?.logout(signedOutDevice)"))

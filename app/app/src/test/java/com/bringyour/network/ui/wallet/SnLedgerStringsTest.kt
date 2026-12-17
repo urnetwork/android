@@ -51,12 +51,20 @@ class SnLedgerStringsTest {
 
     private val english = strings(File(res, "values"))
 
+    // the locales the app declares (res/xml/locales_config.xml, from the store) but English, which is values
+    private fun translatedLocaleCount(): Int {
+        val nodes = DocumentBuilderFactory.newInstance().newDocumentBuilder()
+            .parse(File(res, "xml/locales_config.xml")).getElementsByTagName("locale")
+        return (0 until nodes.length).map { (nodes.item(it) as Element).getAttribute("android:name") }
+            .count { it != "en" }
+    }
+
     @Test
     fun `the settlement v2 strings are translated in every locale`() {
         val locales = res.listFiles { file -> file.name.startsWith("values-") }!!
             .filter { File(it, "strings.xml").exists() }
         // the translated catalogs the store generates (ANDROID_LOCALE_DIR)
-        assertEquals(19, locales.size)
+        assertEquals(translatedLocaleCount(), locales.size)
 
         val missing = mutableListOf<String>()
         for (key in keys + ctfKeys) {
