@@ -71,6 +71,10 @@ class AccountSidecarRowsState(
     val computeBalance: (@Composable () -> Unit)? = null,
     // the rows appeared or left: each appearance reads the balance again
     val setComputeBalanceShown: (Boolean) -> Unit = {},
+    // which rows show, in this order: all of them in the shell; Leaderboard
+    // alone in the beta preview, whose bar has no Leaderboard tab
+    // (TopLevelTabs.betaPreviewTabs)
+    val rows: List<AccountSidecarRow> = AccountSidecarRow.entries,
 )
 
 /**
@@ -98,7 +102,7 @@ fun AccountSidecarRows(
         setComputeBalanceShown(true)
         onStopOrDispose { setComputeBalanceShown(false) }
     }
-    AccountSidecarRow.entries.forEach { row ->
+    rows.rows.forEach { row ->
         URNavListItem(
             icon = when (row) {
                 AccountSidecarRow.LEADERBOARD -> Icons.Outlined.Leaderboard

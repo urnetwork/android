@@ -2,16 +2,23 @@ package com.bringyour.network.ui
 
 import androidx.annotation.StringRes
 import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
 import androidx.navigation.NavController
 import com.bringyour.network.DeviceManager
 import com.bringyour.network.R
 import com.bringyour.network.sidecar.SidecarAppGate
+import com.bringyour.network.ui.account.beta.BetaAccess
+import com.bringyour.network.ui.account.beta.SdkBetaSdk
+import com.bringyour.network.ui.shared.viewmodels.BalanceAnswer
 import com.bringyour.network.ui.shell.MigrationBar
 import com.bringyour.network.ui.shell.StorageBarSource
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.stateIn
 import javax.inject.Inject
 import kotlinx.serialization.Serializable
 
@@ -20,11 +27,32 @@ class MainNavViewModel @Inject constructor(
     deviceManager: DeviceManager,
     sidecarAppGate: SidecarAppGate,
     storageBarSource: StorageBarSource,
+    private val betaAccess: BetaAccess,
 ): ViewModel() {
 
     // the five-tab shell while the sidecar gate is open (DESIGN-UI.md Tabs);
     // closed, today's four tabs exactly (ui/shell/TopLevelTabs.kt)
     val sidecarShell: StateFlow<Boolean> = sidecarAppGate.open
+
+    // the Play testing build's beta preview: the account is offered the
+    // Burner and Bot beta and is not in it, so the bar shows their tabs with
+    // the explainer (TopLevelTabs.betaPreviewTabs); always false in a
+    // production build (ui/account/beta)
+    val betaPreview: StateFlow<Boolean> = betaAccess.status
+        .map { it.preview }
+        .stateIn(viewModelScope, SharingStarted.Eagerly, betaAccess.status.value.preview)
+
+    /**
+     * A plan read answered: its `early_access.sidecar` through the sdk's beta
+     * snapshot, for the beta's decision. A production build reads nothing of
+     * it (Q15).
+     */
+    fun betaPlanAnswered(answer: BalanceAnswer?, guest: Boolean) {
+        if (!betaAccess.testChannel || answer == null) {
+            return
+        }
+        betaAccess.planRead(SdkBetaSdk.earlyAccessFromPlan(answer.result, guest))
+    }
 
     // the migration bar (ST1) the shell shows above each tab's content
     val migrationBar: StateFlow<MigrationBar> = storageBarSource.bar
@@ -203,6 +231,12 @@ sealed class Route {
     // Account -> Settings -> Rate URnetwork: the feedback survey, which leaves
     // the tab bar in the shell (Q-UI-16)
     @Serializable object RateUrnetwork : Route()
+    // the Burner and Bot beta's, in the Play testing build alone
+    // (ui/account/beta): Account › Beta, and the Burner and Bot tabs'
+    // explainer while the account is offered the beta and not in it
+    @Serializable object Beta : Route()
+    @Serializable object BetaBurner : Route()
+    @Serializable object BetaBot : Route()
 }
 
 // Set on the upgrade destination's saved state when a start connect blocked by
@@ -350,5 +384,21 @@ enum class TopLevelScaffoldRoutes(
         R.string.support,
         "acceptance.nav.support_conversation",
         route = Route.SupportConversation,
+    ),
+    // the beta preview's Burner and Bot (TopLevelTabs.betaPreviewTabs): the
+    // same icons and names, the explainer in place of the tab's screens
+    BETA_BURNER(
+        R.drawable.main_nav_burner_filled,
+        R.drawable.main_nav_burner,
+        R.string.tab_burner,
+        "acceptance.nav.beta_burner",
+        route = Route.BetaBurner,
+    ),
+    BETA_BOT(
+        R.drawable.main_nav_bot_filled,
+        R.drawable.main_nav_bot,
+        R.string.tab_bot,
+        "acceptance.nav.beta_bot",
+        route = Route.BetaBot,
     ),
 }
