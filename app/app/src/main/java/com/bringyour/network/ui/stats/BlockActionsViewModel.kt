@@ -49,7 +49,7 @@ data class BlockActionUi(
     // front (disjoint from hosts/ips)
     val matchedHosts: List<String>,
     val matchedIps: List<String>,
-    // the unmatched hosts collapsed to base names (Sdk.collapseHostNames), white chips
+    // the unmatched hosts, each exactly as it is (Sdk.collapseHostNames), white chips
     val hostBaseNames: List<String>,
     val block: Boolean,
     val local: Boolean,
@@ -95,8 +95,9 @@ data class SplitRuleUi(
     val id: String,
     // the raw host values (host names and ips mixed), for the editor
     val hosts: List<String>,
-    // the rule's host names collapsed to base names, and its exact ip values — both
-    // rendered as green chips in the row
+    // the rule's host names exactly as they match (Sdk.collapseHostNames: an exact
+    // host as itself, "*." only for a wildcard the user typed), and its exact ip
+    // values — both rendered as green chips in the row
     val hostBaseNames: List<String>,
     val ipValues: List<String>,
 )
@@ -504,14 +505,27 @@ class BlockActionsViewModel @Inject constructor(
     }
 
     /**
-     * collapse host names to base names through the shared SDK logic
-     * (Sdk.collapseHostNamesList), so every platform collapses identically
+     * the display form of host names through the shared SDK logic
+     * (Sdk.collapseHostNamesList), so every platform shows them identically:
+     * exact hosts as themselves, "*." only for a wildcard the user typed
      */
     private fun collapseHosts(hosts: List<String>): List<String> =
         if (hosts.isEmpty()) {
             emptyList()
         } else {
             sdkStringListToList(Sdk.collapseHostNamesList(listToSdkStringList(hosts)))
+        }
+
+    /**
+     * the "*.<base>" wildcards a rule editor opened from activity offers next
+     * to the activity's exact values (Sdk.hostWildcardChoicesList), so covering
+     * a site's future subdomains is an explicit choice
+     */
+    fun wildcardChoices(hostValues: List<String>): List<String> =
+        if (hostValues.isEmpty()) {
+            emptyList()
+        } else {
+            sdkStringListToList(Sdk.hostWildcardChoicesList(listToSdkStringList(hostValues)))
         }
 
     /**

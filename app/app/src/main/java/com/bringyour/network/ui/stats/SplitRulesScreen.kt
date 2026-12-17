@@ -102,13 +102,17 @@ internal data class RuleEditorTarget(
 
 /**
  * The editor for "Route locally" on a safety-ruled action: a new local rule
- * with all of the action's host values selected. Null when the action does
+ * with all of the action's host values selected, and the action's "*.<base>"
+ * wildcard choices offered unselected after them. Null when the action does
  * not offer it (see [BlockActionUi.offersRouteLocal])
  */
-internal fun routeLocalEditorTarget(action: BlockActionUi): RuleEditorTarget? =
+internal fun routeLocalEditorTarget(
+    action: BlockActionUi,
+    wildcardChoices: List<String> = emptyList(),
+): RuleEditorTarget? =
     if (action.offersRouteLocal) {
         RuleEditorTarget(
-            candidates = action.hostValues,
+            candidates = (action.hostValues + wildcardChoices).distinct(),
             selected = action.hostValues.toSet(),
             ruleId = null,
             routeLocally = true,
@@ -186,10 +190,13 @@ fun SplitRulesScreen(
     }
 
     val openEditor = { action: BlockActionUi ->
+        // the action's exact values, then "*.<base>" for each of its sites as
+        // an explicit, unselected choice: a rule holds exactly what is picked
+        val actionCandidates = (action.hostValues + blockActionsViewModel.wildcardChoices(action.hostValues)).distinct()
         val rule = blockActionsViewModel.splitRule(action.overrideId)
         editorTarget = if (rule != null) {
             // edit the rule that decided this action
-            val candidates = (rule.hosts + action.hostValues).distinct()
+            val candidates = (rule.hosts + actionCandidates).distinct()
             RuleEditorTarget(
                 candidates = candidates,
                 selected = rule.hosts.toSet(),
@@ -200,7 +207,7 @@ fun SplitRulesScreen(
             // the common case is picking one or a few server names, so pre-selecting
             // everything just makes the user uncheck the rest
             RuleEditorTarget(
-                candidates = action.hostValues,
+                candidates = actionCandidates,
                 selected = emptySet(),
                 ruleId = null,
             )
@@ -346,7 +353,10 @@ fun SplitRulesScreen(
                             action = action,
                             onClick = { openEditor(action) },
                             onRouteLocal = {
-                                routeLocalEditorTarget(action)?.let { editorTarget = it }
+                                routeLocalEditorTarget(
+                                    action,
+                                    blockActionsViewModel.wildcardChoices(action.hostValues),
+                                )?.let { editorTarget = it }
                             },
                         )
                     }
@@ -448,8 +458,9 @@ private fun SplitRulesInfoCard() {
     }
 }
 
-// A split rule (override) row: all of the rule's host base names and exact ips as
-// green chips, with the Local state chip trailing.
+// A split rule (override) row: all of the rule's values as green chips, each
+// exactly as it matches -- an exact host as itself, "*." only for a wildcard the
+// user typed -- with the Local state chip trailing.
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun SplitRuleRow(
@@ -490,7 +501,7 @@ private fun SplitRuleRow(
 }
 
 // A block-action row. Chips, in order: the exact hosts/ips an override matched
-// (green), then the remaining hosts collapsed to base names (white outline), then a
+// (green), then the remaining hosts, each as itself (white outline), then a
 // single "X IPs" pill for the remaining ips. The block/route state chips trail.
 // A safety-ruled action adds a "Safety rule" chip with its detail, and "Route
 // locally" when a local split rule can override it.
@@ -525,7 +536,7 @@ internal fun BlockActionRow(
                 for (ip in action.matchedIps) {
                     RuleChip(text = ip, matched = true)
                 }
-                // white: the rest of the hosts as collapsed base names
+                // white: the rest of the hosts, each as itself
                 for (name in action.hostBaseNames) {
                     RuleChip(text = name, matched = false)
                 }
@@ -723,14 +734,20 @@ private fun SplitRuleEditor(
         addedHosts + target.candidates
     }
 
-    val validation = remember(newHost.text, editableCandidates) {
-        SplitRuleHostInput.validate(newHost.text, existing = editableCandidates)
+    // checked against the values the rule will hold, the selected ones: an
+    // unselected candidate, such as an offered "*.<base>" choice, neither
+    // covers a typed host nor makes it a duplicate
+    val validation = remember(newHost.text, editableCandidates, selected) {
+        SplitRuleHostInput.validate(newHost.text, existing = editableCandidates.filter { it in selected })
     }
 
+    // a value already listed is selected where it is
     val addTypedHost = {
         val host = validation.normalized
         if (host != null) {
-            addedHosts = listOf(host) + addedHosts
+            if (host !in editableCandidates) {
+                addedHosts = listOf(host) + addedHosts
+            }
             selected = selected + host
             newHost = TextFieldValue("")
         }

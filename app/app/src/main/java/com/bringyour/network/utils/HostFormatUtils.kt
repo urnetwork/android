@@ -2,7 +2,6 @@ package com.bringyour.network.utils
 
 import android.content.Context
 import com.bringyour.network.R
-import com.bringyour.sdk.Sdk
 
 private val ipv4Regex = Regex("^\\d{1,3}(\\.\\d{1,3}){3}$")
 
@@ -16,29 +15,15 @@ fun isIpAddressValue(value: String): Boolean {
 /**
  * Compact rendering for a cluster's host values.
  *
- * Host names with more than 10 entries collapse to their base names
- * ("*.<base>", public-suffix aware via the sdk). The base names and ips
- * form one combined list; when it has more than 20 entries, at most 21
- * are shown as the first, middle, and last 7 in alphanumeric order with
- * the omitted count.
+ * Each host name shows as itself: an exact host is never shown as a
+ * "*.<base>" wildcard, which the matcher would not apply (alert 224). The
+ * hosts and ips form one combined list; when it has more than 20 entries,
+ * at most 21 are shown as the first, middle, and last 7 in alphanumeric
+ * order with the omitted count.
  */
 fun formatHostClusterText(context: Context, hosts: List<String>, ips: List<String>): String {
 
-    // host names collapse to base names when there are more than 10
-    var displayHosts = hosts
-    if (hosts.size > 10) {
-        val seen = mutableSetOf<String>()
-        val collapsed = mutableListOf<String>()
-        for (host in hosts) {
-            val display = "*.${Sdk.hostBaseName(host)}"
-            if (seen.add(display)) {
-                collapsed.add(display)
-            }
-        }
-        displayHosts = collapsed
-    }
-
-    val items = displayHosts + ips
+    val items = hosts + ips
     if (items.isEmpty()) {
         return context.getString(R.string.unknown)
     }
