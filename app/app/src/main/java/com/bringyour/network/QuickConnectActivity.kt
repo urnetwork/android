@@ -6,8 +6,6 @@ import android.content.Intent
 import android.os.Build
 import android.os.Bundle
 import android.view.WindowManager
-import com.bringyour.network.ui.settings.HotspotProxyLinks
-import com.bringyour.sdk.Sdk
 
 /**
  * A no-UI trampoline behind the launcher shortcuts ("Connect", "Disconnect"):
@@ -19,10 +17,17 @@ import com.bringyour.sdk.Sdk
  * declared translucent rather than Theme.NoDisplay, which must finish inside
  * onCreate.
  *
- * It also takes the hotspot proxy's devices links, urnetwork://hotspot-proxy
- * (sdk HotspotProxyDevicesLink): a join notification's tap, or any app's. A
- * link only opens Settings > Hotspot proxy on the device it names and never
- * acts on one; any other link only opens the app.
+ * It also takes a join notification's tap, the hotspot proxy's devices link
+ * (urnetwork://hotspot-proxy, sdk HotspotProxyDevicesLink), as
+ * [HotspotProxyLinkActivity] takes another app's: a link only opens Settings >
+ * Hotspot proxy on the device it names and never acts on one; any other link
+ * only opens the app.
+ *
+ * Not exported (AndroidManifest.xml): it connects and disconnects, so only the
+ * app starts it, by its class. The launcher starts a static shortcut as the
+ * app, and the widgets and notifications hold the app's PendingIntents.
+ * Another app, automation apps such as Tasker included, cannot start it. A
+ * request it does not know only opens the app and never toggles.
  */
 class QuickConnectActivity : Activity() {
 
@@ -82,13 +87,8 @@ class QuickConnectActivity : Activity() {
     private fun handleRequest(app: MainApplication) {
         val action = intent?.action ?: intent?.getStringExtra(EXTRA_ACTION)
         if (action == Intent.ACTION_VIEW) {
-            // a link opens a screen and never toggles: a devices link opens the
-            // hotspot proxy's, whose controller opens the link on its device
-            val link = intent?.dataString
-            if (link != null && Sdk.parseHotspotProxyDevicesLink(link) != null) {
-                HotspotProxyLinks.deliver(link)
-                app.widgetRoute.value = ROUTE_HOTSPOT_PROXY
-            }
+            // a join notification's tap: a link opens a screen and never toggles
+            HotspotProxyLinkActivity.deliver(app, intent?.dataString)
             openApp()
             return
         }
@@ -140,7 +140,10 @@ class QuickConnectActivity : Activity() {
         when (action) {
             ACTION_CONNECT -> QuickConnect.setConnected(app, connect = true, source = "shortcut", onResult = onResult)
             ACTION_DISCONNECT -> QuickConnect.setConnected(app, connect = false, source = "shortcut", onResult = onResult)
-            else -> QuickConnect.toggle(app, source = "shortcut", onResult = onResult)
+            // the overview's toggle while unlocked toggles at once
+            ACTION_TOGGLE, ACTION_UNLOCK_TOGGLE -> QuickConnect.toggle(app, source = "shortcut", onResult = onResult)
+            // a request it does not know only opens the app
+            else -> openApp()
         }
     }
 

@@ -195,24 +195,30 @@
             android:exported="false">
         </activity>
 
-        <!-- no-UI trampoline behind the launcher shortcuts, the widgets' quick connect button,
-             the notifications' taps and the hotspot proxy's devices links -->
+        <!-- no-UI trampoline behind the launcher shortcuts, the widgets' quick connect button
+             and the notifications' taps. Not exported: it connects and disconnects, so only
+             the app starts it, by its class. The launcher starts a static shortcut as the
+             app, and the widgets and notifications hold the app's PendingIntents. No other
+             app, automation apps such as Tasker included, can toggle the VPN through it. -->
         <activity
             android:name=".QuickConnectActivity"
+            android:exported="false"
+            android:excludeFromRecents="true"
+            android:noHistory="true"
+            android:taskAffinity=""
+            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+
+        <!-- the hotspot proxy's devices links (sdk HotspotProxyDevicesLink) from any app,
+             the one entry besides the launcher another app may start: a link only opens
+             the devices screen on the device it names, never acts on one, and never
+             connects or disconnects -->
+        <activity
+            android:name=".HotspotProxyLinkActivity"
             android:exported="true"
             android:excludeFromRecents="true"
             android:noHistory="true"
             android:taskAffinity=""
             android:theme="@android:style/Theme.Translucent.NoTitleBar">
-            <intent-filter>
-                <action android:name="com.bringyour.network.action.QUICK_CONNECT" />
-                <action android:name="com.bringyour.network.action.QUICK_DISCONNECT" />
-                <action android:name="com.bringyour.network.action.QUICK_TOGGLE" />
-                <category android:name="android.intent.category.DEFAULT" />
-            </intent-filter>
-            <!-- the hotspot proxy's devices links (sdk HotspotProxyDevicesLink),
-                 a join notification's tap or any app's: they only open the
-                 devices screen on the device they name, never act on one -->
             <intent-filter>
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
