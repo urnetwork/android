@@ -28,6 +28,9 @@ import com.bringyour.sdk.WindowStatus
 import java.io.File
 import java.io.FileOutputStream
 import java.util.UUID
+import java.util.concurrent.ExecutorService
+import java.util.concurrent.Executors
+import java.util.concurrent.TimeUnit
 import java.util.concurrent.atomic.AtomicBoolean
 import java.util.concurrent.atomic.AtomicLong
 import java.util.concurrent.atomic.AtomicReference
@@ -91,6 +94,20 @@ class PhysicalLowbarSessionTest {
     private val stormSamplerStopped = AtomicBoolean(false)
     private val stormSamplerFailed = AtomicBoolean(false)
     @Volatile private var stormSampler: Thread? = null
+    // The profiled storm (debug only): the sampler's peak captures, one at a
+    // time on their own thread, and the baseline the runner commands.
+    private val stormPeakLaunch = physicalStormPeakProfileRequested(
+        InstrumentationRegistry.getArguments().getString(STORM_PEAK_PROFILE_ARGUMENT),
+        InstrumentationRegistry.getArguments().getString(STORM_PEAK_THRESHOLD_ARGUMENT),
+        connectStorm, BuildConfig.DEBUG, BuildConfig.URNETWORK_MEMORY_PROFILE_RATE_BYTES,
+    )
+    private val stormPeakPolicy = stormPeakLaunch?.let { PhysicalStormPeakCapturePolicy(it.thresholdBytes) }
+    private val stormPeakExecutor: ExecutorService? = stormPeakLaunch?.let {
+        Executors.newSingleThreadExecutor { runnable -> Thread(runnable, "physical-storm-peak-capture").apply { isDaemon = true } }
+    }
+    private val stormPeakInFlight = AtomicBoolean(false)
+    private val stormPeakCompleted = AtomicLong()
+    private val stormPeakFailed = AtomicLong()
     private val privateRelayOnly = requirePrivateRelayOnly(
         InstrumentationRegistry.getArguments().getString("privateRelayOnly"), hostedTransportPolicy,
     )
@@ -864,6 +881,15 @@ class PhysicalLowbarSessionTest {
             .apply { if (connectStorm) put("connectStorm", true) }
             // present only when the debug v4 profile runs the iOS memory policy
             .apply { if (MainApplication.IOS_MEMORY_POLICY) put("iosMemoryPolicy", true) }
+            // the iOS policy's memory brake, its state and transitions, from the sdk
+            .apply {
+                if (MainApplication.IOS_MEMORY_POLICY) {
+                    application.device?.let { device ->
+                        runCatching { JSONObject(device.memoryBrakeJson()) }.getOrNull()?.let { put("memoryBrake", it) }
+                    }
+                }
+            }
+            .apply { stormPeakPolicy?.let { put("stormPeakProfile", JSONObject(physicalJsonText(stormPeakStatusFields(it)))) } }
             // present only when the debug v5 profile's runtime starts goroutines at the minimum stack
             .apply { if (MainApplication.MINIMUM_STACK_START) put("adaptiveStackStart", false) }
             // the GODEBUG this process was started with: a runner that launches the
@@ -947,8 +973,13 @@ class PhysicalLowbarSessionTest {
                             .put("goMemoryLimitBytes", stats.memoryLimitByteCount)
                             .put("connected", device?.connectEnabled == true)
                             .put("tunnelStarted", device?.tunnelStarted == true)
+                        if (MainApplication.IOS_MEMORY_POLICY && device != null) {
+                            runCatching { device.memoryBrakeState() }.getOrNull()?.let { row.put("brakeState", it) }
+                        }
                         writer.append(row.toString()).append('\n')
                         writer.flush()
+                        stormPeakPolicy?.observe(stats.totalRuntimeByteCount, row.getLong("elapsedMs"), stormPeakInFlight.get())
+                            ?.let { decision -> submitStormPeakCapture(application, startElapsedMs, decision, row.getString("phase")) }
                         nextSample += STORM_SAMPLE_INTERVAL_MILLIS
                         val sleepMillis = nextSample - SystemClock.elapsedRealtime()
                         if (sleepMillis > 0) SystemClock.sleep(sleepMillis)
@@ -965,6 +996,130 @@ class PhysicalLowbarSessionTest {
         sampler.join(5_000)
         check(!sampler.isAlive) { "storm sampler did not join" }
         check(!stormSamplerFailed.get()) { "storm sampler failed" }
+        // a capture the sampler started completes before the runner pulls
+        drainStormPeakCaptures()
+    }
+
+    private fun stormPeakStatusFields(policy: PhysicalStormPeakCapturePolicy): Map<String, Any?> =
+        policy.statusFields() + mapOf(
+            "profileRateBytes" to STORM_PEAK_PROFILE_RATE_BYTES,
+            "capturesInFlight" to stormPeakInFlight.get(),
+            "capturesCompleted" to stormPeakCompleted.get(),
+            "captureFailures" to stormPeakFailed.get(),
+            "index" to STORM_PEAK_INDEX_NAME,
+        )
+
+    /** The sdk's reads for one capture, on the capture thread. */
+    private fun stormPeakCapturer(application: MainApplication, startElapsedMs: Long): PhysicalStormPeakCapturer {
+        val reads = object : PhysicalStormPeakReads {
+            override fun elapsedMs(): Long = SystemClock.elapsedRealtime() - startElapsedMs
+            override fun unixMs(): Long = System.currentTimeMillis()
+            override fun runtimeBytes(): Long = Sdk.getTotalRuntimeByteCount()
+            override fun memoryClassesJson(): String = Sdk.memoryClassesJsonForDiag()
+            override fun memStats(): Map<String, Long> {
+                val stats = Sdk.getMemoryStats()
+                return linkedMapOf(
+                    "totalRuntimeBytes" to stats.totalRuntimeByteCount, "heapLiveBytes" to stats.heapLiveByteCount,
+                    "heapGoalBytes" to stats.heapGoalByteCount, "memoryLimitBytes" to stats.memoryLimitByteCount,
+                    "heapAllocBytes" to stats.heapAllocByteCount, "heapSystemBytes" to stats.heapSystemByteCount,
+                    "heapInuseBytes" to stats.heapInuseByteCount, "heapIdleBytes" to stats.heapIdleByteCount,
+                    "heapReleasedBytes" to stats.heapReleasedByteCount, "heapObjects" to stats.heapObjectCount,
+                    "stackInuseBytes" to stats.stackInuseByteCount, "stackStartingBytes" to stats.stackStartingByteCount,
+                    "mspanInuseBytes" to stats.getMSpanInuseByteCount(), "mcacheInuseBytes" to stats.getMCacheInuseByteCount(),
+                    "gcSystemBytes" to stats.gcSystemByteCount, "otherSystemBytes" to stats.otherSystemByteCount,
+                    "profilingBucketBytes" to stats.profilingBucketByteCount, "systemBytes" to stats.systemByteCount,
+                    "memoryProfileRateBytes" to stats.memoryProfileRateByteCount, "goroutines" to stats.goroutineCount.toLong(),
+                    "gcCycles" to stats.gcCycleCount, "forcedGcCycles" to stats.getForcedGCCycleCount(),
+                    "poolRetainedBytes" to stats.poolRetainedByteCount, "poolCapacityBytes" to stats.poolCapacityByteCount,
+                )
+            }
+            override fun ledger(): Map<String, Any?>? {
+                val usage = application.device?.memoryUsed() ?: return null
+                return linkedMapOf(
+                    "targetBytes" to usage.targetByteCount, "totalBytes" to usage.totalByteCount, "dnsBytes" to usage.dnsByteCount,
+                    "transferRootBudgetBytes" to usage.transferRootBudgetByteCount,
+                    "transferRootUsedBytes" to usage.transferRootUsedByteCount,
+                    "transferRootReservedBytes" to usage.transferRootReservedByteCount,
+                    "transferRootReleasedBytes" to usage.transferRootReleasedByteCount,
+                    "dialLedgerBudgetBytes" to usage.dialLedgerBudgetByteCount,
+                    "dialLedgerUsedBytes" to usage.dialLedgerUsedByteCount,
+                    "dialLedgerResponseBodyOverflowBytes" to usage.dialLedgerResponseBodyOverflowByteCount,
+                    "clientTransferBudgetBytes" to usage.clientTransferBudgetByteCount,
+                    "clientTransferUsedBytes" to usage.clientTransferUsedByteCount,
+                    "providerTransferBudgetBytes" to usage.providerTransferBudgetByteCount,
+                    "providerTransferUsedBytes" to usage.providerTransferUsedByteCount,
+                    "natBudgetBytes" to usage.natBudgetByteCount, "natUsedBytes" to usage.natUsedByteCount,
+                    "clientSendBytes" to usage.clientSendByteCount, "clientReceiveBytes" to usage.clientReceiveByteCount,
+                    "packQueueUsedBytes" to usage.packQueueUsedByteCount, "packQueueCapacityBytes" to usage.packQueueCapacityByteCount,
+                    "platformTransportBudgetBytes" to usage.platformTransportBudgetByteCount,
+                    "platformTransportUsedBytes" to usage.platformTransportUsedByteCount,
+                    "platformTransportUsedCount" to usage.platformTransportUsedCount.toLong(),
+                    "platformTransportPendingH1Count" to usage.platformTransportPendingH1Count.toLong(),
+                )
+            }
+            override fun brakeJson(): String? = application.device?.memoryBrakeJson()
+            override fun writeGoroutineProfile(path: String) = Sdk.writeGoroutineProfile(path)
+            override fun writeHeapProfile(path: String) = Sdk.writeHeapProfile(path)
+        }
+        val identity = linkedMapOf<String, Any?>(
+            "sessionId" to memorySessionId, "pid" to Process.myPid().toLong(),
+            "buildId" to BuildConfig.URNETWORK_ACCEPTANCE_BUILD_ID, "memoryProfile" to MainApplication.MEMORY_PROFILE_NAME,
+            "goMemoryProfileRateBytes" to Sdk.getMemoryStats().memoryProfileRateByteCount,
+        )
+        return PhysicalStormPeakCapturer(acceptanceDir, identity, reads, ::writePrivate)
+    }
+
+    /** A peak capture the sampler decided, run on the capture thread; one in flight at a time. */
+    private fun submitStormPeakCapture(
+        application: MainApplication,
+        startElapsedMs: Long,
+        decision: PhysicalStormPeakDecision,
+        samplePhase: String,
+    ) {
+        val executor = stormPeakExecutor ?: return
+        val policy = stormPeakPolicy ?: return
+        if (!stormPeakInFlight.compareAndSet(false, true)) return
+        try {
+            executor.execute {
+                try {
+                    val line = stormPeakCapturer(application, startElapsedMs)
+                        .capture(decision.label, "peak", samplePhase, decision, policy.thresholdBytes)
+                    if ((line["failureCount"] as Int) == 0) stormPeakCompleted.incrementAndGet() else stormPeakFailed.incrementAndGet()
+                } catch (error: Exception) {
+                    stormPeakFailed.incrementAndGet()
+                } finally {
+                    stormPeakInFlight.set(false)
+                }
+            }
+        } catch (error: Exception) {
+            stormPeakInFlight.set(false)
+            stormPeakFailed.incrementAndGet()
+        }
+    }
+
+    /** The connected-idle baseline, on the capture thread, before the peak captures are armed. */
+    private fun captureStormPeakBaseline(application: MainApplication, startElapsedMs: Long): Map<String, Any?> {
+        val executor = checkNotNull(stormPeakExecutor) { "storm peak profile is not enabled" }
+        val policy = checkNotNull(stormPeakPolicy) { "storm peak profile is not enabled" }
+        check(stormPeakInFlight.compareAndSet(false, true)) { "a storm peak capture is in flight" }
+        val line = try {
+            executor.submit<Map<String, Any?>> {
+                stormPeakCapturer(application, startElapsedMs)
+                    .capture(STORM_PEAK_BASELINE_LABEL, "baseline", phase, null, policy.thresholdBytes)
+            }.get(120, TimeUnit.SECONDS)
+        } finally {
+            stormPeakInFlight.set(false)
+        }
+        if ((line["failureCount"] as Int) == 0) stormPeakCompleted.incrementAndGet() else stormPeakFailed.incrementAndGet()
+        policy.arm()
+        return line
+    }
+
+    /** Lets a capture in flight finish, then stops the capture thread. */
+    private fun drainStormPeakCaptures() {
+        val executor = stormPeakExecutor ?: return
+        executor.shutdown()
+        check(executor.awaitTermination(120, TimeUnit.SECONDS)) { "storm peak capture did not finish" }
     }
 
     /** After the consent step the app must hold Android's VPN consent, or the command fails now as vpn-consent-missing. */
@@ -1217,6 +1372,7 @@ class PhysicalLowbarSessionTest {
         require(argument.matches(Regex("[A-Za-z0-9._-]*"))) { "invalid physical command argument" }
         requireScopedHostedH1Command(hostedTransportPolicy, qualificationScope, verb, argument)
         requirePhysicalConnectStormCommand(connectStorm, verb, argument)
+        requirePhysicalStormPeakCommand(stormPeakLaunch != null, verb, argument)
         peerTimingEvidence.beginCommand()
         commandStartedAtMillis = SystemClock.elapsedRealtime()
         if (verb == "peer-connect" || verb == "peer-platform-connect") {
@@ -1250,7 +1406,18 @@ class PhysicalLowbarSessionTest {
                 false,
             )
             "probe" -> {
-                val address = peerEgressProbeWithTrafficProof(device)
+                // a failed probe is the app's failure: the session holds for finish
+                val address = try {
+                    peerEgressProbeWithTrafficProof(device)
+                } catch (error: InterruptedException) {
+                    throw error
+                } catch (error: PhysicalCommandFailure) {
+                    throw error
+                } catch (error: AssertionError) {
+                    throw PhysicalEgressProbeFailure(null, error)
+                } catch (error: Exception) {
+                    throw PhysicalEgressProbeFailure(null, error)
+                }
                 status(
                     id,
                     "complete",
@@ -1372,6 +1539,23 @@ class PhysicalLowbarSessionTest {
             }
             "snapshot" -> Unit
             "storm-sampler" -> if (argument == "start") startStormSampler(application, startElapsedMs) else stopStormSampler()
+            STORM_PEAK_CAPTURE_VERB -> {
+                diagnosticCommandCount.incrementAndGet()
+                val line = captureStormPeakBaseline(application, startElapsedMs)
+                status(id, "complete", application, startElapsedMs, JSONObject(physicalJsonText(line)))
+                return false
+            }
+            // The cellular precheck's HTTPS fetches, before the storm's first connect;
+            // every failure is in its row, and the command completes.
+            PHYSICAL_LINK_HTTPS_VERB -> {
+                val targets = physicalLinkHttpsTargets(
+                    runCatching { device.networkSpace?.apiUrl }.getOrNull(), BuildConfig.BRINGYOUR_BUNDLE_HOST_NAME,
+                )
+                val rows = physicalLinkHttpsProbe(targets, PhysicalLinkHttpsSockets, System::nanoTime)
+                status(id, "complete", application, startElapsedMs,
+                    JSONObject().put("linkHttps", org.json.JSONArray(physicalJsonText(rows))))
+                return false
+            }
             // Rebuild every window to the installed destination, as a user's reconnect does.
             "storm-reconnect" -> device.reconnect(checkNotNull(device.connectLocation) { "storm reconnect requires a destination" })
             "finish" -> {
@@ -1417,6 +1601,7 @@ class PhysicalLowbarSessionTest {
         diagnosticsFile.delete()
         summaryFile.delete()
         startupGoroutinesFile.delete()
+        clearPhysicalStormPeakFiles(acceptanceDir)
 
         val application = context.applicationContext as MainApplication
         val ledgerFailure = AtomicReference<Throwable?>()
@@ -1483,7 +1668,7 @@ class PhysicalLowbarSessionTest {
         stopped: AtomicBoolean,
         summary: SampleSummary,
         ledgerFailure: AtomicReference<Throwable?>,
-    ): PhysicalWaitTimeout? {
+    ): PhysicalCommandFailure? {
         memoryTeardown.ownerScopeEntered = true
         var device: DeviceLocal? = null
         var connectVc: ConnectViewController? = null
@@ -1577,6 +1762,13 @@ class PhysicalLowbarSessionTest {
     ) {
         fun attempt(stage: String, action: () -> Unit) {
             runCatching(action).onFailure { memoryTeardown.failures.add(stage) }
+        }
+        // no peak capture reads the device while its owner closes
+        stormPeakExecutor?.let { executor ->
+            if (!executor.isTerminated) attempt("storm-peak-capture-stop") {
+                executor.shutdownNow()
+                check(executor.awaitTermination(60, TimeUnit.SECONDS))
+            }
         }
         if (device != null) {
             attempt("observer-begin") { beginMemoryTeardown(device, activeCommandId) }

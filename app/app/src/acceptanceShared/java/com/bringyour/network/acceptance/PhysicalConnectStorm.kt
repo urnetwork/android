@@ -29,6 +29,9 @@ internal fun requirePhysicalConnectStormCommand(connectStorm: Boolean, verb: Str
         "storm-reconnect" -> require(connectStorm && argument.isEmpty()) {
             "storm reconnect requires the connect storm launch"
         }
+        PHYSICAL_LINK_HTTPS_VERB -> require(connectStorm && argument.isEmpty()) {
+            "link https requires the connect storm launch"
+        }
     }
 }
 
