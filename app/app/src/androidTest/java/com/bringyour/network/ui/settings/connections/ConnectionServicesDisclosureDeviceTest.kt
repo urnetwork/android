@@ -41,6 +41,7 @@ import androidx.test.platform.app.InstrumentationRegistry
 import androidx.test.uiautomator.UiDevice
 import com.bringyour.network.R
 import com.bringyour.network.sidecar.SidecarHostState
+import com.bringyour.network.sidecar.sessionHandles
 import com.bringyour.network.ui.components.LocalWindowLayout
 import com.bringyour.network.ui.components.rememberWindowLayout
 import com.bringyour.network.ui.theme.URNetworkTheme
@@ -289,7 +290,7 @@ class ConnectionServicesDisclosureDeviceTest {
                 scope = scope,
                 worker = Dispatchers.Default,
                 host = MutableStateFlow<SidecarHostState>(SidecarHostState.Online),
-                sidecars = MutableStateFlow<Any?>(Any()),
+                sidecars = MutableStateFlow<Any?>(Any()).sessionHandles { it },
                 gateOpen = MutableStateFlow(true),
                 signInChanges = emptyFlow(),
                 enrollmentChanges = emptyFlow(),
