@@ -211,6 +211,7 @@ class BetaAccessTest {
     @Test
     fun theCardAndLinkEvents() {
         val access = access()
+        access.beginPlanRead()!!(request)
         access.cardShown()
         // a tap counts only from a member, and ur.io/app is no beta link
         access.linkTapped(BetaLink(BetaLinkPlatform.APPLE, "https://testflight.example/join/abc"))
@@ -223,6 +224,19 @@ class BetaAccessTest {
             listOf(BetaEvent.CardShown, BetaEvent.LinkTapped("ios"), BetaEvent.LinkTapped("android")),
             sdk.events,
         )
+    }
+
+    @Test
+    fun aDelayedPresentationCountsOnlyACurrentRequestCard() {
+        val access = access()
+        access.beginPlanRead()!!(request)
+        sdk.network!!("n2")
+        access.cardShown()
+        access.beginPlanRead()!!(waiting)
+        access.cardShown()
+        member(access)
+        access.cardShown()
+        assertTrue(sdk.events.isEmpty())
     }
 
     @Test

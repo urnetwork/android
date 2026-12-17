@@ -337,8 +337,10 @@ class BetaScreenTest {
 
         assertFalse("off once the server took the leave", gate.open.value)
         assertEquals(1, planReads)
-        assertEquals(listOf<BetaEvent>(BetaEvent.Left(fromBeta = true)), sdk.events)
-        // nothing but the leave: no other call, and the switch's store untouched
+        // The account is out, so the request card is presented again.
+        compose.onNodeWithTag(BETA_REQUEST_TAG).assertExists()
+        assertEquals(listOf<BetaEvent>(BetaEvent.Left(fromBeta = true), BetaEvent.CardShown), sdk.events)
+        // Only the leave and its confirming plan read, with the switch's store untouched.
         assertEquals(0, sdk.otherCalls)
         assertEquals(0, store.touched)
     }

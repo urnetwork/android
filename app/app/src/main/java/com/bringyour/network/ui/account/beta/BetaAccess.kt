@@ -222,9 +222,9 @@ class BetaAccess(
         return true
     }
 
-    /** The card was presented (once per presentation). */
+    /** A presentation posted before a plan or account change can arrive late. */
     fun cardShown() {
-        if (testChannel) {
+        if (status.value.state.view == EarlyAccessView.REQUEST) {
             sdk.send(BetaEvent.CardShown)
         }
     }
