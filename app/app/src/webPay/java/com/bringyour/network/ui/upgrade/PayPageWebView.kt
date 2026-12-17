@@ -7,6 +7,7 @@ import android.webkit.WebChromeClient
 import android.webkit.WebResourceRequest
 import android.webkit.WebView
 import android.webkit.WebViewClient
+import com.bringyour.sdk.Sdk
 
 /**
  * The pay page's web view (PayPageDialog), and the windows it opens.
@@ -33,6 +34,17 @@ import android.webkit.WebViewClient
  * redirects (a payment method that leaves the page and comes back to it with
  * `complete=1`) stay top-level loads of the pay page itself, as before, and an
  * app's own link (a bank app's scheme) loads nowhere, as before.
+ *
+ * Every navigation, the page's and a window's, follows the sdk's pay web view
+ * rules (Sdk.payWebViewNavigationFor, sdk pay_web_view.go): the return url hands
+ * back only from a document on the pay pages' origin (never from a bank's page or
+ * any other page the view reached); the pay pages, Stripe and a payment step's own
+ * pages load; a link the reader follows off the pay page loads nowhere (the pay
+ * page never hands a page to another app: the tunnel leaves this app out, and the
+ * checkout stays in it); and no other scheme loads (file, content, data,
+ * javascript, intent, another app's link). There is no bridge into the app: no
+ * JavaScript interface or message listener, so no frame or page can speak for the
+ * payment; the page's return url is the only hand-back.
  */
 internal object PayPageWebView {
 
@@ -56,7 +68,7 @@ internal object PayPageWebView {
             }
         }
         configure(this, multipleWindows = true)
-        webViewClient = ReturnClient(returnUrl, returnOnce)
+        webViewClient = ReturnClient(returnUrl, returnOnce, window = false)
         webChromeClient = object : WebChromeClient() {
             override fun onCreateWindow(view: WebView, isDialog: Boolean, isUserGesture: Boolean, resultMsg: Message): Boolean {
                 // only a window the reader's tap opened
@@ -66,7 +78,7 @@ internal object PayPageWebView {
                 val transport = resultMsg.obj as? WebView.WebViewTransport ?: return false
                 val popup = WebView(view.context)
                 configure(popup, multipleWindows = false)
-                popup.webViewClient = ReturnClient(returnUrl, returnOnce)
+                popup.webViewClient = ReturnClient(returnUrl, returnOnce, window = true)
                 popup.webChromeClient = object : WebChromeClient() {
                     override fun onCloseWindow(window: WebView) {
                         onPopupClosed(window)
@@ -92,16 +104,38 @@ internal object PayPageWebView {
         }
     }
 
-    /** Hands control back when the page, or a window it opened, reaches the return url. */
-    private class ReturnClient(private val returnUrl: String, private val onReturn: () -> Unit) : WebViewClient() {
+    /**
+     * Hands control back when the page, or a window it opened, reaches the return url
+     * from the pay pages' own document, and holds every other navigation to the sdk's
+     * pay web view rules. [window] is a window the page opened (a bank's 3D Secure
+     * window): its pages are a payment step's own, so a tap there is never a link off
+     * the pay page.
+     */
+    private class ReturnClient(
+        private val returnUrl: String,
+        private val onReturn: () -> Unit,
+        private val window: Boolean,
+    ) : WebViewClient() {
         override fun shouldOverrideUrlLoading(view: WebView?, request: WebResourceRequest?): Boolean {
-            val url = request?.url ?: return false
-            if (url.toString().startsWith(returnUrl)) {
-                onReturn()
-                return true
+            val navigation = request ?: return true
+            val uri = navigation.url?.toString() ?: return true
+            // the document showing until this navigation commits; a frame's own
+            // navigation never speaks for the page
+            val document = if (navigation.isForMainFrame) view?.url ?: "" else ""
+            // a link the reader followed in the pay page: a tap, not a script's or
+            // the server's redirect
+            val userLink = !window && navigation.isForMainFrame && navigation.hasGesture() && !navigation.isRedirect
+            return when (Sdk.payWebViewNavigationFor(uri, document, userLink)) {
+                Sdk.PayWebViewNavigationLoad -> false
+                Sdk.PayWebViewNavigationHandBack -> {
+                    if (uri.startsWith(returnUrl)) {
+                        onReturn()
+                    }
+                    true
+                }
+                // off the pay page, or refused: loads nowhere
+                else -> true
             }
-            // the page stays on ur.io and Stripe's own frames
-            return false
         }
     }
 }
