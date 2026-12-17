@@ -2,6 +2,8 @@ package com.bringyour.network.ui.upgrade
 
 import androidx.annotation.StringRes
 import com.bringyour.network.R
+import com.bringyour.network.ui.shared.models.ApiFailure
+import com.bringyour.network.ui.shared.models.apiFailureCommonLineRes
 import com.bringyour.sdk.Sdk
 
 /**
@@ -31,10 +33,16 @@ sealed interface StripeSheetFailure {
  *   again) read the screen's own line, with nothing under it;
  * - any other code, or none from an older server, reads the screen's own line
  *   with the server's words under it;
- * - no answer reads the screen's own line alone, or that the service is busy
- *   when the server could not take the request (retry_shortly). A sheet whose
- *   outcome is unknown is safe to ask for again: nothing is charged until the
- *   person confirms (android audit AND-11).
+ * - no answer reads the line every screen shares for its kind
+ *   (apiFailureCommonLineRes): that the service is busy when the server could
+ *   not take the request (retry_shortly), or to sign in again when the sheet
+ *   was refused before it was sent (not_sent): the network credential it
+ *   needs was dropped after the server rejected it at a renewal, and every
+ *   retry is refused the same way until the person signs in again, as the
+ *   Windows and Linux apps and ur.io say. Any other kind reads the screen's
+ *   own line alone. A sheet whose outcome is unknown is safe to ask for
+ *   again: nothing is charged until the person confirms (android audit
+ *   AND-11).
  * `guest_sign_in_required` never gets here: it opens the add-sign-in sheet
  * (GuestAccount.purchaseRefusal). The non-Play flavors word a refused crypto
  * invoice start, and a card purchase the server refused when it was reported
@@ -78,10 +86,9 @@ object CheckoutRefusal {
     fun message(failure: StripeSheetFailure, screenLine: String, text: (Int) -> String): String =
         when (failure) {
             is StripeSheetFailure.Refused -> refusedMessage(failure.code, failure.words, screenLine, text)
-            is StripeSheetFailure.NoAnswer -> when (failure.errorKind) {
-                Sdk.ApiErrorKindRetryShortly -> text(R.string.api_error_busy)
-                else -> screenLine
-            }
+            // busy or sign in again by the sdk's kind, else the screen's line
+            is StripeSheetFailure.NoAnswer ->
+                apiFailureCommonLineRes(ApiFailure(failure.errorKind))?.let(text) ?: screenLine
         }
 
     /** The error text for a refusal: the server's [code] (empty when it sent none) and its [words]. */
