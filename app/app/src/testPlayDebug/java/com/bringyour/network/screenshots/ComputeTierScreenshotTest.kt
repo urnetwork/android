@@ -122,7 +122,11 @@ class ComputeTierScreenshotTest : ScreenshotTest() {
 
     @Test
     fun enclave() = capture("enclave") {
-        ComputeTierSheet(ComputePlanUi(plans, prompt = ComputePrompt("enclave")), actions, direct)
+        val card = ComputeEnclaveCard("a", "mail", "running", 2, "indexer", "cpu-1", "cathedral")
+        val month = ComputeReserveRow("a", period.endMs, 4_320_000_000, renew = true, open = true)
+        val balance = ComputeReservations(reserves = listOf(month))
+        val ui = ComputePlanUi(plans, balance, prompt = ComputePrompt("enclave"), cards = listOf(card))
+        ComputeTierSheet(ui, actions, direct)
     }
 
     @Test

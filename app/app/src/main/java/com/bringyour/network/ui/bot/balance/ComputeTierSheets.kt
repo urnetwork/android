@@ -425,10 +425,21 @@ private fun ComputeEnclaveChoice(ui: ComputePlanUi, plans: ComputePlans, indexer
         stringResource(if (indexer) R.string.cloud_kind_indexer_enclave else R.string.cloud_kind_agents_enclave),
         style = MaterialTheme.typography.titleLarge,
     )
-    if (ui.cards.isNotEmpty()) {
+    for (running in ui.cards.filter { it.running }) {
+        Card(Modifier.fillMaxWidth()) {
+            Column(Modifier.padding(12.dp)) {
+                Text(running.name + " · " + stringResource(R.string.programs_section_running))
+                running.reservedMonth(ui.reservations)?.let {
+                    Text(stringResource(R.string.compute_tier_reserved, date(it.endMs), money(it.left)))
+                }
+            }
+        }
+    }
+    val stopped = ui.cards.filter { it.restartable }
+    if (stopped.isNotEmpty()) {
         Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
             OutlinedButton(onClick = { selected = null }, enabled = !ui.busy && card != null) { Text(stringResource(R.string.create)) }
-            for (item in ui.cards) {
+            for (item in stopped) {
                 OutlinedButton(onClick = { selected = item }, enabled = !ui.busy && card != item) {
                     Text(stringResource(R.string.settings_calendar_start) + " · " + item.name)
                 }

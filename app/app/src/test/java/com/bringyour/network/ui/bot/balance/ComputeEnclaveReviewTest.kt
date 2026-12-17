@@ -17,6 +17,21 @@ class ComputeEnclaveReviewTest {
     }""".trimIndent()
 
     @Test
+    fun reservedUntilUsesOnlyTheRunningEnclavesOwnOpenMonth() {
+        val card = ComputeEnclaveCard("a", "mail-indexer", "running", 2, "indexer", "cpu-1", "cathedral")
+        val open = ComputeReserveRow("a", 1_798_156_800_000L, 4_320_000_000L, renew = false, open = true)
+        val other = open.copy(enclave = "b")
+        val closed = open.copy(open = false)
+        val balance = ComputeReservations(reserves = listOf(other, closed, open))
+        assertEquals(open, card.reservedMonth(balance))
+        assertFalse(card.restartable)
+        assertEquals(null, card.copy(state = "stopped").reservedMonth(balance))
+        assertEquals(null, card.copy(state = "unavailable").reservedMonth(balance))
+        assertEquals(null, card.reservedMonth(balance.copy(reserves = listOf(other, closed))))
+        assertEquals(null, card.reservedMonth(balance.copy(reserves = listOf(open, open))))
+    }
+
+    @Test
     fun createConfirmsTheEntireUnmodifiedPreviewIncludingTheReserve() {
         val review = prices.preview("mail-indexer", seller, indexer = true, reserve = true, card = null) { spec ->
             assertTrue(spec.contains(""""provider":"cathedral""""))

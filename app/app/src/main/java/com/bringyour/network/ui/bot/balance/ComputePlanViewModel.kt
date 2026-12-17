@@ -229,9 +229,15 @@ internal class ComputePlanViewModel @Inject constructor(
             val cards = if (sheet == "enclave" || sheet == "task") {
                 verify()
                 SidecarJson.decodeFromString<List<ComputeEnclaveCard>>(device.enclaves().list())
-                    .filter { it.restartable && it.indexer == (sheet == "enclave") }
+                    .filter { (it.restartable || it.running) && it.indexer == (sheet == "enclave") }
             } else emptyList()
-            copy(catalog = catalog, action = action, prompt = prompt.takeIf { it.sheet.isNotEmpty() },
+            val current = if (cards.any { it.running }) {
+                verify()
+                val balance = compute.balance()
+                check(ComputeJson.refusal(balance) == null)
+                SidecarJson.decodeFromString<ComputeReservations>(balance)
+            } else reservations
+            copy(catalog = catalog, reservations = current, action = action, prompt = prompt.takeIf { it.sheet.isNotEmpty() },
                 cards = cards, review = null, disclosure = null, disclosureOpened = false)
         }
     }

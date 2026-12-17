@@ -6,7 +6,7 @@ import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.encodeToString
 
-/** A stopped enclave's store is the source of its next role, shape and provider. */
+/** A saved enclave supplies the role, shape and provider. Only a verified live status can say Running. */
 @Serializable
 internal data class ComputeEnclaveCard(
     @SerialName("enclave_id") val id: String,
@@ -19,8 +19,17 @@ internal data class ComputeEnclaveCard(
     val keeper: String? = null,
 ) {
     val indexer get() = role == "indexer"
-    val restartable get() = state == "stopped" && incarnation in 1 until Long.MAX_VALUE &&
-        id.isNotBlank() && name.isNotBlank() && botSanitize(name) == name && role in setOf("indexer", "agents")
+    private val known get() = incarnation > 0 && id.isNotBlank() && name.isNotBlank() &&
+        botSanitize(name) == name && role in setOf("indexer", "agents")
+    val restartable get() = known && state == "stopped" && incarnation < Long.MAX_VALUE
+    val running get() = known && state == "running"
+
+    /** A closed or ambiguous reservation cannot justify a Reserved until date. */
+    fun reservedMonth(balance: ComputeReservations?): ComputeReserveRow? {
+        if (!running) return null
+        return balance?.reserves.orEmpty().singleOrNull { it.open && it.enclave == id }
+    }
+
     override fun toString() = "ComputeEnclaveCard"
 }
 
