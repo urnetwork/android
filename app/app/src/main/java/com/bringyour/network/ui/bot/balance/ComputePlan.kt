@@ -39,21 +39,29 @@ internal data class ComputeSeller(
     @SerialName("shape_id") val shape: String,
     val provider: String,
     @SerialName("hour_nano_usd") val hour: Long,
+    @SerialName("reserve_nano_usd") val reserve: Long,
+)
+
+/** The comparison page uses an average month. Launch holds cover exactly 30 days. */
+@Serializable
+internal data class ComputeShapePrice(
+    @SerialName("shape_id") val shape: String,
     @SerialName("month_nano_usd") val month: Long,
 )
 
 @Serializable
 internal data class ComputePrices(
     val credits: ComputeCreditLimits? = null,
-    val enclaves: List<ComputeSeller>? = null,
+    @SerialName("enclave_offers") val enclaves: List<ComputeSeller>? = null,
+    @SerialName("enclaves") val summary: List<ComputeShapePrice>? = null,
     @SerialName("storage_gb_month_nano_usd") val storage: Long = 0,
     @SerialName("search_nano_usd") val search: Long = 0,
 ) {
     /** A quote must agree with the full 30 days named on the approval. */
     fun sellers(shape: String): List<ComputeSeller> = enclaves.orEmpty().filter {
         it.shape == shape && it.provider.isNotBlank() && it.hour in 1..Long.MAX_VALUE / MONTH_HOURS &&
-            it.month == it.hour * MONTH_HOURS
-    }.sortedBy { it.month }
+            it.reserve == it.hour * MONTH_HOURS
+    }.sortedBy { it.reserve }
 
     private companion object {
         const val MONTH_HOURS = 30L * 24
@@ -63,6 +71,7 @@ internal data class ComputePrices(
 @Serializable
 internal data class ComputeRequestRow(
     @SerialName("member_id") val memberId: String,
+    @SerialName("requested_ms") val requestedMs: Long,
     val action: String,
     val plan: String,
 )
@@ -81,6 +90,21 @@ internal data class ComputePlans(
     val paid get() = period?.takeUnless { it.state == "ended" }
     val current get() = paid?.tier ?: networkPlan
     fun plan(name: String) = plans.singleOrNull { it.plan == name }
+
+    /** Opening a current request shows a plan. It cannot spend or confirm a purchase. */
+    fun review(row: ComputeRequestRow, distribution: String?): ComputePrompt? {
+        if (!mayBuy || row !in requests.orEmpty() || row.requestedMs <= 0 || row.memberId.isBlank()) return null
+        if (row.action !in setOf("model", "enclave", "search", "storage")) return null
+        if (row.plan == "credits") {
+            if (paid?.tier != "ultra") return null
+            return if (amounts(distribution, "card").isNotEmpty()) ComputePrompt("credits") else ComputePrompt("renewal", current)
+        }
+        val chosen = plan(row.plan) ?: return null
+        if (chosen.tier.isEmpty()) return null
+        if (paid == null) return ComputePrompt("tiers", chosen.tier)
+        if (chosen.monthNanoUsd <= (plan(current)?.monthNanoUsd ?: return null)) return null
+        return ComputePrompt("upgrade", chosen.tier)
+    }
 
     fun direct(distribution: String?) = mayBuy && salesOpen && buyDataLinkAllowed(distribution)
 

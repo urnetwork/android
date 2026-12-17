@@ -160,7 +160,7 @@ internal class ComputePlanViewModel @Inject constructor(
             } catch (cancelled: CancellationException) {
                 throw cancelled
             } catch (_: Exception) {
-                before.copy(failed = true)
+                before.copy(failed = true, catalog = before.catalog?.copy(requests = null))
             }
             if (serial != request) return@launch
             if (!current()) {
@@ -189,6 +189,22 @@ internal class ComputePlanViewModel @Inject constructor(
             val balance = compute.balance()
             check(ComputeJson.refusal(balance) == null)
             copy(catalog = plans, reservations = SidecarJson.decodeFromString<ComputeReservations>(balance))
+        }
+    }
+
+    /** Requests use the current signed-in role. A raised permission or another
+     * recipient's copy of a hint cannot supply a request. */
+    internal fun readRequests() {
+        if (ui.prompt != null) return
+        run { compute, _ -> copy(catalog = ComputePlans.decode(compute.tiers())) }
+    }
+
+    internal fun reviewRequest(row: ComputeRequestRow) {
+        if (ui.prompt != null) return
+        run { compute, _ ->
+            val fresh = ComputePlans.decode(compute.tiers())
+            val sheet = fresh.review(row, distribution)
+            copy(catalog = fresh, action = row.action, prompt = sheet)
         }
     }
 
@@ -304,7 +320,7 @@ internal class ComputePlanViewModel @Inject constructor(
             if (reserve) {
                 val balance = checkNotNull(readComputeBalance(compute.balance()))
                 verify()
-                if (balance.availableNanoUsd < seller.month) {
+                if (balance.availableNanoUsd < seller.reserve) {
                     val reason = ComputeReason("enclave", canBuy = fresh.direct(distribution), canLink = buyDataLinkAllowed(distribution))
                     val next = SidecarJson.decodeFromString<ComputePrompt>(compute.upsell(reason.encode()))
                     check(next.sheet.isNotEmpty())

@@ -77,6 +77,39 @@ class ComputePlanTest {
     }
 
     @Test
+    fun averageMonthNeverSubstitutesForTheThirtyDayReserve() {
+        val comparison = """
+            "enclaves":[{"shape_id":"cpu-1","provider":"cathedral","hour_nano_usd":6000000,"month_nano_usd":4380000000}],
+        """.trimIndent()
+        val offers = """
+            "enclave_offers":[
+                {"shape_id":"cpu-1","provider":"cathedral","hour_nano_usd":6000000,"reserve_nano_usd":4320000000},
+                {"shape_id":"cpu-1","provider":"hippius","hour_nano_usd":8000000,"reserve_nano_usd":5760000000}],
+        """.trimIndent()
+        fun prices(extra: String) = ComputePlans.decode(
+            tiers.replace(""""price_list":{""", """"price_list":{$comparison$extra"""),
+        ).prices
+        assertTrue(prices("").sellers("cpu-1").isEmpty())
+        val current = prices(offers)
+        assertEquals(4_380_000_000L, current.summary?.single()?.month)
+        assertEquals(listOf(4_320_000_000L, 5_760_000_000L), current.sellers("cpu-1").map { it.reserve })
+    }
+
+    @Test
+    fun onlyAnOutstandingRequestVisibleToTheCurrentPayerCanOpenAPlan() {
+        val request = ComputeRequestRow("member", 1_800_000_000_000, "model", "pro")
+        val plans = ComputePlans.decode(tiers).copy(requests = listOf(request))
+        assertEquals(ComputePrompt("tiers", "pro"), plans.review(request, direct))
+        assertNull(plans.copy(mayBuy = false).review(request, direct))
+        assertNull(plans.copy(requests = null).review(request, direct))
+        assertNull(plans.review(request.copy(requestedMs = request.requestedMs + 1), direct))
+        val covered = plans.copy(period = ComputePaidPeriod("pro", "active", "stripe", 1L))
+        assertNull(covered.review(request, direct))
+        val mini = plans.copy(period = ComputePaidPeriod("mini", "active", "stripe", 1L))
+        assertEquals(ComputePrompt("upgrade", "pro"), mini.review(request, direct))
+    }
+
+    @Test
     fun onlyACurrentEnrollmentReceivesPrompts() {
         assertEquals("enclave", computeEventAction("compute_needed", "enclave", 2, 2))
         assertNull(computeEventAction("compute_needed", "enclave", 1, 2))

@@ -267,7 +267,7 @@ private fun ComputeComparison(plans: ComputePlans) {
     if (plans.prices.storage > 0) {
         Text(stringResource(R.string.account_storage) + " · " + stringResource(R.string.compute_per_month, money(plans.prices.storage) + "/GB"))
     }
-    plans.prices.sellers("cpu-1").firstOrNull()?.let {
+    plans.prices.summary?.firstOrNull { it.shape == "cpu-1" }?.let {
         Text("cpu-1 · " + stringResource(R.string.compute_per_month, money(it.month)))
     }
 }
@@ -387,6 +387,31 @@ internal fun ComputePlanSummaryBody(
     }
 }
 
+/** Pending approvals also shows plan requests. Opening one reads the
+ * network's current inbox again and never approves a charge. */
+@Composable
+internal fun ComputeRequestInbox() {
+    val controller = LocalComputePlans.current ?: return
+    LifecycleResumeEffect(controller, controller.session) {
+        controller.readRequests()
+        onPauseOrDispose {}
+    }
+    val ui = controller.ui
+    if (ui.busy || ui.failed) return
+    val plans = ui.catalog ?: return
+    val rows = plans.requests.orEmpty().filter { plans.review(it, BuildConfig.BRINGYOUR_BUNDLE_DISTRIBUTION) != null }
+    if (rows.isEmpty()) return
+    Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Text(stringResource(R.string.bot_work_needs_you, rows.size), style = MaterialTheme.typography.titleMedium)
+        for (row in rows) {
+            OutlinedButton(onClick = { controller.reviewRequest(row) }, modifier = Modifier.fillMaxWidth()) {
+                Text(row.memberId + " · " + actionTitle(row.action) + " · " +
+                    (plans.plan(row.plan)?.name ?: stringResource(R.string.compute_add_credit)))
+            }
+        }
+    }
+}
+
 /** T2 and T3 use saved terms for a restart. B10 always uses cpu-1. */
 @Composable
 private fun ComputeEnclaveChoice(ui: ComputePlanUi, plans: ComputePlans, indexer: Boolean, actions: ComputePlanActions) {
@@ -447,8 +472,8 @@ internal fun ComputeEnclaveQuote(
             RadioButton(row == seller, onClick = null)
             Column(Modifier.padding(8.dp)) {
                 Text(row.provider + " · " + money(row.hour) + "/h")
-                if (row.month > offers.first().month) {
-                    Text(stringResource(R.string.compute_tier_more, money(row.month - offers.first().month)))
+                if (row.reserve > offers.first().reserve) {
+                    Text(stringResource(R.string.compute_tier_more, money(row.reserve - offers.first().reserve)))
                 }
             }
         }
@@ -459,7 +484,7 @@ internal fun ComputeEnclaveQuote(
         return
     }
     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-        Text(stringResource(R.string.compute_tier_reserve, money(quote.month)), Modifier.weight(1f))
+        Text(stringResource(R.string.compute_tier_reserve, money(quote.reserve)), Modifier.weight(1f))
         Switch(reserve, onCheckedChange = { reserve = it })
     }
     Text(stringResource(R.string.compute_tier_return))

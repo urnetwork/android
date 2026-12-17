@@ -97,7 +97,7 @@ internal fun ComputePrices.preview(
     val terms = SidecarJson.decodeFromString<ComputeReviewReply>(original).review
     check(terms.id.isNotBlank() && terms.name == name && terms.shape == seller.shape && terms.role == role)
     check(terms.provider == seller.provider && terms.hour == seller.hour && terms.version > 0)
-    check(terms.reserve == reserve && terms.amount == if (reserve) seller.month else 0L)
+    check(terms.reserve == reserve && terms.amount == if (reserve) seller.reserve else 0L)
     check(terms.keeper == (card?.keeper != null) && terms.egress.isNotBlank())
     if (card == null) check(terms.incarnation == 1L && terms.egress == "auto")
     else check(terms.incarnation == card.incarnation + 1 && terms.id == card.id)

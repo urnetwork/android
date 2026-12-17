@@ -28,6 +28,7 @@ import com.bringyour.network.ui.bot.balance.ComputeReservations
 import com.bringyour.network.ui.bot.balance.ComputeReserveRow
 import com.bringyour.network.ui.bot.balance.ComputeRetention
 import com.bringyour.network.ui.bot.balance.ComputeSeller
+import com.bringyour.network.ui.bot.balance.ComputeShapePrice
 import com.bringyour.network.ui.bot.balance.ComputeStorageEstimate
 import com.bringyour.network.ui.bot.balance.ComputeSuggestion
 import com.bringyour.network.ui.bot.balance.ComputeSuggestionCard
@@ -54,9 +55,10 @@ class ComputeTierScreenshotTest : ScreenshotTest() {
         "community",
         ComputePrices(
             credits = ComputeCreditLimits(5_000_000_000, 5_000_000_000, 500_000_000_000, 5_000_000_000, 100_000_000_000),
+            summary = listOf(ComputeShapePrice("cpu-1", 4_380_000_000)),
             enclaves = listOf(
                 ComputeSeller("cpu-1", "cathedral", 6_000_000, 4_320_000_000),
-                ComputeSeller("cpu-1", "hippius", 7_500_000, 5_400_000_000),
+                ComputeSeller("cpu-1", "hippius", 8_000_000, 5_760_000_000),
             ),
         ),
         salesOpen = true,
@@ -130,7 +132,7 @@ class ComputeTierScreenshotTest : ScreenshotTest() {
 
     @Test
     fun estimate() = capture("estimate") {
-        val estimate = ComputeStorageEstimate(1_972_602_740, 4_000_000_000)
+        val estimate = ComputeStorageEstimate(1_972_602_740, 2_000_000_000)
         ComputeTierSheet(ComputePlanUi(plans, prompt = ComputePrompt("storage"), estimate = estimate), actions, direct)
     }
 
