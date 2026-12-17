@@ -15,9 +15,9 @@ import androidx.compose.ui.unit.dp
 import com.bringyour.network.R
 import com.bringyour.network.ui.components.ButtonStyle
 import com.bringyour.network.ui.components.URButton
-import com.bringyour.network.ui.theme.Black
 import com.bringyour.network.ui.theme.URNetworkTheme
-import com.bringyour.network.ui.theme.Yellow
+import com.bringyour.network.ui.theme.InkOnBright
+import com.bringyour.network.ui.theme.OverlayYellow
 
 /**
  * This overlay is deprecated
@@ -32,12 +32,12 @@ fun TransferSubmittedOverlay(
         bgImageResourceId = R.drawable.overlay_transfer_submitted_bg
     ) {
         OverlayContent(
-            backgroundColor = Yellow,
+            backgroundColor = OverlayYellow,
         ) {
             Text(
                 stringResource(id = R.string.transfer_submitted),
                 style = MaterialTheme.typography.headlineLarge,
-                color = Black
+                color = InkOnBright
             )
     
             Spacer(modifier = Modifier.height(24.dp))
@@ -45,7 +45,7 @@ fun TransferSubmittedOverlay(
             Text(
                 stringResource(id = R.string.transfer_submitted_details),
                 style = MaterialTheme.typography.bodyLarge,
-                color = Black
+                color = InkOnBright
             )
 
             Spacer(modifier = Modifier.height(128.dp))
@@ -55,7 +55,7 @@ fun TransferSubmittedOverlay(
                     onDismiss()
                 },
                 style = ButtonStyle.OUTLINE,
-                borderColor = Black
+                borderColor = InkOnBright
             ) { buttonTextStyle ->
                 Row(
                     modifier = Modifier.fillMaxWidth(),
@@ -64,7 +64,7 @@ fun TransferSubmittedOverlay(
                     Text(
                         stringResource(id = R.string.close),
                         style = buttonTextStyle,
-                        color = Black
+                        color = InkOnBright
                     )
                 }
             }

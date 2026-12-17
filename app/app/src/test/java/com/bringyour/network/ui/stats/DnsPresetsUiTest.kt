@@ -263,9 +263,9 @@ class DnsPresetsUiTest {
         val viewModel = source("DnsSettingsViewModel.kt")
         assertTrue(viewModel, viewModel.contains("statusPresetId = resolverStatus?.presetId,"))
         assertTrue(viewModel, viewModel.contains("status = statusUi(sdkSettings, device?.dnsResolverStatus, nextSelection?.presetId)"))
-        val poll = viewModel.substring(viewModel.indexOf("    fun refreshBlockedCount() {"))
+        val poll = viewModel.substring(viewModel.indexOf("    private fun readStatus(): DnsStatusUi {"))
             .substringBefore("\n    }\n")
-        assertTrue(poll, poll.contains("statusUi(currentSdkSettings(), device?.dnsResolverStatus, selection?.presetId)"))
+        assertTrue(poll, poll.contains("statusUi(currentSdkSettings(), device?.dnsResolverStatus, selectionPresetId)"))
         assertFalse(viewModel, viewModel.contains(".dnsBlockedCount"))
     }
 }

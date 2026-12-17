@@ -37,6 +37,7 @@ import androidx.compose.ui.unit.dp
 import com.bringyour.network.R
 import com.bringyour.network.ui.components.FoldSafeAlertDialog
 import com.bringyour.network.ui.theme.TextMuted
+import com.bringyour.network.ui.theme.TextPrimary
 import java.util.Locale
 
 /*
@@ -142,7 +143,7 @@ private fun AppLanguageSettingsRowWithLocaleManager() {
         Text(
             stringResource(id = R.string.app_language),
             style = MaterialTheme.typography.bodyMedium,
-            color = Color.White
+            color = TextPrimary
         )
         Spacer(modifier = Modifier.width(16.dp))
         Text(

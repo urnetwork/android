@@ -139,7 +139,8 @@ object PlanPresentations {
         storeWelcomeFirstYear: StorePrice? = null,
     ): PlanPresentation = build(
         tier = tier?.let { TierInput(it.name ?: "", it.yearlyUsd, it.monthlyUsd, it.currency ?: "") },
-        offer = offer?.takeIf { it.isActive }?.let {
+        // the sdk decides: active on the server, not redeemed, and not past its expiry
+        offer = offer?.takeIf { it.isRedeemable }?.let {
             OfferInput(
                 firstYearUsd = it.firstYearUsd,
                 percentOff = it.percentOff.toInt(),

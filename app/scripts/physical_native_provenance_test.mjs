@@ -203,12 +203,14 @@ test("native CLI requires complete explicit before/after/build context; metadata
 });
 
 test("native writer allowlists Android explicitly without permitting numeric or aliased profile overrides", () => {
-  for (const profile of ["android", "ios-memory-audit-v1", "ios-memory-audit-v2"]) {
+  for (const profile of ["android", "ios-memory-audit-v1", "ios-memory-audit-v2", "ios-memory-audit-v3", "ios-memory-audit-v4",
+    "ios-memory-audit-v5"]) {
     assert.deepEqual(nativeWriterArguments("fixture-build", 0, profile, 1), [":app:buildSdkAcceptance",
       "--no-daemon", "-Pkotlin.compiler.execution.strategy=in-process", "--max-workers", "1",
       "-PurnetworkAcceptanceBuildId=fixture-build", `-PurnetworkMemoryProfile=${profile}`, "-PurnetworkMemoryProfileRateBytes=0"]);
   }
-  for (const profile of [undefined, null, "", "normalAndroid", "67108864", ["android"], "android -PurnetworkMemoryLimitBytes=1"]) {
+  for (const profile of [undefined, null, "", "normalAndroid", "67108864", ["android"], "android -PurnetworkMemoryLimitBytes=1",
+    "ios-memory-audit-v6"]) {
     assert.throws(() => nativeWriterArguments("fixture-build", 0, profile, 1), /explicit-native-writer-profile-required/);
   }
 });

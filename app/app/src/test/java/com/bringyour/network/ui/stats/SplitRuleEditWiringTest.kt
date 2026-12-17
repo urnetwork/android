@@ -46,8 +46,8 @@ class SplitRuleEditWiringTest {
         }
         val editOverrides = function(viewModel, "    private fun editOverrides(")
         assertTrue(editOverrides, editOverrides.contains("deviceManager.editBlockActionOverridesInBackground("))
-        // the rules are read again once the edit is made
-        assertTrue(editOverrides, editOverrides.contains("updateOverrides()"))
+        // the rules are read again, off the main thread, once the edit is made
+        assertTrue(editOverrides, editOverrides.contains("overridesSnapshot.request()"))
     }
 
     @Test

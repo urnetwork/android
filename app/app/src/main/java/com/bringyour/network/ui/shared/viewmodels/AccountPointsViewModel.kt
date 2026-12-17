@@ -4,9 +4,13 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.bringyour.network.DeviceManager
 import com.bringyour.network.ui.shared.models.SectionLoad
-import com.bringyour.network.ui.shared.models.accountPointsLoadAfterFetch
-import com.bringyour.sdk.AccountPoint
+import com.bringyour.network.ui.shared.models.accountPointsSectionLoad
+import com.bringyour.sdk.AccountPointsSnapshot
+import com.bringyour.sdk.AccountPointsSums
+import com.bringyour.sdk.AccountPointsViewController
+import com.bringyour.sdk.Api
 import com.bringyour.sdk.Sdk
+import com.bringyour.sdk.Sub
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -14,6 +18,15 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
+/**
+ * The account points the Earnings and Refer screens show, the sdk's
+ * AccountPointsViewController's (owner, 2026-12-08, through the coordinator:
+ * Android moves onto the controller and makes no points request of its own).
+ * The controller reads the points (Refresh: the load, a reload and the
+ * retry), sums them by event, and keeps a load state in which a failed reload
+ * keeps the points shown; this draws its snapshots. One controller per api:
+ * a new device's api opens a new one.
+ */
 @HiltViewModel
 class AccountPointsViewModel
 @Inject
@@ -21,8 +34,10 @@ constructor(
         deviceManager: DeviceManager,
 ) : ViewModel() {
 
-    private val _accountPoints = MutableStateFlow<List<AccountPoint>>(emptyList())
-    val accountPoints: StateFlow<List<AccountPoint>> = _accountPoints.asStateFlow()
+    // the sdk's controller, the api it was opened on, and its listener's subscription
+    private var controller: AccountPointsViewController? = null
+    private var controllerApi: Api? = null
+    private var controllerSub: Sub? = null
 
     private val _totalAccountPoints = MutableStateFlow<Double>(0.0)
     val totalAccountPoints: StateFlow<Double> = _totalAccountPoints.asStateFlow()
@@ -46,88 +61,70 @@ constructor(
     private val _pointsLoaded = MutableStateFlow(false)
     val pointsLoaded: StateFlow<Boolean> = _pointsLoaded.asStateFlow()
 
-    // a failed fetch is an error with Try again, not 0 points; a failed refresh keeps the points shown
-    private fun settle(failed: Boolean) {
-        val load = accountPointsLoadAfterFetch(
-            failed = failed,
-            loadedBefore = _pointsLoad.value == SectionLoad.Loaded,
-        )
-        _pointsLoad.value = load
-        _pointsLoaded.value = load != SectionLoad.Loading
+    // draws a snapshot of the controller's
+    private fun draw(snapshot: AccountPointsSnapshot) {
+        _totalAccountPoints.value = snapshot.net
+        _payoutPoints.value = snapshot.payout
+        _referralPoints.value = snapshot.linkedAccount
+        _multiplierPoints.value = snapshot.multiplier
+        _reliabilityPoints.value = snapshot.reliability
+        _pointsLoad.value = accountPointsSectionLoad(snapshot.loadState)
+        _pointsLoaded.value = snapshot.loadState != Sdk.AccountPointsLoadLoading
+    }
+
+    // the controller on this api, opened on it when it is a new one
+    private fun controllerFor(api: Api): AccountPointsViewController {
+        controller?.let { if (controllerApi === api) return it }
+        close()
+        val opened = api.openAccountPointsViewController()
+        controller = opened
+        controllerApi = api
+        // on an sdk thread: drawn on the main thread, while it is still the controller
+        controllerSub = opened.addSnapshotListener { snapshot ->
+            viewModelScope.launch {
+                if (controller === opened) draw(snapshot)
+            }
+        }
+        // a listener hears only later changes: the state now
+        draw(opened.snapshot)
+        return opened
+    }
+
+    private fun close() {
+        controllerSub?.close()
+        controllerSub = null
+        controller?.close()
+        controller = null
+        controllerApi = null
     }
 
     val fetchAccountPoints: () -> Unit = fetchAccountPoints@{
-        _pointsLoad.value = SectionLoad.retrying(_pointsLoad.value)
         val api = deviceManager.device?.api
         if (api == null) {
-            // no device yet: the spinner used to stay up for good
-            settle(failed = true)
+            // no device yet: nothing can be read, so no spinner for good
+            close()
+            _pointsLoad.value = SectionLoad.Failed
+            _pointsLoaded.value = true
             return@fetchAccountPoints
         }
-        api.getAccountPoints { result, error ->
-            if (error != null || result == null) {
-                viewModelScope.launch {
-                    settle(failed = true)
-                }
-                return@getAccountPoints
-            }
-
-            val n = result.accountPoints?.len() ?: 0
-
-            val accountPoints = mutableListOf<AccountPoint>()
-            var totalAccountPoints = 0.0
-            var payoutPoints = 0.0
-            var referralPoints = 0.0
-            var multiplierPoints = 0.0
-            var reliabilityPoints = 0.0
-
-            for (i in 0 until n) {
-
-                val accountPoint = result.accountPoints.get(i)
-                accountPoints.add(accountPoint)
-
-                val pointValue = Sdk.nanoPointsToPoints(accountPoint.pointValue)
-
-                totalAccountPoints += pointValue
-
-                val event = AccountPointEvent.fromString(accountPoint.event)
-                if (event != null) {
-
-                    when (event) {
-                        AccountPointEvent.PAYOUT -> payoutPoints += pointValue
-                        AccountPointEvent.PAYOUT_LINKED_ACCOUNT -> referralPoints += pointValue
-                        AccountPointEvent.PAYOUT_MULTIPLIER -> multiplierPoints += pointValue
-                        AccountPointEvent.PAYOUT_RELIABILITY -> reliabilityPoints += pointValue
-                    }
-                }
-            }
-
-            viewModelScope.launch {
-                _accountPoints.value = accountPoints
-                _totalAccountPoints.value = totalAccountPoints
-                _payoutPoints.value = payoutPoints
-                _referralPoints.value = referralPoints
-                _multiplierPoints.value = multiplierPoints
-                _reliabilityPoints.value = reliabilityPoints
-                settle(failed = false)
-            }
-        }
+        controllerFor(api).refresh()
     }
 
+    // a payment's points by event, the controller's; none for an id that does not parse
+    private fun paymentSums(id: String): AccountPointsSums? =
+        controller?.let { c -> runCatching { c.getPaymentPoints(Sdk.parseId(id)) }.getOrNull() }
+
     val getTotalPointsByPaymentId: (String) -> Double = { id ->
-        _accountPoints.value
-            .filter { ap ->
-                ap.accountPaymentId.toString() == id
-            }
-            .sumOf { accountPoint -> Sdk.nanoPointsToPoints(accountPoint.pointValue) }
+        paymentSums(id)?.net ?: 0.0
     }
 
     val getPayoutEventPointsByPaymentId: (String, AccountPointEvent) -> Double = { id, event ->
-        _accountPoints.value
-            .filter { ap ->
-                ap.accountPaymentId.toString() == id && AccountPointEvent.fromString(ap.event) == event
-            }
-            .sumOf { accountPoint -> Sdk.nanoPointsToPoints(accountPoint.pointValue) }
+        paymentSums(id)?.let(event.points) ?: 0.0
+    }
+
+    override fun onCleared() {
+        close()
+        super.onCleared()
     }
 
     init {
@@ -135,21 +132,10 @@ constructor(
     }
 }
 
-enum class AccountPointEvent {
-    PAYOUT,
-    PAYOUT_LINKED_ACCOUNT,
-    PAYOUT_MULTIPLIER,
-    PAYOUT_RELIABILITY;
-
-    companion object {
-        fun fromString(value: String): AccountPointEvent? {
-            return when (value.uppercase()) {
-                "PAYOUT" -> PAYOUT
-                "PAYOUT_LINKED_ACCOUNT" -> PAYOUT_LINKED_ACCOUNT
-                "PAYOUT_MULTIPLIER" -> PAYOUT_MULTIPLIER
-                "PAYOUT_RELIABILITY" -> PAYOUT_RELIABILITY
-                else -> null
-            }
-        }
-    }
+/** The events the server records points for, each with its sum of the sdk's. */
+enum class AccountPointEvent(val points: (AccountPointsSums) -> Double) {
+    PAYOUT({ it.payout }),
+    PAYOUT_LINKED_ACCOUNT({ it.linkedAccount }),
+    PAYOUT_MULTIPLIER({ it.multiplier }),
+    PAYOUT_RELIABILITY({ it.reliability }),
 }

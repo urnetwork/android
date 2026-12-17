@@ -52,16 +52,18 @@ import com.bringyour.network.ui.leaderboard.rememberProtocolText
 import com.bringyour.network.ui.theme.Amber
 import com.bringyour.network.ui.theme.BlueLight
 import com.bringyour.network.ui.theme.BlueMedium
-import com.bringyour.network.ui.theme.Black
 import com.bringyour.network.ui.theme.HeadingLargeCondensed
 import com.bringyour.network.ui.theme.MainBorderBase
 import com.bringyour.network.ui.theme.MainTintedBackgroundBase
 import com.bringyour.network.ui.theme.ReferralGold
 import com.bringyour.network.ui.theme.ReferralGoldInk
-import com.bringyour.network.ui.theme.ReferralGoldLight
 import com.bringyour.network.ui.theme.ReferralGoldPale
 import com.bringyour.network.ui.theme.TextMuted
 import com.bringyour.network.ui.theme.URNetworkTheme
+import com.bringyour.network.ui.theme.PageBackground
+import com.bringyour.network.ui.theme.ReferralGoldText
+import com.bringyour.network.ui.theme.ReferralGoldStrongText
+import com.bringyour.network.ui.theme.TextPrimary
 
 // the ur.io route that walks a qualifying network through claiming a head spot
 const val TOP200_URL = "https://ur.io/app/account/top200"
@@ -96,7 +98,7 @@ fun Top200Tile(
             )
             .clip(shape)
             .drawBehind {
-                drawRect(Black)
+                drawRect(PageBackground)
                 drawRect(ReferralGold.copy(alpha = 0.05f))
                 drawRect(
                     brush = Brush.radialGradient(
@@ -124,7 +126,7 @@ fun Top200Tile(
             Text(
                 stringResource(id = R.string.earnings_top200_body),
                 style = MaterialTheme.typography.bodyMedium,
-                color = Color.White.copy(alpha = 0.85f)
+                color = TextPrimary.copy(alpha = 0.85f)
             )
 
             Spacer(modifier = Modifier.height(16.dp))
@@ -239,7 +241,7 @@ private fun Top200Heading(
                 letterSpacing = 1.5.sp,
                 fontWeight = FontWeight.Bold
             ),
-            color = ReferralGold
+            color = ReferralGoldStrongText
         )
         label?.let { ProtocolLabelChip(label = it) }
     }
@@ -260,7 +262,7 @@ private fun Top200Position(
         Text(
             protocolPositionText(position, text),
             style = HeadingLargeCondensed,
-            color = Color.White
+            color = TextPrimary
         )
         Text(
             top200ProjectedText(margin, text),
@@ -300,7 +302,7 @@ private fun Top200FleetLine(
             Text(
                 protocolValidatorRankText(rank, of, text),
                 style = MaterialTheme.typography.bodyMedium,
-                color = Color.White,
+                color = TextPrimary,
             )
         }
         fleet.selected?.let { ProtocolSelectedChip(selected = it) }
@@ -313,7 +315,7 @@ private fun ClaimingSoonNote() {
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .background(Black.copy(alpha = 0.4f), RoundedCornerShape(10.dp))
+            .background(PageBackground.copy(alpha = 0.4f), RoundedCornerShape(10.dp))
             .border(1.dp, MainBorderBase, RoundedCornerShape(10.dp))
             .padding(12.dp)
             .semantics(mergeDescendants = true) {},
@@ -331,7 +333,7 @@ private fun ClaimingSoonNote() {
                 stringResource(id = R.string.earnings_top200_claiming_soon),
                 style = MaterialTheme.typography.bodyMedium,
                 fontWeight = FontWeight.Bold,
-                color = Color.White,
+                color = TextPrimary,
             )
             Text(
                 stringResource(id = R.string.earnings_top200_claiming_soon_body),
@@ -376,7 +378,7 @@ private fun SignFleetBindingButton(
         Text(
             stringResource(id = R.string.top200_sign_binding),
             style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Bold),
-            color = ReferralGoldLight
+            color = ReferralGoldText
         )
     }
 }

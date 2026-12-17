@@ -41,15 +41,15 @@ import com.bringyour.network.ui.connect.ExtenderRingGeometry
 import com.bringyour.network.ui.connect.drawExtenderDot
 import com.bringyour.network.ui.connect.extenderRingGeometry
 import com.bringyour.network.ui.components.focusRing
-import com.bringyour.network.ui.theme.Black
-import com.bringyour.network.ui.theme.OffWhite
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import com.bringyour.network.ui.theme.PageBackground
+import com.bringyour.network.ui.theme.GlobeGraticule
+import com.bringyour.network.ui.theme.TextOnBackground
 
 // visual constants, matching the /ip globe on ur.io (see PROVIDERLOCATIONS.md
 // "ur.io /ip globe"). All lengths are in the 600-unit virtual space.
-private val GRATICULE_COLOR = Color(0xCC, 0xCC, 0xCC, 0x60)
 private const val LAND_STROKE_WIDTH = 0.3f
 private const val GRATICULE_STROKE_WIDTH = 0.5f
 private const val DOT_RADIUS = 7f
@@ -341,7 +341,7 @@ fun ProviderGlobe(
 
         // the sphere
         drawCircle(
-            color = Black,
+            color = PageBackground,
             radius = currentScale * unit,
             center = Offset(size.width / 2f, size.height / 2f),
         )
@@ -371,10 +371,10 @@ fun ProviderGlobe(
                 }
                 if (anyVisible) {
                     path.close()
-                    drawPath(path, color = OffWhite)
+                    drawPath(path, color = TextOnBackground)
                     drawPath(
                         path,
-                        color = Black,
+                        color = PageBackground,
                         style = Stroke(width = LAND_STROKE_WIDTH * unit),
                     )
                 }
@@ -473,7 +473,7 @@ private fun DrawScope.drawPolyline(
         val point = GlobeGeometry.project(line[i], line[i + 1], lambda, phi, scale)
         if (point == null) {
             path?.let {
-                drawPath(it, color = GRATICULE_COLOR, style = Stroke(width = GRATICULE_STROKE_WIDTH * unit))
+                drawPath(it, color = GlobeGraticule, style = Stroke(width = GRATICULE_STROKE_WIDTH * unit))
             }
             path = null
         } else {
@@ -487,7 +487,7 @@ private fun DrawScope.drawPolyline(
         i += 2
     }
     path?.let {
-        drawPath(it, color = GRATICULE_COLOR, style = Stroke(width = GRATICULE_STROKE_WIDTH * unit))
+        drawPath(it, color = GlobeGraticule, style = Stroke(width = GRATICULE_STROKE_WIDTH * unit))
     }
 }
 

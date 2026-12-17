@@ -21,6 +21,7 @@ import com.bringyour.network.ui.components.URDialog
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import com.bringyour.network.ui.theme.TextPrimary
 
 /*
  * The payout key outside Earnings (apple/BTEASY.md, Edge cases): a sign out
@@ -103,13 +104,13 @@ fun BittensorKeySignOutDialog(
             Text(
                 stringResource(id = R.string.bittensor_key_sign_out_title_2),
                 style = MaterialTheme.typography.headlineSmall,
-                color = Color.White
+                color = TextPrimary
             )
             Spacer(modifier = Modifier.height(8.dp))
             Text(
                 stringResource(id = R.string.bittensor_key_sign_out_message_2),
                 style = MaterialTheme.typography.bodyMedium,
-                color = Color.White
+                color = TextPrimary
             )
             Spacer(modifier = Modifier.height(16.dp))
             URButton(

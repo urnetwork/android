@@ -227,7 +227,7 @@ class TouchTargetTest : ScreenshotTest() {
             overrideId = null,
             byteCount = 2048L,
             safetyRule = true,
-            routeLocalOverridable = true,
+            offersRouteLocal = true,
         )
         show {
             Column {

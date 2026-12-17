@@ -36,9 +36,9 @@ import com.bringyour.network.ui.components.URButton
 import com.bringyour.network.ui.components.URDialog
 import com.bringyour.network.ui.shared.viewmodels.PostQuantumIdentityViewModel
 import com.bringyour.network.ui.shared.viewmodels.ProviderIdentityRowUi
-import com.bringyour.network.ui.shared.viewmodels.formatIdentityKeyHashForShare
 import com.bringyour.network.ui.theme.TextMuted
-import com.bringyour.sdk.Sdk
+import com.bringyour.network.ui.theme.TextPrimary
+import com.bringyour.network.ui.theme.labelOnButtonBlue
 import java.io.File
 
 /**
@@ -47,11 +47,17 @@ import java.io.File
  * screenshot — the identicon + hash + id are the complete side-channel
  * verification payload, like a QR code dialog. The share affordance shares
  * the canonical identicon png together with the hash and client id as text.
+ *
+ * `shareIdenticon` and `sharePng` are the view model's (the controller's
+ * raster, rendered and decoded off the main thread): Share waits for the
+ * raster, and sends the png the controller rendered rather than rendering on
+ * the main thread.
  */
 @Composable
 fun PostQuantumIdentityShareDialog(
     row: ProviderIdentityRowUi,
     shareIdenticon: ImageBitmap?,
+    sharePng: () -> ByteArray?,
     onDismiss: () -> Unit,
 ) {
 
@@ -96,13 +102,13 @@ fun PostQuantumIdentityShareDialog(
                 // the full grouped hash: the share dialog is for reading and
                 // screenshots, so nothing is truncated
                 Text(
-                    formatIdentityKeyHashForShare(row.publicKeyHash),
+                    row.groupedHash,
                     style = TextStyle(
                         fontSize = 15.sp,
                         fontWeight = FontWeight.Medium,
                         fontFamily = FontFamily.Monospace
                     ),
-                    color = Color.White,
+                    color = TextPrimary,
                     textAlign = TextAlign.Center,
                     modifier = Modifier.fillMaxWidth()
                 )
@@ -124,8 +130,12 @@ fun PostQuantumIdentityShareDialog(
 
                 URButton(
                     onClick = {
-                        sharePostQuantumIdentity(context, row)
-                    }
+                        sharePng()?.let { png ->
+                            sharePostQuantumIdentity(context, row, png)
+                        }
+                    },
+                    // the png is rendered once the raster shows
+                    enabled = shareIdenticon != null
                 ) { buttonTextStyle ->
                     Row(
                         verticalAlignment = Alignment.CenterVertically
@@ -133,7 +143,7 @@ fun PostQuantumIdentityShareDialog(
                         Icon(
                             imageVector = Icons.Filled.Share,
                             contentDescription = null,
-                            tint = Color.White,
+                            tint = labelOnButtonBlue(buttonTextStyle),
                             modifier = Modifier.size(18.dp)
                         )
                         Spacer(modifier = Modifier.width(8.dp))
@@ -149,21 +159,16 @@ fun PostQuantumIdentityShareDialog(
 }
 
 /**
- * ACTION_SEND chooser payload: the canonical identicon png rendered from the
- * raw public identity key at share size — the same bytes every platform
- * produces for this key, so shared icons compare exactly — with the full
- * hash and client id riding along as text.
+ * ACTION_SEND chooser payload: the canonical identicon png of the raw public
+ * identity key at share size (`png`, the controller's raster) — the same bytes
+ * every platform produces for this key, so shared icons compare exactly —
+ * with the full hash and client id riding along as text.
  */
-private fun sharePostQuantumIdentity(context: Context, row: ProviderIdentityRowUi) {
+private fun sharePostQuantumIdentity(context: Context, row: ProviderIdentityRowUi, png: ByteArray) {
     try {
-        val png = Sdk.renderIdenticonPng(
-            row.publicKey,
-            (PostQuantumIdentityViewModel.SHARE_IDENTICON_SIZE * 2).toLong()
-        ) ?: return
-
         val shareDir = File(context.cacheDir, "share")
         shareDir.mkdirs()
-        val file = File(shareDir, "post_quantum_identity.png")
+        val file = File(shareDir, "identity_key.png")
         file.writeBytes(png)
 
         val uri = FileProvider.getUriForFile(
@@ -184,6 +189,6 @@ private fun sharePostQuantumIdentity(context: Context, row: ProviderIdentityRowU
             )
         )
     } catch (e: Exception) {
-        // identicon render or file write failed; nothing to share
+        // file write failed; nothing to share
     }
 }

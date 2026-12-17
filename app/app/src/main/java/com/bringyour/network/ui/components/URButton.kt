@@ -1,6 +1,20 @@
 package com.bringyour.network.ui.components
 
 import androidx.compose.foundation.border
+import com.bringyour.network.ui.theme.ControlOutline
+import com.bringyour.network.ui.theme.SecondaryButtonFill
+import com.bringyour.network.ui.theme.SecondaryButtonBorder
+import com.bringyour.network.ui.theme.ButtonBluePressed
+import com.bringyour.network.ui.theme.ButtonBlueHover
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.material3.RippleConfiguration
+import androidx.compose.material3.LocalRippleConfiguration
+import androidx.compose.material.ripple.RippleAlpha
+import androidx.compose.foundation.interaction.collectIsPressedAsState
+import androidx.compose.foundation.interaction.collectIsHoveredAsState
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
@@ -22,13 +36,16 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.bringyour.network.ui.theme.Black
-import com.bringyour.network.ui.theme.BlueMedium
 import com.bringyour.network.ui.theme.Red
-import com.bringyour.network.ui.theme.TextFaint
 import com.bringyour.network.ui.theme.TextMuted
 import com.bringyour.network.ui.theme.URNetworkTheme
 import com.bringyour.network.ui.theme.ppNeueBitBold
+import com.bringyour.network.ui.theme.ButtonBlue
+import com.bringyour.network.ui.theme.InkOnBright
+import com.bringyour.network.ui.theme.InkBlack
+import com.bringyour.network.ui.theme.CoralFill
+import com.bringyour.network.ui.theme.DarkURColors
+import com.bringyour.network.ui.theme.labelOnButtonBlue
 
 enum class ButtonStyle {
     PRIMARY, SECONDARY, OUTLINE, WARNING,
@@ -36,6 +53,17 @@ enum class ButtonStyle {
     // reads at 6.8:1 where white on coral is 2.8:1 (the payout key's Delete)
     DESTRUCTIVE,
 }
+
+// the light theme's filled blue: a pointer and a press show as its darker
+// fills, and focus as its ring and its layer
+private val FilledRippleConfiguration = RippleConfiguration(
+    rippleAlpha = RippleAlpha(
+        pressedAlpha = 0f,
+        focusedAlpha = 0.20f,
+        draggedAlpha = 0.16f,
+        hoveredAlpha = 0f,
+    ),
+)
 
 val buttonTextStyle = TextStyle(
     fontFamily = ppNeueBitBold,
@@ -53,14 +81,30 @@ fun URButton(
     content: @Composable (TextStyle) -> Unit,
 ) {
 
+    // the filled blue darkens under the pointer and pressed in the light theme
+    // (light theme review, 2026-12-07); the dark theme's stays as it is
+    val interactionSource = remember { MutableInteractionSource() }
+    val hovered by interactionSource.collectIsHoveredAsState()
+    val pressed by interactionSource.collectIsPressedAsState()
+    val primaryContainer = when {
+        pressed -> ButtonBluePressed
+        hovered -> ButtonBlueHover
+        else -> ButtonBlue
+    }
+
     val buttonColors = when (style) {
+        // the label's colour by its size (labelOnButtonBlue): #101010 on the
+        // dark theme's blue, white on the light theme's
         ButtonStyle.PRIMARY -> ButtonDefaults.buttonColors(
-            containerColor = BlueMedium,
-            contentColor = Color.White
+            containerColor = primaryContainer,
+            contentColor = labelOnButtonBlue(buttonTextStyle)
         )
+        // the app's own secondary button: white in the dark theme, the
+        // ladder's top with a hairline in the light one (white belongs to the
+        // sign-in buttons of other brands)
         ButtonStyle.SECONDARY -> ButtonDefaults.buttonColors(
-            containerColor = Color.White,
-            contentColor = Color.Black,
+            containerColor = SecondaryButtonFill,
+            contentColor = InkBlack,
         )
         ButtonStyle.OUTLINE -> ButtonDefaults.buttonColors(
             containerColor = Color.Transparent,
@@ -71,10 +115,10 @@ fun URButton(
             contentColor = Red
         )
         ButtonStyle.DESTRUCTIVE -> ButtonDefaults.buttonColors(
-            containerColor = Red,
-            contentColor = Black,
-            disabledContainerColor = Red.copy(alpha = 0.4f),
-            disabledContentColor = Black.copy(alpha = 0.6f),
+            containerColor = CoralFill,
+            contentColor = InkOnBright,
+            disabledContainerColor = CoralFill.copy(alpha = 0.4f),
+            disabledContentColor = InkOnBright.copy(alpha = 0.6f),
         )
     }
 
@@ -83,6 +127,7 @@ fun URButton(
             .fillMaxWidth()
         ButtonStyle.SECONDARY -> Modifier
             .fillMaxWidth()
+            .border(1.dp, SecondaryButtonBorder, RoundedCornerShape(12.dp))
         ButtonStyle.DESTRUCTIVE -> Modifier
             .fillMaxWidth()
         ButtonStyle.WARNING -> Modifier
@@ -90,43 +135,57 @@ fun URButton(
             .border(1.dp, Red, RoundedCornerShape(12.dp))
         ButtonStyle.OUTLINE -> when(enabled) {
             true -> Modifier
-                .border(1.dp, borderColor ?: TextFaint, RoundedCornerShape(12.dp))
+                .border(1.dp, borderColor ?: ControlOutline, RoundedCornerShape(12.dp))
             false -> Modifier
         }
     }
 
-    return Button(
-        onClick = onClick,
-        colors = buttonColors,
-        modifier = modifier.then(baseModifier).then(
-            Modifier.defaultMinSize(minHeight = 48.dp)
-        )
-            // the keyboard's ring, just outside the button, where it shows on
-            // every style (Drawable_Focus): Enter and Space press it
-            .focusRing(shape = RoundedCornerShape(15.dp), outset = 3.dp),
-        enabled = enabled && !isProcessing,
-        shape = RoundedCornerShape(12.dp)
+    // the filled blue shows a pointer and a press by its color, darker in both
+    // themes, so Material's state layers, in its label's colour, would only
+    // wash it out
+    val rippleConfiguration = if (style == ButtonStyle.PRIMARY) {
+        FilledRippleConfiguration
+    } else {
+        LocalRippleConfiguration.current
+    }
 
-    ) {
-        Box(
-            modifier = Modifier.fillMaxWidth(),
-            contentAlignment = Alignment.Center
+    CompositionLocalProvider(LocalRippleConfiguration provides rippleConfiguration) {
+        Button(
+            onClick = onClick,
+            interactionSource = interactionSource,
+            colors = buttonColors,
+            modifier = modifier.then(baseModifier).then(
+                Modifier.defaultMinSize(minHeight = 48.dp)
+            )
+                // the keyboard's ring, just outside the button, where it shows on
+                // every style (Drawable_Focus): Enter and Space press it
+                .focusRing(shape = RoundedCornerShape(16.dp), outset = FocusRingOutset),
+            enabled = enabled && !isProcessing,
+            shape = RoundedCornerShape(12.dp)
+
         ) {
-            Row(
-                horizontalArrangement = Arrangement.Center
+            Box(
+                modifier = Modifier.fillMaxWidth(),
+                contentAlignment = Alignment.Center
             ) {
-                content(buttonTextStyle)
-            }
+                Row(
+                    horizontalArrangement = Arrangement.Center
+                ) {
+                    content(buttonTextStyle)
+                }
 
-            if (isProcessing) {
-                CircularProgressIndicator(
-                    modifier = Modifier
-                        .align(Alignment.CenterEnd)
-                        .padding(end = 4.dp)
-                        .size(24.dp),
-                    color = MaterialTheme.colorScheme.secondary,
-                    trackColor = TextMuted,
-                )
+                if (isProcessing) {
+                    CircularProgressIndicator(
+                        modifier = Modifier
+                            .align(Alignment.CenterEnd)
+                            .padding(end = 4.dp)
+                            .size(24.dp),
+                        // on the primary button's blue fill, its label's colour;
+                        // elsewhere, the theme's
+                        color = if (style == ButtonStyle.PRIMARY) labelOnButtonBlue(buttonTextStyle) else MaterialTheme.colorScheme.secondary,
+                        trackColor = if (style == ButtonStyle.PRIMARY) DarkURColors.textMuted else TextMuted,
+                    )
+                }
             }
         }
     }

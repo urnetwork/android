@@ -12,9 +12,12 @@ import org.w3c.dom.Element
 /**
  * The Settings entry to the ur.io cloud proxies (P150) reads the same as the
  * proxies row on iOS, macOS, Windows and Linux: the shared store keys
- * use_wireguard_socks_https_proxy and use_wireguard_socks_https_proxy_note.
- * The android-only "Use as a proxy instead (no VPN)" named no proxy type, read
- * as if the phone itself became a proxy, and its "no VPN" is not true of the
+ * use_on_tv_console_router and use_on_tv_console_router_note (owner D7,
+ * 2026-12-15: "Use on a TV, console or router", with a note that names
+ * OpenVPN too). They replace use_wireguard_socks_https_proxy and its note,
+ * which named no use and left OpenVPN out; those replaced the android-only
+ * "Use as a proxy instead (no VPN)", which named no proxy type, read as if
+ * the phone itself became a proxy, and whose "no VPN" is not true of the
  * WireGuard option.
  *
  * Reads the module's generated string resources and the settings screen's
@@ -22,11 +25,14 @@ import org.w3c.dom.Element
  */
 class CloudProxyEntryCopyTest {
 
-    private val titleKey = "use_wireguard_socks_https_proxy"
-    private val noteKey = "use_wireguard_socks_https_proxy_note"
+    private val titleKey = "use_on_tv_console_router"
+    private val noteKey = "use_on_tv_console_router_note"
 
-    // the android-only pair the shared keys replace
+    // the android-only pair the shared keys replaced first
     private val retiredKeys = listOf("use_as_proxy_no_vpn", "use_as_proxy_no_vpn_detail")
+
+    // the shared pair the D7 keys replace; android no longer shows them
+    private val replacedKeys = listOf("use_wireguard_socks_https_proxy", "use_wireguard_socks_https_proxy_note")
 
     // gradle runs unit tests with the module directory as the working
     // directory; the other candidates cover runners that start a level up
@@ -41,8 +47,9 @@ class CloudProxyEntryCopyTest {
     private fun strings(dir: File): Map<String, String> {
         val nodes = DocumentBuilderFactory.newInstance().newDocumentBuilder()
             .parse(File(dir, "strings.xml")).getElementsByTagName("string")
+        // as Android reads them: an escaped apostrophe is an apostrophe
         return (0 until nodes.length).map { nodes.item(it) as Element }
-            .associate { it.getAttribute("name") to it.textContent }
+            .associate { it.getAttribute("name") to it.textContent.replace("\\'", "'") }
     }
 
     // the settings screen's `if (showCloudProxyEntry) { ... }` block
@@ -70,7 +77,7 @@ class CloudProxyEntryCopyTest {
         assertTrue("the entry's title is not $titleKey", 0 <= title)
         assertTrue("the entry's note is not $noteKey", 0 <= note)
         assertTrue("the note does not follow the title", title < note)
-        for (key in retiredKeys) {
+        for (key in retiredKeys + replacedKeys) {
             assertFalse("the entry still shows $key", entry.contains("R.string.$key)"))
         }
         // every word of the entry comes from the catalogs; its icon is decorative
@@ -83,9 +90,9 @@ class CloudProxyEntryCopyTest {
     @Test
     fun `english reads as on the other apps`() {
         val english = strings(moduleFile("src/main/res/values"))
-        assertEquals("Use WireGuard / SOCKS / HTTPS proxy", english[titleKey])
-        assertEquals("Opens ur.io in your browser. SOCKS and WireGuard need Pro.", english[noteKey])
-        for (key in retiredKeys) {
+        assertEquals("Use on a TV, console or router", english[titleKey])
+        assertEquals("Opens ur.io in your browser. WireGuard, OpenVPN and SOCKS need Pro; HTTPS doesn't.", english[noteKey])
+        for (key in retiredKeys + replacedKeys) {
             assertFalse("$key is still generated", english.containsKey(key))
         }
     }
@@ -98,10 +105,11 @@ class CloudProxyEntryCopyTest {
             .filter { File(it, "strings.xml").exists() }
         assertTrue(locales.isNotEmpty())
 
-        // the proxy types, the site and the plan stay verbatim in every language
+        // the proxy types, the site and the plan stay verbatim in every
+        // language; the title names none
         val verbatim = mapOf(
-            titleKey to listOf("WireGuard", "SOCKS", "HTTPS"),
-            noteKey to listOf("ur.io", "SOCKS", "WireGuard", "Pro"),
+            titleKey to listOf(),
+            noteKey to listOf("ur.io", "WireGuard", "OpenVPN", "SOCKS", "Pro", "HTTPS"),
         )
         val wrong = mutableListOf<String>()
         for (locale in locales) {

@@ -5,8 +5,8 @@ import android.graphics.Canvas
 import android.graphics.Paint
 import androidx.compose.ui.graphics.toArgb
 import com.bringyour.network.ui.components.tunnelSquares
-import com.bringyour.network.ui.theme.Amber
 import kotlin.math.roundToInt
+import com.bringyour.network.ui.theme.DarkURColors
 
 /** The large icon's size: the notification templates' right icon. */
 internal const val TUNNEL_LARGE_ICON_DP = 48
@@ -49,7 +49,7 @@ internal fun tunnelLargeIconBitmap(sizePx: Int, depth: Float): Bitmap {
         style = Paint.Style.STROKE
         // square corners: rounded ones soften the tunnel
         strokeJoin = Paint.Join.MITER
-        color = Amber.toArgb()
+        color = DarkURColors.amber.toArgb()
     }
     tunnelSquares(tunnelSize).forEachIndexed { index, square ->
         val visibility = (depth - index).coerceIn(0f, 1f)

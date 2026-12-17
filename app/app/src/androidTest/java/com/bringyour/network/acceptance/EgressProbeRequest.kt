@@ -37,6 +37,9 @@ internal object EgressProbeRequest {
         fixedResult: String? = null,
         trafficBytes: Long = 0,
         diagnosticWorkerStacks: Boolean = false,
+        reachAddress: String? = null,
+        reachPort: Int = 0,
+        reachTimeoutMillis: Int = 0,
     ): EgressProbeResponse {
         require(timeoutMillis > 0) { "egress probe timeout must be positive" }
 
@@ -59,7 +62,10 @@ internal object EgressProbeRequest {
         }
 
         val testContext = instrumentation.context
-        val intent = requestIntent(testContext, receiver, nonce, fixedResult, trafficBytes, diagnosticWorkerStacks)
+        val intent = requestIntent(
+            testContext, receiver, nonce, fixedResult, trafficBytes, diagnosticWorkerStacks,
+            reachAddress, reachPort, reachTimeoutMillis,
+        )
         testContext.startActivity(intent)
 
         val received = try {
@@ -104,6 +110,9 @@ internal object EgressProbeRequest {
         fixedResult: String? = null,
         trafficBytes: Long = 0,
         diagnosticWorkerStacks: Boolean = false,
+        reachAddress: String? = null,
+        reachPort: Int = 0,
+        reachTimeoutMillis: Int = 0,
     ): Intent = Intent().apply {
         component = ComponentName(testContext.packageName, EgressProbeActivity::class.java.name)
         addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
@@ -112,8 +121,13 @@ internal object EgressProbeRequest {
         putExtra(EgressProbeActivity.EXTRA_FINISH_AFTER_RESULT, true)
         fixedResult?.let { putExtra(EgressProbeActivity.EXTRA_FIXED_RESULT, it) }
         if (0 < trafficBytes) putExtra(EgressProbeActivity.EXTRA_TRAFFIC_BYTES, trafficBytes)
-        if (diagnosticWorkerStacks && fixedResult == null && trafficBytes <= 0) {
+        if (diagnosticWorkerStacks && fixedResult == null && trafficBytes <= 0 && reachAddress == null) {
             putExtra(EgressProbeActivity.EXTRA_DIAGNOSTIC_WORKER_STACKS, true)
+        }
+        if (reachAddress != null) {
+            putExtra(EgressProbeActivity.EXTRA_REACH_ADDRESS, reachAddress)
+            putExtra(EgressProbeActivity.EXTRA_REACH_PORT, reachPort)
+            putExtra(EgressProbeActivity.EXTRA_REACH_TIMEOUT_MILLIS, reachTimeoutMillis)
         }
     }
 
@@ -131,6 +145,27 @@ internal object EgressProbeRequest {
         }
         return message.removePrefix("ACCEPTANCE_IP=").trim()
     }
+
+    /**
+     * One tcp reach from the second UID to an IPv4 literal (ReachProbeClient):
+     * the banner the destination sent, or why no connection opened. A blocked
+     * reach is an answer, not a probe failure.
+     */
+    fun reach(
+        instrumentation: Instrumentation,
+        address: String,
+        port: Int,
+        connectTimeoutMillis: Int,
+        timeoutMillis: Long,
+    ): ReachOutcome = parseReachMessage(
+        execute(
+            instrumentation,
+            timeoutMillis,
+            reachAddress = address,
+            reachPort = port,
+            reachTimeoutMillis = connectTimeoutMillis,
+        ).message,
+    )
 
     /**
      * Bounded traffic from the second UID. A failure is returned, not thrown:

@@ -63,7 +63,15 @@ class ProtocolLeaderboardViewModel @Inject constructor(
 
     fun seekTo(position: Long) = model.seekTo(position)
 
-    fun setNamePublic(public: Boolean) = model.setNamePublic(public)
+    /**
+     * The "show my network name" switch as the points controller has it
+     * (PointsLeaderboardViewModel, the one switch every tab shares): the card
+     * draws it.
+     */
+    fun showNameSwitch(namePublic: Boolean?, setting: Boolean) = model.showNameSwitch(namePublic, setting)
+
+    /** A change of the switch through the points controller answered. */
+    fun nameSwitchChanged(failed: Boolean) = model.nameSwitchChanged(failed)
 
     fun clearActionFailed() = model.clearActionFailed()
 

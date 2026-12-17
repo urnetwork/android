@@ -17,6 +17,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.key
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -29,10 +30,11 @@ import com.bringyour.network.R
 import com.bringyour.network.ui.Route
 import com.bringyour.network.ui.components.URSwitch
 import com.bringyour.network.ui.theme.Green
-import com.bringyour.network.ui.theme.MainTintedBackgroundBase
 import com.bringyour.network.ui.theme.MutedCoral
 import com.bringyour.network.ui.theme.Red
 import com.bringyour.network.ui.theme.TextMuted
+import com.bringyour.network.ui.theme.TextPrimary
+import com.bringyour.network.ui.theme.SheetCardBackground
 
 /**
  * The connect statistics in two columns, for the stacked connect arrangement
@@ -61,39 +63,45 @@ fun ConnectStatsTiles(
                 onClick = { navController.navigate(Route.ContractStats(provider = false)) },
                 modifier = Modifier.weight(1f),
             ) {
-                TransferChart(
-                    points = throughputViewModel.clientPoints,
-                    route = ThroughputRoute.REMOTE,
-                    title = stringResource(id = R.string.remote),
-                    windowSeconds = throughputViewModel.windowSeconds,
-                    height = TileChartHeight,
-                )
+                key(throughputViewModel.chartKey) {
+                    TransferChart(
+                        points = throughputViewModel.clientPoints,
+                        route = ThroughputRoute.REMOTE,
+                        title = stringResource(id = R.string.remote),
+                        windowSeconds = throughputViewModel.windowSeconds,
+                        height = TileChartHeight,
+                    )
+                }
 
                 Spacer(modifier = Modifier.height(8.dp))
 
                 // the remote traffic by transport, as under the full card's plot;
                 // its own tap opens the transport settings
-                TransportDistributionBar(
-                    distribution = throughputViewModel.clientTransportDistribution,
-                    onClick = {
-                        navController.navigate(Route.TransportSettings(provider = false))
-                    }
-                )
+                key(throughputViewModel.chartKey) {
+                    TransportDistributionBar(
+                        distribution = throughputViewModel.clientTransportDistribution,
+                        onClick = {
+                            navController.navigate(Route.TransportSettings(provider = false))
+                        }
+                    )
+                }
             }
 
             StatsTile(
                 onClick = null,
                 modifier = Modifier.weight(1f),
             ) {
-                TransferChart(
-                    points = throughputViewModel.clientPoints,
-                    route = ThroughputRoute.BLOCK,
-                    title = stringResource(id = R.string.blocked),
-                    windowSeconds = throughputViewModel.windowSeconds,
-                    byteColor = Red,
-                    packetColor = MutedCoral,
-                    height = TileChartHeight,
-                )
+                key(throughputViewModel.chartKey) {
+                    TransferChart(
+                        points = throughputViewModel.clientPoints,
+                        route = ThroughputRoute.BLOCK,
+                        title = stringResource(id = R.string.blocked),
+                        windowSeconds = throughputViewModel.windowSeconds,
+                        byteColor = Red,
+                        packetColor = MutedCoral,
+                        height = TileChartHeight,
+                    )
+                }
             }
         }
 
@@ -105,13 +113,15 @@ fun ConnectStatsTiles(
                 onClick = { navController.navigate(Route.SplitRules) },
                 modifier = Modifier.weight(1f),
             ) {
-                TransferChart(
-                    points = throughputViewModel.clientPoints,
-                    route = ThroughputRoute.LOCAL,
-                    title = stringResource(id = R.string.local),
-                    windowSeconds = throughputViewModel.windowSeconds,
-                    height = TileChartHeight,
-                )
+                key(throughputViewModel.chartKey) {
+                    TransferChart(
+                        points = throughputViewModel.clientPoints,
+                        route = ThroughputRoute.LOCAL,
+                        title = stringResource(id = R.string.local),
+                        windowSeconds = throughputViewModel.windowSeconds,
+                        height = TileChartHeight,
+                    )
+                }
 
                 Spacer(modifier = Modifier.height(8.dp))
 
@@ -122,7 +132,7 @@ fun ConnectStatsTiles(
                         blockActionsViewModel.splitRules.size,
                     ),
                     style = MaterialTheme.typography.bodyMedium,
-                    color = Color.White
+                    color = TextPrimary
                 )
             }
 
@@ -144,7 +154,7 @@ fun ConnectStatsTiles(
                     Text(
                         stringResource(id = R.string.dns_builtin_blocker_label),
                         style = MaterialTheme.typography.bodyMedium,
-                        color = Color.White,
+                        color = TextPrimary,
                         modifier = Modifier.weight(1f)
                     )
 
@@ -175,7 +185,7 @@ fun ConnectStatsTiles(
                     Text(
                         summary ?: stringResource(id = R.string.dns_over_https),
                         style = MaterialTheme.typography.bodyMedium,
-                        color = Color.White,
+                        color = TextPrimary,
                         modifier = Modifier.weight(1f)
                     )
 
@@ -202,7 +212,7 @@ private fun StatsTile(
     Column(
         modifier = modifier
             .clip(RoundedCornerShape(12.dp))
-            .background(MainTintedBackgroundBase)
+            .background(SheetCardBackground)
             .then(if (onClick != null) Modifier.clickable { onClick() } else Modifier)
             .padding(contentPadding),
         content = content,

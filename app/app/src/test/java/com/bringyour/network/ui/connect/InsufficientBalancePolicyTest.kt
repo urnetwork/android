@@ -146,12 +146,73 @@ class InsufficientBalancePolicyTest {
         val events = mutableListOf<String>()
         // what each post said
         val said = mutableListOf<Pair<Boolean, RefusedTraffic>>()
+        // whether each post alerted
+        val alerts = mutableListOf<Boolean>()
         override fun disconnect() { events.add("disconnect") }
-        override fun postNotice(dataLimit: Boolean, traffic: RefusedTraffic) {
+        override fun postNotice(dataLimit: Boolean, traffic: RefusedTraffic, alerts: Boolean) {
             events.add("post")
             said.add(dataLimit to traffic)
+            this.alerts.add(alerts)
         }
         override fun cancelNotice() { events.add("cancel") }
+    }
+
+    // the sdk's quiet time, giving the answers it is handed and then true
+    private class FakeQuietTime(vararg answers: Boolean) : NoticeQuietTime {
+        val events = mutableListOf<String>()
+        private val answers = answers.toMutableList()
+        override fun post(): Boolean {
+            events.add("post")
+            return answers.removeFirstOrNull() ?: true
+        }
+        override fun remove() { events.add("remove") }
+    }
+
+    // Near the end of the data the notice comes and goes. The monitor asks the
+    // sdk's quiet time about each notice that goes up, tells it each time one
+    // goes, and posts a quiet one without alerting.
+    @Test
+    fun aNoticeBackSoonAfterItWentShowsWithoutAlerting() {
+        val session = RecordingSession()
+        val quietTime = FakeQuietTime(true, false)
+        val monitor = InsufficientBalanceMonitor(session, quietTime)
+        monitor.observe()
+        monitor.deviceChanged(insufficientBalance = false, connectRequested = true, tunnelStarted = true)
+        monitor.deviceChanged(insufficientBalance = true, connectRequested = true, tunnelStarted = true)
+        assertEquals(listOf("post", "cancel", "post"), session.events)
+        assertEquals(listOf(true, false), session.alerts)
+        assertEquals(listOf("post", "remove", "post"), quietTime.events)
+    }
+
+    // A correction in place never alerts, and is not a notice going up.
+    @Test
+    fun aCorrectionNeverAsksTheQuietTime() {
+        val session = RecordingSession()
+        val quietTime = FakeQuietTime()
+        val monitor = InsufficientBalanceMonitor(session, quietTime)
+        monitor.observe()
+        monitor.deviceChanged(insufficientBalance = true, connectRequested = true, tunnelStarted = false)
+        assertEquals(listOf(true, false), session.alerts)
+        assertEquals(listOf("post"), quietTime.events)
+    }
+
+    // The app hands the monitor the sdk's quiet time, and a quiet notice goes out
+    // silently.
+    @Test
+    fun theAppUsesTheSdksQuietTime() {
+        val application = mainSource("MainApplication.kt")
+        for (line in listOf(
+            "val sdkQuietTime = Sdk.newInsufficientBalanceNoticeQuietTime()",
+            "override fun post(): Boolean = sdkQuietTime.post()",
+            "sdkQuietTime.remove()",
+            "postInsufficientBalanceNotice(dataLimit, traffic, alerts)",
+        )) {
+            assertTrue(line, application.contains(line))
+        }
+        val from = application.indexOf("private fun postInsufficientBalanceNotice(")
+        assertTrue(0 <= from)
+        val post = application.substring(from, application.indexOf("\n    }\n", from))
+        assertTrue(post, post.contains(".setSilent(!alerts)"))
     }
 
     private fun InsufficientBalanceMonitor.observe(
@@ -177,7 +238,7 @@ class InsufficientBalancePolicyTest {
         for (plan in Plan.entries) {
             for (polling in listOf(false, true)) {
                 val session = RecordingSession()
-                val monitor = InsufficientBalanceMonitor(session)
+                val monitor = InsufficientBalanceMonitor(session, FakeQuietTime())
                 repeat(3) {
                     monitor.observe(currentPlan = plan, isPollingSubscriptionBalance = polling)
                 }
@@ -189,7 +250,7 @@ class InsufficientBalancePolicyTest {
     @Test
     fun noticePostsOncePerEntry() {
         val session = RecordingSession()
-        val monitor = InsufficientBalanceMonitor(session)
+        val monitor = InsufficientBalanceMonitor(session, FakeQuietTime())
         monitor.observe()
         monitor.observe()
         monitor.observe()
@@ -199,7 +260,7 @@ class InsufficientBalancePolicyTest {
     @Test
     fun noticeRearmsAfterEpisodeEnds() {
         val session = RecordingSession()
-        val monitor = InsufficientBalanceMonitor(session)
+        val monitor = InsufficientBalanceMonitor(session, FakeQuietTime())
         monitor.observe()
         monitor.observe(insufficientBalance = false)
         monitor.observe(insufficientBalance = false)
@@ -210,7 +271,7 @@ class InsufficientBalancePolicyTest {
     @Test
     fun noticeNeverForSupporterOrWhilePolling() {
         val session = RecordingSession()
-        val monitor = InsufficientBalanceMonitor(session)
+        val monitor = InsufficientBalanceMonitor(session, FakeQuietTime())
         monitor.observe(currentPlan = Plan.Supporter)
         monitor.observe(isPollingSubscriptionBalance = true)
         assertEquals(emptyList<String>(), session.events)
@@ -224,7 +285,7 @@ class InsufficientBalancePolicyTest {
     @Test
     fun noticeOnlyWhileTrafficIsHeld() {
         val session = RecordingSession()
-        val monitor = InsufficientBalanceMonitor(session)
+        val monitor = InsufficientBalanceMonitor(session, FakeQuietTime())
         monitor.observe(connectRequested = false)
         assertEquals(emptyList<String>(), session.events)
         monitor.observe()
@@ -235,12 +296,106 @@ class InsufficientBalancePolicyTest {
         assertEquals(listOf("post", "cancel"), session.events)
     }
 
+    // The ui feeds the monitor only while the app is in front. The notice was up
+    // after its own Disconnect, after the balance came back, and after a sign out,
+    // until the app was opened.
+    @Test
+    fun theNoticesOwnDisconnectTakesItAwayWithTheAppClosed() {
+        val session = RecordingSession()
+        val monitor = InsufficientBalanceMonitor(session, FakeQuietTime())
+        monitor.observe()
+        monitor.deviceChanged(insufficientBalance = true, connectRequested = false, tunnelStarted = true)
+        assertEquals(listOf("post", "cancel"), session.events)
+        // the sdk clears the contract status with the connection, and a sign out
+        // ends both: nothing more to take away
+        monitor.deviceChanged(insufficientBalance = false, connectRequested = false, tunnelStarted = false)
+        assertEquals(listOf("post", "cancel"), session.events)
+    }
+
+    @Test
+    fun theNoticeGoesOnceTheBalanceIsBackWithTheAppClosed() {
+        val session = RecordingSession()
+        val monitor = InsufficientBalanceMonitor(session, FakeQuietTime())
+        monitor.observe()
+        monitor.deviceChanged(insufficientBalance = false, connectRequested = true, tunnelStarted = true)
+        assertEquals(listOf("post", "cancel"), session.events)
+        // out again: it comes back, once
+        monitor.deviceChanged(insufficientBalance = true, connectRequested = true, tunnelStarted = true)
+        monitor.deviceChanged(insufficientBalance = true, connectRequested = true, tunnelStarted = true)
+        assertEquals(listOf("post", "cancel", "post"), session.events)
+        // and the ui, back in front, does not post it again
+        monitor.observe()
+        assertEquals(listOf("post", "cancel", "post"), session.events)
+    }
+
+    @Test
+    fun theNoticeSaysWhatTheTrafficDoesWithTheAppClosed() {
+        val session = RecordingSession()
+        val monitor = InsufficientBalanceMonitor(session, FakeQuietTime())
+        monitor.observe(dataLimit = true, currentPlan = Plan.Supporter)
+        monitor.deviceChanged(insufficientBalance = true, connectRequested = true, tunnelStarted = false)
+        monitor.deviceChanged(insufficientBalance = true, connectRequested = true, tunnelStarted = false)
+        monitor.deviceChanged(insufficientBalance = true, connectRequested = true, tunnelStarted = true)
+        assertEquals(
+            listOf(true to RefusedTraffic.HELD, true to RefusedTraffic.NOT_PROTECTED, true to RefusedTraffic.HELD),
+            session.said,
+        )
+    }
+
+    @Test
+    fun theDeviceAloneNeverPostsAnEpisodesFirstNotice() {
+        val session = RecordingSession()
+        val monitor = InsufficientBalanceMonitor(session, FakeQuietTime())
+        monitor.deviceChanged(insufficientBalance = true, connectRequested = true, tunnelStarted = true)
+        assertEquals(emptyList<String>(), session.events)
+        // nor one after a disconnect, which does not re-arm it
+        monitor.observe()
+        monitor.deviceChanged(insufficientBalance = true, connectRequested = false, tunnelStarted = true)
+        monitor.deviceChanged(insufficientBalance = true, connectRequested = true, tunnelStarted = true)
+        assertEquals(listOf("post", "cancel"), session.events)
+    }
+
+    @Test
+    fun theUisEndOfTheEpisodeEndsIt() {
+        val session = RecordingSession()
+        val monitor = InsufficientBalanceMonitor(session, FakeQuietTime())
+        monitor.observe()
+        monitor.deviceChanged(insufficientBalance = false, connectRequested = true, tunnelStarted = true)
+        monitor.observe(insufficientBalance = false)
+        // the next refusal is a new episode, whose first notice is the ui's
+        monitor.deviceChanged(insufficientBalance = true, connectRequested = true, tunnelStarted = true)
+        assertEquals(listOf("post", "cancel"), session.events)
+        monitor.observe()
+        assertEquals(listOf("post", "cancel", "post"), session.events)
+    }
+
+    @Test
+    fun theAppTellsTheMonitorOfEveryDeviceChange() {
+        val application = mainSource("MainApplication.kt")
+        fun block(start: String, end: String): String {
+            val from = application.indexOf(start)
+            assertTrue(start, 0 <= from)
+            return application.substring(from, application.indexOf(end, from))
+        }
+        for (listener in listOf(
+            "deviceConnectSub = device?.addConnectChangeListener {",
+            "tunnelChangeSub = device?.addTunnelChangeListener {",
+            "contractStatusChangeSub = device?.addContractStatusChangeListener {",
+        )) {
+            assertTrue(listener, block(listener, "\n        }\n").contains("insufficientBalanceDeviceChanged()"))
+        }
+        // and once the device is gone, at a sign out
+        val stop = block("    fun stop() {", "\n    }\n")
+        val cleared = stop.indexOf("deviceManager.clearDevice()")
+        assertTrue(stop, 0 <= cleared && cleared < stop.indexOf("insufficientBalanceDeviceChanged()"))
+    }
+
     @Test
     fun captureKeptWhileOutOfBalanceUntilUserDisconnects() {
         // out of balance there is no live exit, but connect stays requested
         // (the monitor never disconnects), so the tunnel keeps capturing
         val session = RecordingSession()
-        InsufficientBalanceMonitor(session).observe()
+        InsufficientBalanceMonitor(session, FakeQuietTime()).observe()
         val connectRequested = "disconnect" !in session.events
         assertTrue(connectRequested)
         for (killSwitch in listOf(false, true)) {
@@ -272,85 +427,17 @@ class InsufficientBalancePolicyTest {
         isPro = isPro,
     )
 
-    // start connect: while disconnected the SDK has cleared the contract
-    // status with the destination, so it reads not insufficient
-    private fun startBlocked(
-        accountBalance: WidgetBalanceSnapshot?,
-        currentPlan: Plan = Plan.Basic,
-        isPollingSubscriptionBalance: Boolean = false,
-        contractInsufficientBalance: Boolean = false,
-    ) = startConnectBlocked(
-        contractInsufficientBalance = contractInsufficientBalance,
-        accountBalanceExhausted = accountBalanceExhausted(accountBalance),
-        currentPlan = currentPlan,
-        isPollingSubscriptionBalance = isPollingSubscriptionBalance,
-    )
-
     @Test
     fun quickConnectWhileOutOfBalanceDoesNotStartTunnel() {
         // the reported gap: the tile, shortcuts and widget button connected an
-        // account with no balance, which only the connect screen refused
+        // account with no balance, which only the connect screen refused. The
+        // refusal is the sdk's start gate's (StartConnect)
         val step = quickConnectStep(
             connectEnabled = false,
             connect = true,
-            startConnectBlocked = startBlocked(balance()),
+            startConnectBlocked = true,
         )
         assertEquals(QuickConnectStep.UPGRADE, step)
-    }
-
-    @Test
-    fun startConnectBlockedWhileDisconnectedOutOfBalance() {
-        assertTrue(startBlocked(balance()))
-        // the contract status alone, as the connection reports it, also blocks
-        assertTrue(startBlocked(balance(balanceByteCount = 1), contractInsufficientBalance = true))
-    }
-
-    @Test
-    fun startConnectGateMatchesConnectScreenSwap() {
-        // the connect screen shows upgrade in place of connect exactly when a
-        // start connect is blocked
-        val balances = listOf(
-            null,
-            balance(),
-            balance(balanceByteCount = 1),
-            balance(openTransferByteCount = 1),
-            balance(isPro = true),
-        )
-        for (accountBalance in balances) {
-            for (contract in listOf(false, true)) {
-                for (plan in Plan.entries) {
-                    for (polling in listOf(false, true)) {
-                        val buttons = connectActionButtons(
-                            insufficientBalance = displayInsufficientBalance(
-                                contractInsufficientBalance = contract,
-                                accountBalanceExhausted = accountBalanceExhausted(accountBalance),
-                                connectRequested = false,
-                            ),
-                            currentPlan = plan,
-                            isPollingSubscriptionBalance = polling,
-                            connectStatus = ConnectStatus.DISCONNECTED,
-                            displayReconnectTunnel = false,
-                        )
-                        assertEquals(
-                            "$accountBalance $contract $plan $polling",
-                            buttons.upgrade,
-                            startBlocked(accountBalance, plan, polling, contract),
-                        )
-                        assertEquals(!buttons.upgrade, buttons.connect)
-                    }
-                }
-            }
-        }
-    }
-
-    @Test
-    fun startConnectAllowedWithBalanceSupporterOrPoll() {
-        assertFalse("never fetched", startBlocked(null))
-        assertFalse("available", startBlocked(balance(balanceByteCount = 1)))
-        assertFalse("held in open contracts", startBlocked(balance(openTransferByteCount = 1)))
-        assertFalse("server pro", startBlocked(balance(isPro = true)))
-        assertFalse("supporter", startBlocked(balance(), currentPlan = Plan.Supporter))
-        assertFalse("balance poll", startBlocked(balance(), isPollingSubscriptionBalance = true))
     }
 
     @Test
@@ -376,132 +463,13 @@ class InsufficientBalancePolicyTest {
     }
 
     @Test
-    fun accountBalanceOnlyGatesBeforeConnectIsRequested() {
-        // once connected, the held-traffic state follows the connection's own
-        // contract status; an exhausted account balance alone does not turn a
-        // live connection into the out of balance state
-        for (status in requestedStatuses) {
-            val insufficient = displayInsufficientBalance(
-                contractInsufficientBalance = false,
-                accountBalanceExhausted = true,
-                connectRequested = status != ConnectStatus.DISCONNECTED,
-            )
-            assertFalse("$status", insufficient)
-            val buttons = connectActionButtons(
-                insufficientBalance = insufficient,
-                currentPlan = Plan.Basic,
-                isPollingSubscriptionBalance = false,
-                connectStatus = status,
-                displayReconnectTunnel = false,
-            )
-            assertTrue("$status", buttons.disconnect)
-        }
-        assertTrue(
-            displayInsufficientBalance(
-                contractInsufficientBalance = false,
-                accountBalanceExhausted = true,
-                connectRequested = false,
-            ),
-        )
-    }
-
-    // start connect on the account balance the gate decides on: the cached
-    // snapshot, or a fetch when it is not fresh. fetchResult null is a failed
-    // or timed out fetch.
-    private class StartConnectRun(
-        cached: WidgetBalanceSnapshot?,
-        nowMillis: Long,
-        fetchResult: WidgetBalanceSnapshot?,
-    ) {
-        var fetchCount = 0
-        var decided: WidgetBalanceSnapshot? = null
-        var decisionCount = 0
-
-        init {
-            startConnectBalance(
-                cached = cached,
-                nowMillis = nowMillis,
-                fetch = { onBalance ->
-                    fetchCount += 1
-                    onBalance(fetchResult)
-                },
-            ) { balance ->
-                decisionCount += 1
-                decided = balance
-            }
-        }
-
-        val blocked get() = startConnectBlocked(
-            contractInsufficientBalance = false,
-            accountBalanceExhausted = accountBalanceExhausted(decided),
-            currentPlan = Plan.Basic,
-            isPollingSubscriptionBalance = false,
-        )
-    }
-
-    private val now = 10 * 60 * 60_000L
-
-    private fun balanceAt(updatedAtMillis: Long, balanceByteCount: Long = 0) =
-        balance(balanceByteCount = balanceByteCount).copy(updatedAtMillis = updatedAtMillis)
-
-    @Test
-    fun staleZeroBalanceDoesNotSendAFundedAccountToUpgrade() {
-        // the reported gap: the snapshot is refreshed every 30 minutes outside
-        // the app, so a zero from before a purchase or refill blocked connect
-        val stale = balanceAt(now - 30 * 60_000L)
-        val funded = StartConnectRun(stale, now, fetchResult = balanceAt(now, balanceByteCount = 1_000))
-        assertFalse("stale zero blocked a funded account", funded.blocked)
-        assertEquals(1, funded.fetchCount)
-        assertEquals(1, funded.decisionCount)
-        // a failed fetch never blocks: the server refuses the contract anyway
-        val failed = StartConnectRun(stale, now, fetchResult = null)
-        assertFalse("failed fetch blocked", failed.blocked)
-        assertEquals(1, failed.fetchCount)
-    }
-
-    @Test
-    fun freshZeroBalanceBlocksWithoutFetching() {
-        for (age in listOf(0L, 1_000L, START_CONNECT_BALANCE_MAX_AGE_MILLIS)) {
-            val run = StartConnectRun(balanceAt(now - age), now, fetchResult = balanceAt(now, balanceByteCount = 1_000))
-            assertEquals("age=$age", 0, run.fetchCount)
-            assertTrue("age=$age", run.blocked)
-        }
-    }
-
-    @Test
-    fun freshStartWithAnEmptyAccountIsBlocked() {
-        // nothing cached yet (fresh install or sign in): the fetched balance decides
-        val empty = StartConnectRun(null, now, fetchResult = balanceAt(now))
-        assertTrue("empty account started the tunnel", empty.blocked)
-        assertEquals(1, empty.fetchCount)
-        // just past the limit counts as stale
-        val stale = StartConnectRun(balanceAt(now - START_CONNECT_BALANCE_MAX_AGE_MILLIS - 1), now, fetchResult = balanceAt(now))
-        assertTrue("stale balance not fetched", stale.blocked)
-        assertEquals(1, stale.fetchCount)
-        // a snapshot from the future (clock change) is not trusted
-        assertFalse(startConnectBalanceFresh(balanceAt(now + 1), now))
-    }
-
-    @Test
-    fun balanceFetchDecidesOnce() {
-        val decided = mutableListOf<WidgetBalanceSnapshot?>()
-        val first = FirstBalance { decided.add(it) }
-        val fetched = balanceAt(now, balanceByteCount = 1)
-        first.offer(fetched)
-        // the timeout after the answer is ignored
-        first.offer(null)
-        assertEquals(listOf<WidgetBalanceSnapshot?>(fetched), decided)
-    }
-
-    @Test
     fun connectedSessionIsNeverDroppedWhateverTheBalance() {
         // a requested connection stays as is with a fresh zero balance: the
-        // quick surfaces never consult the gate for it
-        val run = StartConnectRun(balanceAt(now), now, fetchResult = null)
-        assertTrue(run.blocked)
+        // quick surfaces never consult the gate for it, and a refusal would
+        // change nothing
         assertEquals(
             QuickConnectStep.NONE,
-            quickConnectStep(connectEnabled = true, connect = true, startConnectBlocked = run.blocked),
+            quickConnectStep(connectEnabled = true, connect = true, startConnectBlocked = true),
         )
         // and running out while connected only tells the user
         val session = object : InsufficientBalanceSession {
@@ -510,12 +478,12 @@ class InsufficientBalancePolicyTest {
             override fun disconnect() {
                 disconnects += 1
             }
-            override fun postNotice(dataLimit: Boolean, traffic: RefusedTraffic) {
+            override fun postNotice(dataLimit: Boolean, traffic: RefusedTraffic, alerts: Boolean) {
                 notices += 1
             }
             override fun cancelNotice() {}
         }
-        val monitor = InsufficientBalanceMonitor(session)
+        val monitor = InsufficientBalanceMonitor(session, FakeQuietTime())
         for (insufficientBalance in listOf(false, true, true, false, true)) {
             monitor.update(
                 insufficientBalance = insufficientBalance,
@@ -756,14 +724,14 @@ class InsufficientBalancePolicyTest {
     @Test
     fun theNotificationDoesNotClaimHeldWithNoTunnel() {
         val session = RecordingSession()
-        InsufficientBalanceMonitor(session).observe(tunnelStarted = false)
+        InsufficientBalanceMonitor(session, FakeQuietTime()).observe(tunnelStarted = false)
         assertEquals(listOf(false to RefusedTraffic.NOT_PROTECTED), session.said)
     }
 
     @Test
     fun theNotificationFollowsTheTunnelInPlace() {
         val session = RecordingSession()
-        val monitor = InsufficientBalanceMonitor(session)
+        val monitor = InsufficientBalanceMonitor(session, FakeQuietTime())
         // the refusal lands before the tunnel is up
         monitor.observe(tunnelStarted = false)
         monitor.observe(tunnelStarted = false)
@@ -819,7 +787,7 @@ class InsufficientBalancePolicyTest {
     @Test
     fun aDataLimitPostsOncePerEpisodeInItsOwnWordsAndNeverDisconnects() {
         val session = RecordingSession()
-        val monitor = InsufficientBalanceMonitor(session)
+        val monitor = InsufficientBalanceMonitor(session, FakeQuietTime())
         monitor.observe(currentPlan = Plan.Supporter, dataLimit = true)
         monitor.observe(currentPlan = Plan.Supporter, dataLimit = true)
         assertEquals(listOf(true to RefusedTraffic.HELD), session.said)
@@ -835,7 +803,7 @@ class InsufficientBalancePolicyTest {
     @Test
     fun aPurchaseDoesNotAnnounceADataLimit() {
         val session = RecordingSession()
-        val monitor = InsufficientBalanceMonitor(session)
+        val monitor = InsufficientBalanceMonitor(session, FakeQuietTime())
         val gate = DataLimitGate()
         // out of balance and told so, then the plan turns Supporter over the old refusal
         monitor.observe(dataLimit = gate.observe(true, Plan.Basic, false))
@@ -877,7 +845,8 @@ class InsufficientBalancePolicyTest {
         val application = mainSource("MainApplication.kt")
         assertFalse(application.contains("R.string.insufficient_balance_held_notice"))
         assertTrue(application.contains(".refusedTrafficTextId(dataLimit, traffic)"))
-        assertTrue(application.contains("if (dataLimit) R.string.data_limit_reached else R.string.insufficient_balance"))
+        // parity P17: the out-of-data title, never "Insufficient balance"
+        assertTrue(application.contains("if (dataLimit) R.string.data_limit_reached else R.string.out_of_data_free_title"))
         assertTrue(application.contains("internal val dataLimitGate by lazy"))
 
         val actions = mainSource("ui/connect/ConnectActions.kt")

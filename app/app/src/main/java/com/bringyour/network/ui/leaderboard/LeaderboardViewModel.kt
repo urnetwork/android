@@ -10,13 +10,15 @@ import androidx.lifecycle.viewModelScope
 import com.bringyour.network.DeviceManager
 import com.bringyour.network.NetworkSpaceManagerProvider
 import com.bringyour.network.TAG
-import com.bringyour.sdk.GetLeaderboardArgs
+import com.bringyour.sdk.DataLeaderboardViewController
+import com.bringyour.sdk.DeviceLocal
 import com.bringyour.sdk.GetNetworkRankingResult
 import com.bringyour.sdk.LeaderboardEarner
+import com.bringyour.sdk.Sdk
 import com.bringyour.sdk.SetNetworkRankingPublicArgs
+import com.bringyour.sdk.Sub
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.ExperimentalCoroutinesApi
-import kotlinx.coroutines.async
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -24,6 +26,16 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.suspendCancellableCoroutine
 import javax.inject.Inject
 
+/**
+ * The leaderboard's Data tab: the networks that provided the most data, and
+ * the network's own ranking with its visibility switch.
+ *
+ * The list is the sdk's DataLeaderboardViewController's (owner 2026-12-08:
+ * "Fix now, through the SDK"): the read and its load state. A failed read
+ * used to show as an empty list with no Try again; now it is the failure with
+ * Try again while nothing was loaded, and a failed refresh keeps the rows.
+ * The ranking read and the visibility switch stay here.
+ */
 @HiltViewModel
 class LeaderboardViewModel @Inject constructor(
     private val deviceManager: DeviceManager,
@@ -35,6 +47,14 @@ class LeaderboardViewModel @Inject constructor(
      */
     private val _leaderboardEntries = MutableStateFlow<List<LeaderboardEarner>>(emptyList())
     val leaderboardEntries: StateFlow<List<LeaderboardEarner>> = _leaderboardEntries.asStateFlow()
+
+    /** The list's load, the controller's: Sdk.DataLeaderboardLoad*. */
+    var listLoad by mutableStateOf<String>(Sdk.DataLeaderboardLoadLoading)
+        private set
+
+    /** A read of the list is out: the pull's spinner. */
+    var isRefreshingList by mutableStateOf(false)
+        private set
 
     /**
      * The rank of the network in the leaderboard
@@ -57,15 +77,9 @@ class LeaderboardViewModel @Inject constructor(
     private var isSettingNetworkRankingPublic = false
 
     /**
-     * For refreshing content
+     * The ranking read is out (pull to refresh)
      */
     var isLoading by mutableStateOf(false)
-        private set
-
-    /**
-     * Use for displaying toast error messages
-     */
-    var errorOccurred by mutableStateOf(false)
         private set
 
     /**
@@ -74,12 +88,8 @@ class LeaderboardViewModel @Inject constructor(
     var networkId by mutableStateOf<String?>(null)
         private set
 
-    val resetErrorOccurred: () -> Unit = {
-        errorOccurred = false
-    }
-
     /**
-     * For initialization
+     * Until the first ranking read answers
      */
     var isInitializing by mutableStateOf(true)
         private set
@@ -94,10 +104,25 @@ class LeaderboardViewModel @Inject constructor(
         displayErrorMsg = it
     }
 
-    /**
-     * Used for initialization and pull to refresh
-     */
+    // the list's controller must be closed on the device that opened it, so
+    // the owner is tracked across device changes (as PointsLeaderboardViewModel)
+    private var listVc: DataLeaderboardViewController? = null
+    private var listVcDevice: DeviceLocal? = null
+    private var listSub: Sub? = null
+    private var removeDeviceChangeListener: (() -> Unit)? = null
+
+    /** Pull to refresh: the list (the controller reads it) and the ranking. */
     fun fetchLeaderboardData() {
+        listVc?.refresh()
+        fetchRanking()
+    }
+
+    /** Try again after the list's read failed with nothing shown. */
+    fun retryList() {
+        listVc?.refresh()
+    }
+
+    private fun fetchRanking() {
         if (isLoading) {
             return
         }
@@ -107,15 +132,7 @@ class LeaderboardViewModel @Inject constructor(
         viewModelScope.launch {
             try {
 
-                val leaderboardDeferred = async { getLeaderboard() }
-                val rankingDeferred = async { getRanking() }
-
-                val leaderboardResult = leaderboardDeferred.await()
-                val rankingResult = rankingDeferred.await()
-
-                leaderboardResult.onSuccess { earners ->
-                    _leaderboardEntries.value = earners
-                }
+                val rankingResult = getRanking()
 
                 rankingResult.onSuccess { result ->
                     // `NetworkRanking` is a pointer in the sdk, so it is null
@@ -130,11 +147,8 @@ class LeaderboardViewModel @Inject constructor(
                     }
                 }
 
-                val anyFailure = leaderboardResult.isFailure || rankingResult.isFailure
-
-                if (anyFailure) {
-                    errorOccurred = true
-                    Log.i(TAG, "One or more operations failed")
+                if (rankingResult.isFailure) {
+                    Log.i(TAG, "the network ranking read failed")
                 }
 
                 isLoading = false
@@ -170,63 +184,9 @@ class LeaderboardViewModel @Inject constructor(
                 } ?: continuation.resumeWith(Result.failure(IllegalStateException("Device or API is null")))
             }
         } catch (e: Exception) {
-            viewModelScope.launch { errorOccurred = true }
             Result.failure(e)
         }
 
-    }
-
-    @OptIn(ExperimentalCoroutinesApi::class)
-    private suspend fun getLeaderboard(): Result<List<LeaderboardEarner>> {
-        val args = GetLeaderboardArgs()
-
-        return try {
-            suspendCancellableCoroutine { continuation ->
-                deviceManager.device?.api?.getLeaderboard(args) { result, error ->
-                    if (error != null) {
-                        Log.i(TAG, "error fetching leaderboard: ${error.message}")
-                        continuation.resumeWith(Result.failure(error))
-                        return@getLeaderboard
-                    }
-
-                    if (result == null) {
-                        val nullError = IllegalStateException("Result is null")
-                        Log.i(TAG, "error fetching leaderboard: result is null")
-                        continuation.resumeWith(Result.failure(nullError))
-                        return@getLeaderboard
-                    }
-
-                    if (result.error != null) {
-                        val resultError = IllegalStateException("get leaderboard: result error: ${result.error.message}")
-                        continuation.resumeWith(Result.failure(resultError))
-                        return@getLeaderboard
-                    }
-
-                    val earners = mutableListOf<LeaderboardEarner>()
-
-                    // `LeaderboardResult.Earners` is a pointer in the sdk, so it
-                    // is null whenever the server does not populate it -- an
-                    // empty leaderboard, or an api that does not serve this
-                    // endpoint at all. Dereferencing it threw inside a gomobile
-                    // callback, where the exception cannot cross JNI, so ART
-                    // aborted the whole process rather than surfacing an error.
-                    // No earners is an empty leaderboard, not a failure.
-                    val earnersList = result.earners
-                    if (earnersList != null) {
-                        for (i in 0 until earnersList.len()) {
-                            earners.add(earnersList.get(i))
-                        }
-                    }
-
-                    // You need Result.success(Result.success(Unit)) because the coroutine expects a Result of your function's return type,
-                    // which is itself a Result<Unit>.
-                    continuation.resumeWith(Result.success(Result.success(earners)))
-                } ?: continuation.resumeWith(Result.failure(IllegalStateException("Device or API is null")))
-            }
-        } catch (e: Exception) {
-            viewModelScope.launch { errorOccurred = true }
-            Result.failure(e)
-        }
     }
 
     suspend fun toggleNetworkRankingVisibility() {
@@ -249,10 +209,10 @@ class LeaderboardViewModel @Inject constructor(
                         return@setNetworkLeaderboardPublic
                     }
 
-                    // unlike getLeaderboard, this callback never null-checked
-                    // `result`. Throwing here aborts the process rather than
-                    // failing the call, because the exception cannot cross JNI
-                    // out of a gomobile callback.
+                    // this callback once never null-checked `result`. Throwing
+                    // here aborts the process rather than failing the call,
+                    // because the exception cannot cross JNI out of a gomobile
+                    // callback.
                     if (result == null) {
                         continuation.resumeWith(
                             Result.failure(IllegalStateException("set leaderboard public: result is null"))
@@ -279,18 +239,9 @@ class LeaderboardViewModel @Inject constructor(
 
         isNetworkRankingPublic = isPublic
 
-        viewModelScope.launch {
-            try {
-                val leaderboardDeferred = async { getLeaderboard() }
-                val leaderboardResult = leaderboardDeferred.await()
-
-                leaderboardResult.onSuccess { earners ->
-                    _leaderboardEntries.value = earners
-                }
-            } finally {
-                isSettingNetworkRankingPublic = false
-            }
-        }
+        // the list shows or hides the network's name: the controller reads it again
+        listVc?.refresh()
+        isSettingNetworkRankingPublic = false
 
     }
 
@@ -327,7 +278,11 @@ class LeaderboardViewModel @Inject constructor(
     }
 
     init {
-        fetchLeaderboardData()
+        // the listener hears the current device at once
+        removeDeviceChangeListener = deviceManager.addDeviceChangeListener { device ->
+            viewModelScope.launch { attachList(device) }
+        }
+        fetchRanking()
 
         val networkSpace = networkSpaceManagerProvider.getNetworkSpace()
         val localState = networkSpace?.asyncLocalState
@@ -337,6 +292,65 @@ class LeaderboardViewModel @Inject constructor(
                 networkId = if (success) jwt?.networkId?.toString() ?: "" else ""
             }
         }
+    }
+
+    /** Opens the list's controller on the signed-in device; another device closes the old one's. */
+    private fun attachList(device: DeviceLocal?) {
+        if (device === listVcDevice && listVc != null) {
+            return
+        }
+        detachList()
+        if (device == null) {
+            readList(null)
+            return
+        }
+        val vc = device.openDataLeaderboardViewController()
+        listVc = vc
+        listVcDevice = device
+        listSub = vc.addDataLeaderboardListener {
+            // the sdk calls from its own thread; the state is read on main
+            viewModelScope.launch {
+                if (listVc === vc) {
+                    readList(vc)
+                }
+            }
+        }
+        readList(vc)
+        // reads the list unless it is loaded
+        vc.start()
+    }
+
+    private fun detachList() {
+        listSub?.close()
+        listSub = null
+        val vc = listVc
+        val device = listVcDevice
+        listVc = null
+        listVcDevice = null
+        if (vc != null && device != null) {
+            device.closeDataLeaderboardViewController(vc)
+        }
+    }
+
+    /** Mirrors the controller's list into Compose; null is signed out. */
+    private fun readList(vc: DataLeaderboardViewController?) {
+        listLoad = vc?.load ?: Sdk.DataLeaderboardLoadLoading
+        isRefreshingList = vc?.isRefreshing ?: false
+        val earners = mutableListOf<LeaderboardEarner>()
+        val list = vc?.earners
+        if (list != null) {
+            for (i in 0 until list.len()) {
+                list.get(i)?.let { earners.add(it) }
+            }
+        }
+        _leaderboardEntries.value = earners
+    }
+
+    override fun onCleared() {
+        removeDeviceChangeListener?.invoke()
+        removeDeviceChangeListener = null
+        detachList()
+        super.onCleared()
     }
 
 }

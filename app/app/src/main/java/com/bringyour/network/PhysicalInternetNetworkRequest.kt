@@ -65,3 +65,32 @@ internal fun hasPhysicalInternetNetwork(connectivityManager: ConnectivityManager
         }
     }.getOrDefault(true)
 }
+
+/**
+ * MainApplication's physical network callback registration
+ * (addOfflineCallback) around its snapshot: whether a physical internet
+ * network is connected (hasPhysicalInternetNetwork, getAllNetworks and each
+ * network's capabilities: binder calls that waited seconds on a busy system
+ * server on the main thread at the startup; Play Android vitals, 60 days to
+ * 12-05, factury crash/android A16) is asked on [queue], off the main thread,
+ * and the callback is registered on the main thread with the answer, after
+ * the snapshot as before. A [cancel] (removeOfflineCallback) before the
+ * answer registers nothing, and only the newest [start] registers. Main
+ * thread only, but the snapshot.
+ */
+internal class PhysicalNetworkRegistration(private val queue: VpnStartQueue) {
+    private var generation = 0L
+
+    /** [register] gets, on the main thread, whether a physical network was connected. */
+    fun start(snapshot: () -> Boolean, register: (hasNetwork: Boolean) -> Unit) {
+        val asked = ++generation
+        queue.submit(work = snapshot) { answer ->
+            if (generation == asked) register(answer.getOrDefault(true))
+        }
+    }
+
+    /** No registration asked so far happens. */
+    fun cancel() {
+        generation += 1
+    }
+}

@@ -37,7 +37,7 @@ class ConnectButtonDescriptionTest {
             description(ConnectStatus.CONNECTED, insufficientBalance = true, dataLimitReached = true),
         )
         assertEquals(
-            R.string.insufficient_balance,
+            R.string.out_of_data_free_title,
             description(ConnectStatus.CONNECTED, insufficientBalance = true),
         )
     }
@@ -58,7 +58,7 @@ class ConnectButtonDescriptionTest {
         }
         // the balance states still replace everything
         assertEquals(
-            R.string.insufficient_balance,
+            R.string.out_of_data_free_title,
             description(ConnectStatus.CONNECTING, insufficientBalance = true, postQuantumUnavailable = true),
         )
         assertEquals(
@@ -86,8 +86,8 @@ class ConnectButtonDescriptionTest {
             description(ConnectStatus.CONNECT_FAILED) to R.string.conn_failed,
             description(ConnectStatus.CONNECTED, displayReconnectTunnel = true) to R.string.reconnect_tunnel_status_indicator,
             description(ConnectStatus.CONNECT_FAILED, displayReconnectTunnel = true) to R.string.conn_failed,
-            description(ConnectStatus.CONNECTED, insufficientBalance = true) to R.string.insufficient_balance,
-            description(ConnectStatus.CONNECT_FAILED, insufficientBalance = true) to R.string.insufficient_balance,
+            description(ConnectStatus.CONNECTED, insufficientBalance = true) to R.string.out_of_data_free_title,
+            description(ConnectStatus.CONNECT_FAILED, insufficientBalance = true) to R.string.out_of_data_free_title,
             description(
                 ConnectStatus.DISCONNECTED,
                 insufficientBalance = true,

@@ -27,7 +27,7 @@ fun NonPlayPlanSurface(
     surface: String,
     purchaser: PlanPurchaser,
     upgradeInProgress: Boolean,
-    freeTrialDays: Int = FREE_TRIAL_DAYS,
+    freeTrialDays: Int,
 ) {
     var selectedPlan by rememberSaveable { mutableStateOf(PlanType.YEARLY) }
 

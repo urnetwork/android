@@ -106,3 +106,29 @@ private fun <T> List<T>.getValue(index: Int?): T {
     check(index != null && index in indices) { "classifier returned no verified control" }
     return this[index]
 }
+
+/** The connection request's state on screen now, without waiting (device checks). */
+internal fun UiDevice.vpnConsentPrompt(): VpnConsentPrompt = classifyVpnConsentPrompt(vpnConsentPromptControls())
+
+/** The packages that own dialog buttons on screen now, for a foreign prompt's skip reason. */
+internal fun UiDevice.vpnConsentPromptPackages(): List<String> =
+    vpnConsentPromptControls().mapNotNull { it.packageName?.trim() }.distinct().sorted()
+
+private fun UiDevice.vpnConsentPromptControls(): List<VpnConsentControlIdentity> = buildList {
+    addAll(findObjects(By.res(VPN_CONSENT_BUTTON_RESOURCE)))
+    addAll(findObjects(By.res(VPN_CONSENT_DECLINE_RESOURCE)))
+}.map { it.identity() }
+
+/**
+ * Clicks only the verified cancel of the connection request
+ * (classifyVpnConsentDecline). Returns what was on screen; the click happened
+ * only for DECLINE_VPN.
+ */
+internal fun UiDevice.declineVerifiedVpnConsent(): VpnConsentStackAction {
+    val candidates = findObjects(By.res(VPN_CONSENT_DECLINE_RESOURCE))
+    val decision = classifyVpnConsentDecline(candidates.map { it.identity() })
+    if (decision.action == VpnConsentStackAction.DECLINE_VPN) {
+        candidates.getValue(decision.selectedIndex).click()
+    }
+    return decision.action
+}

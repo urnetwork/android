@@ -1,7 +1,7 @@
 package com.bringyour.network.ui.components
 
 import com.bringyour.network.ui.components.referral.LocalReferralCountLoad
-import com.bringyour.network.ui.components.referral.LocalReferralTerms
+import com.bringyour.network.ui.components.referral.LocalReferralEarnedGibPerDay
 import com.bringyour.network.ui.components.referral.ReferralBonusLine
 import com.bringyour.network.ui.components.referral.referralBonusLine
 import com.bringyour.network.ui.shared.models.SectionLoad
@@ -45,11 +45,12 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.bringyour.network.R
-import com.bringyour.network.ui.theme.BlueMedium
+import com.bringyour.network.ui.theme.BlueDeep
+import com.bringyour.network.ui.theme.FaintMark
 import com.bringyour.network.ui.theme.Red
-import com.bringyour.network.ui.theme.TextFaint
 import com.bringyour.network.ui.theme.TextMuted
 import com.bringyour.network.ui.theme.URNetworkTheme
+import com.bringyour.network.ui.theme.TextFaint
 import com.bringyour.network.utils.formatBalanceBytes
 
 @Composable
@@ -78,9 +79,10 @@ fun UsageBar(
     val totalBytes = usedBytes + pendingBytes + availableBytes
     val cornerRadius = 6.dp
 
-    val usedColor = BlueMedium
+    // the used series: the blue of dots and series, #2A60FF in the dark theme
+    val usedColor = BlueDeep
     val pendingColor = Red
-    val availableColor = TextFaint
+    val availableColor = FaintMark
 
     fun minNonZeroBytes(bytes: Long): Long {
 
@@ -113,7 +115,7 @@ fun UsageBar(
                         .weight(1f)
                         .fillMaxHeight()
                         .clip(RoundedCornerShape(cornerRadius))
-                        .background(TextFaint.copy(alpha = 0.3f))
+                        .background(FaintMark.copy(alpha = 0.3f))
                 )
             } else {
                 /**
@@ -296,7 +298,7 @@ fun UsageBar(
             val line = referralBonusLine(
                 load = referralCountLoad,
                 totalReferrals = totalReferrals,
-                terms = LocalReferralTerms.current,
+                earnedGibPerDay = LocalReferralEarnedGibPerDay.current,
             )
             Text(
                 if (line is ReferralBonusLine.Earned) {
@@ -334,7 +336,7 @@ fun UsageBar(
                     Icon(
                         Icons.AutoMirrored.Filled.KeyboardArrowRight,
                         contentDescription = null,
-                        tint = TextMuted,
+                        tint = TextFaint,
                         modifier = Modifier.size(16.dp)
                     )
                 }

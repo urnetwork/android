@@ -67,7 +67,7 @@ import com.bringyour.network.ui.components.stackedSplit
 import com.bringyour.network.ui.stats.AppSplitRulesPanel
 import com.bringyour.network.ui.stats.ConnectStatsTiles
 import com.bringyour.network.ui.stats.dnsPresetName
-import com.bringyour.network.ui.theme.MainTintedBackgroundBase
+import com.bringyour.network.ui.theme.FloatingShadowDrawn
 import com.bringyour.network.ui.theme.Pink
 import com.bringyour.network.ui.theme.TopBarTitleTextStyle
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -113,6 +113,7 @@ import com.bringyour.network.MainApplication
 import com.bringyour.network.PrivateDnsMode
 import com.bringyour.network.privateDnsStrictNoticeHost
 import com.bringyour.network.R
+import com.bringyour.network.ui.theme.floatingEdge
 import com.bringyour.sdk.ConnectGrid
 import com.bringyour.sdk.ConnectLocation
 import com.bringyour.sdk.Id
@@ -126,14 +127,18 @@ import com.bringyour.network.ui.components.PromptSolanaDAppStoreReview
 import com.bringyour.network.ui.components.overlays.OverlayMode
 import com.bringyour.network.ui.shared.managers.rememberReviewManager
 import com.bringyour.network.ui.shared.models.BundleStore
+import com.bringyour.network.ui.shared.models.ConnectDotTone
 import com.bringyour.network.ui.shared.models.ConnectStatus
 import com.bringyour.network.ui.shared.viewmodels.OverlayViewModel
 import com.bringyour.network.ui.shared.viewmodels.Plan
 import com.bringyour.network.ui.shared.viewmodels.PlanViewModel
 import com.bringyour.network.ui.shared.viewmodels.SubscriptionBalanceViewModel
 import com.bringyour.network.ui.upgrade.PaymentPastDueNotice
-import com.bringyour.network.ui.theme.Black
-import com.bringyour.network.ui.theme.SheetBlack
+import com.bringyour.network.ui.upgrade.rememberUpdatePaymentAction
+import com.bringyour.network.ui.theme.SheetBackground
+import com.bringyour.network.ui.theme.PageBackground
+import com.bringyour.network.ui.theme.DragHandle
+import com.bringyour.network.ui.theme.SheetCardBackground
 import com.bringyour.sdk.ContractStatus
 import com.bringyour.sdk.DeviceLocal
 import kotlinx.coroutines.delay
@@ -176,44 +181,43 @@ fun ConnectScreen(
 
     val connectStatus by connectViewModel.connectStatus.collectAsState()
     // what the connect controls show: connecting from the tap, also while a
-    // start waits on its balance (StartConnectAdmission)
+    // start waits on the sdk's balance read (StartConnect)
     val displayConnectStatus by connectViewModel.displayConnectStatus.collectAsState()
+    // what the status line says of the connection: the sdk's display state
+    val displayState by connectViewModel.displayState.collectAsState()
     val contractStatus by connectViewModel.contractStatus.collectAsState()
     val transportDelay by connectViewModel.transportDelay.collectAsState()
+    val killSwitchNoticeVisible by connectViewModel.killSwitchNoticeVisible.collectAsState()
 
     val networkUser by accountViewModel.networkUser.collectAsState()
 
     val availableBytes by subscriptionBalanceViewModel.availableBalanceByteCount.collectAsState()
     val dailyByteCount by subscriptionBalanceViewModel.startBalanceByteCount.collectAsState()
 
-    // the last fetched account balance, as the start connect gate outside the
-    // ui reads it (MainApplication.checkStartConnect)
+    // the last fetched account balance, as the start gate is told it
+    // (MainApplication.feedStartGate)
     val screenContext = LocalContext.current
     val balanceChanges by com.bringyour.network.widgets.WidgetSnapshotStore.changes.collectAsState()
     val accountBalance = remember(balanceChanges) {
         com.bringyour.network.widgets.WidgetSnapshotStore.loadBalance(screenContext)
     }
-    val balanceExhausted = accountBalanceExhausted(accountBalance)
     // a connect insufficient balance blocked, waiting to be retried (BalanceRecovery)
     val balanceRecoveryState by (
         (screenContext.applicationContext as? MainApplication)?.balanceRecoveryState
             ?: kotlinx.coroutines.flow.MutableStateFlow(BalanceRecoveryState())
         ).collectAsState()
-    // upgrade shown in place of connect on the account balance alone: make
-    // sure that balance is current, so a stale zero does not hide connect
-    val balanceGatesConnect = balanceExhausted && displayConnectStatus == ConnectStatus.DISCONNECTED
-    LaunchedEffect(balanceGatesConnect, balanceChanges) {
-        if (balanceGatesConnect) {
-            (screenContext.applicationContext as? MainApplication)?.refreshStartConnectBalanceIfStale()
+    // the upgrade in place of connect is the sdk's (the snapshot's main
+    // control, owner 2026-12-08): out of balance, or with nothing connected the
+    // last balance read with nothing left. A start waiting on its balance shows
+    // connecting, and the read decides it. A stale balance the upgrade rests on
+    // is read again by the sdk's start gate, so a stale zero does not hide
+    // connect for long.
+    val displayInsufficientBalance by connectViewModel.outOfBalanceUpgrade.collectAsState()
+    LaunchedEffect(displayInsufficientBalance) {
+        if (displayInsufficientBalance) {
+            (screenContext.applicationContext as? MainApplication)?.refreshAccountBalanceIfStale()
         }
     }
-    // a start waiting on its balance shows connecting, not the account
-    // balance's upgrade; the gate refuses it if the fetched balance is out
-    val displayInsufficientBalance = com.bringyour.network.ui.connect.displayInsufficientBalance(
-        contractInsufficientBalance = contractStatus?.insufficientBalance == true,
-        accountBalanceExhausted = balanceExhausted,
-        connectRequested = displayConnectStatus != ConnectStatus.DISCONNECTED,
-    ) && !isPro
     // a paying account refused at a data limit (DataLimitGate), and whether a
     // tunnel is running, for what the alert says about the traffic
     val dataLimitReached = connectViewModel.dataLimitReached
@@ -240,6 +244,12 @@ fun ConnectScreen(
         privateDnsMode,
         connectStatus == ConnectStatus.CONNECTED,
     )
+
+    // the VPN keeps stopping as it starts: the lost-tunnel line says so
+    val tunnelKeepsStopping by (
+        application?.tunnelKeepsStopping
+            ?: kotlinx.coroutines.flow.MutableStateFlow(false)
+        ).collectAsState()
 
     val promptReview = {
         val activity = context as? android.app.Activity
@@ -381,19 +391,29 @@ fun ConnectScreen(
         }
     }
 
+    // the status row's notice and the dot's tone are the sdk's (owner,
+    // 2026-12-08): every app shows the same processing line while a purchase
+    // is confirmed, and degraded takes the failure colour as failed does
+    val statusNotice = Sdk.connectStatusNoticeFor(subscriptionBalanceViewModel.isPollingSubscriptionBalance)
+    val dotTone = ConnectDotTone.fromString(Sdk.connectDotToneFor(displayState.name, statusNotice))
+        ?: ConnectDotTone.IDLE
+
     val connectStatusIndicator: @Composable () -> Unit = {
         ConnectStatusIndicator(
             status = displayConnectStatus,
+            displayState = displayState,
             windowCurrentSize = connectViewModel.windowCurrentSize,
             networkName = networkUser?.networkName,
             guestMode = accountViewModel.loginMode == LoginMode.Guest,
             displayReconnectTunnel = connectViewModel.displayReconnectTunnel,
             contractStatus = contractStatus,
             currentPlan = currentPlan,
-            isPollingSubscriptionBalance = subscriptionBalanceViewModel.isPollingSubscriptionBalance,
+            processing = statusNotice == Sdk.ConnectStatusNoticeProcessing,
+            dotTone = dotTone,
             onShowProviderLocations = { navController.navigate(Route.ProviderLocations) },
             dataLimitReached = dataLimitReached,
             postQuantumUnavailableLocationName = connectViewModel.postQuantumUnavailableLocationName,
+            tunnelKeepsStopping = tunnelKeepsStopping,
         )
     }
 
@@ -426,6 +446,10 @@ fun ConnectScreen(
         connectStatus = displayConnectStatus,
         displayReconnectTunnel = connectViewModel.displayReconnectTunnel,
     )
+    // the Pro-ending banner's Renew for a card or App Store window: ur.io's
+    // Manage subscription, signed in, where the flavor may link to it (null
+    // on Play, which links to no billing outside Play Billing)
+    val openManageSubscription = rememberUpdatePaymentAction(subscriptionBalanceViewModel)
     // the connect buttons with their notices, at the foot of a pane
     val paneActions: @Composable () -> Unit = {
         Column(modifier = Modifier.fillMaxWidth()) {
@@ -440,6 +464,8 @@ fun ConnectScreen(
                 privateDnsStrictHost = privateDnsStrictHost,
                 privateDnsPresetName = dnsSettingsViewModel.selectedPresetName?.let { dnsPresetName(it) },
                 showDataInfo = { dataInfoPresented = true },
+                refreshBalance = subscriptionBalanceViewModel.fetchSubscriptionBalance,
+                disconnect = connectViewModel.disconnect,
             )
             // the selected location has no post-quantum exits right now:
             // another location or post-quantum off
@@ -455,6 +481,9 @@ fun ConnectScreen(
             ProFeaturesNotice(navController = navController)
             // the account's sign-in ended while this device stays signed in
             AccountSignInNotice()
+            // little of today's free data left, or a year of Pro that will
+            // not renew ending soon (DataPlanAlerts)
+            DataPlanAlertNotices(navController = navController, openManageSubscription = openManageSubscription)
             Spacer(modifier = Modifier.height(12.dp))
             ConnectActionButtonRow(
                 actionButtons = actionButtons,
@@ -536,6 +565,8 @@ fun ConnectScreen(
                 },
                 postQuantumUnavailableLocationName = connectViewModel.postQuantumUnavailableLocationName,
                 turnOffPostQuantum = { connectViewModel.setPostQuantumEncryption(false) },
+                refreshBalance = subscriptionBalanceViewModel.fetchSubscriptionBalance,
+                openManageSubscription = openManageSubscription,
                 // a payment that did not go through, under the plan card's plan
                 planNotices = {
                     PaymentPastDueNotice(
@@ -592,7 +623,7 @@ fun ConnectScreen(
                     Column(
                         modifier = Modifier
                             .fillMaxSize()
-                            .background(SheetBlack)
+                            .background(SheetBackground)
                             .onGloballyPositioned {
                                 locationPaneOnScreen = Rect(it.positionOnScreen(), it.size.toSize())
                             }
@@ -652,7 +683,7 @@ fun ConnectScreen(
                     Column(
                         modifier = Modifier
                             .fillMaxSize()
-                            .background(SheetBlack)
+                            .background(SheetBackground)
                             .onGloballyPositioned {
                                 locationPaneOnScreen = Rect(it.positionOnScreen(), it.size.toSize())
                             }
@@ -672,7 +703,7 @@ fun ConnectScreen(
                             Box(
                                 modifier = Modifier
                                     .fillMaxWidth()
-                                    .background(MainTintedBackgroundBase, RoundedCornerShape(12.dp))
+                                    .background(SheetCardBackground, RoundedCornerShape(12.dp))
                                     .padding(horizontal = 16.dp, vertical = 8.dp)
                             ) {
                                 OpenProviderListButton(
@@ -698,7 +729,7 @@ fun ConnectScreen(
                             Column(
                                 modifier = Modifier
                                     .fillMaxWidth()
-                                    .background(MainTintedBackgroundBase, RoundedCornerShape(12.dp))
+                                    .background(SheetCardBackground, RoundedCornerShape(12.dp))
                                     // the last option switch's 48 dp touch target
                                     // fills the rest of the bottom
                                     .padding(start = 16.dp, top = 16.dp, end = 16.dp, bottom = 2.dp)
@@ -717,6 +748,12 @@ fun ConnectScreen(
                                     toggleAllowDirect = connectViewModel.toggleAllowDirect,
                                     postQuantumEncryption = connectViewModel.postQuantumEncryption,
                                     togglePostQuantumEncryption = connectViewModel.togglePostQuantumEncryption,
+                                    advanced = {
+                                        AdvancedSettingsRow(
+                                            navController = navController,
+                                            isPro = isPro,
+                                        )
+                                    },
                                 )
                             }
 
@@ -815,15 +852,30 @@ fun ConnectScreen(
         } else {
             Dp.Unspecified
         }
-        SlowInternetPill(
-            transportDelay = transportDelay,
-            available = displayConnectStatus != ConnectStatus.DISCONNECTED,
-            hidden = referralToastVisible,
-            setPillVisible = connectViewModel.setSlowInternetPillVisible,
+        // the top end's notices, one under the other: the slow internet pill,
+        // then the kill switch notice (owner, 2026-12-07), which takes the
+        // pill's spot when the pill is not up
+        Column(
             modifier = Modifier
                 .align(Alignment.TopEnd)
                 .widthIn(max = connectPaneWidth),
-        )
+            horizontalAlignment = Alignment.End,
+        ) {
+            SlowInternetPill(
+                transportDelay = transportDelay,
+                available = displayConnectStatus != ConnectStatus.DISCONNECTED,
+                hidden = referralToastVisible,
+                setPillVisible = connectViewModel.setSlowInternetPillVisible,
+                stackGap = NoticeStackGap,
+            )
+            // the sdk's notice, while the connect controls show disconnected
+            // too: a tap's connecting shows before the sdk's status moves
+            KillSwitchNotice(
+                visible = killSwitchNoticeVisible && displayConnectStatus == ConnectStatus.DISCONNECTED,
+                hidden = referralToastVisible,
+                modifier = Modifier.padding(end = 16.dp),
+            )
+        }
     }
 
     // the location picker over its pane, in the pane arrangements: anchored
@@ -840,6 +892,7 @@ fun ConnectScreen(
         ) {
             val keyboardController = LocalSoftwareKeyboardController.current
             val fetchLocationsState by remember { locationsViewModel.filterLocationsState }.collectAsState()
+            val feedNotice by remember { locationsViewModel.feedNotice }.collectAsState()
             val dialogListState = rememberLocationListState(locationListPosition)
             Column(modifier = Modifier.fillMaxSize()) {
                 Row(
@@ -869,6 +922,7 @@ fun ConnectScreen(
                     setSearchQueryTextFieldValue = locationsViewModel.setSearchQueryTextFieldValue,
                     searchQueryTextFieldValue = locationsViewModel.searchQueryTextFieldValue,
                     fetchLocationsState = fetchLocationsState,
+                    feedNotice = feedNotice,
                     // a pick updates the connect target in place
                     connect = {
                         connectViewModel.connect(it)
@@ -1100,7 +1154,7 @@ fun ConnectActionsSheetScaffold(
         Box(
             modifier = Modifier
                 .fillMaxSize()
-                .background(Black)
+                .background(PageBackground)
         ) {
             Box(
                 modifier = Modifier
@@ -1160,6 +1214,7 @@ fun ConnectActionsSheetScaffold(
                         val offset = drawerState.draggable.offset
                         IntOffset(0, (if (offset.isNaN()) restingOffsetPx else offset).roundToInt())
                     }
+                    .floatingEdge(BottomSheetDefaults.ExpandedShape)
                     .onSizeChanged { sheetHeightPx = it.height }
                     .nestedScroll(separateSheetAndContentGestures)
                     // keyboard focus on what the collapsed drawer hides below
@@ -1194,8 +1249,10 @@ fun ConnectActionsSheetScaffold(
                         }
                     },
                 shape = BottomSheetDefaults.ExpandedShape,
-                color = SheetBlack,
-                shadowElevation = 1.dp,
+                color = SheetBackground,
+                // the floating edge (on the modifier): the light theme's shadow
+                // in place of the dark theme's slight one, which keeps it
+                shadowElevation = if (FloatingShadowDrawn) 0.dp else 1.dp,
             ) {
                 Column(modifier = Modifier.fillMaxWidth()) {
                     // the drag handle: the drawer's own drag target, grabbing the
@@ -1226,7 +1283,7 @@ fun ConnectActionsSheetScaffold(
                             },
                         contentAlignment = Alignment.TopCenter,
                     ) {
-                        BottomSheetDefaults.DragHandle()
+                        BottomSheetDefaults.DragHandle(color = DragHandle)
                     }
 
                     Box(
@@ -1369,8 +1426,15 @@ private val SheetFlingVelocityThreshold = 125.dp
  */
 private val SheetPullThreshold = 56.dp
 
-/** Room at the top of a connect pane for the slow internet pill above the graphic. */
+/**
+ * Room at the top of a connect pane for the slow internet pill above the
+ * graphic, or the kill switch notice, which takes the pill's spot when it
+ * shows alone.
+ */
 private val SlowInternetPillRoom = 48.dp
+
+/** The gap between the slow internet pill and the kill switch notice stacked under it. */
+private val NoticeStackGap = 8.dp
 
 /** The connect buttons at the foot of a connect pane keep to a readable width. */
 private val PaneActionsMaxWidth = 400.dp

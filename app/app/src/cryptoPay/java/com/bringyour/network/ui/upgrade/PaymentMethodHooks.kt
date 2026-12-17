@@ -45,6 +45,7 @@ import com.bringyour.network.ui.shared.viewmodels.PlanViewModel
 import com.bringyour.network.ui.shared.viewmodels.SubscriptionBalanceViewModel
 import com.bringyour.network.ui.theme.BlueMedium
 import com.bringyour.network.ui.theme.TextMuted
+import com.bringyour.network.ui.theme.TextFaint
 import com.bringyour.sdk.Sdk
 import java.text.DateFormat
 import java.util.Date
@@ -64,6 +65,14 @@ import java.util.Date
  */
 internal const val CRYPTO_PAY_SUPPORTED = true
 
+/**
+ * The coin-paid term of a plan response, for the Pro-ending alert
+ * (DataPlanAlerts, D4 addendum): its banner waits for the paid term to end
+ * and gives way to the term's own notice (CryptoTermNotice).
+ */
+internal fun cryptoTermWindowOf(result: com.bringyour.sdk.SubscriptionBalanceResult): com.bringyour.network.CryptoTermWindow? =
+    result.cryptoTerm?.let { com.bringyour.network.cryptoTermWindow(it.termEndTime, it.graceEndTime) }
+
 /** The activity's crypto invoice, for the hooks below; provided by [PaymentMethodsScope]. */
 val LocalCryptoPay = staticCompositionLocalOf<CryptoPayViewModel?> { null }
 
@@ -81,8 +90,13 @@ fun PaymentMethodsScope(content: @Composable () -> Unit) {
 
 /**
  * The invoice sheet, above whatever screen opened it, and what follows an
- * invoice: a paid one does what a card purchase does once it is done
- * ([onPaid]: the confirmation, and the surface that sold it closes); a
+ * invoice: a paid one does what a card purchase does once it is done. The
+ * balance refresh and the server's confirmation start the moment it is paid
+ * (SubscriptionBalanceViewModel.confirmPurchase). The celebration and
+ * [onPaid] (the surface that sold it closes) follow at once without a refund
+ * code, and once its paid confirmation, which shows the code, is closed with
+ * Done for one with a code, so they don't happen under the sheet that shows
+ * it (holdPurchaseCelebration, releasePurchaseCelebration); a
  * refused start takes the surface's refusal path -- the add-sign-in sheet for
  * a guest network, the payment error dialog for the rest. An unavailable coin
  * says so under its row instead.
@@ -96,10 +110,35 @@ fun CryptoInvoiceHost(
     val cryptoPay = LocalCryptoPay.current ?: return
     val context = LocalContext.current
 
+    // credited: the balance refresh and the server's confirmation start at
+    // once; with a refund code on show, the celebration waits for Done
+    val credited by cryptoPay.credited.collectAsState()
+    LaunchedEffect(credited) {
+        val next = credited ?: return@LaunchedEffect
+        if (!cryptoPay.consumeCredited(next.sequence)) {
+            return@LaunchedEffect
+        }
+        if (next.holdsConfirmation) {
+            subscriptionBalanceViewModel.holdPurchaseCelebration()
+        }
+        subscriptionBalanceViewModel.confirmPurchase()
+    }
+
+    // paid: at once without a refund code, at Done with one: the celebration,
+    // and the surface that sold it closes
     val paidSequence by cryptoPay.paidSequence.collectAsState()
     LaunchedEffect(paidSequence) {
         if (cryptoPay.consumePaid(paidSequence)) {
+            subscriptionBalanceViewModel.releasePurchaseCelebration(celebrate = true)
             onPaid()
+        }
+    }
+
+    // a paid confirmation dropped without Done (a sign-out): its celebration goes too
+    val droppedConfirmation by cryptoPay.droppedConfirmationSequence.collectAsState()
+    LaunchedEffect(droppedConfirmation) {
+        if (cryptoPay.consumeDroppedConfirmation(droppedConfirmation)) {
+            subscriptionBalanceViewModel.releasePurchaseCelebration(celebrate = false)
         }
     }
 
@@ -115,6 +154,17 @@ fun CryptoInvoiceHost(
             CryptoStartRefusal.AddSignInMethod -> subscriptionBalanceViewModel.guestSignInRequired()
             CryptoStartRefusal.AccountNotReady ->
                 planViewModel.setChangePlanError(context.getString(R.string.account_isn_t_ready_for_purchases))
+            // the screen's line alone, never the call's text: busy and sign in
+            // again say what to do, and starting again returns an invoice that opened
+            is CryptoStartRefusal.CallFailed -> planViewModel.setChangePlanError(
+                context.getString(
+                    when (refusal.errorKind) {
+                        Sdk.ApiErrorKindRetryShortly -> R.string.api_error_busy
+                        Sdk.ApiErrorKindNotSent -> R.string.api_error_sign_in_again
+                        else -> R.string.payment_not_completed
+                    }
+                )
+            )
             is CryptoStartRefusal.Refused -> planViewModel.setChangePlanError(
                 // worded as a refused card checkout is: a line of its own, or the screen's line with the words
                 CheckoutRefusal.refusedMessage(
@@ -128,7 +178,12 @@ fun CryptoInvoiceHost(
 
     val visible by cryptoPay.sheetVisible.collectAsState()
     if (visible) {
-        val invoice by cryptoPay.invoice.collectAsState()
+        // a paid invoice with its refund code stays on as its paid
+        // confirmation until Done (CryptoPayViewModel.paidConfirmation); then
+        // onPaid runs, as it does at once for a paid invoice without a code
+        val live by cryptoPay.invoice.collectAsState()
+        val paidConfirmation by cryptoPay.paidConfirmation.collectAsState()
+        val invoice = paidConfirmation ?: live
         val uriPasses = remember(invoice.asset, invoice.uri, invoice.address) { cryptoPay.uriPasses(invoice) }
         val hasPaymentLink = remember(invoice.asset) { cryptoPay.hasPaymentLink(invoice.asset) }
         val wallets = remember(invoice.asset) { cryptoPay.wallets(invoice.asset) }
@@ -141,6 +196,7 @@ fun CryptoInvoiceHost(
             requote = cryptoPay::requote,
             payAnotherWay = cryptoPay::payAnotherWay,
             close = cryptoPay::close,
+            done = cryptoPay::done,
         )
     }
 }
@@ -412,6 +468,7 @@ private fun PaymentInProgressEntry(invoice: CryptoInvoiceSnapshot, setActive: (B
         Icon(
             Icons.AutoMirrored.Filled.KeyboardArrowRight,
             contentDescription = null,
+            tint = TextFaint,
             modifier = Modifier.size(20.dp)
         )
     }

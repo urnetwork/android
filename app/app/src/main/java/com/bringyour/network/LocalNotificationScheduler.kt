@@ -30,9 +30,11 @@ import java.util.concurrent.TimeUnit
  * the sdk again, since the sdk re-checks its rules then (a connection since,
  * a switch turned off).
  *
- * Two families use it: the re-engagement reminders (ReengageInAppOwner, kind
- * reengage.reminder) and the trial reminder (TrialReminders, kind
- * trial.reminder, under its one key), each under keys the other never names.
+ * Three families use it: the re-engagement reminders (ReengageInAppOwner, kind
+ * reengage.reminder), the trial reminder (TrialReminders, kind
+ * trial.reminder, under its one key) and the Pro-ending alert (DataPlanAlerts,
+ * kind data_plan_alerts.pro_ending, under its one key), each under keys the
+ * others never name.
  *
  * WorkManager's jobs do not run while the app is force-stopped, and run late
  * in Doze; the next plan the app applies schedules them again.
@@ -112,6 +114,11 @@ internal object LocalNotificationScheduler {
         workManager.enqueueUniqueWork(key, ExistingWorkPolicy.REPLACE, request)
     }
 
+    /** Withdraws what is pending under [key], for a family the app plans in Kotlin. Any thread. */
+    fun cancelKey(context: Context, key: String) {
+        WorkManager.getInstance(context).cancelUniqueWork(key)
+    }
+
     /** Withdraws what is pending under each key, for a family cancelled without a plan. Any thread. */
     fun cancel(context: Context, keys: StringList?) {
         keys ?: return
@@ -145,6 +152,7 @@ class LocalNotificationWorker(
                     day = inputData.getLong(LocalNotificationScheduler.DATA_DAY, 0L),
                 )
                 Sdk.LocalNotificationKindTrialReminder -> TrialReminderNotice.deliver(applicationContext, inputData)
+                DataPlanAlerts.PRO_ENDING_KIND -> DataPlanAlerts.deliverProEnding(applicationContext, inputData)
             }
         } catch (e: Exception) {
             // a notification that cannot be posted is not retried: the next

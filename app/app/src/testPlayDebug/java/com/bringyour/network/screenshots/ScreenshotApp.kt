@@ -35,6 +35,7 @@ import androidx.lifecycle.ViewModelStore
 import androidx.lifecycle.ViewModelStoreOwner
 import androidx.lifecycle.viewmodel.compose.LocalViewModelStoreOwner
 import androidx.test.core.app.ApplicationProvider
+import com.bringyour.network.DataPlanAlerts
 import com.bringyour.network.DeviceManager
 import com.bringyour.network.JwtManager
 import com.bringyour.network.NetworkSpaceManagerProvider
@@ -48,6 +49,7 @@ import com.bringyour.network.ui.components.LocalWindowLayout
 import com.bringyour.network.ui.components.NavigationLayout
 import com.bringyour.network.ui.components.navigationLayoutFor
 import com.bringyour.network.ui.components.rememberWindowLayout
+import com.bringyour.network.ui.connect.AdvancedSettingsViewModel
 import com.bringyour.network.ui.connect.ConnectViewModel
 import com.bringyour.network.ui.connect.LocationsListViewModel
 import com.bringyour.network.ui.leaderboard.LeaderboardViewModel
@@ -63,10 +65,11 @@ import com.bringyour.network.ui.stats.DnsSettingsViewModel
 import com.bringyour.network.ui.stats.ExtenderStatusViewModel
 import com.bringyour.network.ui.stats.NetworkPeersViewModel
 import com.bringyour.network.ui.stats.ThroughputViewModel
-import com.bringyour.network.ui.theme.Black
 import com.bringyour.network.ui.theme.MainBorderBase
-import com.bringyour.network.ui.theme.Pink
 import com.bringyour.network.ui.theme.URNetworkTheme
+import com.bringyour.network.ui.theme.PageBackground
+import com.bringyour.network.ui.theme.BarBackground
+import com.bringyour.network.ui.theme.NavSelected
 import com.bringyour.network.ui.upgrade.TrialReminders
 import com.github.takahirom.roborazzi.ExperimentalRoborazziApi
 import com.github.takahirom.roborazzi.RoborazziATFAccessibilityCheckOptions
@@ -97,7 +100,7 @@ internal class ScreenshotViewModels(context: Context) : ViewModelStoreOwner {
     val connect = keep(ConnectViewModel(deviceManager, context))
     val overlay = keep(OverlayViewModel())
     val locations = keep(LocationsListViewModel(deviceManager))
-    val subscriptionBalance = keep(SubscriptionBalanceViewModel(deviceManager, jwtManager, context, TrialReminders(context)))
+    val subscriptionBalance = keep(SubscriptionBalanceViewModel(deviceManager, jwtManager, context, TrialReminders(context), DataPlanAlerts(context)))
     val plan = keep(PlanViewModel(context))
     val account = keep(AccountViewModel(deviceManager, networkSpaceManagerProvider))
     val throughput = keep(ThroughputViewModel(deviceManager, ProvidePauseState(context)))
@@ -107,6 +110,8 @@ internal class ScreenshotViewModels(context: Context) : ViewModelStoreOwner {
     val networkPeers = keep(NetworkPeersViewModel(deviceManager))
     // the drawer's extender panel asks hiltViewModel() for its own (ConnectStatsSections)
     val extenderStatus = keep(ExtenderStatusViewModel(deviceManager))
+    // the drawer's Advanced row asks hiltViewModel() for its own (AdvancedSettingsRow)
+    val advancedSettings = keep(AdvancedSettingsViewModel(deviceManager))
     val postQuantumIdentity = keep(PostQuantumIdentityViewModel(deviceManager))
     val leaderboard = keep(LeaderboardViewModel(deviceManager, networkSpaceManagerProvider))
     val pointsLeaderboard = keep(PointsLeaderboardViewModel(deviceManager))
@@ -145,26 +150,26 @@ internal fun AppWindow(
             val navItemColors = NavigationSuiteDefaults.itemColors(
                 navigationBarItemColors = NavigationBarItemDefaults.colors(
                     indicatorColor = Color.Transparent,
-                    selectedIconColor = Pink
+                    selectedIconColor = NavSelected
                 ),
                 navigationRailItemColors = NavigationRailItemDefaults.colors(
                     indicatorColor = Color.Transparent,
-                    selectedIconColor = Pink
+                    selectedIconColor = NavSelected
                 ),
                 navigationDrawerItemColors = NavigationDrawerItemDefaults.colors()
             )
             Box(
                 modifier = Modifier
                     .fillMaxSize()
-                    .background(Black)
+                    .background(PageBackground)
             ) {
                 NavigationSuiteScaffold(
-                    containerColor = Black,
+                    containerColor = PageBackground,
                     contentColor = MaterialTheme.colorScheme.onBackground,
                     navigationSuiteColors = NavigationSuiteDefaults.colors(
-                        navigationRailContainerColor = Black,
-                        navigationBarContentColor = Black,
-                        navigationBarContainerColor = Black,
+                        navigationRailContainerColor = BarBackground,
+                        navigationBarContentColor = BarBackground,
+                        navigationBarContainerColor = BarBackground,
                     ),
                     layoutType = when (navigationLayout) {
                         NavigationLayout.Rail -> NavigationSuiteType.NavigationRail

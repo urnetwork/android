@@ -45,6 +45,7 @@ import com.bringyour.network.ui.components.overlays.WelcomeAnimatedOverlayLogin
 import com.bringyour.network.ui.login.AuthCodeLoadingScreen
 import com.bringyour.network.ui.login.CreateNetworkInstant
 import com.bringyour.network.ui.login.CreateNetworkInstantViewModel
+import com.bringyour.network.ui.login.FinishSigningInOffer
 import com.bringyour.network.ui.login.LoginCreateNetwork
 import com.bringyour.network.ui.login.LoginCreateNetworkParams
 import com.bringyour.network.ui.connection_region.CantReachRegionPrompt
@@ -127,6 +128,10 @@ fun LoginNavHost(
             if (isLoadingAuthCode) {
                 AuthCodeLoadingScreen()
             } else {
+
+                // a new account's saved token without a device client: Finish
+                // signing in retries only its client step (owner decision 10)
+                FinishSigningInOffer()
 
                 if (switchAccount && !currentNetworkName.isNullOrEmpty()) {
                     SwitchAccountScreen(
@@ -241,20 +246,31 @@ fun LoginNavHost(
                             }
                         }
 
-                        composable("create-network-jwt/{authJwtType}/{userAuth}/{authJwt}/{userName}") { backStackEntry ->
+                        composable(
+                            "create-network-jwt/{authJwtType}/{userAuth}/{authJwt}/{userName}?networkName={networkName}",
+                            arguments = listOf(
+                                // a new X account's suggested network name; absent for the others
+                                navArgument("networkName") {
+                                    nullable = true
+                                    defaultValue = null
+                                },
+                            ),
+                        ) { backStackEntry ->
 
                             val userAuth = backStackEntry.arguments?.getString("userAuth") ?: ""
                             val authJwt = backStackEntry.arguments?.getString("authJwt") ?: ""
                             val userName = backStackEntry.arguments?.getString("userName") ?: ""
                             // "google" from the native button, "apple" (or "google") from the ur.io sso bridge
                             val authJwtType = backStackEntry.arguments?.getString("authJwtType")?.ifEmpty { null } ?: "google"
+                            val networkName = backStackEntry.arguments?.getString("networkName") ?: ""
 
                             val createNetworkParams = LoginCreateNetworkParams.LoginCreateAuthJwtParams(
                                 userAuth = userAuth,
                                 authJwtType = authJwtType,
                                 authJwt = authJwt,
                                 userName = userName,
-                                referralCode = referralCode
+                                referralCode = referralCode,
+                                networkName = networkName,
                             )
 
                             LoginCreateNetwork(
@@ -413,7 +429,11 @@ fun LoginNavHost(
                                 ) {
                                     SeedphraseDisplayScreen(
                                         seedphrase = createdSeedphrase,
-                                        onConfirmed = continueIntoApp,
+                                        onConfirmed = {
+                                            // saved: the account's phrase is confirmed (owner decision 10)
+                                            application?.pendingAccounts?.newestPhraseConfirmed()
+                                            continueIntoApp()
+                                        },
                                         onBack = continueIntoApp
                                     )
                                 }
@@ -448,7 +468,13 @@ fun LoginNavHost(
                             val encodedUserAuth = Uri.encode(params.userAuth.ifEmpty { "-" })
                             val encodedAuthJwt = Uri.encode(params.authJwt)
                             val encodedUserName = Uri.encode(params.userName.ifEmpty { "-" })
-                            navController.navigate("create-network-jwt/${encodedType}/${encodedUserAuth}/${encodedAuthJwt}/${encodedUserName}")
+                            // a new X account's network name field starts with the api's suggestion
+                            val networkNameQuery = if (params.networkName.isNotEmpty()) {
+                                "?networkName=${Uri.encode(params.networkName)}"
+                            } else {
+                                ""
+                            }
+                            navController.navigate("create-network-jwt/${encodedType}/${encodedUserAuth}/${encodedAuthJwt}/${encodedUserName}${networkNameQuery}")
                         }
                     }
 

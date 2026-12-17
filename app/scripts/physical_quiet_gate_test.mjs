@@ -8,7 +8,8 @@ import { evaluateQuietWindow, GO_RUNTIME_LIMIT_BYTES, parseArgs, REQUIRED_QUIET_
 
 function evidence(role = "client", durationMs = REQUIRED_QUIET_MS, profile = "ios-memory-audit-v2") {
   const limitBytes = (profile === "android" ? 64 : 32) * 1024 * 1024;
-  const targetBytes = profile === "ios-memory-audit-v1" ? 20 * 1024 * 1024 : limitBytes;
+  const targetBytes = { "ios-memory-audit-v1": 20 * 1024 * 1024, "ios-memory-audit-v3": 24 * 1024 * 1024,
+    "ios-memory-audit-v4": 28 * 1024 * 1024, "ios-memory-audit-v5": 28 * 1024 * 1024 }[profile] ?? limitBytes;
   const base = 1_000_000;
   const phase = "quiet-post-traffic";
   const workloads = { ownerId: "owner-01", label: "post-traffic", startedHostTimeUnixMs: base,
@@ -24,6 +25,9 @@ function evidence(role = "client", durationMs = REQUIRED_QUIET_MS, profile = "io
       memoryProfile: profile,
       goMemoryProfileRateBytes: 0,
       goMemoryLimitBytes: limitBytes, trackedMemory: { targetBytes },
+      // only v4 runs the iOS memory policy, and its app says so
+      ...(["ios-memory-audit-v4", "ios-memory-audit-v5"].includes(profile) ? { iosMemoryPolicy: true } : {}),
+      ...(profile === "ios-memory-audit-v5" ? { adaptiveStackStart: false } : {}),
       elapsedMs, connected: role === "client", tunnelStarted: role !== "direct",
       provideEnabled: role === "provider" },
   });
@@ -96,7 +100,7 @@ test("explicit policy applies exact 32 or 64 MiB ceilings to all live runtime sc
     ["trim-after", (input, bytes) => { Object.assign(input.statusRuntime[1], { idleMemoryTrimCount: 1,
       lastIdleMemoryTrimBeforeBytes: 20 * 1024 * 1024, lastIdleMemoryTrimAfterBytes: bytes }); }, false],
   ];
-  for (const [profile, mib] of [["ios-memory-audit-v1", 28], ["ios-memory-audit-v2", 32], ["android", 64]]) {
+  for (const [profile, mib] of [["ios-memory-audit-v1", 28], ["ios-memory-audit-v2", 32], ["ios-memory-audit-v3", 32], ["ios-memory-audit-v4", 32], ["ios-memory-audit-v5", 32], ["android", 64]]) {
     const limit = mib * 1024 * 1024;
     for (const [scope, change, primary] of scopes) {
       const input = retainedEvidence(profile); change(input, limit);

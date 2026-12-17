@@ -35,8 +35,8 @@ import com.bringyour.network.ui.components.ButtonStyle
 import com.bringyour.network.ui.components.URButton
 import com.bringyour.network.ui.components.URTextInput
 import com.bringyour.network.ui.theme.Red
-import com.bringyour.network.ui.theme.SheetBlack
 import com.bringyour.network.ui.theme.TextMuted
+import com.bringyour.network.ui.theme.SheetBackground
 import com.bringyour.sdk.Api
 import com.bringyour.sdk.BittensorWalletSession
 import com.bringyour.sdk.Sdk
@@ -237,7 +237,7 @@ fun BittensorProofSheets(
             FoldSafeModalBottomSheet(
                 onDismissRequest = { flow.dismiss() },
                 sheetState = sheetState,
-                containerColor = SheetBlack,
+                containerColor = SheetBackground,
             ) {
                 Column(
                     modifier = Modifier
@@ -289,7 +289,7 @@ fun BittensorProofSheets(
             FoldSafeModalBottomSheet(
                 onDismissRequest = { flow.dismiss() },
                 sheetState = sheetState,
-                containerColor = SheetBlack,
+                containerColor = SheetBackground,
             ) {
                 Column(
                     modifier = Modifier
@@ -319,7 +319,7 @@ fun BittensorProofSheets(
             FoldSafeModalBottomSheet(
                 onDismissRequest = { flow.dismiss() },
                 sheetState = sheetState,
-                containerColor = SheetBlack,
+                containerColor = SheetBackground,
             ) {
                 // the payout consent is about 2 KB of JSON, taller than a phone: the sheet
                 // scrolls, or Copy, the fields and Continue below it are out of reach

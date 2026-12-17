@@ -20,9 +20,11 @@ class AddAuthStringsLocalizedTest {
 
     private val sources = listOf(
         "src/main/java/com/bringyour/network/ui/settings/AddAuthMethodSheet.kt",
+        "src/main/java/com/bringyour/network/ui/login/SsoSignInButton.kt",
         "src/google/java/com/bringyour/network/ui/settings/GoogleAddAuthButton.kt",
         "src/ethos_dapp/java/com/bringyour/network/ui/settings/GoogleAddAuthButton.kt",
         "src/solana_dapp/java/com/bringyour/network/ui/settings/GoogleAddAuthButton.kt",
+        "src/ungoogle/java/com/bringyour/network/ui/settings/GoogleAddAuthButton.kt",
         "src/google/java/com/bringyour/network/ui/login/LoginInitial.kt",
         "src/ethos_dapp/java/com/bringyour/network/ui/login/LoginInitial.kt",
         "src/ungoogle/java/com/bringyour/network/ui/login/LoginInitial.kt",
@@ -55,6 +57,18 @@ class AddAuthStringsLocalizedTest {
         "error_signing_in_with_google",
         "error_logging_in_please_try_again",
         "no_ethos_wallet_found",
+        // the single sign-on stack's Apple, Microsoft and X buttons and lines
+        "sign_in_with_apple",
+        "sign_in_with_microsoft",
+        "sign_in_with_microsoft_to_add_it",
+        "microsoft_sign_in_method_added",
+        "microsoft_sign_in_unavailable",
+        "error_signing_in_with_microsoft",
+        "sign_in_with_x",
+        "sign_in_with_x_to_add_it",
+        "x_sign_in_method_added",
+        "x_sign_in_unavailable",
+        "error_signing_in_with_x",
     )
 
     private fun strings(dir: File): Map<String, String> {

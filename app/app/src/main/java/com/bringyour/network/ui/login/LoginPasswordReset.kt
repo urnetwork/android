@@ -1,8 +1,8 @@
 package com.bringyour.network.ui.login
 
+import com.bringyour.network.ui.shared.models.ApiErrorClassifier
 import com.bringyour.network.ui.connection_region.CantReachPrompt
 import com.bringyour.network.ui.components.tabletForm
-import android.util.Patterns
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -55,15 +55,18 @@ import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
 import androidx.navigation.compose.rememberNavController
 import com.bringyour.sdk.AuthPasswordResetArgs
+import com.bringyour.sdk.Sdk
 import android.net.Uri
 import com.bringyour.network.MainApplication
 import com.bringyour.network.R
 import com.bringyour.network.ui.components.URButton
 import com.bringyour.network.ui.components.URInlineErrorText
 import com.bringyour.network.ui.components.URTextInput
-import com.bringyour.network.ui.theme.Black
 import com.bringyour.network.ui.theme.TextMuted
 import com.bringyour.network.ui.theme.URNetworkTheme
+import com.bringyour.network.ui.theme.PageBackground
+import com.bringyour.network.ui.theme.DisabledIcon
+import com.bringyour.network.ui.theme.labelOnButtonBlue
 import androidx.compose.runtime.rememberCoroutineScope
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -87,8 +90,10 @@ fun LoginPasswordReset(
     var resendCooldown by remember { mutableStateOf<ResendCooldown?>(null) }
     val isBtnEnabled by remember {
         derivedStateOf {
-            !inProgress && resendCooldown?.canResend(nowMillis) != false && (Patterns.EMAIL_ADDRESS.matcher(user.text).matches() ||
-                    Patterns.PHONE.matcher(user.text).matches())
+            // an email address or a phone number the login sends
+            // (Sdk.classifyUserAuth, one rule on every app)
+            !inProgress && resendCooldown?.canResend(nowMillis) != false &&
+                    Sdk.classifyUserAuth(user.text).valid
         }
     }
     val titleSize: TextUnit = dimensionResource(id = R.dimen.login_title_size).value.sp
@@ -118,9 +123,13 @@ fun LoginPasswordReset(
                 inProgress = false
 
                 val error = result?.error?.toVerifySendError()
-                if (err != null) {
+                if (err != null && ApiErrorClassifier.sdk.classify(err)?.outcomeUnknown == true) {
+                    // the link may have been sent: check the inbox before asking again (AND-12)
+                    resetNotice = passwordResetNotice(true, null, outcomeUnknown = true)
+                } else if (err != null) {
                     CantReachPrompt.shared.report(err)
-                    passwordResetError = err.message
+                    // never the call's own error (Sdk.signInErrorText)
+                    passwordResetError = signInErrorLine(err.message, null, passwordResetErrorMsg)
                 } else if (passwordResetNotice(result == null, error) != VerifySendNotice.Sent) {
                     resetNotice = passwordResetNotice(result == null, error)
                     nowMillis = System.currentTimeMillis()
@@ -159,7 +168,7 @@ fun LoginPasswordReset(
                     }
                 },
                 colors = TopAppBarDefaults.topAppBarColors(
-                    containerColor = Black
+                    containerColor = PageBackground
                 ),
                 actions = {},
             )
@@ -239,7 +248,7 @@ fun LoginPasswordReset(
                                 imageVector = Icons.AutoMirrored.Filled.ArrowForward,
                                 contentDescription = null,
                                 modifier = Modifier.size(16.dp),
-                                tint = if (isBtnEnabled) Color.White else Color.Gray
+                                tint = if (isBtnEnabled) labelOnButtonBlue(buttonTextStyle) else DisabledIcon
                             )
                         }
                     }

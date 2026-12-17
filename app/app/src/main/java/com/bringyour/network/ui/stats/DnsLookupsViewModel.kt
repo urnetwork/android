@@ -10,8 +10,10 @@ import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.ProcessLifecycleOwner
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.bringyour.network.ConflatedSnapshot
 import com.bringyour.network.DeviceManager
 import com.bringyour.network.ForegroundDeviceControllerOwner
+import com.bringyour.network.openLiveReadings
 import com.bringyour.network.utils.sdkStringListToList
 import com.bringyour.sdk.DeviceLocal
 import com.bringyour.sdk.DnsLookup
@@ -19,6 +21,7 @@ import com.bringyour.sdk.DnsLookupViewController
 import com.bringyour.sdk.Sdk
 import com.bringyour.sdk.Sub
 import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -60,15 +63,81 @@ data class DnsLookupUi(
     val server: String,
 )
 
+/** One reading of the lookups: the rows newest first, without the pending ones, and how many are pending. */
+private class DnsLookupsReading(
+    val rows: List<DnsLookupUi>,
+    val pendingCount: Int,
+)
+
+/**
+ * Reads one DnsLookupViewController's lookups, off the main thread and one
+ * reading at a time (openLiveReadings). A lookup never changes once the
+ * device makes it, so a row already read is kept rather than read again
+ * through the sdk.
+ */
+private class DnsLookupsReader(private val vc: DnsLookupViewController) {
+    // the rows of the last reading, by lookup id
+    private var rowsById = mapOf<String, DnsLookupUi>()
+
+    fun read(): DnsLookupsReading {
+        val rows = mutableListOf<DnsLookupUi>()
+        val list = vc.dnsLookups
+        if (list != null) {
+            val n = list.len()
+            for (i in 0 until n) {
+                val lookup = list.get(i) ?: continue
+                val lookupId = lookup.dnsLookupId?.idStr
+                rows.add(
+                    lookupId?.let { rowsById[it] }
+                        ?: toUi(lookupId ?: "$i-${lookup.time}", lookup)
+                )
+            }
+        }
+        rowsById = rows.associateBy { it.id }
+        // the controller's list is oldest first
+        return DnsLookupsReading(rows = rows.reversed(), pendingCount = vc.pendingCount().toInt())
+    }
+
+    private fun toUi(id: String, lookup: DnsLookup): DnsLookupUi {
+        val summary = Sdk.describeDnsLookup(lookup)
+        val result = lookup.result
+        return DnsLookupUi(
+            id = id,
+            timeMillis = lookup.time,
+            name = lookup.name.orEmpty(),
+            type = lookup.type.orEmpty(),
+            blocked = result == Sdk.DnsLookupResultBlocked,
+            failed = result == Sdk.DnsLookupResultFailed,
+            resultKey = summary?.resultKey.orEmpty(),
+            addrs = sdkStringListToList(lookup.addrs),
+            rcode = lookup.rcode.orEmpty(),
+            sourceKey = summary?.sourceKey.orEmpty(),
+            sourceNameProvider = summary?.sourceNameProvider.orEmpty(),
+            sourceCountryCode = summary?.sourceCountryCode.orEmpty(),
+            cached = lookup.cached,
+            stale = lookup.stale,
+            latencyMillis = lookup.latencyMillis,
+            server = lookup.server.orEmpty(),
+        )
+    }
+}
+
 /**
  * Publishes this device's recent dns lookups for the DNS screen, as
  * BlockActionsViewModel publishes the local traffic list: a
  * DnsLookupViewController is open on the current device while the app is in
  * the foreground, until the screen's view model is cleared, and its updates
- * are coalesced into one rebuild per burst on the main thread. The controller
- * keeps the block action controller's window, so the two lists age alike. While
- * the list is away from its top ([setAtTop]) the controller holds it still and
- * counts the newer lookups.
+ * are coalesced into one reading per burst. The controller keeps the block
+ * action controller's window, so the two lists age alike. While the list is
+ * away from its top ([setAtTop]) the controller holds it still and counts the
+ * newer lookups.
+ *
+ * Every reading, the opening one too, is up to about 200 lookups over JNI,
+ * which each burst made on the main thread: each is read off the main thread
+ * and published on it (openLiveReadings), as the throughput screen's are
+ * (Play Android vitals: the main thread in sdk list reads under the stats
+ * view models' openLiveUpdates and updates, anr-eb145c6b; factury
+ * crash/android A12).
  *
  * The lookups stay in memory: nothing here logs, saves or sends them.
  */
@@ -90,9 +159,8 @@ class DnsLookupsViewModel @Inject constructor(
     // coalesces bursts of lookup updates (see the listener below)
     private var dnsLookupsUpdateJob: Job? = null
 
-    // the rows shown, by lookup id. A lookup never changes, so a rebuild keeps
-    // its row rather than read it again through the sdk
-    private var rowsById = mapOf<String, DnsLookupUi>()
+    // the open controller's readings, off the main thread
+    private var liveSnapshot: ConflatedSnapshot<DnsLookupsReading>? = null
 
     // whether the screen's list is at its top, kept for the next controller: each
     // one starts at the top
@@ -130,7 +198,6 @@ class DnsLookupsViewModel @Inject constructor(
     }
 
     private fun setupDevice(device: DeviceLocal?) {
-        rowsById = mapOf()
         dnsLookups = listOf()
         pendingCount = 0
         controllerOwner.setDevice(device)
@@ -138,7 +205,7 @@ class DnsLookupsViewModel @Inject constructor(
 
     /**
      * Reports whether the screen's list is at the top of its lookups. What the
-     * list shows changes with it, so it is read again at once.
+     * list shows changes with it, so a reading is asked at once.
      */
     fun setAtTop(atTop: Boolean) {
         if (this.atTop == atTop) {
@@ -146,30 +213,43 @@ class DnsLookupsViewModel @Inject constructor(
         }
         this.atTop = atTop
         dnsLookupVc?.setAtTop(atTop)
-        updateDnsLookups()
+        liveSnapshot?.request()
     }
 
     private fun openLiveUpdates(device: DeviceLocal): DnsLookupViewController {
         val vc = device.openDnsLookupViewController()
         dnsLookupVc = vc
-
-        subs.add(vc.addDnsLookupsListener {
-            // Coalesce bursts into one rebuild: this fires on an sdk thread
-            // for each epoch's lookups and each eviction.
-            dnsLookupsUpdateJob?.cancel()
-            dnsLookupsUpdateJob = viewModelScope.launch {
-                delay(DNS_LOOKUPS_COALESCE_MILLIS)
-                updateDnsLookups()
-            }
-        })
-        // the app came back or the device changed, and the list may be scrolled
-        vc.setAtTop(atTop)
-        vc.start()
-        updateDnsLookups()
+        val reader = DnsLookupsReader(vc)
+        liveSnapshot = openLiveReadings(
+            scope = viewModelScope,
+            readContext = Dispatchers.Default,
+            read = { reader.read() },
+            publish = { publish(it) },
+            subscribe = { request ->
+                subs.add(vc.addDnsLookupsListener {
+                    // Coalesce bursts into one reading: this fires on an sdk
+                    // thread for each epoch's lookups and each eviction.
+                    dnsLookupsUpdateJob?.cancel()
+                    dnsLookupsUpdateJob = viewModelScope.launch {
+                        delay(DNS_LOOKUPS_COALESCE_MILLIS)
+                        request()
+                    }
+                })
+            },
+            start = {
+                // the app came back or the device changed, and the list may be scrolled
+                vc.setAtTop(atTop)
+                vc.start()
+            },
+        )
         return vc
     }
 
     private fun closeLiveUpdates(device: DeviceLocal, vc: DnsLookupViewController) {
+        // a reading under way is not published; the closed controller still
+        // answers it
+        liveSnapshot?.close()
+        liveSnapshot = null
         dnsLookupsUpdateJob?.cancel()
         dnsLookupsUpdateJob = null
         subs.forEach { it.close() }
@@ -181,48 +261,10 @@ class DnsLookupsViewModel @Inject constructor(
         }
     }
 
-    private fun updateDnsLookups() {
-        val vc = dnsLookupVc ?: return
-        val rows = mutableListOf<DnsLookupUi>()
-        val list = vc.dnsLookups
-        if (list != null) {
-            val n = list.len()
-            for (i in 0 until n) {
-                val lookup = list.get(i) ?: continue
-                val lookupId = lookup.dnsLookupId?.idStr
-                rows.add(
-                    lookupId?.let { rowsById[it] }
-                        ?: toUi(lookupId ?: "$i-${lookup.time}", lookup)
-                )
-            }
-        }
-        rowsById = rows.associateBy { it.id }
-        // the controller's list is oldest first
-        dnsLookups = rows.reversed()
-        pendingCount = vc.pendingCount().toInt()
-    }
-
-    private fun toUi(id: String, lookup: DnsLookup): DnsLookupUi {
-        val summary = Sdk.describeDnsLookup(lookup)
-        val result = lookup.result
-        return DnsLookupUi(
-            id = id,
-            timeMillis = lookup.time,
-            name = lookup.name.orEmpty(),
-            type = lookup.type.orEmpty(),
-            blocked = result == Sdk.DnsLookupResultBlocked,
-            failed = result == Sdk.DnsLookupResultFailed,
-            resultKey = summary?.resultKey.orEmpty(),
-            addrs = sdkStringListToList(lookup.addrs),
-            rcode = lookup.rcode.orEmpty(),
-            sourceKey = summary?.sourceKey.orEmpty(),
-            sourceNameProvider = summary?.sourceNameProvider.orEmpty(),
-            sourceCountryCode = summary?.sourceCountryCode.orEmpty(),
-            cached = lookup.cached,
-            stale = lookup.stale,
-            latencyMillis = lookup.latencyMillis,
-            server = lookup.server.orEmpty(),
-        )
+    /** A reading, on the main thread. */
+    private fun publish(reading: DnsLookupsReading) {
+        dnsLookups = reading.rows
+        pendingCount = reading.pendingCount
     }
 
     override fun onCleared() {

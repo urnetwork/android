@@ -1,10 +1,12 @@
 package com.bringyour.network.analytics
 
 import android.content.Context
+import com.bringyour.network.BuildConfig
 import com.bringyour.sdk.ClientEvent
 import com.bringyour.sdk.ClientEventQueue
 import com.bringyour.sdk.PurchaseAttempt
 import com.bringyour.sdk.Sdk
+import java.util.Locale
 
 /**
  * The app's product events (mmm/onboarding/PLAN.md "Optimization loop"): one
@@ -43,6 +45,19 @@ object ClientEvents {
     const val PRODUCT_STRIPE_PRO = "pro"
 
     private const val PREFS = "client_events"
+
+    /**
+     * This build's version, as the queue reports it with every event
+     * (MainApplication.updateActiveNetworkSpace), and a product-updates
+     * consent with its words (SettingsViewModel): one source, so the two
+     * never differ.
+     */
+    val appVersion: String
+        get() = BuildConfig.VERSION_NAME
+
+    /** The app's language now, a BCP 47 tag, reported as [appVersion] is. */
+    val locale: String
+        get() = Locale.getDefault().toLanguageTag()
 
     @Volatile
     private var queueProvider: () -> ClientEventQueue? = { null }
@@ -112,6 +127,50 @@ object ClientEvents {
      */
     fun paywallShown(entryPoint: String, feature: String, offer: Boolean) =
         send(Sdk.newPaywallShownEvent(entryPoint, feature, offer))
+
+    // ----- out of data, and the data and plan alerts (monetize SPEC, server contract 3) -----
+
+    /** `upsell.out_of_data.*` plan: the plan the network was on when it ran out. */
+    const val UPSELL_PLAN_FREE = "free"
+    const val UPSELL_PLAN_PRO = "pro"
+
+    /** `upsell.out_of_data.*` offer: what the moment offered. */
+    const val UPSELL_OFFER_WELCOME = "welcome"
+    const val UPSELL_OFFER_TRIAL = "trial"
+    const val UPSELL_OFFER_DATA = "data"
+
+    /*
+     * The sdk's closed schema has no constructors for these four yet
+     * (client_events.go), and an app never builds an event itself. Each is
+     * looked up by the name the sdk is asked to give it
+     * (NewAlertDataLowShownEvent, NewAlertProEndingShownEvent,
+     * NewUpsellOutOfDataShownEvent(plan, offer),
+     * NewUpsellOutOfDataTappedEvent(plan, offer); REPORT-android.md), so a
+     * build whose sdk has them sends them, and an older one sends nothing.
+     * Best effort either way: nothing waits on them.
+     */
+
+    /** `alert.data_low.shown`: the low-data banner showed (DataPlanAlerts, at most once a day). */
+    fun alertDataLowShown() = send(sdkEvent("newAlertDataLowShownEvent"))
+
+    /** `alert.pro_ending.shown`: the Pro-ending banner showed (DataPlanAlerts, at most once a day). */
+    fun alertProEndingShown() = send(sdkEvent("newAlertProEndingShownEvent"))
+
+    /** `upsell.out_of_data.shown`: what running out offered ([plan] UPSELL_PLAN_*, [offer] UPSELL_OFFER_*). */
+    fun upsellOutOfDataShown(plan: String, offer: String) =
+        send(sdkEvent("newUpsellOutOfDataShownEvent", plan, offer))
+
+    /** `upsell.out_of_data.tapped`: its action was tapped, with the same props. */
+    fun upsellOutOfDataTapped(plan: String, offer: String) =
+        send(sdkEvent("newUpsellOutOfDataTappedEvent", plan, offer))
+
+    // the sdk's constructor [name] (all String parameters), or null while the
+    // sdk has none by that name
+    private fun sdkEvent(name: String, vararg args: String): ClientEvent? = runCatching {
+        Sdk::class.java
+            .getMethod(name, *Array(args.size) { String::class.java })
+            .invoke(null, *args) as? ClientEvent
+    }.getOrNull()
 
     // ----- purchases -----
 

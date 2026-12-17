@@ -75,18 +75,20 @@ import com.bringyour.network.ui.stats.ThroughputViewModel
 import com.bringyour.network.ui.shared.viewmodels.OverlayViewModel
 import com.bringyour.network.ui.stats.ProviderStatsSection
 import com.bringyour.network.ui.stats.ProviderStatusViewModel
+import com.bringyour.network.ui.theme.FaintMark
 import com.bringyour.network.ui.theme.Amber
-import com.bringyour.network.ui.theme.Black
 import com.bringyour.network.ui.theme.BlueMedium
 import com.bringyour.network.ui.theme.Green
 import com.bringyour.network.ui.theme.HeadingLargeCondensed
 import com.bringyour.network.ui.theme.MainTintedBackgroundBase
 import com.bringyour.network.ui.theme.Red
-import com.bringyour.network.ui.theme.TextFaint
 import com.bringyour.network.ui.theme.TextMuted
 import com.bringyour.network.ui.theme.TopBarTitleTextStyle
 import com.bringyour.network.ui.theme.URNetworkTheme
 import com.bringyour.network.ui.theme.gravityCondensedFamily
+import com.bringyour.network.ui.theme.PageBackground
+import com.bringyour.network.ui.theme.SubtleOverlay
+import com.bringyour.network.ui.theme.TextPrimary
 import com.bringyour.network.utils.Ss58
 import com.bringyour.sdk.ReliabilityWindow
 import com.bringyour.sdk.Sdk
@@ -134,7 +136,7 @@ fun EarningsScreen(
     val walletDisconnectRead by earningsViewModel.walletDisconnectRead.collectAsState()
     val walletDisconnectDialog by earningsViewModel.walletDisconnectDialog.collectAsState()
     val claims by earningsViewModel.claims.collectAsState()
-    val totalClaimableRao by earningsViewModel.totalClaimableRao.collectAsState()
+    val claimsTotal by earningsViewModel.claimsTotal.collectAsState()
     val claimsError by earningsViewModel.claimsError.collectAsState()
     val schedule by earningsViewModel.schedule.collectAsState()
     val epochs by earningsViewModel.epochs.collectAsState()
@@ -207,7 +209,7 @@ fun EarningsScreen(
     val payoutLine = snPayoutLine(
         walletKnown = earningsViewModel.protocolAvailable && walletLoaded && (hasColdkey || !walletFailed),
         hasColdkey = hasColdkey,
-        totalClaimableRao = totalClaimableRao,
+        totalClaimableRao = claimsTotal.claimableRao,
         schedule = schedule,
         nowMillis = System.currentTimeMillis(),
         formatTime = { formatSnPayoutTime(it, ZoneId.systemDefault(), locale) },
@@ -242,7 +244,7 @@ fun EarningsScreen(
         walletDisconnectRead = walletDisconnectRead,
         onDisconnectWallet = { earningsViewModel.openWalletDisconnect() },
         claims = claims,
-        totalClaimableRao = totalClaimableRao,
+        claimsTotal = claimsTotal,
         claimsError = claimsError,
         onOpenClaim = { earningsViewModel.openClaimDialog() },
         // while the session's v1 claim is in flight, Claim opens it whatever the read says
@@ -297,6 +299,7 @@ fun EarningsScreen(
         formatAlpha = earningsViewModel::formatAlpha,
         shortSs58 = earningsViewModel::shortSs58,
         explorerTxUrl = earningsViewModel::explorerTxUrl,
+        gasTopUpTao = earningsViewModel::claimGasTopUpTao,
         // the gas key sends one claim at a time: Claim waits for the session's v2 claim
         claimHeld = ledgerClaimInFlight,
     )
@@ -309,6 +312,7 @@ fun EarningsScreen(
         formatAlpha = earningsViewModel::formatAlpha,
         shortSs58 = earningsViewModel::shortSs58,
         explorerTxUrl = earningsViewModel::explorerTxUrl,
+        gasTopUpTao = earningsViewModel::claimGasTopUpTao,
         // the rows are named as the tile names them
         pools = snLedgerPools(ledgerLoad),
         // the gas key sends one claim at a time: Claim waits for the session's v1 claim
@@ -441,8 +445,8 @@ fun EarningsScreenContent(
     walletDisconnectRead: SnWalletDisconnectRead? = null,
     onDisconnectWallet: () -> Unit = {},
     claims: List<EpochClaim>,
-    totalClaimableRao: Long,
-    claimsError: String?,
+    claimsTotal: ClaimsTotal,
+    claimsError: ClaimsReadFailure?,
     onOpenClaim: () -> Unit,
     // the session's v1 claim is in flight: Claim opens it
     claimInFlight: Boolean = false,
@@ -521,7 +525,7 @@ fun EarningsScreenContent(
                     }
                 },
                 colors = TopAppBarDefaults.topAppBarColors(
-                    containerColor = Black
+                    containerColor = PageBackground
                 ),
                 actions = {},
             )
@@ -599,7 +603,7 @@ fun EarningsScreenContent(
                 if (wallet != null) {
                     Spacer(modifier = Modifier.height(16.dp))
                     UnclaimedTile(
-                        totalClaimableRao = totalClaimableRao,
+                        claimsTotal = claimsTotal,
                         claimsError = claimsError,
                         onOpenClaim = onOpenClaim,
                         claimInFlight = claimInFlight,
@@ -658,7 +662,7 @@ fun EarningsScreenContent(
                 }
 
                 Spacer(modifier = Modifier.height(24.dp))
-                HorizontalDivider(color = TextFaint)
+                HorizontalDivider(color = FaintMark)
                 Spacer(modifier = Modifier.height(16.dp))
 
                 // provider statistics follow the provide mode: with providing off
@@ -677,7 +681,7 @@ fun EarningsScreenContent(
                 )
 
                 Spacer(modifier = Modifier.height(24.dp))
-                HorizontalDivider(color = TextFaint)
+                HorizontalDivider(color = FaintMark)
                 Spacer(modifier = Modifier.height(16.dp))
 
                 EpochHistory(
@@ -720,7 +724,7 @@ private fun PointsHeadline(
             SectionLoadError(onRetry = onRetry)
             payoutLine?.let {
                 Spacer(modifier = Modifier.height(12.dp))
-                HorizontalDivider(color = TextFaint)
+                HorizontalDivider(color = FaintMark)
                 Spacer(modifier = Modifier.height(12.dp))
                 SnPayoutLineBlock(line = it, onClaim = onClaim, onSetColdkey = onSetColdkey)
             }
@@ -739,7 +743,7 @@ private fun PointsHeadline(
                 fontFamily = gravityCondensedFamily,
                 fontWeight = FontWeight(900),
                 fontSize = 56.sp,
-                color = Color.White
+                color = TextPrimary
             )
         )
         Text(
@@ -750,7 +754,7 @@ private fun PointsHeadline(
         )
 
         Spacer(modifier = Modifier.height(16.dp))
-        HorizontalDivider(color = TextFaint)
+        HorizontalDivider(color = FaintMark)
         Spacer(modifier = Modifier.height(12.dp))
 
         Row(
@@ -764,7 +768,7 @@ private fun PointsHeadline(
 
         if (isSeekerHolder) {
             Spacer(modifier = Modifier.height(12.dp))
-            HorizontalDivider(color = TextFaint)
+            HorizontalDivider(color = FaintMark)
             Spacer(modifier = Modifier.height(12.dp))
             /**
              * The badge and its two lines take whatever width the value leaves;
@@ -807,7 +811,7 @@ private fun PointsHeadline(
 
         payoutLine?.let {
             Spacer(modifier = Modifier.height(12.dp))
-            HorizontalDivider(color = TextFaint)
+            HorizontalDivider(color = FaintMark)
             Spacer(modifier = Modifier.height(12.dp))
             SnPayoutLineBlock(line = it, onClaim = onClaim, onSetColdkey = onSetColdkey)
         }
@@ -932,7 +936,7 @@ internal fun WalletSection(
             CircularProgressIndicator(
                 modifier = Modifier.size(16.dp),
                 color = TextMuted,
-                trackColor = TextFaint,
+                trackColor = FaintMark,
                 strokeWidth = 2.dp
             )
         }
@@ -950,13 +954,13 @@ internal fun WalletSection(
                 Box(
                     modifier = Modifier
                         .size(40.dp)
-                        .background(Color(0x0AFFFFFF), RoundedCornerShape(100)),
+                        .background(SubtleOverlay, RoundedCornerShape(100)),
                     contentAlignment = Alignment.Center
                 ) {
                     Icon(
                         painter = painterResource(id = R.drawable.bittensor_logo),
                         contentDescription = null,
-                        tint = Color.Unspecified,
+                        tint = TextPrimary,
                         modifier = Modifier.size(24.dp)
                     )
                 }
@@ -1008,13 +1012,13 @@ internal fun WalletSection(
                 Box(
                     modifier = Modifier
                         .size(40.dp)
-                        .background(Color(0x0AFFFFFF), RoundedCornerShape(100)),
+                        .background(SubtleOverlay, RoundedCornerShape(100)),
                     contentAlignment = Alignment.Center
                 ) {
                     Icon(
                         painter = painterResource(id = R.drawable.bittensor_logo),
                         contentDescription = null,
-                        tint = Color.Unspecified,
+                        tint = TextPrimary,
                         modifier = Modifier.size(24.dp)
                     )
                 }
@@ -1152,8 +1156,9 @@ internal fun WalletSection(
 
 @Composable
 private fun UnclaimedTile(
-    totalClaimableRao: Long,
-    claimsError: String?,
+    // unknown until a claims read answers: "-", never 0
+    claimsTotal: ClaimsTotal,
+    claimsError: ClaimsReadFailure?,
     onOpenClaim: () -> Unit,
     // the session's v1 claim is in flight: Claim opens it whatever the read says
     claimInFlight: Boolean = false,
@@ -1174,12 +1179,12 @@ private fun UnclaimedTile(
             color = TextMuted
         )
         Text(
-            formatAlpha(totalClaimableRao),
+            if (claimsTotal.known) formatAlpha(claimsTotal.claimableRao) else "-",
             style = TextStyle(
                 fontFamily = gravityCondensedFamily,
                 fontWeight = FontWeight(900),
                 fontSize = 40.sp,
-                color = Color.White
+                color = TextPrimary
             )
         )
 
@@ -1203,7 +1208,7 @@ private fun UnclaimedTile(
 
         URButton(
             onClick = onOpenClaim,
-            enabled = 0 < totalClaimableRao || claimInFlight
+            enabled = 0 < claimsTotal.claimableRao || claimInFlight
         ) { buttonTextStyle ->
             Text(stringResource(id = R.string.claim), style = buttonTextStyle)
         }
@@ -1238,7 +1243,7 @@ private fun EarningsScreenNoWalletPreview() {
             onContinueLooksNew = {},
             onDismissConnectState = {},
             claims = emptyList(),
-            totalClaimableRao = 0,
+            claimsTotal = ClaimsTotal(),
             claimsError = null,
             onOpenClaim = {},
             epochs = emptyList(),
@@ -1277,7 +1282,7 @@ private fun EarningsScreenWalletPreview() {
             claims = listOf(
                 EpochClaim(1218, 71, 3_241_000_000, EpochClaimStatus.CLAIMABLE, 0, 0, null),
             ),
-            totalClaimableRao = 3_241_000_000,
+            claimsTotal = ClaimsTotal(known = true, claimableRao = 3_241_000_000),
             claimsError = null,
             onOpenClaim = {},
             epochs = listOf(

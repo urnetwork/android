@@ -70,5 +70,7 @@ fun SubscriptionOptions(
         upgradeInProgress = upgradeInProgress,
         surface = "intro_step",
         experiment = Pair("", ""),
+        // Play's yearly offer before the store answers (PlanViewModel.yearlyTrialDays)
+        freeTrialDays = FREE_TRIAL_DAYS,
     )
 }

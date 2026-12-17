@@ -72,8 +72,8 @@ import com.bringyour.network.ui.components.URLearnMoreText
 import com.bringyour.network.ui.connection_region.ConnectionRegionSettingsRow
 import com.bringyour.network.ui.components.URSwitch
 import com.bringyour.network.ui.components.URTextInput
+import com.bringyour.network.ui.theme.FaintMark
 import com.bringyour.network.ui.theme.Amber
-import com.bringyour.network.ui.theme.Black
 import com.bringyour.network.ui.theme.Green
 import com.bringyour.network.ui.theme.MainTintedBackgroundBase
 import com.bringyour.network.ui.theme.Pink
@@ -81,6 +81,9 @@ import com.bringyour.network.ui.theme.TextDanger
 import com.bringyour.network.ui.theme.TextFaint
 import com.bringyour.network.ui.theme.TextMuted
 import com.bringyour.network.ui.theme.TopBarTitleTextStyle
+import com.bringyour.network.ui.theme.PageBackground
+import com.bringyour.network.ui.theme.TextPrimary
+import com.bringyour.network.ui.theme.themedDataColor
 import com.bringyour.network.utils.isIpAddressValue
 import com.bringyour.sdk.Sdk
 import kotlinx.coroutines.delay
@@ -195,11 +198,11 @@ fun DnsSettingsScreen(
                     }
                 },
                 colors = TopAppBarDefaults.topAppBarColors(
-                    containerColor = Black
+                    containerColor = PageBackground
                 ),
             )
         },
-        containerColor = Black
+        containerColor = PageBackground
     ) { innerPadding ->
 
         val currentDraft = draft
@@ -240,7 +243,7 @@ fun DnsSettingsScreen(
                 Text(
                     stringResource(id = R.string.traffic_dns),
                     style = MaterialTheme.typography.titleMedium,
-                    color = Color.White
+                    color = TextPrimary
                 )
 
                 Spacer(modifier = Modifier.height(12.dp))
@@ -314,6 +317,7 @@ fun DnsSettingsScreen(
                                         // preset's does
                                         label = dnsPresetName(preset.name),
                                         copy = dnsKeyText(pick.copyKey, preset.providerName),
+                                        postQuantumLabel = dnsKeyText(pick.postQuantumKey),
                                         preset = preset,
                                         selected = selected,
                                         select = {
@@ -534,7 +538,7 @@ private fun DnsSelectionPanel(
                 headline,
                 style = MaterialTheme.typography.bodyLarge,
                 // the preset is failing: closed, or failed over to URnetwork's dns
-                color = if (status.showUseDefault) Amber else Color.White
+                color = if (status.showUseDefault) Amber else TextPrimary
             )
         }
 
@@ -552,7 +556,7 @@ private fun DnsSelectionPanel(
             Text(
                 verification,
                 style = MaterialTheme.typography.bodyMedium,
-                color = Color.White
+                color = TextPrimary
             )
         }
 
@@ -600,7 +604,7 @@ private fun DnsSelectionPanel(
                     dnsPresetName(status.name),
                 ),
                 style = MaterialTheme.typography.bodyMedium,
-                color = Color.White
+                color = TextPrimary
             )
             Text(
                 stringResource(id = R.string.dns_blocked_count_floor_note),
@@ -745,6 +749,8 @@ private fun DnsPickRow(
     selected: Boolean,
     select: () -> Unit,
     modifier: Modifier = Modifier,
+    // the label of a preset whose resolvers are not post-quantum, or null
+    postQuantumLabel: String? = null,
 ) {
     Row(
         modifier = modifier
@@ -764,11 +770,18 @@ private fun DnsPickRow(
             Text(
                 label,
                 style = MaterialTheme.typography.bodyLarge,
-                color = Color.White
+                color = TextPrimary
             )
             if (copy != null) {
                 Text(
                     copy,
+                    style = MaterialTheme.typography.bodySmall,
+                    color = TextMuted
+                )
+            }
+            if (postQuantumLabel != null) {
+                Text(
+                    postQuantumLabel,
                     style = MaterialTheme.typography.bodySmall,
                     color = TextMuted
                 )
@@ -788,8 +801,9 @@ private fun DnsPickRow(
 private fun DnsPresetFacts(preset: DnsPresetUi) {
     val jurisdiction = stringResource(id = R.string.dns_preset_jurisdiction, preset.jurisdiction)
     val privacy = stringResource(id = R.string.dns_preset_privacy_link)
-    val facts = remember(jurisdiction, privacy, preset.privacyUrl) {
-        val linkStyle = SpanStyle(color = Pink)
+    val linkColor = Pink
+    val facts = remember(jurisdiction, privacy, preset.privacyUrl, linkColor) {
+        val linkStyle = SpanStyle(color = linkColor)
         buildAnnotatedString {
             append(jurisdiction)
             if (preset.privacyUrl.isNotEmpty()) {
@@ -1043,7 +1057,8 @@ private fun DnsCustomEditor(
             placeholder = "https://",
             onChange = { v4, v6 ->
                 onDraftChange(draft.copy(remoteDohUrlsIpv4 = v4, remoteDohUrlsIpv6 = v6))
-            }
+            },
+            note = { dnsResolverPostQuantumLabel(it) },
         )
 
         Spacer(modifier = Modifier.height(16.dp))
@@ -1056,7 +1071,8 @@ private fun DnsCustomEditor(
             placeholder = "https://",
             onChange = { v4, v6 ->
                 onDraftChange(draft.copy(localDohUrlsIpv4 = v4, localDohUrlsIpv6 = v6))
-            }
+            },
+            note = { dnsResolverPostQuantumLabel(it) },
         )
 
         Spacer(modifier = Modifier.height(16.dp))
@@ -1137,7 +1153,7 @@ private fun DnsToggleRow(
             Text(
                 label,
                 style = MaterialTheme.typography.bodyMedium,
-                color = Color.White
+                color = TextPrimary
             )
             if (detail != null) {
                 Spacer(modifier = Modifier.width(6.dp))
@@ -1192,7 +1208,7 @@ private fun RegionalServerRow(
                     Text(
                         server.name,
                         style = MaterialTheme.typography.bodyMedium,
-                        color = Color.White
+                        color = TextPrimary
                     )
                     Spacer(modifier = Modifier.width(6.dp))
                     Text(
@@ -1220,7 +1236,7 @@ private fun RegionalServerRow(
 
 private fun countryColor(countryCode: String): Color {
     return try {
-        Color(android.graphics.Color.parseColor("#${Sdk.getColorHex(countryCode)}"))
+        themedDataColor(Color(android.graphics.Color.parseColor("#${Sdk.getColorHex(countryCode)}")))
     } catch (e: Throwable) {
         TextMuted
     }
@@ -1234,6 +1250,8 @@ private fun ServerListGroup(
     validate: (String) -> Boolean,
     placeholder: String,
     onChange: (List<String>, List<String>) -> Unit,
+    // the line under a value, or null for none
+    note: @Composable (String) -> String? = { null },
 ) {
     SettingsGroup(title = title) {
 
@@ -1242,7 +1260,8 @@ private fun ServerListGroup(
             values = ipv4,
             validate = validate,
             placeholder = placeholder,
-            onChange = { onChange(it, ipv6) }
+            onChange = { onChange(it, ipv6) },
+            note = note,
         )
 
         Spacer(modifier = Modifier.height(12.dp))
@@ -1252,7 +1271,8 @@ private fun ServerListGroup(
             values = ipv6,
             validate = validate,
             placeholder = placeholder,
-            onChange = { onChange(ipv4, it) }
+            onChange = { onChange(ipv4, it) },
+            note = note,
         )
 
     }
@@ -1268,6 +1288,9 @@ private fun EditableValueList(
     validate: (String) -> Boolean,
     placeholder: String,
     onChange: (List<String>) -> Unit,
+    // the line under a value, or null for none: the post-quantum label of a
+    // DoH server
+    note: @Composable (String) -> String? = { null },
 ) {
 
     var newValue by rememberSaveable(stateSaver = TextFieldValue.Saver) { mutableStateOf(TextFieldValue("")) }
@@ -1293,12 +1316,21 @@ private fun EditableValueList(
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                Text(
-                    value,
-                    style = TextStyle(fontSize = 13.sp, fontFamily = FontFamily.Monospace),
-                    color = Color.White,
-                    modifier = Modifier.weight(1f)
-                )
+                Column(modifier = Modifier.weight(1f)) {
+                    Text(
+                        value,
+                        style = TextStyle(fontSize = 13.sp, fontFamily = FontFamily.Monospace),
+                        color = TextPrimary,
+                    )
+                    val valueNote = note(value)
+                    if (valueNote != null) {
+                        Text(
+                            valueNote,
+                            style = MaterialTheme.typography.bodySmall,
+                            color = TextMuted
+                        )
+                    }
+                }
                 Icon(
                     Icons.Filled.Clear,
                     contentDescription = stringResource(id = R.string.remove),
@@ -1329,7 +1361,7 @@ private fun EditableValueList(
             Icon(
                 Icons.Filled.Add,
                 contentDescription = stringResource(id = R.string.add),
-                tint = if (canAdd) Green else TextFaint,
+                tint = if (canAdd) Green else FaintMark,
                 modifier = Modifier
                     .size(20.dp)
                     .clickable(enabled = canAdd) {

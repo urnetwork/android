@@ -531,6 +531,9 @@ sealed class SnLedgerClaimDialogState {
         val gasKey: SnGasKeyState?,
         val gasTao: Double,
         val totalRao: Long,
+        // the accounts still to claim, which the top-up asks gas for, a claim each
+        // (ClaimGasRules.topUpTao)
+        val pendingClaimCount: Int,
     ) : SnLedgerClaimDialogState()
     /**
      * A claim in flight: its rows, and the figure, what the claim is moving
@@ -544,15 +547,17 @@ sealed class SnLedgerClaimDialogState {
 /**
  * The dialog once the accounts and the gas balance are read, as for v1: the
  * accounts with something to claim, with the pools the ledger could not read
- * listed as unavailable, or the gas top-up when the gas key cannot pay for a
- * claim. The total and the gas are for what the claim can move: an account
- * under the transfer floor (0 for none) is listed, Below the claim minimum,
- * and asks for no claim and no gas.
+ * listed as unavailable, or the gas top-up when the sdk says the gas key
+ * cannot pay for a claim ([needsGas], ClaimGasRules.needsGas). The total and
+ * the gas are for what the claim can move: an account under the transfer
+ * floor (0 for none) is listed, Below the claim minimum, and asks for no
+ * claim and no gas.
  */
 fun snLedgerClaimDialog(
     load: SnLedgerLoad,
     gasKey: SnGasKeyState?,
     gasTao: Double?,
+    needsGas: Boolean,
     transferFloorRao: Long = 0,
 ): SnLedgerClaimDialogState {
     if (load !is SnLedgerLoad.Loaded) {
@@ -561,8 +566,8 @@ fun snLedgerClaimDialog(
     val claimable = load.accounts.filter { 0 < it.claimableRao }
     val takes = snLedgerClaimTakes(claimable, transferFloorRao)
     val total = takes.sumOf { it.claimableRao }
-    return if (takes.isNotEmpty() && gasTao != null && gasTao < EarningsViewModel.MIN_GAS_TAO) {
-        SnLedgerClaimDialogState.NeedsGas(gasKey, gasTao, total)
+    return if (takes.isNotEmpty() && needsGas) {
+        SnLedgerClaimDialogState.NeedsGas(gasKey, gasTao ?: 0.0, total, takes.size)
     } else {
         SnLedgerClaimDialogState.Ready(claimable, total, gasKey, gasTao, load.unavailablePools, transferFloorRao.coerceAtLeast(0))
     }
@@ -755,7 +760,7 @@ suspend fun snLedgerClaimFinished(
     }
     val allNeedGas = taken.isNotEmpty() && taken.all { it.status == SnLedgerClaimStatus.STILL_CLAIMABLE }
     if (allNeedGas) {
-        return SnLedgerClaimDialogState.NeedsGas(gasKey, gasTao(), taken.sumOf { it.amountRao })
+        return SnLedgerClaimDialogState.NeedsGas(gasKey, gasTao(), taken.sumOf { it.amountRao }, taken.size)
     }
     return SnLedgerClaimDialogState.Finished(
         settled,
@@ -1081,6 +1086,8 @@ class SnLedgerFlow(
     // the claim in flight and the reads of the wins after its Done: the
     // process's in the app, so that they outlive the view model
     private val claims: SnClaimHolder = SnClaimHolder(scope),
+    // the dialog's gas, the sdk's rules in the app (SdkClaimGasRules)
+    private val claimGas: ClaimGasRules,
 ) {
     private var source: EarningsProtocolSource = NoProtocolSource
 
@@ -1259,7 +1266,7 @@ class SnLedgerFlow(
         if (s !== source || _dialog.value != SnLedgerClaimDialogState.Loading || !reads.sinceDone(read)) {
             return
         }
-        _dialog.value = snLedgerClaimDialog(_load.value, s.gasKey(), gasTao, transferFloorRao())
+        _dialog.value = snLedgerClaimDialog(_load.value, s.gasKey(), gasTao, claimGas.needsGas(false, gasTao), transferFloorRao())
     }
 
     /**

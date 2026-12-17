@@ -22,6 +22,7 @@ import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.unit.dp
 import com.bringyour.network.R
 import com.bringyour.network.ui.theme.TextMuted
+import com.bringyour.network.ui.theme.MediumOverlay
 
 @Composable
 fun CopyReferralCode(
@@ -34,7 +35,7 @@ fun CopyReferralCode(
         modifier = Modifier
             .fillMaxWidth()
             .background(
-                Color(0x1AFFFFFF),
+                MediumOverlay,
                 shape = RoundedCornerShape(12.dp)
             )
             .clickable {

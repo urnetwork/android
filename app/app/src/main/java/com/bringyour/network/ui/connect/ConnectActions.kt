@@ -73,14 +73,16 @@ import com.bringyour.network.ui.stats.IpFamilyPoint
 import com.bringyour.network.ui.stats.DnsSettingsViewModel
 import com.bringyour.network.ui.stats.ThroughputViewModel
 import com.bringyour.network.ui.stats.dnsPresetName
+import com.bringyour.network.ui.theme.FaintMark
 import com.bringyour.network.ui.theme.Green
-import com.bringyour.network.ui.theme.MainTintedBackgroundBase
 import com.bringyour.network.ui.theme.Pink
 import com.bringyour.network.ui.theme.Amber
-import com.bringyour.network.ui.theme.Red400
-import com.bringyour.network.ui.theme.TextFaint
 import com.bringyour.network.ui.theme.TextMuted
+import com.bringyour.network.ui.theme.RedIcon
+import com.bringyour.network.ui.theme.TextPrimary
+import com.bringyour.network.ui.theme.SheetCardBackground
 import com.bringyour.network.ui.upgrade.PLAN_CHECKOUT_RIDES_TUNNEL
+import com.bringyour.network.ui.upgrade.ProOutOfDataActions
 import com.bringyour.sdk.ConnectLocation
 import kotlin.math.roundToInt
 
@@ -180,6 +182,11 @@ internal fun ConnectActions(
     belowFoldGap: Dp = 24.dp,
     // the lines under the plan card's plan (PaymentPastDueNotice)
     planNotices: @Composable () -> Unit = {},
+    // reads the account balance again: a data code redeemed from the data
+    // limit notice (ProOutOfDataActions) lifts the refusal
+    refreshBalance: () -> Unit = {},
+    // the Pro-ending banner's Renew for a card or App Store window (DataPlanAlertNotices)
+    openManageSubscription: (() -> Unit)? = null,
 ) {
 
     // The card's content padding. The fold marker below measures its
@@ -201,7 +208,7 @@ internal fun ConnectActions(
             modifier = Modifier
                 .fillMaxWidth()
                 .background(
-                    MainTintedBackgroundBase,
+                    SheetCardBackground,
                     shape = RoundedCornerShape(12.dp)
                 )
                 .padding(
@@ -269,6 +276,8 @@ internal fun ConnectActions(
                     privateDnsStrictHost = privateDnsStrictHost,
                     privateDnsPresetName = dnsSettingsViewModel.selectedPresetName?.let { dnsPresetName(it) },
                     showDataInfo = showDataInfo,
+                    refreshBalance = refreshBalance,
+                    disconnect = disconnect,
                 )
 
                 // the selected location has no post-quantum exits right now:
@@ -290,6 +299,9 @@ internal fun ConnectActions(
                 // the account's sign-in ended while this device stays signed
                 // in: no sign-out, no disconnect, only this until it is closed
                 AccountSignInNotice()
+                // little of today's free data left, or a year of Pro that
+                // will not renew ending soon (DataPlanAlerts)
+                DataPlanAlertNotices(navController = navController, openManageSubscription = openManageSubscription)
 
                 // the fold marker: a zero-height anchor at the bottom of the
                 // location + connect block. positionInParent is relative to the
@@ -340,6 +352,12 @@ internal fun ConnectActions(
                 toggleAllowDirect = toggleAllowDirect,
                 postQuantumEncryption = postQuantumEncryption,
                 togglePostQuantumEncryption = togglePostQuantumEncryption,
+                advanced = {
+                    AdvancedSettingsRow(
+                        navController = navController,
+                        isPro = currentPlan == Plan.Supporter,
+                    )
+                },
             )
 
         }
@@ -442,8 +460,13 @@ internal fun ConnectActionButtonRow(
                         modifier = Modifier.fillMaxWidth(),
                         horizontalArrangement = Arrangement.Center
                     ) {
+                        // parity P17: names its action, never "Insufficient balance".
+                        // Only a plan that is not Pro gets this button
+                        // (insufficientBalanceGate); Pro at its limit keeps
+                        // Connect/Disconnect, and its D3 actions name themselves
+                        // in the data limit notice (ProOutOfDataActions)
                         Text(
-                            stringResource(id = R.string.insufficient_balance),
+                            stringResource(id = R.string.get_pro),
                             style = buttonTextStyle,
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis,
@@ -542,6 +565,11 @@ internal fun ConnectActionNotices(
     // null when no preset is selected (DnsSettingsViewModel)
     privateDnsPresetName: String?,
     showDataInfo: () -> Unit,
+    // reads the account balance again once a data code is redeemed
+    refreshBalance: () -> Unit = {},
+    // the user's Disconnect: Buy data disconnects first while a connection is
+    // requested, so the page can load (ProOutOfDataActions)
+    disconnect: () -> Unit = {},
 ) {
     Column(modifier = Modifier.fillMaxWidth()) {
 
@@ -625,8 +653,9 @@ internal fun ConnectActionNotices(
             )
         }
 
-        // a paying account refused at a data limit: nothing to buy, and the
-        // Disconnect beside this stays the way out
+        // a paying account refused at a data limit: a data pack or a data
+        // code (ProOutOfDataActions, owner D3), and the Disconnect beside
+        // this stays the way out
         if (dataLimitReached) {
             refusedTrafficTextId(
                 dataLimit = true,
@@ -646,6 +675,12 @@ internal fun ConnectActionNotices(
                         .testTag("acceptance.data_limit_notice")
                 )
             }
+            ProOutOfDataActions(
+                refreshBalance = refreshBalance,
+                // running or connecting: the Disconnect shows whenever a connection is requested
+                connectionRequested = actionButtons.disconnect,
+                disconnect = disconnect,
+            )
         }
 
         if (outOfBalanceNotice.willReconnect) {
@@ -754,7 +789,8 @@ internal fun DeviceDiscoverableLine(
 
 /**
  * The connection options: the window type, Fixed IP, strong anonymization
- * and post quantum encryption.
+ * and post quantum encryption, then [advanced]: the Advanced row
+ * (AdvancedSettingsRow) under them.
  */
 @Composable
 internal fun ConnectOptions(
@@ -766,6 +802,7 @@ internal fun ConnectOptions(
     toggleAllowDirect: () -> Unit,
     postQuantumEncryption: Boolean,
     togglePostQuantumEncryption: () -> Unit,
+    advanced: @Composable () -> Unit = {},
 ) {
     Column(modifier = Modifier.fillMaxWidth()) {
 
@@ -809,7 +846,7 @@ internal fun ConnectOptions(
                 Text(
                     stringResource(id = R.string.fixed_ip),
                     style = MaterialTheme.typography.bodyMedium,
-                    color = Color.White
+                    color = TextPrimary
                 )
                 // a Fixed IP window keeps its one exit for the session
                 // (connect stickyExit): no hourly rotation, no spare
@@ -824,12 +861,14 @@ internal fun ConnectOptions(
              * Fixed IP Switch
              */
 
+            // on in every mode Fixed IP applies in, as the sdk says (Auto, Web
+            // and Streaming; owner 2026-12-08: "Allow it in Auto")
             URSwitch(
                 checked = fixedIpSize,
                 toggle = {
                     toggleFixedIpSize()
                 },
-                enabled = selectedWindowType != WindowType.AUTO
+                enabled = Sdk.canUseFixedIp(selectedWindowType.sdkWindowType)
             )
         }
 
@@ -845,7 +884,7 @@ internal fun ConnectOptions(
             Text(
                 stringResource(id = R.string.strong_anonymization),
                 style = MaterialTheme.typography.bodyMedium,
-                color = Color.White
+                color = TextPrimary
             )
 
             /**
@@ -872,7 +911,7 @@ internal fun ConnectOptions(
             Text(
                 stringResource(id = R.string.post_quantum_encryption),
                 style = MaterialTheme.typography.bodyMedium,
-                color = Color.White
+                color = TextPrimary
             )
 
             /**
@@ -888,6 +927,8 @@ internal fun ConnectOptions(
                 },
             )
         }
+
+        advanced()
     }
 }
 
@@ -920,7 +961,7 @@ internal fun ConnectPlanCard(
         modifier = Modifier
             .fillMaxWidth()
             .background(
-                MainTintedBackgroundBase,
+                SheetCardBackground,
                 shape = RoundedCornerShape(12.dp)
             )
             .padding(16.dp)
@@ -955,7 +996,7 @@ internal fun ConnectPlanCard(
                                 .width(24.dp)
                                 .height(24.dp),
                             color = TextMuted,
-                            trackColor = TextFaint,
+                            trackColor = FaintMark,
                             strokeWidth = 2.dp
                         )
 
@@ -1056,7 +1097,7 @@ fun OpenProviderListButton(
     }
 
     val iconTint = if (selectedLocation == null || selectedLocation.connectLocationId.bestAvailable) {
-        Red400
+        RedIcon
     } else {
 
         val key =
@@ -1098,7 +1139,7 @@ fun OpenProviderListButton(
 
                 Text(
                     text,
-                    color = Color.White,
+                    color = TextPrimary,
                     style = MaterialTheme.typography.bodyLarge,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis

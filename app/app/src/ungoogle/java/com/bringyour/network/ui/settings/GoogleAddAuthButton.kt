@@ -1,20 +1,12 @@
 package com.bringyour.network.ui.settings
 
-import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.height
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.unit.dp
 import com.bringyour.network.MainApplication
 import com.bringyour.network.R
-import com.bringyour.network.ui.components.URButton
 import com.bringyour.network.ui.login.SSO_OAUTH_PURPOSE_ADD
+import com.bringyour.network.ui.login.SsoSignInMethod
 import com.bringyour.network.ui.login.launchGoogleOAuth
-import com.bringyour.network.ui.theme.TextMuted
 import com.bringyour.sdk.AddAuthArgs
 
 /**
@@ -34,13 +26,11 @@ fun GoogleAddAuthButton(
 ) {
     val context = LocalContext.current
 
-    Text(
-        stringResource(id = R.string.sign_in_with_google_to_add_it),
-        style = MaterialTheme.typography.bodyMedium,
-        color = TextMuted
-    )
-    Spacer(modifier = Modifier.height(12.dp))
-    URButton(
+    // the single sign-on stack's look, as the sheet's other providers
+    SsoAddSignInOption(
+        provider = SsoSignInMethod.GOOGLE,
+        hintRes = R.string.sign_in_with_google_to_add_it,
+        inFlight = isAddingAuth,
         onClick = {
             val apiUrl = (context.applicationContext as? MainApplication)
                 ?.networkSpaceManagerProvider?.getNetworkSpace()?.apiUrl
@@ -48,9 +38,5 @@ fun GoogleAddAuthButton(
                 onError(context.getString(R.string.login_error))
             }
         },
-        enabled = !isAddingAuth,
-        isProcessing = isAddingAuth
-    ) { buttonTextStyle ->
-        Text(stringResource(id = R.string.sign_in_with_google), style = buttonTextStyle)
-    }
+    )
 }

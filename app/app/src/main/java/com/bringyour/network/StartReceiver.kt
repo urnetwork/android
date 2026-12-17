@@ -22,8 +22,12 @@ class StartReceiver : BroadcastReceiver() {
                 // source of truth.
                 // In a process started for this broadcast the restore waits for
                 // the startup (MainApplication's applicationStartup) without
-                // holding the main thread; the pending result keeps the
-                // broadcast, and so the process, until it has run.
+                // holding the main thread. The pending result keeps the
+                // broadcast, and so the process, until the restore has run,
+                // but never past the broadcast's bound (BroadcastHold):
+                // on a phone that has just booted the startup can outlast the
+                // broadcast's deadline (crash cause A20), and the restore then
+                // runs after the release.
                 val pendingResult = goAsync()
                 app.restoreVpnServiceFromSystemEventWhenReady(intent.action) {
                     pendingResult.finish()

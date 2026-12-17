@@ -26,11 +26,11 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import com.bringyour.network.ui.theme.Black
-import com.bringyour.network.ui.theme.Blue300
-import com.bringyour.network.ui.theme.Blue400
-import com.bringyour.network.ui.theme.TextFaint
+import com.bringyour.network.ui.theme.FaintMark
 import com.bringyour.network.ui.theme.URNetworkTheme
+import com.bringyour.network.ui.theme.PageBackground
+import com.bringyour.network.ui.theme.ButtonBlue
+import com.bringyour.network.ui.theme.SwitchHighlight
 
 // credit to https://stackoverflow.com/a/70567213/3703043
 /**
@@ -68,8 +68,8 @@ fun URSwitch(
     )
 
     val targetBackgroundColor = when {
-        checked && enabled -> Blue400
-        checked && !enabled -> TextFaint
+        checked && enabled -> ButtonBlue
+        checked && !enabled -> FaintMark
         else -> Color.Transparent
     }
 
@@ -81,16 +81,16 @@ fun URSwitch(
     val isHighlighted = enabled && (isFocused || isHovered)
 
     val thumbColor = when {
-        checked -> Black
-        !checked && !enabled -> TextFaint
-        !checked && isHighlighted -> Blue300
-        else -> Blue400
+        checked -> PageBackground
+        !checked && !enabled -> FaintMark
+        !checked && isHighlighted -> SwitchHighlight
+        else -> ButtonBlue
     }
 
     Box(
         modifier = Modifier
             .minimumInteractiveComponentSize()
-            .focusRing(shape = RoundedCornerShape(50), outset = 4.dp)
+            .focusRing(shape = RoundedCornerShape(50), outset = FocusRingOutset)
             .size(width = width, height = height)
             .then(if (enabled) Modifier.pointerHoverIcon(PointerIcon.Hand) else Modifier)
             .toggleable(
@@ -108,7 +108,15 @@ fun URSwitch(
                 .matchParentSize()
         ) {
 
-            val focusBackgroundColor = if (isHighlighted) backgroundColor.copy(alpha = 0.5f) else backgroundColor
+            // under a pointer or focus a checked track takes the highlight,
+            // with no fade: the deep blue in the light theme (5.95:1, where the
+            // fade fell to 1.9:1) and #A4C4F4 in the dark one (where it fell
+            // to 2.35:1); the theme reviews of 2026-12-07 and 2026-12-08
+            val focusBackgroundColor = when {
+                !isHighlighted -> backgroundColor
+                checked && enabled -> SwitchHighlight
+                else -> backgroundColor
+            }
 
             drawRoundRect(
                 color = focusBackgroundColor,
@@ -117,7 +125,7 @@ fun URSwitch(
 
             // Track
             drawRoundRect(
-                color = if (enabled) Blue400 else TextFaint,
+                color = if (enabled) ButtonBlue else FaintMark,
                 cornerRadius = CornerRadius(x = 10.dp.toPx(), y = 10.dp.toPx()),
                 style = Stroke(width = strokeWidth.toPx()),
             )

@@ -17,17 +17,26 @@ internal object Api29ThermalStatusCompat {
     // SEVERE matches the Apple extension's serious/critical threshold: the
     // point where the OS throttles enough that control pings answer slowly.
     // Registration emits the current status once, establishing the baseline.
-    fun register(context: Context, onDegradedChanged: (Boolean) -> Unit): ThermalStatusRegistration {
+    //
+    // Adding and removing the listener are binder calls, made on [listeners]'
+    // queue, off the main thread (factury crash/android A19): the registration
+    // returned removes the listener there, after its add. [refused] gets what
+    // the add threw, on the main thread. A remove of a listener never added
+    // (IllegalArgumentException) is dropped.
+    fun register(
+        context: Context,
+        listeners: SystemListeners,
+        refused: (Throwable) -> Unit,
+        onDegradedChanged: (Boolean) -> Unit,
+    ): ThermalStatusRegistration {
         val powerManager = context.getSystemService(Context.POWER_SERVICE) as PowerManager
         val listener = PowerManager.OnThermalStatusChangedListener { status ->
             onDegradedChanged(status >= PowerManager.THERMAL_STATUS_SEVERE)
         }
-        powerManager.addThermalStatusListener(context.mainExecutor, listener)
+        val executor = context.mainExecutor
+        listeners.register({ powerManager.addThermalStatusListener(executor, listener) }, refused)
         return ThermalStatusRegistration {
-            try {
-                powerManager.removeThermalStatusListener(listener)
-            } catch (_: IllegalArgumentException) {
-            }
+            listeners.unregister { powerManager.removeThermalStatusListener(listener) }
         }
     }
 }

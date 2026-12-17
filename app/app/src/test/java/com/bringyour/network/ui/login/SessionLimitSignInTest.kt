@@ -107,7 +107,7 @@ class SessionLimitSignInTest {
                     null,
                 )
             },
-            ClientSessionStarter { error("must not start") },
+            ClientSessionStarter { _, _ -> error("must not start") },
             dispatch = { it() },
         ).authenticate(attempt) { completion = it }
 
@@ -155,10 +155,11 @@ class SessionLimitSignInTest {
         val application = source("main", "MainApplication.kt")
         val client = between(application, "currentApi.authNetworkClient(args) { result, error ->", "callback(")
         assertTrue(client.contains("authClientRefusal(it.code, it.clientLimitPrompt)"))
-        assertTrue(client.contains("signInErrorMessage("))
+        assertTrue(client.contains("signInFailureWords("))
         val password = between(application, "currentApi.authLoginWithPassword(args) { result, error ->", "mappedResult to error?.message")
-        // the session limit's message, never "incorrect password" or the server's
-        assertTrue(password.contains("failureMessage = com.bringyour.network.ui.login.signInErrorMessage("))
+        // the session limit's message, never "incorrect password"; else the
+        // server's words by the sdk's rule (Sdk.signInErrorText)
+        assertTrue(password.contains("failureMessage = com.bringyour.network.ui.login.signInFailureWords("))
         // a retry from the device list says so too, not "something went wrong"
         val retry = between(application, "internal fun retrySignInClientLimit(", "\n    }\n")
         assertTrue(retry.contains("signInClientFailureMessage(this@MainApplication, completion)"))
@@ -168,11 +169,13 @@ class SessionLimitSignInTest {
     fun everySharedSignInScreenShowsTheRefusal() {
         // result errors of verify, network create (both ways), code sign-in and Bittensor
         val shown = mapOf(
-            "ui/login/LoginVerify.kt" to "signInErrorMessage(context, result.error.code, result.error.message)",
-            "ui/login/LoginCreateNetwork.kt" to "signInErrorMessage(context, result.error.code, result.error.message)",
-            "ui/login/CreateNetworkInstantViewModel.kt" to "signInErrorMessage(context, result.error.code, result.error.message)",
-            "ui/login/AuthCodeLoginSheetViewModel.kt" to "signInErrorMessage(context, result.error.code, result.error.message)",
-            "ui/login/BittensorLogin.kt" to "signInErrorMessage(application, it.code, it.message)",
+            "ui/login/LoginVerify.kt" to "Sdk.verifyRefusalKindFor(\"\", true, result.error.code ?: \"\", result.error.message ?: \"\")",
+            // the sign-up's refusal: the limit's line, else the server's words (SignInRefusal.kt)
+            "ui/login/LoginCreateNetwork.kt" to "signInRefusalMessage(context, line.code, line.message, generic)",
+            "ui/login/SignInRefusal.kt" to "signInErrorMessage(context, code, null) ?: signInRefusalLine(message, fallback)",
+            "ui/login/CreateNetworkInstant.kt" to "is InstantSignUpLine.Refused -> signInFailureMessage(context, null, line.code, line.message, ",
+            "ui/login/AuthCodeLoginSheet.kt" to "signInFailureMessage(context, null, line.code, line.message, context.getString(R.string.auth_code_error))",
+            "ui/login/BittensorLogin.kt" to "signInFailureWords(application, err, result?.error?.code, result?.error?.message)",
             // a signed-in device: the signed-in line (sessions_limit_reached)
             "ui/settings/AddAuthMethodSheet.kt" to "signedInErrorMessage(context, result.error.code, result.error.message)",
             // the client after a sign-in, where its failure shows
@@ -192,15 +195,21 @@ class SessionLimitSignInTest {
             val viewModel = source(flavor, "ui/login/LoginViewModel.kt")
             // SSO, wallet, recovery phrase and email/phone sign-ins: no raw message left
             assertFalse(flavor, viewModel.contains("setLoginError(result.error.message)"))
-            assertTrue(flavor, viewModel.contains("setLoginError(signInErrorMessage(ctx, result.error.code, result.error.message))"))
-            assertTrue(flavor, viewModel.contains("onError(errorMessage ?: \"Invalid seedphrase\")"))
+            assertTrue(flavor, viewModel.contains("setLoginError(signInFailureMessage(ctx, null, result.error.code, result.error.message, ctx.getString(R.string.login_error)))"))
+            assertTrue(flavor, viewModel.contains("onError(errorMessage)"))
 
             val activity = source(flavor, "LoginActivity.kt")
-            // the Apple, Google and Bittensor returns
+            // the Bittensor return; the single sign-on returns (Apple, Google in
+            // the browser, Microsoft and X) through signInRefusalMessage, which
+            // shows the limit's line first
             assertFalse(flavor, activity.contains("loginViewModel.setLoginError(resultError.message)"))
             assertTrue(
                 flavor,
-                activity.contains("loginViewModel.setLoginError(signInErrorMessage(this@LoginActivity, resultError.code, resultError.message))"),
+                activity.contains("loginViewModel.setLoginError(signInFailureMessage(this@LoginActivity, null, resultError.code, resultError.message, getString(R.string.login_error)))"),
+            )
+            assertTrue(
+                flavor,
+                activity.contains("loginViewModel.setLoginError(signInRefusalMessage(this@LoginActivity, resultError.code, resultError.message, getString(R.string.login_error)))"),
             )
             // an auth code link: a refused code is not a sign-in, and says why
             val codeLogin = between(activity, "request.api.authCodeLogin(args) { result, err ->", "} ?: run")

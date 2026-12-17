@@ -105,8 +105,11 @@ export function instrumentationProcessIdentity(result, serial, pid) {
     ? [args[index + 2]] : []);
   const scopes = args.flatMap((arg, index) => arg === "-e" && args[index + 1] === "qualificationScope"
     ? [args[index + 2]] : []);
+  const storms = args.flatMap((arg, index) => arg === "-e" && args[index + 1] === "connectStorm" ? [args[index + 2]] : []);
   if (policies.length > 1 || scopes.length > 1 ||
-      policies[0] === scopedHostedH1Policy && args.some((arg, index) => arg === "-e" && args[index + 1] === "ioLoopDiagnostic")) {
+      policies[0] === scopedHostedH1Policy && args.some((arg, index) => arg === "-e" && args[index + 1] === "ioLoopDiagnostic") ||
+      storms.length > 1 || storms.length === 1 && (storms[0] !== "1" || policies[0] !== hostedH1Policy ||
+        args.some((arg, index) => arg === "-e" && args[index + 1] === "ioLoopDiagnostic"))) {
     fail("retained-adb-hosted-h1-policy-required");
   }
   try { requireHostedH1Policy(args.at(-1), policies[0], scopes[0]); }
@@ -505,9 +508,19 @@ export async function runInstrumentationSession(options, dependencies = {}) {
   }
 }
 
+// The connect storm commands exist only in an unscoped hosted H1 session that
+// asked for them at launch; the scoped qualification keeps its command set.
+function requireConnectStormLaunch(options) {
+  if (options["connect-storm"] !== undefined && (options["connect-storm"] !== "1" ||
+      options["hosted-transport-policy"] !== hostedH1Policy || options["io-loop-diagnostic"] !== undefined)) {
+    fail("invalid-connect-storm-launch-no-spawn");
+  }
+}
+
 async function runInstrumentationSessionOwned(options, dependencies = {}) {
   const component = options.component ?? runnerComponents[0];
   requireHostedH1Policy(component, options["hosted-transport-policy"], options["qualification-scope"]);
+  requireConnectStormLaunch(options);
   if (options["hosted-transport-policy"] === scopedHostedH1Policy && options["io-loop-diagnostic"] !== undefined) {
     fail("invalid-scoped-hosted-h1-diagnostic-no-spawn");
   }
@@ -590,6 +603,7 @@ async function runInstrumentationSessionOwned(options, dependencies = {}) {
       "-e", "class", physicalClass, "-e", "acceptanceBuildId", options["build-id"],
       ...(launchId === undefined ? [] : ["-e", "acceptanceLaunchId", launchId]),
       ...(options["io-loop-diagnostic"] === "1" ? ["-e", "ioLoopDiagnostic", "1"] : []),
+      ...(options["connect-storm"] === "1" ? ["-e", "connectStorm", "1"] : []),
       ...(options["hosted-transport-policy"] === undefined ? [] : ["-e", "hostedTransportPolicy", options["hosted-transport-policy"]]),
       ...(options["qualification-scope"] === undefined ? [] : ["-e", "qualificationScope", options["qualification-scope"]]), component],
     { stdio: ["ignore", output, errors] });
@@ -748,7 +762,7 @@ export function parseArgs(argv) {
   const roleArguments = ["session-mode", "connect-command-id", "instrumentation-owner"];
   const allowed = mode === "run" ? ["owner", "stdout", "stderr", "launch-id", ...roleArguments] :
     mode === "check" ? ["owner", "timeout-ms", "launch-id", "launcher-pid"] : mode === "check-role" ? ["serial", ...roleArguments] :
-      mode === "run-instrumentation" ? ["owner", "stdout", "stderr", "serial", "label", "build-id", "component", "artifact-dir", "native-inputs", "native-input-dir", "credential-ownership", "launch-id", "io-loop-diagnostic", "hosted-transport-policy", "qualification-scope"] :
+      mode === "run-instrumentation" ? ["owner", "stdout", "stderr", "serial", "label", "build-id", "component", "artifact-dir", "native-inputs", "native-input-dir", "credential-ownership", "launch-id", "io-loop-diagnostic", "connect-storm", "hosted-transport-policy", "qualification-scope"] :
         mode === "bind-instrumentation-ready" ? ["owner", "serial", "launch-id", "launcher-pid", "timeout-ms"] : [];
   if (!allowed.length) fail("run-check-or-check-role-required");
   const options = { mode, captureArgs: separator < 0 ? [] : rest.slice(separator + 1) };
@@ -764,6 +778,7 @@ export function parseArgs(argv) {
       if (options["hosted-transport-policy"] === scopedHostedH1Policy && options["io-loop-diagnostic"] !== undefined) {
         fail("invalid-scoped-hosted-h1-diagnostic-no-spawn");
       }
+      requireConnectStormLaunch(options);
     }
     if (options["io-loop-diagnostic"] !== undefined && options["io-loop-diagnostic"] !== "1") {
       fail("invalid-native-loop-diagnostic-option-no-spawn");

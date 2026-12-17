@@ -54,6 +54,23 @@ class EgressProbeRequestTest {
     }
 
     @Test
+    fun reachRequestCarriesItsLiteralPortAndTimeoutAndNoOtherMode() {
+        val testContext = InstrumentationRegistry.getInstrumentation().context
+        val receiver = object : ResultReceiver(null) {}
+        val reach = EgressProbeRequest.requestIntent(
+            testContext, receiver, "synthetic-nonce", diagnosticWorkerStacks = true,
+            reachAddress = "192.0.2.10", reachPort = 41234, reachTimeoutMillis = 8_000,
+        )
+        assertEquals("192.0.2.10", reach.getStringExtra(EgressProbeActivity.EXTRA_REACH_ADDRESS))
+        assertEquals(41234, reach.getIntExtra(EgressProbeActivity.EXTRA_REACH_PORT, 0))
+        assertEquals(8_000, reach.getIntExtra(EgressProbeActivity.EXTRA_REACH_TIMEOUT_MILLIS, 0))
+        assertFalse(reach.hasExtra(EgressProbeActivity.EXTRA_DIAGNOSTIC_WORKER_STACKS))
+        assertFalse(reach.hasExtra(EgressProbeActivity.EXTRA_TRAFFIC_BYTES))
+        val ordinary = EgressProbeRequest.requestIntent(testContext, receiver, "synthetic-nonce")
+        assertFalse(ordinary.hasExtra(EgressProbeActivity.EXTRA_REACH_ADDRESS))
+    }
+
+    @Test
     fun resultArrivesDirectlyFromTheSeparateTestUid() {
         val instrumentation = InstrumentationRegistry.getInstrumentation()
 

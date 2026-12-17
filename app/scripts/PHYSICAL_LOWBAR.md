@@ -19,6 +19,122 @@ purpose. They are not the full dual-profile campaign and cannot promote an old
 single-profile receipt or baseline. The signed physical-iOS footprint gate is
 not measured by either Android profile.
 
+`ios-memory-audit-v3` ("ios24") is a separate debug-only surrogate profile:
+24-MiB DeviceLocal admission (`DeviceManager`), 32-MiB Go soft limit
+(`MainApplication`) and the same 32-MiB observed `goRuntimeBytes` gate in every
+phase and teardown (24/32/32). It mirrors the iOS extension's 24-MiB admission
+inside the unchanged 32-MiB soft limit (apple 580b180c, owner 2026-12-15). Build it with
+`-PurnetworkMemoryProfile=ios-memory-audit-v3`. Its ready status must report
+`memoryProfile=ios-memory-audit-v3`, `trackedMemory.targetBytes=25165824`,
+`goMemoryLimitBytes=33554432` and rate zero. Pass `--profile
+ios-memory-audit-v3` to `physical_memory_profile.mjs` and
+`physical_quiet_gate.mjs`. The native writer accepts it, and the Kotlin teardown
+threshold for it is 32 MiB. v3 evidence cannot qualify v2 or v1, and the reverse
+holds too. Full PERF does not use v3. The Go runner measures it only in the fixed
+paired selector `scoped-hosted-h1 memsteady-ios-pair` (ios32 against ios24 in
+ABBA order on both phones and underlays; see
+[RUN-MAIN](../../../tests/runner/RUN-MAIN.md#paired-ios32ios24-memsteady-collection)).
+The one-invocation arm below stays fixed to v2. Its limits now come from that
+profile's policy rather than literals.
+
+A debug `HostedH1PhysicalRunner` launch with `-e connectStorm 1` under the
+unscoped hosted policy `hosted-h1-api-alt-off-v1` (collector option
+`--connect-storm 1`) enables two storm commands. `storm-sampler start|stop`
+runs a separate 250 ms thread. It writes one existing `Sdk.getMemoryStats()`
+read per row (`goRuntimeBytes`, goroutines, soft limit, connected, tunnel
+started, phase) to `files/acceptance/physical-storm-memory.ndjson`; `finish`
+also stops it. `storm-reconnect` calls `DeviceLocal.reconnect` to the installed
+destination. The ready status reports `connectStorm:true`. The scoped policy,
+the native-loop diagnostic and release builds refuse the option, and without it
+both commands are refused. The primary memory stream and every gate are
+unchanged. The runner's `scoped-hosted-h1 memsteady-storm` collection
+([RUN-MAIN](../../../tests/runner/RUN-MAIN.md#connect-storm-collection)) drives
+these commands, together with the existing `connect h1`, `disconnect`,
+`free-memory`, `probe` and underlay control.
+
+`ios-memory-audit-v4` ("ios-policy") is a separate debug-only surrogate
+profile for the iOS candidate (owner 2026-12-15): 28-MiB DeviceLocal admission,
+32-MiB Go soft limit and 32-MiB observed `goRuntimeBytes` gate (28/32/32,
+carrier root 7 MiB), plus the iOS packet tunnel's own memory policy, taken from
+the sdk as it is tuned: the connect ledger of carrier dials and API answers,
+the runtime reserve inside the target and the footprint brake (engage at
+42 MiB, release at 38). `MainApplication` turns it on with the sdk's
+test-only `Sdk.setIosMemoryPolicyForTesting(true)` before the first device,
+and `DeviceManager` gives each device `IosSurrogateFootprintSource` as the
+brake's footprint. That source is the Go runtime's mapped memory less its
+released heap (`Sdk.getTotalRuntimeByteCount`), not a whole-process count:
+the app's own PSS (about 400 MiB) and even Go plus the native heap pass the
+42-MiB threshold in every sample, so a whole-process source would hold the
+brake engaged throughout. It leaves out the extension's non-Go native memory,
+so this brake engages later than the extension's would. Build it with
+`-PurnetworkMemoryProfile=ios-memory-audit-v4`. Only a debug build can select
+it (`MEMORY_PROFILE_NAME` is `android` in release builds, and
+`MainApplication.IOS_MEMORY_POLICY` also requires `BuildConfig.DEBUG`). Its
+ready status must report `memoryProfile=ios-memory-audit-v4`,
+`trackedMemory.targetBytes=29360128`, `goMemoryLimitBytes=33554432`, rate zero
+and `iosMemoryPolicy:true`, with the device's own ledger under
+`iosMemoryPolicyLedger` (`dialLedgerBudgetBytes` non-zero). Every other profile
+omits `iosMemoryPolicy`, and `physical_memory_profile.mjs` refuses a v4 capture
+without it and any other capture with it, so the policy, not only the numbers,
+binds the profile.
+Pass `--profile ios-memory-audit-v4` to `physical_memory_profile.mjs` and
+`physical_quiet_gate.mjs`. The native writer accepts it, and the Kotlin teardown
+threshold for it is 32 MiB. v4 evidence cannot qualify v2, v3 or v1, and the
+reverse holds too. Full PERF does not use v4, and v2 is unchanged. The Go runner
+measures it only in the fixed three-arm storm selector `scoped-hosted-h1
+memsteady-storm-policy-arms` (v2, v4, and v4 with the minimum goroutine
+stack start below, all launched wrapped and counterbalanced on both phones and
+underlays, from one build; see
+[RUN-MAIN](../../../tests/runner/RUN-MAIN.md#connect-storm-policy-arms)).
+
+The storm's third arm is v4 with the Go runtime's `adaptivestackstart=0`:
+new goroutines start at the minimum stack instead of the average a GC measured
+(owner 2026-12-15). The runtime reads it only at its own start, from the
+environment the process started with. A zygote-forked app process has none of
+its own, and a GODEBUG set before `libgojni` loads is invisible to a Go
+c-shared runtime. The runner therefore starts the debug APK through Android's
+debuggable wrap property: `setprop wrap.com.bringyour.network
+GODEBUG=adaptivestackstart=0` for that arm, and `GODEBUG=adaptivestackstart=1`
+(the default) for the other two, so all three arms launch wrapped. A wrapped
+process does not share zygote pages, so compare process-size numbers only
+between wrapped arms. The runner clears the property after every session and
+checks it is empty before any other session. Every status of a process started
+with a GODEBUG reports it as `goDebugEnvironment`, which the runner checks
+against the wrap it set. Android's minimum goroutine stack is 2 KiB and iOS
+arm64's is 4 KiB, so the surrogate overstates the iOS gain of the minimum
+start.
+
+`ios-memory-audit-v5` ("ios-policy-minstack") is the fallback when the wrap
+property cannot be used: v4 with the setting linked in. Its native sdk links it
+as a runtime default: `build.gradle` passes `MOBILE_RUNTIME_GODEBUG_EXTRA=adaptivestackstart=0`
+to the sdk build only for v5, and the sdk Makefile accepts no other value. Every
+other profile, and every release library, links none. A v5 build is a native
+build of its own, and its library differs from v4's. Build it with
+`-PurnetworkMemoryProfile=ios-memory-audit-v5`. Its statuses report v4's fields
+and `adaptiveStackStart:false`. Every other profile omits that field, and
+`physical_memory_profile.mjs` refuses a v5 capture without it and any other
+capture with it. Every storm row of every profile carries
+`goStackStartingBytes`, the runtime's starting stack size
+(`MemoryStats.stackStartingByteCount`): a v5 session stays at the 2048-byte
+minimum throughout, and the others rise at GCs. In the wrapped storm this
+holds for the `adaptivestackstart=0` arm. The native writer accepts v5, its
+Kotlin teardown threshold is 32 MiB, and its evidence qualifies no other
+profile. The runner's three-arm selector uses the wrapped v4 arm, not v5.
+
+A public, peer or provider connect fails fast when Android's VPN consent is
+missing. After its consent step (`clickVerifiedVpnConsentIfPresent`), the
+session requires `VpnService.prepare` to report consent within 3 s. Otherwise
+the command fails with `stage:"vpn-consent"` and
+`failure:"vpn-consent-missing"`, not as a 120-s readiness timeout. A fresh
+install has no consent, and an app that is not in front opens no consent
+dialog (`MainActivity.onStop` clears the start listener). The runner therefore
+grants `appops ACTIVATE_VPN allow` before every session. A readiness timeout's
+`extra.publicReadiness` keeps the last observation. It adds `vpnRequestStart`
+(the app asked for consent and is still waiting) and `neverTrue`: the readiness
+conditions that held in no observation of the wait, in the order `connected`,
+`tunnel-started`, `generation`, `min-providers`, `not-failed` and
+`us-providers`.
+
 ## Canonical scoped H1 iOS-profile arm
 
 For the scoped Wikipedia/Fast.com qualification, Terra should use
@@ -100,7 +216,8 @@ fake ADB executable, rather than only accepting a fake schedule step.
 Every iOS-profile runtime sample, including teardown, must remain at or below
 **32 MiB (33,554,432 bytes)** for `ios-memory-audit-v2`, with 32-MiB admission
 and 32-MiB Go soft limit. Historical v1 retains its 20/32/28-MiB contract;
-old measurements cannot qualify v2. This Android proxy supplies no signed-iOS
+old measurements cannot qualify v2; v3 keeps this 32-MiB gate with 24-MiB
+admission (see above). This Android proxy supplies no signed-iOS
 proof of the separate kernel-peak `phys_footprint <50 MiB` requirement.
 An arm's successful memory result is not a full campaign verdict or statistical
 baseline promotion; retain its Fast.com 40-Mbit/s goal result separately and

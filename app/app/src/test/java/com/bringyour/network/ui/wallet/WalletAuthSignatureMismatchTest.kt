@@ -118,7 +118,7 @@ class WalletAuthSignatureMismatchTest {
         assertTrue(source("LoginNavHost.kt").contains("manualWalletId = walletBundle.manualWalletId"))
         assertTrue(
             source("settings/SettingsViewModel.kt")
-                .contains("AddAuthRefusal(result.error.message ?: \"Failed to add sign-in method\", result.error.code)")
+                .contains("onError(AddAuthRefusal(failure.text, if (err == null) result?.error?.code else null))")
         )
         val sheet = source("settings/AddAuthMethodSheet.kt")
         assertTrue(sheet.contains("bittensorSignatureMismatchWallet(refusal.code, manualWalletId)"))

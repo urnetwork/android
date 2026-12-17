@@ -29,15 +29,20 @@ import java.util.concurrent.Executors
 /**
  * In-app re-engagement on Android (mmm/reengagement/PLAN.md "IN THE APP"; the
  * owner's go of 2026-11-30): a local reminder after 14 and 30 days without a
- * connection, a welcome-back sheet on the first start after 30 quiet days, and
- * the offer of Always-on VPN after a connection. Every rule is the sdk's
+ * connection, a welcome-back sheet on the first start after 30 quiet days, the
+ * offer of Always-on VPN after a connection, and the one-time prompt that
+ * points a network with nowhere to send product updates to the account
+ * Settings row where it can add an address. Every rule is the sdk's
  * (ReengageInApp), the same on every app: when a reminder is due and what it
- * names, when the sheet shows and what it lists, when the offer is made. This
- * owner tells the sdk what Android knows and applies what it answers: it keeps
- * the reminders the sdk plans pending (LocalNotificationScheduler), hands the
- * due one to ReengageReminderNotification, and publishes the sheet and the
- * offer for the main screens (ReengagePrompts). It never turns anything on and
- * never disconnects.
+ * names, when the sheet shows and what it lists, when the offer and the
+ * prompt are made. This owner tells the sdk what Android knows and applies
+ * what it answers: it keeps the reminders the sdk plans pending
+ * (LocalNotificationScheduler), hands the due one to
+ * ReengageReminderNotification, and publishes the sheet, the offer and the
+ * prompt for the main screens (ReengagePrompts), one at a time: one published
+ * keeps the others back, and the sdk, which records nothing until one shows,
+ * asks for them again at a later start or connection. It never turns anything
+ * on and never disconnects.
  *
  * What it tells the sdk:
  * - connected: when the connection the surfaces call Connected
@@ -96,6 +101,22 @@ internal class ReengageInAppOwner(private val app: MainApplication) {
 
     // the offer published has told the sdk it showed
     private var autoConnectOfferShownSent = false
+
+    private val _productUpdatesPrompt = MutableStateFlow(false)
+
+    /**
+     * The main screens show the one-time product-updates prompt, which only
+     * points to the account Settings row, until the user answers.
+     */
+    val productUpdatesPrompt: StateFlow<Boolean> = _productUpdatesPrompt.asStateFlow()
+
+    // the prompt published has told the sdk it showed
+    private var productUpdatesPromptShownSent = false
+
+    // the prompt was published for this session. The sdk settles it once it
+    // shows, but a read that overlapped was answered before that: it never
+    // publishes the prompt a second time
+    private var productUpdatesPromptPublished = false
 
     private val _remindersEnabled = MutableStateFlow(true)
 
@@ -212,14 +233,26 @@ internal class ReengageInAppOwner(private val app: MainApplication) {
 
     /**
      * The main screens started: asks the sdk for the welcome-back sheet to
-     * show now. A sheet not yet closed stays as it is.
+     * show now, and at a start without one, whether the one-time
+     * product-updates prompt is due. A prompt not yet closed stays as it is.
      */
-    fun checkWelcomeBack() {
+    fun checkStartPrompts() {
         runForSession { asked, inApp ->
-            val sheet = inApp.welcomeBack ?: return@runForSession
-            mainHandler.post {
-                if (session === asked && _welcomeBack.value == null) {
-                    _welcomeBack.value = sheet
+            val sheet = inApp.welcomeBack
+            if (sheet != null) {
+                mainHandler.post {
+                    if (session === asked && _welcomeBack.value == null && !_productUpdatesPrompt.value) {
+                        _welcomeBack.value = sheet
+                    }
+                }
+                // the product-updates prompt waits for a start without the sheet
+                return@runForSession
+            }
+            if (inApp.productUpdatesPromptDue()) {
+                mainHandler.post {
+                    if (session === asked && !promptPublished() && !productUpdatesPromptPublished) {
+                        readForProductUpdatesPrompt(asked)
+                    }
                 }
             }
         }
@@ -266,6 +299,27 @@ internal class ReengageInAppOwner(private val app: MainApplication) {
     fun autoConnectOfferDismissed() {
         _autoConnectOffer.value = false
         runForSession { _, inApp -> inApp.autoConnectOfferDismissed(Sdk.ReengageAutoConnectAlwaysOn) }
+    }
+
+    /** The prompt showed: the sdk never shows it again. Once per prompt published. */
+    fun productUpdatesPromptShown() {
+        if (productUpdatesPromptShownSent) {
+            return
+        }
+        productUpdatesPromptShownSent = true
+        runForSession { _, inApp -> inApp.productUpdatesPromptShown() }
+    }
+
+    /** The prompt's Open Settings, before the app opens account Settings at the row. */
+    fun productUpdatesPromptOpened() {
+        _productUpdatesPrompt.value = false
+        runForSession { _, inApp -> inApp.productUpdatesPromptOpened() }
+    }
+
+    /** The prompt closed without its tap: Not now, Back or a tap outside. */
+    fun productUpdatesPromptDismissed() {
+        _productUpdatesPrompt.value = false
+        runForSession { _, inApp -> inApp.productUpdatesPromptDismissed() }
     }
 
     /** The user opened the app from a reminder: its quiet days and the change it named. Any thread. */
@@ -356,7 +410,7 @@ internal class ReengageInAppOwner(private val app: MainApplication) {
             if (inApp.shouldOfferAutoConnect(available, alreadyOn)) {
                 mainHandler.post {
                     val foreground = ProcessLifecycleOwner.get().lifecycle.currentState.isAtLeast(Lifecycle.State.STARTED)
-                    if (session === asked && connected && foreground && !_autoConnectOffer.value) {
+                    if (session === asked && connected && foreground && !_autoConnectOffer.value && !_productUpdatesPrompt.value) {
                         Log.i(TAG, "[reengage]offering Always-on VPN")
                         autoConnectOfferShownSent = false
                         _autoConnectOffer.value = true
@@ -377,6 +431,47 @@ internal class ReengageInAppOwner(private val app: MainApplication) {
     private fun clearPrompts() {
         _welcomeBack.value = null
         _autoConnectOffer.value = false
+        _productUpdatesPrompt.value = false
+        productUpdatesPromptPublished = false
+    }
+
+    /** A prompt is published and not yet answered. */
+    private fun promptPublished(): Boolean =
+        _welcomeBack.value != null || _autoConnectOffer.value || _productUpdatesPrompt.value
+
+    /**
+     * Reads the account's preferences for the due prompt, through the signed-in
+     * device's api: the sdk shows the prompt only to a network with nowhere to
+     * send product updates (ProductUpdatesView.PromptEligible), and settles it
+     * for good for one with somewhere. A failed read does nothing, and a later
+     * start asks again. The prompt shows only while the app is in front, as
+     * the offer does; one not published is asked about again too. Reads from
+     * starts close together may overlap: the first answer publishes, and the
+     * check before publishing turns the others away.
+     */
+    private fun readForProductUpdatesPrompt(asked: Session) {
+        val api = app.device?.api ?: return
+        api.accountPreferencesGet { result, err ->
+            if (err != null || result == null) {
+                Log.i(TAG, "[reengage]product updates preferences unread: ${err?.message}")
+                return@accountPreferencesGet
+            }
+            val eligible = Sdk.newProductUpdatesView(result).promptEligible
+            runForSession { current, inApp ->
+                if (current !== asked || !inApp.shouldShowProductUpdatesPrompt(eligible)) {
+                    return@runForSession
+                }
+                mainHandler.post {
+                    val foreground = ProcessLifecycleOwner.get().lifecycle.currentState.isAtLeast(Lifecycle.State.STARTED)
+                    if (session === asked && foreground && !promptPublished() && !productUpdatesPromptPublished) {
+                        Log.i(TAG, "[reengage]prompting for the product updates email")
+                        productUpdatesPromptPublished = true
+                        productUpdatesPromptShownSent = false
+                        _productUpdatesPrompt.value = true
+                    }
+                }
+            }
+        }
     }
 
     /**

@@ -15,8 +15,11 @@ sealed interface StripeSheetFailure {
      */
     data class Refused(val code: String, val words: String) : StripeSheetFailure
 
-    /** No answer: the sdk's error text. */
-    data class NoAnswer(val words: String) : StripeSheetFailure
+    /**
+     * No answer: the sdk's kind of the call's error (Sdk.ApiErrorKind*), never
+     * its text, which is Go's or a raw response body.
+     */
+    data class NoAnswer(val errorKind: String) : StripeSheetFailure
 }
 
 /**
@@ -28,8 +31,10 @@ sealed interface StripeSheetFailure {
  *   again) read the screen's own line, with nothing under it;
  * - any other code, or none from an older server, reads the screen's own line
  *   with the server's words under it;
- * - no answer reads the screen's own line with the sdk's error text under it,
- *   as it did before the codes.
+ * - no answer reads the screen's own line alone, or that the service is busy
+ *   when the server could not take the request (retry_shortly). A sheet whose
+ *   outcome is unknown is safe to ask for again: nothing is charged until the
+ *   person confirms (android audit AND-11).
  * `guest_sign_in_required` never gets here: it opens the add-sign-in sheet
  * (GuestAccount.purchaseRefusal). The non-Play flavors word a refused crypto
  * invoice start, and a card purchase the server refused when it was reported
@@ -73,7 +78,10 @@ object CheckoutRefusal {
     fun message(failure: StripeSheetFailure, screenLine: String, text: (Int) -> String): String =
         when (failure) {
             is StripeSheetFailure.Refused -> refusedMessage(failure.code, failure.words, screenLine, text)
-            is StripeSheetFailure.NoAnswer -> withWords(screenLine, failure.words)
+            is StripeSheetFailure.NoAnswer -> when (failure.errorKind) {
+                Sdk.ApiErrorKindRetryShortly -> text(R.string.api_error_busy)
+                else -> screenLine
+            }
         }
 
     /** The error text for a refusal: the server's [code] (empty when it sent none) and its [words]. */

@@ -109,6 +109,8 @@ class ProtocolLeaderboardPresentationTest {
         fleets: List<ProtocolFleet> = listOf(),
         margin: Double = 0.12,
         trend: Long = 0,
+        // the sdk's word, which the row carries as decoded (SnTopRow.closeToLine)
+        closeToLine: Boolean = false,
     ) = ProtocolRow(
         position = position,
         name = name,
@@ -119,6 +121,7 @@ class ProtocolLeaderboardPresentationTest {
         label = label,
         measurable = measurable,
         claimPrompt = claimPrompt,
+        closeToLine = closeToLine,
         isMe = isMe,
         fleets = fleets,
     )
@@ -183,22 +186,19 @@ class ProtocolLeaderboardPresentationTest {
 
     @Test
     fun aBorderlineNetworkGetsThePromptWithTheCloseToTheLineWarning() {
-        val prompt = standing(signedIn(me(row(196, label = ProtocolLabel.BORDERLINE, margin = 0.03)), snapshot(bindingOpen = true))).prompt
+        val prompt = standing(signedIn(me(row(196, label = ProtocolLabel.BORDERLINE, margin = 0.03, closeToLine = true)), snapshot(bindingOpen = true))).prompt
         assertEquals(ProtocolClaimPrompt(bindingOpen = true, borderline = true), prompt)
     }
 
     @Test
-    fun whileEveryRowReadsEstimateTheMarginSaysWhatIsClose() {
-        // before precision reaches 90% no row is labeled borderline (Q17):
-        // within 20% of the line is close
-        assertEquals(true, protocolClaimPrompt(row(190, margin = 0.05), snapshot())?.borderline)
-        assertEquals(true, protocolClaimPrompt(row(160, margin = 0.199), snapshot())?.borderline)
-        assertEquals(false, protocolClaimPrompt(row(120, margin = 0.2), snapshot())?.borderline)
-        // once labels switch on, the label decides
-        assertEquals(false, protocolClaimPrompt(row(190, label = ProtocolLabel.LIKELY, margin = 0.05), snapshot())?.borderline)
-        assertEquals(true, protocolClaimPrompt(row(120, label = ProtocolLabel.BORDERLINE, margin = 0.25), snapshot())?.borderline)
-        // an unknown label reads as no label
-        assertEquals(true, protocolClaimPrompt(row(190, label = null, margin = 0.05), snapshot())?.borderline)
+    fun thePromptIsCloseToTheLineAsTheSdkSays() {
+        // the sdk's one rule decides (SnTopCloseToLine, tested in the sdk; owner, 2026-12-08:
+        // "Fix now, through the SDK"): the app keeps no margin of its own, whatever the row's
+        // label and margin say
+        assertEquals(true, protocolClaimPrompt(row(190, margin = 0.05, closeToLine = true), snapshot())?.borderline)
+        assertEquals(true, protocolClaimPrompt(row(120, margin = 0.3, closeToLine = true), snapshot())?.borderline)
+        assertEquals(false, protocolClaimPrompt(row(190, margin = 0.05, closeToLine = false), snapshot())?.borderline)
+        assertEquals(false, protocolClaimPrompt(row(120, label = ProtocolLabel.BORDERLINE, margin = 0.05), snapshot())?.borderline)
     }
 
     @Test

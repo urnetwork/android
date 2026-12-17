@@ -415,8 +415,13 @@ func TestBittensorKeyConfirmationsAsDrawn(t *testing.T) {
 	main := bittensorKeyBlock(t, screen, "private fun BittensorKeyMainContent(")
 	bittensorKeyContainsAll(t, "the Key screen", main, "style = ButtonStyle.WARNING,", "if (screen.offersKeep) {", "if (!screen.offersRetry) {")
 	button := bittensorKeyRead(t, bittensorKeySourceRoot+"/ui/components/URButton.kt")
-	if !strings.Contains(button, "ButtonStyle.DESTRUCTIVE -> ButtonDefaults.buttonColors(\n            containerColor = Red,\n            contentColor = Black,") {
+	// coral with dark ink in both themes (ui/theme/Color.kt: CoralFill, InkOnBright)
+	if !strings.Contains(button, "ButtonStyle.DESTRUCTIVE -> ButtonDefaults.buttonColors(\n            containerColor = CoralFill,\n            contentColor = InkOnBright,") {
 		t.Error("the destructive button is not coral with dark text")
+	}
+	theme := bittensorKeyRead(t, bittensorKeySourceRoot+"/ui/theme/Color.kt")
+	if !strings.Contains(theme, "val CoralFill = Red400\n") || !strings.Contains(theme, "val InkOnBright = Color(0xFF101010)\n") {
+		t.Error("the destructive button's coral or dark ink changed")
 	}
 }
 

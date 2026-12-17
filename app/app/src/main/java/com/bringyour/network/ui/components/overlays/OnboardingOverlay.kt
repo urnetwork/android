@@ -25,9 +25,9 @@ import androidx.compose.ui.unit.dp
 import com.bringyour.network.R
 import com.bringyour.network.ui.components.ButtonStyle
 import com.bringyour.network.ui.components.URButton
-import com.bringyour.network.ui.theme.Black
 import com.bringyour.network.ui.theme.URNetworkTheme
-import com.bringyour.network.ui.theme.Yellow
+import com.bringyour.network.ui.theme.InkOnBright
+import com.bringyour.network.ui.theme.OverlayYellow
 
 @Composable
 fun OnboardingOverlay() {
@@ -54,12 +54,12 @@ fun OnboardingOverlay() {
         ) {
 
             OverlayContent(
-                backgroundColor = Yellow,
+                backgroundColor = OverlayYellow,
             ) {
                 Text(
                     stringResource(id = R.string.nicely_done),
                     style = MaterialTheme.typography.headlineMedium,
-                    color = Black
+                    color = InkOnBright
                 )
 
                 Spacer(modifier = Modifier.height(16.dp))
@@ -67,7 +67,7 @@ fun OnboardingOverlay() {
                 Text(
                     stringResource(id = R.string.step_in),
                     style = MaterialTheme.typography.headlineLarge,
-                    color = Black
+                    color = InkOnBright
                 )
 
                 Spacer(modifier = Modifier.height(128.dp))
@@ -78,7 +78,7 @@ fun OnboardingOverlay() {
                         // todo - animate out
                     },
                     style = ButtonStyle.OUTLINE,
-                    borderColor = Black
+                    borderColor = InkOnBright
                 ) { buttonTextStyle ->
                     Row(
                         modifier = Modifier.fillMaxWidth(),
@@ -87,7 +87,7 @@ fun OnboardingOverlay() {
                         Text(
                             stringResource(id = R.string.enter),
                             style = buttonTextStyle,
-                            color = Black
+                            color = InkOnBright
                         )
                     }
                 }

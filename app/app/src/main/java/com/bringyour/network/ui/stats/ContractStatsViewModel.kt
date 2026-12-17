@@ -9,13 +9,16 @@ import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.ProcessLifecycleOwner
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.bringyour.network.ConflatedSnapshot
 import com.bringyour.network.DeviceManager
 import com.bringyour.network.ForegroundDeviceControllerOwner
+import com.bringyour.network.openLiveReadings
 import com.bringyour.sdk.ContractDetailsViewController
 import com.bringyour.sdk.ContractEntryList
 import com.bringyour.sdk.DeviceLocal
 import com.bringyour.sdk.Sub
 import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
@@ -63,6 +66,12 @@ data class ContractPeerRowUi(
     val closing: Boolean = false,
 )
 
+/** One reading of the contract details controller: its rows in order and its pending count. */
+private class ContractRowsReading(
+    val rows: List<ContractPeerRowUi>,
+    val pendingCount: Int,
+)
+
 /**
  * Thin adapter over the shared SDK ContractDetailsViewController. It opens the
  * single-feed view controller for this screen's mode (`provider` opens the
@@ -77,6 +86,11 @@ data class ContractPeerRowUi(
  * only reports its scroll position via [setAtTop] and renders the already-ordered
  * rows [rows] hands back. The listener is throttled inside the SDK, so this
  * re-reads on every callback.
+ *
+ * Every reading is every peer row with its two contract stacks over JNI,
+ * which the open and each callback made on the main thread: each is read off
+ * the main thread and published on it (openLiveReadings), as the throughput
+ * screen's are (factury crash/android A12).
  */
 @HiltViewModel
 class ContractStatsViewModel @Inject constructor(
@@ -85,6 +99,8 @@ class ContractStatsViewModel @Inject constructor(
 
     private var contractDetailsVc: ContractDetailsViewController? = null
     private val subs = mutableListOf<Sub>()
+    // the open controller's readings, off the main thread
+    private var liveSnapshot: ConflatedSnapshot<ContractRowsReading>? = null
     private var started = false
     private var providerMode = false
     private var availableDevice: DeviceLocal? = null
@@ -149,15 +165,16 @@ class ContractStatsViewModel @Inject constructor(
             device.openClientContractDetailsViewController()
         }
         contractDetailsVc = vc
-
-        subs.add(vc.addContractRowsListener {
-            viewModelScope.launch {
-                update()
-            }
-        })
-
-        vc.start()
-        update()
+        liveSnapshot = openLiveReadings(
+            scope = viewModelScope,
+            readContext = Dispatchers.Default,
+            read = { readRows(vc) },
+            publish = { publish(it) },
+            subscribe = { request ->
+                subs.add(vc.addContractRowsListener { request() })
+            },
+            start = { vc.start() },
+        )
         return vc
     }
 
@@ -165,6 +182,10 @@ class ContractStatsViewModel @Inject constructor(
         device: DeviceLocal,
         vc: ContractDetailsViewController,
     ) {
+        // a reading under way is not published; the closed controller still
+        // answers it
+        liveSnapshot?.close()
+        liveSnapshot = null
         subs.forEach { it.close() }
         subs.clear()
         vc.stop()
@@ -205,9 +226,8 @@ class ContractStatsViewModel @Inject constructor(
         return out
     }
 
-    private fun update() {
-        val vc = contractDetailsVc ?: return
-
+    /** One reading of the controller. Off the main thread, one at a time. */
+    private fun readRows(vc: ContractDetailsViewController): ContractRowsReading {
         // the final, already-ordered rows (the activity sort and the scrolled-away
         // freeze are done inside the view controller); render them in order as-is
         val list = vc.contractRows
@@ -231,8 +251,13 @@ class ContractStatsViewModel @Inject constructor(
             }
         }
 
-        rows = newRows
-        pendingCount = vc.pendingCount().toInt()
+        return ContractRowsReading(rows = newRows, pendingCount = vc.pendingCount().toInt())
+    }
+
+    /** A reading, on the main thread. */
+    private fun publish(reading: ContractRowsReading) {
+        rows = reading.rows
+        pendingCount = reading.pendingCount
     }
 
     override fun onCleared() {

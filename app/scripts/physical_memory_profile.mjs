@@ -8,10 +8,22 @@ import { pathToFileURL } from "node:url";
 
 // Versioned policies must never requalify an old capture under a new ceiling.
 // The Android surrogate qualifies Go accounting only, never iOS phys_footprint.
+// v3 mirrors the iOS 24-MiB admission: v2's soft limit and gate, lower target.
+// v4 is the iOS candidate: 28-MiB admission inside the 32-MiB soft limit and
+// gate, with the iOS tunnel's memory policy on top (the connect ledger, the
+// runtime reserve and the footprint brake; the app reports iosMemoryPolicy).
+// v5 is v4 with its runtime linked to start goroutines at the minimum stack
+// (adaptiveStackStart: false); only its name and that report tell it from v4.
 export const MEMORY_AUDIT_PROFILES = Object.freeze({
   "ios-memory-audit-v1": Object.freeze({ deviceTargetBytes: 20 * 1024 * 1024,
     goMemoryLimitBytes: 32 * 1024 * 1024, goRuntimeLimitBytes: 28 * 1024 * 1024 }),
   "ios-memory-audit-v2": Object.freeze({ deviceTargetBytes: 32 * 1024 * 1024,
+    goMemoryLimitBytes: 32 * 1024 * 1024, goRuntimeLimitBytes: 32 * 1024 * 1024 }),
+  "ios-memory-audit-v3": Object.freeze({ deviceTargetBytes: 24 * 1024 * 1024,
+    goMemoryLimitBytes: 32 * 1024 * 1024, goRuntimeLimitBytes: 32 * 1024 * 1024 }),
+  "ios-memory-audit-v4": Object.freeze({ deviceTargetBytes: 28 * 1024 * 1024,
+    goMemoryLimitBytes: 32 * 1024 * 1024, goRuntimeLimitBytes: 32 * 1024 * 1024 }),
+  "ios-memory-audit-v5": Object.freeze({ deviceTargetBytes: 28 * 1024 * 1024,
     goMemoryLimitBytes: 32 * 1024 * 1024, goRuntimeLimitBytes: 32 * 1024 * 1024 }),
   "android": Object.freeze({ deviceTargetBytes: 64 * 1024 * 1024,
     goMemoryLimitBytes: 64 * 1024 * 1024, goRuntimeLimitBytes: 64 * 1024 * 1024 }),
@@ -20,8 +32,22 @@ export const MEMORY_AUDIT_PROFILE = "ios-memory-audit-v2";
 export const DEVICE_MEMORY_TARGET_BYTES = MEMORY_AUDIT_PROFILES[MEMORY_AUDIT_PROFILE].deviceTargetBytes;
 export const GO_MEMORY_LIMIT_BYTES = MEMORY_AUDIT_PROFILES[MEMORY_AUDIT_PROFILE].goMemoryLimitBytes;
 export const GO_RUNTIME_LIMIT_BYTES = MEMORY_AUDIT_PROFILES[MEMORY_AUDIT_PROFILE].goRuntimeLimitBytes;
+export const IOS_POLICY_MEMORY_AUDIT_PROFILE = "ios-memory-audit-v4";
+export const IOS_POLICY_MINSTACK_MEMORY_AUDIT_PROFILE = "ios-memory-audit-v5";
 export const QUALIFICATION_PROFILE_RATE_BYTES = 0;
 export const DIAGNOSTIC_PROFILE_RATE_BYTES = 65_536;
+
+// Whether the selected profile runs the iOS memory policy (v4 and v5). The app
+// reports iosMemoryPolicy: true then and omits the field otherwise.
+export function memoryAuditIosPolicy(profile = MEMORY_AUDIT_PROFILE) {
+  return profile === IOS_POLICY_MEMORY_AUDIT_PROFILE || profile === IOS_POLICY_MINSTACK_MEMORY_AUDIT_PROFILE;
+}
+
+// Whether the selected profile's runtime starts goroutines at the minimum stack
+// (only v5). The app reports adaptiveStackStart: false then and omits it otherwise.
+export function memoryAuditMinimumStackStart(profile = MEMORY_AUDIT_PROFILE) {
+  return profile === IOS_POLICY_MINSTACK_MEMORY_AUDIT_PROFILE;
+}
 
 // Only the caller selects a policy; observed rows and numeric overrides cannot.
 export function memoryAuditPolicy(profile = MEMORY_AUDIT_PROFILE) {
@@ -57,6 +83,14 @@ export function evaluateMemoryProfile(record, { mode = "qualification", profile 
     "selected-memory-profile-mismatch" : "selected-memory-profile-not-ios");
   if (!policy || status?.trackedMemory?.targetBytes !== policy.deviceTargetBytes) {
     reasons.push("device-memory-target-mismatch");
+  }
+  // the app's policy report binds the profile's policy, not only its numbers
+  if (memoryAuditIosPolicy(profile) ? status?.iosMemoryPolicy !== true : status?.iosMemoryPolicy !== undefined) {
+    reasons.push(memoryAuditIosPolicy(profile) ? "ios-memory-policy-not-reported" : "ios-memory-policy-unexpected");
+  }
+  // v4 and v5 share every number too: the runtime's stack report tells them apart
+  if (memoryAuditMinimumStackStart(profile) ? status?.adaptiveStackStart !== false : status?.adaptiveStackStart !== undefined) {
+    reasons.push(memoryAuditMinimumStackStart(profile) ? "minimum-stack-start-not-reported" : "minimum-stack-start-unexpected");
   }
   if (!policy || status?.goMemoryLimitBytes !== policy.goMemoryLimitBytes) reasons.push(policy ?
     `go-memory-limit-not-${policy.goMemoryLimitBytes / (1024 * 1024)}-mib` : "go-memory-limit-profile-invalid");

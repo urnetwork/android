@@ -145,6 +145,7 @@ import com.bringyour.network.ui.components.rememberProFlightClock
 import com.bringyour.network.ui.components.overlays.FullScreenOverlay
 import com.bringyour.network.ui.components.overlays.WelcomeAnimatedMainOverlay
 import com.bringyour.network.ui.components.referral.LocalReferralCountLoad
+import com.bringyour.network.ui.components.referral.LocalReferralEarnedGibPerDay
 import com.bringyour.network.ui.components.referral.LocalReferralTerms
 import com.bringyour.network.ui.components.referral.ReferralRoyalToast
 import com.bringyour.network.ui.connect.ConnectScreen
@@ -192,7 +193,6 @@ import com.bringyour.network.ui.shared.viewmodels.OverlayViewModel
 import com.bringyour.network.ui.shared.viewmodels.PlanViewModel
 import com.bringyour.network.ui.shared.viewmodels.ReferralCelebration
 import com.bringyour.network.ui.shared.viewmodels.ReferralCodeViewModel
-import com.bringyour.network.ui.theme.Black
 import com.bringyour.network.ui.theme.MainBorderBase
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.navigation
@@ -248,7 +248,9 @@ import com.bringyour.network.ui.stats.DnsSettingsScreen
 import com.bringyour.network.ui.stats.TransportSettingsKind
 import com.bringyour.network.ui.stats.TransportSettingsScreen
 import com.bringyour.network.ui.stats.SplitRulesScreen
-import com.bringyour.network.ui.theme.Pink
+import com.bringyour.network.ui.theme.PageBackground
+import com.bringyour.network.ui.theme.BarBackground
+import com.bringyour.network.ui.theme.NavSelected
 import com.bringyour.network.ui.upgrade.UpgradeGuestStatusPending
 import com.bringyour.network.ui.upgrade.UpgradeScreen
 import com.bringyour.sdk.ReliabilityWindow
@@ -282,6 +284,8 @@ fun MainNavHost(
     val referralTerms by referralCodeViewModel.terms.collectAsState()
     // the usage bar's referral figures wait for the same read
     val referralCountLoad by referralCodeViewModel.codeLoad.collectAsState()
+    // and the GiB per day the referrals earn, the snapshot's
+    val referralEarnedGibPerDay by referralCodeViewModel.earnedGibPerDay.collectAsState()
     // the window's size class and fold, for every layout below, its dialogs
     // and sheets included (ui/components/AdaptiveLayout.kt)
     val windowLayout = rememberWindowLayout()
@@ -292,6 +296,7 @@ fun MainNavHost(
     CompositionLocalProvider(
         LocalReferralTerms provides referralTerms,
         LocalReferralCountLoad provides referralCountLoad,
+        LocalReferralEarnedGibPerDay provides referralEarnedGibPerDay,
         LocalWindowLayout provides windowLayout,
         LocalDialogAnchor provides dialogAnchor,
     ) {
@@ -376,22 +381,22 @@ private fun MainNavHostContent(
     val navItemColors = NavigationSuiteDefaults.itemColors(
         navigationBarItemColors = NavigationBarItemDefaults.colors(
             indicatorColor = Color.Transparent,
-            selectedIconColor = Pink,
-            // the shell's titles (Q-UI-18); today's tabs have none
-            selectedTextColor = Pink,
+            selectedIconColor = NavSelected,
+            // the shell's titles (Q-UI-18), in the selected tab's colour; today's tabs have none
+            selectedTextColor = NavSelected,
         ),
         navigationRailItemColors = NavigationRailItemDefaults.colors(
             indicatorColor = Color.Transparent,
-            selectedIconColor = Pink,
-            selectedTextColor = Pink,
+            selectedIconColor = NavSelected,
+            selectedTextColor = NavSelected,
         ),
         navigationDrawerItemColors = NavigationDrawerItemDefaults.colors()
     )
 
     val customColors = NavigationSuiteDefaults.colors(
-        navigationRailContainerColor = Black,
-        navigationBarContentColor = Black,
-        navigationBarContainerColor = Black,
+        navigationRailContainerColor = BarBackground,
+        navigationBarContentColor = BarBackground,
+        navigationBarContainerColor = BarBackground,
     )
 
     val windowLayout = LocalWindowLayout.current
@@ -433,7 +438,7 @@ private fun MainNavHostContent(
                 }
             }
 
-            mainNavViewModel.setCurrentRoute(Route.fromString(destination.route ?: ""))
+            mainNavViewModel.setCurrentRoute(route)
         }
 
         navController.addOnDestinationChangedListener(listener)
@@ -541,6 +546,16 @@ private fun MainNavHostContent(
     LaunchedEffect(widgetRoute) {
         val route = widgetRoute ?: return@LaunchedEffect
         widgetApp?.widgetRoute?.value = null
+        if (route == com.bringyour.network.QuickConnectActivity.ROUTE_HOTSPOT_PROXY) {
+            // a device's join notification, tapped: the Hotspot proxy screen,
+            // over Settings. From the account root, so a tab restored with
+            // Settings or the screen on it, or a second tap, keeps one of each
+            selectTopLevelRoute(TopLevelScaffoldRoutes.ACCOUNT_CONTAINER)
+            navController.popBackStack(Route.Account, inclusive = false)
+            navController.navigate(Route.Settings)
+            navController.navigate(Route.HotspotProxy)
+            return@LaunchedEffect
+        }
         openLinkLanding(linkLanding(route, gateOpen = sidecarShell))
     }
 
@@ -646,10 +661,12 @@ private fun MainNavHostContent(
     }
 
     // in-app re-engagement (ReengageInAppOwner): the welcome-back sheet on the
-    // first start after a long quiet stretch, and the offer of Always-on VPN
-    // after a connection. Never over the intro funnel, or while it may still
-    // come: the pair is read as the scaffold's readiness tag reads it. The
-    // sheet's Connect is the Connect button's
+    // first start after a long quiet stretch, the offer of Always-on VPN after
+    // a connection, and the one-time product-updates prompt. Never over the
+    // intro funnel, or while it may still come: the pair is read as the
+    // scaffold's readiness tag reads it. The sheet's Connect is the Connect
+    // button's; the prompt's Open Settings opens account Settings at the
+    // product-updates row
     ReengagePrompts(
         mainReady = postLoginMainNavigationReady(
             isPro = isPro,
@@ -660,6 +677,10 @@ private fun MainNavHostContent(
         ),
         connect = { connectViewModel.connect(connectViewModel.selectedLocation) },
         openFeedback = openFeedbackSurvey,
+        openProductUpdatesSettings = {
+            selectTopLevelRoute(TopLevelScaffoldRoutes.ACCOUNT_CONTAINER)
+            navController.navigateToSettingsForProductUpdatesPrompt()
+        },
     )
 
     /**
@@ -1081,7 +1102,7 @@ private fun MainNavHostContent(
                 Box(
                     modifier = Modifier
                         .fillMaxSize()
-                        .background(Black)
+                        .background(PageBackground)
                     // .padding(top = 36.dp)
                     // .systemBarsPadding()
                     // .windowInsetsPadding(WindowInsets.systemBars)
@@ -1099,7 +1120,7 @@ private fun MainNavHostContent(
                             allowPrompt = mainNavViewModel.allowDisplayIntroFunnel.value,
                             introDisplayed = mainNavViewModel.displayIntroFunnel.value,
                         )) Modifier.testTag(POST_LOGIN_MAIN_READY_TAG) else Modifier,
-                        containerColor = Black,
+                        containerColor = PageBackground,
                         // the content's color on the black container, as a
                         // Scaffold gives every other screen: the connect
                         // screen's ripples, hover and focus layers draw in it
@@ -1262,12 +1283,15 @@ private fun MainNavHostContent(
      * purchase does once it is done: the server confirms and the overlay
      * celebrates (purchaseConfirmedSequence), and the surface that sold it
      * closes -- the intro funnel, or Get Pro if it is still the screen shown.
+     * The host starts the confirmation (confirmPurchase) the moment the
+     * invoice is paid. A paid invoice with a refund code first stays on the
+     * sheet as its paid confirmation, which shows the code: the celebration
+     * and onPaid wait for its Done.
      */
     CryptoInvoiceHost(
         subscriptionBalanceViewModel = subscriptionBalanceViewModel,
         planViewModel = planViewModel,
         onPaid = {
-            subscriptionBalanceViewModel.confirmPurchase()
             if (mainNavViewModel.displayIntroFunnel.value) {
                 mainNavViewModel.setDisplayIntroFunnel(false)
             } else if (navController.currentDestination?.hasRoute<Route.Upgrade>() == true) {
@@ -1345,7 +1369,7 @@ fun IntroNavHost(
     val introEntry by introNavController.currentBackStackEntryAsState()
     LaunchedEffect(introEntry) {
         val route = introEntry?.destination?.route ?: return@LaunchedEffect
-        introConnector.inHeader = !route.contains(IntroRoute.IntroductionInitial::class.qualifiedName.toString())
+        introConnector.inHeader = !route.contains(IntroRoute.IntroductionInitial.serializer().descriptor.serialName)
     }
 
     // The onboarding plan data: the tier, the welcome offer and the experiment
@@ -1456,7 +1480,7 @@ fun IntroNavHost(
                 // the closing button continues to the offer page; the holdout,
                 // and where the store cannot sell, leave here
                 next = {
-                    introSteps.completed(IntroRoute.IntroductionQuickConnect::class.qualifiedName.toString())
+                    introSteps.completed(IntroRoute.IntroductionQuickConnect.serializer().descriptor.serialName)
                     if (noOfferPage) dismiss() else introNavController.navigate(IntroRoute.IntroductionOffer)
                 }
             )
@@ -1797,10 +1821,10 @@ fun MainNavContent(
                     ProviderLocationsScreen(
                         navController = navController,
                         getLocationColor = locationsListViewModel.getLocationColor,
+                        getLocationDataColor = locationsListViewModel.getLocationDataColor,
                         mockLocationSection = {
                             MockLocationSection(navController = navController)
                         },
-                        stayingClientId = connectViewModel.selectedLocation?.connectLocationId?.clientId?.idStr,
                         // Stay on this exit reconnects to the one provider, through the
                         // same connect gate as a location pick, and returns to the grid
                         onStayOnExit = { location ->
@@ -1957,9 +1981,47 @@ fun MainNavContent(
                         com.bringyour.network.analytics.ClientEvents.paywallShown(
                             entryPoint = state.get<String>(UPGRADE_ENTRY_POINT) ?: com.bringyour.sdk.Sdk.PaywallEntryPointOther,
                             feature = state.get<String>(UPGRADE_FEATURE) ?: "",
-                            offer = subscriptionBalanceViewModel.onboardingOffer.value?.isActive == true,
+                            offer = subscriptionBalanceViewModel.onboardingOffer.value?.isRedeemable == true,
                         )
                     }
+                }
+                // a free plan out of data, or nearly (the low-data banner's Get
+                // Pro): Pro first, with the welcome offer, issued now for a
+                // network never issued one (owner D2), else the regular trial
+                val outOfDataFree = !isPro &&
+                    backStackEntry.savedStateHandle.get<String>(UPGRADE_ENTRY_POINT) == com.bringyour.sdk.Sdk.PaywallEntryPointOutOfData
+                // the out-of-data moment alone sends upsell.out_of_data.*: never
+                // the low-data banner's opening (parity P1)
+                val outOfDataMoment = outOfDataFree &&
+                    backStackEntry.savedStateHandle.get<Boolean>(UPGRADE_OPENED_BY_LOW_DATA) != true
+                val outOfDataOffer = {
+                    com.bringyour.network.ui.upgrade.outOfDataFreeOffer(
+                        subscriptionBalanceViewModel.onboardingOffer.value?.isRedeemable == true
+                    )
+                }
+                LaunchedEffect(backStackEntry, outOfDataFree) {
+                    val state = backStackEntry.savedStateHandle
+                    if (outOfDataFree && state.get<Boolean>(UPGRADE_OUT_OF_DATA_SHOWN) != true) {
+                        state[UPGRADE_OUT_OF_DATA_SHOWN] = true
+                        subscriptionBalanceViewModel.issueOutOfDataOffer(isPro = false) {
+                            if (outOfDataMoment) {
+                                com.bringyour.network.analytics.ClientEvents.upsellOutOfDataShown(
+                                    com.bringyour.network.analytics.ClientEvents.UPSELL_PLAN_FREE,
+                                    outOfDataOffer(),
+                                )
+                            }
+                        }
+                    }
+                }
+                val outOfDataTapped: (() -> Unit)? = if (outOfDataMoment) {
+                    {
+                        com.bringyour.network.analytics.ClientEvents.upsellOutOfDataTapped(
+                            com.bringyour.network.analytics.ClientEvents.UPSELL_PLAN_FREE,
+                            outOfDataOffer(),
+                        )
+                    }
+                } else {
+                    null
                 }
                 // opened by a blocked start connect: the header leads with when the
                 // free data refreshes and offers Wait for refresh, which closes it
@@ -1971,7 +2033,10 @@ fun MainNavContent(
                     } else {
                         null
                     }
-                CompositionLocalProvider(LocalUpgradeWaitForRefresh provides waitForRefresh) {
+                CompositionLocalProvider(
+                    LocalUpgradeWaitForRefresh provides waitForRefresh,
+                    com.bringyour.network.ui.upgrade.LocalOutOfDataUpsellTapped provides outOfDataTapped,
+                ) {
                     UpgradeScreen(
                         navController = navController,
                         planViewModel = planViewModel,
@@ -2041,7 +2106,13 @@ fun MainNavContent(
                     exitTransition = NavigationAnimations.exitTransition(),
                     popEnterTransition = NavigationAnimations.popEnterTransition(),
                     popExitTransition = NavigationAnimations.popExitTransition()
-                ) { entry ->
+                ) { backStackEntry ->
+                    // opened by the product-updates prompt's Open Settings,
+                    // which may reuse a Settings already on top: a flow, so
+                    // that one sees it too
+                    val productUpdatesOpenedByPrompt by backStackEntry.savedStateHandle
+                        .getStateFlow(SETTINGS_OPENED_BY_PRODUCT_UPDATES_PROMPT, false)
+                        .collectAsState()
                     // the plan row shows the trial: its details are read again
                     // (SubscriptionStateTracker.Refresh)
                     LaunchedEffect(Unit) {
@@ -2085,7 +2156,7 @@ fun MainNavContent(
                             { navController.navigate(Route.PersonalDisclosures) }
                         } else null,
                         openNetworkDisclosures = if (sidecarShell) {
-                            networkDisclosureSettingsAction(navController, entry, networkDisclosureNavigation)
+                            networkDisclosureSettingsAction(navController, backStackEntry, networkDisclosureNavigation)
                         } else null,
                         openOtherDevices = if (sidecarShell) {
                             { navController.navigate(Route.OtherDevices) }
@@ -2100,6 +2171,7 @@ fun MainNavContent(
                         } else {
                             null
                         },
+                        productUpdatesOpenedByPrompt = productUpdatesOpenedByPrompt,
                     )
                 }
                 composable<Route.AutomaticApprovals>(
@@ -2437,7 +2509,6 @@ fun MainNavContent(
                 ) {
                     BlockedRegionsScreen(
                         navController = navController,
-                        countries = locationsListViewModel.connectCountries,
                         getLocationColor = locationsListViewModel.getLocationColor
                     )
                 }
@@ -2511,7 +2582,7 @@ fun MainNavContent(
                 ) {
                     ReferralsScreen(
                         navController = navController,
-                        settingsViewModel = settingsViewModel,
+                        referralCodeViewModel = referralCodeViewModel,
                         referralCode = referralCodeViewModel.referralCode.collectAsState().value,
                         referralCodeLoad = referralCodeViewModel.codeLoad.collectAsState().value,
                         retryReferralCode = referralCodeViewModel.retryReferralCode,

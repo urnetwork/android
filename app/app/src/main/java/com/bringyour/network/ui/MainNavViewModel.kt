@@ -86,24 +86,8 @@ class MainNavViewModel @Inject constructor(
 
 }
 
-/**
- * The route a navigation destination's route string names, or null. It reads
- * Route's subclasses through kotlin-reflect, which can fail to load its own
- * metadata on a device (Play Android vitals, 60 days to 12-01:
- * IllegalStateException in Route.fromString): the route is then unknown, as
- * for a string that names none, rather than a crash.
- *
- * A route whose name begins with another's carries both names in its string
- * (AccountContainer and Account, ConnectedApps and Connect), so the longest
- * name it carries is the one it names, whatever order reflection lists the
- * subclasses in.
- */
-private fun routeFromString(route: String): Route? = runCatching {
-    Route::class.sealedSubclasses
-        .filter { route.contains(it.qualifiedName.toString()) }
-        .maxByOrNull { it.qualifiedName.toString().length }
-        ?.objectInstance
-}.getOrNull()
+// Route.fromString and IntroRoute.fromString look the route up in RouteLookup.kt's
+// table, never through kotlin-reflect. A route added below belongs in that table.
 
 @Serializable
 sealed class IntroRoute {
@@ -234,6 +218,9 @@ const val UPGRADE_OPENED_BY_BALANCE_BLOCK = "upgrade_opened_by_balance_block"
 const val UPGRADE_ENTRY_POINT = "upgrade_entry_point"
 const val UPGRADE_FEATURE = "upgrade_feature"
 const val UPGRADE_PAYWALL_SHOWN = "upgrade_paywall_shown"
+// Marked once a free plan's out-of-data screen issued the welcome offer and
+// sent its upsell.out_of_data.shown (owner D2), for the same reason.
+const val UPGRADE_OUT_OF_DATA_SHOWN = "upgrade_out_of_data_shown"
 
 /**
  * Opens the upgrade screen from [entryPoint] (Sdk.PaywallEntryPoint*; for
@@ -248,6 +235,18 @@ fun NavController.navigateToUpgrade(entryPoint: String, feature: String = "") {
     }
 }
 
+// Set on the Route.Upgrade destination's saved state when the low-data
+// banner's Get Pro opened it: the same entry point and offer as running out
+// (owner D2), but not the out-of-data moment, so no upsell.out_of_data.*
+// events (parity P1; alert.data_low.shown covers the banner).
+const val UPGRADE_OPENED_BY_LOW_DATA = "upgrade_opened_by_low_data"
+
+/** Opens the upgrade screen for the low-data banner's Get Pro (DataPlanAlertNotices). */
+fun NavController.navigateToUpgradeForLowData() {
+    navigateToUpgrade(com.bringyour.sdk.Sdk.PaywallEntryPointOutOfData)
+    currentBackStackEntry?.savedStateHandle?.set(UPGRADE_OPENED_BY_LOW_DATA, true)
+}
+
 /**
  * Opens the upgrade screen for a start connect blocked by insufficient
  * balance: the screen then leads with when the free data refreshes and offers
@@ -256,6 +255,26 @@ fun NavController.navigateToUpgrade(entryPoint: String, feature: String = "") {
 fun NavController.navigateToUpgradeForBalanceBlock() {
     navigateToUpgrade(com.bringyour.sdk.Sdk.PaywallEntryPointOutOfData)
     currentBackStackEntry?.savedStateHandle?.set(UPGRADE_OPENED_BY_BALANCE_BLOCK, true)
+}
+
+// Set on the Settings destination's saved state when the one-time
+// product-updates prompt opened it (ReengagePrompts): the screen lands on the
+// product-updates row, and a tick turned on during that visit records the
+// prompt as where (Sdk.ProductUpdatesSurfacePrompt). Route.Settings stays an
+// object, so Route.fromString keeps resolving it.
+const val SETTINGS_OPENED_BY_PRODUCT_UPDATES_PROMPT = "settings_opened_by_product_updates_prompt"
+
+/**
+ * Opens account Settings for the product-updates prompt's Open Settings. Call
+ * it with the account tab selected. The account stack it restores may already
+ * end on Settings: that one lands on the row, rather than a second Settings on
+ * top of it.
+ */
+fun NavController.navigateToSettingsForProductUpdatesPrompt() {
+    navigate(Route.Settings) {
+        launchSingleTop = true
+    }
+    currentBackStackEntry?.savedStateHandle?.set(SETTINGS_OPENED_BY_PRODUCT_UPDATES_PROMPT, true)
 }
 
 

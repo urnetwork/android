@@ -30,8 +30,11 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import com.bringyour.network.R
+import com.bringyour.network.ui.theme.FloatingEdgeBorder
 import com.bringyour.network.ui.theme.MainTintedBackgroundBase
 import com.bringyour.network.ui.theme.TextMuted
+import com.bringyour.network.ui.theme.TextPrimary
+import com.bringyour.network.ui.theme.TextFaint
 import com.bringyour.network.utils.formatByteCountCompact
 import com.bringyour.sdk.ProvideShareLimits
 import com.bringyour.sdk.ProvideShareStatus
@@ -99,7 +102,7 @@ fun ProvideShareLimitsPicker(
         Text(
             stringResource(id = R.string.provide_share_limits),
             style = MaterialTheme.typography.bodyMedium,
-            color = Color.White
+            color = TextPrimary
         )
 
         ProvideShareLimitRow(
@@ -165,7 +168,7 @@ private fun ProvideShareLimitRow(
             Text(
                 label,
                 style = MaterialTheme.typography.bodyMedium,
-                color = Color.White,
+                color = TextPrimary,
                 modifier = Modifier.weight(1f)
             )
 
@@ -180,7 +183,7 @@ private fun ProvideShareLimitRow(
             Icon(
                 Icons.Filled.KeyboardArrowDown,
                 contentDescription = null,
-                tint = TextMuted
+                tint = TextFaint
             )
         }
 
@@ -188,6 +191,8 @@ private fun ProvideShareLimitRow(
             expanded = expanded,
             onDismissRequest = { expanded = false },
             containerColor = MainTintedBackgroundBase,
+            // the light theme's floating hairline
+            border = FloatingEdgeBorder,
         ) {
             options.forEach { (value, optionLabel) ->
                 DropdownMenuItem(
