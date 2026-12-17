@@ -114,8 +114,9 @@ fun BetaScreen(
         onCancelLeave = viewModel::cancelLeave,
         onLeave = { viewModel.leave(readPlan) },
         onOpenLink = { link ->
-            viewModel.linkTapped(link)
-            runCatching { uriHandler.openUri(link.url) }
+            if (viewModel.linkTapped(link)) {
+                runCatching { uriHandler.openUri(link.url) }
+            }
         },
         onOpenSupport = openSupport,
         onCreateAccount = openCreateAccount,

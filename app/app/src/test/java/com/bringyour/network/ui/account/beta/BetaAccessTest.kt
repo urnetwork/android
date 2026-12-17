@@ -67,7 +67,11 @@ class BetaAccessTest {
 
     private val request = EarlyAccessState(EarlyAccessView.REQUEST)
     private val waiting = EarlyAccessState(EarlyAccessView.WAITING, place = BetaPlace(4L, 10L))
-    private val admitted = EarlyAccessState(EarlyAccessView.ADMITTED, testflightUrl = "https://testflight.example/join/abc")
+    private val admitted = EarlyAccessState(
+        EarlyAccessView.ADMITTED,
+        testflightUrl = "https://testflight.example/join/abc",
+        playUrl = "https://play.example/apps/testing/app",
+    )
 
     private fun member(access: BetaAccess) {
         access.beginPlanRead()?.invoke(admitted)
@@ -325,5 +329,50 @@ class BetaAccessTest {
         assertEquals(EarlyAccessView.REQUEST, access.status.value.state.view)
         assertTrue(sdk.availabilityReads.isEmpty())
         assertFalse(gate.open.value)
+    }
+
+    @Test
+    fun leavingInvalidatesTheOldCardAndOnlyOneTapIsSent() {
+        val access = access()
+        member(access)
+        val link = BetaLink(BetaLinkPlatform.APPLE, admitted.testflightUrl)
+        access.askLeave()
+        assertEquals(BetaAction.CONFIRMING_LEAVE, access.action.value)
+        assertTrue(access.leave {})
+        assertFalse(access.leave {})
+        assertEquals(1, sdk.leaves.size)
+        assertEquals(BetaAction.SENDING, access.action.value)
+        sdk.leaves.single()(BetaCallResult.TAKEN)
+        assertEquals(BetaAction.IDLE, access.action.value)
+        assertFalse(access.linkTapped(link))
+        assertFalse(access.linkTapped(BetaLink(BetaLinkPlatform.WEB, BETA_WEB_APP_URL)))
+    }
+
+    @Test
+    fun anotherAccountNeverInheritsALeaveDialogOrSendingState() {
+        val access = access()
+        member(access)
+        access.askLeave()
+        sdk.network!!("n2")
+        assertEquals(BetaAction.IDLE, access.action.value)
+        access.beginPlanRead()!!(request)
+        assertTrue(access.request {})
+        assertFalse(access.request {})
+        sdk.network!!("n3")
+        assertEquals(BetaAction.IDLE, access.action.value)
+        sdk.requests.single()(BetaCallResult.FAILED)
+        assertEquals(BetaAction.IDLE, access.action.value)
+    }
+
+    @Test
+    fun aGuestRefusalClosesTheGateBeforeANewPlanRead() {
+        val access = access()
+        member(access)
+        assertTrue(access.leave {})
+        sdk.leaves.single()(BetaCallResult.GUEST)
+        assertEquals(EarlyAccessView.GUEST, access.status.value.state.view)
+        assertFalse(gate.open.value)
+        assertFalse(access.request {})
+        assertTrue(sdk.events.isEmpty())
     }
 }

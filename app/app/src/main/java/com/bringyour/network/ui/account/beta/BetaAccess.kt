@@ -6,7 +6,24 @@ import com.bringyour.network.BuildConfig
 import com.bringyour.network.sidecar.SidecarAppGate
 import javax.inject.Inject
 import javax.inject.Singleton
+import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+
+/** What Account › Beta is doing besides showing the card. */
+enum class BetaAction {
+    // nothing in flight
+    IDLE,
+
+    // a request or a leave is on its way
+    SENDING,
+
+    // the leave's confirm is open
+    CONFIRMING_LEAVE,
+
+    // the server did not take the last call: the busy line, and the button again
+    FAILED,
+}
 
 /** How the server answered a request or a leave. */
 enum class BetaCallResult {
@@ -95,6 +112,10 @@ class BetaAccess(
     /** The account's beta, as the card, the tabs and the gate read it. */
     val status: StateFlow<BetaStatus> = membership.status
 
+    // A dialog and any pending call belong to the sign-in that started it.
+    private val actionState = MutableStateFlow(BetaAction.IDLE)
+    val action: StateFlow<BetaAction> = actionState.asStateFlow()
+
     // the signed-in network as last followed
     private var networkId: String? = null
 
@@ -117,6 +138,7 @@ class BetaAccess(
         planEpoch = Any()
         availabilityEpoch = Any()
         networkId = id
+        actionState.value = BetaAction.IDLE
         membership.accountChanged(id)
         settle()
     }
@@ -129,6 +151,9 @@ class BetaAccess(
         return { state ->
             if (planEpoch === epoch) {
                 if (!state.isAdmitted) availabilityEpoch = Any()
+                if (state.isAdmitted != status.value.state.isAdmitted || state.isWaitlisted != status.value.state.isWaitlisted) {
+                    cancelLeave()
+                }
                 if (membership.planRead(id, state)) {
                     readAvailability(id)
                 }
@@ -143,9 +168,10 @@ class BetaAccess(
      * nothing, when the account cannot ask now. Main thread.
      */
     fun request(onAnswer: (BetaCallResult) -> Unit): Boolean {
-        if (status.value.state.view != EarlyAccessView.REQUEST) {
+        if (actionState.value == BetaAction.SENDING || status.value.state.view != EarlyAccessView.REQUEST) {
             return false
         }
+        actionState.value = BetaAction.SENDING
         val owner = signIn
         sdk.send(BetaEvent.Requested)
         sdk.request { result ->
@@ -156,6 +182,20 @@ class BetaAccess(
         return true
     }
 
+    /** Confirmation belongs only to the current account's waitlist or membership. */
+    fun askLeave() {
+        val state = status.value.state
+        if (actionState.value != BetaAction.SENDING && (state.isAdmitted || state.isWaitlisted)) {
+            actionState.value = BetaAction.CONFIRMING_LEAVE
+        }
+    }
+
+    fun cancelLeave() {
+        if (actionState.value == BetaAction.CONFIRMING_LEAVE) {
+            actionState.value = BetaAction.IDLE
+        }
+    }
+
     /**
      * Leave the waitlist or the beta, after its confirm. Burner and Bot turn
      * off as soon as the server takes it, before the plan is read again
@@ -164,9 +204,10 @@ class BetaAccess(
      */
     fun leave(onAnswer: (BetaCallResult) -> Unit): Boolean {
         val state = status.value.state
-        if (!state.isAdmitted && !state.isWaitlisted) {
+        if (actionState.value == BetaAction.SENDING || (!state.isAdmitted && !state.isWaitlisted)) {
             return false
         }
+        actionState.value = BetaAction.SENDING
         val owner = signIn
         val fromBeta = state.isAdmitted
         sdk.leave { result ->
@@ -189,18 +230,26 @@ class BetaAccess(
     }
 
     /** A member opened a beta link. */
-    fun linkTapped(link: BetaLink) {
-        val platform = link.platform.eventPlatform ?: return
-        if (status.value.state.isAdmitted) {
-            sdk.send(BetaEvent.LinkTapped(platform))
-        }
+    fun linkTapped(link: BetaLink): Boolean {
+        val state = status.value.state
+        if (!state.isAdmitted || link !in memberLinks(state)) return false
+        link.platform.eventPlatform?.let { sdk.send(BetaEvent.LinkTapped(it)) }
+        return true
     }
 
     private fun answered(result: BetaCallResult, onAnswer: (BetaCallResult) -> Unit) {
-        if (result == BetaCallResult.TAKEN) {
+        actionState.value = when (result) {
+            BetaCallResult.TAKEN, BetaCallResult.GUEST -> BetaAction.IDLE
+            BetaCallResult.REFUSED, BetaCallResult.FAILED -> BetaAction.FAILED
+        }
+        if (result == BetaCallResult.TAKEN || result == BetaCallResult.GUEST) {
             planEpoch = Any()
             availabilityEpoch = Any()
-            membership.membershipChanged()
+            if (result == BetaCallResult.GUEST) {
+                networkId?.let { membership.planRead(it, EarlyAccessState(EarlyAccessView.GUEST)) }
+            } else {
+                membership.membershipChanged()
+            }
             settle()
         }
         onAnswer(result)
