@@ -1,6 +1,7 @@
 package com.bringyour.network.ui.bot.balance
 
 import androidx.lifecycle.ViewModel
+import com.bringyour.network.BuildConfig
 import androidx.lifecycle.viewModelScope
 import com.bringyour.network.sidecar.SidecarHost
 import com.bringyour.network.sidecar.SidecarHostState
@@ -107,22 +108,18 @@ private class SdkComputeController(
     override fun terms(answer: (ComputeRead<ComputeTerms>) -> Unit) = read(answer) { ComputeJson.terms(it.terms()) }
 
     override fun packs(answer: (ComputeRead<List<ComputePack>>) -> Unit) =
-        read(answer) { ComputeJson.packs(it.packs(MARKET_STRIPE)) }
+        read(answer) { computeCardOffers(BuildConfig.BRINGYOUR_BUNDLE_DISTRIBUTION, it.tiers()) }
 
     override fun checkout(request: ComputeCheckoutRequest, answer: (ComputeRead<String>) -> Unit) =
-        act(answer) { ComputeRead.Ok(it.checkout(ComputeJson.checkoutRequest(request))) }
+        act(answer) { compute ->
+            computeCardPurchase(BuildConfig.BRINGYOUR_BUNDLE_DISTRIBUTION, compute.tiers(), request) { credits, method ->
+                check(!closed && verified())
+                compute.buyCredits(credits, method)
+            }
+        }
 
     override fun redeem(code: String, answer: (ComputeRead<ComputeRedemption>) -> Unit) =
         act(answer) { ComputeJson.redemption(it.redeem(code)) }
-
-    override fun setThreshold(on: Boolean, answer: (ComputeRead<Unit>) -> Unit) =
-        act(answer) { it.autoRenew(ComputeJson.thresholdChange(on)); ComputeRead.Ok(Unit) }
-
-    override fun setThresholdAmounts(amounts: ComputeThresholdAmounts, answer: (ComputeRead<Unit>) -> Unit) =
-        act(answer) { it.autoRenew(ComputeJson.thresholdAmountsChange(amounts)); ComputeRead.Ok(Unit) }
-
-    override fun stopMonthly(answer: (ComputeRead<Unit>) -> Unit) =
-        act(answer) { it.autoRenew(ComputeJson.monthlyStop()); ComputeRead.Ok(Unit) }
 
     override fun acceptTerms(version: Long, answer: (ComputeRead<Unit>) -> Unit) =
         act(answer) { it.acceptTerms(version.toString()); ComputeRead.Ok(Unit) }
@@ -153,10 +150,5 @@ private class SdkComputeController(
             }
             runCatching { answer(result) }
         }
-    }
-
-    private companion object {
-        // Add credit goes through Stripe Checkout on every flavor; the stores' products are an owner step
-        const val MARKET_STRIPE = "stripe"
     }
 }

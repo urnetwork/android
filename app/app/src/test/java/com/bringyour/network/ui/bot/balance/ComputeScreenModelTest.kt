@@ -14,7 +14,7 @@ import java.util.Locale
  */
 class ComputeScreenModelTest {
 
-    private class FakeCompute : ComputeController {
+    private class FakeCompute : ComputeRecurringController {
         val calls = mutableListOf<String>()
         private val pending = mutableMapOf<String, ArrayDeque<(ComputeRead<*>) -> Unit>>()
 
