@@ -1,0 +1,101 @@
+{
+  "sales_open": true,
+  "plans": [
+    {
+      "plan": "community",
+      "name": "Community",
+      "month_nano_usd": 0
+    },
+    {
+      "plan": "network_pro",
+      "name": "Pro",
+      "month_nano_usd": 5000000000,
+      "year_nano_usd": 40000000000
+    },
+    {
+      "plan": "mini",
+      "name": "Compute Mini",
+      "month_nano_usd": 14990000000,
+      "tier": "mini",
+      "compute_credits": 5,
+      "grant_nano_usd": 9380000000,
+      "app_store_product_id": "compute.mini.monthly",
+      "play_product_id": "compute.mini.monthly"
+    },
+    {
+      "plan": "pro",
+      "name": "Compute Pro",
+      "month_nano_usd": 29990000000,
+      "tier": "pro",
+      "compute_credits": 15,
+      "grant_nano_usd": 19380000000,
+      "app_store_product_id": "compute.pro.monthly",
+      "play_product_id": "compute.pro.monthly"
+    },
+    {
+      "plan": "ultra",
+      "name": "Compute Ultra",
+      "month_nano_usd": 99990000000,
+      "tier": "ultra",
+      "compute_credits": 70,
+      "grant_nano_usd": 74380000000,
+      "app_store_product_id": "compute.ultra.monthly",
+      "play_product_id": "compute.ultra.monthly"
+    },
+    {
+      "plan": "team",
+      "name": "Team",
+      "month_nano_usd": 10000000000,
+      "year_nano_usd": 80000000000
+    }
+  ],
+  "price_list": {
+    "credits": {
+      "step_nano_usd": 5000000000,
+      "card_min_nano_usd": 5000000000,
+      "card_max_nano_usd": 500000000000,
+      "crypto_min_nano_usd": 5000000000,
+      "crypto_max_nano_usd": 100000000000
+    },
+    "enclaves": [
+      {
+        "provider": "cathedral",
+        "shape_id": "cpu-1",
+        "hour_nano_usd": 6000000,
+        "month_nano_usd": 4380000000
+      }
+    ],
+    "enclave_offers": [
+      {
+        "provider": "cathedral",
+        "shape_id": "cpu-1",
+        "hour_nano_usd": 6000000,
+        "reserve_nano_usd": 4320000000
+      },
+      {
+        "provider": "hippius",
+        "shape_id": "cpu-1",
+        "hour_nano_usd": 8000000,
+        "reserve_nano_usd": 5760000000
+      }
+    ]
+  },
+  "network_plan": "network_pro",
+  "period": {
+    "tier": "mini",
+    "state": "active",
+    "market": "google_play",
+    "start_ms": 1797249600000,
+    "end_ms": 1799928000000
+  },
+  "paygo": {
+    "state": "on",
+    "threshold_nano_usd": 5000000000,
+    "block_nano_usd": 5000000000,
+    "bill_at_nano_usd": 50000000000,
+    "cap_nano_usd": 15000000000,
+    "period_blocks_nano_usd": 15000000000,
+    "first_paid": false
+  },
+  "may_buy": true
+}

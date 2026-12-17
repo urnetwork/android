@@ -1,0 +1,64 @@
+{
+  "sales_open": true,
+  "plans": [
+    {
+      "plan": "community",
+      "name": "Community",
+      "month_nano_usd": 0
+    },
+    {
+      "plan": "network_pro",
+      "name": "Pro",
+      "month_nano_usd": 5000000000,
+      "year_nano_usd": 40000000000
+    },
+    {
+      "plan": "mini",
+      "name": "Compute Mini",
+      "month_nano_usd": 14990000000,
+      "tier": "mini",
+      "compute_credits": 5
+    },
+    {
+      "plan": "pro",
+      "name": "Compute Pro",
+      "month_nano_usd": 29990000000,
+      "tier": "pro",
+      "compute_credits": 15
+    },
+    {
+      "plan": "ultra",
+      "name": "Compute Ultra",
+      "month_nano_usd": 99990000000,
+      "tier": "ultra",
+      "compute_credits": 70
+    },
+    {
+      "plan": "team",
+      "name": "Team",
+      "month_nano_usd": 10000000000,
+      "year_nano_usd": 80000000000
+    }
+  ],
+  "price_list": {
+    "catalog_version": 7,
+    "credits": {
+      "step_nano_usd": 5000000000,
+      "card_min_nano_usd": 5000000000,
+      "card_max_nano_usd": 500000000000,
+      "crypto_min_nano_usd": 5000000000,
+      "crypto_max_nano_usd": 100000000000
+    }
+  },
+  "network_plan": "team",
+  "paygo": {
+    "state": "off",
+    "threshold_nano_usd": 0,
+    "block_nano_usd": 0,
+    "bill_at_nano_usd": 0,
+    "cap_nano_usd": 0,
+    "period_blocks_nano_usd": 0,
+    "first_paid": false
+  },
+  "may_buy": false
+}
