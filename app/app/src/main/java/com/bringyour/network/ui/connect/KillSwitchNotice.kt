@@ -47,7 +47,47 @@ fun KillSwitchNotice(
     hidden: Boolean,
     modifier: Modifier = Modifier,
 ) {
-    val label = stringResource(id = R.string.kill_switch_notice)
+    ConnectNoticePill(
+        label = stringResource(id = R.string.kill_switch_notice),
+        visible = visible,
+        hidden = hidden,
+        modifier = modifier,
+    )
+}
+
+/**
+ * The connect screen's system stop notice (owner decision 2026-12-17, "System
+ * stop always wins"): "VPN stopped by Android", in the kill switch notice's
+ * spot, while Android's stop holds and the connection is disconnected. Android
+ * revoked the VPN (its VPN settings, or another VPN app took the slot), and the
+ * app starts nothing until the user connects again: the kill switch and
+ * provide hold no VPN until then. The sdk decides it
+ * (ConnectViewController.getSystemStopNoticeVisible,
+ * [ConnectViewModel.systemStopNoticeVisible]) and hides the kill switch notice
+ * while it shows; this only draws it, in the kill switch notice's box.
+ */
+@Composable
+fun SystemStopNotice(
+    visible: Boolean,
+    hidden: Boolean,
+    modifier: Modifier = Modifier,
+) {
+    ConnectNoticePill(
+        label = stringResource(id = R.string.system_stop_notice),
+        visible = visible,
+        hidden = hidden,
+        modifier = modifier,
+    )
+}
+
+/** The notices' one box, described at [KillSwitchNotice]. */
+@Composable
+private fun ConnectNoticePill(
+    label: String,
+    visible: Boolean,
+    hidden: Boolean,
+    modifier: Modifier,
+) {
     AnimatedVisibility(
         visible = visible && !hidden,
         modifier = modifier,

@@ -154,6 +154,17 @@ internal constructor(
     private val _killSwitchNoticeVisible = MutableStateFlow(false)
     val killSwitchNoticeVisible: StateFlow<Boolean> = _killSwitchNoticeVisible
 
+    // the sdk's system stop notice (ConnectViewController.getSystemStopNoticeVisible):
+    // Android stopped the VPN from outside the app and the connection is
+    // disconnected (owner decision 2026-12-17, "System stop always wins";
+    // SystemStopNotice). False while no controller is presented
+    private val _systemStopNoticeVisible = MutableStateFlow(false)
+    val systemStopNoticeVisible: StateFlow<Boolean> = _systemStopNoticeVisible
+
+    // the stop the application keeps (MainApplication.vpnSystemStop), handed to
+    // each controller it presents; none in a test context with no application
+    private val vpnSystemStop = (appContext as? com.bringyour.network.MainApplication)?.vpnSystemStop
+
     var windowCurrentSize by mutableIntStateOf(0)
         private set
 
@@ -717,6 +728,18 @@ internal constructor(
         addListener { vc -> vc.addKillSwitchNoticeListener { updateKillSwitchNotice() } }
     }
 
+    // as the kill switch notice
+    private fun updateSystemStopNotice() {
+        connectVc?.let {
+            val visible = it.systemStopNoticeVisible
+            viewModelScope.launch { _systemStopNoticeVisible.value = visible }
+        }
+    }
+
+    private val addSystemStopNoticeListener = {
+        addListener { vc -> vc.addSystemStopNoticeListener { updateSystemStopNotice() } }
+    }
+
     val disconnect: () -> Unit = {
         // the user's disconnect: nothing is reconnected by itself after it,
         // and a start still waiting on its balance does not connect
@@ -843,6 +866,14 @@ internal constructor(
                 setupDevice(device)
             }
         }
+        // the application's system stop, at each change, to the presented
+        // controller, whose notices follow it; read from the stop itself, since
+        // the flow starts false until the persisted stop loads
+        vpnSystemStop?.let { stop ->
+            viewModelScope.launch {
+                stop.stoppedFlow.collect { connectVc?.setVpnSystemStopped(stop.stopped) }
+            }
+        }
     }
 
     override fun onStart(owner: LifecycleOwner) {
@@ -905,6 +936,10 @@ internal constructor(
         addSnapshotListener()
         addPostQuantumUnavailableListener()
         addKillSwitchNoticeListener()
+        addSystemStopNoticeListener()
+        // the application's stop as it is now; later changes follow (the
+        // stoppedFlow collector in init)
+        vpnSystemStop?.let { vc.setVpnSystemStopped(it.stopped) }
         addContractStatusListener()
         addTransportDelayListener()
         vc.start()
@@ -936,6 +971,7 @@ internal constructor(
             // the notices are the closing controller's
             postQuantumUnavailableLocationName = null
             _killSwitchNoticeVisible.value = false
+            _systemStopNoticeVisible.value = false
             // its listener is closing: never show a stale reading, it is read
             // again when a controller opens
             _transportDelay.value = TransportDelayUi.None
@@ -949,6 +985,7 @@ internal constructor(
         updateConnectionStatus()
         updatePostQuantumUnavailable()
         updateKillSwitchNotice()
+        updateSystemStopNotice()
     }
 
     override fun onCleared() {

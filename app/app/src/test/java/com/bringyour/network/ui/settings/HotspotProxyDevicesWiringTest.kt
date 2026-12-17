@@ -273,14 +273,15 @@ class HotspotProxyDevicesWiringTest {
     /**
      * The notification's tap views the event's link, and the link reaches the
      * screen whether the app runs or not: QuickConnectActivity takes the
-     * urnetwork://hotspot-proxy links (and any app's), waits for a cold
-     * process's startup, and for a devices link (Sdk.parseHotspotProxyDevicesLink)
-     * hands it on (HotspotProxyLinks) and asks MainNavHost for the screen
-     * through MainApplication's StateFlow, which keeps it until taken; any link
-     * only opens the app, and never reaches the toggle. The launch intent starts
-     * the app or brings its task to the front; MainNavHost opens Settings >
-     * Hotspot proxy from the account root, so one of each; the screen's
-     * controller opens the link on its device as it opens.
+     * notification's tap and HotspotProxyLinkActivity, the exported one, any
+     * app's urnetwork://hotspot-proxy link. Each waits for a cold process's
+     * startup, and for a devices link (Sdk.parseHotspotProxyDevicesLink) hands
+     * it on (HotspotProxyLinks) and asks MainNavHost for the screen through
+     * MainApplication's StateFlow, which keeps it until taken; any link only
+     * opens the app, and never reaches the toggle. The launch intent starts the
+     * app or brings its task to the front; MainNavHost opens Settings > Hotspot
+     * proxy from the account root, so one of each; the screen's controller
+     * opens the link on its device as it opens.
      */
     @Test
     fun theNotificationsTapOpensTheScreenOnItsDeviceColdOrRunning() {
@@ -293,10 +294,10 @@ class HotspotProxyDevicesWiringTest {
         val manifest = moduleFile("src/main/AndroidManifest.xml").readText()
             .replace(Regex("""<!--.*?-->""", RegexOption.DOT_MATCHES_ALL), " ")
             .replace(Regex("""\s+"""), " ")
-        val trampolineManifest = manifest.substring(
-            manifest.indexOf("android:name=\".QuickConnectActivity\""),
+        val linkManifest = manifest.substring(
+            manifest.indexOf("android:name=\".HotspotProxyLinkActivity\""),
         ).let { it.substring(0, it.indexOf("</activity>")) }
-        assertTrue(trampolineManifest.contains(
+        assertTrue(linkManifest.contains(
             "<intent-filter> <action android:name=\"android.intent.action.VIEW\" /> " +
                 "<category android:name=\"android.intent.category.DEFAULT\" /> " +
                 "<category android:name=\"android.intent.category.BROWSABLE\" /> " +
@@ -309,13 +310,25 @@ class HotspotProxyDevicesWiringTest {
             .contains("app.whenApplicationStateReady(null) { if (!isDestroyed) { handleRequest(app) } }"))
         val request = body(trampoline, "private fun handleRequest(")
         assertInOrder("handleRequest", request,
-            "if (action == Intent.ACTION_VIEW) { val link = intent?.dataString " +
-                "if (link != null && Sdk.parseHotspotProxyDevicesLink(link) != null) { " +
-                "HotspotProxyLinks.deliver(link) app.widgetRoute.value = ROUTE_HOTSPOT_PROXY } openApp() return }",
+            "if (action == Intent.ACTION_VIEW) { HotspotProxyLinkActivity.deliver(app, intent?.dataString) openApp() return }",
             "if (action == ACTION_OPEN) {",
             "QuickConnect.toggle(")
         assertTrue(body(trampoline, "private fun openApp(")
             .contains("ActivityStart.handOff( this, QuickConnect.launchAppIntent(this),"))
+
+        val linkActivity = normalized("$SRC/HotspotProxyLinkActivity.kt")
+        assertTrue(body(linkActivity, "fun deliver(app: MainApplication, link: String?)").contains(
+            "if (link != null && Sdk.parseHotspotProxyDevicesLink(link) != null) { " +
+                "HotspotProxyLinks.deliver(link) app.widgetRoute.value = QuickConnectActivity.ROUTE_HOTSPOT_PROXY }"
+        ))
+        assertTrue(body(linkActivity, "override fun onCreate(")
+            .contains("app.whenApplicationStateReady(null) { if (!isDestroyed) { openLink(app) } }"))
+        assertInOrder("openLink", body(linkActivity, "private fun openLink("),
+            "if (intent?.action == Intent.ACTION_VIEW) { deliver(app, intent?.dataString) }",
+            "ActivityStart.handOff( this, QuickConnect.launchAppIntent(this),")
+        // the exported entry never acts on the connection
+        assertFalse(linkActivity.contains("QuickConnect.toggle("))
+        assertFalse(linkActivity.contains("QuickConnect.setConnected("))
         assertTrue(normalized("$SRC/QuickConnect.kt").contains(
             "fun launchAppIntent(context: Context): Intent? = " +
                 "context.packageManager.getLaunchIntentForPackage(context.packageName)?.apply { " +
