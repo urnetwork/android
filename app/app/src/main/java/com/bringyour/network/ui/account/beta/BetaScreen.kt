@@ -36,6 +36,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.clearAndSetSemantics
@@ -166,7 +167,7 @@ internal fun BetaFrame(
             when (card) {
                 BetaCardUi.Hidden -> {}
                 BetaCardUi.Guest -> GuestCard(onCreateAccount)
-                BetaCardUi.Request -> RequestCard(sending = action == BetaAction.SENDING, onRequest = onRequest)
+                is BetaCardUi.Request -> RequestCard(card.dailyAdmit, sending = action == BetaAction.SENDING, onRequest = onRequest)
                 is BetaCardUi.Waiting -> WaitingCard(card, networkName, sending = action == BetaAction.SENDING, onAskLeave = onAskLeave)
                 is BetaCardUi.Member -> MemberCard(
                     card,
@@ -228,13 +229,17 @@ private fun Muted(text: String) {
 
 /** Join the beta, what Burner and Bot are, the channel line and Request beta (the mockup's "out"). */
 @Composable
-private fun RequestCard(sending: Boolean, onRequest: () -> Unit) {
+private fun RequestCard(dailyAdmit: Int?, sending: Boolean, onRequest: () -> Unit) {
     CardTitle(stringResource(R.string.beta_join_title))
     Body(stringResource(R.string.beta_card_lead))
     ProductLine(stringResource(R.string.tab_burner), stringResource(R.string.beta_card_burner_line))
     ProductLine(stringResource(R.string.tab_bot), stringResource(R.string.beta_card_bot_line))
-    // "How people get in" names the daily number, which the plan field does
-    // not carry (handoff §4.1): it shows once a plan read does, never typed in
+    if (dailyAdmit != null) {
+        ProductLine(
+            stringResource(R.string.beta_how_title),
+            pluralStringResource(R.plurals.beta_how_people_get_in, dailyAdmit, dailyAdmit),
+        )
+    }
     Muted(stringResource(R.string.beta_channel_line))
     URButton(
         onClick = onRequest,

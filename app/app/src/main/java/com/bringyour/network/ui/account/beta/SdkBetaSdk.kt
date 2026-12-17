@@ -128,6 +128,7 @@ class SdkBetaSdk @Inject constructor(
                 testflightUrl = snapshot.testflightUrl,
                 playUrl = snapshot.playUrl,
                 desktopUrl = snapshot.desktopUrl,
+                dailyAdmit = snapshot.dailyAdmit,
             )
         }
     }

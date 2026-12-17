@@ -48,7 +48,7 @@ sealed interface BetaCardUi {
     data object Guest : BetaCardUi
 
     // Join the beta: what Burner and Bot are, the channel line and Request beta
-    data object Request : BetaCardUi
+    data class Request(val dailyAdmit: Int?) : BetaCardUi
 
     // on the waitlist: the place when the counts fit, the request date when
     // known, and the pause's reason line while adding is paused
@@ -79,7 +79,10 @@ fun betaCard(testChannel: Boolean, state: EarlyAccessState): BetaCardUi {
     return when (state.view) {
         EarlyAccessView.HIDDEN -> BetaCardUi.Hidden
         EarlyAccessView.GUEST -> BetaCardUi.Guest
-        EarlyAccessView.REQUEST -> BetaCardUi.Request
+        EarlyAccessView.REQUEST -> BetaCardUi.Request(
+            // Android's plural resources accept an Int. Never round or invent a count.
+            dailyAdmit = state.dailyAdmit.takeIf { it in 1L..Int.MAX_VALUE.toLong() }?.toInt(),
+        )
         EarlyAccessView.WAITING,
         EarlyAccessView.PAUSED -> BetaCardUi.Waiting(
             place = state.place,

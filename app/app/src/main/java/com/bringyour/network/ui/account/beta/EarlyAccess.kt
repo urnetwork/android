@@ -100,6 +100,8 @@ data class EarlyAccessState(
     val testflightUrl: String = "",
     val playUrl: String = "",
     val desktopUrl: String = "",
+    // The current program's daily admissions, zero if unavailable.
+    val dailyAdmit: Long = 0L,
 ) {
     val isAdmitted: Boolean
         get() = view == EarlyAccessView.ADMITTED

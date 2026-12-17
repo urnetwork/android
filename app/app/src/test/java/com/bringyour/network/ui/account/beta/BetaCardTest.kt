@@ -49,8 +49,18 @@ class BetaCardTest {
 
     @Test
     fun anAccountNotInGetsTheRequestCard() {
-        assertEquals(BetaCardUi.Request, betaCard(testChannel = true, request))
+        assertEquals(BetaCardUi.Request(null), betaCard(testChannel = true, request))
         assertEquals(BetaExplainerUi.Request, betaExplainer(request))
+    }
+
+    @Test
+    fun aDailyAdmissionCountComesOnlyFromThePlan() {
+        val offered = request.copy(dailyAdmit = 37L)
+        assertEquals(BetaCardUi.Request(37), betaCard(testChannel = true, offered))
+        assertEquals(BetaCardUi.Hidden, betaCard(testChannel = false, offered))
+        for (count in listOf(-1L, 0L, Int.MAX_VALUE.toLong() + 1)) {
+            assertEquals(BetaCardUi.Request(null), betaCard(testChannel = true, request.copy(dailyAdmit = count)))
+        }
     }
 
     @Test

@@ -93,20 +93,27 @@ class BetaScreenTest {
 
     @Test
     fun anAccountNotInGetsTheRequestCard() {
-        val calls = frame(BetaCardUi.Request)
+        val calls = frame(BetaCardUi.Request(null))
         shows("Join the beta")
         shows("Burner and Bot are in testing. Join the beta to turn them on in the apps and in ur.io/app.")
         shows("Burner")
         shows("Bot")
         shows("Beta builds come through TestFlight on iPhone, iPad and Mac, and Google Play testing on Android, and the web.")
         compose.onNodeWithText(honesty, substring = true).performScrollTo().assertIsDisplayed()
-        // the daily number is not in the plan field: no line names one
+        // Older answers with no count show no admission rule.
         absent("How people get in")
         absent("Leave the beta")
         absent("Leave the waitlist")
 
         compose.onNodeWithTag(BETA_REQUEST_TAG).performScrollTo().performClick()
         assertEquals(1, calls.request)
+    }
+
+    @Test
+    fun theRequestCardShowsTheCurrentDailyAdmissionCount() {
+        frame(BetaCardUi.Request(37))
+        shows("How people get in")
+        compose.onNodeWithText("37 a day", substring = true).performScrollTo().assertIsDisplayed()
     }
 
     @Test
@@ -218,7 +225,7 @@ class BetaScreenTest {
 
     @Test
     fun aCallTheServerDidNotTakeSaysSo() {
-        frame(BetaCardUi.Request, action = BetaAction.FAILED)
+        frame(BetaCardUi.Request(null), action = BetaAction.FAILED)
         shows("The service is busy right now. Try again in a moment.")
     }
 
