@@ -114,7 +114,7 @@ internal class ScreenshotViewModels(context: Context) : ViewModelStoreOwner {
     val advancedSettings = keep(AdvancedSettingsViewModel(deviceManager))
     val postQuantumIdentity = keep(PostQuantumIdentityViewModel(deviceManager))
     val leaderboard = keep(LeaderboardViewModel(deviceManager, networkSpaceManagerProvider))
-    val pointsLeaderboard = keep(PointsLeaderboardViewModel(deviceManager))
+    val pointsLeaderboard = keep(PointsLeaderboardViewModel(deviceManager, context))
     // the default leaderboard tab; with no device it has no board until a test gives it one
     val protocolLeaderboard = keep(ProtocolLeaderboardViewModel(deviceManager))
 

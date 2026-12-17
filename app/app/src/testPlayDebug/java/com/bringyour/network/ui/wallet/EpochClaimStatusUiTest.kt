@@ -101,6 +101,7 @@ class EpochClaimStatusUiTest {
                     formatAlpha = { EarningsFormat.alpha(it) },
                     shortSs58 = { it },
                     explorerTxUrl = { it },
+                    gasTopUpTao = { error("A ready claim must not request a gas top-up") },
                 )
             }
         }
