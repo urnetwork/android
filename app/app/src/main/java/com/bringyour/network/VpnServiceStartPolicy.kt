@@ -1,11 +1,10 @@
 package com.bringyour.network
 
-/** Pure start/restart decision shared by MainApplication and MainService. */
-internal fun vpnServiceRequired(
-    provideEnabled: Boolean,
-    connectEnabled: Boolean,
-    routeLocal: Boolean,
-): Boolean = provideEnabled || connectEnabled || !routeLocal
+// Whether the VPN service runs at all is the sdk's one rule for every app,
+// Sdk.vpnServiceRequired (vpn_system_stop.go): provide, a connect or the kill
+// switch, and none of them after a system stop until the user connects again
+// (owner decision 2026-12-17). MainApplication asks it with the stop it keeps
+// (VpnSystemStopState).
 
 internal data class VpnServiceStartFacts(
     val stopRequested: Boolean,
