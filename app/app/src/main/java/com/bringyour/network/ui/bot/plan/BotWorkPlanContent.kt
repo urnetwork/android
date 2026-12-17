@@ -74,6 +74,7 @@ import com.bringyour.network.ui.components.SkeletonLine
 import com.bringyour.network.ui.components.skeletonShimmer
 import com.bringyour.network.ui.components.tabletReadableColumn
 import com.bringyour.network.ui.theme.MainBorderBase
+import com.bringyour.network.ui.theme.TextFaint
 
 internal data class BotWorkPlanLabels(
     val work: BotWorkLabels,
@@ -378,6 +379,7 @@ private fun BotWorkPlanGroupRow(
         Icon(
             if (expanded) Icons.Filled.KeyboardArrowUp else Icons.Filled.KeyboardArrowDown,
             contentDescription = null,
+            tint = TextFaint,
         )
     }
 }

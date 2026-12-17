@@ -43,12 +43,12 @@ import com.bringyour.network.ui.components.skeletonShimmer
 import com.bringyour.network.ui.theme.Amber
 import com.bringyour.network.ui.theme.BlueMedium
 import com.bringyour.network.ui.theme.MainBorderBase
-import com.bringyour.network.ui.theme.OffBlack
-import com.bringyour.network.ui.theme.OffWhite
+import com.bringyour.network.ui.theme.MainTintedBackgroundBase
 import com.bringyour.network.ui.theme.Pink
-import com.bringyour.network.ui.theme.SheetBlack
+import com.bringyour.network.ui.theme.SheetBackground
 import com.bringyour.network.ui.theme.TextFaint
 import com.bringyour.network.ui.theme.TextMuted
+import com.bringyour.network.ui.theme.TextOnBackground
 import java.util.Locale
 
 /** What T24's sheet lets the person do. */
@@ -120,7 +120,7 @@ internal fun ModelExitsSheet(
     FoldSafeModalBottomSheet(
         onDismissRequest = actions::dismiss,
         sheetState = rememberFoldSafeSheetState(),
-        containerColor = SheetBlack,
+        containerColor = SheetBackground,
     ) {
         ModelExitsSheetContent(ui, scope, egress, providers, actions, choosable)
     }
@@ -150,7 +150,7 @@ internal fun ModelExitsSheetContent(
             stringResource(id = R.string.models_exits_title),
             modifier = Modifier.semantics { heading() },
             style = MaterialTheme.typography.titleMedium,
-            color = OffWhite,
+            color = TextOnBackground,
         )
         // for all models, or one provider
         FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -171,10 +171,10 @@ internal fun ModelExitsSheetContent(
         }
         // the way in force now, from the models key
         Column(
-            modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(10.dp)).background(OffBlack).padding(12.dp),
+            modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(10.dp)).background(MainTintedBackgroundBase).padding(12.dp),
             verticalArrangement = Arrangement.spacedBy(2.dp),
         ) {
-            Text(modelExitWords(current.exit, locale), style = MaterialTheme.typography.bodyMedium, color = OffWhite)
+            Text(modelExitWords(current.exit, locale), style = MaterialTheme.typography.bodyMedium, color = TextOnBackground)
             modelExitSeesWords(current.exit)?.let { Text(it, style = MaterialTheme.typography.labelSmall, color = TextMuted) }
             if (!current.chosen) {
                 Text(stringResource(id = R.string.models_exits_not_chosen), style = MaterialTheme.typography.labelSmall, color = TextFaint)
@@ -246,7 +246,7 @@ private fun ModelExitRow(
         Text(
             modelExitWords(choice.exit, locale),
             style = MaterialTheme.typography.bodyMedium,
-            color = if (refusal == null && choice.exit != ui.away) OffWhite else TextMuted,
+            color = if (refusal == null && choice.exit != ui.away) TextOnBackground else TextMuted,
         )
         modelExitSeesWords(choice.exit)?.let { Text(it, style = MaterialTheme.typography.labelSmall, color = TextMuted) }
         // a refused way is shown with its reason, never hidden

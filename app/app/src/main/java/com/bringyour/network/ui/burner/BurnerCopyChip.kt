@@ -37,8 +37,8 @@ import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.unit.dp
 import com.bringyour.network.R
 import com.bringyour.network.ui.theme.BlueMedium
-import com.bringyour.network.ui.theme.OffWhite
 import com.bringyour.network.ui.theme.TextMuted
+import com.bringyour.network.ui.theme.TextOnBackground
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
@@ -112,7 +112,7 @@ internal fun BurnerCopyChip(
     ) {
         lead()
         if (copier.copied) {
-            Text(stringResource(id = R.string.copied), style = MaterialTheme.typography.labelMedium, color = OffWhite)
+            Text(stringResource(id = R.string.copied), style = MaterialTheme.typography.labelMedium, color = TextOnBackground)
         } else {
             if (site.isNotEmpty()) {
                 Text(site, style = MaterialTheme.typography.labelMedium, color = TextMuted, maxLines = 1)
@@ -122,7 +122,7 @@ internal fun BurnerCopyChip(
                 style = MaterialTheme.typography.labelMedium.merge(
                     TextStyle(fontFamily = FontFamily.Monospace, textDirection = TextDirection.Ltr),
                 ),
-                color = OffWhite,
+                color = TextOnBackground,
                 maxLines = 1,
             )
         }

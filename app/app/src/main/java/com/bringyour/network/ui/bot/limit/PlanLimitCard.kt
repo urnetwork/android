@@ -27,9 +27,9 @@ import androidx.compose.ui.unit.dp
 import com.bringyour.network.R
 import com.bringyour.network.ui.bot.models.modelsPrice
 import com.bringyour.network.ui.theme.Amber
-import com.bringyour.network.ui.theme.OffBlack
-import com.bringyour.network.ui.theme.OffWhite
+import com.bringyour.network.ui.theme.MainTintedBackgroundBase
 import com.bringyour.network.ui.theme.TextMuted
+import com.bringyour.network.ui.theme.TextOnBackground
 import java.time.ZoneId
 
 /** What T23's cards let the person do. */
@@ -94,13 +94,13 @@ private fun PlanLimitCard(
     zone: ZoneId,
 ) {
     val locale = LocalConfiguration.current.locales[0]
-    Surface(shape = RoundedCornerShape(12.dp), color = OffBlack, modifier = Modifier.fillMaxWidth()) {
+    Surface(shape = RoundedCornerShape(12.dp), color = MainTintedBackgroundBase, modifier = Modifier.fillMaxWidth()) {
         Column(Modifier.padding(horizontal = 16.dp, vertical = 12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             Text(
                 stringResource(id = R.string.plan_limit_title, planLimitName(limit)),
                 modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
                 style = MaterialTheme.typography.titleSmall,
-                color = OffWhite,
+                color = TextOnBackground,
             )
             Text(
                 planLimitResetWords(limit.resetAtMillis, nowMillis, zone, locale)
@@ -141,7 +141,7 @@ private fun PlanLimitCard(
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Checkbox(checked = alwaysWait, onCheckedChange = null, enabled = !changingAlwaysWait)
-                Text(stringResource(id = R.string.plan_limit_always_wait), style = MaterialTheme.typography.bodySmall, color = OffWhite)
+                Text(stringResource(id = R.string.plan_limit_always_wait), style = MaterialTheme.typography.bodySmall, color = TextOnBackground)
             }
         }
     }

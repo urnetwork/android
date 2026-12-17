@@ -76,7 +76,8 @@ import com.bringyour.network.ui.burner.contentDirection
 import com.bringyour.network.ui.burner.leftToRight
 import com.bringyour.network.ui.components.tabletReadableColumn
 import com.bringyour.network.ui.theme.Amber
-import com.bringyour.network.ui.theme.OffBlack
+import com.bringyour.network.ui.theme.FloatingEdgeBorder
+import com.bringyour.network.ui.theme.MainTintedBackgroundBase
 import com.bringyour.network.ui.theme.TextMuted
 import com.bringyour.network.ui.theme.URNetworkTheme
 import java.time.ZoneId
@@ -140,7 +141,7 @@ private fun BurnerSearchContent(
                     else -> stringResource(R.string.burner_search_one, scopeText(scope))
                 }
                 Row(
-                    Modifier.weight(1f).background(OffBlack, RoundedCornerShape(14.dp)).padding(start = 12.dp),
+                    Modifier.weight(1f).background(MainTintedBackgroundBase, RoundedCornerShape(14.dp)).padding(start = 12.dp),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Icon(Icons.Filled.Search, contentDescription = null, tint = TextMuted)
@@ -307,7 +308,13 @@ private fun BurnerSearchFilters(
                 onClick = { scopeMenu = true },
                 label = { Text(scopeText(ui.scope)) },
             )
-            DropdownMenu(expanded = scopeMenu, onDismissRequest = { scopeMenu = false }) {
+            DropdownMenu(
+                expanded = scopeMenu,
+                onDismissRequest = { scopeMenu = false },
+                containerColor = MainTintedBackgroundBase,
+                // the light theme's floating hairline
+                border = FloatingEdgeBorder,
+            ) {
                 ui.scopes.forEach { choice ->
                     DropdownMenuItem(text = { Text(scopeText(choice)) }, onClick = {
                         onScope(choice)
@@ -322,7 +329,13 @@ private fun BurnerSearchFilters(
                 onClick = { timeMenu = true },
                 label = { Text(timeText(ui.time)) },
             )
-            DropdownMenu(expanded = timeMenu, onDismissRequest = { timeMenu = false }) {
+            DropdownMenu(
+                expanded = timeMenu,
+                onDismissRequest = { timeMenu = false },
+                containerColor = MainTintedBackgroundBase,
+                // the light theme's floating hairline
+                border = FloatingEdgeBorder,
+            ) {
                 BurnerSearchTime.entries.forEach { choice ->
                     DropdownMenuItem(text = { Text(timeText(choice)) }, onClick = {
                         onTime(choice)
@@ -362,8 +375,6 @@ private fun BurnerSearchField(
                 setSingleLine()
                 filters = arrayOf(InputFilter.LengthFilter(maxChars))
                 background = null
-                setTextColor(color)
-                setHintTextColor(TextMuted.toArgb())
                 setSelectAllOnFocus(false)
                 setOnEditorActionListener { _, action, _ ->
                     if (action == EditorInfo.IME_ACTION_SEARCH) {
@@ -383,6 +394,9 @@ private fun BurnerSearchField(
             }
             field.hint = hint
             field.isEnabled = enabled
+            // the theme's colors, set here so a change of theme reaches them
+            field.setTextColor(color)
+            field.setHintTextColor(TextMuted.toArgb())
         },
     )
 }

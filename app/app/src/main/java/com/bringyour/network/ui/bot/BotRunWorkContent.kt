@@ -37,7 +37,7 @@ import com.bringyour.network.ui.bot.plan.BotWorkPlanLayout
 import com.bringyour.network.ui.bot.plan.BotWorkPlanRequest
 import com.bringyour.network.ui.components.SkeletonLine
 import com.bringyour.network.ui.theme.Amber
-import com.bringyour.network.ui.theme.Black
+import com.bringyour.network.ui.theme.PageBackground
 import com.bringyour.network.ui.theme.TextFaint
 import com.bringyour.network.ui.theme.TextMuted
 
@@ -148,7 +148,7 @@ internal fun BotRunPlanContent(plan: BotRunPlan, labels: BotWorkPlanLabels, tier
         currentPlan != null && currentPlan.pair == target.pair && currentPlan.goalRevision == target.goalRevision -> currentPlan
         else -> target
     }
-    Box(modifier = Modifier.fillMaxSize().background(Black)) {
+    Box(modifier = Modifier.fillMaxSize().background(PageBackground)) {
         BotWorkPlanContent(
             request = BotWorkPlanRequest(plan.owner, reference),
             currentOwner = plan.owner,

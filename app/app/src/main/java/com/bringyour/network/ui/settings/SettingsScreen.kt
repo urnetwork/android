@@ -1807,11 +1807,12 @@ private fun SettingsScreen(
                     Text(
                         stringResource(id = R.string.settings_rate_urnetwork),
                         style = MaterialTheme.typography.bodyMedium,
-                        color = Color.White
+                        color = TextPrimary
                     )
                     Icon(
                         Icons.AutoMirrored.Filled.KeyboardArrowRight,
                         contentDescription = null,
+                        tint = TextFaint,
                     )
                 }
 
@@ -2852,6 +2853,6 @@ private fun SidecarSettingsRow(@androidx.annotation.StringRes title: Int, onClic
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Text(stringResource(title), style = MaterialTheme.typography.bodyMedium, modifier = Modifier.weight(1f))
-        Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, contentDescription = null, tint = TextMuted)
+        Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, contentDescription = null, tint = TextFaint)
     }
 }

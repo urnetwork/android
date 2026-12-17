@@ -72,9 +72,10 @@ import com.bringyour.network.ui.components.SkeletonLine
 import com.bringyour.network.ui.components.URButton
 import com.bringyour.network.ui.components.tabletReadableColumn
 import com.bringyour.network.ui.theme.Amber
-import com.bringyour.network.ui.theme.Black
+import com.bringyour.network.ui.theme.FloatingEdgeBorder
 import com.bringyour.network.ui.theme.MainBorderBase
-import com.bringyour.network.ui.theme.OffBlack
+import com.bringyour.network.ui.theme.MainTintedBackgroundBase
+import com.bringyour.network.ui.theme.PageBackground
 import com.bringyour.network.ui.theme.Pink
 import com.bringyour.network.ui.theme.Red
 import com.bringyour.network.ui.theme.TextMuted
@@ -140,7 +141,7 @@ internal fun BurnerComposeContent(
     // a short window keeps its room for the form: what stands under it scrolls with it
     val short = LocalWindowLayout.current.heightDp < WindowSizeClass.HEIGHT_DP_MEDIUM_LOWER_BOUND
     Scaffold(
-        containerColor = Black,
+        containerColor = PageBackground,
         topBar = {
             TopAppBar(
                 title = {
@@ -176,7 +177,7 @@ internal fun BurnerComposeContent(
                         )
                     }
                 },
-                colors = TopAppBarDefaults.topAppBarColors(containerColor = Black),
+                colors = TopAppBarDefaults.topAppBarColors(containerColor = PageBackground),
             )
         },
         bottomBar = {
@@ -310,7 +311,7 @@ private fun BurnerComposeForm(
                 modifier = Modifier
                     .fillMaxWidth()
                     .clip(RoundedCornerShape(16.dp))
-                    .background(OffBlack),
+                    .background(MainTintedBackgroundBase),
             ) {
                 BurnerComingRow(titleId = R.string.burner_compose_attachments)
             }
@@ -332,7 +333,7 @@ internal fun BurnerComposeBottom(content: @Composable ColumnScope.() -> Unit) {
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .background(Black)
+            .background(PageBackground)
             .imePadding()
             .navigationBarsPadding(),
     ) {
@@ -379,7 +380,13 @@ private fun BurnerSentMenu(remove: () -> Unit) {
         IconButton(onClick = { shown = true }) {
             Icon(Icons.Filled.MoreVert, contentDescription = stringResource(id = R.string.burner_more))
         }
-        DropdownMenu(expanded = shown, onDismissRequest = { shown = false }) {
+        DropdownMenu(
+            expanded = shown,
+            onDismissRequest = { shown = false },
+            containerColor = MainTintedBackgroundBase,
+            // the light theme's floating hairline
+            border = FloatingEdgeBorder,
+        ) {
             DropdownMenuItem(
                 text = { Text(stringResource(id = R.string.burner_remove_outbox)) },
                 onClick = {

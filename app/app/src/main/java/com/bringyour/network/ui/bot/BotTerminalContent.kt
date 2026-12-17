@@ -45,11 +45,11 @@ import com.bringyour.network.ui.theme.Amber
 import com.bringyour.network.ui.theme.BlueMedium
 import com.bringyour.network.ui.theme.Green
 import com.bringyour.network.ui.theme.MainBorderBase
-import com.bringyour.network.ui.theme.OffBlack
-import com.bringyour.network.ui.theme.OffWhite
+import com.bringyour.network.ui.theme.MainTintedBackgroundBase
 import com.bringyour.network.ui.theme.Red
 import com.bringyour.network.ui.theme.TextFaint
 import com.bringyour.network.ui.theme.TextMuted
+import com.bringyour.network.ui.theme.TextOnBackground
 import java.util.Locale
 
 /*
@@ -91,7 +91,7 @@ private fun BotPromptRow(entry: BotTerminalEntry.Prompt) {
     Row(modifier = Modifier.fillMaxWidth().padding(vertical = 6.dp)) {
         Text("›", style = MaterialTheme.typography.bodyMedium, color = BlueMedium, fontWeight = FontWeight.Bold)
         Spacer(Modifier.width(8.dp))
-        Text(entry.text, style = MaterialTheme.typography.bodyMedium, color = OffWhite, fontWeight = FontWeight.Medium)
+        Text(entry.text, style = MaterialTheme.typography.bodyMedium, color = TextOnBackground, fontWeight = FontWeight.Medium)
     }
 }
 
@@ -117,7 +117,7 @@ private fun BotAnswerRow(entry: BotTerminalEntry.Assistant, settings: BotRunSett
             }
         }
         if (entry.text.isNotEmpty()) {
-            Text(entry.text, style = MaterialTheme.typography.bodyMedium, color = OffWhite)
+            Text(entry.text, style = MaterialTheme.typography.bodyMedium, color = TextOnBackground)
         }
         if (entry.writing) {
             CircularProgressIndicator(modifier = Modifier.padding(top = 4.dp).size(12.dp), strokeWidth = 1.5.dp, color = TextMuted)
@@ -138,7 +138,7 @@ private fun BotToolCard(entry: BotTerminalEntry.Tool, ui: BotRunUi, settings: Bo
             .fillMaxWidth()
             .padding(vertical = 6.dp)
             .clip(RoundedCornerShape(10.dp))
-            .background(OffBlack)
+            .background(MainTintedBackgroundBase)
             .border(1.dp, MainBorderBase, RoundedCornerShape(10.dp))
             .padding(12.dp),
     ) {
@@ -154,7 +154,7 @@ private fun BotToolCard(entry: BotTerminalEntry.Tool, ui: BotRunUi, settings: Bo
                 entry.summary,
                 modifier = Modifier.weight(1f),
                 style = MaterialTheme.typography.labelMedium,
-                color = OffWhite,
+                color = TextOnBackground,
                 fontFamily = FontFamily.Monospace,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
@@ -250,7 +250,7 @@ private fun BotToolState(entry: BotTerminalEntry.Tool) {
 private fun BotSearchBody(search: BotWebSearch, disclosure: BotDisclosure, settings: BotRunSettings, openLink: (String) -> Unit) {
     Column(modifier = Modifier.padding(top = 6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
         if (search.objective.isNotEmpty()) {
-            Text(search.objective, style = MaterialTheme.typography.bodySmall, color = OffWhite)
+            Text(search.objective, style = MaterialTheme.typography.bodySmall, color = TextOnBackground)
         }
         search.results.take(settings.searchResultMaxCount).forEach { result ->
             Column(
@@ -325,7 +325,7 @@ private fun BotApprovalCard(entry: BotTerminalEntry.Approval, ui: BotRunUi, acti
             .fillMaxWidth()
             .padding(vertical = 6.dp)
             .clip(RoundedCornerShape(10.dp))
-            .background(OffBlack)
+            .background(MainTintedBackgroundBase)
             .border(1.dp, if (entry.state.isEmpty()) Amber else MainBorderBase, RoundedCornerShape(10.dp))
             .padding(12.dp),
         verticalArrangement = Arrangement.spacedBy(6.dp),
@@ -339,7 +339,7 @@ private fun BotApprovalCard(entry: BotTerminalEntry.Approval, ui: BotRunUi, acti
         Text(
             item?.text?.ifEmpty { null } ?: entry.text,
             style = MaterialTheme.typography.bodySmall,
-            color = OffWhite,
+            color = TextOnBackground,
             fontFamily = FontFamily.Monospace,
         )
         when {
@@ -392,7 +392,7 @@ private fun BotRequestCard(entry: BotTerminalEntry.Request, ui: BotRunUi, action
             .fillMaxWidth()
             .padding(vertical = 6.dp)
             .clip(RoundedCornerShape(10.dp))
-            .background(OffBlack)
+            .background(MainTintedBackgroundBase)
             .border(1.dp, if (entry.open) BlueMedium else MainBorderBase, RoundedCornerShape(10.dp))
             .padding(12.dp),
         verticalArrangement = Arrangement.spacedBy(6.dp),
@@ -400,7 +400,7 @@ private fun BotRequestCard(entry: BotTerminalEntry.Request, ui: BotRunUi, action
         Text(
             request.title.ifEmpty { stringResource(id = R.string.bot_run_request_title) },
             style = MaterialTheme.typography.titleSmall,
-            color = OffWhite,
+            color = TextOnBackground,
         )
         if (request.message.isNotEmpty()) {
             Text(request.message, style = MaterialTheme.typography.bodySmall, color = TextMuted)

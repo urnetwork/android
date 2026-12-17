@@ -46,18 +46,13 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.bringyour.network.R
 import com.bringyour.network.ui.theme.Amber
-import com.bringyour.network.ui.theme.Black
-import com.bringyour.network.ui.theme.Blue300
+import com.bringyour.network.ui.theme.BurnerSenderFills
 import com.bringyour.network.ui.theme.Green
-import com.bringyour.network.ui.theme.Green200
-import com.bringyour.network.ui.theme.OffWhite
+import com.bringyour.network.ui.theme.InkOnBright
 import com.bringyour.network.ui.theme.Pink
-import com.bringyour.network.ui.theme.Pink200
 import com.bringyour.network.ui.theme.Red
-import com.bringyour.network.ui.theme.Red200
 import com.bringyour.network.ui.theme.TextMuted
-import com.bringyour.network.ui.theme.Yellow300
-import com.bringyour.network.ui.theme.Yellow400
+import com.bringyour.network.ui.theme.TextOnBackground
 
 /** One message in a list. */
 @Composable
@@ -123,7 +118,7 @@ internal fun BurnerMailRowItem(
                 Text(
                     row.subject.ifEmpty { stringResource(id = R.string.burner_no_subject) },
                     style = MaterialTheme.typography.bodyMedium.merge(contentDirection),
-                    color = OffWhite,
+                    color = TextOnBackground,
                     fontWeight = if (row.unread) FontWeight.Bold else FontWeight.Normal,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
@@ -192,7 +187,7 @@ private fun BurnerMailTags(row: BurnerMailRow, settings: BurnerMailSettings) {
 
 /** A short fact about a message. */
 @Composable
-internal fun BurnerTag(text: String, color: Color = OffWhite, icon: ImageVector? = null, modifier: Modifier = Modifier) {
+internal fun BurnerTag(text: String, color: Color = TextOnBackground, icon: ImageVector? = null, modifier: Modifier = Modifier) {
     Row(
         modifier = modifier
             .clip(RoundedCornerShape(50))
@@ -261,15 +256,15 @@ internal fun BurnerSenderCircle(sender: BurnerSender) {
         contentAlignment = Alignment.Center,
     ) {
         if (sender.initial.isEmpty()) {
-            Icon(Icons.Outlined.PersonOutline, contentDescription = null, tint = Black, modifier = Modifier.size(20.dp))
+            Icon(Icons.Outlined.PersonOutline, contentDescription = null, tint = InkOnBright, modifier = Modifier.size(20.dp))
         } else {
-            Text(sender.initial, style = MaterialTheme.typography.bodyLarge, color = Black, maxLines = 1)
+            Text(sender.initial, style = MaterialTheme.typography.bodyLarge, color = InkOnBright, maxLines = 1)
         }
     }
 }
 
-// as many as BurnerMailSettings.senderColorCount, each light enough for black
-private val senderColors = listOf(Green, Pink200, Yellow300, Red200, Blue300, Green200, Pink, Yellow400)
+// as many as BurnerMailSettings.senderColorCount, each light enough for InkOnBright (BurnerSenderFills)
+private val senderColors: List<Color> get() = BurnerSenderFills
 
 /** When a message came: the time today, the weekday this week, else the date. */
 internal fun burnerTimeText(context: Context, timeMillis: Long, day: BurnerDay): String = DateUtils.formatDateTime(

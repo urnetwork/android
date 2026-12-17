@@ -17,7 +17,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import com.bringyour.network.R
 import com.bringyour.network.ui.components.paneListDetail
-import com.bringyour.network.ui.theme.Black
+import com.bringyour.network.ui.theme.PageBackground
 import com.bringyour.network.ui.theme.TopBarTitleTextStyle
 
 /**
@@ -53,7 +53,7 @@ fun AccountLeaderboardScreen(
                         )
                     }
                 },
-                colors = TopAppBarDefaults.topAppBarColors(containerColor = Black),
+                colors = TopAppBarDefaults.topAppBarColors(containerColor = PageBackground),
             )
         },
     ) { innerPadding ->

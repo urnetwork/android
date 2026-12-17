@@ -63,13 +63,15 @@ import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import com.bringyour.network.R
 import com.bringyour.network.ui.burner.contentDirection
-import com.bringyour.network.ui.theme.Blue500
+import com.bringyour.network.ui.theme.CursorColor
+import com.bringyour.network.ui.theme.FloatingEdgeBorder
 import com.bringyour.network.ui.theme.MainBorderBase
-import com.bringyour.network.ui.theme.OffWhite
+import com.bringyour.network.ui.theme.MainTintedBackgroundBase
 import com.bringyour.network.ui.theme.Pink
 import com.bringyour.network.ui.theme.Red
 import com.bringyour.network.ui.theme.TextFaint
 import com.bringyour.network.ui.theme.TextMuted
+import com.bringyour.network.ui.theme.TextOnBackground
 
 // an address reads left to right in every language
 private val addressDirection = TextStyle(textDirection = TextDirection.Ltr)
@@ -185,12 +187,18 @@ private fun BurnerFromRow(from: String, froms: List<String>, enabled: Boolean, c
             Text(
                 from,
                 style = MaterialTheme.typography.bodyLarge.merge(addressDirection),
-                color = if (enabled) OffWhite else TextMuted,
+                color = if (enabled) TextOnBackground else TextMuted,
                 maxLines = 1,
                 overflow = TextOverflow.MiddleEllipsis,
             )
         }
-        DropdownMenu(expanded = shown, onDismissRequest = { shown = false }) {
+        DropdownMenu(
+            expanded = shown,
+            onDismissRequest = { shown = false },
+            containerColor = MainTintedBackgroundBase,
+            // the light theme's floating hairline
+            border = FloatingEdgeBorder,
+        ) {
             for (address in froms) {
                 DropdownMenuItem(
                     text = { Text(address, style = MaterialTheme.typography.bodyMedium.merge(addressDirection)) },
@@ -251,7 +259,7 @@ private fun BurnerRecipientRow(
                         }
                     },
                     colors = InputChipDefaults.inputChipColors(
-                        labelColor = if (bad) Red else OffWhite,
+                        labelColor = if (bad) Red else TextOnBackground,
                         trailingIconColor = if (bad) Red else TextMuted,
                         disabledLabelColor = TextMuted,
                     ),
@@ -263,11 +271,11 @@ private fun BurnerRecipientRow(
                     onValueChange = { actions.typeRecipients(field, it) },
                     singleLine = true,
                     textStyle = MaterialTheme.typography.bodyLarge.merge(addressDirection).copy(
-                        color = OffWhite,
+                        color = TextOnBackground,
                         // what is typed stands right after the addresses before it
                         textAlign = if (LocalLayoutDirection.current == LayoutDirection.Rtl) TextAlign.Right else TextAlign.Left,
                     ),
-                    cursorBrush = SolidColor(Blue500),
+                    cursorBrush = SolidColor(CursorColor),
                     keyboardOptions = KeyboardOptions(
                         capitalization = KeyboardCapitalization.None,
                         autoCorrectEnabled = false,
@@ -312,8 +320,8 @@ private fun BurnerSubjectRow(subject: String, enabled: Boolean, edit: (String) -
             enabled = enabled,
             singleLine = true,
             textStyle = MaterialTheme.typography.bodyLarge.merge(contentDirection)
-                .copy(color = if (enabled) OffWhite else TextMuted),
-            cursorBrush = SolidColor(Blue500),
+                .copy(color = if (enabled) TextOnBackground else TextMuted),
+            cursorBrush = SolidColor(CursorColor),
             keyboardOptions = KeyboardOptions(
                 capitalization = KeyboardCapitalization.Sentences,
                 imeAction = ImeAction.Next,
@@ -355,8 +363,8 @@ private fun BurnerTextArea(
         },
         enabled = enabled,
         textStyle = MaterialTheme.typography.bodyLarge.merge(contentDirection)
-            .copy(color = if (enabled) OffWhite else TextMuted),
-        cursorBrush = SolidColor(Blue500),
+            .copy(color = if (enabled) TextOnBackground else TextMuted),
+        cursorBrush = SolidColor(CursorColor),
         keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Sentences),
         modifier = Modifier
             .fillMaxWidth()

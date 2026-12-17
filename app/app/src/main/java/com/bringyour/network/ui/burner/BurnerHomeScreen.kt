@@ -105,14 +105,17 @@ import com.bringyour.network.ui.components.focusRing
 import com.bringyour.network.ui.components.skeletonShimmer
 import com.bringyour.network.ui.components.tabletReadableColumn
 import com.bringyour.network.ui.theme.Amber
-import com.bringyour.network.ui.theme.Black
 import com.bringyour.network.ui.theme.BlueMedium
+import com.bringyour.network.ui.theme.FaintMark
 import com.bringyour.network.ui.theme.MainBorderBase
-import com.bringyour.network.ui.theme.OffBlack
-import com.bringyour.network.ui.theme.OffWhite
+import com.bringyour.network.ui.theme.MainTintedBackgroundBase
+import com.bringyour.network.ui.theme.OnHueFill
+import com.bringyour.network.ui.theme.PageBackground
 import com.bringyour.network.ui.theme.Pink
 import com.bringyour.network.ui.theme.TextFaint
 import com.bringyour.network.ui.theme.TextMuted
+import com.bringyour.network.ui.theme.TextOnBackground
+import com.bringyour.network.ui.theme.TextPrimary
 import com.bringyour.network.ui.theme.TopBarTitleTextStyle
 import com.bringyour.network.ui.theme.URNetworkTheme
 import kotlinx.coroutines.delay
@@ -167,7 +170,7 @@ internal fun BurnerHomeContent(
 ) {
     val home = (ui.body as? BurnerBody.Home)?.home
     Scaffold(
-        containerColor = Black,
+        containerColor = PageBackground,
         topBar = {
             TopAppBar(
                 title = {
@@ -187,7 +190,7 @@ internal fun BurnerHomeContent(
                         }
                     }
                 },
-                colors = TopAppBarDefaults.topAppBarColors(containerColor = Black),
+                colors = TopAppBarDefaults.topAppBarColors(containerColor = PageBackground),
             )
         },
     ) { innerPadding ->
@@ -245,7 +248,7 @@ internal fun BurnerBannerLine(banner: BurnerBanner, retry: () -> Unit) {
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .background(OffBlack)
+            .background(MainTintedBackgroundBase)
             .padding(horizontal = 16.dp, vertical = 4.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
@@ -280,7 +283,7 @@ internal fun BurnerMailOff(message: String) {
         Text(
             stringResource(id = R.string.burner_mail_off),
             style = MaterialTheme.typography.titleLarge,
-            color = Color.White,
+            color = TextPrimary,
             textAlign = TextAlign.Center,
             modifier = Modifier.semantics { heading() },
         )
@@ -486,7 +489,7 @@ private fun BurnerHomeList(
                 modifier = Modifier
                     .fillMaxWidth()
                     .clip(RoundedCornerShape(16.dp))
-                    .background(OffBlack),
+                    .background(MainTintedBackgroundBase),
             ) {
                 BurnerFillPasswordsRow()
             }
@@ -499,7 +502,7 @@ private fun BurnerHomeList(
                 modifier = Modifier
                     .fillMaxWidth()
                     .clip(RoundedCornerShape(16.dp))
-                    .background(OffBlack),
+                    .background(MainTintedBackgroundBase),
             ) {
                 BurnerComingRow(titleId = R.string.burner_other_devices)
                 HorizontalDivider()
@@ -523,7 +526,7 @@ private fun <T> LazyListScope.section(
                 modifier = Modifier
                     .fillMaxWidth()
                     .clip(RoundedCornerShape(16.dp))
-                    .background(OffBlack)
+                    .background(MainTintedBackgroundBase)
                     .padding(horizontal = 14.dp, vertical = 8.dp),
             ) {
                 SectionLoadError(onRetry = retry)
@@ -543,7 +546,7 @@ private fun <T> LazyListScope.section(
                     modifier = Modifier
                         .fillMaxWidth()
                         .clip(RoundedCornerShape(topStart = top, topEnd = top, bottomStart = bottom, bottomEnd = bottom))
-                        .background(OffBlack),
+                        .background(MainTintedBackgroundBase),
                 ) {
                     if (0 < index) {
                         HorizontalDivider(modifier = Modifier.padding(start = 62.dp))
@@ -682,7 +685,7 @@ private fun BurnerIndexerBox(
     ) {
         Box(modifier = Modifier.size(8.dp).clip(RoundedCornerShape(50)).background(color))
         Column(modifier = Modifier.weight(1f)) {
-            Text(title, style = MaterialTheme.typography.bodyMedium, color = OffWhite)
+            Text(title, style = MaterialTheme.typography.bodyMedium, color = TextOnBackground)
             if (detail != null) {
                 Text(detail, style = MaterialTheme.typography.bodySmall, color = TextMuted)
             }
@@ -712,7 +715,7 @@ internal fun BurnerSearchRow(hint: String, onClick: () -> Unit) {
             .padding(top = 12.dp)
             .fillMaxWidth()
             .clip(RoundedCornerShape(12.dp))
-            .background(OffBlack)
+            .background(MainTintedBackgroundBase)
             .clickable(role = Role.Button, onClick = onClick)
             .heightIn(min = 48.dp)
             .padding(horizontal = 12.dp),
@@ -890,7 +893,7 @@ private fun BurnerChipRow(row: BurnerCategoryRow, settings: BurnerHomeSettings, 
 }
 
 @Composable
-private fun BurnerChip(text: String, color: Color = OffWhite) {
+private fun BurnerChip(text: String, color: Color = TextOnBackground) {
     Text(
         text,
         style = MaterialTheme.typography.labelMedium,
@@ -926,7 +929,7 @@ private fun BurnerCodeChipItem(chip: BurnerCodeChip, settings: BurnerHomeSetting
                     },
                     modifier = Modifier.size(13.dp),
                     color = BlueMedium,
-                    trackColor = TextFaint,
+                    trackColor = FaintMark,
                     strokeWidth = 2.dp,
                 )
             } else {
@@ -943,7 +946,7 @@ private fun BurnerCategoriesEmpty(onNew: () -> Unit) {
         modifier = Modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(16.dp))
-            .background(OffBlack)
+            .background(MainTintedBackgroundBase)
             .padding(16.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
@@ -979,7 +982,7 @@ private fun BurnerBurnedToggle(count: Int, shown: Boolean, onToggle: () -> Unit)
         Icon(
             if (shown) Icons.Filled.KeyboardArrowUp else Icons.Filled.KeyboardArrowDown,
             contentDescription = null,
-            tint = TextMuted,
+            tint = TextFaint,
             modifier = Modifier.size(20.dp),
         )
     }
@@ -1045,7 +1048,7 @@ internal fun BurnerCountPill(count: BurnerCount) {
     Text(
         burnerCountText(count, LocalConfiguration.current.locales[0]),
         style = MaterialTheme.typography.labelMedium,
-        color = if (count.some) Black else TextMuted,
+        color = if (count.some) OnHueFill else TextMuted,
         textAlign = TextAlign.Center,
         maxLines = 1,
         modifier = Modifier

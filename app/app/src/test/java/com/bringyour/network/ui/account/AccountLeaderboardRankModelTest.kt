@@ -44,14 +44,6 @@ class AccountLeaderboardRankModelTest {
             mes.addLast(done)
         }
 
-        override fun namePublic(done: (Result<Boolean>) -> Unit) {
-            events.add("$name:namePublic")
-        }
-
-        override fun setNamePublic(public: Boolean, done: (Result<Unit>) -> Unit) {
-            events.add("$name:setNamePublic")
-        }
-
         // the sdk's answers, on an sdk thread, oldest read first
         fun answerPosition(position: Long) =
             mes.removeFirst()(Result.success(ProtocolTopMe(snapshot = snapshot(), me = me(position))))

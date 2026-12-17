@@ -91,13 +91,16 @@ import com.bringyour.network.ui.components.SkeletonLine
 import com.bringyour.network.ui.components.expandableRow
 import com.bringyour.network.ui.components.tabletReadableColumn
 import com.bringyour.network.ui.theme.Amber
-import com.bringyour.network.ui.theme.Black
 import com.bringyour.network.ui.theme.BlueMedium
+import com.bringyour.network.ui.theme.FloatingEdgeBorder
 import com.bringyour.network.ui.theme.MainBorderBase
-import com.bringyour.network.ui.theme.OffBlack
-import com.bringyour.network.ui.theme.OffWhite
+import com.bringyour.network.ui.theme.MainTintedBackgroundBase
+import com.bringyour.network.ui.theme.PageBackground
 import com.bringyour.network.ui.theme.Red
+import com.bringyour.network.ui.theme.TextFaint
 import com.bringyour.network.ui.theme.TextMuted
+import com.bringyour.network.ui.theme.TextOnBackground
+import com.bringyour.network.ui.theme.TextPrimary
 import com.bringyour.network.ui.theme.URNetworkTheme
 import kotlinx.coroutines.launch
 
@@ -172,7 +175,7 @@ internal fun BurnerMessageContent(
         }
     }
     Scaffold(
-        containerColor = Black,
+        containerColor = PageBackground,
         topBar = {
             TopAppBar(
                 title = {},
@@ -191,7 +194,7 @@ internal fun BurnerMessageContent(
                         BurnerMessageMenu(menu = view.menu, act = act)
                     }
                 },
-                colors = TopAppBarDefaults.topAppBarColors(containerColor = Black),
+                colors = TopAppBarDefaults.topAppBarColors(containerColor = PageBackground),
             )
         },
         bottomBar = {
@@ -254,7 +257,13 @@ private fun BurnerMessageMenu(menu: List<BurnerMessageAct>, act: (BurnerMessageA
         IconButton(onClick = { shown = true }) {
             Icon(Icons.Filled.MoreVert, contentDescription = stringResource(id = R.string.burner_more))
         }
-        DropdownMenu(expanded = shown, onDismissRequest = { shown = false }) {
+        DropdownMenu(
+            expanded = shown,
+            onDismissRequest = { shown = false },
+            containerColor = MainTintedBackgroundBase,
+            // the light theme's floating hairline
+            border = FloatingEdgeBorder,
+        ) {
             for (item in menu) {
                 DropdownMenuItem(
                     text = { Text(stringResource(id = burnerActWord(item))) },
@@ -271,7 +280,7 @@ private fun BurnerMessageMenu(menu: List<BurnerMessageAct>, act: (BurnerMessageA
 /** What the person can do with the message, under it. */
 @Composable
 private fun BurnerMessageBar(bar: List<BurnerMessageAct>, act: (BurnerMessageAct) -> Unit) {
-    Column(modifier = Modifier.fillMaxWidth().background(Black)) {
+    Column(modifier = Modifier.fillMaxWidth().background(PageBackground)) {
         HorizontalDivider(color = MainBorderBase)
         Row(modifier = Modifier.fillMaxWidth().tabletReadableColumn()) {
             for (item in bar) {
@@ -287,7 +296,7 @@ private fun BurnerMessageBar(bar: List<BurnerMessageAct>, act: (BurnerMessageAct
                     Icon(
                         burnerActIcon(item),
                         contentDescription = null,
-                        tint = if (item == BurnerMessageAct.TRASH) Red else OffWhite,
+                        tint = if (item == BurnerMessageAct.TRASH) Red else TextOnBackground,
                         modifier = Modifier.size(22.dp),
                     )
                     Text(
@@ -363,7 +372,7 @@ private fun BurnerMessageLines(
             Text(
                 view.subject.ifEmpty { stringResource(id = R.string.burner_no_subject) },
                 style = MaterialTheme.typography.titleLarge.merge(contentDirection),
-                color = Color.White,
+                color = TextPrimary,
                 modifier = Modifier.semantics { heading() },
             )
         }
@@ -532,7 +541,7 @@ private fun BurnerMessageCode(code: String, settings: BurnerMailSettings) {
         modifier = Modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(14.dp))
-            .background(OffBlack)
+            .background(MainTintedBackgroundBase)
             .padding(start = 14.dp, end = 6.dp, top = 6.dp, bottom = 6.dp),
         horizontalArrangement = Arrangement.spacedBy(12.dp),
         verticalAlignment = Alignment.CenterVertically,
@@ -543,7 +552,7 @@ private fun BurnerMessageCode(code: String, settings: BurnerMailSettings) {
                 style = MaterialTheme.typography.titleLarge.merge(
                     TextStyle(fontFamily = FontFamily.Monospace, textDirection = TextDirection.Ltr),
                 ),
-                color = Color.White,
+                color = TextPrimary,
             )
         }
         TextButton(onClick = copier.copy) {
@@ -578,7 +587,7 @@ private fun BurnerLinkDialog(link: BurnerLink, close: () -> Unit) {
                 Text(
                     link.host,
                     style = MaterialTheme.typography.bodyLarge.merge(addressDirection),
-                    color = Color.White,
+                    color = TextPrimary,
                     fontWeight = FontWeight.Bold,
                 )
                 Text(link.url, style = MaterialTheme.typography.bodySmall.merge(addressDirection), color = TextMuted)
@@ -624,7 +633,7 @@ private fun BurnerAttachments(attachments: List<BurnerAttachment>) {
         modifier = Modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(14.dp))
-            .background(OffBlack)
+            .background(MainTintedBackgroundBase)
             .padding(horizontal = 12.dp, vertical = 10.dp),
         verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
@@ -638,7 +647,7 @@ private fun BurnerAttachments(attachments: List<BurnerAttachment>) {
                     Text(
                         attachment.name.ifEmpty { stringResource(id = R.string.burner_attachment) },
                         style = MaterialTheme.typography.bodyMedium.merge(contentDirection),
-                        color = OffWhite,
+                        color = TextOnBackground,
                         maxLines = 1,
                         overflow = TextOverflow.MiddleEllipsis,
                     )
@@ -675,7 +684,7 @@ private fun BurnerMessageDetails(headers: List<BurnerHeader>) {
             Icon(
                 if (shown) Icons.Filled.KeyboardArrowUp else Icons.Filled.KeyboardArrowDown,
                 contentDescription = null,
-                tint = TextMuted,
+                tint = TextFaint,
                 modifier = Modifier.size(20.dp),
             )
         }

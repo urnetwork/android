@@ -68,12 +68,12 @@ import com.bringyour.network.ui.components.SkeletonGroup
 import com.bringyour.network.ui.components.SkeletonText
 import com.bringyour.network.ui.components.focusRing
 import com.bringyour.network.ui.components.tabletReadableColumn
-import com.bringyour.network.ui.theme.Black
 import com.bringyour.network.ui.theme.TextMuted
 import com.bringyour.network.ui.theme.TopBarTitleTextStyle
 import com.bringyour.network.utils.relativeTime
 import java.util.Locale
 import kotlinx.coroutines.delay
+import com.bringyour.network.ui.theme.PageBackground
 
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
 @Composable
@@ -103,7 +103,7 @@ internal fun BridgeScreen(viewModel: BridgeViewModel, onBack: () -> Unit) {
     }
     BridgePublishingDialog(viewModel.publishing)
     Scaffold(
-        containerColor = Black,
+        containerColor = PageBackground,
         topBar = {
             CenterAlignedTopAppBar(
                 title = { Text(stringResource(R.string.account_bridge), style = TopBarTitleTextStyle) },
@@ -121,7 +121,7 @@ internal fun BridgeScreen(viewModel: BridgeViewModel, onBack: () -> Unit) {
                         Spacer(Modifier.size(48.dp))
                     }
                 },
-                colors = TopAppBarDefaults.centerAlignedTopAppBarColors(containerColor = Black),
+                colors = TopAppBarDefaults.centerAlignedTopAppBarColors(containerColor = PageBackground),
             )
         },
     ) { padding ->

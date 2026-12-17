@@ -16,7 +16,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowLeft
 import androidx.compose.material.icons.filled.Refresh
-import androidx.compose.material3.AlertDialog
+import com.bringyour.network.ui.components.FoldSafeAlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.CenterAlignedTopAppBar
 import androidx.compose.material3.CircularProgressIndicator
@@ -154,7 +154,7 @@ private fun NetworkDisclosureContents(model: NetworkDisclosuresModel, networkId:
                         Text(stringResource(R.string.network_disclosures_ack))
                     }
                 }
-                if (page.confirming) AlertDialog(
+                if (page.confirming) FoldSafeAlertDialog(
                     onDismissRequest = { model.back() },
                     title = { Text(stringResource(R.string.settings_approvals_confirm)) },
                     text = { Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(8.dp)) {

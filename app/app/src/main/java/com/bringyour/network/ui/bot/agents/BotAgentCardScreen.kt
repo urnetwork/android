@@ -51,11 +51,11 @@ import com.bringyour.network.ui.components.URButton
 import com.bringyour.network.ui.components.focusRing
 import com.bringyour.network.ui.components.tabletReadableColumn
 import com.bringyour.network.ui.theme.Amber
-import com.bringyour.network.ui.theme.Black
 import com.bringyour.network.ui.theme.MainBorderBase
-import com.bringyour.network.ui.theme.OffWhite
+import com.bringyour.network.ui.theme.PageBackground
 import com.bringyour.network.ui.theme.TextFaint
 import com.bringyour.network.ui.theme.TextMuted
+import com.bringyour.network.ui.theme.TextOnBackground
 import com.bringyour.network.ui.theme.TopBarTitleTextStyle
 
 /** What T8 lets the person do. */
@@ -115,7 +115,7 @@ internal fun BotAgentCardFrame(
     val hidden = host != null && !sidecarSurfaceShows(host)
     val ready = (card as? BotAgentCardUi.Ready)?.takeIf { !hidden && it.graph.agent.name == name }
     Scaffold(
-        containerColor = Black,
+        containerColor = PageBackground,
         topBar = {
             CenterAlignedTopAppBar(
                 // an agent's name is the core's: lowercase letters, digits and dashes
@@ -125,7 +125,7 @@ internal fun BotAgentCardFrame(
                         Icon(Icons.AutoMirrored.Filled.KeyboardArrowLeft, stringResource(id = R.string.back))
                     }
                 },
-                colors = TopAppBarDefaults.topAppBarColors(containerColor = Black),
+                colors = TopAppBarDefaults.topAppBarColors(containerColor = PageBackground),
             )
         },
         bottomBar = {
@@ -147,11 +147,11 @@ internal fun BotAgentCardFrame(
             }
             ready != null -> BotAgentCardBody(ready, nowMillis, actions, body)
             card is BotAgentCardUi.Failed && card.name == name -> BotCardMessage(body) {
-                Text(stringResource(id = R.string.something_went_wrong), style = MaterialTheme.typography.bodyMedium, color = OffWhite)
+                Text(stringResource(id = R.string.something_went_wrong), style = MaterialTheme.typography.bodyMedium, color = TextOnBackground)
                 OutlinedButton(onClick = actions::retry) { Text(stringResource(id = R.string.retry)) }
             }
             card is BotAgentCardUi.Gone && card.name == name -> BotCardMessage(body) {
-                Text(stringResource(id = R.string.bot_agent_gone), style = MaterialTheme.typography.bodyMedium, color = OffWhite)
+                Text(stringResource(id = R.string.bot_agent_gone), style = MaterialTheme.typography.bodyMedium, color = TextOnBackground)
                 OutlinedButton(onClick = onBack) { Text(stringResource(id = R.string.back)) }
             }
             else -> BotCardMessage(body) {
@@ -203,7 +203,7 @@ private fun BotAgentCardBody(card: BotAgentCardUi.Ready, nowMillis: Long, action
                 trailing = (summary as? BotAgentSummary.Text)?.atMillis?.let { botAgentsAgo(it, nowMillis) },
             ) {
                 when (summary) {
-                    is BotAgentSummary.Text -> Text(summary.text, style = MaterialTheme.typography.bodyMedium, color = OffWhite)
+                    is BotAgentSummary.Text -> Text(summary.text, style = MaterialTheme.typography.bodyMedium, color = TextOnBackground)
                     BotAgentSummary.NoneAvailable -> BotCardQuiet(stringResource(id = R.string.bot_agent_no_summaries))
                     BotAgentSummary.Withheld -> BotCardQuiet(stringResource(id = R.string.bot_agent_summary_withheld))
                     BotAgentSummary.Unavailable -> BotCardQuiet(stringResource(id = R.string.sidecar_state_unavailable))
@@ -281,7 +281,7 @@ private fun BotCardChip(text: String, warn: Boolean = false) {
     Text(
         text,
         style = MaterialTheme.typography.labelSmall,
-        color = if (warn) Amber else OffWhite,
+        color = if (warn) Amber else TextOnBackground,
         maxLines = 1,
         modifier = Modifier
             .border(1.dp, if (warn) Amber else MainBorderBase, RoundedCornerShape(6.dp))
@@ -307,7 +307,7 @@ private fun BotCardSection(title: String, trailing: String? = null, content: @Co
             Text(
                 title,
                 style = MaterialTheme.typography.titleSmall,
-                color = OffWhite,
+                color = TextOnBackground,
                 modifier = Modifier.weight(1f).semantics { heading() },
             )
             if (trailing != null) Text(trailing, style = MaterialTheme.typography.labelSmall, color = TextFaint)
@@ -321,7 +321,7 @@ private fun BotCardField(@StringRes label: Int, value: String, maxLines: Int = 2
     if (value.isEmpty()) return
     Row {
         Text(stringResource(id = label), style = MaterialTheme.typography.bodySmall, color = TextMuted, modifier = Modifier.width(96.dp))
-        Text(value, style = MaterialTheme.typography.bodyMedium, color = OffWhite, maxLines = maxLines, overflow = TextOverflow.Ellipsis)
+        Text(value, style = MaterialTheme.typography.bodyMedium, color = TextOnBackground, maxLines = maxLines, overflow = TextOverflow.Ellipsis)
     }
 }
 
@@ -346,7 +346,7 @@ private fun BotCardThread(thread: BotAgentThreadRow, nowMillis: Long) {
         thread.latestMillis?.let { botAgentsAgo(it, nowMillis) },
     )
     Column {
-        Text(with, style = MaterialTheme.typography.bodyMedium, color = OffWhite, maxLines = 1, overflow = TextOverflow.Ellipsis)
+        Text(with, style = MaterialTheme.typography.bodyMedium, color = TextOnBackground, maxLines = 1, overflow = TextOverflow.Ellipsis)
         Text(about.joinToString(" · "), style = MaterialTheme.typography.labelSmall, color = TextMuted)
     }
 }
@@ -366,7 +366,7 @@ private fun BotCardStarted(agent: BotAgent, actions: BotAgentCardActions) {
         Spacer(Modifier.width(10.dp))
         Column(modifier = Modifier.weight(1f)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Text(agent.name, style = MaterialTheme.typography.labelLarge, color = OffWhite, maxLines = 1, overflow = TextOverflow.Ellipsis,
+                Text(agent.name, style = MaterialTheme.typography.labelLarge, color = TextOnBackground, maxLines = 1, overflow = TextOverflow.Ellipsis,
                     modifier = Modifier.weight(1f, fill = false))
                 if (agent.host.isNotEmpty()) {
                     Spacer(Modifier.width(6.dp))
@@ -390,7 +390,7 @@ private fun BotCardRun(run: BotAgentRun, nowMillis: Long, actions: BotAgentCardA
     )
     Row(verticalAlignment = Alignment.CenterVertically) {
         Column(modifier = Modifier.weight(1f).semantics(mergeDescendants = true) {}) {
-            Text(botAgentsAgo(run.firstMillis, nowMillis), style = MaterialTheme.typography.bodyMedium, color = OffWhite)
+            Text(botAgentsAgo(run.firstMillis, nowMillis), style = MaterialTheme.typography.bodyMedium, color = TextOnBackground)
             Text(about.joinToString(" · "), style = MaterialTheme.typography.labelSmall, color = TextMuted, maxLines = 1, overflow = TextOverflow.Ellipsis)
         }
         TextButton(onClick = { actions.openRun(run.run) }) { Text(stringResource(id = R.string.bot_sessions_switch)) }

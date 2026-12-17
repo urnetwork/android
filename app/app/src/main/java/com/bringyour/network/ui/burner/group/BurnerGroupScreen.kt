@@ -84,9 +84,12 @@ import com.bringyour.network.ui.components.FoldSafeAlertDialog
 import com.bringyour.network.ui.components.SkeletonGroup
 import com.bringyour.network.ui.components.skeletonShimmer
 import com.bringyour.network.ui.components.tabletReadableColumn
-import com.bringyour.network.ui.theme.Black
+import com.bringyour.network.ui.theme.CoralFill
+import com.bringyour.network.ui.theme.InkOnBright
 import com.bringyour.network.ui.theme.MainBorderBase
+import com.bringyour.network.ui.theme.PageBackground
 import com.bringyour.network.ui.theme.Red
+import com.bringyour.network.ui.theme.TextFaint
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -112,7 +115,7 @@ internal fun BurnerGroupScreen(
     }
     Scaffold(
         modifier = Modifier.imePadding(),
-        containerColor = Black,
+        containerColor = PageBackground,
         topBar = {
             TopAppBar(
                 title = {
@@ -129,7 +132,7 @@ internal fun BurnerGroupScreen(
                         Icon(Icons.AutoMirrored.Filled.KeyboardArrowLeft, stringResource(id = R.string.back))
                     }
                 },
-                colors = TopAppBarDefaults.topAppBarColors(containerColor = Black),
+                colors = TopAppBarDefaults.topAppBarColors(containerColor = PageBackground),
             )
         },
     ) { padding ->
@@ -175,7 +178,7 @@ internal fun BurnerGroupScreen(
             confirmButton = {
                 Button(
                     onClick = model::delete,
-                    colors = ButtonDefaults.buttonColors(containerColor = Red, contentColor = Black),
+                    colors = ButtonDefaults.buttonColors(containerColor = CoralFill, contentColor = InkOnBright),
                 ) {
                     Text(stringResource(id = R.string.burner_group_delete))
                 }
@@ -469,7 +472,7 @@ private fun GroupInboxHeading(unread: BurnerCount?) {
             modifier = Modifier.weight(1f),
         )
         unread?.let { BurnerCountPill(it) }
-        Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, contentDescription = null)
+        Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, contentDescription = null, tint = TextFaint)
     }
 }
 
