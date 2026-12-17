@@ -1,7 +1,10 @@
 package com.bringyour.network.ui.upgrade
 
 import android.annotation.SuppressLint
+import android.content.ActivityNotFoundException
 import android.content.Context
+import android.content.Intent
+import android.net.Uri
 import android.os.Message
 import android.webkit.WebChromeClient
 import android.webkit.WebResourceRequest
@@ -39,9 +42,10 @@ import com.bringyour.sdk.Sdk
  * rules (Sdk.payWebViewNavigationFor, sdk pay_web_view.go): the return url hands
  * back only from a document on the pay pages' origin (never from a bank's page or
  * any other page the view reached); the pay pages, Stripe and a payment step's own
- * pages load; a link the reader follows off the pay page loads nowhere (the pay
- * page never hands a page to another app: the tunnel leaves this app out, and the
- * checkout stays in it); and no other scheme loads (file, content, data,
+ * pages load; a link the reader follows off the pay page opens in the system
+ * browser, and only a web or mail link ever does (Sdk.isPayWebViewSystemBrowserUri);
+ * the checkout itself, its pages and the windows it opens, stays in this app (the
+ * tunnel leaves this app out); and no other scheme loads (file, content, data,
  * javascript, intent, another app's link). There is no bridge into the app: no
  * JavaScript interface or message listener, so no frame or page can speak for the
  * payment; the page's return url is the only hand-back.
@@ -133,9 +137,33 @@ internal object PayPageWebView {
                     }
                     true
                 }
-                // off the pay page, or refused: loads nowhere
+                Sdk.PayWebViewNavigationSystemBrowser -> {
+                    openInBrowser(view, navigation.url)
+                    true
+                }
+                // refused: loads nowhere
                 else -> true
             }
+        }
+    }
+
+    /**
+     * A link the reader followed off the pay pages, in the system browser: only a web
+     * or mail link (Sdk.isPayWebViewSystemBrowserUri), and only to an app that takes
+     * browsable links; never another scheme a page names.
+     */
+    private fun openInBrowser(view: WebView?, uri: Uri) {
+        val context = view?.context ?: return
+        if (!Sdk.isPayWebViewSystemBrowserUri(uri.toString())) {
+            return
+        }
+        val intent = Intent(Intent.ACTION_VIEW, uri)
+            .addCategory(Intent.CATEGORY_BROWSABLE)
+            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+        try {
+            context.startActivity(intent)
+        } catch (_: ActivityNotFoundException) {
+            // no browser: the link opens nowhere
         }
     }
 }

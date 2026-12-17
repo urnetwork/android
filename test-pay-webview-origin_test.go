@@ -21,7 +21,9 @@ import (
 //   - every navigation of the page and of its windows asks
 //     Sdk.payWebViewNavigationFor with the document showing and whether it is
 //     a link the reader followed in the page itself; only a hand-back from the
-//     pay pages' document reaches onReturn, and only a load is let through;
+//     pay pages' document reaches onReturn, only a load is let through, and a
+//     link off the pay pages goes to the system browser only when the sdk
+//     takes it as a web or mail link;
 //   - no app source adds a bridge into the app (a JavaScript interface or a
 //     web message listener) that a frame or a page could speak through.
 // Run: GOWORK=off go test -count=1 test-pay-webview-origin_test.go
@@ -89,7 +91,23 @@ func TestPayPageWebViewHandsBackOnlyFromThePayPagesDocument(t *testing.T) {
 		"return when (Sdk.payWebViewNavigationFor(uri, document, userLink)) {",
 		"Sdk.PayWebViewNavigationLoad -> false",
 		"Sdk.PayWebViewNavigationHandBack -> { if (uri.startsWith(returnUrl)) { onReturn() } true }",
+		"Sdk.PayWebViewNavigationSystemBrowser -> { openInBrowser(view, navigation.url) true }",
 		"else -> true")
+	// the system browser takes only what the sdk calls a web or mail link,
+	// and only an app that takes browsable links
+	at = strings.Index(code, "private fun openInBrowser(view: WebView?, uri: Uri) {")
+	if at < 0 {
+		t.Fatalf("%s: no openInBrowser", payWebViewOriginView)
+	}
+	payWebViewOriginInOrder(t, "openInBrowser", code[at:],
+		"if (!Sdk.isPayWebViewSystemBrowserUri(uri.toString())) { return }",
+		"val intent = Intent(Intent.ACTION_VIEW, uri) .addCategory(Intent.CATEGORY_BROWSABLE)",
+		"context.startActivity(intent)")
+	for _, want := range []string{"ACTION_VIEW", "startActivity(", "openInBrowser(view, "} {
+		if n := strings.Count(code, want); n != 1 {
+			t.Errorf("%s: %d of %s, want 1 (the system browser's one way in)", payWebViewOriginView, n, want)
+		}
+	}
 	// the return url alone never hands back
 	if strings.Contains(code, "if (url.toString().startsWith(returnUrl)) { onReturn()") {
 		t.Errorf("%s: still hands back on the return url from any document", payWebViewOriginView)
