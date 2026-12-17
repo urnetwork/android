@@ -267,6 +267,33 @@ class PhysicalLowbarSessionTest {
         }
     }
 
+    /**
+     * One DeviceLocal.localRouteNatStats() read as the status and storm row
+     * object (PhysicalLocalNatSample), or null without a device or when the
+     * read fails.
+     */
+    private fun localNatFields(device: DeviceLocal?): Map<String, Any>? =
+        physicalLocalNatFields(device) { captured ->
+            val stats = captured.localRouteNatStats()
+            PhysicalLocalNatSample(
+                connected = stats.connected, admitted = stats.admitted,
+                udpFlows = stats.udpFlowCount, tcpFlows = stats.tcpFlowCount,
+                icmpFlows = stats.icmpFlowCount, flows = stats.flowCount,
+                udpPeakFlows = stats.udpPeakFlowCount, tcpPeakFlows = stats.tcpPeakFlowCount,
+                icmpPeakFlows = stats.icmpPeakFlowCount, peakFlows = stats.peakFlowCount,
+                udpFlowRefusals = stats.udpFlowLedgerRefusalCount,
+                tcpFlowRefusals = stats.tcpFlowLedgerRefusalCount,
+                icmpFlowRefusals = stats.icmpFlowLedgerRefusalCount,
+                packetRefusals = stats.packetLedgerRefusalCount,
+                parentRefusals = stats.parentLedgerRefusalCount,
+                udpEvictions = stats.udpFlowLimitEvictionCount,
+                tcpEvictions = stats.tcpFlowLimitEvictionCount,
+                icmpEvictions = stats.icmpFlowLimitEvictionCount,
+                unadmittedDrops = stats.unadmittedDropPacketCount,
+                ledgerUsedBytes = stats.ledgerUsedByteCount, ledgerTotalBytes = stats.ledgerTotalByteCount,
+            )
+        }
+
     private fun packetJson(stats: PacketStats?): JSONObject? {
         stats ?: return null
         val result = JSONObject()
@@ -433,6 +460,8 @@ class PhysicalLowbarSessionTest {
                 .put("tunnelStarted", device.tunnelStarted)
                 .put("provideEnabled", device.provideEnabled)
                 .put("provideMode", device.provideMode)
+                // the kill switch off: safety drops go out on the local route
+                .put("routeLocal", device.routeLocal)
                 .put("countryCode", if (device.connectEnabled) physicalLiveCountry(providers) else "")
                 .put("selectedPeerId", physicalSelectedPeer(
                     device.connectLocation?.connectLocationId?.clientId?.idStr, providers, device.connectEnabled,
@@ -460,6 +489,8 @@ class PhysicalLowbarSessionTest {
                             .put("dialLedgerUsedBytes", tracked.dialLedgerUsedByteCount)
                             .put("transferRootBudgetBytes", tracked.transferRootBudgetByteCount))
                     }
+                    // the local route's nat: its flows, refusals and the shared nat ledger
+                    localNatFields(device)?.let { put(PHYSICAL_LOCAL_NAT_FIELD, JSONObject(it)) }
                 }
 
             val exits = device.exits
@@ -976,6 +1007,7 @@ class PhysicalLowbarSessionTest {
                         if (MainApplication.IOS_MEMORY_POLICY && device != null) {
                             runCatching { device.memoryBrakeState() }.getOrNull()?.let { row.put("brakeState", it) }
                         }
+                        localNatFields(device)?.let { row.put(PHYSICAL_LOCAL_NAT_FIELD, JSONObject(it)) }
                         writer.append(row.toString()).append('\n')
                         writer.flush()
                         stormPeakPolicy?.observe(stats.totalRuntimeByteCount, row.getLong("elapsedMs"), stormPeakInFlight.get())
@@ -1055,6 +1087,7 @@ class PhysicalLowbarSessionTest {
                     "platformTransportUsedBytes" to usage.platformTransportUsedByteCount,
                     "platformTransportUsedCount" to usage.platformTransportUsedCount.toLong(),
                     "platformTransportPendingH1Count" to usage.platformTransportPendingH1Count.toLong(),
+                    PHYSICAL_LOCAL_NAT_FIELD to localNatFields(application.device),
                 )
             }
             override fun brakeJson(): String? = application.device?.memoryBrakeJson()
