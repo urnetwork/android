@@ -2,7 +2,9 @@
 <!--
   Launcher shortcuts (long-press the app icon): the Android counterpart of the
   iOS Siri / Shortcuts intents. Both go through QuickConnectActivity, a
-  no-UI trampoline, and only open the app when it is needed.
+  no-UI trampoline, and only open the app when it is needed. The trampoline
+  is not exported: the launcher starts a static shortcut as the app, so each
+  intent names the trampoline by package and class (test-exported-components_test.go).
 -->
 <shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
     <shortcut
