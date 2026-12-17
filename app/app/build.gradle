@@ -45,6 +45,19 @@ if (!(urnetworkMemoryProfileRateBytes ==~ /[0-9]+/)) {
     throw new GradleException('urnetworkMemoryProfileRateBytes must be a non-negative integer')
 }
 
+// The Burner and Bot beta's test-channel switch (QD-1902): the Play testing
+// build, the one the Play open-testing track gets, is built with
+// -PurnetworkBetaTestChannel=true by the owner's release step; without the
+// property every build is the production build and shows nothing about the
+// beta (owner decision Q15). Only the play flavor reads it (Q11): the other
+// flavors ship through no testing track. Even on, the account decides what
+// turns on, never the build (Q1; ui/account/beta).
+def urnetworkBetaTestChannel =
+        (project.findProperty('urnetworkBetaTestChannel') ?: 'false').toString()
+if (!(urnetworkBetaTestChannel in ['true', 'false'])) {
+    throw new GradleException('urnetworkBetaTestChannel must be true or false')
+}
+
 // Explicit acceptance-only profile; production defaults keep Android's budget.
 def urnetworkMemoryProfile =
         (project.findProperty('urnetworkMemoryProfile') ?: 'android').toString()
@@ -349,6 +362,8 @@ android {
             // every DNS preset is offered; only the play flavor may hide the
             // ones that block ads (see play)
             buildConfigField "boolean", "BRINGYOUR_BUNDLE_DNS_PRESETS_HIDE_AD_BLOCKING", 'false'
+            // never the beta's test channel: only the play flavor has one
+            buildConfigField "boolean", "URNETWORK_BETA_TEST_CHANNEL", 'false'
 
             signingConfig = signingConfigs.github
 
@@ -396,6 +411,9 @@ android {
             // filtering, personal IDs and Custom stay. MainApplication hands it
             // to Sdk.setDnsPresetsHideAdBlocking before any device is built.
             buildConfigField "boolean", "BRINGYOUR_BUNDLE_DNS_PRESETS_HIDE_AD_BLOCKING", 'false'
+            // the beta's test-channel switch: the property's value, off when
+            // absent (urnetworkBetaTestChannel above)
+            buildConfigField "boolean", "URNETWORK_BETA_TEST_CHANNEL", urnetworkBetaTestChannel
 
             // the owner's Firebase project for FCM wake pushes (firebaseProject
             // above): empty until its google-services.json is in place, which
@@ -437,6 +455,8 @@ android {
             // every DNS preset is offered; only the play flavor may hide the
             // ones that block ads (see play)
             buildConfigField "boolean", "BRINGYOUR_BUNDLE_DNS_PRESETS_HIDE_AD_BLOCKING", 'false'
+            // never the beta's test channel: only the play flavor has one
+            buildConfigField "boolean", "URNETWORK_BETA_TEST_CHANNEL", 'false'
 
             signingConfig = signingConfigs.solana_dapp
 
@@ -480,6 +500,8 @@ android {
             // every DNS preset is offered; only the play flavor may hide the
             // ones that block ads (see play)
             buildConfigField "boolean", "BRINGYOUR_BUNDLE_DNS_PRESETS_HIDE_AD_BLOCKING", 'false'
+            // never the beta's test channel: only the play flavor has one
+            buildConfigField "boolean", "URNETWORK_BETA_TEST_CHANNEL", 'false'
 
             signingConfig = signingConfigs.ethos_dapp
 

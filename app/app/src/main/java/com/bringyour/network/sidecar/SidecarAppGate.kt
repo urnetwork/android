@@ -30,11 +30,14 @@ interface SidecarGateStore {
  * Feedback as the Support tab, and no Sidecar created. Open, the five-tab
  * shell of DESIGN-UI.md (Connect, Burner, Bot, Support, Account).
  *
- * Off by default. Only the Developer screen's switch opens it, and only in a
- * build that allows the switch ([developerSwitchAllowed], BuildConfig.DEBUG):
- * a release build reads the switch as off whatever its stored position, so it
- * never opens there. The sdk's answer to whether this network may run a
- * sidecar (AN-2, not built) is the one way a release build will open it.
+ * Off by default. The Developer screen's switch opens it, only in a build
+ * that allows the switch ([developerSwitchAllowed], BuildConfig.DEBUG): a
+ * release build reads the switch as off whatever its stored position. The
+ * other opener is the Burner and Bot beta ([setBetaMember],
+ * ui/account/beta/BetaAccess): in the Play testing build alone, while the
+ * signed-in account is admitted and the server's sidecar availability is open
+ * for it (owner decisions Q1, Q15; QD-1902). A production build never opens
+ * it that way either.
  *
  * The switch is read once, at the first read of [open] or [developerShell],
  * never at construction: the application is injected before credential
@@ -66,10 +69,31 @@ class SidecarAppGate(
         developerShellState.asStateFlow()
     }
 
-    /** Whether the five-tab shell shows. */
+    // the beta's member answer (BetaAccess), false until it says otherwise
+    private val betaMemberState = MutableStateFlow(false)
+
+    // either opener; read lazily, as the switch is
+    private val openState by lazy {
+        MutableStateFlow(developerShellState.value || betaMemberState.value)
+    }
+
+    /** Whether the five-tab shell shows and the sidecar host may run. */
     val open: StateFlow<Boolean> by lazy {
-        // the developer switch is the only opener until AN-2's availability answer
-        developerShellState.asStateFlow()
+        openState.asStateFlow()
+    }
+
+    /**
+     * The beta's answer: the signed-in account is a member of the Burner and
+     * Bot beta in a build with the test-channel switch. BetaAccess alone sets
+     * it, and only ever true in such a build; leaving sets it false, which
+     * closes the gate and with it the Sidecar, deleting nothing (Q19).
+     */
+    fun setBetaMember(member: Boolean) {
+        if (betaMemberState.value == member) {
+            return
+        }
+        betaMemberState.value = member
+        openState.value = developerShellState.value || member
     }
 
     /**
@@ -85,6 +109,7 @@ class SidecarAppGate(
         }
         store.writeDeveloperShell(on)
         developerShellState.value = on
+        openState.value = on || betaMemberState.value
     }
 }
 

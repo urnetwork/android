@@ -116,4 +116,50 @@ class SidecarAppGateTest {
         assertEquals(0, store.writes)
         assertFalse(gate.open.value)
     }
+
+    @Test
+    fun theBetasMemberAnswerOpensTheGateAndLeavingClosesIt() {
+        // a release build: the developer switch is not allowed, the beta is
+        // the gate's only opener there (ui/account/beta, Q1)
+        val store = Store()
+        val gate = SidecarAppGate(developerSwitchAllowed = false, store = store)
+
+        gate.setBetaMember(true)
+        assertTrue(gate.open.value)
+        assertFalse(gate.developerShell.value)
+
+        gate.setBetaMember(false)
+        assertFalse(gate.open.value)
+        // the beta never writes the switch's position
+        assertEquals(0, store.writes)
+    }
+
+    @Test
+    fun eitherOpenerKeepsTheGateOpen() {
+        val gate = SidecarAppGate(developerSwitchAllowed = true, store = Store())
+
+        gate.setDeveloperShell(true)
+        gate.setBetaMember(true)
+        gate.setBetaMember(false)
+        assertTrue("the developer switch still holds it open", gate.open.value)
+
+        gate.setBetaMember(true)
+        gate.setDeveloperShell(false)
+        assertTrue("the beta still holds it open", gate.open.value)
+
+        gate.setBetaMember(false)
+        assertFalse(gate.open.value)
+    }
+
+    @Test
+    fun aNonMemberAnswerReadsNothingAtConstructionTime() {
+        // BetaAccess answers false as soon as it follows the account, which
+        // may be before credential storage unlocks
+        val store = Store(stored = true)
+        val gate = SidecarAppGate(developerSwitchAllowed = true, store = store)
+
+        gate.setBetaMember(false)
+
+        assertEquals(0, store.reads)
+    }
 }
