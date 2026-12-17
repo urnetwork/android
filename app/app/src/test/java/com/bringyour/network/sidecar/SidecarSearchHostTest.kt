@@ -477,7 +477,7 @@ class SidecarSearchHostTest {
         // the application starts it after the sidecar host, so it hears a
         // stop first and reports the background before the Sidecar closes
         val application = source("MainApplication.kt")
-        val initialize = between(application, "private fun initializeApplicationState() {", "\n    }\n")
+        val initialize = between(application, "private fun initializeApplicationState(initialized: () -> Unit) {", "\n    }\n")
         assertTrue(initialize.indexOf("sidecarHost.start()") < initialize.indexOf("sidecarSearchHost.start()"))
         // a screen never sees the window's Sidecar
         val sdkHost = source("sidecar/SdkSidecarHost.kt")
