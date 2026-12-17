@@ -1,0 +1,81 @@
+{
+  "entries": [
+    {
+      "name": "local-gemma-4-e2b-off",
+      "names": [
+        "local-gemma-4-e2b-off"
+      ],
+      "provider": "local",
+      "kind": "local",
+      "label": "local",
+      "efforts": [
+        "off"
+      ],
+      "default_effort": "off",
+      "context_window": 32768,
+      "max_output": 8192,
+      "tools": false,
+      "structured_output": false,
+      "modalities": [
+        "text"
+      ],
+      "disclosure_id": "inference:local",
+      "local": {
+        "file": "gemma-4-e2b.litertlm",
+        "byte_count": 1073741824,
+        "state": "absent",
+        "min_memory_byte_count": 4294967296
+      },
+      "signed": true
+    },
+    {
+      "name": "chutes-qwen3.8-27b-tee-high",
+      "names": [
+        "chutes-qwen3.8-27b-tee-high"
+      ],
+      "alias": "chutes-qwen3.8-27b-tee",
+      "provider": "chutes",
+      "kind": "tee",
+      "label": "AP",
+      "efforts": [
+        "high"
+      ],
+      "default_effort": "high",
+      "context_window": 131072,
+      "max_output": 0,
+      "tools": false,
+      "structured_output": false,
+      "modalities": [
+        "text"
+      ],
+      "disclosure_id": "inference:chutes",
+      "disclosure_line": "Chutes runs this model in a TEE it attests.",
+      "remote": {
+        "provider_model_id": "qwen3.8-27b",
+        "input_nano_usd_per_million": 45000000,
+        "output_nano_usd_per_million": 300000000,
+        "cached_input_nano_usd_per_million": 0
+      },
+      "signed": true
+    }
+  ],
+  "recommended": "local-gemma-4-e2b-off",
+  "search": [
+    {
+      "name": "search/parallel/fast",
+      "provider": "parallel",
+      "label": "none",
+      "usd_per_search": 0.012,
+      "disclosure": "A synthetic summary of the parallel search disclosure."
+    }
+  ],
+  "cache_shares": [
+    {
+      "model": "chutes-qwen3.8-27b-tee",
+      "calls": 12,
+      "input_tokens": 10000,
+      "cached_tokens": 7800,
+      "cache_write_tokens": 600
+    }
+  ]
+}
