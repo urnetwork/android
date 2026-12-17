@@ -294,15 +294,23 @@ func TestKillSwitchDeviceManagerDefaultsOff(t *testing.T) {
 }
 
 // The VPN service takes the kill switch from the device alone: on only when
-// the device says route local off, and off with no device.
+// the device says route local off, and off with no device. Whether the
+// service runs is the sdk's rule (Sdk.vpnServiceRequired, owner 2026-12-17
+// "System stop always wins"), asked with the device's route local; the app
+// keeps no copy of it.
 func TestKillSwitchVpnServiceReadsTheDevice(t *testing.T) {
 	service := killSwitchKotlin(t, "MainService.kt")
 	killSwitchContainsAll(t, "MainService", service,
 		"killSwitch = app.device?.routeLocal == false,",
 	)
+	app := killSwitchKotlin(t, "MainApplication.kt")
+	killSwitchContainsAll(t, "MainApplication", app,
+		"val routeLocal = device.routeLocal",
+		"Sdk.vpnServiceRequired(provideEnabled, connectEnabled, routeLocal, vpnSystemStop.stopped)",
+	)
 	policy := killSwitchKotlin(t, "VpnServiceStartPolicy.kt")
-	killSwitchContainsAll(t, "VpnServiceStartPolicy", policy,
-		"): Boolean = provideEnabled || connectEnabled || !routeLocal",
+	killSwitchContainsNone(t, "VpnServiceStartPolicy", policy,
+		"provideEnabled || connectEnabled || !routeLocal",
 	)
 	flow := killSwitchKotlin(t, "VpnPacketFlowConfiguration.kt")
 	killSwitchContainsAll(t, "VpnPacketFlowConfiguration", flow,
@@ -458,12 +466,20 @@ func TestKillSwitchNoticeStacksUnderTheSlowInternetPill(t *testing.T) {
 // theme, a raised surface in the light one), a 1 dp outline of the pill's 35% amber
 // with no shape (square corners, as the pill's), at least 30 dp tall, the
 // label in the pill's label style in amber on one line. No icon, no second
-// line, and nothing opens from it.
+// line, and nothing opens from it. The system stop notice (owner 2026-12-17,
+// "System stop always wins") is drawn in the same box (ConnectNoticePill).
 func TestKillSwitchNoticeIsTheSquarePillBox(t *testing.T) {
 	notice := killSwitchKotlin(t, "ui/connect/KillSwitchNotice.kt")
-	body := killSwitchBlock(t, notice, "fun KillSwitchNotice(")
+	killSwitchContainsAll(t, "KillSwitchNotice", killSwitchBlock(t, notice, "fun KillSwitchNotice("),
+		"ConnectNoticePill(",
+		"label = stringResource(id = R.string.kill_switch_notice),",
+	)
+	killSwitchContainsAll(t, "SystemStopNotice", killSwitchBlock(t, notice, "fun SystemStopNotice("),
+		"ConnectNoticePill(",
+		"label = stringResource(id = R.string.system_stop_notice),",
+	)
+	body := killSwitchBlock(t, notice, "private fun ConnectNoticePill(")
 	killSwitchContainsAll(t, "KillSwitchNotice", body,
-		"stringResource(id = R.string.kill_switch_notice)",
 		"visible = visible && !hidden,",
 		"enter = fadeIn(tween(durationMillis = TUNNEL_FADE_IN_MILLIS)),",
 		"exit = fadeOut(tween(durationMillis = TUNNEL_FADE_OUT_MILLIS)),",

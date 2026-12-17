@@ -552,7 +552,10 @@ func TestAdvancedProfileIsTheSdks(t *testing.T) {
 		}
 	}
 	for _, line := range []string{
-		"fixedIpSize = Sdk.isFixedIpPerformanceProfile(performanceProfile)",
+		// the sdk's fixed IP rule, passed in so the unit tests run without the
+		// native library (isFixedIpProfile)
+		"isFixedIpProfile = { Sdk.isFixedIpPerformanceProfile(it) },",
+		"fixedIpSize = isFixedIpProfile(performanceProfile)",
 		"advancedSub = localState?.addAdvancedProviderSettingsChangeListener {",
 		"updatePerformanceProfile()",
 		"followAdvancedProviderSettings()",
