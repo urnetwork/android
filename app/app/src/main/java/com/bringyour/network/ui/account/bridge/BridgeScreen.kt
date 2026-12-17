@@ -413,7 +413,7 @@ private fun BridgeLoading() {
         Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
             Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 SkeletonText(stringResource(R.string.network), typography.titleMedium)
-                SkeletonText("100.64.0.0/16", typography.bodyMedium)
+                SkeletonText("xxx.xx.x.x/xx", typography.bodyMedium)
             }
             Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 SkeletonText(stringResource(R.string.manage_devices_this_device), typography.titleMedium)

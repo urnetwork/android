@@ -38,7 +38,12 @@ class ProtocolLeaderboardScreenshotTest : ScreenshotTest() {
     @Config(qualifiers = WindowSizes.COMPACT)
     fun claimingOpenBorderline() = capture(
         "protocol-claim-open-compact",
-        SampleProtocolTopClient(bindingOpen = true, mePosition = 196, meLabel = ProtocolLabel.BORDERLINE),
+        SampleProtocolTopClient(
+            bindingOpen = true,
+            mePosition = 196,
+            meLabel = ProtocolLabel.BORDERLINE,
+            meCloseToLine = true,
+        ),
     )
 
     private fun capture(name: String, client: SampleProtocolTopClient, scrollToKey: String? = null) {
