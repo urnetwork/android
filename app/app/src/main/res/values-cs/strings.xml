@@ -162,6 +162,14 @@
     <string name="become_supporter">Získat UR Pro</string>
     <string name="best_available_provider">Nejlepší dostupný poskytovatel</string>
     <string name="best_value">Nejvýhodnější</string>
+    <string name="beta_channel_line">Beta verze přicházejí přes TestFlight na iPhonu, iPadu a Macu, přes testování v Google Play na Androidu a na webu.</string>
+    <string name="beta_join_title">Připojte se k betě</string>
+    <string name="beta_place_bar_front">Začátek fronty</string>
+    <string name="beta_place_bar_newest">Nejnovější žádost</string>
+    <string name="beta_place_note">Vaše místo se posouvá dopředu, jak se dostávají dovnitř lidé před vámi. Každý den je několik lidí vybráno náhodně, takže se můžete dostat dovnitř dřív.</string>
+    <string name="beta_place_position_label">Vaše místo v pořadí</string>
+    <string name="beta_place_waiting_label">Na čekací listině</string>
+    <string name="beta_request">Požádat o betu</string>
     <string name="bittensor_choose_wallet">Vyberte svou peněženku Bittensor</string>
     <string name="bittensor_continue_in_browser">Pokračujte v prohlížeči a schvalte požadavek v rozšíření %1$s.</string>
     <string name="bittensor_error_address_not_in_wallet">Vaše peněženka %1$s neobsahuje adresu, kterou jste zadali. Přidejte nebo připojte tento účet v peněžence, nebo zadejte adresu, kterou obsahuje.</string>

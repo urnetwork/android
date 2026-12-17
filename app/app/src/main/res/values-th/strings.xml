@@ -162,6 +162,14 @@
     <string name="become_supporter">รับ UR Pro</string>
     <string name="best_available_provider">ผู้ให้บริการที่ดีที่สุดที่พร้อมเชื่อมต่อ</string>
     <string name="best_value">คุ้มค่าที่สุด</string>
+    <string name="beta_channel_line">เวอร์ชันเบต้ามาทาง TestFlight บน iPhone, iPad และ Mac ทางการทดสอบของ Google Play บน Android และทางเว็บ</string>
+    <string name="beta_join_title">เข้าร่วมเบต้า</string>
+    <string name="beta_place_bar_front">หัวคิว</string>
+    <string name="beta_place_bar_newest">คำขอล่าสุด</string>
+    <string name="beta_place_note">ลำดับของคุณจะขยับขึ้นเมื่อคนที่อยู่ก่อนหน้าได้เข้าร่วม ในแต่ละวันจะมีการสุ่มเลือกคนจำนวนหนึ่ง คุณจึงอาจได้เข้าร่วมเร็วขึ้น</string>
+    <string name="beta_place_position_label">ลำดับของคุณในคิว</string>
+    <string name="beta_place_waiting_label">ในรายชื่อรอ</string>
+    <string name="beta_request">ขอเข้าร่วมเบต้า</string>
     <string name="bittensor_choose_wallet">เลือกกระเป๋าเงิน Bittensor ของคุณ</string>
     <string name="bittensor_continue_in_browser">ดำเนินการต่อในเบราว์เซอร์ แล้วอนุมัติคำขอในส่วนขยาย %1$s</string>
     <string name="bittensor_error_address_not_in_wallet">กระเป๋าเงิน %1$s ของคุณไม่มีที่อยู่ที่คุณป้อน เพิ่มหรือเชื่อมต่อบัญชีนั้นในกระเป๋าเงิน หรือป้อนที่อยู่ที่มีอยู่ในกระเป๋าเงิน</string>
