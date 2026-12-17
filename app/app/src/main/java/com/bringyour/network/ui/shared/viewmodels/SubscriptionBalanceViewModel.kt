@@ -73,7 +73,7 @@ private const val PRO_DETAILS_RETRY_MILLIS = 5L * 60L * 1000L
 @HiltViewModel
 class SubscriptionBalanceViewModel @Inject constructor(
     private val deviceManager: DeviceManager,
-    jwtManager: JwtManager,
+    private val jwtManager: JwtManager,
     @dagger.hilt.android.qualifiers.ApplicationContext private val appContext: android.content.Context,
     // the trial reminder's switch and notification (TrialReminders)
     private val trialReminders: TrialReminders,
