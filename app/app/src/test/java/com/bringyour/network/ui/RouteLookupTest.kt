@@ -99,7 +99,11 @@ class RouteLookupTest {
         assertTrue("kotlin-reflect is not on the test class path", withoutReflect.size < classPath.size)
 
         val urls = withoutReflect.map { File(it).toURI().toURL() }.toTypedArray()
-        URLClassLoader(urls, ClassLoader.getPlatformClassLoader()).use { loader ->
+        // the JDK's ClassLoader.getPlatformClassLoader(), called through reflection: the JVM unit tests
+        // compile against android.jar, where Kotlin does not resolve it, and run on the JDK, where this is
+        // the same call
+        val platformLoader = ClassLoader::class.java.getMethod("getPlatformClassLoader").invoke(null) as ClassLoader
+        URLClassLoader(urls, platformLoader).use { loader ->
             assertThrows(ClassNotFoundException::class.java) {
                 loader.loadClass("kotlin.reflect.full.KClasses")
             }
