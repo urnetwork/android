@@ -974,7 +974,6 @@
     <string name="kill_switch_exception_smtp_detail">VPN 接続中は、IPv6 も IPv4 と同様に URnetwork 経由でルーティングされます。TCP ポート 25 の送信 SMTP は、キルスイッチがオンでも VPN を経由しないため、あなたのローカルのパブリック IP がそれらのメールサーバーに知られる可能性があります。ポート 465 と 587 の SMTP は VPN 内にとどまり、TLS を確立する必要があります。</string>
     <string name="kill_switch_exception_unrecognized_encrypted">キルスイッチがオフのとき、URnetwork の安全ルールによってネットワークから除外されるトラフィック（認識できない暗号化プロトコルなど）は VPN を経由せず、あなたのローカルのパブリック IP を使います。キルスイッチがオンのときは、そのトラフィックはブロックされます。</string>
     <string name="kill_switch_notice">キルスイッチがオン</string>
-    <string name="system_stop_notice">AndroidがVPNを停止しました</string>
     <string name="launch">起動</string>
     <string name="leaderboard">リーダーボード</string>
     <string name="leaderboard_description">リーダーボードは過去4回の支払いの合計です。支払いサイクルごとに更新されます。</string>
@@ -1594,6 +1593,7 @@
     <string name="site_app_phone">電話番号</string>
     <string name="site_app_providers">プロバイダー</string>
     <string name="site_payment_error_already_subscribed">すでに Pro をご利用中のため、請求は発生していません。サブスクリプションはアカウントから管理してください。</string>
+    <string name="site_payment_error_network">接続できません。インターネット接続を確認して、もう一度お試しください。</string>
     <string name="site_payment_error_plan_unavailable">このプランは現在ご利用いただけません。後でもう一度お試しください。</string>
     <string name="site_save_your_seedphrase">シードフレーズを保存</string>
     <string name="site_sub_cancel">サブスクリプションを解約</string>
@@ -1713,6 +1713,7 @@
     <string name="switch_account_details">%1$s から切断してアカウントを切り替えますか？</string>
     <string name="sync_device_location_with_oldest_provider">デバイスの位置情報を接続時間が最も長いプロバイダーと同期</string>
     <string name="sync_device_location_with_provider">デバイスの位置情報をプロバイダーと同期</string>
+    <string name="system_stop_notice">AndroidがVPNを停止しました</string>
     <string name="tao_amount_linux">%1$s TAO</string>
     <string name="tap_to_connect">タップして接続</string>
     <string name="tap_to_refetch">タップして位置情報を取得します。</string>

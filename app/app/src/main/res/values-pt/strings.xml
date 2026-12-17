@@ -974,7 +974,6 @@
     <string name="kill_switch_exception_smtp_detail">Enquanto a VPN está ligada, o IPv6 é encaminhado pela URnetwork tal como o IPv4. O SMTP de saída na porta TCP 25 contorna a VPN, mesmo com o Kill switch ativado, o que pode expor o seu IP público local a esses servidores de correio. O SMTP nas portas 465 e 587 fica na VPN e tem de estabelecer TLS.</string>
     <string name="kill_switch_exception_unrecognized_encrypted">Com o Kill switch desativado, o tráfego que as regras de segurança da URnetwork mantêm fora da rede, como protocolos encriptados não reconhecidos, contorna a VPN e usa o seu IP público local. Com o Kill switch ativado, esse tráfego é bloqueado.</string>
     <string name="kill_switch_notice">Kill switch ativado</string>
-    <string name="system_stop_notice">VPN interrompida pelo Android</string>
     <string name="launch">Iniciar</string>
     <string name="leaderboard">Quadro de líderes</string>
     <string name="leaderboard_description">O quadro de líderes é a soma dos últimos 4 pagamentos. É atualizado a cada ciclo de pagamento.</string>
@@ -1594,6 +1593,7 @@
     <string name="site_app_phone">Telefone</string>
     <string name="site_app_providers">Fornecedores</string>
     <string name="site_payment_error_already_subscribed">Já tem o Pro, por isso não foi cobrado nada. Faça a gestão da sua subscrição na sua conta.</string>
+    <string name="site_payment_error_network">Não foi possível estabelecer ligação. Verifique a sua ligação à internet e tente novamente.</string>
     <string name="site_payment_error_plan_unavailable">Este plano não está disponível de momento. Tente novamente mais tarde.</string>
     <string name="site_save_your_seedphrase">Guarde a sua frase-semente</string>
     <string name="site_sub_cancel">Cancelar subscrição</string>
@@ -1713,6 +1713,7 @@
     <string name="switch_account_details">Você quer se desconectar de %1$s e trocar de conta?</string>
     <string name="sync_device_location_with_oldest_provider">Sincronizar a localização do dispositivo com o fornecedor ligado há mais tempo</string>
     <string name="sync_device_location_with_provider">Sincronizar a localização do dispositivo com o fornecedor</string>
+    <string name="system_stop_notice">VPN interrompida pelo Android</string>
     <string name="tao_amount_linux">%1$s TAO</string>
     <string name="tap_to_connect">Toque para conectar</string>
     <string name="tap_to_refetch">Toque para tentar obter a localização.</string>

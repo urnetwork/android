@@ -974,7 +974,6 @@
     <string name="kill_switch_exception_smtp_detail">VPN कनेक्ट रहने पर IPv6 को भी IPv4 की तरह URnetwork से रूट किया जाता है। TCP पोर्ट 25 पर आउटबाउंड SMTP, किल स्विच चालू होने पर भी, VPN को बायपास करता है, जिससे आपका स्थानीय सार्वजनिक IP उन मेल सर्वरों के सामने आ सकता है। पोर्ट 465 और 587 पर SMTP VPN में रहता है और उसे TLS स्थापित करना होता है।</string>
     <string name="kill_switch_exception_unrecognized_encrypted">किल स्विच बंद होने पर, वह ट्रैफ़िक जिसे URnetwork के सुरक्षा नियम नेटवर्क से बाहर रखते हैं, जैसे अपरिचित एन्क्रिप्टेड प्रोटोकॉल, VPN को बायपास करता है और आपके स्थानीय सार्वजनिक IP का इस्तेमाल करता है। किल स्विच चालू होने पर वह ट्रैफ़िक ब्लॉक हो जाता है।</string>
     <string name="kill_switch_notice">किल स्विच चालू है</string>
-    <string name="system_stop_notice">Android ने VPN रोक दिया</string>
     <string name="launch">लॉन्च करें</string>
     <string name="leaderboard">लीडरबोर्ड</string>
     <string name="leaderboard_description">लीडरबोर्ड पिछले 4 भुगतानों का योग है। यह प्रत्येक भुगतान चक्र में अपडेट किया जाता है।</string>
@@ -1594,6 +1593,7 @@
     <string name="site_app_phone">फ़ोन</string>
     <string name="site_app_providers">प्रदाता</string>
     <string name="site_payment_error_already_subscribed">आपके पास पहले से Pro है, इसलिए कोई शुल्क नहीं लिया गया। अपनी सदस्यता अपने खाते से प्रबंधित करें।</string>
+    <string name="site_payment_error_network">कनेक्ट नहीं हो सका। अपना इंटरनेट कनेक्शन जांचें और फिर से कोशिश करें।</string>
     <string name="site_payment_error_plan_unavailable">यह प्लान अभी उपलब्ध नहीं है। बाद में फिर से कोशिश करें।</string>
     <string name="site_save_your_seedphrase">अपना सीडफ़्रेज़ सहेजें</string>
     <string name="site_sub_cancel">सदस्यता रद्द करें</string>
@@ -1713,6 +1713,7 @@
     <string name="switch_account_details">क्या आप %1$s से डिस्कनेक्ट करना और खाते बदलना चाहते हैं?</string>
     <string name="sync_device_location_with_oldest_provider">डिवाइस का स्थान सबसे लंबे समय से कनेक्ट प्रदाता के साथ सिंक करें</string>
     <string name="sync_device_location_with_provider">डिवाइस का स्थान प्रदाता के साथ सिंक करें</string>
+    <string name="system_stop_notice">Android ने VPN रोक दिया</string>
     <string name="tao_amount_linux">%1$s TAO</string>
     <string name="tap_to_connect">कनेक्ट करने के लिए टैप करें</string>
     <string name="tap_to_refetch">स्थान लाने के लिए टैप करें.</string>

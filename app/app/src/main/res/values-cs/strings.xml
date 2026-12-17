@@ -974,7 +974,6 @@
     <string name="kill_switch_exception_smtp_detail">Když je VPN připojená, IPv6 se směruje přes URnetwork stejně jako IPv4. Odchozí SMTP na portu TCP 25 obchází VPN, i když je kill switch zapnutý, což může odhalit vaši místní veřejnou IP těmto poštovním serverům. SMTP na portech 465 a 587 zůstává ve VPN a musí navázat TLS.</string>
     <string name="kill_switch_exception_unrecognized_encrypted">Když je kill switch vypnutý, provoz, který bezpečnostní pravidla URnetwork drží mimo síť, například nerozpoznané šifrované protokoly, obchází VPN a používá vaši místní veřejnou IP. Se zapnutým kill switchem je tento provoz blokován.</string>
     <string name="kill_switch_notice">Kill switch je zapnutý</string>
-    <string name="system_stop_notice">VPN zastavil Android</string>
     <string name="launch">Spustit</string>
     <string name="leaderboard">Žebříček</string>
     <string name="leaderboard_description">Žebříček je součtem posledních 4 plateb. Je aktualizován každý platební cyklus.</string>
@@ -1594,6 +1593,7 @@
     <string name="site_app_phone">Telefon</string>
     <string name="site_app_providers">Poskytovatelé</string>
     <string name="site_payment_error_already_subscribed">Pro už máte, takže vám nebylo nic účtováno. Předplatné spravujte ve svém účtu.</string>
+    <string name="site_payment_error_network">Nelze se připojit. Zkontrolujte své internetové připojení a zkuste to znovu.</string>
     <string name="site_payment_error_plan_unavailable">Tento tarif teď není k dispozici. Zkuste to později.</string>
     <string name="site_save_your_seedphrase">Uložte si seedphrase</string>
     <string name="site_sub_cancel">Zrušit předplatné</string>
@@ -1713,6 +1713,7 @@
     <string name="switch_account_details">Chcete se odpojit od %1$s a změnit účet?</string>
     <string name="sync_device_location_with_oldest_provider">Synchronizovat polohu zařízení s nejdéle připojeným poskytovatelem</string>
     <string name="sync_device_location_with_provider">Synchronizovat polohu zařízení s poskytovatelem</string>
+    <string name="system_stop_notice">VPN zastavil Android</string>
     <string name="tao_amount_linux">%1$s TAO</string>
     <string name="tap_to_connect">Klepnout pro připojení</string>
     <string name="tap_to_refetch">Klepněte pro pokus o načtení polohy.</string>

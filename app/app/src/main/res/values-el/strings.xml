@@ -974,7 +974,6 @@
     <string name="kill_switch_exception_smtp_detail">Όσο το VPN είναι συνδεδεμένο, το IPv6 δρομολογείται μέσω του URnetwork όπως και το IPv4. Το εξερχόμενο SMTP στη θύρα TCP 25 παρακάμπτει το VPN, ακόμη και όταν το Kill switch είναι ενεργό, κάτι που μπορεί να εκθέσει την τοπική δημόσια IP σας σε αυτούς τους διακομιστές αλληλογραφίας. Το SMTP στις θύρες 465 και 587 μένει μέσα στο VPN και πρέπει να δημιουργήσει TLS.</string>
     <string name="kill_switch_exception_unrecognized_encrypted">Όταν το Kill switch είναι ανενεργό, η κίνηση που οι κανόνες ασφαλείας του URnetwork κρατούν εκτός δικτύου, όπως μη αναγνωρισμένα κρυπτογραφημένα πρωτόκολλα, παρακάμπτει το VPN και χρησιμοποιεί την τοπική δημόσια IP σας. Με το Kill switch ενεργό, αυτή η κίνηση αποκλείεται.</string>
     <string name="kill_switch_notice">Το Kill switch είναι ενεργό</string>
-    <string name="system_stop_notice">Το VPN σταμάτησε από το Android</string>
     <string name="launch">Εκκίνηση</string>
     <string name="leaderboard">Πίνακας κατάταξης</string>
     <string name="leaderboard_description">Ο πίνακας κατάταξης είναι το άθροισμα των τελευταίων 4 πληρωμών. Ενημερώνεται κάθε κύκλο πληρωμής.</string>
@@ -1594,6 +1593,7 @@
     <string name="site_app_phone">Τηλέφωνο</string>
     <string name="site_app_providers">Πάροχοι</string>
     <string name="site_payment_error_already_subscribed">Έχετε ήδη Pro, οπότε δεν έγινε καμία χρέωση. Διαχειριστείτε τη συνδρομή σας από τον λογαριασμό σας.</string>
+    <string name="site_payment_error_network">Δεν είναι δυνατή η σύνδεση. Ελέγξτε τη σύνδεση στο διαδίκτυο και δοκιμάστε ξανά.</string>
     <string name="site_payment_error_plan_unavailable">Αυτό το πρόγραμμα δεν είναι διαθέσιμο αυτή τη στιγμή. Δοκιμάστε ξανά αργότερα.</string>
     <string name="site_save_your_seedphrase">Αποθηκεύστε τη seedphrase σας</string>
     <string name="site_sub_cancel">Ακύρωση συνδρομής</string>
@@ -1713,6 +1713,7 @@
     <string name="switch_account_details">Θέλετε να αποσυνδεθείτε από το %1$s και να αλλάξετε λογαριασμούς;</string>
     <string name="sync_device_location_with_oldest_provider">Συγχρονισμός τοποθεσίας συσκευής με τον παλαιότερο συνδεδεμένο πάροχο</string>
     <string name="sync_device_location_with_provider">Συγχρονισμός τοποθεσίας συσκευής με τον πάροχο</string>
+    <string name="system_stop_notice">Το VPN σταμάτησε από το Android</string>
     <string name="tao_amount_linux">%1$s TAO</string>
     <string name="tap_to_connect">Πατήστε για σύνδεση</string>
     <string name="tap_to_refetch">Πατήστε για να προσπαθήσετε να εντοπίσετε την τοποθεσία.</string>

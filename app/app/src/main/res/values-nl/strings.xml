@@ -974,7 +974,6 @@
     <string name="kill_switch_exception_smtp_detail">Terwijl de VPN verbonden is, wordt IPv6 net als IPv4 via URnetwork gerouteerd. Uitgaande SMTP op TCP-poort 25 gaat buiten de VPN om, zelfs als de Kill switch aan staat, waardoor je lokale openbare IP zichtbaar kan worden voor die mailservers. SMTP op poort 465 en 587 blijft in de VPN en moet TLS opzetten.</string>
     <string name="kill_switch_exception_unrecognized_encrypted">Als de Kill switch uit staat, gaat verkeer dat de veiligheidsregels van URnetwork van het netwerk weren, zoals niet-herkende versleutelde protocollen, buiten de VPN om en gebruikt het je lokale openbare IP. Met de Kill switch aan wordt dat verkeer geblokkeerd.</string>
     <string name="kill_switch_notice">Kill switch staat aan</string>
-    <string name="system_stop_notice">VPN gestopt door Android</string>
     <string name="launch">Starten</string>
     <string name="leaderboard">Scorebord</string>
     <string name="leaderboard_description">Het scorebord toont de som van de laatste 4 betalingen. Deze wordt elke betalingscyclus bijgewerkt.</string>
@@ -1594,6 +1593,7 @@
     <string name="site_app_phone">Telefoon</string>
     <string name="site_app_providers">Providers</string>
     <string name="site_payment_error_already_subscribed">Je hebt al Pro, dus er is niets in rekening gebracht. Beheer je abonnement via je account.</string>
+    <string name="site_payment_error_network">Kan geen verbinding maken. Controleer je internetverbinding en probeer het opnieuw.</string>
     <string name="site_payment_error_plan_unavailable">Dit abonnement is nu niet beschikbaar. Probeer het later opnieuw.</string>
     <string name="site_save_your_seedphrase">Bewaar je seedphrase</string>
     <string name="site_sub_cancel">Abonnement opzeggen</string>
@@ -1713,6 +1713,7 @@
     <string name="switch_account_details">Wil je de verbinding met %1$s verbreken en van account wisselen?</string>
     <string name="sync_device_location_with_oldest_provider">Apparaatlocatie synchroniseren met de langst verbonden provider</string>
     <string name="sync_device_location_with_provider">Apparaatlocatie synchroniseren met de provider</string>
+    <string name="system_stop_notice">VPN gestopt door Android</string>
     <string name="tao_amount_linux">%1$s TAO</string>
     <string name="tap_to_connect">Tik om te verbinden</string>
     <string name="tap_to_refetch">Tik om te proberen de locatie op te halen.</string>

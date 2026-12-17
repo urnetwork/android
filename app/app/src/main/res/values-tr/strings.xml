@@ -974,7 +974,6 @@
     <string name="kill_switch_exception_smtp_detail">VPN bağlıyken IPv6 trafiği de IPv4 gibi URnetwork üzerinden yönlendirilir. TCP 25 portu üzerinden giden SMTP trafiği, Kill switch açık olsa bile VPN\'in dışından geçer; bu da yerel genel IP adresinizin söz konusu e-posta sunucuları tarafından görülmesine yol açabilir. 465 ve 587 portlarındaki SMTP trafiği VPN içinde kalır ve TLS bağlantısı kurmak zorundadır.</string>
     <string name="kill_switch_exception_unrecognized_encrypted">Kill switch kapalıyken, tanınmayan şifreli protokoller gibi URnetwork\'ün güvenlik kurallarının ağdan uzak tuttuğu trafik VPN\'in dışından geçer ve yerel genel IP adresinizi kullanır. Kill switch açıkken bu trafik engellenir.</string>
     <string name="kill_switch_notice">Kill switch açık</string>
-    <string name="system_stop_notice">VPN Android tarafından durduruldu</string>
     <string name="launch">Başlat</string>
     <string name="leaderboard">Lider tablosu</string>
     <string name="leaderboard_description">Lider tablosu, son 4 ödemenin toplamını gösterir. Her ödeme döngüsünde güncellenir.</string>
@@ -1594,6 +1593,7 @@
     <string name="site_app_phone">Telefon</string>
     <string name="site_app_providers">Sağlayıcılar</string>
     <string name="site_payment_error_already_subscribed">Zaten Pro aboneliğiniz var, bu nedenle herhangi bir ücret alınmadı. Aboneliğinizi hesabınızdan yönetin.</string>
+    <string name="site_payment_error_network">Bağlanılamıyor. İnternet bağlantınızı kontrol edip tekrar deneyin.</string>
     <string name="site_payment_error_plan_unavailable">Bu plan şu anda kullanılamıyor. Daha sonra tekrar deneyin.</string>
     <string name="site_save_your_seedphrase">Kurtarma ifadenizi kaydedin</string>
     <string name="site_sub_cancel">Aboneliği iptal et</string>
@@ -1713,6 +1713,7 @@
     <string name="switch_account_details">%1$s ağıyla bağlantıyı kesip hesap değiştirmek istiyor musunuz?</string>
     <string name="sync_device_location_with_oldest_provider">Cihaz konumunu en uzun süredir bağlı sağlayıcıyla eşitle</string>
     <string name="sync_device_location_with_provider">Cihaz konumunu sağlayıcıyla eşitle</string>
+    <string name="system_stop_notice">VPN Android tarafından durduruldu</string>
     <string name="tao_amount_linux">%1$s TAO</string>
     <string name="tap_to_connect">Bağlanmak için dokunun</string>
     <string name="tap_to_refetch">Konumu yeniden almayı denemek için dokunun.</string>

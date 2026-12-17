@@ -981,7 +981,6 @@
     <string name="kill_switch_exception_smtp_detail">While the VPN is connected, IPv6 is routed through URnetwork like IPv4. Outbound SMTP on TCP port 25 bypasses the VPN, even when the kill switch is on, which may expose your local public IP to those mail servers. SMTP on ports 465 and 587 stays in the VPN and must establish TLS.</string>
     <string name="kill_switch_exception_unrecognized_encrypted">When the kill switch is off, traffic that URnetwork safety rules keep off the network, such as unrecognized encrypted protocols, bypasses the VPN and uses your local public IP. With the kill switch on, that traffic is blocked.</string>
     <string name="kill_switch_notice">Kill switch is on</string>
-    <string name="system_stop_notice">VPN stopped by Android</string>
     <string name="launch">Launch</string>
     <string name="leaderboard">Leaderboard</string>
     <string name="leaderboard_description">The leaderboard is the sum of the last 4 payments. It is updated each payment cycle.</string>
@@ -1609,6 +1608,7 @@
     <string name="site_app_phone">Phone</string>
     <string name="site_app_providers">Providers</string>
     <string name="site_payment_error_already_subscribed">You already have Pro, so nothing was charged. Manage your subscription from your account.</string>
+    <string name="site_payment_error_network">Could not connect. Check your internet connection and try again.</string>
     <string name="site_payment_error_plan_unavailable">This plan is not available right now. Try again later.</string>
     <string name="site_save_your_seedphrase">Save Your Seedphrase</string>
     <string name="site_sub_cancel">Cancel subscription</string>
@@ -1732,6 +1732,7 @@
     <string name="switch_account_details">Do you want to disconnect from %1$s and switch accounts?</string>
     <string name="sync_device_location_with_oldest_provider">Sync device location with oldest provider</string>
     <string name="sync_device_location_with_provider">Sync device location with provider</string>
+    <string name="system_stop_notice">VPN stopped by Android</string>
     <string name="tao_amount_linux">%1$s TAO</string>
     <string name="tap_to_connect">Tap to connect</string>
     <string name="tap_to_refetch">Tap to try and fetch location.</string>
