@@ -145,7 +145,7 @@ func TestSignInErrorWordsSharedScreens(t *testing.T) {
 			// the verify step words the sdk's kind (test-verify-refusal-kind_test.go)
 			wants: []string{
 				"verifyFailureMessage(",
-				"Sdk.verifyRefusalKindFor(",
+				"Sdk.verifyRefusalKindForError(",
 			},
 			raws: []string{"verifyError = err.message"},
 		},
