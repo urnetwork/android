@@ -123,11 +123,13 @@ private class ComputePlayStore(
                     UpgradeEntry.Checkout -> Unit
                     UpgradeEntry.AddSignInMethod -> {
                         balance.guestSignInRequired()
-                        return@withContext result.complete(BillingResponseCode.USER_CANCELED to null)
+                        result.complete(BillingResponseCode.USER_CANCELED to null)
+                        return@withContext
                     }
                     UpgradeEntry.WaitForGuestStatus -> {
                         balance.refreshSubscriptionBalance()
-                        return@withContext result.complete(BillingResponseCode.USER_CANCELED to null)
+                        result.complete(BillingResponseCode.USER_CANCELED to null)
+                        return@withContext
                     }
                 }
                 val status = client.launchBillingFlow(activity, params)

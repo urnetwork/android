@@ -29,7 +29,7 @@ import kotlinx.serialization.decodeFromString
 
 /** The signed-in shell owns the sheets. The intro graph never instantiates this controller. */
 @HiltViewModel
-class ComputePlanViewModel @Inject constructor(
+internal class ComputePlanViewModel @Inject constructor(
     @ApplicationContext private val app: Context,
     private val gate: SidecarAppGate,
     private val host: SidecarHost,
