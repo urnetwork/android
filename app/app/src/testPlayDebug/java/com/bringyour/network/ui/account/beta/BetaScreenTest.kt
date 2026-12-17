@@ -314,7 +314,7 @@ class BetaScreenTest {
         val access = BetaAccess(testChannel = true, sdk = sdk, gate = gate, post = { it() })
         val viewModel = BetaViewModel(access)
         var planReads = 0
-        access.planRead(EarlyAccessState(EarlyAccessView.ADMITTED))
+        access.beginPlanRead()?.invoke(EarlyAccessState(EarlyAccessView.ADMITTED))
         sdk.availability.removeAt(0)(true)
         assertTrue("on for a member", gate.open.value)
 
@@ -350,7 +350,7 @@ class BetaScreenTest {
         val access = BetaAccess(testChannel = false, sdk = sdk, gate = gate, post = { it() })
         // whatever the plan says, the production build reads none of it
         for (view in EarlyAccessView.entries) {
-            access.planRead(EarlyAccessState(view))
+            access.beginPlanRead()?.invoke(EarlyAccessState(view))
         }
         val viewModel = BetaViewModel(access)
         var back = 0

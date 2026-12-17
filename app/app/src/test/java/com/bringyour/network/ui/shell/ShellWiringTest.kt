@@ -182,10 +182,12 @@ class ShellWiringTest {
     @Test
     fun theDeveloperSwitchIsADebugBuildsAlone() {
         val developer = source("ui/settings/DeveloperScreen.kt")
-        assertTrue(developer.contains("if (BuildConfig.DEBUG) {\n        SidecarShellSetting("))
+        assertTrue(developer.contains("if (BetaChannel.developerShellAllowed) {\n        SidecarShellSetting("))
         assertTrue(developer.contains("setOn = developerViewModel.setSidecarShell,"))
         val gate = source("sidecar/SidecarAppGate.kt")
-        assertTrue(gate.contains("developerSwitchAllowed = BuildConfig.DEBUG,"))
+        assertTrue(gate.contains("developerSwitchAllowed = BetaChannel.developerShellAllowed,"))
+        val beta = source("ui/account/beta/BetaAccess.kt")
+        assertTrue(beta.contains("get() = BuildConfig.DEBUG && !testChannel"))
     }
 
     @Test

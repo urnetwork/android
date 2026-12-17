@@ -36,10 +36,9 @@ data class BetaStatus(
  *
  * A read for a network other than the signed-in one is dropped, and a new
  * sign-in starts from nothing, so one account's admission never opens
- * another's. An availability answer is read once per admission and kept
- * until the plan stops saying admitted, the network changes, or the account
- * asks or leaves; a failed read is no answer, so Burner and Bot stay off
- * until a later read answers (fail closed).
+ * another's. Each admitted plan read refreshes
+ * availability, so a change in the server's rollout takes effect even if
+ * the account remains admitted. A failed read closes the gate.
  *
  * Main-thread confined; no clock and no thread of its own.
  */
@@ -82,6 +81,7 @@ class BetaMembership(
         plan = state
         if (!state.isAdmitted) {
             available = null
+            availabilityInFlight = false
         }
         publish()
         return wantsAvailability()
@@ -89,7 +89,11 @@ class BetaMembership(
 
     /** The account asked or left: the next admission reads availability again. */
     fun membershipChanged() {
+        // Stay on Account › Beta for the confirming plan read. Nothing of
+        // the old admission (especially its links) can remain on the card.
+        plan = EarlyAccessState(EarlyAccessView.REQUEST)
         available = null
+        availabilityInFlight = false
         publish()
     }
 
@@ -121,10 +125,12 @@ class BetaMembership(
             return
         }
         availabilityInFlight = false
+        available = null
+        publish()
     }
 
     private fun wantsAvailability(): Boolean =
-        testChannel && networkId != null && plan.isAdmitted && available == null && !availabilityInFlight
+        testChannel && networkId != null && plan.isAdmitted && !availabilityInFlight
 
     private fun publish() {
         if (!testChannel || networkId == null) {

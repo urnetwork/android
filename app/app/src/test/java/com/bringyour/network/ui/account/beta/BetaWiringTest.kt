@@ -68,6 +68,11 @@ class BetaWiringTest {
     }
 
     @Test
+    fun theDeveloperSwitchCannotBypassBetaAdmission() {
+        assertEquals(BuildConfig.DEBUG && !BuildConfig.URNETWORK_BETA_TEST_CHANNEL, BetaChannel.developerShellAllowed)
+    }
+
+    @Test
     fun onlyBetaChannelReadsTheSwitch() {
         val readers = mainSources().filter { it.readText().contains("URNETWORK_BETA_TEST_CHANNEL") }
         assertEquals(listOf("BetaAccess.kt"), readers.map { it.name })
@@ -85,13 +90,12 @@ class BetaWiringTest {
 
     @Test
     fun thePlanReadFeedsTheDecisionAndTheGateFollowsIt() {
-        val host = source("ui/MainNavHost.kt")
-        assertTrue(host.contains("LaunchedEffect(balanceAnswer, isGuestForBeta) {\n        mainNavViewModel.betaPlanAnswered(balanceAnswer, isGuestForBeta)"))
+        val balance = source("ui/shared/viewmodels/SubscriptionBalanceViewModel.kt")
+        val dispatch = between(balance, "val fetchSubscriptionBalance:", "api.subscriptionBalanceForStorefront(")
+        assertTrue(dispatch.contains("val betaRead = betaAccess.beginPlanRead()"))
+        assertTrue(balance.contains("if (betaRead != null && device === deviceManager.device)"))
+        assertTrue(balance.contains("betaRead(SdkBetaSdk.earlyAccessFromPlan(result,"))
         val nav = source("ui/MainNavViewModel.kt")
-        val answered = between(nav, "fun betaPlanAnswered(", "\n    }\n")
-        // a production build reads nothing of it
-        assertTrue(answered.contains("if (!betaAccess.testChannel || answer == null) {"))
-        assertTrue(answered.contains("betaAccess.planRead(SdkBetaSdk.earlyAccessFromPlan(answer.result, guest))"))
         assertTrue(nav.contains("val betaPreview: StateFlow<Boolean> = betaAccess.status"))
         val access = source("ui/account/beta/BetaAccess.kt")
         assertTrue(access.contains("gate.setBetaMember(status.value.member)"))

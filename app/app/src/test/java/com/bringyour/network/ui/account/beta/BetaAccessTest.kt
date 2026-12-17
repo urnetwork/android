@@ -70,7 +70,7 @@ class BetaAccessTest {
     private val admitted = EarlyAccessState(EarlyAccessView.ADMITTED, testflightUrl = "https://testflight.example/join/abc")
 
     private fun member(access: BetaAccess) {
-        access.planRead(admitted)
+        access.beginPlanRead()?.invoke(admitted)
         assertEquals(1, sdk.availabilityReads.size)
         sdk.availabilityReads.removeAt(0)(true)
     }
@@ -79,7 +79,7 @@ class BetaAccessTest {
     fun aNonMembersBurnerAndBotStayOff() {
         val access = access()
         for (state in listOf(request, waiting, EarlyAccessState(EarlyAccessView.GUEST))) {
-            access.planRead(state)
+            access.beginPlanRead()?.invoke(state)
             assertFalse(gate.open.value)
             assertFalse(access.status.value.member)
             assertTrue(access.status.value.preview)
@@ -100,23 +100,28 @@ class BetaAccessTest {
     @Test
     fun anAdmittedAccountTheServerDoesNotServeStaysOff() {
         val access = access()
-        access.planRead(admitted)
+        access.beginPlanRead()?.invoke(admitted)
         sdk.availabilityReads.removeAt(0)(false)
         assertFalse(gate.open.value)
 
-        access.planRead(admitted)
-        assertTrue("an answer is kept", sdk.availabilityReads.isEmpty())
+        access.beginPlanRead()?.invoke(admitted)
+        assertEquals(1, sdk.availabilityReads.size)
+        sdk.availabilityReads.removeAt(0)(true)
+        assertTrue(gate.open.value)
+        access.beginPlanRead()?.invoke(admitted)
+        sdk.availabilityReads.removeAt(0)(null)
+        assertFalse(gate.open.value)
     }
 
     @Test
     fun aFailedAvailabilityReadIsNoAnswer() {
         val access = access()
-        access.planRead(admitted)
+        access.beginPlanRead()?.invoke(admitted)
         sdk.availabilityReads.removeAt(0)(null)
         assertFalse(gate.open.value)
 
         // asked again at the next plan read
-        access.planRead(admitted)
+        access.beginPlanRead()?.invoke(admitted)
         assertEquals(1, sdk.availabilityReads.size)
         sdk.availabilityReads.removeAt(0)(true)
         assertTrue(gate.open.value)
@@ -142,7 +147,7 @@ class BetaAccessTest {
         assertTrue(sdk.requests.isEmpty())
 
         // the next plan read shows the request card again
-        access.planRead(request)
+        access.beginPlanRead()?.invoke(request)
         assertFalse(gate.open.value)
         assertEquals(EarlyAccessView.REQUEST, access.status.value.state.view)
     }
@@ -150,7 +155,7 @@ class BetaAccessTest {
     @Test
     fun leavingTheWaitlistSaysSo() {
         val access = access()
-        access.planRead(waiting)
+        access.beginPlanRead()?.invoke(waiting)
 
         assertTrue(access.leave {})
         sdk.leaves.removeAt(0)(BetaCallResult.TAKEN)
@@ -173,10 +178,10 @@ class BetaAccessTest {
     @Test
     fun thereIsNothingToLeaveOrAskOutOfState() {
         val access = access()
-        access.planRead(request)
+        access.beginPlanRead()?.invoke(request)
         assertFalse(access.leave {})
 
-        access.planRead(waiting)
+        access.beginPlanRead()?.invoke(waiting)
         assertFalse(access.request {})
 
         assertTrue(sdk.leaves.isEmpty())
@@ -187,7 +192,7 @@ class BetaAccessTest {
     @Test
     fun requestBetaSendsTheRequestedEventThenTheCall() {
         val access = access()
-        access.planRead(request)
+        access.beginPlanRead()?.invoke(request)
         var answered: BetaCallResult? = null
 
         assertTrue(access.request { answered = it })
@@ -236,7 +241,7 @@ class BetaAccessTest {
     fun theFirstPlanReadFindsTheAccountItIsFor() {
         // the network is followed at construction, before any plan read
         val access = access()
-        access.planRead(request)
+        access.beginPlanRead()?.invoke(request)
         assertEquals(EarlyAccessView.REQUEST, access.status.value.state.view)
     }
 
@@ -246,7 +251,7 @@ class BetaAccessTest {
 
         assertEquals(null, sdk.network)
         for (state in listOf(request, waiting, admitted)) {
-            access.planRead(state)
+            access.beginPlanRead()?.invoke(state)
             assertEquals(BetaStatus.NONE, access.status.value)
         }
         access.cardShown()
@@ -260,5 +265,65 @@ class BetaAccessTest {
         assertTrue(sdk.leaves.isEmpty())
         assertTrue(sdk.events.isEmpty())
         assertEquals(0, store.touched)
+    }
+
+    @Test
+    fun aLeaveDropsTheMembersLinksAndAnyLateAvailabilityAnswer() {
+        val access = access()
+        access.beginPlanRead()?.invoke(admitted)
+        val stale = sdk.availabilityReads.removeAt(0)
+        assertTrue(access.leave {})
+        sdk.leaves.removeAt(0)(BetaCallResult.TAKEN)
+        stale(true)
+        assertFalse(gate.open.value)
+        assertFalse(access.status.value.state.isAdmitted)
+        assertEquals("", access.status.value.state.testflightUrl)
+    }
+
+    @Test
+    fun anotherSignInCannotActOnAnAnswerFromTheOldOne() {
+        val access = access()
+        member(access)
+        var calls = 0
+        assertTrue(access.leave { calls += 1 })
+        sdk.network!!(null)
+        sdk.network!!("n1")
+        member(access)
+        sdk.leaves.removeAt(0)(BetaCallResult.TAKEN)
+        assertTrue(gate.open.value)
+        assertTrue(sdk.events.isEmpty())
+        assertEquals(0, calls)
+    }
+
+    @Test
+    fun anOldAvailabilityAnswerCannotOpenANewSignInOfTheSameNetwork() {
+        val access = access()
+        access.beginPlanRead()?.invoke(admitted)
+        val stale = sdk.availabilityReads.removeAt(0)
+        sdk.network!!(null)
+        sdk.network!!("n1")
+        access.beginPlanRead()?.invoke(admitted)
+        stale(true)
+        assertFalse(gate.open.value)
+        sdk.availabilityReads.removeAt(0)(true)
+        assertTrue(gate.open.value)
+    }
+
+    @Test
+    fun aStaleBalanceAnswerNeverShowsLinksOrOpensTheGate() {
+        val access = access()
+        val old = access.beginPlanRead()!!
+        sdk.network!!("n2")
+        old(admitted)
+        assertEquals(BetaStatus.NONE, access.status.value)
+        assertTrue(sdk.availabilityReads.isEmpty())
+        member(access)
+        val beforeLeave = access.beginPlanRead()!!
+        access.leave {}
+        sdk.leaves.removeAt(0)(BetaCallResult.TAKEN)
+        beforeLeave(admitted)
+        assertEquals(EarlyAccessView.REQUEST, access.status.value.state.view)
+        assertTrue(sdk.availabilityReads.isEmpty())
+        assertFalse(gate.open.value)
     }
 }

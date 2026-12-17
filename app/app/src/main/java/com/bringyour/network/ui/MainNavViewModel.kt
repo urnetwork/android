@@ -8,8 +8,6 @@ import com.bringyour.network.DeviceManager
 import com.bringyour.network.R
 import com.bringyour.network.sidecar.SidecarAppGate
 import com.bringyour.network.ui.account.beta.BetaAccess
-import com.bringyour.network.ui.account.beta.SdkBetaSdk
-import com.bringyour.network.ui.shared.viewmodels.BalanceAnswer
 import com.bringyour.network.ui.shell.MigrationBar
 import com.bringyour.network.ui.shell.StorageBarSource
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -41,18 +39,6 @@ class MainNavViewModel @Inject constructor(
     val betaPreview: StateFlow<Boolean> = betaAccess.status
         .map { it.preview }
         .stateIn(viewModelScope, SharingStarted.Eagerly, betaAccess.status.value.preview)
-
-    /**
-     * A plan read answered: its `early_access.sidecar` through the sdk's beta
-     * snapshot, for the beta's decision. A production build reads nothing of
-     * it (Q15).
-     */
-    fun betaPlanAnswered(answer: BalanceAnswer?, guest: Boolean) {
-        if (!betaAccess.testChannel || answer == null) {
-            return
-        }
-        betaAccess.planRead(SdkBetaSdk.earlyAccessFromPlan(answer.result, guest))
-    }
 
     // the migration bar (ST1) the shell shows above each tab's content
     val migrationBar: StateFlow<MigrationBar> = storageBarSource.bar

@@ -18,6 +18,8 @@ import com.bringyour.network.ForegroundPollingResume
 import com.bringyour.network.ForegroundPollingSession
 import com.bringyour.network.JwtManager
 import com.bringyour.network.ui.account.GuestAccount
+import com.bringyour.network.ui.account.beta.BetaAccess
+import com.bringyour.network.ui.account.beta.SdkBetaSdk
 import com.bringyour.network.ui.upgrade.CRYPTO_PAY_SUPPORTED
 import com.bringyour.network.ui.upgrade.PastDueRenewal
 import com.bringyour.network.ui.upgrade.PaymentFailedSnapshot
@@ -57,6 +59,7 @@ import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
@@ -78,6 +81,7 @@ class SubscriptionBalanceViewModel @Inject constructor(
     // the low-data and Pro-ending alerts (owner D4): this view model hands
     // them the details of a Pro plan (proDetailsRead)
     private val dataPlanAlerts: com.bringyour.network.DataPlanAlerts,
+    private val betaAccess: BetaAccess,
 ): ViewModel(), DefaultLifecycleObserver {
 
     // the store the plan rows describe (planStore): the current subscription's,
@@ -866,6 +870,9 @@ class SubscriptionBalanceViewModel @Inject constructor(
                 isRefreshingSubscriptionBalance = false
             } else {
 
+                // Capture the sign-in at dispatch, before the response can be
+                // held by the UI and replayed across accounts.
+                val betaRead = betaAccess.beginPlanRead()
                 api.subscriptionBalanceForStorefront(storefrontCountry ?: "", SubscriptionBalanceCallback { result, err ->
 
                     viewModelScope.launch {
@@ -948,6 +955,9 @@ class SubscriptionBalanceViewModel @Inject constructor(
                             result.experiments?.let { _experiments.value = ExperimentAssignments(it) }
                             _balanceAnswer.value = BalanceAnswer(result)
                             balanceAnswerDevice = device
+                            if (betaRead != null && device === deviceManager.device) {
+                                betaRead(SdkBetaSdk.earlyAccessFromPlan(result, deviceManager.jwtFlow.value?.guestMode == true))
+                            }
 
                             // every balance read goes to the subscription state of the
                             // device it was read from (SubscriptionStateTracker.UpdateBalance)
@@ -999,6 +1009,14 @@ class SubscriptionBalanceViewModel @Inject constructor(
 
         }
 
+    }
+
+    /** A read started before a request or leave cannot confirm its outcome. */
+    val refreshAfterBetaChange: () -> Unit = {
+        viewModelScope.launch {
+            isLoading.first { !it }
+            fetchSubscriptionBalance()
+        }
     }
 
     private val isSupporterWithBalance: () -> Boolean = {

@@ -2,7 +2,7 @@ package com.bringyour.network.sidecar
 
 import android.content.Context
 import androidx.core.content.edit
-import com.bringyour.network.BuildConfig
+import com.bringyour.network.ui.account.beta.BetaChannel
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -31,7 +31,7 @@ interface SidecarGateStore {
  * shell of DESIGN-UI.md (Connect, Burner, Bot, Support, Account).
  *
  * Off by default. The Developer screen's switch opens it, only in a build
- * that allows the switch ([developerSwitchAllowed], BuildConfig.DEBUG): a
+ * that allows the switch ([developerSwitchAllowed], a debug build outside beta testing): a
  * release build reads the switch as off whatever its stored position. The
  * other opener is the Burner and Bot beta ([setBetaMember],
  * ui/account/beta/BetaAccess): in the Play testing build alone, while the
@@ -53,7 +53,7 @@ class SidecarAppGate(
     constructor(
         @ApplicationContext context: Context,
     ) : this(
-        developerSwitchAllowed = BuildConfig.DEBUG,
+        developerSwitchAllowed = BetaChannel.developerShellAllowed,
         store = PreferencesSidecarGateStore(context),
     )
 

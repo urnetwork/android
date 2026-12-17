@@ -55,6 +55,10 @@ object BetaChannel {
     /** On only in the Play testing build the owner's release step makes; off in every production build (Q15). */
     val testChannel: Boolean
         get() = BuildConfig.URNETWORK_BETA_TEST_CHANNEL
+
+    /** A debug Play testing build also needs server admission. */
+    val developerShellAllowed: Boolean
+        get() = BuildConfig.DEBUG && !testChannel
 }
 
 /**
@@ -94,6 +98,12 @@ class BetaAccess(
     // the signed-in network as last followed
     private var networkId: String? = null
 
+    // Each sign-in and successful action starts a new set of reads. Replies
+    // from the previous set cannot expose links or reopen the gate.
+    private var signIn = Any()
+    private var planEpoch = Any()
+    private var availabilityEpoch = Any()
+
     init {
         // a production build follows nothing and asks nothing
         if (testChannel) {
@@ -102,21 +112,29 @@ class BetaAccess(
     }
 
     private fun accountChanged(id: String?) {
+        if (networkId == id) return
+        signIn = Any()
+        planEpoch = Any()
+        availabilityEpoch = Any()
         networkId = id
         membership.accountChanged(id)
         settle()
     }
 
-    /**
-     * A plan read's `early_access.sidecar` for the signed-in account. Main
-     * thread.
-     */
-    fun planRead(state: EarlyAccessState) {
-        val id = networkId ?: return
-        if (membership.planRead(id, state)) {
-            readAvailability(id)
+    /** Capture the owner before a balance read. Production follows no plan. */
+    fun beginPlanRead(): ((EarlyAccessState) -> Unit)? {
+        if (!testChannel) return null
+        val id = networkId ?: return null
+        val epoch = planEpoch
+        return { state ->
+            if (planEpoch === epoch) {
+                if (!state.isAdmitted) availabilityEpoch = Any()
+                if (membership.planRead(id, state)) {
+                    readAvailability(id)
+                }
+                settle()
+            }
         }
-        settle()
     }
 
     /**
@@ -128,8 +146,13 @@ class BetaAccess(
         if (status.value.state.view != EarlyAccessView.REQUEST) {
             return false
         }
+        val owner = signIn
         sdk.send(BetaEvent.Requested)
-        sdk.request { result -> post { answered(result, onAnswer) } }
+        sdk.request { result ->
+            post {
+                if (signIn === owner) answered(result, onAnswer)
+            }
+        }
         return true
     }
 
@@ -144,9 +167,11 @@ class BetaAccess(
         if (!state.isAdmitted && !state.isWaitlisted) {
             return false
         }
+        val owner = signIn
         val fromBeta = state.isAdmitted
         sdk.leave { result ->
             post {
+                if (signIn !== owner) return@post
                 if (result == BetaCallResult.TAKEN) {
                     sdk.send(BetaEvent.Left(fromBeta = fromBeta))
                 }
@@ -173,6 +198,8 @@ class BetaAccess(
 
     private fun answered(result: BetaCallResult, onAnswer: (BetaCallResult) -> Unit) {
         if (result == BetaCallResult.TAKEN) {
+            planEpoch = Any()
+            availabilityEpoch = Any()
             membership.membershipChanged()
             settle()
         }
@@ -183,8 +210,10 @@ class BetaAccess(
         if (!membership.startAvailabilityRead()) {
             return
         }
+        val epoch = availabilityEpoch
         sdk.readAvailability { available ->
             post {
+                if (availabilityEpoch !== epoch) return@post
                 if (available == null) {
                     membership.availabilityFailed(id)
                 } else {

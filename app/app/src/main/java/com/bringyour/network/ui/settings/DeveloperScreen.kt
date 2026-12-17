@@ -44,6 +44,7 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.navigation.NavController
 import com.bringyour.network.R
 import com.bringyour.network.BuildConfig
+import com.bringyour.network.ui.account.beta.BetaChannel
 import com.bringyour.network.ui.wallet.EarningsDebugFlags
 import com.bringyour.network.sidecar.SidecarHostDetail
 import com.bringyour.network.sidecar.SidecarHostState
@@ -185,7 +186,7 @@ private fun DeveloperContent(developerViewModel: DeveloperViewModel) {
     // core's own state and reason, and this sidecar's id. A release build has
     // no switch and keeps the gate closed (SidecarAppGate), so it runs no
     // sidecar to show
-    if (BuildConfig.DEBUG) {
+    if (BetaChannel.developerShellAllowed) {
         SidecarShellSetting(
             on = developerViewModel.sidecarShell.collectAsState().value,
             setOn = developerViewModel.setSidecarShell,

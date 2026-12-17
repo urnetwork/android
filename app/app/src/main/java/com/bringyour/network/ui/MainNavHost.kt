@@ -504,13 +504,6 @@ private fun MainNavHostContent(
         }
     }
 
-    // each plan read carries the Burner and Bot beta's state (early_access,
-    // no push: Q9); a production build reads nothing of it (MainNavViewModel)
-    val balanceAnswer by subscriptionBalanceViewModel.balanceAnswer.collectAsState()
-    val isGuestForBeta by subscriptionBalanceViewModel.isGuestNetwork.collectAsState()
-    LaunchedEffect(balanceAnswer, isGuestForBeta) {
-        mainNavViewModel.betaPlanAnswered(balanceAnswer, isGuestForBeta)
-    }
 
     /**
      * A Home Screen widget tap asked for a screen (MainApplication.widgetRoute,
@@ -1982,7 +1975,7 @@ fun MainNavContent(
                 BetaExplainerScreen(
                     area = BetaArea.BURNER,
                     viewModel = betaViewModel,
-                    readPlan = subscriptionBalanceViewModel.fetchSubscriptionBalance,
+                    readPlan = subscriptionBalanceViewModel.refreshAfterBetaChange,
                     openCreateAccount = { navController.navigate(Route.GuestConversion) },
                 )
             }
@@ -1993,7 +1986,7 @@ fun MainNavContent(
                 BetaExplainerScreen(
                     area = BetaArea.BOT,
                     viewModel = betaViewModel,
-                    readPlan = subscriptionBalanceViewModel.fetchSubscriptionBalance,
+                    readPlan = subscriptionBalanceViewModel.refreshAfterBetaChange,
                     openCreateAccount = { navController.navigate(Route.GuestConversion) },
                 )
             }
@@ -2374,7 +2367,7 @@ fun MainNavContent(
                     BetaScreen(
                         viewModel = betaViewModel,
                         networkName = subscriptionBalanceViewModel.planAccountName.collectAsState().value,
-                        readPlan = subscriptionBalanceViewModel.fetchSubscriptionBalance,
+                        readPlan = subscriptionBalanceViewModel.refreshAfterBetaChange,
                         openSupport = openSupport,
                         openCreateAccount = { navController.navigate(Route.GuestConversion) },
                         onBack = { navController.popBackStack() },

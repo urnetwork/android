@@ -57,9 +57,12 @@ class BetaMembershipTest {
 
         assertTrue(membership.status.value.member)
         assertFalse(membership.status.value.preview)
-        // the next plan read keeps the answer and reads nothing more
-        assertFalse(membership.planRead("n1", admitted))
+        // keep the gate stable during the read, then honor a revoked rollout
+        assertTrue(membership.planRead("n1", admitted))
         assertTrue(membership.status.value.member)
+        assertTrue(membership.startAvailabilityRead())
+        membership.availabilityRead("n1", false)
+        assertFalse(membership.status.value.member)
     }
 
     @Test
