@@ -481,8 +481,8 @@ class SidecarSearchHostTest {
         assertTrue(initialize.indexOf("sidecarHost.start()") < initialize.indexOf("sidecarSearchHost.start()"))
         // a screen never sees the window's Sidecar
         val sdkHost = source("sidecar/SdkSidecarHost.kt")
-        assertTrue(sdkHost.contains("onWindowSessionChanged = { session -> windowSidecarFlow.value = (session as? SdkSidecarSession)?.sidecar },"))
-        assertTrue(sdkHost.contains("internal val windowSidecar: StateFlow<Sidecar?>"))
+        assertTrue(sdkHost.contains("onWindowSessionChanged = { session -> windowSession.value = session as? SdkSidecarSession },"))
+        assertTrue(sdkHost.contains("internal val windowSidecar = windowSession.sessionHandles { it.sidecar }"))
     }
 
     @Test
