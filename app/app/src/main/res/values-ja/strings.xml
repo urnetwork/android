@@ -1593,6 +1593,7 @@
     <string name="site_app_phone">電話番号</string>
     <string name="site_app_providers">プロバイダー</string>
     <string name="site_payment_error_already_subscribed">すでに Pro をご利用中のため、請求は発生していません。サブスクリプションはアカウントから管理してください。</string>
+    <string name="site_payment_error_network">接続できません。インターネット接続を確認して、もう一度お試しください。</string>
     <string name="site_payment_error_plan_unavailable">このプランは現在ご利用いただけません。後でもう一度お試しください。</string>
     <string name="site_save_your_seedphrase">シードフレーズを保存</string>
     <string name="site_sub_cancel">サブスクリプションを解約</string>

@@ -1,6 +1,7 @@
 package com.bringyour.network.ui.login
 
 import android.content.Context
+import com.bringyour.network.R
 import com.bringyour.network.ui.shared.models.ApiErrorClassifier
 import com.bringyour.sdk.Sdk
 
@@ -64,14 +65,19 @@ internal fun signInFailureWords(context: Context, err: Exception?, code: String?
 
 /**
  * The verify step's line for a failed verify, by the sdk's kind
- * (Sdk.verifyRefusalKindFor, owner 2026-12-08): the session limit's line, the
- * refused code's translated line ([codeRefused]), else [failed]. Never the
- * server's English, which every other step shows when it has words.
+ * (Sdk.verifyRefusalKindForError, owner 2026-12-08): the session limit's line,
+ * the refused code's translated line ([codeRefused]), and for a code that was
+ * not checked why (monitor alert 202, the lines ur.io's verify screen uses):
+ * too many tries (a 429), no answer, or a busy server (a 503); else [failed].
+ * Never the server's English, which every other step shows when it has words.
  */
 internal fun verifyFailureMessage(context: Context, kind: String, failed: String, codeRefused: String): String =
     when (kind) {
         Sdk.VerifyRefusalKindSessionLimit -> signInErrorMessage(context, Sdk.SessionErrorCodeLimitReached, null) ?: failed
         Sdk.VerifyRefusalKindCode -> codeRefused
+        Sdk.VerifyRefusalKindTooManyTries -> context.getString(R.string.account_too_many_tries)
+        Sdk.VerifyRefusalKindUnreachable -> context.getString(R.string.site_payment_error_network)
+        Sdk.VerifyRefusalKindBusy -> context.getString(R.string.api_error_busy)
         else -> failed
     }
 

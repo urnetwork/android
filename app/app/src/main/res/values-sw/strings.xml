@@ -1593,6 +1593,7 @@
     <string name="site_app_phone">Simu</string>
     <string name="site_app_providers">Watoa huduma</string>
     <string name="site_payment_error_already_subscribed">Tayari una Pro, kwa hivyo hukutozwa chochote. Dhibiti usajili wako kutoka kwenye akaunti yako.</string>
+    <string name="site_payment_error_network">Imeshindwa kuunganisha. Angalia muunganisho wako wa intaneti kisha ujaribu tena.</string>
     <string name="site_payment_error_plan_unavailable">Mpango huu haupatikani kwa sasa. Jaribu tena baadaye.</string>
     <string name="site_save_your_seedphrase">Hifadhi seedphrase yako</string>
     <string name="site_sub_cancel">Ghairi usajili</string>

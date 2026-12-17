@@ -1593,6 +1593,7 @@
     <string name="site_app_phone">โทรศัพท์</string>
     <string name="site_app_providers">ผู้ให้บริการ</string>
     <string name="site_payment_error_already_subscribed">คุณมี Pro อยู่แล้ว จึงไม่มีการเรียกเก็บเงิน จัดการการสมัครสมาชิกได้จากบัญชีของคุณ</string>
+    <string name="site_payment_error_network">เชื่อมต่อไม่ได้ เช็คการเชื่อมต่ออินเทอร์เน็ตของคุณแล้วลองอีกครั้ง</string>
     <string name="site_payment_error_plan_unavailable">แพ็กเกจนี้ไม่พร้อมใช้งานในขณะนี้ โปรดลองอีกครั้งภายหลัง</string>
     <string name="site_save_your_seedphrase">บันทึกซีดเฟรสของคุณ</string>
     <string name="site_sub_cancel">ยกเลิกการสมัคร</string>

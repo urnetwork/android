@@ -1593,6 +1593,7 @@
     <string name="site_app_phone">Téléphone</string>
     <string name="site_app_providers">Fournisseurs</string>
     <string name="site_payment_error_already_subscribed">Vous avez déjà Pro, donc rien n\'a été facturé. Gérez votre abonnement depuis votre compte.</string>
+    <string name="site_payment_error_network">Connexion impossible. Vérifiez votre connexion Internet et réessayez.</string>
     <string name="site_payment_error_plan_unavailable">Cette offre n\'est pas disponible pour le moment. Réessayez plus tard.</string>
     <string name="site_save_your_seedphrase">Enregistrez votre phrase de récupération</string>
     <string name="site_sub_cancel">Annuler l\'abonnement</string>

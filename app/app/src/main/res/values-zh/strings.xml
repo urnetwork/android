@@ -1593,6 +1593,7 @@
     <string name="site_app_phone">电话</string>
     <string name="site_app_providers">提供者</string>
     <string name="site_payment_error_already_subscribed">您已拥有 Pro，因此未扣款。请在您的账户中管理订阅。</string>
+    <string name="site_payment_error_network">无法连接。请检查您的网络连接后重试。</string>
     <string name="site_payment_error_plan_unavailable">此方案暂不可用。请稍后重试。</string>
     <string name="site_save_your_seedphrase">保存你的助记词</string>
     <string name="site_sub_cancel">取消订阅</string>

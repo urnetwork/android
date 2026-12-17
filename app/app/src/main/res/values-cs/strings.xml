@@ -1593,6 +1593,7 @@
     <string name="site_app_phone">Telefon</string>
     <string name="site_app_providers">Poskytovatelé</string>
     <string name="site_payment_error_already_subscribed">Pro už máte, takže vám nebylo nic účtováno. Předplatné spravujte ve svém účtu.</string>
+    <string name="site_payment_error_network">Nelze se připojit. Zkontrolujte své internetové připojení a zkuste to znovu.</string>
     <string name="site_payment_error_plan_unavailable">Tento tarif teď není k dispozici. Zkuste to později.</string>
     <string name="site_save_your_seedphrase">Uložte si seedphrase</string>
     <string name="site_sub_cancel">Zrušit předplatné</string>

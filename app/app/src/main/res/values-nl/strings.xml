@@ -1593,6 +1593,7 @@
     <string name="site_app_phone">Telefoon</string>
     <string name="site_app_providers">Providers</string>
     <string name="site_payment_error_already_subscribed">Je hebt al Pro, dus er is niets in rekening gebracht. Beheer je abonnement via je account.</string>
+    <string name="site_payment_error_network">Kan geen verbinding maken. Controleer je internetverbinding en probeer het opnieuw.</string>
     <string name="site_payment_error_plan_unavailable">Dit abonnement is nu niet beschikbaar. Probeer het later opnieuw.</string>
     <string name="site_save_your_seedphrase">Bewaar je seedphrase</string>
     <string name="site_sub_cancel">Abonnement opzeggen</string>

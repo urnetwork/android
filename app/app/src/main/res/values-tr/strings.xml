@@ -1593,6 +1593,7 @@
     <string name="site_app_phone">Telefon</string>
     <string name="site_app_providers">Sağlayıcılar</string>
     <string name="site_payment_error_already_subscribed">Zaten Pro aboneliğiniz var, bu nedenle herhangi bir ücret alınmadı. Aboneliğinizi hesabınızdan yönetin.</string>
+    <string name="site_payment_error_network">Bağlanılamıyor. İnternet bağlantınızı kontrol edip tekrar deneyin.</string>
     <string name="site_payment_error_plan_unavailable">Bu plan şu anda kullanılamıyor. Daha sonra tekrar deneyin.</string>
     <string name="site_save_your_seedphrase">Kurtarma ifadenizi kaydedin</string>
     <string name="site_sub_cancel">Aboneliği iptal et</string>

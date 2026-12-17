@@ -1593,6 +1593,7 @@
     <string name="site_app_phone">Telefone</string>
     <string name="site_app_providers">Fornecedores</string>
     <string name="site_payment_error_already_subscribed">Já tem o Pro, por isso não foi cobrado nada. Faça a gestão da sua subscrição na sua conta.</string>
+    <string name="site_payment_error_network">Não foi possível estabelecer ligação. Verifique a sua ligação à internet e tente novamente.</string>
     <string name="site_payment_error_plan_unavailable">Este plano não está disponível de momento. Tente novamente mais tarde.</string>
     <string name="site_save_your_seedphrase">Guarde a sua frase-semente</string>
     <string name="site_sub_cancel">Cancelar subscrição</string>

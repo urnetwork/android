@@ -1593,6 +1593,7 @@
     <string name="site_app_phone">Số điện thoại</string>
     <string name="site_app_providers">Nhà cung cấp</string>
     <string name="site_payment_error_already_subscribed">Bạn đã có Pro nên không bị tính phí. Hãy quản lý gói đăng ký trong tài khoản của bạn.</string>
+    <string name="site_payment_error_network">Không thể kết nối. Kiểm tra kết nối internet của bạn rồi thử lại.</string>
     <string name="site_payment_error_plan_unavailable">Gói này hiện không khả dụng. Hãy thử lại sau.</string>
     <string name="site_save_your_seedphrase">Lưu seedphrase của bạn</string>
     <string name="site_sub_cancel">Hủy đăng ký</string>

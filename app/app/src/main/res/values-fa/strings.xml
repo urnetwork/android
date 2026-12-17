@@ -1593,6 +1593,7 @@
     <string name="site_app_phone">تلفن</string>
     <string name="site_app_providers">ارائه‌دهندگان</string>
     <string name="site_payment_error_already_subscribed">شما از قبل Pro دارید، بنابراین هیچ مبلغی کسر نشد. اشتراکتان را از طریق حساب خود مدیریت کنید.</string>
+    <string name="site_payment_error_network">اتصال برقرار نشد. اتصال اینترنت خود را بررسی کنید و دوباره امتحان کنید.</string>
     <string name="site_payment_error_plan_unavailable">این طرح در حال حاضر در دسترس نیست. بعداً دوباره امتحان کنید.</string>
     <string name="site_save_your_seedphrase">عبارت بازیابی خود را ذخیره کنید</string>
     <string name="site_sub_cancel">لغو اشتراک</string>

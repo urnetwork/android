@@ -1593,6 +1593,7 @@
     <string name="site_app_phone">फ़ोन</string>
     <string name="site_app_providers">प्रदाता</string>
     <string name="site_payment_error_already_subscribed">आपके पास पहले से Pro है, इसलिए कोई शुल्क नहीं लिया गया। अपनी सदस्यता अपने खाते से प्रबंधित करें।</string>
+    <string name="site_payment_error_network">कनेक्ट नहीं हो सका। अपना इंटरनेट कनेक्शन जांचें और फिर से कोशिश करें।</string>
     <string name="site_payment_error_plan_unavailable">यह प्लान अभी उपलब्ध नहीं है। बाद में फिर से कोशिश करें।</string>
     <string name="site_save_your_seedphrase">अपना सीडफ़्रेज़ सहेजें</string>
     <string name="site_sub_cancel">सदस्यता रद्द करें</string>
