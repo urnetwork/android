@@ -718,6 +718,14 @@ class MainApplication : Application(), Configuration.Provider {
     private var processLifecycleObserver: DefaultLifecycleObserver? = null
     private var userUnlockReceiver: BroadcastReceiver? = null
     private val directBootState by lazy(LazyThreadSafetyMode.NONE) { DirectBootState(this) }
+
+    /**
+     * A system stop (owner decision 2026-12-17, "System stop always wins"):
+     * set when Android revokes the VPN ([vpnServiceRevoked]), cleared by the
+     * next connect ([reconcileVpnService]). While it holds, the kill switch and
+     * provide hold no VPN service, and nothing starts it again on its own.
+     */
+    internal val vpnSystemStop by lazy { VpnSystemStopState(this) }
     @Volatile
     private var applicationStateInitialized = false
     private var applicationStateInitializing = false
@@ -3345,6 +3353,11 @@ class MainApplication : Application(), Configuration.Provider {
         trialReminders.signedOut()
         // and its data and plan alerts, banners and notifications, likewise
         dataPlanAlerts.signedOut()
+        // and a system stop of its session: the next account's kill switch and
+        // provide hold the VPN service as they say
+        if (isCredentialStorageUnlocked()) {
+            vpnSystemStop.signedOut()
+        }
 
         // the pending product events can only be sent while the jwt is still
         // set; give the queue a bounded moment to drain before it is cleared
@@ -3800,7 +3813,12 @@ class MainApplication : Application(), Configuration.Provider {
         )
         val routeLocal = device.routeLocal
 
-        val wanted = systemAlwaysOnVpn || vpnServiceRequired(provideEnabled, connectEnabled, routeLocal)
+        // a system stop holds until the user's next connect (or Always-on's):
+        // until then neither the kill switch nor provide starts the service
+        // again (sdk VpnServiceRequired, vpn_system_stop.go)
+        vpnSystemStop.connectChanged(connectEnabled)
+        val wanted = systemAlwaysOnVpn ||
+            Sdk.vpnServiceRequired(provideEnabled, connectEnabled, routeLocal, vpnSystemStop.stopped)
         noteTunnelStartWanted(wanted, connectRequested = connectEnabled)
         if (wanted) {
             startVpnService()
@@ -4273,25 +4291,39 @@ class MainApplication : Application(), Configuration.Provider {
     }
 
     /**
-     * Android revoked the VPN (MainService.onRevoke): the user disconnected it
-     * in the system settings, or another VPN took its place. The connection is
-     * disconnected as the user's disconnect, so the service stop does not
-     * restart the tunnel (support inbox 8018). Unlike [disconnectVpnConnection]
+     * Android revoked the VPN (MainService.onRevoke): the user turned it off
+     * in Android's VPN settings, or another VPN took its place. System stop
+     * always wins (owner decision 2026-12-17; monitor alerts 221, 209): the
+     * stop holds ([vpnSystemStop]) until the user connects again, so neither
+     * the kill switch nor provide starts the service again, and a connection
+     * is disconnected as the user's disconnect (support inbox 8018). Before,
+     * only a requested connect was disconnected and nothing else held, so with
+     * the kill switch on or providing the service came straight back: Android's
+     * own off switch was undone, other VPN apps could not take the slot, and
+     * wireless Android Auto could not connect. Unlike [disconnectVpnConnection]
      * this also runs while system Always-on is active: the system stopped the
-     * VPN itself. Provide is not changed.
+     * VPN itself. The kill switch and provide mode keep their values.
      */
     fun vpnServiceRevoked() {
         if (android.os.Looper.myLooper() != mainLooper) {
             mainHandler.post { vpnServiceRevoked() }
             return
         }
+        // first, whatever is connected: the service stop that follows
+        // (vpnServiceDidStop) reads it and schedules no restart. Credential
+        // storage holds it; a guard revoked before the first unlock has none
+        if (isCredentialStorageUnlocked()) {
+            Log.i(TAG, "the system stopped the VPN: it stays stopped until the user connects")
+            vpnSystemStop.stop()
+        }
+        // a start still waiting on its balance never connects after the stop
+        clearBalanceRecovery()
         val current = device ?: return
         val connectDevice = com.bringyour.network.ui.connect.SdkConnectDevice(current)
-        if (!connectCommands.connectRequested(connectDevice)) return
-        clearBalanceRecovery()
-
-        Log.i(TAG, "Disconnecting VPN connection after the system revoked the VPN")
-        connectCommands.runOnDevice(connectDevice, connect = false)
+        if (connectCommands.connectRequested(connectDevice)) {
+            Log.i(TAG, "Disconnecting VPN connection after the system revoked the VPN")
+            connectCommands.runOnDevice(connectDevice, connect = false)
+        }
         updateVpnService()
     }
 
@@ -4896,12 +4928,19 @@ class MainApplication : Application(), Configuration.Provider {
         }
     }
 
+    /**
+     * Whether the restored device wants the VPN service, by the sdk's one
+     * rule: a system stop the app kept holds here too, so a service stop, a
+     * redelivered start or a boot after it starts nothing (owner decision
+     * 2026-12-17, "System stop always wins").
+     */
     fun restoredVpnServiceRequired(): Boolean {
         val current = device ?: return false
-        return vpnServiceRequired(
-            provideEnabled = current.provideEnabled,
-            connectEnabled = current.connectEnabled,
-            routeLocal = current.routeLocal,
+        return Sdk.vpnServiceRequired(
+            current.provideEnabled,
+            current.connectEnabled,
+            current.routeLocal,
+            vpnSystemStop.stopped,
         )
     }
 
