@@ -90,7 +90,6 @@ import com.bringyour.network.ui.theme.PageBackground
 import com.bringyour.network.ui.theme.SubtleOverlay
 import com.bringyour.network.ui.theme.TextPrimary
 import com.bringyour.network.utils.Ss58
-import com.bringyour.sdk.ReliabilityWindow
 import com.bringyour.sdk.Sdk
 import java.time.ZoneId
 
@@ -121,7 +120,7 @@ fun EarningsScreen(
     multiplierPoints: Double,
     reliabilityPoints: Double,
     fetchAccountPoints: () -> Unit,
-    reliabilityWindow: ReliabilityWindow?,
+    reliabilityWindow: NetworkReliabilityReading?,
     accountPointsFailed: Boolean = false,
     // the Top 200 tile's "See the Protocol leaderboard"
     onSeeProtocolBoard: () -> Unit = {},
@@ -453,7 +452,7 @@ fun EarningsScreenContent(
     epochs: List<AccountEpoch>,
     epochsLoaded: Boolean,
     top200: Top200TileState,
-    reliabilityWindow: ReliabilityWindow?,
+    reliabilityWindow: NetworkReliabilityReading?,
     formatAlpha: (Long) -> String,
     formatShareBps: (Long) -> String,
     shortSs58: (String) -> String,

@@ -171,6 +171,7 @@ import com.bringyour.network.ui.shared.viewmodels.SubscriptionBalanceViewModel
 import com.bringyour.network.ui.wallet.BittensorKeyScreenRequests
 import com.bringyour.network.ui.wallet.EarningsViewModel
 import com.bringyour.network.ui.wallet.EarningsScreen
+import com.bringyour.network.ui.wallet.NetworkReliabilityReading
 import com.bringyour.network.ui.wallet.Top200SignLinks
 import com.bringyour.network.ui.wallet.Top200SignScreen
 import com.solana.mobilewalletadapter.clientlib.ActivityResultSender
@@ -206,7 +207,6 @@ import com.bringyour.network.ui.theme.BarBackground
 import com.bringyour.network.ui.theme.NavSelected
 import com.bringyour.network.ui.upgrade.UpgradeGuestStatusPending
 import com.bringyour.network.ui.upgrade.UpgradeScreen
-import com.bringyour.sdk.ReliabilityWindow
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
@@ -1449,7 +1449,7 @@ fun MainNavContent(
     subscriptionBalanceViewModel: SubscriptionBalanceViewModel,
     referralCodeViewModel: ReferralCodeViewModel,
     bundleStore: BundleStore?,
-    reliabilityWindow: ReliabilityWindow?,
+    reliabilityWindow: NetworkReliabilityReading?,
     totalReferralCount: Long,
     isPro: Boolean,
     connectActionsSheetState: ConnectDrawerState,
