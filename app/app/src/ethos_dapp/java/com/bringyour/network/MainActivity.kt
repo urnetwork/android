@@ -63,21 +63,18 @@ class MainActivity: AppCompatActivity() {
         val app = application as MainApplication
         // VpnService.prepare is a binder call that can wait seconds on a busy
         // system server: asked off the main thread on the VPN start queue
-        // (VpnStartQueue), its consent intent comes back on the main thread
-        app.vpnStartQueue.submit(work = { VpnService.prepare(this) }) { answer ->
-            // stopped meanwhile: the next start asks again (vpnRequestStart)
-            if (!lifecycle.currentState.isAtLeast(Lifecycle.State.STARTED)) return@submit
-            answer.onSuccess { intent ->
-                if (intent != null) {
-                    vpnLauncher?.launch(intent)
-                } else {
-//                    onActivityResult(ActivityResult(RESULT_OK, null))
-                    app.startVpnService()
-                }
-            }.onFailure { e ->
-                Log.e(TAG, "VPN prepare failed: ${e.message}", e)
-            }
-        }
+        // (VpnStartQueue), its consent intent comes back on the main thread,
+        // and Android's request is shown once while it is up (askVpnConsent)
+        askVpnConsent(
+            queue = app.vpnStartQueue,
+            prepare = { VpnService.prepare(this) },
+            started = { lifecycle.currentState.isAtLeast(Lifecycle.State.STARTED) },
+            wanted = { app.vpnRequestStart },
+            consentLaunch = app.vpnConsentLaunch,
+            launch = { intent -> checkNotNull(vpnLauncher) { "no VPN consent launcher" }.launch(intent) },
+            start = { app.startVpnService() },
+            onFailure = { e -> Log.e(TAG, "VPN prepare failed: ${e.message}", e) },
+        )
     }
 
     fun requestPermissionsThenStartVpnService() {
@@ -115,6 +112,8 @@ class MainActivity: AppCompatActivity() {
         vpnLauncher = registerForActivityResult(
             ActivityResultContracts.StartActivityForResult()
         ) { result ->
+            // the request is answered: the next start may show it again
+            app.vpnConsentLaunch.answered()
             if (result.resultCode == RESULT_OK) {
                 app.whenApplicationStateReady(this) {
                     app.startVpnService()
@@ -284,6 +283,15 @@ class MainActivity: AppCompatActivity() {
         val app = application as MainApplication
 
         app.vpnRequestStartListener = null
+    }
+
+    override fun onDestroy() {
+        // a finished screen gets no answer to a request it showed: the next
+        // start may show it again (a recreation keeps its launcher's answer)
+        if (isFinishing) {
+            (application as MainApplication).vpnConsentLaunch.answered()
+        }
+        super.onDestroy()
     }
 
     private fun requestNotificationPermissionIfNeeded(shouldRequest: Boolean) {

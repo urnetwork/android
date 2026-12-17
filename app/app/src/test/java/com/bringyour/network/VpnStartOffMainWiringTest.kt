@@ -177,9 +177,8 @@ class VpnStartOffMainWiringTest {
             val activity = normalized(path)
             assertEquals(path, 1, count(activity, "VpnService.prepare("))
             val prepare = body(activity, "private fun prepareVpnService(")
-            assertTrue(path, prepare.contains("app.vpnStartQueue.submit(work = { VpnService.prepare(this) }) { answer ->"))
-            assertTrue(path, prepare.contains("if (!lifecycle.currentState.isAtLeast(Lifecycle.State.STARTED)) return@submit"))
-            assertTrue(path, prepare.contains("vpnLauncher?.launch(intent)"))
+            assertTrue(path, prepare.contains("askVpnConsent( queue = app.vpnStartQueue, prepare = { VpnService.prepare(this) },"))
+            assertTrue(path, prepare.contains("started = { lifecycle.currentState.isAtLeast(Lifecycle.State.STARTED) },"))
         }
     }
 }
