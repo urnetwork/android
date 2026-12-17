@@ -390,6 +390,11 @@ fun AccountScreenContent(
                     },
                     // the free plan's refresh, once the server said Free
                     showFreeRefresh = shownPlan == ShownPlan.Free && dataInfoShowsFreeRefresh(currentPlan),
+                    // the plan row shows its own Try again for a failed read,
+                    // except a guest's, which reads Guest
+                    retryFigures = retryPlan.takeIf {
+                        loginMode == LoginMode.Guest || shownPlan != ShownPlan.Unreachable
+                    },
                 )
 
                 /**
