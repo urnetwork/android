@@ -5,7 +5,8 @@ import androidx.compose.runtime.Composable
 
 @Composable
 fun ManageSubscriptionButton(
-    stripePortalUrl: String? // ignore on google build
+    // ignored on the Play build, which bills through Play
+    @Suppress("UNUSED_PARAMETER") openStripePortal: (onPage: (PortalPage) -> Unit) -> Unit
 ) {
  Text("")
 }

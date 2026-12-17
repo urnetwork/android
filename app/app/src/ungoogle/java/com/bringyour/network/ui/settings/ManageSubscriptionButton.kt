@@ -13,7 +13,9 @@ import com.bringyour.network.ui.theme.BlueMedium
 
 @Composable
 fun ManageSubscriptionButton(
-    stripePortalUrl: String? // ignore stripePortalUrl for ungoogle
+    // ignored here: this build opens Stripe's customer login page, which needs
+    // no session from the app
+    @Suppress("UNUSED_PARAMETER") openStripePortal: (onPage: (PortalPage) -> Unit) -> Unit
 ) {
 
     val context = LocalContext.current
