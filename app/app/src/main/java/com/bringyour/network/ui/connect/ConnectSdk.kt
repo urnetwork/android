@@ -71,6 +71,14 @@ internal interface ConnectController {
      */
     val killSwitchNoticeVisible: Boolean
     /**
+     * Whether the sdk's system stop notice shows
+     * (ConnectViewController.getSystemStopNoticeVisible): Android stopped the
+     * VPN from outside the app and the connection is disconnected (owner
+     * decision 2026-12-17, "System stop always wins"). None by default, for a
+     * fake with no stop.
+     */
+    val systemStopNoticeVisible: Boolean get() = false
+    /**
      * The sdk snapshot's upgrade (owner, 2026-12-08: out of balance, the
      * connect controls are "Insufficient balance", then upgrade, on every
      * app): the main control's upgrade with nothing connected (the start
@@ -89,6 +97,16 @@ internal interface ConnectController {
     fun addSelectedLocationListener(listener: () -> Unit): Sub
     fun addPostQuantumUnavailableListener(listener: () -> Unit): Sub
     fun addKillSwitchNoticeListener(listener: () -> Unit): Sub
+    fun addSystemStopNoticeListener(listener: () -> Unit): Sub = object : Sub {
+        override fun close() {}
+    }
+
+    /**
+     * The app's system stop (MainApplication.vpnSystemStop), which the sdk's
+     * notices read: it shows the system stop notice and hides the kill switch
+     * notice. Nothing by default, for a fake with no notices.
+     */
+    fun setVpnSystemStopped(stopped: Boolean) {}
 
     fun start()
     fun stop()
@@ -162,6 +180,7 @@ internal class SdkConnectController(val controller: ConnectViewController) : Con
     override val postQuantumUnavailableLocationName: String?
         get() = controller.postQuantumUnavailable?.let { it.location?.name ?: "" }
     override val killSwitchNoticeVisible: Boolean get() = controller.killSwitchNoticeVisible
+    override val systemStopNoticeVisible: Boolean get() = controller.systemStopNoticeVisible
     override val outOfBalanceUpgrade: Boolean
         get() = controller.snapshot?.let { snapshot ->
             snapshot.outOfBalance || snapshot.mainControl?.action == Sdk.ConnectMainActionUpgrade
@@ -184,6 +203,11 @@ internal class SdkConnectController(val controller: ConnectViewController) : Con
 
     override fun addKillSwitchNoticeListener(listener: () -> Unit): Sub =
         controller.addKillSwitchNoticeListener { listener() }
+
+    override fun addSystemStopNoticeListener(listener: () -> Unit): Sub =
+        controller.addSystemStopNoticeListener { listener() }
+
+    override fun setVpnSystemStopped(stopped: Boolean) = controller.setVpnSystemStopped(stopped)
 
     override fun start() = controller.start()
     override fun stop() = controller.stop()

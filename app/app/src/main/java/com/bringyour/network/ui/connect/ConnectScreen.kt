@@ -188,6 +188,7 @@ fun ConnectScreen(
     val contractStatus by connectViewModel.contractStatus.collectAsState()
     val transportDelay by connectViewModel.transportDelay.collectAsState()
     val killSwitchNoticeVisible by connectViewModel.killSwitchNoticeVisible.collectAsState()
+    val systemStopNoticeVisible by connectViewModel.systemStopNoticeVisible.collectAsState()
 
     val networkUser by accountViewModel.networkUser.collectAsState()
 
@@ -853,8 +854,9 @@ fun ConnectScreen(
             Dp.Unspecified
         }
         // the top end's notices, one under the other: the slow internet pill,
-        // then the kill switch notice (owner, 2026-12-07), which takes the
-        // pill's spot when the pill is not up
+        // then the kill switch notice (owner, 2026-12-07) or the system stop
+        // notice (owner, 2026-12-17; the sdk shows one at a time), which take
+        // the pill's spot when the pill is not up
         Column(
             modifier = Modifier
                 .align(Alignment.TopEnd)
@@ -872,6 +874,11 @@ fun ConnectScreen(
             // too: a tap's connecting shows before the sdk's status moves
             KillSwitchNotice(
                 visible = killSwitchNoticeVisible && displayConnectStatus == ConnectStatus.DISCONNECTED,
+                hidden = referralToastVisible,
+                modifier = Modifier.padding(end = 16.dp),
+            )
+            SystemStopNotice(
+                visible = systemStopNoticeVisible && displayConnectStatus == ConnectStatus.DISCONNECTED,
                 hidden = referralToastVisible,
                 modifier = Modifier.padding(end = 16.dp),
             )
