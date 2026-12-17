@@ -55,11 +55,18 @@ class ComputePlanTest {
     fun continueCannotMoveToANewNetworkPriceOrPeriod() {
         val period = ComputePaidPeriod("mini", "active", "stripe", 25L, 10L)
         val reviewed = ComputePlans.decode(tiers).copy(period = period, networkId = "chosen")
-        assertTrue(reviewed.matchesReview(reviewed, "pro"))
-        assertFalse(reviewed.matchesReview(reviewed, "unknown"))
-        assertFalse(reviewed.matchesReview(reviewed, "community"))
+        assertTrue(reviewed.matchesReview(reviewed, "pro", "chosen"))
+        assertFalse(reviewed.matchesReview(reviewed, "pro", "other"))
+        for (id in listOf(null, "", " ")) {
+            val missing = reviewed.copy(networkId = id)
+            assertFalse(missing.matchesReview(missing, "pro", id.orEmpty()))
+        }
+        assertFalse(reviewed.matchesReview(reviewed, "unknown", "chosen"))
+        assertFalse(reviewed.matchesReview(reviewed, "community", "chosen"))
         val reprice = reviewed.plans.map { if (it.plan == "pro") it.copy(monthNanoUsd = it.monthNanoUsd + 1) else it }
         for (fresh in listOf(
+            reviewed.copy(mayBuy = false),
+            reviewed.copy(salesOpen = false),
             reviewed.copy(networkId = null),
             reviewed.copy(networkId = "other"),
             reviewed.copy(networkPlan = "community"),
@@ -67,7 +74,8 @@ class ComputePlanTest {
             reviewed.copy(period = period.copy(market = "app_store")),
             reviewed.copy(plans = reprice),
         )) {
-            assertFalse(fresh.matchesReview(reviewed, "pro"))
+            assertFalse(fresh.matchesReview(reviewed, "pro", "chosen"))
+            assertFalse(reviewed.matchesReview(fresh, "pro", "chosen"))
         }
     }
 

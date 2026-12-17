@@ -111,9 +111,11 @@ internal data class ComputePlans(
     fun direct(distribution: String?) = mayBuy && salesOpen && buyDataLinkAllowed(distribution)
 
     /** Continue applies to the displayed tier on this network and period (QD-1983). */
-    fun matchesReview(reviewed: ComputePlans, tier: String): Boolean {
+    fun matchesReview(reviewed: ComputePlans, tier: String, enrolledNetwork: String): Boolean {
+        if (enrolledNetwork.isBlank() || networkId != enrolledNetwork || reviewed.networkId != enrolledNetwork) return false
+        if (!mayBuy || !salesOpen || !reviewed.mayBuy || !reviewed.salesOpen) return false
         val offer = plan(tier) ?: return false
-        return offer.tier == tier && offer == reviewed.plan(tier) && networkId == reviewed.networkId &&
+        return offer.tier == tier && offer == reviewed.plan(tier) &&
             networkPlan == reviewed.networkPlan && period == reviewed.period
     }
 

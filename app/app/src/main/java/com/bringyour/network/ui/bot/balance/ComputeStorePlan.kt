@@ -32,7 +32,7 @@ internal fun ComputePlans.replacement(
     subscriptions: List<ComputeStoreSubscription>,
     expectsPro: Boolean,
 ): ComputeStoreSubscription? {
-    require(networkId.isNotBlank())
+    require(networkId.isNotBlank() && networkId == this.networkId)
     val group = subscriptions.filter { it.product == "supporter" || it.product.startsWith("compute.") }
     if (group.isEmpty() && paid == null && !expectsPro) return null
     val old = group.single()

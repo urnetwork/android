@@ -8,7 +8,7 @@ import org.junit.Test
 class ComputeStorePlanTest {
     private val mini = ComputePlan("mini", "Compute Mini", 14_990_000_000L, 5, "compute.mini.monthly", "mini")
     private val pro = ComputePlan("pro", "Compute Pro", 29_990_000_000L, 15, "compute.pro.monthly", "pro")
-    private val plans = ComputePlans(listOf(mini, pro), "community", ComputePrices(), salesOpen = true, mayBuy = true)
+    private val plans = ComputePlans(listOf(mini, pro), "community", ComputePrices(), salesOpen = true, mayBuy = true, networkId = "n")
     private val active = ComputePaidPeriod("mini", "active", "google_play", 1)
     private val upgrade = plans.copy(period = active)
 
@@ -37,6 +37,11 @@ class ComputeStorePlanTest {
         assertEquals(old, upgrade.replacement("n", listOf(old, team), false))
         assertEquals(supporter, plans.replacement("n", listOf(supporter, team), true))
         assertNull(plans.replacement("n", listOf(team), false))
+        for (id in listOf(null, "", "other")) {
+            val stale = plans.copy(networkId = id)
+            assertTrue(runCatching { stale.replacement("n", emptyList(), false) }.isFailure)
+            assertTrue(runCatching { stale.replacement("n", listOf(supporter), true) }.isFailure)
+        }
         assertTrue(runCatching { plans.replacement("n", listOf(team), true) }.isFailure)
         for (proofs in listOf(
             emptyList(), listOf(old, supporter), listOf(supporter), listOf(ComputeStoreSubscription(mini.playProductId, "other", "proof", false)),
