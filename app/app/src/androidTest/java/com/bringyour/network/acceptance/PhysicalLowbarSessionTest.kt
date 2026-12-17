@@ -460,6 +460,8 @@ class PhysicalLowbarSessionTest {
                 .put("tunnelStarted", device.tunnelStarted)
                 .put("provideEnabled", device.provideEnabled)
                 .put("provideMode", device.provideMode)
+                // the kill switch off: safety drops go out on the local route
+                .put("routeLocal", device.routeLocal)
                 .put("countryCode", if (device.connectEnabled) physicalLiveCountry(providers) else "")
                 .put("selectedPeerId", physicalSelectedPeer(
                     device.connectLocation?.connectLocationId?.clientId?.idStr, providers, device.connectEnabled,
