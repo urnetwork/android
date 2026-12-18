@@ -442,6 +442,26 @@
     <string name="bot_sessions_switch_title">Εναλλαγή σε %1$s</string>
     <string name="bot_sessions_switch_to">Προς</string>
     <string name="bot_sessions_title">Συνεδρίες</string>
+    <string name="bot_thr_all">Ολοκλήρωση όλων</string>
+    <string name="bot_thr_always">Πάντα για αυτό το αποθετήριο</string>
+    <string name="bot_thr_close_pull">Κλείσιμο και του αιτήματος έλξης</string>
+    <string name="bot_thr_drop">Απόρριψη</string>
+    <string name="bot_thr_editor">Άνοιγμα επεξεργαστή</string>
+    <string name="bot_thr_finish">Ολοκλήρωση</string>
+    <string name="bot_thr_fixed">Διορθώθηκε</string>
+    <string name="bot_thr_merge">Συγχώνευση και προώθηση</string>
+    <string name="bot_thr_one_repository">Επιλέξτε πρώτα πρακτική για κάθε αποθετήριο</string>
+    <string name="bot_thr_privacy">Απόρρητο</string>
+    <string name="bot_thr_pull">Άνοιγμα αιτήματος έλξης</string>
+    <string name="bot_thr_recommended">Χρήση σύστασης</string>
+    <string name="bot_thr_reply">Απάντηση</string>
+    <string name="bot_thr_reports">Εκτελέσεις που ανέφεραν το πρόβλημα · %1$d</string>
+    <string name="bot_thr_restore">Επαναφορά</string>
+    <string name="bot_thr_review">Έλεγχος</string>
+    <string name="bot_thr_title">Εκκρεμότητες</string>
+    <string name="bot_thr_unavailable">Μη διαθέσιμο</string>
+    <string name="bot_thr_untrusted">Μη αξιόπιστο περιεχόμενο</string>
+    <string name="bot_thr_zero">Δεν εκκρεμεί τίποτα</string>
     <string name="bot_work_active_ago">ενεργό %1$s</string>
     <string name="bot_work_batch">%1$s: %2$d από %3$d</string>
     <string name="bot_work_ended_at">Τελείωσε στα %1$d από %2$d</string>
@@ -2978,6 +2998,22 @@
     <plurals name="bot_harnesses_agents">
         <item quantity="one">%1$d πράκτορας</item>
         <item quantity="other">%1$d πράκτορες</item>
+    </plurals>
+    <plurals name="bot_thr_open">
+        <item quantity="one">%1$d ανοιχτό</item>
+        <item quantity="other">%1$d ανοιχτά</item>
+    </plurals>
+    <plurals name="bot_thr_problems">
+        <item quantity="one">Προβλήματα %1$d</item>
+        <item quantity="other">Προβλήματα %1$d</item>
+    </plurals>
+    <plurals name="bot_thr_questions">
+        <item quantity="one">Ερωτήσεις %1$d</item>
+        <item quantity="other">Ερωτήσεις %1$d</item>
+    </plurals>
+    <plurals name="bot_thr_unmerged">
+        <item quantity="one">Χωρίς συγχώνευση %1$d</item>
+        <item quantity="other">Χωρίς συγχώνευση %1$d</item>
     </plurals>
     <plurals name="bot_work_added">
         <item quantity="one">%1$d προστέθηκε</item>

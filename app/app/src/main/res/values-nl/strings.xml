@@ -442,6 +442,26 @@
     <string name="bot_sessions_switch_title">Overschakelen naar %1$s</string>
     <string name="bot_sessions_switch_to">Naar</string>
     <string name="bot_sessions_title">Sessies</string>
+    <string name="bot_thr_all">Alles afronden</string>
+    <string name="bot_thr_always">Altijd voor deze repository</string>
+    <string name="bot_thr_close_pull">Pull request ook sluiten</string>
+    <string name="bot_thr_drop">Verwerpen</string>
+    <string name="bot_thr_editor">Editor openen</string>
+    <string name="bot_thr_finish">Afronden</string>
+    <string name="bot_thr_fixed">Opgelost</string>
+    <string name="bot_thr_merge">Samenvoegen en pushen</string>
+    <string name="bot_thr_one_repository">Kies eerst per repository een werkwijze</string>
+    <string name="bot_thr_privacy">Privacy</string>
+    <string name="bot_thr_pull">Pull request openen</string>
+    <string name="bot_thr_recommended">Aanbeveling gebruiken</string>
+    <string name="bot_thr_reply">Beantwoorden</string>
+    <string name="bot_thr_reports">Uitvoeringen die dit probleem meldden · %1$d</string>
+    <string name="bot_thr_restore">Herstellen</string>
+    <string name="bot_thr_review">Controleren</string>
+    <string name="bot_thr_title">Nog open</string>
+    <string name="bot_thr_unavailable">Niet beschikbaar</string>
+    <string name="bot_thr_untrusted">Niet-vertrouwde inhoud</string>
+    <string name="bot_thr_zero">Niets meer open</string>
     <string name="bot_work_active_ago">actief %1$s</string>
     <string name="bot_work_batch">%1$s: %2$d van %3$d</string>
     <string name="bot_work_ended_at">Geëindigd bij %1$d van %2$d</string>
@@ -2978,6 +2998,22 @@
     <plurals name="bot_harnesses_agents">
         <item quantity="one">%1$d agent</item>
         <item quantity="other">%1$d agents</item>
+    </plurals>
+    <plurals name="bot_thr_open">
+        <item quantity="one">%1$d open</item>
+        <item quantity="other">%1$d open</item>
+    </plurals>
+    <plurals name="bot_thr_problems">
+        <item quantity="one">%1$d probleem</item>
+        <item quantity="other">%1$d problemen</item>
+    </plurals>
+    <plurals name="bot_thr_questions">
+        <item quantity="one">%1$d vraag</item>
+        <item quantity="other">%1$d vragen</item>
+    </plurals>
+    <plurals name="bot_thr_unmerged">
+        <item quantity="one">%1$d niet samengevoegd</item>
+        <item quantity="other">%1$d niet samengevoegd</item>
     </plurals>
     <plurals name="bot_work_added">
         <item quantity="one">%1$d toegevoegd</item>

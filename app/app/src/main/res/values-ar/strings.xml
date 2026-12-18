@@ -442,6 +442,26 @@
     <string name="bot_sessions_switch_title">التبديل إلى %1$s</string>
     <string name="bot_sessions_switch_to">إلى</string>
     <string name="bot_sessions_title">الجلسات</string>
+    <string name="bot_thr_all">إنهاء الكل</string>
+    <string name="bot_thr_always">دائمًا لهذا المستودع</string>
+    <string name="bot_thr_close_pull">إغلاق طلب السحب أيضًا</string>
+    <string name="bot_thr_drop">إسقاط</string>
+    <string name="bot_thr_editor">فتح المحرر</string>
+    <string name="bot_thr_finish">إنهاء</string>
+    <string name="bot_thr_fixed">تم الإصلاح</string>
+    <string name="bot_thr_merge">دمج ودفع</string>
+    <string name="bot_thr_one_repository">اختر طريقة لكل مستودع أولًا</string>
+    <string name="bot_thr_privacy">الخصوصية</string>
+    <string name="bot_thr_pull">فتح طلب سحب</string>
+    <string name="bot_thr_recommended">استخدام التوصية</string>
+    <string name="bot_thr_reply">رد</string>
+    <string name="bot_thr_reports">عمليات التشغيل التي أبلغت عن هذه المشكلة · %1$d</string>
+    <string name="bot_thr_restore">استعادة</string>
+    <string name="bot_thr_review">مراجعة</string>
+    <string name="bot_thr_title">المهام المفتوحة</string>
+    <string name="bot_thr_unavailable">غير متاح</string>
+    <string name="bot_thr_untrusted">محتوى غير موثوق</string>
+    <string name="bot_thr_zero">لم يتبقَّ شيء</string>
     <string name="bot_work_active_ago">نشط %1$s</string>
     <string name="bot_work_batch">%1$s: %2$d من %3$d</string>
     <string name="bot_work_ended_at">انتهى عند %1$d من %2$d</string>
@@ -3010,6 +3030,38 @@
         <item quantity="few">%1$d وكلاء</item>
         <item quantity="many">%1$d وكيلًا</item>
         <item quantity="other">%1$d وكيل</item>
+    </plurals>
+    <plurals name="bot_thr_open">
+        <item quantity="zero">مفتوحة: %1$d</item>
+        <item quantity="one">مفتوحة: %1$d</item>
+        <item quantity="two">مفتوحة: %1$d</item>
+        <item quantity="few">مفتوحة: %1$d</item>
+        <item quantity="many">مفتوحة: %1$d</item>
+        <item quantity="other">مفتوحة: %1$d</item>
+    </plurals>
+    <plurals name="bot_thr_problems">
+        <item quantity="zero">المشكلات %1$d</item>
+        <item quantity="one">المشكلات %1$d</item>
+        <item quantity="two">المشكلات %1$d</item>
+        <item quantity="few">المشكلات %1$d</item>
+        <item quantity="many">المشكلات %1$d</item>
+        <item quantity="other">المشكلات %1$d</item>
+    </plurals>
+    <plurals name="bot_thr_questions">
+        <item quantity="zero">الأسئلة %1$d</item>
+        <item quantity="one">الأسئلة %1$d</item>
+        <item quantity="two">الأسئلة %1$d</item>
+        <item quantity="few">الأسئلة %1$d</item>
+        <item quantity="many">الأسئلة %1$d</item>
+        <item quantity="other">الأسئلة %1$d</item>
+    </plurals>
+    <plurals name="bot_thr_unmerged">
+        <item quantity="zero">غير مدمج %1$d</item>
+        <item quantity="one">غير مدمج %1$d</item>
+        <item quantity="two">غير مدمج %1$d</item>
+        <item quantity="few">غير مدمج %1$d</item>
+        <item quantity="many">غير مدمج %1$d</item>
+        <item quantity="other">غير مدمج %1$d</item>
     </plurals>
     <plurals name="bot_work_added">
         <item quantity="zero">أُضيف %1$d</item>

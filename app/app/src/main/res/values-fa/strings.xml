@@ -442,6 +442,26 @@
     <string name="bot_sessions_switch_title">جابه‌جایی به %1$s</string>
     <string name="bot_sessions_switch_to">به</string>
     <string name="bot_sessions_title">نشست‌ها</string>
+    <string name="bot_thr_all">پایان همه</string>
+    <string name="bot_thr_always">همیشه برای این مخزن</string>
+    <string name="bot_thr_close_pull">درخواست ادغام هم بسته شود</string>
+    <string name="bot_thr_drop">کنار گذاشتن</string>
+    <string name="bot_thr_editor">باز کردن ویرایشگر</string>
+    <string name="bot_thr_finish">پایان</string>
+    <string name="bot_thr_fixed">برطرف شد</string>
+    <string name="bot_thr_merge">ادغام و ارسال</string>
+    <string name="bot_thr_one_repository">ابتدا روش هر مخزن را انتخاب کنید</string>
+    <string name="bot_thr_privacy">حریم خصوصی</string>
+    <string name="bot_thr_pull">باز کردن درخواست ادغام</string>
+    <string name="bot_thr_recommended">استفاده از پیشنهاد</string>
+    <string name="bot_thr_reply">پاسخ</string>
+    <string name="bot_thr_reports">اجراهای گزارش‌دهندهٔ این مشکل · %1$d</string>
+    <string name="bot_thr_restore">بازیابی</string>
+    <string name="bot_thr_review">بررسی</string>
+    <string name="bot_thr_title">بازمانده‌ها</string>
+    <string name="bot_thr_unavailable">در دسترس نیست</string>
+    <string name="bot_thr_untrusted">محتوای غیرقابل اعتماد</string>
+    <string name="bot_thr_zero">چیزی باقی نمانده</string>
     <string name="bot_work_active_ago">فعال %1$s</string>
     <string name="bot_work_batch">%1$s: %2$d از %3$d</string>
     <string name="bot_work_ended_at">در %1$d از %2$d پایان یافت</string>
@@ -2978,6 +2998,22 @@
     <plurals name="bot_harnesses_agents">
         <item quantity="one">%1$d عامل</item>
         <item quantity="other">%1$d عامل</item>
+    </plurals>
+    <plurals name="bot_thr_open">
+        <item quantity="one">%1$d باز</item>
+        <item quantity="other">%1$d باز</item>
+    </plurals>
+    <plurals name="bot_thr_problems">
+        <item quantity="one">مشکلات %1$d</item>
+        <item quantity="other">مشکلات %1$d</item>
+    </plurals>
+    <plurals name="bot_thr_questions">
+        <item quantity="one">پرسش‌ها %1$d</item>
+        <item quantity="other">پرسش‌ها %1$d</item>
+    </plurals>
+    <plurals name="bot_thr_unmerged">
+        <item quantity="one">ادغام‌نشده %1$d</item>
+        <item quantity="other">ادغام‌نشده %1$d</item>
     </plurals>
     <plurals name="bot_work_added">
         <item quantity="one">%1$d اضافه شد</item>

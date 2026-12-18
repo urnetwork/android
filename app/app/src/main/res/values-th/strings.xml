@@ -442,6 +442,26 @@
     <string name="bot_sessions_switch_title">สลับไปที่ %1$s</string>
     <string name="bot_sessions_switch_to">ไปยัง</string>
     <string name="bot_sessions_title">เซสชัน</string>
+    <string name="bot_thr_all">เสร็จสิ้นทั้งหมด</string>
+    <string name="bot_thr_always">ใช้เสมอสำหรับที่เก็บนี้</string>
+    <string name="bot_thr_close_pull">ปิดคำขอดึงข้อมูลด้วย</string>
+    <string name="bot_thr_drop">ละทิ้ง</string>
+    <string name="bot_thr_editor">เปิดตัวแก้ไข</string>
+    <string name="bot_thr_finish">เสร็จสิ้น</string>
+    <string name="bot_thr_fixed">แก้ไขแล้ว</string>
+    <string name="bot_thr_merge">ผสานและพุช</string>
+    <string name="bot_thr_one_repository">เลือกวิธีในแต่ละที่เก็บก่อน</string>
+    <string name="bot_thr_privacy">ความเป็นส่วนตัว</string>
+    <string name="bot_thr_pull">เปิดคำขอดึงข้อมูล</string>
+    <string name="bot_thr_recommended">ใช้คำแนะนำ</string>
+    <string name="bot_thr_reply">ตอบกลับ</string>
+    <string name="bot_thr_reports">การทำงานที่รายงานปัญหานี้ · %1$d</string>
+    <string name="bot_thr_restore">กู้คืน</string>
+    <string name="bot_thr_review">ตรวจสอบ</string>
+    <string name="bot_thr_title">รายการที่ค้างอยู่</string>
+    <string name="bot_thr_unavailable">ใช้ไม่ได้</string>
+    <string name="bot_thr_untrusted">เนื้อหาที่ไม่น่าเชื่อถือ</string>
+    <string name="bot_thr_zero">ไม่มีรายการค้าง</string>
     <string name="bot_work_active_ago">ใช้งาน %1$s</string>
     <string name="bot_work_batch">%1$s: %2$d จาก %3$d</string>
     <string name="bot_work_ended_at">จบที่ %1$d จาก %2$d</string>
@@ -2970,6 +2990,18 @@
     </plurals>
     <plurals name="bot_harnesses_agents">
         <item quantity="other">เอเจนต์ %1$d ตัว</item>
+    </plurals>
+    <plurals name="bot_thr_open">
+        <item quantity="other">เปิดอยู่ %1$d</item>
+    </plurals>
+    <plurals name="bot_thr_problems">
+        <item quantity="other">%1$d ปัญหา</item>
+    </plurals>
+    <plurals name="bot_thr_questions">
+        <item quantity="other">%1$d คำถาม</item>
+    </plurals>
+    <plurals name="bot_thr_unmerged">
+        <item quantity="other">ยังไม่ผสาน %1$d รายการ</item>
     </plurals>
     <plurals name="bot_work_added">
         <item quantity="other">เพิ่ม %1$d</item>

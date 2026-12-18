@@ -442,6 +442,26 @@
     <string name="bot_sessions_switch_title">%1$s(으)로 전환</string>
     <string name="bot_sessions_switch_to">새 위치</string>
     <string name="bot_sessions_title">세션</string>
+    <string name="bot_thr_all">모두 완료</string>
+    <string name="bot_thr_always">이 저장소에 항상 적용</string>
+    <string name="bot_thr_close_pull">풀 리퀘스트도 닫기</string>
+    <string name="bot_thr_drop">버리기</string>
+    <string name="bot_thr_editor">편집기 열기</string>
+    <string name="bot_thr_finish">완료</string>
+    <string name="bot_thr_fixed">해결됨</string>
+    <string name="bot_thr_merge">병합하고 푸시</string>
+    <string name="bot_thr_one_repository">먼저 각 저장소에서 방식을 선택하세요</string>
+    <string name="bot_thr_privacy">개인정보</string>
+    <string name="bot_thr_pull">풀 리퀘스트 열기</string>
+    <string name="bot_thr_recommended">권장 사항 사용</string>
+    <string name="bot_thr_reply">답장</string>
+    <string name="bot_thr_reports">이 문제를 보고한 실행 횟수 · %1$d</string>
+    <string name="bot_thr_restore">복원</string>
+    <string name="bot_thr_review">검토</string>
+    <string name="bot_thr_title">남은 항목</string>
+    <string name="bot_thr_unavailable">사용할 수 없음</string>
+    <string name="bot_thr_untrusted">신뢰할 수 없는 콘텐츠</string>
+    <string name="bot_thr_zero">남은 항목 없음</string>
     <string name="bot_work_active_ago">%1$s 활동</string>
     <string name="bot_work_batch">%1$s: %2$d/%3$d</string>
     <string name="bot_work_ended_at">%1$d/%2$d에서 종료됨</string>
@@ -2970,6 +2990,18 @@
     </plurals>
     <plurals name="bot_harnesses_agents">
         <item quantity="other">에이전트 %1$d개</item>
+    </plurals>
+    <plurals name="bot_thr_open">
+        <item quantity="other">열림 %1$d개</item>
+    </plurals>
+    <plurals name="bot_thr_problems">
+        <item quantity="other">문제 %1$d개</item>
+    </plurals>
+    <plurals name="bot_thr_questions">
+        <item quantity="other">질문 %1$d개</item>
+    </plurals>
+    <plurals name="bot_thr_unmerged">
+        <item quantity="other">미병합 %1$d개</item>
     </plurals>
     <plurals name="bot_work_added">
         <item quantity="other">%1$d개 추가됨</item>

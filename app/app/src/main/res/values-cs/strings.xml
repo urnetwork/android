@@ -442,6 +442,26 @@
     <string name="bot_sessions_switch_title">Přepnout na %1$s</string>
     <string name="bot_sessions_switch_to">Kam</string>
     <string name="bot_sessions_title">Relace</string>
+    <string name="bot_thr_all">Dokončit vše</string>
+    <string name="bot_thr_always">Vždy pro tento repozitář</string>
+    <string name="bot_thr_close_pull">Zavřít i pull request</string>
+    <string name="bot_thr_drop">Zahodit</string>
+    <string name="bot_thr_editor">Otevřít editor</string>
+    <string name="bot_thr_finish">Dokončit</string>
+    <string name="bot_thr_fixed">Opraveno</string>
+    <string name="bot_thr_merge">Sloučit a odeslat</string>
+    <string name="bot_thr_one_repository">Nejdřív vyberte postup pro každý repozitář</string>
+    <string name="bot_thr_privacy">Soukromí</string>
+    <string name="bot_thr_pull">Otevřít pull request</string>
+    <string name="bot_thr_recommended">Použít doporučení</string>
+    <string name="bot_thr_reply">Odpovědět</string>
+    <string name="bot_thr_reports">Počet běhů hlásících tento problém · %1$d</string>
+    <string name="bot_thr_restore">Obnovit</string>
+    <string name="bot_thr_review">Zkontrolovat</string>
+    <string name="bot_thr_title">Zůstává otevřeno</string>
+    <string name="bot_thr_unavailable">Nedostupné</string>
+    <string name="bot_thr_untrusted">Nedůvěryhodný obsah</string>
+    <string name="bot_thr_zero">Nic nezůstalo otevřené</string>
     <string name="bot_work_active_ago">aktivní %1$s</string>
     <string name="bot_work_batch">%1$s: %2$d z %3$d</string>
     <string name="bot_work_ended_at">Skončilo na %1$d z %2$d</string>
@@ -2994,6 +3014,30 @@
         <item quantity="few">%1$d agenti</item>
         <item quantity="many">%1$d agenta</item>
         <item quantity="other">%1$d agentů</item>
+    </plurals>
+    <plurals name="bot_thr_open">
+        <item quantity="one">%1$d otevřený</item>
+        <item quantity="few">%1$d otevřené</item>
+        <item quantity="many">%1$d otevřených</item>
+        <item quantity="other">%1$d otevřených</item>
+    </plurals>
+    <plurals name="bot_thr_problems">
+        <item quantity="one">Problémy %1$d</item>
+        <item quantity="few">Problémy %1$d</item>
+        <item quantity="many">Problémy %1$d</item>
+        <item quantity="other">Problémy %1$d</item>
+    </plurals>
+    <plurals name="bot_thr_questions">
+        <item quantity="one">Otázky %1$d</item>
+        <item quantity="few">Otázky %1$d</item>
+        <item quantity="many">Otázky %1$d</item>
+        <item quantity="other">Otázky %1$d</item>
+    </plurals>
+    <plurals name="bot_thr_unmerged">
+        <item quantity="one">Nesloučeno %1$d</item>
+        <item quantity="few">Nesloučeno %1$d</item>
+        <item quantity="many">Nesloučeno %1$d</item>
+        <item quantity="other">Nesloučeno %1$d</item>
     </plurals>
     <plurals name="bot_work_added">
         <item quantity="one">%1$d přidán</item>

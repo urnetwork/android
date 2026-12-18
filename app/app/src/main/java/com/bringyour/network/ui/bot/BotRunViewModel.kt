@@ -12,6 +12,7 @@ import com.bringyour.network.sidecar.SidecarSdkAccess
 import com.bringyour.network.sidecar.SidecarSubs
 import com.bringyour.network.sidecar.executeOrDrop
 import com.bringyour.network.sidecar.sidecarAnswerOf
+import com.bringyour.network.sidecar.sidecarSurfaceRuns
 import com.bringyour.network.ui.bot.agents.BotHarnessHolder
 import com.bringyour.network.ui.bot.limit.ComingPlanLimitController
 import com.bringyour.network.ui.bot.limit.PlanLimitController
@@ -31,6 +32,7 @@ import java.util.concurrent.ExecutorService
 import java.util.concurrent.Executors
 import javax.inject.Inject
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.launch
 
 /**
@@ -52,6 +54,7 @@ class BotRunViewModel @Inject constructor(
 ) : ViewModel() {
 
     internal val settings = BotRunSettings.default()
+    internal val threads = BotThreadModel()
 
     private val worker: ExecutorService = Executors.newCachedThreadPool { Thread(it, "bot-run") }
 
@@ -108,6 +111,20 @@ class BotRunViewModel @Inject constructor(
     internal fun selectSession(agentId: String) = model.select(agentId)
 
     init {
+        viewModelScope.launch {
+            combine(host.state, access.sidecar, access.teamSignInChanges, access.memberEnrollmentChanges) { _, _, _, _ -> Unit }
+                .collect {
+                    val owner = access.sidecar.value
+                    val signIn = owner?.let { access.teamSignIn(it) }
+                    if (owner == null || signIn == null || !signIn.current || !sidecarSurfaceRuns(host.state.value)) {
+                        threads.bind(null)
+                    } else {
+                        threads.bind(SdkBotThreadSource(owner, access, {
+                            signIn.current && sidecarSurfaceRuns(host.state.value)
+                        }, worker, viewModelScope))
+                    }
+                }
+        }
         viewModelScope.launch { host.state.collect { model.setHost(it) } }
         viewModelScope.launch {
             access.sidecar.collect {
@@ -130,6 +147,7 @@ class BotRunViewModel @Inject constructor(
     }
 
     override fun onCleared() {
+        threads.bind(null)
         model.close()
         limits.close()
         boundLimits?.close()

@@ -442,6 +442,26 @@
     <string name="bot_sessions_switch_title">切换到 %1$s</string>
     <string name="bot_sessions_switch_to">前往</string>
     <string name="bot_sessions_title">会话</string>
+    <string name="bot_thr_all">全部完成</string>
+    <string name="bot_thr_always">始终对此仓库使用</string>
+    <string name="bot_thr_close_pull">同时关闭拉取请求</string>
+    <string name="bot_thr_drop">丢弃</string>
+    <string name="bot_thr_editor">打开编辑器</string>
+    <string name="bot_thr_finish">完成</string>
+    <string name="bot_thr_fixed">已修复</string>
+    <string name="bot_thr_merge">合并并推送</string>
+    <string name="bot_thr_one_repository">请先为每个仓库选择方式</string>
+    <string name="bot_thr_privacy">隐私</string>
+    <string name="bot_thr_pull">发起拉取请求</string>
+    <string name="bot_thr_recommended">采用建议</string>
+    <string name="bot_thr_reply">回复</string>
+    <string name="bot_thr_reports">报告此问题的运行次数 · %1$d</string>
+    <string name="bot_thr_restore">恢复</string>
+    <string name="bot_thr_review">检查</string>
+    <string name="bot_thr_title">未完成事项</string>
+    <string name="bot_thr_unavailable">不可用</string>
+    <string name="bot_thr_untrusted">不可信内容</string>
+    <string name="bot_thr_zero">无未完成事项</string>
     <string name="bot_work_active_ago">%1$s活跃</string>
     <string name="bot_work_batch">%1$s：%2$d/%3$d</string>
     <string name="bot_work_ended_at">在 %1$d/%2$d 处结束</string>
@@ -2970,6 +2990,18 @@
     </plurals>
     <plurals name="bot_harnesses_agents">
         <item quantity="other">%1$d 个智能体</item>
+    </plurals>
+    <plurals name="bot_thr_open">
+        <item quantity="other">%1$d 项未完成</item>
+    </plurals>
+    <plurals name="bot_thr_problems">
+        <item quantity="other">%1$d 个故障</item>
+    </plurals>
+    <plurals name="bot_thr_questions">
+        <item quantity="other">%1$d 个问题</item>
+    </plurals>
+    <plurals name="bot_thr_unmerged">
+        <item quantity="other">%1$d 项未合并</item>
     </plurals>
     <plurals name="bot_work_added">
         <item quantity="other">新增 %1$d 项</item>

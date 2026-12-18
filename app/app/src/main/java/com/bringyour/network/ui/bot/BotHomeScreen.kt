@@ -45,6 +45,8 @@ fun BotHomeScreen(
     openSessions: (() -> Unit)? = null,
     openHarnesses: (() -> Unit)? = null,
     openPrograms: (() -> Unit)? = null,
+    openThreadPrivacy: (() -> Unit)? = null,
+    openThreadDraft: ((String) -> Unit)? = null,
 ) {
     val window = LocalWindowLayout.current
     val run = @Composable {
@@ -55,6 +57,8 @@ fun BotHomeScreen(
             openSessions = openSessions,
             openHarnesses = openHarnesses,
             openPrograms = openPrograms,
+            openThreadPrivacy = openThreadPrivacy,
+            openThreadDraft = openThreadDraft,
         )
     }
     if (agentsPane == null || window.widthDp < WindowSizeClass.WIDTH_DP_EXPANDED_LOWER_BOUND) {

@@ -111,6 +111,8 @@ fun BotRunScreen(
     openSessions: (() -> Unit)? = null,
     openHarnesses: (() -> Unit)? = null,
     openPrograms: (() -> Unit)? = null,
+    openThreadPrivacy: (() -> Unit)? = null,
+    openThreadDraft: ((String) -> Unit)? = null,
 ) {
     val context = LocalContext.current
     // T23: a plan's limit that arrived while the run was away is read when it shows again
@@ -118,8 +120,13 @@ fun BotRunScreen(
         viewModel.limits.setVisible(true)
         onPauseOrDispose { viewModel.limits.setVisible(false) }
     }
+    if (viewModel.threads.ui.showing) {
+        BotThreadScreen(viewModel.threads, privacy = openThreadPrivacy, editor = openThreadDraft)
+        return
+    }
     BotRunContent(
         ui = viewModel.ui,
+        threads = viewModel.threads,
         work = viewModel.work,
         draft = viewModel.draft,
         settings = viewModel.settings,
@@ -159,6 +166,7 @@ internal fun BotRunContent(
     // T23's cards, a plan's limit each, where given
     limits: PlanLimitUi = PlanLimitUi(),
     limitActions: PlanLimitActions? = null,
+    threads: BotThreadModel? = null,
 ) {
     val workLabels = rememberBotWorkLabels()
     // the run's place, kept while the plan shows over it
@@ -173,6 +181,7 @@ internal fun BotRunContent(
         BotPills(
             ui, work, workLabels, settings.workTiers, actions, openModels, openBalance, openAgents,
             BotPillsOpen(sessions = openSessions, harnesses = openHarnesses, programs = openPrograms),
+            threads,
         )
         Box(modifier = Modifier.weight(1f).fillMaxWidth()) {
             when (val body = ui.body) {
@@ -246,56 +255,65 @@ private fun BotPills(
     openBalance: (() -> Unit)?,
     openAgents: (() -> Unit)?,
     opens: BotPillsOpen,
+    threads: BotThreadModel?,
 ) {
     Column(modifier = Modifier.fillMaxWidth().tabletReadableColumn().padding(horizontal = 16.dp, vertical = 8.dp)) {
-        Row(
-            modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            BotPill(onClick = opens.harnesses, icon = { BotPillIcon(Icons.Outlined.Memory) }) {
-                Text(stringResource(id = R.string.bot_run_this_device), style = MaterialTheme.typography.labelMedium, color = TextOnBackground)
-            }
-            val model = ui.model
-            if (model == null && openModels != null) {
-                // no model yet: the pill still opens Models (T4)
-                BotPill(onClick = openModels, icon = { BotPillIcon(Icons.Outlined.Psychology) }) {
-                    Text(stringResource(id = R.string.models_title), style = MaterialTheme.typography.labelMedium, color = TextOnBackground)
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+            Row(
+                modifier = Modifier.weight(1f).horizontalScroll(rememberScrollState()),
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                BotPill(onClick = opens.harnesses, icon = { BotPillIcon(Icons.Outlined.Memory) }) {
+                    Text(stringResource(id = R.string.bot_run_this_device), style = MaterialTheme.typography.labelMedium, color = TextOnBackground)
                 }
-            }
-            if (model != null) {
-                BotPill(onClick = openModels, icon = {
-                    when (model.assurance) {
-                        BotAssurance.TEE -> BotPillIcon(Icons.Outlined.Shield, stringResource(id = R.string.bot_run_badge_tee))
-                        BotAssurance.LOCAL -> BotPillIcon(Icons.Outlined.Smartphone, stringResource(id = R.string.bot_run_badge_local))
-                        else -> Unit
+                val model = ui.model
+                if (model == null && openModels != null) {
+                    // no model yet: the pill still opens Models (T4)
+                    BotPill(onClick = openModels, icon = { BotPillIcon(Icons.Outlined.Psychology) }) {
+                        Text(stringResource(id = R.string.models_title), style = MaterialTheme.typography.labelMedium, color = TextOnBackground)
                     }
-                }) {
-                    Text(model.name, style = MaterialTheme.typography.labelMedium, color = TextOnBackground, maxLines = 1)
                 }
-            }
-            val agentCount = ui.agents
-            if (agentCount == null && openAgents != null) {
-                // no count read yet: the pill still opens the agents (T5)
-                BotPill(onClick = openAgents, icon = { BotPillIcon(Icons.Outlined.Group) }) {
-                    Text(stringResource(id = R.string.support_agents), style = MaterialTheme.typography.labelMedium, color = TextOnBackground)
+                if (model != null) {
+                    BotPill(onClick = openModels, icon = {
+                        when (model.assurance) {
+                            BotAssurance.TEE -> BotPillIcon(Icons.Outlined.Shield, stringResource(id = R.string.bot_run_badge_tee))
+                            BotAssurance.LOCAL -> BotPillIcon(Icons.Outlined.Smartphone, stringResource(id = R.string.bot_run_badge_local))
+                            else -> Unit
+                        }
+                    }) {
+                        Text(model.name, style = MaterialTheme.typography.labelMedium, color = TextOnBackground, maxLines = 1)
+                    }
                 }
-            }
-            agentCount?.let { agents ->
-                val described = if (agents.waiting) {
-                    stringResource(id = R.string.bot_run_agents_waiting, agents.active)
-                } else {
-                    stringResource(id = R.string.bot_run_agents_active, agents.active)
+                val agentCount = ui.agents
+                if (agentCount == null && openAgents != null) {
+                    // no count read yet: the pill still opens the agents (T5)
+                    BotPill(onClick = openAgents, icon = { BotPillIcon(Icons.Outlined.Group) }) {
+                        Text(stringResource(id = R.string.support_agents), style = MaterialTheme.typography.labelMedium, color = TextOnBackground)
+                    }
                 }
-                BotPill(
-                    modifier = Modifier.semantics { contentDescription = described },
-                    onClick = openAgents,
-                    icon = { BotPillIcon(Icons.Outlined.Group) },
-                ) {
-                    Text(agents.active.toString(), style = MaterialTheme.typography.labelMedium, color = TextOnBackground)
-                    if (agents.waiting) {
-                        Spacer(Modifier.width(4.dp))
-                        Box(modifier = Modifier.size(6.dp).clip(CircleShape).background(Amber))
+                agentCount?.let { agents ->
+                    val described = if (agents.waiting) {
+                        stringResource(id = R.string.bot_run_agents_waiting, agents.active)
+                    } else {
+                        stringResource(id = R.string.bot_run_agents_active, agents.active)
+                    }
+                    BotPill(
+                        modifier = Modifier.semantics { contentDescription = described },
+                        onClick = openAgents,
+                        icon = { BotPillIcon(Icons.Outlined.Group) },
+                    ) {
+                        Text(agents.active.toString(), style = MaterialTheme.typography.labelMedium, color = TextOnBackground)
+                        if (agents.waiting) {
+                            Spacer(Modifier.width(4.dp))
+                            Box(modifier = Modifier.size(6.dp).clip(CircleShape).background(Amber))
+                        }
+                    }
+                }
+                // T13, the programs over the sdk's Programs() (ProgramsPage)
+                opens.programs?.let { openPrograms ->
+                    BotPill(onClick = openPrograms, icon = { BotPillIcon(Icons.Outlined.AccountTree) }) {
+                        Text(stringResource(id = R.string.bot_programs_title), style = MaterialTheme.typography.labelMedium, color = TextOnBackground)
                     }
                 }
             }
@@ -308,10 +326,9 @@ private fun BotPills(
             ) {
                 Text(ui.balanceNanoUsd?.let(::botUsd) ?: "—", style = MaterialTheme.typography.labelMedium, color = TextOnBackground)
             }
-            // T13, the programs over the sdk's Programs() (ProgramsPage)
-            opens.programs?.let { openPrograms ->
-                BotPill(onClick = openPrograms, icon = { BotPillIcon(Icons.Outlined.AccountTree) }) {
-                    Text(stringResource(id = R.string.bot_programs_title), style = MaterialTheme.typography.labelMedium, color = TextOnBackground)
+            threads?.let { current ->
+                BotPill(onClick = current::open, icon = { BotPillIcon(Icons.Outlined.Schedule) }) {
+                    BotThreadBadge(current.ui.review)
                 }
             }
         }

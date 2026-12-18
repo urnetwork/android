@@ -442,6 +442,26 @@
     <string name="bot_sessions_switch_title">%1$s पर स्विच करें</string>
     <string name="bot_sessions_switch_to">कहां</string>
     <string name="bot_sessions_title">सत्र</string>
+    <string name="bot_thr_all">सब पूरा करें</string>
+    <string name="bot_thr_always">इस रिपॉज़िटरी के लिए हमेशा</string>
+    <string name="bot_thr_close_pull">पुल रिक्वेस्ट भी बंद करें</string>
+    <string name="bot_thr_drop">छोड़ें</string>
+    <string name="bot_thr_editor">एडिटर खोलें</string>
+    <string name="bot_thr_finish">पूरा करें</string>
+    <string name="bot_thr_fixed">ठीक किया गया</string>
+    <string name="bot_thr_merge">मर्ज और पुश करें</string>
+    <string name="bot_thr_one_repository">पहले हर रिपॉज़िटरी के लिए तरीका चुनें</string>
+    <string name="bot_thr_privacy">गोपनीयता</string>
+    <string name="bot_thr_pull">पुल रिक्वेस्ट खोलें</string>
+    <string name="bot_thr_recommended">सुझाव अपनाएँ</string>
+    <string name="bot_thr_reply">जवाब दें</string>
+    <string name="bot_thr_reports">इस समस्या की रिपोर्ट करने वाले रन · %1$d</string>
+    <string name="bot_thr_restore">बहाल करें</string>
+    <string name="bot_thr_review">समीक्षा करें</string>
+    <string name="bot_thr_title">बाकी काम</string>
+    <string name="bot_thr_unavailable">उपलब्ध नहीं</string>
+    <string name="bot_thr_untrusted">अविश्वसनीय सामग्री</string>
+    <string name="bot_thr_zero">कुछ भी बाकी नहीं</string>
     <string name="bot_work_active_ago">%1$s सक्रिय</string>
     <string name="bot_work_batch">%1$s: %3$d में से %2$d</string>
     <string name="bot_work_ended_at">%2$d में से %1$d पर समाप्त</string>
@@ -2978,6 +2998,22 @@
     <plurals name="bot_harnesses_agents">
         <item quantity="one">%1$d एजेंट</item>
         <item quantity="other">%1$d एजेंट</item>
+    </plurals>
+    <plurals name="bot_thr_open">
+        <item quantity="one">%1$d खुला</item>
+        <item quantity="other">%1$d खुले</item>
+    </plurals>
+    <plurals name="bot_thr_problems">
+        <item quantity="one">समस्याएँ %1$d</item>
+        <item quantity="other">समस्याएँ %1$d</item>
+    </plurals>
+    <plurals name="bot_thr_questions">
+        <item quantity="one">%1$d सवाल</item>
+        <item quantity="other">%1$d सवाल</item>
+    </plurals>
+    <plurals name="bot_thr_unmerged">
+        <item quantity="one">मर्ज बाकी %1$d</item>
+        <item quantity="other">मर्ज बाकी %1$d</item>
     </plurals>
     <plurals name="bot_work_added">
         <item quantity="one">%1$d जोड़ा गया</item>

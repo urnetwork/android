@@ -442,6 +442,26 @@
     <string name="bot_sessions_switch_title">Cambiar a %1$s</string>
     <string name="bot_sessions_switch_to">Hacia</string>
     <string name="bot_sessions_title">Sesiones</string>
+    <string name="bot_thr_all">Finalizar todo</string>
+    <string name="bot_thr_always">Siempre para este repositorio</string>
+    <string name="bot_thr_close_pull">Cerrar también la solicitud de incorporación de cambios</string>
+    <string name="bot_thr_drop">Descartar</string>
+    <string name="bot_thr_editor">Abrir editor</string>
+    <string name="bot_thr_finish">Finalizar</string>
+    <string name="bot_thr_fixed">Corregido</string>
+    <string name="bot_thr_merge">Fusionar y enviar</string>
+    <string name="bot_thr_one_repository">Elige primero un método en cada repositorio</string>
+    <string name="bot_thr_privacy">Privacidad</string>
+    <string name="bot_thr_pull">Abrir una solicitud de incorporación de cambios</string>
+    <string name="bot_thr_recommended">Usar recomendación</string>
+    <string name="bot_thr_reply">Responder</string>
+    <string name="bot_thr_reports">Ejecuciones que avisaron del problema · %1$d</string>
+    <string name="bot_thr_restore">Restaurar</string>
+    <string name="bot_thr_review">Revisar</string>
+    <string name="bot_thr_title">Pendientes</string>
+    <string name="bot_thr_unavailable">No disponible</string>
+    <string name="bot_thr_untrusted">Contenido no confiable</string>
+    <string name="bot_thr_zero">Nada pendiente</string>
     <string name="bot_work_active_ago">activo %1$s</string>
     <string name="bot_work_batch">%1$s: %2$d de %3$d</string>
     <string name="bot_work_ended_at">Terminó en %1$d de %2$d</string>
@@ -2978,6 +2998,22 @@
     <plurals name="bot_harnesses_agents">
         <item quantity="one">%1$d agente</item>
         <item quantity="other">%1$d agentes</item>
+    </plurals>
+    <plurals name="bot_thr_open">
+        <item quantity="one">%1$d abierto</item>
+        <item quantity="other">%1$d abiertos</item>
+    </plurals>
+    <plurals name="bot_thr_problems">
+        <item quantity="one">%1$d problema</item>
+        <item quantity="other">%1$d problemas</item>
+    </plurals>
+    <plurals name="bot_thr_questions">
+        <item quantity="one">%1$d pregunta</item>
+        <item quantity="other">%1$d preguntas</item>
+    </plurals>
+    <plurals name="bot_thr_unmerged">
+        <item quantity="one">%1$d sin fusionar</item>
+        <item quantity="other">%1$d sin fusionar</item>
     </plurals>
     <plurals name="bot_work_added">
         <item quantity="one">%1$d agregado</item>

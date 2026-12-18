@@ -442,6 +442,26 @@
     <string name="bot_sessions_switch_title">Chuyển sang %1$s</string>
     <string name="bot_sessions_switch_to">Đến</string>
     <string name="bot_sessions_title">Các phiên</string>
+    <string name="bot_thr_all">Hoàn tất tất cả</string>
+    <string name="bot_thr_always">Luôn áp dụng cho kho này</string>
+    <string name="bot_thr_close_pull">Đóng cả yêu cầu kéo</string>
+    <string name="bot_thr_drop">Bỏ</string>
+    <string name="bot_thr_editor">Mở trình soạn thảo</string>
+    <string name="bot_thr_finish">Hoàn tất</string>
+    <string name="bot_thr_fixed">Đã sửa</string>
+    <string name="bot_thr_merge">Hợp nhất và đẩy</string>
+    <string name="bot_thr_one_repository">Trước hết hãy chọn phương thức cho mỗi kho</string>
+    <string name="bot_thr_privacy">Quyền riêng tư</string>
+    <string name="bot_thr_pull">Mở yêu cầu kéo</string>
+    <string name="bot_thr_recommended">Dùng đề xuất</string>
+    <string name="bot_thr_reply">Trả lời</string>
+    <string name="bot_thr_reports">Lượt chạy báo lỗi này · %1$d</string>
+    <string name="bot_thr_restore">Khôi phục</string>
+    <string name="bot_thr_review">Xem lại</string>
+    <string name="bot_thr_title">Còn mở</string>
+    <string name="bot_thr_unavailable">Không khả dụng</string>
+    <string name="bot_thr_untrusted">Nội dung không đáng tin cậy</string>
+    <string name="bot_thr_zero">Không còn mục nào</string>
     <string name="bot_work_active_ago">hoạt động %1$s</string>
     <string name="bot_work_batch">%1$s: %2$d/%3$d</string>
     <string name="bot_work_ended_at">Đã kết thúc ở %1$d/%2$d</string>
@@ -2970,6 +2990,18 @@
     </plurals>
     <plurals name="bot_harnesses_agents">
         <item quantity="other">%1$d tác tử</item>
+    </plurals>
+    <plurals name="bot_thr_open">
+        <item quantity="other">%1$d đang mở</item>
+    </plurals>
+    <plurals name="bot_thr_problems">
+        <item quantity="other">%1$d vấn đề</item>
+    </plurals>
+    <plurals name="bot_thr_questions">
+        <item quantity="other">%1$d câu hỏi</item>
+    </plurals>
+    <plurals name="bot_thr_unmerged">
+        <item quantity="other">%1$d chưa hợp nhất</item>
     </plurals>
     <plurals name="bot_work_added">
         <item quantity="other">đã thêm %1$d</item>

@@ -442,6 +442,26 @@
     <string name="bot_sessions_switch_title">Badilisha hadi %1$s</string>
     <string name="bot_sessions_switch_to">Kwenda</string>
     <string name="bot_sessions_title">Vipindi</string>
+    <string name="bot_thr_all">Kamilisha yote</string>
+    <string name="bot_thr_always">Kila wakati kwa hazina hii</string>
+    <string name="bot_thr_close_pull">Funga pia ombi la kuunganisha</string>
+    <string name="bot_thr_drop">Tupa</string>
+    <string name="bot_thr_editor">Fungua kihariri</string>
+    <string name="bot_thr_finish">Kamilisha</string>
+    <string name="bot_thr_fixed">Imerekebishwa</string>
+    <string name="bot_thr_merge">Unganisha na utume</string>
+    <string name="bot_thr_one_repository">Chagua njia ya kila hazina kwanza</string>
+    <string name="bot_thr_privacy">Faragha</string>
+    <string name="bot_thr_pull">Fungua ombi la kuunganisha</string>
+    <string name="bot_thr_recommended">Tumia pendekezo</string>
+    <string name="bot_thr_reply">Jibu</string>
+    <string name="bot_thr_reports">Uendeshaji ulioripoti tatizo hili · %1$d</string>
+    <string name="bot_thr_restore">Rejesha</string>
+    <string name="bot_thr_review">Kagua</string>
+    <string name="bot_thr_title">Yaliyo wazi</string>
+    <string name="bot_thr_unavailable">Haipatikani</string>
+    <string name="bot_thr_untrusted">Maudhui yasiyoaminika</string>
+    <string name="bot_thr_zero">Hakuna kilichobaki</string>
     <string name="bot_work_active_ago">ilikuwa hai %1$s</string>
     <string name="bot_work_batch">%1$s: %2$d kati ya %3$d</string>
     <string name="bot_work_ended_at">Iliisha kwenye %1$d kati ya %2$d</string>
@@ -2978,6 +2998,22 @@
     <plurals name="bot_harnesses_agents">
         <item quantity="one">wakala %1$d</item>
         <item quantity="other">mawakala %1$d</item>
+    </plurals>
+    <plurals name="bot_thr_open">
+        <item quantity="one">%1$d wazi</item>
+        <item quantity="other">%1$d wazi</item>
+    </plurals>
+    <plurals name="bot_thr_problems">
+        <item quantity="one">Matatizo %1$d</item>
+        <item quantity="other">Matatizo %1$d</item>
+    </plurals>
+    <plurals name="bot_thr_questions">
+        <item quantity="one">Maswali %1$d</item>
+        <item quantity="other">Maswali %1$d</item>
+    </plurals>
+    <plurals name="bot_thr_unmerged">
+        <item quantity="one">Bila kuunganisha %1$d</item>
+        <item quantity="other">Bila kuunganisha %1$d</item>
     </plurals>
     <plurals name="bot_work_added">
         <item quantity="one">%1$d imeongezwa</item>

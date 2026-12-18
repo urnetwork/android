@@ -442,6 +442,26 @@
     <string name="bot_sessions_switch_title">Przełącz na %1$s</string>
     <string name="bot_sessions_switch_to">Dokąd</string>
     <string name="bot_sessions_title">Sesje</string>
+    <string name="bot_thr_all">Zakończ wszystko</string>
+    <string name="bot_thr_always">Zawsze dla tego repozytorium</string>
+    <string name="bot_thr_close_pull">Zamknij też pull request</string>
+    <string name="bot_thr_drop">Odrzuć</string>
+    <string name="bot_thr_editor">Otwórz edytor</string>
+    <string name="bot_thr_finish">Zakończ</string>
+    <string name="bot_thr_fixed">Naprawione</string>
+    <string name="bot_thr_merge">Scal i wyślij</string>
+    <string name="bot_thr_one_repository">Najpierw wybierz metodę w każdym repozytorium</string>
+    <string name="bot_thr_privacy">Prywatność</string>
+    <string name="bot_thr_pull">Otwórz pull request</string>
+    <string name="bot_thr_recommended">Użyj zalecenia</string>
+    <string name="bot_thr_reply">Odpowiedz</string>
+    <string name="bot_thr_reports">Uruchomienia zgłaszające ten problem · %1$d</string>
+    <string name="bot_thr_restore">Przywróć</string>
+    <string name="bot_thr_review">Sprawdź</string>
+    <string name="bot_thr_title">Nadal otwarte</string>
+    <string name="bot_thr_unavailable">Niedostępna</string>
+    <string name="bot_thr_untrusted">Niezaufana treść</string>
+    <string name="bot_thr_zero">Nic nie pozostało</string>
     <string name="bot_work_active_ago">aktywny %1$s</string>
     <string name="bot_work_batch">%1$s: %2$d z %3$d</string>
     <string name="bot_work_ended_at">Zakończono na %1$d z %2$d</string>
@@ -2994,6 +3014,30 @@
         <item quantity="few">%1$d agenty</item>
         <item quantity="many">%1$d agentów</item>
         <item quantity="other">%1$d agenta</item>
+    </plurals>
+    <plurals name="bot_thr_open">
+        <item quantity="one">%1$d otwarty</item>
+        <item quantity="few">%1$d otwarte</item>
+        <item quantity="many">%1$d otwartych</item>
+        <item quantity="other">%1$d otwartego</item>
+    </plurals>
+    <plurals name="bot_thr_problems">
+        <item quantity="one">Problemy %1$d</item>
+        <item quantity="few">Problemy %1$d</item>
+        <item quantity="many">Problemy %1$d</item>
+        <item quantity="other">Problemy %1$d</item>
+    </plurals>
+    <plurals name="bot_thr_questions">
+        <item quantity="one">Pytania %1$d</item>
+        <item quantity="few">Pytania %1$d</item>
+        <item quantity="many">Pytania %1$d</item>
+        <item quantity="other">Pytania %1$d</item>
+    </plurals>
+    <plurals name="bot_thr_unmerged">
+        <item quantity="one">Niescalone %1$d</item>
+        <item quantity="few">Niescalone %1$d</item>
+        <item quantity="many">Niescalone %1$d</item>
+        <item quantity="other">Niescalone %1$d</item>
     </plurals>
     <plurals name="bot_work_added">
         <item quantity="one">%1$d dodany</item>

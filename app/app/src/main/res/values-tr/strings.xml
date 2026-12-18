@@ -442,6 +442,26 @@
     <string name="bot_sessions_switch_title">%1$s oturumuna geç</string>
     <string name="bot_sessions_switch_to">Nereye</string>
     <string name="bot_sessions_title">Oturumlar</string>
+    <string name="bot_thr_all">Tümünü bitir</string>
+    <string name="bot_thr_always">Bu depo için her zaman</string>
+    <string name="bot_thr_close_pull">Çekme isteğini de kapat</string>
+    <string name="bot_thr_drop">Vazgeç</string>
+    <string name="bot_thr_editor">Düzenleyiciyi aç</string>
+    <string name="bot_thr_finish">Bitir</string>
+    <string name="bot_thr_fixed">Düzeltildi</string>
+    <string name="bot_thr_merge">Birleştir ve gönder</string>
+    <string name="bot_thr_one_repository">Önce her depo için bir yöntem seçin</string>
+    <string name="bot_thr_privacy">Gizlilik</string>
+    <string name="bot_thr_pull">Çekme isteği aç</string>
+    <string name="bot_thr_recommended">Öneriyi kullan</string>
+    <string name="bot_thr_reply">Yanıtla</string>
+    <string name="bot_thr_reports">Bu sorunu bildiren çalıştırmalar · %1$d</string>
+    <string name="bot_thr_restore">Geri yükle</string>
+    <string name="bot_thr_review">İncele</string>
+    <string name="bot_thr_title">Açık kalanlar</string>
+    <string name="bot_thr_unavailable">Kullanılamıyor</string>
+    <string name="bot_thr_untrusted">Güvenilmeyen içerik</string>
+    <string name="bot_thr_zero">Bekleyen iş yok</string>
     <string name="bot_work_active_ago">%1$s etkindi</string>
     <string name="bot_work_batch">%1$s: %2$d/%3$d</string>
     <string name="bot_work_ended_at">%1$d/%2$d noktasında sona erdi</string>
@@ -2978,6 +2998,22 @@
     <plurals name="bot_harnesses_agents">
         <item quantity="one">%1$d ajan</item>
         <item quantity="other">%1$d ajan</item>
+    </plurals>
+    <plurals name="bot_thr_open">
+        <item quantity="one">%1$d açık</item>
+        <item quantity="other">%1$d açık</item>
+    </plurals>
+    <plurals name="bot_thr_problems">
+        <item quantity="one">%1$d sorun</item>
+        <item quantity="other">%1$d sorun</item>
+    </plurals>
+    <plurals name="bot_thr_questions">
+        <item quantity="one">%1$d soru</item>
+        <item quantity="other">%1$d soru</item>
+    </plurals>
+    <plurals name="bot_thr_unmerged">
+        <item quantity="one">Birleştirilmemiş %1$d</item>
+        <item quantity="other">Birleştirilmemiş %1$d</item>
     </plurals>
     <plurals name="bot_work_added">
         <item quantity="one">%1$d eklendi</item>

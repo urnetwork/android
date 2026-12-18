@@ -442,6 +442,26 @@
     <string name="bot_sessions_switch_title">Переключиться на %1$s</string>
     <string name="bot_sessions_switch_to">Куда</string>
     <string name="bot_sessions_title">Сеансы</string>
+    <string name="bot_thr_all">Завершить всё</string>
+    <string name="bot_thr_always">Всегда для этого репозитория</string>
+    <string name="bot_thr_close_pull">Также закрыть запрос на слияние</string>
+    <string name="bot_thr_drop">Отбросить</string>
+    <string name="bot_thr_editor">Открыть редактор</string>
+    <string name="bot_thr_finish">Завершить</string>
+    <string name="bot_thr_fixed">Исправлено</string>
+    <string name="bot_thr_merge">Объединить и отправить</string>
+    <string name="bot_thr_one_repository">Сначала выберите метод для каждого репозитория</string>
+    <string name="bot_thr_privacy">Конфиденциальность</string>
+    <string name="bot_thr_pull">Открыть запрос на слияние</string>
+    <string name="bot_thr_recommended">Применить рекомендацию</string>
+    <string name="bot_thr_reply">Ответить</string>
+    <string name="bot_thr_reports">Запуски, сообщившие об этой проблеме · %1$d</string>
+    <string name="bot_thr_restore">Восстановить</string>
+    <string name="bot_thr_review">Проверить</string>
+    <string name="bot_thr_title">Незавершённые</string>
+    <string name="bot_thr_unavailable">Недоступно</string>
+    <string name="bot_thr_untrusted">Ненадёжное содержимое</string>
+    <string name="bot_thr_zero">Ничего не осталось</string>
     <string name="bot_work_active_ago">был активен %1$s</string>
     <string name="bot_work_batch">%1$s: %2$d из %3$d</string>
     <string name="bot_work_ended_at">Завершено на %1$d из %2$d</string>
@@ -2994,6 +3014,30 @@
         <item quantity="few">%1$d агента</item>
         <item quantity="many">%1$d агентов</item>
         <item quantity="other">%1$d агента</item>
+    </plurals>
+    <plurals name="bot_thr_open">
+        <item quantity="one">открыто: %1$d</item>
+        <item quantity="few">открыто: %1$d</item>
+        <item quantity="many">открыто: %1$d</item>
+        <item quantity="other">открыто: %1$d</item>
+    </plurals>
+    <plurals name="bot_thr_problems">
+        <item quantity="one">Проблемы %1$d</item>
+        <item quantity="few">Проблемы %1$d</item>
+        <item quantity="many">Проблемы %1$d</item>
+        <item quantity="other">Проблемы %1$d</item>
+    </plurals>
+    <plurals name="bot_thr_questions">
+        <item quantity="one">Вопросы %1$d</item>
+        <item quantity="few">Вопросы %1$d</item>
+        <item quantity="many">Вопросы %1$d</item>
+        <item quantity="other">Вопросы %1$d</item>
+    </plurals>
+    <plurals name="bot_thr_unmerged">
+        <item quantity="one">Без слияния %1$d</item>
+        <item quantity="few">Без слияния %1$d</item>
+        <item quantity="many">Без слияния %1$d</item>
+        <item quantity="other">Без слияния %1$d</item>
     </plurals>
     <plurals name="bot_work_added">
         <item quantity="one">добавлено: %1$d</item>
