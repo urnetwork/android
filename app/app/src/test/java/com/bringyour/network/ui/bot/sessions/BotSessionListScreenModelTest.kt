@@ -580,7 +580,7 @@ class BotSessionListScreenModelTest {
     }
 
     @Test
-    fun anOpenedRunTheHistoryDoesNotListOpensSwitchForItself() {
+    fun aMissingHistoryRowCannotSupplyAFreeClaimOrAnIndirectSwitch() {
         bind()
         model.openRun("r7", "limiter-fix")
         fake.answer("runs", BotRead.Ok(listOf(run("r1"))))
@@ -590,14 +590,21 @@ class BotSessionListScreenModelTest {
         assertFalse(sheet.resolving)
         assertEquals(BotSessionSpec("r7"), sheet.spec)
         assertEquals("limiter-fix", sheet.label)
-        assertTrue(fake.calls.containsAll(listOf("models", "plan:r7:")))
+        assertEquals("", sheet.refusal)
+        assertFalse(sheet.canSwitch)
+        model.toggleModels()
+        model.chooseModel("other")
+        model.switch()
+        drain()
+        assertEquals(0, fake.waiting("models"))
+        assertFalse(fake.calls.any { it.startsWith("plan:") || it.startsWith("continue:") })
     }
 
     @Test
     fun theSheetSaysWhereThePlanSaysTheSessionLastRan() {
         bind()
         model.openRun("r7", "limiter-fix")
-        fake.answer("runs", BotRead.Ok(listOf<BotSessionRun>()))
+        fake.answer("runs", BotRead.Ok(listOf(run("r7", label = "limiter-fix"))))
         fake.answer("agents", BotRead.Ok(listOf<BotHarnessAgent>()))
         drain()
         assertFalse(model.ui.switch!!.here)

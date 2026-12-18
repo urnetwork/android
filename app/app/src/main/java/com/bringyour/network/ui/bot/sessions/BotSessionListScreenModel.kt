@@ -204,7 +204,7 @@ internal class BotSessionListScreenModel(
      * saying it reads them until then.
      */
     fun openRun(runId: String, label: String) {
-        if (!running || runId.isEmpty() || ui.switch?.switching == true) return
+        if (!running || runId.isEmpty() || ui.joined != null || ui.switch?.switching == true) return
         planAsk += 1
         ui = ui.copy(switch = BotSwitchUi(label = label, here = false, spec = BotSessionSpec(runId), resolving = true))
         readFor(runId)
@@ -221,7 +221,7 @@ internal class BotSessionListScreenModel(
     /** The list of models this device may use, opened or closed under the model. */
     fun toggleModels() {
         val sheet = ui.switch ?: return
-        if (sheet.switching || sheet.resolving) return
+        if (!running || sheet.refusal != null || sheet.switching || sheet.resolving) return
         ui = ui.copy(switch = sheet.copy(choosing = !sheet.choosing))
         if (!sheet.choosing) read(Read.MODELS)
     }
@@ -229,7 +229,7 @@ internal class BotSessionListScreenModel(
     /** The person chose the model the session goes on with: the plan is read again for it. */
     fun chooseModel(name: String) {
         val sheet = ui.switch ?: return
-        if (sheet.switching || sheet.resolving || name.isEmpty()) return
+        if (!running || sheet.refusal != null || sheet.switching || sheet.resolving || name.isEmpty()) return
         val spec = sheet.spec.copy(model = name)
         ui = ui.copy(switch = sheet.copy(spec = spec, plan = null, refusal = null, choosing = false, failed = null))
         plan(spec)
@@ -301,7 +301,7 @@ internal class BotSessionListScreenModel(
      * The opened run's session, once Runs and Agents() asked after the card
      * opened it have answered: T1 takes the agent of this device's Harness
      * that holds the session; else T10 opens for the session's newest run,
-     * or for the run itself where the history lists neither. Where Agents()
+     * only with a verified free claim on that entry. Where Agents()
      * couldn't be read or no Harness is open, or the history couldn't be read
      * for a run no agent here holds, the sheet says it can't be switched
      * into: nothing is guessed from an older read.
@@ -329,13 +329,9 @@ internal class BotSessionListScreenModel(
             row?.action == BotSessionAction.UNAVAILABLE || row?.action == BotSessionAction.JOIN ->
                 ui = ui.copy(switch = sheet.copy(resolving = false, refusal = ""))
             agentId != null -> ui = ui.copy(switch = null, selected = agentId)
-            listed == null -> ui = ui.copy(switch = sheet.copy(resolving = false, refusal = ""))
-            row != null -> openSwitch(row)
-            else -> {
-                ui = ui.copy(switch = sheet.copy(resolving = false))
-                read(Read.MODELS)
-                plan(sheet.spec)
-            }
+            row?.action == BotSessionAction.SWITCH && listed != null -> openSwitch(row)
+            // A missing row provides no claim evidence, even after a successful history read.
+            else -> ui = ui.copy(switch = sheet.copy(resolving = false, refusal = ""))
         }
     }
 
