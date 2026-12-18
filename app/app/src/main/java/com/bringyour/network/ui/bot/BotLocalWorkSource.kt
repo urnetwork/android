@@ -8,6 +8,7 @@ import com.bringyour.network.sidecar.sidecarSurfaceRuns
 import com.bringyour.sdk.Api
 import com.bringyour.sdk.Sidecar
 import com.bringyour.sdk.SidecarHarness
+import com.bringyour.sdk.SidecarHarnessWork
 import com.bringyour.sdk.SidecarHarnessWorkListener
 import com.bringyour.sdk.Sub
 import java.util.concurrent.atomic.AtomicBoolean
@@ -43,6 +44,37 @@ internal class BotLocalWorkSource private constructor(
     private fun verified(): Boolean = runCatching {
         inScope() && enrollment.verifiedForRead() && inScope()
     }.getOrDefault(false)
+
+    override val pages = object : BotWorkPages {
+        override suspend fun items(reference: BotWorkPlanRef, query: String) =
+            readPage(reference) { it.items(query) }
+
+        override suspend fun earlierGoals(before: String) = readPage(null) { it.earlierGoals(before) }
+    }
+
+    // Items is a read of a step in the current plan. A later plan may reuse both the step and its title.
+    private suspend fun readPage(reference: BotWorkPlanRef?, read: (SidecarHarnessWork) -> String?): String? =
+        withContext(Dispatchers.IO) {
+            if (!verified() || !scope.isActive) return@withContext null
+            try {
+                val source = harness.work(pair.agent, pair.run) ?: return@withContext null
+                fun matches(): Boolean {
+                    if (reference == null) return true
+                    val snapshot = (decodeBotWorkMessage(source.state().orEmpty()) as? BotWorkMessage.Snapshot)?.value
+                        ?: return false
+                    val report = snapshot.work ?: return false
+                    return pair == reference.pair && snapshot.pair == pair &&
+                        snapshot.revision == reference.reportRevision &&
+                        report.goalRevision == reference.goalRevision && report.revision == reference.reportRevision
+                }
+                if (!matches() || !verified()) return@withContext null
+                read(source)?.takeIf { isActive && scope.isActive && verified() && matches() && verified() }
+            } catch (cancelled: CancellationException) {
+                throw cancelled
+            } catch (_: Exception) {
+                null
+            }
+        }
 
     override fun subscribe(deliver: (BotWorkMessage) -> Unit): AutoCloseable = observe { update, _ -> deliver(update) }
 

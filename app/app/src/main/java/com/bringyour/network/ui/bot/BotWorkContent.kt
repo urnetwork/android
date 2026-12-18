@@ -44,6 +44,8 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.progressBarRangeInfo
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
+import androidx.compose.ui.res.stringResource
+import com.bringyour.network.R
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.LayoutDirection
@@ -289,6 +291,9 @@ internal fun BotWorkChangeCard(
                 if (card.newGoal) labels.newGoal else labels.change(card.counts),
                 style = MaterialTheme.typography.titleSmall,
             )
+            if (card.runningTogether > 1) {
+                Text(stringResource(R.string.plan_simultaneous, card.runningTogether), style = MaterialTheme.typography.bodySmall)
+            }
             // the goal as the program reported it, plain text
             card.goal.takeIf { it.isNotBlank() }?.let { goal ->
                 Text(goal, style = MaterialTheme.typography.bodyMedium, maxLines = layout.summaryLines, overflow = TextOverflow.Ellipsis)

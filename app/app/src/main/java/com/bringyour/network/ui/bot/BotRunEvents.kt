@@ -32,7 +32,11 @@ internal sealed interface BotEvent {
     data class AgentStart(override val agent: String) : BotEvent
 
     // A refresh hint only. All data comes from the current local owner.
-    data class CardChanged(override val agent: String, val firstPassRun: String = "") : BotEvent
+    data class CardChanged(
+        override val agent: String,
+        val firstPassRun: String = "",
+        val cut: BotDeadlineCard.Cut? = null,
+    ) : BotEvent
 
     data class Problem(val title: String, val untrusted: Boolean)
 
@@ -345,7 +349,15 @@ internal object BotEvents {
             "ui_response" -> BotEvent.UiResponse(agent, event.text("id").ifEmpty { return null })
             "work_update" -> workUpdate(agent, event)
             "first_pass" -> if (event.flag("withheld") || agent.isEmpty()) null else BotEvent.CardChanged(agent, event.text("run"))
-            "deadline", "later_step", "plan_cut", "skeleton", "hosts" ->
+            "plan_cut" -> {
+                if (event.flag("withheld") || agent.isEmpty()) return null
+                val detail = event.obj("cut")
+                val step = detail?.text("step").orEmpty()
+                val why = detail?.text("why").orEmpty()
+                val cut = if (step.isNotBlank() && why.isNotBlank()) BotDeadlineCard.Cut(step, why) else null
+                BotEvent.CardChanged(agent, cut = cut)
+            }
+            "deadline", "later_step", "skeleton", "hosts" ->
                 if (event.flag("withheld") || agent.isEmpty()) null else BotEvent.CardChanged(agent)
             else -> null
         }

@@ -16,9 +16,16 @@ package com.bringyour.network.ui.bot
 
 /** The run's Work as T1 reads it: the bar's observation, and T25's own of the same pair. */
 internal interface BotRunWorkSource : BotWorkSource {
+    val pages: BotWorkPages? get() = null
+
     // T25's observation: each state as the sdk wrote it, the first at once, then onWithdraw once, where the
     // plan may no longer show (a sign-out, another member, the Sidecar closing). Closing it ends it
     fun subscribeStates(onState: (String) -> Unit, onWithdraw: () -> Unit): AutoCloseable
+}
+
+internal interface BotWorkPages {
+    suspend fun items(reference: BotWorkPlanRef, query: String): String?
+    suspend fun earlierGoals(before: String): String?
 }
 
 /** The last report a terminal saw of its agent's run: the next card's baseline. */

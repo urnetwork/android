@@ -488,6 +488,9 @@ internal fun BotLineRow(entry: BotTerminalEntry.Line) {
         BotLineKind.UNTRUSTED_PROBLEM -> stringResource(id = R.string.bot_run_problem_reported) + " · " +
             stringResource(id = R.string.bot_run_untrusted_text) + "\n" + entry.text
         BotLineKind.WAITED -> stringResource(R.string.bot_wait_waited, botWaitDuration(entry.first), entry.text)
+        BotLineKind.PLAN_CUT -> stringResource(
+            R.string.bot_work_parts, stringResource(R.string.bot_deadline_cut, entry.text), entry.detail,
+        )
         BotLineKind.ABORTED -> stringResource(id = R.string.bot_run_stopped)
         BotLineKind.FAILED -> stringResource(id = R.string.bot_run_run_failed) + "\n" + entry.text
         BotLineKind.RETRYING -> stringResource(id = R.string.bot_run_retrying, entry.first, entry.second)

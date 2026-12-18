@@ -60,6 +60,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
@@ -165,12 +167,24 @@ internal fun BotRunContent(
     val terminalState = rememberLazyListState()
     val follow = remember { mutableStateOf(true) }
     val plan = ui.plan
+    var focusComposer by remember(ui.planOpens) { mutableStateOf(false) }
     if (plan != null) {
         Column(Modifier.fillMaxSize().background(PageBackground)) {
-            if (plan.target == null && ui.deadline != null && ui.deadline.pair == ui.planOpens) {
-                BotRunDeadline(ui.deadline, ui.deadlinePending, ui.deadlineError, actions::deadline)
+            val steer: (() -> Unit)? = if (ui.ready && ui.terminal.running && ui.planOpens == plan.owner.pair) {
+                {
+                    focusComposer = true
+                    actions.closePlan()
+                }
+            } else null
+            BotRunPlanContent(plan, rememberBotWorkPlanLabels(workLabels), settings.workTiers, actions::closePlan, steer) { revision ->
+                val card = ui.deadline
+                if (card != null && card.pair == ui.planOpens && card.pair == plan.owner.pair &&
+                    card.workRevision >= 0 && card.workRevision.toULong() == revision) {
+                    BotRunDeadline(card, ui.deadlinePending, ui.deadlineError, actions::deadline)
+                    card.ready?.let { Text(stringResource(R.string.bot_deadline_delivered, botClockTime(it, card.observed))) }
+                    BotDeadlineEvidence(card.copy(hosts = emptyList(), results = emptyList()), ui.deadlinePending, actions::deadline)
+                }
             }
-            BotRunPlanContent(plan, rememberBotWorkPlanLabels(workLabels), settings.workTiers, actions::closePlan)
         }
         return
     }
@@ -226,7 +240,14 @@ internal fun BotRunContent(
         BotNoticeLine(ui.notice, actions)
         BotQueueLines(ui.terminal)
         BotSlashRow(enabled = ui.ready && !ui.sending, actions = actions)
-        BotComposer(ui, draft, actions)
+        val composer = remember { FocusRequester() }
+        BotComposer(ui, draft, actions, composer)
+        LaunchedEffect(focusComposer) {
+            if (focusComposer) {
+                focusComposer = false
+                if (ui.ready && ui.terminal.running && !ui.sending) composer.requestFocus()
+            }
+        }
     }
     BotSheet(ui, settings, actions)
 }
@@ -559,7 +580,7 @@ private fun BotSlashRow(enabled: Boolean, actions: BotRunActions) {
 }
 
 @Composable
-private fun BotComposer(ui: BotRunUi, draft: String, actions: BotRunActions) {
+private fun BotComposer(ui: BotRunUi, draft: String, actions: BotRunActions, composer: FocusRequester) {
     val running = ui.terminal.running && ui.session != null
     val name = ui.session?.name.orEmpty()
     Row(
@@ -573,6 +594,7 @@ private fun BotComposer(ui: BotRunUi, draft: String, actions: BotRunActions) {
             BotTextField(
                 value = draft,
                 onValueChange = actions::editDraft,
+                modifier = Modifier.focusRequester(composer),
                 placeholder = if (name.isEmpty()) {
                     stringResource(id = R.string.bot_run_placeholder)
                 } else {
@@ -612,6 +634,7 @@ internal fun BotTextField(
     placeholder: String,
     enabled: Boolean,
     singleLine: Boolean,
+    modifier: Modifier = Modifier,
 ) {
     BasicTextField(
         value = value,
@@ -621,7 +644,7 @@ internal fun BotTextField(
         maxLines = if (singleLine) 1 else 6,
         textStyle = MaterialTheme.typography.bodyMedium.copy(color = TextOnBackground),
         cursorBrush = SolidColor(BlueMedium),
-        modifier = Modifier
+        modifier = modifier
             .fillMaxWidth()
             // a touch target of its own, as a button beside it has
             .heightIn(min = 48.dp)

@@ -52,7 +52,7 @@ import kotlin.math.abs
 
 /** Include the date on a different day. */
 @Composable
-private fun botClockTime(value: Instant, at: Instant): String {
+internal fun botClockTime(value: Instant, at: Instant): String {
     val zone = ZoneId.systemDefault()
     val rendered = value.atZone(zone)
     val format = if (rendered.toLocalDate() == at.atZone(zone).toLocalDate()) {

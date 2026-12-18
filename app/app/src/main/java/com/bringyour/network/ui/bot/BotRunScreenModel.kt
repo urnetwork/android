@@ -75,6 +75,7 @@ internal class BotRunPlan(
     val owner: BotWorkPlanOwner,
     // the goal a card showed, null for the bar's current plan
     val target: BotWorkPlanRef?,
+    val pages: BotWorkPages? = null,
 )
 
 /** What failed. */
@@ -546,7 +547,7 @@ internal class BotRunScreenModel<S : Any>(
             observation = runCatching { source.subscribeStates(onState, onWithdraw) }.getOrNull()
         }
         val opened = observation ?: return
-        plan = OpenPlan(BotRunPlan(owner, target), opened)
+        plan = OpenPlan(BotRunPlan(owner, target, source.pages), opened)
         render()
     }
 
