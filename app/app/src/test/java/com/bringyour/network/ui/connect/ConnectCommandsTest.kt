@@ -233,4 +233,51 @@ class ConnectCommandsTest {
         assertEquals(1, failures.size)
         assertNull(commands.pending(device))
     }
+
+    /**
+     * The connect the tunnel holds the user's traffic for until the device has
+     * its destination (MainApplication.connectCaptureRequested): the newest
+     * command of the device is a connect, also past the stall bound, until it
+     * has run, and never for a device whose sign out started.
+     */
+    @Test
+    fun connectQueuedIsTheNewestConnectUntilItHasRun() {
+        val queue = HeldQueue()
+        val delays = HeldDelays()
+        val commands = ConnectCommands(
+            execute = queue::execute,
+            postMain = { it.run() },
+            postMainDelayed = delays::post,
+        )
+        val device = Any()
+        assertEquals(false, commands.connectQueued(device))
+        assertEquals(false, commands.connectQueued(null))
+
+        var queuedWhileStalled = false
+        var pendingWhileStalled: Boolean? = true
+        commands.run(device, connect = true) {
+            delays.fireAll()
+            queuedWhileStalled = commands.connectQueued(device)
+            pendingWhileStalled = commands.pending(device)
+        }
+        assertEquals(true, commands.connectQueued(device))
+        assertEquals(false, commands.connectQueued(Any()))
+        queue.runAll()
+        // past the bound the surfaces read the sdk, the tunnel still holds
+        assertNull(pendingWhileStalled)
+        assertEquals(true, queuedWhileStalled)
+        assertEquals(false, commands.connectQueued(device))
+
+        // a disconnect after it: no connect is asked for any more
+        commands.run(device, connect = true) {}
+        commands.run(device, connect = false) {}
+        assertEquals(false, commands.connectQueued(device))
+        queue.runAll()
+
+        // a sign out ends it: its queued connect never runs
+        commands.run(device, connect = true) {}
+        commands.signOutStarted(device)
+        assertEquals(false, commands.connectQueued(device))
+        queue.runAll()
+    }
 }

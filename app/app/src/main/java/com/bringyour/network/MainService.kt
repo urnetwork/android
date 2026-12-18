@@ -121,6 +121,12 @@ import com.bringyour.network.ui.theme.DarkURColors
         check(tunnelRetryKind != TunnelRetryKind.CONFIGURATION) { "native-loop retry still owned" }
     }
     private var alwaysOnGuardPfd: ParcelFileDescriptor? = null
+    // The held interface (VpnPacketFlowConfiguration.held): established in
+    // its capture mode for the user's connect before the device has its
+    // destination, with no packet flow, so the traffic it captures waits in
+    // it unread. Its packet flow starts on it once the device has its
+    // destination (startHeldPacketFlow). Never set together with packetFlow.
+    private var heldTunnelPfd: ParcelFileDescriptor? = null
     private var boundDevice: DeviceLocal? = null
     private var foregroundStarted: Boolean = false
     private var foregroundPromotionSucceeded: Boolean = false
@@ -393,17 +399,19 @@ import com.bringyour.network.ui.theme.DarkURColors
 
 //            val offline = intent.getBooleanExtra("offline", false)
 
+            // the tunnel first (attachToCurrentDevice asks its establish),
+            // then the notification's post, a call to the system
+            attachToCurrentDevice()
+            if (app.device == null && systemStart) {
+                establishAlwaysOnGuard()
+            }
+
             try {
                 updateForegroundNotification()
             } catch (e: Exception) {
                 // Promotion already succeeded in onCreate. A later cosmetic
                 // notification update must not tear down a working VPN.
                 Log.e(TAG, "[service] foreground notification update failed: ${e.message}", e)
-            }
-
-            attachToCurrentDevice()
-            if (app.device == null && systemStart) {
-                establishAlwaysOnGuard()
             }
             startCloseMonitor()
         } else {
@@ -447,11 +455,14 @@ import com.bringyour.network.ui.theme.DarkURColors
         val app = application as MainApplication
         val currentDevice = app.device ?: return
         if (boundDevice === currentDevice) {
+            // the tunnel first: its establish runs off the main thread, and
+            // the notification's post, a call to the system, is not on the
+            // way from the user's Connect to it
+            reconcilePfd()
             // the dwell's timer stands still while the phone sleeps: a check
             // that came due then runs as it wakes (requestTunnelReconcile)
             updateSlowInternetNotice(notify = false)
             updateForegroundNotification()
-            reconcilePfd()
             return
         }
 
@@ -565,9 +576,10 @@ import com.bringyour.network.ui.theme.DarkURColors
             if (boundDevice === currentDevice) updateSlowInternetNotice()
         }
         transportDelaySub = currentDevice.addTransportDelayChangeListener { transportDelayUpdate.request() }
+        // the tunnel first, as above
+        reconcilePfd()
         updateSlowInternetNotice(notify = false)
         updateForegroundNotification()
-        reconcilePfd()
     }
 
     fun onDeviceAvailable() {
@@ -629,7 +641,7 @@ import com.bringyour.network.ui.theme.DarkURColors
         val clientIpv6 = vpnTunnelIpv6Address(app.device?.tunnelLocalAddressIpv6())
         val boundIpv6 = clientIpv6 ?: ESCAPE_FALLBACK_ADDRESS_IPV6
         val deviceDnsIpv6s = tunnelDnsServersIpv6()
-        return VpnPacketFlowConfiguration(
+        val configuration = VpnPacketFlowConfiguration(
             offline = offline,
             connected = connected,
             killSwitch = app.device?.routeLocal == false,
@@ -640,6 +652,18 @@ import com.bringyour.network.ui.theme.DarkURColors
             clientIpv4 = clientIpv4,
             dnsIpv6s = vpnDnsServersIpv6ForClient(boundIpv6, deviceDnsIpv6s, dnsIpv6s),
             clientIpv6 = clientIpv6,
+        )
+        // the user's connect is captured from the tap: while the start gate
+        // reads a stale balance and while the connect is queued, the tunnel
+        // holds it before the device has its destination
+        val connectIntent = connectTunnelIntent(
+            captureRequested = app.device?.let { app.connectCaptureRequested(it) } == true,
+            connectEnabled = configuration.connectRequested,
+            killSwitch = configuration.killSwitch,
+        )
+        return configuration.copy(
+            connectRequested = connectIntent.connectRequested,
+            held = connectIntent.held,
         )
     }
 
@@ -688,21 +712,65 @@ import com.bringyour.network.ui.theme.DarkURColors
             // is down starts with the establish below, and its run is judged
             if (packetFlow?.isActive() != true) app.noteTunnelStart()
         }
-        if (vpnPacketFlowNeedsRebuild(
-                packetFlow?.isActive() ?: false,
-                appliedTunnelConfiguration,
-                desired,
+        when (
+            vpnTunnelStep(
+                packetFlowActive = packetFlow?.isActive() ?: false,
+                heldTunnelUp = heldTunnelPfd != null,
+                applied = appliedTunnelConfiguration,
+                desired = desired,
             )
         ) {
-            // an establish of this configuration in flight is answered in its
-            // turn: no second one
-            if (tunnelRetryRunnable == null && tunnelEstablish.establishing != desired) {
-                updatePfd(desired)
+            VpnTunnelStep.ESTABLISH -> {
+                // an establish of this configuration in flight is answered in its
+                // turn: no second one
+                if (tunnelRetryRunnable == null && tunnelEstablish.establishing != desired) {
+                    updatePfd(desired)
+                }
             }
-        } else if (tunnelRetryKind == TunnelRetryKind.CONFIGURATION) {
-            cancelTunnelRetry()
+            VpnTunnelStep.START_HELD_FLOW -> {
+                // the device has its destination: the held interface is the
+                // one wanted. An establish in flight answers first, and its
+                // answer reconciles again
+                if (tunnelEstablish.establishing == null) {
+                    startHeldPacketFlow(desired)
+                }
+            }
+            VpnTunnelStep.NONE -> {
+                if (tunnelRetryKind == TunnelRetryKind.CONFIGURATION) {
+                    cancelTunnelRetry()
+                }
+            }
         }
     }
+
+    /**
+     * The held interface's packet flow, once the device has its destination:
+     * the interface was established with the configuration the connect wants
+     * ([vpnTunnelStep]), so the flow starts on it at once, with no second
+     * establish. Main thread.
+     */
+    private fun startHeldPacketFlow(configuration: VpnPacketFlowConfiguration) {
+        val device = boundDevice ?: return
+        val descriptor = heldTunnelPfd ?: return
+        // the flow owns it from here; a failed flow puts it back, held
+        heldTunnelPfd = null
+        Log.i(TAG, "[service]the device has its destination: starting the packet flow on the held tunnel")
+        applyEstablishedTunnel(
+            device,
+            configuration,
+            tunnelIpv6Report(configuration),
+            Result.success(descriptor),
+            heldDescriptor = true,
+        )
+    }
+
+    /** What the log line of an applied tunnel says of its IPv6 half. */
+    private fun tunnelIpv6Report(configuration: VpnPacketFlowConfiguration): String =
+        if (configuration.packetFlowMode == VpnPacketFlowMode.ESCAPE) {
+            "bypass"
+        } else {
+            configuration.clientIpv6 ?: ESCAPE_FALLBACK_ADDRESS_IPV6
+        }
 
     private fun scheduleTunnelRetry(
         kind: TunnelRetryKind,
@@ -815,11 +883,7 @@ import com.bringyour.network.ui.theme.DarkURColors
             defaultExcludedPackageNames = defaultExcludedPackageNames(),
         )
         // for the log line once the tunnel is applied
-        val ipv6Report = if (configuration.packetFlowMode == VpnPacketFlowMode.ESCAPE) {
-            "bypass"
-        } else {
-            configuration.clientIpv6 ?: ESCAPE_FALLBACK_ADDRESS_IPV6
-        }
+        val ipv6Report = tunnelIpv6Report(configuration)
         app.device?.let { device ->
             // Uploaded logs then show whether strict Private DNS (DoT) was in
             // force for a "connected but no DNS" report (see PrivateDnsMode).
@@ -849,13 +913,16 @@ import com.bringyour.network.ui.theme.DarkURColors
     /**
      * updatePfd's establish answered, on the main thread and in the order the
      * establishes were asked; never after a stop or the guard's supersede,
-     * which close or hold what it returned (VpnTunnelEstablish).
+     * which close or hold what it returned (VpnTunnelEstablish). Also
+     * startHeldPacketFlow's held interface ([heldDescriptor]), which a packet
+     * flow that fails to start leaves held.
      */
     private fun applyEstablishedTunnel(
         device: DeviceLocal,
         configuration: VpnPacketFlowConfiguration,
         ipv6Report: String,
         answer: Result<ParcelFileDescriptor?>,
+        heldDescriptor: Boolean = false,
     ) {
         val app = application as MainApplication
         if (app.device !== device) {
@@ -880,7 +947,15 @@ import com.bringyour.network.ui.theme.DarkURColors
         pfd?.let { descriptor ->
             // cancel the previous packet flow after the new fd is in place, to avoid leaking packets
             val replacedPacketFlow = packetFlow
-            val replacementPacketFlow = try {
+            // and a held interface the new one replaces (startHeldPacketFlow
+            // took the one it starts a flow on)
+            val replacedHeldTunnel = heldTunnelPfd
+            val replacementPacketFlow = if (configuration.held) {
+                // held for the user's connect (connectTunnelIntent): the
+                // interface captures and no packet flow reads it until the
+                // device has its destination (startHeldPacketFlow)
+                null
+            } else try {
                 createPacketFlow(device, descriptor, app.ioLoopDiagnostics) { endedPacketFlow ->
                     mainHandler.post {
                         if (packetFlow === endedPacketFlow) {
@@ -903,7 +978,13 @@ import com.bringyour.network.ui.theme.DarkURColors
                     }
                 }
             } catch (e: Exception) {
-                runCatching { descriptor.close() }
+                if (heldDescriptor) {
+                    // the held interface keeps holding the traffic until the
+                    // retry's establish replaces it
+                    heldTunnelPfd = descriptor
+                } else {
+                    runCatching { descriptor.close() }
+                }
                 Log.e(TAG, "[service] PacketFlow creation failed: ${e.message}", e)
                 app.noteTunnelStopped()
                 scheduleTunnelRetry(
@@ -914,11 +995,13 @@ import com.bringyour.network.ui.theme.DarkURColors
                 return
             }
             packetFlow = replacementPacketFlow
+            heldTunnelPfd = if (configuration.held) descriptor else null
             cancelTunnelRetry()
             appliedTunnelConfiguration = configuration
             val replacedGuard = alwaysOnGuardPfd
             alwaysOnGuardPfd = null
             replacedGuard?.close()
+            replacedHeldTunnel?.close()
             replacedPacketFlow?.close()
             // the interfaces held for a device that changed, or superseded by
             // a guard that did not come up, are replaced now
@@ -928,15 +1011,18 @@ import com.bringyour.network.ui.theme.DarkURColors
                 "[service]tunnel applied offline=${configuration.offline} connected=${configuration.connected} " +
                     "included=${configuration.includedAppIds.size} excluded=${configuration.excludedAppIds.size} " +
                     "dns=${configuration.dnsIpv4s} address=${configuration.clientIpv4} " +
-                    "dnsIpv6=${configuration.dnsIpv6s} tunnelIpv6=${ipv6Report}",
+                    "dnsIpv6=${configuration.dnsIpv6s} tunnelIpv6=${ipv6Report} held=${configuration.held}",
             )
             if (app.service?.get() == this@MainService) {
-                device.tunnelStarted = true
+                // a held interface has no packet flow yet: the tunnel is
+                // started once one runs on it
+                device.tunnelStarted = !configuration.held
                 // Connected for the restart pace: the interface is established
-                // and its packet flow runs, the moment the app says the tunnel
-                // is up. Not the window's providers: a tunnel with none still
-                // holds the traffic, and its stopping is what the pace is for.
-                // A rebuild of a tunnel that is up repeats it, which is a no-op
+                // and its packet flow runs, or it holds the traffic, the
+                // moment the app says the tunnel is up. Not the window's
+                // providers: a tunnel with none still holds the traffic, and
+                // its stopping is what the pace is for. A rebuild of a tunnel
+                // that is up repeats it, which is a no-op
                 app.noteTunnelConnected()
                 // the configuration may have moved on while this one was
                 // established, back to the one applied before it: no establish
@@ -976,6 +1062,8 @@ import com.bringyour.network.ui.theme.DarkURColors
             if (tunnelRetryKind == TunnelRetryKind.ALWAYS_ON_GUARD) cancelTunnelRetry()
             packetFlow?.close()
             packetFlow = null
+            heldTunnelPfd?.close()
+            heldTunnelPfd = null
             appliedTunnelConfiguration = null
             return true
         }
@@ -1010,10 +1098,13 @@ import com.bringyour.network.ui.theme.DarkURColors
         cancelTunnelRetry()
         val previous = alwaysOnGuardPfd
         val replacedPacketFlow = packetFlow
+        val replacedHeldTunnel = heldTunnelPfd
         alwaysOnGuardPfd = established
         packetFlow = null
+        heldTunnelPfd = null
         appliedTunnelConfiguration = null
         previous?.close()
+        replacedHeldTunnel?.close()
         replacedPacketFlow?.close()
         // the guard's interface came after what a superseded establish
         // returned: that is closed now
@@ -1091,6 +1182,8 @@ import com.bringyour.network.ui.theme.DarkURColors
         if (closePacketFlow) {
             packetFlow?.close()
             packetFlow = null
+            heldTunnelPfd?.close()
+            heldTunnelPfd = null
             appliedTunnelConfiguration = null
         }
     }
