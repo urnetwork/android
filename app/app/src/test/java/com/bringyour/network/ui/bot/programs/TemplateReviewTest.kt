@@ -190,4 +190,61 @@ class TemplateReviewTest {
         refused { session.confirm(last) }
         assertEquals(6, gateway.writes.size)
     }
+
+    @Test
+    fun staleCompletionsAndRepeatedTapsNeverWriteAcrossBindings() {
+        val gateway = Gateway()
+        val queue = mutableListOf<() -> Unit>()
+        val posts = mutableListOf<() -> Unit>()
+        val owner = object : TemplateController {
+            override fun openTemplateSession() = gateway.open()
+            override fun onTemplateWorker(block: () -> Unit) {
+                queue.add(block)
+            }
+        }
+        val model = TemplatePageModel { posts.add(it) }
+        fun answer() {
+            queue.removeAt(0).invoke()
+            posts.removeAt(0).invoke()
+        }
+        model.bind(owner)
+        model.open()
+        queue.removeAt(0).invoke()
+        model.bind(null)
+        posts.removeAt(0).invoke()
+        assertNull(model.page)
+        model.bind(owner)
+        model.open()
+        answer()
+        val card = (model.page as TemplatePage.Gallery).cards.single()
+        model.choose(card)
+        val choice = model.page as TemplatePage.Choice
+        model.preview(choice, selection.repository, "", "")
+        answer()
+        val first = model.page as TemplatePage.Review
+        model.edit(first)
+        model.confirm(first)
+        assertTrue(queue.isEmpty())
+        model.preview(choice, selection.repository, "", "")
+        assertTrue(queue.isEmpty())
+        model.preview(model.page as TemplatePage.Choice, selection.repository, "", "")
+        answer()
+        val review = model.page as TemplatePage.Review
+        model.confirm(review)
+        model.confirm(review)
+        assertEquals(1, queue.size)
+        answer()
+        assertEquals(pending, (model.page as TemplatePage.Result).receipt.pending)
+        assertEquals(1, gateway.writes.size)
+        model.close()
+        gateway.response = updatePlan
+        model.open(upgrade)
+        answer()
+        val selectedUpdate = model.page as TemplatePage.Review
+        model.confirm(selectedUpdate)
+        model.close()
+        answer()
+        assertNull(model.page)
+        assertEquals(1, gateway.writes.size)
+    }
 }
