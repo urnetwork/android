@@ -112,7 +112,8 @@ internal class AttachedRunsViewModel @Inject constructor(
                         val rows = withContext(Dispatchers.IO) {
                             if (action != null) {
                                 refused = runCatching {
-                                    val payload = action.request(read(), System.currentTimeMillis())
+                                    checkOwner()
+                                    val payload = action.request(source::offers, source::list, System::currentTimeMillis)
                                     checkOwner()
                                     when (action) {
                                         is AttachAction.Start -> {
