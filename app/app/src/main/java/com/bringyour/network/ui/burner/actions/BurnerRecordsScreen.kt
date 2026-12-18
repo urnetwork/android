@@ -55,7 +55,7 @@ internal fun rememberRecordMenu(enabled: Boolean, indexer: () -> Unit): RecordMe
         if (!menu.open) menu.snapshot = BurnerRecords(visit).read(refresh = true)
     }
     if (menu.open) {
-        RecordsDialog(visit, customOnly = false, close = { menu.open = false }, indexer = {
+        RecordsDialog(visit, close = { menu.open = false }, indexer = {
             menu.open = false
             if (visit.current()) indexer()
         })
@@ -81,12 +81,60 @@ internal fun RecordMenu.Announcement() {
 /** TM9 is accessible only through the current account's Team screen. Recheck entitlement on every write. */
 @Composable
 internal fun CustomDomainEntry(current: () -> Boolean) {
-    val visit = burnerMailVisit() ?: return
-    var shown by remember(visit) { mutableStateOf(false) }
-    TextButton(onClick = { if (current() && visit.current()) shown = true }) {
-        Text(stringResource(R.string.burner_records_title))
+    val visit = burnerMailVisit()
+    if (visit == null || !current()) {
+        Text(stringResource(R.string.burner_unavailable))
+        return
     }
-    if (shown && current()) RecordsDialog(visit, customOnly = true, close = { shown = false })
+    var attempt by remember(visit) { mutableStateOf(0) }
+    var selected by remember(visit) { mutableStateOf<String?>(null) }
+    var loading by remember(visit) { mutableStateOf(true) }
+    var entries by remember(visit) { mutableStateOf<List<TeamDomainEntry>?>(null) }
+    LaunchedEffect(visit, attempt) {
+        loading = true
+        entries = null
+        val source = BurnerRecords(visit)
+        val proofs = source.proofs()
+        if (proofs != null && current() && visit.current()) {
+            entries = teamDomains(proofs, null)
+            val latest = source.read(refresh = true)
+            if (current() && visit.current()) entries = teamDomains(proofs, latest)
+        }
+        loading = false
+    }
+    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        if (loading) CircularProgressIndicator()
+        if (!loading && entries.isNullOrEmpty()) {
+            Text(stringResource(if (entries == null) R.string.burner_unavailable else R.string.burner_records_empty))
+            TextButton(onClick = { attempt++ }) { Text(stringResource(R.string.retry)) }
+        }
+        entries.orEmpty().forEach { entry ->
+            Card(modifier = Modifier.fillMaxWidth()) {
+                Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Text(entry.domain, style = MaterialTheme.typography.titleMedium)
+                    entry.proof?.let { proof ->
+                        Text(stringResource(R.string.burner_cleanup_verified))
+                        Text(stringResource(R.string.burner_records_uses))
+                        proof.rows(entry.zone).forEach { record ->
+                            Text(record.owner + " " + record.type + " · " + stringResource(stateText(record.state)))
+                            CopyFields(record)
+                        }
+                    }
+                    entry.zone?.let { Text(prompt(it)) }
+                    TextButton(
+                        enabled = !loading,
+                        onClick = { if (current() && visit.current()) selected = entry.domain },
+                    ) { Text(stringResource(R.string.burner_records_title)) }
+                }
+            }
+        }
+    }
+    selected?.let { name ->
+        if (current() && visit.current()) RecordsDialog(visit, domain = name, close = {
+            selected = null
+            attempt++
+        })
+    }
 }
 
 private sealed interface RecordPage {
@@ -103,16 +151,16 @@ internal const val RECORD_REFRESH_COUNT = 20
 @Composable
 private fun RecordsDialog(
     visit: BurnerMailVisit,
-    customOnly: Boolean,
     close: () -> Unit,
+    domain: String? = null,
     indexer: (() -> Unit)? = null,
 ) {
     val source = remember(visit) { BurnerRecords(visit) }
     val scope = rememberCoroutineScope()
     var snapshot by remember(visit) { mutableStateOf<MailDnsSnapshot?>(null) }
-    var screen by remember(visit) { mutableStateOf<RecordPage>(RecordPage.List) }
+    val start = domain?.let { RecordPage.Zone(it) } ?: RecordPage.List
+    var screen by remember(visit, domain) { mutableStateOf<RecordPage>(start) }
     var busy by remember(visit) { mutableStateOf(false) }
-    var proofs by remember(visit) { mutableStateOf<Map<String, DomainProof>>(emptyMap()) }
     var admin by remember(visit) { mutableStateOf(false) }
     var status by remember(visit) { mutableStateOf<String?>(null) }
     var failed by remember(visit) { mutableStateOf(false) }
@@ -131,10 +179,9 @@ private fun RecordsDialog(
 
     fun open() = submit {
         admin = source.admin()
-        if (customOnly && admin) proofs = source.proofs()
-        if (!customOnly) status = source.state()
+        if (domain == null) status = source.state()
         snapshot = source.read(refresh = true)
-        snapshot != null
+        snapshot != null || domain == null && status == "off"
     }
 
     fun check() = submit {
@@ -160,7 +207,7 @@ private fun RecordsDialog(
     fun approve(review: MailDnsSnapshot, row: MailDnsRow?) = submit {
         val changed = if (row == null) source.apply(review) else source.replace(review, row)
         snapshot = changed ?: return@submit false
-        navigate(RecordPage.List)
+        navigate(start)
         poll = true
         true
     }
@@ -186,9 +233,9 @@ private fun RecordsDialog(
 
     MailActionPanel(R.string.burner_records_title, close) {
         val current = screen
-        if (current != RecordPage.List) {
+        if (current != start) {
             TextButton(enabled = !busy, onClick = {
-                navigate(RecordPage.List)
+                navigate(start)
                 open()
             }) { Text(stringResource(R.string.back)) }
         }
@@ -198,16 +245,16 @@ private fun RecordsDialog(
             failed -> {
                 Text(stringResource(R.string.burner_unavailable))
                 TextButton(onClick = {
-                    navigate(RecordPage.List)
+                    navigate(start)
                     open()
                 }) { Text(stringResource(R.string.retry)) }
             }
             else -> key(current) {
                 if (poll) Text(stringResource(R.string.burner_records_checking))
-                val zones = snapshot?.domains.orEmpty().filter { !customOnly || it.custom }
+                val zones = snapshot?.domains.orEmpty().filter { domain == null || it.custom && it.domain == domain }
                 when (current) {
                     RecordPage.List -> ZoneList(
-                        zones, proofs, status, admin, customOnly, indexer, ::check,
+                        zones, status, admin, indexer, ::check,
                         enable = {
                             submit {
                                 if (source.state() != "off" || !source.admin()) return@submit false
@@ -243,10 +290,8 @@ private fun RecordsDialog(
 @Composable
 private fun ZoneList(
     zones: List<MailDnsZone>,
-    proofs: Map<String, DomainProof>,
     status: String?,
     admin: Boolean,
-    customOnly: Boolean,
     indexer: (() -> Unit)?,
     check: () -> Unit,
     enable: () -> Unit,
@@ -254,43 +299,32 @@ private fun ZoneList(
 ) {
     var confirming by remember { mutableStateOf(false) }
     LazyColumn(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        if (!customOnly) {
-            item {
-                Text(
-                    stringResource(
-                        when (status) {
-                            "on" -> R.string.burner_records_on
-                            "off" -> R.string.burner_mail_off
-                            else -> R.string.burner_unavailable
-                        },
-                    ),
-                )
-                if (admin && status == "off") {
-                    if (confirming) {
-                        Text(stringResource(R.string.burner_records_enable_note))
-                        Button(onClick = enable) { Text(stringResource(R.string.burner_records_enable)) }
-                        TextButton(onClick = { confirming = false }) { Text(stringResource(R.string.cancel)) }
-                    } else {
-                        TextButton(onClick = { confirming = true }) { Text(stringResource(R.string.burner_records_enable)) }
-                    }
+        item {
+            Text(
+                stringResource(
+                    when (status) {
+                        "on" -> R.string.burner_records_on
+                        "off" -> R.string.burner_mail_off
+                        else -> R.string.burner_unavailable
+                    },
+                ),
+            )
+            if (admin && status == "off") {
+                if (confirming) {
+                    Text(stringResource(R.string.burner_records_enable_note))
+                    Button(onClick = enable) { Text(stringResource(R.string.burner_records_enable)) }
+                    TextButton(onClick = { confirming = false }) { Text(stringResource(R.string.cancel)) }
+                } else {
+                    TextButton(onClick = { confirming = true }) { Text(stringResource(R.string.burner_records_enable)) }
                 }
-                if (indexer != null) TextButton(onClick = indexer) { Text(stringResource(R.string.burner_indexer)) }
             }
+            if (indexer != null) TextButton(onClick = indexer) { Text(stringResource(R.string.burner_indexer)) }
         }
         if (zones.isEmpty()) item { Text(stringResource(R.string.burner_records_empty)) }
         items(zones, key = { it.domain }) { zone ->
             Card(onClick = { select(zone) }, modifier = Modifier.fillMaxWidth()) {
                 Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     Text(zone.domain, style = MaterialTheme.typography.titleMedium)
-                    if (customOnly && zone.departed == 0L) {
-                        Text(stringResource(R.string.burner_cleanup_verified))
-                        Text(stringResource(R.string.burner_records_uses))
-                        proofs[zone.domain]?.rows(zone)?.forEach { record ->
-                            Text(record.owner + " " + record.type + " · " + stringResource(stateText(record.state)))
-                            CopyFields(record)
-                        }
-                        Text(stringResource(R.string.burner_records_title), style = MaterialTheme.typography.titleSmall)
-                    }
                     Text(prompt(zone))
                     if (zone.checked > 0) Text(stringResource(R.string.burner_records_checked, whenChecked(zone.checked)))
                 }

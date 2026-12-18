@@ -189,7 +189,7 @@ internal class BurnerRecords(private val visit: BurnerMailVisit) {
         return request { mail, answer -> mail.replaceMailRecordKey(row.replacement, answer) }
     }
 
-    suspend fun proofs() = visit.proofs().orEmpty()
+    suspend fun proofs() = visit.proofs()
 
     suspend fun state() = status { mail, answer -> mail.getNetworkMailState(answer) }
     suspend fun enable() = status { mail, answer -> mail.enableNetworkMail(answer) }
@@ -218,15 +218,16 @@ internal data class DomainProof(
     data class Alias(val name: String, val target: String)
 
     /** TXT has its own verification result. ACME and DKIM require their own checked DNS observations. */
-    fun rows(zone: MailDnsZone): List<MailDnsRow> {
-        if (!verified || !zone.custom || zone.domain != domain || zone.departed > 0) return emptyList()
+    fun rows(zone: MailDnsZone?): List<MailDnsRow> {
+        if (!verified || zone != null && (!zone.custom || zone.domain != domain || zone.departed > 0)) return emptyList()
         val rows = mutableListOf<MailDnsRow>()
-        if (txtName.isNotBlank() && txtValue.isNotBlank()) {
+        val scope = "." + domain
+        if (txtName.removeSuffix(".").let { it == domain || it.endsWith(scope) } && txtValue.isNotBlank()) {
             rows += MailDnsRow(txtName, "TXT", if (failing == 0L) "ok" else "wrong", want = txtValue)
         }
         fun alias(name: String, target: String) {
             if (target.isBlank() || !name.removeSuffix(".").endsWith("." + domain)) return
-            val actual = zone.rows.singleOrNull {
+            val actual = zone?.rows?.singleOrNull {
                 it.type == "CNAME" && it.owner.removeSuffix(".") == name.removeSuffix(".") &&
                     it.want.removeSuffix(".") == target.removeSuffix(".")
             }
@@ -257,3 +258,21 @@ internal fun verifiedDomains(text: String, expectedMember: String): Map<String, 
     require(visible.distinctBy { it.domain }.size == visible.size)
     visible.associateBy { it.domain }
 }.getOrNull()
+
+/** A verified Team name remains visible when the separate mail read cannot answer.
+ * Departed names have a cleanup view only. Never infer verification from a mail result. */
+internal class TeamDomainEntry(val domain: String, val proof: DomainProof?, val zone: MailDnsZone?)
+
+internal fun teamDomains(
+    proofs: Map<String, DomainProof>,
+    snapshot: MailDnsSnapshot?,
+): List<TeamDomainEntry> {
+    val zones = snapshot?.domains.orEmpty().filter { it.custom }.associateBy { it.domain }
+    val entries = proofs.values.mapNotNull { proof ->
+        val zone = zones[proof.domain]
+        if (!proof.verified || zone != null && zone.departed > 0) null
+        else TeamDomainEntry(proof.domain, proof, zone)
+    }
+    val departed = zones.values.filter { it.departed > 0 }.map { TeamDomainEntry(it.domain, null, it) }
+    return (entries + departed).sortedBy { it.domain }
+}

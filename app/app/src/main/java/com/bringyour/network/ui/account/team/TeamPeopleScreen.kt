@@ -238,7 +238,7 @@ internal fun TeamScreenContent(
                 } else if (home.section == TeamSection.IdentityProvider) {
                     item { TeamComingRow(R.string.team_idp_options) }
                 } else if (home.section == TeamSection.Domain) {
-                    item { CustomDomainEntry(current) }
+                    item { CustomDomainEntry { current() && viewModel.hasAdminStanding } }
                     item { TeamComingRow(R.string.team_domain_options) }
                 } else if (home.section == TeamSection.Waiting) {
                     teamWaitingItems(viewModel.waiting, viewModel::compareAdmission, viewModel::decideAdmission, viewModel::reloadWaiting)

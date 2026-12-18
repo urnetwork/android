@@ -46,17 +46,20 @@ internal class BurnerMailVisit(
     fun current() = signedIn() && enrollment.observationCurrent
 
     /** Check the bound identity before each native call and before accepting any later answer. */
-    suspend fun <T : Any> call(block: suspend (SidecarMail) -> T?): T? = withContext(Dispatchers.IO) {
+    private suspend fun <T : Any> bound(block: suspend () -> T?): T? = withContext(Dispatchers.IO) {
         try {
             if (!current() || !enrollment.verifiedForRead()) return@withContext null
-            val mail = sidecar.mail ?: return@withContext null
-            if (!current()) return@withContext null
-            block(mail)?.takeIf { current() && enrollment.verifiedForRead() && current() }
+            block()?.takeIf { current() && enrollment.verifiedForRead() && current() }
         } catch (cancelled: CancellationException) {
             throw cancelled
         } catch (_: Exception) {
             null
         }
+    }
+
+    suspend fun <T : Any> call(block: suspend (SidecarMail) -> T?): T? = bound {
+        val mail = sidecar.mail ?: return@bound null
+        if (current()) block(mail) else null
     }
 
     suspend fun book(): BurnerBook? = call { mail ->
@@ -77,11 +80,11 @@ internal class BurnerMailVisit(
     }
 
     /** TM9 reads only verified records of the same signed-in administrator. Never retain the full Team answer. */
-    suspend fun proofs(): Map<String, DomainProof>? = call {
-        val api = signIn.api() ?: return@call null
+    suspend fun proofs(): Map<String, DomainProof>? = bound {
+        val api = signIn.api() ?: return@bound null
         val team = sidecar.team()
         val ready = Channel<Unit>(Channel.CONFLATED)
-        val sub = team.addListener(SidecarTeamListener { ready.trySend(Unit) }) ?: return@call null
+        val sub = team.addListener(SidecarTeamListener { ready.trySend(Unit) }) ?: return@bound null
         try {
             team.setApi(api)
             ready.trySend(Unit)

@@ -65,4 +65,28 @@ class BurnerRecordModelTest {
         assertEquals("TXT", proof.rows(custom).single().type)
         assertTrue(proof.rows(custom.copy(departed = 10)).isEmpty())
     }
+
+    @Test
+    fun teamProofsRemainVisibleWhenMailIsUnavailableAndNeverReviveDepartedNames() {
+        val proof = DomainProof(
+            domain,
+            verified = true,
+            txtName = "_owner.shop.example",
+            txtValue = "keep",
+            acme = "token.acme.example",
+        )
+        val proofs = mapOf(domain to proof)
+        val independent = teamDomains(proofs, null).single()
+        assertEquals(domain, independent.domain)
+        assertNull(independent.zone)
+        assertEquals(listOf("ok", "unknown"), proof.rows(null).map { it.state })
+        assertEquals(listOf("CNAME"), proof.copy(txtName = "_owner.other.example").rows(null).map { it.type })
+        val custom = zone.copy(kind = "custom")
+        val snapshot = MailDnsSnapshot(1, listOf(custom), emptyList(), false)
+        assertTrue(teamDomains(emptyMap(), snapshot).isEmpty())
+        assertEquals(custom, teamDomains(proofs, snapshot).single().zone)
+        val cleanup = teamDomains(proofs, snapshot.copy(domains = listOf(custom.copy(departed = 1)))).single()
+        assertNull(cleanup.proof)
+        assertEquals(1L, cleanup.zone?.departed)
+    }
 }
