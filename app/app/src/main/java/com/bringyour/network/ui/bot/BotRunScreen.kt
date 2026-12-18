@@ -1,5 +1,9 @@
 package com.bringyour.network.ui.bot
 
+import com.bringyour.network.ui.bot.amplifiers.AmplifierEntry
+import com.bringyour.network.ui.bot.amplifiers.AmplifierScope
+import com.bringyour.network.ui.bot.amplifiers.RunCheckCard
+
 import android.content.Intent
 import android.net.Uri
 import androidx.compose.foundation.background
@@ -200,6 +204,18 @@ internal fun BotRunContent(
             BotPillsOpen(sessions = openSessions, harnesses = openHarnesses, programs = openPrograms),
         )
         BotRunDeadline(ui.deadline, ui.deadlinePending, ui.deadlineError, actions::deadline)
+        if (ui.ready && !ui.sending) {
+            AmplifierEntry(
+                AmplifierScope(ui.session?.name.orEmpty(), ui.canonicalModel, ui.modelTask),
+                ui.choices.takeIf { ui.sessionAgent == null },
+                actions::nextSession,
+            )
+        }
+        ui.terminal.result?.let { check ->
+            Column(Modifier.heightIn(max = 184.dp).verticalScroll(rememberScrollState())) {
+                RunCheckCard(check, retry = openModels)
+            }
+        }
         ui.session?.let { BotHarnessStrength(it.strength, settings = it.harnessSettings) }
         Box(modifier = Modifier.weight(1f).fillMaxWidth()) {
             when (val body = ui.body) {

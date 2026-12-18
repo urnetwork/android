@@ -1,5 +1,7 @@
 package com.bringyour.network.ui.bot
 
+import com.bringyour.network.ui.bot.amplifiers.RunCheck
+
 /*
  * One session's run as T1 shows it: the Harness's events folded into the
  * terminal's entries, as the core's terminal renderer folds them
@@ -140,6 +142,7 @@ internal data class BotTerminal(
     // the last plan report of the agent's run, the next plan card's baseline; null before its first
     val work: BotWorkCursor? = null,
     val pickWarningShown: Boolean = false,
+    val result: RunCheck? = null,
 ) {
     /** The approvals still waiting. */
     val pendingApprovals: List<BotTerminalEntry.Approval>
@@ -152,13 +155,13 @@ internal data class BotTerminal(
     /** The terminal after [event]. */
     fun apply(event: BotEvent, settings: BotRunSettings): BotTerminal = when (event) {
         is BotEvent.AgentStart -> if (pickWarningShown || event.pickWarning.isBlank()) {
-            copy(running = true)
+            copy(running = true, result = null)
         } else {
-            copy(running = true, pickWarningShown = true).add(settings) {
+            copy(running = true, pickWarningShown = true, result = null).add(settings) {
                 BotTerminalEntry.Line(it, BotLineKind.PICK_WARNING, botKeepEnd(event.pickWarning, settings.blockMaxCharCount))
             }
         }
-        is BotEvent.Problems -> event.issues.fold(finishWriting()) { terminal, problem ->
+        is BotEvent.Problems -> event.issues.fold(finishWriting().copy(result = event.result)) { terminal, problem ->
             val kind = if (problem.untrusted) BotLineKind.UNTRUSTED_PROBLEM else BotLineKind.PROBLEM
             terminal.add(settings) {
                 BotTerminalEntry.Line(it, kind, botKeepEnd(problem.title, settings.blockMaxCharCount))

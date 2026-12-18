@@ -1,5 +1,7 @@
 package com.bringyour.network.ui.bot
 
+import com.bringyour.network.ui.bot.amplifiers.RunCheck
+
 import com.bringyour.network.sidecar.SidecarJson
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonElement
@@ -40,6 +42,7 @@ internal sealed interface BotEvent {
         override val agent: String,
         val issues: List<Problem>,
         val longWaits: List<BotLongWait> = emptyList(),
+        val result: RunCheck? = null,
     ) : BotEvent
 
     // the run settled: stopped, aborted, or failed with the message
@@ -233,7 +236,9 @@ internal object BotEvents {
                     val wait = item as? JsonObject ?: return@mapNotNull null
                     botLongWait(wait.text("on"), wait.text("call"), wait.number("duration_ms"))
                 }
-                if (issues.isEmpty() && waits.isEmpty()) null else BotEvent.Problems(agent, issues, waits)
+                val result = RunCheck.read(event)
+                if (issues.isEmpty() && waits.isEmpty() && result == null) null
+                else BotEvent.Problems(agent, issues, waits, result)
             }
             "agent_settled" -> BotEvent.Settled(
                 agent = agent,

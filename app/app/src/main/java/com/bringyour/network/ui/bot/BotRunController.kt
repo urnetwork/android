@@ -1,5 +1,7 @@
 package com.bringyour.network.ui.bot
 
+import com.bringyour.network.ui.bot.amplifiers.NewAgentChoices
+
 import com.bringyour.network.sidecar.SidecarAnswer
 import com.bringyour.network.ui.bot.models.modelsGlobMatch
 
@@ -36,6 +38,10 @@ internal interface BotRunController {
 
     // starts an agent on the model: its id
     fun newAgent(model: String, task: String, answer: (BotRead<String>) -> Unit)
+
+    fun newAgent(model: String, task: String, options: NewAgentChoices, answer: (BotRead<String>) -> Unit) {
+        if (options == NewAgentChoices()) newAgent(model, task, answer) else answer(BotRead.Failed(""))
+    }
 
     // the person's text as a new run, refused while the agent runs
     fun prompt(agentId: String, text: String, answer: (BotRead<Unit>) -> Unit)

@@ -1,5 +1,8 @@
 package com.bringyour.network.ui.bot.agents
 
+import com.bringyour.network.ui.bot.amplifiers.AmplifierEntry
+import com.bringyour.network.ui.bot.amplifiers.AmplifierScope
+
 import androidx.annotation.StringRes
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -197,6 +200,11 @@ private fun BotAgentCardBody(card: BotAgentCardUi.Ready, nowMillis: Long, action
             }
         }
         // its IP, email address and public TLS names, and the program it belongs to: not the sdk's yet (AN-14)
+        if (agent.trusted && !agent.retired && agent.name.isNotBlank()) {
+            item(key = "amplifiers") {
+                AmplifierEntry(AmplifierScope(agent.name, agent.model))
+            }
+        }
         item(key = "addresses") {
             BotCardSection(R.string.bot_agent_addresses) { BotCardComing() }
         }

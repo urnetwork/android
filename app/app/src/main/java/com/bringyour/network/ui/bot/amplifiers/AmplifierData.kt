@@ -1,0 +1,157 @@
+package com.bringyour.network.ui.bot.amplifiers
+
+import com.bringyour.network.sidecar.SidecarJson
+import com.bringyour.network.ui.bot.BotDeadlineCard
+import com.bringyour.network.ui.bot.models.PickerListing
+import com.bringyour.network.ui.bot.models.PickerRow
+import java.util.UUID
+import kotlinx.serialization.SerialName
+import kotlinx.serialization.Serializable
+import kotlinx.serialization.json.JsonObject
+import kotlinx.serialization.json.buildJsonObject
+import kotlinx.serialization.json.decodeFromJsonElement
+import kotlinx.serialization.json.put
+
+private fun validId(value: String): Boolean = runCatching { UUID.fromString(value) }.getOrNull()?.let {
+    it.toString() == value && (it.mostSignificantBits != 0L || it.leastSignificantBits != 0L)
+} == true
+
+/** Read the private vault, including provenance. Only a preference can be edited. */
+@Serializable
+internal data class MemoryEntry(
+    val id: String,
+    val run: String,
+    val kind: String,
+    val text: String,
+    val source: String = "",
+    val why: String = "",
+    val how: String = "",
+) {
+    override fun toString() = "MemoryEntry"
+}
+
+@Serializable
+internal data class MemoryPage(
+    val vault: String,
+    val version: Long,
+    val disabled: Boolean,
+    val entries: List<MemoryEntry>? = null,
+) {
+    override fun toString() = "MemoryPage"
+
+    fun request(change: MemoryChange): String = buildJsonObject {
+        require(validId(vault) && version >= 0)
+        put("vault", vault)
+        put("version", version)
+        when (change) {
+            is MemoryChange.Toggle -> {
+                require(change.enable == disabled)
+                put("disable", !change.enable)
+            }
+            MemoryChange.EraseAll -> {
+                require(!entries.isNullOrEmpty())
+                put("remove_all", true)
+            }
+            is MemoryChange.Entry -> {
+                val note = entries.orEmpty().single { it.id == change.note.id }
+                require(note == change.note)
+                put("entry", note.id)
+                change.edit?.let { text ->
+                    require(note.kind == "preference" && text.isNotBlank() && text != note.text)
+                    put("text", text)
+                }
+            }
+        }
+    }.toString()
+
+    companion object {
+        fun read(json: String) = SidecarJson.decodeFromString<MemoryPage>(json).also { page ->
+            require(validId(page.vault) && page.version >= 0)
+            val items = page.entries.orEmpty()
+            require(items.distinctBy { it.id }.size == items.size)
+            require(items.all { validId(it.id) && validId(it.run) && it.kind in setOf("success", "repair", "preference") })
+        }
+    }
+}
+
+internal sealed interface MemoryChange {
+    class Toggle(val enable: Boolean) : MemoryChange
+    class Entry(val note: MemoryEntry, val edit: String? = null) : MemoryChange
+    data object EraseAll : MemoryChange
+}
+
+@Serializable
+internal data class MentorChoices(val default: String = "", val agents: Map<String, String> = emptyMap()) {
+    override fun toString() = "MentorChoices"
+    fun choice(agent: String) = if (agent.isEmpty()) default else agents[agent].orEmpty()
+}
+
+/** A single model or a declared, enabled combination. Never infer consent from a model name. */
+internal fun PickerRow.pair(listing: PickerListing): PickerRow? {
+    val original = worker ?: return null
+    val id = suggestion?.combination?.takeIf { it.isNotBlank() } ?: return null
+    return listing.row(id)?.takeIf { row ->
+        row.signed && row.enabled && row.worker?.name == original.name && row.mentor != null &&
+            row.mentor.name.isNotBlank() && row.mentor.name != original.name
+    }
+}
+
+internal fun PickerRow.testsFor(pair: PickerRow): String? = suggestion?.tests?.takeIf {
+    it.isNotBlank() && suggestion.combination == pair.id && !pair.tag.projected &&
+        !pair.tag.disabled && pair.enabled && pair.signed && pair.tag.measured.isNotBlank()
+}
+
+internal class MentorChoice(val agent: String, val model: String, val acknowledge: Boolean)
+
+/** This private decision is consumed by the next NewAgent only. It never rewrites an existing run. */
+internal data class NewAgentChoices(val parallel: Boolean = true, val fallback: String = "") {
+    override fun toString() = "NewAgentChoices"
+}
+
+@Serializable
+internal data class Attempt(val index: Int, val status: String, @SerialName("nano_usd") val cost: Long)
+
+@Serializable
+internal data class LeftOpen(
+    val id: String,
+    val kind: String,
+    val title: String,
+    val next: String = "",
+    val why: String = "",
+    val untrusted: Boolean = false,
+    val unverified: Boolean = false,
+) {
+    override fun toString() = "LeftOpen"
+    val canPreview get() = kind == "work" && !unverified && id.matches(Regex("[0-9a-f]{32}"))
+}
+
+@Serializable
+internal data class RunCheck(
+    val check: String,
+    val checkDetail: String = "",
+    val attempts: List<Attempt> = emptyList(),
+    val leftOpen: List<LeftOpen> = emptyList(),
+    val remembered: List<MemoryEntry> = emptyList(),
+) {
+    override fun toString() = "RunCheck"
+    val retry get() = check == "failed" && attempts.count { it.status == "failed" } >= 3
+
+    companion object {
+        fun read(event: JsonObject): RunCheck? = runCatching {
+            SidecarJson.decodeFromJsonElement<RunCheck>(event).also { result ->
+                require(result.check in setOf("passed", "failed", "none"))
+                require(result.attempts.all { it.index > 0 && it.cost >= 0 })
+                require(result.attempts.distinctBy { it.index }.size == result.attempts.size)
+                require(result.leftOpen.distinctBy { it.id }.size == result.leftOpen.size)
+            }
+        }.getOrNull()
+
+        fun firstPass(card: BotDeadlineCard): RunCheck? {
+            val ready = card.ready ?: return null
+            val result = card.results.singleOrNull {
+                it.index == 0L && it.stage == "delivered" && it.delivered == ready
+            } ?: return null
+            return RunCheck(result.check, result.detail)
+        }
+    }
+}

@@ -1,5 +1,8 @@
 package com.bringyour.network.ui.bot.programs
 
+import com.bringyour.network.ui.bot.amplifiers.BuiltInAmplifiers
+import com.bringyour.network.ui.bot.amplifiers.DeliveredChecks
+
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -171,6 +174,7 @@ private fun ProgramPageContent(
     ProgramsQuiet(programsRowFacts(row, locale))
     val deadline = page.deadline
     if (deadline != null && deadline.pair.run == run) {
+        DeliveredChecks(deadline)
         BotRunDeadline(deadline, selection.busy, null) { action -> programs.deadline(selection, action) }
     } else {
         page.deadlineSeconds?.let { ProgramsQuiet(stringResource(R.string.programs_deadline) + " · " + it + " s") }
@@ -179,9 +183,12 @@ private fun ProgramPageContent(
     if (page.unavailable.isNotEmpty()) {
         ProgramsFailed(stringResource(R.string.programs_partial)) { programs.refresh(selection) }
     }
+    BuiltInAmplifiers()
     page.pick?.takeIf { page.owner }?.let { pick ->
+        Text(stringResource(R.string.amp_mentor_line))
         var changing by remember(pick.version) { mutableStateOf(false) }
         Text(listOf(pick.initialTask.id, pick.id).joinToString(" · "))
+        TextButton(onClick = { changing = true }) { Text(stringResource(R.string.amp_add)) }
         TextButton(onClick = { changing = true }) { Text(stringResource(R.string.change)) }
         if (changing) {
             val close = {

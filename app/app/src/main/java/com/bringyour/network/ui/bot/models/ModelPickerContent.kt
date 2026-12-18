@@ -1,5 +1,8 @@
 package com.bringyour.network.ui.bot.models
 
+import com.bringyour.network.ui.bot.amplifiers.pair
+import com.bringyour.network.ui.bot.amplifiers.testsFor
+
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -233,15 +236,23 @@ private fun PickerChoice(model: ModelPickerModel, row: PickerRow, catalog: Model
             val price = if (row.free) stringResource(id = R.string.picker_free) else botSanitize(row.price)
             Text("$price · ${botSanitize(row.privacy)}", color = if (row.local) BlueMedium else TextMuted)
             if (recommended) Text(botSanitize(row.why))
-            if (chosen && !recommended) {
-                row.suggestion?.let { suggestion ->
-                    Text(botSanitize(suggestion.reason))
-                    val pair = ui.listing?.row(suggestion.combination)
-                    if (pair != null && pair.enabled && pair.mentor != null) {
-                        TextButton(onClick = { model.pick(pair) }, enabled = !ui.saving) {
-                            Text(botSanitize(pair.name) + " · " + pair.badge())
+            if (chosen && !ui.selectionOnly) {
+                val listing = ui.listing
+                if (listing != null) {
+                    val combination = row.pair(listing)
+                    if (combination != null) {
+                        PickerHeading(stringResource(R.string.amp_add))
+                        row.suggestion?.let { Text(botSanitize(it.reason)) }
+                        TextButton(onClick = { model.pick(combination) }, enabled = !ui.saving) {
+                            Text(botSanitize(combination.name) + " · " + combination.badge())
                         }
-                        if (suggestion.tests.isNotEmpty()) Text(botSanitize(suggestion.tests))
+                        row.testsFor(combination)?.let { Text(botSanitize(it)) }
+                    }
+                    if (row.mentor != null && row.worker != null) {
+                        val plain = listing.singleModels().rows.singleOrNull { it.id == row.worker.name && it.enabled }
+                        if (plain != null) {
+                            TextButton(onClick = { model.pick(plain) }, enabled = !ui.saving) { Text(stringResource(R.string.none)) }
+                        }
                     }
                 }
             }

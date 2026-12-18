@@ -1,5 +1,7 @@
 package com.bringyour.network.ui.bot
 
+import com.bringyour.network.ui.bot.amplifiers.NewAgentChoices
+
 import android.content.Context
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.ProcessLifecycleOwner
@@ -90,6 +92,7 @@ class BotRunViewModel @Inject constructor(
     internal val actions: BotRunActions = object : BotRunActions {
         override fun retry() = model.retry()
         override fun editDraft(text: String) = model.editDraft(text)
+        override fun nextSession(options: NewAgentChoices) = model.nextSession(options)
         override fun send() = model.send()
         override fun queue() = model.queue()
         override fun abort() = model.abort()
@@ -152,6 +155,7 @@ class BotRunViewModel @Inject constructor(
 internal interface BotRunActions {
     fun retry()
     fun editDraft(text: String)
+    fun nextSession(options: NewAgentChoices) = Unit
     fun send()
     fun queue()
     fun abort()
@@ -250,6 +254,9 @@ private class SdkBotRunController(
     override fun newAgent(model: String, task: String, answer: (BotRead<String>) -> Unit) = read(answer) {
         BotRead.Ok(opened().newAgent(BotRunJson.agentSpec(model, task)))
     }
+
+    override fun newAgent(model: String, task: String, options: NewAgentChoices, answer: (BotRead<String>) -> Unit) =
+        read(answer) { BotRead.Ok(opened().newAgent(BotRunJson.agentSpec(model, task, options))) }
 
     override fun prompt(agentId: String, text: String, answer: (BotRead<Unit>) -> Unit) =
         act(answer) { opened().prompt(agentId, text) }

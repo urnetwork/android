@@ -1,5 +1,8 @@
 package com.bringyour.network.ui.settings
 
+import com.bringyour.network.ui.bot.amplifiers.AmplifierPanel
+import com.bringyour.network.ui.bot.amplifiers.AmplifierScope
+
 import com.bringyour.network.ui.components.StillWorkingText
 import com.bringyour.network.ui.components.URSnackbarHost
 import com.bringyour.network.ui.components.FoldSafeBasicAlertDialog
@@ -1209,6 +1212,10 @@ private fun SettingsScreen(
             }
             if (openModelsSettings != null) {
                 SidecarSettingsRow(R.string.models_title, onClick = openModelsSettings)
+                var target by remember { mutableStateOf<AmplifierScope?>(null) }
+                SidecarSettingsRow(R.string.amp_memory) { target = AmplifierScope(memoryOnly = true) }
+                SidecarSettingsRow(R.string.amp_default) { target = AmplifierScope() }
+                target?.let { AmplifierPanel(it, { target = null }) }
             }
             if (openConnectedServices != null) {
                 SidecarSettingsRow(R.string.settings_connected_services, onClick = openConnectedServices)
