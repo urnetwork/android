@@ -1,6 +1,7 @@
 package com.bringyour.network.ui.bot.attached
 
 import com.bringyour.network.sidecar.SidecarJson
+import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive
 import org.junit.Assert.assertEquals
@@ -37,6 +38,28 @@ class AttachedRunsTest {
         )) {
             assertTrue(runCatching { start.request(AttachedRuns(offers = listOf(changed)), now) }.isFailure)
         }
+    }
+
+    @Test
+    fun theLastOffersReadMustStillAllowTheReviewedChoiceBeforeStart() {
+        val request = AttachAction.Start(offer, "Review", "auto", true)
+        val latest = SidecarJson.encodeToString(listOf(offer))
+        val calls = mutableListOf<String>()
+        val payload = request.request(
+            { calls += "offers"; latest },
+            { calls += "list"; error("Unexpected run history") },
+            { calls += "now"; now },
+        )
+        assertEquals(listOf("offers", "now"), calls)
+        assertEquals(request.request(snapshot, now), payload)
+        for (withdrawn in listOf("[]", "null", "{}", SidecarJson.encodeToString(listOf(offer.copy(id = "other"))))) {
+            assertTrue(runCatching { request.request({ withdrawn }, { latest }, { now }) }.isFailure)
+        }
+        assertTrue(runCatching {
+            request.request({ latest }, { error("Unexpected run history") }, { now + HarnessOffer.OFFER_LIFETIME })
+        }.isFailure)
+        val stop = AttachAction.Stop(run)
+        assertEquals(run.id, stop.request({ error("Unexpected offer read") }, { SidecarJson.encodeToString(listOf(run)) }, { now }))
     }
 
     @Test

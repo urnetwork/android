@@ -168,6 +168,15 @@ internal sealed class AttachAction {
     class Switch(val run: AttachedRun) : AttachAction()
     class Stop(val run: AttachedRun) : AttachAction()
 
+    /** Read the SDK's live admission list last, without waiting for the unrelated run history. */
+    fun request(offers: () -> String, runs: () -> String, now: () -> Long): String {
+        val snapshot = when (this) {
+            is Start -> AttachedRuns(offers = SidecarJson.decodeFromString(offers()))
+            else -> AttachedRuns(runs = SidecarJson.decodeFromString(runs()))
+        }
+        return request(snapshot, now())
+    }
+
     fun request(snapshot: AttachedRuns, now: Long): String {
         fun current(run: AttachedRun) = require(run.active && snapshot.runs.singleOrNull { it.id == run.id } == run)
         return when (this) {
