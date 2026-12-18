@@ -2126,7 +2126,9 @@
     <string name="program_status_working">Εργάζεται</string>
     <string name="programs_accept">Αποδοχή</string>
     <string name="programs_add">Προσθήκη στα προγράμματα</string>
+    <string name="programs_allow_finish">Να επιτρέπεται στο πρόγραμμα να ολοκληρώνει μόνο τους κλάδους αυτής της λίστας</string>
     <string name="programs_allow_history">Να διαβάζει ο επεξεργαστής το ιστορικό</string>
+    <string name="programs_branch">Κλάδος προέλευσης</string>
     <string name="programs_catch">Αναπλήρωση μετά την αποσύνδεση (λεπτά)</string>
     <string name="programs_choose_plan_model">Χρήση του %1$s για τον %2$s στο %3$s με το πρόγραμμά μου</string>
     <string name="programs_day">Ημέρα</string>
@@ -2148,6 +2150,7 @@
     <string name="programs_launches">%1$s εκκινεί %2$s</string>
     <string name="programs_link_warning">Όποιος έχει τον σύνδεσμο διαβάζει την περιγραφή. Οι συνδεδεμένοι χρήστες εισάγουν όσο μια επαληθευμένη συσκευή εξυπηρετεί τον σύνδεσμο.</string>
     <string name="programs_manifest">Μόνο πρόγραμμα και οδηγίες</string>
+    <string name="programs_merge">Συγχώνευση και αποστολή</string>
     <string name="programs_messages">%1$s στέλνει μήνυμα σε %2$s</string>
     <string name="programs_month">Μήνας</string>
     <string name="programs_month_budget">USD ανά μήνα</string>
@@ -2160,6 +2163,7 @@
     <string name="programs_place_this_device">Αυτή η συσκευή</string>
     <string name="programs_prompt">Από προτροπή</string>
     <string name="programs_propose">Πρόταση αλλαγών</string>
+    <string name="programs_pull_request">Ενημέρωση αιτήματος έλξης</string>
     <string name="programs_recipients">Παραλήπτες</string>
     <string name="programs_refine_approval">Η βελτιωμένη εκτέλεση ζητά έγκριση πριν από κάθε εξωτερική ενέργεια.</string>
     <string name="programs_refine_copies">Κάθε εκτέλεση δοκιμάζεται σε αντίγραφα χωρίς εξωτερικές ενέργειες και μετά εκτελείται μία φορά κανονικά.</string>
@@ -2169,6 +2173,7 @@
     <string name="programs_refine_runs">Βελτίωση εκτελέσεων</string>
     <string name="programs_refine_scheduled">Μια προγραμματισμένη εκτέλεση περιμένει την έγκρισή σας.</string>
     <string name="programs_removed">Μυστικά που αφαιρέθηκαν</string>
+    <string name="programs_repository">Αποθετήριο</string>
     <string name="programs_revoke">Ανάκληση συνδέσμου</string>
     <string name="programs_row_next_run">Επόμενη εκτέλεση %1$s</string>
     <string name="programs_row_schedule_paused">Το χρονοδιάγραμμα έχει τεθεί σε παύση</string>
@@ -2183,6 +2188,7 @@
     <string name="programs_section_scheduled">Προγραμματισμένα</string>
     <string name="programs_sites">Ιστότοποι</string>
     <string name="programs_stop_local">Διακοπή μόνο των πρακτόρων αυτής της συσκευής.</string>
+    <string name="programs_target">Κλάδος προορισμού</string>
     <string name="programs_template">Κάθε αίτημα συγχώνευσης απαιτεί πάτημα. Καμία άμεση αποστολή στο main.</string>
     <string name="programs_tools">Εργαλεία</string>
     <string name="programs_trust">Εμπιστοσύνη</string>

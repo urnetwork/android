@@ -2126,7 +2126,9 @@
     <string name="program_status_working">작업 중</string>
     <string name="programs_accept">수락</string>
     <string name="programs_add">프로그램에 추가</string>
+    <string name="programs_allow_finish">이 프로그램이 여기에 나열된 브랜치만 완료하도록 허용</string>
     <string name="programs_allow_history">편집기가 기록을 읽도록 허용</string>
+    <string name="programs_branch">소스 브랜치</string>
     <string name="programs_catch">오프라인 후 실행 유예(분)</string>
     <string name="programs_choose_plan_model">내 요금제로 %3$s의 %2$s에 %1$s 사용</string>
     <string name="programs_day">일</string>
@@ -2148,6 +2150,7 @@
     <string name="programs_launches">%1$s에서 %2$s 실행</string>
     <string name="programs_link_warning">링크가 있는 사람은 누구나 설명을 읽을 수 있습니다. 확인된 기기가 링크를 제공하는 동안 로그인한 사용자는 가져올 수 있습니다.</string>
     <string name="programs_manifest">프로그램 및 지침만</string>
+    <string name="programs_merge">병합 및 푸시</string>
     <string name="programs_messages">%1$s에서 %2$s에게 메시지 전송</string>
     <string name="programs_month">월</string>
     <string name="programs_month_budget">월별 USD</string>
@@ -2160,6 +2163,7 @@
     <string name="programs_place_this_device">이 기기</string>
     <string name="programs_prompt">프롬프트에서</string>
     <string name="programs_propose">변경 제안</string>
+    <string name="programs_pull_request">풀 리퀘스트 업데이트</string>
     <string name="programs_recipients">받는 사람</string>
     <string name="programs_refine_approval">개선된 실행은 외부 작업을 할 때마다 승인을 요청합니다.</string>
     <string name="programs_refine_copies">각 실행은 외부에 영향을 주지 않는 복사본에서 시험한 뒤 실제로 한 번 실행됩니다.</string>
@@ -2169,6 +2173,7 @@
     <string name="programs_refine_runs">실행 개선</string>
     <string name="programs_refine_scheduled">예약된 실행은 승인을 기다립니다.</string>
     <string name="programs_removed">삭제된 비밀 정보</string>
+    <string name="programs_repository">저장소</string>
     <string name="programs_revoke">링크 취소</string>
     <string name="programs_row_next_run">다음 실행 %1$s</string>
     <string name="programs_row_schedule_paused">일정 일시중지됨</string>
@@ -2183,6 +2188,7 @@
     <string name="programs_section_scheduled">예약됨</string>
     <string name="programs_sites">사이트</string>
     <string name="programs_stop_local">이 기기에서 실행 중인 에이전트만 중지합니다.</string>
+    <string name="programs_target">대상 브랜치</string>
     <string name="programs_template">각 풀 리퀘스트는 탭해야 합니다. main으로 직접 푸시하지 않습니다.</string>
     <string name="programs_tools">도구</string>
     <string name="programs_trust">신뢰</string>

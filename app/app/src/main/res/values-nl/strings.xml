@@ -2126,7 +2126,9 @@
     <string name="program_status_working">Aan het werk</string>
     <string name="programs_accept">Accepteren</string>
     <string name="programs_add">Aan programma’s toevoegen</string>
+    <string name="programs_allow_finish">Dit programma alleen de hier vermelde branches laten afronden</string>
     <string name="programs_allow_history">Editor mag geschiedenis lezen</string>
+    <string name="programs_branch">Bronbranch</string>
     <string name="programs_catch">Inhalen na offline tijd (min.)</string>
     <string name="programs_choose_plan_model">Gebruik %1$s voor %2$s in %3$s met mijn abonnement</string>
     <string name="programs_day">Dag</string>
@@ -2148,6 +2150,7 @@
     <string name="programs_launches">%1$s start %2$s</string>
     <string name="programs_link_warning">Iedereen met de link kan de beschrijving lezen. Na aanmelding is importeren mogelijk zolang een geverifieerd apparaat de link aanbiedt.</string>
     <string name="programs_manifest">Alleen programma en instructies</string>
+    <string name="programs_merge">Samenvoegen en pushen</string>
     <string name="programs_messages">%1$s stuurt berichten naar %2$s</string>
     <string name="programs_month">Maand</string>
     <string name="programs_month_budget">USD per maand</string>
@@ -2160,6 +2163,7 @@
     <string name="programs_place_this_device">Dit apparaat</string>
     <string name="programs_prompt">Uit een opdracht</string>
     <string name="programs_propose">Wijzigingen voorstellen</string>
+    <string name="programs_pull_request">Pull request bijwerken</string>
     <string name="programs_recipients">Ontvangers</string>
     <string name="programs_refine_approval">Een verbeterde uitvoering vraagt voor elke externe actie om toestemming.</string>
     <string name="programs_refine_copies">Elke uitvoering wordt eerst getest op kopieën zonder externe gevolgen en daarna één keer echt uitgevoerd.</string>
@@ -2169,6 +2173,7 @@
     <string name="programs_refine_runs">Uitvoeringen verbeteren</string>
     <string name="programs_refine_scheduled">Een geplande uitvoering wacht op je goedkeuring.</string>
     <string name="programs_removed">Verwijderde geheimen</string>
+    <string name="programs_repository">Opslagplaats</string>
     <string name="programs_revoke">Link intrekken</string>
     <string name="programs_row_next_run">Volgende run %1$s</string>
     <string name="programs_row_schedule_paused">Schema gepauzeerd</string>
@@ -2183,6 +2188,7 @@
     <string name="programs_section_scheduled">Gepland</string>
     <string name="programs_sites">Sites</string>
     <string name="programs_stop_local">Stop alleen de agents op dit apparaat.</string>
+    <string name="programs_target">Doelbranch</string>
     <string name="programs_template">Elk pull request vereist een tik. Geen directe push naar main.</string>
     <string name="programs_tools">Hulpmiddelen</string>
     <string name="programs_trust">Vertrouwen</string>

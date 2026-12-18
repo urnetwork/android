@@ -2126,7 +2126,9 @@
     <string name="program_status_working">Çalışıyor</string>
     <string name="programs_accept">Kabul et</string>
     <string name="programs_add">Programlara ekle</string>
+    <string name="programs_allow_finish">Bu programın yalnızca burada listelenen dalları tamamlamasına izin ver</string>
     <string name="programs_allow_history">Düzenleyicinin geçmişi okumasına izin ver</string>
+    <string name="programs_branch">Kaynak dal</string>
     <string name="programs_catch">Çevrimdışı kaldıktan sonra telafi (dk.)</string>
     <string name="programs_choose_plan_model">%3$s içinde %2$s için %1$s modelini kendi planımla kullan</string>
     <string name="programs_day">Gün</string>
@@ -2148,6 +2150,7 @@
     <string name="programs_launches">%1$s, %2$s aracısını başlatır</string>
     <string name="programs_link_warning">Bağlantıya sahip herkes açıklamayı okuyabilir. Doğrulanmış bir cihaz bağlantıyı sunarken oturum açanlar içe aktarabilir.</string>
     <string name="programs_manifest">Yalnız program ve talimatlar</string>
+    <string name="programs_merge">Birleştir ve gönder</string>
     <string name="programs_messages">%1$s, %2$s aracısına ileti gönderir</string>
     <string name="programs_month">Ay</string>
     <string name="programs_month_budget">Aylık USD</string>
@@ -2160,6 +2163,7 @@
     <string name="programs_place_this_device">Bu cihaz</string>
     <string name="programs_prompt">İstemden</string>
     <string name="programs_propose">Değişiklik öner</string>
+    <string name="programs_pull_request">Çekme isteğini güncelle</string>
     <string name="programs_recipients">Alıcılar</string>
     <string name="programs_refine_approval">İyileştirilmiş çalıştırma her dış işlemden önce izin ister.</string>
     <string name="programs_refine_copies">Her çalıştırma önce dışarıyı etkilemeyen kopyalarda denenir, ardından bir kez gerçekten yapılır.</string>
@@ -2169,6 +2173,7 @@
     <string name="programs_refine_runs">Çalıştırmaları iyileştir</string>
     <string name="programs_refine_scheduled">Zamanlanmış çalıştırma onayınızı bekler.</string>
     <string name="programs_removed">Kaldırılan gizli bilgiler</string>
+    <string name="programs_repository">Depo</string>
     <string name="programs_revoke">Bağlantıyı iptal et</string>
     <string name="programs_row_next_run">Sonraki çalıştırma: %1$s</string>
     <string name="programs_row_schedule_paused">Zamanlama duraklatıldı</string>
@@ -2183,6 +2188,7 @@
     <string name="programs_section_scheduled">Zamanlanmış</string>
     <string name="programs_sites">Siteler</string>
     <string name="programs_stop_local">Yalnız bu cihazda çalışan aracıları durdur.</string>
+    <string name="programs_target">Hedef dal</string>
     <string name="programs_template">Her çekme isteği için dokunmanız gerekir. main dalına doğrudan gönderim yoktur.</string>
     <string name="programs_tools">Araçlar</string>
     <string name="programs_trust">Güven</string>

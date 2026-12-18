@@ -2126,7 +2126,9 @@
     <string name="program_status_working">กำลังทำงาน</string>
     <string name="programs_accept">ยอมรับ</string>
     <string name="programs_add">เพิ่มลงในโปรแกรม</string>
+    <string name="programs_allow_finish">อนุญาตให้โปรแกรมนี้ดำเนินการให้เสร็จเฉพาะสาขาที่ระบุไว้ที่นี่</string>
     <string name="programs_allow_history">ให้ตัวแก้ไขอ่านประวัติ</string>
+    <string name="programs_branch">สาขาต้นทาง</string>
     <string name="programs_catch">ชดเชยหลังออฟไลน์ (นาที)</string>
     <string name="programs_choose_plan_model">ใช้ %1$s สำหรับ %2$s ใน %3$s ด้วยแพ็กเกจของฉัน</string>
     <string name="programs_day">วัน</string>
@@ -2148,6 +2150,7 @@
     <string name="programs_launches">%1$s เริ่ม %2$s</string>
     <string name="programs_link_warning">ทุกคนที่มีลิงก์อ่านคำอธิบายได้ ผู้ที่เข้าสู่ระบบนำเข้าได้ขณะที่อุปกรณ์ที่ยืนยันแล้วให้บริการลิงก์</string>
     <string name="programs_manifest">เฉพาะโปรแกรมและคำสั่ง</string>
+    <string name="programs_merge">รวมและส่ง</string>
     <string name="programs_messages">%1$s ส่งข้อความถึง %2$s</string>
     <string name="programs_month">เดือน</string>
     <string name="programs_month_budget">USD ต่อเดือน</string>
@@ -2160,6 +2163,7 @@
     <string name="programs_place_this_device">อุปกรณ์นี้</string>
     <string name="programs_prompt">จากพรอมต์</string>
     <string name="programs_propose">เสนอการเปลี่ยนแปลง</string>
+    <string name="programs_pull_request">อัปเดตคำขอดึง</string>
     <string name="programs_recipients">ผู้รับ</string>
     <string name="programs_refine_approval">การทำงานที่ปรับปรุงแล้วจะขออนุมัติก่อนดำเนินการภายนอกทุกครั้ง</string>
     <string name="programs_refine_copies">แต่ละครั้งจะทดลองกับสำเนาที่ไม่ส่งผลภายนอกก่อน แล้วจึงทำงานจริงเพียงครั้งเดียว</string>
@@ -2169,6 +2173,7 @@
     <string name="programs_refine_runs">ปรับปรุงการทำงาน</string>
     <string name="programs_refine_scheduled">การทำงานตามกำหนดเวลาจะรอการอนุมัติจากคุณ</string>
     <string name="programs_removed">ข้อมูลลับที่นำออก</string>
+    <string name="programs_repository">ที่เก็บโค้ด</string>
     <string name="programs_revoke">เพิกถอนลิงก์</string>
     <string name="programs_row_next_run">เรียกใช้ครั้งถัดไป %1$s</string>
     <string name="programs_row_schedule_paused">หยุดกำหนดเวลาชั่วคราว</string>
@@ -2183,6 +2188,7 @@
     <string name="programs_section_scheduled">ตามกำหนดเวลา</string>
     <string name="programs_sites">เว็บไซต์</string>
     <string name="programs_stop_local">หยุดเฉพาะเอเจนต์ที่ทำงานบนอุปกรณ์นี้</string>
+    <string name="programs_target">สาขาปลายทาง</string>
     <string name="programs_template">ต้องแตะคำขอดึงแต่ละครั้ง ไม่ส่งไปยัง main โดยตรง</string>
     <string name="programs_tools">เครื่องมือ</string>
     <string name="programs_trust">เชื่อถือ</string>

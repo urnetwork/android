@@ -2126,7 +2126,9 @@
     <string name="program_status_working">作業中</string>
     <string name="programs_accept">承認</string>
     <string name="programs_add">プログラムに追加</string>
+    <string name="programs_allow_finish">このプログラムにここに記載されたブランチのみの完了を許可する</string>
     <string name="programs_allow_history">エディタに履歴の読み取りを許可</string>
+    <string name="programs_branch">ソースブランチ</string>
     <string name="programs_catch">オフライン後の実行猶予（分）</string>
     <string name="programs_choose_plan_model">自分のプランで %3$s の %2$s に %1$s を使用</string>
     <string name="programs_day">日</string>
@@ -2148,6 +2150,7 @@
     <string name="programs_launches">%1$s が %2$s を起動</string>
     <string name="programs_link_warning">リンクを持つ人は誰でも説明を読めます。確認済み端末がリンクを提供している間、サインインした人がインポートできます。</string>
     <string name="programs_manifest">プログラムと指示のみ</string>
+    <string name="programs_merge">マージしてプッシュ</string>
     <string name="programs_messages">%1$s が %2$s にメッセージを送信</string>
     <string name="programs_month">月</string>
     <string name="programs_month_budget">月ごとの米ドル</string>
@@ -2160,6 +2163,7 @@
     <string name="programs_place_this_device">このデバイス</string>
     <string name="programs_prompt">プロンプトから</string>
     <string name="programs_propose">変更を提案</string>
+    <string name="programs_pull_request">プルリクエストを更新</string>
     <string name="programs_recipients">受信者</string>
     <string name="programs_refine_approval">改善した実行では、外部に対する操作のたびに承認を求めます。</string>
     <string name="programs_refine_copies">外部に影響しないコピーで試してから、実際に一度だけ実行します。</string>
@@ -2169,6 +2173,7 @@
     <string name="programs_refine_runs">実行を改善</string>
     <string name="programs_refine_scheduled">スケジュールされた実行は承認を待ちます。</string>
     <string name="programs_removed">削除された機密情報</string>
+    <string name="programs_repository">リポジトリ</string>
     <string name="programs_revoke">リンクを無効化</string>
     <string name="programs_row_next_run">次回の実行 %1$s</string>
     <string name="programs_row_schedule_paused">スケジュールは一時停止中</string>
@@ -2183,6 +2188,7 @@
     <string name="programs_section_scheduled">スケジュール済み</string>
     <string name="programs_sites">サイト</string>
     <string name="programs_stop_local">この端末で動作中のエージェントのみ停止します。</string>
+    <string name="programs_target">ターゲットブランチ</string>
     <string name="programs_template">プルリクエストごとにタップが必要です。main への直接プッシュはありません。</string>
     <string name="programs_tools">ツール</string>
     <string name="programs_trust">信頼する</string>

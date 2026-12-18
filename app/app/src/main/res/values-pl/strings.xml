@@ -2126,7 +2126,9 @@
     <string name="program_status_working">Pracuje</string>
     <string name="programs_accept">Akceptuj</string>
     <string name="programs_add">Dodaj do programów</string>
+    <string name="programs_allow_finish">Pozwól temu programowi kończyć wyłącznie wymienione tutaj gałęzie</string>
     <string name="programs_allow_history">Pozwól edytorowi czytać historię</string>
+    <string name="programs_branch">Gałąź źródłowa</string>
     <string name="programs_catch">Nadrób po rozłączeniu (min)</string>
     <string name="programs_choose_plan_model">Użyj modelu %1$s dla agenta %2$s w programie %3$s w ramach mojego planu</string>
     <string name="programs_day">Dzień</string>
@@ -2148,6 +2150,7 @@
     <string name="programs_launches">%1$s uruchamia %2$s</string>
     <string name="programs_link_warning">Każdy z linkiem może przeczytać opis. Zalogowani mogą importować, gdy zweryfikowane urządzenie udostępnia link.</string>
     <string name="programs_manifest">Tylko program i instrukcje</string>
+    <string name="programs_merge">Scal i wypchnij</string>
     <string name="programs_messages">%1$s wysyła wiadomość do %2$s</string>
     <string name="programs_month">Miesiąc</string>
     <string name="programs_month_budget">USD miesięcznie</string>
@@ -2160,6 +2163,7 @@
     <string name="programs_place_this_device">To urządzenie</string>
     <string name="programs_prompt">Z polecenia</string>
     <string name="programs_propose">Zaproponuj zmiany</string>
+    <string name="programs_pull_request">Zaktualizuj prośbę o scalenie</string>
     <string name="programs_recipients">Odbiorcy</string>
     <string name="programs_refine_approval">Ulepszone uruchomienie prosi o zgodę przed każdą czynnością zewnętrzną.</string>
     <string name="programs_refine_copies">Każde uruchomienie jest najpierw testowane na kopiach bez skutków zewnętrznych, a następnie wykonywane raz na żywo.</string>
@@ -2169,6 +2173,7 @@
     <string name="programs_refine_runs">Ulepszaj uruchomienia</string>
     <string name="programs_refine_scheduled">Zaplanowane uruchomienie czeka na zatwierdzenie.</string>
     <string name="programs_removed">Usunięte tajne dane</string>
+    <string name="programs_repository">Repozytorium</string>
     <string name="programs_revoke">Unieważnij link</string>
     <string name="programs_row_next_run">Następne uruchomienie: %1$s</string>
     <string name="programs_row_schedule_paused">Harmonogram wstrzymany</string>
@@ -2183,6 +2188,7 @@
     <string name="programs_section_scheduled">Zaplanowane</string>
     <string name="programs_sites">Witryny</string>
     <string name="programs_stop_local">Zatrzymaj tylko agentów na tym urządzeniu.</string>
+    <string name="programs_target">Gałąź docelowa</string>
     <string name="programs_template">Każda prośba o scalenie wymaga dotknięcia. Bez wysyłania wprost do main.</string>
     <string name="programs_tools">Narzędzia</string>
     <string name="programs_trust">Zaufaj</string>

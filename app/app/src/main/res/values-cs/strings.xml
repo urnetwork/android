@@ -2126,7 +2126,9 @@
     <string name="program_status_working">Pracuje</string>
     <string name="programs_accept">Přijmout</string>
     <string name="programs_add">Přidat mezi programy</string>
+    <string name="programs_allow_finish">Povolit programu dokončit jen zde uvedené větve</string>
     <string name="programs_allow_history">Umožnit editoru číst historii</string>
+    <string name="programs_branch">Zdrojová větev</string>
     <string name="programs_catch">Dohnat po odpojení (min)</string>
     <string name="programs_choose_plan_model">Použít %1$s pro agenta %2$s v programu %3$s v rámci mého tarifu</string>
     <string name="programs_day">Den</string>
@@ -2148,6 +2150,7 @@
     <string name="programs_launches">%1$s spouští %2$s</string>
     <string name="programs_link_warning">Kdokoli s odkazem může číst popis. Přihlášení mohou importovat, dokud odkaz poskytuje ověřené zařízení.</string>
     <string name="programs_manifest">Pouze program a pokyny</string>
+    <string name="programs_merge">Sloučit a odeslat</string>
     <string name="programs_messages">%1$s píše %2$s</string>
     <string name="programs_month">Měsíc</string>
     <string name="programs_month_budget">USD za měsíc</string>
@@ -2160,6 +2163,7 @@
     <string name="programs_place_this_device">Toto zařízení</string>
     <string name="programs_prompt">Ze zadání</string>
     <string name="programs_propose">Navrhnout změny</string>
+    <string name="programs_pull_request">Aktualizovat žádost o začlenění</string>
     <string name="programs_recipients">Příjemci</string>
     <string name="programs_refine_approval">Před každou vnější akcí si vylepšený běh vyžádá váš souhlas.</string>
     <string name="programs_refine_copies">Každý běh se nejprve vyzkouší na kopiích bez vnějších účinků a poté se jednou provede naostro.</string>
@@ -2169,6 +2173,7 @@
     <string name="programs_refine_runs">Vylepšovat běhy</string>
     <string name="programs_refine_scheduled">Naplánovaný běh čeká na vaše schválení.</string>
     <string name="programs_removed">Odstraněné tajné údaje</string>
+    <string name="programs_repository">Repozitář</string>
     <string name="programs_revoke">Zrušit odkaz</string>
     <string name="programs_row_next_run">Další spuštění %1$s</string>
     <string name="programs_row_schedule_paused">Plán je pozastaven</string>
@@ -2183,6 +2188,7 @@
     <string name="programs_section_scheduled">Naplánované</string>
     <string name="programs_sites">Weby</string>
     <string name="programs_stop_local">Zastavit jen agenty na tomto zařízení.</string>
+    <string name="programs_target">Cílová větev</string>
     <string name="programs_template">Každý požadavek na sloučení vyžaduje klepnutí. Bez přímého zápisu do main.</string>
     <string name="programs_tools">Nástroje</string>
     <string name="programs_trust">Důvěřovat</string>

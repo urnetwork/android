@@ -2126,7 +2126,9 @@
     <string name="program_status_working">En activité</string>
     <string name="programs_accept">Accepter</string>
     <string name="programs_add">Ajouter aux programmes</string>
+    <string name="programs_allow_finish">Autoriser ce programme à terminer uniquement les branches indiquées ici</string>
     <string name="programs_allow_history">Autoriser l’éditeur à lire l’historique</string>
+    <string name="programs_branch">Branche source</string>
     <string name="programs_catch">Rattrapage après déconnexion (min)</string>
     <string name="programs_choose_plan_model">Utiliser %1$s pour %2$s dans %3$s avec mon abonnement</string>
     <string name="programs_day">Jour</string>
@@ -2148,6 +2150,7 @@
     <string name="programs_launches">%1$s lance %2$s</string>
     <string name="programs_link_warning">Toute personne disposant du lien peut lire la description. Une fois connectée, elle peut importer tant qu’un appareil vérifié sert le lien.</string>
     <string name="programs_manifest">Programme et instructions uniquement</string>
+    <string name="programs_merge">Fusionner et envoyer</string>
     <string name="programs_messages">%1$s écrit à %2$s</string>
     <string name="programs_month">Mois</string>
     <string name="programs_month_budget">USD par mois</string>
@@ -2160,6 +2163,7 @@
     <string name="programs_place_this_device">Cet appareil</string>
     <string name="programs_prompt">D’une consigne</string>
     <string name="programs_propose">Proposer des modifications</string>
+    <string name="programs_pull_request">Mettre à jour la demande de fusion</string>
     <string name="programs_recipients">Destinataires</string>
     <string name="programs_refine_approval">Une exécution améliorée demande votre accord avant chaque action externe.</string>
     <string name="programs_refine_copies">Chaque exécution est testée sur des copies sans effet externe, puis effectuée une seule fois pour de bon.</string>
@@ -2169,6 +2173,7 @@
     <string name="programs_refine_runs">Améliorer les exécutions</string>
     <string name="programs_refine_scheduled">Une exécution planifiée attend votre approbation.</string>
     <string name="programs_removed">Secrets supprimés</string>
+    <string name="programs_repository">Dépôt</string>
     <string name="programs_revoke">Révoquer le lien</string>
     <string name="programs_row_next_run">Prochaine exécution : %1$s</string>
     <string name="programs_row_schedule_paused">Planification en pause</string>
@@ -2183,6 +2188,7 @@
     <string name="programs_section_scheduled">Planifiés</string>
     <string name="programs_sites">Sites</string>
     <string name="programs_stop_local">Arrêter uniquement les agents sur cet appareil.</string>
+    <string name="programs_target">Branche cible</string>
     <string name="programs_template">Chaque demande de fusion exige un geste. Aucun envoi direct vers main.</string>
     <string name="programs_tools">Outils</string>
     <string name="programs_trust">Faire confiance</string>

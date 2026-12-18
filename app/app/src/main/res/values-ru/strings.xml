@@ -2126,7 +2126,9 @@
     <string name="program_status_working">Работает</string>
     <string name="programs_accept">Принять</string>
     <string name="programs_add">Добавить в программы</string>
+    <string name="programs_allow_finish">Разрешить программе завершать работу только с перечисленными здесь ветками</string>
     <string name="programs_allow_history">Разрешить редактору читать историю</string>
+    <string name="programs_branch">Исходная ветка</string>
     <string name="programs_catch">Наверстать после отключения (мин)</string>
     <string name="programs_choose_plan_model">Использовать %1$s для %2$s в %3$s по моей подписке</string>
     <string name="programs_day">День</string>
@@ -2148,6 +2150,7 @@
     <string name="programs_launches">%1$s запускает %2$s</string>
     <string name="programs_link_warning">Описание доступно всем по ссылке. После входа импорт доступен, пока проверенное устройство обслуживает ссылку.</string>
     <string name="programs_manifest">Только программа и инструкции</string>
+    <string name="programs_merge">Объединить и отправить</string>
     <string name="programs_messages">%1$s пишет %2$s</string>
     <string name="programs_month">Месяц</string>
     <string name="programs_month_budget">USD в месяц</string>
@@ -2160,6 +2163,7 @@
     <string name="programs_place_this_device">Это устройство</string>
     <string name="programs_prompt">Из запроса</string>
     <string name="programs_propose">Предложить изменения</string>
+    <string name="programs_pull_request">Обновить запрос на слияние</string>
     <string name="programs_recipients">Получатели</string>
     <string name="programs_refine_approval">Улучшенный запуск запрашивает разрешение перед каждым внешним действием.</string>
     <string name="programs_refine_copies">Каждый запуск сначала проверяется на копиях без внешних действий, а затем выполняется один раз по-настоящему.</string>
@@ -2169,6 +2173,7 @@
     <string name="programs_refine_runs">Улучшать запуски</string>
     <string name="programs_refine_scheduled">Запуск по расписанию ждёт вашего одобрения.</string>
     <string name="programs_removed">Удалено секретов</string>
+    <string name="programs_repository">Репозиторий</string>
     <string name="programs_revoke">Отозвать ссылку</string>
     <string name="programs_row_next_run">Следующий запуск: %1$s</string>
     <string name="programs_row_schedule_paused">Расписание приостановлено</string>
@@ -2183,6 +2188,7 @@
     <string name="programs_section_scheduled">По расписанию</string>
     <string name="programs_sites">Сайты</string>
     <string name="programs_stop_local">Остановить только агентов на этом устройстве.</string>
+    <string name="programs_target">Целевая ветка</string>
     <string name="programs_template">Каждый запрос на слияние требует нажатия. Прямая отправка в main исключена.</string>
     <string name="programs_tools">Инструменты</string>
     <string name="programs_trust">Доверять</string>

@@ -2126,7 +2126,9 @@
     <string name="program_status_working">Đang làm việc</string>
     <string name="programs_accept">Chấp nhận</string>
     <string name="programs_add">Thêm vào chương trình</string>
+    <string name="programs_allow_finish">Chỉ cho phép chương trình này hoàn tất các nhánh được liệt kê ở đây</string>
     <string name="programs_allow_history">Cho phép trình chỉnh sửa đọc lịch sử</string>
+    <string name="programs_branch">Nhánh nguồn</string>
     <string name="programs_catch">Chạy bù sau khi ngoại tuyến (phút)</string>
     <string name="programs_choose_plan_model">Dùng %1$s cho %2$s trong %3$s với gói của tôi</string>
     <string name="programs_day">Ngày</string>
@@ -2148,6 +2150,7 @@
     <string name="programs_launches">%1$s khởi chạy %2$s</string>
     <string name="programs_link_warning">Ai có liên kết cũng đọc được mô tả. Người đã đăng nhập có thể nhập khi thiết bị đã xác minh cung cấp liên kết.</string>
     <string name="programs_manifest">Chỉ chương trình và hướng dẫn</string>
+    <string name="programs_merge">Hợp nhất và đẩy</string>
     <string name="programs_messages">%1$s nhắn tin cho %2$s</string>
     <string name="programs_month">Tháng</string>
     <string name="programs_month_budget">USD mỗi tháng</string>
@@ -2160,6 +2163,7 @@
     <string name="programs_place_this_device">Thiết bị này</string>
     <string name="programs_prompt">Từ lời nhắc</string>
     <string name="programs_propose">Đề xuất thay đổi</string>
+    <string name="programs_pull_request">Cập nhật yêu cầu kéo</string>
     <string name="programs_recipients">Người nhận</string>
     <string name="programs_refine_approval">Lượt chạy cải thiện sẽ xin phép trước mỗi hành động bên ngoài.</string>
     <string name="programs_refine_copies">Mỗi lượt chạy được thử trên các bản sao không gây tác động bên ngoài rồi chạy thật một lần.</string>
@@ -2169,6 +2173,7 @@
     <string name="programs_refine_runs">Cải thiện lượt chạy</string>
     <string name="programs_refine_scheduled">Lần chạy theo lịch sẽ chờ bạn phê duyệt.</string>
     <string name="programs_removed">Bí mật đã xóa</string>
+    <string name="programs_repository">Kho mã</string>
     <string name="programs_revoke">Thu hồi liên kết</string>
     <string name="programs_row_next_run">Lần chạy tiếp theo %1$s</string>
     <string name="programs_row_schedule_paused">Lịch đã tạm dừng</string>
@@ -2183,6 +2188,7 @@
     <string name="programs_section_scheduled">Đã lên lịch</string>
     <string name="programs_sites">Trang web</string>
     <string name="programs_stop_local">Chỉ dừng tác nhân chạy trên thiết bị này.</string>
+    <string name="programs_target">Nhánh đích</string>
     <string name="programs_template">Mỗi yêu cầu hợp nhất cần một lần nhấn. Không đẩy trực tiếp lên main.</string>
     <string name="programs_tools">Công cụ</string>
     <string name="programs_trust">Tin cậy</string>

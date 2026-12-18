@@ -2126,7 +2126,9 @@
     <string name="program_status_working">काम कर रहा है</string>
     <string name="programs_accept">स्वीकार करें</string>
     <string name="programs_add">प्रोग्राम में जोड़ें</string>
+    <string name="programs_allow_finish">इस प्रोग्राम को सिर्फ़ यहाँ दी गई ब्रांच पूरी करने दें</string>
     <string name="programs_allow_history">एडिटर को इतिहास पढ़ने दें</string>
+    <string name="programs_branch">सोर्स ब्रांच</string>
     <string name="programs_catch">ऑफ़लाइन रहने के बाद भरपाई (मिनट)</string>
     <string name="programs_choose_plan_model">मेरे प्लान से %3$s में %2$s के लिए %1$s का इस्तेमाल करें</string>
     <string name="programs_day">दिन</string>
@@ -2148,6 +2150,7 @@
     <string name="programs_launches">%1$s ने %2$s को शुरू किया</string>
     <string name="programs_link_warning">लिंक वाला कोई भी व्यक्ति विवरण पढ़ सकता है। सत्यापित डिवाइस से लिंक उपलब्ध होने पर साइन इन करके आयात किया जा सकता है।</string>
     <string name="programs_manifest">सिर्फ़ प्रोग्राम और निर्देश</string>
+    <string name="programs_merge">मर्ज करें और पुश करें</string>
     <string name="programs_messages">%1$s ने %2$s को संदेश भेजा</string>
     <string name="programs_month">महीना</string>
     <string name="programs_month_budget">प्रति माह USD</string>
@@ -2160,6 +2163,7 @@
     <string name="programs_place_this_device">यह डिवाइस</string>
     <string name="programs_prompt">प्रॉम्प्ट से</string>
     <string name="programs_propose">बदलाव सुझाएँ</string>
+    <string name="programs_pull_request">पुल अनुरोध अपडेट करें</string>
     <string name="programs_recipients">प्राप्तकर्ता</string>
     <string name="programs_refine_approval">बेहतर बनाया गया रन हर बाहरी कार्रवाई से पहले अनुमति माँगता है।</string>
     <string name="programs_refine_copies">हर रन पहले ऐसी कॉपियों पर आज़माया जाता है जिनका बाहर कोई असर नहीं होता, फिर एक बार असल में चलाया जाता है।</string>
@@ -2169,6 +2173,7 @@
     <string name="programs_refine_runs">रन बेहतर बनाएँ</string>
     <string name="programs_refine_scheduled">शेड्यूल किया गया रन आपकी मंज़ूरी का इंतज़ार करता है।</string>
     <string name="programs_removed">हटाई गई गोपनीय जानकारी</string>
+    <string name="programs_repository">रिपॉज़िटरी</string>
     <string name="programs_revoke">लिंक रद्द करें</string>
     <string name="programs_row_next_run">अगला रन %1$s</string>
     <string name="programs_row_schedule_paused">शेड्यूल रुका हुआ है</string>
@@ -2183,6 +2188,7 @@
     <string name="programs_section_scheduled">शेड्यूल किए गए</string>
     <string name="programs_sites">साइटें</string>
     <string name="programs_stop_local">सिर्फ़ इस डिवाइस पर चल रहे एजेंट रोकें।</string>
+    <string name="programs_target">टारगेट ब्रांच</string>
     <string name="programs_template">हर पुल अनुरोध के लिए टैप करें। सीधे main में पुश नहीं किया जाता।</string>
     <string name="programs_tools">टूल</string>
     <string name="programs_trust">भरोसा करें</string>

@@ -2126,7 +2126,9 @@
     <string name="program_status_working">Arbeitet</string>
     <string name="programs_accept">Annehmen</string>
     <string name="programs_add">Zu Programmen hinzufügen</string>
+    <string name="programs_allow_finish">Diesem Programm erlauben, ausschließlich die hier aufgeführten Branches abzuschließen</string>
     <string name="programs_allow_history">Editor darf Verlauf lesen</string>
+    <string name="programs_branch">Quellbranch</string>
     <string name="programs_catch">Nach Offlinezeit nachholen (Min.)</string>
     <string name="programs_choose_plan_model">%1$s im Rahmen meines Abos für %2$s in %3$s verwenden</string>
     <string name="programs_day">Tag</string>
@@ -2148,6 +2150,7 @@
     <string name="programs_launches">%1$s startet %2$s</string>
     <string name="programs_link_warning">Wer den Link hat, sieht die Beschreibung. Angemeldete Personen können importieren, solange ein verifiziertes Gerät den Link bereitstellt.</string>
     <string name="programs_manifest">Nur Programm und Anweisungen</string>
+    <string name="programs_merge">Zusammenführen und pushen</string>
     <string name="programs_messages">%1$s schreibt an %2$s</string>
     <string name="programs_month">Monat</string>
     <string name="programs_month_budget">USD pro Monat</string>
@@ -2160,6 +2163,7 @@
     <string name="programs_place_this_device">Dieses Gerät</string>
     <string name="programs_prompt">Aus einer Eingabe</string>
     <string name="programs_propose">Änderungen vorschlagen</string>
+    <string name="programs_pull_request">Pull Request aktualisieren</string>
     <string name="programs_recipients">Empfänger</string>
     <string name="programs_refine_approval">Ein optimierter Durchlauf fragt vor jeder externen Aktion um Erlaubnis.</string>
     <string name="programs_refine_copies">Jeder Durchlauf wird zuerst an Kopien ohne Außenwirkung getestet und dann einmal tatsächlich ausgeführt.</string>
@@ -2169,6 +2173,7 @@
     <string name="programs_refine_runs">Durchläufe optimieren</string>
     <string name="programs_refine_scheduled">Ein geplanter Lauf wartet auf deine Freigabe.</string>
     <string name="programs_removed">Entfernte Geheimnisse</string>
+    <string name="programs_repository">Repository</string>
     <string name="programs_revoke">Link widerrufen</string>
     <string name="programs_row_next_run">Nächster Lauf %1$s</string>
     <string name="programs_row_schedule_paused">Zeitplan pausiert</string>
@@ -2183,6 +2188,7 @@
     <string name="programs_section_scheduled">Geplant</string>
     <string name="programs_sites">Websites</string>
     <string name="programs_stop_local">Nur die Agenten auf diesem Gerät stoppen.</string>
+    <string name="programs_target">Zielbranch</string>
     <string name="programs_template">Jeder Pull Request erfordert einen Tipp. Kein direkter Push auf main.</string>
     <string name="programs_tools">Werkzeuge</string>
     <string name="programs_trust">Vertrauen</string>

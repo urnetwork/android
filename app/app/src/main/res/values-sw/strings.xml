@@ -2126,7 +2126,9 @@
     <string name="program_status_working">Inafanya kazi</string>
     <string name="programs_accept">Kubali</string>
     <string name="programs_add">Ongeza kwenye programu</string>
+    <string name="programs_allow_finish">Ruhusu programu hii kukamilisha matawi yaliyoorodheshwa hapa pekee</string>
     <string name="programs_allow_history">Ruhusu kihariri kusoma historia</string>
+    <string name="programs_branch">Tawi chanzo</string>
     <string name="programs_catch">Fidia baada ya kukosa mtandao (dakika)</string>
     <string name="programs_choose_plan_model">Tumia %1$s kwa %2$s katika %3$s kwenye mpango wangu</string>
     <string name="programs_day">Siku</string>
@@ -2148,6 +2150,7 @@
     <string name="programs_launches">%1$s anaanzisha %2$s</string>
     <string name="programs_link_warning">Yeyote aliye na kiungo anaweza kusoma maelezo. Walioingia wanaweza kuleta wakati kifaa kilichothibitishwa kinatoa kiungo.</string>
     <string name="programs_manifest">Programu na maagizo pekee</string>
+    <string name="programs_merge">Unganisha na utume</string>
     <string name="programs_messages">%1$s anamtumia %2$s ujumbe</string>
     <string name="programs_month">Mwezi</string>
     <string name="programs_month_budget">USD kwa mwezi</string>
@@ -2160,6 +2163,7 @@
     <string name="programs_place_this_device">Kifaa hiki</string>
     <string name="programs_prompt">Kutoka kwenye agizo</string>
     <string name="programs_propose">Pendekeza mabadiliko</string>
+    <string name="programs_pull_request">Sasisha ombi la kuvuta</string>
     <string name="programs_recipients">Wapokeaji</string>
     <string name="programs_refine_approval">Utekelezaji ulioboreshwa huomba ruhusa kabla ya kila hatua ya nje.</string>
     <string name="programs_refine_copies">Kila utekelezaji hujaribiwa kwenye nakala zisizo na athari za nje, kisha hufanywa mara moja kwa kweli.</string>
@@ -2169,6 +2173,7 @@
     <string name="programs_refine_runs">Boresha utekelezaji</string>
     <string name="programs_refine_scheduled">Uendeshaji ulioratibiwa husubiri idhini yako.</string>
     <string name="programs_removed">Siri zilizoondolewa</string>
+    <string name="programs_repository">Hazina</string>
     <string name="programs_revoke">Batilisha kiungo</string>
     <string name="programs_row_next_run">Uendeshaji ujao %1$s</string>
     <string name="programs_row_schedule_paused">Ratiba imesitishwa</string>
@@ -2183,6 +2188,7 @@
     <string name="programs_section_scheduled">Zilizoratibiwa</string>
     <string name="programs_sites">Tovuti</string>
     <string name="programs_stop_local">Simamisha mawakala wa kifaa hiki tu.</string>
+    <string name="programs_target">Tawi lengwa</string>
     <string name="programs_template">Kila ombi la kuunganisha linahitaji mguso. Hakuna kutuma moja kwa moja kwa main.</string>
     <string name="programs_tools">Zana</string>
     <string name="programs_trust">Amini</string>

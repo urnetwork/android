@@ -2126,7 +2126,9 @@
     <string name="program_status_working">يعمل</string>
     <string name="programs_accept">قبول</string>
     <string name="programs_add">إضافة إلى البرامج</string>
+    <string name="programs_allow_finish">اسمح لهذا البرنامج بإنهاء العمل على الفروع المدرجة هنا فقط</string>
     <string name="programs_allow_history">السماح للمحرر بقراءة السجل</string>
+    <string name="programs_branch">الفرع المصدر</string>
     <string name="programs_catch">التعويض بعد انقطاع الاتصال (دقيقة)</string>
     <string name="programs_choose_plan_model">استخدام %1$s للوكيل %2$s في %3$s ضمن خطتي</string>
     <string name="programs_day">اليوم</string>
@@ -2148,6 +2150,7 @@
     <string name="programs_launches">يشغّل %1$s الوكيل %2$s</string>
     <string name="programs_link_warning">يمكن لكل من لديه الرابط قراءة الوصف. يمكن للمستخدمين المسجلين الاستيراد ما دام جهاز موثّق يخدم الرابط.</string>
     <string name="programs_manifest">البرنامج والتعليمات فقط</string>
+    <string name="programs_merge">دمج ودفع التغييرات</string>
     <string name="programs_messages">يراسل %1$s الوكيل %2$s</string>
     <string name="programs_month">الشهر</string>
     <string name="programs_month_budget">دولار شهريًا</string>
@@ -2160,6 +2163,7 @@
     <string name="programs_place_this_device">هذا الجهاز</string>
     <string name="programs_prompt">من طلب</string>
     <string name="programs_propose">اقتراح تغييرات</string>
+    <string name="programs_pull_request">تحديث طلب السحب</string>
     <string name="programs_recipients">المستلمون</string>
     <string name="programs_refine_approval">تطلب العملية المحسّنة موافقتك قبل كل إجراء خارجي.</string>
     <string name="programs_refine_copies">تُجرّب كل عملية أولًا على نسخ لا تُحدث أي أثر خارجي، ثم تُنفّذ مرة واحدة فعليًا.</string>
@@ -2169,6 +2173,7 @@
     <string name="programs_refine_runs">تحسين عمليات التشغيل</string>
     <string name="programs_refine_scheduled">ينتظر التشغيل المجدول موافقتك.</string>
     <string name="programs_removed">أسرار أزيلت</string>
+    <string name="programs_repository">المستودع</string>
     <string name="programs_revoke">إلغاء الرابط</string>
     <string name="programs_row_next_run">التشغيل التالي %1$s</string>
     <string name="programs_row_schedule_paused">الجدول متوقف مؤقتًا</string>
@@ -2183,6 +2188,7 @@
     <string name="programs_section_scheduled">مجدولة</string>
     <string name="programs_sites">المواقع</string>
     <string name="programs_stop_local">إيقاف الوكلاء على هذا الجهاز فقط.</string>
+    <string name="programs_target">الفرع الهدف</string>
     <string name="programs_template">كل طلب سحب يتطلب نقرة. لا دفع مباشر إلى main.</string>
     <string name="programs_tools">الأدوات</string>
     <string name="programs_trust">وثوق</string>

@@ -2126,7 +2126,9 @@
     <string name="program_status_working">Em atividade</string>
     <string name="programs_accept">Aceitar</string>
     <string name="programs_add">Adicionar aos programas</string>
+    <string name="programs_allow_finish">Permitir que este programa conclua apenas os ramos indicados aqui</string>
     <string name="programs_allow_history">Permitir ao editor ler o histórico</string>
+    <string name="programs_branch">Ramo de origem</string>
     <string name="programs_catch">Recuperar após desconexão (min)</string>
     <string name="programs_choose_plan_model">Usar %1$s para %2$s em %3$s com meu plano</string>
     <string name="programs_day">Dia</string>
@@ -2148,6 +2150,7 @@
     <string name="programs_launches">%1$s inicia %2$s</string>
     <string name="programs_link_warning">Qualquer pessoa com o link pode ler a descrição. Após entrar, pode importar enquanto um dispositivo verificado disponibilizar o link.</string>
     <string name="programs_manifest">Apenas programa e instruções</string>
+    <string name="programs_merge">Integrar e enviar</string>
     <string name="programs_messages">%1$s envia mensagens para %2$s</string>
     <string name="programs_month">Mês</string>
     <string name="programs_month_budget">USD por mês</string>
@@ -2160,6 +2163,7 @@
     <string name="programs_place_this_device">Este dispositivo</string>
     <string name="programs_prompt">De uma instrução</string>
     <string name="programs_propose">Sugerir alterações</string>
+    <string name="programs_pull_request">Atualizar o pedido de integração</string>
     <string name="programs_recipients">Destinatários</string>
     <string name="programs_refine_approval">A execução melhorada pede autorização antes de cada ação externa.</string>
     <string name="programs_refine_copies">Cada execução é testada em cópias sem efeitos externos e depois realizada uma única vez.</string>
@@ -2169,6 +2173,7 @@
     <string name="programs_refine_runs">Melhorar execuções</string>
     <string name="programs_refine_scheduled">Uma execução agendada aguarda sua aprovação.</string>
     <string name="programs_removed">Segredos removidos</string>
+    <string name="programs_repository">Repositório</string>
     <string name="programs_revoke">Revogar link</string>
     <string name="programs_row_next_run">Próxima execução: %1$s</string>
     <string name="programs_row_schedule_paused">Agendamento pausado</string>
@@ -2183,6 +2188,7 @@
     <string name="programs_section_scheduled">Agendados</string>
     <string name="programs_sites">Sites</string>
     <string name="programs_stop_local">Parar apenas os agentes deste dispositivo.</string>
+    <string name="programs_target">Ramo de destino</string>
     <string name="programs_template">Cada pedido de integração exige um toque. Sem envio direto para main.</string>
     <string name="programs_tools">Ferramentas</string>
     <string name="programs_trust">Confiar</string>

@@ -2126,7 +2126,9 @@
     <string name="program_status_working">正在工作</string>
     <string name="programs_accept">接受</string>
     <string name="programs_add">添加到程序</string>
+    <string name="programs_allow_finish">仅允许此程序完成此处列出的分支</string>
     <string name="programs_allow_history">允许编辑器读取历史记录</string>
+    <string name="programs_branch">源分支</string>
     <string name="programs_catch">离线后补运行（分钟）</string>
     <string name="programs_choose_plan_model">使用我的套餐为 %3$s 中的 %2$s 选用 %1$s</string>
     <string name="programs_day">日</string>
@@ -2148,6 +2150,7 @@
     <string name="programs_launches">%1$s 启动 %2$s</string>
     <string name="programs_link_warning">任何拥有链接的人都可以阅读说明。已验证的设备提供链接服务时，登录用户可以导入。</string>
     <string name="programs_manifest">仅程序和指令</string>
+    <string name="programs_merge">合并并推送</string>
     <string name="programs_messages">%1$s 向 %2$s 发送消息</string>
     <string name="programs_month">月</string>
     <string name="programs_month_budget">每月（美元）</string>
@@ -2160,6 +2163,7 @@
     <string name="programs_place_this_device">此设备</string>
     <string name="programs_prompt">来自提示词</string>
     <string name="programs_propose">提议更改</string>
+    <string name="programs_pull_request">更新拉取请求</string>
     <string name="programs_recipients">收件人</string>
     <string name="programs_refine_approval">优化后的运行在每次执行外部操作前都会请求批准。</string>
     <string name="programs_refine_copies">每次运行都会先在不影响外部的副本中试运行，然后再正式运行一次。</string>
@@ -2169,6 +2173,7 @@
     <string name="programs_refine_runs">优化运行</string>
     <string name="programs_refine_scheduled">计划运行会等待你批准。</string>
     <string name="programs_removed">已移除的机密信息</string>
+    <string name="programs_repository">代码仓库</string>
     <string name="programs_revoke">撤销链接</string>
     <string name="programs_row_next_run">下次运行 %1$s</string>
     <string name="programs_row_schedule_paused">排程已暂停</string>
@@ -2183,6 +2188,7 @@
     <string name="programs_section_scheduled">已排程</string>
     <string name="programs_sites">网站</string>
     <string name="programs_stop_local">仅停止在此设备上运行的智能体。</string>
+    <string name="programs_target">目标分支</string>
     <string name="programs_template">每个拉取请求都需要点按。不会直接推送到 main。</string>
     <string name="programs_tools">工具</string>
     <string name="programs_trust">信任</string>
