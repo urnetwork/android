@@ -693,7 +693,7 @@ private fun BotCompactSheet(sheet: BotRunSheet.Compact, settings: BotRunSettings
 /** The SDK supplies the running session’s own strength separately from the current catalog. */
 @Composable
 internal fun BotHarnessStrength(strength: String, measured: Boolean? = null) {
-    val title = when (strength) {
+    val strengthResId = when (strength) {
         "strong" -> R.string.bot_harness_strong
         "weak" -> R.string.bot_harness_weak
         else -> return
@@ -705,7 +705,7 @@ internal fun BotHarnessStrength(strength: String, measured: Boolean? = null) {
     }
     Column {
         Text(
-            listOfNotNull(stringResource(id = title), status).joinToString(" · "),
+            listOfNotNull(stringResource(id = strengthResId), status).joinToString(" · "),
             style = MaterialTheme.typography.labelMedium,
             color = TextOnBackground,
         )
