@@ -383,6 +383,7 @@
     <string name="bot_run_opening">Đang chuẩn bị thiết bị này…</string>
     <string name="bot_run_placeholder">Nhắn cho tác tử</string>
     <string name="bot_run_private">Riêng tư</string>
+    <string name="bot_run_problem_reported">Đã báo cáo sự cố</string>
     <string name="bot_run_queue">Xếp hàng</string>
     <string name="bot_run_read_notice">Đọc</string>
     <string name="bot_run_reply_to">Trả lời %1$s</string>
@@ -407,6 +408,7 @@
     <string name="bot_run_understand">Tôi hiểu</string>
     <string name="bot_run_unknown_command">%1$s không phải là lệnh ở đây</string>
     <string name="bot_run_unknown_model">Không có mô hình nào tên %1$s</string>
+    <string name="bot_run_untrusted_text">Văn bản không đáng tin cậy</string>
     <string name="bot_run_waiting_to_go">Đang chờ gửi: %1$s</string>
     <string name="bot_runs">Các lần chạy</string>
     <string name="bot_sessions_agent">Tác nhân %1$s</string>
@@ -2073,6 +2075,7 @@
     <string name="programs_empty">Chưa có chương trình nào</string>
     <string name="programs_failed">Không thể tải các chương trình của bạn.</string>
     <string name="programs_favorite">Yêu thích</string>
+    <string name="programs_open_problems">Sự cố chưa giải quyết</string>
     <string name="programs_partial">Không thể đọc một số chi tiết về chương trình của bạn.</string>
     <string name="programs_place_device">Thiết bị khác</string>
     <string name="programs_place_enclave">Vùng bảo mật</string>

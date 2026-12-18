@@ -234,9 +234,12 @@ class BotAgentsJsonTest {
             """{"runs":[{"run":"old","agent_label":"builder"},{"run":"current","agent_label":"builder","open":true}]}""",
             "builder",
             mapOf("old" to "strong", "current" to "weak", "other" to "strong"),
+            mapOf("old" to mapOf("guards" to "false"), "current" to mapOf("guards" to "true")),
         )
         assertEquals("", runs.single { it.run == "old" }.strength)
         assertEquals("weak", runs.single { it.run == "current" }.strength)
+        assertEquals(emptyMap<String, String>(), runs.single { it.run == "old" }.harnessSettings)
+        assertEquals(mapOf("guards" to "true"), runs.single { it.run == "current" }.harnessSettings)
     }
 
     @Test

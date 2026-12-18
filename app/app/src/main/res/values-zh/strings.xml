@@ -383,6 +383,7 @@
     <string name="bot_run_opening">正在准备此设备…</string>
     <string name="bot_run_placeholder">给智能体发消息</string>
     <string name="bot_run_private">保密</string>
+    <string name="bot_run_problem_reported">已报告问题</string>
     <string name="bot_run_queue">排队</string>
     <string name="bot_run_read_notice">阅读</string>
     <string name="bot_run_reply_to">回复 %1$s</string>
@@ -407,6 +408,7 @@
     <string name="bot_run_understand">我已了解</string>
     <string name="bot_run_unknown_command">%1$s 不是此处的命令</string>
     <string name="bot_run_unknown_model">没有名为 %1$s 的模型</string>
+    <string name="bot_run_untrusted_text">不可信文本</string>
     <string name="bot_run_waiting_to_go">等待发送：%1$s</string>
     <string name="bot_runs">运行</string>
     <string name="bot_sessions_agent">代理 %1$s</string>
@@ -2073,6 +2075,7 @@
     <string name="programs_empty">还没有程序</string>
     <string name="programs_failed">无法加载你的程序。</string>
     <string name="programs_favorite">已收藏</string>
+    <string name="programs_open_problems">未解决的问题</string>
     <string name="programs_partial">无法读取你的程序的部分详情。</string>
     <string name="programs_place_device">其他设备</string>
     <string name="programs_place_enclave">飞地</string>

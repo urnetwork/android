@@ -383,6 +383,7 @@
     <string name="bot_run_opening">यह डिवाइस तैयार हो रहा है…</string>
     <string name="bot_run_placeholder">एजेंट को संदेश भेजें</string>
     <string name="bot_run_private">निजी</string>
+    <string name="bot_run_problem_reported">समस्या की रिपोर्ट की गई</string>
     <string name="bot_run_queue">कतार में</string>
     <string name="bot_run_read_notice">पढ़ें</string>
     <string name="bot_run_reply_to">%1$s को जवाब दें</string>
@@ -407,6 +408,7 @@
     <string name="bot_run_understand">मैं समझता/समझती हूँ</string>
     <string name="bot_run_unknown_command">%1$s यहाँ कोई कमांड नहीं है</string>
     <string name="bot_run_unknown_model">%1$s नाम का कोई मॉडल नहीं है</string>
+    <string name="bot_run_untrusted_text">अविश्वसनीय टेक्स्ट</string>
     <string name="bot_run_waiting_to_go">भेजे जाने की प्रतीक्षा में: %1$s</string>
     <string name="bot_runs">रन</string>
     <string name="bot_sessions_agent">एजेंट %1$s</string>
@@ -2073,6 +2075,7 @@
     <string name="programs_empty">अभी कोई प्रोग्राम नहीं है</string>
     <string name="programs_failed">आपके प्रोग्राम लोड नहीं हो सके।</string>
     <string name="programs_favorite">पसंदीदा</string>
+    <string name="programs_open_problems">अनसुलझी समस्याएँ</string>
     <string name="programs_partial">आपके प्रोग्रामों के कुछ विवरण पढ़े नहीं जा सके।</string>
     <string name="programs_place_device">दूसरा डिवाइस</string>
     <string name="programs_place_enclave">एन्क्लेव</string>

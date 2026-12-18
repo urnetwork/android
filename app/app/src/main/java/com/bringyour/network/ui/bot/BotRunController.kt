@@ -115,6 +115,7 @@ internal data class BotHarnessAgent(
     val contextTokens: Long,
     val contextWindow: Long,
     val strength: String = "",
+    val harnessSettings: Map<String, String> = emptyMap(),
 )
 
 /** One model as the catalog lists it. */

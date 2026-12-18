@@ -383,6 +383,7 @@
     <string name="bot_run_opening">Przygotowywanie tego urządzenia…</string>
     <string name="bot_run_placeholder">Napisz do agenta</string>
     <string name="bot_run_private">Prywatne</string>
+    <string name="bot_run_problem_reported">Zgłoszono problem</string>
     <string name="bot_run_queue">Do kolejki</string>
     <string name="bot_run_read_notice">Przeczytaj</string>
     <string name="bot_run_reply_to">Odpowiedz: %1$s</string>
@@ -407,6 +408,7 @@
     <string name="bot_run_understand">Rozumiem</string>
     <string name="bot_run_unknown_command">%1$s nie jest tu poleceniem</string>
     <string name="bot_run_unknown_model">Żaden model nie nazywa się %1$s</string>
+    <string name="bot_run_untrusted_text">Niezaufany tekst</string>
     <string name="bot_run_waiting_to_go">Czeka: %1$s</string>
     <string name="bot_runs">Uruchomienia</string>
     <string name="bot_sessions_agent">Agent %1$s</string>
@@ -2073,6 +2075,7 @@
     <string name="programs_empty">Nie ma jeszcze programów</string>
     <string name="programs_failed">Nie udało się wczytać Twoich programów.</string>
     <string name="programs_favorite">Ulubiony</string>
+    <string name="programs_open_problems">Otwarte problemy</string>
     <string name="programs_partial">Nie udało się odczytać niektórych szczegółów Twoich programów.</string>
     <string name="programs_place_device">Inne urządzenie</string>
     <string name="programs_place_enclave">Enklawa</string>

@@ -383,6 +383,7 @@
     <string name="bot_run_opening">Inaandaa kifaa hiki…</string>
     <string name="bot_run_placeholder">Mtumie wakala ujumbe</string>
     <string name="bot_run_private">Binafsi</string>
+    <string name="bot_run_problem_reported">Tatizo limeripotiwa</string>
     <string name="bot_run_queue">Weka foleni</string>
     <string name="bot_run_read_notice">Isome</string>
     <string name="bot_run_reply_to">Jibu %1$s</string>
@@ -407,6 +408,7 @@
     <string name="bot_run_understand">Naelewa</string>
     <string name="bot_run_unknown_command">%1$s si amri hapa</string>
     <string name="bot_run_unknown_model">Hakuna modeli inayoitwa %1$s</string>
+    <string name="bot_run_untrusted_text">Maandishi yasiyoaminika</string>
     <string name="bot_run_waiting_to_go">Inasubiri kutumwa: %1$s</string>
     <string name="bot_runs">Mizunguko ya utekelezaji</string>
     <string name="bot_sessions_agent">Wakala %1$s</string>
@@ -2073,6 +2075,7 @@
     <string name="programs_empty">Bado hakuna programu</string>
     <string name="programs_failed">Imeshindwa kupakia programu zako.</string>
     <string name="programs_favorite">Kipendwa</string>
+    <string name="programs_open_problems">Matatizo yaliyosalia</string>
     <string name="programs_partial">Baadhi ya maelezo ya programu zako hayakuweza kusomwa.</string>
     <string name="programs_place_device">Kifaa kingine</string>
     <string name="programs_place_enclave">Enclave</string>
