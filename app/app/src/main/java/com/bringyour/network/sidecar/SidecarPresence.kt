@@ -55,6 +55,21 @@ class SidecarPresenceAssertionRequest(
     val timeoutMillis: Long,
 )
 
+/** One new platform credential requested for the confirmed enrollment. */
+class SidecarPresenceCreationRequest(
+    val rpId: String,
+    val challenge: ByteArray,
+    val userHandle: ByteArray,
+    val timeoutMillis: Long,
+)
+
+/** Public response to create, unchanged from the platform. */
+class SidecarPresenceCreation(
+    val keyId: ByteArray,
+    val clientDataJson: ByteArray,
+    val attestationObject: ByteArray,
+)
+
 /** What a platform authenticator answered for one assertion, byte for byte. */
 class SidecarPresenceAssertion(
     val keyId: ByteArray,
@@ -73,6 +88,9 @@ class SidecarPresenceAssertion(
  */
 fun interface SidecarPresenceAuthenticator {
     fun assert(request: SidecarPresenceAssertionRequest): SidecarPresenceAssertion?
+
+    /** A platform without a creation ceremony cannot enroll here. */
+    fun create(request: SidecarPresenceCreationRequest): SidecarPresenceCreation? = null
 }
 
 /** A flavor's way to its platform authenticator: none on flavors without Google Play services. */
@@ -94,18 +112,12 @@ fun interface SidecarPresenceEvidenceEncoder {
     ): String
 }
 
-/**
- * The presence keys this device registered for a sidecar instance: their
- * credential ids. Registering a platform key needs a KeyRegister the sdk
- * signs over the key's own proof, which it does not offer (AN-137), so the
- * app's binding is [NoRegisteredPresenceKeys] and every check is refused
- * before any prompt.
- */
+/** This device's currently authorized credential ids, read again for each request. */
 fun interface SidecarPresenceKeys {
     fun keyIds(instance: String): List<ByteArray>
 }
 
-/** No presence key registered on this device, for any instance: AN-137 has no answer yet. */
+/** No enrolled keys available for this host. */
 object NoRegisteredPresenceKeys : SidecarPresenceKeys {
     override fun keyIds(instance: String): List<ByteArray> = emptyList()
 }
@@ -134,14 +146,33 @@ internal class SidecarPresenceSigning(
     private val encoder: SidecarPresenceEvidenceEncoder,
 ) {
     fun signWithPresence(messageBase64: String): String = try {
-        signNow(messageBase64)
+        signNow(messageBase64, keys.keyIds(instance), requireLiveKey = true)
     } catch (e: Throwable) {
         ""
     }
 
-    private fun signNow(messageBase64: String): String {
+    /** A fresh get restricted to the new id proves that key for registration. */
+    fun proveCredential(keyId: ByteArray, messageBase64: String): String = try {
+        signNow(messageBase64, listOf(keyId.copyOf()), requireLiveKey = false)
+    } catch (e: Throwable) {
+        ""
+    }
+
+    /** Only the separately confirmed registration requests credential creation. */
+    fun createCredential(challenge: ByteArray, userHandle: ByteArray): SidecarPresenceCreation? {
+        if (challenge.isEmpty() || userHandle.isEmpty()) return null
+        return authenticator.create(
+            SidecarPresenceCreationRequest(
+                rpId = SIDECAR_PRESENCE_RP_ID,
+                challenge = challenge.copyOf(),
+                userHandle = userHandle.copyOf(),
+                timeoutMillis = settings.ceremonyTimeoutMillis,
+            ),
+        )
+    }
+
+    private fun signNow(messageBase64: String, keyIds: List<ByteArray>, requireLiveKey: Boolean): String {
         val message = decodeMessage(messageBase64) ?: return ""
-        val keyIds = keys.keyIds(instance)
         if (keyIds.isEmpty() || keyIds.any { it.isEmpty() }) {
             return ""
         }
@@ -155,6 +186,7 @@ internal class SidecarPresenceSigning(
             ),
         ) ?: return ""
         if (keyIds.none { it.contentEquals(assertion.keyId) } ||
+            (requireLiveKey && keys.keyIds(instance).none { it.contentEquals(assertion.keyId) }) ||
             !webAuthnUserPresentAndVerified(assertion.authenticatorData) ||
             assertion.clientDataJson.isEmpty() ||
             assertion.signature.isEmpty()
@@ -188,6 +220,39 @@ internal class SidecarPresenceSigning(
             return null
         }
         return message
+    }
+}
+
+/** One confirmed enrollment and one proof. No credential id survives this callback. */
+internal class SidecarPresenceEnrollment(
+    private val signing: SidecarPresenceSigning,
+    private val stillCurrent: () -> Boolean,
+    private val encode: (SidecarPresenceCreation) -> String,
+) {
+    private var started = false
+    private var staged: ByteArray? = null
+
+    fun current(): Boolean = runCatching(stillCurrent).getOrDefault(false)
+
+    @Synchronized
+    fun createCredential(challenge: ByteArray?, userHandle: ByteArray?): String {
+        if (started || challenge == null || userHandle == null || !current()) return ""
+        started = true
+        return runCatching {
+            val answer = signing.createCredential(challenge, userHandle) ?: return ""
+            if (!current()) return ""
+            val encoded = encode(answer)
+            if (encoded.isNotEmpty()) staged = answer.keyId.copyOf()
+            encoded
+        }.getOrDefault("")
+    }
+
+    @Synchronized
+    fun proveCredential(keyId: ByteArray?, messageBase64: String?): String {
+        val expected = staged ?: return ""
+        staged = null
+        if (keyId == null || messageBase64 == null || !expected.contentEquals(keyId) || !current()) return ""
+        return signing.proveCredential(expected, messageBase64).takeIf { current() }.orEmpty()
     }
 }
 

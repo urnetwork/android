@@ -3,6 +3,8 @@ package com.bringyour.network.sidecar
 import android.content.Context
 import android.content.pm.PackageManager
 import android.os.Build
+import com.bringyour.sdk.Sdk
+import com.bringyour.sdk.SidecarPresenceRegistration
 import com.bringyour.sdk.SidecarPresenceSigner
 
 /**
@@ -10,11 +12,8 @@ import com.bringyour.sdk.SidecarPresenceSigner
  * which [SidecarPresenceSignerSource] makes only on the play flavor, the one
  * whose platform authenticator is Google Play services' FIDO2 API.
  *
- * GetAttestation answers "": registering a platform presence key is not built
- * (AN-137; §18.5's GetAttestation is "the public key, registered per §16.6,
- * its attestation none", and no sdk call reads it yet), so no key of this
- * device's is registered through this signer and SignWithPresence refuses
- * before any prompt until one is. Neither call throws across gobind.
+ * GetAttestation stays empty. Creation and proof travel through the
+ * separate confirmed AN-137 action. Neither call throws across gobind.
  */
 internal class PlayPresenceSigner(private val signing: SidecarPresenceSigning) : SidecarPresenceSigner {
     override fun getAttestation(): String = ""
@@ -24,6 +23,24 @@ internal class PlayPresenceSigner(private val signing: SidecarPresenceSigning) :
     } catch (e: Throwable) {
         ""
     }
+}
+
+/** Keep the registration callback separate from the regular signer across gobind. */
+internal class PlayPresenceRegistration(
+    signing: SidecarPresenceSigning,
+    stillCurrent: () -> Boolean,
+) : SidecarPresenceRegistration {
+    private val enrollment = SidecarPresenceEnrollment(signing, stillCurrent) { answer ->
+        Sdk.presenceCreationFromWebAuthn(answer.keyId, answer.clientDataJson, answer.attestationObject).orEmpty()
+    }
+
+    override fun current(): Boolean = enrollment.current()
+
+    override fun createCredential(challenge: ByteArray?, userHandle: ByteArray?): String =
+        enrollment.createCredential(challenge, userHandle)
+
+    override fun proveCredential(keyId: ByteArray?, messageBase64: String?): String =
+        enrollment.proveCredential(keyId, messageBase64)
 }
 
 /**

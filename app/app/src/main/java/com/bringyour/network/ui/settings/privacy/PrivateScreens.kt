@@ -31,6 +31,7 @@ import kotlinx.coroutines.withContext
 internal class PrivateReading(
     val privacy: SidecarPrivacySnapshot? = null,
     val prompt: SidecarHumanInputSnapshot? = null,
+    val canRegister: Boolean = false,
 )
 
 /** One private SDK controller per visible surface. The host owns the Sidecar. */
@@ -50,6 +51,7 @@ class PrivateScreens @Inject constructor(
         val valid: () -> Boolean,
         val privacy: SidecarPrivacyViewController?,
         val input: SidecarHumanInputViewController?,
+        val register: (() -> Boolean)?,
     )
 
     /** Replace the entire binding on sign-out or reconnection. */
@@ -79,7 +81,12 @@ class PrivateScreens @Inject constructor(
                             else -> owner.openPrivacyViewController()
                         }
                         val input = if (prompts) owner.openHumanInputViewController() else null
-                        if (privacy != null || input != null) acquired = Session(::valid, privacy, input)
+                        if (privacy != null || input != null) {
+                            val register = if (privacy != null && run == null) {
+                                runCatching { access.presenceRegistration(owner, enrolled) }.getOrNull()
+                            } else null
+                            acquired = Session(::valid, privacy, input, register)
+                        }
                     }
                     val reading = acquired ?: return@collectLatest
                     session = reading
@@ -92,7 +99,9 @@ class PrivateScreens @Inject constructor(
                     changed.trySend(Unit)
                     for (signal in changed) {
                         val next = withContext(Dispatchers.IO) {
-                            val data = PrivateReading(reading.privacy?.snapshot, reading.input?.snapshot)
+                            val data = PrivateReading(
+                                reading.privacy?.snapshot, reading.input?.snapshot, reading.register != null,
+                            )
                             data.takeIf { valid() }
                         }
                         if (session === reading) current.value = next
@@ -152,6 +161,15 @@ class PrivateScreens @Inject constructor(
             } finally {
                 release()
             }
+        }
+    }
+
+    /** The explicit confirmation belongs to the exact settings reading that displayed it. */
+    internal fun register(displayed: PrivateReading) = act(displayed) {
+        if (it.register?.invoke() != true) {
+            if (displayed === current.value) current.value = null
+        } else if (displayed === current.value) {
+            current.value = PrivateReading(privacy = displayed.privacy)
         }
     }
 

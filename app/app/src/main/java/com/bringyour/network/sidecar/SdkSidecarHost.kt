@@ -41,8 +41,10 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import java.io.File
+import java.util.Base64
 import java.util.concurrent.ExecutorService
 import java.util.concurrent.Executors
+import java.util.concurrent.atomic.AtomicBoolean
 import javax.inject.Inject
 import javax.inject.Singleton
 
@@ -115,11 +117,12 @@ class SdkSidecarHost @Inject constructor(
         )
     }
 
+    private val presenceSettings = SidecarPresenceSettings.default()
     private val presenceSigners = SidecarPresenceSignerSource(
-        settings = SidecarPresenceSettings.default(),
-        appOrigin = { appSigningOrigin(context) },
+        settings = presenceSettings,
+        appOrigin = { appSigningOrigin(context)?.takeIf { Sdk.presenceRegistrationOriginAllowed(it) } },
         authenticators = sidecarPresenceAuthenticators(context),
-        keys = NoRegisteredPresenceKeys,
+        keys = SidecarPresenceKeys(::registeredPresenceKeys),
         encoder = { keyId, authenticatorData, clientDataJson, signature ->
             Sdk.presenceEvidenceFromWebAuthnAssertion(keyId, authenticatorData, clientDataJson, signature)
         },
@@ -206,6 +209,45 @@ class SdkSidecarHost @Inject constructor(
                     opened.runningEnrollment.value === observation && lifecycle.isCurrentSession(opened)
             },
         ).takeIf { it.current }
+    }
+
+    /** A sidecar instance name may recur after a sign-in change. Pin this exact session and enrollment. */
+    private fun presenceCurrent(opened: SdkSidecarSession, enrollment: SidecarMemberEnrollment): Boolean =
+        gate.open.value && appSession.value === opened && lifecycle.isCurrentSession(opened) &&
+            enrollment.observationCurrent && enrollment.verifiedForRead() &&
+            gate.open.value && appSession.value === opened && lifecycle.isCurrentSession(opened)
+
+    /** No app-side key cache. Read only the current device's live credential ids before a get. */
+    private fun registeredPresenceKeys(instance: String): List<ByteArray> {
+        val opened = appSession.value?.takeIf { it.instance == instance } ?: return emptyList()
+        val enrollment = memberEnrollment(opened.sidecar) ?: return emptyList()
+        if (!presenceCurrent(opened, enrollment)) return emptyList()
+        val ids = opened.sidecar.registeredPresenceKeyIds(
+            opened.networkId, enrollment.expectedMemberId, enrollment.generation,
+        ) ?: return emptyList()
+        val keys = (0L until ids.len()).map { Base64.getDecoder().decode(ids.get(it)) }
+        return keys.takeIf { presenceCurrent(opened, enrollment) }.orEmpty()
+    }
+
+    /** Return a single-use action only for a supported, explicitly trusted build. */
+    override fun presenceRegistration(sidecar: Sidecar, enrollment: SidecarMemberEnrollment): (() -> Boolean)? {
+        val opened = appSession.value?.takeIf { it.sidecar === sidecar } ?: return null
+        val origin = presenceSettings.releaseOrigin
+        if (origin.isEmpty() || !Sdk.presenceRegistrationOriginAllowed(origin)) return null
+        val signing = presenceSigners.signingFor(opened.instance) ?: return null
+        if (!presenceCurrent(opened, enrollment)) return null
+        val used = AtomicBoolean(false)
+        return {
+            if (!used.compareAndSet(false, true) || !presenceCurrent(opened, enrollment)) {
+                false
+            } else {
+                val callback = PlayPresenceRegistration(signing) { presenceCurrent(opened, enrollment) }
+                sidecar.registerPresenceKey(
+                    opened.networkId, enrollment.expectedMemberId, enrollment.generation, origin, true, callback,
+                )
+                callback.current()
+            }
+        }
     }
 
     private fun appMemberClaim(opened: SdkSidecarSession): SidecarCredentialScope? = runCatching {
@@ -445,6 +487,7 @@ internal class SdkSidecarRuntime(
                 SdkSidecarSession(
                     context, sidecar, listener, settleClose, account.device, account.networkId,
                     account.deviceClientId.takeIf { kind == SidecarSessionKind.APP },
+                    instance = instance,
                 ),
             )
         } catch (e: Throwable) {
@@ -472,6 +515,7 @@ internal class SdkSidecarSession(
     val device: DeviceLocal,
     val networkId: String,
     private val parentClientId: String?,
+    val instance: String = "",
 ) : SidecarSession<DeviceLocal>, SidecarPushTarget {
     private val runningEnrollmentFlow = MutableStateFlow<SidecarRunningEnrollment?>(null)
     val runningEnrollment: StateFlow<SidecarRunningEnrollment?> = runningEnrollmentFlow.asStateFlow()

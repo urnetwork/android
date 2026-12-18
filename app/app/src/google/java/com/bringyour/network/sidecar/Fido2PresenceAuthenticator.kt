@@ -14,11 +14,19 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.ProcessLifecycleOwner
 import com.google.android.gms.fido.Fido
+import com.google.android.gms.fido.fido2.api.common.Attachment
+import com.google.android.gms.fido.fido2.api.common.AttestationConveyancePreference
 import com.google.android.gms.fido.fido2.api.common.AuthenticatorAssertionResponse
+import com.google.android.gms.fido.fido2.api.common.AuthenticatorAttestationResponse
+import com.google.android.gms.fido.fido2.api.common.AuthenticatorSelectionCriteria
 import com.google.android.gms.fido.fido2.api.common.PublicKeyCredential
+import com.google.android.gms.fido.fido2.api.common.PublicKeyCredentialCreationOptions
 import com.google.android.gms.fido.fido2.api.common.PublicKeyCredentialDescriptor
+import com.google.android.gms.fido.fido2.api.common.PublicKeyCredentialParameters
 import com.google.android.gms.fido.fido2.api.common.PublicKeyCredentialRequestOptions
+import com.google.android.gms.fido.fido2.api.common.PublicKeyCredentialRpEntity
 import com.google.android.gms.fido.fido2.api.common.PublicKeyCredentialType
+import com.google.android.gms.fido.fido2.api.common.PublicKeyCredentialUserEntity
 import com.google.android.gms.tasks.Tasks
 import java.util.concurrent.ConcurrentHashMap
 import java.util.concurrent.CountDownLatch
@@ -48,6 +56,42 @@ fun sidecarPresenceAuthenticators(context: Context): SidecarPresenceAuthenticato
  * in the foreground, a timeout or any fault.
  */
 internal class Fido2PresenceAuthenticator(private val context: Context) : SidecarPresenceAuthenticator {
+    /** WebAuthn ES256 with attestation none. The core checks UP, UV, origin and public point. */
+    override fun create(request: SidecarPresenceCreationRequest): SidecarPresenceCreation? = try {
+        createNow(request)
+    } catch (e: Throwable) {
+        null
+    }
+
+    private fun createNow(request: SidecarPresenceCreationRequest): SidecarPresenceCreation? {
+        if (Looper.myLooper() == Looper.getMainLooper()) return null
+        val deadline = SystemClock.elapsedRealtime() + request.timeoutMillis
+        val options = PublicKeyCredentialCreationOptions.Builder()
+            .setRp(PublicKeyCredentialRpEntity(request.rpId, request.rpId, null))
+            .setUser(PublicKeyCredentialUserEntity(request.userHandle, request.rpId, null, request.rpId))
+            .setChallenge(request.challenge)
+            .setParameters(listOf(PublicKeyCredentialParameters(PublicKeyCredentialType.PUBLIC_KEY.toString(), -7)))
+            .setAuthenticatorSelection(AuthenticatorSelectionCriteria.Builder().setAttachment(Attachment.PLATFORM).build())
+            .setAttestationConveyancePreference(AttestationConveyancePreference.NONE)
+            .setTimeoutSeconds(request.timeoutMillis / 1000.0)
+            .build()
+        val pendingIntent = Tasks.await(
+            Fido.getFido2ApiClient(context).getRegisterPendingIntent(options),
+            request.timeoutMillis,
+            TimeUnit.MILLISECONDS,
+        )
+        val answer = SidecarPresenceCeremonies.run(context, pendingIntent, deadline) ?: return null
+        if (answer.resultCode != Activity.RESULT_OK) return null
+        val bytes = answer.data?.getByteArrayExtra(Fido.FIDO2_KEY_CREDENTIAL_EXTRA) ?: return null
+        val credential = PublicKeyCredential.deserializeFromBytes(bytes)
+        val response = credential.response as? AuthenticatorAttestationResponse ?: return null
+        return SidecarPresenceCreation(
+            keyId = credential.rawId?.takeIf { it.isNotEmpty() } ?: return null,
+            clientDataJson = response.clientDataJSON,
+            attestationObject = response.attestationObject,
+        )
+    }
+
     override fun assert(request: SidecarPresenceAssertionRequest): SidecarPresenceAssertion? = try {
         assertNow(request)
     } catch (e: Throwable) {

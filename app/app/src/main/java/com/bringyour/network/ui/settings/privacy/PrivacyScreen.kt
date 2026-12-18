@@ -94,6 +94,7 @@ internal fun PrivacyScreen(model: PrivateScreens = hiltViewModel(), onBack: () -
             } else if (data.busy) {
                 CircularProgressIndicator()
             } else {
+                if (displayed.canRegister) PresenceRegistration(model, displayed)
                 if (data.deviceOnly) Text(stringResource(R.string.private_local))
                 if (data.rewritePending) Text(stringResource(R.string.private_copies))
                 if (data.rescanPending) Text(stringResource(R.string.private_rescan))
@@ -117,6 +118,27 @@ internal fun PrivacyScreen(model: PrivateScreens = hiltViewModel(), onBack: () -
             }
         }
     }
+}
+
+/** A separate, unsaved confirmation before requesting any platform credential. */
+@Composable
+private fun PresenceRegistration(model: PrivateScreens, displayed: PrivateReading) {
+    var confirm by remember(displayed) { mutableStateOf(false) }
+    TextButton(onClick = { confirm = true }) { Text(stringResource(R.string.private_add_key)) }
+    if (confirm) AlertDialog(
+        properties = DialogProperties(securePolicy = SecureFlagPolicy.SecureOn),
+        onDismissRequest = { confirm = false },
+        text = { Text(stringResource(R.string.private_add_key_confirm)) },
+        confirmButton = {
+            Button(onClick = {
+                confirm = false
+                model.register(displayed)
+            }) { Text(stringResource(R.string.add)) }
+        },
+        dismissButton = {
+            TextButton(onClick = { confirm = false }) { Text(stringResource(R.string.cancel)) }
+        },
+    )
 }
 
 /** A previous recipient, recorded at the time of sending. */
