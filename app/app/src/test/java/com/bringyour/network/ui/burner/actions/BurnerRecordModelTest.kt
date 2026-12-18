@@ -102,4 +102,23 @@ class BurnerRecordModelTest {
             }
         }
     }
+
+    @Test
+    fun providerConsentMatchesOnlyTheGroupsTheOwnerChose() {
+        val mx = MailDnsRow("shop.example.", "MX", "missing", want = "10 mx.network.example.")
+        val personal = zone.copy(kind = "custom", rows = listOf(mx))
+        assertTrue(personal.canIncludeMx)
+        assertFalse(personal.copy(rows = listOf(mx.copy(have = "10 other.example."))).canIncludeMx)
+        assertFalse(personal.copy(rows = listOf(mx.copy(state = "wrong"))).canIncludeMx)
+        assertFalse(personal.copy(rows = listOf(mx, MailDnsRow("mta-sts.shop.example.", "A", "missing"))).canIncludeMx)
+        val selected = MailDomainAction.DelegateDelivery
+        assertEquals("""{"domain":"shop.example","groups":["delegate","mx"]}""", domainRequest(domain, selected))
+        val consent = """{"ok":true,"domain":"shop.example","provider":"Example DNS","apply_url":"https://dns.example/v2/domainTemplates/providers/bringyour.com/services/mail/apply?domain=shop.example&groupId=delegate%2Cmx&sig=signed"}"""
+        assertEquals("Example DNS", domainAnswer(domain, selected, consent)?.provider)
+        assertNull(domainAnswer(domain, MailDomainAction.Delegate, consent))
+        assertNull(domainAnswer(domain, selected, consent.replace("groupId=", "groupId=mx&groupId=")))
+        assertNull(domainAnswer(domain, selected, consent.replace("sig=", "%73ig=wrong&sig=")))
+        assertNull(domainAnswer(domain, selected, consent.replace("delegate%2Cmx", "managed")))
+        assertNotNull(domainAnswer(domain, MailDomainAction.ManagedConsent, consent.replace("delegate%2Cmx", "managed")))
+    }
 }

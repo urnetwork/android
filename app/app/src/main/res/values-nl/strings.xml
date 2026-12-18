@@ -618,6 +618,10 @@
     <string name="burner_coming_indexer_line">Wat je indexer doet en hoe je er een instelt.</string>
     <string name="burner_coming_new_category_line">Een nieuw adres voor een site, met eigen inloggegevens.</string>
     <string name="burner_compose_attachments">Bijlagen</string>
+    <string name="burner_consent_copy">Records kopiëren</string>
+    <string name="burner_consent_dns">Je DNS staat bij %1$s</string>
+    <string name="burner_consent_mx">Het MX-record voor inkomende e-mail opnemen</string>
+    <string name="burner_consent_setup">E-mail instellen voor %1$s</string>
     <string name="burner_copy_code">Code kopiëren</string>
     <string name="burner_create_admin_line">%1$s blijft, voor de meldingen van je netwerk.</string>
     <string name="burner_create_button">Adres maken</string>

@@ -618,6 +618,10 @@
     <string name="burner_coming_indexer_line">สิ่งที่ตัวทำดัชนีของคุณกำลังทำ และวิธีตั้งค่า</string>
     <string name="burner_coming_new_category_line">ที่อยู่ใหม่สำหรับเว็บไซต์ พร้อมข้อมูลเข้าสู่ระบบของตัวเอง</string>
     <string name="burner_compose_attachments">ไฟล์แนบ</string>
+    <string name="burner_consent_copy">คัดลอกระเบียน</string>
+    <string name="burner_consent_dns">DNS ของคุณอยู่ที่ %1$s</string>
+    <string name="burner_consent_mx">รวมระเบียน MX สำหรับอีเมลขาเข้า</string>
+    <string name="burner_consent_setup">ตั้งค่าอีเมลสำหรับ %1$s</string>
     <string name="burner_copy_code">คัดลอกรหัส</string>
     <string name="burner_create_admin_line">%1$s ยังอยู่สำหรับประกาศของเครือข่ายคุณ</string>
     <string name="burner_create_button">สร้างที่อยู่</string>

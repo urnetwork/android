@@ -618,6 +618,10 @@
     <string name="burner_coming_indexer_line">索引器的运行情况，以及如何设置。</string>
     <string name="burner_coming_new_category_line">为网站创建新地址，并配有单独的登录信息。</string>
     <string name="burner_compose_attachments">附件</string>
+    <string name="burner_consent_copy">复制记录</string>
+    <string name="burner_consent_dns">你的 DNS 托管在 %1$s</string>
+    <string name="burner_consent_mx">包含接收邮件的 MX 记录</string>
+    <string name="burner_consent_setup">为 %1$s 设置邮件</string>
     <string name="burner_copy_code">复制验证码</string>
     <string name="burner_create_admin_line">%1$s 会保留，用于网络自己的通知。</string>
     <string name="burner_create_button">创建地址</string>

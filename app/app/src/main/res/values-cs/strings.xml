@@ -618,6 +618,10 @@
     <string name="burner_coming_indexer_line">Co váš indexer dělá a jak ho nastavit.</string>
     <string name="burner_coming_new_category_line">Nová adresa pro web s vlastním přihlášením.</string>
     <string name="burner_compose_attachments">Přílohy</string>
+    <string name="burner_consent_copy">Zkopírovat záznamy</string>
+    <string name="burner_consent_dns">Váš DNS je u %1$s</string>
+    <string name="burner_consent_mx">Zahrnout záznam MX pro příchozí poštu</string>
+    <string name="burner_consent_setup">Nastavit poštu pro %1$s</string>
     <string name="burner_copy_code">Zkopírovat kód</string>
     <string name="burner_create_admin_line">%1$s zůstává pro oznámení vaší sítě.</string>
     <string name="burner_create_button">Vytvořit adresu</string>

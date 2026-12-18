@@ -618,6 +618,10 @@
     <string name="burner_coming_indexer_line">Τι κάνει ο ευρετηριαστής σας και πώς να ρυθμίσετε έναν.</string>
     <string name="burner_coming_new_category_line">Μια νέα διεύθυνση για έναν ιστότοπο, με δικά της στοιχεία σύνδεσης.</string>
     <string name="burner_compose_attachments">Συνημμένα</string>
+    <string name="burner_consent_copy">Αντιγραφή εγγραφών</string>
+    <string name="burner_consent_dns">Το DNS σας βρίσκεται στον πάροχο %1$s</string>
+    <string name="burner_consent_mx">Συμπερίληψη της εγγραφής MX για εισερχόμενα μηνύματα</string>
+    <string name="burner_consent_setup">Ρύθμιση αλληλογραφίας για %1$s</string>
     <string name="burner_copy_code">Αντιγραφή κωδικού</string>
     <string name="burner_create_admin_line">Το %1$s παραμένει για τις ειδοποιήσεις του δικτύου σας.</string>
     <string name="burner_create_button">Δημιουργία διεύθυνσης</string>

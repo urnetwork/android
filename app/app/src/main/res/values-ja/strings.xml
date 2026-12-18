@@ -618,6 +618,10 @@
     <string name="burner_coming_indexer_line">インデクサーの状態と設定方法を確認できます。</string>
     <string name="burner_coming_new_category_line">サイトごとの新しいアドレスとログイン情報を作ります。</string>
     <string name="burner_compose_attachments">添付ファイル</string>
+    <string name="burner_consent_copy">レコードをコピー</string>
+    <string name="burner_consent_dns">DNS の管理元は %1$s です</string>
+    <string name="burner_consent_mx">受信メール用の MX レコードを含める</string>
+    <string name="burner_consent_setup">%1$s のメールを設定</string>
     <string name="burner_copy_code">コードをコピー</string>
     <string name="burner_create_admin_line">%1$s はネットワークのお知らせ用に残ります。</string>
     <string name="burner_create_button">アドレスを作成</string>

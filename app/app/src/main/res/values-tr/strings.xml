@@ -618,6 +618,10 @@
     <string name="burner_coming_indexer_line">Dizinleyicinizin ne yaptığı ve nasıl kurulacağı.</string>
     <string name="burner_coming_new_category_line">Bir site için yeni bir adres ve ona ait oturum açma bilgileri.</string>
     <string name="burner_compose_attachments">Ekler</string>
+    <string name="burner_consent_copy">Kayıtları kopyala</string>
+    <string name="burner_consent_dns">DNS sağlayıcınız %1$s</string>
+    <string name="burner_consent_mx">Gelen e-postalar için MX kaydını ekle</string>
+    <string name="burner_consent_setup">%1$s için e-postayı ayarla</string>
     <string name="burner_copy_code">Kodu kopyala</string>
     <string name="burner_create_admin_line">%1$s, ağınızın bildirimleri için kalır.</string>
     <string name="burner_create_button">Adres oluştur</string>

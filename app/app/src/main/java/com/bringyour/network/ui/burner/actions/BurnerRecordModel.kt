@@ -10,6 +10,7 @@ import kotlinx.serialization.Serializable
 import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
 import java.net.URI
+import java.net.URLDecoder
 
 /** The app retains only the currently presented DNS facts. No key material is collected here. */
 @Serializable
@@ -51,6 +52,12 @@ internal data class MailDnsZone(
     val managed get() = management == "managed"
     val action get() = departed == 0L && prompt == "fix"
     val needsDelegation get() = rows.any { it.problem && it.type in setOf("NS", "CNAME") && !it.owner.startsWith("_dmarc.") }
+    /** Never include an existing provider's MX or a strict receiver in a template. */
+    val canIncludeMx get() = custom && departed == 0L &&
+        rows.none { it.type in setOf("A", "AAAA") && it.owner == "mta-sts." + domain + "." } &&
+        rows.singleOrNull { it.type == "MX" && it.owner == domain + "." }?.let {
+            it.state == "missing" && it.have.isBlank() && it.want.startsWith("10 mx.")
+        } == true
     override fun toString() = "MailDnsZone"
 }
 
@@ -71,7 +78,7 @@ internal data class MailDnsSnapshot(
 }
 
 /** The server chooses each record value. The app can request one group or explicitly change DMARC management. */
-internal enum class MailDomainAction { Delegate, Policy, Delivery, Manage, Stop }
+internal enum class MailDomainAction { Delegate, DelegateDelivery, Policy, Delivery, Manage, ManagedConsent, Stop }
 
 @Serializable
 private data class DomainRequest(
@@ -85,6 +92,8 @@ internal fun domainRequest(domain: String, action: MailDomainAction): String {
         MailDomainAction.Manage -> DomainRequest(domain, manage = true)
         MailDomainAction.Stop -> DomainRequest(domain, manage = false)
         MailDomainAction.Delegate -> DomainRequest(domain, groups = listOf("delegate"))
+        MailDomainAction.DelegateDelivery -> DomainRequest(domain, groups = listOf("delegate", "mx"))
+        MailDomainAction.ManagedConsent -> DomainRequest(domain, groups = listOf("managed"))
         MailDomainAction.Policy -> DomainRequest(domain, groups = listOf("dmarc"))
         MailDomainAction.Delivery -> DomainRequest(domain, groups = listOf("mx"))
     }
@@ -96,6 +105,7 @@ internal data class MailDomainChange(
     val ok: Boolean,
     val domain: String,
     @SerialName("apply_url") val applyUrl: String = "",
+    val provider: String = "",
     val records: List<MailDnsRow> = emptyList(),
 ) {
     override fun toString() = "MailDomainChange"
@@ -108,7 +118,8 @@ internal fun domainAnswer(domain: String, action: MailDomainAction, text: String
     val result = domainAnswers.decodeFromString<MailDomainChange>(text)
     require(result.ok && result.domain == domain && domain.isNotBlank())
     val manage = action == MailDomainAction.Manage || action == MailDomainAction.Stop
-    require(result.records.isNotEmpty() || result.applyUrl.isNotEmpty())
+    require(result.records.isNotEmpty() != result.applyUrl.isNotEmpty())
+    require(result.provider.length <= 80 && result.provider.none { it.isISOControl() })
     require(result.records.all {
         ("." + it.owner).endsWith("." + domain + ".") && it.type.isNotBlank() &&
             it.want.isNotBlank() && it.replacement.isEmpty()
@@ -122,10 +133,12 @@ internal fun domainAnswer(domain: String, action: MailDomainAction, text: String
         val target = URI(requireNotNull(mailWebsite(result.applyUrl)))
         require(!manage && target.fragment == null)
         require(target.path.endsWith("/v2/domainTemplates/providers/bringyour.com/services/mail/apply"))
-        val fields = target.rawQuery.split('&')
+        val fields = target.rawQuery.split('&').map { URLDecoder.decode(it, "UTF-8") }
         require(fields.count { it.startsWith("domain=") } == 1 && "domain=" + domain in fields)
         val group = when (action) {
             MailDomainAction.Delegate -> "delegate"
+            MailDomainAction.DelegateDelivery -> "delegate,mx"
+            MailDomainAction.ManagedConsent -> "managed"
             MailDomainAction.Policy -> "dmarc"
             MailDomainAction.Delivery -> "mx"
             else -> return null
@@ -198,8 +211,17 @@ internal class BurnerRecords(private val visit: BurnerMailVisit) {
 
     suspend fun change(zone: MailDnsZone, action: MailDomainAction): MailDomainChange? {
         if (!zone.custom || zone.departed != 0L || zone.prompt == "ask_admin") return null
+        if (action in setOf(MailDomainAction.DelegateDelivery, MailDomainAction.Delivery) && !zone.canIncludeMx) return null
+        if (action == MailDomainAction.ManagedConsent) return null
         val text = visit.domain(domainRequest(zone.domain, action)) ?: return null
-        return domainAnswer(zone.domain, action, text)
+        val result = domainAnswer(zone.domain, action, text) ?: return null
+        if (action != MailDomainAction.Manage) return result
+
+        // First commit the explicit management choice and publish the backing policy.
+        // The only next consent is its CNAME. The original copy instruction works without a provider.
+        val consent = MailDomainAction.ManagedConsent
+        val answer = visit.domain(domainRequest(zone.domain, consent)) ?: return result.takeIf { visit.current() }
+        return domainAnswer(zone.domain, consent, answer)?.takeIf { it.applyUrl.isNotEmpty() } ?: result
     }
 }
 

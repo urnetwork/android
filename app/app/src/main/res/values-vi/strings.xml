@@ -618,6 +618,10 @@
     <string name="burner_coming_indexer_line">Trình lập chỉ mục của bạn đang làm gì và cách thiết lập.</string>
     <string name="burner_coming_new_category_line">Địa chỉ mới cho một trang web, kèm thông tin đăng nhập riêng.</string>
     <string name="burner_compose_attachments">Tệp đính kèm</string>
+    <string name="burner_consent_copy">Sao chép bản ghi</string>
+    <string name="burner_consent_dns">DNS của bạn ở %1$s</string>
+    <string name="burner_consent_mx">Bao gồm bản ghi MX cho thư đến</string>
+    <string name="burner_consent_setup">Thiết lập thư cho %1$s</string>
     <string name="burner_copy_code">Sao chép mã</string>
     <string name="burner_create_admin_line">%1$s vẫn giữ cho thông báo của mạng.</string>
     <string name="burner_create_button">Tạo địa chỉ</string>

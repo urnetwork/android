@@ -618,6 +618,10 @@
     <string name="burner_coming_indexer_line">Kiindeksi chako kinafanya nini, na jinsi ya kukiweka.</string>
     <string name="burner_coming_new_category_line">Anwani mpya kwa tovuti, na maelezo yake ya kuingia.</string>
     <string name="burner_compose_attachments">Viambatisho</string>
+    <string name="burner_consent_copy">Nakili rekodi</string>
+    <string name="burner_consent_dns">DNS yako iko kwa %1$s</string>
+    <string name="burner_consent_mx">Jumuisha rekodi ya MX ya barua zinazoingia</string>
+    <string name="burner_consent_setup">Sanidi barua kwa %1$s</string>
     <string name="burner_copy_code">Nakili msimbo</string>
     <string name="burner_create_admin_line">%1$s inabaki kwa arifa za mtandao wako.</string>
     <string name="burner_create_button">Unda anwani</string>

@@ -618,6 +618,10 @@
     <string name="burner_coming_indexer_line">نمایه‌ساز شما چه می‌کند و چطور یکی راه‌اندازی کنید.</string>
     <string name="burner_coming_new_category_line">نشانی تازه برای یک سایت، با اطلاعات ورود خودش.</string>
     <string name="burner_compose_attachments">پیوست‌ها</string>
+    <string name="burner_consent_copy">کپی رکوردها</string>
+    <string name="burner_consent_dns">میزبان DNS شما %1$s است</string>
+    <string name="burner_consent_mx">رکورد MX برای نامه‌های ورودی اضافه شود</string>
+    <string name="burner_consent_setup">تنظیم ایمیل برای %1$s</string>
     <string name="burner_copy_code">کپی کد</string>
     <string name="burner_create_admin_line">%1$s برای اعلان‌های شبکهٔ شما می‌ماند.</string>
     <string name="burner_create_button">ساخت نشانی</string>

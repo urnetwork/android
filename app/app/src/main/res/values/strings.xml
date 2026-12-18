@@ -622,6 +622,10 @@
     <string name="burner_coming_indexer_line">What your indexer is doing, and how to set one up.</string>
     <string name="burner_coming_new_category_line">A fresh address for a site, with a login of its own.</string>
     <string name="burner_compose_attachments">Attachments</string>
+    <string name="burner_consent_copy">Copy records</string>
+    <string name="burner_consent_dns">Your DNS is at %1$s</string>
+    <string name="burner_consent_mx">Include the MX record for incoming mail</string>
+    <string name="burner_consent_setup">Set up mail for %1$s</string>
     <string name="burner_copy_code">Copy code</string>
     <string name="burner_create_admin_line">%1$s stays, for your network’s own notices.</string>
     <string name="burner_create_button">Create address</string>

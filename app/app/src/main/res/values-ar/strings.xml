@@ -618,6 +618,10 @@
     <string name="burner_coming_indexer_line">ما يفعله المُفهرِس وكيفية إعداد واحد.</string>
     <string name="burner_coming_new_category_line">عنوان جديد لموقع، مع بيانات تسجيل دخول خاصة به.</string>
     <string name="burner_compose_attachments">المرفقات</string>
+    <string name="burner_consent_copy">نسخ السجلات</string>
+    <string name="burner_consent_dns">تستضيف %1$s نظام DNS لديك</string>
+    <string name="burner_consent_mx">تضمين سجل MX للبريد الوارد</string>
+    <string name="burner_consent_setup">إعداد البريد للنطاق %1$s</string>
     <string name="burner_copy_code">نسخ الرمز</string>
     <string name="burner_create_admin_line">يبقى %1$s لإشعارات شبكتك.</string>
     <string name="burner_create_button">إنشاء العنوان</string>

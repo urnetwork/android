@@ -618,6 +618,10 @@
     <string name="burner_coming_indexer_line">Что делает ваш индексатор и как его настроить.</string>
     <string name="burner_coming_new_category_line">Новый адрес для сайта со своим логином.</string>
     <string name="burner_compose_attachments">Вложения</string>
+    <string name="burner_consent_copy">Скопировать записи</string>
+    <string name="burner_consent_dns">Ваш DNS обслуживает %1$s</string>
+    <string name="burner_consent_mx">Включить запись MX для входящей почты</string>
+    <string name="burner_consent_setup">Настроить почту для %1$s</string>
     <string name="burner_copy_code">Скопировать код</string>
     <string name="burner_create_admin_line">%1$s останется для уведомлений вашей сети.</string>
     <string name="burner_create_button">Создать адрес</string>

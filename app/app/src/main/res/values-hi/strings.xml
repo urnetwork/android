@@ -618,6 +618,10 @@
     <string name="burner_coming_indexer_line">आपका इंडेक्सर क्या कर रहा है, और इसे कैसे सेट करें।</string>
     <string name="burner_coming_new_category_line">किसी साइट के लिए नया पता, उसके अपने लॉगिन के साथ।</string>
     <string name="burner_compose_attachments">अटैचमेंट</string>
+    <string name="burner_consent_copy">रिकॉर्ड कॉपी करें</string>
+    <string name="burner_consent_dns">आपका DNS %1$s पर है</string>
+    <string name="burner_consent_mx">आने वाले मेल का MX रिकॉर्ड शामिल करें</string>
+    <string name="burner_consent_setup">%1$s के लिए मेल सेट करें</string>
     <string name="burner_copy_code">कोड कॉपी करें</string>
     <string name="burner_create_admin_line">%1$s आपके नेटवर्क की सूचनाओं के लिए बना रहेगा।</string>
     <string name="burner_create_button">पता बनाएँ</string>

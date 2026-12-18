@@ -618,6 +618,10 @@
     <string name="burner_coming_indexer_line">Co robi Twój indekser i jak go skonfigurować.</string>
     <string name="burner_coming_new_category_line">Nowy adres dla witryny, z własnym loginem.</string>
     <string name="burner_compose_attachments">Załączniki</string>
+    <string name="burner_consent_copy">Kopiuj rekordy</string>
+    <string name="burner_consent_dns">Twoją usługę DNS obsługuje %1$s</string>
+    <string name="burner_consent_mx">Uwzględnij rekord MX dla poczty przychodzącej</string>
+    <string name="burner_consent_setup">Skonfiguruj pocztę dla %1$s</string>
     <string name="burner_copy_code">Kopiuj kod</string>
     <string name="burner_create_admin_line">%1$s zostaje dla powiadomień Twojej sieci.</string>
     <string name="burner_create_button">Utwórz adres</string>

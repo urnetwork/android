@@ -12,6 +12,7 @@ import androidx.compose.foundation.selection.selectable
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Settings
 import androidx.compose.material3.Button
+import androidx.compose.material3.Checkbox
 import androidx.compose.material3.Card
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
@@ -34,6 +35,7 @@ import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.LifecycleResumeEffect
 import com.bringyour.network.R
 import com.bringyour.network.ui.burner.burnerLine
 import com.bringyour.network.ui.burner.rememberBurnerCopier
@@ -394,14 +396,22 @@ private fun ZoneDetails(
 @Composable
 private fun DomainOptions(zone: MailDnsZone, change: (MailDomainAction) -> Unit) {
     var manage by remember(zone) { mutableStateOf(false) }
+    var includeDelivery by remember(zone) { mutableStateOf(false) }
     Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
         if (zone.needsDelegation) {
+            Text(stringResource(R.string.burner_consent_setup, zone.domain))
             Text(stringResource(R.string.burner_records_delegate))
-            Button(onClick = { change(MailDomainAction.Delegate) }) {
-                Text(stringResource(R.string.burner_records_setup))
+            if (zone.canIncludeMx) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Checkbox(checked = includeDelivery, onCheckedChange = { includeDelivery = it })
+                    Text(stringResource(R.string.burner_consent_mx))
+                }
             }
+            Button(onClick = {
+                change(if (includeDelivery && zone.canIncludeMx) MailDomainAction.DelegateDelivery else MailDomainAction.Delegate)
+            }) { Text(stringResource(R.string.burner_records_setup)) }
         }
-        if (zone.rows.any { it.problem && it.type == "MX" && it.owner == zone.domain + "." }) {
+        if (!zone.needsDelegation && zone.canIncludeMx) {
             TextButton(onClick = { change(MailDomainAction.Delivery) }) { Text("MX · " + stringResource(R.string.copy)) }
         }
         Text("DMARC", style = MaterialTheme.typography.titleMedium)
@@ -547,16 +557,36 @@ private fun CopyRecords(
 ) {
     val browser = LocalUriHandler.current
     var failed by remember(change) { mutableStateOf(false) }
+    var awaitingReturn by remember(change) { mutableStateOf(false) }
+    LifecycleResumeEffect(change) {
+        if (awaitingReturn) {
+            awaitingReturn = false
+            check()
+        }
+        onPauseOrDispose { }
+    }
     LazyColumn(verticalArrangement = Arrangement.spacedBy(12.dp)) {
         item { Text(change.domain, style = MaterialTheme.typography.titleMedium) }
+        if (change.provider.isNotEmpty()) {
+            item { Text(stringResource(R.string.burner_consent_dns, change.provider)) }
+        }
         if (change.applyUrl.isNotEmpty()) {
             item {
-                val host = URI(change.applyUrl).host
+                val host = change.provider.ifEmpty { URI(change.applyUrl).host }
                 Button(onClick = {
+                    awaitingReturn = true
                     failed = runCatching { browser.openUri(change.applyUrl) }.isFailure
+                    if (failed) awaitingReturn = false
                 }) { Text(stringResource(R.string.burner_records_provider, host)) }
                 if (failed) Text(stringResource(R.string.burner_unavailable))
             }
+            if (zone != null) {
+                items(zone.rows) { row ->
+                    Text(row.owner + " " + row.type + " · " + stringResource(stateText(row.state)))
+                }
+            }
+        } else {
+            item { Text(stringResource(R.string.burner_consent_copy), style = MaterialTheme.typography.titleMedium) }
         }
         if (action == MailDomainAction.Stop) item { Text(stringResource(R.string.burner_records_replace_cname)) }
         items(change.records) { row ->
