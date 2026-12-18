@@ -29,6 +29,7 @@ internal object BotSessionListJson {
     fun runs(json: String): List<BotSessionRun> {
         val sizes = SidecarJson.decodeFromString(RunsJson.serializer(), json)
         val seen = HashSet<String>()
+        val counts = sizes.runs.groupingBy { it.run }.eachCount()
         return sizes.runs.mapNotNull { run ->
             if (!isRunId(run.run) || !seen.add(run.run)) return@mapNotNull null
             BotSessionRun(
@@ -41,6 +42,13 @@ internal object BotSessionListJson {
                 firstMillis = run.firstMillis.coerceAtLeast(0),
                 lastMillis = run.lastMillis.coerceAtLeast(0),
                 open = run.open,
+                claim = when {
+                    counts[run.run] != 1 || !run.claimKnown -> BotSessionClaim.Unknown
+                    run.claimedBy.isEmpty() -> BotSessionClaim.Free
+                    else -> run.claimedBy.singleOrNull()
+                        ?.takeIf { it.startsWith("device:") && isRunId(it.removePrefix("device:")) }
+                        ?.let { BotSessionClaim.Held(it) } ?: BotSessionClaim.Unknown
+                },
             )
         }
     }
@@ -75,7 +83,7 @@ internal object BotSessionListJson {
         agents.firstOrNull { it.run == runId }?.agent?.takeIf { it.isNotEmpty() }
 
     // a run's or a device's id as the sdk writes it: a dashed UUID, never the zero one
-    private fun isRunId(value: String): Boolean = runCatching {
+    fun isRunId(value: String): Boolean = runCatching {
         UUID.fromString(value).let { it.toString() == value && (it.mostSignificantBits != 0L || it.leastSignificantBits != 0L) }
     }.getOrDefault(false)
 
@@ -93,6 +101,8 @@ internal object BotSessionListJson {
         @SerialName("first_millis") val firstMillis: Long = 0,
         @SerialName("last_millis") val lastMillis: Long = 0,
         val open: Boolean = false,
+        @SerialName("claim_known") val claimKnown: Boolean = false,
+        @SerialName("claimed_by") val claimedBy: List<String> = emptyList(),
     )
 
     @Serializable

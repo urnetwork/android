@@ -43,6 +43,11 @@ class BotSessionListScreenModelTest {
         override fun continueRun(spec: BotSessionSpec, answer: (BotRead<BotSessionContinued?>) -> Unit) =
             hold("continue:${spec.runId}:${spec.model}", answer)
 
+        override fun join(run: String, holder: String): BotSessionLink? {
+            calls += "join:$run:$holder"
+            return null
+        }
+
         override fun close() {
             closed = true
             calls += "close"
@@ -75,6 +80,7 @@ class BotSessionListScreenModelTest {
         firstMillis = 0,
         lastMillis = last,
         open = false,
+        claim = BotSessionClaim.Free,
     )
 
     private fun agent(id: String, run: String, running: Boolean = false) = BotHarnessAgent(
@@ -668,5 +674,33 @@ class BotSessionListScreenModelTest {
         fake.answer("agents", BotRead.Ok(listOf<BotHarnessAgent>()))
         drain()
         assertEquals(BotSessionPart.Loading, model.ui.sessions)
+    }
+
+    @Test
+    fun heldClaimsCannotBeSwitchedOrPromotedThroughAnotherCard() {
+        bind()
+        model.show(BotSessionListScreenModel.PAGE_LIST)
+        val holder = "device:$elsewhere"
+        val held = run("r3").copy(claim = BotSessionClaim.Held(holder))
+        fake.answer("runs", BotRead.Ok(listOf(held)))
+        fake.answer("agents", BotRead.Ok(emptyList<BotHarnessAgent>()))
+        drain()
+        val displayed = row("r3")
+        assertEquals(BotSessionAction.JOIN, displayed.action)
+        model.choose(displayed.copy(action = BotSessionAction.SWITCH))
+        model.choose(displayed.copy(holder = "device:$here"))
+        assertNull(model.ui.switch)
+        assertNull(model.ui.joined)
+        model.choose(displayed)
+        assertTrue(model.ui.joined!!.ended)
+        model.hide(BotSessionListScreenModel.PAGE_LIST)
+        assertNull(model.ui.joined)
+        assertEquals(listOf("runs", "agents", "join:r3:$holder"), fake.calls)
+        model.openRun("r3", "agent")
+        fake.answer("runs", BotRead.Ok(listOf(held)))
+        fake.answer("agents", BotRead.Ok(emptyList<BotHarnessAgent>()))
+        drain()
+        assertFalse(model.ui.switch!!.canSwitch)
+        assertFalse(fake.calls.any { it.startsWith("plan:") || it.startsWith("continue:") })
     }
 }

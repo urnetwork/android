@@ -55,7 +55,7 @@ class RemoteHarnessesJsonTest {
             """{"harnesses":[$row,$row],"not_built":[]}""",
             """{"harnesses":[${row.replace("\"kind\":\"device\"", "\"kind\":\"phone\"")}],"not_built":[]}""",
             """{"harnesses":[${row.replace("\"state\":\"unknown\"", "\"state\":\"busy\"")}],"not_built":[]}""",
-            // no reach but unknown is read, so no attach is ever offered on one the app can't read
+            // allowed still needs the observed state
             """{"harnesses":[${row.replace("\"reach\":\"unknown\"", "\"reach\":\"allowed\"")}],"not_built":[]}""",
             """{"harnesses":[${row.replace("device:$DESKTOP", "enclave:$DESKTOP")}],"not_built":[]}""",
             """{"harnesses":[${row.replace("device:$DESKTOP", "device:")}],"not_built":[]}""",
@@ -66,6 +66,25 @@ class RemoteHarnessesJsonTest {
         )) {
             assertEquals(answer, RemoteHarnessesRead.Failed, decodeRemoteHarnesses(answer))
         }
+    }
+
+    @Test
+    fun verifiedObservationShowsOnlyCurrentEligibleAgents() {
+        val card = """{"id":"$LAPTOP","name":"review","model":"local","run":"$DESKTOP","status":"working"}"""
+        val row = """{"id":"device:$DESKTOP","name":"desk","kind":"device","state":"reachable","reach":"allowed","agents":[$card]}"""
+        val other = """{"id":"enclave:desk","name":"desk","kind":"enclave","state":"running","reach":"allowed"}"""
+        fun decode(rows: String) = decodeRemoteHarnesses("""{"harnesses":[$rows],"not_built":[]}""")
+        val result = decode("$row,$other") as RemoteHarnessesRead.Loaded
+        assertEquals(RemoteAgentRow("review", "local", RemoteAgentStatus.WORKING), result.rows.first().agents.single())
+        assertEquals(RemoteHarnessState.RUNNING, result.rows.last().state)
+        for (invalid in listOf(
+            row.replace("allowed", "denied"),
+            row.replace("reachable", "not answering"),
+            row.replace("working", "invalid"),
+            row.replace(card, "$card,$card"),
+            row.replace(LAPTOP, "bad"),
+            row.replace("reachable", "running"),
+        )) assertEquals(RemoteHarnessesRead.Failed, decode(invalid))
     }
 
     private companion object {

@@ -61,7 +61,7 @@ internal fun interface RemoteHarnessesActions {
  * RemoteHarnesses().ListForMember): main-thread confined, over a
  * [RemoteHarnessesController] that RemoteHarnessesViewModel opens per Sidecar
  * and verified member. The list is read when T2 shows and when the person asks
- * again, never polled: the sdk builds no change listener yet. It holds only the
+ * again, or on a member-bound roster notification. It holds only the
  * current member's verified list: a new controller forgets the rows the last
  * one read, a refusal clears them, and an answer to a retired read is dropped.
  */
@@ -105,6 +105,15 @@ internal class RemoteHarnessesScreenModel(private val post: (() -> Unit) -> Unit
     }
 
     override fun retry() = read()
+
+    /** The roster changed during an older read. Discard that answer and any stale agent cards. */
+    fun changed(source: RemoteHarnessesController) {
+        if (controller !== source || !visible) return
+        cancelRead()
+        rows = emptyList()
+        enclavesListed = false
+        if (source.current) read() else setSource(host, null)
+    }
 
     private fun cancelRead() {
         pending?.cancel()

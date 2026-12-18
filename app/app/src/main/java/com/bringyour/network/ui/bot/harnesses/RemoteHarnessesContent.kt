@@ -69,8 +69,7 @@ internal fun RemoteHarnessesSection(ui: RemoteHarnessesUi, actions: RemoteHarnes
         }
         for (row in ui.rows) RemoteHarnessRowView(row)
         if (ui.status == RemoteHarnessesStatus.Loaded) {
-            // a probe, the agents there and attach are not built in the sdk (AN-18)
-            RemoteHarnessesQuiet(stringResource(id = R.string.remote_harnesses_attach_coming))
+            RemoteHarnessesQuiet(stringResource(id = R.string.remote_harnesses_join_hint))
         }
     }
 }
@@ -103,10 +102,24 @@ private fun RemoteHarnessRowView(row: RemoteHarnessRow) {
                 overflow = TextOverflow.Ellipsis,
             )
             Text(
-                stringResource(id = remoteHarnessStateWords(row.state)),
+                stringResource(id = if (row.reach == RemoteHarnessReach.DENIED) R.string.bot_run_denied else remoteHarnessStateWords(row.state)),
                 style = MaterialTheme.typography.labelSmall,
                 color = TextMuted,
             )
+            row.agents.forEach { card ->
+                val stateId = when (card.status) {
+                    RemoteAgentStatus.WORKING -> R.string.bot_agent_status_working
+                    RemoteAgentStatus.WAITING -> R.string.bot_agent_status_waiting
+                    RemoteAgentStatus.IDLE -> R.string.bot_agent_status_idle
+                    RemoteAgentStatus.BLOCKED -> R.string.bot_agent_status_blocked
+                    RemoteAgentStatus.OFFLINE -> R.string.bot_agent_status_offline
+                }
+                Text(
+                    listOf(card.name, card.model, stringResource(id = stateId)).filter { it.isNotEmpty() }.joinToString(" · "),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = TextOnBackground,
+                )
+            }
         }
     }
 }
@@ -132,6 +145,8 @@ private fun RemoteHarnessesAgain(@StringRes textId: Int, actions: RemoteHarnesse
 /** A row's state in words (QD-1416). */
 @StringRes
 internal fun remoteHarnessStateWords(state: RemoteHarnessState): Int = when (state) {
+    RemoteHarnessState.UNAVAILABLE -> R.string.bot_harnesses_not_ready
+    RemoteHarnessState.RUNNING -> R.string.remote_harnesses_state_reachable
     RemoteHarnessState.UNKNOWN -> R.string.remote_harnesses_state_unknown
     RemoteHarnessState.REACHABLE -> R.string.remote_harnesses_state_reachable
     RemoteHarnessState.NOT_ANSWERING -> R.string.remote_harnesses_state_not_answering

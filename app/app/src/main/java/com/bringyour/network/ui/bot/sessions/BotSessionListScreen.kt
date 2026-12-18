@@ -40,6 +40,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
@@ -171,6 +172,7 @@ internal fun BotSessionListPage(
         },
     )
     ui.switch?.let { BotSwitchSheet(it, ui.models, viewModel.settings, viewModel.actions) }
+    ui.joined?.let { BotSessionJoinSheet(it, viewModel.actions) }
 }
 
 /** The clock the rows' times are drawn against, ticking at [BotSessionListSettings.clockTickMillis]. */
@@ -245,15 +247,6 @@ internal fun BotSessionListFrame(
                         }
                     }
                 }
-            }
-            // which harnesses use each session now, and Join, are coming (AN-18)
-            item(key = "join") {
-                Text(
-                    stringResource(id = R.string.bot_sessions_join_coming),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = TextMuted,
-                    modifier = Modifier.padding(horizontal = 4.dp),
-                )
             }
         }
     }
@@ -417,8 +410,19 @@ private fun BotSessionRowItem(
                         color = TextMuted,
                     )
                 }
+                row.holder?.let {
+                    Text(
+                        text = stringResource(id = R.string.bot_sessions_join_holder, it),
+                        style = MaterialTheme.typography.labelSmall,
+                        color = TextMuted,
+                    )
+                }
             }
             when (row.action) {
+                BotSessionAction.JOIN ->
+                    TextButton(onClick = { actions.choose(row) }) { Text(stringResource(id = R.string.bot_sessions_join)) }
+                BotSessionAction.UNAVAILABLE ->
+                    TextButton(onClick = actions::retry) { Text(stringResource(id = R.string.remote_harnesses_state_unknown)) }
                 BotSessionAction.COMPACT -> TextButton(onClick = onCompact) { Text(stringResource(id = R.string.bot_run_compact)) }
                 BotSessionAction.OPEN, BotSessionAction.SWITCH ->
                     TextButton(onClick = { actions.choose(row) }) { Text(stringResource(id = R.string.bot_sessions_switch)) }
@@ -806,6 +810,66 @@ internal fun BotComingFrame(@StringRes titleId: Int, @StringRes lineId: Int, onB
             Text(stringResource(id = R.string.coming_soon), style = MaterialTheme.typography.labelLarge, color = Pink)
             Spacer(modifier = Modifier.height(8.dp))
             Text(stringResource(id = lineId), style = MaterialTheme.typography.bodyLarge, color = TextMuted)
+        }
+    }
+}
+
+/** Only ordinary prompts enter a joined session. The shared terminal remains on T1's local agent. */
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun BotSessionJoinSheet(ui: BotSessionJoinUi, actions: BotSessionListActions) {
+    FoldSafeModalBottomSheet(onDismissRequest = actions::leaveJoin, containerColor = SheetBackground) {
+        Column(
+            modifier = Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 8.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
+            Text(
+                text = stringResource(id = R.string.bot_sessions_join_holder, ui.holder),
+                style = MaterialTheme.typography.titleMedium,
+            )
+            when {
+                ui.ended -> Text(stringResource(id = R.string.bot_agents_live_unavailable))
+                !ui.attached -> BotSessionsProgress()
+                else -> {
+                    Text(stringResource(id = R.string.bot_sessions_join_scope))
+                    val scroll = androidx.compose.foundation.lazy.rememberLazyListState()
+                    val last = ui.messages.lastOrNull()?.sequence
+                    LaunchedEffect(last) {
+                        if (ui.messages.isNotEmpty()) scroll.scrollToItem(ui.messages.lastIndex)
+                    }
+                    LazyColumn(
+                        modifier = Modifier.fillMaxWidth().weight(1f, fill = false),
+                        state = scroll,
+                        verticalArrangement = Arrangement.spacedBy(8.dp),
+                    ) {
+                        items(ui.messages.size, key = { ui.messages[it].sequence }) { index ->
+                            val message = ui.messages[index]
+                            Column {
+                                Text(
+                                    if (message.person) stringResource(id = R.string.bot_agents_you)
+                                    else stringResource(id = R.string.bot_sessions_agent, ui.label),
+                                    style = MaterialTheme.typography.labelMedium,
+                                )
+                                Text(message.text, style = MaterialTheme.typography.bodyMedium)
+                            }
+                        }
+                    }
+                    val draft = remember(ui.sent) { mutableStateOf("") }
+                    OutlinedTextField(
+                        value = draft.value,
+                        onValueChange = { draft.value = it },
+                        enabled = !ui.sending,
+                        modifier = Modifier.fillMaxWidth(),
+                        label = { Text(stringResource(id = R.string.bot_run_placeholder)) },
+                    )
+                    URButton(
+                        modifier = Modifier.fillMaxWidth(),
+                        enabled = !ui.sending && draft.value.isNotBlank(),
+                        onClick = { actions.sendJoin(draft.value) },
+                    ) { style -> Text(stringResource(id = R.string.send), style = style) }
+                }
+            }
+            TextButton(onClick = actions::leaveJoin) { Text(stringResource(id = R.string.close)) }
         }
     }
 }

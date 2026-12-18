@@ -234,6 +234,7 @@ class BotSessionListPresentationTest {
             firstMillis = 0,
             lastMillis = last,
             open = false,
+            claim = BotSessionClaim.Free,
         )
 
     private fun agent(

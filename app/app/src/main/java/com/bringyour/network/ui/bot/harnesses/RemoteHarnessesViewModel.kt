@@ -8,6 +8,8 @@ import com.bringyour.network.sidecar.SidecarMemberEnrollment
 import com.bringyour.network.sidecar.SidecarSdkAccess
 import com.bringyour.network.sidecar.sidecarSurfaceRuns
 import com.bringyour.sdk.Sidecar
+import com.bringyour.sdk.SidecarRemoteHarnessesListener
+import com.bringyour.sdk.Sub
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
 import kotlinx.coroutines.Dispatchers
@@ -30,6 +32,9 @@ class RemoteHarnessesViewModel @Inject constructor(
 ) : ViewModel() {
     internal val model = RemoteHarnessesScreenModel(post = { block -> viewModelScope.launch { block() } })
     private var controller: SdkRemoteHarnessesController? = null
+    private var visible = false
+    private var observer: Sub? = null
+    private var observed: SdkRemoteHarnessesController? = null
     private val reads = Channel<() -> Unit>(Channel.CONFLATED)
 
     init {
@@ -43,13 +48,30 @@ class RemoteHarnessesViewModel @Inject constructor(
     }
 
     override fun onCleared() {
-        model.hide()
+        hide()
         reads.close()
     }
 
-    internal fun show() = model.show()
+    internal fun show() {
+        visible = true
+        observeCurrent()
+        model.show()
+    }
 
-    internal fun hide() = model.hide()
+    internal fun hide() {
+        visible = false
+        observeCurrent()
+        model.hide()
+    }
+
+    /** A change invalidates the older view. The normal read path proves membership again. */
+    private fun observeCurrent() {
+        val source = controller?.takeIf { visible && it.runnable }
+        if (observed === source) return
+        observed = source
+        runCatching { observer?.close() }
+        observer = if (source == null) null else runCatching { source.observe() }.getOrNull()
+    }
 
     private suspend fun syncSource() {
         val sidecar = access.sidecar.value
@@ -57,6 +79,7 @@ class RemoteHarnessesViewModel @Inject constructor(
         val retained = controller?.takeIf { it.sidecar === sidecar && it.current }
         if (retained != null || sidecar == null || !sidecarSurfaceRuns(currentHost)) {
             controller = retained
+            observeCurrent()
             model.setSource(currentHost, retained)
             return
         }
@@ -66,11 +89,13 @@ class RemoteHarnessesViewModel @Inject constructor(
             SidecarHostState.NotSignedIn
         }
         controller = null
+        observeCurrent()
         model.setSource(unavailable, null)
         val enrollment = withContext(Dispatchers.IO) { access.memberEnrollment(sidecar) }
         if (access.sidecar.value !== sidecar || host.state.value != currentHost || enrollment?.current != true) return
         val source = SdkRemoteHarnessesController(sidecar, enrollment)
         controller = source
+        observeCurrent()
         model.setSource(currentHost, source)
     }
 
@@ -81,6 +106,15 @@ class RemoteHarnessesViewModel @Inject constructor(
         override val current: Boolean get() = access.sidecar.value === sidecar && enrollment.current
 
         override val runnable: Boolean get() = current && sidecarSurfaceRuns(host.state.value)
+
+        fun observe(): Sub? = sidecar.remoteHarnesses().addListenerForMember(
+            enrollment.expectedMemberId,
+            SidecarRemoteHarnessesListener {
+                viewModelScope.launch {
+                    if (observed === this@SdkRemoteHarnessesController) model.changed(this@SdkRemoteHarnessesController)
+                }
+            },
+        )
 
         override fun read(request: RemoteHarnessesRequest, answer: (RemoteHarnessesRead) -> Unit) {
             reads.trySend(runRead@{

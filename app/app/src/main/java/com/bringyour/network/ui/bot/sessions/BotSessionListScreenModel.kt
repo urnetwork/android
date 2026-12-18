@@ -69,6 +69,7 @@ internal data class BotSessionListUi(
     // T2's row for this device
     val harness: BotSessionPart<BotHarnessSummary> = BotSessionPart.Loading,
     val switch: BotSwitchUi? = null,
+    val joined: BotSessionJoinUi? = null,
     // the models T10 offers, null until read
     val models: BotModels? = null,
     // an agent of this device's Harness the person chose: T1 takes it as its session, then the page closes
@@ -94,6 +95,7 @@ internal class BotSessionListScreenModel(
     var ui by mutableStateOf(BotSessionListUi())
         private set
 
+    private val joining = BotSessionJoinModel(post) { ui = ui.copy(joined = it) }
     private var key: Any? = null
     private var controller: BotSessionListController? = null
     private var host: SidecarHostState = SidecarHostState.Off
@@ -133,6 +135,7 @@ internal class BotSessionListScreenModel(
         }
         val was = running
         running = sidecarSurfaceRuns(host) && controller != null
+        if (!running) joining.leave()
         if (!running && (sidecarSurfaceForgets(host) || !sidecarSurfaceShows(host))) {
             // what the screen holds shows over a background, under the host's words; otherwise it goes
             forget()
@@ -163,6 +166,7 @@ internal class BotSessionListScreenModel(
 
     fun hide(page: String) {
         pages.remove(page)
+        if (page == PAGE_LIST) joining.leave()
     }
 
     fun retry() {
@@ -174,7 +178,16 @@ internal class BotSessionListScreenModel(
 
     /** The person chose a session's action: [BotSessionAction.OPEN] selects it, [BotSessionAction.SWITCH] opens T10. */
     fun choose(row: BotSessionRow) {
+        if (!running || ui.joined != null || ui.switch != null) return
+        val current = (ui.sessions as? BotSessionPart.Ready)?.value?.singleOrNull { it.runId == row.runId }
+        if (current != row || PAGE_LIST !in pages) return
         when (row.action) {
+            BotSessionAction.UNAVAILABLE -> Unit
+            BotSessionAction.JOIN -> {
+                val holder = row.holder ?: return
+                val source = controller ?: return
+                joining.open(holder, row.label.ifEmpty { row.runId }, source.join(row.runId, holder))
+            }
             BotSessionAction.OPEN -> row.agentId?.let { ui = ui.copy(selected = it) }
             BotSessionAction.SWITCH -> openSwitch(row)
             BotSessionAction.COMPACT, BotSessionAction.WORKING -> Unit
@@ -196,6 +209,9 @@ internal class BotSessionListScreenModel(
         ui = ui.copy(switch = BotSwitchUi(label = label, here = false, spec = BotSessionSpec(runId), resolving = true))
         readFor(runId)
     }
+
+    fun leaveJoin() = joining.leave()
+    fun sendJoin(text: String) = joining.send(text)
 
     /** T1 took the selected agent. */
     fun selectedTaken() {
@@ -261,6 +277,7 @@ internal class BotSessionListScreenModel(
     }
 
     fun close() {
+        joining.leave()
         controller?.close()
         controller = null
         key = null
@@ -309,6 +326,8 @@ internal class BotSessionListScreenModel(
         val row = botSessionRowFor(rows, listed.orEmpty(), waiting.runId)
         val agentId = row?.agentId
         when {
+            row?.action == BotSessionAction.UNAVAILABLE || row?.action == BotSessionAction.JOIN ->
+                ui = ui.copy(switch = sheet.copy(resolving = false, refusal = ""))
             agentId != null -> ui = ui.copy(switch = null, selected = agentId)
             listed == null -> ui = ui.copy(switch = sheet.copy(resolving = false, refusal = ""))
             row != null -> openSwitch(row)
@@ -398,6 +417,7 @@ internal class BotSessionListScreenModel(
 
     // an answer under way when the screen forgets is dropped with what it held
     private fun forget() {
+        joining.leave()
         generation += 1
         reading.clear()
         readAgain.clear()
