@@ -150,7 +150,7 @@ class ConnectedAppsViewModel @Inject constructor(
 }
 
 /** The native controller belongs to the Sidecar. This lease owns only its API attachment and listener. */
-private class ConnectedAppsSession(
+internal class ConnectedAppsSession(
     val sidecar: Sidecar,
     private val signIn: SidecarSignInBinding<Api>,
     private val sameHost: () -> Boolean,
@@ -171,7 +171,7 @@ private class ConnectedAppsSession(
 
     private fun verified(): Boolean = authorizedHost && enrollment?.verifiedForRead() == true && authorizedHost
 
-    fun open(enrollment: SidecarMemberEnrollment): Boolean {
+    fun open(enrollment: SidecarMemberEnrollment, listen: Boolean = true): Boolean {
         this.enrollment = enrollment
         if (!verified()) return false
         val api = signIn.api() ?: return false
@@ -187,8 +187,10 @@ private class ConnectedAppsSession(
             // Force a fresh snapshot even if this sign-in reuses the same native API object.
             controller.setApi(null)
             controller.setApi(api)
-            subscription = controller.addListener(SidecarConnectedAppsListener { changed.trySend(Unit) })
-            changed.trySend(Unit)
+            if (listen) {
+                subscription = controller.addListener(SidecarConnectedAppsListener { changed.trySend(Unit) })
+                changed.trySend(Unit)
+            }
             verified()
         }
     }

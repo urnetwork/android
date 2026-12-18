@@ -32,3 +32,10 @@ internal fun BridgeOverview.blocked(target: BridgeTarget): BridgeEndpoint? {
     val device = devices.singleOrNull { it.sidecar == target.deviceId && !it.suspended && it.withheld == null } ?: return null
     return device.entries.singleOrNull { it == target.entry && it.published && it.badge == "blocked" }
 }
+
+/** Only a published TLS row in this exact device view may open its sign-in settings. */
+internal fun BridgeOverview.signInTarget(target: BridgeTarget): Boolean {
+    val device = devices.singleOrNull { it.sidecar == target.deviceId && !it.suspended && it.withheld == null } ?: return false
+    val entry = device.entries.singleOrNull { it == target.entry } ?: return false
+    return entry.kind == "tls" && entry.published && entry.name.isNotBlank() && entry.port in 1..65535
+}
