@@ -141,7 +141,7 @@ private class SdkProgramsController(
 
     private fun current(): Boolean = !closed && verified()
 
-    override val refinement = ProgramRefineController(sidecar, ::current)
+    override val refinement by lazy { ProgramRefineController(sidecar, ::current) }
 
     override fun request(request: ProgramRequest, answer: (BotRead<ProgramAnswer>) -> Unit) {
         worker.executeOrDrop {

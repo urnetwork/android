@@ -41,7 +41,13 @@ class ProgramsWiringTest {
     fun onlyVerifiedProgramAdaptersReachTheSdk() {
         val reaching = programsSources.filter { it.readText().contains("import com.bringyour.sdk.") }.map { it.name }.sorted()
         assertEquals(listOf("ProgramRefinement.kt", "ProgramRequests.kt", "ProgramsViewModel.kt"), reaching)
+        val refinement = programsSources.filter { it.readText().contains(".refine(") }
+        assertEquals(listOf("ProgramRefinement.kt"), refinement.map { it.name })
+        assertTrue(refinement.single().readText().contains("sidecar.programs().refine(choice.programId, choice.on, choice.model, review)"))
+        val list = programsSources.filter { it.name in setOf("ProgramsScreen.kt", "ProgramsScreenModel.kt", "ProgramsJson.kt") }
+        assertFalse(list.any { it.readText().contains("ProgramRefineController(") })
         val viewModel = File(ui, "bot/programs/ProgramsViewModel.kt").readText()
+        assertTrue(viewModel.contains("by lazy { ProgramRefineController(sidecar, ::current) }"))
         assertTrue(viewModel.contains("sidecar.programs().list(ProgramsJson.LIST_WITH_STATUS)"))
         assertTrue(viewModel.contains("programs.addListener(object : SidecarProgramsListener"))
         assertTrue(viewModel.contains("programs.subscribe(ProgramsJson.EVERY_PROGRAM, object : SidecarProgramStatusListener"))
