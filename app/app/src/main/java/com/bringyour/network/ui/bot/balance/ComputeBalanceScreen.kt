@@ -91,6 +91,7 @@ import com.bringyour.network.ui.theme.TextFaint
 import com.bringyour.network.ui.theme.TextMuted
 import com.bringyour.network.ui.theme.TextOnBackground
 import com.bringyour.network.ui.theme.TopBarTitleTextStyle
+import kotlinx.coroutines.delay
 import java.time.Instant
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
@@ -129,6 +130,13 @@ internal fun ComputeBalanceScreen(
     }
     val context = LocalContext.current
     val model = viewModel.model
+    val warning = (model.ui.account as? ComputePart.Ready)?.value?.storageWarning
+    LaunchedEffect(model, warning) {
+        if (warning != null) {
+            delay(warning.refreshDelayMillis(System.currentTimeMillis()))
+            model.refreshStorageWarning(warning)
+        }
+    }
     // Checkout's url opens once, in a Custom Tab on every flavor
     val url = model.ui.openUrl
     LaunchedEffect(url) {

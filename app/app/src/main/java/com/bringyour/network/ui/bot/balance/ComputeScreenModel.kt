@@ -177,6 +177,11 @@ internal class ComputeScreenModel(
         if (visible) read(Read.BALANCE)
     }
 
+    /** A timer for a previous warning cannot refresh a different account or reopen a hidden view. */
+    fun refreshStorageWarning(shown: ComputeStorageWarning) {
+        if (readyAccount()?.storageWarning == shown) balanceChanged()
+    }
+
     private fun clearStorageWarning() {
         val account = readyAccount() ?: return
         if (account.storageWarning != null) {
