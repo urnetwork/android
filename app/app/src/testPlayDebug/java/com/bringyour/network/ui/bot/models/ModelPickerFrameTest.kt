@@ -5,8 +5,13 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.hasAnyAncestor
+import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.isDialog
 import androidx.compose.ui.test.junit4.v2.createComposeRule
+import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
@@ -41,6 +46,50 @@ class ModelPickerFrameTest {
         model.target(ModelPickerProgram("fixture", "version", "chat", "local")) {}
         model.task(ModelTask.OPS, history::save)
         assertEquals(ModelTask.FILES, ModelTaskHistory(app).read())
+    }
+
+    @Test
+    @Config(qualifiers = "en-rUS-w360dp-h780dp")
+    fun projectedPairShowsBothDisclosuresBeforeSaving() {
+        val worker = PickerMember("worker", "direct", true, harness = "weak", disclosure = "Worker reads the task")
+        val mentor = PickerMember("expert", "plan", true, harness = "strong", disclosure = "Mentor reads the review")
+        val pair = PickerRow(
+            id = "worker+review:expert",
+            name = "Worker with Expert",
+            group = "Remote",
+            price = "Your plan",
+            privacy = "Direct",
+            local = false,
+            free = false,
+            tag = PickerTag(display = "3.2× · projected", projected = true, recommended = true),
+            worker = worker,
+            mentor = mentor,
+            acknowledge = true,
+            why = "Fastest",
+        )
+        val host = PickerTestHost()
+        val model = ModelPickerModel { it() }
+        model.bind(host)
+        model.show(true)
+        host.deliver(PickerListing("files", "Files and data", recommendations = listOf(pair.id), rows = listOf(pair)))
+        model.task(ModelTask.FILES)
+        compose.setContent {
+            URNetworkTheme {
+                Column(Modifier.verticalScroll(rememberScrollState())) {
+                    ModelPickerContent(model, ModelsCatalog(emptyList(), "", "", ""))
+                }
+            }
+        }
+        compose.onAllNodesWithText(pair.tag.display).assertCountEquals(2)
+        compose.onAllNodesWithText(pair.name)[0].performScrollTo().performClick()
+        compose.runOnIdle { assertEquals(0, host.writes.size) }
+        for (member in listOf(worker, mentor)) {
+            compose.onNode(hasText(member.disclosure) and hasAnyAncestor(isDialog())).performScrollTo().assertIsDisplayed()
+        }
+        compose.onNodeWithText("Save").performClick()
+        compose.runOnIdle {
+            assertEquals(listOf(Triple(ModelTask.FILES, pair.id, true)), host.writes)
+        }
     }
 
     @Test
