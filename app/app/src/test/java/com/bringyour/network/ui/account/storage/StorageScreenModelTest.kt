@@ -16,6 +16,8 @@ class StorageScreenModelTest {
     private class FakeStorage : StorageController {
         val calls = mutableListOf<String>()
         var told: StorageListener? = null
+        var currentPair: (() -> Boolean)? = null
+        val comparisons = mutableListOf<StoragePairAction>()
         private val reads = ArrayDeque<(StorageRead) -> Unit>()
         private val acts = ArrayDeque<(StorageAnswer) -> Unit>()
 
@@ -40,6 +42,12 @@ class StorageScreenModelTest {
 
         override fun setBackup(enabled: Boolean, answer: (StorageAnswer) -> Unit) {
             calls += "backup:$enabled"
+            acts.addLast(answer)
+        }
+
+        override fun pair(action: StoragePairAction, current: () -> Boolean, answer: (StorageAnswer) -> Unit) {
+            currentPair = current
+            comparisons += action
             acts.addLast(answer)
         }
 
@@ -257,5 +265,39 @@ class StorageScreenModelTest {
         drain()
         assertEquals(StorageStep.Sending(StorageAct.BACKUP), model.ui.step)
         assertTrue(storage.calls.isEmpty())
+    }
+
+    @Test
+    fun visitingFromSignupNeverPairsAndAPausedComparisonCannotReachTheSdk() {
+        val number = List(3) { "12345 67890 12345 67890" }.joinToString("\n")
+        val row = StoragePairing("pair", "peer", "Laptop", "confirming", number, 10L)
+        showing(island.copy(pairings = listOf(row), pairingOpen = true, pairingOpenUntilMillis = 100L))
+        assertTrue(storage.comparisons.isEmpty())
+        model.pair(StoragePairAction.Compare(row, true), 100L)
+        assertTrue(storage.comparisons.isEmpty())
+        val mismatch = StoragePairAction.Compare(row, false)
+        model.pair(mismatch, 99L)
+        model.pair(StoragePairAction.Compare(row, true), 99L)
+        assertEquals(listOf(mismatch), storage.comparisons)
+        assertTrue(requireNotNull(storage.currentPair).invoke())
+        model.setVisible(false)
+        assertTrue(!requireNotNull(storage.currentPair).invoke())
+        storage.answerAct(StorageAnswer.Done)
+        drain()
+        assertNull(model.ui.step)
+        assertEquals(StorageView.Loading, model.ui.view)
+    }
+
+    @Test
+    fun replacingTheStorageTargetInvalidatesQueuedPairingWork() {
+        showing(island)
+        model.pair(StoragePairAction.Open)
+        assertEquals(listOf(StoragePairAction.Open), storage.comparisons)
+        model.setTarget(FakeStorage())
+        assertTrue(!requireNotNull(storage.currentPair).invoke())
+        storage.answerAct(StorageAnswer.Refused("stale", "older session"))
+        drain()
+        assertNull(model.ui.step)
+        assertEquals(StorageView.Loading, model.ui.view)
     }
 }

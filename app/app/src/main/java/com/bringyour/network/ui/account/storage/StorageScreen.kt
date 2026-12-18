@@ -31,6 +31,9 @@ import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
@@ -60,12 +63,21 @@ import com.bringyour.network.ui.theme.URNetworkTheme
  * status (ST2), "Storage full" (ST2), this device's part with its cap or its
  * cache (ST4), and a phone island's backup switch (Q-UI-72), over the sdk's
  * Storage(); a controller that answers Coming draws the area's coming state.
- * Not yet here: Choose a store indexer (ST6), Export (ST5) and Import (ST16), Paired
- * devices (ST18), the repos by size with Keep offline, a grace's days and
+ * Island holders can open Paired devices (ST18). Future work includes
+ * Export (ST5), Import (ST16), Keep offline, a grace's days and
  * Move now (ST14), an enclave's countdown (ST17) and the cap editor (ST4).
  */
 @Composable
-internal fun StorageScreen(viewModel: StorageViewModel, onBack: () -> Unit) {
+internal fun StorageScreen(
+    viewModel: StorageViewModel,
+    onBack: () -> Unit,
+    onChooseStore: (() -> Unit)? = null,
+) {
+    var showPairing by remember { mutableStateOf(false) }
+    if (showPairing) {
+        StoragePairScreen(onBack = { showPairing = false }, onChooseStore = onChooseStore)
+        return
+    }
     val host by viewModel.hostState.collectAsState()
     LifecycleResumeEffect(viewModel) {
         viewModel.setVisible(true)
@@ -85,6 +97,7 @@ internal fun StorageScreen(viewModel: StorageViewModel, onBack: () -> Unit) {
             setBackup = model::setBackup,
             dismissRefusal = model::dismissRefusal,
             retry = model::retry,
+            pair = { showPairing = true },
         ),
         onBack = onBack,
     )
@@ -95,6 +108,7 @@ internal class StorageActions(
     val setBackup: (Boolean) -> Unit = {},
     val dismissRefusal: () -> Unit = {},
     val retry: () -> Unit = {},
+    val pair: () -> Unit = {},
 )
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -151,6 +165,17 @@ private fun StorageContent(
                 is StorageView.Ready -> {
                     item { StorageWhereCard(view.state) }
                     storageDevicePart(view.state.status)?.let { part -> item { StorageDevicePartCard(part) } }
+                    if (view.state.offersPairing()) {
+                        item {
+                            Button(
+                                onClick = actions.pair,
+                                modifier = Modifier.fillMaxWidth().focusRing(shape = CircleShape),
+                                enabled = ui.step == null,
+                            ) {
+                                Text(stringResource(R.string.storage_pair_title))
+                            }
+                        }
+                    }
                     if (storageOffersBackup(view.state.status)) {
                         item {
                             StorageBackupCard(
@@ -174,7 +199,7 @@ private fun StorageContent(
 }
 
 @Composable
-private fun StorageCard(content: @Composable ColumnScope.() -> Unit) {
+internal fun StorageCard(content: @Composable ColumnScope.() -> Unit) {
     Surface(
         modifier = Modifier.fillMaxWidth(),
         shape = MaterialTheme.shapes.medium,
@@ -190,7 +215,7 @@ private fun StorageCard(content: @Composable ColumnScope.() -> Unit) {
 
 /** A name or a size, isolated in its line's direction. */
 @Composable
-private fun storageWrap(): (String) -> String {
+internal fun storageWrap(): (String) -> String {
     val bidi = BidiFormatter.getInstance(LocalLayoutDirection.current == LayoutDirection.Rtl)
     return { value -> bidi.unicodeWrap(value) }
 }
@@ -341,7 +366,7 @@ private fun StorageUnreadPartsCard(parts: List<StorageUnavailable>) {
 }
 
 @Composable
-private fun StorageRefusedCard(refused: StorageStep.Refused, onDismiss: () -> Unit) {
+internal fun StorageRefusedCard(refused: StorageStep.Refused, onDismiss: () -> Unit) {
     StorageCard {
         Text(
             refused.message.ifEmpty { stringResource(R.string.storage_act_refused) },
