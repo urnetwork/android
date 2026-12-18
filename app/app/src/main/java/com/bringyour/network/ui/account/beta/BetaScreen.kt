@@ -275,7 +275,7 @@ private fun WaitingCard(card: BetaCardUi.Waiting, networkName: String, sending: 
     CardTitle(stringResource(R.string.beta_waiting_title))
     if (card.paused != null) {
         Body(stringResource(R.string.beta_paused, stringResource(pauseReasonId(card.paused))))
-    } else {
+    } else if (!card.addingPaused) {
         Body(stringResource(R.string.beta_waiting_body))
     }
     if (networkName.isNotEmpty()) {

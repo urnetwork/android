@@ -126,7 +126,9 @@ internal fun BetaExplainerFrame(
                     )
                 } else {
                     Text(stringResource(R.string.beta_waiting_title), style = MaterialTheme.typography.titleMedium)
-                    Text(stringResource(R.string.beta_waiting_body), style = MaterialTheme.typography.bodyLarge)
+                    if (!ui.addingPaused) {
+                        Text(stringResource(R.string.beta_waiting_body), style = MaterialTheme.typography.bodyLarge)
+                    }
                 }
                 ui.paused?.let { reason ->
                     Text(

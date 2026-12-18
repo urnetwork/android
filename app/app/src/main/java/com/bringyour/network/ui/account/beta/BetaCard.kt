@@ -56,6 +56,7 @@ sealed interface BetaCardUi {
         val place: BetaPlace?,
         val requestTimeMillis: Long,
         val paused: BetaPauseReason?,
+        val addingPaused: Boolean = paused != null,
     ) : BetaCardUi
 
     // in the beta: the rows for the account's other devices, Send feedback and
@@ -81,15 +82,15 @@ fun betaCard(testChannel: Boolean, state: EarlyAccessState): BetaCardUi {
         EarlyAccessView.GUEST -> BetaCardUi.Guest
         EarlyAccessView.REQUEST -> BetaCardUi.Request(
             // Android's plural resources accept an Int. Never round or invent a count.
-            dailyAdmit = state.dailyAdmit.takeIf { it in 1L..Int.MAX_VALUE.toLong() }?.toInt(),
+            dailyAdmit = state.dailyAdmit?.takeIf { it in 0L..Int.MAX_VALUE.toLong() }?.toInt(),
         )
         EarlyAccessView.WAITING,
         EarlyAccessView.PAUSED -> BetaCardUi.Waiting(
             place = state.place,
             requestTimeMillis = state.requestTimeMillis,
-            // a pause whose reason this build cannot name reads as waiting:
-            // no approved line covers it (G13)
+            // Only a recognized pause reason has approved copy.
             paused = if (state.paused) state.pauseReason else null,
+            addingPaused = state.paused,
         )
         EarlyAccessView.ADMITTED -> BetaCardUi.Member(memberLinks(state))
     }
@@ -126,7 +127,11 @@ sealed interface BetaExplainerUi {
     data object Guest : BetaExplainerUi
 
     // the waitlist line with the short place form when the counts fit
-    data class Waiting(val place: BetaPlace?, val paused: BetaPauseReason?) : BetaExplainerUi
+    data class Waiting(
+        val place: BetaPlace?,
+        val paused: BetaPauseReason?,
+        val addingPaused: Boolean = paused != null,
+    ) : BetaExplainerUi
 
     // the account is in, and the server's sidecar availability is not open
     // for it (yet): the sidecar's own "not available" words
@@ -145,6 +150,7 @@ fun betaExplainer(state: EarlyAccessState): BetaExplainerUi? = when (state.view)
     EarlyAccessView.PAUSED -> BetaExplainerUi.Waiting(
         place = state.place,
         paused = if (state.paused) state.pauseReason else null,
+        addingPaused = state.paused,
     )
     EarlyAccessView.ADMITTED -> BetaExplainerUi.NotAvailable
 }

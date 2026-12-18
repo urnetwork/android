@@ -58,9 +58,17 @@ class BetaCardTest {
         val offered = request.copy(dailyAdmit = 37L)
         assertEquals(BetaCardUi.Request(37), betaCard(testChannel = true, offered))
         assertEquals(BetaCardUi.Hidden, betaCard(testChannel = false, offered))
-        for (count in listOf(-1L, 0L, Int.MAX_VALUE.toLong() + 1)) {
+        for (count in listOf(-1L, Int.MAX_VALUE.toLong() + 1)) {
             assertEquals(BetaCardUi.Request(null), betaCard(testChannel = true, request.copy(dailyAdmit = count)))
         }
+    }
+
+    @Test
+    fun zeroDailySelectionsAreDifferentFromAnAbsentCount() {
+        val zero = request.copy(dailyAdmit = 0L)
+        assertEquals(BetaCardUi.Request(0), betaCard(testChannel = true, zero))
+        assertEquals(BetaCardUi.Request(null), betaCard(testChannel = true, request))
+        assertEquals(BetaCardUi.Hidden, betaCard(testChannel = false, zero))
     }
 
     @Test
@@ -90,7 +98,10 @@ class BetaCardTest {
     @Test
     fun aPauseWhoseReasonThisBuildCannotNameReadsAsWaiting() {
         val unnamed = paused.copy(pauseReason = null)
-        assertEquals(null, (betaCard(testChannel = true, unnamed) as BetaCardUi.Waiting).paused)
+        val card = betaCard(testChannel = true, unnamed) as BetaCardUi.Waiting
+        assertNull(card.paused)
+        assertEquals(true, card.addingPaused)
+        assertEquals(true, (betaExplainer(unnamed) as BetaExplainerUi.Waiting).addingPaused)
         // a reason with the pause off says nothing
         val notPaused = waiting.copy(pauseReason = BetaPauseReason.CAPACITY)
         assertEquals(null, (betaCard(testChannel = true, notPaused) as BetaCardUi.Waiting).paused)

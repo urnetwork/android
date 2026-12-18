@@ -118,6 +118,21 @@ class BetaScreenTest {
     }
 
     @Test
+    fun theDailyAdmissionCountCanBeZero() {
+        frame(BetaCardUi.Request(0))
+        shows("How people get in")
+        compose.onNodeWithText("0 a day", substring = true).performScrollTo().assertIsDisplayed()
+    }
+
+    @Test
+    fun anUnrecognizedPauseDoesNotPromiseDailyAdmissions() {
+        frame(BetaCardUi.Waiting(place = null, requestTimeMillis = 0L, paused = null, addingPaused = true))
+        shows("You're on the waitlist")
+        absent("We add people every day", substring = true)
+        shows("Leave the waitlist")
+    }
+
+    @Test
     fun aRequestedAccountGetsItsPlaceTheCountWaitingTheBarAndTheNote() {
         val card = BetaCardUi.Waiting(place = BetaPlace(412L, 2_318L), requestTimeMillis = 1_765_000_000_000L, paused = null)
         val calls = frame(card)
