@@ -1573,6 +1573,8 @@
     <string name="show_on_points_leaderboard">إظهار اسم شبكتي</string>
     <string name="sign_in">تسجيل الدخول</string>
     <string name="sign_in_dgen1">تسجيل الدخول باستخدام dGEN1</string>
+    <string name="sign_in_link_details">سجّل الدخول فقط إذا فتحت هذا الرابط بنفسك: الرابط من شخص آخر يسجّل دخولك إلى شبكته.</string>
+    <string name="sign_in_link_title">تسجيل الدخول إلى %1$s؟</string>
     <string name="sign_in_method_add_failed">تعذّر علينا إضافة طريقة تسجيل الدخول. حاول مرة أخرى.</string>
     <string name="sign_in_method_added_successfully">تمت إضافة طريقة تسجيل الدخول بنجاح</string>
     <string name="sign_in_method_outcome_unknown">تعذّر علينا التأكد من التغيير على طرق تسجيل الدخول. تحقّق من القائمة قبل المحاولة مرة أخرى.</string>

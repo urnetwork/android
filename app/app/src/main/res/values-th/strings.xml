@@ -1573,6 +1573,8 @@
     <string name="show_on_points_leaderboard">แสดงชื่อเครือข่ายของฉัน</string>
     <string name="sign_in">ลงชื่อเข้าใช้</string>
     <string name="sign_in_dgen1">ลงชื่อเข้าใช้ด้วย dGEN1</string>
+    <string name="sign_in_link_details">ลงชื่อเข้าใช้เฉพาะเมื่อคุณเปิดลิงก์นี้เอง: ลิงก์จากผู้อื่นจะทำให้คุณลงชื่อเข้าใช้เครือข่ายของเขา</string>
+    <string name="sign_in_link_title">ลงชื่อเข้าใช้ %1$s หรือไม่?</string>
     <string name="sign_in_method_add_failed">เพิ่มวิธีลงชื่อเข้าใช้ไม่ได้ ลองอีกครั้ง</string>
     <string name="sign_in_method_added_successfully">เพิ่มวิธีลงชื่อเข้าใช้สำเร็จแล้ว</string>
     <string name="sign_in_method_outcome_unknown">เรายืนยันการเปลี่ยนแปลงวิธีลงชื่อเข้าใช้ของคุณไม่ได้ ตรวจสอบรายการก่อนลองอีกครั้ง</string>

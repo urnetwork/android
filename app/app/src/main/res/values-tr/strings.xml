@@ -1573,6 +1573,8 @@
     <string name="show_on_points_leaderboard">Ağ adımı göster</string>
     <string name="sign_in">Giriş yap</string>
     <string name="sign_in_dgen1">dGEN1 ile giriş yap</string>
+    <string name="sign_in_link_details">Yalnızca bu bağlantıyı kendiniz açtıysanız oturum açın: başkasından gelen bir bağlantı sizi onun ağında oturum açtırır.</string>
+    <string name="sign_in_link_title">%1$s ağında oturum açılsın mı?</string>
     <string name="sign_in_method_add_failed">Giriş yöntemini ekleyemedik. Tekrar deneyin.</string>
     <string name="sign_in_method_added_successfully">Giriş yöntemi başarıyla eklendi</string>
     <string name="sign_in_method_outcome_unknown">Giriş yöntemlerinizdeki değişikliği doğrulayamadık. Tekrar denemeden önce listeyi kontrol edin.</string>

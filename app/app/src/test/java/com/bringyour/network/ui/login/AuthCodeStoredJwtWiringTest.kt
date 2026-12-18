@@ -68,29 +68,32 @@ class AuthCodeStoredJwtWiringTest {
     fun theAuthCodeSignInDecidesOnTheStoredJwtReadOffTheMainThread() {
         for (path in LOGIN_ACTIVITIES) {
             val source = moduleFile(path).readText()
-            // the auth code's result, from its dispatch to the code's failure
+            // the auth code's result, from its dispatch to the code's failure:
+            // a sign-in from outside the app, decided by signInFromLink
             val result = between(
                 source,
                 "app.dispatchLoginResult(request) {",
                 "// the session limit says what to do on the sign-in screen's",
             )
+            assertTrue(path, result.contains("signInFromLink("))
+            assertTrue(path, result.contains("startedByApp = false,"))
             // read on the local state's thread, or decided at once without one
-            assertTrue(path, result.contains("localState.getByJwt { storedByJwt, _ -> decide(storedByJwt) }"))
-            assertTrue(path, result.contains("decide(null)"))
-            // decided on the main thread only while the login is current
+            val link = between(source, "private fun signInFromLink(", "\n    }\n")
+            assertTrue(path, link.contains("localState.getByJwt { storedByJwt, _ -> decide(storedByJwt) }"))
+            assertTrue(path, link.contains("decide(null)"))
+            // decided on the main thread only while the login is current: the
+            // same account goes on, another one is asked to switch, and a
+            // signed-out app is asked before it signs in (the sdk's prompt)
             val decide = between(
-                result,
+                link,
                 "val decide: (String?) -> Unit = { storedByJwt ->",
                 "localState.getByJwt { storedByJwt, _ -> decide(storedByJwt) }",
             )
             assertTrue(path, decide.contains("app.dispatchLoginContinuation(request) {"))
-            // the decision as before: the same account goes on, another one is
-            // asked to switch, none signs in
-            assertTrue(path, decide.contains("if (storedByJwt == loginJwt) {"))
-            assertTrue(path, decide.contains("} else if (!storedByJwt.isNullOrEmpty() && storedByJwt != loginJwt) {"))
+            assertTrue(path, decide.contains("Sdk.signInLinkPromptFor(storedByJwt ?: \"\", byJwt, startedByApp)"))
             assertTrue(
                 path,
-                decide.indexOf("app.dispatchLoginContinuation(request) {") < decide.indexOf("if (storedByJwt == loginJwt) {"),
+                decide.indexOf("app.dispatchLoginContinuation(request) {") < decide.indexOf("Sdk.signInLinkPromptFor("),
             )
         }
     }

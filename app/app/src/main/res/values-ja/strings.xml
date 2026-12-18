@@ -1573,6 +1573,8 @@
     <string name="show_on_points_leaderboard">ネットワーク名を表示</string>
     <string name="sign_in">サインイン</string>
     <string name="sign_in_dgen1">dGEN1でサインイン</string>
+    <string name="sign_in_link_details">このリンクを自分で開いた場合にのみサインインしてください。他の人からのリンクでは、その人のネットワークにサインインします。</string>
+    <string name="sign_in_link_title">%1$s にサインインしますか？</string>
     <string name="sign_in_method_add_failed">サインイン方法を追加できませんでした。もう一度お試しください。</string>
     <string name="sign_in_method_added_successfully">サインイン方法が正常に追加されました</string>
     <string name="sign_in_method_outcome_unknown">サインイン方法の変更を確認できませんでした。もう一度試す前に一覧を確認してください。</string>

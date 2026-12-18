@@ -1573,6 +1573,8 @@
     <string name="show_on_points_leaderboard">मेरे नेटवर्क का नाम दिखाएँ</string>
     <string name="sign_in">साइन इन करें</string>
     <string name="sign_in_dgen1">dGEN1 से साइन इन करें</string>
+    <string name="sign_in_link_details">केवल तभी साइन इन करें जब आपने यह लिंक खुद खोला हो: किसी और का लिंक आपको उसके नेटवर्क में साइन इन कर देता है।</string>
+    <string name="sign_in_link_title">%1$s में साइन इन करें?</string>
     <string name="sign_in_method_add_failed">हम साइन-इन विधि नहीं जोड़ सके। फिर से कोशिश करें।</string>
     <string name="sign_in_method_added_successfully">साइन-इन विधि सफलतापूर्वक जोड़ी गई</string>
     <string name="sign_in_method_outcome_unknown">हम आपकी साइन-इन विधियों में बदलाव की पुष्टि नहीं कर सके। फिर से कोशिश करने से पहले सूची देखें।</string>

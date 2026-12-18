@@ -1573,6 +1573,8 @@
     <string name="show_on_points_leaderboard">نمایش نام شبکهٔ من</string>
     <string name="sign_in">ورود</string>
     <string name="sign_in_dgen1">ورود با dGEN1</string>
+    <string name="sign_in_link_details">فقط اگر خودتان این پیوند را باز کرده‌اید وارد شوید: پیوندی از شخص دیگر شما را وارد شبکهٔ او می‌کند.</string>
+    <string name="sign_in_link_title">ورود به %1$s؟</string>
     <string name="sign_in_method_add_failed">نتوانستیم روش ورود را اضافه کنیم. دوباره امتحان کنید.</string>
     <string name="sign_in_method_added_successfully">روش ورود با موفقیت اضافه شد</string>
     <string name="sign_in_method_outcome_unknown">نتوانستیم تغییر در روش‌های ورود شما را تأیید کنیم. پیش از تلاش دوباره، فهرست را بررسی کنید.</string>
