@@ -145,7 +145,8 @@ class ModelPickerTest {
         val worker = PickerMember(names.last(), "a1", true, names = names)
         val low = own.copy(id = names.first(), worker = worker, acknowledge = true)
         val invalid = low.copy(id = "engy-worker")
-        val rows = listing.copy(pick = pair.id, rows = listOf(low, invalid, pair))
+        val managed = own.copy(id = "google-agent", worker = PickerMember("google-agent", "none", true), wholeTask = true)
+        val rows = listing.copy(pick = pair.id, rows = listOf(low, invalid, pair, managed))
         model.bind(host)
         model.target(null, choose = { chosen += it }) {}
         model.show(true)
@@ -159,6 +160,7 @@ class ModelPickerTest {
         assertTrue(model.ui.listing?.recommendations.orEmpty().isEmpty())
         assertEquals("", model.ui.listing?.pick)
         model.pick(invalid)
+        model.pick(managed)
         model.pick(pair)
         assertNull(model.ui.confirm)
         model.pick(low)

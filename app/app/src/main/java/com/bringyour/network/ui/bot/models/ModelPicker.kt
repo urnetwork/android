@@ -75,6 +75,7 @@ internal data class PickerRow(
     val worker: PickerMember? = null,
     val mentor: PickerMember? = null,
     val own: Boolean = false,
+    @SerialName("whole_task") val wholeTask: Boolean = false,
     val disabled: String = "",
     val acknowledge: Boolean = false,
     val why: String = "",
@@ -109,7 +110,7 @@ internal data class PickerListing(
     fun singleModels(): PickerListing {
         val singles = rows.filter { row ->
             val member = row.worker
-            member != null && row.mentor == null && row.id.isNotBlank() && '+' !in row.id &&
+            member != null && !row.wholeTask && row.mentor == null && row.id.isNotBlank() && '+' !in row.id &&
                 (row.id == member.name || row.id in member.names.orEmpty())
         }
         return copy(
