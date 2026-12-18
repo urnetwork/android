@@ -34,7 +34,7 @@ class AutofillFillViewModel @Inject constructor(
         private set
 
     /** Fills [roles] for [target] under [settings]. Once; a second call keeps the first fill. */
-    internal fun start(target: AutofillTarget, roles: Set<AutofillRole>, settings: AutofillSettings) {
+    internal fun start(target: AutofillTarget, roles: Set<AutofillRole>, settings: AutofillSettings, generation: String) {
         if (model != null) {
             return
         }
@@ -51,7 +51,7 @@ class AutofillFillViewModel @Inject constructor(
         )
         model = started
         started.start()
-        val window = host.beginFill(settings.fillWindowMillis)
+        val window = host.beginFill(settings.fillWindowMillis, generation)
         if (window == null) {
             started.cancel()
             return

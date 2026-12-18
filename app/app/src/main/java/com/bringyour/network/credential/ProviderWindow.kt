@@ -107,6 +107,7 @@ private sealed interface ProviderPage {
  */
 internal fun ComponentActivity.showProvider(
     host: SdkSidecarHost,
+    generation: String,
     settings: AutofillSettings,
     browserSite: String?,
     requester: AutofillRequester?,
@@ -137,7 +138,7 @@ internal fun ComponentActivity.showProvider(
             )
         }
         LaunchedEffect(Unit) {
-            val grant = host.beginFill(settings.fillWindowMillis) ?: run {
+            val grant = host.beginFill(settings.fillWindowMillis, generation) ?: run {
                 page = ProviderPage.Failed
                 return@LaunchedEffect
             }

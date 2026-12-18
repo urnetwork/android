@@ -261,9 +261,9 @@ class SdkSidecarHost @Inject constructor(
     }
 
     /** One OS request at a time. A foreground app keeps its own handle. */
-    internal fun beginFill(budgetMillis: Long): SidecarFillWindow? {
+    internal fun beginFill(budgetMillis: Long, generation: String): SidecarFillWindow? {
         if (fill != null || budgetMillis <= 0 || !gate.open.value) return null
-        val signIn = fillSignIn() ?: return null
+        val signIn = fillSignIn()?.takeIf { it.acceptsFill(generation) } ?: return null
         val permission = gate.open
         var monitor: kotlinx.coroutines.Job? = null
         val request = SidecarFillWindow(mainHandler, budgetMillis, { signIn.current && permission.value }) { ending ->

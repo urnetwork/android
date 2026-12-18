@@ -39,6 +39,28 @@ class SidecarSignInsTest {
         assertTrue(checkNotNull(signIns.bind(second, { true }, Device::api)).current)
     }
 
+    @Test
+    fun fillChoiceCannotCrossALoginOnTheSameDeviceOrAProcessRestart() {
+        val signIns = SidecarSignIns<Device>()
+        val device = Device(TeamApi("owner"))
+        signIns.set(device)
+        fun binding() = checkNotNull(signIns.bind(device, { true }, Device::api))
+        val chooser = binding()
+        val pending = chooser.fillGeneration
+        assertTrue(binding().acceptsFill(pending))
+        assertFalse(binding().acceptsFill(null))
+        signIns.end(device)
+        assertFalse(chooser.acceptsFill(pending))
+        signIns.set(device)
+        val fresh = binding()
+        assertFalse(fresh.acceptsFill(pending))
+        assertTrue(fresh.acceptsFill(fresh.fillGeneration))
+        val restarted = SidecarSignIns<Device>()
+        restarted.set(device)
+        val next = checkNotNull(restarted.bind(device, { true }, Device::api))
+        assertFalse(next.acceptsFill(fresh.fillGeneration))
+    }
+
     private class TeamApi(var member: String)
     private class Device(val api: TeamApi)
 }

@@ -39,6 +39,11 @@ class BurnerAutofillActivity : ComponentActivity(), SidecarFillActivity {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setResult(RESULT_CANCELED)
+        val generation = runCatching { intent.getStringExtra(EXTRA_BURNER_FILL_GENERATION) }.getOrNull()
+        if (generation == null || host.fillSignIn()?.acceptsFill(generation) != true) {
+            finish()
+            return
+        }
         val settings = autofillAppSettings(this)
         val structure = assistStructureOf(intent)
         if (structure == null) {
@@ -68,6 +73,7 @@ class BurnerAutofillActivity : ComponentActivity(), SidecarFillActivity {
             }
             showProvider(
                 host = host,
+                generation = generation,
                 settings = settings,
                 browserSite = (target as? AutofillSiteCheck.Verified)?.site?.host,
                 requester = (target as? AutofillSiteCheck.App)?.requester,
@@ -76,7 +82,7 @@ class BurnerAutofillActivity : ComponentActivity(), SidecarFillActivity {
             )
             return
         }
-        viewModel.start(target, form.roles, settings)
+        viewModel.start(target, form.roles, settings, generation)
         val model = viewModel.model
         if (model == null) {
             finish()
