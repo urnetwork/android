@@ -938,6 +938,7 @@
     <string name="compute_state_grace">نفد الرصيد: تُرفض الطلبات الجديدة للنماذج وعمليات البحث، وتتوقف الإنكليفات العاملة تدريجيًا.</string>
     <string name="compute_state_low">الرصيد منخفض.</string>
     <string name="compute_state_suspended">الحوسبة معلّقة: تُرفض النماذج البعيدة وتتوقف الإنكليفات حتى يُضاف رصيد.</string>
+    <string name="compute_storage_move_files">هذه الملفات للقراءة فقط. لنقلها إلى مساحات تخزين محلية معزولة، شغّل %1$s على جهاز الكمبيوتر.</string>
     <string name="compute_window_all">منذ البداية</string>
     <string name="compute_window_days">%1$s – %2$s، بأيام UTC</string>
     <string name="compute_window_local">من %1$s إلى %2$s بتوقيتك</string>
@@ -3162,6 +3163,14 @@
         <item quantity="few">%1$d عمليات بحث</item>
         <item quantity="many">%1$d عملية بحث</item>
         <item quantity="other">%1$d عملية بحث</item>
+    </plurals>
+    <plurals name="compute_storage_delete_days">
+        <item quantity="zero">ستُحذف الملفات المستضافة اليوم.</item>
+        <item quantity="one">ستُحذف الملفات المستضافة بعد يوم واحد.</item>
+        <item quantity="two">ستُحذف الملفات المستضافة بعد يومين.</item>
+        <item quantity="few">ستُحذف الملفات المستضافة بعد %1$d أيام.</item>
+        <item quantity="many">ستُحذف الملفات المستضافة بعد %1$d يومًا.</item>
+        <item quantity="other">ستُحذف الملفات المستضافة بعد %1$d يوم.</item>
     </plurals>
     <plurals name="connected_provider_count">
         <item quantity="zero">متصل بـ %1$d من مزودي الخدمة</item>

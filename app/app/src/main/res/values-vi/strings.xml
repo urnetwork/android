@@ -938,6 +938,7 @@
     <string name="compute_state_grace">Đã hết số dư: các lệnh gọi mô hình và tìm kiếm mới bị từ chối, các enclave đang chạy sẽ dần dừng.</string>
     <string name="compute_state_low">Số dư sắp hết.</string>
     <string name="compute_state_suspended">Điện toán đang bị tạm ngưng: các mô hình từ xa bị từ chối và enclave bị dừng cho đến khi nạp thêm tín dụng.</string>
+    <string name="compute_storage_move_files">Các tệp này ở chế độ chỉ đọc. Để chuyển chúng sang vùng lưu trữ cục bộ, hãy chạy lệnh %1$s trên máy tính.</string>
     <string name="compute_window_all">Từ trước đến nay</string>
     <string name="compute_window_days">%1$s – %2$s, theo ngày UTC</string>
     <string name="compute_window_local">Từ %1$s đến %2$s theo giờ của bạn</string>
@@ -3027,6 +3028,9 @@
     </plurals>
     <plurals name="compute_searches">
         <item quantity="other">%1$d lượt tìm kiếm</item>
+    </plurals>
+    <plurals name="compute_storage_delete_days">
+        <item quantity="other">Các tệp trên máy chủ sẽ bị xóa sau %1$d ngày.</item>
     </plurals>
     <plurals name="connected_provider_count">
         <item quantity="other">Đã kết nối với %1$d nhà cung cấp</item>

@@ -938,6 +938,7 @@
     <string name="compute_state_grace">Bakiye bitti: yeni model çağrıları ve aramalar reddediliyor, çalışan enclave\'ler yavaşça duruyor.</string>
     <string name="compute_state_low">Bakiye düşük.</string>
     <string name="compute_state_suspended">Hesaplama askıya alındı: kredi eklenene kadar uzak modeller reddedilir ve enclave\'ler durdurulur.</string>
+    <string name="compute_storage_move_files">Bu dosyalar salt okunurdur. Dosyaları yerel depolama adalarına taşımak için bilgisayarınızda %1$s komutunu çalıştırın.</string>
     <string name="compute_window_all">Tüm zamanlar</string>
     <string name="compute_window_days">%1$s – %2$s, UTC günleri</string>
     <string name="compute_window_local">Yerel saatle %1$s – %2$s</string>
@@ -3054,6 +3055,10 @@
     <plurals name="compute_searches">
         <item quantity="one">%1$d arama</item>
         <item quantity="other">%1$d arama</item>
+    </plurals>
+    <plurals name="compute_storage_delete_days">
+        <item quantity="one">Barındırılan dosyalar %1$d gün içinde silinecek.</item>
+        <item quantity="other">Barındırılan dosyalar %1$d gün içinde silinecek.</item>
     </plurals>
     <plurals name="connected_provider_count">
         <item quantity="one">%1$d sağlayıcıya bağlı</item>

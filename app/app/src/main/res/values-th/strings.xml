@@ -938,6 +938,7 @@
     <string name="compute_state_grace">ยอดคงเหลือหมดแล้ว: ระบบปฏิเสธการเรียกโมเดลและการค้นหาใหม่ และ enclave ที่ทำงานอยู่จะค่อย ๆ หยุด</string>
     <string name="compute_state_low">ยอดคงเหลือเหลือน้อย</string>
     <string name="compute_state_suspended">การประมวลผลถูกระงับ: ระบบปฏิเสธโมเดลระยะไกลและหยุด enclave จนกว่าจะเพิ่มเครดิต</string>
+    <string name="compute_storage_move_files">ไฟล์เหล่านี้อ่านได้อย่างเดียว หากต้องการย้ายไปยังพื้นที่เก็บข้อมูลแยกในเครื่อง ให้เรียกใช้คำสั่ง %1$s บนคอมพิวเตอร์</string>
     <string name="compute_window_all">ทั้งหมด</string>
     <string name="compute_window_days">%1$s – %2$s ตามวัน UTC</string>
     <string name="compute_window_local">%1$s ถึง %2$s ตามเวลาของคุณ</string>
@@ -3027,6 +3028,9 @@
     </plurals>
     <plurals name="compute_searches">
         <item quantity="other">ค้นหา %1$d ครั้ง</item>
+    </plurals>
+    <plurals name="compute_storage_delete_days">
+        <item quantity="other">ไฟล์ที่ฝากบนเซิร์ฟเวอร์จะถูกลบในอีก %1$d วัน</item>
     </plurals>
     <plurals name="connected_provider_count">
         <item quantity="other">เชื่อมต่อกับผู้ให้บริการ %1$d แล้ว</item>

@@ -4,15 +4,21 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.bringyour.network.sidecar.SidecarHost
 import com.bringyour.network.sidecar.SidecarHostState
+import com.bringyour.network.sidecar.SidecarMemberEnrollment
 import com.bringyour.network.sidecar.SidecarSdkAccess
 import com.bringyour.network.sidecar.executeOrDrop
 import com.bringyour.network.sidecar.sidecarSurfaceRuns
 import com.bringyour.sdk.Sidecar
 import com.bringyour.sdk.SidecarCompute
+import com.bringyour.sdk.SidecarComputeListener
+import com.bringyour.sdk.Sub
 import dagger.hilt.android.lifecycle.HiltViewModel
 import java.util.concurrent.ExecutorService
 import java.util.concurrent.Executors
 import javax.inject.Inject
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.awaitCancellation
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.launch
 
@@ -36,6 +42,8 @@ class ComputeViewModel @Inject constructor(
     )
 
     private var bound: SdkComputeController? = null
+    private var visible = false
+    private var watch: Job? = null
 
     init {
         viewModelScope.launch {
@@ -44,7 +52,36 @@ class ComputeViewModel @Inject constructor(
         }
     }
 
-    internal fun setVisible(next: Boolean) = model.setVisible(next)
+    internal fun setVisible(next: Boolean) {
+        visible = next
+        model.setVisible(next)
+        if (next) observeBalance() else stopObserving()
+    }
+
+    /** Keep a single SDK listener while this balance view is visible. */
+    private fun observeBalance() {
+        val current = bound ?: return
+        if (!visible || watch?.isActive == true || !sidecarSurfaceRuns(host.state.value)) return
+        watch = viewModelScope.launch(Dispatchers.IO) {
+            val subscription = runCatching {
+                current.listen {
+                    viewModelScope.launch {
+                        if (bound === current && visible) model.balanceChanged()
+                    }
+                }
+            }.getOrNull() ?: return@launch
+            try {
+                awaitCancellation()
+            } finally {
+                runCatching { subscription.close() }
+            }
+        }
+    }
+
+    private fun stopObserving() {
+        watch?.cancel()
+        watch = null
+    }
 
     private fun bind() {
         val state = host.state.value
@@ -57,6 +94,7 @@ class ComputeViewModel @Inject constructor(
             else -> state
         }
         if (sidecar == null || signIn == null || !sidecarSurfaceRuns(state)) {
+            stopObserving()
             if (bound != null && (sidecar == null || signIn == null || bound?.sidecar !== sidecar)) {
                 bound?.close()
                 bound = null
@@ -65,18 +103,22 @@ class ComputeViewModel @Inject constructor(
             return
         }
         val held = bound
-        if (held == null || held.sidecar !== sidecar || held.signIn !== signIn) {
+        if (held == null || held.sidecar !== sidecar || held.signIn !== signIn || held.enrollment?.observationCurrent != true) {
+            stopObserving()
             held?.close()
-            bound = SdkComputeController(sidecar, signIn, worker) {
+            val enrollment = access.memberEnrollment(sidecar)
+            bound = SdkComputeController(sidecar, signIn, enrollment, worker) {
                 access.sidecar.value === sidecar && signIn.current && sidecarSurfaceRuns(host.state.value) &&
-                    access.memberEnrollment(sidecar)?.verifiedForRead() == true &&
-                    access.sidecar.value === sidecar && signIn.current
+                    enrollment?.observationCurrent == true && enrollment.verifiedForRead() &&
+                    access.sidecar.value === sidecar && signIn.current && enrollment.observationCurrent
             }
         }
         model.setTarget(target, bound)
+        observeBalance()
     }
 
     override fun onCleared() {
+        stopObserving()
         model.close()
         bound?.close()
         worker.shutdown()
@@ -93,11 +135,22 @@ class ComputeViewModel @Inject constructor(
 private class SdkComputeController(
     val sidecar: Sidecar,
     val signIn: Any,
+    val enrollment: SidecarMemberEnrollment?,
     private val worker: ExecutorService,
     private val verified: () -> Boolean,
 ) : ComputeController {
     @Volatile
     private var closed = false
+
+    /** The SDK signals invalidation only. Read again through the verified balance path. */
+    fun listen(changed: () -> Unit): Sub? {
+        if (closed || !verified()) return null
+        return sidecar.compute().addListener(object : SidecarComputeListener {
+            override fun onComputeChanged() {
+                if (!closed) changed()
+            }
+        })
+    }
 
     override fun balance(answer: (ComputeRead<ComputeAccount>) -> Unit) = read(answer) { ComputeJson.account(it.balance()) }
 

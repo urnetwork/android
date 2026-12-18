@@ -938,6 +938,7 @@
     <string name="compute_state_grace">Баланс исчерпан: новые вызовы моделей и поиски отклоняются, работающие анклавы постепенно останавливаются.</string>
     <string name="compute_state_low">Баланс низкий.</string>
     <string name="compute_state_suspended">Вычисления приостановлены: удалённые модели отклоняются, а анклавы остановлены до пополнения баланса.</string>
+    <string name="compute_storage_move_files">Эти файлы доступны только для чтения. Чтобы перенести их на локальные острова хранения, выполните команду %1$s на компьютере.</string>
     <string name="compute_window_all">За всё время</string>
     <string name="compute_window_days">%1$s – %2$s, дни по UTC</string>
     <string name="compute_window_local">С %1$s по %2$s по вашему времени</string>
@@ -3108,6 +3109,12 @@
         <item quantity="few">%1$d поиска</item>
         <item quantity="many">%1$d поисков</item>
         <item quantity="other">%1$d поиска</item>
+    </plurals>
+    <plurals name="compute_storage_delete_days">
+        <item quantity="one">Файлы на сервере будут удалены через %1$d день.</item>
+        <item quantity="few">Файлы на сервере будут удалены через %1$d дня.</item>
+        <item quantity="many">Файлы на сервере будут удалены через %1$d дней.</item>
+        <item quantity="other">Файлы на сервере будут удалены через %1$d дня.</item>
     </plurals>
     <plurals name="connected_provider_count">
         <item quantity="one">Подключено к %1$d провайдеру</item>

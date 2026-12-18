@@ -12,6 +12,29 @@ import org.junit.Test
 class ComputeJsonTest {
 
     @Test
+    fun onlyTheCurrentSdkWarningOffersTheWizardAndAvailableCredit() {
+        val deadline = 1_800_000_000_000L
+        val json = """{
+            "balance_nano_usd":0,"available_nano_usd":0,"state":"suspended","may_buy":true,"sales_open":true,
+            "storage_warning":{"delete_time_ms":$deadline,"days_left":7,"move_to_islands":true,"add_credit":true}
+        }"""
+        fun warning(source: String, now: Long = deadline - 600_000_000L): ComputeStorageWarning? =
+            (ComputeJson.accountAt(source, now) as ComputeRead.Ok).value.storageWarning
+
+        assertEquals(ComputeStorageWarning(deadline, 7, true), warning(json))
+        assertEquals(ComputeStorageWarning(deadline, 7, false), warning(json.replace("\"sales_open\":true", "\"sales_open\":false")))
+        assertEquals(ComputeStorageWarning(deadline, 7, false), warning(json.replace("\"add_credit\":true", "\"add_credit\":false")))
+        assertNull(warning(json, deadline))
+        assertNull(warning(json.replace("suspended", "active")))
+        assertNull(warning(json.replace("\"may_buy\":true", "\"may_buy\":false")))
+        assertNull(warning(json.replace("\"move_to_islands\":true", "\"move_to_islands\":false")))
+        assertNull(warning(json.replace("\"days_left\":7", "\"days_left\":0")))
+        assertNull(warning(json.replace("storage_warning", "unrecognized")))
+        assertNull(warning("""{"balance_nano_usd":0,"available_nano_usd":0,"state":"suspended",
+            "may_buy":true,"sales_open":true,"storage_delete_time_ms":$deadline}"""))
+    }
+
+    @Test
     fun theBalanceReadsItsAmountsStateAndAutoRenew() {
         val json = """{
             "available_nano_usd":11900000000,"held_nano_usd":500000000,"balance_nano_usd":12400000000,

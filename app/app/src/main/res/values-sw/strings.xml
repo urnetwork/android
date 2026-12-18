@@ -938,6 +938,7 @@
     <string name="compute_state_grace">Salio limeisha: maombi mapya ya modeli na utafutaji yanakataliwa, na enclave zinazoendeshwa zinasimama polepole.</string>
     <string name="compute_state_low">Salio liko chini.</string>
     <string name="compute_state_suspended">Kompyuta imesimamishwa: modeli za mbali zinakataliwa na enclave zimesimamishwa hadi salio liongezwe.</string>
+    <string name="compute_storage_move_files">Faili hizi ni za kusoma tu. Ili kuzihamishia kwenye visiwa vya hifadhi vya ndani, endesha amri ya %1$s kwenye kompyuta yako.</string>
     <string name="compute_window_all">Tangu mwanzo</string>
     <string name="compute_window_days">%1$s – %2$s, siku za UTC</string>
     <string name="compute_window_local">%1$s hadi %2$s kwa saa yako</string>
@@ -3054,6 +3055,10 @@
     <plurals name="compute_searches">
         <item quantity="one">utafutaji %1$d</item>
         <item quantity="other">utafutaji %1$d</item>
+    </plurals>
+    <plurals name="compute_storage_delete_days">
+        <item quantity="one">Faili zilizohifadhiwa kwenye seva zitafutwa baada ya siku %1$d.</item>
+        <item quantity="other">Faili zilizohifadhiwa kwenye seva zitafutwa baada ya siku %1$d.</item>
     </plurals>
     <plurals name="connected_provider_count">
         <item quantity="one">Imeunganishwa na mtoa huduma %1$d</item>

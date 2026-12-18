@@ -938,6 +938,7 @@
     <string name="compute_state_grace">余额已用完：新的模型调用和搜索会被拒绝，运行中的隔离区将逐步停止。</string>
     <string name="compute_state_low">余额不足。</string>
     <string name="compute_state_suspended">计算已暂停：在充值之前，远程模型会被拒绝，隔离区也会停止。</string>
+    <string name="compute_storage_move_files">这些文件是只读的。若要将其移至本地存储孤岛，请在电脑上运行 %1$s。</string>
     <string name="compute_window_all">全部时间</string>
     <string name="compute_window_days">%1$s – %2$s（UTC 日期）</string>
     <string name="compute_window_local">当地时间 %1$s 至 %2$s</string>
@@ -3027,6 +3028,9 @@
     </plurals>
     <plurals name="compute_searches">
         <item quantity="other">%1$d 次搜索</item>
+    </plurals>
+    <plurals name="compute_storage_delete_days">
+        <item quantity="other">托管文件将在 %1$d 天后删除。</item>
     </plurals>
     <plurals name="connected_provider_count">
         <item quantity="other">已连接到 %1$d 个提供商</item>

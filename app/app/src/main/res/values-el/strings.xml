@@ -938,6 +938,7 @@
     <string name="compute_state_grace">Το υπόλοιπο εξαντλήθηκε: νέες κλήσεις μοντέλων και αναζητήσεις απορρίπτονται και τα ενεργά enclaves σταματούν σταδιακά.</string>
     <string name="compute_state_low">Το υπόλοιπο είναι χαμηλό.</string>
     <string name="compute_state_suspended">Η υπολογιστική ισχύς έχει ανασταλεί: τα απομακρυσμένα μοντέλα απορρίπτονται και τα enclaves σταματούν μέχρι να προστεθεί πίστωση.</string>
+    <string name="compute_storage_move_files">Τα αρχεία είναι μόνο για ανάγνωση. Για να τα μεταφέρετε σε τοπικές νησίδες αποθήκευσης, εκτελέστε την εντολή %1$s στον υπολογιστή σας.</string>
     <string name="compute_window_all">Συνολικά</string>
     <string name="compute_window_days">%1$s – %2$s, ημέρες UTC</string>
     <string name="compute_window_local">%1$s έως %2$s στην ώρα σας</string>
@@ -3054,6 +3055,10 @@
     <plurals name="compute_searches">
         <item quantity="one">%1$d αναζήτηση</item>
         <item quantity="other">%1$d αναζητήσεις</item>
+    </plurals>
+    <plurals name="compute_storage_delete_days">
+        <item quantity="one">Τα φιλοξενούμενα αρχεία θα διαγραφούν σε %1$d ημέρα.</item>
+        <item quantity="other">Τα φιλοξενούμενα αρχεία θα διαγραφούν σε %1$d ημέρες.</item>
     </plurals>
     <plurals name="connected_provider_count">
         <item quantity="one">Συνδεδεμένο με %1$d πάροχο</item>

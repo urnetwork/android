@@ -938,6 +938,7 @@
     <string name="compute_state_grace">잔액이 소진되었습니다. 새 모델 호출과 검색은 거부되고 실행 중인 엔클레이브는 점차 중지됩니다.</string>
     <string name="compute_state_low">잔액이 부족합니다.</string>
     <string name="compute_state_suspended">컴퓨팅이 일시 중지되었습니다. 크레딧을 추가할 때까지 원격 모델은 거부되고 엔클레이브는 중지됩니다.</string>
+    <string name="compute_storage_move_files">이 파일은 읽기 전용입니다. 독립 로컬 저장소로 옮기려면 컴퓨터에서 %1$s 명령을 실행하세요.</string>
     <string name="compute_window_all">전체 기간</string>
     <string name="compute_window_days">%1$s – %2$s, UTC 기준</string>
     <string name="compute_window_local">현지 시간 %1$s – %2$s</string>
@@ -3027,6 +3028,9 @@
     </plurals>
     <plurals name="compute_searches">
         <item quantity="other">검색 %1$d회</item>
+    </plurals>
+    <plurals name="compute_storage_delete_days">
+        <item quantity="other">호스팅된 파일은 %1$d일 후 삭제됩니다.</item>
     </plurals>
     <plurals name="connected_provider_count">
         <item quantity="other">%1$d개의 제공업체에 연결됨</item>

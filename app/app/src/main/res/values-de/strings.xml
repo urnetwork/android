@@ -938,6 +938,7 @@
     <string name="compute_state_grace">Das Guthaben ist aufgebraucht: Neue Modellaufrufe und Suchen werden abgelehnt, laufende Enklaven fahren herunter.</string>
     <string name="compute_state_low">Das Guthaben ist niedrig.</string>
     <string name="compute_state_suspended">Compute ist ausgesetzt: Entfernte Modelle werden abgelehnt und Enklaven gestoppt, bis Guthaben aufgeladen wird.</string>
+    <string name="compute_storage_move_files">Diese Dateien sind schreibgeschützt. Führe auf deinem Computer %1$s aus, um sie auf lokale Speicherinseln zu verschieben.</string>
     <string name="compute_window_all">Gesamt</string>
     <string name="compute_window_days">%1$s – %2$s, Tage in UTC</string>
     <string name="compute_window_local">%1$s bis %2$s deiner Zeit</string>
@@ -3054,6 +3055,10 @@
     <plurals name="compute_searches">
         <item quantity="one">%1$d Suche</item>
         <item quantity="other">%1$d Suchen</item>
+    </plurals>
+    <plurals name="compute_storage_delete_days">
+        <item quantity="one">Die gehosteten Dateien werden in %1$d Tag gelöscht.</item>
+        <item quantity="other">Die gehosteten Dateien werden in %1$d Tagen gelöscht.</item>
     </plurals>
     <plurals name="connected_provider_count">
         <item quantity="one">Mit %1$d Anbieter verbunden</item>

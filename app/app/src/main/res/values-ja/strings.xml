@@ -938,6 +938,7 @@
     <string name="compute_state_grace">残高がなくなりました。新しいモデル呼び出しと検索は拒否され、実行中のエンクレーブは順に停止します。</string>
     <string name="compute_state_low">残高が少なくなっています。</string>
     <string name="compute_state_suspended">コンピュートは停止中です。クレジットが追加されるまで、リモートモデルは拒否され、エンクレーブは停止します。</string>
+    <string name="compute_storage_move_files">これらのファイルは読み取り専用です。独立したローカルストレージに移動するには、パソコンで %1$s を実行してください。</string>
     <string name="compute_window_all">全期間</string>
     <string name="compute_window_days">%1$s～%2$s（UTC の日付）</string>
     <string name="compute_window_local">現地時間 %1$s～%2$s</string>
@@ -3027,6 +3028,9 @@
     </plurals>
     <plurals name="compute_searches">
         <item quantity="other">%1$d 回の検索</item>
+    </plurals>
+    <plurals name="compute_storage_delete_days">
+        <item quantity="other">ホストされているファイルはあと %1$d 日で削除されます。</item>
     </plurals>
     <plurals name="connected_provider_count">
         <item quantity="other">%1$d プロバイダーに接続済み</item>

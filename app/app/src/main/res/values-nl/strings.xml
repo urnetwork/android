@@ -938,6 +938,7 @@
     <string name="compute_state_grace">Het saldo is op: nieuwe modelaanroepen en zoekopdrachten worden geweigerd en draaiende enclaves bouwen af.</string>
     <string name="compute_state_low">Het saldo is laag.</string>
     <string name="compute_state_suspended">Compute is opgeschort: externe modellen worden geweigerd en enclaves gestopt tot er tegoed bijkomt.</string>
+    <string name="compute_storage_move_files">Deze bestanden zijn alleen-lezen. Voer %1$s uit op je computer om ze naar lokale opslageilanden te verplaatsen.</string>
     <string name="compute_window_all">Altijd</string>
     <string name="compute_window_days">%1$s – %2$s, UTC-dagen</string>
     <string name="compute_window_local">%1$s tot %2$s jouw tijd</string>
@@ -3054,6 +3055,10 @@
     <plurals name="compute_searches">
         <item quantity="one">%1$d zoekopdracht</item>
         <item quantity="other">%1$d zoekopdrachten</item>
+    </plurals>
+    <plurals name="compute_storage_delete_days">
+        <item quantity="one">De gehoste bestanden worden over %1$d dag verwijderd.</item>
+        <item quantity="other">De gehoste bestanden worden over %1$d dagen verwijderd.</item>
     </plurals>
     <plurals name="connected_provider_count">
         <item quantity="one">Verbonden met %1$d provider</item>

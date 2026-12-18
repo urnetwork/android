@@ -938,6 +938,7 @@
     <string name="compute_state_grace">Zůstatek došel: nová volání modelů a vyhledávání se odmítají a běžící enklávy se postupně zastavují.</string>
     <string name="compute_state_low">Zůstatek je nízký.</string>
     <string name="compute_state_suspended">Výpočty jsou pozastaveny: vzdálené modely se odmítají a enklávy stojí, dokud nepřidáte kredit.</string>
+    <string name="compute_storage_move_files">Tyto soubory jsou jen pro čtení. Na místní ostrovy úložiště je přesunete příkazem %1$s v počítači.</string>
     <string name="compute_window_all">Celkem</string>
     <string name="compute_window_days">%1$s – %2$s, dny v UTC</string>
     <string name="compute_window_local">%1$s až %2$s ve vašem čase</string>
@@ -3108,6 +3109,12 @@
         <item quantity="few">%1$d vyhledávání</item>
         <item quantity="many">%1$d vyhledávání</item>
         <item quantity="other">%1$d vyhledávání</item>
+    </plurals>
+    <plurals name="compute_storage_delete_days">
+        <item quantity="one">Hostované soubory budou za %1$d den smazány.</item>
+        <item quantity="few">Hostované soubory budou za %1$d dny smazány.</item>
+        <item quantity="many">Hostované soubory budou za %1$d dne smazány.</item>
+        <item quantity="other">Hostované soubory budou za %1$d dní smazány.</item>
     </plurals>
     <plurals name="connected_provider_count">
         <item quantity="one">Připojení k %1$d poskytovateli</item>

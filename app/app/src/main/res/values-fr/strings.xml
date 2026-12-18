@@ -938,6 +938,7 @@
     <string name="compute_state_grace">Le solde est épuisé : les nouveaux appels de modèles et les recherches sont refusés, et les enclaves en cours s’arrêtent peu à peu.</string>
     <string name="compute_state_low">Le solde est bas.</string>
     <string name="compute_state_suspended">Le calcul est suspendu : les modèles distants sont refusés et les enclaves arrêtées jusqu’à l’ajout de crédit.</string>
+    <string name="compute_storage_move_files">Ces fichiers sont en lecture seule. Pour les déplacer vers des îlots de stockage locaux, exécutez %1$s sur votre ordinateur.</string>
     <string name="compute_window_all">Depuis le début</string>
     <string name="compute_window_days">%1$s – %2$s, jours UTC</string>
     <string name="compute_window_local">De %1$s à %2$s, heure locale</string>
@@ -3054,6 +3055,10 @@
     <plurals name="compute_searches">
         <item quantity="one">%1$d recherche</item>
         <item quantity="other">%1$d recherches</item>
+    </plurals>
+    <plurals name="compute_storage_delete_days">
+        <item quantity="one">Les fichiers hébergés seront supprimés dans %1$d jour.</item>
+        <item quantity="other">Les fichiers hébergés seront supprimés dans %1$d jours.</item>
     </plurals>
     <plurals name="connected_provider_count">
         <item quantity="one">Connecté à %1$d fournisseur</item>

@@ -100,6 +100,53 @@ class ComputeScreenModelTest {
     }
 
     @Test
+    fun billingWarningsDisappearDuringRefreshAndNeverStartAnAct() {
+        val compute = FakeCompute()
+        val warning = ComputeStorageWarning(1_800_000_000_000L, 7, false)
+        val suspended = account(salesOpen = false).copy(state = ComputeAccountState.SUSPENDED, storageWarning = warning)
+        ready(compute, suspended)
+        assertEquals(ComputePart.Ready(suspended), model.ui.account)
+        assertNull(model.ui.sheet)
+        assertNull(model.ui.openUrl)
+
+        model.balanceChanged()
+        assertEquals(ComputePart.Ready(suspended.copy(storageWarning = null)), model.ui.account)
+        // A later event overtakes the pending reply, which cannot restore the old warning.
+        model.balanceChanged()
+        compute.answer("balance", ComputeRead.Ok(suspended))
+        drain()
+        assertEquals(ComputePart.Ready(suspended.copy(storageWarning = null)), model.ui.account)
+        compute.answer("balance", ComputeRead.Ok(account()))
+        drain()
+        assertEquals(ComputePart.Ready(account()), model.ui.account)
+        assertEquals(listOf("balance", "balance"), compute.calls)
+        assertNull(model.ui.sheet)
+        assertNull(model.ui.openUrl)
+    }
+
+    @Test
+    fun anOldDevicesBillingWarningCannotFollowAnAccountChange() {
+        val first = FakeCompute()
+        val second = FakeCompute()
+        val suspended = account().copy(
+            state = ComputeAccountState.SUSPENDED,
+            storageWarning = ComputeStorageWarning(1_800_000_000_000L, 1, true),
+        )
+        ready(first, suspended)
+        model.balanceChanged()
+        model.setTarget(SidecarHostState.Online, second)
+        first.answer("balance", ComputeRead.Ok(suspended))
+        drain()
+        assertEquals(ComputePart.Loading, model.ui.account)
+        second.answer("balance", ComputeRead.Ok(account(mayBuy = false)))
+        drain()
+        assertEquals(ComputePart.Ready(account(mayBuy = false)), model.ui.account)
+        assertEquals(listOf("balance", "spend:model", "spend:agent", "terms"), second.calls)
+        assertNull(model.ui.openUrl)
+        assertNull(model.ui.sheet)
+    }
+
+    @Test
     fun readsEverythingOnlyWhileItShowsAndAgainAtEachAppearance() {
         val compute = FakeCompute()
         model.setTarget(SidecarHostState.Online, compute)

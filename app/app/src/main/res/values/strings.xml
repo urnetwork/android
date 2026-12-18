@@ -944,6 +944,7 @@
     <string name="compute_state_grace">The balance ran out: new model calls and searches are refused, and running enclaves wind down.</string>
     <string name="compute_state_low">The balance is low.</string>
     <string name="compute_state_suspended">Compute is suspended: remote models are refused and enclaves stopped until credit is added.</string>
+    <string name="compute_storage_move_files">These files are read-only. To move them to local storage islands, run %1$s on your computer.</string>
     <string name="compute_window_all">All time</string>
     <string name="compute_window_days">%1$s – %2$s, UTC days</string>
     <string name="compute_window_local">%1$s to %2$s your time</string>
@@ -3087,6 +3088,10 @@
     <plurals name="compute_searches">
         <item quantity="one">%1$d search</item>
         <item quantity="other">%1$d searches</item>
+    </plurals>
+    <plurals name="compute_storage_delete_days">
+        <item quantity="one">Hosted files will be deleted in %1$d day.</item>
+        <item quantity="other">Hosted files will be deleted in %1$d days.</item>
     </plurals>
     <plurals name="connected_provider_count">
         <item quantity="one">Connected to %1$d provider</item>

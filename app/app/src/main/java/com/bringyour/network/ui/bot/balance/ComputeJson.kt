@@ -32,18 +32,27 @@ internal object ComputeJson {
         message?.substringAfter(REFUSED_PREFIX, "")?.trim()?.takeIf { it.isNotEmpty() }
 
     /** Balance(): the two amounts as the balance card reads them, whole integers or no answer, and the rest. */
-    fun account(json: String): ComputeRead<ComputeAccount> {
+    fun account(json: String): ComputeRead<ComputeAccount> = accountAt(json, System.currentTimeMillis())
+
+    /** A deadline alone cannot select a billing contact. Only draw the
+     * SDK's current choice, and drop a deadline that elapsed in transit. */
+    fun accountAt(json: String, nowMs: Long): ComputeRead<ComputeAccount> {
         refusal(json)?.let { return ComputeRead.Refused(it) }
         val amounts = readComputeBalance(json) ?: return ComputeRead.Failed("")
         val read = runCatching { SidecarJson.decodeFromString<BalanceJson>(json) }.getOrNull()
             ?: return ComputeRead.Failed("")
+        val state = accountState(read.state)
+        val warning = read.storageWarning?.takeIf {
+            state == ComputeAccountState.SUSPENDED && read.mayBuy && it.moveToIslands &&
+                it.daysLeft > 0 && it.deleteTimeMs > nowMs
+        }
         return ComputeRead.Ok(
             ComputeAccount(
                 balanceNanoUsd = amounts.balanceNanoUsd,
                 availableNanoUsd = amounts.availableNanoUsd,
                 heldNanoUsd = read.heldNanoUsd,
                 promoNanoUsd = read.promoNanoUsd,
-                state = accountState(read.state),
+                state = state,
                 threshold = read.autoRenew?.threshold?.let {
                     ComputeThreshold(
                         on = it.on,
@@ -57,6 +66,9 @@ internal object ComputeJson {
                 mayBuy = read.mayBuy,
                 salesOpen = read.salesOpen,
                 atRiskEnclaveCount = read.atRiskEnclaveIds.size,
+                storageWarning = warning?.let {
+                    ComputeStorageWarning(it.deleteTimeMs, it.daysLeft, it.addCredit && read.salesOpen)
+                },
             ),
         )
     }
@@ -251,6 +263,14 @@ private data class MonthlyJson(val on: Boolean = false, val credits: Long = 0, v
 private data class AutoRenewJson(val threshold: ThresholdJson? = null, val monthly: MonthlyJson? = null)
 
 @Serializable
+private data class StorageWarningJson(
+    @SerialName("delete_time_ms") val deleteTimeMs: Long = 0,
+    @SerialName("days_left") val daysLeft: Int = 0,
+    @SerialName("add_credit") val addCredit: Boolean = false,
+    @SerialName("move_to_islands") val moveToIslands: Boolean = false,
+)
+
+@Serializable
 private data class BalanceJson(
     @SerialName("held_nano_usd") val heldNanoUsd: Long = 0,
     @SerialName("promo_nano_usd") val promoNanoUsd: Long = 0,
@@ -259,6 +279,7 @@ private data class BalanceJson(
     @SerialName("may_buy") val mayBuy: Boolean = false,
     @SerialName("sales_open") val salesOpen: Boolean = false,
     @SerialName("at_risk_enclave_ids") val atRiskEnclaveIds: List<String> = listOf(),
+    @SerialName("storage_warning") val storageWarning: StorageWarningJson? = null,
 )
 
 @Serializable
