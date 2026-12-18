@@ -143,12 +143,13 @@ internal fun StoragePairScreen(onBack: () -> Unit, onChooseStore: (() -> Unit)? 
                     }
                     for (row in state.pairings.filter { it.showAt(now) }) {
                         item {
+                            val canUnpair = state.permits(StoragePairAction.Unpair(row), now)
                             PairingCard(
                                 row = row,
                                 open = open,
                                 enabled = enabled,
                                 action = { model.pair(it) },
-                                askUnpair = { removing = row },
+                                askUnpair = if (canUnpair) ({ removing = row }) else null,
                             )
                         }
                     }
@@ -221,24 +222,27 @@ private fun PairingCard(
     open: Boolean,
     enabled: Boolean,
     action: (StoragePairAction) -> Unit,
-    askUnpair: () -> Unit,
+    askUnpair: (() -> Unit)?,
 ) {
     val label = pairingName(row.peer, row.peerId)
     StorageCard {
         Text(label, style = MaterialTheme.typography.titleMedium)
         when {
-            row.needsUnpair() -> {
-                Text(stringResource(R.string.storage_pair_ended))
-                PairButton(stringResource(R.string.storage_pair_unpair), enabled, askUnpair)
-            }
             row.handOffPending -> Text(stringResource(R.string.storage_pair_wait))
             row.state == "paired" -> {
                 Text(stringResource(R.string.storage_pair_paired))
-                TextButton(onClick = askUnpair, enabled = enabled) {
-                    Text(stringResource(R.string.storage_pair_unpair))
+                if (askUnpair != null) {
+                    TextButton(onClick = askUnpair, enabled = enabled) {
+                        Text(stringResource(R.string.storage_pair_unpair))
+                    }
                 }
             }
-            row.state == "ended" || !open -> Text(stringResource(R.string.storage_pair_ended))
+            row.state == "ended" || row.needsUnpair() || !open -> {
+                Text(stringResource(R.string.storage_pair_ended))
+                if (askUnpair != null) {
+                    PairButton(stringResource(R.string.storage_pair_unpair), enabled, askUnpair)
+                }
+            }
             row.state == "incoming" -> {
                 Text(stringResource(R.string.storage_pair_wants, label))
                 PairButton(stringResource(R.string.storage_pair_start), enabled) {
