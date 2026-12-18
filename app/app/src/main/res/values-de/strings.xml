@@ -2128,6 +2128,7 @@
     <string name="programs_add">Zu Programmen hinzufügen</string>
     <string name="programs_allow_history">Editor darf Verlauf lesen</string>
     <string name="programs_catch">Nach Offlinezeit nachholen (Min.)</string>
+    <string name="programs_choose_plan_model">%1$s im Rahmen meines Abos für %2$s in %3$s verwenden</string>
     <string name="programs_day">Tag</string>
     <string name="programs_deadline">Frist</string>
     <string name="programs_derived">Aus einem anderen Programm</string>

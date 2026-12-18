@@ -2128,6 +2128,7 @@
     <string name="programs_add">افزودن به برنامه‌ها</string>
     <string name="programs_allow_history">به ویرایشگر اجازه خواندن سابقه بدهید</string>
     <string name="programs_catch">جبران پس از قطع ارتباط (دقیقه)</string>
+    <string name="programs_choose_plan_model">استفاده از %1$s برای %2$s در %3$s با طرح من</string>
     <string name="programs_day">روز</string>
     <string name="programs_deadline">مهلت</string>
     <string name="programs_derived">از برنامه‌ای دیگر</string>

@@ -2128,6 +2128,7 @@
     <string name="programs_add">Programlara ekle</string>
     <string name="programs_allow_history">Düzenleyicinin geçmişi okumasına izin ver</string>
     <string name="programs_catch">Çevrimdışı kaldıktan sonra telafi (dk.)</string>
+    <string name="programs_choose_plan_model">%3$s içinde %2$s için %1$s modelini kendi planımla kullan</string>
     <string name="programs_day">Gün</string>
     <string name="programs_deadline">Son tarih</string>
     <string name="programs_derived">Başka bir programdan</string>

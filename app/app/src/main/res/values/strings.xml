@@ -2147,6 +2147,7 @@
     <string name="programs_add">Add to programs</string>
     <string name="programs_allow_history">Let the editor read history</string>
     <string name="programs_catch">Catch up after offline time (min)</string>
+    <string name="programs_choose_plan_model">Use %1$s for %2$s in %3$s with my plan</string>
     <string name="programs_day">Day</string>
     <string name="programs_deadline">Deadline</string>
     <string name="programs_derived">From another program</string>

@@ -2128,6 +2128,7 @@
     <string name="programs_add">Ajouter aux programmes</string>
     <string name="programs_allow_history">Autoriser l’éditeur à lire l’historique</string>
     <string name="programs_catch">Rattrapage après déconnexion (min)</string>
+    <string name="programs_choose_plan_model">Utiliser %1$s pour %2$s dans %3$s avec mon abonnement</string>
     <string name="programs_day">Jour</string>
     <string name="programs_deadline">Délai</string>
     <string name="programs_derived">D’un autre programme</string>

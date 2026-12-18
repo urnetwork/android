@@ -2128,6 +2128,7 @@
     <string name="programs_add">Προσθήκη στα προγράμματα</string>
     <string name="programs_allow_history">Να διαβάζει ο επεξεργαστής το ιστορικό</string>
     <string name="programs_catch">Αναπλήρωση μετά την αποσύνδεση (λεπτά)</string>
+    <string name="programs_choose_plan_model">Χρήση του %1$s για τον %2$s στο %3$s με το πρόγραμμά μου</string>
     <string name="programs_day">Ημέρα</string>
     <string name="programs_deadline">Προθεσμία</string>
     <string name="programs_derived">Από άλλο πρόγραμμα</string>

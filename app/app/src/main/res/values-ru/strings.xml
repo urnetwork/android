@@ -2128,6 +2128,7 @@
     <string name="programs_add">Добавить в программы</string>
     <string name="programs_allow_history">Разрешить редактору читать историю</string>
     <string name="programs_catch">Наверстать после отключения (мин)</string>
+    <string name="programs_choose_plan_model">Использовать %1$s для %2$s в %3$s по моей подписке</string>
     <string name="programs_day">День</string>
     <string name="programs_deadline">Крайний срок</string>
     <string name="programs_derived">Из другой программы</string>

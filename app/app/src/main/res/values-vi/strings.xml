@@ -2128,6 +2128,7 @@
     <string name="programs_add">Thêm vào chương trình</string>
     <string name="programs_allow_history">Cho phép trình chỉnh sửa đọc lịch sử</string>
     <string name="programs_catch">Chạy bù sau khi ngoại tuyến (phút)</string>
+    <string name="programs_choose_plan_model">Dùng %1$s cho %2$s trong %3$s với gói của tôi</string>
     <string name="programs_day">Ngày</string>
     <string name="programs_deadline">Thời hạn</string>
     <string name="programs_derived">Từ chương trình khác</string>

@@ -2128,6 +2128,7 @@
     <string name="programs_add">プログラムに追加</string>
     <string name="programs_allow_history">エディタに履歴の読み取りを許可</string>
     <string name="programs_catch">オフライン後の実行猶予（分）</string>
+    <string name="programs_choose_plan_model">自分のプランで %3$s の %2$s に %1$s を使用</string>
     <string name="programs_day">日</string>
     <string name="programs_deadline">締め切り</string>
     <string name="programs_derived">別のプログラムから</string>

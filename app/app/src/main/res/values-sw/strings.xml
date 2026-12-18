@@ -2128,6 +2128,7 @@
     <string name="programs_add">Ongeza kwenye programu</string>
     <string name="programs_allow_history">Ruhusu kihariri kusoma historia</string>
     <string name="programs_catch">Fidia baada ya kukosa mtandao (dakika)</string>
+    <string name="programs_choose_plan_model">Tumia %1$s kwa %2$s katika %3$s kwenye mpango wangu</string>
     <string name="programs_day">Siku</string>
     <string name="programs_deadline">Kikomo cha muda</string>
     <string name="programs_derived">Kutoka programu nyingine</string>

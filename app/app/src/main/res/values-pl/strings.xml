@@ -2128,6 +2128,7 @@
     <string name="programs_add">Dodaj do programów</string>
     <string name="programs_allow_history">Pozwól edytorowi czytać historię</string>
     <string name="programs_catch">Nadrób po rozłączeniu (min)</string>
+    <string name="programs_choose_plan_model">Użyj modelu %1$s dla agenta %2$s w programie %3$s w ramach mojego planu</string>
     <string name="programs_day">Dzień</string>
     <string name="programs_deadline">Termin</string>
     <string name="programs_derived">Z innego programu</string>

@@ -2128,6 +2128,7 @@
     <string name="programs_add">添加到程序</string>
     <string name="programs_allow_history">允许编辑器读取历史记录</string>
     <string name="programs_catch">离线后补运行（分钟）</string>
+    <string name="programs_choose_plan_model">使用我的套餐为 %3$s 中的 %2$s 选用 %1$s</string>
     <string name="programs_day">日</string>
     <string name="programs_deadline">截止时间</string>
     <string name="programs_derived">来自其他程序</string>

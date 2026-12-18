@@ -2128,6 +2128,7 @@
     <string name="programs_add">إضافة إلى البرامج</string>
     <string name="programs_allow_history">السماح للمحرر بقراءة السجل</string>
     <string name="programs_catch">التعويض بعد انقطاع الاتصال (دقيقة)</string>
+    <string name="programs_choose_plan_model">استخدام %1$s للوكيل %2$s في %3$s ضمن خطتي</string>
     <string name="programs_day">اليوم</string>
     <string name="programs_deadline">الموعد النهائي</string>
     <string name="programs_derived">من برنامج آخر</string>
