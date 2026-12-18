@@ -100,7 +100,7 @@ class BotRunWiringTest {
         assertEquals(22, catalogs.size)
         val used = uses("string")
         val own = used.filter { it.startsWith("bot_run_") }
-        assertEquals(70, own.size)
+        assertEquals(72, own.size)
         // the session's Work: its bar, its plan cards and T25
         val work = used.filter { it.startsWith("bot_work_") }
         assertEquals(31, work.size)
@@ -111,7 +111,7 @@ class BotRunWiringTest {
         assertEquals(
             setOf(
                 "back", "bot_programs_title", "bot_sessions_title", "cancel", "collapsed", "expanded", "models_title", "no",
-                "send", "support_agents", "try_again", "yes",
+                "close", "off", "on", "send", "settings", "support_agents", "try_again", "yes",
             ),
             used - own.toSet() - work.toSet() - harness.toSet(),
         )
