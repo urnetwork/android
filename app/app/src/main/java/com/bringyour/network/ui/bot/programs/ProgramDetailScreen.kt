@@ -73,13 +73,13 @@ internal fun ProgramTemplateOrigin(origin: String) {
 @Composable
 internal fun ProgramSource(row: ProgramRow) {
     row.templateOrigin?.let { ProgramTemplateOrigin(it) }
-    val title = when (row.kind) {
+    val sourceResId = when (row.kind) {
         "prompt" -> R.string.programs_prompt
         "derived" -> R.string.programs_derived
         "imported", "import" -> R.string.programs_imported
         else -> return
     }
-    ProgramsQuiet(listOfNotNull(stringResource(title), row.source).joinToString(" · "))
+    ProgramsQuiet(listOfNotNull(stringResource(sourceResId), row.source).joinToString(" · "))
 }
 
 @Composable
