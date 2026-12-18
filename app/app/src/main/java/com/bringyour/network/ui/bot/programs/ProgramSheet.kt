@@ -142,7 +142,8 @@ internal fun ProgramSheet(
                             value = text,
                             onValueChange = { dueText = it },
                             singleLine = true,
-                            label = { Text("YYYY-MM-DD HH:mm · $zone") },
+                            label = { Text(stringResource(R.string.bot_deadline_datetime, zone.id)) },
+                            placeholder = { Text("2030-01-01 12:00") },
                         )
                         due = botDeadlineDate(text, zone)
                         ready = ready && due?.let(programs::canStartBy) == true
