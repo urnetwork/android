@@ -350,6 +350,7 @@
     <string name="bot_agents_you">Siz</string>
     <string name="bot_deadline_cpu">%2$d ana makinede CPU %1$d%%</string>
     <string name="bot_deadline_cut">%1$s sonraya bırakıldı</string>
+    <string name="bot_deadline_datetime">Tarih ve saat (%1$s)</string>
     <string name="bot_deadline_default">Varsayılan süre</string>
     <string name="bot_deadline_delivered">%1$s tarihinde teslim edildi</string>
     <string name="bot_deadline_due">Son tarih %1$s</string>
@@ -358,14 +359,17 @@
     <string name="bot_deadline_first">İlk aşama</string>
     <string name="bot_deadline_later">Daha sonra</string>
     <string name="bot_deadline_maximum">Aracının önerebileceği en uzun süre</string>
+    <string name="bot_deadline_memory">RAM %1$s / %2$s</string>
     <string name="bot_deadline_move_back">Geri taşı</string>
     <string name="bot_deadline_none">Son tarih yok</string>
     <string name="bot_deadline_notify">İlk aşama hazır olduğunda bildir</string>
     <string name="bot_deadline_overdue">%1$s gecikti</string>
+    <string name="bot_deadline_processor">İşlemci %%%1$d</string>
     <string name="bot_deadline_ready">İlk aşama hazır</string>
     <string name="bot_deadline_reviewed">İncelendi</string>
     <string name="bot_deadline_skeleton">Temel yapı çalışıyor</string>
     <string name="bot_deadline_stop">Şimdi durdur</string>
+    <string name="bot_deadline_storage">Depolama %1$s / %2$s</string>
     <string name="bot_deadline_tried">Denendi, saklanmadı</string>
     <string name="bot_harness_measured">Ölçüldü</string>
     <string name="bot_harness_strength_explanation">Küçük modeller için daha fazla, güçlü modeller için daha az yapı.</string>

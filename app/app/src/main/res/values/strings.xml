@@ -353,6 +353,7 @@
     <string name="bot_agents_you">You</string>
     <string name="bot_deadline_cpu">CPU %1$d%% on %2$d hosts</string>
     <string name="bot_deadline_cut">Cut %1$s → later</string>
+    <string name="bot_deadline_datetime">Date and time (%1$s)</string>
     <string name="bot_deadline_default">Default deadline</string>
     <string name="bot_deadline_delivered">Delivered at %1$s</string>
     <string name="bot_deadline_due">Due %1$s</string>
@@ -361,14 +362,17 @@
     <string name="bot_deadline_first">First pass</string>
     <string name="bot_deadline_later">Later</string>
     <string name="bot_deadline_maximum">Longest deadline an agent may propose</string>
+    <string name="bot_deadline_memory">RAM %1$s / %2$s</string>
     <string name="bot_deadline_move_back">Move back</string>
     <string name="bot_deadline_none">No deadline</string>
     <string name="bot_deadline_notify">Tell me when the first pass is ready</string>
     <string name="bot_deadline_overdue">Overdue %1$s</string>
+    <string name="bot_deadline_processor">CPU %1$d%%</string>
     <string name="bot_deadline_ready">First pass ready</string>
     <string name="bot_deadline_reviewed">Reviewed</string>
     <string name="bot_deadline_skeleton">Skeleton working</string>
     <string name="bot_deadline_stop">Stop now</string>
+    <string name="bot_deadline_storage">Storage %1$s / %2$s</string>
     <string name="bot_deadline_tried">Tried, not kept</string>
     <string name="bot_harness_measured">Measured</string>
     <string name="bot_harness_strength_explanation">More structure for smaller models, less for strong ones.</string>
