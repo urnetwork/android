@@ -446,9 +446,22 @@ func TestBittensorKeyCardLeadsAndBackUpFirstOpensTheKey(t *testing.T) {
 		// a key replaces the payout wallet only behind its warning
 		"if (pendingReplacement != null) {\n        BittensorKeyReplaceDialog(",
 	)
-	nav := bittensorKeyRead(t, bittensorKeySourceRoot+"/ui/MainNavHost.kt")
+	// The reminder goes through the same shell dispatcher under both tab sets.
+	tabs := bittensorKeyCode(bittensorKeyRead(t, bittensorKeySourceRoot+"/ui/shell/TopLevelTabs.kt"))
+	landing := bittensorKeyBlock(t, tabs, "fun linkLanding(")
+	keyRoute := bittensorKeyBlock(t, landing, "if (route == QuickConnectActivity.ROUTE_EARNINGS_KEY) {")
+	bittensorKeyContainsAll(t, "the reminder route", keyRoute, "return LinkLanding.EarningsKey")
+	nav := bittensorKeyCode(bittensorKeyRead(t, bittensorKeySourceRoot+"/ui/MainNavHost.kt"))
+	widget := bittensorKeyBlock(t, nav, "LaunchedEffect(widgetRoute) {")
+	bittensorKeyContainsAll(t, "the widget route", widget,
+		"val route = widgetRoute ?: return@LaunchedEffect",
+		"openLinkLanding(linkLanding(route, gateOpen = sidecarShell))",
+	)
+	dispatch := bittensorKeyBlock(t, nav, "val openLinkLanding:")
+	bittensorKeyContainsAll(t, "the key landing", dispatch,
+		"LinkLanding.EarningsKey -> BittensorKeyScreenRequests.request()",
+	)
 	bittensorKeyContainsAll(t, "the nav host", nav,
-		"if (route == com.bringyour.network.QuickConnectActivity.ROUTE_EARNINGS_KEY) {\n            // the payout key's reminder, tapped: Earnings with its Key screen\n            BittensorKeyScreenRequests.request()",
 		"val pendingKeyScreenNavigation by BittensorKeyScreenRequests.navigation.collectAsState()",
 		"isGuest = isGuestNetwork,",
 	)
