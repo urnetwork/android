@@ -374,6 +374,11 @@
     <string name="bot_agents_too_long">Too long to send</string>
     <string name="bot_agents_unverified">Unverified</string>
     <string name="bot_agents_you">You</string>
+    <string name="bot_harness_measured">Measured</string>
+    <string name="bot_harness_strength_explanation">More structure for smaller models, less for strong ones.</string>
+    <string name="bot_harness_strong">Strong harness</string>
+    <string name="bot_harness_unmeasured">Not yet measured</string>
+    <string name="bot_harness_weak">Weak harness</string>
     <string name="bot_harnesses_create">Create remote harness</string>
     <string name="bot_harnesses_create_line">A harness in an enclave, on the machine and provider you choose, priced by the hour.</string>
     <string name="bot_harnesses_enclaves">Your enclaves</string>

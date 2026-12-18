@@ -331,6 +331,11 @@
     <string name="bot_agents_too_long">長すぎて送信できません</string>
     <string name="bot_agents_unverified">未確認</string>
     <string name="bot_agents_you">あなた</string>
+    <string name="bot_harness_measured">測定済み</string>
+    <string name="bot_harness_strength_explanation">小さなモデルには多くの枠組みを、強力なモデルには少なめの枠組みを適用します。</string>
+    <string name="bot_harness_strong">強いハーネス</string>
+    <string name="bot_harness_unmeasured">未測定</string>
+    <string name="bot_harness_weak">弱いハーネス</string>
     <string name="bot_harnesses_create">リモートハーネスを作成</string>
     <string name="bot_harnesses_create_line">選んだマシンとプロバイダーで動く、エンクレーブ内のハーネス。料金は時間単位です。</string>
     <string name="bot_harnesses_enclaves">エンクレーブ</string>

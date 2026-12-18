@@ -44,6 +44,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import com.bringyour.network.R
+import com.bringyour.network.ui.bot.BotHarnessStrength
 import com.bringyour.network.sidecar.SidecarHostState
 import com.bringyour.network.sidecar.sidecarStateWords
 import com.bringyour.network.sidecar.sidecarSurfaceShows
@@ -187,6 +188,12 @@ private fun BotAgentCardBody(card: BotAgentCardUi.Ready, nowMillis: Long, action
                 BotCardField(R.string.bot_agent_host, agent.host)
                 BotCardField(R.string.bot_agent_harness, agent.harness)
                 BotCardField(R.string.bot_agent_model, agent.model)
+                val recent = card.runs
+                if (recent is BotAgentsPart.Ready) {
+                    recent.value?.firstOrNull { it.open && it.strength.isNotEmpty() }?.let {
+                        BotHarnessStrength(it.strength)
+                    }
+                }
             }
         }
         // its IP, email address and public TLS names, and the program it belongs to: not the sdk's yet (AN-14)

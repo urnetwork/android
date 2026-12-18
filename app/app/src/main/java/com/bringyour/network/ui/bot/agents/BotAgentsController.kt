@@ -101,6 +101,7 @@ internal data class BotAgentRun(
     val nodeCount: Int,
     // open in this device's Harness now
     val open: Boolean,
+    val strength: String = "",
 )
 
 /** An agent's newest summary, or why there is none to show. */

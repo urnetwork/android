@@ -331,6 +331,11 @@
     <string name="bot_agents_too_long">Te lang om te verzenden</string>
     <string name="bot_agents_unverified">Niet geverifieerd</string>
     <string name="bot_agents_you">Jij</string>
+    <string name="bot_harness_measured">Gemeten</string>
+    <string name="bot_harness_strength_explanation">Meer structuur voor kleinere modellen, minder voor sterke.</string>
+    <string name="bot_harness_strong">Sterke uitvoeringsomgeving</string>
+    <string name="bot_harness_unmeasured">Nog niet gemeten</string>
+    <string name="bot_harness_weak">Zwakke uitvoeringsomgeving</string>
     <string name="bot_harnesses_create">Externe harness maken</string>
     <string name="bot_harnesses_create_line">Een harness in een enclave, op de machine en bij de provider die je kiest, met een uurprijs.</string>
     <string name="bot_harnesses_enclaves">Je enclaves</string>

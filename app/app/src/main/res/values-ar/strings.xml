@@ -331,6 +331,11 @@
     <string name="bot_agents_too_long">أطول من أن تُرسل</string>
     <string name="bot_agents_unverified">غير موثَّق</string>
     <string name="bot_agents_you">أنت</string>
+    <string name="bot_harness_measured">تم القياس</string>
+    <string name="bot_harness_strength_explanation">تنظيم أكثر للنماذج الصغيرة وأقل للنماذج القوية.</string>
+    <string name="bot_harness_strong">بيئة تشغيل قوية</string>
+    <string name="bot_harness_unmeasured">لم تُقَس بعد</string>
+    <string name="bot_harness_weak">بيئة تشغيل خفيفة</string>
     <string name="bot_harnesses_create">إنشاء أداة تشغيل بعيدة</string>
     <string name="bot_harnesses_create_line">أداة تشغيل داخل جيب آمن، على الجهاز والمزوّد اللذين تختارهما، بسعر بالساعة.</string>
     <string name="bot_harnesses_enclaves">جيوبك الآمنة</string>

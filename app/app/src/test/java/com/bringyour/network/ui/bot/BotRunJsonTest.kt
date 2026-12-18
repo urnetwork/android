@@ -29,6 +29,18 @@ class BotRunJsonTest {
     }
 
     @Test
+    fun theAgentKeepsItsStrengthWhenTheCatalogChanges() {
+        val run = BotRunJson.harnessAgents("""[{"agent":"a","model":"m","harness":"weak"}]""").single()
+        val catalog = BotRunJson.models(
+            """{}""",
+            """{"entries":[{"name":"m","harness":"strong","measured":true}]}""",
+        )
+        assertEquals("weak", run.strength)
+        assertEquals("strong", catalog.entries.single().strength)
+        assertEquals(true, catalog.entries.single().measured)
+    }
+
+    @Test
     fun theModelsAreTheSettingsWithTheCatalog() {
         val models = BotRunJson.models(
             """{"default":"chutes-qwen3.8-27b-medium","allow":["chutes-qwen3.8-27b-medium"],"tee_only":false,"harness":"","agents":[]}""",

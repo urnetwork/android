@@ -331,6 +331,11 @@
     <string name="bot_agents_too_long">Слишком длинное для отправки</string>
     <string name="bot_agents_unverified">Не подтверждено</string>
     <string name="bot_agents_you">Вы</string>
+    <string name="bot_harness_measured">Измерено</string>
+    <string name="bot_harness_strength_explanation">Больше структуры для небольших моделей, меньше для мощных.</string>
+    <string name="bot_harness_strong">Сильная среда выполнения</string>
+    <string name="bot_harness_unmeasured">Пока не измерено</string>
+    <string name="bot_harness_weak">Слабая среда выполнения</string>
     <string name="bot_harnesses_create">Создать удалённую оболочку</string>
     <string name="bot_harnesses_create_line">Оболочка в анклаве, на выбранной вами машине и у выбранного поставщика, с почасовой оплатой.</string>
     <string name="bot_harnesses_enclaves">Ваши анклавы</string>
