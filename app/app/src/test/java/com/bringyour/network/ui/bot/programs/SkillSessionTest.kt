@@ -203,4 +203,38 @@ class SkillSessionTest {
         assertTrue(source.writes.single().contains("\"licence_reviewed\":true"))
         assertTrue(source.writes.single().contains(source.reviewed))
     }
+
+    @Test fun leavingDiscardsPendingPagesAndWithdrawsQueuedConfirmation() {
+        val source = Source()
+        source.acknowledgments += source.scope
+        val jobs = ArrayDeque<() -> Unit>()
+        val posts = ArrayDeque<() -> Unit>()
+        val owner = object : SkillController {
+            override fun openSkillSession() = SkillSession(source) { source.active }
+            override fun onSkillWorker(block: () -> Unit) { jobs.addLast(block) }
+        }
+        val page = SkillPageModel { posts.addLast(it) }
+        page.bind(owner)
+        page.open()
+        jobs.removeFirst().invoke()
+        page.close()
+        posts.removeFirst().invoke()
+        assertTrue(page.page == null)
+        page.open()
+        jobs.removeFirst().invoke()
+        posts.removeFirst().invoke()
+        val list = page.page as SkillPage.Gallery
+        page.act(list) { detect(list, "sample", list.cards.single()) }
+        jobs.removeFirst().invoke()
+        posts.removeFirst().invoke()
+        val shown = page.page as SkillPage.Review
+        page.act(shown) { get(shown) }
+        page.act(shown) { get(shown) }
+        assertEquals(1, jobs.size)
+        page.bind(null)
+        jobs.removeFirst().invoke()
+        posts.removeFirst().invoke()
+        assertTrue(source.writes.isEmpty())
+        assertTrue(page.page == null)
+    }
 }
