@@ -100,13 +100,18 @@ internal fun ModelPickerContent(model: ModelPickerModel, catalog: ModelsCatalog,
     FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         FilterChip(selected = ui.all, onClick = model::all, label = { Text(stringResource(id = R.string.bot_agents_show_all)) })
         TextButton(onClick = { model.explain(true) }) { Text(stringResource(id = R.string.picker_method)) }
-        if (ui.program == null) {
+        if (ui.personal) {
             TextButton(onClick = { model.settings(true) }) { Text(stringResource(id = R.string.settings)) }
         }
     }
     when {
         ui.confirm != null -> listing.row(ui.confirm)?.let { row ->
-            PickerDialog(botSanitize(row.name), model::cancel, onSave = { model.pick(row) }) {
+            PickerDialog(
+                botSanitize(row.name),
+                model::cancel,
+                onSave = { model.pick(row) },
+                saveLabel = if (ui.selectionOnly) stringResource(id = R.string.done) else null,
+            ) {
                 PickerDisclosure(row)
             }
         }
@@ -152,7 +157,7 @@ internal fun ModelPickerContent(model: ModelPickerModel, catalog: ModelsCatalog,
             PickerDialog(
                 botSanitize(row.name),
                 { model.compare(null) },
-                saveLabel = stringResource(id = R.string.picker_use_for, ui.task.title()),
+                saveLabel = if (ui.selectionOnly) stringResource(id = R.string.done) else stringResource(id = R.string.picker_use_for, ui.task.title()),
                 onSave = if (row.enabled && !ui.saving) ({ model.pick(row) }) else null,
             ) {
                 PickerDisclosure(row)

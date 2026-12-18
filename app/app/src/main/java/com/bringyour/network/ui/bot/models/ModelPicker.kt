@@ -52,6 +52,7 @@ internal data class PickerMember(
     val efforts: List<String>? = null,
     @SerialName("measured_on") val measuredOn: String = "",
     @SerialName("disclosure_line") val disclosure: String = "",
+    val names: List<String>? = null,
 )
 
 @Serializable
@@ -104,6 +105,20 @@ internal data class PickerListing(
     val recommendations: List<String>,
     val rows: List<PickerRow>,
 ) {
+    /** A refining model is a single canonical id. Preserve the effort from this row. */
+    fun singleModels(): PickerListing {
+        val singles = rows.filter { row ->
+            val member = row.worker
+            member != null && row.mentor == null && row.id.isNotBlank() && '+' !in row.id &&
+                (row.id == member.name || row.id in member.names.orEmpty())
+        }
+        return copy(
+            pick = "",
+            recommendations = recommendations.filter { id -> singles.any { it.id == id } },
+            rows = singles,
+        )
+    }
+
     fun visible(all: Boolean) = rows.filter { all || it.own || it.id == pick || it.enabled }
 
     fun row(id: String) = rows.firstOrNull { it.id == id }
@@ -150,6 +165,7 @@ internal interface ModelPickerController {
 internal data class ModelPickerUi(
     val task: ModelTask = ModelTask.CHAT,
     val program: ModelPickerProgram? = null,
+    val selectionOnly: Boolean = false,
     val lists: Map<ModelTask, PickerListing> = emptyMap(),
     val all: Boolean = false,
     val detail: String? = null,
@@ -162,6 +178,7 @@ internal data class ModelPickerUi(
     val failed: Boolean = false,
 ) {
     val listing get() = lists[task]
+    val personal get() = program == null && !selectionOnly
 }
 
 /** Each change must still name a visible row on the same member and host. */
@@ -175,16 +192,19 @@ internal class ModelPickerModel(private val post: (() -> Unit) -> Unit) {
     private var pending = false
     private var visible = false
     private var onProgramSaved: () -> Unit = {}
-    private var programBinding: Long? = null
+    private var scopeBinding: Long? = null
+    private var onModelChosen: ((String) -> Unit)? = null
 
-    fun target(program: ModelPickerProgram?, onSaved: () -> Unit) {
+    fun target(program: ModelPickerProgram?, choose: ((String) -> Unit)? = null, onSaved: () -> Unit) {
+        require(program == null || choose == null)
         onProgramSaved = onSaved
-        if (program == ui.program) return
+        onModelChosen = choose
+        if (program == ui.program && (choose != null) == ui.selectionOnly) return
         generation++
         reading = false
         pending = false
-        programBinding = generation.takeIf { program != null && host != null }
-        ui = ModelPickerUi(task = program?.initialTask ?: ModelTask.CHAT, program = program)
+        ui = ModelPickerUi(task = program?.initialTask ?: ModelTask.CHAT, program = program, selectionOnly = choose != null)
+        scopeBinding = generation.takeIf { !ui.personal && host != null }
         refresh()
     }
 
@@ -192,11 +212,17 @@ internal class ModelPickerModel(private val post: (() -> Unit) -> Unit) {
         if (next === host) return
         generation++
         host = next
-        if (programBinding == null && ui.program != null && next != null) programBinding = generation
-        ui = ModelPickerUi(task = ui.program?.initialTask ?: ModelTask.CHAT, program = ui.program)
+        if (scopeBinding == null && !ui.personal && next != null) scopeBinding = generation
+        ui = ModelPickerUi(task = ui.program?.initialTask ?: ModelTask.CHAT, program = ui.program, selectionOnly = ui.selectionOnly)
         reading = false
         pending = false
         refresh()
+    }
+
+    /** Do not keep a composition alive through its view model. */
+    fun detach() {
+        onModelChosen = null
+        onProgramSaved = {}
     }
 
     fun show(on: Boolean) {
@@ -208,7 +234,7 @@ internal class ModelPickerModel(private val post: (() -> Unit) -> Unit) {
     fun refresh() {
         val target = host ?: return
         if (!visible) return
-        if (ui.program != null && programBinding != generation) {
+        if (!ui.personal && scopeBinding != generation) {
             ui = ui.copy(failed = true)
             return
         }
@@ -225,9 +251,13 @@ internal class ModelPickerModel(private val post: (() -> Unit) -> Unit) {
                 reading = false
                 if (answer is BotRead.Ok && answer.value.keys.containsAll(ModelTask.entries)) {
                     val program = ui.program
-                    val views = if (program == null) answer.value else answer.value.mapValues { (task, list) ->
-                        val selected = program.id.takeIf { task == program.initialTask && list.row(it)?.worker != null }.orEmpty()
-                        list.copy(pick = selected, rows = list.rows.filter { it.worker != null })
+                    val views = when {
+                        ui.selectionOnly -> answer.value.mapValues { it.value.singleModels() }
+                        program == null -> answer.value
+                        else -> answer.value.mapValues { (task, list) ->
+                            val selected = program.id.takeIf { task == program.initialTask && list.row(it)?.worker != null }.orEmpty()
+                            list.copy(pick = selected, rows = list.rows.filter { it.worker != null })
+                        }
                     }
                     val changed = ui.lists != views
                     ui = ui.copy(
@@ -237,7 +267,7 @@ internal class ModelPickerModel(private val post: (() -> Unit) -> Unit) {
                         failed = false,
                     )
                 } else {
-                    ui = ModelPickerUi(task = ui.task, program = ui.program, failed = true)
+                    ui = ModelPickerUi(task = ui.task, program = ui.program, selectionOnly = ui.selectionOnly, failed = true)
                 }
                 if (pending) refresh()
             }
@@ -248,7 +278,7 @@ internal class ModelPickerModel(private val post: (() -> Unit) -> Unit) {
     fun task(task: ModelTask, save: ((ModelTask) -> Unit)? = null) {
         if (ui.saving) return
         ui = ui.copy(task = task, settings = false, detail = null, comparison = null, confirm = null, reset = false)
-        if (ui.program == null) save?.invoke(task)
+        if (ui.personal) save?.invoke(task)
     }
 
     fun all() {
@@ -268,7 +298,7 @@ internal class ModelPickerModel(private val post: (() -> Unit) -> Unit) {
     }
 
     fun settings(show: Boolean) {
-        if (ui.program == null) ui = ui.copy(settings = show)
+        if (ui.personal) ui = ui.copy(settings = show)
     }
 
     fun cancel() {
@@ -279,6 +309,14 @@ internal class ModelPickerModel(private val post: (() -> Unit) -> Unit) {
         if (!row.enabled || row !in ui.listing?.visible(ui.all).orEmpty() || ui.saving || reading || !visible) return
         if (row.acknowledge && ui.confirm != row.id) {
             ui = ui.copy(confirm = row.id)
+            return
+        }
+        if (ui.selectionOnly) {
+            val choose = onModelChosen ?: return
+            if (scopeBinding != generation || host == null) return
+            onModelChosen = null
+            ui = ui.copy(confirm = null, lists = emptyMap())
+            choose(row.id)
             return
         }
         val task = ui.task
@@ -293,7 +331,7 @@ internal class ModelPickerModel(private val post: (() -> Unit) -> Unit) {
     }
 
     fun reset() {
-        if (ui.program != null || !visible || ui.saving || reading || ui.lists.isEmpty()) return
+        if (!ui.personal || !visible || ui.saving || reading || ui.lists.isEmpty()) return
         if (!ui.reset) {
             ui = ui.copy(reset = true)
             return

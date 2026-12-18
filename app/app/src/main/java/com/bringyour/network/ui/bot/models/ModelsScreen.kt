@@ -39,6 +39,7 @@ import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.Alignment
@@ -119,14 +120,22 @@ internal fun ModelsScreen(
     taskChanged: (String) -> Unit = {},
     program: ModelPickerProgram? = null,
     onProgramSaved: () -> Unit = onBack,
+    onModelChosen: ((String) -> Unit)? = null,
 ) {
-    LifecycleResumeEffect(viewModel, program) {
-        viewModel.model.picker.target(program, onProgramSaved)
+    val selectionOnly = onModelChosen != null
+    val chosen = rememberUpdatedState(onModelChosen)
+    val saved = rememberUpdatedState(onProgramSaved)
+    LifecycleResumeEffect(viewModel, program, selectionOnly) {
+        val choose: ((String) -> Unit)? = if (selectionOnly) ({ name -> chosen.value?.invoke(name) }) else null
+        viewModel.model.picker.target(program, choose) { saved.value() }
         viewModel.setVisible(true)
-        onPauseOrDispose { viewModel.setVisible(false) }
+        onPauseOrDispose {
+            viewModel.setVisible(false)
+            viewModel.model.picker.detach()
+        }
     }
     val model = viewModel.model
-    if (model.picker.ui.program != program) return
+    if (model.picker.ui.program != program || model.picker.ui.selectionOnly != selectionOnly) return
     val exits = viewModel.exits
     val settingsPending = rememberSaveable { mutableStateOf(settingsRequested) }
     val taskPending = rememberSaveable { mutableStateOf(true) }
@@ -137,7 +146,7 @@ internal fun ModelsScreen(
                 taskPending.value = false
                 ModelTask.entries.firstOrNull { it.id == initialTask }?.let { model.picker.task(it) }
             }
-            taskChanged(model.picker.ui.task.id)
+            if (model.picker.ui.personal) taskChanged(model.picker.ui.task.id)
         }
     }
     LaunchedEffect(listing, settingsPending.value) {
@@ -180,7 +189,7 @@ internal fun ModelsFrame(
     }
     val settings = (ui.settings as? ModelsPart.Ready)?.value
     val catalog = (ui.catalog as? ModelsPart.Ready)?.value
-    if (exitsActions != null && settings != null && catalog != null) {
+    if (actions.picker?.ui?.personal != false && exitsActions != null && settings != null && catalog != null) {
         ModelsExitsSheetOf(exits, settings, catalog, exitsActions, exitChoosable)
     }
 }
@@ -264,7 +273,7 @@ internal fun ModelsContent(
         if (host == null && !settings.unreadable) {
             actions.picker?.let { ModelPickerContent(it, catalog, actions.plans) }
         }
-        if (actions.picker?.ui?.program != null) return@Column
+        if (actions.picker?.ui?.personal == false) return@Column
         ModelsTeeOnly(settings, ui.changing, actions)
         ModelsAllow(catalog, settings, ui, actions)
         // T24: where remote calls leave, for every remote model or one provider

@@ -137,6 +137,57 @@ class ModelPickerTest {
     }
 
     @Test
+    fun selectingOneRefinerKeepsItsEffortAndWritesNoDefaults() {
+        val host = PickerTestHost()
+        val model = ModelPickerModel { it() }
+        val chosen = mutableListOf<String>()
+        val names = listOf("engy-worker-low", "engy-worker-high")
+        val worker = PickerMember(names.last(), "a1", true, names = names)
+        val low = own.copy(id = names.first(), worker = worker, acknowledge = true)
+        val invalid = low.copy(id = "engy-worker")
+        val rows = listing.copy(pick = pair.id, rows = listOf(low, invalid, pair))
+        model.bind(host)
+        model.target(null, choose = { chosen += it }) {}
+        model.show(true)
+        host.deliver(rows)
+        model.task(ModelTask.FILES) { error("saved personal task") }
+        model.settings(true)
+        model.reset()
+        assertFalse(model.ui.settings)
+        assertFalse(model.ui.reset)
+        assertEquals(listOf(low), model.ui.listing?.rows)
+        assertTrue(model.ui.listing?.recommendations.orEmpty().isEmpty())
+        assertEquals("", model.ui.listing?.pick)
+        model.pick(invalid)
+        model.pick(pair)
+        assertNull(model.ui.confirm)
+        model.pick(low)
+        assertTrue(chosen.isEmpty())
+        assertEquals(low.id, model.ui.confirm)
+        model.pick(low)
+        model.pick(low)
+        assertEquals(listOf(names.first()), chosen)
+        assertTrue(host.writes.isEmpty())
+        assertTrue(host.programs.isEmpty())
+        assertEquals(0, host.resets)
+    }
+
+    @Test
+    fun selectingAcrossHostsRefusesTheOldChoice() {
+        val host = PickerTestHost()
+        val model = ModelPickerModel { it() }
+        model.target(null, choose = { error("used a stale choice") }) {}
+        model.bind(host)
+        model.show(true)
+        model.bind(PickerTestHost())
+        host.deliver(listing)
+        model.pick(own)
+        assertTrue(model.ui.lists.isEmpty())
+        assertTrue(model.ui.failed)
+        assertTrue(host.writes.isEmpty())
+    }
+
+    @Test
     fun programEditsCannotChangeMemberDefaults() {
         val host = PickerTestHost()
         val model = ModelPickerModel { it() }
