@@ -11,9 +11,7 @@ import org.w3c.dom.Element
 
 /**
  * T13 read from its sources: the programs pill's route draws this page,
- * only its view model reaches the sdk, and only through Programs()' List,
- * AddListener and Subscribe, each read checked against the sign-in and the
- * member's enrollment; the page offers no act yet; and each word it shows is
+ * only the verified adapters reach the sdk. Each word it shows is
  * in every catalog the app ships with the English's placeholders.
  */
 class ProgramsWiringTest {
@@ -31,25 +29,33 @@ class ProgramsWiringTest {
     @Test
     fun theProgramsPillsRouteDrawsThePage() {
         val routes = File(ui, "bot/sessions/BotSessionsNavigation.kt").readText()
-        assertTrue(routes.contains("ProgramsPage(viewModel = hiltViewModel(), onBack = { navController.popBackStack() })"))
+        val programRoute = routes.substringAfter("composable<BotProgramsRoute>(")
+        assertTrue(programRoute.contains("BotSessionOpener(navController)"))
+        assertTrue(programRoute.contains("ProgramsPage("))
+        assertTrue(programRoute.contains("onRun = open"))
+        assertTrue(programRoute.contains("BotAgentCardRoute(name)"))
         assertFalse(routes.contains("BotComingFrame(R.string.bot_programs_title"))
     }
 
     @Test
-    fun onlyTheViewModelReachesTheSdkAndOnlyToRead() {
+    fun onlyVerifiedProgramAdaptersReachTheSdk() {
         val reaching = programsSources.filter { it.readText().contains("import com.bringyour.sdk.") }.map { it.name }.sorted()
-        assertEquals(listOf("ProgramsViewModel.kt"), reaching)
+        assertEquals(listOf("ProgramRefinement.kt", "ProgramRequests.kt", "ProgramsViewModel.kt"), reaching)
         val viewModel = File(ui, "bot/programs/ProgramsViewModel.kt").readText()
         assertTrue(viewModel.contains("sidecar.programs().list(ProgramsJson.LIST_WITH_STATUS)"))
         assertTrue(viewModel.contains("programs.addListener(object : SidecarProgramsListener"))
         assertTrue(viewModel.contains("programs.subscribe(ProgramsJson.EVERY_PROGRAM, object : SidecarProgramStatusListener"))
         // every read and every live update is checked against the sign-in and the member's enrollment
-        assertTrue(viewModel.contains("access.memberEnrollment(sidecar)?.verifiedForRead() == true"))
+        assertTrue(viewModel.contains("enrollment?.verifiedForRead() == true"))
         assertTrue(viewModel.contains("private fun live(): Boolean = !closed && listening && verified()"))
-        // the person's acts (Stop, Favorite, Run) are not offered from here yet
-        for (act in listOf(".stop(", ".favorite(", ".run(", ".items(")) {
-            assertFalse(act, programsSources.any { it.readText().contains(act) })
+        val requests = File(ui, "bot/programs/ProgramRequests.kt").readText()
+        assertTrue(viewModel.contains("ProgramRequests(context, sidecar, harnesses, ::current).execute(request)"))
+        assertTrue(requests.contains("check(verified())"))
+        for (act in listOf("stop", "favorite", "run", "show", "reviewTrust", "trustVersion", "reviewImport",
+            "import_", "reviewEditor", "proposeExport", "decideExport", "reviewExport", "export", "reviewShare", "share", "unshare", "reviewSchedule", "schedule", "unschedule")) {
+            assertTrue(act, requests.contains("programs.$act("))
         }
+        assertFalse(requests.contains("programs.trust("))
     }
 
     // each catalog's strings, its plurals' forms by quantity, and the marks it keeps the same in every language
@@ -86,8 +92,19 @@ class ProgramsWiringTest {
         assertEquals(22, catalogs.size)
         val base = catalogs.getValue("values")
         val used = uses("string")
-        // the app's shared words beside T13's own: the title, Back, Retry and a device's last seen
-        assertEquals(setOf("back", "bot_programs_title", "manage_devices_last_seen", "retry"), used.filterNot(::ownWord).toSet())
+        // Shared words and local page words go through the same per-locale checks below.
+        assertEquals(
+            setOf(
+                "add_to_favorites", "back", "bot_agent_model", "bot_agents_title",
+                "bot_programs_title", "bot_run_approval_title", "bot_run_cost_run", "bot_run_stop",
+                "bot_run_tool_running", "bot_run_untrusted_text", "bot_runs", "bot_wait_holds_run",
+                "bot_wait_waiting_on_you", "cancel", "change", "device",
+                "epoch_history", "manage_devices_last_seen", "other_device_review", "remove_from_favorites",
+                "retry", "save", "settings_approvals_details_unavailable", "settings_auto_approval_review",
+                "settings_calendar_zone", "share", "vless_copy_link",
+            ),
+            used.filterNot(::ownWord).toSet(),
+        )
         for (id in used) {
             val english = base.strings[id]
             assertNotNull(id, english)

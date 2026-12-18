@@ -19,13 +19,19 @@ internal sealed interface ProgramsPart {
         val sections: List<ProgramsUiSection>,
         // a source of the list failed: a program may be missing from a part
         val partial: Boolean,
+        val external: List<ExternalAgent> = emptyList(),
     ) : ProgramsPart
 }
 
 internal data class ProgramsUiSection(val section: ProgramsSection, val rows: List<ProgramsUiRow>)
 
 /** One row: the program, and its status as the passive row draws it. */
-internal data class ProgramsUiRow(val row: ProgramRow, val status: ProgramRowStatusInput) {
+internal data class ProgramsUiRow(
+    val row: ProgramRow,
+    val status: ProgramRowStatusInput,
+    val needsRun: String? = null,
+    val runId: String? = null,
+) {
     override fun toString(): String = "ProgramsUiRow"
 }
 
@@ -33,6 +39,7 @@ internal data class ProgramsUi(
     // the sidecar doesn't run: the host's words in place of everything, null while it runs
     val host: SidecarHostState? = null,
     val list: ProgramsPart = ProgramsPart.Loading,
+    val selection: ProgramSelection? = null,
 ) {
     override fun toString(): String = "ProgramsUi"
 }
@@ -57,6 +64,8 @@ internal class ProgramsScreenModel(
 ) {
     var ui by mutableStateOf(ProgramsUi())
         private set
+
+    val programs = ProgramActions(post, changed = ::render, reload = ::readList, clock = clock)
 
     private var key: Any? = null
     private var controller: ProgramsController? = null
@@ -100,6 +109,7 @@ internal class ProgramsScreenModel(
             // what the screen holds shows over a background, under the host's words; otherwise it goes
             forget()
         }
+        programs.bind(controller as? ProgramCommands, running && showing)
         if (running && !was && showing) {
             readList()
         }
@@ -111,6 +121,7 @@ internal class ProgramsScreenModel(
     fun show() {
         if (showing) return
         showing = true
+        programs.bind(controller as? ProgramCommands, running)
         readList()
         listen()
         render()
@@ -120,6 +131,7 @@ internal class ProgramsScreenModel(
     fun hide() {
         if (!showing) return
         showing = false
+        programs.bind(controller as? ProgramCommands, false)
         listen()
     }
 
@@ -185,6 +197,7 @@ internal class ProgramsScreenModel(
             if (at != binding || !running) return@post
             // the listener's rows carry no status: each keeps what was last read of it
             this@ProgramsScreenModel.list = list.copy(statuses = mapOf())
+            programs.live()
             listFailed = false
             render()
         }
@@ -194,6 +207,7 @@ internal class ProgramsScreenModel(
             heard += 1
             heardAt[status.programId] = heard
             statuses[status.programId] = ProgramStatusRead.Known(status)
+            programs.live(status.programId)
             render()
         }
 
@@ -207,6 +221,7 @@ internal class ProgramsScreenModel(
 
     private fun forget() {
         generation += 1
+        programs.bind(null, false)
         list = null
         listFailed = false
         reading = false
@@ -226,14 +241,24 @@ internal class ProgramsScreenModel(
                     ProgramsUiSection(section.section, section.rows.map { row ->
                         // where the live statuses could not start, what was read stops being current
                         val read = if (liveFailed) ProgramStatusRead.Unavailable else statuses[row.programId]
-                        ProgramsUiRow(row, programRowStatusInput(read, now))
+                        val status = programRowStatusInput(read, now)
+                        val runId = (read as? ProgramStatusRead.Known)?.report?.takeIf {
+                            it.version == PROGRAM_STATUS_VERSION && it.runStated
+                        }?.run
+                        val needsRun = if (status is ProgramRowStatusInput.Active && (status.needsYou ?: 0) > 0) {
+                            runId
+                        } else {
+                            null
+                        }
+                        ProgramsUiRow(row, status, needsRun, runId)
                     })
                 },
                 partial = shown.partial,
+                external = shown.external,
             )
             listFailed -> ProgramsPart.Failed
             else -> ProgramsPart.Loading
         }
-        ui = ProgramsUi(host = if (sidecarSurfaceRuns(host)) null else host, list = part)
+        ui = ProgramsUi(host = if (sidecarSurfaceRuns(host)) null else host, list = part, selection = programs.selection)
     }
 }

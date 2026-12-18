@@ -38,6 +38,9 @@ internal data class ProgramRow(
     val nextRunMillis: Long?,
     val schedulePaused: Boolean,
     val problemCount: Int = 0,
+    val kind: String? = null,
+    val source: String? = null,
+    val trusted: Boolean = false,
 ) {
     // a program's name stays out of logs and crash reports
     override fun toString(): String = "ProgramRow"
@@ -50,7 +53,18 @@ internal data class ProgramsList(
     val partial: Boolean,
     // each program's status where the list was read with it: a program the map lacks had no status read
     val statuses: Map<String, ProgramStatusRead>,
+    val external: List<ExternalAgent> = emptyList(),
 )
+
+internal data class ExternalAgent(
+    val name: String,
+    val harness: String?,
+    val model: String?,
+    val running: Boolean,
+    val place: ProgramPlace?,
+) {
+    override fun toString() = "ExternalAgent"
+}
 
 internal data class ProgramsListSection(val section: ProgramsSection, val rows: List<ProgramRow>)
 

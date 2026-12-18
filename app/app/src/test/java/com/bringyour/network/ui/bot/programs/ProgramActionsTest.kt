@@ -1,0 +1,159 @@
+package com.bringyour.network.ui.bot.programs
+
+import com.bringyour.network.ui.bot.BotRead
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
+import org.junit.Assert.assertSame
+import org.junit.Assert.assertTrue
+import org.junit.Test
+
+/** Deterministic caller, review and replacement tests. No Android or native library is loaded. */
+class ProgramActionsTest {
+    private val id = "00000000-0000-4000-8000-000000000101"
+    private val other = "00000000-0000-4000-8000-000000000102"
+    private val run = "00000000-0000-4000-8000-000000000103"
+    private val row = """{"id":"$id","name":"Report","kind":"imported","trusted":false,
+        "agents_running":1,"agents_total":1,"favorite":false}"""
+    private val list = ProgramsJson.list(
+        """{"all":[$row],"external":[{"name":"assistant","model":"local","running":true}]}""", true,
+    )
+    private val program = list.sections.single().rows.single()
+    private val page = ProgramDetail.read(
+        id, """{"program":$row,"actions":["favorite","stop","run","export","share","trust"],
+            "nodes":[{"name":"writer"},{"name":"reader"}],
+            "edges":[{"from":"writer","to":"reader","kind":"messages"}],
+            "runs":[{"run_id":"$run","entry":"writer","running":true,"needs_you":2}],
+            "pick":{"version":"$other","task":"chat","id":"test-model"},
+            "problems":[
+                {"id":"00000000000000000000000000000001","kind":"problem","message":"$id","state":"open",
+                    "title":"No tools","why":"No compiler","problemRunIds":["$run","$other","$other"]},
+                {"id":"00000000000000000000000000000001","kind":"problem","message":"$id","state":"open"},
+                {"id":"00000000000000000000000000000002","kind":"problem","message":"$other","state":"open"},
+                {"id":"00000000000000000000000000000003","kind":"problem","message":"$id","state":"finished"}
+            ]}""",
+    )
+    private val calls = mutableListOf<ProgramRequest>()
+    private val answers = ArrayDeque<(BotRead<ProgramAnswer>) -> Unit>()
+    private fun controller() = object : ProgramCommands {
+        override val refinement: ProgramRefineController? = null
+        override fun request(request: ProgramRequest, answer: (BotRead<ProgramAnswer>) -> Unit) {
+            calls += request
+            answers.addLast(answer)
+        }
+    }
+    private var now = 1_797_336_000_000L
+    private val actions = ProgramActions({ it() }, {}, {}, { now }).also { it.bind(controller(), true) }
+
+    private fun open(action: ProgramAction): ProgramSelection {
+        actions.open(program, action)
+        answers.removeFirst()(BotRead.Ok(ProgramAnswer.Detail(page)))
+        return requireNotNull(actions.selection)
+    }
+
+    @Test
+    fun showBindsGraphRunsAndGroupedReportsToTheProgram() {
+        assertEquals("assistant", list.external.single().name)
+        assertEquals("reader", page.edges.single().to)
+        assertEquals(run, page.runs.single().runId)
+        assertEquals(2, page.problems.single().reports)
+        assertEquals("No compiler", page.problems.single().reason)
+        assertEquals(other, page.pick?.version)
+        assertTrue(runCatching { ProgramDetail.read(other, """{"program":$row}""") }.isFailure)
+        assertTrue(open(ProgramAction.SCHEDULE).failed)
+        assertEquals(listOf(ProgramAction.SHOW), calls.map { it.action })
+    }
+
+    @Test
+    fun noMutationBeforeConfirmationAndNoReplayAfterASignInChange() {
+        val favorite = open(ProgramAction.FAVORITE)
+        assertEquals(1, calls.size)
+        actions.submit(favorite)
+        actions.submit(favorite)
+        assertEquals(2, calls.size)
+        assertEquals(true, calls.last().favorite)
+        actions.bind(controller(), true)
+        answers.removeFirst()(BotRead.Ok(ProgramAnswer.Completed(id)))
+        actions.submit(favorite)
+        assertNull(actions.selection)
+        assertEquals(2, calls.size)
+        val stop = open(ProgramAction.STOP)
+        actions.back(stop)
+        actions.submit(stop)
+        assertEquals(3, calls.size)
+    }
+
+    @Test
+    fun staleReadCannotReplaceAnotherPageOrOpenItsReview() {
+        actions.open(program)
+        val old = requireNotNull(actions.selection)
+        actions.back(old)
+        actions.open(program)
+        val current = actions.selection
+        answers.removeFirst()(BotRead.Ok(ProgramAnswer.Detail(page)))
+        assertSame(current, actions.selection)
+        assertNull(actions.selection?.page)
+        answers.removeFirst()(BotRead.Ok(ProgramAnswer.Detail(page)))
+        assertSame(page, actions.selection?.page)
+    }
+
+    @Test
+    fun trustRequiresTheVersionReadAndASeparateTap() {
+        val trust = open(ProgramAction.TRUST)
+        actions.submit(trust)
+        val instructions = """{"program_id":"$id","version":"$other","trusted":false,
+            "agents":[{"name":"writer","instructions":"untrusted text"}]}"""
+        val review = ProgramReview.read(calls.last(), instructions, now)
+        answers.removeFirst()(BotRead.Ok(ProgramAnswer.Reviewed(review)))
+        assertFalse(requireNotNull(actions.selection).toString().contains("untrusted text"))
+        actions.submit(trust)
+        assertEquals(2, calls.size)
+        actions.submit(requireNotNull(actions.selection))
+        assertEquals(other, calls.last().review?.token)
+        answers.removeFirst()(BotRead.Failed(""))
+        assertNull(actions.selection?.review)
+        assertEquals(true, actions.selection?.failed)
+    }
+
+    @Test
+    fun anExportReviewExpiresAndMayNotAuthorizeAShareOrAnotherProgram() {
+        val export = open(ProgramAction.EXPORT)
+        actions.submit(export)
+        val json = """{"review_id":"test-review","program_id":"$id","expires":"2027-01-01T00:00:00Z",
+            "agents":[{"name":"writer","model":"example"}],"history":false,"removed_count":0}"""
+        val review = ProgramReview.read(calls.last(), json, now)
+        assertFalse(review.matches(ProgramAction.SHARE, id, now))
+        assertFalse(review.matches(ProgramAction.EXPORT, other, now))
+        answers.removeFirst()(BotRead.Ok(ProgramAnswer.Reviewed(review)))
+        now = Long.MAX_VALUE
+        actions.submit(requireNotNull(actions.selection), file = "content://example.test/file")
+        assertNull(actions.selection?.review)
+        assertEquals(2, calls.size)
+    }
+
+    @Test
+    fun anImportNeverInstallsHistoryOrTrustOrAnActiveSchedule() {
+        val request = ProgramRequest(ProgramAction.IMPORT, null)
+        val sheet = """{"review_id":"review","expires":"2027-01-01T00:00:00Z","trusted":false,
+            "sha256":"${"f".repeat(64)}","agents":[{"name":"writer","model_refused":true}],
+            "schedule":{"off":true},"history":{"untrusted":true,"imported":false}}"""
+        val review = ProgramReview.read(request, sheet, now)
+        assertTrue(review.matches(ProgramAction.IMPORT, null, now))
+        for (field in listOf("trusted", "imported", "off")) {
+            val changed = sheet.replace("\"$field\":false", "\"$field\":true")
+                .let { if (field == "off") it.replace("\"off\":true", "\"off\":false") else it }
+            assertTrue(field, runCatching { ProgramReview.read(request, changed, now) }.isFailure)
+        }
+    }
+
+    @Test
+    fun budgetsNeverRoundUpAndReviewedDraftKeepsTheWholeTrigger() {
+        val fields = mapOf("run" to "0.000000001", "month" to "2.5", "catch" to "360", "pause" to "60",
+            "zone" to "America/Chicago", "trigger" to "daily 07:00 due 07:30")
+        val draft = requireNotNull(programScheduleDraft(fields, ProgramRunner(other, "studio"), null))
+        assertEquals(1L, draft.number("run_budget_nano_usd"))
+        assertEquals(2_500_000_000L, draft.number("month_budget_nano_usd"))
+        assertEquals("daily 07:00 due 07:30", draft.exact("trigger"))
+        assertNull(programScheduleDraft(fields + ("run" to "0.0000000001"), ProgramRunner(other, "studio"), null))
+    }
+}

@@ -14,7 +14,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.unit.dp
-import com.bringyour.network.R
 import com.bringyour.network.ui.TopLevelScaffoldRoutes
 import com.bringyour.network.ui.bot.BotAgentCount
 import com.bringyour.network.ui.bot.BotAssurance
@@ -32,7 +31,15 @@ import com.bringyour.network.ui.bot.BotTerminal
 import com.bringyour.network.ui.bot.BotTerminalEntry
 import com.bringyour.network.ui.bot.BotUiAnswer
 import com.bringyour.network.ui.bot.BotWorkPlanRef
-import com.bringyour.network.ui.bot.sessions.BotComingFrame
+import com.bringyour.network.ui.bot.programs.ProgramActions
+import com.bringyour.network.ui.bot.programs.ProgramsActions
+import com.bringyour.network.ui.bot.programs.ProgramsFrame
+import com.bringyour.network.ui.bot.programs.ProgramsJson
+import com.bringyour.network.ui.bot.programs.ProgramsPart
+import com.bringyour.network.ui.bot.programs.ProgramsUi
+import com.bringyour.network.ui.bot.programs.ProgramsUiRow
+import com.bringyour.network.ui.bot.programs.ProgramsUiSection
+import com.bringyour.network.ui.bot.programs.programRowStatusInput
 import com.bringyour.network.ui.bot.sessions.BotHarnessSummary
 import com.bringyour.network.ui.bot.sessions.BotHarnessesFrame
 import com.bringyour.network.ui.bot.sessions.BotSessionAction
@@ -67,7 +74,7 @@ private const val LARGEST_FONT_SCALE = 2.0f
  * with what carries over, Switch where the old model can't run here with the
  * models offered, and Switch refused while the agent works, each drawn in
  * place of the sheet (a modal sheet is not in the window's capture); the
- * harnesses (T2); programs coming (T13); and the run (T1) with the session,
+ * harnesses (T2); the live programs list (T13); and the run (T1) with the session,
  * harness and programs pills that open them. T9, T10 and T2 again in Arabic,
  * right to left, and at the largest font scale Android offers, both at the
  * compact width. The content is drawn from a fixed state, not the sdk: the
@@ -113,7 +120,7 @@ class BotSessionsScreenshotTest : ScreenshotTest() {
 
     @Test
     @Config(qualifiers = WindowSizes.COMPACT)
-    fun programsComing() = coming("bot-programs-compact")
+    fun programsList() = programs("bot-programs-compact")
 
     @Test
     @Config(qualifiers = WindowSizes.COMPACT)
@@ -293,10 +300,24 @@ class BotSessionsScreenshotTest : ScreenshotTest() {
         compose.captureWindow(name)
     }
 
-    private fun coming(name: String) {
+    private fun programs(name: String) {
+        val json = checkNotNull(javaClass.getResourceAsStream("/sdk/testdata/app/programs/list-status.json"))
+            .bufferedReader().use { it.readText() }
+        val list = ProgramsJson.list(json, withStatus = true)
+        val now = 1_797_336_000_000L
+        val sections = list.sections.map { section ->
+            ProgramsUiSection(section.section, section.rows.map { row ->
+                ProgramsUiRow(row, programRowStatusInput(list.statuses[row.programId], now))
+            })
+        }
+        val ui = ProgramsUi(list = ProgramsPart.Ready(sections, list.partial, list.external))
+        val actions = object : ProgramsActions {
+            override val programs = ProgramActions({ it() }, {}, {}, { now })
+            override fun retry() = Unit
+        }
         compose.setContent {
             AppWindow(viewModels, TopLevelScaffoldRoutes.BOT_CONTAINER) {
-                BotComingFrame(R.string.bot_programs_title, R.string.bot_programs_line, onBack = {})
+                ProgramsFrame(ui, actions, onBack = {}, zone = ZoneOffset.UTC)
             }
         }
         compose.captureWindow(name)
