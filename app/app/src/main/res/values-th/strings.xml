@@ -449,6 +449,14 @@
     <string name="bot_sessions_switch_title">สลับไปที่ %1$s</string>
     <string name="bot_sessions_switch_to">ไปยัง</string>
     <string name="bot_sessions_title">เซสชัน</string>
+    <string name="bot_wait_holds_agent">เอเจนต์</string>
+    <string name="bot_wait_holds_call">การเรียก</string>
+    <string name="bot_wait_holds_run">การทำงาน</string>
+    <string name="bot_wait_holds_session">เซสชัน</string>
+    <string name="bot_wait_job">งาน</string>
+    <string name="bot_wait_parked">หยุดชั่วคราว</string>
+    <string name="bot_wait_waited">รอ %2$s เป็นเวลา %1$s</string>
+    <string name="bot_wait_waiting_on_you">กำลังรอคุณ (%1$d)</string>
     <string name="bot_work_active_ago">ใช้งาน %1$s</string>
     <string name="bot_work_batch">%1$s: %2$d จาก %3$d</string>
     <string name="bot_work_ended_at">จบที่ %1$d จาก %2$d</string>

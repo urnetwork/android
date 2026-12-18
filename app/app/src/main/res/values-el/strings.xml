@@ -449,6 +449,14 @@
     <string name="bot_sessions_switch_title">Εναλλαγή σε %1$s</string>
     <string name="bot_sessions_switch_to">Προς</string>
     <string name="bot_sessions_title">Συνεδρίες</string>
+    <string name="bot_wait_holds_agent">Πράκτορας</string>
+    <string name="bot_wait_holds_call">Κλήση</string>
+    <string name="bot_wait_holds_run">Εκτέλεση</string>
+    <string name="bot_wait_holds_session">Συνεδρία</string>
+    <string name="bot_wait_job">Εργασία</string>
+    <string name="bot_wait_parked">Σε παύση</string>
+    <string name="bot_wait_waited">Αναμονή %1$s για %2$s</string>
+    <string name="bot_wait_waiting_on_you">Σε αναμονή για εσάς (%1$d)</string>
     <string name="bot_work_active_ago">ενεργό %1$s</string>
     <string name="bot_work_batch">%1$s: %2$d από %3$d</string>
     <string name="bot_work_ended_at">Τελείωσε στα %1$d από %2$d</string>

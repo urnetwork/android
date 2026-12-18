@@ -449,6 +449,14 @@
     <string name="bot_sessions_switch_title">Badilisha hadi %1$s</string>
     <string name="bot_sessions_switch_to">Kwenda</string>
     <string name="bot_sessions_title">Vipindi</string>
+    <string name="bot_wait_holds_agent">Wakala</string>
+    <string name="bot_wait_holds_call">Simu</string>
+    <string name="bot_wait_holds_run">Utekelezaji</string>
+    <string name="bot_wait_holds_session">Kipindi</string>
+    <string name="bot_wait_job">Kazi</string>
+    <string name="bot_wait_parked">Imesitishwa</string>
+    <string name="bot_wait_waited">Ilisubiri %2$s kwa %1$s</string>
+    <string name="bot_wait_waiting_on_you">Inakusubiri (%1$d)</string>
     <string name="bot_work_active_ago">ilikuwa hai %1$s</string>
     <string name="bot_work_batch">%1$s: %2$d kati ya %3$d</string>
     <string name="bot_work_ended_at">Iliisha kwenye %1$d kati ya %2$d</string>

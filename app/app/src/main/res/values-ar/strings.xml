@@ -449,6 +449,14 @@
     <string name="bot_sessions_switch_title">التبديل إلى %1$s</string>
     <string name="bot_sessions_switch_to">إلى</string>
     <string name="bot_sessions_title">الجلسات</string>
+    <string name="bot_wait_holds_agent">وكيل</string>
+    <string name="bot_wait_holds_call">استدعاء</string>
+    <string name="bot_wait_holds_run">تشغيل</string>
+    <string name="bot_wait_holds_session">جلسة</string>
+    <string name="bot_wait_job">مهمة</string>
+    <string name="bot_wait_parked">معلّق</string>
+    <string name="bot_wait_waited">انتظر %1$s من أجل %2$s</string>
+    <string name="bot_wait_waiting_on_you">بانتظارك (%1$d)</string>
     <string name="bot_work_active_ago">نشط %1$s</string>
     <string name="bot_work_batch">%1$s: %2$d من %3$d</string>
     <string name="bot_work_ended_at">انتهى عند %1$d من %2$d</string>
