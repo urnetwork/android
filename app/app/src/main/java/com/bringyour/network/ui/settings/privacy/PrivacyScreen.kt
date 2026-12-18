@@ -94,11 +94,8 @@ internal fun PrivacyScreen(model: PrivateScreens = hiltViewModel(), onBack: () -
             } else if (data.busy) {
                 CircularProgressIndicator()
             } else {
-                if (displayed.canRegister) PresenceRegistration(model, displayed)
-                if (data.deviceOnly) Text(stringResource(R.string.private_local))
-                if (data.rewritePending) Text(stringResource(R.string.private_copies))
-                if (data.rescanPending) Text(stringResource(R.string.private_rescan))
-                if (data.teamDeliveryPending) Text(stringResource(R.string.private_team_pending))
+                if (displayed.canRegister) PresenceRegistration(displayed) { model.register(displayed) }
+                PrivacyNotices(data.deviceOnly, data.rewritePending, data.rescanPending, data.teamDeliveryPending)
                 Text(stringResource(R.string.private_redacted), style = MaterialTheme.typography.titleLarge)
                 if (data.listUnavailable) {
                     Text(stringResource(R.string.sidecar_state_unavailable))
@@ -112,7 +109,10 @@ internal fun PrivacyScreen(model: PrivateScreens = hiltViewModel(), onBack: () -
                     Text(stringResource(R.string.sidecar_state_unavailable))
                 } else {
                     for (i in 0L until data.saved.len()) {
-                        SavedRow(model, displayed, i, data.saved.get(i))
+                        val row = data.saved.get(i)
+                        SavedRow(
+                            displayed, i, row.label, row.destination, row.firstSeenMs, row.lastUsedMs, row.canErase,
+                        ) { model.erase(displayed, i) }
                     }
                 }
             }
@@ -120,9 +120,18 @@ internal fun PrivacyScreen(model: PrivateScreens = hiltViewModel(), onBack: () -
     }
 }
 
+/** The SDK distinguishes local work, older copies, and notices still awaiting delivery. */
+@Composable
+internal fun PrivacyNotices(deviceOnly: Boolean, rewritePending: Boolean, rescanPending: Boolean, teamDeliveryPending: Boolean) {
+    if (deviceOnly) Text(stringResource(R.string.private_local))
+    if (rewritePending) Text(stringResource(R.string.private_copies))
+    if (rescanPending) Text(stringResource(R.string.private_rescan))
+    if (teamDeliveryPending) Text(stringResource(R.string.private_team_pending))
+}
+
 /** A separate, unsaved confirmation before requesting any platform credential. */
 @Composable
-private fun PresenceRegistration(model: PrivateScreens, displayed: PrivateReading) {
+internal fun PresenceRegistration(displayed: PrivateReading, register: () -> Unit) {
     var confirm by remember(displayed) { mutableStateOf(false) }
     TextButton(onClick = { confirm = true }) { Text(stringResource(R.string.private_add_key)) }
     if (confirm) AlertDialog(
@@ -132,7 +141,7 @@ private fun PresenceRegistration(model: PrivateScreens, displayed: PrivateReadin
         confirmButton = {
             Button(onClick = {
                 confirm = false
-                model.register(displayed)
+                register()
             }) { Text(stringResource(R.string.add)) }
         },
         dismissButton = {
@@ -163,41 +172,59 @@ private fun DecisionRow(model: PrivateScreens, displayed: PrivateReading, index:
             if (row.kept) Text(stringResource(R.string.private_kept))
             if (row.decidedBy.isNotEmpty()) Text(row.decidedBy)
             PriorCopies(row.caveats)
-            if (row.recommended) Text(stringResource(R.string.private_recommended))
-            if (row.canRedact) Button(onClick = { model.decide(displayed, index, keep = false, all = false) }) {
-                Text(stringResource(R.string.private_redact))
-            }
-            if (row.canKeep) TextButton(onClick = { model.decide(displayed, index, keep = true, all = false) }) {
-                Text(stringResource(R.string.private_keep))
-            }
-            if (row.canRedactAll) TextButton(onClick = { model.decide(displayed, index, keep = false, all = true) }) {
-                Text(stringResource(R.string.private_redact_all))
+            DecisionActions(row.recommended, row.canRedact, row.canKeep, row.canRedactAll) { keep, all ->
+                model.decide(displayed, index, keep, all)
             }
         }
     }
 }
 
+/** Only the controls offered for this snapshot are actionable. */
+@Composable
+internal fun DecisionActions(
+    recommended: Boolean,
+    canRedact: Boolean,
+    canKeep: Boolean,
+    canRedactAll: Boolean,
+    decide: (keep: Boolean, all: Boolean) -> Unit,
+) {
+    if (recommended) Text(stringResource(R.string.private_recommended))
+    if (canRedact) Button(onClick = { decide(false, false) }) { Text(stringResource(R.string.private_redact)) }
+    if (canKeep) TextButton(onClick = { decide(true, false) }) { Text(stringResource(R.string.private_keep)) }
+    if (canRedactAll) TextButton(onClick = { decide(false, true) }) { Text(stringResource(R.string.private_redact_all)) }
+}
+
 /** Confirmation is attached to the displayed instance and vanishes on refresh. */
 @Composable
-private fun SavedRow(model: PrivateScreens, displayed: PrivateReading, index: Long, row: SidecarPrivacyRow) {
+internal fun SavedRow(
+    displayed: PrivateReading,
+    index: Long,
+    label: String,
+    destination: String,
+    firstSeenMs: Long,
+    lastUsedMs: Long,
+    canErase: Boolean,
+    erase: () -> Unit,
+) {
     var confirm by remember(displayed, index) { mutableStateOf(false) }
     Card(Modifier.fillMaxWidth()) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            Text(row.label, style = MaterialTheme.typography.titleMedium)
-            Text(row.destination)
-            Text(stringResource(R.string.private_saved_at, timeLabel(row.firstSeenMs)))
-            if (row.lastUsedMs > 0) Text(stringResource(R.string.private_used_at, timeLabel(row.lastUsedMs)))
-            if (row.canErase) TextButton(onClick = { confirm = true }) { Text(stringResource(R.string.private_erase)) }
+            Text(label, style = MaterialTheme.typography.titleMedium)
+            Text(destination)
+            Text(stringResource(R.string.private_saved_at, timeLabel(firstSeenMs)))
+            if (lastUsedMs > 0) Text(stringResource(R.string.private_used_at, timeLabel(lastUsedMs)))
+            if (canErase) TextButton(onClick = { confirm = true }) { Text(stringResource(R.string.private_erase)) }
         }
     }
-    if (confirm) AlertDialog(
+    if (confirm && canErase) AlertDialog(
+        properties = DialogProperties(securePolicy = SecureFlagPolicy.SecureOn),
         onDismissRequest = { confirm = false },
         title = { Text(stringResource(R.string.private_erase_check)) },
-        text = { Text(row.label + "\n" + row.destination) },
+        text = { Text(label + "\n" + destination) },
         confirmButton = {
             Button(onClick = {
                 confirm = false
-                model.erase(displayed, index)
+                erase()
             }) { Text(stringResource(R.string.private_erase)) }
         },
         dismissButton = {
@@ -260,8 +287,7 @@ internal fun RunPrivacy(
         title = { Text(stringResource(R.string.private_redact)) },
         text = {
             Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Text(stringResource(R.string.private_counts, preview.placeCount, preview.runCount, preview.exportCount))
-                if (!preview.complete) Text(stringResource(R.string.private_incomplete))
+                PreviewCounts(preview.placeCount, preview.runCount, preview.exportCount, preview.complete)
                 if (preview.sample) {
                     for (i in 0L until preview.places.len()) {
                         val place = preview.places.get(i)
@@ -283,6 +309,13 @@ internal fun RunPrivacy(
             TextButton(onClick = { model.confirm(displayed, false) }) { Text(stringResource(R.string.cancel)) }
         },
     )
+}
+
+/** A partial preview must not imply that its counts are exhaustive. */
+@Composable
+internal fun PreviewCounts(places: Long, runs: Long, exports: Long, complete: Boolean) {
+    Text(stringResource(R.string.private_counts, places, runs, exports))
+    if (!complete) Text(stringResource(R.string.private_incomplete))
 }
 
 /** UTF-8 bytes of exactly the selected text. A split surrogate or empty

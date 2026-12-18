@@ -85,8 +85,46 @@ internal class PrivateEditText(context: Context) : EditText(context) {
 /** Only native view references and the two display choices live in Compose. */
 private class PrivateSlot {
     var field: PrivateEditText? = null
-    var run by mutableStateOf(false)
-    var save by mutableStateOf(false)
+    var use by mutableStateOf(PrivateUse.Once)
+}
+
+/** The two opt-ins exclude one another. Neither is selected initially. */
+internal enum class PrivateUse { Once, Run, Save }
+
+/** Only the SDK can offer either kind of reuse. */
+@Composable
+internal fun PrivateUseChoices(canUseForRun: Boolean, canSave: Boolean, use: PrivateUse, choose: (PrivateUse) -> Unit) {
+    if (canUseForRun) Row {
+        Checkbox(use == PrivateUse.Run, onCheckedChange = { choose(if (it) PrivateUse.Run else PrivateUse.Once) })
+        Text(stringResource(R.string.private_use_run))
+    }
+    if (canSave) Row {
+        Checkbox(use == PrivateUse.Save, onCheckedChange = { choose(if (it) PrivateUse.Save else PrivateUse.Once) })
+        Text(stringResource(R.string.private_save))
+    }
+}
+
+/** Only public request metadata can appear above the secure fields. */
+@Composable
+internal fun PrivateInputHeader(
+    tainted: Boolean,
+    agent: String,
+    task: String,
+    call: String,
+    destination: String,
+    warning: String,
+    provider: String,
+    label: String,
+    egress: String,
+) {
+    if (tainted) Text(stringResource(R.string.private_outside), color = MaterialTheme.colorScheme.error)
+    Text(stringResource(R.string.private_prompt), style = MaterialTheme.typography.titleLarge)
+    Text(agent)
+    if (task.isNotBlank()) Text(task)
+    Text(call)
+    Text(destination, style = MaterialTheme.typography.titleMedium)
+    if (warning.isNotBlank()) Text(warning, color = MaterialTheme.colorScheme.error)
+    listOf(provider, label, egress).filter(String::isNotBlank).forEach { Text(it) }
 }
 
 /** T42. Closing the app leaves unanswered requests parked. */
@@ -124,17 +162,10 @@ internal fun HumanInputPrompt(model: PrivateScreens = hiltViewModel(key = "priva
                     Modifier.padding(20.dp).verticalScroll(rememberScrollState()),
                     verticalArrangement = Arrangement.spacedBy(10.dp),
                 ) {
-                    if (prompt.tainted) Text(
-                        stringResource(R.string.private_outside),
-                        color = MaterialTheme.colorScheme.error,
+                    PrivateInputHeader(
+                        prompt.tainted, prompt.agent, prompt.task, prompt.call, prompt.destination,
+                        prompt.warning, prompt.provider, prompt.label, prompt.egress,
                     )
-                    Text(stringResource(R.string.private_prompt), style = MaterialTheme.typography.titleLarge)
-                    Text(prompt.agent)
-                    if (prompt.task.isNotBlank()) Text(prompt.task)
-                    Text(prompt.call)
-                    Text(prompt.destination, style = MaterialTheme.typography.titleMedium)
-                    if (prompt.warning.isNotBlank()) Text(prompt.warning, color = MaterialTheme.colorScheme.error)
-                    listOf(prompt.provider, prompt.label, prompt.egress).filter(String::isNotBlank).forEach { Text(it) }
                     slots.forEachIndexed { i, slot ->
                         val field = fields.get(i.toLong())
                         Text(field.label, style = MaterialTheme.typography.titleMedium)
@@ -146,20 +177,7 @@ internal fun HumanInputPrompt(model: PrivateScreens = hiltViewModel(key = "priva
                                 modifier = Modifier.fillMaxWidth(),
                             )
                         }
-                        if (field.canUseForRun) Row {
-                            Checkbox(slot.run, onCheckedChange = {
-                                slot.run = it
-                                if (it) slot.save = false
-                            })
-                            Text(stringResource(R.string.private_use_run))
-                        }
-                        if (field.canSave) Row {
-                            Checkbox(slot.save, onCheckedChange = {
-                                slot.save = it
-                                if (it) slot.run = false
-                            })
-                            Text(stringResource(R.string.private_save))
-                        }
+                        PrivateUseChoices(field.canUseForRun, field.canSave, slot.use) { slot.use = it }
                     }
                     Button(onClick = {
                         val values = Sdk.newSidecarPrivateInputs()
@@ -168,7 +186,9 @@ internal fun HumanInputPrompt(model: PrivateScreens = hiltViewModel(key = "priva
                                 if (fields.get(i.toLong()).saved) {
                                     values.add(byteArrayOf(), false, false)
                                 } else {
-                                    checkNotNull(slot.field).transfer(values, slot.run, slot.save)
+                                    checkNotNull(slot.field).transfer(
+                                        values, slot.use == PrivateUse.Run, slot.use == PrivateUse.Save,
+                                    )
                                 }
                             }
                             model.submit(displayed, values)
