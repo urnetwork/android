@@ -33,6 +33,8 @@ internal class AttachedRunsViewModel @Inject constructor(
         private set
     var failed by mutableStateOf(false)
         private set
+    var reading by mutableStateOf(false)
+        private set
     private var visible = false
     private var session: Job? = null
     private var commands: Channel<AttachAction?>? = null
@@ -60,12 +62,14 @@ internal class AttachedRunsViewModel @Inject constructor(
         commands = null
         page = null
         failed = false
+        reading = false
         pending = false
         if (!visible) return
         val sidecar = access.sidecar.value ?: return
         val signIn = access.teamSignIn(sidecar) ?: return
         fun same() = access.sidecar.value === sidecar && signIn.current && sidecarSurfaceRuns(host.state.value)
         if (!same()) return
+        reading = true
         val requests = Channel<AttachAction?>(Channel.UNLIMITED)
         commands = requests
         val owner = Any()
@@ -132,6 +136,7 @@ internal class AttachedRunsViewModel @Inject constructor(
                         }
                         if (!current()) break
                         page = AttachPage(owner, rows, ::current, sent, matches, answered.toSet(), refused)
+                        reading = false
                         if (action != null) pending = false
                     }
                 } finally {
@@ -142,6 +147,7 @@ internal class AttachedRunsViewModel @Inject constructor(
                 if (isActive) {
                     page = null
                     failed = true
+                    reading = false
                     pending = false
                 }
             }

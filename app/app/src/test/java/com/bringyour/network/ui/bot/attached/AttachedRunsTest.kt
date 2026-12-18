@@ -20,6 +20,26 @@ class AttachedRunsTest {
     private val snapshot = AttachedRuns(listOf(offer), listOf(run))
 
     @Test
+    fun attachedCatalogRequiresTheExactAvailableSessionAndEffort() {
+        val id = "a".repeat(64)
+        val current = offer.copy(id = id, name = "harness/test/small", path = "app-server")
+        val other = current.copy(id = "b".repeat(64), effort = "low")
+        val choices = AttachedRuns(offers = listOf(other, current))
+        assertEquals(current, choices.listedOffer(id, now))
+        assertNull(choices.listedOffer(current.model, now))
+        assertNull(choices.listedOffer(current.name, now))
+        assertNull(choices.listedOffer(id, now + HarnessOffer.OFFER_LIFETIME))
+        assertNull(AttachedRuns(offers = listOf(other)).listedOffer(id, now))
+        val start = AttachAction.Start(current, "Read", "auto", true)
+        for (changed in listOf(
+            current.copy(path = "mod"), current.copy(effort = "low"), current.copy(session = "other"),
+            current.copy(model = "same name"), current.copy(disclosure = disclosure.copy(revision = 3)),
+        )) {
+            assertTrue(runCatching { start.request(AttachedRuns(offers = listOf(changed)), now) }.isFailure)
+        }
+    }
+
+    @Test
     fun directOfferIsBoundToModelDeviceSessionAndPermission() {
         val other = offer.copy(id = "other", device = "home", session = "mail", permission = "restricted")
         val rows = AttachedRuns(listOf(other, offer, offer.copy(id = "different", model = "large")))

@@ -32,6 +32,7 @@ internal data class HarnessOffer(
     val name: String = "",
     val project: String = "",
     val plan: String = "",
+    val path: String = "",
     val permission: String,
     val effort: String,
     val busy: Boolean,
@@ -138,7 +139,14 @@ internal data class AttachedRuns(
         (model.isBlank() || it.name == model || it.model == model) && it.visible(now)
     }
 
+    /** An attached catalog id identifies one reviewed session and effort. Never fall back to a model name. */
+    fun listedOffer(id: String, now: Long): HarnessOffer? = offers.singleOrNull { it.id == id }?.takeIf {
+        id.matches(OFFER_ID) && it.path.isNotBlank() && it.available(now)
+    }
+
     companion object {
+        private val OFFER_ID = Regex("[0-9a-f]{64}")
+
         fun read(offers: String, runs: String) = AttachedRuns(
             SidecarJson.decodeFromString(offers),
             SidecarJson.decodeFromString(runs),

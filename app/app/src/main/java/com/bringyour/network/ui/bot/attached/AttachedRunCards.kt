@@ -88,6 +88,47 @@ internal fun AttachedRunCards(
     )
 }
 
+/** Show just the caller's current offer, or its one receipt. No alternate session is selected here. */
+@Composable
+internal fun AttachedTaskReview(
+    page: AttachPage?,
+    offerId: String,
+    now: Long,
+    reading: Boolean,
+    pending: Boolean,
+    onBack: () -> Unit,
+    send: (AttachAction) -> Unit,
+) {
+    AlertDialog(
+        onDismissRequest = onBack,
+        title = { Text(stringResource(R.string.attached_title)) },
+        text = {
+            Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                when {
+                    reading -> Text(stringResource(R.string.bot_sessions_loading))
+                    page == null || !page.current() || page.matches.isNotEmpty() ->
+                        Text(stringResource(R.string.attached_failed))
+                    page.sent != null -> {
+                        val run = page.rows.runs.singleOrNull { it.id == page.sent }
+                        if (page.failed || run == null) Text(stringResource(R.string.attached_failed))
+                        if (run != null) RunReceipt(run, now, pending, page.answered, send)
+                    }
+                    else -> {
+                        val choice = page.rows.listedOffer(offerId, now)
+                        val shown = remember(offerId, page.owner) { choice }
+                        if (page.failed || choice == null || choice != shown) {
+                            Text(stringResource(R.string.attached_failed))
+                        } else {
+                            SelectSession(listOf(choice), page, "", now, pending, send, choice)
+                        }
+                    }
+                }
+            }
+        },
+        confirmButton = { TextButton(onClick = onBack) { Text(stringResource(R.string.close)) } },
+    )
+}
+
 @Composable
 private fun SelectSession(
     choices: List<HarnessOffer>,
@@ -96,8 +137,9 @@ private fun SelectSession(
     now: Long,
     pending: Boolean,
     send: (AttachAction) -> Unit,
+    initial: HarnessOffer? = null,
 ) {
-    var selected by remember(page.sent, page.matches) { mutableStateOf<HarnessOffer?>(null) }
+    var selected by remember(page.sent, page.matches) { mutableStateOf(initial) }
     var task by remember(page.sent) { mutableStateOf("") }
     var filter by remember(page.matches) { mutableStateOf(page.matches.isNotEmpty()) }
     val visible = choices.filter { !filter || it.id in page.matches }

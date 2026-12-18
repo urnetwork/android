@@ -25,9 +25,46 @@ class AttachedRunFixtureTest {
     private val run = AttachedRun("a".repeat(32), "laptop", "writing", "Test", "queued", 100_000L,
         position = 3, reason = "same folder", switchTo = "new_session", stoppable = true)
     private val sent = mutableListOf<AttachAction>()
+    private val listed = HarnessOffer(
+        "c".repeat(64), "small", "test", "Test", "Laptop", "coding", now,
+        path = "app-server", permission = "ask", effort = "high", busy = false, closed = false,
+        disclosure = HarnessDisclosure("harness:test", 2, "Review this device.", acknowledged = true),
+    )
 
     private fun show(row: AttachedRun, pending: Boolean = false) {
         compose.setContent { URNetworkTheme { RunReceipt(row, now, pending, emptySet(), { sent.add(it) }) } }
+    }
+
+    @Test
+    fun attachedCatalogOpensOnlyTheTappedOfferAndRequiresAnExplicitTaskAndSend() {
+        val other = listed.copy(id = "d".repeat(64), device = "Other")
+        val page = AttachPage(Any(), AttachedRuns(offers = listOf(other, listed)), { true })
+        compose.setContent {
+            URNetworkTheme { AttachedTaskReview(page, listed.id, now, false, false, {}, { sent.add(it) }) }
+        }
+        compose.onNodeWithText("Other · coding").assertDoesNotExist()
+        compose.onNodeWithText("Review this device.").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText("Send").assertIsNotEnabled()
+        compose.onNodeWithText("Task").performTextInput("Read the list")
+        compose.runOnIdle { assertTrue(sent.isEmpty()) }
+        compose.onNodeWithText("Send").performScrollTo().performClick()
+        compose.runOnIdle {
+            val start = sent.single() as AttachAction.Start
+            assertEquals(listed, start.offer)
+            assertEquals("Read the list", start.task)
+        }
+    }
+
+    @Test
+    fun aRetiredOfferDoesNotOpenAnotherSessionForTheSameModel() {
+        val page = AttachPage(Any(), AttachedRuns(offers = listOf(listed)), { true })
+        compose.setContent {
+            URNetworkTheme { AttachedTaskReview(page, "e".repeat(64), now, false, false, {}, { sent.add(it) }) }
+        }
+        compose.onNodeWithText("Task").assertDoesNotExist()
+        compose.onNodeWithText("Send").assertDoesNotExist()
+        compose.onNodeWithText("Close").assertIsDisplayed()
+        compose.runOnIdle { assertTrue(sent.isEmpty()) }
     }
 
     @Test

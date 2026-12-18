@@ -18,6 +18,30 @@ import com.bringyour.network.ui.bot.BotDeadlineCard
 import com.bringyour.network.ui.bot.BotRunDeadline
 import kotlinx.coroutines.delay
 
+/** T4 opens one session for review. Its id never enters model selection, saved state or navigation URLs. */
+@Composable
+internal fun AttachedTask(offerId: String, onBack: () -> Unit) {
+    val viewModel: AttachedRunsViewModel = hiltViewModel(key = "attached-task")
+    val page = viewModel.page?.takeIf { it.current() }
+    var now by remember(offerId) { mutableLongStateOf(System.currentTimeMillis()) }
+    LifecycleResumeEffect(viewModel, offerId) {
+        viewModel.visible(true)
+        onPauseOrDispose { viewModel.visible(false) }
+    }
+    LaunchedEffect(offerId) {
+        while (true) {
+            delay(1_000L)
+            now = System.currentTimeMillis()
+        }
+    }
+    key(page?.owner, offerId) {
+        AttachedTaskReview(
+            page, offerId, now, viewModel.reading, viewModel.pending, onBack,
+            send = { action -> if (page != null) viewModel.send(page, action) },
+        )
+    }
+}
+
 @Composable
 internal fun AttachedSessions(
     model: String,
