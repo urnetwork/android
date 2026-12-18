@@ -20,6 +20,7 @@ import androidx.credentials.provider.ProviderClearCredentialStateRequest
 import androidx.credentials.provider.PublicKeyCredentialEntry
 import com.bringyour.network.R
 import com.bringyour.network.autofill.AutofillSettings
+import com.bringyour.network.autofill.EXTRA_BURNER_FILL_GENERATION
 import com.bringyour.network.autofill.awaitAutofillAvailability
 import com.bringyour.network.sidecar.SdkSidecarHost
 import com.bringyour.network.sidecar.SidecarAppGate
@@ -61,10 +62,13 @@ class BurnerCredentialService : CredentialProviderService() {
             )
             val response = BeginGetCredentialResponse.Builder()
             val option = request.beginGetCredentialOptions.filterIsInstance<BeginGetPublicKeyCredentialOption>().singleOrNull()
-            if (allowed && gate.open.value && option != null && !cancellationSignal.isCanceled) {
+            if (allowed && signIn != null && gate.open.value && option != null && !cancellationSignal.isCanceled) {
                 response.addCredentialEntry(
                     PublicKeyCredentialEntry.Builder(
-                        this@BurnerCredentialService, getString(R.string.tab_burner), pendingIntent(BurnerCredentialActivity.GET), option,
+                        this@BurnerCredentialService,
+                        getString(R.string.tab_burner),
+                        pendingIntent(BurnerCredentialActivity.GET, signIn.fillGeneration),
+                        option,
                     ).build(),
                 )
             }
@@ -88,9 +92,12 @@ class BurnerCredentialService : CredentialProviderService() {
                 gate.open, { signIn.current }, { cancellationSignal.isCanceled }, AutofillSettings.default(),
             )
             val response = BeginCreateCredentialResponse.Builder()
-            if (allowed && gate.open.value && request is BeginCreatePublicKeyCredentialRequest && !cancellationSignal.isCanceled) {
+            if (allowed && signIn != null && gate.open.value && request is BeginCreatePublicKeyCredentialRequest && !cancellationSignal.isCanceled) {
                 response.addCreateEntry(
-                    CreateEntry.Builder(getString(R.string.tab_burner), pendingIntent(BurnerCredentialActivity.CREATE)).build(),
+                    CreateEntry.Builder(
+                        getString(R.string.tab_burner),
+                        pendingIntent(BurnerCredentialActivity.CREATE, signIn.fillGeneration),
+                    ).build(),
                 )
             }
             if (!cancellationSignal.isCanceled) {
@@ -113,11 +120,12 @@ class BurnerCredentialService : CredentialProviderService() {
 
     // Android adds the provider request. Fix the component and action here,
     // and never share an intent between two callers or use one twice.
-    private fun pendingIntent(operation: String): PendingIntent = PendingIntent.getActivity(
+    private fun pendingIntent(operation: String, generation: String): PendingIntent = PendingIntent.getActivity(
         this,
         0,
         Intent(this, BurnerCredentialActivity::class.java).apply {
             action = operation
+            putExtra(EXTRA_BURNER_FILL_GENERATION, generation)
             identifier = UUID.randomUUID().toString()
         },
         PendingIntent.FLAG_MUTABLE or PendingIntent.FLAG_ONE_SHOT,

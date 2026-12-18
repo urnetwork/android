@@ -18,6 +18,7 @@ import androidx.credentials.provider.PendingIntentHandler
 import com.bringyour.network.R
 import com.bringyour.network.autofill.AutofillRequester
 import com.bringyour.network.autofill.AutofillSettings
+import com.bringyour.network.autofill.EXTRA_BURNER_FILL_GENERATION
 import com.bringyour.network.autofill.autofillAppSettings
 import com.bringyour.network.sidecar.SdkSidecarHost
 import com.bringyour.network.sidecar.SidecarAppGate
@@ -42,6 +43,11 @@ class BurnerCredentialActivity : ComponentActivity(), SidecarFillActivity {
             finish()
             return
         }
+        val generation = runCatching { intent.getStringExtra(EXTRA_BURNER_FILL_GENERATION) }.getOrNull()
+        if (generation == null || host.fillSignIn()?.acceptsFill(generation) != true) {
+            finish()
+            return
+        }
         val settings = autofillAppSettings(this)
         val request = runCatching { request(settings) }.getOrNull()
         if (request == null) {
@@ -50,6 +56,7 @@ class BurnerCredentialActivity : ComponentActivity(), SidecarFillActivity {
         }
         showProvider(
             host = host,
+            generation = generation,
             settings = settings,
             browserSite = request.rp,
             requester = request.native,

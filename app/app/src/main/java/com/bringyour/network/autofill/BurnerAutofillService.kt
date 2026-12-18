@@ -72,7 +72,7 @@ class BurnerAutofillService : AutofillService() {
                 if (signIn != null && awaitAutofillAvailability(
                         gate.open, { signIn.current }, { cancellationSignal.isCanceled }, settings,
                     )
-                ) respond(request) else null
+                ) respond(request, signIn.fillGeneration) else null
             } catch (cancelled: kotlinx.coroutines.CancellationException) {
                 throw cancelled
             } catch (e: Throwable) {
@@ -91,7 +91,7 @@ class BurnerAutofillService : AutofillService() {
         callback.onSuccess()
     }
 
-    private fun respond(request: FillRequest): FillResponse? {
+    private fun respond(request: FillRequest, generation: String): FillResponse? {
         if (!gate.open.value) {
             return null
         }
@@ -104,6 +104,7 @@ class BurnerAutofillService : AutofillService() {
         }
         val form = (parse as AutofillParse.Form).form
         val intent = Intent(this, BurnerAutofillActivity::class.java)
+            .putExtra(EXTRA_BURNER_FILL_GENERATION, generation)
         val mutable = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) PendingIntent.FLAG_MUTABLE else 0
         // the platform adds the structure to the intent: it must stay mutable
         val pending = PendingIntent.getActivity(
