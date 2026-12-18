@@ -27,6 +27,38 @@ internal enum class VpnServiceLaunchDecision {
     START_FOREGROUND,
 }
 
+/**
+ * Whether the app runs the VPN service, at each reconcile: system Always-on,
+ * the user's connect the tunnel captures for from the tap, before the device
+ * has its destination (MainApplication.connectCaptureRequested: a start
+ * waiting on the sdk's start gate while it reads a stale balance, or a connect
+ * queued and not yet run), or the sdk's rule for the device
+ * (`deviceRequiresVpn`, Sdk.vpnServiceRequired). The connect from the tap
+ * counts over a system stop: the user pressed Connect. A refused start ends
+ * the capture, and the stop, which only the device's own connect clears,
+ * holds again.
+ */
+internal fun vpnServiceWanted(
+    systemAlwaysOn: Boolean,
+    connectCaptureRequested: Boolean,
+    deviceRequiresVpn: Boolean,
+): Boolean = systemAlwaysOn || connectCaptureRequested || deviceRequiresVpn
+
+/**
+ * Whether a start that needs the user's VPN consent is only for a start
+ * waiting on the sdk's start gate: no connect is requested and nothing else
+ * wants the VPN. Such a start does not show Android's VPN request: the gate
+ * may still refuse the connect, which then opens the upgrade screen, and
+ * with no consent there is nothing to capture into. The request is shown for
+ * the connect the gate admits, as it was before the hold.
+ */
+internal fun vpnStartHoldOnly(
+    startWaiting: Boolean,
+    connectRequested: Boolean,
+    systemAlwaysOn: Boolean,
+    deviceRequiresVpn: Boolean,
+): Boolean = startWaiting && !connectRequested && !systemAlwaysOn && !deviceRequiresVpn
+
 internal const val VPN_SERVICE_START_ADOPTION_TIMEOUT_MILLIS = 10_000L
 internal const val VPN_SERVICE_CLASS_NAME = "com.bringyour.network.MainService"
 

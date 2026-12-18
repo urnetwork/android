@@ -451,6 +451,42 @@ class VpnTunnelBuilderTest {
     }
 
     /**
+     * The interface held for the user's connect before the device has its
+     * destination (VpnPacketFlowConfiguration.held) is built as the
+     * connection's is, call for call, on every API and with a split: the
+     * packet flow that starts on it once the destination is set
+     * (vpnTunnelStep's START_HELD_FLOW) runs on the interface the connect
+     * would have established. So the app itself (its own API calls) and the
+     * apps the user excluded stay outside it, the local network stays off it,
+     * and every public destination is captured.
+     */
+    @Test
+    fun theHeldInterfaceIsBuiltAsTheConnectionsIs() {
+        for (apiLevel in apiLevels) {
+            for (excludedAppIds in listOf(emptySet<String>(), setOf(EXCLUDED_APP))) {
+                val connecting = configuration(
+                    connected = false,
+                    killSwitch = false,
+                    connectRequested = true,
+                    excludedAppIds = excludedAppIds,
+                )
+                val held = connecting.copy(held = true)
+                assertEquals(VpnPacketFlowMode.DENYLIST, held.packetFlowMode)
+                val builder = build(held, apiLevel)
+                assertEquals("API $apiLevel", build(connecting, apiLevel).calls, builder.calls)
+                assertTrue(builder.disallowedPackageNames.contains(OWNER))
+                assertEquals(excludedAppIds.isNotEmpty(), builder.disallowedPackageNames.contains(EXCLUDED_APP))
+                for (address in localProbesIpv4 + localProbesIpv6) {
+                    assertFalse("API $apiLevel: the held interface captures $address", builder.captures(address))
+                }
+                for (address in publicProbesIpv4 + publicProbesIpv6) {
+                    assertTrue("API $apiLevel: the held interface does not capture $address", builder.captures(address))
+                }
+            }
+        }
+    }
+
+    /**
      * Every call the guard makes on the builder, in order, on both API paths
      * and on both sides of Q: the capturing modes' routes in place of the two
      * default routes.

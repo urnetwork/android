@@ -925,7 +925,66 @@ class MainApplication : Application(), Configuration.Provider {
 
     init {
         // a command made or run shows on the quick connect surfaces at once
-        connectCommands.addListener { renderQuickConnect() }
+        connectCommands.addListener {
+            renderQuickConnect()
+            // and a connect queued takes the user's traffic into the tunnel
+            // while it runs (connectCaptureRequested)
+            connectCaptureChanged()
+        }
+        // a start waiting on the gate's balance read holds the user's
+        // traffic in the tunnel until the gate answers
+        startConnect.addListener { connectCaptureChanged() }
+    }
+
+    /**
+     * The user's connect the tunnel captures their traffic for before the
+     * device has its destination (connect CODESTYLE: capture starts at
+     * Connect, kill switch on or off): a start waiting on the sdk's start
+     * gate while it reads a stale balance ([startConnect]'s wait), or a
+     * connect queued on `device` and not yet run (ConnectCommands.connectQueued).
+     * The VPN service runs for it (vpnServiceWanted), and MainService holds
+     * the traffic in its capture mode with no packet flow until the device
+     * has its destination (connectTunnelIntent). The gate refusing the start
+     * ends it, and the device goes back to what it was before the Connect.
+     * Main thread.
+     */
+    internal fun connectCaptureRequested(device: DeviceLocal): Boolean =
+        startConnect.waiting || connectCommands.connectQueued(device)
+
+    // the capture request the VPN service was last reconciled for, with its
+    // device (weak, so it goes with its device), and whether a reconcile for
+    // a change is posted. Main thread
+    private var connectCaptureReconciled = false
+    private var connectCaptureDevice: WeakReference<DeviceLocal>? = null
+    private var connectCaptureUpdatePosted = false
+
+    /**
+     * A start began or ended waiting on the gate, or a connect was queued or
+     * ran: when the capture request changed, the VPN service and its tunnel
+     * follow at once, without the 20 ms coalesce of the sdk's state bursts
+     * (updateVpnService). The tap is one change, and the time from it to the
+     * tunnel's establish is time the user's traffic is not held. Posted, so
+     * the command queued or the gate's answer finishes first. Main thread.
+     */
+    private fun connectCaptureChanged() {
+        if (connectCaptureUpdatePosted) return
+        connectCaptureUpdatePosted = true
+        val generation = vpnServiceUpdateGeneration
+        mainHandler.post {
+            connectCaptureUpdatePosted = false
+            // a stop since (a sign-out) starts nothing
+            if (generation != vpnServiceUpdateGeneration) return@post
+            val current = device ?: return@post
+            val requested = connectCaptureRequested(current)
+            if (connectCaptureDevice?.get() === current && requested == connectCaptureReconciled) return@post
+            connectCaptureDevice = WeakReference(current)
+            connectCaptureReconciled = requested
+            Log.i(TAG, "[connect]capture before the destination=$requested waiting=${startConnect.waiting}")
+            // this reconcile replaces a coalesced one already posted
+            vpnServiceUpdateGeneration += 1
+            vpnServiceUpdatePosted = false
+            reconcileVpnService()
+        }
     }
 
     /** Re-renders the quick connect surfaces: the Quick Settings tile and the dashboard widget. */
@@ -3813,15 +3872,22 @@ class MainApplication : Application(), Configuration.Provider {
         val connectEnabled = connectCommands.connectRequested(
             com.bringyour.network.ui.connect.SdkConnectDevice(device),
         )
+        // the user's connect before the device has its destination: the
+        // service runs for it, so the tunnel holds their traffic from the tap
+        val connectCapture = connectCaptureRequested(device)
         val routeLocal = device.routeLocal
 
         // a system stop holds until the user's next connect (or Always-on's):
         // until then neither the kill switch nor provide starts the service
         // again (sdk VpnServiceRequired, vpn_system_stop.go)
         vpnSystemStop.connectChanged(connectEnabled)
-        val wanted = systemAlwaysOnVpn ||
-            Sdk.vpnServiceRequired(provideEnabled, connectEnabled, routeLocal, vpnSystemStop.stopped)
-        noteTunnelStartWanted(wanted, connectRequested = connectEnabled)
+        val wanted = vpnServiceWanted(
+            systemAlwaysOn = systemAlwaysOnVpn,
+            connectCaptureRequested = connectCapture,
+            deviceRequiresVpn = Sdk.vpnServiceRequired(provideEnabled, connectEnabled, routeLocal, vpnSystemStop.stopped),
+        )
+        // the user's connect starts the restart pace over, from the tap
+        noteTunnelStartWanted(wanted, connectRequested = connectEnabled || connectCapture)
         if (wanted) {
             startVpnService()
         } else {
@@ -3891,6 +3957,21 @@ class MainApplication : Application(), Configuration.Provider {
                     val connectRequested = device?.let {
                         connectCommands.connectRequested(com.bringyour.network.ui.connect.SdkConnectDevice(it))
                     } == true
+                    // a start that only holds a connect waiting on the start
+                    // gate asks nothing: Android's request comes for the
+                    // connect the gate admits, never before a refusal's
+                    // upgrade screen, and with no consent nothing is captured
+                    if (
+                        vpnStartHoldOnly(
+                            startWaiting = startConnect.waiting,
+                            connectRequested = connectRequested,
+                            systemAlwaysOn = systemAlwaysOnVpn,
+                            deviceRequiresVpn = restoredVpnServiceRequired(),
+                        )
+                    ) {
+                        Log.i(TAG, "VPN permission required: asked once the start gate admits the connect")
+                        return
+                    }
                     if (!vpnConsentRequests.ask(connectRequested)) {
                         Log.i(TAG, "VPN permission declined: not asking again until a connect is requested")
                         return

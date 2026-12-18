@@ -28,7 +28,86 @@ internal data class VpnPacketFlowConfiguration(
     val dnsIpv6s: List<String>,
     val clientIpv6: String?,
     val ipv6Policy: VpnIpv6Policy = VpnIpv6Policy.CAPTURE,
+    // The user's connect is held before the device has its destination
+    // (connectTunnelIntent): the interface is established in its capture mode
+    // and no packet flow reads it, so every captured packet waits unread in
+    // it. A flow would hand them to a device with no destination, which sends
+    // them out on the local route while route local is on. Once the device
+    // has its destination the flow starts on this same interface
+    // (vpnTunnelStep), with no second establish.
+    val held: Boolean = false,
 )
+
+/**
+ * The tunnel's part of the user's connect (connect CODESTYLE, "Connected apps
+ * hold traffic until a provider is available": capture starts at Connect).
+ * [connectRequested] goes to [VpnPacketFlowConfiguration.connectRequested]
+ * and [held] to [VpnPacketFlowConfiguration.held].
+ */
+internal data class ConnectTunnelIntent(
+    val connectRequested: Boolean,
+    val held: Boolean,
+)
+
+/**
+ * Decides [ConnectTunnelIntent]. Pure, so it is unit-testable without an
+ * Android runtime.
+ *
+ * - `captureRequested`: a connect the user made that the device does not
+ *   have yet: a start waiting on the sdk's start gate while it reads a stale
+ *   balance (StartConnect.waiting), or a connect queued and not yet run
+ *   (ConnectCommands.connectQueued).
+ * - `connectEnabled`: the device has its destination (DeviceLocal's send
+ *   route has its remote client), so the packets it is handed go to it.
+ * - `killSwitch`: route local is off.
+ *
+ * With no destination the device sends a packet out on the local route while
+ * route local is on (sdk DeviceLocal.sendPacket's local user nat), so with the
+ * kill switch off a requested connect is held: the capture mode with no packet
+ * flow. With the kill switch on the device drops those packets itself, and the
+ * tunnel stays the one the kill switch already runs.
+ */
+internal fun connectTunnelIntent(
+    captureRequested: Boolean,
+    connectEnabled: Boolean,
+    killSwitch: Boolean,
+): ConnectTunnelIntent {
+    val held = captureRequested && !connectEnabled && !killSwitch
+    return ConnectTunnelIntent(connectRequested = connectEnabled || held, held = held)
+}
+
+/** What MainService does to reach a configuration; see [vpnTunnelStep]. */
+internal enum class VpnTunnelStep {
+    /** The interface up is the one wanted. */
+    NONE,
+    /** A new interface: Builder.establish() for the wanted configuration. */
+    ESTABLISH,
+    /**
+     * The held interface is the one wanted, now with its packet flow: the
+     * flow starts on it, with no establish.
+     */
+    START_HELD_FLOW,
+}
+
+/**
+ * Decides the step from what is up (a packet flow, or a held interface, with
+ * the configuration applied) to [desired]. Pure, so it is unit-testable
+ * without an Android runtime. A held interface was established with the
+ * configuration the connect wants, so when the device gets its destination
+ * and nothing else changed, the flow starts on it. That saves a second
+ * establish on the path from the user's Connect to their traffic flowing.
+ */
+internal fun vpnTunnelStep(
+    packetFlowActive: Boolean,
+    heldTunnelUp: Boolean,
+    applied: VpnPacketFlowConfiguration?,
+    desired: VpnPacketFlowConfiguration,
+): VpnTunnelStep = when {
+    heldTunnelUp && applied != null && applied.held && !desired.held &&
+        applied.copy(held = false) == desired -> VpnTunnelStep.START_HELD_FLOW
+    vpnPacketFlowNeedsRebuild(packetFlowActive || heldTunnelUp, applied, desired) -> VpnTunnelStep.ESTABLISH
+    else -> VpnTunnelStep.NONE
+}
 
 /**
  * The tunnel is dual-stack: in the capture modes it advertises the IPv6
@@ -72,7 +151,8 @@ internal fun vpnPacketFlowMode(
     // Escape only when the tunnel is up purely for provide (no kill switch,
     // no connect intent, no live exit). In every other not-connected case the
     // user asked for capture (kill switch) or for their traffic to be held
-    // (connect): those must not escape, or they leak to the ISP in the clear.
+    // (connect, from the tap: connectTunnelIntent): those must not escape, or
+    // they leak to the ISP in the clear.
     !connected && !killSwitch && !connectRequested -> VpnPacketFlowMode.ESCAPE
     includedAppIds.isNotEmpty() -> VpnPacketFlowMode.PER_APP_ALLOWLIST
     else -> VpnPacketFlowMode.DENYLIST
