@@ -73,6 +73,54 @@ class ProgramReviewFixtureTest {
     private val calls = mutableListOf<ProgramRequest>()
     private val actions = ProgramActions({ it() }, {}, {}, { now })
 
+    @Test
+    fun aChangedTemplateOpensOnlyItsProposalOnTheInstalledEntry() {
+        val page = ProgramDetail.read(program, """{
+            "program":{"id":"$program","name":"Checks","kind":"template","trusted":true,
+                "template_origin":"changed from Guardrails 1.9","agents_running":0,"agents_total":1},
+            "actions":["favorite"],"unavailable":[{"source":"refinement"}],
+            "template_update":{"template":"guardrails","repository":"example/repo","entry_id":"$version",
+                "installed_version":"1.9","version":"1.10","proposal":true}}""")
+        val controller = object : ProgramCommands {
+            override val refinement: ProgramRefineController? = null
+            override fun request(request: ProgramRequest, answer: (BotRead<ProgramAnswer>) -> Unit) {
+                calls += request
+                check(request.action == ProgramAction.SHOW)
+                answer(BotRead.Ok(ProgramAnswer.Detail(page)))
+            }
+        }
+        actions.bind(controller, true)
+        actions.open(page.row)
+        val shown = checkNotNull(actions.selection)
+        val previews = mutableListOf<List<String>>()
+        compose.setContent {
+            URNetworkTheme {
+                ProgramDetailScreen(
+                    shown, actions, ProgramsPart.Loading, ZoneOffset.UTC,
+                    onRun = { _, _ -> error("unexpected run") },
+                    onAgent = { error("unexpected agent") },
+                    modifier = Modifier,
+                    pickFile = { error("unexpected file picker") },
+                    openProblem = null,
+                    openTemplateUpdate = { id, entry, name, repo, next, proposal ->
+                        previews.add(listOf(id, entry, name, repo, next, proposal.toString()))
+                    },
+                )
+            }
+        }
+        compose.onNodeWithText("Changed from Guardrails 1.9").assertExists()
+        compose.onNodeWithTag("program_template_update").performScrollTo().performClick()
+        compose.runOnIdle {
+            assertEquals(listOf(listOf(program, version, "guardrails", "example/repo", "1.10", "true")), previews)
+            actions.bind(null, false)
+        }
+        compose.onNodeWithTag("program_template_update").performClick()
+        compose.runOnIdle {
+            assertEquals(1, previews.size)
+            assertEquals(listOf(ProgramAction.SHOW), calls.map { it.action })
+        }
+    }
+
     @Before
     fun reducedMotion() {
         val app = ApplicationProvider.getApplicationContext<Application>()
