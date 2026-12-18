@@ -96,6 +96,7 @@
     <string name="amp_left_open">Осталось открытым</string>
     <string name="amp_memory">Память</string>
     <string name="amp_memory_line">Запоминает удачные решения из проверенных запусков для следующего раза.</string>
+    <string name="amp_mentor_count">Наставник × %1$d</string>
     <string name="amp_mentor_line">Подключите более мощную модель. За небольшую плату она поможет агенту при затруднениях и проверит работу перед сдачей.</string>
     <string name="amp_parallel">Параллельные попытки</string>
     <string name="amp_parallel_line">При написании кода пробует несколько способов одновременно и оставляет прошедший проверку.</string>

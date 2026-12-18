@@ -1,5 +1,6 @@
 package com.bringyour.network.ui.bot
 
+import com.bringyour.network.ui.bot.amplifiers.AmplifierMeter
 import com.bringyour.network.ui.bot.amplifiers.RunCheck
 
 import com.bringyour.network.sidecar.SidecarJson
@@ -154,6 +155,7 @@ internal sealed interface BotEvent {
         val model: String,
         val chargeNanoUsd: Long,
         val runNanoUsd: Long,
+        val meter: AmplifierMeter? = null,
     ) : BotEvent
 
     data class Spawned(override val agent: String, val child: String, val name: String) : BotEvent
@@ -331,6 +333,7 @@ internal object BotEvents {
                 model = event.text("model"),
                 chargeNanoUsd = event.number("chargeNanoUsd") ?: 0,
                 runNanoUsd = event.number("runNanoUsd") ?: 0,
+                meter = AmplifierMeter.read(event.obj("turnMeter")),
             )
             "agent_spawned" -> BotEvent.Spawned(agent, event.text("child"), event.text("name"))
             "agent_exited" -> BotEvent.Exited(agent, event.text("child"), event.text("name"))

@@ -96,6 +96,7 @@
     <string name="amp_left_open">ما زال مفتوحًا</string>
     <string name="amp_memory">الذاكرة</string>
     <string name="amp_memory_line">يتذكر ما نجح في عملياتك المفحوصة ليساعد في المرة القادمة.</string>
+    <string name="amp_mentor_count">مرشد × %1$d</string>
     <string name="amp_mentor_line">أقرن هذا النموذج بنموذج أقوى. يساعد الوكيل عند التعثر ويفحص العمل قبل تسليمه بتكلفة قليلة.</string>
     <string name="amp_parallel">محاولات متوازية</string>
     <string name="amp_parallel_line">عند البرمجة يجرّب عدة طرق معًا ويحتفظ بالناجحة.</string>

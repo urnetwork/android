@@ -96,6 +96,14 @@ internal fun MemoryContent(memory: MemoryPage, change: (MemoryChange) -> Unit) {
 }
 
 @Composable
+internal fun meterWords(meter: AmplifierMeter): List<String> = buildList {
+    if (meter.mentorConsults > 0) {
+        add(stringResource(R.string.amp_mentor_count, meter.mentorConsults) + " · " + botUsd(meter.mentorNanoUsd))
+    }
+    if (meter.attempt > 1) add(stringResource(R.string.amp_attempt, meter.attempt))
+}
+
+@Composable
 internal fun RunCheckCard(
     check: RunCheck,
     retry: (() -> Unit)? = null,

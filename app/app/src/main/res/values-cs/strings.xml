@@ -96,6 +96,7 @@
     <string name="amp_left_open">Zůstalo otevřeno</string>
     <string name="amp_memory">Paměť</string>
     <string name="amp_memory_line">Pamatuje si, co při kontrolovaných bězích fungovalo, a příště to využije.</string>
+    <string name="amp_mentor_count">Mentor × %1$d</string>
     <string name="amp_mentor_line">Připojte výkonnější model. Za nízkou cenu pomůže, když agent uvázne, a před odevzdáním práci zkontroluje.</string>
     <string name="amp_parallel">Souběžné pokusy</string>
     <string name="amp_parallel_line">Při programování zkusí několik řešení najednou a ponechá úspěšné.</string>

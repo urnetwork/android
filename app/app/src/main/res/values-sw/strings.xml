@@ -96,6 +96,7 @@
     <string name="amp_left_open">Bado wazi</string>
     <string name="amp_memory">Kumbukumbu</string>
     <string name="amp_memory_line">Hukumbuka kilichofaulu katika kazi zilizokaguliwa kwa ajili ya kazi ijayo.</string>
+    <string name="amp_mentor_count">Mshauri × %1$d</string>
     <string name="amp_mentor_line">Unganisha modeli yenye nguvu zaidi. Husaidia wakala akikwama na kukagua kazi kabla ya kuiwasilisha kwa gharama ndogo.</string>
     <string name="amp_parallel">Majaribio sambamba</string>
     <string name="amp_parallel_line">Kwa msimbo hujaribu njia kadhaa kwa wakati mmoja na kuhifadhi iliyofaulu.</string>

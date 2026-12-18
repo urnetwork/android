@@ -96,6 +96,7 @@
     <string name="amp_left_open">尚未完成</string>
     <string name="amp_memory">记忆</string>
     <string name="amp_memory_line">记住在已检查的运行中有效的方法，供下次使用。</string>
+    <string name="amp_mentor_count">导师 × %1$d</string>
     <string name="amp_mentor_line">搭配一个更强大的模型。它在智能体遇到困难时提供帮助，并在交付前检查工作，只需少量费用。</string>
     <string name="amp_parallel">并行尝试</string>
     <string name="amp_parallel_line">编程时同时尝试几种方法，保留通过测试的方法。</string>

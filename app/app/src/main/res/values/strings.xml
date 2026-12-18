@@ -96,6 +96,7 @@
     <string name="amp_left_open">Left open</string>
     <string name="amp_memory">Memory</string>
     <string name="amp_memory_line">Remembers what worked in your checked runs, so the next one starts ahead.</string>
+    <string name="amp_mentor_count">Mentor × %1$d</string>
     <string name="amp_mentor_line">Pair a more powerful model with this one. It steps in when the agent gets stuck and checks the work before it’s delivered: a great way to get more from a smaller model at a small cost.</string>
     <string name="amp_parallel">Parallel attempts</string>
     <string name="amp_parallel_line">For coding, this model tries a few ways at once and keeps the one that passes.</string>

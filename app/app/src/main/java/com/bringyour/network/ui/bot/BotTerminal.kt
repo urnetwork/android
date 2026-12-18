@@ -1,5 +1,6 @@
 package com.bringyour.network.ui.bot
 
+import com.bringyour.network.ui.bot.amplifiers.AmplifierMeter
 import com.bringyour.network.ui.bot.amplifiers.RunCheck
 
 /*
@@ -46,6 +47,7 @@ internal sealed interface BotTerminalEntry {
         val label: String,
         val chargeNanoUsd: Long,
         val runNanoUsd: Long,
+        val meter: AmplifierMeter? = null,
     ) : BotTerminalEntry
 
     data class Approval(
@@ -144,6 +146,7 @@ internal data class BotTerminal(
     val pickWarningShown: Boolean = false,
     val result: RunCheck? = null,
     val resultOwner: BotWorkPair? = null,
+    val meter: AmplifierMeter? = null,
 ) {
     /** The approvals still waiting. */
     val pendingApprovals: List<BotTerminalEntry.Approval>
@@ -156,13 +159,16 @@ internal data class BotTerminal(
     /** The terminal after [event]. */
     fun apply(event: BotEvent, settings: BotRunSettings): BotTerminal = when (event) {
         is BotEvent.AgentStart -> if (pickWarningShown || event.pickWarning.isBlank()) {
-            copy(running = true, result = null, resultOwner = null)
+            copy(running = true, result = null, resultOwner = null, meter = null)
         } else {
-            copy(running = true, pickWarningShown = true, result = null, resultOwner = null).add(settings) {
+            copy(running = true, pickWarningShown = true, result = null, resultOwner = null, meter = null).add(settings) {
                 BotTerminalEntry.Line(it, BotLineKind.PICK_WARNING, botKeepEnd(event.pickWarning, settings.blockMaxCharCount))
             }
         }
-        is BotEvent.Problems -> event.issues.fold(finishWriting().copy(result = event.result, resultOwner = null)) { terminal, problem ->
+        is BotEvent.Problems -> event.issues.fold(finishWriting().copy(
+            result = event.result?.copy(lastAttempt = meter?.attempt ?: 0),
+            resultOwner = null,
+        )) { terminal, problem ->
             val kind = if (problem.untrusted) BotLineKind.UNTRUSTED_PROBLEM else BotLineKind.PROBLEM
             terminal.add(settings) {
                 BotTerminalEntry.Line(it, kind, botKeepEnd(problem.title, settings.blockMaxCharCount))
@@ -282,14 +288,19 @@ internal data class BotTerminal(
         is BotEvent.Usage -> {
             val last = entries.lastOrNull() as? BotTerminalEntry.Status
             if (last != null) {
-                copy(runNanoUsd = event.runNanoUsd).replaceLast(
-                    last.copy(chargeNanoUsd = last.chargeNanoUsd + event.chargeNanoUsd, runNanoUsd = event.runNanoUsd),
+                copy(runNanoUsd = event.runNanoUsd, meter = event.meter ?: meter).replaceLast(
+                    last.copy(
+                        chargeNanoUsd = last.chargeNanoUsd + event.chargeNanoUsd,
+                        runNanoUsd = event.runNanoUsd,
+                        meter = event.meter ?: last.meter,
+                    ),
                 )
             } else {
                 copy(
                     runNanoUsd = event.runNanoUsd,
                     pendingChargeNanoUsd = pendingChargeNanoUsd + event.chargeNanoUsd,
                     pendingModel = event.model.ifEmpty { pendingModel },
+                    meter = event.meter ?: meter,
                 )
             }
         }
@@ -360,6 +371,7 @@ internal data class BotTerminal(
                 label = labels[model].orEmpty(),
                 chargeNanoUsd = pendingChargeNanoUsd,
                 runNanoUsd = runNanoUsd,
+                meter = meter,
             )
         }
     }

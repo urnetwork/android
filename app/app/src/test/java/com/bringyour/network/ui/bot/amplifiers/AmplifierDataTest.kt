@@ -121,6 +121,19 @@ class AmplifierDataTest {
     }
 
     @Test
+    fun cumulativeConsultsReplacePreviousUsageAndResetForANewPrompt() {
+        val settings = BotRunSettings.default()
+        val usage = requireNotNull(BotEvents.decode("""{"type":"usage","agent":"a",
+            "turnMeter":{"mentorConsults":2,"mentorNanoUsd":3000,"attempt":3}}"""))
+        val terminal = BotTerminal().apply(usage, settings).apply(usage, settings)
+        assertEquals(AmplifierMeter(2, 3000, 3), terminal.meter)
+        val failure = requireNotNull(BotEvents.decode("""{"type":"agent_end","agent":"a","check":"failed"}"""))
+        assertTrue(requireNotNull(terminal.apply(failure, settings).result).retry)
+        assertNull(terminal.apply(BotEvent.AgentStart("a"), settings).meter)
+        assertNull(AmplifierMeter.read(SidecarJson.parseToJsonElement("""{"mentorConsults":-1}""").jsonObject))
+    }
+
+    @Test
     fun interruptedOrUnrecognizedResultNeverBecomesPassed() {
         fun decode(raw: String) = RunCheck.read(SidecarJson.parseToJsonElement(raw).jsonObject)
         assertNull(decode("""{"check":"correct"}"""))

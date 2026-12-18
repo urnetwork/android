@@ -96,6 +96,7 @@
     <string name="amp_left_open">Queda pendiente</string>
     <string name="amp_memory">Memoria</string>
     <string name="amp_memory_line">Recuerda qué funcionó en las ejecuciones comprobadas para usarlo en la siguiente.</string>
+    <string name="amp_mentor_count">Mentor × %1$d</string>
     <string name="amp_mentor_line">Combina este modelo con uno más potente. Ayuda al agente si se atasca y revisa el trabajo antes de entregarlo por un pequeño coste.</string>
     <string name="amp_parallel">Intentos en paralelo</string>
     <string name="amp_parallel_line">Al programar, prueba varias vías a la vez y conserva la que pasa las pruebas.</string>

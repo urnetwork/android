@@ -96,6 +96,7 @@
     <string name="amp_left_open">열려 있는 항목</string>
     <string name="amp_memory">메모리</string>
     <string name="amp_memory_line">검사한 실행에서 효과가 있었던 방법을 기억해 다음에 사용합니다.</string>
+    <string name="amp_mentor_count">멘토 × %1$d</string>
     <string name="amp_mentor_line">더 강력한 모델과 연결하세요. 적은 비용으로 에이전트가 막힐 때 돕고 전달 전에 작업을 검사합니다.</string>
     <string name="amp_parallel">병렬 시도</string>
     <string name="amp_parallel_line">코딩할 때 여러 방법을 동시에 시도하고 통과한 방법을 유지합니다.</string>

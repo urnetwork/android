@@ -96,6 +96,7 @@
     <string name="amp_left_open">Açık kalanlar</string>
     <string name="amp_memory">Bellek</string>
     <string name="amp_memory_line">Denetlenen çalıştırmalarda işe yarayanları bir sonraki sefer için hatırlar.</string>
+    <string name="amp_mentor_count">Mentor × %1$d</string>
     <string name="amp_mentor_line">Daha güçlü bir modelle eşleştirin. Küçük bir ücretle takılan aracıya yardım eder ve işi teslimden önce denetler.</string>
     <string name="amp_parallel">Paralel denemeler</string>
     <string name="amp_parallel_line">Kod yazarken aynı anda birkaç yol dener ve başarılı olanı tutar.</string>

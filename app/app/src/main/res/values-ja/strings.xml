@@ -96,6 +96,7 @@
     <string name="amp_left_open">未完了の項目</string>
     <string name="amp_memory">メモリ</string>
     <string name="amp_memory_line">チェック済みの実行でうまくいったことを記憶し、次回に活用します。</string>
+    <string name="amp_mentor_count">メンター × %1$d</string>
     <string name="amp_mentor_line">より強力なモデルと組み合わせます。少ない費用で、エージェントが行き詰まったときに支援し、提出前に作業をチェックします。</string>
     <string name="amp_parallel">並列試行</string>
     <string name="amp_parallel_line">コーディングでは複数の方法を同時に試し、合格した方法を残します。</string>

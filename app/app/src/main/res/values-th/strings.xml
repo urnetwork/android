@@ -96,6 +96,7 @@
     <string name="amp_left_open">ยังเปิดอยู่</string>
     <string name="amp_memory">หน่วยความจำ</string>
     <string name="amp_memory_line">จำสิ่งที่ได้ผลในการทำงานที่ตรวจแล้วเพื่อใช้ครั้งถัดไป</string>
+    <string name="amp_mentor_count">ที่ปรึกษา × %1$d</string>
     <string name="amp_mentor_line">จับคู่กับโมเดลที่เก่งกว่า เพื่อช่วยเมื่อเอเจนต์ติดขัดและตรวจงานก่อนส่งโดยมีค่าใช้จ่ายเพียงเล็กน้อย</string>
     <string name="amp_parallel">ลองหลายวิธีพร้อมกัน</string>
     <string name="amp_parallel_line">เมื่อเขียนโค้ด โมเดลจะลองหลายวิธีพร้อมกันและเก็บวิธีที่ผ่านไว้</string>

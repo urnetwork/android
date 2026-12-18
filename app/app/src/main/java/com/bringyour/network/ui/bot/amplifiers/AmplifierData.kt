@@ -111,6 +111,24 @@ internal data class NewAgentChoices(val parallel: Boolean = true, val fallback: 
 @Serializable
 internal data class Attempt(val index: Int, val status: String, @SerialName("nano_usd") val cost: Long)
 
+/** Meter counters are cumulative. A later snapshot replaces the earlier one. */
+@Serializable
+internal data class AmplifierMeter(
+    val mentorConsults: Int = 0,
+    val mentorNanoUsd: Long = 0,
+    val attempt: Int = 0,
+) {
+    companion object {
+        fun read(raw: JsonObject?): AmplifierMeter? {
+            if (raw == null) return null
+            return runCatching { SidecarJson.decodeFromJsonElement<AmplifierMeter>(raw) }.getOrNull()?.takeIf {
+                it.mentorConsults >= 0 && it.mentorNanoUsd >= 0 && it.attempt >= 0 &&
+                    (it.mentorConsults > 0 || it.attempt > 1)
+            }
+        }
+    }
+}
+
 @Serializable
 internal data class LeftOpen(
     val id: String,
@@ -132,9 +150,10 @@ internal data class RunCheck(
     val attempts: List<Attempt> = emptyList(),
     val leftOpen: List<LeftOpen> = emptyList(),
     val remembered: List<MemoryEntry> = emptyList(),
+    @kotlinx.serialization.Transient val lastAttempt: Int = 0,
 ) {
     override fun toString() = "RunCheck"
-    val retry get() = check == "failed" && attempts.count { it.status == "failed" } >= 3
+    val retry get() = check == "failed" && (lastAttempt >= 3 || attempts.count { it.status == "failed" } >= 3)
 
     companion object {
         fun read(event: JsonObject): RunCheck? = runCatching {

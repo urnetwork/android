@@ -96,6 +96,7 @@
     <string name="amp_left_open">Nadal otwarte</string>
     <string name="amp_memory">Pamięć</string>
     <string name="amp_memory_line">Zapamiętuje, co działało w sprawdzonych przebiegach, by wykorzystać to następnym razem.</string>
+    <string name="amp_mentor_count">Mentor × %1$d</string>
     <string name="amp_mentor_line">Połącz z silniejszym modelem. Za niewielką opłatą pomoże, gdy agent utknie, i sprawdzi pracę przed oddaniem.</string>
     <string name="amp_parallel">Próby równoległe</string>
     <string name="amp_parallel_line">Przy programowaniu sprawdza kilka sposobów naraz i zachowuje ten, który przeszedł testy.</string>

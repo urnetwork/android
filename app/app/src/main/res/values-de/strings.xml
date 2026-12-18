@@ -96,6 +96,7 @@
     <string name="amp_left_open">Noch offen</string>
     <string name="amp_memory">Gedächtnis</string>
     <string name="amp_memory_line">Merkt sich, was bei geprüften Läufen geklappt hat, und nutzt es beim nächsten Mal.</string>
+    <string name="amp_mentor_count">Mentor × %1$d</string>
     <string name="amp_mentor_line">Kopple ein stärkeres Modell. Es hilft dem Agenten, wenn er feststeckt, und prüft die Arbeit vor der Übergabe für wenig Geld.</string>
     <string name="amp_parallel">Parallele Versuche</string>
     <string name="amp_parallel_line">Beim Programmieren probiert das Modell mehrere Wege zugleich und behält den erfolgreichen.</string>

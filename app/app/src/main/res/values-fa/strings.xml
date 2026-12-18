@@ -96,6 +96,7 @@
     <string name="amp_left_open">باز مانده</string>
     <string name="amp_memory">حافظه</string>
     <string name="amp_memory_line">روش موفق اجراهای بررسی‌شده را برای اجرای بعدی به خاطر می‌سپارد.</string>
+    <string name="amp_mentor_count">راهنما × %1$d</string>
     <string name="amp_mentor_line">این مدل را با مدلی قوی‌تر جفت کنید. با هزینه‌ای کم هنگام دشواری کمک می‌کند و کار را پیش از تحویل بررسی می‌کند.</string>
     <string name="amp_parallel">تلاش‌های موازی</string>
     <string name="amp_parallel_line">برای کدنویسی چند روش را هم‌زمان می‌آزماید و روش موفق را نگه می‌دارد.</string>

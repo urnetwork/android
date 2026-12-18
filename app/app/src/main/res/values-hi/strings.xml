@@ -96,6 +96,7 @@
     <string name="amp_left_open">खुला रह गया</string>
     <string name="amp_memory">मेमोरी</string>
     <string name="amp_memory_line">जाँचे गए रन में काम आए तरीकों को अगले रन के लिए याद रखता है।</string>
+    <string name="amp_mentor_count">मार्गदर्शक × %1$d</string>
     <string name="amp_mentor_line">इसे एक अधिक शक्तिशाली मॉडल से जोड़ें। यह कम खर्च में एजेंट के अटकने पर मदद करता है और सौंपने से पहले काम जाँचता है।</string>
     <string name="amp_parallel">समानांतर प्रयास</string>
     <string name="amp_parallel_line">कोडिंग में एक साथ कई तरीके आज़माकर सफल तरीका रखता है।</string>

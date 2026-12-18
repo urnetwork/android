@@ -96,6 +96,7 @@
     <string name="amp_left_open">Παραμένουν ανοιχτά</string>
     <string name="amp_memory">Μνήμη</string>
     <string name="amp_memory_line">Θυμάται τι λειτούργησε στις ελεγμένες εκτελέσεις για την επόμενη φορά.</string>
+    <string name="amp_mentor_count">Μέντορας × %1$d</string>
     <string name="amp_mentor_line">Σύνδεσε ένα ισχυρότερο μοντέλο. Βοηθά όταν κολλάει ο πράκτορας και ελέγχει τη δουλειά πριν την παράδοση με μικρό κόστος.</string>
     <string name="amp_parallel">Παράλληλες προσπάθειες</string>
     <string name="amp_parallel_line">Στον κώδικα δοκιμάζει παράλληλα λύσεις και κρατά εκείνη που περνά.</string>

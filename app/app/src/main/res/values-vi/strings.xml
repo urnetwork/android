@@ -96,6 +96,7 @@
     <string name="amp_left_open">Còn mở</string>
     <string name="amp_memory">Bộ nhớ</string>
     <string name="amp_memory_line">Ghi nhớ cách hiệu quả từ những lần chạy đã kiểm tra để dùng cho lần sau.</string>
+    <string name="amp_mentor_count">Cố vấn × %1$d</string>
     <string name="amp_mentor_line">Ghép với mô hình mạnh hơn. Với chi phí nhỏ, mô hình này giúp khi tác nhân gặp khó và kiểm tra công việc trước khi bàn giao.</string>
     <string name="amp_parallel">Các lần thử song song</string>
     <string name="amp_parallel_line">Khi lập trình, mô hình thử nhiều cách cùng lúc và giữ cách vượt qua kiểm tra.</string>
