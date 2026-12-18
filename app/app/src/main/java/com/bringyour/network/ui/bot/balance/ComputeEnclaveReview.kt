@@ -90,6 +90,7 @@ internal fun ComputePrices.preview(
     indexer: Boolean,
     reserve: Boolean,
     card: ComputeEnclaveCard?,
+    indexerShape: String? = null,
     launchPlan: (String) -> String,
 ): ComputeEnclaveReview {
     require(name.isNotBlank() && name == botSanitize(name))
@@ -99,7 +100,7 @@ internal fun ComputePrices.preview(
         require(card.restartable && card.name == name && card.shape == seller.shape && card.provider == seller.provider && card.role == role)
         ComputeEnclaveSpec(name, reserve, startId = card.id)
     } else {
-        require(!indexer || seller.shape == "cpu-1")
+        require(!indexer || (!indexerShape.isNullOrBlank() && seller.shape == indexerShape))
         ComputeEnclaveSpec(name, reserve, shape = seller.shape, provider = seller.provider, role = role)
     }
     val original = launchPlan(SidecarJson.encodeToString(spec))

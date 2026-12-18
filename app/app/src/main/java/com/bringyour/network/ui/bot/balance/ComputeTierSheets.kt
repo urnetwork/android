@@ -420,12 +420,13 @@ internal fun ComputeRequestInbox() {
     }
 }
 
-/** T2 and T3 use saved terms for a restart. B10 always uses cpu-1. */
+/** Restarts retain saved terms. The SDK chooses a new indexer's room from the verified mailbox count. */
 @Composable
 private fun ComputeEnclaveChoice(ui: ComputePlanUi, plans: ComputePlans, indexer: Boolean, actions: ComputePlanActions) {
-    val shapes = if (indexer) listOf("cpu-1") else plans.prices.enclaves.orEmpty().map { it.shape }
+    val shapes = if (indexer) listOfNotNull(ui.indexerShape) else plans.prices.enclaves.orEmpty().map { it.shape }
         .distinct().filter { plans.prices.sellers(it).isNotEmpty() }
-    var selected by remember(ui.cards) { mutableStateOf<ComputeEnclaveCard?>(null) }
+    val stopped = ui.cards.filter { it.restartable }
+    var selected by remember(indexer, ui.cards) { mutableStateOf(if (indexer) stopped.firstOrNull() else null) }
     val card = selected
     var name by remember(indexer) { mutableStateOf(if (indexer) "mail-indexer" else "") }
     var shape by remember(shapes) { mutableStateOf(shapes.firstOrNull().orEmpty()) }
@@ -443,10 +444,12 @@ private fun ComputeEnclaveChoice(ui: ComputePlanUi, plans: ComputePlans, indexer
             }
         }
     }
-    val stopped = ui.cards.filter { it.restartable }
+    if (indexer && shapes.isEmpty() && stopped.isEmpty()) return
     if (stopped.isNotEmpty()) {
         Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-            OutlinedButton(onClick = { selected = null }, enabled = !ui.busy && card != null) { Text(stringResource(R.string.create)) }
+            if (shapes.isNotEmpty()) {
+                OutlinedButton(onClick = { selected = null }, enabled = !ui.busy && card != null) { Text(stringResource(R.string.create)) }
+            }
             for (item in stopped) {
                 OutlinedButton(onClick = { selected = item }, enabled = !ui.busy && card != item) {
                     Text(stringResource(R.string.settings_calendar_start) + " · " + item.name)
@@ -465,6 +468,13 @@ private fun ComputeEnclaveChoice(ui: ComputePlanUi, plans: ComputePlans, indexer
             }
         }
     } else Text(card.name)
+    if (indexer && card == null && shape != "cpu-1") {
+        val base = plans.prices.summary?.singleOrNull { it.shape == "cpu-1" }?.month
+        val month = plans.prices.summary?.singleOrNull { it.shape == shape }?.month
+        if (base != null && month != null && base > 0 && month > base) {
+            Text(stringResource(R.string.compute_tier_more, money(month - base)))
+        }
+    }
     val choice = card?.name ?: name.trim()
     ComputeEnclaveQuote(
         plans, card?.shape ?: shape, indexer, card, !ui.busy && choice.isNotEmpty(),

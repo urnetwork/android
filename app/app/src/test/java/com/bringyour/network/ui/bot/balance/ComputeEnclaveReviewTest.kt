@@ -33,7 +33,7 @@ class ComputeEnclaveReviewTest {
 
     @Test
     fun createConfirmsTheEntireUnmodifiedPreviewIncludingTheReserve() {
-        val review = prices.preview("mail-indexer", seller, indexer = true, reserve = true, card = null) { spec ->
+        val review = prices.preview("mail-indexer", seller, indexer = true, reserve = true, card = null, indexerShape = "cpu-1") { spec ->
             assertTrue(spec.contains(""""provider":"cathedral""""))
             assertTrue(spec.contains(""""reserve_month":true"""))
             assertFalse(spec.contains("start_id"))
@@ -47,6 +47,25 @@ class ComputeEnclaveReviewTest {
             """{"enclave_id":"a"}"""
         }, restart = { error("unexpected restart") })
         assertEquals(1, calls)
+    }
+
+    @Test
+    fun newIndexerUsesTheReviewedRoomAndRefusesAMissingOrChangedShape() {
+        val larger = seller.copy(shape = "cpu-2s", hour = 12_000_000, reserve = 8_640_000_000)
+        val catalog = ComputePrices(enclaves = listOf(seller, larger))
+        val offer = original.replace("cpu-1", "cpu-2s").replace("6000000", "12000000").replace("4320000000", "8640000000")
+        val review = catalog.preview("mail-indexer", larger, true, true, null, "cpu-2s") { spec ->
+            assertTrue(spec.contains(""""shape":"cpu-2s""""))
+            offer
+        }
+        assertEquals(larger.reserve, review.terms.amount)
+        var calls = 0
+        for (shape in listOf(null, "", "cpu-1")) {
+            assertTrue(runCatching {
+                catalog.preview("mail-indexer", larger, true, true, null, shape) { calls++; offer }
+            }.isFailure)
+        }
+        assertEquals(0, calls)
     }
 
     @Test
@@ -83,7 +102,7 @@ class ComputeEnclaveReviewTest {
             original.replace(""""label":"""", """"label":"AP"""),
             original.replace("indexer", "agents"),
         )) {
-            assertTrue(runCatching { prices.preview("mail-indexer", seller, true, true, null) { reply } }.isFailure)
+            assertTrue(runCatching { prices.preview("mail-indexer", seller, true, true, null, "cpu-1") { reply } }.isFailure)
         }
         var calls = 0
         val changed = seller.copy(hour = 7_000_000)

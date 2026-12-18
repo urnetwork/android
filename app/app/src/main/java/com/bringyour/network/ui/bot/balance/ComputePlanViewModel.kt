@@ -225,6 +225,10 @@ internal class ComputePlanViewModel @Inject constructor(
                 SidecarJson.decodeFromString<List<ComputeEnclaveCard>>(device.enclaves().list())
                     .filter { (it.restartable || it.running) && it.indexer == (sheet == "enclave") }
             } else emptyList()
+            val room = if (sheet == "enclave" && cards.isEmpty()) {
+                verify()
+                device.enclaves().indexerShape().also { check(it.isNotBlank()) }
+            } else null
             val current = if (cards.any { it.running }) {
                 verify()
                 val balance = compute.balance()
@@ -233,7 +237,7 @@ internal class ComputePlanViewModel @Inject constructor(
             } else reservations
             val next = prompt.takeIf { it.sheet.isNotEmpty() } ?: this.prompt?.takeIf { it.sheet == "storage" }
             copy(catalog = catalog, reservations = current, action = action, prompt = next,
-                cards = cards, review = null, disclosure = null, disclosureOpened = false)
+                cards = cards, indexerShape = room, review = null, disclosure = null, disclosureOpened = false)
         }
     }
 
@@ -329,7 +333,12 @@ internal class ComputePlanViewModel @Inject constructor(
                     return@withDevice copy(catalog = fresh, prompt = next, cards = emptyList())
                 }
             }
-            val preview = fresh.prices.preview(name, seller, prompt?.sheet == "enclave", reserve, card) {
+            val indexer = prompt?.sheet == "enclave"
+            val room = if (indexer && card == null) {
+                verify()
+                device.enclaves().indexerShape().also { check(it == indexerShape) }
+            } else null
+            val preview = fresh.prices.preview(name, seller, indexer, reserve, card, room) {
                 verify()
                 device.enclaves().launchPlan(it)
             }
@@ -388,7 +397,7 @@ internal class ComputePlanViewModel @Inject constructor(
         if (ui.busy) return
         val action = ui.action.takeIf { ui.prompt?.sheet in setOf("tiers", "credits", "renewal", "request", "upgrade") }
         ui = ui.copy(prompt = null, action = "", estimate = null, estimatedBytes = null, receipt = null, failed = false,
-            cards = emptyList(), review = null, disclosure = null, disclosureOpened = false)
+            cards = emptyList(), indexerShape = null, review = null, disclosure = null, disclosureOpened = false)
         if (!action.isNullOrEmpty()) run { compute, _ -> compute.notNow(action); this }
     }
 }

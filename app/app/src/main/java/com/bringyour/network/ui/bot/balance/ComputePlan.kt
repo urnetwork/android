@@ -263,6 +263,7 @@ internal data class ComputePlanUi(
     val estimatedBytes: Long? = null,
     val receipt: ComputeReceipt? = null,
     val cards: List<ComputeEnclaveCard> = emptyList(),
+    val indexerShape: String? = null,
     val review: ComputeEnclaveReview? = null,
     val disclosure: ComputeLaunchDisclosure? = null,
     val disclosureOpened: Boolean = false,
