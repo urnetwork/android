@@ -344,6 +344,42 @@ class BetaScreenTest {
     }
 
     @Test
+    fun aVisibleCardCountsOnceForEachVisitAcrossAllStates() {
+        val sdk = FakeSdk()
+        val gate = SidecarAppGate(developerSwitchAllowed = false, store = Store(), testChannel = true)
+        val access = BetaAccess(testChannel = true, sdk = sdk, gate = gate, post = { it() })
+        val viewModel = BetaViewModel(access)
+        val visiting = androidx.compose.runtime.mutableStateOf(false)
+        compose.setContent {
+            URNetworkTheme {
+                if (visiting.value) {
+                    BetaScreen(
+                        viewModel = viewModel,
+                        networkName = "Harbor",
+                        readPlan = {},
+                        openSupport = {},
+                        openCreateAccount = {},
+                        onBack = {},
+                    )
+                }
+            }
+        }
+        val visible = EarlyAccessView.entries.filter { it != EarlyAccessView.HIDDEN }
+        visible.forEachIndexed { index, view ->
+            compose.runOnIdle { access.beginPlanRead()!!(EarlyAccessState(view)) }
+            compose.runOnIdle { visiting.value = true }
+            compose.waitForIdle()
+            assertEquals(index + 1, sdk.events.size)
+            compose.runOnIdle { access.beginPlanRead()!!(EarlyAccessState(EarlyAccessView.REQUEST)) }
+            compose.waitForIdle()
+            assertEquals(index + 1, sdk.events.size)
+            compose.runOnIdle { visiting.value = false }
+            compose.waitForIdle()
+        }
+        assertEquals(visible.map { BetaEvent.CardShown }, sdk.events)
+    }
+
+    @Test
     fun aMembersLeaveTurnsBurnerAndBotOffAndDeletesNothing() {
         val sdk = FakeSdk()
         val store = Store()
@@ -374,9 +410,9 @@ class BetaScreenTest {
 
         assertFalse("off once the server took the leave", gate.open.value)
         assertEquals(1, planReads)
-        // The account is out, so the request card is presented again.
+        // The request card replaces the member card during the same visit.
         compose.onNodeWithTag(BETA_REQUEST_TAG).assertExists()
-        assertEquals(listOf<BetaEvent>(BetaEvent.Left(fromBeta = true), BetaEvent.CardShown), sdk.events)
+        assertEquals(listOf<BetaEvent>(BetaEvent.CardShown, BetaEvent.Left(fromBeta = true)), sdk.events)
         // Only the leave and its confirming plan read, with the switch's store untouched.
         assertEquals(0, sdk.otherCalls)
         assertEquals(0, store.touched)

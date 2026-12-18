@@ -32,7 +32,8 @@ class BetaViewModel @Inject constructor(
     val action: StateFlow<BetaAction> = access.action
 
     /** The card was presented once for this visit. */
-    fun cardShown() = access.cardShown()
+    internal val activeSignIn = access.activeSignIn
+    fun cardShown(owner: Any) = access.cardShown(owner)
 
     fun request(readPlan: () -> Unit) {
         access.request { result -> settled(result, readPlan) }

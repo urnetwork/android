@@ -94,18 +94,16 @@ fun BetaScreen(
 ) {
     val card by viewModel.card.collectAsState()
     val action by viewModel.action.collectAsState()
-    // once per presentation of the card, not per redraw
-    LaunchedEffect(card is BetaCardUi.Request) {
-        if (card is BetaCardUi.Request) {
-            viewModel.cardShown()
-        }
-    }
     // a production build, or a program the server has not opened: nothing
     // about the beta, and the screen leaves (the row that opened it is gone)
     if (card == BetaCardUi.Hidden) {
         LaunchedEffect(Unit) { onBack() }
         return
     }
+    // QD-2137. Every visible state counts, once per visit and sign-in.
+    // A change of place, successful request or leave is still the same visit.
+    val owner by viewModel.activeSignIn.collectAsState()
+    LaunchedEffect(owner) { viewModel.cardShown(owner) }
     val uriHandler = LocalUriHandler.current
     BetaFrame(
         card = card,

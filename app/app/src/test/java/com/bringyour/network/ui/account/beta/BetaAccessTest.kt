@@ -199,25 +199,45 @@ class BetaAccessTest {
     }
 
     @Test
-    fun requestBetaSendsTheRequestedEventThenTheCall() {
+    fun onlyAnAcceptedRequestForTheCurrentSignInCountsOnce() {
         val access = access()
         access.beginPlanRead()?.invoke(request)
         var answered: BetaCallResult? = null
 
         assertTrue(access.request { answered = it })
-        assertEquals(listOf<BetaEvent>(BetaEvent.Requested), sdk.events)
+        assertTrue(sdk.events.isEmpty())
         assertEquals(1, sdk.requests.size)
-        sdk.requests.removeAt(0)(BetaCallResult.GUEST)
+        val answer = sdk.requests.removeAt(0)
+        answer(BetaCallResult.TAKEN)
+        answer(BetaCallResult.TAKEN)
 
-        assertEquals(BetaCallResult.GUEST, answered)
+        assertEquals(BetaCallResult.TAKEN, answered)
+        assertEquals(listOf<BetaEvent>(BetaEvent.Requested), sdk.events)
         assertFalse(gate.open.value)
+    }
+
+    @Test
+    fun refusedFailedAndRetiredRequestsSendNoEvent() {
+        val access = access()
+        for (result in listOf(BetaCallResult.GUEST, BetaCallResult.REFUSED, BetaCallResult.FAILED)) {
+            access.beginPlanRead()!!(request)
+            var answered: BetaCallResult? = null
+            assertTrue(access.request { answered = it })
+            sdk.requests.removeAt(0)(result)
+            assertEquals(result, answered)
+        }
+        access.beginPlanRead()!!(request)
+        assertTrue(access.request { error("retired request") })
+        sdk.network!!("n1")
+        sdk.requests.single()(BetaCallResult.TAKEN)
+        assertTrue(sdk.events.isEmpty())
     }
 
     @Test
     fun theCardAndLinkEvents() {
         val access = access()
         access.beginPlanRead()!!(request)
-        access.cardShown()
+        access.cardShown(access.activeSignIn.value)
         // a tap counts only from a member, and ur.io/app is no beta link
         access.linkTapped(BetaLink(BetaLinkPlatform.APPLE, "https://testflight.example/join/abc"))
         member(access)
@@ -232,15 +252,16 @@ class BetaAccessTest {
     }
 
     @Test
-    fun aDelayedPresentationCountsOnlyACurrentRequestCard() {
+    fun aDelayedPresentationCountsOnlyForItsCurrentSignInAndVisibleCard() {
         val access = access()
         access.beginPlanRead()!!(request)
-        sdk.network!!("n2")
-        access.cardShown()
+        val retired = access.activeSignIn.value
+        sdk.network!!("n1")
+        access.cardShown(access.activeSignIn.value)
         access.beginPlanRead()!!(waiting)
-        access.cardShown()
+        access.cardShown(retired)
         member(access)
-        access.cardShown()
+        access.cardShown(retired)
         assertTrue(sdk.events.isEmpty())
     }
 
@@ -277,7 +298,7 @@ class BetaAccessTest {
             access.beginPlanRead()?.invoke(state)
             assertEquals(BetaStatus.NONE, access.status.value)
         }
-        access.cardShown()
+        access.cardShown(access.activeSignIn.value)
         assertFalse(access.request {})
         assertFalse(access.leave {})
         access.linkTapped(BetaLink(BetaLinkPlatform.APPLE, "https://testflight.example/join/abc"))
@@ -401,7 +422,7 @@ class BetaAccessTest {
         access.beginPlanRead()!!(request)
         sdk.generation++
         assertFalse(access.request {})
-        access.cardShown()
+        access.cardShown(access.activeSignIn.value)
         assertTrue(sdk.events.isEmpty())
 
         sdk.network!!("n1")

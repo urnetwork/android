@@ -122,7 +122,11 @@ class BetaAccess(
 
     // Each sign-in and successful action starts a new set of reads. Replies
     // from the previous set cannot expose links or reopen the gate.
-    private var signIn = Any()
+    // A local generation marker. A delayed presentation can be discarded
+    // without putting an account identifier in the UI or in an event.
+    private val signIn = MutableStateFlow(Any())
+    internal val activeSignIn: StateFlow<Any> = signIn.asStateFlow()
+    private var pendingCall: Any? = null
     private var isCurrent: () -> Boolean = { false }
     private var planEpoch = Any()
     private var availabilityEpoch = Any()
@@ -136,12 +140,13 @@ class BetaAccess(
 
     private fun accountChanged(id: String?, current: () -> Boolean) {
         isCurrent = current
-        signIn = Any()
+        pendingCall = null
         planEpoch = Any()
         availabilityEpoch = Any()
         networkId = id
         actionState.value = BetaAction.IDLE
         membership.accountChanged(id)
+        signIn.value = Any()
         settle()
     }
 
@@ -174,11 +179,14 @@ class BetaAccess(
             return false
         }
         actionState.value = BetaAction.SENDING
-        val owner = signIn
-        sdk.send(BetaEvent.Requested)
+        val call = Any()
+        pendingCall = call
         sdk.request { result ->
             post {
-                if (signIn === owner && isCurrent()) answered(result, onAnswer)
+                if (pendingCall !== call || !isCurrent()) return@post
+                pendingCall = null
+                if (result == BetaCallResult.TAKEN) sdk.send(BetaEvent.Requested)
+                answered(result, onAnswer)
             }
         }
         return true
@@ -210,11 +218,13 @@ class BetaAccess(
             return false
         }
         actionState.value = BetaAction.SENDING
-        val owner = signIn
+        val call = Any()
+        pendingCall = call
         val fromBeta = state.isAdmitted
         sdk.leave { result ->
             post {
-                if (signIn !== owner || !isCurrent()) return@post
+                if (pendingCall !== call || !isCurrent()) return@post
+                pendingCall = null
                 if (result == BetaCallResult.TAKEN) {
                     sdk.send(BetaEvent.Left(fromBeta = fromBeta))
                 }
@@ -225,8 +235,8 @@ class BetaAccess(
     }
 
     /** A presentation posted before a plan or account change can arrive late. */
-    fun cardShown() {
-        if (isCurrent() && status.value.state.view == EarlyAccessView.REQUEST) {
+    fun cardShown(owner: Any) {
+        if (owner === signIn.value && isCurrent() && status.value.state.view != EarlyAccessView.HIDDEN) {
             sdk.send(BetaEvent.CardShown)
         }
     }
