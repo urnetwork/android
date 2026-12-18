@@ -162,6 +162,14 @@
     <string name="become_supporter">Nhận UR Pro</string>
     <string name="best_available_provider">Nhà cung cấp tốt nhất hiện có</string>
     <string name="best_value">Giá trị nhất</string>
+    <string name="beta_channel_line">Bản beta đến qua TestFlight trên iPhone, iPad và Mac, qua chương trình thử nghiệm của Google Play trên Android, và trên web.</string>
+    <string name="beta_join_title">Tham gia bản beta</string>
+    <string name="beta_place_bar_front">Đầu hàng chờ</string>
+    <string name="beta_place_bar_newest">Yêu cầu mới nhất</string>
+    <string name="beta_place_note">Vị trí của bạn sẽ tiến lên khi những người phía trước được vào. Mỗi ngày có một vài người được chọn ngẫu nhiên, nên bạn có thể được vào sớm hơn.</string>
+    <string name="beta_place_position_label">Vị trí của bạn trong hàng chờ</string>
+    <string name="beta_place_waiting_label">Trong danh sách chờ</string>
+    <string name="beta_request">Yêu cầu tham gia beta</string>
     <string name="bittensor_choose_wallet">Chọn ví Bittensor của bạn</string>
     <string name="bittensor_continue_in_browser">Tiếp tục trong trình duyệt và phê duyệt yêu cầu trong tiện ích %1$s.</string>
     <string name="bittensor_error_address_not_in_wallet">Ví %1$s của bạn không có địa chỉ bạn đã nhập. Hãy thêm hoặc kết nối tài khoản đó trong ví, hoặc nhập một địa chỉ có trong ví.</string>

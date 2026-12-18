@@ -162,6 +162,14 @@
     <string name="become_supporter">UR Pro로 업그레이드</string>
     <string name="best_available_provider">최상의 사용 가능한 제공자</string>
     <string name="best_value">최고의 혜택</string>
+    <string name="beta_channel_line">베타 빌드는 iPhone, iPad, Mac에서는 TestFlight로, Android에서는 Google Play 테스트로, 그리고 웹에서 제공됩니다.</string>
+    <string name="beta_join_title">베타 참여하기</string>
+    <string name="beta_place_bar_front">대기열 맨 앞</string>
+    <string name="beta_place_bar_newest">최신 신청</string>
+    <string name="beta_place_note">앞에 있는 사람들이 참여할수록 순서가 앞당겨집니다. 매일 몇 명은 무작위로 선정되므로 더 일찍 참여할 수도 있습니다.</string>
+    <string name="beta_place_position_label">내 대기 순서</string>
+    <string name="beta_place_waiting_label">대기 명단 인원</string>
+    <string name="beta_request">베타 신청</string>
     <string name="bittensor_choose_wallet">Bittensor 지갑 선택</string>
     <string name="bittensor_continue_in_browser">브라우저에서 계속하고 %1$s 확장 프로그램에서 요청을 승인하세요.</string>
     <string name="bittensor_error_address_not_in_wallet">%1$s 지갑에 입력한 주소가 없습니다. 지갑에서 해당 계정을 추가 또는 연결하거나, 지갑에 있는 주소를 입력하세요.</string>

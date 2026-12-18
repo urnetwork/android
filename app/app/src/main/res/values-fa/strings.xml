@@ -162,6 +162,14 @@
     <string name="become_supporter">تهیهٔ UR Pro</string>
     <string name="best_available_provider">بهترین ارائه‌دهندهٔ در دسترس</string>
     <string name="best_value">به‌صرفه‌ترین</string>
+    <string name="beta_channel_line">نسخه‌های بتا از راه TestFlight روی iPhone، iPad و Mac، از راه آزمایش Google Play روی Android و روی وب می‌رسند.</string>
+    <string name="beta_join_title">به نسخهٔ بتا بپیوندید</string>
+    <string name="beta_place_bar_front">ابتدای صف</string>
+    <string name="beta_place_bar_newest">جدیدترین درخواست</string>
+    <string name="beta_place_note">با ورود کسانی که جلوتر از شما هستند، جایگاه شما جلو می‌رود. هر روز چند نفر به‌صورت تصادفی انتخاب می‌شوند، پس ممکن است زودتر وارد شوید.</string>
+    <string name="beta_place_position_label">جایگاه شما در صف</string>
+    <string name="beta_place_waiting_label">در فهرست انتظار</string>
+    <string name="beta_request">درخواست بتا</string>
     <string name="bittensor_choose_wallet">کیف پول Bittensor خود را انتخاب کنید</string>
     <string name="bittensor_continue_in_browser">در مرورگر خود ادامه دهید و درخواست را در افزونهٔ %1$s تأیید کنید.</string>
     <string name="bittensor_error_address_not_in_wallet">آدرسی که وارد کرده‌اید در کیف پول %1$s شما نیست. آن حساب را در کیف پول اضافه یا متصل کنید، یا آدرسی را وارد کنید که در این کیف پول وجود دارد.</string>
