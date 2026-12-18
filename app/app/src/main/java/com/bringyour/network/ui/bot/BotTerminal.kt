@@ -100,6 +100,9 @@ internal enum class BotLineKind {
     PROBLEM,
     UNTRUSTED_PROBLEM,
 
+    // A measured wait on the result. The target is untrusted text.
+    WAITED,
+
     // text: the error the run ended on
     FAILED,
 
@@ -159,6 +162,14 @@ internal data class BotTerminal(
             val kind = if (problem.untrusted) BotLineKind.UNTRUSTED_PROBLEM else BotLineKind.PROBLEM
             terminal.add(settings) {
                 BotTerminalEntry.Line(it, kind, botKeepEnd(problem.title, settings.blockMaxCharCount))
+            }
+        }.let { reported ->
+            event.longWaits.fold(reported) { terminal, wait ->
+                terminal.add(settings) {
+                    BotTerminalEntry.Line(
+                        it, BotLineKind.WAITED, botKeepEnd(wait.target, settings.blockMaxCharCount), wait.durationMs,
+                    )
+                }
             }
         }
         is BotEvent.Settled -> {

@@ -449,6 +449,14 @@
     <string name="bot_sessions_switch_title">Přepnout na %1$s</string>
     <string name="bot_sessions_switch_to">Kam</string>
     <string name="bot_sessions_title">Relace</string>
+    <string name="bot_wait_holds_agent">Agent</string>
+    <string name="bot_wait_holds_call">Volání</string>
+    <string name="bot_wait_holds_run">Běh</string>
+    <string name="bot_wait_holds_session">Relace</string>
+    <string name="bot_wait_job">Úloha</string>
+    <string name="bot_wait_parked">Pozastaveno</string>
+    <string name="bot_wait_waited">Čekání na %2$s trvalo %1$s</string>
+    <string name="bot_wait_waiting_on_you">Čeká na vás (%1$d)</string>
     <string name="bot_work_active_ago">aktivní %1$s</string>
     <string name="bot_work_batch">%1$s: %2$d z %3$d</string>
     <string name="bot_work_ended_at">Skončilo na %1$d z %2$d</string>

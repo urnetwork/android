@@ -452,6 +452,14 @@
     <string name="bot_sessions_switch_title">Switch to %1$s</string>
     <string name="bot_sessions_switch_to">To</string>
     <string name="bot_sessions_title">Sessions</string>
+    <string name="bot_wait_holds_agent">Agent</string>
+    <string name="bot_wait_holds_call">Call</string>
+    <string name="bot_wait_holds_run">Run</string>
+    <string name="bot_wait_holds_session">Session</string>
+    <string name="bot_wait_job">Job</string>
+    <string name="bot_wait_parked">Parked</string>
+    <string name="bot_wait_waited">Waited %1$s on %2$s</string>
+    <string name="bot_wait_waiting_on_you">%1$d waiting on you</string>
     <string name="bot_work_active_ago">active %1$s</string>
     <string name="bot_work_batch">%1$s: %2$d of %3$d</string>
     <string name="bot_work_ended_at">Ended at %1$d of %2$d</string>

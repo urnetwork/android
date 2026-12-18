@@ -449,6 +449,14 @@
     <string name="bot_sessions_switch_title">Переключиться на %1$s</string>
     <string name="bot_sessions_switch_to">Куда</string>
     <string name="bot_sessions_title">Сеансы</string>
+    <string name="bot_wait_holds_agent">Агент</string>
+    <string name="bot_wait_holds_call">Вызов</string>
+    <string name="bot_wait_holds_run">Запуск</string>
+    <string name="bot_wait_holds_session">Сеанс</string>
+    <string name="bot_wait_job">Задача</string>
+    <string name="bot_wait_parked">Приостановлено</string>
+    <string name="bot_wait_waited">Ожидание %2$s заняло %1$s</string>
+    <string name="bot_wait_waiting_on_you">Ждут вас (%1$d)</string>
     <string name="bot_work_active_ago">был активен %1$s</string>
     <string name="bot_work_batch">%1$s: %2$d из %3$d</string>
     <string name="bot_work_ended_at">Завершено на %1$d из %2$d</string>

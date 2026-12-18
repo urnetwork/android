@@ -70,6 +70,8 @@ internal data class BotWorkActivity(
     val activity: String? = null,
     @SerialName("last_active") val lastActive: String? = null,
     @SerialName("needs_you") val needsYou: Int? = null,
+    @SerialName("running_count") val runningCount: Int? = null,
+    val waits: List<BotWorkWait> = emptyList(),
 ) {
     val displayBusy: BotWorkBusy get() = if (busy == BotWorkBusy.Blocked) BotWorkBusy.Waiting else busy
 }
@@ -154,6 +156,8 @@ internal data class BotWorkSnapshot(
     val work: BotWorkReport?,
     val progress: BotWorkProgress? = null,
     val activity: BotWorkActivity? = null,
+    val parked: List<BotWorkParked> = emptyList(),
+    val jobs: List<BotWorkJob> = emptyList(),
 ) {
     val pair: BotWorkPair get() = BotWorkPair(agent, run)
 
@@ -451,4 +455,51 @@ internal fun projectBotWorkChange(
         !work.steps.map { it.id }.containsAll(change.changedStepIds)) return null
     val rows = if (work.steps.size <= settings.smallPlanSteps) work.steps else work.steps.filter { it.id in change.changedStepIds }
     return BotWorkChangeCardModel(change.target, change.counts, rows.toList())
+}
+
+/** Native wait rows from the member's own Work subscription. */
+@Serializable
+internal data class BotWorkWait(
+    val row: String = "",
+    val on: String = "",
+    val holds: String = "",
+    val call: String = "",
+    @SerialName("duration_ms") val durationMs: Long = 0,
+)
+
+/** A call may receive a replacement request while the earlier one still has an answer. */
+@Serializable
+internal data class BotWorkParked(
+    val parked: String = "",
+    val call: String = "",
+    val tool: String = "",
+    @SerialName("waiting_on") val waitingOn: String = "",
+    val outcome: String = "",
+)
+
+/** The job's private output is intentionally absent. */
+@Serializable
+internal data class BotWorkJob(val job: String = "", val tool: String = "", val call: String = "")
+
+/** A non-interactive summary. The run's card never approves a displayed command. */
+internal data class BotWaitRow(val kind: String, val target: String, val durationMs: Long? = null)
+
+/** Keep each simultaneous hold, including two calls on the same key. */
+internal fun botWaitRows(snapshot: BotWorkSnapshot): List<BotWaitRow> = buildList {
+    snapshot.activity?.waits.orEmpty().forEach { wait ->
+        if (wait.holds !in setOf("call", "agent", "run", "session") || wait.durationMs < 0) return@forEach
+        val name = botSanitize(wait.on).trim().ifEmpty { return@forEach }
+        val call = botSanitize(wait.call).trim()
+        val text = if (call.isEmpty()) name else "$name · $call"
+        add(BotWaitRow(wait.holds, text, wait.durationMs))
+    }
+    snapshot.parked.distinctBy { it.parked }.forEach { item ->
+        if (item.parked.isBlank() || item.outcome !in setOf("", "changed")) return@forEach
+        val text = listOf(item.tool, item.call, item.waitingOn).map { botSanitize(it).trim() }
+        if (text.all { it.isNotEmpty() }) add(BotWaitRow("parked", text.joinToString(" · ")))
+    }
+    snapshot.jobs.distinctBy { it.job }.forEach { item ->
+        val text = listOf(item.tool, item.call, item.job).map { botSanitize(it).trim() }
+        if (text.all { it.isNotEmpty() }) add(BotWaitRow("job", text.joinToString(" · ")))
+    }
 }

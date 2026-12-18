@@ -38,7 +38,13 @@ internal fun programRowSummaryWords(status: ProgramRowStatusPresentation.Summary
     }
     val words = programProgressWords(progress, status.outcome, locale)
     val activity = status.activity?.let { programActivityWords(it, locale) }
-    val attention = status.needsYou?.let { programAttentionWords(it, locale) }
+    val attention = status.needsYou?.let {
+        if (status.activity == ProgramRunActivity.Working) {
+            programAttentionWords(it, locale).copy(visible = stringResource(R.string.bot_wait_waiting_on_you, it))
+        } else {
+            programAttentionWords(it, locale)
+        }
+    }
     val additional = status.additionalRuns?.let {
         pluralStringResource(R.plurals.program_status_extra_runs, it, it)
     }

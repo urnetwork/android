@@ -449,6 +449,14 @@
     <string name="bot_sessions_switch_title">Mudar para %1$s</string>
     <string name="bot_sessions_switch_to">Para</string>
     <string name="bot_sessions_title">Sessões</string>
+    <string name="bot_wait_holds_agent">Agente</string>
+    <string name="bot_wait_holds_call">Chamada</string>
+    <string name="bot_wait_holds_run">Execução</string>
+    <string name="bot_wait_holds_session">Sessão</string>
+    <string name="bot_wait_job">Tarefa</string>
+    <string name="bot_wait_parked">Em pausa</string>
+    <string name="bot_wait_waited">Aguardou %1$s por %2$s</string>
+    <string name="bot_wait_waiting_on_you">À sua espera (%1$d)</string>
     <string name="bot_work_active_ago">ativo %1$s</string>
     <string name="bot_work_batch">%1$s: %2$d de %3$d</string>
     <string name="bot_work_ended_at">Terminou em %1$d de %2$d</string>

@@ -449,6 +449,14 @@
     <string name="bot_sessions_switch_title">%1$s पर स्विच करें</string>
     <string name="bot_sessions_switch_to">कहां</string>
     <string name="bot_sessions_title">सत्र</string>
+    <string name="bot_wait_holds_agent">एजेंट</string>
+    <string name="bot_wait_holds_call">कॉल</string>
+    <string name="bot_wait_holds_run">रन</string>
+    <string name="bot_wait_holds_session">सत्र</string>
+    <string name="bot_wait_job">काम</string>
+    <string name="bot_wait_parked">रुका हुआ</string>
+    <string name="bot_wait_waited">%2$s के लिए %1$s इंतज़ार किया</string>
+    <string name="bot_wait_waiting_on_you">आपके जवाब की प्रतीक्षा में (%1$d)</string>
     <string name="bot_work_active_ago">%1$s सक्रिय</string>
     <string name="bot_work_batch">%1$s: %3$d में से %2$d</string>
     <string name="bot_work_ended_at">%2$d में से %1$d पर समाप्त</string>

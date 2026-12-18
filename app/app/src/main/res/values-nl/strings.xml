@@ -449,6 +449,14 @@
     <string name="bot_sessions_switch_title">Overschakelen naar %1$s</string>
     <string name="bot_sessions_switch_to">Naar</string>
     <string name="bot_sessions_title">Sessies</string>
+    <string name="bot_wait_holds_agent">Agent</string>
+    <string name="bot_wait_holds_call">Aanroep</string>
+    <string name="bot_wait_holds_run">Uitvoering</string>
+    <string name="bot_wait_holds_session">Sessie</string>
+    <string name="bot_wait_job">Taak</string>
+    <string name="bot_wait_parked">Gepauzeerd</string>
+    <string name="bot_wait_waited">%1$s gewacht op %2$s</string>
+    <string name="bot_wait_waiting_on_you">Wacht op jou (%1$d)</string>
     <string name="bot_work_active_ago">actief %1$s</string>
     <string name="bot_work_batch">%1$s: %2$d van %3$d</string>
     <string name="bot_work_ended_at">Geëindigd bij %1$d van %2$d</string>

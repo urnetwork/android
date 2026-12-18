@@ -68,6 +68,7 @@ import com.bringyour.network.ui.bot.BotWorkLabels
 import com.bringyour.network.ui.bot.BotWorkLayout
 import com.bringyour.network.ui.bot.BotWorkStep
 import com.bringyour.network.ui.bot.BotWorkStepState
+import com.bringyour.network.ui.bot.BotRunWaitRows
 import com.bringyour.network.ui.bot.BotWorkTrack
 import com.bringyour.network.ui.components.LocalWindowLayout
 import com.bringyour.network.ui.components.SkeletonLine
@@ -152,6 +153,7 @@ internal fun BotWorkPlanContent(
                             Text(labels.work.needsYou(it), style = MaterialTheme.typography.bodySmall)
                         }
                     }
+                    BotRunWaitRows(ui.snapshot)
                     ui.snapshot.work?.let {
                         BotWorkPlanStepList(it.steps, compact, labels, layout)
                     }

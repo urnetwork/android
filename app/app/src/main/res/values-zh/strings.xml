@@ -449,6 +449,14 @@
     <string name="bot_sessions_switch_title">切换到 %1$s</string>
     <string name="bot_sessions_switch_to">前往</string>
     <string name="bot_sessions_title">会话</string>
+    <string name="bot_wait_holds_agent">智能体</string>
+    <string name="bot_wait_holds_call">调用</string>
+    <string name="bot_wait_holds_run">运行</string>
+    <string name="bot_wait_holds_session">会话</string>
+    <string name="bot_wait_job">任务</string>
+    <string name="bot_wait_parked">已挂起</string>
+    <string name="bot_wait_waited">等待%2$s用了%1$s</string>
+    <string name="bot_wait_waiting_on_you">等你处理（%1$d）</string>
     <string name="bot_work_active_ago">%1$s活跃</string>
     <string name="bot_work_batch">%1$s：%2$d/%3$d</string>
     <string name="bot_work_ended_at">在 %1$d/%2$d 处结束</string>
