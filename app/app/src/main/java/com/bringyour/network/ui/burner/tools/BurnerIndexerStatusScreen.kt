@@ -51,8 +51,8 @@ import com.bringyour.network.ui.burner.BurnerRoute
 import com.bringyour.network.ui.components.SkeletonText
 import com.bringyour.network.ui.components.focusRing
 import com.bringyour.network.ui.components.tabletReadableColumn
-import com.bringyour.network.ui.theme.Black
 import com.bringyour.network.ui.theme.TopBarTitleTextStyle
+import com.bringyour.network.ui.theme.PageBackground
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -80,7 +80,7 @@ internal fun BurnerIndexerStatusScreen(
     }
 
     Scaffold(
-        containerColor = Black,
+        containerColor = PageBackground,
         topBar = {
             CenterAlignedTopAppBar(
                 title = { Text(stringResource(id = R.string.burner_indexer), style = TopBarTitleTextStyle) },
@@ -89,7 +89,7 @@ internal fun BurnerIndexerStatusScreen(
                         Icon(Icons.AutoMirrored.Filled.KeyboardArrowLeft, stringResource(id = R.string.back))
                     }
                 },
-                colors = TopAppBarDefaults.centerAlignedTopAppBarColors(containerColor = Black),
+                colors = TopAppBarDefaults.centerAlignedTopAppBarColors(containerColor = PageBackground),
             )
         },
     ) { padding ->

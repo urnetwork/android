@@ -32,6 +32,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.unit.dp
 import com.bringyour.sdk.ConnectLocation
+import com.bringyour.sdk.Sdk
 import com.bringyour.network.R
 import com.bringyour.network.ui.components.URSearchInput
 import com.bringyour.network.ui.components.tabletReadableColumn
@@ -68,6 +69,9 @@ fun BrowseLocations(
     favorites: List<ConnectLocation> = listOf(),
     isFavorite: (ConnectLocation) -> Boolean = { false },
     toggleFavorite: (ConnectLocation) -> Unit = {},
+    // what the list says over its rows, the sdk's (LocationsListViewModel.
+    // feedNotice)
+    feedNotice: String,
 ) {
 
     val scope = rememberCoroutineScope()
@@ -129,7 +133,7 @@ fun BrowseLocations(
         Spacer(modifier = Modifier.height(18.dp))
 
 
-        if (fetchLocationsState == FilterLocationsState.Error) {
+        if (feedNotice == Sdk.LocationsFeedNoticeFailed) {
             Column(
                 modifier = Modifier.padding(horizontal = 16.dp)
             ) {
@@ -164,6 +168,7 @@ fun BrowseLocations(
                 favorites = favorites,
                 isFavorite = isFavorite,
                 toggleFavorite = toggleFavorite,
+                feedNotice = feedNotice,
             )
         }
     }

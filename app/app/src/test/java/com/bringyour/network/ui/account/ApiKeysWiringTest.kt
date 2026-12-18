@@ -244,7 +244,7 @@ class ApiKeysWiringTest {
         val res = moduleFile("src/main/res/values/strings.xml").parentFile!!.parentFile!!
         val english = strings(File(res, "values"))
         val keys = english.keys.filter { it.startsWith("api_keys_") }
-        assertEquals(20, keys.size)
+        assertEquals(21, keys.size)
         // the screen also reuses these
         for (shared in listOf("cancel", "done", "retry", "create", "back", "loading")) {
             assertTrue(shared, english.containsKey(shared))

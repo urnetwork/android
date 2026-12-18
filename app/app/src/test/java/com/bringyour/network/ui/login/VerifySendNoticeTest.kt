@@ -65,4 +65,15 @@ class VerifySendNoticeTest {
         assertEquals(VerifySendNotice.SendFailed, VerifySendNotice.from(true, null))
         assertEquals(VerifySendNotice.Sent, VerifySendNotice.from(false, null))
     }
+
+    // a send whose outcome is unknown may have sent the code (android audit
+    // AND-12): check the inbox before asking for another, never "the send failed"
+    @Test
+    fun aSendWhoseOutcomeIsUnknownIsUnconfirmed() {
+        assertEquals(VerifySendNotice.Unconfirmed, VerifySendNotice.from(true, null, outcomeUnknown = true))
+        assertEquals(VerifySendNotice.Unconfirmed, passwordResetNotice(true, null, outcomeUnknown = true))
+        // an answer the server gave decides it
+        assertEquals(VerifySendNotice.Sent, VerifySendNotice.from(false, null, outcomeUnknown = true))
+        assertEquals(VerifySendNotice.SendFailed, VerifySendNotice.from(true, null))
+    }
 }

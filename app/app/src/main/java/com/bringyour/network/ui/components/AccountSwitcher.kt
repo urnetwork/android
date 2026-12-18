@@ -63,11 +63,14 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import com.bringyour.network.ui.settings.AppearanceToggle
+import com.bringyour.network.ui.theme.FloatingShadowDrawn
 import com.bringyour.network.ui.theme.ProGold
 import com.bringyour.network.ui.theme.ProGoldLight
 import com.bringyour.network.ui.theme.BlueMedium
 import com.bringyour.network.ui.theme.MainBorderBase
 import com.bringyour.network.ui.theme.URNetworkTheme
+import com.bringyour.network.ui.theme.floatingEdge
 import com.bringyour.network.ui.wallet.BittensorKeyScreenRequests
 import com.bringyour.network.ui.wallet.BittensorKeySignOut
 import com.bringyour.network.ui.wallet.BittensorKeySignOutDialog
@@ -227,8 +230,20 @@ fun AccountSwitcherPopup(
                 modifier = Modifier
                     .focusProperties { canFocus = false }
                     .clickable(onClick = onDismiss)
-                    .clip(RoundedCornerShape(6.dp))
-                    .shadow(6.dp)
+                    .then(
+                        // the floating edge: the light theme's shadow and
+                        // hairline; the dark theme's own shadow, and its hairline
+                        if (FloatingShadowDrawn) {
+                            Modifier
+                                .floatingEdge(RoundedCornerShape(6.dp))
+                                .clip(RoundedCornerShape(6.dp))
+                        } else {
+                            Modifier
+                                .clip(RoundedCornerShape(6.dp))
+                                .shadow(6.dp)
+                                .floatingEdge(RoundedCornerShape(6.dp))
+                        }
+                    )
             ) {
                 Surface(
                     modifier = Modifier
@@ -260,6 +275,10 @@ fun GuestPopup(
             onClick = {},
             isSelected = true,
         )
+
+        HorizontalDivider()
+
+        PopupAppearanceRow()
 
         HorizontalDivider()
 
@@ -313,6 +332,8 @@ fun AuthenticatedPopup(
             isSelected = true,
         )
         HorizontalDivider()
+        PopupAppearanceRow()
+        HorizontalDivider()
         PopupActionRow(
             iconResourceId = R.drawable.sign_out,
             text = stringResource(id = R.string.sign_out),
@@ -333,6 +354,23 @@ fun AuthenticatedPopup(
             },
         )
     }
+}
+
+/**
+ * The appearance under the profile (owner, 2026-12-07: "an easy light
+ * mode/dark mode/auto toggle under the profile in the account screen"):
+ * Settings' toggle, on the menu's rows' surface. A choice recolors the app,
+ * this menu included, at once.
+ */
+@Composable
+fun PopupAppearanceRow() {
+    AppearanceToggle(
+        modifier = Modifier
+            .fillMaxWidth()
+            .background(MainBorderBase)
+            .padding(horizontal = 12.dp, vertical = 12.dp)
+            .testTag("acceptance.account.appearance")
+    )
 }
 
 @Composable

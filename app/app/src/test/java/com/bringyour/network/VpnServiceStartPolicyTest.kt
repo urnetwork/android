@@ -259,45 +259,38 @@ class VpnServiceStartPolicyTest {
         assertFalse(vpnServiceStartRetryEligible(true, true, false, false, false))
     }
 
+    // The service start retry and the tunnel's own retry wait out the sdk's
+    // TunnelStartBackoff (MainApplication.tunnelStartDelayMillis; its tests
+    // are the sdk's tunnel_start_backoff_test.go). Only the Always-on guard
+    // keeps these steps: it also runs before first unlock, with no sdk.
     @Test
-    fun foregroundStartRetryBackoffCapsWithoutOverflowingTheIndex() {
-        assertEquals(1_000L, vpnServiceStartRetryDelayMillis(0))
-        assertEquals(2_000L, vpnServiceStartRetryDelayMillis(1))
-        assertEquals(5_000L, vpnServiceStartRetryDelayMillis(2))
-        assertEquals(10_000L, vpnServiceStartRetryDelayMillis(3))
-        assertEquals(30_000L, vpnServiceStartRetryDelayMillis(4))
-        assertEquals(30_000L, vpnServiceStartRetryDelayMillis(Int.MAX_VALUE))
-        assertEquals(1_000L, vpnServiceStartRetryDelayMillis(-1))
-    }
-
-    @Test
-    fun tunnelRetryBackoffIsImmediateEnoughThenCapsAtThirtySeconds() {
+    fun alwaysOnGuardRetryBackoffIsImmediateEnoughThenCapsAtThirtySeconds() {
         val settings = VpnTunnelTimingSettings()
-        assertEquals(250L, tunnelRetryDelayMillis(settings, 0))
-        assertEquals(1_000L, tunnelRetryDelayMillis(settings, 1))
-        assertEquals(2_000L, tunnelRetryDelayMillis(settings, 2))
-        assertEquals(5_000L, tunnelRetryDelayMillis(settings, 3))
-        assertEquals(10_000L, tunnelRetryDelayMillis(settings, 4))
-        assertEquals(30_000L, tunnelRetryDelayMillis(settings, 5))
-        assertEquals(30_000L, tunnelRetryDelayMillis(settings, 500))
-        assertEquals(250L, tunnelRetryDelayMillis(settings, -1))
+        assertEquals(250L, alwaysOnGuardRetryDelayMillis(settings, 0))
+        assertEquals(1_000L, alwaysOnGuardRetryDelayMillis(settings, 1))
+        assertEquals(2_000L, alwaysOnGuardRetryDelayMillis(settings, 2))
+        assertEquals(5_000L, alwaysOnGuardRetryDelayMillis(settings, 3))
+        assertEquals(10_000L, alwaysOnGuardRetryDelayMillis(settings, 4))
+        assertEquals(30_000L, alwaysOnGuardRetryDelayMillis(settings, 5))
+        assertEquals(30_000L, alwaysOnGuardRetryDelayMillis(settings, 500))
+        assertEquals(250L, alwaysOnGuardRetryDelayMillis(settings, -1))
         assertEquals(30_000L, settings.alwaysOnConnectRetryMillis)
     }
 
     @Test
-    fun nonDefaultTunnelRetryDelaysAreHonored() {
-        val settings = VpnTunnelTimingSettings(tunnelRetryDelaysMillis = listOf(5L, 7L))
+    fun nonDefaultAlwaysOnGuardRetryDelaysAreHonored() {
+        val settings = VpnTunnelTimingSettings(alwaysOnGuardRetryDelaysMillis = listOf(5L, 7L))
 
-        assertEquals(5L, tunnelRetryDelayMillis(settings, 0))
-        assertEquals(7L, tunnelRetryDelayMillis(settings, 1))
-        assertEquals(7L, tunnelRetryDelayMillis(settings, 9))
-        assertEquals(5L, tunnelRetryDelayMillis(settings, -1))
+        assertEquals(5L, alwaysOnGuardRetryDelayMillis(settings, 0))
+        assertEquals(7L, alwaysOnGuardRetryDelayMillis(settings, 1))
+        assertEquals(7L, alwaysOnGuardRetryDelayMillis(settings, 9))
+        assertEquals(5L, alwaysOnGuardRetryDelayMillis(settings, -1))
     }
 
     @Test
-    fun emptyTunnelRetryDelaysAreRejected() {
+    fun emptyAlwaysOnGuardRetryDelaysAreRejected() {
         assertThrows(IllegalArgumentException::class.java) {
-            VpnTunnelTimingSettings(tunnelRetryDelaysMillis = emptyList())
+            VpnTunnelTimingSettings(alwaysOnGuardRetryDelaysMillis = emptyList())
         }
     }
 

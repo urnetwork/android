@@ -47,6 +47,7 @@ import com.bringyour.network.ui.theme.BlueDark
 import com.bringyour.network.ui.theme.BlueLight
 import com.bringyour.network.ui.theme.TextMuted
 import com.bringyour.network.ui.theme.URNetworkTheme
+import com.bringyour.network.ui.theme.TextPrimary
 
 /**
  * An info icon that opens a popup explaining something. The 16 dp glyph sits
@@ -152,7 +153,7 @@ private fun InfoPopupPreview() {
                     Column() {
                         Row {
                             Text(
-                                stringResource(id = R.string.unlock_supporter_tooltip),
+                                stringResource(id = R.string.pro_benefits_tooltip),
                                 style = MaterialTheme.typography.bodySmall,
                                 color = BlueLight
                             )
@@ -175,7 +176,7 @@ private fun InfoPopupPreview() {
                             )
                             Icon(imageVector = Icons.AutoMirrored.Filled.ArrowForward,
                                 contentDescription = null,
-                                tint = Color.White,
+                                tint = TextPrimary,
                                 modifier = Modifier.size(20.dp)
                             )
                         }

@@ -7,6 +7,7 @@ import androidx.compose.animation.core.VectorConverter
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.referentialEqualityPolicy
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
@@ -22,23 +23,26 @@ import com.bringyour.network.ForegroundDeviceControllerOwner
 import com.bringyour.network.MainApplication
 import com.bringyour.network.TAG
 import com.bringyour.network.TransportDelayUi
+import com.bringyour.network.ui.shared.models.ConnectDisplayState
 import com.bringyour.network.ui.shared.models.ConnectStatus
-import com.bringyour.network.ui.theme.BlueLight
 import com.bringyour.network.ui.stats.IpFamilyPoint
-import com.bringyour.network.ui.theme.Green
-import com.bringyour.network.ui.theme.Pink
-import com.bringyour.network.ui.theme.Red
-import com.bringyour.network.ui.theme.Yellow
+import com.bringyour.network.ui.theme.StatusRed
+import com.bringyour.network.ui.theme.StatusGreen
+import com.bringyour.network.ui.theme.BrandBlueLight
+import com.bringyour.network.ui.theme.BrandGreen
+import com.bringyour.network.ui.theme.BrandPink
+import com.bringyour.network.ui.theme.BrandRed
+import com.bringyour.network.ui.theme.BrandYellow
+import com.bringyour.network.ui.theme.ConnectGridEvaluating
+import com.bringyour.network.ui.theme.ConnectGridNotAdded
 import com.bringyour.sdk.ConnectGrid
 import com.bringyour.sdk.ConnectLocation
 import com.bringyour.sdk.ContractStatus
 import com.bringyour.sdk.DeviceLocal
 import com.bringyour.sdk.Id
-import com.bringyour.sdk.PerformanceProfile
 import com.bringyour.sdk.ProviderGridPoint
 import com.bringyour.sdk.Sdk
 import com.bringyour.sdk.Sub
-import com.bringyour.sdk.WindowSizeSettings
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
 import androidx.compose.runtime.mutableStateListOf
@@ -46,6 +50,7 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 
 /**
@@ -58,7 +63,7 @@ import kotlinx.coroutines.launch
  * connect gate and the connect command queue through constructor arguments,
  * so tests run it on a fake sdk with a held gate and a held queue
  * (ConnectViewModelTest). The app's are the device manager's device,
- * ProcessLifecycleOwner, MainApplication.checkStartConnect and
+ * ProcessLifecycleOwner, the sdk's start gate (MainApplication.startConnect) and
  * MainApplication.connectCommands.
  *
  * Its connects and disconnects run on the connect command queue, off the main
@@ -93,7 +98,8 @@ internal constructor(
             }
         },
         startConnect = (appContext as? com.bringyour.network.MainApplication)?.startConnect
-            ?: StartConnect(check = { it(false) }, render = {}),
+            // only a test context has no app: no gate, every start is admitted
+            ?: StartConnect(gate = { null }, postMain = { it() }, render = {}),
         connectCommands = (appContext as? com.bringyour.network.MainApplication)?.connectCommands
             // only a test context has no app: commands run where they are made
             ?: ConnectCommands(execute = { it.run() }, postMain = { it.run() }),
@@ -117,13 +123,30 @@ internal constructor(
     private val _connectStatus = MutableStateFlow(ConnectStatus.DISCONNECTED)
     val connectStatus: StateFlow<ConnectStatus> = _connectStatus
 
-    var selectedLocation by mutableStateOf<ConnectLocation?>(null)
+    private val _outOfBalanceUpgrade = MutableStateFlow(false)
+
+    /**
+     * The connect controls are the upgrade, "Insufficient balance", as the
+     * sdk's snapshot decides ([ConnectController.outOfBalanceUpgrade]).
+     */
+    val outOfBalanceUpgrade: StateFlow<Boolean> = _outOfBalanceUpgrade
+
+    // each location the sdk gives is a new value: by the generated equals a
+    // location whose exclusions alone changed is the one before (its
+    // ExcludeLocationIds is a list, which that equals does not compare)
+    var selectedLocation by mutableStateOf<ConnectLocation?>(null, referentialEqualityPolicy())
         private set
 
     // the selected location's name while the sdk says it has no post-quantum
     // exits right now (PostQuantumUnavailableNotice), null otherwise
     var postQuantumUnavailableLocationName by mutableStateOf<String?>(null)
         private set
+
+    // the sdk's kill switch notice (ConnectViewController.getKillSwitchNoticeVisible):
+    // the kill switch on while the connection is disconnected (KillSwitchNotice).
+    // False while no controller is presented
+    private val _killSwitchNoticeVisible = MutableStateFlow(false)
+    val killSwitchNoticeVisible: StateFlow<Boolean> = _killSwitchNoticeVisible
 
     var windowCurrentSize by mutableIntStateOf(0)
         private set
@@ -137,7 +160,9 @@ internal constructor(
     var ipFamilyPoints by mutableStateOf<List<IpFamilyPoint>>(listOf())
         private set
 
-    var grid by mutableStateOf<ConnectGrid?>(null)
+    // the grid is a handle, the same only as itself: its generated equals has
+    // no field to compare, so any two grids are equal by it
+    var grid by mutableStateOf<ConnectGrid?>(null, referentialEqualityPolicy())
         private set
 
     // last published grid signature; skip redundant recomposition when the SDK
@@ -219,14 +244,10 @@ internal constructor(
     val setSelectedWindowType: (WindowType) -> Unit = {
         selectedWindowType = it
 
-        if (selectedWindowType == WindowType.AUTO) {
-            /**
-             * disable "fixed IP size"
-             * this will trigger updatePerformanceProfile so we don't need to call it
-             */
-
+        if (fixedIpSize && !Sdk.canUseFixedIp(it.sdkWindowType)) {
+            // Fixed IP goes off in a mode it does not apply in, as the sdk
+            // says; that updates the profile too
             setFixedIpSize(false)
-
         } else {
             updatePerformanceProfile()
         }
@@ -255,6 +276,8 @@ internal constructor(
     val device: DeviceLocal?
         get() = (viewControllerDevice as? SdkConnectDevice)?.device ?: deviceManager.device
 
+    // the connected button's big dots, its cover colors: the brand's own
+    // colors in both themes (BrandRed, ...)
     val initSuccessPoints: (Float) -> Unit = { canvasSizePx ->
 
         successPoints.clear()
@@ -269,14 +292,14 @@ internal constructor(
                                         ),
                                 targetOffset =
                                         Offset(canvasSizePx.times(.4f), canvasSizePx.times(0.95f)),
-                                color = Red,
+                                color = { BrandRed },
                                 radius = canvasSizePx
                         ),
                         AnimatedSuccessPoint(
                                 initialOffset =
                                         Offset(canvasSizePx.times(2.55f), canvasSizePx.times(3.3f)),
                                 targetOffset = Offset(canvasSizePx.times(2), canvasSizePx.times(2)),
-                                color = Pink,
+                                color = { BrandPink },
                                 radius = canvasSizePx
                         ),
                         AnimatedSuccessPoint(
@@ -284,7 +307,7 @@ internal constructor(
                                         Offset(canvasSizePx.times(3.5f), canvasSizePx.times(0.3f)),
                                 targetOffset =
                                         Offset(canvasSizePx.times(2.25f), canvasSizePx.times(0.8f)),
-                                color = Green,
+                                color = { BrandGreen },
                                 radius = canvasSizePx
                         ),
                         AnimatedSuccessPoint(
@@ -292,7 +315,7 @@ internal constructor(
                                         Offset(canvasSizePx.times(0.8f), -canvasSizePx.times(1.5f)),
                                 targetOffset =
                                         Offset(canvasSizePx.times(0.8f), canvasSizePx.times(0.05f)),
-                                color = Yellow,
+                                color = { BrandYellow },
                                 radius = canvasSizePx
                         ),
                         AnimatedSuccessPoint(
@@ -300,7 +323,7 @@ internal constructor(
                                         Offset(-canvasSizePx.times(1.5f), canvasSizePx.times(3f)),
                                 targetOffset =
                                         Offset(canvasSizePx.times(.75f), canvasSizePx.times(2.25f)),
-                                color = BlueLight,
+                                color = { BrandBlueLight },
                                 radius = canvasSizePx
                         ),
                 )
@@ -318,17 +341,27 @@ internal constructor(
 
     /**
      * What the connect screen shows: the connecting state while a start waits
-     * on its balance, else [connectStatus] (StartConnectAdmission).
+     * on the sdk's balance read, else [connectStatus] (StartConnect).
      */
     val displayConnectStatus: StateFlow<ConnectStatus> = connectDisplay.displayStatus
 
     /**
+     * What the status line says of the connection: the sdk's display state
+     * (owner, 2026-12-08: "Extras for all apps"), held over a tap like
+     * [displayConnectStatus].
+     */
+    val displayState: StateFlow<ConnectDisplayState> = connectDisplay.displayState
+
+    /**
      * Every in-app connect (the connect button and drawer, a location pick, a
-     * link) passes the start connect gate: out of balance it opens the
-     * upgrade screen instead of starting the tunnel, and the connect waits on
-     * the balance to be retried by itself (MainApplication.startConnectBlocked).
-     * The gate may first fetch a fresh account balance, so the connect starts
-     * from its callback, and the screen shows the connecting state meanwhile.
+     * link) passes the sdk's start gate: out of balance it opens the upgrade
+     * screen instead of starting the tunnel, and the connect waits on the
+     * balance to be retried by itself (MainApplication.startConnectBlocked). A
+     * location picked while connected is a new connect too: out of balance it
+     * is blocked the same, and the connection stays as it is (owner,
+     * 2026-12-08). The sdk may first read a fresh account balance, so the
+     * connect starts from its callback, and the screen shows the connecting
+     * state meanwhile.
      */
     val connect: (ConnectLocation?) -> Unit = { location ->
         val app = appContext as? com.bringyour.network.MainApplication
@@ -337,6 +370,9 @@ internal constructor(
             startConnect.request(
                 connectEnabled = connectCommands.connectRequested(device),
                 connect = true,
+                // the kind names the surface in the sdk's log
+                gesture = if (location != null) StartGateValues.GESTURE_LOCATION else StartGateValues.GESTURE_CONNECT_BUTTON,
+                newConnect = true,
                 owner = this,
                 apply = { blocked ->
                     if (currentDevice?.identity === device.identity) {
@@ -351,7 +387,6 @@ internal constructor(
                         }
                     }
                 },
-                waiting = {},
                 ended = {},
                 onResult = {},
             )
@@ -360,34 +395,43 @@ internal constructor(
 
 
 
+    /**
+     * Sets and saves the profile of the drawer's options with the advanced
+     * provider settings, which the sdk builds (LocalState.BuildPerformanceProfile):
+     * always a profile, even for Auto, so the orthogonal settings (allow
+     * direct, post quantum encryption) persist and apply in every mode; Web and
+     * Streaming keep the fewest to the most providers, and every mode Fixed IP
+     * applies in (Sdk.canUseFixedIp, Auto too) keeps one exit with it. Built
+     * again when the advanced provider settings change.
+     */
     val updatePerformanceProfile: () -> Unit = {
+        deviceManager.asyncLocalState?.localState?.let { localState ->
+            deviceManager.performanceProfile = localState.buildPerformanceProfile(
+                selectedWindowType.sdkWindowType,
+                fixedIpSize,
+                allowDirect,
+                postQuantumEncryption,
+            )
+        }
+    }
 
-        // always a profile, even for window type auto, so the orthogonal
-        // settings (allow direct, post quantum encryption) persist and apply
-        // in every mode
-        val performanceProfile = PerformanceProfile()
-        performanceProfile.allowDirect = allowDirect
-        performanceProfile.postQuantumEncryption = postQuantumEncryption
+    // the profile again when the advanced provider settings change
+    // (AdvancedSettingsViewModel); the listener's thread is the writer's
+    private var advancedSub: Sub? = null
+    private var advancedLocalState: com.bringyour.sdk.LocalState? = null
 
-        when (selectedWindowType) {
-            WindowType.AUTO -> {
-                // no fixed window type or size
-                performanceProfile.windowType = Sdk.WindowTypeAuto
-            }
-            WindowType.QUALITY, WindowType.SPEED -> {
-                performanceProfile.windowType =
-                        if (selectedWindowType == WindowType.QUALITY) Sdk.WindowTypeQuality
-                        else Sdk.WindowTypeSpeed
-
-                val windowSizeSettings = WindowSizeSettings()
-                windowSizeSettings.windowSizeMin = if (this.fixedIpSize) 1 else 2
-                windowSizeSettings.windowSizeMax = if (this.fixedIpSize) 1 else 4
-                performanceProfile.windowSize = windowSizeSettings
+    private fun followAdvancedProviderSettings() {
+        val localState = deviceManager.asyncLocalState?.localState
+        if (localState === advancedLocalState) {
+            return
+        }
+        advancedSub?.close()
+        advancedSub = localState?.addAdvancedProviderSettingsChangeListener {
+            viewModelScope.launch(Dispatchers.Main) {
+                updatePerformanceProfile()
             }
         }
-
-        deviceManager.performanceProfile = performanceProfile
-
+        advancedLocalState = localState
     }
 
     private fun addListener(listener: (ConnectController) -> Sub) {
@@ -522,13 +566,20 @@ internal constructor(
         }
     }
 
+    // the connecting grid's dots, in the theme's colors, read when a dot takes
+    // its color: an added provider in the status green, as the status dot
+    // beside "Connected to N providers" (dim in the light theme), a failed or
+    // removed one in the status red, one in evaluation in the brand's yellow
+    // in the dark theme and grey in the light one, and one not added in the
+    // status red in the dark theme and grey in the light one (light theme
+    // review, 2026-12-07)
     val getStateColor: (ProviderPointState?) -> Color = { state ->
         when (state) {
-            ProviderPointState.IN_EVALUATION -> Yellow
-            ProviderPointState.EVALUATION_FAILED -> Red
-            ProviderPointState.NOT_ADDED -> Red
-            ProviderPointState.ADDED -> Green
-            ProviderPointState.REMOVED -> Red
+            ProviderPointState.IN_EVALUATION -> ConnectGridEvaluating
+            ProviderPointState.EVALUATION_FAILED -> StatusRed
+            ProviderPointState.NOT_ADDED -> ConnectGridNotAdded
+            ProviderPointState.ADDED -> StatusGreen
+            ProviderPointState.REMOVED -> StatusRed
             else -> Color.Transparent
         }
     }
@@ -585,7 +636,13 @@ internal constructor(
 
     private fun updateConnectionStatus() {
         viewModelScope.launch { checkConnectFailure() }
+        // the snapshot's upgrade, read with its display state
+        _outOfBalanceUpgrade.value = connectVc?.outOfBalanceUpgrade ?: false
         connectVc?.let { vc ->
+            // the sdk's display state, read with the status: the line draws it
+            vc.displayState?.let { ConnectDisplayState.fromString(it) }?.let { state ->
+                viewModelScope.launch { connectDisplay.reportedDisplayState(state) }
+            }
             vc.connectionStatus?.let { status ->
                 ConnectStatus.fromString(status)?.let { statusFromStr ->
                     viewModelScope.launch {
@@ -611,6 +668,12 @@ internal constructor(
         addListener { vc -> vc.addConnectionStatusListener { viewModelScope.launch { updateConnectionStatus() } } }
     }
 
+    // the snapshot's display state changes with no status event when the
+    // sdk's degrade hold runs out
+    private val addSnapshotListener = {
+        addListener { vc -> vc.addSnapshotListener { viewModelScope.launch { updateConnectionStatus() } } }
+    }
+
     private fun updateSelectedLocation() {
         connectVc?.let {
             val location = it.selectedLocation
@@ -633,6 +696,19 @@ internal constructor(
 
     private val addPostQuantumUnavailableListener = {
         addListener { vc -> vc.addPostQuantumUnavailableListener { updatePostQuantumUnavailable() } }
+    }
+
+    // as the post-quantum notice: the controller's getter takes only its own
+    // state lock, read where the listener reports, applied on the main thread
+    private fun updateKillSwitchNotice() {
+        connectVc?.let {
+            val visible = it.killSwitchNoticeVisible
+            viewModelScope.launch { _killSwitchNoticeVisible.value = visible }
+        }
+    }
+
+    private val addKillSwitchNoticeListener = {
+        addListener { vc -> vc.addKillSwitchNoticeListener { updateKillSwitchNotice() } }
     }
 
     val disconnect: () -> Unit = {
@@ -719,13 +795,6 @@ internal constructor(
 
     val addTunnelListener: () -> Unit = {
         val device = viewControllerDevice
-        val tunnelStarted = device?.tunnelStarted
-
-        if (tunnelStarted == true) {
-            this.tunnelConnected = true
-            updateDisplayReconnectTunnel()
-        }
-
         val sub =
                 device?.addTunnelChangeListener { tunnelConnected ->
                     viewModelScope.launch {
@@ -735,14 +804,12 @@ internal constructor(
                         }
                     }
                 }
-
-        // unwrap sub
-        if (sub == null) {
-            this.tunnelConnected = false
-            updateDisplayReconnectTunnel()
-        } else {
-            this.subs.add(sub)
-        }
+        sub?.let { subs.add(it) }
+        // the listener reports changes only: read the current value once it is
+        // registered, up or down. The tunnel can have gone down while the app
+        // was away, when nothing listens
+        this.tunnelConnected = device?.tunnelStarted == true
+        updateDisplayReconnectTunnel()
     }
 
     val updateDisplayReconnectTunnel: () -> Unit = {
@@ -789,10 +856,8 @@ internal constructor(
         allowDirect = performanceProfile?.allowDirect ?: false
         postQuantumEncryption =
             performanceProfile?.postQuantumEncryption ?: Sdk.DefaultPostQuantumEncryption
-        val windowSize = performanceProfile?.windowSize
-        fixedIpSize = windowSize != null &&
-            windowSize.windowSizeMin.toInt() == 1 &&
-            windowSize.windowSizeMax.toInt() == 1
+        fixedIpSize = Sdk.isFixedIpPerformanceProfile(performanceProfile)
+        followAdvancedProviderSettings()
     }
 
     private fun setupDevice(device: ConnectDevice?) {
@@ -814,6 +879,7 @@ internal constructor(
         if (device == null) {
             _connectStatus.value = ConnectStatus.DISCONNECTED
             connectDisplay.reported(ConnectStatus.DISCONNECTED)
+            connectDisplay.reportedDisplayState(ConnectDisplayState.DISCONNECTED)
         } else {
             loadPerformanceProfile()
         }
@@ -830,7 +896,9 @@ internal constructor(
         addSelectedLocationListener()
         addGridListener()
         addConnectionStatusListener()
+        addSnapshotListener()
         addPostQuantumUnavailableListener()
+        addKillSwitchNoticeListener()
         addContractStatusListener()
         addTransportDelayListener()
         vc.start()
@@ -859,8 +927,9 @@ internal constructor(
             providerGridPoints = mapOf()
             windowCurrentSize = 0
             lastGridSignature = ""
-            // the notice is the closing controller's
+            // the notices are the closing controller's
             postQuantumUnavailableLocationName = null
+            _killSwitchNoticeVisible.value = false
             // its listener is closing: never show a stale reading, it is read
             // again when a controller opens
             _transportDelay.value = TransportDelayUi.None
@@ -873,11 +942,14 @@ internal constructor(
         updateGrid()
         updateConnectionStatus()
         updatePostQuantumUnavailable()
+        updateKillSwitchNotice()
     }
 
     override fun onCleared() {
         removeDeviceChangeListener?.invoke()
         removeDeviceChangeListener = null
+        advancedSub?.close()
+        advancedSub = null
         removeCommandsListener?.invoke()
         removeCommandsListener = null
         removeStartListener?.invoke()
@@ -922,7 +994,8 @@ data class AnimatedSuccessPoint(
         val targetOffset: Offset,
         val center: Animatable<Offset, AnimationVector2D> =
                 Animatable(Offset(-500f, 0f), Offset.VectorConverter),
-        val color: Color,
+        // a theme color, read where the point is drawn
+        val color: () -> Color,
         val radius: Float
 )
 
@@ -933,6 +1006,14 @@ enum class WindowType(val rawValue: String) {
 
     // display names are localized at the UI layer (window_type_* store keys,
     // see WindowTypeButtonText)
+
+    /** The sdk's window type for the mode. */
+    val sdkWindowType: String
+        get() = when (this) {
+            AUTO -> Sdk.WindowTypeAuto
+            QUALITY -> Sdk.WindowTypeQuality
+            SPEED -> Sdk.WindowTypeSpeed
+        }
 
     companion object {
         val default = AUTO

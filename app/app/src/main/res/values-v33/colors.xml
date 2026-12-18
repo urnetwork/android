@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Android 13 and later: the starting window is the dark theme's page in
+         every mode, so a fresh install is dark from its first frame; from the
+         launch after the appearance is set the system draws its splash theme
+         instead (values/colors.xml, AppAppearance) -->
+    <color name="by_background">#101010</color>
+</resources>

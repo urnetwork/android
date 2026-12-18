@@ -9,7 +9,7 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.tooling.preview.Preview
 import com.bringyour.network.R
-import com.bringyour.network.ui.theme.Black
+import com.bringyour.network.ui.theme.OnHueFill
 import com.bringyour.network.ui.theme.Pink
 import com.bringyour.network.ui.theme.URNetworkTheme
 
@@ -19,7 +19,7 @@ fun SupportTabBadge(unread: Int) {
     val description = pluralStringResource(id = R.plurals.support_unread, count = unread, unread)
     Badge(
         containerColor = Pink,
-        contentColor = Black,
+        contentColor = OnHueFill,
         modifier = Modifier.semantics { contentDescription = description },
     ) {
         Text(supportBadgeText(unread, SupportScreenSettings.default()))

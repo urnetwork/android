@@ -1,6 +1,7 @@
 package com.bringyour.network.acceptance
 
 import android.content.Intent
+import android.net.VpnService
 import android.os.Debug
 import android.os.Process
 import android.os.SystemClock
@@ -80,6 +81,16 @@ class PhysicalLowbarSessionTest {
     private val hostedTransportPolicy = InstrumentationRegistry.getArguments().getString(HOSTED_H1_POLICY_ARGUMENT).orEmpty().also {
         requireHostedH1Scope(it, qualificationScope)
     }
+    // The connect storm verbs and their fast sampler exist only in a debug
+    // unscoped hosted H1 session launched with them.
+    private val connectStorm = physicalConnectStormRequested(
+        InstrumentationRegistry.getArguments().getString(CONNECT_STORM_ARGUMENT), hostedTransportPolicy, BuildConfig.DEBUG,
+    )
+    private val stormSamplesFile = File(acceptanceDir, "physical-storm-memory.ndjson")
+    private val stormSamplerState = PhysicalStormSamplerState()
+    private val stormSamplerStopped = AtomicBoolean(false)
+    private val stormSamplerFailed = AtomicBoolean(false)
+    @Volatile private var stormSampler: Thread? = null
     private val privateRelayOnly = requirePrivateRelayOnly(
         InstrumentationRegistry.getArguments().getString("privateRelayOnly"), hostedTransportPolicy,
     )
@@ -423,6 +434,16 @@ class PhysicalLowbarSessionTest {
                     .put("totalBytes", tracked.totalByteCount))
                 .put("packets", packetJson(device.packetStats))
                 .put("providerPackets", packetJson(device.providerPacketStats))
+                .apply {
+                    // the device's own evidence of the iOS memory policy (v4 only):
+                    // its connect ledger, which only the policy builds
+                    if (MainApplication.IOS_MEMORY_POLICY) {
+                        put("iosMemoryPolicyLedger", JSONObject()
+                            .put("dialLedgerBudgetBytes", tracked.dialLedgerBudgetByteCount)
+                            .put("dialLedgerUsedBytes", tracked.dialLedgerUsedByteCount)
+                            .put("transferRootBudgetBytes", tracked.transferRootBudgetByteCount))
+                    }
+                }
 
             val exits = device.exits
             var liveExitCount = 0
@@ -840,6 +861,15 @@ class PhysicalLowbarSessionTest {
             .put("commandId", id)
             .put("commandSequence", peerTimingEvidence.commandSequence)
             .apply { if (ioLoopDiagnostics != null) put("ioLoopDiagnosticEnabled", true) }
+            .apply { if (connectStorm) put("connectStorm", true) }
+            // present only when the debug v4 profile runs the iOS memory policy
+            .apply { if (MainApplication.IOS_MEMORY_POLICY) put("iosMemoryPolicy", true) }
+            // present only when the debug v5 profile's runtime starts goroutines at the minimum stack
+            .apply { if (MainApplication.MINIMUM_STACK_START) put("adaptiveStackStart", false) }
+            // the GODEBUG this process was started with: a runner that launches the
+            // app through the debuggable wrap property (wrap.<package>) sets it, so
+            // the Go runtime read it at its start; absent for a zygote-forked process
+            .apply { System.getenv("GODEBUG")?.let { put("goDebugEnvironment", it) } }
             .put("state", state)
             .put("extra", extra)
         val timingStatus = peerTimingEvidence.snapshot(
@@ -886,6 +916,64 @@ class PhysicalLowbarSessionTest {
         val extra = JSONObject(failure.statusFields())
         if (cleanupOnly) extra.put("cleanupOnly", true)
         status(id, "error", application, startElapsedMs, extra, failure.phase)
+    }
+
+    /**
+     * The storm stream: one existing runtime read every 250 ms, tagged with the
+     * current phase, in its own file. It never enters the primary memory stream,
+     * its counts or the teardown replay.
+     */
+    private fun startStormSampler(application: MainApplication, startElapsedMs: Long) {
+        stormSamplerState.start()
+        stormSampler = thread(name = "physical-storm-memory", isDaemon = true) {
+            runCatching {
+                FileOutputStream(stormSamplesFile, false).bufferedWriter().use { writer ->
+                    var sequence = 0L
+                    var nextSample = SystemClock.elapsedRealtime()
+                    while (!stormSamplerStopped.get()) {
+                        val stats = Sdk.getMemoryStats()
+                        val device = application.device
+                        sequence += 1
+                        val row = JSONObject()
+                            .put("type", "storm-sample").put("sequence", sequence)
+                            .put("elapsedMs", SystemClock.elapsedRealtime() - startElapsedMs)
+                            .put("timeUnixMs", System.currentTimeMillis()).put("phase", phase)
+                            .put("pid", Process.myPid()).put("sessionId", memorySessionId)
+                            .put("buildId", BuildConfig.URNETWORK_ACCEPTANCE_BUILD_ID)
+                            .put("memoryProfile", MainApplication.MEMORY_PROFILE_NAME)
+                            .put("goRuntimeBytes", stats.totalRuntimeByteCount)
+                            .put("goroutines", stats.goroutineCount)
+                            .put("goStackStartingBytes", stats.stackStartingByteCount)
+                            .put("goMemoryLimitBytes", stats.memoryLimitByteCount)
+                            .put("connected", device?.connectEnabled == true)
+                            .put("tunnelStarted", device?.tunnelStarted == true)
+                        writer.append(row.toString()).append('\n')
+                        writer.flush()
+                        nextSample += STORM_SAMPLE_INTERVAL_MILLIS
+                        val sleepMillis = nextSample - SystemClock.elapsedRealtime()
+                        if (sleepMillis > 0) SystemClock.sleep(sleepMillis)
+                    }
+                }
+            }.onFailure { stormSamplerFailed.set(true) }
+        }
+    }
+
+    private fun stopStormSampler() {
+        stormSamplerState.stop()
+        stormSamplerStopped.set(true)
+        val sampler = checkNotNull(stormSampler) { "storm sampler is not running" }
+        sampler.join(5_000)
+        check(!sampler.isAlive) { "storm sampler did not join" }
+        check(!stormSamplerFailed.get()) { "storm sampler failed" }
+    }
+
+    /** After the consent step the app must hold Android's VPN consent, or the command fails now as vpn-consent-missing. */
+    private fun requireVpnConsent() {
+        requirePhysicalVpnConsent(
+            settleMillis = PHYSICAL_VPN_CONSENT_SETTLE_MILLIS,
+            nowMillis = SystemClock::elapsedRealtime,
+            sleepMillis = SystemClock::sleep,
+        ) { VpnService.prepare(context) != null }
     }
 
     private fun stopClient(connectVc: ConnectViewController, device: DeviceLocal) {
@@ -952,6 +1040,7 @@ class PhysicalLowbarSessionTest {
             device.closeLocationsViewController(locationsVc)
         }
         uiDevice.clickVerifiedVpnConsentIfPresent()
+        requireVpnConsent()
         runPhysicalPublicEgress(
             expectedConnectionGeneration = expectedConnectionGeneration,
             timeoutMillis = CONNECT_TIMEOUT_MILLIS,
@@ -973,6 +1062,7 @@ class PhysicalLowbarSessionTest {
                     providers = providers,
                     windowBefore = publicWindowSnapshot(before),
                     windowAfter = publicWindowSnapshot(after),
+                    vpnRequestStart = application.vpnRequestStart,
                 )
             },
             // Byte progress is proved only after independent window admission.
@@ -1014,6 +1104,7 @@ class PhysicalLowbarSessionTest {
         application.deviceManager.provideControlMode = ProvideControlMode.NETWORK
         device.providePaused = false
         uiDevice.clickVerifiedVpnConsentIfPresent()
+        requireVpnConsent()
         waitFor(PhysicalWaitStage.SAME_NETWORK_PROVIDER, CONNECT_TIMEOUT_MILLIS) {
             device.provideEnabled &&
                 device.provideMode == Sdk.ProvideModeNetwork &&
@@ -1089,6 +1180,7 @@ class PhysicalLowbarSessionTest {
             prepareConnection = {
                 connectVc.connect(selectedPeer)
                 uiDevice.clickVerifiedVpnConsentIfPresent()
+                requireVpnConsent()
             },
             routeState = {
                 PhysicalPeerRouteState(
@@ -1124,6 +1216,7 @@ class PhysicalLowbarSessionTest {
         require(id.matches(Regex("[A-Za-z0-9._-]+"))) { "invalid physical command ID" }
         require(argument.matches(Regex("[A-Za-z0-9._-]*"))) { "invalid physical command argument" }
         requireScopedHostedH1Command(hostedTransportPolicy, qualificationScope, verb, argument)
+        requirePhysicalConnectStormCommand(connectStorm, verb, argument)
         peerTimingEvidence.beginCommand()
         commandStartedAtMillis = SystemClock.elapsedRealtime()
         if (verb == "peer-connect" || verb == "peer-platform-connect") {
@@ -1278,7 +1371,13 @@ class PhysicalLowbarSessionTest {
                 return false
             }
             "snapshot" -> Unit
+            "storm-sampler" -> if (argument == "start") startStormSampler(application, startElapsedMs) else stopStormSampler()
+            // Rebuild every window to the installed destination, as a user's reconnect does.
+            "storm-reconnect" -> device.reconnect(checkNotNull(device.connectLocation) { "storm reconnect requires a destination" })
             "finish" -> {
+                // The storm sampler joins before the memory teardown begins. Only
+                // its explicit stop is checked; finish must still reach teardown.
+                if (stormSamplerState.running()) runCatching { stopStormSampler() }
                 beginMemoryTeardown(device, id)
                 stopClient(connectVc, device)
                 stopProvider(application, device)

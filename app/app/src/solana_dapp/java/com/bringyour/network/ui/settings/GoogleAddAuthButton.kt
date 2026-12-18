@@ -1,21 +1,14 @@
 package com.bringyour.network.ui.settings
 
 import android.widget.Toast
-import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.height
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.rememberCoroutineScope
-import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.unit.dp
 import com.bringyour.network.R
-import com.bringyour.network.ui.components.URButton
 import com.bringyour.network.ui.login.GoogleIdSignIn
+import com.bringyour.network.ui.login.SsoSignInMethod
 import com.bringyour.network.ui.login.signInWithGoogle
-import com.bringyour.network.ui.theme.TextMuted
 import com.bringyour.sdk.AddAuthArgs
 import kotlinx.coroutines.launch
 
@@ -54,16 +47,12 @@ fun GoogleAddAuthButton(
         }
     }
 
-    Text(
-        stringResource(id = R.string.sign_in_with_google_to_add_it),
-        style = MaterialTheme.typography.bodyMedium,
-        color = TextMuted
-    )
-    Spacer(modifier = Modifier.height(12.dp))
-    URButton(
+    // the single sign-on stack's look, as the sheet's other providers; the
+    // native account picker as before
+    SsoAddSignInOption(
+        provider = SsoSignInMethod.GOOGLE,
+        hintRes = R.string.sign_in_with_google_to_add_it,
+        inFlight = isAddingAuth,
         onClick = googleSignIn,
-        enabled = !isAddingAuth
-    ) { buttonTextStyle ->
-        Text(stringResource(id = R.string.sign_in_with_google), style = buttonTextStyle)
-    }
+    )
 }

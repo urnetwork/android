@@ -48,7 +48,7 @@ import com.bringyour.network.R
 import com.bringyour.network.ui.burner.BurnerComingRow
 import com.bringyour.network.ui.components.focusRing
 import com.bringyour.network.ui.components.tabletReadableColumn
-import com.bringyour.network.ui.theme.Black
+import com.bringyour.network.ui.theme.PageBackground
 import com.bringyour.network.ui.theme.TopBarTitleTextStyle
 
 @Composable
@@ -99,7 +99,7 @@ internal fun ConnectedServicesScreen(
     val title = stringResource(if (chooserOpen) R.string.connect else R.string.settings_connected_services)
     Scaffold(
         modifier = Modifier.onGloballyPositioned { paneBounds = it.boundsInWindow() },
-        containerColor = Black,
+        containerColor = PageBackground,
         topBar = {
             CenterAlignedTopAppBar(
                 title = { Text(title, style = TopBarTitleTextStyle) },
@@ -116,7 +116,7 @@ internal fun ConnectedServicesScreen(
                         }
                     }
                 },
-                colors = TopAppBarDefaults.centerAlignedTopAppBarColors(containerColor = Black),
+                colors = TopAppBarDefaults.centerAlignedTopAppBarColors(containerColor = PageBackground),
             )
         },
     ) { padding ->

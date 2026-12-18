@@ -33,6 +33,8 @@ import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import javax.inject.Inject
+import com.bringyour.network.ui.theme.TextPrimary
+import com.bringyour.network.ui.theme.themedDataColor
 
 @HiltViewModel
 class LocationsListViewModel @Inject constructor(
@@ -51,6 +53,12 @@ class LocationsListViewModel @Inject constructor(
 
     private val _filterLocationsState = MutableStateFlow(FilterLocationsState.Loading)
     val filterLocationsState: StateFlow<FilterLocationsState> = _filterLocationsState.asStateFlow()
+
+    // What the list says over its rows, as the sdk decides it
+    // (LocationsSnapshot.feedNotice): loading, failed, no results or none.
+    // The rows below are the snapshot's too: the ones that show.
+    private val _feedNotice = MutableStateFlow(Sdk.LocationsFeedNoticeLoading)
+    val feedNotice: StateFlow<String> = _feedNotice.asStateFlow()
 
     val connectCountries = mutableStateListOf<ConnectLocation>()
 
@@ -150,30 +158,36 @@ class LocationsListViewModel @Inject constructor(
         refreshTicker.setVisible(visible)
     }
 
+    // the sdk asks only when the query moved or the last answer failed
+    // (LocationsViewController.setQuery)
     val filterLocations:(String) -> Unit = { search ->
-
-        if (
-            // we don't want to re-run the same query, if we're not in an error state
-            (search != currentSearchQuery && _filterLocationsState.value != FilterLocationsState.Error) ||
-            // but if we're in an error state, run the query
-            _filterLocationsState.value == FilterLocationsState.Error)
-        {
-            currentSearchQuery = search
-            locationsVc?.filterLocations(search)
-        }
+        currentSearchQuery = search
+        locationsVc?.setQuery(search)
     }
 
-    val getLocationColor: (String) -> Color = { color ->
+    /**
+     * A location's color as the sdk gives it (the locations view controller's
+     * GetColorHex), for a surface of its own: the provider globe's land.
+     */
+    val getLocationDataColor: (String) -> Color = { color ->
         val hex = locationsVc?.getColorHex(color)
         if (hex != null) {
             try {
                 Color(android.graphics.Color.parseColor("#$hex"))
             } catch (_: IllegalArgumentException) {
-                Color.White
+                TextPrimary
             }
         } else {
-            Color.White
+            TextPrimary
         }
+    }
+
+    /**
+     * A location's color as the theme draws it on its page, sheets and cards:
+     * darkened in the light theme until it reads there (themedDataColor).
+     */
+    val getLocationColor: (String) -> Color = { color ->
+        themedDataColor(getLocationDataColor(color))
     }
 
     private val makeConnectLocationCollection: (ConnectLocationList) -> Collection<ConnectLocation> = { list ->
@@ -188,11 +202,14 @@ class LocationsListViewModel @Inject constructor(
     }
 
     private fun addFilteredLocationsListener(vc: LocationsViewController) {
-        filteredLocationsSub = vc.addFilteredLocationsListener { filteredLocation, state ->
+        filteredLocationsSub = vc.addFilteredLocationsListener { _, _ ->
             viewModelScope.launch {
                 if (locationsVc !== vc) {
                     return@launch
                 }
+                // the controller's snapshot as it is now: the rows that show
+                // and the notice over them, the latest request's
+                val snapshot = vc.snapshot ?: return@launch
 
                 val newBestSearchMatches = mutableListOf<ConnectLocation>()
                 val newConnectCountries = mutableListOf<ConnectLocation>()
@@ -200,7 +217,7 @@ class LocationsListViewModel @Inject constructor(
                 val newCities = mutableListOf<ConnectLocation>()
                 val newRegions = mutableListOf<ConnectLocation>()
 
-                filteredLocation?.let {
+                (if (snapshot.showLocations) snapshot.locations else null)?.let {
                     newBestSearchMatches.addAll(makeConnectLocationCollection(it.bestMatches))
                     newConnectCountries.addAll(makeConnectLocationCollection(it.countries))
                     newDevices.addAll(makeConnectLocationCollection(it.devices))
@@ -221,7 +238,8 @@ class LocationsListViewModel @Inject constructor(
                     regions.addAll(newRegions)
                 }
 
-                FilterLocationsState.fromString(state)?.let {
+                _feedNotice.value = snapshot.feedNotice
+                FilterLocationsState.fromString(snapshot.state)?.let {
                     _filterLocationsState.value = it
                 }
             }
@@ -258,6 +276,7 @@ class LocationsListViewModel @Inject constructor(
 
     private fun clearLocations() {
         _filterLocationsState.value = FilterLocationsState.Loading
+        _feedNotice.value = Sdk.LocationsFeedNoticeLoading
         Snapshot.withMutableSnapshot {
             bestSearchMatches.clear()
             connectCountries.clear()

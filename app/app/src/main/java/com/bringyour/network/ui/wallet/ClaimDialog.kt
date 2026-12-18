@@ -47,15 +47,17 @@ import com.bringyour.network.R
 import com.bringyour.network.ui.components.ButtonStyle
 import com.bringyour.network.ui.components.URButton
 import com.bringyour.network.ui.components.URDialog
+import com.bringyour.network.ui.theme.FaintMark
 import com.bringyour.network.ui.theme.Amber
 import com.bringyour.network.ui.theme.BlueMedium
 import com.bringyour.network.ui.theme.Green
 import com.bringyour.network.ui.theme.MainTintedBackgroundBase
 import com.bringyour.network.ui.theme.Red
-import com.bringyour.network.ui.theme.TextFaint
 import com.bringyour.network.ui.theme.TextMuted
 import com.bringyour.network.ui.theme.URNetworkTheme
 import com.bringyour.network.ui.theme.gravityCondensedFamily
+import com.bringyour.network.ui.theme.TextPrimary
+import com.bringyour.sdk.Sdk
 import kotlinx.coroutines.delay
 
 /**
@@ -73,6 +75,8 @@ fun ClaimDialog(
     formatAlpha: (Long) -> String,
     shortSs58: (String) -> String,
     explorerTxUrl: (String) -> String,
+    // the TAO the gas top-up asks for the claims still to send (EarningsViewModel.claimGasTopUpTao)
+    gasTopUpTao: (Int) -> Double,
     claimHeld: Boolean = false,
 ) {
     URDialog(
@@ -100,7 +104,7 @@ fun ClaimDialog(
                         CircularProgressIndicator(
                             modifier = Modifier.size(20.dp),
                             color = TextMuted,
-                            trackColor = TextFaint,
+                            trackColor = FaintMark,
                             strokeWidth = 2.dp
                         )
                     }
@@ -126,7 +130,8 @@ fun ClaimDialog(
                     state = state,
                     onDismiss = onDismiss,
                     onRetry = onRetry,
-                    formatAlpha = formatAlpha
+                    formatAlpha = formatAlpha,
+                    gasTopUpTao = gasTopUpTao
                 )
                 is ClaimDialogState.Sending -> ProgressContent(
                     progress = state.progress,
@@ -146,7 +151,7 @@ fun ClaimDialog(
                 )
                 is ClaimDialogState.Unavailable -> {
                     Text(
-                        claimsReadFailureText(state.detail),
+                        claimsReadFailureText(state.failure),
                         style = MaterialTheme.typography.bodyMedium,
                         color = Red
                     )
@@ -190,7 +195,7 @@ private fun ReadyContent(
                 fontFamily = gravityCondensedFamily,
                 fontWeight = FontWeight(900),
                 fontSize = 40.sp,
-                color = Color.White
+                color = TextPrimary
             )
         )
         Text(
@@ -221,7 +226,7 @@ private fun ReadyContent(
         }
 
         Spacer(modifier = Modifier.height(12.dp))
-        HorizontalDivider(color = TextFaint)
+        HorizontalDivider(color = FaintMark)
         Spacer(modifier = Modifier.height(12.dp))
 
         state.gasKey?.let { gasKey ->
@@ -270,6 +275,7 @@ internal fun NeedsGasContent(
     onDismiss: () -> Unit,
     onRetry: () -> Unit,
     formatAlpha: (Long) -> String,
+    gasTopUpTao: (Int) -> Double,
 ) {
     Column(modifier = Modifier.fillMaxWidth()) {
         Text(
@@ -284,7 +290,7 @@ internal fun NeedsGasContent(
         Text(
             stringResource(
                 id = R.string.send_tao_to_mirror,
-                EarningsFormat.tao(EarningsViewModel.SUGGESTED_GAS_TAO),
+                EarningsFormat.tao(gasTopUpTao(state.pendingClaimCount)),
                 mirror
             ),
             style = MaterialTheme.typography.bodyMedium
@@ -369,7 +375,7 @@ private fun ProgressContent(
                     fontFamily = gravityCondensedFamily,
                     fontWeight = FontWeight(900),
                     fontSize = 40.sp,
-                    color = Color.White
+                    color = TextPrimary
                 )
             )
             Spacer(modifier = Modifier.height(12.dp))
@@ -407,7 +413,7 @@ private fun ProgressContent(
 
         if (finished) {
             Spacer(modifier = Modifier.height(8.dp))
-            HorizontalDivider(color = TextFaint)
+            HorizontalDivider(color = FaintMark)
             Spacer(modifier = Modifier.height(8.dp))
             Row(
                 modifier = Modifier.fillMaxWidth(),
@@ -449,7 +455,7 @@ internal fun ClaimStatusTrailing(
             ClaimProgressStatus.PENDING -> CircularProgressIndicator(
                 modifier = Modifier.size(16.dp),
                 color = TextMuted,
-                trackColor = TextFaint,
+                trackColor = FaintMark,
                 strokeWidth = 2.dp
             )
             ClaimProgressStatus.SENT -> {
@@ -462,7 +468,7 @@ internal fun ClaimStatusTrailing(
                 CircularProgressIndicator(
                     modifier = Modifier.size(14.dp),
                     color = BlueMedium,
-                    trackColor = TextFaint,
+                    trackColor = FaintMark,
                     strokeWidth = 2.dp
                 )
             }
@@ -501,11 +507,14 @@ internal fun ClaimStatusTrailing(
     }
 }
 
-/** A failed claims read in the store's words (claimsReadFailureRes), or the SDK's detail. */
+/**
+ * A failure in the store's words for its kind (claimsReadFailureRes), or the
+ * error's own words; none known is unreachable, as the sdk says no answer is.
+ */
 @Composable
-internal fun claimsReadFailureText(message: String?): String =
-    claimsReadFailureRes(message)?.let { stringResource(id = it) }
-        ?: snLedgerClaimFailureDetail(message.orEmpty())
+internal fun claimsReadFailureText(failure: ClaimsReadFailure?): String =
+    claimsReadFailureRes(failure?.kind ?: Sdk.SnClaimsReadErrorKindUnreachable)?.let { stringResource(id = it) }
+        ?: failure?.detail.orEmpty()
 
 /** The SDK reports "<code>: <reason>"; known codes have a string of the same name. */
 @Composable
@@ -606,7 +615,8 @@ private fun ClaimDialogReadyPreview() {
                 onRetry = {},
                 formatAlpha = { EarningsFormat.alpha(it) },
                 shortSs58 = { com.bringyour.network.utils.Ss58.short(it) },
-                explorerTxUrl = { "" }
+                explorerTxUrl = { "" },
+                gasTopUpTao = { 0.04 }
             )
         }
     }
@@ -621,14 +631,16 @@ private fun ClaimDialogNeedsGasPreview() {
                 state = ClaimDialogState.NeedsGas(
                     gasKey = SnGasKeyState(SampleProtocolSource.SAMPLE_GAS_ADDRESS, SampleProtocolSource.SAMPLE_GAS_MIRROR),
                     gasTao = 0.0,
-                    totalRao = 6_146_500_000
+                    totalRao = 6_146_500_000,
+                    pendingClaimCount = 2
                 ),
                 onDismiss = {},
                 onClaim = {},
                 onRetry = {},
                 formatAlpha = { EarningsFormat.alpha(it) },
                 shortSs58 = { com.bringyour.network.utils.Ss58.short(it) },
-                explorerTxUrl = { "" }
+                explorerTxUrl = { "" },
+                gasTopUpTao = { 0.04 }
             )
         }
     }

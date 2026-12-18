@@ -24,8 +24,30 @@ test("summarizes a bounded, redacted failure window", () => {
   assert.equal(summary.excerpt.at(-1).text, "token=[REDACTED]");
 });
 
+test("takes a native crash's line for the failure: the Go panic before the abort", () => {
+  // the launch device check's log of a launch whose Go library panics as it loads
+  const summary = summarizeLog([
+    "Starting: Intent { cmp=com.bringyour.network/.LoginActivity }",
+    "Status: ok",
+    "E Go: panic: gojni flag redefined: log_dir",
+    "F libc: Fatal signal 6 (SIGABRT), code -1 (SI_QUEUE) in tid 14377 (app-startup), pid 14321 (ingyour.network)",
+  ].join("\n"));
+
+  assert.match(summary.signature, /panic: gojni flag redefined: log_dir/);
+});
+
 test("classifies acceptance failures and reserves strong debugging for them", () => {
   assert.equal(classifyFailure("instrumentation", "FATAL EXCEPTION: main"), "crash");
+  // a launch whose Go library panics as it loads, then aborts (the launch device check's log)
+  assert.equal(classifyFailure("device-check-launch", "E Go: panic: gojni flag redefined: log_dir"), "crash");
+  assert.equal(
+    classifyFailure(
+      "device-check-launch",
+      "F libc: Fatal signal 6 (SIGABRT), code -1 (SI_QUEUE) in tid 14377 (app-startup), pid 14321 (ingyour.network)",
+    ),
+    "crash",
+  );
+  assert.equal(classifyFailure("instrumentation", "E Go: fatal error: concurrent map writes"), "crash");
   assert.equal(classifyFailure("instrumentation", "Unable to resolve host"), "network");
   assert.equal(classifyFailure("build", "anything"), "build");
   assert.equal(recommendedModelTier("failed", "instrumentation", "assertion"), "strong");

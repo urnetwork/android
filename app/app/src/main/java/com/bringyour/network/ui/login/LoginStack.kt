@@ -15,7 +15,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Bolt
-import androidx.compose.material.icons.filled.GridView
 import androidx.compose.material.icons.filled.Key
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
@@ -41,14 +40,21 @@ import androidx.compose.ui.unit.sp
 import com.bringyour.network.R
 import com.bringyour.network.ui.components.ButtonStyle
 import com.bringyour.network.ui.components.URButton
+import com.bringyour.network.ui.components.FocusRingOutset
 import com.bringyour.network.ui.components.focusRing
+import com.bringyour.network.ui.theme.InkBlack
+import com.bringyour.network.ui.theme.WhiteFill
 
-// The login stack rule, shared by every flavor (and every app): up to three
-// full-width buttons, then the remaining sign-in methods as square icon tiles,
-// four per row with each row's tiles stretched to fill it (a last row of two is
-// two half-width tiles), the rows as wide as the buttons above. Each flavor only
-// supplies its ordered lists (see LoginInitial in the flavor source sets); the
-// email / phone form follows the stack in the caller.
+// The login stack rule, shared by every flavor (and every app): the single
+// sign-on stack first (Google, Apple, Microsoft, X: SsoSignInStack.kt), each
+// provider of the sdk's stack a button of one look (SsoSignInButton), then up
+// to three other full-width buttons, then the remaining sign-in methods as
+// square icon tiles, four per row with each row's tiles stretched to fill it
+// (a last row of two is two half-width tiles), the rows as wide as the buttons
+// above. A dApp flavor's own wallet leads, above the single sign-on stack
+// (`leading`), as before. Each flavor only supplies its ordered lists (see
+// LoginInitial in the flavor source sets); the email / phone form follows the
+// stack in the caller.
 
 /** One way to sign in: its label, glyph and action. */
 class LoginMethod(
@@ -60,23 +66,52 @@ class LoginMethod(
     val testTag: String? = null,
 )
 
+/** One single sign-on button of the stack: its provider, action and in-flight state. */
+class SsoLoginMethod(
+    val provider: SsoSignInMethod,
+    val onClick: () -> Unit,
+    val processing: Boolean = false,
+)
+
+// the full-width buttons other than the single sign-on stack
 private const val FULL_WIDTH_MAX = 3
 private const val TILES_PER_ROW = 4
 
 @Composable
 fun LoginStack(
+    sso: List<SsoLoginMethod>,
     full: List<LoginMethod>,
     tiles: List<LoginMethod>,
     enabled: Boolean,
+    leading: List<LoginMethod> = listOf(),
 ) {
+    val leadingPills = leading.take(FULL_WIDTH_MAX)
+    val trailingPills = full.take(FULL_WIDTH_MAX - leadingPills.size)
     Column(modifier = Modifier.fillMaxWidth()) {
-        full.take(FULL_WIDTH_MAX).forEachIndexed { index, method ->
+        leadingPills.forEachIndexed { index, method ->
             if (index > 0) Spacer(modifier = Modifier.height(16.dp))
             LoginPill(method = method, enabled = enabled)
         }
 
+        sso.forEachIndexed { index, method ->
+            if (index > 0 || leadingPills.isNotEmpty()) Spacer(modifier = Modifier.height(16.dp))
+            SsoSignInButton(
+                provider = method.provider,
+                onClick = method.onClick,
+                enabled = enabled,
+                processing = method.processing,
+            )
+        }
+
+        trailingPills.forEachIndexed { index, method ->
+            if (index > 0 || leadingPills.isNotEmpty() || sso.isNotEmpty()) Spacer(modifier = Modifier.height(16.dp))
+            LoginPill(method = method, enabled = enabled)
+        }
+
         if (tiles.isNotEmpty()) {
-            if (full.isNotEmpty()) Spacer(modifier = Modifier.height(16.dp))
+            if (leadingPills.isNotEmpty() || sso.isNotEmpty() || trailingPills.isNotEmpty()) {
+                Spacer(modifier = Modifier.height(16.dp))
+            }
             tiles.chunked(TILES_PER_ROW).forEachIndexed { rowIndex, row ->
                 if (rowIndex > 0) Spacer(modifier = Modifier.height(8.dp))
                 Row(
@@ -120,16 +155,16 @@ private fun LoginTile(method: LoginMethod, enabled: Boolean, modifier: Modifier)
         modifier = modifier
             .height(64.dp)
             // the keyboard's ring sits outside the white tile, where it shows
-            .focusRing(shape = RoundedCornerShape(15.dp), outset = 3.dp)
+            .focusRing(shape = RoundedCornerShape(16.dp), outset = FocusRingOutset)
             .clip(RoundedCornerShape(12.dp))
-            .background(Color.White)
+            .background(WhiteFill)
             .alpha(if (active || method.processing) 1f else 0.5f)
             .then(if (active) Modifier.pointerHoverIcon(PointerIcon.Hand) else Modifier)
             // a dark state layer: the content color's light one would vanish on
             // the white tile, for a press, a pointer over it and the focus alike
             .clickable(
                 interactionSource = null,
-                indication = ripple(color = Color.Black),
+                indication = ripple(color = InkBlack),
                 enabled = active,
             ) { method.onClick() }
             .then(method.testTag?.let { Modifier.testTag(it) } ?: Modifier),
@@ -144,7 +179,7 @@ private fun LoginTile(method: LoginMethod, enabled: Boolean, modifier: Modifier)
                     CircularProgressIndicator(
                         modifier = Modifier.size(18.dp),
                         strokeWidth = 2.dp,
-                        color = Color.Black
+                        color = InkBlack
                     )
                 } else {
                     method.icon(22.dp)
@@ -153,7 +188,7 @@ private fun LoginTile(method: LoginMethod, enabled: Boolean, modifier: Modifier)
             Text(
                 method.label,
                 style = MaterialTheme.typography.bodySmall.copy(fontSize = 11.sp),
-                color = Color.Black,
+                color = InkBlack,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis
             )
@@ -162,53 +197,8 @@ private fun LoginTile(method: LoginMethod, enabled: Boolean, modifier: Modifier)
 }
 
 // ── the methods, with their store labels and glyphs ──────────────────────────
-// `tile` picks the short caption over the full-button label.
-
-@Composable
-fun googleLoginMethod(onClick: () -> Unit, processing: Boolean = false) = LoginMethod(
-    // Google is always a full-width button on Android, so only the full label exists here
-    label = stringResource(id = R.string.google_auth_btn_text),
-    icon = { size ->
-        Image(
-            painter = painterResource(id = R.drawable.google_login_icon),
-            contentDescription = null,
-            modifier = Modifier.size(size)
-        )
-    },
-    onClick = onClick,
-    processing = processing,
-)
-
-@Composable
-fun appleLoginMethod(onClick: () -> Unit, processing: Boolean = false, tile: Boolean = false) = LoginMethod(
-    label = stringResource(id = if (tile) R.string.apple else R.string.sign_in_with_apple),
-    icon = { size ->
-        Image(
-            painter = painterResource(id = R.drawable.apple_logo),
-            contentDescription = null,
-            modifier = Modifier.size(size)
-        )
-    },
-    onClick = onClick,
-    processing = processing,
-)
-
-// the sdk's browser flow on every flavor (launchMicrosoftSignIn)
-@Composable
-fun microsoftLoginMethod(onClick: () -> Unit, processing: Boolean = false, tile: Boolean = false) = LoginMethod(
-    label = stringResource(id = if (tile) R.string.microsoft else R.string.sign_in_with_microsoft),
-    icon = { size ->
-        // the app carries no Microsoft logo: a plain four squares glyph
-        Icon(
-            imageVector = Icons.Filled.GridView,
-            contentDescription = null,
-            tint = Color.Black,
-            modifier = Modifier.size(size)
-        )
-    },
-    onClick = onClick,
-    processing = processing,
-)
+// `tile` picks the short caption over the full-button label. Google, Apple,
+// Microsoft and X are the single sign-on stack's (SsoSignInMethod).
 
 @Composable
 fun instantAccountLoginMethod(onClick: () -> Unit) = LoginMethod(
@@ -219,7 +209,7 @@ fun instantAccountLoginMethod(onClick: () -> Unit) = LoginMethod(
         Icon(
             imageVector = Icons.Filled.Bolt,
             contentDescription = null,
-            tint = Color.Black,
+            tint = InkBlack,
             modifier = Modifier.size(size)
         )
     },
@@ -234,7 +224,7 @@ fun secretKeyLoginMethod(onClick: () -> Unit) = LoginMethod(
         Icon(
             imageVector = Icons.Filled.Key,
             contentDescription = null,
-            tint = Color.Black,
+            tint = InkBlack,
             modifier = Modifier.size(size)
         )
     },
@@ -263,7 +253,7 @@ fun bittensorLoginMethod(onClick: () -> Unit, processing: Boolean = false, tile:
         Image(
             painter = painterResource(id = R.drawable.bittensor_logo),
             contentDescription = null,
-            colorFilter = ColorFilter.tint(Color.Black),
+            colorFilter = ColorFilter.tint(InkBlack),
             modifier = Modifier.size(size)
         )
     },

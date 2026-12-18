@@ -164,6 +164,8 @@ class SessionsPresentationTest {
             "apple" to R.string.sessions_kind_apple,
             "google" to R.string.sessions_kind_google,
             "microsoft" to R.string.sessions_kind_microsoft,
+            // a session signed in with X names it as the provider, like Microsoft
+            "x" to R.string.sessions_kind_x,
             "sso" to R.string.sessions_kind_sso,
             "wallet" to R.string.sessions_kind_wallet,
             "seedphrase" to R.string.sessions_kind_seedphrase,

@@ -49,6 +49,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.compositeOver
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
@@ -69,13 +70,16 @@ import com.bringyour.network.ui.components.SkeletonGroup
 import com.bringyour.network.ui.components.URButton
 import com.bringyour.network.ui.components.tabletReadableColumn
 import com.bringyour.network.ui.theme.Amber
-import com.bringyour.network.ui.theme.Black
 import com.bringyour.network.ui.theme.BlueMedium
+import com.bringyour.network.ui.theme.FloatingEdgeBorder
 import com.bringyour.network.ui.theme.Green
-import com.bringyour.network.ui.theme.OffBlack
-import com.bringyour.network.ui.theme.OffWhite
+import com.bringyour.network.ui.theme.MainTintedBackgroundBase
+import com.bringyour.network.ui.theme.PageBackground
+import com.bringyour.network.ui.theme.Pink
 import com.bringyour.network.ui.theme.Red
 import com.bringyour.network.ui.theme.TextMuted
+import com.bringyour.network.ui.theme.TextOnBackground
+import com.bringyour.network.ui.theme.TextPrimary
 import com.bringyour.network.ui.theme.TopBarTitleTextStyle
 import com.bringyour.network.ui.theme.URNetworkTheme
 import java.time.LocalDate
@@ -126,7 +130,7 @@ private fun SupportConversation(
     openFeedback: () -> Unit,
 ) {
     Scaffold(
-        containerColor = Black,
+        containerColor = PageBackground,
         topBar = {
             TopAppBar(
                 title = {
@@ -150,7 +154,7 @@ private fun SupportConversation(
                         }
                     }
                 },
-                colors = TopAppBarDefaults.topAppBarColors(containerColor = Black),
+                colors = TopAppBarDefaults.topAppBarColors(containerColor = PageBackground),
             )
         },
         bottomBar = {
@@ -212,7 +216,7 @@ private fun SupportBannerLine(banner: SupportBanner, retry: () -> Unit) {
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .background(OffBlack)
+            .background(MainTintedBackgroundBase)
             .padding(horizontal = 16.dp, vertical = 4.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
@@ -269,7 +273,7 @@ private fun SupportNotOpen(message: String, retry: () -> Unit, openFeedback: () 
         Text(
             stringResource(id = R.string.support_not_open),
             style = MaterialTheme.typography.titleLarge,
-            color = Color.White,
+            color = TextPrimary,
             textAlign = TextAlign.Center,
             modifier = Modifier.semantics { heading() },
         )
@@ -424,8 +428,8 @@ private fun supportDayText(context: Context, epochDay: Long): String {
     }
 }
 
-private val MyBubble = Color(0xFF2A2340)
-private val AgentBubble = Color(0xFF1C2233)
+private val MyBubble: Color get() = Pink.copy(alpha = 0.12f).compositeOver(MainTintedBackgroundBase)
+private val AgentBubble: Color get() = BlueMedium.copy(alpha = 0.10f).compositeOver(MainTintedBackgroundBase)
 
 @Composable
 private fun SupportMessageRow(row: SupportRow.Message) {
@@ -444,7 +448,7 @@ private fun SupportMessageRow(row: SupportRow.Message) {
         SupportBubble(
             text = row.text,
             color = when (row.sender) {
-                SupportSender.Support -> OffBlack
+                SupportSender.Support -> MainTintedBackgroundBase
                 SupportSender.Me -> MyBubble
                 is SupportSender.Agent, is SupportSender.Automatic -> AgentBubble
             },
@@ -507,7 +511,7 @@ private fun SupportBubble(text: String, color: Color, mine: Boolean, faint: Bool
         Text(
             text,
             style = MaterialTheme.typography.bodyMedium,
-            color = if (faint) TextMuted else OffWhite,
+            color = if (faint) TextMuted else TextOnBackground,
             modifier = Modifier
                 .widthIn(max = 480.dp)
                 .padding(start = if (mine) 40.dp else 0.dp, end = if (mine) 0.dp else 40.dp)
@@ -560,7 +564,13 @@ private fun SupportItemRow(
                         modifier = Modifier.size(18.dp),
                     )
                 }
-                DropdownMenu(expanded = menuOpen, onDismissRequest = { menuOpen = false }) {
+                DropdownMenu(
+                    expanded = menuOpen,
+                    onDismissRequest = { menuOpen = false },
+                    containerColor = MainTintedBackgroundBase,
+                    // the light theme's floating hairline
+                    border = FloatingEdgeBorder,
+                ) {
                     if (canReply) {
                         DropdownMenuItem(
                             text = { Text(stringResource(id = R.string.support_reply_on, row.entry)) },

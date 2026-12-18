@@ -11,55 +11,93 @@ import android.os.Build
 import android.os.Bundle
 import android.os.Process
 import android.provider.Settings
+import android.util.Log
 import androidx.core.content.ContextCompat
 
 // Thin Android-facing eligibility reads and Settings intent launchers for the
 // mock location engine. No side effects beyond startActivity. See
 // ~/urnetwork/android/MOCKLOCATION.md §4 (detection) and §5 (deep links).
+//
+// Each setup signal is a framework read that never throws (readSignal): a
+// vendor framework that throws from one, even an Error such as
+// NoSuchMethodError (factury crash C17), is logged and reads as not set up.
+
+private const val TAG = "MockLocationEligibility"
+
+// One setup signal through readMockLocationSignal: the reads in order, the
+// first that returns answers; a read that throws is logged.
+private fun readSignal(name: String, vararg reads: () -> Boolean): Boolean {
+    return readMockLocationSignal(reads.toList()) { e ->
+        Log.w(TAG, "mock location signal $name unreadable: $e")
+    }
+}
 
 fun isDeveloperOptionsEnabled(context: Context): Boolean {
-    return Settings.Global.getInt(
-        context.contentResolver,
-        Settings.Global.DEVELOPMENT_SETTINGS_ENABLED,
-        0,
-    ) != 0
+    return readSignal("developer options", {
+        Settings.Global.getInt(
+            context.contentResolver,
+            Settings.Global.DEVELOPMENT_SETTINGS_ENABLED,
+            0,
+        ) != 0
+    })
 }
 
 // True when this app is the one chosen under Developer options -> Select mock
 // location app. The MOCK_LOCATION app op is the real gate for every
 // test-provider call; the manifest permission is only the picker marker.
 fun isSelectedMockLocationApp(context: Context): Boolean {
-    return try {
-        val appOps = context.getSystemService(AppOpsManager::class.java) ?: return false
-        appOps.checkOpNoThrow(
+    return readSignal("mock location app", {
+        val appOps = context.getSystemService(AppOpsManager::class.java)
+        appOps != null && appOps.checkOpNoThrow(
             AppOpsManager.OPSTR_MOCK_LOCATION,
             Process.myUid(),
             context.packageName,
         ) == AppOpsManager.MODE_ALLOWED
-    } catch (e: Throwable) {
-        false
-    }
+    })
 }
 
 // The Location master switch gates delivery: with it off, every test-provider
 // call succeeds but no app receives the fixes (MOCKLOCATION.md §6.6).
+// LocationManager answers first. Settings.Secure.LOCATION_MODE, which the
+// platform keeps in step with the switch, answers when the LocationManager
+// read throws: on a Galaxy S23 FE with Android 16, isLocationEnabled throws
+// NoSuchMethodError (C17).
 fun isLocationServicesEnabled(context: Context): Boolean {
-    val locationManager = context.getSystemService(LocationManager::class.java) ?: return false
-    return if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
-        locationManager.isLocationEnabled
-    } else {
-        locationManager.isProviderEnabled(LocationManager.GPS_PROVIDER) ||
-                locationManager.isProviderEnabled(LocationManager.NETWORK_PROVIDER)
-    }
+    return readSignal(
+        "location services",
+        {
+            val locationManager = context.getSystemService(LocationManager::class.java)
+            when {
+                locationManager == null -> false
+                Build.VERSION.SDK_INT >= Build.VERSION_CODES.P -> locationManager.isLocationEnabled
+                else -> locationManager.isProviderEnabled(LocationManager.GPS_PROVIDER) ||
+                        locationManager.isProviderEnabled(LocationManager.NETWORK_PROVIDER)
+            }
+        },
+        { isLocationModeOn(context) },
+    )
+}
+
+// Deprecated since API 28 in favor of isLocationEnabled, but still the
+// setting the platform stores the switch in.
+@Suppress("DEPRECATION")
+private fun isLocationModeOn(context: Context): Boolean {
+    return Settings.Secure.getInt(
+        context.contentResolver,
+        Settings.Secure.LOCATION_MODE,
+        Settings.Secure.LOCATION_MODE_OFF,
+    ) != Settings.Secure.LOCATION_MODE_OFF
 }
 
 // True when the app holds runtime location permission (COARSE).
 // Required by Google Play Services FusedLocationProviderClient to permit mock mode.
 fun hasLocationPermission(context: Context): Boolean {
-    return ContextCompat.checkSelfPermission(
-        context,
-        android.Manifest.permission.ACCESS_COARSE_LOCATION,
-    ) == PackageManager.PERMISSION_GRANTED
+    return readSignal("location permission", {
+        ContextCompat.checkSelfPermission(
+            context,
+            android.Manifest.permission.ACCESS_COARSE_LOCATION,
+        ) == PackageManager.PERMISSION_GRANTED
+    })
 }
 
 // Watches the MOCK_LOCATION app op for this package (fires when the user
@@ -68,7 +106,13 @@ fun hasLocationPermission(context: Context): Boolean {
 // single unwatch lambda covering both. Note the callback may arrive on an
 // arbitrary binder thread — hop to your own thread before touching state.
 fun startWatchingMockLocationOp(context: Context, onChanged: () -> Unit): () -> Unit {
-    val appOps = context.getSystemService(AppOpsManager::class.java) ?: return {}
+    // registered in every process at the controller's start, so every
+    // framework call here is guarded like the setup signals
+    val appOps = try {
+        context.getSystemService(AppOpsManager::class.java)
+    } catch (e: Throwable) {
+        null
+    } ?: return {}
     val listener = AppOpsManager.OnOpChangedListener { _, _ -> onChanged() }
     try {
         appOps.startWatchingMode(
@@ -77,6 +121,7 @@ fun startWatchingMockLocationOp(context: Context, onChanged: () -> Unit): () -> 
             listener,
         )
     } catch (e: Throwable) {
+        Log.w(TAG, "mock location op watch unavailable: $e")
         return {}
     }
     try {

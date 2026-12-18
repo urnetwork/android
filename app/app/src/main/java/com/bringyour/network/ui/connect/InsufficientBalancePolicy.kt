@@ -34,7 +34,10 @@ import com.bringyour.network.widgets.WidgetBalanceSnapshot
  * - Start connect: a new connect request from any surface (the connect
  *   screen, a location pick, a link, the Quick Settings tile, the launcher
  *   shortcuts, the widget button). Blocked while out of balance; the surface
- *   opens the upgrade screen instead. See [startConnectBlocked].
+ *   opens the upgrade screen instead. The decision is the sdk's start gate
+ *   (ConnectStartGate, asked through StartConnect; owner 2026-12-08: "Fix now,
+ *   through the SDK"), which latches out of balance past the user's
+ *   disconnect and blocks a location picked while held.
  * - Already connected: a connection the user asked for earlier, including the
  *   system restarting or restoring it (boot, package update, service
  *   redelivery) and system Always-on, which owns its own connection. Never
@@ -51,139 +54,6 @@ internal fun insufficientBalanceGate(
     currentPlan: Plan,
     isPollingSubscriptionBalance: Boolean,
 ): Boolean = insufficientBalance && currentPlan != Plan.Supporter && !isPollingSubscriptionBalance
-
-/**
- * The last account balance fetched from the server has nothing left: none
- * available and none held in open contracts (which return what they do not
- * use). Unknown (never fetched, or signed out) and Supporter are never
- * exhausted. The contract status only reports insufficient balance while a
- * connection is up and the SDK clears it with the destination, so this is
- * what a start connect from the disconnected state can see; a start connect
- * reads it only fresh (see [startConnectBalance]).
- */
-internal fun accountBalanceExhausted(balance: WidgetBalanceSnapshot?): Boolean =
-    balance != null &&
-        !balance.isPro &&
-        balance.balanceByteCount <= 0 &&
-        balance.openTransferByteCount <= 0
-
-/**
- * The insufficient balance the connect controls show. The contract status
- * always counts; the account balance counts only before a connection is
- * requested, so the held-traffic state stays tied to what the connection
- * itself reports.
- */
-internal fun displayInsufficientBalance(
-    contractInsufficientBalance: Boolean,
-    accountBalanceExhausted: Boolean,
-    connectRequested: Boolean,
-): Boolean = contractInsufficientBalance || (!connectRequested && accountBalanceExhausted)
-
-/**
- * Whether a new connect request must not start the tunnel: the same gate as
- * the connect screen's connect/upgrade swap, over the contract status or the
- * account balance. Never applies to a connection already requested; see
- * [quickConnectStep].
- */
-internal fun startConnectBlocked(
-    contractInsufficientBalance: Boolean,
-    accountBalanceExhausted: Boolean,
-    currentPlan: Plan,
-    isPollingSubscriptionBalance: Boolean,
-): Boolean = insufficientBalanceGate(
-    contractInsufficientBalance || accountBalanceExhausted,
-    currentPlan,
-    isPollingSubscriptionBalance,
-)
-
-/**
- * How old the account balance may be for a start connect to be blocked on it.
- * The snapshot is otherwise refreshed only every 30 minutes outside the app,
- * so a zero from before a purchase or a daily refill would send a funded
- * account to upgrade. Matches the other platforms.
- */
-internal const val START_CONNECT_BALANCE_MAX_AGE_MILLIS = 60_000L
-
-/** How long a start connect waits for a fresh account balance. */
-internal const val START_CONNECT_BALANCE_FETCH_TIMEOUT_MILLIS = 5_000L
-
-/** The account balance was fetched recently enough to block a start connect. */
-internal fun startConnectBalanceFresh(balance: WidgetBalanceSnapshot?, nowMillis: Long): Boolean =
-    balance != null &&
-        balance.updatedAtMillis <= nowMillis &&
-        nowMillis - balance.updatedAtMillis <= START_CONNECT_BALANCE_MAX_AGE_MILLIS
-
-/**
- * The account balance a start connect decides on. A fresh cached balance is
- * used as is. Otherwise the balance is fetched: `fetch` calls back once with
- * the fetched balance, or null when the fetch failed or timed out. A failed
- * fetch never blocks (null is not exhausted): the server refuses the contract
- * anyway, and the connection's held state and alert cover it.
- */
-internal fun startConnectBalance(
-    cached: WidgetBalanceSnapshot?,
-    nowMillis: Long,
-    fetch: (onBalance: (WidgetBalanceSnapshot?) -> Unit) -> Unit,
-    onBalance: (WidgetBalanceSnapshot?) -> Unit,
-) {
-    if (startConnectBalanceFresh(cached, nowMillis)) {
-        onBalance(cached)
-    } else {
-        fetch(onBalance)
-    }
-}
-
-/**
- * The start connect gate over its inputs: `onResult` gets once whether the
- * start is refused. Whether the plan is known to be Supporter (the ui's or
- * the jwt's), whether a balance poll runs, and the contract status are read
- * when it decides.
- *
- * A known Supporter plan and a running poll are never refused, so they
- * decide at once, without fetching the balance: the fetch kept a connect tap
- * waiting for up to [START_CONNECT_BALANCE_FETCH_TIMEOUT_MILLIS] (owner
- * report 2026-10-16). Otherwise the account balance decides
- * ([startConnectBalance]), and a fetched balance can still show Pro.
- */
-internal fun checkStartConnect(
-    isProKnown: () -> Boolean,
-    isPollingSubscriptionBalance: () -> Boolean,
-    contractInsufficientBalance: () -> Boolean,
-    cached: WidgetBalanceSnapshot?,
-    nowMillis: Long,
-    fetch: (onBalance: (WidgetBalanceSnapshot?) -> Unit) -> Unit,
-    onResult: (blocked: Boolean) -> Unit,
-) {
-    if (isProKnown() || isPollingSubscriptionBalance()) {
-        onResult(false)
-        return
-    }
-    startConnectBalance(cached, nowMillis, fetch) { balance ->
-        onResult(
-            startConnectBlocked(
-                contractInsufficientBalance = contractInsufficientBalance(),
-                accountBalanceExhausted = accountBalanceExhausted(balance),
-                currentPlan = if (isProKnown() || balance?.isPro == true) Plan.Supporter else Plan.Basic,
-                isPollingSubscriptionBalance = isPollingSubscriptionBalance(),
-            )
-        )
-    }
-}
-
-/**
- * Passes on only the first of a balance fetch's result and its timeout, so a
- * start connect decides exactly once. Main thread only.
- */
-internal class FirstBalance(private val onBalance: (WidgetBalanceSnapshot?) -> Unit) {
-    private var delivered = false
-
-    fun offer(balance: WidgetBalanceSnapshot?) {
-        if (!delivered) {
-            delivered = true
-            onBalance(balance)
-        }
-    }
-}
 
 internal enum class QuickConnectStep {
     /** The request matches the current state: nothing to do. */
@@ -425,8 +295,23 @@ internal fun upgradeShowsFreeRefresh(
  */
 internal interface InsufficientBalanceSession {
     fun disconnect()
-    fun postNotice(dataLimit: Boolean, traffic: RefusedTraffic)
+
+    /** Posts the notice, or replaces the one showing. With [alerts] false it shows without alerting. */
+    fun postNotice(dataLimit: Boolean, traffic: RefusedTraffic, alerts: Boolean)
     fun cancelNotice()
+}
+
+/**
+ * The sdk's quiet time for the notice (InsufficientBalanceNoticeQuietTime): a
+ * notice back within 10 minutes of the last one going away shows without
+ * alerting, and each day's new run out still alerts.
+ */
+internal interface NoticeQuietTime {
+    /** A notice goes up where none shows: true when it alerts. */
+    fun post(): Boolean
+
+    /** The notice that showed went away. */
+    fun remove()
 }
 
 /**
@@ -437,15 +322,27 @@ internal interface InsufficientBalanceSession {
  * and a connection is requested (a supporter plan or a balance poll at entry
  * defers it), and replaced in place if that stops being true (the tunnel came up,
  * or went away). It is removed when the episode ends or the user disconnects. A
- * disconnect does not re-arm it within the episode. Not thread safe; feed it from
+ * disconnect does not re-arm it within the episode.
+ *
+ * A notice that goes up where none shows alerts as the sdk's [quietTime] says:
+ * one back soon after the last one went away shows without alerting. A
+ * correction in place never alerts.
+ *
+ * The plan and the balance poll only exist in the ui, so only [update] posts an
+ * episode's notice. The ui runs while the app is in front; what the device says
+ * reaches the notice at any time ([deviceChanged]). Not thread safe; feed it from
  * one thread.
  */
 internal class InsufficientBalanceMonitor(
     private val session: InsufficientBalanceSession,
+    private val quietTime: NoticeQuietTime,
 ) {
     private var noticePosted = false
     private var noticeShown = false
     private var noticeSaid: Pair<Boolean, RefusedTraffic>? = null
+
+    // the balance came back with the notice up: a refusal brings it back
+    private var noticeWithdrawn = false
 
     fun update(
         insufficientBalance: Boolean,
@@ -457,10 +354,12 @@ internal class InsufficientBalanceMonitor(
     ) {
         if (!insufficientBalance) {
             noticePosted = false
+            noticeWithdrawn = false
             hideNotice()
             return
         }
         if (!connectRequested) {
+            noticeWithdrawn = false
             hideNotice()
             return
         }
@@ -470,18 +369,54 @@ internal class InsufficientBalanceMonitor(
             return
         }
         val traffic = refusedTraffic(connectRequested = true, tunnelStarted = tunnelStarted)
-        val said = dataLimit to traffic
-        if (!noticePosted || (noticeShown && said != noticeSaid)) {
-            noticePosted = true
-            noticeShown = true
-            noticeSaid = said
-            session.postNotice(dataLimit, traffic)
+        if (!noticePosted || (noticeShown && (dataLimit to traffic) != noticeSaid)) {
+            postNotice(dataLimit, traffic)
         }
+    }
+
+    /**
+     * The device's contract status, connection request or tunnel changed,
+     * whether or not the ui runs. It never posts an episode's first notice, which
+     * needs the plan. A notice that shows goes once the balance is back or the
+     * connection ends (its own Disconnect, with the app closed), comes back with
+     * a refusal after the balance came back, and says what the traffic is doing
+     * now.
+     */
+    fun deviceChanged(insufficientBalance: Boolean, connectRequested: Boolean, tunnelStarted: Boolean) {
+        if (!insufficientBalance) {
+            noticePosted = false
+        }
+        if (!connectRequested) {
+            noticeWithdrawn = false
+            hideNotice()
+            return
+        }
+        if (!insufficientBalance) {
+            noticeWithdrawn = noticeWithdrawn || noticeShown
+            hideNotice()
+            return
+        }
+        val dataLimit = noticeSaid?.first ?: return
+        val traffic = refusedTraffic(connectRequested = true, tunnelStarted = tunnelStarted)
+        if (noticeWithdrawn || (noticeShown && (dataLimit to traffic) != noticeSaid)) {
+            postNotice(dataLimit, traffic)
+        }
+    }
+
+    private fun postNotice(dataLimit: Boolean, traffic: RefusedTraffic) {
+        // only a notice that goes up asks: a correction never alerts
+        val alerts = !noticeShown && quietTime.post()
+        noticePosted = true
+        noticeShown = true
+        noticeWithdrawn = false
+        noticeSaid = dataLimit to traffic
+        session.postNotice(dataLimit, traffic, alerts)
     }
 
     private fun hideNotice() {
         if (noticeShown) {
             noticeShown = false
+            quietTime.remove()
             session.cancelNotice()
         }
     }

@@ -28,8 +28,8 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.IntOffset
 import com.bringyour.network.R
 import com.bringyour.network.ui.components.referral.rememberReducedMotion
-import com.bringyour.network.ui.theme.Black
 import kotlin.math.roundToInt
+import com.bringyour.network.ui.theme.PageBackground
 
 /**
  * The connector mark of the onboarding flow lives in one place and moves:
@@ -65,7 +65,7 @@ fun IntroConnectorMark(modifier: Modifier = Modifier) {
     Image(
         painter = painterResource(id = R.drawable.ic_launcher_foreground),
         contentDescription = null,
-        modifier = modifier.background(Black)
+        modifier = modifier.background(PageBackground)
     )
 }
 

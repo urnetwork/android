@@ -23,6 +23,7 @@ import androidx.test.espresso.device.DeviceInteraction.Companion.setFlatMode
 import androidx.test.espresso.device.DeviceInteraction.Companion.setTabletopMode
 import androidx.test.espresso.device.EspressoDevice.Companion.onDevice
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import com.bringyour.network.DataPlanAlerts
 import com.bringyour.network.DeviceManager
 import com.bringyour.network.JwtManager
 import com.bringyour.network.NetworkSpaceManagerProvider
@@ -207,7 +208,7 @@ private class ConnectViewModels(context: Context) : ViewModelStoreOwner {
     val connect = keep(ConnectViewModel(deviceManager, context))
     val overlay = keep(OverlayViewModel())
     val locations = keep(LocationsListViewModel(deviceManager))
-    val subscriptionBalance = keep(SubscriptionBalanceViewModel(deviceManager, jwtManager, context, TrialReminders(context)))
+    val subscriptionBalance = keep(SubscriptionBalanceViewModel(deviceManager, jwtManager, context, TrialReminders(context), DataPlanAlerts(context)))
     val plan = keep(flavorPlanViewModel(context, networkSpaceManagerProvider))
     val account = keep(AccountViewModel(deviceManager, networkSpaceManagerProvider))
     val throughput = keep(ThroughputViewModel(deviceManager, ProvidePauseState(context)))

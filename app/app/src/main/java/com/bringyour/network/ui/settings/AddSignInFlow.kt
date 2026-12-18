@@ -8,9 +8,9 @@ import com.bringyour.network.ui.login.at
 /**
  * How a sign-in method being added proves it belongs to the user.
  * An email or phone with a password is unproven until the user enters the code
- * sent to it. Google (and Apple and Microsoft) SSO tokens are verified by the
- * provider, and a wallet by its signature, so those count as added as soon as
- * AddAuth succeeds.
+ * sent to it. Google (and Apple, Microsoft and X) SSO tokens are verified by
+ * the provider (X's by the api, which issues it), and a wallet by its
+ * signature, so those count as added as soon as AddAuth succeeds.
  */
 enum class AddedSignInMethod {
     // email or phone + password
@@ -18,6 +18,7 @@ enum class AddedSignInMethod {
     GOOGLE,
     APPLE,
     MICROSOFT,
+    X,
     WALLET;
 
     val needsVerification: Boolean get() = this == PASSWORD
@@ -36,6 +37,18 @@ interface AddSignInSession<A> {
      * null when one was.
      */
     fun sendCode(userAuth: String, done: (transportError: Boolean, sendError: VerifySendError?) -> Unit)
+
+    /**
+     * As [sendCode], and whether a failed send's outcome is unknown (the
+     * sdk's kind of the call's error): its code may still arrive. A session
+     * that can't tell answers false.
+     */
+    fun sendCodeWithOutcome(
+        userAuth: String,
+        done: (transportError: Boolean, sendError: VerifySendError?, outcomeUnknown: Boolean) -> Unit,
+    ) {
+        sendCode(userAuth) { transportError, sendError -> done(transportError, sendError, false) }
+    }
 
     /**
      * authVerify{user_auth, verify_code}, without installing the jwt it returns:
@@ -215,10 +228,11 @@ class AddSignInFlow<A>(
         sending = true
         sendNotice = null
         changed()
-        session.sendCode(userAuth) { transportError, sendError ->
+        session.sendCodeWithOutcome(userAuth) { transportError, sendError, outcomeUnknown ->
             sending = false
             val now = nowMillis()
-            val notice = VerifySendNotice.from(transportError, sendError)
+            // a send whose outcome is unknown says to check the inbox (android audit AND-12)
+            val notice = VerifySendNotice.from(transportError, sendError, outcomeUnknown)
             sendNotice = notice
             // a transport error has no retry time from the server
             cooldown = if (transportError) null else ResendCooldown.after(sendError, now)

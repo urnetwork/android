@@ -10,7 +10,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.semantics.Role
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.AlertDialog
+import com.bringyour.network.ui.components.FoldSafeAlertDialog
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
@@ -72,7 +72,7 @@ internal fun BridgeLocalControls(page: BridgeLocalPage) {
         is BridgeLocalAction.HidePort -> if (action.hide) hide else show
         is BridgeLocalAction.Label -> name
     }
-    AlertDialog(
+    FoldSafeAlertDialog(
         onDismissRequest = { confirmation = null },
         title = { Text("$verb · $subject") },
         text = {

@@ -20,7 +20,6 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowLeft
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.CenterAlignedTopAppBar
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -66,21 +65,22 @@ import com.bringyour.network.ui.bot.exits.ModelExitsSheet
 import com.bringyour.network.ui.bot.exits.ModelExitsUi
 import com.bringyour.network.ui.bot.exits.modelExitProviders
 import com.bringyour.network.ui.bot.exits.modelExitsActions
+import com.bringyour.network.ui.components.FoldSafeAlertDialog
 import com.bringyour.network.ui.components.URButton
 import com.bringyour.network.ui.components.URSwitch
 import com.bringyour.network.ui.components.focusRing
 import com.bringyour.network.ui.components.skeletonShimmer
 import com.bringyour.network.ui.components.tabletReadableColumn
 import com.bringyour.network.ui.theme.Amber
-import com.bringyour.network.ui.theme.Black
 import com.bringyour.network.ui.theme.BlueMedium
 import com.bringyour.network.ui.theme.MainBorderBase
-import com.bringyour.network.ui.theme.OffBlack
-import com.bringyour.network.ui.theme.OffWhite
+import com.bringyour.network.ui.theme.MainTintedBackgroundBase
+import com.bringyour.network.ui.theme.PageBackground
 import com.bringyour.network.ui.theme.Pink
 import com.bringyour.network.ui.theme.Red
 import com.bringyour.network.ui.theme.TextFaint
 import com.bringyour.network.ui.theme.TextMuted
+import com.bringyour.network.ui.theme.TextOnBackground
 import com.bringyour.network.ui.theme.TopBarTitleTextStyle
 import java.util.Locale
 
@@ -132,7 +132,7 @@ internal fun ModelsFrame(
     exitChoosable: (ModelExitChoice) -> Boolean = { false },
 ) {
     Scaffold(
-        containerColor = Black,
+        containerColor = PageBackground,
         topBar = {
             CenterAlignedTopAppBar(
                 title = { Text(stringResource(id = R.string.models_title), style = TopBarTitleTextStyle) },
@@ -141,7 +141,7 @@ internal fun ModelsFrame(
                         Icon(Icons.AutoMirrored.Filled.KeyboardArrowLeft, stringResource(id = R.string.back))
                     }
                 },
-                colors = TopAppBarDefaults.topAppBarColors(containerColor = Black),
+                colors = TopAppBarDefaults.topAppBarColors(containerColor = PageBackground),
             )
         },
     ) { padding ->
@@ -300,10 +300,10 @@ private fun ModelsFailure(act: ModelsAct, pulls: Map<String, ModelPull>, actions
 
 @Composable
 private fun ModelsTeeOnly(settings: ModelsSettings, changing: Boolean, actions: ModelsActions) {
-    Surface(shape = RoundedCornerShape(12.dp), color = OffBlack, modifier = Modifier.fillMaxWidth()) {
+    Surface(shape = RoundedCornerShape(12.dp), color = MainTintedBackgroundBase, modifier = Modifier.fillMaxWidth()) {
         Row(Modifier.padding(horizontal = 16.dp, vertical = 12.dp), verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f)) {
-                Text(stringResource(id = R.string.models_tee_only), style = MaterialTheme.typography.titleSmall, color = OffWhite)
+                Text(stringResource(id = R.string.models_tee_only), style = MaterialTheme.typography.titleSmall, color = TextOnBackground)
                 Text(stringResource(id = R.string.models_tee_only_line), style = MaterialTheme.typography.bodySmall, color = TextMuted)
             }
             URSwitch(checked = settings.teeOnly, enabled = !changing) { actions.setTeeOnly(!settings.teeOnly) }
@@ -315,11 +315,11 @@ private fun ModelsTeeOnly(settings: ModelsSettings, changing: Boolean, actions: 
 @Composable
 private fun ModelsAllow(catalog: ModelsCatalog, settings: ModelsSettings, ui: ModelsUi, actions: ModelsActions) {
     val editing = ui.allowEdit
-    Surface(shape = RoundedCornerShape(12.dp), color = OffBlack, modifier = Modifier.fillMaxWidth()) {
+    Surface(shape = RoundedCornerShape(12.dp), color = MainTintedBackgroundBase, modifier = Modifier.fillMaxWidth()) {
         Column(Modifier.padding(horizontal = 16.dp, vertical = 12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Column(Modifier.weight(1f)) {
-                    Text(stringResource(id = R.string.models_allow), style = MaterialTheme.typography.titleSmall, color = OffWhite)
+                    Text(stringResource(id = R.string.models_allow), style = MaterialTheme.typography.titleSmall, color = TextOnBackground)
                     val allowed = catalog.entries.count { modelsAllowed(it, settings.allow) }
                     Text(
                         when {
@@ -386,7 +386,7 @@ private fun ModelsModes(mode: ModelsMode, actions: ModelsActions) {
 private fun ModelsEffort(entry: ModelEntry, defaultModel: String, changing: Boolean, actions: ModelsActions) {
     val current = modelsEffortOf(entry, defaultModel)
     Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-        Text(stringResource(id = R.string.models_effort), style = MaterialTheme.typography.titleSmall, color = OffWhite)
+        Text(stringResource(id = R.string.models_effort), style = MaterialTheme.typography.titleSmall, color = TextOnBackground)
         FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             entry.efforts.forEach { effort ->
                 FilterChip(
@@ -427,7 +427,7 @@ private fun ModelRow(
         modifier = Modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(10.dp))
-            .background(if (isDefault) OffBlack else Color.Transparent)
+            .background(if (isDefault) MainTintedBackgroundBase else Color.Transparent)
             .border(1.dp, if (isDefault) BlueMedium else MainBorderBase, RoundedCornerShape(10.dp))
             .then(
                 when {
@@ -449,7 +449,7 @@ private fun ModelRow(
                 modelsShownName(entry),
                 modifier = Modifier.weight(1f),
                 style = MaterialTheme.typography.bodyMedium,
-                color = OffWhite,
+                color = TextOnBackground,
                 maxLines = 2,
                 overflow = TextOverflow.Ellipsis,
             )
@@ -519,7 +519,7 @@ private fun ModelLocalLines(entry: ModelEntry, local: ModelLocal, ui: ModelsUi, 
             if (percent == null) stringResource(id = R.string.models_downloading) else stringResource(id = R.string.models_downloading_percent, percent),
             modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
             style = MaterialTheme.typography.labelSmall,
-            color = OffWhite,
+            color = TextOnBackground,
         )
         if (percent == null) {
             LinearProgressIndicator(modifier = Modifier.fillMaxWidth().height(4.dp), color = BlueMedium, trackColor = MainBorderBase)
@@ -581,7 +581,7 @@ private fun ModelsComing(title: Int, line: Int) {
 @Composable
 private fun ModelsRemoveDialog(name: String, catalog: ModelsCatalog?, actions: ModelsActions) {
     val entry = catalog?.let { modelsEntryOf(it.entries, name) }
-    AlertDialog(
+    FoldSafeAlertDialog(
         onDismissRequest = actions::cancelRemove,
         title = { Text(stringResource(id = R.string.models_remove_title, entry?.let(::modelsShownName) ?: name)) },
         text = { Text(stringResource(id = R.string.models_remove_line)) },

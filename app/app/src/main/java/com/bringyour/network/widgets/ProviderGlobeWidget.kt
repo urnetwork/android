@@ -55,6 +55,8 @@ class ProviderGlobeWidget : GlanceAppWidget() {
 
     override suspend fun provideGlance(context: Context, id: GlanceId) {
         // the entry is read in the composition, again on each reload (see DashboardWidget)
+        // the restored device, not signed out (WidgetEntry.awaitApplicationState)
+        WidgetEntry.awaitApplicationState(context)
         provideContent { ProviderGlobeContent(rememberWidgetEntry(context, WidgetKinds.PROVIDER_GLOBE)) }
     }
 }

@@ -79,15 +79,17 @@ import com.bringyour.network.ui.components.ButtonStyle
 import com.bringyour.network.ui.components.FoldSafeDialog
 import com.bringyour.network.ui.components.URButton
 import com.bringyour.network.ui.components.tabletReadableColumn
+import com.bringyour.network.ui.theme.ControlOutline
+import com.bringyour.network.ui.theme.FaintMark
 import com.bringyour.network.ui.theme.Amber
-import com.bringyour.network.ui.theme.Black
 import com.bringyour.network.ui.theme.BlueMedium
 import com.bringyour.network.ui.theme.MainTintedBackgroundBase
 import com.bringyour.network.ui.theme.Red
-import com.bringyour.network.ui.theme.ReferralGold
-import com.bringyour.network.ui.theme.TextFaint
 import com.bringyour.network.ui.theme.TextMuted
 import com.bringyour.network.ui.theme.TopBarTitleTextStyle
+import com.bringyour.network.ui.theme.PageBackground
+import com.bringyour.network.ui.theme.TextPrimary
+import com.bringyour.network.ui.theme.ReferralGoldStrongText
 import com.bringyour.sdk.Sdk
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -183,11 +185,11 @@ fun BittensorKeyScreenDialog(
                         }
                     },
                     colors = TopAppBarDefaults.topAppBarColors(
-                        containerColor = Black
+                        containerColor = PageBackground
                     ),
                 )
             },
-            containerColor = Black,
+            containerColor = PageBackground,
         ) { innerPadding ->
             Column(
                 modifier = Modifier
@@ -547,7 +549,7 @@ private fun BittensorKeyDeleteExplanation(
 
     if (screen.warnsTop200) {
         Spacer(modifier = Modifier.height(8.dp))
-        BittensorKeyNotice(icon = Icons.Filled.WorkspacePremium, tint = ReferralGold) {
+        BittensorKeyNotice(icon = Icons.Filled.WorkspacePremium, tint = ReferralGoldStrongText) {
             Text(stringResource(id = R.string.bittensor_key_confirm_top200), style = MaterialTheme.typography.bodyMedium)
         }
     }
@@ -740,14 +742,10 @@ private fun BittensorKeyWordField(
                 isSaveEnabled = false
                 maxLines = 1
                 typeface = Typeface.MONOSPACE
-                setTextColor(Color.White.toArgb())
-                setHintTextColor(TextMuted.toArgb())
                 hint = label
                 contentDescription = label
                 background = GradientDrawable().apply {
                     cornerRadius = radius
-                    setColor(MainTintedBackgroundBase.toArgb())
-                    setStroke(stroke, TextFaint.toArgb())
                 }
                 setPadding(padding, padding, padding, padding)
                 doAfterTextChanged { currentOnValueChange(it?.toString().orEmpty()) }
@@ -759,6 +757,13 @@ private fun BittensorKeyWordField(
             }
             field.hint = label
             field.contentDescription = label
+            // the theme's colors, set here so a change of theme reaches them
+            field.setTextColor(TextPrimary.toArgb())
+            field.setHintTextColor(TextMuted.toArgb())
+            (field.background as? GradientDrawable)?.apply {
+                setColor(MainTintedBackgroundBase.toArgb())
+                setStroke(stroke, ControlOutline.toArgb())
+            }
         },
     )
 }
@@ -799,7 +804,7 @@ private fun BittensorKeyNotice(
             CircularProgressIndicator(
                 modifier = Modifier.size(18.dp),
                 color = TextMuted,
-                trackColor = TextFaint,
+                trackColor = FaintMark,
                 strokeWidth = 2.dp,
             )
         } else if (icon != null) {

@@ -1,6 +1,7 @@
 package com.bringyour.network.ui.login
 
 import com.bringyour.network.ui.connection_region.ConnectionRegionLoginControl
+import com.bringyour.network.ui.components.URSnackbarHost
 import com.bringyour.network.ui.components.tabletForm
 import com.bringyour.network.ui.wallet.BittensorProofFlow
 import com.bringyour.network.ui.wallet.BittensorProofSheets
@@ -30,7 +31,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.input.TextFieldValue
@@ -111,6 +111,9 @@ fun LoginInitial(
         }
         if (loginViewModel.microsoftAuthInProgress) {
             loginViewModel.setMicrosoftAuthInProgress(false)
+        }
+        if (loginViewModel.xAuthInProgress) {
+            loginViewModel.setXAuthInProgress(false)
         }
         onPauseOrDispose {}
     }
@@ -281,15 +284,18 @@ fun LoginInitial(
         }
     }
 
-    // Microsoft: the sdk's browser flow in a Custom Tab, returned by the api
-    // through ur://oauth/microsoft (handled by the LoginActivity)
-    val connectMicrosoft = {
+    // Microsoft and X: the sdk's browser flow in a Custom Tab, returned by the
+    // api through ur://oauth/microsoft and ur://oauth/x (handled by the LoginActivity)
+    val connectBrowserSignIn: (BrowserSignInProvider) -> Unit = { provider ->
         loginViewModel.setLoginError(null)
         val apiUrl = application?.networkSpaceManagerProvider?.getNetworkSpace()?.apiUrl
-        if (launchMicrosoftSignIn(context, apiUrl)) {
-            loginViewModel.setMicrosoftAuthInProgress(true)
+        if (launchBrowserSignIn(context, provider, apiUrl)) {
+            when (provider) {
+                BrowserSignInProvider.MICROSOFT -> loginViewModel.setMicrosoftAuthInProgress(true)
+                BrowserSignInProvider.X -> loginViewModel.setXAuthInProgress(true)
+            }
         } else {
-            loginViewModel.setLoginError(context.getString(R.string.error_signing_in_with_microsoft))
+            loginViewModel.setLoginError(context.getString(provider.errorRes))
         }
     }
 
@@ -304,7 +310,7 @@ fun LoginInitial(
     }
 
     // Continue with a phone number the login does not send says how to write it
-    // (LoginViewModel.isInvalidPhone, apple#193, android#298)
+    // (LoginViewModel.continueShowsPhoneFormat, apple#193, android#298)
     val phoneFormatSnackbar = remember { SnackbarHostState() }
     val phoneFormatMessage = stringResource(id = R.string.user_auth_phone_format)
     // its own scope: clearing the notice restarts this effect, which would end
@@ -324,8 +330,7 @@ fun LoginInitial(
         userAuth = loginViewModel.userAuth,
         setUserAuth = loginViewModel.setUserAuth,
         userAuthInProgress = loginViewModel.userAuthInProgress,
-        isValidUserAuth = loginViewModel.isValidUserAuth,
-        isInvalidPhone = loginViewModel.isInvalidPhone,
+        canContinue = loginViewModel.canContinue,
         snackbarHostState = phoneFormatSnackbar,
         login = loginViewModel.login,
         googleLogin = loginViewModel.googleLogin,
@@ -347,9 +352,13 @@ fun LoginInitial(
         },
         appleAuthInProgress = loginViewModel.appleAuthInProgress,
         microsoftLogin = {
-            connectMicrosoft()
+            connectBrowserSignIn(BrowserSignInProvider.MICROSOFT)
         },
         microsoftAuthInProgress = loginViewModel.microsoftAuthInProgress,
+        xLogin = {
+            connectBrowserSignIn(BrowserSignInProvider.X)
+        },
+        xAuthInProgress = loginViewModel.xAuthInProgress,
         onLogin = onLogin,
         contentVisible = contentVisible,
         setContentVisible = {
@@ -416,10 +425,9 @@ fun LoginInitial(
     userAuth: TextFieldValue,
     setUserAuth: (TextFieldValue) -> Unit,
     userAuthInProgress: Boolean,
-    isValidUserAuth: Boolean,
-    // a phone number in a format the login does not send: Continue stays open
-    // and says how to write it
-    isInvalidPhone: Boolean = false,
+    // Continue is enabled (Sdk.classifyUserAuth). A phone number in a format
+    // the login does not send keeps it enabled, and it says how to write it.
+    canContinue: Boolean,
     snackbarHostState: SnackbarHostState? = null,
     login: (
         ctx: Context,
@@ -447,6 +455,8 @@ fun LoginInitial(
     appleAuthInProgress: Boolean = false,
     microsoftLogin: () -> Unit = {},
     microsoftAuthInProgress: Boolean = false,
+    xLogin: () -> Unit = {},
+    xAuthInProgress: Boolean = false,
     onLogin: (LoginRequest, String) -> Unit, // network jwt
     contentVisible: Boolean,
     setContentVisible: (Boolean) -> Unit,
@@ -520,7 +530,7 @@ fun LoginInitial(
 
         Scaffold(
             snackbarHost = {
-                snackbarHostState?.let { SnackbarHost(hostState = it) }
+                snackbarHostState?.let { URSnackbarHost(hostState = it) }
             }
         ) { innerPadding ->
 
@@ -547,8 +557,7 @@ fun LoginInitial(
                         userAuth = userAuth,
                         setUserAuth = setUserAuth,
                         userAuthInProgress = userAuthInProgress,
-                        isValidUserAuth = isValidUserAuth,
-                        isInvalidPhone = isInvalidPhone,
+                        canContinue = canContinue,
                         googleAuthInProgress = googleAuthInProgress,
                         loginError = loginError,
                         onLogin = {
@@ -571,6 +580,8 @@ fun LoginInitial(
                         appleAuthInProgress = appleAuthInProgress,
                         onMicrosoftLogin = microsoftLogin,
                         microsoftAuthInProgress = microsoftAuthInProgress,
+                        onXLogin = xLogin,
+                        xAuthInProgress = xAuthInProgress,
                         launchAuthCodeLoginSheet = {
                             setAuthCodeLoginSheetVisible(true)
                         },
@@ -610,8 +621,7 @@ fun LoginInitialActions(
     userAuth: TextFieldValue,
     setUserAuth: (TextFieldValue) -> Unit,
     userAuthInProgress: Boolean,
-    isValidUserAuth: Boolean,
-    isInvalidPhone: Boolean = false,
+    canContinue: Boolean,
     googleAuthInProgress: Boolean,
     loginError: String?,
     onLogin: () -> Unit,
@@ -625,11 +635,13 @@ fun LoginInitialActions(
     appleAuthInProgress: Boolean = false,
     onMicrosoftLogin: () -> Unit = {},
     microsoftAuthInProgress: Boolean = false,
+    onXLogin: () -> Unit = {},
+    xAuthInProgress: Boolean = false,
     launchAuthCodeLoginSheet: () -> Unit,
     onSeedphraseLogin: () -> Unit,
     onInstantAccountCreate: () -> Unit,
 ) {
-    val isLoginInProgress = userAuthInProgress || googleAuthInProgress || appleAuthInProgress || microsoftAuthInProgress || solanaAuthInProgress || bittensorAuthInProgress
+    val isLoginInProgress = userAuthInProgress || googleAuthInProgress || appleAuthInProgress || microsoftAuthInProgress || xAuthInProgress || solanaAuthInProgress || bittensorAuthInProgress
 
     Row(
         modifier = Modifier.fillMaxWidth(),
@@ -641,20 +653,30 @@ fun LoginInitialActions(
             horizontalAlignment = Alignment.Start
         ) {
 
-            // the login stack rule (LoginStack.kt): up to three full-width buttons,
-            // then icon tiles four per row with each row filled; this flavor's lists
+            // the login stack rule (LoginStack.kt): this flavor's wallet leads,
+            // then the single sign-on stack (the sdk's providers, in its
+            // order), then up to three full-width buttons, then icon tiles
+            // four per row with each row filled; this flavor's lists
+            val ssoStack = rememberSsoSignInStack()
             LoginStack(
+                leading = listOf(
+                    solanaLoginMethod(onClick = onSolanaLogin, processing = solanaAuthInProgress)
+                ),
+                sso = ssoStack.map { provider ->
+                    when (provider) {
+                        SsoSignInMethod.GOOGLE -> SsoLoginMethod(provider = provider, onClick = onGoogleLogin, processing = googleAuthInProgress)
+                        SsoSignInMethod.APPLE -> SsoLoginMethod(provider = provider, onClick = onAppleLogin, processing = appleAuthInProgress)
+                        SsoSignInMethod.MICROSOFT -> SsoLoginMethod(provider = provider, onClick = onMicrosoftLogin, processing = microsoftAuthInProgress)
+                        SsoSignInMethod.X -> SsoLoginMethod(provider = provider, onClick = onXLogin, processing = xAuthInProgress)
+                    }
+                },
                 full = listOf(
-                    solanaLoginMethod(onClick = onSolanaLogin, processing = solanaAuthInProgress),
-                    googleLoginMethod(onClick = onGoogleLogin, processing = googleAuthInProgress),
                     instantAccountLoginMethod(onClick = onInstantAccountCreate)
                 ),
                 tiles = listOf(
                     secretKeyLoginMethod(onClick = onSeedphraseLogin),
                     authCodeLoginMethod(onClick = launchAuthCodeLoginSheet, tile = true),
-                    appleLoginMethod(onClick = onAppleLogin, processing = appleAuthInProgress, tile = true),
-                    bittensorLoginMethod(onClick = onBittensorLogin, processing = bittensorAuthInProgress, tile = true),
-                    microsoftLoginMethod(onClick = onMicrosoftLogin, processing = microsoftAuthInProgress, tile = true)
+                    bittensorLoginMethod(onClick = onBittensorLogin, processing = bittensorAuthInProgress, tile = true)
                 ),
                 enabled = !isLoginInProgress
             )
@@ -688,7 +710,7 @@ fun LoginInitialActions(
                     imeAction = ImeAction.Go
                 ),
                 onGo = {
-                    if (!isLoginInProgress && (isValidUserAuth || isInvalidPhone)) {
+                    if (!isLoginInProgress && canContinue) {
                         onLogin()
                     }
                 },
@@ -703,7 +725,7 @@ fun LoginInitialActions(
                 onClick = {
                     onLogin()
                 },
-                enabled = !isLoginInProgress && (isValidUserAuth || isInvalidPhone),
+                enabled = !isLoginInProgress && canContinue,
                 isProcessing = userAuthInProgress,
                 modifier = Modifier.testTag("acceptance.password.next")
             ) { buttonTextStyle ->
@@ -762,7 +784,7 @@ private fun LoginInitialPreview() {
                     userAuth = TextFieldValue("hello@ur.io"),
                     setUserAuth = {},
                     userAuthInProgress = false,
-                    isValidUserAuth = true,
+                    canContinue = true,
                     login = login,
                     googleLogin = googleLogin,
                     loginError = null,
@@ -828,7 +850,7 @@ private fun LoginInitialLandscapePreview() {
                     userAuth = TextFieldValue("hello@ur.io"),
                     setUserAuth = {},
                     userAuthInProgress = false,
-                    isValidUserAuth = true,
+                    canContinue = true,
                     login = login,
                     googleLogin = googleLogin,
                     loginError = null,

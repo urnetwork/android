@@ -26,8 +26,8 @@ import com.bringyour.network.ui.components.ContextMenuItem
 import com.bringyour.network.ui.indexedLazyListKey
 import com.bringyour.network.ui.stats.NetworkPeerUi
 import com.bringyour.network.ui.stats.networkPeersSection
-import com.bringyour.network.ui.theme.Red400
 import com.bringyour.network.ui.theme.TextMuted
+import com.bringyour.network.ui.theme.RedIcon
 import com.bringyour.sdk.Sdk
 
 /** What a location row's context menu offers (adaptive app quality, Context_Menus). */
@@ -73,6 +73,8 @@ fun LocationsList(
     favorites: List<ConnectLocation> = listOf(),
     isFavorite: (ConnectLocation) -> Boolean = { false },
     toggleFavorite: (ConnectLocation) -> Unit = {},
+    // what the list says over its rows, the sdk's (LocationsSnapshot.FeedNotice)
+    feedNotice: String,
 ) {
 
     // a row's context menu (Context_Menus): Connect, as its click, or
@@ -104,15 +106,13 @@ fun LocationsList(
     }
     val favoriteExitNote = stringResource(id = R.string.favorite_exit_note)
 
-    if (
-        connectCountries.isEmpty() &&
-        devices.isEmpty() &&
-        regions.isEmpty() &&
-        cities.isEmpty() &&
-        bestSearchMatches.isEmpty() &&
-        searchQuery.isEmpty()) {
-        // there has probably been an uncaught error
-        // everything is empty, including search
+    // the sdk's notice: a failed query has the error card, an answer with no
+    // rows the "no locations" line, and loading the list with its refresh
+    // indicator, a cold load included
+    val failed = feedNotice == Sdk.LocationsFeedNoticeFailed
+    val noResults = feedNotice == Sdk.LocationsFeedNoticeNoResults
+    if (failed) {
+        // the query's request failed, and no rows answer it
         Column(
             modifier = Modifier
                 .padding(horizontal = 16.dp)
@@ -121,15 +121,8 @@ fun LocationsList(
                 onRefresh = onRefresh
             )
         }
-    } else if (
-        connectCountries.isEmpty() &&
-        devices.isEmpty() &&
-        regions.isEmpty() &&
-        cities.isEmpty() &&
-        bestSearchMatches.isEmpty() &&
-        searchQuery.isNotEmpty()
-        ) {
-            // searching but no results found!
+    } else if (noResults) {
+            // no locations answer the query
             NoLocationsFound()
     } else {
         // success
@@ -262,7 +255,7 @@ fun LocationsList(
                                 // passing null for connect location will connect to best available
                                 onLocationSelect(null)
                             },
-                            color = Red400,
+                            color = RedIcon,
                             isSelected = selected,
                             contextMenuItems = locationMenu(selected) { onLocationSelect(null) },
                             onFocusChanged = onFocusChanged,

@@ -2,6 +2,7 @@ package com.bringyour.network.ui.wallet
 
 import android.app.Activity
 import android.content.Intent
+import com.bringyour.network.ActivityStart
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -176,12 +177,14 @@ object Top200SignLinks {
 /**
  * Hands a signed-in device's app link over and brings the main activity up.
  * The `binding` parameter is decoded here, so a bad link reaches the screen
- * as one. A link that arrives while signed out is dropped by the caller.
+ * as one. A link that arrives while signed out is dropped by the caller. The
+ * link's screen hands over once the startup has restored the device, by when
+ * the user may have left: a start the system refuses is logged, not thrown,
+ * and the link's screen finishes either way (ActivityStart).
  */
 fun forwardTop200SignLink(activity: Activity, bindingParameter: String?, mainActivity: Class<*>) {
     Top200SignLinks.deliver(Top200SignLink(Top200Bindings.decodeLinkBinding(bindingParameter)))
     val intent = Intent(activity, mainActivity)
     intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP)
-    activity.startActivity(intent)
-    activity.finish()
+    ActivityStart.handOff(activity, intent, ActivityStart.logRefusal("the Top 200 sign link's return"))
 }

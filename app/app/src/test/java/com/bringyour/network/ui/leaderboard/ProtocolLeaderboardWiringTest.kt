@@ -130,11 +130,15 @@ class ProtocolLeaderboardWiringTest {
         assertTrue(cleared.contains("model.close()"))
 
         val client = source("ui/leaderboard/SdkProtocolTopClient.kt")
-        for (call in listOf("api.snTop(args) {", "api.snTopMe {", "api.getNetworkLeaderboardRanking {", "api.setPointsLeaderboardPublic(args) {")) {
+        for (call in listOf("api.snTop(args) {", "api.snTopMe {")) {
             assertTrue(call, client.contains(call))
         }
+        // the name switch is the points controller's, the one every tab shares
+        for (call in listOf("api.getNetworkLeaderboardRanking {", "api.setPointsLeaderboardPublic(args) {")) {
+            assertFalse(call, client.contains(call))
+        }
         // an exception out of a gomobile callback would abort the process
-        assertEquals(4, Regex("done\\(\\s*runCatching \\{").findAll(client).count())
+        assertEquals(2, Regex("done\\(\\s*runCatching \\{").findAll(client).count())
         // the board covers every network; the first page is the newest snapshot's
         assertTrue(client.contains("args.filter = PROTOCOL_TOP_FILTER_ALL"))
     }

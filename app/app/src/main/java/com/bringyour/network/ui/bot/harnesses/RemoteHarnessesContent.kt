@@ -32,9 +32,9 @@ import androidx.compose.ui.unit.dp
 import com.bringyour.network.R
 import com.bringyour.network.sidecar.sidecarStateWords
 import com.bringyour.network.ui.theme.MainBorderBase
-import com.bringyour.network.ui.theme.OffWhite
 import com.bringyour.network.ui.theme.TextFaint
 import com.bringyour.network.ui.theme.TextMuted
+import com.bringyour.network.ui.theme.TextOnBackground
 
 /**
  * T2's section for the member's other devices (and, once the sdk lists them,
@@ -98,7 +98,7 @@ private fun RemoteHarnessRowView(row: RemoteHarnessRow) {
             Text(
                 row.name.ifEmpty { stringResource(id = R.string.remote_harnesses_unnamed) },
                 style = MaterialTheme.typography.bodyMedium,
-                color = OffWhite,
+                color = TextOnBackground,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )
@@ -122,7 +122,7 @@ private fun RemoteHarnessesAgain(@StringRes textId: Int, actions: RemoteHarnesse
         Text(
             stringResource(id = textId),
             style = MaterialTheme.typography.bodyMedium,
-            color = OffWhite,
+            color = TextOnBackground,
             modifier = Modifier.weight(1f).padding(horizontal = 4.dp),
         )
         TextButton(onClick = actions::retry) { Text(stringResource(id = R.string.retry)) }

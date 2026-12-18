@@ -56,15 +56,21 @@ class IntroStepTimer {
 
         fun indexOf(step: String): Int = STEPS.indexOf(step).coerceAtLeast(0)
 
-        /** The step name for a nav route (the route string contains the object's qualified name). */
-        fun stepFor(route: String): String? = when {
-            route.contains(IntroRoute.IntroductionInitial::class.qualifiedName.toString()) -> ClientEvents.STEP_WELCOME
-            route.contains(IntroRoute.IntroductionUsageBar::class.qualifiedName.toString()) -> ClientEvents.STEP_USAGE
-            route.contains(IntroRoute.IntroductionSettings::class.qualifiedName.toString()) -> ClientEvents.STEP_PROVIDE
-            route.contains(IntroRoute.IntroductionReferral::class.qualifiedName.toString()) -> ClientEvents.STEP_REFERRAL
-            route.contains(IntroRoute.IntroductionQuickConnect::class.qualifiedName.toString()) -> ClientEvents.STEP_WIDGETS
-            route.contains(IntroRoute.IntroductionOffer::class.qualifiedName.toString()) -> ClientEvents.STEP_OFFER
-            else -> null
-        }
+        // Each page's route name, the serial name navigation builds its
+        // route string from. It comes from the page's serializer, not from
+        // its KClass: KClass.qualifiedName goes through kotlin-reflect, which
+        // the main thread must not load at a page change.
+        private val STEP_ROUTES = listOf(
+            IntroRoute.IntroductionInitial.serializer().descriptor.serialName to ClientEvents.STEP_WELCOME,
+            IntroRoute.IntroductionUsageBar.serializer().descriptor.serialName to ClientEvents.STEP_USAGE,
+            IntroRoute.IntroductionSettings.serializer().descriptor.serialName to ClientEvents.STEP_PROVIDE,
+            IntroRoute.IntroductionReferral.serializer().descriptor.serialName to ClientEvents.STEP_REFERRAL,
+            IntroRoute.IntroductionQuickConnect.serializer().descriptor.serialName to ClientEvents.STEP_WIDGETS,
+            IntroRoute.IntroductionOffer.serializer().descriptor.serialName to ClientEvents.STEP_OFFER,
+        )
+
+        /** The step name for a nav route (the route string contains the page's route name). */
+        fun stepFor(route: String): String? =
+            STEP_ROUTES.firstOrNull { (name, _) -> route.contains(name) }?.second
     }
 }

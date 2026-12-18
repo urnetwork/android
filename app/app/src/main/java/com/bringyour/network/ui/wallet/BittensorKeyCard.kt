@@ -58,6 +58,8 @@ import com.bringyour.network.ui.theme.Green
 import com.bringyour.network.ui.theme.MainTintedBackgroundBase
 import com.bringyour.network.ui.theme.Red
 import com.bringyour.network.ui.theme.TextMuted
+import com.bringyour.network.ui.theme.TextPrimary
+import com.bringyour.network.ui.theme.TextFaint
 import com.bringyour.sdk.Sdk
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -155,7 +157,7 @@ fun BittensorFundsDisclaimerText(
         Text(
             stringResource(id = textRes),
             style = MaterialTheme.typography.bodySmall,
-            color = Color.White,
+            color = TextPrimary,
         )
     }
 }
@@ -395,7 +397,7 @@ fun BittensorKeyBackupBanner(onOpen: () -> Unit) {
         Icon(
             Icons.AutoMirrored.Filled.KeyboardArrowRight,
             contentDescription = null,
-            tint = TextMuted,
+            tint = TextFaint,
         )
     }
 }
@@ -600,13 +602,13 @@ fun BittensorKeyReplaceDialog(
             Text(
                 stringResource(id = R.string.bittensor_key_replace_title),
                 style = MaterialTheme.typography.headlineSmall,
-                color = Color.White
+                color = TextPrimary
             )
             Spacer(modifier = Modifier.height(8.dp))
             Text(
                 stringResource(id = R.string.bittensor_key_replace_message_2, oldAddress),
                 style = MaterialTheme.typography.bodyMedium,
-                color = Color.White
+                color = TextPrimary
             )
             Spacer(modifier = Modifier.height(16.dp))
             URButton(

@@ -65,7 +65,7 @@ import com.bringyour.network.sidecar.sidecarStateWords
 import com.bringyour.network.ui.components.SkeletonText
 import com.bringyour.network.ui.components.focusRing
 import com.bringyour.network.ui.components.tabletReadableColumn
-import com.bringyour.network.ui.theme.Black
+import com.bringyour.network.ui.theme.PageBackground
 import com.bringyour.network.ui.theme.TopBarTitleTextStyle
 import java.time.YearMonth
 import java.time.format.DateTimeFormatter
@@ -83,7 +83,7 @@ internal fun ConnectedAppsScreen(viewModel: ConnectedAppsViewModel, onBack: () -
         onPauseOrDispose { viewModel.hide() }
     }
     Scaffold(
-        containerColor = Black,
+        containerColor = PageBackground,
         topBar = {
             CenterAlignedTopAppBar(
                 title = {
@@ -103,7 +103,7 @@ internal fun ConnectedAppsScreen(viewModel: ConnectedAppsViewModel, onBack: () -
                         Spacer(Modifier.size(48.dp))
                     }
                 },
-                colors = TopAppBarDefaults.centerAlignedTopAppBarColors(containerColor = Black),
+                colors = TopAppBarDefaults.centerAlignedTopAppBarColors(containerColor = PageBackground),
             )
         },
     ) { padding ->

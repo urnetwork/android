@@ -25,8 +25,8 @@ import com.bringyour.network.ui.components.URLearnMoreText
 import com.bringyour.network.ui.components.URTextInput
 import com.bringyour.network.ui.theme.Amber
 import com.bringyour.network.ui.theme.Red
-import com.bringyour.network.ui.theme.SheetBlack
 import com.bringyour.network.ui.theme.TextMuted
+import com.bringyour.network.ui.theme.SheetBackground
 
 /**
  * Manual coldkey entry. The address is validated before anything else happens
@@ -49,7 +49,7 @@ fun ConnectWalletSheet(
     FoldSafeModalBottomSheet(
         onDismissRequest = onDismiss,
         sheetState = sheetState,
-        containerColor = SheetBlack,
+        containerColor = SheetBackground,
     ) {
         Column(
             modifier = Modifier

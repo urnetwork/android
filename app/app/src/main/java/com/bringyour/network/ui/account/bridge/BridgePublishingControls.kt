@@ -6,7 +6,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -17,6 +16,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.bringyour.network.R
+import com.bringyour.network.ui.components.FoldSafeAlertDialog
 
 @Composable
 internal fun BridgePublishingControls(publishing: BridgePublishing) {
@@ -41,7 +41,7 @@ internal fun BridgePublishingDialog(publishing: BridgePublishing) {
     val state = publishing.state as? BridgePublishingState.Review ?: return
     val shown = state.shown
     LaunchedEffect(shown) { if (!state.opened) publishing.opened(shown) }
-    AlertDialog(
+    FoldSafeAlertDialog(
         onDismissRequest = publishing::dismiss,
         title = { Text(stringResource(R.string.bridge_live_updates)) },
         text = {

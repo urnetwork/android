@@ -1,5 +1,6 @@
 package com.bringyour.network.ui.account
 
+import com.bringyour.sdk.Sdk
 import java.io.IOException
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -58,6 +59,9 @@ class ApiKeysScreenModelTest {
             creates.removeFirst()(Result.success(CreatedApiKey(apiKeyId = key(9).apiKeyId, name = name, apiKey = apiKey)))
 
         fun failCreate() = creates.removeFirst()(Result.failure(IOException("offline")))
+
+        // a create whose call failed, by the sdk's kind of its error
+        fun failCreate(kind: String) = creates.removeFirst()(Result.failure(ApiKeysCallFailure(kind)))
 
         fun answerDelete() = deletes.removeFirst()(Result.success(Unit))
 
@@ -379,6 +383,23 @@ class ApiKeysScreenModelTest {
         runPosted()
         model.dismissDialog()
         assertNull(model.dialog)
+    }
+
+    // a create whose outcome is unknown may have made a key, whose secret can't
+    // be shown again (android audit AND-12): the form says so by the sdk's
+    // kind, and the list loads again so a key it made shows to be deleted
+    @Test
+    fun aCreateWhoseOutcomeIsUnknownSaysSoAndReloadsTheList() {
+        val model = shownModel()
+        model.requestCreate()
+        model.create("ci")
+        clients.getValue("a").failCreate(Sdk.ApiErrorKindOutcomeUnknown)
+        runPosted()
+        assertEquals(
+            ApiKeysDialog.Create(creating = false, failed = true, failureKind = Sdk.ApiErrorKindOutcomeUnknown),
+            model.dialog,
+        )
+        assertEquals(listOf("a#1:create:ci", "a#1:list"), events)
     }
 
     @Test

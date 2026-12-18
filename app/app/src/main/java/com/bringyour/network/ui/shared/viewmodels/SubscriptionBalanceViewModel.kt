@@ -31,6 +31,7 @@ import com.bringyour.network.ui.upgrade.planStore
 import com.bringyour.network.TAG
 import com.bringyour.sdk.AuthCodeCreateArgs
 import com.bringyour.sdk.DeviceLocal
+import com.bringyour.sdk.ExperimentAssignment
 import com.bringyour.sdk.ExperimentAssignmentList
 import com.bringyour.sdk.OnboardingOffer
 import com.bringyour.sdk.OnboardingOfferIssueArgs
@@ -62,6 +63,11 @@ import kotlinx.coroutines.launch
 import javax.inject.Inject
 import kotlinx.coroutines.isActive
 
+// how long a Pro plan's details stay current, and the wait after a failed read
+// (the sdk's SubscriptionStateTracker reads the trial's on the same cadence)
+private const val PRO_DETAILS_REFRESH_MILLIS = 6L * 60L * 60L * 1000L
+private const val PRO_DETAILS_RETRY_MILLIS = 5L * 60L * 1000L
+
 @HiltViewModel
 class SubscriptionBalanceViewModel @Inject constructor(
     private val deviceManager: DeviceManager,
@@ -69,6 +75,9 @@ class SubscriptionBalanceViewModel @Inject constructor(
     @dagger.hilt.android.qualifiers.ApplicationContext private val appContext: android.content.Context,
     // the trial reminder's switch and notification (TrialReminders)
     private val trialReminders: TrialReminders,
+    // the low-data and Pro-ending alerts (owner D4): this view model hands
+    // them the details of a Pro plan (proDetailsRead)
+    private val dataPlanAlerts: com.bringyour.network.DataPlanAlerts,
 ): ViewModel(), DefaultLifecycleObserver {
 
     // the store the plan rows describe (planStore): the current subscription's,
@@ -96,8 +105,8 @@ class SubscriptionBalanceViewModel @Inject constructor(
     private val _winbackOffer = MutableStateFlow<WinbackOffer?>(null)
     val winbackOffer: StateFlow<WinbackOffer?> = _winbackOffer.asStateFlow()
 
-    private val _experiments = MutableStateFlow<ExperimentAssignmentList?>(null)
-    val experiments: StateFlow<ExperimentAssignmentList?> = _experiments.asStateFlow()
+    private val _experiments = MutableStateFlow<ExperimentAssignments?>(null)
+    val experiments: StateFlow<ExperimentAssignments?> = _experiments.asStateFlow()
 
     /**
      * The last balance the server answered, for flavor code that reads fields
@@ -175,6 +184,8 @@ class SubscriptionBalanceViewModel @Inject constructor(
             return
         }
         closeStateTracker()
+        // another sign-in's details say nothing about this one
+        resetProDetails()
         val api = device?.api ?: return
         val tracker = Sdk.newSubscriptionStateTracker(api, CRYPTO_PAY_SUPPORTED)
         stateTracker = tracker
@@ -327,13 +338,20 @@ class SubscriptionBalanceViewModel @Inject constructor(
     /**
      * Issues the welcome offer for a surface (idempotent on the server; the
      * existing record comes back when one exists) and publishes it. Not called
-     * for the holdout.
+     * for the holdout. [onSettled] runs on the main thread once the call is
+     * answered, or at once when none is made, so a screen can say which offer
+     * it showed.
      */
-    fun issueOnboardingOffer(surface: String) {
+    fun issueOnboardingOffer(surface: String, onSettled: (() -> Unit)? = null) {
         if (issuingOffer || isOfferHoldout) {
+            onSettled?.invoke()
             return
         }
-        val api = deviceManager.device?.api ?: return
+        val api = deviceManager.device?.api
+        if (api == null) {
+            onSettled?.invoke()
+            return
+        }
         issuingOffer = true
         val args = OnboardingOfferIssueArgs()
         args.surface = surface
@@ -344,12 +362,102 @@ class SubscriptionBalanceViewModel @Inject constructor(
                 if (err != null) {
                     CantReachPrompt.shared.report(err)
                     Log.i(TAG, "offer issue error: ${err.message}")
-                    return@launch
+                } else {
+                    result?.offer?.let { _onboardingOffer.value = it }
+                    // an older server refuses the out_of_data surface ("Unknown
+                    // surface"), an expired or held-out offer is not issued
+                    // again: the screen keeps the regular trial
+                    result?.error?.let { Log.i(TAG, "offer issue refused: ${it.message}") }
                 }
-                result?.offer?.let { _onboardingOffer.value = it }
-                result?.error?.let { Log.i(TAG, "offer issue refused: ${it.message}") }
+                onSettled?.invoke()
             }
         }
+    }
+
+    /**
+     * A free network ran out of data (owner D2): Pro first, with the welcome
+     * offer. A network never issued the offer is issued it now (surface
+     * out_of_data); one with an offer shows it while it is redeemable; any
+     * other gets the regular trial. [onSettled] runs on the main thread once
+     * the offer the screen shows is known.
+     */
+    fun issueOutOfDataOffer(isPro: Boolean, onSettled: () -> Unit) {
+        if (com.bringyour.network.ui.upgrade.shouldIssueOutOfDataOffer(
+                isPro = isPro,
+                balanceLoaded = _isInitialized.value,
+                offerIssued = _onboardingOffer.value != null,
+                offerHoldout = isOfferHoldout,
+            )
+        ) {
+            issueOnboardingOffer(com.bringyour.network.ui.upgrade.OFFER_SURFACE_OUT_OF_DATA, onSettled)
+        } else {
+            onSettled()
+        }
+    }
+
+    // ----- the Pro-ending alert (DataPlanAlerts, owner D4)
+
+    /*
+     * Whether a Pro plan renews, and when it ends, is in GET /subscription
+     * /details, which the plan response does not carry. It is read here while
+     * the plan is Pro: at the first Pro balance, when the stores billing the
+     * network change, and every PRO_DETAILS_REFRESH_MILLIS. The sdk's
+     * SubscriptionStateTracker reads the same details for the trial and keeps
+     * them to itself. Main thread.
+     */
+    private var proWindows: List<com.bringyour.network.ProWindow>? = null
+    private var proDetailsStores = ""
+    private var proDetailsReadMillis = 0L
+    private var proDetailsRetryAtMillis = 0L
+    private var proDetailsReading = false
+
+    private fun resetProDetails() {
+        proWindows = null
+        proDetailsStores = ""
+        proDetailsReadMillis = 0L
+        proDetailsRetryAtMillis = 0L
+    }
+
+    /** A balance read from [device]: the Pro-ending alert follows the plan, and the details are read when due. Main thread. */
+    private fun updateProEnding(device: DeviceLocal?, serverIsPro: Boolean, stores: List<String>) {
+        if (!serverIsPro) {
+            resetProDetails()
+            dataPlanAlerts.proDetailsRead(null)
+            return
+        }
+        val now = System.currentTimeMillis()
+        // the banner's window moves with the clock between reads
+        proWindows?.let { dataPlanAlerts.proDetailsRead(it, now) }
+        val storesKey = stores.sorted().joinToString(",")
+        val due = proWindows == null ||
+            storesKey != proDetailsStores ||
+            PRO_DETAILS_REFRESH_MILLIS <= now - proDetailsReadMillis
+        if (!due || proDetailsReading || now < proDetailsRetryAtMillis) {
+            return
+        }
+        val api = device?.api ?: return
+        proDetailsReading = true
+        api.subscriptionDetails(com.bringyour.sdk.SubscriptionDetailsCallback { result, err ->
+            viewModelScope.launch(Dispatchers.Main) {
+                proDetailsReading = false
+                if (device !== deviceManager.device) {
+                    return@launch
+                }
+                if (err != null || result == null) {
+                    // the last details stay; ask again a little later
+                    Log.i(TAG, "[data plan alerts]details unread: ${err?.message}")
+                    proDetailsRetryAtMillis = System.currentTimeMillis() + PRO_DETAILS_RETRY_MILLIS
+                    return@launch
+                }
+                proDetailsReadMillis = System.currentTimeMillis()
+                proDetailsStores = storesKey
+                val windows = com.bringyour.network.proWindows(result)
+                proWindows = windows
+                if (_hasActiveSubscription.value) {
+                    dataPlanAlerts.proDetailsRead(windows)
+                }
+            }
+        })
     }
 
     private val _isInitialized = MutableStateFlow<Boolean>(false)
@@ -400,7 +508,10 @@ class SubscriptionBalanceViewModel @Inject constructor(
                 // the overlay's premium copy reads this; the fetch below refreshes the rest
                 _hasActiveSubscription.value = true
             }
-            _purchaseConfirmedSequence.update { it + 1L }
+            // the overlay celebrates now, or once a held celebration is released
+            if (celebrationHold.confirmed()) {
+                _purchaseConfirmedSequence.update { it + 1L }
+            }
             fetchSubscriptionBalance()
             createBackgroundPollingJob()
         },
@@ -411,6 +522,30 @@ class SubscriptionBalanceViewModel @Inject constructor(
             createBackgroundPollingJob()
         },
     )
+
+    /** Whether the overlay celebrates a confirmed purchase now, or once what it waits for is put away. */
+    private val celebrationHold = PurchaseCelebrationHold()
+
+    /**
+     * The purchase about to be confirmed shows something the buyer must read
+     * first (a coin payment's refund code, on its paid confirmation): its
+     * celebration waits for [releasePurchaseCelebration]. The confirmation
+     * and the balance refresh do not wait.
+     */
+    fun holdPurchaseCelebration() {
+        celebrationHold.hold()
+    }
+
+    /**
+     * What held the celebration was put away: with [celebrate] (Done), a
+     * purchase the server confirmed meanwhile celebrates now, and one still to
+     * be confirmed celebrates once it is; without it (a sign-out), it does not.
+     */
+    fun releasePurchaseCelebration(celebrate: Boolean) {
+        if (celebrationHold.release(celebrate)) {
+            _purchaseConfirmedSequence.update { it + 1L }
+        }
+    }
 
     /** The server confirmed a purchase handed to confirmPurchase: the overlay may celebrate. */
     private val _purchaseConfirmedSequence = MutableStateFlow(0L)
@@ -803,12 +938,14 @@ class SubscriptionBalanceViewModel @Inject constructor(
                                 (0 until subscriptions.len()).mapNotNull { i -> subscriptions.get(i)?.store }
                             } ?: emptyList()
                             _currentStore.value = planStore(result.currentSubscription?.store, activeStores)
+                            // a year of Pro that will not renew, ending soon (owner D4)
+                            updateProEnding(device, serverIsPro, activeStores)
 
                             // the onboarding plan data: absent on an older server
                             result.priceTier?.let { _priceTier.value = it }
                             _onboardingOffer.value = result.onboardingOffer
                             _winbackOffer.value = result.winbackOffer
-                            result.experiments?.let { _experiments.value = it }
+                            result.experiments?.let { _experiments.value = ExperimentAssignments(it) }
                             _balanceAnswer.value = BalanceAnswer(result)
                             balanceAnswerDevice = device
 
@@ -819,7 +956,8 @@ class SubscriptionBalanceViewModel @Inject constructor(
                             _availableBalanceByteCount.value = result.balanceByteCount
                             pendingBalanceByteCount = result.openTransferByteCount
                             _startBalanceByteCount.value = result.startBalanceByteCount
-                            usedBalanceByteCount = (result.startBalanceByteCount - result.balanceByteCount - pendingBalanceByteCount).coerceAtLeast(0)
+                            // the sdk's rule, never below 0
+                            usedBalanceByteCount = Sdk.usedBalanceByteCount(result)
 
                             // the Home Screen dashboard's balance bar reads this snapshot; the
                             // widget writer refreshes it on its own slow cadence, the app on every fetch
@@ -936,6 +1074,9 @@ class SubscriptionBalanceViewModel @Inject constructor(
         pollingSession.start(maxDurationMs)
         if (processLifecycle.currentState.isAtLeast(Lifecycle.State.STARTED)) {
             resumePollingJob()
+        } else {
+            // the time limit counts only time in the foreground
+            pollingSession.pause()
         }
     }
 
@@ -1096,6 +1237,29 @@ class SubscriptionBalanceViewModel @Inject constructor(
  * of the result says.
  */
 class BalanceAnswer(val result: SubscriptionBalanceResult)
+
+/**
+ * The plan response's experiment assignments (SubscriptionBalanceViewModel.experiments),
+ * equal when their assignments are. The sdk's list is a gomobile list, whose
+ * generated equals compares no contents, so a state flow holding the list itself
+ * kept the first answer's assignments. The lookups read the sdk's list.
+ */
+class ExperimentAssignments(private val list: ExperimentAssignmentList) {
+    // each assignment's surface, experiment and variant, in the list's order
+    private val assignments: List<List<String>> =
+        (0 until list.len()).mapNotNull { list.get(it) }.map { listOf(it.surface, it.experimentId, it.variant) }
+
+    fun forSurface(surface: String): ExperimentAssignment? = list.forSurface(surface)
+
+    fun variantForSurface(surface: String): String = list.variantForSurface(surface)
+
+    fun isHoldout(surface: String): Boolean = list.isHoldout(surface)
+
+    override fun equals(other: Any?): Boolean =
+        other is ExperimentAssignments && other.assignments == assignments
+
+    override fun hashCode(): Int = assignments.hashCode()
+}
 
 /** The sdk's payment failed notice as plain values. */
 private fun paymentFailedSnapshot(notice: PaymentFailedNotice): PaymentFailedSnapshot = PaymentFailedSnapshot(

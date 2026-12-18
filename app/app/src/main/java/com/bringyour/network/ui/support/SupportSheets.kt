@@ -74,14 +74,16 @@ import com.bringyour.network.ui.components.SkeletonLine
 import com.bringyour.network.ui.components.URButton
 import com.bringyour.network.ui.components.URSwitch
 import com.bringyour.network.ui.components.rememberFoldSafeSheetState
-import com.bringyour.network.ui.theme.OffWhite
-import com.bringyour.network.ui.theme.SheetBlack
 import com.bringyour.network.ui.theme.TextDanger
 import com.bringyour.network.ui.theme.TextMuted
 import com.bringyour.network.ui.theme.URNetworkTheme
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.util.Locale
+import com.bringyour.network.ui.theme.PageBackground
+import com.bringyour.network.ui.theme.TextOnBackground
+import com.bringyour.network.ui.theme.SheetBackground
+import com.bringyour.network.ui.theme.TextPrimary
 
 /** The sheet the model asks for, if any. */
 @OptIn(ExperimentalMaterial3Api::class)
@@ -95,7 +97,7 @@ internal fun SupportSheetHost(
     FoldSafeModalBottomSheet(
         onDismissRequest = actions::dismissSheet,
         sheetState = rememberFoldSafeSheetState(),
-        containerColor = SheetBlack,
+        containerColor = SheetBackground,
     ) {
         when (sheet) {
             is SupportSheet.Notice -> SupportNoticeSheet(sheet = sheet, actions = actions)
@@ -188,7 +190,7 @@ private fun SupportNoticeSheet(sheet: SupportSheet.Notice, actions: SupportActio
         }
         CompositionLocalProvider(LocalLayoutDirection provides direction) {
             Column(modifier = Modifier.fillMaxWidth()) {
-                Text(disclosure.summary, style = MaterialTheme.typography.bodyMedium, color = OffWhite)
+                Text(disclosure.summary, style = MaterialTheme.typography.bodyMedium, color = TextOnBackground)
             }
         }
         SupportNoticeLines(titleId = R.string.support_exposed, lines = disclosure.exposedLines, direction = direction)
@@ -239,7 +241,7 @@ private fun SupportNoticeLines(titleId: Int, lines: List<String>, direction: Lay
     Text(
         stringResource(id = titleId),
         style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.SemiBold),
-        color = Color.White,
+        color = TextPrimary,
         modifier = Modifier.semantics { heading() },
     )
     CompositionLocalProvider(LocalLayoutDirection provides direction) {
@@ -253,7 +255,7 @@ private fun SupportNoticeLines(titleId: Int, lines: List<String>, direction: Lay
                             .clip(RoundedCornerShape(50))
                             .background(TextMuted)
                     )
-                    Text(line, style = MaterialTheme.typography.bodyMedium, color = OffWhite)
+                    Text(line, style = MaterialTheme.typography.bodyMedium, color = TextOnBackground)
                 }
             }
         }
@@ -461,7 +463,7 @@ private fun SupportAttachRow(
             // the row is the control
             Checkbox(checked = checked, onCheckedChange = null, modifier = Modifier.padding(end = 12.dp).size(36.dp))
             Column {
-                Text(title, style = MaterialTheme.typography.bodyLarge, color = OffWhite)
+                Text(title, style = MaterialTheme.typography.bodyLarge, color = TextOnBackground)
                 if (line.isNotEmpty()) {
                     Text(line, style = MaterialTheme.typography.bodySmall, color = TextMuted)
                 }
@@ -483,7 +485,7 @@ private fun SupportThumbnail(image: SupportImage, edgePixelCount: Int, open: () 
             modifier = Modifier
                 .size(72.dp)
                 .clip(RoundedCornerShape(8.dp))
-                .background(Color.Black)
+                .background(PageBackground)
                 .clickable(onClickLabel = description, role = Role.Image, onClick = open),
         ) {
             bitmap?.let {
@@ -502,10 +504,10 @@ private fun SupportThumbnail(image: SupportImage, edgePixelCount: Int, open: () 
             Icon(
                 Icons.Filled.Close,
                 contentDescription = stringResource(id = R.string.remove),
-                tint = OffWhite,
+                tint = TextOnBackground,
                 modifier = Modifier
                     .clip(RoundedCornerShape(50))
-                    .background(Color.Black.copy(alpha = 0.7f))
+                    .background(PageBackground.copy(alpha = 0.7f))
                     .padding(2.dp)
                     .size(16.dp),
             )
@@ -523,7 +525,7 @@ private fun SupportImageDialog(image: SupportImage, settings: SupportScreenSetti
         Column(
             modifier = Modifier
                 .clip(RoundedCornerShape(12.dp))
-                .background(SheetBlack)
+                .background(SheetBackground)
                 .padding(8.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
@@ -549,13 +551,13 @@ private fun SupportBundleDialog(preview: SupportBundlePreview, retry: () -> Unit
         Column(
             modifier = Modifier
                 .clip(RoundedCornerShape(12.dp))
-                .background(SheetBlack)
+                .background(SheetBackground)
                 .padding(16.dp),
         ) {
             Text(
                 stringResource(id = R.string.support_attach_bundle),
                 style = MaterialTheme.typography.titleLarge,
-                color = Color.White,
+                color = TextPrimary,
                 modifier = Modifier.semantics { heading() },
             )
             Spacer(modifier = Modifier.height(8.dp))
@@ -597,7 +599,7 @@ private fun SupportBundleLines(bundle: SupportBundle, modifier: Modifier) {
                     bundle.events.size,
                 ),
                 style = MaterialTheme.typography.bodyMedium,
-                color = OffWhite,
+                color = TextOnBackground,
             )
             if (0 < bundle.omitted) {
                 Text(
@@ -630,7 +632,7 @@ private fun SupportBundleLines(bundle: SupportBundle, modifier: Modifier) {
                 Text(
                     supportEventLine(event),
                     style = codeStyle,
-                    color = OffWhite,
+                    color = TextOnBackground,
                 )
             }
         }
@@ -702,7 +704,7 @@ private fun SupportSwitchRow(text: String, checked: Boolean, enabled: Boolean, t
         Text(
             text,
             style = MaterialTheme.typography.bodyLarge,
-            color = if (enabled) OffWhite else TextMuted,
+            color = if (enabled) TextOnBackground else TextMuted,
             modifier = Modifier.weight(1f).padding(end = 12.dp),
         )
         URSwitch(checked = checked, toggle = toggle, enabled = enabled)
@@ -712,7 +714,7 @@ private fun SupportSwitchRow(text: String, checked: Boolean, enabled: Boolean, t
 @Composable
 private fun SupportSheetPreview(content: @Composable () -> Unit) {
     URNetworkTheme {
-        Box(modifier = Modifier.background(SheetBlack).padding(top = 24.dp)) {
+        Box(modifier = Modifier.background(SheetBackground).padding(top = 24.dp)) {
             content()
         }
     }

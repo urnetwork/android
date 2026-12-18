@@ -119,6 +119,8 @@ internal object ReengageReminderNotification {
             .setCategory(NotificationCompat.CATEGORY_REMINDER)
             .setContentIntent(open)
             .setAutoCancel(true)
+            // the lock screen shows "URnetwork" alone where the user hides sensitive content
+            .privateOnLockScreen(context, CHANNEL_ID)
             .build()
         runCatching {
             NotificationManagerCompat.from(context).notify(NOTIFICATION_ID, notification)

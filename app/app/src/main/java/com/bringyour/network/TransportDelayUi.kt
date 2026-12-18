@@ -8,7 +8,9 @@ package com.bringyour.network
  * direction, the quantized quality (0 normal to 1 worst), the worst
  * network-limited rate and the worst standing queue in the sdk's window
  * (0: none), and whether the worst reading came from a DNS-carried fallback
- * transport (D10).
+ * transport (D10). [noNetwork] is the sdk's word that the phone has no
+ * network at all (airplane mode, no signal): every slow internet surface
+ * hides then, with no "back to normal" (owner, 2026-12-04).
  */
 data class TransportDelayUi(
     val upQuality: Double = 0.0,
@@ -18,6 +20,7 @@ data class TransportDelayUi(
     val upQueueDelayMillis: Long = 0L,
     val downQueueDelayMillis: Long = 0L,
     val fallback: Boolean = false,
+    val noNetwork: Boolean = false,
 ) {
     /** The indicator follows the worse direction (apple/DELAY.md §1). */
     val quality: Double get() = maxOf(upQuality, downQuality)

@@ -1,7 +1,6 @@
 package com.bringyour.network.ui.profile
 
-import com.bringyour.network.ui.login.NetworkNameCheck
-import com.bringyour.network.ui.login.NetworkNameCheckState
+import android.content.Context
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -10,6 +9,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.bringyour.network.DeviceManager
 import com.bringyour.network.NetworkSpaceManagerProvider
+import com.bringyour.network.R
 import com.bringyour.network.ui.settings.authTypesContains
 import com.bringyour.sdk.ChangeNetworkNameArgs
 import com.bringyour.sdk.ClaimNetworkNameArgs
@@ -17,6 +17,7 @@ import com.bringyour.sdk.NetworkNameValidationViewController
 import com.bringyour.sdk.NetworkUser
 import com.bringyour.sdk.Sdk
 import dagger.hilt.android.lifecycle.HiltViewModel
+import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
@@ -26,7 +27,8 @@ import javax.inject.Inject
 @HiltViewModel
 class ProfileViewModel @Inject constructor(
     private val deviceManager: DeviceManager,
-    networkSpaceManagerProvider: NetworkSpaceManagerProvider
+    networkSpaceManagerProvider: NetworkSpaceManagerProvider,
+    @ApplicationContext private val context: Context,
 ): ViewModel() {
 
     private var networkNameValidationVc: NetworkNameValidationViewController? = null
@@ -83,8 +85,8 @@ class ProfileViewModel @Inject constructor(
 
                     // a failed check did not judge the name, so it is not marked
                     // invalid; changing the name re-checks it on the server
-                    val state = NetworkNameCheck.resultState(if (err == null) result?.available else null)
-                    setNetworkNameIsValid(state != NetworkNameCheckState.UNAVAILABLE)
+                    val unavailable = err == null && result != null && !result.available
+                    setNetworkNameIsValid(!unavailable)
 
                     setIsValidatingNetworkName(false)
                 }
@@ -112,12 +114,14 @@ class ProfileViewModel @Inject constructor(
             viewModelScope.launch {
                 _isSavingNetworkName.value = false
 
-                if (err != null) {
-                    val msg = err.message ?: "Failed to change network name"
-                    _networkNameError.value = msg
-                    onError(msg)
-                } else if (result?.error != null) {
-                    val msg = result.error.message ?: "Failed to change network name"
+                if (err != null || result?.error != null) {
+                    // never the call's own text (owner decision 5)
+                    val msg = networkNameChangeFailureText(
+                        err,
+                        result?.error?.message,
+                        context.getString(R.string.something_went_wrong),
+                        { res -> context.getString(res) },
+                    )
                     _networkNameError.value = msg
                     onError(msg)
                 } else {
@@ -127,7 +131,8 @@ class ProfileViewModel @Inject constructor(
             }
         } ?: run {
             _isSavingNetworkName.value = false
-            val msg = "Unable to connect. Please try again."
+            // no api, so nothing was sent: the screen's own line
+            val msg = context.getString(R.string.something_went_wrong)
             _networkNameError.value = msg
             onError(msg)
         }
@@ -149,12 +154,14 @@ class ProfileViewModel @Inject constructor(
             viewModelScope.launch {
                 _isSavingNetworkName.value = false
 
-                if (err != null) {
-                    val msg = err.message ?: "Failed to claim network name"
-                    _networkNameError.value = msg
-                    onError(msg)
-                } else if (result?.error != null) {
-                    val msg = result.error.message ?: "Failed to claim network name"
+                if (err != null || result?.error != null) {
+                    // never the call's own text (owner decision 5)
+                    val msg = networkNameChangeFailureText(
+                        err,
+                        result?.error?.message,
+                        context.getString(R.string.something_went_wrong),
+                        { res -> context.getString(res) },
+                    )
                     _networkNameError.value = msg
                     onError(msg)
                 } else {
@@ -164,7 +171,8 @@ class ProfileViewModel @Inject constructor(
             }
         } ?: run {
             _isSavingNetworkName.value = false
-            val msg = "Unable to connect. Please try again."
+            // no api, so nothing was sent: the screen's own line
+            val msg = context.getString(R.string.something_went_wrong)
             _networkNameError.value = msg
             onError(msg)
         }
@@ -180,10 +188,13 @@ class ProfileViewModel @Inject constructor(
         networkUser = nu
         setNetworkNameTextFieldValue(TextFieldValue(nu?.networkName ?: ""))
         _needsNameClaim.value = nu?.let {
+            // Microsoft and X identify the account as Google and Apple do
             val hasIdentityMethod = authTypesContains(it.authTypes, "email") ||
                 authTypesContains(it.authTypes, "phone") ||
                 authTypesContains(it.authTypes, "google") ||
                 authTypesContains(it.authTypes, "apple") ||
+                authTypesContains(it.authTypes, "microsoft") ||
+                authTypesContains(it.authTypes, "x") ||
                 authTypesContains(it.authTypes, "solana")
             !hasIdentityMethod
         } ?: false

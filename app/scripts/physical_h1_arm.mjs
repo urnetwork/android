@@ -17,7 +17,7 @@ import { requireCredentialTargetStopped } from "./physical_credential_ownership.
 import { credentialPayload } from "./physical_credentials.mjs";
 import { requireCredentialParserPreflight } from "./physical_credentials_preflight.mjs";
 import { requireCompletedWorkloads } from "./physical_workload_receipt.mjs";
-import { GO_RUNTIME_LIMIT_BYTES, MEMORY_AUDIT_PROFILE } from "./physical_memory_profile.mjs";
+import { MEMORY_AUDIT_PROFILE, memoryAuditPolicy } from "./physical_memory_profile.mjs";
 import { evaluateRuntimeReads, evaluateDiagnosticRuntimeReads, evaluateAuxiliaryRuntimeValues, selectMemoryTeardownReceipt,
   evaluateProducerMemorySummaries, evaluatePostJoinOwnership } from "./physical_memory_teardown.mjs";
 
@@ -25,6 +25,9 @@ const SELF = fileURLToPath(import.meta.url);
 const SCRIPTS = dirname(SELF);
 const APP = "com.bringyour.network";
 const PROFILE = MEMORY_AUDIT_PROFILE;
+// Every limit this arm checks comes from its one selected versioned policy.
+const POLICY = memoryAuditPolicy(PROFILE);
+const RUNTIME_LIMIT_MIB = POLICY.goRuntimeLimitBytes / (1024 * 1024);
 const CHILDREN = "wiki,fast-1,fast-2,fast-3";
 const LABEL = /^[A-Za-z0-9][A-Za-z0-9._-]{0,95}$/;
 const DIAGNOSTIC_TAIL_MS = 45_000;
@@ -327,7 +330,7 @@ export function evaluateDiagnosticMemory(records, { teardown, fallback, producer
   const reasons = new Set();
   const reject = reason => reasons.add(reason);
   const producerSummaries = [teardown?.producerSummary, ...(fallback ? [fallback.producerSummary] : []), producerSummary];
-  const selection = selectMemoryTeardownReceipt(teardown, fallback, finish, expectedIdentity, expectedFinishCommandId);
+  const selection = selectMemoryTeardownReceipt(teardown, fallback, finish, expectedIdentity, expectedFinishCommandId, PROFILE);
   teardown = selection.teardown;
   selection.reasons.forEach(reject);
   const samples = records.filter(row => row?.type === "sample");
@@ -337,24 +340,24 @@ export function evaluateDiagnosticMemory(records, { teardown, fallback, producer
     if (!Number.isSafeInteger(row.elapsedMs) || row.elapsedMs < 0 || row.elapsedMs <= previousElapsed ||
         !Number.isSafeInteger(row.goRuntimeBytes) || row.goRuntimeBytes <= 0 || row.samplerDropped !== 0 ||
         row.memoryProfile !== PROFILE || row.goMemoryProfileRateBytes !== 65536 ||
-        row.goMemoryLimitBytes !== 32 * 1024 * 1024) {
+        row.goMemoryLimitBytes !== POLICY.goMemoryLimitBytes) {
       reject("diagnostic-memory-evidence-invalid");
     }
     previousElapsed = row.elapsedMs;
   }
   const nativeRows = Array.isArray(teardown?.native?.samples) ? teardown.native.samples : [];
   const processRows = nativeRows.map(row => ({ ...row, memoryProfile: teardown.memoryProfile }));
-  const diagnostic = teardown ? evaluateDiagnosticRuntimeReads(diagnostics, teardown) : { samples: [], reasons: [] };
+  const diagnostic = teardown ? evaluateDiagnosticRuntimeReads(diagnostics, teardown, PROFILE) : { samples: [], reasons: [] };
   if (diagnostic.reasons.length) reject("diagnostic-runtime-stream-invalid");
   const runtime = evaluateRuntimeReads({ devicePrimitiveCount: records, teardownPrimitiveCount: processRows,
-    statusRuntimeReadCount: statusRuntime, diagnosticRuntimeReadCount: diagnostic.samples }, 65536);
+    statusRuntimeReadCount: statusRuntime, diagnosticRuntimeReadCount: diagnostic.samples }, 65536, PROFILE);
   for (const census of ownerCensuses) {
     try { validateDiagnosticCensus(census); } catch { reject("diagnostic-owner-census-capability-required"); }
   }
-  const auxiliary = evaluateAuxiliaryRuntimeValues(records, statusRuntime, ownerCensuses, Boolean(teardown));
+  const auxiliary = evaluateAuxiliaryRuntimeValues(records, statusRuntime, ownerCensuses, Boolean(teardown), PROFILE);
   const producer = evaluateProducerMemorySummaries(teardown ? producerSummaries : [], expectedIdentity ?? teardown,
-    expectedFinishCommandId ?? teardown?.finishCommandId, finish?.teardownObserverId ?? teardown?.observerId, runtime.counts);
-  producer.reasons.filter(reason => reason !== "producer-memory-runtime-above-32-mib").forEach(reject);
+    expectedFinishCommandId ?? teardown?.finishCommandId, finish?.teardownObserverId ?? teardown?.observerId, runtime.counts, PROFILE);
+  producer.reasons.filter(reason => reason !== `producer-memory-runtime-above-${RUNTIME_LIMIT_MIB}-mib`).forEach(reject);
   auxiliary.auxiliaryPeakGoRuntimeBytes = Math.max(auxiliary.auxiliaryPeakGoRuntimeBytes, producer.producerPeakGoRuntimeBytes);
   auxiliary.auxiliaryRuntimeBreachValueCount += producer.producerRuntimeBreachRepresentationCount;
   auxiliary.nativeConflictRepresentationCount = selection.conflictingPrimaryRows.length;
@@ -364,10 +367,11 @@ export function evaluateDiagnosticMemory(records, { teardown, fallback, producer
       reject("native-conflict-runtime-value-invalid"); continue;
     }
     auxiliary.auxiliaryPeakGoRuntimeBytes = Math.max(auxiliary.auxiliaryPeakGoRuntimeBytes, row.goRuntimeBytes);
-    if (row.goRuntimeBytes > GO_RUNTIME_LIMIT_BYTES) auxiliary.auxiliaryRuntimeBreachValueCount++;
+    if (row.goRuntimeBytes > POLICY.goRuntimeLimitBytes) auxiliary.auxiliaryRuntimeBreachValueCount++;
   }
-  if (auxiliary.reasons.some(reason => !["retained-auxiliary-runtime-above-32-mib", "maintenance-runtime-prior-profile-unqualified"].includes(reason))) reject("diagnostic-runtime-auxiliary-invalid");
-  if (runtime.reasons.some(reason => reason !== "go-runtime-above-32-mib")) reject("diagnostic-memory-evidence-invalid");
+  if (auxiliary.reasons.some(reason => ![`retained-auxiliary-runtime-above-${RUNTIME_LIMIT_MIB}-mib`,
+    "maintenance-runtime-prior-profile-unqualified"].includes(reason))) reject("diagnostic-runtime-auxiliary-invalid");
+  if (runtime.reasons.some(reason => reason !== `go-runtime-above-${RUNTIME_LIMIT_MIB}-mib`)) reject("diagnostic-memory-evidence-invalid");
   if (teardown && (teardown.native?.state !== "complete" || teardown.native.observerJoined !== true || teardown.native.dropped !== 0 ||
       teardown.native.terminalSequence !== nativeRows.length || !(teardown.native.joinSequence < teardown.native.terminalSequence) ||
       !teardown.deviceDrainerJoined || !teardown.deviceRingDrained || !teardown.deviceJoined || !teardown.referencesReleased ||
@@ -384,7 +388,7 @@ export function evaluateDiagnosticMemory(records, { teardown, fallback, producer
     combinedRetainedRuntimeEventCount: runtime.combinedRuntimeReadCount,
     auxiliary, producer,
     peakGoRuntimeBytes: Math.max(runtime.peakGoRuntimeBytes, auxiliary.auxiliaryPeakGoRuntimeBytes),
-    goRuntimeLimitBytes: GO_RUNTIME_LIMIT_BYTES,
+    goRuntimeLimitBytes: POLICY.goRuntimeLimitBytes,
     goRuntimeBreachSampleCount: runtime.goRuntimeBreachSampleCount };
   if (reasons.size) {
     const error = new ArmError([...reasons][0]);
@@ -587,7 +591,7 @@ export class HostArmDriver {
           primary.finishCommandId === this.c.finishId && primary.finishCommandId === finish?.commandId &&
           typeof primary.observerId === "string" && primary.observerId && primary.observerId === finish?.teardownObserverId && primary.observerId === native?.observerId;
         if (failure || !identityBound || !Array.isArray(native?.samples) || native.samples.length < 4 || native.samples.length > 16 ||
-            native.type !== "device-memory-teardown" || native.schemaVersion !== 1 || native.deviceTargetBytes !== 33554432 ||
+            native.type !== "device-memory-teardown" || native.schemaVersion !== 1 || native.deviceTargetBytes !== POLICY.deviceTargetBytes ||
             native.state !== "complete" || native.failure !== "" || native.observerJoined !== true || native.dropped !== 0 ||
             native.capacity !== 16 || native.intervalNanos !== 15000000000 || native.produced !== native.samples.length || native.drained !== native.samples.length ||
             ["deviceDrainerJoined", "deviceRingDrained", "deviceJoined", "referencesReleased", "filesFlushed"].some(key => primary?.[key] !== true) ||

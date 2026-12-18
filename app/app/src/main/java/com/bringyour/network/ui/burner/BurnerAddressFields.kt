@@ -67,17 +67,17 @@ import com.bringyour.network.ui.components.FoldSafeModalBottomSheet
 import com.bringyour.network.ui.components.URButton
 import com.bringyour.network.ui.components.rememberFoldSafeSheetState
 import com.bringyour.network.ui.theme.Amber
-import com.bringyour.network.ui.theme.Black
-import com.bringyour.network.ui.theme.Blue500
 import com.bringyour.network.ui.theme.Green
-import com.bringyour.network.ui.theme.OffBlack
-import com.bringyour.network.ui.theme.OffWhite
 import com.bringyour.network.ui.theme.Pink
 import com.bringyour.network.ui.theme.Red
-import com.bringyour.network.ui.theme.SheetBlack
 import com.bringyour.network.ui.theme.TextFaint
 import com.bringyour.network.ui.theme.TextMuted
 import com.bringyour.network.ui.theme.URNetworkTheme
+import com.bringyour.network.ui.theme.PageBackground
+import com.bringyour.network.ui.theme.TextOnBackground
+import com.bringyour.network.ui.theme.MainTintedBackgroundBase
+import com.bringyour.network.ui.theme.SheetBackground
+import com.bringyour.network.ui.theme.CursorColor
 
 /** B2's card: the person's own address, the first they make. */
 @Composable
@@ -92,7 +92,7 @@ internal fun BurnerCreateCard(
         modifier = Modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(18.dp))
-            .background(OffBlack)
+            .background(MainTintedBackgroundBase)
             .border(1.5.dp, Pink.copy(alpha = 0.35f), RoundedCornerShape(18.dp))
             .padding(16.dp),
     ) {
@@ -142,7 +142,7 @@ internal fun BurnerNewInboxSheet(
     FoldSafeModalBottomSheet(
         onDismissRequest = actions::dismissNewInbox,
         sheetState = rememberFoldSafeSheetState(),
-        containerColor = SheetBlack,
+        containerColor = SheetBackground,
     ) {
         BurnerNewInboxContent(form = form, open = open, actions = actions)
     }
@@ -189,7 +189,7 @@ private fun BurnerNewInboxContent(
                 modifier = Modifier
                     .fillMaxWidth()
                     .clip(RoundedCornerShape(16.dp))
-                    .background(OffBlack),
+                    .background(MainTintedBackgroundBase),
             ) {
                 BurnerComingRow(titleId = R.string.burner_inbox_name)
                 HorizontalDivider()
@@ -303,8 +303,8 @@ private fun BurnerNameField(
                 onValueChange = onEdit,
                 enabled = enabled,
                 singleLine = true,
-                textStyle = style.merge(TextStyle(color = if (enabled) OffWhite else TextMuted)),
-                cursorBrush = SolidColor(Blue500),
+                textStyle = style.merge(TextStyle(color = if (enabled) TextOnBackground else TextMuted)),
+                cursorBrush = SolidColor(CursorColor),
                 keyboardOptions = KeyboardOptions(
                     capitalization = KeyboardCapitalization.None,
                     autoCorrectEnabled = false,
@@ -323,7 +323,7 @@ private fun BurnerNameField(
                             .fillMaxWidth()
                             .heightIn(min = 50.dp)
                             .clip(RoundedCornerShape(13.dp))
-                            .background(Black)
+                            .background(PageBackground)
                             .border(
                                 width = if (focused) 2.dp else 1.5.dp,
                                 color = if (focused) Pink else TextFaint,

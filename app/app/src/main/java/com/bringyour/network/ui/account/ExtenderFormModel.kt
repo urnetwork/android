@@ -12,7 +12,10 @@ interface ExtenderFormSource {
     /** The three settings, through the sdk controller. Null while none is open. */
     fun readSettings(): ExtenderSettingsUi?
 
-    /** The legacy private extender, a space value with no controller of its own. */
+    /**
+     * The legacy private extender, a space value: through the sdk controller,
+     * or the space while none is open.
+     */
     fun readPrivateExtender(): ExtenderPrivateUi
 
     /**

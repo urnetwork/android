@@ -79,15 +79,15 @@ import com.bringyour.network.ui.components.focusRing
 import com.bringyour.network.ui.components.skeletonShimmer
 import com.bringyour.network.ui.components.tabletReadableColumn
 import com.bringyour.network.ui.theme.Amber
-import com.bringyour.network.ui.theme.Black
 import com.bringyour.network.ui.theme.BlueMedium
 import com.bringyour.network.ui.theme.MainBorderBase
-import com.bringyour.network.ui.theme.OffBlack
-import com.bringyour.network.ui.theme.OffWhite
+import com.bringyour.network.ui.theme.MainTintedBackgroundBase
+import com.bringyour.network.ui.theme.PageBackground
 import com.bringyour.network.ui.theme.Red
-import com.bringyour.network.ui.theme.SheetBlack
+import com.bringyour.network.ui.theme.SheetBackground
 import com.bringyour.network.ui.theme.TextFaint
 import com.bringyour.network.ui.theme.TextMuted
+import com.bringyour.network.ui.theme.TextOnBackground
 import com.bringyour.network.ui.theme.TopBarTitleTextStyle
 import java.time.ZoneId
 import java.util.Locale
@@ -140,7 +140,7 @@ internal fun ComputeBalanceScreen(
 @Composable
 internal fun ComputeFrame(ui: ComputeUi, actions: ComputeActions, onBack: () -> Unit) {
     Scaffold(
-        containerColor = Black,
+        containerColor = PageBackground,
         topBar = {
             CenterAlignedTopAppBar(
                 title = { Text(stringResource(id = R.string.account_compute_balance), style = TopBarTitleTextStyle) },
@@ -149,7 +149,7 @@ internal fun ComputeFrame(ui: ComputeUi, actions: ComputeActions, onBack: () -> 
                         Icon(Icons.AutoMirrored.Filled.KeyboardArrowLeft, stringResource(id = R.string.back))
                     }
                 },
-                colors = TopAppBarDefaults.topAppBarColors(containerColor = Black),
+                colors = TopAppBarDefaults.topAppBarColors(containerColor = PageBackground),
             )
         },
     ) { padding ->
@@ -406,13 +406,13 @@ private fun ComputeAutoRenew(account: ComputeAccount, buys: Boolean, changing: B
     val threshold = account.threshold
     val on = threshold?.on == true
     val monthly = account.monthly?.takeIf { it.on }
-    Surface(shape = RoundedCornerShape(12.dp), color = OffBlack, modifier = Modifier.fillMaxWidth()) {
+    Surface(shape = RoundedCornerShape(12.dp), color = MainTintedBackgroundBase, modifier = Modifier.fillMaxWidth()) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(
                     stringResource(id = R.string.compute_auto_renew),
                     style = MaterialTheme.typography.titleSmall,
-                    color = OffWhite,
+                    color = TextOnBackground,
                     modifier = Modifier.weight(1f),
                 )
                 if (buys) {
@@ -521,7 +521,7 @@ private fun ComputeNoticeLine(notice: ComputeNotice, actions: ComputeActions, lo
             text,
             modifier = Modifier.weight(1f),
             style = MaterialTheme.typography.bodyMedium,
-            color = if (notice is ComputeNotice.Redeemed) OffWhite else Amber,
+            color = if (notice is ComputeNotice.Redeemed) TextOnBackground else Amber,
         )
         TextButton(onClick = actions::dismissNotice) { Text(stringResource(id = R.string.close)) }
     }
@@ -530,7 +530,7 @@ private fun ComputeNoticeLine(notice: ComputeNotice, actions: ComputeActions, lo
 /** Where the credit went (§9.13): the window's total, its days, each service, each agent and each model. */
 @Composable
 private fun ComputeSpendCard(ui: ComputeUi, actions: ComputeActions, locale: Locale) {
-    Surface(shape = RoundedCornerShape(12.dp), color = OffBlack, modifier = Modifier.fillMaxWidth()) {
+    Surface(shape = RoundedCornerShape(12.dp), color = MainTintedBackgroundBase, modifier = Modifier.fillMaxWidth()) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
             val windows = listOf(ComputeWindow.WEEK to R.string.compute_window_week, ComputeWindow.ALL to R.string.compute_window_all)
             SingleChoiceSegmentedButtonRow(modifier = Modifier.fillMaxWidth()) {
@@ -561,7 +561,7 @@ private fun ComputeSpendBody(spend: ComputeSpend, ui: ComputeUi, locale: Locale)
     Text(
         stringResource(id = R.string.compute_spent, computeBalanceMoney(total.amountNanoUsd, locale)),
         style = MaterialTheme.typography.titleMedium,
-        color = OffWhite,
+        color = TextOnBackground,
     )
     if (total.refundedNanoUsd != 0L) {
         Text(
@@ -618,7 +618,7 @@ private fun ComputeHeading(id: Int) {
         stringResource(id = id),
         modifier = Modifier.padding(top = 4.dp).semantics { heading() },
         style = MaterialTheme.typography.titleSmall,
-        color = OffWhite,
+        color = TextOnBackground,
     )
 }
 
@@ -644,7 +644,7 @@ private fun ComputeServiceRow(summary: ComputeServiceSummary, locale: Locale) {
     }
     Row(Modifier.fillMaxWidth().semantics(mergeDescendants = true) {}, verticalAlignment = Alignment.Top) {
         Column(Modifier.weight(1f)) {
-            Text(name, style = MaterialTheme.typography.bodyMedium, color = OffWhite)
+            Text(name, style = MaterialTheme.typography.bodyMedium, color = TextOnBackground)
             detail?.let { Text(it, style = MaterialTheme.typography.labelSmall, color = TextMuted) }
             if (summary.figures.refundedNanoUsd != 0L) {
                 Text(
@@ -654,7 +654,7 @@ private fun ComputeServiceRow(summary: ComputeServiceSummary, locale: Locale) {
                 )
             }
         }
-        Text(computeBalanceMoney(summary.figures.amountNanoUsd, locale), style = MaterialTheme.typography.bodyMedium, color = OffWhite)
+        Text(computeBalanceMoney(summary.figures.amountNanoUsd, locale), style = MaterialTheme.typography.bodyMedium, color = TextOnBackground)
     }
 }
 
@@ -671,10 +671,10 @@ private fun ComputeBreakdownRows(rows: List<ComputeBreakdownRow>, locale: Locale
                 row.name.text.takeIf { row.name.known } ?: unknown,
                 modifier = Modifier.weight(1f).padding(end = 8.dp),
                 style = MaterialTheme.typography.bodySmall,
-                color = if (row.name.known) OffWhite else TextMuted,
+                color = if (row.name.known) TextOnBackground else TextMuted,
                 maxLines = 2,
             )
-            Text(computeBalanceMoney(row.figures.amountNanoUsd, locale), style = MaterialTheme.typography.bodySmall, color = OffWhite)
+            Text(computeBalanceMoney(row.figures.amountNanoUsd, locale), style = MaterialTheme.typography.bodySmall, color = TextOnBackground)
         }
     }
 }
@@ -714,15 +714,15 @@ private fun ComputeDailyChart(spend: ComputeSpend, locale: Locale) {
 private fun ComputeSearchTerms(terms: ComputeTerms, accepting: Boolean, actions: ComputeActions, locale: Locale) {
     val version = terms.clauseVersion
     if (!terms.mayAccept || version == null) return
-    Surface(shape = RoundedCornerShape(12.dp), color = OffBlack, modifier = Modifier.fillMaxWidth()) {
+    Surface(shape = RoundedCornerShape(12.dp), color = MainTintedBackgroundBase, modifier = Modifier.fillMaxWidth()) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Text(
                 stringResource(id = R.string.compute_search_title),
                 modifier = Modifier.semantics { heading() },
                 style = MaterialTheme.typography.titleSmall,
-                color = OffWhite,
+                color = TextOnBackground,
             )
-            Text(terms.clauseText, style = MaterialTheme.typography.bodySmall, color = OffWhite)
+            Text(terms.clauseText, style = MaterialTheme.typography.bodySmall, color = TextOnBackground)
             val accepted = terms.accepted.firstOrNull()
             when {
                 terms.searchCurrent && accepted != null -> Text(
@@ -749,7 +749,7 @@ private fun ComputeSearchTerms(terms: ComputeTerms, accepting: Boolean, actions:
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun ComputeSheetView(sheet: ComputeSheet, account: ComputeAccount?, actions: ComputeActions, locale: Locale) {
-    FoldSafeModalBottomSheet(onDismissRequest = actions::dismissSheet, containerColor = SheetBlack) {
+    FoldSafeModalBottomSheet(onDismissRequest = actions::dismissSheet, containerColor = SheetBackground) {
         Column(
             modifier = Modifier
                 .fillMaxWidth()
@@ -774,7 +774,7 @@ internal fun ComputeSheetBody(sheet: ComputeSheet, account: ComputeAccount?, act
 
 @Composable
 private fun ComputeAddCreditSheet(sheet: ComputeSheet.AddCredit, account: ComputeAccount?, actions: ComputeActions, locale: Locale) {
-    Text(stringResource(id = R.string.compute_add_credit), style = MaterialTheme.typography.titleMedium, color = OffWhite)
+    Text(stringResource(id = R.string.compute_add_credit), style = MaterialTheme.typography.titleMedium, color = TextOnBackground)
     if (sheet.cardRequired) {
         // on already, it charges another member's card, which only that member's change may (R1-31)
         Text(
@@ -814,7 +814,7 @@ private fun ComputeAddCreditSheet(sheet: ComputeSheet.AddCredit, account: Comput
                         stringResource(id = R.string.compute_checkout_threshold),
                         modifier = Modifier.weight(1f),
                         style = MaterialTheme.typography.bodyMedium,
-                        color = OffWhite,
+                        color = TextOnBackground,
                     )
                     URSwitch(checked = sheet.threshold, enabled = !sheet.opening) { actions.setCheckoutThreshold(!sheet.threshold) }
                 }
@@ -826,7 +826,7 @@ private fun ComputeAddCreditSheet(sheet: ComputeSheet.AddCredit, account: Comput
                 ComputePackRow(once, sheet.opening, actions) { computeBalanceMoney(computeCreditsNanoUsd(it.credits), locale) }
             }
             if (monthly.isNotEmpty()) {
-                Text(stringResource(id = R.string.compute_packs_monthly), style = MaterialTheme.typography.titleSmall, color = OffWhite)
+                Text(stringResource(id = R.string.compute_packs_monthly), style = MaterialTheme.typography.titleSmall, color = TextOnBackground)
                 ComputePackRow(monthly, sheet.opening, actions) {
                     stringResource(id = R.string.compute_per_month, computeBalanceMoney(computeCreditsNanoUsd(it.credits), locale))
                 }
@@ -865,7 +865,7 @@ private fun ComputePackRow(packs: List<ComputePack>, opening: Boolean, actions: 
 
 @Composable
 private fun ComputeRedeemSheet(sheet: ComputeSheet.Redeem, actions: ComputeActions) {
-    Text(stringResource(id = R.string.compute_redeem_code), style = MaterialTheme.typography.titleMedium, color = OffWhite)
+    Text(stringResource(id = R.string.compute_redeem_code), style = MaterialTheme.typography.titleMedium, color = TextOnBackground)
     URTextInput(
         value = TextFieldValue(sheet.code, selection = androidx.compose.ui.text.TextRange(sheet.code.length)),
         onValueChange = { actions.editCode(it.text) },
@@ -901,7 +901,7 @@ private fun ComputeRedeemSheet(sheet: ComputeSheet.Redeem, actions: ComputeActio
  */
 @Composable
 private fun ComputeAutoRenewSheet(sheet: ComputeSheet.AutoRenew, actions: ComputeActions, locale: Locale) {
-    Text(stringResource(id = R.string.compute_auto_renew), style = MaterialTheme.typography.titleMedium, color = OffWhite)
+    Text(stringResource(id = R.string.compute_auto_renew), style = MaterialTheme.typography.titleMedium, color = TextOnBackground)
     Text(stringResource(id = R.string.compute_auto_renew_charges), style = MaterialTheme.typography.bodySmall, color = TextMuted)
     val fields = listOf(
         Triple(ComputeAmountField.BELOW, sheet.below, R.string.compute_auto_renew_below),

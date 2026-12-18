@@ -57,10 +57,10 @@ import com.bringyour.network.ui.connect.NoLocationsFound
 import com.bringyour.network.ui.connect.locationDisplayName
 import com.bringyour.network.ui.connect.locationKey
 import com.bringyour.network.ui.indexedLazyListKey
-import com.bringyour.network.ui.theme.Black
 import com.bringyour.network.ui.theme.Pink
 import com.bringyour.network.ui.theme.TextMuted
 import com.bringyour.network.ui.theme.TopBarTitleTextStyle
+import com.bringyour.network.ui.theme.PageBackground
 import com.bringyour.sdk.ConnectLocation
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
@@ -113,11 +113,11 @@ fun ExcludedExitLocationsScreen(
                     }
                 },
                 colors = TopAppBarDefaults.topAppBarColors(
-                    containerColor = Black
+                    containerColor = PageBackground
                 ),
             )
         },
-        containerColor = Black
+        containerColor = PageBackground
     ) { padding ->
 
         LazyColumn(
@@ -317,7 +317,7 @@ private fun ExcludedExitLocationListItem(
             Row(
                 modifier = Modifier
                     .fillMaxSize()
-                    .background(Black)
+                    .background(PageBackground)
                     .padding(start = 16.dp, end = 4.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {

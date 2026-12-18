@@ -162,6 +162,21 @@ class DefaultNetworkQualityTrackerTest {
         assertTrue(tracker.onCapabilitiesChanged("wifi", wifiWeak))
     }
 
+    // A captive portal: the Wi-Fi joins before Android has checked that it
+    // reaches the internet, and turns validated once the user signs in, with
+    // nothing else changing. That flip, and a metered one, are quality
+    // changes, which also retry a failed connect (owner, 2026-12-04).
+    @Test
+    fun validatedOrMeteredFlipNotifies() {
+        val tracker = DefaultNetworkQualityTracker<String>()
+        tracker.onAvailable("wifi")
+        tracker.onCapabilitiesChanged("wifi", wifiStrong.copy(validated = false))
+
+        assertTrue(tracker.onCapabilitiesChanged("wifi", wifiStrong))
+        assertTrue(tracker.onCapabilitiesChanged("wifi", wifiStrong.copy(metered = true)))
+        assertFalse(tracker.onCapabilitiesChanged("wifi", wifiStrong.copy(metered = true)))
+    }
+
     @Test
     fun networkSwitchEstablishesANewBaseline() {
         val tracker = DefaultNetworkQualityTracker<String>()

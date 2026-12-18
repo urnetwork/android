@@ -20,10 +20,10 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import com.bringyour.network.R
-import com.bringyour.network.ui.theme.OffBlack
-import com.bringyour.network.ui.theme.OffWhite
+import com.bringyour.network.ui.theme.MainTintedBackgroundBase
 import com.bringyour.network.ui.theme.TextFaint
 import com.bringyour.network.ui.theme.TextMuted
+import com.bringyour.network.ui.theme.TextOnBackground
 
 /**
  * T24's row in T4 (DESIGN-UI T24): where every remote model's calls leave,
@@ -34,7 +34,7 @@ import com.bringyour.network.ui.theme.TextMuted
 internal fun ModelExitsRow(egress: Map<String, String>, enabled: Boolean, onOpen: (String) -> Unit) {
     val locale = LocalConfiguration.current.locales[0]
     val every = modelExitFor(egress, ModelExits.DEFAULT, plan = false)
-    Surface(shape = RoundedCornerShape(12.dp), color = OffBlack, modifier = Modifier.fillMaxWidth()) {
+    Surface(shape = RoundedCornerShape(12.dp), color = MainTintedBackgroundBase, modifier = Modifier.fillMaxWidth()) {
         Row(
             modifier = Modifier
                 .clip(RoundedCornerShape(12.dp))
@@ -44,8 +44,8 @@ internal fun ModelExitsRow(egress: Map<String, String>, enabled: Boolean, onOpen
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                Text(stringResource(id = R.string.models_exits_row), style = MaterialTheme.typography.titleSmall, color = OffWhite)
-                Text(modelExitWords(every.exit, locale), style = MaterialTheme.typography.bodySmall, color = OffWhite)
+                Text(stringResource(id = R.string.models_exits_row), style = MaterialTheme.typography.titleSmall, color = TextOnBackground)
+                Text(modelExitWords(every.exit, locale), style = MaterialTheme.typography.bodySmall, color = TextOnBackground)
                 modelExitSeesWords(every.exit)?.let { Text(it, style = MaterialTheme.typography.labelSmall, color = TextMuted) }
                 if (!every.chosen) {
                     Text(stringResource(id = R.string.models_exits_not_chosen), style = MaterialTheme.typography.labelSmall, color = TextFaint)

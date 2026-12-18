@@ -31,7 +31,6 @@ import com.bringyour.network.R
 import com.bringyour.network.sidecar.SidecarHost
 import com.bringyour.network.sidecar.SidecarHostState
 import com.bringyour.network.ui.components.tabletReadableColumn
-import com.bringyour.network.ui.theme.Black
 import com.bringyour.network.ui.theme.Pink
 import com.bringyour.network.ui.theme.TextMuted
 import com.bringyour.network.ui.theme.TopBarTitleTextStyle
@@ -39,6 +38,7 @@ import com.bringyour.network.ui.theme.URNetworkTheme
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.StateFlow
 import javax.inject.Inject
+import com.bringyour.network.ui.theme.PageBackground
 
 /** The host's state, for an area's screen ([SidecarAreaScreen]). */
 @HiltViewModel
@@ -92,7 +92,7 @@ fun ComingScreen(
                             )
                         }
                     },
-                    colors = TopAppBarDefaults.topAppBarColors(containerColor = Black),
+                    colors = TopAppBarDefaults.topAppBarColors(containerColor = PageBackground),
                 )
             }
         },
@@ -101,7 +101,7 @@ fun ComingScreen(
             modifier = Modifier
                 .padding(innerPadding)
                 .fillMaxSize()
-                .background(Black)
+                .background(PageBackground)
                 .tabletReadableColumn()
                 .verticalScroll(rememberScrollState())
                 .padding(16.dp),

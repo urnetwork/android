@@ -83,12 +83,14 @@ import com.bringyour.network.ui.components.providerLocationRemoveControls
 import com.bringyour.network.ui.components.SwipeToRevealRow
 import com.bringyour.network.ui.indexedLazyListKey
 import com.bringyour.network.ui.shared.viewmodels.PostQuantumIdentityViewModel
-import com.bringyour.network.ui.theme.Black
 import com.bringyour.network.ui.theme.Pink
 import com.bringyour.network.ui.theme.TextFaint
 import com.bringyour.network.ui.theme.TextMuted
 import com.bringyour.network.ui.theme.TopBarTitleTextStyle
+import com.bringyour.network.ui.theme.PageBackground
+import com.bringyour.network.ui.theme.TextPrimary
 import com.bringyour.sdk.ConnectLocation
+import com.bringyour.sdk.Sdk
 import kotlinx.coroutines.delay
 
 /**
@@ -97,23 +99,30 @@ import kotlinx.coroutines.delay
  * the same downward drag used to scroll it. Dismissal is the explicit control
  * in the top bar, matching the contract details screen.
  *
- * The selected row offers "Stay on this exit" (see [stayOnExitState]), which
- * hands the provider's client id location to [onStayOnExit]. [stayingClientId]
- * is the client id of the current location when it is one.
+ * The selected row offers "Stay on this exit", as the sdk decides it
+ * ([ProviderLocationsViewModel.stays]), which hands the provider's client id
+ * location, through the row's extender when the stay pins it, to
+ * [onStayOnExit]. The view model reads the sdk's answers again on every
+ * refresh, selection and connect location change, and the screen draws what
+ * it read last.
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun ProviderLocationsScreen(
     navController: NavController,
+    // a location's color on the page (themed), and as the sdk gives it, for
+    // the globe's land
     getLocationColor: (String) -> Color,
+    getLocationDataColor: (String) -> Color = getLocationColor,
     mockLocationSection: @Composable (() -> Unit)? = null,
-    stayingClientId: String? = null,
     onStayOnExit: ((ConnectLocation) -> Unit)? = null,
     viewModel: ProviderLocationsViewModel = hiltViewModel(),
     postQuantumIdentityViewModel: PostQuantumIdentityViewModel = hiltViewModel(),
 ) {
     val rows by viewModel.providerLocations.collectAsState()
     val selectedClientId by viewModel.selectedClientId.collectAsState()
+    val stays by viewModel.stays.collectAsState()
+    val stayingExtenderIp by viewModel.stayingExtenderIp.collectAsState()
     val listState = rememberLazyListState()
 
     // providers with an identity-verified e2e session, keyed by the same
@@ -175,10 +184,10 @@ fun ProviderLocationsScreen(
                         )
                     }
                 },
-                colors = TopAppBarDefaults.topAppBarColors(containerColor = Black),
+                colors = TopAppBarDefaults.topAppBarColors(containerColor = PageBackground),
             )
         },
-        containerColor = Black,
+        containerColor = PageBackground,
     ) { innerPadding ->
         // The toggle and globe are fixed; only the list scrolls, in the space
         // left below them. The container's size decides how big the globe may
@@ -214,7 +223,8 @@ fun ProviderLocationsScreen(
                 selectedClientId = selectedClientId,
                 onSelect = { viewModel.select(it) },
                 onStep = { viewModel.step(it) },
-                getLocationColor = getLocationColor,
+                // the globe's marks sit on its land, a surface of their own
+                getLocationColor = getLocationDataColor,
                 modifier = Modifier
                     .width(globeWidth)
                     .align(Alignment.CenterHorizontally),
@@ -223,8 +233,14 @@ fun ProviderLocationsScreen(
             Spacer(modifier = Modifier.height(16.dp))
 
             if (rows.isEmpty()) {
+                // a stay pinned to an extender waits for the exit through it
+                val waitingExtenderIp = if (onStayOnExit != null) stayingExtenderIp else ""
                 Text(
-                    stringResource(R.string.provider_locations_empty),
+                    if (waitingExtenderIp.isEmpty()) {
+                        stringResource(R.string.provider_locations_empty)
+                    } else {
+                        stringResource(R.string.waiting_for_this_exit_through_extender, "\u2068$waitingExtenderIp\u2069")
+                    },
                     style = MaterialTheme.typography.bodyMedium,
                     color = TextMuted,
                     textAlign = TextAlign.Center,
@@ -247,11 +263,7 @@ fun ProviderLocationsScreen(
                         indexedLazyListKey("provider-location", index, row.clientId)
                     },
                 ) { _, row ->
-                    val stayState = if (onStayOnExit != null) {
-                        stayOnExitState(row, selectedClientId, stayingClientId)
-                    } else {
-                        StayOnExitState.NONE
-                    }
+                    val stay = if (onStayOnExit != null) stays[row.clientId] else null
                     val rowContent: @Composable () -> Unit = {
                         ProviderLocationRowItem(
                             row = row,
@@ -259,7 +271,8 @@ fun ProviderLocationsScreen(
                             nowMillis = nowMillis,
                             getLocationColor = getLocationColor,
                             onSelect = { viewModel.select(row.clientId) },
-                            stayState = stayState,
+                            stayState = stay?.state ?: Sdk.StayOnExitNone,
+                            stayExtenderIp = stay?.extenderIp ?: "",
                             onStay = {
                                 viewModel.stayOnExitLocation(row)?.let { location ->
                                     onStayOnExit?.invoke(location)
@@ -302,11 +315,14 @@ private fun ProviderLocationRowItem(
     onSelect: () -> Unit,
     // a visible remove button at the end of the row, when non-null
     onRemove: (() -> Unit)? = null,
-    // the provider's post-quantum identity identicon at badge size, non-null
+    // the provider's identity key identicon at badge size, non-null
     // only when the provider has an identity-verified end-to-end encrypted
     // session; rendered as a small badge to the right of the client id
     pqIdenticon: ImageBitmap? = null,
-    stayState: StayOnExitState = StayOnExitState.NONE,
+    // what the row shows for "Stay on this exit" (Sdk.StayOnExit*), and the
+    // extender the stay goes through, "" for none
+    stayState: String = Sdk.StayOnExitNone,
+    stayExtenderIp: String = "",
     onStay: () -> Unit = {},
 ) {
     val context = LocalContext.current
@@ -343,7 +359,7 @@ private fun ProviderLocationRowItem(
                 Text(
                     row.clientId,
                     style = TextStyle(fontSize = 11.sp, fontFamily = FontFamily.Monospace),
-                    color = if (selected) Color.White else TextFaint,
+                    color = if (selected) TextPrimary else TextFaint,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                     // fill = false: a short id keeps the badge snug against the
@@ -420,10 +436,13 @@ private fun ProviderLocationRowItem(
             }
 
             when (stayState) {
-                StayOnExitState.OFFER -> {
+                Sdk.StayOnExitOffer -> {
                     Spacer(modifier = Modifier.height(6.dp))
                     Text(
-                        stringResource(R.string.stay_on_this_exit_note),
+                        stringResource(
+                            if (stayExtenderIp.isEmpty()) R.string.stay_on_this_exit_note
+                            else R.string.stay_on_this_exit_extender_note
+                        ),
                         style = MaterialTheme.typography.bodySmall,
                         color = TextMuted,
                     )
@@ -437,15 +456,21 @@ private fun ProviderLocationRowItem(
                         )
                     }
                 }
-                StayOnExitState.STAYING -> {
+                Sdk.StayOnExitStaying -> {
                     Spacer(modifier = Modifier.height(6.dp))
                     Text(
-                        stringResource(R.string.staying_on_this_exit),
+                        if (stayExtenderIp.isEmpty()) {
+                            stringResource(R.string.staying_on_this_exit)
+                        } else {
+                            // isolated, so an IPv6 address keeps its order in a
+                            // right-to-left language
+                            stringResource(R.string.staying_on_this_exit_through_extender, "\u2068$stayExtenderIp\u2069")
+                        },
                         style = MaterialTheme.typography.bodySmall,
                         color = TextMuted,
                     )
                 }
-                StayOnExitState.NONE -> {}
+                else -> {}
             }
         }
 
@@ -548,7 +573,7 @@ private fun ProviderExtenderLine(
         Text(
             extender.ip,
             style = TextStyle(fontSize = 11.sp, fontFamily = FontFamily.Monospace),
-            color = if (selected) Color.White else TextFaint,
+            color = if (selected) TextPrimary else TextFaint,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
         )
@@ -578,7 +603,15 @@ fun ipFamilyTagResId(row: ProviderLocationRow): Int =
 
 /** "City, Region, Country" — omitting whichever parts the server does not know. */
 fun placeLabel(row: ProviderLocationRow): String =
-    listOf(row.city, row.region, row.country)
+    providerPlaceLabel(city = row.city, region = row.region, country = row.country)
+
+/**
+ * A provider's place as the provider list names it: its city, region and
+ * country, those it has, in that order; empty when it has none. The speed
+ * check's rows name their providers with it too.
+ */
+fun providerPlaceLabel(city: String, region: String, country: String): String =
+    listOf(city, region, country)
         .filter { it.isNotEmpty() }
         .joinToString(", ")
 

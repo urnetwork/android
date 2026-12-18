@@ -42,6 +42,12 @@ interface ConnectionRegionCatalog {
     fun countryCodes(): List<String>
     fun dohUrls(countryCode: String): List<String>
     fun plainDnsServers(countryCode: String): List<String>
+    /**
+     * The picker's codes in the sdk's order (`ConnectionRegionOrder`): Other /
+     * Undisclosed ("") first, then [codes] by [names], their names in the
+     * app's language paired by index, collated for it
+     */
+    fun order(codes: List<String>, names: List<String>): List<String>
 }
 
 /**
@@ -87,15 +93,18 @@ class ConnectionRegionModel(
 
     /**
      * "Other / Undisclosed" first, then exactly the regions with a
-     * recommendation, by localized name
+     * recommendation, by localized name: the sdk's order
+     * ([ConnectionRegionCatalog.order]) over the names the app gives
      */
     fun options(): List<ConnectionRegionOption> {
-        val regions = catalog.countryCodes()
-            .filter { it != UNDISCLOSED_REGION }
-            .distinct()
-            .map { ConnectionRegionOption(it, displayName(it)) }
-            .sortedBy { it.displayName }
-        return listOf(ConnectionRegionOption(UNDISCLOSED_REGION, null)) + regions
+        val codes = catalog.countryCodes()
+        return catalog.order(codes, codes.map { displayName(it) }).map { code ->
+            if (code == UNDISCLOSED_REGION) {
+                ConnectionRegionOption(UNDISCLOSED_REGION, null)
+            } else {
+                ConnectionRegionOption(code, displayName(code))
+            }
+        }
     }
 
     fun resolvers(countryCode: String = selected): ConnectionRegionResolvers {
@@ -160,6 +169,18 @@ fun isUrnetworkUnreachable(
  * report failures, and a signed-in connect reports its window's diagnosis; the
  * prompt opens the connection region picker. It never changes the region
  * itself. The rules are the sdk's (`cantReachText`, `cantReachOnStall`).
+ *
+ * The window reports with the app closed too, and the prompt shows when the app
+ * is next in front. So a prompt the window raised goes once the window says
+ * something else: the app opened hours later does not say what was over long
+ * before.
+ *
+ * Any prompt goes once URnetwork was reached, as on Windows and Apple
+ * (ConnectionRegion.h PromptEnd, CantReachPromptState.swift): a sign-in landed
+ * ([dismiss]), or the connection turned connected with its window's diagnosis
+ * not the platform being unreachable ([noteConnection]). A prompt a failed call
+ * raised stayed up over a working connection until it was closed by hand. Its
+ * region shortcut is part of it, and goes with it. Safe for concurrent use.
  */
 class CantReachPrompt(
     private val cantReachText: (String) -> Boolean = ::sdkIsCantReachError,
@@ -168,6 +189,12 @@ class CantReachPrompt(
     private val visibleState = MutableStateFlow(false)
     val visible: StateFlow<Boolean> = visibleState.asStateFlow()
 
+    // the window's diagnosis that alone raised the prompt, null while none did
+    private var raisedByStallReason: String? = null
+
+    // connected, with the window's diagnosis not the platform being unreachable
+    private var reached = false
+
     /**
      * Shows the prompt when `err` is a network-level failure. True when shown.
      */
@@ -175,26 +202,59 @@ class CantReachPrompt(
         if (!isUrnetworkUnreachable(err, cantReachText)) {
             return false
         }
-        visibleState.value = true
+        synchronized(this) {
+            raisedByStallReason = null
+            visibleState.value = true
+        }
         return true
     }
 
     /**
      * A signed-in connect's window report: shows the prompt when its
      * diagnosis has just turned to the platform being unreachable, once per
-     * turn, as Windows does. `previousStallReason` is the diagnosis of the
-     * report before. True when shown.
+     * turn, as Windows does, and takes away the one it raised when its
+     * diagnosis turns to anything else. `previousStallReason` is the diagnosis
+     * of the report before. True when shown.
      */
     fun reportStall(previousStallReason: String, stallReason: String): Boolean {
-        if (!cantReachOnStall(previousStallReason, stallReason)) {
-            return false
+        val shown = cantReachOnStall(previousStallReason, stallReason)
+        synchronized(this) {
+            if (shown) {
+                if (!visibleState.value) {
+                    raisedByStallReason = stallReason
+                }
+                visibleState.value = true
+            } else if (raisedByStallReason != null && raisedByStallReason != stallReason) {
+                dismiss()
+            }
         }
-        visibleState.value = true
-        return true
+        return shown
     }
 
+    /**
+     * A signed-in connect's connection and its window's diagnosis, as they are
+     * now. The prompt goes when the connection turns connected with the
+     * diagnosis not the platform being unreachable: URnetwork was reached.
+     */
+    fun noteConnection(connected: Boolean, stallReason: String) {
+        // the sdk is asked only when connected: no sdk object is loaded before
+        // first unlock, when the service reports no connection
+        val reachedNow = connected && !cantReachOnStall("", stallReason)
+        synchronized(this) {
+            val wasReached = reached
+            reached = reachedNow
+            if (reachedNow && !wasReached) {
+                dismiss()
+            }
+        }
+    }
+
+    /** The user closed it, or a sign-in landed. */
     fun dismiss() {
-        visibleState.value = false
+        synchronized(this) {
+            raisedByStallReason = null
+            visibleState.value = false
+        }
     }
 
     companion object {

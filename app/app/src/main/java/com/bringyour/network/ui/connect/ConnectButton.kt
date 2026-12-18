@@ -36,6 +36,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.input.pointer.PointerIcon
 import androidx.compose.ui.input.pointer.pointerHoverIcon
 import androidx.compose.ui.layout.ContentScale
@@ -55,14 +56,27 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.repeatOnLifecycle
 import com.bringyour.network.R
+import com.bringyour.network.ui.theme.ConnectShapeEdge
+import com.bringyour.network.ui.theme.ConnectShapeHover
+import androidx.compose.material3.ripple
+import androidx.compose.foundation.interaction.collectIsHoveredAsState
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.vector.rememberVectorPainter
+import com.bringyour.network.ui.theme.ConnectGridLine
+import com.bringyour.network.ui.theme.ConnectGlobeWash
+import com.bringyour.network.ui.theme.ConnectedDotRing
 import com.bringyour.network.ui.components.focusRing
 import com.bringyour.network.ui.shared.models.ConnectStatus
-import com.bringyour.network.ui.theme.Black
-import com.bringyour.network.ui.theme.BlueMedium
+import com.bringyour.network.ui.theme.ButtonBlue
 import com.bringyour.network.ui.theme.Red
 import com.bringyour.network.ui.theme.TextMuted
 import com.bringyour.network.ui.theme.URNetworkTheme
 import com.bringyour.network.ui.theme.ppNeueBitBold
+import com.bringyour.network.ui.theme.ConnectShape
+import com.bringyour.network.ui.theme.ConnectRingGap
+import com.bringyour.network.ui.theme.TextPrimary
+import com.bringyour.network.ui.theme.PageBackground
 import com.bringyour.network.utils.isTv
 import com.bringyour.sdk.ConnectGrid
 import com.bringyour.sdk.Id
@@ -131,23 +145,35 @@ fun ConnectButton(
         }
     }
 
+    val shapeSize = if (isTv()) 128.dp else 256.dp
+
+    // the shape under the pointer: the ladder's top in the light theme (light
+    // theme review, 2026-12-07), as it is in the dark theme; a press keeps
+    // Material's ripple
+    val shapeInteraction = remember { MutableInteractionSource() }
+    val shapeHovered by shapeInteraction.collectIsHoveredAsState()
+
     Box(
         modifier = Modifier
-            .size(if (isTv()) 128.dp else 256.dp)
+            .size(shapeSize)
 //            .widthIn(max = 256.dp)
 //            .heightIn(max = 256.dp)
             // the keyboard's focus: a ring around the graphic's round face,
             // outside its square, so the clip below leaves it whole
             .focusRing(shape = CircleShape, outset = 6.dp)
             .clipToBounds()
-            .background(color = Color(0x0AFFFFFF))
+            .background(color = if (shapeHovered) ConnectShapeHover else ConnectShape)
     ) {
         Box(
             modifier = Modifier
                 .fillMaxSize()
                 // Enter and Space press it as a tap does
                 .pointerHoverIcon(PointerIcon.Hand)
-                .clickable(onClick = onClick)
+                .clickable(
+                    interactionSource = shapeInteraction,
+                    indication = ripple(),
+                    onClick = onClick,
+                )
                 .semantics { if (description != null) contentDescription = description }
                 .zIndex(0f)
         ) {
@@ -224,7 +250,8 @@ fun ConnectButton(
                     horizontalAlignment = Alignment.CenterHorizontally,
                     verticalArrangement = Arrangement.Center
                 ) {
-                    CircularProgressIndicator()
+                    // the connect button's blue, as its circle
+                    CircularProgressIndicator(color = ButtonBlue)
                 }
             }
 
@@ -246,11 +273,28 @@ fun ConnectButton(
             painter = painterResource(id = R.drawable.connect_mask),
             contentDescription = null,
             contentScale = ContentScale.Crop,
+            // the page's color around the stepped shape
+            colorFilter = ColorFilter.tint(PageBackground),
             modifier = Modifier
                 .size(512.dp)
                 .align(Alignment.Center)
                 .zIndex(1f)
         )
+
+        // the shape's outer edge: a hairline in the light theme, over the
+        // page's corners, around the shape and not the circle inside it
+        val outlineColor = ConnectShapeEdge
+        if (outlineColor.alpha != 0f) {
+            val outlineWidth = 256f / shapeSize.value
+            val outline = remember(outlineColor, outlineWidth) { connectShapeOutline(outlineColor, outlineWidth) }
+            Image(
+                painter = rememberVectorPainter(outline),
+                contentDescription = null,
+                modifier = Modifier
+                    .matchParentSize()
+                    .zIndex(2f)
+            )
+        }
     }
 }
 
@@ -290,8 +334,12 @@ private fun ConnectingButtonContent(
             enter = fadeIn(),
             exit = fadeOut(),
         ) {
+            // the globe in the theme's colors: its wash and its grid's lines
+            val wash = ConnectGlobeWash
+            val line = ConnectGridLine
+            val globe = remember(wash, line) { connectGlobe(wash, line) }
             Image(
-                painter = painterResource(id = R.drawable.connector_globe),
+                painter = rememberVectorPainter(globe),
                 contentDescription = null
             )
         }
@@ -697,13 +745,25 @@ fun GridCanvas(
                         )
                     }
 
-                    // the overlaying big dots on connection success
+                    // the overlaying big dots on connection success, each with a
+                    // 1dp ring of ink at 24% in the light theme, where the
+                    // brand's light circles meet the white shape (none in the
+                    // dark theme)
+                    val ring = ConnectedDotRing
                     animatedSuccessPoints.forEach { point ->
                         drawCircle(
-                            color = point.color,
+                            color = point.color(),
                             radius = point.radius,
                             center = point.center.value
                         )
+                        if (ring.alpha != 0f) {
+                            drawCircle(
+                                color = ring,
+                                radius = point.radius,
+                                center = point.center.value,
+                                style = Stroke(width = 1.dp.toPx()),
+                            )
+                        }
                     }
                 }
             }
@@ -750,7 +810,7 @@ private fun DisconnectedButtonContent() {
                 lineHeight = 20.sp,
                 fontFamily = ppNeueBitBold,
                 fontWeight = FontWeight(700),
-                color = Color.White
+                color = TextPrimary
             )
         )
         Spacer(modifier = Modifier.height(8.dp))
@@ -794,12 +854,12 @@ fun TapToConnectAnimation() {
             progress = progress.value,
         )
         drawCircle(
-            color = BlueMedium.copy(alpha = frame.alpha),
+            color = ButtonBlue.copy(alpha = frame.alpha),
             radius = (frame.diameter / 2f).dp.toPx(),
         )
-        drawCircle(color = BlueMedium, radius = 28.dp.toPx())
-        drawCircle(color = Black, radius = 26.dp.toPx())
-        drawCircle(color = BlueMedium, radius = 24.dp.toPx())
+        drawCircle(color = ButtonBlue, radius = 28.dp.toPx())
+        drawCircle(color = ConnectRingGap, radius = 26.dp.toPx())
+        drawCircle(color = ButtonBlue, radius = 24.dp.toPx())
     }
 }
 

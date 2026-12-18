@@ -45,10 +45,11 @@ import androidx.compose.ui.viewinterop.AndroidView
 import androidx.emoji2.emojipicker.EmojiPickerView
 import com.bringyour.network.R
 import com.bringyour.network.ui.theme.MainBorderBase
-import com.bringyour.network.ui.theme.MainTintedBackgroundBase
 import com.bringyour.network.ui.theme.TextDanger
 import com.bringyour.network.ui.theme.TextMuted
 import com.bringyour.network.ui.theme.ppNeueBitBold
+import com.bringyour.network.ui.theme.SheetCardBackground
+import com.bringyour.network.ui.theme.URTheme
 import com.bringyour.sdk.Sdk
 
 /**
@@ -145,7 +146,7 @@ fun EmojiTagSheet(
                         .weight(1f)
                         .heightIn(min = 56.dp)
                         .background(
-                            color = MainTintedBackgroundBase,
+                            color = SheetCardBackground,
                             shape = RoundedCornerShape(12.dp)
                         )
                         .padding(horizontal = 16.dp, vertical = 8.dp),
@@ -192,8 +193,8 @@ fun EmojiTagSheet(
             Spacer(modifier = Modifier.height(12.dp))
 
             // the keyboard: emoji only. The picker takes its colors from the
-            // night resources, so it is built on a night configuration to
-            // match the sheet whatever the system theme is.
+            // night or day resources, so it is built on the configuration of
+            // the app's theme to match the sheet whatever the system theme is.
             //
             // The picker scrolls its own grid (a RecyclerView). Inside the
             // bottom sheet a vertical drag on it used to move the whole sheet:
@@ -207,7 +208,7 @@ fun EmojiTagSheet(
                 factory = { context ->
                     PickerTouchGuard(context).apply {
                         addView(
-                            EmojiPickerView(nightContext(context)).apply {
+                            EmojiPickerView(themeContext(context)).apply {
                                 setOnEmojiPickedListener { item ->
                                     appendEmoji(item.emoji)
                                 }
@@ -289,10 +290,11 @@ private class PickerTouchGuard(context: Context) : FrameLayout(context) {
     }
 }
 
-/** the context with night mode forced on, for views that theme by uiMode */
-private fun nightContext(context: Context): Context {
+/** the context with the app theme's night mode, for views that theme by uiMode */
+private fun themeContext(context: Context): Context {
     val configuration = Configuration(context.resources.configuration)
+    val night = if (URTheme.colors.isDark) Configuration.UI_MODE_NIGHT_YES else Configuration.UI_MODE_NIGHT_NO
     configuration.uiMode =
-        (configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK.inv()) or Configuration.UI_MODE_NIGHT_YES
+        (configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK.inv()) or night
     return context.createConfigurationContext(configuration)
 }

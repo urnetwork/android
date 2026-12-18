@@ -1,5 +1,7 @@
 package com.bringyour.network.ui.settings
 
+import com.bringyour.network.ui.components.StillWorkingText
+import com.bringyour.network.ui.components.URSnackbarHost
 import com.bringyour.network.ui.components.FoldSafeBasicAlertDialog
 import com.bringyour.network.ui.components.tabletReadableColumn
 import com.bringyour.network.BuildConfig
@@ -16,6 +18,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -24,8 +27,6 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.layout.wrapContentHeight
-import androidx.compose.foundation.layout.wrapContentWidth
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
@@ -37,7 +38,6 @@ import androidx.compose.material.icons.automirrored.outlined.Outbound
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material.icons.filled.Share
-import androidx.compose.material3.AlertDialogDefaults
 import androidx.compose.material3.CenterAlignedTopAppBar
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -46,9 +46,7 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarDuration
-import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBarDefaults
@@ -57,6 +55,7 @@ import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -103,7 +102,6 @@ import com.bringyour.network.ui.components.URTextInputLabel
 import com.bringyour.network.ui.components.URTextInput
 import com.bringyour.network.ui.components.URDialog
 import com.bringyour.network.ui.components.URInlineErrorText
-import com.bringyour.network.ui.theme.Black
 import com.bringyour.network.ui.theme.BlueLight
 import com.bringyour.network.ui.theme.TextDanger
 import com.bringyour.network.ui.theme.TextMuted
@@ -128,7 +126,12 @@ import com.bringyour.network.ui.shared.viewmodels.PlanViewModel
 import com.bringyour.network.ui.shared.viewmodels.SubscriptionBalanceViewModel
 import com.bringyour.network.ui.theme.BlueMedium
 import com.bringyour.network.ui.theme.Green
+import com.bringyour.network.ui.theme.PageBackground
+import com.bringyour.network.ui.theme.MediumOverlay
+import com.bringyour.network.ui.theme.TextPrimary
+import com.bringyour.network.ui.theme.TextFaint
 import com.bringyour.network.ui.upgrade.SubscriptionManageLine
+import com.bringyour.network.ui.upgrade.SubscriptionStateText
 import com.bringyour.network.ui.wallet.BittensorKeyScreenRequests
 import com.bringyour.network.ui.wallet.BittensorKeySignOut
 import com.bringyour.network.ui.wallet.EarningsViewModel
@@ -141,8 +144,10 @@ import com.solana.mobilewalletadapter.clientlib.Solana
 import com.solana.mobilewalletadapter.clientlib.TransactionResult
 import com.solana.mobilewalletadapter.clientlib.successPayload
 import com.solana.publickey.SolanaPublicKey
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import java.util.Date
+import java.util.TimeZone
 import androidx.core.net.toUri
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
@@ -180,6 +185,9 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
  *   and the free trial's status, TrialStatusLine).
  * @param trialReminderEnabled The "Trial reminder" switch (TrialReminders), on by default.
  * @param setTrialReminderEnabled Turns the trial reminder on or off.
+ * @param productUpdatesOpenedByPrompt The one-time product-updates prompt opened this visit
+ *   (SETTINGS_OPENED_BY_PRODUCT_UPDATES_PROMPT): the screen lands on that row once, and a tick
+ *   turned on during the visit records the prompt as where.
  * @param mockLocationViewModel ViewModel managing mock location simulation preferences and status.
  */
 @OptIn(ExperimentalMaterial3Api::class)
@@ -209,6 +217,7 @@ fun SettingsScreen(
     openAutomaticApprovals: (() -> Unit)? = null,
     openPendingApprovals: (() -> Unit)? = null,
     openPersonalDisclosures: (() -> Unit)? = null,
+    productUpdatesOpenedByPrompt: Boolean = false,
     mockLocationViewModel: MockLocationViewModel = hiltViewModel(),
     logExportViewModel: LogExportViewModel = hiltViewModel(),
     openNetworkDisclosures: (() -> Unit)? = null,
@@ -228,6 +237,10 @@ fun SettingsScreen(
             if (event == Lifecycle.Event.ON_RESUME) {
                 mockLocationViewModel.refreshEligibility()
                 activity?.let(settingsViewModel::checkPermissionStatus)
+                // as Settings shows, and as the app comes back while it does:
+                // the product-updates address confirms outside the app, and
+                // the earnings email stops from its unsubscribe link
+                settingsViewModel.refreshProductUpdates()
             }
         }
         lifecycleOwner.lifecycle.addObserver(observer)
@@ -262,7 +275,30 @@ fun SettingsScreen(
     val isRegeneratingSeedphrase = settingsViewModel.isRegeneratingSeedphrase.collectAsState().value
 
     var pendingSeedphraseAction by remember { mutableStateOf<SeedphraseAction?>(null) }
-    var seedphraseActionError by remember { mutableStateOf<String?>(null) }
+    val seedphraseLine = settingsViewModel.seedphraseLine.collectAsState().value
+    // a phrase generate made but couldn't show: the dialog turns to Regenerate
+    // and stays so, while its request runs and after it
+    LaunchedEffect(seedphraseLine) {
+        if (seedphraseLine == SeedphraseLine.GenerateMade && pendingSeedphraseAction == SeedphraseAction.GENERATE) {
+            pendingSeedphraseAction = SeedphraseAction.REGENERATE
+        }
+    }
+    // a first copy that may still run, or a busy server: the dialog's action waits a few seconds
+    var seedphraseHoldTick by remember { mutableIntStateOf(0) }
+    @Suppress("UNUSED_VARIABLE") val observedSeedphraseHoldTick = seedphraseHoldTick
+    val seedphraseHeld = settingsViewModel.seedphraseHoldWaitMillis() != null
+    LaunchedEffect(seedphraseLine, seedphraseHoldTick) {
+        settingsViewModel.seedphraseHoldWaitMillis()?.let { wait ->
+            delay(wait)
+            seedphraseHoldTick += 1
+        }
+    }
+    // a phrase may exist now, or a sign-in method's change couldn't be
+    // confirmed: the account's sign-in methods are read again
+    LaunchedEffect(Unit) {
+        settingsViewModel.setOnSeedphraseUserChanged { accountViewModel.refreshNetworkUser() }
+        settingsViewModel.setOnSignInMethodsUnsure { accountViewModel.refreshNetworkUser() }
+    }
 
     // Close the confirm dialog only once the request actually succeeds (mirrors
     // the remove-sign-in-method dialog, which closes on its onSuccess callback,
@@ -297,6 +333,12 @@ fun SettingsScreen(
         releaseNotes?.noteFor((0 until locales.size()).map { locales[it] })
     }
     var isPresentingReleaseNotes by rememberSaveable { mutableStateOf(false) }
+
+    // where a product-updates tick turned on in this visit was turned on, and
+    // whether the visit the prompt opened has landed on the row yet
+    val productUpdatesSurface =
+        if (productUpdatesOpenedByPrompt) Sdk.ProductUpdatesSurfacePrompt else Sdk.ProductUpdatesSurfaceSettings
+    var productUpdatesLanded by rememberSaveable { mutableStateOf(false) }
 
     LaunchedEffect(Unit) {
         settingsViewModel.fetchDeviceInfo()
@@ -395,8 +437,29 @@ fun SettingsScreen(
         setTrialReminderEnabled = setTrialReminderEnabled,
         connectionReminders = settingsViewModel.connectionReminders.collectAsState().value,
         toggleConnectionReminders = settingsViewModel.toggleConnectionReminders,
-        allowProductUpdates = settingsViewModel.allowProductUpdates,
-        toggleAllowProductUpdates = settingsViewModel.toggleAllowProductUpdates,
+        dataPlanAlerts = settingsViewModel.dataPlanAlertsEnabled.collectAsState().value,
+        toggleDataPlanAlerts = settingsViewModel.toggleDataPlanAlerts,
+        productUpdatesRow = {
+            ProductUpdatesRow(
+                state = settingsViewModel.productUpdates,
+                errorCode = settingsViewModel.productUpdatesError,
+                updating = settingsViewModel.isUpdatingProductUpdates,
+                onCheckedChange = { checked, email ->
+                    settingsViewModel.updateProductUpdates(checked, email, productUpdatesSurface)
+                },
+                onResend = { settingsViewModel.resendProductUpdatesConfirmation(productUpdatesSurface) },
+                onEmailEdited = { settingsViewModel.clearProductUpdatesError() },
+                landHere = productUpdatesOpenedByPrompt && !productUpdatesLanded,
+                onLanded = { productUpdatesLanded = true },
+            )
+        },
+        earningsEmailRow = {
+            EarningsEmailRow(
+                state = settingsViewModel.earningsEmail,
+                errorCode = settingsViewModel.earningsEmailError,
+                onCheckedChange = { checked -> settingsViewModel.updateEarningsEmail(checked) },
+            )
+        },
         provideControlMode = settingsViewModel.provideControlMode,
         setProvideControlMode = settingsViewModel.setProvideControlMode,
         deviceName = settingsViewModel.deviceName,
@@ -411,6 +474,8 @@ fun SettingsScreen(
         setShowDeleteAccountDialog = settingsViewModel.setShowDeleteAccountDialog,
         deleteAccount = settingsViewModel.deleteAccount,
         isDeletingAccount = settingsViewModel.isDeletingAccount.collectAsState().value,
+        deleteAccountWarning = settingsViewModel.deleteAccountWarning.collectAsState().value,
+        openSubscriptionCancelPage = settingsViewModel.openSubscriptionCancelPage,
         routeLocal = settingsViewModel.routeLocal.collectAsState().value,
         toggleRouteLocal = settingsViewModel.toggleRouteLocal,
         snackbarHostState = snackbarHostState,
@@ -444,6 +509,7 @@ fun SettingsScreen(
         emailChangeAvailable = emailChangeAvailable,
         onChangeEmailClick = { presentEmailChangeSheet = true },
         hasSeedphrase = authMethods.contains("seedphrase"),
+        showRecoveryPhraseOffered = settingsViewModel.showRecoveryPhraseOffered.collectAsState().value,
         isGeneratingSeedphrase = isGeneratingSeedphrase,
         isRegeneratingSeedphrase = isRegeneratingSeedphrase,
         onSeedphraseActionClick = { action -> pendingSeedphraseAction = action },
@@ -500,7 +566,7 @@ fun SettingsScreen(
                 Text(
                     stringResource(id = R.string.device_name_label),
                     style = MaterialTheme.typography.headlineSmall,
-                    color = Color.White
+                    color = TextPrimary
                 )
                 Spacer(modifier = Modifier.height(12.dp))
                 URTextInput(
@@ -534,6 +600,7 @@ fun SettingsScreen(
     if (isPresentingAuthCodeDialog) {
         AuthCodeCreateDialog(
             authCode = authCode,
+            errorText = settingsViewModel.authCodeError.collectAsState().value?.let { stringResource(id = it) },
             onDismissRequest = {
                 settingsViewModel.setIsPresentingAuthCodeDialog(false)
             },
@@ -585,7 +652,7 @@ fun SettingsScreen(
             Text(
                 stringResource(id = R.string.remove_this_sign_in_method),
                 style = MaterialTheme.typography.headlineSmall,
-                color = Color.White
+                color = TextPrimary
             )
             Spacer(modifier = Modifier.height(8.dp))
             Text(
@@ -594,7 +661,7 @@ fun SettingsScreen(
                     pendingRemoveMethod?.let { methodDisplayName(it) } ?: "",
                 ),
                 style = MaterialTheme.typography.bodyMedium,
-                color = Color.White
+                color = TextPrimary
             )
             if (removeAuthError != null) {
                 Spacer(modifier = Modifier.height(8.dp))
@@ -626,29 +693,36 @@ fun SettingsScreen(
         visible = pendingSeedphraseAction != null,
         onDismiss = {
             pendingSeedphraseAction = null
-            seedphraseActionError = null
+            settingsViewModel.clearSeedphraseLine()
         }
     ) {
         Column(modifier = Modifier.fillMaxWidth()) {
-            val isRegenerate = pendingSeedphraseAction == SeedphraseAction.REGENERATE
+            val isShow = pendingSeedphraseAction == SeedphraseAction.SHOW
+            val isRegenerate = pendingSeedphraseAction == SeedphraseAction.REGENERATE || isShow
+            val seedphraseActionError = seedphraseLine?.let { seedphraseLineText(context, it) }
             Text(
                 stringResource(
-                    id = if (isRegenerate) R.string.regenerate_seedphrase_title else R.string.generate_a_recovery_seedphrase
+                    id = when {
+                        isShow -> R.string.seedphrase_show
+                        isRegenerate -> R.string.regenerate_seedphrase_title
+                        else -> R.string.generate_a_recovery_seedphrase
+                    }
                 ),
                 style = MaterialTheme.typography.headlineSmall,
-                color = Color.White
+                color = TextPrimary
             )
             Spacer(modifier = Modifier.height(8.dp))
             Text(
                 stringResource(
-                    id = if (isRegenerate) {
-                        R.string.regenerate_seedphrase_body
-                    } else {
-                        R.string.a_seedphrase_lets_you_recover_your_account_2
+                    id = when {
+                        // a new phrase will be made and shown once, and any saved before stops working
+                        isShow -> R.string.seedphrase_show_warning
+                        isRegenerate -> R.string.regenerate_seedphrase_body
+                        else -> R.string.a_seedphrase_lets_you_recover_your_account_2
                     }
                 ),
                 style = MaterialTheme.typography.bodyMedium,
-                color = Color.White
+                color = TextPrimary
             )
             if (seedphraseActionError != null) {
                 Spacer(modifier = Modifier.height(8.dp))
@@ -657,19 +731,19 @@ fun SettingsScreen(
             Spacer(modifier = Modifier.height(16.dp))
             URButton(
                 onClick = {
-                    seedphraseActionError = null
-                    val onError: (String) -> Unit = { msg -> seedphraseActionError = msg }
                     if (isRegenerate) {
-                        settingsViewModel.regenerateSeedphrase(onError)
+                        settingsViewModel.regenerateSeedphrase()
                     } else {
-                        settingsViewModel.generateSeedphrase(onError)
+                        settingsViewModel.generateSeedphrase()
                     }
                 },
-                enabled = !isGeneratingSeedphrase && !isRegeneratingSeedphrase,
+                enabled = !isGeneratingSeedphrase && !isRegeneratingSeedphrase && !seedphraseHeld,
                 isProcessing = isGeneratingSeedphrase || isRegeneratingSeedphrase
             ) { buttonTextStyle ->
                 Text(stringResource(id = if (isRegenerate) R.string.regenerate else R.string.generate), style = buttonTextStyle)
             }
+            // a keyed call past about 10 s says so; nothing ends it but the sdk's deadline (decision 8)
+            StillWorkingText(active = isGeneratingSeedphrase || isRegeneratingSeedphrase)
         }
     }
 
@@ -677,6 +751,8 @@ fun SettingsScreen(
         SeedphraseDisplayScreen(
             seedphrase = generatedSeedphrase,
             onConfirmed = {
+                // a phrase confirmed saved: a new account's phrase is no longer pending (owner decision 10)
+                settingsViewModel.seedphraseConfirmed()
                 settingsViewModel.dismissSeedphraseDisplay()
                 accountViewModel.refreshNetworkUser()
             },
@@ -712,8 +788,13 @@ private fun SettingsScreen(
     // the Connection reminders switch (ReengageInAppOwner), in every arm of their test
     connectionReminders: Boolean = true,
     toggleConnectionReminders: () -> Unit = {},
-    allowProductUpdates: Boolean,
-    toggleAllowProductUpdates: () -> Unit,
+    // the "Data and plan alerts" switch (DataPlanAlerts): their notifications, not their banners
+    dataPlanAlerts: Boolean = true,
+    toggleDataPlanAlerts: () -> Unit = {},
+    // the "Send me product updates" row under Stay in touch (ProductUpdatesRow)
+    productUpdatesRow: @Composable () -> Unit = {},
+    // the "Send me earnings emails" row under it (EarningsEmailRow)
+    earningsEmailRow: @Composable () -> Unit = {},
     provideControlMode: ProvideControlMode,
     setProvideControlMode: (ProvideControlMode) -> Unit,
     deviceName: String = "",
@@ -726,6 +807,10 @@ private fun SettingsScreen(
     showDeleteAccountDialog: Boolean,
     deleteAccount: (onSuccess: (signedOutDevice: com.bringyour.sdk.DeviceLocal) -> Unit, onFailure: (DeleteAccountOutcome.Failed) -> Unit) -> Unit,
     isDeletingAccount: Boolean,
+    // the delete dialog's warning about store subscriptions, the sdk's
+    // (DeleteAccountWarning), and each subscription's cancel page
+    deleteAccountWarning: DeleteAccountWarning = DeleteAccountWarning(checking = false),
+    openSubscriptionCancelPage: (store: String, onPage: (String?) -> Unit) -> Unit = { _, onPage -> onPage(null) },
     routeLocal: Boolean,
     toggleRouteLocal: () -> Unit,
     snackbarHostState: SnackbarHostState,
@@ -760,6 +845,8 @@ private fun SettingsScreen(
     emailChangeAvailable: Boolean = false,
     onChangeEmailClick: () -> Unit = {},
     hasSeedphrase: Boolean,
+    // a new account's recovery phrase was never confirmed saved (owner decision 10)
+    showRecoveryPhraseOffered: Boolean = false,
     isGeneratingSeedphrase: Boolean,
     isRegeneratingSeedphrase: Boolean,
     onSeedphraseActionClick: (SeedphraseAction) -> Unit,
@@ -801,7 +888,7 @@ private fun SettingsScreen(
 
     Scaffold(
         snackbarHost = {
-            SnackbarHost(hostState = snackbarHostState)
+            URSnackbarHost(hostState = snackbarHostState)
         },
         topBar = {
             CenterAlignedTopAppBar(
@@ -817,7 +904,7 @@ private fun SettingsScreen(
                     }
                 },
                 colors = TopAppBarDefaults.topAppBarColors(
-                    containerColor = Black
+                    containerColor = PageBackground
                 ),
                 actions = {},
             )
@@ -849,7 +936,7 @@ private fun SettingsScreen(
                 modifier = Modifier
                     .fillMaxWidth()
                     .background(
-                        Color(0x1AFFFFFF),
+                        MediumOverlay,
                         shape = RoundedCornerShape(12.dp)
                     )
                     .clickable {
@@ -890,7 +977,7 @@ private fun SettingsScreen(
                 Text(
                     stringResource(id = R.string.auth_code),
                     style = MaterialTheme.typography.bodyMedium,
-                    color = Color.White
+                    color = TextPrimary
                 )
 
                 TextButton(onClick = {
@@ -932,7 +1019,7 @@ private fun SettingsScreen(
                 Icon(
                     imageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight,
                     contentDescription = null,
-                    tint = TextMuted
+                    tint = TextFaint
                 )
             }
 
@@ -954,7 +1041,7 @@ private fun SettingsScreen(
                 Text(
                     stringResource(id = if (hasSeedphrase) R.string.regenerate_seedphrase else R.string.generate_seedphrase),
                     style = MaterialTheme.typography.bodyMedium,
-                    color = Color.White
+                    color = TextPrimary
                 )
 
                 Row(verticalAlignment = Alignment.CenterVertically) {
@@ -979,6 +1066,18 @@ private fun SettingsScreen(
                 style = MaterialTheme.typography.bodySmall,
                 color = TextMuted
             )
+            if (showRecoveryPhraseOffered) {
+                // the first phrase isn't kept: a new one, through Regenerate (owner decision 10)
+                Spacer(modifier = Modifier.height(8.dp))
+                Text(
+                    stringResource(id = R.string.seedphrase_unconfirmed),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = TextPrimary
+                )
+                TextButton(onClick = { onSeedphraseActionClick(SeedphraseAction.SHOW) }) {
+                    Text(stringResource(id = R.string.seedphrase_show), color = BlueMedium)
+                }
+            }
 
             Spacer(modifier = Modifier.height(32.dp))
 
@@ -998,7 +1097,7 @@ private fun SettingsScreen(
                     Text(
                         methodDisplayName(method),
                         style = MaterialTheme.typography.bodyMedium,
-                        color = Color.White
+                        color = TextPrimary
                     )
 
                     Row(verticalAlignment = Alignment.CenterVertically) {
@@ -1056,7 +1155,7 @@ private fun SettingsScreen(
                 Text(
                     stringResource(id = R.string.ignore_battery_optimizations),
                     style = MaterialTheme.typography.bodyMedium,
-                    color = Color.White
+                    color = TextPrimary
                 )
 
                 BatteryOptimizationToggle()
@@ -1081,6 +1180,11 @@ private fun SettingsScreen(
              * The app's language (Android 13 and later)
              */
             AppLanguageSettingsRow()
+
+            /**
+             * Appearance: dark, light, or the device's (Auto)
+             */
+            AppearanceSettingsRow()
 
             if (openPendingApprovals != null) {
                 SidecarSettingsRow(R.string.settings_pending_approvals, onClick = openPendingApprovals)
@@ -1122,7 +1226,7 @@ private fun SettingsScreen(
                 Text(
                     stringResource(id = R.string.device_name_label),
                     style = MaterialTheme.typography.bodyMedium,
-                    color = Color.White
+                    color = TextPrimary
                 )
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Text(
@@ -1151,7 +1255,7 @@ private fun SettingsScreen(
                 Text(
                     stringResource(id = R.string.device_spec_label),
                     style = MaterialTheme.typography.bodyMedium,
-                    color = Color.White
+                    color = TextPrimary
                 )
                 Spacer(modifier = Modifier.width(16.dp))
                 // the spec string can be very long; keep it to one ellipsized line
@@ -1190,7 +1294,7 @@ private fun SettingsScreen(
                 Icon(
                     imageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight,
                     contentDescription = null,
-                    tint = TextMuted
+                    tint = TextFaint
                 )
             }
 
@@ -1257,7 +1361,7 @@ private fun SettingsScreen(
                     Text(
                         stringResource(id = R.string.kill_switch),
                         style = MaterialTheme.typography.bodyMedium,
-                        color = Color.White
+                        color = TextPrimary
                     )
 
                     InfoIconWithOverlay(
@@ -1270,11 +1374,12 @@ private fun SettingsScreen(
                                 stringResource(id = R.string.kill_switch_exception),
                                 style = MaterialTheme.typography.bodyMedium,
                                 fontWeight = FontWeight.SemiBold,
-                                color = Color.White
+                                color = TextPrimary
                             )
                             Spacer(modifier = Modifier.height(8.dp))
-                            // the tunnel captures ::/0 like 0.0.0.0/0 (VpnRoutes.kt),
-                            // so the only public-route exception is SMTP on port 25
+                            // the tunnel captures every public destination of both
+                            // families (the sdk's routes, VpnRoutes.kt), so the only
+                            // public-route exception is SMTP on port 25
                             Text(
                                 stringResource(id = R.string.kill_switch_exception_smtp_detail),
                                 style = MaterialTheme.typography.bodySmall,
@@ -1321,7 +1426,7 @@ private fun SettingsScreen(
                         Text(
                             stringResource(id = R.string.mock_location_settings_row),
                             style = MaterialTheme.typography.bodyMedium,
-                            color = Color.White
+                            color = TextPrimary
                         )
 
                         Spacer(modifier = Modifier.width(4.dp))
@@ -1329,7 +1434,7 @@ private fun SettingsScreen(
                         Icon(
                             imageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight,
                             contentDescription = null,
-                            tint = TextMuted
+                            tint = TextFaint
                         )
                     }
 
@@ -1397,7 +1502,7 @@ private fun SettingsScreen(
                 Icon(
                     imageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight,
                     contentDescription = null,
-                    tint = TextMuted
+                    tint = TextFaint
                 )
             }
 
@@ -1424,7 +1529,7 @@ private fun SettingsScreen(
                 Icon(
                     imageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight,
                     contentDescription = null,
-                    tint = TextMuted
+                    tint = TextFaint
                 )
             }
 
@@ -1450,7 +1555,7 @@ private fun SettingsScreen(
                 Icon(
                     imageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight,
                     contentDescription = null,
-                    tint = TextMuted
+                    tint = TextFaint
                 )
             }
 
@@ -1480,7 +1585,7 @@ private fun SettingsScreen(
                     Icon(
                         imageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight,
                         contentDescription = null,
-                        tint = TextMuted
+                        tint = TextFaint
                     )
                 }
 
@@ -1492,10 +1597,11 @@ private fun SettingsScreen(
             }
 
             // Run URnetwork as a cloud proxy instead of the VPN (P150): opens
-            // ur.io/app/proxies, where the HTTPS proxy is always on and SOCKS and
-            // WireGuard are available on Pro. Hidden for guests (no account). The
-            // title and note are the other apps' proxies row strings, so the entry
-            // reads the same on every platform.
+            // ur.io/app/proxies, where the HTTPS proxy is always on and the
+            // WireGuard, OpenVPN and SOCKS profiles are available on Pro. Hidden
+            // for guests (no account). "Use on a TV, console or router" (owner
+            // D7, 2026-12-15): the title and note are the other apps' proxies row
+            // strings, so the entry reads the same on every platform.
             if (showCloudProxyEntry) {
                 Spacer(modifier = Modifier.height(18.dp))
 
@@ -1509,9 +1615,9 @@ private fun SettingsScreen(
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Text(
-                            stringResource(id = R.string.use_wireguard_socks_https_proxy),
+                            stringResource(id = R.string.use_on_tv_console_router),
                             style = MaterialTheme.typography.bodyMedium,
-                            color = Color.White,
+                            color = TextPrimary,
                             modifier = Modifier.testTag("acceptance.cloud_proxy_entry")
                         )
 
@@ -1524,7 +1630,7 @@ private fun SettingsScreen(
                     }
 
                     Text(
-                        stringResource(id = R.string.use_wireguard_socks_https_proxy_note),
+                        stringResource(id = R.string.use_on_tv_console_router_note),
                         style = MaterialTheme.typography.bodySmall,
                         color = TextMuted
                     )
@@ -1544,7 +1650,7 @@ private fun SettingsScreen(
                 Text(
                     stringResource(id = R.string.receive_notifications),
                     style = MaterialTheme.typography.bodyMedium,
-                    color = Color.White
+                    color = TextPrimary
                 )
 
                 URSwitch(
@@ -1577,7 +1683,7 @@ private fun SettingsScreen(
                     Text(
                         stringResource(id = R.string.settings_trial_reminder),
                         style = MaterialTheme.typography.bodyMedium,
-                        color = Color.White
+                        color = TextPrimary
                     )
                     Text(
                         stringResource(id = R.string.settings_trial_reminder_description),
@@ -1613,7 +1719,7 @@ private fun SettingsScreen(
                 Text(
                     stringResource(id = R.string.reengage_reminders_setting_title),
                     style = MaterialTheme.typography.bodyMedium,
-                    color = Color.White,
+                    color = TextPrimary,
                     modifier = Modifier
                         .weight(1f)
                         .padding(end = 8.dp)
@@ -1633,34 +1739,58 @@ private fun SettingsScreen(
                 color = TextMuted
             )
 
-            Spacer(modifier = Modifier.height(32.dp))
+            Spacer(modifier = Modifier.height(12.dp))
 
-            // product updates is an account email preference — it flips a flag
-            // on the network account and collects nothing from the device
-            URTextInputLabel(text = stringResource(id = R.string.stay_in_touch))
-
+            // Data and plan alerts (DataPlanAlerts, owner D4): a
+            // notification when today's free data is nearly used, and when a
+            // year of Pro that will not renew is 14 days from its end. On
+            // unless turned off here; it never asks for the permission
+            // above, and the connect screen's banners show either way
             Row(
                 modifier = Modifier
                     .fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                Text(
-                    stringResource(id = R.string.send_product_updates),
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = Color.White
-                )
+                Column(modifier = Modifier.weight(1f)) {
+                    Text(
+                        stringResource(id = R.string.settings_data_plan_alerts),
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = TextPrimary
+                    )
+                    Text(
+                        stringResource(id = R.string.settings_data_plan_alerts_description),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = TextMuted
+                    )
+                }
+
+                Spacer(modifier = Modifier.width(16.dp))
 
                 URSwitch(
-                    checked = allowProductUpdates,
+                    checked = dataPlanAlerts,
                     toggle = {
-                        toggleAllowProductUpdates()
+                        toggleDataPlanAlerts()
                     },
                 )
             }
 
-            // the switch's 48 dp touch target fills the rest; 14 dp stays clear
-            // for the touch area of the 20 dp link button below
+            Spacer(modifier = Modifier.height(32.dp))
+
+            // product updates is an account email preference: a flag on the
+            // network account, and for a network with no email login the
+            // address they go to, which the user types and confirms. The
+            // earnings email under it is one too, drawn only for a network
+            // with an email login, where it goes
+            URTextInputLabel(text = stringResource(id = R.string.stay_in_touch))
+
+            productUpdatesRow()
+
+            earningsEmailRow()
+
+            // under the plain tick or the earnings email row, the switch's
+            // 48 dp touch target fills the rest; 14 dp stays clear for the
+            // touch area of the 20 dp link button below
             Spacer(modifier = Modifier.height(14.dp))
 
             // the feedback survey, in the five-tab shell, where the Support tab
@@ -1677,11 +1807,12 @@ private fun SettingsScreen(
                     Text(
                         stringResource(id = R.string.settings_rate_urnetwork),
                         style = MaterialTheme.typography.bodyMedium,
-                        color = Color.White
+                        color = TextPrimary
                     )
                     Icon(
                         Icons.AutoMirrored.Filled.KeyboardArrowRight,
                         contentDescription = null,
+                        tint = TextFaint,
                     )
                 }
 
@@ -1714,7 +1845,7 @@ private fun SettingsScreen(
                                 }
                             ),
                             style = MaterialTheme.typography.bodyMedium,
-                            color = Color.White
+                            color = TextPrimary
                         )
                         Spacer(modifier = Modifier.width(3.dp))
                         Text(
@@ -1775,7 +1906,7 @@ private fun SettingsScreen(
                             }
                         },
                         style = MaterialTheme.typography.bodyMedium,
-                        color = Color.White
+                        color = TextPrimary
                     )
 
                 }
@@ -1817,7 +1948,7 @@ private fun SettingsScreen(
                     ShownPlanName(
                         shownPlan = shownPlan,
                         retryPlan = retryPlan,
-                        style = MaterialTheme.typography.bodyMedium.copy(color = Color.White),
+                        style = MaterialTheme.typography.bodyMedium.copy(color = TextPrimary),
                     )
 
 
@@ -1826,7 +1957,7 @@ private fun SettingsScreen(
                             Column() {
 
                                 Text(
-                                    stringResource(id = R.string.unlock_supporter_tooltip),
+                                    stringResource(id = R.string.pro_benefits_tooltip),
                                     style = MaterialTheme.typography.bodySmall,
                                     color = BlueLight
                                 )
@@ -1940,6 +2071,7 @@ private fun SettingsScreen(
                 Icon(
                     Icons.AutoMirrored.Filled.KeyboardArrowRight,
                     contentDescription = null,
+                    tint = TextFaint,
                 )
             }
 
@@ -1959,6 +2091,7 @@ private fun SettingsScreen(
                 Icon(
                     Icons.AutoMirrored.Filled.KeyboardArrowRight,
                     contentDescription = null,
+                    tint = TextFaint,
                 )
             }
 
@@ -1995,13 +2128,14 @@ private fun SettingsScreen(
                     Text(
                         displayVersion(version),
                         style = MaterialTheme.typography.bodyMedium,
-                        color = Color.White
+                        color = TextPrimary
                     )
                 }
                 if (onOpenReleaseNotes != null) {
                     Icon(
                         Icons.AutoMirrored.Filled.KeyboardArrowRight,
                         contentDescription = null,
+                        tint = TextFaint,
                     )
                 }
             }
@@ -2042,6 +2176,7 @@ private fun SettingsScreen(
                 Icon(
                     Icons.AutoMirrored.Filled.KeyboardArrowRight,
                     contentDescription = null,
+                    tint = TextFaint,
                 )
             }
 
@@ -2064,7 +2199,7 @@ private fun SettingsScreen(
                 Text(
                     stringResource(id = R.string.claim_multiplier),
                     style = MaterialTheme.typography.bodyMedium,
-                    color = Color.White
+                    color = TextPrimary
                 )
 
                 if (isSeekerHolder) {
@@ -2111,7 +2246,7 @@ private fun SettingsScreen(
                 Text(
                     stringResource(id = R.string.learn_more_about_multiplier),
                     style = MaterialTheme.typography.bodyMedium,
-                    color = Color.White
+                    color = TextPrimary
                 )
 
                 IconButton(
@@ -2167,179 +2302,270 @@ private fun SettingsScreen(
                 },
             ) {
 
-                Surface(
+                // scrolls when the subscriptions' warning makes it taller than the screen
+                Column(
                     modifier = Modifier
-                        .wrapContentWidth()
-                        .wrapContentHeight(),
-                    shape = MaterialTheme.shapes.large,
-                    tonalElevation = AlertDialogDefaults.TonalElevation
+                        .verticalScroll(rememberScrollState())
+                        .padding(16.dp)
                 ) {
 
-                    Column(modifier = Modifier.padding(16.dp)) {
 
+                    Row {
+                        Text(
+                            stringResource(id = R.string.delete_account),
+                            style = MaterialTheme.typography.headlineMedium
+                        )
+                    }
+
+                    Spacer(modifier = Modifier.height(8.dp))
+
+                    Row {
+                        Text(
+                            stringResource(id = R.string.sorry_to_see_you_go),
+                            style = MaterialTheme.typography.bodyLarge
+                        )
+                    }
+
+                    Spacer(modifier = Modifier.height(4.dp))
+
+                    Row {
+                        Text(
+                            stringResource(id = R.string.are_you_sure_delete_account),
+                            style = MaterialTheme.typography.bodyLarge
+                        )
+                    }
+
+                    if (keyNeedsBackup) {
+                        Spacer(modifier = Modifier.height(8.dp))
 
                         Row {
                             Text(
-                                stringResource(id = R.string.delete_account),
-                                style = MaterialTheme.typography.headlineMedium
+                                stringResource(id = R.string.bittensor_key_delete_account_message_2),
+                                style = MaterialTheme.typography.bodyLarge
+                            )
+                        }
+                    }
+
+                    // the store subscriptions that will bill the network
+                    // again, before the confirmation
+                    DeleteAccountSubscriptionWarning(
+                        warning = deleteAccountWarning,
+                        openCancelPage = openSubscriptionCancelPage,
+                    )
+
+                    if (requiresTypedName) {
+                        Spacer(modifier = Modifier.height(12.dp))
+
+                        Row {
+                            Text(
+                                stringResource(
+                                    id = R.string.delete_account_type_network_name,
+                                    networkName ?: ""
+                                ),
+                                style = MaterialTheme.typography.bodyLarge
                             )
                         }
 
                         Spacer(modifier = Modifier.height(8.dp))
 
-                        Row {
-                            Text(
-                                stringResource(id = R.string.sorry_to_see_you_go),
-                                style = MaterialTheme.typography.bodyLarge
-                            )
-                        }
-
-                        Spacer(modifier = Modifier.height(4.dp))
-
-                        Row {
-                            Text(
-                                stringResource(id = R.string.are_you_sure_delete_account),
-                                style = MaterialTheme.typography.bodyLarge
-                            )
-                        }
-
-                        if (keyNeedsBackup) {
-                            Spacer(modifier = Modifier.height(8.dp))
-
-                            Row {
-                                Text(
-                                    stringResource(id = R.string.bittensor_key_delete_account_message_2),
-                                    style = MaterialTheme.typography.bodyLarge
-                                )
-                            }
-                        }
-
-                        if (requiresTypedName) {
-                            Spacer(modifier = Modifier.height(12.dp))
-
-                            Row {
-                                Text(
-                                    stringResource(
-                                        id = R.string.delete_account_type_network_name,
-                                        networkName ?: ""
-                                    ),
-                                    style = MaterialTheme.typography.bodyLarge
-                                )
-                            }
-
-                            Spacer(modifier = Modifier.height(8.dp))
-
-                            URTextInput(
-                                value = deleteConfirmText,
-                                onValueChange = { deleteConfirmText = it },
-                                label = null,
-                                placeholder = networkName ?: "",
-                                // network names are lowercase identifiers;
-                                // an auto-capitalised or auto-corrected
-                                // entry would never match
-                                keyboardOptions = KeyboardOptions(
-                                    capitalization = KeyboardCapitalization.None,
-                                    autoCorrectEnabled = false,
-                                    imeAction = ImeAction.Done
-                                ),
-                                enabled = !isDeletingAccount,
-                                modifier = Modifier.fillMaxWidth()
-                            )
-                        }
-
-                        Spacer(modifier = Modifier.height(16.dp))
-
-                        if (keyNeedsBackup) {
-                            URButton(
-                                onClick = {
-                                    setShowDeleteAccountDialog(false)
-                                    BittensorKeyScreenRequests.request()
-                                },
-                                enabled = !isDeletingAccount,
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .testTag("acceptance.account.delete.backUpFirst")
-                            ) { buttonTextStyle ->
-                                Text(
-                                    stringResource(id = R.string.bittensor_key_back_up_first),
-                                    style = buttonTextStyle
-                                )
-                            }
-
-                            Spacer(modifier = Modifier.height(8.dp))
-                        }
-
-                        Row(
-                            horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        URTextInput(
+                            value = deleteConfirmText,
+                            onValueChange = { deleteConfirmText = it },
+                            label = null,
+                            placeholder = networkName ?: "",
+                            // network names are lowercase identifiers;
+                            // an auto-capitalised or auto-corrected
+                            // entry would never match
+                            keyboardOptions = KeyboardOptions(
+                                capitalization = KeyboardCapitalization.None,
+                                autoCorrectEnabled = false,
+                                imeAction = ImeAction.Done
+                            ),
+                            enabled = !isDeletingAccount,
                             modifier = Modifier.fillMaxWidth()
-                        ) {
-                            URButton(
-                                onClick = {
-                                    setShowDeleteAccountDialog(false)
-                                },
-                                style = ButtonStyle.OUTLINE,
-                                modifier = Modifier.weight(1f)
-                            ) { buttonTextStyle ->
-                                Text(
-                                    stringResource(id = R.string.cancel),
-                                    style = buttonTextStyle
-                                )
-                            }
+                        )
+                    }
 
-                            URButton(
-                                onClick = {
+                    Spacer(modifier = Modifier.height(16.dp))
 
-                                    deleteAccount(
-                                        { signedOutDevice ->
-                                            setShowDeleteAccountDialog(false)
-
-                                            // the network is gone, and so is its payout key
-                                            // on this device, with its reminder
-                                            BittensorKeySignOut.forgetNetwork(context, deletedNetworkId)
-
-                                            // only the deleted account signs out: by the
-                                            // server's answer it may be signed out already,
-                                            // and the next account signed in
-                                            if (application?.logout(signedOutDevice) == true) {
-                                                val intent = Intent(context, LoginActivity::class.java)
-                                                context.startActivity(intent)
-
-                                                (context as? Activity)?.finish()
-                                            }
-
-                                        },
-                                        { failed ->
-                                            // the account still exists: stay signed in, say why
-                                            setShowDeleteAccountDialog(false)
-                                            val message = DeleteAccountOutcome.failureMessage(deleteAccountFailedText, failed)
-                                            deleteAccountScope.launch {
-                                                snackbarHostState.showSnackbar(
-                                                    message = message,
-                                                    withDismissAction = true,
-                                                    duration = SnackbarDuration.Indefinite
-                                                )
-                                            }
-                                        }
-                                    )
-                                },
-                                style = ButtonStyle.WARNING,
-                                enabled = deleteConfirmed && !isDeletingAccount,
-                                isProcessing = isDeletingAccount,
-                                modifier = Modifier.weight(1f)
-                            ) { buttonTextStyle ->
-                                Text(
-                                    stringResource(id = R.string.delete_account),
-                                    style = buttonTextStyle
-                                )
-                            }
+                    if (keyNeedsBackup) {
+                        URButton(
+                            onClick = {
+                                setShowDeleteAccountDialog(false)
+                                BittensorKeyScreenRequests.request()
+                            },
+                            enabled = !isDeletingAccount,
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .testTag("acceptance.account.delete.backUpFirst")
+                        ) { buttonTextStyle ->
+                            Text(
+                                stringResource(id = R.string.bittensor_key_back_up_first),
+                                style = buttonTextStyle
+                            )
                         }
 
+                        Spacer(modifier = Modifier.height(8.dp))
                     }
+
+                    Row(
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        modifier = Modifier.fillMaxWidth()
+                    ) {
+                        URButton(
+                            onClick = {
+                                setShowDeleteAccountDialog(false)
+                            },
+                            style = ButtonStyle.OUTLINE,
+                            modifier = Modifier.weight(1f)
+                        ) { buttonTextStyle ->
+                            Text(
+                                stringResource(id = R.string.cancel),
+                                style = buttonTextStyle
+                            )
+                        }
+
+                        URButton(
+                            onClick = {
+
+                                deleteAccount(
+                                    { signedOutDevice ->
+                                        setShowDeleteAccountDialog(false)
+
+                                        // the network is gone, and so is its payout key
+                                        // on this device, with its reminder
+                                        BittensorKeySignOut.forgetNetwork(context, deletedNetworkId)
+
+                                        // only the deleted account signs out: by the
+                                        // server's answer it may be signed out already,
+                                        // and the next account signed in
+                                        if (application?.logout(signedOutDevice) == true) {
+                                            val intent = Intent(context, LoginActivity::class.java)
+                                            context.startActivity(intent)
+
+                                            (context as? Activity)?.finish()
+                                        }
+
+                                    },
+                                    { failed ->
+                                        // the account still exists: stay signed in, say why
+                                        setShowDeleteAccountDialog(false)
+                                        val message = DeleteAccountOutcome.failureMessage(deleteAccountFailedText, failed)
+                                        deleteAccountScope.launch {
+                                            snackbarHostState.showSnackbar(
+                                                message = message,
+                                                withDismissAction = true,
+                                                duration = SnackbarDuration.Indefinite
+                                            )
+                                        }
+                                    }
+                                )
+                            },
+                            style = ButtonStyle.WARNING,
+                            // waits while the sdk checks the subscriptions
+                            enabled = deleteConfirmed && !isDeletingAccount && !deleteAccountWarning.checking,
+                            isProcessing = isDeletingAccount,
+                            modifier = Modifier.weight(1f)
+                        ) { buttonTextStyle ->
+                            Text(
+                                stringResource(id = R.string.delete_account),
+                                style = buttonTextStyle
+                            )
+                        }
+                    }
+
                 }
 
             }
         }
 
+    }
+}
+
+/**
+ * The delete dialog's warning about store subscriptions that will bill the
+ * network again, the sdk's (DeleteAccountWarning): "checking" while the
+ * delete button waits, the general caution when the check failed, and for
+ * each subscription when it renews, whether deleting the account cancels it,
+ * and its Cancel subscription link to the page the controller gives (a
+ * Stripe billing portal is made on tap).
+ */
+@Composable
+private fun DeleteAccountSubscriptionWarning(
+    warning: DeleteAccountWarning,
+    openCancelPage: (store: String, onPage: (String?) -> Unit) -> Unit,
+) {
+    val uriHandler = LocalUriHandler.current
+    val locale = LocalConfiguration.current.locales[0]
+    // the store whose page is on its way, and a page that did not open
+    var openingStore by remember { mutableStateOf<String?>(null) }
+    var openFailed by remember { mutableStateOf(false) }
+
+    if (warning.checking) {
+        Spacer(modifier = Modifier.height(8.dp))
+        Text(
+            stringResource(id = R.string.delete_account_subscriptions_checking),
+            style = MaterialTheme.typography.bodyMedium,
+            color = TextMuted
+        )
+        return
+    }
+    if (warning.checkFailed) {
+        Spacer(modifier = Modifier.height(8.dp))
+        Text(
+            stringResource(id = R.string.delete_account_subscriptions_check_failed),
+            style = MaterialTheme.typography.bodyMedium,
+            color = TextDanger
+        )
+        return
+    }
+    if (!warning.showWarning) {
+        return
+    }
+    warning.subscriptions.forEach { subscription ->
+        val date = remember(subscription.periodEndTime, locale) {
+            if (0 < subscription.periodEndTime) {
+                SubscriptionStateText.date(subscription.periodEndTime, locale, TimeZone.getDefault())
+            } else {
+                "—"
+            }
+        }
+        Spacer(modifier = Modifier.height(12.dp))
+        Text(
+            stringResource(id = subscription.lineRes, date),
+            style = MaterialTheme.typography.bodyLarge
+        )
+        Spacer(modifier = Modifier.height(4.dp))
+        Text(
+            stringResource(id = subscription.effectRes),
+            style = MaterialTheme.typography.bodyMedium,
+            color = if (subscription.deletionCancels) TextMuted else TextDanger
+        )
+        TextButton(
+            onClick = {
+                openingStore = subscription.store
+                openFailed = false
+                openCancelPage(subscription.store) { url ->
+                    openingStore = null
+                    if (url == null) {
+                        openFailed = true
+                    } else {
+                        runCatching { uriHandler.openUri(url) }.onFailure { openFailed = true }
+                    }
+                }
+            },
+            enabled = openingStore == null,
+            contentPadding = PaddingValues(horizontal = 0.dp, vertical = 4.dp),
+        ) {
+            Text(stringResource(id = R.string.site_sub_cancel))
+        }
+    }
+    if (openFailed) {
+        Text(
+            stringResource(id = R.string.subscription_portal_open_failed),
+            style = MaterialTheme.typography.bodyMedium,
+            color = TextDanger
+        )
     }
 }
 
@@ -2356,8 +2582,15 @@ private fun SettingsScreenPreview() {
             notificationsAllowed = true,
             notificationsPermanentlyDenied = false,
             requestAllowNotifications = {},
-            allowProductUpdates = true,
-            toggleAllowProductUpdates = {},
+            productUpdatesRow = {
+                ProductUpdatesRow(
+                    state = ProductUpdatesRowState(showsEmail = true),
+                    errorCode = "",
+                    updating = false,
+                    onCheckedChange = { _, _ -> },
+                    onResend = {},
+                )
+            },
             provideControlMode = ProvideControlMode.AUTO,
             setProvideControlMode = {},
             showDeleteAccountDialog = false,
@@ -2433,8 +2666,6 @@ private fun SettingsScreenSupporterPreview() {
             notificationsAllowed = true,
             notificationsPermanentlyDenied = false,
             requestAllowNotifications = {},
-            allowProductUpdates = true,
-            toggleAllowProductUpdates = {},
             provideControlMode = ProvideControlMode.AUTO,
             setProvideControlMode = {},
             showDeleteAccountDialog = false,
@@ -2478,8 +2709,6 @@ private fun SettingsScreenNotificationsDisabledPreview() {
             notificationsAllowed = false,
             notificationsPermanentlyDenied = true,
             requestAllowNotifications = {},
-            allowProductUpdates = true,
-            toggleAllowProductUpdates = {},
             provideControlMode = ProvideControlMode.AUTO,
             setProvideControlMode = {},
             showDeleteAccountDialog = false,
@@ -2523,8 +2752,6 @@ private fun SettingsScreenNotificationsAllowedPreview() {
             notificationsAllowed = false,
             notificationsPermanentlyDenied = false,
             requestAllowNotifications = {},
-            allowProductUpdates = false,
-            toggleAllowProductUpdates = {},
             provideControlMode = ProvideControlMode.AUTO,
             setProvideControlMode = {},
             showDeleteAccountDialog = false,
@@ -2568,8 +2795,6 @@ private fun SettingsScreenDeleteAccountDialogPreview() {
             notificationsAllowed = false,
             notificationsPermanentlyDenied = false,
             requestAllowNotifications = {},
-            allowProductUpdates = false,
-            toggleAllowProductUpdates = {},
             provideControlMode = ProvideControlMode.AUTO,
             setProvideControlMode = {},
             networkName = "ur_network",
@@ -2602,7 +2827,22 @@ private fun SettingsScreenDeleteAccountDialogPreview() {
     }
 }
 
-private enum class SeedphraseAction { GENERATE, REGENERATE }
+// SHOW: Show recovery phrase, which regenerates (owner decision 10)
+private enum class SeedphraseAction { GENERATE, REGENERATE, SHOW }
+
+/** The recovery phrase dialog's line in this app's words, never a call's own text. */
+internal fun seedphraseLineText(context: Context, line: SeedphraseLine): String = when (line) {
+    // the server's refusal
+    is SeedphraseLine.Words -> line.text
+    SeedphraseLine.GenerateFailed -> context.getString(R.string.seedphrase_generate_failed)
+    SeedphraseLine.RegenerateFailed -> context.getString(R.string.seedphrase_regenerate_failed)
+    SeedphraseLine.NoApi -> context.getString(R.string.seedphrase_unable_to_connect)
+    SeedphraseLine.RegenerateOutcomeUnknown -> context.getString(R.string.seedphrase_regenerate_outcome_unknown)
+    SeedphraseLine.GenerateMade -> context.getString(R.string.seedphrase_generate_outcome_made)
+    SeedphraseLine.GenerateOutcomeUnknown -> context.getString(R.string.seedphrase_generate_outcome_unknown)
+    SeedphraseLine.Busy -> context.getString(R.string.api_error_busy)
+    SeedphraseLine.SignInAgain -> context.getString(R.string.api_error_sign_in_again)
+}
 
 @Composable
 private fun SidecarSettingsRow(@androidx.annotation.StringRes title: Int, onClick: () -> Unit) {
@@ -2613,6 +2853,6 @@ private fun SidecarSettingsRow(@androidx.annotation.StringRes title: Int, onClic
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Text(stringResource(title), style = MaterialTheme.typography.bodyMedium, modifier = Modifier.weight(1f))
-        Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, contentDescription = null, tint = TextMuted)
+        Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, contentDescription = null, tint = TextFaint)
     }
 }

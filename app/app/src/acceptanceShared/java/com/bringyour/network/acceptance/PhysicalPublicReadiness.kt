@@ -26,7 +26,11 @@ internal class PhysicalPublicWindowSnapshot(
     }
 }
 
-/** Current SDK window evidence, bracketed around the live-provider read. */
+/**
+ * Current SDK window evidence, bracketed around the live-provider read.
+ * [vpnRequestStart] is the app's consent-pending flag (MainApplication
+ * .vpnRequestStart): it asked Android for VPN consent and has not started.
+ */
 internal data class PhysicalPublicRouteState(
     val controllerConnected: Boolean,
     val connectEnabled: Boolean,
@@ -38,9 +42,44 @@ internal data class PhysicalPublicRouteState(
     val providers: List<PhysicalProviderEvidence>,
     val windowBefore: PhysicalPublicWindowSnapshot? = null,
     val windowAfter: PhysicalPublicWindowSnapshot? = null,
+    val vpnRequestStart: Boolean = false,
 )
 
-/** Last successful route read only; no provider identities, list aliases, or history. */
+/**
+ * The six conditions of public readiness, in their wire order. The wait is
+ * ready only when every one holds in one observation; a timeout names those
+ * that held in none ([PhysicalPublicReadinessSnapshot.neverTrue]).
+ */
+internal enum class PhysicalPublicReadinessCondition(val wireValue: String) {
+    CONNECTED("connected"),
+    TUNNEL_STARTED("tunnel-started"),
+    GENERATION("generation"),
+    MIN_PROVIDERS("min-providers"),
+    NOT_FAILED("not-failed"),
+    US_PROVIDERS("us-providers"),
+}
+
+/** The conditions one route read satisfies. */
+internal fun physicalPublicReadinessConditions(
+    state: PhysicalPublicRouteState,
+    expectedConnectionGeneration: Long,
+    usProvidersValid: Boolean,
+): Set<PhysicalPublicReadinessCondition> = buildSet {
+    if (state.controllerConnected && state.connectEnabled) add(PhysicalPublicReadinessCondition.CONNECTED)
+    if (state.tunnelStarted) add(PhysicalPublicReadinessCondition.TUNNEL_STARTED)
+    if (state.generationBefore == expectedConnectionGeneration && state.generationAfter == expectedConnectionGeneration) {
+        add(PhysicalPublicReadinessCondition.GENERATION)
+    }
+    if (state.minSatisfied) add(PhysicalPublicReadinessCondition.MIN_PROVIDERS)
+    if (!state.failed) add(PhysicalPublicReadinessCondition.NOT_FAILED)
+    if (usProvidersValid) add(PhysicalPublicReadinessCondition.US_PROVIDERS)
+}
+
+/**
+ * Last successful route read only; no provider identities, list aliases, or
+ * history. [neverTrue] is the one summary across the wait's observations: the
+ * readiness conditions that held in none of them, in wire order.
+ */
 internal data class PhysicalPublicReadinessSnapshot(
     val observationIndex: Long,
     val elapsedMillis: Long,
@@ -56,6 +95,8 @@ internal data class PhysicalPublicReadinessSnapshot(
     val usProvidersValid: Boolean,
     val windowBefore: PhysicalPublicWindowSnapshot? = null,
     val windowAfter: PhysicalPublicWindowSnapshot? = null,
+    val vpnRequestStart: Boolean = false,
+    val neverTrue: List<PhysicalPublicReadinessCondition> = emptyList(),
 ) {
     fun statusFields(): Map<String, Any> = buildMap {
         put("observationIndex", observationIndex)
@@ -70,6 +111,8 @@ internal data class PhysicalPublicReadinessSnapshot(
         put("failed", failed)
         put("providerCount", providerCount)
         put("usProvidersValid", usProvidersValid)
+        put("vpnRequestStart", vpnRequestStart)
+        put("neverTrue", neverTrue.map { it.wireValue })
         windowBefore?.let { put("windowBefore", it.statusFields()) }
         windowAfter?.let { put("windowAfter", it.statusFields()) }
     }
@@ -95,6 +138,8 @@ internal fun <T> runPhysicalPublicEgress(
     var lastError: Throwable? = null
     var lastObservation: PhysicalPublicReadinessSnapshot? = null
     var observations = 0L
+    // the conditions that held in at least one observation of this wait
+    val everTrue = mutableSetOf<PhysicalPublicReadinessCondition>()
     fun checkCanceled() {
         if (canceled()) throw InterruptedException("public startup canceled")
     }
@@ -107,6 +152,8 @@ internal fun <T> runPhysicalPublicEgress(
         val ready = try {
             val state = routeState()
             val usProvidersValid = physicalLiveCountry(state.providers) == "US"
+            val conditions = physicalPublicReadinessConditions(state, expectedConnectionGeneration, usProvidersValid)
+            everTrue += conditions
             lastObservation = PhysicalPublicReadinessSnapshot(
                 observationIndex = ++observations,
                 elapsedMillis = nowMillis() - startedAt,
@@ -122,12 +169,10 @@ internal fun <T> runPhysicalPublicEgress(
                 usProvidersValid = usProvidersValid,
                 windowBefore = state.windowBefore,
                 windowAfter = state.windowAfter,
+                vpnRequestStart = state.vpnRequestStart,
+                neverTrue = PhysicalPublicReadinessCondition.entries.filter { it !in everTrue },
             )
-            state.controllerConnected && state.connectEnabled && state.tunnelStarted &&
-                state.generationBefore == expectedConnectionGeneration &&
-                state.generationAfter == expectedConnectionGeneration &&
-                state.minSatisfied && !state.failed &&
-                usProvidersValid
+            conditions.size == PhysicalPublicReadinessCondition.entries.size
         } catch (error: InterruptedException) {
             throw error
         } catch (error: Exception) {

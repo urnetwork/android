@@ -60,12 +60,13 @@ import com.bringyour.network.R
 import com.bringyour.network.ui.components.URSwitch
 import com.bringyour.network.ui.components.keyboardScrollable
 import com.bringyour.network.ui.indexedLazyListKey
-import com.bringyour.network.ui.theme.Green500
+import com.bringyour.network.ui.theme.GreenStrong
 import com.bringyour.network.ui.theme.HeadingLargeCondensed
 import com.bringyour.network.ui.theme.MainBorderBase
 import com.bringyour.network.ui.theme.MainTintedBackgroundBase
 import com.bringyour.network.ui.theme.TextFaint
 import com.bringyour.network.ui.theme.TextMuted
+import com.bringyour.network.ui.theme.TextPrimary
 import com.bringyour.sdk.Sdk
 import kotlinx.coroutines.flow.distinctUntilChanged
 
@@ -402,7 +403,7 @@ internal fun PointsHeader(
                         ownName,
                         style = MaterialTheme.typography.bodyLarge,
                         fontWeight = FontWeight.Bold,
-                        color = Color.White,
+                        color = TextPrimary,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
                         modifier = Modifier.weight(1f)
@@ -489,7 +490,7 @@ internal fun PointsHeader(
                     Text(
                         stringResource(id = R.string.show_on_points_leaderboard),
                         style = MaterialTheme.typography.bodyLarge,
-                        color = Color.White,
+                        color = TextPrimary,
                         modifier = Modifier.weight(1f)
                     )
 
@@ -542,13 +543,13 @@ private fun PointsStatTile(
         Text(
             value,
             style = HeadingLargeCondensed,
-            color = Color.White,
+            color = TextPrimary,
             maxLines = 1,
         )
         Box(
             modifier = Modifier
                 .background(
-                    color = if (emphasized) Green500.copy(alpha = 0.18f) else MainBorderBase,
+                    color = if (emphasized) GreenStrong.copy(alpha = 0.18f) else MainBorderBase,
                     shape = RoundedCornerShape(6.dp)
                 )
                 .padding(horizontal = 8.dp, vertical = 2.dp)
@@ -557,7 +558,7 @@ private fun PointsStatTile(
                 rank,
                 style = MaterialTheme.typography.bodySmall,
                 fontWeight = FontWeight.Bold,
-                color = if (emphasized) Green500 else TextMuted
+                color = if (emphasized) GreenStrong else TextMuted
             )
         }
     }
@@ -618,9 +619,9 @@ private fun PointsRow(
     }
 
     val nameColor = when {
-        isNetworkRow -> Green500
+        isNetworkRow -> GreenStrong
         row.anonymous -> TextMuted
-        else -> Color.White
+        else -> TextPrimary
     }
 
     Row(
@@ -633,7 +634,7 @@ private fun PointsRow(
             rank,
             style = MaterialTheme.typography.bodyLarge,
             fontWeight = if (isNetworkRow) FontWeight.ExtraBold else FontWeight.Normal,
-            color = if (isNetworkRow) Green500 else TextMuted,
+            color = if (isNetworkRow) GreenStrong else TextMuted,
             modifier = Modifier.width(56.dp),
             textAlign = TextAlign.Start,
             maxLines = 1,
@@ -702,8 +703,8 @@ private fun PointsRowValue(
         style = if (emphasized) MaterialTheme.typography.bodyLarge else MaterialTheme.typography.bodySmall,
         fontWeight = if (isNetworkRow || emphasized) FontWeight.ExtraBold else FontWeight.Normal,
         color = when {
-            isNetworkRow -> Green500
-            emphasized -> Color.White
+            isNetworkRow -> GreenStrong
+            emphasized -> TextPrimary
             else -> TextFaint
         },
         modifier = Modifier.width(width),

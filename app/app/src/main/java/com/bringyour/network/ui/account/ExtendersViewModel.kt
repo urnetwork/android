@@ -17,7 +17,6 @@ import com.bringyour.network.utils.sdkStringListToList
 import com.bringyour.sdk.DeviceLocal
 import com.bringyour.sdk.ExtenderSettings
 import com.bringyour.sdk.ExtenderViewController
-import com.bringyour.sdk.NetExtender
 import com.bringyour.sdk.NetworkSpace
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.launch
@@ -28,11 +27,11 @@ import javax.inject.Inject
  * three edited settings of the space, the legacy private extender behind the
  * advanced expander, the share and import payloads, and the reset.
  *
- * Everything but the private extender goes through the sdk's
- * `ExtenderViewController`, which is one implementation of the payload and
- * the settings write for every app. The private extender is a network space
- * value with no controller of its own, so it takes the space manager's update
- * path, as the network server selector does.
+ * Everything goes through the sdk's `ExtenderViewController`, which is one
+ * implementation of the payload, the settings write and the private
+ * extender's save for every app. The private extender is a network space
+ * value, and its form shows without a device too, so with no controller open
+ * it is read and saved on the space by the same sdk rule.
  */
 @HiltViewModel
 class ExtendersViewModel @Inject constructor(
@@ -54,10 +53,11 @@ class ExtendersViewModel @Inject constructor(
             controllerOwner.controller?.let { settingsUi(it.settings) }
 
         override fun readPrivateExtender(): ExtenderPrivateUi {
-            val netExtender = networkSpace()?.netExtender
+            val privateExtender = controllerOwner.controller?.privateExtender
+                ?: networkSpace()?.privateExtender
             return ExtenderPrivateUi(
-                ip = netExtender?.ip ?: "",
-                secret = netExtender?.secret ?: "",
+                ip = privateExtender?.ip ?: "",
+                secret = privateExtender?.secret ?: "",
             )
         }
 
@@ -137,32 +137,19 @@ class ExtendersViewModel @Inject constructor(
     }
 
     /**
-     * Saves the legacy private extender, which overrides discovery outright.
-     * A blank address clears it and hands discovery back.
+     * Saves the legacy private extender, which overrides discovery outright,
+     * through the sdk's one rule (ExtenderViewController.setPrivateExtender,
+     * NetworkSpace.setPrivateExtender with no controller): both fields
+     * trimmed, a blank address clears it and hands discovery back, and a save
+     * that changes nothing writes nothing. False with no space to save on.
      */
     fun savePrivateExtender(ip: String, secret: String): Boolean {
-        val space = networkSpace() ?: return false
-        val manager = networkSpaceManagerProvider.getNetworkSpaceManager() ?: return false
-        val key = space.key ?: return false
-        val trimmedIp = ip.trim()
-        val trimmedSecret = secret.trim()
-        try {
-            manager.updateNetworkSpace(key) { values ->
-                // the callback mutates a copy of the space's current values,
-                // so nothing else -- the extender settings above included --
-                // has to be restated here.
-                //
-                // a cleared extender is written as an empty address rather
-                // than a missing block: the sdk reads an unparsable address as
-                // no custom extender, which is exactly "cleared", and an
-                // always-present block keeps this off the binding's null path.
-                values.netExtender = NetExtender().apply {
-                    this.ip = trimmedIp
-                    this.secret = trimmedSecret
-                }
-            }
-        } catch (e: Exception) {
-            return false
+        val vc = controllerOwner.controller
+        if (vc != null) {
+            vc.setPrivateExtender(ip, secret)
+        } else {
+            val space = networkSpace() ?: return false
+            space.setPrivateExtender(ip, secret)
         }
         form.reloadPrivateExtender()
         return true

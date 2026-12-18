@@ -415,8 +415,13 @@ func TestBittensorKeyConfirmationsAsDrawn(t *testing.T) {
 	main := bittensorKeyBlock(t, screen, "private fun BittensorKeyMainContent(")
 	bittensorKeyContainsAll(t, "the Key screen", main, "style = ButtonStyle.WARNING,", "if (screen.offersKeep) {", "if (!screen.offersRetry) {")
 	button := bittensorKeyRead(t, bittensorKeySourceRoot+"/ui/components/URButton.kt")
-	if !strings.Contains(button, "ButtonStyle.DESTRUCTIVE -> ButtonDefaults.buttonColors(\n            containerColor = Red,\n            contentColor = Black,") {
+	// coral with dark ink in both themes (ui/theme/Color.kt: CoralFill, InkOnBright)
+	if !strings.Contains(button, "ButtonStyle.DESTRUCTIVE -> ButtonDefaults.buttonColors(\n            containerColor = CoralFill,\n            contentColor = InkOnBright,") {
 		t.Error("the destructive button is not coral with dark text")
+	}
+	theme := bittensorKeyRead(t, bittensorKeySourceRoot+"/ui/theme/Color.kt")
+	if !strings.Contains(theme, "val CoralFill = Red400\n") || !strings.Contains(theme, "val InkOnBright = Color(0xFF101010)\n") {
+		t.Error("the destructive button's coral or dark ink changed")
 	}
 }
 
@@ -441,9 +446,22 @@ func TestBittensorKeyCardLeadsAndBackUpFirstOpensTheKey(t *testing.T) {
 		// a key replaces the payout wallet only behind its warning
 		"if (pendingReplacement != null) {\n        BittensorKeyReplaceDialog(",
 	)
-	nav := bittensorKeyRead(t, bittensorKeySourceRoot+"/ui/MainNavHost.kt")
+	// The reminder goes through the same shell dispatcher under both tab sets.
+	tabs := bittensorKeyCode(bittensorKeyRead(t, bittensorKeySourceRoot+"/ui/shell/TopLevelTabs.kt"))
+	landing := bittensorKeyBlock(t, tabs, "fun linkLanding(")
+	keyRoute := bittensorKeyBlock(t, landing, "if (route == QuickConnectActivity.ROUTE_EARNINGS_KEY) {")
+	bittensorKeyContainsAll(t, "the reminder route", keyRoute, "return LinkLanding.EarningsKey")
+	nav := bittensorKeyCode(bittensorKeyRead(t, bittensorKeySourceRoot+"/ui/MainNavHost.kt"))
+	widget := bittensorKeyBlock(t, nav, "LaunchedEffect(widgetRoute) {")
+	bittensorKeyContainsAll(t, "the widget route", widget,
+		"val route = widgetRoute ?: return@LaunchedEffect",
+		"openLinkLanding(linkLanding(route, gateOpen = sidecarShell))",
+	)
+	dispatch := bittensorKeyBlock(t, nav, "val openLinkLanding:")
+	bittensorKeyContainsAll(t, "the key landing", dispatch,
+		"LinkLanding.EarningsKey -> BittensorKeyScreenRequests.request()",
+	)
 	bittensorKeyContainsAll(t, "the nav host", nav,
-		"if (route == com.bringyour.network.QuickConnectActivity.ROUTE_EARNINGS_KEY) {\n            // the payout key's reminder, tapped: Earnings with its Key screen\n            BittensorKeyScreenRequests.request()",
 		"val pendingKeyScreenNavigation by BittensorKeyScreenRequests.navigation.collectAsState()",
 		"isGuest = isGuestNetwork,",
 	)

@@ -31,7 +31,6 @@ import androidx.compose.material.icons.automirrored.filled.KeyboardArrowLeft
 import androidx.compose.material.icons.automirrored.filled.Logout
 import androidx.compose.material.icons.filled.KeyboardArrowDown
 import androidx.compose.material.icons.filled.KeyboardArrowUp
-import androidx.compose.material3.AlertDialogDefaults
 import androidx.compose.material3.CenterAlignedTopAppBar
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -40,7 +39,6 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBarDefaults
@@ -92,12 +90,16 @@ import com.bringyour.network.ui.components.URInlineErrorText
 import com.bringyour.network.ui.components.expandableRow
 import com.bringyour.network.ui.components.focusRing
 import com.bringyour.network.ui.components.tabletReadableColumn
-import com.bringyour.network.ui.theme.Black
+import com.bringyour.network.ui.theme.FaintMark
 import com.bringyour.network.ui.theme.BlueMedium
 import com.bringyour.network.ui.theme.Red
-import com.bringyour.network.ui.theme.TextFaint
 import com.bringyour.network.ui.theme.TextMuted
 import com.bringyour.network.ui.theme.TopBarTitleTextStyle
+import com.bringyour.network.ui.theme.PageBackground
+import com.bringyour.network.ui.theme.OnAccent
+import com.bringyour.network.ui.theme.TextPrimary
+import com.bringyour.network.ui.theme.themedDataColor
+import com.bringyour.network.ui.theme.TextFaint
 import com.bringyour.network.ui.wallet.BittensorKeySignOut
 import com.bringyour.network.utils.relativeTime
 import com.bringyour.sdk.Sdk
@@ -215,11 +217,11 @@ private fun SessionsContent(
                     }
                 },
                 colors = TopAppBarDefaults.topAppBarColors(
-                    containerColor = Black
+                    containerColor = PageBackground
                 ),
             )
         },
-        containerColor = Black
+        containerColor = PageBackground
     ) { innerPadding ->
 
         PullToRefreshBox(
@@ -256,7 +258,7 @@ private fun SessionsContent(
                         ) {
                             CircularProgressIndicator(
                                 color = TextMuted,
-                                trackColor = TextFaint,
+                                trackColor = FaintMark,
                             )
                         }
                     }
@@ -436,7 +438,7 @@ private fun SessionGroupHeader(
             Text(
                 sessionGroupHeader(group, text),
                 style = MaterialTheme.typography.bodyLarge,
-                color = Color.White,
+                color = TextPrimary,
                 modifier = Modifier.weight(1f),
             )
             Icon(
@@ -446,7 +448,7 @@ private fun SessionGroupHeader(
                     Icons.Filled.KeyboardArrowDown
                 },
                 contentDescription = null,
-                tint = TextMuted,
+                tint = TextFaint,
             )
         }
         HorizontalDivider()
@@ -504,9 +506,12 @@ private fun SessionRow(
             Toast.makeText(context, R.string.copied, Toast.LENGTH_SHORT).show()
         }
     }
-    val circleColor = remember(row.countryCode) {
-        Color(sessionCountryArgb(row.countryCode) { Sdk.getColorHex(it) })
-    }
+    // the sdk's color, as the theme draws it (themedDataColor), read where it draws
+    val circleColor = themedDataColor(
+        remember(row.countryCode) {
+            Color(sessionCountryArgb(row.countryCode) { Sdk.getColorHex(it) })
+        }
+    )
 
     SwipeToRevealRow(
         onAction = onSignOut,
@@ -554,7 +559,7 @@ private fun SessionRow(
                 Icon(
                     painterResource(id = row.device.iconRes),
                     contentDescription = null,
-                    tint = Color.White,
+                    tint = OnAccent,
                     modifier = Modifier.size(20.dp)
                 )
             }
@@ -581,7 +586,7 @@ private fun SessionRow(
                         CircularProgressIndicator(
                             modifier = Modifier.size(12.dp),
                             color = TextMuted,
-                            trackColor = TextFaint,
+                            trackColor = FaintMark,
                             strokeWidth = 2.dp
                         )
                         Spacer(modifier = Modifier.width(6.dp))
@@ -617,7 +622,7 @@ private fun SessionDeviceLine(device: String, current: Boolean) {
         Text(
             device,
             style = MaterialTheme.typography.bodyLarge,
-            color = Color.White
+            color = TextPrimary
         )
         if (current) {
             Text(
@@ -699,59 +704,54 @@ private fun SessionsConfirmDialog(
     FoldSafeBasicAlertDialog(
         onDismissRequest = onDismiss,
     ) {
-        Surface(
-            shape = MaterialTheme.shapes.large,
-            tonalElevation = AlertDialogDefaults.TonalElevation
-        ) {
-            Column(modifier = Modifier.padding(16.dp)) {
+        Column(modifier = Modifier.padding(16.dp)) {
 
-                Text(
-                    title,
-                    style = MaterialTheme.typography.headlineSmall
-                )
+            Text(
+                title,
+                style = MaterialTheme.typography.headlineSmall
+            )
 
-                Spacer(modifier = Modifier.height(8.dp))
+            Spacer(modifier = Modifier.height(8.dp))
 
-                Text(
-                    body,
-                    style = MaterialTheme.typography.bodyLarge
-                )
+            Text(
+                body,
+                style = MaterialTheme.typography.bodyLarge
+            )
 
-                Spacer(modifier = Modifier.height(16.dp))
+            Spacer(modifier = Modifier.height(16.dp))
 
-                Row(
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                    modifier = Modifier.fillMaxWidth()
-                ) {
-                    URButton(
-                        onClick = onDismiss,
-                        style = ButtonStyle.OUTLINE,
-                        modifier = Modifier
-                            .weight(1f)
-                            .focusRequester(cancelFocus)
-                    ) { buttonTextStyle ->
-                        Text(
-                            stringResource(id = R.string.cancel),
-                            style = buttonTextStyle
-                        )
-                    }
-
-                    URButton(
-                        onClick = onConfirm,
-                        style = ButtonStyle.WARNING,
-                        modifier = Modifier.weight(1f)
-                    ) { buttonTextStyle ->
-                        Text(
-                            stringResource(id = R.string.sign_out),
-                            style = buttonTextStyle
-                        )
-                    }
+            Row(
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                URButton(
+                    onClick = onDismiss,
+                    style = ButtonStyle.OUTLINE,
+                    modifier = Modifier
+                        .weight(1f)
+                        .focusRequester(cancelFocus)
+                ) { buttonTextStyle ->
+                    Text(
+                        stringResource(id = R.string.cancel),
+                        style = buttonTextStyle
+                    )
                 }
 
-                // in the dialog's own composition, once Cancel is attached
-                LaunchedEffect(Unit) {
-                    cancelFocus.requestFocus()
+                URButton(
+                    onClick = onConfirm,
+                    style = ButtonStyle.WARNING,
+                    modifier = Modifier.weight(1f)
+                ) { buttonTextStyle ->
+                    Text(
+                        stringResource(id = R.string.sign_out),
+                        style = buttonTextStyle
+                    )
                 }
+            }
+
+            // in the dialog's own composition, once Cancel is attached
+            LaunchedEffect(Unit) {
+                cancelFocus.requestFocus()
             }
         }
     }

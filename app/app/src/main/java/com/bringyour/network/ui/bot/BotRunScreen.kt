@@ -82,17 +82,17 @@ import com.bringyour.network.ui.bot.limit.planLimitActions
 import com.bringyour.network.ui.components.FoldSafeModalBottomSheet
 import com.bringyour.network.ui.components.tabletReadableColumn
 import com.bringyour.network.ui.theme.Amber
-import com.bringyour.network.ui.theme.Black
 import com.bringyour.network.ui.theme.BlueMedium
 import com.bringyour.network.ui.theme.MainBorderBase
-import com.bringyour.network.ui.theme.OffBlack
-import com.bringyour.network.ui.theme.OffWhite
 import com.bringyour.network.ui.theme.Red
-import com.bringyour.network.ui.theme.SheetBlack
 import com.bringyour.network.ui.theme.TextFaint
 import com.bringyour.network.ui.theme.TextMuted
 import java.time.ZoneId
 import kotlinx.coroutines.flow.drop
+import com.bringyour.network.ui.theme.PageBackground
+import com.bringyour.network.ui.theme.TextOnBackground
+import com.bringyour.network.ui.theme.MainTintedBackgroundBase
+import com.bringyour.network.ui.theme.SheetBackground
 
 /**
  * The Bot tab's run (T1): the pills above (this device's harness, the model,
@@ -169,7 +169,7 @@ internal fun BotRunContent(
         BotRunPlanContent(plan, rememberBotWorkPlanLabels(workLabels), settings.workTiers, actions::closePlan)
         return
     }
-    Column(modifier = Modifier.fillMaxSize().background(Black).imePadding()) {
+    Column(modifier = Modifier.fillMaxSize().background(PageBackground).imePadding()) {
         BotPills(
             ui, work, workLabels, settings.workTiers, actions, openModels, openBalance, openAgents,
             BotPillsOpen(sessions = openSessions, harnesses = openHarnesses, programs = openPrograms),
@@ -195,7 +195,7 @@ internal fun BotRunContent(
                     Text(
                         stringResource(id = R.string.bot_run_open_failed),
                         style = MaterialTheme.typography.bodyMedium,
-                        color = OffWhite,
+                        color = TextOnBackground,
                         textAlign = TextAlign.Center,
                     )
                     if (body.message.isNotEmpty()) {
@@ -254,13 +254,13 @@ private fun BotPills(
             verticalAlignment = Alignment.CenterVertically,
         ) {
             BotPill(onClick = opens.harnesses, icon = { BotPillIcon(Icons.Outlined.Memory) }) {
-                Text(stringResource(id = R.string.bot_run_this_device), style = MaterialTheme.typography.labelMedium, color = OffWhite)
+                Text(stringResource(id = R.string.bot_run_this_device), style = MaterialTheme.typography.labelMedium, color = TextOnBackground)
             }
             val model = ui.model
             if (model == null && openModels != null) {
                 // no model yet: the pill still opens Models (T4)
                 BotPill(onClick = openModels, icon = { BotPillIcon(Icons.Outlined.Psychology) }) {
-                    Text(stringResource(id = R.string.models_title), style = MaterialTheme.typography.labelMedium, color = OffWhite)
+                    Text(stringResource(id = R.string.models_title), style = MaterialTheme.typography.labelMedium, color = TextOnBackground)
                 }
             }
             if (model != null) {
@@ -271,14 +271,14 @@ private fun BotPills(
                         else -> Unit
                     }
                 }) {
-                    Text(model.name, style = MaterialTheme.typography.labelMedium, color = OffWhite, maxLines = 1)
+                    Text(model.name, style = MaterialTheme.typography.labelMedium, color = TextOnBackground, maxLines = 1)
                 }
             }
             val agentCount = ui.agents
             if (agentCount == null && openAgents != null) {
                 // no count read yet: the pill still opens the agents (T5)
                 BotPill(onClick = openAgents, icon = { BotPillIcon(Icons.Outlined.Group) }) {
-                    Text(stringResource(id = R.string.support_agents), style = MaterialTheme.typography.labelMedium, color = OffWhite)
+                    Text(stringResource(id = R.string.support_agents), style = MaterialTheme.typography.labelMedium, color = TextOnBackground)
                 }
             }
             agentCount?.let { agents ->
@@ -292,7 +292,7 @@ private fun BotPills(
                     onClick = openAgents,
                     icon = { BotPillIcon(Icons.Outlined.Group) },
                 ) {
-                    Text(agents.active.toString(), style = MaterialTheme.typography.labelMedium, color = OffWhite)
+                    Text(agents.active.toString(), style = MaterialTheme.typography.labelMedium, color = TextOnBackground)
                     if (agents.waiting) {
                         Spacer(Modifier.width(4.dp))
                         Box(modifier = Modifier.size(6.dp).clip(CircleShape).background(Amber))
@@ -306,12 +306,12 @@ private fun BotPills(
                 onClick = openBalance,
                 icon = { BotPillIcon(Icons.Outlined.AccountBalanceWallet) },
             ) {
-                Text(ui.balanceNanoUsd?.let(::botUsd) ?: "—", style = MaterialTheme.typography.labelMedium, color = OffWhite)
+                Text(ui.balanceNanoUsd?.let(::botUsd) ?: "—", style = MaterialTheme.typography.labelMedium, color = TextOnBackground)
             }
             // T13, the programs over the sdk's Programs() (ProgramsPage)
             opens.programs?.let { openPrograms ->
                 BotPill(onClick = openPrograms, icon = { BotPillIcon(Icons.Outlined.AccountTree) }) {
-                    Text(stringResource(id = R.string.bot_programs_title), style = MaterialTheme.typography.labelMedium, color = OffWhite)
+                    Text(stringResource(id = R.string.bot_programs_title), style = MaterialTheme.typography.labelMedium, color = TextOnBackground)
                 }
             }
         }
@@ -348,7 +348,7 @@ private fun BotSessionPillRow(session: BotSessionPill?, openSessions: (() -> Uni
             .then(if (openSessions != null) Modifier.heightIn(min = 48.dp) else Modifier)
             .clip(RoundedCornerShape(10.dp))
             .then(if (openSessions != null) Modifier.clickable(role = Role.Button, onClick = openSessions) else Modifier)
-            .background(OffBlack)
+            .background(MainTintedBackgroundBase)
             .padding(horizontal = 12.dp, vertical = 8.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
@@ -358,7 +358,7 @@ private fun BotSessionPillRow(session: BotSessionPill?, openSessions: (() -> Uni
             session?.name?.ifEmpty { null } ?: stringResource(id = R.string.bot_run_new_session),
             modifier = Modifier.weight(1f),
             style = MaterialTheme.typography.labelLarge,
-            color = OffWhite,
+            color = TextOnBackground,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
         )
@@ -384,7 +384,7 @@ private fun BotSessionPillRow(session: BotSessionPill?, openSessions: (() -> Uni
             Icon(
                 Icons.Filled.KeyboardArrowDown,
                 contentDescription = stringResource(id = R.string.bot_sessions_title),
-                tint = TextMuted,
+                tint = TextFaint,
                 modifier = Modifier.size(16.dp),
             )
         }
@@ -612,14 +612,14 @@ internal fun BotTextField(
         enabled = enabled,
         singleLine = singleLine,
         maxLines = if (singleLine) 1 else 6,
-        textStyle = MaterialTheme.typography.bodyMedium.copy(color = OffWhite),
+        textStyle = MaterialTheme.typography.bodyMedium.copy(color = TextOnBackground),
         cursorBrush = SolidColor(BlueMedium),
         modifier = Modifier
             .fillMaxWidth()
             // a touch target of its own, as a button beside it has
             .heightIn(min = 48.dp)
             .clip(RoundedCornerShape(12.dp))
-            .background(OffBlack)
+            .background(MainTintedBackgroundBase)
             .border(1.dp, MainBorderBase, RoundedCornerShape(12.dp))
             .padding(horizontal = 14.dp, vertical = 12.dp),
         decorationBox = { field ->
@@ -637,7 +637,7 @@ internal fun BotTextField(
 @Composable
 private fun BotSheet(ui: BotRunUi, settings: BotRunSettings, actions: BotRunActions) {
     val sheet = ui.sheet ?: return
-    FoldSafeModalBottomSheet(onDismissRequest = actions::dismissSheet, containerColor = SheetBlack) {
+    FoldSafeModalBottomSheet(onDismissRequest = actions::dismissSheet, containerColor = SheetBackground) {
         Column(
             modifier = Modifier
                 .fillMaxWidth()
@@ -657,7 +657,7 @@ private fun BotSheet(ui: BotRunUi, settings: BotRunSettings, actions: BotRunActi
 /** T11: what compacting keeps, and Compact. */
 @Composable
 private fun BotCompactSheet(sheet: BotRunSheet.Compact, settings: BotRunSettings, actions: BotRunActions) {
-    Text(stringResource(id = R.string.bot_run_compact_title), style = MaterialTheme.typography.titleMedium, color = OffWhite)
+    Text(stringResource(id = R.string.bot_run_compact_title), style = MaterialTheme.typography.titleMedium, color = TextOnBackground)
     if (0 < sheet.contextWindow) {
         Text(
             stringResource(id = R.string.bot_run_compact_context, sheet.contextTokens, sheet.contextWindow),
@@ -691,7 +691,7 @@ private fun BotCompactSheet(sheet: BotRunSheet.Compact, settings: BotRunSettings
 
 @Composable
 private fun BotModelsSheet(sheet: BotRunSheet.Models, actions: BotRunActions) {
-    Text(stringResource(id = R.string.bot_run_models_title), style = MaterialTheme.typography.titleMedium, color = OffWhite)
+    Text(stringResource(id = R.string.bot_run_models_title), style = MaterialTheme.typography.titleMedium, color = TextOnBackground)
     if (sheet.choices.isEmpty()) {
         Text(stringResource(id = R.string.bot_run_models_empty), style = MaterialTheme.typography.bodySmall, color = TextMuted)
     }
@@ -701,14 +701,14 @@ private fun BotModelsSheet(sheet: BotRunSheet.Models, actions: BotRunActions) {
             modifier = Modifier
                 .fillMaxWidth()
                 .clip(RoundedCornerShape(10.dp))
-                .background(if (current) OffBlack else Color.Transparent)
+                .background(if (current) MainTintedBackgroundBase else Color.Transparent)
                 .clickable(role = Role.Button, enabled = !sheet.choosing) { actions.chooseModel(entry.name) }
                 .heightIn(min = 48.dp)
                 .padding(horizontal = 12.dp, vertical = 10.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Column(modifier = Modifier.weight(1f)) {
-                Text(botModelShortName(entry.name, entry), style = MaterialTheme.typography.bodyMedium, color = OffWhite)
+                Text(botModelShortName(entry.name, entry), style = MaterialTheme.typography.bodyMedium, color = TextOnBackground)
                 val badge = botBadgeId(botAssurance(entry.label))?.let { stringResource(id = it) }
                 Text(
                     listOfNotNull(entry.provider.ifEmpty { null }, badge).joinToString(" · "),
@@ -728,14 +728,14 @@ private fun BotModelsSheet(sheet: BotRunSheet.Models, actions: BotRunActions) {
 @Composable
 private fun BotDisclosureSheet(sheet: BotRunSheet.Disclosure, actions: BotRunActions) {
     val disclosure = sheet.disclosure
-    Text(disclosure.summary, style = MaterialTheme.typography.titleMedium, color = OffWhite)
+    Text(disclosure.summary, style = MaterialTheme.typography.titleMedium, color = TextOnBackground)
     if (disclosure.exposedLines.isNotEmpty()) {
         Text(stringResource(id = R.string.bot_run_exposed), style = MaterialTheme.typography.labelLarge, color = Amber)
-        disclosure.exposedLines.forEach { Text("• $it", style = MaterialTheme.typography.bodySmall, color = OffWhite) }
+        disclosure.exposedLines.forEach { Text("• $it", style = MaterialTheme.typography.bodySmall, color = TextOnBackground) }
     }
     if (disclosure.privateLines.isNotEmpty()) {
         Text(stringResource(id = R.string.bot_run_private), style = MaterialTheme.typography.labelLarge, color = BlueMedium)
-        disclosure.privateLines.forEach { Text("• $it", style = MaterialTheme.typography.bodySmall, color = OffWhite) }
+        disclosure.privateLines.forEach { Text("• $it", style = MaterialTheme.typography.bodySmall, color = TextOnBackground) }
     }
     sheet.error?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = Red) }
     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {

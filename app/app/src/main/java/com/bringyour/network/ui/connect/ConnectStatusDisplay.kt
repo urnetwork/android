@@ -1,5 +1,6 @@
 package com.bringyour.network.ui.connect
 
+import com.bringyour.network.ui.shared.models.ConnectDisplayState
 import com.bringyour.network.ui.shared.models.ConnectStatus
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -10,7 +11,10 @@ import kotlinx.coroutines.flow.StateFlow
  * queued command's own first status, until the queue has run it
  * (ConnectCommands); else the status the sdk reports. So a tap shows its
  * state at once, a report from before it cannot flip the view back, and the
- * screen shows the tile's or a shortcut's wait as its own. Main thread only.
+ * screen shows the tile's or a shortcut's wait as its own. The status line
+ * draws the sdk's display state the same way: a wait or a queued connect
+ * reads connecting, a queued disconnect disconnected, as the sdk's own first
+ * state for them does. Main thread only.
  */
 internal class ConnectStatusDisplay {
     private val status = MutableStateFlow(ConnectStatus.DISCONNECTED)
@@ -18,7 +22,13 @@ internal class ConnectStatusDisplay {
     /** What the connect screen shows. */
     val displayStatus: StateFlow<ConnectStatus> = status
 
+    private val display = MutableStateFlow(ConnectDisplayState.DISCONNECTED)
+
+    /** What the status line says of the connection: the sdk's display state, held as above. */
+    val displayState: StateFlow<ConnectDisplayState> = display
+
     private var reportedStatus = ConnectStatus.DISCONNECTED
+    private var sdkDisplayState = ConnectDisplayState.DISCONNECTED
     // the newest queued command's own first status, until the queue has run it
     private var pendingStatus: ConnectStatus? = null
     private var startWaiting = false
@@ -26,6 +36,12 @@ internal class ConnectStatusDisplay {
     /** The sdk's status. */
     fun reported(status: ConnectStatus) {
         reportedStatus = status
+        publish()
+    }
+
+    /** The sdk's display state (ConnectViewController.getSnapshot()). */
+    fun reportedDisplayState(state: ConnectDisplayState) {
+        sdkDisplayState = state
         publish()
     }
 
@@ -49,6 +65,15 @@ internal class ConnectStatusDisplay {
         val next = if (startWaiting) ConnectStatus.DESTINATION_SET else pendingStatus ?: reportedStatus
         if (status.value != next) {
             status.value = next
+        }
+        val nextDisplay = when {
+            startWaiting -> ConnectDisplayState.CONNECTING
+            pendingStatus == ConnectStatus.DISCONNECTED -> ConnectDisplayState.DISCONNECTED
+            pendingStatus != null -> ConnectDisplayState.CONNECTING
+            else -> sdkDisplayState
+        }
+        if (display.value != nextDisplay) {
+            display.value = nextDisplay
         }
     }
 }

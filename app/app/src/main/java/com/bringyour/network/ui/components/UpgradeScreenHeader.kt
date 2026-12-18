@@ -35,19 +35,31 @@ fun UpgradeScreenHeader() {
 
         Spacer(modifier = Modifier.height(32.dp))
 
+        val waitForRefresh = LocalUpgradeWaitForRefresh.current
+
         // "Get Pro", the same title the Apple sheet and the account card use;
-        // this used to read "Become a URnetwork Supporter".
+        // this used to read "Become a URnetwork Supporter". A free plan out
+        // of data leads with that instead (owner D2, 2026-12-15).
         Text(
-            stringResource(id = R.string.get_pro),
-            style = MaterialTheme.typography.headlineLarge
+            stringResource(
+                id = if (waitForRefresh != null) R.string.out_of_data_free_title else R.string.get_pro
+            ),
+            style = MaterialTheme.typography.headlineLarge,
+            modifier = if (waitForRefresh != null) Modifier.testTag("acceptance.out_of_data_free_title") else Modifier
         )
 
         // No explainer under the title: the screen is the title and the two
-        // plan options. A blocked connect is the exception: the upgrade must
-        // not read as the only way back, so it says when the free data
-        // refreshes and offers to wait for it.
-        val waitForRefresh = LocalUpgradeWaitForRefresh.current
+        // plan options. A blocked connect is the exception: what Pro adds,
+        // and since the upgrade must not read as the only way back, when the
+        // free data refreshes, with an offer to wait for it.
         if (waitForRefresh != null) {
+
+            Spacer(modifier = Modifier.height(8.dp))
+
+            Text(
+                stringResource(id = R.string.out_of_data_free_body),
+                style = MaterialTheme.typography.bodyLarge,
+            )
 
             Spacer(modifier = Modifier.height(8.dp))
 

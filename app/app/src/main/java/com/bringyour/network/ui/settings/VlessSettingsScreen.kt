@@ -63,11 +63,15 @@ import com.bringyour.network.ui.components.URSwitch
 import com.bringyour.network.ui.components.URTextInput
 import com.bringyour.network.ui.components.URTextInputLabel
 import com.bringyour.network.ui.components.tabletReadableColumn
-import com.bringyour.network.ui.theme.Black
+import com.bringyour.network.ui.theme.FaintMark
+import com.bringyour.network.ui.theme.FloatingEdgeBorder
 import com.bringyour.network.ui.theme.MainTintedBackgroundBase
-import com.bringyour.network.ui.theme.TextFaint
 import com.bringyour.network.ui.theme.TextMuted
 import com.bringyour.network.ui.theme.TopBarTitleTextStyle
+import com.bringyour.network.ui.theme.PageBackground
+import com.bringyour.network.ui.theme.FieldText
+import com.bringyour.network.ui.theme.TextPrimary
+import com.bringyour.network.ui.theme.TextFaint
 
 /**
  * Account > Settings > VLESS: the VLESS server of this network space
@@ -136,11 +140,11 @@ private fun VlessSettingsScaffold(
                     }
                 },
                 colors = TopAppBarDefaults.topAppBarColors(
-                    containerColor = Black
+                    containerColor = PageBackground
                 ),
             )
         },
-        containerColor = Black
+        containerColor = PageBackground
     ) { innerPadding ->
         VlessSettingsForm(
             viewModel = viewModel,
@@ -501,12 +505,12 @@ private fun VlessPicker(
             ) {
                 Text(
                     vlessOptionText(selected, optionLabelResId),
-                    style = TextStyle(color = if (enabled) Color.LightGray else TextFaint),
+                    style = TextStyle(color = if (enabled) FieldText else FaintMark),
                 )
                 Icon(
                     Icons.Filled.KeyboardArrowDown,
                     contentDescription = null,
-                    tint = TextMuted,
+                    tint = TextFaint,
                 )
             }
 
@@ -514,6 +518,8 @@ private fun VlessPicker(
                 expanded = expanded,
                 onDismissRequest = { expanded = false },
                 containerColor = MainTintedBackgroundBase,
+                // the light theme's floating hairline
+                border = FloatingEdgeBorder,
             ) {
                 options.forEach { option ->
                     DropdownMenuItem(
@@ -532,7 +538,7 @@ private fun VlessPicker(
             }
         }
 
-        HorizontalDivider(color = TextFaint, thickness = 1.dp)
+        HorizontalDivider(color = FaintMark, thickness = 1.dp)
 
         Spacer(modifier = Modifier.height(24.dp))
     }
@@ -557,7 +563,7 @@ private fun VlessSwitchRow(
         Text(
             text,
             style = MaterialTheme.typography.bodyMedium,
-            color = Color.White,
+            color = TextPrimary,
             modifier = Modifier.weight(1f),
         )
         // the switch's touch target adds 6 dp of its own

@@ -1,13 +1,13 @@
 package com.bringyour.network.ui.shared
 
 import com.bringyour.network.ui.shared.models.SectionLoad
-import com.bringyour.network.ui.shared.models.accountPointsLoadAfterFetch
-import com.bringyour.network.ui.shared.models.referralCodeLoadAfterFetch
+import com.bringyour.network.ui.shared.models.accountPointsSectionLoad
 import com.bringyour.network.ui.shared.models.referralStatLoads
 import com.bringyour.network.ui.wallet.EarningsProtocolSource
 import com.bringyour.network.ui.wallet.NoProtocolSource
 import com.bringyour.network.ui.wallet.SnWalletState
 import com.bringyour.network.ui.wallet.loadWallet
+import com.bringyour.sdk.Sdk
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
@@ -16,7 +16,9 @@ import org.junit.Test
 /**
  * Reported defect: when their fetch failed, the account points, earnings
  * wallet and referral code sections showed an endless spinner or wrong data
- * (0 points, a "connect wallet" offer) with no error and no retry.
+ * (0 points, a "connect wallet" offer) with no error and no retry. The
+ * referral code's load is the sdk's now (ReferralCodeViewController), tested
+ * there.
  */
 class SectionLoadTest {
 
@@ -30,31 +32,16 @@ class SectionLoadTest {
             override suspend fun fetchWallet(): Result<SnWalletState?> = fetched
         }
 
+    /**
+     * The points' load is the sdk's (AccountPointsLoadAfterRead, tested in the
+     * sdk: a failed first read is a failure, not 0 points, and a failed reload
+     * keeps the points shown); the section draws it.
+     */
     @Test
-    fun aFailedFirstPointsFetchIsAnErrorNotZeroPoints() {
-        assertEquals(SectionLoad.Failed, accountPointsLoadAfterFetch(failed = true, loadedBefore = false))
-    }
-
-    @Test
-    fun aFailedPointsRefreshKeepsThePointsShown() {
-        assertEquals(SectionLoad.Loaded, accountPointsLoadAfterFetch(failed = true, loadedBefore = true))
-        assertEquals(SectionLoad.Loaded, accountPointsLoadAfterFetch(failed = false, loadedBefore = false))
-    }
-
-    @Test
-    fun aFailedReferralCodeFetchEndsTheSpinner() {
-        assertEquals(SectionLoad.Failed, referralCodeLoadAfterFetch(failed = true, code = null, shownCode = ""))
-    }
-
-    @Test
-    fun aReferralReplyWithoutACodeEndsTheSpinner() {
-        assertEquals(SectionLoad.Failed, referralCodeLoadAfterFetch(failed = false, code = "", shownCode = ""))
-    }
-
-    @Test
-    fun aFailedReferralPollKeepsTheCodeShown() {
-        assertEquals(SectionLoad.Loaded, referralCodeLoadAfterFetch(failed = true, code = null, shownCode = "SYNTH1"))
-        assertEquals(SectionLoad.Loaded, referralCodeLoadAfterFetch(failed = false, code = "SYNTH1", shownCode = ""))
+    fun thePointsSectionDrawsTheSdksLoad() {
+        assertEquals(SectionLoad.Loading, accountPointsSectionLoad(Sdk.AccountPointsLoadLoading))
+        assertEquals(SectionLoad.Loaded, accountPointsSectionLoad(Sdk.AccountPointsLoadLoaded))
+        assertEquals(SectionLoad.Failed, accountPointsSectionLoad(Sdk.AccountPointsLoadFailed))
     }
 
     @Test

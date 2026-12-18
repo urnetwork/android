@@ -33,8 +33,8 @@ import androidx.navigation.toRoute
 import com.bringyour.network.ui.Route
 import com.bringyour.network.ui.components.LocalWindowLayout
 import com.bringyour.network.ui.components.WindowLayout
-import com.bringyour.network.ui.theme.Black
 import com.bringyour.network.ui.theme.MainBorderBase
+import com.bringyour.network.ui.theme.PageBackground
 import com.bringyour.network.ui.theme.TextFaint
 
 /*
@@ -270,7 +270,7 @@ internal fun BurnerPanePlaceholder() {
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .background(Black),
+            .background(PageBackground),
         contentAlignment = Alignment.Center,
     ) {
         Icon(

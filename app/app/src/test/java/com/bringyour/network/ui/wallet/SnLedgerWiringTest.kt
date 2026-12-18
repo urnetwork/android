@@ -155,7 +155,7 @@ class SnLedgerWiringTest {
         assertTrue(done.contains("readWinsAfterClaim(of.session, snLedgerClaimPaid(settled))"))
         assertTrue(ledger.contains("private val sleep: suspend (Long) -> Unit = { delay(it) },"))
         assertTrue(ledger.contains("override fun readWins() {\n            scope.launch { refreshWins() }"))
-        assertTrue(ledger.contains("_dialog.value = snLedgerClaimDialog(_load.value, s.gasKey(), gasTao, transferFloorRao())"))
+        assertTrue(ledger.contains("_dialog.value = snLedgerClaimDialog(_load.value, s.gasKey(), gasTao, claimGas.needsGas(false, gasTao), transferFloorRao())"))
         assertTrue(ledger.contains("if (ready.takes.isEmpty() || claims.claiming(owner)) {"))
     }
 
@@ -305,7 +305,7 @@ class SnLedgerWiringTest {
         assertTrue(read.contains(".onSuccess { if (gasReads.apply(gasRead)) _gasBalance.value = it }"))
         assertTrue(read.contains("val read = claimsReads.start()\n        s.claims()"))
         assertTrue(read.contains("if (claimsReads.apply(read)) {\n                    _claims.value = it.claims"))
-        assertTrue(read.contains("if (claimsReads.applies(read)) {\n                    _claimsError.value = claimsReadFailureMessage(it)"))
+        assertTrue(read.contains("if (claimsReads.applies(read)) {\n                    _claimsError.value = claimsReadFailure(it)"))
         assertTrue(read.trimEnd().endsWith("return read"))
         // no other way into the claims shown
         assertEquals(1, Regex("_claims\\.value = it\\.claims").findAll(model).count())
@@ -399,7 +399,7 @@ class SnLedgerWiringTest {
         assertTrue(screen.contains("val epochClaimInFlight by earningsViewModel.epochClaimInFlight.collectAsState()"))
         assertTrue(screen.contains("onOpenClaim = { earningsViewModel.openClaimDialog() },\n        // while the session's v1 claim is in flight, Claim opens it whatever the read says\n        claimInFlight = epochClaimInFlight,"))
         assertTrue(between(screen, "UnclaimedTile(\n", "\n                    )").contains("claimInFlight = claimInFlight,"))
-        assertTrue(between(screen, "private fun UnclaimedTile(", "@Preview").contains("enabled = 0 < totalClaimableRao || claimInFlight"))
+        assertTrue(between(screen, "private fun UnclaimedTile(", "@Preview").contains("enabled = 0 < claimsTotal.claimableRao || claimInFlight"))
         // its dialog's figure while it runs: what it moves, never a zero (every app, 2026-11-12)
         val progress = between(source("ClaimDialog.kt"), "private fun ProgressContent(", "\n}\n")
         assertTrue(progress.contains("val movingRao = progress.sumOf { it.amountRao }\n        if (!finished && 0 < movingRao) {\n            Text(\n                formatAlpha(movingRao),"))

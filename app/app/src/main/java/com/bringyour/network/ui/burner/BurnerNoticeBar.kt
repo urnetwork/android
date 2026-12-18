@@ -19,8 +19,8 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.bringyour.network.R
 import com.bringyour.network.ui.theme.BlueDark
-import com.bringyour.network.ui.theme.OffWhite
 import com.bringyour.network.ui.theme.Pink
+import com.bringyour.network.ui.theme.TextOnBackground
 import com.bringyour.network.ui.theme.URNetworkTheme
 import kotlinx.coroutines.delay
 
@@ -55,7 +55,7 @@ internal fun BurnerNoticeBar(
     Snackbar(
         modifier = Modifier.padding(12.dp).semantics { liveRegion = LiveRegionMode.Polite },
         containerColor = BlueDark,
-        contentColor = OffWhite,
+        contentColor = TextOnBackground,
         action = if (shown is BurnerNotice.Done) {
             {
                 TextButton(onClick = undo) {
@@ -78,7 +78,7 @@ internal fun BurnerNoticeBar(
                 Text(
                     more,
                     style = MaterialTheme.typography.bodySmall.merge(contentDirection),
-                    color = OffWhite.copy(alpha = 0.8f),
+                    color = TextOnBackground.copy(alpha = 0.8f),
                 )
             }
         }

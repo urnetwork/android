@@ -26,6 +26,7 @@ import androidx.compose.ui.draw.scale
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
+import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalConfiguration
@@ -35,9 +36,9 @@ import androidx.compose.ui.res.vectorResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.bringyour.network.R
-import com.bringyour.network.ui.theme.Black
 import com.bringyour.network.ui.theme.MainTintedBackgroundBase
 import com.bringyour.network.ui.theme.URNetworkTheme
+import com.bringyour.network.ui.theme.PageBackground
 import kotlinx.coroutines.delay
 
 @Composable
@@ -126,7 +127,7 @@ fun WelcomeAnimatedOverlayLogin() {
                         .fillMaxWidth()
                         .height(verticalBarSize + 2.dp) // add pixels to avoid bar spacing
                         .align(Alignment.TopCenter)
-                        .background(Black)
+                        .background(PageBackground)
                 )
 
                 // Bottom bar
@@ -135,7 +136,7 @@ fun WelcomeAnimatedOverlayLogin() {
                         .fillMaxWidth()
                         .height(verticalBarSize + 2.dp)
                         .align(Alignment.BottomCenter)
-                        .background(Black)
+                        .background(PageBackground)
                 )
 
                 // Left bar
@@ -144,7 +145,7 @@ fun WelcomeAnimatedOverlayLogin() {
                         .width(horizontalBarSize + 2.dp)
                         .height(scaledSize)
                         .align(Alignment.CenterStart)
-                        .background(Black)
+                        .background(PageBackground)
                 )
 
                 // Right bar
@@ -153,13 +154,15 @@ fun WelcomeAnimatedOverlayLogin() {
                         .width(horizontalBarSize + 2.dp)
                         .height(scaledSize)
                         .align(Alignment.CenterEnd)
-                        .background(Black)
+                        .background(PageBackground)
                 )
 
                 // Centered mask
                 Image(
                     painter = maskPainter,
                     contentDescription = null,
+                    // the page's color, as the bars around it
+                    colorFilter = ColorFilter.tint(PageBackground),
                     modifier = Modifier
                         .size(baseImageSize)
                         .scale(scale)

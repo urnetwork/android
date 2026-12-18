@@ -13,10 +13,20 @@ class NotificationDisconnectReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
         if (intent.action != ACTION_DISCONNECT) return
         val app = context.applicationContext as? MainApplication ?: return
+        // before the user unlocks there is no state to wait for
+        if (!app.isCredentialStorageUnlocked()) {
+            app.disconnectVpnConnection("notification")
+            return
+        }
         // the disconnect acts on the device: in a process just started for
-        // this tap it waits for the startup here, as onCreate made it wait
-        // before (MainApplication's applicationStartup)
-        app.awaitApplicationStateReady()
-        app.disconnectVpnConnection("notification")
+        // this tap it runs once the startup has restored the device, without
+        // holding the main thread (MainApplication's applicationStartup). The
+        // broadcast is held until then, but never past its bound
+        // (BroadcastHold): the startup can outlast a broadcast's deadline
+        // (crash cause A20), and the disconnect then runs after the release.
+        val pending = goAsync()
+        app.whenApplicationStateReadyForBroadcast(release = { pending.finish() }) {
+            app.disconnectVpnConnection("notification")
+        }
     }
 }
