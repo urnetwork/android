@@ -113,6 +113,7 @@ fun BotRunScreen(
     openSessions: (() -> Unit)? = null,
     openHarnesses: (() -> Unit)? = null,
     openPrograms: (() -> Unit)? = null,
+    openThreadPrivacy: (() -> Unit)? = null,
 ) {
     val context = LocalContext.current
     // T23: a plan's limit that arrived while the run was away is read when it shows again
@@ -123,6 +124,7 @@ fun BotRunScreen(
     RunPrivacy(
         run = viewModel.ui.planOpens?.run,
         revision = viewModel.ui.terminal.entries.lastOrNull()?.key,
+        openPrivacy = openThreadPrivacy,
     ) {
         BotRunContent(
             ui = viewModel.ui,

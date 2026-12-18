@@ -1894,6 +1894,9 @@ fun MainNavContent(
             ) {
                 composable<Route.BotHome> {
                     BotHomeScreen(
+                        openThreadPrivacy = if (sidecarShell) {
+                            { navController.navigate(Route.Privacy) }
+                        } else null,
                         openModels = { navController.navigate(Route.BotModels) },
                         openBalance = { navController.navigate(Route.BotBalance) },
                         openAgents = { navController.navigate(BotAgentsFeedRoute) },

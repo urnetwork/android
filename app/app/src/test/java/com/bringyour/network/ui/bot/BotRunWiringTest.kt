@@ -40,6 +40,8 @@ class BotRunWiringTest {
         for (open in listOf("openModels", "openBalance", "openAgents", "openSessions", "openHarnesses", "openPrograms")) {
             assertTrue(open, home.contains("$open = $open,"))
         }
+        assertTrue(home.contains("openThreadPrivacy = openThreadPrivacy,"))
+        assertTrue(source("BotRunScreen.kt").contains("openPrivacy = openThreadPrivacy,"))
         assertFalse(home.contains("SidecarAreaScreen"))
     }
 

@@ -43,13 +43,19 @@ class PrivacyScreensTest {
     fun questionOffersOnlyTheCurrentChoices() {
         val decisions = mutableListOf<Pair<Boolean, Boolean>>()
         val optional = mutableStateOf(false)
+        var opened = 0
         compose.setContent {
             Column {
+                RunPrivacyScope(true) { opened++ }
                 DecisionActions(true, true, optional.value, optional.value) { keep, all ->
                     decisions += keep to all
                 }
             }
         }
+        compose.onNodeWithText(app.getString(R.string.private_local)).assertIsDisplayed()
+        compose.onNodeWithText(app.getString(R.string.private_title)).performClick()
+        assertEquals(1, opened)
+        assertEquals(0, decisions.size)
         compose.onNodeWithText("Recommended").assertIsDisplayed()
         compose.onAllNodes(hasText("Keep")).assertCountEquals(0)
         compose.onAllNodes(hasText("Redact all")).assertCountEquals(0)

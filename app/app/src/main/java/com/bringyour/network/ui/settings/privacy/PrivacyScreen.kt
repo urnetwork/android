@@ -170,6 +170,7 @@ private fun DecisionRow(model: PrivateScreens, displayed: PrivateReading, index:
             if (row.maskedContext.isNotEmpty()) Text(row.maskedContext)
             Text(listOf(row.place, row.run, timeLabel(row.firstSeenMs)).filter(String::isNotBlank).joinToString(" · "))
             if (row.kept) Text(stringResource(R.string.private_kept))
+            if (!row.kept && !row.canKeep && !row.canRedact) Text(stringResource(R.string.private_redacted))
             if (row.decidedBy.isNotEmpty()) Text(row.decidedBy)
             PriorCopies(row.caveats)
             DecisionActions(row.recommended, row.canRedact, row.canKeep, row.canRedactAll) { keep, all ->
@@ -236,11 +237,21 @@ internal fun SavedRow(
 /** The menu acts on this run's visible text, never a clipboard entry. */
 private val LocalPrivacyAction = staticCompositionLocalOf<((ByteArray) -> Unit)?> { null }
 
+/** Review all decisions without passing the run, a question or any value into navigation. */
+@Composable
+internal fun RunPrivacyScope(deviceOnly: Boolean, openPrivacy: (() -> Unit)?) {
+    if (deviceOnly) Text(stringResource(R.string.private_local))
+    if (openPrivacy != null) {
+        TextButton(onClick = openPrivacy) { Text(stringResource(R.string.private_title)) }
+    }
+}
+
 /** Present the current run's question card without interrupting the run. */
 @Composable
 internal fun RunPrivacy(
     run: String?,
     revision: Long?,
+    openPrivacy: (() -> Unit)?,
     model: PrivateScreens = hiltViewModel(),
     content: @Composable () -> Unit,
 ) {
@@ -271,6 +282,7 @@ internal fun RunPrivacy(
                     Text(stringResource(R.string.private_questions, data.questions))
                 }
                 if (show) Column(Modifier.weight(1f).verticalScroll(rememberScrollState())) {
+                    RunPrivacyScope(data.deviceOnly, openPrivacy)
                     for (i in 0L until data.entries.len()) {
                         DecisionRow(model, displayed, i, data.entries.get(i))
                     }
