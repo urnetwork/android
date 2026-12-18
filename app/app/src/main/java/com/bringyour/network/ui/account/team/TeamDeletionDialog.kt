@@ -14,6 +14,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
+import com.bringyour.network.ui.wallet.PayoutKeyDeletion
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.LocalSaveableStateRegistry
@@ -33,8 +34,8 @@ import com.bringyour.network.ui.wallet.BittensorKeySignOut
 internal fun TeamDeletionDialog(removal: TeamDeletion) {
     val request = removal.prompt ?: return
     val context = LocalContext.current
-    val needsBackup = remember(request) { BittensorKeySignOut.needsBackup(context, request.target.networkId) }
-    TeamDeletionConfirmation(removal, request, needsBackup) {
+    val keyReview = remember(request) { BittensorKeySignOut.reviewDeletion(context, request.target.networkId) }
+    TeamDeletionConfirmation(removal, request, keyReview) {
         removal.cancel()
         BittensorKeyScreenRequests.request()
     }
@@ -44,7 +45,7 @@ internal fun TeamDeletionDialog(removal: TeamDeletion) {
 internal fun TeamDeletionConfirmation(
     removal: TeamDeletion,
     request: TeamDeletePrompt,
-    needsBackup: Boolean,
+    keyReview: PayoutKeyDeletion?,
     backup: () -> Unit,
 ) {
     var typed by remember(request) { mutableStateOf("") }
@@ -56,7 +57,7 @@ internal fun TeamDeletionConfirmation(
             ) {
                 Text(stringResource(R.string.team_delete_action), style = MaterialTheme.typography.headlineSmall)
                 Text(stringResource(R.string.team_delete_effect, request.target.networkName))
-                if (needsBackup) {
+                if (keyReview?.needsBackup == true) {
                     Text(stringResource(R.string.team_delete_key_warning))
                     Button(onClick = backup, enabled = !removal.checking, modifier = Modifier.fillMaxWidth()) {
                         Text(stringResource(R.string.bittensor_key_back_up_first))
@@ -75,7 +76,7 @@ internal fun TeamDeletionConfirmation(
                     Text(stringResource(R.string.cancel))
                 }
                 Button(
-                    onClick = { removal.confirm(request, typed) },
+                    onClick = { removal.confirm(request, typed, keyReview) },
                     enabled = !removal.checking && request.target.confirms(typed),
                     modifier = Modifier.fillMaxWidth(),
                 ) {

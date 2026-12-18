@@ -1,6 +1,7 @@
 package com.bringyour.network.ui.account.team
 
 import androidx.compose.runtime.getValue
+import com.bringyour.network.ui.wallet.PayoutKeyDeletion
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 
@@ -31,7 +32,7 @@ internal class TeamDeleteFailure(val message: String?)
 internal class TeamDeletion(
     private val current: () -> Boolean,
     private val recheck: (() -> Unit) -> Unit,
-    private val send: (TeamDeleteTarget, (TeamDeleteFailure?) -> Unit) -> Unit,
+    private val send: (TeamDeleteTarget, PayoutKeyDeletion?, (TeamDeleteFailure?) -> Unit) -> Unit,
 ) {
     private var owner by mutableStateOf<TeamDeleteTarget?>(null)
     private var opening by mutableStateOf<TeamDeletePrompt?>(null)
@@ -76,7 +77,7 @@ internal class TeamDeletion(
         pending = null
     }
 
-    fun confirm(request: TeamDeletePrompt, typed: String) {
+    fun confirm(request: TeamDeletePrompt, typed: String, keyReview: PayoutKeyDeletion? = null) {
         if (request !== prompt || checking || !available || !request.target.confirms(typed)) return
         pending = request
         recheck {
@@ -85,7 +86,7 @@ internal class TeamDeletion(
                 if (request === prompt && available) {
                     opening = null
                     sent = request
-                    send(request.target) { result -> complete(request, result) }
+                    send(request.target, keyReview) { result -> complete(request, result) }
                 }
             }
         }

@@ -33,7 +33,7 @@ class TeamDeletionFixtureTest {
     )
     private val sends = mutableListOf<TeamDeleteTarget>()
     private var backup = false
-    private val deletion = TeamDeletion({ true }, { it() }) { owner, finish ->
+    private val deletion = TeamDeletion({ true }, { it() }) { owner, _, finish ->
         sends += owner
         finish(null)
     }
@@ -47,7 +47,8 @@ class TeamDeletionFixtureTest {
         compose.setContent {
             URNetworkTheme {
                 deletion.prompt?.let { request ->
-                    TeamDeletionConfirmation(deletion, request, needsBackup = true) {
+                    val review = com.bringyour.network.ui.wallet.PayoutKeyDeletion(target.networkId, byteArrayOf(1), true)
+                    TeamDeletionConfirmation(deletion, request, review) {
                         deletion.cancel()
                         backup = true
                     }

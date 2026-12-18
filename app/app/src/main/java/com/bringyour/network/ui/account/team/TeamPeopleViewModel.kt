@@ -3,6 +3,7 @@ package com.bringyour.network.ui.account.team
 import android.content.Context
 import androidx.core.content.ContextCompat
 import androidx.compose.runtime.getValue
+import com.bringyour.network.ui.wallet.PayoutKeyDeletion
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
@@ -69,7 +70,11 @@ internal class TeamPeopleViewModel @Inject constructor(
         send = ::deleteTeam,
     )
 
-    private fun deleteTeam(target: TeamDeleteTarget, finish: (TeamDeleteFailure?) -> Unit) {
+    private fun deleteTeam(
+        target: TeamDeleteTarget,
+        keyReview: PayoutKeyDeletion?,
+        finish: (TeamDeleteFailure?) -> Unit,
+    ) {
         val source = origin
         val device = deviceManager.device
         val application = context as? MainApplication
@@ -91,7 +96,7 @@ internal class TeamPeopleViewModel @Inject constructor(
                 ) {
                     finish(TeamDeleteFailure(null))
                 } else {
-                    if (failure == null) application.deletedTeam(device, target.networkId)
+                    if (failure == null) application.deletedTeam(device, target.networkId, keyReview)
                     finish(failure)
                 }
             }

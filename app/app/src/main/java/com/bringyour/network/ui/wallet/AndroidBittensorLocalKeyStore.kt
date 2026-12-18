@@ -53,6 +53,7 @@ class AndroidBittensorLocalKeyStore(context: Context) : BittensorLocalKeyStore {
     private val notes: SharedPreferences =
         context.applicationContext.getSharedPreferences(NOTES, Context.MODE_PRIVATE)
     private val stateLock = Any()
+    private val deletingNetworks = mutableSetOf<String>()
 
     /** The item as its file holds it: the address, and the sealed phrase with its nonce. */
     private class Item(val address: String, val iv: ByteArray, val sealed: ByteArray)
@@ -65,7 +66,7 @@ class AndroidBittensorLocalKeyStore(context: Context) : BittensorLocalKeyStore {
             return try {
                 val target = itemFile(networkId)
                 // an add never replaces an item
-                if (target.exists()) {
+                if (networkId in deletingNetworks || target.exists()) {
                     return false
                 }
                 directory.mkdirs()
@@ -205,16 +206,40 @@ class AndroidBittensorLocalKeyStore(context: Context) : BittensorLocalKeyStore {
         }
     }
 
-    /** Removes the key and the notes after an account deletion. False if the key could not be shown gone. */
-    fun forgetNetwork(networkId: String?): Boolean {
-        if (networkId.isNullOrEmpty()) {
-            return false
+    /** A fingerprint of the sealed file. An empty array means no file, null means unknown. */
+    private fun keyFingerprint(networkId: String): ByteArray? = synchronized(stateLock) {
+        runCatching {
+            val file = itemFile(networkId)
+            if (!file.exists()) return@synchronized ByteArray(0)
+            val data = file.readBytes()
+            if (decode(data) == null) return@synchronized null
+            MessageDigest.getInstance("SHA-256").digest(data)
+        }.getOrNull()
+    }
+
+    internal fun reviewDeletion(networkId: String): PayoutKeyDeletion? {
+        if (networkId.isBlank()) return null
+        val fingerprint = keyFingerprint(networkId) ?: return null
+        val review = PayoutKeyDeletion(networkId, fingerprint, needsBackup(networkId))
+        return review.takeIf { it.matches(networkId, keyFingerprint(networkId)) }
+    }
+
+    /** Reserve this exact item across the SDK's delete, readback and note cleanup callbacks. */
+    internal fun forgetNetwork(review: PayoutKeyDeletion): Boolean {
+        val networkId = review.networkId
+        synchronized(stateLock) {
+            if (!review.matches(networkId, keyFingerprint(networkId)) || !deletingNetworks.add(networkId)) return false
         }
-        val flow = Sdk.newBittensorLocalKeyFlow(null, networkId, this) ?: return false
-        return try {
-            flow.forgetNetwork()
+        // Native callbacks may run on a different thread. No Java lock spans a call to the SDK.
+        try {
+            val flow = Sdk.newBittensorLocalKeyFlow(null, networkId, this) ?: return false
+            return try {
+                flow.forgetNetwork()
+            } finally {
+                flow.close()
+            }
         } finally {
-            flow.close()
+            synchronized(stateLock) { deletingNetworks.remove(networkId) }
         }
     }
 

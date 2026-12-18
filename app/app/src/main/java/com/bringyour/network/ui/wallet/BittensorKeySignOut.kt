@@ -80,10 +80,14 @@ object BittensorKeySignOut {
      * After an account deletion: the key and its notes go with the network,
      * and its reminder with them. False if the key could not be shown gone.
      */
-    fun forgetNetwork(context: Context, networkId: String): Boolean {
-        BittensorKeyReminderNotice.withdraw(context)
-        return AndroidBittensorLocalKeyStore.shared(context).forgetNetwork(networkId)
+    internal fun forgetNetwork(context: Context, review: PayoutKeyDeletion): Boolean {
+        val removed = AndroidBittensorLocalKeyStore.shared(context).forgetNetwork(review)
+        if (removed) BittensorKeyReminderNotice.withdraw(context)
+        return removed
     }
+
+    internal fun reviewDeletion(context: Context, networkId: String): PayoutKeyDeletion? =
+        AndroidBittensorLocalKeyStore.shared(context).reviewDeletion(networkId)
 }
 
 /**

@@ -18,7 +18,7 @@ class TeamDeletionTest {
     private var granted: (() -> Unit)? = null
     private var result: ((TeamDeleteFailure?) -> Unit)? = null
     private val sent = mutableListOf<TeamDeleteTarget>()
-    private val deletion = TeamDeletion({ current }, { granted = it }) { target, finish ->
+    private val deletion = TeamDeletion({ current }, { granted = it }) { target, _, finish ->
         sent.add(target)
         result = finish
     }

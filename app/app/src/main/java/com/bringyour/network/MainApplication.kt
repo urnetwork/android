@@ -3320,9 +3320,15 @@ class MainApplication : Application(), Configuration.Provider {
     }
 
     /** The server committed this exact Team deletion. The Owner's account still exists. */
-    internal fun deletedTeam(signedOutDevice: com.bringyour.sdk.DeviceLocal, networkId: String) {
+    internal fun deletedTeam(
+        signedOutDevice: com.bringyour.sdk.DeviceLocal,
+        networkId: String,
+        keyReview: com.bringyour.network.ui.wallet.PayoutKeyDeletion?,
+    ) {
         if (!signOutApplies(signedOutDevice, device) || deviceManager.jwtFlow.value?.networkId?.idStr != networkId) return
-        com.bringyour.network.ui.wallet.BittensorKeySignOut.forgetNetwork(this, networkId)
+        if (keyReview?.networkId == networkId) {
+            com.bringyour.network.ui.wallet.BittensorKeySignOut.forgetNetwork(this, keyReview)
+        }
         if (logout(signedOutDevice)) openSignInScreen()
     }
 

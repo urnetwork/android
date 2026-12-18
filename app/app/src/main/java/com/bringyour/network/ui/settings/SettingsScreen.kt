@@ -2297,9 +2297,10 @@ private fun SettingsScreen(
                 member = signIn?.memberId != null,
                 checkedPersonalScope = !deleteAccountWarning.checking && !deleteAccountWarning.checkFailed,
             )
-            val keyNeedsBackup = remember(keyNetworkId) {
-                keyNetworkId != null && BittensorKeySignOut.needsBackup(context, keyNetworkId)
+            val keyReview = remember(keyNetworkId) {
+                keyNetworkId?.let { BittensorKeySignOut.reviewDeletion(context, it) }
             }
+            val keyNeedsBackup = keyReview?.needsBackup == true
 
             FoldSafeBasicAlertDialog(
                 onDismissRequest = {
@@ -2438,8 +2439,8 @@ private fun SettingsScreen(
                                     { signedOutDevice, committedNetworkId ->
                                         setShowDeleteAccountDialog(false)
 
-                                        deletedPayoutKey(keyNetworkId, committedNetworkId)?.let {
-                                            BittensorKeySignOut.forgetNetwork(context, it)
+                                        if (keyReview != null && deletedPayoutKey(keyReview.networkId, committedNetworkId) != null) {
+                                            BittensorKeySignOut.forgetNetwork(context, keyReview)
                                         }
 
                                         // only the deleted account signs out: by the
