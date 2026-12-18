@@ -1588,6 +1588,8 @@
     <string name="show_on_points_leaderboard">Show my network name</string>
     <string name="sign_in">Sign in</string>
     <string name="sign_in_dgen1">Sign in with dGEN1</string>
+    <string name="sign_in_link_details">Sign in only if you opened this link yourself: a link from someone else signs you in to their network.</string>
+    <string name="sign_in_link_title">Sign in to %1$s?</string>
     <string name="sign_in_method_add_failed">We couldn\'t add the sign-in method. Try again.</string>
     <string name="sign_in_method_added_successfully">Sign-in method added successfully</string>
     <string name="sign_in_method_outcome_unknown">We couldn\'t confirm the change to your sign-in methods. Check the list before trying again.</string>

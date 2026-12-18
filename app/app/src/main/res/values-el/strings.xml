@@ -1573,6 +1573,8 @@
     <string name="show_on_points_leaderboard">Εμφάνιση του ονόματος του δικτύου μου</string>
     <string name="sign_in">Είσοδος</string>
     <string name="sign_in_dgen1">Σύνδεση με dGEN1</string>
+    <string name="sign_in_link_details">Συνδεθείτε μόνο αν ανοίξατε εσείς αυτόν τον σύνδεσμο: ένας σύνδεσμος από κάποιον άλλο σας συνδέει στο δικό του δίκτυο.</string>
+    <string name="sign_in_link_title">Σύνδεση στο %1$s;</string>
     <string name="sign_in_method_add_failed">Δεν ήταν δυνατή η προσθήκη της μεθόδου σύνδεσης. Δοκιμάστε ξανά.</string>
     <string name="sign_in_method_added_successfully">Η μέθοδος σύνδεσης προστέθηκε με επιτυχία</string>
     <string name="sign_in_method_outcome_unknown">Δεν ήταν δυνατό να επιβεβαιωθεί η αλλαγή στις μεθόδους σύνδεσής σας. Ελέγξτε τη λίστα πριν δοκιμάσετε ξανά.</string>

@@ -1573,6 +1573,8 @@
     <string name="show_on_points_leaderboard">Mostrar el nombre de mi red</string>
     <string name="sign_in">Iniciar sesión</string>
     <string name="sign_in_dgen1">Iniciar sesión con dGEN1</string>
+    <string name="sign_in_link_details">Inicia sesión solo si abriste este enlace tú mismo: un enlace de otra persona inicia tu sesión en su red.</string>
+    <string name="sign_in_link_title">¿Iniciar sesión en %1$s?</string>
     <string name="sign_in_method_add_failed">No pudimos añadir el método de inicio de sesión. Inténtalo de nuevo.</string>
     <string name="sign_in_method_added_successfully">Método de inicio de sesión añadido correctamente</string>
     <string name="sign_in_method_outcome_unknown">No pudimos confirmar el cambio en tus métodos de inicio de sesión. Revisa la lista antes de volver a intentarlo.</string>

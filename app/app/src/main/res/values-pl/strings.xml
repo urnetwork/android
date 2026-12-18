@@ -1573,6 +1573,8 @@
     <string name="show_on_points_leaderboard">Pokaż nazwę mojej sieci</string>
     <string name="sign_in">Zaloguj się</string>
     <string name="sign_in_dgen1">Zaloguj się za pomocą dGEN1</string>
+    <string name="sign_in_link_details">Zaloguj się tylko wtedy, gdy ten link otworzyłeś samodzielnie: link od kogoś innego loguje Cię do jego sieci.</string>
+    <string name="sign_in_link_title">Zalogować się do %1$s?</string>
     <string name="sign_in_method_add_failed">Nie udało się dodać metody logowania. Spróbuj ponownie.</string>
     <string name="sign_in_method_added_successfully">Pomyślnie dodano metodę logowania</string>
     <string name="sign_in_method_outcome_unknown">Nie udało się potwierdzić zmiany metod logowania. Sprawdź listę, zanim spróbujesz ponownie.</string>

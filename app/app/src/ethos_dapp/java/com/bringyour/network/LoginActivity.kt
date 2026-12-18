@@ -68,6 +68,7 @@ import com.bringyour.network.ui.theme.AppAppearance
 import com.bringyour.network.ui.theme.URNetworkTheme
 import com.bringyour.sdk.AuthCodeLoginArgs
 import com.bringyour.sdk.AuthLoginArgs
+import com.bringyour.sdk.Sdk
 import com.bringyour.sdk.WalletAuthArgs
 import com.solana.mobilewalletadapter.clientlib.ActivityResultSender
 import dagger.hilt.android.AndroidEntryPoint
@@ -97,6 +98,11 @@ class LoginActivity : AppCompatActivity() {
     private var defaultLocation: String? = null
     private var startInstantCreate by mutableStateOf(false)
     private var isLoadingAuthCode by mutableStateOf(false)
+    // "Sign in to <network>?": a sign-in a link brought from outside the app
+    // while signed out waits for the user (SignInLinkScreen); its sign-in is
+    // targetJwt and targetLoginRequest
+    private var promptLinkSignIn by mutableStateOf(false)
+    private var linkNetworkName by mutableStateOf<String?>(null)
 
     // the entrance animation before the main activity opens, for the sign-ins
     // that complete in this activity rather than on a login screen
@@ -219,6 +225,13 @@ class LoginActivity : AppCompatActivity() {
                         is BittensorReturnAction.Proven -> bittensorProofUri(action.proof)
                         is BittensorReturnAction.Failed -> bittensorFailureUri(action, bittensorRefusalMessage(action))
                     }
+                    if (bridgeUri.getQueryParameter("purpose") == BITTENSOR_SIGN_PURPOSE_CONNECT && action == BittensorReturnAction.Legacy) {
+                        // the earnings screen's wallet connect always starts a waiting session, and
+                        // its return goes on only as that session proved or refused it: a connect
+                        // return no session waited for is dropped
+                        Log.i(TAG, "wallet connect return without a waiting session: dropped")
+                        return
+                    }
                     if (bridgeUri.getQueryParameter("purpose") == BITTENSOR_SIGN_PURPOSE_CONNECT && app.device != null) {
                         // the earnings screen's wallet connect: the main activity owns that flow
                         Log.i(TAG, "forwardWalletConnectToMain $bridgeUri")
@@ -226,7 +239,9 @@ class LoginActivity : AppCompatActivity() {
                         return
                     }
                     Log.i(TAG, "bittensorSignMessageLogin $bridgeUri")
-                    bittensorSignMessageLogin(bridgeUri)
+                    // a sign-in its waiting session proved is the app's own; a return no
+                    // session waited for asks before it signs in (signInFromLink)
+                    bittensorSignMessageLogin(bridgeUri, startedByApp = action is BittensorReturnAction.Proven)
                 } else if (Top200Bindings.isSignLink(u.scheme, u.host, u.path)) {
                     // Earnings › Top 200 › Sign fleet binding: the link only fills the screen's
                     // field and never signs; one that arrives while signed out is dropped
@@ -263,6 +278,8 @@ class LoginActivity : AppCompatActivity() {
                     targetJwt = targetJwt,
                     targetLoginRequest = targetLoginRequest,
                     currentNetworkName = currentNetworkName,
+                    promptLinkSignIn = promptLinkSignIn,
+                    linkNetworkName = linkNetworkName,
                     startInstantCreate = startInstantCreate,
                     isLoadingAuthCode = isLoadingAuthCode,
                     welcomeOverlayVisible = welcomeOverlayVisible,
@@ -339,84 +356,13 @@ class LoginActivity : AppCompatActivity() {
                 if (err == null && loginJwt != null) {
 
                     app.dispatchLoginResult(request) {
-                        // the stored jwt, read from the local state's files on the
-                        // local state's own thread (AsyncLocalState.getByJwt): on the
-                        // main thread the read waited on the local state's auth lock,
-                        // which a write holds through its sync to disk. Decided on
-                        // back on the main thread while the login is still current,
-                        // as the account switch's parse is
-                        val decide: (String?) -> Unit = { storedByJwt ->
-                            app.dispatchLoginContinuation(request) {
-                                if (storedByJwt == loginJwt) {
-                                    // user already logged into this network
-
-                                    isLoadingAuthCode = false
-                                    setLinksAndStartMain(
-                                        targetUrl = targetUrl,
-                                        defaultLocation = defaultLocation
-                                    )
-
-                                } else if (!storedByJwt.isNullOrEmpty() && storedByJwt != loginJwt) {
-                                    // user is logged in, but not to the account related to the auth code
-                                    // prompt account switch
-
-                                    if (localState != null) {
-                                        localState.parseByJwt { jwt, success ->
-                                            app.dispatchLoginContinuation(request) {
-                                                if (success && jwt != null) {
-                                                    targetLoginRequest = request
-                                                    targetJwt = loginJwt
-                                                    currentNetworkName = jwt.networkName
-                                                    promptAccountSwitch = true
-                                                    isLoadingAuthCode = false
-                                                } else {
-                                                    Log.i(TAG, "authCodeLogin: local byJwt parse failed")
-                                                    welcomeThenAuthClientAndFinish(
-                                                        request = request,
-                                                        byJwt = loginJwt,
-                                                        callback = { error ->
-                                                            if (error != null) {
-                                                                Log.i(TAG, "authClientAndFinish error: $error")
-                                                            }
-                                                            isLoadingAuthCode = false
-                                                        },
-                                                    )
-                                                }
-                                            }
-                                        }
-                                    } else {
-                                        Log.i(TAG, "authCodeLogin: local state missing")
-                                        welcomeThenAuthClientAndFinish(
-                                            request = request,
-                                            byJwt = loginJwt,
-                                            callback = { error ->
-                                                if (error != null) {
-                                                    Log.i(TAG, "authClientAndFinish error: $error")
-                                                }
-                                                isLoadingAuthCode = false
-                                            },
-                                        )
-                                    }
-
-                                } else {
-                                    welcomeThenAuthClientAndFinish(
-                                        request = request,
-                                        byJwt = loginJwt,
-                                        callback = { err ->
-                                            if (err != null) {
-                                                Log.i(TAG, "authClientAndFinish error: $err")
-                                            }
-                                            isLoadingAuthCode = false
-                                        },
-                                    )
-                                }
-                            }
-                        }
-                        if (localState != null) {
-                            localState.getByJwt { storedByJwt, _ -> decide(storedByJwt) }
-                        } else {
-                            decide(null)
-                        }
+                        // a link from outside the app: asks before it signs in
+                        signInFromLink(
+                            request = request,
+                            byJwt = loginJwt,
+                            startedByApp = false,
+                            invalidMessage = getString(R.string.auth_code_error),
+                        )
                     }
 
                 } else {
@@ -688,7 +634,7 @@ class LoginActivity : AppCompatActivity() {
     // handles the redirect back from the ur.io wallet-connect bittensor sign message flow
     // ur://bittensor-sign-message?address=<ss58>&signature=<0xhex>&message=...&purpose=...
     // or ur://bittensor-sign-message?errorCode=-1&errorMessage=...
-    private fun bittensorSignMessageLogin(uri: Uri) {
+    private fun bittensorSignMessageLogin(uri: Uri, startedByApp: Boolean) {
         val app = app ?: return
 
         val errorCode = uri.getQueryParameter("errorCode")
@@ -742,15 +688,11 @@ class LoginActivity : AppCompatActivity() {
                     null
                 }
                 if (networkJwt != null) {
-                    welcomeThenAuthClientAndFinish(
+                    signInFromLink(
                         request = request,
                         byJwt = networkJwt,
-                        callback = { error ->
-                            if (error != null) {
-                                Log.i(TAG, "authClientAndFinish error: $error")
-                            }
-                            isLoadingAuthCode = false
-                        },
+                        startedByApp = startedByApp,
+                        invalidMessage = getString(R.string.login_error),
                     )
                     return@dispatchLoginResult
                 }
@@ -857,6 +799,119 @@ class LoginActivity : AppCompatActivity() {
         }
 
         ActivityStart.handOff(this@LoginActivity, intent, ::mainScreenRefused)
+    }
+
+    /**
+     * A sign-in a link brought, exchanged for [byJwt] (an auth code link's, or a
+     * wallet return's). The sdk decides (SignInLinkPromptFor; owner 2026-12-18:
+     * "Yes, add the confirm"): it signs in at once only for a sign-in the app
+     * started itself ([startedByApp]) while signed out. A link from outside the
+     * app asks first: "Sign in to <network>?" while signed out
+     * (SignInLinkScreen), the switch prompt while signed in to another network.
+     * Nothing is stored before the user agrees.
+     *
+     * The stored sign-in is read on the local state's own thread
+     * (AsyncLocalState.getByJwt): on the main thread the read waited on the
+     * local state's auth lock, which a write holds through its sync to disk.
+     * The decision is applied back on the main thread while the login is
+     * still current.
+     */
+    private fun signInFromLink(
+        request: LoginRequest,
+        byJwt: String,
+        startedByApp: Boolean,
+        invalidMessage: String,
+    ) {
+        val app = app ?: return
+        val localState = app.asyncLocalState
+        val decide: (String?) -> Unit = { storedByJwt ->
+            app.dispatchLoginContinuation(request) {
+                val prompt = Sdk.signInLinkPromptFor(storedByJwt ?: "", byJwt, startedByApp)
+                when (prompt.action) {
+                    Sdk.SignInLinkActionSameNetwork -> {
+                        // already signed in to this network
+                        isLoadingAuthCode = false
+                        setLinksAndStartMain(
+                            targetUrl = targetUrl,
+                            defaultLocation = defaultLocation
+                        )
+                    }
+                    Sdk.SignInLinkActionConfirmSwitch -> {
+                        targetLoginRequest = request
+                        targetJwt = byJwt
+                        currentNetworkName = prompt.currentNetworkName
+                        promptAccountSwitch = true
+                        isLoadingAuthCode = false
+                    }
+                    Sdk.SignInLinkActionConfirmSignIn -> {
+                        targetLoginRequest = request
+                        targetJwt = byJwt
+                        linkNetworkName = prompt.linkNetworkName
+                        promptLinkSignIn = true
+                        isLoadingAuthCode = false
+                    }
+                    Sdk.SignInLinkActionSignIn -> {
+                        welcomeThenAuthClientAndFinish(
+                            request = request,
+                            byJwt = byJwt,
+                            callback = { error ->
+                                if (error != null) {
+                                    Log.i(TAG, "authClientAndFinish error: $error")
+                                }
+                                isLoadingAuthCode = false
+                            },
+                        )
+                    }
+                    else -> {
+                        Log.i(TAG, "signInFromLink: the link's sign-in cannot be used")
+                        isLoadingAuthCode = false
+                        loginViewModel.setLoginError(invalidMessage)
+                    }
+                }
+            }
+        }
+        if (localState != null) {
+            localState.getByJwt { storedByJwt, _ -> decide(storedByJwt) }
+        } else {
+            decide(null)
+        }
+    }
+
+    /**
+     * SignInLinkScreen's Sign in: signs in with the link's sign-in while its
+     * request is still the current one.
+     */
+    fun acceptLinkSignIn(request: LoginRequest?, byJwt: String?) {
+        val app = app ?: return
+        promptLinkSignIn = false
+        linkNetworkName = null
+        if (request == null || byJwt.isNullOrEmpty() || !app.isCurrentLoginRequest(request)) {
+            targetJwt = null
+            targetLoginRequest = null
+            return
+        }
+        isLoadingAuthCode = true
+        welcomeThenAuthClientAndFinish(
+            request = request,
+            byJwt = byJwt,
+            callback = { error ->
+                if (error != null) {
+                    Log.i(TAG, "authClientAndFinish error: $error")
+                }
+                isLoadingAuthCode = false
+            },
+        )
+    }
+
+    /**
+     * SignInLinkScreen's Cancel: the link's sign-in is dropped and the app
+     * stays signed out, on the sign-in screen.
+     */
+    fun declineLinkSignIn() {
+        promptLinkSignIn = false
+        linkNetworkName = null
+        targetJwt = null
+        targetLoginRequest = null
     }
 
     /**

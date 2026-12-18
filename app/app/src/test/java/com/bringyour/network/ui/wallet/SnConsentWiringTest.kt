@@ -143,7 +143,7 @@ class SnConsentWiringTest {
         // C4: the WalletConnect bridge returns to the LoginActivity; a consent session's verdict goes to Earnings
         for (flavor in listOf("google", "ungoogle", "solana_dapp", "ethos_dapp")) {
             val login = source("$flavor/java/com/bringyour/network/LoginActivity.kt")
-            val returns = between(login, "val action = bittensorReturnAction(u.toString(), System.currentTimeMillis())", "bittensorSignMessageLogin(bridgeUri)")
+            val returns = between(login, "val action = bittensorReturnAction(u.toString(), System.currentTimeMillis())", "bittensorSignMessageLogin(bridgeUri, startedByApp = action is BittensorReturnAction.Proven)")
             val add = returns.indexOf("forwardBittensorAddSignInReturn(this, addReturn, MainActivity::class.java)")
             // C10, probe F3: no text of the return reaches the consent
             val consent = returns.indexOf("val consentReturn = snConsentReturn(action)\n")

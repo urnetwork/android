@@ -1573,6 +1573,8 @@
     <string name="show_on_points_leaderboard">Mostrar o nome da minha rede</string>
     <string name="sign_in">Entrar</string>
     <string name="sign_in_dgen1">Entrar com dGEN1</string>
+    <string name="sign_in_link_details">Entre apenas se você mesmo abriu este link: um link de outra pessoa faz você entrar na rede dela.</string>
+    <string name="sign_in_link_title">Entrar em %1$s?</string>
     <string name="sign_in_method_add_failed">Não conseguimos adicionar o método de login. Tente novamente.</string>
     <string name="sign_in_method_added_successfully">Método de login adicionado com sucesso</string>
     <string name="sign_in_method_outcome_unknown">Não conseguimos confirmar a alteração nos seus métodos de login. Confira a lista antes de tentar de novo.</string>

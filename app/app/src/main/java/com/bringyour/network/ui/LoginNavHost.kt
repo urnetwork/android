@@ -57,6 +57,7 @@ import com.bringyour.network.ui.login.LoginVerify
 import com.bringyour.network.ui.login.LoginViewModel
 import com.bringyour.network.ui.login.SeedphraseDisplayScreen
 import com.bringyour.network.ui.login.SignInNotice
+import com.bringyour.network.ui.login.SignInLinkScreen
 import com.bringyour.network.ui.login.SignInNoticeAlert
 import com.bringyour.network.ui.login.SwitchAccountScreen
 import com.bringyour.network.ui.login.VerifySendError
@@ -72,6 +73,11 @@ fun LoginNavHost(
     loginViewModel: LoginViewModel,
     promptAccountSwitch: Boolean,
     currentNetworkName: String? = null,
+    // "Sign in to <network>?" for a sign-in a link brought from outside the
+    // app while signed out (SignInLinkScreen), with the network it names;
+    // targetJwt and targetLoginRequest are its sign-in
+    promptLinkSignIn: Boolean = false,
+    linkNetworkName: String? = null,
     targetJwt: String? = null,
     targetLoginRequest: LoginRequest? = null,
     startInstantCreate: Boolean = false,
@@ -140,6 +146,12 @@ fun LoginNavHost(
                         request = targetLoginRequest,
                         setSwitchAccount = { switchAccount = it },
                         setLoginError = loginViewModel.setLoginError,
+                    )
+                } else if (promptLinkSignIn && !linkNetworkName.isNullOrEmpty()) {
+                    SignInLinkScreen(
+                        linkNetworkName = linkNetworkName,
+                        targetJwt = targetJwt,
+                        request = targetLoginRequest,
                     )
                 } else {
                     NavHost(
