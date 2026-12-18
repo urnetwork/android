@@ -341,6 +341,11 @@
     <string name="bot_harnesses_create">Uzak harness oluştur</string>
     <string name="bot_harnesses_create_line">Seçtiğiniz makinede ve sağlayıcıda, bir enklav içinde çalışan, saatlik ücretli bir harness.</string>
     <string name="bot_harnesses_enclaves">Enklavlarınız</string>
+    <string name="bot_harnesses_key_confirm">SSH anahtarını kaydet</string>
+    <string name="bot_harnesses_key_fingerprint">SHA-256 parmak izi</string>
+    <string name="bot_harnesses_key_registered">SSH anahtarı kaydedildi</string>
+    <string name="bot_harnesses_key_review">SSH anahtarını incele</string>
+    <string name="bot_harnesses_key_scope">Uzak ortamlara giden bağlantılar için kullanılır. Kayıt, diğer cihazlara erişim izni vermez.</string>
     <string name="bot_harnesses_not_ready">Hazır değil</string>
     <string name="bot_harnesses_others_line">Her harness\'in durumu ve ajanları, ve ona geçiş.</string>
     <string name="bot_harnesses_ready">Hazır</string>

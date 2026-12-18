@@ -341,6 +341,11 @@
     <string name="bot_harnesses_create">Δημιουργία απομακρυσμένου harness</string>
     <string name="bot_harnesses_create_line">Ένα harness σε θύλακα, στο μηχάνημα και στον πάροχο που επιλέγετε, με χρέωση ανά ώρα.</string>
     <string name="bot_harnesses_enclaves">Οι θύλακές σας</string>
+    <string name="bot_harnesses_key_confirm">Καταχώριση κλειδιού SSH</string>
+    <string name="bot_harnesses_key_fingerprint">Αποτύπωμα SHA-256</string>
+    <string name="bot_harnesses_key_registered">Το κλειδί SSH καταχωρίστηκε</string>
+    <string name="bot_harnesses_key_review">Έλεγχος κλειδιού SSH</string>
+    <string name="bot_harnesses_key_scope">Για εξερχόμενες συνδέσεις σε απομακρυσμένα περιβάλλοντα. Η καταχώριση δεν παραχωρεί πρόσβαση σε άλλες συσκευές.</string>
     <string name="bot_harnesses_not_ready">Δεν είναι έτοιμο</string>
     <string name="bot_harnesses_others_line">Κάθε harness με την κατάστασή του και τους πράκτορές του, και η μετάβαση σε αυτό.</string>
     <string name="bot_harnesses_ready">Έτοιμο</string>

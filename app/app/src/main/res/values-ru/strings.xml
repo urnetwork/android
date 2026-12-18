@@ -341,6 +341,11 @@
     <string name="bot_harnesses_create">Создать удалённую оболочку</string>
     <string name="bot_harnesses_create_line">Оболочка в анклаве, на выбранной вами машине и у выбранного поставщика, с почасовой оплатой.</string>
     <string name="bot_harnesses_enclaves">Ваши анклавы</string>
+    <string name="bot_harnesses_key_confirm">Зарегистрировать ключ SSH</string>
+    <string name="bot_harnesses_key_fingerprint">Отпечаток SHA-256</string>
+    <string name="bot_harnesses_key_registered">Ключ SSH зарегистрирован</string>
+    <string name="bot_harnesses_key_review">Проверить ключ SSH</string>
+    <string name="bot_harnesses_key_scope">Для исходящих подключений к удалённым средам. Регистрация не даёт доступа к другим устройствам.</string>
     <string name="bot_harnesses_not_ready">Не готово</string>
     <string name="bot_harnesses_others_line">Каждая оболочка с её состоянием и агентами и переключение на неё.</string>
     <string name="bot_harnesses_ready">Готово</string>

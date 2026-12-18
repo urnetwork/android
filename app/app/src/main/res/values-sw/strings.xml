@@ -341,6 +341,11 @@
     <string name="bot_harnesses_create">Unda harness ya mbali</string>
     <string name="bot_harnesses_create_line">Harness ndani ya enclave, kwenye mashine na mtoa huduma unayemchagua, kwa bei ya kila saa.</string>
     <string name="bot_harnesses_enclaves">Enclave zako</string>
+    <string name="bot_harnesses_key_confirm">Sajili ufunguo wa SSH</string>
+    <string name="bot_harnesses_key_fingerprint">Alama ya SHA-256</string>
+    <string name="bot_harnesses_key_registered">Ufunguo wa SSH umesajiliwa</string>
+    <string name="bot_harnesses_key_review">Kagua ufunguo wa SSH</string>
+    <string name="bot_harnesses_key_scope">Kwa miunganisho ya kutoka kwenda kwenye mazingira ya mbali. Usajili hautoi ruhusa ya kufikia vifaa vingine.</string>
     <string name="bot_harnesses_not_ready">Haiko tayari</string>
     <string name="bot_harnesses_others_line">Kila harness pamoja na hali yake na mawakala wake, na kubadilisha kwenda kwake.</string>
     <string name="bot_harnesses_ready">Tayari</string>

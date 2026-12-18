@@ -341,6 +341,11 @@
     <string name="bot_harnesses_create">Externe harness maken</string>
     <string name="bot_harnesses_create_line">Een harness in een enclave, op de machine en bij de provider die je kiest, met een uurprijs.</string>
     <string name="bot_harnesses_enclaves">Je enclaves</string>
+    <string name="bot_harnesses_key_confirm">SSH-sleutel registreren</string>
+    <string name="bot_harnesses_key_fingerprint">SHA-256-vingerafdruk</string>
+    <string name="bot_harnesses_key_registered">SSH-sleutel geregistreerd</string>
+    <string name="bot_harnesses_key_review">SSH-sleutel controleren</string>
+    <string name="bot_harnesses_key_scope">Voor uitgaande verbindingen met externe omgevingen. Registratie geeft geen toegang tot andere apparaten.</string>
     <string name="bot_harnesses_not_ready">Niet gereed</string>
     <string name="bot_harnesses_others_line">Elke harness met zijn status en agents, en overschakelen ernaar.</string>
     <string name="bot_harnesses_ready">Gereed</string>

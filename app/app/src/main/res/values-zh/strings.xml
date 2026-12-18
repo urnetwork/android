@@ -341,6 +341,11 @@
     <string name="bot_harnesses_create">创建远程 harness</string>
     <string name="bot_harnesses_create_line">在飞地中运行的 harness，使用你选择的机器和提供商，按小时计价。</string>
     <string name="bot_harnesses_enclaves">你的飞地</string>
+    <string name="bot_harnesses_key_confirm">注册 SSH 密钥</string>
+    <string name="bot_harnesses_key_fingerprint">SHA-256 指纹</string>
+    <string name="bot_harnesses_key_registered">已注册 SSH 密钥</string>
+    <string name="bot_harnesses_key_review">检查 SSH 密钥</string>
+    <string name="bot_harnesses_key_scope">用于向远程运行环境发起连接。注册不会授予对其他设备的访问权限。</string>
     <string name="bot_harnesses_not_ready">未就绪</string>
     <string name="bot_harnesses_others_line">每个 harness 的状态和智能体，以及切换到它。</string>
     <string name="bot_harnesses_ready">就绪</string>

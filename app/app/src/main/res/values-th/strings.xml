@@ -341,6 +341,11 @@
     <string name="bot_harnesses_create">สร้าง harness ระยะไกล</string>
     <string name="bot_harnesses_create_line">harness ใน enclave บนเครื่องและผู้ให้บริการที่คุณเลือก คิดราคาเป็นรายชั่วโมง</string>
     <string name="bot_harnesses_enclaves">enclave ของคุณ</string>
+    <string name="bot_harnesses_key_confirm">ลงทะเบียนคีย์ SSH</string>
+    <string name="bot_harnesses_key_fingerprint">ลายนิ้วมือ SHA-256</string>
+    <string name="bot_harnesses_key_registered">ลงทะเบียนคีย์ SSH แล้ว</string>
+    <string name="bot_harnesses_key_review">ตรวจสอบคีย์ SSH</string>
+    <string name="bot_harnesses_key_scope">สำหรับการเชื่อมต่อขาออกไปยังสภาพแวดล้อมระยะไกล การลงทะเบียนไม่ให้สิทธิ์เข้าถึงอุปกรณ์อื่น</string>
     <string name="bot_harnesses_not_ready">ยังไม่พร้อม</string>
     <string name="bot_harnesses_others_line">harness แต่ละตัวพร้อมสถานะและเอเจนต์ และการสลับไปยัง harness นั้น</string>
     <string name="bot_harnesses_ready">พร้อม</string>

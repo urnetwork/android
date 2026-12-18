@@ -341,6 +341,11 @@
     <string name="bot_harnesses_create">원격 하네스 만들기</string>
     <string name="bot_harnesses_create_line">선택한 머신과 공급자에서 실행되는 엔클레이브 안의 하네스로, 시간 단위로 요금이 매겨집니다.</string>
     <string name="bot_harnesses_enclaves">엔클레이브</string>
+    <string name="bot_harnesses_key_confirm">SSH 키 등록</string>
+    <string name="bot_harnesses_key_fingerprint">SHA-256 지문</string>
+    <string name="bot_harnesses_key_registered">SSH 키 등록됨</string>
+    <string name="bot_harnesses_key_review">SSH 키 검토</string>
+    <string name="bot_harnesses_key_scope">원격 실행 환경으로의 발신 연결에 사용합니다. 등록해도 다른 기기에 대한 액세스 권한이 부여되지 않습니다.</string>
     <string name="bot_harnesses_not_ready">준비되지 않음</string>
     <string name="bot_harnesses_others_line">각 하네스의 상태와 에이전트, 그리고 해당 하네스로 전환하는 기능.</string>
     <string name="bot_harnesses_ready">준비됨</string>

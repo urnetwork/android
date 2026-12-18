@@ -341,6 +341,11 @@
     <string name="bot_harnesses_create">Utwórz zdalny harness</string>
     <string name="bot_harnesses_create_line">Harness w enklawie, na wybranej maszynie i u wybranego dostawcy, z ceną za godzinę.</string>
     <string name="bot_harnesses_enclaves">Twoje enklawy</string>
+    <string name="bot_harnesses_key_confirm">Zarejestruj klucz SSH</string>
+    <string name="bot_harnesses_key_fingerprint">Odcisk SHA-256</string>
+    <string name="bot_harnesses_key_registered">Zarejestrowano klucz SSH</string>
+    <string name="bot_harnesses_key_review">Sprawdź klucz SSH</string>
+    <string name="bot_harnesses_key_scope">Do połączeń wychodzących ze zdalnymi środowiskami. Rejestracja nie daje dostępu do innych urządzeń.</string>
     <string name="bot_harnesses_not_ready">Niegotowy</string>
     <string name="bot_harnesses_others_line">Każdy harness z jego stanem i agentami oraz przełączanie się na niego.</string>
     <string name="bot_harnesses_ready">Gotowy</string>

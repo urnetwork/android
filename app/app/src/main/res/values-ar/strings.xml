@@ -341,6 +341,11 @@
     <string name="bot_harnesses_create">إنشاء أداة تشغيل بعيدة</string>
     <string name="bot_harnesses_create_line">أداة تشغيل داخل جيب آمن، على الجهاز والمزوّد اللذين تختارهما، بسعر بالساعة.</string>
     <string name="bot_harnesses_enclaves">جيوبك الآمنة</string>
+    <string name="bot_harnesses_key_confirm">تسجيل مفتاح SSH</string>
+    <string name="bot_harnesses_key_fingerprint">بصمة SHA-256</string>
+    <string name="bot_harnesses_key_registered">تم تسجيل مفتاح SSH</string>
+    <string name="bot_harnesses_key_review">مراجعة مفتاح SSH</string>
+    <string name="bot_harnesses_key_scope">للاتصال من هذا الجهاز ببيئات تشغيل بعيدة. لا يمنح التسجيل صلاحية الوصول إلى أجهزة أخرى.</string>
     <string name="bot_harnesses_not_ready">غير جاهز</string>
     <string name="bot_harnesses_others_line">كل أداة تشغيل مع حالتها ووكلائها، والتبديل إليها.</string>
     <string name="bot_harnesses_ready">جاهز</string>

@@ -341,6 +341,11 @@
     <string name="bot_harnesses_create">Créer un harness distant</string>
     <string name="bot_harnesses_create_line">Un harness dans une enclave, sur la machine et chez le fournisseur de votre choix, facturé à l’heure.</string>
     <string name="bot_harnesses_enclaves">Vos enclaves</string>
+    <string name="bot_harnesses_key_confirm">Enregistrer la clé SSH</string>
+    <string name="bot_harnesses_key_fingerprint">Empreinte SHA-256</string>
+    <string name="bot_harnesses_key_registered">Clé SSH enregistrée</string>
+    <string name="bot_harnesses_key_review">Vérifier la clé SSH</string>
+    <string name="bot_harnesses_key_scope">Pour les connexions sortantes aux environnements distants. L’enregistrement ne donne pas accès aux autres appareils.</string>
     <string name="bot_harnesses_not_ready">Pas prêt</string>
     <string name="bot_harnesses_others_line">Chaque harness avec son état et ses agents, et la bascule vers celui-ci.</string>
     <string name="bot_harnesses_ready">Prêt</string>

@@ -341,6 +341,11 @@
     <string name="bot_harnesses_create">ساخت هارنس راه‌دور</string>
     <string name="bot_harnesses_create_line">یک هارنس در یک محفظه، روی ماشین و ارائه‌دهنده‌ای که انتخاب می‌کنید، با قیمت ساعتی.</string>
     <string name="bot_harnesses_enclaves">محفظه‌های شما</string>
+    <string name="bot_harnesses_key_confirm">ثبت کلید SSH</string>
+    <string name="bot_harnesses_key_fingerprint">اثر انگشت SHA-256</string>
+    <string name="bot_harnesses_key_registered">کلید SSH ثبت شد</string>
+    <string name="bot_harnesses_key_review">بررسی کلید SSH</string>
+    <string name="bot_harnesses_key_scope">برای اتصال خروجی به محیط‌های اجرای راه دور. ثبت کلید اجازهٔ دسترسی به دستگاه‌های دیگر را نمی‌دهد.</string>
     <string name="bot_harnesses_not_ready">آماده نیست</string>
     <string name="bot_harnesses_others_line">هر هارنس با وضعیت و عامل‌هایش، و جابه‌جایی به آن.</string>
     <string name="bot_harnesses_ready">آماده</string>

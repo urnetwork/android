@@ -341,6 +341,11 @@
     <string name="bot_harnesses_create">Tạo harness từ xa</string>
     <string name="bot_harnesses_create_line">Một harness trong enclave, trên máy và nhà cung cấp bạn chọn, tính giá theo giờ.</string>
     <string name="bot_harnesses_enclaves">Các enclave của bạn</string>
+    <string name="bot_harnesses_key_confirm">Đăng ký khóa SSH</string>
+    <string name="bot_harnesses_key_fingerprint">Vân tay SHA-256</string>
+    <string name="bot_harnesses_key_registered">Đã đăng ký khóa SSH</string>
+    <string name="bot_harnesses_key_review">Xem lại khóa SSH</string>
+    <string name="bot_harnesses_key_scope">Dùng cho kết nối đi tới môi trường từ xa. Việc đăng ký không cấp quyền truy cập các thiết bị khác.</string>
     <string name="bot_harnesses_not_ready">Chưa sẵn sàng</string>
     <string name="bot_harnesses_others_line">Từng harness cùng trạng thái và tác tử của nó, và việc chuyển sang harness đó.</string>
     <string name="bot_harnesses_ready">Sẵn sàng</string>

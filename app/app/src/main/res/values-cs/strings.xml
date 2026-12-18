@@ -341,6 +341,11 @@
     <string name="bot_harnesses_create">Vytvořit vzdálený harness</string>
     <string name="bot_harnesses_create_line">Harness v enklávě, na stroji a u poskytovatele podle vašeho výběru, s hodinovou cenou.</string>
     <string name="bot_harnesses_enclaves">Vaše enklávy</string>
+    <string name="bot_harnesses_key_confirm">Zaregistrovat klíč SSH</string>
+    <string name="bot_harnesses_key_fingerprint">Otisk SHA-256</string>
+    <string name="bot_harnesses_key_registered">Klíč SSH je zaregistrován</string>
+    <string name="bot_harnesses_key_review">Zkontrolovat klíč SSH</string>
+    <string name="bot_harnesses_key_scope">Pro odchozí připojení ke vzdáleným prostředím. Registrace neuděluje přístup k jiným zařízením.</string>
     <string name="bot_harnesses_not_ready">Nepřipraveno</string>
     <string name="bot_harnesses_others_line">Každý harness s jeho stavem a agenty a přepnutí na něj.</string>
     <string name="bot_harnesses_ready">Připraveno</string>

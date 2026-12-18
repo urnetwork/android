@@ -341,6 +341,11 @@
     <string name="bot_harnesses_create">Crear harness remoto</string>
     <string name="bot_harnesses_create_line">Un harness en un enclave, en la máquina y el proveedor que elijas, con precio por hora.</string>
     <string name="bot_harnesses_enclaves">Tus enclaves</string>
+    <string name="bot_harnesses_key_confirm">Registrar clave SSH</string>
+    <string name="bot_harnesses_key_fingerprint">Huella SHA-256</string>
+    <string name="bot_harnesses_key_registered">Clave SSH registrada</string>
+    <string name="bot_harnesses_key_review">Revisar clave SSH</string>
+    <string name="bot_harnesses_key_scope">Para conexiones salientes a entornos remotos. El registro no concede acceso a otros dispositivos.</string>
     <string name="bot_harnesses_not_ready">No está listo</string>
     <string name="bot_harnesses_others_line">Cada harness con su estado y sus agentes, y cambiar a él.</string>
     <string name="bot_harnesses_ready">Listo</string>
