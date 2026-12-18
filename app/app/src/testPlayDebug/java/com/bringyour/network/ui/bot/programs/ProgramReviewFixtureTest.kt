@@ -8,15 +8,18 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.hasClickAction
+import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performTextReplacement
 import androidx.test.core.app.ApplicationProvider
 import com.bringyour.network.ui.bot.BotRead
 import com.bringyour.network.ui.theme.URNetworkTheme
+import java.time.Instant
 import java.time.ZoneOffset
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.buildJsonObject
@@ -72,6 +75,45 @@ class ProgramReviewFixtureTest {
 
     private val calls = mutableListOf<ProgramRequest>()
     private val actions = ProgramActions({ it() }, {}, {}, { now })
+
+    @Test
+    fun onlyTheConfirmedManualRunGetsTheSelectedDueTime() {
+        val page = ProgramDetail.read(program, """{
+            "program":{"id":"$program","name":"Report","trusted":true,"agents_running":0,"agents_total":1},
+            "actions":["run"],"deadline_seconds":900}""")
+        actions.bind(object : ProgramCommands {
+            override val refinement: ProgramRefineController? = null
+            override fun request(request: ProgramRequest, answer: (BotRead<ProgramAnswer>) -> Unit) {
+                if (request.action == ProgramAction.SHOW) answer(BotRead.Ok(ProgramAnswer.Detail(page)))
+                else calls.add(request)
+            }
+        }, true)
+        actions.open(page.row, ProgramAction.RUN)
+        val selected = checkNotNull(actions.selection)
+        compose.setContent {
+            URNetworkTheme {
+                Column(Modifier.verticalScroll(rememberScrollState())) {
+                    ProgramSheet(selected, actions, ZoneOffset.UTC) { error("unexpected document") }
+                }
+            }
+        }
+        button("Change").performClick()
+        button("Run").assertIsNotEnabled()
+        compose.onNode(hasSetTextAction()).performTextReplacement("2024-12-15 15:50")
+        button("Run").assertIsNotEnabled()
+        button("Clear").performClick()
+        compose.onNode(hasSetTextAction()).assertDoesNotExist()
+        button("Change").performClick()
+        compose.onNode(hasSetTextAction()).performTextReplacement("2027-01-04 15:50")
+        compose.runOnIdle { assertTrue(calls.isEmpty()) }
+        button("Run").performClick()
+        compose.runOnIdle {
+            val start = calls.single()
+            assertEquals(ProgramAction.RUN, start.action)
+            assertEquals(Instant.parse("2027-01-04T15:50:00Z"), start.due)
+            assertTrue(start.options.isEmpty())
+        }
+    }
 
     @Test
     fun aChangedTemplateOpensOnlyItsProposalOnTheInstalledEntry() {

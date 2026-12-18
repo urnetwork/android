@@ -17,6 +17,8 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.AnnotatedString
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import com.bringyour.network.R
+import com.bringyour.network.ui.bot.botDeadlineDate
+import java.time.Instant
 import java.time.ZoneId
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
@@ -72,6 +74,7 @@ internal fun ProgramSheet(
     val review = selection.review
     val page = selection.page
     var ready = true
+    var due: Instant? = null
     var options = JsonObject(emptyMap())
     if (review != null) {
         val body = review.body
@@ -126,6 +129,26 @@ internal fun ProgramSheet(
                 }
                 ready = inputs.all { !values[it.name].isNullOrBlank() }
                 options = JsonObject(values.mapValues { JsonPrimitive(it.value) })
+                if (page.manualDeadline) {
+                    var dueText by remember(selection, zone) { mutableStateOf<String?>(null) }
+                    ProgramTitle(stringResource(R.string.programs_deadline))
+                    val text = dueText
+                    if (text == null) {
+                        val window = page.deadlineSeconds?.let { " · $it s" }.orEmpty()
+                        ProgramsQuiet(stringResource(R.string.bot_deadline_default) + window)
+                        TextButton(onClick = { dueText = "" }) { Text(stringResource(R.string.change)) }
+                    } else {
+                        OutlinedTextField(
+                            value = text,
+                            onValueChange = { dueText = it },
+                            singleLine = true,
+                            label = { Text("YYYY-MM-DD HH:mm · $zone") },
+                        )
+                        due = botDeadlineDate(text, zone)
+                        ready = ready && due?.let(programs::canStartBy) == true
+                        TextButton(onClick = { dueText = null }) { Text(stringResource(R.string.clear)) }
+                    }
+                }
             }
             ProgramAction.STOP -> ProgramsQuiet(stringResource(R.string.programs_stop_local))
             ProgramAction.TRUST -> ProgramsQuiet(stringResource(R.string.programs_trust_warning))
@@ -153,7 +176,7 @@ internal fun ProgramSheet(
         else -> title
     }
     Button(enabled = ready, onClick = {
-        if (choose) pickFile(selection) else programs.submit(selection, options)
+        if (choose) pickFile(selection) else programs.submit(selection, options, due = due)
     }) { Text(label) }
     TextButton(onClick = { programs.back(selection) }) { Text(stringResource(R.string.cancel)) }
 }

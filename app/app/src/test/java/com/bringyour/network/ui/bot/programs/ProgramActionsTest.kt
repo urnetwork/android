@@ -1,6 +1,9 @@
 package com.bringyour.network.ui.bot.programs
 
 import com.bringyour.network.ui.bot.BotRead
+import java.time.Instant
+import kotlinx.serialization.json.buildJsonObject
+import kotlinx.serialization.json.put
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
@@ -70,6 +73,54 @@ class ProgramActionsTest {
     }
     private var now = 1_797_336_000_000L
     private val actions = ProgramActions({ it() }, {}, {}, { now }).also { it.bind(controller(), true) }
+
+    @Test
+    fun aManualDeadlineCannotReplaceAnInputOrFallBackToTheDefaultAfterExpiry() {
+        val finite = ProgramDetail.read(id, """{"program":$row,"actions":["run"],"deadline_seconds":600}""")
+        actions.open(finite.row, ProgramAction.RUN)
+        answers.removeFirst()(BotRead.Ok(ProgramAnswer.Detail(finite)))
+        val selected = checkNotNull(actions.selection)
+        val inputs = buildJsonObject { put("due", "an ordinary program input") }
+        val nowInstant = Instant.ofEpochMilli(now)
+        actions.submit(selected, inputs, due = nowInstant)
+        actions.submit(selected, inputs, due = Instant.MAX)
+        assertEquals(listOf(ProgramAction.SHOW), calls.map { it.action })
+        val future = nowInstant.plusSeconds(600)
+        actions.submit(selected, inputs, due = future)
+        val start = calls.last()
+        assertEquals(ProgramAction.RUN, start.action)
+        assertEquals(future, start.due)
+        val dispatch = mutableListOf<String>()
+        val run = { _: String, _: String -> error("a due time may not use ordinary Run") }
+        val runBy = { program: String, arguments: String, due: String ->
+            dispatch += listOf(program, arguments, due)
+            "accepted"
+        }
+        assertEquals("accepted", start.start(now, run, runBy))
+        assertTrue(runCatching { start.start(future.toEpochMilli(), run, runBy) }.isFailure)
+        assertEquals(listOf(id, inputs.toString(), future.toString()), dispatch)
+    }
+
+    @Test
+    fun ordinaryRunKeepsTheDefaultAndOpenEndedRunsHaveNoOverride() {
+        fun page(fields: String) = ProgramDetail.read(id, """{"program":$row,"actions":["run"],$fields}""")
+        assertTrue(page(""""open_ended":false""").manualDeadline)
+        assertFalse(page(""""open_ended":true""").manualDeadline)
+        assertFalse(page(""""item_deadline_seconds":300""").manualDeadline)
+        val open = page(""""open_ended":true,"item_deadline_seconds":300""")
+        actions.open(open.row, ProgramAction.RUN)
+        answers.removeFirst()(BotRead.Ok(ProgramAnswer.Detail(open)))
+        val selected = checkNotNull(actions.selection)
+        actions.submit(selected, due = Instant.ofEpochMilli(now).plusSeconds(600))
+        assertEquals(1, calls.size)
+        actions.submit(selected)
+        val start = calls.last()
+        assertNull(start.due)
+        assertEquals(id, start.start(now, { program, arguments ->
+            assertEquals("{}", arguments)
+            program
+        }, { _, _, _ -> error("unexpected override") }))
+    }
 
     private val template = """{
         "program":{"id":"$id","name":"Checks","kind":"template","trusted":true,"agents_running":0,

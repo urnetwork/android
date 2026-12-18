@@ -2,6 +2,8 @@ package com.bringyour.network.ui.bot.programs
 
 import com.bringyour.network.ui.bot.BotDeadlineAction
 import com.bringyour.network.ui.bot.BotRead
+import java.time.Instant
+import java.time.ZoneOffset
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
 
@@ -22,7 +24,26 @@ internal class ProgramRequest(
     val deadline: BotDeadlineAction? = null,
     val step: EditorStep? = null,
     val editor: ProgramEditor? = null,
+    val due: Instant? = null,
 )
+
+/** An explicit manual deadline is separate from the program's inputs and its stored schedule. */
+internal fun Instant.validProgramDeadline(now: Long): Boolean =
+    this > Instant.ofEpochMilli(now) && this <= Instant.parse("9999-12-31T23:59:59Z") &&
+        atOffset(ZoneOffset.UTC).year in 1..9999
+
+internal fun ProgramRequest.start(
+    now: Long,
+    run: (String, String) -> String,
+    runBy: (String, String, String) -> String,
+): String {
+    require(action == ProgramAction.RUN)
+    val id = requireNotNull(programId)
+    val inputs = options.toString()
+    if (due == null) return run(id, inputs)
+    require(due.validProgramDeadline(now))
+    return runBy(id, inputs, due.toString())
+}
 
 internal sealed interface ProgramAnswer {
     class Detail(val page: ProgramDetail) : ProgramAnswer
@@ -217,10 +238,18 @@ internal class ProgramActions(
         ask(shown.copy(review = null), ProgramRequest(shown.action, id, options = options))
     }
 
-    fun submit(shown: ProgramSelection, options: JsonObject = JsonObject(emptyMap()), file: String? = null) {
+    fun canStartBy(due: Instant): Boolean = due.validProgramDeadline(clock())
+
+    fun submit(
+        shown: ProgramSelection,
+        options: JsonObject = JsonObject(emptyMap()),
+        file: String? = null,
+        due: Instant? = null,
+    ) {
         if (shown !== selection || shown.busy || !active || shown.action == ProgramAction.SHOW) return
         val action = shown.action
         val page = shown.page
+        if (due != null && (action != ProgramAction.RUN || page?.manualDeadline != true || !canStartBy(due))) return
         if (action != ProgramAction.IMPORT && (page == null || !allowed(page, action))) return
         val review = shown.review
         val target = shown.editor?.target ?: shown.id
@@ -233,6 +262,7 @@ internal class ProgramActions(
         val request = ProgramRequest(
             action, target, review, options, file, shown.shareId,
             favorite = if (action == ProgramAction.FAVORITE) !requireNotNull(page).row.favorite else null,
+            due = due,
         )
         ask(shown, request)
     }

@@ -75,6 +75,7 @@ internal class ProgramDetail(
     val itemDeadlineSeconds: Long?,
     private val work: BotWorkReport? = null,
     val templateUpdate: ProgramTemplateUpdate? = null,
+    val manualDeadline: Boolean = false,
 ) {
     var runners: List<ProgramRunner> = emptyList()
     var deadline: BotDeadlineCard? = null
@@ -184,6 +185,10 @@ internal class ProgramDetail(
                 pick, refinement, page.objects("unavailable").mapNotNull { it.exact("source") }.toSet(),
                 page.number("deadline_seconds"), page.number("item_deadline_seconds"), report(page),
                 ProgramTemplateUpdate.read(row, page),
+                manualDeadline = "item_deadline_seconds" !in page && when {
+                    "open_ended" in page -> page.flag("open_ended") == false
+                    else -> (page.number("deadline_seconds") ?: 0) > 0
+                },
             )
         }
     }

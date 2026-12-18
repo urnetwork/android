@@ -110,7 +110,8 @@ internal class ProgramRequests(
             ProgramAction.FAVORITE -> programs.favorite(id, requireNotNull(request.favorite))
             ProgramAction.STOP -> programs.stop(id)
             ProgramAction.RUN -> {
-                val result = SidecarJson.parseToJsonElement(programs.run(id, request.options.toString())) as JsonObject
+                val response = request.start(System.currentTimeMillis(), programs::run, programs::runBy)
+                val result = SidecarJson.parseToJsonElement(response) as JsonObject
                 require(result.id("program") == id && result.id("run") != null)
             }
             ProgramAction.REVOKE -> programs.unshare(requireNotNull(request.shareId))
