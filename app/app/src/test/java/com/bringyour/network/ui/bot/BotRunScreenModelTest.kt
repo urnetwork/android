@@ -510,11 +510,14 @@ class BotRunScreenModelTest {
         val hint = """{"type":"first_pass","agent":"$workAgent","run":"$workRun"}"""
         val card = BotDeadlineJson.decode(workAgent, """{
             "agent":"$workAgent","clock":{"run":"$workRun","revision":18,"first_ready":"2026-04-01T11:59:00Z"},
-            "fit":{},"at":"2026-04-01T12:00:00Z","results":[{"stage":"delivered","checks":"passed","notice":true}]
+            "fit":{},"at":"2026-04-01T12:00:00Z","results":[{"at":"2026-04-01T11:59:00Z","stage":"delivered","checks":"passed","notice":true}]
         }""")
         val result = card.results.single()
         assertTrue(card.canNotify(workPair))
         assertFalse(card.copy(ready = null).canNotify(workPair))
+        assertFalse(card.copy(ready = card.observed).canNotify(workPair))
+        assertFalse(card.copy(results = listOf(result, result)).canNotify(workPair))
+        assertFalse(card.copy(results = listOf(result.copy(delivered = null))).canNotify(workPair))
         assertFalse(card.copy(reviewed = true).canNotify(workPair))
         assertFalse(card.copy(results = listOf(result.copy(check = "failed"))).canNotify(workPair))
         assertFalse(card.copy(results = listOf(result.copy(index = 1))).canNotify(workPair))
