@@ -174,6 +174,7 @@ internal fun BotRunContent(
             ui, work, workLabels, settings.workTiers, actions, openModels, openBalance, openAgents,
             BotPillsOpen(sessions = openSessions, harnesses = openHarnesses, programs = openPrograms),
         )
+        ui.session?.let { BotHarnessStrength(it.strength) }
         Box(modifier = Modifier.weight(1f).fillMaxWidth()) {
             when (val body = ui.body) {
                 is BotRunBody.Host -> BotCentered {
@@ -689,6 +690,29 @@ private fun BotCompactSheet(sheet: BotRunSheet.Compact, settings: BotRunSettings
     }
 }
 
+/** The SDK supplies the running session’s own strength separately from the current catalog. */
+@Composable
+internal fun BotHarnessStrength(strength: String, measured: Boolean? = null) {
+    val title = when (strength) {
+        "strong" -> R.string.bot_harness_strong
+        "weak" -> R.string.bot_harness_weak
+        else -> return
+    }
+    val status = when (measured) {
+        true -> stringResource(id = R.string.bot_harness_measured)
+        false -> stringResource(id = R.string.bot_harness_unmeasured)
+        null -> null
+    }
+    Column {
+        Text(
+            listOfNotNull(stringResource(id = title), status).joinToString(" · "),
+            style = MaterialTheme.typography.labelMedium,
+            color = TextOnBackground,
+        )
+        Text(stringResource(id = R.string.bot_harness_strength_explanation), style = MaterialTheme.typography.bodySmall, color = TextMuted)
+    }
+}
+
 @Composable
 private fun BotModelsSheet(sheet: BotRunSheet.Models, actions: BotRunActions) {
     Text(stringResource(id = R.string.bot_run_models_title), style = MaterialTheme.typography.titleMedium, color = TextOnBackground)
@@ -715,6 +739,7 @@ private fun BotModelsSheet(sheet: BotRunSheet.Models, actions: BotRunActions) {
                     style = MaterialTheme.typography.labelSmall,
                     color = TextMuted,
                 )
+                BotHarnessStrength(entry.strength, entry.measured)
                 if (entry.disclosureLine.isNotEmpty()) {
                     Text(entry.disclosureLine, style = MaterialTheme.typography.labelSmall, color = TextFaint)
                 }

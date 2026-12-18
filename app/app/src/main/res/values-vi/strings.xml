@@ -323,6 +323,11 @@
     <string name="bot_agents_too_long">Quá dài để gửi</string>
     <string name="bot_agents_unverified">Chưa xác minh</string>
     <string name="bot_agents_you">Bạn</string>
+    <string name="bot_harness_measured">Đã đo</string>
+    <string name="bot_harness_strength_explanation">Thêm cấu trúc cho mô hình nhỏ, giảm cấu trúc cho mô hình mạnh.</string>
+    <string name="bot_harness_strong">Môi trường thực thi mạnh</string>
+    <string name="bot_harness_unmeasured">Chưa đo</string>
+    <string name="bot_harness_weak">Môi trường thực thi yếu</string>
     <string name="bot_harnesses_create">Tạo harness từ xa</string>
     <string name="bot_harnesses_create_line">Một harness trong enclave, trên máy và nhà cung cấp bạn chọn, tính giá theo giờ.</string>
     <string name="bot_harnesses_enclaves">Các enclave của bạn</string>

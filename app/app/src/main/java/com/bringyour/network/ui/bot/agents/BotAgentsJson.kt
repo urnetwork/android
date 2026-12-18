@@ -256,7 +256,11 @@ internal object BotAgentsJson {
     }
 
     /** Runs filtered by the agent's label: its runs, newest first. */
-    fun runs(json: String, name: String): List<BotAgentRun> =
+    fun runs(
+        json: String,
+        name: String,
+        strengths: Map<String, String> = emptyMap(),
+    ): List<BotAgentRun> =
         SidecarJson.decodeFromString<RunsJson>(requireKey(json, "runs")).runs.orEmpty()
             .filter { it.agentLabel == name && it.run.isNotBlank() }
             .map {
@@ -267,6 +271,7 @@ internal object BotAgentsJson {
                     lastMillis = it.lastMillis.coerceAtLeast(it.firstMillis),
                     nodeCount = it.nodeCount.coerceAtLeast(0),
                     open = it.open,
+                    strength = if (it.open) strengths[it.run].orEmpty() else "",
                 )
             }
             .sortedByDescending { it.firstMillis }

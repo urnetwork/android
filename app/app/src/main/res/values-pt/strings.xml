@@ -323,6 +323,11 @@
     <string name="bot_agents_too_long">Demasiado longa para enviar</string>
     <string name="bot_agents_unverified">Não verificado</string>
     <string name="bot_agents_you">Você</string>
+    <string name="bot_harness_measured">Medido</string>
+    <string name="bot_harness_strength_explanation">Mais estrutura para modelos menores, menos para os mais potentes.</string>
+    <string name="bot_harness_strong">Ambiente de execução forte</string>
+    <string name="bot_harness_unmeasured">Ainda não medido</string>
+    <string name="bot_harness_weak">Ambiente de execução fraco</string>
     <string name="bot_harnesses_create">Criar harness remoto</string>
     <string name="bot_harnesses_create_line">Um harness num enclave, na máquina e no fornecedor que escolher, com preço por hora.</string>
     <string name="bot_harnesses_enclaves">Os seus enclaves</string>

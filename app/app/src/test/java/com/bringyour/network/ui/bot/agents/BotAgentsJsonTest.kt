@@ -229,6 +229,17 @@ class BotAgentsJsonTest {
     }
 
     @Test
+    fun onlyAnOpenRunUsesItsPinnedStrength() {
+        val runs = BotAgentsJson.runs(
+            """{"runs":[{"run":"old","agent_label":"builder"},{"run":"current","agent_label":"builder","open":true}]}""",
+            "builder",
+            mapOf("old" to "strong", "current" to "weak", "other" to "strong"),
+        )
+        assertEquals("", runs.single { it.run == "old" }.strength)
+        assertEquals("weak", runs.single { it.run == "current" }.strength)
+    }
+
+    @Test
     fun runsAreTheAgentsByItsLabelNewestFirst() {
         val runs = BotAgentsJson.runs(
             """

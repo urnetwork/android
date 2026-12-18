@@ -323,6 +323,11 @@
     <string name="bot_agents_too_long">برای ارسال بیش از حد طولانی است</string>
     <string name="bot_agents_unverified">تأییدنشده</string>
     <string name="bot_agents_you">شما</string>
+    <string name="bot_harness_measured">اندازه‌گیری شده</string>
+    <string name="bot_harness_strength_explanation">ساختار بیشتر برای مدل‌های کوچک‌تر و کمتر برای مدل‌های قوی.</string>
+    <string name="bot_harness_strong">محیط اجرای قوی</string>
+    <string name="bot_harness_unmeasured">هنوز اندازه‌گیری نشده</string>
+    <string name="bot_harness_weak">محیط اجرای ضعیف</string>
     <string name="bot_harnesses_create">ساخت هارنس راه‌دور</string>
     <string name="bot_harnesses_create_line">یک هارنس در یک محفظه، روی ماشین و ارائه‌دهنده‌ای که انتخاب می‌کنید، با قیمت ساعتی.</string>
     <string name="bot_harnesses_enclaves">محفظه‌های شما</string>

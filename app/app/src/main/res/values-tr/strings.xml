@@ -323,6 +323,11 @@
     <string name="bot_agents_too_long">Göndermek için çok uzun</string>
     <string name="bot_agents_unverified">Doğrulanmadı</string>
     <string name="bot_agents_you">Siz</string>
+    <string name="bot_harness_measured">Ölçüldü</string>
+    <string name="bot_harness_strength_explanation">Küçük modeller için daha fazla, güçlü modeller için daha az yapı.</string>
+    <string name="bot_harness_strong">Güçlü çalıştırma ortamı</string>
+    <string name="bot_harness_unmeasured">Henüz ölçülmedi</string>
+    <string name="bot_harness_weak">Zayıf çalıştırma ortamı</string>
     <string name="bot_harnesses_create">Uzak harness oluştur</string>
     <string name="bot_harnesses_create_line">Seçtiğiniz makinede ve sağlayıcıda, bir enklav içinde çalışan, saatlik ücretli bir harness.</string>
     <string name="bot_harnesses_enclaves">Enklavlarınız</string>

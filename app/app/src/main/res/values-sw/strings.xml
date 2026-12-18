@@ -323,6 +323,11 @@
     <string name="bot_agents_too_long">Ni ndefu mno kutumwa</string>
     <string name="bot_agents_unverified">Haijathibitishwa</string>
     <string name="bot_agents_you">Wewe</string>
+    <string name="bot_harness_measured">Imepimwa</string>
+    <string name="bot_harness_strength_explanation">Muundo zaidi kwa miundo midogo, na kidogo kwa yenye nguvu.</string>
+    <string name="bot_harness_strong">Mazingira thabiti ya utekelezaji</string>
+    <string name="bot_harness_unmeasured">Bado haijapimwa</string>
+    <string name="bot_harness_weak">Mazingira dhaifu ya utekelezaji</string>
     <string name="bot_harnesses_create">Unda harness ya mbali</string>
     <string name="bot_harnesses_create_line">Harness ndani ya enclave, kwenye mashine na mtoa huduma unayemchagua, kwa bei ya kila saa.</string>
     <string name="bot_harnesses_enclaves">Enclave zako</string>

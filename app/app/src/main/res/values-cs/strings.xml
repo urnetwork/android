@@ -323,6 +323,11 @@
     <string name="bot_agents_too_long">Příliš dlouhé na odeslání</string>
     <string name="bot_agents_unverified">Neověřeno</string>
     <string name="bot_agents_you">Vy</string>
+    <string name="bot_harness_measured">Změřeno</string>
+    <string name="bot_harness_strength_explanation">Více struktury pro menší modely, méně pro ty silné.</string>
+    <string name="bot_harness_strong">Silné běhové prostředí</string>
+    <string name="bot_harness_unmeasured">Zatím nezměřeno</string>
+    <string name="bot_harness_weak">Slabé běhové prostředí</string>
     <string name="bot_harnesses_create">Vytvořit vzdálený harness</string>
     <string name="bot_harnesses_create_line">Harness v enklávě, na stroji a u poskytovatele podle vašeho výběru, s hodinovou cenou.</string>
     <string name="bot_harnesses_enclaves">Vaše enklávy</string>

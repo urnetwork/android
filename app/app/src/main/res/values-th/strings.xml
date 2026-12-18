@@ -323,6 +323,11 @@
     <string name="bot_agents_too_long">ยาวเกินกว่าจะส่งได้</string>
     <string name="bot_agents_unverified">ยังไม่ได้ยืนยัน</string>
     <string name="bot_agents_you">คุณ</string>
+    <string name="bot_harness_measured">วัดแล้ว</string>
+    <string name="bot_harness_strength_explanation">เพิ่มโครงสร้างสำหรับโมเดลขนาดเล็ก และลดโครงสร้างสำหรับโมเดลที่มีประสิทธิภาพสูง</string>
+    <string name="bot_harness_strong">สภาพแวดล้อมการทำงานแบบเข้ม</string>
+    <string name="bot_harness_unmeasured">ยังไม่ได้วัด</string>
+    <string name="bot_harness_weak">สภาพแวดล้อมการทำงานแบบอ่อน</string>
     <string name="bot_harnesses_create">สร้าง harness ระยะไกล</string>
     <string name="bot_harnesses_create_line">harness ใน enclave บนเครื่องและผู้ให้บริการที่คุณเลือก คิดราคาเป็นรายชั่วโมง</string>
     <string name="bot_harnesses_enclaves">enclave ของคุณ</string>

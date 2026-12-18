@@ -11,6 +11,7 @@ import com.bringyour.network.sidecar.executeOrDrop
 import com.bringyour.network.sidecar.sidecarAnswerOf
 import com.bringyour.network.sidecar.sidecarSurfaceRuns
 import com.bringyour.network.ui.bot.BotRead
+import com.bringyour.network.ui.bot.BotRunJson
 import com.bringyour.network.ui.bot.botSanitize
 import com.bringyour.sdk.Sdk
 import com.bringyour.sdk.Sidecar
@@ -193,7 +194,11 @@ private class SdkBotAgentsController(
     }
 
     override fun runs(name: String, answer: (BotRead<List<BotAgentRun>?>) -> Unit) = read(answer) {
-        harnesses.harnessOf(sidecar)?.let { BotAgentsJson.runs(it.runs(BotAgentsJson.runsRequest(name)), name) }
+        harnesses.harnessOf(sidecar)?.let { harness ->
+            val agents = runCatching { BotRunJson.harnessAgents(harness.agents()) }.getOrDefault(listOf())
+            val strengths = agents.associate { it.run to it.strength }
+            BotAgentsJson.runs(harness.runs(BotAgentsJson.runsRequest(name)), name, strengths)
+        }
     }
 
     override fun send(to: String, body: String, answer: (BotRead<Unit>) -> Unit) =

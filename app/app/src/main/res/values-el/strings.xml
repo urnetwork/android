@@ -323,6 +323,11 @@
     <string name="bot_agents_too_long">Πολύ μεγάλο για αποστολή</string>
     <string name="bot_agents_unverified">Μη επαληθευμένο</string>
     <string name="bot_agents_you">Εσείς</string>
+    <string name="bot_harness_measured">Μετρήθηκε</string>
+    <string name="bot_harness_strength_explanation">Περισσότερη δομή για μικρότερα μοντέλα, λιγότερη για ισχυρά.</string>
+    <string name="bot_harness_strong">Ισχυρό περιβάλλον εκτέλεσης</string>
+    <string name="bot_harness_unmeasured">Δεν έχει μετρηθεί ακόμη</string>
+    <string name="bot_harness_weak">Αδύναμο περιβάλλον εκτέλεσης</string>
     <string name="bot_harnesses_create">Δημιουργία απομακρυσμένου harness</string>
     <string name="bot_harnesses_create_line">Ένα harness σε θύλακα, στο μηχάνημα και στον πάροχο που επιλέγετε, με χρέωση ανά ώρα.</string>
     <string name="bot_harnesses_enclaves">Οι θύλακές σας</string>

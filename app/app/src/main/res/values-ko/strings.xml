@@ -323,6 +323,11 @@
     <string name="bot_agents_too_long">너무 길어서 보낼 수 없습니다</string>
     <string name="bot_agents_unverified">확인되지 않음</string>
     <string name="bot_agents_you">나</string>
+    <string name="bot_harness_measured">측정됨</string>
+    <string name="bot_harness_strength_explanation">작은 모델에는 더 많은 구조를, 강력한 모델에는 더 적은 구조를 적용합니다.</string>
+    <string name="bot_harness_strong">강한 하네스</string>
+    <string name="bot_harness_unmeasured">아직 측정하지 않음</string>
+    <string name="bot_harness_weak">약한 하네스</string>
     <string name="bot_harnesses_create">원격 하네스 만들기</string>
     <string name="bot_harnesses_create_line">선택한 머신과 공급자에서 실행되는 엔클레이브 안의 하네스로, 시간 단위로 요금이 매겨집니다.</string>
     <string name="bot_harnesses_enclaves">엔클레이브</string>
