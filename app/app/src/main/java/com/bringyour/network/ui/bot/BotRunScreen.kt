@@ -75,6 +75,8 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import com.bringyour.network.R
+import com.bringyour.network.ui.bot.models.ModelTask
+import com.bringyour.network.ui.bot.models.title
 import com.bringyour.network.ui.bot.limit.PlanLimitActions
 import com.bringyour.network.ui.bot.limit.PlanLimitCards
 import com.bringyour.network.ui.bot.limit.PlanLimitUi
@@ -111,8 +113,21 @@ fun BotRunScreen(
     openSessions: (() -> Unit)? = null,
     openHarnesses: (() -> Unit)? = null,
     openPrograms: (() -> Unit)? = null,
+    pickerTask: String = "chat",
+    onPickerTask: (String) -> Unit = {},
 ) {
     val context = LocalContext.current
+    LifecycleResumeEffect(viewModel, pickerTask) {
+        viewModel.resumePicker(pickerTask)
+        onPauseOrDispose { }
+    }
+    val failure = viewModel.ui.notice as? BotRunNotice.Failed
+    LaunchedEffect(failure) {
+        if (failure?.kind == BotFailure.NEW_AGENT && failure.message.contains("Pick a model to start") && openModels != null) {
+            viewModel.actions.dismissNotice()
+            openModels()
+        }
+    }
     // T23: a plan's limit that arrived while the run was away is read when it shows again
     LifecycleResumeEffect(viewModel) {
         viewModel.limits.setVisible(true)
@@ -131,7 +146,12 @@ fun BotRunScreen(
                 runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, uri)) }
             }
         },
-        openModels = openModels,
+        openModels = openModels?.let { open ->
+            {
+                onPickerTask(viewModel.ui.modelTask.ifEmpty { pickerTask })
+                open()
+            }
+        },
         openBalance = openBalance,
         openAgents = openAgents,
         openSessions = openSessions,
@@ -258,10 +278,12 @@ private fun BotPills(
                 Text(stringResource(id = R.string.bot_run_this_device), style = MaterialTheme.typography.labelMedium, color = TextOnBackground)
             }
             val model = ui.model
+            val task = ModelTask.entries.firstOrNull { it.id == ui.modelTask }
+            val suffix = if (task == null) "" else " · " + task.title()
             if (model == null && openModels != null) {
                 // no model yet: the pill still opens Models (T4)
                 BotPill(onClick = openModels, icon = { BotPillIcon(Icons.Outlined.Psychology) }) {
-                    Text(stringResource(id = R.string.models_title), style = MaterialTheme.typography.labelMedium, color = TextOnBackground)
+                    Text(stringResource(id = R.string.models_title) + suffix, style = MaterialTheme.typography.labelMedium, color = TextOnBackground)
                 }
             }
             if (model != null) {
@@ -272,7 +294,7 @@ private fun BotPills(
                         else -> Unit
                     }
                 }) {
-                    Text(model.name, style = MaterialTheme.typography.labelMedium, color = TextOnBackground, maxLines = 1)
+                    Text(model.name + suffix, style = MaterialTheme.typography.labelMedium, color = TextOnBackground, maxLines = 1)
                 }
             }
             val agentCount = ui.agents

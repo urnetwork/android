@@ -29,7 +29,7 @@ internal sealed interface BotEvent {
     // the agent it is of, "" for none
     val agent: String
 
-    data class AgentStart(override val agent: String) : BotEvent
+    data class AgentStart(override val agent: String, val pickWarning: String = "") : BotEvent
 
     data class Problem(val title: String, val untrusted: Boolean)
 
@@ -216,7 +216,7 @@ internal object BotEvents {
         val event = runCatching { SidecarJson.parseToJsonElement(json) }.getOrNull() as? JsonObject ?: return null
         val agent = event.text("agent")
         return when (event.text("type")) {
-            "agent_start" -> BotEvent.AgentStart(agent)
+            "agent_start" -> BotEvent.AgentStart(agent, event.text("pick_warning"))
             "agent_end" -> {
                 val issues = (event["leftOpen"] as? JsonArray).orEmpty().mapNotNull { item ->
                     val thread = item as? JsonObject ?: return@mapNotNull null
