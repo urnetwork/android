@@ -3360,6 +3360,10 @@ class MainApplication : Application(), Configuration.Provider {
         // signed out, by the user or by the sdk: the account's sign-in notice
         // ends with the sign-in it was about
         accountSignInNotices.clear()
+        com.bringyour.network.ui.wallet.BittensorKeyScreenRequests.clear()
+        androidx.core.app.NotificationManagerCompat.from(this).cancel(
+            com.bringyour.network.ui.wallet.BittensorKeyReminderNotice.NOTIFICATION_ID
+        )
         // from here no connect is admitted on the signed-out device, and its
         // connects still queued never run; its disconnects still do
         device?.let { connectCommands.signOutStarted(it) }

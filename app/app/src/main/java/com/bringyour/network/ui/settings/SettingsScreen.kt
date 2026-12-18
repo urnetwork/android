@@ -2398,7 +2398,7 @@ private fun SettingsScreen(
                         URButton(
                             onClick = {
                                 setShowDeleteAccountDialog(false)
-                                BittensorKeyScreenRequests.request()
+                                BittensorKeyScreenRequests.request(keyReview?.owner)
                             },
                             enabled = !isDeletingAccount,
                             modifier = Modifier

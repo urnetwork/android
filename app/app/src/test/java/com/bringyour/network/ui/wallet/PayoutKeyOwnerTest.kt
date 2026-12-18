@@ -14,6 +14,58 @@ class PayoutKeyOwnerTest {
     private val first = "00000000-0000-0000-0000-000000000002"
     private val second = "00000000-0000-0000-0000-000000000003"
 
+    @Test
+    fun aDelayedReminderOrWarningCannotOpenAnotherMembersKey() {
+        var signedIn = true
+        val owner = checkNotNull(PayoutKeyOwner.create(network, first) { signedIn })
+        val next = checkNotNull(PayoutKeyOwner.create(network, second) { true })
+        val opens = BittensorKeyScreenRequests
+        opens.clear()
+        try {
+            assertFalse(opens.prepareReminder(owner, null))
+            assertFalse(opens.prepareReminder(next, owner.storageId))
+            opens.openReminder()
+            assertNull(opens.navigation.value)
+            assertTrue(opens.prepareReminder(owner, owner.storageId))
+            opens.openReminder()
+            val reminder = checkNotNull(opens.navigation.value)
+            signedIn = false
+            assertFalse(opens.consumeNavigation(reminder))
+            opens.request(owner)
+            assertNull(opens.navigation.value)
+            assertNull(opens.screen.value)
+            opens.request(next)
+            val warning = checkNotNull(opens.navigation.value)
+            assertFalse(opens.consumeNavigation(reminder))
+            assertTrue(opens.consumeNavigation(warning))
+            assertFalse(opens.take(reminder))
+            assertTrue(opens.take(warning))
+            assertFalse(opens.take(warning))
+            opens.openReminder()
+            assertNull(opens.navigation.value)
+        } finally {
+            opens.clear()
+        }
+    }
+
+    @Test
+    fun pendingKeyScreenDoesNotSurviveALoginChangeBeforeTheFlowIsReady() {
+        var signedIn = true
+        val owner = checkNotNull(PayoutKeyOwner.create(network, first) { signedIn })
+        val opens = BittensorKeyScreenRequests
+        opens.clear()
+        try {
+            opens.request(owner)
+            assertTrue(opens.consumeNavigation(opens.navigation.value))
+            val waiting = checkNotNull(opens.screen.value)
+            signedIn = false
+            assertFalse(opens.take(waiting))
+            assertNull(opens.screen.value)
+        } finally {
+            opens.clear()
+        }
+    }
+
     // No encrypted records or real keys. Each marker only identifies the caller that stored it.
     private class Items : BittensorLocalKeyStore {
         val markers = mutableMapOf<String, String>()

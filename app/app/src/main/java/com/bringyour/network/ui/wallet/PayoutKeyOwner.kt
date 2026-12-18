@@ -6,6 +6,7 @@ import com.bringyour.network.MainApplication
 import com.bringyour.network.ui.account.team.isTeamMemberId
 import com.bringyour.sdk.BittensorLocalKeyStore
 import com.bringyour.sdk.Sdk
+import java.lang.ref.WeakReference
 import java.security.MessageDigest
 
 /**
@@ -29,10 +30,14 @@ internal class PayoutKeyOwner private constructor(
 
         fun active(manager: DeviceManager): PayoutKeyOwner? {
             val generation = manager.deviceGeneration
-            val device = manager.device ?: return null
+            // A delayed request may outlive this login. Keep neither the old device nor its JWT alive.
+            val device = WeakReference(manager.device ?: return null)
             val signIn = manager.jwtFlow.value ?: return null
+            val identity = WeakReference(signIn)
             return create(signIn.networkId?.idStr, signIn.userId?.idStr) {
-                manager.deviceGeneration == generation && manager.device === device && manager.jwtFlow.value === signIn
+                manager.deviceGeneration == generation &&
+                    device.get()?.let { it === manager.device } == true &&
+                    identity.get()?.let { it === manager.jwtFlow.value } == true
             }
         }
 

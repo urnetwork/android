@@ -72,6 +72,7 @@ import com.bringyour.network.ui.theme.MainBorderBase
 import com.bringyour.network.ui.theme.URNetworkTheme
 import com.bringyour.network.ui.theme.floatingEdge
 import com.bringyour.network.ui.wallet.BittensorKeyScreenRequests
+import com.bringyour.network.ui.wallet.PayoutKeyOwner
 import com.bringyour.network.ui.wallet.BittensorKeySignOut
 import com.bringyour.network.ui.wallet.BittensorKeySignOutDialog
 import com.bringyour.network.utils.isTv
@@ -96,7 +97,7 @@ fun AccountSwitcher(
     var isOverlayVisible by rememberSaveable { mutableStateOf(false) }
     val focusRequester = remember { FocusRequester()}
     // the sign out waiting on the payout key's warning (the mocks' 3f)
-    var keySignOutPending by remember { mutableStateOf(false) }
+    var keySignOutPending by remember { mutableStateOf<PayoutKeyOwner?>(null) }
 
     val signOut: () -> Unit = {
         application?.logout()
@@ -181,8 +182,9 @@ fun AccountSwitcher(
                     onSignOut = {
                         isOverlayVisible = false
                         // warned first while the network's payout key isn't saved
-                        if (BittensorKeySignOut.needsBackup(context)) {
-                            keySignOutPending = true
+                        val owner = application?.let { PayoutKeyOwner.active(it.deviceManager) }
+                        if (owner != null && BittensorKeySignOut.needsBackup(context, owner.networkId)) {
+                            keySignOutPending = owner
                         } else {
                             signOut()
                         }
@@ -192,17 +194,17 @@ fun AccountSwitcher(
         }
     }
 
-    if (keySignOutPending) {
+    keySignOutPending?.let { owner ->
         BittensorKeySignOutDialog(
             onBackUpFirst = {
-                keySignOutPending = false
-                BittensorKeyScreenRequests.request()
+                keySignOutPending = null
+                BittensorKeyScreenRequests.request(owner)
             },
             onSignOut = {
-                keySignOutPending = false
-                signOut()
+                keySignOutPending = null
+                if (owner.current()) signOut()
             },
-            onDismiss = { keySignOutPending = false },
+            onDismiss = { keySignOutPending = null },
         )
     }
 }

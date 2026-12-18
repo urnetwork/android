@@ -37,7 +37,7 @@ internal fun TeamDeletionDialog(removal: TeamDeletion) {
     val keyReview = remember(request) { BittensorKeySignOut.reviewDeletion(context, request.target.networkId) }
     TeamDeletionConfirmation(removal, request, keyReview) {
         removal.cancel()
-        BittensorKeyScreenRequests.request()
+        BittensorKeyScreenRequests.request(keyReview?.owner)
     }
 }
 
