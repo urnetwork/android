@@ -2080,6 +2080,13 @@
     <string name="programs_place_device">อุปกรณ์อื่น</string>
     <string name="programs_place_enclave">เอนเคลฟ</string>
     <string name="programs_place_this_device">อุปกรณ์นี้</string>
+    <string name="programs_refine_approval">การทำงานที่ปรับปรุงแล้วจะขออนุมัติก่อนดำเนินการภายนอกทุกครั้ง</string>
+    <string name="programs_refine_copies">แต่ละครั้งจะทดลองกับสำเนาที่ไม่ส่งผลภายนอกก่อน แล้วจึงทำงานจริงเพียงครั้งเดียว</string>
+    <string name="programs_refine_estimate">ใช้โทเค็นประมาณ 6 ถึง 8 เท่าและรอนานขึ้น 3 เท่า ยังไม่ได้วัดสำหรับโมเดลนี้</string>
+    <string name="programs_refine_off">ปิดการปรับปรุงการทำงานไหม</string>
+    <string name="programs_refine_previous_plain">การทำงานปกติครั้งก่อน</string>
+    <string name="programs_refine_runs">ปรับปรุงการทำงาน</string>
+    <string name="programs_refine_scheduled">การทำงานตามกำหนดเวลาจะรอการอนุมัติจากคุณ</string>
     <string name="programs_row_next_run">เรียกใช้ครั้งถัดไป %1$s</string>
     <string name="programs_row_schedule_paused">หยุดกำหนดเวลาชั่วคราว</string>
     <string name="programs_row_spend_today">วันนี้ %1$s</string>

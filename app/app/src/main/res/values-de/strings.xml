@@ -2080,6 +2080,13 @@
     <string name="programs_place_device">Anderes Gerät</string>
     <string name="programs_place_enclave">Enklave</string>
     <string name="programs_place_this_device">Dieses Gerät</string>
+    <string name="programs_refine_approval">Ein optimierter Durchlauf fragt vor jeder externen Aktion um Erlaubnis.</string>
+    <string name="programs_refine_copies">Jeder Durchlauf wird zuerst an Kopien ohne Außenwirkung getestet und dann einmal tatsächlich ausgeführt.</string>
+    <string name="programs_refine_estimate">Etwa 6- bis 8-mal so viele Token und die dreifache Wartezeit. Für dieses Modell nicht gemessen.</string>
+    <string name="programs_refine_off">Optimierung der Durchläufe ausschalten?</string>
+    <string name="programs_refine_previous_plain">Vorheriger normaler Lauf</string>
+    <string name="programs_refine_runs">Durchläufe optimieren</string>
+    <string name="programs_refine_scheduled">Ein geplanter Lauf wartet auf deine Freigabe.</string>
     <string name="programs_row_next_run">Nächster Lauf %1$s</string>
     <string name="programs_row_schedule_paused">Zeitplan pausiert</string>
     <string name="programs_row_spend_today">%1$s heute</string>

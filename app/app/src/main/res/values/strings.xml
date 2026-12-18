@@ -2099,6 +2099,13 @@
     <string name="programs_place_device">Another device</string>
     <string name="programs_place_enclave">Enclave</string>
     <string name="programs_place_this_device">This device</string>
+    <string name="programs_refine_approval">A refined run asks before every outward action.</string>
+    <string name="programs_refine_copies">Each run is tried in copies that act on nothing, then once for real.</string>
+    <string name="programs_refine_estimate">About 6 to 8 times as many tokens and three times the wait. Not measured for this model.</string>
+    <string name="programs_refine_off">Turn off refined runs?</string>
+    <string name="programs_refine_previous_plain">Previous plain run</string>
+    <string name="programs_refine_runs">Refine runs</string>
+    <string name="programs_refine_scheduled">A scheduled run waits for your approval.</string>
     <string name="programs_row_next_run">Next run %1$s</string>
     <string name="programs_row_schedule_paused">Schedule paused</string>
     <string name="programs_row_spend_today">%1$s today</string>

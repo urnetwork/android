@@ -2080,6 +2080,13 @@
     <string name="programs_place_device">其他设备</string>
     <string name="programs_place_enclave">飞地</string>
     <string name="programs_place_this_device">此设备</string>
+    <string name="programs_refine_approval">优化后的运行在每次执行外部操作前都会请求批准。</string>
+    <string name="programs_refine_copies">每次运行都会先在不影响外部的副本中试运行，然后再正式运行一次。</string>
+    <string name="programs_refine_estimate">令牌用量约为 6 到 8 倍，等待时间约为 3 倍。此模型尚未实测。</string>
+    <string name="programs_refine_off">要关闭运行优化吗？</string>
+    <string name="programs_refine_previous_plain">上一次普通运行</string>
+    <string name="programs_refine_runs">优化运行</string>
+    <string name="programs_refine_scheduled">计划运行会等待你批准。</string>
     <string name="programs_row_next_run">下次运行 %1$s</string>
     <string name="programs_row_schedule_paused">排程已暂停</string>
     <string name="programs_row_spend_today">今天 %1$s</string>

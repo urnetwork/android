@@ -2080,6 +2080,13 @@
     <string name="programs_place_device">دستگاهی دیگر</string>
     <string name="programs_place_enclave">محفظه امن</string>
     <string name="programs_place_this_device">این دستگاه</string>
+    <string name="programs_refine_approval">اجرای بهبودیافته پیش از هر اقدام بیرونی اجازه می‌گیرد.</string>
+    <string name="programs_refine_copies">هر اجرا ابتدا روی نسخه‌هایی بدون اثر بیرونی آزمایش می‌شود و سپس فقط یک بار به‌طور واقعی انجام می‌شود.</string>
+    <string name="programs_refine_estimate">حدود ۶ تا ۸ برابر توکن و سه برابر زمان انتظار. برای این مدل اندازه‌گیری نشده است.</string>
+    <string name="programs_refine_off">بهبود اجراها خاموش شود؟</string>
+    <string name="programs_refine_previous_plain">اجرای عادی قبلی</string>
+    <string name="programs_refine_runs">بهبود اجراها</string>
+    <string name="programs_refine_scheduled">اجرای زمان‌بندی‌شده منتظر تأیید شما می‌ماند.</string>
     <string name="programs_row_next_run">اجرای بعدی %1$s</string>
     <string name="programs_row_schedule_paused">زمان‌بندی متوقف شده است</string>
     <string name="programs_row_spend_today">%1$s امروز</string>

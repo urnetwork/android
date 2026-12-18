@@ -2080,6 +2080,13 @@
     <string name="programs_place_device">Outro dispositivo</string>
     <string name="programs_place_enclave">Enclave</string>
     <string name="programs_place_this_device">Este dispositivo</string>
+    <string name="programs_refine_approval">A execução melhorada pede autorização antes de cada ação externa.</string>
+    <string name="programs_refine_copies">Cada execução é testada em cópias sem efeitos externos e depois realizada uma única vez.</string>
+    <string name="programs_refine_estimate">Cerca de 6 a 8 vezes mais tokens e o triplo da espera. Sem medição para este modelo.</string>
+    <string name="programs_refine_off">Desativar a melhoria das execuções?</string>
+    <string name="programs_refine_previous_plain">Execução normal anterior</string>
+    <string name="programs_refine_runs">Melhorar execuções</string>
+    <string name="programs_refine_scheduled">Uma execução agendada aguarda sua aprovação.</string>
     <string name="programs_row_next_run">Próxima execução: %1$s</string>
     <string name="programs_row_schedule_paused">Agendamento pausado</string>
     <string name="programs_row_spend_today">%1$s hoje</string>

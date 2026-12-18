@@ -2080,6 +2080,13 @@
     <string name="programs_place_device">Другое устройство</string>
     <string name="programs_place_enclave">Анклав</string>
     <string name="programs_place_this_device">Это устройство</string>
+    <string name="programs_refine_approval">Улучшенный запуск запрашивает разрешение перед каждым внешним действием.</string>
+    <string name="programs_refine_copies">Каждый запуск сначала проверяется на копиях без внешних действий, а затем выполняется один раз по-настоящему.</string>
+    <string name="programs_refine_estimate">Примерно в 6–8 раз больше токенов и втрое дольше ждать. Для этой модели замеров нет.</string>
+    <string name="programs_refine_off">Отключить улучшение запусков?</string>
+    <string name="programs_refine_previous_plain">Предыдущий обычный запуск</string>
+    <string name="programs_refine_runs">Улучшать запуски</string>
+    <string name="programs_refine_scheduled">Запуск по расписанию ждёт вашего одобрения.</string>
     <string name="programs_row_next_run">Следующий запуск: %1$s</string>
     <string name="programs_row_schedule_paused">Расписание приостановлено</string>
     <string name="programs_row_spend_today">%1$s сегодня</string>

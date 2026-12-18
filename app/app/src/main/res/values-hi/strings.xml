@@ -2080,6 +2080,13 @@
     <string name="programs_place_device">दूसरा डिवाइस</string>
     <string name="programs_place_enclave">एन्क्लेव</string>
     <string name="programs_place_this_device">यह डिवाइस</string>
+    <string name="programs_refine_approval">बेहतर बनाया गया रन हर बाहरी कार्रवाई से पहले अनुमति माँगता है।</string>
+    <string name="programs_refine_copies">हर रन पहले ऐसी कॉपियों पर आज़माया जाता है जिनका बाहर कोई असर नहीं होता, फिर एक बार असल में चलाया जाता है।</string>
+    <string name="programs_refine_estimate">लगभग 6 से 8 गुना टोकन और तीन गुना प्रतीक्षा समय। इस मॉडल के लिए मापा नहीं गया।</string>
+    <string name="programs_refine_off">रन बेहतर बनाना बंद करें?</string>
+    <string name="programs_refine_previous_plain">पिछला सामान्य रन</string>
+    <string name="programs_refine_runs">रन बेहतर बनाएँ</string>
+    <string name="programs_refine_scheduled">शेड्यूल किया गया रन आपकी मंज़ूरी का इंतज़ार करता है।</string>
     <string name="programs_row_next_run">अगला रन %1$s</string>
     <string name="programs_row_schedule_paused">शेड्यूल रुका हुआ है</string>
     <string name="programs_row_spend_today">आज %1$s</string>

@@ -2080,6 +2080,13 @@
     <string name="programs_place_device">Inne urządzenie</string>
     <string name="programs_place_enclave">Enklawa</string>
     <string name="programs_place_this_device">To urządzenie</string>
+    <string name="programs_refine_approval">Ulepszone uruchomienie prosi o zgodę przed każdą czynnością zewnętrzną.</string>
+    <string name="programs_refine_copies">Każde uruchomienie jest najpierw testowane na kopiach bez skutków zewnętrznych, a następnie wykonywane raz na żywo.</string>
+    <string name="programs_refine_estimate">Około 6–8 razy więcej tokenów i trzy razy dłuższe oczekiwanie. Brak pomiaru dla tego modelu.</string>
+    <string name="programs_refine_off">Wyłączyć ulepszanie uruchomień?</string>
+    <string name="programs_refine_previous_plain">Poprzednie zwykłe uruchomienie</string>
+    <string name="programs_refine_runs">Ulepszaj uruchomienia</string>
+    <string name="programs_refine_scheduled">Zaplanowane uruchomienie czeka na zatwierdzenie.</string>
     <string name="programs_row_next_run">Następne uruchomienie: %1$s</string>
     <string name="programs_row_schedule_paused">Harmonogram wstrzymany</string>
     <string name="programs_row_spend_today">%1$s dzisiaj</string>

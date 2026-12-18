@@ -2080,6 +2080,13 @@
     <string name="programs_place_device">다른 기기</string>
     <string name="programs_place_enclave">엔클레이브</string>
     <string name="programs_place_this_device">이 기기</string>
+    <string name="programs_refine_approval">개선된 실행은 외부 작업을 할 때마다 승인을 요청합니다.</string>
+    <string name="programs_refine_copies">각 실행은 외부에 영향을 주지 않는 복사본에서 시험한 뒤 실제로 한 번 실행됩니다.</string>
+    <string name="programs_refine_estimate">토큰은 약 6~8배, 대기 시간은 약 3배입니다. 이 모델에서는 측정하지 않았습니다.</string>
+    <string name="programs_refine_off">실행 개선을 끌까요?</string>
+    <string name="programs_refine_previous_plain">이전 일반 실행</string>
+    <string name="programs_refine_runs">실행 개선</string>
+    <string name="programs_refine_scheduled">예약된 실행은 승인을 기다립니다.</string>
     <string name="programs_row_next_run">다음 실행 %1$s</string>
     <string name="programs_row_schedule_paused">일정 일시중지됨</string>
     <string name="programs_row_spend_today">오늘 %1$s</string>

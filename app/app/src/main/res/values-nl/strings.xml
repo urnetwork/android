@@ -2080,6 +2080,13 @@
     <string name="programs_place_device">Ander apparaat</string>
     <string name="programs_place_enclave">Enclave</string>
     <string name="programs_place_this_device">Dit apparaat</string>
+    <string name="programs_refine_approval">Een verbeterde uitvoering vraagt voor elke externe actie om toestemming.</string>
+    <string name="programs_refine_copies">Elke uitvoering wordt eerst getest op kopieën zonder externe gevolgen en daarna één keer echt uitgevoerd.</string>
+    <string name="programs_refine_estimate">Ongeveer 6 tot 8 keer zoveel tokens en drie keer zo lang wachten. Niet gemeten voor dit model.</string>
+    <string name="programs_refine_off">Verbetering van uitvoeringen uitschakelen?</string>
+    <string name="programs_refine_previous_plain">Vorige gewone uitvoering</string>
+    <string name="programs_refine_runs">Uitvoeringen verbeteren</string>
+    <string name="programs_refine_scheduled">Een geplande uitvoering wacht op je goedkeuring.</string>
     <string name="programs_row_next_run">Volgende run %1$s</string>
     <string name="programs_row_schedule_paused">Schema gepauzeerd</string>
     <string name="programs_row_spend_today">%1$s vandaag</string>

@@ -2080,6 +2080,13 @@
     <string name="programs_place_device">Autre appareil</string>
     <string name="programs_place_enclave">Enclave</string>
     <string name="programs_place_this_device">Cet appareil</string>
+    <string name="programs_refine_approval">Une exécution améliorée demande votre accord avant chaque action externe.</string>
+    <string name="programs_refine_copies">Chaque exécution est testée sur des copies sans effet externe, puis effectuée une seule fois pour de bon.</string>
+    <string name="programs_refine_estimate">Environ 6 à 8 fois plus de jetons et 3 fois plus d’attente. Non mesuré pour ce modèle.</string>
+    <string name="programs_refine_off">Désactiver l’amélioration des exécutions ?</string>
+    <string name="programs_refine_previous_plain">Exécution normale précédente</string>
+    <string name="programs_refine_runs">Améliorer les exécutions</string>
+    <string name="programs_refine_scheduled">Une exécution planifiée attend votre approbation.</string>
     <string name="programs_row_next_run">Prochaine exécution : %1$s</string>
     <string name="programs_row_schedule_paused">Planification en pause</string>
     <string name="programs_row_spend_today">%1$s aujourd\'hui</string>
