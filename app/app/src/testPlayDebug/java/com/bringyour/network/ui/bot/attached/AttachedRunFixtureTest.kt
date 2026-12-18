@@ -31,14 +31,26 @@ class AttachedRunFixtureTest {
     }
 
     @Test
-    fun queuedReasonPositionAndUnansweredTimeoutPermitOnlyTheNamedSwitch() {
-        show(run)
-        listOf("same folder", "Position 3", "laptop is away", "Withdraw").forEach {
+    fun unansweredTimeoutPermitsWithdrawalButNoSwitch() {
+        show(run.copy(position = 0))
+        listOf("laptop is away", "Withdraw").forEach {
             compose.onNodeWithText(it).assertIsDisplayed()
         }
         compose.onNodeWithText("Queue instead").assertDoesNotExist()
+        compose.onNodeWithText("Start now instead").assertDoesNotExist()
+    }
+
+    @Test
+    fun acknowledgedQueuePositionPermitsOnlyTheNamedSwitch() {
+        val queued = run.copy(acknowledged = true)
+        show(queued)
+        listOf("same folder", "Position 3", "Withdraw").forEach {
+            compose.onNodeWithText(it).assertIsDisplayed()
+        }
+        compose.onNodeWithText("laptop is away").assertDoesNotExist()
+        compose.onNodeWithText("Queue instead").assertDoesNotExist()
         compose.onNodeWithText("Start now instead").performClick()
-        compose.runOnIdle { assertEquals(run, (sent.single() as AttachAction.Switch).run) }
+        compose.runOnIdle { assertEquals(queued, (sent.single() as AttachAction.Switch).run) }
     }
 
     @Test

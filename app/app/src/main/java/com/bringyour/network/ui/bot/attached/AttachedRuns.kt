@@ -95,8 +95,9 @@ internal data class AttachedRun(
     override fun toString() = "AttachedRun"
 
     val active get() = state in setOf("started", "waiting", "queued")
-    val canSteer get() = active && steer in setOf("immediate", "after_turn")
-    val canSwitch get() = active && switchTo in setOf("queue", "new_session")
+    val canSteer get() = state in setOf("started", "waiting") && steer in setOf("immediate", "after_turn")
+    val canSwitch get() = state == "queued" && acknowledged && position > 0 && stoppable &&
+        switchTo in setOf("queue", "new_session")
     fun away(now: Long) = state == "queued" && !acknowledged && sent > 0 && now - sent >= 60_000
     fun question(now: Long) = prompt?.takeIf {
         state == "waiting" && it.id.matches(PROMPT_ID) && it.personal && it.local && it.relayed &&

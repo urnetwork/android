@@ -102,7 +102,8 @@ class AttachedRunsTest {
         assertTrue(waiting.away(now))
         assertFalse(waiting.copy(acknowledged = true).away(now))
         assertFalse(run.away(now))
-        assertEquals("""{"run":"${run.id}","when_busy":"new_session"}""", AttachAction.Switch(run).request(snapshot, now))
+        assertFalse(waiting.canSteer)
+        assertFalse(waiting.canSwitch)
         assertEquals("""{"run":"${run.id}","text":"pause"}""", AttachAction.Steer(run, "pause").request(snapshot, now))
         assertEquals(run.id, AttachAction.Stop(run).request(snapshot, now))
         val denied = run.copy(stoppable = false, steer = "", switchTo = "user-input")
@@ -110,6 +111,24 @@ class AttachedRunsTest {
         assertTrue(runCatching { AttachAction.Stop(denied).request(latest, now) }.isFailure)
         assertTrue(runCatching { AttachAction.Switch(denied).request(latest, now) }.isFailure)
         assertTrue(runCatching { AttachAction.Steer(denied, "x").request(latest, now) }.isFailure)
+    }
+
+    @Test
+    fun switchRequiresTheSameAcknowledgedUnstartedQueueEntry() {
+        val queued = run.copy(state = "queued", position = 2, acknowledged = true, prompt = null, steer = "")
+        val request = AttachAction.Switch(queued)
+        val rows = AttachedRuns(runs = listOf(queued))
+        assertEquals("""{"run":"${queued.id}","when_busy":"new_session"}""", request.request(rows, now))
+        val changed = queued.copy(position = 1)
+        assertTrue(runCatching { request.request(AttachedRuns(runs = listOf(changed)), now) }.isFailure)
+        for (row in listOf(
+            queued.copy(state = "started"), queued.copy(state = "waiting"), queued.copy(acknowledged = false),
+            queued.copy(position = 0), queued.copy(stoppable = false), queued.copy(switchTo = "unknown"),
+        )) {
+            assertFalse(row.canSwitch)
+            val current = AttachedRuns(runs = listOf(row))
+            assertTrue(runCatching { AttachAction.Switch(row).request(current, now) }.isFailure)
+        }
     }
 
     @Test
