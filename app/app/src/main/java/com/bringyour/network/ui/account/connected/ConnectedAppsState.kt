@@ -14,7 +14,9 @@ import kotlinx.serialization.json.JsonPrimitive
 internal sealed interface ConnectedAppsState {
     data class Host(val state: SidecarHostState) : ConnectedAppsState
     data object Loading : ConnectedAppsState
-    data class Loaded(val sites: List<ConnectedAppSite>) : ConnectedAppsState
+    data class Loaded(val sites: List<ConnectedAppSite>, val confirmationScope: String? = null) : ConnectedAppsState {
+        override fun toString() = "ConnectedAppsState.Loaded"
+    }
     data object Failed : ConnectedAppsState
     data object WrongNetwork : ConnectedAppsState
 }
@@ -25,6 +27,7 @@ internal val connectedAppsUnavailable =
 @Serializable
 private data class ConnectedAppsSnapshot(
     @SerialName("signed_in") val signedIn: Boolean,
+    @SerialName("confirmation_scope") val confirmationScope: String? = null,
     val sites: List<ConnectedAppSite>,
     val unavailable: List<ConnectedAppsUnavailable> = emptyList(),
 )
@@ -73,6 +76,7 @@ internal data class ConnectedAppCharge(
     @SerialName("month_byte_count") val bytes: Long,
     @SerialName("expire_ms") val expiresAtMillis: Long,
     val revoked: Boolean,
+    @SerialName("grant_id") val grantId: String? = null,
 ) {
     fun activeAt(nowMillis: Long): Boolean = !revoked && nowMillis < expiresAtMillis
 
@@ -91,7 +95,7 @@ internal fun decodeConnectedApps(json: String): ConnectedAppsState {
     when (refusal.singleOrNull()?.code) {
         "credential", "signed_out" -> return ConnectedAppsState.Host(SidecarHostState.NotSignedIn)
         "wrong_network" -> return ConnectedAppsState.WrongNetwork
-        "closed", "session_changed" -> return connectedAppsUnavailable
+        "closed", "session_changed", "wrong_member" -> return connectedAppsUnavailable
         null -> Unit
         else -> return ConnectedAppsState.Failed
     }
@@ -108,5 +112,6 @@ internal fun decodeConnectedApps(json: String): ConnectedAppsState {
     }) {
         return ConnectedAppsState.Failed
     }
-    return ConnectedAppsState.Loaded(snapshot.sites)
+    val scope = snapshot.confirmationScope?.takeIf { it.isNotBlank() && snapshot.unavailable.isEmpty() }
+    return ConnectedAppsState.Loaded(snapshot.sites, scope)
 }
