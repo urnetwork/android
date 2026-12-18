@@ -72,6 +72,28 @@ internal fun ProgramTitle(title: String) {
     )
 }
 
+/** Only the two authenticated identifiers go to the thread opener. The title is inert. */
+@Composable
+internal fun ProgramProblemLink(
+    programId: String,
+    problem: ProgramProblem,
+    openProblem: ((programId: String, threadId: String) -> Unit)?,
+) {
+    var open by remember(programId, problem.id, openProblem) { mutableStateOf(false) }
+    TextButton(
+        onClick = {
+            if (openProblem == null) open = !open else openProblem(programId, problem.id)
+        },
+        modifier = Modifier.testTag("program_problem"),
+    ) {
+        Text(stringResource(R.string.bot_run_untrusted_text) + " · " + problem.title)
+    }
+    if (open) {
+        problem.reason?.let { ProgramsQuiet(it) }
+        Text(stringResource(R.string.bot_runs) + " · " + problem.reports)
+    }
+}
+
 @Composable
 internal fun ProgramDetailScreen(
     selection: ProgramSelection,
@@ -82,6 +104,7 @@ internal fun ProgramDetailScreen(
     onAgent: (String) -> Unit,
     modifier: Modifier,
     pickFile: (ProgramSelection) -> Unit,
+    openProblem: ((programId: String, threadId: String) -> Unit)?,
 ) {
     key(selection.id, selection.action, selection.review, selection.editor) {
         Column(
@@ -103,7 +126,7 @@ internal fun ProgramDetailScreen(
             } else if (page != null) {
                 val row = (list as? ProgramsPart.Ready)?.sections?.asSequence()?.flatMap { it.rows }
                     ?.firstOrNull { it.row.programId == page.row.programId }
-                ProgramPageContent(page, selection, programs, row, zone, onRun, onAgent)
+                ProgramPageContent(page, selection, programs, row, zone, onRun, onAgent, openProblem)
             }
         }
     }
@@ -118,6 +141,7 @@ private fun ProgramPageContent(
     zone: ZoneId,
     onRun: (String, String) -> Unit,
     onAgent: (String) -> Unit,
+    openProblem: ((programId: String, threadId: String) -> Unit)?,
 ) {
     val locale = LocalConfiguration.current.locales[0]
     val now = System.currentTimeMillis()
@@ -179,16 +203,7 @@ private fun ProgramPageContent(
     }
     if (page.problems.isNotEmpty()) {
         ProgramTitle(stringResource(R.string.programs_open_problems))
-        page.problems.forEach { problem ->
-            var open by remember(problem.id) { mutableStateOf(false) }
-            TextButton(onClick = { open = !open }, modifier = Modifier.testTag("program_problem")) {
-                Text(stringResource(R.string.bot_run_untrusted_text) + " · " + problem.title)
-            }
-            if (open) {
-                problem.reason?.let { ProgramsQuiet(it) }
-                Text(stringResource(R.string.bot_runs) + " · " + problem.reports)
-            }
-        }
+        page.problems.forEach { problem -> ProgramProblemLink(programId, problem, openProblem) }
     }
     if (page.owner && "refinement" !in page.unavailable) {
         ProgramRefinementSection(

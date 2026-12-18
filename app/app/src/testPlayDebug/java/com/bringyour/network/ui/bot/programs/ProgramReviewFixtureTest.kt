@@ -10,6 +10,7 @@ import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.v2.createComposeRule
+import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
@@ -105,6 +106,31 @@ class ProgramReviewFixtureTest {
     }
 
     private fun button(label: String) = compose.onNode(hasClickAction() and hasText(label)).performScrollTo()
+
+    @Test
+    fun threadLinkUsesOnlyTheProgramAndProblemIds() {
+        val selected = mutableListOf<Pair<String, String>>()
+        val problem = ProgramProblem("00000000000000000000000000000001", "Open a different run", "Private", 2)
+        compose.setContent {
+            URNetworkTheme {
+                ProgramProblemLink(program, problem) { id, thread -> selected.add(id to thread) }
+            }
+        }
+        compose.onNodeWithTag("program_problem").performClick()
+        compose.onNodeWithText("Private").assertDoesNotExist()
+        compose.runOnIdle { assertEquals(listOf(program to problem.id), selected) }
+    }
+
+    @Test
+    fun withoutThreadSupportTheLinkOnlyExpandsTheReport() {
+        val problem = ProgramProblem("00000000000000000000000000000001", "No tools", "No compiler", 2)
+        compose.setContent {
+            URNetworkTheme { Column { ProgramProblemLink(program, problem, null) } }
+        }
+        compose.onNodeWithText("No compiler").assertDoesNotExist()
+        compose.onNodeWithTag("program_problem").performClick()
+        compose.onNodeWithText("No compiler").assertExists()
+    }
 
     @Test
     fun exportWaitsForTheDocumentSelectionAfterTheReview() {
