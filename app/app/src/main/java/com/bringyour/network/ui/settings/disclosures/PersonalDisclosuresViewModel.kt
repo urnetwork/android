@@ -137,7 +137,7 @@ class PersonalDisclosuresViewModel @Inject constructor(
     override fun onCleared() = hide()
 }
 
-private class NativePersonalDisclosures(
+internal class NativePersonalDisclosures(
     private val sidecar: Sidecar,
     private val api: Api,
     private val network: String,
