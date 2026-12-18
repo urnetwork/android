@@ -34,6 +34,8 @@ data class AutofillSettings(
     // How long the fill waits for the app's Sidecar and its mail once the
     // person picked Fill with Burner (QD-1705).
     val sidecarWaitMillis: Long,
+    // A cold chooser can briefly await a current rollout. It opens no window while waiting.
+    val chooserWaitMillis: Long,
     // Overall OS grant, including a cold start and the person's selection.
     val fillWindowMillis: Long,
     // Size of an inline WebAuthn request and its credential allow or exclude list.
@@ -71,6 +73,7 @@ data class AutofillSettings(
             maxFieldCount = 16,
             maxLoginCount = 64,
             sidecarWaitMillis = 30_000,
+            chooserWaitMillis = 1_500,
             fillWindowMillis = 120_000,
             maxPasskeyRequestChars = 65_536,
             maxPasskeyCredentialCount = 128,

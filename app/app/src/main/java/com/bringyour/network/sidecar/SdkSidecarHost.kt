@@ -249,16 +249,40 @@ class SdkSidecarHost @Inject constructor(
      */
     internal val wakeWindowSidecar = wakeWindowSession.sessionHandles { it.sidecar }
 
+    /** The same device object can sign out and in again. Bind to this login generation only. */
+    internal fun fillSignIn(): SidecarSignInBinding<Api>? {
+        val owner = deviceManager.device ?: return null
+        return teamSignIns.bind(
+            device = owner,
+            stillOpen = { deviceManager.device === owner },
+            api = { it.api },
+        )?.takeIf { it.api() != null }
+    }
+
     /** One OS request at a time. A foreground app keeps its own handle. */
     internal fun beginFill(budgetMillis: Long): SidecarFillWindow? {
-        if (fill != null || budgetMillis <= 0) return null
-        val request = SidecarFillWindow(mainHandler, budgetMillis) { ending ->
+        if (fill != null || budgetMillis <= 0 || !gate.open.value) return null
+        val signIn = fillSignIn() ?: return null
+        val permission = gate.open
+        var monitor: kotlinx.coroutines.Job? = null
+        val request = SidecarFillWindow(mainHandler, budgetMillis, { signIn.current && permission.value }) { ending ->
+            monitor?.cancel()
             if (fill === ending) {
                 fill = null
                 lifecycle.setFillWindow(false)
             }
         }
         fill = request
+        val watcher = scope.launch {
+            kotlinx.coroutines.flow.combine(teamSignIns.changes, permission) { _, open -> open && signIn.current }
+                .collect { if (!it) request.close() }
+        }
+        monitor = watcher
+        if (!signIn.current || !permission.value) {
+            request.close()
+            watcher.cancel()
+            return null
+        }
         appSession.value?.let { request.sessionChanged(it.sidecar, cold = false) }
         lifecycle.setFillWindow(true)
         return request

@@ -14,8 +14,14 @@ import android.service.autofill.SaveRequest
 import android.util.Log
 import android.widget.RemoteViews
 import com.bringyour.network.R
+import com.bringyour.network.sidecar.SdkSidecarHost
 import com.bringyour.network.sidecar.SidecarAppGate
 import dagger.hilt.android.AndroidEntryPoint
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.cancel
+import kotlinx.coroutines.launch
 import javax.inject.Inject
 
 /**
@@ -45,6 +51,14 @@ class BurnerAutofillService : AutofillService() {
     @Inject
     lateinit var gate: SidecarAppGate
 
+    @Inject lateinit var host: SdkSidecarHost
+    private val chooser = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
+
+    override fun onDestroy() {
+        chooser.cancel()
+        super.onDestroy()
+    }
+
     private val settings by lazy { autofillAppSettings(this) }
 
     override fun onFillRequest(
@@ -52,14 +66,24 @@ class BurnerAutofillService : AutofillService() {
         cancellationSignal: CancellationSignal,
         callback: FillCallback,
     ) {
-        val response = try {
-            respond(request)
-        } catch (e: Throwable) {
-            // nothing of the form, the site or the error's words is logged
-            Log.i(TAG, "[autofill]no answer: ${e.javaClass.simpleName}")
-            null
+        val signIn = host.fillSignIn()
+        chooser.launch {
+            val response = try {
+                if (signIn != null && awaitAutofillAvailability(
+                        gate.open, { signIn.current }, { cancellationSignal.isCanceled }, settings,
+                    )
+                ) respond(request) else null
+            } catch (cancelled: kotlinx.coroutines.CancellationException) {
+                throw cancelled
+            } catch (e: Throwable) {
+                // No form details, site or error message reach the log.
+                Log.i(TAG, "[autofill]no answer: ${e.javaClass.simpleName}")
+                null
+            }
+            if (!cancellationSignal.isCanceled) {
+                callback.onSuccess(response.takeIf { gate.open.value && signIn?.current == true })
+            }
         }
-        callback.onSuccess(response)
     }
 
     override fun onSaveRequest(request: SaveRequest, callback: SaveCallback) {

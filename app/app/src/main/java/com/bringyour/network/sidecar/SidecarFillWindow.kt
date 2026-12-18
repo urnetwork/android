@@ -35,6 +35,7 @@ internal class SidecarActivityStarts(
 internal class SidecarFillWindow(
     private val main: Handler,
     budgetMillis: Long,
+    private val authorized: () -> Boolean,
     private val release: (SidecarFillWindow) -> Unit,
 ) {
     sealed interface State {
@@ -54,6 +55,10 @@ internal class SidecarFillWindow(
     }
 
     fun sessionChanged(sidecar: Sidecar?, cold: Boolean) {
+        if (!authorized()) {
+            main.post(timeout)
+            return
+        }
         when (val current = state.value) {
             State.Ended -> return
             is State.Ready -> {
@@ -87,7 +92,7 @@ internal class SidecarFillWindow(
         mutableState.value = State.Ready(sidecar, cold)
     }
 
-    fun isCurrent(): Boolean = state.value is State.Ready && SystemClock.elapsedRealtime() < until
+    fun isCurrent(): Boolean = state.value is State.Ready && SystemClock.elapsedRealtime() < until && authorized()
 
     fun close() {
         if (ended) return
