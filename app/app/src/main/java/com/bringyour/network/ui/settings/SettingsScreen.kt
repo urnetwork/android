@@ -135,6 +135,7 @@ import com.bringyour.network.ui.wallet.BittensorKeySignOut
 import com.bringyour.network.ui.wallet.EarningsViewModel
 import com.bringyour.network.ui.wallet.SeekerSignOutcome
 import com.bringyour.network.ui.wallet.SeekerVerifyNotice
+import com.bringyour.network.ui.wallet.requestSeekerVerifyChallenge
 import com.solana.mobilewalletadapter.clientlib.ActivityResultSender
 import com.solana.mobilewalletadapter.clientlib.ConnectionIdentity
 import com.solana.mobilewalletadapter.clientlib.MobileWalletAdapter
@@ -144,7 +145,6 @@ import com.solana.mobilewalletadapter.clientlib.successPayload
 import com.solana.publickey.SolanaPublicKey
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
-import java.util.Date
 import java.util.TimeZone
 import androidx.core.net.toUri
 import androidx.lifecycle.Lifecycle
@@ -333,22 +333,6 @@ fun SettingsScreen(
             // `connect` dispatches an association intent to MWA-compatible wallet apps.
             activityResultSender?.let { activityResultSender ->
 
-                // Instantiate the MWA client object
-                val walletAdapter = MobileWalletAdapter(
-                    connectionIdentity = ConnectionIdentity(
-                        identityUri = solanaUri,
-                        iconUri = iconUri,
-                        identityName = identityName,
-                    ),
-                )
-                walletAdapter.blockchain = Solana.Mainnet
-
-                val timestamp = Date().time.toString()
-                val message = "Verify Seeker Token Holder - $timestamp"
-                val result = walletAdapter.transact(activityResultSender) { authResult ->
-                    signMessagesDetached(arrayOf(message.toByteArray()), arrayOf((authResult.accounts.first().publicKey)))
-                }
-
                 val showNotice: (SeekerVerifyNotice) -> Unit = { notice ->
                     val noticeMessage = when (notice) {
                         SeekerVerifyNotice.NoWalletApp ->
@@ -366,6 +350,29 @@ fun SettingsScreen(
                             duration = SnackbarDuration.Indefinite
                         )
                     }
+                }
+
+                // the wallet signs a challenge issued to this network for a
+                // Seeker verify, which the server takes once
+                val api = (context.applicationContext as? MainApplication)?.api
+                val message = api?.let { requestSeekerVerifyChallenge(it) }
+                if (message == null) {
+                    showNotice(SeekerVerifyNotice.Failed)
+                    return@let
+                }
+
+                // Instantiate the MWA client object
+                val walletAdapter = MobileWalletAdapter(
+                    connectionIdentity = ConnectionIdentity(
+                        identityUri = solanaUri,
+                        iconUri = iconUri,
+                        identityName = identityName,
+                    ),
+                )
+                walletAdapter.blockchain = Solana.Mainnet
+
+                val result = walletAdapter.transact(activityResultSender) { authResult ->
+                    signMessagesDetached(arrayOf(message.toByteArray()), arrayOf((authResult.accounts.first().publicKey)))
                 }
 
                 // a wallet app that cannot sign is shown, not only logged
