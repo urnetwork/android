@@ -25,29 +25,29 @@ class PlansScreenModelTest {
         }
 
         override fun connect(
-            provider: PlanProvider,
+            plan: Plan,
             shown: PlanSignInShown,
             progress: (PlanSignIn) -> Unit,
             answer: (PlanAnswer<Unit>) -> Unit,
         ) {
-            calls += "connect:${provider.id}:$shown"
+            calls += "connect:${plan.provider.id}:$shown"
             progresses.addLast(progress)
             actAnswers.addLast(answer)
         }
 
         override fun replace(
-            provider: PlanProvider,
+            plan: Plan,
             shown: PlanSignInShown,
             progress: (PlanSignIn) -> Unit,
             answer: (PlanAnswer<Unit>) -> Unit,
         ) {
-            calls += "replace:${provider.id}:$shown"
+            calls += "replace:${plan.provider.id}:$shown"
             progresses.addLast(progress)
             actAnswers.addLast(answer)
         }
 
-        override fun disconnect(provider: PlanProvider, answer: (PlanAnswer<Unit>) -> Unit) {
-            calls += "disconnect:${provider.id}"
+        override fun disconnect(plan: Plan, answer: (PlanAnswer<Unit>) -> Unit) {
+            calls += "disconnect:${plan.provider.id}"
             actAnswers.addLast(answer)
         }
 
@@ -377,9 +377,9 @@ class PlansScreenModelTest {
         val coming = ComingPlansController()
         val answers = mutableListOf<PlanAnswer<Unit>>()
         val shown = shownWord(PlanProvider.GROK, noticeShown = true)
-        coming.connect(PlanProvider.GROK, shown, progress = { error("no sign-in starts") }) { answers += it }
-        coming.replace(PlanProvider.CHATGPT, shown, progress = { error("no sign-in starts") }) { answers += it }
-        coming.disconnect(PlanProvider.CHATGPT) { answers += it }
+        coming.connect(grokNew, shown, progress = { error("no sign-in starts") }) { answers += it }
+        coming.replace(chatgptActive, shown, progress = { error("no sign-in starts") }) { answers += it }
+        coming.disconnect(chatgptActive) { answers += it }
         assertEquals(List(3) { PlanAnswer.Refused(PLANS_NOT_BUILT, "") }, answers)
     }
 
@@ -451,6 +451,7 @@ class PlansScreenModelTest {
             PlanGatewaySwitch::class.java,
             PlanDisclosure::class.java,
             PlanSignIn.DeviceCode::class.java,
+            PlanSignIn.ChangeAccount::class.java,
             PlanSignInShown::class.java,
             PlanAnswer.Done::class.java,
             PlanAnswer.Refused::class.java,

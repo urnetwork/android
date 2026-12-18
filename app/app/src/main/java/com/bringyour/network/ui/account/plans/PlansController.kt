@@ -146,7 +146,7 @@ internal interface PlansController {
      * for either unless shown names the plan's current disclosure.
      */
     fun connect(
-        provider: PlanProvider,
+        plan: Plan,
         shown: PlanSignInShown,
         progress: (PlanSignIn) -> Unit,
         answer: (PlanAnswer<Unit>) -> Unit,
@@ -154,14 +154,14 @@ internal interface PlansController {
 
     /** Ends the login at the company on every device, then signs in again as connect does (§30.6's Replace). */
     fun replace(
-        provider: PlanProvider,
+        plan: Plan,
         shown: PlanSignInShown,
         progress: (PlanSignIn) -> Unit,
         answer: (PlanAnswer<Unit>) -> Unit,
     )
 
     /** Ends the login at the company on every device and removes it (§30.6's sign out). */
-    fun disconnect(provider: PlanProvider, answer: (PlanAnswer<Unit>) -> Unit)
+    fun disconnect(plan: Plan, answer: (PlanAnswer<Unit>) -> Unit)
 
     /** Stops a sign-in still waiting for the company; its answer then says so. */
     fun cancelSignIn(provider: PlanProvider)
@@ -180,20 +180,20 @@ internal class ComingPlansController : PlansController {
     override fun plans(answer: (PlanAnswer<PlansList>) -> Unit) = answer(PlanAnswer.Done(PlansList.Coming))
 
     override fun connect(
-        provider: PlanProvider,
+        plan: Plan,
         shown: PlanSignInShown,
         progress: (PlanSignIn) -> Unit,
         answer: (PlanAnswer<Unit>) -> Unit,
     ) = answer(PlanAnswer.Refused(PLANS_NOT_BUILT, ""))
 
     override fun replace(
-        provider: PlanProvider,
+        plan: Plan,
         shown: PlanSignInShown,
         progress: (PlanSignIn) -> Unit,
         answer: (PlanAnswer<Unit>) -> Unit,
     ) = answer(PlanAnswer.Refused(PLANS_NOT_BUILT, ""))
 
-    override fun disconnect(provider: PlanProvider, answer: (PlanAnswer<Unit>) -> Unit) =
+    override fun disconnect(plan: Plan, answer: (PlanAnswer<Unit>) -> Unit) =
         answer(PlanAnswer.Refused(PLANS_NOT_BUILT, ""))
 
     override fun cancelSignIn(provider: PlanProvider) = Unit

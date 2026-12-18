@@ -149,7 +149,7 @@ internal class PlansScreenModel(
         val plan = stillOffering(step) ?: return
         when (step.act) {
             PlanAct.REPLACE -> ui = ui.copy(step = firstSignInStep(plan, PlanAct.REPLACE))
-            PlanAct.DISCONNECT -> sendDisconnect(step.provider)
+            PlanAct.DISCONNECT -> sendDisconnect(plan)
             PlanAct.CONNECT -> ui = ui.copy(step = null)
         }
     }
@@ -207,8 +207,8 @@ internal class PlansScreenModel(
             }
         }
         when (step.act) {
-            PlanAct.CONNECT -> opened.connect(step.provider, shown, progress, answer)
-            PlanAct.REPLACE -> opened.replace(step.provider, shown, progress, answer)
+            PlanAct.CONNECT -> opened.connect(plan, shown, progress, answer)
+            PlanAct.REPLACE -> opened.replace(plan, shown, progress, answer)
             PlanAct.DISCONNECT -> ui = ui.copy(step = null)
         }
     }
@@ -273,12 +273,13 @@ internal class PlansScreenModel(
         PlanProvider.CHATGPT -> PlanStep.Disclosure(plan.provider, act, plan.disclosure, noticeShown = false)
     }
 
-    private fun sendDisconnect(provider: PlanProvider) {
+    private fun sendDisconnect(plan: Plan) {
+        val provider = plan.provider
         val opened = controller ?: return
         actGeneration += 1
         val asked = actGeneration
         ui = ui.copy(step = PlanStep.Sending(provider, PlanAct.DISCONNECT, signIn = null))
-        opened.disconnect(provider) { result ->
+        opened.disconnect(plan) { result ->
             post {
                 if (asked == actGeneration) finish(provider, PlanAct.DISCONNECT, result)
             }
