@@ -68,7 +68,11 @@ import java.time.ZoneId
  * no Plans() the screen is its area's coming state (AN-136).
  */
 @Composable
-internal fun PlansScreen(viewModel: PlansViewModel, onBack: () -> Unit) {
+internal fun PlansScreen(
+    viewModel: PlansViewModel,
+    onBack: () -> Unit,
+    managedPlans: @Composable (() -> Unit)? = null,
+) {
     val host by viewModel.hostState.collectAsState()
     LifecycleResumeEffect(viewModel) {
         viewModel.setVisible(true)
@@ -96,6 +100,7 @@ internal fun PlansScreen(viewModel: PlansViewModel, onBack: () -> Unit) {
             retry = model::retry,
         ),
         onBack = onBack,
+        managedPlans = managedPlans,
     )
 }
 
@@ -120,6 +125,7 @@ private fun PlansContent(
     hostLine: Int,
     actions: PlansActions,
     onBack: () -> Unit,
+    managedPlans: @Composable (() -> Unit)? = null,
 ) {
     Scaffold(
         containerColor = PageBackground,
@@ -179,6 +185,9 @@ private fun PlansContent(
                             actsEnabled = ui.step == null,
                             actions = actions,
                         )
+                    }
+                    if (managedPlans != null && ui.step == null) {
+                        item(key = "plan:google") { managedPlans() }
                     }
                 }
             }
@@ -380,7 +389,7 @@ private fun PlanStepDialog(step: PlanStep, actions: PlansActions) {
 
 /** The disclosure, whole, in the language the signed text was given in. */
 @Composable
-private fun PlanDisclosureText(disclosure: PlanDisclosure) {
+internal fun PlanDisclosureText(disclosure: PlanDisclosure) {
     Column(
         modifier = Modifier.verticalScroll(rememberScrollState()),
         verticalArrangement = Arrangement.spacedBy(12.dp),
