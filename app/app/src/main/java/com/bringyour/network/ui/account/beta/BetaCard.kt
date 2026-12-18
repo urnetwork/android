@@ -57,6 +57,7 @@ sealed interface BetaCardUi {
         val requestTimeMillis: Long,
         val paused: BetaPauseReason?,
         val addingPaused: Boolean = paused != null,
+        val dailySelections: Boolean = true,
     ) : BetaCardUi
 
     // in the beta: the rows for the account's other devices, Send feedback and
@@ -91,6 +92,7 @@ fun betaCard(testChannel: Boolean, state: EarlyAccessState): BetaCardUi {
             // Only a recognized pause reason has approved copy.
             paused = if (state.paused) state.pauseReason else null,
             addingPaused = state.paused,
+            dailySelections = state.dailyAdmit != 0L,
         )
         EarlyAccessView.ADMITTED -> BetaCardUi.Member(memberLinks(state))
     }
@@ -131,6 +133,7 @@ sealed interface BetaExplainerUi {
         val place: BetaPlace?,
         val paused: BetaPauseReason?,
         val addingPaused: Boolean = paused != null,
+        val dailySelections: Boolean = true,
     ) : BetaExplainerUi
 
     // the account is in, and the server's sidecar availability is not open
@@ -151,6 +154,7 @@ fun betaExplainer(state: EarlyAccessState): BetaExplainerUi? = when (state.view)
         place = state.place,
         paused = if (state.paused) state.pauseReason else null,
         addingPaused = state.paused,
+        dailySelections = state.dailyAdmit != 0L,
     )
     EarlyAccessView.ADMITTED -> BetaExplainerUi.NotAvailable
 }

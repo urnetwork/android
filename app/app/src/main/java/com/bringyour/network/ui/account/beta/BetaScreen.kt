@@ -235,7 +235,7 @@ private fun RequestCard(dailyAdmit: Int?, sending: Boolean, onRequest: () -> Uni
     Body(stringResource(R.string.beta_card_lead))
     ProductLine(stringResource(R.string.tab_burner), stringResource(R.string.beta_card_burner_line))
     ProductLine(stringResource(R.string.tab_bot), stringResource(R.string.beta_card_bot_line))
-    if (dailyAdmit != null) {
+    if (dailyAdmit != null && dailyAdmit > 0) {
         ProductLine(
             stringResource(R.string.beta_how_title),
             pluralStringResource(R.plurals.beta_how_people_get_in, dailyAdmit, dailyAdmit),
@@ -275,7 +275,7 @@ private fun WaitingCard(card: BetaCardUi.Waiting, networkName: String, sending: 
     CardTitle(stringResource(R.string.beta_waiting_title))
     if (card.paused != null) {
         Body(stringResource(R.string.beta_paused, stringResource(pauseReasonId(card.paused))))
-    } else if (!card.addingPaused) {
+    } else if (!card.addingPaused && card.dailySelections) {
         Body(stringResource(R.string.beta_waiting_body))
     }
     if (networkName.isNotEmpty()) {
@@ -284,7 +284,7 @@ private fun WaitingCard(card: BetaCardUi.Waiting, networkName: String, sending: 
     if (0L < card.requestTimeMillis) {
         Muted(stringResource(R.string.beta_waiting_asked_on, DateFormat.getDateInstance(DateFormat.MEDIUM).format(Date(card.requestTimeMillis))))
     }
-    card.place?.let { PlaceInLine(it) }
+    card.place?.let { PlaceInLine(it, card.dailySelections) }
     URButton(
         onClick = onAskLeave,
         style = ButtonStyle.SECONDARY,
@@ -301,7 +301,7 @@ private fun WaitingCard(card: BetaCardUi.Waiting, networkName: String, sending: 
  * else (G3); no countdown or date comes from them (G2).
  */
 @Composable
-private fun PlaceInLine(place: BetaPlace) {
+private fun PlaceInLine(place: BetaPlace, dailySelections: Boolean) {
     val numbers = NumberFormat.getIntegerInstance()
     val position = numbers.format(place.position)
     val waiting = numbers.format(place.waiting)
@@ -345,7 +345,9 @@ private fun PlaceInLine(place: BetaPlace) {
             Spacer(modifier = Modifier.weight(1f))
             Muted(stringResource(R.string.beta_place_bar_newest))
         }
-        Muted(stringResource(R.string.beta_place_note))
+        if (dailySelections) {
+            Muted(stringResource(R.string.beta_place_note))
+        }
     }
 }
 

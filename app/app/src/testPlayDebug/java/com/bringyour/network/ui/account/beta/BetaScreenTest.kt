@@ -120,8 +120,22 @@ class BetaScreenTest {
     @Test
     fun theDailyAdmissionCountCanBeZero() {
         frame(BetaCardUi.Request(0))
-        shows("How people get in")
-        compose.onNodeWithText("0 a day", substring = true).performScrollTo().assertIsDisplayed()
+        shows("Request beta")
+        absent("How people get in")
+        absent("a day", substring = true)
+    }
+
+    @Test
+    fun aZeroDayStillShowsPlaceAndAllowsLeave() {
+        val calls = frame(BetaCardUi.Waiting(BetaPlace(4L, 9L), 0L, null, dailySelections = false))
+        shows("4")
+        shows("9")
+        shows("Front of the line")
+        shows("Newest request")
+        absent("We add people every day", substring = true)
+        absent("picked at random", substring = true)
+        compose.onNodeWithTag(BETA_LEAVE_TAG).performScrollTo().performClick()
+        assertEquals(1, calls.askLeave)
     }
 
     @Test

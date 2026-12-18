@@ -126,7 +126,7 @@ internal fun BetaExplainerFrame(
                     )
                 } else {
                     Text(stringResource(R.string.beta_waiting_title), style = MaterialTheme.typography.titleMedium)
-                    if (!ui.addingPaused) {
+                    if (!ui.addingPaused && ui.dailySelections) {
                         Text(stringResource(R.string.beta_waiting_body), style = MaterialTheme.typography.bodyLarge)
                     }
                 }

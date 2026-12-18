@@ -72,6 +72,21 @@ class BetaCardTest {
     }
 
     @Test
+    fun zeroPreservesThePauseAndTheActualPlaceWithoutPromisingSelections() {
+        for (count in listOf(null, 0L, 15L)) {
+            val state = paused.copy(dailyAdmit = count)
+            val card = betaCard(testChannel = true, state) as BetaCardUi.Waiting
+            assertEquals(count != 0L, card.dailySelections)
+            assertEquals(BetaPlace(3L, 9L), card.place)
+            assertEquals(BetaPauseReason.FIXING, card.paused)
+            val preview = betaExplainer(state) as BetaExplainerUi.Waiting
+            assertEquals(count != 0L, preview.dailySelections)
+            assertEquals(BetaPlace(3L, 9L), preview.place)
+            assertEquals(BetaPauseReason.FIXING, preview.paused)
+        }
+    }
+
+    @Test
     fun aGuestGetsTheGuestLine() {
         assertEquals(BetaCardUi.Guest, betaCard(testChannel = true, guest))
         assertEquals(BetaExplainerUi.Guest, betaExplainer(guest))
