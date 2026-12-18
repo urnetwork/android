@@ -1888,8 +1888,11 @@ fun MainNavContent(
                 enterTransition = { EnterTransition.None },
                 exitTransition = { ExitTransition.None }
             ) {
-                composable<Route.BotHome> {
+                composable<Route.BotHome> { home ->
+                    val pickerTask by home.savedStateHandle.getStateFlow("picker_task", "chat").collectAsState()
                     BotHomeScreen(
+                        pickerTask = pickerTask,
+                        onPickerTask = { task -> home.savedStateHandle.set("picker_task", task) },
                         openModels = { navController.navigate(Route.BotModels) },
                         openBalance = { navController.navigate(Route.BotBalance) },
                         openAgents = { navController.navigate(BotAgentsFeedRoute) },
@@ -1905,7 +1908,17 @@ fun MainNavContent(
                     popEnterTransition = NavigationAnimations.popEnterTransition(),
                     popExitTransition = NavigationAnimations.popExitTransition()
                 ) {
-                    ModelsScreen(onBack = { navController.popBackStack() })
+                    val requested = rememberSaveable { it.savedStateHandle.remove<Boolean>("show_model_settings") == true }
+                    val from = rememberSaveable { navController.previousBackStackEntry?.savedStateHandle?.get<String>("picker_task").orEmpty() }
+                    ModelsScreen(
+                        initialTask = from,
+                        taskChanged = { id ->
+                            if (!requested) navController.previousBackStackEntry?.savedStateHandle?.set("picker_task", id)
+                        },
+                        onBack = { navController.popBackStack() },
+                        openPlans = if (sidecarShell) ({ navController.navigate(Route.Plans) }) else null,
+                        settingsRequested = requested,
+                    )
                 }
                 composable<Route.BotBalance>(
                     enterTransition = NavigationAnimations.enterTransition(),
@@ -2166,6 +2179,12 @@ fun MainNavContent(
                         } else {
                             null
                         },
+                        openModelsSettings = if (sidecarShell) {
+                            {
+                                navController.navigate(Route.BotModels)
+                                navController.currentBackStackEntry?.savedStateHandle?.set("show_model_settings", true)
+                            }
+                        } else null,
                         openConnectedServices = if (sidecarShell) {
                             { navController.navigate(Route.ConnectedServices) }
                         } else {

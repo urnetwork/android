@@ -13,14 +13,14 @@ class BotRunJsonTest {
     @Test
     fun theHarnessAgentsDecode() {
         val agents = BotRunJson.harnessAgents(
-            """[{"agent":"019a0000-0000-7000-8000-000000000001","name":"limiter-fix","model":"chutes-qwen3.8-27b-medium","run":"019a0000-0000-7000-8000-000000000002","running":true,"tainted":false,"context_tokens":79000,"context_window":128000,"unknown":1},
+            """[{"agent":"019a0000-0000-7000-8000-000000000001","name":"limiter-fix","model":"chutes-qwen3.8-27b-medium","run":"019a0000-0000-7000-8000-000000000002","running":true,"tainted":false,"context_tokens":79000,"context_window":128000,"task":"files","unknown":1},
                {"agent":"019a0000-0000-7000-8000-000000000003","name":"x","run":"r","running":false,"tainted":true}]""",
         )
         assertEquals(
             BotHarnessAgent(
                 "019a0000-0000-7000-8000-000000000001", "limiter-fix", "chutes-qwen3.8-27b-medium",
                 "019a0000-0000-7000-8000-000000000002", running = true, tainted = false,
-                contextTokens = 79_000, contextWindow = 128_000,
+                contextTokens = 79_000, contextWindow = 128_000, task = "files",
             ),
             agents[0],
         )
@@ -118,6 +118,8 @@ class BotRunJsonTest {
         assertEquals("true", settings.getValue("foreground").jsonPrimitive.content)
         assertEquals("""{"model":"m"}""", BotRunJson.agentSpec("m"))
         assertEquals("{}", BotRunJson.agentSpec(""))
+        assertEquals("""{"task":"files"}""", BotRunJson.agentSpec("", "files"))
+        assertEquals("""{"task":"files","model":"explicit"}""", BotRunJson.agentSpec("explicit", "files"))
         assertEquals("""{"value":"retry"}""", BotRunJson.uiAnswer(BotUiAnswer(value = "retry")))
         assertEquals("""{"confirmed":false}""", BotRunJson.uiAnswer(BotUiAnswer(confirmed = false)))
         // a cancel, never an acknowledgment, which RespondUi refuses

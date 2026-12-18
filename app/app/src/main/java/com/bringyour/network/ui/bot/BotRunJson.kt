@@ -26,6 +26,7 @@ internal object BotRunJson {
                 model = it.model,
                 run = it.run,
                 running = it.running,
+                task = it.task,
                 tainted = it.tainted,
                 contextTokens = it.contextTokens.coerceAtLeast(0),
                 contextWindow = it.contextWindow.coerceAtLeast(0),
@@ -38,6 +39,7 @@ internal object BotRunJson {
         val catalog = SidecarJson.decodeFromString<ModelsCatalogJson>(catalogJson)
         return BotModels(
             defaultModel = settings.default,
+            picks = settings.picks,
             allow = settings.allow,
             teeOnly = settings.teeOnly,
             entries = catalog.entries.map {
@@ -86,7 +88,8 @@ internal object BotRunJson {
         }
 
     /** NewAgent's spec: a name the Harness's config gives, on the model ("" takes the config's default). */
-    fun agentSpec(model: String): String = buildJsonObject {
+    fun agentSpec(model: String, task: String = ""): String = buildJsonObject {
+        if (task.isNotEmpty()) put("task", task)
         if (model.isNotEmpty()) {
             put("model", model)
         }
@@ -117,6 +120,7 @@ internal object BotRunJson {
         val model: String = "",
         val run: String = "",
         val running: Boolean = false,
+        val task: String = "",
         val tainted: Boolean = false,
         @SerialName("context_tokens") val contextTokens: Long = 0,
         @SerialName("context_window") val contextWindow: Long = 0,
@@ -125,6 +129,7 @@ internal object BotRunJson {
     @Serializable
     private data class ModelsSettingsJson(
         val default: String = "",
+        val picks: Map<String, String> = emptyMap(),
         // null for every model, [] for none
         val allow: List<String>? = null,
         @SerialName("tee_only") val teeOnly: Boolean = false,

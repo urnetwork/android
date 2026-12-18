@@ -23,6 +23,16 @@ class BotTerminalTest {
         }
 
     @Test
+    fun aRepeatedStartShowsOneModelAdvisoryAndNoUserMessage() {
+        val start = """{"type":"agent_start","agent":"writer","pick_warning":"Not recommended for hard bugs"}"""
+        val terminal = fold(start, start)
+        val line = terminal.entries.single() as BotTerminalEntry.Line
+        assertTrue(terminal.running)
+        assertEquals(BotLineKind.PICK_WARNING, line.kind)
+        assertEquals("Not recommended for hard bugs", line.text)
+    }
+
+    @Test
     fun theFixturesEventsDecode() {
         assertEquals(BotEvent.AgentStart(""), BotEvents.decode("""{"type":"agent_start"}"""))
         assertEquals(

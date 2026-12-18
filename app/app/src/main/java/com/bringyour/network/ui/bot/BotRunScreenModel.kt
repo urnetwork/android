@@ -119,6 +119,7 @@ internal data class BotRunUi(
     val planOpens: BotWorkPair? = null,
     // the session's agent, which the sessions (T9) mark current, null with no session
     val sessionAgent: String? = null,
+    val modelTask: String = "",
 )
 
 /**
@@ -184,6 +185,14 @@ internal class BotRunScreenModel<S : Any>(
     private var session: String? = null
     // the model /model chose for the next session, "" for the default
     private var nextModel = ""
+    private var pickerTask = "chat"
+
+    /** A model named with /model still takes precedence. The SDK resolves all implicit choices. */
+    fun resumePicker(task: String) {
+        pickerTask = com.bringyour.network.ui.bot.models.ModelTask.entries.firstOrNull { it.id == task }?.id ?: "chat"
+        if (controller != null) read(Read.MODELS)
+        render()
+    }
     // each agent's terminal, the oldest first
     private val terminals = LinkedHashMap<String, BotTerminal>()
     // what shows with no session: empty, or the session that ended
@@ -567,7 +576,7 @@ internal class BotRunScreenModel<S : Any>(
         render()
         val asked = generation
         if (agent == null) {
-            opened.newAgent(nextModel.ifEmpty { models?.defaultModel.orEmpty() }) { answer ->
+            opened.newAgent(nextModel, pickerTask) { answer ->
                 post {
                     if (asked == generation) {
                         when (answer) {
@@ -720,6 +729,7 @@ internal class BotRunScreenModel<S : Any>(
     // another person's sidecar, or none: nothing of the last one stays
     private fun forget(nextOwner: String) {
         owner = nextOwner
+        pickerTask = "chat"
         session = null
         nextModel = ""
         terminals.clear()
@@ -785,7 +795,9 @@ internal class BotRunScreenModel<S : Any>(
     private fun currentModel(): String {
         val agent = session
         return harnessAgents.firstOrNull { it.agent == agent }?.model?.takeIf { agent != null }
-            ?: nextModel.ifEmpty { models?.defaultModel.orEmpty() }
+            ?: nextModel.ifEmpty {
+                models?.picks?.get(pickerTask)?.substringBefore('+') ?: models?.defaultModel.orEmpty()
+            }
     }
 
     // one read of each kind at a time; a change while one is under way reads again after it
@@ -954,6 +966,7 @@ internal class BotRunScreenModel<S : Any>(
             plan = plan?.view,
             planOpens = workSource?.pair,
             sessionAgent = agent,
+            modelTask = if (row == null) pickerTask else row.task.ifEmpty { "chat" },
         )
     }
 
