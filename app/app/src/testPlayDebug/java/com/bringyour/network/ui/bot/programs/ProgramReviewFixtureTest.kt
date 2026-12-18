@@ -1,0 +1,162 @@
+package com.bringyour.network.ui.bot.programs
+
+import android.app.Application
+import android.provider.Settings
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.test.assertIsNotEnabled
+import androidx.compose.ui.test.hasClickAction
+import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.junit4.v2.createComposeRule
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
+import androidx.test.core.app.ApplicationProvider
+import com.bringyour.network.ui.bot.BotRead
+import com.bringyour.network.ui.theme.URNetworkTheme
+import java.time.ZoneOffset
+import kotlinx.serialization.json.JsonObject
+import kotlinx.serialization.json.buildJsonObject
+import kotlinx.serialization.json.put
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
+import org.junit.Before
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
+
+/** The native controller is the sole stand-in. The reviewed sheet, actions and file picker boundary are real. */
+@RunWith(RobolectricTestRunner::class)
+@Config(sdk = [36], application = Application::class, qualifiers = "en-rUS-w840dp-h1600dp")
+class ProgramReviewFixtureTest {
+    @get:Rule val compose = createComposeRule()
+    private val program = "00000000-0000-4000-8000-000000000101"
+    private val version = "00000000-0000-4000-8000-000000000102"
+    private val runner = "00000000-0000-4000-8000-000000000103"
+    private val schedule = "00000000-0000-4000-8000-000000000104"
+    private val now = 1_797_336_000_000L
+    private val review = """"review_id":"review","expires":"2027-01-01T00:00:00Z""""
+    private val archive = """"program_id":"$program","agents":[{"name":"Writer"}],"history":false,"removed_count":2"""
+    private val file = "content://fixture.example/reviewed.agentx"
+    private val calls = mutableListOf<ProgramRequest>()
+    private val actions = ProgramActions({ it() }, {}, {}, { now })
+
+    @Before
+    fun reducedMotion() {
+        val app = ApplicationProvider.getApplicationContext<Application>()
+        Settings.Global.putFloat(app.contentResolver, Settings.Global.ANIMATOR_DURATION_SCALE, 0f)
+    }
+
+    private fun sheet(action: ProgramAction, reply: String, options: JsonObject = JsonObject(emptyMap())) {
+        val row = """{"id":"$program","name":"Reviewed program","trusted":${action != ProgramAction.TRUST},
+            "agents_running":0,"agents_total":1}"""
+        val page = ProgramDetail.read(program, """{"program":$row,"nodes":[{"name":"Writer"}],
+            "actions":["export","share","schedule","trust"]}""")
+        actions.bind(object : ProgramCommands {
+            override val refinement: ProgramRefineController? = null
+            override fun request(request: ProgramRequest, answer: (BotRead<ProgramAnswer>) -> Unit) {
+                if (request.action == ProgramAction.SHOW) {
+                    answer(BotRead.Ok(ProgramAnswer.Detail(page)))
+                } else {
+                    assertEquals(action, request.action)
+                    calls.add(request)
+                    if (request.review == null) {
+                        answer(BotRead.Ok(ProgramAnswer.Reviewed(ProgramReview.read(request, reply, now))))
+                    }
+                }
+            }
+        }, true)
+        if (action == ProgramAction.IMPORT) {
+            actions.importFile()
+            actions.submit(checkNotNull(actions.selection), file = file)
+        } else {
+            actions.open(page.row, action)
+            actions.submit(checkNotNull(actions.selection), options)
+        }
+        val selected = checkNotNull(actions.selection)
+        assertEquals(1, calls.size)
+        assertNull(calls.single().review)
+        compose.setContent {
+            URNetworkTheme {
+                Column(Modifier.verticalScroll(rememberScrollState())) {
+                    ProgramSheet(selected, actions, ZoneOffset.UTC) { actions.submit(it, file = file) }
+                }
+            }
+        }
+    }
+
+    private fun button(label: String) = compose.onNode(hasClickAction() and hasText(label)).performScrollTo()
+
+    @Test
+    fun exportWaitsForTheDocumentSelectionAfterTheReview() {
+        sheet(ProgramAction.EXPORT, """{$review,$archive}""")
+        compose.onNodeWithText("Secrets removed · 2").assertExists()
+        button("Export").performClick()
+        compose.runOnIdle {
+            assertEquals("review", calls.last().review?.token)
+            assertEquals(file, calls.last().file)
+        }
+    }
+
+    @Test
+    fun shareNamesTheExactLinkBeforeTheApprovalRequest() {
+        val link = "https://programs-demo.example/shared"
+        sheet(ProgramAction.SHARE, """{$review,$archive,"share_id":"shared","link":"$link","audience":"team"}""")
+        compose.onNodeWithText(link).assertExists()
+        button("Share").performClick()
+        compose.runOnIdle {
+            assertEquals("review", calls.last().review?.token)
+            assertNull(calls.last().file)
+        }
+    }
+
+    @Test
+    fun importRemainsInertUntilAnOfferedReplacementModelIsChosen() {
+        val digest = "a".repeat(64)
+        sheet(ProgramAction.IMPORT, """{$review,"trusted":false,"sha256":"$digest","models":["local-model"],
+            "agents":[{"name":"Writer","model_refused":true}],"history":{"untrusted":true,"imported":false},
+            "schedule":{"off":true}}""")
+        button("Add to programs").assertIsNotEnabled()
+        button("local-model").performClick()
+        button("Add to programs").performClick()
+        compose.runOnIdle {
+            assertEquals("review", calls.last().review?.token)
+            assertEquals("local-model", (calls.last().options["models"] as JsonObject).exact("Writer"))
+            assertNull(calls.last().file)
+        }
+    }
+
+    @Test
+    fun instructionsAreVisibleBeforeTheSeparateVersionBoundTrustTap() {
+        sheet(ProgramAction.TRUST, """{"program_id":"$program","version":"$version","trusted":false,
+            "agents":[{"name":"Writer","instructions":"Synthetic instruction"}]}""")
+        compose.onNodeWithText("Synthetic instruction").assertExists()
+        button("Trust").performClick()
+        compose.runOnIdle { assertEquals(version, calls.last().review?.token) }
+    }
+
+    @Test
+    fun scheduleShowsTheRunnerAndTriggerBeforeSavingTheHeldReview() {
+        val trigger = "daily 07:00 due 07:30"
+        sheet(ProgramAction.SCHEDULE, """{$review,"approval":{"schedule":{"program_id":"$program",
+            "schedule_id":"$schedule","program_entry_id":"$version","runner_sidecar_id":"$runner","trigger":"$trigger",
+            "zone":"UTC","catch_up_minutes":360,"pause_limit_minutes":30},"agents":[{"name":"Writer","model":"local",
+            "label":"local"}],"scope":{},"run_budget":{"amount":100},"month_budget":{"amount":500}}}""", buildJsonObject {
+                put("runner", runner)
+                put("trigger", trigger)
+                put("zone", "UTC")
+        })
+        compose.onNodeWithText(runner, substring = true).assertExists()
+        compose.onNodeWithText(trigger, substring = true).assertExists()
+        button("Save").performClick()
+        compose.runOnIdle {
+            assertEquals("review", calls.last().review?.token)
+            assertTrue(calls.last().options.isEmpty())
+        }
+    }
+}
