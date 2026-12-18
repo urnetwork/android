@@ -69,6 +69,7 @@ class BotRunViewModel @Inject constructor(
                 harnesses = harnesses,
             )
         },
+        firstPass = { showBotFirstPass(context) },
         decode = BotEvents::decode,
         post = { block -> viewModelScope.launch { block() } },
         settings = settings,

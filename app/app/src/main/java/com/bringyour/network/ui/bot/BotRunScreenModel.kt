@@ -158,7 +158,9 @@ internal class BotRunScreenModel<S : Any>(
     private val decode: (String) -> BotEvent?,
     private val post: (() -> Unit) -> Unit,
     private val settings: BotRunSettings,
+    private val firstPass: () -> Unit = {},
 ) {
+    private val deliveredNotices = mutableSetOf<BotWorkPair>()
     var ui by mutableStateOf(BotRunUi())
         private set
 
@@ -228,6 +230,7 @@ internal class BotRunScreenModel<S : Any>(
 
     /** The open Sidecar, or null while none is. */
     fun setSidecar(next: S?) {
+        if (sidecar !== next) deliveredNotices.clear()
         sidecar = next
         reconcile()
     }
@@ -813,7 +816,24 @@ internal class BotRunScreenModel<S : Any>(
         }
     }
 
+    /** An event is a hint only. Confirm permission and the exact delivery on this account. */
+    private fun confirmFirstPass(event: BotEvent.CardChanged) {
+        val opened = controller ?: return
+        val pair = BotWorkPair(event.agent, event.firstPassRun)
+        if (!pair.valid() || closed || harness != Harness.Open || pair in deliveredNotices) return
+        val epoch = generation
+        opened.runCard(pair.agent) { answer ->
+            post {
+                if (!closed && generation == epoch && controller === opened && harness == Harness.Open &&
+                    (answer as? BotRead.Ok)?.value?.canNotify(pair) == true && deliveredNotices.add(pair)) {
+                    firstPass()
+                }
+            }
+        }
+    }
+
     private fun onEvent(event: BotEvent) {
+        if (event is BotEvent.CardChanged && event.firstPassRun.isNotEmpty()) confirmFirstPass(event)
         val agent = event.agent.ifEmpty { session ?: return }
         if (agent == session && (event is BotEvent.CardChanged || event is BotEvent.AgentStart ||
                 event is BotEvent.WorkUpdate || event is BotEvent.Settled)) {
