@@ -116,6 +116,7 @@ class BotRunWiringTest {
             setOf(
                 "back", "bot_programs_title", "bot_sessions_title", "cancel", "collapsed", "expanded", "models_title", "no",
                 "change", "close", "off", "on", "save", "send", "settings", "support_agents", "try_again", "yes",
+                "attached_title", "models_team_tee_floor", "models_tee_only_active", "models_not_allowed",
             ),
             used - own.toSet() - work.toSet() - harness.toSet() - waits.toSet() - deadlines.toSet(),
         )

@@ -123,6 +123,19 @@ internal data class BotHarnessAgent(
     val harnessSettings: Map<String, String> = emptyMap(),
 )
 
+/** None of these display names may be passed to the inference agent API. */
+internal fun String.isAttachedModel() = startsWith("harness/") || startsWith("harness:") || startsWith("attached+")
+
+internal enum class AttachedHold { REVIEW, TEAM, TEE_ONLY, REFUSED }
+
+/** Scoped to one current model and session. Choosing the displayed local model never submits the draft. */
+internal data class BotAttachedHold(
+    val model: String,
+    val agent: String?,
+    val reason: AttachedHold,
+    val local: String?,
+)
+
 /** One model as the catalog lists it. */
 internal data class BotModelEntry(
     // the canonical name at the model's default effort, and every name it answers
@@ -140,6 +153,9 @@ internal data class BotModelEntry(
     val disclosureLine: String,
     val strength: String = "",
     val measured: Boolean = false,
+    val localReady: Boolean = false,
+    val attached: Boolean = false,
+    val refusedBy: String = "",
 ) {
     fun answers(model: String): Boolean = model.isNotEmpty() && (model == name || model == alias || model in names)
 
@@ -159,15 +175,26 @@ internal data class BotModels(
     val teeOnly: Boolean,
     val entries: List<BotModelEntry>,
     val picks: Map<String, String> = emptyMap(),
+    val recommended: String = "",
+    val teamFloor: Boolean = false,
+    val unreadable: Boolean = false,
 ) {
     fun entry(model: String): BotModelEntry? = entries.firstOrNull { it.answers(model) }
 
     // what /model offers: the usable entries the person allows, tee_only a floor of AP as the core's gate keeps it
     val choices: List<BotModelEntry>
         get() = entries.filter { entry ->
-            entry.unavailable.isEmpty() && (allow == null || allow.any(entry::allowedBy)) &&
+            !unreadable && !entry.attached && entry.unavailable.isEmpty() && (allow == null || allow.any(entry::allowedBy)) &&
                 (!teeOnly || entry.label == LABEL_AP || entry.label == LABEL_A1 || entry.label == LABEL_A2 || entry.label == LABEL_LOCAL)
         }
+
+    /** Only a local model this host has installed and recommends can be offered as an alternative. */
+    fun localOffer(): String? {
+        if (recommended.isEmpty()) return null
+        return choices.singleOrNull {
+            it.localReady && it.label == LABEL_LOCAL && it.name == recommended
+        }?.name
+    }
 
     companion object {
         const val LABEL_NONE = "none"
