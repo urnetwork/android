@@ -140,7 +140,7 @@ internal fun ProgramArchiveForm(selection: ProgramSelection, programs: ProgramAc
                     val choices = JsonObject(selectedPlans.mapValues { JsonPrimitive(it.value) })
                     programs.editor(selection, EditorStep.ACCEPT, choices)
                 },
-                enabled = selectedPlans == editor.plans,
+                enabled = selectedPlans.toMap() == editor.plans,
             ) {
                 Text(stringResource(R.string.programs_accept))
             }

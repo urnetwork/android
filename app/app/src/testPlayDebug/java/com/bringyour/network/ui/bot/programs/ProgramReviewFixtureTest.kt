@@ -52,7 +52,7 @@ class ProgramReviewFixtureTest {
         Settings.Global.putFloat(app.contentResolver, Settings.Global.ANIMATOR_DURATION_SCALE, 0f)
     }
 
-    private fun sheet(action: ProgramAction, reply: String, options: JsonObject = JsonObject(emptyMap())) {
+    private fun sheet(action: ProgramAction, reply: String, options: JsonObject = JsonObject(emptyMap()), editor: Boolean = false) {
         val row = """{"id":"$program","name":"Reviewed program","trusted":${action != ProgramAction.TRUST},
             "agents_running":0,"agents_total":1}"""
         val page = ProgramDetail.read(program, """{"program":$row,"nodes":[{"name":"Writer"}],
@@ -65,7 +65,13 @@ class ProgramReviewFixtureTest {
                 } else {
                     assertEquals(action, request.action)
                     calls.add(request)
-                    if (request.review == null) {
+                    if (request.step == EditorStep.REVIEW) {
+                        val disclosure = """{$review,"program_id":"$program","goal":"Report","model":"standard",
+                            "allow_history":false,"acknowledgment_required":false}"""
+                        answer(BotRead.Ok(ProgramAnswer.Edited(ProgramEditor.read(request, disclosure, now))))
+                    } else if (request.step == EditorStep.PROPOSE) {
+                        answer(BotRead.Ok(ProgramAnswer.Edited(ProgramEditor.read(request, reply, now))))
+                    } else if (request.review == null && request.step == null) {
                         answer(BotRead.Ok(ProgramAnswer.Reviewed(ProgramReview.read(request, reply, now))))
                     }
                 }
@@ -76,11 +82,19 @@ class ProgramReviewFixtureTest {
             actions.submit(checkNotNull(actions.selection), file = file)
         } else {
             actions.open(page.row, action)
-            actions.submit(checkNotNull(actions.selection), options)
+            if (editor) {
+                actions.editor(checkNotNull(actions.selection), EditorStep.REVIEW, buildJsonObject {
+                    put("goal", "Report")
+                    put("allow_history", false)
+                })
+                actions.editor(checkNotNull(actions.selection), EditorStep.PROPOSE)
+            } else {
+                actions.submit(checkNotNull(actions.selection), options)
+            }
         }
         val selected = checkNotNull(actions.selection)
-        assertEquals(1, calls.size)
-        assertNull(calls.single().review)
+        assertEquals(if (editor) 2 else 1, calls.size)
+        assertNull(calls.last().review)
         compose.setContent {
             URNetworkTheme {
                 Column(Modifier.verticalScroll(rememberScrollState())) {
@@ -100,6 +114,23 @@ class ProgramReviewFixtureTest {
         compose.runOnIdle {
             assertEquals("review", calls.last().review?.token)
             assertEquals(file, calls.last().file)
+        }
+    }
+
+    @Test
+    fun personalPlanAcceptanceRequiresChoosingTheShownModelForTheNamedAgent() {
+        sheet(ProgramAction.EXPORT, """{"proposal":"preview","program_id":"$version","parent_id":"$program",
+            "goal":"Report","model":"standard","name":"Report copy","expires":"2027-01-01T00:00:00Z",
+            "untrusted":false,"discarded":false,"accepted":false,
+            "agents":[{"name":"Writer","plan_model":true,"model":"personal","instructions":"Summarize"}]}""", editor = true)
+        button("Accept").assertIsNotEnabled()
+        button("Use personal for Writer in Report copy with my plan").performClick()
+        button("Accept").performClick()
+        compose.runOnIdle {
+            assertEquals(listOf(EditorStep.REVIEW, EditorStep.PROPOSE, EditorStep.ACCEPT), calls.map { it.step })
+            assertEquals("personal", calls.last().options.exact("Writer"))
+            assertEquals("preview", calls.last().editor?.token)
+            assertNull(calls.last().file)
         }
     }
 
