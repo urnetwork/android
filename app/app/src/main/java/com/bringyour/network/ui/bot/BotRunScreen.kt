@@ -166,7 +166,12 @@ internal fun BotRunContent(
     val follow = remember { mutableStateOf(true) }
     val plan = ui.plan
     if (plan != null) {
-        BotRunPlanContent(plan, rememberBotWorkPlanLabels(workLabels), settings.workTiers, actions::closePlan)
+        Column(Modifier.fillMaxSize().background(PageBackground)) {
+            if (plan.target == null && ui.deadline != null && ui.deadline.pair == ui.planOpens) {
+                BotRunDeadline(ui.deadline, ui.deadlinePending, ui.deadlineError, actions::deadline)
+            }
+            BotRunPlanContent(plan, rememberBotWorkPlanLabels(workLabels), settings.workTiers, actions::closePlan)
+        }
         return
     }
     Column(modifier = Modifier.fillMaxSize().background(PageBackground).imePadding()) {
@@ -174,6 +179,7 @@ internal fun BotRunContent(
             ui, work, workLabels, settings.workTiers, actions, openModels, openBalance, openAgents,
             BotPillsOpen(sessions = openSessions, harnesses = openHarnesses, programs = openPrograms),
         )
+        BotRunDeadline(ui.deadline, ui.deadlinePending, ui.deadlineError, actions::deadline)
         ui.session?.let { BotHarnessStrength(it.strength, settings = it.harnessSettings) }
         Box(modifier = Modifier.weight(1f).fillMaxWidth()) {
             when (val body = ui.body) {

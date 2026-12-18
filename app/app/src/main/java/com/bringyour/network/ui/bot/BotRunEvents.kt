@@ -31,6 +31,9 @@ internal sealed interface BotEvent {
 
     data class AgentStart(override val agent: String) : BotEvent
 
+    // A refresh hint only. All data comes from the current local owner.
+    data class CardChanged(override val agent: String) : BotEvent
+
     data class Problem(val title: String, val untrusted: Boolean)
 
     data class Problems(
@@ -341,6 +344,8 @@ internal object BotEvents {
             )
             "ui_response" -> BotEvent.UiResponse(agent, event.text("id").ifEmpty { return null })
             "work_update" -> workUpdate(agent, event)
+            "deadline", "first_pass", "later_step", "plan_cut", "skeleton", "hosts" ->
+                if (event.flag("withheld") || agent.isEmpty()) null else BotEvent.CardChanged(agent)
             else -> null
         }
     }

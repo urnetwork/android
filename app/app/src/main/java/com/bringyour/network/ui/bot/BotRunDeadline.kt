@@ -1,0 +1,151 @@
+package com.bringyour.network.ui.bot
+
+import com.bringyour.network.sidecar.SidecarJson
+import java.time.Instant
+import java.time.LocalDateTime
+import java.time.ZoneId
+import java.time.format.DateTimeFormatter
+import java.time.format.ResolverStyle
+import java.util.Locale
+import kotlinx.serialization.json.JsonArray
+import kotlinx.serialization.json.JsonObject
+import kotlinx.serialization.json.JsonPrimitive
+import kotlinx.serialization.json.booleanOrNull
+import kotlinx.serialization.json.buildJsonObject
+import kotlinx.serialization.json.contentOrNull
+import kotlinx.serialization.json.doubleOrNull
+import kotlinx.serialization.json.longOrNull
+import kotlinx.serialization.json.put
+
+/** A person action always refers to the exact confirmed agent, run and read revision. */
+internal data class BotDeadlineAction(
+    val pair: BotWorkPair,
+    val revision: Long,
+    val choice: Choice,
+    val due: Instant? = null,
+) {
+    enum class Choice { ADD_QUARTER, ADD_HOUR, CHANGE, REMOVE, STOP, REVIEW }
+
+    fun json(): String = buildJsonObject {
+        require(pair.valid() && revision > 0)
+        put("revision", revision)
+        when (choice) {
+            Choice.ADD_QUARTER -> put("extend", 900_000_000_000L)
+            Choice.ADD_HOUR -> put("extend", 3_600_000_000_000L)
+            Choice.CHANGE -> put("due", requireNotNull(due).toString())
+            Choice.REMOVE -> put("remove", true)
+            Choice.STOP -> put("stop", true)
+            Choice.REVIEW -> error("Review has a separate method")
+        }
+    }.toString()
+}
+
+/** Reject a daylight-saving gap or repeated wall time instead of guessing its offset. */
+internal fun botDeadlineDate(text: String, zone: ZoneId): Instant? = runCatching {
+    val format = DateTimeFormatter.ofPattern("uuuu-MM-dd HH:mm", Locale.ROOT).withResolverStyle(ResolverStyle.STRICT)
+    val local = LocalDateTime.parse(text.trim(), format)
+    local.toInstant(zone.rules.getValidOffsets(local).single())
+}.getOrNull()
+
+/** The quantities the person can check, without launch arguments or credentials. */
+internal data class BotDeadlineCard(
+    val pair: BotWorkPair,
+    val revision: Long,
+    val observed: Instant,
+    val due: Instant?,
+    val ready: Instant?,
+    val phase: String,
+    val tier: String,
+    val source: String,
+    val estimate: Long,
+    val done: Long,
+    val total: Long,
+    val later: Long,
+    val laterTotal: Long,
+    val skeleton: Boolean,
+    val reviewed: Boolean,
+    val cuts: List<Cut>,
+    val steps: List<Step>,
+    val results: List<Result>,
+    val hosts: List<Host>,
+) {
+    data class Cut(val step: String, val why: String)
+    data class Step(val title: String, val estimate: Long, val later: Boolean, val skeleton: Boolean)
+    data class Result(val index: Long, val stage: String, val check: String, val detail: String, val review: String)
+    data class Host(val id: String, val load: Double, val cores: Double, val used: Long, val total: Long, val volumes: List<Pair<Long, Long>>)
+
+    val overdueMinutes: Long
+        get() = if (phase == "Overdue" && due != null) {
+            val elapsed = java.time.Duration.between(due, observed).toMillis()
+            (elapsed.coerceAtLeast(0) + 59_999) / 60_000
+        } else 0
+
+    val cpu: Int?
+        get() {
+            val totalCores = hosts.sumOf { it.cores }
+            if (totalCores == 0.0) return null
+            return Math.round(100 * hosts.sumOf { it.load * it.cores } / totalCores).toInt()
+        }
+
+    fun action(choice: BotDeadlineAction.Choice, instant: Instant? = null) = BotDeadlineAction(pair, revision, choice, instant)
+}
+
+/** Only the confirmed SDK card is decoded. Stream events request refreshes and never supply actions. */
+internal object BotDeadlineJson {
+    private fun JsonObject.str(key: String): String = (get(key) as? JsonPrimitive)?.contentOrNull.orEmpty()
+    private fun JsonObject.number(key: String): Long = (get(key) as? JsonPrimitive)?.longOrNull ?: 0L
+    private fun JsonObject.flag(key: String): Boolean = (get(key) as? JsonPrimitive)?.booleanOrNull == true
+    private fun JsonObject.date(key: String): Instant? = str(key).takeIf { it.isNotEmpty() }?.let(Instant::parse)
+    private fun JsonObject.rows(key: String): List<JsonObject> = (get(key) as? JsonArray).orEmpty().map { it as JsonObject }
+
+    fun decode(agentId: String, encoded: String): BotDeadlineCard {
+        val objectValue = SidecarJson.parseToJsonElement(encoded) as JsonObject
+        val clock = objectValue.getValue("clock") as JsonObject
+        val fit = objectValue.getValue("fit") as JsonObject
+        val pair = BotWorkPair(objectValue.str("agent"), clock.str("run"))
+        require(pair.valid() && pair.agent == agentId && clock.number("revision") > 0)
+        val steps = objectValue.rows("steps").map {
+            BotDeadlineCard.Step(it.str("title"), it.number("estimate"), it.flag("later"), it.flag("skeleton"))
+        }
+        val results = objectValue.rows("results").map {
+            BotDeadlineCard.Result(it.number("index"), it.str("stage"), it.str("checks"), it.str("detail"), it.str("review"))
+        }
+        val hosts = objectValue.rows("hosts").map { row ->
+            val physical = row.number("physical")
+            val logical = row.number("logical")
+            val load = (row["load"] as? JsonPrimitive)?.doubleOrNull
+            require(physical > 0L && logical >= physical && load != null && load in 0.0..1.0)
+            val total = row.number("total")
+            val available = row.number("available")
+            require(total > 0 && available in 0L..total)
+            val volumes = row.rows("volumes").map {
+                val size = it.number("total")
+                val free = it.number("free")
+                require(size > 0 && free in 0L..size)
+                size - free to size
+            }
+            BotDeadlineCard.Host(row.str("sidecar_id"), load, physical + 0.25 * (logical - physical), total - available, total, volumes)
+        }
+        return BotDeadlineCard(
+            pair = pair,
+            revision = clock.number("revision"),
+            observed = requireNotNull(objectValue.date("at")),
+            due = clock.date("due"),
+            ready = clock.date("first_ready"),
+            phase = clock.str("phase"),
+            tier = clock.str("tier"),
+            source = clock.str("source"),
+            estimate = clock.number("remaining_minutes"),
+            done = clock.number("first_checked"),
+            total = clock.number("first_count"),
+            later = clock.number("later_kept"),
+            laterTotal = clock.number("later_count"),
+            skeleton = fit.flag("skeleton_working"),
+            reviewed = objectValue.flag("reviewed"),
+            cuts = fit.rows("cuts").map { BotDeadlineCard.Cut(it.str("step"), it.str("why")) },
+            steps = steps,
+            results = results,
+            hosts = hosts,
+        )
+    }
+}

@@ -109,6 +109,17 @@ class BotRunScreenModelTest {
             acks += answer
         }
 
+        val cards = mutableListOf<(BotRead<BotDeadlineCard>) -> Unit>()
+        val edits = mutableListOf<Pair<BotDeadlineAction, (BotRead<Unit>) -> Unit>>()
+
+        override fun runCard(agentId: String, answer: (BotRead<BotDeadlineCard>) -> Unit) {
+            cards.add(answer)
+        }
+
+        override fun changeDeadline(action: BotDeadlineAction, answer: (BotRead<Unit>) -> Unit) {
+            edits.add(action to answer)
+        }
+
         val workAsked = ArrayDeque<Pair<BotWorkPair, (BotRunWorkSource?) -> Unit>>()
 
         override fun work(pair: BotWorkPair, answer: (BotRunWorkSource?) -> Unit) {
@@ -490,6 +501,39 @@ class BotRunScreenModelTest {
         progress = BotWorkProgress(BotWorkKind.Steps, done = 1, failed = 0, skipped = 0, open = 1, total = 2, fraction = 0.5),
         activity = BotWorkActivity(BotWorkBusy.Working, "running go test"),
     )
+
+    @Test
+    fun changesUseTheFreshRevisionAndLateResultsCannotReopenAPreviousOwnersCard() {
+        openRun()
+        startWorkSession()
+        val card = BotDeadlineJson.decode(workAgent, """{
+            "agent":"$workAgent","clock":{"run":"$workRun","revision":18},
+            "fit":{},"at":"2026-04-01T12:00:00Z"
+        }""")
+        controller.emit("""{"type":"deadline","agent":"$workAgent"}""")
+        run()
+        val first = controller.cards.last()
+        controller.emit("""{"type":"first_pass","agent":"$workAgent"}""")
+        run()
+        val now = card.copy(revision = 19)
+        controller.cards.last()(BotRead.Ok(now))
+        first(BotRead.Ok(card))
+        run()
+        assertEquals(now, model.ui.deadline)
+        model.deadline(card.action(BotDeadlineAction.Choice.STOP))
+        assertTrue(controller.edits.isEmpty())
+        val edit = now.action(BotDeadlineAction.Choice.ADD_QUARTER)
+        model.deadline(edit)
+        model.deadline(edit)
+        assertEquals(edit, controller.edits.single().first)
+        assertTrue(model.ui.deadlinePending)
+        model.select("another-agent")
+        controller.edits.single().second(BotRead.Failed("stale failure"))
+        run()
+        assertNull(model.ui.deadline)
+        assertNull(model.ui.deadlineError)
+        assertFalse(model.ui.deadlinePending)
+    }
 
     @Test
     fun aRunWhoseIdsAreNotTheSdksReadsNoWork() {

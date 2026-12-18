@@ -28,6 +28,10 @@ internal interface BotRunController {
     fun setForeground(foreground: Boolean)
 
     // the Harness's agents: the session pill's name and context share
+    fun runCard(agentId: String, answer: (BotRead<BotDeadlineCard>) -> Unit) = answer(BotRead.Failed(""))
+
+    fun changeDeadline(action: BotDeadlineAction, answer: (BotRead<Unit>) -> Unit) = answer(BotRead.Failed(""))
+
     fun harnessAgents(answer: (BotRead<List<BotHarnessAgent>>) -> Unit)
 
     // starts an agent on the model: its id
