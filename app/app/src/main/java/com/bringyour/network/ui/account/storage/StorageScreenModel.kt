@@ -18,7 +18,7 @@ internal sealed interface StorageView {
 }
 
 /** What the person may change here (ST3, ST4). */
-internal enum class StorageAct { BACKUP, CAP, CACHE_CAP }
+internal enum class StorageAct { BACKUP, CAP, CACHE_CAP, PAIR }
 
 /** Where one act stands: the screen holds at most one at a time. */
 internal sealed interface StorageStep {
@@ -54,9 +54,9 @@ internal class StorageScreenModel(
         private set
 
     private var controller: StorageController? = null
-    private var visible = false
+    @Volatile private var visible = false
     private var generation = 0L
-    private var actGeneration = 0L
+    @Volatile private var actGeneration = 0L
 
     /** Told by Storage(): the state is read again while the screen shows, else at its next appearance. */
     val listener = object : StorageListener {
@@ -79,7 +79,20 @@ internal class StorageScreenModel(
     fun setVisible(next: Boolean) {
         if (visible == next) return
         visible = next
-        if (next) appear()
+        if (next) {
+            appear()
+        } else {
+            generation += 1
+            if (ui.step?.act == StorageAct.PAIR) {
+                actGeneration += 1
+                ui = ui.copy(step = null)
+            }
+            // Drop comparison numbers as the screen leaves the foreground.
+            val state = (ui.view as? StorageView.Ready)?.state
+            if (state?.pairingOpen == true || state?.pairings?.isNotEmpty() == true) {
+                ui = ui.copy(view = StorageView.Loading)
+            }
+        }
     }
 
     fun retry() {
@@ -107,6 +120,20 @@ internal class StorageScreenModel(
         val part = storageDevicePart((ui.view as? StorageView.Ready)?.state?.status)
         if (part !is StorageDevicePart.Cache) return
         send(StorageAct.CACHE_CAP) { target, answer -> target.setCacheCap(byteCount, answer) }
+    }
+
+    /** Only an explicit UI action can reach the pairing methods. */
+    fun pair(action: StoragePairAction, now: Long = System.currentTimeMillis()) {
+        val state = (ui.view as? StorageView.Ready)?.state ?: return
+        if (!visible || ui.step != null || !state.permits(action, now)) return
+        send(StorageAct.PAIR) { target, answer ->
+            val sent = actGeneration
+            target.pair(action, { visible && sent == actGeneration }, answer)
+        }
+    }
+
+    fun refreshPairings() {
+        if (visible) controller?.refresh()
     }
 
     fun dismissRefusal() {

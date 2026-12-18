@@ -168,7 +168,16 @@ internal data class StoragePairing(
     // confirming: the pairing number both devices show, else ""
     val number: String,
     val sinceMillis: Long,
+    val confirmed: Boolean = false,
+    val peerConfirmed: Boolean = false,
+    val receiver: Boolean = false,
+    val unpairedByPeer: Boolean = false,
+    val handOffPending: Boolean = false,
+    val unpairNeedsConfirmation: Boolean = false,
 )
+
+/** A live device from the current island listener list. */
+internal data class StoragePairCandidate(val peerId: String, val name: String)
 
 /** An export this device runs (ST5), as State carries it. Never its folder: a path is the person's (I-13). */
 internal data class StorageExport(
@@ -208,6 +217,7 @@ internal data class StorageState(
     val pairingOpen: Boolean = false,
     val pairingOpenUntilMillis: Long = 0,
     val pairings: List<StoragePairing> = emptyList(),
+    val candidates: List<StoragePairCandidate> = emptyList(),
     val export: StorageExport? = null,
     // a phone's backup seam applied the switch the status names
     val backupApplied: Boolean = false,
@@ -259,6 +269,10 @@ internal interface StorageController {
 
     /** A phone's switch for its island in the OS backup (ST3; Q-UI-72, QD-1563). */
     fun setBackup(enabled: Boolean, answer: (StorageAnswer) -> Unit)
+
+    /** A person's explicit pairing action on this resumed device. */
+    fun pair(action: StoragePairAction, current: () -> Boolean, answer: (StorageAnswer) -> Unit) =
+        answer(StorageAnswer.Refused(STORAGE_UNAVAILABLE, ""))
 
     fun setListener(listener: StorageListener?)
 
