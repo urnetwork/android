@@ -67,6 +67,20 @@ class ProgramEditorTest {
     }
 
     @Test
+    fun acceptingAPlanRequiresTheExactAgentAndModelFromTheDisplayedProposal() {
+        val proposed = preview("proposal", false).replaceFirst("{", "{\"name\":\"Reviewed program\",").replace(
+            "\"instructions\"", "\"plan_model\":true,\"model\":\"personal-model\",\"instructions\"",
+        )
+        val editor = ProgramEditor.read(request(EditorStep.PROPOSE, review()), proposed, now)
+        val approved = buildJsonObject { put("worker", "personal-model") }
+        for (choices in listOf(empty, buildJsonObject { put("worker", "other") }, buildJsonObject { put("other", "personal-model") })) {
+            assertTrue(runCatching { editor.next(EditorStep.ACCEPT, choices, now) }.isFailure)
+        }
+        assertEquals(approved, editor.next(EditorStep.ACCEPT, approved, now))
+        assertTrue(runCatching { editor.next(EditorStep.DISCARD, approved, now) }.isFailure)
+    }
+
+    @Test
     fun aBinarySelectionRequiresASecondBoundReview() {
         val options = buildJsonObject { put("history", true) }
         val request = ProgramRequest(ProgramAction.EXPORT, parent, options = options)

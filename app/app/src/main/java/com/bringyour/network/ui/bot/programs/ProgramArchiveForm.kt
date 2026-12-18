@@ -1,6 +1,8 @@
 package com.bringyour.network.ui.bot.programs
 
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.material3.Button
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.OutlinedTextField
@@ -12,7 +14,9 @@ import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import com.bringyour.network.R
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
@@ -21,8 +25,8 @@ import kotlinx.serialization.json.put
 
 @Composable
 private fun ProgramOption(label: String, checked: Boolean, onChange: (Boolean) -> Unit) {
-    Row {
-        Checkbox(checked = checked, onCheckedChange = onChange)
+    Row(Modifier.fillMaxWidth().toggleable(checked, role = Role.Checkbox, onValueChange = onChange)) {
+        Checkbox(checked = checked, onCheckedChange = null)
         Text(label)
     }
 }
@@ -71,11 +75,20 @@ internal fun ProgramArchiveForm(selection: ProgramSelection, programs: ProgramAc
     ProgramTitle(body.words("name").orEmpty())
     body.words("description")?.let { Text(it) }
     if (body.flag("untrusted") == true) ProgramsQuiet(stringResource(R.string.bot_run_untrusted_text))
-    val changes = remember { mutableStateMapOf<String, String>() }
-    val citations = remember { mutableStateMapOf<String, Boolean>() }
+    val changes = remember(editor.token) { mutableStateMapOf<String, String>() }
+    val citations = remember(editor.token) { mutableStateMapOf<String, Boolean>() }
+    val selectedPlans = remember(editor.token) { mutableStateMapOf<String, String>() }
     body.objects("agents").forEach { agent ->
         val name = requireNotNull(agent.exact("name"))
         ProgramAgentLine(agent)
+        if (!editor.accepted) editor.plans[name]?.let { model ->
+            ProgramOption(
+                stringResource(R.string.programs_choose_plan_model, model, name, body.words("name").orEmpty()),
+                selectedPlans[name] == model,
+            ) { checked ->
+                if (checked) selectedPlans[name] = model else selectedPlans.remove(name)
+            }
+        }
         val instructions = agent.words("instructions").orEmpty()
         if (editor.accepted) {
             Text(instructions)
@@ -122,7 +135,13 @@ internal fun ProgramArchiveForm(selection: ProgramSelection, programs: ProgramAc
                 Text(stringResource(R.string.programs_edit))
             }
         } else {
-            Button(onClick = { programs.editor(selection, EditorStep.ACCEPT) }) {
+            Button(
+                onClick = {
+                    val choices = JsonObject(selectedPlans.mapValues { JsonPrimitive(it.value) })
+                    programs.editor(selection, EditorStep.ACCEPT, choices)
+                },
+                enabled = selectedPlans == editor.plans,
+            ) {
                 Text(stringResource(R.string.programs_accept))
             }
         }
@@ -151,7 +170,7 @@ internal fun ProgramArchiveContents(selection: ProgramSelection, programs: Progr
     }
     val binary = body.objects("binary")
     val included = binary.filter { it.flag("included") == true }.mapNotNull { it.exact("id") }.toSet()
-    var selected by remember { mutableStateOf(included) }
+    var selected by remember(selection.review) { mutableStateOf(included) }
     binary.forEach { file ->
         val id = requireNotNull(file.exact("id"))
         val label = listOfNotNull(file.words("type"), file.number("size").toString() + " B", id).joinToString(" · ")

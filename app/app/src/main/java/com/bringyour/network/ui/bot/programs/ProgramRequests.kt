@@ -32,7 +32,9 @@ internal class ProgramRequests(
                 EditorStep.PROPOSE -> programs.proposeExport(id, request.options.toString())
                 EditorStep.EDIT, EditorStep.ACCEPT, EditorStep.DISCARD -> {
                     val token = requireNotNull(request.editor).token
-                    programs.decideExport(token, step.name.lowercase(), request.options.toString())
+                    if (step == EditorStep.ACCEPT && request.options.isNotEmpty()) {
+                        programs.decideExportWithPlans(token, request.options.toString())
+                    } else programs.decideExport(token, step.name.lowercase(), request.options.toString())
                 }
             }
             if (step == EditorStep.DISCARD) {

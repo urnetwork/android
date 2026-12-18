@@ -20,6 +20,9 @@ internal class ProgramEditor(
     val reviewed get() = decision == EditorStep.REVIEW
     val accepted get() = decision == EditorStep.ACCEPT
     val target get() = if (accepted) body.id("program_id") else null
+    val plans: Map<String, String> = body.objects("agents").filter { it.flag("plan_model") == true }.associate {
+        requireNotNull(it.exact("name")) to requireNotNull(it.exact("model"))
+    }
 
     fun next(step: EditorStep, changes: JsonObject, now: Long): JsonObject {
         require(!accepted && expires > now)
@@ -33,7 +36,12 @@ internal class ProgramEditor(
                 require(!reviewed && changes.isNotEmpty() && names.containsAll(changes.keys))
                 changes
             }
-            EditorStep.ACCEPT, EditorStep.DISCARD -> {
+            EditorStep.ACCEPT -> {
+                require(!reviewed && changes.keys == plans.keys)
+                require(plans.all { (name, model) -> changes.exact(name) == model })
+                changes
+            }
+            EditorStep.DISCARD -> {
                 require(!reviewed && changes.isEmpty())
                 changes
             }
@@ -72,7 +80,13 @@ internal class ProgramEditor(
                 require(body.exact("model") == previous.body.exact("model") && body.words("goal") == previous.body.words("goal"))
                 val agents = body.objects("agents")
                 require(agents.isNotEmpty() && body.flag("untrusted") != null)
-                require(agents.all { it.exact("name") != null && it.words("instructions") != null })
+                require(agents.size == (body["agents"] as JsonArray).size)
+                require(agents.map { requireNotNull(it.exact("name")) }.distinct().size == agents.size)
+                require(agents.all { it.words("instructions") != null && ("plan_model" !in it || it.flag("plan_model") != null) })
+                if (agents.any { it.flag("plan_model") == true }) require(body.exact("name") != null)
+                if (step == EditorStep.ACCEPT) {
+                    require(body["agents"] == previous.body["agents"] && body["edges"] == previous.body["edges"])
+                }
                 require(body.objects("citations").all { it.exact("id") != null })
                 require(previous.options.flag("allow_history") == true || body.objects("citations").isEmpty())
             }
