@@ -162,6 +162,14 @@
     <string name="become_supporter">UR Proを取得</string>
     <string name="best_available_provider">最適な利用可能プロバイダー</string>
     <string name="best_value">いちばんお得</string>
+    <string name="beta_channel_line">ベータ版は、iPhone、iPad、Mac では TestFlight、Android では Google Play のテストプログラム、そしてウェブで提供されます。</string>
+    <string name="beta_join_title">ベータに参加</string>
+    <string name="beta_place_bar_front">列の先頭</string>
+    <string name="beta_place_bar_newest">最新のリクエスト</string>
+    <string name="beta_place_note">前の人が参加するにつれて、あなたの順番は上がります。毎日数人がランダムに選ばれるため、早めに参加できることもあります。</string>
+    <string name="beta_place_position_label">あなたの順番</string>
+    <string name="beta_place_waiting_label">待機リストの人数</string>
+    <string name="beta_request">ベータをリクエスト</string>
     <string name="bittensor_choose_wallet">Bittensor ウォレットを選択</string>
     <string name="bittensor_continue_in_browser">ブラウザで続行し、%1$s 拡張機能でリクエストを承認してください。</string>
     <string name="bittensor_error_address_not_in_wallet">お使いの%1$sウォレットに、入力したアドレスがありません。ウォレットでそのアカウントを追加または接続するか、ウォレットにあるアドレスを入力してください。</string>
