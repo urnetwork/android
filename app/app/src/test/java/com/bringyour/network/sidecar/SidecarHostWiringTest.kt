@@ -112,7 +112,7 @@ class SidecarHostWiringTest {
     fun theApplicationStartsTheHostWithItsState() {
         val application = source("MainApplication.kt")
         assertTrue(application.contains("lateinit var sidecarHost: com.bringyour.network.sidecar.SdkSidecarHost"))
-        val initialize = between(application, "private fun initializeApplicationState() {", "\n    }\n")
+        val initialize = between(application, "private fun initializeApplicationState(initialized: () -> Unit) {", "\n    }\n")
         assertTrue(initialize.contains("sidecarHost.start()"))
     }
 
@@ -138,7 +138,7 @@ class SidecarHostWiringTest {
         val pushHost = source("sidecar/SidecarPushHost.kt")
         assertTrue(pushHost.contains("Log.i(TAG, \"[push]token: \${status.javaClass.simpleName}\")"))
         assertFalse(pushHost.contains("value"))
-        val initialize = between(source("MainApplication.kt"), "private fun initializeApplicationState() {", "\n    }\n")
+        val initialize = between(source("MainApplication.kt"), "private fun initializeApplicationState(initialized: () -> Unit) {", "\n    }\n")
         val search = initialize.indexOf("sidecarSearchHost.start()")
         assertTrue(0 <= search)
         assertTrue(search < initialize.indexOf("sidecarPushHost.start()"))

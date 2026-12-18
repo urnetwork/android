@@ -1,6 +1,7 @@
 package com.bringyour.network.ui.settings.connections
 
 import androidx.annotation.MainThread
+import com.bringyour.network.sidecar.SessionHandles
 import com.bringyour.network.sidecar.SidecarHostState
 import com.bringyour.network.sidecar.sidecarSurfaceRuns
 import java.util.concurrent.atomic.AtomicBoolean
@@ -38,7 +39,7 @@ internal class ConnectionServicesRouteModel<Handle : Any>(
     scope: CoroutineScope,
     private val worker: CoroutineDispatcher,
     private val host: StateFlow<SidecarHostState>,
-    private val sidecars: StateFlow<Handle?>,
+    private val sidecars: SessionHandles<Handle>,
     private val gateOpen: StateFlow<Boolean>,
     signInChanges: Flow<Unit>,
     enrollmentChanges: Flow<Unit>,
