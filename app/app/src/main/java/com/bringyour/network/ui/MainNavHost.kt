@@ -169,6 +169,8 @@ import com.bringyour.network.ui.burner.burnerScreens
 import com.bringyour.network.ui.settings.approvals.PendingApprovalsScreen
 import com.bringyour.network.ui.settings.automaticapprovals.AutomaticApprovalsScreen
 import com.bringyour.network.ui.settings.disclosures.PersonalDisclosuresScreen
+import com.bringyour.network.ui.settings.privacy.HumanInputPrompt
+import com.bringyour.network.ui.settings.privacy.PrivacyScreen
 import com.bringyour.network.ui.settings.networkdisclosures.NetworkDisclosuresScreen
 import com.bringyour.network.ui.settings.devices.OtherDeviceReviewRoute
 import com.bringyour.network.ui.settings.networkdisclosures.rememberNetworkDisclosureNavigation
@@ -1696,6 +1698,8 @@ fun MainNavContent(
             sideWidth = accountListWidth,
         )
 
+        if (sidecarShell) HumanInputPrompt()
+
         NavHost(
             navController = navController,
             startDestination = Route.ConnectContainer,
@@ -2152,6 +2156,9 @@ fun MainNavContent(
                         openPendingApprovals = if (sidecarShell) {
                             { navController.navigate(Route.PendingApprovals) }
                         } else null,
+                        openPrivacy = if (sidecarShell) {
+                            { navController.navigate(Route.Privacy) }
+                        } else null,
                         openPersonalDisclosures = if (sidecarShell) {
                             { navController.navigate(Route.PersonalDisclosures) }
                         } else null,
@@ -2198,6 +2205,18 @@ fun MainNavContent(
                 ) {
                     if (sidecarShell) {
                         PendingApprovalsScreen(viewModel = hiltViewModel(), onBack = { navController.popBackStack() })
+                    } else {
+                        LaunchedEffect(navController) { navController.popBackStack() }
+                    }
+                }
+                composable<Route.Privacy>(
+                    enterTransition = NavigationAnimations.enterTransition(),
+                    exitTransition = NavigationAnimations.exitTransition(),
+                    popEnterTransition = NavigationAnimations.popEnterTransition(),
+                    popExitTransition = NavigationAnimations.popExitTransition(),
+                ) {
+                    if (sidecarShell) {
+                        PrivacyScreen(onBack = { navController.popBackStack() })
                     } else {
                         LaunchedEffect(navController) { navController.popBackStack() }
                     }

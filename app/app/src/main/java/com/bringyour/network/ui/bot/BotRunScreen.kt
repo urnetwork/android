@@ -1,5 +1,7 @@
 package com.bringyour.network.ui.bot
 
+import com.bringyour.network.ui.settings.privacy.RunPrivacy
+
 import android.content.Intent
 import android.net.Uri
 import androidx.compose.foundation.background
@@ -118,28 +120,33 @@ fun BotRunScreen(
         viewModel.limits.setVisible(true)
         onPauseOrDispose { viewModel.limits.setVisible(false) }
     }
-    BotRunContent(
-        ui = viewModel.ui,
-        work = viewModel.work,
-        draft = viewModel.draft,
-        settings = viewModel.settings,
-        actions = viewModel.actions,
-        // a search result's link opens only when the person taps it, in their browser
-        openLink = { url ->
-            val uri = Uri.parse(url)
-            if (uri.scheme == "https" || uri.scheme == "http") {
-                runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, uri)) }
-            }
-        },
-        openModels = openModels,
-        openBalance = openBalance,
-        openAgents = openAgents,
-        openSessions = openSessions,
-        openHarnesses = openHarnesses,
-        openPrograms = openPrograms,
-        limits = viewModel.limits.ui,
-        limitActions = planLimitActions(viewModel.limits),
-    )
+    RunPrivacy(
+        run = viewModel.ui.planOpens?.run,
+        revision = viewModel.ui.terminal.entries.lastOrNull()?.key,
+    ) {
+        BotRunContent(
+            ui = viewModel.ui,
+            work = viewModel.work,
+            draft = viewModel.draft,
+            settings = viewModel.settings,
+            actions = viewModel.actions,
+            // a search result's link opens only when the person taps it, in their browser
+            openLink = { url ->
+                val uri = Uri.parse(url)
+                if (uri.scheme == "https" || uri.scheme == "http") {
+                    runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, uri)) }
+                }
+            },
+            openModels = openModels,
+            openBalance = openBalance,
+            openAgents = openAgents,
+            openSessions = openSessions,
+            openHarnesses = openHarnesses,
+            openPrograms = openPrograms,
+            limits = viewModel.limits.ui,
+            limitActions = planLimitActions(viewModel.limits),
+        )
+    }
 }
 
 @Composable

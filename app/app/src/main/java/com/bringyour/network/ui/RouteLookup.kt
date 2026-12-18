@@ -56,6 +56,7 @@ private val objectRoutesByName: Map<String, Route> = mapOf(
     named(Route.ConnectedServices, Route.ConnectedServices.serializer()),
     named(Route.AutomaticApprovals, Route.AutomaticApprovals.serializer()),
     named(Route.PendingApprovals, Route.PendingApprovals.serializer()),
+    named(Route.Privacy, Route.Privacy.serializer()),
     named(Route.PersonalDisclosures, Route.PersonalDisclosures.serializer()),
     named(Route.NetworkDisclosures, Route.NetworkDisclosures.serializer()),
     named(Route.OtherDevices, Route.OtherDevices.serializer()),

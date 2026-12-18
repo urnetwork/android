@@ -134,6 +134,7 @@ sealed class Route {
     @Serializable object ConnectedServices : Route()
     @Serializable object AutomaticApprovals : Route()
     @Serializable object PendingApprovals : Route()
+    @Serializable object Privacy : Route()
     @Serializable object PersonalDisclosures : Route()
     @Serializable object NetworkDisclosures : Route()
     @Serializable object OtherDevices : Route()

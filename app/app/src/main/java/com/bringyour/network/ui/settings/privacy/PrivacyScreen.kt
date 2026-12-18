@@ -1,0 +1,322 @@
+package com.bringyour.network.ui.settings.privacy
+
+import android.view.ActionMode
+import android.view.Menu
+import android.view.MenuItem
+import android.widget.TextView
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.KeyboardArrowLeft
+import androidx.compose.material.icons.filled.Refresh
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Button
+import androidx.compose.material3.Card
+import androidx.compose.material3.CenterAlignedTopAppBar
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.staticCompositionLocalOf
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.toArgb
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.viewinterop.AndroidView
+import androidx.compose.ui.window.DialogProperties
+import androidx.compose.ui.window.SecureFlagPolicy
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
+import androidx.lifecycle.compose.LifecycleResumeEffect
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.bringyour.network.R
+import com.bringyour.network.ui.components.tabletReadableColumn
+import com.bringyour.sdk.SidecarPrivacyCaveatList
+import com.bringyour.sdk.SidecarPrivacyRow
+import java.nio.CharBuffer
+import java.text.DateFormat
+import java.util.Date
+
+/** Show recorded times in the device's language and time zone. */
+private fun timeLabel(ms: Long): String = DateFormat.getDateTimeInstance().format(Date(ms))
+
+/** T40 and T41. A failed vault read leaves the redaction list available. */
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+internal fun PrivacyScreen(model: PrivateScreens = hiltViewModel(), onBack: () -> Unit) {
+    LifecycleResumeEffect(model) {
+        model.show()
+        onPauseOrDispose { model.hide() }
+    }
+    val reading by model.reading.collectAsStateWithLifecycle()
+    Scaffold(
+        topBar = {
+            CenterAlignedTopAppBar(
+                title = { Text(stringResource(R.string.private_title)) },
+                navigationIcon = {
+                    IconButton(onClick = onBack) {
+                        Icon(Icons.AutoMirrored.Filled.KeyboardArrowLeft, stringResource(R.string.back))
+                    }
+                },
+                actions = {
+                    IconButton(onClick = { model.show() }) {
+                        Icon(Icons.Filled.Refresh, stringResource(R.string.dev_refresh))
+                    }
+                },
+            )
+        },
+    ) { padding ->
+        Column(
+            Modifier.padding(padding).tabletReadableColumn().fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
+            val displayed = reading
+            val data = displayed?.privacy
+            if (displayed == null || data == null) {
+                Text(stringResource(R.string.sidecar_state_unavailable))
+            } else if (data.busy) {
+                CircularProgressIndicator()
+            } else {
+                if (data.deviceOnly) Text(stringResource(R.string.private_local))
+                if (data.rewritePending) Text(stringResource(R.string.private_copies))
+                Text(stringResource(R.string.private_redacted), style = MaterialTheme.typography.titleLarge)
+                if (data.listUnavailable) {
+                    Text(stringResource(R.string.sidecar_state_unavailable))
+                } else {
+                    for (i in 0L until data.entries.len()) {
+                        DecisionRow(model, displayed, i, data.entries.get(i))
+                    }
+                }
+                Text(stringResource(R.string.private_saved), style = MaterialTheme.typography.titleLarge)
+                if (data.savedUnavailable) {
+                    Text(stringResource(R.string.sidecar_state_unavailable))
+                } else {
+                    for (i in 0L until data.saved.len()) {
+                        SavedRow(model, displayed, i, data.saved.get(i))
+                    }
+                }
+            }
+        }
+    }
+}
+
+/** A previous recipient, recorded at the time of sending. */
+@Composable
+private fun PriorCopies(list: SidecarPrivacyCaveatList?) {
+    if (list == null) return
+    for (i in 0L until list.len()) {
+        val item = list.get(i)
+        Text(listOf(item.provider, item.model, item.label, timeLabel(item.atMs)).filter(String::isNotBlank).joinToString(" · "))
+        if (item.rotate || item.possible) Text(stringResource(R.string.private_sent))
+    }
+}
+
+/** The SDK decides actions, recommendation, and question grouping. */
+@Composable
+private fun DecisionRow(model: PrivateScreens, displayed: PrivateReading, index: Long, row: SidecarPrivacyRow) {
+    Card(Modifier.fillMaxWidth()) {
+        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Text(listOf(row.kind, row.tail).filter(String::isNotBlank).joinToString(" · "))
+            if (row.maskedContext.isNotEmpty()) Text(row.maskedContext)
+            Text(listOf(row.place, row.run, timeLabel(row.firstSeenMs)).filter(String::isNotBlank).joinToString(" · "))
+            if (row.kept) Text(stringResource(R.string.private_kept))
+            if (row.decidedBy.isNotEmpty()) Text(row.decidedBy)
+            PriorCopies(row.caveats)
+            if (row.recommended) Text(stringResource(R.string.private_recommended))
+            if (row.canRedact) Button(onClick = { model.decide(displayed, index, keep = false, all = false) }) {
+                Text(stringResource(R.string.private_redact))
+            }
+            if (row.canKeep) TextButton(onClick = { model.decide(displayed, index, keep = true, all = false) }) {
+                Text(stringResource(R.string.private_keep))
+            }
+            if (row.canRedactAll) TextButton(onClick = { model.decide(displayed, index, keep = false, all = true) }) {
+                Text(stringResource(R.string.private_redact_all))
+            }
+        }
+    }
+}
+
+/** Confirmation is attached to the displayed instance and vanishes on refresh. */
+@Composable
+private fun SavedRow(model: PrivateScreens, displayed: PrivateReading, index: Long, row: SidecarPrivacyRow) {
+    var confirm by remember(displayed, index) { mutableStateOf(false) }
+    Card(Modifier.fillMaxWidth()) {
+        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Text(row.label, style = MaterialTheme.typography.titleMedium)
+            Text(row.destination)
+            Text(stringResource(R.string.private_saved_at, timeLabel(row.firstSeenMs)))
+            if (row.lastUsedMs > 0) Text(stringResource(R.string.private_used_at, timeLabel(row.lastUsedMs)))
+            if (row.canErase) TextButton(onClick = { confirm = true }) { Text(stringResource(R.string.private_erase)) }
+        }
+    }
+    if (confirm) AlertDialog(
+        onDismissRequest = { confirm = false },
+        title = { Text(stringResource(R.string.private_erase_check)) },
+        text = { Text(row.label + "\n" + row.destination) },
+        confirmButton = {
+            Button(onClick = {
+                confirm = false
+                model.erase(displayed, index)
+            }) { Text(stringResource(R.string.private_erase)) }
+        },
+        dismissButton = {
+            TextButton(onClick = { confirm = false }) { Text(stringResource(R.string.cancel)) }
+        },
+    )
+}
+
+/** The menu acts on this run's visible text, never a clipboard entry. */
+private val LocalPrivacyAction = staticCompositionLocalOf<((ByteArray) -> Unit)?> { null }
+
+/** Present the current run's question card without interrupting the run. */
+@Composable
+internal fun RunPrivacy(
+    run: String?,
+    revision: Long?,
+    model: PrivateScreens = hiltViewModel(),
+    content: @Composable () -> Unit,
+) {
+    if (run == null) {
+        content()
+        return
+    }
+    LifecycleResumeEffect(model, run) {
+        model.show(run = run)
+        onPauseOrDispose { model.hide() }
+    }
+    val reading by model.reading.collectAsStateWithLifecycle()
+    val displayed = reading
+    val data = displayed?.privacy
+    LaunchedEffect(revision) {
+        if (displayed != null && data != null && data.run == run && data.preview == null) model.refresh(displayed)
+    }
+    if (displayed == null || data == null || data.run != run) {
+        content()
+        return
+    }
+    val select: (ByteArray) -> Unit = { model.preview(displayed, it) }
+    CompositionLocalProvider(LocalPrivacyAction provides select) {
+        Column(Modifier.fillMaxSize()) {
+            if (data.questions > 0) {
+                var show by remember(run) { mutableStateOf(false) }
+                TextButton(onClick = { show = !show }) {
+                    Text(stringResource(R.string.private_questions, data.questions))
+                }
+                if (show) Column(Modifier.weight(1f).verticalScroll(rememberScrollState())) {
+                    for (i in 0L until data.entries.len()) {
+                        DecisionRow(model, displayed, i, data.entries.get(i))
+                    }
+                }
+            }
+            if (data.rewritePending) Text(stringResource(R.string.private_copies))
+            Column(Modifier.weight(1f)) { content() }
+        }
+    }
+    val preview = data.preview ?: return
+    AlertDialog(
+        properties = DialogProperties(securePolicy = SecureFlagPolicy.SecureOn),
+        onDismissRequest = { model.confirm(displayed, false) },
+        title = { Text(stringResource(R.string.private_redact)) },
+        text = {
+            Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Text(stringResource(R.string.private_counts, preview.placeCount, preview.runCount, preview.exportCount))
+                if (!preview.complete) Text(stringResource(R.string.private_incomplete))
+                if (preview.sample) {
+                    for (i in 0L until preview.places.len()) {
+                        val place = preview.places.get(i)
+                        Text(place.kind + " · " + timeLabel(place.firstSeenMs))
+                    }
+                }
+                PriorCopies(preview.caveats)
+                Text(stringResource(R.string.private_local))
+                Text(stringResource(R.string.private_copies))
+            }
+        },
+        confirmButton = {
+            Button(onClick = { model.confirm(displayed, true) }) { Text(stringResource(R.string.private_redact)) }
+        },
+        dismissButton = {
+            TextButton(onClick = { model.confirm(displayed, false) }) { Text(stringResource(R.string.cancel)) }
+        },
+    )
+}
+
+/** UTF-8 bytes of exactly the selected text. A split surrogate or empty
+ * selection cannot enter the review.
+ */
+internal fun selectedBytes(text: CharSequence, anchor: Int, focus: Int): ByteArray? {
+    val start = minOf(anchor, focus)
+    val end = maxOf(anchor, focus)
+    if (start < 0 || end > text.length || start >= end) return null
+    if (text[start].isLowSurrogate() || text[end - 1].isHighSurrogate()) return null
+    val encoded = Charsets.UTF_8.encode(CharBuffer.wrap(text, start, end))
+    return try {
+        ByteArray(encoded.remaining()).also { encoded.get(it) }
+    } finally {
+        if (encoded.hasArray()) encoded.array().fill(0)
+    }
+}
+
+/** Preserve standard text selection. Redact hands only the selected
+ * range directly to the SDK and never invokes Copy.
+ */
+@Composable
+internal fun RunSelectableText(text: String, color: Color, strong: Boolean = false) {
+    val action = LocalPrivacyAction.current
+    if (action == null) {
+        Text(text, style = MaterialTheme.typography.bodyMedium, color = color)
+        return
+    }
+    val onSelected by rememberUpdatedState(action)
+    val size = MaterialTheme.typography.bodyMedium.fontSize.value
+    AndroidView(
+        factory = { context ->
+            TextView(context).apply {
+                setTextIsSelectable(true)
+                customSelectionActionModeCallback = object : ActionMode.Callback {
+                    private var redact: MenuItem? = null
+
+                    override fun onCreateActionMode(mode: ActionMode, menu: Menu): Boolean {
+                        redact = menu.add(R.string.private_redact)
+                        return true
+                    }
+
+                    override fun onPrepareActionMode(mode: ActionMode, menu: Menu): Boolean = false
+
+                    override fun onActionItemClicked(mode: ActionMode, item: MenuItem): Boolean {
+                        if (item !== redact) return false
+                        val bytes = selectedBytes(this@apply.text, selectionStart, selectionEnd)
+                        mode.finish()
+                        if (bytes != null) onSelected(bytes)
+                        return true
+                    }
+
+                    override fun onDestroyActionMode(mode: ActionMode) { redact = null }
+                }
+            }
+        },
+        update = { view ->
+            if (view.text.toString() != text) view.text = text
+            view.setTextColor(color.toArgb())
+            view.textSize = size
+            view.paint.isFakeBoldText = strong
+        },
+    )
+}
