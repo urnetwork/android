@@ -81,6 +81,7 @@ import com.bringyour.network.ui.bot.limit.PlanLimitActions
 import com.bringyour.network.ui.bot.limit.PlanLimitCards
 import com.bringyour.network.ui.bot.limit.PlanLimitUi
 import com.bringyour.network.ui.bot.limit.planLimitActions
+import com.bringyour.network.ui.bot.intent.QuestionCard
 import com.bringyour.network.ui.components.FoldSafeModalBottomSheet
 import com.bringyour.network.ui.components.tabletReadableColumn
 import com.bringyour.network.ui.theme.Amber
@@ -224,7 +225,7 @@ internal fun BotRunContent(
                     }
                     OutlinedButton(onClick = actions::retry) { Text(stringResource(id = R.string.try_again)) }
                 }
-                BotRunBody.Open -> BotTerminalList(ui, settings, actions, openLink, workLabels, terminalState, follow)
+                BotRunBody.Open -> BotTerminalList(ui, settings, actions, openLink, workLabels, terminalState, follow, work)
             }
         }
         // T23: a plan's limit stopped the run; nothing runs or is charged until the person picks
@@ -455,6 +456,7 @@ private fun BotTerminalList(
     workLabels: BotWorkLabels,
     state: LazyListState,
     following: MutableState<Boolean>,
+    work: BotWorkUi,
 ) {
     val terminal = ui.terminal
     // the list follows the newest output until the person scrolls up from
@@ -468,13 +470,15 @@ private fun BotTerminalList(
             }
         }
     }
-    LaunchedEffect(terminal.entries.size, terminal.entries.lastOrNull()) {
-        if (follow && terminal.entries.isNotEmpty()) {
-            state.scrollToItem(terminal.entries.size)
+    val questions = if (work is BotWorkUi.Current || work is BotWorkUi.Closed) ui.questions else emptyList()
+    val lastIndex = terminal.entries.size + questions.size
+    LaunchedEffect(lastIndex, terminal.entries.lastOrNull(), questions.lastOrNull()?.card?.id) {
+        if (follow && lastIndex > 0) {
+            state.scrollToItem(lastIndex)
             // an entry taller than the view shows its end, where its newest lines are
             val info = state.layoutInfo
             val last = info.visibleItemsInfo.lastOrNull()
-            if (last != null && last.index == terminal.entries.size) {
+            if (last != null && last.index == lastIndex) {
                 val overflow = last.offset + last.size - info.viewportEndOffset
                 if (0 < overflow) {
                     state.scrollBy(overflow.toFloat())
@@ -489,7 +493,7 @@ private fun BotTerminalList(
         item(key = "head") {
             if (0 < terminal.trimmed) {
                 Text(stringResource(id = R.string.bot_run_trimmed), style = MaterialTheme.typography.labelSmall, color = TextFaint)
-            } else if (terminal.entries.isEmpty()) {
+            } else if (lastIndex == 0) {
                 Text(
                     stringResource(id = R.string.bot_run_empty),
                     modifier = Modifier.padding(vertical = 24.dp),
@@ -500,6 +504,9 @@ private fun BotTerminalList(
         }
         items(terminal.entries, key = { it.key }) { entry ->
             BotTerminalEntryRow(entry, ui, settings, actions, openLink, workLabels)
+        }
+        items(questions, key = { it.card.id }) { row ->
+            ui.questionOwner?.let { owner -> QuestionCard(row, owner::send) }
         }
     }
 }

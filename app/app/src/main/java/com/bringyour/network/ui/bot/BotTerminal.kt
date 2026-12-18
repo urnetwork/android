@@ -289,6 +289,7 @@ internal data class BotTerminal(
             if (entry is BotTerminalEntry.Request && entry.request.id == event.id) entry.copy(open = false) else entry
         })
         is BotEvent.WorkUpdate -> changePlan(event, settings)
+        is BotEvent.Questions -> this
         is BotEvent.CardChanged -> event.cut?.let { cut ->
             finishWriting().add(settings) {
                 BotTerminalEntry.Line(

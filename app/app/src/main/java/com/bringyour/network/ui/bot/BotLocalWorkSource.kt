@@ -5,6 +5,8 @@ import com.bringyour.network.sidecar.SidecarMemberEnrollment
 import com.bringyour.network.sidecar.SidecarSdkAccess
 import com.bringyour.network.sidecar.SidecarSignInBinding
 import com.bringyour.network.sidecar.sidecarSurfaceRuns
+import com.bringyour.network.ui.bot.intent.QuestionSource
+import com.bringyour.network.ui.bot.intent.RunQuestion
 import com.bringyour.sdk.Api
 import com.bringyour.sdk.Sidecar
 import com.bringyour.sdk.SidecarHarness
@@ -34,6 +36,39 @@ internal class BotLocalWorkSource private constructor(
     private val hostChanges: Flow<Unit>,
 ) : BotRunWorkSource {
     private val retired = AtomicBoolean(false)
+
+    override val questions = object : QuestionSource {
+        private val released = AtomicBoolean(false)
+
+        override fun current(): Boolean = !released.get() && this@BotLocalWorkSource.current()
+
+        override fun release() {
+            released.set(true)
+        }
+
+        override fun pending(done: (List<RunQuestion>?) -> Unit) {
+            scope.launch(Dispatchers.IO) {
+                val reply = runCatching {
+                    check(verified() && current())
+                    RunQuestion.pending(pair, harness.pendingQuestions(pair.agent, pair.run))
+                }.getOrNull()
+                if (isActive) done(reply?.takeIf { verified() })
+            }
+        }
+
+        override fun answer(card: RunQuestion, response: String, done: (Boolean) -> Unit) {
+            scope.launch(Dispatchers.IO) {
+                val accepted = runCatching {
+                    check(card.pair == pair && verified() && current())
+                    val pending = RunQuestion.pending(pair, harness.pendingQuestions(pair.agent, pair.run))
+                    check(card in pending && verified() && isActive && current())
+                    harness.respondQuestion(pair.agent, pair.run, response)
+                    verified()
+                }.getOrDefault(false)
+                if (isActive) done(accepted)
+            }
+        }
+    }
 
     private fun inScope(): Boolean = !retired.get() && account.current && onOriginalSession()
 

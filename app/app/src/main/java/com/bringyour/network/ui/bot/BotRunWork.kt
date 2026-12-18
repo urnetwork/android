@@ -1,5 +1,7 @@
 package com.bringyour.network.ui.bot
 
+import com.bringyour.network.ui.bot.intent.QuestionSource
+
 /*
  * The session's plan in T1 (DESIGN-UI.md T1, T26; "Program progress and
  * activity"): under the session pill, the bar and busy dot of the session's
@@ -16,6 +18,7 @@ package com.bringyour.network.ui.bot
 
 /** The run's Work as T1 reads it: the bar's observation, and T25's own of the same pair. */
 internal interface BotRunWorkSource : BotWorkSource {
+    val questions: QuestionSource? get() = null
     val pages: BotWorkPages? get() = null
 
     // T25's observation: each state as the sdk wrote it, the first at once, then onWithdraw once, where the
