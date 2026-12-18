@@ -704,7 +704,7 @@ internal fun BotHarnessStrength(
     measured: Boolean? = null,
     settings: Map<String, String> = emptyMap(),
 ) {
-    val title = when (strength) {
+    val strengthResId = when (strength) {
         "strong" -> R.string.bot_harness_strong
         "weak" -> R.string.bot_harness_weak
         else -> return
@@ -716,7 +716,7 @@ internal fun BotHarnessStrength(
     }
     Column {
         Text(
-            listOfNotNull(stringResource(id = title), status).joinToString(" · "),
+            listOfNotNull(stringResource(id = strengthResId), status).joinToString(" · "),
             style = MaterialTheme.typography.labelMedium,
             color = TextOnBackground,
         )
@@ -732,7 +732,7 @@ internal fun BotHarnessStrength(
                         modifier = Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(20.dp),
                         verticalArrangement = Arrangement.spacedBy(8.dp),
                     ) {
-                        Text(stringResource(id = title), style = MaterialTheme.typography.titleMedium, color = TextOnBackground)
+                        Text(stringResource(id = strengthResId), style = MaterialTheme.typography.titleMedium, color = TextOnBackground)
                         settings["measured_on"]?.let {
                             Text(stringResource(id = R.string.bot_harness_measured) + " · " + it, color = TextMuted)
                         }
