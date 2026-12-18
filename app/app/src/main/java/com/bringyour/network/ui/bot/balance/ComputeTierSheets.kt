@@ -153,7 +153,7 @@ internal fun ComputeTierSheet(ui: ComputePlanUi, actions: ComputePlanActions, di
 @Composable
 private fun actionTitle(name: String): String = stringResource(
     when (name) {
-        "model" -> R.string.compute_inference_models
+        "model" -> R.string.models_title
         "storage" -> R.string.account_storage
         "search" -> R.string.compute_service_web_search
         else -> R.string.compute_service_enclaves
