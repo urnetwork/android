@@ -8,6 +8,11 @@ import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.decodeFromString
 import kotlinx.serialization.encodeToString
+import kotlinx.serialization.json.JsonElement
+import kotlinx.serialization.json.JsonNull
+import kotlinx.serialization.json.JsonObject
+import kotlinx.serialization.json.JsonPrimitive
+import kotlinx.serialization.json.decodeFromJsonElement
 
 /** The device supplies display names. Neither the broker nor untrusted card text can name an actor. */
 @Serializable
@@ -26,6 +31,7 @@ private data class ProviderWire(
     @SerialName("since_answer") val since: Long = 0,
     @SerialName("answer_time_ms") val at: Long = 0,
     @SerialName("answered_by_name") val name: LocalLabel? = null,
+    @SerialName("stop_preview") val preview: JsonObject? = null,
 )
 
 @Serializable
@@ -54,6 +60,15 @@ private data class ChargeWire(
 }
 
 private val directProviders = mapOf("saygm" to (3 to "SayGM"), "engy" to (2 to "Engy"))
+private val modelPart = Regex("[a-z0-9.-]+")
+private val modelEfforts = setOf("off", "minimal", "low", "medium", "high", "xhigh", "max")
+
+private fun canonicalOn(provider: String, name: String): Boolean {
+    if (name.substringBefore('-') != provider || name.substringAfterLast('-') !in modelEfforts) return false
+    val model = name.substringAfter('-').substringBeforeLast('-', "")
+    return model.matches(modelPart) && model.any { it.isLetterOrDigit() } &&
+        !model.startsWith('-') && !model.endsWith('-')
+}
 
 @Serializable
 private data class ProvidersWire(
@@ -61,13 +76,39 @@ private data class ProvidersWire(
     val providers: List<ProviderWire>,
     val overruns: List<ChargeWire>,
     @SerialName("next_cursor") val cursor: String = "",
+    @SerialName("verified_hardware") val hardware: List<String> = emptyList(),
 )
 
-/** Only verified device projections may supply Stop previews. Missing impact keeps that action closed. */
-internal data class ProviderRoutes(
-    val moves: Map<String, StopPreview>,
-    val hardware: List<String>,
-)
+/** Only a complete, independently inventoried policy observation enables Stop. */
+@Serializable
+private class StopWire(
+    @SerialName("policy_revision") val revision: String,
+    val models: List<String>,
+    val moves: List<Move>,
+) {
+    // A missing destination must never be mistaken for an explicit null.
+    @Serializable
+    class Move(val model: String, val destination: JsonElement)
+
+    fun review(id: String): StopPreview {
+        val inventory = models.toSet()
+        require(inventory.size == models.size && models.all { canonicalOn(id, it) })
+        val dispositions = moves.map {
+            val target = it.destination
+            val name = if (target == JsonNull) null else {
+                require(target is JsonPrimitive && target.isString)
+                directProviders.getValue(target.content).second
+            }
+            ProviderMove(it.model, name)
+        }
+        return StopPreview(revision, inventory, dispositions).also { require(it.valid(id)) }
+    }
+}
+
+private fun ProviderWire.impact(): StopPreview? {
+    val shown = preview ?: return null
+    return runCatching { SidecarJson.decodeFromJsonElement<StopWire>(shown).review(provider) }.getOrNull()
+}
 
 /**
  * Providers and every Overruns page share one SDK handle. Require all controls, the member and the
@@ -79,7 +120,6 @@ internal fun readProviders(
     verified: () -> Boolean,
     first: () -> String,
     more: (String) -> String,
-    routes: () -> ProviderRoutes?,
 ): ProviderReview {
     check(verified())
     val initial = SidecarJson.decodeFromString<ProvidersWire>(first())
@@ -97,6 +137,7 @@ internal fun readProviders(
     while (true) {
         check(verified())
         require(page.canAnswer == initial.canAnswer && page.providers == initial.providers)
+        require(page.hardware == initial.hardware)
         for (item in page.overruns) {
             require(item.slug in ids && seen.add(item.id))
             charges.getOrPut(item.slug) { mutableListOf() }.add(item.row())
@@ -108,7 +149,7 @@ internal fun readProviders(
         page = SidecarJson.decodeFromString<ProvidersWire>(more(next))
     }
     check(verified())
-    val effects = routes()
+    require(initial.hardware.all { botSanitize(it) == it } && initial.hardware.distinct().size == initial.hardware.size)
     val direct = initial.providers.map { row ->
         val id = row.provider
         val state = when (row.state) {
@@ -125,9 +166,9 @@ internal fun readProviders(
         DirectProvider(
             id, directProviders.getValue(id).second, row.revision,
             state, row.open && initial.canAnswer, answer, row.count, row.sum, row.since,
-            charges[id].orEmpty(), effects?.moves?.get(id)?.takeIf { initial.canAnswer },
+            charges[id].orEmpty(), if (initial.canAnswer && state != ProviderState.STOPPED) row.impact() else null,
         )
     }
     check(verified())
-    return ProviderReview(observation, access, direct, effects?.hardware.orEmpty()).also { require(it.valid()) }
+    return ProviderReview(observation, access, direct, initial.hardware).also { require(it.valid()) }
 }

@@ -10,9 +10,12 @@ import org.junit.Test
 class ProviderReviewTest {
     private val data = """{
         "can_answer":true,
+        "verified_hardware":["Chutes"],
         "providers":[
             {"provider":"engy","state":"in_use","open":false,"revision":0,"count":0,"overrun_nano_usd":0},
-            {"provider":"saygm","state":"in_use","open":true,"revision":7,"count":1,"overrun_nano_usd":1950000000}
+            {"provider":"saygm","state":"in_use","open":true,"revision":7,"count":1,"overrun_nano_usd":1950000000,
+             "stop_preview":{"policy_revision":"policy-1","models":["saygm-glm-5.2-high","saygm-glm-5.2-low"],
+             "moves":[{"model":"saygm-glm-5.2-high","destination":"engy"},{"model":"saygm-glm-5.2-low","destination":null}]}}
         ],
         "overruns":[{"charge_id":"00000000-0000-4000-8000-000000000001","provider":3,"provider_slug":"saygm",
             "agent_name":{"text":"build-helper","trust":"plain"},"catalog_id":"deepseek-r2",
@@ -20,13 +23,11 @@ class ProviderReviewTest {
             "overrun_nano_usd":1950000000,"settle_time_ms":1797436800000}]
     }"""
     private val preview = StopPreview(
-        "policy-1", setOf("deepseek-r2", "other"),
-        listOf(ProviderMove("deepseek-r2", "Engy"), ProviderMove("other", null)),
+        "policy-1", setOf("saygm-glm-5.2-high", "saygm-glm-5.2-low"),
+        listOf(ProviderMove("saygm-glm-5.2-high", "Engy"), ProviderMove("saygm-glm-5.2-low", null)),
     )
-    private val routes = ProviderRoutes(mapOf("saygm" to preview), listOf("Chutes"))
-
     private fun read(json: String = data, personal: Boolean = false): ProviderReview =
-        readProviders("binding", personal, { true }, { json }, { error("unexpected cursor") }, { routes })
+        readProviders("binding", personal, { true }, { json }, { error("unexpected cursor") })
 
     private val review = read()
     private val provider = review.pending().single()
@@ -75,7 +76,27 @@ class ProviderReviewTest {
         assertTrue(member.direct.all { it.choices(member.access).isEmpty() })
         assertEquals(ProviderAccess.MEMBER, member.notice(ProviderWake("binding", "saygm"))?.access)
         assertNull(member.notice(ProviderWake("other", "saygm")))
-        assertTrue(runCatching { readProviders("binding", false, { false }, { data }, { "" }, { null }) }.isFailure)
+        assertTrue(runCatching { readProviders("binding", false, { false }, { data }, { "" }) }.isFailure)
+    }
+
+    @Test
+    fun missingModelDispositionsStillPermitKeepButNeverStop() {
+        assertEquals(preview, provider.impact)
+        for (invalid in listOf(
+            data.replace("stop_preview", "other_preview"),
+            data.replace("policy-1", ""),
+            data.replace(",\"destination\":null", ""),
+            data.replace(""""destination":"engy"""", """"destination":"unknown""""),
+            data.replace(""""destination":"engy"""", """"destination":"saygm""""),
+            data.replace("saygm-glm-5.2-low", "saygm-glm-5.2-high"),
+            data.replace("saygm-glm-5.2-low", "engy-glm-5.2-low"),
+            data.replace("saygm-glm-5.2-low", "saygm-glm-5.2"),
+            data.replace(""""model":"saygm-glm-5.2-low"""", """"model":"saygm-glm-5.2-high""""),
+        )) {
+            val row = read(invalid).pending().single()
+            assertNull(row.impact)
+            assertEquals(listOf(ProviderChoice.KEEP), row.choices(ProviderAccess.NETWORK_ADMIN))
+        }
     }
 
     @Test
@@ -141,17 +162,20 @@ class ProviderReviewTest {
         val joined = readProviders("binding", false, { true }, { page }, {
             assertEquals("""{"cursor":"next"}""", it)
             second
-        }, { routes })
+        })
         assertEquals(2, joined.pending().single().charges.size)
-        for (bad in listOf(page, data, second.replace("\"revision\":7", "\"revision\":8"), second.replace("saygm", "unknown"))) {
-            assertTrue(runCatching { readProviders("binding", false, { true }, { page }, { bad }, { routes }) }.isFailure)
+        for (bad in listOf(
+            page, data, second.replace("\"revision\":7", "\"revision\":8"), second.replace("saygm", "unknown"),
+            second.replace("policy-1", "policy-2"), second.replace("Chutes", "Unexpected"),
+        )) {
+            assertTrue(runCatching { readProviders("binding", false, { true }, { page }, { bad }) }.isFailure)
         }
         var live = true
         assertTrue(runCatching {
             readProviders("binding", false, { live }, { page }, {
                 live = false
                 second
-            }, { routes })
+            })
         }.isFailure)
     }
 
