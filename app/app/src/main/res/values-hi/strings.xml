@@ -510,6 +510,8 @@
     <string name="burner_all">सभी</string>
     <string name="burner_all_inboxes">सभी इनबॉक्स</string>
     <string name="burner_all_inboxes_line">हर इनबॉक्स और समूह। श्रेणियों के अपने होते हैं।</string>
+    <string name="burner_approval_creates">मंज़ूरी देते ही यह पता बन जाएगा।</string>
+    <string name="burner_approval_sends">मंज़ूरी देते ही यह संदेश भेज दिया जाएगा।</string>
     <string name="burner_archive">संग्रहित करें</string>
     <string name="burner_attachment">अटैचमेंट</string>
     <string name="burner_attachments_coming">अटैचमेंट खोलना जल्द आ रहा है।</string>

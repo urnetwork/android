@@ -3,6 +3,7 @@ package com.bringyour.network.ui.burner.compose
 import com.bringyour.network.sidecar.SidecarAnswer
 import com.bringyour.network.ui.burner.BurnerBook
 import com.bringyour.network.ui.burner.BurnerMessage
+import com.bringyour.network.ui.burner.BurnerPendingApproval
 import com.bringyour.network.ui.burner.BurnerRead
 import com.bringyour.network.ui.burner.BurnerSource
 
@@ -37,6 +38,10 @@ internal interface BurnerSendsController : BurnerSource {
     // by. Where a person has to approve it first, nothing was sent, and the
     // very same draft asked again after the approval goes out
     fun send(draft: BurnerDraft, answer: (SidecarAnswer) -> Unit)
+
+    // Legacy hosts answer once with their usual second-press result.
+    fun send(draft: BurnerDraft, pending: (BurnerPendingApproval) -> Unit, answer: (SidecarAnswer) -> Unit) =
+        send(draft, answer)
 
     // what became of a send, at each domain outside the network
     fun result(sendId: String, answer: (BurnerRead<List<BurnerDomainOutcome>>) -> Unit)

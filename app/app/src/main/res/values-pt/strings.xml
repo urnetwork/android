@@ -510,6 +510,8 @@
     <string name="burner_all">Todos</string>
     <string name="burner_all_inboxes">Todas as caixas</string>
     <string name="burner_all_inboxes_line">Todas as caixas e grupos. As categorias têm as suas.</string>
+    <string name="burner_approval_creates">Ao aprovar, este endereço será criado.</string>
+    <string name="burner_approval_sends">Ao aprovar, esta mensagem será enviada.</string>
     <string name="burner_archive">Arquivar</string>
     <string name="burner_attachment">Anexo</string>
     <string name="burner_attachments_coming">Abrir anexos chega em breve.</string>

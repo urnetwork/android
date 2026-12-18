@@ -510,6 +510,8 @@
     <string name="burner_all">همه</string>
     <string name="burner_all_inboxes">همهٔ صندوق‌ها</string>
     <string name="burner_all_inboxes_line">همهٔ صندوق‌ها و گروه‌ها. دسته‌ها صندوق خودشان را دارند.</string>
+    <string name="burner_approval_creates">با تأیید، این نشانی ایجاد می‌شود.</string>
+    <string name="burner_approval_sends">با تأیید، این پیام ارسال می‌شود.</string>
     <string name="burner_archive">بایگانی کردن</string>
     <string name="burner_attachment">پیوست</string>
     <string name="burner_attachments_coming">باز کردن پیوست‌ها به‌زودی.</string>

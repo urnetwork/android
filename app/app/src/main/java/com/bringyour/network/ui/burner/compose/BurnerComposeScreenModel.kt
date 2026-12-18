@@ -356,7 +356,7 @@ internal class BurnerComposeScreenModel<S : Any>(
 
     // the message cannot be changed now
     private fun locked(): Boolean = when (send?.stage) {
-        BurnerSendStage.Sending, BurnerSendStage.Waiting, is BurnerSendStage.Sent -> true
+        BurnerSendStage.Sending, BurnerSendStage.Waiting, BurnerSendStage.AwaitingApproval, is BurnerSendStage.Sent -> true
         BurnerSendStage.Draft, is BurnerSendStage.Refused, null -> false
     }
 

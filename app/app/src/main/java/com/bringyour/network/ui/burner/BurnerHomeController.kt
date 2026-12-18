@@ -30,6 +30,10 @@ internal interface BurnerHomeController : BurnerSource {
     // makes it: the person's act, and an outward action another device may
     // have to approve. Asked again once approved, it goes through
     fun createAddress(localPart: String, answer: (SidecarAnswer) -> Unit)
+
+    // The listener is invoked only on a host that can finish this address on approval.
+    fun createAddress(localPart: String, pending: (BurnerPendingApproval) -> Unit, answer: (SidecarAnswer) -> Unit) =
+        createAddress(localPart, answer)
 }
 
 /** What an open controller tells its screen, on any thread. */

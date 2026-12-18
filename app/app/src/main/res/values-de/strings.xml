@@ -510,6 +510,8 @@
     <string name="burner_all">Alle</string>
     <string name="burner_all_inboxes">Alle Posteingänge</string>
     <string name="burner_all_inboxes_line">Alle Posteingänge und Gruppen. Kategorien haben ihre eigenen.</string>
+    <string name="burner_approval_creates">Mit der Freigabe wird diese Adresse erstellt.</string>
+    <string name="burner_approval_sends">Mit der Freigabe wird diese Nachricht gesendet.</string>
     <string name="burner_archive">Archivieren</string>
     <string name="burner_attachment">Anhang</string>
     <string name="burner_attachments_coming">Anhänge öffnen folgt bald.</string>

@@ -5,6 +5,7 @@ import androidx.lifecycle.viewModelScope
 import com.bringyour.network.sidecar.SidecarAnswer
 import com.bringyour.network.sidecar.SidecarHost
 import com.bringyour.network.sidecar.SidecarSdkAccess
+import com.bringyour.network.sidecar.sidecarAnswerOf
 import com.bringyour.network.ui.burner.compose.BurnerOutboxLine
 import com.bringyour.network.ui.burner.compose.BurnerSends
 import com.bringyour.network.ui.burner.compose.burnerOutboxLine
@@ -123,6 +124,16 @@ private class SdkBurnerHomeController(
 
     override fun createAddress(localPart: String, answer: (SidecarAnswer) -> Unit) =
         sdk.act(answer) { mail -> mail.book().createAddress(BurnerJson.createAddressRequest(localPart)) }
+
+    override fun createAddress(
+        localPart: String,
+        pending: (BurnerPendingApproval) -> Unit,
+        answer: (SidecarAnswer) -> Unit,
+    ) = sdk.ask(refuse = { answer(SidecarAnswer.Refused(code = it.code, message = it.message)) }) { mail ->
+        mail.createAddressOnApproval(localPart, mail.approvalListener(pending)) { result, error ->
+            runCatching { answer(sidecarAnswerOf(result, error)) }
+        }
+    }
 
     override fun close() = sdk.close()
 }

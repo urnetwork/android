@@ -72,6 +72,7 @@ class BurnerWiringTest {
             "sdk.read(answer) { mail -> BurnerJson.codes(mail.book().codes(sinceMillis)) }",
             "sdk.read(answer) { mail -> BurnerJson.check(mail.book().checkAddress(localPart)) }",
             "sdk.act(answer) { mail -> mail.book().createAddress(BurnerJson.createAddressRequest(localPart)) }",
+            "mail.createAddressOnApproval(localPart, mail.approvalListener(pending)) { result, error ->",
             "override fun close() = sdk.close()",
         )) {
             assertTrue(call, adapter.contains(call))

@@ -65,6 +65,7 @@ class BurnerComposeWiringTest {
             "sdk.read(answer) { mail -> BurnerMailJson.message(mail.inbox().read(id)) }",
             "mail.checkSend(sidecarDraft(draft)) { result, error ->",
             "mail.send(sidecarDraft(draft)) { result, error ->",
+            "mail.sendOnApproval(sidecarDraft(draft), mail.approvalListener(pending)) { result, error ->",
             "mail.getSendResult(Sdk.parseId(sendId)) { result, error ->",
         )) {
             assertTrue(call, viewModel.contains(call))
