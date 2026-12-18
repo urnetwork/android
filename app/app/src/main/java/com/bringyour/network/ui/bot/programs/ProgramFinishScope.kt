@@ -30,14 +30,34 @@ private val finishFields = mapOf(
 )
 private val practices = mapOf("merge" to R.string.programs_merge, "pull_request" to R.string.programs_pull_request)
 
+private fun branchRef(value: String): Boolean {
+    if (value == "HEAD" || value == "@" || value.startsWith('-') || value.endsWith('.')) return false
+    if (".." in value || value.any { it in " :\\^~" }) return false
+    return value.split('/').none { it.isEmpty() || it.startsWith('.') || it.endsWith(".lock") }
+}
+
+private fun visibleDestination(value: String): Boolean {
+    if (value.startsWith('-') || value.any { it.isWhitespace() || it in "@#%\\" }) return false
+    if ("://" in value && value.substringBefore("://") !in setOf("ur", "ssh", "https")) return false
+    return value.substringAfter("://").split('/').none { it.isEmpty() || it == "." || it == ".." }
+}
+
 private fun literal(row: JsonObject): Boolean {
     if (row.keys != finishFields.keys + "practice" || row.exact("practice") !in practices) return false
     for (key in finishFields.keys) {
         val value = row.exact(key) ?: return false
         if (value.trim() != value || value.any { it in "*?[]{}" }) return false
+        if (value.codePoints().anyMatch {
+            Character.getType(it) == Character.FORMAT.toInt() || it == 0x2028 || it == 0x2029
+        }) return false
+        when (key) {
+            "repository" -> if (value.endsWith('/') || value.split('/').any { it == "." || it == ".." }) return false
+            "branch", "target" -> if (!branchRef(value)) return false
+            "remote" -> if (!branchRef(value) || '/' in value) return false
+            "destination" -> if (!visibleDestination(value)) return false
+        }
     }
-    val destination = requireNotNull(row.exact("destination"))
-    return row["branch"] != row["target"] && destination.none { it.isWhitespace() || it in "@#%\\" }
+    return row["branch"] != row["target"]
 }
 
 private fun bytes(a: String, b: String): Int {
