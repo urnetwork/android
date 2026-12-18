@@ -101,11 +101,11 @@ class ProgramsWiringTest {
         // Shared words and local page words go through the same per-locale checks below.
         assertEquals(
             setOf(
-                "add_to_favorites", "back", "bot_agent_model", "bot_agents_title",
+                "add", "add_to_favorites", "back", "bot_agent_model", "bot_agents_title",
                 "bot_programs_title", "bot_run_approval_title", "bot_run_cost_run", "bot_run_stop",
                 "bot_run_tool_running", "bot_run_untrusted_text", "bot_runs", "bot_wait_holds_run",
-                "bot_wait_waiting_on_you", "cancel", "change", "device",
-                "epoch_history", "manage_devices_last_seen", "other_device_review", "remove_from_favorites",
+                "bot_wait_waiting_on_you", "bridge_destination", "cancel", "change", "device",
+                "epoch_history", "manage_devices_last_seen", "other_device_review", "remote", "remove", "remove_from_favorites",
                 "retry", "save", "settings_approvals_details_unavailable", "settings_auto_approval_review",
                 "settings_calendar_zone", "share", "vless_copy_link",
             ),

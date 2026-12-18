@@ -38,7 +38,13 @@ internal fun ProgramImportBudget(budget: JsonObject) {
 }
 
 /** Decimal input stays exact down to a nano-dollar. The daemon validates time and scope. */
-internal fun programScheduleDraft(fields: Map<String, String>, runner: ProgramRunner?, schedule: String?): JsonObject? {
+internal fun programScheduleDraft(
+    fields: Map<String, String>,
+    runner: ProgramRunner?,
+    schedule: String?,
+    finishes: List<JsonObject> = emptyList(),
+): JsonObject? {
+    val ordered = orderedFinishes(finishes) ?: return null
     if (runner == null || !ProgramsJson.validId(runner.id)) return null
     val trigger = fields["trigger"]?.trim()?.takeIf { it.isNotEmpty() } ?: return null
     val zone = fields["zone"]?.trim()?.takeIf { it in ZoneId.getAvailableZoneIds() } ?: return null
@@ -66,6 +72,7 @@ internal fun programScheduleDraft(fields: Map<String, String>, runner: ProgramRu
             put("mail_recipients", csv("mail"))
             put("mail_domains", csv("domains"))
             put("fetch_hosts", csv("hosts"))
+            if (ordered.isNotEmpty()) put("finish_threads", JsonArray(ordered))
         })
         put("run_budget_nano_usd", run)
         put("month_budget_nano_usd", month)
@@ -108,7 +115,8 @@ internal fun ProgramScheduleForm(page: ProgramDetail, zone: ZoneId): JsonObject?
         )
     }
     ProgramsQuiet(stringResource(R.string.programs_schedule_notice))
-    return programScheduleDraft(fields, selected, current?.id("schedule_id"))
+    val finishes = FinishScopeForm() ?: return null
+    return programScheduleDraft(fields, selected, current?.id("schedule_id"), finishes)
 }
 
 @Composable
@@ -154,5 +162,6 @@ internal fun ProgramScheduleReview(body: JsonObject): Boolean {
     Text(stringResource(R.string.programs_run_budget) + " · " + money(requireNotNull(run.number("amount"))))
     Text(stringResource(R.string.programs_month_budget) + " · " + money(requireNotNull(month.number("amount"))))
     ProgramsQuiet(stringResource(R.string.programs_schedule_notice))
-    return agents.indices.all { agents[it].exact("label") != "none" || accepted[it] == true }
+    val reviewed = FinishScopeReview(scope)
+    return reviewed && agents.indices.all { agents[it].exact("label") != "none" || accepted[it] == true }
 }

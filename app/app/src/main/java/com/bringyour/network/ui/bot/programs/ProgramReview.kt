@@ -108,7 +108,8 @@ internal class ProgramReview private constructor(
                             require(it.exact("disclosure_id") != null && (it.number("disclosure_version") ?: 0L) > 0)
                         }
                     }
-                    require(approval["scope"] is JsonObject)
+                    val scope = approval.getValue("scope") as JsonObject
+                    require(matchesStandingScope(scope, request.options["scope"] as? JsonObject))
                     require((approval.getValue("run_budget") as JsonObject).number("amount") != null)
                     require((approval.getValue("month_budget") as JsonObject).number("amount") != null)
                 }
