@@ -97,7 +97,8 @@ internal fun googleDirectory(
         }
         val status = if (row.restarted) {
             require(row.enclave && state != GooglePresence.CONNECTED)
-            GooglePresence.RESTARTED
+            // The restart explains a lost login. It cannot authorize a stopped host or skip required setup.
+            if (state == GooglePresence.SIGNED_OUT) GooglePresence.RESTARTED else state
         } else state
         val offer = if (status == GooglePresence.CONNECTED) {
             offers.singleOrNull { it.id == row.id }?.present(row)

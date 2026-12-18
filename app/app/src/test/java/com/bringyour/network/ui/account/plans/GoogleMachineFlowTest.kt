@@ -49,6 +49,23 @@ class GoogleMachineFlowTest {
     }
 
     @Test
+    fun anEnclaveRestartNeverOpensSignInWhileUnavailableOrBeforeSetup() {
+        for (state in listOf("stopped", "unavailable")) {
+            val raw = enclaveJson.replace("signed_out", state)
+            val row = googleDirectory("[$raw]", "[]").single()
+            assertEquals(GooglePresence.UNAVAILABLE, row.status)
+            assertFalse(row.allows(MachineAction.CONNECT))
+            assertNull(GoogleChallenge.receive(machines.copy(machines = listOf(row)), row, row.id, true, address, ""))
+        }
+        for (state in listOf("not_found", "too_old")) {
+            val raw = enclaveJson.replace("signed_out", state).replace("{", """{"can_setup":true,""")
+            val row = googleDirectory("[$raw]", "[]").single()
+            assertFalse(row.allows(MachineAction.CONNECT))
+            assertTrue(row.allows(MachineAction.SETUP))
+        }
+    }
+
+    @Test
     fun noInstallCommandFromAnOfferAndNoSetupOnAnOrdinaryComputer() {
         val missing = laptopJson.replace("signed_out", "not_found")
             .replace("\"version\"", "\"install\":\"unknown command\",\"version\"")
