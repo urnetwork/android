@@ -94,7 +94,9 @@ internal data class RunQuestion(
 }
 
 @Serializable
-internal data class Answer(val question: Int, val choices: List<Int> = emptyList(), val other: String? = null)
+internal data class Answer(val question: Int, val choices: List<Int> = emptyList(), val other: String? = null) {
+    override fun toString() = "Answer"
+}
 
 @Serializable
 private data class Response(val id: String, val answers: List<Answer>)
@@ -170,7 +172,11 @@ internal data class QuestionRow(
     val sending: Boolean = false,
     val failed: Boolean = false,
     val pending: Boolean = false,
-)
+    // Stable through refreshes of this active question, fresh on another sign-in, even for the same payload.
+    val opening: Any = Any(),
+) {
+    override fun toString() = "QuestionRow"
+}
 
 /** The current native pending list alone enables a choice. An event may retire it before a read completes. */
 internal class RunQuestions(

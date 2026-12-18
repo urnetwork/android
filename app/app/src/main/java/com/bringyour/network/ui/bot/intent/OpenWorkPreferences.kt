@@ -22,6 +22,8 @@ internal data class FinishPolicy(
     val practice: String,
     val standing: Boolean,
 ) {
+    override fun toString() = "FinishPolicy"
+
     fun valid() = practice in listOf("merge", "pull_request") &&
         listOf(repository, target, remote, destination).all { it.isNotBlank() && it.none(Char::isISOControl) }
 }
@@ -33,6 +35,8 @@ internal data class OpenWorkPreferences(
     val policies: List<FinishPolicy>?,
     val folders: List<String>?,
 ) {
+    override fun toString() = "OpenWorkPreferences"
+
     companion object {
         fun readDigest(json: String): Digest {
             val review = SidecarJson.decodeFromString<JsonObject>(json)
@@ -71,8 +75,12 @@ internal fun accessibleDirectory(path: String, roots: List<File>): Boolean = run
 internal sealed interface OpenWorkChange {
     data class Schedule(val next: Weekly?) : OpenWorkChange
     data class Revoke(val policy: FinishPolicy) : OpenWorkChange
-    data class Add(val path: String) : OpenWorkChange
-    data class Remove(val path: String) : OpenWorkChange
+    data class Add(val path: String) : OpenWorkChange {
+        override fun toString() = "Add"
+    }
+    data class Remove(val path: String) : OpenWorkChange {
+        override fun toString() = "Remove"
+    }
 }
 
 internal interface OpenWorkWriter {

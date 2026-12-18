@@ -53,6 +53,18 @@ class QuestionCardFixtureTest {
     }
 
     @Test
+    fun anIdenticalCardInAnotherOpeningDropsTheUnsentReview() {
+        compose.onNodeWithText("Use the recommended answer").performClick()
+        compose.onNodeWithText("Send").assertExists()
+        compose.runOnIdle {
+            active.value = QuestionRow(card, "host.example", pending = true)
+        }
+        compose.onNodeWithText("Send").assertDoesNotExist()
+        compose.onNodeWithText("Use the recommended answer").assertExists()
+        compose.runOnIdle { assertTrue(sent.isEmpty()) }
+    }
+
+    @Test
     fun reviewPrecedesRecommendedSendAndWithdrawalRemovesTheChoices() {
         compose.onNodeWithText("Use the recommended answer").performClick()
         compose.runOnIdle { assertTrue(sent.isEmpty()) }

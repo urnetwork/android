@@ -42,6 +42,8 @@ internal data class Instructions(
     val bytes get() = limit.coerceAtMost(8192)
     val writable get() = vault != UUID(0L, 0L).toString()
 
+    override fun toString() = "Instructions"
+
     fun accepts(input: String): Boolean {
         if (!writable || input == text || input.length > bytes) return false
         val encoded = input.toByteArray(Charsets.UTF_8)
@@ -77,7 +79,9 @@ internal data class AgentPreferences(
 }
 
 internal sealed interface PreferenceChange {
-    data class Edit(val text: String) : PreferenceChange
+    data class Edit(val text: String) : PreferenceChange {
+        override fun toString() = "Edit"
+    }
     data class Timing(val next: Parallel) : PreferenceChange
     data class Limit(val next: Deadlines) : PreferenceChange
 }

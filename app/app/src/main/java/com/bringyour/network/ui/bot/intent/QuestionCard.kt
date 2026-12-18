@@ -14,13 +14,18 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.LocalSaveableStateRegistry
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.isSensitiveData
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import com.bringyour.network.R
 import com.bringyour.network.ui.bot.botSanitize
@@ -41,13 +46,22 @@ private fun QuestionOutcome(row: QuestionRow, result: QuestionResolution) {
 /** A suggested choice always keeps its original index, even where the recommendation is shown first. */
 @Composable
 internal fun QuestionCard(row: QuestionRow, send: (QuestionRow, List<Answer>) -> Unit) {
+    key(row.opening) {
+        CompositionLocalProvider(LocalSaveableStateRegistry provides null) {
+            QuestionBody(row, send)
+        }
+    }
+}
+
+@Composable
+private fun QuestionBody(row: QuestionRow, send: (QuestionRow, List<Answer>) -> Unit) {
     val card = row.card
     val chosen = remember(card) { mutableStateMapOf<Int, Answer>() }
     val enabled = row.pending && !row.sending
     Surface(
         shape = MaterialTheme.shapes.medium,
         color = MaterialTheme.colorScheme.surfaceContainer,
-        modifier = Modifier.fillMaxWidth().padding(vertical = 8.dp),
+        modifier = Modifier.fillMaxWidth().padding(vertical = 8.dp).semantics { isSensitiveData = true },
     ) {
         Column(
             modifier = Modifier.fillMaxWidth().padding(16.dp),

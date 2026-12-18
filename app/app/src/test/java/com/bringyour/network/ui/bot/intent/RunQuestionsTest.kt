@@ -52,6 +52,23 @@ class RunQuestionsTest {
     }
 
     @Test
+    fun anIdenticalQuestionForANewBindingRejectsTheEarlierDraft() {
+        val first = publish()
+        val next = Source()
+        val replacement = RunQuestions(pair, next, { it() }, {})
+        replacement.refresh()
+        next.reads.removeFirst()(listOf(card))
+        val second = replacement.visible().single()
+        assertEquals(first.card, second.card)
+        val earlier = Answer(0, other = "private draft")
+        replacement.send(first, listOf(earlier))
+        assertTrue(next.calls.isEmpty())
+        assertFalse(earlier.toString().contains("private draft"))
+        replacement.send(second, listOf(Answer(0, listOf(1))))
+        assertEquals(1, next.calls.size)
+    }
+
+    @Test
     fun directAnswerKeepsOriginalIndexAndSubmitsOnlyOnce() {
         val row = publish()
         assertEquals(listOf(1, 0), card.questions.single().order)

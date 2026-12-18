@@ -33,6 +33,17 @@ class AgentPreferencesTest {
     }
 
     @Test
+    fun diagnosticsDoNotPrintCurrentOrDraftInstructions() {
+        assertFalse(prefs.toString().contains("first"))
+        assertFalse(prefs.toString().contains(vault))
+        assertFalse(PreferenceChange.Edit("private draft").toString().contains("private draft"))
+        val privatePath = "/workspace/private"
+        val open = OpenWorkPreferences(null, null, listOf(privatePath))
+        assertFalse(open.toString().contains(privatePath))
+        assertFalse(SettingsChange.Open(OpenWorkChange.Remove(privatePath)).toString().contains(privatePath))
+    }
+
+    @Test
     fun enforcesUtf8BytesAndExactBeforeTextEvenOnClear() {
         val text = prefs.instructions
         assertFalse(text.accepts(" first\n"))
