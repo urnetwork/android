@@ -2209,6 +2209,7 @@
     <string name="programs_stop_local">Stop only the agents running on this device.</string>
     <string name="programs_target">Target branch</string>
     <string name="programs_template">Each pull request needs a tap. No direct push to main.</string>
+    <string name="programs_template_changed">Changed from %1$s</string>
     <string name="programs_tools">Tools</string>
     <string name="programs_trust">Trust</string>
     <string name="programs_trust_warning">Read all instructions. Trusted runs can act with your permissions.</string>

@@ -2190,6 +2190,7 @@
     <string name="programs_stop_local">Parar apenas os agentes deste dispositivo.</string>
     <string name="programs_target">Ramo de destino</string>
     <string name="programs_template">Cada pedido de integração exige um toque. Sem envio direto para main.</string>
+    <string name="programs_template_changed">Modificado a partir de %1$s</string>
     <string name="programs_tools">Ferramentas</string>
     <string name="programs_trust">Confiar</string>
     <string name="programs_trust_warning">Leia todas as instruções. As execuções de confiança podem usar as suas permissões.</string>

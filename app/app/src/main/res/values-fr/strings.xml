@@ -2190,6 +2190,7 @@
     <string name="programs_stop_local">Arrêter uniquement les agents sur cet appareil.</string>
     <string name="programs_target">Branche cible</string>
     <string name="programs_template">Chaque demande de fusion exige un geste. Aucun envoi direct vers main.</string>
+    <string name="programs_template_changed">Modifié à partir de %1$s</string>
     <string name="programs_tools">Outils</string>
     <string name="programs_trust">Faire confiance</string>
     <string name="programs_trust_warning">Lisez toutes les instructions. Une exécution approuvée peut utiliser vos autorisations.</string>

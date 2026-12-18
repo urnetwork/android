@@ -77,12 +77,16 @@ internal fun ProgramsPage(
     onRun: (String, String) -> Unit,
     onAgent: (String) -> Unit,
     openProblem: ((programId: String, threadId: String) -> Unit)? = null,
+    openTemplateUpdate: OpenTemplateUpdate? = null,
 ) {
     LifecycleResumeEffect(viewModel) {
         viewModel.show()
         onPauseOrDispose { viewModel.hide() }
     }
-    ProgramsFrame(viewModel.model.ui, viewModel.actions, onBack, onRun = onRun, onAgent = onAgent, openProblem = openProblem)
+    ProgramsFrame(
+        viewModel.model.ui, viewModel.actions, onBack, onRun = onRun, onAgent = onAgent,
+        openProblem = openProblem, openTemplateUpdate = openTemplateUpdate,
+    )
 }
 
 /** T13 in its frame, drawn from state alone. */
@@ -96,6 +100,7 @@ internal fun ProgramsFrame(
     onRun: (String, String) -> Unit = { _, _ -> },
     onAgent: (String) -> Unit = {},
     openProblem: ((programId: String, threadId: String) -> Unit)? = null,
+    openTemplateUpdate: OpenTemplateUpdate? = null,
 ) {
     val programs = actions.programs
     val selection = ui.selection
@@ -131,7 +136,8 @@ internal fun ProgramsFrame(
         }
         if (selection != null) {
             ProgramDetailScreen(
-                selection, programs, ui.list, zone, onRun, onAgent, body.tabletReadableColumn(), pickFile, openProblem,
+                selection, programs, ui.list, zone, onRun, onAgent, body.tabletReadableColumn(), pickFile,
+                openProblem, openTemplateUpdate,
             )
             return@Scaffold
         }

@@ -59,11 +59,21 @@ internal fun programActionTitle(action: ProgramAction, row: ProgramRow?): String
 )
 
 @Composable
+internal fun ProgramTemplateOrigin(origin: String) {
+    val prefix = "changed from "
+    ProgramsQuiet(
+        if (origin.startsWith(prefix)) stringResource(R.string.programs_template_changed, origin.removePrefix(prefix))
+        else origin,
+    )
+}
+
+@Composable
 internal fun ProgramSource(row: ProgramRow) {
+    row.templateOrigin?.let { ProgramTemplateOrigin(it) }
     val title = when (row.kind) {
         "prompt" -> R.string.programs_prompt
         "derived" -> R.string.programs_derived
-        "imported" -> R.string.programs_imported
+        "imported", "import" -> R.string.programs_imported
         else -> return
     }
     ProgramsQuiet(listOfNotNull(stringResource(title), row.source).joinToString(" · "))
@@ -110,6 +120,7 @@ internal fun ProgramDetailScreen(
     modifier: Modifier,
     pickFile: (ProgramSelection) -> Unit,
     openProblem: ((programId: String, threadId: String) -> Unit)?,
+    openTemplateUpdate: OpenTemplateUpdate? = null,
 ) {
     key(selection.id, selection.action, selection.review, selection.editor) {
         Column(
@@ -131,7 +142,7 @@ internal fun ProgramDetailScreen(
             } else if (page != null) {
                 val row = (list as? ProgramsPart.Ready)?.sections?.asSequence()?.flatMap { it.rows }
                     ?.firstOrNull { it.row.programId == page.row.programId }
-                ProgramPageContent(page, selection, programs, row, zone, onRun, onAgent, openProblem)
+                ProgramPageContent(page, selection, programs, row, zone, onRun, onAgent, openProblem, openTemplateUpdate)
             }
         }
     }
@@ -147,6 +158,7 @@ private fun ProgramPageContent(
     onRun: (String, String) -> Unit,
     onAgent: (String) -> Unit,
     openProblem: ((programId: String, threadId: String) -> Unit)?,
+    openTemplateUpdate: OpenTemplateUpdate?,
 ) {
     val locale = LocalConfiguration.current.locales[0]
     val now = System.currentTimeMillis()
@@ -192,6 +204,16 @@ private fun ProgramPageContent(
         Text(stringResource(if (edge.launches) R.string.programs_launches else R.string.programs_messages, edge.from, edge.to))
     }
     ProgramSource(row)
+    val update = page.templateUpdate
+    if (update != null && row.templateOrigin == page.row.templateOrigin && row.trusted == page.row.trusted) {
+        TextButton(
+            enabled = openTemplateUpdate != null,
+            onClick = { openTemplateUpdate?.let { programs.previewTemplate(selection, it) } },
+            modifier = Modifier.testTag("program_template_update"),
+        ) {
+            Text(stringResource(R.string.update) + " · " + update.version)
+        }
+    }
     page.description?.takeIf { it.isNotBlank() }?.let { ProgramsQuiet(it) }
     ProgramTitle(stringResource(R.string.bot_runs))
     if (page.runs.isEmpty()) ProgramsQuiet(stringResource(R.string.program_status_no_runs))

@@ -71,6 +71,60 @@ class ProgramActionsTest {
     private var now = 1_797_336_000_000L
     private val actions = ProgramActions({ it() }, {}, {}, { now }).also { it.bind(controller(), true) }
 
+    private val template = """{
+        "program":{"id":"$id","name":"Checks","kind":"template","trusted":true,"agents_running":0,
+                   "agents_total":1,"template_origin":"Guardrails 1.9"},
+        "actions":["favorite","run"],
+        "template_update":{"entry_id":"$other","template":"guardrails","repository":"repo",
+            "installed_version":"1.9","version":"1.10","proposal":false}
+    }"""
+
+    @Test
+    fun templateUpdateOpensOnlyTheCurrentOwnersExactReleaseReview() {
+        val current = ProgramDetail.read(id, template)
+        assertEquals("Guardrails 1.9", current.row.templateOrigin)
+        val previews = mutableListOf<String>()
+        val open: OpenTemplateUpdate = { programId, entryId, name, repository, version, proposal ->
+            previews += listOf(programId, entryId, name, repository, version, proposal.toString())
+        }
+        actions.open(current.row)
+        answers.removeFirst()(BotRead.Ok(ProgramAnswer.Detail(current)))
+        val shown = checkNotNull(actions.selection)
+        actions.previewTemplate(shown, open)
+        assertEquals(listOf(id, other, "guardrails", "repo", "1.10", "false"), previews)
+        previews.clear()
+        actions.live(id)
+        actions.previewTemplate(shown, open)
+        answers.removeFirst()(BotRead.Ok(ProgramAnswer.Detail(current)))
+        actions.previewTemplate(shown, open)
+        val refreshed = checkNotNull(actions.selection)
+        actions.bind(controller(), true)
+        actions.previewTemplate(refreshed, open)
+        assertTrue(previews.isEmpty())
+        assertEquals(listOf(ProgramAction.SHOW, ProgramAction.SHOW), calls.map { it.action })
+    }
+
+    @Test
+    fun changedTemplatesOnlyOfferProposalsAndNeverInferANewerVersion() {
+        val changed = template.replace("Guardrails 1.9", "changed from Guardrails 1.9")
+        val offer = ProgramDetail.read(id, changed.replace("false", "true"))
+        assertTrue(checkNotNull(offer.templateUpdate).proposal)
+        for (bad in listOf(
+            changed,
+            template.replace("1.10", "1.9.0"),
+            template.replace("1.10", "1.2"),
+            template.replace("1.10", "1.09"),
+            template.replace("Guardrails 1.9", "Guardrails 1.8"),
+            template.replace(other, "missing"),
+            template.replace("favorite", "stop"),
+            template.replace("false", "null"),
+            template.replace("true", "false"),
+            template.replace("guardrails", "../guardrails"),
+            template.replace("template_origin", "missing"),
+            template.replace("\"template\"","\"imported\""),
+        )) assertNull(ProgramDetail.read(id, bad).templateUpdate)
+    }
+
     private fun open(action: ProgramAction): ProgramSelection {
         actions.open(program, action)
         answers.removeFirst()(BotRead.Ok(ProgramAnswer.Detail(page)))

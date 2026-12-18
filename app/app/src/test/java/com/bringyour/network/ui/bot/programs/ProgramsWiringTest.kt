@@ -107,7 +107,7 @@ class ProgramsWiringTest {
                 "bot_wait_waiting_on_you", "bridge_destination", "cancel", "change", "device",
                 "epoch_history", "manage_devices_last_seen", "other_device_review", "remote", "remove", "remove_from_favorites",
                 "retry", "save", "settings_approvals_details_unavailable", "settings_auto_approval_review",
-                "settings_calendar_zone", "share", "vless_copy_link",
+                "settings_calendar_zone", "share", "update", "vless_copy_link",
             ),
             used.filterNot(::ownWord).toSet(),
         )

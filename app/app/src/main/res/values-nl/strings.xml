@@ -2190,6 +2190,7 @@
     <string name="programs_stop_local">Stop alleen de agents op dit apparaat.</string>
     <string name="programs_target">Doelbranch</string>
     <string name="programs_template">Elk pull request vereist een tik. Geen directe push naar main.</string>
+    <string name="programs_template_changed">Aangepast vanuit %1$s</string>
     <string name="programs_tools">Hulpmiddelen</string>
     <string name="programs_trust">Vertrouwen</string>
     <string name="programs_trust_warning">Lees alle instructies. Vertrouwde uitvoeringen kunnen je rechten gebruiken.</string>

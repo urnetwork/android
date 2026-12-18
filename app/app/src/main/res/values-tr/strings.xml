@@ -2190,6 +2190,7 @@
     <string name="programs_stop_local">Yalnız bu cihazda çalışan aracıları durdur.</string>
     <string name="programs_target">Hedef dal</string>
     <string name="programs_template">Her çekme isteği için dokunmanız gerekir. main dalına doğrudan gönderim yoktur.</string>
+    <string name="programs_template_changed">%1$s üzerinden değiştirildi</string>
     <string name="programs_tools">Araçlar</string>
     <string name="programs_trust">Güven</string>
     <string name="programs_trust_warning">Tüm talimatları okuyun. Güvenilir çalıştırmalar izinlerinizi kullanabilir.</string>

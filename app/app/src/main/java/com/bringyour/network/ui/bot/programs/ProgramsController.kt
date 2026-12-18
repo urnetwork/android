@@ -41,6 +41,7 @@ internal data class ProgramRow(
     val kind: String? = null,
     val source: String? = null,
     val trusted: Boolean = false,
+    val templateOrigin: String? = null,
 ) {
     // a program's name stays out of logs and crash reports
     override fun toString(): String = "ProgramRow"

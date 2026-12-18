@@ -2190,6 +2190,7 @@
     <string name="programs_stop_local">Chỉ dừng tác nhân chạy trên thiết bị này.</string>
     <string name="programs_target">Nhánh đích</string>
     <string name="programs_template">Mỗi yêu cầu hợp nhất cần một lần nhấn. Không đẩy trực tiếp lên main.</string>
+    <string name="programs_template_changed">Đã sửa từ %1$s</string>
     <string name="programs_tools">Công cụ</string>
     <string name="programs_trust">Tin cậy</string>
     <string name="programs_trust_warning">Đọc tất cả hướng dẫn. Lượt chạy tin cậy có thể dùng quyền của bạn.</string>

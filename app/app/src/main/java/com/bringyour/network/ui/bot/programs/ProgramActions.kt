@@ -144,6 +144,15 @@ internal class ProgramActions(
         if (active && shown === selection && !shown.busy && shown.id != null) load(shown.id, ProgramAction.SHOW)
     }
 
+    fun previewTemplate(shown: ProgramSelection, open: OpenTemplateUpdate) {
+        if (!active || shown !== selection || shown === listening || shown.busy || shown.failed) return
+        if (shown.action != ProgramAction.SHOW) return
+        val page = shown.page ?: return
+        val update = page.templateUpdate ?: return
+        if (!page.owner || shown.id != page.row.programId) return
+        open(page.row.programId, update.entryId, update.template, update.repository, update.version, update.proposal)
+    }
+
     fun failed(shown: ProgramSelection) {
         if (shown === selection && !shown.busy) replace(shown.copy(failed = true, review = null, pending = false, editor = null))
     }

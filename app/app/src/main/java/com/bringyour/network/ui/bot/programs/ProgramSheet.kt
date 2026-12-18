@@ -86,6 +86,7 @@ internal fun ProgramSheet(
         when (action) {
             ProgramAction.SCHEDULE -> ready = ProgramScheduleReview(body)
             ProgramAction.IMPORT -> {
+                body.words("template_origin")?.takeIf { it.isNotBlank() }?.let { ProgramTemplateOrigin(it) }
                 val choices = ProgramImportReview(body)
                 ready = choices != null
                 options = choices ?: JsonObject(emptyMap())

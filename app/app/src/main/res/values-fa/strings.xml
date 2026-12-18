@@ -2190,6 +2190,7 @@
     <string name="programs_stop_local">فقط عامل‌های این دستگاه متوقف شوند.</string>
     <string name="programs_target">شاخه مقصد</string>
     <string name="programs_template">هر درخواست ادغام به یک ضربه نیاز دارد. ارسال مستقیم به main ممکن نیست.</string>
+    <string name="programs_template_changed">تغییریافته از %1$s</string>
     <string name="programs_tools">ابزارها</string>
     <string name="programs_trust">اعتماد</string>
     <string name="programs_trust_warning">همه دستورها را بخوانید. اجراهای مورد اعتماد می‌توانند از مجوزهای شما استفاده کنند.</string>

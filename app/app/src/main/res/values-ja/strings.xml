@@ -2190,6 +2190,7 @@
     <string name="programs_stop_local">この端末で動作中のエージェントのみ停止します。</string>
     <string name="programs_target">ターゲットブランチ</string>
     <string name="programs_template">プルリクエストごとにタップが必要です。main への直接プッシュはありません。</string>
+    <string name="programs_template_changed">%1$s から変更済み</string>
     <string name="programs_tools">ツール</string>
     <string name="programs_trust">信頼する</string>
     <string name="programs_trust_warning">すべての指示をお読みください。信頼した実行はあなたの権限を使用できます。</string>

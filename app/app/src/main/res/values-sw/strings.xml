@@ -2190,6 +2190,7 @@
     <string name="programs_stop_local">Simamisha mawakala wa kifaa hiki tu.</string>
     <string name="programs_target">Tawi lengwa</string>
     <string name="programs_template">Kila ombi la kuunganisha linahitaji mguso. Hakuna kutuma moja kwa moja kwa main.</string>
+    <string name="programs_template_changed">Imebadilishwa kutoka %1$s</string>
     <string name="programs_tools">Zana</string>
     <string name="programs_trust">Amini</string>
     <string name="programs_trust_warning">Soma maagizo yote. Utekelezaji unaoaminika unaweza kutumia ruhusa zako.</string>
