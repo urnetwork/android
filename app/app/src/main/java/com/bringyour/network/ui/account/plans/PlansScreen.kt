@@ -289,7 +289,11 @@ private fun PlanGateway(plan: Plan) {
                     horizontalArrangement = Arrangement.SpaceBetween,
                 ) {
                     Text(
-                        stringResource(R.string.plans_gateway_row, switch.harness, switch.device),
+                        stringResource(
+                            R.string.plans_gateway_row,
+                            switch.harness,
+                            switch.device.ifBlank { stringResource(R.string.bot_sessions_another_device) },
+                        ),
                         style = MaterialTheme.typography.bodyMedium,
                         modifier = Modifier.weight(1f),
                     )
@@ -315,7 +319,7 @@ private fun PlanGateway(plan: Plan) {
 
 /** The step's dialog: a confirmation, Grok's notice, the disclosure, a sign-in waiting, or a refusal. */
 @Composable
-private fun PlanStepDialog(step: PlanStep, actions: PlansActions) {
+internal fun PlanStepDialog(step: PlanStep, actions: PlansActions) {
     val name = planName(step.provider)
     val company = planCompany(step.provider)
     when (step) {
@@ -336,7 +340,7 @@ private fun PlanStepDialog(step: PlanStep, actions: PlansActions) {
         is PlanStep.Notice -> FoldSafeAlertDialog(
             onDismissRequest = actions.cancel,
             title = { Text(name) },
-            text = { Text(stringResource(R.string.plans_grok_notice)) },
+            text = { Text(step.text ?: stringResource(R.string.plans_grok_notice)) },
             confirmButton = { TextButton(onClick = actions.noticeRead) { Text(stringResource(R.string.continue_txt)) } },
             dismissButton = { TextButton(onClick = actions.cancel) { Text(stringResource(R.string.cancel)) } },
         )
@@ -359,6 +363,21 @@ private fun PlanStepDialog(step: PlanStep, actions: PlansActions) {
                 title = { Text(name) },
                 text = { Text(stringResource(R.string.plans_signing_in_browser, company)) },
                 confirmButton = { TextButton(onClick = actions.cancel) { Text(stringResource(R.string.cancel)) } },
+            )
+            is PlanSignIn.ChangeAccount -> FoldSafeAlertDialog(
+                onDismissRequest = actions.cancel,
+                title = { Text(stringResource(R.string.plans_replace_title, name)) },
+                text = {
+                    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                        Text(stringResource(R.string.plans_change_from, signIn.standing))
+                        Text(stringResource(R.string.plans_change_to, signIn.next))
+                        Text(stringResource(R.string.plans_disconnect_body, company))
+                    }
+                },
+                confirmButton = {
+                    TextButton(onClick = signIn.approve) { Text(stringResource(R.string.plans_replace)) }
+                },
+                dismissButton = { TextButton(onClick = actions.cancel) { Text(stringResource(R.string.cancel)) } },
             )
             is PlanSignIn.DeviceCode -> FoldSafeAlertDialog(
                 onDismissRequest = {},

@@ -29,7 +29,11 @@ internal sealed interface PlanStep {
     data class Confirm(override val provider: PlanProvider, override val act: PlanAct) : PlanStep
 
     // Grok's notice, before anything else of a sign-in (§30.5's 3)
-    data class Notice(override val provider: PlanProvider, override val act: PlanAct) : PlanStep
+    data class Notice(
+        override val provider: PlanProvider,
+        override val act: PlanAct,
+        val text: String? = null,
+    ) : PlanStep
 
     // the plan's disclosure, whole, before a sign-in (§30.5's 1, §30.13)
     data class Disclosure(
@@ -37,6 +41,7 @@ internal sealed interface PlanStep {
         override val act: PlanAct,
         val disclosure: PlanDisclosure,
         val noticeShown: Boolean,
+        val grokNotice: String? = null,
     ) : PlanStep
 
     // the act is on its way; for a sign-in, how it goes on once the sdk said
@@ -94,6 +99,7 @@ internal class PlansScreenModel(
 
     fun setTarget(next: PlansController?) {
         if (next === controller) return
+        cancelPendingSignIn()
         controller?.setListener(null)
         generation += 1
         actGeneration += 1
@@ -152,7 +158,11 @@ internal class PlansScreenModel(
     fun noticeRead() {
         val step = ui.step as? PlanStep.Notice ?: return
         val plan = stillOffering(step) ?: return
-        ui = ui.copy(step = PlanStep.Disclosure(step.provider, step.act, plan.disclosure, noticeShown = true))
+        if (plan.grokNotice != step.text) {
+            ui = ui.copy(step = firstSignInStep(plan, step.act))
+            return
+        }
+        ui = ui.copy(step = PlanStep.Disclosure(step.provider, step.act, plan.disclosure, true, step.text))
     }
 
     /**
@@ -164,8 +174,8 @@ internal class PlansScreenModel(
         val step = ui.step as? PlanStep.Disclosure ?: return
         val opened = controller ?: return
         val plan = stillOffering(step) ?: return
-        if (step.provider == PlanProvider.GROK && !step.noticeShown) {
-            ui = ui.copy(step = PlanStep.Notice(step.provider, step.act))
+        if (step.provider == PlanProvider.GROK && (!step.noticeShown || plan.grokNotice != step.grokNotice)) {
+            ui = ui.copy(step = firstSignInStep(plan, step.act))
             return
         }
         if (plan.disclosure != step.disclosure) {
@@ -179,6 +189,7 @@ internal class PlansScreenModel(
             disclosureVersion = disclosure.version,
             disclosureRevision = disclosure.revision,
             disclosureLocale = disclosure.locale,
+            grokNotice = step.grokNotice,
         )
         actGeneration += 1
         val asked = actGeneration
@@ -226,12 +237,21 @@ internal class PlansScreenModel(
     }
 
     fun close() {
+        cancelPendingSignIn()
         controller?.setListener(null)
         generation += 1
         actGeneration += 1
         controller = null
         reading = false
         readAgain = false
+        ui = PlansUi()
+    }
+
+    private fun cancelPendingSignIn() {
+        val step = ui.step as? PlanStep.Sending ?: return
+        if (step.act == PlanAct.DISCONNECT) return
+        actGeneration += 1
+        controller?.cancelSignIn(step.provider)
     }
 
     // the plan, where the screen holds no other act and the plan offers this one
@@ -249,7 +269,7 @@ internal class PlansScreenModel(
     }
 
     private fun firstSignInStep(plan: Plan, act: PlanAct): PlanStep = when (plan.provider) {
-        PlanProvider.GROK -> PlanStep.Notice(plan.provider, act)
+        PlanProvider.GROK -> PlanStep.Notice(plan.provider, act, plan.grokNotice)
         PlanProvider.CHATGPT -> PlanStep.Disclosure(plan.provider, act, plan.disclosure, noticeShown = false)
     }
 
@@ -296,10 +316,14 @@ internal class PlansScreenModel(
                         is PlansList.Ready -> PlansPart.Ready(list.plans)
                     }
                 }
-                // an act not yet sent leaves with the plans it was for
-                val step = ui.step.takeUnless {
-                    plans !is PlansPart.Ready &&
-                        (it is PlanStep.Confirm || it is PlanStep.Notice || it is PlanStep.Disclosure)
+                // A confirmation belongs to the shown login. A disclosure
+                // change alone is re-presented before the act is sent.
+                val step = ui.step?.takeUnless {
+                    val next = (plans as? PlansPart.Ready)?.plans?.singleOrNull { row -> row.provider == it.provider }
+                    val previous = plan(it.provider)
+                    val changed = next == null || previous == null ||
+                        next.account != previous.account || next.status != previous.status
+                    changed && (it is PlanStep.Confirm || it is PlanStep.Notice || it is PlanStep.Disclosure)
                 }
                 ui = ui.copy(plans = plans, step = step)
                 if (readAgain) {

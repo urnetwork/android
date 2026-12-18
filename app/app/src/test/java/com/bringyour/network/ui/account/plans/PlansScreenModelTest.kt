@@ -117,6 +117,35 @@ class PlansScreenModelTest {
         PlanSignInShown(noticeShown, "plan:${provider.id}", version, 0, "en")
 
     @Test
+    fun theCurrentSdkNoticeMustBeReadBeforeContinuing() {
+        shown(grokNew.copy(grokNotice = "First"))
+        model.connect(PlanProvider.GROK)
+        model.noticeRead()
+        plans.told!!.onPlansChanged()
+        plans.answerPlans(PlanAnswer.Done(PlansList.Ready(listOf(grokNew.copy(grokNotice = "Second")))))
+        drain()
+        model.disclosureAccepted()
+        assertEquals(PlanStep.Notice(PlanProvider.GROK, PlanAct.CONNECT, "Second"), model.ui.step)
+        assertEquals(listOf("plans", "plans"), plans.calls)
+        model.noticeRead()
+        model.disclosureAccepted()
+        val latest = shownWord(PlanProvider.GROK, true).copy(grokNotice = "Second")
+        assertEquals("connect:grok:$latest", plans.calls.last())
+    }
+
+    @Test
+    fun theDisplayedLoginCannotBeReplacedUnderAnOpenDisconnectDialog() {
+        shown(chatgptActive)
+        model.disconnect(PlanProvider.CHATGPT)
+        plans.told!!.onPlansChanged()
+        plans.answerPlans(PlanAnswer.Done(PlansList.Ready(listOf(chatgptActive.copy(account = "Another")))))
+        drain()
+        assertNull(model.ui.step)
+        model.confirm()
+        assertEquals(listOf("plans", "plans"), plans.calls)
+    }
+
+    @Test
     fun grokShowsItsNoticeBeforeAnythingElseAndSendsNothingUntilThePersonGoesOnPastBoth() {
         shown(chatgptNew, grokNew)
         model.connect(PlanProvider.GROK)

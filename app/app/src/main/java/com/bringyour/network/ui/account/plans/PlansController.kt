@@ -80,6 +80,7 @@ internal data class Plan(
     // reported one (off at first, §30.10)
     val gateway: List<PlanGatewaySwitch>,
     val disclosure: PlanDisclosure,
+    val grokNotice: String? = null,
 )
 
 /** The plans, or none yet. */
@@ -99,6 +100,10 @@ internal sealed interface PlanSignIn {
     // Grok: a short code the person types at xAI's address, in any browser,
     // before expiresAtMillis (RFC 8628's user code, made to be shown)
     data class DeviceCode(val code: String, val address: String, val expiresAtMillis: Long) : PlanSignIn
+
+    // The returned account differs from the standing one. Each answer
+    // belongs to this pair and this sign-in alone.
+    class ChangeAccount(val standing: String, val next: String, val approve: () -> Unit) : PlanSignIn
 }
 
 /** An answer of the sdk's: done, or refused with its code and its words for a person. */
@@ -118,6 +123,7 @@ internal data class PlanSignInShown(
     val disclosureVersion: Long,
     val disclosureRevision: Long,
     val disclosureLocale: String,
+    val grokNotice: String? = null,
 )
 
 /** Told when a plan's state changes, on this device or another of the person's. */
