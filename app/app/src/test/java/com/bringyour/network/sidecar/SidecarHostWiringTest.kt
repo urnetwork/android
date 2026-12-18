@@ -119,7 +119,9 @@ class SidecarHostWiringTest {
     @Test
     fun theDevelopersSidecarLineIsADebugBuildsBesideTheSwitch() {
         val developer = source("ui/settings/DeveloperScreen.kt")
-        val debug = between(developer, "if (BuildConfig.DEBUG) {\n        SidecarShellSetting(", "\n    }\n")
+        val channel = source("ui/account/beta/BetaAccess.kt")
+        assertTrue(channel.contains("get() = BuildConfig.DEBUG && !testChannel"))
+        val debug = between(developer, "if (BetaChannel.developerShellAllowed) {\n        SidecarShellSetting(", "\n    }\n")
         assertTrue(debug.contains("SidecarHostLine("))
         assertTrue(debug.contains("state = developerViewModel.sidecarHostState.collectAsState().value,"))
         assertTrue(debug.contains("detail = developerViewModel.sidecarHostDetail.collectAsState().value,"))

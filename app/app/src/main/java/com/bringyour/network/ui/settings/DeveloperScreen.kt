@@ -180,12 +180,8 @@ private fun DeveloperContent(developerViewModel: DeveloperViewModel) {
         EarningsSampleDataSettings()
     }
 
-    // Debug builds only: the sidecar gate's switch, which shows the five-tab
-    // shell (Connect, Burner, Bot, Support, Account) in place of today's tabs,
-    // and the sidecar's line beneath it: its state in a person's words, the
-    // core's own state and reason, and this sidecar's id. A release build has
-    // no switch and keeps the gate closed (SidecarAppGate), so it runs no
-    // sidecar to show
+    // Only ordinary debug builds offer the local switch and diagnostics.
+    // Play testing requires active server admission even in a debug build.
     if (BetaChannel.developerShellAllowed) {
         SidecarShellSetting(
             on = developerViewModel.sidecarShell.collectAsState().value,
