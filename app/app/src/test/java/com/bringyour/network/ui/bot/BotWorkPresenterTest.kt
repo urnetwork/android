@@ -13,6 +13,31 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class BotWorkPresenterTest {
+
+    @Test
+    fun parallelRowsKeepEveryHoldWithoutDisclosingJobOutput() {
+        val json = """{"agent":"${pair.agent}","run":"${pair.run}","revision":1,"progress_revision":2,
+            "work":null,"activity":{"busy":"working","running_count":1,"needs_you":1,"waits":[
+            {"on":"approval","holds":"call","call":"write","duration_ms":240000},
+            {"on":"child","holds":"agent","duration_ms":1200},
+            {"on":"future","holds":"unsupported","duration_ms":0}]},
+            "parked":[{"parked":"a","tool":"send","call":"c","waiting_on":"approval","outcome":"changed"},
+            {"parked":"b","tool":"send","call":"d","waiting_on":"gone","outcome":"withdrawn"}],
+            "jobs":[{"job":"j1","call":"e","tool":"build","output":"private"}]}"""
+        val snapshot = (decodeBotWorkMessage(json) as BotWorkMessage.Snapshot).value
+        assertEquals(BotWorkBusy.Working, snapshot.activity?.displayBusy)
+        assertEquals(1, snapshot.activity?.needsYou)
+        assertEquals(
+            listOf(
+                BotWaitRow("call", "approval · write", 240000),
+                BotWaitRow("agent", "child", 1200),
+                BotWaitRow("parked", "send · c · approval"),
+                BotWaitRow("job", "build · e · j1"),
+            ),
+            botWaitRows(snapshot),
+        )
+        assertTrue(botWaitRows(snapshot.copy(activity = null, parked = emptyList(), jobs = emptyList())).isEmpty())
+    }
     private val pair = BotWorkPair(
         agent = "12345678-1234-1234-1234-123456789abc",
         run = "12345678-1234-1234-1234-123456789abd",

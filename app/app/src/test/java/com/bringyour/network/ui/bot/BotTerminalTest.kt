@@ -15,6 +15,26 @@ import org.junit.Test
 class BotTerminalTest {
 
     @Test
+    fun resultKeepsProblemsAndOnlyLongMeasuredWaits() {
+        val terminal = fold(
+            """{"type":"agent_end","leftOpen":[{"kind":"problem","title":"Try again"}],"longWaits":[
+                {"on":"brief","duration_ms":119999},
+                {"on":"approval","call":"push","duration_ms":240000},
+                {"on":"provider","duration_ms":120000},
+                {"on":"","duration_ms":360000}
+            ]}""",
+        )
+        assertEquals(
+            listOf(
+                BotTerminalEntry.Line(0, BotLineKind.PROBLEM, "Try again"),
+                BotTerminalEntry.Line(1, BotLineKind.WAITED, "approval · push", 240000),
+                BotTerminalEntry.Line(2, BotLineKind.WAITED, "provider", 120000),
+            ),
+            terminal.entries,
+        )
+    }
+
+    @Test
     fun theRunKeepsProblemTitlesAndTheUntrustedMarker() {
         val terminal = fold(
             """{"type":"agent_end","leftOpen":[{"kind":"question","title":"Pick one"},{"kind":"problem","title":"Go missing","untrusted":true},{"kind":"problem","title":"Broken test"}]}""",
