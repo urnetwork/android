@@ -320,6 +320,7 @@ private fun ZoneList(
             }
             if (indexer != null) TextButton(onClick = indexer) { Text(stringResource(R.string.burner_indexer)) }
         }
+        item { Text(stringResource(R.string.team_custom_domain) + " · " + stringResource(R.string.included)) }
         if (zones.isEmpty()) item { Text(stringResource(R.string.burner_records_empty)) }
         items(zones, key = { it.domain }) { zone ->
             Card(onClick = { select(zone) }, modifier = Modifier.fillMaxWidth()) {

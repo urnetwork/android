@@ -194,7 +194,7 @@ internal class BurnerRecords(private val visit: BurnerMailVisit) {
     suspend fun state() = status { mail, answer -> mail.getNetworkMailState(answer) }
     suspend fun enable() = status { mail, answer -> mail.enableNetworkMail(answer) }
 
-    suspend fun admin() = visit.book()?.people?.singleOrNull { it.me }?.ownerOrAdmin == true
+    suspend fun admin() = visit.canChangeMailDomain()
 
     suspend fun change(zone: MailDnsZone, action: MailDomainAction): MailDomainChange? {
         if (!zone.custom || zone.departed != 0L || zone.prompt == "ask_admin") return null
@@ -276,3 +276,7 @@ internal fun teamDomains(
     val departed = zones.values.filter { it.departed > 0 }.map { TeamDomainEntry(it.domain, null, it) }
     return (entries + departed).sortedBy { it.domain }
 }
+
+/** A Team admin and an owner have separate authority from a personal owner. */
+internal fun mayChangeMailDomain(role: String, personal: Boolean) =
+    role == "owner" || !personal && role == "admin"

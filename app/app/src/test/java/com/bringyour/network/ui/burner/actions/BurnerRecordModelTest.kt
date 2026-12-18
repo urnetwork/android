@@ -89,4 +89,17 @@ class BurnerRecordModelTest {
         assertNull(cleanup.proof)
         assertEquals(1L, cleanup.zone?.departed)
     }
+
+    @Test
+    fun personalMailSetupRequiresTheOwnerAndNeverSubstitutesATeamRole() {
+        assertTrue(mayChangeMailDomain("owner", personal = true))
+        assertFalse(mayChangeMailDomain("admin", personal = true))
+        assertTrue(mayChangeMailDomain("owner", personal = false))
+        assertTrue(mayChangeMailDomain("admin", personal = false))
+        for (personal in listOf(false, true)) {
+            for (role in listOf("", "member", "network_admin", "billing_admin", "auditor", "it_admin")) {
+                assertFalse(mayChangeMailDomain(role, personal))
+            }
+        }
+    }
 }

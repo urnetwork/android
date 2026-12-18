@@ -58,6 +58,8 @@ class SidecarMemberEnrollment internal constructor(
     private val isCurrent: () -> Boolean,
     private val sameCredentialMember: () -> Boolean,
     private val isObservationCurrent: () -> Boolean = { false },
+    /** True only when this enrollment is bound directly to a user without a Team member claim. */
+    internal val personal: Boolean = false,
 ) {
     internal val current: Boolean get() = isCurrent()
 

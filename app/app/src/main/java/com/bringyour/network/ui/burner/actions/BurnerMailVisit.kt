@@ -68,14 +68,20 @@ internal class BurnerMailVisit(
         }
     }
 
+    suspend fun canChangeMailDomain() = book()?.people?.singleOrNull { it.me }?.let {
+        mayChangeMailDomain(it.role, enrollment.personal)
+    } == true
+
     suspend fun domain(request: String): String? {
         val me = book()?.people?.singleOrNull { it.me && it.ownerOrAdmin } ?: return null
+        if (!mayChangeMailDomain(me.role, enrollment.personal)) return null
         return call {
             val api = signIn.api() ?: return@call null
             val team = sidecar.team()
             team.setApi(api)
             if (!current() || !enrollment.verifiedForRead()) return@call null
-            team.changeMailDomain(me.memberId, request)
+            if (enrollment.personal) team.changePersonalMailDomain(me.memberId, request)
+            else team.changeMailDomain(me.memberId, request)
         }
     }
 
