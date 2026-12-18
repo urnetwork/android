@@ -1,6 +1,7 @@
 package com.bringyour.network.ui.settings.connections
 
 import com.bringyour.network.sidecar.SidecarHostState
+import com.bringyour.network.sidecar.sessionHandles
 import com.bringyour.network.ui.Route
 import com.bringyour.network.ui.components.WindowFold
 import com.bringyour.network.ui.components.WindowLayout
@@ -632,7 +633,7 @@ class ConnectionServicesRouteTest {
             scope = test.backgroundScope,
             worker = worker,
             host = MutableStateFlow(initialHost),
-            sidecars = sidecars,
+            sidecars = sidecars.sessionHandles { it },
             gateOpen = gateOpen,
             signInChanges = signInGeneration.map { Unit },
             enrollmentChanges = enrollmentGeneration.map { Unit },

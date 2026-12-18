@@ -23,6 +23,7 @@ internal class SampleProtocolTopClient(
     private val bindingOpen: Boolean = false,
     private val mePosition: Long = 173,
     private val meLabel: ProtocolLabel = ProtocolLabel.ESTIMATE,
+    private val meCloseToLine: Boolean = false,
     private val answers: Boolean = true,
 ) : ProtocolTopClient {
 
@@ -63,7 +64,8 @@ internal class SampleProtocolTopClient(
         val isMe = position == mePosition
         val claimed = position == 1L || position == 202L
         val measurable = position % 7L != 4L || isMe
-        val named = position % 3L == 2L && !claimed
+        // The caller has opted out of showing its name.
+        val named = !isMe && !claimed && position % 3L == 2L
         return ProtocolRow(
             position = position,
             name = if (named) names[(position % names.size).toInt()] else "",
@@ -82,7 +84,8 @@ internal class SampleProtocolTopClient(
                 else -> ProtocolLabel.ESTIMATE
             },
             measurable = measurable,
-            claimPrompt = measurable && position <= 200,
+            claimPrompt = measurable && position <= 200 && !claimed,
+            closeToLine = isMe && meCloseToLine,
             isMe = isMe,
             fleets = if (claimed) listOf(fleet(if (position == 1L) 81 else 77)) else listOf(),
         )
