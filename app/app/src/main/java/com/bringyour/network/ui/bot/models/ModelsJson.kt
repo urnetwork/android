@@ -67,6 +67,12 @@ internal object ModelsJson {
             allow = read.allow,
             teeOnly = read.teeOnly,
             unreadable = read.unreadable,
+            readRule = when (read.mcpReadRule) {
+                null -> null
+                "floor" -> ModelsReadRule.TEAM.also { require(!read.unreadable) }
+                "tee_only" -> ModelsReadRule.PERSONAL.also { require(!read.unreadable && read.teeOnly) }
+                else -> throw IllegalArgumentException()
+            },
             // a choice the screen shows is the core's own spelling, sanitized; an empty one is no choice
             egress = read.egress.filter { (key, choice) -> key.isNotEmpty() && choice.isNotEmpty() }
                 .mapValues { (_, choice) -> botSanitize(choice) },
@@ -181,6 +187,7 @@ private data class SettingsJson(
     // null for every model, [] for none
     val allow: List<String>? = null,
     @SerialName("tee_only") val teeOnly: Boolean = false,
+    @SerialName("mcp_read_rule") val mcpReadRule: String? = null,
     val unreadable: Boolean = false,
     // the root's InferModelsSettings.Egress: "default" or a provider to its choice
     val egress: Map<String, String> = mapOf(),

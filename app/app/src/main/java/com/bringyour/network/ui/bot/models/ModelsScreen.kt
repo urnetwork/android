@@ -350,7 +350,11 @@ private fun ModelsTeeOnly(settings: ModelsSettings, changing: Boolean, actions: 
         Row(Modifier.padding(horizontal = 16.dp, vertical = 12.dp), verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f)) {
                 Text(stringResource(id = R.string.models_tee_only), style = MaterialTheme.typography.titleSmall, color = TextOnBackground)
-                Text(stringResource(id = R.string.models_tee_only_line), style = MaterialTheme.typography.bodySmall, color = TextMuted)
+                if (settings.readRule == ModelsReadRule.TEAM) {
+                    Text(stringResource(id = R.string.models_team_tee_floor), style = MaterialTheme.typography.bodySmall, color = TextOnBackground)
+                }
+                val scopeResId = if (settings.readRule != null) R.string.models_tee_only_scope else R.string.models_tee_only_line
+                Text(stringResource(id = scopeResId), style = MaterialTheme.typography.bodySmall, color = TextMuted)
             }
             URSwitch(checked = settings.teeOnly, enabled = !changing) { actions.setTeeOnly(!settings.teeOnly) }
         }

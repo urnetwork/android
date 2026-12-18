@@ -84,7 +84,11 @@ internal data class ModelsSettings(
     // where remote calls leave (§30.8, T24): the person's explicit choices, by "default" or a provider, each device,
     // auto, auto:<country>, exit:<name> or enclave:<name>; none where the path's own default holds
     val egress: Map<String, String> = mapOf(),
+    // The current host's verified restriction. Omission on an older host grants no access.
+    val readRule: ModelsReadRule? = null,
 )
+
+internal enum class ModelsReadRule { PERSONAL, TEAM }
 
 /** A change to the models key, the person's own act. */
 internal sealed interface ModelsChange {
