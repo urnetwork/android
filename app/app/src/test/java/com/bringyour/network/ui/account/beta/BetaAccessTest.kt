@@ -23,9 +23,14 @@ class BetaAccessTest {
         val events = mutableListOf<BetaEvent>()
         var initialNetwork: String? = "n1"
 
-        override fun followNetwork(onChange: (String?) -> Unit) {
-            network = onChange
-            onChange(initialNetwork)
+        var generation = 0
+
+        override fun followNetwork(onChange: (String?, () -> Boolean) -> Unit) {
+            network = { id ->
+                val owner = ++generation
+                onChange(id) { id != null && generation == owner }
+            }
+            network!!(initialNetwork)
         }
 
         override fun readAvailability(answer: (Boolean?) -> Unit) {
@@ -60,7 +65,7 @@ class BetaAccessTest {
 
     private val sdk = FakeSdk()
     private val store = Store()
-    private val gate = SidecarAppGate(developerSwitchAllowed = false, store = store)
+    private val gate = SidecarAppGate(developerSwitchAllowed = false, store = store, testChannel = true)
 
     private fun access(testChannel: Boolean = true) =
         BetaAccess(testChannel = testChannel, sdk = sdk, gate = gate, post = { it() })
@@ -325,6 +330,88 @@ class BetaAccessTest {
         assertFalse(gate.open.value)
         sdk.availabilityReads.removeAt(0)(true)
         assertTrue(gate.open.value)
+    }
+
+    @Test
+    fun aNewSignInOnTheSameNetworkStartsClosedEvenWithoutAnInterveningSignOut() {
+        val access = access()
+        member(access)
+        val priorPlan = access.beginPlanRead()!!
+        access.beginPlanRead()!!(admitted)
+        val priorAvailability = sdk.availabilityReads.removeAt(0)
+        assertTrue(access.leave { error("retired leave") })
+
+        sdk.network!!("n1")
+        assertFalse(gate.open.value)
+        assertEquals(BetaAction.IDLE, access.action.value)
+        assertEquals(BetaStatus.NONE, access.status.value)
+        priorPlan(admitted)
+        assertTrue(sdk.availabilityReads.isEmpty())
+        access.beginPlanRead()!!(admitted)
+        priorAvailability(true)
+        assertFalse(gate.open.value)
+        sdk.availabilityReads.single()(true)
+        sdk.leaves.single()(BetaCallResult.TAKEN)
+        assertTrue(sdk.events.isEmpty())
+        assertTrue(gate.open.value)
+    }
+
+    @Test
+    fun aSameNetworkSignInCannotInheritAConfirmOrAnOutstandingRequest() {
+        val access = access()
+        member(access)
+        access.askLeave()
+        sdk.network!!("n1")
+        assertEquals(BetaAction.IDLE, access.action.value)
+        assertFalse(access.leave {})
+        access.beginPlanRead()!!(request)
+        assertTrue(access.request { error("retired request") })
+        sdk.network!!("n1")
+        sdk.requests.single()(BetaCallResult.TAKEN)
+        assertEquals(BetaStatus.NONE, access.status.value)
+        assertEquals(BetaAction.IDLE, access.action.value)
+    }
+
+    @Test
+    fun aRetiredOwnerCannotActWhileTheObserverIsStillQueued() {
+        val access = access()
+        member(access)
+        val oldPlan = access.beginPlanRead()!!
+        val link = BetaLink(BetaLinkPlatform.APPLE, admitted.testflightUrl)
+        oldPlan(admitted)
+        sdk.generation++
+        gate.refreshBetaMember()
+        assertFalse(gate.open.value)
+        assertEquals(null, access.beginPlanRead())
+        oldPlan(request)
+        access.askLeave()
+        assertEquals(BetaAction.IDLE, access.action.value)
+        assertFalse(access.leave {})
+        assertFalse(access.linkTapped(link))
+        sdk.availabilityReads.single()(true)
+        assertFalse(gate.open.value)
+        assertTrue(sdk.events.isEmpty())
+        sdk.network!!("n1")
+        assertEquals(BetaStatus.NONE, access.status.value)
+    }
+
+    @Test
+    fun retiredRequestsAndLeaveRepliesNeverPublishBeforeTheObserverRuns() {
+        val access = access()
+        access.beginPlanRead()!!(request)
+        sdk.generation++
+        assertFalse(access.request {})
+        access.cardShown()
+        assertTrue(sdk.events.isEmpty())
+
+        sdk.network!!("n1")
+        member(access)
+        assertTrue(access.leave { error("retired leave") })
+        sdk.generation++
+        sdk.leaves.single()(BetaCallResult.TAKEN)
+        assertTrue(sdk.events.isEmpty())
+        gate.refreshBetaMember()
+        assertFalse(gate.open.value)
     }
 
     @Test

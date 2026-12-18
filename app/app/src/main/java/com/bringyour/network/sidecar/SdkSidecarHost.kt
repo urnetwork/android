@@ -95,6 +95,10 @@ class SdkSidecarHost @Inject constructor(
 
     private val appSession = MutableStateFlow<SdkSidecarSession?>(null)
     private val teamSignIns = SidecarSignIns<DeviceLocal>()
+    private val betaSignInState = MutableStateFlow<BetaSignIn?>(null)
+    internal val betaSignIn = betaSignInState.asStateFlow()
+
+    internal class BetaSignIn(val networkId: String, val binding: SidecarSignInBinding<Api>)
 
     private val windowSession = MutableStateFlow<SdkSidecarSession?>(null)
     private val wakeWindowSession = MutableStateFlow<SdkSidecarSession?>(null)
@@ -268,6 +272,7 @@ class SdkSidecarHost @Inject constructor(
 
         ProcessLifecycleOwner.get().lifecycle.addObserver(object : DefaultLifecycleObserver {
             override fun onStart(owner: LifecycleOwner) {
+                updateAccount()
                 lifecycle.setForeground(true)
             }
 
@@ -287,6 +292,10 @@ class SdkSidecarHost @Inject constructor(
         scope.launch {
             deviceManager.jwtFlow.collect { updateAccount() }
         }
+        // Sign-out and reauthentication can precede a change of device or jwt.
+        scope.launch {
+            teamSignIns.changes.collect { updateAccount() }
+        }
         scope.launch {
             gate.open.collect { open -> lifecycle.setGateOpen(open) }
         }
@@ -298,27 +307,42 @@ class SdkSidecarHost @Inject constructor(
     /** A vendor wake's window the OS granted opened, or ended (§18.7's wake pushes). Main thread. */
     internal fun setWakeWindow(open: Boolean) = lifecycle.setWakeWindow(open)
 
-    // the account the signed-in device carries: its network, as its own local
-    // state's jwt names it, and its client, both read off the one device, so
-    // a network's instance never runs on another network's device
+    // A network can be signed in again on another device, client, or
+    // generation of the same device. Fence the old gate before the handover.
     private fun updateAccount() {
-        val signedIn = device
-        if (signedIn == null) {
-            lifecycle.setAccount(null)
-            return
+        val account = currentAccount()
+        if (gate.testChannel && betaSignInState.value?.binding?.current != true) {
+            gate.refreshBetaMember()
+            betaSignInState.value = account?.let { signedIn ->
+                bindAccount(signedIn)?.let { BetaSignIn(signedIn.networkId, it) }
+            }
         }
-        val networkId = runCatching {
-            signedIn.networkSpace?.asyncLocalState?.localState?.parseByJwt()?.networkId?.idStr
-        }.getOrNull()
-        val deviceClientId = runCatching { signedIn.clientId?.idStr }.getOrNull()
-        lifecycle.setAccount(
-            if (networkId.isNullOrEmpty() || deviceClientId.isNullOrEmpty()) {
-                null
-            } else {
-                SidecarAccount(networkId = networkId, deviceClientId = deviceClientId, device = signedIn)
+        lifecycle.setGateOpen(gate.open.value)
+        lifecycle.setAccount(account)
+    }
+
+    private fun bindAccount(account: SidecarAccount<DeviceLocal>): SidecarSignInBinding<Api>? {
+        val generation = deviceManager.deviceGeneration
+        return teamSignIns.bind(
+            device = account.device,
+            stillOpen = {
+                val current = currentAccount()
+                generation == deviceManager.deviceGeneration &&
+                    current?.device === account.device && account.isSameSignIn(current)
             },
+            api = { it.api },
         )
     }
+
+    private fun currentAccount(): SidecarAccount<DeviceLocal>? = runCatching {
+        val signedIn = device?.takeIf { deviceManager.device === it } ?: return null
+        val auth = signedIn.networkSpace?.asyncLocalState?.localState?.authStateSnapshot ?: return null
+        if (auth.accountSignInRequired) return null
+        val networkId = auth.parseByJwt()?.networkId?.idStr ?: return null
+        val deviceClientId = signedIn.clientId?.idStr ?: return null
+        if (networkId.isEmpty() || deviceClientId.isEmpty()) return null
+        SidecarAccount(networkId = networkId, deviceClientId = deviceClientId, device = signedIn)
+    }.getOrNull()
 
     // the application state, and so this start, comes after the user's unlock,
     // but a start before it waits for ACTION_USER_UNLOCKED

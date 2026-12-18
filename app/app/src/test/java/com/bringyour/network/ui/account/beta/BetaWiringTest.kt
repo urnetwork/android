@@ -98,10 +98,28 @@ class BetaWiringTest {
         val nav = source("ui/MainNavViewModel.kt")
         assertTrue(nav.contains("val betaPreview: StateFlow<Boolean> = betaAccess.status"))
         val access = source("ui/account/beta/BetaAccess.kt")
-        assertTrue(access.contains("gate.setBetaMember(status.value.member)"))
+        assertTrue(access.contains("gate.setBetaMember(status.value.member, isCurrent)"))
         // the gate's only beta opener
         val setters = mainSources().filter { it.readText().contains(".setBetaMember(") }
         assertEquals(listOf("BetaAccess.kt"), setters.map { it.name })
+    }
+
+    @Test
+    fun theHostFencesTheGateBeforeHandingOverTheCurrentAccount() {
+        val sdk = source("ui/account/beta/SdkBetaSdk.kt")
+        assertTrue(sdk.contains("sidecarHost.betaSignIn.collect { owner ->"))
+        assertEquals(3, sdk.split("signIn?.binding?.api()").size - 1)
+        assertFalse(sdk.contains("deviceManager.device"))
+        val host = source("sidecar/SdkSidecarHost.kt")
+        assertTrue(host.contains("teamSignIns.changes.collect { updateAccount() }"))
+        assertTrue(host.contains("generation == deviceManager.deviceGeneration"))
+        assertTrue(host.contains("current?.device === account.device && account.isSameSignIn(current)"))
+        assertTrue(host.contains("if (auth.accountSignInRequired) return null"))
+        val update = between(host, "private fun updateAccount() {", "\n    }\n")
+        val check = update.indexOf("gate.refreshBetaMember()")
+        val gate = update.indexOf("lifecycle.setGateOpen(gate.open.value)")
+        val handover = update.indexOf("lifecycle.setAccount(account)")
+        assertTrue(0 <= check && check < gate && gate < handover)
     }
 
     @Test

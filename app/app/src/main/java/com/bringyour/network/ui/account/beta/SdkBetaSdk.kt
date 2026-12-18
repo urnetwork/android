@@ -1,7 +1,7 @@
 package com.bringyour.network.ui.account.beta
 
-import com.bringyour.network.DeviceManager
 import com.bringyour.network.analytics.ClientEvents
+import com.bringyour.network.sidecar.SdkSidecarHost
 import com.bringyour.sdk.EarlyAccessArgs
 import com.bringyour.sdk.EarlyAccessCallback
 import com.bringyour.sdk.EarlyAccessResult
@@ -17,8 +17,6 @@ import javax.inject.Singleton
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
-import kotlinx.coroutines.flow.distinctUntilChanged
-import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 
 /**
@@ -30,22 +28,24 @@ import kotlinx.coroutines.launch
  */
 @Singleton
 class SdkBetaSdk @Inject constructor(
-    private val deviceManager: DeviceManager,
+    private val sidecarHost: SdkSidecarHost,
 ) : BetaSdk {
 
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
 
-    override fun followNetwork(onChange: (String?) -> Unit) {
+    private var signIn: SdkSidecarHost.BetaSignIn? = null
+
+    override fun followNetwork(onChange: (String?, () -> Boolean) -> Unit) {
         scope.launch {
-            deviceManager.jwtFlow
-                .map { jwt -> jwt?.networkId?.idStr }
-                .distinctUntilChanged()
-                .collect { onChange(it) }
+            sidecarHost.betaSignIn.collect { owner ->
+                signIn = owner
+                onChange(owner?.networkId) { owner?.binding?.current == true }
+            }
         }
     }
 
     override fun readAvailability(answer: (Boolean?) -> Unit) {
-        val api = deviceManager.device?.api
+        val api = signIn?.binding?.api()
         if (api == null) {
             answer(null)
             return
@@ -57,7 +57,7 @@ class SdkBetaSdk @Inject constructor(
     }
 
     override fun request(answer: (BetaCallResult) -> Unit) {
-        val api = deviceManager.device?.api
+        val api = signIn?.binding?.api()
         if (api == null) {
             answer(BetaCallResult.FAILED)
             return
@@ -66,7 +66,7 @@ class SdkBetaSdk @Inject constructor(
     }
 
     override fun leave(answer: (BetaCallResult) -> Unit) {
-        val api = deviceManager.device?.api
+        val api = signIn?.binding?.api()
         if (api == null) {
             answer(BetaCallResult.FAILED)
             return

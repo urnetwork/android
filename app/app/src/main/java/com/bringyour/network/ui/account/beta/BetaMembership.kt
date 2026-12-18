@@ -57,11 +57,8 @@ class BetaMembership(
     // an availability read is out for this network
     private var availabilityInFlight = false
 
-    /** The signed-in network changed (null: signed out): nothing of the last one carries over. */
+    /** Each sign-in starts empty even when the network is unchanged. Null means signed out. */
     fun accountChanged(networkId: String?) {
-        if (this.networkId == networkId) {
-            return
-        }
         this.networkId = networkId
         plan = EarlyAccessState.HIDDEN
         available = null

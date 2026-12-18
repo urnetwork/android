@@ -118,37 +118,37 @@ class SidecarAppGateTest {
     }
 
     @Test
-    fun theBetasMemberAnswerOpensTheGateAndLeavingClosesIt() {
-        // a release build: the developer switch is not allowed, the beta is
-        // the gate's only opener there (ui/account/beta, Q1)
-        val store = Store()
-        val gate = SidecarAppGate(developerSwitchAllowed = false, store = store)
-
-        gate.setBetaMember(true)
-        assertTrue(gate.open.value)
+    fun onlyTheCurrentBetaMemberOpensPlayTestingEvenWithAStoredDeveloperSwitch() {
+        val store = Store(stored = true)
+        val gate = SidecarAppGate(developerSwitchAllowed = true, store = store, testChannel = true)
+        gate.setDeveloperShell(true)
         assertFalse(gate.developerShell.value)
-
-        gate.setBetaMember(false)
         assertFalse(gate.open.value)
-        // the beta never writes the switch's position
+        var current = true
+        gate.setBetaMember(true) { current }
+        assertTrue(gate.open.value)
+        current = false
+        gate.refreshBetaMember()
+        assertFalse(gate.open.value)
+        gate.setBetaMember(true) { false }
+        assertFalse(gate.open.value)
+        gate.setBetaMember(true) { true }
+        gate.setBetaMember(false) { true }
+        assertFalse(gate.open.value)
+        assertEquals(0, store.reads)
         assertEquals(0, store.writes)
     }
 
     @Test
-    fun eitherOpenerKeepsTheGateOpen() {
-        val gate = SidecarAppGate(developerSwitchAllowed = true, store = Store())
-
-        gate.setDeveloperShell(true)
-        gate.setBetaMember(true)
-        gate.setBetaMember(false)
-        assertTrue("the developer switch still holds it open", gate.open.value)
-
-        gate.setBetaMember(true)
-        gate.setDeveloperShell(false)
-        assertTrue("the beta still holds it open", gate.open.value)
-
-        gate.setBetaMember(false)
-        assertFalse(gate.open.value)
+    fun ordinaryBuildsIgnoreBetaAnswers() {
+        for (debug in listOf(true, false)) {
+            val gate = SidecarAppGate(developerSwitchAllowed = debug, store = Store())
+            gate.setBetaMember(true) { true }
+            assertFalse(gate.open.value)
+            gate.setDeveloperShell(true)
+            gate.setBetaMember(false) { true }
+            assertEquals(debug, gate.open.value)
+        }
     }
 
     @Test
@@ -158,7 +158,7 @@ class SidecarAppGateTest {
         val store = Store(stored = true)
         val gate = SidecarAppGate(developerSwitchAllowed = true, store = store)
 
-        gate.setBetaMember(false)
+        gate.setBetaMember(false) { false }
 
         assertEquals(0, store.reads)
     }

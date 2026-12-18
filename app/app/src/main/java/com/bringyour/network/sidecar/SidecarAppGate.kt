@@ -48,6 +48,7 @@ interface SidecarGateStore {
 class SidecarAppGate(
     private val developerSwitchAllowed: Boolean,
     private val store: SidecarGateStore,
+    internal val testChannel: Boolean = false,
 ) {
     @Inject
     constructor(
@@ -55,12 +56,13 @@ class SidecarAppGate(
     ) : this(
         developerSwitchAllowed = BetaChannel.developerShellAllowed,
         store = PreferencesSidecarGateStore(context),
+        testChannel = BetaChannel.testChannel,
     )
 
     // a store that cannot be read keeps the gate closed
     private val developerShellState by lazy {
         MutableStateFlow(
-            developerSwitchAllowed && runCatching { store.readDeveloperShell() }.getOrDefault(false)
+            !testChannel && developerSwitchAllowed && runCatching { store.readDeveloperShell() }.getOrDefault(false)
         )
     }
 
@@ -69,31 +71,24 @@ class SidecarAppGate(
         developerShellState.asStateFlow()
     }
 
-    // the beta's member answer (BetaAccess), false until it says otherwise
-    private val betaMemberState = MutableStateFlow(false)
-
-    // either opener; read lazily, as the switch is
-    private val openState by lazy {
-        MutableStateFlow(developerShellState.value || betaMemberState.value)
-    }
+    private var betaOwner: (() -> Boolean)? = null
+    private val openState by lazy { MutableStateFlow(developerShellState.value) }
 
     /** Whether the five-tab shell shows and the sidecar host may run. */
-    val open: StateFlow<Boolean> by lazy {
-        openState.asStateFlow()
+    val open: StateFlow<Boolean> by lazy { openState.asStateFlow() }
+
+    // QD-2136. Only BetaAccess can approve a Play testing sign-in. Its
+    // admission and availability must belong to the same live credential.
+    internal fun setBetaMember(member: Boolean, current: () -> Boolean) {
+        if (!testChannel) return
+        betaOwner = if (member) current else null
+        refreshBetaMember()
     }
 
-    /**
-     * The beta's answer: the signed-in account is a member of the Burner and
-     * Bot beta in a build with the test-channel switch. BetaAccess alone sets
-     * it, and only ever true in such a build; leaving sets it false, which
-     * closes the gate and with it the Sidecar, deleting nothing (Q19).
-     */
-    fun setBetaMember(member: Boolean) {
-        if (betaMemberState.value == member) {
-            return
-        }
-        betaMemberState.value = member
-        openState.value = developerShellState.value || member
+    internal fun refreshBetaMember() {
+        if (!testChannel) return
+        if (betaOwner?.invoke() != true) betaOwner = null
+        openState.value = betaOwner != null
     }
 
     /**
@@ -101,7 +96,7 @@ class SidecarAppGate(
      * does not allow the switch, so a release build never writes or opens it.
      */
     fun setDeveloperShell(on: Boolean) {
-        if (!developerSwitchAllowed) {
+        if (testChannel || !developerSwitchAllowed) {
             return
         }
         if (developerShellState.value == on) {
@@ -109,7 +104,7 @@ class SidecarAppGate(
         }
         store.writeDeveloperShell(on)
         developerShellState.value = on
-        openState.value = on || betaMemberState.value
+        openState.value = on
     }
 }
 

@@ -49,10 +49,11 @@ interface BetaSdk {
     /**
      * Calls [onChange] on the main thread with the signed-in network id, at
      * once (before this returns, when called on the main thread) and at each
-     * change; null signed out. At once, so the first plan read already finds
-     * the account it is for.
+     * sign-in change, including replacement on the same network. The second
+     * argument checks the captured device, client and sign-in generation,
+     * even before the next main-thread notification. Null means signed out.
      */
-    fun followNetwork(onChange: (String?) -> Unit)
+    fun followNetwork(onChange: (String?, () -> Boolean) -> Unit)
 
     /** GET /sidecar/availability for the signed-in network: available or not, null when the read failed. */
     fun readAvailability(answer: (Boolean?) -> Unit)
@@ -122,18 +123,19 @@ class BetaAccess(
     // Each sign-in and successful action starts a new set of reads. Replies
     // from the previous set cannot expose links or reopen the gate.
     private var signIn = Any()
+    private var isCurrent: () -> Boolean = { false }
     private var planEpoch = Any()
     private var availabilityEpoch = Any()
 
     init {
         // a production build follows nothing and asks nothing
         if (testChannel) {
-            sdk.followNetwork { id -> accountChanged(id) }
+            sdk.followNetwork(::accountChanged)
         }
     }
 
-    private fun accountChanged(id: String?) {
-        if (networkId == id) return
+    private fun accountChanged(id: String?, current: () -> Boolean) {
+        isCurrent = current
         signIn = Any()
         planEpoch = Any()
         availabilityEpoch = Any()
@@ -145,11 +147,11 @@ class BetaAccess(
 
     /** Capture the owner before a balance read. Production follows no plan. */
     fun beginPlanRead(): ((EarlyAccessState) -> Unit)? {
-        if (!testChannel) return null
+        if (!testChannel || !isCurrent()) return null
         val id = networkId ?: return null
         val epoch = planEpoch
         return { state ->
-            if (planEpoch === epoch) {
+            if (planEpoch === epoch && isCurrent()) {
                 if (!state.isAdmitted) availabilityEpoch = Any()
                 if (state.isAdmitted != status.value.state.isAdmitted || state.isWaitlisted != status.value.state.isWaitlisted) {
                     cancelLeave()
@@ -168,7 +170,7 @@ class BetaAccess(
      * nothing, when the account cannot ask now. Main thread.
      */
     fun request(onAnswer: (BetaCallResult) -> Unit): Boolean {
-        if (actionState.value == BetaAction.SENDING || status.value.state.view != EarlyAccessView.REQUEST) {
+        if (!isCurrent() || actionState.value == BetaAction.SENDING || status.value.state.view != EarlyAccessView.REQUEST) {
             return false
         }
         actionState.value = BetaAction.SENDING
@@ -176,7 +178,7 @@ class BetaAccess(
         sdk.send(BetaEvent.Requested)
         sdk.request { result ->
             post {
-                if (signIn === owner) answered(result, onAnswer)
+                if (signIn === owner && isCurrent()) answered(result, onAnswer)
             }
         }
         return true
@@ -185,7 +187,7 @@ class BetaAccess(
     /** Confirmation belongs only to the current account's waitlist or membership. */
     fun askLeave() {
         val state = status.value.state
-        if (actionState.value != BetaAction.SENDING && (state.isAdmitted || state.isWaitlisted)) {
+        if (isCurrent() && actionState.value != BetaAction.SENDING && (state.isAdmitted || state.isWaitlisted)) {
             actionState.value = BetaAction.CONFIRMING_LEAVE
         }
     }
@@ -204,7 +206,7 @@ class BetaAccess(
      */
     fun leave(onAnswer: (BetaCallResult) -> Unit): Boolean {
         val state = status.value.state
-        if (actionState.value == BetaAction.SENDING || (!state.isAdmitted && !state.isWaitlisted)) {
+        if (!isCurrent() || actionState.value == BetaAction.SENDING || (!state.isAdmitted && !state.isWaitlisted)) {
             return false
         }
         actionState.value = BetaAction.SENDING
@@ -212,7 +214,7 @@ class BetaAccess(
         val fromBeta = state.isAdmitted
         sdk.leave { result ->
             post {
-                if (signIn !== owner) return@post
+                if (signIn !== owner || !isCurrent()) return@post
                 if (result == BetaCallResult.TAKEN) {
                     sdk.send(BetaEvent.Left(fromBeta = fromBeta))
                 }
@@ -224,7 +226,7 @@ class BetaAccess(
 
     /** A presentation posted before a plan or account change can arrive late. */
     fun cardShown() {
-        if (status.value.state.view == EarlyAccessView.REQUEST) {
+        if (isCurrent() && status.value.state.view == EarlyAccessView.REQUEST) {
             sdk.send(BetaEvent.CardShown)
         }
     }
@@ -232,7 +234,7 @@ class BetaAccess(
     /** A member opened a beta link. */
     fun linkTapped(link: BetaLink): Boolean {
         val state = status.value.state
-        if (!state.isAdmitted || link !in memberLinks(state)) return false
+        if (!isCurrent() || !state.isAdmitted || link !in memberLinks(state)) return false
         link.platform.eventPlatform?.let { sdk.send(BetaEvent.LinkTapped(it)) }
         return true
     }
@@ -256,13 +258,13 @@ class BetaAccess(
     }
 
     private fun readAvailability(id: String) {
-        if (!membership.startAvailabilityRead()) {
+        if (!isCurrent() || !membership.startAvailabilityRead()) {
             return
         }
         val epoch = availabilityEpoch
         sdk.readAvailability { available ->
             post {
-                if (availabilityEpoch !== epoch) return@post
+                if (availabilityEpoch !== epoch || !isCurrent()) return@post
                 if (available == null) {
                     membership.availabilityFailed(id)
                 } else {
@@ -275,7 +277,7 @@ class BetaAccess(
 
     // the gate follows the decision: open while a member, closed otherwise
     private fun settle() {
-        gate.setBetaMember(status.value.member)
+        gate.setBetaMember(status.value.member, isCurrent)
     }
 
     private companion object {

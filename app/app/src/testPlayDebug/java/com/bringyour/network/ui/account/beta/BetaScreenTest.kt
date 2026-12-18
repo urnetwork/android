@@ -317,7 +317,7 @@ class BetaScreenTest {
         val events = mutableListOf<BetaEvent>()
         var otherCalls = 0
 
-        override fun followNetwork(onChange: (String?) -> Unit) = onChange("n1")
+        override fun followNetwork(onChange: (String?, () -> Boolean) -> Unit) = onChange("n1") { true }
         override fun readAvailability(answer: (Boolean?) -> Unit) {
             availability += answer
         }
@@ -347,7 +347,7 @@ class BetaScreenTest {
     fun aMembersLeaveTurnsBurnerAndBotOffAndDeletesNothing() {
         val sdk = FakeSdk()
         val store = Store()
-        val gate = SidecarAppGate(developerSwitchAllowed = false, store = store)
+        val gate = SidecarAppGate(developerSwitchAllowed = false, store = store, testChannel = true)
         val access = BetaAccess(testChannel = true, sdk = sdk, gate = gate, post = { it() })
         val viewModel = BetaViewModel(access)
         var planReads = 0
