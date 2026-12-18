@@ -428,7 +428,9 @@
     <string name="bot_sessions_group_count">%1$s (%2$d)</string>
     <string name="bot_sessions_history_unavailable">El historial de sesiones no está disponible en este dispositivo.</string>
     <string name="bot_sessions_in_use_here">En uso en este dispositivo</string>
-    <string name="bot_sessions_join_coming">Próximamente: unirte a una sesión que usa otro harness y ver qué harnesses usan cada sesión.</string>
+    <string name="bot_sessions_join">Unirse</string>
+    <string name="bot_sessions_join_holder">En uso en %1$s</string>
+    <string name="bot_sessions_join_scope">Lee los mensajes y envía instrucciones. Si el agente está ocupado, tu instrucción esperará.</string>
     <string name="bot_sessions_last_active">Última actividad: %1$s</string>
     <string name="bot_sessions_list_failed">No se pudieron leer las sesiones.</string>
     <string name="bot_sessions_loading">Buscando sesiones</string>
@@ -2252,9 +2254,9 @@
     <string name="remote">Remoto</string>
     <string name="remote_dns_servers">Servidores DNS remotos</string>
     <string name="remote_doh_urls">URLs DoH remotas</string>
-    <string name="remote_harnesses_attach_coming">Próximamente: si cada dispositivo responde, sus agentes y la conexión a él.</string>
     <string name="remote_harnesses_devices">Tus otros dispositivos</string>
     <string name="remote_harnesses_failed">No se pudieron cargar tus otros dispositivos.</string>
+    <string name="remote_harnesses_join_hint">Abre Sesiones para unirte a una sesión activa.</string>
     <string name="remote_harnesses_none">Ninguno de tus otros dispositivos está ejecutando ur.</string>
     <string name="remote_harnesses_refused">Ahora no se pueden mostrar tus otros dispositivos para esta cuenta.</string>
     <string name="remote_harnesses_state_not_answering">No responde</string>

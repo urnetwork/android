@@ -428,7 +428,9 @@
     <string name="bot_sessions_group_count">%1$s (%2$d)</string>
     <string name="bot_sessions_history_unavailable">Historie relací není na tomto zařízení k dispozici.</string>
     <string name="bot_sessions_in_use_here">Používá se na tomto zařízení</string>
-    <string name="bot_sessions_join_coming">Již brzy: připojení k relaci, kterou používá jiný harness, a přehled, které harnessy používají jednotlivé relace.</string>
+    <string name="bot_sessions_join">Připojit se</string>
+    <string name="bot_sessions_join_holder">Používá se na %1$s</string>
+    <string name="bot_sessions_join_scope">Sledujte zprávy a posílejte požadavky. Pokud agent pracuje, požadavek počká.</string>
     <string name="bot_sessions_last_active">Poslední aktivita: %1$s</string>
     <string name="bot_sessions_list_failed">Relace se nepodařilo načíst.</string>
     <string name="bot_sessions_loading">Hledají se relace</string>
@@ -2252,9 +2254,9 @@
     <string name="remote">Vzdáleně</string>
     <string name="remote_dns_servers">Vzdálené servery DNS</string>
     <string name="remote_doh_urls">Vzdálené adresy URL DoH</string>
-    <string name="remote_harnesses_attach_coming">Již brzy: zda každé zařízení odpovídá, jeho agenti a připojení k němu.</string>
     <string name="remote_harnesses_devices">Vaše další zařízení</string>
     <string name="remote_harnesses_failed">Vaše další zařízení se nepodařilo načíst.</string>
+    <string name="remote_harnesses_join_hint">K aktivní relaci se připojíte na stránce Relace.</string>
     <string name="remote_harnesses_none">Na žádném z vašich dalších zařízení neběží ur.</string>
     <string name="remote_harnesses_refused">Vaše další zařízení teď nelze pro tento účet zobrazit.</string>
     <string name="remote_harnesses_state_not_answering">Neodpovídá</string>

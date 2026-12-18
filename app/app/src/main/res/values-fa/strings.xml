@@ -428,7 +428,9 @@
     <string name="bot_sessions_group_count">%1$s (%2$d)</string>
     <string name="bot_sessions_history_unavailable">سابقهٔ نشست‌ها در این دستگاه در دسترس نیست.</string>
     <string name="bot_sessions_in_use_here">در حال استفاده در این دستگاه</string>
-    <string name="bot_sessions_join_coming">به‌زودی: پیوستن به نشستی که هارنس دیگری از آن استفاده می‌کند، و دیدن اینکه کدام هارنس‌ها از هر نشست استفاده می‌کنند.</string>
+    <string name="bot_sessions_join">پیوستن</string>
+    <string name="bot_sessions_join_holder">در حال استفاده در %1$s</string>
+    <string name="bot_sessions_join_scope">پیام‌ها را ببینید و درخواست بفرستید. اگر عامل مشغول باشد، درخواستتان منتظر می‌ماند.</string>
     <string name="bot_sessions_last_active">آخرین فعالیت: %1$s</string>
     <string name="bot_sessions_list_failed">نشست‌ها خوانده نشدند.</string>
     <string name="bot_sessions_loading">در حال جستجوی نشست‌ها</string>
@@ -2252,9 +2254,9 @@
     <string name="remote">راه دور</string>
     <string name="remote_dns_servers">سرورهای DNS راه دور</string>
     <string name="remote_doh_urls">آدرس‌های DoH راه دور</string>
-    <string name="remote_harnesses_attach_coming">به‌زودی: اینکه هر دستگاه پاسخ می‌دهد یا نه، عامل‌هایش، و اتصال به آن.</string>
     <string name="remote_harnesses_devices">دستگاه‌های دیگر شما</string>
     <string name="remote_harnesses_failed">دستگاه‌های دیگر شما بارگیری نشد.</string>
+    <string name="remote_harnesses_join_hint">برای پیوستن به یک نشست فعال، نشست‌ها را باز کنید.</string>
     <string name="remote_harnesses_none">ur روی هیچ‌یک از دستگاه‌های دیگر شما اجرا نمی‌شود.</string>
     <string name="remote_harnesses_refused">اکنون نمی‌توان دستگاه‌های دیگر شما را برای این حساب فهرست کرد.</string>
     <string name="remote_harnesses_state_not_answering">پاسخ نمی‌دهد</string>

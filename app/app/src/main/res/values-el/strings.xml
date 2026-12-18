@@ -428,7 +428,9 @@
     <string name="bot_sessions_group_count">%1$s (%2$d)</string>
     <string name="bot_sessions_history_unavailable">Το ιστορικό συνεδριών δεν είναι διαθέσιμο σε αυτή τη συσκευή.</string>
     <string name="bot_sessions_in_use_here">Σε χρήση σε αυτή τη συσκευή</string>
-    <string name="bot_sessions_join_coming">Έρχεται σύντομα: συμμετοχή σε συνεδρία που χρησιμοποιεί άλλο harness και προβολή των harness που χρησιμοποιούν κάθε συνεδρία.</string>
+    <string name="bot_sessions_join">Συμμετοχή</string>
+    <string name="bot_sessions_join_holder">Σε χρήση στο %1$s</string>
+    <string name="bot_sessions_join_scope">Διαβάστε μηνύματα και στείλτε αιτήματα. Αν ο πράκτορας είναι απασχολημένος, το αίτημά σας περιμένει.</string>
     <string name="bot_sessions_last_active">Τελευταία δραστηριότητα: %1$s</string>
     <string name="bot_sessions_list_failed">Δεν ήταν δυνατή η ανάγνωση των συνεδριών.</string>
     <string name="bot_sessions_loading">Αναζήτηση συνεδριών σε εξέλιξη</string>
@@ -2252,9 +2254,9 @@
     <string name="remote">Απομακρυσμένο</string>
     <string name="remote_dns_servers">Απομακρυσμένοι διακομιστές DNS</string>
     <string name="remote_doh_urls">Απομακρυσμένα URL DoH</string>
-    <string name="remote_harnesses_attach_coming">Σύντομα: αν αποκρίνεται κάθε συσκευή, οι πράκτορές της και η σύνδεση σε αυτήν.</string>
     <string name="remote_harnesses_devices">Οι άλλες συσκευές σας</string>
     <string name="remote_harnesses_failed">Δεν ήταν δυνατή η φόρτωση των άλλων συσκευών σας.</string>
+    <string name="remote_harnesses_join_hint">Συμμετάσχετε σε ενεργή συνεδρία από τις Συνεδρίες.</string>
     <string name="remote_harnesses_none">Το ur δεν εκτελείται σε καμία από τις άλλες συσκευές σας.</string>
     <string name="remote_harnesses_refused">Οι άλλες συσκευές σας δεν μπορούν να εμφανιστούν για αυτόν τον λογαριασμό αυτή τη στιγμή.</string>
     <string name="remote_harnesses_state_not_answering">Δεν αποκρίνεται</string>

@@ -428,7 +428,9 @@
     <string name="bot_sessions_group_count">%1$s (%2$d)</string>
     <string name="bot_sessions_history_unavailable">ประวัติเซสชันไม่พร้อมใช้งานบนอุปกรณ์นี้</string>
     <string name="bot_sessions_in_use_here">กำลังใช้งานบนอุปกรณ์นี้</string>
-    <string name="bot_sessions_join_coming">เร็วๆ นี้: เข้าร่วมเซสชันที่ harness อื่นกำลังใช้ และดูว่า harness ใดใช้แต่ละเซสชัน</string>
+    <string name="bot_sessions_join">เข้าร่วม</string>
+    <string name="bot_sessions_join_holder">กำลังใช้งานบน %1$s</string>
+    <string name="bot_sessions_join_scope">ดูข้อความและส่งคำสั่ง หากเอเจนต์กำลังทำงานอยู่ คำสั่งของคุณจะรอในคิว</string>
     <string name="bot_sessions_last_active">ใช้งานล่าสุด: %1$s</string>
     <string name="bot_sessions_list_failed">อ่านเซสชันไม่ได้</string>
     <string name="bot_sessions_loading">กำลังค้นหาเซสชัน</string>
@@ -2252,9 +2254,9 @@
     <string name="remote">ระยะไกล</string>
     <string name="remote_dns_servers">เซิร์ฟเวอร์ DNS ระยะไกล</string>
     <string name="remote_doh_urls">DoH URL ระยะไกล</string>
-    <string name="remote_harnesses_attach_coming">เร็วๆ นี้: อุปกรณ์แต่ละเครื่องตอบสนองหรือไม่ เอเจนต์ในเครื่อง และการเชื่อมต่อกับเครื่องนั้น</string>
     <string name="remote_harnesses_devices">อุปกรณ์อื่นของคุณ</string>
     <string name="remote_harnesses_failed">โหลดอุปกรณ์อื่นของคุณไม่ได้</string>
+    <string name="remote_harnesses_join_hint">เปิดเซสชันเพื่อเข้าร่วมเซสชันที่กำลังใช้งาน</string>
     <string name="remote_harnesses_none">ไม่มีอุปกรณ์อื่นของคุณที่กำลังรัน ur</string>
     <string name="remote_harnesses_refused">ไม่สามารถแสดงอุปกรณ์อื่นของคุณสำหรับบัญชีนี้ได้ในขณะนี้</string>
     <string name="remote_harnesses_state_not_answering">ไม่ตอบสนอง</string>

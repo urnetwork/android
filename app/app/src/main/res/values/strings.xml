@@ -431,7 +431,9 @@
     <string name="bot_sessions_group_count">%1$s (%2$d)</string>
     <string name="bot_sessions_history_unavailable">Session history is unavailable on this device.</string>
     <string name="bot_sessions_in_use_here">In use on this device</string>
-    <string name="bot_sessions_join_coming">Coming soon: joining a session another harness is using, and seeing which harnesses use each session.</string>
+    <string name="bot_sessions_join">Join</string>
+    <string name="bot_sessions_join_holder">In use on %1$s</string>
+    <string name="bot_sessions_join_scope">Watch messages and send prompts. If the agent is busy, your prompt waits.</string>
     <string name="bot_sessions_last_active">Last active %1$s</string>
     <string name="bot_sessions_list_failed">Sessions couldn’t be read.</string>
     <string name="bot_sessions_loading">Searching sessions</string>
@@ -2271,9 +2273,9 @@
     <string name="remote">Remote</string>
     <string name="remote_dns_servers">Remote DNS servers</string>
     <string name="remote_doh_urls">Remote DoH URLs</string>
-    <string name="remote_harnesses_attach_coming">Coming soon: whether each device answers, its agents, and attaching to it.</string>
     <string name="remote_harnesses_devices">Your other devices</string>
     <string name="remote_harnesses_failed">Couldn\'t load your other devices.</string>
+    <string name="remote_harnesses_join_hint">Open Sessions to join an active session.</string>
     <string name="remote_harnesses_none">None of your other devices is running ur.</string>
     <string name="remote_harnesses_refused">Your other devices can\'t be listed for this account right now.</string>
     <string name="remote_harnesses_state_not_answering">Not answering</string>

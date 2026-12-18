@@ -428,7 +428,9 @@
     <string name="bot_sessions_group_count">%1$s (%2$d)</string>
     <string name="bot_sessions_history_unavailable">Historia ya vipindi haipatikani kwenye kifaa hiki.</string>
     <string name="bot_sessions_in_use_here">Inatumika kwenye kifaa hiki</string>
-    <string name="bot_sessions_join_coming">Inakuja hivi karibuni: kujiunga na kipindi ambacho harness nyingine inakitumia, na kuona ni harness zipi zinazotumia kila kipindi.</string>
+    <string name="bot_sessions_join">Jiunge</string>
+    <string name="bot_sessions_join_holder">Inatumika kwenye %1$s</string>
+    <string name="bot_sessions_join_scope">Tazama ujumbe na utume maelekezo. Ikiwa wakala ana shughuli, maelekezo yako yatasubiri.</string>
     <string name="bot_sessions_last_active">Shughuli ya mwisho: %1$s</string>
     <string name="bot_sessions_list_failed">Vipindi havikuweza kusomwa.</string>
     <string name="bot_sessions_loading">Inatafuta vipindi</string>
@@ -2252,9 +2254,9 @@
     <string name="remote">Mbali</string>
     <string name="remote_dns_servers">Seva za DNS za mbali</string>
     <string name="remote_doh_urls">URL za DoH za mbali</string>
-    <string name="remote_harnesses_attach_coming">Inakuja hivi karibuni: kama kila kifaa kinajibu, mawakala wake, na kuunganisha nacho.</string>
     <string name="remote_harnesses_devices">Vifaa vyako vingine</string>
     <string name="remote_harnesses_failed">Imeshindwa kupakia vifaa vyako vingine.</string>
+    <string name="remote_harnesses_join_hint">Fungua Vipindi ili ujiunge na kipindi kinachoendelea.</string>
     <string name="remote_harnesses_none">Hakuna kifaa chako kingine kinachoendesha ur.</string>
     <string name="remote_harnesses_refused">Vifaa vyako vingine haviwezi kuorodheshwa kwa akaunti hii kwa sasa.</string>
     <string name="remote_harnesses_state_not_answering">Haijibu</string>

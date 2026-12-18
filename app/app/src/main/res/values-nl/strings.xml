@@ -428,7 +428,9 @@
     <string name="bot_sessions_group_count">%1$s (%2$d)</string>
     <string name="bot_sessions_history_unavailable">De sessiegeschiedenis is niet beschikbaar op dit apparaat.</string>
     <string name="bot_sessions_in_use_here">In gebruik op dit apparaat</string>
-    <string name="bot_sessions_join_coming">Binnenkort: deelnemen aan een sessie die een andere harness gebruikt, en zien welke harnesses elke sessie gebruiken.</string>
+    <string name="bot_sessions_join">Deelnemen</string>
+    <string name="bot_sessions_join_holder">In gebruik op %1$s</string>
+    <string name="bot_sessions_join_scope">Bekijk berichten en stuur opdrachten. Als de agent bezig is, wacht je opdracht.</string>
     <string name="bot_sessions_last_active">Laatst actief: %1$s</string>
     <string name="bot_sessions_list_failed">Sessies konden niet worden gelezen.</string>
     <string name="bot_sessions_loading">Sessies zoeken</string>
@@ -2252,9 +2254,9 @@
     <string name="remote">Extern</string>
     <string name="remote_dns_servers">Externe DNS-servers</string>
     <string name="remote_doh_urls">Externe DoH-URL\'s</string>
-    <string name="remote_harnesses_attach_coming">Binnenkort: of elk apparaat reageert, de agents erop en ermee verbinden.</string>
     <string name="remote_harnesses_devices">Je andere apparaten</string>
     <string name="remote_harnesses_failed">Je andere apparaten konden niet worden geladen.</string>
+    <string name="remote_harnesses_join_hint">Open Sessies om deel te nemen aan een actieve sessie.</string>
     <string name="remote_harnesses_none">Op geen van je andere apparaten draait ur.</string>
     <string name="remote_harnesses_refused">Je andere apparaten kunnen nu niet worden getoond voor dit account.</string>
     <string name="remote_harnesses_state_not_answering">Reageert niet</string>

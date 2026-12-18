@@ -428,7 +428,9 @@
     <string name="bot_sessions_group_count">%1$s (%2$d)</string>
     <string name="bot_sessions_history_unavailable">История сеансов недоступна на этом устройстве.</string>
     <string name="bot_sessions_in_use_here">Используется на этом устройстве</string>
-    <string name="bot_sessions_join_coming">Скоро: подключение к сеансу, который использует другая оболочка, и просмотр того, какие оболочки используют каждый сеанс.</string>
+    <string name="bot_sessions_join">Подключиться</string>
+    <string name="bot_sessions_join_holder">Используется на %1$s</string>
+    <string name="bot_sessions_join_scope">Читайте сообщения и отправляйте запросы. Если агент занят, ваш запрос подождёт.</string>
     <string name="bot_sessions_last_active">Последняя активность: %1$s</string>
     <string name="bot_sessions_list_failed">Не удалось прочитать сеансы.</string>
     <string name="bot_sessions_loading">Поиск сеансов</string>
@@ -2252,9 +2254,9 @@
     <string name="remote">Удалённо</string>
     <string name="remote_dns_servers">Удалённые DNS-серверы</string>
     <string name="remote_doh_urls">Удалённые DoH URL</string>
-    <string name="remote_harnesses_attach_coming">Скоро: отвечает ли каждое устройство, его агенты и подключение к нему.</string>
     <string name="remote_harnesses_devices">Другие ваши устройства</string>
     <string name="remote_harnesses_failed">Не удалось загрузить другие ваши устройства.</string>
+    <string name="remote_harnesses_join_hint">Откройте «Сеансы», чтобы подключиться к активному сеансу.</string>
     <string name="remote_harnesses_none">Ни на одном из других ваших устройств не запущен ur.</string>
     <string name="remote_harnesses_refused">Сейчас нельзя показать другие ваши устройства для этой учётной записи.</string>
     <string name="remote_harnesses_state_not_answering">Не отвечает</string>

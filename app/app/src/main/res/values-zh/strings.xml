@@ -428,7 +428,9 @@
     <string name="bot_sessions_group_count">%1$s（%2$d）</string>
     <string name="bot_sessions_history_unavailable">此设备上的会话历史记录不可用。</string>
     <string name="bot_sessions_in_use_here">正在此设备上使用</string>
-    <string name="bot_sessions_join_coming">即将推出：加入其他 harness 正在使用的会话，并查看每个会话由哪些 harness 使用。</string>
+    <string name="bot_sessions_join">加入</string>
+    <string name="bot_sessions_join_holder">正在 %1$s 上使用</string>
+    <string name="bot_sessions_join_scope">查看消息并发送指令。智能体忙碌时，指令会排队等候。</string>
     <string name="bot_sessions_last_active">上次活动：%1$s</string>
     <string name="bot_sessions_list_failed">无法读取会话。</string>
     <string name="bot_sessions_loading">正在搜索会话</string>
@@ -2252,9 +2254,9 @@
     <string name="remote">远程</string>
     <string name="remote_dns_servers">远程 DNS 服务器</string>
     <string name="remote_doh_urls">远程 DoH URLs</string>
-    <string name="remote_harnesses_attach_coming">即将推出：每台设备是否响应、其中的智能体，以及连接到它。</string>
     <string name="remote_harnesses_devices">你的其他设备</string>
     <string name="remote_harnesses_failed">无法加载你的其他设备。</string>
+    <string name="remote_harnesses_join_hint">打开“会话”即可加入活跃会话。</string>
     <string name="remote_harnesses_none">你的其他设备都没有运行 ur。</string>
     <string name="remote_harnesses_refused">目前无法为此账户列出你的其他设备。</string>
     <string name="remote_harnesses_state_not_answering">无响应</string>
