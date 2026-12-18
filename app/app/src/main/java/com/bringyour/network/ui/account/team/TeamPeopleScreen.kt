@@ -89,6 +89,7 @@ import androidx.navigation.NavBackStackEntry
 import androidx.navigation.NavController
 import androidx.navigation.compose.currentBackStackEntryAsState
 import com.bringyour.network.R
+import com.bringyour.network.ui.burner.actions.CustomDomainEntry
 import com.bringyour.network.sidecar.sidecarStateWords
 import com.bringyour.network.ui.Route
 import com.bringyour.network.ui.components.SkeletonText
@@ -237,6 +238,7 @@ internal fun TeamScreenContent(
                 } else if (home.section == TeamSection.IdentityProvider) {
                     item { TeamComingRow(R.string.team_idp_options) }
                 } else if (home.section == TeamSection.Domain) {
+                    item { CustomDomainEntry(current) }
                     item { TeamComingRow(R.string.team_domain_options) }
                 } else if (home.section == TeamSection.Waiting) {
                     teamWaitingItems(viewModel.waiting, viewModel::compareAdmission, viewModel::decideAdmission, viewModel::reloadWaiting)

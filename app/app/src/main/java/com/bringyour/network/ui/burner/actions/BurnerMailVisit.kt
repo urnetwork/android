@@ -10,16 +10,21 @@ import com.bringyour.network.sidecar.SidecarAppGate
 import com.bringyour.network.sidecar.SidecarHost
 import com.bringyour.network.sidecar.SidecarMemberEnrollment
 import com.bringyour.network.sidecar.SidecarSdkAccess
+import com.bringyour.network.sidecar.SidecarSignInBinding
 import com.bringyour.network.sidecar.sidecarSurfaceRuns
 import com.bringyour.network.ui.burner.BurnerBook
 import com.bringyour.network.ui.burner.BurnerBookPart
 import com.bringyour.network.ui.burner.BurnerJson
 import com.bringyour.network.ui.burner.BurnerRead
+import com.bringyour.sdk.Api
 import com.bringyour.sdk.Sidecar
+import com.bringyour.sdk.SidecarTeamListener
 import com.bringyour.sdk.SidecarMail
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.channels.Channel
+import kotlinx.coroutines.withTimeoutOrNull
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.collectLatest
@@ -34,6 +39,7 @@ import kotlin.coroutines.resume
 internal class BurnerMailVisit(
     private val sidecar: Sidecar,
     private val enrollment: SidecarMemberEnrollment,
+    private val signIn: SidecarSignInBinding<Api>,
     private val signedIn: () -> Boolean,
 ) {
     val memberId get() = enrollment.expectedMemberId
@@ -61,7 +67,37 @@ internal class BurnerMailVisit(
 
     suspend fun domain(request: String): String? {
         val me = book()?.people?.singleOrNull { it.me && it.ownerOrAdmin } ?: return null
-        return call { sidecar.team().changeMailDomain(me.memberId, request) }
+        return call {
+            val api = signIn.api() ?: return@call null
+            val team = sidecar.team()
+            team.setApi(api)
+            if (!current() || !enrollment.verifiedForRead()) return@call null
+            team.changeMailDomain(me.memberId, request)
+        }
+    }
+
+    /** TM9 reads only verified records of the same signed-in administrator. Never retain the full Team answer. */
+    suspend fun proofs(): Map<String, DomainProof>? = call {
+        val api = signIn.api() ?: return@call null
+        val team = sidecar.team()
+        val ready = Channel<Unit>(Channel.CONFLATED)
+        val sub = team.addListener(SidecarTeamListener { ready.trySend(Unit) }) ?: return@call null
+        try {
+            team.setApi(api)
+            ready.trySend(Unit)
+            withTimeoutOrNull(10_000L) {
+                var result: Map<String, DomainProof>? = null
+                while (result == null && current()) {
+                    ready.receive()
+                    if (!current() || !enrollment.verifiedForRead()) break
+                    result = verifiedDomains(team.state(), memberId)
+                }
+                result
+            }
+        } finally {
+            ready.close()
+            runCatching { sub.close() }
+        }
     }
 }
 
@@ -94,7 +130,7 @@ internal class BurnerMailVisitModel @Inject constructor(
                     sidecarSurfaceRuns(host.state.value)
                 if (!current()) return@collectLatest
                 val enrollment = withContext(Dispatchers.IO) { access.memberEnrollment(sidecar) } ?: return@collectLatest
-                val next = BurnerMailVisit(sidecar, enrollment, ::current)
+                val next = BurnerMailVisit(sidecar, enrollment, signIn, ::current)
                 if (next.current()) active.value = next
             }
         }

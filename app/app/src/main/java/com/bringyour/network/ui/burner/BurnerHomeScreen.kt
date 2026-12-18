@@ -89,6 +89,10 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.LifecycleStartEffect
 import com.bringyour.network.R
+import com.bringyour.network.ui.burner.actions.Announcement
+import com.bringyour.network.ui.burner.actions.Gear
+import com.bringyour.network.ui.burner.actions.RecordMenu
+import com.bringyour.network.ui.burner.actions.rememberRecordMenu
 import com.bringyour.network.sidecar.SidecarHostState
 import com.bringyour.network.sidecar.SidecarStateWords
 import com.bringyour.network.sidecar.sidecarStateWords
@@ -154,6 +158,7 @@ internal fun BurnerHomeScreen(
         open = open,
         chosen = chosen,
         outbox = viewModel.outbox,
+        records = rememberRecordMenu(viewModel.ui.open) { open(BurnerRoute.Indexer) },
     )
 }
 
@@ -167,6 +172,7 @@ internal fun BurnerHomeContent(
     chosen: BurnerRoute? = null,
     // what the person wrote and is not done with, null for nothing
     outbox: BurnerOutboxLine? = null,
+    records: RecordMenu? = null,
 ) {
     val home = (ui.body as? BurnerBody.Home)?.home
     Scaffold(
@@ -181,6 +187,7 @@ internal fun BurnerHomeContent(
                     )
                 },
                 actions = {
+                    records?.Gear()
                     if (home != null && home.canWrite) {
                         IconButton(onClick = { open(BurnerRoute.Compose()) }) {
                             Icon(
@@ -200,6 +207,7 @@ internal fun BurnerHomeContent(
                 .fillMaxSize()
                 .tabletReadableColumn(),
         ) {
+            records?.Announcement()
             ui.banner?.let { BurnerBannerLine(banner = it, retry = actions::retry) }
             when (val body = ui.body) {
                 is BurnerBody.Host -> BurnerHostLines(words = body.words)
