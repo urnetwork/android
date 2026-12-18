@@ -1,10 +1,12 @@
 package com.bringyour.network.ui.bot.models
 
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import com.bringyour.network.sidecar.SidecarJson
 import com.bringyour.network.ui.bot.BotRead
+import com.bringyour.network.ui.bot.attached.HarnessOffer
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.decodeFromString
@@ -53,7 +55,14 @@ internal data class PickerMember(
     @SerialName("measured_on") val measuredOn: String = "",
     @SerialName("disclosure_line") val disclosure: String = "",
     val names: List<String>? = null,
-)
+    val kind: String = "",
+    val provider: String = "",
+    val attached: HarnessOffer? = null,
+    val unavailable: String = "",
+    @SerialName("refused_by") val refusedBy: String = "",
+) {
+    val session get() = kind == "attached" || attached != null || name.startsWith("harness/") || provider.startsWith("harness:")
+}
 
 @Serializable
 internal data class PickerSuggestion(
@@ -89,8 +98,37 @@ internal data class PickerRow(
         return tag.display.removeSuffix(" · projected") + " · " + projected
     }
 
+    val session get() = id.startsWith("attached+") || worker?.session == true || mentor?.session == true
+
     val enabled: Boolean
-        get() = worker != null && disabled.isEmpty() && !tag.disabled
+        get() = !session && worker != null && disabled.isEmpty() && !tag.disabled
+
+    /** A newer settings answer can remove a choice before the next catalog arrives. */
+    fun taskAllowed(settings: ModelsSettings): Boolean {
+        if (settings.unreadable || settings.readRule != null || settings.teeOnly) return false
+        val member = worker ?: return false
+        if (member.refusedBy.isNotEmpty() || member.unavailable == "model_refused") return false
+        return settings.allow?.any { it == "*" || it == "harness:*" || it == member.provider } ?: true
+    }
+
+    /** A session is a separate task, never a worker, default, pair or trusted label. */
+    fun taskOffer(now: Long): String? {
+        val member = worker ?: return null
+        val offer = member.attached ?: return null
+        if (!wholeTask || member.kind != "attached" || member.signed || member.label != "none" ||
+            local || free || own || mentor != null || suggestion != null || acknowledge || tag.recommended || tag.disabled ||
+            disabled.isNotBlank() || member.unavailable.isNotBlank() || member.refusedBy.isNotBlank()
+        ) return null
+        if (member.name != offer.name || !offer.name.startsWith("harness/${offer.binary}/") ||
+            member.provider != "harness:${offer.binary}" || member.efforts?.lastOrNull() != offer.effort ||
+            offer.path.isBlank() || id != "attached+${offer.id}" || !offer.id.matches(OFFER_ID)
+        ) return null
+        return offer.id.takeIf { offer.available(now) }
+    }
+
+    private companion object {
+        val OFFER_ID = Regex("[0-9a-f]{64}")
+    }
 
     val signed: Boolean
         get() = worker?.signed == true && mentor?.signed != false
@@ -110,7 +148,7 @@ internal data class PickerListing(
     fun singleModels(): PickerListing {
         val singles = rows.filter { row ->
             val member = row.worker
-            member != null && !row.wholeTask && row.mentor == null && row.id.isNotBlank() && '+' !in row.id &&
+            member != null && !row.session && !row.wholeTask && row.mentor == null && row.id.isNotBlank() && '+' !in row.id &&
                 (row.id == member.name || row.id in member.names.orEmpty())
         }
         return copy(
@@ -120,7 +158,10 @@ internal data class PickerListing(
         )
     }
 
-    fun visible(all: Boolean) = rows.filter { all || it.own || it.id == pick || it.enabled }
+    fun visible(all: Boolean) = rows.filter { row ->
+        if (row.session) all || row.worker?.attached?.closed == true || (row.disabled.isEmpty() && row.worker?.refusedBy.isNullOrEmpty())
+        else all || row.own || row.id == pick || row.enabled
+    }
 
     fun row(id: String) = rows.firstOrNull { it.id == id }
 
@@ -134,6 +175,9 @@ internal data class PickerListing(
             val ids = listing.rows.map { it.id }.toSet()
             require("" !in ids && ids.size == listing.rows.size)
             require(listing.pick.isEmpty() || listing.pick in ids)
+            require(listing.row(listing.pick)?.session != true)
+            val offers = listing.rows.mapNotNull { it.worker?.attached?.id }
+            require(offers.distinct().size == offers.size)
             require(listing.recommendations.all { id ->
                 listing.row(id)?.let { it.enabled && it.tag.recommended && it.signed } == true
             })
@@ -188,7 +232,8 @@ internal class ModelPickerModel(private val post: (() -> Unit) -> Unit) {
         private set
 
     private var host: ModelPickerController? = null
-    private var generation = 0L
+    var generation by mutableLongStateOf(0L)
+        private set
     private var reading = false
     private var pending = false
     private var visible = false
@@ -256,8 +301,9 @@ internal class ModelPickerModel(private val post: (() -> Unit) -> Unit) {
                         ui.selectionOnly -> answer.value.mapValues { it.value.singleModels() }
                         program == null -> answer.value
                         else -> answer.value.mapValues { (task, list) ->
-                            val selected = program.id.takeIf { task == program.initialTask && list.row(it)?.worker != null }.orEmpty()
-                            list.copy(pick = selected, rows = list.rows.filter { it.worker != null })
+                            val rows = list.rows.filter { it.worker != null && !it.session }
+                            val selected = program.id.takeIf { id -> task == program.initialTask && rows.any { it.id == id } }.orEmpty()
+                            list.copy(pick = selected, rows = rows)
                         }
                     }
                     val changed = ui.lists != views
@@ -304,6 +350,14 @@ internal class ModelPickerModel(private val post: (() -> Unit) -> Unit) {
 
     fun cancel() {
         ui = ui.copy(confirm = null, reset = false)
+    }
+
+    /** Only the row on the visible personal picker may open a new, independently checked review. */
+    fun openTask(row: PickerRow, settings: ModelsSettings, now: Long, onAttachedTask: (String) -> Unit) {
+        if (!ui.personal || !visible || reading || pending || ui.saving || host == null) return
+        if (ui.listing?.row(row.id) !== row || !row.taskAllowed(settings)) return
+        val id = row.taskOffer(now) ?: return
+        onAttachedTask(id)
     }
 
     fun pick(row: PickerRow) {

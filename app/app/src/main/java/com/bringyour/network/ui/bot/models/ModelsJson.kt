@@ -20,7 +20,10 @@ internal object ModelsJson {
     fun catalog(json: String): ModelsCatalog {
         val read = SidecarJson.decodeFromString<CatalogJson>(json)
         return ModelsCatalog(
-            entries = read.entries.filter { it.name.isNotEmpty() }.map { entry ->
+            // A session belongs to the reviewed task picker only. Never install it as an inference default.
+            entries = read.entries.filter {
+                it.name.isNotEmpty() && it.kind != "attached" && !it.name.startsWith("harness/") && !it.provider.startsWith("harness:")
+            }.map { entry ->
                 ModelEntry(
                     name = entry.name,
                     names = entry.names.ifEmpty { listOf(entry.name) },
